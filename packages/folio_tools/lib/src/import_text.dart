@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 
@@ -6,10 +9,21 @@ import 'library.dart';
 /// Formats a user can import, with their names.
 const importFormats = {
   'tei': 'TEI XML',
-  'tustep': 'TUSTEP export',
+  'tustep': 'TUSTEP',
   'openiti': 'OpenITI mARkdown',
   'text': 'Plain text',
 };
+
+/// The content of a user's file as text. TUSTEP's own files become the exchange
+/// format; everything else must be UTF-8.
+String readText(String name, List<int> bytes) {
+  if (isTustepFile(bytes)) return tustepExchange(Uint8List.fromList(bytes));
+  try {
+    return utf8.decode(bytes);
+  } on FormatException {
+    throw UserError('$name is not UTF-8. Save or export it as UTF-8.');
+  }
+}
 
 /// Imports a user's own text. [entities] is a table of character entities,
 /// [codes] a table of further TUSTEP codes, both as file contents.
@@ -29,7 +43,7 @@ ImportResult importText(
       source,
       info,
       entities: characters,
-      codes: codes == null ? const TustepCodes() : TustepCodes.parse(codes),
+      codes: codes == null ? null : TustepCodes.parse(codes),
     ),
     'openiti' => importOpenIti(source, info),
     'text' => importPlain(source, info),
@@ -39,11 +53,14 @@ ImportResult importText(
   return result;
 }
 
-/// The format a file most likely has. TUSTEP exports of XML look like TEI and
-/// are told apart by their codes.
+/// The format a file most likely has. XML from TUSTEP looks like TEI and is told
+/// apart by its codes.
 String guessFormat(String source) {
   if (source.startsWith('######OpenITI#')) return 'openiti';
-  final tustep = RegExp(r'%[/\\:<>]\p{L}|#[a-z/]{1,2}[+-]', unicode: true).hasMatch(source);
+  if (source.startsWith('^TUSTEP[X]:')) return 'tustep';
+  final tustep = RegExp(
+    r'%[/\\:<>()?]+[A-Za-z]|#[A-Za-z/]\+[^#]*#[A-Za-z/]-|&!?[xX]{1,2}\d',
+  ).hasMatch(source);
   if (tustep) return 'tustep';
   return RegExp(r'<TEI[\s>.]|<text[\s>]').hasMatch(source) ? 'tei' : 'text';
 }

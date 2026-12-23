@@ -55,7 +55,7 @@ String _usage() {
     '  get [<id>…]\n      Downloads texts and builds their packs. Without an id, lists what there is.',
     '  import <${_formats.join('|')}> <file> --id=… --title=… --language=… --licence=… --attribution=…\n'
         '      Turns your own file into a pack. Also --author, --edition, --source,\n'
-        '      --entities=<file> (character table) and --codes=<file> (more TUSTEP codes).',
+        '      --entities=<file> (character table) and --codes=<file> (your own TUSTEP codes and tags).',
     '  mcp\n      Serves these commands to an assistant over standard input and output.',
     '',
     'Add --json for machine-readable output. Packs are in \$FOLIO_HOME or ~/.crispfolio.',
@@ -149,10 +149,10 @@ int _import(FolderLibrary library, List<String> arguments) {
   );
   final bytes = _bytes(path);
   info.revision = 'sha256:${sha256.convert(bytes)}';
-  final source = _utf8(path, bytes);
+  final source = readText(path, bytes);
   String? table(String option) {
     final file = parsed.option(option);
-    return file == null ? null : _utf8(file, _bytes(file));
+    return file == null ? null : readText(file, _bytes(file));
   }
 
   _store(
@@ -167,14 +167,6 @@ List<int> _bytes(String path) {
     return File(path).readAsBytesSync();
   } on FileSystemException catch (e) {
     throw UserError('Cannot read $path: ${e.osError?.message ?? e.message}');
-  }
-}
-
-String _utf8(String path, List<int> bytes) {
-  try {
-    return utf8.decode(bytes);
-  } on FormatException {
-    throw UserError('$path is not UTF-8. In TUSTEP, export with CO=UTF8.');
   }
 }
 

@@ -2,8 +2,9 @@
 
 Open tasks only.
 
-1. **TUSTEP codes**: complete the built-in table from the chapter
-   "Zeichenvorrat" of the manual, and test with a real export.
+1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
+   so far only Latin, German, French and Greek were seen in use. Read footnote files
+   (`%1` at the start of a line) as notes.
 2. **App releases**: build and try on real iOS, Android, macOS and Windows
    devices; then store entries, signing and a place for the web app.
 3. **Big downloads on phones**: measure memory and time for `wlc` (84 MB

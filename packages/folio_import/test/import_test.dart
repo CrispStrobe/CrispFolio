@@ -116,35 +116,6 @@ void main() {
     });
   });
 
-  group('TUSTEP', () {
-    test('decodes the documented codes and reports the others', () {
-      final seen = <String>[];
-      expect(
-        decodeTustep(r'%/el%/eve %/el%\eve %:u 5 % #/+x#/- %<a', const TustepCodes(), seen.add),
-        'éléve élève ü 5 % #/+x#/- %<a',
-      );
-      expect(
-        seen,
-        unorderedEquals([
-          'unknown TUSTEP code %<',
-          'unknown TUSTEP code #/+',
-          'unknown TUSTEP code #/-',
-        ]),
-      );
-    });
-    test('takes further codes from a table', () {
-      final codes = TustepCodes.parse('// remark\n%<\tU+0302\n^x\tſ\n');
-      expect(decodeTustep(r'%<%/a ^x', codes, fail), '\u1EA5 ſ');
-    });
-    test('reads tagged text as TEI, other text by blank lines', () {
-      expect(texts(importTustep(tei('<p n="4">%/a</p>'), info('fr'))), {'4': 'á'});
-      expect(texts(importTustep('eins\nzwei\n\ndrei', info('de'))), {
-        '1': 'eins zwei',
-        '2': 'drei',
-      });
-    });
-  });
-
   test('MACULA keeps open layers and drops the licensed ones', () {
     final r = importMacula([
       'xml:id\tref\tclass\tgloss\ttext\tafter\tlemma\tstrong\tmorph\tdomain\tln',

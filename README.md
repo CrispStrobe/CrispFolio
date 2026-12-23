@@ -40,7 +40,7 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 
 ### Your own texts
 
-TEI P5, TUSTEP exports, OpenITI mARkdown and plain text become packs:
+TEI P5, TUSTEP files, OpenITI mARkdown and plain text become packs:
 
 ```sh
 ./folio import tei republic.xml --id=republic --title=Republic --language=grc \
@@ -51,10 +51,15 @@ TEI P5, TUSTEP exports, OpenITI mARkdown and plain text become packs:
   printed text stays as it is; variants, notes, corrections, expansions and page
   breaks are kept beside it. `--entities=table.ent` loads a character table,
   including the one published by the Trier Center for Digital Humanities.
-- **TUSTEP**: export with `#UMWANDLE, datei, export.xml, LO=+, CO=UTF8`. Only
-  a few character codes are built in so far. Unknown codes stay in the text
-  and are reported; add them with `--codes=table.txt`, one code, tab and
-  character per line (`%<`, tab, `U+0302`).
+- **TUSTEP**: opens TUSTEP's own files directly, the data exchange format
+  (`#UMWANDLE, …, MODUS=TX`) and exports to UTF-8, with TUSTEP's complete
+  character table: accents, Greek, Hebrew, Arabic, Syriac, Coptic, Cyrillic and
+  phonetic. Paragraphs become passages, named by page and line (`12.7`) or by tags
+  such as `<v ref="Gn 1,1"/>`; apparatus entries (`&xx1 … &xx{`) become notes on
+  their words. Typesetting instructions are left out and counted, unknown codes
+  stay in the text and are reported. Add your own codes and tags with
+  `--codes=table.txt`, one code, tab and meaning per line (`%§`, tab, `U+0302`;
+  `<gr>`, tab, `#g+`).
 
 ### Assistants (MCP)
 

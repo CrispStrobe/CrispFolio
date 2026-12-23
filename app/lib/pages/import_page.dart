@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:file_selector/file_selector.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
@@ -50,11 +48,7 @@ class _ImportPageState extends State<ImportPage> {
     // No filter: iOS and Android do not know the endings .tei or .tustep.
     final file = await openFile();
     if (file == null) return null;
-    try {
-      return (file.name, utf8.decode(await file.readAsBytes()));
-    } on FormatException {
-      throw UserError('${file.name} is not UTF-8. In TUSTEP, export with CO=UTF8.');
-    }
+    return (file.name, readText(file.name, await file.readAsBytes()));
   }
 
   Future<void> _choose() async {
@@ -160,7 +154,7 @@ class _ImportPageState extends State<ImportPage> {
       title: 'Open a file',
       children: [
         const Text(
-          'TEI XML, TUSTEP exports, OpenITI mARkdown and plain text, in UTF-8. '
+          'TUSTEP files as they are; TEI XML, OpenITI mARkdown and plain text in UTF-8. '
           'The file stays on this device.',
         ),
         gap,

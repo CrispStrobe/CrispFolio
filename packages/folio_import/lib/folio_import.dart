@@ -9,3 +9,4 @@ export 'src/report.dart';
 export 'src/tei.dart';
 export 'src/tokenise.dart' show addPassage, FixedToken;
 export 'src/tustep.dart';
+export 'src/tustep_file.dart' show isTustepFile, tustepExchange;

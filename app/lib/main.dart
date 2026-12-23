@@ -21,6 +21,9 @@ Future<void> main() async {
         name,
       ], await rootBundle.loadString('assets/fonts/OFL-$file.txt'));
     }
+    yield LicenseEntryWithLineBreaks([
+      'TUSTEP (character table)',
+    ], await rootBundle.loadString('packages/folio_import/LICENSE-TUSTEP.txt'));
   });
   final shelf = Shelf(await openStorage());
   await shelf.load();
