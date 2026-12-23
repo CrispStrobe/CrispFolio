@@ -108,7 +108,7 @@ List<Aid> aidsFor(
       for (final m in machines)
         if (m.$2.first == reader) Aid._(AidKind.machine, model: m.$1, targets: m.$2),
     for (final m in meaningModels)
-      if (fitsHere(m)) Aid._(AidKind.search, model: m),
+      if (m.fits(language) && fitsHere(m)) Aid._(AidKind.search, model: m),
   ];
 }
 

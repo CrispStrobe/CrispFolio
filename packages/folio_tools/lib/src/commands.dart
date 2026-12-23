@@ -238,7 +238,11 @@ final List<Command> commands = [
     'prepare_meaning_search',
     'Prepares a text for the search by meaning. This can take long for a large text; what is done '
         'is kept, and the next call goes on from there.',
-    const [_text, Param('minutes', 'How long to work at most', type: 'integer', fallback: 10)],
+    const [
+      _text,
+      Param('minutes', 'How long to work at most', type: 'integer', fallback: 10),
+      _meaningModel,
+    ],
     _prepare,
     (r) => r['done'] == r['of']
         ? '${r['text']} is ready for the search by meaning'
@@ -257,6 +261,7 @@ final List<Command> commands = [
       Param('from', 'Instead of a query: the text the example is in'),
       Param('ref', 'Instead of a query: the reference of the example'),
       Param('limit', 'Most passages to show for each text', type: 'integer', fallback: 10),
+      _meaningModel,
     ],
     _meaning,
     (r) => [
@@ -866,11 +871,16 @@ Future<Json> _align(Library library, Json a) async {
   };
 }
 
-Future<(MeaningLibrary, MeaningIndex)> _meaningOf(Library library, Pack pack) async {
+const _meaningModel = Param(
+  'model',
+  'A certain model, as list_reading_aids gives it: "meaning-hebrew" compares Hebrew texts only',
+);
+
+Future<(MeaningLibrary, MeaningIndex)> _meaningOf(Library library, Pack pack, Json a) async {
   if (library is! MeaningLibrary) throw UserError('Search by meaning is not available here');
-  final index = await openMeaning(library, pack);
+  final model = a['model'] as String?, index = await openMeaning(library, pack, model: model);
   if (index != null) return (library, index);
-  final small = meaningModels.last;
+  final small = meaningModel(model ?? 'meaning');
   throw UserError(
     'This needs a model. Try: folio get ${small.id} (${small.megabytes} MB, ${small.credit})',
   );
@@ -878,7 +888,7 @@ Future<(MeaningLibrary, MeaningIndex)> _meaningOf(Library library, Pack pack) as
 
 Future<Json> _prepare(Library library, Json a) async {
   final pack = await library.open(a['text'] as String), minutes = a['minutes'] as int;
-  final (models, index) = await _meaningOf(library, pack);
+  final (models, index) = await _meaningOf(library, pack, a);
   if (!index.complete && !models.installedModels.contains(index.model)) {
     throw UserError('This needs the model again. Try: folio get ${index.model}');
   }
@@ -906,7 +916,7 @@ Future<Json> _meaning(Library library, Json a) async {
   final texts = <Json>[];
   for (final id in (a['text'] as String).split(',')) {
     final pack = await library.open(id.trim());
-    final (models, index) = await _meaningOf(library, pack);
+    final (models, index) = await _meaningOf(library, pack, a);
     if (index.done == 0) throw UserError('First prepare this text: folio prepare ${pack.info.id}');
     final hits = index.nearest(
       await what.direction(models, index.model),

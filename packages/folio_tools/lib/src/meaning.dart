@@ -161,7 +161,8 @@ class MeaningIndex {
   }
 
   /// What the model reads for a piece.
-  String textOf(int piece) => _forModel(pack, pieces[piece].start, pieces[piece].end);
+  String textOf(int piece) =>
+      _forModel(meaningModel(model), _plain(pack, pieces[piece].start, pieces[piece].end));
 
   static final _stop = RegExp(r'[.;:!?…·؟؛۔׃]');
 
@@ -190,17 +191,29 @@ class MeaningIndex {
   }
 }
 
-String _forModel(Pack pack, int from, int to) =>
-    forMeaning(plainForMachine(pack.text(from, to), pack.info.language));
+String _plain(Pack pack, int from, int to) =>
+    plainForMachine(pack.text(from, to), pack.info.language);
 
-/// The model was trained with this word before each text.
-String forMeaning(String text) => 'query: ${text.trim()}';
+String _forModel(MeaningSearchModel model, String text) => '${model.prompt}${text.trim()}';
 
-/// The model to use for [text]: one for which it has been prepared, or else
-/// the best that is installed.
-Future<MeaningIndex?> openMeaning(MeaningLibrary library, Pack text) async {
+MeaningSearchModel meaningModel(String id) => meaningModels.firstWhere(
+  (m) => m.id == id,
+  orElse: () => throw UserError(
+    'There is no model "$id" for the search by meaning. There are: '
+    '${meaningModels.map((m) => m.id).join(', ')}',
+  ),
+);
+
+/// The state of [text] for [model]. Without it, one of the models for nearly
+/// all languages: one for which the text has been prepared, or else the best
+/// that is installed.
+Future<MeaningIndex?> openMeaning(MeaningLibrary library, Pack text, {String? model}) async {
   MeaningIndex? best;
+  if (model != null && !meaningModel(model).fits(text.info.language)) {
+    throw UserError('"$model" does not know the language of ${text.info.id}');
+  }
   for (final m in meaningModels) {
+    if (model == null ? m.languages.isNotEmpty : m.id != model) continue;
     final stored = await library.readDirections(text.info.id, m.id);
     if (stored == null && !library.installedModels.contains(m.id)) continue;
     final index = MeaningIndex.read(text, m.id, stored);
@@ -214,8 +227,7 @@ Future<MeaningIndex?> openMeaning(MeaningLibrary library, Pack text) async {
 /// the number of pieces done. The result is stored every now and then.
 Stream<int> prepareMeaning(MeaningLibrary library, MeaningIndex index) async* {
   if (index.complete) return;
-  final model = meaningModels.firstWhere((m) => m.id == index.model);
-  final encoder = await library.encoder(model);
+  final encoder = await library.encoder(meaningModel(index.model));
   Future<void> save() => library.writeDirections(index.pack.info.id, index.model, index.bytes);
   final clock = Stopwatch()..start();
   try {
@@ -236,14 +248,15 @@ Stream<int> prepareMeaning(MeaningLibrary library, MeaningIndex index) async* {
 
 /// What to look for: words of the user, or a place in a text.
 class Meaning {
-  Meaning.words(String words) : _text = forMeaning(words), pack = null, from = 0, to = 0;
+  Meaning.words(String words) : _text = words, pack = null, from = 0, to = 0;
 
-  Meaning.place(Pack this.pack, this.from, this.to) : _text = _forModel(pack, from, to);
+  Meaning.place(Pack this.pack, this.from, this.to) : _text = _plain(pack, from, to);
 
   final Pack? pack;
   final int from, to;
   final String _text;
   final _directions = <String, Float32List>{};
+  static final _hebrew = RegExp('[\u05D0-\u05EA]');
 
   /// The direction for [model]. A place in a prepared text needs no model.
   Future<Float32List> direction(MeaningLibrary library, String model) async =>
@@ -256,7 +269,12 @@ class Meaning {
         if (!library.installedModels.contains(model)) {
           throw UserError('This needs the model for the search by meaning');
         }
-        final encoder = await library.encoder(meaningModels.firstWhere((m) => m.id == model));
-        return encoder.encode([_text]).first;
+        final kind = meaningModel(model), language = pack?.info.language;
+        if (language == null
+            ? kind.languages.isNotEmpty && !_hebrew.hasMatch(_text)
+            : !kind.fits(language)) {
+          throw UserError('"$model" can only look for Hebrew');
+        }
+        return (await library.encoder(kind)).encode([_forModel(kind, _text)]).first;
       }();
 }

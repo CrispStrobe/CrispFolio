@@ -189,7 +189,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     final list = await _json('meaning.json');
     prepared = {
       for (final MapEntry(:key, :value) in (list ?? const {}).entries)
-        if (has(key)) key: (done: (value as List)[0] as int, of: value[1] as int),
+        if (has(key.split(' ').first)) key: (done: (value as List)[0] as int, of: value[1] as int),
     };
     notifyListeners();
   }
@@ -238,24 +238,27 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   Future<void> writeDirections(String text, String model, Uint8List bytes) =>
       _storage.write('$text.$model.meaning', bytes);
 
-  /// How much of a text can be searched by meaning.
+  /// How much of a text can be searched by meaning. See [preparation].
   Map<String, Prepared> prepared = {};
 
-  /// The text being prepared for that.
+  /// The key in [prepared] of a text, for a certain [model] if one is given.
+  static String preparation(String text, [String? model]) => model == null ? text : '$text $model';
+
+  /// The key of what is being prepared.
   String? preparing;
   bool _pause = false;
 
-  Future<void> prepare(String id) async {
+  Future<void> prepare(String id, {String? model}) async {
     if (preparing != null) return;
-    preparing = id;
+    final key = preparing = preparation(id, model);
     _pause = false;
     notifyListeners();
     try {
-      final index = await openMeaning(this, await open(id));
+      final index = await openMeaning(this, await open(id), model: model);
       if (index == null) throw UserError('This needs a model');
       final clock = Stopwatch()..start();
       await for (final done in prepareMeaning(this, index)) {
-        prepared[id] = (done: done, of: index.pieces.length);
+        prepared[key] = (done: done, of: index.pieces.length);
         notifyListeners();
         // The app may be closed at any time.
         if (clock.elapsed.inSeconds >= 30) {
@@ -264,7 +267,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
         }
         if (_pause || !has(id)) break;
       }
-      if (index.complete) prepared[id] = (done: index.done, of: index.done);
+      if (index.complete) prepared[key] = (done: index.done, of: index.done);
     } finally {
       preparing = null;
       await _savePrepared();
@@ -516,7 +519,9 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     for (final m in meaningModels) {
       await _storage.delete('$id.${m.id}.meaning');
     }
-    if (prepared.remove(id) != null) await _savePrepared();
+    final before = prepared.length;
+    prepared.removeWhere((key, _) => key.split(' ').first == id);
+    if (prepared.length < before) await _savePrepared();
     notifyListeners();
   }
 }

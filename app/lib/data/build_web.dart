@@ -69,7 +69,7 @@ class _BrowserModels implements ModelStore {
   /// page, and so do large models.
   @override
   bool canHold(LocalModel model) =>
-      (!model.convert || model.convertsInPassing) && model.native == null && model.megabytes < 200;
+      (!model.convert || model.convertsInPassing) && model.native == null && model.kept < 200;
 
   @override
   Future<Set<String>> installed() async {

@@ -14,11 +14,14 @@ typedef _Found = List<({Pack pack, List<MeaningHit> hits})>;
 
 /// Finds passages that mean something similar, in whichever language.
 class MeaningPage extends StatefulWidget {
-  const MeaningPage({super.key, this.pack, this.passage = 0});
+  const MeaningPage({super.key, this.pack, this.passage = 0, this.model});
 
   /// The passage to start from, if any.
   final Pack? pack;
   final int passage;
+
+  /// A model for certain languages, if it is to be used.
+  final String? model;
 
   @override
   State<MeaningPage> createState() => _MeaningPageState();
@@ -30,6 +33,7 @@ class _MeaningPageState extends State<MeaningPage> {
   Future<_Found>? _found;
   Object? _error;
   bool _asked = false;
+  late String? _model = widget.model;
 
   @override
   void didChangeDependencies() {
@@ -74,8 +78,9 @@ class _MeaningPageState extends State<MeaningPage> {
     await Future<void>.delayed(const Duration(milliseconds: 50));
     final out = <({Pack pack, List<MeaningHit> hits})>[];
     for (final info in _shelf.packs) {
-      if (!_shelf.prepared.containsKey(info.id)) continue;
-      final pack = await _shelf.open(info.id), index = await openMeaning(_shelf, pack);
+      if (!_shelf.prepared.containsKey(Shelf.preparation(info.id, _model))) continue;
+      final pack = await _shelf.open(info.id);
+      final index = await openMeaning(_shelf, pack, model: _model);
       if (index == null || index.done == 0) continue;
       final own = info.id == widget.pack?.info.id;
       final hits = index.nearest(
@@ -89,6 +94,8 @@ class _MeaningPageState extends State<MeaningPage> {
     return out;
   }
 
+  bool _fits(String language) => _model == null || meaningModel(_model!).fits(language);
+
   static double _top(({Pack pack, List<MeaningHit> hits}) t) =>
       t.hits.isEmpty ? -1 : t.hits.first.score;
 
@@ -98,9 +105,16 @@ class _MeaningPageState extends State<MeaningPage> {
     final pack = widget.pack, theme = Theme.of(context).textTheme;
     final texts = [
       for (final i in _shelf.items)
-        if (isText(i.info) && !Shelf.isMachine(i.info.id)) i.info,
+        if (isText(i.info) && !Shelf.isMachine(i.info.id) && _fits(i.info.language)) i.info,
     ];
-    final ready = meaningModels.any((m) => _shelf.installedModels.contains(m.id));
+    final here = [
+      for (final m in meaningModels)
+        if (_shelf.installedModels.contains(m.id)) m,
+    ];
+    final ready = here.any((m) => _model == null ? m.languages.isEmpty : m.id == _model);
+    final special = here.where(
+      (m) => m.languages.isNotEmpty && (pack == null || m.fits(pack.info.language)),
+    );
     return PageFrame(
       title: 'Search by meaning',
       children: [
@@ -139,6 +153,24 @@ class _MeaningPageState extends State<MeaningPage> {
           'words.',
           icon: Icons.info_outline,
         ),
+        if (special.isNotEmpty || _model != null)
+          DropdownButtonFormField<String?>(
+            initialValue: _model,
+            isExpanded: true,
+            decoration: const InputDecoration(labelText: 'Compare with'),
+            items: [
+              const DropdownMenuItem(child: Text('The model for all languages')),
+              for (final m in {...special, if (_model != null) meaningModel(_model!)})
+                DropdownMenuItem(value: m.id, child: Text(m.title)),
+            ],
+            onChanged: (id) {
+              setState(() {
+                _model = id;
+                _found = null;
+              });
+              _search();
+            },
+          ),
         if (_error != null) Message(explain(_error!), icon: Icons.error_outline),
         if (_found case final found?)
           Later<_Found>(
@@ -160,17 +192,18 @@ class _MeaningPageState extends State<MeaningPage> {
         if (texts.isEmpty) const Message('No texts installed yet. Download some under Texts.'),
         if (texts.isNotEmpty && !ready)
           for (final m in meaningModels.reversed)
-            if (_shelf.canHold(m))
+            if (_shelf.canHold(m) && (_model == null ? m.languages.isEmpty : m.id == _model))
               ModelOffer(m, _shelf.modelDownloads[m.id], () => _try(() => _shelf.getModel(m))),
         for (final info in texts)
-          if (ready || _shelf.prepared.containsKey(info.id))
+          if (Shelf.preparation(info.id, _model) case final key
+              when ready || _shelf.prepared.containsKey(key))
             _TextTile(
               info,
-              _shelf.prepared[info.id],
-              working: _shelf.preparing == info.id,
+              _shelf.prepared[key],
+              working: _shelf.preparing == key,
               onPrepare: ready && _shelf.preparing == null
                   ? () => _try(() async {
-                      await _shelf.prepare(info.id);
+                      await _shelf.prepare(info.id, model: _model);
                       if (mounted) _search();
                     })
                   : null,

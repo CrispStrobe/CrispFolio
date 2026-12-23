@@ -40,6 +40,9 @@ sealed class LocalModel {
   /// Whether it is converted as it arrives, without keeping what was loaded.
   bool get convertsInPassing => convert && this is! TranslationModel;
 
+  /// What it takes up once it is here.
+  int get kept => convert ? megabytes ~/ 4 : megabytes;
+
   /// The kind of model for the native library, if only that can run it.
   final String? native;
 }
@@ -88,7 +91,19 @@ class MeaningSearchModel extends LocalModel {
     required super.licence,
     required super.credit,
     required super.address,
+    super.convert,
+    this.languages = const {},
+    this.prompt = 'query: ',
   });
+
+  /// The languages it was made for. Empty means nearly all. A model for a few
+  /// languages is only used when it is asked for.
+  final Set<String> languages;
+
+  /// What it expects before each text, as in its training.
+  final String prompt;
+
+  bool fits(String language) => languages.isEmpty || languages.contains(language.split('-').first);
 }
 
 /// A model that finds the class, form and dictionary form of words.
@@ -134,6 +149,17 @@ const meaningModels = [
     address:
         'https://huggingface.co/cstr/multilingual-e5-small-GGUF/resolve/main/'
         'multilingual-e5-small-q8_0.gguf',
+  ),
+  MeaningSearchModel(
+    id: 'meaning-hebrew',
+    title: 'Parallel passages within the Hebrew Bible, by MiqraBERT',
+    megabytes: 504,
+    licence: 'Apache-2.0',
+    credit: 'MiqraBERT by David M. Smiley, Apache 2.0, based on AlephBERT',
+    address: 'https://huggingface.co/davidmsmiley/MiqraBERT/resolve/main',
+    convert: true,
+    languages: {'hbo', 'he', 'arc'},
+    prompt: '',
   ),
 ];
 

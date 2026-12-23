@@ -185,9 +185,11 @@ class _AidTile extends StatelessWidget {
       AidKind.search when here => (
         aid.title,
         'Search',
-        () =>
-            Navigator.of(context)
-                .push(MaterialPageRoute<void>(builder: (_) => MeaningPage(pack: pack))),
+        () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => MeaningPage(pack: pack, model: _special(aid.model)),
+          ),
+        ),
       ),
       _ => (aid.title, null, null),
     };
@@ -257,3 +259,7 @@ class _AidTile extends StatelessWidget {
   bool get _isAddition =>
       const {AidKind.words, AidKind.meanings, AidKind.analysis}.contains(aid.kind);
 }
+
+/// A model that only works for certain languages has to be chosen.
+String? _special(LocalModel? model) =>
+    model is MeaningSearchModel && model.languages.isNotEmpty ? model.id : null;

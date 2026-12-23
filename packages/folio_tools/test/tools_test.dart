@@ -356,6 +356,23 @@ void main() {
       expect(library.asked, 0);
     });
 
+    test('a model for certain languages is used when it is asked for', () async {
+      library.installedModels.add('meaning-hebrew');
+      await library.store(
+        importPlain('ויהי אור גדול\n\nויהי חשך גדול', info('he', 'hbo', 'plain')).pack.build(),
+      );
+      await call('prepare', {'text': 'he'});
+      await call('prepare', {'text': 'he', 'model': 'meaning-hebrew'});
+      expect(library.stored.keys, ['he meaning', 'he meaning-hebrew']);
+      expect(library.last, 'ויהי חשך גדול', reason: 'this model expects no word before the text');
+      Future<Object?> search(Map<String, Object?> what) =>
+          call('meaning', {'text': 'he', 'model': 'meaning-hebrew', ...what});
+      expect(refs((await search({'query': 'אור'}))! as Map<String, Object?>), hasLength(2));
+      await expectLater(search({'query': 'Licht'}), throwsA(isA<UserError>()));
+      await expectLater(search({'from': 'de', 'ref': '1'}), throwsA(isA<UserError>()));
+      await expectLater(search({'text': 'la', 'query': 'אור'}), throwsA(isA<UserError>()));
+    });
+
     test('goes on where it stopped', () async {
       final pack = await library.open('la');
       await prepareMeaning(library, (await openMeaning(library, pack))!).first;
@@ -396,6 +413,7 @@ class _Thoughts extends MemoryLibrary implements MeaningLibrary, Encoder {
 
   final stored = <String, Uint8List>{};
   var asked = 0;
+  String? last;
 
   @override
   final installedModels = {'meaning'};
@@ -414,6 +432,7 @@ class _Thoughts extends MemoryLibrary implements MeaningLibrary, Encoder {
   Stream<Float32List> encode(List<String> texts) async* {
     for (final t in texts) {
       asked++;
+      last = t;
       final light = RegExp('lux|Licht').hasMatch(t), latin = RegExp('lux|nox').hasMatch(t);
       yield toLength1(Float32List.fromList([light ? 1 : 0, light ? 0 : 1, latin ? 9 : 0, 2]));
     }
