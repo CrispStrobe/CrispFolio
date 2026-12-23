@@ -68,6 +68,10 @@ That matters: of 200 verses of the Qur'an, the small model put the right one of 
 German verses first for 15 % without it and for 73 % with it; Vulgate to Luther 83 %,
 Hebrew 72 %, Greek New Testament 73 %, Septuagint 62 %. `multilingual-e5-base` reaches
 86 to 92 %. Topics of one or two words give far weaker results than sentences.
+MiqraBERT, a model for the Hebrew Bible alone, was tried and is not offered: for 724 verses with
+a known parallel (such as 2 Kings 18 and Isaiah 36) it put the right verse of the other book
+first for 95 %, the small model for 97 %, and where fewer than 40 % of the words are shared, 74 %
+against 82 %. `MeaningModel` can read models of its kind (WordPiece).
 
 ## Translations
 
