@@ -12,19 +12,15 @@ Open tasks only.
 4. **App languages**: German first; all wording is English so far.
 5. **App reading aids**: bookmarks and own notes, and handing a passage to
    other apps.
-6. **Parallel passages**: for a passage or a whole text, list the places in all
-   other texts that share rare words or lemmas close together. Finds quotations
-   and allusions nobody marked, such as the Bible in Cusanus.
-7. **Lemmas for texts without analysis**: Latin first, then Greek, Arabic and older
-   German, marked as automatic (`guess`). Needs a word list with a fitting licence.
-8. **Word statistics**: words that often stand together, frequencies by book or
-   text, and results sorted by relevance instead of only by place.
-9. **Search by meaning across languages**: today only through glosses and Strong
-   numbers. Try a small multilingual model on the device, as an optional download;
-   show its results apart from exact ones.
-10. **Versification**: map Hebrew, Greek and English numbers with STEPBible's
-   TVTMS table, so that `compare` is right in Psalms and Jeremiah, and Swete's 2 Esdras
-   appears as Ezra and Nehemiah.
+6. **Translations**: try the word links against the Ugarit samples for Greek and Latin;
+   link words from phrases, not only from single words.
+7. **Search by meaning**: finished directions for the public domain Bibles as a download,
+   since a Bible takes 15 to 40 minutes on a computer. Better results for topics of one or
+   two words.
+8. **Native engines in the app**: build CrispASR and CrispEmbed into the apps for phones
+   and computers, for faster work and larger models.
+9. **Dictionary forms by context**: *quod*, *quam*, *cum* depend on the sentence.
+10. **Septuagint**: Swete's 2 Esdras should appear as Ezra and Nehemiah.
 11. **Perseus catalogue**: list texts by CTS address and import on request;
    treebanks as extra layers.
 12. **Variants**: SBLGNT apparatus, then live readings from the Münster NTVMR.

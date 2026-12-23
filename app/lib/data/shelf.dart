@@ -221,9 +221,15 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     try {
       final index = await openMeaning(this, await open(id));
       if (index == null) throw UserError('This needs a model');
+      final clock = Stopwatch()..start();
       await for (final done in prepareMeaning(this, index)) {
         prepared[id] = (done: done, of: index.pieces.length);
         notifyListeners();
+        // The app may be closed at any time.
+        if (clock.elapsed.inSeconds >= 30) {
+          await _savePrepared();
+          clock.reset();
+        }
         if (_pause || !has(id)) break;
       }
       if (index.complete) prepared[id] = (done: index.done, of: index.done);
@@ -241,6 +247,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   });
 
   static String machineId(String source, String target) => '$source-$target-machine';
+  static bool isMachine(String id) => id.endsWith('-machine');
 
   /// Translates [passages] of [source] and adds them to its machine
   /// translation, which grows as the work goes on.

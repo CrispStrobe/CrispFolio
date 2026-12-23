@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:folio_import/folio_import.dart' show catalogue, fromMirror, mirrorName;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
@@ -9,8 +10,26 @@ import 'build.dart';
 import 'storage.dart';
 
 /// Browsers have no isolates: the page stands still while a pack is built.
-Future<Built> downloadPack(String id, void Function(int bytes) onBytes) =>
-    buildFromCatalogue(id, onBytes);
+Future<Built> downloadPack(String id, void Function(int bytes) onBytes) {
+  final closed = catalogue.any((e) => e.closedToBrowsers && e.info().id == id);
+  return buildFromCatalogue(id, onBytes, client: closed ? _Mirror() : null);
+}
+
+/// Fetches sources from this site whose own servers refuse web pages.
+class _Mirror extends http.BaseClient {
+  final _client = http.Client();
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    final answer = await _client.get(Uri.base.resolve('sources/${mirrorName(request.url)}'));
+    final ok = answer.statusCode == 200;
+    final bytes = ok ? fromMirror(request.url, answer.bodyBytes) : answer.bodyBytes;
+    return http.StreamedResponse(Stream.value(bytes), answer.statusCode);
+  }
+
+  @override
+  void close() => _client.close();
+}
 
 /// Links the words of a translation to its source and gives the new pack. The
 /// work is cut into pieces, with time for the page between them.

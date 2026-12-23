@@ -7,8 +7,24 @@ tables of TUSTEP, Copyright (c) 2011, Eberhard Karls Universität Tübingen,
 Zentrum für Datenverarbeitung, under the revised BSD licence in
 packages/folio_import/lib/LICENSE-TUSTEP.txt.
 
+packages/folio_core/lib/src/numbering.g.dart is generated from the versification
+tables of sillsdev/machine.py, Copyright (c) SIL Global, under the MIT licence
+in packages/folio_core/lib/LICENSE-SIL.txt.
+
+The tokenizer and the model converter in packages/folio_translate follow
+CrispASR, and its matrix kernel onnx_runtime_dart, by the owner of this project,
+who has licensed these parts under the licence of this repository.
+
 Texts and dictionaries are not part of this repository. Each pack carries the
 credit line and licence of its source; see docs/SOURCES.md.
+
+The web site carries unchanged copies of public domain sources from eBible.org
+and bereanbible.com, because these servers refuse requests from web pages.
+
+Models are not part of this repository or of the app either. The user can
+download them; the app shows the credit of each:
+Opus-MT and OPUS-MT tc-bible-big by Helsinki-NLP (CC BY 4.0, Apache 2.0),
+MADLAD-400 by Google (Apache 2.0), multilingual-e5 by Microsoft (MIT).
 
 The app includes these fonts, unmodified, under the SIL Open Font License 1.1.
 Their licences are beside them in app/assets/fonts:

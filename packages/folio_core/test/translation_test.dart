@@ -393,4 +393,24 @@ void main() {
       expect(WordStatistics.characteristic(text, [other]).map((w) => w.word), contains('magnum'));
     });
   });
+
+  test('a word that comes twice in a row renders two words', () {
+    Pack numbered(String id, String language, String text, String numbers) => pack(
+      info(id, language),
+      {'MAT.1.2': text},
+      layers: {
+        for (final (i, n) in numbers.split(' ').indexed) i: {'strong': n},
+      },
+    );
+    final source = numbered('a', 'grc', 'ἐγέννησεν Ἰσαάκ Ἰσαὰκ ἐγέννησεν', 'G1 G2 G2 G1');
+    final translation = numbered('b', 'de', 'zeugte Isaak. Isaak zeugte', 'G1 G2 G2 G1');
+    expect(linksInNumbers(source, translation, 0), [
+      [0], [1], [2], [3], //
+    ]);
+    // But two words for one stay together.
+    final two = numbered('c', 'de', 'hat gezeugt Isaak und', 'G1 G1 G2 G9');
+    expect(linksInNumbers(source, two, 0).take(2), [
+      [0], [0], //
+    ]);
+  });
 }

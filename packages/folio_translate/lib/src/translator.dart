@@ -50,9 +50,11 @@ class DartEncoder implements Encoder {
   @override
   Stream<Float32List> encode(List<String> texts) async* {
     for (final text in texts) {
-      yield model.vector(text);
-      // Lets other work in between: browsers have no isolates.
-      await Future<void>.delayed(Duration.zero);
+      for (final direction in model.steps(text)) {
+        if (direction != null) yield direction;
+        // Lets other work in between: browsers have no isolates.
+        await Future<void>.delayed(Duration.zero);
+      }
     }
   }
 }

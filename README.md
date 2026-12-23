@@ -1,7 +1,7 @@
 # CrispFolio
 
-Read, search and check classical texts: biblical, Greek, Latin, Hebrew, Arabic,
-Persian and German. Free software (MIT), in pure Dart.
+Read, search, compare and translate classical texts: biblical, Greek, Latin,
+Hebrew, Arabic, Persian and German. Free software (MIT), in pure Dart.
 
 The web app: <https://crispstrobe.github.io/CrispFolio/>
 
@@ -43,6 +43,38 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 ./folio woerterbuch Vernunft                 # Grimm, through Wörterbuchnetz
 ```
 
+### Translations
+
+```sh
+./folio align sblgnt luther                  # which word renders which
+./folio interlinear sblgnt Joh 1,1 --with=luther
+./folio get arabic-german                    # a model, 87 MB
+./folio translate quran 1 --to=de            # on this computer, nothing is sent
+```
+
+Links between words come from the edition where it has them (Strong's numbers, the
+Berean tables). Elsewhere a program works them out, also between texts that are divided
+differently; doubtful links carry a question mark.
+
+### Finding connections
+
+```sh
+./folio get latin-forms && ./folio lemmas aeneid     # dictionary forms for a text without
+./folio parallels sblgnt --with=lxx-swete            # unmarked quotations
+./folio words sblgnt --query=lemma:πιστις            # where, and next to which words
+./folio words sblgnt --within=Heb                    # what is characteristic of Hebrews
+./folio get meaning && ./folio prepare munqidh       # search by meaning, a model of 132 MB
+./folio meaning munqidh 'Die Propheten sind Ärzte der Herzen'
+```
+
+The search by meaning works across languages. It gives hints, not evidence, and its
+results are never mixed with those of an exact search.
+
+`$CRISPASR_LIBRARY` and `$CRISPEMBED_LIBRARY` may name the native libraries of
+[CrispASR](https://github.com/CrispStrobe/CrispASR) and
+[CrispEmbed](https://github.com/CrispStrobe/CrispEmbed), which translate and prepare
+texts faster and run larger models. Without them, engines in Dart do the work.
+
 ### Your own texts
 
 TEI P5, TUSTEP files, OpenITI mARkdown and plain text become packs:
@@ -76,8 +108,9 @@ TEI P5, TUSTEP files, OpenITI mARkdown and plain text become packs:
 
 | Package | Contents |
 |---|---|
-| `folio_core` | Packs, references, folding, search, quotation check. No dependencies, no `dart:io`. |
+| `folio_core` | Packs, references, folding, search, quotation check, linking of translations, parallels, lemmas, statistics. No dependencies, no `dart:io`. |
 | `folio_import` | Importers and the catalogue of sources. |
+| `folio_translate` | Engines for translation and for search by meaning, in Dart and through native libraries. |
 | `folio_tools` | One command registry, used by the command line, MCP and the app. |
 | `app` | The Flutter app. Outside the pub workspace, so that the packages need no Flutter. |
 

@@ -390,6 +390,7 @@ void main() {
     expect(made.passageText(0), 'Wort Wort');
     expect(made.info.edition, contains('not checked'));
     expect(find.textContaining('Wort', findRichText: true), findsWidgets);
+    expect(find.textContaining('Translated by a machine'), findsOneWidget);
     // More of the text joins what is there.
     await shelf.translateInto('gnt', models.last, 'de', [79]);
     expect((await shelf.open(id)).passageCount, 80);

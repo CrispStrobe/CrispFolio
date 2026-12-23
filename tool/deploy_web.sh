@@ -16,6 +16,10 @@ rm "$site/index.html.bak"
 grep -q '<base href="./">' "$site/index.html"
 # Debug symbols, and engines that only builds with --wasm load.
 find "$site/canvaskit" \( -name '*.symbols' -o -name 'skwasm*' -o -name 'wimp*' \) -delete
+# Public domain sources whose own servers refuse web pages. Copies are kept, so
+# that they are downloaded only once.
+root=$PWD
+(cd packages/folio_tools && dart run tool/mirror.dart "$root/$site/sources" "$root/.dart_tool/sources")
 touch "$site/.nojekyll"   # serve the files as they are
 [ "${1:-}" = --build ] && exit
 

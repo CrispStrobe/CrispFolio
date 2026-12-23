@@ -367,6 +367,8 @@ class _ReaderState extends State<_Reader> {
             progress: beside == null ? null : shelf.linking[(_info.id, beside.info.id)],
             onLink: _linkWords,
           ),
+        if (Shelf.isMachine(_info.id) || beside != null && Shelf.isMachine(beside.info.id))
+          const _MachineNote(),
         Expanded(child: list),
       ],
     );
@@ -404,7 +406,7 @@ class _ReaderState extends State<_Reader> {
               for (final (id, title) in [
                 ('', 'Only this text'),
                 for (final p in others)
-                  (p.id, p.id.endsWith('-machine') ? '${p.title} (machine translation)' : p.title),
+                  (p.id, Shelf.isMachine(p.id) ? '${p.title} (machine translation)' : p.title),
                 (_machine, 'Translate by machine…'),
               ])
                 PopupMenuItem(
@@ -706,6 +708,25 @@ class _RowState extends State<_Row> {
           ),
         );
       },
+    );
+  }
+}
+
+/// Keeps readers from taking a machine translation for a printed one.
+class _MachineNote extends StatelessWidget {
+  const _MachineNote();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      width: double.infinity,
+      color: theme.colorScheme.errorContainer,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      child: Text(
+        'Translated by a machine, not checked by anyone. Do not quote it.',
+        style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onErrorContainer),
+      ),
     );
   }
 }

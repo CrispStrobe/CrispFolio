@@ -2,6 +2,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'gguf.dart';
+import 'kernel.dart';
 import 'layers.dart';
 import 'tokenizer.dart';
 
@@ -36,10 +37,10 @@ class MarianModel {
       final other => throw FormatException('Activation "$other" is not supported'),
     };
     _embedding = matrix('shared.embed.weight');
-    _bias = matrix('final_logits_bias').toList();
-    if (fast) _embedding.expand();
+    final kernel = fast ? Kernel() : null;
+    _likeness = Linear(_embedding, matrix('final_logits_bias').toList(), kernel: kernel);
     Linear linear(String name) =>
-        Linear(matrix('$name.weight'), matrix('$name.bias').toList(), fast: fast);
+        Linear(matrix('$name.weight'), matrix('$name.bias').toList(), kernel: kernel);
 
     LayerNorm norm(String name) =>
         LayerNorm(matrix('$name.weight').toList(), matrix('$name.bias').toList());
@@ -81,7 +82,9 @@ class MarianModel {
   late final double _scale;
   late final double Function(double x) _activation;
   late final Matrix _embedding;
-  late final Float32List _bias;
+
+  /// How well a state fits each piece.
+  late final Linear _likeness;
   final _encoder = <_Layer>[], _decoder = <_Layer>[];
 
   /// Translates one sentence with [beams] candidates at a time. Each step gives
@@ -213,7 +216,7 @@ class MarianModel {
   }) {
     final out = Float32List(n * _size), width = _size ~/ _heads, quads = width ~/ 4;
     final root = 1 / sqrt(width), share = 1 / (_heads * _decoder.length);
-    final q4 = Float32x4List.sublistView(queries), o4 = Float32x4List.sublistView(out);
+    final q4 = quadsOf(queries), o4 = quadsOf(out);
     for (var q = 0; q < n; q++) {
       final blocks = past(q);
       final total = blocks.fold(0, (sum, b) => sum + b.$3);
@@ -222,7 +225,7 @@ class MarianModel {
         final qAt = (q * _size + h * width) ~/ 4;
         var place = 0, top = double.negativeInfinity;
         for (final (keys, _, count) in blocks) {
-          final k4 = Float32x4List.sublistView(keys);
+          final k4 = quadsOf(keys);
           for (var i = 0; i < count; i++) {
             final w = dot(q4, qAt, k4, (i * _size + h * width) ~/ 4, quads) * root;
             weights[place++] = w;
@@ -235,13 +238,10 @@ class MarianModel {
         }
         place = 0;
         for (final (_, values, count) in blocks) {
-          final v4 = Float32x4List.sublistView(values);
+          final v4 = quadsOf(values);
           for (var i = 0; i < count; i++) {
-            final w = weights[place] / sum, by = Float32x4.splat(w);
-            final from = (i * _size + h * width) ~/ 4;
-            for (var j = 0; j < quads; j++) {
-              o4[qAt + j] += v4[from + j] * by;
-            }
+            final w = weights[place] / sum;
+            addScaled(o4, qAt, v4, (i * _size + h * width) ~/ 4, w, quads);
             if (looked != null) looked[q][place] += w * share;
             place++;
           }
@@ -261,8 +261,10 @@ class MarianModel {
 
   /// The logarithm of the probability of every piece, for each of [n] states.
   List<Float32List> _scores(Float32List x, int n) {
-    final out = List.generate(n, (_) => Float32List(_embedding.rows));
-    multiply(_embedding, _bias, x, n, out);
+    final all = _likeness(x, n), size = _embedding.rows;
+    final out = [
+      for (var i = 0; i < n; i++) Float32List.sublistView(all, i * size, (i + 1) * size),
+    ];
     for (final scores in out) {
       scores[_pad] = double.negativeInfinity;
       final top = scores.reduce(max);

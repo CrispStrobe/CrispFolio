@@ -96,30 +96,7 @@ class Matrix {
   late final int _rowBytes;
   late final _signed = Int8List.sublistView(_bytes);
 
-  Float32x4List? _expanded;
-
-  /// Keeps all numbers ready. Takes four bytes for each, and saves time.
-  void expand() {
-    if (_expanded != null || columns % 4 != 0) return;
-    final all = Float32List(rows * columns);
-    for (var r = 0; r < rows; r++) {
-      read(r, Float32List.sublistView(all, r * columns, (r + 1) * columns));
-    }
-    _expanded = Float32x4List.sublistView(all);
-  }
-
-  late final _buffer = Float32List(columns);
-  late final _buffer4 = Float32x4List.sublistView(_buffer);
-
-  /// Four numbers at a time, with row [r] starting at [startOf].
-  Float32x4List row(int r) {
-    if (_expanded case final all?) return all;
-    read(r, _buffer);
-    return _buffer4;
-  }
-
-  int startOf(int r) => _expanded == null ? 0 : r * (columns ~/ 4);
-
+  /// Unpacks row [r] to [out].
   void read(int r, Float32List out) {
     var at = _start + r * _rowBytes;
     switch (_type) {

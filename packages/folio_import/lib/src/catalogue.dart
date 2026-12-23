@@ -34,6 +34,17 @@ class _Loader {
   }
 }
 
+/// The file beside the web app that stands in for the source at [address].
+String mirrorName(Uri address) => '${address.pathSegments.last}${_isZip(address) ? '' : '.gz'}';
+
+bool _isZip(Uri address) => address.path.endsWith('.zip');
+
+/// The contents of such a file for the source [bytes], and back.
+Uint8List toMirror(Uri address, Uint8List bytes) =>
+    _isZip(address) ? bytes : GZipEncoder().encodeBytes(bytes);
+Uint8List fromMirror(Uri address, Uint8List bytes) =>
+    _isZip(address) ? bytes : GZipDecoder().decodeBytes(bytes);
+
 /// A text the tools can download and turn into a pack.
 class CatalogueEntry {
   CatalogueEntry(this.megabytes, this.info, this._build, {this.closedToBrowsers = false});
@@ -42,7 +53,8 @@ class CatalogueEntry {
   final int megabytes;
 
   /// Whether the publisher's server refuses requests from web pages. The web
-  /// app then needs a finished pack beside it, which the licence must allow.
+  /// app then needs a copy of the source beside it, see [mirrorName], which the
+  /// licence must allow.
   final bool closedToBrowsers;
 
   /// Creates a fresh description, because each build records its own revision.

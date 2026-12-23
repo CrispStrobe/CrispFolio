@@ -2,6 +2,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'gguf.dart';
+import 'kernel.dart';
 import 'layers.dart';
 import 'tokenizer.dart';
 
@@ -34,8 +35,9 @@ class MeaningModel {
     }
     LayerNorm norm(String name) =>
         LayerNorm(matrix('$name.weight').toList(), matrix('$name.bias').toList(), least: least);
+    final kernel = Kernel();
     Linear linear(String name) =>
-        Linear(matrix('$name.weight'), matrix('$name.bias').toList(), fast: true);
+        Linear(matrix('$name.weight'), matrix('$name.bias').toList(), kernel: kernel);
     _words = matrix('token_embd.weight');
     _positions = matrix('position_embd.weight');
     _kind = Float32List(size);
@@ -91,7 +93,11 @@ class MeaningModel {
   }
 
   /// The direction of [text], of length 1.
-  Float32List vector(String text) {
+  Float32List vector(String text) => steps(text).last!;
+
+  /// The same in small steps, so that a page can stay responsive. The last one
+  /// gives the direction, the others null.
+  Iterable<Float32List?> steps(String text) sync* {
     final ids = encode(text), n = ids.length;
     var x = Float32List(n * size);
     final word = Float32List(size), place = Float32List(size);
@@ -111,19 +117,20 @@ class MeaningModel {
         wide[i] = _gelu(wide[i]);
       }
       x = layer.forwarded.add(x, layer.down(wide, n), n);
+      yield null;
     }
     final out = Float32List(size);
     for (var i = 0; i < x.length; i++) {
       out[i % size] += x[i];
     }
-    return toLength1(out);
+    yield toLength1(out);
   }
 
   Float32List _attend(Float32List q, Float32List k, Float32List v, int n) {
     final out = Float32List(n * size), width = size ~/ _heads, quads = width ~/ 4;
     final root = 1 / sqrt(width), weights = Float64List(n);
-    final q4 = Float32x4List.sublistView(q), k4 = Float32x4List.sublistView(k);
-    final v4 = Float32x4List.sublistView(v), o4 = Float32x4List.sublistView(out);
+    final q4 = quadsOf(q), k4 = quadsOf(k);
+    final v4 = quadsOf(v), o4 = quadsOf(out);
     for (var h = 0; h < _heads; h++) {
       for (var i = 0; i < n; i++) {
         final at = (i * size + h * width) ~/ 4;
@@ -137,10 +144,7 @@ class MeaningModel {
           sum += weights[j] = exp(weights[j] - top);
         }
         for (var j = 0; j < n; j++) {
-          final by = Float32x4.splat(weights[j] / sum), from = (j * size + h * width) ~/ 4;
-          for (var c = 0; c < quads; c++) {
-            o4[at + c] += v4[from + c] * by;
-          }
+          addScaled(o4, at, v4, (j * size + h * width) ~/ 4, weights[j] / sum, quads);
         }
       }
     }

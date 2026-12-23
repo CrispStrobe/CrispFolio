@@ -46,6 +46,7 @@ flutter:
     - assets/fonts/OFL-notoserifhebrew.txt
     - assets/fonts/OFL-scheherazadenew.txt
     - packages/folio_import/LICENSE-TUSTEP.txt
+    - packages/folio_core/LICENSE-SIL.txt
   fonts:
     - family: Alegreya Sans
       fonts:

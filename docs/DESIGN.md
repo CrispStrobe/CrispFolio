@@ -43,6 +43,43 @@ habits (`similar.dart`) that turn `iusticia` and `iustitia` into the same key.
 `~1` and `~2` also allow that many wrong letters. The keys are worked out from the
 list of distinct forms at the first such search, so packs stay as they are.
 
+`byRelevance` sorts by BM25: short passages with many of the rarer words first.
+Word statistics use the log-likelihood ratio (Dunning 1993) and leave out what
+chance explains once in a hundred cases or more.
+
+**Parallels** (`parallels.dart`): clusters of shared uncommon words, weighted by rarity
+and closeness, an idea of Tesserae. Of 30 well-known quotations of the Septuagint in
+the New Testament all were found, 28 among the first 500 of the list.
+
+**Dictionary forms** (`lemmatizer.dart`) are learnt from analysed texts: a form gets the
+word it was seen for most often, unknown forms are taken apart by learnt endings, Latin
+`-que` and Arabic prefixes split off. Words right on texts that were not used for learning:
+Latin 91 % (Dante's treatises 87 %), Greek 84 %, Arabic 94 %, German 95 %, Persian 96 %.
+The test texts are mostly of the same kind as those learnt from, so expect less elsewhere.
+
+**Search by meaning** (`meaning.dart`): an encoder turns passages into directions. All
+passages of a language point much the same way, so the average of the text is subtracted.
+That matters: of 200 verses of the Qur'an, the small model put the right one of 200
+German verses first for 15 % without it and for 73 % with it; Vulgate to Luther 83 %,
+Hebrew 72 %, Greek New Testament 73 %, Septuagint 62 %. `multilingual-e5-base` reaches
+86 to 92 %. Topics of one or two words give far weaker results than sentences.
+
+## Translations
+
+- A translation is a pack of its own. The layer `link:<source>` holds, for each word, the
+  numbers of the words in the source passage, with `?` where a program was unsure.
+  Editions with Strong's numbers on both sides need no stored links.
+- `TranslationLinks` learns word pairs from the two texts and from other linked
+  translations. If the texts are divided differently, `TextMatcher` first matches
+  sentences by length, names and learnt words. With the verse numbers of a Bible hidden,
+  86 to 98 % of the words came back into the right verse; where parts are missing it gets
+  worse, and the result says whether it can be relied on.
+- Verse numbers: `PackInfo.numbering` names the way of counting, and `alongside` finds
+  the same verse in an edition that counts differently.
+- Machine translation runs on the device. A model gets one sentence at a time. Models that
+  know a language only from Bibles are offered for Bibles alone: given Plato, they make up
+  verses.
+
 ## References
 
 `bible` (USFM codes; English and German names are understood), `lexicon`

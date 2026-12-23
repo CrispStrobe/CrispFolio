@@ -175,6 +175,8 @@ List<TextLink> _byNumber(Pack source, Pack translation, int passage) {
   ];
 }
 
+final _sentenceEnd = RegExp(r'[.;:?!·]');
+
 List<int> _tokensAlongside(Pack pack, int passage, Pack other) => [
   for (final p in alongside(pack, passage, other))
     for (var t = other.start(p); t < other.end(p); t++) t,
@@ -192,12 +194,23 @@ List<List<int>> linksInNumbers(Pack source, Pack translation, int passage) {
     }
   }
   final start = translation.start(passage), end = translation.end(passage);
-  // Neighbours with one number render one word together.
+  // Neighbours with one number render one word together, unless the same word
+  // stands there twice or a sentence ends between them: "zeugte Isaak. Isaak
+  // zeugte".
+  final forms = translation.layer('form')!, after = translation.layer('after')!;
+  bool apart(int from, int t) {
+    if (_sentenceEnd.hasMatch(after.value(t - 1))) return true;
+    for (var u = from; u < t; u++) {
+      if (forms.id(u) == forms.id(t)) return true;
+    }
+    return false;
+  }
+
   final here = <String, List<({int from, int to})>>{};
   for (var t = start; t < end;) {
     final n = numbered.value(t);
     var to = t + 1;
-    while (to < end && n.isNotEmpty && numbered.value(to) == n) {
+    while (to < end && n.isNotEmpty && numbered.value(to) == n && !apart(t, to)) {
       to++;
     }
     if (there.containsKey(n)) here.putIfAbsent(n, () => []).add((from: t, to: to));

@@ -60,7 +60,8 @@ String _usage() {
     '  mcp\n      Serves these commands to an assistant over standard input and output.',
     '',
     'Add --json for machine-readable output. Packs are in \$FOLIO_HOME or ~/.crispfolio.',
-    '\$CRISPASR_LIBRARY can name the native library of CrispASR for faster translation.',
+    '\$CRISPASR_LIBRARY can name the native library of CrispASR for faster translation,',
+    '\$CRISPEMBED_LIBRARY that of CrispEmbed for the search by meaning.',
   ];
   return lines.join('\n');
 }

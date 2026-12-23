@@ -15,7 +15,33 @@ Checked in December 2026 against the publishers' own statements.
 | `masnavi-1` | Ganjoor | CC BY-NC-SA 4.0 | |
 | `munqidh` | OpenITI | CC BY-NC-SA 4.0 | |
 
+| `bsb` | Berean Standard Bible, tables | Public domain | Every word linked to the Hebrew, Aramaic or Greek one |
+| `luther`, `kjv`, `reina-valera` | eBible.org | Public domain | With Strong's numbers, usable as word links |
+| `elberfelder`, `kautzsch`, `ylt`, `douay`, `vulgata`, `brenton`, `segond`, `vandyck`, `persian-bible` | eBible.org | Public domain | No word links; Segond's Strong's numbers are unreliable and left out |
+| `quran` | Tanzil, from risan/quran-json | CC BY 3.0 | Unchanged, with a link to tanzil.net |
+| `pickthall`, `rodwell` | risan/quran-json | Public domain | |
+| `bubenheim` | QuranEnc.com | Own terms | Unchanged, with credit and version |
+| `latin-forms` | Universal Dependencies: ITTB, PROIEL | CC BY-NC-SA 3.0 | Only word forms with their counts |
+| `greek-forms` | Universal Dependencies: PROIEL, Perseus | CC BY-NC-SA 3.0, 2.5 | |
+| `arabic-forms` | Universal Dependencies: PADT | CC BY-NC-SA 3.0 | |
+| `persian-forms`, `german-forms` | Universal Dependencies: Seraji, GSD | CC BY-SA 4.0 | |
+
+## Word-aligned translations
+
+What can be had with an open licence:
+
+- **Bible**: the Berean tables (English, public domain), MACULA glosses (CC BY 4.0),
+  STEPBible TAGNT and TAHOT (CC BY 4.0), Strong's numbers in Luther 1912, KJV and
+  Reina-Valera 1909 (public domain), Clear-Bible/Alignments (CC BY 4.0; no German).
+- **Qur'an**: word by word in Tajik, Russian and Persian (SakinaDevGroup/quran-data). For
+  English and German no data with a clear licence was found, so our own aligner does it.
+- **Greek and Latin classics**: only small samples made for testing (Ugarit, CC BY-SA 4.0).
+- **Rumi, Ghazali, Cusanus**: nothing found.
+
 ## Left out on purpose
+
+- **UniMorph** word lists (CC BY-SA 3.0): with the treebanks at hand they
+  improve less than one word in a hundred.
 
 - **STEPBible TBESH** (brief Hebrew lexicon): the file says that its
   definitions come from Online Bible and that permission is needed.

@@ -24,6 +24,9 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks([
       'TUSTEP (character table)',
     ], await rootBundle.loadString('packages/folio_import/LICENSE-TUSTEP.txt'));
+    yield LicenseEntryWithLineBreaks([
+      'machine.py (verse numbering)',
+    ], await rootBundle.loadString('packages/folio_core/LICENSE-SIL.txt'));
   });
   final shelf = Shelf(await openStorage());
   await shelf.load();

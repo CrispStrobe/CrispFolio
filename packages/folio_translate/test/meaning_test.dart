@@ -3,6 +3,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:folio_translate/folio_translate.dart';
+import 'package:folio_translate/src/kernel.dart';
 import 'package:folio_translate/src/layers.dart';
 import 'package:test/test.dart';
 
@@ -85,7 +86,7 @@ void main() {
       final x = file.matrices['x']!.toList();
       for (final n in [1, 3, 5, 7]) {
         final part = Float32List.fromList(x.sublist(0, n * columns));
-        final plain = Linear(m, bias)(part, n), fast = Linear(m, bias, fast: true)(part, n);
+        final plain = Linear(m, bias)(part, n), fast = Linear(m, bias, kernel: Kernel())(part, n);
         // And both as in the textbook.
         final w = m.toList();
         for (var i = 0; i < n * rows; i++) {
