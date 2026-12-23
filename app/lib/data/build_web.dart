@@ -60,9 +60,13 @@ class _BrowserModels implements ModelStore {
   static String _name(String id) => 'model-$id.gguf';
 
   /// Converting a model takes more memory than browsers give a page, and so do
-  /// large models.
+  /// large models. Some servers refuse web pages.
   @override
-  bool canHold(LocalModel model) => !model.convert && model.native == null && model.megabytes < 200;
+  bool canHold(LocalModel model) =>
+      !model.convert &&
+      model.native == null &&
+      model.megabytes < 200 &&
+      !(model is AnalysisModel && model.closedToBrowsers);
 
   @override
   Future<Set<String>> installed() async {

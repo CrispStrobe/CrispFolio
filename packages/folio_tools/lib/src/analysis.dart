@@ -21,6 +21,18 @@ const analysisModels = [
         '$_spacy/chcaa/grc_odycy_joint_sm/resolve/main/grc_odycy_joint_sm-any-py3-none-any.whl',
   ),
   AnalysisModel(
+    id: 'words-grc-nt',
+    title: 'greCy, Greek like that of the New Testament and Herodotus',
+    megabytes: 66,
+    language: 'grc',
+    licence: 'MIT',
+    credit: 'greCy (grc_proiel_sm) by Jacobo Myerston, MIT, from the PROIEL treebank',
+    address:
+        'https://github.com/CrispStrobe/greCy/releases/download/v1.0-models/'
+        'grc_proiel_sm-0.0.0-py3-none-any.whl',
+    closedToBrowsers: true,
+  ),
+  AnalysisModel(
     id: 'words-la',
     title: 'LatinCy, Latin of all periods',
     megabytes: 19,
@@ -58,14 +70,20 @@ const analysisModels = [
   ),
 ];
 
-/// The model that analyses words of the language of [text], if there is one.
-AnalysisModel? analysisFor(PackInfo text) =>
-    analysisModels.where((m) => m.language == text.language.split('-').first).firstOrNull;
+/// The models that analyse words of the language of [text], the best first.
+List<AnalysisModel> analysisFor(PackInfo text) => [
+  for (final m in analysisModels)
+    if (m.language == text.language.split('-').first) m,
+];
 
 const _by = 'A program analysed the words: ';
 
 /// Whether [text] has dictionary forms that people have checked.
 bool hasCheckedLemmas(Pack text) => text.layerNames.contains('lemma') && !isGuessed(text.info);
+
+/// Whether [model] analysed the words of [text].
+bool isAnalysedBy(PackInfo text, LocalModel model) =>
+    text.notes.any((n) => n.startsWith('$_by${model.credit}'));
 
 /// Whether a program made the dictionary forms of a text.
 bool isGuessed(PackInfo text) => text.notes.any((n) => n == lemmaNote || n.startsWith(_by));
@@ -125,14 +143,16 @@ class TextAnalysis {
     final pipeline = SpacyPipeline(model);
     yield (0, null);
     final words = text.layer('text')!, after = text.layer('after')!;
-    final withV = _writesV();
+    final withV = _writesV(), greCy = pipeline.name.startsWith('grc_proiel');
     var at = from;
     while (at < to) {
       final given = <String>[], spaces = <bool>[], begins = <bool?>[], tokens = <int>[];
       var t = at;
       while (t < to) {
         begins.add(t == at || _starts.contains(t) ? true : null);
-        given.add(words.value(t));
+        // greCy knows only this sign for a dropped vowel.
+        final word = words.value(t);
+        given.add(greCy ? word.replaceFirst(RegExp(r"['’᾽]$"), 'ʼ') : word);
         tokens.add(t);
         final gap = after.value(t);
         spaces.add(gap.startsWith(RegExp(r'\s')));

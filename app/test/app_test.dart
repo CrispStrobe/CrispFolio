@@ -526,7 +526,7 @@ void main() {
     await tester.tap(find.text('Analyse'));
     await tester.pumpAndSettle();
     expect(shelf.installedModels, {'words-la'});
-    expect(find.text('A program has analysed every word'), findsOneWidget);
+    expect(find.textContaining('Analysed by a program: LatinCy'), findsOneWidget);
     await tapWord(tester, 'cano');
     await tester.pumpAndSettle();
     expect(find.text('noun, nominative, plural'), findsOneWidget);

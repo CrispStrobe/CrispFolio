@@ -115,8 +115,10 @@ words[1].attached?.lemma; // que
   trained on (PROIEL), the small greCy pipeline has 95 % of the lemmas and 86 % of the
   forms; on that of the other one (Perseus) 86 % and 56 %, partly because the treebanks
   name forms differently. Relations are far less reliable than lemmas.
+- odyCy is offered first: it is right in 81 to 94 % of the lemmas and knows both treebanks.
+  LatinCy reaches 97 % on Thomas Aquinas, whom it was trained on, and 93 % on PROIEL.
 - greCy knows elided words with the sign U+02BC (`δʼ`). With other apostrophes it gets
-  many of them wrong, so convert them before.
+  many of them wrong, so `TextAnalysis` converts them. odyCy does best without that.
 - Numbers of strings have 64 bits and are kept as two halves, since browsers have no such
   integers.
 - Words depend on their neighbours, so give whole sentences, some hundred words at a time.

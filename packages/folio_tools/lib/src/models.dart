@@ -94,9 +94,13 @@ class AnalysisModel extends LocalModel {
     required super.licence,
     required super.credit,
     required super.address,
+    this.closedToBrowsers = false,
   });
 
   final String language;
+
+  /// Whether the server refuses requests from web pages.
+  final bool closedToBrowsers;
 }
 
 /// Models for the search by meaning, the best first.
