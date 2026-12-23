@@ -1,0 +1,200 @@
+part of '../details.dart';
+
+class _PassageDetails extends StatefulWidget {
+  const _PassageDetails(this.detail, {required this.onWord});
+
+  final Detail detail;
+  final void Function(int token) onWord;
+
+  @override
+  State<_PassageDetails> createState() => _PassageDetailsState();
+}
+
+class _PassageDetailsState extends State<_PassageDetails> {
+  late final Shelf _shelf = ShelfScope.of(context);
+  late final Pack _pack = widget.detail.pack;
+  late final String _ref = _pack.refs[widget.detail.passage];
+  bool _words = false;
+
+  bool get _bible => _pack.info.references == 'bible';
+
+  /// Verse numbers depend on the edition.
+  late final Json _counted = {'numbering': _pack.info.numbering ?? 'original'};
+
+  late final Future<List<Json>> _notes = () async {
+    if (!_bible || verseCode(_ref) == null) return const <Json>[];
+    if (!_shelf.packs.any((p) => p.references == 'commentary')) return const <Json>[];
+    return ((await runCommand(_shelf, 'notes', {'ref': _ref, ..._counted}))['notes'] as List)
+        .cast<Json>();
+  }();
+
+  late final Future<List<Json>> _editions = () async {
+    if (!_bible) return const <Json>[];
+    final all =
+        ((await runCommand(_shelf, 'compare', {'ref': _ref, ..._counted}))['editions'] as List)
+            .cast<Json>();
+    return [
+      for (final e in all)
+        // A machine translation has its own place on the page.
+        if (e['id'] != _pack.info.id && !Shelf.isMachine(e['id'] as String)) e,
+    ];
+  }();
+
+  Future<void> _copy() async {
+    final info = _pack.info;
+    final notices = ShelfScope.of(context).notices;
+    await Clipboard.setData(
+      ClipboardData(
+        text:
+            '${_pack.passageText(widget.detail.passage)}\n'
+            '(${displayRef(_ref, info.references)}, ${info.edition ?? info.title})',
+      ),
+    );
+    notices.say('Copied with its reference');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final info = _pack.info;
+    final passage = widget.detail.passage;
+    final from = _pack.start(passage), to = _pack.end(passage);
+    final page = from < to ? _pack.page(from) : null;
+    final annotations = [
+      for (final a in _pack.annotationsOf(passage))
+        if (_noteTitles.containsKey(a.type)) a,
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(displayRef(_ref, info.references), style: theme.textTheme.titleLarge),
+            ),
+            IconButton(
+              tooltip: 'Copy with reference',
+              icon: const Icon(Icons.copy_outlined),
+              onPressed: _copy,
+            ),
+          ],
+        ),
+        if (page != null) Text('Page $page', style: theme.textTheme.bodySmall),
+        QuickTranslation(_pack, passage),
+        for (final a in annotations) _annotation(context, a),
+        Later<List<Json>>(
+          _editions,
+          explain: explain,
+          (editions) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final e in editions) ...[
+                SectionTitle(e['title'] as String),
+                _edition(context, e),
+              ],
+            ],
+          ),
+        ),
+        Later<List<Json>>(
+          _notes,
+          explain: explain,
+          (notes) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (notes.isNotEmpty) const SectionTitle('Study notes'),
+              for (final n in notes) ...[
+                SelectableText(
+                  n['text'] as String,
+                  style: readingStyle(context, 'en', _shelf.textSize * 0.88),
+                ),
+                const SizedBox(height: 14),
+              ],
+              if (notes.isNotEmpty) Credit(notes.first['attribution'] as String),
+            ],
+          ),
+        ),
+        if (from < to) _Similar(_pack, passage),
+        const SizedBox(height: 16),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            style: TextButton.styleFrom(padding: EdgeInsets.zero),
+            onPressed: () => setState(() => _words = !_words),
+            child: Text(_words ? 'Hide the words' : 'Word by word'),
+          ),
+        ),
+        if (_words)
+          for (var t = from; t < to; t = _pack.writtenWord(t).$2) _word(context, t),
+      ],
+    );
+  }
+
+  Widget _edition(BuildContext context, Json e) {
+    final info = _shelf.packs.firstWhere((p) => p.id == e['id']);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SelectableText(
+          e['text'] as String,
+          textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+          style: readingStyle(context, info.language, _shelf.textSize * 0.95),
+        ),
+      ],
+    );
+  }
+
+  Widget _annotation(BuildContext context, Annotation a) {
+    final theme = Theme.of(context);
+    final title = switch (a.type) {
+      'reading' when a.data['shown'] != null => 'Reading in the text',
+      'alternative' => switch (a.data['kind']) {
+        'reg' => 'Regular spelling',
+        'corr' => 'Correction',
+        'expan' => 'Expansion',
+        _ => 'Editor',
+      },
+      _ => _noteTitles[a.type]!,
+    };
+    final on = a.end > a.start ? _pack.text(a.start, a.end) : null;
+    final details = [
+      for (final d in a.data.entries)
+        if (a.type == Doubt.mark && d.key == 'why')
+          for (final doubt in Doubt.parse(d.value)) doubt.reason
+        else if (!const {'text', 'kind', 'shown', 'n'}.contains(d.key))
+          d.value,
+    ].join(', ');
+    return Padding(
+      padding: const EdgeInsets.only(top: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            [title, if (on != null) 'on "$on"', if (details.isNotEmpty) details].join(' · '),
+            style: theme.textTheme.bodySmall,
+          ),
+          if ((a.data['text'] ?? '').isNotEmpty)
+            SelectableText(
+              a.data['text']!,
+              style: readingStyle(context, _pack.info.language, _shelf.textSize * 0.92),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _word(BuildContext context, int token) {
+    final (from, to) = _pack.writtenWord(token);
+    final info = _pack.info;
+    final parts = [for (var t = from; t < to; t++) _pack.token(t)];
+    final glosses = [for (final p in parts) ?p['gloss']?.replaceAll('.', ' ')].join(' + ');
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      onTap: () => widget.onWord(token),
+      title: Text(
+        parts.map((p) => p['text']).join(),
+        style: readingStyle(context, info.language, _shelf.textSize),
+      ),
+      subtitle: glosses.isEmpty ? null : Text(glosses),
+    );
+  }
+}

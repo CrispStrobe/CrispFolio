@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The app needs Flutter 3.50 or later (Dart 3.14). 3.50.4 is the oldest
+  # release that satisfies its SDK constraint.
+  FLUTTER_VERSION: '3.50.4'
+
+jobs:
+  packages:
+    name: Packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Resolve
+        run: dart pub get
+      - name: Analyse
+        run: dart analyze packages
+      - name: Test
+        run: |
+          for package in packages/*/; do
+            echo "::group::$package"
+            dart test "$package"
+            echo "::endgroup::"
+          done
+      - name: Licences
+        run: dart run tool/licence_check.dart
+
+  app:
+    name: App
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Resolve
+        run: flutter pub get
+      - name: Analyse
+        run: flutter analyze
+      - name: Test
+        run: flutter test

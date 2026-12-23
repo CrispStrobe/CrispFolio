@@ -179,7 +179,9 @@ the app, before `flutter build`. In browsers a small WebAssembly module does the
 | `app` | The Flutter app. Outside the pub workspace, so that the packages need no Flutter. |
 
 Checks: `dart analyze .`, `dart test` in each package, `flutter test` in `app`, and
-`dart run tool/licence_check.dart`. `tool/deploy_web.sh` publishes the web app.
+`dart run tool/licence_check.dart`; `./tool/coverage.sh` prints line coverage.
+`.github/workflows/ci.yml` runs the checks on every push and pull request.
+`tool/deploy_web.sh` publishes the web app.
 
 ## State and licences
 

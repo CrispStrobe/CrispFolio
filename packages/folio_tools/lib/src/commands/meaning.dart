@@ -1,0 +1,281 @@
+part of '../commands.dart';
+
+const _glossary = Param(
+  'glossary',
+  'Words of the source and how to render them, one on each line: "deus = God". Alternatives '
+      'with a slash',
+  table: true,
+);
+
+const _meaningModel = Param(
+  'model',
+  'A certain model, as list_reading_aids gives it: "meaning-hebrew" compares Hebrew texts only',
+);
+
+Future<(MeaningLibrary, MeaningIndex)> _meaningOf(Library library, Pack pack, Json a) async {
+  if (library is! MeaningLibrary) throw UserError('Search by meaning is not available here');
+  final model = a['model'] as String?, index = await openMeaning(library, pack, model: model);
+  if (index != null) return (library, index);
+  final small = meaningModel(model ?? 'meaning');
+  throw UserError(
+    'This needs a model. Try: folio get ${small.id} (${small.megabytes} MB, ${small.credit})',
+  );
+}
+
+Future<Json> _prepare(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String), minutes = a['minutes'] as int;
+  final (models, index) = await _meaningOf(library, pack, a);
+  if (!index.complete && !models.installedModels.contains(index.model)) {
+    throw UserError('This needs the model again. Try: folio get ${index.model}');
+  }
+  final clock = Stopwatch()..start();
+  await for (final _ in prepareMeaning(models, index)) {
+    if (clock.elapsed.inMinutes >= minutes) break;
+  }
+  return {'text': pack.info.id, 'done': index.done, 'of': index.pieces.length};
+}
+
+Future<Json> _meaning(Library library, Json a) async {
+  final limit = a['limit'] as int;
+  final Meaning what;
+  Pack? own;
+  final around = <int>{};
+  if (a['query'] case final String words when words.trim().isNotEmpty) {
+    what = Meaning.words(words);
+  } else if ((a['from'], a['ref']) case (final String from, final String ref)) {
+    own = await library.open(from);
+    around.addAll(_find(own, ref));
+    what = Meaning.place(own, own.start(around.first), own.end(around.last));
+  } else {
+    throw UserError('Give a query, or the example passage with from and ref');
+  }
+  final texts = <Json>[];
+  for (final id in (a['text'] as String).split(',')) {
+    final pack = await library.open(id.trim());
+    final (models, index) = await _meaningOf(library, pack, a);
+    if (index.done == 0) throw UserError('First prepare this text: folio prepare ${pack.info.id}');
+    final hits = index.nearest(
+      await what.direction(models, index.model),
+      limit: limit,
+      where: identical(pack, own) ? (p) => !around.contains(p) : null,
+    );
+    texts.add({
+      'source': _source(pack.info),
+      if (!index.complete) 'ready': '${index.done * 100 ~/ index.pieces.length} %',
+      'hits': [
+        for (final h in hits)
+          {
+            'ref': pack.refs[h.passage],
+            'closeness': double.parse(h.score.toStringAsFixed(2)),
+            'text': pack.text(h.start, h.end).trim(),
+          },
+      ],
+    });
+  }
+  return {'texts': texts};
+}
+
+Future<Json> _wordStatistics(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String), limit = a['limit'] as int;
+  final within = a['within'] as String?, against = a['against'] as String?;
+  final passages = within == null ? null : _find(pack, within);
+  final statistics = WordStatistics(pack);
+  List<Json> words(List<WordCount> list, {bool compared = true}) => [
+    for (final w in list)
+      {
+        'word': w.word,
+        'count': w.count,
+        if (compared) ...{
+          'expected': double.parse(w.expected.toStringAsFixed(1)),
+          'weight': w.weight.round(),
+        },
+      },
+  ];
+  final source = {'source': _source(pack.info)};
+  if (a['query'] case final String text) {
+    final List<Hit> hits;
+    try {
+      final query = Query.parse(text)..checkLayers(pack);
+      final inside = passages?.toSet();
+      hits = [
+        for (final h in query.run(pack))
+          if (inside?.contains(h.passage) ?? true) h,
+      ];
+    } on FormatException catch (e) {
+      throw UserError(e.message);
+    }
+    final parts = spread(pack, hits);
+    return {
+      ...source,
+      'matches': hits.fold<int>(0, (n, h) => n + h.spans.length),
+      // Every paragraph can be a part of its own; then the list says nothing.
+      if (parts.length <= 100)
+        'spread': [
+          for (final p in parts)
+            {
+              'part': p.part,
+              'matches': p.matches,
+              'per_10000': double.parse(p.rate.toStringAsFixed(1)),
+            },
+        ],
+      'near': words(statistics.near(hits, limit: limit)),
+    };
+  }
+  final others = against?.split(',').map((t) => t.trim());
+  return {
+    ...source,
+    'characteristic': passages != null
+        ? words(statistics.characteristicOf(passages, limit: limit))
+        : others == null
+        ? const <Json>[]
+        : words(
+            WordStatistics.characteristic(pack, [
+              for (final id in others) await library.open(id),
+            ], limit: limit),
+          ),
+    'frequent': words(statistics.frequent(passages: passages, limit: limit), compared: false),
+  };
+}
+
+Future<Json> _lemmas(Library library, Json a) async {
+  if (library is! WritableLibrary) throw UserError('This library cannot be changed');
+  final pack = await library.open(a['text'] as String), info = pack.info;
+  if (pack.layerNames.contains('lemma') && !info.notes.contains(lemmaNote)) {
+    throw UserError('${info.id} has dictionary forms already');
+  }
+  final sources = await lemmaSources(library, info);
+  if (sources.isEmpty) {
+    final forms = formsFor(info);
+    throw UserError(
+      'Nothing to learn dictionary forms from. '
+      '${forms == null ? 'There is no list for "${info.language}" yet' : 'Try: folio get ${forms.info().id} (${forms.megabytes} MB)'}',
+    );
+  }
+  final bytes = withLemmas(PackBuilder.from(pack).build(), [
+    for (final s in sources) PackBuilder.from(await library.open(s)).build(),
+  ]);
+  await library.store(bytes);
+  final lemmas = Pack.open(bytes).layer('lemma')!;
+  return {
+    'text': info.id,
+    'words': pack.tokenCount,
+    'known': [
+      for (var t = 0; t < pack.tokenCount; t++)
+        if (lemmas.value(t).isNotEmpty) t,
+    ].length,
+    'learnt_from': sources,
+  };
+}
+
+Future<Json> _analyse(Library library, Json a) async {
+  if (library is! WritableLibrary) throw UserError('This library cannot be changed');
+  final pack = await library.open(a['text'] as String), info = pack.info;
+  final wanted = a['model'] as String?;
+  final fitting = [
+    for (final m in analysisFor(info))
+      if (wanted == null || m.id == wanted) m,
+  ];
+  if (fitting.isEmpty) {
+    throw UserError(
+      'There is no such model for the language "${info.language}". Models: '
+      '${analysisModels.map((m) => '${m.id} (${m.language})').join(', ')}',
+    );
+  }
+  final models = library is ModelLibrary ? library as ModelLibrary : null;
+  final model = fitting.where((m) => models?.installedModels.contains(m.id) ?? false).firstOrNull;
+  if (models == null || model == null) {
+    throw UserError('Try first: folio get ${fitting.first.id} (${fitting.first.megabytes} MB)');
+  }
+  if (pack.layerNames.contains('morph') && !isGuessed(info)) {
+    throw UserError('People have analysed the words of "${info.id}" already');
+  }
+  await library.store(await models.analyse(PackBuilder.from(pack).build(), model));
+  return {'text': info.id, 'words': pack.tokenCount, 'credit': model.credit};
+}
+
+Future<Json> _meanings(Library library, Json a) async {
+  if (library is! WritableLibrary) throw UserError('This library cannot be changed');
+  final pack = await library.open(a['text'] as String), info = pack.info;
+  final entry = meaningsFor(info);
+  if (entry == null) {
+    throw UserError('Meanings by place exist for the Greek New Testament and the Hebrew Bible');
+  }
+  final dictionary = entry.info();
+  if (!library.packs.any((p) => p.id == dictionary.id)) {
+    throw UserError('Try first: folio get ${dictionary.id} (${entry.megabytes} MB)');
+  }
+  final bytes = withMeanings(
+    PackBuilder.from(pack).build(),
+    PackBuilder.from(await library.open(dictionary.id)).build(),
+  );
+  await library.store(bytes);
+  final senses = Pack.open(bytes).layer('sense')!;
+  return {
+    'text': info.id,
+    'words': pack.tokenCount,
+    'known': [
+      for (var t = 0; t < pack.tokenCount; t++)
+        if (senses.value(t).isNotEmpty) t,
+    ].length,
+    'from': dictionary.title,
+  };
+}
+
+Future<Json> _parallels(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String), limit = a['limit'] as int;
+  final ref = a['ref'] as String?;
+  final passages = ref == null ? null : _find(pack, ref);
+  final found = await similarPlaces(
+    library,
+    pack,
+    from: passages == null ? null : pack.start(passages.first),
+    to: passages == null ? null : pack.end(passages.last),
+    texts: (a['with'] as String?)?.split(',').map((t) => t.trim()).toList(),
+  );
+  String text(Pack p, int from, int to) => p.text(from, to).replaceAll(RegExp(r'\s+'), ' ').trim();
+  return {
+    'source': _source(pack.info),
+    'places': [
+      for (final (pack: other, parallel: p) in found.take(limit))
+        {
+          'ref': pack.refs[pack.passageOf(p.start)],
+          'text': text(pack, p.start, p.end),
+          'in': other.info.id,
+          'other_ref': other.refs[other.passageOf(p.otherStart)],
+          'other_text': text(other, p.otherStart, p.otherEnd),
+          'shared': [for (final t in p.shared) pack.layer('text')!.value(t)],
+          'score': p.score.round(),
+        },
+    ],
+    if (found.length > limit) 'more': found.length - limit,
+  };
+}
+
+Future<Json> _aids(Library library, Json a) async {
+  final id = a['text'] as String;
+  final info =
+      library.packs.where((p) => p.id == id).firstOrNull ??
+      (throw UserError('The text "$id" is not installed'));
+  final pack = await library.open(id), packs = {for (final p in library.packs) p.id};
+  // What people have analysed needs no program.
+  final done = pack.layerNames.contains('morph') && !isGuessed(info);
+  final models = library is ModelLibrary ? library.installedModels : const <String>{};
+  final readers = [for (final l in (a['for'] as String).split(',')) l.trim()];
+  return {
+    'text': id,
+    'language': info.language,
+    'aids': [
+      for (final aid in aidsFor(info, readers: readers))
+        if (!done || aid.kind != AidKind.analysis)
+          {
+            'kind': aid.kind.title,
+            'id': aid.id,
+            'title': aid.title,
+            if (aid.targets.isNotEmpty) 'into': aid.targets,
+            'megabytes': aid.megabytes,
+            'licence': aid.licence,
+            'installed': aid.entry != null ? packs.contains(aid.id) : models.contains(aid.id),
+          },
+    ],
+  };
+}

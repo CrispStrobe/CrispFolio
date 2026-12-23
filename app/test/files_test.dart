@@ -13,7 +13,7 @@ import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'app_test.dart' show greek, info, shelfWith, show;
+import 'support.dart' show greek, info, shelfWith, show;
 
 class _Files extends FileSelectorPlatform {
   List<XFile> picked = const [];

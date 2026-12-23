@@ -284,15 +284,20 @@ class _TeiWalker {
 
   void _flush() {
     final ref = _ref;
-    final text = _text.toString();
+    final text = _text.toString().trimRight();
     // Page breaks between passages wait for the next one.
-    if (ref != null && (text.trim().isNotEmpty || _marks.any((m) => m.type != 'page'))) {
+    if (ref != null && (text.isNotEmpty || _marks.any((m) => m.type != 'page'))) {
       final pack = _result.pack;
       final at = addPassage(
         pack,
         ref,
-        text.trimRight(),
-        fixed: _fixed,
+        text,
+        // A word can end in the space that trimming took away.
+        fixed: [
+          for (final f in _fixed)
+            if (f.start < text.length)
+              (start: f.start, end: f.end.clamp(0, text.length), layers: f.layers),
+        ],
         marks: [
           for (final m in _marks) ...[m.start, m.end],
         ],

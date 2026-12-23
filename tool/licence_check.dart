@@ -58,7 +58,10 @@ void main() {
   if (tracked.exitCode != 0) problems.add('git ls-files failed: ${tracked.stderr}');
   for (final path in const LineSplitter().convert(tracked.stdout as String)) {
     final file = File(path);
-    if (path.endsWith('.folio')) problems.add('$path: packs are not kept in the repository');
+    final fixture = path.startsWith('packages/folio_core/test/fixtures/');
+    if (path.endsWith('.folio') && !fixture) {
+      problems.add('$path: packs are not kept in the repository');
+    }
     if (file.existsSync() && file.lengthSync() > 512 * 1024 && !path.startsWith(_fonts)) {
       problems.add('$path: over 512 KB, so probably data');
     }
@@ -72,8 +75,11 @@ void main() {
 /// The licence of the package in [root]. Packages of the Flutter SDK share the
 /// one at its top.
 String? _licence(Uri root) {
-  final sdk = root.path.indexOf('/flutter/packages/');
-  final folders = [root, if (sdk >= 0) root.replace(path: root.path.substring(0, sdk + 9))];
+  final sdk = root.path.indexOf('/flutter/');
+  final folders = [
+    if (sdk >= 0) root.replace(path: root.path.substring(0, sdk + 9)),
+    root,
+  ];
   for (final folder in folders) {
     for (final name in const ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'COPYING']) {
       final file = File.fromUri(folder.resolve(name));
