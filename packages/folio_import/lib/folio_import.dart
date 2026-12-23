@@ -3,6 +3,7 @@ library;
 
 export 'src/biblical.dart';
 export 'src/catalogue.dart';
+export 'src/forms.dart';
 export 'src/islamicate.dart';
 export 'src/lexicon.dart';
 export 'src/report.dart';

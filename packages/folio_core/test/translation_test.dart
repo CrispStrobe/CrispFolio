@@ -279,4 +279,76 @@ void main() {
       expect((TextMatcher(source, other)..run().forEach((_) {})).reliable, isFalse);
     });
   });
+
+  group('parallel passages', () {
+    final random = Random(9);
+    String filler() => List.generate(8, (_) => 'w${random.nextInt(300)} et').join(' ');
+    final a = pack(info('a', 'la', references: 'plain'), {
+      for (var i = 0; i < 400; i++) '$i': filler(),
+      'x': 'ait michi et lucernam pedibus meis sicut dicitur',
+    });
+    final b = pack(info('b', 'la', references: 'plain'), {
+      for (var i = 0; i < 400; i++) '$i': filler(),
+      'y': 'Lucerna pedibus et lucernam pedibus mihi meis verbum',
+    });
+
+    test('are found in whatever order and spelling', () {
+      final f = ParallelFinder(a, b, from: a.start(400))..run().forEach((_) {});
+      final p = f.found.first;
+      expect(b.refs[b.passageOf(p.otherStart)], 'y');
+      expect(
+        [for (final t in p.shared) a.layer('text')!.value(t)],
+        [
+          'michi', 'et', 'lucernam', 'pedibus', 'meis', //
+        ],
+      );
+      expect(p.otherShared.length, p.shared.length);
+    });
+
+    test('a text is not compared with itself in the same place', () {
+      final f = ParallelFinder(a, a)..run().forEach((_) {});
+      expect(f.found.every((p) => p.otherStart > p.end), isTrue);
+    });
+
+    test('other languages have nothing in common', () {
+      final greek = pack(info('g', 'grc', references: 'plain'), {'1': 'pedibus lucernam meis'});
+      expect((ParallelFinder(a, greek)..run().forEach((_) {})).found, isEmpty);
+    });
+  });
+
+  test('dictionary forms are learnt from forms and endings', () {
+    const verbs = ['am', 'laud', 'port', 'cant', 'voc', 'don', 'par', 'st'];
+    final list = PackBuilder(info('f', 'la', references: 'forms'));
+    void word(String lemma, Map<String, int> forms) {
+      list.passage(lemma);
+      forms.forEach((f, n) => list.token(f, layers: {'n': '$n'}));
+    }
+
+    for (final v in verbs) {
+      word('${v}o', {'${v}at': 1, '${v}abat': 1, '${v}averunt': 1});
+    }
+    word('cum', {'cum': 9});
+    word('qui', {'cum': 1, 'quem': 2});
+    final text = pack(info('t', 'la', references: 'plain'), {
+      '1': 'laudabat cum michi speraverunt laudatque xyz',
+    });
+    expect(Lemmatizer('la', [Pack.open(list.build())]).run(text), [
+      'laudo', 'cum', '', 'spero', 'laudo', '', //
+    ]);
+  });
+
+  test('accents tell Greek words apart', () {
+    final known = pack(
+      info('k', 'grc', references: 'plain'),
+      {'1': 'ἡ ἡ ἡ ἤ'},
+      layers: {
+        0: {'lemma': 'ὁ'},
+        1: {'lemma': 'ὁ'},
+        2: {'lemma': 'ὁ'},
+        3: {'lemma': 'ἤ'},
+      },
+    );
+    final text = pack(info('t', 'grc', references: 'plain'), {'1': 'Ἡ ἢ'});
+    expect(Lemmatizer('grc', [known]).run(text), ['ὁ', 'ἤ']);
+  });
 }

@@ -9,7 +9,7 @@ import 'storage.dart';
 
 export 'build_io.dart'
     if (dart.library.js_interop) 'build_web.dart'
-    show downloadPack, linkWords, openModels;
+    show downloadPack, findLemmas, linkWords, openModels;
 
 /// Models for machine translation on this device.
 abstract interface class ModelStore {
@@ -39,6 +39,8 @@ Future<Built> buildFromCatalogue(String id, void Function(int bytes) onBytes) as
 }
 
 /// The files of a translation and its source, and of texts to learn from.
+typedef LemmaJob = ({Uint8List text, List<Uint8List> sources});
+
 typedef LinkJob = ({Uint8List source, Uint8List translation, List<(Uint8List, Uint8List)> helpers});
 
 TranslationLinks startLinking(LinkJob job) =>

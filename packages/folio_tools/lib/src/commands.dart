@@ -4,9 +4,11 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
 
+import 'lemmas.dart';
 import 'library.dart';
 import 'machine.dart';
 import 'models.dart';
+import 'parallels.dart';
 import 'translation.dart';
 
 typedef Json = Map<String, Object?>;
@@ -218,6 +220,40 @@ final List<Command> commands = [
         '${r['linked']} of ${r['words']} words of ${r['translation']} linked to ${r['text']}, '
         '${r['doubtful']} of them in doubt'
         '${r['matched_sentences'] == 'doubtful' ? '\nThe two texts do not fit each other well: many passages may be in the wrong place.' : ''}',
+  ),
+  Command(
+    'lemmas',
+    'assign_lemmas',
+    'Finds the dictionary form of every word of a text and stores them with it, so that lemma: '
+        'searches, dictionaries, parallel passages and word links work with all forms of a word. '
+        'It learns from lists of word forms and analysed texts of the same language. About nine '
+        'words of ten come out right.',
+    const [_text],
+    _lemmas,
+    (r) =>
+        '${r['known']} of ${r['words']} words of ${r['text']} have a dictionary form now, '
+        'learnt from ${(r['learnt_from'] as List).join(', ')}',
+  ),
+  Command(
+    'parallels',
+    'find_parallel_passages',
+    'Finds unmarked quotations, borrowed phrases and parallel accounts: places that share uncommon '
+        'words close together, in any form and order. Compares a passage, a chapter or a whole text '
+        'with itself and the other installed texts of its language. A shared phrase may also be '
+        'chance or common usage: judge each place in its context.',
+    const [
+      _text,
+      Param('ref', 'Only this passage or chapter; without it, the whole text'),
+      Param('with', 'Ids of the texts to compare with, with commas'),
+      Param('limit', 'Most places to show', type: 'integer', fallback: 20),
+    ],
+    _parallels,
+    (r) => [
+      for (final p in _list(r, 'places'))
+        '${p['ref']}  ${p['text']}\n  = ${p['in']} ${p['other_ref']}  ${p['other_text']}\n    ${p['score']}: ${(p['shared'] as List).join(' ')}\n',
+      if (_list(r, 'places').isEmpty) 'Nothing found',
+      if (r['more'] case final n?) '… and $n more',
+    ].join('\n').trimRight(),
   ),
   Command(
     'define',
@@ -675,6 +711,66 @@ Future<Json> _align(Library library, Json a) async {
     'doubtful': doubtful,
     if (helpers.isNotEmpty)
       'learnt_from': [for (final h in helpers) '${h.source.info.id}, ${h.translation.info.id}'],
+  };
+}
+
+Future<Json> _lemmas(Library library, Json a) async {
+  if (library is! WritableLibrary) throw UserError('This library cannot be changed');
+  final pack = await library.open(a['text'] as String), info = pack.info;
+  if (pack.layerNames.contains('lemma') && !info.notes.contains(lemmaNote)) {
+    throw UserError('${info.id} has dictionary forms already');
+  }
+  final sources = await lemmaSources(library, info);
+  if (sources.isEmpty) {
+    final forms = formsFor(info);
+    throw UserError(
+      'Nothing to learn dictionary forms from. '
+      '${forms == null ? 'There is no list for "${info.language}" yet' : 'Try: folio get ${forms.info().id} (${forms.megabytes} MB)'}',
+    );
+  }
+  final bytes = withLemmas(PackBuilder.from(pack).build(), [
+    for (final s in sources) PackBuilder.from(await library.open(s)).build(),
+  ]);
+  await library.store(bytes);
+  final lemmas = Pack.open(bytes).layer('lemma')!;
+  return {
+    'text': info.id,
+    'words': pack.tokenCount,
+    'known': [
+      for (var t = 0; t < pack.tokenCount; t++)
+        if (lemmas.value(t).isNotEmpty) t,
+    ].length,
+    'learnt_from': sources,
+  };
+}
+
+Future<Json> _parallels(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String), limit = a['limit'] as int;
+  final ref = a['ref'] as String?;
+  final passages = ref == null ? null : _find(pack, ref);
+  final found = await similarPlaces(
+    library,
+    pack,
+    from: passages == null ? null : pack.start(passages.first),
+    to: passages == null ? null : pack.end(passages.last),
+    texts: (a['with'] as String?)?.split(',').map((t) => t.trim()).toList(),
+  );
+  String text(Pack p, int from, int to) => p.text(from, to).replaceAll(RegExp(r'\s+'), ' ').trim();
+  return {
+    'source': _source(pack.info),
+    'places': [
+      for (final (pack: other, parallel: p) in found.take(limit))
+        {
+          'ref': pack.refs[pack.passageOf(p.start)],
+          'text': text(pack, p.start, p.end),
+          'in': other.info.id,
+          'other_ref': other.refs[other.passageOf(p.otherStart)],
+          'other_text': text(other, p.otherStart, p.otherEnd),
+          'shared': [for (final t in p.shared) pack.layer('text')!.value(t)],
+          'score': p.score.round(),
+        },
+    ],
+    if (found.length > limit) 'more': found.length - limit,
   };
 }
 

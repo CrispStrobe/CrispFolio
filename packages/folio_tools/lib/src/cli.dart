@@ -74,11 +74,17 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
   final parsed = parser.parse(arguments);
   final positional = parsed.rest.toList();
   final values = <String, Object?>{};
-  final required = command.params.where((p) => p.required && !parsed.wasParsed(p.name)).toList();
+  // A reference may stand without its name even where it can be left out.
+  final required = [
+    for (final p in command.params)
+      if ((p.required || p.name == 'ref') && !parsed.wasParsed(p.name)) p,
+  ];
   for (final p in required) {
     if (positional.isEmpty) break;
     // The last argument takes all remaining words: `folio read sblgnt Mk 1,1`.
-    values[p.name] = p == required.last ? positional.join(' ') : positional.removeAt(0);
+    final last = p == required.last || positional.length == 1;
+    values[p.name] = last ? positional.join(' ') : positional.removeAt(0);
+    if (last) break;
   }
   for (final p in command.params) {
     if (parsed.wasParsed(p.name)) values[p.name] = parsed.option(p.name);

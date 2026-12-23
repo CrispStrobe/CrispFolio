@@ -10,17 +10,27 @@ import 'package:material_ui/material_ui.dart';
 import 'build.dart' as build;
 import 'storage.dart';
 
+typedef Lemmatise = Future<Uint8List> Function(build.LemmaJob job);
 typedef Linker = Future<Uint8List> Function(build.LinkJob job, void Function(double) onProgress);
 typedef Downloader = Future<build.Built> Function(String id, void Function(int bytes) onBytes);
 
 /// An installed text as the library lists it.
 class ShelfItem {
-  ShelfItem(this.info, this.incipit, this.words);
+  ShelfItem(this.info, this.incipit, this.words, {required this.lemmas});
 
-  factory ShelfItem.of(Pack pack) => ShelfItem(pack.info, _incipit(pack), pack.tokenCount);
+  factory ShelfItem.of(Pack pack) => ShelfItem(
+    pack.info,
+    _incipit(pack),
+    pack.tokenCount,
+    lemmas: pack.layerNames.contains('lemma'),
+  );
 
-  factory ShelfItem.fromJson(Json j) =>
-      ShelfItem(PackInfo.fromJson(j['info'] as Json), j['incipit'] as String, j['words'] as int);
+  factory ShelfItem.fromJson(Json j) => ShelfItem(
+    PackInfo.fromJson(j['info'] as Json),
+    j['incipit'] as String,
+    j['words'] as int,
+    lemmas: j['lemmas'] as bool? ?? true,
+  );
 
   final PackInfo info;
 
@@ -28,7 +38,10 @@ class ShelfItem {
   final String incipit;
   final int words;
 
-  Json toJson() => {'info': info.toJson(), 'incipit': incipit, 'words': words};
+  /// Whether its words have dictionary forms.
+  final bool lemmas;
+
+  Json toJson() => {'info': info.toJson(), 'incipit': incipit, 'words': words, 'lemmas': lemmas};
 
   static String _incipit(Pack pack) {
     if (!const {'bible', 'plain'}.contains(pack.info.references)) return '';
@@ -49,14 +62,21 @@ class ShelfItem {
 
 /// The user's texts and settings.
 class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary {
-  Shelf(this._storage, {Downloader? downloader, Linker? linker, build.OpenModels? openModels})
-    : _download = downloader ?? build.downloadPack,
-      _link = linker ?? build.linkWords,
-      _openModels = openModels ?? build.openModels;
+  Shelf(
+    this._storage, {
+    Lemmatise? lemmatise,
+    Downloader? downloader,
+    Linker? linker,
+    build.OpenModels? openModels,
+  }) : _download = downloader ?? build.downloadPack,
+       _link = linker ?? build.linkWords,
+       _lemmatise = lemmatise ?? build.findLemmas,
+       _openModels = openModels ?? build.openModels;
 
   final Storage _storage;
   final Downloader _download;
   final Linker _link;
+  final Lemmatise _lemmatise;
   final build.OpenModels _openModels;
   late final _models = _openModels(_storage);
   final _open = <String, Future<Pack>>{};
@@ -288,6 +308,21 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary {
       linking.remove(key);
       notifyListeners();
     }
+  }
+
+  /// Whether [findLemmas] has something to do for a text and could do it.
+  bool canFindLemmas(ShelfItem item) => !item.lemmas && formsFor(item.info) != null;
+
+  /// Finds the dictionary forms of a text. Downloads a list of word forms for
+  /// its language first if there is nothing to learn them from.
+  Future<void> findLemmas(String id) async {
+    final info = packs.firstWhere((p) => p.id == id);
+    if ((await lemmaSources(this, info)).isEmpty) await install(formsFor(info)!);
+    final bytes = await _lemmatise((
+      text: await _bytes(id),
+      sources: [for (final s in await lemmaSources(this, info)) await _bytes(s)],
+    ));
+    if (has(id)) await add(bytes);
   }
 
   Future<Uint8List> _bytes(String id) async =>

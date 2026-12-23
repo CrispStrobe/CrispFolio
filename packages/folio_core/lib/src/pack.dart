@@ -45,7 +45,8 @@ class PackInfo {
   String? revision;
 
   /// Name of the reference system: `bible` (book, chapter, verse), `lexicon`
-  /// (one passage per entry), `commentary` (verses or ranges) or `plain`.
+  /// (one passage per entry), `commentary` (verses or ranges), `forms` (one
+  /// passage for the forms of a word) or `plain`.
   final String references;
 
   /// How biblical verses are counted: `eng`, `lxx` or `vul`, or null for the
@@ -54,6 +55,8 @@ class PackInfo {
 
   /// What a reader has to know, such as layers left out or known faults.
   final List<String> notes;
+
+  PackInfo withNotes(List<String> notes) => fromJson({...toJson(), 'notes': notes});
 
   bool get rightToLeft => const {
     'ar',
@@ -143,7 +146,7 @@ class PackBuilder {
   PackBuilder(this.info);
 
   /// A copy of [pack], to add something to it.
-  PackBuilder.from(Pack pack) : info = pack.info {
+  PackBuilder.from(Pack pack, {PackInfo? info}) : info = info ?? pack.info {
     for (var p = 0; p < pack.passageCount; p++) {
       _seen[pack.refs[p]] = 1;
       _refs.add(pack.refs[p]);
@@ -638,10 +641,19 @@ class Pack {
   String text(int from, int to) {
     final text = layer('text')!, after = layer('after')!;
     final out = StringBuffer();
+    var next = from < to ? passageOf(from) + 1 : passageCount;
     for (var i = from; i < to; i++) {
+      final gap = after.value(i);
       out
         ..write(text.value(i))
-        ..write(after.value(i));
+        ..write(gap);
+      // Passages may end without a space.
+      if (next < passageCount && i + 1 == start(next)) {
+        if (!gap.endsWith(' ') && !gap.endsWith('\n')) out.write(' ');
+        while (next < passageCount && start(next) <= i + 1) {
+          next++;
+        }
+      }
     }
     return out.toString().trimRight();
   }

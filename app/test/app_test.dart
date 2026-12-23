@@ -47,6 +47,13 @@ Future<Shelf> shelfWith(List<ImportResult> texts, {Storage? storage}) async {
     storage ?? MemoryStorage(),
     // The clock of a widget test does not reach into an isolate.
     openModels: (_) => FakeModels(),
+    lemmatise: (job) async => withLemmas(job.text, job.sources),
+    downloader: (id, onBytes) async => (
+      bytes: importForms(catalogue.firstWhere((e) => e.info().id == id).info(), const [
+        '1\tverba\tverbum\tNOUN\t_',
+      ]).pack.build(),
+      warnings: const <String, int>{},
+    ),
     linker: (job, onProgress) async {
       final links = startLinking(job)..run().forEach(onProgress);
       return links.pack;
@@ -405,5 +412,45 @@ void main() {
     expect(made.passageCount, 60);
     expect(made.passageText(9).trim(), '${line(german, 9)}.');
     expect(linked(source, made), isTrue);
+  });
+
+  testWidgets('similar passages are found when asked for', (tester) async {
+    ImportResult text(String id, String last) => importPlain(
+      [for (var i = 0; i < 300; i++) 'verbum$i alia$i', last].reversed.join('\n\n'),
+      info(id, 'la', 'plain'),
+    );
+    await show(
+      tester,
+      await shelfWith([
+        text('one', 'Lucerna pedibus meis verbum tuum'),
+        text('two', 'quod lucerna verbum sit pedibus meis'),
+      ]),
+      desktop,
+    );
+    await tester.tap(find.text('Title of one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Details of 1'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Find similar passages'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 · Title of two'), findsOneWidget);
+  });
+
+  testWidgets('dictionary forms are found', (tester) async {
+    final shelf = await shelfWith([importPlain('verba verbo', info('la', 'la', 'plain')), greek()]);
+    await show(tester, shelf, desktop);
+    // Its words have been analysed already.
+    await tester.tap(find.byTooltip('More about Title of gnt'));
+    await tester.pumpAndSettle();
+    expect(find.text('Find dictionary forms'), findsNothing);
+    await tester.tapAt(Offset.zero);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('More about Title of la'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Find dictionary forms'));
+    await tester.pumpAndSettle();
+    expect(shelf.has('latin-forms'), isTrue);
+    expect((await shelf.open('la')).layer('lemma')!.value(0), 'verbum');
+    expect(shelf.items.firstWhere((i) => i.info.id == 'la').lemmas, isTrue);
   });
 }

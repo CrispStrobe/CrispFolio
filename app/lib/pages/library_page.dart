@@ -103,7 +103,7 @@ class _TextTile extends StatelessWidget {
             ),
           ),
         ),
-        _TextMenu(info, words: item.words),
+        _TextMenu(info, item: item),
       ],
     );
   }
@@ -124,10 +124,30 @@ class _AidTile extends StatelessWidget {
 }
 
 class _TextMenu extends StatelessWidget {
-  const _TextMenu(this.info, {this.words});
+  const _TextMenu(this.info, {this.item});
 
   final PackInfo info;
-  final int? words;
+
+  /// Null for dictionaries.
+  final ShelfItem? item;
+
+  Future<void> _findLemmas(BuildContext context) async {
+    final shelf = ShelfScope.of(context), messenger = ScaffoldMessenger.of(context);
+    final waiting = messenger.showSnackBar(
+      SnackBar(
+        duration: const Duration(hours: 1),
+        content: Text('Finding the dictionary forms of ${info.title}'),
+      ),
+    );
+    var result = '${info.title} can now be searched by dictionary form';
+    try {
+      await shelf.findLemmas(info.id);
+    } catch (e) {
+      result = explain(e);
+    }
+    waiting.close();
+    messenger.showSnackBar(SnackBar(content: Text(result)));
+  }
 
   @override
   Widget build(BuildContext context) => PopupMenuButton<VoidCallback>(
@@ -135,9 +155,14 @@ class _TextMenu extends StatelessWidget {
     onSelected: (action) => action(),
     itemBuilder: (_) => [
       PopupMenuItem(
-        value: () => showAbout(context, info, words: words),
+        value: () => showAbout(context, info, words: item?.words),
         child: const Text('Source and licence'),
       ),
+      if (item != null && ShelfScope.of(context).canFindLemmas(item!))
+        PopupMenuItem(
+          value: () => _findLemmas(context),
+          child: const Text('Find dictionary forms'),
+        ),
       PopupMenuItem(value: () => _remove(context), child: const Text('Remove')),
     ],
   );

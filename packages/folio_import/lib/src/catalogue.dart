@@ -5,6 +5,7 @@ import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'biblical.dart';
+import 'forms.dart';
 import 'islamicate.dart';
 import 'lexicon.dart';
 import 'report.dart';
@@ -436,6 +437,21 @@ final List<CatalogueEntry> catalogue = [
     ),
     (info, fetch) async => importQuran(await fetch(_quran('text/simple')), info),
   ),
+  _forms('latin-forms', 'Latin word forms', 'la', 58, 'CC-BY-NC-SA-3.0', {
+    'Latin-ITTB': 'la_ittb',
+    'Latin-PROIEL': 'la_proiel',
+  }),
+  _forms('greek-forms', 'Greek word forms', 'grc', 36, 'CC-BY-NC-SA-3.0', {
+    'Ancient_Greek-PROIEL': 'grc_proiel',
+    'Ancient_Greek-Perseus': 'grc_perseus',
+  }),
+  _forms('arabic-forms', 'Arabic word forms', 'ar', 41, 'CC-BY-NC-SA-3.0', {
+    'Arabic-PADT': 'ar_padt',
+  }),
+  _forms('persian-forms', 'Persian word forms', 'fa', 13, 'CC-BY-SA-4.0', {
+    'Persian-Seraji': 'fa_seraji',
+  }),
+  _forms('german-forms', 'German word forms', 'de', 20, 'CC-BY-SA-4.0', {'German-GSD': 'de_gsd'}),
   _koran('pickthall', 'en-pickthall', 'The Meaning of the Glorious Koran', 'Marmaduke Pickthall'),
   _koran('rodwell', 'en-rodwell', 'The Koran', 'J. M. Rodwell'),
   CatalogueEntry(
@@ -455,6 +471,39 @@ final List<CatalogueEntry> catalogue = [
 ];
 
 Uri _quran(String path) => Uri.parse('https://quran-json.risanb.com/$path/quran.json');
+
+/// Word forms from treebanks of Universal Dependencies, of a fixed version.
+CatalogueEntry _forms(
+  String id,
+  String title,
+  String language,
+  int megabytes,
+  String licence,
+  Map<String, String> treebanks,
+) => CatalogueEntry(
+  megabytes,
+  () => PackInfo(
+    id: id,
+    title: title,
+    edition: 'For finding dictionary forms',
+    language: language,
+    licence: Licence.parse(licence),
+    attribution:
+        'Universal Dependencies 2.16: ${treebanks.keys.map((t) => 'UD_$t').join(', ')}, '
+        '${licence.replaceAll('-', ' ').replaceFirst('CC BY NC SA', 'CC BY-NC-SA').replaceFirst('CC BY SA', 'CC BY-SA')}',
+    source: 'https://universaldependencies.org/',
+    references: 'forms',
+  ),
+  (info, fetch) async => importForms(info, [
+    for (final MapEntry(key: name, value: file) in treebanks.entries)
+      await fetch(
+        Uri.parse(
+          'https://raw.githubusercontent.com/UniversalDependencies/UD_$name/r2.16/'
+          '$file-ud-train.conllu',
+        ),
+      ),
+  ]),
+);
 
 CatalogueEntry _koran(String id, String file, String title, String author) => CatalogueEntry(
   1,

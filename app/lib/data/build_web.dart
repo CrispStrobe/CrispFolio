@@ -26,6 +26,12 @@ Future<Uint8List> linkWords(LinkJob job, void Function(double done) onProgress) 
   return links.pack;
 }
 
+Future<Uint8List> findLemmas(LemmaJob job) async {
+  // Let the page show that something is going on first.
+  await Future<void>.delayed(const Duration(milliseconds: 100));
+  return withLemmas(job.text, job.sources);
+}
+
 ModelStore openModels(Storage storage) => _BrowserModels(storage);
 
 class _BrowserModels implements ModelStore {

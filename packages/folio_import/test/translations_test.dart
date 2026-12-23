@@ -146,4 +146,16 @@ void main() {
       expect(guessNumbering([psalms(9, 6)], 'grc'), 'lxx');
     });
   });
+
+  test('treebanks give word forms', () {
+    final words = readTreebank(
+      '# text\n'
+      '1-2\tوبالكتاب\t_\t_\t_\n'
+      '1\tو\tو\tCCONJ\t_\n'
+      '2\tالكتاب\tكتاب\tNOUN\t_\n'
+      '3\t.\t.\tPUNCT\t_\n\n'
+      '1\talioquin\talioqui(n)\tADV\t_\n',
+    ).toList();
+    expect(words, [(form: 'وبالكتاب', lemma: 'كتاب'), (form: 'alioquin', lemma: 'alioqui')]);
+  });
 }

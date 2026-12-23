@@ -90,13 +90,16 @@ void main() {
       'notes': {'ref': 'JHN.1.1'},
       'quote': {'quote': 'εν αρχη'},
       'interlinear': {'text': 'gnt', 'ref': 'JHN.1.1'},
+      'parallels': {'text': 'gnt'},
       'align': {'text': 'gnt', 'translation': 'gnt-de'},
     };
     final library = MemoryLibrary([
       for (final p in _library.packs) await _library.open(p.id),
       open(importVerseLines('Im Anfang', 'JHN 1:1', info('gnt-de', 'de', 'bible'))),
     ]);
-    for (final c in commands.where((c) => !c.online && c.name != 'translate')) {
+    for (final c in commands.where(
+      (c) => !c.online && !const {'translate', 'lemmas'}.contains(c.name),
+    )) {
       final result = await c(library, arguments[c.name]!);
       expect(jsonEncode(result), isNotEmpty);
       expect(c.show(result), isNotEmpty, reason: c.name);
@@ -281,6 +284,30 @@ void main() {
     final r = await translatePassages(_Shelf([]), models.last, text, [0], 'de').single;
     expect(r.text, '[…]');
     expect(r.links, isEmpty);
+  });
+
+  test('dictionary forms are stored with the text', () async {
+    final forms = importForms(info('f', 'la', 'forms'), ['1\tverba\tverbum\tNOUN\t_']);
+    final library = MemoryLibrary([
+      open(forms),
+      open(importPlain('Verba ne', info('t', 'la', 'plain'))),
+    ]);
+    final lemmas = commands.singleWhere((c) => c.name == 'lemmas');
+    final r = await lemmas(library, {'text': 't'});
+    expect(
+      [r['known'], r['words'], r['learnt_from']],
+      [
+        1,
+        2,
+        ['f'],
+      ],
+    );
+    final text = await library.open('t');
+    expect(text.layer('lemma')!.value(0), 'verbum');
+    expect(text.info.notes, [lemmaNote]);
+    // It can be repeated, but never replaces what people have done.
+    await lemmas(library, {'text': 't'});
+    await expectLater(() => lemmas(_library, {'text': 'gnt'}), throwsA(isA<UserError>()));
   });
 
   test('a missing model is named', () {
