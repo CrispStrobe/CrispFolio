@@ -622,6 +622,18 @@ class _RowState extends State<_Row> {
     );
   }
 
+  /// Why a machine translation may be wrong here.
+  static Widget? _doubt(BuildContext context, Pack beside, int passage) {
+    final why = beside.annotationsOf(passage).where((a) => a.type == Doubt.mark).firstOrNull;
+    if (why == null) return null;
+    final reasons = [for (final d in Doubt.parse(why.data['why'] ?? '')) d.reason].join(', ');
+    final theme = Theme.of(context);
+    return Text(
+      'Perhaps wrong: $reasons',
+      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final pack = widget.pack, beside = widget.beside;
@@ -683,7 +695,9 @@ class _RowState extends State<_Row> {
       builder: (context, box) {
         final columns = beside != null && !interlinear && box.maxWidth >= 640;
         final main = _text(context, pack, widget.passage, main: true);
-        final second = [for (final p in other) _text(context, beside!, p)];
+        final second = [
+          for (final p in other) ...[_text(context, beside!, p), ?_doubt(context, beside, p)],
+        ];
         final Widget body;
         if (columns) {
           body = Row(

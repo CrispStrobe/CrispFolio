@@ -178,7 +178,10 @@ class _ImportPageState extends State<ImportPage> {
             children: [
               for (final r in results) ...[
                 if (r.problem case final problem?)
-                  Message('${r.file}: $problem', icon: Icons.error_outline),
+                  Message(
+                    problem.startsWith(r.file) ? problem : '${r.file}: $problem',
+                    icon: Icons.error_outline,
+                  ),
                 if (r.warnings.isNotEmpty)
                   Message(
                     [

@@ -8,6 +8,7 @@ import 'package:crispfolio/pages/translate_page.dart';
 import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
@@ -123,6 +124,7 @@ void main() {
     final shelf = await shelfWith([greek()]);
     await shelf.getModel(models.firstWhere((m) => m.id == 'many-languages'));
     final machine = shelf.machinesFor(info('gnt', 'grc', 'bible'), 'de').single;
+    shelf.readers = ['de'];
     await shelf.translateInto('gnt', machine, 'de', [for (var i = 0; i < 79; i++) i]);
     final pack = await shelf.open('gnt');
     await show(tester, shelf, const Size(420, 900));
@@ -131,6 +133,32 @@ void main() {
     await tap(tester, 'Everything that is not translated yet (1)');
     await tap(tester, 'Translate on this device');
     expect((await shelf.translationOf('gnt', 'de')).missing, isEmpty);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('doubts stand below the translation, and flat texts have no sections', (
+    tester,
+  ) async {
+    final text = importPlain('unum duo 1453 tria\n\nquattuor', info('t', 'la', 'plain'));
+    final pack = Pack.open(text.pack.build());
+    final made = TextTranslation(pack, 'de')
+      ..done.addAll({
+        0: const (passage: 0, text: 'eins zwei drei', links: []),
+        1: const (passage: 1, text: 'vier', links: []),
+      });
+    final shelf = await shelfWith([text]);
+    await shelf.add(made.build(machineId('t', 'de')));
+    await shelf.setService(TranslationService(ServiceKind.lingva));
+    shelf.readers = ['de'];
+    shelf.beside['t'] = machineId('t', 'de');
+    await show(tester, shelf, const Size(1200, 900));
+    await tester.tap(find.text('Title of t').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Perhaps wrong: a number is missing'), findsOneWidget);
+    await open(tester, TranslatePage(pack: pack, passage: 0));
+    expect(find.text('This section'), findsNothing);
+    expect(find.text('2 of 2 passages are translated, 1 of them may be wrong.'), findsOneWidget);
+    expect(find.textContaining('Again what may be wrong (1)'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

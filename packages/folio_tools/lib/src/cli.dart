@@ -270,7 +270,7 @@ Future<int> _import(FolderLibrary library, List<String> arguments) async {
       final done = work.add(file);
       if (done.problem case final problem?) {
         failed++;
-        stderr.writeln('${file.name}: $problem');
+        stderr.writeln(problem.startsWith(file.name) ? problem : '${file.name}: $problem');
       } else if (done.same != null) {
         same++;
       } else {

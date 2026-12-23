@@ -38,8 +38,9 @@ class _TranslatePageState extends State<TranslatePage> {
   late final Shelf _shelf = ShelfScope.of(context);
   Pack get _pack => widget.pack;
 
-  late String _target = _offered.keys.first;
-  _Scope _scope = _Scope.section;
+  late String _target =
+      _shelf.readers.where(_offered.containsKey).firstOrNull ?? _offered.keys.first;
+  late _Scope _scope = _usual;
   Object? _error;
   bool _asked = false;
 
@@ -83,11 +84,12 @@ class _TranslatePageState extends State<TranslatePage> {
     if (!mounted || target != _target) return;
     setState(() {
       _state = state;
-      if (!_offersScope(_scope)) _scope = _Scope.section;
+      if (!_offersScope(_scope)) _scope = _usual;
     });
   }
 
   bool _offersScope(_Scope scope) => switch (scope) {
+    _Scope.section => _section.length > 1,
     _Scope.missing => _state != null && _state!.missing.isNotEmpty,
     _Scope.doubtful => _state != null && _state!.doubtful.isNotEmpty,
     _ => true,
@@ -102,24 +104,31 @@ class _TranslatePageState extends State<TranslatePage> {
     }
   }
 
-  List<int> get _passages {
+  /// The passages that belong together with the present one, if the text has
+  /// parts.
+  late final List<int> _section = () {
     final here = widget.passage;
     String? parent(int p) {
       final ref = _pack.refs[p], dot = ref.lastIndexOf('.');
       return dot < 0 ? null : ref.substring(0, dot);
     }
 
-    return switch (_scope) {
-      _Scope.passage => [here],
-      _Scope.missing => _state!.missing,
-      _Scope.doubtful => _state!.doubtful,
-      _Scope.rest => [for (var p = here; p < _pack.passageCount; p++) p],
-      _Scope.section => [
-        for (var p = 0; p < _pack.passageCount; p++)
-          if (p == here || parent(p) != null && parent(p) == parent(here)) p,
-      ],
-    };
-  }
+    return [
+      for (var p = 0; p < _pack.passageCount; p++)
+        if (p == here || parent(p) != null && parent(p) == parent(here)) p,
+    ];
+  }();
+
+  List<int> get _passages => switch (_scope) {
+    _Scope.passage => [widget.passage],
+    _Scope.section => _section,
+    _Scope.rest => [for (var p = widget.passage; p < _pack.passageCount; p++) p],
+    _Scope.missing => _state!.missing,
+    _Scope.doubtful => _state!.doubtful,
+  };
+
+  /// What is chosen if the choice before is not possible.
+  _Scope get _usual => _section.length > 1 ? _Scope.section : _Scope.passage;
 
   Future<void> _translate(Machine machine) => _try(() async {
     _shelf
@@ -191,7 +200,7 @@ class _TranslatePageState extends State<TranslatePage> {
                         setState(() {
                           _target = key;
                           _state = null;
-                          if (!_offersScope(_scope)) _scope = _Scope.section;
+                          if (!_offersScope(_scope)) _scope = _usual;
                         });
                         _look();
                       },

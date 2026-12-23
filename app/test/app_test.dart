@@ -456,7 +456,8 @@ void main() {
   });
 
   testWidgets('a machine translates a section, and it stands beside the text', (tester) async {
-    final shelf = await shelfWith([greek()]);
+    final shelf = await shelfWith([greek()])
+      ..readers = ['de'];
     await show(tester, shelf, const Size(1000, 900));
     await tester.tap(find.text('Title of gnt'));
     await tester.pumpAndSettle();
