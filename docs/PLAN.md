@@ -8,7 +8,8 @@ Open tasks only.
 2. **App releases**: build and try on real iOS, Android, macOS and Windows
    devices; then store entries and signing.
 3. **Big downloads on phones**: measure memory and time for `wlc` (84 MB
-   source). If it is too much, publish finished packs for download.
+   source; a browser on a computer takes 20 seconds). If it is too much, publish finished
+   packs for download.
 4. **App languages**: German first; all wording is English so far.
 5. **App reading aids**: bookmarks and own notes, and handing a passage to
    other apps.
@@ -17,8 +18,8 @@ Open tasks only.
 7. **Search by meaning**: finished directions for the public domain Bibles as a download,
    since a Bible takes 15 to 40 minutes on a computer. Better results for topics of one or
    two words.
-8. **Native engines in the app**: build CrispASR and CrispEmbed into the apps for phones
-   and computers, for faster work and larger models.
+8. **Native engines in the app**: `native/build.sh` for iOS and Windows, the libraries in the
+   Xcode project for macOS, and faster arithmetic on newer ARM processors.
 9. **UBS data**: the parallel passages, the textual report on the Hebrew Bible (HOTTP) and the
    dictionaries in French, Spanish and Portuguese are open now as well.
 10. **Septuagint**: Swete's 2 Esdras should appear as Ezra and Nehemiah.

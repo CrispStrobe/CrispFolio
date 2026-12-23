@@ -181,6 +181,18 @@ the settings or in the environment (`FOLIO_SERVICE`, `FOLIO_SERVICE_ADDRESS`,
 cannot send texts elsewhere. Single passages and longer parts go into the same machine
 translation of the text, which names every machine that worked on it.
 
+## Native engines
+
+`native/build.sh` makes one library each of CrispASR and CrispEmbed. Both bring a ggml of
+their own, so `engine.cmake` hides all symbols but the few functions we call.
+`nativeLibrary` finds what came with the program. Without them everything but MADLAD works.
+
+- CrispEmbed is used wherever it is there. It is also in the app for Android.
+- CrispASR only runs models the engine in Dart cannot (MADLAD, 1.7 GB, so not on phones).
+  Marian models stay with the engine in Dart, since it also links the words.
+- The libraries need AVX2 on Intel and AMD, which computers have had since about 2013. On ARM
+  they use the basic instructions of 64-bit processors.
+
 ## References
 
 `bible` (USFM codes; English and German names are understood), `lexicon`
