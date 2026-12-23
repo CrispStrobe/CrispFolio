@@ -1,0 +1,44 @@
+/// How the texts under a licence may reach the user.
+enum Distribution {
+  /// May ship inside the app: public domain and CC0.
+  bundle,
+
+  /// Only as a pack the user downloads, outside the app binary. Store
+  /// packaging adds copy protection that Creative Commons licences restrict.
+  download,
+
+  /// Read live from its publisher and never redistributed by us.
+  live,
+}
+
+/// The licence of a text, dictionary or annotation layer.
+class Licence {
+  const Licence(this.id, this.distribution, {this.shareAlike = false, this.nonCommercial = false});
+
+  /// SPDX identifier, or `LicenseRef-...` where SPDX has none.
+  final String id;
+  final Distribution distribution;
+  final bool shareAlike;
+  final bool nonCommercial;
+
+  static const _known = [
+    Licence('CC0-1.0', Distribution.bundle),
+    Licence('LicenseRef-Public-Domain', Distribution.bundle),
+    Licence('CC-BY-3.0', Distribution.download),
+    Licence('CC-BY-4.0', Distribution.download),
+    Licence('CC-BY-SA-3.0', Distribution.download, shareAlike: true),
+    Licence('CC-BY-SA-4.0', Distribution.download, shareAlike: true),
+    Licence('CC-BY-NC-4.0', Distribution.download, nonCommercial: true),
+    Licence('CC-BY-NC-SA-4.0', Distribution.download, shareAlike: true, nonCommercial: true),
+    Licence('LicenseRef-Unknown', Distribution.live),
+  ];
+
+  /// Throws for a licence nobody has reviewed, so that an importer cannot
+  /// quietly produce a pack with unclear rights.
+  static Licence parse(String id) => _known.firstWhere(
+    (l) => l.id.toLowerCase() == id.toLowerCase(),
+    orElse: () => throw FormatException(
+      'Unreviewed licence "$id". Known: ${_known.map((l) => l.id).join(', ')}',
+    ),
+  );
+}

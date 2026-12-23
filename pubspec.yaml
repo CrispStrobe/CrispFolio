@@ -1,0 +1,12 @@
+name: crispfolio_workspace
+publish_to: none
+environment:
+  sdk: ^3.12.0
+workspace:
+  - packages/folio_core
+  - packages/folio_import
+  - packages/folio_tools
+dependencies:
+  folio_core: ^0.1.0
+dev_dependencies:
+  lints: ^6.0.0

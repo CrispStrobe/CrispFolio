@@ -1,0 +1,6 @@
+packages/folio_core/lib/src/unicode_data.g.dart is derived from the Unicode
+Character Database, © Unicode, Inc., under the Unicode License v3
+(https://www.unicode.org/license.txt).
+
+Texts and dictionaries are not part of this repository. Each pack carries the
+credit line and licence of its source; see docs/SOURCES.md.

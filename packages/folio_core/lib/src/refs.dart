@@ -1,0 +1,139 @@
+/// Biblical books: USFM code, then other names in English and German usage,
+/// including the names of the Septuagint books.
+const _books = {
+  'GEN': 'Gen Gn Genesis 1Mose',
+  'EXO': 'Ex Exod Exodus 2Mose',
+  'LEV': 'Lev Lv Leviticus 3Mose',
+  'NUM': 'Num Nm Numbers Numeri 4Mose',
+  'DEU': 'Deut Dtn Dt Deuteronomy Deuteronomium 5Mose',
+  'JOS': 'Josh Jos Joshua Josua',
+  'JDG': 'Judg Ri Judges Richter',
+  'RUT': 'Ruth Rut Ru',
+  '1SA': '1Sam 1Samuel 1Kgdms',
+  '2SA': '2Sam 2Samuel 2Kgdms',
+  '1KI': '1Kgs 1Kön 1Kings 1Könige 3Kgdms',
+  '2KI': '2Kgs 2Kön 2Kings 2Könige 4Kgdms',
+  '1CH': '1Chr 1Chronicles 1Chronik',
+  '2CH': '2Chr 2Chronicles 2Chronik',
+  'EZR': 'Ezra Esr Esra',
+  'NEH': 'Neh Nehemiah Nehemia',
+  'EST': 'Esth Est Esther Ester',
+  'JOB': 'Job Ijob Hiob Hi',
+  'PSA': 'Ps Pss Psalm Psalms Psalmen',
+  'PRO': 'Prov Spr Proverbs Sprüche',
+  'ECC': 'Eccl Koh Qoh Ecclesiastes Kohelet Prediger',
+  'SNG': 'Song Hld Cant Hoheslied',
+  'ISA': 'Isa Jes Isaiah Jesaja',
+  'JER': 'Jer Jeremiah Jeremia',
+  'LAM': 'Lam Klgl Lamentations Klagelieder',
+  'EZK': 'Ezek Ez Ezekiel Ezechiel Hesekiel',
+  'DAN': 'Dan Dn Daniel',
+  'HOS': 'Hos Hosea',
+  'JOL': 'Joel',
+  'AMO': 'Amos Am',
+  'OBA': 'Obad Obd Obadiah Obadja',
+  'JON': 'Jonah Jona',
+  'MIC': 'Mic Mi Micah Micha',
+  'NAM': 'Nah Nahum',
+  'HAB': 'Hab Habakkuk Habakuk',
+  'ZEP': 'Zeph Zef Zephaniah Zefanja',
+  'HAG': 'Hag Haggai',
+  'ZEC': 'Zech Sach Zechariah Sacharja',
+  'MAL': 'Mal Malachi Maleachi',
+  'TOB': 'Tob Tobit',
+  'JDT': 'Jdt Judith Judit',
+  'WIS': 'Wis Weish Wisdom Weisheit',
+  'SIR': 'Sir Sirach Ecclesiasticus',
+  'BAR': 'Bar Baruch',
+  'LJE': 'EpJer',
+  'SUS': 'Sus Susanna',
+  'BEL': 'Bel',
+  '1MA': '1Macc 1Makk',
+  '2MA': '2Macc 2Makk',
+  '3MA': '3Macc 3Makk',
+  '4MA': '4Macc 4Makk',
+  '1ES': '1Esd',
+  'ODA': 'Odes',
+  'PSS': 'PssSol',
+  'MAT': 'Matt Mt Matthew Matthäus',
+  'MRK': 'Mark Mk Mr Markus',
+  'LUK': 'Luke Lk Lukas',
+  'JHN': 'John Joh Jn Johannes',
+  'ACT': 'Acts Apg Apostelgeschichte',
+  'ROM': 'Rom Röm Romans Römer',
+  '1CO': '1Cor 1Kor 1Corinthians 1Korinther',
+  '2CO': '2Cor 2Kor 2Corinthians 2Korinther',
+  'GAL': 'Gal Galatians Galater',
+  'EPH': 'Eph Ephesians Epheser',
+  'PHP': 'Phil Philippians Philipper',
+  'COL': 'Col Kol Colossians Kolosser',
+  '1TH': '1Thess 1Thessalonians 1Thessalonicher',
+  '2TH': '2Thess 2Thessalonians 2Thessalonicher',
+  '1TI': '1Tim 1Timothy 1Timotheus',
+  '2TI': '2Tim 2Timothy 2Timotheus',
+  'TIT': 'Titus Tit',
+  'PHM': 'Phlm Philemon',
+  'HEB': 'Heb Hebr Hebrews Hebräer',
+  'JAS': 'Jas Jak James Jakobus',
+  '1PE': '1Pet 1Petr 1Peter 1Petrus',
+  '2PE': '2Pet 2Petr 2Peter 2Petrus',
+  '1JN': '1John 1Joh 1Johannes',
+  '2JN': '2John 2Joh 2Johannes',
+  '3JN': '3John 3Joh 3Johannes',
+  'JUD': 'Jude Jud Judas',
+  'REV': 'Rev Offb Apk Revelation Offenbarung',
+};
+
+final _codes = {
+  for (final e in _books.entries) ...{
+    e.key.toLowerCase(): e.key,
+    for (final name in e.value.split(' ')) name.toLowerCase(): e.key,
+  },
+};
+
+/// The USFM code of a biblical book under any known name, or null.
+String? bookCode(String name) => _codes[name.replaceAll(RegExp(r'[\s.]'), '').toLowerCase()];
+
+final _biblical = RegExp(
+  r'^\s*((?:[1-5]\s*\.?\s*)?\p{L}[\p{L}\d]*|[1-4][A-Z]{2})\.?\s*(?:(\d+)(?:\s*[,.:]\s*(\d+\p{Ll}?))?)?\s*$',
+  unicode: true,
+);
+
+/// Turns what a reader writes into the form packs use: `Mk 1,1`, `Mark 1:1`
+/// and `MRK.1.1` all give `MRK.1.1`. In other systems spaces, commas and
+/// colons separate levels, and `§` is dropped.
+String normaliseRef(String ref, String system) {
+  if (system == 'bible') {
+    final m = _biblical.firstMatch(ref);
+    final book = m == null ? null : bookCode(m[1]!);
+    if (book != null) return [book, ?m![2], ?m[3]].join('.');
+  }
+  return ref.replaceAll('§', '').trim().replaceAll(RegExp(r'[\s,:.]+'), '.');
+}
+
+const _beyondHebrewBible = {
+  'TOB', 'JDT', 'WIS', 'SIR', 'BAR', 'LJE', 'SUS', 'BEL', '1MA', '2MA', '3MA', '4MA', //
+  '1ES', 'ODA', 'PSS',
+};
+
+/// Books in the order of the common number codes: Genesis 1, Matthew 40.
+final _numbered = [
+  for (final code in _books.keys)
+    if (!_beyondHebrewBible.contains(code)) code,
+];
+
+/// `43001018` for `JHN.1.18`. Null outside the 66 numbered books.
+int? verseCode(String ref) {
+  final parts = ref.split('.');
+  final book = _numbered.indexOf(parts.first) + 1;
+  if (book == 0 || parts.length != 3) return null;
+  final chapter = int.tryParse(parts[1]), verse = int.tryParse(parts[2]);
+  return chapter == null || verse == null ? null : book * 1000000 + chapter * 1000 + verse;
+}
+
+/// `JHN.1.18` for `43001018`, or null.
+String? verseRef(int code) {
+  final book = code ~/ 1000000;
+  if (book < 1 || book > _numbered.length) return null;
+  return '${_numbered[book - 1]}.${code ~/ 1000 % 1000}.${code % 1000}';
+}

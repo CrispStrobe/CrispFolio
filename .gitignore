@@ -1,0 +1,5 @@
+.dart_tool/
+build/
+# Built packs and downloaded sources never belong in the repository.
+*.folio
+/data/

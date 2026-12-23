@@ -1,0 +1,18 @@
+name: folio_tools
+description: The folio command line and MCP server, generated from one command registry. Pure Dart.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.12.0
+executables:
+  folio:
+dependencies:
+  crypto: ^3.0.0
+  args: ^2.7.0
+  folio_core: ^0.1.0
+  folio_import: ^0.1.0
+  http: ^1.5.0
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0

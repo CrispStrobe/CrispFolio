@@ -1,0 +1,438 @@
+import 'dart:typed_data';
+
+import 'fold.dart';
+import 'pack.dart';
+
+/// Tokens [start] up to [end] that match one part of a query.
+typedef Span = ({int start, int end});
+
+/// A passage in which every part of a query occurs.
+typedef Hit = ({int passage, List<Span> spans});
+
+/// A parsed query. The language, by example:
+///
+/// * `λογος αρχη`: both words in the same passage, accents optional
+/// * `"εν αρχη"`: a phrase, also across a passage boundary
+/// * `"εν ..2 λογος"`: up to two words in between
+/// * `lemma:λεγω`, `morph:V-A*`, `strong:3056`: other layers; `*` and `?`
+/// * `lemma:λογος|ρημα`: either value; `lemma:λογος&morph:N-D*`: both on one word
+/// * `text=λόγος`: exact spelling with `=`
+/// * `θεος NEAR/5 λογος`: within five words, in any order
+/// * `-lemma:θεος`: not in the passage
+class Query {
+  Query._(this._units);
+
+  final List<_Unit> _units;
+
+  static Query parse(String source) => Query._(_Parser(source).parse());
+
+  /// The layers the query names, such as `lemma`.
+  Set<String> get layers => {
+    for (final u in _units)
+      for (final p in u.phrases)
+        for (final w in p.words)
+          for (final t in w.tests) ?t.layer,
+  };
+
+  /// All matching passages in text order.
+  List<Hit> run(Pack pack) {
+    // Start with the rarest part. The others then only matter in the passages
+    // it was found in.
+    final units = [for (final u in _units) u.bind(pack)]
+      ..sort((a, b) => a.negative != b.negative ? (a.negative ? 1 : -1) : a.cost.compareTo(b.cost));
+    Map<int, List<Span>>? found;
+    for (final unit in units) {
+      final here = unit.byPassage(found?.keys);
+      if (unit.negative) {
+        here.keys.forEach(found!.remove);
+        continue;
+      }
+      final earlier = found;
+      if (earlier != null) {
+        here.removeWhere((passage, _) => !earlier.containsKey(passage));
+        here.forEach((passage, spans) => spans.addAll(earlier[passage]!));
+      }
+      found = here;
+      if (found.isEmpty) return const [];
+    }
+    return [
+      for (final p in found!.keys.toList()..sort())
+        (passage: p, spans: found[p]!..sort((a, b) => a.start.compareTo(b.start))),
+    ];
+  }
+}
+
+/// Phrases joined by NEAR, or a single phrase. A word is a phrase of one.
+class _Unit {
+  _Unit(this.negative, this.phrases, this.distances);
+
+  final bool negative;
+  final List<_Phrase> phrases;
+  final List<int> distances;
+
+  _BoundUnit bind(Pack pack) =>
+      _BoundUnit(pack, negative, [for (final p in phrases) p.bind(pack)], distances);
+}
+
+class _BoundUnit {
+  _BoundUnit(this._pack, this.negative, this._phrases, this._distances);
+
+  final Pack _pack;
+  final bool negative;
+  final List<_BoundPhrase> _phrases;
+  final List<int> _distances;
+
+  /// Positions that have to be looked at.
+  late final int cost = _phrases.map((p) => p.cost).reduce((a, b) => a < b ? a : b);
+
+  /// Matches by passage. With [only], other passages may be left out.
+  Map<int, List<Span>> byPassage(Iterable<int>? only) {
+    final out = <int, List<Span>>{};
+    final word = _phrases.length == 1 ? _phrases.single.single : null;
+    if (only != null && word != null) {
+      final tokens = only.fold(0, (n, p) => n + _pack.end(p) - _pack.start(p));
+      if (tokens < cost) {
+        for (final p in only) {
+          for (var t = _pack.start(p); t < _pack.end(p); t++) {
+            final end = word.end(t);
+            if (end >= 0) out.putIfAbsent(p, () => []).add((start: t, end: end));
+          }
+        }
+        return out;
+      }
+    }
+    var passage = 0;
+    for (final span in _match()) {
+      if (span.start >= _pack.end(passage)) passage = _pack.passageOf(span.start);
+      out.putIfAbsent(passage, () => []).add(span);
+    }
+    return out;
+  }
+
+  List<Span> _match() {
+    var spans = _phrases.first.match();
+    for (var i = 1; i < _phrases.length; i++) {
+      spans = _near(spans, _phrases[i].match(), _distances[i - 1]);
+    }
+    return spans;
+  }
+
+  static List<Span> _near(List<Span> a, List<Span> b, int distance) {
+    final out = <Span>[];
+    var from = 0;
+    for (final x in a) {
+      while (from < b.length && b[from].end + distance < x.start) {
+        from++;
+      }
+      for (var i = from; i < b.length && b[i].start <= x.end + distance; i++) {
+        final y = b[i];
+        if (y.start < x.end && x.start < y.end) continue; // the same words
+        out.add((start: x.start < y.start ? x.start : y.start, end: x.end > y.end ? x.end : y.end));
+      }
+    }
+    return out..sort((x, y) => x.start.compareTo(y.start));
+  }
+}
+
+class _Phrase {
+  _Phrase(this.words, this.gaps);
+
+  final List<_Word> words;
+
+  /// Most words allowed before `words[i + 1]`.
+  final List<int> gaps;
+
+  _BoundPhrase bind(Pack pack) => _BoundPhrase(pack, [for (final w in words) w.bind(pack)], gaps);
+}
+
+class _BoundPhrase {
+  _BoundPhrase(this.pack, this.words, this.gaps);
+
+  final Pack pack;
+  final List<_BoundWord> words;
+  final List<int> gaps;
+
+  int get cost => words.map((w) => w.cost).reduce((a, b) => a < b ? a : b);
+
+  /// The word, if there is only one.
+  _BoundWord? get single => words.length == 1 ? words.single : null;
+
+  List<Span> match() {
+    if (words.any((w) => w.cost == 0)) return const [];
+    // Walk the rarest word and test its neighbours in the columns: no other
+    // position list has to be read.
+    var pivot = 0;
+    for (var i = 1; i < words.length; i++) {
+      if (words[i].cost < words[pivot].cost) pivot = i;
+    }
+    int right(int i, int at) {
+      if (i == words.length) return at;
+      for (var gap = 0; gap <= gaps[i - 1] && at + gap < pack.tokenCount; gap++) {
+        final end = words[i].end(at + gap);
+        if (end < 0) continue;
+        final last = right(i + 1, end);
+        if (last >= 0) return last;
+      }
+      return -1;
+    }
+
+    // One pivot can belong to several beginnings, so collect them all and
+    // read each one forwards.
+    final starts = <int>{};
+    void left(int i, int at) {
+      if (i < 0) {
+        starts.add(at);
+        return;
+      }
+      for (var gap = 0; gap <= gaps[i] && at - gap > 0; gap++) {
+        for (var length = 1; length <= words[i].longest && length <= at - gap; length++) {
+          final start = at - gap - length;
+          if (words[i].end(start) == at - gap) left(i - 1, start);
+        }
+      }
+    }
+
+    for (final at in words[pivot].candidates()) {
+      if (words[pivot].end(at) >= 0) left(pivot - 1, at);
+    }
+    final out = <Span>[];
+    for (final start in starts.toList()..sort()) {
+      final end = right(1, words.first.end(start));
+      if (end >= 0) out.add((start: start, end: end));
+    }
+    return out;
+  }
+}
+
+/// Conditions on one word.
+class _Word {
+  _Word(this.tests);
+
+  final List<_Test> tests;
+
+  _BoundWord bind(Pack pack) => _BoundWord(pack, [for (final t in tests) t.bind(pack)]);
+}
+
+class _BoundWord {
+  _BoundWord(this._pack, this._tests) {
+    for (final t in _tests) {
+      if (t.cost < _cheapest.cost) _cheapest = t;
+    }
+  }
+
+  final Pack _pack;
+  final List<_BoundTest> _tests;
+  late _BoundTest _cheapest = _tests.first;
+
+  int get cost => _cheapest.cost;
+
+  /// Most tokens one written word may consist of.
+  int get longest => _pack.layerNames.contains('word') ? 8 : 1;
+
+  Uint32List candidates() => _cheapest.positions();
+
+  /// The end of the match that starts at [token], or -1.
+  int end(int token) {
+    var end = token + 1;
+    for (final t in _tests) {
+      final e = t.end(token);
+      if (e < 0) return -1;
+      if (e > end) end = e;
+    }
+    return end;
+  }
+}
+
+class _Test {
+  _Test(this.layer, this.exact, this.values);
+
+  final String? layer;
+  final bool exact;
+  final List<String> values;
+
+  _BoundTest bind(Pack pack) {
+    if (layer == null) {
+      final folded = [for (final v in values) _fold(v, pack.info.language)];
+      return _BoundTest(pack, [
+        _Matches(pack.layer('form')!, folded),
+        if (pack.layer('word') case final w?) _Matches(w, folded),
+      ]);
+    }
+    // Glosses are only indexed folded, so `gloss=` means the same as `gloss:`.
+    final companion = exact && pack.layer(layer!)?.indexed != false ? null : pack.layer('$layer~');
+    final target = companion ?? pack.layer(layer!);
+    if (target == null || !target.indexed) return _BoundTest(pack, const []);
+    final language = layer == 'gloss' ? 'en' : pack.info.language;
+    return _BoundTest(pack, [
+      _Matches(
+        target,
+        companion == null ? values : [for (final v in values) _fold(v, language)],
+        exact: companion == null,
+      ),
+    ]);
+  }
+
+  /// Folds around the wildcards, which folding must not touch.
+  static String _fold(String value, String language) =>
+      value.splitMapJoin(RegExp('[*?]'), onNonMatch: (s) => fold(s, language));
+}
+
+class _BoundTest {
+  _BoundTest(this._pack, this._layers);
+
+  final Pack _pack;
+  final List<_Matches> _layers;
+
+  late final int cost = _layers.fold(0, (sum, m) => sum + m.cost);
+
+  Uint32List positions() {
+    if (_layers.length == 1) return _layers.first.positions();
+    final all = Uint32List(cost);
+    var at = 0;
+    for (final m in _layers) {
+      final p = m.positions();
+      all.setAll(at, p);
+      at += p.length;
+    }
+    return _sortedUnique(all);
+  }
+
+  int end(int token) {
+    // The whole written word wins over its first part.
+    if (_layers.length == 2 && _layers[1].contains(token)) {
+      final after = _pack.layer('after')!;
+      final limit = _pack.end(_pack.passageOf(token));
+      var end = token;
+      while (end + 1 < limit && after.value(end).isEmpty) {
+        end++;
+      }
+      return end + 1;
+    }
+    return _layers.isNotEmpty && _layers.first.contains(token) ? token + 1 : -1;
+  }
+}
+
+Uint32List _sortedUnique(Uint32List values) {
+  values.sort();
+  var n = 0;
+  for (var i = 0; i < values.length; i++) {
+    if (i == 0 || values[i] != values[i - 1]) values[n++] = values[i];
+  }
+  return Uint32List.sublistView(values, 0, n);
+}
+
+/// The terms of one layer that match any of the given patterns.
+class _Matches {
+  _Matches(this._layer, List<String> patterns, {bool exact = false}) {
+    final terms = _layer.terms;
+    for (final pattern in patterns) {
+      final wild = pattern.indexOf(RegExp('[*?]'));
+      if (wild < 0) {
+        final at = terms.lowerBound(pattern);
+        if (pattern.isEmpty) continue;
+        if (at < terms.length && terms[at] == pattern) {
+          _ids.add(at);
+        } else if (exact) {
+          _ids.addAll(_layer.equivalents(pattern));
+        }
+        continue;
+      }
+      final prefix = pattern.substring(0, wild);
+      final simple = pattern.length == wild + 1 && pattern.endsWith('*');
+      final regex = RegExp(
+        '^${pattern.splitMapJoin(RegExp('[*?]'), onMatch: (m) => m[0] == '*' ? '.*' : '.', onNonMatch: RegExp.escape)}\$',
+        unicode: true,
+      );
+      for (var i = terms.lowerBound(prefix); i < terms.length; i++) {
+        if (!terms[i].startsWith(prefix)) break;
+        if (terms[i].isNotEmpty && (simple || regex.hasMatch(terms[i]))) _ids.add(i);
+      }
+    }
+  }
+
+  final Layer _layer;
+  final _ids = <int>{};
+
+  late final int cost = _ids.fold(0, (sum, id) => sum + _layer.count(id));
+
+  bool contains(int token) => _ids.contains(_layer.id(token));
+
+  Uint32List positions() {
+    final out = Uint32List(cost);
+    var at = 0;
+    for (final id in _ids) {
+      at = _layer.positions(id, out, at);
+    }
+    if (_ids.length > 1) out.sort();
+    return out;
+  }
+}
+
+class _Parser {
+  _Parser(this.source);
+
+  final String source;
+
+  static final _near = RegExp(r'^NEAR/(\d{1,3})$');
+  static final _gap = RegExp(r'^\.\.(\d{1,3})$');
+  static final _layer = RegExp(r'^([a-z]+)([:=])(.*)$', dotAll: true);
+
+  Never _fail(String why) => throw FormatException('$why in query', source);
+
+  List<_Unit> parse() {
+    final units = <_Unit>[];
+    int? near;
+    for (final m in RegExp(r'(-?)(?:"([^"]*)"|(\S+))').allMatches(source)) {
+      final quoted = m[2], bare = m[3];
+      if (bare != null) {
+        if (bare.contains('"')) _fail('Unclosed or misplaced quotation mark');
+        final n = _near.firstMatch(bare);
+        if (n != null) {
+          if (units.isEmpty || near != null) _fail('NEAR needs a word on both sides');
+          near = int.parse(n[1]!);
+          continue;
+        }
+      }
+      final phrase = _phrase(quoted ?? bare!);
+      if (near != null) {
+        if (m[1]!.isNotEmpty) _fail('NEAR cannot be followed by an exclusion');
+        units.last
+          ..phrases.add(phrase)
+          ..distances.add(near);
+        near = null;
+      } else {
+        units.add(_Unit(m[1]!.isNotEmpty, [phrase], []));
+      }
+    }
+    if (near != null) _fail('NEAR needs a word on both sides');
+    if (units.every((u) => u.negative)) _fail('Nothing to look for');
+    return units;
+  }
+
+  _Phrase _phrase(String text) {
+    final words = <_Word>[];
+    final gaps = <int>[];
+    var gap = 0;
+    for (final part in text.split(RegExp(r'\s+')).where((p) => p.isNotEmpty)) {
+      final g = _gap.firstMatch(part);
+      if (g != null) {
+        if (words.isEmpty) _fail('A gap needs a word before it');
+        gap = int.parse(g[1]!);
+        continue;
+      }
+      if (words.isNotEmpty) gaps.add(gap);
+      gap = 0;
+      words.add(_Word([for (final t in part.split('&')) _test(t)]));
+    }
+    if (words.isEmpty) _fail('Empty phrase');
+    if (gap != 0) _fail('A gap needs a word after it');
+    return _Phrase(words, gaps);
+  }
+
+  _Test _test(String text) {
+    final m = _layer.firstMatch(text);
+    final values = (m == null ? text : m[3]!).split('|');
+    if (values.any((v) => v.isEmpty)) _fail('Missing value');
+    return _Test(m?[1], m?[2] == '=', values);
+  }
+}

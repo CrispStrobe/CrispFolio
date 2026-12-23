@@ -1,0 +1,173 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_tools/io.dart';
+import 'package:test/test.dart';
+
+PackInfo info(String id, String language, String references) => PackInfo(
+  id: id,
+  title: id,
+  language: language,
+  licence: Licence.parse('CC-BY-4.0'),
+  attribution: 'Someone',
+  source: 'none',
+  references: references,
+);
+
+Pack open(ImportResult r) => Pack.open(r.pack.build());
+
+final library = MemoryLibrary([
+  open(
+    importMacula([
+      'ref\ttext\tafter\tlemma\tstrong\tmorph\tgloss',
+      'JHN 1:1!1\tἘν\t \tἐν\t1722\tPREP\tIn',
+      'JHN 1:1!2\tἀρχῇ\t \tἀρχή\t746\tN-DSF\tbeginning',
+      'JHN 1:2!1\tοὗτος\t.\tοὗτος\t3778\tD-NSM\tHe',
+    ], info('gnt', 'grc', 'bible')),
+  ),
+  open(
+    importStepLexicon(
+      'G0746\tG0746 =\tG0746\tἀρχή\tarchē\tG:N-F\tbeginning\t<b>ἀρχή</b>, ἡ, beginning',
+      info('lex', 'grc', 'lexicon'),
+    ),
+  ),
+  open(() {
+    final r = ImportResult(PackBuilder(info('comm', 'en', 'commentary')));
+    importAquifer([
+      {'index_reference': '43001001-43001018', 'title': 'Prologue', 'content': '<p>A hymn.</p>'},
+      {'index_reference': '43002001', 'title': 'Cana', 'content': '<p>A wedding.</p>'},
+    ], r);
+    return r;
+  }()),
+]);
+
+Future<Json> run(String name, Json arguments) =>
+    commands.singleWhere((c) => c.name == name)(library, arguments);
+
+void main() {
+  test('commands answer with edition and licence', () async {
+    final read = await run('read', {'text': 'gnt', 'ref': 'Joh 1,1-2'});
+    expect([for (final p in read['passages'] as List) (p as Json)['text']], ['Ἐν ἀρχῇ', 'οὗτος.']);
+    expect(read['source'], containsPair('licence', 'CC-BY-4.0'));
+
+    final found = await run('search', {'text': 'gnt', 'query': 'lemma:αρχη'});
+    expect(found['distribution'], {'JHN': 1});
+    expect(((found['hits'] as List).single as Json)['matches'], ['ἀρχῇ']);
+    final outside = await run('search', {'text': 'gnt', 'query': 'αρχη', 'within': 'Joh 1,2'});
+    expect(outside['passages'], 0);
+
+    for (final word in ['ἀρχή', 'αρχη', 'G746', 'g0746']) {
+      final e = await run('define', {'word': word});
+      expect(e['entries'], hasLength(1), reason: word);
+    }
+    final notes = await run('notes', {'ref': 'John 1:5'});
+    expect(((notes['notes'] as List).single as Json)['ref'], 'JHN.1.1-JHN.1.18');
+    final quote = await run('quote', {'quote': 'εν αρχη'});
+    expect([quote['ref'], quote['fidelity']], ['JHN.1.1', 'spelling']);
+    expect(await run('quote', {'quote': 'arma virumque'}), containsPair('found', false));
+  });
+
+  test('every result can be shown and sent as JSON', () async {
+    const arguments = {
+      'texts': <String, Object?>{},
+      'read': {'text': 'gnt', 'ref': 'JHN.1'},
+      'search': {'text': 'gnt', 'query': 'εν'},
+      'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
+      'define': {'word': 'ἀρχή'},
+      'compare': {'ref': 'JHN.1.1'},
+      'notes': {'ref': 'JHN.1.1'},
+      'quote': {'quote': 'εν αρχη'},
+    };
+    for (final c in commands.where((c) => !c.online)) {
+      final result = await c(library, arguments[c.name]!);
+      expect(jsonEncode(result), isNotEmpty);
+      expect(c.show(result), isNotEmpty, reason: c.name);
+    }
+  });
+
+  test('mistakes are explained', () {
+    Matcher says(String text) =>
+        throwsA(isA<UserError>().having((e) => e.message, 'message', contains(text)));
+    expect(() => run('read', {'text': 'gnt'}), says('Missing argument "ref"'));
+    expect(() => run('read', {'text': 'gnt', 'ref': 'x', 'y': 1}), says('Unknown argument "y"'));
+    expect(() => run('read', {'text': 'gnt', 'ref': 'Joh 9,9'}), says('no passage'));
+    expect(() => run('read', {'text': 'no', 'ref': '1'}), says('No text'));
+    expect(() => run('search', {'text': 'gnt', 'query': '"a'}), says('quotation mark'));
+    expect(() => run('search', {'text': 'gnt', 'query': 'pos:verb'}), says('It has: '));
+    expect(() => run('search', {'text': 'gnt', 'query': 'a', 'limit': -1}), says('whole number'));
+  });
+
+  group('MCP', () {
+    final server = McpServer(library);
+    Future<Json> ask(Object? message) async =>
+        jsonDecode((await server.handle(jsonEncode(message)))!) as Json;
+
+    test('handshake', () async {
+      Future<Object?> version(String asked) async =>
+          ((await ask({
+                'jsonrpc': '2.0',
+                'id': 1,
+                'method': 'initialize',
+                'params': {'protocolVersion': asked},
+              }))['result']
+              as Json)['protocolVersion'];
+      expect(await version('2025-06-18'), '2025-06-18');
+      expect(await version('1999-01-01'), '2025-11-25');
+      expect(await server.handle('{"jsonrpc":"2.0","method":"notifications/initialized"}'), isNull);
+    });
+
+    test('lists every command with a schema', () async {
+      final tools = ((await ask({'id': 2, 'method': 'tools/list'}))['result'] as Json)['tools'];
+      expect(tools, hasLength(commands.length));
+      expect({for (final t in tools as List) (t as Json)['name']}, hasLength(commands.length));
+    });
+
+    test('calls tools and reports errors in the right place', () async {
+      Future<Json> call(String name, Json arguments) => ask({
+        'id': 'a',
+        'method': 'tools/call',
+        'params': {'name': name, 'arguments': arguments},
+      });
+      final good =
+          (await call('read_passage', {'text': 'gnt', 'ref': 'JHN.1.1'}))['result'] as Json;
+      expect(good['isError'], isNull);
+      expect(
+        jsonDecode(((good['content'] as List).single as Json)['text'] as String),
+        good['structuredContent'],
+      );
+      final bad = (await call('read_passage', {'text': 'gnt'}))['result'] as Json;
+      expect(bad['isError'], isTrue);
+      expect(((await call('nothing', {}))['error'] as Json)['code'], -32602);
+      expect(((await ask({'id': 1, 'method': 'x'}))['error'] as Json)['code'], -32601);
+      expect(((await ask([1]))['error'] as Json)['code'], -32600);
+      expect(jsonDecode((await server.handle('{'))!), containsPair('id', null));
+    });
+  });
+
+  group('folder', () {
+    late Directory folder;
+    setUp(() => folder = Directory.systemTemp.createTempSync('folio'));
+    tearDown(() => folder.deleteSync(recursive: true));
+
+    test('import stores a pack that can be read again', () async {
+      final shelf = FolderLibrary(Directory('${folder.path}/lib'));
+      final source = File('${folder.path}/a.txt')..writeAsStringSync('Eins zwei\n\nDrei');
+      final options = ['--title=T', '--language=de', '--attribution=A'];
+      Future<int> import(List<String> more) =>
+          runCli(['import', 'text', source.path, ...options, ...more], library: shelf);
+      expect(await import(['--id=own', '--licence=CC0-1.0']), 0);
+      expect(shelf.packs.single.revision, startsWith('sha256:'));
+      expect((await shelf.open('own')).passageText(1), 'Drei');
+      expect(await runCli(['read', 'own', '1'], library: shelf), 0);
+      expect(await import(['--id=own2', '--licence=All rights reserved']), 2);
+      expect(await import(['--id=../evil', '--licence=CC0-1.0']), 2);
+      expect(await runCli(['read', '../a', '1'], library: shelf), 2);
+      source.writeAsBytesSync([0xE4, 0x20]);
+      expect(await import(['--id=own3', '--licence=CC0-1.0']), 2);
+      expect(shelf.packs, hasLength(1));
+    });
+  });
+}

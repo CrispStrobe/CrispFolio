@@ -1,0 +1,243 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:test/test.dart';
+
+PackInfo info(String language) => PackInfo(
+  id: 't',
+  title: 'Test',
+  language: language,
+  licence: Licence.parse('CC0-1.0'),
+  attribution: 'none',
+  source: 'none',
+);
+
+Map<String, String> texts(ImportResult r) {
+  final p = Pack.open(r.pack.build());
+  return {for (var i = 0; i < p.passageCount; i++) p.refs[i]: p.passageText(i)};
+}
+
+String tei(String body) =>
+    '<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader><title>no</title></teiHeader>'
+    '<text><body>$body</body></text></TEI>';
+
+void main() {
+  group('TEI', () {
+    test('numbered divisions, lines and headings name the passages', () {
+      final r = importTei(
+        tei(
+          '<div n="1"><head>De   deo</head><p n="1">Deus est.</p><p>Item</p></div>'
+          '<div n="2"><lg><l n="1">arma</l><l n="2">virum</l></lg></div>',
+        ),
+        info('la'),
+      );
+      expect(texts(r), {
+        '1.head1': 'De deo',
+        '1.1': 'Deus est.',
+        '1.p1': 'Item',
+        '2.1': 'arma',
+        '2.2': 'virum',
+      });
+      expect(r.warnings, isEmpty);
+    });
+
+    test('keeps the printed text and moves the editor to annotations', () {
+      final r = importTei(
+        tei(
+          '<p n="1">Die <choice><orig>Theile</orig><reg>Teile</reg></choice> der '
+          '<app><lem wit="#A">Welt</lem><rdg wit="#B">Erde</rdg></app>'
+          '<note resp="#ed">Vgl. § 2</note> <del>nicht</del><pb n="12"/>sind Ver<lb break="no"/>\n nunft</p>',
+        ),
+        info('de'),
+      );
+      expect(texts(r), {'1': 'Die Theile der Welt sind Vernunft'});
+      final a = {
+        for (final x in r.pack.annotations) '${x.type}:${x.data['text'] ?? x.data['n']}': x,
+      };
+      expect(
+        a.keys,
+        containsAll([
+          'alternative:Teile',
+          'reading:Welt',
+          'reading:Erde',
+          'note:Vgl. § 2',
+          'deleted:nicht',
+          'page:12',
+        ]),
+      );
+      expect([a['reading:Erde']!.start, a['reading:Erde']!.end], [3, 4]);
+      expect(a['page:12']!.start, 4);
+    });
+
+    test('page breaks between passages belong to the next one', () {
+      final r = importTei(tei('<p n="1">a b</p><pb n="2"/><p n="2">c</p>'), info('la'));
+      expect(Pack.open(r.pack.build()).page(2), '2');
+      expect(Pack.open(r.pack.build()).page(1), null);
+    });
+
+    test('verse inside a paragraph stays there; marks inside can be cited', () {
+      final r = importTei(
+        tei(
+          '<div n="7"><p><milestone unit="section" n="514a"/>eins <quote><l>zwei</l><l>drei</l></quote> vier'
+          '</p><p><milestone unit="section" n="514b"/>fünf</p><p>sechs</p></div>',
+        ),
+        info('de'),
+      );
+      expect(texts(r), {'7.p1': 'eins zwei drei vier', '7.p2': 'fünf', '7.p3': 'sechs'});
+      final p = Pack.open(r.pack.build());
+      expect(p.resolve('514a'), [0]);
+      expect(p.resolve('514b'), [1, 2]);
+      expect(p.resolve('514c'), isEmpty);
+    });
+
+    test('word elements keep their analysis', () {
+      final r = importTei(
+        tei('<p n="1"><w lemma="λέγω" pos="verb">εἶπεν</w> <w lemma="δέ">δ᾽</w>, ὁ</p>'),
+        info('grc'),
+      );
+      final p = Pack.open(r.pack.build());
+      expect(p.passageText(0), 'εἶπεν δ᾽, ὁ');
+      expect(p.token(0), containsPair('lemma', 'λέγω'));
+      expect(p.token(2).containsKey('lemma'), isFalse);
+    });
+
+    test('entities from the document, a table and nowhere', () {
+      final table = parseEntities('<!ENTITY A.macr "&#0100;" >', hexWithoutX: true);
+      final r = importTei(
+        '<!DOCTYPE TEI [<!ENTITY own "x&#x304;">]>${tei('<p n="1">&own; &A.macr; &auml; &nix;</p>')}',
+        info('la'),
+        entities: table,
+      );
+      expect(texts(r)['1'], startsWith('x\u0304 Ā ä'));
+      expect(r.warnings, {'unknown entity &nix;': 1});
+    });
+
+    test('is refused without a text', () {
+      expect(() => importTei('<a/>', info('la')), throwsFormatException);
+    });
+  });
+
+  group('TUSTEP', () {
+    test('decodes the documented codes and reports the others', () {
+      final seen = <String>[];
+      expect(
+        decodeTustep(r'%/el%/eve %/el%\eve %:u 5 % #/+x#/- %<a', const TustepCodes(), seen.add),
+        'éléve élève ü 5 % #/+x#/- %<a',
+      );
+      expect(
+        seen,
+        unorderedEquals([
+          'unknown TUSTEP code %<',
+          'unknown TUSTEP code #/+',
+          'unknown TUSTEP code #/-',
+        ]),
+      );
+    });
+    test('takes further codes from a table', () {
+      final codes = TustepCodes.parse('// remark\n%<\tU+0302\n^x\tſ\n');
+      expect(decodeTustep(r'%<%/a ^x', codes, fail), '\u1EA5 ſ');
+    });
+    test('reads tagged text as TEI, other text by blank lines', () {
+      expect(texts(importTustep(tei('<p n="4">%/a</p>'), info('fr'))), {'4': 'á'});
+      expect(texts(importTustep('eins\nzwei\n\ndrei', info('de'))), {
+        '1': 'eins zwei',
+        '2': 'drei',
+      });
+    });
+  });
+
+  test('MACULA keeps open layers and drops the licensed ones', () {
+    final r = importMacula([
+      'xml:id\tref\tclass\tgloss\ttext\tafter\tlemma\tstrong\tmorph\tdomain\tln',
+      'n1\tJHN 1:1!1\tprep\tIn\tἘν\t \tἐν\t976\tPREP\t067002\t67.33',
+      'n2\tJHN 1:1!2\tnoun\tbeginning\tἀρχῇ\t,\tἀρχή\t746\tN-DSF\t067003\t67.65',
+      'n3\tJHN 1:2!1\tnoun\tx\t\t\t\t\t\t\t',
+    ], info('grc'));
+    final p = Pack.open(r.pack.build());
+    expect(p.passageText(p.find('JHN.1.1').single), 'Ἐν ἀρχῇ,');
+    expect(p.token(0), containsPair('strong', 'G0976'));
+    expect(p.layerNames, isNot(contains('domain')));
+    expect(
+      p.token(1).keys,
+      unorderedEquals(['text', 'form', 'lemma', 'pos', 'morph', 'strong', 'gloss']),
+    );
+    expect(r.warnings, {'unwritten word (elided article) left out': 1});
+  });
+
+  test('LXX uses the repaired word and marks guesses', () {
+    final r = importLxx('code\tabbr\tname\ttlg\n9\t1Kgdms\tx\ty', [
+      '009001002 NP -------- APXH, ΑΡΧΗ αρχη ΑΡΧΗ grc morpheus-proper\n009001003 N- ----GSM- οἴκτου οἴκτου οἴκτου ο ͂ίκτης grc morpheus\n',
+    ], info('grc'));
+    final p = Pack.open(r.pack.build());
+    expect(p.refs[0], '1SA.1.2');
+    expect(p.passageText(0), 'ΑΡΧΗ,');
+    expect(p.token(0), containsPair('guess', 'yes'));
+    expect(p.token(1), containsPair('lemma', 'ο͂ίκτης'));
+  });
+
+  test('OpenITI: headings, joined lines, pages that close', () {
+    final r = importOpenIti(
+      '######OpenITI#\n#META#Header#End#\n### | باب\n# كلام\n~~طويل ms01\n# PageV01P005\n# آخر PageV01P006\n',
+      info('ar'),
+    );
+    expect(texts(r), {'1.h': 'باب', '1.1': 'كلام طويل', '1.2': 'آخر'});
+    final p = Pack.open(r.pack.build());
+    expect([p.page(0), p.page(2), p.page(3)], ['1:5', '1:5', '1:6']);
+  });
+
+  test('Ganjoor: couplets are counted through the book', () {
+    Map<String, Object?> section(String title, List<String> lines) => {
+      'Title': title,
+      'Verses': [
+        for (var i = 0; i < lines.length; i++)
+          {'Position': i.isEven ? 'Right' : 'Left', 'Text': lines[i], 'CoupletIndex': i ~/ 2},
+      ],
+    };
+    final r = importGanjoor(
+      [
+        section('یک', ['آ', 'ب']),
+        section('دو', ['ج', 'د']),
+      ],
+      info('fa'),
+      book: '1',
+    );
+    expect(texts(r), {'1.1': 'آ / ب', '1.2': 'ج / د'});
+  });
+
+  test('STEPBible lexicon entries', () {
+    final p = Pack.open(
+      importStepLexicon(
+        'Header\n3258:G3056\tG3056 =\tG3056\tλόγος\tlogos\tG:N-M\tword\t<b>λόγος</b>, ὁ<BR />__1. <b>a word</b>\n',
+        info('grc'),
+      ).pack.build(),
+    );
+    expect(p.passageText(p.find('G3056').single), 'λόγος λόγος, ὁ\n1. a word');
+    expect(Query.parse('lemma:λογος').run(p), hasLength(1));
+  });
+
+  test('Bible Aquifer notes are named by the verses they cover', () {
+    final r = ImportResult(PackBuilder(info('en')));
+    importAquifer([
+      {
+        'index_reference': '43001001-43001018',
+        'title': 'John 1:1–18',
+        'content': '<p>A &amp; <em>b</em>.</p><p>C</p>',
+      },
+      {'index_reference': 'aaron', 'title': 'Aaron', 'content': '<h1>AARON</h1>'},
+    ], r);
+    expect(texts(r), {'JHN.1.1-JHN.1.18': 'John 1:1–18\nA & b.\nC', 'aaron': 'Aaron\nAARON'});
+  });
+
+  test('Brown-Driver-Briggs articles carry the numbers of the Hebrew text', () {
+    final r = importBdb(
+      '<lexicon><part><section><entry id="a.b"><w>אָב</w> <pos>n.m</pos> <def>father</def>'
+          '\n<sense n="1">of an individual</sense><status p="1">done</status></entry>'
+          '<entry id="a.c"><w>אבב</w> root<status p="1">base</status></entry></section></part></lexicon>',
+      '<index><entry id="x"><w>אב</w><xref bdb="a.b"/></entry></index>',
+      '<index><w aug="1">x</w><w aug="25a">x</w></index>',
+      info('hbo'),
+    );
+    expect(texts(r), {'H0001': 'אָב אָב n.m father\n1 of an individual', 'a.c': 'אבב אבב root'});
+    expect(Pack.open(r.pack.build()).token(0)['strong'], 'H0001 H0025a');
+    expect(r.warnings, {'article is only an outline': 1});
+  });
+}

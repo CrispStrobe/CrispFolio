@@ -1,0 +1,319 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:xml/xml.dart';
+
+import 'report.dart';
+import 'tokenise.dart';
+
+/// Reads entity declarations such as `<!ENTITY alpha "&#x3B1;">`.
+///
+/// The table published by the Trier Center for Digital Humanities writes
+/// hexadecimal numbers without the `x`, so a four-digit reference without it is
+/// read as hexadecimal when [hexWithoutX] is set.
+Map<String, String> parseEntities(String source, {bool hexWithoutX = false}) {
+  final out = <String, String>{};
+  for (final m in RegExp(r'<!ENTITY\s+(\S+)\s+"([^"]*)"').allMatches(source)) {
+    out[m[1]!] = m[2]!.replaceAllMapped(RegExp(r'&#(x?)([0-9A-Fa-f]+);'), (r) {
+      final hex = r[1]!.isNotEmpty || hexWithoutX;
+      return String.fromCharCode(int.parse(r[2]!, radix: hex ? 16 : 10));
+    });
+  }
+  return out;
+}
+
+class _Entities extends XmlDefaultEntityMapping {
+  _Entities(Map<String, String> own, this._unknown)
+    : super({...const XmlDefaultEntityMapping.html5().entities, ...own});
+
+  final void Function(String) _unknown;
+
+  @override
+  String? decodeEntity(String input) {
+    final value = super.decodeEntity(input);
+    if (value == null) _unknown(input);
+    return value;
+  }
+}
+
+/// Imports a TEI P5 text.
+///
+/// Numbered divisions and the paragraphs, lines and anonymous blocks in them
+/// become passages: `2.3.1`. The printed text is what the source prints:
+/// original spelling, abbreviations and errors stay, and the editor's
+/// regularisations, expansions, corrections, notes and variant readings are
+/// kept beside it as annotations.
+ImportResult importTei(String source, PackInfo info, {Map<String, String> entities = const {}}) {
+  final result = ImportResult(PackBuilder(info));
+  final doctype = RegExp(r'<!DOCTYPE[^\[>]*\[(.*?)\]\s*>', dotAll: true).firstMatch(source);
+  final own = {...entities, if (doctype != null) ...parseEntities(doctype[1]!)};
+  final mapping = _Entities(own, (name) => result.warn('unknown entity &$name;'));
+  final document = XmlDocument.parse(source, entityMapping: mapping);
+  final texts = document.descendantElements.where((e) => e.localName == 'text');
+  final outer = [
+    for (final t in texts)
+      if (!t.ancestorElements.any((a) => a.localName == 'text')) t,
+  ];
+  if (outer.isEmpty) throw const FormatException('No <text> element: not a TEI document');
+  for (final text in outer) {
+    _TeiWalker(result, outer.length > 1 ? text.getAttribute('n') : null).run(text);
+  }
+  return result;
+}
+
+const _units = {
+  'p',
+  'l',
+  'ab',
+  'head',
+  'trailer',
+  'salute',
+  'signed',
+  'speaker',
+  'stage',
+  'item',
+  'cell',
+};
+const _divisions = {
+  'div',
+  'div1',
+  'div2',
+  'div3',
+  'div4',
+  'div5',
+  'div6',
+  'div7',
+  'text',
+  'body',
+  'front',
+  'back',
+  'group',
+};
+const _skipped = {'teiHeader', 'fw', 'figure', 'facsimile', 'standOff', 'index'};
+
+class _TeiWalker {
+  _TeiWalker(this._result, String? root) : _path = [?root];
+
+  final ImportResult _result;
+  final List<String> _path;
+  final _counts = <String, int>{};
+  final _text = StringBuffer();
+  final _fixed = <FixedToken>[];
+  final _marks = <({int start, int end, String type, Map<String, String> data})>[];
+  String? _ref;
+  bool _space = true, _join = false;
+
+  void run(XmlElement text) {
+    _children(text);
+    _flush();
+  }
+
+  void _children(XmlElement e) => e.children.forEach(_node);
+
+  void _node(XmlNode node) {
+    if (node is XmlText || node is XmlCDATA) {
+      _write(node.value ?? '');
+    } else if (node is XmlElement) {
+      _element(node);
+    }
+  }
+
+  void _element(XmlElement e) {
+    final name = e.localName;
+    final n = e.getAttribute('n');
+    if (_skipped.contains(name)) return;
+    if (_divisions.contains(name)) return _division(e, name, n);
+    if (_units.contains(name)) {
+      // A verse or list inside a paragraph belongs to the paragraph.
+      if (_insideUnit(e)) {
+        _write(' ');
+        _children(e);
+        return _write(' ');
+      }
+      _flush();
+      _ref = _reference(name, n);
+      _children(e);
+      return _flush();
+    }
+    switch (name) {
+      case 'note' || 'app' || 'choice' || 'del' || 'surplus':
+        _editorial(e, name, n);
+      case 'add' || 'supplied' || 'unclear':
+        final start = _text.length;
+        _children(e);
+        _mark(name == 'add' ? 'added' : name, start, _attributes(e));
+      case 'gap':
+        _mark('gap', _text.length, _attributes(e));
+      case 'pb':
+        _mark('page', _text.length, {'n': n ?? '', 'facs': ?e.getAttribute('facs')});
+        _break(e);
+      case 'lb' || 'cb' || 'gb' || 'milestone':
+        if (name == 'milestone') {
+          _mark('milestone', _text.length, {'unit': e.getAttribute('unit') ?? '', 'n': n ?? ''});
+        }
+        _break(e);
+      case 'w':
+        final start = _text.length;
+        _children(e);
+        // The space before a word belongs to the text, not to the word.
+        var from = start;
+        final written = _text.toString();
+        while (from < written.length && written[from] == ' ') {
+          from++;
+        }
+        final pos = e.getAttribute('pos'), morph = e.getAttribute('msd') ?? e.getAttribute('ana');
+        if (written.length > from) {
+          _fixed.add((
+            start: from,
+            end: written.length,
+            layers: {'lemma': ?e.getAttribute('lemma'), 'pos': ?pos, 'morph': ?morph},
+          ));
+        }
+      default:
+        _children(e);
+    }
+  }
+
+  static bool _insideUnit(XmlElement e) =>
+      e.ancestorElements.any((a) => _units.contains(a.localName));
+
+  void _division(XmlElement e, String name, String? n) {
+    _flush();
+    // A division named by a CTS address repeats the work, not a level.
+    final named = n != null && !n.startsWith('urn:');
+    final numbered = named || (name.startsWith('div') && n == null);
+    if (numbered) {
+      _path.add(n?.replaceAll(RegExp(r'\s+'), '_') ?? '${_next('div')}');
+    }
+    _children(e);
+    _flush();
+    if (numbered) _path.removeLast();
+  }
+
+  int _next(String kind) =>
+      _counts.update('${_path.join('.')}/$kind', (v) => v + 1, ifAbsent: () => 1);
+
+  String _reference(String name, String? n) {
+    final last = n ?? '$name${_next(name)}';
+    return [..._path, last].join('.');
+  }
+
+  void _editorial(XmlElement e, String name, String? n) {
+    final start = _text.length;
+    switch (name) {
+      case 'note':
+        _mark('note', start, {'n': ?n, 'text': _plain(e), 'by': ?e.getAttribute('resp')});
+      case 'del' || 'surplus':
+        _mark('deleted', start, {'text': _plain(e), ..._attributes(e)});
+      case 'app':
+        final readings = [
+          for (final c in e.childElements)
+            if (c.localName == 'lem' || c.localName == 'rdg') c,
+        ];
+        final shown =
+            readings.where((r) => r.localName == 'lem').firstOrNull ?? readings.firstOrNull;
+        if (shown == null) return;
+        _children(shown);
+        for (final r in readings) {
+          _mark('reading', start, {
+            'text': _plain(r),
+            'wit': ?r.getAttribute('wit'),
+            if (identical(r, shown)) 'shown': 'yes',
+          });
+        }
+      case 'choice':
+        const printed = ['orig', 'sic', 'abbr'];
+        final options = e.childElements.toList();
+        final shown =
+            options.where((o) => printed.contains(o.localName)).firstOrNull ?? options.firstOrNull;
+        if (shown == null) return;
+        _children(shown);
+        for (final o in options) {
+          if (!identical(o, shown)) {
+            _mark('alternative', start, {'kind': o.localName, 'text': _plain(o)});
+          }
+        }
+    }
+  }
+
+  static Map<String, String> _attributes(XmlElement e) => {
+    for (final a in e.attributes)
+      if (const {
+        'reason',
+        'hand',
+        'resp',
+        'cert',
+        'extent',
+        'quantity',
+        'unit',
+        'place',
+      }.contains(a.localName))
+        a.localName: a.value,
+  };
+
+  static String _plain(XmlElement e) => e.innerText.replaceAll(RegExp(r'\s+'), ' ').trim();
+
+  void _mark(String type, int start, Map<String, String> data) =>
+      _marks.add((start: start, end: _text.length, type: type, data: data));
+
+  /// A line or page break is a space unless the source says the word goes on.
+  void _break(XmlElement e) {
+    if (e.getAttribute('break') == 'no') {
+      _join = true;
+    } else {
+      _write(' ');
+    }
+  }
+
+  void _write(String s) {
+    if (_ref == null) {
+      if (s.trim().isEmpty) return;
+      _ref = _reference('text', null);
+    }
+    final written = StringBuffer();
+    for (final c in s.split('')) {
+      if (c == ' ' || c == '\n' || c == '\t' || c == '\r') {
+        if (_space || _join) continue;
+        written.write(' ');
+        _space = true;
+      } else {
+        written.write(c);
+        _space = _join = false;
+      }
+    }
+    _text.write(written);
+  }
+
+  void _flush() {
+    final ref = _ref;
+    final text = _text.toString();
+    // Page breaks between passages wait for the next one.
+    if (ref != null && (text.trim().isNotEmpty || _marks.any((m) => m.type != 'page'))) {
+      final pack = _result.pack;
+      final at = addPassage(
+        pack,
+        ref,
+        text.trimRight(),
+        fixed: _fixed,
+        marks: [
+          for (final m in _marks) ...[m.start, m.end],
+        ],
+      );
+      for (var i = 0; i < _marks.length; i++) {
+        final m = _marks[i];
+        final start = at[2 * i];
+        final end = at[2 * i + 1];
+        pack.annotations.add(Annotation(m.type, start, end < start ? start : end, m.data));
+      }
+      _marks.clear();
+    } else {
+      for (var i = 0; i < _marks.length; i++) {
+        final m = _marks[i];
+        _marks[i] = (start: 0, end: 0, type: m.type, data: m.data);
+      }
+    }
+    _ref = null;
+    _text.clear();
+    _fixed.clear();
+    _space = true;
+    _join = false;
+  }
+}
