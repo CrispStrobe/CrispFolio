@@ -3,6 +3,8 @@
 Read, search and check classical texts: biblical, Greek, Latin, Hebrew, Arabic,
 Persian and German. Free software (MIT), in pure Dart.
 
+The web app: <https://crispstrobe.github.io/CrispFolio/>
+
 There is an app for iOS, Android, web, macOS, Windows and Linux, a command line,
 and an MCP server for assistants. All three use the same packages.
 

@@ -346,13 +346,13 @@ class _Matches {
     final terms = _layer.terms;
     for (final pattern in patterns) {
       if (_tilde.firstMatch(pattern) case final m? when !exact) {
-        final similar = similarTo(
-          pattern.substring(0, m.start),
-          language,
-          errors: int.parse(m[1] ?? '0'),
-        );
-        for (var i = 0; i < terms.length; i++) {
-          if (terms[i].isNotEmpty && similar(terms[i])) _ids.add(i);
+        final wanted = spellingKey(pattern.substring(0, m.start), language);
+        final errors = int.parse(m[1] ?? '0');
+        final keys = _keys[_layer] ??= [
+          for (var i = 0; i < terms.length; i++) spellingKey(terms[i], language),
+        ];
+        for (final (i, key) in keys.indexed) {
+          if (key.isNotEmpty && within(wanted, key, errors)) _ids.add(i);
         }
         continue;
       }
@@ -379,6 +379,9 @@ class _Matches {
       }
     }
   }
+
+  /// Spelling keys of all terms of a layer, worked out when first needed.
+  static final _keys = Expando<List<String>>();
 
   final Layer _layer;
   final _ids = <int>{};

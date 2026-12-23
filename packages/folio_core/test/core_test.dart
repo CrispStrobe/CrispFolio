@@ -333,7 +333,7 @@ void main() {
 
   test('similar spellings', () {
     bool like(String a, String b, String language, [int errors = 0]) =>
-        similarTo(fold(a, language), language, errors: errors)(fold(b, language));
+        similar(fold(a, language), fold(b, language), language, errors: errors);
     const same = [
       ('michi', 'mihi', 'la'),
       ('nichil', 'nihil', 'la'),

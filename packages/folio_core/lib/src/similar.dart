@@ -2,32 +2,26 @@ import 'dart:math';
 
 import 'fold.dart';
 
-/// Finds words that a scribe or an early printer may have written in place of
+/// Whether a scribe or an early printer may have written [form] in place of
 /// [word]: `michi` and `mihi`, `iusticia` and `iustitia`, `vnnd` and `und`,
 /// `ειμη` and `ειμι`. Both sides are folded forms.
 ///
 /// Beyond such habits up to [errors] letters may be wrong, missing or added, as
 /// after text recognition.
-bool Function(String form) similarTo(String word, String language, {int errors = 0}) {
-  final rules = _rules[familyOf(language)] ?? _otherRules;
-  final wanted = _key(word, rules);
-  return (form) {
-    // No rule makes a word more than twice as short.
-    if (form.length > 2 * wanted.length + 4) return false;
-    return _within(wanted, _key(form, rules), errors);
-  };
-}
+bool similar(String word, String form, String language, {int errors = 0}) =>
+    within(spellingKey(word, language), spellingKey(form, language), errors);
 
-String _key(String form, List<(RegExp, String)> rules) {
+/// What [form], a folded form, has in common with its other spellings.
+String spellingKey(String form, String language) {
   var key = form;
-  for (final (pattern, to) in rules) {
+  for (final (pattern, to) in _rules[familyOf(language)] ?? _otherRules) {
     key = key.replaceAllMapped(pattern, (m) => m.groupCount > 0 ? m[1]! : to);
   }
   return key.isEmpty ? form : key;
 }
 
 /// Whether at most [limit] letters have to be changed, added or left out.
-bool _within(String a, String b, int limit) {
+bool within(String a, String b, int limit) {
   if ((a.length - b.length).abs() > limit) return false;
   if (limit == 0) return a == b;
   var row = [for (var j = 0; j <= b.length; j++) j];
