@@ -104,6 +104,12 @@ words[1].attached?.lemma; // que
 - Compared with spaCy 3.8 on the test sets of Universal Dependencies, in passages of five
   sentences, all outputs were the same for each word. The tiny pipeline in the tests was
   made with spaCy for this purpose.
+- How often the analysis is right depends on the text. On Greek of the treebank it was
+  trained on (PROIEL), the small greCy pipeline has 95 % of the lemmas and 86 % of the
+  forms; on that of the other one (Perseus) 86 % and 56 %, partly because the treebanks
+  name forms differently. Relations are far less reliable than lemmas.
+- greCy knows elided words with the sign U+02BC (`δʼ`). With other apostrophes it gets
+  many of them wrong, so convert them before.
 - Numbers of strings have 64 bits and are kept as two halves, since browsers have no such
   integers.
 - Words depend on their neighbours, so give whole sentences, some hundred words at a time.
