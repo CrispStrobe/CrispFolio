@@ -108,6 +108,13 @@ class Matrix {
   late final int _rowBytes;
   late final _signed = Int8List.sublistView(_bytes);
 
+  /// The rows as they are in the file, if their numbers have eight bits.
+  Uint8List? get eightBits =>
+      _type == 8 ? Uint8List.sublistView(_bytes, _start, _start + rows * _rowBytes) : null;
+
+  /// How many numbers are in a row, with those that fill up the last block.
+  int get filledColumns => _type == 8 ? _rowBytes ~/ 34 * 32 : columns;
+
   /// Unpacks row [r] to [out].
   void read(int r, Float32List out) {
     var at = _start + r * _rowBytes;

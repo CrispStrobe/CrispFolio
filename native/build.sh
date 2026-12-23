@@ -24,11 +24,14 @@ source_of() { # name, version, given folder
   echo "$folder"
 }
 
-build() { # engine, source, target name, folder for the result, options for CMake
-  engine=$1 source=$2 out=$work/$3-$1 result=$4
-  shift 4
-  cmake -G Ninja -S "$source" -B "$out" -DCMAKE_BUILD_TYPE=Release -DFOLIO_ENGINE="$engine" \
-    -DCMAKE_PROJECT_INCLUDE="$here/engine.cmake" "$@" > "$out.log" 2>&1 ||
+build() { # engine, target name, folder for the result, options for CMake
+  engine=$1 out=$work/$2-$1 result=$3
+  shift 3
+  case $engine in
+    crispasr) set -- -S "$here/crispasr" -DSOURCE="$asr" "$@" ;;
+    crispembed) set -- -S "$embed" -DCMAKE_PROJECT_INCLUDE="$here/crispembed.cmake" "$@" ;;
+  esac
+  cmake -G Ninja -B "$out" -DCMAKE_BUILD_TYPE=Release "$@" > "$out.log" 2>&1 ||
     { tail -30 "$out.log"; exit 1; }
   ninja -C "$out" -j "$jobs" folio >> "$out.log" 2>&1 || { tail -30 "$out.log"; exit 1; }
   mkdir -p "$result"
@@ -37,8 +40,8 @@ build() { # engine, source, target name, folder for the result, options for CMak
 }
 
 both() {
-  build crispembed "$embed" "$@"
-  build crispasr "$asr" "$@"
+  build crispembed "$@"
+  build crispasr "$@"
 }
 
 mkdir -p "$work"
@@ -55,7 +58,7 @@ case $platform in
     [ $# -gt 0 ] || set -- arm64-v8a armeabi-v7a x86_64
     for abi in "$@"; do
       # The models for CrispASR are too large for phones.
-      build crispembed "$embed" "android-$abi" "$app/android/app/src/main/jniLibs/$abi" \
+      build crispembed "android-$abi" "$app/android/app/src/main/jniLibs/$abi" \
         -DANDROID_ABI="$abi" \
         -DCMAKE_TOOLCHAIN_FILE="$ndk/build/cmake/android.toolchain.cmake" \
         -DANDROID_PLATFORM=android-24 -DANDROID_STL=c++_static

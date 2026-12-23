@@ -3,6 +3,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:folio_translate/folio_translate.dart';
+import 'package:folio_translate/src/gguf_writer.dart' show eightBits;
 import 'package:folio_translate/src/kernel.dart';
 import 'package:folio_translate/src/layers.dart';
 import 'package:test/test.dart';
@@ -99,6 +100,110 @@ void main() {
         }
       }
     }
+  });
+
+  // In browsers, these go through tool/kernel.c: `dart test -p chrome`.
+  group('the kernel', () {
+    final random = Random(5), kernel = Kernel();
+    Float32List numbers(int count, [double most = 1]) => Float32List.fromList([
+      for (var i = 0; i < count; i++) (random.nextDouble() * 2 - 1) * most,
+    ]);
+
+    test('multiplies numbers of eight bits', () {
+      for (final (rows, columns) in [(8, 32), (24, 64), (12, 96), (16, 40)]) {
+        final filled = (columns + 31) ~/ 32 * 32, w = numbers(rows * filled), bias = numbers(rows);
+        final tiles = kernel.eightBits(eightBits(w), rows, columns, bias);
+        if (tiles == null) return;
+        final all = (rows + 7) & ~7;
+        for (final n in [1, 2, 3, 4, 5, 8]) {
+          final x = numbers(n * columns, 3), y = Float32List(n * all);
+          tiles.multiply(x, n, y);
+          for (var i = 0; i < n; i++) {
+            for (var r = 0; r < rows; r++) {
+              var sum = bias[r];
+              for (var c = 0; c < columns; c++) {
+                sum += w[r * filled + c] * x[i * columns + c];
+              }
+              expect(
+                y[i * all + r],
+                closeTo(sum, 0.03 * sqrt(columns)),
+                reason: '$rows x $columns, $n',
+              );
+            }
+          }
+        }
+      }
+    });
+
+    test('applies activations between two matrices', () {
+      final up = numbers(64 * 32), down = numbers(32 * 64), none = Float32List(64);
+      final first = kernel.eightBits(eightBits(up), 64, 32, none);
+      final second = kernel.eightBits(eightBits(down), 32, 64, Float32List(32));
+      for (final kind in Activation.values) {
+        final x = numbers(3 * 32, 2), y = kernel.feed(first, second, kind, x, 3);
+        if (y == null) return;
+        for (var i = 0; i < 3; i++) {
+          final wide = Float32List(64);
+          for (var r = 0; r < 64; r++) {
+            for (var c = 0; c < 32; c++) {
+              wide[r] += up[r * 32 + c] * x[i * 32 + c];
+            }
+          }
+          for (var r = 0; r < 64; r++) {
+            final v = wide[r];
+            wide[r] = switch (kind) {
+              Activation.relu => max(v, 0),
+              Activation.silu => v / (1 + exp(-v)),
+              Activation.gelu => gelu(Float32List.fromList([v]))[0],
+            };
+          }
+          for (var r = 0; r < 32; r++) {
+            var sum = 0.0;
+            for (var c = 0; c < 64; c++) {
+              sum += down[r * 64 + c] * wide[c];
+            }
+            expect(y[i * 32 + r], closeTo(sum, 0.5), reason: '$kind');
+          }
+        }
+      }
+    });
+
+    test('lets vectors look at each other', () {
+      const n = 7, heads = 2, width = 8, size = heads * width;
+      final q = numbers(n * size, 3), k = numbers(n * size, 3), v = numbers(n * size);
+      final out = Float32List(n * size);
+      if (!kernel.attend(q, k, v, n, heads, width, out)) return;
+      for (var h = 0; h < heads; h++) {
+        for (var i = 0; i < n; i++) {
+          final weights = [
+            for (var j = 0; j < n; j++)
+              () {
+                var sum = 0.0;
+                for (var c = 0; c < width; c++) {
+                  sum += q[i * size + h * width + c] * k[j * size + h * width + c];
+                }
+                return exp(sum / sqrt(width));
+              }(),
+          ];
+          final all = weights.reduce((a, b) => a + b);
+          for (var c = 0; c < width; c++) {
+            var sum = 0.0;
+            for (var j = 0; j < n; j++) {
+              sum += weights[j] / all * v[j * size + h * width + c];
+            }
+            expect(out[i * size + h * width + c], closeTo(sum, 1e-5));
+          }
+        }
+      }
+    });
+
+    test('adds up shares', () {
+      final x = numbers(1001, 9), given = [...x], sum = kernel.share(x);
+      if (sum == null) return;
+      final top = given.reduce(max);
+      expect(sum, closeTo(given.fold(0.0, (s, v) => s + exp(v - top)), sum * 1e-5));
+      expect([for (final v in x) v + top], [for (final v in given) closeTo(v, 1e-5)]);
+    });
   });
 
   group('a small model', () {

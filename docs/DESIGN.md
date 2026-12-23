@@ -188,14 +188,44 @@ translation of the text, which names every machine that worked on it.
 ## Native engines
 
 `native/build.sh` makes one library each of CrispASR and CrispEmbed. Both bring a ggml of
-their own, so `engine.cmake` hides all symbols but the few functions we call.
+their own, so `library.cmake` hides all symbols but the few functions we call.
 `nativeLibrary` finds what came with the program. Without them everything but MADLAD works.
 
 - CrispEmbed is used wherever it is there. It is also in the app for Android.
-- CrispASR only runs models the engine in Dart cannot (MADLAD, 1.7 GB, so not on phones).
+- Of CrispASR only the two translators are built (`native/crispasr`), without its speech part.
+  It only runs models that the engine in Dart cannot (MADLAD, 1.7 GB, so not on phones).
   Marian models stay with the engine in Dart, since it also links the words.
 - The libraries need AVX2 on Intel and AMD, which computers have had since about 2013. On ARM
   they use the basic instructions of 64-bit processors.
+
+## Browsers
+
+- Long work is done by workers (`app/lib/worker.dart`, which becomes `worker.js`): `Jobs`
+  does the work, `Desk` gives it to a worker. If there is none, as with `flutter run`, the
+  page does it in small steps. Several workers share the analysis of a text and the
+  directions for the search by meaning, up to four on computers and one on phones.
+- The engines are those in Dart. Nearly all of their arithmetic is in `tool/kernel.c` of
+  `folio_translate`, a WebAssembly module of 6 KB with SIMD: products of matrices with eight
+  bits, eight rows at a time, attention and activations. It takes a quarter of the memory
+  that 32 bits would. `dart test -p chrome` checks it.
+- Measured in Chromium with one thread on the same machine, models as in the app:
+
+  | | 36 verses to directions | 8 sentences Arabic to German | Download |
+  |---|---|---|---|
+  | This engine, 32 bits (before) | 8.5 s | 6.1 s | |
+  | This engine, 8 bits | 2.8 s | 2.6 s | 6 KB |
+  | CrispEmbed and CrispASR (ggml) | 5.5 s | 5.2 s | 1.2 to 1.6 MB each |
+  | The same with our kernel for ggml | 3.3 s | 4.3 s | 1.2 to 1.6 MB each |
+  | ONNX Runtime Web 1.31 | 2.6 s | | 15 MB |
+
+  So neither of the others is built in. They also would not tell which words belong together.
+- Threads with shared memory made CrispASR at most 1.4 times as fast, and with as many
+  threads as processors slower or stuck, since they wait busily for each other. They would
+  need headers that GitHub Pages does not send. Several workers need nothing of the kind.
+- Chromium stores at most 133 MB as one value, so large files are kept in parts. A write
+  counts only when its transaction is complete: a worker that ends earlier takes it along.
+- "Relaxed SIMD" was no faster on an Intel processor without AVX-VNNI. On ARM and newer
+  Intel processors it may be; WebGPU has not been tried either.
 
 ## References
 
@@ -205,8 +235,7 @@ has). Marks inside the text can be cited too: Plato `514a`.
 
 ## App
 
-- A pack is built on the device from the original source, beside the interface
-  (in browsers, which have no isolates, the page stands still meanwhile), and
+- A pack is built on the device from the original source, beside the interface, and
   kept in the app's own folder or the browser's database.
 - `Shelf` is a `Library`, so the pages run the same commands as the command line
   and assistants.

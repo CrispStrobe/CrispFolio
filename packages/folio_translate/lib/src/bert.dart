@@ -99,8 +99,8 @@ class BertEncoder {
       yield null;
       final seen = _attend(layer.q(x, n), layer.k(x, n), layer.v(x, n), n);
       x = layer.attended.add(x, layer.o(seen, n), n);
-      final wide = gelu(layer.up(x, n));
-      x = layer.forwarded.add(x, layer.down(wide, n), n);
+      final fed = feed(kernel, layer.up, layer.down, Activation.gelu, x, n);
+      x = layer.forwarded.add(x, fed, n);
     }
     yield x;
   }
@@ -111,6 +111,7 @@ class BertEncoder {
     final row = _heads * width, out = Float32List(n * row);
     final q4 = quadsOf(_respace(q, narrow, width)), k4 = quadsOf(_respace(k, narrow, width));
     final v4 = quadsOf(_respace(v, narrow, width)), o4 = quadsOf(out);
+    if (width == narrow && kernel.attend(q, k, v, n, _heads, width, out)) return out;
     final root = 1 / sqrt(narrow), weights = Float64List(n);
     for (var h = 0; h < _heads; h++) {
       for (var i = 0; i < n; i++) {
@@ -143,36 +144,4 @@ class BertEncoder {
     }
     return out;
   }
-}
-
-const _steps = 512, _reach = 6;
-
-/// The Gaussian error linear unit, from a table between -6 and 6.
-final Float64List _geluTable = () {
-  final out = Float64List(2 * _reach * _steps + 2);
-  // The normal distribution, summed up in small steps (Simpson's rule).
-  double density(double x) => exp(-x * x / 2) / sqrt(2 * pi);
-  var below = 0.0;
-  for (var i = 0; i < out.length; i++) {
-    final x = i / _steps - _reach;
-    out[i] = x * below;
-    const h = 1 / _steps;
-    below += h / 6 * (density(x) + 4 * density(x + h / 2) + density(x + h));
-  }
-  return out;
-}();
-
-/// Applies the unit to all numbers of [x], in place.
-Float32List gelu(Float32List x) {
-  for (var i = 0; i < x.length; i++) {
-    final v = x[i];
-    if (v >= _reach) continue;
-    if (v <= -_reach) {
-      x[i] = 0;
-      continue;
-    }
-    final at = (v + _reach) * _steps, k = at.toInt(), low = _geluTable[k];
-    x[i] = low + (_geluTable[k + 1] - low) * (at - k);
-  }
-  return x;
 }

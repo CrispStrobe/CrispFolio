@@ -6,10 +6,14 @@ import 'kernel.dart';
 
 /// A matrix and what is added after it.
 class Linear {
-  /// With a [kernel], the numbers are laid out for it beforehand, which takes
-  /// four times as much memory as the file.
+  /// With a [kernel], the numbers are laid out for it beforehand, which may
+  /// take four times as much memory as the file.
   Linear(this.weight, this.bias, {Kernel? kernel}) {
     if (kernel == null) return;
+    if (weight.eightBits case final data? when weight.filledColumns - weight.columns < 32) {
+      _tiles = kernel.eightBits(data, weight.rows, weight.columns, bias);
+      if (_biased = _tiles != null) return;
+    }
     // Eight rows at a time, column by column. Empty rows fill up the last tile.
     final rows = _tiledRows, columns = weight.columns;
     final numbers = Float32List(rows * columns), row = Float32List(columns);
@@ -27,6 +31,9 @@ class Linear {
   final Float32List bias;
   Tiles? _tiles;
 
+  /// Whether the kernel adds the bias.
+  var _biased = false;
+
   int get _tiledRows => (weight.rows + 7) & ~7;
 
   /// Applies the matrix to [n] vectors.
@@ -35,15 +42,37 @@ class Linear {
     if (tiles == null) return multiply(weight, bias, x, n);
     final all = Float32List(n * _tiledRows);
     tiles.multiply(x, n, all);
+    if (_biased && _tiledRows == rows) return all;
     final out = all.length == n * rows ? all : Float32List(n * rows);
     for (var i = 0; i < n; i++) {
       final from = i * _tiledRows, to = i * rows;
       for (var r = 0; r < rows; r++) {
-        out[to + r] = all[from + r] + bias[r];
+        out[to + r] = all[from + r] + (_biased ? 0 : bias[r]);
       }
     }
     return out;
   }
+}
+
+/// Applies [up], an activation, and [down] to [n] vectors.
+Float32List feed(Kernel? kernel, Linear up, Linear down, Activation kind, Float32List x, int n) {
+  if (up._biased && down._biased && down._tiledRows == down.weight.rows) {
+    if (kernel?.feed(up._tiles, down._tiles, kind, x, n) case final out?) return out;
+  }
+  final wide = up(x, n);
+  switch (kind) {
+    case Activation.relu:
+      for (var i = 0; i < wide.length; i++) {
+        if (wide[i] < 0) wide[i] = 0;
+      }
+    case Activation.silu:
+      for (var i = 0; i < wide.length; i++) {
+        wide[i] /= 1 + exp(-wide[i]);
+      }
+    case Activation.gelu:
+      gelu(wide);
+  }
+  return down(wide, n);
 }
 
 /// Brings vectors to a common scale.
@@ -103,4 +132,36 @@ Float32List multiply(Matrix matrix, Float32List bias, Float32List x, int n) {
     }
   }
   return out;
+}
+
+const _steps = 512, _reach = 6;
+
+/// The Gaussian error linear unit, from a table between -6 and 6.
+final Float64List _geluTable = () {
+  final out = Float64List(2 * _reach * _steps + 2);
+  // The normal distribution, summed up in small steps (Simpson's rule).
+  double density(double x) => exp(-x * x / 2) / sqrt(2 * pi);
+  var below = 0.0;
+  for (var i = 0; i < out.length; i++) {
+    final x = i / _steps - _reach;
+    out[i] = x * below;
+    const h = 1 / _steps;
+    below += h / 6 * (density(x) + 4 * density(x + h / 2) + density(x + h));
+  }
+  return out;
+}();
+
+/// Applies the unit to all numbers of [x], in place.
+Float32List gelu(Float32List x) {
+  for (var i = 0; i < x.length; i++) {
+    final v = x[i];
+    if (v >= _reach) continue;
+    if (v <= -_reach) {
+      x[i] = 0;
+      continue;
+    }
+    final at = (v + _reach) * _steps, k = at.toInt(), low = _geluTable[k];
+    x[i] = low + (_geluTable[k + 1] - low) * (at - k);
+  }
+  return x;
 }

@@ -20,6 +20,7 @@ Open tasks only.
    two words.
 8. **Native engines in the app**: `native/build.sh` for iOS and Windows, the libraries in the
    Xcode project for macOS, and faster arithmetic on newer ARM processors.
+   In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
 9. **UBS data**: the parallel passages, the textual report on the Hebrew Bible (HOTTP) and the
    dictionaries in French, Spanish and Portuguese are open now as well.
 10. **Septuagint**: Swete's 2 Esdras should appear as Ezra and Nehemiah.

@@ -23,13 +23,25 @@ class DartTranslator implements Translator {
 
   @override
   Stream<Rendering> translate(List<String> sentences, {String? target}) async* {
+    final breath = _Breath();
     for (final sentence in sentences) {
       for (final step in model.translate(sentence, target: target, beams: beams)) {
         if (step != null) yield step;
-        // Lets other work in between: browsers have no isolates.
-        await Future<void>.delayed(Duration.zero);
+        await breath.take();
       }
     }
+  }
+}
+
+/// Lets other work in between now and then. Not after every step, since
+/// browsers make each pause last some milliseconds.
+class _Breath {
+  final _clock = Stopwatch()..start();
+
+  Future<void> take() async {
+    if (_clock.elapsedMilliseconds < 30) return;
+    await Future<void>.delayed(Duration.zero);
+    _clock.reset();
   }
 }
 
@@ -49,11 +61,11 @@ class DartEncoder implements Encoder {
 
   @override
   Stream<Float32List> encode(List<String> texts) async* {
+    final breath = _Breath();
     for (final text in texts) {
       for (final direction in model.steps(text)) {
         if (direction != null) yield direction;
-        // Lets other work in between: browsers have no isolates.
-        await Future<void>.delayed(Duration.zero);
+        await breath.take();
       }
     }
   }

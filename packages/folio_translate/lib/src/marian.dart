@@ -32,12 +32,12 @@ class MarianModel {
     _start = number('decoder_start_token_id');
     _scale = number('scale_embedding') != 0 ? sqrt(_size) : 1.0;
     _activation = switch (file.values['marian.activation_function']) {
-      'relu' => (x) => x > 0 ? x : 0,
-      'swish' || 'silu' => (x) => x / (1 + exp(-x)),
+      'relu' => Activation.relu,
+      'swish' || 'silu' => Activation.silu,
       final other => throw FormatException('Activation "$other" is not supported'),
     };
     _embedding = matrix('shared.embed.weight');
-    final kernel = fast ? Kernel() : null;
+    final kernel = _kernel = fast ? Kernel() : null;
     _likeness = Linear(_embedding, matrix('final_logits_bias').toList(), kernel: kernel);
     Linear linear(String name) =>
         Linear(matrix('$name.weight'), matrix('$name.bias').toList(), kernel: kernel);
@@ -80,7 +80,8 @@ class MarianModel {
   final MarianTokenizer tokenizer;
   late final int _size, _heads, _pad, _end, _start;
   late final double _scale;
-  late final double Function(double x) _activation;
+  late final Activation _activation;
+  late final Kernel? _kernel;
   late final Matrix _embedding;
 
   /// How well a state fits each piece.
@@ -251,13 +252,8 @@ class MarianModel {
     return a.o(out, n);
   }
 
-  Float32List _forward(_Layer layer, Float32List x, int n) {
-    final wide = layer.up(x, n);
-    for (var i = 0; i < wide.length; i++) {
-      wide[i] = _activation(wide[i]);
-    }
-    return layer.norm.add(x, layer.down(wide, n), n);
-  }
+  Float32List _forward(_Layer layer, Float32List x, int n) =>
+      layer.norm.add(x, feed(_kernel, layer.up, layer.down, _activation, x, n), n);
 
   /// The logarithm of the probability of every piece, for each of [n] states.
   List<Float32List> _scores(Float32List x, int n) {
@@ -266,7 +262,15 @@ class MarianModel {
       for (var i = 0; i < n; i++) Float32List.sublistView(all, i * size, (i + 1) * size),
     ];
     for (final scores in out) {
-      scores[_pad] = double.negativeInfinity;
+      // Never chosen, and without weight in the sum.
+      scores[_pad] = -1e9;
+      if (_kernel?.share(scores) case final sum?) {
+        final all = log(sum);
+        for (var i = 0; i < scores.length; i++) {
+          scores[i] -= all;
+        }
+        continue;
+      }
       final top = scores.reduce(max);
       var sum = 0.0;
       for (final s in scores) {

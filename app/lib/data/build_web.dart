@@ -1,55 +1,58 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:js_interop';
 import 'dart:typed_data';
 
-import 'package:folio_import/folio_import.dart' show catalogue, fromMirror, mirrorName;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
-import 'package:http/http.dart' as http;
 
 import 'build.dart';
+import 'office_web.dart';
 import 'storage.dart';
 
-/// Browsers have no isolates: the page stands still while a pack is built.
-Future<Download> downloadPack(String id, void Function(int bytes) onBytes) {
-  final closed = catalogue.any((e) => e.closedToBrowsers && e.info().id == id);
-  return buildFromCatalogue(id, onBytes, client: closed ? _Mirror() : null);
-}
-
-/// Fetches sources from this site whose own servers refuse web pages.
-class _Mirror extends http.BaseClient {
-  final _client = http.Client();
-
-  @override
-  Future<http.StreamedResponse> send(http.BaseRequest request) async {
-    final answer = await _client.get(Uri.base.resolve('sources/${mirrorName(request.url)}'));
-    final ok = answer.statusCode == 200;
-    final bytes = ok ? fromMirror(request.url, answer.bodyBytes) : answer.bodyBytes;
-    return http.StreamedResponse(Stream.value(bytes), answer.statusCode);
+/// Does [work] with a worker of its own, which ends with it.
+Future<T> _beside<T>(Future<T> Function(Desk desk) work, [Storage? storage]) async {
+  final desk = Desk(storage ?? MemoryStorage());
+  try {
+    return await work(desk);
+  } finally {
+    desk.close();
   }
-
-  @override
-  void close() => _client.close();
 }
 
-/// Links the words of a translation to its source and gives the new pack. The
-/// work is cut into pieces, with time for the page between them.
-Future<Uint8List> linkWords(LinkJob job, void Function(double done) onProgress) async {
-  final links = startLinking(job);
-  final clock = Stopwatch()..start();
-  for (final done in links.run()) {
-    if (clock.elapsedMilliseconds < 40) continue;
-    onProgress(done);
-    await Future<void>.delayed(Duration.zero);
-    clock.reset();
-  }
-  return links.pack;
-}
+Future<Download> downloadPack(String id, void Function(int bytes) onBytes) => _beside((desk) async {
+  final done = await desk.run('pack', [
+    id.toJS,
+  ], tell: (bytes) => onBytes((bytes as JSNumber).toDartInt));
+  final [bytes, warnings] = (done as JSArray<JSAny?>).toDart;
+  return (
+    bytes: (bytes as JSUint8Array).toDart,
+    warnings: (jsonDecode((warnings as JSString).toDart) as Map).cast<String, int>(),
+  );
+});
 
-Future<Uint8List> addTo(TextJob job) async {
-  // Let the page show that something is going on first.
-  await Future<void>.delayed(const Duration(milliseconds: 100));
-  return addNow(job);
-}
+void Function(JSAny?) _share(void Function(double) onProgress) =>
+    (done) => onProgress((done as JSNumber).toDartDouble);
+
+/// Links the words of a translation to its source and gives the new pack.
+Future<Uint8List> linkWords(LinkJob job, void Function(double done) onProgress) =>
+    _beside((desk) async {
+      final pack = await desk.run('link', [
+        job.source.toJS,
+        job.translation.toJS,
+        for (final (a, b) in job.helpers) ...[a.toJS, b.toJS],
+      ], tell: _share(onProgress));
+      return (pack as JSUint8Array).toDart;
+    });
+
+Future<Uint8List> addTo(TextJob job) => _beside((desk) async {
+  final pack = await desk.run('add', [
+    job.add.index.toJS,
+    job.text.toJS,
+    for (final s in job.sources) s.toJS,
+  ]);
+  return (pack as JSUint8Array).toDart;
+});
 
 ModelStore openModels(Storage storage) => _BrowserModels(storage);
 
@@ -57,7 +60,10 @@ class _BrowserModels implements ModelStore {
   _BrowserModels(this._storage);
 
   final Storage _storage;
-  static String _name(String id) => 'model-$id.gguf';
+
+  /// Keeps models open, so that they are not read anew for every question.
+  Desk? _desk;
+  Desk get _office => _desk ??= Desk(_storage);
 
   /// Converting a model for translation takes more memory than browsers give a
   /// page, and so do large models. Some servers refuse web pages.
@@ -79,58 +85,108 @@ class _BrowserModels implements ModelStore {
 
   @override
   Future<void> get(LocalModel model, void Function(double done) onProgress) async {
-    final client = http.Client(), memory = _Memory();
-    try {
-      await downloadModel(model, client, memory, onProgress: onProgress);
-    } finally {
-      client.close();
-    }
-    await _storage.write(_name(model.id), memory.bytes.takeBytes());
+    await _beside((desk) => desk.run('model', [model.id.toJS], tell: _share(onProgress)), _storage);
     await _save({...await installed(), model.id});
   }
 
   @override
   Future<void> remove(String id) async {
+    // The worker may still hold the model.
+    _desk?.close();
+    _desk = null;
     await _save((await installed())..remove(id));
-    await _storage.delete(_name(id));
+    await _storage.delete('model-$id.gguf');
   }
 
-  Future<Uint8List> _read(String id) async =>
-      await _storage.read(_name(id)) ?? (throw UserError('The model is not on this device'));
+  @override
+  Future<Translator> open(String id) async => _DeskTranslator(this, id);
 
   @override
-  Future<Translator> open(String id) async =>
-      DartTranslator.ofFile(await _read(id), fast: true, beams: 2);
-
-  @override
-  Future<Encoder> openEncoder(String id) async => DartEncoder.ofFile(await _read(id));
+  Future<Encoder> openEncoder(String id) async => _DeskEncoder(this, id);
 
   @override
   Future<Uint8List> analyse(
     Uint8List text,
     AnalysisModel model,
     void Function(double done) onProgress,
-  ) async {
-    final work = TextAnalysis(text, model.credit), clock = Stopwatch()..start();
-    AnalysedPart? result;
-    for (final (done, found) in work.run(await _read(model.id), 0, work.text.tokenCount)) {
-      result = found;
-      if (clock.elapsedMilliseconds < 40) continue;
-      onProgress(done);
-      await Future<void>.delayed(Duration.zero);
-      clock.reset();
-    }
-    return work.build([result!]);
-  }
+  ) => _beside((desk) async {
+    final cuts = await desk.run('divide', [text.toJS, spareWorkers.toJS]);
+    final places = [for (final c in (cuts as JSArray<JSAny?>).toDart) c as JSNumber];
+    final shares = List.filled(places.length ~/ 2, 0.0);
+    final parts = await Future.wait([
+      for (var i = 0; i < shares.length; i++)
+        _beside(
+          (helper) => helper.run(
+            'analyse',
+            [text.toJS, model.id.toJS, places[2 * i], places[2 * i + 1]],
+            tell: _share((done) {
+              shares[i] = done;
+              onProgress(shares.reduce((a, b) => a + b) / shares.length);
+            }),
+          ),
+          _storage,
+        ),
+    ]);
+    final pack = await desk.run('assemble', [text.toJS, model.credit.toJS, ...parts]);
+    return (pack as JSUint8Array).toDart;
+  }, _storage);
 }
 
-class _Memory implements ModelWorkshop {
-  final bytes = BytesBuilder();
+class _DeskTranslator implements Translator {
+  _DeskTranslator(this._models, this._id);
+
+  final _BrowserModels _models;
+  final String _id;
 
   @override
-  Future<ReadPart> keep(Stream<List<int>> weights) =>
-      throw UnsupportedError('Models are not converted in browsers');
+  Stream<Rendering> translate(List<String> sentences, {String? target}) => _models._office
+      .news('translate', [_id.toJS, target?.toJS, for (final s in sentences) s.toJS])
+      .map((news) {
+        final [text, ...links] = jsonDecode((news as JSString).toDart) as List;
+        return (
+          text: text as String,
+          links: [
+            for (final [source, weight] in links.cast<List<dynamic>>())
+              (source: source as int, weight: (weight as num).toDouble()),
+          ],
+        );
+      });
+}
+
+class _DeskEncoder implements Encoder {
+  _DeskEncoder(this._models, this._id);
+
+  final _BrowserModels _models;
+  final String _id;
 
   @override
-  Future<void> write(Uint8List part) async => bytes.add(part);
+  Stream<Float32List> encode(List<String> texts) async* {
+    // Reading the model takes as long as some dozen texts.
+    final most = (texts.length / 50).ceil(), count = most < spareWorkers ? most : spareWorkers;
+    final helpers = [for (var i = 1; i < count; i++) Desk(_models._storage)];
+    final desks = [_models._office, ...helpers];
+    final answers = [
+      for (final (i, desk) in desks.indexed)
+        StreamIterator(
+          desk.news('encode', [
+            _id.toJS,
+            for (var t = i; t < texts.length; t += desks.length) texts[t].toJS,
+          ]),
+        ),
+    ];
+    try {
+      for (var t = 0; t < texts.length; t++) {
+        final answer = answers[t % desks.length];
+        if (!await answer.moveNext()) throw StateError('The browser has stopped this work');
+        yield (answer.current as JSFloat32Array).toDart;
+      }
+    } finally {
+      for (final a in answers) {
+        unawaited(a.cancel());
+      }
+      for (final h in helpers) {
+        h.close();
+      }
+    }
+  }
 }

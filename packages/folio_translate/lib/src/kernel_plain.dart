@@ -4,7 +4,21 @@ import 'dart:typed_data';
 
 class Kernel {
   Tiles tiles(Float32List numbers, int rows, int columns) => PlainTiles(numbers, rows, columns);
+  Tiles? eightBits(Uint8List data, int rows, int columns, Float32List bias) => null;
+  bool attend(
+    Float32List q,
+    Float32List k,
+    Float32List v,
+    int n,
+    int heads,
+    int width,
+    Float32List out,
+  ) => false;
+  Float32List? feed(Tiles? up, Tiles? down, Activation kind, Float32List x, int n) => null;
+  double? share(Float32List x) => null;
 }
+
+enum Activation { relu, silu, gelu }
 
 abstract interface class Tiles {
   void multiply(Float32List x, int n, Float32List y);

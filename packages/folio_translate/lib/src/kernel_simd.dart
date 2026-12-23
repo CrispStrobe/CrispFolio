@@ -1,5 +1,7 @@
 import 'dart:typed_data';
 
+enum Activation { relu, silu, gelu }
+
 /// Numbers in groups of four. Places in them count groups.
 typedef Quads = Float32x4List;
 
@@ -11,6 +13,31 @@ class Kernel {
   /// column by column.
   Tiles tiles(Float32List numbers, int rows, int columns) =>
       Tiles._(quadsOf(numbers), rows, columns);
+
+  /// The same for a matrix of eight bits as it is in the file, if there is a
+  /// faster way for that here. The last of its blocks may go beyond [columns].
+  /// The results come in tiles of eight rows as well, and [bias] is added.
+  Tiles? eightBits(Uint8List data, int rows, int columns, Float32List bias) => null;
+
+  /// Lets [n] vectors look at each other with [heads] heads, each [width] numbers
+  /// wide. False if this has to be done without the kernel.
+  bool attend(
+    Float32List q,
+    Float32List k,
+    Float32List v,
+    int n,
+    int heads,
+    int width,
+    Float32List out,
+  ) => false;
+
+  /// Applies [up], then the activation, then [down] to [n] vectors. Null if this
+  /// has to be done without the kernel.
+  Float32List? feed(Tiles? up, Tiles? down, Activation kind, Float32List x, int n) => null;
+
+  /// Subtracts the highest number of [x] from all, and gives the sum of e to
+  /// their powers. Null if this has to be done without the kernel.
+  double? share(Float32List x) => null;
 }
 
 /// A matrix in a [Kernel].

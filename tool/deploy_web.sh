@@ -11,6 +11,9 @@ cd "$(dirname "$0")/.."
   --dart-define=GIT_HASH="$(git rev-parse --short HEAD)")
 
 site=app/build/web
+# The worker for long work beside the page.
+(cd app && dart compile js -O2 --no-source-maps -DGIT_HASH="$(git rev-parse --short HEAD)" \
+  lib/worker.dart -o build/web/worker.js && rm -f build/web/worker.js.deps)
 # Addresses relative to the page, so that the site works in any folder.
 sed -i.bak 's|<base href="/">|<base href="./">|' "$site/index.html"
 rm "$site/index.html.bak"
