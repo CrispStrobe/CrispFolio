@@ -110,8 +110,8 @@ export ANTHROPIC_API_KEY=…                                 # or a service with
 - What is done is saved as it goes. The next call translates only what is missing.
 - Failed requests are repeated. With several models, the later ones get what the first could
   not do.
-- Passages that look wrong are marked: a number is missing, the text is the same as the
-  original, repeats itself, is far too long or short, is in the wrong script, or ignores the
+- Passages that look wrong are marked: a number is missing, words of the original are left in
+  it, it repeats itself, is far too long or short, is in the wrong script, or ignores the
   glossary. With the model for the search by meaning, also when the meaning seems to differ.
   Not being marked does not mean being right.
 - Machine translations are always named as such, with the machines that made them.

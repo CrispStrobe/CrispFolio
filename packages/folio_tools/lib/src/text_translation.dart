@@ -11,7 +11,7 @@ import 'services.dart';
 /// Why a translation may be wrong. Programs can see these without knowing the
 /// languages; that nothing is found does not mean that all is well.
 enum Doubt {
-  same('it is the same as the original'),
+  same('words of the original stand in it untranslated'),
   repeats('it repeats itself'),
   length('it is much longer or shorter than others'),
   numbers('a number is missing'),
@@ -232,15 +232,33 @@ class TextTranslation {
   Set<Doubt> _look(MachinePassage p) {
     final source = pack.passageText(p.passage), language = pack.info.language;
     return {
-      if (pack.end(p.passage) - pack.start(p.passage) >= 3 &&
-          language.split('-').first != target.split('-').first &&
-          fold(source, language).trim() == fold(p.text, language).trim())
+      if (language.split('-').first != target.split('-').first && _leftOver(source, p.text))
         Doubt.same,
       if (repeatsItself.hasMatch(p.text) && !repeatsItself.hasMatch(source)) Doubt.repeats,
       if (!_numbers(p.text).containsAll(_numbers(source))) Doubt.numbers,
       if (_wrongScript(p.text)) Doubt.script,
       if (!_keepsGlossary(p)) Doubt.glossary,
     };
+  }
+
+  /// Whether [text] is the same as [source], or much of it is. Names do not
+  /// count, since they often stay.
+  bool _leftOver(String source, String text) {
+    final language = pack.info.language;
+    final before = [for (final m in wordPattern.allMatches(source)) m[0]!];
+    if (before.length >= 3 && fold(source, language).trim() == fold(text, language).trim()) {
+      return true;
+    }
+    final plain = {
+      for (final w in before)
+        if (w.length > 3 && w[0] == w[0].toLowerCase()) fold(w, language),
+    };
+    final now = [
+      for (final m in wordPattern.allMatches(text))
+        if (m[0]!.length > 3) fold(m[0]!, language),
+    ];
+    final left = now.where(plain.contains).length;
+    return left >= 3 && left * 5 >= now.length * 2;
   }
 
   static const _latin = 0, _greek = 1, _cyrillic = 2, _hebrew = 3, _arabic = 4;

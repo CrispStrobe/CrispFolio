@@ -310,6 +310,27 @@ void main() {
       expect((await why()).last, 'glossary');
     });
 
+    test('words left in the original language are found, names are not counted', () {
+      final work = TextTranslation(
+        plain(
+          't',
+          'omnis natura appetit quietem in loco suo\n\n'
+              'Marcus Tullius Cicero Romae cum Quinto Catulo ambulat',
+        ),
+        'de',
+      );
+      work.done.addAll({
+        0: const (passage: 0, text: 'Omnis natura appetit quietem in seinem Ort.', links: []),
+        1: const (
+          passage: 1,
+          text: 'Marcus Tullius Cicero geht mit Quinto Catulo in Rom spazieren',
+          links: [],
+        ),
+      });
+      expect(work.doubtsOf(0), {Doubt.same});
+      expect(work.doubtsOf(1), isEmpty);
+    });
+
     test('it only counts when asked to, and does not work beyond its limit', () async {
       answer = (_, body) => (200, says(echo(asked(body))));
       final shelf = _Shelf(
