@@ -3,6 +3,7 @@ import 'fold.dart';
 import 'numbering.dart';
 import 'links.dart';
 import 'pack.dart';
+import 'word_numbers.dart';
 import 'words.dart';
 
 /// A text and its translation.
@@ -16,7 +17,7 @@ class TextAligner {
   /// for a treatise in Latin.
   TextAligner(this.source, this.translation, {List<TextPair> helpers = const []}) {
     // Lemmas help only if all sources have them.
-    _lemmas = [source, for (final h in helpers) h.source].every(_hasLemmas);
+    _lemmas = [source, for (final h in helpers) h.source].every(hasLemmas);
     _add(source, translation, helper: false);
     if (_passages.every((p) => p.$2 == 0)) {
       throw FormatException(
@@ -46,8 +47,8 @@ class TextAligner {
   final _passages = <(int, int)>[];
 
   void _add(Pack source, Pack translation, {required bool helper}) {
-    final from = _Features(source, _sourceWords, lemmas: _lemmas);
-    final to = _Features(translation, _targetWords, lemmas: false);
+    final from = WordNumbers(source, _sourceWords, lemmas: _lemmas);
+    final to = WordNumbers(translation, _targetWords, lemmas: false);
     for (var p = 0; p < translation.passageCount; p++) {
       final words = [
         for (final s in alongside(translation, p, source))
@@ -65,7 +66,7 @@ class TextAligner {
   void _addGlosses(Pack source) {
     final gloss = source.layer('gloss');
     if (gloss == null || translation.info.language != 'en') return;
-    final features = _Features(source, _sourceWords, lemmas: _lemmas);
+    final features = WordNumbers(source, _sourceWords, lemmas: _lemmas);
     final seen = <(int, int)>{};
     for (var t = 0; t < source.tokenCount; t++) {
       if (!seen.add((features[t], gloss.id(t)))) continue;
@@ -75,7 +76,7 @@ class TextAligner {
         source: [features[t]],
         target: [
           for (final w in words)
-            _targetWords.putIfAbsent(_stem(fold(w[0]!, 'en'), 'en'), () => _targetWords.length),
+            _targetWords.putIfAbsent(wordStem(fold(w[0]!, 'en'), 'en'), () => _targetWords.length),
         ],
       ));
     }
@@ -111,43 +112,4 @@ class TextAligner {
     }
     links = out;
   }
-}
-
-bool _hasLemmas(Pack pack) => pack.layer('lemma~') != null;
-
-/// Numbers for the words of a text, the same for forms of one word where that
-/// can be known.
-class _Features {
-  _Features(Pack pack, Map<String, int> numbers, {required bool lemmas})
-    : _forms = pack.layer('form')!,
-      _lemmas = lemmas ? pack.layer('lemma~') : null {
-    final language = pack.info.language;
-    _byForm = [
-      for (var i = 0; i < _forms.terms.length; i++)
-        numbers.putIfAbsent(_stem(_forms.terms[i], language), () => numbers.length),
-    ];
-    _byLemma = [
-      for (var i = 0; i < (_lemmas?.terms.length ?? 0); i++)
-        numbers.putIfAbsent('=${_lemmas!.terms[i]}', () => numbers.length),
-    ];
-  }
-
-  final Layer _forms;
-  final Layer? _lemmas;
-  late final List<int> _byForm, _byLemma;
-
-  int operator [](int token) => switch (_lemmas) {
-    final l? when l.value(token).isNotEmpty => _byLemma[l.id(token)],
-    _ => _byForm[_forms.id(token)],
-  };
-}
-
-/// Without lemmas, the beginning of a word stands for all its forms. The Arabic
-/// article is dropped.
-String _stem(String form, String language) {
-  if (familyOf(language) == 'arabic') {
-    final m = RegExp(r'^[وف]?(?:ال|لل)(?=.{2})').firstMatch(form);
-    return m == null ? form : form.substring(m.end);
-  }
-  return form.length > 6 ? form.substring(0, 6) : form;
 }

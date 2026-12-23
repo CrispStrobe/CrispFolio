@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
@@ -162,10 +163,9 @@ class _ReaderState extends State<_Reader> {
     }
     final pack = id == null || !shelf.has(id) ? null : await shelf.open(id);
     if (!mounted) return;
-    // Compare books, or the main parts of other texts.
-    final parts = {for (final s in _pack.outline) s.name};
-    if (pack != null && !pack.outline.any((s) => parts.contains(s.name))) {
+    if (pack != null && !dividedAlike(_pack, pack)) {
       shelf.beside.remove(_info.id);
+      if (_info.references != 'bible') return _offerMatching(pack.info);
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text('${pack.info.title} contains none of these passages')));
@@ -212,6 +212,57 @@ class _ReaderState extends State<_Reader> {
     setState(() => _anchor = _current.value);
     if (_scroll.hasClients) _scroll.jumpTo(0);
     shelf.saveSettings();
+  }
+
+  /// Two editions of one work can be divided in different ways.
+  Future<void> _offerMatching(PackInfo other) async {
+    final shelf = _shelf!, id = matchedId(_info.id, other.id);
+    if (shelf.has(id)) return _showBeside(id);
+    final match = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('${other.title} is divided differently'),
+        content: Text(
+          'Its passages do not correspond to those of ${_info.title}. If one is a translation of the '
+          'other, the app can match the sentences and link the words. This takes some minutes for a '
+          'long text.',
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Match the sentences'),
+          ),
+        ],
+      ),
+    );
+    if (match != true || !mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final waiting = messenger.showSnackBar(
+      SnackBar(
+        duration: const Duration(hours: 1),
+        content: ListenableBuilder(
+          listenable: shelf,
+          builder: (_, _) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('Matching ${other.title}. You can go on reading.'),
+              const SizedBox(height: 10),
+              LinearProgressIndicator(value: shelf.linking[(_info.id, other.id)]),
+            ],
+          ),
+        ),
+      ),
+    );
+    try {
+      final made = await shelf.linkWords(_info.id, other.id);
+      waiting.close();
+      if (mounted) await _showBeside(made);
+    } catch (e) {
+      waiting.close();
+      messenger.showSnackBar(SnackBar(content: Text(explain(e))));
+    }
   }
 
   Future<void> _translate() async {

@@ -23,7 +23,12 @@ Pack pack(PackInfo info, Map<String, String> passages, {Map<int, Map<String, Str
     final words = text.split(' ');
     builder.passage(ref);
     for (final (i, w) in words.indexed) {
-      builder.token(w, after: i + 1 == words.length ? '' : ' ', layers: layers?[n++] ?? const {});
+      final stop = w.endsWith('.');
+      builder.token(
+        stop ? w.substring(0, w.length - 1) : w,
+        after: '${stop ? '.' : ''}${i + 1 == words.length ? '' : ' '}',
+        layers: layers?[n++] ?? const {},
+      );
     }
   }
   return Pack.open(builder.build());
@@ -214,6 +219,64 @@ void main() {
       final s = pack(info('s', 'la'), {'GEN.1.1': 'a'});
       final t = pack(info('t', 'en'), {'EXO.1.1': 'b'});
       expect(() => TextAligner(s, t), throwsFormatException);
+    });
+  });
+
+  group('texts divided differently', () {
+    // Made up of words that render each other, in another order.
+    final random = Random(3);
+    final sentences = [
+      for (var i = 0; i < 150; i++) List.generate(4 + random.nextInt(9), (_) => random.nextInt(80)),
+    ];
+    String say(String prefix, Iterable<int> words) =>
+        [for (final w in words) '$prefix$w'].join(' ');
+    final source = pack(info('s', 'la', references: 'plain'), {
+      for (final (i, s) in sentences.indexed) '1.${i + 1}': '${say('ba', s)}.',
+    });
+    Pack translation(Iterable<int> which, int size) => pack(info('t', 'de', references: 'plain'), {
+      for (var k = 0; k < which.length; k += size)
+        'ch${k ~/ size}': [
+          for (final j in which.skip(k).take(size)) '${say('zo', sentences[j].reversed)}.',
+        ].join(' '),
+    });
+    int right(Pack made) => [
+      for (var p = 0; p < made.passageCount; p++)
+        if (made.passageText(p).trim() ==
+            '${say('zo', sentences[int.parse(made.refs[p].substring(2)) - 1].reversed)}.')
+          p,
+    ].length;
+
+    test('are matched sentence by sentence', () {
+      final all = translation([for (var i = 0; i < 150; i++) i], 7);
+      expect(dividedAlike(source, all), isFalse);
+      final matcher = TextMatcher(source, all)..run().forEach((_) {});
+      final made = Pack.open(matcher.build(id: 'new'));
+      expect(right(made), greaterThan(140));
+      expect(matcher.reliable, isTrue);
+      expect(made.info.id, 'new');
+      // Nothing is lost, and the old places are still known.
+      String plain(Pack p) =>
+          [for (var i = 0; i < p.passageCount; i++) p.passageText(i).trim()].join(' ');
+      expect(plain(made), plain(all));
+      expect(made.annotations.where((a) => a.type == 'milestone').length, all.passageCount);
+      expect(made.resolve('ch3'), isNotEmpty);
+    });
+
+    test('also when a part is missing', () {
+      final part = translation([
+        for (var i = 0; i < 150; i++)
+          if (i < 50 || i >= 80) i,
+      ], 5);
+      final matcher = TextMatcher(source, part)..run().forEach((_) {});
+      expect(right(Pack.open(matcher.build(id: 'new'))), greaterThan(105));
+    });
+
+    test('and texts that do not belong together are noticed', () {
+      final other = pack(info('t', 'de', references: 'plain'), {
+        for (var i = 0; i < 90; i++)
+          'a$i': '${say('xu', List.generate(8, (_) => random.nextInt(400)))}.',
+      });
+      expect((TextMatcher(source, other)..run().forEach((_) {})).reliable, isFalse);
     });
   });
 }

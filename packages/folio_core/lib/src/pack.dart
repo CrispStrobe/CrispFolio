@@ -193,6 +193,9 @@ class PackBuilder {
     }
   }
 
+  /// Adds punctuation after the last token.
+  void append(String marks) => _columns['after']!.last += marks;
+
   /// Sets a whole layer: one value for each token.
   void layer(String name, List<String> values) {
     if (values.length != tokenCount) throw ArgumentError('one value for each token');

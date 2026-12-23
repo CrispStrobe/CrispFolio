@@ -258,10 +258,11 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary {
     }
   }
 
-  /// Works out which words of [translation] render which of [source].
-  Future<void> linkWords(String source, String translation) async {
+  /// Works out which words of [translation] render which of [source]. Returns
+  /// the id of the linked text: a new one if the two were divided differently.
+  Future<String> linkWords(String source, String translation) async {
     final key = (source, translation);
-    if (linking.containsKey(key)) return;
+    if (linking.containsKey(key)) return translation;
     linking[key] = 0;
     notifyListeners();
     try {
@@ -282,6 +283,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary {
       );
       // It may have been removed meanwhile.
       if (has(translation)) await add(bytes);
+      return PackInfo.peek(bytes)!.id;
     } finally {
       linking.remove(key);
       notifyListeners();

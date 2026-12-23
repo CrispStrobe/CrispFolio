@@ -7,6 +7,7 @@ export 'src/fold.dart';
 export 'src/interlinear.dart';
 export 'src/licence.dart';
 export 'src/links.dart';
+export 'src/match_texts.dart';
 export 'src/morphology.dart';
 export 'src/numbering.dart';
 export 'src/pack.dart';

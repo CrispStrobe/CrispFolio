@@ -206,8 +206,9 @@ final List<Command> commands = [
     'align',
     'align_translation',
     'Works out which words of a translation render which words of its source, and stores the '
-        'links with the translation. Both must be installed and divided alike, such as two '
-        'Bibles, or a treatise and its translation. A Bible takes about a minute.',
+        'links with the translation. If the two are divided differently, the sentences are matched '
+        'first, and a copy of the translation is stored that is divided like the source. The '
+        'order must be the same in both. A Bible takes about two minutes.',
     const [
       Param('text', 'Id of the source', required: true),
       Param('translation', 'Id of the translation', required: true),
@@ -215,7 +216,8 @@ final List<Command> commands = [
     _align,
     (r) =>
         '${r['linked']} of ${r['words']} words of ${r['translation']} linked to ${r['text']}, '
-        '${r['doubtful']} of them in doubt',
+        '${r['doubtful']} of them in doubt'
+        '${r['matched_sentences'] == 'doubtful' ? '\nThe two texts do not fit each other well: many passages may be in the wrong place.' : ''}',
   ),
   Command(
     'define',
@@ -652,7 +654,7 @@ Future<Json> _align(Library library, Json a) async {
   final alignment = TranslationLinks(source, translation, helpers: helpers)..run().forEach((_) {});
   final bytes = alignment.pack;
   await library.store(bytes);
-  final layer = Pack.open(bytes).layer(linkLayer(source.info.id))!;
+  final stored = Pack.open(bytes), layer = stored.layer(linkLayer(source.info.id))!;
   var linkedWords = 0, doubtful = 0;
   for (var t = 0; t < translation.tokenCount; t++) {
     final value = layer.value(t);
@@ -662,7 +664,12 @@ Future<Json> _align(Library library, Json a) async {
   }
   return {
     'text': source.info.id,
-    'translation': translation.info.id,
+    'translation': stored.info.id,
+    'matched_sentences': ?switch (alignment.matchReliable) {
+      null => null,
+      true => 'reliable',
+      false => 'doubtful',
+    },
     'words': translation.tokenCount,
     'linked': linkedWords,
     'doubtful': doubtful,

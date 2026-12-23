@@ -372,4 +372,38 @@ void main() {
     expect((await shelf.open(id)).passageCount, 80);
     expect(shelf.translating, isEmpty);
   });
+
+  testWidgets('a translation divided differently is matched', (tester) async {
+    const words = ['unum', 'duo', 'tres', 'quattuor', 'quinque', 'sex'];
+    const german = ['eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs'];
+    String line(List<String> from, int i) =>
+        [for (var k = 0; k < 5; k++) from[(i * 7 + k * k + i ~/ 5) % 6]].join(' ');
+    final shelf = await shelfWith([
+      importPlain(
+        [for (var i = 0; i < 60; i++) '${line(words, i)}.'].join('\n\n'),
+        info('la', 'la', 'plain'),
+      ),
+      importPlain(
+        [
+          for (var i = 0; i < 60; i += 4)
+            [for (var k = i; k < i + 4; k++) '${line(german, k)}.'].join(' '),
+        ].join('\n\n'),
+        info('de', 'de', 'plain'),
+      ),
+    ]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of la'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuItem<String> && w.value == 'de'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Match the sentences'));
+    await tester.pumpAndSettle();
+    expect(shelf.beside, {'la': 'de-as-la'});
+    final source = await shelf.open('la'), made = await shelf.open('de-as-la');
+    expect(made.passageCount, 60);
+    expect(made.passageText(9).trim(), '${line(german, 9)}.');
+    expect(linked(source, made), isTrue);
+  });
 }

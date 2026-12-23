@@ -27,10 +27,10 @@ bool _sameLanguage(String a, String b) {
   return plain(a) == plain(b);
 }
 
-/// Links the words of a translation to its source.
+/// Links the words of a translation to its source. A translation that is divided
+/// differently is first matched sentence by sentence.
 class TranslationLinks {
-  TranslationLinks(Pack source, Pack translation, {List<TextPair> helpers = const []})
-    : _aligner = TextAligner(source, translation, helpers: helpers);
+  TranslationLinks(this._source, this._translation, {this._helpers = const []});
 
   /// Takes files, so that it can be made in an isolate.
   TranslationLinks.ofFiles(
@@ -43,13 +43,39 @@ class TranslationLinks {
          helpers: [for (final (s, t) in helpers) (source: Pack.open(s), translation: Pack.open(t))],
        );
 
-  final TextAligner _aligner;
+  final Pack _source;
+  Pack _translation;
+  final List<TextPair> _helpers;
+
+  /// Whether the translation had to be matched, and how sure that is. Null if
+  /// both texts are divided alike.
+  bool? get matchReliable => _reliable;
+  bool? _reliable;
 
   /// Does the work in small steps. Each gives the share that is done.
-  Iterable<double> run() => _aligner.run();
+  Iterable<double> run() sync* {
+    final match = !dividedAlike(_source, _translation);
+    if (match) {
+      final matcher = TextMatcher(_source, _translation, helpers: _helpers);
+      yield* matcher.run().map((v) => v / 2);
+      if (matcher.matched == 0) {
+        throw FormatException(
+          '"${_source.info.id}" and "${_translation.info.id}" have nothing in common',
+        );
+      }
+      _reliable = matcher.reliable;
+      _translation = Pack.open(matcher.build(id: matchedId(_source.info.id, _translation.info.id)));
+    }
+    final aligner = TextAligner(_source, _translation, helpers: _helpers);
+    yield* aligner.run().map((v) => match ? (1 + v) / 2 : v);
+    pack = (PackBuilder.from(
+      _translation,
+    )..layer(linkLayer(_source.info.id), aligner.links)).build();
+  }
 
   /// The translation with the links, once [run] has come to its end.
-  Uint8List get pack => (PackBuilder.from(
-    _aligner.translation,
-  )..layer(linkLayer(_aligner.source.info.id), _aligner.links)).build();
+  late final Uint8List pack;
 }
+
+/// Id of the copy of [translation] that is divided like [source].
+String matchedId(String source, String translation) => '$translation-as-$source';
