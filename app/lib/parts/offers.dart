@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/notices.dart';
 import '../data/shelf.dart';
 import '../pages/meaning_page.dart';
+import '../pages/reader_page.dart';
 import 'common.dart';
 
 /// Downloads [entry] and says how it went. The user can go on meanwhile.
@@ -42,6 +43,114 @@ Future<void> _tell(
     shelf.notices.say('$failed ${explain(e)}'.trim(), kind: NoticeKind.error);
   }
 }
+
+String describe(PackInfo i) => [?i.author, ?i.edition].join(' · ');
+
+/// A text to download, with its size and terms.
+class OfferTile extends StatelessWidget {
+  const OfferTile(this.entry, {super.key, this.language = false, this.from});
+
+  final CatalogueEntry entry;
+
+  /// Whether to name the language, among texts of many.
+  final bool language;
+
+  /// The collection it belongs to, among works of many.
+  final String? from;
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
+    final info = entry.info();
+    final received = shelf.downloads[info.id];
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      onTap: () => showAbout(context, info),
+      title: Text(info.title),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (describe(info).isNotEmpty) Text(describe(info)),
+          Text(
+            [
+              if (language) languageName(info.language),
+              ?from,
+              info.licence.name,
+              entry.size,
+            ].join(' · '),
+          ),
+          if (received != null) ...[
+            const SizedBox(height: 8),
+            // The size is approximate, so the end of it is left open.
+            LinearProgressIndicator(
+              value: _share(shelf, entry),
+              semanticsLabel: 'Downloading ${info.title}',
+            ),
+            const SizedBox(height: 4),
+            Text(
+              _share(shelf, entry) == null
+                  ? 'Preparing for reading and search'
+                  : '${CatalogueEntry.sizeOf(received / 1e6)} of ${entry.size}',
+            ),
+          ],
+        ],
+      ),
+      trailing: received != null
+          ? null
+          : shelf.has(info.id)
+          ? IconButton(
+              tooltip: 'Read ${info.title}',
+              icon: const Icon(Icons.menu_book_outlined),
+              onPressed: () => openReader(context, info.id),
+            )
+          : IconButton.filledTonal(
+              tooltip: 'Download ${info.title}',
+              icon: const Icon(Icons.download),
+              onPressed: () => getEntry(shelf, entry),
+            ),
+    );
+  }
+}
+
+/// Everything known about a text and the terms it comes with.
+Future<void> showAbout(BuildContext context, PackInfo info, {int? words}) => showDialog<void>(
+  context: context,
+  builder: (context) {
+    final theme = Theme.of(context).textTheme;
+    Widget line(String label, String value) => Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: theme.bodySmall),
+          SelectableText(value, style: theme.bodyMedium),
+        ],
+      ),
+    );
+    return AlertDialog(
+      title: Text(info.title),
+      content: SizedBox(
+        width: 520,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (info.author case final a?) line('Author', a),
+              if (info.edition case final e?) line('Edition', e),
+              line('Licence', info.licence.name),
+              line('Credit', info.attribution),
+              line('Source', info.source),
+              if (words != null) line('Words', '$words'),
+              for (final n in info.notes) line('Please note', n),
+            ],
+          ),
+        ),
+      ),
+      actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close'))],
+    );
+  },
+);
 
 /// What helps with reading [pack], to download and to use.
 class ReadingAids extends StatefulWidget {

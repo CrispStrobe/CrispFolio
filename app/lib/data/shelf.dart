@@ -386,14 +386,14 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     }
   }();
 
-  /// Downloads a text of the catalogue. Does nothing if that is under way.
+  /// Downloads a text of the catalogue or a collection. Does nothing if that is under way.
   Future<Map<String, int>> install(CatalogueEntry entry) async {
     final id = entry.info().id;
     if (downloads.containsKey(id)) return const {};
     downloads[id] = 0;
     notifyListeners();
     try {
-      final built = await _download(id, (bytes) {
+      final built = await _download(entry.ticket, (bytes) {
         final before = downloads[id] ?? 0;
         downloads[id] = bytes;
         if (bytes ~/ 500000 != before ~/ 500000) notifyListeners();

@@ -32,15 +32,15 @@ abstract interface class ModelStore {
 
 typedef OpenModels = ModelStore Function(Storage storage);
 
+/// Builds what the [ticket] of a [CatalogueEntry] stands for.
 Future<Download> buildFromCatalogue(
-  String id,
+  String ticket,
   void Function(int bytes) onBytes, {
   http.Client? client,
 }) async {
   client ??= http.Client();
   try {
-    final entry = catalogue.firstWhere((e) => e.info().id == id);
-    return await download(entry, client, onBytes: onBytes);
+    return await download(entryOf(ticket), client, onBytes: onBytes);
   } finally {
     client.close();
   }

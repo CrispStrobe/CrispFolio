@@ -219,6 +219,8 @@ class _WordDetailsState extends State<_WordDetails> {
                   : 'Lemma guessed, not analysed',
               style: theme.textTheme.bodySmall,
             ),
+          if (part['supplied'] != null)
+            Text('Supplied by the editor, in whole or in part', style: theme.textTheme.bodySmall),
           if (query != null)
             TextButton.icon(
               style: TextButton.styleFrom(padding: EdgeInsets.zero),

@@ -8,6 +8,7 @@ import '../parts/common.dart';
 import '../parts/hits.dart';
 import '../parts/offers.dart';
 import '../theme.dart';
+import 'collections_page.dart';
 import 'export_page.dart';
 import 'import_page.dart';
 import 'reader_page.dart';
@@ -52,6 +53,9 @@ class LibraryPage extends StatelessWidget {
         for (final i in texts) _TextTile(i),
         if (aids.isNotEmpty) const SectionTitle('Dictionaries and notes'),
         for (final i in aids) _AidTile(i.info),
+        const SectionTitle('Collections'),
+        const CollectionTile(null),
+        for (final c in collectionsHere) CollectionTile(c),
         for (final (title, aids) in [
           ('Texts to download', false),
           ('Dictionaries and notes to download', true),
@@ -62,14 +66,12 @@ class LibraryPage extends StatelessWidget {
               ]
               case final some when some.isNotEmpty) ...[
             SectionTitle(title),
-            for (final e in some) _OfferTile(e),
+            for (final e in some) OfferTile(e),
           ],
       ],
     );
   }
 }
-
-String _describe(PackInfo i) => [?i.author, ?i.edition].join(' · ');
 
 class _TextTile extends StatelessWidget {
   const _TextTile(this.item);
@@ -102,8 +104,8 @@ class _TextTile extends StatelessWidget {
                       style: readingStyle(context, info.language, 25),
                     ),
                     Text(info.title, style: theme.textTheme.titleMedium),
-                    if (_describe(info).isNotEmpty)
-                      Text(_describe(info), style: theme.textTheme.bodySmall),
+                    if (describe(info).isNotEmpty)
+                      Text(describe(info), style: theme.textTheme.bodySmall),
                     if (place != null)
                       Text(
                         'Continue at ${displayRef(place, info.references)}',
@@ -132,7 +134,7 @@ class _AidTile extends StatelessWidget {
   Widget build(BuildContext context) => ListTile(
     contentPadding: EdgeInsets.zero,
     title: Text(info.title),
-    subtitle: _describe(info).isEmpty ? null : Text(_describe(info)),
+    subtitle: describe(info).isEmpty ? null : Text(describe(info)),
     trailing: _TextMenu(info),
   );
 }
@@ -184,7 +186,8 @@ class _TextMenu extends StatelessWidget {
 
   Future<void> _remove(BuildContext context) async {
     final shelf = ShelfScope.of(context);
-    final offered = catalogue.any((e) => e.info().id == info.id);
+    final offered = await findEntry(info.id) != null;
+    if (!context.mounted) return;
     final sure = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -201,92 +204,5 @@ class _TextMenu extends StatelessWidget {
       ),
     );
     if (sure == true) await shelf.remove(info.id);
-  }
-}
-
-/// Everything known about a text and the terms it comes with.
-Future<void> showAbout(BuildContext context, PackInfo info, {int? words}) => showDialog<void>(
-  context: context,
-  builder: (context) {
-    final theme = Theme.of(context).textTheme;
-    Widget line(String label, String value) => Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: theme.bodySmall),
-          SelectableText(value, style: theme.bodyMedium),
-        ],
-      ),
-    );
-    return AlertDialog(
-      title: Text(info.title),
-      content: SizedBox(
-        width: 520,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (info.author case final a?) line('Author', a),
-              if (info.edition case final e?) line('Edition', e),
-              line('Licence', info.licence.name),
-              line('Credit', info.attribution),
-              line('Source', info.source),
-              if (words != null) line('Words', '$words'),
-              for (final n in info.notes) line('Please note', n),
-            ],
-          ),
-        ),
-      ),
-      actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close'))],
-    );
-  },
-);
-
-class _OfferTile extends StatelessWidget {
-  const _OfferTile(this.entry);
-
-  final CatalogueEntry entry;
-
-  @override
-  Widget build(BuildContext context) {
-    final shelf = ShelfScope.of(context);
-    final info = entry.info();
-    final received = shelf.downloads[info.id];
-    final loaded = (received ?? 0) / 1e6;
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      onTap: () => showAbout(context, info),
-      title: Text(info.title),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (_describe(info).isNotEmpty) Text(_describe(info)),
-          Text('${info.licence.name} · ${entry.megabytes} MB'),
-          if (received != null) ...[
-            const SizedBox(height: 8),
-            // The size is approximate, so the end of it is left open.
-            LinearProgressIndicator(
-              value: loaded >= entry.megabytes * 0.98 ? null : loaded / entry.megabytes,
-              semanticsLabel: 'Downloading ${info.title}',
-            ),
-            const SizedBox(height: 4),
-            Text(
-              loaded >= entry.megabytes * 0.98
-                  ? 'Preparing for reading and search'
-                  : '${loaded.round()} of ${entry.megabytes} MB',
-            ),
-          ],
-        ],
-      ),
-      trailing: received != null
-          ? null
-          : IconButton.filledTonal(
-              tooltip: 'Download ${info.title}',
-              icon: const Icon(Icons.download),
-              onPressed: () => getEntry(shelf, entry),
-            ),
-    );
   }
 }
