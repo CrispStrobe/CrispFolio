@@ -159,11 +159,18 @@ class _WordDetailsState extends State<_WordDetails> {
           explain: explain,
           (entries) => entries.isNotEmpty
               ? Entries(entries)
-              : _served || info.language.startsWith('de')
+              : _served
               ? const Message('No dictionary article found for this form.')
               : const SizedBox.shrink(),
         ),
-        if (!_served) ReadingAids(_pack, kinds: const {AidKind.dictionary, AidKind.words}),
+        if (!_served)
+          ReadingAids(
+            _pack,
+            kinds: {
+              AidKind.dictionary,
+              if (!_parts.any((p) => p.containsKey('lemma'))) AidKind.words,
+            },
+          ),
         if (info.language.startsWith('de'))
           Align(
             alignment: Alignment.centerLeft,
@@ -267,7 +274,6 @@ class _WordDetailsState extends State<_WordDetails> {
                   'domain:${fold(d.split(' › ').last, 'en').replaceAll(' ', '_')}',
                 ),
               ),
-          ..._named(context, token),
           if (code != null)
             Text(
               [
@@ -285,6 +291,7 @@ class _WordDetailsState extends State<_WordDetails> {
             )
           else if (part['pos'] case final pos?)
             Text(explainWordClass(pos), style: theme.textTheme.bodyMedium),
+          ..._named(context, token),
           if (part['guess'] != null || isGuessed(info))
             Text(
               part['morph'] != null || part['pos'] != null
