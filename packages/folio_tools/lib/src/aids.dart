@@ -1,0 +1,113 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+
+import 'lemmas.dart';
+import 'meanings.dart';
+import 'models.dart';
+
+/// What helps with reading a text, in the order in which it is offered.
+enum AidKind {
+  dictionary('Dictionaries'),
+  words('Dictionary forms'),
+  meanings('Meanings at each place'),
+  translation('Printed translations'),
+  machine('Machine translation'),
+  search('Search by meaning');
+
+  const AidKind(this.title);
+
+  final String title;
+}
+
+/// Something to download or to use for a certain text: an [entry] of the
+/// catalogue or a [model].
+class Aid {
+  Aid._(this.kind, {this.entry, this.model, this.targets = const []});
+
+  final AidKind kind;
+  final CatalogueEntry? entry;
+  final LocalModel? model;
+
+  /// The languages of the reader that a machine translates into.
+  final List<String> targets;
+
+  late final PackInfo? _info = entry?.info();
+
+  String get id => _info?.id ?? model!.id;
+  String get title => _info?.title ?? model!.title;
+  String get detail => _info?.edition ?? '';
+  int get megabytes => entry?.megabytes ?? model!.megabytes;
+  String get licence =>
+      _info?.licence.name ??
+      model!.licence.replaceFirst('CC-BY-', 'CC BY ').replaceFirst('Apache-', 'Apache ');
+}
+
+/// Languages whose dictionaries serve each other.
+const _related = [
+  {'hbo', 'he', 'arc'},
+  {'syc', 'syr'},
+  {'grc', 'el'},
+];
+
+String _main(String language) => language.split('-').first;
+
+/// Whether a dictionary of [dictionary] is of use for words of [text].
+bool servesLanguage(String dictionary, String text) {
+  final a = _main(dictionary), b = _main(text);
+  return a == b || _related.any((group) => group.contains(a) && group.contains(b));
+}
+
+/// Everything there is for [text], installed or not. The definitions and
+/// translations in one of the [readers] languages come first; translations
+/// into others are left out.
+List<Aid> aidsFor(
+  PackInfo text, {
+  List<String> readers = const ['de', 'en'],
+  bool Function(LocalModel model)? canHold,
+}) {
+  final language = _main(text.language);
+  // It is offered for the meanings, and is a dictionary as well.
+  final places = meaningsFor(text)?.info().id;
+  bool german(PackInfo d) => d.title.contains('with German') || d.language == 'de';
+  final dictionaries = [
+    for (final e in catalogue)
+      if (e.info() case final i
+          when i.references == 'lexicon' && i.id != places && servesLanguage(i.language, language))
+        (entry: e, info: i),
+  ];
+  if (readers.first == 'de') {
+    dictionaries.sort((a, b) => (german(b.info) ? 1 : 0) - (german(a.info) ? 1 : 0));
+  }
+  bool fitsHere(LocalModel m) => canHold?.call(m) ?? true;
+  final machines = [
+    for (final m in models)
+      if (fitsHere(m))
+        if ([
+              for (final r in readers)
+                if (m.fits(text, r)) r,
+            ]
+            case final targets when targets.isNotEmpty)
+          (m, targets),
+  ];
+  return [
+    for (final d in dictionaries) Aid._(AidKind.dictionary, entry: d.entry),
+    if (formsFor(text) case final forms?) Aid._(AidKind.words, entry: forms),
+    if (meaningsFor(text) case final entry?) Aid._(AidKind.meanings, entry: entry),
+    if (text.references == 'bible')
+      for (final reader in readers)
+        if (reader != language)
+          for (final e in catalogue)
+            if (e.info() case final i
+                when i.references == 'bible' && _main(i.language) == reader && _alike(i, text))
+              Aid._(AidKind.translation, entry: e),
+    for (final reader in readers)
+      for (final m in machines)
+        if (m.$2.first == reader) Aid._(AidKind.machine, model: m.$1, targets: m.$2),
+    for (final m in meaningModels)
+      if (fitsHere(m)) Aid._(AidKind.search, model: m),
+  ];
+}
+
+/// The Quran is counted like a Bible with one book, so the ids tell them apart.
+bool _alike(PackInfo a, PackInfo b) => _quran(a) == _quran(b);
+bool _quran(PackInfo i) => i.source.contains('quran') || i.source.contains('tanzil');

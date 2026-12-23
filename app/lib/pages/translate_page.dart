@@ -36,7 +36,9 @@ class _TranslatePageState extends State<TranslatePage> {
   /// Languages some model can translate this text into, on this device.
   late final Map<String, String> _offered = {
     for (final MapEntry(:key, :value) in _languages.entries)
-      if (key != _pack.info.language && _modelsFor(key).isNotEmpty) key: value,
+      if (key != _pack.info.language &&
+          (_modelsFor(key).isNotEmpty || _shelf.machinesFor(_pack.info, key).isNotEmpty))
+        key: value,
   };
 
   List<TranslationModel> _modelsFor(String target) => [
@@ -78,8 +80,8 @@ class _TranslatePageState extends State<TranslatePage> {
     };
   }
 
-  Future<void> _translate(TranslationModel model) => _try(() async {
-    await _shelf.translateInto(_pack.info.id, model, _target, _passages);
+  Future<void> _translate(Machine machine) => _try(() async {
+    await _shelf.translateInto(_pack.info.id, machine, _target, _passages);
     if (mounted && ModalRoute.of(context)!.isCurrent) {
       Navigator.of(context).pop(Shelf.machineId(_pack.info.id, _target));
     }
@@ -102,15 +104,15 @@ class _TranslatePageState extends State<TranslatePage> {
       );
     }
     final fitting = _modelsFor(_target);
-    final ready = fitting.where((m) => _shelf.installedModels.contains(m.id)).firstOrNull;
+    final machines = _shelf.machinesFor(_pack.info, _target);
     final running = _shelf.translating[_pack.info.id];
     return PageFrame(
       title: 'Machine translation',
       children: [
         Text(_pack.info.title, style: theme.titleLarge),
         const Message(
-          'The translation is made on this device; nothing is sent anywhere. It can be wrong in '
-          'any place and still sound right. Use it to find your way in the original, not to quote.',
+          'A machine translation can be wrong in any place and still sound right. Use it to find '
+          'your way in the original, not to quote.',
           icon: Icons.warning_amber_outlined,
         ),
         const SectionTitle('Into'),
@@ -162,15 +164,30 @@ class _TranslatePageState extends State<TranslatePage> {
               child: const Text('Stop after this passage'),
             ),
           ),
-        ] else if (ready != null) ...[
-          Align(
-            alignment: Alignment.centerLeft,
-            child: FilledButton(onPressed: () => _translate(ready), child: const Text('Translate')),
-          ),
-          Credit(ready.credit),
-        ] else
-          for (final m in fitting)
-            ModelOffer(m, _shelf.modelDownloads[m.id], () => _try(() => _shelf.getModel(m))),
+        ] else ...[
+          for (final m in machines) ...[
+            Align(
+              alignment: Alignment.centerLeft,
+              child: m is TranslationService
+                  ? OutlinedButton(
+                      onPressed: () => _translate(m),
+                      child: Text('Translate with ${m.host}'),
+                    )
+                  : FilledButton(
+                      onPressed: () => _translate(m),
+                      child: const Text('Translate on this device'),
+                    ),
+            ),
+            Credit(
+              m is TranslationService
+                  ? 'The passages are sent to ${m.host}. ${m.credit}'
+                  : m.credit,
+            ),
+          ],
+          if (!machines.any((m) => m is LocalMachine))
+            for (final m in fitting)
+              ModelOffer(m, _shelf.modelDownloads[m.id], () => _try(() => _shelf.getModel(m))),
+        ],
       ],
     );
   }

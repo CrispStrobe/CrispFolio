@@ -222,11 +222,15 @@ class PackBuilder {
     sections['starts'] = _u32([..._starts, n]);
 
     final folds = <String, String>{};
-    String folded(String s) => folds[s] ??= fold(s, info.language);
+    // Some dictionaries have a line for a token. Nobody looks for whole lines,
+    // and folded copies would double their size.
+    final lines = info.references == 'lexicon';
+    String folded(String s) => folds[s] ??= lines && s.contains(' ') ? '' : fold(s, info.language);
     final layers = {
       ..._columns,
       'form': [for (final t in _columns['text']!) folded(t)],
-      if (_columns['lemma'] case final lemmas?) 'lemma~': [for (final l in lemmas) folded(l)],
+      if (_columns['lemma'] case final lemmas?)
+        'lemma~': [for (final l in lemmas) fold(l, info.language)],
       for (final name in _english)
         if (_columns[name] case final values?) '$name~': [for (final v in values) fold(v, 'en')],
     };

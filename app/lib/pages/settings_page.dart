@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/service_settings.dart';
 import '../theme.dart';
 import 'about_page.dart';
 
@@ -40,6 +41,28 @@ class SettingsPage extends StatelessWidget {
           textAlign: TextAlign.left,
           style: readingStyle(context, 'fa', shelf.textSize),
         ),
+        const SectionTitle('Languages you read, for translations and dictionaries'),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final MapEntry(key: code, value: name) in readerLanguages.entries)
+              FilterChip(
+                label: Text(shelf.readers.firstOrNull == code ? '$name, first' : name),
+                selected: shelf.readers.contains(code),
+                onSelected: (on) {
+                  // The one chosen last comes last, so the order can be made.
+                  final readers = [...shelf.readers]..remove(code);
+                  if (on) readers.add(code);
+                  if (readers.isEmpty) return;
+                  shelf.readers = readers;
+                  shelf.saveSettings();
+                },
+              ),
+          ],
+        ),
+        const SectionTitle('Translation service'),
+        const ServiceSettings(),
         const SectionTitle('Appearance'),
         SegmentedButton<ThemeMode>(
           segments: const [

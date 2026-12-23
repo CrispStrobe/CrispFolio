@@ -4,6 +4,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
 
+import 'aids.dart';
 import 'lemmas.dart';
 import 'meanings.dart';
 import 'library.dart';
@@ -11,6 +12,7 @@ import 'machine.dart';
 import 'meaning.dart';
 import 'models.dart';
 import 'parallels.dart';
+import 'services.dart';
 import 'translation.dart';
 
 typedef Json = Map<String, Object?>;
@@ -202,7 +204,11 @@ final List<Command> commands = [
       _text,
       _ref,
       Param('to', 'Language code, such as de or en', fallback: 'en'),
-      Param('model', 'Id of the model; without it, the best one that is installed'),
+      Param(
+        'model',
+        'Id of the model; without it, the best one that is installed. `service` sends the '
+            'passages to the translation service that the user has set up',
+      ),
       Param('limit', 'Most passages to translate', type: 'integer', fallback: 5),
       Param('save', 'Stores the translated passages as a text with this id'),
     ],
@@ -343,12 +349,30 @@ final List<Command> commands = [
     ].join('\n').trimRight(),
   ),
   Command(
+    'aids',
+    'list_reading_aids',
+    'Lists what there is to help with a text, by its language: dictionaries, dictionary forms, '
+        'meanings, printed translations, models for translation and for the search by meaning. '
+        'Says what is installed; `folio get <id>` downloads the others.',
+    const [_text, Param('for', 'Languages the reader knows, the best first', fallback: 'de,en')],
+    _aids,
+    (r) => [
+      for (final kind in {for (final a in _list(r, 'aids')) a['kind']}) ...[
+        '$kind:',
+        for (final a in _list(r, 'aids'))
+          if (a['kind'] == kind)
+            '  ${a['installed'] == true ? '✓' : ' '} ${'${a['id']}'.padRight(20)}  ${a['title']} (${a['megabytes']} MB, ${a['licence']})',
+      ],
+    ].join('\n'),
+  ),
+  Command(
     'define',
     'look_up_lexicon',
     'Looks a word up in the installed dictionaries, by headword or Strong number (G3056, H430).',
     const [
       Param('word', 'Headword or Strong number', required: true),
       Param('dictionary', 'Only this dictionary'),
+      Param('language', 'Only dictionaries of this language, such as la or grc'),
     ],
     _define,
     (r) => [
@@ -766,16 +790,22 @@ Future<(TranslationModel, Translator)> _modelFor(
 Future<Json> _translate(Library library, Json a) async {
   final pack = await library.open(a['text'] as String), target = a['to'] as String;
   final found = _find(pack, a['ref'] as String), limit = a['limit'] as int;
-  final (model, engine) = await _modelFor(library, pack.info, target, a['model'] as String?);
-  final done = await translatePassages(
-    engine,
-    model,
-    pack,
-    found.take(limit).toList(),
-    target,
-  ).toList();
+  final wanted = a['model'] as String?;
+  final Machine machine;
+  if (wanted == 'service') {
+    machine =
+        (library is ServiceLibrary ? library.service : null) ??
+        (throw UserError(
+          'No translation service is set up. Set FOLIO_SERVICE to ${ServiceKind.values.map((k) => k.name).join(', ')}, '
+          'and if needed FOLIO_SERVICE_ADDRESS, FOLIO_SERVICE_KEY and FOLIO_SERVICE_MODEL',
+        ));
+  } else {
+    final (model, _) = await _modelFor(library, pack.info, target, wanted);
+    machine = LocalMachine(library as ModelLibrary, model);
+  }
+  final done = await machine.translate(pack, found.take(limit).toList(), target).toList();
   final save = a['save'] as String?;
-  final bytes = machinePack(pack, model, target, done, id: save);
+  final bytes = machinePack(pack, machine.credit, target, done, id: save);
   final translation = Pack.open(bytes);
   if (save != null) {
     if (library is! WritableLibrary) throw UserError('This library cannot be changed');
@@ -784,7 +814,7 @@ Future<Json> _translate(Library library, Json a) async {
   }
   return {
     'machine': true,
-    'credit': model.credit,
+    'credit': machine.credit,
     'saved': ?save,
     ..._sideBySide(pack, [for (final p in done) p.passage], translation),
     if (found.length > limit) 'more': found.length - limit,
@@ -1036,14 +1066,45 @@ Future<Json> _parallels(Library library, Json a) async {
   };
 }
 
+Future<Json> _aids(Library library, Json a) async {
+  final id = a['text'] as String;
+  final info =
+      library.packs.where((p) => p.id == id).firstOrNull ??
+      (throw UserError('The text "$id" is not installed'));
+  final packs = {for (final p in library.packs) p.id};
+  final models = library is ModelLibrary ? library.installedModels : const <String>{};
+  final readers = [for (final l in (a['for'] as String).split(',')) l.trim()];
+  return {
+    'text': id,
+    'language': info.language,
+    'aids': [
+      for (final aid in aidsFor(info, readers: readers))
+        {
+          'kind': aid.kind.title,
+          'id': aid.id,
+          'title': aid.title,
+          if (aid.targets.isNotEmpty) 'into': aid.targets,
+          'megabytes': aid.megabytes,
+          'licence': aid.licence,
+          'installed': aid.entry != null ? packs.contains(aid.id) : models.contains(aid.id),
+        },
+    ],
+  };
+}
+
 Future<Json> _define(Library library, Json a) async {
   final word = (a['word'] as String).trim();
-  final wanted = a['dictionary'] as String?;
+  final wanted = a['dictionary'] as String?, language = a['language'] as String?;
   final dictionaries = [
     for (final p in library.packs)
-      if (p.references == 'lexicon' && (wanted == null || p.id == wanted)) p,
+      if (p.references == 'lexicon' &&
+          (wanted == null || p.id == wanted) &&
+          (language == null || servesLanguage(p.language, language)))
+        p,
   ];
-  if (dictionaries.isEmpty) throw UserError('No such dictionary installed');
+  if (dictionaries.isEmpty) {
+    throw UserError('No such dictionary installed. See: folio aids <text>');
+  }
   final strong = RegExp(r'^([GH])0*(\d{1,4})([a-z]?)$', caseSensitive: false).firstMatch(word);
   final number = strong == null
       ? null

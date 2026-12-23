@@ -12,7 +12,7 @@ import 'build.dart';
 import 'storage.dart';
 
 /// Downloads and builds a pack beside the app, so that it stays responsive.
-Future<Built> downloadPack(String id, void Function(int bytes) onBytes) async {
+Future<Download> downloadPack(String id, void Function(int bytes) onBytes) async {
   final port = ReceivePort()..listen((bytes) => onBytes(bytes as int));
   try {
     return await _inIsolate(id, port.sendPort);
@@ -21,7 +21,7 @@ Future<Built> downloadPack(String id, void Function(int bytes) onBytes) async {
   }
 }
 
-Future<Built> _inIsolate(String id, SendPort progress) =>
+Future<Download> _inIsolate(String id, SendPort progress) =>
     Isolate.run(() => buildFromCatalogue(id, progress.send));
 
 /// Links the words of a translation to its source and gives the new pack.

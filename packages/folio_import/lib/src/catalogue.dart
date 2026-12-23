@@ -46,9 +46,16 @@ Uint8List toMirror(Uri address, Uint8List bytes) =>
 Uint8List fromMirror(Uri address, Uint8List bytes) =>
     _isZip(address) ? bytes : GZipDecoder().decodeBytes(bytes);
 
+/// The contents of a pack that was compressed for its way through the net.
+Uint8List unpacked(Uint8List bytes) => GZipDecoder().decodeBytes(bytes);
+
 /// A text the tools can download and turn into a pack.
 class CatalogueEntry {
   CatalogueEntry(this.megabytes, this.info, this._build, {this.closedToBrowsers = false});
+
+  /// A pack made beforehand, because its sources are too large for phones and
+  /// browsers. `folio_tools/tool/dictionaries.dart` makes them.
+  CatalogueEntry.made(this.megabytes, this.info) : _build = null, closedToBrowsers = false;
 
   /// Rough size of the download.
   final int megabytes;
@@ -60,9 +67,14 @@ class CatalogueEntry {
 
   /// Creates a fresh description, because each build records its own revision.
   final PackInfo Function() info;
-  final Future<ImportResult> Function(PackInfo info, _Loader fetch) _build;
+  final Future<ImportResult> Function(PackInfo info, _Loader fetch)? _build;
 
-  Future<ImportResult> build(Fetch fetch) => _build(info(), _Loader(fetch));
+  /// Where the finished pack is, if there is one.
+  Uri? get made => _build == null
+      ? Uri.parse('https://crispstrobe.github.io/CrispFolio/packs/${info().id}.folio.gz')
+      : null;
+
+  Future<ImportResult> build(Fetch fetch) => _build!(info(), _Loader(fetch));
 }
 
 Uri _raw(String path) => Uri.parse('https://raw.githubusercontent.com/$path');
@@ -311,6 +323,52 @@ final List<CatalogueEntry> catalogue = [
         'Dictionary of Biblical Hebrew © 2000-2026 United Bible Societies. CC BY-SA 4.0',
     'hebrew/JSON/UBSHebrewDic-v0.9.4-en.JSON',
     'hebrew/JSON/UBSHebrewDicLexicalDomains-v0.9.4-en.JSON',
+  ),
+  _wiktionary(5, 'wikt-grc', 'grc', 'Ancient Greek'),
+  _wiktionary(1, 'wikt-grc-de', 'grc', 'Ancient Greek', german: true),
+  _wiktionary(9, 'wikt-la', 'la', 'Latin'),
+  _wiktionary(3, 'wikt-la-de', 'la', 'Latin', german: true),
+  _wiktionary(3, 'wikt-he', 'he', 'Hebrew'),
+  _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic'),
+  _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac'),
+  _wiktionary(5, 'wikt-ar', 'ar', 'Arabic'),
+  _wiktionary(3, 'wikt-fa', 'fa', 'Persian'),
+  _wiktionary(2, 'wikt-ota', 'ota', 'Ottoman Turkish'),
+  _wiktionary(1, 'wikt-cop', 'cop', 'Coptic'),
+  _wiktionary(1, 'wikt-gmh', 'gmh', 'Middle High German'),
+  _wiktionary(1, 'wikt-goh', 'goh', 'Old High German'),
+  _wiktionary(34, 'wikt-de', 'de', 'German', german: true),
+  CatalogueEntry.made(
+    16,
+    () => PackInfo(
+      id: 'odenet',
+      title: 'OdeNet, Offenes Deutsches Wordnet',
+      edition: 'Synonyms, wider and narrower terms, and English words with the same meaning',
+      language: 'de',
+      licence: Licence.parse('CC-BY-SA-4.0'),
+      attribution:
+          'Melanie Siegel and Francis Bond, OdeNet 1.4, Hochschule Darmstadt, CC BY-SA 4.0. '
+          'English words from the Open English WordNet 2025, CC BY 4.0',
+      source: 'https://github.com/hdaSprachtechnologie/odenet',
+      references: 'lexicon',
+      notes: const ['Many definitions were translated by a machine.'],
+    ),
+  ),
+  CatalogueEntry.made(
+    19,
+    () => PackInfo(
+      id: 'oewn',
+      title: 'Open English WordNet',
+      edition:
+          'Meanings, synonyms, wider and narrower terms, and German words with the same meaning',
+      language: 'en',
+      licence: Licence.parse('CC-BY-SA-4.0'),
+      attribution:
+          'Open English WordNet 2025, English WordNet Community, CC BY 4.0, derived from Princeton '
+          'WordNet. German words from OdeNet 1.4, CC BY-SA 4.0',
+      source: 'https://en-word.net',
+      references: 'lexicon',
+    ),
   ),
   CatalogueEntry(
     22,
@@ -612,6 +670,30 @@ CatalogueEntry _stepLexicon(
   (info, fetch) async => importStepLexicon(
     await fetch(_raw('STEPBible/STEPBible-Data/master/Lexicons/${Uri.encodeComponent(file)}')),
     info,
+  ),
+);
+
+CatalogueEntry _wiktionary(
+  int megabytes,
+  String id,
+  String language,
+  String name, {
+  bool german = false,
+}) => CatalogueEntry.made(
+  megabytes,
+  () => PackInfo(
+    id: id,
+    title: german
+        ? 'Wiktionary: $name, with German definitions'
+        : 'Wiktionary: $name, with English definitions',
+    edition: 'Meanings, etymology and related words, as of December 2026',
+    language: language,
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Contributors of the ${german ? 'German' : 'English'} Wiktionary, CC BY-SA 4.0. Read out by '
+        'Wiktextract (Tatu Ylonen, LREC 2022), kaikki.org',
+    source: 'https://${german ? 'de' : 'en'}.wiktionary.org',
+    references: 'lexicon',
   ),
 );
 

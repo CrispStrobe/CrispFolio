@@ -13,7 +13,7 @@ import 'storage.dart';
 
 typedef AddTo = Future<Uint8List> Function(build.TextJob job);
 typedef Linker = Future<Uint8List> Function(build.LinkJob job, void Function(double) onProgress);
-typedef Downloader = Future<build.Built> Function(String id, void Function(int bytes) onBytes);
+typedef Downloader = Future<Download> Function(String id, void Function(int bytes) onBytes);
 
 /// An installed text as the library lists it.
 class ShelfItem {
@@ -64,6 +64,16 @@ class ShelfItem {
 /// How many parts of a text are ready for the search by meaning.
 typedef Prepared = ({int done, int of});
 
+/// Languages for which there are translations or dictionaries.
+const readerLanguages = {
+  'de': 'German',
+  'en': 'English',
+  'fr': 'French',
+  'es': 'Spanish',
+  'it': 'Italian',
+  'nl': 'Dutch',
+};
+
 /// The user's texts and settings.
 class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, MeaningLibrary {
   Shelf(
@@ -105,6 +115,18 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   /// Texts shown word by word, with the meaning below each word.
   Set<String> interlinear = {};
 
+  /// Languages the user reads, the best first, for translations and dictionaries.
+  List<String> readers = readersOf(WidgetsBinding.instance.platformDispatcher.locales);
+
+  static List<String> readersOf(Iterable<Locale> locales) => {
+    for (final l in locales)
+      if (readerLanguages.containsKey(l.languageCode)) l.languageCode,
+    'en',
+  }.toList();
+
+  /// Additions being worked out, by text.
+  final adding = <(String, AidKind)>{};
+
   /// What stands below each word there, besides the translation.
   bool showTransliteration = true, showGlosses = true;
 
@@ -129,6 +151,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   Future<void> load() async {
     final index = await _json('index.json');
     items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
+    service = TranslationService.fromJson(await _json('service.json'));
     final s = await _json('settings.json');
     if (s != null) {
       theme = ThemeMode.values.asNameMap()[s['theme']] ?? theme;
@@ -138,6 +161,10 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       interlinear = {...?(s['interlinear'] as List?)?.cast()};
       showTransliteration = s['transliteration'] as bool? ?? true;
       showGlosses = s['glosses'] as bool? ?? true;
+      readers = [...?(s['readers'] as List?)?.cast()];
+      if (readers.isEmpty) {
+        readers = readersOf(WidgetsBinding.instance.platformDispatcher.locales);
+      }
     }
     notifyListeners();
   }
@@ -250,6 +277,22 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     for (final MapEntry(:key, :value) in prepared.entries) key: [value.done, value.of],
   });
 
+  /// The service that may translate, if the user has chosen one.
+  TranslationService? service;
+
+  Future<void> setService(TranslationService? chosen) {
+    service = chosen;
+    notifyListeners();
+    return _save('service.json', chosen?.toJson() ?? const {});
+  }
+
+  /// What can translate [text] now, models on this device first.
+  List<Machine> machinesFor(PackInfo text, String target) => [
+    for (final m in models)
+      if (installedModels.contains(m.id) && m.fits(text, target)) LocalMachine(this, m),
+    if (service case final s? when s.missing == null) s,
+  ];
+
   static String machineId(String source, String target) => '$source-$target-machine';
   static bool isMachine(String id) => id.endsWith('-machine');
 
@@ -257,7 +300,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   /// translation, which grows as the work goes on.
   Future<void> translateInto(
     String source,
-    TranslationModel model,
+    Machine machine,
     String target,
     List<int> passages,
   ) async {
@@ -267,19 +310,19 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     notifyListeners();
     try {
       final pack = await open(source);
+      final earlier = has(id) ? await open(id) : null;
       final done = {
-        if (has(id))
-          for (final p in machinePassages(pack, await open(id))) p.passage: p,
+        if (earlier != null)
+          for (final p in machinePassages(pack, earlier)) p.passage: p,
       };
       Future<void> save() => add(
-        machinePack(pack, model, target, [
+        machinePack(pack, machine.credit, target, earlier: earlier, [
           for (final p in done.keys.toList()..sort()) done[p]!,
         ], id: id),
       );
       final clock = Stopwatch()..start();
       var count = 0;
-      final engine = await translator(model);
-      await for (final p in translatePassages(engine, model, pack, passages, target)) {
+      await for (final p in machine.translate(pack, passages, target)) {
         done[p.passage] = p;
         translating[source] = (++count, passages.length);
         if (count == 1 || clock.elapsed.inSeconds >= 20) {
@@ -311,6 +354,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       'interlinear': [...interlinear],
       'transliteration': showTransliteration,
       'glosses': showGlosses,
+      'readers': readers,
     });
   }
 
@@ -383,7 +427,20 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
 
   /// Finds the dictionary forms of a text. Downloads a list of word forms for
   /// its language first if there is nothing to learn them from.
-  Future<void> findLemmas(String id) async {
+  Future<void> findLemmas(String id) => _adding(id, AidKind.words, () => _findLemmas(id));
+
+  Future<void> _adding(String id, AidKind kind, Future<void> Function() work) async {
+    if (!adding.add((id, kind))) return;
+    notifyListeners();
+    try {
+      await work();
+    } finally {
+      adding.remove((id, kind));
+      notifyListeners();
+    }
+  }
+
+  Future<void> _findLemmas(String id) async {
     final info = packs.firstWhere((p) => p.id == id);
     if ((await lemmaSources(this, info)).isEmpty) await install(formsFor(info)!);
     final bytes = await _addTo((
@@ -396,7 +453,9 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
 
   /// Adds what each word means at its place. Downloads the dictionary that
   /// knows it if it is not there yet.
-  Future<void> addMeanings(String id) async {
+  Future<void> addMeanings(String id) => _adding(id, AidKind.meanings, () => _addMeanings(id));
+
+  Future<void> _addMeanings(String id) async {
     final entry = meaningsFor(packs.firstWhere((p) => p.id == id))!, dictionary = entry.info().id;
     if (!has(dictionary)) await install(entry);
     final bytes = await _addTo((

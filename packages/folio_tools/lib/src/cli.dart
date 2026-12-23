@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:args/args.dart';
 import 'package:crypto/crypto.dart';
@@ -133,7 +134,8 @@ Future<int> _get(FolderLibrary library, List<String> ids) async {
   final client = http.Client();
   try {
     for (final entry in entries) {
-      _store(library, await download(entry, client));
+      final (:bytes, :warnings) = await download(entry, client);
+      _store(library, bytes, warnings);
     }
     for (final model in allModels.where((m) => ids.contains(m.id))) {
       var told = -1;
@@ -185,10 +187,14 @@ int _import(FolderLibrary library, List<String> arguments) {
     return file == null ? null : readText(file, _bytes(file));
   }
 
-  _store(
-    library,
-    importText(format, source, info, entities: table('entities'), codes: table('codes')),
+  final result = importText(
+    format,
+    source,
+    info,
+    entities: table('entities'),
+    codes: table('codes'),
   );
+  _store(library, result.pack.build(), result.warnings);
   return 0;
 }
 
@@ -200,10 +206,10 @@ List<int> _bytes(String path) {
   }
 }
 
-void _store(FolderLibrary library, ImportResult result) {
-  final pack = result.pack;
+void _store(FolderLibrary library, Uint8List bytes, Map<String, int> warnings) {
+  final pack = Pack.open(bytes);
   if (pack.tokenCount == 0) throw UserError('No text found for ${pack.info.id}');
-  library.save(pack.info.id, pack.build());
+  library.save(pack.info.id, bytes);
   stdout.writeln('${pack.info.id}: ${pack.passageCount} passages, ${pack.tokenCount} words');
-  result.warnings.forEach((w, n) => stderr.writeln('  $n × $w'));
+  warnings.forEach((w, n) => stderr.writeln('  $n × $w'));
 }

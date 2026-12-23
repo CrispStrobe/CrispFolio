@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/notices.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/hits.dart';
 import '../parts/offers.dart';
 import '../theme.dart';
 import 'import_page.dart';
@@ -50,8 +51,18 @@ class LibraryPage extends StatelessWidget {
         for (final i in texts) _TextTile(i),
         if (aids.isNotEmpty) const SectionTitle('Dictionaries and notes'),
         for (final i in aids) _AidTile(i.info),
-        if (offered.isNotEmpty) const SectionTitle('Available to download'),
-        for (final e in offered) _OfferTile(e),
+        for (final (title, aids) in [
+          ('Texts to download', false),
+          ('Dictionaries and notes to download', true),
+        ])
+          if ([
+                for (final e in offered)
+                  if (isText(e.info()) != aids) e,
+              ]
+              case final some when some.isNotEmpty) ...[
+            SectionTitle(title),
+            for (final e in some) _OfferTile(e),
+          ],
       ],
     );
   }

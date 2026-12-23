@@ -10,7 +10,7 @@ import 'build.dart';
 import 'storage.dart';
 
 /// Browsers have no isolates: the page stands still while a pack is built.
-Future<Built> downloadPack(String id, void Function(int bytes) onBytes) {
+Future<Download> downloadPack(String id, void Function(int bytes) onBytes) {
   final closed = catalogue.any((e) => e.closedToBrowsers && e.info().id == id);
   return buildFromCatalogue(id, onBytes, client: closed ? _Mirror() : null);
 }

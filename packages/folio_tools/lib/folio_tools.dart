@@ -2,6 +2,7 @@
 /// on every platform, the web included.
 library;
 
+export 'src/aids.dart';
 export 'src/commands.dart';
 export 'src/download.dart';
 export 'src/import_text.dart';
@@ -13,4 +14,5 @@ export 'src/mcp.dart';
 export 'src/meaning.dart';
 export 'src/models.dart';
 export 'src/parallels.dart';
+export 'src/services.dart';
 export 'src/translation.dart';

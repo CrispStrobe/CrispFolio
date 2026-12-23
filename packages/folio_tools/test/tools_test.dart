@@ -94,13 +94,16 @@ void main() {
       'parallels': {'text': 'gnt'},
       'words': {'text': 'gnt'},
       'align': {'text': 'gnt', 'translation': 'gnt-de'},
+      'aids': {'text': 'gnt'},
     };
     final library = MemoryLibrary([
       for (final p in _library.packs) await _library.open(p.id),
       open(importVerseLines('Im Anfang', 'JHN 1:1', info('gnt-de', 'de', 'bible'))),
     ]);
     for (final c in commands.where(
-      (c) => !c.online && !const {'translate', 'lemmas', 'prepare', 'meaning'}.contains(c.name),
+      (c) =>
+          !c.online &&
+          !const {'translate', 'lemmas', 'meanings', 'prepare', 'meaning'}.contains(c.name),
     )) {
       final result = await c(library, arguments[c.name]!);
       expect(jsonEncode(result), isNotEmpty);

@@ -1,0 +1,105 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:isolate';
+
+import 'package:crypto/crypto.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:http/http.dart' as http;
+
+const _made = 'https://kaikki.org';
+const _odenet =
+    'https://raw.githubusercontent.com/hdaSprachtechnologie/odenet/master/odenet/wordnet/deWordNet.xml';
+const _oewn = 'https://en-word.net/static/english-wordnet-2025.xml.gz';
+
+/// Where the entries of each dictionary come from, by its id.
+const sources = {
+  'wikt-grc': '$_made/dictionary/Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl.gz',
+  'wikt-la': '$_made/dictionary/Latin/kaikki.org-dictionary-Latin.jsonl.gz',
+  'wikt-ar': '$_made/dictionary/Arabic/kaikki.org-dictionary-Arabic.jsonl.gz',
+  'wikt-he': '$_made/dictionary/Hebrew/kaikki.org-dictionary-Hebrew.jsonl.gz',
+  'wikt-fa': '$_made/dictionary/Persian/kaikki.org-dictionary-Persian.jsonl.gz',
+  'wikt-syc': '$_made/dictionary/Classical%20Syriac/kaikki.org-dictionary-ClassicalSyriac.jsonl.gz',
+  'wikt-arc': '$_made/dictionary/Aramaic/kaikki.org-dictionary-Aramaic.jsonl.gz',
+  'wikt-cop': '$_made/dictionary/Coptic/kaikki.org-dictionary-Coptic.jsonl.gz',
+  'wikt-ota': '$_made/dictionary/Ottoman%20Turkish/kaikki.org-dictionary-OttomanTurkish.jsonl.gz',
+  'wikt-gmh':
+      '$_made/dictionary/Middle%20High%20German/kaikki.org-dictionary-MiddleHighGerman.jsonl.gz',
+  'wikt-goh': '$_made/dictionary/Old%20High%20German/kaikki.org-dictionary-OldHighGerman.jsonl.gz',
+  'wikt-de': '$_made/dewiktionary/Deutsch/kaikki.org-dictionary-Deutsch.jsonl.gz',
+  'wikt-la-de': '$_made/dewiktionary/Latein/kaikki.org-dictionary-Latein.jsonl.gz',
+  'wikt-grc-de': '$_made/dewiktionary/Altgriechisch/kaikki.org-dictionary-Altgriechisch.jsonl.gz',
+  'odenet': _odenet,
+  'oewn': _oewn,
+};
+
+/// Makes the dictionaries whose sources are too large for phones and browsers,
+/// for the web app's site to offer. What the folder has already stays.
+///
+///     dart run tool/dictionaries.dart folder [id …]
+Future<void> main(List<String> arguments) async {
+  final folder = arguments.first;
+  Directory('$folder/src').createSync(recursive: true);
+  final ids = arguments.length > 1 ? arguments.skip(1).toList() : sources.keys.toList();
+  final missing = [
+    for (final id in ids)
+      if (!File('$folder/$id.folio.gz').existsSync()) id,
+  ];
+  await Future.wait([
+    for (var worker = 0; worker < 3; worker++)
+      Isolate.run(() async {
+        for (var i = worker; i < missing.length; i += 3) {
+          await _make(missing[i], folder);
+        }
+      }),
+  ]);
+}
+
+Future<File> _source(String id, String folder) async {
+  final address = Uri.parse(sources[id]!);
+  final file = File('$folder/src/$id${address.path.endsWith('.gz') ? '.gz' : ''}');
+  if (file.existsSync()) return file;
+  final client = http.Client(), part = File('${file.path}.part');
+  try {
+    final response = await client.send(http.Request('GET', address));
+    if (response.statusCode != 200) throw HttpException('${response.statusCode}', uri: address);
+    await response.stream.pipe(part.openWrite());
+  } finally {
+    client.close();
+  }
+  return part.rename(file.path);
+}
+
+Stream<List<int>> _read(File file) =>
+    file.path.endsWith('.gz') ? file.openRead().transform(gzip.decoder) : file.openRead();
+
+Future<Wordnet> _wordnet(String id, String folder) async =>
+    Wordnet(await utf8.decodeStream(_read(await _source(id, folder))));
+
+Future<void> _make(String id, String folder) async {
+  final info = catalogue.firstWhere((e) => e.info().id == id).info();
+  final file = await _source(id, folder);
+  final ImportResult result;
+  if (id.startsWith('wikt-')) {
+    final import = WiktionaryImport(
+      info,
+      definitions: sources[id]!.contains('dewiktionary') ? 'de' : 'en',
+    );
+    await _read(file).transform(utf8.decoder).transform(const LineSplitter()).forEach(import.add);
+    result = import.result;
+  } else {
+    result = importWordnet(
+      await _wordnet(id, folder),
+      info,
+      other: await _wordnet(id == 'odenet' ? 'oewn' : 'odenet', folder),
+    );
+  }
+  info.revision = 'sha256:${await sha256.bind(file.openRead()).first}';
+  final bytes = result.pack.build(), packed = GZipCodec(level: 9).encode(bytes);
+  File('$folder/$id.folio.gz').writeAsBytesSync(packed);
+  stdout.writeln(
+    '$id: ${result.pack.passageCount} articles, ${_mb(bytes.length)} MB, '
+    '${_mb(packed.length)} MB packed ${result.warnings}',
+  );
+}
+
+String _mb(int bytes) => (bytes / 1e6).toStringAsFixed(1);

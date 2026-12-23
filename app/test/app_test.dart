@@ -445,12 +445,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Translate by machine…'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('nothing is sent anywhere'), findsOneWidget);
+    expect(find.textContaining('can be wrong in any place'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.tap(find.text('Download the model'));
     await tester.pumpAndSettle();
     expect(shelf.installedModels, {'many-languages'});
-    await tester.tap(find.text('Translate'));
+    await tester.tap(find.text('Translate on this device'));
     await tester.pumpAndSettle();
     // Back in the text, with the translation of chapter 1 beside it.
     final id = Shelf.machineId('gnt', 'de');
@@ -461,9 +461,57 @@ void main() {
     expect(find.textContaining('Wort', findRichText: true), findsWidgets);
     expect(find.textContaining('Translated by a machine'), findsOneWidget);
     // More of the text joins what is there.
-    await shelf.translateInto('gnt', models.last, 'de', [79]);
+    await shelf.translateInto(
+      'gnt',
+      shelf.machinesFor((await shelf.open('gnt')).info, 'de').single,
+      'de',
+      [79],
+    );
     expect((await shelf.open(id)).passageCount, 80);
     expect(shelf.translating, isEmpty);
+  });
+
+  testWidgets('the pane offers what fits, and translates a passage', (tester) async {
+    final shelf = await shelfWith([greek()]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of gnt'));
+    await tester.pumpAndSettle();
+    expect(find.text('Dictionaries'), findsWidgets);
+    expect(find.text('Wiktionary: Ancient Greek, with English definitions'), findsOneWidget);
+    expect(find.textContaining('Wiktionary: Latin'), findsNothing);
+
+    await tester.tapOnText(find.textRange.ofSubstring('λόγος').first);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Translate'));
+    await tester.tap(find.text('Translate'));
+    await tester.pumpAndSettle();
+    expect(find.text('Set up a service'), findsOneWidget);
+    await shelf.getModel(models.firstWhere((m) => m.id == 'many-languages'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Translate'));
+    await tester.tap(find.text('Translate'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Machine translation, not checked.'), findsOneWidget);
+    await tester.ensureVisible(find.text('Hide the translation'));
+    await tester.tap(find.text('Hide the translation'));
+    await tester.pumpAndSettle();
+    expect(find.text('Show the translation'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('no service translates unless it is chosen', (tester) async {
+    final shelf = await shelfWith([greek()]);
+    expect(shelf.service, isNull);
+    await shelf.setService(TranslationService(ServiceKind.chat, key: 'k'));
+    // Without a model it cannot be used.
+    expect(shelf.machinesFor(info('gnt', 'grc', 'bible'), 'de'), isEmpty);
+    await shelf.setService(TranslationService(ServiceKind.myMemory));
+    expect(
+      shelf.machinesFor(info('gnt', 'grc', 'bible'), 'de').single.title,
+      'api.mymemory.translated.net',
+    );
+    await shelf.load();
+    expect(shelf.service!.kind, ServiceKind.myMemory);
   });
 
   testWidgets('a translation divided differently is matched', (tester) async {

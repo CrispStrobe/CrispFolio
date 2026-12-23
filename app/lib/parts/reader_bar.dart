@@ -18,6 +18,7 @@ class ReaderBar extends StatefulWidget {
     required this.onForward,
     required this.onWarn,
     required this.onStatistics,
+    required this.onAids,
   });
 
   final Pack pack;
@@ -27,6 +28,9 @@ class ReaderBar extends StatefulWidget {
   final bool machine;
   final VoidCallback onGoTo, onWarn, onStatistics;
   final void Function(int passage) onJump;
+
+  /// Null if the aids for the text are on the page already.
+  final VoidCallback? onAids;
 
   /// Null where there is no place to return to.
   final VoidCallback? onBack, onForward;
@@ -132,6 +136,8 @@ class _ReaderBarState extends State<ReaderBar> {
                   if (widget.onForward case final forward?)
                     PopupMenuItem(value: forward, child: const Text('Forward again')),
                   PopupMenuItem(value: widget.onStatistics, child: const Text('Statistics')),
+                  if (widget.onAids case final aids?)
+                    PopupMenuItem(value: aids, child: const Text('Dictionaries and other aids')),
                   PopupMenuItem(
                     value: () => showNotices(context),
                     child: const Text('Earlier messages'),
@@ -186,6 +192,8 @@ class _ReaderBarState extends State<ReaderBar> {
                 ),
               ),
             Text('$share %', style: theme.textTheme.bodySmall),
+            if (widget.onAids case final aids?)
+              TextButton(onPressed: aids, child: const Text('Aids')),
             if (width >= 1000)
               TextButton(
                 onPressed: widget.onStatistics,

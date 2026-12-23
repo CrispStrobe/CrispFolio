@@ -21,6 +21,16 @@ find "$site/canvaskit" \( -name '*.symbols' -o -name 'skwasm*' -o -name 'wimp*' 
 # that they are downloaded only once.
 root=$PWD
 (cd packages/folio_tools && dart run tool/mirror.dart "$root/$site/sources" "$root/.dart_tool/sources")
+# Dictionaries made beforehand. Those already published are used again; delete
+# one from the cache and pass its id to make it anew from its present source.
+packs=$root/.dart_tool/packs
+mkdir -p "$packs"
+if [ -z "$(ls "$packs"/*.folio.gz 2>/dev/null)" ] && git fetch -q origin gh-pages 2>/dev/null; then
+  git archive FETCH_HEAD packs 2>/dev/null | tar -x -C "$packs" --strip-components=1 || true
+fi
+(cd packages/folio_tools && dart run tool/dictionaries.dart "$packs")
+mkdir -p "$site/packs"
+cp "$packs"/*.folio.gz "$site/packs/"
 touch "$site/.nojekyll"   # serve the files as they are
 [ "${1:-}" = --build ] && exit
 

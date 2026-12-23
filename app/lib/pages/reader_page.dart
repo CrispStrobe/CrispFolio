@@ -10,6 +10,7 @@ import '../parts/common.dart';
 import '../parts/details.dart';
 import '../parts/goto.dart';
 import '../parts/interlinear_text.dart';
+import '../parts/offers.dart';
 import '../parts/passage_text.dart';
 import '../parts/reader_bar.dart';
 import '../theme.dart';
@@ -42,8 +43,14 @@ class ReaderPage extends StatefulWidget {
 }
 
 class _ReaderPageState extends State<ReaderPage> {
-  late final Shelf _shelf = ShelfScope.of(context);
-  late final Future<Pack> _pack = _shelf.open(widget.id);
+  late Future<Pack> _pack;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // The shelf holds another pack once something was added to the text.
+    _pack = ShelfScope.of(context).open(widget.id);
+  }
 
   @override
   Widget build(BuildContext context) => FutureBuilder<Pack>(
@@ -95,6 +102,17 @@ class _ReaderState extends State<_Reader> {
   Pack? _beside;
   late Map<int, List<Span>> _marked;
   Shelf? _shelf;
+
+  /// Something was added to the words of the text. Places stay the same.
+  @override
+  void didUpdateWidget(_Reader old) {
+    super.didUpdateWidget(old);
+    final detail = _detail;
+    if (identical(old.pack, _pack) || detail == null) return;
+    _detail = detail.token == null || !identical(detail.pack, old.pack)
+        ? null
+        : Detail.word(_pack, detail.token!);
+  }
 
   @override
   void initState() {
@@ -438,6 +456,7 @@ class _ReaderState extends State<_Reader> {
         onBack: _earlier.isEmpty ? null : () => _return(_earlier, _later),
         onForward: _later.isEmpty ? null : () => _return(_later, _earlier),
         onWarn: _warn,
+        onAids: _wide && _detail == null ? null : _showAids,
         onStatistics: () =>
             Navigator.of(context)
                 .push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
@@ -450,17 +469,7 @@ class _ReaderState extends State<_Reader> {
                 SizedBox(
                   width: 400,
                   child: _detail == null
-                      ? const Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 20),
-                          child: Align(
-                            alignment: Alignment.topLeft,
-                            child: Message(
-                              'Select a word to see its form, meaning and dictionary articles. '
-                              'Select a verse number for notes, variants and other editions.',
-                              icon: Icons.touch_app_outlined,
-                            ),
-                          ),
-                        )
+                      ? _aids()
                       : DetailView(
                           key: ValueKey((_detail!.passage, _detail!.token)),
                           detail: _detail!,
@@ -473,6 +482,34 @@ class _ReaderState extends State<_Reader> {
           : page,
     );
   }
+
+  Widget _aids([ScrollController? controller]) => ListView(
+    controller: controller,
+    padding: const EdgeInsets.fromLTRB(20, 0, 16, 40),
+    children: [
+      if (_wide)
+        const Message(
+          'Select a word to see its form, meaning and dictionary articles. '
+          'Select a verse number for notes, variants and other editions.',
+          icon: Icons.touch_app_outlined,
+        ),
+      ReadingAids(_pack, onBeside: _showBeside, onTranslate: _translate),
+    ],
+  );
+
+  /// Phones have no place for the aids beside the text.
+  void _showAids() => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    backgroundColor: Theme.of(context).colorScheme.surface,
+    builder: (sheet) => DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.6,
+      maxChildSize: 0.92,
+      builder: (_, controller) => _aids(controller),
+    ),
+  );
 
   Widget _row(int passage, (Pack, Set<int>)? counterparts) => _Row(
     key: ValueKey(passage),

@@ -10,7 +10,9 @@ import '../pages/reader_page.dart';
 import '../theme.dart';
 import 'common.dart';
 import 'entries.dart';
+import 'offers.dart';
 import 'passage_text.dart';
+import 'quick_translation.dart';
 
 /// What the reader selected: a word or a whole passage.
 class Detail {
@@ -94,20 +96,43 @@ class _WordDetailsState extends State<_WordDetails> {
   late final List<Map<String, String>> _parts = [
     for (var t = widget.detail.word!.$2; t < widget.detail.word!.$3; t++) _pack.token(t),
   ];
-  late final Future<List<Json>> _entries = _lookUp();
+  late Future<List<Json>> _entries = _lookUp();
+  late int _dictionaries = _shelf.packs.length;
+
+  /// Whether a dictionary for this language is installed.
+  bool get _served => _shelf.packs.any(
+    (p) => p.references == 'lexicon' && servesLanguage(p.language, _pack.info.language),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final now = ShelfScope.of(context).packs.length;
+    if (now != _dictionaries) _entries = _lookUp();
+    _dictionaries = now;
+  }
 
   Future<List<Json>> _lookUp() async {
     final found = <Json>[];
-    if (!_shelf.packs.any((p) => p.references == 'lexicon')) return found;
+    if (!_served) return found;
     for (final part in _parts) {
       Future<List<Json>> define(String word) async =>
-          ((await runCommand(_shelf, 'define', {'word': word}))['entries'] as List).cast();
+          ((await runCommand(_shelf, 'define', {
+                    'word': word,
+                    'language': _pack.info.language,
+                  }))['entries']
+                  as List)
+              .cast();
       final strong = part['strong'];
-      var entries = strong != null && RegExp(r'^[GH]\d+[a-z]?$').hasMatch(strong)
+      final byNumber = strong != null && RegExp(r'^[GH]\d+[a-z]?$').hasMatch(strong)
           ? await define(strong)
           : const <Json>[];
-      if (entries.isEmpty && strong == null) entries = await define(part['lemma'] ?? part['text']!);
-      found.addAll(entries);
+      found.addAll(byNumber);
+      final asked = {for (final e in byNumber) e['dictionary']};
+      // Dictionaries that do not know the numbers know the word.
+      for (final e in await define(part['lemma'] ?? part['text']!)) {
+        if (!asked.contains(e['dictionary'])) found.add(e);
+      }
     }
     return found;
   }
@@ -128,15 +153,17 @@ class _WordDetailsState extends State<_WordDetails> {
         ),
         for (final (i, part) in _parts.indexed)
           _part(context, part, word.$2 + i, alone: _parts.length == 1),
+        QuickTranslation(_pack, widget.detail.passage),
         Later<List<Json>>(
           _entries,
           explain: explain,
-          (entries) => entries.isEmpty
-              ? _parts.any((p) => p.containsKey('lemma')) || info.language == 'de'
-                    ? const SizedBox.shrink()
-                    : const Message('No dictionary article found for this form.')
-              : Entries(entries),
+          (entries) => entries.isNotEmpty
+              ? Entries(entries)
+              : _served || info.language.startsWith('de')
+              ? const Message('No dictionary article found for this form.')
+              : const SizedBox.shrink(),
         ),
+        if (!_served) ReadingAids(_pack, kinds: const {AidKind.dictionary, AidKind.words}),
         if (info.language.startsWith('de'))
           Align(
             alignment: Alignment.centerLeft,
@@ -410,7 +437,8 @@ class _PassageDetailsState extends State<_PassageDetails> {
             .cast<Json>();
     return [
       for (final e in all)
-        if (e['id'] != _pack.info.id) e,
+        // A machine translation has its own place on the page.
+        if (e['id'] != _pack.info.id && !Shelf.isMachine(e['id'] as String)) e,
     ];
   }();
 
@@ -454,6 +482,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
           ],
         ),
         if (page != null) Text('Page $page', style: theme.textTheme.bodySmall),
+        QuickTranslation(_pack, passage),
         for (final a in annotations) _annotation(context, a),
         Later<List<Json>>(
           _editions,

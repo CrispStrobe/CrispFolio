@@ -25,10 +25,7 @@ abstract interface class ModelStore {
 
 typedef OpenModels = ModelStore Function(Storage storage);
 
-/// A finished pack with what the importer could not read.
-typedef Built = ({Uint8List bytes, Map<String, int> warnings});
-
-Future<Built> buildFromCatalogue(
+Future<Download> buildFromCatalogue(
   String id,
   void Function(int bytes) onBytes, {
   http.Client? client,
@@ -36,8 +33,7 @@ Future<Built> buildFromCatalogue(
   client ??= http.Client();
   try {
     final entry = catalogue.firstWhere((e) => e.info().id == id);
-    final result = await download(entry, client, onBytes: onBytes);
-    return (bytes: result.pack.build(), warnings: result.warnings);
+    return await download(entry, client, onBytes: onBytes);
   } finally {
     client.close();
   }

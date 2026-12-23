@@ -6,6 +6,8 @@ import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
 
 import 'library.dart';
+import 'machine.dart';
+import 'opus.dart';
 
 /// A model that can be downloaded and works on this device.
 sealed class LocalModel {
@@ -160,6 +162,7 @@ const models = [
     convert: true,
     bibleOnly: {'grc', 'hbo', 'he', 'arc', 'syr', 'got', 'cu', 'fa', 'ota'},
   ),
+  ...opusModels,
 ];
 
 /// A library that also holds translation models.
@@ -168,6 +171,11 @@ abstract interface class ModelLibrary implements Library {
   Set<String> get installedModels;
 
   Future<Translator> translator(TranslationModel model);
+}
+
+/// A library whose user has allowed a translation service.
+abstract interface class ServiceLibrary implements Library {
+  Machine? get service;
 }
 
 /// Where a converted model is put together: it is too large for memory.

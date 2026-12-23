@@ -7,11 +7,13 @@ import 'package:folio_translate/native.dart';
 import 'package:http/http.dart' as http;
 
 import 'library.dart';
+import 'machine.dart';
 import 'meaning.dart';
 import 'models.dart';
+import 'services.dart';
 
 /// Packs stored as `<id>.folio` in one folder.
-class FolderLibrary implements WritableLibrary, ModelLibrary, MeaningLibrary {
+class FolderLibrary implements WritableLibrary, ModelLibrary, MeaningLibrary, ServiceLibrary {
   FolderLibrary(this.folder);
 
   /// `$FOLIO_HOME`, or `.crispfolio` in the home folder.
@@ -23,6 +25,19 @@ class FolderLibrary implements WritableLibrary, ModelLibrary, MeaningLibrary {
 
   final Directory folder;
   final _open = <String, Pack>{};
+
+  /// Set up by the user in the environment, so that no caller can choose where
+  /// texts are sent.
+  @override
+  Machine? get service {
+    final env = Platform.environment;
+    return TranslationService.fromJson({
+      'kind': env['FOLIO_SERVICE'],
+      'address': env['FOLIO_SERVICE_ADDRESS'],
+      'key': env['FOLIO_SERVICE_KEY'],
+      'model': env['FOLIO_SERVICE_MODEL'],
+    });
+  }
 
   static final _id = RegExp(r'^[a-z0-9][a-z0-9._-]*$');
 

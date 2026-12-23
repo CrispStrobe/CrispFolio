@@ -1,0 +1,126 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:test/test.dart';
+
+PackInfo _info(String language, [String references = 'plain']) => PackInfo(
+  id: 'x',
+  title: 'X',
+  language: language,
+  licence: Licence.parse('CC0-1.0'),
+  attribution: 'A',
+  source: 's',
+  references: references,
+);
+
+void main() {
+  test('each language is offered what fits it', () {
+    List<String> ids(PackInfo text, AidKind kind, [List<String> readers = const ['de', 'en']]) => [
+      for (final a in aidsFor(text, readers: readers))
+        if (a.kind == kind) a.id,
+    ];
+    final latin = _info('la-x-medieval');
+    expect(ids(latin, AidKind.dictionary), ['wikt-la-de', 'wikt-la']);
+    expect(ids(latin, AidKind.dictionary, ['en']), ['wikt-la', 'wikt-la-de']);
+    expect(ids(latin, AidKind.words), isNotEmpty);
+    expect(ids(latin, AidKind.meanings), isEmpty);
+    expect(ids(latin, AidKind.translation), isEmpty);
+    final hebrew = _info('hbo', 'bible');
+    expect(ids(hebrew, AidKind.dictionary), containsAll(['wikt-he', 'wikt-arc']));
+    expect(ids(hebrew, AidKind.dictionary), isNot(contains('ubs-hebrew')));
+    expect(ids(hebrew, AidKind.meanings), ['ubs-hebrew']);
+    expect(ids(_info('de'), AidKind.dictionary), containsAll(['wikt-de', 'odenet']));
+    expect(ids(_info('de'), AidKind.machine), contains('german-english'));
+    expect(ids(_info('fa'), AidKind.dictionary), ['wikt-fa']);
+    expect(servesLanguage('grc', 'la'), isFalse);
+  });
+
+  test('every pack made beforehand lies under its id', () {
+    for (final e in catalogue) {
+      if (e.made case final address?) expect('$address', endsWith('/${e.info().id}.folio.gz'));
+    }
+  });
+
+  group('a translation service', () {
+    late HttpServer server;
+    late Object? Function(HttpRequest request, String body) answer;
+    final text = Pack.open(
+      importPlain('Homo homini lupus. ${'verba multa ' * 60}.', _info('la')).pack.build(),
+    );
+    setUp(() async {
+      server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      server.listen((r) async {
+        final reply = answer(r, await utf8.decodeStream(r));
+        r.response.headers.contentType = ContentType.json;
+        r.response.write(jsonEncode(reply));
+        await r.response.close();
+      });
+    });
+    tearDown(() => server.close(force: true));
+    TranslationService service(ServiceKind kind) => TranslationService(
+      kind,
+      address: 'http://127.0.0.1:${server.port}/v1/',
+      key: 'k',
+      model: 'm',
+    );
+
+    test('a language model is told the language and gets the key', () async {
+      answer = (r, body) {
+        expect(r.uri.path, '/v1/chat/completions');
+        expect(r.headers.value('authorization'), 'Bearer k');
+        final messages = (jsonDecode(body) as Json)['messages'] as List;
+        expect((messages.first as Json)['content'], contains('from Latin into German'));
+        return {
+          'choices': [
+            {
+              'message': {'content': '<think>\nHm.</think>\nDer Mensch …\n'},
+            },
+          ],
+        };
+      };
+      final p = await service(ServiceKind.chat).translate(text, [0], 'de').single;
+      expect(p.text, 'Der Mensch …');
+      // It can be stored without links.
+      final made = Pack.open(machinePack(text, service(ServiceKind.chat).credit, 'de', [p]));
+      expect(made.info.attribution, 'A. Translated by a machine: m at 127.0.0.1');
+    });
+
+    test('MyMemory gets pieces it accepts, and its warnings are no translation', () async {
+      final sizes = <int>[];
+      answer = (r, _) {
+        final q = r.uri.queryParameters;
+        expect(q['langpair'], 'la|de');
+        sizes.add(utf8.encode(q['q']!).length);
+        return {
+          'responseStatus': 200,
+          'responseData': {'translatedText': 'Teil'},
+        };
+      };
+      final p = await service(ServiceKind.myMemory).translate(text, [0], 'de').single;
+      expect(p.text, List.filled(sizes.length, 'Teil').join(' '));
+      expect(sizes, everyElement(lessThanOrEqualTo(450)));
+      answer = (_, _) => {
+        'responseStatus': 429,
+        'responseData': {'translatedText': 'MYMEMORY WARNING: YOU USED ALL'},
+      };
+      await expectLater(
+        service(ServiceKind.myMemory).translate(text, [0], 'de'),
+        emitsError(isA<UserError>().having((e) => e.message, 'message', contains('USED ALL'))),
+      );
+    });
+
+    test('LibreTranslate reports what is wrong', () async {
+      answer = (r, body) {
+        r.response.statusCode = 400;
+        return {'error': 'la is not supported'};
+      };
+      await expectLater(
+        service(ServiceKind.libre).translate(text, [0], 'de'),
+        emitsError(isA<UserError>().having((e) => e.message, 'message', contains('la is not'))),
+      );
+    });
+  });
+}

@@ -14,3 +14,5 @@ export 'src/tustep.dart';
 export 'src/ubs.dart';
 export 'src/usfm.dart';
 export 'src/tustep_file.dart' show isTustepFile, tustepExchange;
+export 'src/wiktionary.dart';
+export 'src/wordnet.dart';

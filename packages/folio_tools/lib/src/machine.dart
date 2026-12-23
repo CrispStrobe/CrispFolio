@@ -12,6 +12,36 @@ import 'models.dart';
 /// the layer `link:<source>` holds them.
 typedef MachinePassage = ({int passage, String text, List<String> links});
 
+/// Something that translates passages: a model on this device or a service.
+abstract interface class Machine {
+  /// How to call it, for the user to choose.
+  String get title;
+
+  /// Whom to name with the translation.
+  String get credit;
+
+  Stream<MachinePassage> translate(Pack pack, List<int> passages, String target);
+}
+
+/// A model of [library].
+class LocalMachine implements Machine {
+  LocalMachine(this.library, this.model);
+
+  final ModelLibrary library;
+  final TranslationModel model;
+
+  @override
+  String get title => model.title;
+
+  @override
+  String get credit => model.credit;
+
+  @override
+  Stream<MachinePassage> translate(Pack pack, List<int> passages, String target) async* {
+    yield* translatePassages(await library.translator(model), model, pack, passages, target);
+  }
+}
+
 /// Translates [passages] of [pack] one after the other.
 Stream<MachinePassage> translatePassages(
   Translator engine,
@@ -20,7 +50,7 @@ Stream<MachinePassage> translatePassages(
   List<int> passages,
   String target,
 ) async* {
-  final jobs = [for (final p in passages) (p, _sentences(pack, p))];
+  final jobs = [for (final p in passages) (p, sentencesOf(pack, p))];
   final answers = StreamIterator(
     engine.translate([
       for (final (_, sentences) in jobs)
@@ -54,16 +84,16 @@ final _loop = RegExp(r'(\S+(?: \S+){0,7}?)(?: \1){3}');
 
 /// A sentence, and for each of its words, counted between spaces, the words of
 /// the passage it consists of, from 1.
-typedef _Sentence = ({String text, List<List<int>> words});
+typedef Sentence = ({String text, List<List<int>> words});
 
 final _stop = RegExp(r'[.;:!?…·؟؛۔׃]["”’»)\]]*$');
 final _pause = RegExp(r'[,،–—]$');
 
 /// Models work best with single sentences, and lose the thread in long ones.
-List<_Sentence> _sentences(Pack pack, int passage) {
+List<Sentence> sentencesOf(Pack pack, int passage) {
   final text = pack.layer('text')!, after = pack.layer('after')!;
   final start = pack.start(passage), end = pack.end(passage);
-  final out = <_Sentence>[];
+  final out = <Sentence>[];
   var written = <String>[], words = <List<int>>[], tokens = <int>[];
   final word = StringBuffer();
   void close() {
@@ -122,16 +152,21 @@ List<String> _links(Rendering answer, List<List<int>> source) {
   return out;
 }
 
+const _by = '. Translated by a machine: ';
+
 /// Puts translated passages together to a pack linked to its source. It
-/// carries the licence of the source and names the model.
+/// carries the licence of the source and names the machine, [credit], besides
+/// those that worked on an [earlier] state.
 Uint8List machinePack(
   Pack source,
-  TranslationModel model,
+  String credit,
   String target,
   Iterable<MachinePassage> passages, {
   String? id,
+  Pack? earlier,
 }) {
   final info = source.info;
+  final before = earlier?.info.attribution.split(_by).elementAtOrNull(1)?.split('; ');
   final pack = PackBuilder(
     PackInfo(
       id: id ?? '${info.id}-$target-machine',
@@ -140,7 +175,7 @@ Uint8List machinePack(
       edition: 'Machine translation, not checked by anyone',
       language: target,
       licence: info.licence,
-      attribution: '${info.attribution}. Translated by a machine: ${model.credit}',
+      attribution: '${info.attribution}$_by${{...?before, credit}.join('; ')}',
       source: info.source,
       references: info.references,
       numbering: info.numbering,
@@ -150,7 +185,9 @@ Uint8List machinePack(
   final links = <String>[];
   for (final p in passages) {
     addPassage(pack, source.refs[p.passage], p.text);
+    // Services do not say which words belong together.
     links.addAll(p.links);
+    links.addAll(List.filled(pack.tokenCount - links.length, ''));
   }
   if (links.any((l) => l.isNotEmpty)) pack.layer(linkLayer(info.id), links);
   return pack.build();

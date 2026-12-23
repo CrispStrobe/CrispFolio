@@ -1,0 +1,188 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/shelf.dart';
+import '../pages/settings_page.dart';
+import '../theme.dart';
+import 'common.dart';
+import 'offers.dart';
+
+/// Translates one passage where the user reads it. What was translated is
+/// kept, together with the longer machine translations of the text.
+class QuickTranslation extends StatefulWidget {
+  const QuickTranslation(this.pack, this.passage, {super.key});
+
+  final Pack pack;
+  final int passage;
+
+  @override
+  State<QuickTranslation> createState() => _QuickTranslationState();
+}
+
+class _QuickTranslationState extends State<QuickTranslation> {
+  bool _shown = false, _offers = false, _asked = false;
+  Object? _error;
+
+  /// Which language is shown, if the user reads several.
+  String? _chosen;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_asked) return;
+    _asked = true;
+    final shelf = ShelfScope.of(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) => shelf.loadModels().ignore());
+  }
+
+  Future<void> _translate(Shelf shelf, Machine machine, String target) async {
+    setState(() => _error = null);
+    try {
+      await shelf.translateInto(widget.pack.info.id, machine, target, [widget.passage]);
+      if (mounted) setState(() => _shown = true);
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context), info = widget.pack.info;
+    final theme = Theme.of(context);
+    final targets = [
+      for (final r in shelf.readers)
+        if (r != info.language.split('-').first) r,
+    ];
+    // Pages that show a translation offer to translate the original.
+    if (targets.isEmpty || Shelf.isMachine(info.id)) return const SizedBox.shrink();
+    final target = targets.contains(_chosen) ? _chosen! : targets.first;
+    final machines = shelf.machinesFor(info, target);
+    final id = Shelf.machineId(info.id, target);
+    final running = shelf.translating.containsKey(info.id);
+
+    final buttons = Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        if (running)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 12),
+            child: SizedBox.square(
+              dimension: 20,
+              child: CircularProgressIndicator(strokeWidth: 2.5, semanticsLabel: 'Translating'),
+            ),
+          )
+        else if (machines.isEmpty)
+          OutlinedButton(
+            onPressed: () => setState(() => _offers = !_offers),
+            child: const Text('Translate'),
+          )
+        else
+          for (final (i, m) in machines.indexed)
+            i == 0
+                ? OutlinedButton(
+                    onPressed: () => _translate(shelf, m, target),
+                    child: Text(m is TranslationService ? 'Translate with ${m.host}' : 'Translate'),
+                  )
+                : TextButton(
+                    onPressed: () => _translate(shelf, m, target),
+                    child: Text(
+                      m is TranslationService ? 'With ${m.host}' : 'With another model: ${m.title}',
+                    ),
+                  ),
+        if (targets.length > 1)
+          PopupMenuButton<String>(
+            tooltip: 'Language of the translation',
+            onSelected: (t) => setState(() => _chosen = t),
+            itemBuilder: (_) => [
+              for (final t in targets)
+                PopupMenuItem(value: t, child: Text('Into ${readerLanguages[t] ?? t}')),
+            ],
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('Into ${readerLanguages[target] ?? target}'),
+                  const Icon(Icons.arrow_drop_down),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (shelf.has(id))
+            FutureBuilder(
+              future: shelf.open(id),
+              builder: (context, state) {
+                final machine = state.data;
+                final at = machine?.find(widget.pack.refs[widget.passage]).firstOrNull;
+                if (machine == null || at == null) return buttons;
+                if (!_shown) {
+                  return Align(
+                    alignment: Alignment.centerLeft,
+                    child: OutlinedButton(
+                      onPressed: () => setState(() => _shown = true),
+                      child: const Text('Show the translation'),
+                    ),
+                  );
+                }
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    SelectableText(
+                      machine.passageText(at),
+                      style: readingStyle(context, target, shelf.textSize * 0.95),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Machine translation, not checked. '
+                      '${machine.info.attribution.split('Translated by a machine: ').last}',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    buttons,
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton(
+                        style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                        onPressed: () => setState(() => _shown = false),
+                        child: const Text('Hide the translation'),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            )
+          else
+            buttons,
+          if (_error != null) Message(explain(_error!), icon: Icons.error_outline),
+          if (_offers && machines.isEmpty) ...[
+            ReadingAids(widget.pack, kinds: const {AidKind.machine}),
+            const Text(
+              'A model works on this device. You can also use a translation service on the '
+              'internet; it then receives the passages you translate.',
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                onPressed: () =>
+                    Navigator.of(context)
+                        .push(MaterialPageRoute<void>(builder: (_) => const SettingsPage())),
+                child: const Text('Set up a service'),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
