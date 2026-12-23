@@ -1,0 +1,30 @@
+import 'dart:typed_data';
+
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue;
+
+/// Dictionaries that say which meaning a word has at which place, by the
+/// language of the texts. They come from the same place and work alike.
+const _dictionaries = {'grc': 'ubs-greek', 'hbo': 'ubs-hebrew'};
+
+/// The dictionary that knows what the words of a biblical [text] mean at
+/// their place, if there is one.
+CatalogueEntry? meaningsFor(PackInfo text) {
+  final id = text.references == 'bible' ? _dictionaries[text.language] : null;
+  return id == null ? null : catalogue.firstWhere((e) => e.info().id == id);
+}
+
+/// [text] with the layers `sense` and `domain` from [dictionary].
+Uint8List withMeanings(Uint8List text, Uint8List dictionary) {
+  final pack = Pack.open(text), from = Pack.open(dictionary);
+  final (:senses, :domains) = sensesIn(pack, from);
+  if (senses.every((s) => s.isEmpty)) {
+    throw FormatException('${from.info.title} covers no place in ${pack.info.title}');
+  }
+  final note = 'Meanings and semantic domains: ${from.info.attribution}';
+  final notes = [...pack.info.notes, if (!pack.info.notes.contains(note)) note];
+  return (PackBuilder.from(pack, info: pack.info.withNotes(notes))
+        ..layer('sense', senses)
+        ..layer('domain', domains))
+      .build();
+}

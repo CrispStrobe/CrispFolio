@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:test/test.dart';
@@ -132,6 +134,115 @@ void main() {
       unorderedEquals(['text', 'form', 'lemma', 'pos', 'morph', 'strong', 'gloss']),
     );
     expect(r.warnings, {'unwritten word (elided article) left out': 1});
+  });
+
+  test('MACULA says whom a pronoun means and who does what', () {
+    final p = Pack.open(
+      importMacula([
+        'xml:id\tref\ttext\tafter\tframe\tsubjref\treferent',
+        'n1\tJHN 1:1!1\tἸησοῦς\t \t\t\t',
+        'n2\tJHN 1:1!2\tλέγει\t \tA0:n1 A1:n0;n4 A2:n3\tn1\t',
+        'n3\tJHN 1:1!3\tαὐτῷ\t \t\t\tn4',
+        'n4\tJHN 1:2!1\tΦίλιππος\t.\t\t\t',
+      ], info('grc')).pack.build(),
+    );
+    expect(p.layer('frame')!.value(1), 'A0:0 A1:3 A2:2');
+    expect(namedBy(p, 1), [
+      (how: 'subject', from: 0, to: 1),
+      (how: 'A0', from: 0, to: 1),
+      (how: 'A1', from: 3, to: 4),
+      (how: 'A2', from: 2, to: 3),
+    ]);
+    expect(namedBy(p, 2), [(how: 'refers', from: 3, to: 4)]);
+  });
+
+  test('a UBS dictionary says what a word means at its place', () {
+    Map<String, Object?> meaning(String gloss, String domain, List<String> places) => {
+      'LEXEntryCode': '33.98',
+      'LEXDomains': [
+        {'DomainCode': '033'},
+      ],
+      'LEXSubDomains': [
+        {'DomainCode': domain},
+      ],
+      'LEXSenses': [
+        {
+          'DefinitionShort': 'see {L:ῥῆμα<SDBG:ῥῆμα>}{N:001} in {S:04300100300002}',
+          'Glosses': [gloss, 'x'],
+        },
+      ],
+      'LEXReferences': places,
+    };
+    final r = importUbs(
+      '\uFEFF${jsonEncode([
+        {
+          'MainId': '1',
+          'Lemma': 'λόγος',
+          'StrongCodes': ['G3056'],
+          'BaseForms': [
+            {
+              'PartsOfSpeech': ['noun, m.'],
+              'LEXMeanings': [
+                meaning('word', '033006', ['04300100100006']),
+                meaning('reason', '033007', ['04300100100002{N:1}', '04300100200002']),
+              ],
+            },
+          ],
+        },
+      ])}',
+      jsonEncode([
+        for (final (code, label) in [
+          ('033', 'Communication'),
+          ('033006', 'Speak, Talk'),
+          ('033007', 'Think'),
+        ])
+          {
+            'Code': code,
+            'SemanticDomainLocalizations': [
+              {'Label': label},
+            ],
+          },
+      ]),
+      PackInfo(
+        id: 'd',
+        title: 'd',
+        language: 'grc',
+        licence: Licence.parse('CC-BY-SA-4.0'),
+        attribution: '',
+        source: '',
+        references: 'lexicon',
+      ),
+    );
+    final dictionary = Pack.open(r.pack.build());
+    expect(
+      dictionary.passageText(0),
+      'λόγος\nnoun, m.\n'
+      '1. word, x: see ῥῆμα in John 1:3 [33.98 Communication › Speak, Talk]\n'
+      '2. reason, x: see ῥῆμα in John 1:3 [33.98 Communication › Think]',
+    );
+    final text = Pack.open(
+      importMacula([
+        'ref\ttext\tafter\tstrong',
+        'JHN 1:1!1\tλόγος\t \t3056',
+        'JHN 1:1!2\tκαὶ\t \t2532',
+        'JHN 1:1!3\tλόγος\t \t3056',
+        'JHN 1:2!1\tλόγῳ\t.\t3056',
+      ], info('grc')).pack.build(),
+    );
+    final (:senses, :domains) = sensesIn(text, dictionary);
+    expect(senses, ['reason, x', '', 'word, x', 'reason, x']);
+    final marked = Pack.open(
+      (PackBuilder.from(text)
+            ..layer('sense', senses)
+            ..layer('domain', domains))
+          .build(),
+    );
+    int found(String query) => Query.parse(query).run(marked).fold(0, (n, h) => n + h.spans.length);
+    expect(found('domain:think'), 2);
+    expect(found('domain:speak,_talk'), 1);
+    expect(found('domain:talk'), 1);
+    expect(found('domain:communication'), 3);
+    expect(found('domain:comm*&sense:word'), 1);
   });
 
   test('Hebrew paragraph marks and paseq stand apart from words', () {

@@ -9,7 +9,7 @@ import 'storage.dart';
 
 export 'build_io.dart'
     if (dart.library.js_interop) 'build_web.dart'
-    show downloadPack, findLemmas, linkWords, openModels;
+    show addTo, downloadPack, linkWords, openModels;
 
 /// Models on this device.
 abstract interface class ModelStore {
@@ -43,9 +43,18 @@ Future<Built> buildFromCatalogue(
   }
 }
 
-/// The files of a translation and its source, and of texts to learn from.
-typedef LemmaJob = ({Uint8List text, List<Uint8List> sources});
+/// What can be added to the words of a text.
+enum Addition { lemmas, meanings }
 
+/// A text, and the files to take the addition from.
+typedef TextJob = ({Addition add, Uint8List text, List<Uint8List> sources});
+
+Uint8List addNow(TextJob job) => switch (job.add) {
+  Addition.lemmas => withLemmas(job.text, job.sources),
+  Addition.meanings => withMeanings(job.text, job.sources.single),
+};
+
+/// The files of a translation and its source, and of texts to learn from.
 typedef LinkJob = ({Uint8List source, Uint8List translation, List<(Uint8List, Uint8List)> helpers});
 
 TranslationLinks startLinking(LinkJob job) =>

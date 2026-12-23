@@ -126,7 +126,8 @@ class _WordDetailsState extends State<_WordDetails> {
           textDirection: direction,
           style: readingStyle(context, info.language, 32).copyWith(height: 1.4),
         ),
-        for (final part in _parts) _part(context, part, alone: _parts.length == 1),
+        for (final (i, part) in _parts.indexed)
+          _part(context, part, word.$2 + i, alone: _parts.length == 1),
         Later<List<Json>>(
           _entries,
           explain: explain,
@@ -158,7 +159,37 @@ class _WordDetailsState extends State<_WordDetails> {
     );
   }
 
-  Widget _part(BuildContext context, Map<String, String> part, {required bool alone}) {
+  /// Whom a pronoun means, and who does what to whom.
+  List<Widget> _named(BuildContext context, int token) {
+    final info = _pack.info, passage = widget.detail.passage;
+    final byHow = <String, List<NamedWord>>{};
+    for (final w in namedBy(_pack, token)) {
+      (byHow[w.how] ??= []).add(w);
+    }
+    // The subject is mostly the one who acts, said twice.
+    if (byHow.containsKey('A0')) byHow.remove('subject');
+    String text(NamedWord w) {
+      final at = _pack.passageOf(w.from);
+      final word = _pack.text(w.from, w.to).replaceAll(RegExp(r'[\s,.;·:]+$'), '');
+      return at == passage ? word : '$word (${displayRef(_pack.refs[at], info.references)})';
+    }
+
+    return [
+      for (final MapEntry(key: how, value: words) in byHow.entries)
+        Text(
+          '${switch (how) {
+            'refers' => 'Means',
+            'subject' => 'Subject',
+            'A0' => 'Who',
+            'A1' => 'Whom or what',
+            _ => 'Also involved',
+          }}: ${words.take(4).map(text).join(', ')}${words.length > 4 ? ' …' : ''}',
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+    ];
+  }
+
+  Widget _part(BuildContext context, Map<String, String> part, int token, {required bool alone}) {
     final theme = Theme.of(context);
     final info = _pack.info;
     final code = part['morph'];
@@ -191,6 +222,22 @@ class _WordDetailsState extends State<_WordDetails> {
           ),
           if (part['gloss'] case final gloss?)
             Text(gloss.replaceAll('.', ' '), style: theme.textTheme.bodyLarge),
+          if (part['sense'] case final sense?)
+            Text('Meaning here: $sense', style: theme.textTheme.bodyMedium),
+          if (part['domain'] case final domain?)
+            for (final d in domain.split('; '))
+              TextButton.icon(
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  alignment: Alignment.centerLeft,
+                ),
+                icon: const Icon(Icons.hub_outlined, size: 20),
+                label: Text('Other words for "${d.split(' › ').last}"'),
+                onPressed: () => widget.onSearch(
+                  'domain:${fold(d.split(' › ').last, 'en').replaceAll(' ', '_')}',
+                ),
+              ),
+          ..._named(context, token),
           if (code != null)
             Text(
               meaning == null ? code : '$meaning ($code)',

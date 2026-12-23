@@ -11,5 +11,6 @@ export 'src/tei.dart';
 export 'src/tokenise.dart' show addPassage, FixedToken;
 export 'src/translations.dart';
 export 'src/tustep.dart';
+export 'src/ubs.dart';
 export 'src/usfm.dart';
 export 'src/tustep_file.dart' show isTustepFile, tustepExchange;

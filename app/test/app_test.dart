@@ -54,7 +54,7 @@ Future<Shelf> shelfWith(List<ImportResult> texts, {Storage? storage}) async {
     storage ?? MemoryStorage(),
     // The clock of a widget test does not reach into an isolate.
     openModels: (_) => FakeModels(),
-    lemmatise: (job) async => withLemmas(job.text, job.sources),
+    addTo: (job) async => addNow(job),
     downloader: (id, onBytes) async => (
       bytes: importForms(catalogue.firstWhere((e) => e.info().id == id).info(), const [
         '1\tverba\tverbum\tNOUN\t_',

@@ -44,8 +44,7 @@ Future<Uint8List> _linkInIsolate(LinkJob job, SendPort progress) => Isolate.run(
   return links.pack;
 });
 
-/// Gives each word of a text its dictionary form.
-Future<Uint8List> findLemmas(LemmaJob job) => Isolate.run(() => withLemmas(job.text, job.sources));
+Future<Uint8List> addTo(TextJob job) => Isolate.run(() => addNow(job));
 
 ModelStore openModels(Storage storage) => _FolderModels(storage.folder!);
 

@@ -7,7 +7,8 @@ import 'tokenise.dart';
 ///
 /// The tables also carry semantic domains and word senses of the United Bible
 /// Societies, which are "used with permission" and not under the licence of
-/// the rest. Only the columns listed below are taken.
+/// the rest. Only the columns listed below are taken. The societies publish
+/// these data themselves, see `importUbs`.
 ImportResult importMacula(Iterable<String> lines, PackInfo info) {
   final result = ImportResult(PackBuilder(info));
   final rows = lines.iterator;
@@ -22,6 +23,15 @@ ImportResult importMacula(Iterable<String> lines, PackInfo info) {
       if (column(e.value) case final i when i >= 0) e.key: i,
   };
   final language = hebrew ? column('lang') : -1;
+  final id = column('xml:id');
+  // Columns that name other words: which the pronoun means, who does what.
+  final naming = {
+    'subject': column('subjref'),
+    'refers': column(hebrew ? 'participantref' : 'referent'),
+    'frame': column('frame'),
+  }..removeWhere((_, i) => i < 0 || id < 0);
+  final numbers = <String, int>{};
+  final named = {for (final name in naming.keys) name: <String>[]};
   String? current;
   while (rows.moveNext()) {
     if (rows.current.isEmpty) continue;
@@ -38,6 +48,8 @@ ImportResult importMacula(Iterable<String> lines, PackInfo info) {
     }
     final verse = cells[ref].split('!').first.replaceAll(RegExp('[ :]'), '.');
     if (verse != current) result.pack.passage(current = verse);
+    if (id >= 0) numbers[cells[id]] = result.pack.tokenCount;
+    naming.forEach((name, i) => named[name]!.add(cells[i]));
     result.pack.token(
       cells[text],
       // The tables give punctuation without the space behind it.
@@ -50,8 +62,26 @@ ImportResult importMacula(Iterable<String> lines, PackInfo info) {
       },
     );
   }
+  named.forEach((name, values) {
+    if (values.every((v) => v.isEmpty)) return;
+    result.pack.layer(name, [
+      for (final v in values)
+        v.isEmpty ? '' : (name == 'frame' ? _frame(v, numbers) : _numbers(v, numbers)),
+    ]);
+  });
   return result;
 }
+
+String _numbers(String ids, Map<String, int> numbers) =>
+    [for (final id in ids.split(RegExp('[ ;]+'))) ?(numbers[id] ?? numbers['o$id'])].join(' ');
+
+/// `A0:12,15 A1:20`, from `A0:n43013023006;n43014009014 A1:n43014014002`.
+/// Hebrew ends each part with a semicolon and has no spaces.
+String _frame(String source, Map<String, int> numbers) => [
+  for (final m in RegExp(r'(A\w+):([^:]*?)(?=[; ]*(?:A\w+:|$))').allMatches(source))
+    if (_numbers(m[2]!, numbers) case final found when found.isNotEmpty)
+      '${m[1]}:${found.replaceAll(' ', ',')}',
+].join(' ');
 
 /// Paseq, and the letters that mark an open or closed paragraph, stand apart
 /// from the next word.
@@ -65,6 +95,7 @@ const _greekLayers = {
   'morph': 'morph',
   'strong': 'strong',
   'gloss': 'gloss',
+  'role': 'role',
 };
 const _hebrewLayers = {
   'lemma': 'lemma',

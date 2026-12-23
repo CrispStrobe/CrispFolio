@@ -227,7 +227,8 @@ class PackBuilder {
       ..._columns,
       'form': [for (final t in _columns['text']!) folded(t)],
       if (_columns['lemma'] case final lemmas?) 'lemma~': [for (final l in lemmas) folded(l)],
-      if (_columns['gloss'] case final glosses?) 'gloss~': [for (final g in glosses) fold(g, 'en')],
+      for (final name in _english)
+        if (_columns[name] case final values?) '$name~': [for (final v in values) fold(v, 'en')],
     };
     final words = _words(layers['form']!);
     if (words != null) layers['word'] = words;
@@ -281,7 +282,18 @@ class PackBuilder {
   }
 }
 
-bool _isIndexed(String layer) => layer != 'after' && layer != 'gloss' && !layer.startsWith('link:');
+/// Layers in English, whatever the language of the text.
+const _english = {'gloss', 'sense', 'domain'};
+
+/// Layers whose values are numbers of other words of the text, with spaces:
+/// the word a pronoun means, the subject of a verb, and who does what to whom.
+const wordLayers = {'refers', 'subject', 'frame'};
+
+bool _isIndexed(String layer) =>
+    layer != 'after' &&
+    !_english.contains(layer) &&
+    !wordLayers.contains(layer) &&
+    !layer.startsWith('link:');
 
 int _align(int n) => (n + 3) & ~3;
 

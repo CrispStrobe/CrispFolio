@@ -5,6 +5,7 @@ import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
 
 import 'lemmas.dart';
+import 'meanings.dart';
 import 'library.dart';
 import 'machine.dart';
 import 'meaning.dart';
@@ -165,7 +166,9 @@ final List<Command> commands = [
   Command(
     'word',
     'analyse_word',
-    'Gives lemma, morphology, Strong number and gloss of the words of a passage.',
+    'Gives lemma, morphology, Strong number and gloss of the words of a passage. Where the text '
+        'has them, also the meaning at this place with its semantic domain, whom a pronoun '
+        'refers to, and who does what to whom.',
     const [_text, _ref, Param('word', 'Only this word, by its form')],
     _word,
     (r) => [
@@ -306,6 +309,17 @@ final List<Command> commands = [
     (r) =>
         '${r['known']} of ${r['words']} words of ${r['text']} have a dictionary form now, '
         'learnt from ${(r['learnt_from'] as List).join(', ')}',
+  ),
+  Command(
+    'meanings',
+    'add_meanings',
+    'Adds to a Greek New Testament or Hebrew Bible what each word means at its place, and its '
+        'semantic domain, from the installed UBS dictionary. Then sense: and domain: can be '
+        'searched, such as domain:trust or domain:speak,_talk.',
+    const [_text],
+    _meanings,
+    (r) =>
+        '${r['known']} of ${r['words']} words of ${r['text']} have a meaning now, from ${r['from']}',
   ),
   Command(
     'parallels',
@@ -589,12 +603,26 @@ Json _analysis(Pack pack, int token) {
   final values = pack.token(token);
   final morph = values['morph'];
   return {
-    ...values,
+    for (final e in values.entries)
+      if (!wordLayers.contains(e.key)) e.key: e.value,
     'meaning': ?(morph == null
         ? null
         : explainMorphology(morph, values['lang'] ?? pack.info.language)),
+    for (final how in {for (final w in namedBy(pack, token)) w.how})
+      _hows[how] ?? 'also involved ($how)': [
+        for (final w in namedBy(pack, token))
+          if (w.how == how)
+            '${pack.text(w.from, w.to).replaceAll(RegExp(r'[\s,.;·:]+$'), '')} (${pack.refs[pack.passageOf(w.from)]})',
+      ].join(', '),
   };
 }
+
+const _hows = {
+  'refers': 'refers to',
+  'subject': 'subject',
+  'A0': 'who does it',
+  'A1': 'to whom or what',
+};
 
 Future<Json> _interlinear(Library library, Json a) async {
   final pack = await library.open(a['text'] as String);
@@ -947,6 +975,34 @@ Future<Json> _lemmas(Library library, Json a) async {
         if (lemmas.value(t).isNotEmpty) t,
     ].length,
     'learnt_from': sources,
+  };
+}
+
+Future<Json> _meanings(Library library, Json a) async {
+  if (library is! WritableLibrary) throw UserError('This library cannot be changed');
+  final pack = await library.open(a['text'] as String), info = pack.info;
+  final entry = meaningsFor(info);
+  if (entry == null) {
+    throw UserError('Meanings by place exist for the Greek New Testament and the Hebrew Bible');
+  }
+  final dictionary = entry.info();
+  if (!library.packs.any((p) => p.id == dictionary.id)) {
+    throw UserError('Try first: folio get ${dictionary.id} (${entry.megabytes} MB)');
+  }
+  final bytes = withMeanings(
+    PackBuilder.from(pack).build(),
+    PackBuilder.from(await library.open(dictionary.id)).build(),
+  );
+  await library.store(bytes);
+  final senses = Pack.open(bytes).layer('sense')!;
+  return {
+    'text': info.id,
+    'words': pack.tokenCount,
+    'known': [
+      for (var t = 0; t < pack.tokenCount; t++)
+        if (senses.value(t).isNotEmpty) t,
+    ].length,
+    'from': dictionary.title,
   };
 }
 

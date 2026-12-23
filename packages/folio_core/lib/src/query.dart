@@ -17,6 +17,8 @@ typedef Hit = ({int passage, List<Span> spans});
 /// * `"εν ..2 λογος"`: up to two words in between
 /// * `lemma:λεγω`, `morph:V-A*`, `strong:3056`: other layers; `*` and `?`
 /// * `lemma:λογος|ρημα`: either value; `lemma:λογος&morph:N-D*`: both on one word
+/// * `domain:trust`, `domain:speak,_talk`: words by what they mean, where a
+///   dictionary said it
 /// * `text=λόγος`: exact spelling with `=`
 /// * `iustitia~`: also spelled as scribes and early printers do, `iusticia`;
 ///   `iustitia~1`: and with one wrong letter, as after text recognition
@@ -277,16 +279,22 @@ class _Test {
     final companion = exact && pack.layer(layer!)?.indexed != false ? null : pack.layer('$layer~');
     final target = companion ?? pack.layer(layer!);
     if (target == null || !target.indexed) return _BoundTest(pack, const []);
-    final language = layer == 'gloss' ? 'en' : pack.info.language;
+    final english = const {'gloss', 'sense', 'domain'}.contains(layer);
+    final language = english ? 'en' : pack.info.language;
     return _BoundTest(pack, [
       _Matches(
         target,
-        companion == null ? values : [for (final v in values) _fold(v, language)],
+        companion == null ? values : [for (final v in values) _fold(_spaced(v), language)],
         language,
         exact: companion == null,
+        parts: const {'sense', 'domain'}.contains(layer),
       ),
     ]);
   }
+
+  /// A blank ends a word of the query, so `_` stands for one.
+  String _spaced(String value) =>
+      layer == 'domain' || layer == 'sense' ? value.replaceAll('_', ' ') : value;
 
   /// Folds around the wildcards, which folding must not touch.
   static String _fold(String value, String language) =>
@@ -342,8 +350,18 @@ final _tilde = RegExp(r'~([12])?$');
 
 /// The terms of one layer that match any of the given patterns.
 class _Matches {
-  _Matches(this._layer, List<String> patterns, String language, {bool exact = false}) {
+  _Matches(
+    this._layer,
+    List<String> patterns,
+    String language, {
+    bool exact = false,
+    bool parts = false,
+  }) {
     final terms = _layer.terms;
+    if (parts) {
+      _ids.addAll(_matchParts(terms, patterns));
+      return;
+    }
     for (final pattern in patterns) {
       if (_tilde.firstMatch(pattern) case final m? when !exact) {
         final wanted = spellingKey(pattern.substring(0, m.start), language);
@@ -369,16 +387,35 @@ class _Matches {
       }
       final prefix = pattern.substring(0, wild);
       final simple = pattern.length == wild + 1 && pattern.endsWith('*');
-      final regex = RegExp(
-        '^${pattern.splitMapJoin(RegExp('[*?]'), onMatch: (m) => m[0] == '*' ? '.*' : '.', onNonMatch: RegExp.escape)}\$',
-        unicode: true,
-      );
+      final regex = RegExp('^${_wildcards(pattern)}\$', unicode: true);
       for (var i = terms.lowerBound(prefix); i < terms.length; i++) {
         if (!terms[i].startsWith(prefix)) break;
         if (terms[i].isNotEmpty && (simple || regex.hasMatch(terms[i]))) _ids.add(i);
       }
     }
   }
+
+  /// Terms that list several values, such as glosses, or the way to a small
+  /// semantic domain through larger ones. A pattern has to match one of them.
+  static Iterable<int> _matchParts(Strings terms, List<String> patterns) sync* {
+    final regex = RegExp('^(?:${patterns.map(_wildcards).join('|')})\$', unicode: true);
+    for (var i = 0; i < terms.length; i++) {
+      final parts = terms[i].split(_separator);
+      if (parts.any(
+        (p) => regex.hasMatch(p.trim()) || p.split(',').any((q) => regex.hasMatch(q.trim())),
+      )) {
+        yield i;
+      }
+    }
+  }
+
+  static final _separator = RegExp('[›;]');
+
+  static String _wildcards(String pattern) => pattern.splitMapJoin(
+    RegExp('[*?]'),
+    onMatch: (m) => m[0] == '*' ? '.*' : '.',
+    onNonMatch: RegExp.escape,
+  );
 
   /// Spelling keys of all terms of a layer, worked out when first needed.
   static final _keys = Expando<List<String>>();

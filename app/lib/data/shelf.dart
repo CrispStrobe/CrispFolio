@@ -11,7 +11,7 @@ import 'build.dart' as build;
 import 'notices.dart';
 import 'storage.dart';
 
-typedef Lemmatise = Future<Uint8List> Function(build.LemmaJob job);
+typedef AddTo = Future<Uint8List> Function(build.TextJob job);
 typedef Linker = Future<Uint8List> Function(build.LinkJob job, void Function(double) onProgress);
 typedef Downloader = Future<build.Built> Function(String id, void Function(int bytes) onBytes);
 
@@ -68,19 +68,19 @@ typedef Prepared = ({int done, int of});
 class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, MeaningLibrary {
   Shelf(
     this._storage, {
-    Lemmatise? lemmatise,
+    AddTo? addTo,
     Downloader? downloader,
     Linker? linker,
     build.OpenModels? openModels,
   }) : _download = downloader ?? build.downloadPack,
        _link = linker ?? build.linkWords,
-       _lemmatise = lemmatise ?? build.findLemmas,
+       _addTo = addTo ?? build.addTo,
        _openModels = openModels ?? build.openModels;
 
   final Storage _storage;
   final Downloader _download;
   final Linker _link;
-  final Lemmatise _lemmatise;
+  final AddTo _addTo;
   final build.OpenModels _openModels;
   late final _models = _openModels(_storage);
   final _open = <String, Future<Pack>>{};
@@ -386,9 +386,23 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   Future<void> findLemmas(String id) async {
     final info = packs.firstWhere((p) => p.id == id);
     if ((await lemmaSources(this, info)).isEmpty) await install(formsFor(info)!);
-    final bytes = await _lemmatise((
+    final bytes = await _addTo((
+      add: build.Addition.lemmas,
       text: await _bytes(id),
       sources: [for (final s in await lemmaSources(this, info)) await _bytes(s)],
+    ));
+    if (has(id)) await add(bytes);
+  }
+
+  /// Adds what each word means at its place. Downloads the dictionary that
+  /// knows it if it is not there yet.
+  Future<void> addMeanings(String id) async {
+    final entry = meaningsFor(packs.firstWhere((p) => p.id == id))!, dictionary = entry.info().id;
+    if (!has(dictionary)) await install(entry);
+    final bytes = await _addTo((
+      add: build.Addition.meanings,
+      text: await _bytes(id),
+      sources: [await _bytes(dictionary)],
     ));
     if (has(id)) await add(bytes);
   }

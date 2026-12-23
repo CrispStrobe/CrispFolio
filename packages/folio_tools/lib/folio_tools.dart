@@ -6,6 +6,7 @@ export 'src/commands.dart';
 export 'src/download.dart';
 export 'src/import_text.dart';
 export 'src/lemmas.dart';
+export 'src/meanings.dart';
 export 'src/library.dart';
 export 'src/machine.dart';
 export 'src/mcp.dart';

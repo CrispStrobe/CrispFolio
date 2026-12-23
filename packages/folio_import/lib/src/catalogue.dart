@@ -10,6 +10,7 @@ import 'islamicate.dart';
 import 'lexicon.dart';
 import 'report.dart';
 import 'translations.dart';
+import 'ubs.dart';
 import 'usfm.dart';
 
 /// Loads the file at an address. The caller decides how: network, cache, disk.
@@ -165,7 +166,7 @@ final List<CatalogueEntry> catalogue = [
           '$_cherith',
       source: 'https://github.com/Clear-Bible/macula-greek',
       references: 'bible',
-      notes: const ['Semantic domains (UBS) are left out: they are not openly licensed.'],
+      notes: const ['Semantic domains come with the UBS Dictionary of the Greek New Testament.'],
     ),
     (info, fetch) async => importMacula(
       const LineSplitter().convert(
@@ -189,7 +190,7 @@ final List<CatalogueEntry> catalogue = [
       source: 'https://github.com/Clear-Bible/macula-hebrew',
       references: 'bible',
       notes: const [
-        'Semantic domains (UBS) are left out: they are not openly licensed.',
+        'Semantic domains come with the UBS Dictionary of Biblical Hebrew.',
         'Articles that exist only as the vowel of a preposition are left out.',
       ],
     ),
@@ -286,6 +287,30 @@ final List<CatalogueEntry> catalogue = [
     'Translators Formatted full LSJ Bible lexicon: the full articles for biblical words',
     'grc',
     'TFLSJ  0-5624 - Translators Formatted full LSJ Bible lexicon - STEPBible.org CC BY.txt',
+  ),
+  _ubs(
+    17,
+    'ubs-greek',
+    'UBS Dictionary of the Greek New Testament',
+    'Meanings and semantic domains after Louw and Nida, with every place',
+    'grc',
+    'UBS Dictionary of New Testament Greek, © United Bible Societies, 2023. Adapted from Semantic '
+        'Dictionary of Biblical Greek, © United Bible Societies 2018-2023, which is adapted from '
+        'Greek-English Lexicon of the New Testament: Based on Semantic Domains, eds. J. P. Louw, '
+        'Eugene Albert Nida, © United Bible Societies 1988, 1989. CC BY-SA 4.0',
+    'greek/JSON/UBSGreekNTDic-v1.1-en.JSON',
+    'greek/JSON/UBSGreekNTDicLexicalDomains-v1.1-en.JSON',
+  ),
+  _ubs(
+    26,
+    'ubs-hebrew',
+    'UBS Dictionary of Biblical Hebrew',
+    'Meanings and semantic domains, with every place',
+    'hbo',
+    'UBS Dictionary of Biblical Hebrew © United Bible Societies, 2026. Adapted from Semantic '
+        'Dictionary of Biblical Hebrew © 2000-2026 United Bible Societies. CC BY-SA 4.0',
+    'hebrew/JSON/UBSHebrewDic-v0.9.4-en.JSON',
+    'hebrew/JSON/UBSHebrewDicLexicalDomains-v0.9.4-en.JSON',
   ),
   CatalogueEntry(
     22,
@@ -588,6 +613,37 @@ CatalogueEntry _stepLexicon(
     await fetch(_raw('STEPBible/STEPBible-Data/master/Lexicons/${Uri.encodeComponent(file)}')),
     info,
   ),
+);
+
+CatalogueEntry _ubs(
+  int megabytes,
+  String id,
+  String title,
+  String edition,
+  String language,
+  String attribution,
+  String entries,
+  String domains,
+) => CatalogueEntry(
+  megabytes,
+  () => PackInfo(
+    id: id,
+    title: title,
+    edition: edition,
+    language: language,
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution: attribution,
+    source: 'https://github.com/ubsicap/ubs-open-license',
+    references: 'lexicon',
+  ),
+  (info, fetch) async {
+    const base = 'ubsicap/ubs-open-license/main/dictionaries';
+    return importUbs(
+      await fetch(_raw('$base/$entries')),
+      await fetch(_raw('$base/$domains')),
+      info,
+    );
+  },
 );
 
 Map<String, Object?> _object(String json) => jsonDecode(json) as Map<String, Object?>;
