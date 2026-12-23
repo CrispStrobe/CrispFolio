@@ -19,6 +19,16 @@ PackInfo _info(String language, [String references = 'plain']) => PackInfo(
 );
 
 void main() {
+  test('dropped vowels belong to the word, closing marks do not', () {
+    expect(droppedVowel('grc', 'δ', '’ '), '’');
+    expect(droppedVowel('grc', 'ἀλλ', '᾽ '), '᾽');
+    expect(droppedVowel('grc', 'λόγος', '’ '), '');
+    expect(droppedVowel('grc', 'ἦν', '’. '), '');
+    expect(droppedVowel('fr', 'L', '’'), '’');
+    expect(droppedVowel('de', 'ist', '’ '), '');
+    expect(droppedVowel('grc', 'δ', ' '), '');
+  });
+
   test('each language is offered what fits it', () {
     List<String> ids(PackInfo text, AidKind kind, [List<String> readers = const ['de', 'en']]) => [
       for (final a in aidsFor(text, readers: readers))

@@ -164,9 +164,11 @@ class TextAnalysis {
       var t = at;
       while (t < to) {
         begins.add(t == at || _starts.contains(t) ? true : null);
-        given.add(words.value(t));
         tokens.add(t);
-        final gap = after.value(t);
+        // The models take the sign for a dropped vowel as part of the word.
+        final sign = droppedVowel(text.info.language, words.value(t), after.value(t));
+        given.add('${words.value(t)}$sign');
+        final gap = after.value(t).substring(sign.length);
         spaces.add(gap.startsWith(RegExp(r'\s')));
         for (final m in _signs.allMatches(gap)) {
           given.add(m[0]!);
@@ -225,6 +227,18 @@ class TextAnalysis {
     }
     return pack.build();
   }
+}
+
+/// The sign for a dropped vowel that follows [word] in Greek (`δ’`) or French
+/// (`l’homme`), or nothing. After other letters the sign closes a quotation.
+String droppedVowel(String language, String word, String after) {
+  final letters = switch (language.split('-').first) {
+    'grc' => 'βγδζθκλμπρστφχ',
+    'fr' => 'cdjlmnstu',
+    _ => '',
+  };
+  if (word.isEmpty || after.isEmpty || !"'’᾽ʼ".contains(after[0])) return '';
+  return letters.contains(word[word.length - 1].toLowerCase()) ? after[0] : '';
 }
 
 /// Reads words in small steps. The last one gives the analyses, the others null.
