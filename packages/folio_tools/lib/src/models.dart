@@ -33,6 +33,9 @@ sealed class LocalModel {
   final String address;
   final bool convert;
 
+  /// Whether it is converted as it arrives, without keeping what was loaded.
+  bool get convertsInPassing => convert && this is! TranslationModel;
+
   /// The kind of model for the native library, if only that can run it.
   final String? native;
 }
@@ -94,6 +97,7 @@ class AnalysisModel extends LocalModel {
     required super.licence,
     required super.credit,
     required super.address,
+    super.convert,
   });
 
   final String language;
@@ -219,8 +223,8 @@ Future<void> downloadModel(
   }
 
   var arrived = 0;
-  final share = model.convert ? 0.85 : 1.0;
-  Stream<List<int>> counted(Stream<List<int>> data) => data.map((part) {
+  const share = 0.85;
+  Stream<List<int>> counted(Stream<List<int>> data, double share) => data.map((part) {
     arrived += part.length;
     onProgress?.call((arrived / (model.megabytes * 1e6)).clamp(0, 1) * share);
     return part;
@@ -228,7 +232,7 @@ Future<void> downloadModel(
 
   try {
     if (!model.convert) {
-      await for (final part in counted(await open(model.address))) {
+      await for (final part in counted(await open(model.address), 1)) {
         await workshop.write(Uint8List.fromList(part));
       }
       return;
@@ -239,6 +243,15 @@ Future<void> downloadModel(
       return out.takeBytes();
     }
 
+    if (model.convertsInPassing) {
+      return await convertBert(
+        name: model.id,
+        config: utf8.decode(await file('config.json')),
+        tokenizer: utf8.decode(await file('tokenizer.json')),
+        weights: counted(await open('${model.address}/model.safetensors'), 1),
+        write: workshop.write,
+      );
+    }
     await convertMarian(
       name: model.id,
       config: utf8.decode(await file('config.json')),
@@ -246,7 +259,9 @@ Future<void> downloadModel(
       vocabulary: utf8.decode(await file('vocab.json')),
       sourcePieces: await file('source.spm'),
       targetPieces: await file('target.spm'),
-      weights: await workshop.keep(counted(await open('${model.address}/model.safetensors'))),
+      weights: await workshop.keep(
+        counted(await open('${model.address}/model.safetensors'), share),
+      ),
       write: workshop.write,
       onProgress: (done) => onProgress?.call(share + done * (1 - share)),
     );

@@ -1105,7 +1105,9 @@ Future<Json> _aids(Library library, Json a) async {
   final info =
       library.packs.where((p) => p.id == id).firstOrNull ??
       (throw UserError('The text "$id" is not installed'));
-  final packs = {for (final p in library.packs) p.id};
+  final pack = await library.open(id), packs = {for (final p in library.packs) p.id};
+  // What people have analysed needs no program.
+  final done = pack.layerNames.contains('morph') && !isGuessed(info);
   final models = library is ModelLibrary ? library.installedModels : const <String>{};
   final readers = [for (final l in (a['for'] as String).split(',')) l.trim()];
   return {
@@ -1113,15 +1115,16 @@ Future<Json> _aids(Library library, Json a) async {
     'language': info.language,
     'aids': [
       for (final aid in aidsFor(info, readers: readers))
-        {
-          'kind': aid.kind.title,
-          'id': aid.id,
-          'title': aid.title,
-          if (aid.targets.isNotEmpty) 'into': aid.targets,
-          'megabytes': aid.megabytes,
-          'licence': aid.licence,
-          'installed': aid.entry != null ? packs.contains(aid.id) : models.contains(aid.id),
-        },
+        if (!done || aid.kind != AidKind.analysis)
+          {
+            'kind': aid.kind.title,
+            'id': aid.id,
+            'title': aid.title,
+            if (aid.targets.isNotEmpty) 'into': aid.targets,
+            'megabytes': aid.megabytes,
+            'licence': aid.licence,
+            'installed': aid.entry != null ? packs.contains(aid.id) : models.contains(aid.id),
+          },
     ],
   };
 }

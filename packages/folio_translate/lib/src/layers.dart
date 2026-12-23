@@ -55,6 +55,9 @@ class LayerNorm {
   /// Keeps vectors without any spread from being divided by nothing.
   final double least;
 
+  /// Brings each of [n] vectors to a common scale.
+  Float32List call(Float32List x, int n) => add(x, Float32List(x.length), n);
+
   /// Adds [x] and [y] and brings each of the [n] vectors to a common scale.
   Float32List add(Float32List x, Float32List y, int n) {
     final size = weight.length, out = Float32List(x.length);
