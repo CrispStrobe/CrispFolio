@@ -33,6 +33,11 @@ Future<void> main() async {
         name,
       ], await rootBundle.loadString('packages/folio_analysis/LICENSE-$file.txt'));
     }
+    yield const LicenseEntryWithLineBreaks(
+      ['DictaBERT (analysis of Hebrew)'],
+      'Adapted to Dart from the code published with dictabert-tiny-joint by Dicta.\n\n'
+      'CC BY 4.0: https://creativecommons.org/licenses/by/4.0/',
+    );
   });
   final shelf = Shelf(await openStorage());
   await shelf.load();

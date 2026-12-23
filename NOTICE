@@ -24,6 +24,12 @@ packages/folio_analysis/lib/LICENSE-LATINCY.txt. The lemmatizer by frequency wor
 like that of odyCy (MIT), Center for Humanities Computing Aarhus. The hash functions
 are MurmurHash2 and 3 by Austin Appleby (public domain).
 
+The BERT encoder and the WordPiece tokenizer in packages/folio_translate follow
+transformers and tokenizers by Hugging Face (Apache 2.0). What hebrew.dart does after
+the encoder (prefixes, syntax tree, choice of the dictionary form, names of the
+classes) is adapted to Dart from the Python code that Dicta published with
+dictabert-tiny-joint, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
 Texts and dictionaries are not part of this repository. Each pack carries the
 credit line and licence of its source; see docs/SOURCES.md.
 
@@ -35,7 +41,8 @@ download them; the app shows the credit of each:
 Opus-MT and OPUS-MT tc-bible-big by Helsinki-NLP (CC BY 4.0, Apache 2.0),
 MADLAD-400 by Google (Apache 2.0), multilingual-e5 by Microsoft (MIT).
 The same goes for spaCy pipelines: odyCy and greCy for Greek and LatinCy for Latin
-(MIT), and those of Explosion for German and English (MIT) and French (LGPL-LR).
+(MIT), and those of Explosion for German and English (MIT) and French (LGPL-LR); and to
+DictaBERT-tiny-joint by Dicta for Hebrew (CC BY 4.0, converted on the device).
 
 The app includes these fonts, unmodified, under the SIL Open Font License 1.1.
 Their licences are beside them in app/assets/fonts:
