@@ -32,6 +32,8 @@ elseif(FOLIO_ENGINE STREQUAL "crispembed")
   set(CRISPEMBED_BUILD_SHARED OFF CACHE BOOL "" FORCE)
   set(target crispembed)
   set(functions crispembed_init crispembed_encode_batch crispembed_free)
+  # This engine does not mark its public functions.
+  set_source_files_properties(src/crispembed.cpp PROPERTIES COMPILE_OPTIONS -fvisibility=default)
 else()
   message(FATAL_ERROR "FOLIO_ENGINE must be crispasr or crispembed")
 endif()
