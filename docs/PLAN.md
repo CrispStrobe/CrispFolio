@@ -19,13 +19,17 @@ Open tasks only.
    two words.
 8. **Native engines in the app**: build CrispASR and CrispEmbed into the apps for phones
    and computers, for faster work and larger models.
-9. **Dictionary forms by context**: *quod*, *quam*, *cum* depend on the sentence.
+9. **UBS data**: the parallel passages, the textual report on the Hebrew Bible (HOTTP) and the
+   dictionaries in French, Spanish and Portuguese are open now as well.
 10. **Septuagint**: Swete's 2 Esdras should appear as Ezra and Nehemiah.
 11. **Perseus catalogue**: list texts by CTS address and import on request;
    treebanks as extra layers.
 12. **Variants**: SBLGNT apparatus, then live readings from the Münster NTVMR.
 13. **Bible Aquifer**: other languages, and ACAI people and places.
-14. **Dictionaries**: exchange as TEI Lex-0; import StarDict.
+14. **Dictionaries**: exchange as TEI Lex-0; import StarDict. Word forms from the inflection
+   tables of Wiktionary, if they improve dictionary forms on the test texts.
 15. **More authors**: Cusanus, Baumgarten and Drey. Needs open transcriptions;
    for Baumgarten and Drey we have found only scans.
 16. **SWORD modules**: import from the user's own modules.
+17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
+   Show the syntax of a sentence as a tree.

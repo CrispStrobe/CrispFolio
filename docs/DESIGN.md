@@ -27,7 +27,12 @@ Only 32-bit numbers are used, so the same code runs in browsers.
 
 Layers: `text`, `after`, `form` (folded text), `word` (whole written words,
 where tokens are parts of words, as in Hebrew), and from the source `lemma`,
-`morph`, `pos`, `strong`, `gloss`. `lemma~` and `gloss~` are folded.
+`morph`, `pos`, `strong`, `gloss`. `lemma~` and `gloss~` are folded. `sense` and `domain`
+are in English and indexed only folded. `refers`, `subject`, `frame` and `head` hold the
+numbers of other words of the text (`wordLayers`), `relation` says what a word is to its head.
+
+In dictionaries made from Wiktionary and the wordnets a token is a line, not a word, and
+lines are not folded. That halves their size.
 
 ## Search
 
@@ -97,6 +102,8 @@ words[1].attached?.lemma; // que
   MaxoutWindowEncoder; tagger, morphologizer, senter, parser; edit trees, word lists and
   rules for lemmas; the attribute ruler; the additions of odyCy and LatinCy. Names of
   persons and places are left out (`skipped`), and anything unknown is refused.
+- `TextAnalysis` in `folio_tools` writes the results into a text. It keeps dictionary forms
+  that people have checked, and notes the program in the description of the text.
 - The words are ours, so spaCy's tokenizer is not needed. Accents are joined with their
   letters before a model sees a word. For Latin, words are spelled without length marks and
   with u and i, as LatinCy does, and -que is cut off; what the pipeline says of it is in
@@ -107,6 +114,24 @@ words[1].attached?.lemma; // que
 - Numbers of strings have 64 bits and are kept as two halves, since browsers have no such
   integers.
 - Words depend on their neighbours, so give whole sentences, some hundred words at a time.
+
+## Aids for a text
+
+`aidsFor` lists what the catalogue and the models have for the language of a text and the
+languages of the reader. The app shows it beside the text, `folio aids` prints it.
+
+Dictionaries whose sources are too large for phones and browsers (German Wiktionary:
+3.4 GB) are made beforehand with `folio_tools/tool/dictionaries.dart` and lie on the site
+under `packs/`. `CatalogueEntry.made` names them.
+
+## Machine translation
+
+`Machine` is either a model on this device or a `TranslationService`: an interface like
+OpenAI's (also Ollama), LibreTranslate or MyMemory. A service must be chosen by the user, in
+the settings or in the environment (`FOLIO_SERVICE`, `FOLIO_SERVICE_ADDRESS`,
+`FOLIO_SERVICE_KEY`, `FOLIO_SERVICE_MODEL`). Assistants cannot name an address, so they
+cannot send texts elsewhere. Single passages and longer parts go into the same machine
+translation of the text, which names every machine that worked on it.
 
 ## References
 

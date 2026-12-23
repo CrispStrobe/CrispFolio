@@ -6,15 +6,18 @@ Checked in December 2026 against the publishers' own statements.
 
 | Id | Source | Licence | Remarks |
 |---|---|---|---|
-| `sblgnt` | SBLGNT with MACULA Greek | CC BY 4.0 | UBS semantic domains (`domain`, `ln`) left out: "used with permission" |
-| `wlc` | Leningrad Codex with MACULA Hebrew | CC BY 4.0 | Includes Open Scriptures morphology; UBS dictionary columns left out |
+| `sblgnt` | SBLGNT with MACULA Greek | CC BY 4.0 | Its copy of the UBS semantic domains is left out ("used with permission"); `ubs-greek` gives them under an open licence. Roles, subjects and references of pronouns are kept |
+| `wlc` | Leningrad Codex with MACULA Hebrew | CC BY 4.0 | Includes Open Scriptures morphology; UBS dictionary columns left out, see `ubs-hebrew` |
 | `lxx-swete` | Swete, text from nathans/lxx-swete, analysis from QuantForgeSoftware/lxx | CC BY-SA 4.0 | The analysed text alone lacks 24,000 of 588,000 words, so only its analysis is used. Automatic (Morpheus), not checked by hand. Ecclesiastes is missing in both |
 | `bdb` | Open Scriptures Hebrew Lexicon | CC BY 4.0 | More than half of the articles are outlines |
 | `tbesg`, `lsj` | STEPBible | CC BY 4.0 | |
 | `aquifer-dictionary`, `aquifer-notes` | Bible Aquifer | CC BY-SA 4.0 | |
 | `masnavi-1` | Ganjoor | CC BY-NC-SA 4.0 | |
 | `munqidh` | OpenITI | CC BY-NC-SA 4.0 | |
-
+| `ubs-greek`, `ubs-hebrew` | United Bible Societies, ubsicap/ubs-open-license | CC BY-SA 4.0 | Meanings with semantic domains and every place where they occur |
+| `wikt-…` | English and German Wiktionary, extracted by kaikki.org (Wiktextract) | CC BY-SA 4.0 | 14 dictionaries. Entries that only name a form are left out |
+| `odenet` | OdeNet 1.4 | CC BY-SA 4.0 | Partly made by machine: some meanings are mixed up |
+| `oewn` | Open English WordNet 2025 | CC BY 4.0 | With German words from OdeNet, so the pack is CC BY-SA 4.0 |
 | `bsb` | Berean Standard Bible, tables | Public domain | Every word linked to the Hebrew, Aramaic or Greek one |
 | `luther`, `kjv`, `reina-valera` | eBible.org | Public domain | With Strong's numbers, usable as word links |
 | `elberfelder`, `kautzsch`, `ylt`, `douay`, `vulgata`, `brenton`, `segond`, `vandyck`, `persian-bible` | eBible.org | Public domain | No word links; Segond's Strong's numbers are unreliable and left out |
@@ -39,6 +42,11 @@ What can be had with an open licence:
 - **Rumi, Ghazali, Cusanus**: nothing found.
 
 ## Left out on purpose
+
+- **ConceptNet** (CC BY-SA 4.0): what it knows of our languages comes mostly from
+  Wiktionary and the wordnets, which are here in full.
+- **Lingva** for translation: it passes on Google Translate without its consent, and its
+  main server now keeps programs out.
 
 - **UniMorph** word lists (CC BY-SA 3.0): with the treebanks at hand they
   improve less than one word in a hundred.

@@ -20,7 +20,8 @@ flutter build web --no-web-resources-cdn      # serves everything itself
 Download texts under **Texts** or open your own files. In a text, select a word
 for its form, meaning and dictionary articles, and a verse number for notes and
 other editions. Texts stay on the device; the app contacts only the sources you
-download from and, if you look up a German word, Wörterbuchnetz.
+download from, Wörterbuchnetz if you look up a German word there, and a translation
+service if you choose one in the settings.
 
 ## Command line
 
@@ -43,6 +44,21 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 ./folio woerterbuch Vernunft                 # Grimm, through Wörterbuchnetz
 ```
 
+### What is there for a text
+
+```sh
+./folio aids aeneid                          # dictionaries, models, translations that fit
+./folio get wikt-la words-la && ./folio analyse aeneid
+./folio search aeneid 'morph:case=abl lemma:ira'
+./folio search aeneid 'pos:verb&relation:advcl'
+./folio get ubs-greek && ./folio meanings sblgnt
+./folio search sblgnt 'domain:trust'         # words for trusting, whatever they are
+```
+
+Word classes, forms and syntax come from trained spaCy pipelines (odyCy for Greek, LatinCy
+for Latin, spaCy for German, English and French) that run in Dart. They are not checked by
+anyone; the syntax of verse is often wrong.
+
 ### Translations
 
 ```sh
@@ -50,6 +66,7 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 ./folio interlinear sblgnt Joh 1,1 --with=luther
 ./folio get arabic-german                    # a model, 87 MB
 ./folio translate quran 1 --to=de            # on this computer, nothing is sent
+./folio translate quran 1 --to=de --model=service    # with the service you have set up
 ```
 
 Links between words come from the edition where it has them (Strong's numbers, the
