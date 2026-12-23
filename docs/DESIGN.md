@@ -102,8 +102,8 @@ words[1].lemma;           // uir
 words[1].attached?.lemma; // que
 ```
 
-- It covers pipelines without a transformer: MultiHashEmbed, floret vectors and
-  MaxoutWindowEncoder; tagger, morphologizer, senter, parser; edit trees, word lists and
+- It covers MultiHashEmbed, floret vectors and MaxoutWindowEncoder, and transformers of the
+  kind BERT; tagger, morphologizer, senter, parser; edit trees, word lists and
   rules for lemmas; the attribute ruler; the additions of odyCy and LatinCy. Names of
   persons and places are left out (`skipped`), and anything unknown is refused.
 - `TextAnalysis` in `folio_tools` writes the results into a text. It keeps dictionary forms
@@ -115,11 +115,29 @@ words[1].attached?.lemma; // que
 - Compared with spaCy 3.8 on the test sets of Universal Dependencies, in passages of five
   sentences, all outputs were the same for each word. The tiny pipeline in the tests was
   made with spaCy for this purpose.
+- The `_trf` pipelines of greCy hold their transformer as PyTorch saves it.
+  `tool/grecy.sh` takes it out once and makes a package with 8 bits for each number, 168 MB
+  in place of 497. All lemmas, classes and forms were the same as with spaCy (6,491 words),
+  and 99.8 % of the heads. On one core they read about 25 words in a second.
+- On test sentences of the two Greek treebanks (2,856 and 3,635 words), in per cent:
+
+  | | PROIEL: lemma, class, form | Perseus: lemma, class, form |
+  |---|---|---|
+  | odyCy, small | 90, 88, 77 | 82, 87, 81 |
+  | greCy `proiel_sm` | 96, 89, 82 | 89, 80, 57 |
+  | greCy `proiel_trf` | 96, 94, 91 | |
+  | greCy `perseus_sm` | 96, 83, 60 | 89, 81, 82 |
+  | greCy `perseus_trf` | | 89, 91, 94 |
+
+- The files of a GitHub release cannot be loaded by web pages, so the site has its own copies
+  of greCy, in parts of less than 100 MB. The part `senter` of `perseus_trf` needs vectors that
+  the package lacks: spaCy 3.8 stops there, we leave it out.
 - How often the analysis is right depends on the text. On Greek of the treebank it was
   trained on (PROIEL), the small greCy pipeline has 95 % of the lemmas and 86 % of the
   forms; on that of the other one (Perseus) 86 % and 56 %, partly because the treebanks
   name forms differently. Relations are far less reliable than lemmas.
-- odyCy is offered first: it is right in 81 to 94 % of the lemmas and knows both treebanks.
+- odyCy is offered first: it is small and quick, is right in 81 to 94 % of the lemmas and knows
+  both treebanks. The large models of greCy are more precise.
   LatinCy reaches 97 % on Thomas Aquinas, whom it was trained on, and 93 % on PROIEL.
 - greCy knows elided words with the sign U+02BC (`δʼ`). With other apostrophes it gets
   many of them wrong, so `TextAnalysis` converts them. odyCy does best without that.

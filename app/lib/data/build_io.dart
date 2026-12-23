@@ -115,7 +115,10 @@ class _FolderModels implements ModelStore {
     text,
     _library.modelFile(model.id).path,
     model.credit,
-    workers: (Platform.numberOfProcessors ~/ 2).clamp(1, _onPhone ? 3 : 8),
+    workers: model.workers(
+      (Platform.numberOfProcessors ~/ 2).clamp(1, _onPhone ? 3 : 8),
+      phone: _onPhone,
+    ),
     onProgress: onProgress,
   );
 

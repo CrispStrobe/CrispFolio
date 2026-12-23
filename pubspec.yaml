@@ -11,4 +11,7 @@ workspace:
 dependencies:
   folio_core: ^0.1.0
 dev_dependencies:
+  # For tool/grecy_pack.dart.
+  archive: ^4.0.0
+  folio_translate: ^0.1.0
   lints: ^6.0.0

@@ -68,12 +68,14 @@ class WordPieces {
   static final _combining = RegExp(r'\p{M}', unicode: true);
   static final _control = RegExp(r'[\x00\uFFFD]|(?![\t\n\r])\p{C}', unicode: true);
 
-  /// What the model reads: small letters without accents or points.
+  /// What the model reads: small letters without accents or points. A capital
+  /// sigma becomes the same letter everywhere, also at the end of a word, which
+  /// browsers would do differently.
   String normalise(String text) {
     if (!_own) {
       return String.fromCharCodes(
         decompose(text.replaceAll(_control, '')),
-      ).replaceAll(_noSpacing, '').toLowerCase();
+      ).replaceAll(_noSpacing, '').replaceAll('Σ', 'σ').toLowerCase();
     }
     var out = String.fromCharCodes(decompose(text)).toLowerCase().replaceAll(_combining, '');
     for (final (pattern, by) in _replace) {

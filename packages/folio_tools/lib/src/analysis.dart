@@ -9,6 +9,10 @@ import 'models.dart';
 
 const _spacy = 'https://huggingface.co';
 
+/// Our own copies, which web pages can load, too. GitHub does not let them load
+/// the files of a release, where greCy is. See `tool/grecy.sh`.
+const _own = 'https://crispstrobe.github.io/CrispFolio/models';
+
 /// Models that analyse words, the best for a language first.
 const analysisModels = [
   AnalysisModel(
@@ -22,16 +26,37 @@ const analysisModels = [
         '$_spacy/chcaa/grc_odycy_joint_sm/resolve/main/grc_odycy_joint_sm-any-py3-none-any.whl',
   ),
   AnalysisModel(
+    id: 'words-grc-classical',
+    title: 'greCy, most precise for classical prose and poetry; slow',
+    megabytes: 168,
+    language: 'grc',
+    licence: 'MIT',
+    credit:
+        'greCy (grc_perseus_trf) by Jacobo Myerston, MIT, from the Perseus treebank and the '
+        'model LOGION',
+    address: '$_own/grc_perseus_trf-0.0.0.zip',
+    parts: 2,
+  ),
+  AnalysisModel(
+    id: 'words-grc-koine',
+    title: 'greCy, most precise for the New Testament and Herodotus; slow',
+    megabytes: 168,
+    language: 'grc',
+    licence: 'MIT',
+    credit:
+        'greCy (grc_proiel_trf) by Jacobo Myerston, MIT, from the PROIEL treebank and the '
+        'model LOGION',
+    address: '$_own/grc_proiel_trf-3.7.5.zip',
+    parts: 2,
+  ),
+  AnalysisModel(
     id: 'words-grc-nt',
-    title: 'greCy, Greek like that of the New Testament and Herodotus',
+    title: 'greCy, small, for the New Testament and Herodotus',
     megabytes: 66,
     language: 'grc',
     licence: 'MIT',
     credit: 'greCy (grc_proiel_sm) by Jacobo Myerston, MIT, from the PROIEL treebank',
-    address:
-        'https://github.com/CrispStrobe/greCy/releases/download/v1.0-models/'
-        'grc_proiel_sm-0.0.0-py3-none-any.whl',
-    closedToBrowsers: true,
+    address: '$_own/grc_proiel_sm-0.0.0.whl',
   ),
   AnalysisModel(
     id: 'words-la',
@@ -256,7 +281,8 @@ _Reader _readerOf(Uint8List model) {
     return (words, _, sentences) => _readHebrew(hebrew, words, sentences);
   }
   final pipeline = SpacyPipeline(model);
-  final greCy = pipeline.name.startsWith('grc_proiel'), dropped = RegExp(r"^(.+)['’᾽]$");
+  final greCy = RegExp('^grc_(proiel|perseus)_').hasMatch(pipeline.name),
+      dropped = RegExp(r"^(.+)['’᾽]$");
   return (words, spaces, sentences) sync* {
     // greCy knows only this sign for a dropped vowel.
     final read = greCy

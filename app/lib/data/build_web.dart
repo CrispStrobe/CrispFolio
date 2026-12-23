@@ -66,13 +66,10 @@ class _BrowserModels implements ModelStore {
   Desk get _office => _desk ??= Desk(_storage);
 
   /// Converting a model for translation takes more memory than browsers give a
-  /// page, and so do large models. Some servers refuse web pages.
+  /// page, and so do large models.
   @override
   bool canHold(LocalModel model) =>
-      (!model.convert || model.convertsInPassing) &&
-      model.native == null &&
-      model.megabytes < 200 &&
-      !(model is AnalysisModel && model.closedToBrowsers);
+      (!model.convert || model.convertsInPassing) && model.native == null && model.megabytes < 200;
 
   @override
   Future<Set<String>> installed() async {
@@ -110,7 +107,7 @@ class _BrowserModels implements ModelStore {
     AnalysisModel model,
     void Function(double done) onProgress,
   ) => _beside((desk) async {
-    final cuts = await desk.run('divide', [text.toJS, spareWorkers.toJS]);
+    final cuts = await desk.run('divide', [text.toJS, model.workers(spareWorkers).toJS]);
     final places = [for (final c in (cuts as JSArray<JSAny?>).toDart) c as JSNumber];
     final shares = List.filled(places.length ~/ 2, 0.0);
     final parts = await Future.wait([

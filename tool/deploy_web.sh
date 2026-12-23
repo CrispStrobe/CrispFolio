@@ -34,6 +34,14 @@ fi
 (cd packages/folio_tools && dart run tool/dictionaries.dart "$packs")
 mkdir -p "$site/packs"
 cp "$packs"/*.folio.gz "$site/packs/"
+# Models that their own servers do not give to web pages. tool/grecy.sh made them.
+models=$root/.dart_tool/models
+mkdir -p "$models"
+if [ -z "$(ls "$models")" ] && git fetch -q origin gh-pages 2>/dev/null; then
+  git archive FETCH_HEAD models 2>/dev/null | tar -x -C "$models" --strip-components=1 || true
+fi
+mkdir -p "$site/models"
+cp "$models"/* "$site/models/"
 touch "$site/.nojekyll"   # serve the files as they are
 [ "${1:-}" = --build ] && exit
 

@@ -262,15 +262,15 @@ class DependencyParser {
   DependencyParser(Kernel kernel, ModelFile file, this._moves) {
     final model = file.named('parser_model').single,
         lower = file.nodes[model.refs['lower']! as int];
-    if (model.attribute('has_upper') != true) {
-      throw const FormatException('A parser without an upper layer is not supported');
-    }
-    final upper = file.nodes[model.refs['upper']! as int];
+    // Parsers for transformers score the moves without this layer.
+    final upper = model.attribute('has_upper') == true
+        ? file.nodes[model.refs['upper']! as int]
+        : null;
     _reduce = Affine.of(kernel, file.named('linear').firstWhere((node) => !identical(node, upper)));
-    _upper = Affine.of(kernel, upper);
+    _upper = upper == null ? null : Affine.of(kernel, upper);
     final weights = lower.matrix('W');
     final [looks, hidden, pieces, inner] = weights.shape;
-    if (looks != _looks || _upper.rows < _moves.length) {
+    if (looks != _looks || (_upper?.rows ?? hidden) < _moves.length) {
       throw const FormatException('The parser of the pipeline is of an unknown kind');
     }
     _pieces = pieces;
@@ -288,7 +288,8 @@ class DependencyParser {
 
   final List<(Move, String)> _moves;
   final Set<int> _unseen = {};
-  late final Affine _reduce, _lower, _upper;
+  late final Affine _reduce, _lower;
+  late final Affine? _upper;
   late final int _pieces, _hidden;
   late final Float32List _bias, _pad;
 
@@ -316,7 +317,9 @@ class DependencyParser {
   /// where that begins.
   Iterable<void> parse(ParserState state, (Float32List, int) Function(int word) prepared) sync* {
     final size = _hidden * _pieces, sums = Float32List(size), words = Int32List(_looks);
-    final x = Float32List(_upper.columns), allowed = List.filled(Move.values.length, false);
+    final upper = _upper, count = upper?.rows ?? _hidden;
+    final x = Float32List(upper?.columns ?? _hidden),
+        allowed = List.filled(Move.values.length, false);
     for (var step = 1; !state.isFinal; step++) {
       state.look(words);
       sums.setAll(0, _bias);
@@ -333,12 +336,12 @@ class DependencyParser {
           final other = sums[at++];
           if (other > best) best = other;
         }
-        x[o] = _pieces == 1 && best < 0 ? 0 : best;
+        x[o] = _pieces == 1 && best < 0 && upper != null ? 0 : best;
       }
-      final scores = _upper.apply(x, 1);
+      final scores = upper?.apply(x, 1) ?? x;
       if (_unseen.isNotEmpty) {
         var least = scores[0];
-        for (var i = 1; i < _upper.rows; i++) {
+        for (var i = 1; i < count; i++) {
           if (scores[i] < least) least = scores[i];
         }
         for (final i in _unseen) {

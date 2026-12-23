@@ -106,7 +106,7 @@ class FolderLibrary implements WritableLibrary, ModelLibrary, MeaningLibrary, Se
     text,
     modelFile(model.id).path,
     model.credit,
-    workers: Platform.numberOfProcessors.clamp(1, 8),
+    workers: model.workers(Platform.numberOfProcessors.clamp(1, 8)),
   );
 
   final _engines = <String, Translator>{};

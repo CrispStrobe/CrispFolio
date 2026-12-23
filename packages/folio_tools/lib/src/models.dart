@@ -20,6 +20,7 @@ sealed class LocalModel {
     required this.credit,
     required this.address,
     this.convert = false,
+    this.parts = 1,
     this.native,
   });
 
@@ -32,6 +33,9 @@ sealed class LocalModel {
   /// A finished file, or the folder of a model to [convert].
   final String address;
   final bool convert;
+
+  /// How many parts a finished file comes in: `address.1`, `address.2` and so on.
+  final int parts;
 
   /// Whether it is converted as it arrives, without keeping what was loaded.
   bool get convertsInPassing => convert && this is! TranslationModel;
@@ -98,13 +102,15 @@ class AnalysisModel extends LocalModel {
     required super.credit,
     required super.address,
     super.convert,
-    this.closedToBrowsers = false,
+    super.parts,
   });
 
   final String language;
 
-  /// Whether the server refuses requests from web pages.
-  final bool closedToBrowsers;
+  /// How many workers may analyse at the same time, out of [most]. Each holds
+  /// the model in memory, unpacked to four times its size.
+  int workers(int most, {bool phone = false}) =>
+      convert || megabytes < 100 ? most : most.clamp(1, phone ? 1 : 3);
 }
 
 /// Models for the search by meaning, the best first.
@@ -236,8 +242,11 @@ Future<void> downloadModel(
 
   try {
     if (!model.convert) {
-      await for (final part in counted(await open(model.address), 1)) {
-        await workshop.write(Uint8List.fromList(part));
+      for (var i = 1; i <= model.parts; i++) {
+        final address = model.parts == 1 ? model.address : '${model.address}.$i';
+        await for (final part in counted(await open(address), 1)) {
+          await workshop.write(Uint8List.fromList(part));
+        }
       }
       return;
     }

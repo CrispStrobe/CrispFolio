@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart' show compose;
+import 'package:folio_translate/bert.dart' show GgufFile;
 import 'package:folio_translate/kernel.dart';
 
 import 'config.dart';
@@ -15,6 +16,7 @@ import 'model.dart';
 import 'parser.dart';
 import 'rules.dart';
 import 'taggers.dart';
+import 'transformer.dart';
 import 'vectors.dart';
 import 'word.dart';
 
@@ -106,6 +108,8 @@ class SpacyPipeline {
     yield out;
   }
 
+  static const _transformer = 'components.transformer.model';
+
   final Map<String, Object?> _meta;
   final _kernel = Kernel();
   final List<Component> _components = [];
@@ -177,6 +181,25 @@ class SpacyPipeline {
           final part = SharedVectors(encoder(file));
           sharedWidth = part.encoder.width;
           _components.add(part);
+        case 'transformer':
+          const getter = '$_transformer.get_spans';
+          if (config.value(getter, '@span_getters') != 'spacy-transformers.strided_spans.v1') {
+            throw const FormatException('The transformer reads a text in an unknown way');
+          }
+          final model = read('$name/model.gguf');
+          if (model == null) {
+            throw const FormatException(
+              'This package has to be converted first: see tool/grecy_transformer.py',
+            );
+          }
+          yield null;
+          final part = Transformer(
+            GgufFile(model),
+            window: config.value(getter, 'window')! as int,
+            stride: config.value(getter, 'stride')! as int,
+          );
+          sharedWidth = part.width;
+          _components.add(part);
         case 'tagger':
           final file = ModelFile(needed('$name/model')), values = settings(name);
           final labels = (values['labels']! as List<Object?>).cast<String>();
@@ -209,6 +232,13 @@ class SpacyPipeline {
           _classes = true;
         case 'senter':
           final file = ModelFile(needed('$name/model'));
+          // greCy has one that was made for vectors the package does not have.
+          // The parser finds the sentences, too.
+          final lacks = file.named('static_vectors').isNotEmpty && vectors() == null;
+          if (lacks && names.contains('parser')) {
+            skipped.add(name);
+            break;
+          }
           final overwrite = settings(name)['overwrite'] == true;
           _components.add(
             Tagger(Scorer(_kernel, file, ownEncoder(file)), 2, (word, label) {
