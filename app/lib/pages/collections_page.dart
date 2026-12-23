@@ -15,22 +15,23 @@ final List<Collection> collectionsHere = [
     if (!kIsWeb || !c.closedToBrowsers) c,
 ];
 
-/// Leads to the works of a collection, or of all.
-class CollectionTile extends StatelessWidget {
-  const CollectionTile(this.collection, {super.key});
-
-  final Collection? collection;
+/// Leads to the works of all collections.
+class CollectionsTile extends StatelessWidget {
+  const CollectionsTile({super.key});
 
   @override
   Widget build(BuildContext context) => ListTile(
     contentPadding: EdgeInsets.zero,
-    leading: collection == null ? const Icon(Icons.search) : null,
-    title: Text(collection?.title ?? 'Search in all collections'),
-    subtitle: Text(collection?.about ?? 'Thousands of works, each to be downloaded alone'),
+    leading: const Icon(Icons.search),
+    title: const Text('Find a work in the collections'),
+    subtitle: const Text(
+      'Perseus, GLAUx, church fathers, papyri, inscriptions and more: '
+      'thousands of works, each to be downloaded alone',
+    ),
     trailing: const Icon(Icons.chevron_right),
     onTap: () =>
         Navigator.of(context)
-            .push(MaterialPageRoute<void>(builder: (_) => CollectionsPage(collection: collection))),
+            .push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage())),
   );
 }
 

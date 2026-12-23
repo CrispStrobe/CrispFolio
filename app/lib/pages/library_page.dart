@@ -54,8 +54,7 @@ class LibraryPage extends StatelessWidget {
         if (aids.isNotEmpty) const SectionTitle('Dictionaries and notes'),
         for (final i in aids) _AidTile(i.info),
         const SectionTitle('Collections'),
-        const CollectionTile(null),
-        for (final c in collectionsHere) CollectionTile(c),
+        const CollectionsTile(),
         for (final (title, aids) in [
           ('Texts to download', false),
           ('Dictionaries and notes to download', true),

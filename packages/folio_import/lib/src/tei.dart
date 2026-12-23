@@ -150,6 +150,9 @@ class _TeiWalker {
   _TeiWalker(this._result, String? root, {this.cited = false, this.lines = false})
     : _path = [?root];
 
+  /// The tables of contents so far, for each place that has some.
+  final _lists = <String, int>{};
+
   /// Whether the smallest numbered parts are the passages.
   final bool cited;
 
@@ -279,6 +282,16 @@ class _TeiWalker {
     // A division named by a CTS address repeats the work, not a level.
     final named = n != null && !n.startsWith('urn:');
     final numbered = named || (name.startsWith('div') && n == null && !cited);
+    if (cited && n == null && const {'toc', 'MSS'}.contains(e.getAttribute('subtype'))) {
+      // Its chapters have the numbers of those in the text.
+      final place = _path.join('.');
+      final count = _lists[place] = (_lists[place] ?? 0) + 1;
+      _path.add('${e.getAttribute('subtype')!.toLowerCase()}${count == 1 ? '' : count}');
+      _children(e);
+      _flush();
+      _path.removeLast();
+      return;
+    }
     if (numbered) {
       _path.add(n?.replaceAll(RegExp(r'\s+'), '_') ?? '${_next('div')}');
     }

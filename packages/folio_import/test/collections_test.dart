@@ -89,6 +89,18 @@ void main() {
     expect(files.asked.single, startsWith('https://raw.githubusercontent.com/OpenGreekAndLatin/'));
   });
 
+  test('a table of contents does not take the numbers of the text', () {
+    final r = importTei(
+      '<TEI><text><body><div type="edition"><div type="textpart" n="1">'
+      '<div type="textpart" subtype="toc"><div type="textpart" n="1"><p>De monacho</p></div></div>'
+      '<div type="textpart" subtype="toc"><div type="textpart" n="1"><p>De fine</p></div></div>'
+      '<div type="textpart" n="1"><p>Cum in heremo</p></div></div></div></body></text></TEI>',
+      named('csel').entry(at('')).info(),
+      cited: true,
+    );
+    expect(refsOf(Pack.open(r.pack.build())), ['1.toc.1', '1.toc2.1', '1.1']);
+  });
+
   test('a file that has its end twice is read to the first', () {
     final r = importTei(
       '<TEI><text><body><p n="1">Encolpius</p></body></text></TEI>\n</body></text></TEI>',

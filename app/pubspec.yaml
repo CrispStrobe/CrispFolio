@@ -49,6 +49,8 @@ flutter:
     - assets/engines.txt
     - assets/fonts/OFL-alegreyasans.txt
     - assets/fonts/OFL-gentiumplus.txt
+    - assets/fonts/OFL-notosanscoptic.txt
+    - assets/fonts/OFL-notosanssyriac.txt
     - assets/fonts/OFL-notoserifhebrew.txt
     - assets/fonts/OFL-scheherazadenew.txt
     - packages/folio_import/LICENSE-TUSTEP.txt
@@ -74,3 +76,9 @@ flutter:
     - family: Scheherazade New
       fonts:
         - asset: assets/fonts/ScheherazadeNew-Regular.ttf
+    - family: Noto Sans Syriac
+      fonts:
+        - asset: assets/fonts/NotoSansSyriac.ttf
+    - family: Noto Sans Coptic
+      fonts:
+        - asset: assets/fonts/NotoSansCoptic-Regular.ttf

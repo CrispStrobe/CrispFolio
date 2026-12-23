@@ -323,7 +323,6 @@ dfhg.zoilus-amphipolita has 0 words
 dfhg.zoilus-amphipolita.la has 0 words
 dfhg.zopyrion has 0 words
 dfhg.zopyrion.la has 0 words
-isicily.thermae-himeraeae fails: RangeError (end): Invalid value: Not in inclusive range 288..367: 286
 lacus-curtius.firmicus-maternus has 0 words
 lacus-curtius.maentho-appendices has 0 words
 lacus-curtius.polemius-silvius has 0 words

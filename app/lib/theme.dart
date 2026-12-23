@@ -1,6 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-const _fallback = ['Gentium Plus', 'Noto Serif Hebrew', 'Scheherazade New'];
+const _fallback = [
+  'Gentium Plus',
+  'Noto Serif Hebrew',
+  'Scheherazade New',
+  'Noto Sans Syriac',
+  'Noto Sans Coptic',
+];
 
 /// Ink on white paper with one other colour: the red in which scribes wrote
 /// headings and verse numbers. Red marks references and nothing else.
@@ -82,6 +88,8 @@ TextStyle readingStyle(BuildContext context, String language, double size) {
   final (family, scale, height) = switch (language.split('-').first) {
     'hbo' || 'he' || 'arc' || 'yi' => ('Noto Serif Hebrew', 1.1, 1.85),
     'ar' || 'fa' || 'ota' || 'ur' => ('Scheherazade New', 1.3, 1.75),
+    'syc' || 'syr' => ('Noto Sans Syriac', 1.15, 1.75),
+    'cop' => ('Noto Sans Coptic', 1.0, 1.6),
     _ => ('Gentium Plus', 1.0, 1.55),
   };
   return TextStyle(

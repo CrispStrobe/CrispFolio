@@ -36,7 +36,7 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 `folio get` fetches single texts, dictionaries and models. `folio works` looks through the
 collections: Perseus, First1KGreek, GLAUx, Diorisis, the Latin and Greek church fathers, the
 fragments of the Greek historians, papyri, inscriptions, LacusCurtius, The Latin Library, Syriac,
-Coptic, the Mishnah and both Talmuds. In the app they are at the end of the page with the texts.
+Coptic, the Mishnah and both Talmuds. In the app: "Find a work in the collections".
 
 The app needs Flutter 3.50 or later: `cd app && flutter run`.
 

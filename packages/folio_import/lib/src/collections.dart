@@ -281,6 +281,8 @@ final List<Collection> collections = [
     notes: const [
       'The analysis was made by a program. Where the form allows several, all are given.',
     ],
+    // Figshare asks web pages to prove that they are not robots.
+    closedToBrowsers: true,
     build: (info, work, fetch) async => importDiorisis(
       await fetch.unzipped(
         Uri.parse('https://ndownloader.figshare.com/files/11296247'),

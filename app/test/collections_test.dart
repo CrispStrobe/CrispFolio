@@ -14,8 +14,8 @@ void main() {
     testWidgets('find a work in all collections, download it and open it ($size)', (tester) async {
       final shelf = await shelfWith([greek()]);
       await show(tester, shelf, size);
-      await tester.scrollUntilVisible(find.text('Search in all collections'), 200);
-      await tester.tap(find.text('Search in all collections'));
+      await tester.scrollUntilVisible(find.text('Find a work in the collections'), 200);
+      await tester.tap(find.text('Find a work in the collections'));
       await tester.pumpAndSettle();
       expect(heading('Collections'), findsOneWidget);
       expect(find.byType(OfferTile), findsNothing);
@@ -38,8 +38,9 @@ void main() {
 
   testWidgets('a collection lists its works', (tester) async {
     await show(tester, await shelfWith([]), desktop);
-    final collection = collections.firstWhere((c) => c.id == 'coptic');
-    await tester.scrollUntilVisible(find.text(collection.title), 200);
+    final collection = collections.firstWhere((c) => c.id == 'diorisis');
+    await tester.tap(find.text('Find a work in the collections'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(collection.title));
     await tester.pumpAndSettle();
     expect(heading(collection.title), findsOneWidget);

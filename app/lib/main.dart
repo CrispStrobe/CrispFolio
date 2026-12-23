@@ -16,6 +16,8 @@ Future<void> main() async {
       'Gentium Plus': 'gentiumplus',
       'Noto Serif Hebrew': 'notoserifhebrew',
       'Scheherazade New': 'scheherazadenew',
+      'Noto Sans Syriac': 'notosanssyriac',
+      'Noto Sans Coptic': 'notosanscoptic',
     };
     for (final MapEntry(key: name, value: file) in fonts.entries) {
       yield LicenseEntryWithLineBreaks([
