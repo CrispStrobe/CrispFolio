@@ -163,15 +163,54 @@ void main() {
     expect(r.warnings, {'unwritten word (elided article) left out': 1});
   });
 
-  test('LXX uses the repaired word and marks guesses', () {
-    final r = importLxx('code\tabbr\tname\ttlg\n9\t1Kgdms\tx\ty', [
-      '009001002 NP -------- APXH, ΑΡΧΗ αρχη ΑΡΧΗ grc morpheus-proper\n009001003 N- ----GSM- οἴκτου οἴκτου οἴκτου ο ͂ίκτης grc morpheus\n',
-    ], info('grc'));
+  test('Hebrew paragraph marks and paseq stand apart from words', () {
+    final r = importMacula([
+      'ref\ttext\tafter\tstrongnumberx',
+      'GEN 1:5!1\tאלהים\t\u05C0\t',
+      'GEN 1:5!2\tאחד\t\u05C3\u05E4\t',
+      'GEN 1:6!1\tעל\t\u05BE\t',
+      'GEN 1:6!2\tכן\t\u05C3\t',
+    ], info('hbo'));
     final p = Pack.open(r.pack.build());
-    expect(p.refs[0], '1SA.1.2');
-    expect(p.passageText(0), 'ΑΡΧΗ,');
-    expect(p.token(0), containsPair('guess', 'yes'));
-    expect(p.token(1), containsPair('lemma', 'ο͂ίκτης'));
+    expect(p.passageText(0), 'אלהים\u05C0 אחד\u05C3 \u05E4');
+    expect(p.passageText(1), 'על\u05BEכן\u05C3');
+  });
+
+  group('LXX', () {
+    String analysis(String ref, String word, String lemma, [String by = 'morpheus']) =>
+        '$ref N- ----NSF- $word $word $word $lemma grc $by\n';
+
+    Pack lxx(String text, String analysis) => Pack.open(
+      importLxx([(name: '1Kgdms', text: text, analysis: analysis)], info('grc')).pack.build(),
+    );
+
+    test('keeps words that the analysed text lacks', () {
+      final p = lxx(
+        '9.1.1 ἡ\n9.1.1 δὲ\n9.1.1 γῆ\n9.1.1 ἦν\n9.1.1 ἀόρατος,\n9.1.1 καὶ\n9.1.1 ἡ\n9.1.1 γῆ\n',
+        analysis('009001001', 'ἡ', 'ὁ') +
+            analysis('009001001', 'δὲ', 'δέ') +
+            analysis('009001001', 'γῆ', 'γ ῆ') +
+            analysis('009001001', 'καὶ', 'καί', 'morpheus-proper'),
+      );
+      expect(p.refs[0], '1SA.1.1');
+      expect(p.passageText(0), 'ἡ δὲ γῆ ἦν ἀόρατος, καὶ ἡ γῆ');
+      expect(
+        [for (var t = 0; t < 8; t++) p.token(t)['lemma']],
+        ['ὁ', 'δέ', 'γῆ', null, null, 'καί', 'ὁ', 'γῆ'],
+      );
+      expect(
+        [for (var t = 0; t < 8; t++) p.token(t)['guess']],
+        [null, null, null, null, null, 'yes', 'yes', 'yes'],
+      );
+    });
+
+    test('titles before verse 1 become verse 0', () {
+      final p = lxx('9.1.5 α\n9.2.5 ᾠδή\n9.2.1 β\n9.2.5 γ\n', '');
+      expect(
+        [for (var i = 0; i < p.passageCount; i++) p.refs[i]],
+        ['1SA.1.5', '1SA.2.0', '1SA.2.1', '1SA.2.5'],
+      );
+    });
   });
 
   test('OpenITI: headings, joined lines, pages that close', () {
@@ -206,7 +245,7 @@ void main() {
   test('STEPBible lexicon entries', () {
     final p = Pack.open(
       importStepLexicon(
-        'Header\n3258:G3056\tG3056 =\tG3056\tλόγος\tlogos\tG:N-M\tword\t<b>λόγος</b>, ὁ<BR />__1. <b>a word</b>\n',
+        'Header\n3258:G3056\tG3056 =\tG3056\tλόγος\tlogos\tG:N-M\tword\t<b>λόγος</b>, ὁ<BR /> __1. <b>a word</b>\n',
         info('grc'),
       ).pack.build(),
     );

@@ -8,7 +8,7 @@ Checked in December 2026 against the publishers' own statements.
 |---|---|---|---|
 | `sblgnt` | SBLGNT with MACULA Greek | CC BY 4.0 | UBS semantic domains (`domain`, `ln`) left out: "used with permission" |
 | `wlc` | Leningrad Codex with MACULA Hebrew | CC BY 4.0 | Includes Open Scriptures morphology; UBS dictionary columns left out |
-| `lxx-swete` | Swete, QuantForgeSoftware/lxx | CC BY-SA 4.0 | Automatic Morpheus analysis, not checked by hand |
+| `lxx-swete` | Swete, text from nathans/lxx-swete, analysis from QuantForgeSoftware/lxx | CC BY-SA 4.0 | The analysed text alone lacks 24,000 of 588,000 words, so only its analysis is used. Automatic (Morpheus), not checked by hand. Ecclesiastes is missing in both |
 | `bdb` | Open Scriptures Hebrew Lexicon | CC BY 4.0 | More than half of the articles are outlines |
 | `tbesg`, `lsj` | STEPBible | CC BY 4.0 | |
 | `aquifer-dictionary`, `aquifer-notes` | Bible Aquifer | CC BY-SA 4.0 | |

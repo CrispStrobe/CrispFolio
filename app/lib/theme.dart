@@ -1,0 +1,96 @@
+import 'package:material_ui/material_ui.dart';
+
+const _fallback = ['Gentium Plus', 'Noto Serif Hebrew', 'Scheherazade New'];
+
+/// Ink on white paper with one other colour: the red in which scribes wrote
+/// headings and verse numbers. Red marks references and nothing else.
+ThemeData folioTheme(Brightness brightness) {
+  final light = brightness == Brightness.light;
+  final ink = light ? const Color(0xFF1B1F23) : const Color(0xFFE4E6E8);
+  final faint = light ? const Color(0xFF59616A) : const Color(0xFFA3ABB3);
+  final paper = light ? Colors.white : const Color(0xFF14171A);
+  final shade = light ? const Color(0xFFF1F3F5) : const Color(0xFF1F2428);
+  final line = light ? const Color(0xFFD5DADF) : const Color(0xFF353C42);
+  final accent = light ? const Color(0xFF26506E) : const Color(0xFF9CC7E6);
+  final rubric = light ? const Color(0xFFA42A22) : const Color(0xFFF0958B);
+  final scheme = ColorScheme.fromSeed(seedColor: const Color(0xFF26506E), brightness: brightness)
+      .copyWith(
+        primary: accent,
+        onPrimary: paper,
+        secondary: accent,
+        tertiary: rubric,
+        surface: paper,
+        onSurface: ink,
+        onSurfaceVariant: faint,
+        outline: faint,
+        outlineVariant: line,
+        surfaceContainerLowest: paper,
+        surfaceContainerLow: paper,
+        surfaceContainer: shade,
+        surfaceContainerHigh: shade,
+        surfaceContainerHighest: shade,
+        primaryContainer: light ? const Color(0xFFDCE8F1) : const Color(0xFF26445A),
+        onPrimaryContainer: ink,
+        secondaryContainer: light ? const Color(0xFFDCE8F1) : const Color(0xFF26445A),
+        onSecondaryContainer: ink,
+      );
+  final base = ThemeData(
+    colorScheme: scheme,
+    fontFamily: 'Alegreya Sans',
+    fontFamilyFallback: _fallback,
+    scaffoldBackgroundColor: paper,
+  );
+  // Alegreya Sans is small for its size.
+  final text = base.textTheme.copyWith(
+    titleLarge: base.textTheme.titleLarge?.copyWith(fontSize: 23, fontWeight: FontWeight.w500),
+    titleMedium: base.textTheme.titleMedium?.copyWith(fontSize: 18, fontWeight: FontWeight.w500),
+    titleSmall: base.textTheme.titleSmall?.copyWith(fontSize: 16, fontWeight: FontWeight.w700),
+    bodyLarge: base.textTheme.bodyLarge?.copyWith(fontSize: 18, letterSpacing: 0),
+    bodyMedium: base.textTheme.bodyMedium?.copyWith(fontSize: 16, letterSpacing: 0),
+    bodySmall: base.textTheme.bodySmall?.copyWith(fontSize: 14.5, letterSpacing: 0, color: faint),
+    labelLarge: base.textTheme.labelLarge?.copyWith(fontSize: 16, letterSpacing: 0),
+    labelMedium: base.textTheme.labelMedium?.copyWith(fontSize: 14, letterSpacing: 0),
+  );
+  return base.copyWith(
+    textTheme: text,
+    dividerTheme: DividerThemeData(color: line, space: 1, thickness: 1),
+    appBarTheme: AppBarTheme(
+      backgroundColor: paper,
+      surfaceTintColor: Colors.transparent,
+      scrolledUnderElevation: 0,
+      titleTextStyle: text.titleLarge?.copyWith(color: ink),
+      shape: Border(bottom: BorderSide(color: line)),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: shade,
+      border: UnderlineInputBorder(
+        borderRadius: BorderRadius.circular(8),
+        borderSide: BorderSide.none,
+      ),
+    ),
+    listTileTheme: ListTileThemeData(
+      titleTextStyle: text.titleMedium?.copyWith(color: ink),
+      subtitleTextStyle: text.bodySmall,
+    ),
+    snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+  );
+}
+
+/// The style for reading [language]. Scripts look equally large at different
+/// sizes, and pointed Hebrew and Arabic need more room between lines.
+TextStyle readingStyle(BuildContext context, String language, double size) {
+  final (family, scale, height) = switch (language.split('-').first) {
+    'hbo' || 'he' || 'arc' || 'yi' => ('Noto Serif Hebrew', 1.1, 1.85),
+    'ar' || 'fa' || 'ota' || 'ur' => ('Scheherazade New', 1.3, 1.75),
+    _ => ('Gentium Plus', 1.0, 1.55),
+  };
+  return TextStyle(
+    fontFamily: family,
+    fontFamilyFallback: _fallback,
+    fontSize: size * scale,
+    height: height,
+    letterSpacing: 0,
+    color: Theme.of(context).colorScheme.onSurface,
+  );
+}

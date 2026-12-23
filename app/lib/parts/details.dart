@@ -1,0 +1,414 @@
+import 'package:flutter/services.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/shelf.dart';
+import '../pages/lookup_page.dart';
+import '../theme.dart';
+import 'common.dart';
+import 'entries.dart';
+
+/// What the reader selected: a word or a whole passage.
+class Detail {
+  Detail.word(this.pack, int this.token) : passage = pack.passageOf(token);
+  Detail.passage(this.pack, this.passage) : token = null;
+
+  final Pack pack;
+  final int passage;
+  final int? token;
+
+  /// The written word with its text, if a word was selected.
+  late final (Pack, int, int)? word = () {
+    if (token == null) return null;
+    final (from, to) = pack.writtenWord(token!);
+    return (pack, from, to);
+  }();
+}
+
+class DetailView extends StatefulWidget {
+  const DetailView({
+    super.key,
+    required this.detail,
+    required this.onSearch,
+    this.controller,
+    this.onWord,
+  });
+
+  final Detail detail;
+  final void Function(String query) onSearch;
+  final ScrollController? controller;
+
+  /// Called to explain another word. Without it, this view changes itself.
+  final void Function(int token)? onWord;
+
+  @override
+  State<DetailView> createState() => _DetailViewState();
+}
+
+class _DetailViewState extends State<DetailView> {
+  late Detail _detail = widget.detail;
+
+  void _word(int token) => widget.onWord != null
+      ? widget.onWord!(token)
+      : setState(() => _detail = Detail.word(_detail.pack, token));
+
+  @override
+  Widget build(BuildContext context) => ListView(
+    key: ValueKey((_detail.passage, _detail.token)),
+    controller: widget.controller,
+    padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
+    children: [
+      if (_detail.token == null)
+        _PassageDetails(_detail, onWord: _word)
+      else
+        _WordDetails(_detail, onSearch: widget.onSearch),
+    ],
+  );
+}
+
+/// A query for every form of a word, or null if it cannot be written.
+String? _formsQuery(Map<String, String> token) {
+  final strong = token['strong'], lemma = token['lemma'];
+  if (strong != null && RegExp(r'^[GH]\d+[a-z]?$').hasMatch(strong)) return 'strong:$strong';
+  if (lemma != null && !RegExp(r'[\s"|&*?]').hasMatch(lemma)) return 'lemma=$lemma';
+  return null;
+}
+
+class _WordDetails extends StatefulWidget {
+  const _WordDetails(this.detail, {required this.onSearch});
+
+  final Detail detail;
+  final void Function(String query) onSearch;
+
+  @override
+  State<_WordDetails> createState() => _WordDetailsState();
+}
+
+class _WordDetailsState extends State<_WordDetails> {
+  late final Shelf _shelf = ShelfScope.of(context);
+  late final Pack _pack = widget.detail.pack;
+  late final List<Map<String, String>> _parts = [
+    for (var t = widget.detail.word!.$2; t < widget.detail.word!.$3; t++) _pack.token(t),
+  ];
+  late final Future<List<Json>> _entries = _lookUp();
+
+  Future<List<Json>> _lookUp() async {
+    final found = <Json>[];
+    if (!_shelf.packs.any((p) => p.references == 'lexicon')) return found;
+    for (final part in _parts) {
+      Future<List<Json>> define(String word) async =>
+          ((await runCommand(_shelf, 'define', {'word': word}))['entries'] as List).cast();
+      final strong = part['strong'];
+      var entries = strong != null && RegExp(r'^[GH]\d+[a-z]?$').hasMatch(strong)
+          ? await define(strong)
+          : const <Json>[];
+      if (entries.isEmpty && strong == null) entries = await define(part['lemma'] ?? part['text']!);
+      found.addAll(entries);
+    }
+    return found;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final info = _pack.info;
+    final word = widget.detail.word!;
+    final direction = info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          _pack.text(word.$2, word.$3).replaceAll(RegExp(r'[,.;·:]+$'), ''),
+          textDirection: direction,
+          style: readingStyle(context, info.language, 32).copyWith(height: 1.4),
+        ),
+        for (final part in _parts) _part(context, part, alone: _parts.length == 1),
+        Later<List<Json>>(
+          _entries,
+          explain: explain,
+          (entries) => entries.isEmpty
+              ? _parts.any((p) => p.containsKey('lemma')) || info.language == 'de'
+                    ? const SizedBox.shrink()
+                    : const Message('No dictionary article found for this form.')
+              : Entries(entries),
+        ),
+        if (info.language.startsWith('de'))
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              icon: const Icon(Icons.travel_explore),
+              label: const Text('Look up in Grimm and other dictionaries'),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => LookupPage(word: _parts.first['text'], online: true),
+                ),
+              ),
+            ),
+          ),
+        const SizedBox(height: 12),
+        Text(
+          '${displayRef(_pack.refs[widget.detail.passage], info.references)} · ${info.title}',
+          style: theme.textTheme.bodySmall,
+        ),
+      ],
+    );
+  }
+
+  Widget _part(BuildContext context, Map<String, String> part, {required bool alone}) {
+    final theme = Theme.of(context);
+    final info = _pack.info;
+    final code = part['morph'];
+    final meaning = code == null ? null : explainMorphology(code, part['lang'] ?? info.language);
+    final query = _formsQuery(part);
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text.rich(
+            TextSpan(
+              children: [
+                if (!alone)
+                  TextSpan(
+                    text: '${part['text']}  ',
+                    style: readingStyle(context, info.language, 20),
+                  ),
+                if (part['lemma'] case final lemma?)
+                  TextSpan(
+                    text: alone ? 'from $lemma' : lemma,
+                    style: readingStyle(
+                      context,
+                      info.language,
+                      20,
+                    ).copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  ),
+              ],
+            ),
+          ),
+          if (part['gloss'] case final gloss?)
+            Text(gloss.replaceAll('.', ' '), style: theme.textTheme.bodyLarge),
+          if (code != null)
+            Text(
+              meaning == null ? code : '$meaning ($code)',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            )
+          else if (part['pos'] case final pos?)
+            Text(pos, style: theme.textTheme.bodyMedium),
+          if (part['guess'] != null)
+            Text('Lemma guessed, not analysed', style: theme.textTheme.bodySmall),
+          if (query != null)
+            TextButton.icon(
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              icon: const Icon(Icons.search, size: 20),
+              label: const Text('Find all forms in this text'),
+              onPressed: () => widget.onSearch(query),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+const _noteTitles = {
+  'note': 'Note',
+  'reading': 'Reading',
+  'alternative': 'Editor',
+  'deleted': 'Deleted in the source',
+  'added': 'Added in the source',
+  'supplied': 'Supplied by the editor',
+  'unclear': 'Unclear in the source',
+  'gap': 'Gap in the source',
+};
+
+class _PassageDetails extends StatefulWidget {
+  const _PassageDetails(this.detail, {required this.onWord});
+
+  final Detail detail;
+  final void Function(int token) onWord;
+
+  @override
+  State<_PassageDetails> createState() => _PassageDetailsState();
+}
+
+class _PassageDetailsState extends State<_PassageDetails> {
+  late final Shelf _shelf = ShelfScope.of(context);
+  late final Pack _pack = widget.detail.pack;
+  late final String _ref = _pack.refs[widget.detail.passage];
+  bool _words = false;
+
+  bool get _bible => _pack.info.references == 'bible';
+
+  late final Future<List<Json>> _notes = () async {
+    if (!_bible || verseCode(_ref) == null) return const <Json>[];
+    if (!_shelf.packs.any((p) => p.references == 'commentary')) return const <Json>[];
+    return ((await runCommand(_shelf, 'notes', {'ref': _ref}))['notes'] as List).cast<Json>();
+  }();
+
+  late final Future<List<Json>> _editions = () async {
+    if (!_bible) return const <Json>[];
+    final all = ((await runCommand(_shelf, 'compare', {'ref': _ref}))['editions'] as List)
+        .cast<Json>();
+    return [
+      for (final e in all)
+        if (e['id'] != _pack.info.id) e,
+    ];
+  }();
+
+  Future<void> _copy() async {
+    final info = _pack.info;
+    final messenger = ScaffoldMessenger.of(context);
+    await Clipboard.setData(
+      ClipboardData(
+        text:
+            '${_pack.passageText(widget.detail.passage)}\n'
+            '(${displayRef(_ref, info.references)}, ${info.edition ?? info.title})',
+      ),
+    );
+    messenger.showSnackBar(const SnackBar(content: Text('Copied with its reference')));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final info = _pack.info;
+    final passage = widget.detail.passage;
+    final from = _pack.start(passage), to = _pack.end(passage);
+    final page = from < to ? _pack.page(from) : null;
+    final annotations = [
+      for (final a in _pack.annotationsOf(passage))
+        if (_noteTitles.containsKey(a.type)) a,
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Text(displayRef(_ref, info.references), style: theme.textTheme.titleLarge),
+            ),
+            IconButton(
+              tooltip: 'Copy with reference',
+              icon: const Icon(Icons.copy_outlined),
+              onPressed: _copy,
+            ),
+          ],
+        ),
+        if (page != null) Text('Page $page', style: theme.textTheme.bodySmall),
+        for (final a in annotations) _annotation(context, a),
+        Later<List<Json>>(
+          _editions,
+          explain: explain,
+          (editions) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final e in editions) ...[
+                SectionTitle(e['title'] as String),
+                _edition(context, e),
+              ],
+            ],
+          ),
+        ),
+        Later<List<Json>>(
+          _notes,
+          explain: explain,
+          (notes) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (notes.isNotEmpty) const SectionTitle('Study notes'),
+              for (final n in notes) ...[
+                SelectableText(
+                  n['text'] as String,
+                  style: readingStyle(context, 'en', _shelf.textSize * 0.88),
+                ),
+                const SizedBox(height: 14),
+              ],
+              if (notes.isNotEmpty) Credit(notes.first['attribution'] as String),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            style: TextButton.styleFrom(padding: EdgeInsets.zero),
+            onPressed: () => setState(() => _words = !_words),
+            child: Text(_words ? 'Hide the words' : 'Word by word'),
+          ),
+        ),
+        if (_words)
+          for (var t = from; t < to; t = _pack.writtenWord(t).$2) _word(context, t),
+      ],
+    );
+  }
+
+  Widget _edition(BuildContext context, Json e) {
+    final info = _shelf.packs.firstWhere((p) => p.id == e['id']);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SelectableText(
+          e['text'] as String,
+          textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+          style: readingStyle(context, info.language, _shelf.textSize * 0.95),
+        ),
+        if (info.id.startsWith('lxx') || _pack.info.id.startsWith('lxx'))
+          const Credit('Matched by number. The Septuagint counts some verses differently.'),
+      ],
+    );
+  }
+
+  Widget _annotation(BuildContext context, Annotation a) {
+    final theme = Theme.of(context);
+    final title = switch (a.type) {
+      'reading' when a.data['shown'] != null => 'Reading in the text',
+      'alternative' => switch (a.data['kind']) {
+        'reg' => 'Regular spelling',
+        'corr' => 'Correction',
+        'expan' => 'Expansion',
+        _ => 'Editor',
+      },
+      _ => _noteTitles[a.type]!,
+    };
+    final on = a.end > a.start ? _pack.text(a.start, a.end) : null;
+    final details = [
+      for (final d in a.data.entries)
+        if (!const {'text', 'kind', 'shown', 'n'}.contains(d.key)) d.value,
+    ].join(', ');
+    return Padding(
+      padding: const EdgeInsets.only(top: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            [title, if (on != null) 'on "$on"', if (details.isNotEmpty) details].join(' · '),
+            style: theme.textTheme.bodySmall,
+          ),
+          if ((a.data['text'] ?? '').isNotEmpty)
+            SelectableText(
+              a.data['text']!,
+              style: readingStyle(context, _pack.info.language, _shelf.textSize * 0.92),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _word(BuildContext context, int token) {
+    final (from, to) = _pack.writtenWord(token);
+    final info = _pack.info;
+    final parts = [for (var t = from; t < to; t++) _pack.token(t)];
+    final glosses = [for (final p in parts) ?p['gloss']?.replaceAll('.', ' ')].join(' + ');
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      onTap: () => widget.onWord(token),
+      title: Text(
+        parts.map((p) => p['text']).join(),
+        style: readingStyle(context, info.language, _shelf.textSize),
+      ),
+      subtitle: glosses.isEmpty ? null : Text(glosses),
+    );
+  }
+}

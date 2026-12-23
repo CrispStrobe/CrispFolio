@@ -4,3 +4,7 @@ Character Database, © Unicode, Inc., under the Unicode License v3
 
 Texts and dictionaries are not part of this repository. Each pack carries the
 credit line and licence of its source; see docs/SOURCES.md.
+
+The app includes these fonts, unmodified, under the SIL Open Font License 1.1.
+Their licences are beside them in app/assets/fonts:
+Alegreya Sans, Gentium Plus, Noto Serif Hebrew, Scheherazade New.

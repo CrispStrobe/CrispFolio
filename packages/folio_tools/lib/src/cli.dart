@@ -8,11 +8,13 @@ import 'package:folio_import/folio_import.dart';
 import 'package:http/http.dart' as http;
 
 import 'commands.dart';
+import 'download.dart';
 import 'folder.dart';
+import 'import_text.dart';
 import 'library.dart';
 import 'mcp.dart';
 
-const _formats = ['tei', 'tustep', 'openiti', 'text'];
+final _formats = importFormats.keys;
 
 /// Runs the command line and returns the exit code.
 Future<int> runCli(List<String> arguments, {FolderLibrary? library}) async {
@@ -113,22 +115,8 @@ Future<int> _get(FolderLibrary library, List<String> ids) async {
   final client = http.Client();
   try {
     for (final entry in entries) {
-      final digests = <String, Digest>{};
-      final result = await entry.build((address) async {
-        final response = await client.get(address);
-        if (response.statusCode != 200) {
-          throw UserError('$address answered ${response.statusCode}');
-        }
-        digests['$address'] = sha256.convert(response.bodyBytes);
-        return utf8.decode(response.bodyBytes);
-      });
-      // One number for all files, whatever order they arrived in.
-      final all = [for (final a in digests.keys.toList()..sort()) '$a ${digests[a]}'].join('\n');
-      result.pack.info.revision = 'sha256:${sha256.convert(utf8.encode(all))}';
-      _store(library, result);
+      _store(library, await download(entry, client));
     }
-  } on http.ClientException catch (e) {
-    throw UserError('Download failed: ${e.message}');
   } finally {
     client.close();
   }
@@ -162,23 +150,15 @@ int _import(FolderLibrary library, List<String> arguments) {
   final bytes = _bytes(path);
   info.revision = 'sha256:${sha256.convert(bytes)}';
   final source = _utf8(path, bytes);
-  final entityFile = parsed.option('entities'), codeFile = parsed.option('codes');
-  final entities = entityFile == null
-      ? const <String, String>{}
-      : parseEntities(_utf8(entityFile, _bytes(entityFile)), hexWithoutX: true);
-  _store(library, switch (format) {
-    'tei' => importTei(source, info, entities: entities),
-    'tustep' => importTustep(
-      source,
-      info,
-      entities: entities,
-      codes: codeFile == null
-          ? const TustepCodes()
-          : TustepCodes.parse(_utf8(codeFile, _bytes(codeFile))),
-    ),
-    'openiti' => importOpenIti(source, info),
-    _ => importPlain(source, info),
-  });
+  String? table(String option) {
+    final file = parsed.option(option);
+    return file == null ? null : _utf8(file, _bytes(file));
+  }
+
+  _store(
+    library,
+    importText(format, source, info, entities: table('entities'), codes: table('codes')),
+  );
   return 0;
 }
 

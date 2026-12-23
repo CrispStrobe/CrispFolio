@@ -390,6 +390,17 @@ class Layer {
   }
 }
 
+/// A division of a text.
+class Section {
+  Section(this.name, this.first);
+
+  final String name;
+
+  /// Its first passage.
+  final int first;
+  final List<Section> sections = [];
+}
+
 /// A text opened for reading and searching.
 class Pack {
   Pack._(this.info, this.tokenCount, this.layerNames, this._section);
@@ -518,6 +529,61 @@ class Pack {
     return const [];
   }
 
+  /// The first and the end token of the written word that [token] is part of.
+  (int, int) writtenWord(int token) {
+    final after = layer('after')!;
+    final passage = passageOf(token);
+    var from = token, to = token + 1;
+    while (from > start(passage) && after.value(from - 1).isEmpty) {
+      from--;
+    }
+    while (to < end(passage) && after.value(to - 1).isEmpty) {
+      to++;
+    }
+    return (from, to);
+  }
+
+  /// Notes, readings and marks that belong to [passage]. Page breaks are not
+  /// among them; see [page].
+  List<Annotation> annotationsOf(int passage) => _byPassage[passage] ?? const [];
+
+  late final Map<int, List<Annotation>> _byPassage = () {
+    final out = <int, List<Annotation>>{};
+    for (final a in annotations) {
+      if (a.type == 'page' || passageCount == 0) continue;
+      var first = passageOf(a.start < tokenCount ? a.start : tokenCount), last = first;
+      if (a.end > a.start) {
+        last = passageOf(a.end - 1);
+      } else if (a.type != 'head' && a.start == start(first)) {
+        // Between two passages, a point belongs to the end of the earlier one.
+        while (first > 0 && start(first) == a.start) {
+          first--;
+        }
+        last = first;
+      }
+      for (var p = first; p <= last; p++) {
+        out.putIfAbsent(p, () => []).add(a);
+      }
+    }
+    return out;
+  }();
+
+  /// Top divisions of the text with those below them, two levels at most, not
+  /// counting single passages: books and chapters of the Bible.
+  late final List<Section> outline = () {
+    final out = <Section>[];
+    for (var i = 0; i < refs.length; i++) {
+      final levels = refs[i].split('.');
+      if (levels.length < 2) continue;
+      if (out.isEmpty || out.last.name != levels[0]) out.add(Section(levels[0], i));
+      final below = out.last.sections;
+      if (levels.length > 2 && (below.isEmpty || below.last.name != levels[1])) {
+        below.add(Section(levels[1], i));
+      }
+    }
+    return out;
+  }();
+
   /// Passages from a milestone up to the next of its kind. Plato and Aristotle
   /// are cited this way: `514a` is a mark inside the numbered text.
   List<int> _milestone(String n) {
@@ -545,6 +611,9 @@ class Pack {
     }
     return out.toString().trimRight();
   }
+
+  /// Punctuation before the first word of [passage].
+  String lead(int passage) => _leads[passage];
 
   String passageText(int passage) => _leads[passage] + text(start(passage), end(passage));
 

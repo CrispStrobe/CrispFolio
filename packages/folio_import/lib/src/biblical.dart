@@ -1,6 +1,7 @@
 import 'package:folio_core/folio_core.dart';
 
 import 'report.dart';
+import 'tokenise.dart';
 
 /// Reads the token tables of MACULA Greek and MACULA Hebrew.
 ///
@@ -20,6 +21,7 @@ ImportResult importMacula(Iterable<String> lines, PackInfo info) {
     for (final e in (hebrew ? _hebrewLayers : _greekLayers).entries)
       if (column(e.value) case final i when i >= 0) e.key: i,
   };
+  final language = hebrew ? column('lang') : -1;
   String? current;
   while (rows.moveNext()) {
     if (rows.current.isEmpty) continue;
@@ -38,16 +40,24 @@ ImportResult importMacula(Iterable<String> lines, PackInfo info) {
     if (verse != current) result.pack.passage(current = verse);
     result.pack.token(
       cells[text],
-      // The Greek table gives the punctuation without the space behind it.
-      after: hebrew ? cells[after] : '${cells[after].trim()} ',
+      // The tables give punctuation without the space behind it.
+      after: hebrew ? _hebrewGap(cells[after]) : '${cells[after].trim()} ',
       layers: {
         for (final e in layers.entries)
           e.key: e.key == 'strong' ? _strong(cells[e.value], hebrew ? 'H' : 'G') : cells[e.value],
+        // Parts of Daniel, Ezra and Jeremiah. Their verb codes differ.
+        if (language >= 0 && cells[language] == 'A') 'lang': 'arc',
       },
     );
   }
   return result;
 }
+
+/// Paseq, and the letters that mark an open or closed paragraph, stand apart
+/// from the next word.
+String _hebrewGap(String after) => after
+    .replaceAll('\u05C0', '\u05C0 ')
+    .replaceAllMapped(RegExp('[\u05E1\u05E4]'), (m) => ' ${m[0]} ');
 
 const _greekLayers = {
   'lemma': 'lemma',
@@ -69,46 +79,156 @@ const _hebrewLayers = {
 String _strong(String numbers, String letter) =>
     numbers.replaceAllMapped(RegExp(r'\d+'), (m) => '$letter${m[0]!.padLeft(4, '0')}');
 
-/// Reads the Septuagint morphology of QuantForgeSoftware/lxx. [books] is the
-/// content of `books.tsv`, [files] the content of the book files in order.
-ImportResult importLxx(String books, Iterable<String> files, PackInfo info) {
+/// A book of Swete's Septuagint: [text] from nathans/lxx-swete, one word per
+/// line, and [analysis] from QuantForgeSoftware/lxx.
+typedef LxxBook = ({String name, String text, String analysis});
+
+typedef _Analysis = Map<String, String>;
+
+/// Puts together the text and the analysis of the Septuagint. They come from
+/// two transcriptions of the same print, and the analysed one lacks one word in
+/// twenty-five. So the text is taken from the other, and the analysis goes to
+/// the words that both have. For the rest, the most frequent analysis of the
+/// same form is given and marked as a guess.
+ImportResult importLxx(Iterable<LxxBook> books, PackInfo info) {
   final result = ImportResult(PackBuilder(info));
-  final names = <int, String>{};
-  for (final line in books.split('\n').skip(1)) {
-    final cells = line.split('\t');
-    if (cells.length > 1) names[int.parse(cells[0])] = bookCode(cells[1]) ?? cells[1];
-  }
-  String? current;
-  for (final file in files) {
-    for (final line in file.split('\n')) {
+  final byForm = <String, Map<String, (int, _Analysis)>>{};
+  final analysed = <List<(String, _Analysis)>>[];
+  for (final book in books) {
+    final words = <(String, _Analysis)>[];
+    for (final line in book.analysis.split('\n')) {
       if (line.isEmpty) continue;
       final cells = line.split(' ');
       if (cells.length < 9) {
-        result.warn('line with ${cells.length} instead of 9 fields left out');
+        result.warn('analysis with ${cells.length} instead of 9 fields left out');
         continue;
       }
-      final id = cells[0];
-      final book = names[int.parse(id.substring(0, 3))];
-      final verse = '$book.${int.parse(id.substring(3, 6))}.${int.parse(id.substring(6, 9))}';
-      if (verse != current) result.pack.passage(current = verse);
-      // Column 4 is printed, column 5 the same word without punctuation and
-      // with Latin look-alike letters repaired.
-      final printed = cells[3], word = cells[4];
-      final trailing = RegExp(r'[^\p{L}\p{M}\p{N}᾽’ʼ]+$', unicode: true).stringMatch(printed) ?? '';
-      result.pack.token(
-        word,
-        after: '$trailing ',
-        layers: {
-          // A few lemmas were broken apart by stray spaces before an accent.
-          'lemma': cells.sublist(6, cells.length - 2).join(),
-          'pos': _mgntPos[cells[1]] ?? cells[1],
-          'morph': cells[2] == '--------' ? '' : cells[2],
-          if (cells.last != 'morpheus') 'guess': 'yes',
-        },
+      final layers = {
+        // A few lemmas were broken apart by stray spaces before an accent.
+        'lemma': cells.sublist(6, cells.length - 2).join(),
+        'pos': _mgntPos[cells[1]] ?? cells[1],
+        'morph': cells[2] == '--------' ? '' : cells[2],
+        if (cells.last != 'morpheus') 'guess': 'yes',
+      };
+      words.add((cells[4], layers));
+      (byForm[_plainForm(cells[4])] ??= {}).update(
+        '$layers',
+        (known) => (known.$1 + 1, layers),
+        ifAbsent: () => (1, layers),
+      );
+    }
+    analysed.add(words);
+  }
+  final usual = {
+    for (final MapEntry(key: form, value: found) in byForm.entries)
+      form: {...found.values.reduce((a, b) => b.$1 > a.$1 ? b : a).$2, 'guess': 'yes'},
+  };
+
+  var index = 0;
+  for (final book in books) {
+    final passages = _sweteVerses(book, result);
+    final words = [
+      for (final (_, text) in passages)
+        for (final m in wordPattern.allMatches(text)) m[0]!,
+    ];
+    final known = analysed[index++];
+    final partners = _align(
+      [for (final w in words) fold(w, 'grc')],
+      [for (final (word, _) in known) fold(word, 'grc')],
+    );
+    var word = 0;
+    for (final (ref, text) in passages) {
+      addPassage(
+        result.pack,
+        ref,
+        text,
+        fixed: [
+          for (final m in wordPattern.allMatches(text))
+            (
+              start: m.start,
+              end: m.end,
+              layers: switch (partners[word++]) {
+                final partner? => known[partner].$2,
+                null => usual[_plainForm(m[0]!)] ?? const {},
+              },
+            ),
+        ],
       );
     }
   }
   return result;
+}
+
+/// A form without the differences that depend on its place in the sentence.
+String _plainForm(String word) =>
+    String.fromCharCodes(decompose(word.toLowerCase()).map((c) => c == 0x300 ? 0x301 : c));
+
+/// The verses of a book as reference and text.
+List<(String, String)> _sweteVerses(LxxBook book, ImportResult result) {
+  final code = bookCode(book.name) ?? book.name;
+  final runs = <(String chapter, String verse, List<String> words)>[];
+  for (final line in book.text.split('\n')) {
+    if (line.isEmpty) continue;
+    final space = line.indexOf(' ');
+    final parts = line.substring(0, space < 0 ? 0 : space).split('.');
+    if (parts.length != 3) {
+      result.warn('line without a reference left out');
+      continue;
+    }
+    if (runs.isEmpty || runs.last.$1 != parts[1] || runs.last.$2 != parts[2]) {
+      runs.add((parts[1], parts[2], []));
+    }
+    final word = line.substring(space + 1);
+    if (RegExp(r'^[A-Za-z]+$').hasMatch(word)) result.warn('word in Latin letters kept as it is');
+    runs.last.$3.add(word);
+  }
+  return [
+    for (final (i, (chapter, verse, words)) in runs.indexed)
+      (
+        // What stands before verse 1, such as the title of a psalm, still has
+        // the last verse number of the chapter before.
+        i > 0 && runs[i - 1].$1 != chapter && runs[i - 1].$2 == verse && verse != '1'
+            ? '$code.$chapter.0'
+            : '$code.$chapter.$verse',
+        words.join(' '),
+      ),
+  ];
+}
+
+/// For each word of [a], the same word of [b], where the order agrees.
+List<int?> _align(List<String> a, List<String> b) {
+  final ids = <String, int>{};
+  final x = [for (final w in a) ids[w] ??= ids.length],
+      y = [for (final w in b) ids[w] ??= ids.length];
+  final partners = List<int?>.filled(a.length, null);
+  // Three equal words in a row show that both are at the same place again.
+  bool meet(int i, int j) {
+    for (var k = 0; k < 3; k++) {
+      if (i + k >= x.length || j + k >= y.length) return k > 0;
+      if (x[i + k] != y[j + k]) return false;
+    }
+    return true;
+  }
+
+  var i = 0, j = 0;
+  outer:
+  while (i < x.length && j < y.length) {
+    if (x[i] == y[j]) {
+      partners[i++] = j++;
+      continue;
+    }
+    for (var distance = 1; distance <= 400; distance++) {
+      for (var skip = 0; skip <= distance; skip++) {
+        if (!meet(i + skip, j + distance - skip)) continue;
+        i += skip;
+        j += distance - skip;
+        continue outer;
+      }
+    }
+    i++;
+    j++;
+  }
+  return partners;
 }
 
 const _mgntPos = {

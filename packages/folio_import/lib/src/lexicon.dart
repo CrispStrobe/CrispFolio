@@ -30,9 +30,10 @@ ImportResult importStepLexicon(String source, PackInfo info) {
         // The full LSJ hides its citations in link titles. They are the entry.
         .replaceAllMapped(RegExp(r'<a [^>]*?title="([^"]*)"[^>]*>[^<]*</a>'), (m) => m[1]!)
         .replaceAll(RegExp(r'<[^>]*>'), '')
-        .replaceAll(RegExp(r'^_+', multiLine: true), '')
         .replaceAll(RegExp(r'[ \t]+'), ' ')
         .replaceAll(RegExp(r'\s*\n\s*'), '\n')
+        // The depth of a sense is shown by underscores.
+        .replaceAll(RegExp(r'^_+\s*', multiLine: true), '')
         .trim();
     pack.token(headword, after: ' ', layers: {'lemma': headword, 'gloss': cells[6].trim()});
     for (final m in RegExp(r'(\S+)(\s*)').allMatches(body)) {

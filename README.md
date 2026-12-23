@@ -3,8 +3,23 @@
 Read, search and check classical texts: biblical, Greek, Latin, Hebrew, Arabic,
 Persian and German. Free software (MIT), in pure Dart.
 
-So far there is a command line and an MCP server for assistants. The app for
-phones, desktop and web will use the same packages.
+There is an app for iOS, Android, web, macOS, Windows and Linux, a command line,
+and an MCP server for assistants. All three use the same packages.
+
+## App
+
+```sh
+cd app
+flutter run                                   # Flutter 3.50 or later
+flutter build web --no-web-resources-cdn      # serves everything itself
+```
+
+Download texts under **Texts** or open your own files. In a text, select a word
+for its form, meaning and dictionary articles, and a verse number for notes and
+other editions. Texts stay on the device; the app contacts only the sources you
+download from and, if you look up a German word, Wörterbuchnetz.
+
+## Command line
 
 ```sh
 dart pub get
@@ -23,7 +38,7 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 ./folio woerterbuch Vernunft                 # Grimm, through Wörterbuchnetz
 ```
 
-## Your own texts
+### Your own texts
 
 TEI P5, TUSTEP exports, OpenITI mARkdown and plain text become packs:
 
@@ -41,7 +56,7 @@ TEI P5, TUSTEP exports, OpenITI mARkdown and plain text become packs:
   and are reported; add them with `--codes=table.txt`, one code, tab and
   character per line (`%<`, tab, `U+0302`).
 
-## Assistants (MCP)
+### Assistants (MCP)
 
 ```json
 { "mcpServers": { "crispfolio": { "command": "/path/to/folio", "args": ["mcp"] } } }
@@ -53,8 +68,9 @@ TEI P5, TUSTEP exports, OpenITI mARkdown and plain text become packs:
 |---|---|
 | `folio_core` | Packs, references, folding, search, quotation check. No dependencies, no `dart:io`. |
 | `folio_import` | Importers and the catalogue of sources. |
-| `folio_tools` | One command registry, used by the command line, MCP and later the app. |
+| `folio_tools` | One command registry, used by the command line, MCP and the app. |
+| `app` | The Flutter app. Outside the pub workspace, so that the packages need no Flutter. |
 
-Checks: `dart analyze .`, `dart test` in each package, and
+Checks: `dart analyze .`, `dart test` in each package, `flutter test` in `app`, and
 `dart run tool/licence_check.dart`. More in [docs/DESIGN.md](docs/DESIGN.md),
 [docs/SOURCES.md](docs/SOURCES.md) and [docs/PLAN.md](docs/PLAN.md).

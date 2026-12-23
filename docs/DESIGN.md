@@ -43,3 +43,18 @@ and lemma distances take 1 to 31 ms, a frequent word with a rare one about
 `bible` (USFM codes; English and German names are understood), `lexicon`
 (entries), `commentary` (verse ranges), `plain` (whatever numbers the edition
 has). Marks inside the text can be cited too: Plato `514a`.
+
+## App
+
+- A pack is built on the device from the original source, beside the interface
+  (in browsers, which have no isolates, the page stands still meanwhile), and
+  kept in the app's own folder or the browser's database.
+- `Shelf` is a `Library`, so the pages run the same commands as the command line
+  and assistants.
+- A text is one list that grows both ways from an anchor passage. Jumping means
+  choosing another anchor; no heights are measured or guessed.
+- The library shows each text by its opening words, in its own script.
+- Red marks references and nothing else.
+- Fonts come with the app. The web build must not load any from elsewhere, since
+  that would reveal what is being read (`web/flutter_bootstrap.js`).
+- `tool/icon.py` draws the icon in all sizes.

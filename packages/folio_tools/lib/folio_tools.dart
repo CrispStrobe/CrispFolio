@@ -3,5 +3,7 @@
 library;
 
 export 'src/commands.dart';
+export 'src/download.dart';
+export 'src/import_text.dart';
 export 'src/library.dart';
 export 'src/mcp.dart';

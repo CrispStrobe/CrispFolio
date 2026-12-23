@@ -137,3 +137,118 @@ String? verseRef(int code) {
   if (book < 1 || book > _numbered.length) return null;
   return '${_numbered[book - 1]}.${code ~/ 1000 % 1000}.${code % 1000}';
 }
+
+const _names = {
+  'GEN': 'Genesis',
+  'EXO': 'Exodus',
+  'LEV': 'Leviticus',
+  'NUM': 'Numbers',
+  'DEU': 'Deuteronomy',
+  'JOS': 'Joshua',
+  'JDG': 'Judges',
+  'RUT': 'Ruth',
+  '1SA': '1 Samuel',
+  '2SA': '2 Samuel',
+  '1KI': '1 Kings',
+  '2KI': '2 Kings',
+  '1CH': '1 Chronicles',
+  '2CH': '2 Chronicles',
+  'EZR': 'Ezra',
+  'NEH': 'Nehemiah',
+  'EST': 'Esther',
+  'JOB': 'Job',
+  'PSA': 'Psalms',
+  'PRO': 'Proverbs',
+  'ECC': 'Ecclesiastes',
+  'SNG': 'Song of Songs',
+  'ISA': 'Isaiah',
+  'JER': 'Jeremiah',
+  'LAM': 'Lamentations',
+  'EZK': 'Ezekiel',
+  'DAN': 'Daniel',
+  'HOS': 'Hosea',
+  'JOL': 'Joel',
+  'AMO': 'Amos',
+  'OBA': 'Obadiah',
+  'JON': 'Jonah',
+  'MIC': 'Micah',
+  'NAM': 'Nahum',
+  'HAB': 'Habakkuk',
+  'ZEP': 'Zephaniah',
+  'HAG': 'Haggai',
+  'ZEC': 'Zechariah',
+  'MAL': 'Malachi',
+  'TOB': 'Tobit',
+  'JDT': 'Judith',
+  'WIS': 'Wisdom',
+  'SIR': 'Sirach',
+  'BAR': 'Baruch',
+  'LJE': 'Letter of Jeremiah',
+  'SUS': 'Susanna',
+  'BEL': 'Bel and the Dragon',
+  '1MA': '1 Maccabees',
+  '2MA': '2 Maccabees',
+  '3MA': '3 Maccabees',
+  '4MA': '4 Maccabees',
+  '1ES': '1 Esdras',
+  '2Esd': '2 Esdras',
+  'ODA': 'Odes',
+  'PSS': 'Psalms of Solomon',
+  'SusTh': 'Susanna (Theodotion)',
+  'DanTh': 'Daniel (Theodotion)',
+  'BelTh': 'Bel (Theodotion)',
+  'MAT': 'Matthew',
+  'MRK': 'Mark',
+  'LUK': 'Luke',
+  'JHN': 'John',
+  'ACT': 'Acts',
+  'ROM': 'Romans',
+  '1CO': '1 Corinthians',
+  '2CO': '2 Corinthians',
+  'GAL': 'Galatians',
+  'EPH': 'Ephesians',
+  'PHP': 'Philippians',
+  'COL': 'Colossians',
+  '1TH': '1 Thessalonians',
+  '2TH': '2 Thessalonians',
+  '1TI': '1 Timothy',
+  '2TI': '2 Timothy',
+  'TIT': 'Titus',
+  'PHM': 'Philemon',
+  'HEB': 'Hebrews',
+  'JAS': 'James',
+  '1PE': '1 Peter',
+  '2PE': '2 Peter',
+  '1JN': '1 John',
+  '2JN': '2 John',
+  '3JN': '3 John',
+  'JUD': 'Jude',
+  'REV': 'Revelation',
+};
+
+/// The English name of a biblical book, or [code] itself.
+String bookName(String code) => _names[code] ?? code;
+
+/// A reference for readers: `John 1:1` for `JHN.1.1`, `John 1:1–18` for a
+/// range. Other systems keep their numbers; headings are named as such.
+String displayRef(String ref, String system) {
+  if (system != 'bible' && system != 'commentary') {
+    return ref.replaceAllMapped(
+      RegExp(r'\.?\bhead\d*$'),
+      (m) => m.start == 0 ? 'heading' : ', heading',
+    );
+  }
+  String one(String r) {
+    final parts = r.split('.');
+    return [bookName(parts.first), if (parts.length > 1) parts.skip(1).join(':')].join(' ');
+  }
+
+  final ends = ref.split('-');
+  if (ends.length != 2) return one(ref);
+  final from = ends[0].split('.'), to = ends[1].split('.');
+  var shared = 0;
+  while (shared < to.length - 1 && shared < from.length && from[shared] == to[shared]) {
+    shared++;
+  }
+  return '${one(ends[0])}–${shared == 0 ? one(ends[1]) : to.skip(shared).join(':')}';
+}

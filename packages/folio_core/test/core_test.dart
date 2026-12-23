@@ -268,4 +268,66 @@ void main() {
       expect(checkQuote(p, 'جدایی ها $quote')?.fidelity, fidelity, reason: quote);
     });
   });
+
+  test('morphology codes in words', () {
+    const greek = {
+      'V-2AAI-3S': 'verb, aorist active indicative, 3rd person singular',
+      'V-PAP-NSM': 'verb, present active participle, nominative singular masculine',
+      'V-PAN': 'verb, present active infinitive',
+      'N-DSF': 'noun, dative singular feminine',
+      'P-1GS': 'personal pronoun, 1st person genitive singular',
+      'S-1PNSM': 'possessive pronoun, 1st person of several nominative singular masculine',
+      'A-NSM-C': 'adjective, nominative singular masculine, comparative',
+      'PRT-N': 'particle, negative',
+      'N-PRI': 'proper noun, indeclinable',
+      '3AAI-S--': 'aorist active indicative, 3rd person singular',
+      '-PAPNSM-': 'present active participle, nominative singular masculine',
+    };
+    greek.forEach((code, words) => expect(explainMorphology(code, 'grc'), words));
+    const hebrew = {
+      'Vqp3ms': 'verb, Qal perfect, 3rd person masculine singular',
+      'Ncfsa': 'noun, feminine singular absolute',
+      'Pdxcs': 'pronoun, demonstrative, common singular',
+      'To': 'particle, direct object marker',
+      'R': 'preposition',
+    };
+    hebrew.forEach((code, words) => expect(explainMorphology(code, 'hbo'), words));
+    expect(explainMorphology('Vqp3ms', 'arc'), startsWith('verb, Peal'));
+    for (final odd in ['', 'V', 'V-ZZZ', 'N-DSF-?', '--------']) {
+      expect(explainMorphology(odd, 'grc'), isNull, reason: odd);
+    }
+  });
+
+  test('references for readers', () {
+    expect(displayRef('JHN.1.1', 'bible'), 'John 1:1');
+    expect(displayRef('JHN.1.1-JHN.1.18', 'commentary'), 'John 1:1–18');
+    expect(displayRef('JHN.1.51-JHN.2.1', 'commentary'), 'John 1:51–2:1');
+    expect(displayRef('MAL.4.6-MAT.1.1', 'commentary'), 'Malachi 4:6–Matthew 1:1');
+    expect(displayRef('1.35', 'plain'), '1.35');
+    expect(displayRef('1.head1', 'plain'), '1, heading');
+  });
+
+  test('outline, written words and notes of a passage', () {
+    final b = PackBuilder(info('hbo', references: 'bible'));
+    for (final r in ['GEN.1.1', 'GEN.1.2', 'GEN.2.1', 'EXO.1.1']) {
+      b
+        ..passage(r)
+        ..token('בְּ', after: '')
+        ..token('רֵאשִׁית');
+    }
+    b.annotations.addAll([
+      Annotation('head', 2, 2, {'text': 'h'}),
+      Annotation('note', 2, 2, {'text': 'end of the first'}),
+      Annotation('reading', 3, 5, {'text': 'across'}),
+      Annotation('note', 8, 8, {'text': 'last'}),
+    ]);
+    final p = Pack.open(b.build());
+    expect([for (final s in p.outline) '${s.name}:${s.sections.length}'], ['GEN:2', 'EXO:1']);
+    expect(p.outline.first.sections.last.first, 2);
+    expect(p.writtenWord(3), (2, 4));
+    expect(
+      [for (var i = 0; i < 4; i++) p.annotationsOf(i).map((a) => a.type).join(',')],
+      ['note', 'head,reading', 'reading', 'note'],
+    );
+  });
 }

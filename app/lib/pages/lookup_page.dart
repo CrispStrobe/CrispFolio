@@ -1,0 +1,171 @@
+import 'package:folio_tools/folio_tools.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../data/shelf.dart';
+import '../parts/common.dart';
+import '../parts/entries.dart';
+
+/// A selection from the 48 dictionaries of Wörterbuchnetz.
+const _online = {
+  'DWB': 'Deutsches Wörterbuch (Grimm)',
+  'DWB2': 'Deutsches Wörterbuch (Grimm), new edition',
+  'GWB': 'Goethe-Wörterbuch',
+  'Adelung': 'Adelung, Wörterbuch der Hochdeutschen Mundart',
+  'Campe': 'Campe, Wörterbuch der Deutschen Sprache',
+  'Lexer': 'Lexer, Mittelhochdeutsches Handwörterbuch',
+  'BMZ': 'Benecke, Müller, Zarncke, Mittelhochdeutsches Wörterbuch',
+  'AWB': 'Althochdeutsches Wörterbuch',
+  'FWB': 'Frühneuhochdeutsches Wörterbuch',
+  'DRW': 'Deutsches Rechtswörterbuch',
+  'Kruenitz': 'Krünitz, Oekonomische Encyklopädie',
+  'Meyers': 'Meyers Großes Konversationslexikon',
+  'Idiotikon': 'Schweizerisches Idiotikon',
+};
+
+class LookupPage extends StatefulWidget {
+  const LookupPage({super.key, this.word, this.online = false});
+
+  final String? word;
+  final bool online;
+
+  @override
+  State<LookupPage> createState() => _LookupPageState();
+}
+
+class _LookupPageState extends State<LookupPage> {
+  late final _field = TextEditingController(text: widget.word);
+  late bool _isOnline = widget.online;
+  String _dictionary = 'DWB';
+  Future<List<Json>>? _result;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (widget.word != null && _result == null) _run();
+  }
+
+  @override
+  void dispose() {
+    _field.dispose();
+    super.dispose();
+  }
+
+  void _run() {
+    final word = _field.text.trim();
+    if (word.isEmpty) return;
+    final shelf = ShelfScope.of(context);
+    final answer = _isOnline
+        ? runCommand(shelf, 'woerterbuch', {'word': word, 'dictionary': _dictionary})
+        : runCommand(shelf, 'define', {'word': word});
+    setState(() {
+      _result = answer.then((r) => (r['entries'] as List).cast<Json>());
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
+    final installed = shelf.packs.where((p) => p.references == 'lexicon').toList();
+    final usable = _isOnline || installed.isNotEmpty;
+    return PageFrame(
+      title: 'Dictionaries',
+      children: [
+        SegmentedButton<bool>(
+          segments: const [
+            ButtonSegment(value: false, label: Text('On this device')),
+            ButtonSegment(value: true, label: Text('German, online')),
+          ],
+          selected: {_isOnline},
+          showSelectedIcon: false,
+          onSelectionChanged: (s) => setState(() {
+            _isOnline = s.single;
+            _result = null;
+          }),
+        ),
+        const SizedBox(height: 16),
+        if (_isOnline) ...[
+          DropdownButtonFormField<String>(
+            initialValue: _dictionary,
+            isExpanded: true,
+            decoration: const InputDecoration(labelText: 'Dictionary'),
+            items: [
+              for (final MapEntry(:key, :value) in _online.entries)
+                DropdownMenuItem(
+                  value: key,
+                  child: Text(value, overflow: TextOverflow.ellipsis),
+                ),
+            ],
+            onChanged: (d) {
+              _dictionary = d!;
+              if (_result != null) _run();
+            },
+          ),
+          const SizedBox(height: 12),
+        ],
+        if (usable)
+          TextField(
+            controller: _field,
+            textInputAction: TextInputAction.search,
+            onSubmitted: (_) => _run(),
+            decoration: InputDecoration(
+              labelText: 'Word',
+              helperText: _isOnline
+                  ? 'Headword. Use * for any letters: vernunft*'
+                  : 'Headword or Strong number, with or without accents: λογος, G3056',
+              helperMaxLines: 2,
+              suffixIcon: IconButton(
+                tooltip: 'Look up',
+                icon: const Icon(Icons.search),
+                onPressed: _run,
+              ),
+            ),
+          )
+        else
+          const Message(
+            'No dictionary installed yet. You can download Greek, Hebrew and Bible dictionaries '
+            'under Texts.',
+          ),
+        if (_result case final result?)
+          Later<List<Json>>(
+            key: ObjectKey(result),
+            result,
+            explain: explain,
+            (entries) => entries.isEmpty
+                ? const Message('Nothing found. Try the basic form of the word.')
+                : _isOnline
+                ? Column(children: [for (final e in entries) _OnlineEntry(e)])
+                : Entries(entries),
+          ),
+        if (_isOnline)
+          const Credit(
+            'Wörterbuchnetz, Trier Center for Digital Humanities. The word you look up is sent '
+            'there. Articles open in the browser.',
+          ),
+      ],
+    );
+  }
+}
+
+class _OnlineEntry extends StatelessWidget {
+  const _OnlineEntry(this.entry);
+
+  final Json entry;
+
+  @override
+  Widget build(BuildContext context) {
+    final details = [?entry['grammar'], ?entry['place']].join(' · ');
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text('${entry['headword']}'),
+      subtitle: details.isEmpty ? null : Text(details),
+      trailing: const Icon(Icons.open_in_new, semanticLabel: 'Opens in the browser'),
+      onTap: () async {
+        final link = Uri.tryParse('${entry['link']}');
+        // The address comes from a server: open nothing but its own pages.
+        if (link == null || link.scheme != 'https' || link.host != 'woerterbuchnetz.de') return;
+        await launchUrl(link, mode: LaunchMode.externalApplication);
+      },
+    );
+  }
+}

@@ -12,7 +12,10 @@ typedef Fetch = Future<String> Function(Uri address);
 
 /// A text the tools can download and turn into a pack.
 class CatalogueEntry {
-  CatalogueEntry(this.info, this._build);
+  CatalogueEntry(this.megabytes, this.info, this._build);
+
+  /// Rough size of the download.
+  final int megabytes;
 
   /// Creates a fresh description, because each build records its own revision.
   final PackInfo Function() info;
@@ -46,9 +49,70 @@ const _cherith = 'Glosses © Cherith Analytics, by Andi Wu, CC BY 4.0';
 const _step =
     'Data created by www.STEPBible.org based on work at Tyndale House Cambridge, CC BY 4.0';
 
+/// Files of nathans/lxx-swete and the names of the same books in
+/// QuantForgeSoftware/lxx, which numbers them in this order.
+const _swete = {
+  '01.Genesis': 'Gen',
+  '02.Exodus': 'Exod',
+  '03.Leviticus': 'Lev',
+  '04.Numeri': 'Num',
+  '05.Deuteronomium': 'Deut',
+  '06.Josue': 'Josh',
+  '08.Judices': 'Judg',
+  '10.Ruth': 'Ruth',
+  '11.Regnorum_I': '1Kgdms',
+  '12.Regnorum_II': '2Kgdms',
+  '13.Regnorum_III': '3Kgdms',
+  '14.Regnorum_IV': '4Kgdms',
+  '15.Paralipomenon_I': '1Chr',
+  '16.Paralipomenon_II': '2Chr',
+  '17.Esdras_A': '1Esd',
+  '18.Esdras_B': '2Esd',
+  '19.Esther': 'Esth',
+  '20.Judith': 'Jdt',
+  '21.Tobias': 'Tob',
+  '23.Machabaeorum_i': '1Macc',
+  '24.Machabaeorum_ii': '2Macc',
+  '25.Machabaeorum_iii': '3Macc',
+  '26.Machabaeorum_iv': '4Macc',
+  '27.Psalmi': 'Ps',
+  '28.Odae': 'Odes',
+  '29.Proverbia': 'Prov',
+  '31.Canticum': 'Song',
+  '32.Job': 'Job',
+  '33.Sapientia_Salomonis': 'Wis',
+  '34.Ecclesiasticus': 'Sir',
+  '35.Psalmi_Salomonis': 'PssSol',
+  '36.Osee': 'Hos',
+  '37.Amos': 'Amos',
+  '38.Michaeas': 'Mic',
+  '39.Joel': 'Joel',
+  '40.Abdias': 'Obad',
+  '41.Jonas': 'Jonah',
+  '42.Nahum': 'Nah',
+  '43.Habacuc': 'Hab',
+  '44.Sophonias': 'Zeph',
+  '45.Aggaeus': 'Hag',
+  '46.Zacharias': 'Zech',
+  '47.Malachias': 'Mal',
+  '48.Isaias': 'Isa',
+  '49.Jeremias': 'Jer',
+  '50.Baruch': 'Bar',
+  '51.Threni_seu_Lamentationes': 'Lam',
+  '52.Epistula_Jeremiae': 'EpJer',
+  '53.Ezechiel': 'Ezek',
+  '54.Susanna_translatio_Graeca': 'Sus',
+  '55.Susanna_Theodotionis_versio': 'SusTh',
+  '56.Daniel_translatio_Graeca': 'Dan',
+  '57.Daniel_Theodotionis_versio': 'DanTh',
+  '58.Bel_et_Draco_translatio_Graeca': 'Bel',
+  '59.Bel_et_Draco_Theodotionis_versio': 'BelTh',
+};
+
 /// Texts and dictionaries whose terms have been reviewed for download.
 final List<CatalogueEntry> catalogue = [
   CatalogueEntry(
+    21,
     () => PackInfo(
       id: 'sblgnt',
       title: 'Novum Testamentum Graece',
@@ -71,6 +135,7 @@ final List<CatalogueEntry> catalogue = [
     ),
   ),
   CatalogueEntry(
+    84,
     () => PackInfo(
       id: 'wlc',
       title: 'Biblia Hebraica',
@@ -101,6 +166,7 @@ final List<CatalogueEntry> catalogue = [
     ),
   ),
   CatalogueEntry(
+    58,
     () => PackInfo(
       id: 'lxx-swete',
       title: 'Septuaginta',
@@ -108,27 +174,35 @@ final List<CatalogueEntry> catalogue = [
       language: 'grc',
       licence: Licence.parse('CC-BY-SA-4.0'),
       attribution:
-          'Swete, transcribed by the First1KGreek Project, CC BY-SA 4.0. Morphology: QuantForgeSoftware/lxx with Morpheus, CC BY-SA 4.0',
-      source: 'https://github.com/QuantForgeSoftware/lxx',
+          'Swete, transcribed by the Open Greek and Latin Project (First1KGreek), prepared by nathans/lxx-swete, CC BY-SA 4.0. '
+          'Morphology: QuantForgeSoftware/lxx with Morpheus, CC BY-SA 4.0',
+      source: 'https://github.com/nathans/lxx-swete',
       references: 'bible',
       notes: const [
-        'Morphology is automatic and not checked by hand; `guess:yes` finds words without a real analysis.',
+        'Morphology is automatic and not checked by hand; `guess:yes` finds words without an analysis of their own.',
         'The text has remaining recognition errors.',
-        'Chapter and verse numbers follow Swete and can differ from the Hebrew, above all in Psalms and Jeremiah.',
+        'Ecclesiastes is missing in the transcription.',
+        'Chapter and verse numbers follow Swete and can differ from the Hebrew, above all in Psalms and Jeremiah. Titles of psalms are verse 0.',
       ],
     ),
     (info, fetch) async {
-      const base = 'QuantForgeSoftware/lxx/main/data';
-      final books = await fetch(_raw('$base/books.tsv'));
-      final names = [
-        for (final line in books.split('\n').skip(1))
-          if (line.split('\t') case [final code, final abbr, ...])
-            _raw('$base/morph-morpheus/${code.padLeft(3, '0')}-$abbr.txt'),
-      ];
-      return importLxx(books, await _all(names, fetch), info);
+      final names = _swete.keys.toList();
+      final files = await _all([
+        for (final n in names) _raw('nathans/lxx-swete/master/data/$n.txt'),
+        for (final (i, n) in names.indexed)
+          _raw(
+            'QuantForgeSoftware/lxx/main/data/morph-morpheus/'
+            '${'${i + 1}'.padLeft(3, '0')}-${_swete[n]}.txt',
+          ),
+      ], fetch);
+      return importLxx([
+        for (final (i, n) in names.indexed)
+          (name: _swete[n]!, text: files[i], analysis: files[names.length + i]),
+      ], info);
     },
   ),
   _stepLexicon(
+    5,
     'tbesg',
     'Brief lexicon of biblical Greek',
     'Translators Brief lexicon of Extended Strongs for Greek, based on Abbott-Smith',
@@ -138,6 +212,7 @@ final List<CatalogueEntry> catalogue = [
   // STEPBible's brief Hebrew lexicon (TBESH) is left out on purpose: its
   // definitions come from Online Bible, whose permission it says is needed.
   CatalogueEntry(
+    5,
     () => PackInfo(
       id: 'bdb',
       title: 'Hebrew and English Lexicon (Brown, Driver, Briggs)',
@@ -163,6 +238,7 @@ final List<CatalogueEntry> catalogue = [
     },
   ),
   _stepLexicon(
+    24,
     'lsj',
     'Greek-English Lexicon (Liddell, Scott, Jones)',
     'Translators Formatted full LSJ Bible lexicon: the full articles for biblical words',
@@ -170,6 +246,7 @@ final List<CatalogueEntry> catalogue = [
     'TFLSJ  0-5624 - Translators Formatted full LSJ Bible lexicon - STEPBible.org CC BY.txt',
   ),
   CatalogueEntry(
+    22,
     () => PackInfo(
       id: 'aquifer-dictionary',
       title: 'Aquifer Open Bible Dictionary',
@@ -185,6 +262,7 @@ final List<CatalogueEntry> catalogue = [
     ]),
   ),
   CatalogueEntry(
+    28,
     () => PackInfo(
       id: 'aquifer-notes',
       title: 'Aquifer Open Study Notes',
@@ -199,6 +277,7 @@ final List<CatalogueEntry> catalogue = [
         _aquifer(info, fetch, 'AquiferOpenStudyNotes', [for (var i = 1; i <= 66; i++) _two(i)]),
   ),
   CatalogueEntry(
+    7,
     () => PackInfo(
       id: 'masnavi-1',
       title: 'Masnavi-ye Maʿnavi, book 1',
@@ -219,6 +298,7 @@ final List<CatalogueEntry> catalogue = [
     },
   ),
   CatalogueEntry(
+    1,
     () => PackInfo(
       id: 'munqidh',
       title: 'al-Munqidh min al-ḍalāl',
@@ -242,12 +322,14 @@ final List<CatalogueEntry> catalogue = [
 ];
 
 CatalogueEntry _stepLexicon(
+  int megabytes,
   String id,
   String title,
   String edition,
   String language,
   String file,
 ) => CatalogueEntry(
+  megabytes,
   () => PackInfo(
     id: id,
     title: title,

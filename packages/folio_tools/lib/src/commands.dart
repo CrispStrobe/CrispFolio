@@ -214,7 +214,12 @@ final List<Command> commands = [
                 ' (${r['same']} of ${r['words']} words)',
             '${r['passage']}',
             for (final d in _list(r, 'differences'))
-              '  ${d['quoted'] == '' ? '(missing)' : d['quoted']} → ${d['text'] == '' ? '(not in the text)' : d['text']}',
+              if (r['fidelity'] == 'spelling' || d['spelling'] != true)
+                '  ${d['quoted'] == '' ? '(missing)' : d['quoted']} → ${d['text'] == '' ? '(not in the text)' : d['text']}',
+            if (r['fidelity'] == 'different')
+              if (_list(r, 'differences').where((d) => d['spelling'] == true).length case final n
+                  when n > 0)
+                '  $n more differ only in spelling',
             _credit(r),
           ].join('\n'),
   ),
@@ -271,13 +276,12 @@ Future<Json> _read(Library library, Json a) async {
           'page': ?_page(pack, p),
           'text': pack.passageText(p),
           'annotations': [
-            for (final n in pack.annotations)
-              if (n.type != 'page' && _touches(pack, n, p))
-                {
-                  'type': n.type,
-                  if (n.end > n.start) 'on': pack.text(n.start, n.end),
-                  'data': n.data,
-                },
+            for (final n in pack.annotationsOf(p))
+              {
+                'type': n.type,
+                if (n.end > n.start) 'on': pack.text(n.start, n.end),
+                'data': n.data,
+              },
           ],
         },
     ],
@@ -288,27 +292,13 @@ Future<Json> _read(Library library, Json a) async {
 String? _page(Pack pack, int passage) =>
     pack.start(passage) < pack.end(passage) ? pack.page(pack.start(passage)) : null;
 
-bool _touches(Pack pack, Annotation n, int passage) {
-  final start = pack.start(passage), end = pack.end(passage);
-  if (n.end > n.start) return n.start < end && n.end > start;
-  // A note after the last word stands at the end of its passage. The next
-  // passage starts there too, so points go to the passage before unless they
-  // are headings.
-  return n.type == 'head' ? n.start == start : n.start > start && n.start <= end;
-}
-
 Future<Json> _search(Library library, Json a) async {
   final pack = await library.open(a['text'] as String);
   final Query query;
   try {
-    query = Query.parse(a['query'] as String);
+    query = Query.parse(a['query'] as String)..checkLayers(pack);
   } on FormatException catch (e) {
     throw UserError(e.message);
-  }
-  for (final layer in query.layers) {
-    if (pack.layer(layer) == null) {
-      throw UserError('${pack.info.id} has no "$layer". It has: ${pack.searchLayers.join(', ')}');
-    }
   }
   var hits = query.run(pack);
   if (a['within'] case final String within) {
@@ -358,9 +348,20 @@ Future<Json> _word(Library library, Json a) async {
   final words = [
     for (final p in _find(pack, a['ref'] as String).take(20))
       for (var t = pack.start(p); t < pack.end(p); t++)
-        if (only == null || pack.layer('form')!.value(t) == only) pack.token(t),
+        if (only == null || pack.layer('form')!.value(t) == only) _analysis(pack, t),
   ];
   return {'source': _source(pack.info), 'words': words};
+}
+
+Json _analysis(Pack pack, int token) {
+  final values = pack.token(token);
+  final morph = values['morph'];
+  return {
+    ...values,
+    'meaning': ?(morph == null
+        ? null
+        : explainMorphology(morph, values['lang'] ?? pack.info.language)),
+  };
 }
 
 Future<Json> _define(Library library, Json a) async {
@@ -484,12 +485,20 @@ Future<Json> _quote(Library library, Json a) async {
     'found': true,
     'source': _source(where.info),
     'ref': first == last ? where.refs[first] : '${where.refs[first]}-${where.refs[last]}',
+    'start': where.refs[first],
     'fidelity': best.fidelity.name,
     'same': best.same,
     'words': best.total,
     'passage': where.text(best.start, best.end),
     'differences': [
-      for (final d in best.differences) {'quoted': d.quoted, 'text': d.text},
+      for (final d in best.differences)
+        {
+          'quoted': d.quoted,
+          'text': d.text,
+          // The same word with other accents, capitals or letters.
+          if (fold(d.quoted, where.info.language) == fold(d.text, where.info.language))
+            'spelling': true,
+        },
     ],
   };
 }

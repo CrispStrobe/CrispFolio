@@ -3,6 +3,7 @@ library;
 
 export 'src/fold.dart';
 export 'src/licence.dart';
+export 'src/morphology.dart';
 export 'src/pack.dart';
 export 'src/query.dart';
 export 'src/quote.dart';

@@ -1,0 +1,219 @@
+import 'package:crispfolio/data/shelf.dart';
+import 'package:crispfolio/data/storage.dart';
+import 'package:crispfolio/main.dart';
+import 'package:crispfolio/parts/passage_text.dart';
+import 'package:flutter/semantics.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:material_ui/material_ui.dart';
+
+PackInfo info(String id, String language, String references) => PackInfo(
+  id: id,
+  title: 'Title of $id',
+  language: language,
+  licence: Licence.parse('CC-BY-4.0'),
+  attribution: 'Credit of $id',
+  source: 'none',
+  references: references,
+);
+
+const _head = 'ref\ttext\tafter\tlemma\tstrong\tmorph\tgloss';
+
+ImportResult greek() => importMacula([
+  _head,
+  'JHN 1:1!1\tἘν\t \tἐν\t1722\tPREP\tIn',
+  'JHN 1:1!2\tἀρχῇ\t \tἀρχή\t746\tN-DSF\tbeginning',
+  for (var v = 2; v < 80; v++) 'JHN 1:$v!1\tλόγος\t.\tλόγος\t3056\tN-NSM\tword',
+  'JHN 2:1!1\tγάμος\t.\tγάμος\t1062\tN-NSM\twedding',
+], info('gnt', 'grc', 'bible'));
+
+ImportResult latin() => importMacula([
+  _head,
+  'JHN 1:1!1\tprincipio\t.\tprincipium\t\t\t',
+], info('vulgate', 'la', 'bible'));
+
+ImportResult lexicon() => importStepLexicon(
+  'G0746\tG0746 =\tG0746\tἀρχή\tarchē\tG:N-F\tbeginning\torigin, first cause',
+  info('lex', 'grc', 'lexicon'),
+);
+
+Future<Shelf> shelfWith(List<ImportResult> texts, {Storage? storage}) async {
+  final shelf = Shelf(storage ?? MemoryStorage());
+  await shelf.load();
+  for (final t in texts) {
+    await shelf.add(t.pack.build());
+  }
+  return shelf;
+}
+
+Future<void> show(WidgetTester tester, Shelf shelf, Size size) async {
+  tester.view
+    ..physicalSize = size
+    ..devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(FolioApp(shelf: shelf));
+  await tester.pumpAndSettle();
+}
+
+/// Taps [word] where it is drawn.
+Future<void> tapWord(WidgetTester tester, String word) async {
+  final text = find.byWidgetPredicate(
+    (w) => w is PassageText && w.pack.text(w.from, w.to).contains(word),
+  );
+  final paragraph = find.descendant(of: text.first, matching: find.byType(RichText)).first;
+  await tester.tapOnText(find.textRange.ofSubstring(word, descendentOf: paragraph));
+  await tester.pumpAndSettle();
+}
+
+const phone = Size(390, 844), desktop = Size(1280, 850);
+
+void main() {
+  test('the shelf keeps texts, places and settings', () async {
+    final storage = MemoryStorage();
+    final shelf = await shelfWith([greek()], storage: storage);
+    shelf
+      ..textSize = 25
+      ..places['gnt'] = 'JHN.2.1';
+    await shelf.saveSettings();
+
+    final again = Shelf(storage);
+    await again.load();
+    expect(again.items.single.incipit, 'Ἐν ἀρχῇ');
+    expect([again.textSize, again.places['gnt']], [25, 'JHN.2.1']);
+    expect((await again.open('gnt')).passageCount, 80);
+
+    await again.remove('gnt');
+    expect(storage.files.keys, isNot(contains('gnt.folio')));
+    await expectLater(again.open('gnt'), throwsA(isA<UserError>()));
+  });
+
+  test('a failed download leaves nothing behind and can be repeated', () async {
+    var tries = 0;
+    final shelf = Shelf(
+      MemoryStorage(),
+      downloader: (id, onBytes) async {
+        onBytes(10);
+        if (tries++ == 0) throw UserError('offline');
+        return (bytes: greek().pack.build(), warnings: const <String, int>{});
+      },
+    );
+    await expectLater(shelf.install(catalogue.first), throwsA(isA<UserError>()));
+    expect([shelf.items.length, shelf.downloads.length], [0, 0]);
+    await shelf.install(catalogue.first);
+    expect(shelf.items, hasLength(1));
+  });
+
+  for (final size in [phone, desktop]) {
+    testWidgets('read, explain a word, find its forms ($size)', (tester) async {
+      await show(tester, await shelfWith([greek(), lexicon()]), size);
+      await tester.tap(find.text('Title of gnt'));
+      await tester.pumpAndSettle();
+      expect(find.text('John 1'), findsOneWidget);
+
+      await tapWord(tester, 'ἀρχῇ');
+      expect(find.text('noun, dative singular feminine (N-DSF)'), findsOneWidget);
+      expect(find.textContaining('origin, first cause'), findsOneWidget);
+
+      await tester.tap(find.text('Find all forms in this text'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Found in 1 passage,'), findsOneWidget);
+    });
+  }
+
+  testWidgets('go to a place, and continue there next time', (tester) async {
+    final shelf = await shelfWith([greek()]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of gnt'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('John 1:1'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Joh 9,9');
+    await tester.testTextInput.receiveAction(TextInputAction.go);
+    await tester.pumpAndSettle();
+    expect(find.text('"Joh 9,9" is not in this text'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Joh 1,50');
+    await tester.testTextInput.receiveAction(TextInputAction.go);
+    await tester.pumpAndSettle();
+    expect(find.text('John 1:50'), findsOneWidget);
+
+    // Backwards from the place jumped to.
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, 300));
+    await tester.pumpAndSettle();
+    expect(shelf.places['gnt'], startsWith('JHN.1.4'));
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Continue at John 1:4'), findsOneWidget);
+  });
+
+  testWidgets('another edition stands beside the text', (tester) async {
+    final shelf = await shelfWith([greek(), latin()]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of gnt'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PopupMenuItem<String>), findsNWidgets(2));
+    await tester.tap(
+      find.byWidgetPredicate((w) => w is PopupMenuItem<String> && w.value == 'vulgate'),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('principio.', findRichText: true), findsOneWidget);
+    expect(shelf.beside, {'gnt': 'vulgate'});
+  });
+
+  testWidgets('a text without the same books is not put beside', (tester) async {
+    final genesis = importMacula([
+      _head,
+      'GEN 1:1!1\tprincipio\t.\t\t\t\t',
+    ], info('gen', 'la', 'bible'));
+    final shelf = await shelfWith([greek(), genesis]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of gnt'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuItem<String> && w.value == 'gen'));
+    await tester.pumpAndSettle();
+    expect(find.text('Title of gen contains none of these passages'), findsOneWidget);
+    expect(shelf.beside, isEmpty);
+  });
+
+  testWidgets('a quotation is checked', (tester) async {
+    await show(tester, await shelfWith([greek()]), phone);
+    await tester.tap(find.text('Quotations'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'εν αρχη');
+    await tester.tap(find.text('Check the quotation'));
+    await tester.pumpAndSettle();
+    expect(find.text('The same words, spelled differently'), findsOneWidget);
+    expect(find.text('John 1:1, Title of gnt'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'εν τελει λογος λογος');
+    await tester.tap(find.text('Check the quotation'));
+    await tester.pumpAndSettle();
+    expect(find.text('τελει'), findsOneWidget);
+    expect(find.text('3 more words differ only in accents or spelling.'), findsOneWidget);
+  });
+
+  testWidgets('works with large text and screen readers', (tester) async {
+    final handle = tester.ensureSemantics();
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    await show(tester, await shelfWith([greek(), lexicon()]), phone);
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    await tester.tap(find.text('Title of gnt'));
+    await tester.pumpAndSettle();
+    tester
+        .getSemantics(find.bySemanticsLabel('Details of John 1:1').first)
+        .owner!
+        .performAction(
+          tester.getSemantics(find.bySemanticsLabel('Details of John 1:1').first).id,
+          SemanticsAction.tap,
+        );
+    await tester.pumpAndSettle();
+    expect(find.text('Word by word'), findsOneWidget);
+    handle.dispose();
+  });
+}

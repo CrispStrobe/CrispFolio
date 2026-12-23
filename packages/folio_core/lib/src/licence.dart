@@ -21,7 +21,8 @@ class Licence {
   final bool shareAlike;
   final bool nonCommercial;
 
-  static const _known = [
+  /// Every licence that has been reviewed.
+  static const known = [
     Licence('CC0-1.0', Distribution.bundle),
     Licence('LicenseRef-Public-Domain', Distribution.bundle),
     Licence('CC-BY-3.0', Distribution.download),
@@ -35,10 +36,10 @@ class Licence {
 
   /// Throws for a licence nobody has reviewed, so that an importer cannot
   /// quietly produce a pack with unclear rights.
-  static Licence parse(String id) => _known.firstWhere(
+  static Licence parse(String id) => known.firstWhere(
     (l) => l.id.toLowerCase() == id.toLowerCase(),
     orElse: () => throw FormatException(
-      'Unreviewed licence "$id". Known: ${_known.map((l) => l.id).join(', ')}',
+      'Unreviewed licence "$id". Known: ${known.map((l) => l.id).join(', ')}',
     ),
   );
 }

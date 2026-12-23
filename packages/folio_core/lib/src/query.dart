@@ -34,6 +34,18 @@ class Query {
           for (final t in w.tests) ?t.layer,
   };
 
+  /// Throws if the query names a layer that [pack] does not have. Without
+  /// this, such a query would find nothing and look like a real answer.
+  void checkLayers(Pack pack) {
+    for (final layer in layers) {
+      if (!pack.searchLayers.contains(layer)) {
+        throw FormatException(
+          '${pack.info.id} has no "$layer". It has: ${pack.searchLayers.join(', ')}',
+        );
+      }
+    }
+  }
+
   /// All matching passages in text order.
   List<Hit> run(Pack pack) {
     // Start with the rarest part. The others then only matter in the passages

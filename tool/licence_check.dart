@@ -17,35 +17,41 @@ const _allowed = {
   'MPL-2.0': ['Mozilla Public License', '2.0'],
 };
 
+/// The font files of the app, with their licence beside them.
+const _fonts = 'app/assets/fonts/';
+
 void main() {
   final problems = <String>[];
+  final seen = <String, int>{};
+  final checked = <Uri>{};
+  void check(File config) {
+    final packages =
+        (jsonDecode(config.readAsStringSync()) as Map<String, Object?>)['packages']
+            as List<Object?>;
+    for (final p in packages.cast<Map<String, Object?>>()) {
+      final root = config.absolute.uri.resolve('${p['rootUri']}/');
+      if (root.path.startsWith(Directory.current.absolute.uri.path)) continue; // our own
+      if (!checked.add(root)) continue;
+      final licence = _licence(root);
+      if (licence == null) {
+        problems.add('${p['name']}: no licence on the list');
+      } else {
+        seen.update(licence, (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
+  }
+
   final config = File('.dart_tool/package_config.json');
   if (!config.existsSync()) {
     stderr.writeln('Run "dart pub get" in the root folder first.');
     exit(2);
   }
-  final packages =
-      (jsonDecode(config.readAsStringSync()) as Map<String, Object?>)['packages'] as List<Object?>;
-  final seen = <String, int>{};
-  for (final p in packages.cast<Map<String, Object?>>()) {
-    final name = p['name'] as String;
-    final root = config.absolute.uri.resolve('${p['rootUri']}/');
-    if (root.path.startsWith(Directory.current.absolute.uri.path)) continue; // our own
-    final file = [
-      'LICENSE',
-      'LICENSE.md',
-      'LICENSE.txt',
-      'COPYING',
-    ].map((f) => File.fromUri(root.resolve(f))).where((f) => f.existsSync()).firstOrNull;
-    final text = file?.readAsStringSync().replaceAll(RegExp(r'\s+'), ' ') ?? '';
-    final licence = _allowed.entries
-        .where((e) => e.value.every((w) => text.toLowerCase().contains(w.toLowerCase())))
-        .firstOrNull;
-    if (licence == null || RegExp('GNU (AFFERO |LESSER )?GENERAL PUBLIC').hasMatch(text)) {
-      problems.add('$name: ${file == null ? 'no licence file' : 'licence not on the list'}');
-    } else {
-      seen.update(licence.key, (n) => n + 1, ifAbsent: () => 1);
-    }
+  check(config);
+  final app = File('app/.dart_tool/package_config.json');
+  if (app.existsSync()) {
+    check(app);
+  } else {
+    stdout.writeln('App not checked: run "flutter pub get" in app/ first.');
   }
 
   final tracked = Process.runSync('git', ['ls-files', '-co', '--exclude-standard']);
@@ -53,7 +59,7 @@ void main() {
   for (final path in const LineSplitter().convert(tracked.stdout as String)) {
     final file = File(path);
     if (path.endsWith('.folio')) problems.add('$path: packs are not kept in the repository');
-    if (file.existsSync() && file.lengthSync() > 512 * 1024) {
+    if (file.existsSync() && file.lengthSync() > 512 * 1024 && !path.startsWith(_fonts)) {
       problems.add('$path: over 512 KB, so probably data');
     }
   }
@@ -61,4 +67,24 @@ void main() {
   stdout.writeln('Packages: ${seen.entries.map((e) => '${e.value} ${e.key}').join(', ')}');
   problems.forEach(stderr.writeln);
   if (problems.isNotEmpty) exit(1);
+}
+
+/// The licence of the package in [root]. Packages of the Flutter SDK share the
+/// one at its top.
+String? _licence(Uri root) {
+  final sdk = root.path.indexOf('/flutter/packages/');
+  final folders = [root, if (sdk >= 0) root.replace(path: root.path.substring(0, sdk + 9))];
+  for (final folder in folders) {
+    for (final name in const ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'COPYING']) {
+      final file = File.fromUri(folder.resolve(name));
+      if (!file.existsSync()) continue;
+      final text = file.readAsStringSync().replaceAll(RegExp(r'\s+'), ' ').toLowerCase();
+      if (RegExp('gnu (affero |lesser )?general public').hasMatch(text)) return null;
+      return _allowed.entries
+          .where((e) => e.value.every((w) => text.contains(w.toLowerCase())))
+          .firstOrNull
+          ?.key;
+    }
+  }
+  return null;
 }
