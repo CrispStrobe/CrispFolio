@@ -386,4 +386,10 @@ void main() {
       expect(() => Query.parse(wrong), throwsFormatException, reason: wrong);
     }
   });
+
+  test('licences have readable names', () {
+    expect(Licence.parse('CC-BY-NC-SA-4.0').name, 'CC BY-NC-SA 4.0');
+    expect(Licence.parse('CC-BY-4.0').name, 'CC BY 4.0');
+    expect(Licence.parse('LicenseRef-Public-Domain').name, 'Public Domain');
+  });
 }

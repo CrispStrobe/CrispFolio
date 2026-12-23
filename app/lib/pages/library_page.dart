@@ -215,7 +215,7 @@ Future<void> showAbout(BuildContext context, PackInfo info, {int? words}) => sho
             children: [
               if (info.author case final a?) line('Author', a),
               if (info.edition case final e?) line('Edition', e),
-              line('Licence', info.licence.id),
+              line('Licence', info.licence.name),
               line('Credit', info.attribution),
               line('Source', info.source),
               if (words != null) line('Words', '$words'),
@@ -248,7 +248,7 @@ class _OfferTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (_describe(info).isNotEmpty) Text(_describe(info)),
-          Text('${info.licence.id} · ${entry.megabytes} MB'),
+          Text('${info.licence.name} · ${entry.megabytes} MB'),
           if (received != null) ...[
             const SizedBox(height: 8),
             // The size is approximate, so the end of it is left open.

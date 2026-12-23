@@ -17,6 +17,13 @@ class Licence {
 
   /// SPDX identifier, or `LicenseRef-...` where SPDX has none.
   final String id;
+
+  /// [id] for people: `CC BY 4.0`, `Public Domain`.
+  String get name => id
+      .replaceFirst('LicenseRef-', '')
+      .replaceAll('-', ' ')
+      .replaceAllMapped(RegExp(' (NC|ND|SA)'), (m) => '-${m[1]}');
+
   final Distribution distribution;
   final bool shareAlike;
   final bool nonCommercial;

@@ -139,7 +139,7 @@ class _SearchPageState extends State<SearchPage> {
                           selected: _byRelevance,
                           onSelected: (on) => setState(() => _byRelevance = on),
                         ),
-                        OutlinedButton(onPressed: _showStatistics, child: const Text('Statistics')),
+                        TextButton(onPressed: _showStatistics, child: const Text('Statistics')),
                       ],
                     ),
                   ),

@@ -215,11 +215,7 @@ class _ImportPageState extends State<ImportPage> {
                   items: [
                     const DropdownMenuItem(value: _ownUse, child: Text('Unknown, for my own use')),
                     for (final l in Licence.known)
-                      if (l.id != _ownUse)
-                        DropdownMenuItem(
-                          value: l.id,
-                          child: Text(l.id.replaceFirst('LicenseRef-', '').replaceAll('-', ' ')),
-                        ),
+                      if (l.id != _ownUse) DropdownMenuItem(value: l.id, child: Text(l.name)),
                   ],
                   onChanged: (v) => _licence = v!,
                 ),
