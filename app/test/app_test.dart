@@ -657,6 +657,7 @@ void main() {
     final shelf = await shelfWith([
       importPlain('Nox erat in terra.\n\nFiat lux et facta est.', info('la', 'la', 'plain')),
       importPlain('Die Nacht war kalt.\n\nEs werde Licht im Haus.', info('de', 'de', 'plain')),
+      importPlain('Es werde Licht.', info('la-de-machine', 'de', 'plain')),
     ]);
     await show(tester, shelf, desktop);
     Navigator.of(tester.element(find.byType(Scaffold).first))
@@ -665,12 +666,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Download the model').first);
     await tester.pumpAndSettle();
+    // Machine translations are not worth searching.
+    expect(find.text('Prepare'), findsNWidgets(2));
+    // What was asked before is searched for as soon as a text is ready.
+    await tester.enterText(find.byType(TextField), 'Licht');
     await tester.tap(find.text('Prepare').first);
     await tester.pumpAndSettle();
     expect(find.text('Ready'), findsOneWidget);
-    await tester.enterText(find.byType(TextField), 'Licht');
-    await tester.testTextInput.receiveAction(TextInputAction.search);
-    await tester.pumpAndSettle();
     expect(find.textContaining('Fiat lux', findRichText: true), findsOneWidget);
     // Removing a text also removes what was prepared.
     expect(shelf.prepared.keys, ['la']);

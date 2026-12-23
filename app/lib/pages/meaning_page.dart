@@ -70,7 +70,7 @@ class _MeaningPageState extends State<MeaningPage> {
   }
 
   Future<_Found> _look(Meaning what) async {
-    // Lets the page show that it is working: browsers do everything in one thread.
+    // Lets the page show first that it is working.
     await Future<void>.delayed(const Duration(milliseconds: 50));
     final out = <({Pack pack, List<MeaningHit> hits})>[];
     for (final info in _shelf.packs) {
@@ -98,7 +98,7 @@ class _MeaningPageState extends State<MeaningPage> {
     final pack = widget.pack, theme = Theme.of(context).textTheme;
     final texts = [
       for (final i in _shelf.items)
-        if (isText(i.info)) i.info,
+        if (isText(i.info) && !Shelf.isMachine(i.info.id)) i.info,
     ];
     final ready = meaningModels.any((m) => _shelf.installedModels.contains(m.id));
     return PageFrame(
@@ -169,7 +169,10 @@ class _MeaningPageState extends State<MeaningPage> {
               _shelf.prepared[info.id],
               working: _shelf.preparing == info.id,
               onPrepare: ready && _shelf.preparing == null
-                  ? () => _try(() => _shelf.prepare(info.id))
+                  ? () => _try(() async {
+                      await _shelf.prepare(info.id);
+                      if (mounted) _search();
+                    })
                   : null,
             ),
       ],
