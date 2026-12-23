@@ -123,6 +123,7 @@ class CorpusImport {
     this.codes,
     this.prefix = '',
     this.again = false,
+    this.replace = true,
   });
 
   final Library library;
@@ -136,6 +137,22 @@ class CorpusImport {
 
   /// Whether to import files that have not changed.
   final bool again;
+
+  /// Whether a file takes the place of the text made from a file of the same
+  /// name before. Otherwise both stay.
+  final bool replace;
+
+  /// The text that [file] would replace.
+  PackInfo? earlier(UserFile file) {
+    final own = manifest[_path(file.name)] ?? const {};
+    final there = _ids[_base(_path(file.name), own)];
+    return there?.source == (own['source'] ?? facts['source'] ?? _path(file.name)) ? there : null;
+  }
+
+  String _base(String name, Map<String, String> own) =>
+      own['id'] ??
+      facts['id'] ??
+      idFrom('$prefix${name.split('/').last.replaceFirst(RegExp(r'\.[^.]*$'), '')}');
 
   late final _ids = {for (final p in library.packs) p.id: p};
   final _taken = <String>{};
@@ -155,8 +172,7 @@ class CorpusImport {
   Imported _add(UserFile file) {
     final name = _path(file.name), short = name.split('/').last;
     final own = manifest[name] ?? manifest[short] ?? const {};
-    final base =
-        own['id'] ?? facts['id'] ?? idFrom('$prefix${short.replaceFirst(RegExp(r'\.[^.]*$'), '')}');
+    final base = _base(name, own);
     if (!RegExp(r'^[a-z0-9][a-z0-9._-]*$').hasMatch(base)) {
       throw UserError('"$base" is not an id: use a-z, 0-9, "-", "_" and "."');
     }
@@ -220,7 +236,7 @@ class CorpusImport {
 
     final id = _free(
       base,
-      fixed: known.containsKey('id') || _ids[base]?.source == (known['source'] ?? name),
+      fixed: known.containsKey('id') || replace && _ids[base]?.source == (known['source'] ?? name),
     );
     final packs = <Uint8List>[];
     void keep(ImportResult result) {

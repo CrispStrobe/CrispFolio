@@ -472,7 +472,7 @@ void main() {
     await tester.tap(find.text('Translate on this device'));
     await tester.pumpAndSettle();
     // Back in the text, with the translation of chapter 1 beside it.
-    final id = Shelf.machineId('gnt', 'de');
+    final id = machineId('gnt', 'de');
     final made = await shelf.open(id);
     expect(made.passageCount, 79);
     expect(made.passageText(0), 'Wort Wort');

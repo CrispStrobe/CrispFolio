@@ -8,6 +8,7 @@ import '../parts/common.dart';
 import '../parts/hits.dart';
 import '../parts/offers.dart';
 import '../theme.dart';
+import 'export_page.dart';
 import 'import_page.dart';
 import 'reader_page.dart';
 
@@ -37,7 +38,7 @@ class LibraryPage extends StatelessWidget {
               Navigator.of(context)
                   .push(MaterialPageRoute<void>(builder: (_) => const ImportPage())),
           icon: const Icon(Icons.file_open_outlined),
-          label: const Text('Open a file'),
+          label: const Text('Open files'),
         ),
         const SizedBox(width: 8),
       ],
@@ -170,6 +171,12 @@ class _TextMenu extends StatelessWidget {
         PopupMenuItem(
           value: () => _findLemmas(context),
           child: const Text('Find dictionary forms'),
+        ),
+      if (item != null)
+        PopupMenuItem(
+          value: () =>
+              Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ExportPage(info))),
+          child: const Text('Save as a file…'),
         ),
       PopupMenuItem(value: () => _remove(context), child: const Text('Remove')),
     ],

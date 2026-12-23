@@ -137,6 +137,10 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   /// How much is done, for models being downloaded.
   final modelDownloads = <String, double>{};
 
+  /// What language models are told besides the text: a line for each word, such
+  /// as "deus = Gott", and wishes.
+  String glossary = '', wishes = '';
+
   /// Machine translations under way, by text: passages done and wanted.
   final translating = <String, (int, int)>{};
   final _stopped = <String>{};
@@ -162,6 +166,8 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       interlinear = {...?(s['interlinear'] as List?)?.cast()};
       showTransliteration = s['transliteration'] as bool? ?? true;
       showGlosses = s['glosses'] as bool? ?? true;
+      glossary = s['glossary'] as String? ?? '';
+      wishes = s['wishes'] as String? ?? '';
       readers = [...?(s['readers'] as List?)?.cast()];
       if (readers.isEmpty) {
         readers = readersOf(WidgetsBinding.instance.platformDispatcher.locales);
@@ -297,47 +303,51 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     if (service case final s? when s.missing == null) s,
   ];
 
-  static String machineId(String source, String target) => '$source-$target-machine';
   static bool isMachine(String id) => id.endsWith('-machine');
 
+  /// What is translated of [source], and which places look wrong.
+  Future<TextTranslation> translationOf(String source, String target) async {
+    final id = machineId(source, target);
+    return TextTranslation(
+      await open(source),
+      target,
+      earlier: has(id) ? await open(id) : null,
+      guide: Guide(glossary: Guide.parseGlossary(glossary), wishes: wishes.trim()),
+    );
+  }
+
   /// Translates [passages] of [source] and adds them to its machine
-  /// translation, which grows as the work goes on.
-  Future<void> translateInto(
+  /// translation, which grows as the work goes on. With [ifBetter], what is
+  /// there already stays unless the new translation looks better.
+  Future<TextTranslation?> translateInto(
     String source,
     Machine machine,
     String target,
-    List<int> passages,
-  ) async {
-    if (translating.containsKey(source)) return;
-    final id = machineId(source, target);
+    List<int> passages, {
+    bool ifBetter = false,
+  }) async {
+    if (translating.containsKey(source)) return null;
     translating[source] = (0, passages.length);
     notifyListeners();
     try {
-      final pack = await open(source);
-      final earlier = has(id) ? await open(id) : null;
-      final done = {
-        if (earlier != null)
-          for (final p in machinePassages(pack, earlier)) p.passage: p,
-      };
-      Future<void> save() => add(
-        machinePack(pack, machine.credit, target, earlier: earlier, [
-          for (final p in done.keys.toList()..sort()) done[p]!,
-        ], id: id),
-      );
+      final work = await translationOf(source, target);
+      Future<void> save() => add(work.build(machineId(source, target)));
       final clock = Stopwatch()..start();
-      var count = 0;
-      await for (final p in machine.translate(pack, passages, target)) {
-        done[p.passage] = p;
+      var count = 0, done = 0;
+      await for (final p in work.run([machine], passages, ifBetter: ifBetter)) {
         translating[source] = (++count, passages.length);
-        if (count == 1 || clock.elapsed.inSeconds >= 20) {
+        if (!work.failed.containsKey(p)) done++;
+        if (done == 1 || done > 0 && clock.elapsed.inSeconds >= 20) {
           await save();
           clock.reset();
         } else {
           notifyListeners();
         }
-        if (_stopped.remove(source)) break;
+        if (_stopped.remove(source)) work.stop();
       }
-      if (count > 0) await save();
+      if (done > 0) await save();
+      if (done == 0 && work.failed.isNotEmpty) throw UserError(work.failed.values.last);
+      return work;
     } finally {
       translating.remove(source);
       _stopped.remove(source);
@@ -345,7 +355,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     }
   }
 
-  /// Ends the translation of [source] after the present passage.
+  /// Ends the translation of [source] after the present passages.
   void stopTranslating(String source) => _stopped.add(source);
 
   Future<void> saveSettings({bool quiet = false}) {
@@ -358,6 +368,8 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       'interlinear': [...interlinear],
       'transliteration': showTransliteration,
       'glosses': showGlosses,
+      'glossary': glossary,
+      'wishes': wishes,
       'readers': readers,
     });
   }

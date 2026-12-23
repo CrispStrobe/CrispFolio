@@ -6,9 +6,19 @@ import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/model_offer.dart';
 
-const _languages = {'de': 'German', 'en': 'English', 'nl': 'Dutch'};
+const _languages = {
+  'de': 'German',
+  'en': 'English',
+  'nl': 'Dutch',
+  'fr': 'French',
+  'it': 'Italian',
+  'es': 'Spanish',
+  'pl': 'Polish',
+  'tr': 'Turkish',
+  'ar': 'Arabic',
+};
 
-/// Lets a model on this device translate a text. The page closes with the id of
+/// Lets a model on this device, or a service, translate a text. The page closes with the id of
 /// the translation, once there is something to read.
 class TranslatePage extends StatefulWidget {
   const TranslatePage({super.key, required this.pack, required this.passage});
@@ -22,7 +32,7 @@ class TranslatePage extends StatefulWidget {
   State<TranslatePage> createState() => _TranslatePageState();
 }
 
-enum _Scope { passage, section, rest }
+enum _Scope { passage, section, rest, missing, doubtful }
 
 class _TranslatePageState extends State<TranslatePage> {
   late final Shelf _shelf = ShelfScope.of(context);
@@ -32,6 +42,11 @@ class _TranslatePageState extends State<TranslatePage> {
   _Scope _scope = _Scope.section;
   Object? _error;
   bool _asked = false;
+
+  /// What there is of the translation into [_target].
+  TextTranslation? _state;
+  late final _glossary = TextEditingController(text: _shelf.glossary);
+  late final _wishes = TextEditingController(text: _shelf.wishes);
 
   /// Languages some model can translate this text into, on this device.
   late final Map<String, String> _offered = {
@@ -52,7 +67,31 @@ class _TranslatePageState extends State<TranslatePage> {
     if (_asked) return;
     _asked = true;
     WidgetsBinding.instance.addPostFrameCallback((_) => _try(_shelf.loadModels));
+    _look();
   }
+
+  @override
+  void dispose() {
+    _glossary.dispose();
+    _wishes.dispose();
+    super.dispose();
+  }
+
+  Future<void> _look() async {
+    final target = _target;
+    final state = await _shelf.translationOf(_pack.info.id, target);
+    if (!mounted || target != _target) return;
+    setState(() {
+      _state = state;
+      if (!_offersScope(_scope)) _scope = _Scope.section;
+    });
+  }
+
+  bool _offersScope(_Scope scope) => switch (scope) {
+    _Scope.missing => _state != null && _state!.missing.isNotEmpty,
+    _Scope.doubtful => _state != null && _state!.doubtful.isNotEmpty,
+    _ => true,
+  };
 
   Future<void> _try(Future<void> Function() work) async {
     setState(() => _error = null);
@@ -72,6 +111,8 @@ class _TranslatePageState extends State<TranslatePage> {
 
     return switch (_scope) {
       _Scope.passage => [here],
+      _Scope.missing => _state!.missing,
+      _Scope.doubtful => _state!.doubtful,
       _Scope.rest => [for (var p = here; p < _pack.passageCount; p++) p],
       _Scope.section => [
         for (var p = 0; p < _pack.passageCount; p++)
@@ -81,9 +122,28 @@ class _TranslatePageState extends State<TranslatePage> {
   }
 
   Future<void> _translate(Machine machine) => _try(() async {
-    await _shelf.translateInto(_pack.info.id, machine, _target, _passages);
+    _shelf
+      ..glossary = _glossary.text
+      ..wishes = _wishes.text;
+    await _shelf.saveSettings(quiet: true);
+    final work = await _shelf.translateInto(
+      _pack.info.id,
+      machine,
+      _target,
+      _passages,
+      ifBetter: _scope == _Scope.doubtful,
+    );
+    if (work == null) return;
+    if (mounted) await _look();
+    if (work.failed.isNotEmpty) {
+      final n = work.failed.length;
+      throw UserError(
+        '${n == 1 ? 'One passage' : '$n passages'} could not be translated: '
+        '${work.failed.values.last}${work.broken == null ? '' : '. The work ended early.'}',
+      );
+    }
     if (mounted && ModalRoute.of(context)!.isCurrent) {
-      Navigator.of(context).pop(Shelf.machineId(_pack.info.id, _target));
+      Navigator.of(context).pop(machineId(_pack.info.id, _target));
     }
   });
 
@@ -98,7 +158,8 @@ class _TranslatePageState extends State<TranslatePage> {
           Message(
             'No model that runs here is good enough for this text. In a browser only Arabic can be '
             'translated; the app also knows Latin, and Greek and Hebrew in the Bible. The command '
-            'line offers a larger model for other texts.',
+            'line offers a larger model for other texts. You can also set up a service with your '
+            'own key in the settings.',
           ),
         ],
       );
@@ -116,18 +177,35 @@ class _TranslatePageState extends State<TranslatePage> {
           icon: Icons.warning_amber_outlined,
         ),
         const SectionTitle('Into'),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: SegmentedButton<String>(
-            segments: [
-              for (final MapEntry(:key, :value) in _offered.entries)
-                ButtonSegment(value: key, label: Text(value)),
-            ],
-            selected: {_target},
-            showSelectedIcon: false,
-            onSelectionChanged: running != null ? null : (s) => setState(() => _target = s.single),
-          ),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final MapEntry(:key, :value) in _offered.entries)
+              ChoiceChip(
+                label: Text(value),
+                selected: key == _target,
+                onSelected: running != null
+                    ? null
+                    : (_) {
+                        setState(() {
+                          _target = key;
+                          _state = null;
+                          if (!_offersScope(_scope)) _scope = _Scope.section;
+                        });
+                        _look();
+                      },
+              ),
+          ],
         ),
+        if (_state case final s? when s.done.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Text(
+              '${s.done.length} of ${s.all.length} passages are translated'
+              '${s.doubtful.isEmpty ? '' : ', ${s.doubtful.length} of them may be wrong'}.',
+            ),
+          ),
         const SectionTitle('How much'),
         RadioGroup<_Scope>(
           groupValue: _scope,
@@ -141,7 +219,15 @@ class _TranslatePageState extends State<TranslatePage> {
                 ),
                 (_Scope.section, 'This section'),
                 (_Scope.rest, 'Everything from here on'),
-              ])
+                (
+                  _Scope.missing,
+                  'Everything that is not translated yet (${_state?.missing.length})',
+                ),
+                (
+                  _Scope.doubtful,
+                  'Again what may be wrong (${_state?.doubtful.length}), keeping the better one',
+                ),
+              ].where((s) => _offersScope(s.$1)))
                 RadioListTile<_Scope>(
                   contentPadding: EdgeInsets.zero,
                   value: scope,
@@ -151,6 +237,35 @@ class _TranslatePageState extends State<TranslatePage> {
             ],
           ),
         ),
+        if (machines.any((m) => m is TranslationService && m.kind.listens))
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            childrenPadding: const EdgeInsets.only(bottom: 12, top: 6),
+            title: const Text('Glossary and wishes'),
+            subtitle: const Text('For language models'),
+            children: [
+              TextField(
+                controller: _glossary,
+                minLines: 3,
+                maxLines: 8,
+                decoration: const InputDecoration(
+                  labelText: 'Glossary',
+                  helperText: 'One word on each line, such as: deus = Gott',
+                  alignLabelWithHint: true,
+                ),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: _wishes,
+                minLines: 1,
+                maxLines: 4,
+                decoration: const InputDecoration(
+                  labelText: 'Wishes',
+                  helperText: 'What else to observe, such as: keep the sentences short',
+                ),
+              ),
+            ],
+          ),
         const SizedBox(height: 16),
         if (_error != null) Message(explain(_error!), icon: Icons.error_outline),
         if (running != null) ...[
@@ -161,7 +276,7 @@ class _TranslatePageState extends State<TranslatePage> {
             alignment: Alignment.centerLeft,
             child: TextButton(
               onPressed: () => _shelf.stopTranslating(_pack.info.id),
-              child: const Text('Stop after this passage'),
+              child: const Text('Stop'),
             ),
           ),
         ] else ...[

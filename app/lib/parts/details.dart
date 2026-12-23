@@ -321,6 +321,7 @@ const _noteTitles = {
   'supplied': 'Supplied by the editor',
   'unclear': 'Unclear in the source',
   'gap': 'Gap in the source',
+  Doubt.mark: 'Perhaps wrong',
 };
 
 /// Looks for places that share words with a passage, when asked.
@@ -583,7 +584,10 @@ class _PassageDetailsState extends State<_PassageDetails> {
     final on = a.end > a.start ? _pack.text(a.start, a.end) : null;
     final details = [
       for (final d in a.data.entries)
-        if (!const {'text', 'kind', 'shown', 'n'}.contains(d.key)) d.value,
+        if (a.type == Doubt.mark && d.key == 'why')
+          for (final doubt in Doubt.parse(d.value)) doubt.reason
+        else if (!const {'text', 'kind', 'shown', 'n'}.contains(d.key))
+          d.value,
     ].join(', ');
     return Padding(
       padding: const EdgeInsets.only(top: 14),

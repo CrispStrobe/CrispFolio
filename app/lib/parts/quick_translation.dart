@@ -58,7 +58,7 @@ class _QuickTranslationState extends State<QuickTranslation> {
     if (targets.isEmpty || Shelf.isMachine(info.id)) return const SizedBox.shrink();
     final target = targets.contains(_chosen) ? _chosen! : targets.first;
     final machines = shelf.machinesFor(info, target);
-    final id = Shelf.machineId(info.id, target);
+    final id = machineId(info.id, target);
     final running = shelf.translating.containsKey(info.id);
 
     Widget buttons({bool again = false}) => Wrap(

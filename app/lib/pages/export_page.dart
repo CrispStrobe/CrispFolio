@@ -1,0 +1,111 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/notices.dart';
+import '../data/shelf.dart';
+import '../parts/common.dart';
+import '../parts/save_file.dart';
+
+/// Saves a text as a file, with other texts beside it.
+class ExportPage extends StatefulWidget {
+  const ExportPage(this.info, {super.key});
+
+  final PackInfo info;
+
+  @override
+  State<ExportPage> createState() => _ExportPageState();
+}
+
+class _ExportPageState extends State<ExportPage> {
+  late final Shelf _shelf = ShelfScope.of(context);
+  String _format = 'docx';
+  late final _beside = {
+    for (final id in [?_shelf.beside[widget.info.id]])
+      if (_others.any((p) => p.id == id)) id,
+  };
+  String? _error;
+  bool _working = false;
+  final _button = GlobalKey();
+
+  late final _others = [
+    for (final p in _shelf.packs)
+      if (p.id != widget.info.id && p.references == widget.info.references && _belongs(p)) p,
+  ];
+
+  /// Texts without a system of their own only fit if they are made from it.
+  bool _belongs(PackInfo other) =>
+      widget.info.references == 'bible' ||
+      _shelf.beside[widget.info.id] == other.id ||
+      other.id.startsWith('${widget.info.id}-');
+
+  Future<void> _save() async {
+    setState(() {
+      _working = true;
+      _error = null;
+    });
+    try {
+      final pack = await _shelf.open(widget.info.id);
+      final beside = [for (final id in _beside) await _shelf.open(id)];
+      final name = '${idFrom(widget.info.title)}.${exportFormats[_format]!.$2}';
+      final bytes = exportText(pack, _format, beside: beside);
+      if (!mounted) return;
+      final box = _button.currentContext?.findRenderObject() as RenderBox?;
+      final from = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
+      if (await saveFile(name, bytes, from: from)) {
+        _shelf.notices.say('$name is ready');
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _error = explain(e));
+      } else {
+        _shelf.notices.say(explain(e), kind: NoticeKind.error);
+      }
+    } finally {
+      if (mounted) setState(() => _working = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => PageFrame(
+    title: 'Save as a file',
+    children: [
+      Text(widget.info.title, style: Theme.of(context).textTheme.titleLarge),
+      const SizedBox(height: 16),
+      DropdownButtonFormField<String>(
+        initialValue: _format,
+        isExpanded: true,
+        decoration: const InputDecoration(labelText: 'Format'),
+        items: [
+          for (final MapEntry(:key, :value) in exportFormats.entries)
+            DropdownMenuItem(value: key, child: Text(value.$1)),
+        ],
+        onChanged: (v) => setState(() => _format = v!),
+      ),
+      if (_others.isNotEmpty) const SectionTitle('Beside it'),
+      for (final p in _others)
+        CheckboxListTile(
+          contentPadding: EdgeInsets.zero,
+          controlAffinity: ListTileControlAffinity.leading,
+          value: _beside.contains(p.id),
+          title: Text(Shelf.isMachine(p.id) ? '${p.title} (machine translation)' : p.title),
+          subtitle: Text(p.licence.name),
+          onChanged: (on) => setState(() => on! ? _beside.add(p.id) : _beside.remove(p.id)),
+        ),
+      Message(
+        'Editions and licences are written at the end. ${widget.info.title}: '
+        '${widget.info.licence.name}. Look at what it allows before you pass the file on.',
+      ),
+      if (_error case final e?) Message(e, icon: Icons.error_outline),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: FilledButton.icon(
+          key: _button,
+          onPressed: _working ? null : _save,
+          icon: const Icon(Icons.save_alt),
+          label: Text(_working ? 'Working' : 'Save'),
+        ),
+      ),
+    ],
+  );
+}
