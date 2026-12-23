@@ -6,7 +6,9 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart' show addPassage;
 import 'package:folio_translate/folio_translate.dart';
 
+import 'guide.dart';
 import 'models.dart';
+import 'text_translation.dart' show Doubt;
 
 /// A passage as a machine translated it. [links] has a value for each word, as
 /// the layer `link:<source>` holds them.
@@ -20,7 +22,43 @@ abstract interface class Machine {
   /// Whom to name with the translation.
   String get credit;
 
-  Stream<MachinePassage> translate(Pack pack, List<int> passages, String target);
+  /// How many batches it can work on at the same time.
+  int get parallel;
+
+  /// Divides [passages] into groups that go together.
+  List<List<int>> batches(Pack pack, List<int> passages);
+
+  Stream<MachinePassage> translate(
+    Pack pack,
+    List<int> passages,
+    String target, {
+    Guide guide = const Guide(),
+  });
+}
+
+/// Groups of up to [passages] neighbours with up to [characters] together. A
+/// longer passage stands alone.
+List<List<int>> batchesOf(
+  Pack pack,
+  List<int> all, {
+  required int characters,
+  required int passages,
+}) {
+  final out = <List<int>>[];
+  var size = 0;
+  for (final p in all) {
+    final length = pack.passageText(p).length;
+    if (out.isEmpty ||
+        out.last.length >= passages ||
+        size + length > characters ||
+        out.last.last + 1 != p) {
+      out.add([]);
+      size = 0;
+    }
+    out.last.add(p);
+    size += length;
+  }
+  return out;
 }
 
 /// A model of [library].
@@ -37,7 +75,19 @@ class LocalMachine implements Machine {
   String get credit => model.credit;
 
   @override
-  Stream<MachinePassage> translate(Pack pack, List<int> passages, String target) async* {
+  int get parallel => 1;
+
+  @override
+  List<List<int>> batches(Pack pack, List<int> passages) =>
+      batchesOf(pack, passages, characters: 3000, passages: 10);
+
+  @override
+  Stream<MachinePassage> translate(
+    Pack pack,
+    List<int> passages,
+    String target, {
+    Guide guide = const Guide(),
+  }) async* {
     yield* translatePassages(await library.translator(model), model, pack, passages, target);
   }
 }
@@ -64,7 +114,7 @@ Stream<MachinePassage> translatePassages(
         if (!await answers.moveNext()) return;
         final answer = answers.current;
         if (answer.text.isEmpty) continue;
-        if (_loop.hasMatch(answer.text)) {
+        if (repeatsItself.hasMatch(answer.text)) {
           text.write(text.isEmpty ? '[…]' : ' […]');
           continue;
         }
@@ -80,7 +130,7 @@ Stream<MachinePassage> translatePassages(
 }
 
 /// A model that has lost the thread says the same thing again and again.
-final _loop = RegExp(r'(\S+(?: \S+){0,7}?)(?: \1){3}');
+final repeatsItself = RegExp(r'(\S+(?: \S+){0,7}?)(?: \1){3}');
 
 /// A sentence, and for each of its words, counted between spaces, the words of
 /// the passage it consists of, from 1.
@@ -164,6 +214,7 @@ Uint8List machinePack(
   Iterable<MachinePassage> passages, {
   String? id,
   Pack? earlier,
+  Map<int, Set<Doubt>> doubts = const {},
 }) {
   final info = source.info;
   final before = earlier?.info.attribution.split(_by).elementAtOrNull(1)?.split('; ');
@@ -175,7 +226,8 @@ Uint8List machinePack(
       edition: 'Machine translation, not checked by anyone',
       language: target,
       licence: info.licence,
-      attribution: '${info.attribution}$_by${{...?before, credit}.join('; ')}',
+      attribution:
+          '${info.attribution}$_by${{...?before, if (credit.isNotEmpty) ...credit.split('; ')}.join('; ')}',
       source: info.source,
       references: info.references,
       numbering: info.numbering,
@@ -184,7 +236,16 @@ Uint8List machinePack(
   );
   final links = <String>[];
   for (final p in passages) {
+    final start = pack.tokenCount;
     addPassage(pack, source.refs[p.passage], p.text);
+    if (doubts[p.passage] case final why? when pack.tokenCount > start) {
+      pack.annotations.add(
+        Annotation(Doubt.mark, start, pack.tokenCount, {
+          'why': why.map((d) => d.name).join(' '),
+          'text': why.map((d) => d.reason).join('; '),
+        }),
+      );
+    }
     // Services do not say which words belong together.
     links.addAll(p.links);
     links.addAll(List.filled(pack.tokenCount - links.length, ''));

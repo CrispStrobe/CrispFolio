@@ -8,6 +8,12 @@ import 'library.dart';
 
 /// Formats a user can import, with their names.
 const importFormats = {
+  'docx': 'Word document',
+  'epub': 'EPUB',
+  'html': 'Web page (HTML)',
+  'markdown': 'Markdown',
+  'table': 'Table (CSV, TSV) or JSON lines',
+  'tmx': 'Translation memory (TMX)',
   'tei': 'TEI XML',
   'tustep': 'TUSTEP',
   'usfm': 'USFM (Bible)',
@@ -49,6 +55,8 @@ ImportResult importText(
     'usfm' => importUsfm([source], _bible(info, source)),
     'openiti' => importOpenIti(source, info),
     'text' => importPlain(source, info),
+    'html' => readHtml(source).$1(info),
+    'markdown' => readMarkdown(source).$1(info),
     _ => throw UserError('Unknown format "$format"'),
   };
   if (result.pack.tokenCount == 0) throw UserError('No text found in this file');
@@ -60,12 +68,16 @@ ImportResult importText(
 String guessFormat(String source) {
   if (source.startsWith('######OpenITI#')) return 'openiti';
   if (RegExp(r'^\uFEFF?\s*\\id\s+[A-Z0-9]{3}').hasMatch(source)) return 'usfm';
+  if (source.contains(RegExp(r'<tmx[\s>]'))) return 'tmx';
   if (source.startsWith('^TUSTEP[X]:')) return 'tustep';
   final tustep = RegExp(
     r'%[/\\:<>()?]+[A-Za-z]|#[A-Za-z/]\+[^#]*#[A-Za-z/]-|&!?[xX]{1,2}\d',
   ).hasMatch(source);
   if (tustep) return 'tustep';
-  return RegExp(r'<TEI[\s>.]|<text[\s>]').hasMatch(source) ? 'tei' : 'text';
+  if (RegExp(r'<TEI[\s>.]|<text[\s>]').hasMatch(source)) return 'tei';
+  return RegExp(r'<!doctype html|<html[\s>]', caseSensitive: false).hasMatch(source)
+      ? 'html'
+      : 'text';
 }
 
 /// A user need not know how a Bible counts its verses: its psalms show it.

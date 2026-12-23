@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
 
 import 'aids.dart';
@@ -13,14 +12,21 @@ import 'machine.dart';
 import 'meaning.dart';
 import 'models.dart';
 import 'parallels.dart';
-import 'services.dart';
 import 'translation.dart';
+import 'whole_texts.dart';
 
 typedef Json = Map<String, Object?>;
 
 /// One argument of a command.
 class Param {
-  const Param(this.name, this.help, {this.type = 'string', this.required = false, this.fallback});
+  const Param(
+    this.name,
+    this.help, {
+    this.type = 'string',
+    this.required = false,
+    this.fallback,
+    this.table = false,
+  });
 
   final String name;
   final String help;
@@ -29,6 +35,9 @@ class Param {
   final String type;
   final bool required;
   final Object? fallback;
+
+  /// Whether the command line reads the value from a file.
+  final bool table;
 }
 
 /// Something a reader can ask for. The command line, the MCP server and the
@@ -42,6 +51,7 @@ class Command {
     this.run,
     this.show, {
     this.online = false,
+    this.stores = false,
   });
 
   /// Name on the command line.
@@ -54,6 +64,9 @@ class Command {
 
   /// Whether it asks a server on the internet.
   final bool online;
+
+  /// Whether it changes the library.
+  final bool stores;
 
   final Future<Json> Function(Library library, Json arguments) run;
 
@@ -207,14 +220,66 @@ final List<Command> commands = [
       Param('to', 'Language code, such as de or en', fallback: 'en'),
       Param(
         'model',
-        'Id of the model; without it, the best one that is installed. `service` sends the '
-            'passages to the translation service that the user has set up',
+        'Id of the model; without it, the best one that is installed. The name of a service that '
+            'the user has set up sends the passages there',
       ),
       Param('limit', 'Most passages to translate', type: 'integer', fallback: 5),
       Param('save', 'Stores the translated passages as a text with this id'),
     ],
     _translate,
     (r) => [showInterlinear(r), 'Machine translation, not checked. ${r['credit']}'].join('\n'),
+    stores: true,
+  ),
+  Command(
+    'translate-text',
+    'translate_whole_texts',
+    'Translates whole texts, or what is missing of them, and stores the result as <text>-<to>-machine. '
+        'This can take long: what is done is kept, and the next call goes on from there. Passages '
+        'that look wrong are noted, by signs that need no knowledge of the languages; read them '
+        'with the original. A machine translation can be wrong anywhere and still sound right.',
+    const [
+      Param('text', 'Id of the text, several with commas', required: true),
+      Param('to', 'Language code, such as de or en', fallback: 'en'),
+      Param(
+        'model',
+        'Id of a model, or the name of a service that the user has set up. Several with commas: '
+            'the later ones translate what the first cannot. Without it, the best installed model',
+      ),
+      Param('ref', 'Only these places, separated with semicolons: "1-20; 35"'),
+      Param(
+        'redo',
+        'nothing: only what is missing; doubtful: also try again what looks wrong, and keep '
+            'the better one; all: everything anew',
+        fallback: 'nothing',
+      ),
+      _glossary,
+      Param('wishes', 'For language models: what else to observe, in a few words'),
+      Param('minutes', 'How long to work at most', type: 'integer', fallback: 10),
+      Param('parallel', 'How many requests to a service at the same time', type: 'integer'),
+      Param('only_count', 'yes: only tell how much would be sent'),
+    ],
+    translateTexts,
+    showTranslated,
+    online: true,
+    stores: true,
+  ),
+  Command(
+    'check',
+    'check_translation',
+    'Looks for places where a translation may be wrong: missing numbers, repetitions, odd lengths, '
+        'the wrong script, missing words of a glossary, and, with an installed model for the '
+        'search by meaning, passages that seem to say something else. It cannot tell that a '
+        'translation is right.',
+    const [
+      Param('text', 'Id of the source', required: true),
+      Param('translation', 'Id of the translation', required: true),
+      _glossary,
+      Param('minutes', 'How long to work at most', type: 'integer', fallback: 10),
+      Param('limit', 'Most places to show', type: 'integer', fallback: 20),
+    ],
+    checkTranslation,
+    showChecked,
+    stores: true,
   ),
   Command(
     'align',
@@ -232,6 +297,7 @@ final List<Command> commands = [
         '${r['linked']} of ${r['words']} words of ${r['translation']} linked to ${r['text']}, '
         '${r['doubtful']} of them in doubt'
         '${r['matched_sentences'] == 'doubtful' ? '\nThe two texts do not fit each other well: many passages may be in the wrong place.' : ''}',
+    stores: true,
   ),
   Command(
     'prepare',
@@ -247,6 +313,7 @@ final List<Command> commands = [
     (r) => r['done'] == r['of']
         ? '${r['text']} is ready for the search by meaning'
         : '${r['done']} of ${r['of']} parts of ${r['text']} are ready. Call again to go on.',
+    stores: true,
   ),
   Command(
     'meaning',
@@ -321,6 +388,7 @@ final List<Command> commands = [
     (r) =>
         '${r['known']} of ${r['words']} words of ${r['text']} have a dictionary form now, '
         'learnt from ${(r['learnt_from'] as List).join(', ')}',
+    stores: true,
   ),
   Command(
     'analyse',
@@ -332,6 +400,7 @@ final List<Command> commands = [
     const [_text, Param('model', 'Id of the model; without it, the best one that is installed')],
     _analyse,
     (r) => '${r['words']} words of ${r['text']} analysed by a program, not checked. ${r['credit']}',
+    stores: true,
   ),
   Command(
     'meanings',
@@ -343,6 +412,7 @@ final List<Command> commands = [
     _meanings,
     (r) =>
         '${r['known']} of ${r['words']} words of ${r['text']} have a meaning now, from ${r['from']}',
+    stores: true,
   ),
   Command(
     'parallels',
@@ -777,50 +847,10 @@ String showInterlinear(Json r) {
 /// Letters that take up space: marks stand above or below others.
 int _width(String s) => s.runes.where((r) => !isMark(r)).length;
 
-/// The model for [source] into [target]: the one asked for, or the best.
-Future<(TranslationModel, Translator)> _modelFor(
-  Library library,
-  PackInfo source,
-  String target,
-  String? id,
-) async {
-  if (library is! ModelLibrary) throw UserError('This library has no translation models');
-  final fitting = [
-    for (final m in models)
-      if (id == null ? m.fits(source, target) : m.id == id && m.to.containsKey(target)) m,
-  ];
-  if (fitting.isEmpty) {
-    throw UserError(
-      id == null
-          ? 'No model translates ${source.title} (${source.language}) into "$target"'
-          : 'No model "$id" for "$target". Models: ${models.map((m) => m.id).join(', ')}',
-    );
-  }
-  for (final m in fitting) {
-    if (library.installedModels.contains(m.id)) return (m, await library.translator(m));
-  }
-  throw UserError(
-    'No translation model for this yet. Try: '
-    '${[for (final m in fitting) 'folio get ${m.id} (${m.megabytes} MB)'].join(' or ')}',
-  );
-}
-
 Future<Json> _translate(Library library, Json a) async {
   final pack = await library.open(a['text'] as String), target = a['to'] as String;
   final found = _find(pack, a['ref'] as String), limit = a['limit'] as int;
-  final wanted = a['model'] as String?;
-  final Machine machine;
-  if (wanted == 'service') {
-    machine =
-        (library is ServiceLibrary ? library.service : null) ??
-        (throw UserError(
-          'No translation service is set up. Set FOLIO_SERVICE to ${ServiceKind.values.map((k) => k.name).join(', ')}, '
-          'and if needed FOLIO_SERVICE_ADDRESS, FOLIO_SERVICE_KEY and FOLIO_SERVICE_MODEL',
-        ));
-  } else {
-    final (model, _) = await _modelFor(library, pack.info, target, wanted);
-    machine = LocalMachine(library as ModelLibrary, model);
-  }
+  final machine = (await machinesFor(library, pack.info, target, a['model'] as String?)).first;
   final done = await machine.translate(pack, found.take(limit).toList(), target).toList();
   final save = a['save'] as String?;
   final bytes = machinePack(pack, machine.credit, target, done, id: save);
@@ -870,6 +900,13 @@ Future<Json> _align(Library library, Json a) async {
       'learnt_from': [for (final h in helpers) '${h.source.info.id}, ${h.translation.info.id}'],
   };
 }
+
+const _glossary = Param(
+  'glossary',
+  'Words of the source and how to render them, one on each line: "deus = God". Alternatives '
+      'with a slash',
+  table: true,
+);
 
 const _meaningModel = Param(
   'model',

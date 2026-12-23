@@ -232,9 +232,10 @@ abstract interface class ModelLibrary implements Library {
   Future<Uint8List> analyse(Uint8List text, AnalysisModel model);
 }
 
-/// A library whose user has allowed a translation service.
+/// A library whose user has allowed translation services.
 abstract interface class ServiceLibrary implements Library {
-  Machine? get service;
+  /// The service that the user calls [name], or null.
+  Machine? serviceNamed(String name);
 }
 
 /// Where a converted model is put together: it is too large for memory.

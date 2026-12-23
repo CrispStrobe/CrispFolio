@@ -95,6 +95,7 @@ void main() {
       'words': {'text': 'gnt'},
       'align': {'text': 'gnt', 'translation': 'gnt-de'},
       'aids': {'text': 'gnt'},
+      'check': {'text': 'gnt', 'translation': 'gnt-de'},
     };
     final library = MemoryLibrary([
       for (final p in _library.packs) await _library.open(p.id),

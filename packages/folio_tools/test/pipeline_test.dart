@@ -1,0 +1,527 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:test/test.dart';
+
+PackInfo info(String id, String language, [String references = 'plain']) => PackInfo(
+  id: id,
+  title: 'T $id',
+  author: 'Auctor',
+  language: language,
+  licence: Licence.parse('CC-BY-4.0'),
+  attribution: 'A $id',
+  source: 'S',
+  references: references,
+);
+
+Pack plain(String id, String text, [String language = 'la']) =>
+    Pack.open(importPlain(text, info(id, language)).pack.build());
+
+UserFile file(String name, String content) =>
+    (name: name, bytes: Uint8List.fromList(utf8.encode(content)));
+
+class _Shelf extends MemoryLibrary implements ServiceLibrary {
+  _Shelf(super.packs, this.services);
+
+  final Map<String, Machine> services;
+  var stored = 0;
+
+  @override
+  Machine? serviceNamed(String name) => services[name];
+
+  @override
+  Future<void> store(Uint8List bytes) {
+    stored++;
+    return super.store(bytes);
+  }
+}
+
+void main() {
+  Future<Json> call(Library library, String name, Json values) async {
+    final command = commands.singleWhere((c) => c.name == name);
+    final result = await command(library, values);
+    expect(command.show(result), isNotEmpty);
+    return result;
+  }
+
+  group('translating a text', () {
+    late HttpServer server;
+
+    /// Answers to the passages of a request, as [status] and text.
+    late (int, Object?) Function(HttpRequest request, Json body) answer;
+    var requests = <Json>[];
+    var open = 0, most = 0;
+    setUp(() async {
+      requests = [];
+      open = most = 0;
+      server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      server.listen((r) async {
+        most = ++open > most ? open : most;
+        final text = await utf8.decodeStream(r);
+        final body = text.isEmpty ? <String, Object?>{} : jsonDecode(text) as Json;
+        requests.add(body);
+        final (status, reply) = answer(r, body);
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+        r.response.statusCode = status;
+        r.response.headers.contentType = ContentType.json;
+        r.response.write(jsonEncode(reply));
+        open--;
+        await r.response.close();
+      });
+    });
+    tearDown(() => server.close(force: true));
+    TranslationService service([ServiceKind kind = ServiceKind.chat, String model = 'm']) =>
+        TranslationService(
+          kind,
+          address: 'http://127.0.0.1:${server.port}/$model',
+          key: 'k',
+          model: model,
+          pause: const Duration(milliseconds: 1),
+        );
+    Json says(String text) => {
+      'choices': [
+        {
+          'message': {'content': text},
+        },
+      ],
+      'usage': {'prompt_tokens': 10, 'completion_tokens': 5},
+    };
+    String asked(Json body) => ((body['messages']! as List).last as Json)['content']! as String;
+
+    /// Turns `[[1]] unum` into `[[1]] <unum>`.
+    String echo(String request) => request
+        .split('To translate:\n')
+        .last
+        .split('\n')
+        .map((l) {
+          final m = RegExp(r'^(\[\[\d+\]\] )?(.*)$').firstMatch(l)!;
+          return '${m[1] ?? ''}de ${m[2]}';
+        })
+        .join('\n');
+
+    test('passages go together, with a glossary and what comes before', () async {
+      answer = (_, body) => (200, says('<think>\n[[9]]</think>${echo(asked(body))}'));
+      final shelf = _Shelf(
+        [
+          plain('t', [for (var i = 1; i <= 30; i++) 'deus numero $i verba habet.'].join('\n\n')),
+        ],
+        {'s': service()},
+      );
+      final r = await call(shelf, 'translate-text', {
+        'text': 't',
+        'to': 'de',
+        'model': 's',
+        'glossary': '# Kommentar\ndeus = de/Gott\nhomo = Mensch',
+        'wishes': 'Schreibe wie Luther.',
+      });
+      final done = (r['texts']! as List).single as Json;
+      expect((done['done'], done['of'], done['open']), (30, 30, null));
+      expect(done['tokens'], {'sent': 30, 'received': 15});
+      expect(requests, hasLength(3));
+      final [system, user] = requests.last['messages']! as List;
+      expect(
+        (system as Json)['content'],
+        allOf(contains('from Latin into German'), contains('Luther')),
+      );
+      expect((user as Json)['content'], allOf(contains('deus = de/Gott'), isNot(contains('homo'))));
+      expect(user['content'], contains('What comes before'));
+      final made = await shelf.open('t-de-machine');
+      expect(made.passageText(29), 'de deus numero 30 verba habet.');
+      expect(made.info.attribution, endsWith('Translated by a machine: m at 127.0.0.1'));
+      // There is nothing left to do.
+      await call(shelf, 'translate-text', {'text': 't', 'to': 'de', 'model': 's'});
+      expect(requests, hasLength(3));
+    });
+
+    test('when numbers get mixed up, it asks for fewer passages', () async {
+      answer = (_, body) {
+        final text = echo(asked(body));
+        // Two passages melt together where there are more than four.
+        return (
+          200,
+          says('[['.allMatches(text).length > 4 ? text.replaceFirst('\n[[2]]', '') : text),
+        );
+      };
+      final shelf = _Shelf(
+        [
+          plain('t', [for (var i = 0; i < 12; i++) 'verbum$i a b'].join('\n\n')),
+        ],
+        {'s': service()},
+      );
+      await call(shelf, 'translate-text', {'text': 't', 'to': 'de', 'model': 's'});
+      final made = await shelf.open('t-de-machine');
+      expect(
+        [for (var p = 0; p < 12; p++) made.passageText(p)],
+        [for (var i = 0; i < 12; i++) 'de verbum$i a b'],
+      );
+      expect(requests, hasLength(1 + 2 + 4));
+    });
+
+    test('a busy service is asked again, a wrong key ends the work', () async {
+      var n = 0;
+      answer = (_, body) => ++n < 4
+          ? (
+              n == 1 ? 429 : 503,
+              {
+                'error': {'message': 'busy'},
+              },
+            )
+          : (200, says(echo(asked(body))));
+      final shelf = _Shelf([plain('t', 'unum duo tria')], {'s': service()});
+      await call(shelf, 'translate-text', {'text': 't', 'to': 'de', 'model': 's'});
+      expect((await shelf.open('t-de-machine')).passageText(0), 'de unum duo tria');
+
+      requests.clear();
+      answer = (_, _) => (
+        401,
+        {
+          'error': {'message': 'wrong key'},
+        },
+      );
+      await expectLater(
+        call(shelf, 'translate-text', {'text': 't', 'to': 'en', 'model': 's'}),
+        throwsA(isA<UserError>().having((e) => e.message, 'message', contains('wrong key'))),
+      );
+      expect(requests, hasLength(1));
+    });
+
+    test('the next machine gets only what the first could not do', () async {
+      answer = (r, body) {
+        final text = asked(body);
+        if (r.uri.path.startsWith('/a/') && text.contains('malum')) {
+          return (
+            400,
+            {
+              'error': {'message': 'no'},
+            },
+          );
+        }
+        return (200, says('${r.uri.pathSegments.first} ${echo(text)}'));
+      };
+      final long = 'verbum ' * 450;
+      final shelf = _Shelf(
+        [plain('t', '$long\n\nmalum $long\n\n$long')],
+        {'a': service(ServiceKind.chat, 'a'), 'b': service(ServiceKind.chat, 'b')},
+      );
+      final r = await call(shelf, 'translate-text', {'text': 't', 'to': 'de', 'model': 'a,b'});
+      expect(((r['texts']! as List).single as Json)['done'], 3);
+      final made = await shelf.open('t-de-machine');
+      expect([for (var p = 0; p < 3; p++) made.passageText(p)[0]], ['a', 'b', 'a']);
+      expect(made.info.attribution, contains('a at 127.0.0.1; b at 127.0.0.1'));
+    });
+
+    test('single failures are named, and can be given back as a place', () async {
+      var broken = true;
+      answer = (_, body) => broken && asked(body).contains('malum')
+          ? (400, {'error': 'no'})
+          : (200, says(echo(asked(body))));
+      final long = 'verbum ' * 450;
+      final shelf = _Shelf(
+        [
+          plain(
+            't',
+            [for (var i = 0; i < 6; i++) '${i == 2 || i == 3 ? 'malum' : ''} $long'].join('\n\n'),
+          ),
+        ],
+        {'s': service()},
+      );
+      Future<Json> run(Json more) async =>
+          ((await call(shelf, 'translate-text', {
+                        'text': 't', 'to': 'de', 'model': 's', 'parallel': 1, ...more, //
+                      }))['texts']!
+                      as List)
+                  .single
+              as Json;
+      final r = await run({});
+      expect((r['failed'], r['open'], r['done']), ('3-4', '3-4', 4));
+      expect(r['reason'], contains('no'));
+      broken = false;
+      requests.clear();
+      expect((await run({'ref': r['failed']}))['done'], 2);
+      expect(requests, hasLength(2));
+      expect((await shelf.open('t-de-machine')).refs[2], '3');
+    });
+
+    test('what looks wrong is noted, and only replaced by something better', () async {
+      final wrong = {
+        'anno 1453': 'im Jahre 1435 dann',
+        'homo homini': 'homo homini lupus.',
+        'quid est': 'Was ist ist ist ist ist ist das',
+        'deus est': 'Он есть любовь и свет',
+        'veni vidi': 'Ich kam, sah und siegte',
+      };
+      var better = false;
+      answer = (_, body) => (
+        200,
+        says(
+          asked(body)
+              .split('To translate:\n')
+              .last
+              .split('\n')
+              .map((l) {
+                final i = l.indexOf(']] '), text = l.substring(i + 3);
+                final key = wrong.keys.firstWhere(text.startsWith);
+                final now = better && key == 'anno 1453' ? 'im Jahre 1453 dann' : wrong[key];
+                return '${l.substring(0, i + 3)}$now';
+              })
+              .join('\n'),
+        ),
+      );
+      final shelf = _Shelf(
+        [
+          plain(
+            't',
+            'anno 1453 tunc\n\nhomo homini lupus.\n\nquid est hoc\n\ndeus est caritas\n\nveni vidi vici',
+          ),
+        ],
+        {'s': service()},
+      );
+      Future<Json> run(Json more) async =>
+          ((await call(shelf, 'translate-text', {
+                        'text': 't', 'to': 'de', 'model': 's', ...more, //
+                      }))['texts']!
+                      as List)
+                  .single
+              as Json;
+      expect((await run({}))['doubtful_places'], '1-4');
+      Future<List<String?>> why() async {
+        final made = await shelf.open('t-de-machine');
+        return [
+          for (var p = 0; p < made.passageCount; p++)
+            made.annotationsOf(p).where((a) => a.type == Doubt.mark).firstOrNull?.data['why'],
+        ];
+      }
+
+      expect(await why(), ['numbers', 'same', 'repeats', 'script', null]);
+      better = true;
+      requests.clear();
+      expect((await run({'redo': 'doubtful'}))['doubtful_places'], '2-4');
+      expect(asked(requests.single), isNot(contains('[[5]]')));
+      expect(await why(), [null, 'same', 'repeats', 'script', null]);
+
+      final checked = await call(shelf, 'check', {
+        'text': 't', 'translation': 't-de-machine', 'glossary': 'veni = gehen', //
+      });
+      expect((checked['checked'], checked['doubtful']), (5, 4));
+      expect((await why()).last, 'glossary');
+    });
+
+    test('it only counts when asked to, and does not work beyond its limit', () async {
+      answer = (_, body) => (200, says(echo(asked(body))));
+      final shelf = _Shelf(
+        [
+          plain('t', [for (var i = 0; i < 100; i++) 'unum duo tria'].join('\n\n')),
+        ],
+        {'s': service()},
+      );
+      final r = await call(shelf, 'translate-text', {
+        'text': 't',
+        'model': 's',
+        'only_count': 'yes',
+      });
+      expect((r['texts']! as List).single, {
+        'text': 't',
+        'passages': 100,
+        'characters': 1300,
+        'requests': 9,
+        'machine': 'm at 127.0.0.1', //
+      });
+      expect((requests.length, shelf.stored), (0, 0));
+      // Near the user, one request at a time is enough.
+      await call(shelf, 'translate-text', {'text': 't', 'model': 's'});
+      expect(most, 1);
+      most = 0;
+      await call(shelf, 'translate-text', {'text': 't', 'to': 'de', 'model': 's', 'parallel': 3});
+      expect(most, 3);
+      await expectLater(
+        call(shelf, 'translate-text', {'text': 't', 'model': 'other'}),
+        throwsA(isA<UserError>()),
+      );
+    });
+
+    test('Claude, DeepL and Lingva get what they expect', () async {
+      final text = plain('t', 'unum duo tria\n\nquattuor quinque');
+      answer = (r, body) {
+        expect(r.uri.path, '/m/messages');
+        expect(r.headers.value('x-api-key'), 'k');
+        expect(r.headers.value('anthropic-version'), isNotEmpty);
+        expect(body.keys, unorderedEquals(['model', 'max_tokens', 'system', 'messages']));
+        return (
+          200,
+          {
+            'content': [
+              {'type': 'thinking', 'thinking': ''},
+              {'type': 'text', 'text': '[[1]] eins\n[[2]] vier'},
+            ],
+            'stop_reason': 'end_turn',
+            'usage': {'input_tokens': 7, 'output_tokens': 3},
+          },
+        );
+      };
+      Future<List<String>> texts(TranslationService s) async => [
+        await for (final p in s.translate(text, [0, 1], 'de')) p.text,
+      ];
+      final claude = service(ServiceKind.claude);
+      expect(await texts(claude), ['eins', 'vier']);
+      expect((claude.tokensSent, claude.tokensReceived), (7, 3));
+      answer = (_, _) => (200, {'content': <Object?>[], 'stop_reason': 'refusal'});
+      await expectLater(texts(claude), throwsA(isA<ServiceError>()));
+
+      answer = (r, body) {
+        expect(r.headers.value('authorization'), 'DeepL-Auth-Key k');
+        expect((body['source_lang'], body['target_lang']), ('LA', 'DE'));
+        return (
+          200,
+          {
+            'translations': [
+              for (final t in body['text']! as List) {'text': 'de $t'},
+            ],
+          },
+        );
+      };
+      expect(await texts(service(ServiceKind.deepl)), ['de unum duo tria', 'de quattuor quinque']);
+
+      final paths = <List<String>>[];
+      answer = (r, _) {
+        paths.add(r.uri.pathSegments);
+        return (200, {'translation': 'ja'});
+      };
+      final odd = plain('u', 'שלום a/b?', 'hbo');
+      expect((await service(ServiceKind.lingva).translate(odd, [0], 'de').single).text, 'ja');
+      expect(paths.single, ['m', 'api', 'v1', 'iw', 'de', 'שלום a/b?']);
+    });
+
+    test('the models of a provider are listed', () async {
+      answer = (r, _) => (
+        200,
+        {
+          'data': [
+            {'id': r.uri.path},
+            {'id': 'a'},
+          ],
+        },
+      );
+      expect(await service().models(), ['/m/models', 'a']);
+      expect(await service(ServiceKind.lingva).models(), isEmpty);
+    });
+  });
+
+  group('importing a corpus', () {
+    test('each file finds its format, and one that fails does not stop the others', () async {
+      final library = MemoryLibrary(const []);
+      final manifest = readManifest(
+        'file;id;title;licence;language\na/pax.txt;pax;De pace;CC0-1.0;la\nb.csv;paar;;;\n',
+      );
+      CorpusImport work() => CorpusImport(library, manifest: manifest, prefix: 'x-');
+      final files = [
+        file('a/pax.txt', 'unum duo\n\ntria quattuor'),
+        file('b.csv', 'ref,la,de\n1.1,unum duo,eins zwei'),
+        file('Über Öl.md', '# Eins\n\nDer Mensch ist nicht das und die Welt\n\n# Zwei\n\nnoch'),
+        file('leer.txt', '  '),
+        file('c.pdf', '%PDF-1.7'),
+        file(
+          'd.xml',
+          '<TEI><teiHeader><title>x</title><licence target="https://creativecommons.org/licenses/'
+              'by-nd/4.0/">BY-ND</licence></teiHeader><text xml:lang="deu"><p>eins</p></text></TEI>',
+        ),
+      ];
+      final importer = work(), done = [for (final f in files) importer.add(f)];
+      for (final d in done) {
+        for (final p in d.packs) {
+          await library.store(p);
+        }
+      }
+      expect(
+        [for (final p in library.packs) '${p.id} ${p.language} ${p.licence.id}'],
+        [
+          'pax la CC0-1.0',
+          'paar la LicenseRef-Unknown',
+          'paar-de de LicenseRef-Unknown',
+          'x-ueber-oel de LicenseRef-Unknown',
+          'x-d de LicenseRef-Unknown',
+        ],
+      );
+      expect([for (final d in done) d.problem != null], [false, false, false, true, true, false]);
+      expect(done.last.warnings.keys.single, contains('by-nd'));
+      expect((await library.open('pax')).info.title, 'De pace');
+      expect((await library.open('x-ueber-oel')).refs[1], '1.1');
+
+      // The second time, only what has changed.
+      final again = work();
+      expect(again.add(files[0]).same, 'pax');
+      final changed = again.add(file('Über Öl.md', '# A\n\nder und die\n\n# B\n\ndas ist'));
+      expect(Pack.open(changed.packs.single).info.id, 'x-ueber-oel');
+      // Another file must not take its place.
+      final other = file('andere/pax.txt', 'aliud est in et non');
+      expect(Pack.open(CorpusImport(library).add(other).packs.single).info.id, 'pax-2');
+    });
+
+    test('a manifest with a wrong column is refused', () {
+      expect(() => readManifest('file,titel\na,b'), throwsA(isA<UserError>()));
+      expect(() => readManifest('title\na'), throwsA(isA<UserError>()));
+    });
+  });
+
+  group('exporting', () {
+    final source = Pack.open(
+      readMarkdown(
+        '# I\n\nunum & <duo>[^1] tria.\n\nquattuor "quinque"; sex\n\n# II\n\n=septem\n\n'
+        '[^1]: nota *bene*',
+      ).$1(info('t', 'la')).pack.build(),
+    );
+    final other = Pack.open(
+      readTable(
+        'ref;text\n1.1;eins, zwei\n2.1;sieben',
+        language: 'ar',
+      ).of(0, info('u', 'ar')).pack.build(),
+    );
+    String text(String format, {bool both = false}) =>
+        utf8.decode(exportText(source, format, beside: [if (both) other]));
+
+    test('what was written can be read again, with its notes', () {
+      List<String> said(Pack p) => [
+        for (var i = 0; i < p.passageCount; i++)
+          '${p.refs[i]} ${p.passageText(i)}'
+              '${p.annotationsOf(i).where((a) => a.type == 'note').map((a) => ' {${a.data['text']}}').join()}',
+      ];
+      final wanted = said(source);
+      expect(wanted[1], '1.1 unum & <duo> tria. {nota bene}');
+      Pack again(ImportResult r) => Pack.open(r.pack.build());
+      final word = said(again(readDocx(exportText(source, 'docx')).$1(info('x', 'la'))));
+      expect(word, containsAllInOrder(wanted));
+      final web = said(again(readHtml(text('html')).$1(info('x', 'la'))));
+      expect(
+        web.map((l) => l.replaceFirst(RegExp(r'^\S+ '), '')),
+        containsAllInOrder(wanted.map((l) => l.replaceFirst(RegExp(r'^\S+ '), ''))),
+      );
+      final tei = again(importTei(text('tei'), info('x', 'la')));
+      expect(
+        [for (var i = 0; i < 5; i++) tei.passageText(i)],
+        [for (var i = 0; i < 5; i++) source.passageText(i)],
+      );
+      expect(licenceIn(describeTei(text('tei'))['licence']!)!.id, 'CC-BY-4.0');
+    });
+
+    test('translations stand beside the text, with all credits', () {
+      final table = readTable(text('csv', both: true));
+      expect(table.languages, ['la', 'ar']);
+      expect(table.rows[1].$2, ['unum & <duo> tria.', 'eins, zwei']);
+      // Not a formula.
+      expect(table.rows.last.$2.first, ' =septem');
+      expect(readTmx(text('tmx', both: true)).rows.map((r) => r.$1), ['1.1', '2.1']);
+      expect(() => text('tmx'), throwsA(isA<UserError>()));
+      expect(jsonDecode(text('jsonl', both: true).split('\n')[4]), {
+        'ref': '2.1', 'la': '=septem', 'ar': 'sieben', //
+      });
+      for (final format in ['html', 'markdown', 'text', 'tei', 'tmx']) {
+        expect(text(format, both: true), allOf(contains('A t'), contains('A u'), contains('CC')));
+      }
+      expect(text('html', both: true), contains('<td lang="ar" dir="rtl">sieben</td>'));
+      expect(exportText(source, 'docx', beside: [other]), isNotEmpty);
+    });
+  });
+}

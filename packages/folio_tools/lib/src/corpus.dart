@@ -1,0 +1,293 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:archive/archive.dart';
+import 'package:crypto/crypto.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+
+import 'import_text.dart';
+import 'library.dart';
+
+/// A file of the user. [name] may have folders in front.
+typedef UserFile = ({String name, Uint8List bytes});
+
+/// What is known of a text: `id`, `title`, `author`, `edition`, `language`,
+/// `licence`, `attribution`, `source`.
+const textFacts = [
+  'id',
+  'title',
+  'author',
+  'edition',
+  'language',
+  'licence',
+  'attribution',
+  'source',
+];
+
+/// What became of a file.
+class Imported {
+  Imported(this.file, {this.packs = const [], this.warnings = const {}, this.problem, this.same});
+
+  final String file;
+  final List<Uint8List> packs;
+  final Map<String, int> warnings;
+
+  /// Why it could not be imported.
+  final String? problem;
+
+  /// The id of the text that this file has become before, without a change.
+  final String? same;
+}
+
+/// Reads a table that describes files: the column `file` and any of
+/// [textFacts].
+Map<String, Map<String, String>> readManifest(String table) {
+  final rows = parseTable(table.replaceAll('\uFEFF', '').trim());
+  final names = [for (final n in rows.firstOrNull ?? const <String>[]) n.trim().toLowerCase()];
+  final at = names.indexOf('file');
+  if (at < 0) {
+    throw UserError('The table needs a column "file", and may have ${textFacts.join(', ')}');
+  }
+  final odd = names.where((n) => n.isNotEmpty && n != 'file' && !textFacts.contains(n));
+  if (odd.isNotEmpty) {
+    throw UserError('Unknown columns: ${odd.join(', ')}. There are ${textFacts.join(', ')}');
+  }
+  return {
+    for (final row in rows.skip(1))
+      if (at < row.length)
+        _path(row[at].trim()): {
+          for (final (i, n) in names.indexed)
+            if (i != at && i < row.length && row[i].trim().isNotEmpty) n: row[i].trim(),
+        },
+  };
+}
+
+String _path(String name) => name.replaceAll(r'\', '/').replaceFirst(RegExp(r'^\./'), '');
+
+/// Unpacks archives that hold several files. Word documents and EPUBs stay.
+Iterable<UserFile> unzipped(Iterable<UserFile> files) sync* {
+  for (final f in files) {
+    if (!_isZip(f.bytes) || _zipFormat(f) != null) {
+      yield f;
+      continue;
+    }
+    for (final part in ZipDecoder().decodeBytes(f.bytes)) {
+      final name = part.name.split('/').last;
+      if (!part.isFile || name.startsWith('.') || part.name.startsWith('__MACOSX/')) continue;
+      yield (name: part.name, bytes: Uint8List.fromList(part.content as List<int>));
+    }
+  }
+}
+
+bool _isZip(List<int> bytes) => bytes.length > 4 && bytes[0] == 0x50 && bytes[1] == 0x4B;
+
+String? _zipFormat(UserFile f) {
+  final names = {for (final p in ZipDecoder().decodeBytes(f.bytes)) p.name};
+  if (names.contains('word/document.xml')) return 'docx';
+  return names.contains('META-INF/container.xml') ? 'epub' : null;
+}
+
+/// The format of a file, by its content and its name.
+String formatOf(UserFile f) {
+  if (_isZip(f.bytes)) {
+    return _zipFormat(f) ?? (throw UserError('${f.name} is an archive of a kind we do not know'));
+  }
+  if (f.bytes.length > 4 && ascii.decode(f.bytes.sublist(0, 4), allowInvalid: true) == '%PDF') {
+    throw UserError(
+      '${f.name} is a PDF, which has no paragraphs. Convert it to Word or text first',
+    );
+  }
+  final guess = guessFormat(readText(f.name, f.bytes));
+  final ending = f.name.split('.').last.toLowerCase();
+  return switch (ending) {
+    'md' || 'markdown' when guess == 'text' => 'markdown',
+    'csv' || 'tsv' || 'tab' || 'jsonl' || 'ndjson' => 'table',
+    _ => guess,
+  };
+}
+
+/// Imports many files, one after the other, in the order given. A file that
+/// fails does not stop the others.
+///
+/// What is known of a text comes, in this order, from its line in [manifest],
+/// from the [facts] given for all, from the file itself, and from its name.
+/// Files that [library] already has in the same state are left alone.
+class CorpusImport {
+  CorpusImport(
+    this.library, {
+    this.format = 'auto',
+    this.manifest = const {},
+    this.facts = const {},
+    this.entities,
+    this.codes,
+    this.prefix = '',
+    this.again = false,
+  });
+
+  final Library library;
+  final String format;
+  final Map<String, Map<String, String>> manifest;
+  final Map<String, String> facts;
+  final String? entities, codes;
+
+  /// What the ids begin with that are made from file names.
+  final String prefix;
+
+  /// Whether to import files that have not changed.
+  final bool again;
+
+  late final _ids = {for (final p in library.packs) p.id: p};
+  final _taken = <String>{};
+
+  Imported add(UserFile file) {
+    try {
+      return _add(file);
+    } on UserError catch (e) {
+      return Imported(file.name, problem: e.message);
+    } on FormatException catch (e) {
+      return Imported(file.name, problem: e.message);
+    } on Exception catch (e) {
+      return Imported(file.name, problem: '$e');
+    }
+  }
+
+  Imported _add(UserFile file) {
+    final name = _path(file.name), short = name.split('/').last;
+    final own = manifest[name] ?? manifest[short] ?? const {};
+    final base =
+        own['id'] ?? facts['id'] ?? idFrom('$prefix${short.replaceFirst(RegExp(r'\.[^.]*$'), '')}');
+    if (!RegExp(r'^[a-z0-9][a-z0-9._-]*$').hasMatch(base)) {
+      throw UserError('"$base" is not an id: use a-z, 0-9, "-", "_" and "."');
+    }
+    final revision = 'sha256:${sha256.convert(file.bytes)}';
+    if (_ids[base]?.revision == revision && !again) return Imported(file.name, same: base);
+    final kind = format == 'auto' ? formatOf(file) : format;
+    final warnings = <String, int>{};
+    ImportResult Function(PackInfo)? make;
+    ParallelTexts? parallel;
+    var about = const <String, String>{};
+    switch (kind) {
+      case 'docx':
+        (make, about) = readDocx(file.bytes);
+      case 'epub':
+        (make, about) = readEpub(file.bytes);
+      case 'html':
+        (make, about) = readHtml(readText(file.name, file.bytes));
+      case 'markdown':
+        (make, about) = readMarkdown(readText(file.name, file.bytes));
+      case 'table':
+        parallel = readTable(
+          readText(file.name, file.bytes),
+          language: own['language'] ?? facts['language'] ?? '',
+        );
+      case 'tmx':
+        parallel = readTmx(readText(file.name, file.bytes));
+      default:
+        final source = readText(file.name, file.bytes);
+        if (kind == 'tei') about = describeTei(source);
+        make = (info) => importText(kind, source, info, entities: entities, codes: codes);
+    }
+    final known = {
+      for (final MapEntry(:key, :value) in about.entries)
+        if (key != 'licence') key: value,
+      ...facts,
+      ...own,
+    };
+    if (parallel != null && parallel.languages.first.isEmpty) {
+      final sample = parallel.rows.take(200).map((r) => r.$2.first).join(' ');
+      parallel = ParallelTexts([
+        _language(known, sample, file.name),
+        ...parallel.languages.skip(1),
+      ], parallel.rows);
+    }
+
+    final given = own['licence'] ?? facts['licence'];
+    final licence = given != null
+        ? licenceIn(given) ?? Licence.parse(given)
+        : _licence(about['licence'] ?? '', warnings);
+    PackInfo info(String id, String language) => PackInfo(
+      id: id,
+      title: known['title'] ?? short.replaceFirst(RegExp(r'\.[^.]*$'), ''),
+      author: known['author'],
+      edition: known['edition'],
+      language: language,
+      licence: licence,
+      attribution: known['attribution'] ?? short,
+      source: known['source'] ?? name,
+      revision: revision,
+    );
+
+    final id = _free(
+      base,
+      fixed: known.containsKey('id') || _ids[base]?.source == (known['source'] ?? name),
+    );
+    final packs = <Uint8List>[];
+    void keep(ImportResult result) {
+      if (result.pack.tokenCount == 0) throw UserError('No text found in this file');
+      result.warnings.forEach((w, n) => warnings[w] = (warnings[w] ?? 0) + n);
+      packs.add(result.pack.build());
+    }
+
+    if (parallel != null) {
+      for (final (i, language) in parallel.languages.indexed) {
+        final short = language.split('-').first;
+        if (parallel.rows.every((r) => r.$2[i].trim().isEmpty)) continue;
+        keep(parallel.of(i, info(i == 0 ? id : '$id-$short', i == 0 ? language : short)));
+      }
+      if (packs.isEmpty) throw UserError('No text found in this file');
+    } else {
+      final sample = known['language'] != null
+          ? ''
+          : _start(Pack.open(make!(info(id, 'und')).pack.build()));
+      keep(make!(info(id, _language(known, sample, file.name))));
+    }
+    _taken.add(id);
+    return Imported(file.name, packs: packs, warnings: warnings);
+  }
+
+  static String _start(Pack pack) => pack.text(0, pack.tokenCount < 3000 ? pack.tokenCount : 3000);
+
+  static String _language(Map<String, String> known, String sample, String file) {
+    final said = known['language']?.trim().toLowerCase();
+    if (said != null && said.isNotEmpty) {
+      const long = {
+        'lat': 'la', 'deu': 'de', 'ger': 'de', 'eng': 'en', 'fra': 'fr', 'fre': 'fr', //
+        'heb': 'he', 'ara': 'ar', 'per': 'fa', 'fas': 'fa', 'ita': 'it', 'spa': 'es', 'nld': 'nl',
+      };
+      // `de-DE` says more than we need; `la-x-medieval` does not.
+      final plain = said.replaceFirst(RegExp(r'-[a-z]{2}$'), '');
+      return long[plain] ?? plain;
+    }
+    return guessLanguage(sample) ??
+        (throw UserError('Say which language $file is in, such as --language=la'));
+  }
+
+  /// The licence a file names. One we do not know allows nothing.
+  static Licence _licence(String said, Map<String, int> warnings) {
+    final found = licenceIn(said), short = said.replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (found == null && short.isNotEmpty) {
+      final start = short.length > 80 ? '${short.substring(0, 80)}…' : short;
+      warnings['licence we do not know, so only for your own use: $start'] = 1;
+    }
+    return found ?? Licence.parse('LicenseRef-Unknown');
+  }
+
+  /// An id that no other text has. A text whose file has changed keeps its own.
+  String _free(String base, {required bool fixed}) {
+    if (!_taken.contains(base) && (fixed || !_ids.containsKey(base))) return base;
+    for (var n = 2; ; n++) {
+      if (!_taken.contains('$base-$n') && !_ids.containsKey('$base-$n')) return '$base-$n';
+    }
+  }
+}
+
+/// Makes an id from a title or a file name.
+String idFrom(String name) {
+  const plain = {'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'ß': 'ss', 'æ': 'ae', 'œ': 'oe'};
+  var id = compose(name).toLowerCase().split('').map((c) => plain[c] ?? c).join();
+  id = String.fromCharCodes(decompose(id).where((r) => !isMark(r)));
+  id = id.replaceAll(RegExp('[^a-z0-9]+'), '-').replaceAll(RegExp(r'^-+|-+$'), '');
+  if (id.length > 40) id = id.substring(0, 40).replaceFirst(RegExp(r'-+$'), '');
+  return id.isEmpty ? 'text' : id;
+}

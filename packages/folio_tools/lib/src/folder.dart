@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -8,13 +9,14 @@ import 'package:http/http.dart' as http;
 
 import 'analyse_io.dart';
 import 'library.dart';
-import 'machine.dart';
 import 'meaning.dart';
 import 'models.dart';
 import 'services.dart';
+import 'whole_texts.dart' show Listener;
 
 /// Packs stored as `<id>.folio` in one folder.
-class FolderLibrary implements WritableLibrary, ModelLibrary, MeaningLibrary, ServiceLibrary {
+class FolderLibrary
+    implements WritableLibrary, ModelLibrary, MeaningLibrary, ServiceLibrary, Listener {
   FolderLibrary(this.folder);
 
   /// `$FOLIO_HOME`, or `.crispfolio` in the home folder.
@@ -27,17 +29,68 @@ class FolderLibrary implements WritableLibrary, ModelLibrary, MeaningLibrary, Se
   final Directory folder;
   final _open = <String, Pack>{};
 
-  /// Set up by the user in the environment, so that no caller can choose where
-  /// texts are sent.
+  /// Whether a person gives the commands, not an assistant.
+  bool byUser = false;
+
   @override
-  Machine? get service {
+  void hear(String news) {
+    if (byUser) stderr.writeln(news);
+  }
+
+  File get _services => File('${folder.path}/services.json');
+
+  /// The services that the user has set up: name to `provider`, `model`,
+  /// `address` and `variable`, the place of the key in the environment.
+  Map<String, Map<String, String>> get services => {
+    if (_services.existsSync())
+      for (final MapEntry(:key, :value)
+          in (jsonDecode(_services.readAsStringSync()) as Map<String, Object?>).entries)
+        key: (value as Map<String, Object?>).cast<String, String>(),
+  };
+
+  set services(Map<String, Map<String, String>> all) {
+    folder.createSync(recursive: true);
+    _services.writeAsStringSync('${const JsonEncoder.withIndent('  ').convert(all)}\n');
+  }
+
+  /// A service is set up by the user, so that no assistant can choose where
+  /// texts are sent. Besides those in [services], `service` is the one in the
+  /// environment. Only a person can also name `provider/model` right away.
+  @override
+  TranslationService? serviceNamed(String name) {
     final env = Platform.environment;
-    return TranslationService.fromJson({
-      'kind': env['FOLIO_SERVICE'],
-      'address': env['FOLIO_SERVICE_ADDRESS'],
-      'key': env['FOLIO_SERVICE_KEY'],
-      'model': env['FOLIO_SERVICE_MODEL'],
+    if (name == 'service') {
+      return TranslationService.fromJson({
+        'kind': env['FOLIO_SERVICE'],
+        'address': env['FOLIO_SERVICE_ADDRESS'],
+        'key': env['FOLIO_SERVICE_KEY'],
+        'model': env['FOLIO_SERVICE_MODEL'],
+      });
+    }
+    if (services[name] case final known?) return provided(known);
+    final slash = name.indexOf('/');
+    if (!byUser) return null;
+    return provided({
+      'provider': slash < 0 ? name : name.substring(0, slash),
+      if (slash > 0) 'model': name.substring(slash + 1),
     });
+  }
+
+  /// The service that [choice] describes, with the key from the environment.
+  TranslationService? provided(Map<String, String> choice) {
+    final provider = providers.where((p) => p.id == choice['provider']).firstOrNull;
+    if (provider == null) return null;
+    final variable = choice['variable'] ?? provider.variable;
+    final key = variable == null ? '' : Platform.environment[variable] ?? '';
+    if (key.isEmpty && variable != null && provider.kind != ServiceKind.libre) {
+      throw UserError('Put your key for ${provider.title} into the environment as $variable');
+    }
+    return TranslationService(
+      provider.kind,
+      address: choice['address'] ?? provider.address,
+      key: key,
+      model: choice['model'] ?? '',
+    );
   }
 
   static final _id = RegExp(r'^[a-z0-9][a-z0-9._-]*$');

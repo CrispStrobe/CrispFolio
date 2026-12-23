@@ -3,18 +3,20 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:args/args.dart';
-import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:http/http.dart' as http;
 
 import 'commands.dart';
+import 'corpus.dart';
 import 'download.dart';
+import 'export.dart';
 import 'folder.dart';
 import 'import_text.dart';
 import 'library.dart';
 import 'mcp.dart';
 import 'models.dart';
+import 'services.dart';
 
 final _formats = importFormats.keys;
 
@@ -23,17 +25,22 @@ Future<int> runCli(List<String> arguments, {FolderLibrary? library}) async {
   final shelf = library ?? FolderLibrary.standard();
   final name = arguments.firstOrNull;
   final rest = arguments.skip(1).toList();
+  shelf.byUser = name != 'mcp';
   try {
     switch (name) {
       case null || 'help' || '--help' || '-h':
-        stdout.writeln(_usage());
+        stdout.writeln(rest.isEmpty ? _usage() : _help(rest.first));
         return 0;
       case 'mcp':
         return await _serve(shelf);
       case 'get':
         return await _get(shelf, rest);
       case 'import':
-        return _import(shelf, rest);
+        return await _import(shelf, rest);
+      case 'export':
+        return await _export(shelf, rest);
+      case 'services':
+        return await _setUpServices(shelf, rest);
     }
     final command = commands.where((c) => c.name == name).firstOrNull;
     if (command == null) throw UserError('Unknown command "$name". Try: folio help');
@@ -47,24 +54,83 @@ Future<int> runCli(List<String> arguments, {FolderLibrary? library}) async {
   }
 }
 
+/// Commands that only a person can give: what they do in one line, and how.
+final _own = {
+  'get': (
+    'Downloads texts, dictionaries and models',
+    'folio get [<id>…]\n\nWithout an id, lists what there is.',
+  ),
+  'import': (
+    'Takes in your own files, one or whole folders',
+    'folio import [<format>] <file, folder or zip>… [--language=…]\n\n'
+        'Formats: ${_formats.map((f) => '$f (${importFormats[f]})').join(', ')}.\n'
+        'Without a format, each file shows its own. A table names its columns: ref, text, note, or\n'
+        'languages such as la and de, which gives a text and its translations.\n\n'
+        '  --id --title --author --edition --attribution --source   what the text is\n'
+        '  --language   such as la, grc, de; without it, a guess\n'
+        '  --licence    such as CC-BY-4.0; without it, what the file says, or for your own use only\n'
+        '  --manifest   a table with the column "file" and any of the above, for many files\n'
+        '  --prefix     what the ids begin with that are made from file names\n'
+        '  --again      also files that have not changed since the last time\n'
+        '  --entities   a character table, --codes: your own TUSTEP codes and tags\n\n'
+        'A file that fails does not stop the others.',
+  ),
+  'export': (
+    'Writes a text into a file, also with translations beside it',
+    'folio export <text> [--format=…] [--with=…] [--ref=…] [--out=…]\n\n'
+        'Formats: ${exportFormats.entries.map((e) => '${e.key} (${e.value.$1})').join(', ')}.\n'
+        '  --with   ids of the texts beside it, with commas, such as a translation\n'
+        '  --ref    only this place\n'
+        '  --out    the file; without it <text>.<ending>',
+  ),
+  'services': (
+    'Sets up services that translate, with your own keys',
+    'folio services                         what is set up, and what there is\n'
+        'folio services models <provider>       which models your key can use\n'
+        'folio services add <name> --provider=… [--model=…] [--address=…] [--variable=…]\n'
+        'folio services remove <name>\n\n'
+        'Keys stay in the environment, under the name that --variable gives or the usual one.\n'
+        'The name then stands for the service: folio translate-text <text> --model=<name>.\n'
+        'Without setting anything up, --model=provider/model does the same. Assistants (MCP)\n'
+        'can only use what is set up here.',
+  ),
+  'mcp': ('Serves the commands to an assistant over standard input and output', 'folio mcp'),
+};
+
 String _usage() {
+  String line(String name, String about) => '  ${name.padRight(16)}$about';
   final lines = [
-    'folio: read and search classical texts',
+    'folio: read, search, import and translate classical texts',
     '',
     for (final c in commands)
-      '  ${[c.name, for (final p in c.params) p.required ? '<${p.name}>' : '[--${p.name}=…]'].join(' ')}\n'
-          '      ${c.help}',
-    '  get [<id>…]\n      Downloads texts and builds their packs. Without an id, lists what there is.',
-    '  import <${_formats.join('|')}> <file> --id=… --title=… --language=… --licence=… --attribution=…\n'
-        '      Turns your own file into a pack. Also --author, --edition, --source,\n'
-        '      --entities=<file> (character table) and --codes=<file> (your own TUSTEP codes and tags).',
-    '  mcp\n      Serves these commands to an assistant over standard input and output.',
+      line(
+        c.name,
+        '${c.help.split(RegExp(r'\. |: |, so that')).first.replaceFirst(RegExp(r'\.$'), '')}.',
+      ),
+    for (final MapEntry(:key, :value) in _own.entries) line(key, '${value.$1}.'),
     '',
-    'Add --json for machine-readable output. Packs are in \$FOLIO_HOME or ~/.crispfolio.',
-    '\$CRISPASR_LIBRARY can name the native library of CrispASR for faster translation,',
-    '\$CRISPEMBED_LIBRARY that of CrispEmbed for the search by meaning.',
+    'folio help <command> tells more. Add --json for machine-readable output.',
+    'Packs are in \$FOLIO_HOME or ~/.crispfolio. \$CRISPASR_LIBRARY can name the native library',
+    'of CrispASR for faster translation, \$CRISPEMBED_LIBRARY that of CrispEmbed for the search',
+    'by meaning.',
   ];
   return lines.join('\n');
+}
+
+String _help(String name) {
+  if (_own[name] case final own?) return '${own.$1}.\n\n${own.$2}';
+  final c =
+      commands.where((c) => c.name == name).firstOrNull ??
+      (throw UserError('Unknown command "$name". Try: folio help'));
+  return [
+    'folio ${[c.name, for (final p in c.params) p.required ? '<${p.name}>' : '[--${p.name}=…]'].join(' ')}',
+    '',
+    c.help,
+    if (c.params.isNotEmpty) '',
+    for (final p in c.params)
+      '  ${p.name.padRight(12)}${p.help}${p.table ? '; from a file: --${p.name}=@file' : ''}'
+          '${p.fallback == null ? '' : ' (${p.fallback})'}',
+  ].join('\n');
 }
 
 Future<int> _run(Library library, Command command, List<String> arguments) async {
@@ -93,7 +159,11 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
     if (last) break;
   }
   for (final p in command.params) {
-    if (parsed.wasParsed(p.name)) values[p.name] = parsed.option(p.name);
+    if (!parsed.wasParsed(p.name)) continue;
+    final value = parsed.option(p.name)!;
+    values[p.name] = p.table && value.startsWith('@')
+        ? readText(value, _bytes(value.substring(1)))
+        : value;
   }
   final result = await command(library, values);
   stdout.writeln(
@@ -155,46 +225,185 @@ Future<int> _get(FolderLibrary library, List<String> ids) async {
   return 0;
 }
 
-int _import(FolderLibrary library, List<String> arguments) {
-  final parser = ArgParser();
-  const required = ['id', 'title', 'language', 'licence', 'attribution'];
-  for (final o in [...required, 'author', 'edition', 'source', 'entities', 'codes']) {
+Future<int> _import(FolderLibrary library, List<String> arguments) async {
+  final parser = ArgParser()..addFlag('again', negatable: false);
+  for (final o in [...textFacts, 'manifest', 'prefix', 'entities', 'codes']) {
     parser.addOption(o);
   }
-  final parsed = parser.parse(arguments);
-  if (parsed.rest.length != 2 || !_formats.contains(parsed.rest.first)) {
-    throw UserError('Usage: folio import <${_formats.join('|')}> <file> --id=…');
-  }
-  for (final o in required) {
-    if (parsed.option(o) == null) throw UserError('Missing --$o');
-  }
-  final [format, path] = parsed.rest;
-  final info = PackInfo(
-    id: parsed.option('id')!,
-    title: parsed.option('title')!,
-    author: parsed.option('author'),
-    edition: parsed.option('edition'),
-    language: parsed.option('language')!,
-    licence: Licence.parse(parsed.option('licence')!),
-    attribution: parsed.option('attribution')!,
-    source: parsed.option('source') ?? path.split(RegExp(r'[/\\]')).last,
-  );
-  final bytes = _bytes(path);
-  info.revision = 'sha256:${sha256.convert(bytes)}';
-  final source = readText(path, bytes);
-  String? table(String option) {
-    final file = parsed.option(option);
-    return file == null ? null : readText(file, _bytes(file));
-  }
+  final parsed = parser.parse(arguments), rest = parsed.rest.toList();
+  final format = rest.length > 1 && _formats.contains(rest.first) ? rest.removeAt(0) : 'auto';
+  if (rest.isEmpty) throw UserError(_help('import'));
+  String? table(String option) => switch (parsed.option(option)) {
+    null => null,
+    final file => readText(file, _bytes(file)),
+  };
 
-  final result = importText(
-    format,
-    source,
-    info,
+  final work = CorpusImport(
+    library,
+    format: format,
+    facts: {for (final f in textFacts) f: ?parsed.option(f)},
+    manifest: switch (table('manifest')) {
+      null => const {},
+      final t => readManifest(t),
+    },
     entities: table('entities'),
     codes: table('codes'),
+    prefix: parsed.option('prefix') ?? '',
+    again: parsed.flag('again'),
   );
-  _store(library, result.pack.build(), result.warnings);
+  final paths = [for (final path in rest) ..._filesIn(path)];
+  if (work.facts.containsKey('id') && paths.length > 1) {
+    throw UserError('--id is for a single file. Use --prefix, or --manifest for many');
+  }
+  var texts = 0, same = 0, failed = 0;
+  // One after the other, since a corpus may be larger than memory.
+  for (final (path, name) in paths) {
+    final Iterable<UserFile> files;
+    try {
+      files = unzipped([(name: name, bytes: Uint8List.fromList(_bytes(path)))]).toList();
+    } on FormatException catch (e) {
+      failed++;
+      stderr.writeln('$path: ${e.message}');
+      continue;
+    }
+    for (final file in files) {
+      final done = work.add(file);
+      if (done.problem case final problem?) {
+        failed++;
+        stderr.writeln('${file.name}: $problem');
+      } else if (done.same != null) {
+        same++;
+      } else {
+        for (final (i, bytes) in done.packs.indexed) {
+          texts++;
+          _store(library, bytes, i == 0 ? done.warnings : const {});
+        }
+      }
+    }
+  }
+  if (texts + same + failed > 1) {
+    stdout.writeln(
+      '$texts texts imported${same > 0 ? ', $same files as before' : ''}'
+      '${failed > 0 ? ', $failed files failed' : ''}',
+    );
+  } else if (same > 0) {
+    stdout.writeln('Nothing new: the file is as before. --again imports it all the same.');
+  }
+  return failed == 0
+      ? 0
+      : texts + same == 0
+      ? 2
+      : 1;
+}
+
+/// The files at [path], with the names they have below it.
+List<(String, String)> _filesIn(String path) {
+  if (!Directory(path).existsSync()) return [(path, path.split(RegExp(r'[/\\]')).last)];
+  final root = Directory(path).absolute.path;
+  final out = [
+    for (final f in Directory(path).listSync(recursive: true).whereType<File>())
+      if (f.absolute.path.substring(root.length).replaceFirst(RegExp(r'^[/\\]'), '') case final name
+          when !name.split(RegExp(r'[/\\]')).any((p) => p.startsWith('.')))
+        (f.path, name),
+  ];
+  return out..sort((a, b) => a.$2.compareTo(b.$2));
+}
+
+Future<int> _export(FolderLibrary library, List<String> arguments) async {
+  final parser = ArgParser()
+    ..addOption('format')
+    ..addOption('with')
+    ..addOption('ref')
+    ..addOption('out');
+  final parsed = parser.parse(arguments);
+  if (parsed.rest.length != 1) throw UserError(_help('export'));
+  final pack = await library.open(parsed.rest.single), out = parsed.option('out');
+  // The name of the file may say the format.
+  final ending = out?.split('.').last.toLowerCase();
+  final format =
+      parsed.option('format') ??
+      exportFormats.entries.where((e) => e.value.$2 == ending).firstOrNull?.key ??
+      'text';
+  final bytes = exportText(
+    pack,
+    format,
+    beside: [
+      for (final id in parsed.option('with')?.split(',') ?? const <String>[])
+        await library.open(id.trim()),
+    ],
+    passages: switch (parsed.option('ref')) {
+      null => null,
+      final ref => switch (pack.resolve(ref)) {
+        [] => throw UserError('${pack.info.id} has no passage "$ref"'),
+        final found => found,
+      },
+    },
+  );
+  final target = File(out ?? '${pack.info.id}.${exportFormats[format]!.$2}');
+  if (out == null && target.existsSync()) {
+    throw UserError('${target.path} is there already. Name another file with --out');
+  }
+  await target.writeAsBytes(bytes);
+  stdout.writeln(target.path);
+  return 0;
+}
+
+Future<int> _setUpServices(FolderLibrary library, List<String> arguments) async {
+  final parser = ArgParser();
+  for (final o in ['provider', 'model', 'address', 'variable']) {
+    parser.addOption(o);
+  }
+  final parsed = parser.parse(arguments), known = library.services;
+  TranslationService open(String name) =>
+      library.serviceNamed(name) ??
+      (throw UserError('No service "$name". There are: ${providers.map((p) => p.id).join(', ')}'));
+  switch (parsed.rest) {
+    case []:
+      if (known.isNotEmpty) stdout.writeln('Set up:');
+      known.forEach((name, s) {
+        stdout.writeln('  ${name.padRight(16)}${s['provider']} ${s['model'] ?? ''}');
+      });
+      stdout.writeln('Providers, and where they look for your key:');
+      for (final p in providers) {
+        final variable = p.variable;
+        final found = variable != null && (Platform.environment[variable] ?? '').isNotEmpty;
+        stdout.writeln(
+          '  ${p.id.padRight(16)}${p.title}'
+          '${variable == null ? '' : ', $variable${found ? ' (found)' : ''}'}',
+        );
+      }
+      stdout.writeln('\n${_own['services']!.$2}');
+    case ['models', final provider]:
+      final all = await open(provider).models();
+      stdout.writeln(all.isEmpty ? '$provider has no models to choose from' : all.join('\n'));
+    case ['add', final name]:
+      if (!RegExp(r'^[a-z0-9][a-z0-9._-]*$').hasMatch(name) || name == 'service') {
+        throw UserError('"$name" is no name: use a-z, 0-9, "-", "_" and "."');
+      }
+      if (models.any((m) => m.id == name)) throw UserError('"$name" is the name of a model');
+      final choice = {
+        for (final o in ['provider', 'model', 'address', 'variable']) o: ?parsed.option(o),
+      };
+      choice.putIfAbsent('provider', () => name);
+      final provider =
+          providers.where((p) => p.id == choice['provider']).firstOrNull ??
+          (throw UserError('No provider "${choice['provider']}". See: folio services'));
+      final missing = TranslationService(
+        provider.kind,
+        address: choice['address'] ?? provider.address,
+        model: choice['model'] ?? '',
+      ).missing;
+      if (missing != null) {
+        throw UserError('$missing. See: folio services models ${provider.id}');
+      }
+      library.services = {...known, name: choice};
+      stdout.writeln('$name: ready. Use it with --model=$name');
+    case ['remove', final name]:
+      if (known.remove(name) == null) throw UserError('No service "$name" is set up');
+      library.services = known;
+    default:
+      throw UserError(_help('services'));
+  }
   return 0;
 }
 

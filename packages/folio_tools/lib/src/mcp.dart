@@ -53,7 +53,7 @@ class McpServer {
                 'name': c.tool,
                 'description': c.help,
                 'inputSchema': c.inputSchema,
-                'annotations': {'readOnlyHint': true, 'openWorldHint': c.online},
+                'annotations': {'readOnlyHint': !c.stores, 'openWorldHint': c.online},
               },
           ],
         });
