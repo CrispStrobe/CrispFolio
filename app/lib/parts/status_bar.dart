@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/notices.dart';
@@ -53,13 +52,16 @@ class _NoticeClockState extends State<NoticeClock> {
 /// The bar at the bottom of every page: controls and facts of the page, and
 /// for some seconds at a time what the app has to say.
 class StatusBar extends StatelessWidget {
-  const StatusBar({super.key, this.controls = const [], this.facts = const []});
+  const StatusBar({super.key, this.controls = const [], this.facts = const [], this.compact});
 
   /// Always visible, on the left.
   final List<Widget> controls;
 
   /// On the right, where there is room. A message takes their place.
   final List<Widget> facts;
+
+  /// Whether messages stand above the controls. By default, on narrow pages.
+  final bool? compact;
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +70,7 @@ class StatusBar extends StatelessWidget {
       listenable: notices,
       builder: (context, _) {
         final theme = Theme.of(context), notice = notices.current;
-        final wide = MediaQuery.sizeOf(context).width >= 720;
+        final wide = !(compact ?? MediaQuery.sizeOf(context).width < 720);
         // On phones the message gets a line of its own, so that the controls
         // stay within reach.
         if (!wide && controls.isEmpty && notice == null) return const SizedBox.shrink();
@@ -103,11 +105,10 @@ class StatusBar extends StatelessWidget {
                                   : Row(mainAxisAlignment: MainAxisAlignment.end, children: facts),
                             ),
                             if (notices.past.isNotEmpty) const _PastNotices(),
-                            if (kIsWeb)
-                              TextButton(
-                                onPressed: () => openAbout(context),
-                                child: const Text('Impressum'),
-                              ),
+                            TextButton(
+                              onPressed: () => openAbout(context),
+                              child: const Text('Impressum'),
+                            ),
                           ],
                         ),
                       ),

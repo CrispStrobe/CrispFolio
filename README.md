@@ -92,6 +92,10 @@ results are never mixed with those of an exact search.
 [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed), which translate and prepare
 texts faster and run larger models. Without them, engines in Dart do the work.
 
+`native/build.sh linux`, `macos` or `android` builds them into the app, before
+`flutter build`. On computers, the app then also offers MADLAD, which translates nearly
+all languages; on phones the engine speeds up the search by meaning.
+
 ### Your own texts
 
 TEI P5, TUSTEP files, OpenITI mARkdown and plain text become packs:

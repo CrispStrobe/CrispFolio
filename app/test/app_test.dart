@@ -237,13 +237,13 @@ void main() {
     expect(find.textContaining('Continue at John 1:4'), findsOneWidget);
   });
 
-  for (final size in [phone, desktop]) {
+  for (final size in [phone, const Size(744, 1133), const Size(900, 700), desktop]) {
     testWidgets('the bar leads to the ends of a text and back ($size)', (tester) async {
       await show(tester, await shelfWith([greek()]), size);
       await tester.tap(find.text('Title of gnt'));
       await tester.pumpAndSettle();
       Future<void> choose(String what) async {
-        if (size == phone) {
+        if (size.width < 1000) {
           await tester.tap(find.byTooltip('More places and facts'));
           await tester.pumpAndSettle();
           await tester.tap(find.text(what));

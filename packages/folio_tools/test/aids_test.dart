@@ -131,6 +131,22 @@ void main() {
       );
     });
 
+    test('a key is not sent in the open', () {
+      String? missing(String address) =>
+          TranslationService(ServiceKind.libre, address: address, key: 'k').missing;
+      expect(missing('http://example.com'), contains('https://'));
+      expect(missing('http://10.example.com'), contains('https://'));
+      for (final near in [
+        'http://localhost:11434/v1',
+        'http://192.168.1.5',
+        'https://example.com',
+      ]) {
+        expect(missing(near), isNull);
+      }
+      expect(TranslationService(ServiceKind.libre, address: 'http://example.com').missing, isNull);
+      expect(TranslationService(ServiceKind.libre, address: 'file:///etc').missing, isNotNull);
+    });
+
     test('LibreTranslate reports what is wrong', () async {
       answer = (r, body) {
         r.response.statusCode = 400;

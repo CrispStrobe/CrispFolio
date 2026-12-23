@@ -33,6 +33,12 @@ Future<void> main() async {
         name,
       ], await rootBundle.loadString('packages/folio_analysis/LICENSE-$file.txt'));
     }
+    if (!kIsWeb) {
+      yield LicenseEntryWithLineBreaks([
+        'CrispASR',
+        'CrispEmbed',
+      ], await rootBundle.loadString('assets/engines.txt'));
+    }
   });
   final shelf = Shelf(await openStorage());
   await shelf.load();

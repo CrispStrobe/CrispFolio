@@ -64,9 +64,20 @@ class TranslationService implements Machine {
     if (uri == null || !uri.hasAuthority || !const {'http', 'https'}.contains(uri.scheme)) {
       return 'The address must begin with https:// or http://';
     }
+    if (key.isNotEmpty && uri.scheme == 'http' && !_isNear(uri.host)) {
+      return 'A key may only be sent to an address that begins with https://';
+    }
     if (kind == ServiceKind.chat && model.isEmpty) return 'Name the model to use';
     return null;
   }
+
+  /// Whether [host] is this computer or one in the user's own network.
+  static bool _isNear(String host) =>
+      host == 'localhost' ||
+      host == '::1' ||
+      host.endsWith('.local') ||
+      RegExp(r'^(127|10)\.|^192\.168\.|^172\.(1[6-9]|2\d|3[01])\.').hasMatch(host) &&
+          RegExp(r'^[\d.]+$').hasMatch(host);
 
   String get host => Uri.tryParse(address)?.host ?? address;
 

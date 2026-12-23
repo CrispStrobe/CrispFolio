@@ -13,6 +13,30 @@ import 'package:ffi/ffi.dart';
 
 import 'folio_translate.dart';
 
+/// Finds the native library of `crispasr` or `crispembed`: the one that a
+/// variable such as `CRISPASR_LIBRARY` names, or the one that came with this
+/// program (see `native/build.sh`). Null if there is none that works here.
+String? nativeLibrary(String engine) => _found.putIfAbsent(engine, () {
+  if (Platform.environment['${engine.toUpperCase()}_LIBRARY'] case final given?) return given;
+  final home = File(Platform.resolvedExecutable).parent.path;
+  final path = switch (Platform.operatingSystem) {
+    'android' => 'libfolio_$engine.so',
+    'linux' => '$home/lib/libfolio_$engine.so',
+    'macos' => '$home/../Frameworks/libfolio_$engine.dylib',
+    'windows' => '$home\\folio_$engine.dll',
+    _ => null,
+  };
+  if (path == null) return null;
+  try {
+    DynamicLibrary.open(path);
+    return path;
+  } on ArgumentError {
+    return null;
+  }
+});
+
+final _found = <String, String?>{};
+
 typedef _Open = Pointer<Void> Function(Pointer<Utf8> model, Pointer<Utf8> kind, int threads);
 typedef _Translate =
     Pointer<Utf8> Function(

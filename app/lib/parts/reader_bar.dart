@@ -66,7 +66,9 @@ class _ReaderBarState extends State<ReaderBar> {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    final wide = width >= 720;
+    // Large letters and the warning need room.
+    final wide =
+        width >= (widget.machine ? 1080 : 1000) * MediaQuery.textScalerOf(context).scale(14) / 14;
     return ValueListenableBuilder<int>(
       valueListenable: widget.current,
       builder: (context, passage, _) {
@@ -119,6 +121,7 @@ class _ReaderBarState extends State<ReaderBar> {
         );
         if (!wide) {
           return StatusBar(
+            compact: true,
             controls: [
               back,
               previous,
@@ -155,6 +158,7 @@ class _ReaderBarState extends State<ReaderBar> {
           );
         }
         return StatusBar(
+          compact: false,
           controls: [
             back,
             step('Forward again', Icons.redo, widget.onForward),

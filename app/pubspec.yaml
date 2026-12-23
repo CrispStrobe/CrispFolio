@@ -44,6 +44,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/icon.png
+    - assets/engines.txt
     - assets/fonts/OFL-alegreyasans.txt
     - assets/fonts/OFL-gentiumplus.txt
     - assets/fonts/OFL-notoserifhebrew.txt

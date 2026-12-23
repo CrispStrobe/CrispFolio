@@ -97,7 +97,8 @@ class FolderLibrary implements WritableLibrary, ModelLibrary, MeaningLibrary, Se
   @override
   Set<String> get installedModels => {
     for (final m in allModels)
-      if (modelFile(m.id).existsSync() && (m.native == null || _native != null)) m.id,
+      if (modelFile(m.id).existsSync() && (m.native == null || nativeLibrary('crispasr') != null))
+        m.id,
   };
 
   @override
@@ -108,27 +109,28 @@ class FolderLibrary implements WritableLibrary, ModelLibrary, MeaningLibrary, Se
     workers: Platform.numberOfProcessors.clamp(1, 8),
   );
 
-  static final _native = Platform.environment['CRISPASR_LIBRARY'];
   final _engines = <String, Translator>{};
 
   /// `$CRISPASR_LIBRARY` may name the native library of CrispASR, which is
-  /// faster. Without it, the engine in Dart does the work.
+  /// faster. Without it, the engine in Dart does the work where it can, since it
+  /// also tells which words belong together.
   @override
   Future<Translator> translator(TranslationModel model) async => _engines[model.id] ??= () {
     final file = modelFile(model.id);
-    if (_native case final library?) {
+    final wanted = model.native != null || Platform.environment.containsKey('CRISPASR_LIBRARY');
+    if (nativeLibrary('crispasr') case final library? when wanted) {
       return NativeTranslator(library, file.path, kind: model.native ?? 'marian');
     }
     return DartTranslator.ofFile(file.readAsBytesSync(), fast: true);
   }();
 
-  /// `$CRISPEMBED_LIBRARY` may name the native library of CrispEmbed. It is
+  /// The native library of CrispEmbed, if there is one, is
   /// about twice as fast as the engine in Dart, or more with a graphics card.
   @override
   Future<Encoder> encoder(MeaningSearchModel model) async {
     final path = modelFile(model.id).path;
     final threads = Platform.numberOfProcessors;
-    if (Platform.environment['CRISPEMBED_LIBRARY'] case final library?) {
+    if (nativeLibrary('crispembed') case final library?) {
       return NativeEncoder(library, path, threads: threads.clamp(1, 8));
     }
     return IsolateEncoder(path, workers: (threads - 1).clamp(1, 6));

@@ -1,5 +1,8 @@
 .dart_tool/
 build/
+# Engines made by native/build.sh.
+/app/*/engines/
+jniLibs/
 # Built packs and downloaded sources never belong in the repository.
 *.folio
 /data/

@@ -55,7 +55,10 @@ class _FolderModels implements ModelStore {
   late final _library = FolderLibrary(Directory(_folder));
 
   @override
-  bool canHold(LocalModel model) => model.native == null;
+  bool canHold(LocalModel model) =>
+      model.native == null || !_onPhone && nativeLibrary('crispasr') != null;
+
+  static final _onPhone = Platform.isAndroid || Platform.isIOS;
 
   @override
   Future<Set<String>> installed() async => _library.installedModels;
@@ -93,15 +96,15 @@ class _FolderModels implements ModelStore {
     if (file.existsSync()) await file.delete();
   }
 
-  /// Each worker holds the model in memory once.
+  /// Each worker of the engine in Dart holds the model in memory once.
   @override
-  Future<Encoder> openEncoder(String id) async => IsolateEncoder(
-    _library.modelFile(id).path,
-    workers: (Platform.numberOfProcessors ~/ 2).clamp(
-      1,
-      Platform.isAndroid || Platform.isIOS ? 2 : 4,
-    ),
-  );
+  Future<Encoder> openEncoder(String id) async {
+    final path = _library.modelFile(id).path, half = Platform.numberOfProcessors ~/ 2;
+    if (nativeLibrary('crispembed') case final library?) {
+      return NativeEncoder(library, path, threads: half.clamp(1, 8));
+    }
+    return IsolateEncoder(path, workers: half.clamp(1, _onPhone ? 2 : 4));
+  }
 
   @override
   Future<Uint8List> analyse(
@@ -112,10 +115,7 @@ class _FolderModels implements ModelStore {
     text,
     _library.modelFile(model.id).path,
     model.credit,
-    workers: (Platform.numberOfProcessors ~/ 2).clamp(
-      1,
-      Platform.isAndroid || Platform.isIOS ? 3 : 8,
-    ),
+    workers: (Platform.numberOfProcessors ~/ 2).clamp(1, _onPhone ? 3 : 8),
     onProgress: onProgress,
   );
 
@@ -123,6 +123,10 @@ class _FolderModels implements ModelStore {
   @override
   Future<Translator> open(String id) async {
     final file = _library.modelFile(id);
+    final kind = allModels.firstWhere((m) => m.id == id).native;
+    if (kind != null) {
+      return NativeTranslator(nativeLibrary('crispasr')!, file.path, kind: kind);
+    }
     return IsolateTranslator(file.path, fast: file.lengthSync() < 150000000);
   }
 }

@@ -61,7 +61,7 @@ class _QuickTranslationState extends State<QuickTranslation> {
     final id = Shelf.machineId(info.id, target);
     final running = shelf.translating.containsKey(info.id);
 
-    final buttons = Wrap(
+    Widget buttons({bool again = false}) => Wrap(
       spacing: 8,
       runSpacing: 8,
       crossAxisAlignment: WrapCrossAlignment.center,
@@ -84,7 +84,10 @@ class _QuickTranslationState extends State<QuickTranslation> {
             i == 0
                 ? OutlinedButton(
                     onPressed: () => _translate(shelf, m, target),
-                    child: Text(m is TranslationService ? 'Translate with ${m.host}' : 'Translate'),
+                    child: Text(
+                      '${again ? 'Translate again' : 'Translate'}'
+                      '${m is TranslationService ? ' with ${m.host}' : ''}',
+                    ),
                   )
                 : TextButton(
                     onPressed: () => _translate(shelf, m, target),
@@ -125,7 +128,7 @@ class _QuickTranslationState extends State<QuickTranslation> {
               builder: (context, state) {
                 final machine = state.data;
                 final at = machine?.find(widget.pack.refs[widget.passage]).firstOrNull;
-                if (machine == null || at == null) return buttons;
+                if (machine == null || at == null) return buttons();
                 if (!_shown) {
                   return Align(
                     alignment: Alignment.centerLeft,
@@ -148,7 +151,8 @@ class _QuickTranslationState extends State<QuickTranslation> {
                       '${machine.info.attribution.split('Translated by a machine: ').last}',
                       style: theme.textTheme.bodySmall,
                     ),
-                    buttons,
+                    const SizedBox(height: 8),
+                    buttons(again: true),
                     Align(
                       alignment: Alignment.centerLeft,
                       child: TextButton(
@@ -162,7 +166,7 @@ class _QuickTranslationState extends State<QuickTranslation> {
               },
             )
           else
-            buttons,
+            buttons(),
           if (_error != null) Message(explain(_error!), icon: Icons.error_outline),
           if (_offers && machines.isEmpty) ...[
             ReadingAids(widget.pack, kinds: const {AidKind.machine}),
