@@ -1,0 +1,167 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/shelf.dart';
+import '../parts/common.dart';
+import '../parts/hits.dart';
+import '../theme.dart';
+import 'search_page.dart';
+
+/// What a search in all texts found.
+typedef _Found = ({List<(Pack, List<Hit>)> texts, List<String> nothing, List<String> skipped});
+
+/// Searches every text at once.
+class SearchAllPage extends StatefulWidget {
+  const SearchAllPage({super.key});
+
+  @override
+  State<SearchAllPage> createState() => _SearchAllPageState();
+}
+
+class _SearchAllPageState extends State<SearchAllPage> {
+  final _field = TextEditingController();
+  Query? _query;
+  String? _error;
+  Future<_Found>? _found;
+
+  @override
+  void dispose() {
+    _field.dispose();
+    super.dispose();
+  }
+
+  void _run() {
+    final shelf = ShelfScope.of(context);
+    setState(() {
+      _error = null;
+      _found = null;
+      if (_field.text.trim().isEmpty) return;
+      try {
+        final query = _query = Query.parse(_field.text);
+        _found = _search(shelf, query);
+      } on FormatException catch (e) {
+        _error = e.message;
+      }
+    });
+  }
+
+  static Future<_Found> _search(Shelf shelf, Query query) async {
+    final texts = <(Pack, List<Hit>)>[], nothing = <String>[], skipped = <String>[];
+    for (final info in shelf.packs.where(isText)) {
+      final pack = await shelf.open(info.id);
+      if (query.layers.any((l) => !pack.searchLayers.contains(l))) {
+        skipped.add(info.title);
+        continue;
+      }
+      final hits = query.run(pack);
+      hits.isEmpty ? nothing.add(info.title) : texts.add((pack, hits));
+    }
+    return (texts: texts, nothing: nothing, skipped: skipped);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final small = Theme.of(context).textTheme.bodySmall;
+    if (!ShelfScope.of(context).packs.any(isText)) {
+      return const PageFrame(
+        title: 'Search',
+        children: [Message('No texts installed yet. Download some under Texts.')],
+      );
+    }
+    final wider = _found == null ? null : withOtherSpellings(_field.text);
+    return PageFrame(
+      title: 'Search',
+      children: [
+        TextField(
+          controller: _field,
+          textInputAction: TextInputAction.search,
+          onSubmitted: (_) => _run(),
+          style: readingStyle(context, 'grc', 19).copyWith(height: 1.3),
+          decoration: InputDecoration(
+            labelText: 'Search in all your texts',
+            errorText: _error,
+            errorMaxLines: 3,
+            suffixIcon: IconButton(
+              tooltip: 'Search',
+              icon: const Icon(Icons.search),
+              onPressed: _run,
+            ),
+          ),
+        ),
+        if (wider != null)
+          OtherSpellings(
+            onPressed: () {
+              _field.text = wider;
+              _run();
+            },
+          ),
+        if (_found case final found?)
+          Later<_Found>(
+            key: ObjectKey(found),
+            found,
+            explain: explain,
+            (f) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (f.texts.isEmpty) const Message('Nothing found', icon: Icons.search_off),
+                for (final (pack, hits) in f.texts) _InText(pack, hits, _query!, _field.text),
+                if (f.texts.isNotEmpty && f.nothing.isNotEmpty) ...[
+                  const SizedBox(height: 20),
+                  Text('Nothing in ${f.nothing.join(', ')}', style: small),
+                ],
+                if (f.skipped.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    'Not searched, because the words are not analysed there: '
+                    '${f.skipped.join(', ')}',
+                    style: small,
+                  ),
+                ],
+              ],
+            ),
+          )
+        else ...[
+          const SizedBox(height: 16),
+          Text(
+            'Accents, vowel points and capitals do not matter. "Two words" in quotation marks '
+            'stand together, * stands for any letters, and ~ after a word finds other spellings: '
+            'iustitia~ also finds iusticia.',
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// The first passage found in one text, and the way to the others.
+class _InText extends StatelessWidget {
+  const _InText(this.pack, this.hits, this.query, this.source);
+
+  final Pack pack;
+  final List<Hit> hits;
+  final Query query;
+  final String source;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      SectionTitle(pack.info.title),
+      HitTile(pack, hits.first, query),
+      if (hits.length > 1)
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => SearchPage(pack: pack, query: source),
+              ),
+            ),
+            child: Text('All ${hits.length} passages'),
+          ),
+        ),
+      const Divider(),
+    ],
+  );
+}

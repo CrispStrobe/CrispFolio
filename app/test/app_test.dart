@@ -1,6 +1,7 @@
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/main.dart';
+import 'package:crispfolio/parts/hits.dart';
 import 'package:crispfolio/parts/passage_text.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -215,5 +216,43 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Word by word'), findsOneWidget);
     handle.dispose();
+  });
+
+  testWidgets('all texts are searched at once, other spellings on request', (tester) async {
+    await show(tester, await shelfWith([greek(), latin(), lexicon()]), phone);
+    await tester.tap(find.text('Search'));
+    await tester.pumpAndSettle();
+    Future<void> search(String query) async {
+      await tester.enterText(find.byType(TextField), query);
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+    }
+
+    await search('λογος');
+    expect(find.text('Title of gnt'), findsOneWidget);
+    expect(find.text('Nothing in Title of vulgate'), findsOneWidget);
+    await tester.tap(find.text('All 78 passages'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Found in 78 passages'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await search('prinzipio');
+    expect(find.text('Nothing found'), findsOneWidget);
+    await search('principyo');
+    expect(find.text('Nothing found'), findsOneWidget);
+    await tester.tap(find.text('Include other spellings'));
+    await tester.pumpAndSettle();
+    expect(find.text('Title of vulgate'), findsOneWidget);
+    await search('"offen');
+    expect(find.textContaining('Unclosed'), findsOneWidget);
+  });
+
+  test('other spellings are asked for word by word', () {
+    expect(
+      withOtherSpellings('"in principio" -caelum NEAR/5 λόγος'),
+      '"in~ principio~" -caelum~ NEAR/5 λόγος~',
+    );
+    expect(withOtherSpellings('lemma:λόγος caelum~ a* ..2'), isNull);
   });
 }

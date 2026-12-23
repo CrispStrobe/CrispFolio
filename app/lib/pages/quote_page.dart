@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/entries.dart';
+import '../parts/hits.dart';
 import '../theme.dart';
 import 'reader_page.dart';
 
@@ -29,7 +30,7 @@ class _QuotePageState extends State<QuotePage> {
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
-    final any = shelf.packs.any((p) => const {'bible', 'plain'}.contains(p.references));
+    final any = shelf.packs.any(isText);
     return PageFrame(
       title: 'Quotations',
       children: [

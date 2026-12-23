@@ -3,9 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'pages/library_page.dart';
 import 'pages/lookup_page.dart';
 import 'pages/quote_page.dart';
+import 'pages/search_all_page.dart';
 import 'pages/settings_page.dart';
 
-/// The four main pages, with their menu below on phones and beside them on
+/// The main pages, with their menu below on phones and beside them on
 /// wider screens.
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -19,6 +20,7 @@ class _HomePageState extends State<HomePage> {
 
   static const _pages = [
     (Icons.menu_book_outlined, Icons.menu_book, 'Texts', LibraryPage()),
+    (Icons.search_outlined, Icons.search, 'Search', SearchAllPage()),
     (Icons.translate_outlined, Icons.translate, 'Dictionaries', LookupPage()),
     (Icons.format_quote_outlined, Icons.format_quote, 'Quotations', QuotePage()),
     (Icons.tune_outlined, Icons.tune, 'Settings', SettingsPage()),

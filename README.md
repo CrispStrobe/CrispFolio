@@ -12,6 +12,7 @@ and an MCP server for assistants. All three use the same packages.
 cd app
 flutter run                                   # Flutter 3.50 or later
 flutter build web --no-web-resources-cdn      # serves everything itself
+../tool/deploy_web.sh                         # publishes it on GitHub Pages
 ```
 
 Download texts under **Texts** or open your own files. In a text, select a word
@@ -32,6 +33,8 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 ./folio search sblgnt '"εν αρχη"'            # accents optional
 ./folio search lxx-swete 'lemma:λεγω NEAR/3 lemma:κυριος'
 ./folio search wlc 'strong:H7225'
+./folio search all 'iustitia~'               # all texts; iusticia too
+./folio search all 'Vernunft~1'              # one wrong letter, as in scans
 ./folio define ראשית
 ./folio compare Gen 1,1
 ./folio quote 'Ἐν ἀρχῇ ἦν ὁ λόγος'           # where is it, and is it right?

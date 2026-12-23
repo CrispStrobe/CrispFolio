@@ -330,4 +330,60 @@ void main() {
       ['note', 'head,reading', 'reading', 'note'],
     );
   });
+
+  test('similar spellings', () {
+    bool like(String a, String b, String language, [int errors = 0]) =>
+        similarTo(fold(a, language), language, errors: errors)(fold(b, language));
+    const same = [
+      ('michi', 'mihi', 'la'),
+      ('nichil', 'nihil', 'la'),
+      ('iusticia', 'iustitia', 'la'),
+      ('celum', 'caelum', 'la'),
+      ('cȩlum', 'cælum', 'la'),
+      ('sollempnis', 'solemnis', 'la'),
+      ('inpius', 'impius', 'la'),
+      ('conlatio', 'collatio', 'la'),
+      ('adfero', 'affero', 'la'),
+      ('Iherusalem', 'Hierusalem', 'la'),
+      ('vnnd', 'und', 'de'),
+      ('Theil', 'Teil', 'de'),
+      ('seyn', 'sein', 'de'),
+      ('jhm', 'ihm', 'de'),
+      ('frawen', 'Frauen', 'de'),
+      ('θάλαττα', 'θάλασσα', 'grc'),
+      ('εἰμή', 'εἰμί', 'grc'),
+      ('שלום', 'שלם', 'hbo'),
+      ('إيمان', 'ايمن', 'ar'),
+    ];
+    for (final (a, b, language) in same) {
+      expect(like(a, b, language) && like(b, a, language), isTrue, reason: '$a $b');
+    }
+    const different = [
+      ('michi', 'mi', 'la'),
+      ('celum', 'bellum', 'la'),
+      ('verbum', 'verum', 'la'),
+      ('und', 'uns', 'de'),
+      ('λόγος', 'νόμος', 'grc'),
+    ];
+    for (final (a, b, language) in different) {
+      expect(like(a, b, language), isFalse, reason: '$a $b');
+    }
+    expect(like('celum', 'bellum', 'la', 1), isTrue);
+    expect(like('Vernunft', 'Vemunft', 'de', 1), isFalse);
+    expect(like('Vernunft', 'Vemunft', 'de', 2), isTrue);
+  });
+
+  test('similar spellings in queries', () {
+    final p = pack('la', {'0': 'da michi celum', '1': 'da mihi caelum', '2': 'bellum'});
+    List<int> find(String q) => [for (final r in search(p, q)) int.parse(r)];
+    expect(find('mihi'), [1]);
+    expect(find('mihi~'), [0, 1]);
+    expect(find('"mihi~ caelum~"'), [0, 1]);
+    expect(find('caelum~1'), [0, 1, 2]);
+    expect(find('caelum~1 -caelum~'), [2]);
+    expect(find('bellum|celum~'), [0, 1, 2]);
+    for (final wrong in ['~', 'a*~', 'text=a~', 'morph:N~']) {
+      expect(() => Query.parse(wrong), throwsFormatException, reason: wrong);
+    }
+  });
 }

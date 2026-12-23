@@ -1,10 +1,8 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../data/shelf.dart';
-import '../parts/passage_text.dart';
+import '../parts/hits.dart';
 import '../theme.dart';
-import 'reader_page.dart';
 
 /// Searches one text.
 class SearchPage extends StatefulWidget {
@@ -57,6 +55,7 @@ class _SearchPageState extends State<SearchPage> {
   Widget build(BuildContext context) {
     final info = widget.pack.info;
     final hits = _hits;
+    final wider = hits == null ? null : withOtherSpellings(_field.text);
     final parts = <String, int>{};
     for (final h in hits ?? const <Hit>[]) {
       parts.update(_part(h.passage), (n) => n + 1, ifAbsent: () => 1);
@@ -114,6 +113,16 @@ class _SearchPageState extends State<SearchPage> {
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),
+                if (wider != null)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: OtherSpellings(
+                      onPressed: () {
+                        _field.text = wider;
+                        _run();
+                      },
+                    ),
+                  ),
                 if (parts.length > 1)
                   SizedBox(
                     height: 48,
@@ -138,56 +147,12 @@ class _SearchPageState extends State<SearchPage> {
                     padding: const EdgeInsets.fromLTRB(20, 4, 20, 40),
                     itemCount: shown!.length,
                     separatorBuilder: (_, _) => const Divider(),
-                    itemBuilder: (context, i) => _HitTile(widget.pack, shown[i], _query!),
+                    itemBuilder: (context, i) => HitTile(widget.pack, shown[i], _query!),
                   ),
                 ),
               ],
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _HitTile extends StatelessWidget {
-  const _HitTile(this.pack, this.hit, this.query);
-
-  final Pack pack;
-  final Hit hit;
-  final Query query;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final info = pack.info;
-    final start = pack.start(hit.passage), end = pack.end(hit.passage);
-    var from = start, to = end;
-    if (end - start > 80) {
-      final span = hit.spans.first;
-      from = span.start - 20 < start ? start : pack.writtenWord(span.start - 20).$1;
-      to = span.end + 20 > end ? end : pack.writtenWord(span.end + 19).$2;
-    }
-    return InkWell(
-      onTap: () => openReader(context, info.id, ref: pack.refs[hit.passage], query: query),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              displayRef(pack.refs[hit.passage], info.references),
-              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.tertiary),
-            ),
-            PassageText(
-              pack: pack,
-              from: from,
-              to: to,
-              lead: from > start ? '… ' : pack.lead(hit.passage),
-              style: readingStyle(context, info.language, ShelfScope.of(context).textSize * 0.95),
-              marked: hit.spans,
-            ),
-          ],
         ),
       ),
     );
@@ -213,6 +178,8 @@ class _Help extends StatelessWidget {
       ('$a NEAR/5 $b', 'At most five words apart, in any order.'),
       ('$a -$b', 'Passages with the first word but without the second.'),
       ('$a*', 'Words that begin like this.'),
+      ('$a~', 'Other spellings of scribes and early printers too.'),
+      ('$a~1', 'Also with one wrong letter, as in scanned texts.'),
       if (lemma != null && lemma.isNotEmpty) ('lemma:$lemma', 'All forms of a word.'),
     ];
     return ListView(

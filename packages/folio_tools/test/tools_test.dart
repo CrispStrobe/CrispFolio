@@ -58,6 +58,14 @@ void main() {
     expect(((found['hits'] as List).single as Json)['matches'], ['ἀρχῇ']);
     final outside = await run('search', {'text': 'gnt', 'query': 'αρχη', 'within': 'Joh 1,2'});
     expect(outside['passages'], 0);
+    expect((await run('search', {'text': 'gnt', 'query': 'αρχι~'}))['forms'], {'αρχη': 1});
+    final all = await run('search', {'text': 'all', 'query': 'αρχη'});
+    expect([for (final t in all['texts'] as List) (t as Json)['heading']], ['gnt']);
+    expect(
+      await run('search', {'text': 'gnt,gnt', 'query': 'nihil'}),
+      containsPair('nothing', ['gnt', 'gnt']),
+    );
+    expect((await run('search', {'text': 'all', 'query': 'pos:verb'}))['skipped'], contains('gnt'));
 
     for (final word in ['ἀρχή', 'αρχη', 'G746', 'g0746']) {
       final e = await run('define', {'word': word});

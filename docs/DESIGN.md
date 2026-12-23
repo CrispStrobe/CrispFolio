@@ -38,6 +38,11 @@ and lemma distances take 1 to 31 ms, a frequent word with a rare one about
 36 ms, `κυρι*` (65,560 verses) about 145 ms. The slowest tested query, all verses with καί but without κύριος
 (205,490 of them), takes 0.8 s. The Septuagint itself is ten times smaller.
 
+`word~` compares keys instead of forms: each language has a short list of spelling
+habits (`similar.dart`) that turn `iusticia` and `iustitia` into the same key.
+`~1` and `~2` also allow that many wrong letters. The keys are worked out from the
+list of distinct forms when asked for, so packs stay as they are.
+
 ## References
 
 `bible` (USFM codes; English and German names are understood), `lexicon`

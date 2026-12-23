@@ -9,7 +9,7 @@ import 'unicode.dart';
 ///
 /// [language] is a BCP 47 or ISO 639 code; subtags are ignored.
 String fold(String text, String language) {
-  final map = _maps[_family(language)]!;
+  final map = _maps[familyOf(language)]!;
   final out = <int>[];
   for (final rune in decompose(text.toLowerCase())) {
     if (isMark(rune) || _ignored.contains(rune)) continue;
@@ -23,7 +23,8 @@ String fold(String text, String language) {
   return String.fromCharCodes(out);
 }
 
-String _family(String language) => switch (language.split('-').first) {
+/// The group of languages that share one folding.
+String familyOf(String language) => switch (language.split('-').first) {
   'grc' || 'el' || 'cop' => 'greek',
   'hbo' || 'he' || 'heb' || 'arc' || 'yi' => 'hebrew',
   'ar' || 'ara' || 'fa' || 'fas' || 'per' || 'ota' || 'ur' => 'arabic',

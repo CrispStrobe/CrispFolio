@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'fold.dart';
 import 'pack.dart';
+import 'similar.dart';
 
 /// Tokens [start] up to [end] that match one part of a query.
 typedef Span = ({int start, int end});
@@ -17,6 +18,8 @@ typedef Hit = ({int passage, List<Span> spans});
 /// * `lemma:λεγω`, `morph:V-A*`, `strong:3056`: other layers; `*` and `?`
 /// * `lemma:λογος|ρημα`: either value; `lemma:λογος&morph:N-D*`: both on one word
 /// * `text=λόγος`: exact spelling with `=`
+/// * `iustitia~`: also spelled as scribes and early printers do, `iusticia`;
+///   `iustitia~1`: and with one wrong letter, as after text recognition
 /// * `θεος NEAR/5 λογος`: within five words, in any order
 /// * `-lemma:θεος`: not in the passage
 class Query {
@@ -266,8 +269,8 @@ class _Test {
     if (layer == null) {
       final folded = [for (final v in values) _fold(v, pack.info.language)];
       return _BoundTest(pack, [
-        _Matches(pack.layer('form')!, folded),
-        if (pack.layer('word') case final w?) _Matches(w, folded),
+        _Matches(pack.layer('form')!, folded, pack.info.language),
+        if (pack.layer('word') case final w?) _Matches(w, folded, pack.info.language),
       ]);
     }
     // Glosses are only indexed folded, so `gloss=` means the same as `gloss:`.
@@ -279,6 +282,7 @@ class _Test {
       _Matches(
         target,
         companion == null ? values : [for (final v in values) _fold(v, language)],
+        language,
         exact: companion == null,
       ),
     ]);
@@ -333,11 +337,25 @@ Uint32List _sortedUnique(Uint32List values) {
   return Uint32List.sublistView(values, 0, n);
 }
 
+/// Asks for similar spellings, with at most this many wrong letters.
+final _tilde = RegExp(r'~([12])?$');
+
 /// The terms of one layer that match any of the given patterns.
 class _Matches {
-  _Matches(this._layer, List<String> patterns, {bool exact = false}) {
+  _Matches(this._layer, List<String> patterns, String language, {bool exact = false}) {
     final terms = _layer.terms;
     for (final pattern in patterns) {
+      if (_tilde.firstMatch(pattern) case final m? when !exact) {
+        final similar = similarTo(
+          pattern.substring(0, m.start),
+          language,
+          errors: int.parse(m[1] ?? '0'),
+        );
+        for (var i = 0; i < terms.length; i++) {
+          if (terms[i].isNotEmpty && similar(terms[i])) _ids.add(i);
+        }
+        continue;
+      }
       final wild = pattern.indexOf(RegExp('[*?]'));
       if (wild < 0) {
         final at = terms.lowerBound(pattern);
@@ -444,7 +462,13 @@ class _Parser {
   _Test _test(String text) {
     final m = _layer.firstMatch(text);
     final values = (m == null ? text : m[3]!).split('|');
-    if (values.any((v) => v.isEmpty)) _fail('Missing value');
+    if (values.any((v) => v.isEmpty || v.startsWith('~'))) _fail('Missing value');
+    if (values.any(_tilde.hasMatch)) {
+      if (m != null && (m[2] == '=' || !const {'lemma', 'gloss'}.contains(m[1]))) {
+        _fail('~ works for words, lemma: and gloss:');
+      }
+      if (text.contains(RegExp('[*?]'))) _fail('~ cannot be used with * or ?');
+    }
     return _Test(m?[1], m?[2] == '=', values);
   }
 }

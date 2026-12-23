@@ -1,0 +1,33 @@
+#!/bin/sh
+# Builds the web app and publishes it on the branch gh-pages, which GitHub
+# Pages serves at https://<owner>.github.io/<repository>/.
+#
+#   tool/deploy_web.sh            builds and pushes
+#   tool/deploy_web.sh --build    only builds, into app/build/web
+set -eu
+cd "$(dirname "$0")/.."
+
+(cd app && flutter build web --no-web-resources-cdn)
+
+site=app/build/web
+# Addresses relative to the page, so that the site works in any folder.
+sed -i.bak 's|<base href="/">|<base href="./">|' "$site/index.html"
+rm "$site/index.html.bak"
+grep -q '<base href="./">' "$site/index.html"
+# Debug symbols, and engines that only builds with --wasm load.
+find "$site/canvaskit" \( -name '*.symbols' -o -name 'skwasm*' -o -name 'wimp*' \) -delete
+touch "$site/.nojekyll"   # serve the files as they are
+[ "${1:-}" = --build ] && exit
+
+if [ -n "$(git status --porcelain)" ]; then
+  echo 'Commit your changes first: the site names the commit it was built from.' >&2
+  exit 1
+fi
+parent=
+if git fetch -q origin gh-pages 2>/dev/null; then parent=$(git rev-parse FETCH_HEAD); fi
+index=$(mktemp -u)
+trap 'rm -f "$index"' EXIT
+GIT_INDEX_FILE=$index git --work-tree="$site" add --all --force .
+tree=$(GIT_INDEX_FILE=$index git write-tree)
+commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "Web app from $(git rev-parse --short HEAD)")
+git push origin "$commit:refs/heads/gh-pages"
