@@ -13,8 +13,10 @@ Open tasks only.
 4. **App languages**: German first; all wording is English so far.
 5. **App reading aids**: bookmarks and own notes, and handing a passage to
    other apps.
-6. **Translations**: try the word links against the Ugarit samples for Greek and Latin;
+6. **Translations**: compare services and models on texts with a printed translation, with the
+   checks for doubts as measure; try the word links against the Ugarit samples for Greek and Latin;
    link words from phrases, not only from single words.
+   Word documents: keep their layout when a translation is written back.
 7. **Search by meaning**: finished directions for the public domain Bibles as a download,
    since a Bible takes 15 to 40 minutes on a computer. Better results for topics of one or
    two words.
@@ -35,3 +37,4 @@ Open tasks only.
 16. **SWORD modules**: import from the user's own modules.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
    Show the syntax of a sentence as a tree.
+18. **LOGION**: ask for the licence of the weights behind greCy's transformers.

@@ -41,13 +41,20 @@ What can be had with an open licence:
 - **Greek and Latin classics**: only small samples made for testing (Ugarit, CC BY-SA 4.0).
 - **Rumi, Ghazali, Cusanus**: nothing found.
 
+## Translation services
+
+None is used unless the user sets it up. Their terms apply to what is sent.
+
+- **Lingva** (AGPL-3.0, we only call its interface) passes texts on to Google Translate,
+  without an agreement with Google. The user names the server, best an own one: of the eight
+  public ones listed by the project none answered our test from a cloud computer in December
+  2026. Two showed a bot check of Cloudflare, which may only concern such computers; the others
+  were out of order. The project itself is open to programs and documents an interface for them.
+
 ## Left out on purpose
 
 - **ConceptNet** (CC BY-SA 4.0): what it knows of our languages comes mostly from
   Wiktionary and the wordnets, which are here in full.
-- **Lingva** for translation: it passes on Google Translate without its consent, and its
-  main server now keeps programs out.
-
 - **UniMorph** word lists (CC BY-SA 3.0): with the treebanks at hand they
   improve less than one word in a hundred.
 
@@ -71,3 +78,10 @@ Aeneid, the Republic and the Persian Hafez.
   the data was found, so articles are linked, not stored.
 - FuD exchanges TEI and TSV, so the TEI importer covers it.
 - Transcribo's XML is not documented. No published TEI schema was found.
+
+## greCy
+
+The pipelines (Jacobo Myerston) are under the MIT licence, and so are our copies on the site,
+in 8 bits. The transformers in `grc_proiel_trf` and `grc_perseus_trf` are based on LOGION
+(Princeton), whose page names no licence for the weights. We rely on what greCy states; this
+should be asked.

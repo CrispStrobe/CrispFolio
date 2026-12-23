@@ -195,14 +195,41 @@ Dictionaries whose sources are too large for phones and browsers (German Wiktion
 3.4 GB) are made beforehand with `folio_tools/tool/dictionaries.dart` and lie on the site
 under `packs/`. `CatalogueEntry.made` names them.
 
+## Import
+
+`CorpusImport` takes files one after the other, so a corpus may be larger than memory. Each
+importer gives a pack and what the file says of itself (`describe.dart`). A licence is taken only
+if it is on our list; anything else is reported, and the text is for the user's own use.
+
+- Word, EPUB, HTML and Markdown become `Block`s first: headings divide the text into parts
+  (`2.7` is the seventh paragraph below the second heading), notes stand on the word before.
+- Tables and TMX give one pack for each language. The passages have the same names, so they
+  stand beside each other at once.
+- `revision` holds the SHA-256 of the file. That is how unchanged files are recognised.
+- `exportText` writes credits and licences into every format.
+
 ## Machine translation
 
-`Machine` is either a model on this device or a `TranslationService`: an interface like
-OpenAI's (also Ollama), LibreTranslate or MyMemory. A service must be chosen by the user, in
-the settings or in the environment (`FOLIO_SERVICE`, `FOLIO_SERVICE_ADDRESS`,
-`FOLIO_SERVICE_KEY`, `FOLIO_SERVICE_MODEL`). Assistants cannot name an address, so they
-cannot send texts elsewhere. Single passages and longer parts go into the same machine
-translation of the text, which names every machine that worked on it.
+`Machine` is either a model on this device (`LocalMachine`) or a `TranslationService`. The
+providers and their addresses are a list in `services.dart`. Keys come from the environment, or
+in the app from the settings. `services.json` in the folder of the packs holds what
+`folio services add` has set up, without keys; `FOLIO_SERVICE`, `FOLIO_SERVICE_ADDRESS`,
+`FOLIO_SERVICE_KEY` and `FOLIO_SERVICE_MODEL` still work. Assistants can only name what is set
+up there, so they cannot send texts elsewhere.
+
+`TextTranslation` does the work for the command line, MCP and the app:
+
+- Language models get several passages at once, each after a number such as `[[3]]`. If the
+  numbers in the answer do not match, the passages are asked for again in halves. They also
+  get the passages before, the words of the glossary that occur, and the wishes.
+- Requests are repeated when a service is busy or fails for a moment, up to five times and
+  with growing pauses, or as long as it asks. A wrong key ends the use of that service.
+- After three failures in a row the work stops, since something is wrong in general.
+- `Doubt` lists the signs of a wrong translation. They are stored with it as annotations, so
+  readers see them, and `redo=doubtful` can try those passages again. The new translation
+  only replaces the old one if it raises fewer doubts.
+- Everything goes into the same translation of the text (`<text>-<language>-machine`), which
+  names each machine that worked on it.
 
 ## Native engines
 
