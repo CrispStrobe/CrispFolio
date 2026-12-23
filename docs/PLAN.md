@@ -26,8 +26,8 @@ Open tasks only.
 9. **UBS data**: the parallel passages, the textual report on the Hebrew Bible (HOTTP) and the
    dictionaries in French, Spanish and Portuguese are open now as well.
 10. **Septuagint**: Swete's 2 Esdras should appear as Ezra and Nehemiah.
-11. **Perseus catalogue**: list texts by CTS address and import on request;
-   treebanks as extra layers.
+11. **Collections**: join the analysis of GLAUx to the same work of Perseus, so that one text has
+   both the better print and the syntax; the columns of Migne for the Patrologia Graeca.
 12. **Variants**: SBLGNT apparatus, then live readings from the Münster NTVMR.
 13. **Bible Aquifer**: other languages, and ACAI people and places.
 14. **Dictionaries**: exchange as TEI Lex-0; import StarDict. Word forms from the inflection
@@ -41,10 +41,7 @@ Open tasks only.
 19. **Greek corpora** (sizes checked December 2026):
     - Eulogikon, 44M words of Greek, Public Domain Mark, metadata CC0. The bulk
       archive on Zenodo is 799 MB, so it needs a finished pack for download.
-    - Open Greek Corpus (81.9M tokens) and GLAUx (20M tokens): the licences of the
-      layers are not cleared, so they wait.
-    - First1KGreek and Perseus canonical Greek: CC BY-SA 4.0, usable only as
-      downloaded packs (see SOURCES.md).
+    - Open Greek Corpus (81.9M tokens): the licences of the layers are not cleared, so it waits.
 20. **Models for Greek and Latin** (each needs converting to our engine and
     checking against test texts): Logion BERT (MIT), SPhilBERTa, GreTa, PhilBERTa
     WordAlignment, SHLM-GRC-EN and Stanford Stanza GRC (Apache-2.0), the Dilemma
