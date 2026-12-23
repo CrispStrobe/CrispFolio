@@ -1,0 +1,267 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/shelf.dart';
+import '../parts/hits.dart';
+import '../theme.dart';
+import 'search_page.dart';
+
+/// Counts the words of a text, or what stands near the matches of [hits].
+class StatisticsPage extends StatefulWidget {
+  const StatisticsPage({super.key, required this.pack, this.query, this.hits});
+
+  final Pack pack;
+
+  /// What was searched for, with its [hits].
+  final String? query;
+  final List<Hit>? hits;
+
+  @override
+  State<StatisticsPage> createState() => _StatisticsPageState();
+}
+
+class _StatisticsPageState extends State<StatisticsPage> {
+  Pack get _pack => widget.pack;
+  late final _statistics = WordStatistics(_pack);
+
+  /// The main parts, if the text has a sensible number of them.
+  late final List<String> _parts = () {
+    final parts = _pack.parts;
+    return parts.length > 1 && parts.length <= 200 ? parts : const <String>[];
+  }();
+
+  /// A part to look at, and the id of a text to compare with.
+  String? _part, _other;
+  Object? _error;
+  late List<WordCount> _telling, _frequent;
+  late final _spread = spread(_pack, widget.hits!);
+
+  @override
+  void initState() {
+    super.initState();
+    _count();
+  }
+
+  void _count() {
+    if (widget.hits case final hits?) {
+      _telling = _statistics.near(hits);
+      return;
+    }
+    final passages = _part == null
+        ? null
+        : [
+            for (var p = 0; p < _pack.passageCount; p++)
+              if (_pack.partOf(p) == _part) p,
+          ];
+    _telling = passages == null ? const [] : _statistics.characteristicOf(passages, limit: 40);
+    _frequent = _statistics.frequent(passages: passages, limit: 40);
+  }
+
+  Future<void> _compare(String? id) async {
+    setState(() {
+      _error = null;
+      _other = id;
+      _part = null;
+      _count();
+    });
+    if (id == null) return;
+    try {
+      final other = await ShelfScope.of(context).open(id);
+      if (!mounted || _other != id) return;
+      setState(() => _telling = WordStatistics.characteristic(_pack, [other], limit: 40));
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
+  }
+
+  String _name(String part) => displayRef(part, _pack.info.references);
+
+  @override
+  Widget build(BuildContext context) {
+    final info = _pack.info, hits = widget.hits;
+    final others = [
+      for (final i in ShelfScope.of(context).items)
+        if (i.info.id != info.id &&
+            isText(i.info) &&
+            i.info.language.split('-').first == info.language.split('-').first)
+          i.info,
+    ];
+    final matches = hits?.fold<int>(0, (n, h) => n + h.spans.length);
+    return Scaffold(
+      appBar: AppBar(title: Text(widget.query ?? info.title, overflow: TextOverflow.ellipsis)),
+      body: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 760),
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
+            children: [
+              if (hits != null) ...[
+                _Words(
+                  'Words that often stand near',
+                  'Up to five words away, more often than chance would have it.',
+                  _telling,
+                  info: info,
+                  onTap: _search,
+                ),
+                if (_spread.length > 1 && _parts.isNotEmpty) ...[
+                  const SizedBox(height: 28),
+                  _Heading('Where it is found', '$matches times in all'),
+                  for (final p in _spread)
+                    _Row(
+                      Text(_name(p.part)),
+                      p.matches,
+                      '${p.rate.toStringAsFixed(1)} in 10,000 words',
+                    ),
+                ],
+              ] else ...[
+                if (_parts.isNotEmpty)
+                  DropdownMenu<String?>(
+                    key: ValueKey('part $_part'),
+                    label: const Text('Part'),
+                    initialSelection: _part,
+                    requestFocusOnTap: false,
+                    dropdownMenuEntries: [
+                      const DropdownMenuEntry(value: null, label: 'The whole text'),
+                      for (final p in _parts) DropdownMenuEntry(value: p, label: _name(p)),
+                    ],
+                    onSelected: (p) => setState(() {
+                      _part = p;
+                      _other = null;
+                      _error = null;
+                      _count();
+                    }),
+                  ),
+                if (others.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  DropdownMenu<String?>(
+                    key: ValueKey('other $_other'),
+                    label: const Text('Compare with'),
+                    initialSelection: _other,
+                    requestFocusOnTap: false,
+                    dropdownMenuEntries: [
+                      const DropdownMenuEntry(value: null, label: 'No other text'),
+                      for (final o in others) DropdownMenuEntry(value: o.id, label: o.title),
+                    ],
+                    onSelected: _compare,
+                  ),
+                ],
+                if (_error != null)
+                  Padding(padding: const EdgeInsets.only(top: 16), child: Text(explain(_error!))),
+                const SizedBox(height: 28),
+                if (_part != null || _other != null) ...[
+                  _Words(
+                    'Characteristic words',
+                    _part != null
+                        ? 'More frequent here than in the rest of the text.'
+                        : 'More frequent here than in the other text.',
+                    _telling,
+                    info: info,
+                    onTap: _search,
+                  ),
+                  const SizedBox(height: 28),
+                ],
+                _Words('Most frequent words', null, _frequent, info: info, onTap: _search),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _search(String word) {
+    final query = WordStatistics.hasLemmas(_pack) ? 'lemma:$word' : word;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SearchPage(pack: _pack, query: query),
+      ),
+    );
+  }
+}
+
+class _Heading extends StatelessWidget {
+  const _Heading(this.title, this.explanation);
+
+  final String title;
+  final String? explanation;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(header: true, child: Text(title, style: Theme.of(context).textTheme.titleMedium)),
+        if (explanation != null) Text(explanation!, style: Theme.of(context).textTheme.bodySmall),
+      ],
+    ),
+  );
+}
+
+class _Words extends StatelessWidget {
+  const _Words(this.title, this.explanation, this.words, {required this.info, required this.onTap});
+
+  final String title;
+  final String? explanation;
+  final List<WordCount> words;
+  final PackInfo info;
+  final void Function(String word) onTap;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _Heading(title, explanation),
+      if (words.isEmpty) const Text('No word stands out.'),
+      for (final w in words)
+        InkWell(
+          onTap: () => onTap(w.word),
+          child: _Row(
+            Text(w.word, style: readingStyle(context, info.language, 19).copyWith(height: 1.3)),
+            w.count,
+            w.weight == 0 ? null : '${w.expected.toStringAsFixed(1)} expected',
+          ),
+        ),
+    ],
+  );
+}
+
+class _Row extends StatelessWidget {
+  const _Row(this.name, this.count, this.note);
+
+  final Widget name;
+  final int count;
+  final String? note;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
+    const figures = [FontFeature.tabularFigures()];
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 7),
+      child: Row(
+        children: [
+          Expanded(child: name),
+          SizedBox(
+            width: 64,
+            child: Text(
+              '$count',
+              textAlign: TextAlign.end,
+              style: theme.bodyLarge?.copyWith(fontFeatures: figures),
+            ),
+          ),
+          if (note != null)
+            SizedBox(
+              width: 150,
+              child: Text(
+                note!,
+                textAlign: TextAlign.end,
+                style: theme.bodySmall?.copyWith(fontFeatures: figures),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

@@ -17,6 +17,7 @@ export 'src/parallels.dart';
 export 'src/quote.dart';
 export 'src/refs.dart';
 export 'src/similar.dart' show similar;
+export 'src/statistics.dart';
 export 'src/transliterate.dart';
 export 'src/unicode.dart';
 export 'src/words.dart';

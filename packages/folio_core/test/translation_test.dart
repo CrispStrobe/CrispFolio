@@ -351,4 +351,46 @@ void main() {
     final text = pack(info('t', 'grc', references: 'plain'), {'1': 'Ἡ ἢ'});
     expect(Lemmatizer('grc', [known]).run(text), ['ὁ', 'ἤ']);
   });
+
+  group('word statistics', () {
+    final text = pack(info('t', 'la', references: 'plain'), {
+      for (var i = 1; i <= 20; i++) 'a.$i': 'pax et lux',
+      for (var i = 1; i <= 5; i++) 'b.$i': 'Mare magnum est et',
+      'b.6': 'mare mare',
+    });
+    final statistics = WordStatistics(text);
+
+    test('frequent and characteristic words', () {
+      final first = statistics.frequent(limit: 1).single;
+      expect((first.word, first.count), ('et', 25));
+      final b = [
+        for (var p = 0; p < text.passageCount; p++)
+          if (text.partOf(p) == 'b') p,
+      ];
+      final telling = statistics.characteristicOf(b);
+      expect(telling.first.word, 'Mare');
+      expect(telling.first.count, 7);
+      expect(telling.map((w) => w.word), isNot(contains('et')));
+    });
+
+    test('words that stand together, and where', () {
+      final hits = Query.parse('mare').run(text);
+      expect(statistics.near(hits, distance: 1).map((w) => w.word), ['magnum']);
+      final b = spread(text, hits).single;
+      expect((b.part, b.matches, b.words), ('b', 7, 22));
+    });
+
+    test('the most telling passage comes first', () {
+      final hits = byRelevance(text, Query.parse('mare').run(text));
+      expect(text.refs[hits.first.passage], 'b.6');
+      expect(hits, hasLength(6));
+    });
+
+    test('compared with another text', () {
+      final other = pack(info('o', 'la', references: 'plain'), {'1': 'pax et lux ' * 200 + 'mare'});
+      final words = WordStatistics.characteristic(other, [text]);
+      expect(words, isEmpty);
+      expect(WordStatistics.characteristic(text, [other]).map((w) => w.word), contains('magnum'));
+    });
+  });
 }

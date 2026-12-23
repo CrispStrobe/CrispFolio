@@ -661,6 +661,12 @@ class Pack {
   /// Punctuation before the first word of [passage].
   String lead(int passage) => _leads[passage];
 
+  /// The main part a passage is in, such as the biblical book.
+  String partOf(int passage) => refs[passage].split('.').first;
+
+  /// Every main part, in the order of the text.
+  late final List<String> parts = {for (var p = 0; p < passageCount; p++) partOf(p)}.toList();
+
   String passageText(int passage) => _leads[passage] + text(start(passage), end(passage));
 
   /// Every layer value of [token], for word analysis.

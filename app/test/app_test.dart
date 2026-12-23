@@ -5,6 +5,7 @@ import 'package:crispfolio/main.dart';
 import 'package:crispfolio/parts/hits.dart';
 import 'package:crispfolio/parts/passage_text.dart';
 import 'package:flutter/semantics.dart';
+import 'package:crispfolio/pages/search_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -452,5 +453,35 @@ void main() {
     expect(shelf.has('latin-forms'), isTrue);
     expect((await shelf.open('la')).layer('lemma')!.value(0), 'verbum');
     expect(shelf.items.firstWhere((i) => i.info.id == 'la').lemmas, isTrue);
+  });
+
+  testWidgets('words are counted', (tester) async {
+    final text = [
+      for (var i = 0; i < 30; i++) 'pax et lux',
+      for (var i = 0; i < 5; i++) 'mare magnum est',
+    ].join('\n\n');
+    final shelf = await shelfWith([importPlain(text, info('la', 'la', 'plain'))]);
+    await show(tester, shelf, desktop);
+    final pack = await shelf.open('la');
+    final context = tester.element(find.byType(Scaffold).first);
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute<void>(
+            builder: (_) => SearchPage(pack: pack, query: 'mare'),
+          ),
+        )
+        .ignore();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Most telling first'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Statistics'));
+    await tester.pumpAndSettle();
+    expect(find.text('Words that often stand near'), findsOneWidget);
+    expect(find.text('magnum'), findsOneWidget);
+    // Not more frequent near the word than elsewhere.
+    expect(find.text('pax'), findsNothing);
+    await tester.tap(find.text('magnum'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Found in 5 passages'), findsOneWidget);
   });
 }

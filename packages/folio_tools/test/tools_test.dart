@@ -91,6 +91,7 @@ void main() {
       'quote': {'quote': 'εν αρχη'},
       'interlinear': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'parallels': {'text': 'gnt'},
+      'words': {'text': 'gnt'},
       'align': {'text': 'gnt', 'translation': 'gnt-de'},
     };
     final library = MemoryLibrary([

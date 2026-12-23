@@ -151,6 +151,7 @@ final List<Command> commands = [
       Param('within', 'Only below this place, such as a book or chapter'),
       Param('limit', 'Most passages to show; 20, or 3 of each text', type: 'integer'),
       Param('offset', 'Passages to skip', type: 'integer', fallback: 0),
+      Param('order', 'text: as they stand; relevance: the most telling first', fallback: 'text'),
     ],
     _search,
     (r) => [
@@ -220,6 +221,41 @@ final List<Command> commands = [
         '${r['linked']} of ${r['words']} words of ${r['translation']} linked to ${r['text']}, '
         '${r['doubtful']} of them in doubt'
         '${r['matched_sentences'] == 'doubtful' ? '\nThe two texts do not fit each other well: many passages may be in the wrong place.' : ''}',
+  ),
+  Command(
+    'words',
+    'word_statistics',
+    'Counts words. With a query: how the matches are spread, in ten thousand words of each part, '
+        'and which words stand near them more often than elsewhere. Without: the words that '
+        'characterise the text, or a part of it, and the most frequent ones. Dictionary forms are '
+        'counted where the text has them. The weight says how surprising a number is: above 10.8 '
+        'it comes about by chance once in a thousand cases.',
+    const [
+      _text,
+      Param('query', 'What to look for, as in a search'),
+      Param('within', 'Only this part, compared with the rest of the text'),
+      Param('against', 'Ids of texts in the same language to compare with, with commas'),
+      Param('limit', 'Most words to show', type: 'integer', fallback: 25),
+    ],
+    _wordStatistics,
+    (r) {
+      String table(String heading, String key) => [
+        if (_list(r, key).isNotEmpty) heading,
+        for (final w in _list(r, key))
+          '  ${'${w['count']}'.padLeft(6)}  ${w['word']}${w['weight'] == null ? '' : '  (${w['expected']} expected, weight ${w['weight']})'}',
+      ].join('\n');
+      return [
+        if (r['matches'] != null) '${r['matches']} matches',
+        [
+          for (final p in _list(r, 'spread'))
+            '  ${'${p['matches']}'.padLeft(6)}  ${p['part']}  (${p['per_10000']} in 10,000 words)',
+        ].join('\n'),
+        table('Near them:', 'near'),
+        table('Characteristic:', 'characteristic'),
+        table('Most frequent:', 'frequent'),
+        _credit(r),
+      ].where((s) => s.isNotEmpty).join('\n\n');
+    },
   ),
   Command(
     'lemmas',
@@ -446,6 +482,14 @@ Json _searchOne(Pack pack, Query query, Json a, int limit) {
       for (final h in hits)
         if (inside.contains(h.passage)) h,
     ];
+  }
+  switch (a['order']) {
+    case 'relevance':
+      hits = byRelevance(pack, hits);
+    case 'text' || null:
+      break;
+    case final other:
+      throw UserError('Unknown order "$other": use text or relevance');
   }
   final language = pack.info.language;
   final forms = <String, int>{};
@@ -711,6 +755,68 @@ Future<Json> _align(Library library, Json a) async {
     'doubtful': doubtful,
     if (helpers.isNotEmpty)
       'learnt_from': [for (final h in helpers) '${h.source.info.id}, ${h.translation.info.id}'],
+  };
+}
+
+Future<Json> _wordStatistics(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String), limit = a['limit'] as int;
+  final within = a['within'] as String?, against = a['against'] as String?;
+  final passages = within == null ? null : _find(pack, within);
+  final statistics = WordStatistics(pack);
+  List<Json> words(List<WordCount> list, {bool compared = true}) => [
+    for (final w in list)
+      {
+        'word': w.word,
+        'count': w.count,
+        if (compared) ...{
+          'expected': double.parse(w.expected.toStringAsFixed(1)),
+          'weight': w.weight.round(),
+        },
+      },
+  ];
+  final source = {'source': _source(pack.info)};
+  if (a['query'] case final String text) {
+    final List<Hit> hits;
+    try {
+      final query = Query.parse(text)..checkLayers(pack);
+      final inside = passages?.toSet();
+      hits = [
+        for (final h in query.run(pack))
+          if (inside?.contains(h.passage) ?? true) h,
+      ];
+    } on FormatException catch (e) {
+      throw UserError(e.message);
+    }
+    final parts = spread(pack, hits);
+    return {
+      ...source,
+      'matches': hits.fold<int>(0, (n, h) => n + h.spans.length),
+      // Every paragraph can be a part of its own; then the list says nothing.
+      if (parts.length <= 100)
+        'spread': [
+          for (final p in parts)
+            {
+              'part': p.part,
+              'matches': p.matches,
+              'per_10000': double.parse(p.rate.toStringAsFixed(1)),
+            },
+        ],
+      'near': words(statistics.near(hits, limit: limit)),
+    };
+  }
+  final others = against?.split(',').map((t) => t.trim());
+  return {
+    ...source,
+    'characteristic': passages != null
+        ? words(statistics.characteristicOf(passages, limit: limit))
+        : others == null
+        ? const <Json>[]
+        : words(
+            WordStatistics.characteristic(pack, [
+              for (final id in others) await library.open(id),
+            ], limit: limit),
+          ),
+    'frequent': words(statistics.frequent(passages: passages, limit: limit), compared: false),
   };
 }
 

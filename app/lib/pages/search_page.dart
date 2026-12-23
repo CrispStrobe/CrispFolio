@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../parts/hits.dart';
 import '../theme.dart';
+import 'statistics_page.dart';
 
 /// Searches one text.
 class SearchPage extends StatefulWidget {
@@ -19,6 +20,10 @@ class _SearchPageState extends State<SearchPage> {
   late final _field = TextEditingController(text: widget.query);
   Query? _query;
   List<Hit>? _hits;
+
+  /// The hits with the most telling passages first.
+  List<Hit>? _ranked;
+  bool _byRelevance = false;
   String? _error;
 
   /// Part of the text to which the results are limited.
@@ -39,7 +44,7 @@ class _SearchPageState extends State<SearchPage> {
   void _run() => setState(() {
     _within = null;
     _error = null;
-    _hits = null;
+    _hits = _ranked = null;
     if (_field.text.trim().isEmpty) return;
     try {
       _query = Query.parse(_field.text)..checkLayers(widget.pack);
@@ -49,7 +54,13 @@ class _SearchPageState extends State<SearchPage> {
     }
   });
 
-  String _part(int passage) => widget.pack.refs[passage].split('.').first;
+  void _showStatistics() => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => StatisticsPage(pack: widget.pack, query: _field.text, hits: _hits),
+    ),
+  );
+
+  String _part(int passage) => widget.pack.partOf(passage);
 
   @override
   Widget build(BuildContext context) {
@@ -60,10 +71,13 @@ class _SearchPageState extends State<SearchPage> {
     for (final h in hits ?? const <Hit>[]) {
       parts.update(_part(h.passage), (n) => n + 1, ifAbsent: () => 1);
     }
+    final ordered = hits != null && _byRelevance
+        ? _ranked ??= byRelevance(widget.pack, hits)
+        : hits;
     final shown = _within == null
-        ? hits
+        ? ordered
         : [
-            for (final h in hits!)
+            for (final h in ordered!)
               if (_part(h.passage) == _within) h,
           ];
     return Scaffold(
@@ -113,6 +127,22 @@ class _SearchPageState extends State<SearchPage> {
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),
+                if (hits.length > 1)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      children: [
+                        FilterChip(
+                          label: const Text('Most telling first'),
+                          selected: _byRelevance,
+                          onSelected: (on) => setState(() => _byRelevance = on),
+                        ),
+                        ActionChip(label: const Text('Statistics'), onPressed: _showStatistics),
+                      ],
+                    ),
+                  ),
                 if (wider != null)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -185,6 +215,16 @@ class _Help extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
       children: [
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.format_list_numbered),
+          title: const Text('Word statistics'),
+          subtitle: const Text('Frequent and characteristic words of this text.'),
+          onTap: () =>
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: pack))),
+        ),
+        const Divider(),
         for (final (query, meaning) in examples)
           ListTile(
             contentPadding: EdgeInsets.zero,
