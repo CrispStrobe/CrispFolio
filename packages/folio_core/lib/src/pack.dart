@@ -290,8 +290,9 @@ class PackBuilder {
 const _english = {'gloss', 'sense', 'domain'};
 
 /// Layers whose values are numbers of other words of the text, with spaces:
-/// the word a pronoun means, the subject of a verb, and who does what to whom.
-const wordLayers = {'refers', 'subject', 'frame'};
+/// the word a pronoun means, the subject of a verb, who does what to whom, and
+/// the word it depends on in the sentence.
+const wordLayers = {'refers', 'subject', 'frame', 'head'};
 
 bool _isIndexed(String layer) =>
     layer != 'after' &&

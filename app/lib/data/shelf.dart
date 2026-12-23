@@ -124,8 +124,9 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     'en',
   }.toList();
 
-  /// Additions being worked out, by text.
-  final adding = <(String, AidKind)>{};
+  /// Additions being worked out, by text, with the share that is done, if that
+  /// is known.
+  final adding = <(String, AidKind), double?>{};
 
   /// What stands below each word there, besides the translation.
   bool showTransliteration = true, showGlosses = true;
@@ -430,7 +431,8 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   Future<void> findLemmas(String id) => _adding(id, AidKind.words, () => _findLemmas(id));
 
   Future<void> _adding(String id, AidKind kind, Future<void> Function() work) async {
-    if (!adding.add((id, kind))) return;
+    if (adding.containsKey((id, kind))) return;
+    adding[(id, kind)] = null;
     notifyListeners();
     try {
       await work();
@@ -465,6 +467,24 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     ));
     if (has(id)) await add(bytes);
   }
+
+  /// Finds class, form and syntax of each word. Downloads the model if it is not
+  /// there yet.
+  Future<void> addAnalysis(String id) => _adding(id, AidKind.analysis, () async {
+    final model = analysisFor(packs.firstWhere((p) => p.id == id))!;
+    if (!installedModels.contains(model.id)) await getModel(model);
+    var told = 0.0;
+    final bytes = await _models.analyse(await _bytes(id), model, (done) {
+      if (done - told < 0.01) return;
+      adding[(id, AidKind.analysis)] = told = done;
+      notifyListeners();
+    });
+    if (has(id)) await add(bytes);
+  });
+
+  @override
+  Future<Uint8List> analyse(Uint8List text, AnalysisModel model) =>
+      _models.analyse(text, model, (_) {});
 
   Future<Uint8List> _bytes(String id) async =>
       await _storage.read('$id.folio') ?? (throw UserError('The text "$id" is not installed'));

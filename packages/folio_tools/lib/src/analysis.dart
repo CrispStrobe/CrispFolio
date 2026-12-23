@@ -1,0 +1,219 @@
+import 'dart:typed_data';
+
+import 'package:folio_analysis/folio_analysis.dart';
+import 'package:folio_core/folio_core.dart';
+
+import 'lemmas.dart';
+import 'models.dart';
+
+const _spacy = 'https://huggingface.co';
+
+/// Models that analyse words, the best for a language first.
+const analysisModels = [
+  AnalysisModel(
+    id: 'words-grc',
+    title: 'odyCy, Ancient Greek of all periods',
+    megabytes: 20,
+    language: 'grc',
+    licence: 'MIT',
+    credit: 'odyCy by the Center for Humanities Computing Aarhus, MIT',
+    address:
+        '$_spacy/chcaa/grc_odycy_joint_sm/resolve/main/grc_odycy_joint_sm-any-py3-none-any.whl',
+  ),
+  AnalysisModel(
+    id: 'words-la',
+    title: 'LatinCy, Latin of all periods',
+    megabytes: 19,
+    language: 'la',
+    licence: 'MIT',
+    credit: 'LatinCy by Patrick J. Burns, MIT',
+    address: '$_spacy/latincy/la_core_web_sm/resolve/main/la_core_web_sm-3.9.8-py3-none-any.whl',
+  ),
+  AnalysisModel(
+    id: 'words-de',
+    title: 'spaCy, German',
+    megabytes: 15,
+    language: 'de',
+    licence: 'MIT',
+    credit: 'de_core_news_sm by Explosion, MIT, from the TIGER corpus',
+    address: '$_spacy/spacy/de_core_news_sm/resolve/main/de_core_news_sm-any-py3-none-any.whl',
+  ),
+  AnalysisModel(
+    id: 'words-en',
+    title: 'spaCy, English',
+    megabytes: 13,
+    language: 'en',
+    licence: 'MIT',
+    credit: 'en_core_web_sm by Explosion, MIT',
+    address: '$_spacy/spacy/en_core_web_sm/resolve/main/en_core_web_sm-any-py3-none-any.whl',
+  ),
+  AnalysisModel(
+    id: 'words-fr',
+    title: 'spaCy, French',
+    megabytes: 16,
+    language: 'fr',
+    licence: 'LGPL-LR',
+    credit: 'fr_core_news_sm by Explosion, LGPL-LR, from the UD Sequoia treebank',
+    address: '$_spacy/spacy/fr_core_news_sm/resolve/main/fr_core_news_sm-any-py3-none-any.whl',
+  ),
+];
+
+/// The model that analyses words of the language of [text], if there is one.
+AnalysisModel? analysisFor(PackInfo text) =>
+    analysisModels.where((m) => m.language == text.language.split('-').first).firstOrNull;
+
+const _by = 'A program analysed the words: ';
+
+/// Whether [text] has dictionary forms that people have checked.
+bool hasCheckedLemmas(Pack text) => text.layerNames.contains('lemma') && !isGuessed(text.info);
+
+/// Whether a program made the dictionary forms of a text.
+bool isGuessed(PackInfo text) => text.notes.any((n) => n == lemmaNote || n.startsWith(_by));
+
+/// What a program found out about the words of a part of a text: a list for
+/// each layer.
+typedef AnalysedPart = Map<String, List<String>>;
+
+/// Adds to each word of a text its class, its form, its place in the sentence
+/// and, unless people have done that already, its dictionary form.
+class TextAnalysis {
+  TextAnalysis(Uint8List text, this.credit) : text = Pack.open(text);
+
+  final Pack text;
+
+  /// Whom to name for the model.
+  final String credit;
+
+  static final _signs = RegExp(r'[^\s\p{L}\p{M}\p{N}]', unicode: true);
+  static final _end = RegExp(r'[.;:?!·…]');
+
+  /// Whether a sentence is sure to begin with [token]: after a heading, or with
+  /// a passage after one that ended. Verses and lines do not end sentences.
+  late final Set<int> _starts = () {
+    final after = text.layer('after')!;
+    final heads = {
+      for (final a in text.annotations)
+        if (a.type == 'head') ...[a.start, a.end],
+    };
+    return {
+      for (var p = 1; p < text.passageCount; p++)
+        if (text.start(p) case final t
+            when t > 0 && t < text.tokenCount && _end.hasMatch(after.value(t - 1)))
+          t,
+      ...heads,
+    };
+  }();
+
+  /// Divides the text between [count] workers, each to begin with a sentence.
+  List<(int, int)> parts(int count) {
+    final starts = _starts.toList()..sort();
+    final cuts = {0, text.tokenCount};
+    for (var i = 1; i < count; i++) {
+      final wanted = text.tokenCount * i ~/ count;
+      cuts.add(starts.firstWhere((s) => s >= wanted, orElse: () => text.tokenCount));
+    }
+    final sorted = cuts.toList()..sort();
+    return [for (var i = 0; i + 1 < sorted.length; i++) (sorted[i], sorted[i + 1])];
+  }
+
+  /// Analyses the words [from]..[to] in small steps. Tells the share that is
+  /// done, and the result at the end.
+  Iterable<(double, AnalysedPart?)> run(Uint8List model, int from, int to) sync* {
+    final out = <String, List<String>>{
+      for (final l in ['lemma', 'pos', 'morph', 'head', 'relation']) l: List.filled(to - from, ''),
+    };
+    final pipeline = SpacyPipeline(model);
+    yield (0, null);
+    final words = text.layer('text')!, after = text.layer('after')!;
+    final withV = _writesV();
+    var at = from;
+    while (at < to) {
+      final given = <String>[], spaces = <bool>[], begins = <bool?>[], tokens = <int>[];
+      var t = at;
+      while (t < to) {
+        begins.add(t == at || _starts.contains(t) ? true : null);
+        given.add(words.value(t));
+        tokens.add(t);
+        final gap = after.value(t);
+        spaces.add(gap.startsWith(RegExp(r'\s')));
+        for (final m in _signs.allMatches(gap)) {
+          given.add(m[0]!);
+          spaces.add(m.end < gap.length && gap[m.end].trim().isEmpty);
+          begins.add(null);
+          tokens.add(-1);
+        }
+        t++;
+        final length = t - at;
+        if (length >= 200 && (_end.hasMatch(gap) || _starts.contains(t)) || length >= 500) break;
+      }
+      final job = pipeline.begin(given, spaces, sentences: begins);
+      while (job.step()) {
+        yield ((at - from) / (to - from), null);
+      }
+      for (final (i, word) in job.result.indexed) {
+        if (tokens[i] < 0) continue;
+        final own = tokens[i] - from, lemma = word.lemma ?? '';
+        out['lemma']![own] = withV ? latinWithV(lemma) : lemma;
+        out['pos']![own] = wordClassOf(word.upos ?? '');
+        out['morph']![own] = word.feats;
+        final head = word.head;
+        if (head == null || tokens[head] < 0) continue;
+        out['relation']![own] = (word.relation ?? '').toLowerCase();
+        if (head != i) out['head']![own] = '${tokens[head]}';
+      }
+      at = t;
+    }
+    yield (1, out);
+  }
+
+  /// Whether the text is Latin that tells v from u. LatinCy writes only u.
+  bool _writesV() =>
+      text.info.language.startsWith('la') &&
+      Iterable<int>.generate(
+        text.tokenCount < 2000 ? text.tokenCount : 2000,
+      ).any((t) => text.layer('text')!.value(t).contains('v'));
+
+  /// The text with the new layers from [parts] in their order.
+  Uint8List build(List<AnalysedPart> parts) {
+    List<String> layer(String name) => [for (final p in parts) ...p[name]!];
+    final info = text.info, note = '$_by$credit. Expect errors, most of all in the syntax.';
+    final pack = PackBuilder.from(
+      text,
+      info: info.withNotes([
+        for (final n in info.notes)
+          if (n != lemmaNote && !n.startsWith(_by)) n,
+        note,
+      ]),
+    );
+    if (!hasCheckedLemmas(text)) pack.layer('lemma', layer('lemma'));
+    for (final name in ['pos', 'morph', 'head', 'relation']) {
+      final values = layer(name);
+      if (values.any((v) => v.isNotEmpty)) pack.layer(name, values);
+    }
+    return pack.build();
+  }
+}
+
+/// Writes v for the consonant in a Latin word spelled with u alone, such as
+/// `uoluo`, `iuuenis` and `silua`.
+String latinWithV(String word) {
+  bool vowel(int i) => i >= 0 && i < word.length && 'aeiouyAEIOUY'.contains(word[i]);
+  final out = StringBuffer();
+  for (var i = 0; i < word.length; i++) {
+    final c = word[i];
+    // The i of iuuenis is a consonant.
+    final afterConsonantI = i == 1 && 'iI'.contains(word[0]);
+    final isConsonant =
+        'uU'.contains(c) &&
+        vowel(i + 1) &&
+        !afterConsonantI &&
+        (i == 0 ||
+            vowel(i - 1) ||
+            // seruus and silua, but februarius and diluo
+            'rl'.contains(word[i - 1]) &&
+                vowel(i - 2) &&
+                !RegExp('[aeiu]luo\$').hasMatch(word.substring(0, i + 2)));
+    out.write(!isConsonant ? c : (c == 'u' ? 'v' : 'V'));
+  }
+  return out.toString();
+}

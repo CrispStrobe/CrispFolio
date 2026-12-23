@@ -21,4 +21,5 @@ export 'src/similar.dart' show similar;
 export 'src/statistics.dart';
 export 'src/transliterate.dart';
 export 'src/unicode.dart';
+export 'src/universal.dart';
 export 'src/words.dart';

@@ -3,6 +3,7 @@
 library;
 
 export 'src/aids.dart';
+export 'src/analysis.dart';
 export 'src/commands.dart';
 export 'src/download.dart';
 export 'src/import_text.dart';

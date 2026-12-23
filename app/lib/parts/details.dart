@@ -193,6 +193,7 @@ class _WordDetailsState extends State<_WordDetails> {
     for (final w in namedBy(_pack, token)) {
       (byHow[w.how] ??= []).add(w);
     }
+    final relation = _pack.layer('relation')?.value(token) ?? '';
     // The subject is mostly the one who acts, said twice.
     if (byHow.containsKey('A0')) byHow.remove('subject');
     String text(NamedWord w) {
@@ -207,10 +208,12 @@ class _WordDetailsState extends State<_WordDetails> {
           '${switch (how) {
             'refers' => 'Means',
             'subject' => 'Subject',
+            'head' => 'Depends on',
             'A0' => 'Who',
             'A1' => 'Whom or what',
             _ => 'Also involved',
-          }}: ${words.take(4).map(text).join(', ')}${words.length > 4 ? ' …' : ''}',
+          }}: ${words.take(4).map(text).join(', ')}${words.length > 4 ? ' …' : ''}'
+          '${how == 'head' && relation.isNotEmpty ? ' (${explainRelation(relation)})' : ''}',
           style: Theme.of(context).textTheme.bodyMedium,
         ),
     ];
@@ -267,15 +270,28 @@ class _WordDetailsState extends State<_WordDetails> {
           ..._named(context, token),
           if (code != null)
             Text(
-              meaning == null ? code : '$meaning ($code)',
+              [
+                if (code.contains('=') && part['pos'] != null) explainWordClass(part['pos']!),
+                if (meaning == null)
+                  code
+                else if (code.contains('='))
+                  meaning
+                else
+                  '$meaning ($code)',
+              ].join(', '),
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             )
           else if (part['pos'] case final pos?)
-            Text(pos, style: theme.textTheme.bodyMedium),
-          if (part['guess'] != null)
-            Text('Lemma guessed, not analysed', style: theme.textTheme.bodySmall),
+            Text(explainWordClass(pos), style: theme.textTheme.bodyMedium),
+          if (part['guess'] != null || isGuessed(info))
+            Text(
+              part['morph'] != null || part['pos'] != null
+                  ? 'Found by a program, not checked'
+                  : 'Lemma guessed, not analysed',
+              style: theme.textTheme.bodySmall,
+            ),
           if (query != null)
             TextButton.icon(
               style: TextButton.styleFrom(padding: EdgeInsets.zero),

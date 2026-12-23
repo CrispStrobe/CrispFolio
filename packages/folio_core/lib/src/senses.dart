@@ -32,7 +32,7 @@ abstract final class SensePlaces {
 typedef NamedWord = ({String how, int from, int to});
 
 /// Whom a pronoun means, and who does what to whom, for the word at [token].
-/// [NamedWord.how] is `refers`, `subject`, or a part in what a verb says: `A0`
+/// [NamedWord.how] is `refers`, `subject`, `head`, or a part in what a verb says: `A0`
 /// for whoever does it, `A1` for whoever or whatever it is done to, and higher
 /// numbers for others, such as the receiver.
 List<NamedWord> namedBy(Pack pack, int token) {
@@ -45,7 +45,7 @@ List<NamedWord> namedBy(Pack pack, int token) {
     }
   }
 
-  for (final name in ['refers', 'subject']) {
+  for (final name in ['refers', 'subject', 'head']) {
     final value = pack.layer(name)?.value(token) ?? '';
     if (value.isNotEmpty) add(name, value.split(' '));
   }

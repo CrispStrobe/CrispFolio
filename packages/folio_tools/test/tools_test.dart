@@ -103,7 +103,14 @@ void main() {
     for (final c in commands.where(
       (c) =>
           !c.online &&
-          !const {'translate', 'lemmas', 'meanings', 'prepare', 'meaning'}.contains(c.name),
+          !const {
+            'translate',
+            'lemmas',
+            'analyse',
+            'meanings',
+            'prepare',
+            'meaning',
+          }.contains(c.name),
     )) {
       final result = await c(library, arguments[c.name]!);
       expect(jsonEncode(result), isNotEmpty);
@@ -424,6 +431,9 @@ class _Shelf extends MemoryLibrary implements ModelLibrary, Translator {
 
   @override
   Future<Translator> translator(TranslationModel model) async => this;
+
+  @override
+  Future<Uint8List> analyse(Uint8List text, AnalysisModel model) => throw UnimplementedError();
 
   @override
   Stream<Rendering> translate(List<String> sentences, {String? target}) async* {

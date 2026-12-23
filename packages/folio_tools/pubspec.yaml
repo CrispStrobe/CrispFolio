@@ -10,6 +10,7 @@ executables:
 dependencies:
   crypto: ^3.0.0
   args: ^2.7.0
+  folio_analysis: ^0.1.0
   folio_core: ^0.1.0
   folio_import: ^0.1.0
   folio_translate: ^0.1.0

@@ -5,6 +5,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
 
+import 'analysis.dart';
 import 'library.dart';
 import 'machine.dart';
 import 'opus.dart';
@@ -83,6 +84,21 @@ class MeaningSearchModel extends LocalModel {
   });
 }
 
+/// A model that finds the class, form and dictionary form of words.
+class AnalysisModel extends LocalModel {
+  const AnalysisModel({
+    required super.id,
+    required super.title,
+    required super.megabytes,
+    required this.language,
+    required super.licence,
+    required super.credit,
+    required super.address,
+  });
+
+  final String language;
+}
+
 /// Models for the search by meaning, the best first.
 const meaningModels = [
   MeaningSearchModel(
@@ -107,7 +123,7 @@ const meaningModels = [
   ),
 ];
 
-const List<LocalModel> allModels = [...models, ...meaningModels];
+const List<LocalModel> allModels = [...models, ...meaningModels, ...analysisModels];
 
 /// Models for translation, the better ones for a pair of languages first.
 const models = [
@@ -171,6 +187,9 @@ abstract interface class ModelLibrary implements Library {
   Set<String> get installedModels;
 
   Future<Translator> translator(TranslationModel model);
+
+  /// Gives [text] with the layers that [model] finds for its words.
+  Future<Uint8List> analyse(Uint8List text, AnalysisModel model);
 }
 
 /// A library whose user has allowed a translation service.

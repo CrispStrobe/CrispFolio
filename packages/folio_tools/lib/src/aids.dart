@@ -1,6 +1,7 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 
+import 'analysis.dart';
 import 'lemmas.dart';
 import 'meanings.dart';
 import 'models.dart';
@@ -8,6 +9,7 @@ import 'models.dart';
 /// What helps with reading a text, in the order in which it is offered.
 enum AidKind {
   dictionary('Dictionaries'),
+  analysis('Word classes, forms and syntax'),
   words('Dictionary forms'),
   meanings('Meanings at each place'),
   translation('Printed translations'),
@@ -91,6 +93,8 @@ List<Aid> aidsFor(
   ];
   return [
     for (final d in dictionaries) Aid._(AidKind.dictionary, entry: d.entry),
+    if (analysisFor(text) case final model? when fitsHere(model))
+      Aid._(AidKind.analysis, model: model),
     if (formsFor(text) case final forms?) Aid._(AidKind.words, entry: forms),
     if (meaningsFor(text) case final entry?) Aid._(AidKind.meanings, entry: entry),
     if (text.references == 'bible')

@@ -98,6 +98,25 @@ class FakeModels implements ModelStore, Translator, Encoder {
   @override
   Future<Encoder> openEncoder(String id) async => this;
 
+  @override
+  Future<Uint8List> analyse(
+    Uint8List text,
+    AnalysisModel model,
+    void Function(double done) onProgress,
+  ) async {
+    onProgress(0.5);
+    final work = TextAnalysis(text, model.credit), count = work.text.tokenCount;
+    return work.build([
+      {
+        'lemma': List.filled(count, 'arma'),
+        'pos': List.filled(count, 'noun'),
+        'morph': List.filled(count, 'Case=Nom|Number=Plur'),
+        'head': ['', for (var i = 1; i < count; i++) '0'],
+        'relation': List.filled(count, 'nsubj'),
+      },
+    ]);
+  }
+
   /// Light and its opposite, in two languages.
   @override
   Stream<Float32List> encode(List<String> texts) async* {
@@ -497,6 +516,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Show the translation'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a program analyses the words of a text', (tester) async {
+    final shelf = await shelfWith([importPlain('Arma virumque cano.', info('aen', 'la', 'plain'))]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of aen'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Analyse'));
+    await tester.pumpAndSettle();
+    expect(shelf.installedModels, {'words-la'});
+    expect(find.text('A program has analysed every word'), findsOneWidget);
+    await tapWord(tester, 'cano');
+    await tester.pumpAndSettle();
+    expect(find.text('noun, nominative, plural'), findsOneWidget);
+    expect(find.text('Depends on: Arma (subject)'), findsOneWidget);
+    expect(find.text('Found by a program, not checked'), findsOneWidget);
   });
 
   testWidgets('no service translates unless it is chosen', (tester) async {

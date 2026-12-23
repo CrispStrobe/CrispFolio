@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue;
 
+import 'analysis.dart';
 import 'library.dart';
 
 /// Stands in the notes of a text whose dictionary forms nobody has checked.
@@ -26,7 +27,7 @@ Future<List<String>> lemmaSources(Library library, PackInfo text) async => [
           Lemmatizer.isFormList(p) == lists &&
           (lists ||
               const {'bible', 'plain'}.contains(p.references) &&
-                  !p.notes.contains(lemmaNote) &&
+                  !isGuessed(p) &&
                   (await library.open(p.id)).layerNames.contains('lemma')))
         p.id,
 ];

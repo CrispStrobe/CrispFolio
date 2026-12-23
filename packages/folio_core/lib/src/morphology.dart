@@ -1,10 +1,14 @@
+import 'universal.dart';
+
 /// Explains a morphology code in words, or returns null if any part of it is
-/// unknown. Three schemes occur in the texts:
+/// unknown. Four schemes occur in the texts:
 ///
 /// * Greek New Testament (Robinson): `V-AAI-3S`, `N-DSF`
 /// * Septuagint (CCAT): `3AAI-S--`
 /// * Hebrew and Aramaic (Open Scriptures): `Vqp3ms`, `Ncfsa`
+/// * Universal Dependencies, any language: `Case=Nom|Number=Sing`
 String? explainMorphology(String code, String language) => switch (language) {
+  _ when code.contains('=') => explainFeatures(code),
   'grc' => _ccat(code) ?? _robinson(code),
   'hbo' => _hebrew(code, _hebrewStems),
   'arc' => _hebrew(code, _aramaicStems),

@@ -121,12 +121,33 @@ class _AidTile extends StatelessWidget {
     final id = pack.info.id, entry = aid.entry, model = aid.model;
     final here = entry != null ? shelf.has(aid.id) : shelf.installedModels.contains(aid.id);
     final loading = shelf.downloads.containsKey(aid.id) || shelf.modelDownloads.containsKey(aid.id);
-    final adding = shelf.adding.contains((id, aid.kind));
+    final adding = shelf.adding.containsKey((id, aid.kind));
 
-    void add(Future<void> work, String doing, String done) =>
-        _tell(shelf, doing, work, done: '${pack.info.title}: $done');
+    void add(Future<void> work, String doing, String done) => _tell(
+      shelf,
+      doing,
+      work,
+      done: '${pack.info.title}: $done',
+      progress: () => shelf.adding[(id, aid.kind)],
+    );
 
     final (String title, String? action, VoidCallback? act) = switch (aid.kind) {
+      AidKind.analysis when pack.layerNames.contains('morph') => (
+        isGuessed(pack.info)
+            ? 'A program has analysed every word'
+            : 'Every word has its class and form',
+        null,
+        null,
+      ),
+      AidKind.analysis => (
+        'Find class, form and dictionary form of every word, and what it depends on. ${aid.title}',
+        'Analyse',
+        () => add(
+          shelf.addAnalysis(id),
+          'Analysing the words of ${pack.info.title}',
+          'each word is analysed now',
+        ),
+      ),
       AidKind.words when pack.layerNames.contains('lemma') => (
         'Every word has its dictionary form',
         null,
@@ -207,7 +228,7 @@ class _AidTile extends StatelessWidget {
                 child: CircularProgressIndicator(
                   strokeWidth: 2.5,
                   value: adding
-                      ? null
+                      ? shelf.adding[(id, aid.kind)]
                       : entry != null
                       ? _share(shelf, entry)
                       : shelf.modelDownloads[aid.id],
@@ -233,5 +254,6 @@ class _AidTile extends StatelessWidget {
     );
   }
 
-  bool get _isAddition => aid.kind == AidKind.words || aid.kind == AidKind.meanings;
+  bool get _isAddition =>
+      const {AidKind.words, AidKind.meanings, AidKind.analysis}.contains(aid.kind);
 }

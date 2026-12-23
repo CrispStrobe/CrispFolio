@@ -100,6 +100,24 @@ class _BrowserModels implements ModelStore {
 
   @override
   Future<Encoder> openEncoder(String id) async => DartEncoder.ofFile(await _read(id));
+
+  @override
+  Future<Uint8List> analyse(
+    Uint8List text,
+    AnalysisModel model,
+    void Function(double done) onProgress,
+  ) async {
+    final work = TextAnalysis(text, model.credit), clock = Stopwatch()..start();
+    AnalysedPart? result;
+    for (final (done, found) in work.run(await _read(model.id), 0, work.text.tokenCount)) {
+      result = found;
+      if (clock.elapsedMilliseconds < 40) continue;
+      onProgress(done);
+      await Future<void>.delayed(Duration.zero);
+      clock.reset();
+    }
+    return work.build([result!]);
+  }
 }
 
 class _Memory implements ModelWorkshop {

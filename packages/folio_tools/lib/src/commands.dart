@@ -5,6 +5,7 @@ import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
 
 import 'aids.dart';
+import 'analysis.dart';
 import 'lemmas.dart';
 import 'meanings.dart';
 import 'library.dart';
@@ -315,6 +316,17 @@ final List<Command> commands = [
     (r) =>
         '${r['known']} of ${r['words']} words of ${r['text']} have a dictionary form now, '
         'learnt from ${(r['learnt_from'] as List).join(', ')}',
+  ),
+  Command(
+    'analyse',
+    'analyse_words',
+    'Finds for every word of a text its class, its form, its dictionary form and what it depends '
+        'on in the sentence, with a model that runs on this computer, and stores that with the '
+        'text. Then pos:, morph:, lemma: and relation: can be searched, such as pos:verb, '
+        'morph:case=abl or relation:nsubj. What people have checked is not replaced.',
+    const [_text],
+    _analyse,
+    (r) => '${r['words']} words of ${r['text']} analysed by a program, not checked. ${r['credit']}',
   ),
   Command(
     'meanings',
@@ -644,6 +656,7 @@ Json _analysis(Pack pack, int token) {
 const _hows = {
   'refers': 'refers to',
   'subject': 'subject',
+  'head': 'depends on',
   'A0': 'who does it',
   'A1': 'to whom or what',
 };
@@ -1006,6 +1019,27 @@ Future<Json> _lemmas(Library library, Json a) async {
     ].length,
     'learnt_from': sources,
   };
+}
+
+Future<Json> _analyse(Library library, Json a) async {
+  if (library is! WritableLibrary) throw UserError('This library cannot be changed');
+  final pack = await library.open(a['text'] as String), info = pack.info;
+  final model = analysisFor(info);
+  if (model == null) {
+    throw UserError(
+      'There is no model for the language "${info.language}". There are models for: '
+      '${analysisModels.map((m) => m.language).join(', ')}',
+    );
+  }
+  final models = library is ModelLibrary ? library as ModelLibrary : null;
+  if (models == null || !models.installedModels.contains(model.id)) {
+    throw UserError('Try first: folio get ${model.id} (${model.megabytes} MB)');
+  }
+  if (pack.layerNames.contains('morph') && !isGuessed(info)) {
+    throw UserError('People have analysed the words of "${info.id}" already');
+  }
+  await library.store(await models.analyse(PackBuilder.from(pack).build(), model));
+  return {'text': info.id, 'words': pack.tokenCount, 'credit': model.credit};
 }
 
 Future<Json> _meanings(Library library, Json a) async {

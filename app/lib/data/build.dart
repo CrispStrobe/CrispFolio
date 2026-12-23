@@ -21,6 +21,13 @@ abstract interface class ModelStore {
   Future<void> remove(String id);
   Future<Translator> open(String id);
   Future<Encoder> openEncoder(String id);
+
+  /// Gives [text] with what [model] finds out about its words.
+  Future<Uint8List> analyse(
+    Uint8List text,
+    AnalysisModel model,
+    void Function(double done) onProgress,
+  );
 }
 
 typedef OpenModels = ModelStore Function(Storage storage);

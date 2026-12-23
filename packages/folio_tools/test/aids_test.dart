@@ -38,6 +38,25 @@ void main() {
     expect(servesLanguage('grc', 'la'), isFalse);
   });
 
+  test('Latin with v', () {
+    const words = {
+      'uir': 'vir', 'uoluo': 'volvo', 'iuuenis': 'iuvenis', 'silua': 'silva', 'seruus': 'servus', //
+      'nouus': 'novus', 'fluuius': 'fluvius', 'suauis': 'suavis', 'aqua': 'aqua', 'suus': 'suus',
+      'februarius': 'februarius', 'diluo': 'diluo', 'mortuus': 'mortuus', 'Venus': 'Venus',
+      'Uenus': 'Venus', 'deus': 'deus', 'lauinia': 'lavinia',
+    };
+    words.forEach((u, v) => expect(latinWithV(u), v));
+  });
+
+  test('a long text is divided where sentences begin', () {
+    final text = importPlain(
+      [for (var i = 0; i < 40; i++) i.isEven ? 'Arma virumque' : 'cano multa.'].join('\n\n'),
+      _info('la'),
+    ).pack.build();
+    final parts = TextAnalysis(text, '').parts(3);
+    expect(parts, [(0, 28), (28, 56), (56, 80)]);
+  });
+
   test('every pack made beforehand lies under its id', () {
     for (final e in catalogue) {
       if (e.made case final address?) expect('$address', endsWith('/${e.info().id}.folio.gz'));

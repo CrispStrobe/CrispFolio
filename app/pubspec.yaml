@@ -26,6 +26,8 @@ dependencies:
 
 # The packages name each other by version, as they will once published.
 dependency_overrides:
+  folio_analysis:
+    path: ../packages/folio_analysis
   folio_core:
     path: ../packages/folio_core
   folio_import:
@@ -48,6 +50,8 @@ flutter:
     - assets/fonts/OFL-scheherazadenew.txt
     - packages/folio_import/LICENSE-TUSTEP.txt
     - packages/folio_core/LICENSE-SIL.txt
+    - packages/folio_analysis/LICENSE-SPACY.txt
+    - packages/folio_analysis/LICENSE-LATINCY.txt
   fonts:
     - family: Alegreya Sans
       fonts:

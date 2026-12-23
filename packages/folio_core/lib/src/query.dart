@@ -287,7 +287,9 @@ class _Test {
         companion == null ? values : [for (final v in values) _fold(_spaced(v), language)],
         language,
         exact: companion == null,
-        parts: const {'sense', 'domain'}.contains(layer),
+        parts:
+            const {'sense', 'domain'}.contains(layer) ||
+            layer == 'morph' && values.any((v) => v.contains('=')),
       ),
     ]);
   }
@@ -395,8 +397,8 @@ class _Matches {
     }
   }
 
-  /// Terms that list several values, such as glosses, or the way to a small
-  /// semantic domain through larger ones. A pattern has to match one of them.
+  /// Terms that list several values, such as glosses or `Case=Nom|Number=Sing`,
+  /// or the way to a small semantic domain through larger ones. A pattern has to match one of them.
   static Iterable<int> _matchParts(Strings terms, List<String> patterns) sync* {
     final regex = RegExp('^(?:${patterns.map(_wildcards).join('|')})\$', unicode: true);
     for (var i = 0; i < terms.length; i++) {
@@ -409,7 +411,7 @@ class _Matches {
     }
   }
 
-  static final _separator = RegExp('[›;]');
+  static final _separator = RegExp('[›;|]');
 
   static String _wildcards(String pattern) => pattern.splitMapJoin(
     RegExp('[*?]'),

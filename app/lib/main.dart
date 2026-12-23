@@ -28,6 +28,11 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks([
       'machine.py (verse numbering)',
     ], await rootBundle.loadString('packages/folio_core/LICENSE-SIL.txt'));
+    for (final (name, file) in [('spaCy (analysis of words)', 'SPACY'), ('LatinCy', 'LATINCY')]) {
+      yield LicenseEntryWithLineBreaks([
+        name,
+      ], await rootBundle.loadString('packages/folio_analysis/LICENSE-$file.txt'));
+    }
   });
   final shelf = Shelf(await openStorage());
   await shelf.load();

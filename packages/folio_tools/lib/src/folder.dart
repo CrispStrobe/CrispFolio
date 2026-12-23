@@ -6,6 +6,7 @@ import 'package:folio_translate/folio_translate.dart';
 import 'package:folio_translate/native.dart';
 import 'package:http/http.dart' as http;
 
+import 'analyse_io.dart';
 import 'library.dart';
 import 'machine.dart';
 import 'meaning.dart';
@@ -98,6 +99,14 @@ class FolderLibrary implements WritableLibrary, ModelLibrary, MeaningLibrary, Se
     for (final m in allModels)
       if (modelFile(m.id).existsSync() && (m.native == null || _native != null)) m.id,
   };
+
+  @override
+  Future<Uint8List> analyse(Uint8List text, AnalysisModel model) => analyseText(
+    text,
+    modelFile(model.id).path,
+    model.credit,
+    workers: Platform.numberOfProcessors.clamp(1, 8),
+  );
 
   static final _native = Platform.environment['CRISPASR_LIBRARY'];
   final _engines = <String, Translator>{};

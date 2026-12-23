@@ -103,6 +103,22 @@ class _FolderModels implements ModelStore {
     ),
   );
 
+  @override
+  Future<Uint8List> analyse(
+    Uint8List text,
+    AnalysisModel model,
+    void Function(double done) onProgress,
+  ) => analyseText(
+    text,
+    _library.modelFile(model.id).path,
+    model.credit,
+    workers: (Platform.numberOfProcessors ~/ 2).clamp(
+      1,
+      Platform.isAndroid || Platform.isIOS ? 3 : 8,
+    ),
+    onProgress: onProgress,
+  );
+
   /// Phones have too little memory to unpack the large model.
   @override
   Future<Translator> open(String id) async {
