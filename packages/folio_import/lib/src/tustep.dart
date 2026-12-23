@@ -61,9 +61,11 @@ ImportResult importTustep(
 /// Whether the references in tags are verses, such as `<v ref="Gn 1,1"/>`. Then
 /// the text can stand beside other Bibles.
 bool _isBible(String text) {
-  final refs = {for (final m in _reference.allMatches(text)) m[1]!.split(RegExp(r'\d+,')).first};
-  final verses = refs.where((r) => bookCode(r) != null).length;
-  return refs.isNotEmpty && verses * 2 > refs.length;
+  final books = {
+    for (final m in _reference.allMatches(text))
+      m[1]!.replaceFirst(RegExp(r'\s*\d+[a-z]?(?:\s*[,.:]\s*\d+\w*)?$'), ''),
+  };
+  return books.where((b) => bookCode(b) != null).length * 2 > books.length;
 }
 
 /// Tags that start a passage of their own in texts that are not TEI.
