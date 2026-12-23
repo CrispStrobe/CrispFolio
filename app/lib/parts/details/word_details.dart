@@ -1,0 +1,245 @@
+part of '../details.dart';
+
+class _WordDetails extends StatefulWidget {
+  const _WordDetails(this.detail, {required this.onSearch});
+
+  final Detail detail;
+  final void Function(String query) onSearch;
+
+  @override
+  State<_WordDetails> createState() => _WordDetailsState();
+}
+
+class _WordDetailsState extends State<_WordDetails> {
+  late final Shelf _shelf = ShelfScope.of(context);
+  late final Pack _pack = widget.detail.pack;
+  late final List<Map<String, String>> _parts = [
+    for (var t = widget.detail.word!.$2; t < widget.detail.word!.$3; t++) _pack.token(t),
+  ];
+  late Future<List<Json>> _entries = _lookUp();
+  late int _dictionaries = _shelf.packs.length;
+
+  /// Whether a dictionary for this language is installed.
+  bool get _served => _shelf.packs.any(
+    (p) => p.references == 'lexicon' && servesLanguage(p.language, _pack.info.language),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final now = ShelfScope.of(context).packs.length;
+    if (now != _dictionaries) _entries = _lookUp();
+    _dictionaries = now;
+  }
+
+  Future<List<Json>> _lookUp() async {
+    final found = <Json>[];
+    if (!_served) return found;
+    for (final part in _parts) {
+      Future<List<Json>> define(String word) async =>
+          ((await runCommand(_shelf, 'define', {
+                    'word': word,
+                    'language': _pack.info.language,
+                  }))['entries']
+                  as List)
+              .cast();
+      final strong = part['strong'];
+      final byNumber = strong != null && RegExp(r'^[GH]\d+[a-z]?$').hasMatch(strong)
+          ? await define(strong)
+          : const <Json>[];
+      found.addAll(byNumber);
+      final asked = {for (final e in byNumber) e['dictionary']};
+      // Dictionaries that do not know the numbers know the word.
+      for (final e in await define(part['lemma'] ?? part['text']!)) {
+        if (!asked.contains(e['dictionary'])) found.add(e);
+      }
+    }
+    return found;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final info = _pack.info;
+    final word = widget.detail.word!;
+    final direction = info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          _pack.text(word.$2, word.$3).replaceAll(RegExp(r'[,.;·:]+$'), ''),
+          textDirection: direction,
+          style: readingStyle(context, info.language, 32).copyWith(height: 1.4),
+        ),
+        for (final (i, part) in _parts.indexed)
+          _part(context, part, word.$2 + i, alone: _parts.length == 1),
+        QuickTranslation(_pack, widget.detail.passage),
+        Later<List<Json>>(
+          _entries,
+          explain: explain,
+          (entries) => entries.isNotEmpty
+              ? Entries(entries)
+              : _served
+              ? const Message('No dictionary article found for this form.')
+              : const SizedBox.shrink(),
+        ),
+        if (!_served)
+          ReadingAids(
+            _pack,
+            kinds: {
+              AidKind.dictionary,
+              if (!_parts.any((p) => p.containsKey('lemma'))) AidKind.words,
+            },
+          ),
+        if (info.language.startsWith('de'))
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              icon: const Icon(Icons.travel_explore),
+              label: const Text('Look up in Grimm and other dictionaries'),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => LookupPage(word: _parts.first['text'], online: true),
+                ),
+              ),
+            ),
+          ),
+        const SizedBox(height: 12),
+        Text(
+          '${displayRef(_pack.refs[widget.detail.passage], info.references)} · ${info.title}',
+          style: theme.textTheme.bodySmall,
+        ),
+      ],
+    );
+  }
+
+  /// Whom a pronoun means, and who does what to whom.
+  List<Widget> _named(BuildContext context, int token) {
+    final info = _pack.info, passage = widget.detail.passage;
+    final byHow = <String, List<NamedWord>>{};
+    for (final w in namedBy(_pack, token)) {
+      (byHow[w.how] ??= []).add(w);
+    }
+    final relation = _pack.layer('relation')?.value(token) ?? '';
+    // The subject is mostly the one who acts, said twice.
+    if (byHow.containsKey('A0')) byHow.remove('subject');
+    String text(NamedWord w) {
+      final at = _pack.passageOf(w.from);
+      final word = _pack.text(w.from, w.to).replaceAll(RegExp(r'[\s,.;·:]+$'), '');
+      return at == passage ? word : '$word (${displayRef(_pack.refs[at], info.references)})';
+    }
+
+    return [
+      for (final MapEntry(key: how, value: words) in byHow.entries)
+        Text(
+          '${switch (how) {
+            'refers' => 'Means',
+            'subject' => 'Subject',
+            'head' => 'Depends on',
+            'A0' => 'Who',
+            'A1' => 'Whom or what',
+            _ => 'Also involved',
+          }}: ${words.take(4).map(text).join(', ')}${words.length > 4 ? ' …' : ''}'
+          '${how == 'head' && relation.isNotEmpty ? ' (${explainRelation(relation)})' : ''}',
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
+    ];
+  }
+
+  Widget _part(BuildContext context, Map<String, String> part, int token, {required bool alone}) {
+    final theme = Theme.of(context);
+    final info = _pack.info;
+    final code = part['morph'];
+    final meaning = code == null ? null : explainMorphology(code, part['lang'] ?? info.language);
+    final query = _formsQuery(part);
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text.rich(
+            TextSpan(
+              children: [
+                if (!alone)
+                  TextSpan(
+                    text: '${part['text']}  ',
+                    style: readingStyle(context, info.language, 20),
+                  ),
+                if (part['lemma'] case final lemma?)
+                  TextSpan(
+                    text: alone ? 'from $lemma' : lemma,
+                    style: readingStyle(
+                      context,
+                      info.language,
+                      20,
+                    ).copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  ),
+              ],
+            ),
+          ),
+          if (part['gloss'] case final gloss?)
+            Text(gloss.replaceAll('.', ' '), style: theme.textTheme.bodyLarge),
+          if (part['sense'] case final sense?)
+            Text('Meaning here: $sense', style: theme.textTheme.bodyMedium),
+          if (part['domain'] case final domain?)
+            for (final d in domain.split('; '))
+              TextButton.icon(
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  alignment: Alignment.centerLeft,
+                ),
+                icon: const Icon(Icons.hub_outlined, size: 20),
+                label: Text('Other words for "${d.split(' › ').last}"'),
+                onPressed: () => widget.onSearch(
+                  'domain:${fold(d.split(' › ').last, 'en').replaceAll(' ', '_')}',
+                ),
+              ),
+          if (code != null)
+            Text(
+              [
+                if (code.contains('=') && part['pos'] != null) explainWordClass(part['pos']!),
+                if (meaning == null)
+                  code
+                else if (code.contains('='))
+                  meaning
+                else
+                  '$meaning ($code)',
+              ].join(', '),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            )
+          else if (part['pos'] case final pos?)
+            Text(explainWordClass(pos), style: theme.textTheme.bodyMedium),
+          ..._named(context, token),
+          if (part['guess'] != null || isGuessed(info))
+            Text(
+              part['morph'] != null || part['pos'] != null
+                  ? 'Found by a program, not checked'
+                  : 'Lemma guessed, not analysed',
+              style: theme.textTheme.bodySmall,
+            ),
+          if (query != null)
+            TextButton.icon(
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              icon: const Icon(Icons.search, size: 20),
+              label: const Text('Find all forms in this text'),
+              onPressed: () => widget.onSearch(query),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+const _noteTitles = {
+  'note': 'Note',
+  'reading': 'Reading',
+  'alternative': 'Editor',
+  'deleted': 'Deleted in the source',
+  'added': 'Added in the source',
+  'supplied': 'Supplied by the editor',
+  'unclear': 'Unclear in the source',
+  'gap': 'Gap in the source',
+  Doubt.mark: 'Perhaps wrong',
+};

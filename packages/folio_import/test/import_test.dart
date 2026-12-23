@@ -102,6 +102,13 @@ void main() {
       expect(p.token(2).containsKey('lemma'), isFalse);
     });
 
+    test('a word that ends in trimmed space stays inside the text', () {
+      final r = importTei(tei('<p n="1">a <w lemma="x">b </w></p>'), info('la'));
+      final p = Pack.open(r.pack.build());
+      expect(p.passageText(0), 'a b');
+      expect(p.token(1), containsPair('lemma', 'x'));
+    });
+
     test('entities from the document, a table and nowhere', () {
       final table = parseEntities('<!ENTITY A.macr "&#0100;" >', hexWithoutX: true);
       final r = importTei(

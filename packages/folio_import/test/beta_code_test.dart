@@ -1,0 +1,55 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:isolate';
+
+import 'package:folio_import/folio_import.dart';
+import 'package:test/test.dart';
+
+/// The mapping is from perseids-tools/beta-code-json, MIT licence, and is used
+/// here only to check our converter.
+Future<void> main() async {
+  final uri = await Isolate.resolvePackageUri(Uri.parse('package:folio_import/folio_import.dart'));
+  final table =
+      jsonDecode(
+            File.fromUri(
+              uri!.resolve('../test/fixtures/beta_code_to_unicode.json'),
+            ).readAsStringSync(),
+          )
+          as Map<String, Object?>;
+
+  test('agrees with the Perseids mapping on every entry', () {
+    String asWord(String text) => text.replaceAllMapped(RegExp(r'σ(?=[,.:;·\s]|$)'), (_) => 'ς');
+    final wrong = <String>[];
+    table.forEach((beta, unicode) {
+      if (!RegExp('[a-zA-Z]').hasMatch(beta) || RegExp(r'\d').hasMatch(beta)) return;
+      final expected = asWord(unicode as String);
+      final got = betaCodeToGreek(beta);
+      if (got != expected) wrong.add('$beta: "$got" instead of "$expected"');
+    });
+    expect(wrong, isEmpty);
+  });
+
+  test('the examples of the Perseids tests', () {
+    expect(betaCodeToGreek('xai=re w)= ko/sme'), 'χαῖρε ὦ κόσμε');
+    expect(
+      betaCodeToGreek('mh=nin a)/eide qea\\ *phlhi+a/dew *)axilh=os'),
+      'μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος',
+    );
+    expect(betaCodeToGreek('w(=|*(=w|'), 'ᾧᾯ');
+  });
+
+  test('forms as Diorisis writes them', () {
+    expect(betaCodeToGreek('*ta/de'), 'Τάδε');
+    expect(betaCodeToGreek('me\\n'), 'μὲν');
+    expect(betaCodeToGreek('*persw=n'), 'Περσῶν');
+    expect(betaCodeToGreek('oi)xome/nwn'), 'οἰχομένων');
+    expect(betaCodeToGreek('*(ella/d'), 'Ἑλλάδ');
+    expect(betaCodeToGreek('*(ella/s'), 'Ἑλλάς');
+  });
+
+  test('marks in any order and before their letter', () {
+    expect(betaCodeToGreek('a(/'), 'ἅ');
+    expect(betaCodeToGreek('*(/A'), 'Ἅ');
+    expect(betaCodeToGreek('*A(/'), 'Ἅ');
+  });
+}

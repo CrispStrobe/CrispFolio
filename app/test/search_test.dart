@@ -1,0 +1,84 @@
+import 'package:crispfolio/pages/search_page.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+void main() {
+  testWidgets('all texts are searched at once, other spellings on request', (tester) async {
+    await show(tester, await shelfWith([greek(), latin(), lexicon()]), phone);
+    await tester.tap(find.text('Search'));
+    await tester.pumpAndSettle();
+    Future<void> search(String query) async {
+      await tester.enterText(find.byType(TextField), query);
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+    }
+
+    await search('λογος');
+    expect(find.text('Title of gnt'), findsOneWidget);
+    expect(find.text('Nothing in Title of vulgate'), findsOneWidget);
+    await tester.tap(find.text('All 78 passages'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Found in 78 passages'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await search('prinzipio');
+    expect(find.text('Nothing found'), findsOneWidget);
+    await search('principyo');
+    expect(find.text('Nothing found'), findsOneWidget);
+    await tester.tap(find.text('Include other spellings'));
+    await tester.pumpAndSettle();
+    expect(find.text('Title of vulgate'), findsOneWidget);
+    await search('"offen');
+    expect(find.textContaining('Unclosed'), findsOneWidget);
+  });
+  testWidgets('dictionary forms are found', (tester) async {
+    final shelf = await shelfWith([importPlain('verba verbo', info('la', 'la', 'plain')), greek()]);
+    await show(tester, shelf, desktop);
+    // Its words have been analysed already.
+    await tester.tap(find.byTooltip('More about Title of gnt'));
+    await tester.pumpAndSettle();
+    expect(find.text('Find dictionary forms'), findsNothing);
+    await tester.tapAt(Offset.zero);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('More about Title of la'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Find dictionary forms'));
+    await tester.pumpAndSettle();
+    expect(shelf.has('latin-forms'), isTrue);
+    expect((await shelf.open('la')).layer('lemma')!.value(0), 'verbum');
+    expect(shelf.items.firstWhere((i) => i.info.id == 'la').lemmas, isTrue);
+  });
+  testWidgets('words are counted', (tester) async {
+    final text = [
+      for (var i = 0; i < 30; i++) 'pax et lux',
+      for (var i = 0; i < 5; i++) 'mare magnum est',
+    ].join('\n\n');
+    final shelf = await shelfWith([importPlain(text, info('la', 'la', 'plain'))]);
+    await show(tester, shelf, desktop);
+    final pack = await shelf.open('la');
+    final context = tester.element(find.byType(Scaffold).first);
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute<void>(
+            builder: (_) => SearchPage(pack: pack, query: 'mare'),
+          ),
+        )
+        .ignore();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Most telling first'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Statistics'));
+    await tester.pumpAndSettle();
+    expect(find.text('Words that often stand near'), findsOneWidget);
+    expect(find.text('magnum'), findsOneWidget);
+    // Not more frequent near the word than elsewhere.
+    expect(find.text('pax'), findsNothing);
+    await tester.tap(find.text('magnum'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Found in 5 passages'), findsOneWidget);
+  });
+}

@@ -6,3 +6,7 @@ jniLibs/
 # Built packs and downloaded sources never belong in the repository.
 *.folio
 /data/
+# Except the small pack the format test reads.
+!/packages/folio_core/test/fixtures/*.folio
+# Coverage reports from `dart test --coverage`.
+coverage/

@@ -1,0 +1,233 @@
+part of '../commands.dart';
+
+Future<Json> _define(Library library, Json a) async {
+  final word = (a['word'] as String).trim();
+  final wanted = a['dictionary'] as String?, language = a['language'] as String?;
+  final dictionaries = [
+    for (final p in library.packs)
+      if (p.references == 'lexicon' &&
+          (wanted == null || p.id == wanted) &&
+          (language == null || servesLanguage(p.language, language)))
+        p,
+  ];
+  if (dictionaries.isEmpty) {
+    throw UserError('No such dictionary installed. See: folio aids <text>');
+  }
+  final strong = RegExp(r'^([GH])0*(\d{1,4})([a-z]?)$', caseSensitive: false).firstMatch(word);
+  final number = strong == null
+      ? null
+      : '${strong[1]!.toUpperCase()}${strong[2]!.padLeft(4, '0')}${strong[3]!.toLowerCase()}';
+  final entries = <Json>[];
+  for (final info in dictionaries) {
+    final pack = await library.open(info.id);
+    final found = <int>{};
+    if (number != null) {
+      // G2424 also finds its divisions G2424G, G2424H and so on.
+      final layer = pack.layer('strong');
+      for (var i = 0; i < pack.passageCount; i++) {
+        final listed = layer?.value(pack.start(i)) ?? '';
+        for (final n in listed.isEmpty ? [pack.refs[i]] : listed.split(' ')) {
+          if (n.toLowerCase() == number.toLowerCase() ||
+              (n.length == 6 && number.length == 5 && n.startsWith(number))) {
+            found.add(i);
+          }
+        }
+      }
+    } else {
+      final lemma = pack.layer('lemma~')!;
+      final folded = fold(word, info.language);
+      final at = lemma.terms.lowerBound(folded);
+      if (folded.isNotEmpty && at < lemma.terms.length && lemma.terms[at] == folded) {
+        found.addAll([
+          for (var i = 0; i < pack.passageCount; i++)
+            if (lemma.id(pack.start(i)) == at) i,
+        ]);
+      }
+    }
+    for (final p in found) {
+      entries.add({
+        'dictionary': info.id,
+        'ref': pack.refs[p],
+        'headword': pack.layer('lemma')!.value(pack.start(p)),
+        'text': pack.text(pack.start(p) + 1, pack.end(p)),
+        'licence': info.licence.id,
+        'attribution': info.attribution,
+      });
+    }
+  }
+  return {'entries': entries};
+}
+
+/// How the reference in the arguments [a] counts its verses.
+String _numbering(Json a) {
+  final numbering = a['numbering'] as String;
+  try {
+    Numbering.named(numbering);
+  } on FormatException catch (e) {
+    throw UserError('${e.message}: use original, eng, lxx or vul');
+  }
+  return numbering;
+}
+
+/// The passages of [pack] for a biblical reference counted as in [numbering].
+List<int> _corresponding(Pack pack, String ref, String? numbering) {
+  if (pack.info.numbering == numbering) return pack.resolve(ref);
+  final whole = normaliseRef(ref, 'bible');
+  if (whole.split('.').length == 3) {
+    return {for (final r in _recount(whole, numbering, pack.info)) ...pack.find(r)}.toList();
+  }
+  return pack.resolve(ref);
+}
+
+List<String> _recount(String ref, String? numbering, PackInfo to) => correspondingRefs(
+  ref,
+  PackInfo(
+    id: '',
+    title: '',
+    language: '',
+    licence: Licence.known.first,
+    attribution: '',
+    source: '',
+    references: 'bible',
+    numbering: numbering,
+  ),
+  to,
+);
+
+Future<Json> _compare(Library library, Json a) async {
+  final numbering = _numbering(a);
+  final editions = <Json>[];
+  for (final info in library.packs.where((p) => p.references == 'bible')) {
+    final pack = await library.open(info.id);
+    final found = _corresponding(pack, a['ref'] as String, numbering);
+    if (found.isEmpty) continue;
+    editions.add({
+      ..._source(info),
+      'text': [for (final p in found) pack.passageText(p)].join('\n'),
+    });
+  }
+  if (editions.isEmpty) throw UserError('No installed edition has "${a['ref']}"');
+  return {'editions': editions};
+}
+
+Future<Json> _notes(Library library, Json a) async {
+  final numbering = _numbering(a), ref = normaliseRef(a['ref'] as String, 'bible');
+  if (verseCode(ref) == null) throw UserError('"${a['ref']}" is not a verse such as "John 1:1"');
+  final commentaries = library.packs.where((p) => p.references == 'commentary');
+  if (commentaries.isEmpty) throw UserError('No commentary installed');
+  final notes = <Json>[];
+  for (final info in commentaries) {
+    final pack = await library.open(info.id);
+    final code = verseCode(_recount(ref, numbering, info).first)!;
+    for (var i = 0; i < pack.passageCount; i++) {
+      final range = pack.refs[i].split('~').first.split('-');
+      final from = verseCode(range.first), to = verseCode(range.last);
+      if (from == null || to == null || code < from || code > to) continue;
+      notes.add({
+        'ref': pack.refs[i],
+        'text': pack.passageText(i),
+        'licence': info.licence.id,
+        'attribution': info.attribution,
+      });
+    }
+  }
+  return {'notes': notes};
+}
+
+Future<Json> _quote(Library library, Json a) async {
+  final wanted = a['text'] as String?;
+  Pack? where;
+  QuoteMatch? best;
+  final texts = wanted != null
+      ? [wanted]
+      : [
+          for (final p in library.packs)
+            if (p.references == 'bible' || p.references == 'plain') p.id,
+        ];
+  for (final id in texts) {
+    final pack = await library.open(id);
+    final match = checkQuote(pack, a['quote'] as String);
+    if (match != null && (best == null || match.same > best.same)) {
+      best = match;
+      where = pack;
+    }
+  }
+  if (best == null || where == null) return {'found': false, 'searched': texts};
+  final first = where.passageOf(best.start), last = where.passageOf(best.end - 1);
+  return {
+    'found': true,
+    'source': _source(where.info),
+    'ref': first == last ? where.refs[first] : '${where.refs[first]}-${where.refs[last]}',
+    'start': where.refs[first],
+    'fidelity': best.fidelity.name,
+    'same': best.same,
+    'words': best.total,
+    'passage': where.text(best.start, best.end),
+    'differences': [
+      for (final d in best.differences)
+        {
+          'quoted': d.quoted,
+          'text': d.text,
+          // The same word with other accents, capitals or letters.
+          if (fold(d.quoted, where.info.language) == fold(d.text, where.info.language))
+            'spelling': true,
+        },
+    ],
+  };
+}
+
+Future<Json> _woerterbuch(Library _, Json a) async {
+  final address = Uri.https(
+    'api.woerterbuchnetz.de',
+    [
+      'open-api',
+      'dictionaries',
+      a['dictionary'] as String,
+      'lemmata',
+      a['word'] as String,
+    ].join('/'),
+  );
+  final http.Response response;
+  try {
+    response = await http.get(address).timeout(const Duration(seconds: 20));
+  } on Exception catch (e) {
+    throw UserError('Wörterbuchnetz cannot be reached: $e');
+  }
+  if (response.statusCode != 200) {
+    throw UserError('Wörterbuchnetz answered ${response.statusCode}');
+  }
+  final Object? body;
+  try {
+    body = jsonDecode(utf8.decode(response.bodyBytes));
+  } on FormatException {
+    throw UserError('Wörterbuchnetz sent an answer that is not JSON');
+  }
+  final entries = body is Json ? body['result_set'] : null;
+  return {
+    'source': 'Wörterbuchnetz, Trier Center for Digital Humanities, https://woerterbuchnetz.de',
+    'entries': [
+      if (entries is List<Object?>)
+        for (final e in entries.whereType<Json>().take(100))
+          {
+            'headword': _plain(e['lemma']),
+            'dictionary': e['sigle'],
+            'grammar': ?_plain(e['gram']),
+            'place': ?_plain(e['bookref']),
+            'link': e['wbnetzlink'],
+          },
+    ],
+  };
+}
+
+/// Wörterbuchnetz leaves character references in its JSON and writes unknown
+/// parts of a page number as `[?]`.
+String? _plain(Object? value) {
+  if (value is! String) return null;
+  final text = value
+      .replaceAllMapped(
+        RegExp(r'&#x([0-9a-fA-F]{1,6});'),
+        (m) => String.fromCharCode(int.parse(m[1]!, radix: 16)),
+      )
+      .trim();
+  return text.isEmpty || text.contains('[?]') ? null : text;
+}

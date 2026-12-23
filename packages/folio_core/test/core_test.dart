@@ -94,8 +94,17 @@ void main() {
       expect(p.find('9'), isEmpty);
     });
 
-    test('opens from an unaligned slice, refuses damaged files', () {
-      final bytes = pack('en', {'1': 'a b'}).info; // smoke
+    test('punctuation can stand right after a word', () {
+      final b = PackBuilder(info('en'))..passage('1');
+      b.token('word');
+      b.attach(', ');
+      b.token('next');
+      b.attach('.');
+      final p = Pack.open(b.build());
+      expect(p.text(0, 2), 'word, next.');
+    });
+
+    test('opens from an unaligned slice, refuses damaged files', () {      final bytes = pack('en', {'1': 'a b'}).info; // smoke
       expect(bytes.id, 't');
       final b = PackBuilder(info('en'))..passage('1');
       b.token('word');

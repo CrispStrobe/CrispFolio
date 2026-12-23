@@ -38,3 +38,27 @@ Open tasks only.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
    Show the syntax of a sentence as a tree.
 18. **LOGION**: ask for the licence of the weights behind greCy's transformers.
+19. **Greek corpora** (sizes checked December 2026):
+    - Eulogikon, 44M words of Greek, Public Domain Mark, metadata CC0. The bulk
+      archive on Zenodo is 799 MB, so it needs a finished pack for download.
+    - Open Greek Corpus (81.9M tokens) and GLAUx (20M tokens): the licences of the
+      layers are not cleared, so they wait.
+    - First1KGreek and Perseus canonical Greek: CC BY-SA 4.0, usable only as
+      downloaded packs (see SOURCES.md).
+20. **Models for Greek and Latin** (each needs converting to our engine and
+    checking against test texts): Logion BERT (MIT), SPhilBERTa, GreTa, PhilBERTa
+    WordAlignment, SHLM-GRC-EN and Stanford Stanza GRC (Apache-2.0), the Dilemma
+    lemmatizer (MIT, 4.2M parameters, ONNX) and Morpheus/ikelos (MPL-2.0).
+21. **Greek morphology engines** (checked December 2026). MPL-2.0 is allowed, so
+    we need not write Ancient Greek analysis from scratch:
+    - perseids-tools/morpheus (C) and ikelos, used by greCy (Python), both
+      MPL-2.0 with a bundled stem library: the preferred routes, after checking
+      where the stem library came from in the exact version.
+    - alpheios-project/morpheus: an updated Greek stem library, file-level grant
+      to check.
+    - greek-accentuation, greek-inflection and greek-inflexion-eee (MIT): accent,
+      syllable and paradigm work, useful beside a parser.
+    - Avoid: PerseusDL/morpheus (CC BY-SA 3.0 US), defense-humanites/libmorpheus
+      (AGPL parts), Diogenes (GPLv3), Eulexis (CC BY-NC 4.0).
+    The greCy way is worth copying: predict the grammatical features, then choose
+    the Morpheus analysis that fits them.

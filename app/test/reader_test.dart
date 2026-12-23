@@ -1,0 +1,191 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:crispfolio/pages/about_page.dart';
+import 'package:flutter/semantics.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+void main() {
+  for (final size in [phone, desktop]) {
+    testWidgets('read, explain a word, find its forms ($size)', (tester) async {
+      await show(tester, await shelfWith([greek(), lexicon()]), size);
+      await tester.tap(find.text('Title of gnt'));
+      await tester.pumpAndSettle();
+      expect(find.text('John 1'), findsOneWidget);
+
+      await tapWord(tester, 'ἀρχῇ');
+      expect(find.text('noun, dative singular feminine (N-DSF)'), findsOneWidget);
+      expect(find.textContaining('origin, first cause'), findsOneWidget);
+
+      await tester.tap(find.text('Find all forms in this text'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Found in 1 passage,'), findsOneWidget);
+    });
+  }
+
+  testWidgets('go to a place, and continue there next time', (tester) async {
+    final shelf = await shelfWith([greek()]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of gnt'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('John 1:1'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Joh 9,9');
+    await tester.testTextInput.receiveAction(TextInputAction.go);
+    await tester.pumpAndSettle();
+    expect(find.text('"Joh 9,9" is not in this text'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Joh 1,50');
+    await tester.testTextInput.receiveAction(TextInputAction.go);
+    await tester.pumpAndSettle();
+    expect(find.text('John 1:50'), findsOneWidget);
+
+    // Backwards from the place jumped to.
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, 300));
+    await tester.pumpAndSettle();
+    expect(shelf.places['gnt'], startsWith('JHN.1.4'));
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Continue at John 1:4'), findsOneWidget);
+  });
+
+  for (final size in [phone, const Size(744, 1133), const Size(900, 700), desktop]) {
+    testWidgets('the bar leads to the ends of a text and back ($size)', (tester) async {
+      await show(tester, await shelfWith([greek()]), size);
+      await tester.tap(find.text('Title of gnt'));
+      await tester.pumpAndSettle();
+      Future<void> choose(String what) async {
+        if (size.width < 1000) {
+          await tester.tap(find.byTooltip('More places and facts'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(what));
+        } else {
+          await tester.tap(find.byTooltip(what));
+        }
+        await tester.pumpAndSettle();
+      }
+
+      await choose('To the end');
+      expect(find.text('John 2:1'), findsOneWidget);
+      await tester.tap(find.byTooltip('Back to where you were'));
+      await tester.pumpAndSettle();
+      expect(find.text('John 1:1'), findsOneWidget);
+      await choose('Forward again');
+      expect(find.text('John 2:1'), findsOneWidget);
+    });
+  }
+
+  testWidgets('a message leaves the bar and can be read again', (tester) async {
+    final shelf = await shelfWith([greek()]);
+    await show(tester, shelf, desktop);
+    shelf.notices.say('Hello');
+    await tester.pump();
+    expect(find.text('Hello'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    expect(find.text('Hello'), findsNothing);
+    await tester.tap(find.byTooltip('Earlier messages'));
+    await tester.pumpAndSettle();
+    expect(find.text('Hello'), findsOneWidget);
+  });
+
+  testWidgets('work under way is shown until it ends', (tester) async {
+    final shelf = await shelfWith([greek()]), work = Completer<void>();
+    await show(tester, shelf, phone);
+    final done = shelf.notices.during('Working hard', work.future, progress: () => 0.5);
+    await tester.pump(const Duration(minutes: 1));
+    expect(find.text('Working hard'), findsOneWidget);
+    work.complete();
+    await done;
+    await tester.pumpAndSettle();
+    expect(find.text('Working hard'), findsNothing);
+  });
+
+  testWidgets('the app names its provider', (tester) async {
+    await show(tester, await shelfWith([]), phone);
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('About CrispFolio and Impressum'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.text('About CrispFolio and Impressum'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('70190 Stuttgart'), findsOneWidget);
+    expect(File('pubspec.yaml').readAsStringSync(), contains('version: $appVersion+'));
+  });
+
+  testWidgets('another edition stands beside the text', (tester) async {
+    final shelf = await shelfWith([greek(), latin()]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of gnt'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    // Only this text, the other edition, and a machine translation.
+    expect(find.byType(PopupMenuItem<String>), findsNWidgets(3));
+    await tester.tap(
+      find.byWidgetPredicate((w) => w is PopupMenuItem<String> && w.value == 'vulgate'),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('principio.', findRichText: true), findsOneWidget);
+    expect(shelf.beside, {'gnt': 'vulgate'});
+  });
+
+  testWidgets('a text without the same books is not put beside', (tester) async {
+    final genesis = importMacula([
+      head,
+      'GEN 1:1!1\tprincipio\t.\t\t\t\t',
+    ], info('gen', 'la', 'bible'));
+    final shelf = await shelfWith([greek(), genesis]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of gnt'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuItem<String> && w.value == 'gen'));
+    await tester.pumpAndSettle();
+    expect(find.text('Title of gen contains none of these passages'), findsOneWidget);
+    expect(shelf.beside, isEmpty);
+  });
+
+  testWidgets('a quotation is checked', (tester) async {
+    await show(tester, await shelfWith([greek()]), phone);
+    await tester.tap(find.text('Quotations'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'εν αρχη');
+    await tester.tap(find.text('Check the quotation'));
+    await tester.pumpAndSettle();
+    expect(find.text('The same words, spelled differently'), findsOneWidget);
+    expect(find.text('John 1:1, Title of gnt'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'εν τελει λογος λογος');
+    await tester.tap(find.text('Check the quotation'));
+    await tester.pumpAndSettle();
+    expect(find.text('τελει'), findsOneWidget);
+    expect(find.text('3 more words differ only in accents or spelling.'), findsOneWidget);
+  });
+
+  testWidgets('works with large text and screen readers', (tester) async {
+    final handle = tester.ensureSemantics();
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    await show(tester, await shelfWith([greek(), lexicon()]), phone);
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    await tester.tap(find.text('Title of gnt'));
+    await tester.pumpAndSettle();
+    tester
+        .getSemantics(find.bySemanticsLabel('Details of John 1:1').first)
+        .owner!
+        .performAction(
+          tester.getSemantics(find.bySemanticsLabel('Details of John 1:1').first).id,
+          SemanticsAction.tap,
+        );
+    await tester.pumpAndSettle();
+    expect(find.text('Word by word'), findsOneWidget);
+    handle.dispose();
+  });
+}

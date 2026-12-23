@@ -5,13 +5,18 @@ import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'biblical.dart';
+import 'conllu.dart';
 import 'forms.dart';
 import 'islamicate.dart';
+import 'join.dart';
 import 'lexicon.dart';
 import 'report.dart';
+import 'tatoeba.dart';
+import 'tei.dart';
 import 'translations.dart';
 import 'ubs.dart';
 import 'usfm.dart';
+import 'words_lexicon.dart';
 
 /// Loads the file at an address. The caller decides how: network, cache, disk.
 typedef Fetch = Future<Uint8List> Function(Uri address);
@@ -22,6 +27,9 @@ class _Loader {
   final Fetch _fetch;
 
   Future<String> call(Uri address) async => utf8.decode(await _fetch(address));
+
+  /// The file at [address] as it is, for compressed or binary sources.
+  Future<Uint8List> bytes(Uri address) => _fetch(address);
 
   /// The files of a ZIP archive whose names end in [ending], sorted by name.
   Future<List<String>> zip(Uri address, String ending) async {
@@ -216,6 +224,165 @@ final List<CatalogueEntry> catalogue = [
         ),
       ),
       info,
+    ),
+  ),
+  CatalogueEntry(
+    25,
+    () => PackInfo(
+      id: 'syriac',
+      title: 'Syriac texts',
+      edition: 'Digital Syriac Corpus',
+      language: 'syc',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution: 'Digital Syriac Corpus, ed. Kristian S. Heal and David G. K. Taylor, CC BY 4.0',
+      source: 'https://syriaccorpus.org',
+      notes: const [
+        'Passages are numbered by text, then as the edition numbers them.',
+        'The corpus holds editions of many works, so the texts differ in kind and quality.',
+      ],
+    ),
+    (info, fetch) async {
+      final tree =
+          jsonDecode(
+                await fetch(
+                  Uri.parse(
+                    'https://api.github.com/repos/srophe/syriac-corpus/git/trees/main?recursive=1',
+                  ),
+                ),
+              )
+              as Map<String, Object?>;
+      final paths =
+          [
+            for (final node in tree['tree'] as List<Object?>)
+              if ((node as Map<String, Object?>)['path'] as String case final path
+                  when path.startsWith('data/tei/') && path.endsWith('.xml'))
+                path,
+          ]..sort();
+      if (paths.isEmpty) {
+        throw const FormatException('The Digital Syriac Corpus lists no texts');
+      }
+      final texts = await _all([
+        for (final path in paths) _raw('srophe/syriac-corpus/main/$path'),
+      ], fetch);
+      return joinPacks(info, [for (final text in texts) importTei(text, info)]);
+    },
+  ),
+  CatalogueEntry(
+    8,
+    () => PackInfo(
+      id: 'coptic-ap',
+      title: 'Apophthegmata Patrum',
+      edition: 'Coptic Scriptorium: the sayings of the desert fathers in Sahidic, annotated',
+      language: 'cop',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution:
+          'Coptic Scriptorium, Caroline T. Schroeder and Amir Zeldes, CC BY 4.0. '
+          'Source material from the project Coptic SCRIPTORIUM.',
+      source: 'https://copticscriptorium.org',
+      notes: const [
+        'Annotated by hand for some texts and by a program for others.',
+        'English translations are notes on each passage.',
+      ],
+    ),
+    (info, fetch) async {
+      final tree =
+          jsonDecode(
+                await fetch(
+                  Uri.parse(
+                    'https://api.github.com/repos/CopticScriptorium/corpora/git/trees/master?recursive=1',
+                  ),
+                ),
+              )
+              as Map<String, Object?>;
+      final paths =
+          [
+            for (final node in tree['tree'] as List<Object?>)
+              if ((node as Map<String, Object?>)['path'] as String case final path
+                  when path.startsWith('AP/') && path.endsWith('.conllu'))
+                path,
+          ]..sort();
+      if (paths.isEmpty) {
+        throw const FormatException('Coptic Scriptorium lists no texts at its address');
+      }
+      final texts = await _all([
+        for (final path in paths) _raw('CopticScriptorium/corpora/master/$path'),
+      ], fetch);
+      return importConllu(info, texts);
+    },
+  ),
+  CatalogueEntry(
+    40,
+    () => PackInfo(
+      id: 'tatoeba-en-de',
+      title: 'Tatoeba English and German',
+      edition: 'Tatoeba: linked English and German sentences',
+      language: 'en',
+      licence: Licence.parse('CC-BY-2.0-FR'),
+      attribution: 'Tatoeba contributors, CC BY 2.0 FR, https://tatoeba.org',
+      source: 'https://tatoeba.org',
+      notes: const [
+        'Every pair is two passages: the English sentence, then its German translation.',
+        'At most 20,000 linked pairs are taken, in the order of the links file.',
+        'The sentences are written by many people and not checked for correctness.',
+      ],
+    ),
+    (info, fetch) async {
+      const base = 'https://downloads.tatoeba.org/exports/per_language';
+      final files = await Future.wait([
+        fetch.bytes(Uri.parse('$base/eng/eng_sentences.tsv.bz2')),
+        fetch.bytes(Uri.parse('$base/deu/deu_sentences.tsv.bz2')),
+        fetch.bytes(Uri.parse('$base/deu/deu-eng_links.tsv.bz2')),
+      ]);
+      final [english, german, links] = [
+        for (final file in files) utf8.decode(BZip2Decoder().decodeBytes(file)),
+      ];
+      return importTatoeba(
+        info,
+        source: english,
+        translation: german,
+        links: links,
+        sourceLanguage: 'en',
+        translationLanguage: 'de',
+      );
+    },
+  ),
+  CatalogueEntry(
+    15,
+    () => PackInfo(
+      id: 'words-la',
+      title: 'Latin dictionary',
+      edition: "Whitaker's WORDS, dictionary of Latin",
+      language: 'la',
+      licence: Licence.parse('LicenseRef-WORDS'),
+      attribution: "Whitaker's WORDS by William A. Whitaker, under its permissive notice",
+      source: 'https://github.com/mk270/whitakers-words',
+      references: 'lexicon',
+      notes: const [
+        'Headwords are the stems of the source. The inflection engine that would make dictionary forms of them is not ported yet.',
+      ],
+    ),
+    (info, fetch) async => importWordsLexicon(
+      await fetch(_raw('mk270/whitakers-words/master/DICTLINE.GEN')),
+      info,
+    ),
+  ),
+  CatalogueEntry.made(
+    185,
+    () => PackInfo(
+      id: 'diorisis',
+      title: 'Diorisis Ancient Greek Corpus',
+      edition:
+          'Diorisis: Greek texts from Homer to the fifth century AD, with lemmas and morphology',
+      language: 'grc',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution: 'The Diorisis Ancient Greek Corpus, A. Vatri and B. McGillivray, CC BY 4.0',
+      source:
+          'https://figshare.com/articles/dataset/The_Diorisis_Ancient_Greek_Corpus/6187256',
+      notes: const [
+        'Morphology is often ambiguous: every analysis of the source is kept, separated by "; ".',
+        'Word forms were in Beta Code and are converted to Unicode.',
+        '820 texts and about 10 million words, so the pack is made on a computer.',
+      ],
     ),
   ),
   CatalogueEntry(

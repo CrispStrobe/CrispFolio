@@ -28,6 +28,11 @@ Checked in December 2026 against the publishers' own statements.
 | `greek-forms` | Universal Dependencies: PROIEL, Perseus | CC BY-NC-SA 3.0, 2.5 | |
 | `arabic-forms` | Universal Dependencies: PADT | CC BY-NC-SA 3.0 | |
 | `persian-forms`, `german-forms` | Universal Dependencies: Seraji, GSD | CC BY-SA 4.0 | |
+| `syriac` | Digital Syriac Corpus, srophe/syriac-corpus | CC BY 4.0 | 632 TEI texts, passages numbered by text |
+| `coptic-ap` | Coptic Scriptorium: Apophthegmata Patrum in Sahidic, CoNLL-U | CC BY 4.0 | English translations are notes; refs are the corpus sentence ids |
+| `tatoeba-en-de` | Tatoeba, per-language sentence and link files | CC BY 2.0 FR | The first 20,000 linked pairs, both languages |
+| `words-la` | Whitaker's WORDS, `DICTLINE.GEN` | Its own permissive notice | Headwords are the source's stems: the inflection engine is not ported |
+| `diorisis` | The Diorisis Ancient Greek Corpus, figshare 6187256 | CC BY 4.0 | 820 texts and 10.2M words, lemmatised and tagged; forms converted from Beta Code; the pack is made beforehand |
 
 ## Word-aligned translations
 
@@ -64,6 +69,22 @@ None is used unless the user sets it up. Their terms apply to what is sent.
   non-commercial data that we can replace with open data.
 - **The Trier character table** (`publex-allentities`): no licence stated. It
   can be loaded from the user's own copy.
+
+## Worth adding
+
+Checked in December 2026, not in the catalogue yet.
+
+| Source | Licence | What it would bring |
+|---|---|---|
+| Duke Databank of Documentary Papyri (papyri.info) | CC BY 3.0 | Greek and Latin documents on papyrus, of a kind we have none |
+| Eulogikon (github.com/eulogikon/ancient-greek-texts) | Public Domain Mark 1.0; metadata CC0 | 4,060 works and 44M words of Greek, Homer to late antiquity; the bulk archive is 799 MB |
+
+Not cleared or not open: Open Greek Corpus (81.9M tokens, layer licences to check),
+GLAUx (not yet cleared), First1KGreek and Perseus canonical Greek (CC BY-SA),
+Nestle 1904 annotations, MorphGNT (mixed), STEP Bible datasets
+(individual licences), Quranic Arabic Corpus (GPL), Sefaria's Miqra according to
+the Masorah (CC BY-SA). Models with MIT or Apache-2.0 licences are listed in
+PLAN.md, as each needs its own conversion.
 
 ## Perseus
 

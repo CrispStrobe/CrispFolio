@@ -1,0 +1,223 @@
+import 'package:crispfolio/pages/meaning_page.dart';
+import 'package:crispfolio/parts/passage_text.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+void main() {
+  testWidgets('word by word, with a translation that gets linked', (tester) async {
+    ImportResult verses(String id, String language, List<String> text) => importVerseLines(
+      text.join('\n'),
+      [for (var i = 1; i <= text.length; i++) 'JHN 1:$i'].join('\n'),
+      info(id, language, 'bible'),
+    );
+    final shelf = await shelfWith([
+      verses('gr', 'grc', ['θεὸς ἔκτισεν', 'θεὸς εἶπεν', 'ἄνθρωπος εἶπεν', 'ἄνθρωπος ἔκτισεν']),
+      verses('de', 'de', ['Gott schuf', 'Gott sprach', 'Mensch sprach', 'Mensch schuf']),
+    ]);
+    shelf.beside['gr'] = 'de';
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of gr'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Word by word'));
+    await tester.pumpAndSettle();
+    expect(find.text('ektisen'), findsNWidgets(2));
+    expect(find.textContaining('not linked to this text yet'), findsOneWidget);
+
+    await tester.tap(find.text('Link the words'));
+    await tester.pumpAndSettle();
+    expect(find.text('Link the words'), findsNothing);
+    expect(find.text('schuf', findRichText: true), findsNWidgets(2));
+
+    await tester.tap(find.text('ektisen').first);
+    await tester.pumpAndSettle();
+    final beside = tester.widget<PassageText>(find.byType(PassageText).first);
+    expect(beside.pack.text(beside.counterparts.single, beside.counterparts.single + 1), 'schuf');
+
+    await tester.tap(find.text('Transliteration'));
+    await tester.pumpAndSettle();
+    expect(find.text('ektisen'), findsNothing);
+  });
+
+  testWidgets('a machine translates a section, and it stands beside the text', (tester) async {
+    final shelf = await shelfWith([greek()])
+      ..readers = ['de'];
+    await show(tester, shelf, const Size(1000, 900));
+    await tester.tap(find.text('Title of gnt'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Translate by machine…'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('can be wrong in any place'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('Download the model'));
+    await tester.pumpAndSettle();
+    expect(shelf.installedModels, {'many-languages'});
+    await tester.tap(find.text('Translate on this device'));
+    await tester.pumpAndSettle();
+    // Back in the text, with the translation of chapter 1 beside it.
+    final id = machineId('gnt', 'de');
+    final made = await shelf.open(id);
+    expect(made.passageCount, 79);
+    expect(made.passageText(0), 'Wort Wort');
+    expect(made.info.edition, contains('not checked'));
+    expect(find.textContaining('Wort', findRichText: true), findsWidgets);
+    expect(find.textContaining('Translated by a machine'), findsOneWidget);
+    // More of the text joins what is there.
+    await shelf.translateInto(
+      'gnt',
+      shelf.machinesFor((await shelf.open('gnt')).info, 'de').single,
+      'de',
+      [79],
+    );
+    expect((await shelf.open(id)).passageCount, 80);
+    expect(shelf.translating, isEmpty);
+  });
+
+  testWidgets('the pane offers what fits, and translates a passage', (tester) async {
+    final shelf = await shelfWith([greek()]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of gnt'));
+    await tester.pumpAndSettle();
+    expect(find.text('Dictionaries'), findsWidgets);
+    expect(find.text('Wiktionary: Ancient Greek, with English definitions'), findsOneWidget);
+    expect(find.textContaining('Wiktionary: Latin'), findsNothing);
+
+    await tester.tapOnText(find.textRange.ofSubstring('λόγος').first);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Translate'));
+    await tester.tap(find.text('Translate'));
+    await tester.pumpAndSettle();
+    expect(find.text('Set up a service'), findsOneWidget);
+    await shelf.getModel(models.firstWhere((m) => m.id == 'many-languages'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Translate'));
+    await tester.tap(find.text('Translate'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Machine translation, not checked.'), findsOneWidget);
+    await tester.ensureVisible(find.text('Hide the translation'));
+    await tester.tap(find.text('Hide the translation'));
+    await tester.pumpAndSettle();
+    expect(find.text('Show the translation'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a program analyses the words of a text', (tester) async {
+    final shelf = await shelfWith([importPlain('Arma virumque cano.', info('aen', 'la', 'plain'))]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of aen'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Analyse'));
+    await tester.pumpAndSettle();
+    expect(shelf.installedModels, {'words-la'});
+    expect(find.textContaining('Analysed by a program: LatinCy'), findsOneWidget);
+    await tapWord(tester, 'cano');
+    await tester.pumpAndSettle();
+    expect(find.text('noun, nominative, plural'), findsOneWidget);
+    expect(find.text('Depends on: Arma (subject)'), findsOneWidget);
+    expect(find.text('Found by a program, not checked'), findsOneWidget);
+  });
+
+  testWidgets('no service translates unless it is chosen', (tester) async {
+    final shelf = await shelfWith([greek()]);
+    expect(shelf.service, isNull);
+    await shelf.setService(TranslationService(ServiceKind.chat, key: 'k'));
+    // Without a model it cannot be used.
+    expect(shelf.machinesFor(info('gnt', 'grc', 'bible'), 'de'), isEmpty);
+    await shelf.setService(TranslationService(ServiceKind.myMemory));
+    expect(
+      shelf.machinesFor(info('gnt', 'grc', 'bible'), 'de').single.title,
+      'api.mymemory.translated.net',
+    );
+    await shelf.load();
+    expect(shelf.service!.kind, ServiceKind.myMemory);
+  });
+
+  testWidgets('a translation divided differently is matched', (tester) async {
+    const words = ['unum', 'duo', 'tres', 'quattuor', 'quinque', 'sex'];
+    const german = ['eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs'];
+    String line(List<String> from, int i) =>
+        [for (var k = 0; k < 5; k++) from[(i * 7 + k * k + i ~/ 5) % 6]].join(' ');
+    final shelf = await shelfWith([
+      importPlain(
+        [for (var i = 0; i < 60; i++) '${line(words, i)}.'].join('\n\n'),
+        info('la', 'la', 'plain'),
+      ),
+      importPlain(
+        [
+          for (var i = 0; i < 60; i += 4)
+            [for (var k = i; k < i + 4; k++) '${line(german, k)}.'].join(' '),
+        ].join('\n\n'),
+        info('de', 'de', 'plain'),
+      ),
+    ]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of la'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuItem<String> && w.value == 'de'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Match the sentences'));
+    await tester.pumpAndSettle();
+    expect(shelf.beside, {'la': 'de-as-la'});
+    final source = await shelf.open('la'), made = await shelf.open('de-as-la');
+    expect(made.passageCount, 60);
+    expect(made.passageText(9).trim(), '${line(german, 9)}.');
+    expect(linked(source, made), isTrue);
+  });
+
+  testWidgets('similar passages are found when asked for', (tester) async {
+    ImportResult text(String id, String last) => importPlain(
+      [for (var i = 0; i < 300; i++) 'verbum$i alia$i', last].reversed.join('\n\n'),
+      info(id, 'la', 'plain'),
+    );
+    await show(
+      tester,
+      await shelfWith([
+        text('one', 'Lucerna pedibus meis verbum tuum'),
+        text('two', 'quod lucerna verbum sit pedibus meis'),
+      ]),
+      desktop,
+    );
+    await tester.tap(find.text('Title of one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Details of 1'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Find similar passages'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 · Title of two'), findsOneWidget);
+  });
+  testWidgets('passages are found by their meaning', (tester) async {
+    final shelf = await shelfWith([
+      importPlain('Nox erat in terra.\n\nFiat lux et facta est.', info('la', 'la', 'plain')),
+      importPlain('Die Nacht war kalt.\n\nEs werde Licht im Haus.', info('de', 'de', 'plain')),
+      importPlain('Es werde Licht.', info('la-de-machine', 'de', 'plain')),
+    ]);
+    await show(tester, shelf, desktop);
+    Navigator.of(
+      tester.element(find.byType(Scaffold).first),
+    ).push(MaterialPageRoute<void>(builder: (_) => const MeaningPage())).ignore();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Download the model').first);
+    await tester.pumpAndSettle();
+    // Machine translations are not worth searching.
+    expect(find.text('Prepare'), findsNWidgets(2));
+    // What was asked before is searched for as soon as a text is ready.
+    await tester.enterText(find.byType(TextField), 'Licht');
+    await tester.tap(find.text('Prepare').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Ready'), findsOneWidget);
+    expect(find.textContaining('Fiat lux', findRichText: true), findsOneWidget);
+    // Removing a text also removes what was prepared.
+    expect(shelf.prepared.keys, ['la']);
+    await shelf.remove('la');
+    expect(shelf.prepared, isEmpty);
+    expect(await shelf.readDirections('la', 'meaning'), isNull);
+  });
+}

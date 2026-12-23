@@ -1,0 +1,153 @@
+part of 'pack.dart';
+
+/// Collects a text passage by passage and writes a pack.
+///
+/// Layers are named columns over the tokens. `text` is the printed form and
+/// `after` whatever follows it, so joining both gives back the source text.
+class PackBuilder {
+  PackBuilder(this.info);
+
+  /// A copy of [pack], to add something to it.
+  PackBuilder.from(Pack pack, {PackInfo? info}) : info = info ?? pack.info {
+    for (var p = 0; p < pack.passageCount; p++) {
+      _seen[pack.refs[p]] = 1;
+      _refs.add(pack.refs[p]);
+      _leads.add(pack.lead(p));
+      _starts.add(pack.start(p));
+    }
+    for (final name in pack.layerNames) {
+      if (name == 'form' || name == 'word' || name.endsWith('~')) continue;
+      final layer = pack.layer(name)!;
+      _columns[name] = [for (var t = 0; t < pack.tokenCount; t++) layer.value(t)];
+    }
+    annotations.addAll(pack.annotations);
+  }
+
+  final PackInfo info;
+  final _refs = <String>[];
+  final _leads = <String>[];
+  final _starts = <int>[];
+  final _seen = <String, int>{};
+  final _columns = <String, List<String>>{'text': [], 'after': []};
+  final annotations = <Annotation>[];
+
+  int get tokenCount => _columns['text']!.length;
+  int get passageCount => _refs.length;
+
+  /// Starts a passage. [lead] is punctuation before the first token. A
+  /// reference used before gets a suffix, and the final reference is returned.
+  String passage(String ref, {String lead = ''}) {
+    final n = _seen.update(ref, (v) => v + 1, ifAbsent: () => 1);
+    final unique = n == 1 ? ref : '$ref~$n';
+    _refs.add(unique);
+    _leads.add(lead);
+    _starts.add(tokenCount);
+    return unique;
+  }
+
+  void token(String text, {String after = ' ', Map<String, String> layers = const {}}) {
+    if (_refs.isEmpty) throw StateError('token before the first passage');
+    final at = tokenCount;
+    _columns['text']!.add(text);
+    _columns['after']!.add(after);
+    for (final e in layers.entries) {
+      if (e.value.isEmpty) continue;
+      final column = _columns.putIfAbsent(e.key, () => []);
+      _pad(column, at);
+      column.add(e.value);
+    }
+  }
+
+  /// Adds punctuation after the last token.
+  void append(String marks) => _columns['after']!.last += marks;
+
+  /// Adds [marks] directly after the last token, without the space between.
+  void attach(String marks) =>
+      _columns['after']!.last = _columns['after']!.last.trimRight() + marks;
+
+  /// Sets a whole layer: one value for each token.
+  void layer(String name, List<String> values) {
+    if (values.length != tokenCount) throw ArgumentError('one value for each token');
+    _columns[name] = values;
+  }
+
+  static void _pad(List<String> column, int length) {
+    while (column.length < length) {
+      column.add('');
+    }
+  }
+
+  Uint8List build() {
+    final n = tokenCount;
+    for (final c in _columns.values) {
+      _pad(c, n);
+    }
+    final sections = <String, Uint8List>{};
+    _strings(sections, 'refs', _refs);
+    _strings(sections, 'leads', _leads);
+    sections['starts'] = _u32([..._starts, n]);
+
+    final folds = <String, String>{};
+    // Some dictionaries have a line for a token. Nobody looks for whole lines,
+    // and folded copies would double their size.
+    final lines = info.references == 'lexicon';
+    String folded(String s) => folds[s] ??= lines && s.contains(' ') ? '' : fold(s, info.language);
+    final layers = {
+      ..._columns,
+      'form': [for (final t in _columns['text']!) folded(t)],
+      if (_columns['lemma'] case final lemmas?)
+        'lemma~': [for (final l in lemmas) fold(l, info.language)],
+      for (final name in _english)
+        if (_columns[name] case final values?) '$name~': [for (final v in values) fold(v, 'en')],
+    };
+    final words = _words(layers['form']!);
+    if (words != null) layers['word'] = words;
+    for (final e in layers.entries) {
+      _layer(sections, e.key, e.value, indexed: _isIndexed(e.key));
+    }
+    sections['annotations'] = utf8.encode(jsonEncode(annotations));
+
+    final table = <String, List<int>>{};
+    var offset = 0;
+    for (final e in sections.entries) {
+      table[e.key] = [offset, e.value.length];
+      offset = _align(offset + e.value.length);
+    }
+    final header = utf8.encode(
+      jsonEncode({
+        'info': info,
+        'tokens': n,
+        'layers': [...layers.keys],
+        'sections': table,
+      }),
+    );
+    final base = _align(_magic.length + 4 + header.length);
+    final out = Uint8List(base + offset);
+    out.setAll(0, ascii.encode(_magic));
+    ByteData.sublistView(out).setUint32(_magic.length, header.length, Endian.little);
+    out.setAll(_magic.length + 4, header);
+    for (final e in sections.entries) {
+      out.setAll(base + table[e.key]![0], e.value);
+    }
+    return out;
+  }
+
+  /// In Hebrew data a token can be part of a written word. The `word` layer
+  /// then holds the whole word on its first token. Null if no word is split.
+  List<String>? _words(List<String> forms) {
+    final after = _columns['after']!;
+    final last = {..._starts.map((s) => s - 1), tokenCount - 1};
+    final words = List.filled(forms.length, '');
+    var split = false;
+    for (var i = 0; i < forms.length;) {
+      var end = i;
+      while (after[end].isEmpty && !last.contains(end)) {
+        end++;
+      }
+      split |= end > i;
+      words[i] = forms.sublist(i, end + 1).join();
+      i = end + 1;
+    }
+    return split ? words : null;
+  }
+}

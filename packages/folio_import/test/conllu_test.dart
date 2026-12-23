@@ -1,0 +1,86 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:test/test.dart';
+
+PackInfo info() => PackInfo(
+  id: 't',
+  title: 'Test',
+  language: 'cop',
+  licence: Licence.parse('CC0-1.0'),
+  attribution: 'none',
+  source: 'none',
+);
+
+const greek = '''
+# sent_id = JHN.1.1
+# text_en = In the beginning was the word.
+1\tἘν\tἐν\tADP\t_\t_\t3\tcase\t_\t_
+2\tἀρχῇ\tἀρχή\tNOUN\t_\tCase=Dat|Number=Sing\t3\tobl\t_\t_
+3\tἦν\tεἰμί\tAUX\t_\t_\t0\troot\t_\t_
+4\tλόγος\tλόγος\tNOUN\t_\tCase=Nom|Number=Sing\t3\tnsubj\t_\tSpaceAfter=No
+5\t.\t.\tPUNCT\t_\t_\t3\tpunct\t_\t_
+
+''';
+
+void main() {
+  test('sentences become passages with words, analysis and syntax', () {
+    final r = importConllu(info(), [greek]);
+    final p = Pack.open(r.pack.build());
+    expect(r.warnings, isEmpty);
+    expect([for (var i = 0; i < p.passageCount; i++) p.refs[i]], ['1.JHN.1.1']);
+    expect(p.passageText(0), 'Ἐν ἀρχῇ ἦν λόγος.');
+    expect(p.token(0), allOf(containsPair('lemma', 'ἐν'), containsPair('pos', 'ADP')));
+    expect(p.token(1), containsPair('morph', 'Case=Dat|Number=Sing'));
+    final head = p.layer('head')!;
+    expect([for (var t = 0; t < 5; t++) head.value(t)], ['2', '2', '', '2', '2']);
+    final relation = p.layer('relation')!;
+    expect(
+      [for (var t = 0; t < 5; t++) relation.value(t)],
+      ['case', 'obl', 'root', 'nsubj', 'punct'],
+    );
+    expect(p.annotationsOf(0).single.type, 'note');
+    expect(p.annotationsOf(0).single.data, {'text': 'In the beginning was the word.'});
+  });
+
+  test('the parts of a written word stay one word when they spell it', () {
+    final r = importConllu(info(), [
+      '1-2\tⲉϥ\t_\t_\t_\t_\t_\t_\t_\t_\n'
+          '1\tⲉ\tⲉⲣⲉ\tSCONJ\t_\t_\t2\tmark\t_\t_\n'
+          '2\tϥ\tⲛⲧⲟϥ\tPRON\t_\t_\t3\tnsubj\t_\t_\n'
+          '3\tϫⲱ\tϫⲱ\tVERB\t_\t_\t0\troot\t_\t_\n',
+    ]);
+    final p = Pack.open(r.pack.build());
+    expect(r.warnings, isEmpty);
+    expect(p.tokenCount, 3);
+    expect(p.passageText(0), 'ⲉϥ ϫⲱ');
+    expect(p.layer('head')!.value(0), '1', reason: 'word 2 is the second token');
+    expect(p.layer('head')!.value(1), '2');
+  });
+
+  test('a written word that its parts do not spell is kept whole', () {
+    final r = importConllu(info(), [
+      '1-2\tdu\t_\t_\t_\t_\t_\t_\t_\t_\n'
+          '1\tde\t_\tADP\t_\t_\t3\tcase\t_\t_\n'
+          '2\tle\t_\tDET\t_\t_\t3\tdet\t_\t_\n'
+          '3\tchat\tchat\tNOUN\t_\t_\t0\troot\t_\t_\n',
+    ]);
+    final p = Pack.open(r.pack.build());
+    expect(p.passageText(0), 'du chat');
+    expect(r.warnings.keys, contains(startsWith('parts of a written word')));
+    expect(p.layer('head')!.value(0), '1', reason: 'the head is the whole written word');
+  });
+
+  test('references of several files do not meet', () {
+    final r = importConllu(info(), [
+      '# sent_id = one\n1\ta\ta\tX\t_\t_\t0\troot\t_\t_\n',
+      '1\tb\tb\tX\t_\t_\t0\troot\t_\t_\n',
+    ]);
+    final p = Pack.open(r.pack.build());
+    expect([for (var i = 0; i < p.passageCount; i++) p.refs[i]], ['1.one', '2.1']);
+  });
+
+  test('a line without enough columns is counted', () {
+    final r = importConllu(info(), ['1\tword\n']);
+    expect(r.warnings, {'line with too few columns': 1});
+  });
+}

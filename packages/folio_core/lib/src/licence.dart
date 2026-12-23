@@ -34,6 +34,10 @@ class Licence {
     Licence('LicenseRef-Public-Domain', Distribution.bundle),
     Licence('CC-BY-3.0', Distribution.download),
     Licence('CC-BY-4.0', Distribution.download),
+    // Tatoeba's sentence files.
+    Licence('CC-BY-2.0-FR', Distribution.download),
+    // Whitaker's WORDS: a permissive notice of its own, not an SPDX licence.
+    Licence('LicenseRef-WORDS', Distribution.download),
     Licence('CC-BY-SA-3.0', Distribution.download, shareAlike: true),
     Licence('CC-BY-SA-4.0', Distribution.download, shareAlike: true),
     Licence('CC-BY-NC-4.0', Distribution.download, nonCommercial: true),
