@@ -5,6 +5,7 @@ import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/hits.dart';
 import '../theme.dart';
+import 'meaning_page.dart';
 import 'search_page.dart';
 
 /// What a search in all texts found.
@@ -127,6 +128,16 @@ class _SearchAllPageState extends State<SearchAllPage> {
             'stand together, * stands for any letters, and ~ after a word finds other spellings: '
             'iustitia~ also finds iusticia.',
             style: Theme.of(context).textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 12),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.lightbulb_outline),
+            title: const Text('Search by meaning'),
+            subtitle: const Text('Describe a thought, and find it in texts of any language.'),
+            onTap: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => const MeaningPage())),
           ),
         ],
       ],

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:crispfolio/data/build.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
@@ -5,6 +7,7 @@ import 'package:crispfolio/main.dart';
 import 'package:crispfolio/parts/hits.dart';
 import 'package:crispfolio/parts/passage_text.dart';
 import 'package:flutter/semantics.dart';
+import 'package:crispfolio/pages/meaning_page.dart';
 import 'package:crispfolio/pages/search_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -68,17 +71,17 @@ Future<Shelf> shelfWith(List<ImportResult> texts, {Storage? storage}) async {
 }
 
 /// A model that says "Wort" for every word.
-class FakeModels implements ModelStore, Translator {
+class FakeModels implements ModelStore, Translator, Encoder {
   final _here = <String>{};
 
   @override
-  bool canHold(TranslationModel model) => model.native == null;
+  bool canHold(LocalModel model) => model.native == null;
 
   @override
   Future<Set<String>> installed() async => {..._here};
 
   @override
-  Future<void> get(TranslationModel model, void Function(double done) onProgress) async {
+  Future<void> get(LocalModel model, void Function(double done) onProgress) async {
     onProgress(0.5);
     _here.add(model.id);
   }
@@ -88,6 +91,18 @@ class FakeModels implements ModelStore, Translator {
 
   @override
   Future<Translator> open(String id) async => this;
+
+  @override
+  Future<Encoder> openEncoder(String id) async => this;
+
+  /// Light and its opposite, in two languages.
+  @override
+  Stream<Float32List> encode(List<String> texts) async* {
+    for (final t in texts) {
+      final light = RegExp('lux|lumen|Licht').hasMatch(t);
+      yield Float32List.fromList([light ? 0.8 : 0, light ? 0 : 0.8, 0.6, 0]);
+    }
+  }
 
   @override
   Stream<Rendering> translate(List<String> sentences, {String? target}) async* {
@@ -483,5 +498,31 @@ void main() {
     await tester.tap(find.text('magnum'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Found in 5 passages'), findsOneWidget);
+  });
+
+  testWidgets('passages are found by their meaning', (tester) async {
+    final shelf = await shelfWith([
+      importPlain('Nox erat in terra.\n\nFiat lux et facta est.', info('la', 'la', 'plain')),
+      importPlain('Die Nacht war kalt.\n\nEs werde Licht im Haus.', info('de', 'de', 'plain')),
+    ]);
+    await show(tester, shelf, desktop);
+    Navigator.of(tester.element(find.byType(Scaffold).first))
+        .push(MaterialPageRoute<void>(builder: (_) => const MeaningPage()))
+        .ignore();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Download the model').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Prepare').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Ready'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Licht');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Fiat lux', findRichText: true), findsOneWidget);
+    // Removing a text also removes what was prepared.
+    expect(shelf.prepared.keys, ['la']);
+    await shelf.remove('la');
+    expect(shelf.prepared, isEmpty);
+    expect(await shelf.readDirections('la', 'meaning'), isNull);
   });
 }

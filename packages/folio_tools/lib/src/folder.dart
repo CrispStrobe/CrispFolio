@@ -7,10 +7,11 @@ import 'package:folio_translate/native.dart';
 import 'package:http/http.dart' as http;
 
 import 'library.dart';
+import 'meaning.dart';
 import 'models.dart';
 
 /// Packs stored as `<id>.folio` in one folder.
-class FolderLibrary implements WritableLibrary, ModelLibrary {
+class FolderLibrary implements WritableLibrary, ModelLibrary, MeaningLibrary {
   FolderLibrary(this.folder);
 
   /// `$FOLIO_HOME`, or `.crispfolio` in the home folder.
@@ -79,7 +80,7 @@ class FolderLibrary implements WritableLibrary, ModelLibrary {
 
   @override
   Set<String> get installedModels => {
-    for (final m in models)
+    for (final m in allModels)
       if (modelFile(m.id).existsSync() && (m.native == null || _native != null)) m.id,
   };
 
@@ -97,9 +98,40 @@ class FolderLibrary implements WritableLibrary, ModelLibrary {
     return DartTranslator.ofFile(file.readAsBytesSync(), fast: true);
   }();
 
+  /// `$CRISPEMBED_LIBRARY` may name the native library of CrispEmbed. It is
+  /// about twice as fast as the engine in Dart, or more with a graphics card.
+  @override
+  Future<Encoder> encoder(MeaningSearchModel model) async {
+    final path = modelFile(model.id).path;
+    final threads = Platform.numberOfProcessors;
+    if (Platform.environment['CRISPEMBED_LIBRARY'] case final library?) {
+      return NativeEncoder(library, path, threads: threads.clamp(1, 8));
+    }
+    return IsolateEncoder(path, workers: (threads - 1).clamp(1, 6));
+  }
+
+  File _directions(String text, String model) {
+    _file(text);
+    return File('${folder.path}/meaning/$text.$model');
+  }
+
+  @override
+  Future<Uint8List?> readDirections(String text, String model) async {
+    final file = _directions(text, model);
+    return file.existsSync() ? file.readAsBytes() : null;
+  }
+
+  @override
+  Future<void> writeDirections(String text, String model, Uint8List bytes) async {
+    final target = _directions(text, model);
+    await target.parent.create(recursive: true);
+    final part = await File('${target.path}.part').writeAsBytes(bytes, flush: true);
+    await part.rename(target.path);
+  }
+
   /// Downloads [model] into this library.
   Future<void> getModel(
-    TranslationModel model,
+    LocalModel model,
     http.Client client, {
     void Function(double done)? onProgress,
   }) async {

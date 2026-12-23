@@ -1,0 +1,262 @@
+import 'dart:convert';
+import 'dart:math';
+import 'dart:typed_data';
+
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_translate/folio_translate.dart';
+
+import 'library.dart';
+import 'machine.dart' show plainForMachine;
+import 'models.dart';
+
+/// A library that can search by meaning: it holds the models and, for each
+/// text, the directions of its passages.
+abstract interface class MeaningLibrary implements Library {
+  Set<String> get installedModels;
+  Future<Encoder> encoder(MeaningSearchModel model);
+  Future<Uint8List?> readDirections(String text, String model);
+  Future<void> writeDirections(String text, String model, Uint8List bytes);
+}
+
+/// A place that means something similar: tokens [start] to [end], and how
+/// close they are, at most 1.
+typedef MeaningHit = ({int passage, int start, int end, double score});
+
+/// The directions of a text's passages, as a model sees them. Texts in the same
+/// language all point much the same way, so what counts is how a passage
+/// differs from the average of its text. That makes languages comparable.
+class MeaningIndex {
+  MeaningIndex(this.pack, this.model) : pieces = _divide(pack);
+
+  /// Reads what was stored for this state of [pack], or starts afresh.
+  factory MeaningIndex.read(Pack pack, String model, Uint8List? bytes) {
+    final index = MeaningIndex(pack, model);
+    if (bytes == null || bytes.length < 4) return index;
+    final head = ByteData.sublistView(bytes).getUint32(0, Endian.little);
+    if (head > bytes.length - 4) return index;
+    final info =
+        jsonDecode(utf8.decode(Uint8List.sublistView(bytes, 4, 4 + head))) as Map<String, Object?>;
+    if (info['model'] != model ||
+        info['words'] != pack.tokenCount ||
+        info['pieces'] != index.pieces.length) {
+      return index;
+    }
+    index._size = info['size'] as int;
+    final done = info['done'] as int;
+    for (var i = 0, at = 4 + head; i < done; i++, at += index._size) {
+      index._rows.add(Int8List.sublistView(bytes, at, at + index._size));
+    }
+    return index;
+  }
+
+  final Pack pack;
+  final String model;
+
+  /// Passages, the long ones in parts: from which token to which.
+  final List<({int passage, int start, int end})> pieces;
+  int _size = 0;
+
+  /// The direction of each piece. Only the direction counts, so every row may
+  /// have a scale of its own.
+  final _rows = <Int8List>[];
+  Float32List? _mean;
+
+  int get done => _rows.length;
+  bool get complete => done == pieces.length;
+
+  void add(Float32List direction) {
+    _size = direction.length;
+    var top = 0.0;
+    for (final x in direction) {
+      top = max(top, x.abs());
+    }
+    final by = top == 0 ? 0 : 127 / top, row = Int8List(_size);
+    for (var i = 0; i < _size; i++) {
+      row[i] = (direction[i] * by).round();
+    }
+    _rows.add(row);
+    _mean = null;
+  }
+
+  Uint8List get bytes {
+    final head = utf8.encode(
+      jsonEncode({
+        'model': model,
+        'words': pack.tokenCount,
+        'pieces': pieces.length,
+        'size': _size,
+        'done': done,
+      }),
+    );
+    final out = BytesBuilder(copy: false)
+      ..add(Uint8List.sublistView(ByteData(4)..setUint32(0, head.length, Endian.little)))
+      ..add(head);
+    for (final row in _rows) {
+      out.add(Uint8List.sublistView(row));
+    }
+    return out.takeBytes();
+  }
+
+  Float32List _row(int i) {
+    final row = _rows[i], out = Float32List(_size);
+    for (var j = 0; j < _size; j++) {
+      out[j] = row[j].toDouble();
+    }
+    return toLength1(out);
+  }
+
+  Float32List get mean => _mean ??= () {
+    final out = Float32List(_size);
+    for (var i = 0; i < done; i++) {
+      final row = _row(i);
+      for (var j = 0; j < _size; j++) {
+        out[j] += row[j] / done;
+      }
+    }
+    return out;
+  }();
+
+  Float32List _centred(int i) {
+    final row = _row(i), mean = this.mean;
+    for (var j = 0; j < _size; j++) {
+      row[j] -= mean[j];
+    }
+    return toLength1(row);
+  }
+
+  /// The direction of the tokens [from] to [to], or null if that part has not
+  /// been prepared.
+  Float32List? direction(int from, int to) {
+    final out = Float32List(_size);
+    var found = false;
+    for (var i = 0; i < pieces.length; i++) {
+      if (pieces[i].end <= from || pieces[i].start >= to) continue;
+      if (i >= done) return null;
+      final row = _centred(i);
+      for (var j = 0; j < _size; j++) {
+        out[j] += row[j];
+      }
+      found = true;
+    }
+    return found ? toLength1(out) : null;
+  }
+
+  /// The passages closest to [direction], each at most once.
+  List<MeaningHit> nearest(Float32List direction, {int limit = 20, bool Function(int)? where}) {
+    final best = <int, MeaningHit>{};
+    for (var i = 0; i < done; i++) {
+      final (:passage, :start, :end) = pieces[i];
+      if (where != null && !where(passage)) continue;
+      final row = _centred(i);
+      var score = 0.0;
+      for (var j = 0; j < _size; j++) {
+        score += row[j] * direction[j];
+      }
+      if (score > (best[passage]?.score ?? double.negativeInfinity)) {
+        best[passage] = (passage: passage, start: start, end: end, score: score);
+      }
+    }
+    final hits = best.values.toList()..sort((a, b) => b.score.compareTo(a.score));
+    return hits.take(limit).toList();
+  }
+
+  /// What the model reads for a piece.
+  String textOf(int piece) => _forModel(pack, pieces[piece].start, pieces[piece].end);
+
+  static final _stop = RegExp(r'[.;:!?…·؟؛۔׃]');
+
+  static List<({int passage, int start, int end})> _divide(Pack pack) {
+    final after = pack.layer('after')!;
+    final out = <({int passage, int start, int end})>[];
+    for (var p = 0; p < pack.passageCount; p++) {
+      final end = pack.end(p);
+      var start = pack.start(p), words = 0;
+      if (end - start < 3) continue;
+      for (var t = start; t < end; t++) {
+        final gap = after.value(t);
+        if (gap.isEmpty) continue;
+        words++;
+        // A short rest stays with the part before it.
+        if (end - t < 15) break;
+        if (words >= 90 || words >= 45 && _stop.hasMatch(gap)) {
+          out.add((passage: p, start: start, end: t + 1));
+          start = t + 1;
+          words = 0;
+        }
+      }
+      out.add((passage: p, start: start, end: end));
+    }
+    return out;
+  }
+}
+
+String _forModel(Pack pack, int from, int to) =>
+    forMeaning(plainForMachine(pack.text(from, to), pack.info.language));
+
+/// The model was trained with this word before each text.
+String forMeaning(String text) => 'query: ${text.trim()}';
+
+/// The model to use for [text]: one for which it has been prepared, or else
+/// the best that is installed.
+Future<MeaningIndex?> openMeaning(MeaningLibrary library, Pack text) async {
+  MeaningIndex? best;
+  for (final m in meaningModels) {
+    final stored = await library.readDirections(text.info.id, m.id);
+    if (stored == null && !library.installedModels.contains(m.id)) continue;
+    final index = MeaningIndex.read(text, m.id, stored);
+    if (index.complete) return index;
+    if (best == null || index.done > best.done) best = index;
+  }
+  return best;
+}
+
+/// Prepares a text for the search by meaning, from where [index] stops. Gives
+/// the number of pieces done. The result is stored every now and then.
+Stream<int> prepareMeaning(MeaningLibrary library, MeaningIndex index) async* {
+  if (index.complete) return;
+  final model = meaningModels.firstWhere((m) => m.id == index.model);
+  final encoder = await library.encoder(model);
+  Future<void> save() => library.writeDirections(index.pack.info.id, index.model, index.bytes);
+  final clock = Stopwatch()..start();
+  try {
+    final rest = [for (var i = index.done; i < index.pieces.length; i++) index.textOf(i)];
+    await for (final direction in encoder.encode(rest)) {
+      index.add(direction);
+      if (clock.elapsed.inSeconds >= 30) {
+        await save();
+        clock.reset();
+      }
+      yield index.done;
+    }
+  } finally {
+    // Also when the listener has heard enough.
+    if (index.done > 0) await save();
+  }
+}
+
+/// What to look for: words of the user, or a place in a text.
+class Meaning {
+  Meaning.words(String words) : _text = forMeaning(words), pack = null, from = 0, to = 0;
+
+  Meaning.place(Pack this.pack, this.from, this.to) : _text = _forModel(pack, from, to);
+
+  final Pack? pack;
+  final int from, to;
+  final String _text;
+  final _directions = <String, Float32List>{};
+
+  /// The direction for [model]. A place in a prepared text needs no model.
+  Future<Float32List> direction(MeaningLibrary library, String model) async =>
+      _directions[model] ??= await () async {
+        if (pack case final pack?) {
+          final stored = await library.readDirections(pack.info.id, model);
+          final known = MeaningIndex.read(pack, model, stored).direction(from, to);
+          if (known != null) return known;
+        }
+        if (!library.installedModels.contains(model)) {
+          throw UserError('This needs the model for the search by meaning');
+        }
+        final encoder = await library.encoder(meaningModels.firstWhere((m) => m.id == model));
+        return encoder.encode([_text]).first;
+      }();
+}

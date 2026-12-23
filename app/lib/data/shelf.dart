@@ -60,8 +60,11 @@ class ShelfItem {
   }
 }
 
+/// How many parts of a text are ready for the search by meaning.
+typedef Prepared = ({int done, int of});
+
 /// The user's texts and settings.
-class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary {
+class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, MeaningLibrary {
   Shelf(
     this._storage, {
     Lemmatise? lemmatise,
@@ -151,12 +154,17 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary {
   /// somebody wants to translate.
   Future<void> loadModels() async {
     installedModels = await _models.installed();
+    final list = await _json('meaning.json');
+    prepared = {
+      for (final MapEntry(:key, :value) in (list ?? const {}).entries)
+        if (has(key)) key: (done: (value as List)[0] as int, of: value[1] as int),
+    };
     notifyListeners();
   }
 
-  bool canHold(TranslationModel model) => _models.canHold(model);
+  bool canHold(LocalModel model) => _models.canHold(model);
 
-  Future<void> getModel(TranslationModel model) async {
+  Future<void> getModel(LocalModel model) async {
     if (modelDownloads.containsKey(model.id)) return;
     modelDownloads[model.id] = 0;
     notifyListeners();
@@ -173,6 +181,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary {
 
   Future<void> removeModel(String id) async {
     _engines.remove(id);
+    _encoders.remove(id);
     await _models.remove(id);
     await loadModels();
   }
@@ -182,6 +191,54 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary {
   @override
   Future<Translator> translator(TranslationModel model) async =>
       _engines[model.id] ??= await _models.open(model.id);
+
+  final _encoders = <String, Encoder>{};
+
+  @override
+  Future<Encoder> encoder(MeaningSearchModel model) async =>
+      _encoders[model.id] ??= await _models.openEncoder(model.id);
+
+  @override
+  Future<Uint8List?> readDirections(String text, String model) =>
+      _storage.read('$text.$model.meaning');
+
+  @override
+  Future<void> writeDirections(String text, String model, Uint8List bytes) =>
+      _storage.write('$text.$model.meaning', bytes);
+
+  /// How much of a text can be searched by meaning.
+  Map<String, Prepared> prepared = {};
+
+  /// The text being prepared for that.
+  String? preparing;
+  bool _pause = false;
+
+  Future<void> prepare(String id) async {
+    if (preparing != null) return;
+    preparing = id;
+    _pause = false;
+    notifyListeners();
+    try {
+      final index = await openMeaning(this, await open(id));
+      if (index == null) throw UserError('This needs a model');
+      await for (final done in prepareMeaning(this, index)) {
+        prepared[id] = (done: done, of: index.pieces.length);
+        notifyListeners();
+        if (_pause || !has(id)) break;
+      }
+      if (index.complete) prepared[id] = (done: index.done, of: index.done);
+    } finally {
+      preparing = null;
+      await _savePrepared();
+      notifyListeners();
+    }
+  }
+
+  void stopPreparing() => _pause = true;
+
+  Future<void> _savePrepared() => _save('meaning.json', {
+    for (final MapEntry(:key, :value) in prepared.entries) key: [value.done, value.of],
+  });
 
   static String machineId(String source, String target) => '$source-$target-machine';
 
@@ -352,6 +409,10 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary {
     beside.removeWhere((a, b) => a == id || b == id);
     await _saveIndex();
     await _storage.delete('$id.folio');
+    for (final m in meaningModels) {
+      await _storage.delete('$id.${m.id}.meaning');
+    }
+    if (prepared.remove(id) != null) await _savePrepared();
     notifyListeners();
   }
 }

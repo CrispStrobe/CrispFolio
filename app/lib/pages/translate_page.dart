@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/model_offer.dart';
 
 const _languages = {'de': 'German', 'en': 'English', 'nl': 'Dutch'};
 
@@ -169,35 +170,8 @@ class _TranslatePageState extends State<TranslatePage> {
           Credit(ready.credit),
         ] else
           for (final m in fitting)
-            _ModelOffer(m, _shelf.modelDownloads[m.id], () => _try(() => _shelf.getModel(m))),
+            ModelOffer(m, _shelf.modelDownloads[m.id], () => _try(() => _shelf.getModel(m))),
       ],
     );
   }
-}
-
-class _ModelOffer extends StatelessWidget {
-  const _ModelOffer(this.model, this.progress, this.onGet);
-
-  final TranslationModel model;
-  final double? progress;
-  final VoidCallback onGet;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 20),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Translating needs a model: ${model.title}, a download of ${model.megabytes} MB.',
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-        const SizedBox(height: 10),
-        progress == null
-            ? FilledButton.tonal(onPressed: onGet, child: const Text('Download the model'))
-            : LinearProgressIndicator(value: progress),
-        Credit(model.credit),
-      ],
-    ),
-  );
 }

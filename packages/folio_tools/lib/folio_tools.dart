@@ -9,6 +9,7 @@ export 'src/lemmas.dart';
 export 'src/library.dart';
 export 'src/machine.dart';
 export 'src/mcp.dart';
+export 'src/meaning.dart';
 export 'src/models.dart';
 export 'src/parallels.dart';
 export 'src/translation.dart';

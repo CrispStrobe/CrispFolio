@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'lemmas.dart';
 import 'library.dart';
 import 'machine.dart';
+import 'meaning.dart';
 import 'models.dart';
 import 'parallels.dart';
 import 'translation.dart';
@@ -221,6 +222,42 @@ final List<Command> commands = [
         '${r['linked']} of ${r['words']} words of ${r['translation']} linked to ${r['text']}, '
         '${r['doubtful']} of them in doubt'
         '${r['matched_sentences'] == 'doubtful' ? '\nThe two texts do not fit each other well: many passages may be in the wrong place.' : ''}',
+  ),
+  Command(
+    'prepare',
+    'prepare_meaning_search',
+    'Prepares a text for the search by meaning. This can take long for a large text; what is done '
+        'is kept, and the next call goes on from there.',
+    const [_text, Param('minutes', 'How long to work at most', type: 'integer', fallback: 10)],
+    _prepare,
+    (r) => r['done'] == r['of']
+        ? '${r['text']} is ready for the search by meaning'
+        : '${r['done']} of ${r['of']} parts of ${r['text']} are ready. Call again to go on.',
+  ),
+  Command(
+    'meaning',
+    'search_by_meaning',
+    'Finds passages that mean something similar, also in other languages: a German sentence finds '
+        'its counterpart in a Latin, Greek or Arabic text. Works best with a whole sentence, or '
+        'with a passage of a text as the example (from and ref). The results are a guess of a '
+        'model, not evidence. For words, use a search. The texts must have been prepared.',
+    const [
+      Param('text', 'Ids of the texts to search in, with commas', required: true),
+      Param('query', 'A sentence in any language'),
+      Param('from', 'Instead of a query: the text the example is in'),
+      Param('ref', 'Instead of a query: the reference of the example'),
+      Param('limit', 'Most passages to show for each text', type: 'integer', fallback: 10),
+    ],
+    _meaning,
+    (r) => [
+      for (final t in _list(r, 'texts')) ...[
+        [
+          if (t['ready'] != null) '(only ${t['ready']} of the text is prepared)',
+          for (final h in _list(t, 'hits')) '${h['closeness']}  ${h['ref']}  ${h['text']}',
+          _credit(t),
+        ].join('\n'),
+      ],
+    ].join('\n\n'),
   ),
   Command(
     'words',
@@ -756,6 +793,69 @@ Future<Json> _align(Library library, Json a) async {
     if (helpers.isNotEmpty)
       'learnt_from': [for (final h in helpers) '${h.source.info.id}, ${h.translation.info.id}'],
   };
+}
+
+Future<(MeaningLibrary, MeaningIndex)> _meaningOf(Library library, Pack pack) async {
+  if (library is! MeaningLibrary) throw UserError('Search by meaning is not available here');
+  final index = await openMeaning(library, pack);
+  if (index != null) return (library, index);
+  final small = meaningModels.last;
+  throw UserError(
+    'This needs a model. Try: folio get ${small.id} (${small.megabytes} MB, ${small.credit})',
+  );
+}
+
+Future<Json> _prepare(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String), minutes = a['minutes'] as int;
+  final (models, index) = await _meaningOf(library, pack);
+  if (!index.complete && !models.installedModels.contains(index.model)) {
+    throw UserError('This needs the model again. Try: folio get ${index.model}');
+  }
+  final clock = Stopwatch()..start();
+  await for (final _ in prepareMeaning(models, index)) {
+    if (clock.elapsed.inMinutes >= minutes) break;
+  }
+  return {'text': pack.info.id, 'done': index.done, 'of': index.pieces.length};
+}
+
+Future<Json> _meaning(Library library, Json a) async {
+  final limit = a['limit'] as int;
+  final Meaning what;
+  Pack? own;
+  final around = <int>{};
+  if (a['query'] case final String words when words.trim().isNotEmpty) {
+    what = Meaning.words(words);
+  } else if ((a['from'], a['ref']) case (final String from, final String ref)) {
+    own = await library.open(from);
+    around.addAll(_find(own, ref));
+    what = Meaning.place(own, own.start(around.first), own.end(around.last));
+  } else {
+    throw UserError('Give a query, or the example passage with from and ref');
+  }
+  final texts = <Json>[];
+  for (final id in (a['text'] as String).split(',')) {
+    final pack = await library.open(id.trim());
+    final (models, index) = await _meaningOf(library, pack);
+    if (index.done == 0) throw UserError('First prepare this text: folio prepare ${pack.info.id}');
+    final hits = index.nearest(
+      await what.direction(models, index.model),
+      limit: limit,
+      where: identical(pack, own) ? (p) => !around.contains(p) : null,
+    );
+    texts.add({
+      'source': _source(pack.info),
+      if (!index.complete) 'ready': '${index.done * 100 ~/ index.pieces.length} %',
+      'hits': [
+        for (final h in hits)
+          {
+            'ref': pack.refs[h.passage],
+            'closeness': double.parse(h.score.toStringAsFixed(2)),
+            'text': pack.text(h.start, h.end).trim(),
+          },
+      ],
+    });
+  }
+  return {'texts': texts};
 }
 
 Future<Json> _wordStatistics(Library library, Json a) async {

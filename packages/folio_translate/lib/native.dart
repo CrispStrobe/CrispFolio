@@ -1,10 +1,13 @@
-/// Engines for devices: CrispASR's native library, and the Dart engine in an
-/// isolate of its own.
+/// Engines for devices: the native libraries of CrispASR and CrispEmbed, and the
+/// Dart engines in isolates of their own.
 library;
 
+import 'dart:async';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
+import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
 
@@ -152,5 +155,143 @@ class IsolateTranslator implements Translator {
     final (answers, model, fast, beams, sentences, target) = job;
     final engine = DartTranslator.ofFile(File(model).readAsBytesSync(), fast: fast, beams: beams);
     await engine.translate(sentences, target: target).forEach(answers.send);
+  }
+}
+
+/// Finds the direction of texts with several isolates, each with its own copy
+/// of the model in memory.
+class IsolateEncoder implements Encoder {
+  IsolateEncoder(this.model, {this.workers = 2});
+
+  /// Path of the model file.
+  final String model;
+  final int workers;
+
+  @override
+  Stream<Float32List> encode(List<String> texts) async* {
+    // Starting takes as long as a few texts.
+    final count = min(workers, (texts.length / 8).ceil());
+    final ports = [for (var i = 0; i < count; i++) ReceivePort()];
+    final started = <Isolate>[];
+    try {
+      final answers = <StreamIterator<Object?>>[];
+      for (final (i, port) in ports.indexed) {
+        answers.add(StreamIterator(port));
+        final own = [for (var t = i; t < texts.length; t += count) texts[t]];
+        started.add(
+          await Isolate.spawn(_work, (port.sendPort, model, own), onError: port.sendPort),
+        );
+      }
+      for (var t = 0; t < texts.length; t++) {
+        final answer = answers[t % count];
+        await answer.moveNext();
+        if (answer.current case final Float32List direction) {
+          yield direction;
+        } else {
+          throw FormatException('${(answer.current as List).first}');
+        }
+      }
+    } finally {
+      for (final p in ports) {
+        p.close();
+      }
+      for (final i in started) {
+        i.kill(priority: Isolate.immediate);
+      }
+    }
+  }
+
+  static Future<void> _work((SendPort, String, List<String>) job) async {
+    final (answers, model, texts) = job;
+    await DartEncoder.ofFile(File(model).readAsBytesSync()).encode(texts).forEach(answers.send);
+  }
+}
+
+/// Finds the direction of texts with `libcrispembed`, about twice as fast as
+/// the engine in Dart on the same processor.
+class NativeEncoder implements Encoder {
+  NativeEncoder(this.library, this.model, {this.threads = 4});
+
+  /// Path of the library and of the model file.
+  final String library, model;
+  final int threads;
+
+  @override
+  Stream<Float32List> encode(List<String> texts) async* {
+    if (texts.isEmpty) return;
+    final answers = ReceivePort();
+    final worker = await Isolate.spawn(_work, (
+      answers.sendPort,
+      library,
+      model,
+      threads,
+      texts,
+    ), onError: answers.sendPort);
+    try {
+      var left = texts.length;
+      await for (final answer in answers) {
+        if (answer is! Float32List) throw FormatException('${(answer as List).first}');
+        yield answer;
+        if (--left == 0) break;
+      }
+    } finally {
+      answers.close();
+      worker.kill();
+    }
+  }
+
+  static void _work((SendPort, String, String, int, List<String>) job) {
+    final (answers, library, model, threads, texts) = job;
+    using((arena) {
+      final DynamicLibrary code;
+      try {
+        code = DynamicLibrary.open(library);
+      } on ArgumentError {
+        answers.send(['Cannot load the library $library']);
+        return;
+      }
+      final open = code
+          .lookupFunction<
+            Pointer<Void> Function(Pointer<Utf8>, Int),
+            Pointer<Void> Function(Pointer<Utf8>, int)
+          >('crispembed_init');
+      final encode = code
+          .lookupFunction<
+            Pointer<Float> Function(Pointer<Void>, Pointer<Pointer<Utf8>>, Int, Pointer<Int>),
+            Pointer<Float> Function(Pointer<Void>, Pointer<Pointer<Utf8>>, int, Pointer<Int>)
+          >('crispembed_encode_batch');
+      final close = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+        'crispembed_free',
+      );
+      final session = open(model.toNativeUtf8(allocator: arena), threads);
+      if (session == nullptr) {
+        answers.send(['The library cannot read the model $model']);
+        return;
+      }
+      const most = 16;
+      final size = arena<Int>();
+      for (var from = 0; from < texts.length; from += most) {
+        final count = min(most, texts.length - from);
+        final ok = using((arena) {
+          final batch = arena<Pointer<Utf8>>(count);
+          for (var i = 0; i < count; i++) {
+            batch[i] = texts[from + i].toNativeUtf8(allocator: arena);
+          }
+          final answer = encode(session, batch, count, size);
+          if (answer == nullptr) return false;
+          for (var i = 0; i < count; i++) {
+            answers.send(
+              toLength1(Float32List.fromList((answer + i * size.value).asTypedList(size.value))),
+            );
+          }
+          return true;
+        });
+        if (!ok) {
+          answers.send(['The library could not read this passage']);
+          break;
+        }
+      }
+      close(session);
+    });
   }
 }

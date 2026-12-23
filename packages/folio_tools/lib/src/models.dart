@@ -7,19 +7,16 @@ import 'package:http/http.dart' as http;
 
 import 'library.dart';
 
-/// A model for machine translation that can be downloaded.
-class TranslationModel {
-  const TranslationModel({
+/// A model that can be downloaded and works on this device.
+sealed class LocalModel {
+  const LocalModel({
     required this.id,
     required this.title,
     required this.megabytes,
-    required this.from,
-    required this.to,
     required this.licence,
     required this.credit,
     required this.address,
     this.convert = false,
-    this.bibleOnly = const {},
     this.native,
   });
 
@@ -27,6 +24,31 @@ class TranslationModel {
 
   /// Size of the download. A model that is converted ends up at a quarter.
   final int megabytes;
+  final String licence, credit;
+
+  /// A finished file, or the folder of a model to [convert].
+  final String address;
+  final bool convert;
+
+  /// The kind of model for the native library, if only that can run it.
+  final String? native;
+}
+
+/// A model for machine translation.
+class TranslationModel extends LocalModel {
+  const TranslationModel({
+    required super.id,
+    required super.title,
+    required super.megabytes,
+    required this.from,
+    required this.to,
+    required super.licence,
+    required super.credit,
+    required super.address,
+    super.convert,
+    this.bibleOnly = const {},
+    super.native,
+  });
 
   /// Languages of the texts it was made for. Empty means nearly all.
   final Set<String> from;
@@ -36,14 +58,6 @@ class TranslationModel {
 
   /// Languages it translates into, with the code the model wants, if any.
   final Map<String, String?> to;
-  final String licence, credit;
-
-  /// A finished file, or the folder of a model to [convert].
-  final String address;
-  final bool convert;
-
-  /// The kind of model for the native library, if only that can run it.
-  final String? native;
 
   /// Whether it is of use for this text. Texts give codes such as `la-x-medieval`.
   bool fits(PackInfo text, String target) {
@@ -55,7 +69,45 @@ class TranslationModel {
   }
 }
 
-/// Models, the better ones for a pair of languages first.
+/// A model for the search by meaning.
+class MeaningSearchModel extends LocalModel {
+  const MeaningSearchModel({
+    required super.id,
+    required super.title,
+    required super.megabytes,
+    required super.licence,
+    required super.credit,
+    required super.address,
+  });
+}
+
+/// Models for the search by meaning, the best first.
+const meaningModels = [
+  MeaningSearchModel(
+    id: 'meaning-large',
+    title: 'Search by meaning, more precise but slower',
+    megabytes: 302,
+    licence: 'MIT',
+    credit: 'multilingual-e5-base by Microsoft, MIT, converted by cstr',
+    address:
+        'https://huggingface.co/cstr/multilingual-e5-base-GGUF/resolve/main/'
+        'multilingual-e5-base-q8_0.gguf',
+  ),
+  MeaningSearchModel(
+    id: 'meaning',
+    title: 'Search by meaning in about a hundred languages',
+    megabytes: 132,
+    licence: 'MIT',
+    credit: 'multilingual-e5-small by Microsoft, MIT, converted by cstr',
+    address:
+        'https://huggingface.co/cstr/multilingual-e5-small-GGUF/resolve/main/'
+        'multilingual-e5-small-q8_0.gguf',
+  ),
+];
+
+const List<LocalModel> allModels = [...models, ...meaningModels];
+
+/// Models for translation, the better ones for a pair of languages first.
 const models = [
   TranslationModel(
     id: 'madlad',
@@ -128,7 +180,7 @@ abstract interface class ModelWorkshop {
 /// Loads [model] and hands the finished file to [workshop], part by part.
 /// [onProgress] hears the share that is done.
 Future<void> downloadModel(
-  TranslationModel model,
+  LocalModel model,
   http.Client client,
   ModelWorkshop workshop, {
   void Function(double done)? onProgress,

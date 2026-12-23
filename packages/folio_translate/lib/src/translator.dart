@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'gguf.dart';
 import 'marian.dart';
+import 'meaning.dart';
 
 /// Something that translates sentences.
 abstract interface class Translator {
@@ -28,6 +29,30 @@ class DartTranslator implements Translator {
         // Lets other work in between: browsers have no isolates.
         await Future<void>.delayed(Duration.zero);
       }
+    }
+  }
+}
+
+/// Something that finds the direction of texts, see [MeaningModel].
+abstract interface class Encoder {
+  /// One direction of length 1 for each text, in their order.
+  Stream<Float32List> encode(List<String> texts);
+}
+
+/// Uses the engine written in Dart.
+class DartEncoder implements Encoder {
+  DartEncoder(this.model);
+
+  factory DartEncoder.ofFile(Uint8List bytes) => DartEncoder(MeaningModel(GgufFile(bytes)));
+
+  final MeaningModel model;
+
+  @override
+  Stream<Float32List> encode(List<String> texts) async* {
+    for (final text in texts) {
+      yield model.vector(text);
+      // Lets other work in between: browsers have no isolates.
+      await Future<void>.delayed(Duration.zero);
     }
   }
 }

@@ -74,10 +74,14 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
   final parsed = parser.parse(arguments);
   final positional = parsed.rest.toList();
   final values = <String, Object?>{};
-  // A reference may stand without its name even where it can be left out.
+  // A query or a reference may stand without its name even where it can be
+  // left out.
+  final free = command.params
+      .where((p) => !p.required && const {'query', 'ref'}.contains(p.name))
+      .firstOrNull;
   final required = [
     for (final p in command.params)
-      if ((p.required || p.name == 'ref') && !parsed.wasParsed(p.name)) p,
+      if ((p.required || p == free) && !parsed.wasParsed(p.name)) p,
   ];
   for (final p in required) {
     if (positional.isEmpty) break;
@@ -114,14 +118,14 @@ Future<int> _get(FolderLibrary library, List<String> ids) async {
       stdout.writeln('${i.id.padRight(20)}${i.title} (${i.language}, ${i.licence.id})');
     }
     stdout.writeln('\nModels for machine translation:');
-    for (final m in models) {
+    for (final m in allModels) {
       stdout.writeln('${m.id.padRight(20)}${m.title} (${m.megabytes} MB, ${m.licence})');
     }
     return 0;
   }
   final entries = [
     for (final id in ids)
-      if (!models.any((m) => m.id == id))
+      if (!allModels.any((m) => m.id == id))
         catalogue.where((e) => e.info().id == id).firstOrNull ??
             (throw UserError('Nothing called "$id" to download. Try: folio get')),
   ];
@@ -130,7 +134,7 @@ Future<int> _get(FolderLibrary library, List<String> ids) async {
     for (final entry in entries) {
       _store(library, await download(entry, client));
     }
-    for (final model in models.where((m) => ids.contains(m.id))) {
+    for (final model in allModels.where((m) => ids.contains(m.id))) {
       var told = -1;
       await library.getModel(
         model,

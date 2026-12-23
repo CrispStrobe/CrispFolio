@@ -2,6 +2,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'gguf.dart';
+import 'layers.dart';
 import 'tokenizer.dart';
 
 /// What the model says for one sentence. [links] gives, for each word of the
@@ -37,14 +38,11 @@ class MarianModel {
     _embedding = matrix('shared.embed.weight');
     _bias = matrix('final_logits_bias').toList();
     if (fast) _embedding.expand();
-    _Linear linear(String name) {
-      final weight = matrix('$name.weight');
-      if (fast) weight.expand();
-      return _Linear(weight, matrix('$name.bias').toList());
-    }
+    Linear linear(String name) =>
+        Linear(matrix('$name.weight'), matrix('$name.bias').toList(), fast: fast);
 
-    _Norm norm(String name) =>
-        _Norm(matrix('$name.weight').toList(), matrix('$name.bias').toList());
+    LayerNorm norm(String name) =>
+        LayerNorm(matrix('$name.weight').toList(), matrix('$name.bias').toList());
     _Attention attention(String name) => _Attention(
       linear('${name}_q'),
       linear('${name}_k'),
@@ -226,7 +224,7 @@ class MarianModel {
         for (final (keys, _, count) in blocks) {
           final k4 = Float32x4List.sublistView(keys);
           for (var i = 0; i < count; i++) {
-            final w = _dot(q4, qAt, k4, (i * _size + h * width) ~/ 4, quads) * root;
+            final w = dot(q4, qAt, k4, (i * _size + h * width) ~/ 4, quads) * root;
             weights[place++] = w;
             if (w > top) top = w;
           }
@@ -264,7 +262,7 @@ class MarianModel {
   /// The logarithm of the probability of every piece, for each of [n] states.
   List<Float32List> _scores(Float32List x, int n) {
     final out = List.generate(n, (_) => Float32List(_embedding.rows));
-    _multiply(_embedding, _bias, x, n, out);
+    multiply(_embedding, _bias, x, n, out);
     for (final scores in out) {
       scores[_pad] = double.negativeInfinity;
       final top = scores.reduce(max);
@@ -319,102 +317,13 @@ class _Layer {
 
   final _Attention self;
   final _Attention? cross;
-  final _Linear up, down;
-  final _Norm norm;
+  final Linear up, down;
+  final LayerNorm norm;
 }
 
 class _Attention {
   _Attention(this.q, this.k, this.v, this.o, this.norm);
 
-  final _Linear q, k, v, o;
-  final _Norm norm;
-}
-
-class _Linear {
-  _Linear(this.weight, this.bias);
-
-  final Matrix weight;
-  final Float32List bias;
-
-  /// Applies the matrix to [n] vectors. Going row by row, each row is unpacked
-  /// only once for all of them.
-  Float32List call(Float32List x, int n) {
-    final rows = weight.rows, out = Float32List(n * rows);
-    final into = [
-      for (var i = 0; i < n; i++) Float32List.sublistView(out, i * rows, (i + 1) * rows),
-    ];
-    _multiply(weight, bias, x, n, into);
-    return out;
-  }
-}
-
-class _Norm {
-  _Norm(this.weight, this.bias);
-
-  final Float32List weight, bias;
-
-  /// Adds [x] and [y] and brings each of the [n] vectors to a common scale.
-  Float32List add(Float32List x, Float32List y, int n) {
-    final size = weight.length, out = Float32List(x.length);
-    for (var i = 0; i < n; i++) {
-      final at = i * size;
-      var sum = 0.0;
-      for (var j = 0; j < size; j++) {
-        sum += out[at + j] = x[at + j] + y[at + j];
-      }
-      final mean = sum / size;
-      var spread = 0.0;
-      for (var j = 0; j < size; j++) {
-        final d = out[at + j] - mean;
-        spread += d * d;
-      }
-      final by = 1 / sqrt(spread / size + 1e-5);
-      for (var j = 0; j < size; j++) {
-        out[at + j] = (out[at + j] - mean) * by * weight[j] + bias[j];
-      }
-    }
-    return out;
-  }
-}
-
-/// Multiplies [n] vectors in [x] with [matrix] and adds [bias]. Going row by
-/// row, each row is unpacked once for all vectors, and meets four at a time.
-void _multiply(Matrix matrix, Float32List bias, Float32List x, int n, List<Float32List> out) {
-  final rows = matrix.rows, quads = matrix.columns ~/ 4, x4 = Float32x4List.sublistView(x);
-  for (var r = 0; r < rows; r++) {
-    final row = matrix.row(r), at = matrix.startOf(r), b = bias[r];
-    var i = 0;
-    for (; i + 4 <= n; i += 4) {
-      var s0 = Float32x4.zero(), s1 = Float32x4.zero(), s2 = Float32x4.zero();
-      var s3 = Float32x4.zero();
-      final x0 = i * quads, x1 = x0 + quads, x2 = x1 + quads, x3 = x2 + quads;
-      for (var k = 0; k < quads; k++) {
-        final w = row[at + k];
-        s0 += w * x4[x0 + k];
-        s1 += w * x4[x1 + k];
-        s2 += w * x4[x2 + k];
-        s3 += w * x4[x3 + k];
-      }
-      out[i][r] = s0.x + s0.y + s0.z + s0.w + b;
-      out[i + 1][r] = s1.x + s1.y + s1.z + s1.w + b;
-      out[i + 2][r] = s2.x + s2.y + s2.z + s2.w + b;
-      out[i + 3][r] = s3.x + s3.y + s3.z + s3.w + b;
-    }
-    for (; i < n; i++) {
-      out[i][r] = _dot(row, at, x4, i * quads, quads) + b;
-    }
-  }
-}
-
-@pragma('vm:prefer-inline')
-double _dot(Float32x4List a, int i, Float32x4List b, int j, int quads) {
-  var s0 = Float32x4.zero(), s1 = Float32x4.zero();
-  final end = quads & ~1;
-  for (var k = 0; k < end; k += 2) {
-    s0 += a[i + k] * b[j + k];
-    s1 += a[i + k + 1] * b[j + k + 1];
-  }
-  if (end < quads) s0 += a[i + end] * b[j + end];
-  final s = s0 + s1;
-  return s.x + s.y + s.z + s.w;
+  final Linear q, k, v, o;
+  final LayerNorm norm;
 }

@@ -11,15 +11,16 @@ export 'build_io.dart'
     if (dart.library.js_interop) 'build_web.dart'
     show downloadPack, findLemmas, linkWords, openModels;
 
-/// Models for machine translation on this device.
+/// Models on this device.
 abstract interface class ModelStore {
   /// Whether this device can take [model] in.
-  bool canHold(TranslationModel model);
+  bool canHold(LocalModel model);
 
   Future<Set<String>> installed();
-  Future<void> get(TranslationModel model, void Function(double done) onProgress);
+  Future<void> get(LocalModel model, void Function(double done) onProgress);
   Future<void> remove(String id);
   Future<Translator> open(String id);
+  Future<Encoder> openEncoder(String id);
 }
 
 typedef OpenModels = ModelStore Function(Storage storage);

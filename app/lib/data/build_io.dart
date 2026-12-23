@@ -56,13 +56,13 @@ class _FolderModels implements ModelStore {
   late final _library = FolderLibrary(Directory(_folder));
 
   @override
-  bool canHold(TranslationModel model) => model.native == null;
+  bool canHold(LocalModel model) => model.native == null;
 
   @override
   Future<Set<String>> installed() async => _library.installedModels;
 
   @override
-  Future<void> get(TranslationModel model, void Function(double done) onProgress) async {
+  Future<void> get(LocalModel model, void Function(double done) onProgress) async {
     final port = ReceivePort()..listen((done) => onProgress(done as double));
     try {
       await _getInIsolate(_folder, model.id, port.sendPort);
@@ -77,7 +77,7 @@ class _FolderModels implements ModelStore {
         var told = 0.0;
         try {
           await FolderLibrary(Directory(folder)).getModel(
-            models.firstWhere((m) => m.id == id),
+            allModels.firstWhere((m) => m.id == id),
             client,
             onProgress: (done) {
               if (done - told > 0.005) progress.send(told = done);
@@ -93,6 +93,16 @@ class _FolderModels implements ModelStore {
     final file = _library.modelFile(id);
     if (file.existsSync()) await file.delete();
   }
+
+  /// Each worker holds the model in memory once.
+  @override
+  Future<Encoder> openEncoder(String id) async => IsolateEncoder(
+    _library.modelFile(id).path,
+    workers: (Platform.numberOfProcessors ~/ 2).clamp(
+      1,
+      Platform.isAndroid || Platform.isIOS ? 2 : 4,
+    ),
+  );
 
   /// Phones have too little memory to unpack the large model.
   @override

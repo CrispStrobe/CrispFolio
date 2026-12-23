@@ -1,0 +1,261 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/shelf.dart';
+import '../parts/common.dart';
+import '../parts/hits.dart';
+import '../parts/model_offer.dart';
+import '../parts/passage_text.dart';
+import '../theme.dart';
+import 'reader_page.dart';
+
+typedef _Found = List<({Pack pack, List<MeaningHit> hits})>;
+
+/// Finds passages that mean something similar, in whichever language.
+class MeaningPage extends StatefulWidget {
+  const MeaningPage({super.key, this.pack, this.passage = 0});
+
+  /// The passage to start from, if any.
+  final Pack? pack;
+  final int passage;
+
+  @override
+  State<MeaningPage> createState() => _MeaningPageState();
+}
+
+class _MeaningPageState extends State<MeaningPage> {
+  late final Shelf _shelf = ShelfScope.of(context);
+  final _field = TextEditingController();
+  Future<_Found>? _found;
+  Object? _error;
+  bool _asked = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_asked) return;
+    _asked = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await _try(_shelf.loadModels);
+      if (mounted && widget.pack != null) _search();
+    });
+  }
+
+  @override
+  void dispose() {
+    _field.dispose();
+    super.dispose();
+  }
+
+  Future<void> _try(Future<void> Function() work) async {
+    setState(() => _error = null);
+    try {
+      await work();
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
+  }
+
+  void _search() {
+    final pack = widget.pack, words = _field.text.trim();
+    if (pack == null && words.isEmpty || _shelf.prepared.isEmpty) return;
+    final what = pack == null
+        ? Meaning.words(words)
+        : Meaning.place(pack, pack.start(widget.passage), pack.end(widget.passage));
+    setState(() {
+      _error = null;
+      _found = _look(what);
+    });
+  }
+
+  Future<_Found> _look(Meaning what) async {
+    // Lets the page show that it is working: browsers do everything in one thread.
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    final out = <({Pack pack, List<MeaningHit> hits})>[];
+    for (final info in _shelf.packs) {
+      if (!_shelf.prepared.containsKey(info.id)) continue;
+      final pack = await _shelf.open(info.id), index = await openMeaning(_shelf, pack);
+      if (index == null || index.done == 0) continue;
+      final own = info.id == widget.pack?.info.id;
+      final hits = index.nearest(
+        await what.direction(_shelf, index.model),
+        limit: 5,
+        where: own ? (p) => p != widget.passage : null,
+      );
+      out.add((pack: pack, hits: hits));
+    }
+    out.sort((a, b) => _top(b).compareTo(_top(a)));
+    return out;
+  }
+
+  static double _top(({Pack pack, List<MeaningHit> hits}) t) =>
+      t.hits.isEmpty ? -1 : t.hits.first.score;
+
+  @override
+  Widget build(BuildContext context) {
+    ShelfScope.of(context);
+    final pack = widget.pack, theme = Theme.of(context).textTheme;
+    final texts = [
+      for (final i in _shelf.items)
+        if (isText(i.info)) i.info,
+    ];
+    final ready = meaningModels.any((m) => _shelf.installedModels.contains(m.id));
+    return PageFrame(
+      title: 'Search by meaning',
+      children: [
+        if (pack != null) ...[
+          Text(
+            '${displayRef(pack.refs[widget.passage], pack.info.references)} · ${pack.info.title}',
+            style: theme.bodySmall,
+          ),
+          const SizedBox(height: 4),
+          PassageText(
+            pack: pack,
+            from: pack.start(widget.passage),
+            to: pack.end(widget.passage),
+            lead: '',
+            style: readingStyle(context, pack.info.language, _shelf.textSize),
+          ),
+        ] else
+          TextField(
+            controller: _field,
+            minLines: 1,
+            maxLines: 4,
+            textInputAction: TextInputAction.search,
+            onSubmitted: (_) => _search(),
+            decoration: InputDecoration(
+              labelText: 'A thought, as a sentence in any language',
+              suffixIcon: IconButton(
+                tooltip: 'Search',
+                icon: const Icon(Icons.search),
+                onPressed: _search,
+              ),
+            ),
+          ),
+        const Message(
+          'A model on this device compares what sentences mean, across languages. It finds good '
+          'hints, but it also misses things and errs. Whole sentences work better than single '
+          'words.',
+          icon: Icons.info_outline,
+        ),
+        if (_error != null) Message(explain(_error!), icon: Icons.error_outline),
+        if (_found case final found?)
+          Later<_Found>(
+            key: ObjectKey(found),
+            found,
+            explain: explain,
+            (f) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final t in f)
+                  if (t.hits.isNotEmpty) ...[
+                    SectionTitle(t.pack.info.title),
+                    for (final h in t.hits) _HitTile(t.pack, h),
+                  ],
+              ],
+            ),
+          ),
+        const SectionTitle('Texts to search'),
+        if (texts.isEmpty) const Message('No texts installed yet. Download some under Texts.'),
+        if (texts.isNotEmpty && !ready)
+          for (final m in meaningModels.reversed)
+            if (_shelf.canHold(m))
+              ModelOffer(m, _shelf.modelDownloads[m.id], () => _try(() => _shelf.getModel(m))),
+        for (final info in texts)
+          if (ready || _shelf.prepared.containsKey(info.id))
+            _TextTile(
+              info,
+              _shelf.prepared[info.id],
+              working: _shelf.preparing == info.id,
+              onPrepare: ready && _shelf.preparing == null
+                  ? () => _try(() => _shelf.prepare(info.id))
+                  : null,
+            ),
+      ],
+    );
+  }
+}
+
+class _HitTile extends StatelessWidget {
+  const _HitTile(this.pack, this.hit);
+
+  final Pack pack;
+  final MeaningHit hit;
+
+  @override
+  Widget build(BuildContext context) {
+    final info = pack.info, ref = pack.refs[hit.passage];
+    return InkWell(
+      onTap: () => openReader(context, info.id, ref: ref),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(displayRef(ref, info.references), style: Theme.of(context).textTheme.bodySmall),
+            PassageText(
+              pack: pack,
+              from: hit.start,
+              to: hit.end,
+              lead: '',
+              style: readingStyle(context, info.language, ShelfScope.of(context).textSize * 0.95),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A text, and how much of it can be searched.
+class _TextTile extends StatelessWidget {
+  const _TextTile(this.info, this.state, {required this.working, required this.onPrepare});
+
+  final PackInfo info;
+  final Prepared? state;
+  final bool working;
+  final VoidCallback? onPrepare;
+
+  @override
+  Widget build(BuildContext context) {
+    final state = this.state;
+    final complete = state != null && state.done == state.of;
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(info.title),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            complete
+                ? 'Ready'
+                : state == null || state.done == 0
+                ? working
+                      ? 'Starting'
+                      : 'Not prepared yet'
+                : '${state.done} of ${state.of} parts ready',
+          ),
+          if (working) ...[
+            const SizedBox(height: 8),
+            LinearProgressIndicator(
+              value: state == null || state.done == 0 ? null : state.done / state.of,
+              semanticsLabel: 'Preparing ${info.title}',
+            ),
+          ],
+        ],
+      ),
+      trailing: complete
+          ? const Icon(Icons.check)
+          : working
+          ? TextButton(onPressed: ShelfScope.of(context).stopPreparing, child: const Text('Pause'))
+          : TextButton(
+              onPressed: onPrepare,
+              child: Text(
+                state == null ? 'Prepare' : 'Go on',
+                semanticsLabel: '${state == null ? 'Prepare' : 'Go on with'} ${info.title}',
+              ),
+            ),
+    );
+  }
+}

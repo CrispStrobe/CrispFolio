@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -99,7 +100,7 @@ void main() {
       open(importVerseLines('Im Anfang', 'JHN 1:1', info('gnt-de', 'de', 'bible'))),
     ]);
     for (final c in commands.where(
-      (c) => !c.online && !const {'translate', 'lemmas'}.contains(c.name),
+      (c) => !c.online && !const {'translate', 'lemmas', 'prepare', 'meaning'}.contains(c.name),
     )) {
       final result = await c(library, arguments[c.name]!);
       expect(jsonEncode(result), isNotEmpty);
@@ -311,6 +312,63 @@ void main() {
     await expectLater(() => lemmas(_library, {'text': 'gnt'}), throwsA(isA<UserError>()));
   });
 
+  group('search by meaning', () {
+    late _Thoughts library;
+    Future<Map<String, Object?>> call(String name, Map<String, Object?> values) =>
+        commands.singleWhere((c) => c.name == name)(library, values);
+    setUp(() {
+      library = _Thoughts([
+        open(importPlain('nox est longa\n\nfiat lux magna', info('la', 'la', 'plain'))),
+        open(importPlain('Licht ist überall\n\nDunkel ist es', info('de', 'de', 'plain'))),
+      ]);
+    });
+    List<Object?> refs(Map<String, Object?> r) => [
+      for (final t in r['texts'] as List)
+        for (final h in (t as Map)['hits'] as List) (h as Map)['ref'],
+    ];
+
+    test('finds a thought in another language', () async {
+      await expectLater(
+        call('meaning', {'text': 'la', 'query': 'Licht'}),
+        throwsA(isA<UserError>()),
+      );
+      expect((await call('prepare', {'text': 'la'}))['done'], 2);
+      expect(refs(await call('meaning', {'text': 'la', 'query': 'Licht'})), ['2', '1']);
+    });
+
+    test('a prepared passage needs no model', () async {
+      await call('prepare', {'text': 'la'});
+      await call('prepare', {'text': 'de'});
+      library.asked = 0;
+      final r = await call('meaning', {'text': 'la,de', 'from': 'de', 'ref': '1'});
+      // Its own text does not give the passage itself.
+      expect(refs(r), ['2', '1', '2']);
+      expect(library.asked, 0);
+    });
+
+    test('goes on where it stopped', () async {
+      final pack = await library.open('la');
+      await prepareMeaning(library, (await openMeaning(library, pack))!).first;
+      final index = (await openMeaning(library, pack))!;
+      expect((index.done, index.complete), (1, false));
+      library.asked = 0;
+      await prepareMeaning(library, index).drain<void>();
+      expect((library.asked, index.complete), (1, true));
+      // Another state of the text starts afresh.
+      final changed = open(importPlain('nox est\n\nfiat lux', info('la', 'la', 'plain')));
+      expect(MeaningIndex.read(changed, 'meaning', library.stored['la meaning']).done, 0);
+    });
+
+    test('long passages are divided at the end of sentences', () {
+      final text = [for (var i = 0; i < 12; i++) 'unus duo tres quattuor quinque sex septem octo.'];
+      final pack = open(importPlain(text.join(' '), info('x', 'la', 'plain')));
+      final pieces = MeaningIndex(pack, 'meaning').pieces;
+      expect(pieces.length, 2);
+      expect(pack.text(pieces.first.start, pieces.first.end).trim(), endsWith('octo.'));
+      expect(pieces.last.end, pack.tokenCount);
+    });
+  });
+
   test('a missing model is named', () {
     final call = commands.singleWhere((c) => c.name == 'translate')(_Shelf([], ready: {}), {
       'text': 'gnt',
@@ -321,6 +379,37 @@ void main() {
 }
 
 /// Has a model that says the words backwards.
+/// Knows two thoughts, light and night, in two languages. Each language also
+/// has a direction of its own, as with real models.
+class _Thoughts extends MemoryLibrary implements MeaningLibrary, Encoder {
+  _Thoughts(super.packs);
+
+  final stored = <String, Uint8List>{};
+  var asked = 0;
+
+  @override
+  final installedModels = {'meaning'};
+
+  @override
+  Future<Encoder> encoder(MeaningSearchModel model) async => this;
+
+  @override
+  Future<Uint8List?> readDirections(String text, String model) async => stored['$text $model'];
+
+  @override
+  Future<void> writeDirections(String text, String model, Uint8List bytes) async =>
+      stored['$text $model'] = bytes;
+
+  @override
+  Stream<Float32List> encode(List<String> texts) async* {
+    for (final t in texts) {
+      asked++;
+      final light = RegExp('lux|Licht').hasMatch(t), latin = RegExp('lux|nox').hasMatch(t);
+      yield toLength1(Float32List.fromList([light ? 1 : 0, light ? 0 : 1, latin ? 9 : 0, 2]));
+    }
+  }
+}
+
 class _Shelf extends MemoryLibrary implements ModelLibrary, Translator {
   _Shelf(super.packs, {this.ready = const {'many-languages'}});
 

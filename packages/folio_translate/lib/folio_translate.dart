@@ -4,5 +4,6 @@ library;
 
 export 'src/convert.dart';
 export 'src/gguf.dart' show GgufFile;
+export 'src/meaning.dart';
 export 'src/marian.dart' show MarianModel, Rendering;
 export 'src/translator.dart';

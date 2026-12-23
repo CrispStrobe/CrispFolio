@@ -40,9 +40,10 @@ class _BrowserModels implements ModelStore {
   final Storage _storage;
   static String _name(String id) => 'model-$id.gguf';
 
-  /// Converting a model takes more memory than browsers give a page.
+  /// Converting a model takes more memory than browsers give a page, and so do
+  /// large models.
   @override
-  bool canHold(TranslationModel model) => !model.convert && model.native == null;
+  bool canHold(LocalModel model) => !model.convert && model.native == null && model.megabytes < 200;
 
   @override
   Future<Set<String>> installed() async {
@@ -54,7 +55,7 @@ class _BrowserModels implements ModelStore {
       _storage.write('models.json', utf8.encode(jsonEncode([...ids])));
 
   @override
-  Future<void> get(TranslationModel model, void Function(double done) onProgress) async {
+  Future<void> get(LocalModel model, void Function(double done) onProgress) async {
     final client = http.Client(), memory = _Memory();
     try {
       await downloadModel(model, client, memory, onProgress: onProgress);
@@ -71,12 +72,15 @@ class _BrowserModels implements ModelStore {
     await _storage.delete(_name(id));
   }
 
+  Future<Uint8List> _read(String id) async =>
+      await _storage.read(_name(id)) ?? (throw UserError('The model is not on this device'));
+
   @override
-  Future<Translator> open(String id) async {
-    final bytes = await _storage.read(_name(id));
-    if (bytes == null) throw UserError('The translation model is not on this device');
-    return DartTranslator.ofFile(bytes, fast: true, beams: 2);
-  }
+  Future<Translator> open(String id) async =>
+      DartTranslator.ofFile(await _read(id), fast: true, beams: 2);
+
+  @override
+  Future<Encoder> openEncoder(String id) async => DartEncoder.ofFile(await _read(id));
 }
 
 class _Memory implements ModelWorkshop {

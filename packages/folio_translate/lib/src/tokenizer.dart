@@ -17,18 +17,11 @@ class MarianTokenizer {
       _ids[t] = i;
     }
     const pre = 'tokenizer.marian.source.';
-    final pieces = (file.values['${pre}pieces'] as List).cast<String>();
-    final scores = file.values['${pre}scores'] as List, types = file.values['${pre}types'] as List;
-    var least = double.infinity;
-    for (var i = 0; i < pieces.length; i++) {
-      final score = (scores[i] as num).toDouble();
-      if (types[i] == 1) least = min(least, score);
-      if (types[i] == 1 || types[i] == 4) {
-        _scores[pieces[i]] = score;
-        _longest = max(_longest, pieces[i].length);
-      }
-    }
-    _unknownScore = least - 10;
+    _known = Pieces(
+      (file.values['${pre}pieces'] as List).cast<String>(),
+      file.values['${pre}scores'] as List,
+      file.values['${pre}types'] as List,
+    );
     if (file.values['${pre}charsmap'] case final Uint8List map when map.length > 4) {
       final size = ByteData.sublistView(map).getUint32(0, Endian.little);
       final data = ByteData.sublistView(map, 4, 4 + size);
@@ -42,9 +35,7 @@ class MarianTokenizer {
   final List<String> _tokens;
   final int _unknown, _end;
   final _ids = <String, int>{};
-  final _scores = <String, double>{};
-  int _longest = 0;
-  late final double _unknownScore;
+  late final Pieces _known;
   Uint32List? _trie;
   Uint8List _replacements = Uint8List(0);
 
@@ -64,7 +55,7 @@ class MarianTokenizer {
       words.add(-1);
     }
     var word = -1;
-    for (final piece in _pieces(_normalise(text))) {
+    for (final piece in _known.divide(_normalise(text))) {
       if (piece.startsWith(_space)) word++;
       ids.add(_ids[piece] ?? _unknown);
       words.add(max(word, 0));
@@ -131,9 +122,29 @@ class MarianTokenizer {
     }
     return best;
   }
+}
+
+/// The pieces of a SentencePiece model with their scores.
+class Pieces {
+  Pieces(List<String> pieces, List<Object?> scores, List<Object?> types) {
+    var least = double.infinity;
+    for (var i = 0; i < pieces.length; i++) {
+      final score = (scores[i] as num).toDouble();
+      if (types[i] == 1) least = min(least, score);
+      if (types[i] == 1 || types[i] == 4) {
+        _scores[pieces[i]] = score;
+        _longest = max(_longest, pieces[i].length);
+      }
+    }
+    _unknownScore = least - 10;
+  }
+
+  final _scores = <String, double>{};
+  int _longest = 0;
+  late final double _unknownScore;
 
   /// The most probable division of [text] into pieces.
-  List<String> _pieces(String text) {
+  List<String> divide(String text) {
     final best = List<double?>.filled(text.length + 1, null)..[0] = 0;
     final from = List.filled(text.length + 1, 0);
     final known = List.filled(text.length + 1, true);

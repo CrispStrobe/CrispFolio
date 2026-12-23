@@ -4,6 +4,7 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
+import '../pages/meaning_page.dart';
 import '../pages/lookup_page.dart';
 import '../pages/reader_page.dart';
 import '../theme.dart';
@@ -246,16 +247,30 @@ class _SimilarState extends State<_Similar> {
         padding: const EdgeInsets.only(top: 12),
         child: Align(
           alignment: Alignment.centerLeft,
-          child: OutlinedButton(
-            onPressed: () => setState(() {
-              _found = similarPlaces(
-                ShelfScope.of(context),
-                widget.pack,
-                from: widget.pack.start(widget.passage),
-                to: widget.pack.end(widget.passage),
-              );
-            }),
-            child: const Text('Find similar passages'),
+          child: Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              OutlinedButton(
+                onPressed: () => setState(() {
+                  _found = similarPlaces(
+                    ShelfScope.of(context),
+                    widget.pack,
+                    from: widget.pack.start(widget.passage),
+                    to: widget.pack.end(widget.passage),
+                  );
+                }),
+                child: const Text('Find similar passages'),
+              ),
+              OutlinedButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => MeaningPage(pack: widget.pack, passage: widget.passage),
+                  ),
+                ),
+                child: const Text('Search by meaning'),
+              ),
+            ],
           ),
         ),
       );
