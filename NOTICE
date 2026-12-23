@@ -15,6 +15,15 @@ The tokenizer and the model converter in packages/folio_translate follow
 CrispASR, and its matrix kernel onnx_runtime_dart, by the owner of this project,
 who has licensed these parts under the licence of this repository.
 
+packages/folio_analysis follows spaCy and thinc, Copyright (C) 2016-2024 ExplosionAI
+GmbH, 2016 spaCy GmbH, 2015 Matthew Honnibal, and takes the names of symbols and
+a table of spellings from spaCy, under the MIT licence in
+packages/folio_analysis/lib/LICENSE-SPACY.txt. Its part for Latin follows LatinCy
+by Patrick J. Burns and takes two word lists from it, under the MIT licence in
+packages/folio_analysis/lib/LICENSE-LATINCY.txt. The lemmatizer by frequency works
+like that of odyCy (MIT), Center for Humanities Computing Aarhus. The hash functions
+are MurmurHash2 and 3 by Austin Appleby (public domain).
+
 Texts and dictionaries are not part of this repository. Each pack carries the
 credit line and licence of its source; see docs/SOURCES.md.
 
@@ -25,6 +34,8 @@ Models are not part of this repository or of the app either. The user can
 download them; the app shows the credit of each:
 Opus-MT and OPUS-MT tc-bible-big by Helsinki-NLP (CC BY 4.0, Apache 2.0),
 MADLAD-400 by Google (Apache 2.0), multilingual-e5 by Microsoft (MIT).
+The same goes for spaCy pipelines: odyCy and greCy for Greek and LatinCy for Latin
+(MIT), and those of Explosion for German and English (MIT) and French (LGPL-LR).
 
 The app includes these fonts, unmodified, under the SIL Open Font License 1.1.
 Their licences are beside them in app/assets/fonts:

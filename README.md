@@ -111,6 +111,7 @@ TEI P5, TUSTEP files, OpenITI mARkdown and plain text become packs:
 | `folio_core` | Packs, references, folding, search, quotation check, linking of translations, parallels, lemmas, statistics. No dependencies, no `dart:io`. |
 | `folio_import` | Importers and the catalogue of sources. |
 | `folio_translate` | Engines for translation and for search by meaning, in Dart and through native libraries. |
+| `folio_analysis` | Lemmas, word classes, forms and syntax with trained spaCy pipelines, opened as they are published. No `dart:io`. |
 | `folio_tools` | One command registry, used by the command line, MCP and the app. |
 | `app` | The Flutter app. Outside the pub workspace, so that the packages need no Flutter. |
 
