@@ -90,6 +90,18 @@ class Matrix {
     };
   }
 
+  /// The rows [from] to [to] of [whole], and of each the first [columns]: numbers of eight
+  /// bits come in blocks of 32, and what fills up the last block is no part of
+  /// the matrix.
+  Matrix.part(Matrix whole, {int? columns, int from = 0, int? to})
+    : _bytes = whole._bytes,
+      _data = whole._data,
+      _start = whole._start + from * whole._rowBytes,
+      _type = whole._type,
+      _rowBytes = whole._rowBytes,
+      rows = (to ?? whole.rows) - from,
+      columns = columns ?? whole.columns;
+
   final Uint8List _bytes;
   final ByteData _data;
   final int _start, rows, columns, _type;
@@ -113,7 +125,7 @@ class Matrix {
         for (var i = 0; i < columns; i += 32) {
           final scale = _halves[_data.getUint16(at, Endian.little)];
           at += 2;
-          for (var k = 0; k < 32; k += 4) {
+          for (var k = 0; k < 32 && i + k < columns; k += 4) {
             out[i + k] = bytes[at + k] * scale;
             out[i + k + 1] = bytes[at + k + 1] * scale;
             out[i + k + 2] = bytes[at + k + 2] * scale;

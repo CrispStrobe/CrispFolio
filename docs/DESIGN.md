@@ -123,6 +123,46 @@ words[1].attached?.lemma; // que
   integers.
 - Words depend on their neighbours, so give whole sentences, some hundred words at a time.
 
+### Hebrew
+
+`HebrewModel` in `folio_translate` runs DictaBERT-tiny-joint. `TextAnalysis` takes it when the
+file is GGUF.
+
+```dart
+await convertBert(config: json, tokenizer: json2, weights: stream, write: sink); // once
+final model = HebrewModel(GgufFile(bytes));
+final words = model.analyse(['ובבית', 'הגדול', 'ישבו', 'ילדים', '.']);
+words[0].segments; // ו CCONJ, ב ADP, בית NOUN
+words[0].lemma;    // בית
+```
+
+- The published weights (181 MB) are converted while they arrive: 52 MB remain, in 8 bits, with
+  about 60 MB of memory besides, so browsers can do it too.
+- Points and accents do not matter. The model wants whole sentences and the words we have; a word
+  keeps one entry, its prefixes are in `segments`.
+- Compared with Dicta's Python code on 11,600 biblical words, all outputs are the same with 32
+  bits, apart from a few heads: a word that would depend on itself gets the next one here. With 8
+  bits, 99 % of 16,900 words of Modern and 97 % of the biblical ones have everything the same.
+- On the test sets of Universal Dependencies, for written words without punctuation marks:
+
+  | | HTB (news) | IAHLT (Wikipedia) | PTNK (Bible) |
+  |---|---|---|---|
+  | word class | 93 % | 97 % | 81 % |
+  | dictionary form | 82 % | 83 % | 61 % |
+  | prefixes | 97 % | 99 % | 96 % |
+  | head | 87 % | 98 % | 64 % |
+  | tense | 97 % | 96 % | 6 % |
+
+  Part of the difference in dictionary forms is a matter of convention. IAHLT may have been
+  used for training. In the Bible the narrative forms are taken for the future. So it is a first guess
+  for old texts, and `wlc`, which people have analysed, is never touched.
+- About 12 ms a word on one core, 16 ms in Chromium. Most of it goes into comparing each word with
+  128,000 dictionary forms.
+- `dictabert-joint` runs with the same code. It is four times as large, takes five times as long
+  and gets up to 6 points more, so it is not offered.
+- Abbreviations written with `"` or `״` inside are two words in our texts, so the model does not
+  recognise them.
+
 ## Aids for a text
 
 `aidsFor` lists what the catalogue and the models have for the language of a text and the

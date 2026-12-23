@@ -56,8 +56,9 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 ```
 
 Word classes, forms and syntax come from trained spaCy pipelines (odyCy for Greek, LatinCy
-for Latin, spaCy for German, English and French) that run in Dart. They are not checked by
-anyone; the syntax of verse is often wrong.
+for Latin, spaCy for German, English and French) and, for Hebrew, from DictaBERT. All run in Dart.
+Nobody has checked them; the syntax of verse is often wrong, and so is much of what
+DictaBERT says of biblical Hebrew, since it learnt Modern Hebrew.
 
 ### Translations
 
@@ -131,7 +132,7 @@ TEI P5, TUSTEP files, OpenITI mARkdown and plain text become packs:
 |---|---|
 | `folio_core` | Packs, references, folding, search, quotation check, linking of translations, parallels, lemmas, statistics. No dependencies, no `dart:io`. |
 | `folio_import` | Importers and the catalogue of sources. |
-| `folio_translate` | Engines for translation and for search by meaning, in Dart and through native libraries. |
+| `folio_translate` | Engines for translation, for search by meaning and for the analysis of Hebrew, in Dart, some also through native libraries. |
 | `folio_analysis` | Lemmas, word classes, forms and syntax with trained spaCy pipelines, opened as they are published. No `dart:io`. |
 | `folio_tools` | One command registry, used by the command line, MCP and the app. |
 | `app` | The Flutter app. Outside the pub workspace, so that the packages need no Flutter. |

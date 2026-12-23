@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'gguf.dart';
+import 'gguf_writer.dart';
 
 /// Reads bytes [from] up to [to] of a file that may be too large for memory.
 typedef ReadPart = Future<Uint8List> Function(int from, int to);
@@ -45,43 +45,6 @@ Future<void> convertMarian({
   final headerSize = ByteData.sublistView(await weights(0, 8)).getUint32(0, Endian.little);
   final header = jsonDecode(utf8.decode(await weights(8, 8 + headerSize))) as Map<String, Object?>;
 
-  final out = _Writer();
-  var count = 0;
-  void key(String name) {
-    count++;
-    out.string(name);
-  }
-
-  void text(String name, String value) {
-    key(name);
-    out
-      ..u32(8)
-      ..string(value);
-  }
-
-  void whole(String name, int value) {
-    key(name);
-    out
-      ..u32(4)
-      ..u32(value);
-  }
-
-  void yes(String name, bool value) {
-    key(name);
-    out
-      ..u32(7)
-      ..bytes([value ? 1 : 0]);
-  }
-
-  void list<T>(String name, int type, List<T> values, void Function(T value) add, {int? length}) {
-    key(name);
-    out
-      ..u32(9)
-      ..u32(type)
-      ..u64(length ?? values.length);
-    values.forEach(add);
-  }
-
   // Which matrices there are.
   final positions = min(number('max_position_embeddings'), 1024);
   final matrices = <({String name, List<int> shape, int type, int from, int to})>[];
@@ -111,73 +74,49 @@ Future<void> convertMarian({
     matrices.add((name: n, shape: [positions, size], type: 0, from: 0, to: 0));
   }
 
-  out
-    ..bytes(ascii.encode('GGUF'))
-    ..u32(3)
-    ..u64(matrices.length);
-  final countAt = out.length;
-  out.u64(0);
-  text('general.architecture', 'marian');
-  text('general.name', name);
-  whole('marian.vocab_size', vocabularySize);
-  whole('marian.d_model', size);
+  final out = GgufWriter();
+  out.text('general.architecture', 'marian');
+  out.text('general.name', name);
+  out.whole('marian.vocab_size', vocabularySize);
+  out.whole('marian.d_model', size);
   for (final side in ['encoder', 'decoder']) {
-    whole('marian.$side.n_layers', number('${side}_layers'));
-    whole('marian.$side.n_heads', number('${side}_attention_heads'));
-    whole('marian.$side.ffn_dim', number('${side}_ffn_dim'));
+    out.whole('marian.$side.n_layers', number('${side}_layers'));
+    out.whole('marian.$side.n_heads', number('${side}_attention_heads'));
+    out.whole('marian.$side.ffn_dim', number('${side}_ffn_dim'));
   }
-  whole('marian.max_position_embeddings', positions);
-  whole('marian.scale_embedding', settings['scale_embedding'] == true ? 1 : 0);
-  whole('marian.normalize_before', 0);
-  text('marian.activation_function', settings['activation_function'] as String);
-  whole('marian.eos_token_id', number('eos_token_id'));
-  whole('marian.pad_token_id', number('pad_token_id'));
-  whole('marian.unk_token_id', tokens.indexOf('<unk>'));
-  whole('marian.decoder_start_token_id', number('decoder_start_token_id'));
-  list('marian.suppress_token_ids', 5, [number('pad_token_id')], out.u32);
-  whole('marian.gen.num_beams', settings['num_beams'] as int? ?? 4);
-  whole('marian.gen.max_length', settings['max_length'] as int? ?? 512);
-  whole('marian.gen.early_stopping', settings['early_stopping'] == true ? 1 : 0);
-  text('marian.source_lang', '');
-  text('marian.target_lang', '');
-  text('tokenizer.ggml.model', 'marian');
-  list('tokenizer.ggml.tokens', 8, tokens, out.string);
+  out.whole('marian.max_position_embeddings', positions);
+  out.whole('marian.scale_embedding', settings['scale_embedding'] == true ? 1 : 0);
+  out.whole('marian.normalize_before', 0);
+  out.text('marian.activation_function', settings['activation_function'] as String);
+  out.whole('marian.eos_token_id', number('eos_token_id'));
+  out.whole('marian.pad_token_id', number('pad_token_id'));
+  out.whole('marian.unk_token_id', tokens.indexOf('<unk>'));
+  out.whole('marian.decoder_start_token_id', number('decoder_start_token_id'));
+  out.list('marian.suppress_token_ids', 5, [number('pad_token_id')], out.u32);
+  out.whole('marian.gen.num_beams', settings['num_beams'] as int? ?? 4);
+  out.whole('marian.gen.max_length', settings['max_length'] as int? ?? 512);
+  out.whole('marian.gen.early_stopping', settings['early_stopping'] == true ? 1 : 0);
+  out.text('marian.source_lang', '');
+  out.text('marian.target_lang', '');
+  out.text('tokenizer.ggml.model', 'marian');
+  out.list('tokenizer.ggml.tokens', 8, tokens, out.string);
   for (final (side, bytes) in [('source', sourcePieces), ('target', targetPieces)]) {
     final model = _readPieces(bytes);
     final pre = 'tokenizer.marian.$side.';
-    list('${pre}pieces', 8, model.pieces, out.string);
-    list('${pre}scores', 6, model.scores, out.f32);
-    list('${pre}types', 5, model.types, out.u32);
+    out.list('${pre}pieces', 8, model.pieces, out.string);
+    out.list('${pre}scores', 6, model.scores, out.f32);
+    out.list('${pre}types', 5, model.types, out.u32);
     if (model.map.isNotEmpty) {
-      list('${pre}charsmap', 0, [model.map], out.bytes, length: model.map.length);
+      out.raw('${pre}charsmap', model.map);
     }
-    text('${pre}normalizer', 'nmt_nfkc');
-    yes('${pre}add_dummy_prefix', true);
-    yes('${pre}remove_extra_whitespaces', true);
-    yes('${pre}escape_whitespaces', true);
+    out.text('${pre}normalizer', 'nmt_nfkc');
+    out.yes('${pre}add_dummy_prefix', true);
+    out.yes('${pre}remove_extra_whitespaces', true);
+    out.yes('${pre}escape_whitespaces', true);
   }
-  out.fixU64(countAt, count);
-  var offset = 0;
-  int bytesOf(int type, List<int> shape) {
-    final all = shape.fold(1, (a, b) => a * b);
-    return type == 8 ? all ~/ 32 * 34 : all * 4;
-  }
+  await write(out.head([for (final m in matrices) (name: m.name, shape: m.shape, type: m.type)]));
 
-  int aligned(int n) => (n + 31) & ~31;
-  for (final m in matrices) {
-    out
-      ..string(m.name)
-      ..u32(m.shape.length);
-    m.shape.reversed.forEach(out.u64);
-    out
-      ..u32(m.type)
-      ..u64(offset);
-    offset += aligned(bytesOf(m.type, m.shape));
-  }
-  out.bytes(Uint8List(aligned(out.length) - out.length));
-  await write(out.take());
-
-  final total = offset;
+  final total = matrices.fold(0, (n, m) => n + alignedSize(m.type, m.shape));
   var done = 0;
   for (final m in matrices) {
     final rows = m.shape.length == 1 ? 1 : m.shape.first, columns = m.shape.last;
@@ -187,13 +126,13 @@ Future<void> convertMarian({
       final to = min(rows, r + 4096);
       final numbers = positional
           ? _positions(r, to, columns)
-          : _floats(await weights(m.from + r * columns * 4, m.from + to * columns * 4));
-      final part = m.type == 8 ? _eightBits(numbers) : _bytesOf(numbers);
+          : floatsOf(await weights(m.from + r * columns * 4, m.from + to * columns * 4));
+      final part = m.type == 8 ? eightBits(numbers) : Uint8List.sublistView(numbers);
       await write(part);
       done += part.length;
       onProgress?.call(done / total);
     }
-    final size = bytesOf(m.type, m.shape), gap = aligned(size) - size;
+    final gap = alignedSize(m.type, m.shape) - sizeOf(m.type, m.shape);
     if (gap > 0) await write(Uint8List(gap));
   }
 }
@@ -231,61 +170,6 @@ Float32List _positions(int from, int to, int size) {
     }
   }
   return out;
-}
-
-Float32List _floats(Uint8List bytes) => bytes.offsetInBytes % 4 == 0
-    ? Float32List.sublistView(bytes)
-    : Float32List.sublistView(Uint8List.fromList(bytes));
-
-Uint8List _bytesOf(Float32List numbers) => Uint8List.sublistView(numbers);
-
-/// Blocks of 32 numbers: a common factor and eight bits for each.
-Uint8List _eightBits(Float32List numbers) {
-  final out = Uint8List(numbers.length ~/ 32 * 34), data = ByteData.sublistView(out);
-  for (var i = 0, at = 0; i < numbers.length; i += 32, at += 34) {
-    var top = 0.0;
-    for (var k = 0; k < 32; k++) {
-      top = max(top, numbers[i + k].abs());
-    }
-    final scale = top / 127, by = scale == 0 ? 0.0 : 1 / scale;
-    data.setUint16(at, toHalf(scale), Endian.little);
-    for (var k = 0; k < 32; k++) {
-      data.setInt8(at + 2 + k, (numbers[i + k] * by).round());
-    }
-  }
-  return out;
-}
-
-class _Writer {
-  var _out = BytesBuilder();
-  final _fixes = <(int, int)>[];
-
-  int get length => _out.length;
-  void bytes(List<int> b) => _out.add(b);
-  void u32(int v) => bytes(Uint8List(4)..buffer.asByteData().setUint32(0, v, Endian.little));
-  void f32(double v) => bytes(Uint8List(4)..buffer.asByteData().setFloat32(0, v, Endian.little));
-  void u64(int v) {
-    u32(v % 0x100000000);
-    u32(v ~/ 0x100000000);
-  }
-
-  void string(String s) {
-    final b = utf8.encode(s);
-    u64(b.length);
-    bytes(b);
-  }
-
-  /// Sets a number written before.
-  void fixU64(int at, int value) => _fixes.add((at, value));
-
-  Uint8List take() {
-    final all = _out.takeBytes();
-    for (final (at, value) in _fixes) {
-      all.buffer.asByteData().setUint32(at, value, Endian.little);
-    }
-    _out = BytesBuilder();
-    return all;
-  }
 }
 
 /// What is needed from a SentencePiece model, a message in protocol buffers.

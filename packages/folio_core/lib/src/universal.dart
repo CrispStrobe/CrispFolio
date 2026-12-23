@@ -4,6 +4,17 @@ library;
 /// Explains features such as `Case=Nom|Number=Sing`. What has no name here is
 /// shown as it is.
 String explainFeatures(String features) {
+  // Such as `Person[suffix]=3`, for a pronoun at the end of a Hebrew word.
+  if (features.contains('[suffix]')) {
+    final (own, suffix) = (<String>[], <String>[]);
+    for (final f in features.split('|')) {
+      f.contains('[suffix]') ? suffix.add(f.replaceFirst('[suffix]', '')) : own.add(f);
+    }
+    return [
+      if (own.isNotEmpty) explainFeatures(own.join('|')),
+      'with suffix: ${explainFeatures(suffix.join('|'))}',
+    ].join(', ');
+  }
   final values = {
     for (final f in features.split('|'))
       if (f.indexOf('=') case final at when at > 0) f.substring(0, at): f.substring(at + 1),

@@ -59,11 +59,11 @@ class _BrowserModels implements ModelStore {
   final Storage _storage;
   static String _name(String id) => 'model-$id.gguf';
 
-  /// Converting a model takes more memory than browsers give a page, and so do
-  /// large models. Some servers refuse web pages.
+  /// Converting a model for translation takes more memory than browsers give a
+  /// page, and so do large models. Some servers refuse web pages.
   @override
   bool canHold(LocalModel model) =>
-      !model.convert &&
+      (!model.convert || model.convertsInPassing) &&
       model.native == null &&
       model.megabytes < 200 &&
       !(model is AnalysisModel && model.closedToBrowsers);

@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:folio_analysis/folio_analysis.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_translate/folio_translate.dart' show GgufFile, HebrewModel;
 
 import 'lemmas.dart';
 import 'models.dart';
@@ -68,13 +69,26 @@ const analysisModels = [
     credit: 'fr_core_news_sm by Explosion, LGPL-LR, from the UD Sequoia treebank',
     address: '$_spacy/spacy/fr_core_news_sm/resolve/main/fr_core_news_sm-any-py3-none-any.whl',
   ),
+  AnalysisModel(
+    id: 'words-he',
+    title: 'DictaBERT, Modern Hebrew; for older texts only a first guess',
+    megabytes: 185,
+    language: 'he',
+    licence: 'CC-BY-4.0',
+    credit: 'DictaBERT-tiny-joint by Dicta, CC BY 4.0',
+    address: '$_spacy/dicta-il/dictabert-tiny-joint/resolve/main',
+    convert: true,
+  ),
 ];
 
 /// The models that analyse words of the language of [text], the best first.
-List<AnalysisModel> analysisFor(PackInfo text) => [
-  for (final m in analysisModels)
-    if (m.language == text.language.split('-').first) m,
-];
+List<AnalysisModel> analysisFor(PackInfo text) {
+  final own = text.language.split('-').first, language = own == 'hbo' ? 'he' : own;
+  return [
+    for (final m in analysisModels)
+      if (m.language == language) m,
+  ];
+}
 
 const _by = 'A program analysed the words: ';
 
@@ -103,7 +117,7 @@ class TextAnalysis {
   final String credit;
 
   static final _signs = RegExp(r'[^\s\p{L}\p{M}\p{N}]', unicode: true);
-  static final _end = RegExp(r'[.;:?!·…]');
+  static final _end = RegExp(r'[.;:?!·…׃]');
 
   /// Whether a sentence is sure to begin with [token]: after a heading, or with
   /// a passage after one that ended. Verses and lines do not end sentences.
@@ -140,19 +154,17 @@ class TextAnalysis {
     final out = <String, List<String>>{
       for (final l in ['lemma', 'pos', 'morph', 'head', 'relation']) l: List.filled(to - from, ''),
     };
-    final pipeline = SpacyPipeline(model);
+    final read = _readerOf(model);
     yield (0, null);
     final words = text.layer('text')!, after = text.layer('after')!;
-    final withV = _writesV(), greCy = pipeline.name.startsWith('grc_proiel');
+    final withV = _writesV();
     var at = from;
     while (at < to) {
       final given = <String>[], spaces = <bool>[], begins = <bool?>[], tokens = <int>[];
       var t = at;
       while (t < to) {
         begins.add(t == at || _starts.contains(t) ? true : null);
-        // greCy knows only this sign for a dropped vowel.
-        final word = words.value(t);
-        given.add(greCy ? word.replaceFirst(RegExp(r"['’᾽]$"), 'ʼ') : word);
+        given.add(words.value(t));
         tokens.add(t);
         final gap = after.value(t);
         spaces.add(gap.startsWith(RegExp(r'\s')));
@@ -166,11 +178,12 @@ class TextAnalysis {
         final length = t - at;
         if (length >= 200 && (_end.hasMatch(gap) || _starts.contains(t)) || length >= 500) break;
       }
-      final job = pipeline.begin(given, spaces, sentences: begins);
-      while (job.step()) {
+      var result = const <TokenAnalysis>[];
+      for (final step in read(given, spaces, begins)) {
+        if (step != null) result = step;
         yield ((at - from) / (to - from), null);
       }
-      for (final (i, word) in job.result.indexed) {
+      for (final (i, word) in result.indexed) {
         if (tokens[i] < 0) continue;
         final own = tokens[i] - from, lemma = word.lemma ?? '';
         out['lemma']![own] = withV ? latinWithV(lemma) : lemma;
@@ -212,6 +225,65 @@ class TextAnalysis {
     }
     return pack.build();
   }
+}
+
+/// Reads words in small steps. The last one gives the analyses, the others null.
+typedef _Reader =
+    Iterable<List<TokenAnalysis>?> Function(
+      List<String> words,
+      List<bool> spaces,
+      List<bool?> sentences,
+    );
+
+/// The engine for a model: DictaBERT comes in a GGUF file, spaCy in a wheel.
+_Reader _readerOf(Uint8List model) {
+  if (String.fromCharCodes(model.take(4)) == 'GGUF') {
+    final hebrew = HebrewModel(GgufFile(model));
+    return (words, _, sentences) => _readHebrew(hebrew, words, sentences);
+  }
+  final pipeline = SpacyPipeline(model);
+  final greCy = pipeline.name.startsWith('grc_proiel'), dropped = RegExp(r"^(.+)['’᾽]$");
+  return (words, spaces, sentences) sync* {
+    // greCy knows only this sign for a dropped vowel.
+    final read = greCy
+        ? [for (final w in words) w.replaceFirstMapped(dropped, (m) => '${m[1]}ʼ')]
+        : words;
+    final job = pipeline.begin(read, spaces, sentences: sentences);
+    while (job.step()) {
+      yield null;
+    }
+    yield job.result;
+  };
+}
+
+/// DictaBERT reads one sentence at a time and has to be told where it ends.
+Iterable<List<TokenAnalysis>?> _readHebrew(
+  HebrewModel model,
+  List<String> words,
+  List<bool?> sentences,
+) sync* {
+  final end = RegExp(r'[.?!׃]$'), out = <TokenAnalysis>[];
+  for (var from = 0, to = 1; from < words.length; from = to++) {
+    while (to < words.length && sentences[to] != true && !end.hasMatch(words[to - 1])) {
+      to++;
+    }
+    for (final step in model.steps(words.sublist(from, to))) {
+      yield null;
+      for (final (i, word) in (step ?? const []).indexed) {
+        out.add(
+          TokenAnalysis(
+            word: words[from + i],
+            lemma: word.lemma,
+            upos: word.pos,
+            feats: word.morph,
+            head: from + (word.head < 0 ? i : word.head),
+            relation: word.head < 0 ? 'root' : word.relation,
+          ),
+        );
+      }
+    }
+  }
+  yield out;
 }
 
 /// Writes v for the consonant in a Latin word spelled with u alone, such as

@@ -6,6 +6,8 @@ import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:test/test.dart';
 
+import '../../folio_translate/test/tiny_bert.dart';
+
 PackInfo _info(String language, [String references = 'plain']) => PackInfo(
   id: 'x',
   title: 'X',
@@ -55,6 +57,36 @@ void main() {
     ).pack.build();
     final parts = TextAnalysis(text, '').parts(3);
     expect(parts, [(0, 28), (28, 56), (56, 80)]);
+  });
+
+  test('Hebrew is analysed by a model of another kind', () async {
+    for (final language in ['he', 'hbo']) {
+      expect(analysisFor(_info(language)).single.id, 'words-he');
+    }
+    final text = importPlain(
+      'בראשית ברא אלהים. את הארץ, ואת השמים.\n\nברא אלהים',
+      _info('he'),
+    ).pack.build();
+    final model = await tinyBert({...tinyEncoder, ...tinyParser}, own: true);
+    final work = TextAnalysis(text, 'A program');
+    final last = work.run(model, 0, work.text.tokenCount).last;
+    expect(last.$1, 1);
+    final pack = Pack.open(work.build([last.$2!]));
+    expect(isGuessed(pack.info), isTrue);
+    String layer(String name, int token) => pack.layer(name)!.value(token);
+    expect(layer('pos', 0), isNotEmpty);
+    expect(layer('morph', 0), contains('Number=Sing'));
+    expect(layer('lemma', 2), 'אלהים');
+    expect(Query.parse('morph:number=sing').run(pack), isNotEmpty);
+    // Words depend on words of the same sentence.
+    for (final (from, to) in [(0, 3), (3, 7), (7, 9)]) {
+      for (var t = from; t < to; t++) {
+        final head = layer('head', t);
+        if (head.isNotEmpty) expect(int.parse(head), inInclusiveRange(from, to - 1));
+        final relation = layer('relation', t);
+        if (relation.isNotEmpty) expect(relation == 'root', head.isEmpty);
+      }
+    }
   });
 
   test('every pack made beforehand lies under its id', () {
