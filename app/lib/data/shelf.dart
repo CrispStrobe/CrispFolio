@@ -8,6 +8,7 @@ import 'package:folio_translate/folio_translate.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'build.dart' as build;
+import 'notices.dart';
 import 'storage.dart';
 
 typedef Lemmatise = Future<Uint8List> Function(build.LemmaJob job);
@@ -85,6 +86,9 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   final _open = <String, Future<Pack>>{};
 
   List<ShelfItem> items = [];
+
+  /// What the app has to say about its work.
+  final notices = Notices();
 
   /// Bytes received so far, for texts being downloaded.
   final downloads = <String, int>{};

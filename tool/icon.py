@@ -60,6 +60,7 @@ def main():
         # Launchers cut an adaptive icon to its middle two thirds.
         save(leaf(0.42), res / f'mipmap-{name}/ic_launcher_foreground.png', round(108 * factor))
     save(rounded, APP / 'web/favicon.png', 48)
+    save(rounded, APP / 'assets/icon.png', 224)
     for size in (192, 512):
         save(rounded, APP / f'web/icons/Icon-{size}.png', size)
         save(icon(0.52), APP / f'web/icons/Icon-maskable-{size}.png', size)

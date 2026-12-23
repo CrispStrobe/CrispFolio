@@ -2,6 +2,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../parts/hits.dart';
+import '../parts/status_bar.dart';
 import '../theme.dart';
 import 'statistics_page.dart';
 
@@ -82,6 +83,7 @@ class _SearchPageState extends State<SearchPage> {
           ];
     return Scaffold(
       appBar: AppBar(title: Text(info.title, overflow: TextOverflow.ellipsis)),
+      bottomNavigationBar: const StatusBar(),
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(

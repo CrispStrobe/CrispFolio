@@ -2,8 +2,10 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/notices.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/offers.dart';
 import '../theme.dart';
 import 'import_page.dart';
 import 'reader_page.dart';
@@ -132,21 +134,16 @@ class _TextMenu extends StatelessWidget {
   final ShelfItem? item;
 
   Future<void> _findLemmas(BuildContext context) async {
-    final shelf = ShelfScope.of(context), messenger = ScaffoldMessenger.of(context);
-    final waiting = messenger.showSnackBar(
-      SnackBar(
-        duration: const Duration(hours: 1),
-        content: Text('Finding the dictionary forms of ${info.title}'),
-      ),
-    );
-    var result = '${info.title} can now be searched by dictionary form';
+    final shelf = ShelfScope.of(context), notices = shelf.notices;
     try {
-      await shelf.findLemmas(info.id);
+      await notices.during(
+        'Finding the dictionary forms of ${info.title}',
+        shelf.findLemmas(info.id),
+      );
+      notices.say('${info.title} can now be searched by dictionary form');
     } catch (e) {
-      result = explain(e);
+      notices.say(explain(e), kind: NoticeKind.error);
     }
-    waiting.close();
-    messenger.showSnackBar(SnackBar(content: Text(result)));
   }
 
   @override
@@ -270,17 +267,7 @@ class _OfferTile extends StatelessWidget {
           : IconButton.filledTonal(
               tooltip: 'Download ${info.title}',
               icon: const Icon(Icons.download),
-              onPressed: () async {
-                final messenger = ScaffoldMessenger.of(context);
-                try {
-                  await shelf.install(entry);
-                  messenger.showSnackBar(SnackBar(content: Text('${info.title} is ready')));
-                } catch (e) {
-                  messenger.showSnackBar(
-                    SnackBar(content: Text('${info.title} could not be downloaded. ${explain(e)}')),
-                  );
-                }
-              },
+              onPressed: () => getEntry(shelf, entry),
             ),
     );
   }

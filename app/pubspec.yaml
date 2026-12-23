@@ -1,7 +1,7 @@
 name: crispfolio
 description: Read, search and check classical texts.
 publish_to: none
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ^3.14.0
@@ -41,6 +41,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/icon.png
     - assets/fonts/OFL-alegreyasans.txt
     - assets/fonts/OFL-gentiumplus.txt
     - assets/fonts/OFL-notoserifhebrew.txt

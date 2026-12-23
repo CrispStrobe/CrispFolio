@@ -73,7 +73,6 @@ ThemeData folioTheme(Brightness brightness) {
       titleTextStyle: text.titleMedium?.copyWith(color: ink),
       subtitleTextStyle: text.bodySmall,
     ),
-    snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
   );
 }
 

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'data/shelf.dart';
 import 'data/storage.dart';
 import 'home.dart';
+import 'parts/status_bar.dart';
 import 'theme.dart';
 
 Future<void> main() async {
@@ -49,6 +50,7 @@ class FolioApp extends StatelessWidget {
         theme: folioTheme(Brightness.light),
         darkTheme: folioTheme(Brightness.dark),
         themeMode: shelf.theme,
+        builder: (_, child) => NoticeClock(notices: shelf.notices, child: child!),
         home: const HomePage(),
       ),
     ),

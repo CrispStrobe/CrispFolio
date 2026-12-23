@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../theme.dart';
+import 'about_page.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -54,18 +55,13 @@ class SettingsPage extends StatelessWidget {
           },
         ),
         const SectionTitle('About'),
-        Text(
-          'CrispFolio is free software under the MIT licence. Each text names its own source and '
-          'licence under Texts, in the menu beside it.',
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: TextButton(
-            style: TextButton.styleFrom(padding: EdgeInsets.zero),
-            onPressed: () => showLicensePage(context: context, applicationName: 'CrispFolio'),
-            child: const Text('Software and font licences'),
-          ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.info_outline),
+          title: const Text('About CrispFolio and Impressum'),
+          subtitle: const Text('Provider, contact, privacy, licences, version'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => openAbout(context),
         ),
       ],
     );

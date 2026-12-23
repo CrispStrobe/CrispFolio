@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'status_bar.dart';
+
 /// A page with a readable width and a heading.
 class PageFrame extends StatelessWidget {
   const PageFrame({super.key, required this.title, required this.children, this.actions});
@@ -11,6 +13,8 @@ class PageFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: Text(title), actions: actions),
+    // The main pages stand inside another scaffold, which has the bar.
+    bottomNavigationBar: Scaffold.maybeOf(context) == null ? const StatusBar() : null,
     body: Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
@@ -100,3 +104,6 @@ class Later<T> extends StatelessWidget {
     },
   );
 }
+
+/// [n] with its thousands set apart.
+String grouped(int n) => '$n'.replaceAllMapped(RegExp(r'\d(?=(\d{3})+$)'), (m) => '${m[0]},');

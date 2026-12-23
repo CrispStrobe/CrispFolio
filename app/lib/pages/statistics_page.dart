@@ -2,6 +2,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
+import '../parts/status_bar.dart';
 import '../parts/hits.dart';
 import '../theme.dart';
 import 'search_page.dart';
@@ -89,6 +90,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
     final matches = hits?.fold<int>(0, (n, h) => n + h.spans.length);
     return Scaffold(
       appBar: AppBar(title: Text(widget.query ?? info.title, overflow: TextOverflow.ellipsis)),
+      bottomNavigationBar: const StatusBar(),
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(

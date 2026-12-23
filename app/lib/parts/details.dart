@@ -369,7 +369,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
 
   Future<void> _copy() async {
     final info = _pack.info;
-    final messenger = ScaffoldMessenger.of(context);
+    final notices = ShelfScope.of(context).notices;
     await Clipboard.setData(
       ClipboardData(
         text:
@@ -377,7 +377,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
             '(${displayRef(_ref, info.references)}, ${info.edition ?? info.title})',
       ),
     );
-    messenger.showSnackBar(const SnackBar(content: Text('Copied with its reference')));
+    notices.say('Copied with its reference');
   }
 
   @override

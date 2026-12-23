@@ -1,10 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'data/shelf.dart';
 import 'pages/library_page.dart';
 import 'pages/lookup_page.dart';
 import 'pages/quote_page.dart';
 import 'pages/search_all_page.dart';
 import 'pages/settings_page.dart';
+
+import 'parts/common.dart';
+import 'parts/hits.dart';
+import 'parts/status_bar.dart';
 
 /// The main pages, with their menu below on phones and beside them on
 /// wider screens.
@@ -30,6 +35,17 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 720;
     final body = IndexedStack(index: _page, children: [for (final p in _pages) p.$4]);
+    final items = ShelfScope.of(context).items.where((i) => isText(i.info));
+    final words = items.fold(0, (n, i) => n + i.words);
+    final bar = StatusBar(
+      facts: [
+        if (items.isNotEmpty)
+          Text(
+            '${items.length} ${items.length == 1 ? 'text' : 'texts'}, ${grouped(words)} words',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+      ],
+    );
     return Scaffold(
       body: wide
           ? Row(
@@ -56,13 +72,24 @@ class _HomePageState extends State<HomePage> {
             )
           : body,
       bottomNavigationBar: wide
-          ? null
-          : NavigationBar(
-              selectedIndex: _page,
-              onDestinationSelected: (i) => setState(() => _page = i),
-              destinations: [
-                for (final p in _pages)
-                  NavigationDestination(icon: Icon(p.$1), selectedIcon: Icon(p.$2), label: p.$3),
+          ? bar
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // The menu below keeps clear of the edge of the screen.
+                MediaQuery.removePadding(context: context, removeBottom: true, child: bar),
+                NavigationBar(
+                  selectedIndex: _page,
+                  onDestinationSelected: (i) => setState(() => _page = i),
+                  destinations: [
+                    for (final p in _pages)
+                      NavigationDestination(
+                        icon: Icon(p.$1),
+                        selectedIcon: Icon(p.$2),
+                        label: p.$3,
+                      ),
+                  ],
+                ),
               ],
             ),
     );

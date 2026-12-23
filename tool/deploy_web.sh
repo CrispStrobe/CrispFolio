@@ -7,7 +7,8 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-(cd app && flutter build web --no-web-resources-cdn)
+(cd app && flutter build web --no-web-resources-cdn \
+  --dart-define=GIT_HASH="$(git rev-parse --short HEAD)")
 
 site=app/build/web
 # Addresses relative to the page, so that the site works in any folder.

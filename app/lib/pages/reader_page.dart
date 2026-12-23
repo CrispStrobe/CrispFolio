@@ -4,14 +4,17 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/notices.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/details.dart';
 import '../parts/goto.dart';
 import '../parts/interlinear_text.dart';
 import '../parts/passage_text.dart';
+import '../parts/reader_bar.dart';
 import '../theme.dart';
 import 'search_page.dart';
+import 'statistics_page.dart';
 import 'translate_page.dart';
 
 /// Opens a text at [ref], or where the reader left it. [query] marks its
@@ -108,6 +111,7 @@ class _ReaderState extends State<_Reader> {
     final ref = widget.ref ?? shelf.places[_info.id];
     _anchor = ref == null ? 0 : _pack.find(ref).firstOrNull ?? 0;
     _current.value = _anchor;
+    if (Shelf.isMachine(_info.id)) _warn();
     if (shelf.beside[_info.id] case final id?) _showBeside(id, save: false);
   }
 
@@ -143,7 +147,23 @@ class _ReaderState extends State<_Reader> {
     if (top != null) _current.value = top;
   }
 
+  /// Places left by a jump, for the way back and forward again.
+  final _earlier = <int>[], _later = <int>[];
+
   void _jump(int passage) {
+    if (passage == _current.value) return;
+    _earlier.add(_current.value);
+    _later.clear();
+    _moveTo(passage);
+  }
+
+  void _return(List<int> from, List<int> to) {
+    if (from.isEmpty) return;
+    to.add(_current.value);
+    _moveTo(from.removeLast());
+  }
+
+  void _moveTo(int passage) {
     setState(() => _anchor = passage);
     if (_scroll.hasClients) _scroll.jumpTo(0);
     _current.value = passage;
@@ -166,11 +186,10 @@ class _ReaderState extends State<_Reader> {
     if (pack != null && !dividedAlike(_pack, pack)) {
       shelf.beside.remove(_info.id);
       if (_info.references != 'bible') return _offerMatching(pack.info);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('${pack.info.title} contains none of these passages')));
+      shelf.notices.say('${pack.info.title} contains none of these passages');
       return;
     }
+    if (pack != null && Shelf.isMachine(pack.info.id)) _warn();
     // Rows change height, so hold on to the passage being read.
     setState(() {
       _anchor = _current.value;
@@ -237,31 +256,15 @@ class _ReaderState extends State<_Reader> {
       ),
     );
     if (match != true || !mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
-    final waiting = messenger.showSnackBar(
-      SnackBar(
-        duration: const Duration(hours: 1),
-        content: ListenableBuilder(
-          listenable: shelf,
-          builder: (_, _) => Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('Matching ${other.title}. You can go on reading.'),
-              const SizedBox(height: 10),
-              LinearProgressIndicator(value: shelf.linking[(_info.id, other.id)]),
-            ],
-          ),
-        ),
-      ),
-    );
     try {
-      final made = await shelf.linkWords(_info.id, other.id);
-      waiting.close();
+      final made = await shelf.notices.during(
+        'Matching ${other.title}. You can go on reading.',
+        shelf.linkWords(_info.id, other.id),
+        progress: () => shelf.linking[(_info.id, other.id)],
+      );
       if (mounted) await _showBeside(made);
     } catch (e) {
-      waiting.close();
-      messenger.showSnackBar(SnackBar(content: Text(explain(e))));
+      shelf.notices.say(explain(e), kind: NoticeKind.error);
     }
   }
 
@@ -276,14 +279,21 @@ class _ReaderState extends State<_Reader> {
 
   Future<void> _linkWords() async {
     final shelf = _shelf!, other = _beside!.info;
-    final messenger = ScaffoldMessenger.of(context);
     try {
       await shelf.linkWords(_info.id, other.id);
       if (mounted && _beside?.info.id == other.id) await _showBeside(other.id, save: false);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(explain(e))));
+      shelf.notices.say(explain(e), kind: NoticeKind.error);
     }
   }
+
+  /// Keeps readers from taking a machine translation for a printed one.
+  void _warn() => WidgetsBinding.instance.addPostFrameCallback(
+    (_) => _shelf!.notices.say(
+      'Translated by a machine, not checked by anyone. Do not quote it.',
+      kind: NoticeKind.warning,
+    ),
+  );
 
   bool get _wide => MediaQuery.sizeOf(context).width >= 1000;
 
@@ -367,26 +377,12 @@ class _ReaderState extends State<_Reader> {
             progress: beside == null ? null : shelf.linking[(_info.id, beside.info.id)],
             onLink: _linkWords,
           ),
-        if (Shelf.isMachine(_info.id) || beside != null && Shelf.isMachine(beside.info.id))
-          const _MachineNote(),
         Expanded(child: list),
       ],
     );
     return Scaffold(
       appBar: AppBar(
-        title: ValueListenableBuilder<int>(
-          valueListenable: _current,
-          builder: (context, passage, _) => TextButton.icon(
-            onPressed: _goTo,
-            iconAlignment: IconAlignment.end,
-            icon: const Icon(Icons.expand_more),
-            label: Text(
-              displayRef(_pack.refs[passage], _info.references),
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-          ),
-        ),
+        title: Text(_info.title, overflow: TextOverflow.ellipsis),
         titleSpacing: 0,
         actions: [
           IconButton(
@@ -432,6 +428,19 @@ class _ReaderState extends State<_Reader> {
           ),
           const SizedBox(width: 8),
         ],
+      ),
+      bottomNavigationBar: ReaderBar(
+        pack: _pack,
+        current: _current,
+        machine: Shelf.isMachine(_info.id) || beside != null && Shelf.isMachine(beside.info.id),
+        onGoTo: _goTo,
+        onJump: _jump,
+        onBack: _earlier.isEmpty ? null : () => _return(_earlier, _later),
+        onForward: _later.isEmpty ? null : () => _return(_later, _earlier),
+        onWarn: _warn,
+        onStatistics: () =>
+            Navigator.of(context)
+                .push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
       ),
       body: _wide
           ? Row(
@@ -708,25 +717,6 @@ class _RowState extends State<_Row> {
           ),
         );
       },
-    );
-  }
-}
-
-/// Keeps readers from taking a machine translation for a printed one.
-class _MachineNote extends StatelessWidget {
-  const _MachineNote();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      width: double.infinity,
-      color: theme.colorScheme.errorContainer,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      child: Text(
-        'Translated by a machine, not checked by anyone. Do not quote it.',
-        style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onErrorContainer),
-      ),
     );
   }
 }

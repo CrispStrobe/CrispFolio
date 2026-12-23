@@ -1,9 +1,12 @@
+import 'dart:async';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:crispfolio/data/build.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/main.dart';
+import 'package:crispfolio/pages/about_page.dart';
 import 'package:crispfolio/parts/hits.dart';
 import 'package:crispfolio/parts/passage_text.dart';
 import 'package:flutter/semantics.dart';
@@ -213,6 +216,72 @@ void main() {
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.textContaining('Continue at John 1:4'), findsOneWidget);
+  });
+
+  for (final size in [phone, desktop]) {
+    testWidgets('the bar leads to the ends of a text and back ($size)', (tester) async {
+      await show(tester, await shelfWith([greek()]), size);
+      await tester.tap(find.text('Title of gnt'));
+      await tester.pumpAndSettle();
+      Future<void> choose(String what) async {
+        if (size == phone) {
+          await tester.tap(find.byTooltip('More places and facts'));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(what));
+        } else {
+          await tester.tap(find.byTooltip(what));
+        }
+        await tester.pumpAndSettle();
+      }
+
+      await choose('To the end');
+      expect(find.text('John 2:1'), findsOneWidget);
+      await tester.tap(find.byTooltip('Back to where you were'));
+      await tester.pumpAndSettle();
+      expect(find.text('John 1:1'), findsOneWidget);
+      await choose('Forward again');
+      expect(find.text('John 2:1'), findsOneWidget);
+    });
+  }
+
+  testWidgets('a message leaves the bar and can be read again', (tester) async {
+    final shelf = await shelfWith([greek()]);
+    await show(tester, shelf, desktop);
+    shelf.notices.say('Hello');
+    await tester.pump();
+    expect(find.text('Hello'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    expect(find.text('Hello'), findsNothing);
+    await tester.tap(find.byTooltip('Earlier messages'));
+    await tester.pumpAndSettle();
+    expect(find.text('Hello'), findsOneWidget);
+  });
+
+  testWidgets('work under way is shown until it ends', (tester) async {
+    final shelf = await shelfWith([greek()]), work = Completer<void>();
+    await show(tester, shelf, phone);
+    final done = shelf.notices.during('Working hard', work.future, progress: () => 0.5);
+    await tester.pump(const Duration(minutes: 1));
+    expect(find.text('Working hard'), findsOneWidget);
+    work.complete();
+    await done;
+    await tester.pumpAndSettle();
+    expect(find.text('Working hard'), findsNothing);
+  });
+
+  testWidgets('the app names its provider', (tester) async {
+    await show(tester, await shelfWith([]), phone);
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('About CrispFolio and Impressum'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.text('About CrispFolio and Impressum'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('70190 Stuttgart'), findsOneWidget);
+    expect(File('pubspec.yaml').readAsStringSync(), contains('version: $appVersion+'));
   });
 
   testWidgets('another edition stands beside the text', (tester) async {
