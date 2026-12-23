@@ -80,6 +80,34 @@ Hebrew 72 %, Greek New Testament 73 %, Septuagint 62 %. `multilingual-e5-base` r
   know a language only from Bibles are offered for Bibles alone: given Plato, they make up
   verses.
 
+## Analysis
+
+`folio_analysis` opens the packages of spaCy pipelines (`.whl`) as they are published and
+computes what spaCy computes; there is no conversion and no server.
+
+```dart
+final pipeline = await SpacyPipeline.open(wheel);
+final words = await pipeline.analyseGently(['Arma', 'virumque', 'cano', '.'],
+    [true, true, false, false]);
+words[1].lemma;           // uir
+words[1].attached?.lemma; // que
+```
+
+- It covers pipelines without a transformer: MultiHashEmbed, floret vectors and
+  MaxoutWindowEncoder; tagger, morphologizer, senter, parser; edit trees, word lists and
+  rules for lemmas; the attribute ruler; the additions of odyCy and LatinCy. Names of
+  persons and places are left out (`skipped`), and anything unknown is refused.
+- The words are ours, so spaCy's tokenizer is not needed. Accents are joined with their
+  letters before a model sees a word. For Latin, words are spelled without length marks and
+  with u and i, as LatinCy does, and -que is cut off; what the pipeline says of it is in
+  `attached`. Lemmas keep the spelling of the pipeline.
+- Compared with spaCy 3.8 on the test sets of Universal Dependencies, in passages of five
+  sentences, all outputs were the same for each word. The tiny pipeline in the tests was
+  made with spaCy for this purpose.
+- Numbers of strings have 64 bits and are kept as two halves, since browsers have no such
+  integers.
+- Words depend on their neighbours, so give whole sentences, some hundred words at a time.
+
 ## References
 
 `bible` (USFM codes; English and German names are understood), `lexicon`
