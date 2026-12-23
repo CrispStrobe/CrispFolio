@@ -1,0 +1,219 @@
+import 'dart:math';
+
+import 'package:folio_core/folio_core.dart';
+import 'package:test/test.dart';
+
+PackInfo info(String id, String language, {String? numbering, String references = 'bible'}) =>
+    PackInfo(
+      id: id,
+      title: id,
+      language: language,
+      licence: Licence.parse('CC0-1.0'),
+      attribution: id,
+      source: 'test',
+      references: references,
+      numbering: numbering,
+    );
+
+/// A pack with one passage for each entry, words divided at spaces.
+Pack pack(PackInfo info, Map<String, String> passages, {Map<int, Map<String, String>>? layers}) {
+  final builder = PackBuilder(info);
+  var n = 0;
+  for (final MapEntry(key: ref, value: text) in passages.entries) {
+    final words = text.split(' ');
+    builder.passage(ref);
+    for (final (i, w) in words.indexed) {
+      builder.token(w, after: i + 1 == words.length ? '' : ' ', layers: layers?[n++] ?? const {});
+    }
+  }
+  return Pack.open(builder.build());
+}
+
+void main() {
+  group('verse numbering', () {
+    final hebrew = info('h', 'hbo'), english = info('e', 'en', numbering: 'eng');
+    final greek = info('g', 'grc', numbering: 'lxx');
+
+    test('psalm titles and moved chapters', () {
+      expect(correspondingRefs('PSA.3.1', english, hebrew), ['PSA.3.2']);
+      expect(correspondingRefs('PSA.3.2', hebrew, english), ['PSA.3.1']);
+      expect(correspondingRefs('MAL.4.1', english, hebrew), ['MAL.3.19']);
+      expect(correspondingRefs('JOL.3.1', hebrew, english), ['JOL.2.28']);
+      expect(correspondingRefs('GEN.1.1', hebrew, english), ['GEN.1.1']);
+    });
+
+    test('Greek psalms, by way of the Hebrew count', () {
+      expect(correspondingRefs('PSA.22.1', greek, hebrew), ['PSA.23.1']);
+      expect(correspondingRefs('PSA.23.1', english, greek), ['PSA.22.1']);
+    });
+  });
+
+  test('some editions mix two ways of counting', () {
+    final mixed = info('m', 'fr', numbering: 'eng;PSA=original'), hebrew = info('h', 'hbo');
+    expect(correspondingRefs('PSA.3.2', mixed, hebrew), ['PSA.3.2']);
+    expect(correspondingRefs('MAL.4.1', mixed, hebrew), ['MAL.3.19']);
+    expect(correspondingRefs('MAL.3.19', hebrew, mixed), ['MAL.4.1']);
+  });
+
+  test('a psalm title printed within the first verse', () {
+    final h = pack(info('h', 'hbo'), {'PSA.3.1': 'title', 'PSA.3.2': 'Lord'});
+    final t = pack(info('t', 'de', numbering: 'eng'), {'PSA.3.1': 'Titel Herr'});
+    expect(alongside(t, 0, h), [0, 1]);
+    expect(alongside(h, 0, t), [0]);
+    expect(alongside(h, 1, t), [0]);
+  });
+
+  group('links', () {
+    test('by Strong’s numbers, with repeated words and articles', () {
+      final s = pack(
+        info('s', 'grc'),
+        {'JHN.1.1': 'ἦν ὁ λόγος καὶ ὁ λόγος'},
+        layers: {
+          for (final (i, n) in ['G2258', 'G3588', 'G3056', 'G2532', 'G3588', 'G3056'].indexed)
+            i: {'strong': n},
+        },
+      );
+      final t = pack(
+        info('t', 'de'),
+        {'JHN.1.1': 'war das Wort und das Wort'},
+        layers: {
+          0: {'strong': 'G2258'},
+          2: {'strong': 'G3056'},
+          3: {'strong': 'G2532'},
+          5: {'strong': 'G3056'},
+        },
+      );
+      expect(
+        [for (final u in interlinear(s, 0, t)) u.translationText(t)],
+        ['war', '', 'das Wort', 'und', '', 'das Wort'],
+      );
+    });
+
+    test('by number, with doubt', () {
+      final s = pack(info('s', 'grc'), {'JHN.1.1': 'ἐν ἀρχῇ ἦν ὁ λόγος'});
+      final t = pack(
+        info('t', 'de'),
+        {'JHN.1.1': 'Im Anfang war das Wort'},
+        layers: {
+          0: {'link:s': '1'},
+          1: {'link:s': '2'},
+          2: {'link:s': '3?'},
+          3: {'link:s': '4 5'},
+          4: {'link:s': '4 5'},
+        },
+      );
+      expect(linked(s, t), isTrue);
+      final units = interlinear(s, 0, t);
+      expect(
+        [for (final u in units) (u.text(s), u.translationText(t), u.sure)],
+        [
+          ('ἐν', 'Im', true),
+          ('ἀρχῇ', 'Anfang', true),
+          ('ἦν', 'war', false),
+          ('ὁ λόγος', 'das Wort', true),
+        ],
+      );
+      // The other way round, too.
+      expect(
+        [for (final u in interlinear(t, 0, s)) u.translationText(s)],
+        ['ἐν', 'ἀρχῇ', 'ἦν', 'ὁ λόγος'],
+      );
+    });
+
+    test('by word, in an edition that adds and respells words', () {
+      final s = pack(info('any', 'grc'), {'JHN.1.1': 'καὶ ἐν ἀρχῆι ἦν λόγος'});
+      final t = pack(
+        info('t', 'en'),
+        {'JHN.1.1': 'In beginning was the Word'},
+        layers: {
+          0: {'link:@grc': wordLink(1, 'Ἐν', 'grc')},
+          1: {'link:@grc': wordLink(2, 'ἀρχῇ', 'grc')},
+          2: {'link:@grc': wordLink(3, 'ἦν', 'grc')},
+          4: {'link:@grc': wordLink(5, 'λόγος', 'grc')},
+        },
+      );
+      expect(
+        [for (final u in interlinear(s, 0, t)) u.translationText(t)],
+        ['', 'In', 'beginning', 'was', 'Word'],
+      );
+      expect(unlinkedWords(s, 0, t), [3]);
+    });
+
+    test('links are no layer to search in', () {
+      final t = pack(
+        info('t', 'de'),
+        {'JHN.1.1': 'Wort'},
+        layers: {
+          0: {'link:s': '1'},
+        },
+      );
+      expect(t.searchLayers, isNot(contains('link:s')));
+      expect(Pack.open(PackBuilder.from(t).build()).layer('link:s')!.value(0), '1');
+    });
+  });
+
+  test('transliteration', () {
+    expect(transliterate('Ἐν ἀρχῇ ἦν ὁ λόγος', 'grc'), 'En archē ēn ho logos');
+    expect(transliterate('υἱός', 'grc'), 'huios');
+    expect(transliterate('ἄγγελος', 'grc'), 'angelos');
+    expect(transliterate('αὐτοῦ', 'grc'), 'autou');
+    expect(transliterate('الرَّحْمَٰنِ', 'ar'), 'ar-raḥmāni');
+    expect(transliterate('الْحَمْدُ', 'ar'), 'al-ḥamdu');
+    expect(transliterate('بِسْمِ اللَّهِ', 'ar'), 'bismi allāhi');
+    expect(transliterate('لِلَّهِ', 'ar'), 'lillāhi');
+    expect(transliterate('اهْدِنَا', 'ar'), 'ihdinā');
+    expect(transliterate('وَالْأَرْضِ', 'ar'), 'wal-ʾarḍi');
+    expect(transliterate('الضَّالِّينَ', 'ar'), 'aḍ-ḍāllīna');
+    expect(transliterate('כל', 'hbo'), isNull);
+  });
+
+  group('the word aligner', () {
+    // A small language with a different word order and an article.
+    final random = Random(3);
+    final nouns = {for (var i = 0; i < 40; i++) 'n$i': 'N$i'};
+    final verbs = {for (var i = 0; i < 25; i++) 'v$i': 'V$i'};
+    String any(Iterable<String> of) => of.elementAt(random.nextInt(of.length));
+    final source = <String, String>{}, target = <String, String>{};
+    final truth = <List<String>>[];
+    for (var i = 0; i < 400; i++) {
+      final a = any(nouns.keys), v = any(verbs.keys), b = any(nouns.keys);
+      source['GEN.${i ~/ 20 + 1}.${i % 20 + 1}'] = '$a $b $v';
+      target['GEN.${i ~/ 20 + 1}.${i % 20 + 1}'] = 'the ${nouns[a]} ${verbs[v]} the ${nouns[b]}';
+      truth.add(['1', '1', '3', '2', '2']);
+    }
+
+    test('finds the words, and gives articles to their nouns', () {
+      final s = pack(info('s', 'la'), source), t = pack(info('t', 'en'), target);
+      final aligner = TextAligner(s, t);
+      final steps = aligner.run().toList();
+      expect(steps, everyElement(inInclusiveRange(0, 1)));
+      final links = [for (final l in aligner.links) l.replaceAll('?', '')];
+      final wanted = truth.expand((l) => l).toList();
+      final right = [for (var i = 0; i < wanted.length; i++) wanted[i] == links[i] ? 1 : 0];
+      expect(right.reduce((a, b) => a + b) / wanted.length, greaterThan(0.95));
+    });
+
+    test('learns a short text from a longer one', () {
+      final refs = source.keys.take(3).toList();
+      final s = pack(info('s', 'la'), {for (final r in refs) r: source[r]!});
+      final t = pack(info('t', 'en'), {for (final r in refs) r: target[r]!});
+      final aligner = TextAligner(
+        s,
+        t,
+        helpers: [
+          (source: pack(info('hs', 'la'), source), translation: pack(info('ht', 'en'), target)),
+        ],
+      );
+      aligner.run().forEach((_) {});
+      expect([
+        for (final l in aligner.links) l.replaceAll('?', ''),
+      ], truth.take(3).expand((l) => l).toList());
+    });
+
+    test('says so when the texts share no passages', () {
+      final s = pack(info('s', 'la'), {'GEN.1.1': 'a'});
+      final t = pack(info('t', 'en'), {'EXO.1.1': 'b'});
+      expect(() => TextAligner(s, t), throwsFormatException);
+    });
+  });
+}

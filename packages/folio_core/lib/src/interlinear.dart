@@ -1,0 +1,111 @@
+import 'links.dart';
+import 'numbering.dart';
+import 'pack.dart';
+import 'transliterate.dart';
+
+/// One column of an interlinear text: a word of the source, or a few that are
+/// rendered together, with everything that stands below it.
+class InterlinearUnit {
+  InterlinearUnit._(this.from, this.to, this.words, this.sure);
+
+  /// Tokens of the source; [to] is exclusive.
+  final int from, to;
+
+  /// Tokens of the translation that render it, in their order. Empty if the
+  /// translation leaves it out.
+  final List<int> words;
+
+  /// False if a program linked them and was in doubt.
+  final bool sure;
+
+  /// The words of the source as printed, with punctuation.
+  String text(Pack source) => source.text(from, to);
+
+  /// What the source's own glosses say, part by part.
+  String? gloss(Pack source) => _join(source, 'gloss', '-');
+
+  String? lemma(Pack source) => _join(source, 'lemma', ' + ');
+
+  /// Latin letters for the word, from the edition or by rule.
+  String? transliteration(Pack source) {
+    final given = _join(source, 'translit', '');
+    if (given != null) return given;
+    final layer = source.layer('text')!, after = source.layer('after')!;
+    final out = StringBuffer();
+    for (var t = from; t < to; t++) {
+      out
+        ..write(layer.value(t))
+        ..write(after.value(t).isEmpty || t + 1 == to ? '' : ' ');
+    }
+    return transliterate(out.toString(), source.info.language);
+  }
+
+  String? _join(Pack source, String name, String within) {
+    final layer = source.layer(name);
+    if (layer == null) return null;
+    final after = source.layer('after')!;
+    final out = StringBuffer();
+    for (var t = from; t < to; t++) {
+      final value = layer.value(t);
+      if (value.isEmpty) continue;
+      if (out.isNotEmpty) out.write(after.value(t - 1).isEmpty ? within : ' ');
+      out.write(value);
+    }
+    return out.isEmpty ? null : out.toString();
+  }
+
+  /// The words of [translation], with `…` where others stand between them.
+  String translationText(Pack translation) {
+    final out = StringBuffer();
+    final layer = translation.layer('text')!, after = translation.layer('after')!;
+    for (final (i, w) in words.indexed) {
+      if (i > 0) {
+        final joined = words[i - 1] + 1 == w;
+        out.write(joined ? (after.value(w - 1).isEmpty ? '' : ' ') : ' … ');
+      }
+      out.write(layer.value(w));
+    }
+    return out.toString();
+  }
+}
+
+/// Divides [passage] of [source] into columns. With a [translation] whose
+/// words are linked to the source, words that are rendered together share one.
+List<InterlinearUnit> interlinear(Pack source, int passage, [Pack? translation]) {
+  final byToken = <int, Set<int>>{};
+  final doubtful = <int>{};
+  if (translation != null) {
+    for (final l in linksOf(source, passage, translation)) {
+      byToken.putIfAbsent(l.source, () => {}).add(l.word);
+      if (!l.sure) doubtful.add(l.word);
+    }
+  }
+  final units = <InterlinearUnit>[];
+  final shown = <int>{};
+  for (var t = source.start(passage); t < source.end(passage);) {
+    var to = source.writtenWord(t).$2;
+    final words = {for (var i = t; i < to; i++) ...?byToken[i]};
+    while (to < source.end(passage) && words.isNotEmpty) {
+      final next = source.writtenWord(to).$2;
+      final more = {for (var i = to; i < next; i++) ...?byToken[i]};
+      if (more.length != words.length || !more.containsAll(words)) break;
+      to = next;
+    }
+    // A word that renders several words of the source stands below the first.
+    final mine = words.where(shown.add).toList()..sort();
+    units.add(InterlinearUnit._(t, to, mine, !mine.any(doubtful.contains)));
+    t = to;
+  }
+  return units;
+}
+
+/// Words of [translation] in the passages alongside [passage] that no word of
+/// the source accounts for.
+List<int> unlinkedWords(Pack source, int passage, Pack translation) {
+  final linked = {for (final l in linksOf(source, passage, translation)) l.word};
+  return [
+    for (final p in alongside(source, passage, translation))
+      for (var t = translation.start(p); t < translation.end(p); t++)
+        if (!linked.contains(t)) t,
+  ];
+}

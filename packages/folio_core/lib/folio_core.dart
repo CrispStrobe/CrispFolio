@@ -1,13 +1,19 @@
 /// Texts, references, folding, packs and search. Pure Dart, no `dart:io`.
 library;
 
+export 'src/align.dart';
+export 'src/align_texts.dart';
 export 'src/fold.dart';
+export 'src/interlinear.dart';
 export 'src/licence.dart';
+export 'src/links.dart';
 export 'src/morphology.dart';
+export 'src/numbering.dart';
 export 'src/pack.dart';
 export 'src/query.dart';
 export 'src/quote.dart';
 export 'src/refs.dart';
 export 'src/similar.dart' show similar;
+export 'src/transliterate.dart';
 export 'src/unicode.dart';
 export 'src/words.dart';

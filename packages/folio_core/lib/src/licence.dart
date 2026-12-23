@@ -31,6 +31,8 @@ class Licence {
     Licence('CC-BY-SA-4.0', Distribution.download, shareAlike: true),
     Licence('CC-BY-NC-4.0', Distribution.download, nonCommercial: true),
     Licence('CC-BY-NC-SA-4.0', Distribution.download, shareAlike: true, nonCommercial: true),
+    // Unchanged, with credit to QuranEnc.com and the version.
+    Licence('LicenseRef-QuranEnc', Distribution.download),
     Licence('LicenseRef-Unknown', Distribution.live),
   ];
 

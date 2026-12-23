@@ -10,6 +10,7 @@ import 'library.dart';
 const importFormats = {
   'tei': 'TEI XML',
   'tustep': 'TUSTEP',
+  'usfm': 'USFM (Bible)',
   'openiti': 'OpenITI mARkdown',
   'text': 'Plain text',
 };
@@ -45,6 +46,7 @@ ImportResult importText(
       entities: characters,
       codes: codes == null ? null : TustepCodes.parse(codes),
     ),
+    'usfm' => importUsfm([source], _bible(info, source)),
     'openiti' => importOpenIti(source, info),
     'text' => importPlain(source, info),
     _ => throw UserError('Unknown format "$format"'),
@@ -57,6 +59,7 @@ ImportResult importText(
 /// apart by its codes.
 String guessFormat(String source) {
   if (source.startsWith('######OpenITI#')) return 'openiti';
+  if (RegExp(r'^\uFEFF?\s*\\id\s+[A-Z0-9]{3}').hasMatch(source)) return 'usfm';
   if (source.startsWith('^TUSTEP[X]:')) return 'tustep';
   final tustep = RegExp(
     r'%[/\\:<>()?]+[A-Za-z]|#[A-Za-z/]\+[^#]*#[A-Za-z/]-|&!?[xX]{1,2}\d',
@@ -64,3 +67,10 @@ String guessFormat(String source) {
   if (tustep) return 'tustep';
   return RegExp(r'<TEI[\s>.]|<text[\s>]').hasMatch(source) ? 'tei' : 'text';
 }
+
+/// A user need not know how a Bible counts its verses: its psalms show it.
+PackInfo _bible(PackInfo info, String source) => PackInfo.fromJson({
+  ...info.toJson(),
+  'references': 'bible',
+  'numbering': ?guessNumbering([source], info.language),
+});

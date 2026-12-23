@@ -6,7 +6,7 @@ import 'package:folio_core/folio_core.dart';
 import 'library.dart';
 
 /// Packs stored as `<id>.folio` in one folder.
-class FolderLibrary implements Library {
+class FolderLibrary implements WritableLibrary {
   FolderLibrary(this.folder);
 
   /// `$FOLIO_HOME`, or `.crispfolio` in the home folder.
@@ -57,6 +57,9 @@ class FolderLibrary implements Library {
     }
     return _open[id] = Pack.open(await file.readAsBytes());
   }
+
+  @override
+  Future<void> store(Uint8List bytes) async => save(PackInfo.peek(bytes)!.id, bytes);
 
   /// Stores a pack. It appears complete or not at all.
   void save(String id, Uint8List bytes) {

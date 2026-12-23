@@ -1,33 +1,60 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
+import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'biblical.dart';
 import 'islamicate.dart';
 import 'lexicon.dart';
 import 'report.dart';
+import 'translations.dart';
+import 'usfm.dart';
 
-/// Loads the text at an address. The caller decides how: network, cache, file.
-typedef Fetch = Future<String> Function(Uri address);
+/// Loads the file at an address. The caller decides how: network, cache, disk.
+typedef Fetch = Future<Uint8List> Function(Uri address);
+
+class _Loader {
+  _Loader(this._fetch);
+
+  final Fetch _fetch;
+
+  Future<String> call(Uri address) async => utf8.decode(await _fetch(address));
+
+  /// The files of a ZIP archive whose names end in [ending], sorted by name.
+  Future<List<String>> zip(Uri address, String ending) async {
+    final files = ZipDecoder()
+        .decodeBytes(await _fetch(address))
+        .files
+        .where((f) => f.isFile && f.name.endsWith(ending))
+        .toList();
+    files.sort((a, b) => a.name.compareTo(b.name));
+    return [for (final f in files) utf8.decode(f.content)];
+  }
+}
 
 /// A text the tools can download and turn into a pack.
 class CatalogueEntry {
-  CatalogueEntry(this.megabytes, this.info, this._build);
+  CatalogueEntry(this.megabytes, this.info, this._build, {this.closedToBrowsers = false});
 
   /// Rough size of the download.
   final int megabytes;
 
+  /// Whether the publisher's server refuses requests from web pages. The web
+  /// app then needs a finished pack beside it, which the licence must allow.
+  final bool closedToBrowsers;
+
   /// Creates a fresh description, because each build records its own revision.
   final PackInfo Function() info;
-  final Future<ImportResult> Function(PackInfo info, Fetch fetch) _build;
+  final Future<ImportResult> Function(PackInfo info, _Loader fetch) _build;
 
-  Future<ImportResult> build(Fetch fetch) => _build(info(), fetch);
+  Future<ImportResult> build(Fetch fetch) => _build(info(), _Loader(fetch));
 }
 
 Uri _raw(String path) => Uri.parse('https://raw.githubusercontent.com/$path');
 
 /// Runs [load] on [items], a few at a time, and keeps their order.
-Future<List<String>> _all(Iterable<Uri> items, Fetch load) async {
+Future<List<String>> _all(Iterable<Uri> items, _Loader load) async {
   final list = items.toList();
   final out = List.filled(list.length, '');
   var next = 0;
@@ -178,6 +205,8 @@ final List<CatalogueEntry> catalogue = [
           'Morphology: QuantForgeSoftware/lxx with Morpheus, CC BY-SA 4.0',
       source: 'https://github.com/nathans/lxx-swete',
       references: 'bible',
+      // Found by comparing the length of every chapter with the usual ways.
+      numbering: 'lxx;GEN,EXO,LEV,NUM,DEU,2SA,2KI,1CH,2CH,HOS,MIC,JOL,ZEC,MAL,EZK,ISA,DAN=eng',
       notes: const [
         'Morphology is automatic and not checked by hand; `guess:yes` finds words without an analysis of their own.',
         'The text has remaining recognition errors.',
@@ -272,6 +301,7 @@ final List<CatalogueEntry> catalogue = [
           'Mission Mutual, adapted from Tyndale Open Study Notes © 2023 Tyndale House Publishers, CC BY-SA 4.0',
       source: 'https://github.com/BibleAquifer/AquiferOpenStudyNotes',
       references: 'commentary',
+      numbering: 'eng',
     ),
     (info, fetch) =>
         _aquifer(info, fetch, 'AquiferOpenStudyNotes', [for (var i = 1; i <= 66; i++) _two(i)]),
@@ -319,7 +349,160 @@ final List<CatalogueEntry> catalogue = [
       info,
     ),
   ),
+  CatalogueEntry(
+    86,
+    () => PackInfo(
+      id: 'bsb',
+      title: 'Berean Standard Bible',
+      edition: 'With the translation tables, which link every word to the Hebrew and Greek',
+      language: 'en',
+      licence: Licence.parse('LicenseRef-Public-Domain'),
+      attribution:
+          'The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, '
+          'Discovery Bible, unfoldingWord, Bible Aquifer, OpenBible.com, and the Berean Bible '
+          'Translation Committee. Dedicated to the public domain',
+      source: 'https://bereanbible.com',
+      references: 'bible',
+      numbering: 'eng',
+      notes: const [
+        'Words added for clarity can be found with `supplied:yes`.',
+        'The translation follows its own choice of Greek readings, so a few words have no '
+            'counterpart in other editions.',
+      ],
+    ),
+    (info, fetch) async => importBerean(
+      const LineSplitter().convert(
+        await fetch(Uri.parse('https://bereanbible.com/bsb_tables.tsv')),
+      ),
+      info,
+    ),
+    closedToBrowsers: true,
+  ),
+  _bible(
+    'luther',
+    'deu1912',
+    'Lutherbibel',
+    'Revision von 1912, mit den Nummern von Strong',
+    'de',
+    'eng',
+    strongs: true,
+  ),
+  _bible('elberfelder', 'deuelo', 'Elberfelder Bibel', 'Unrevidierte Fassung', 'de', 'eng'),
+  _bible(
+    'kautzsch',
+    'deutkw',
+    'Textbibel',
+    'E. Kautzsch (Altes Testament), C. Weizsäcker (Neues Testament)',
+    'de',
+    null,
+  ),
+  _bible(
+    'kjv',
+    'eng-kjv',
+    'King James Version',
+    'With Apocrypha and Strong’s numbers',
+    'en',
+    'eng',
+    strongs: true,
+  ),
+  _bible('ylt', 'engylt', 'Young’s Literal Translation', null, 'en', 'eng'),
+  _bible('douay', 'engDRA', 'Douay-Rheims Bible', 'Challoner revision', 'en', 'vul'),
+  _bible('vulgata', 'latVUC', 'Biblia Sacra Vulgata', 'Clementina', 'la', 'vul'),
+  _bible('brenton', 'eng-Brenton', 'The Septuagint in English', 'L. C. L. Brenton', 'en', _greek),
+  _bible('segond', 'fraLSG', 'La Sainte Bible', 'Louis Segond, 1910', 'fr', _segond),
+  _bible(
+    'reina-valera',
+    'spaRV1909',
+    'La Santa Biblia',
+    'Reina-Valera 1909, con los números de Strong',
+    'es',
+    'eng',
+    strongs: true,
+  ),
+  _bible('vandyck', 'arb-vd', 'الكتاب المقدس', 'Smith and Van Dyck', 'ar', 'eng'),
+  _bible('persian-bible', 'pesOPV', 'کتاب مقدس', 'Old Persian Version', 'fa', 'eng'),
+  CatalogueEntry(
+    2,
+    () => PackInfo(
+      id: 'quran',
+      title: 'القرآن الكريم',
+      edition: 'Tanzil, simple text with vowel signs',
+      language: 'ar',
+      licence: Licence.parse('CC-BY-3.0'),
+      attribution: 'Tanzil Quran Text, © 2007-2021 Tanzil Project, CC BY 3.0, https://tanzil.net',
+      source: 'https://quran-json.risanb.com/text/simple/',
+      references: 'plain',
+      notes: const ['The text may be passed on only unchanged and with a link to tanzil.net.'],
+    ),
+    (info, fetch) async => importQuran(await fetch(_quran('text/simple')), info),
+  ),
+  _koran('pickthall', 'en-pickthall', 'The Meaning of the Glorious Koran', 'Marmaduke Pickthall'),
+  _koran('rodwell', 'en-rodwell', 'The Koran', 'J. M. Rodwell'),
+  CatalogueEntry(
+    2,
+    () => PackInfo(
+      id: 'bubenheim',
+      title: 'Der edle Qur’an',
+      author: 'Frank Bubenheim, Nadeem Elyas',
+      language: 'de',
+      licence: Licence.parse('LicenseRef-QuranEnc'),
+      attribution: 'QuranEnc.com, translation of Frank Bubenheim and Dr. Nadeem Elyas',
+      source: 'https://quranenc.com/en/browse/german_bubenheim',
+      notes: const ['May be passed on only unchanged and with credit to QuranEnc.com.'],
+    ),
+    (info, fetch) async => importQuran(await fetch(_quran('translations/de-bubenheim')), info),
+  ),
 ];
+
+Uri _quran(String path) => Uri.parse('https://quran-json.risanb.com/$path/quran.json');
+
+CatalogueEntry _koran(String id, String file, String title, String author) => CatalogueEntry(
+  1,
+  () => PackInfo(
+    id: id,
+    title: title,
+    author: author,
+    language: 'en',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution: 'Public domain, from risan/quran-json',
+    source: 'https://quran-json.risanb.com/translations/$file/',
+  ),
+  (info, fetch) async => importQuran(await fetch(_quran('translations/$file')), info),
+);
+
+/// Found by comparing the length of every chapter with the usual ways.
+const _segond = 'eng;PSA,HOS,LEV,SNG,NAM,2CO,ISA,MIC,JON,EZK,EXO,ECC,ACT=original;1SA,1KI=vul';
+const _greek = 'original;EXO,JOS,1SA,1KI,EZR,PSA,PRO,ISA,JER,ESG,DAG=lxx;JDT,1ES,LJE,TOB,WIS=eng';
+
+/// A Bible in the public domain from eBible.org.
+CatalogueEntry _bible(
+  String id,
+  String file,
+  String title,
+  String? edition,
+  String language,
+  String? numbering, {
+  bool strongs = false,
+}) => CatalogueEntry(
+  3,
+  () => PackInfo(
+    id: id,
+    title: title,
+    edition: edition,
+    language: language,
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution: 'Public domain, from eBible.org',
+    source: 'https://ebible.org/details.php?id=$file',
+    references: 'bible',
+    numbering: numbering,
+  ),
+  (info, fetch) async => importUsfm(
+    await fetch.zip(Uri.parse('https://ebible.org/Scriptures/${file}_usfm.zip'), '.usfm'),
+    info,
+    strongs: strongs,
+  ),
+  closedToBrowsers: true,
+);
 
 CatalogueEntry _stepLexicon(
   int megabytes,
@@ -350,7 +533,7 @@ Map<String, Object?> _object(String json) => jsonDecode(json) as Map<String, Obj
 
 Future<ImportResult> _aquifer(
   PackInfo info,
-  Fetch fetch,
+  _Loader fetch,
   String repository,
   List<String> files,
 ) async {

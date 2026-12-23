@@ -94,3 +94,8 @@ TextStyle readingStyle(BuildContext context, String language, double size) {
     color: Theme.of(context).colorScheme.onSurface,
   );
 }
+
+/// Behind words that a search found.
+Color markColor(BuildContext context) => Theme.of(context).brightness == Brightness.light
+    ? const Color(0xFFFFE58A)
+    : const Color(0xFF665312);

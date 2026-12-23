@@ -7,6 +7,7 @@ import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/details.dart';
 import '../parts/goto.dart';
+import '../parts/interlinear_text.dart';
 import '../parts/passage_text.dart';
 import '../theme.dart';
 import 'search_page.dart';
@@ -174,6 +175,52 @@ class _ReaderState extends State<_Reader> {
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
+  /// Words of the other text that belong to the selected one.
+  (Pack, Set<int>)? get _counterparts {
+    final word = _detail?.word, beside = _beside;
+    if (word == null || beside == null || !linked(_pack, beside)) return null;
+    final (pack, from, to) = word;
+    bool chosen(int token) => token >= from && token < to;
+    if (identical(pack, _pack)) {
+      final links = linksOf(_pack, _pack.passageOf(from), beside);
+      return (
+        beside,
+        {
+          for (final l in links)
+            if (chosen(l.source)) l.word,
+        },
+      );
+    }
+    return (
+      _pack,
+      {
+        for (final p in alongside(beside, beside.passageOf(from), _pack))
+          for (final l in linksOf(_pack, p, beside))
+            if (chosen(l.word)) l.source,
+      },
+    );
+  }
+
+  void _toggleInterlinear() {
+    final shelf = _shelf!;
+    if (!shelf.interlinear.remove(_info.id)) shelf.interlinear.add(_info.id);
+    // Rows change height, so hold on to the passage being read.
+    setState(() => _anchor = _current.value);
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+    shelf.saveSettings();
+  }
+
+  Future<void> _linkWords() async {
+    final shelf = _shelf!, other = _beside!.info;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await shelf.linkWords(_info.id, other.id);
+      if (mounted && _beside?.info.id == other.id) await _showBeside(other.id, save: false);
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(explain(e))));
+    }
+  }
+
   bool get _wide => MediaQuery.sizeOf(context).width >= 1000;
 
   void _show(Detail detail) {
@@ -215,6 +262,9 @@ class _ReaderState extends State<_Reader> {
       for (final p in shelf.packs)
         if (p.id != _info.id && p.references == _info.references) p,
     ];
+    final interlinear = shelf.interlinear.contains(_info.id);
+    final beside = _beside;
+    final counterparts = _counterparts;
     final list = NotificationListener<ScrollEndNotification>(
       onNotification: (_) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -230,16 +280,31 @@ class _ReaderState extends State<_Reader> {
           controller: _scroll,
           center: _anchorKey,
           slivers: [
-            SliverList.builder(itemCount: _anchor, itemBuilder: (_, i) => _row(_anchor - 1 - i)),
+            SliverList.builder(
+              itemCount: _anchor,
+              itemBuilder: (_, i) => _row(_anchor - 1 - i, counterparts),
+            ),
             SliverList.builder(
               key: _anchorKey,
               itemCount: _pack.passageCount - _anchor,
-              itemBuilder: (_, i) => _row(_anchor + i),
+              itemBuilder: (_, i) => _row(_anchor + i, counterparts),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 80)),
           ],
         ),
       ),
+    );
+    final page = Column(
+      children: [
+        if (interlinear)
+          _InterlinearBar(
+            pack: _pack,
+            beside: beside,
+            progress: beside == null ? null : shelf.linking[(_info.id, beside.info.id)],
+            onLink: _linkWords,
+          ),
+        Expanded(child: list),
+      ],
     );
     return Scaffold(
       appBar: AppBar(
@@ -258,6 +323,13 @@ class _ReaderState extends State<_Reader> {
         ),
         titleSpacing: 0,
         actions: [
+          IconButton(
+            tooltip: 'Word by word',
+            isSelected: interlinear,
+            icon: const Icon(Icons.table_rows_outlined),
+            selectedIcon: Icon(Icons.table_rows, color: Theme.of(context).colorScheme.primary),
+            onPressed: _toggleInterlinear,
+          ),
           if (others.isNotEmpty)
             PopupMenuButton<String>(
               tooltip: 'Show another text beside this one',
@@ -297,7 +369,7 @@ class _ReaderState extends State<_Reader> {
       body: _wide
           ? Row(
               children: [
-                Expanded(child: list),
+                Expanded(child: page),
                 const VerticalDivider(),
                 SizedBox(
                   width: 400,
@@ -322,11 +394,11 @@ class _ReaderState extends State<_Reader> {
                 ),
               ],
             )
-          : list,
+          : page,
     );
   }
 
-  Widget _row(int passage) => _Row(
+  Widget _row(int passage, (Pack, Set<int>)? counterparts) => _Row(
     key: ValueKey(passage),
     rows: _rows,
     pack: _pack,
@@ -334,6 +406,7 @@ class _ReaderState extends State<_Reader> {
     beside: _beside,
     marked: _marked[passage] ?? const [],
     selected: _detail?.word,
+    counterparts: counterparts,
     active: _detail?.passage == passage && _detail?.word == null,
     onWord: (pack, token) => _show(Detail.word(pack, token)),
     onPassage: () => _show(Detail.passage(_pack, passage)),
@@ -350,6 +423,7 @@ class _Row extends StatefulWidget {
     required this.beside,
     required this.marked,
     required this.selected,
+    required this.counterparts,
     required this.active,
     required this.onWord,
     required this.onPassage,
@@ -361,6 +435,7 @@ class _Row extends StatefulWidget {
   final Pack? beside;
   final List<Span> marked;
   final (Pack, int, int)? selected;
+  final (Pack, Set<int>)? counterparts;
   final bool active;
   final void Function(Pack pack, int token) onWord;
   final VoidCallback onPassage;
@@ -387,14 +462,40 @@ class _RowState extends State<_Row> {
     return dot < 0 ? null : ref.substring(0, dot);
   }
 
+  Set<int> _counterparts(Pack pack) =>
+      identical(widget.counterparts?.$1, pack) ? widget.counterparts!.$2 : const {};
+
+  (int, int)? _selected(Pack pack) => switch (widget.selected) {
+    (final p, final from, final to) when identical(p, pack) => (from, to),
+    _ => null,
+  };
+
   Widget _text(BuildContext context, Pack pack, int passage, {bool main = false}) {
-    final size = ShelfScope.of(context).textSize;
+    final shelf = ShelfScope.of(context);
+    final size = shelf.textSize;
+    if (main && shelf.interlinear.contains(pack.info.id)) {
+      final beside = widget.beside;
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 14),
+        child: InterlinearText(
+          pack: pack,
+          passage: passage,
+          size: size,
+          translation: beside != null && linked(pack, beside) ? beside : null,
+          transliteration: shelf.showTransliteration,
+          glosses: shelf.showGlosses,
+          marked: widget.marked,
+          selected: _selected(pack),
+          counterparts: _counterparts(pack),
+          onWord: (token) => widget.onWord(pack, token),
+        ),
+      );
+    }
     final (:from, :to) = (from: pack.start(passage), to: pack.end(passage));
     final heading = pack
         .annotationsOf(passage)
         .any((a) => a.type == 'head' && a.end == to && a.end > a.start);
     final style = readingStyle(context, pack.info.language, main ? size : size * 0.92);
-    final selected = widget.selected;
     return PassageText(
       pack: pack,
       from: from,
@@ -402,9 +503,8 @@ class _RowState extends State<_Row> {
       lead: pack.lead(passage),
       style: heading ? style.copyWith(fontSize: style.fontSize! * 1.2) : style,
       marked: main ? widget.marked : const [],
-      selected: selected != null && identical(selected.$1, pack)
-          ? (selected.$2, selected.$3)
-          : null,
+      selected: _selected(pack),
+      counterparts: _counterparts(pack),
       onWord: (token) => widget.onWord(pack, token),
     );
   }
@@ -423,7 +523,8 @@ class _RowState extends State<_Row> {
         if (a.type == 'head' && a.end == a.start) a.data['text'] ?? '',
     ];
     final marks = notes.any((a) => a.type != 'head' && a.type != 'milestone');
-    final other = beside?.find(ref) ?? const <int>[];
+    final other = beside == null ? const <int>[] : alongside(pack, widget.passage, beside);
+    final interlinear = ShelfScope.of(context).interlinear.contains(pack.info.id);
     final direction = pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
 
     // The number stands on the first line, however high the script makes it.
@@ -467,7 +568,7 @@ class _RowState extends State<_Row> {
 
     return LayoutBuilder(
       builder: (context, box) {
-        final columns = beside != null && box.maxWidth >= 640;
+        final columns = beside != null && !interlinear && box.maxWidth >= 640;
         final main = _text(context, pack, widget.passage, main: true);
         final second = [for (final p in other) _text(context, beside!, p)];
         final Widget body;
@@ -540,6 +641,84 @@ class _RowState extends State<_Row> {
           ),
         );
       },
+    );
+  }
+}
+
+/// What stands below the words, and the way to link a translation to them.
+class _InterlinearBar extends StatelessWidget {
+  const _InterlinearBar({
+    required this.pack,
+    required this.beside,
+    required this.progress,
+    required this.onLink,
+  });
+
+  final Pack pack;
+  final Pack? beside;
+
+  /// Share of the linking that is done, while it runs.
+  final double? progress;
+  final VoidCallback onLink;
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
+    final theme = Theme.of(context);
+    final first = pack.start(0);
+    final latin =
+        pack.layerNames.contains('translit') ||
+        (pack.tokenCount > 0 &&
+            transliterate(pack.layer('text')!.value(first), pack.info.language) != null);
+    final glosses = pack.layerNames.contains('gloss');
+    final other = beside;
+    final isLinked = other != null && linked(pack, other);
+    final hint = switch (other) {
+      null when !glosses =>
+        'This text has no glosses. Choose a translation beside it to see it below the words.',
+      final o? when !isLinked && progress == null =>
+        'The words of ${o.info.title} are not linked to this text yet.',
+      final o? when !isLinked =>
+        'Linking the words of ${o.info.title}: ${(progress! * 100).floor()} %',
+      _ => null,
+    };
+    if (!latin && !glosses && hint == null) return const SizedBox.shrink();
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: theme.dividerTheme.color!)),
+      ),
+      child: Wrap(
+        spacing: 10,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          if (latin)
+            FilterChip(
+              label: const Text('Transliteration'),
+              selected: shelf.showTransliteration,
+              onSelected: (v) {
+                shelf.showTransliteration = v;
+                shelf.saveSettings();
+              },
+            ),
+          if (glosses)
+            FilterChip(
+              label: const Text('Glosses'),
+              selected: shelf.showGlosses,
+              onSelected: (v) {
+                shelf.showGlosses = v;
+                shelf.saveSettings();
+              },
+            ),
+          if (hint != null) Text(hint, style: theme.textTheme.bodyMedium),
+          if (other != null && !isLinked)
+            progress == null
+                ? FilledButton.tonal(onPressed: onLink, child: const Text('Link the words'))
+                : SizedBox(width: 160, child: LinearProgressIndicator(value: progress)),
+        ],
+      ),
     );
   }
 }

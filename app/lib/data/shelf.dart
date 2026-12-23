@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'build.dart' as build;
 import 'storage.dart';
 
+typedef Linker = Future<Uint8List> Function(build.LinkJob job, void Function(double) onProgress);
 typedef Downloader = Future<build.Built> Function(String id, void Function(int bytes) onBytes);
 
 /// An installed text as the library lists it.
@@ -46,11 +47,14 @@ class ShelfItem {
 }
 
 /// The user's texts and settings.
-class Shelf extends ChangeNotifier implements Library {
-  Shelf(this._storage, {Downloader? downloader}) : _download = downloader ?? build.downloadPack;
+class Shelf extends ChangeNotifier implements WritableLibrary {
+  Shelf(this._storage, {Downloader? downloader, Linker? linker})
+    : _download = downloader ?? build.downloadPack,
+      _link = linker ?? build.linkWords;
 
   final Storage _storage;
   final Downloader _download;
+  final Linker _link;
   final _open = <String, Future<Pack>>{};
 
   List<ShelfItem> items = [];
@@ -67,6 +71,15 @@ class Shelf extends ChangeNotifier implements Library {
   /// The text shown beside another one.
   Map<String, String> beside = {};
 
+  /// Texts shown word by word, with the meaning below each word.
+  Set<String> interlinear = {};
+
+  /// What stands below each word there, besides the translation.
+  bool showTransliteration = true, showGlosses = true;
+
+  /// How much is done, for translations whose words are being linked.
+  final linking = <(String, String), double>{};
+
   @override
   List<PackInfo> get packs => [for (final i in items) i.info];
 
@@ -81,6 +94,9 @@ class Shelf extends ChangeNotifier implements Library {
       textSize = (s['textSize'] as num?)?.toDouble() ?? textSize;
       places = {...?(s['places'] as Json?)?.cast()};
       beside = {...?(s['beside'] as Json?)?.cast()};
+      interlinear = {...?(s['interlinear'] as List?)?.cast()};
+      showTransliteration = s['transliteration'] as bool? ?? true;
+      showGlosses = s['glosses'] as bool? ?? true;
     }
     notifyListeners();
   }
@@ -104,6 +120,9 @@ class Shelf extends ChangeNotifier implements Library {
       'textSize': textSize,
       'places': places,
       'beside': beside,
+      'interlinear': [...interlinear],
+      'transliteration': showTransliteration,
+      'glosses': showGlosses,
     });
   }
 
@@ -139,16 +158,49 @@ class Shelf extends ChangeNotifier implements Library {
     }
   }
 
+  /// Works out which words of [translation] render which of [source].
+  Future<void> linkWords(String source, String translation) async {
+    final key = (source, translation);
+    if (linking.containsKey(key)) return;
+    linking[key] = 0;
+    notifyListeners();
+    try {
+      final helpers = await alignmentHelpers(this, await open(source), await open(translation));
+      final bytes = await _link(
+        (
+          source: await _bytes(source),
+          translation: await _bytes(translation),
+          helpers: [
+            for (final h in helpers)
+              (await _bytes(h.source.info.id), await _bytes(h.translation.info.id)),
+          ],
+        ),
+        (done) {
+          linking[key] = done;
+          notifyListeners();
+        },
+      );
+      // It may have been removed meanwhile.
+      if (has(translation)) await add(bytes);
+    } finally {
+      linking.remove(key);
+      notifyListeners();
+    }
+  }
+
+  Future<Uint8List> _bytes(String id) async =>
+      await _storage.read('$id.folio') ?? (throw UserError('The text "$id" is not installed'));
+
+  @override
+  Future<void> store(Uint8List bytes) => add(bytes);
+
   Future<void> add(Uint8List bytes) async {
     final pack = Pack.open(bytes);
     final id = pack.info.id;
     await _storage.write('$id.folio', bytes);
     _open[id] = Future.value(pack);
-    items = [
-      for (final i in items)
-        if (i.info.id != id) i,
-      ShelfItem.of(pack),
-    ];
+    final item = ShelfItem.of(pack);
+    items = has(id) ? [for (final i in items) i.info.id == id ? item : i] : [...items, item];
     await _saveIndex();
     notifyListeners();
   }
@@ -159,6 +211,7 @@ class Shelf extends ChangeNotifier implements Library {
         if (i.info.id != id) i,
     ];
     _open.remove(id)?.ignore();
+    interlinear.remove(id);
     beside.removeWhere((a, b) => a == id || b == id);
     await _saveIndex();
     await _storage.delete('$id.folio');

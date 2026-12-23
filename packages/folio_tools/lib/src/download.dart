@@ -30,7 +30,7 @@ Future<ImportResult> download(
       }
       final bytes = parts.takeBytes();
       digests['$address'] = sha256.convert(bytes);
-      return utf8.decode(bytes);
+      return bytes;
     });
   } on http.ClientException catch (e) {
     throw UserError('Download failed: ${e.message}');

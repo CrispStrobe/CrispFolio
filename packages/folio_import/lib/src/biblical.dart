@@ -73,6 +73,7 @@ const _hebrewLayers = {
   'strong': 'strongnumberx',
   'gloss': 'gloss',
   'greek': 'greek',
+  'translit': 'transliteration',
 };
 
 /// `G0976` for `976`: the form that the lexicons use.

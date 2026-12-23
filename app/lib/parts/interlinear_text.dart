@@ -1,0 +1,111 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../theme.dart';
+
+/// A passage word by word: below each word its transliteration, its gloss and
+/// the words of [translation] that render it.
+class InterlinearText extends StatelessWidget {
+  const InterlinearText({
+    super.key,
+    required this.pack,
+    required this.passage,
+    required this.size,
+    required this.onWord,
+    this.translation,
+    this.transliteration = true,
+    this.glosses = true,
+    this.marked = const [],
+    this.selected,
+    this.counterparts = const {},
+  });
+
+  final Pack pack;
+  final int passage;
+
+  /// A text whose words are linked to those of [pack].
+  final Pack? translation;
+  final double size;
+  final bool transliteration, glosses;
+  final List<Span> marked;
+  final (int, int)? selected;
+  final Set<int> counterparts;
+  final void Function(int token) onWord;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final source = readingStyle(context, pack.info.language, size);
+    final small = theme.textTheme.bodySmall!.copyWith(fontSize: size * 0.72, height: 1.35);
+    final other = translation;
+    final below = other == null
+        ? null
+        : readingStyle(context, other.info.language, size * 0.84).copyWith(height: 1.35);
+    final direction = pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
+
+    Widget unit(InterlinearUnit u) {
+      final latin = transliteration ? u.transliteration(pack) : null;
+      final gloss = glosses ? u.gloss(pack)?.replaceAll('.', ' ') : null;
+      final rendered = other == null ? '' : u.translationText(other);
+      bool within((int, int) range) => u.from < range.$2 && u.to > range.$1;
+      final chosen =
+          (selected != null && within(selected!)) ||
+          [for (var t = u.from; t < u.to; t++) t].any(counterparts.contains);
+      final found = marked.any((m) => within((m.start, m.end)));
+      return Semantics(
+        button: true,
+        child: InkWell(
+          onTap: () => onWord(u.from),
+          borderRadius: BorderRadius.circular(6),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+            decoration: BoxDecoration(
+              color: chosen
+                  ? colors.primaryContainer
+                  : found
+                  ? markColor(context)
+                  : null,
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(u.text(pack).trim(), style: source, textDirection: direction),
+                if (latin != null) Text(latin, style: small, textDirection: TextDirection.ltr),
+                if (gloss != null) Text(gloss, style: small, textDirection: TextDirection.ltr),
+                if (other != null)
+                  Text.rich(
+                    TextSpan(
+                      text: rendered.isEmpty ? '–' : rendered,
+                      children: [
+                        // A program linked these words and was not sure.
+                        if (rendered.isNotEmpty && !u.sure)
+                          TextSpan(
+                            text: ' ?',
+                            semanticsLabel: ', doubtful',
+                            style: TextStyle(color: colors.tertiary),
+                          ),
+                      ],
+                    ),
+                    style: rendered.isEmpty
+                        ? below!.copyWith(color: colors.onSurfaceVariant)
+                        : below,
+                    textDirection: other.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Wrap(
+      textDirection: direction,
+      spacing: 6,
+      runSpacing: 10,
+      children: [for (final u in interlinear(pack, passage, other)) unit(u)],
+    );
+  }
+}

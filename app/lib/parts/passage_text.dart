@@ -2,6 +2,8 @@ import 'package:flutter/rendering.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme.dart';
+
 /// Tokens [from] up to [to] of a text, with marked words. Words can be tapped.
 class PassageText extends StatefulWidget {
   const PassageText({
@@ -13,6 +15,7 @@ class PassageText extends StatefulWidget {
     this.lead = '',
     this.marked = const [],
     this.selected,
+    this.counterparts = const {},
     this.onWord,
   });
 
@@ -28,6 +31,9 @@ class PassageText extends StatefulWidget {
 
   /// The word whose explanation is open.
   final (int, int)? selected;
+
+  /// Words that render the selected word of the text beside this one.
+  final Set<int> counterparts;
   final void Function(int token)? onWord;
 
   @override
@@ -62,13 +68,12 @@ class _PassageTextState extends State<PassageText> {
     final pack = widget.pack;
     final text = pack.layer('text')!, after = pack.layer('after')!;
     final colors = Theme.of(context).colorScheme;
-    final markedColor = colors.brightness == Brightness.light
-        ? const Color(0xFFFFE58A)
-        : const Color(0xFF665312);
+    final markedColor = markColor(context);
     Color? colorOf(int token) {
       if (widget.selected case final s? when token >= s.$1 && token < s.$2) {
         return colors.primaryContainer;
       }
+      if (widget.counterparts.contains(token)) return colors.secondaryContainer;
       return widget.marked.any((m) => token >= m.start && token < m.end) ? markedColor : null;
     }
 

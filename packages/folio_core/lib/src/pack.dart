@@ -20,6 +20,7 @@ class PackInfo {
     this.author,
     this.edition,
     this.references = 'plain',
+    this.numbering,
     this.revision,
     this.notes = const [],
   });
@@ -46,6 +47,10 @@ class PackInfo {
   /// Name of the reference system: `bible` (book, chapter, verse), `lexicon`
   /// (one passage per entry), `commentary` (verses or ranges) or `plain`.
   final String references;
+
+  /// How biblical verses are counted: `eng`, `lxx` or `vul`, or null for the
+  /// numbers of the Hebrew and Greek texts.
+  final String? numbering;
 
   /// What a reader has to know, such as layers left out or known faults.
   final List<String> notes;
@@ -77,6 +82,7 @@ class PackInfo {
     'source': source,
     'revision': ?revision,
     'references': references,
+    'numbering': ?numbering,
     if (notes.isNotEmpty) 'notes': notes,
   };
 
@@ -103,6 +109,7 @@ class PackInfo {
     source: j['source'] as String,
     revision: j['revision'] as String?,
     references: j['references'] as String? ?? 'plain',
+    numbering: j['numbering'] as String?,
     notes: [...?(j['notes'] as List<Object?>?)?.cast<String>()],
   );
 }
@@ -134,6 +141,22 @@ class Annotation {
 /// `after` whatever follows it, so joining both gives back the source text.
 class PackBuilder {
   PackBuilder(this.info);
+
+  /// A copy of [pack], to add something to it.
+  PackBuilder.from(Pack pack) : info = pack.info {
+    for (var p = 0; p < pack.passageCount; p++) {
+      _seen[pack.refs[p]] = 1;
+      _refs.add(pack.refs[p]);
+      _leads.add(pack.lead(p));
+      _starts.add(pack.start(p));
+    }
+    for (final name in pack.layerNames) {
+      if (name == 'form' || name == 'word' || name.endsWith('~')) continue;
+      final layer = pack.layer(name)!;
+      _columns[name] = [for (var t = 0; t < pack.tokenCount; t++) layer.value(t)];
+    }
+    annotations.addAll(pack.annotations);
+  }
 
   final PackInfo info;
   final _refs = <String>[];
@@ -170,6 +193,12 @@ class PackBuilder {
     }
   }
 
+  /// Sets a whole layer: one value for each token.
+  void layer(String name, List<String> values) {
+    if (values.length != tokenCount) throw ArgumentError('one value for each token');
+    _columns[name] = values;
+  }
+
   static void _pad(List<String> column, int length) {
     while (column.length < length) {
       column.add('');
@@ -197,7 +226,7 @@ class PackBuilder {
     final words = _words(layers['form']!);
     if (words != null) layers['word'] = words;
     for (final e in layers.entries) {
-      _layer(sections, e.key, e.value, indexed: e.key != 'after' && e.key != 'gloss');
+      _layer(sections, e.key, e.value, indexed: _isIndexed(e.key));
     }
     sections['annotations'] = utf8.encode(jsonEncode(annotations));
 
@@ -245,6 +274,8 @@ class PackBuilder {
     return split ? words : null;
   }
 }
+
+bool _isIndexed(String layer) => layer != 'after' && layer != 'gloss' && !layer.startsWith('link:');
 
 int _align(int n) => (n + 3) & ~3;
 
@@ -480,7 +511,7 @@ class Pack {
   /// Layers a query can name.
   List<String> get searchLayers => [
     for (final n in layerNames)
-      if (n != 'after' && n != 'word' && !n.endsWith('~')) n,
+      if (n != 'after' && n != 'word' && !n.endsWith('~') && !n.startsWith('link:')) n,
   ];
 
   int start(int passage) => _starts[passage];

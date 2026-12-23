@@ -4,6 +4,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:http/http.dart' as http;
 
 import 'library.dart';
+import 'translation.dart';
 
 typedef Json = Map<String, Object?>;
 
@@ -85,6 +86,11 @@ class Command {
 }
 
 const _text = Param('text', 'Id of the text, from the list of texts', required: true);
+const _counted = Param(
+  'numbering',
+  'Whose verse numbers the reference uses: original (Hebrew and Greek), eng, lxx or vul',
+  fallback: 'original',
+);
 const _ref = Param(
   'ref',
   'Place in the text: "Mk 1,1-8", "Mark 1" or "MRK.1.1" in the Bible, "1.35" in numbered texts',
@@ -162,6 +168,36 @@ final List<Command> commands = [
     ].join('\n'),
   ),
   Command(
+    'interlinear',
+    'read_interlinear',
+    'Shows a passage word by word: below each word its transliteration, its gloss and the words '
+        'of a translation that render it. A question mark follows words that a program linked '
+        'and was not sure of.',
+    const [
+      _text,
+      _ref,
+      Param('with', 'Id of the translation; without it, the first one that is linked'),
+      Param('limit', 'Most passages to show', type: 'integer', fallback: 10),
+    ],
+    _interlinear,
+    showInterlinear,
+  ),
+  Command(
+    'align',
+    'align_translation',
+    'Works out which words of a translation render which words of its source, and stores the '
+        'links with the translation. Both must be installed and divided alike, such as two '
+        'Bibles, or a treatise and its translation. A Bible takes about a minute.',
+    const [
+      Param('text', 'Id of the source', required: true),
+      Param('translation', 'Id of the translation', required: true),
+    ],
+    _align,
+    (r) =>
+        '${r['linked']} of ${r['words']} words of ${r['translation']} linked to ${r['text']}, '
+        '${r['doubtful']} of them in doubt',
+  ),
+  Command(
     'define',
     'look_up_lexicon',
     'Looks a word up in the installed dictionaries, by headword or Strong number (G3056, H430).',
@@ -179,8 +215,9 @@ final List<Command> commands = [
   Command(
     'compare',
     'compare_editions',
-    'Puts the same biblical passage from all installed editions side by side.',
-    const [_ref],
+    'Puts the same biblical passage from all installed editions side by side. Editions that '
+        'count a verse differently show the verse with the same text.',
+    const [_ref, _counted],
     _compare,
     (r) => [
       for (final e in _list(r, 'editions')) '${e['id']}  ${e['text']}',
@@ -191,7 +228,7 @@ final List<Command> commands = [
     'notes',
     'read_commentary',
     'Shows the study notes that cover a biblical verse.',
-    const [_ref],
+    const [_ref, _counted],
     _notes,
     (r) => [
       for (final n in _list(r, 'notes'))
@@ -420,6 +457,140 @@ Json _analysis(Pack pack, int token) {
   };
 }
 
+Future<Json> _interlinear(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String);
+  final found = _find(pack, a['ref'] as String), limit = a['limit'] as int;
+  Pack? translation;
+  if (a['with'] case final String id) {
+    translation = await library.open(id);
+    if (!linked(pack, translation)) {
+      throw UserError(
+        'The words of "$id" are not linked to "${pack.info.id}" yet. '
+        'Try: folio align ${pack.info.id} $id',
+      );
+    }
+  } else {
+    for (final p in library.packs) {
+      if (p.references != pack.info.references || p.id == pack.info.id) continue;
+      final other = await library.open(p.id);
+      if (linkLayerBetween(pack, other) == null) continue;
+      translation = other;
+      break;
+    }
+  }
+  return {
+    'source': _source(pack.info),
+    'direction': pack.info.rightToLeft ? 'rtl' : 'ltr',
+    if (translation != null) 'translation': _source(translation.info),
+    'passages': [
+      for (final p in found.take(limit))
+        {
+          'ref': pack.refs[p],
+          'words': [
+            for (final u in interlinear(pack, p, translation))
+              {
+                'text': u.text(pack),
+                'transliteration': ?u.transliteration(pack),
+                'lemma': ?u.lemma(pack),
+                'gloss': ?u.gloss(pack),
+                if (translation != null) ...{
+                  'translation': u.translationText(translation),
+                  if (!u.sure) 'doubtful': true,
+                },
+              },
+          ],
+          if (translation != null)
+            'translation': [
+              for (final q in alongside(pack, p, translation)) translation.passageText(q),
+            ].join(' '),
+        },
+    ],
+    if (found.length > limit) 'more': found.length - limit,
+  };
+}
+
+/// Columns side by side, broken into lines like running text. Terminals differ
+/// in how they turn right-to-left scripts, so those get one word on each line.
+String showInterlinear(Json r) {
+  final out = <String>[];
+  const keys = ['text', 'transliteration', 'gloss', 'translation'];
+  for (final p in _list(r, 'passages')) {
+    out.add('${p['ref']}');
+    final columns = [
+      for (final w in _list(p, 'words'))
+        [
+          for (final k in keys)
+            '${w[k] ?? ''}${k == 'translation' && w['doubtful'] == true ? '?' : ''}',
+        ],
+    ];
+    final used = [
+      for (var k = 0; k < keys.length; k++)
+        if (columns.any((c) => c[k].isNotEmpty)) k,
+    ];
+    final turned = r['direction'] == 'rtl';
+    final widths = [
+      for (final c in columns)
+        [for (final k in used) _width(c[k])].fold(0, (a, b) => a > b ? a : b),
+    ];
+    if (turned) {
+      for (final c in columns) {
+        out.add('  ${[for (final k in used) c[k].isEmpty ? '–' : c[k]].join('  |  ')}');
+      }
+    } else {
+      for (var i = 0; i < columns.length;) {
+        var j = i, length = 2;
+        while (j < columns.length && (j == i || length + widths[j] + 2 <= 100)) {
+          length += widths[j++] + 2;
+        }
+        for (final k in used) {
+          out.add(
+            '  ${[for (var c = i; c < j; c++) columns[c][k] + ' ' * (widths[c] - _width(columns[c][k]))].join('  ')}'
+                .trimRight(),
+          );
+        }
+        if (j < columns.length) out.add('');
+        i = j;
+      }
+    }
+    if (p['translation'] != null) out.add('  = ${p['translation']}');
+    out.add('');
+  }
+  if (r['more'] != null) out.add('… ${r['more']} more');
+  out.add(_credit(r));
+  if (r['translation'] case final Json t) out.add('[${t['licence']}] ${t['attribution']}');
+  return out.join('\n');
+}
+
+/// Letters that take up space: marks stand above or below others.
+int _width(String s) => s.runes.where((r) => !isMark(r)).length;
+
+Future<Json> _align(Library library, Json a) async {
+  if (library is! WritableLibrary) throw UserError('This library cannot be changed');
+  final source = await library.open(a['text'] as String);
+  final translation = await library.open(a['translation'] as String);
+  final helpers = await alignmentHelpers(library, source, translation);
+  final alignment = TranslationLinks(source, translation, helpers: helpers)..run().forEach((_) {});
+  final bytes = alignment.pack;
+  await library.store(bytes);
+  final layer = Pack.open(bytes).layer(linkLayer(source.info.id))!;
+  var linkedWords = 0, doubtful = 0;
+  for (var t = 0; t < translation.tokenCount; t++) {
+    final value = layer.value(t);
+    if (value.isEmpty) continue;
+    linkedWords++;
+    if (value.split(' ').every((v) => v.endsWith('?'))) doubtful++;
+  }
+  return {
+    'text': source.info.id,
+    'translation': translation.info.id,
+    'words': translation.tokenCount,
+    'linked': linkedWords,
+    'doubtful': doubtful,
+    if (helpers.isNotEmpty)
+      'learnt_from': [for (final h in helpers) '${h.source.info.id}, ${h.translation.info.id}'],
+  };
+}
+
 Future<Json> _define(Library library, Json a) async {
   final word = (a['word'] as String).trim();
   final wanted = a['dictionary'] as String?;
@@ -473,11 +644,48 @@ Future<Json> _define(Library library, Json a) async {
   return {'entries': entries};
 }
 
+/// How the reference in the arguments [a] counts its verses.
+String _numbering(Json a) {
+  final numbering = a['numbering'] as String;
+  try {
+    Numbering.named(numbering);
+  } on FormatException catch (e) {
+    throw UserError('${e.message}: use original, eng, lxx or vul');
+  }
+  return numbering;
+}
+
+/// The passages of [pack] for a biblical reference counted as in [numbering].
+List<int> _corresponding(Pack pack, String ref, String? numbering) {
+  if (pack.info.numbering == numbering) return pack.resolve(ref);
+  final whole = normaliseRef(ref, 'bible');
+  if (whole.split('.').length == 3) {
+    return {for (final r in _recount(whole, numbering, pack.info)) ...pack.find(r)}.toList();
+  }
+  return pack.resolve(ref);
+}
+
+List<String> _recount(String ref, String? numbering, PackInfo to) => correspondingRefs(
+  ref,
+  PackInfo(
+    id: '',
+    title: '',
+    language: '',
+    licence: Licence.known.first,
+    attribution: '',
+    source: '',
+    references: 'bible',
+    numbering: numbering,
+  ),
+  to,
+);
+
 Future<Json> _compare(Library library, Json a) async {
+  final numbering = _numbering(a);
   final editions = <Json>[];
   for (final info in library.packs.where((p) => p.references == 'bible')) {
     final pack = await library.open(info.id);
-    final found = pack.resolve(a['ref'] as String);
+    final found = _corresponding(pack, a['ref'] as String, numbering);
     if (found.isEmpty) continue;
     editions.add({
       ..._source(info),
@@ -485,23 +693,18 @@ Future<Json> _compare(Library library, Json a) async {
     });
   }
   if (editions.isEmpty) throw UserError('No installed edition has "${a['ref']}"');
-  return {
-    'editions': editions,
-    if (editions.any((e) => (e['id'] as String).startsWith('lxx')))
-      'note':
-          'Verses are matched by number. The Septuagint counts differently in places, '
-          'above all in Psalms and Jeremiah.',
-  };
+  return {'editions': editions};
 }
 
 Future<Json> _notes(Library library, Json a) async {
-  final code = verseCode(normaliseRef(a['ref'] as String, 'bible'));
-  if (code == null) throw UserError('"${a['ref']}" is not a verse such as "John 1:1"');
+  final numbering = _numbering(a), ref = normaliseRef(a['ref'] as String, 'bible');
+  if (verseCode(ref) == null) throw UserError('"${a['ref']}" is not a verse such as "John 1:1"');
   final commentaries = library.packs.where((p) => p.references == 'commentary');
   if (commentaries.isEmpty) throw UserError('No commentary installed');
   final notes = <Json>[];
   for (final info in commentaries) {
     final pack = await library.open(info.id);
+    final code = verseCode(_recount(ref, numbering, info).first)!;
     for (var i = 0; i < pack.passageCount; i++) {
       final range = pack.refs[i].split('~').first.split('-');
       final from = verseCode(range.first), to = verseCode(range.last);

@@ -19,7 +19,7 @@ PackInfo info(String id, String language, String references) => PackInfo(
 
 Pack open(ImportResult r) => Pack.open(r.pack.build());
 
-final library = MemoryLibrary([
+final _library = MemoryLibrary([
   open(
     importMacula([
       'ref\ttext\tafter\tlemma\tstrong\tmorph\tgloss',
@@ -45,7 +45,7 @@ final library = MemoryLibrary([
 ]);
 
 Future<Json> run(String name, Json arguments) =>
-    commands.singleWhere((c) => c.name == name)(library, arguments);
+    commands.singleWhere((c) => c.name == name)(_library, arguments);
 
 void main() {
   test('commands answer with edition and licence', () async {
@@ -88,7 +88,13 @@ void main() {
       'compare': {'ref': 'JHN.1.1'},
       'notes': {'ref': 'JHN.1.1'},
       'quote': {'quote': 'εν αρχη'},
+      'interlinear': {'text': 'gnt', 'ref': 'JHN.1.1'},
+      'align': {'text': 'gnt', 'translation': 'gnt-de'},
     };
+    final library = MemoryLibrary([
+      for (final p in _library.packs) await _library.open(p.id),
+      open(importVerseLines('Im Anfang', 'JHN 1:1', info('gnt-de', 'de', 'bible'))),
+    ]);
     for (final c in commands.where((c) => !c.online)) {
       final result = await c(library, arguments[c.name]!);
       expect(jsonEncode(result), isNotEmpty);
@@ -109,7 +115,7 @@ void main() {
   });
 
   group('MCP', () {
-    final server = McpServer(library);
+    final server = McpServer(_library);
     Future<Json> ask(Object? message) async =>
         jsonDecode((await server.handle(jsonEncode(message)))!) as Json;
 
@@ -177,5 +183,67 @@ void main() {
       expect(await import(['--id=own3', '--licence=CC0-1.0']), 2);
       expect(shelf.packs, hasLength(1));
     });
+  });
+
+  test('texts are aligned, then shown word by word', () async {
+    Pack text(String id, String language, List<String> verses) => open(
+      importVerseLines(
+        verses.join('\n'),
+        [for (var i = 1; i <= verses.length; i++) 'JHN 1:$i'].join('\n'),
+        info(id, language, 'bible'),
+      ),
+    );
+    final shelf = MemoryLibrary([
+      text('la', 'la', ['deus creavit', 'deus dixit', 'homo dixit', 'homo creavit']),
+      text('de', 'de', ['Gott schuf', 'Gott sprach', 'Mensch sprach', 'Mensch schuf']),
+    ]);
+    Future<Json> call(String name, Json a) => commands.singleWhere((c) => c.name == name)(shelf, a);
+    const place = {'text': 'la', 'ref': 'Joh 1,3', 'with': 'de'};
+    await expectLater(call('interlinear', place), throwsA(isA<UserError>()));
+    final done = await call('align', {'text': 'la', 'translation': 'de'});
+    expect(done['linked'], 8);
+    final shown = await call('interlinear', place);
+    final words = ((shown['passages'] as List).single as Json)['words'] as List;
+    expect([for (final w in words) (w as Json)['translation']], ['Mensch', 'sprach']);
+    expect(showInterlinear(shown), contains('= Mensch sprach'));
+  });
+
+  test('editions with other verse numbers are compared by content', () async {
+    Pack psalm(String id, String language, String? numbering, List<String> refs) {
+      final builder = PackBuilder(
+        PackInfo(
+          id: id,
+          title: id,
+          language: language,
+          licence: Licence.parse('CC0-1.0'),
+          attribution: id,
+          source: 'none',
+          references: 'bible',
+          numbering: numbering,
+        ),
+      );
+      for (final r in refs) {
+        builder
+          ..passage(r)
+          ..token('$id-$r', after: '');
+      }
+      return Pack.open(builder.build());
+    }
+
+    final shelf = MemoryLibrary([
+      psalm('hebrew', 'hbo', null, ['PSA.3.1', 'PSA.3.2']),
+      psalm('english', 'en', 'eng', ['PSA.3.0', 'PSA.3.1', 'PSA.3.2']),
+    ]);
+    final compare = commands.singleWhere((c) => c.name == 'compare');
+    final r = await compare(shelf, {'ref': 'Ps 3,2'});
+    expect(
+      [for (final e in r['editions'] as List) (e as Json)['text']],
+      ['hebrew-PSA.3.2', 'english-PSA.3.1'],
+    );
+    final back = await compare(shelf, {'ref': 'Ps 3,1', 'numbering': 'eng'});
+    expect(
+      [for (final e in back['editions'] as List) (e as Json)['text']],
+      ['hebrew-PSA.3.2', 'english-PSA.3.1'],
+    );
   });
 }

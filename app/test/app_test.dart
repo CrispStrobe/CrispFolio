@@ -1,3 +1,4 @@
+import 'package:crispfolio/data/build.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/main.dart';
@@ -41,7 +42,14 @@ ImportResult lexicon() => importStepLexicon(
 );
 
 Future<Shelf> shelfWith(List<ImportResult> texts, {Storage? storage}) async {
-  final shelf = Shelf(storage ?? MemoryStorage());
+  final shelf = Shelf(
+    storage ?? MemoryStorage(),
+    // The clock of a widget test does not reach into an isolate.
+    linker: (job, onProgress) async {
+      final links = startLinking(job)..run().forEach(onProgress);
+      return links.pack;
+    },
+  );
   await shelf.load();
   for (final t in texts) {
     await shelf.add(t.pack.build());
@@ -254,5 +262,48 @@ void main() {
       '"in~ principio~" -caelum~ NEAR/5 λόγος~',
     );
     expect(withOtherSpellings('lemma:λόγος caelum~ a* ..2'), isNull);
+  });
+
+  test('words are linked in an isolate', () async {
+    final texts = [
+      for (final (id, language, text) in [('a', 'la', 'deus dixit'), ('b', 'de', 'Gott sprach')])
+        importVerseLines(text, 'JHN 1:1', info(id, language, 'bible')).pack.build(),
+    ];
+    final bytes = await linkWords((source: texts[0], translation: texts[1], helpers: []), (_) {});
+    expect(Pack.open(bytes).layerNames, contains('link:a'));
+  });
+
+  testWidgets('word by word, with a translation that gets linked', (tester) async {
+    ImportResult verses(String id, String language, List<String> text) => importVerseLines(
+      text.join('\n'),
+      [for (var i = 1; i <= text.length; i++) 'JHN 1:$i'].join('\n'),
+      info(id, language, 'bible'),
+    );
+    final shelf = await shelfWith([
+      verses('gr', 'grc', ['θεὸς ἔκτισεν', 'θεὸς εἶπεν', 'ἄνθρωπος εἶπεν', 'ἄνθρωπος ἔκτισεν']),
+      verses('de', 'de', ['Gott schuf', 'Gott sprach', 'Mensch sprach', 'Mensch schuf']),
+    ]);
+    shelf.beside['gr'] = 'de';
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of gr'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Word by word'));
+    await tester.pumpAndSettle();
+    expect(find.text('ektisen'), findsNWidgets(2));
+    expect(find.textContaining('not linked to this text yet'), findsOneWidget);
+
+    await tester.tap(find.text('Link the words'));
+    await tester.pumpAndSettle();
+    expect(find.text('Link the words'), findsNothing);
+    expect(find.text('schuf', findRichText: true), findsNWidgets(2));
+
+    await tester.tap(find.text('ektisen').first);
+    await tester.pumpAndSettle();
+    final beside = tester.widget<PassageText>(find.byType(PassageText).first);
+    expect(beside.pack.text(beside.counterparts.single, beside.counterparts.single + 1), 'schuf');
+
+    await tester.tap(find.text('Transliteration'));
+    await tester.pumpAndSettle();
+    expect(find.text('ektisen'), findsNothing);
   });
 }

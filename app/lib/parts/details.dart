@@ -241,16 +241,21 @@ class _PassageDetailsState extends State<_PassageDetails> {
 
   bool get _bible => _pack.info.references == 'bible';
 
+  /// Verse numbers depend on the edition.
+  late final Json _counted = {'numbering': _pack.info.numbering ?? 'original'};
+
   late final Future<List<Json>> _notes = () async {
     if (!_bible || verseCode(_ref) == null) return const <Json>[];
     if (!_shelf.packs.any((p) => p.references == 'commentary')) return const <Json>[];
-    return ((await runCommand(_shelf, 'notes', {'ref': _ref}))['notes'] as List).cast<Json>();
+    return ((await runCommand(_shelf, 'notes', {'ref': _ref, ..._counted}))['notes'] as List)
+        .cast<Json>();
   }();
 
   late final Future<List<Json>> _editions = () async {
     if (!_bible) return const <Json>[];
-    final all = ((await runCommand(_shelf, 'compare', {'ref': _ref}))['editions'] as List)
-        .cast<Json>();
+    final all =
+        ((await runCommand(_shelf, 'compare', {'ref': _ref, ..._counted}))['editions'] as List)
+            .cast<Json>();
     return [
       for (final e in all)
         if (e['id'] != _pack.info.id) e,
@@ -354,8 +359,6 @@ class _PassageDetailsState extends State<_PassageDetails> {
           textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
           style: readingStyle(context, info.language, _shelf.textSize * 0.95),
         ),
-        if (info.id.startsWith('lxx') || _pack.info.id.startsWith('lxx'))
-          const Credit('Matched by number. The Septuagint counts some verses differently.'),
       ],
     );
   }
