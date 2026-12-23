@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart' show collections, worksOf, worksWith;
 import 'package:http/http.dart' as http;
 
 import 'aids.dart';
@@ -139,6 +140,32 @@ final List<Command> commands = [
         '${t['id']}  ${t['title']}${t['author'] == null ? '' : ', ${t['author']}'} '
             '(${t['language']}, ${t['licence']})',
     ].join('\n'),
+  ),
+  Command(
+    'works',
+    'find_works',
+    'Finds texts to download in the collections: Perseus, First1KGreek, GLAUx, papyri, '
+        'inscriptions, church fathers, Syriac, Coptic, Talmud and more, thousands of works. '
+        'Without a query, lists the collections. The user downloads a work with: folio get <id>.',
+    const [
+      Param('query', 'Words of author, title or edition, such as "galen usu"'),
+      Param('collection', 'Id of a collection'),
+      Param('language', 'Language code, such as grc, la, en, syc or cop'),
+      Param('limit', 'Most works to show', type: 'integer', fallback: 30),
+    ],
+    _works,
+    (r) => r['collections'] != null
+        ? [
+            for (final c in _list(r, 'collections'))
+              '${'${c['id']}'.padRight(20)}${c['title']}, ${c['works']} works: ${c['about']}',
+          ].join('\n')
+        : [
+            for (final w in _list(r, 'works'))
+              '${w['id']}  ${[?w['author'], w['title']].join(', ')} '
+                  '(${[w['language'], ?w['edition'], w['licence'], w['size']].join('; ')})',
+            if (r['more'] != null) '… ${r['more']} more',
+            if (r['works'] case final List<Object?> w when w.isEmpty) 'Nothing found',
+          ].join('\n'),
   ),
   Command(
     'read',
@@ -551,4 +578,3 @@ Json _source(PackInfo info) => {
   'licence': info.licence.id,
   'attribution': info.attribution,
 };
-

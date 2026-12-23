@@ -28,6 +28,7 @@ const _letters = {
   'x': 'χ',
   'y': 'ψ',
   'w': 'ω',
+  'v': 'ϝ',
 };
 
 /// The marks that stand after a letter, as combining characters.
@@ -41,16 +42,16 @@ const _marks = {
   '+': '\u0308', // diaeresis
 };
 
+/// The order marks are composed in: breathing, diaeresis, accent, iota
+/// subscript. Greek letters have precomposed forms only in this order.
+const _order = ['\u0313', '\u0314', '\u0308', '\u0300', '\u0301', '\u0342', '\u0345'];
+
 /// Converts Greek in Beta Code to Unicode: `a)/nqrwpos` is ἄνθρωπος and
 /// `*logos` is Λόγος.
 ///
 /// Marks may stand in any order and before or after their letter, as some
 /// sources write them; they are put in the canonical order and composed. Text
 /// that is not Greek passes through as it is.
-/// The order marks are composed in: breathing, diaeresis, accent, iota
-/// subscript. Greek letters have precomposed forms only in this order.
-const _order = ['\u0313', '\u0314', '\u0308', '\u0300', '\u0301', '\u0342', '\u0345'];
-
 String betaCodeToGreek(String source) {
   final out = StringBuffer();
   var upper = false;

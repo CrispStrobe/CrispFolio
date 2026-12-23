@@ -29,10 +29,7 @@ void main() {
   test('linked sentences become two passages each', () {
     final r = imported();
     final p = Pack.open(r.pack.build());
-    expect(
-      [for (var i = 0; i < p.passageCount; i++) p.refs[i]],
-      ['en:1', 'de:10', 'en:2', 'de:11'],
-    );
+    expect([for (var i = 0; i < p.passageCount; i++) p.refs[i]], ['1.en', '1.de', '2.en', '2.de']);
     expect(p.passageText(0), 'Hello there');
     expect(p.passageText(1), 'Hallo');
     expect(r.warnings, {'link to a sentence that is not in the files': 1});
@@ -54,6 +51,6 @@ void main() {
     final r = imported(limit: 1);
     final p = Pack.open(r.pack.build());
     expect(p.passageCount, 2);
-    expect([p.refs[0], p.refs[1]], ['en:1', 'de:10']);
+    expect([p.refs[0], p.refs[1]], ['1.en', '1.de']);
   });
 }

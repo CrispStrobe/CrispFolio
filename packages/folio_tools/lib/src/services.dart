@@ -653,5 +653,8 @@ String languageName(String code) =>
       'es': 'Spanish',
       'it': 'Italian',
       'nl': 'Dutch',
+      'scx': 'Sicel',
+      'xpu': 'Punic',
+      'xly': 'Elymian',
     }[code.split('-').first] ??
     'the language with the code "$code"';

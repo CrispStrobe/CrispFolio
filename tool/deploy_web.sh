@@ -32,7 +32,6 @@ if [ -z "$(ls "$packs"/*.folio.gz 2>/dev/null)" ] && git fetch -q origin gh-page
   git archive FETCH_HEAD packs 2>/dev/null | tar -x -C "$packs" --strip-components=1 || true
 fi
 (cd packages/folio_tools && dart run tool/dictionaries.dart "$packs")
-(cd packages/folio_tools && dart run tool/diorisis.dart "$packs")
 mkdir -p "$site/packs"
 cp "$packs"/*.folio.gz "$site/packs/"
 # Models that their own servers do not give to web pages. tool/grecy.sh made them.

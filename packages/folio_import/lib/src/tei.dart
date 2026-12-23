@@ -41,12 +41,18 @@ class _Entities extends XmlDefaultEntityMapping {
 /// original spelling, abbreviations and errors stay, and the editor's
 /// regularisations, expansions, corrections, notes and variant readings are
 /// kept beside it as annotations.
-ImportResult importTei(String source, PackInfo info, {Map<String, String> entities = const {}}) {
+///
+/// With [cited], the smallest numbered parts of the text are the passages, as in
+/// editions with CTS addresses: chapter 1.2 is `1.2`, however many paragraphs
+/// it has.
+ImportResult importTei(
+  String source,
+  PackInfo info, {
+  Map<String, String> entities = const {},
+  bool cited = false,
+}) {
   final result = ImportResult(PackBuilder(info));
-  final doctype = RegExp(r'<!DOCTYPE[^\[>]*\[(.*?)\]\s*>', dotAll: true).firstMatch(source);
-  final own = {...entities, if (doctype != null) ...parseEntities(doctype[1]!)};
-  final mapping = _Entities(own, (name) => result.warn('unknown entity &$name;'));
-  final document = XmlDocument.parse(source, entityMapping: mapping);
+  final document = _parse(source, result, entities);
   final texts = document.descendantElements.where((e) => e.localName == 'text');
   final outer = [
     for (final t in texts)
@@ -54,7 +60,58 @@ ImportResult importTei(String source, PackInfo info, {Map<String, String> entiti
   ];
   if (outer.isEmpty) throw const FormatException('No <text> element: not a TEI document');
   for (final text in outer) {
-    _TeiWalker(result, outer.length > 1 ? text.getAttribute('n') : null).run(text);
+    _TeiWalker(result, outer.length > 1 ? text.getAttribute('n') : null, cited: cited).run(text);
+  }
+  return result;
+}
+
+XmlDocument _parse(String source, ImportResult result, [Map<String, String> entities = const {}]) {
+  final doctype = RegExp(r'<!DOCTYPE[^\[>]*\[(.*?)\]\s*>', dotAll: true).firstMatch(source);
+  final own = {...entities, if (doctype != null) ...parseEntities(doctype[1]!)};
+  final mapping = _Entities(own, (name) => result.warn('unknown entity &$name;'));
+  try {
+    return XmlDocument.parse(source, entityMapping: mapping);
+  } on XmlException {
+    // Some files have the end of the document twice.
+    final end = source.indexOf('</TEI>');
+    if (end < 0 || source.substring(end + 6).trim().isEmpty) rethrow;
+    return XmlDocument.parse(source.substring(0, end + 6), entityMapping: mapping);
+  }
+}
+
+/// A document among several, such as a papyrus or an inscription: what it is
+/// cited by, its file, and what is known about it.
+typedef TeiDocument = ({String ref, String source, String heading});
+
+/// Imports short documents in EpiDoc as one text. Each becomes a passage, or
+/// several if it has numbered parts, such as front and back. The number of
+/// each line is kept as a mark: `2222.5` is line 5 of document 2222.
+ImportResult importEpidoc(Iterable<TeiDocument> documents, PackInfo info) {
+  final result = ImportResult(PackBuilder(info));
+  for (final d in documents) {
+    final XmlDocument document;
+    try {
+      document = _parse(d.source, result);
+    } on XmlException {
+      result.warn('document that is not well-formed XML left out');
+      continue;
+    }
+    // Some editions come again, transliterated or as a list of lemmas.
+    final edition = document.descendantElements
+        .where(
+          (e) =>
+              e.localName == 'div' &&
+              e.getAttribute('type') == 'edition' &&
+              const {null, '', 'primary'}.contains(e.getAttribute('subtype')),
+        )
+        .firstOrNull;
+    final pack = result.pack, from = pack.tokenCount;
+    if (edition != null) _TeiWalker(result, d.ref, cited: true, lines: true).whole(edition);
+    if (pack.tokenCount == from) {
+      result.warn('document without legible words');
+    } else if (d.heading.isNotEmpty) {
+      pack.annotations.add(Annotation('head', from, from, {'text': d.heading}));
+    }
   }
   return result;
 }
@@ -90,7 +147,14 @@ const _divisions = {
 const _skipped = {'teiHeader', 'fw', 'figure', 'facsimile', 'standOff', 'index'};
 
 class _TeiWalker {
-  _TeiWalker(this._result, String? root) : _path = [?root];
+  _TeiWalker(this._result, String? root, {this.cited = false, this.lines = false})
+    : _path = [?root];
+
+  /// Whether the smallest numbered parts are the passages.
+  final bool cited;
+
+  /// Whether to keep the numbers of lines.
+  final bool lines;
 
   final ImportResult _result;
   final List<String> _path;
@@ -99,11 +163,21 @@ class _TeiWalker {
   final _fixed = <FixedToken>[];
   final _marks = <({int start, int end, String type, Map<String, String> data})>[];
   String? _ref;
+
+  /// The reference of the numbered part whose paragraphs are one passage.
+  String? _part;
   bool _space = true, _join = false;
 
   void run(XmlElement text) {
     _children(text);
     _flush();
+  }
+
+  /// Reads a document that is itself the smallest part, unless it has others.
+  void whole(XmlElement e) {
+    if (!_hasParts(e)) _part = _path.join('.');
+    run(e);
+    _part = null;
   }
 
   void _children(XmlElement e) => e.children.forEach(_node);
@@ -118,9 +192,22 @@ class _TeiWalker {
 
   void _element(XmlElement e) {
     final name = e.localName;
-    final n = e.getAttribute('n');
+    // Perseus writes "tr" for lines that only the translation has, and "#Χάρων"
+    // for a speaker.
+    final n = switch (e.getAttribute('n')) {
+      'tr' => null,
+      final n? when n.startsWith('#') => null,
+      final n => n,
+    };
     if (_skipped.contains(name)) return;
+    // What a papyrus calls its parts, such as "recto", is not on it.
+    if (lines && name == 'head') return;
     if (_divisions.contains(name)) return _division(e, name, n);
+    if (_part != null && name != 'head' && _units.contains(name)) {
+      _write(' ');
+      _children(e);
+      return _write(' ');
+    }
     if (_units.contains(name)) {
       // A verse or list inside a paragraph belongs to the paragraph.
       if (_insideUnit(e)) {
@@ -149,7 +236,17 @@ class _TeiWalker {
         if (name == 'milestone') {
           _mark('milestone', _text.length, {'unit': e.getAttribute('unit') ?? '', 'n': n ?? ''});
         }
+        if (lines && name == 'lb' && n != null) {
+          _mark('milestone', _text.length, {
+            'unit': 'line',
+            'n': [..._path, n].join('.'),
+          });
+        }
         _break(e);
+      case 'ex' when lines:
+        final start = _text.length;
+        _children(e);
+        _mark('supplied', start, const {'reason': 'abbreviation'});
       case 'w':
         final start = _text.length;
         _children(e);
@@ -161,6 +258,8 @@ class _TeiWalker {
         }
         final pos = e.getAttribute('pos'), morph = e.getAttribute('msd') ?? e.getAttribute('ana');
         if (written.length > from) {
+          // The parts of a word can be marked as words again.
+          _fixed.removeWhere((f) => f.end > from);
           _fixed.add((
             start: from,
             end: written.length,
@@ -179,14 +278,24 @@ class _TeiWalker {
     _flush();
     // A division named by a CTS address repeats the work, not a level.
     final named = n != null && !n.startsWith('urn:');
-    final numbered = named || (name.startsWith('div') && n == null);
+    final numbered = named || (name.startsWith('div') && n == null && !cited);
     if (numbered) {
       _path.add(n?.replaceAll(RegExp(r'\s+'), '_') ?? '${_next('div')}');
     }
+    final part = cited && named && _part == null && !_hasParts(e);
+    if (part) _part = _path.join('.');
     _children(e);
     _flush();
+    if (part) _part = null;
     if (numbered) _path.removeLast();
   }
+
+  /// Whether something in [e] has a number of its own.
+  static bool _hasParts(XmlElement e) => e.descendantElements.any(
+    (d) =>
+        (d.localName.startsWith('div') || _units.contains(d.localName)) &&
+        d.getAttribute('n') != null,
+  );
 
   int _next(String kind) =>
       _counts.update('${_path.join('.')}/$kind', (v) => v + 1, ifAbsent: () => 1);
@@ -266,7 +375,7 @@ class _TeiWalker {
   void _write(String s) {
     if (_ref == null) {
       if (s.trim().isEmpty) return;
-      _ref = _reference('text', null);
+      _ref = _part ?? _reference('text', null);
     }
     final written = StringBuffer();
     for (final c in s.split('')) {

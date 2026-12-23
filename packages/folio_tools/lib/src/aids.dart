@@ -38,7 +38,7 @@ class Aid {
   String get id => _info?.id ?? model!.id;
   String get title => _info?.title ?? model!.title;
   String get detail => _info?.edition ?? '';
-  int get megabytes => entry?.megabytes ?? model!.megabytes;
+  int get megabytes => (entry?.megabytes ?? model!.megabytes).ceil();
   String get licence =>
       _info?.licence.name ??
       model!.licence.replaceFirst('CC-BY-', 'CC BY ').replaceFirst('Apache-', 'Apache ');

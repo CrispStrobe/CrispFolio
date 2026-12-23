@@ -1,0 +1,172 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:test/test.dart';
+
+/// Gives files by the end of their address, and keeps what was asked for.
+class Files {
+  Files(this._files);
+
+  final Map<String, Object> _files;
+  final asked = <String>[];
+
+  Future<Uint8List> call(Uri address, {(int, int)? range}) async {
+    asked.add('$address${range == null ? '' : '#${range.$1}+${range.$2}'}');
+    final name = _files.keys.firstWhere('$address'.endsWith, orElse: () => fail('$address'));
+    final bytes = switch (_files[name]!) {
+      final String s => utf8.encode(s),
+      final Object b => b as Uint8List,
+    };
+    return range == null ? bytes : Uint8List.sublistView(bytes, range.$1, range.$1 + range.$2);
+  }
+}
+
+Collection named(String id) => collections.firstWhere((c) => c.id == id);
+
+/// A work of the index as it would be with another [place].
+Work at(String place, {String language = 'grc'}) =>
+    Work('t.1\t$language\t5\tHomer\tIliad\ted. Test\t$place');
+
+List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
+
+void main() {
+  test('every work of the index can be described, and no two have the same id', () async {
+    final ids = {for (final e in catalogue) e.info().id};
+    expect(ids, hasLength(catalogue.length));
+    var count = 0;
+    for (final c in collections) {
+      final works = await worksOf(c);
+      expect(works, isNotEmpty, reason: c.id);
+      for (final w in works) {
+        final info = c.entry(w).info();
+        expect(ids.add(info.id), isTrue, reason: '${info.id} is there twice');
+        expect(info.title.trim(), isNotEmpty, reason: info.id);
+        expect(info.id, matches(RegExp(r'^[a-z0-9][a-z0-9._-]*$')));
+        expect(info.licence.id, isNot('LicenseRef-Unknown'), reason: info.id);
+        expect(w.kilobytes, isPositive);
+        count++;
+      }
+    }
+    expect(count, greaterThan(11000));
+  });
+
+  test('a ticket gives the same entry elsewhere, without the index', () async {
+    final work = (await worksOf(named('perseus-greek'))).first;
+    final entry = named('perseus-greek').entry(work), again = entryOf(entry.ticket);
+    expect(again.info().toJson(), entry.info().toJson());
+    expect(entryOf(catalogue.first.ticket), same(catalogue.first));
+    expect((await findEntry(work.id))!.info().title, work.title);
+    expect(await findEntry('no-such-text'), isNull);
+  });
+
+  test('works are found by author, title and edition, without accents', () {
+    final works = [
+      Work('a.1\tgrc\t5\tGalen\tDe usu partium\ted. Kühn'),
+      Work('a.2\tla\t5\t\tCarmina\tLeipzig'),
+    ];
+    List<String> ids(String query) => [for (final w in worksWith(works, query)) w.id];
+    expect(ids('GALEN kuhn'), ['a.1']);
+    expect(ids('carm'), ['a.2']);
+    expect(ids(''), ['a.1', 'a.2']);
+    expect(ids('galen carmina'), isEmpty);
+    expect(ids('mina'), isEmpty, reason: 'words count from their beginning');
+  });
+
+  test('editions with CTS addresses are cited by chapter', () async {
+    final files = Files({
+      'data/tlg0012/tlg001/tlg0012.tlg001.1st1K-grc1.xml':
+          '<TEI><text><body><div type="edition" n="urn:cts:greekLit:x">'
+          '<div type="textpart" n="1"><div><l n="1">μῆνιν ἄειδε</l><l n="tr">θεά</l></div></div>'
+          '<sp><speaker n="#x">Χορός</speaker><p>λόγος</p></sp>'
+          '</div></body></text></TEI>',
+    });
+    final work = Work('tlg0012.tlg001.1st1k-grc1\tgrc\t5\tHomer\tIliad');
+    final r = await named('first1k').entry(work).build(files.call);
+    expect(refsOf(Pack.open(r.pack.build())), ['1.1', '1.l1', 'speaker1', 'p1']);
+    expect(files.asked.single, startsWith('https://raw.githubusercontent.com/OpenGreekAndLatin/'));
+  });
+
+  test('a file that has its end twice is read to the first', () {
+    final r = importTei(
+      '<TEI><text><body><p n="1">Encolpius</p></body></text></TEI>\n</body></text></TEI>',
+      named('perseus-latin').entry(at('')).info(),
+      cited: true,
+    );
+    expect(r.pack.passageCount, 1);
+  });
+
+  test('papyri: a volume is one text with places and dates, in the order of its numbers', () async {
+    String papyrus(String number, String hgv, String text) =>
+        '<TEI><teiHeader><idno type="ddb-hybrid">p.test;2;$number</idno><idno type="HGV">$hgv</idno>'
+        '</teiHeader><text><body><div type="edition"><head>SB 1</head><ab>'
+        '<lb n="1"/>$text</ab></div></body></text></TEI>';
+    final files = Files({
+      'DDbDP/0/12.xml': papyrus('10', '12', 'χαίρειν <gap reason="lost"/>'),
+      'DDbDP/0/13.xml': papyrus('9', '13', '<expan>ἔτ<ex>ους</ex></expan> α'),
+      'DDbDP/1/1000a.xml': papyrus('11', '1000a', ''),
+      'HGV1/12.xml': '<TEI><title>Brief</title><origPlace>Theben</origPlace></TEI>',
+      'HGV1/13.xml': '<TEI><title>unbekannt</title><origDate when="1">I n.Chr.</origDate></TEI>',
+    });
+    final r = await named('papyri').entry(at('DDbDP/whole/12-13 1000a!')).build(files.call);
+    final p = Pack.open(r.pack.build());
+    expect(refsOf(p), ['9', '10']);
+    expect(p.passageText(0), 'ἔτους α');
+    expect(
+      [
+        for (var i = 0; i < 2; i++)
+          for (final a in p.annotationsOf(i))
+            if (a.type == 'head') a.data['text'],
+      ],
+      ['I n.Chr.', 'Brief · Theben'],
+    );
+    expect(r.warnings, {'document without legible words': 1});
+  });
+
+  test('Diorisis: only the text itself is taken out of the archive', () async {
+    final text = utf8.encode('<sentence location="1"><word form="lo/gos"/></sentence>');
+    final packed = Uint8List.fromList(ZLibCodec(raw: true).encode(text));
+    final archive = Uint8List.fromList([...List.filled(7, 0), ...packed, 0, 0]);
+    final files = Files({'files/11296247': archive});
+    final r = await named('diorisis').entry(at('7+${packed.length}')).build(files.call);
+    expect(Pack.open(r.pack.build()).passageText(0), 'λόγος');
+    expect(files.asked, ['https://ndownloader.figshare.com/files/11296247#7+${packed.length}']);
+  });
+
+  test('large sources come in pieces', () async {
+    final asked = <(int, int)?>[];
+    final entry = named('edcs').entry(at('100+40000000', language: 'la'));
+    await entry.build((address, {range}) async {
+      asked.add(range);
+      return Uint8List(0);
+    });
+    expect(asked, [(100, 16000000), (16000100, 16000000), (32000100, 8000000)]);
+  });
+
+  test('the Talmud is cited by leaf, side and line, the Mishnah by chapter', () {
+    PackInfo info() => named('sefaria').entry(at('', language: 'he')).info();
+    final daf = importSefaria(
+      '{"sectionNames":["Daf","Line"],"text":[[],[],["<b>מאימתי</b> קורין",""],["תנא<sup>1</sup>"]]}',
+      info(),
+    );
+    final p = Pack.open(daf.pack.build());
+    expect(refsOf(p), ['2a.1', '2b.1']);
+    expect([p.passageText(0), p.passageText(1)], ['מאימתי קורין', 'תנא']);
+    final mishnah = importSefaria(
+      '{"sectionNames":["Chapter","Mishnah"],"text":[["אור"],["כל","שעה"]]}',
+      info(),
+    );
+    expect(refsOf(Pack.open(mishnah.pack.build())), ['1.1', '2.1', '2.2']);
+  });
+
+  test('sizes are for people', () {
+    expect(
+      [
+        for (final n in [0.0432, 3.14, 7, 260.4]) CatalogueEntry.sizeOf(n),
+      ],
+      ['43 kB', '3.1 MB', '7 MB', '260 MB'],
+    );
+  });
+}
