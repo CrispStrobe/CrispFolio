@@ -6,6 +6,7 @@ workspace:
   - packages/folio_core
   - packages/folio_import
   - packages/folio_tools
+  - packages/folio_translate
 dependencies:
   folio_core: ^0.1.0
 dev_dependencies:

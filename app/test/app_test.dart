@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_translate/folio_translate.dart';
 import 'package:material_ui/material_ui.dart';
 
 PackInfo info(String id, String language, String references) => PackInfo(
@@ -45,6 +46,7 @@ Future<Shelf> shelfWith(List<ImportResult> texts, {Storage? storage}) async {
   final shelf = Shelf(
     storage ?? MemoryStorage(),
     // The clock of a widget test does not reach into an isolate.
+    openModels: (_) => FakeModels(),
     linker: (job, onProgress) async {
       final links = startLinking(job)..run().forEach(onProgress);
       return links.pack;
@@ -55,6 +57,40 @@ Future<Shelf> shelfWith(List<ImportResult> texts, {Storage? storage}) async {
     await shelf.add(t.pack.build());
   }
   return shelf;
+}
+
+/// A model that says "Wort" for every word.
+class FakeModels implements ModelStore, Translator {
+  final _here = <String>{};
+
+  @override
+  bool canHold(TranslationModel model) => model.native == null;
+
+  @override
+  Future<Set<String>> installed() async => {..._here};
+
+  @override
+  Future<void> get(TranslationModel model, void Function(double done) onProgress) async {
+    onProgress(0.5);
+    _here.add(model.id);
+  }
+
+  @override
+  Future<void> remove(String id) async => _here.remove(id);
+
+  @override
+  Future<Translator> open(String id) async => this;
+
+  @override
+  Stream<Rendering> translate(List<String> sentences, {String? target}) async* {
+    for (final s in sentences) {
+      final count = s.split(' ').length;
+      yield (
+        text: List.filled(count, 'Wort').join(' '),
+        links: [for (var i = 0; i < count; i++) (source: i, weight: 0.9)],
+      );
+    }
+  }
 }
 
 Future<void> show(WidgetTester tester, Shelf shelf, Size size) async {
@@ -163,7 +199,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Show another text beside this one'));
     await tester.pumpAndSettle();
-    expect(find.byType(PopupMenuItem<String>), findsNWidgets(2));
+    // Only this text, the other edition, and a machine translation.
+    expect(find.byType(PopupMenuItem<String>), findsNWidgets(3));
     await tester.tap(
       find.byWidgetPredicate((w) => w is PopupMenuItem<String> && w.value == 'vulgate'),
     );
@@ -305,5 +342,34 @@ void main() {
     await tester.tap(find.text('Transliteration'));
     await tester.pumpAndSettle();
     expect(find.text('ektisen'), findsNothing);
+  });
+
+  testWidgets('a machine translates a section, and it stands beside the text', (tester) async {
+    final shelf = await shelfWith([greek()]);
+    await show(tester, shelf, const Size(1000, 900));
+    await tester.tap(find.text('Title of gnt'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Translate by machine…'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('nothing is sent anywhere'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('Download the model'));
+    await tester.pumpAndSettle();
+    expect(shelf.installedModels, {'many-languages'});
+    await tester.tap(find.text('Translate'));
+    await tester.pumpAndSettle();
+    // Back in the text, with the translation of chapter 1 beside it.
+    final id = Shelf.machineId('gnt', 'de');
+    final made = await shelf.open(id);
+    expect(made.passageCount, 79);
+    expect(made.passageText(0), 'Wort Wort');
+    expect(made.info.edition, contains('not checked'));
+    expect(find.textContaining('Wort', findRichText: true), findsWidgets);
+    // More of the text joins what is there.
+    await shelf.translateInto('gnt', models.last, 'de', [79]);
+    expect((await shelf.open(id)).passageCount, 80);
+    expect(shelf.translating, isEmpty);
   });
 }

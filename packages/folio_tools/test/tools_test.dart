@@ -5,6 +5,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_tools/io.dart';
+import 'package:folio_translate/folio_translate.dart';
 import 'package:test/test.dart';
 
 PackInfo info(String id, String language, String references) => PackInfo(
@@ -95,7 +96,7 @@ void main() {
       for (final p in _library.packs) await _library.open(p.id),
       open(importVerseLines('Im Anfang', 'JHN 1:1', info('gnt-de', 'de', 'bible'))),
     ]);
-    for (final c in commands.where((c) => !c.online)) {
+    for (final c in commands.where((c) => !c.online && c.name != 'translate')) {
       final result = await c(library, arguments[c.name]!);
       expect(jsonEncode(result), isNotEmpty);
       expect(c.show(result), isNotEmpty, reason: c.name);
@@ -246,4 +247,76 @@ void main() {
       ['hebrew-PSA.3.2', 'english-PSA.3.1'],
     );
   });
+
+  test('a passage is translated sentence by sentence, linked and stored', () async {
+    final latin = open(
+      importPlain('Deus creavit; homo dixit magna voce.', info('la', 'la', 'plain')),
+    );
+    final shelf = _Shelf([latin]);
+    final translate = commands.singleWhere((c) => c.name == 'translate');
+    final place = {'text': 'la', 'ref': latin.refs[0], 'to': 'de', 'save': 'la-de'};
+    final r = await translate(shelf, place);
+    expect(shelf.asked, ['Deus creavit;', 'homo dixit magna voce.']);
+    expect(r['machine'], isTrue);
+    expect(translate.show(r), contains('Machine translation, not checked'));
+    final saved = await shelf.open('la-de');
+    expect(saved.passageText(0), 'creavit; Deus voce. magna dixit homo');
+    expect(saved.info.edition, contains('not checked'));
+    final links = saved.layer('link:la')!;
+    expect([for (var t = 0; t < 6; t++) links.value(t)], ['2', '1', '6', '5', '4', '3?']);
+    await expectLater(translate(shelf, place), throwsA(isA<UserError>()));
+  });
+
+  test('models are not offered for what they do not know', () {
+    final plato = info('p', 'grc', 'plain'), john = info('j', 'grc', 'bible');
+    final large = models.singleWhere((m) => m.id == 'many-languages');
+    expect(large.fits(john, 'de'), isTrue);
+    expect(large.fits(plato, 'de'), isFalse);
+    expect(large.fits(info('l', 'la-x-medieval', 'plain'), 'de'), isTrue);
+    expect(models.singleWhere((m) => m.id == 'madlad').fits(plato, 'fr'), isTrue);
+  });
+
+  test('a model that repeats itself is cut off', () async {
+    final text = Pack.open(importPlain('la la la la la.', info('x', 'la', 'plain')).pack.build());
+    final r = await translatePassages(_Shelf([]), models.last, text, [0], 'de').single;
+    expect(r.text, '[…]');
+    expect(r.links, isEmpty);
+  });
+
+  test('a missing model is named', () {
+    final call = commands.singleWhere((c) => c.name == 'translate')(_Shelf([], ready: {}), {
+      'text': 'gnt',
+      'ref': 'JHN.1.1',
+    });
+    expect(call, throwsA(isA<UserError>()));
+  });
+}
+
+/// Has a model that says the words backwards.
+class _Shelf extends MemoryLibrary implements ModelLibrary, Translator {
+  _Shelf(super.packs, {this.ready = const {'many-languages'}});
+
+  final Set<String> ready;
+  final asked = <String>[];
+
+  @override
+  Set<String> get installedModels => ready;
+
+  @override
+  Future<Translator> translator(TranslationModel model) async => this;
+
+  @override
+  Stream<Rendering> translate(List<String> sentences, {String? target}) async* {
+    for (final s in sentences) {
+      asked.add(s);
+      final words = s.split(' ');
+      yield (
+        text: words.reversed.join(' '),
+        links: [
+          for (var i = words.length - 1; i >= 0; i--)
+            (source: i, weight: words[i] == 'homo' ? 0.1 : 0.9),
+        ],
+      );
+    }
+  }
 }

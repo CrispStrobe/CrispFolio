@@ -1,7 +1,15 @@
+import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_tools/io.dart';
+import 'package:folio_translate/folio_translate.dart';
+import 'package:folio_translate/native.dart';
+import 'package:http/http.dart' as http;
+
 import 'build.dart';
+import 'storage.dart';
 
 /// Downloads and builds a pack beside the app, so that it stays responsive.
 Future<Built> downloadPack(String id, void Function(int bytes) onBytes) async {
@@ -35,3 +43,58 @@ Future<Uint8List> _linkInIsolate(LinkJob job, SendPort progress) => Isolate.run(
   }
   return links.pack;
 });
+
+ModelStore openModels(Storage storage) => _FolderModels(storage.folder!);
+
+class _FolderModels implements ModelStore {
+  _FolderModels(this._folder);
+
+  final String _folder;
+  late final _library = FolderLibrary(Directory(_folder));
+
+  @override
+  bool canHold(TranslationModel model) => model.native == null;
+
+  @override
+  Future<Set<String>> installed() async => _library.installedModels;
+
+  @override
+  Future<void> get(TranslationModel model, void Function(double done) onProgress) async {
+    final port = ReceivePort()..listen((done) => onProgress(done as double));
+    try {
+      await _getInIsolate(_folder, model.id, port.sendPort);
+    } finally {
+      port.close();
+    }
+  }
+
+  static Future<void> _getInIsolate(String folder, String id, SendPort progress) =>
+      Isolate.run(() async {
+        final client = http.Client();
+        var told = 0.0;
+        try {
+          await FolderLibrary(Directory(folder)).getModel(
+            models.firstWhere((m) => m.id == id),
+            client,
+            onProgress: (done) {
+              if (done - told > 0.005) progress.send(told = done);
+            },
+          );
+        } finally {
+          client.close();
+        }
+      });
+
+  @override
+  Future<void> remove(String id) async {
+    final file = _library.modelFile(id);
+    if (file.existsSync()) await file.delete();
+  }
+
+  /// Phones have too little memory to unpack the large model.
+  @override
+  Future<Translator> open(String id) async {
+    final file = _library.modelFile(id);
+    return IsolateTranslator(file.path, fast: file.lengthSync() < 150000000);
+  }
+}

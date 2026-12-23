@@ -33,6 +33,9 @@ class _DatabaseStorage implements Storage {
 
   final IDBDatabase _database;
 
+  @override
+  String? get folder => null;
+
   IDBObjectStore _files(String mode) =>
       _database.transaction(_store.toJS, mode).objectStore(_store);
 

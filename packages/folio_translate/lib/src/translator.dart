@@ -1,0 +1,33 @@
+import 'dart:typed_data';
+
+import 'gguf.dart';
+import 'marian.dart';
+
+/// Something that translates sentences.
+abstract interface class Translator {
+  /// Translates [sentences] one after the other. Each gives its translation
+  /// and, if the engine knows them, the links between the words.
+  Stream<Rendering> translate(List<String> sentences, {String? target});
+}
+
+/// Translates with the engine written in Dart.
+class DartTranslator implements Translator {
+  DartTranslator(this.model, {this.beams = 4});
+
+  factory DartTranslator.ofFile(Uint8List bytes, {bool fast = false, int beams = 4}) =>
+      DartTranslator(MarianModel(GgufFile(bytes), fast: fast), beams: beams);
+
+  final MarianModel model;
+  final int beams;
+
+  @override
+  Stream<Rendering> translate(List<String> sentences, {String? target}) async* {
+    for (final sentence in sentences) {
+      for (final step in model.translate(sentence, target: target, beams: beams)) {
+        if (step != null) yield step;
+        // Lets other work in between: browsers have no isolates.
+        await Future<void>.delayed(Duration.zero);
+      }
+    }
+  }
+}

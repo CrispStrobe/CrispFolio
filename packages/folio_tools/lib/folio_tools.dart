@@ -6,5 +6,7 @@ export 'src/commands.dart';
 export 'src/download.dart';
 export 'src/import_text.dart';
 export 'src/library.dart';
+export 'src/machine.dart';
 export 'src/mcp.dart';
+export 'src/models.dart';
 export 'src/translation.dart';

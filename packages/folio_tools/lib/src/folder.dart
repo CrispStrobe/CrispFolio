@@ -2,11 +2,15 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_translate/folio_translate.dart';
+import 'package:folio_translate/native.dart';
+import 'package:http/http.dart' as http;
 
 import 'library.dart';
+import 'models.dart';
 
 /// Packs stored as `<id>.folio` in one folder.
-class FolderLibrary implements WritableLibrary {
+class FolderLibrary implements WritableLibrary, ModelLibrary {
   FolderLibrary(this.folder);
 
   /// `$FOLIO_HOME`, or `.crispfolio` in the home folder.
@@ -68,5 +72,86 @@ class FolderLibrary implements WritableLibrary {
     final part = File('${target.path}.part')..writeAsBytesSync(bytes, flush: true);
     part.renameSync(target.path);
     _open.remove(id);
+  }
+
+  /// Where the model [id] is or would be.
+  File modelFile(String id) => File('${folder.path}/models/$id.gguf');
+
+  @override
+  Set<String> get installedModels => {
+    for (final m in models)
+      if (modelFile(m.id).existsSync() && (m.native == null || _native != null)) m.id,
+  };
+
+  static final _native = Platform.environment['CRISPASR_LIBRARY'];
+  final _engines = <String, Translator>{};
+
+  /// `$CRISPASR_LIBRARY` may name the native library of CrispASR, which is
+  /// faster. Without it, the engine in Dart does the work.
+  @override
+  Future<Translator> translator(TranslationModel model) async => _engines[model.id] ??= () {
+    final file = modelFile(model.id);
+    if (_native case final library?) {
+      return NativeTranslator(library, file.path, kind: model.native ?? 'marian');
+    }
+    return DartTranslator.ofFile(file.readAsBytesSync(), fast: true);
+  }();
+
+  /// Downloads [model] into this library.
+  Future<void> getModel(
+    TranslationModel model,
+    http.Client client, {
+    void Function(double done)? onProgress,
+  }) async {
+    final target = modelFile(model.id);
+    target.parent.createSync(recursive: true);
+    final workshop = FileWorkshop(File('${target.path}.part'));
+    try {
+      await downloadModel(model, client, workshop, onProgress: onProgress);
+      workshop.finish(target);
+    } finally {
+      workshop.close();
+    }
+  }
+}
+
+/// Puts a model together on the disk.
+class FileWorkshop implements ModelWorkshop {
+  FileWorkshop(this._part) : _out = _part.openSync(mode: FileMode.write);
+
+  final File _part;
+  final RandomAccessFile _out;
+  late final _weights = File('${_part.path}.weights');
+  RandomAccessFile? _in;
+  bool _open = true;
+
+  @override
+  Future<ReadPart> keep(Stream<List<int>> weights) async {
+    final sink = _weights.openWrite();
+    await sink.addStream(weights);
+    await sink.close();
+    final file = _in = _weights.openSync();
+    return (int from, int to) async {
+      file.setPositionSync(from);
+      return file.readSync(to - from);
+    };
+  }
+
+  @override
+  Future<void> write(Uint8List part) async => _out.writeFromSync(part);
+
+  void finish(File target) {
+    _out.closeSync();
+    _open = false;
+    _part.renameSync(target.path);
+  }
+
+  /// Leaves nothing behind but the finished file.
+  void close() {
+    if (_open) _out.closeSync();
+    _in?.closeSync();
+    for (final f in [_part, _weights]) {
+      if (f.existsSync()) f.deleteSync();
+    }
   }
 }

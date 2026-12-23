@@ -11,6 +11,7 @@ import '../parts/interlinear_text.dart';
 import '../parts/passage_text.dart';
 import '../theme.dart';
 import 'search_page.dart';
+import 'translate_page.dart';
 
 /// Opens a text at [ref], or where the reader left it. [query] marks its
 /// matches in the text.
@@ -56,6 +57,9 @@ class _ReaderPageState extends State<ReaderPage> {
           ),
   );
 }
+
+/// The entry of the menu that opens the page for translating.
+const _machine = ' ';
 
 class _Reader extends StatefulWidget {
   const _Reader({required this.pack, this.ref, this.query});
@@ -210,6 +214,15 @@ class _ReaderState extends State<_Reader> {
     shelf.saveSettings();
   }
 
+  Future<void> _translate() async {
+    final id = await Navigator.of(context).push(
+      MaterialPageRoute<String>(
+        builder: (_) => TranslatePage(pack: _pack, passage: _current.value),
+      ),
+    );
+    if (id != null && mounted) await _showBeside(id);
+  }
+
   Future<void> _linkWords() async {
     final shelf = _shelf!, other = _beside!.info;
     final messenger = ScaffoldMessenger.of(context);
@@ -330,34 +343,35 @@ class _ReaderState extends State<_Reader> {
             selectedIcon: Icon(Icons.table_rows, color: Theme.of(context).colorScheme.primary),
             onPressed: _toggleInterlinear,
           ),
-          if (others.isNotEmpty)
-            PopupMenuButton<String>(
-              tooltip: 'Show another text beside this one',
-              icon: const Icon(Icons.vertical_split_outlined),
-              onSelected: (id) => _showBeside(id.isEmpty ? null : id),
-              itemBuilder: (_) => [
-                // Flutter's CheckedPopupMenuItem cannot be activated by screen
-                // readers on the web.
-                for (final (id, title) in [
-                  ('', 'Only this text'),
-                  for (final p in others) (p.id, p.title),
-                ])
-                  PopupMenuItem(
-                    value: id,
-                    child: Row(
-                      children: [
-                        SizedBox(
-                          width: 34,
-                          child: id == (_beside?.info.id ?? '')
-                              ? const Icon(Icons.check, size: 20, semanticLabel: 'Chosen')
-                              : null,
-                        ),
-                        Expanded(child: Text(title)),
-                      ],
-                    ),
+          PopupMenuButton<String>(
+            tooltip: 'Show another text beside this one',
+            icon: const Icon(Icons.vertical_split_outlined),
+            onSelected: (id) => id == _machine ? _translate() : _showBeside(id.isEmpty ? null : id),
+            itemBuilder: (_) => [
+              // Flutter's CheckedPopupMenuItem cannot be activated by screen
+              // readers on the web.
+              for (final (id, title) in [
+                ('', 'Only this text'),
+                for (final p in others)
+                  (p.id, p.id.endsWith('-machine') ? '${p.title} (machine translation)' : p.title),
+                (_machine, 'Translate by machine…'),
+              ])
+                PopupMenuItem(
+                  value: id,
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 34,
+                        child: id == (_beside?.info.id ?? '')
+                            ? const Icon(Icons.check, size: 20, semanticLabel: 'Chosen')
+                            : null,
+                      ),
+                      Expanded(child: Text(title)),
+                    ],
                   ),
-              ],
-            ),
+                ),
+            ],
+          ),
           IconButton(
             tooltip: 'Search in ${_info.title}',
             icon: const Icon(Icons.search),

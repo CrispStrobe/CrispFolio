@@ -1,9 +1,12 @@
 import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
 
 import 'library.dart';
+import 'machine.dart';
+import 'models.dart';
 import 'translation.dart';
 
 typedef Json = Map<String, Object?>;
@@ -181,6 +184,23 @@ final List<Command> commands = [
     ],
     _interlinear,
     showInterlinear,
+  ),
+  Command(
+    'translate',
+    'machine_translate',
+    'Translates passages of a text with a model that runs on this computer, and shows which '
+        'words belong together. A machine translation can be wrong anywhere and still sound '
+        'right: use printed translations where there are any, and never quote it as one.',
+    const [
+      _text,
+      _ref,
+      Param('to', 'Language code, such as de or en', fallback: 'en'),
+      Param('model', 'Id of the model; without it, the best one that is installed'),
+      Param('limit', 'Most passages to translate', type: 'integer', fallback: 5),
+      Param('save', 'Stores the translated passages as a text with this id'),
+    ],
+    _translate,
+    (r) => [showInterlinear(r), 'Machine translation, not checked. ${r['credit']}'].join('\n'),
   ),
   Command(
     'align',
@@ -479,35 +499,39 @@ Future<Json> _interlinear(Library library, Json a) async {
     }
   }
   return {
-    'source': _source(pack.info),
-    'direction': pack.info.rightToLeft ? 'rtl' : 'ltr',
-    if (translation != null) 'translation': _source(translation.info),
-    'passages': [
-      for (final p in found.take(limit))
-        {
-          'ref': pack.refs[p],
-          'words': [
-            for (final u in interlinear(pack, p, translation))
-              {
-                'text': u.text(pack),
-                'transliteration': ?u.transliteration(pack),
-                'lemma': ?u.lemma(pack),
-                'gloss': ?u.gloss(pack),
-                if (translation != null) ...{
-                  'translation': u.translationText(translation),
-                  if (!u.sure) 'doubtful': true,
-                },
-              },
-          ],
-          if (translation != null)
-            'translation': [
-              for (final q in alongside(pack, p, translation)) translation.passageText(q),
-            ].join(' '),
-        },
-    ],
+    ..._sideBySide(pack, found.take(limit), translation),
     if (found.length > limit) 'more': found.length - limit,
   };
 }
+
+Json _sideBySide(Pack pack, Iterable<int> passages, Pack? translation) => {
+  'source': _source(pack.info),
+  'direction': pack.info.rightToLeft ? 'rtl' : 'ltr',
+  if (translation != null) 'translation': _source(translation.info),
+  'passages': [
+    for (final p in passages)
+      {
+        'ref': pack.refs[p],
+        'words': [
+          for (final u in interlinear(pack, p, translation))
+            {
+              'text': u.text(pack),
+              'transliteration': ?u.transliteration(pack),
+              'lemma': ?u.lemma(pack),
+              'gloss': ?u.gloss(pack),
+              if (translation != null) ...{
+                'translation': u.translationText(translation),
+                if (!u.sure) 'doubtful': true,
+              },
+            },
+        ],
+        if (translation != null)
+          'translation': [
+            for (final q in alongside(pack, p, translation)) translation.passageText(q),
+          ].join(' '),
+      },
+  ],
+};
 
 /// Columns side by side, broken into lines like running text. Terminals differ
 /// in how they turn right-to-left scripts, so those get one word on each line.
@@ -563,6 +587,62 @@ String showInterlinear(Json r) {
 
 /// Letters that take up space: marks stand above or below others.
 int _width(String s) => s.runes.where((r) => !isMark(r)).length;
+
+/// The model for [source] into [target]: the one asked for, or the best.
+Future<(TranslationModel, Translator)> _modelFor(
+  Library library,
+  PackInfo source,
+  String target,
+  String? id,
+) async {
+  if (library is! ModelLibrary) throw UserError('This library has no translation models');
+  final fitting = [
+    for (final m in models)
+      if (id == null ? m.fits(source, target) : m.id == id && m.to.containsKey(target)) m,
+  ];
+  if (fitting.isEmpty) {
+    throw UserError(
+      id == null
+          ? 'No model translates ${source.title} (${source.language}) into "$target"'
+          : 'No model "$id" for "$target". Models: ${models.map((m) => m.id).join(', ')}',
+    );
+  }
+  for (final m in fitting) {
+    if (library.installedModels.contains(m.id)) return (m, await library.translator(m));
+  }
+  throw UserError(
+    'No translation model for this yet. Try: '
+    '${[for (final m in fitting) 'folio get ${m.id} (${m.megabytes} MB)'].join(' or ')}',
+  );
+}
+
+Future<Json> _translate(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String), target = a['to'] as String;
+  final found = _find(pack, a['ref'] as String), limit = a['limit'] as int;
+  final (model, engine) = await _modelFor(library, pack.info, target, a['model'] as String?);
+  final done = await translatePassages(
+    engine,
+    model,
+    pack,
+    found.take(limit).toList(),
+    target,
+  ).toList();
+  final save = a['save'] as String?;
+  final bytes = machinePack(pack, model, target, done, id: save);
+  final translation = Pack.open(bytes);
+  if (save != null) {
+    if (library is! WritableLibrary) throw UserError('This library cannot be changed');
+    if (library.packs.any((p) => p.id == save)) throw UserError('There is a text "$save" already');
+    await library.store(bytes);
+  }
+  return {
+    'machine': true,
+    'credit': model.credit,
+    'saved': ?save,
+    ..._sideBySide(pack, [for (final p in done) p.passage], translation),
+    if (found.length > limit) 'more': found.length - limit,
+  };
+}
 
 Future<Json> _align(Library library, Json a) async {
   if (library is! WritableLibrary) throw UserError('This library cannot be changed');

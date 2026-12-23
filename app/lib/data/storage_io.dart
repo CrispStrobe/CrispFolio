@@ -16,6 +16,9 @@ class _FolderStorage implements Storage {
 
   final Directory _folder;
 
+  @override
+  String get folder => _folder.path;
+
   File _file(String name) => File('${_folder.path}/$name');
 
   @override

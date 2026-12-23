@@ -226,6 +226,13 @@ packages:
       relative: true
     source: path
     version: "0.1.0"
+  folio_translate:
+    dependency: "direct main"
+    description:
+      path: "../packages/folio_translate"
+      relative: true
+    source: path
+    version: "0.1.0"
   hooks:
     dependency: transitive
     description:

@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_translate/folio_translate.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'build.dart' as build;
@@ -47,14 +48,17 @@ class ShelfItem {
 }
 
 /// The user's texts and settings.
-class Shelf extends ChangeNotifier implements WritableLibrary {
-  Shelf(this._storage, {Downloader? downloader, Linker? linker})
+class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary {
+  Shelf(this._storage, {Downloader? downloader, Linker? linker, build.OpenModels? openModels})
     : _download = downloader ?? build.downloadPack,
-      _link = linker ?? build.linkWords;
+      _link = linker ?? build.linkWords,
+      _openModels = openModels ?? build.openModels;
 
   final Storage _storage;
   final Downloader _download;
   final Linker _link;
+  final build.OpenModels _openModels;
+  late final _models = _openModels(_storage);
   final _open = <String, Future<Pack>>{};
 
   List<ShelfItem> items = [];
@@ -76,6 +80,16 @@ class Shelf extends ChangeNotifier implements WritableLibrary {
 
   /// What stands below each word there, besides the translation.
   bool showTransliteration = true, showGlosses = true;
+
+  @override
+  Set<String> installedModels = {};
+
+  /// How much is done, for models being downloaded.
+  final modelDownloads = <String, double>{};
+
+  /// Machine translations under way, by text: passages done and wanted.
+  final translating = <String, (int, int)>{};
+  final _stopped = <String>{};
 
   /// How much is done, for translations whose words are being linked.
   final linking = <(String, String), double>{};
@@ -112,6 +126,92 @@ class Shelf extends ChangeNotifier implements WritableLibrary {
   Future<void> _saveIndex() => _save('index.json', {
     'items': [for (final i in items) i.toJson()],
   });
+
+  /// Finds out which models there are. Opening the folder can wait until
+  /// somebody wants to translate.
+  Future<void> loadModels() async {
+    installedModels = await _models.installed();
+    notifyListeners();
+  }
+
+  bool canHold(TranslationModel model) => _models.canHold(model);
+
+  Future<void> getModel(TranslationModel model) async {
+    if (modelDownloads.containsKey(model.id)) return;
+    modelDownloads[model.id] = 0;
+    notifyListeners();
+    try {
+      await _models.get(model, (done) {
+        modelDownloads[model.id] = done;
+        notifyListeners();
+      });
+    } finally {
+      modelDownloads.remove(model.id);
+      await loadModels();
+    }
+  }
+
+  Future<void> removeModel(String id) async {
+    _engines.remove(id);
+    await _models.remove(id);
+    await loadModels();
+  }
+
+  final _engines = <String, Translator>{};
+
+  @override
+  Future<Translator> translator(TranslationModel model) async =>
+      _engines[model.id] ??= await _models.open(model.id);
+
+  static String machineId(String source, String target) => '$source-$target-machine';
+
+  /// Translates [passages] of [source] and adds them to its machine
+  /// translation, which grows as the work goes on.
+  Future<void> translateInto(
+    String source,
+    TranslationModel model,
+    String target,
+    List<int> passages,
+  ) async {
+    if (translating.containsKey(source)) return;
+    final id = machineId(source, target);
+    translating[source] = (0, passages.length);
+    notifyListeners();
+    try {
+      final pack = await open(source);
+      final done = {
+        if (has(id))
+          for (final p in machinePassages(pack, await open(id))) p.passage: p,
+      };
+      Future<void> save() => add(
+        machinePack(pack, model, target, [
+          for (final p in done.keys.toList()..sort()) done[p]!,
+        ], id: id),
+      );
+      final clock = Stopwatch()..start();
+      var count = 0;
+      final engine = await translator(model);
+      await for (final p in translatePassages(engine, model, pack, passages, target)) {
+        done[p.passage] = p;
+        translating[source] = (++count, passages.length);
+        if (count == 1 || clock.elapsed.inSeconds >= 20) {
+          await save();
+          clock.reset();
+        } else {
+          notifyListeners();
+        }
+        if (_stopped.remove(source)) break;
+      }
+      if (count > 0) await save();
+    } finally {
+      translating.remove(source);
+      _stopped.remove(source);
+      notifyListeners();
+    }
+  }
+
+  /// Ends the translation of [source] after the present passage.
+  void stopTranslating(String source) => _stopped.add(source);
 
   Future<void> saveSettings({bool quiet = false}) {
     if (!quiet) notifyListeners();

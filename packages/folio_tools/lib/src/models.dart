@@ -1,0 +1,177 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_translate/folio_translate.dart';
+import 'package:http/http.dart' as http;
+
+import 'library.dart';
+
+/// A model for machine translation that can be downloaded.
+class TranslationModel {
+  const TranslationModel({
+    required this.id,
+    required this.title,
+    required this.megabytes,
+    required this.from,
+    required this.to,
+    required this.licence,
+    required this.credit,
+    required this.address,
+    this.convert = false,
+    this.bibleOnly = const {},
+    this.native,
+  });
+
+  final String id, title;
+
+  /// Size of the download. A model that is converted ends up at a quarter.
+  final int megabytes;
+
+  /// Languages of the texts it was made for. Empty means nearly all.
+  final Set<String> from;
+
+  /// Languages it knows from Bibles alone. Given Plato, it makes up verses.
+  final Set<String> bibleOnly;
+
+  /// Languages it translates into, with the code the model wants, if any.
+  final Map<String, String?> to;
+  final String licence, credit;
+
+  /// A finished file, or the folder of a model to [convert].
+  final String address;
+  final bool convert;
+
+  /// The kind of model for the native library, if only that can run it.
+  final String? native;
+
+  /// Whether it is of use for this text. Texts give codes such as `la-x-medieval`.
+  bool fits(PackInfo text, String target) {
+    final language = text.language.split('-').first;
+    return to.containsKey(target) &&
+        language != target &&
+        (from.isEmpty || from.contains(language)) &&
+        (text.references == 'bible' || !bibleOnly.contains(language));
+  }
+}
+
+/// Models, the better ones for a pair of languages first.
+const models = [
+  TranslationModel(
+    id: 'madlad',
+    title: 'Nearly all languages, best for prose; needs the native library of CrispASR',
+    megabytes: 2037,
+    from: {},
+    to: {
+      'de': 'de', 'en': 'en', 'nl': 'nl', 'fr': 'fr', 'es': 'es', 'it': 'it', 'pt': 'pt', //
+      'pl': 'pl', 'ru': 'ru', 'tr': 'tr', 'ar': 'ar', 'fa': 'fa', 'id': 'id', 'ur': 'ur',
+    },
+    licence: 'Apache-2.0',
+    credit: 'MADLAD-400-3B-MT by Google, Apache 2.0, converted by cstr',
+    address:
+        'https://huggingface.co/cstr/madlad400-3b-mt-GGUF/resolve/main/madlad400-3b-mt-q4_k.gguf',
+    native: 'madlad',
+  ),
+  TranslationModel(
+    id: 'arabic-german',
+    title: 'Arabic to German',
+    megabytes: 87,
+    from: {'ar'},
+    to: {'de': null},
+    licence: 'CC-BY-4.0',
+    credit: 'Opus-MT ar-de by Helsinki-NLP, CC BY 4.0, converted by cstr',
+    address: 'https://huggingface.co/cstr/opus-mt-ar-de-GGUF/resolve/main/opus-mt-ar-de-q8_0.gguf',
+  ),
+  TranslationModel(
+    id: 'arabic-english',
+    title: 'Arabic to English',
+    megabytes: 87,
+    from: {'ar'},
+    to: {'en': null},
+    licence: 'CC-BY-4.0',
+    credit: 'Opus-MT ar-en by Helsinki-NLP, CC BY 4.0, converted by cstr',
+    address: 'https://huggingface.co/cstr/opus-mt-ar-en-GGUF/resolve/main/opus-mt-ar-en-q8_0.gguf',
+  ),
+  TranslationModel(
+    id: 'many-languages',
+    title: 'Latin, Hebrew, Persian, Arabic and others to German, English and Dutch',
+    megabytes: 945,
+    from: {
+      'la', 'grc', 'hbo', 'he', 'arc', 'syr', 'ar', 'fa', 'ota', 'got', 'cu', 'sa', 'ang', //
+      'el', 'es', 'fr', 'frm', 'it', 'ru', 'de', 'en',
+    },
+    to: {'de': 'deu', 'en': 'eng', 'nl': 'nld'},
+    licence: 'Apache-2.0',
+    credit: 'OPUS-MT tc-bible-big-mul-deu_eng_nld by Helsinki-NLP, Apache 2.0',
+    address:
+        'https://huggingface.co/Helsinki-NLP/opus-mt-tc-bible-big-mul-deu_eng_nld/resolve/main',
+    convert: true,
+    bibleOnly: {'grc', 'hbo', 'he', 'arc', 'syr', 'got', 'cu', 'fa', 'ota'},
+  ),
+];
+
+/// A library that also holds translation models.
+abstract interface class ModelLibrary implements Library {
+  /// Ids of the models that are ready.
+  Set<String> get installedModels;
+
+  Future<Translator> translator(TranslationModel model);
+}
+
+/// Where a converted model is put together: it is too large for memory.
+abstract interface class ModelWorkshop {
+  /// Stores the weights as they arrive and lets them be read in parts.
+  Future<ReadPart> keep(Stream<List<int>> weights);
+  Future<void> write(Uint8List part);
+}
+
+/// Loads [model] and hands the finished file to [workshop], part by part.
+/// [onProgress] hears the share that is done.
+Future<void> downloadModel(
+  TranslationModel model,
+  http.Client client,
+  ModelWorkshop workshop, {
+  void Function(double done)? onProgress,
+}) async {
+  Future<Stream<List<int>>> open(String address) async {
+    final response = await client.send(http.Request('GET', Uri.parse(address)));
+    if (response.statusCode != 200) throw UserError('$address answered ${response.statusCode}');
+    return response.stream;
+  }
+
+  var arrived = 0;
+  final share = model.convert ? 0.85 : 1.0;
+  Stream<List<int>> counted(Stream<List<int>> data) => data.map((part) {
+    arrived += part.length;
+    onProgress?.call((arrived / (model.megabytes * 1e6)).clamp(0, 1) * share);
+    return part;
+  });
+
+  try {
+    if (!model.convert) {
+      await for (final part in counted(await open(model.address))) {
+        await workshop.write(Uint8List.fromList(part));
+      }
+      return;
+    }
+    Future<Uint8List> file(String name) async {
+      final out = BytesBuilder(copy: false);
+      await (await open('${model.address}/$name')).forEach(out.add);
+      return out.takeBytes();
+    }
+
+    await convertMarian(
+      name: model.id,
+      config: utf8.decode(await file('config.json')),
+      generation: utf8.decode(await file('generation_config.json')),
+      vocabulary: utf8.decode(await file('vocab.json')),
+      sourcePieces: await file('source.spm'),
+      targetPieces: await file('target.spm'),
+      weights: await workshop.keep(counted(await open('${model.address}/model.safetensors'))),
+      write: workshop.write,
+      onProgress: (done) => onProgress?.call(share + done * (1 - share)),
+    );
+  } on http.ClientException catch (e) {
+    throw UserError('Download failed: ${e.message}');
+  }
+}

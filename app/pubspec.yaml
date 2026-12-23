@@ -16,6 +16,8 @@ dependencies:
     path: ../packages/folio_import
   folio_tools:
     path: ../packages/folio_tools
+  folio_translate:
+    path: ../packages/folio_translate
   http: ^1.5.0
   material_ui: ^1.1.0
   path_provider: ^2.1.0
@@ -28,6 +30,8 @@ dependency_overrides:
     path: ../packages/folio_core
   folio_import:
     path: ../packages/folio_import
+  folio_translate:
+    path: ../packages/folio_translate
 
 dev_dependencies:
   flutter_lints: ^6.0.0

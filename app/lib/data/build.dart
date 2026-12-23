@@ -2,9 +2,27 @@ import 'dart:typed_data';
 
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
 
-export 'build_io.dart' if (dart.library.js_interop) 'build_web.dart' show downloadPack, linkWords;
+import 'storage.dart';
+
+export 'build_io.dart'
+    if (dart.library.js_interop) 'build_web.dart'
+    show downloadPack, linkWords, openModels;
+
+/// Models for machine translation on this device.
+abstract interface class ModelStore {
+  /// Whether this device can take [model] in.
+  bool canHold(TranslationModel model);
+
+  Future<Set<String>> installed();
+  Future<void> get(TranslationModel model, void Function(double done) onProgress);
+  Future<void> remove(String id);
+  Future<Translator> open(String id);
+}
+
+typedef OpenModels = ModelStore Function(Storage storage);
 
 /// A finished pack with what the importer could not read.
 typedef Built = ({Uint8List bytes, Map<String, int> warnings});

@@ -13,6 +13,7 @@ import 'folder.dart';
 import 'import_text.dart';
 import 'library.dart';
 import 'mcp.dart';
+import 'models.dart';
 
 final _formats = importFormats.keys;
 
@@ -59,6 +60,7 @@ String _usage() {
     '  mcp\n      Serves these commands to an assistant over standard input and output.',
     '',
     'Add --json for machine-readable output. Packs are in \$FOLIO_HOME or ~/.crispfolio.',
+    '\$CRISPASR_LIBRARY can name the native library of CrispASR for faster translation.',
   ];
   return lines.join('\n');
 }
@@ -105,17 +107,34 @@ Future<int> _get(FolderLibrary library, List<String> ids) async {
       final i = e.info();
       stdout.writeln('${i.id.padRight(20)}${i.title} (${i.language}, ${i.licence.id})');
     }
+    stdout.writeln('\nModels for machine translation:');
+    for (final m in models) {
+      stdout.writeln('${m.id.padRight(20)}${m.title} (${m.megabytes} MB, ${m.licence})');
+    }
     return 0;
   }
   final entries = [
     for (final id in ids)
-      catalogue.where((e) => e.info().id == id).firstOrNull ??
-          (throw UserError('Nothing called "$id" to download. Try: folio get')),
+      if (!models.any((m) => m.id == id))
+        catalogue.where((e) => e.info().id == id).firstOrNull ??
+            (throw UserError('Nothing called "$id" to download. Try: folio get')),
   ];
   final client = http.Client();
   try {
     for (final entry in entries) {
       _store(library, await download(entry, client));
+    }
+    for (final model in models.where((m) => ids.contains(m.id))) {
+      var told = -1;
+      await library.getModel(
+        model,
+        client,
+        onProgress: (done) {
+          final tenth = (done * 10).floor();
+          if (tenth > told) stderr.writeln('${model.id}: ${(told = tenth) * 10} %');
+        },
+      );
+      stdout.writeln('${model.id}: ready');
     }
   } finally {
     client.close();
