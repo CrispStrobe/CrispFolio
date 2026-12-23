@@ -22,6 +22,18 @@ const analysisModels = [
         '$_spacy/chcaa/grc_odycy_joint_sm/resolve/main/grc_odycy_joint_sm-any-py3-none-any.whl',
   ),
   AnalysisModel(
+    id: 'words-grc-nt',
+    title: 'greCy, Greek like that of the New Testament and Herodotus',
+    megabytes: 66,
+    language: 'grc',
+    licence: 'MIT',
+    credit: 'greCy (grc_proiel_sm) by Jacobo Myerston, MIT, from the PROIEL treebank',
+    address:
+        'https://github.com/CrispStrobe/greCy/releases/download/v1.0-models/'
+        'grc_proiel_sm-0.0.0-py3-none-any.whl',
+    closedToBrowsers: true,
+  ),
+  AnalysisModel(
     id: 'words-la',
     title: 'LatinCy, Latin of all periods',
     megabytes: 19,
@@ -69,18 +81,23 @@ const analysisModels = [
   ),
 ];
 
-/// The model that analyses words of the language of [text], if there is one.
-AnalysisModel? analysisFor(PackInfo text) {
-  final language = text.language.split('-').first;
-  return analysisModels
-      .where((m) => m.language == (language == 'hbo' ? 'he' : language))
-      .firstOrNull;
+/// The models that analyse words of the language of [text], the best first.
+List<AnalysisModel> analysisFor(PackInfo text) {
+  final own = text.language.split('-').first, language = own == 'hbo' ? 'he' : own;
+  return [
+    for (final m in analysisModels)
+      if (m.language == language) m,
+  ];
 }
 
 const _by = 'A program analysed the words: ';
 
 /// Whether [text] has dictionary forms that people have checked.
 bool hasCheckedLemmas(Pack text) => text.layerNames.contains('lemma') && !isGuessed(text.info);
+
+/// Whether [model] analysed the words of [text].
+bool isAnalysedBy(PackInfo text, LocalModel model) =>
+    text.notes.any((n) => n.startsWith('$_by${model.credit}'));
 
 /// Whether a program made the dictionary forms of a text.
 bool isGuessed(PackInfo text) => text.notes.any((n) => n == lemmaNote || n.startsWith(_by));
@@ -225,8 +242,13 @@ _Reader _readerOf(Uint8List model) {
     return (words, _, sentences) => _readHebrew(hebrew, words, sentences);
   }
   final pipeline = SpacyPipeline(model);
+  final greCy = pipeline.name.startsWith('grc_proiel'), dropped = RegExp(r"^(.+)['’᾽]$");
   return (words, spaces, sentences) sync* {
-    final job = pipeline.begin(words, spaces, sentences: sentences);
+    // greCy knows only this sign for a dropped vowel.
+    final read = greCy
+        ? [for (final w in words) w.replaceFirstMapped(dropped, (m) => '${m[1]}ʼ')]
+        : words;
+    final job = pipeline.begin(read, spaces, sentences: sentences);
     while (job.step()) {
       yield null;
     }

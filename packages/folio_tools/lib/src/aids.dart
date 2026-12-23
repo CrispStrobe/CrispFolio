@@ -93,8 +93,8 @@ List<Aid> aidsFor(
   ];
   return [
     for (final d in dictionaries) Aid._(AidKind.dictionary, entry: d.entry),
-    if (analysisFor(text) case final model? when fitsHere(model))
-      Aid._(AidKind.analysis, model: model),
+    for (final m in analysisFor(text))
+      if (fitsHere(m)) Aid._(AidKind.analysis, model: m),
     if (formsFor(text) case final forms?) Aid._(AidKind.words, entry: forms),
     if (meaningsFor(text) case final entry?) Aid._(AidKind.meanings, entry: entry),
     if (text.references == 'bible')

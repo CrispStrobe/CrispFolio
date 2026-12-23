@@ -61,7 +61,7 @@ void main() {
 
   test('Hebrew is analysed by a model of another kind', () async {
     for (final language in ['he', 'hbo']) {
-      expect(analysisFor(_info(language))?.id, 'words-he');
+      expect(analysisFor(_info(language)).single.id, 'words-he');
     }
     final text = importPlain(
       'בראשית ברא אלהים. את הארץ, ואת השמים.\n\nברא אלהים',
@@ -77,6 +77,7 @@ void main() {
     expect(layer('pos', 0), isNotEmpty);
     expect(layer('morph', 0), contains('Number=Sing'));
     expect(layer('lemma', 2), 'אלהים');
+    expect(Query.parse('morph:number=sing').run(pack), isNotEmpty);
     // Words depend on words of the same sentence.
     for (final (from, to) in [(0, 3), (3, 7), (7, 9)]) {
       for (var t = from; t < to; t++) {

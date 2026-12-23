@@ -76,9 +76,11 @@ class _ReadingAidsState extends State<ReadingAids> {
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), info = widget.pack.info;
+    // What people have done, no program does again.
+    final checked = widget.pack.layerNames.contains('morph') && !isGuessed(info);
     final aids = [
       for (final a in aidsFor(info, readers: shelf.readers, canHold: shelf.canHold))
-        if (widget.kinds?.contains(a.kind) ?? true) a,
+        if ((widget.kinds?.contains(a.kind) ?? true) && !(checked && a.kind == AidKind.analysis)) a,
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -132,10 +134,8 @@ class _AidTile extends StatelessWidget {
     );
 
     final (String title, String? action, VoidCallback? act) = switch (aid.kind) {
-      AidKind.analysis when pack.layerNames.contains('morph') => (
-        isGuessed(pack.info)
-            ? 'A program has analysed every word'
-            : 'Every word has its class and form',
+      AidKind.analysis when isAnalysedBy(pack.info, model!) => (
+        'Analysed by a program: ${aid.title}',
         null,
         null,
       ),
@@ -143,7 +143,7 @@ class _AidTile extends StatelessWidget {
         'Find class, form and dictionary form of every word, and what it depends on. ${aid.title}',
         'Analyse',
         () => add(
-          shelf.addAnalysis(id),
+          shelf.addAnalysis(id, model as AnalysisModel),
           'Analysing the words of ${pack.info.title}',
           'each word is analysed now',
         ),

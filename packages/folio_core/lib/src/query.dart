@@ -400,7 +400,12 @@ class _Matches {
   /// Terms that list several values, such as glosses or `Case=Nom|Number=Sing`,
   /// or the way to a small semantic domain through larger ones. A pattern has to match one of them.
   static Iterable<int> _matchParts(Strings terms, List<String> patterns) sync* {
-    final regex = RegExp('^(?:${patterns.map(_wildcards).join('|')})\$', unicode: true);
+    // Nobody has to remember that it is written `Case=Abl`.
+    final regex = RegExp(
+      '^(?:${patterns.map(_wildcards).join('|')})\$',
+      unicode: true,
+      caseSensitive: false,
+    );
     for (var i = 0; i < terms.length; i++) {
       final parts = terms[i].split(_separator);
       if (parts.any(

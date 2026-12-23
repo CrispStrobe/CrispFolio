@@ -470,17 +470,17 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
 
   /// Finds class, form and syntax of each word. Downloads the model if it is not
   /// there yet.
-  Future<void> addAnalysis(String id) => _adding(id, AidKind.analysis, () async {
-    final model = analysisFor(packs.firstWhere((p) => p.id == id))!;
-    if (!installedModels.contains(model.id)) await getModel(model);
-    var told = 0.0;
-    final bytes = await _models.analyse(await _bytes(id), model, (done) {
-      if (done - told < 0.01) return;
-      adding[(id, AidKind.analysis)] = told = done;
-      notifyListeners();
-    });
-    if (has(id)) await add(bytes);
-  });
+  Future<void> addAnalysis(String id, AnalysisModel model) =>
+      _adding(id, AidKind.analysis, () async {
+        if (!installedModels.contains(model.id)) await getModel(model);
+        var told = 0.0;
+        final bytes = await _models.analyse(await _bytes(id), model, (done) {
+          if (done - told < 0.01) return;
+          adding[(id, AidKind.analysis)] = told = done;
+          notifyListeners();
+        });
+        if (has(id)) await add(bytes);
+      });
 
   @override
   Future<Uint8List> analyse(Uint8List text, AnalysisModel model) =>

@@ -324,7 +324,7 @@ final List<Command> commands = [
         'on in the sentence, with a model that runs on this computer, and stores that with the '
         'text. Then pos:, morph:, lemma: and relation: can be searched, such as pos:verb, '
         'morph:case=abl or relation:nsubj. What people have checked is not replaced.',
-    const [_text],
+    const [_text, Param('model', 'Id of the model; without it, the best one that is installed')],
     _analyse,
     (r) => '${r['words']} words of ${r['text']} analysed by a program, not checked. ${r['credit']}',
   ),
@@ -1024,16 +1024,21 @@ Future<Json> _lemmas(Library library, Json a) async {
 Future<Json> _analyse(Library library, Json a) async {
   if (library is! WritableLibrary) throw UserError('This library cannot be changed');
   final pack = await library.open(a['text'] as String), info = pack.info;
-  final model = analysisFor(info);
-  if (model == null) {
+  final wanted = a['model'] as String?;
+  final fitting = [
+    for (final m in analysisFor(info))
+      if (wanted == null || m.id == wanted) m,
+  ];
+  if (fitting.isEmpty) {
     throw UserError(
-      'There is no model for the language "${info.language}". There are models for: '
-      '${analysisModels.map((m) => m.language).join(', ')}',
+      'There is no such model for the language "${info.language}". Models: '
+      '${analysisModels.map((m) => '${m.id} (${m.language})').join(', ')}',
     );
   }
   final models = library is ModelLibrary ? library as ModelLibrary : null;
-  if (models == null || !models.installedModels.contains(model.id)) {
-    throw UserError('Try first: folio get ${model.id} (${model.megabytes} MB)');
+  final model = fitting.where((m) => models?.installedModels.contains(m.id) ?? false).firstOrNull;
+  if (models == null || model == null) {
+    throw UserError('Try first: folio get ${fitting.first.id} (${fitting.first.megabytes} MB)');
   }
   if (pack.layerNames.contains('morph') && !isGuessed(info)) {
     throw UserError('People have analysed the words of "${info.id}" already');
