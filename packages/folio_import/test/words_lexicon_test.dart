@@ -46,7 +46,10 @@ void main() {
       info(),
     );
     final p = Pack.open(r.pack.build());
-    expect([for (var i = 0; i < p.passageCount; i++) p.refs[i]], ['puella#N1', 'puellus#N2']);
+    expect(
+      [for (var i = 0; i < p.passageCount; i++) p.refs[i]],
+      ['puella#N1', 'puellus#N2', 'sum#V5'],
+    );
     expect(p.passageText(0), 'puella girl; maiden');
     expect(p.token(0), allOf(containsPair('lemma', 'puella'), containsPair('pos', 'N')));
     final head = p.annotationsOf(0).single;
@@ -67,8 +70,37 @@ void main() {
       ('bell bell', 'N 2 2 N', 'bellum'),
       ('ager agr', 'N 2 3 M', 'ager'),
       ('bon bon meli opti', 'ADJ 1 1 X', 'bonus'),
+      ('zzz zzz deteri deterri', 'ADJ 1 1 X', 'deterior'),
+      ('poss pot potu zzz', 'V 5 2 TO_BEING', 'possum'),
+      ('coepi coep coep coept', 'V 3 1 X', 'coepi'),
+      ('inqui inqu zzz zzz', 'V 7 2 X', 'inquam'),
+      ('inqui inqu zzz zzz', 'V 7 2 IMPERS', 'inquit'),
+      ('du secund bin bis', 'NUM 1 2 X', 'duo'),
+      ('tr terti tern ter', 'NUM 1 3 X', 'tres'),
+      ('ducent ducentesim ducen ducent', 'NUM 1 4 X', 'ducenti'),
+      ('centensim', 'NUM 2 0 ORD', 'centensimus'),
+      ('ill ill', 'PRON 6 1 ADJECT', 'ille'),
+      ('h hu', 'PRON 3 1 ADJECT', 'hic'),
+      ('i e', 'PRON 4 1 PERS', 'is'),
+      ('i e', 'PRON 4 2 DEMONS', 'idem'),
+      ('n nostr', 'PRON 5 3 PERS', 'nos'),
+      ('zzz s', 'PRON 5 4 REFLEX', 'sui'),
+      ('qu cu', 'PRON 1 0 REL', 'qui'),
+      ('qu cu', 'PRON 1 0 INTERR', 'quis'),
+      ('aliqu alicu', 'PRON 1 0 INDEF', 'aliquis'),
     ]) {
       expect(headwordOf(stems.split(' '), codes.split(' ')), word);
     }
+  });
+
+  test('degrees with a stem of their own are entries too', () {
+    final stems = ['bon', 'bon', 'meli', 'opti'].map((s) => s.padRight(19)).join();
+    final line = '${'${stems}ADJ    1 1 X'.padRight(110)}good, honest';
+    final p = Pack.open(importWordsLexicon(line, info()).pack.build());
+    expect(
+      [for (var i = 0; i < p.passageCount; i++) p.refs[i]],
+      ['bonus#ADJ1', 'melior#ADJ1', 'optimus#ADJ1', 'sum#V5'],
+    );
+    expect(p.passageText(1), 'melior Comparative of bonus: good, honest');
   });
 }

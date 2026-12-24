@@ -251,7 +251,7 @@ final List<CatalogueEntry> catalogue = [
   CatalogueEntry(
     15,
     () => PackInfo(
-      id: 'words-la',
+      id: 'whitaker-la',
       title: 'Latin dictionary',
       edition: "Whitaker's WORDS, dictionary of Latin",
       language: 'la',

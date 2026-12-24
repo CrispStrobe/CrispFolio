@@ -29,7 +29,7 @@ Checked in December 2026 against the publishers' own statements.
 | `arabic-forms` | Universal Dependencies: PADT | CC BY-NC-SA 3.0 | |
 | `persian-forms`, `german-forms` | Universal Dependencies: Seraji, GSD | CC BY-SA 4.0 | |
 | `tatoeba-en-de` | Tatoeba, per-language sentence and link files | CC BY 2.0 FR | The first 20,000 linked pairs; the translations follow their sentence: `123.en`, `123.de` |
-| `words-la` | Whitaker's WORDS, `DICTLINE.GEN` | Its own permissive notice | The source has stems. The dictionary forms are made from its codes for class and inflection; the inflection engine itself is not ported |
+| `whitaker-la` | Whitaker's WORDS, `DICTLINE.GEN` | Its own permissive notice | The source has stems. The dictionary forms are made from its codes for class and inflection; the inflection engine itself is not ported |
 | `nestle1904` | Nestle 1904, biblicalhumanities/Nestle1904 | CC0 | Every word with lemma, form and Strong's number |
 | `edh` | Epigraphic Database Heidelberg, dataset of the SDAM project, Zenodo 7303886 | CC BY 4.0 | 81,883 records; 260 MB to download, read in pieces |
 

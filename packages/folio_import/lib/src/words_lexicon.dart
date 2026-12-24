@@ -13,23 +13,7 @@ const _stemWidth = 19;
 ImportResult importWordsLexicon(String source, PackInfo info) {
   final pack = PackBuilder(info);
   final result = ImportResult(pack);
-  for (final raw in source.split('\n')) {
-    if (raw.trim().isEmpty) continue;
-    final line = raw.padRight(110);
-    final stems = [
-      for (var i = 0; i < 4; i++) line.substring(i * _stemWidth, (i + 1) * _stemWidth).trim(),
-    ];
-    final codes = line.substring(4 * _stemWidth, 100).trim().split(RegExp(r'\s+'));
-    final headword = headwordOf(stems, codes);
-    if (headword.isEmpty) {
-      result.warn('entry without a stem');
-      continue;
-    }
-    final meaning = line.substring(110).trim();
-    final pos = codes.first, inflected = const {'N', 'ADJ', 'V', 'PRON', 'NUM'}.contains(pos);
-    final number = inflected ? codes.elementAtOrNull(1) ?? '' : '';
-    // `N 1 F`: the variant of the inflection says nothing to a reader.
-    final kind = codes.elementAtOrNull(inflected ? 3 : 1) ?? '';
+  void add(String headword, String pos, String number, String kind, String meaning) {
     pack.passage('$headword#${pos.isEmpty ? 'x' : pos}$number');
     pack.annotations.add(
       Annotation('head', pack.tokenCount, pack.tokenCount, {
@@ -47,6 +31,41 @@ ImportResult importWordsLexicon(String source, PackInfo info) {
       pack.token(m[1]!, after: m[2]!);
     }
   }
+
+  var any = false;
+  for (final raw in source.split('\n')) {
+    if (raw.trim().isEmpty) continue;
+    final line = raw.padRight(110);
+    final stems = [
+      for (var i = 0; i < 4; i++) line.substring(i * _stemWidth, (i + 1) * _stemWidth).trim(),
+    ];
+    final codes = line.substring(4 * _stemWidth, 100).trim().split(RegExp(r'\s+'));
+    final headword = headwordOf(stems, codes);
+    if (headword.isEmpty) {
+      result.warn('entry without a stem');
+      continue;
+    }
+    final meaning = line.substring(110).trim();
+    final pos = codes.first, inflected = const {'N', 'ADJ', 'V', 'PRON', 'NUM'}.contains(pos);
+    final number = inflected ? codes.elementAtOrNull(1) ?? '' : '';
+    // `N 1 F`: the variant of the inflection says nothing to a reader.
+    final kind = codes.elementAtOrNull(inflected ? 3 : 1) ?? '';
+    add(headword, pos, number, kind, meaning);
+    any = true;
+    // Melior is not found under bonus by someone who does not know it.
+    if (pos == 'ADJ' && kind == 'X' && stems.first != 'zzz') {
+      for (final (stem, ending, degree) in [
+        (stems[2], 'or', 'Comparative'),
+        (stems[3], 'mus', 'Superlative'),
+      ]) {
+        if (stem.isEmpty || stem == 'zzz') continue;
+        if (stem.startsWith(stems[0]) || stem.startsWith(stems[1])) continue;
+        add('$stem$ending', pos, number, '', '$degree of $headword: $meaning');
+      }
+    }
+  }
+  // WORDS knows this verb by its program, not by its dictionary.
+  if (any) add('sum', 'V', '5', '', 'be; exist');
   return result;
 }
 
@@ -59,9 +78,13 @@ const _endings = {
   'ADJ 1 1': 'us', 'ADJ 1 3': 'us', 'ADJ 1 5': 'us', 'ADJ 2 6': 'os', 'ADJ 2 7': 'os',
   'ADJ 2 8': 'os', 'ADJ 3 2': 'is',
   'V 1 1': 'o', 'V 2 1': 'eo', 'V 3 1': 'o', 'V 3 2': 'o', 'V 3 3': 'o', 'V 3 4': 'o',
-  'V 5 1': 'um', 'V 6 1': 'o', 'V 6 2': 'o', 'V 7 1': 'o', 'V 7 3': 'o',
+  'V 5 1': 'um', 'V 5 2': 'um', 'V 6 1': 'o', 'V 6 2': 'o', 'V 7 1': 'o',
+  'V 7 3': 'o', 'V 8 1': 'o', 'V 8 2': 'eo', 'V 8 3': 'o',
+  'NUM 1 1': 'us', 'NUM 1 2': 'o', 'NUM 1 3': 'es', 'NUM 1 4': 'i',
+  'PRON 3 1': 'ic', 'PRON 4 1': 's', 'PRON 4 2': 'dem', 'PRON 5 3': 'os', 'PRON 6 1': 'e',
+  'PRON 6 2': 'e',
 };
-const _impersonal = {'1': 'at', '2': 'et', '3': 'it', '6': 'it'};
+const _impersonal = {'1': 'at', '2': 'et', '3': 'it', '6': 'it', '7': 't'};
 
 /// The form under which a dictionary has the word, from its four [stems] and
 /// the codes for its class, inflection, variant and kind: `N 1 1 F`.
@@ -73,13 +96,24 @@ String headwordOf(List<String> stems, List<String> codes) {
   if (codes.first == 'ADJ' && kind == 'COMP') return '${first}or';
   if (codes.first == 'ADJ' && kind == 'SUPER') return '${first}mus';
   if (way == 'N 2 4' && kind == 'N') return '${first}um';
-  if (way == 'NUM 1 4' && kind != 'ORD') return '${first}i';
+  if (codes.first == 'ADJ' && stems.first == 'zzz') return '${first}or';
+  if (codes.first == 'NUM' && kind == 'ORD') return '${first}us';
+  if (codes.first == 'NUM' && kind == 'DIST') return '${first}i';
+  // Qui, quis and their like: the source counts their cases as inflections.
+  if (way.startsWith('PRON 1 ')) {
+    final asks = kind == 'INTERR' || kind == 'INDEF' && first == 'aliqu';
+    return '$first${asks ? 'is' : 'i'}';
+  }
+  if (way == 'PRON 5 4') return '${first}ui';
   if (codes.first != 'V') return '$first${_endings[way] ?? ''}';
+  // The usual form of this verb is the perfect, the other one is rare.
+  if (first == 'coepi' && stems.elementAtOrNull(2) == 'coep') return first;
   // Memini and its like have only the perfect.
   if (kind == 'PERFDEF' || stems.first == 'zzz') {
     return stems.length > 2 && stems[2].isNotEmpty && stems[2] != 'zzz' ? '${stems[2]}i' : first;
   }
   if (kind == 'IMPERS') return '$first${_impersonal[codes[1]] ?? ''}';
+  if (way == 'V 7 2') return '${stems[1]}am';
   final ending = _endings[way] ?? '';
   return '$first$ending${kind == 'DEP' && ending.endsWith('o') ? 'r' : ''}';
 }
