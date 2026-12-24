@@ -16,6 +16,8 @@ Completed plan items and lanes, newest first.
   scoring (strict NFD/NFC/folded CER & WER, hallucination-loop rate), lazy runners for
   `kraken-ppocrv6`, `TrOCR_Manicule_2026`, `tridis_v2`, `Medusa0.2Line-4B` and optional BYOK
   expansion, plus offline unit tests (`self-test`).
+- **Correction to IMP-07**: the page with all collections asked for its 16 lists one after another,
+  3.5 s with 150 ms for each answer. They come side by side now.
 - **FD-5, Added marks in files and Latin letters**: `folio export --marks=yes` and a switch in the
   app write a text with the points or accents that were added, and say who added them. The
   transliteration uses them, too: *al-ḥamdi* instead of *alḥmd*. `read --marks=yes` shows them on

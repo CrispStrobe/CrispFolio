@@ -60,10 +60,11 @@ class _CollectionsPageState extends State<CollectionsPage> {
   Timer? _pause;
   String _query = '';
 
-  Future<_Listed> _load() async => [
+  /// Each index is a file of its own on the web, so they come side by side.
+  Future<_Listed> _load() => Future.wait([
     for (final c in widget.collection == null ? collectionsHere : [widget.collection!])
-      (c, await worksOf(c)),
-  ];
+      worksOf(c).then((works) => (c, works)),
+  ]);
 
   @override
   void dispose() {
