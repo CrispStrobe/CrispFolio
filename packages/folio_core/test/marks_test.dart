@@ -1,0 +1,130 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:test/test.dart';
+
+String join(List<MarkedWord> words) => words.map((w) => w.text).join();
+
+Marker taught(String language, List<String> passages) {
+  final marker = Marker(language);
+  for (final p in passages) {
+    if (!marker.learn(p)) throw StateError('No marks in: $p');
+  }
+  return marker;
+}
+
+void main() {
+  final hebrew = taught('hbo', [
+    for (var i = 0; i < 5; i++) 'בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃',
+    'דָּבָר טוֹב',
+    'דָּבָר טוֹב',
+    'דֶּבֶר כָּבֵד',
+  ]);
+
+  test('Hebrew points come back, without accents and meteg', () {
+    const bare = 'בראשית ברא אלהים, את השמים ואת הארץ!';
+    final marked = join(hebrew.restore(bare));
+    expect(marked, compose('בְּרֵאשִׁית בָּרָא אֱלֹהִים, אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ!'));
+    expect(withoutMarks(marked, 'hbo'), bare);
+  });
+
+  test('the words before and after decide between readings', () {
+    expect(join(hebrew.restore('דבר טוב')), compose('דָּבָר טוֹב'));
+    expect(join(hebrew.restore('דבר כבד')), compose('דֶּבֶר כָּבֵד'));
+    final alone = hebrew.restore('דבר').single;
+    expect([for (final r in alone.readings) r.text], [compose('דָּבָר'), compose('דֶּבֶר')]);
+    expect(alone.share, lessThan(0.9));
+  });
+
+  test('marks that are there are kept', () {
+    // One point is enough to choose the rarer reading.
+    expect(join(hebrew.restore('דֶבר טוב')), compose('דֶּבֶר טוֹב'));
+    // Marks that no known reading has.
+    final other = hebrew.restore('דִבר').single;
+    expect(other.text, 'דִבר');
+    expect(other.marking, Marking.kept);
+    // Cantillation stays, whether the word is known or not.
+    expect(join(hebrew.restore('ברא֣')), compose('בָּרָא֣'));
+    final whole = hebrew.restore(compose('בָּרָא')).single;
+    expect((whole.text, whole.marking), (compose('בָּרָא'), Marking.kept));
+  });
+
+  test('unknown words stay bare and are named', () {
+    final words = hebrew.restore('מחשב ברא');
+    expect(words.first.text, 'מחשב');
+    expect(words.first.marking, Marking.unknown);
+    expect(words.first.readings, isEmpty);
+    // A word seen once is not certain.
+    expect(hebrew.restore('כבד').single.share, lessThan(0.9));
+    expect(hebrew.restore('ברא').single.share, greaterThan(0.9));
+  });
+
+  test('texts without marks teach nothing', () {
+    final marker = Marker('ar');
+    expect(marker.learn('في البدء كان الكلمة'), isFalse);
+    expect(marker.learn('في البدءِ كانَ الكلمة والكلمة كان عند الله'), isFalse);
+    expect(marker.learn(''), isFalse);
+    expect(marker.words, 0);
+  });
+
+  test('Arabic keeps hamza, tatweel and alif wasla as written', () {
+    final arabic = taught('ar', ['أَنَا ٱلْأَوَّلُ وَٱلْآخِرُ عِنْدَ اللهِ', 'عِندَ اللهِ']);
+    for (final bare in ['أنا الأول والآخر', 'أنا الأوّل والآخر', 'أنـا ٱلأول والآخر']) {
+      final marked = join(arabic.restore(bare));
+      expect(withoutMarks(marked, 'ar'), withoutMarks(bare, 'ar'));
+      expect(marked, contains('خِرُ'));
+    }
+    expect(join(arabic.restore('الأول')), compose('الْأَوَّلُ'));
+    // Another spelling of the letters is another word.
+    expect(arabic.restore('الاول').single.marking, Marking.unknown);
+    // A sign that one edition leaves out makes no second reading.
+    final word = arabic.restore('عند').single;
+    expect(word.text, compose('عِنْدَ'));
+    expect(word.readings, hasLength(1));
+  });
+
+  final greek = taught('grc', [
+    'ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.',
+    'ὅτι ἄνθρωπος ἔλεγεν οὕτως.',
+    'θεός τις ἔφη· τίς λέγει; τί λέγει; τίς ἔλεγεν;',
+  ]);
+
+  test('Greek accents stand after breathings, in one character', () {
+    expect(join(greek.restore('οτι ανθρωπος ελεγεν ουτως')), 'ὅτι ἄνθρωπος ἔλεγεν οὕτως');
+    expect(join(greek.restore('Εν αρχη ην ο λογος')), 'Ἐν ἀρχῇ ἦν ὁ λόγος');
+    // An accent that is there takes the breathing before it.
+    expect(join(greek.restore('ότι')), 'ὅτι');
+    expect(join(greek.restore('ὁτι')), 'ὅτι');
+  });
+
+  test('a Greek accent is grave before a word, acute before a pause', () {
+    expect(join(greek.restore('προς τον θεον')), 'πρὸς τὸν θεόν');
+    expect(join(greek.restore('θεον προς')), 'θεὸν πρός');
+    expect(join(greek.restore('θεον, προς')), 'θεόν, πρός');
+    // Not before an enclitic, and not in a question word.
+    expect(join(greek.restore('θεον τις')).split(' ').first, 'θεόν');
+    expect(join(greek.restore('τι λεγει')), 'τί λέγει');
+  });
+
+  test('whatever the text, only marks are added', () {
+    for (final text in [
+      '',
+      ' ',
+      'θεος\u0000 x\n\nλογος',
+      '123 ἀλλ᾽ 𐤀 abc',
+      'e\u0301 λογος',
+      '\u0301',
+    ]) {
+      final words = greek.restore(text);
+      expect(words.map((w) => w.original).join(), text);
+      expect(withoutMarks(join(words), 'grc'), withoutMarks(text, 'grc'));
+    }
+  });
+
+  test('only for scripts that leave marks out', () {
+    expect(hasOptionalMarks('grc'), isTrue);
+    expect(hasOptionalMarks('ar'), isTrue);
+    expect(hasOptionalMarks('el'), isFalse);
+    expect(hasOptionalMarks('cop'), isFalse);
+    expect(hasOptionalMarks('la'), isFalse);
+    expect(() => Marker('la'), throwsArgumentError);
+  });
+}

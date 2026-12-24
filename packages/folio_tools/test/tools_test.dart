@@ -80,6 +80,28 @@ void main() {
     expect(await run('quote', {'quote': 'arma virumque'}), containsPair('found', false));
   });
 
+  test('marks are learnt from installed texts', () async {
+    final marked = await run('marks', {'words': 'ουτος ην εν αρχη.'});
+    final passage = (marked['passages'] as List).single as Json;
+    expect(passage['text'], 'οὗτος ην ἐν ἀρχῇ.');
+    expect(marked['language'], 'grc');
+    expect([for (final s in marked['learnt_from'] as List) (s as Json)['licence']], ['CC-BY-4.0']);
+    expect(
+      showMarks(marked),
+      allOf(contains('Never seen: ην'), contains('gnt (CC-BY-4.0)'), contains('Doubtful:')),
+    );
+
+    Matcher says(String text) =>
+        throwsA(isA<UserError>().having((e) => e.message, 'message', contains(text)));
+    await expectLater(run('marks', {}), says('Give either'));
+    await expectLater(run('marks', {'words': 'α', 'ref': '1'}), says('Give either'));
+    await expectLater(run('marks', {'words': 'arma'}), says('Hebrew, Arabic and Ancient Greek'));
+    await expectLater(run('marks', {'words': 'arma', 'language': 'la'}), says('not to "la"'));
+    await expectLater(run('marks', {'words': 'ברא'}), says('folio get wlc'));
+    // A text does not teach itself.
+    await expectLater(run('marks', {'text': 'gnt', 'ref': 'JHN.1.1'}), says('folio get sblgnt'));
+  });
+
   test('works of the collections are found', () async {
     final all = await run('works', {});
     expect([for (final c in all['collections'] as List) (c as Json)['id']], contains('glaux'));
@@ -106,6 +128,7 @@ void main() {
       'notes': {'ref': 'JHN.1.1'},
       'quote': {'quote': 'εν αρχη'},
       'interlinear': {'text': 'gnt', 'ref': 'JHN.1.1'},
+      'marks': {'words': 'εν αρχη'},
       'syntax': {'text': 'tree', 'ref': '1'},
       'parallels': {'text': 'gnt'},
       'words': {'text': 'gnt'},

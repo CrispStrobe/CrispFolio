@@ -1,0 +1,96 @@
+// Measures how well folio adds accents and vowel points to words:
+//
+//   dart run packages/folio_tools/tool/marks.dart <learn from> <test on>
+//
+// Both are ids of installed texts, with commas. A part of a text is written
+// `wlc:RUT+JON`. What is tested on is never learnt from.
+import 'dart:io';
+
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/io.dart';
+
+Future<void> main(List<String> args) async {
+  if (args.length != 2) {
+    stderr.writeln('Usage: marks.dart <learn from> <test on>');
+    exit(64);
+  }
+  final library = FolderLibrary.standard();
+  final test = <String, List<String>>{
+    for (final t in args[1].split(','))
+      t.split(':').first: t.contains(':') ? t.split(':').last.split('+') : const [],
+  };
+  bool held(Pack pack, int p) {
+    final parts = test[pack.info.id];
+    return parts != null && (parts.isEmpty || parts.contains(pack.refs[p].split('.').first));
+  }
+
+  final watch = Stopwatch()..start();
+  Marker? marker;
+  var skipped = 0;
+  for (final id in args[0].split(',')) {
+    final pack = await library.open(id);
+    marker ??= Marker(pack.info.language);
+    for (var p = 0; p < pack.passageCount; p++) {
+      if (held(pack, p)) continue;
+      if (!marker.learn(pack.text(pack.start(p), pack.end(p)))) skipped++;
+    }
+  }
+  final learning = watch.elapsedMilliseconds;
+  watch.reset();
+  var words = 0, right = 0, unknown = 0, sure = 0, sureRight = 0, listed = 0, letters = 0;
+  for (final id in test.keys) {
+    final pack = await library.open(id), language = pack.info.language;
+    for (var p = 0; p < pack.passageCount; p++) {
+      if (!held(pack, p)) continue;
+      final truth = _onlyWordMarks(pack.text(pack.start(p), pack.end(p)), language);
+      final bare = withoutMarks(truth, language);
+      final done = marker!.restore(bare);
+      if (withoutMarks([for (final w in done) w.text].join(), language) != bare) letters++;
+      final expected = [for (final m in wordPattern.allMatches(truth)) compose(m[0]!)];
+      final found = [
+        for (final w in done)
+          if (w.marking != null) w,
+      ];
+      for (final (i, w) in found.indexed) {
+        final ok = compose(w.text) == expected[i];
+        words++;
+        if (ok) right++;
+        if (w.marking == Marking.unknown) unknown++;
+        if (w.share >= 0.9) {
+          sure++;
+          if (ok) sureRight++;
+        }
+        if (ok || w.readings.any((r) => compose(r.text) == expected[i])) listed++;
+      }
+    }
+  }
+  String share(int n, int of) => '${(100 * n / of).toStringAsFixed(2)} %';
+  print(
+    'learnt     ${marker!.words} words, ${marker.differentWords} different, $learning ms, $skipped passages without marks',
+  );
+  print('tested     $words words, ${watch.elapsedMilliseconds} ms');
+  print('right      ${share(right, words)}');
+  print('unknown    ${share(unknown, words)}');
+  print('sure       ${share(sure, words)}, right ${share(sureRight, sure)}');
+  print('listed     ${share(listed, words)} have the right reading among those shown');
+  print('passages whose letters changed: $letters; memory ${ProcessInfo.currentRss >> 20} MB');
+}
+
+/// [text] without Hebrew accents, meteg and signs of recitation, which no word
+/// has by itself.
+String _onlyWordMarks(String text, String language) {
+  if (language.startsWith('grc')) return compose(text);
+  return compose(
+    String.fromCharCodes([
+      for (final rune in text.runes)
+        if (!isMark(rune) ||
+            const {0x653, 0x654, 0x655}.contains(rune) ||
+            withoutMarks('a${String.fromCharCode(rune)}', language) == 'a')
+          rune == 0x5BA
+              ? 0x5B9
+              : rune == 0x5C7
+              ? 0x5B8
+              : rune,
+    ]),
+  );
+}

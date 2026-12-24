@@ -11,6 +11,99 @@ Future<Json> _word(Library library, Json a) async {
   return {'source': _source(pack.info), 'words': words};
 }
 
+Future<Json> _marks(Library library, Json a) async {
+  final given = a['words'] as String?, id = a['text'] as String?, ref = a['ref'] as String?;
+  if ((given == null) == (id == null) || (id == null) != (ref == null)) {
+    throw UserError('Give either the words to mark, or a text and a place in it');
+  }
+  final pack = id == null ? null : await library.open(id);
+  final found = pack == null ? const <int>[] : _find(pack, ref!), limit = a['limit'] as int;
+  final parts = pack == null
+      ? [given!]
+      : [for (final p in found.take(limit)) pack.text(pack.start(p), pack.end(p)).trim()];
+  final language =
+      a['language'] as String? ?? pack?.info.language ?? languageToMark(parts.join(' '));
+  if (!hasOptionalMarks(language)) {
+    throw UserError('Marks can be added to Hebrew, Arabic and Ancient Greek, not to "$language"');
+  }
+  final (marker, sources, left) = await markerFor(
+    library,
+    language,
+    from: (a['from'] as String?)?.split(',').map((s) => s.trim()).toList(),
+    but: id,
+  );
+  return {
+    'language': language,
+    if (pack != null) 'source': _source(pack.info),
+    'passages': [
+      for (final (i, part) in parts.indexed)
+        () {
+          final words = marker.restore(part);
+          return {
+            'ref': ?(pack == null ? null : pack.refs[found[i]]),
+            'text': words.map((w) => w.text).join(),
+            'words': [
+              for (final w in words)
+                if (w.marking case final marking?)
+                  {
+                    'text': w.text,
+                    'marks': marking.name,
+                    if (marking == Marking.added) ...{
+                      'share': (w.share * 1000).round() / 1000,
+                      if (w.share < sureShare) 'doubtful': true,
+                      if (w.readings.length > 1 && w.readings[1].share >= 0.005)
+                        'other': [
+                          for (final r in w.readings.skip(1).take(4))
+                            if (r.share >= 0.005)
+                              {'text': r.text, 'share': (r.share * 1000).round() / 1000},
+                        ],
+                    },
+                  },
+            ],
+          };
+        }(),
+    ],
+    if (found.length > limit) 'more': found.length - limit,
+    'learnt_from': [for (final s in sources) _source(s)],
+    'learnt_words': marker.words,
+    if (left > 0) 'texts_not_used': left,
+    'note': 'A program added the marks. They are not those of an edition.',
+  };
+}
+
+String showMarks(Json r) {
+  final out = <String>[];
+  for (final p in _list(r, 'passages')) {
+    out.add('${p['ref'] == null ? '' : '${p['ref']}  '}${p['text']}');
+    final words = _list(p, 'words');
+    final doubtful = [
+      for (final w in words)
+        if (w['doubtful'] == true)
+          '  ${w['text']} (${_percent(w)})'
+              '${w['other'] == null ? '' : ', or ${[for (final o in _list(w, 'other')) '${o['text']} (${_percent(o)})'].join(', ')}'}',
+    ];
+    if (doubtful.isNotEmpty) out.addAll(['Doubtful:', ...doubtful]);
+    final unknown = {
+      for (final w in words)
+        if (w['marks'] == Marking.unknown.name) w['text'],
+    };
+    if (unknown.isNotEmpty) out.add('Never seen: ${unknown.join(', ')}');
+    out.add('');
+  }
+  if (r['more'] != null) out.add('… ${r['more']} more');
+  final sources = _list(r, 'learnt_from');
+  out.add(
+    '${r['note']} Learnt from ${r['learnt_words']} words: '
+    '${[for (final s in sources.take(8)) '${s['title']} (${s['licence']})'].join(', ')}'
+    '${sources.length > 8 ? ' and ${sources.length - 8} more' : ''}.'
+    '${r['texts_not_used'] == null ? '' : ' ${r['texts_not_used']} more texts were not needed.'}',
+  );
+  if (r['source'] != null) out.add(_credit(r));
+  return out.join('\n');
+}
+
+String _percent(Json reading) => '${((reading['share']! as num) * 100).round()} %';
+
 Json _analysis(Pack pack, int token) {
   final values = pack.token(token);
   final morph = values['morph'];
