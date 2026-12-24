@@ -95,3 +95,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       decompression/archive/XML exceptions into `FormatException` and bounds-check binary offsets
       across `dictionary.dart` (StarDict), `sword.dart`, `docx.dart`, `documents.dart` (EPUB),
       `tei.dart`, and `tustep.dart`, plus corrupt-input and query fuzz tests.
+    - **IMP-22, Hebrew prefixes by rule** (claimed): of the words that FD-1 now marks through their
+      prefix only 26 % are right on the test books, though they are shown with a share of 50 to 67 %.
+      Vowels of the prefixes by the rules of grammar instead of by words that begin with the same
+      letter, and a share that is true.
