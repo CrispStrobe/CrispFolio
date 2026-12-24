@@ -68,6 +68,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = FolioWords.of(context);
     final wide = MediaQuery.sizeOf(context).width >= 720;
     final pages = _pages;
     final body = IndexedStack(index: _page, children: [for (final p in pages) p.$4]);
@@ -77,9 +78,13 @@ class _HomePageState extends State<HomePage> {
       facts: [
         if (items.isNotEmpty)
           Text(
-            items.length == 1
-                ? tr('1 text, {0} words', [grouped(words)])
-                : tr('{0} texts, {1} words', [items.length, grouped(words)]),
+            l10n.plural(
+              items.length,
+              '1 text, {0} words',
+              '{0} texts, {1} words',
+              oneValues: [l10n.grouped(words)],
+              otherValues: [items.length, l10n.grouped(words)],
+            ),
             style: Theme.of(context).textTheme.bodySmall,
           ),
       ],

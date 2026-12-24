@@ -70,38 +70,21 @@ class FolioApp extends StatefulWidget {
 }
 
 class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
-  late String _language = appLanguage;
-
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    widget.shelf.addListener(_translate);
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    widget.shelf.removeListener(_translate);
     super.dispose();
   }
 
   /// The device has another language now.
   @override
   void didChangeLocales(List<Locale>? locales) => widget.shelf.speak();
-
-  /// In another language every part of the app has to be written again, also
-  /// those that never change otherwise.
-  void _translate() {
-    if (_language == appLanguage) return;
-    _language = appLanguage;
-    void rebuild(Element e) {
-      e.markNeedsBuild();
-      e.visitChildren(rebuild);
-    }
-
-    (context as Element).visitChildren(rebuild);
-  }
 
   static Route<void> _routeFor(RouteSettings settings) {
     return switch (parseFolioRoute(settings.name)) {
@@ -145,9 +128,9 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
         theme: folioTheme(Brightness.light),
         darkTheme: folioTheme(Brightness.dark),
         themeMode: widget.shelf.theme,
-        locale: Locale(appLanguage),
+        locale: Locale(widget.shelf.activeLanguage),
         supportedLocales: [for (final l in appLanguages.keys) Locale(l)],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        localizationsDelegates: [FolioWords.delegate, ...GlobalMaterialLocalizations.delegates],
         builder: (_, child) => NoticeClock(notices: widget.shelf.notices, child: child!),
         initialRoute: widget.initialRoute,
         onGenerateInitialRoutes: _initialRoutes,

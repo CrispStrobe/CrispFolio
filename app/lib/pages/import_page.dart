@@ -178,7 +178,7 @@ class _ImportPageState extends State<ImportPage> {
       return AlertDialog(
         title: Text(
           [
-            texts == 1 ? tr('1 text imported') : tr('{0} texts imported', [texts]),
+            trPlural(texts, '1 text imported', '{0} texts imported'),
             if (failed > 0) tr('{0} failed', [failed]),
           ].join(', '),
         ),

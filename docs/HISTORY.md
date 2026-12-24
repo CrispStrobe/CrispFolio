@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-12, Scoped localisation and pluralisation**: added `FolioWords` with
+  `LocalizationsDelegate` (`FolioWords.delegate`, `FolioWords.of(context)`) and `plural`/`trPlural`
+  helpers in `app/lib/words/words.dart`; removed the full-Element-tree rebuild walk in
+  `app/lib/main.dart` and wired `Shelf.activeLanguage` into `MaterialApp.locale`; updated plural
+  call sites (`home.dart`, `marks_page.dart`, `collections_page.dart`, `import_page.dart`),
+  `PageFrame`, and `words_test.dart`.
 - **IMP-10a, Cooperative cancellation in `folio_tools`**: added `CancellationToken` and
   `CancelledException` (`packages/folio_tools/lib/src/cancel.dart`) with `delay()` and stream
   `bind()` cancellation; wired cooperative cancellation through `persistently`/`answerTo`,

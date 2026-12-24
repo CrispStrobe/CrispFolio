@@ -33,7 +33,7 @@ Iterable<String> _code(String folder) =>
 String _plain(String inCode) =>
     inCode.replaceAll(r'\n', '\n').replaceAllMapped(RegExp(r'''\\(['"$\\])'''), (m) => m[1]!);
 
-/// The texts that [code] gives to `tr`, also both of `tr(one ? 'a' : 'b')`.
+/// The texts that [code] gives to `tr` or `plural`/`trPlural`, also both of `tr(one ? 'a' : 'b')`.
 Iterable<String> _told(String code) sync* {
   for (final call in RegExp(r'\btr\(').allMatches(code)) {
     var depth = 0;
@@ -45,6 +45,27 @@ Iterable<String> _told(String code) sync* {
         depth++;
       } else if (')]}'.contains(code[i]) && --depth < 0 || code[i] == ',' && depth == 0) {
         break;
+      }
+    }
+  }
+  for (final call in RegExp(r'\b(?:trPlural|plural)\(').allMatches(code)) {
+    var depth = 0;
+    var arg = 0;
+    for (var i = call.end; i < code.length; i++) {
+      if (arg >= 1 && arg <= 2) {
+        if (_literal.matchAsPrefix(code, i) case final m?) {
+          yield _plain(m[1] ?? m[2]!);
+          i = m.end - 1;
+          continue;
+        }
+      }
+      if ('([{'.contains(code[i])) {
+        depth++;
+      } else if (')]}'.contains(code[i]) && --depth < 0) {
+        break;
+      } else if (code[i] == ',' && depth == 0) {
+        arg++;
+        if (arg > 2) break;
       }
     }
   }
@@ -201,5 +222,25 @@ void main() {
     final again = await shelfWith([], storage: storage);
     expect(again.language, 'de');
     expect(appLanguage, 'de');
+  });
+
+  test('FolioWords scopes translations, pluralisation, and LocalizationsDelegate', () async {
+    appLanguage = 'en';
+    const en = FolioWords('en');
+    const de = FolioWords('de');
+
+    expect(en.tr('Settings'), 'Settings');
+    expect(de.tr('Settings'), 'Einstellungen');
+    expect(en.plural(1, '1 place', '{0} places'), '1 place');
+    expect(en.plural(1200, '1 place', '{0} places'), '1,200 places');
+    expect(de.plural(1, '1 place', '{0} places'), '1 Stelle');
+    expect(de.plural(1200, '1 place', '{0} places'), '1.200 Stellen');
+    expect(de.decimal('1.5 MB'), '1,5 MB');
+
+    expect(FolioWords.delegate.isSupported(const Locale('en')), isTrue);
+    expect(FolioWords.delegate.isSupported(const Locale('de')), isTrue);
+    expect(FolioWords.delegate.isSupported(const Locale('fr')), isFalse);
+    final loaded = await FolioWords.delegate.load(const Locale('de'));
+    expect(loaded.language, 'de');
   });
 }

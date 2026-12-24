@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../words/words.dart';
 import 'status_bar.dart';
 
 /// A page with a readable width and a heading.
@@ -11,18 +12,21 @@ class PageFrame extends StatelessWidget {
   final List<Widget>? actions;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(title), actions: actions),
-    // The main pages stand inside another scaffold, which has the bar.
-    bottomNavigationBar: Scaffold.maybeOf(context) == null ? const StatusBar() : null,
-    body: Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 760),
-        child: ListView(padding: const EdgeInsets.fromLTRB(20, 20, 20, 48), children: children),
+  Widget build(BuildContext context) {
+    FolioWords.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(title), actions: actions),
+      // The main pages stand inside another scaffold, which has the bar.
+      bottomNavigationBar: Scaffold.maybeOf(context) == null ? const StatusBar() : null,
+      body: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 760),
+          child: ListView(padding: const EdgeInsets.fromLTRB(20, 20, 20, 48), children: children),
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class SectionTitle extends StatelessWidget {

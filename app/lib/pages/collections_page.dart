@@ -157,12 +157,13 @@ class _CollectionsPageState extends State<CollectionsPage> {
           );
         }
         if (found.isEmpty) return Message(tr('Nothing found'), icon: Icons.search_off);
+        final words = FolioWords.of(context);
         return Padding(
           padding: const EdgeInsets.only(bottom: 4),
           child: Text(
             [
-              found.length == 1 ? tr('1 work') : tr('{0} works', [grouped(found.length)]),
-              if (widget.collection case final c?) ...[trMessage(c.about), c.credit],
+              words.plural(found.length, '1 work', '{0} works'),
+              if (widget.collection case final c?) ...[words.message(c.about), c.credit],
             ].join(' · '),
             style: Theme.of(context).textTheme.bodySmall,
           ),

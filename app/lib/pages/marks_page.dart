@@ -19,16 +19,17 @@ class MarksTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final words = FolioWords.of(context);
     final marks = ShelfScope.of(context).marks;
     final notes = marks.where((m) => m.note.isNotEmpty).length;
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.bookmarks_outlined),
-      title: Text(tr('Bookmarks and notes')),
+      title: Text(words.tr('Bookmarks and notes')),
       subtitle: Text(
         [
-          marks.length == 1 ? tr('1 place') : tr('{0} places', [marks.length]),
-          if (notes > 0) tr('{0} with a note', [notes]),
+          words.plural(marks.length, '1 place', '{0} places'),
+          if (notes > 0) words.tr('{0} with a note', [notes]),
         ].join(', '),
       ),
       trailing: const Icon(Icons.chevron_right),
