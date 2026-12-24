@@ -19,7 +19,9 @@ void main() {
       verses('gr', 'grc', ['θεὸς ἔκτισεν', 'θεὸς εἶπεν', 'ἄνθρωπος εἶπεν', 'ἄνθρωπος ἔκτισεν']),
       verses('de', 'de', ['Gott schuf', 'Gott sprach', 'Mensch sprach', 'Mensch schuf']),
     ]);
-    shelf.beside['gr'] = 'de';
+    shelf
+      ..linkAlone = false
+      ..beside['gr'] = 'de';
     await show(tester, shelf, desktop);
     await tester.tap(find.text('Title of gr'));
     await tester.pumpAndSettle();
@@ -50,7 +52,9 @@ void main() {
       verse('gr', 'grc', 'θεὸς μέγας ἔκτισεν'),
       verse('en', 'en', 'God truly made'),
     ]);
-    shelf.beside['gr'] = 'en';
+    shelf
+      ..linkAlone = false
+      ..beside['gr'] = 'en';
     await show(tester, shelf, desktop);
     await tester.tap(find.text('Title of gr'));
     await tester.pumpAndSettle();
@@ -63,7 +67,7 @@ void main() {
     await tester.tap(find.text('Link the words better'));
     await tester.pumpAndSettle();
     expect(find.textContaining('takes 1 min or more'), findsOneWidget);
-    expect(find.textContaining('543 MB'), findsOneWidget);
+    expect(find.textContaining('116 MB'), findsOneWidget);
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(shelf.installedModels, isEmpty);
@@ -76,6 +80,46 @@ void main() {
     expect(find.text('Link the words better'), findsNothing);
     final links = (await shelf.open('en')).layer(linkLayer('gr'))!;
     expect((links.value(0), links.value(2)), ('1', '3'));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('words are linked without asking, by the model that is here', (tester) async {
+    ImportResult verse(String id, String language, String text) =>
+        importVerseLines(text, 'JHN 1:1', info(id, language, 'bible'));
+    final texts = [
+      verse('gr', 'grc', 'θεὸς μέγας ἔκτισεν'),
+      verse('en', 'en', 'God truly made'),
+      verse('de', 'de', 'Gott wirklich schuf'),
+    ];
+    final shelf = await shelfWith(texts);
+    await shelf.getModel(linkModels.first);
+    shelf.beside['gr'] = 'en';
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of gr'));
+    await tester.pumpAndSettle();
+    expect(find.text('Link the words'), findsNothing);
+    final en = await shelf.open('en');
+    expect(isLinkedBy(linkModels.first, (await shelf.open('gr')).info, en.info), isTrue);
+    expect(en.layer(linkLayer('gr'))!.value(2), '3');
+
+    // No model that is here knows German: the texts teach what they can.
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Title of de').last);
+    await tester.pumpAndSettle();
+    expect((await shelf.open('de')).layerNames, contains(linkLayer('gr')));
+
+    // Who does not want that is asked, and the choice is kept.
+    await tester.tap(find.text('Link words automatically'));
+    await tester.pumpAndSettle();
+    expect(shelf.linkAlone, isFalse);
+    await shelf.add(texts.last.pack.build());
+    await tester.tap(find.byTooltip('Back').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Title of gr'));
+    await tester.pumpAndSettle();
+    expect(find.text('Link the words'), findsOneWidget);
+    expect((await shelf.open('de')).layerNames, isNot(contains(linkLayer('gr'))));
     expect(tester.takeException(), isNull);
   });
 

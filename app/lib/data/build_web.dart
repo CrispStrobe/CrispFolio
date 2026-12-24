@@ -205,6 +205,9 @@ class _BrowserModels implements ModelStore {
   );
 
   @override
+  bool get linksFast => false;
+
+  @override
   Future<Uint8List> link(
     LinkJob job,
     WordLinkModel model,

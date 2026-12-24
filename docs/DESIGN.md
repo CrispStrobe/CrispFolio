@@ -128,6 +128,16 @@ against 82 %. It gives other hints, though, and knows no other language.
   numbers leave out most small words, so the true rates are probably lower, as for Hebrew below.
   Latin with English was only judged by eye. The whole Iliad takes 15 minutes on four cores, a
   dialogue half a minute; a worker in a browser does about 180 words of both texts in a second.
+  With CrispEmbed (`NativeMatcher`) it is about seven times as fast: 200 sentences of the Crito
+  take 4 s and not 26 s on four cores, with the same error rate (21.8 % without other texts
+  to learn from).
+- Both models come as finished files, made by `folio_tools/tool/convert_links.dart` from what the
+  authors have published. CrispEmbed reads the same files.
+- The app links the words without asking (`_linkAlone` in `reader/body.dart`) when a translation
+  is put beside a text and `isSoonLinked` says yes: up to 200,000 words of both, or 50,000 if a
+  model has to do it with the engine in Dart. It takes the model that is there and never
+  downloads one. Translations by a machine are left out, since more may be added to them at any
+  time. If something else was added to the translation meanwhile, `withLinksOf` keeps both.
 - For Hebrew, `folio_tools/tool/bible_links.dart` compares the links with those people made for
   all of Young's Literal Translation (github.com/Clear-Bible/Alignments, CC BY 4.0). The Hebrew
   there has the same words as `wlc`, prefixes apart. Written words are judged, without the English
@@ -449,7 +459,8 @@ up there, so they cannot send texts elsewhere.
 their own, so `library.cmake` hides all symbols but the few functions we call.
 `nativeLibrary` finds what came with the program. Without them everything but MADLAD works.
 
-- CrispEmbed is used wherever it is there. It is also in the app for Android.
+- CrispEmbed is used wherever it is there. It is also in the app for Android. It links words
+  from version 0.17.22 on; with an older one, the engine in Dart does that (`matchingLibrary`).
 - Of CrispASR only the two translators are built (`native/crispasr`), without its speech part.
   It only runs models that the engine in Dart cannot (MADLAD, 1.7 GB, so not on phones).
   Marian models stay with the engine in Dart, since it also links the words.

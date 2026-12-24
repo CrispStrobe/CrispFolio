@@ -142,6 +142,9 @@ class FakeModels implements ModelStore, Translator, Encoder {
     ]);
   }
 
+  @override
+  bool get linksFast => false;
+
   /// The first words belong together, and the last.
   @override
   Future<Uint8List> link(

@@ -71,6 +71,9 @@ class _FolderModels implements ModelStore {
     if (file.existsSync()) await file.delete();
   }
 
+  @override
+  bool get linksFast => matchingLibrary != null;
+
   /// Each worker of the engine in Dart holds the model in memory once.
   @override
   Future<Encoder> openEncoder(String id) async {
@@ -107,11 +110,12 @@ class _FolderModels implements ModelStore {
     void Function(double done) onProgress, {
     CancellationToken? cancel,
   }) {
-    // Each worker holds the model in memory once.
-    final workers = _onPhone ? 1 : (Platform.numberOfProcessors ~/ 2).clamp(1, 4);
+    final threads = (Platform.numberOfProcessors ~/ 2).clamp(1, 8);
+    // Each worker of the engine in Dart holds the model in memory once.
+    final workers = _onPhone ? 1 : threads.clamp(1, 4);
     return _runIsolate<Uint8List, double>(
       _linkBetterEntry,
-      (job, linkModels.indexOf(model), _library.modelFile(model.id).path, workers),
+      (job, linkModels.indexOf(model), _library.modelFile(model.id).path, workers, threads),
       onProgress: onProgress,
       cancel: cancel,
       cooperative: true,
@@ -321,7 +325,7 @@ void _addEntry((SendPort, Object?) args) {
 
 Future<void> _linkBetterEntry((SendPort, Object?) args) {
   final (reply, raw) = args;
-  final (job, model, path, workers) = raw! as (LinkJob, int, String, int);
+  final (job, model, path, workers, threads) = raw! as (LinkJob, int, String, int, int);
   return _cooperativeBody<Uint8List>(reply, (cancel, progress) async {
     final links = startLinking(job);
     var told = 0.0;
@@ -335,9 +339,18 @@ Future<void> _linkBetterEntry((SendPort, Object?) args) {
     }
     cancel.throwIfCancelled();
     final pairs = links.sentences, judged = <Float32List>[];
-    await for (final j in cancel.bind(matchWords(path, pairs, workers: workers))) {
-      judged.add(j);
-      tell(learningShare + (1 - learningShare) * judged.length / pairs.length);
+    final native = switch (matchingLibrary) {
+      null => null,
+      final library => NativeMatcher(library, path, threads: threads),
+    };
+    try {
+      final answers = native?.judge(pairs) ?? matchWords(path, pairs, workers: workers);
+      await for (final j in cancel.bind(answers)) {
+        judged.add(j);
+        tell(learningShare + (1 - learningShare) * judged.length / pairs.length);
+      }
+    } finally {
+      await native?.close();
     }
     cancel.throwIfCancelled();
     links.finish(linkModels[model], judged);

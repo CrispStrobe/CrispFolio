@@ -219,6 +219,17 @@ class ReaderController extends ChangeNotifier {
     return BesideShown(other, isMachine: Shelf.isMachine(other.info.id));
   }
 
+  /// Takes the text beside anew after links were added to it. The page stays
+  /// where it is.
+  Future<void> renewBeside() async {
+    final id = _beside?.info.id;
+    if (id == null || !shelf.has(id)) return;
+    final next = await shelf.open(id);
+    if (_beside?.info.id != id || identical(_beside, next)) return;
+    _beside = next;
+    notifyListeners();
+  }
+
   @override
   void dispose() {
     current.dispose();

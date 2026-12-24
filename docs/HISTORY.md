@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **Words linked automatically**: a translation that is put beside a text gets its words linked
+  without a tap, by the model for Greek and Latin if it is there; the models are finished files of
+  116 and 272 MB, no longer downloads of 543 and 1,116 MB that are converted on the device; CrispEmbed
+  does the work where its library knows single words (from 0.17.22), about seven times as fast.
 - **TUSTEP non-Latin scripts and footnotes**: fixed two-character combined marks after `%` in
   Arabic and Greek (such as shadda + kasra `%>//` and `%>""`, Greek `%)/..`), isolated script state
   inside inline footnotes, apparatus, and margin notes (`TustepDecoder.decodeIsolated`) so notes

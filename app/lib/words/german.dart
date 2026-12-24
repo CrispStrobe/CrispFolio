@@ -370,6 +370,11 @@ const german = {
   'Transliteration': 'Umschrift',
   'Glosses': 'Glossen',
   'Link the words': 'Wörter verknüpfen',
+  'Link words automatically': 'Wörter automatisch verknüpfen',
+  'The app finds out which words belong together as soon as a translation stands '
+          'beside a text, unless both are very long':
+      'Die App findet heraus, welche Wörter zusammengehören, sobald eine Übersetzung neben einem '
+      'Text steht, außer wenn beide sehr lang sind',
   'Link the words better': 'Wörter besser verknüpfen',
   'Link': 'Verknüpfen',
   'A language model compares each sentence with its translation and finds far more of the '

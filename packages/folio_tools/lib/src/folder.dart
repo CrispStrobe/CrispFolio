@@ -200,13 +200,15 @@ class FolderLibrary
 
   final _engines = <String, Translator>{};
   final _encoders = <String, Encoder>{};
+  final _matchers = <String, NativeMatcher>{};
 
   /// Releases all cached translation and embedding engines held by this library.
   @override
   Future<void> close() async {
-    final active = <Object>[..._engines.values, ..._encoders.values];
+    final active = <Object>[..._engines.values, ..._encoders.values, ..._matchers.values];
     _engines.clear();
     _encoders.clear();
+    _matchers.clear();
     for (final engine in active) {
       if (engine is Closeable) await engine.close();
     }
@@ -237,10 +239,24 @@ class FolderLibrary
     return IsolateEncoder(path, workers: (threads - 1).clamp(1, 6));
   }();
 
-  /// Each worker holds the model in memory, unpacked to twice its size.
   @override
-  Stream<Float32List> judge(WordLinkModel model, List<SentencePair> pairs) =>
-      matchWords(modelFile(model.id).path, pairs, workers: Platform.numberOfProcessors.clamp(1, 4));
+  bool get judgesFast => matchingLibrary != null;
+
+  /// Without the native library of CrispEmbed, each worker holds the model in
+  /// memory, unpacked to twice its size.
+  @override
+  Stream<Float32List> judge(WordLinkModel model, List<SentencePair> pairs) {
+    final path = modelFile(model.id).path, processors = Platform.numberOfProcessors;
+    if (matchingLibrary case final library?) {
+      final matcher = _matchers[model.id] ??= NativeMatcher(
+        library,
+        path,
+        threads: processors.clamp(1, 8),
+      );
+      return matcher.judge(pairs);
+    }
+    return matchWords(path, pairs, workers: processors.clamp(1, 4));
+  }
 
   File _directions(String text, String model) {
     _checkId(text);
@@ -294,7 +310,11 @@ class FolderLibrary
         pause: pause,
         cancel: cancel,
       );
-      for (final Object? engine in [_engines.remove(model.id), _encoders.remove(model.id)]) {
+      for (final Object? engine in [
+        _engines.remove(model.id),
+        _encoders.remove(model.id),
+        _matchers.remove(model.id),
+      ]) {
         if (engine is Closeable) await engine.close();
       }
       workshop.finish(target);

@@ -144,7 +144,7 @@ class TranslationLinks {
   /// Makes the links, also from what the [model] says of each of the [sentences].
   void finish([WordLinkModel? model, List<Float32List> judged = const []]) {
     _aligner.link(judged);
-    final info = _translation.info, note = linkNote(_source.info);
+    final info = _translation.info, note = linkNote(_source.info.id);
     final others = [...info.notes.where((n) => !n.startsWith(note))];
     pack = (PackBuilder.from(
       _translation,
@@ -170,6 +170,25 @@ class TranslationLinks {
 
   /// The translation with the links, once all is done.
   late final Uint8List pack;
+}
+
+/// The text [now] with the links to [source] that [linked] has. Linking takes a
+/// while, and something else may have been added to the text meanwhile. Null if
+/// it has other words by now.
+Uint8List? withLinksOf(Uint8List now, Uint8List linked, String source) {
+  final text = Pack.open(now), done = Pack.open(linked), layer = done.layer(linkLayer(source))!;
+  if (text.tokenCount != done.tokenCount || text.passageCount != done.passageCount) return null;
+  for (var t = 0; t < text.tokenCount; t++) {
+    if (text.layer('text')!.value(t) != done.layer('text')!.value(t)) return null;
+  }
+  final note = linkNote(source);
+  return (PackBuilder.from(
+    text,
+    info: text.info.withNotes([
+      ...text.info.notes.where((n) => !n.startsWith(note)),
+      ...done.info.notes.where((n) => n.startsWith(note)),
+    ]),
+  )..layer(layer.name, [for (var t = 0; t < done.tokenCount; t++) layer.value(t)])).build();
 }
 
 /// Id of the copy of [translation] that is divided like [source].
