@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'data/shelf.dart';
@@ -10,6 +11,11 @@ import 'pages/settings_page.dart';
 import 'parts/hits.dart';
 import 'parts/status_bar.dart';
 import 'words/words.dart';
+
+class _SelectTabIntent extends Intent {
+  const _SelectTabIntent(this.index);
+  final int index;
+}
 
 /// The main pages, with their menu below on phones and beside them on
 /// wider screens.
@@ -31,6 +37,16 @@ class _HomePageState extends State<HomePage> {
     (Icons.tune_outlined, Icons.tune, tr('Settings'), const SettingsPage()),
   ];
 
+  static const _shortcuts = <ShortcutActivator, Intent>{
+    SingleActivator(LogicalKeyboardKey.keyK, control: true): _SelectTabIntent(1),
+    SingleActivator(LogicalKeyboardKey.keyK, meta: true): _SelectTabIntent(1),
+    SingleActivator(LogicalKeyboardKey.digit1, alt: true): _SelectTabIntent(0),
+    SingleActivator(LogicalKeyboardKey.digit2, alt: true): _SelectTabIntent(1),
+    SingleActivator(LogicalKeyboardKey.digit3, alt: true): _SelectTabIntent(2),
+    SingleActivator(LogicalKeyboardKey.digit4, alt: true): _SelectTabIntent(3),
+    SingleActivator(LogicalKeyboardKey.digit5, alt: true): _SelectTabIntent(4),
+  };
+
   @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 720;
@@ -48,52 +64,69 @@ class _HomePageState extends State<HomePage> {
           ),
       ],
     );
-    return Scaffold(
-      body: wide
-          ? Row(
-              children: [
-                SafeArea(
-                  child: NavigationRail(
-                    selectedIndex: _page,
-                    onDestinationSelected: (i) => setState(() => _page = i),
-                    labelType: NavigationRailLabelType.all,
-                    minWidth: 104,
-                    destinations: [
-                      for (final p in _pages)
-                        NavigationRailDestination(
-                          icon: Icon(p.$1),
-                          selectedIcon: Icon(p.$2),
-                          label: Text(p.$3),
+    return Shortcuts(
+      shortcuts: _shortcuts,
+      child: Actions(
+        actions: {
+          _SelectTabIntent: CallbackAction<_SelectTabIntent>(
+            onInvoke: (intent) {
+              if (_page != intent.index) setState(() => _page = intent.index);
+              return null;
+            },
+          ),
+        },
+        child: Focus(
+          autofocus: true,
+          skipTraversal: true,
+          child: Scaffold(
+            body: wide
+                ? Row(
+                    children: [
+                      SafeArea(
+                        child: NavigationRail(
+                          selectedIndex: _page,
+                          onDestinationSelected: (i) => setState(() => _page = i),
+                          labelType: NavigationRailLabelType.all,
+                          minWidth: 104,
+                          destinations: [
+                            for (final p in _pages)
+                              NavigationRailDestination(
+                                icon: Icon(p.$1),
+                                selectedIcon: Icon(p.$2),
+                                label: Text(p.$3),
+                              ),
+                          ],
                         ),
+                      ),
+                      const VerticalDivider(),
+                      Expanded(child: body),
+                    ],
+                  )
+                : body,
+            bottomNavigationBar: wide
+                ? bar
+                : Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // The menu below keeps clear of the edge of the screen.
+                      MediaQuery.removePadding(context: context, removeBottom: true, child: bar),
+                      NavigationBar(
+                        selectedIndex: _page,
+                        onDestinationSelected: (i) => setState(() => _page = i),
+                        destinations: [
+                          for (final p in _pages)
+                            NavigationDestination(
+                              icon: Icon(p.$1),
+                              selectedIcon: Icon(p.$2),
+                              label: p.$3,
+                            ),
+                        ],
+                      ),
                     ],
                   ),
-                ),
-                const VerticalDivider(),
-                Expanded(child: body),
-              ],
-            )
-          : body,
-      bottomNavigationBar: wide
-          ? bar
-          : Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // The menu below keeps clear of the edge of the screen.
-                MediaQuery.removePadding(context: context, removeBottom: true, child: bar),
-                NavigationBar(
-                  selectedIndex: _page,
-                  onDestinationSelected: (i) => setState(() => _page = i),
-                  destinations: [
-                    for (final p in _pages)
-                      NavigationDestination(
-                        icon: Icon(p.$1),
-                        selectedIcon: Icon(p.$2),
-                        label: p.$3,
-                      ),
-                  ],
-                ),
-              ],
-            ),
+          ),
+        ),
+      ),
     );
   }
 }

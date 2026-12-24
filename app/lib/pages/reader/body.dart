@@ -363,6 +363,29 @@ class _ReaderState extends State<_Reader> {
     if (passage != null && mounted) _jump(passage);
   }
 
+  Future<void> _toggleBookmark() async {
+    final shelf = _shelf!;
+    final passage = _current.value;
+    final existing = shelf.markAt(_info.id, _pack.refs[passage]);
+    if (existing != null) {
+      await removeMark(context, existing);
+    } else {
+      await shelf.setMark(Mark.at(_pack, passage));
+    }
+  }
+
+  static const _readerShortcuts = <ShortcutActivator, Intent>{
+    SingleActivator(LogicalKeyboardKey.keyK, control: true): _GoToIntent(),
+    SingleActivator(LogicalKeyboardKey.keyK, meta: true): _GoToIntent(),
+    SingleActivator(LogicalKeyboardKey.keyF, control: true): _SearchTextIntent(),
+    SingleActivator(LogicalKeyboardKey.keyF, meta: true): _SearchTextIntent(),
+    SingleActivator(LogicalKeyboardKey.keyB, control: true): _BookmarkIntent(),
+    SingleActivator(LogicalKeyboardKey.keyB, meta: true): _BookmarkIntent(),
+    SingleActivator(LogicalKeyboardKey.arrowLeft, alt: true): _JumpBackIntent(),
+    SingleActivator(LogicalKeyboardKey.arrowRight, alt: true): _JumpForwardIntent(),
+    SingleActivator(LogicalKeyboardKey.escape): _CloseDetailIntent(),
+  };
+
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
@@ -424,52 +447,98 @@ class _ReaderState extends State<_Reader> {
         Expanded(child: list),
       ],
     );
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(_info.shownTitle, overflow: TextOverflow.ellipsis),
-        titleSpacing: 0,
-        actions: [
-          IconButton(
-            tooltip: tr('Search in {0}', [_info.shownTitle]),
-            icon: const Icon(Icons.search),
-            onPressed: _search,
+    return Shortcuts(
+      shortcuts: _readerShortcuts,
+      child: Actions(
+        actions: {
+          _GoToIntent: CallbackAction<_GoToIntent>(
+            onInvoke: (_) {
+              unawaited(_goTo());
+              return null;
+            },
           ),
-          const SizedBox(width: 8),
-        ],
-      ),
-      bottomNavigationBar: ReaderBar(
-        pack: _pack,
-        current: _current,
-        machine: Shelf.isMachine(_info.id) || beside != null && Shelf.isMachine(beside.info.id),
-        onGoTo: _goTo,
-        onJump: _jump,
-        onBack: _earlier.isEmpty ? null : () => _return(_earlier, _later),
-        onForward: _later.isEmpty ? null : () => _return(_later, _earlier),
-        onWarn: _warn,
-        onAids: _wide && _detail == null ? null : _showAids,
-        onStatistics: () =>
-            Navigator.of(context)
-                .push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
-      ),
-      body: _wide
-          ? Row(
-              children: [
-                Expanded(child: page),
-                const VerticalDivider(),
-                SizedBox(
-                  width: _aside,
-                  child: _detail == null
-                      ? _aids()
-                      : DetailView(
-                          key: ValueKey((_detail!.passage, _detail!.token)),
-                          detail: _detail!,
-                          onSearch: _search,
-                          onWord: (token) => _show(Detail.word(_pack, token)),
-                        ),
+          _SearchTextIntent: CallbackAction<_SearchTextIntent>(
+            onInvoke: (_) {
+              _search();
+              return null;
+            },
+          ),
+          _BookmarkIntent: CallbackAction<_BookmarkIntent>(
+            onInvoke: (_) {
+              unawaited(_toggleBookmark());
+              return null;
+            },
+          ),
+          _JumpBackIntent: CallbackAction<_JumpBackIntent>(
+            onInvoke: (_) {
+              _return(_earlier, _later);
+              return null;
+            },
+          ),
+          _JumpForwardIntent: CallbackAction<_JumpForwardIntent>(
+            onInvoke: (_) {
+              _return(_later, _earlier);
+              return null;
+            },
+          ),
+          _CloseDetailIntent: _CloseDetailAction(
+            isOpen: () => _detail != null,
+            close: () => setState(() => _detail = null),
+          ),
+        },
+        child: Focus(
+          autofocus: true,
+          skipTraversal: true,
+          child: Scaffold(
+            appBar: AppBar(
+              title: Text(_info.shownTitle, overflow: TextOverflow.ellipsis),
+              titleSpacing: 0,
+              actions: [
+                IconButton(
+                  tooltip: tr('Search in {0}', [_info.shownTitle]),
+                  icon: const Icon(Icons.search),
+                  onPressed: _search,
                 ),
+                const SizedBox(width: 8),
               ],
-            )
-          : page,
+            ),
+            bottomNavigationBar: ReaderBar(
+              pack: _pack,
+              current: _current,
+              machine:
+                  Shelf.isMachine(_info.id) || beside != null && Shelf.isMachine(beside.info.id),
+              onGoTo: _goTo,
+              onJump: _jump,
+              onBack: _earlier.isEmpty ? null : () => _return(_earlier, _later),
+              onForward: _later.isEmpty ? null : () => _return(_later, _earlier),
+              onWarn: _warn,
+              onAids: _wide && _detail == null ? null : _showAids,
+              onStatistics: () =>
+                  Navigator.of(context)
+                      .push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
+            ),
+            body: _wide
+                ? Row(
+                    children: [
+                      Expanded(child: page),
+                      const VerticalDivider(),
+                      SizedBox(
+                        width: _aside,
+                        child: _detail == null
+                            ? _aids()
+                            : DetailView(
+                                key: ValueKey((_detail!.passage, _detail!.token)),
+                                detail: _detail!,
+                                onSearch: _search,
+                                onWord: (token) => _show(Detail.word(_pack, token)),
+                              ),
+                      ),
+                    ],
+                  )
+                : page,
+          ),
+        ),
+      ),
     );
   }
 
@@ -517,4 +586,44 @@ class _ReaderState extends State<_Reader> {
     onWord: (pack, token) => _show(Detail.word(pack, token)),
     onPassage: () => _show(Detail.passage(_pack, passage)),
   );
+}
+
+class _GoToIntent extends Intent {
+  const _GoToIntent();
+}
+
+class _SearchTextIntent extends Intent {
+  const _SearchTextIntent();
+}
+
+class _BookmarkIntent extends Intent {
+  const _BookmarkIntent();
+}
+
+class _JumpBackIntent extends Intent {
+  const _JumpBackIntent();
+}
+
+class _JumpForwardIntent extends Intent {
+  const _JumpForwardIntent();
+}
+
+class _CloseDetailIntent extends Intent {
+  const _CloseDetailIntent();
+}
+
+class _CloseDetailAction extends Action<_CloseDetailIntent> {
+  _CloseDetailAction({required this.isOpen, required this.close});
+
+  final bool Function() isOpen;
+  final VoidCallback close;
+
+  @override
+  bool isEnabled(_CloseDetailIntent intent) => isOpen();
+
+  @override
+  Object? invoke(_CloseDetailIntent intent) {
+    close();
+    return null;
+  }
 }

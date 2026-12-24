@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-18, Desktop and web keyboard shortcuts**: added `Shortcuts`/`Actions` bindings in
+  `HomePage` (`Ctrl/Cmd+K` for Search, `Alt+1`–`5` for tabs) and `ReaderPage` (`Ctrl/Cmd+K` for
+  Go-to, `Ctrl/Cmd+F` for in-text search, `Ctrl/Cmd+B` to toggle bookmark, `Alt+Left`/`Alt+Right`
+  for jump history, `Esc` to close the detail pane), with widget tests in `reader_test.dart`.
 - **IMP-17, Bookmarks and notes JSON backup and restore**: added versioned JSON export/import
   (`marksAsJson`, `marksFromJson`) in `app/lib/data/mark.dart`, merge-safe `Shelf.importMarksBackup`
   preserving existing notes and active reading places, backup/restore controls on `MarksPage` and
