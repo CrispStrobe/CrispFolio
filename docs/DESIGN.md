@@ -339,7 +339,7 @@ is right if all its marks are:
   those that were learnt from.
 - Learning a million words takes 5 seconds, and the program then takes 600 MB. One that stays open
   learns only once. It stops at three million words and says how many texts were not used.
-- A model (`folio get marks-arabic` or `marks-hebrew`, run by the native library of CrispEmbed)
+- A model (`folio get marks-arabic`, `marks-hebrew` or `marks-older-hebrew`, run by the native library of CrispEmbed)
   marks the words whose likeliest reading has a share below 90 %, and those that were never seen.
   Both together are better than either:
 
@@ -347,10 +347,15 @@ is right if all its marks are:
 |---|---|---|---|---|
 | `vandyck` without the books tested | Ruth, Jonah, Mark, Ephesians (12,594 words) | 84.4 % | 88.7 % | 90.6 % |
 | `vandyck` | seven surahs of the Qur'an (7,145 words) | 47.2 % | 77.2 % | 75.7 % |
+| `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 72.0 % | 70.5 % | 76.0 % |
 
 - The model runs in one thread. More of them wait busily for each other, and on a computer with
   other work they took up to fifty times as long. It marks some hundreds of words in a second.
-- Modern Hebrew only: on the Bible, the model has 58 % of the words right, and the texts more.
+- `marks-hebrew` is for modern Hebrew only: on the Bible it has 58 % of the words right, and the
+  texts more.
+- `marks-older-hebrew` decides a doubtful word only where it is surer than the texts
+  (`MarkModel.surer`). On the books for tuning, that gave 81.1 % of the words right, and 78.6 % if it
+  always decided. For Ichkil it is the other way round.
 
 In the app, `withMarks` adds two layers to a text: `marked`, the word with its marks, empty where
 nothing was added, and `marking`, where they come from (`howMarked`). `text` stays as printed, so

@@ -33,6 +33,20 @@ const markModels = [
     credit: 'Nakdimon 2.0.0 by Elazar Gershuni and Yuval Pinter, MIT, converted by cstr',
     address: 'https://huggingface.co/cstr/nakdimon-GGUF/resolve/main/nakdimon-f16.gguf',
   ),
+  MarkModel(
+    id: 'marks-older-hebrew',
+    title: 'Vowel points for the Bible and the Mishnah; needs the native library of CrispEmbed',
+    megabytes: 12,
+    language: 'hbo',
+    licence: 'MIT',
+    credit:
+        'Older Hebrew points by CrispStrobe, MIT, trained on the Leningrad Codex and the '
+        'Mishnah after the Kaufmann manuscript',
+    address:
+        'https://huggingface.co/cstr/older-hebrew-points-GGUF/resolve/main/'
+        'older-hebrew-points-q8_0.gguf',
+    surer: true,
+  ),
 ];
 
 /// A library that can ask a [MarkModel].
@@ -43,15 +57,22 @@ abstract interface class MarkingLibrary implements Library {
   Future<List<List<Reading>>> mark(MarkModel model, List<String> texts);
 }
 
-/// The models for [language]. Biblical Hebrew has none: that for modern Hebrew
-/// makes more mistakes there than the texts alone.
+/// The models for [language], the likeliest first. That for modern Hebrew is not
+/// used for the Bible, where it makes more mistakes than the texts alone. But
+/// that for older Hebrew is for `he` too, the code of the Mishnah and Midrash.
 Iterable<MarkModel> markModelsFor(String language) {
   final wanted = switch (language.split('-').first) {
     'ara' => 'ar',
     'heb' => 'he',
     final other => other,
   };
-  return markModels.where((m) => m.language == wanted);
+  return [
+    for (final m in markModels)
+      if (m.language == wanted) m,
+    if (wanted == 'he')
+      for (final m in markModels)
+        if (m.language == 'hbo') m,
+  ];
 }
 
 /// The installed model for [language], if there is one.

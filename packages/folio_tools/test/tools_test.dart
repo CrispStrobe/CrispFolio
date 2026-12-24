@@ -116,7 +116,17 @@ void main() {
     expect(showMarks(marked), isNot(contains('Learnt from')));
     // Only for the language it was made for, and only if it is wanted.
     await expectLater(marks({'words': 'كتب', 'model': 'no'}), throwsA(isA<UserError>()));
-    await expectLater(marks({'words': 'ברא'}), throwsA(isA<UserError>()));
+    await expectLater(marks({'words': 'λογος'}), throwsA(isA<UserError>()));
+    // Rabbinic texts have the code of modern Hebrew.
+    expect(showMarks(await marks({'words': 'ברא'})), contains('By Older Hebrew points'));
+    await expectLater(
+      marks({'words': 'ברא', 'model': 'marks-hebrew'}),
+      throwsA(isA<UserError>().having((e) => '$e', 'text', contains('folio get marks-hebrew'))),
+    );
+    await expectLater(
+      marks({'words': 'ברא', 'model': 'marks-arabic'}),
+      throwsA(isA<UserError>().having((e) => '$e', 'text', contains('marks-older-hebrew'))),
+    );
   });
 
   test('works of the collections are found', () async {
@@ -773,7 +783,7 @@ class _LibraryWithMarks extends MemoryLibrary implements MarkingLibrary {
   _LibraryWithMarks(super.packs);
 
   @override
-  Set<String> get installedModels => {'marks-arabic'};
+  Set<String> get installedModels => {'marks-arabic', 'marks-older-hebrew'};
 
   @override
   Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) async => [

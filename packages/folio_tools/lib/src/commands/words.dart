@@ -11,6 +11,20 @@ Future<Json> _word(Library library, Json a) async {
   return {'source': _source(pack.info), 'words': words};
 }
 
+MarkModel _markModel(Library library, String language, String id) {
+  final models = markModelsFor(language);
+  final model = models.where((m) => m.id == id).firstOrNull;
+  if (model == null) {
+    throw UserError(
+      'Unknown value "$id" for model: use ${['yes', 'no', for (final m in models) m.id].join(', ')}',
+    );
+  }
+  if (library is! MarkingLibrary || !library.installedModels.contains(id)) {
+    throw UserError('The model "$id" is not installed. Get it with: folio get $id');
+  }
+  return model;
+}
+
 Future<Json> _marks(Library library, Json a) async {
   final given = a['words'] as String?, id = a['text'] as String?, ref = a['ref'] as String?;
   if ((given == null) == (id == null) || (id == null) != (ref == null)) {
@@ -31,10 +45,11 @@ Future<Json> _marks(Library library, Json a) async {
     throw UserError('Unknown value "$accents" for accents: use yes or no');
   }
   final use = a['model'] as String;
-  if (!const {'yes', 'no'}.contains(use)) {
-    throw UserError('Unknown value "$use" for model: use yes or no');
-  }
-  final model = use == 'yes' ? markModelFor(library, language) : null;
+  final model = switch (use) {
+    'no' => null,
+    'yes' => markModelFor(library, language),
+    _ => _markModel(library, language, use),
+  };
   final read = model == null
       ? const <List<Reading>>[]
       : await (library as MarkingLibrary).mark(model, parts);

@@ -81,7 +81,6 @@ Open tasks only.
       from (`folio export --marks`), and the transliteration of Arabic has its vowels.
     - **FD-6, our own models**: Biblical and rabbinic Hebrew is trained (`DIA-06`): on the test books of
       the Bible 76.0 % of the words are right with it, 72.0 % from the texts alone, 58 % with
-      Nakdimon. It decides a doubtful word only where it is surer than the texts (`MarkModel.surer`);
-      on the books for tuning that gave 81.1 instead of 78.6 %. For Ichkil the rule is worse (85.6
-      instead of 87.9 %), so each model has its own. Open: publish it and add it to `markModels`
-      for `hbo`; Greek (`DIA-05`).
+      Nakdimon. It is `marks-older-hebrew` in `markModels`. Open: its file in
+      [cstr/older-hebrew-points-GGUF](https://huggingface.co/cstr/older-hebrew-points-GGUF); Greek
+      (`DIA-05`, in training).

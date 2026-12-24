@@ -14,6 +14,8 @@ const germanMessages = {
       'Vokalzeichen für Arabisch; braucht die native Bibliothek von CrispEmbed',
   'Vowel points for modern Hebrew; needs the native library of CrispEmbed':
       'Vokalpunkte für modernes Hebräisch; braucht die native Bibliothek von CrispEmbed',
+  'Vowel points for the Bible and the Mishnah; needs the native library of CrispEmbed':
+      'Vokalpunkte für Bibel und Mischna; braucht die native Bibliothek von CrispEmbed',
   'Printed translations': 'Gedruckte Übersetzungen',
   'Machine translation': 'Maschinelle Übersetzung',
   'Search by meaning': 'Suche nach dem Sinn',

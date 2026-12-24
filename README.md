@@ -229,9 +229,13 @@ A model marks words that the texts do not know for sure. It needs the native lib
 (see [below](#faster-with-native-libraries)):
 
 ```sh
-./folio get marks-arabic    # Ichkil, for Arabic
-./folio get marks-hebrew    # Nakdimon, for modern Hebrew
+./folio get marks-arabic         # Ichkil, for Arabic
+./folio get marks-hebrew         # Nakdimon, for modern Hebrew
+./folio get marks-older-hebrew   # our own, for the Bible and the Mishnah
 ```
+
+If both models for Hebrew are installed, words you type count as modern Hebrew.
+`--model=marks-older-hebrew` chooses the other one.
 
 The letters and the marks that are there stay as they are. A known quotation takes the marks of
 the edition, and the answer names the place. Doubtful words are listed with their

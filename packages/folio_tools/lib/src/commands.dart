@@ -277,7 +277,12 @@ final List<Command> commands = [
             'words that take their marks from one',
         fallback: 'no',
       ),
-      Param('model', 'no: only from texts, without a model', fallback: 'yes'),
+      Param(
+        'model',
+        'no: only from texts, without a model; or the id of a model, such as marks-older-hebrew '
+            'for the Bible and the Mishnah',
+        fallback: 'yes',
+      ),
       Param('limit', 'Most passages of the text to mark', type: 'integer', fallback: 20),
     ],
     _marks,
