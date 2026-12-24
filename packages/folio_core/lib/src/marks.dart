@@ -1,6 +1,11 @@
+import 'dart:typed_data';
+
 import 'fold.dart';
+import 'pack.dart';
 import 'unicode.dart';
 import 'words.dart';
+
+part 'marks_quoted.dart';
 
 /// The marks that a script can leave out and a reader would add: vowel points
 /// in Hebrew, vowel signs in Arabic, accents and breathings in Greek.
@@ -34,7 +39,7 @@ bool hasOptionalMarks(String language) =>
 
 /// A letter with its marks.
 class _Letter {
-  _Letter(this.written, this.key, this.marks);
+  _Letter(this.written, this.key, this.marks, this.others);
 
   /// As it stands in the text.
   String written;
@@ -44,7 +49,12 @@ class _Letter {
 
   /// The marks that could have been left out, in canonical order.
   final List<int> marks;
+
+  /// Accents and signs of recitation, which only an edition can give.
+  final List<int> others;
 }
+
+String _keyOf(List<_Letter> word) => [for (final l in word) l.key].join();
 
 List<_Letter> _letters(String word, String family) {
   final clusters = <List<int>>[];
@@ -59,12 +69,15 @@ List<_Letter> _letters(String word, String family) {
   return [
     for (final cluster in clusters)
       () {
-        final written = String.fromCharCodes(cluster), marks = <int>[], bare = <int>[];
+        final written = String.fromCharCodes(cluster), marks = <int>[], others = <int>[];
+        final bare = <int>[];
         for (final (i, rune) in decompose(written).indexed) {
           if (addable.contains(rune)) {
             marks.add(_same[rune] ?? rune);
           } else if (i == 0 || _spelling.contains(rune)) {
             bare.add(rune == 0x671 ? 0x627 : rune);
+          } else {
+            others.add(rune);
           }
         }
         final silent = _silent.contains(cluster.first);
@@ -72,6 +85,7 @@ List<_Letter> _letters(String word, String family) {
           written,
           silent ? '' : compose(String.fromCharCodes(bare)).toLowerCase(),
           _ordered(marks),
+          others,
         );
       }(),
   ];
@@ -114,6 +128,9 @@ class Reading {
 }
 
 enum Marking {
+  /// The marks of an edition that has the same words.
+  quoted,
+
   /// The likeliest reading.
   added,
 
@@ -126,7 +143,7 @@ enum Marking {
 
 /// A word of a text that was marked, or the text between two words.
 class MarkedWord {
-  MarkedWord(this.original, this.text, this.marking, this.readings);
+  MarkedWord(this.original, this.text, this.marking, this.readings, {this.quoted});
 
   final String original, text;
 
@@ -135,6 +152,9 @@ class MarkedWord {
 
   /// The likeliest first. Empty unless [marking] is [Marking.added].
   final List<Reading> readings;
+
+  /// Where the marks come from, if [marking] is [Marking.quoted].
+  final Quoted? quoted;
 
   double get share => readings.isEmpty ? 0 : readings.first.share;
 }
@@ -185,7 +205,7 @@ class Marker {
     final word = _letters(written, _family), tone = _lastTone(word);
     final accents = tone < 0 ? const <int>[] : word[tone].marks;
     return _Form(
-      _ids.putIfAbsent(_key(word), () => _ids.length),
+      _ids.putIfAbsent(_keyOf(word), () => _ids.length),
       _reading(word),
       letters: word.where((l) => l.key.isNotEmpty).length,
       marked: word.where((l) => l.marks.isNotEmpty).length,
@@ -243,11 +263,9 @@ class Marker {
       ? -1
       : word.lastIndexWhere((l) => _greekVowels.contains(l.key));
 
-  String _key(List<_Letter> word) => [for (final l in word) l.key].join();
-
   /// A grave accent is an acute one that another word follows, so it is learnt
   /// as such.
-  String _reading(List<_Letter> word) => [
+  static String _reading(List<_Letter> word) => [
     for (final l in word)
       if (l.key.isNotEmpty)
         String.fromCharCodes(_ordered([for (final m in l.marks) m == _grave ? _acute : m])),
@@ -255,17 +273,50 @@ class Marker {
 
   /// The words of [text] with their marks, and what stands between them. The
   /// `original` parts joined are [text] itself.
-  List<MarkedWord> restore(String text) {
+  ///
+  /// Words in [quoted], which [quotedIn] finds for the same text, take the
+  /// marks of their edition, with [accents] also its Hebrew accents or signs of
+  /// recitation.
+  List<MarkedWord> restore(String text, {List<Quoted> quoted = const [], bool accents = false}) {
+    final printed = <int, (Quoted, List<_Letter>)>{
+      for (final q in quoted)
+        for (final (i, word) in q._words.indexed)
+          if (word != null) q.first + i: (q, word),
+    };
     final out = <MarkedWord>[];
     final matches = wordPattern.allMatches(text).toList();
     final words = [for (final m in matches) _letters(m[0]!, _family)];
     const unseen = -2;
-    final ids = [for (final w in words) _ids[_key(w)] ?? unseen];
+    final ids = [for (final w in words) _ids[_keyOf(w)] ?? unseen];
     var at = 0;
     for (final (i, m) in matches.indexed) {
       if (m.start > at) out.add(_between(text.substring(at, m.start)));
       at = m.end;
       final next = i + 1 < words.length ? matches[i + 1] : null;
+      final noPause = next != null && _noPause(text, m, next);
+      if (printed[i] case (final from, final edition)) {
+        final marks = _reading(edition).split(',');
+        if (_agrees(words[i], marks)) {
+          // The end of a quotation may stand before a pause here and not there.
+          final last = i + 1 == from.first + from.count;
+          final grave = last
+              ? _turnsGrave(ids[i], next == null ? _none : ids[i + 1], noPause: noPause)
+              : _lastTone(edition) >= 0 && edition[_lastTone(edition)].marks.contains(_grave);
+          final written = _write(
+            words[i],
+            marks,
+            grave: grave,
+            others: accents
+                ? [
+                    for (final l in edition)
+                      if (l.key.isNotEmpty) l.others,
+                  ]
+                : null,
+          );
+          out.add(MarkedWord(m[0]!, written, Marking.quoted, const [], quoted: from));
+          continue;
+        }
+      }
       out.add(
         _restore(
           m[0]!,
@@ -273,7 +324,7 @@ class Marker {
           ids[i],
           i == 0 ? _none : ids[i - 1],
           next == null ? _none : ids[i + 1],
-          noPause: next != null && _noPause(text, m, next),
+          noPause: noPause,
         ),
       );
     }
@@ -321,7 +372,7 @@ class Marker {
         final byScore = b.value.compareTo(a.value);
         return byScore != 0 ? byScore : a.key.compareTo(b.key);
       });
-    final grave = noPause && !_staysAcute(_toneBefore[after]) && !_staysAcute(_toneIn[id]);
+    final grave = _turnsGrave(id, after, noPause: noPause);
     final found = [
       for (final e in sorted) Reading(_write(word, e.key.split(','), grave: grave), e.value / sum),
     ];
@@ -344,6 +395,9 @@ class Marker {
     }
   }
 
+  bool _turnsGrave(int word, int next, {required bool noPause}) =>
+      noPause && !_staysAcute(_toneBefore[next]) && !_staysAcute(_toneIn[word]);
+
   static bool _staysAcute((int, int)? tones) => tones != null && tones.$2 > tones.$1;
 
   /// Whether [marks] has all that [word] has already.
@@ -357,7 +411,12 @@ class Marker {
     return true;
   }
 
-  static String _write(List<_Letter> word, List<String> marks, {required bool grave}) {
+  static String _write(
+    List<_Letter> word,
+    List<String> marks, {
+    required bool grave,
+    List<List<int>>? others,
+  }) {
     final out = StringBuffer();
     final tone = grave ? _lastTone(word) : -1;
     var i = 0;
@@ -365,9 +424,11 @@ class Marker {
       final had = [for (final m in l.marks) m == _grave ? _acute : m];
       final added = [
         if (l.key.isNotEmpty)
-          for (final m in marks[i++].runes)
+          for (final m in marks[i].runes)
             if (!had.contains(m)) m == _acute && at == tone ? _grave : m,
+        if (l.key.isNotEmpty && others != null && l.others.isEmpty) ...others[i],
       ];
+      if (l.key.isNotEmpty) i++;
       out.write(added.isEmpty ? l.written : _add(l, added));
     }
     return out.toString();

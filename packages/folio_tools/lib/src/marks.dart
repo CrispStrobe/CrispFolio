@@ -21,25 +21,25 @@ String _group(String language) => switch (language.split('-').first) {
 /// What to download for each language if nothing with marks is installed.
 const _advice = {'hbo': 'wlc', 'ar': 'vandyck', 'grc': 'sblgnt'};
 
-/// Learns from installed texts that have marks: those named in [from], or all
-/// of the language except [but]. Returns also what was learnt from, and how
+/// The installed texts that can have the marks for a text in [language]: those
+/// named in [from], or all of the language except [but].
+List<String> markSources(Library library, String language, {List<String>? from, String? but}) => [
+  ...?from,
+  if (from == null)
+    for (final p in library.packs)
+      if (p.id != but &&
+          const {'bible', 'plain'}.contains(p.references) &&
+          _group(p.language) == _group(language))
+        p.id,
+]..sort();
+
+/// Learns from the texts [wanted]. Returns also what was learnt from, and how
 /// many texts were left out because there were enough.
 Future<(Marker, List<PackInfo>, int)> markerFor(
   Library library,
-  String language, {
-  List<String>? from,
-  String? but,
-}) async {
-  final wanted = [
-    if (from != null)
-      ...from
-    else
-      for (final p in library.packs)
-        if (p.id != but &&
-            const {'bible', 'plain'}.contains(p.references) &&
-            _group(p.language) == _group(language))
-          p.id,
-  ]..sort();
+  String language,
+  List<String> wanted,
+) async {
   final known = _markers[library] ??= {};
   final key = '$language ${wanted.join(' ')}';
   if (known[key] case final found?) return found;
@@ -60,7 +60,7 @@ Future<(Marker, List<PackInfo>, int)> markerFor(
     final advice = _advice[_group(language)];
     throw UserError(
       'There is no text with marks to learn from'
-      '${from == null ? '' : ' among ${from.join(', ')}'}.'
+      '${wanted.isEmpty ? '' : ' among ${wanted.join(', ')}'}.'
       '${advice == null ? '' : ' Try: folio get $advice'}',
     );
   }

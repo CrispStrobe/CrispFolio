@@ -3,7 +3,8 @@
 //   dart run packages/folio_tools/tool/marks.dart <learn from> <test on>
 //
 // Both are ids of installed texts, with commas. A part of a text is written
-// `wlc:RUT+JON`. What is tested on is never learnt from.
+// `wlc:RUT+JON`. What is tested on is never learnt from. The other texts also
+// give their marks where they have the same words.
 import 'dart:io';
 
 import 'package:folio_core/folio_core.dart';
@@ -26,10 +27,12 @@ Future<void> main(List<String> args) async {
 
   final watch = Stopwatch()..start();
   Marker? marker;
+  final editions = <Pack>[];
   var skipped = 0;
   for (final id in args[0].split(',')) {
     final pack = await library.open(id);
     marker ??= Marker(pack.info.language);
+    if (!test.containsKey(id)) editions.add(pack);
     for (var p = 0; p < pack.passageCount; p++) {
       if (held(pack, p)) continue;
       if (!marker.learn(pack.text(pack.start(p), pack.end(p)))) skipped++;
@@ -37,14 +40,22 @@ Future<void> main(List<String> args) async {
   }
   final learning = watch.elapsedMilliseconds;
   watch.reset();
-  var words = 0, right = 0, unknown = 0, sure = 0, sureRight = 0, listed = 0, letters = 0;
+  var words = 0,
+      right = 0,
+      unknown = 0,
+      sure = 0,
+      sureRight = 0,
+      listed = 0,
+      letters = 0,
+      quoted = 0,
+      quotedRight = 0;
   for (final id in test.keys) {
     final pack = await library.open(id), language = pack.info.language;
     for (var p = 0; p < pack.passageCount; p++) {
       if (!held(pack, p)) continue;
       final truth = _onlyWordMarks(pack.text(pack.start(p), pack.end(p)), language);
       final bare = withoutMarks(truth, language);
-      final done = marker!.restore(bare);
+      final done = marker!.restore(bare, quoted: quotedIn(editions, bare));
       if (withoutMarks([for (final w in done) w.text].join(), language) != bare) letters++;
       final expected = [for (final m in wordPattern.allMatches(truth)) compose(m[0]!)];
       final found = [
@@ -56,6 +67,10 @@ Future<void> main(List<String> args) async {
         words++;
         if (ok) right++;
         if (w.marking == Marking.unknown) unknown++;
+        if (w.marking == Marking.quoted) {
+          quoted++;
+          if (ok) quotedRight++;
+        }
         if (w.share >= 0.9) {
           sure++;
           if (ok) sureRight++;
@@ -72,6 +87,9 @@ Future<void> main(List<String> args) async {
   print('right      ${share(right, words)}');
   print('unknown    ${share(unknown, words)}');
   print('sure       ${share(sure, words)}, right ${share(sureRight, sure)}');
+  if (quoted > 0) {
+    print('edition    ${share(quoted, words)}, right ${share(quotedRight, quoted)}');
+  }
   print('listed     ${share(listed, words)} have the right reading among those shown');
   print('passages whose letters changed: $letters; memory ${ProcessInfo.currentRss >> 20} MB');
 }

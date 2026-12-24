@@ -260,6 +260,11 @@ often each stands after and before which word. From that it chooses.
 
 - Only marks that belong to a word are added. Hebrew accents, meteg and the signs of recitation
   follow a tradition, so only an edition can give them. In a text they are left alone.
+- Four words or more that stand in an installed text with the same letters take their marks from
+  there, and the answer names the place (`quotedIn`). The longest stretch wins. Words so common
+  that they could stand together by chance do not count, and a word that is marked differently at
+  several such places is left to the readings. Only from an edition, and only when asked for,
+  come Hebrew accents and signs of recitation (`--accents=yes`).
 - Letters stay as they are: without the added marks, the text is what it was. Marks that are
   there stay too, and only readings that agree with them count.
 - A passage teaches only if it is marked throughout. A word without points in a pointed Hebrew

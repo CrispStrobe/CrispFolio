@@ -119,6 +119,107 @@ void main() {
     }
   });
 
+  group('from an edition', () {
+    Pack edition(String language, String id, List<String> passages, {String other = 'x'}) {
+      final b = PackBuilder(
+        PackInfo(
+          id: id,
+          title: id,
+          language: language,
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'Test',
+        ),
+      );
+      for (final (i, p) in passages.indexed) {
+        b.passage('1.${i + 1}');
+        p.split(' ').forEach(b.token);
+      }
+      // Other words, so that those above are not common.
+      b.passage('2.1');
+      for (var i = 0; i < 500; i++) {
+        b.token('$other$i');
+      }
+      return Pack.open(b.build());
+    }
+
+    const verse = 'בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ';
+    final bible = edition('hbo', 'bible', [verse, 'דִּבֶּר מֹשֶׁה לִפְנֵי הָעָם']);
+
+    test('known words take its marks, and the place is named', () {
+      const text = 'דבר לו: בראשית ברא אלהים את השמים ואת הארץ, דבר טוב';
+      final quoted = quotedIn([bible], text), one = quoted.single;
+      expect((one.first, one.count, one.places.length, one.ref), (2, 7, 1, '1.1'));
+      final words = hebrew.restore(text, quoted: quoted);
+      expect(
+        join(words),
+        compose(
+          'דָּבָר לו: בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ, דָּבָר טוֹב',
+        ),
+      );
+      expect(withoutMarks(join(words), 'hbo'), text);
+      expect(words.where((w) => w.marking == Marking.quoted), hasLength(7));
+      expect(words.firstWhere((w) => w.marking == Marking.quoted).quoted, one);
+    });
+
+    test('Hebrew accents only when asked for', () {
+      const text = 'בראשית ברא אלהים את השמים ואת הארץ';
+      final quoted = quotedIn([bible], text);
+      expect(compose(join(hebrew.restore(text, quoted: quoted, accents: true))), compose(verse));
+    });
+
+    test('other letters, too few words or no marks are no quotation', () {
+      expect(quotedIn([bible], 'בראשית ברא אלהים'), isEmpty);
+      expect(quotedIn([bible], 'ראשית ברא אלהים את'), isEmpty);
+      final bare = edition('hbo', 'bare', [withoutMarks(verse, 'hbo')]);
+      expect(quotedIn([bare], 'בראשית ברא אלהים את השמים'), isEmpty);
+      expect(
+        quotedIn([
+          edition('la', 'latin', ['arma virumque cano Troiae']),
+        ], 'arma virumque cano Troiae'),
+        isEmpty,
+      );
+      final common = edition('grc', 'common', List.filled(100, 'καὶ ὁ καὶ ὁ'));
+      expect(quotedIn([common], 'και ο και ο'), isEmpty);
+    });
+
+    test('where places differ, the word is left to the readings', () {
+      final two = edition('hbo', 'two', [
+        'דָּבָר הָיָה אֶל יִרְמְיָהוּ',
+        'דִּבֶּר הָיָה אֶל יִרְמְיָהוּ',
+      ]);
+      const text = 'דבר היה אל ירמיהו';
+      final quoted = quotedIn([two], text);
+      expect(quoted.single.places, hasLength(2));
+      final words = [
+        for (final w in hebrew.restore(text, quoted: quoted))
+          if (w.marking != null) w,
+      ];
+      expect(words.map((w) => w.marking).skip(1).toSet(), {Marking.quoted});
+      expect(words.first.marking, Marking.added);
+      expect(words.first.text, compose('דָּבָר'));
+    });
+
+    test('the longest stretch wins, and marks that are there stay', () {
+      final part = edition('hbo', 'part', ['בְּרֵאשִׁית בָּרָא אֱלֹהִים אֵת']);
+      expect(quotedIn([part, bible], 'בראשית ברא אלהים את השמים').single.pack, bible);
+      expect(quotedIn([part, bible], 'בראשית ברא אלהים את').single.pack, part);
+      const other = 'בראשית בְרוא אלהים את השמים ואת הארץ';
+      expect(quotedIn([bible], other).single.first, 2);
+      const marked = 'בראשית בִרא אלהים את השמים';
+      final words = hebrew.restore(marked, quoted: quotedIn([bible], marked));
+      expect(words[2].text, 'בִרא');
+      expect(words[2].marking, Marking.kept);
+    });
+
+    test('a Greek quotation ends with the accent that its place here asks for', () {
+      final john = edition('grc', 'john', ['ὅτι ὁ λόγος ἦν πρὸς τὸν θεὸν καὶ'], other: 'χ');
+      String mark(String text) => join(greek.restore(text, quoted: quotedIn([john], text)));
+      expect(mark('ην προς τον θεον.'), 'ἦν πρὸς τὸν θεόν.');
+      expect(mark('ην προς τον θεον και'), 'ἦν πρὸς τὸν θεὸν καὶ'.replaceFirst('καὶ', 'καί'));
+    });
+  });
+
   test('only for scripts that leave marks out', () {
     expect(hasOptionalMarks('grc'), isTrue);
     expect(hasOptionalMarks('ar'), isTrue);

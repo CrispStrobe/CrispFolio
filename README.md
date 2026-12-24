@@ -210,9 +210,11 @@ the installed texts that have them:
 ./folio get wlc && ./folio marks 'בראשית ברא אלהים'       # בְּרֵאשִׁית בָּרָא אֱלֹהִים
 ./folio get sblgnt && ./folio marks 'εν αρχη ην ο λογος'  # ἐν ἀρχῇ ἦν ὁ λόγος
 ./folio marks --text=<text> --ref=1                       # a passage of a text
+./folio marks --accents=yes 'בראשית ברא אלהים את השמים'   # with the accents of the Codex
 ```
 
-The letters and the marks that are there stay as they are. Doubtful words are listed with their
+The letters and the marks that are there stay as they are. A known quotation takes the marks of
+the edition, and the answer names the place. Doubtful words are listed with their
 other readings, words that no text has stay bare. The more texts of the same kind are installed,
 the better: see [docs/DESIGN.md](docs/DESIGN.md#points-and-accents).
 
