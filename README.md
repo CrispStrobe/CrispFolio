@@ -100,7 +100,8 @@ exact search. For Hebrew, `--model=meaning-hebrew` uses MiqraBERT instead.
   for Digital Humanities.
 - **TUSTEP**: opens TUSTEP's own files, the exchange format (`#UMWANDLE, …, MODUS=TX`) and
   UTF-8 exports, with its complete character table. `--codes=table.txt` adds your own codes and
-  tags, one code, tab and meaning per line.
+  tags, one code, tab and meaning per line. Footnotes in the text (`@F+ … @F-`) become notes, and
+  so do those in a file of their own with `--footnotes=notes.tf`.
 - **SWORD**: Bibles, commentaries, dictionaries and other books, as `.zip` or from the folder
   of a program (`./folio import ~/.sword`). Not modules locked by their publisher.
 

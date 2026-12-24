@@ -210,6 +210,7 @@ class CorpusImport {
     this.facts = const {},
     this.entities,
     this.codes,
+    this.footnotes,
     this.prefix = '',
     this.again = false,
     this.replace = true,
@@ -220,6 +221,9 @@ class CorpusImport {
   final Map<String, Map<String, String>> manifest;
   final Map<String, String> facts;
   final String? entities, codes;
+
+  /// The file with the footnotes, for a single TUSTEP text.
+  final String? footnotes;
 
   /// What the ids begin with that are made from file names.
   final String prefix;
@@ -265,9 +269,13 @@ class CorpusImport {
     if (!RegExp(r'^[a-z0-9][a-z0-9._-]*$').hasMatch(base)) {
       throw UserError('"$base" is not an id: use a-z, 0-9, "-", "_" and "."');
     }
-    final revision = 'sha256:${sha256.convert(file.bytes)}';
+    final revision = 'sha256:${sha256.convert([...file.bytes, ...utf8.encode(footnotes ?? '')])}';
     if (_ids[base]?.revision == revision && !again) return Imported(file.name, same: base);
-    final kind = format == 'auto' ? formatOf(file) : format;
+    final kind = format != 'auto'
+        ? format
+        : footnotes != null
+        ? 'tustep'
+        : formatOf(file);
     final warnings = <String, int>{};
     ImportResult Function(PackInfo)? make;
     ParallelTexts? parallel;
@@ -302,7 +310,8 @@ class CorpusImport {
           about = {...about}..remove('language');
           if (teiDictionaryLanguage(source) case final l?) about['language'] = l;
         }
-        make = (info) => importText(kind, source, info, entities: entities, codes: codes);
+        make = (info) =>
+            importText(kind, source, info, entities: entities, codes: codes, footnotes: footnotes);
     }
     // Names such as `lat-deu` say which language is explained.
     if (dictionary && !about.containsKey('language')) {

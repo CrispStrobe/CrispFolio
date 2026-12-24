@@ -166,6 +166,91 @@ void main() {
     });
   });
 
+  group('footnotes', () {
+    List<(String, String?, String?)> notes(ImportResult r) {
+      final p = Pack.open(r.pack.build());
+      return [
+        for (final a in p.annotations)
+          if (a.type == 'note') (p.text(a.start, a.end), a.data['n'], a.data['text']),
+      ];
+    }
+
+    test('in the text, also over several lines', () {
+      final r = importTustep(
+        'Gratia@F+Vide #/+Plautum#/-, As. 4.@F- dei est@F+Haec ver-\nba al%/ia\n'
+        'manent.@F-, inquit.@F Nihil@F+ @F- habeo.\n\nFinis@F+offen\n\nNeu@F-',
+        info('la'),
+      );
+      expect(texts(r), {'1': 'Gratia dei est, inquit. Nihil habeo.', '2': 'Finis', '3': 'Neu'});
+      expect(notes(r), [
+        ('Gratia', null, 'Vide Plautum, As. 4.'),
+        ('est,', null, 'Haec verba alía manent.'),
+        ('Finis', null, 'offen'),
+      ]);
+      expect(r.warnings, {
+        'type style #/ left out': 1,
+        'footnote without its end': 1,
+        'end of a footnote without its beginning left out': 1,
+      });
+      final other = importTustep('Homo%0%0nota prima%0%0{ est%0%0%0altera%0%0{.', info('la'));
+      expect(texts(other), {'1': 'Homo est.'});
+      expect(notes(other), [('Homo', null, 'nota prima'), ('est.', null, 'altera')]);
+      expect(other.warnings, isEmpty);
+    });
+
+    test('in a file of their own, whose numbers start again', () {
+      const file =
+          'De notis\n%1 Prima nota\ngeht wei-\nter.\n%2 Secunda.\n%2%a Addita.\n%9 Sine loco.\n'
+          '%1%0 Decima.\n%1 Altera series.\n%2 #g+a#g-';
+      final r = importTustep(
+        'Homo%1 homini%2, lupus%2%a est%1%0. Idem%2 manet.\n\nGallia%1 est%2 omnis%7.',
+        info('la'),
+        footnotes: file,
+      );
+      expect(texts(r), {'1': 'Homo homini, lupus est. Idem manet.', '2': 'Gallia est omnis⁷.'});
+      expect(notes(r), [
+        ('Homo', '1', 'Prima nota geht weiter.'),
+        ('homini,', '2', 'Secunda.'),
+        ('lupus', '2a', 'Addita.'),
+        ('est.', '10', 'Decima.'),
+        ('Idem', '2', 'Secunda.'),
+        ('Gallia', '1', 'Altera series.'),
+        ('est', '2', 'α'),
+      ]);
+      expect(r.warnings, {
+        'text before the first footnote left out': 1,
+        'number of a footnote that the file does not have': 1,
+        'footnote without its number in the text left out': 1,
+      });
+      // The files of TUSTEP itself.
+      final own = importTustep(
+        tustepExchange(native([(1, 1000, 'Homo%1 est'), (1, 2000, 'lupus%2.')])),
+        info('la'),
+        footnotes: tustepExchange(native([(1, 1000, '%1 a'), (1, 2000, '%2 b')])),
+      );
+      expect(notes(own), [('Homo', '1', 'a'), ('lupus.', '2', 'b')]);
+      expect(() => importTustep('Homo%1', info('la'), footnotes: 'nihil'), throwsFormatException);
+    });
+
+    test('in an export to Unicode', () {
+      final r = importTustep(
+        'Homo^%1^%2 est 5 %, ^@F+nota^@F- %1 ^#/+x^#/-',
+        info('la'),
+        footnotes: '^%1^%2 100 % ^#/+certe^#/-',
+      );
+      expect(texts(r), {'1': 'Homo est 5 %, %1 x'});
+      expect(notes(r).first, ('Homo', '12', '100 % certe'));
+    });
+
+    test('alone, or without their file', () {
+      final r = importTustep('%1 Prima\nnota.\n%2 Secunda, cf. %1.\n%1%2%a Alia.', info('la'));
+      expect(texts(r), {'1': 'Prima nota.', '2': 'Secunda, cf. ¹.', '12a': 'Alia.'});
+      expect(texts(importTustep('Homo%1%2 est. 100 % sunt', info('la'))), {
+        '1': 'Homo¹² est. 100 % sunt',
+      });
+    });
+  });
+
   test('an export to Unicode writes codes as ^# and printed signs plainly', () {
     final r = importTustep(
       'Nr. #5 & 10 % λόγος ^#G+ἀρχή^#G- ^#/+x^#/- a\u00ADb ^^ ^&!H+c',
