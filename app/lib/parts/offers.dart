@@ -359,6 +359,7 @@ class _AidTile extends StatelessWidget {
       _ => (name, null, null),
     };
     final done = action == null && (here || act == null && _isAddition);
+    final marked = aid.kind == AidKind.names && pack.layerNames.contains(nameLayer);
     void get() => entry != null
         ? getEntry(shelf, entry)
         : _tell(
@@ -378,7 +379,7 @@ class _AidTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title, style: theme.bodyMedium),
-                if (!done)
+                if (!done && !marked)
                   Text(
                     [if (!here) '${aid.megabytes} MB', trMessage(aid.licence)].join(' · '),
                     style: theme.bodySmall,
