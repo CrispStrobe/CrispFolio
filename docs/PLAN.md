@@ -70,3 +70,31 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **FD-6, our own models** (after `DIA-04` to `DIA-06`): Biblical and rabbinic Hebrew and Greek.
       The models that exist fail on the Bible: 58 % of the words right, where the texts we
       have give 66 %.
+23. **Manuscript transcription (HTR)** for medieval codices such as `manuscripta.at` (Latin,
+    Middle High and Early New High German, plus Ancient Greek, Hebrew, Arabic, Syriac and Persian).
+    Default output is strictly diplomatic so the transcribed source is never normalised; abbreviation
+    expansion and post-correction live in an optional separate layer with provenance. Models and C++
+    ports belong in CrispEmbed (`HTR-01` `kraken-ppocrv6-{tiny,small,medium}` Apache-2.0, `HTR-02`
+    `LaMOP/TrOCR_Manicule_2026_Latin_Medieval` and `tridis_v2_HTR_historical_manuscripts` MIT,
+    `HTR-03` `kraken-blla-base` Apache-2.0 baseline/region segmenter, `HTR-04`
+    `ENC-PSL/Medusa0.2Line-4B` CC-BY-4.0 on Qwen3.5-4B; avoid `stanford-oval/churro-3B`, whose
+    Qwen Research License is non-commercial). One lane at a time, each a branch of its own:
+    - **FH-0, Benchmark harness** (claimed): reproducible Python harness (`tool/htr_benchmark.py`)
+      evaluating `kraken-blla-base` with `kraken-ppocrv6`, medieval TrOCR, `Medusa0.2Line-4B` and
+      optional BYOK LLM expansion on Split A (ÖNB Cod. 4135 & 4680, Zenodo `14524944`, CC-BY-4.0,
+      in-domain sanity check) and Split B (held-out `manuscripta.at` IIIF codices, zero leakage).
+    - **FH-1, ALTO/PAGE XML and IIIF importers**: parse ALTO v4 and PAGE XML transcriptions
+      (folio/column/line references such as `12ra.1`, marginalia as notes, line coordinates and
+      provenance) and IIIF Presentation v2/v3 manifests (`manuscripta.at/diglit/iiif/...`, ÖNB,
+      e-codices, Gallica, BSB, VatLib) in `folio_import` and `CorpusImport`.
+    - **FH-2, Native CrispEmbed HTR bridge and `folio transcribe`** (after `FH-1` and CrispEmbed
+      `HTR-01` + `HTR-03`): export BLLA and OCR/PP-OCRv6 symbols in `native/crispembed.cmake`, bind
+      them in a cancellable native worker isolate, and add resumable `folio transcribe` writing
+      diplomatic packs with per-line confidence/doubt annotations and provenance.
+    - **FH-3, High-accuracy local models and optional expansion layer** (after `FH-2` and CrispEmbed
+      `HTR-02` + `HTR-04`): support `Medusa0.2Line-4B` and optional `--redo=doubtful` / `folio expand`
+      (BYOK LLM/VLM or semi-diplomatic TrOCR) as a separate provenance-tagged layer linked to the
+      diplomatic text.
+    - **FH-4, Folio image viewer in the app** (after `FH-1` and `FH-2`): side-by-side folio scan
+      and diplomatic/expanded text view in the Flutter reader with line-polygon highlighting and
+      doubt inspection.
