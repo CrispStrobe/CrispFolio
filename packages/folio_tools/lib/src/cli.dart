@@ -149,10 +149,10 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
   final parsed = parser.parse(arguments);
   final positional = parsed.rest.toList();
   final values = <String, Object?>{};
-  // A query or a reference may stand without its name even where it can be
-  // left out.
+  // A query, a reference or the words to work on may stand without their name
+  // even where they can be left out.
   final free = command.params
-      .where((p) => !p.required && const {'query', 'ref'}.contains(p.name))
+      .where((p) => !p.required && const {'query', 'ref', 'words'}.contains(p.name))
       .firstOrNull;
   final required = [
     for (final p in command.params)

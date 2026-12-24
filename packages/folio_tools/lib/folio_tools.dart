@@ -15,6 +15,7 @@ export 'src/meanings.dart';
 export 'src/library.dart';
 export 'src/link_models.dart';
 export 'src/machine.dart';
+export 'src/marks.dart';
 export 'src/mcp.dart';
 export 'src/meaning.dart';
 export 'src/models.dart';

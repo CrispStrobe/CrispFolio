@@ -52,4 +52,15 @@ Future<void> main() async {
     expect(betaCodeToGreek('*(/A'), 'Ἅ');
     expect(betaCodeToGreek('*A(/'), 'Ἅ');
   });
+
+  test('every Latin letter has a Greek form, and digamma is not an exception', () {
+    const greek = r'[\u0370-\u03FF\u1F00-\u1FFF]';
+    for (final c in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')) {
+      final small = betaCodeToGreek(c.toLowerCase());
+      expect(small, matches(greek), reason: c);
+      expect(betaCodeToGreek('*$c'), small.toUpperCase(), reason: '*$c');
+    }
+    expect(betaCodeToGreek('v'), 'ϝ');
+    expect(betaCodeToGreek('*v'), 'Ϝ');
+  });
 }

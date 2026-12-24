@@ -59,3 +59,23 @@ Open tasks only.
       (AGPL parts), Diogenes (GPLv3), Eulexis (CC BY-NC 4.0).
     The greCy way is worth copying: predict the grammatical features, then choose
     the Morpheus analysis that fits them.
+22. **Diacritics** for Hebrew, Arabic and Greek texts written without them. The marks are added to
+    letters that stay as they are, and each says where it comes from. Models and measurements are in
+    [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
+    `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
+    - **FD-1, from the texts we have** (done): `folio marks`, for assistants `add_marks`. Results on
+      works not learnt from are in [DESIGN.md](DESIGN.md#points-and-accents). Open: Hebrew words
+      behind a prefix such as "and" or "the" that were seen only without it, or the other way round.
+    - **FD-2, from an edition** (done): words that stand in an installed text with the same letters
+      take its marks, and the answer names the place. Open: quotations in another spelling.
+    - **FD-3, with models** (after `DIA-02` and `DIA-03`): Ichkil for Arabic and Nakdimon for modern
+      Hebrew, through CrispEmbed on computers and Android. The same GGUF files in Dart for browsers,
+      with the same results. Words that FD-1 knows for certain stay as they are.
+    - **FD-4, in the app** (after FD-1): show a text with marks beside or in place of the bare one,
+      doubtful words marked, a tap for other readings, a switch for Arabic case endings. The printed
+      text is not changed: the marks are a layer of their own.
+    - **FD-5, whole texts** (after FD-4): store the layer with its origin, export it, and use it for
+      `transliterate`, which gives only consonants for Arabic without vowel signs.
+    - **FD-6, our own models** (after `DIA-04` to `DIA-06`): Biblical and rabbinic Hebrew and Greek.
+      The models that exist fail on the Bible: 58 % of the words right, where the texts we
+      have give 66 %.
