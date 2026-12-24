@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/notices.dart';
 import '../data/shelf.dart';
 import '../pages/meaning_page.dart';
+import '../pages/names_page.dart';
 import '../pages/reader_page.dart';
 import '../words/words.dart';
 import 'common.dart';
@@ -310,6 +311,22 @@ class _AidTile extends StatelessWidget {
           tr('{0} can now be searched by dictionary form', [pack.info.title]),
         ),
       ),
+      AidKind.names when pack.layerNames.contains(nameLayer) => (
+        tr('The names in this text are marked'),
+        tr('Show'),
+        () =>
+            Navigator.of(context)
+                .push(MaterialPageRoute<void>(builder: (_) => NamesPage(pack: pack))),
+      ),
+      AidKind.names => (
+        tr('Find the names of persons, places and peoples'),
+        tr('Find'),
+        () => add(
+          shelf.addAnalysis(id, model! as AnalysisModel),
+          tr('Finding the names in {0}', [pack.info.title]),
+          tr('{0}: the names are marked now', [pack.info.title]),
+        ),
+      ),
       AidKind.meanings when pack.layerNames.contains('sense') => (
         tr('Every word has its meaning at its place'),
         null,
@@ -404,8 +421,13 @@ class _AidTile extends StatelessWidget {
     );
   }
 
-  bool get _isAddition =>
-      const {AidKind.words, AidKind.meanings, AidKind.analysis, AidKind.edition}.contains(aid.kind);
+  bool get _isAddition => const {
+    AidKind.words,
+    AidKind.names,
+    AidKind.meanings,
+    AidKind.analysis,
+    AidKind.edition,
+  }.contains(aid.kind);
 }
 
 /// A model that only works for certain languages has to be chosen.

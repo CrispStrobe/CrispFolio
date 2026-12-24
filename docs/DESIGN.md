@@ -237,6 +237,26 @@ words[1].attached?.lemma; // que
   integers.
 - Words depend on their neighbours, so give whole sentences, some hundred words at a time.
 
+### Names
+
+- `NameTagger` in `folio_translate` reads a model of the kind XLM-RoBERTa that puts each word
+  into a class: `UGARIT/grc-ner-xlmr` for Ancient Greek. The layer `name` says `person`, `place`,
+  `people` or `other`, and can be searched: `name:place`,
+  `lemma:Ζεύς&name:person`. `folio names` lists them, with their forms together where the text has
+  dictionary forms.
+- It was trained on Athenaeus, Pausanias, the Odyssey and others. The authors report F1 of 93 % for persons, 82 % for places and 90 % for peoples.
+  On 859 words of Acts and the Republic with 83 names, our engine with 8 bits gave each word the
+  same class as PyTorch.
+- The model knows a hundred languages. Only the pieces with Greek letters, and signs, are kept,
+  9,700 of 250,000. That makes the file 100 MB in place of 302, small enough for the site.
+  Latin words in a Greek text, such as notes of an editor, are then unknown to it.
+- In editions that write names with a capital, a sentence without any is not read, and a small
+  word is never a name. That spares nearly three quarters of the Republic, and of 16 such words that the
+  model took for names in 14,000 of Acts and the Republic, most were none (`ἐγώ`, `ἱερόν`). Where
+  people have checked the dictionary forms, these must have a capital too: that sorts out the
+  first words of sentences.
+- The Republic took eight minutes with four processors.
+
 ### Hebrew
 
 `HebrewModel` in `folio_translate` runs DictaBERT-tiny-joint. `TextAnalysis` takes it when the

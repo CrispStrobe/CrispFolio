@@ -8,6 +8,7 @@ import '../data/mark.dart';
 import '../data/shelf.dart';
 import '../pages/lookup_page.dart';
 import '../pages/meaning_page.dart';
+import '../pages/names_page.dart';
 import '../pages/reader_page.dart';
 import '../theme.dart';
 import '../words/words.dart';

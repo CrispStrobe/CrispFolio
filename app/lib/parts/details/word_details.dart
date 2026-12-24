@@ -215,6 +215,18 @@ class _WordDetailsState extends State<_WordDetails> {
           else if (part['pos'] case final pos?)
             Text(trGrammar(explainWordClass(pos)), style: theme.textTheme.bodyMedium),
           ..._named(context, token),
+          if (part[nameLayer] case final kind?) ...[
+            Text(
+              tr('{0}, as a program found, not checked', [nameKind(kind)]),
+              style: theme.textTheme.bodyMedium,
+            ),
+            TextButton.icon(
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              icon: const Icon(Icons.search, size: 20),
+              label: Text(tr('Find all names of this kind')),
+              onPressed: () => widget.onSearch('$nameLayer:$kind'),
+            ),
+          ],
           if (part['guess'] != null || isGuessed(info))
             Text(
               part['morph'] != null || part['pos'] != null

@@ -93,6 +93,10 @@ const german = {
   'Every word has its dictionary form': 'Jedes Wort hat seine Grundform',
   'Find the dictionary form of every word': 'Die Grundform jedes Wortes suchen',
   'Find': 'Suchen',
+  'Find the names of persons, places and peoples': 'Namen von Personen, Orten und Völkern suchen',
+  'Finding the names in {0}': 'Namen werden gesucht: {0}',
+  '{0}: the names are marked now': '{0}: die Namen sind jetzt bezeichnet',
+  'The names in this text are marked': 'Die Namen in diesem Text sind bezeichnet',
   'Every word has its meaning at its place': 'Jedes Wort hat seine Bedeutung an der Stelle',
   'What each word means at its place, with its semantic domain. {0}':
       'Was jedes Wort an seiner Stelle bedeutet, mit seinem Wortfeld. {0}',
@@ -251,6 +255,26 @@ const german = {
   'Most frequent words': 'Häufigste Wörter',
   'No word stands out.': 'Kein Wort sticht hervor.',
   '{0} expected': '{0} erwartet',
+
+  // Names
+  'Names': 'Namen',
+  'Persons, places and peoples in this text.': 'Personen, Orte und Völker in diesem Text.',
+  'A program found these names. Some are missing or of the wrong kind.':
+      'Ein Programm hat diese Namen gefunden. Einige fehlen oder sind falsch eingeordnet.',
+  'The forms of a name stand together once the words have their dictionary forms.':
+      'Die Formen eines Namens stehen beisammen, sobald die Wörter ihre Grundformen haben.',
+  'All names': 'Alle Namen',
+  'Persons': 'Personen',
+  'Places': 'Orte',
+  'Peoples': 'Völker',
+  'Others': 'Andere',
+  'Name of a person': 'Name einer Person',
+  'Name of a place': 'Name eines Ortes',
+  'Name of a people or group': 'Name eines Volkes oder einer Gruppe',
+  'Other name': 'Anderer Name',
+  'No names of this kind.': 'Keine Namen dieser Art.',
+  '{0}, as a program found, not checked': '{0}, von einem Programm bestimmt, nicht geprüft',
+  'Find all names of this kind': 'Alle Namen dieser Art suchen',
 
   // Quotations
   'Paste a quotation to see where it comes from and whether it is accurate.':

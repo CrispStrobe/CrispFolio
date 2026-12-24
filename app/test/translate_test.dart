@@ -159,6 +159,48 @@ void main() {
     expect(find.text('Found by a program, not checked'), findsOneWidget);
   });
 
+  testWidgets('a program finds the names in a text', (tester) async {
+    final shelf = await shelfWith([
+      importPlain('Παῦλος δὲ ἦλθεν εἰς Ἀθήνας.', info('acts', 'grc', 'plain')),
+    ]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of acts'));
+    await tester.pumpAndSettle();
+    // Above it stands the search for dictionary forms.
+    expect(find.text('Find the names of persons, places and peoples'), findsOneWidget);
+    final action = find.text('Find').last;
+    await tester.ensureVisible(action);
+    await tester.pumpAndSettle();
+    await tester.tap(action);
+    await tester.pumpAndSettle();
+    expect(shelf.installedModels, {'names-grc'});
+    // It is no analysis of the words.
+    expect(find.textContaining('Analysed by a program'), findsNothing);
+
+    await tester.ensureVisible(find.text('Show'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Show'));
+    await tester.pumpAndSettle();
+    expect(find.text('Name of a person'), findsOneWidget);
+    await tester.tap(find.text('Places'));
+    await tester.pumpAndSettle();
+    expect(find.text('Παῦλος'), findsNothing);
+    await tester.tap(find.text('Ἀθήνας'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ἀθήνας&name:place'), findsOneWidget);
+    expect(find.text('Found in 1 passage, 1 times in all'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tapWord(tester, 'Παῦλος');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Name of a person, as a program found'), findsOneWidget);
+    expect(find.text('Find all names of this kind'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('no service translates unless it is chosen', (tester) async {
     final shelf = await shelfWith([greek()]);
     expect(shelf.service, isNull);

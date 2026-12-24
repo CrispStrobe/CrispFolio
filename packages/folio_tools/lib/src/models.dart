@@ -21,6 +21,9 @@ sealed class LocalModel {
     required this.credit,
     required this.address,
     this.convert = false,
+    this.weights = 'model.safetensors',
+    this.pieces,
+    this.script,
     this.parts = 1,
     this.native,
   });
@@ -35,6 +38,15 @@ sealed class LocalModel {
   final String address;
   final bool convert;
 
+  /// The names of the files with the numbers and, if it is not
+  /// `tokenizer.json`, with the pieces of words, in a model to [convert].
+  final String weights;
+  final String? pieces;
+
+  /// The only script it has to read once it is converted, such as `Greek`. That
+  /// makes models for all languages much smaller.
+  final String? script;
+
   /// How many parts a finished file comes in: `address.1`, `address.2` and so on.
   final int parts;
 
@@ -42,7 +54,11 @@ sealed class LocalModel {
   bool get convertsInPassing => convert && this is! TranslationModel;
 
   /// What it takes up once it is here.
-  int get kept => convert ? megabytes ~/ 4 : megabytes;
+  int get kept => !convert
+      ? megabytes
+      : script == null
+      ? megabytes ~/ 4
+      : megabytes ~/ 11;
 
   /// The kind of model for the native library, if only that can run it.
   final String? native;
@@ -107,7 +123,8 @@ class MeaningSearchModel extends LocalModel {
   bool fits(String language) => languages.isEmpty || languages.contains(language.split('-').first);
 }
 
-/// A model that finds the class, form and dictionary form of words.
+/// A model that finds the class, form and dictionary form of words, or if
+/// [names], which of them are names.
 class AnalysisModel extends LocalModel {
   const AnalysisModel({
     required super.id,
@@ -118,15 +135,20 @@ class AnalysisModel extends LocalModel {
     required super.credit,
     required super.address,
     super.convert,
+    super.weights,
+    super.pieces,
+    super.script,
     super.parts,
+    this.names = false,
   });
 
   final String language;
+  final bool names;
 
   /// How many workers may analyse at the same time, out of [most]. Each holds
   /// the model in memory, unpacked to four times its size.
   int workers(int most, {bool phone = false}) =>
-      convert || megabytes < 100 ? most : most.clamp(1, phone ? 1 : 3);
+      convert && !names || megabytes < 100 ? most : most.clamp(1, phone ? 1 : 3);
 }
 
 /// A model that tells which words of a sentence and its translation belong
@@ -141,17 +163,12 @@ class WordLinkModel extends LocalModel {
     required super.licence,
     required super.credit,
     required super.address,
-    this.weights = 'model.safetensors',
-    this.pieces,
+    super.weights,
+    super.pieces,
   }) : super(convert: true);
 
   /// The languages of the texts and of their translations.
   final Set<String> from, to;
-
-  /// The names of the files with the numbers and, if it is not
-  /// `tokenizer.json`, with the pieces of words.
-  final String weights;
-  final String? pieces;
 
   /// These models tell most in the middle, as awesome-align found for BERT.
   static const layers = 8;
@@ -197,7 +214,13 @@ const meaningModels = [
   ),
 ];
 
-const List<LocalModel> allModels = [...models, ...meaningModels, ...analysisModels, ...linkModels];
+const List<LocalModel> allModels = [
+  ...models,
+  ...meaningModels,
+  ...analysisModels,
+  ...nameModels,
+  ...linkModels,
+];
 
 /// Models for translation, the better ones for a pair of languages first.
 const models = [
@@ -317,7 +340,7 @@ Future<void> downloadModel(
       return out.takeBytes();
     }
 
-    if (model is WordLinkModel) {
+    if (model.convertsInPassing) {
       final pieces = model.pieces;
       return await convertBert(
         name: model.id,
@@ -325,16 +348,8 @@ Future<void> downloadModel(
         tokenizer: pieces == null ? utf8.decode(await file('tokenizer.json')) : null,
         pieces: pieces == null ? null : await file(pieces),
         weights: counted(await open('${model.address}/${model.weights}'), 1),
-        layers: WordLinkModel.layers,
-        write: workshop.write,
-      );
-    }
-    if (model.convertsInPassing) {
-      return await convertBert(
-        name: model.id,
-        config: utf8.decode(await file('config.json')),
-        tokenizer: utf8.decode(await file('tokenizer.json')),
-        weights: counted(await open('${model.address}/model.safetensors'), 1),
+        layers: model is WordLinkModel ? WordLinkModel.layers : null,
+        script: model.script,
         write: workshop.write,
       );
     }
@@ -345,9 +360,7 @@ Future<void> downloadModel(
       vocabulary: utf8.decode(await file('vocab.json')),
       sourcePieces: await file('source.spm'),
       targetPieces: await file('target.spm'),
-      weights: await workshop.keep(
-        counted(await open('${model.address}/model.safetensors'), share),
-      ),
+      weights: await workshop.keep(counted(await open('${model.address}/${model.weights}'), share)),
       write: workshop.write,
       onProgress: (done) => onProgress?.call(share + done * (1 - share)),
     );

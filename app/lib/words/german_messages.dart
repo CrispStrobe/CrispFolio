@@ -7,6 +7,7 @@ const germanMessages = {
   'Analysis from another edition': 'Bestimmung aus einer anderen Ausgabe',
   'Word classes, forms and syntax': 'Wortarten, Formen und Syntax',
   'Dictionary forms': 'Grundformen',
+  'Persons, places and peoples': 'Personen, Orte und Völker',
   'Meanings at each place': 'Bedeutungen an jeder Stelle',
   'Printed translations': 'Gedruckte Übersetzungen',
   'Machine translation': 'Maschinelle Übersetzung',
@@ -41,6 +42,8 @@ const germanMessages = {
       'greCy, am genauesten für das Neue Testament und Herodot; langsam',
   'greCy, small, for the New Testament and Herodotus':
       'greCy, klein, für das Neue Testament und Herodot',
+  'Names of persons, places and peoples in Ancient Greek; slow':
+      'Namen von Personen, Orten und Völkern im Altgriechischen; langsam',
   'LatinCy, Latin of all periods': 'LatinCy, Latein aller Zeiten',
   'spaCy, German': 'spaCy, Deutsch',
   'spaCy, English': 'spaCy, Englisch',

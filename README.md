@@ -13,7 +13,7 @@ the same code, in pure Dart. Texts stay on your device. Free software (MIT).
 | **Read** | Text and translation side by side, line by line or word by word (interlinear), with their sentences aligned; notes, variants, dictionaries and sentences as trees; bookmarks and notes of your own |
 | **Search** | Spellings, dictionary forms, grammar, distances, scanning errors, meaning |
 | **Compare** | Editions, quotations, unmarked parallels, word statistics |
-| **Analyse** | Dictionary forms, word classes, forms and syntax with spaCy, greCy, odyCy, LatinCy and DictaBERT models |
+| **Analyse** | Dictionary forms, word classes, forms and syntax with spaCy, greCy, odyCy, LatinCy and DictaBERT models; names of persons, places and peoples in Greek |
 | **Import** | TEI, TUSTEP, OpenITI, Word, EPUB, HTML, Markdown, tables, TMX, plain text, dictionaries (StarDict, TEI Lex-0), SWORD modules; one file or a whole corpus |
 | **Translate** | Models on your own computer, or services with your own key; whole texts, with checks |
 | **Export** | Word, HTML, Markdown, CSV, JSON lines, TMX, TEI (dictionaries as Lex-0), plain text, with translations beside the text |
@@ -196,6 +196,14 @@ Edition, licence and credits are always written into the file.
 ./folio search vulgata 'pos:verb&relation:advcl'
 ./folio get ubs-greek && ./folio meanings sblgnt
 ./folio search sblgnt 'domain:trust'             # words for trusting, whatever they are
+```
+
+Names of persons, places and peoples in Ancient Greek:
+
+```sh
+./folio get names-grc && ./folio analyse republic --model=names-grc
+./folio names republic --kind=place
+./folio search republic 'name:people'
 ```
 
 The pipelines of spaCy are opened as they are published and run in Dart, without Python and

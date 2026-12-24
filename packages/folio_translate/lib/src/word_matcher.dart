@@ -4,9 +4,8 @@ import 'dart:typed_data';
 import 'package:folio_core/folio_core.dart' show Sentence, compose;
 
 import 'bert.dart';
-import 'byte_pieces.dart';
 import 'gguf.dart';
-import 'tokenizer.dart';
+import 'word_cutter.dart';
 
 /// Tells which words of a sentence and its translation mean the same, by a
 /// model that was trained for this, such as PhilBerta-WordAlignment or the
@@ -18,7 +17,7 @@ import 'tokenizer.dart';
 class WordMatcher {
   WordMatcher(GgufFile file)
     : _encoder = BertEncoder(file),
-      _cut = _cutterOf(file),
+      _cut = wordCutter(file),
       _start = file.values['tokenizer.ggml.bos_token_id'] as int,
       _end = file.values['tokenizer.ggml.eos_token_id'] as int;
 
@@ -27,23 +26,6 @@ class WordMatcher {
   final BertEncoder _encoder;
   final List<int> Function(String text) _cut;
   final int _start, _end;
-
-  static List<int> Function(String text) _cutterOf(GgufFile file) {
-    if (file.values['tokenizer.ggml.model'] == 'gpt2') {
-      final pieces = BytePieces(file);
-      return (text) => pieces.encode(' $text');
-    }
-    final tokens = (file.values['tokenizer.ggml.tokens'] as List).cast<String>();
-    final pieces = Pieces(
-      tokens,
-      file.values['tokenizer.ggml.scores'] as List,
-      file.values['tokenizer.ggml.token_type'] as List,
-    );
-    final ids = {for (final (i, t) in tokens.indexed) t: i};
-    final unknown = file.values['tokenizer.ggml.unknown_token_id'] as int;
-    final normalise = Normaliser(file.values['tokenizer.ggml.precompiled_charsmap']);
-    return (text) => [for (final p in pieces.divide(normalise(text))) ids[p] ?? unknown];
-  }
 
   /// How surely each word of [target] renders each of [source], from 0 to 1:
   /// `[i * target + j]`, or not a number for words beyond what the model can

@@ -36,11 +36,15 @@ final _encoder = {
         : value,
 };
 
-String robertaConfig([String kind = 'roberta']) => jsonEncode({
+String robertaConfig([String kind = 'roberta', List<String>? labels]) => jsonEncode({
   ...jsonDecode(tinyConfig(kind)) as Map<String, Object?>,
   'max_position_embeddings': 34,
   'layer_norm_eps': 1e-5,
   'type_vocab_size': 1,
+  if (labels != null) ...{
+    'architectures': ['XLMRobertaForTokenClassification'],
+    'id2label': {for (final (i, l) in labels.indexed) '$i': l},
+  },
 });
 
 String robertaTokenizer() => jsonEncode({
@@ -54,7 +58,10 @@ String robertaTokenizer() => jsonEncode({
 });
 
 /// The file as PyTorch writes it: an archive with a pickle and the numbers.
-Uint8List robertaAsTorch({String function = 'torch._utils\n_rebuild_tensor_v2'}) {
+Uint8List robertaAsTorch({
+  String function = 'torch._utils\n_rebuild_tensor_v2',
+  Map<String, List<int>> more = const {},
+}) {
   final p = BytesBuilder();
   void u32(int v) => p.add(Uint8List(4)..buffer.asByteData().setUint32(0, v, Endian.little));
   void text(String s) {
@@ -74,7 +81,13 @@ Uint8List robertaAsTorch({String function = 'torch._utils\n_rebuild_tensor_v2'})
     p.addByte(0x74);
   }
 
-  final shapes = [..._encoder.entries];
+  // Older models have a list of places, in whole numbers of eight bytes.
+  const places = 'roberta.embeddings.position_ids';
+  final shapes = [
+    const MapEntry(places, [1, 34]),
+    ..._encoder.entries,
+    ...more.entries,
+  ];
   p
     ..add([0x80, 2])
     ..add(ascii.encode('ccollections\nOrderedDict\n'))
@@ -85,7 +98,7 @@ Uint8List robertaAsTorch({String function = 'torch._utils\n_rebuild_tensor_v2'})
     p.add(ascii.encode('c$function\n'));
     p.add([0x28, 0x28]);
     text('storage');
-    p.add(ascii.encode('ctorch\nFloatStorage\n'));
+    p.add(ascii.encode('ctorch\n${key == places ? 'Long' : 'Float'}Storage\n'));
     text('$i');
     text('cpu');
     whole(count);
@@ -133,7 +146,8 @@ Uint8List robertaAsTorch({String function = 'torch._utils\n_rebuild_tensor_v2'})
   part('byteorder', ascii.encode('little'));
   for (final i in [for (var i = 0; i < shapes.length; i++) '$i']..sort()) {
     final MapEntry(:key, :value) = shapes[int.parse(i)];
-    part('data/$i', Uint8List.sublistView(numbersFor(key, value.reduce((a, b) => a * b))));
+    final count = value.reduce((a, b) => a * b) * (key == places ? 2 : 1);
+    part('data/$i', Uint8List.sublistView(numbersFor(key, count)));
   }
   part('version', ascii.encode('3\n'));
   final from = out.length, size = directory.length;
@@ -188,13 +202,16 @@ Future<Uint8List> convertRoberta(
   int? layers,
   Uint8List? pieces,
   String kind = 'roberta',
+  List<String>? labels,
+  String? script,
 }) async {
   final out = BytesBuilder();
   await convertBert(
-    config: robertaConfig(kind),
+    config: robertaConfig(kind, labels),
     tokenizer: pieces == null ? robertaTokenizer() : null,
     pieces: pieces,
     layers: layers,
+    script: script,
     weights: inParts(weights),
     write: (part) async => out.add(part),
   );
