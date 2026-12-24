@@ -22,7 +22,8 @@ const markModels = [
     language: 'ar',
     licence: 'MIT',
     credit: 'Ichkil 0.3.0 by Maaouia BenHamed, MIT, converted by cstr',
-    address: 'https://huggingface.co/cstr/ichkil-GGUF/resolve/main/ichkil-q8_0.gguf',
+    address:
+        'https://huggingface.co/cstr/ichkil-GGUF/resolve/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf',
   ),
   MarkModel(
     id: 'marks-hebrew',
