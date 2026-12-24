@@ -129,6 +129,8 @@ class _ReaderState extends State<_Reader> {
     }
     final pack = id == null || !shelf.has(id) ? null : await shelf.open(id);
     if (!mounted) return;
+    // Whoever chooses a text wants to see it.
+    if (save && pack != null && _view == ReadingView.text) shelf.views.remove(_info.id);
     if (pack != null && !dividedAlike(_pack, pack)) {
       shelf.beside.remove(_info.id);
       if (_info.references != 'bible') return _offerMatching(pack.info);
@@ -170,13 +172,55 @@ class _ReaderState extends State<_Reader> {
     );
   }
 
-  void _toggleInterlinear() {
+  /// How the text is shown. With another text beside it, there are two columns
+  /// if the window has room for them.
+  ReadingView get _view {
+    final chosen = _shelf!.views[_info.id];
+    if (_beside == null) {
+      return chosen == ReadingView.words ? ReadingView.words : ReadingView.text;
+    }
+    return chosen ?? (_roomy ? ReadingView.columns : ReadingView.lines);
+  }
+
+  Future<void> _showAs(ReadingView view) async {
     final shelf = _shelf!;
-    if (!shelf.interlinear.remove(_info.id)) shelf.interlinear.add(_info.id);
+    if (view.needsAnother && _beside == null) {
+      await _chooseBeside();
+      if (!mounted || _beside == null) return;
+    }
+    shelf.views[_info.id] = view;
     // Rows change height, so hold on to the passage being read.
     setState(() => _anchor = _current.value);
     if (_scroll.hasClients) _scroll.jumpTo(0);
-    shelf.saveSettings();
+    await shelf.saveSettings();
+  }
+
+  /// Texts with the same way of counting. Those made from this one come first.
+  List<PackInfo> get _others {
+    final others = [
+      for (final p in _shelf!.packs)
+        if (p.id != _info.id && p.references == _info.references) p,
+    ];
+    bool made(PackInfo p) => p.id.startsWith('${_info.id}-') || p.id.endsWith('-as-${_info.id}');
+    return [...others.where(made), ...others.where((p) => !made(p))];
+  }
+
+  Future<void> _chooseBeside() async {
+    final id = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      builder: (_) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.6,
+        maxChildSize: 0.92,
+        builder: (_, controller) =>
+            _BesideChoice(pack: _pack, others: () => _others, controller: controller),
+      ),
+    );
+    if (id == null || !mounted) return;
+    await (id == _machine ? _translate() : _showBeside(id));
   }
 
   /// Two editions of one work can be divided in different ways.
@@ -244,6 +288,13 @@ class _ReaderState extends State<_Reader> {
     ),
   );
 
+  /// Width of the pane beside the text in wide windows.
+  static const _aside = 400.0;
+
+  /// Whether the text has room for two columns and more.
+  bool get _roomy => MediaQuery.sizeOf(context).width - (_wide ? _aside : 0) >= 640;
+  bool _options = false;
+
   bool get _wide => MediaQuery.sizeOf(context).width >= 1000;
 
   void _show(Detail detail) {
@@ -281,13 +332,9 @@ class _ReaderState extends State<_Reader> {
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
-    final others = [
-      for (final p in shelf.packs)
-        if (p.id != _info.id && p.references == _info.references) p,
-    ];
-    final interlinear = shelf.interlinear.contains(_info.id);
-    final beside = _beside;
-    final counterparts = _counterparts;
+    final view = _view;
+    final beside = view == ReadingView.text ? null : _beside;
+    final counterparts = beside == null ? null : _counterparts;
     final list = NotificationListener<ScrollEndNotification>(
       onNotification: (_) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -305,12 +352,12 @@ class _ReaderState extends State<_Reader> {
           slivers: [
             SliverList.builder(
               itemCount: _anchor,
-              itemBuilder: (_, i) => _row(_anchor - 1 - i, counterparts),
+              itemBuilder: (_, i) => _row(_anchor - 1 - i, view, counterparts),
             ),
             SliverList.builder(
               key: _anchorKey,
               itemCount: _pack.passageCount - _anchor,
-              itemBuilder: (_, i) => _row(_anchor + i, counterparts),
+              itemBuilder: (_, i) => _row(_anchor + i, view, counterparts),
             ),
             const SliverToBoxAdapter(child: SizedBox(height: 80)),
           ],
@@ -319,8 +366,22 @@ class _ReaderState extends State<_Reader> {
     );
     final page = Column(
       children: [
-        if (interlinear)
-          _InterlinearBar(
+        _ViewBar(
+          view: view,
+          beside: beside?.info,
+          others: _others,
+          onView: _showAs,
+          onBeside: _showBeside,
+          onTranslate: _translate,
+          onMore: _chooseBeside,
+          onOptions: _roomy || view == ReadingView.text
+              ? null
+              : () => setState(() => _options = !_options),
+        ),
+        if (view != ReadingView.text)
+          _OptionsBar(
+            view: view,
+            open: _roomy || _options,
             pack: _pack,
             beside: beside,
             progress: beside == null ? null : shelf.linking[(_info.id, beside.info.id)],
@@ -334,45 +395,6 @@ class _ReaderState extends State<_Reader> {
         title: Text(_info.title, overflow: TextOverflow.ellipsis),
         titleSpacing: 0,
         actions: [
-          IconButton(
-            tooltip: tr('Word by word'),
-            isSelected: interlinear,
-            icon: const Icon(Icons.table_rows_outlined),
-            selectedIcon: Icon(Icons.table_rows, color: Theme.of(context).colorScheme.primary),
-            onPressed: _toggleInterlinear,
-          ),
-          PopupMenuButton<String>(
-            tooltip: tr('Show another text beside this one'),
-            icon: const Icon(Icons.vertical_split_outlined),
-            onSelected: (id) => id == _machine ? _translate() : _showBeside(id.isEmpty ? null : id),
-            itemBuilder: (_) => [
-              // Flutter's CheckedPopupMenuItem cannot be activated by screen
-              // readers on the web.
-              for (final (id, title) in [
-                ('', tr('Only this text')),
-                for (final p in others)
-                  (
-                    p.id,
-                    Shelf.isMachine(p.id) ? tr('{0} (machine translation)', [p.title]) : p.title,
-                  ),
-                (_machine, tr('Translate by machine…')),
-              ])
-                PopupMenuItem(
-                  value: id,
-                  child: Row(
-                    children: [
-                      SizedBox(
-                        width: 34,
-                        child: id == (_beside?.info.id ?? '')
-                            ? Icon(Icons.check, size: 20, semanticLabel: tr('Chosen'))
-                            : null,
-                      ),
-                      Expanded(child: Text(title)),
-                    ],
-                  ),
-                ),
-            ],
-          ),
           IconButton(
             tooltip: tr('Search in {0}', [_info.title]),
             icon: const Icon(Icons.search),
@@ -401,7 +423,7 @@ class _ReaderState extends State<_Reader> {
                 Expanded(child: page),
                 const VerticalDivider(),
                 SizedBox(
-                  width: 400,
+                  width: _aside,
                   child: _detail == null
                       ? _aids()
                       : DetailView(
@@ -447,12 +469,13 @@ class _ReaderState extends State<_Reader> {
     ),
   );
 
-  Widget _row(int passage, (Pack, Set<int>)? counterparts) => _Row(
+  Widget _row(int passage, ReadingView view, (Pack, Set<int>)? counterparts) => _Row(
     key: ValueKey(passage),
     rows: _rows,
     pack: _pack,
     passage: passage,
-    beside: _beside,
+    view: view,
+    beside: view == ReadingView.text ? null : _beside,
     marked: _marked[passage] ?? const [],
     selected: _detail?.word,
     counterparts: counterparts,

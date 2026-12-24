@@ -77,6 +77,7 @@ class _PassageTextState extends State<PassageText> {
       return widget.marked.any((m) => token >= m.start && token < m.end) ? markedColor : null;
     }
 
+    final end = widget.from < widget.to ? pack.end(pack.passageOf(widget.to - 1)) : widget.to;
     _offsets.clear();
     final spans = <TextSpan>[];
     final run = StringBuffer(widget.lead);
@@ -108,7 +109,7 @@ class _PassageTextState extends State<PassageText> {
       // Do not mark the space behind the last marked word.
       if (color != null && (t + 1 == widget.to || colorOf(t + 1) != color)) flush(null);
       var gap = after.value(t);
-      if (t + 1 == widget.to) gap = gap.trimRight();
+      if (t + 1 == widget.to) gap = t + 1 == end ? gap.trimRight() : closing(gap);
       // Hemistichs are joined by a stroke in the text and stand on lines here.
       write(gap == ' / ' ? '\n' : gap);
     }

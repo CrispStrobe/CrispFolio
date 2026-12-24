@@ -78,9 +78,12 @@ final _own = {
   ),
   'export': (
     'Writes a text into a file, also with translations beside it',
-    'folio export <text> [--format=…] [--with=…] [--ref=…] [--out=…]\n\n'
+    'folio export <text> [--format=…] [--with=…] [--view=…] [--by=…] [--ref=…] [--out=…]\n\n'
         'Formats: ${exportFormats.entries.map((e) => '${e.key} (${e.value.$1})').join(', ')}.\n'
         '  --with   ids of the texts beside it, with commas, such as a translation\n'
+        '  --view   columns: side by side; lines: line by line; words: word by word\n'
+        '  --by     passages, or sentences that belong together. Lines are sentences unless you\n'
+        '           say otherwise. This works with one text beside it.\n'
         '  --ref    only this place\n'
         '  --out    the file; without it <text>.<ending>',
   ),
@@ -350,10 +353,13 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
   final parser = ArgParser()
     ..addOption('format')
     ..addOption('with')
+    ..addOption('view', allowed: ExportLayout.values.map((l) => l.name), defaultsTo: 'columns')
+    ..addOption('by', allowed: const ['passages', 'sentences'])
     ..addOption('ref')
     ..addOption('out');
   final parsed = parser.parse(arguments);
   if (parsed.rest.length != 1) throw UserError(_help('export'));
+  final layout = ExportLayout.values.byName(parsed.option('view')!);
   final pack = await library.open(parsed.rest.single), out = parsed.option('out');
   // The name of the file may say the format.
   final ending = out?.split('.').last.toLowerCase();
@@ -368,6 +374,11 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
       for (final id in parsed.option('with')?.split(',') ?? const <String>[])
         await library.open(id.trim()),
     ],
+    layout: layout,
+    sentences: switch (parsed.option('by')) {
+      null => layout == ExportLayout.lines,
+      final by => by == 'sentences',
+    },
     passages: switch (parsed.option('ref')) {
       null => null,
       final ref => switch (pack.resolve(ref)) {

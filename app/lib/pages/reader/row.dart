@@ -7,6 +7,7 @@ class _Row extends StatefulWidget {
     required this.rows,
     required this.pack,
     required this.passage,
+    required this.view,
     required this.beside,
     required this.marked,
     required this.selected,
@@ -19,6 +20,7 @@ class _Row extends StatefulWidget {
   final Map<int, BuildContext> rows;
   final Pack pack;
   final int passage;
+  final ReadingView view;
   final Pack? beside;
   final List<Span> marked;
   final (Pack, int, int)? selected;
@@ -57,16 +59,70 @@ class _RowState extends State<_Row> {
     _ => null,
   };
 
-  Widget _text(BuildContext context, Pack pack, int passage, {bool main = false}) {
-    final shelf = ShelfScope.of(context);
-    final size = shelf.textSize;
-    if (main && shelf.interlinear.contains(pack.info.id)) {
+  /// What stands together, worked out anew only if something else is shown.
+  late List<AlignedLine> _lines;
+  late ({List<int> before, List<int> after}) _only;
+  late List<InterlinearUnit> _units;
+  (Pack, Pack?, ReadingView, bool)? _shown;
+
+  void _arrange(bool bySentence) {
+    final pack = widget.pack, passage = widget.passage, beside = widget.beside;
+    final now = (pack, beside, widget.view, bySentence);
+    if (now == _shown) return;
+    _shown = now;
+    final there = beside == null ? const <int>[] : alongside(pack, passage, beside);
+    _lines = bySentence && beside != null
+        ? alignedLines(pack, passage, beside)
+        : [
+            AlignedLine(
+              (from: pack.start(passage), to: pack.end(passage)),
+              [
+                for (final q in there)
+                  if (beside!.end(q) > beside.start(q)) (from: beside.start(q), to: beside.end(q)),
+              ],
+            ),
+          ];
+    if (_lines.isEmpty) {
+      _lines = [AlignedLine((from: pack.start(passage), to: pack.end(passage)), const [])];
+    }
+    _only = beside == null ? const (before: [], after: []) : onlyBeside(pack, passage, beside);
+    _units = widget.view == ReadingView.words
+        ? interlinear(pack, passage, beside != null && linked(pack, beside) ? beside : null)
+        : const [];
+  }
+
+  static bool _isHeading(Pack pack, int passage) => pack
+      .annotationsOf(passage)
+      .any((a) => a.type == 'head' && a.end == pack.end(passage) && a.end > a.start);
+
+  /// Headings that an edition prints above a passage.
+  static List<String> _titles(Pack pack, int passage) => [
+    for (final a in pack.annotationsOf(passage))
+      if (a.type == 'head' && a.end == a.start) a.data['text'] ?? '',
+  ];
+
+  Widget _title(BuildContext context, Pack pack, String title) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: 10),
+    child: Text(
+      title,
+      textDirection: pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+      style: readingStyle(
+        context,
+        pack.info.language,
+        ShelfScope.of(context).textSize,
+      ).copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+    ),
+  );
+
+  Widget _text(BuildContext context, Stretch part, double size) {
+    final shelf = ShelfScope.of(context), pack = widget.pack;
+    if (widget.view == ReadingView.words) {
       final beside = widget.beside;
       return Padding(
-        padding: const EdgeInsets.only(bottom: 14),
+        padding: const EdgeInsets.only(bottom: 6),
         child: InterlinearText(
           pack: pack,
-          passage: passage,
+          units: unitsOf(_units, part),
           size: size,
           translation: beside != null && linked(pack, beside) ? beside : null,
           transliteration: shelf.showTransliteration,
@@ -78,21 +134,61 @@ class _RowState extends State<_Row> {
         ),
       );
     }
-    final (:from, :to) = (from: pack.start(passage), to: pack.end(passage));
-    final heading = pack
-        .annotationsOf(passage)
-        .any((a) => a.type == 'head' && a.end == to && a.end > a.start);
-    final style = readingStyle(context, pack.info.language, main ? size : size * 0.92);
+    return _words(context, pack, part, size, marked: widget.marked);
+  }
+
+  Widget _words(
+    BuildContext context,
+    Pack pack,
+    Stretch part,
+    double size, {
+    List<Span> marked = const [],
+    Color? color,
+  }) {
+    final passage = widget.pack == pack && part.from == part.to
+        ? widget.passage
+        : pack.passageOf(part.from);
+    final style = readingStyle(context, pack.info.language, size).copyWith(color: color);
     return PassageText(
       pack: pack,
-      from: from,
-      to: to,
-      lead: pack.lead(passage),
-      style: heading ? style.copyWith(fontSize: style.fontSize! * 1.2) : style,
-      marked: main ? widget.marked : const [],
+      from: part.from,
+      to: part.to,
+      lead: part.from == pack.start(passage) ? pack.lead(passage) : leadBefore(pack, part.from),
+      style: _isHeading(pack, passage) ? style.copyWith(fontSize: style.fontSize! * 1.2) : style,
+      marked: marked,
       selected: _selected(pack),
       counterparts: _counterparts(pack),
       onWord: (token) => widget.onWord(pack, token),
+    );
+  }
+
+  /// A stretch of the text beside this one, with its number if that is another.
+  Widget _other(BuildContext context, Stretch part, double size, {bool alone = false}) {
+    final beside = widget.beside!, passage = beside.passageOf(part.from);
+    final ref = beside.refs[passage], theme = Theme.of(context);
+    final below = widget.view != ReadingView.columns;
+    return Directionality(
+      textDirection: beside.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (part.from == beside.start(passage) &&
+              (alone ||
+                  beside.info.references == 'bible' && ref != widget.pack.refs[widget.passage]))
+            Text(
+              shownRef(ref, beside.info.references),
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.tertiary),
+            ),
+          _words(
+            context,
+            beside,
+            part,
+            size,
+            color: below ? theme.colorScheme.onSurfaceVariant : null,
+          ),
+          if (part.to == beside.end(passage)) ?_doubt(context, beside, passage),
+        ],
+      ),
     );
   }
 
@@ -118,23 +214,26 @@ class _RowState extends State<_Row> {
     final startsSection =
         parent != null && (widget.passage == 0 || _parent(pack.refs[widget.passage - 1]) != parent);
     final notes = pack.annotationsOf(widget.passage);
-    final titles = [
-      for (final a in notes)
-        if (a.type == 'head' && a.end == a.start) a.data['text'] ?? '',
-    ];
     final marks = notes.any((a) => a.type != 'head' && a.type != 'milestone');
-    final other = beside == null ? const <int>[] : alongside(pack, widget.passage, beside);
-    final interlinear = ShelfScope.of(context).interlinear.contains(pack.info.id);
+    final shelf = ShelfScope.of(context);
+    _arrange(shelf.bySentence);
+    final columns = widget.view == ReadingView.columns;
     final direction = pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
 
+    final narrow = MediaQuery.sizeOf(context).width < 600;
+    final gutter = !narrow
+        ? 60.0
+        : columns
+        ? 38.0
+        : 46.0;
+    // Two columns on a phone need smaller letters.
+    final size = shelf.textSize * (narrow && columns ? 0.82 : 1), small = size * 0.92;
+
     // The number stands on the first line, however high the script makes it.
-    final style = readingStyle(context, pack.info.language, ShelfScope.of(context).textSize);
+    final style = readingStyle(context, pack.info.language, size);
     final line = MediaQuery.textScalerOf(context).scale(style.fontSize!) * style.height!;
 
-    final narrow = MediaQuery.sizeOf(context).width < 600;
-    final gutter = narrow ? 46.0 : 60.0;
-
-    final marked = ShelfScope.of(context).markAt(pack.info.id, ref);
+    final marked = shelf.markAt(pack.info.id, ref);
     final number = Semantics(
       // Its own stop for screen readers, apart from the verse.
       container: true,
@@ -180,83 +279,107 @@ class _RowState extends State<_Row> {
       ),
     );
 
-    return LayoutBuilder(
-      builder: (context, box) {
-        final columns = beside != null && !interlinear && box.maxWidth >= 640;
-        final main = _text(context, pack, widget.passage, main: true);
-        final second = [
-          for (final p in other) ...[_text(context, beside!, p), ?_doubt(context, beside, p)],
-        ];
-        final Widget body;
-        if (columns) {
-          body = Row(
+    // What belongs together: on one line in two columns, or one below the other.
+    Widget pair(Widget? first, List<Widget> second) => columns
+        ? Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(child: main),
-              const SizedBox(width: 32),
+              Expanded(child: first ?? const SizedBox.shrink()),
+              SizedBox(width: narrow ? 12 : 32),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: second),
               ),
             ],
-          );
-        } else {
-          body = Column(
+          )
+        : Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              main,
-              for (final s in second) Padding(padding: const EdgeInsets.only(top: 4), child: s),
+              ?first,
+              for (final s in second) Padding(padding: const EdgeInsets.only(top: 2), child: s),
             ],
           );
-        }
-        return Center(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: columns ? 1200 : 720),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: narrow ? 4 : 20, vertical: 3),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (startsSection)
-                    Padding(
-                      padding: EdgeInsets.fromLTRB(gutter, 28, gutter, 8),
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          shownRef(parent, pack.info.references),
-                          textAlign: !columns && pack.info.rightToLeft ? TextAlign.right : null,
-                          style: theme.textTheme.titleLarge,
-                        ),
-                      ),
-                    ),
-                  for (final t in titles)
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: gutter, vertical: 10),
+    Widget only(int q) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: pair(null, [
+        for (final t in _titles(beside!, q)) _title(context, beside, t),
+        _other(context, (from: beside.start(q), to: beside.end(q)), small, alone: true),
+      ]),
+    );
+    final titles = _titles(pack, widget.passage);
+    final otherTitles = [
+      if (beside != null)
+        for (final q in alongside(pack, widget.passage, beside)) ..._titles(beside, q),
+    ];
+    final direct = columns ? TextDirection.ltr : direction;
+    final gap = beside == null || columns && _lines.length == 1 ? 0.0 : 8.0;
+    Widget inset(Widget child) => Padding(
+      padding: EdgeInsetsDirectional.only(start: gutter, end: narrow ? 10 : 0),
+      child: child,
+    );
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: columns ? 1200 : 720),
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: narrow ? 4 : 20, vertical: 3),
+          child: Directionality(
+            textDirection: direct,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (startsSection)
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(gutter, 28, gutter, 8),
+                    child: Semantics(
+                      header: true,
                       child: Text(
-                        t,
-                        textDirection: direction,
-                        style: readingStyle(
-                          context,
-                          pack.info.language,
-                          ShelfScope.of(context).textSize,
-                        ).copyWith(color: theme.colorScheme.onSurfaceVariant),
+                        shownRef(parent, pack.info.references),
+                        style: theme.textTheme.titleLarge,
                       ),
                     ),
-                  Row(
-                    textDirection: columns ? TextDirection.ltr : direction,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      number,
-                      const SizedBox(width: 8),
-                      Expanded(child: body),
-                      SizedBox(width: narrow ? 10 : 0),
-                    ],
                   ),
-                ],
-              ),
+                for (final q in _only.before) inset(only(q)),
+                if (titles.isNotEmpty || otherTitles.isNotEmpty)
+                  inset(
+                    pair(
+                      titles.isEmpty
+                          ? null
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [for (final t in titles) _title(context, pack, t)],
+                            ),
+                      [for (final t in otherTitles) _title(context, beside!, t)],
+                    ),
+                  ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    number,
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (final l in _lines)
+                            Padding(
+                              padding: EdgeInsets.only(bottom: gap),
+                              child: pair(
+                                l.source == null ? null : _text(context, l.source!, size),
+                                [for (final s in l.other) _other(context, s, small)],
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(width: narrow ? 10 : 0),
+                  ],
+                ),
+                for (final q in _only.after) inset(only(q)),
+              ],
             ),
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }

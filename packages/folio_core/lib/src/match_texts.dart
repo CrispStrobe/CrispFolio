@@ -31,6 +31,26 @@ bool dividedAlike(Pack a, Pack b) {
   return fits(a, b) || fits(b, a);
 }
 
+/// What names and numbers have in common in two languages, once written in the
+/// same letters: `Φίλιππος` and `Philip` give `filip`. Null for short words.
+String? likeKey(String word, String language) {
+  if (RegExp(r'^\d+$').hasMatch(word)) return word;
+  final latin = String.fromCharCodes(
+    decompose(
+      (transliterate(word, language) ?? word).toLowerCase(),
+    ).where((r) => r >= 0x61 && r <= 0x7A),
+  );
+  if (latin.length < 5) return null;
+  final plain = latin
+      .replaceAll('ph', 'f')
+      .replaceAll('th', 't')
+      .replaceAll('ch', 'k')
+      .replaceAll(RegExp('[cq]'), 'k')
+      .replaceAll(RegExp('[jy]'), 'i')
+      .replaceAll(RegExp('[wv]'), 'u');
+  return plain.length > 5 ? plain.substring(0, 5) : plain;
+}
+
 /// A sentence, or part of one, as token positions, and how many letters it has.
 typedef _Piece = ({int from, int to, int letters});
 
@@ -214,32 +234,15 @@ class TextMatcher {
   /// Names and numbers look alike in two languages, once written in the same
   /// letters.
   Map<int, Map<int, double>> _likeNames() {
-    String? key(String word, String language) {
-      if (RegExp(r'^\d+$').hasMatch(word)) return word;
-      final latin = String.fromCharCodes(
-        decompose(
-          (transliterate(word, language) ?? word).toLowerCase(),
-        ).where((r) => r >= 0x61 && r <= 0x7A),
-      );
-      if (latin.length < 5) return null;
-      final plain = latin
-          .replaceAll('ph', 'f')
-          .replaceAll('th', 't')
-          .replaceAll('ch', 'k')
-          .replaceAll(RegExp('[cq]'), 'k')
-          .replaceAll(RegExp('[jy]'), 'i')
-          .replaceAll(RegExp('[wv]'), 'u');
-      return plain.length > 5 ? plain.substring(0, 5) : plain;
-    }
-
     final forms = translation.layer('form')!, text = source.layer('text')!;
     final targets = <String, Set<int>>{};
     for (var t = 0; t < translation.tokenCount; t++) {
-      final k = key(forms.value(t), translation.info.language);
+      final k = likeKey(forms.value(t), translation.info.language);
       if (k != null) (targets[k] ??= {}).add(_targetWords[t]);
     }
     final keys = [
-      for (var i = 0; i < text.terms.length; i++) targets[key(text.terms[i], source.info.language)],
+      for (var i = 0; i < text.terms.length; i++)
+        targets[likeKey(text.terms[i], source.info.language)],
     ];
     final out = <int, Map<int, double>>{};
     for (var t = 0; t < source.tokenCount; t++) {

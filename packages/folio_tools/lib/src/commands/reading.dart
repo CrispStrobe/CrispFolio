@@ -14,15 +14,51 @@ List<int> _find(Pack pack, String ref) {
 Future<Json> _read(Library library, Json a) async {
   final pack = await library.open(a['text'] as String);
   final found = _find(pack, a['ref'] as String);
-  final limit = a['limit'] as int;
+  final limit = a['limit'] as int, view = a['view'] as String;
+  if (!const {'columns', 'lines'}.contains(view)) {
+    throw UserError('Unknown view "$view": use columns or lines');
+  }
+  final other = switch (a['with']) {
+    final String id => await library.open(id),
+    _ => null,
+  };
+  if (other != null && found.every((p) => alongside(pack, p, other).isEmpty)) {
+    throw UserError(
+      '"${other.info.id}" has nothing that corresponds to this place. If it is a translation that '
+      'is divided differently, try: folio align ${pack.info.id} ${other.info.id}',
+    );
+  }
+  List<Json> only(List<int> passages) => [
+    for (final q in passages) {'ref': other!.refs[q], 'text': other.passageText(q)},
+  ];
   return {
     'source': _source(pack.info),
+    if (other != null) ...{
+      'beside': _source(other.info),
+      // Terminals do not agree on where a line from right to left begins.
+      'view': pack.info.rightToLeft || other.info.rightToLeft ? 'lines' : view,
+    },
     'passages': [
       for (final p in found.take(limit))
         {
           'ref': pack.refs[p],
           'page': ?_page(pack, p),
           'text': pack.passageText(p),
+          if (other != null) ...{
+            'aligned': [
+              for (final l in alignedLines(pack, p, other))
+                {
+                  if (l.source case final s?) 'text': stretchText(pack, s),
+                  if (l.other.isNotEmpty)
+                    'beside': [for (final s in l.other) stretchText(other, s)].join(' '),
+                },
+            ],
+            for (final (name, passages) in [
+              ('only_beside_before', onlyBeside(pack, p, other).before),
+              ('only_beside_after', onlyBeside(pack, p, other).after),
+            ])
+              if (passages.isNotEmpty) name: only(passages),
+          },
           'annotations': [
             for (final n in pack.annotationsOf(p))
               {
@@ -35,6 +71,39 @@ Future<Json> _read(Library library, Json a) async {
     ],
     if (found.length > limit) 'more': found.length - limit,
   };
+}
+
+/// A passage as [_read] gives it, alone or with the text beside it.
+String _showPassage(Json p, {required bool columns}) {
+  final notes = [
+    for (final a in _list(p, 'annotations'))
+      '    [${a['type']}] ${a['on'] == null ? '' : '${a['on']}: '}${_remark(a['data'] as Map)}',
+  ];
+  if (p['aligned'] == null) return ['${p['ref']}  ${p['text']}', ...notes].join('\n');
+  List<String> pairs(List<(String, String)> of) => columns
+      ? textColumns(of)
+      : [
+          for (final (text, beside) in of) ...[
+            if (text.isNotEmpty) '  $text',
+            if (beside.isNotEmpty) '      $beside',
+          ],
+        ];
+  return [
+    for (final when in ['only_beside_before', '', 'only_beside_after'])
+      if (when.isEmpty) ...[
+        '${p['ref']}',
+        ...pairs([
+          for (final l in _list(p, 'aligned')) ('${l['text'] ?? ''}', '${l['beside'] ?? ''}'),
+        ]),
+        ...notes,
+        '',
+      ] else if (p[when] != null)
+        for (final o in _list(p, when)) ...[
+          '(${o['ref']})',
+          ...pairs([('', '${o['text']}')]),
+          '',
+        ],
+  ].join('\n');
 }
 
 String? _page(Pack pack, int passage) =>

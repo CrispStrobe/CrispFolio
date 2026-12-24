@@ -4,13 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import '../theme.dart';
 import '../words/words.dart';
 
-/// A passage word by word: below each word its transliteration, its gloss and
-/// the words of [translation] that render it.
+/// Words with their transliteration, their gloss and the words of [translation]
+/// that render them, one below the other.
 class InterlinearText extends StatelessWidget {
   const InterlinearText({
     super.key,
     required this.pack,
-    required this.passage,
+    required this.units,
     required this.size,
     required this.onWord,
     this.translation,
@@ -22,7 +22,9 @@ class InterlinearText extends StatelessWidget {
   });
 
   final Pack pack;
-  final int passage;
+
+  /// The words, from [interlinear].
+  final List<InterlinearUnit> units;
 
   /// A text whose words are linked to those of [pack].
   final Pack? translation;
@@ -106,7 +108,7 @@ class InterlinearText extends StatelessWidget {
       textDirection: direction,
       spacing: 6,
       runSpacing: 10,
-      children: [for (final u in interlinear(pack, passage, other)) unit(u)],
+      children: [for (final u in units) unit(u)],
     );
   }
 }

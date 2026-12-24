@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
 
+import 'columns.dart';
 import 'library.dart';
 
 /// Formats a text can be written in, with their names and file endings.
@@ -21,39 +22,124 @@ const exportFormats = {
 /// A stretch of text, and the note that stands after it.
 typedef _Piece = ({String text, String? note});
 
-/// A passage with its counterparts in the other texts.
-typedef _Row = ({String ref, bool head, List<_Piece> pieces, List<String> others});
+/// How translations stand in documents.
+enum ExportLayout {
+  columns('Side by side'),
+  lines('Line by line'),
+  words('Word by word');
+
+  const ExportLayout(this.title);
+
+  final String title;
+}
+
+/// A passage, or a sentence of it, with its counterparts in the other texts.
+/// [words] are given for the layout word by word: text, transliteration, gloss
+/// and translation of each.
+typedef _Row = ({
+  String ref,
+  bool head,
+  List<_Piece> pieces,
+  List<String> others,
+  List<List<String>> words,
+});
 
 /// Writes [passages] of [pack], or all, together with their counterparts in
 /// the texts [beside]. Editions, licences and credits always go with them.
+///
+/// With one text beside it, rows can be [sentences] that belong together
+/// instead of whole passages. [layout] is for documents to read or print.
 Uint8List exportText(
   Pack pack,
   String format, {
   List<Pack> beside = const [],
   Iterable<int>? passages,
+  ExportLayout layout = ExportLayout.columns,
+  bool sentences = false,
 }) {
-  final rows = <_Row>[
-    for (final p in passages ?? Iterable<int>.generate(pack.passageCount))
-      if (pack.end(p) > pack.start(p) || pack.lead(p).trim().isNotEmpty)
-        (
+  final document = const {'docx', 'html', 'markdown', 'text'}.contains(format);
+  final byWord = document && layout == ExportLayout.words;
+  final one = beside.length == 1 ? beside.single : null;
+  // TEI says where a passage is, not where a sentence is.
+  final divided = sentences && one != null && format != 'tei';
+  final linkedOne = one != null && linked(pack, one) ? one : null;
+
+  List<List<String>> wordsIn(List<InterlinearUnit> units) => [
+    for (final u in units)
+      [
+        u.text(pack).trim(),
+        u.transliteration(pack) ?? '',
+        (u.gloss(pack) ?? '').replaceAll('.', ' '),
+        if (linkedOne != null) u.translationText(linkedOne) else '',
+      ],
+  ];
+  _Row besideOnly(int q) => (
+    ref: one!.refs[q],
+    head: false,
+    pieces: const [],
+    others: [one.passageText(q).trim()],
+    words: const [],
+  );
+  Iterable<_Row> rowsOf(int p) sync* {
+    final titles = [
+      _title(pack, p),
+      for (final other in beside)
+        alongside(pack, p, other).map((q) => _title(other, q)).where((t) => t.isNotEmpty).join(' '),
+    ];
+    if (document && beside.isNotEmpty && titles.any((t) => t.isNotEmpty)) {
+      yield (
+        ref: '',
+        head: true,
+        pieces: [(text: titles.first, note: null)],
+        others: titles.sublist(1),
+        words: const [],
+      );
+    }
+    final only = document && one != null ? onlyBeside(pack, p, one) : null;
+    yield* (only?.before ?? const []).map(besideOnly);
+    final head = pack
+        .annotationsOf(p)
+        .any((a) => a.type == 'head' && a.end == pack.end(p) && a.end > a.start);
+    final units = byWord ? interlinear(pack, p, linkedOne) : const <InterlinearUnit>[];
+    if (divided) {
+      for (final l in alignedLines(pack, p, one)) {
+        final s = l.source;
+        yield (
           ref: pack.refs[p],
-          head: pack
-              .annotationsOf(p)
-              .any((a) => a.type == 'head' && a.end == pack.end(p) && a.end > a.start),
-          pieces: _pieces(pack, p),
+          head: head,
+          pieces: s == null ? const [] : _pieces(pack, p, s),
           others: [
-            for (final other in beside)
-              alongside(pack, p, other).map(other.passageText).join(' ').trim(),
+            [for (final o in l.other) stretchText(one, o)].join(' '),
           ],
-        ),
+          words: s == null ? const [] : wordsIn(unitsOf(units, s)),
+        );
+      }
+    } else {
+      yield (
+        ref: pack.refs[p],
+        head: head,
+        pieces: _pieces(pack, p, (from: pack.start(p), to: pack.end(p))),
+        others: [
+          for (final other in beside)
+            alongside(pack, p, other).map(other.passageText).join(' ').trim(),
+        ],
+        words: wordsIn(units),
+      );
+    }
+    yield* (only?.after ?? const []).map(besideOnly);
+  }
+
+  final rows = [
+    for (final p in passages ?? Iterable<int>.generate(pack.passageCount))
+      if (pack.end(p) > pack.start(p) || pack.lead(p).trim().isNotEmpty) ...rowsOf(p),
   ];
   final texts = [pack, ...beside];
   if (format == 'tei' && pack.info.references == 'lexicon') {
     return utf8.encode(_lex0(pack, passages ?? Iterable<int>.generate(pack.passageCount)));
   }
   return switch (format) {
-    'docx' => _docx(texts, rows),
-    'html' => utf8.encode(_html(texts, rows)),
+    'docx' => _docx(texts, rows, layout),
+    'html' => utf8.encode(_html(texts, rows, layout)),
     'markdown' => utf8.encode(_markdown(texts, rows)),
     'text' => utf8.encode(_plain(texts, rows)),
     // Spreadsheets need the mark at the beginning to see that it is UTF-8.
@@ -65,7 +151,14 @@ Uint8List exportText(
   };
 }
 
-List<_Piece> _pieces(Pack pack, int passage) {
+/// A heading that an edition prints above a passage.
+String _title(Pack pack, int passage) => [
+  for (final a in pack.annotationsOf(passage))
+    if (a.type == 'head' && a.end == a.start) a.data['text'] ?? '',
+].join(' ');
+
+/// The words of [part] of a passage, divided at its notes.
+List<_Piece> _pieces(Pack pack, int passage, Stretch part) {
   final start = pack.start(passage), end = pack.end(passage);
   final notes = [
     for (final a in pack.annotationsOf(passage))
@@ -73,27 +166,30 @@ List<_Piece> _pieces(Pack pack, int passage) {
   ];
   final out = <_Piece>[];
   final text = pack.layer('text')!, after = pack.layer('after')!;
-  final part = StringBuffer(pack.lead(passage));
-  for (var t = start; t < end; t++) {
-    part.write(text.value(t));
+  final buffer = StringBuffer(
+    part.from == start ? pack.lead(passage) : leadBefore(pack, part.from),
+  );
+  for (var t = part.from; t < part.to; t++) {
+    buffer.write(text.value(t));
     final here = [
       for (final n in notes)
         if ((n.end > n.start ? n.end : n.start.clamp(start + 1, end)) == t + 1) n.data['text']!,
     ];
-    final gap = after.value(t);
+    final whole = after.value(t);
+    final gap = t + 1 == part.to && part.to < end ? closing(whole) : whole;
     if (here.isEmpty) {
-      part.write(gap);
+      buffer.write(gap);
       continue;
     }
     // The sign of a note stands after the punctuation.
     final space = gap.indexOf(RegExp(r'\s'));
-    part.write(space < 0 ? gap : gap.substring(0, space));
-    out.add((text: part.toString(), note: here.join(' ')));
-    part
+    buffer.write(space < 0 ? gap : gap.substring(0, space));
+    out.add((text: buffer.toString(), note: here.join(' ')));
+    buffer
       ..clear()
       ..write(space < 0 ? '' : gap.substring(space));
   }
-  out.add((text: part.toString().trimRight(), note: null));
+  out.add((text: buffer.toString().trimRight(), note: null));
   return out;
 }
 
@@ -112,7 +208,12 @@ List<String> _credits(List<Pack> texts) => [
   ],
 ];
 
-String _shown(_Row r, PackInfo info) => displayRef(r.ref, info.references);
+String _shown(_Row r, PackInfo info) => r.ref.isEmpty ? '' : displayRef(r.ref, info.references);
+
+/// References, each only where it begins.
+List<String> _numbers(List<_Row> rows, PackInfo info) => [
+  for (final (i, r) in rows.indexed) i > 0 && rows[i - 1].ref == r.ref ? '' : _shown(r, info),
+];
 
 const _escape = HtmlEscape(HtmlEscapeMode.element);
 String _x(String s) => _escape.convert(s);
@@ -120,7 +221,13 @@ String _attribute(String s) => const HtmlEscape(HtmlEscapeMode.attribute).conver
 
 String _plain(List<Pack> texts, List<_Row> rows) => [
   for (final r in rows) ...[
-    [_text(r), ...r.others].where((t) => t.isNotEmpty).join('\n'),
+    [
+      if (r.words.isEmpty)
+        _text(r)
+      else
+        ...wordColumns(r.words, rightToLeft: texts.first.info.rightToLeft, width: 88),
+      ...r.others,
+    ].where((t) => t.isNotEmpty || r.words.isNotEmpty).join('\n'),
     '',
   ],
   '* * *',
@@ -143,7 +250,12 @@ String _markdown(List<Pack> texts, List<_Row> rows) {
         if (p.note case final note?) '[^${(notes..add(note)).length}]',
       ],
     ].join().trim();
-    out.addAll(['${r.head ? '## ' : ''}$text', '']);
+    if (r.words.isNotEmpty) {
+      final lines = wordColumns(r.words, rightToLeft: info.rightToLeft, width: 88);
+      out.addAll(['```text', ...lines, '```', '']);
+    } else if (text.isNotEmpty) {
+      out.addAll(['${r.head ? '## ' : ''}$text', '']);
+    }
     for (final o in r.others) {
       if (o.isNotEmpty) out.addAll(['> ${safe(o)}', '']);
     }
@@ -159,21 +271,26 @@ String _markdown(List<Pack> texts, List<_Row> rows) {
   return out.join('\n');
 }
 
-String _html(List<Pack> texts, List<_Row> rows) {
+String _html(List<Pack> texts, List<_Row> rows, ExportLayout layout) {
   final info = texts.first.info, notes = <String>[];
-  String cell(String tag, PackInfo i, String content) =>
-      '<$tag lang="${_attribute(i.language)}"${i.rightToLeft ? ' dir="rtl"' : ''}>$content</$tag>';
+  String cell(String tag, PackInfo i, String content, {String more = ''}) =>
+      '<$tag lang="${_attribute(i.language)}"${i.rightToLeft ? ' dir="rtl"' : ''}$more>'
+      '$content</$tag>';
   final out = StringBuffer(
     '<!DOCTYPE html>\n<html lang="${_attribute(info.language)}"><head><meta charset="utf-8">'
     '<title>${_x(info.title)}</title>'
     '${info.author == null ? '' : '<meta name="author" content="${_attribute(info.author!)}">'}'
     '<style>body{max-width:${texts.length > 1 ? 70 : 40}em;margin:2em auto;padding:0 1em;'
     'font:1.05em/1.6 Georgia,serif}td{vertical-align:top;padding:.3em .8em}td:first-child,small'
-    '{color:#666;font-size:.8em}</style></head><body>\n<h1>${_x(info.title)}</h1>\n',
+    '{color:#666;font-size:.8em}.pair{margin:0 0 1em}.pair p{margin:0}.pair .t,.w small'
+    '{color:#555}.w{display:inline-block;vertical-align:top;margin:0 .7em .6em 0;line-height:1.35}'
+    '.w span,.w small{display:block}[dir=rtl] .w small{text-align:right}</style></head><body>\n<h1>${_x(info.title)}</h1>\n',
   );
-  final table = texts.length > 1;
+  final numbers = _numbers(rows, info);
+  final several = texts.length > 1, byWord = layout == ExportLayout.words;
+  final table = several && layout == ExportLayout.columns;
   if (table) out.write('<table>\n');
-  for (final r in rows) {
+  for (final (i, r) in rows.indexed) {
     final text = [
       for (final p in r.pieces) ...[
         _x(p.text),
@@ -181,12 +298,29 @@ String _html(List<Pack> texts, List<_Row> rows) {
           '<sup><a href="#n${(notes..add(note)).length}">${notes.length}</a></sup>',
       ],
     ].join().trim();
+    final others = [
+      for (final (k, o) in r.others.indexed)
+        if (table || o.isNotEmpty)
+          cell(table ? 'td' : 'p', texts[k + 1].info, _x(o), more: table ? '' : ' class="t"'),
+    ].join();
     if (table) {
-      out.write('<tr><td>${_x(_shown(r, info))}</td>${cell('td', info, text)}');
-      for (final (i, o) in r.others.indexed) {
-        out.write(cell('td', texts[i + 1].info, _x(o)));
-      }
-      out.write('</tr>\n');
+      out.write('<tr><td>${_x(numbers[i])}</td>${cell('td', info, text)}$others</tr>\n');
+    } else if (several || byWord) {
+      final number = numbers[i].isEmpty ? '' : '<small>${_x(numbers[i])}</small>';
+      final words = [
+        for (final w in r.words)
+          '<div class="w"><span>${_x(w.first)}</span>'
+              '${[for (final (k, below) in w.indexed)
+                if (k > 0 && below.isNotEmpty) '<small dir="auto">${_x(below)}</small>'].join()}</div>',
+      ].join();
+      out.write(
+        '<div class="pair">$number'
+        '${words.isNotEmpty
+            ? cell('div', info, words)
+            : text.isEmpty
+            ? ''
+            : cell(r.head ? 'h2' : 'p', info, text)}$others</div>\n',
+      );
     } else {
       out.write('${cell(r.head ? 'h2' : 'p', info, text)}\n');
     }
@@ -252,6 +386,15 @@ String _jsonl(List<Pack> texts, List<_Row> rows) {
 
 String _tmx(List<Pack> texts, List<_Row> rows) {
   if (texts.length < 2) throw UserError('A translation memory needs a translation beside the text');
+  // Sentences of one passage are told apart.
+  final count = <String, int>{};
+  final ids = [
+    for (final r in rows)
+      switch (count[r.ref] = (count[r.ref] ?? 0) + 1) {
+        1 => r.ref,
+        final n => '${r.ref}-$n',
+      },
+  ];
   String segment(PackInfo i, String text) =>
       text.isEmpty ? '' : '<tuv xml:lang="${_attribute(i.language)}"><seg>${_x(text)}</seg></tuv>';
   return [
@@ -261,9 +404,9 @@ String _tmx(List<Pack> texts, List<_Row> rows) {
         'srclang="${_attribute(texts.first.info.language)}">',
     for (final c in _credits(texts)) '<note>${_x(c)}</note>',
     '</header><body>',
-    for (final r in rows)
-      if (r.others.any((o) => o.isNotEmpty))
-        '<tu tuid="${_attribute(r.ref)}">${segment(texts.first.info, _text(r))}'
+    for (final (i, r) in rows.indexed)
+      if (_text(r).isNotEmpty && r.others.any((o) => o.isNotEmpty))
+        '<tu tuid="${_attribute(ids[i])}">${segment(texts.first.info, _text(r))}'
             '${[for (final (i, o) in r.others.indexed) segment(texts[i + 1].info, o)].join()}</tu>',
     '</body></tmx>',
     '',
@@ -363,7 +506,27 @@ String _run(String text, {bool right = false, String properties = ''}) =>
     '<w:r><w:rPr>$properties${right ? '<w:rtl/>' : ''}</w:rPr><w:t xml:space="preserve">'
     '${_x(text.replaceAll(RegExp('[\x00-\x08\x0B\x0C\x0E-\x1F]'), ''))}</w:t></w:r>';
 
-Uint8List _docx(List<Pack> texts, List<_Row> rows) {
+/// A line of words, each with what stands below it.
+String _wordTable(List<List<String>> words, {required bool right}) {
+  final used = [
+    for (var k = 0; k < words.first.length; k++)
+      if (words.any((w) => w[k].isNotEmpty)) k,
+  ];
+  String cell(String text, int row) =>
+      '<w:tc><w:tcPr><w:tcW w:w="0" w:type="auto"/><w:noWrap/></w:tcPr><w:p><w:pPr>'
+      '<w:spacing w:after="0"/>${!right
+          ? ''
+          : row == 0
+          ? '<w:bidi/>'
+          : '<w:jc w:val="right"/>'}</w:pPr>'
+      '${_run(text, right: row == 0 && right, properties: row == 0 ? '' : '<w:sz w:val="17"/>')}'
+      '</w:p></w:tc>';
+  return '<w:tbl><w:tblPr>${right ? '<w:bidiVisual/>' : ''}<w:tblW w:w="0" w:type="auto"/></w:tblPr>'
+      '<w:tblGrid>${'<w:gridCol/>' * words.length}</w:tblGrid>'
+      '${[for (final k in used) '<w:tr>${words.map((w) => cell(w[k], k)).join()}</w:tr>'].join()}</w:tbl>';
+}
+
+Uint8List _docx(List<Pack> texts, List<_Row> rows, ExportLayout layout) {
   final info = texts.first.info, notes = <String>[];
   String paragraph(String runs, {String? style, bool right = false}) =>
       '<w:p><w:pPr>${style == null ? '' : '<w:pStyle w:val="$style"/>'}'
@@ -377,7 +540,43 @@ Uint8List _docx(List<Pack> texts, List<_Row> rows) {
     ],
   ].join();
   final body = StringBuffer(paragraph(_run(info.title), style: 'Title'));
-  if (texts.length == 1) {
+  final numbers = _numbers(rows, info);
+  const small = '<w:sz w:val="16"/>';
+  if (layout == ExportLayout.words || texts.length > 1 && layout == ExportLayout.lines) {
+    for (final (i, r) in rows.indexed) {
+      if (r.words.isNotEmpty) {
+        if (numbers[i].isNotEmpty) body.write(paragraph(_run(numbers[i], properties: small)));
+        for (final line in wordLines(r.words, width: 80)) {
+          body.write(_wordTable(line, right: info.rightToLeft));
+          // Tables that touch become one.
+          body.write(paragraph(_run('', properties: small)));
+        }
+      } else if (r.pieces.isNotEmpty) {
+        final number = numbers[i].isEmpty
+            ? ''
+            : _run('${numbers[i]} ', properties: '<w:vertAlign w:val="superscript"/>');
+        body.write(
+          paragraph(
+            '$number${main(r)}',
+            style: r.head ? 'Heading1' : null,
+            right: info.rightToLeft,
+          ),
+        );
+      }
+      for (final (k, o) in r.others.indexed) {
+        final right = texts[k + 1].info.rightToLeft;
+        if (o.isNotEmpty) {
+          body.write(
+            paragraph(
+              _run(o, right: right),
+              style: 'Translation',
+              right: right,
+            ),
+          );
+        }
+      }
+    }
+  } else if (texts.length == 1) {
     final numbered = info.references != 'plain';
     for (final r in rows) {
       final number = numbered && !r.head
@@ -395,9 +594,9 @@ Uint8List _docx(List<Pack> texts, List<_Row> rows) {
       '<w:tbl><w:tblPr><w:tblW w:w="9900" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr>'
       '<w:tblGrid><w:gridCol w:w="1100"/>${'<w:gridCol w:w="$width"/>' * texts.length}</w:tblGrid>',
     );
-    for (final r in rows) {
+    for (final (i, r) in rows.indexed) {
       body.write(
-        '<w:tr>${cell(1100, paragraph(_run(_shown(r, info), properties: '<w:sz w:val="16"/>')))}'
+        '<w:tr>${cell(1100, paragraph(_run(numbers[i], properties: small)))}'
         '${cell(width, paragraph(main(r), right: info.rightToLeft))}',
       );
       for (final (i, o) in r.others.indexed) {
@@ -420,6 +619,10 @@ Uint8List _docx(List<Pack> texts, List<_Row> rows) {
       '<w:style w:type="paragraph" w:styleId="$id"><w:name w:val="$name"/>'
       '<w:pPr><w:keepNext/><w:spacing w:before="240" w:after="120"/>$more</w:pPr>'
       '<w:rPr><w:b/><w:sz w:val="$size"/></w:rPr></w:style>';
+  const translation =
+      '<w:style w:type="paragraph" w:styleId="Translation"><w:name w:val="Translation"/>'
+      '<w:basedOn w:val="Normal"/><w:pPr><w:ind w:left="400"/></w:pPr>'
+      '<w:rPr><w:color w:val="555555"/></w:rPr></w:style>';
   final parts = {
     '[Content_Types].xml':
         '<Types xmlns="$package/content-types"><Default Extension="rels" '
@@ -447,7 +650,7 @@ Uint8List _docx(List<Pack> texts, List<_Row> rows) {
         '<w:styles $_w><w:style w:type="paragraph" w:default="1" w:styleId="Normal">'
         '<w:name w:val="Normal"/><w:pPr><w:spacing w:after="120"/></w:pPr>'
         '<w:rPr><w:sz w:val="22"/></w:rPr></w:style>'
-        '${style('Title', 'Title', 36)}${style('Heading1', 'heading 1', 26)}</w:styles>',
+        '${style('Title', 'Title', 36)}${style('Heading1', 'heading 1', 26)}$translation</w:styles>',
     'word/footnotes.xml':
         '<w:footnotes $_w><w:footnote w:type="separator" w:id="-1"><w:p><w:r><w:separator/></w:r>'
         '</w:p></w:footnote><w:footnote w:type="continuationSeparator" w:id="0"><w:p><w:r>'

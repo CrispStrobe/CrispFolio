@@ -200,9 +200,9 @@ void main() {
       importPlain('Es werde Licht.', info('la-de-machine', 'de', 'plain')),
     ]);
     await show(tester, shelf, desktop);
-    Navigator.of(
-      tester.element(find.byType(Scaffold).first),
-    ).push(MaterialPageRoute<void>(builder: (_) => const MeaningPage())).ignore();
+    Navigator.of(tester.element(find.byType(Scaffold).first))
+        .push(MaterialPageRoute<void>(builder: (_) => const MeaningPage()))
+        .ignore();
     await tester.pumpAndSettle();
     await tester.tap(find.text('Download the model').first);
     await tester.pumpAndSettle();

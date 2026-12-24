@@ -10,7 +10,7 @@ the same code, in pure Dart. Texts stay on your device. Free software (MIT).
 
 | | |
 |---|---|
-| **Read** | Editions side by side, word by word, with notes, variants, dictionaries and sentences as trees; bookmarks and notes of your own |
+| **Read** | Text and translation side by side, line by line or word by word (interlinear), with their sentences aligned; notes, variants, dictionaries and sentences as trees; bookmarks and notes of your own |
 | **Search** | Spellings, dictionary forms, grammar, distances, scanning errors, meaning |
 | **Compare** | Editions, quotations, unmarked parallels, word statistics |
 | **Analyse** | Dictionary forms, word classes, forms and syntax with spaCy, greCy, odyCy, LatinCy and DictaBERT models |
@@ -146,14 +146,18 @@ program, also when the two are divided differently:
 
 ```sh
 ./folio align sblgnt luther
-./folio interlinear sblgnt Joh 1,1 --with=luther
+./folio read sblgnt Joh 1 --with=luther                  # side by side, sentence by sentence
+./folio read sblgnt Joh 1 --with=luther --view=lines     # line by line
+./folio interlinear sblgnt Joh 1,1 --with=luther         # word by word
 ```
 
 ## Export
 
 ```sh
 ./folio export munqidh --with=munqidh-de-machine --out=munqidh.docx     # two columns
-./folio export munqidh --with=munqidh-de-machine --out=munqidh.tmx      # for CAT programs
+./folio export munqidh --with=munqidh-de-machine --view=lines --out=munqidh.docx
+./folio export sblgnt --with=luther --view=words --ref="Joh 1" --out=john.html
+./folio export munqidh --with=munqidh-de-machine --by=sentences --out=munqidh.tmx  # for CAT programs
 ```
 
 Edition, licence and credits are always written into the file.

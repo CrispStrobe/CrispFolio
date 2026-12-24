@@ -650,5 +650,40 @@ void main() {
       expect(text('html', both: true), contains('<td lang="ar" dir="rtl">sieben</td>'));
       expect(exportText(source, 'docx', beside: [other]), isNotEmpty);
     });
+
+    test('sentences that belong together, in every layout', () {
+      Pack plain(String id, String language, String text) =>
+          Pack.open(readMarkdown(text).$1(info(id, language)).pack.build());
+      final a = plain(
+        'a',
+        'la',
+        'Primum est hoc verbum. «Alterum est illud»[^1] dixit.\n\n[^1]: n',
+      );
+      final b = plain('b', 'de', 'Das erste ist dieses Wort. „Das andere ist jenes“, sagte er.');
+      String out(String format, ExportLayout layout) =>
+          utf8.decode(exportText(a, format, beside: [b], layout: layout, sentences: true));
+      final rows = readTable(out('csv', ExportLayout.columns)).rows;
+      expect(rows.map((r) => r.$2), [
+        ['Primum est hoc verbum.', 'Das erste ist dieses Wort.'],
+        ['«Alterum est illud» dixit.', '„Das andere ist jenes“, sagte er.'],
+      ]);
+      expect(readTmx(out('tmx', ExportLayout.columns)).rows, hasLength(2));
+      expect(
+        out('text', ExportLayout.lines),
+        startsWith('Primum est hoc verbum.\nDas erste ist dieses Wort.\n\n«Alterum'),
+      );
+      expect(
+        out('html', ExportLayout.columns),
+        contains('<td lang="de">Das erste ist dieses Wort.'),
+      );
+      expect(out('html', ExportLayout.lines), contains('<p lang="de" class="t">Das erste'));
+      expect(out('html', ExportLayout.words), contains('<div class="w"><span>Primum</span></div>'));
+      for (final layout in ExportLayout.values) {
+        final file = ZipDecoder().decodeBytes(exportText(a, 'docx', beside: [b], layout: layout));
+        final page = utf8.decode(file.findFile('word/document.xml')!.content);
+        XmlDocument.parse(page);
+        expect(page, allOf(contains('Primum'), contains('Das erste')));
+      }
+    });
   });
 }

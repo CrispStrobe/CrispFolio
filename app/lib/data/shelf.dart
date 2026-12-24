@@ -11,6 +11,7 @@ import '../words/words.dart';
 import 'build.dart' as build;
 import 'mark.dart';
 import 'notices.dart';
+import 'reading_view.dart';
 import 'storage.dart';
 
 typedef AddTo = Future<Uint8List> Function(build.TextJob job);
@@ -115,8 +116,11 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   /// The text shown beside another one.
   Map<String, String> beside = {};
 
-  /// Texts shown word by word, with the meaning below each word.
-  Set<String> interlinear = {};
+  /// How each text is shown, where the reader has chosen.
+  Map<String, ReadingView> views = {};
+
+  /// Whether sentences that belong together stand together, or whole passages.
+  bool bySentence = true;
 
   /// Places the reader marked, text by text and in the order of each text.
   List<Mark> marks = [];
@@ -206,7 +210,16 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       textSize = (s['textSize'] as num?)?.toDouble() ?? textSize;
       places = {...?(s['places'] as Json?)?.cast()};
       beside = {...?(s['beside'] as Json?)?.cast()};
-      interlinear = {...?(s['interlinear'] as List?)?.cast()};
+      final byName = ReadingView.values.asNameMap();
+      views = {
+        // How earlier versions kept it.
+        for (final id in s['interlinear'] as List? ?? const <Object?>[])
+          id! as String: ReadingView.words,
+        for (final MapEntry(:key, :value)
+            in ((s['views'] as Json?) ?? const <String, Object?>{}).entries)
+          key: ?byName[value],
+      };
+      bySentence = s['bySentence'] as bool? ?? true;
       showTransliteration = s['transliteration'] as bool? ?? true;
       showGlosses = s['glosses'] as bool? ?? true;
       showSentence = s['sentence'] as bool? ?? false;
@@ -418,7 +431,8 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       'textSize': textSize,
       'places': places,
       'beside': beside,
-      'interlinear': [...interlinear],
+      'views': {for (final MapEntry(:key, :value) in views.entries) key: value.name},
+      'bySentence': bySentence,
       'transliteration': showTransliteration,
       'glosses': showGlosses,
       'sentence': showSentence,
@@ -602,7 +616,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
         if (i.info.id != id) i,
     ];
     _open.remove(id)?.ignore();
-    interlinear.remove(id);
+    views.remove(id);
     beside.removeWhere((a, b) => a == id || b == id);
     await _saveIndex();
     await _storage.delete('$id.folio');

@@ -103,6 +103,13 @@ against 82 %. It gives other hints, though, and knows no other language.
   Its error rate (0 % is perfect) with sentences and lemmas is 31 % for the Iliad (146
   sentences) and 39 % for the Cyropaedia (39), and with other dialogues as well 47 % for the
   Crito (22). For fragments of historians with Latin it is 25 % (26 sentences of four works).
+- Reading views: `alignedLines` divides a passage and its translation into sentences that belong
+  together, when they are shown and without preparation. It goes by linked words, else by names,
+  numbers and lengths. With whole chapters as passages and the verse numbers hidden (Mark, John,
+  Acts, Romans 1–16), 99 % of the words stand beside their verse for the Greek New Testament with
+  Luther and King James, whose words are linked, and 92 % for the Vulgate, whose words are not.
+  `onlyBeside` finds passages that only the translation has, so that none is left out silently. The
+  app, `folio read --with`, `read_passage` in MCP and the export use the same two functions.
 - Verse numbers: `PackInfo.numbering` names the way of counting, and `alongside` finds
   the same verse in an edition that counts differently.
 - Machine translation runs on the device. A model gets one sentence at a time. Models that

@@ -281,6 +281,17 @@ const german = {
   'Translated by a machine, not checked by anyone. Do not quote it.':
       'Maschinell übersetzt und von niemandem geprüft. Bitte nicht zitieren.',
   'Word by word': 'Wort für Wort',
+  'Text': 'Text',
+  'What is shown': 'Was gezeigt wird',
+  'Text and translation': 'Text und Übersetzung',
+  'Translation': 'Übersetzung',
+  'Line by line': 'Zeile für Zeile',
+  'Side by side': 'Nebeneinander',
+  'More translations…': 'Weitere Übersetzungen …',
+  'Which text shall stand beside it?': 'Welcher Text soll danebenstehen?',
+  'Sentence by sentence': 'Satz für Satz',
+  'Sentences that belong together begin on the same line':
+      'Sätze, die zusammengehören, beginnen auf derselben Zeile',
   'Show another text beside this one': 'Einen anderen Text danebenstellen',
   'Only this text': 'Nur dieser Text',
   'Translate by machine…': 'Maschinell übersetzen …',

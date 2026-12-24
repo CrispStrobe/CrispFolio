@@ -101,12 +101,12 @@ Future<Json> _interlinear(Library library, Json a) async {
     }
   }
   return {
-    ..._sideBySide(pack, found.take(limit), translation),
+    ..._wordByWord(pack, found.take(limit), translation),
     if (found.length > limit) 'more': found.length - limit,
   };
 }
 
-Json _sideBySide(Pack pack, Iterable<int> passages, Pack? translation) => {
+Json _wordByWord(Pack pack, Iterable<int> passages, Pack? translation) => {
   'source': _source(pack.info),
   'direction': pack.info.rightToLeft ? 'rtl' : 'ltr',
   if (translation != null) 'translation': _source(translation.info),
@@ -135,48 +135,19 @@ Json _sideBySide(Pack pack, Iterable<int> passages, Pack? translation) => {
   ],
 };
 
-/// Columns side by side, broken into lines like running text. Terminals differ
-/// in how they turn right-to-left scripts, so those get one word on each line.
 String showInterlinear(Json r) {
   final out = <String>[];
-  const keys = ['text', 'transliteration', 'gloss', 'translation'];
   for (final p in _list(r, 'passages')) {
     out.add('${p['ref']}');
-    final columns = [
+    final words = [
       for (final w in _list(p, 'words'))
         [
-          for (final k in keys)
+          for (final k in const ['text', 'transliteration', 'gloss', 'translation'])
             '${w[k] ?? ''}${k == 'translation' && w['doubtful'] == true ? '?' : ''}',
         ],
     ];
-    final used = [
-      for (var k = 0; k < keys.length; k++)
-        if (columns.any((c) => c[k].isNotEmpty)) k,
-    ];
-    final turned = r['direction'] == 'rtl';
-    final widths = [
-      for (final c in columns)
-        [for (final k in used) _width(c[k])].fold(0, (a, b) => a > b ? a : b),
-    ];
-    if (turned) {
-      for (final c in columns) {
-        out.add('  ${[for (final k in used) c[k].isEmpty ? '–' : c[k]].join('  |  ')}');
-      }
-    } else {
-      for (var i = 0; i < columns.length;) {
-        var j = i, length = 2;
-        while (j < columns.length && (j == i || length + widths[j] + 2 <= 100)) {
-          length += widths[j++] + 2;
-        }
-        for (final k in used) {
-          out.add(
-            '  ${[for (var c = i; c < j; c++) columns[c][k] + ' ' * (widths[c] - _width(columns[c][k]))].join('  ')}'
-                .trimRight(),
-          );
-        }
-        if (j < columns.length) out.add('');
-        i = j;
-      }
+    for (final line in wordColumns(words, rightToLeft: r['direction'] == 'rtl')) {
+      out.add('  $line'.trimRight());
     }
     if (p['translation'] != null) out.add('  = ${p['translation']}');
     out.add('');
@@ -186,9 +157,6 @@ String showInterlinear(Json r) {
   if (r['translation'] case final Json t) out.add('[${t['licence']}] ${t['attribution']}');
   return out.join('\n');
 }
-
-/// Letters that take up space: marks stand above or below others.
-int _width(String s) => s.runes.where((r) => !isMark(r)).length;
 
 Future<Json> _translate(Library library, Json a) async {
   final pack = await library.open(a['text'] as String), target = a['to'] as String;
@@ -207,7 +175,7 @@ Future<Json> _translate(Library library, Json a) async {
     'machine': true,
     'credit': machine.credit,
     'saved': ?save,
-    ..._sideBySide(pack, [for (final p in done) p.passage], translation),
+    ..._wordByWord(pack, [for (final p in done) p.passage], translation),
     if (found.length > limit) 'more': found.length - limit,
   };
 }

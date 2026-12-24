@@ -14,6 +14,7 @@ import 'package:http/http.dart' as http;
 
 import 'aids.dart';
 import 'analysis.dart';
+import 'columns.dart';
 import 'lemmas.dart';
 import 'meanings.dart';
 import 'library.dart';
@@ -178,18 +179,21 @@ final List<Command> commands = [
   Command(
     'read',
     'read_passage',
-    'Shows a passage, or a whole chapter, with notes, variant readings and page numbers.',
-    const [_text, _ref, Param('limit', 'Most passages to show', type: 'integer', fallback: 50)],
+    'Shows a passage, or a whole chapter, with notes, variant readings and page numbers. With '
+        'another text, such as a translation, each sentence stands with the one that renders it.',
+    const [
+      _text,
+      _ref,
+      Param('with', 'Id of a text to show beside it, such as a translation'),
+      Param('view', 'columns: side by side; lines: one below the other', fallback: 'columns'),
+      Param('limit', 'Most passages to show', type: 'integer', fallback: 50),
+    ],
     _read,
     (r) => [
-      for (final p in _list(r, 'passages')) ...[
-        '${p['ref']}  ${p['text']}',
-        for (final a in _list(p, 'annotations'))
-          '    [${a['type']}] ${a['on'] == null ? '' : '${a['on']}: '}'
-              '${_remark(a['data'] as Map)}',
-      ],
+      for (final p in _list(r, 'passages')) _showPassage(p, columns: r['view'] == 'columns'),
       if (r['more'] != null) '… ${r['more']} more',
       _credit(r),
+      if (r['beside'] case final Json b) '[${b['licence']}] ${b['attribution']}',
     ].join('\n'),
   ),
   Command(

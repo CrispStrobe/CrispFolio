@@ -54,6 +54,7 @@ flutter:
     - assets/fonts/OFL-notoserifhebrew.txt
     - assets/fonts/OFL-scheherazadenew.txt
     - packages/folio_import/LICENSE-TUSTEP.txt
+    - packages/folio_import/LICENSE-PYSWORD.txt
     - packages/folio_core/LICENSE-SIL.txt
     - packages/folio_analysis/LICENSE-SPACY.txt
     - packages/folio_analysis/LICENSE-LATINCY.txt

@@ -158,12 +158,22 @@ Future<void> showAbout(BuildContext context, PackInfo info, {int? words}) => sho
 
 /// What helps with reading [pack], to download and to use.
 class ReadingAids extends StatefulWidget {
-  const ReadingAids(this.pack, {super.key, this.kinds, this.onBeside, this.onTranslate});
+  const ReadingAids(
+    this.pack, {
+    super.key,
+    this.kinds,
+    this.missing = false,
+    this.onBeside,
+    this.onTranslate,
+  });
 
   final Pack pack;
 
   /// Only these. Without them, everything.
   final Set<AidKind>? kinds;
+
+  /// Only what is not in the library yet.
+  final bool missing;
 
   /// Shows another text beside this one.
   final void Function(String id)? onBeside;
@@ -203,6 +213,7 @@ class _ReadingAidsState extends State<ReadingAids> {
         edition: _edition,
       ))
         if ((widget.kinds?.contains(a.kind) ?? true) &&
+            !(widget.missing && shelf.has(a.id)) &&
             !(checked && a.kind == AidKind.analysis) &&
             !(checked && a.kind == AidKind.edition && !isAnalysisTakenOver(info)))
           a,

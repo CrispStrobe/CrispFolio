@@ -128,8 +128,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Show another text beside this one'));
     await tester.pumpAndSettle();
-    // Only this text, the other edition, and a machine translation.
-    expect(find.byType(PopupMenuItem<String>), findsNWidgets(3));
+    // Only this text, the other edition, a machine translation, and downloads.
+    expect(find.byType(PopupMenuItem<String>), findsNWidgets(4));
     await tester.tap(
       find.byWidgetPredicate((w) => w is PopupMenuItem<String> && w.value == 'vulgate'),
     );

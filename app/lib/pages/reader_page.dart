@@ -5,6 +5,7 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/notices.dart';
+import '../data/reading_view.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/details.dart';
@@ -20,8 +21,8 @@ import 'statistics_page.dart';
 import 'translate_page.dart';
 
 part 'reader/body.dart';
-part 'reader/interlinear_bar.dart';
 part 'reader/row.dart';
+part 'reader/view_bar.dart';
 
 /// Opens a text at [ref], or where the reader left it. [query] marks its
 /// matches in the text.
@@ -76,3 +77,6 @@ class _ReaderPageState extends State<ReaderPage> {
 
 /// The entry of the menu that opens the page for translating.
 const _machine = ' ';
+
+/// The entry that offers what can be downloaded.
+const _more = '  ';

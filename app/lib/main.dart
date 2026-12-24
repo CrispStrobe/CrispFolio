@@ -28,6 +28,9 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks([
       'TUSTEP (character table)',
     ], await rootBundle.loadString('packages/folio_import/LICENSE-TUSTEP.txt'));
+    yield LicenseEntryWithLineBreaks(const [
+      'PySword (verses of the SWORD canons)',
+    ], await rootBundle.loadString('packages/folio_import/LICENSE-PYSWORD.txt'));
     yield LicenseEntryWithLineBreaks([
       'machine.py (verse numbering)',
     ], await rootBundle.loadString('packages/folio_core/LICENSE-SIL.txt'));

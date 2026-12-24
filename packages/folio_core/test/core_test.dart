@@ -106,7 +106,8 @@ void main() {
       expect(p.text(0, 2), 'word, next.');
     });
 
-    test('opens from an unaligned slice, refuses damaged files', () {      final bytes = pack('en', {'1': 'a b'}).info; // smoke
+    test('opens from an unaligned slice, refuses damaged files', () {
+      final bytes = pack('en', {'1': 'a b'}).info; // smoke
       expect(bytes.id, 't');
       final b = PackBuilder(info('en'))..passage('1');
       b.token('word');

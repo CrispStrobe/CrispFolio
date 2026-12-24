@@ -3,6 +3,7 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/notices.dart';
+import '../data/reading_view.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/save_file.dart';
@@ -25,6 +26,12 @@ class _ExportPageState extends State<ExportPage> {
     for (final id in [?_shelf.beside[widget.info.id]])
       if (_others.any((p) => p.id == id)) id,
   };
+  late ExportLayout _layout = switch (_shelf.views[widget.info.id]) {
+    ReadingView.words => ExportLayout.words,
+    ReadingView.lines => ExportLayout.lines,
+    _ => ExportLayout.columns,
+  };
+  late bool _sentences = _shelf.bySentence;
   String? _error;
   bool _working = false;
   final _button = GlobalKey();
@@ -49,7 +56,13 @@ class _ExportPageState extends State<ExportPage> {
       final pack = await _shelf.open(widget.info.id);
       final beside = [for (final id in _beside) await _shelf.open(id)];
       final name = '${idFrom(widget.info.title)}.${exportFormats[_format]!.$2}';
-      final bytes = exportText(pack, _format, beside: beside);
+      final bytes = exportText(
+        pack,
+        _format,
+        beside: beside,
+        layout: _layout,
+        sentences: _sentences,
+      );
       if (!mounted) return;
       final box = _button.currentContext?.findRenderObject() as RenderBox?;
       final from = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
@@ -92,6 +105,26 @@ class _ExportPageState extends State<ExportPage> {
           title: Text(Shelf.isMachine(p.id) ? tr('{0} (machine translation)', [p.title]) : p.title),
           subtitle: Text(p.licence.name),
           onChanged: (on) => setState(() => on! ? _beside.add(p.id) : _beside.remove(p.id)),
+        ),
+      if (const {'docx', 'html', 'markdown', 'text'}.contains(_format)) ...[
+        const SizedBox(height: 16),
+        DropdownButtonFormField<ExportLayout>(
+          initialValue: _layout,
+          isExpanded: true,
+          decoration: InputDecoration(labelText: tr('Text and translation')),
+          items: [
+            for (final l in ExportLayout.values)
+              DropdownMenuItem(value: l, child: Text(trMessage(l.title))),
+          ],
+          onChanged: (v) => setState(() => _layout = v!),
+        ),
+      ],
+      if (_beside.length == 1 && _format != 'tei')
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: _sentences,
+          title: Text(tr('Sentence by sentence')),
+          onChanged: (v) => setState(() => _sentences = v),
         ),
       Message(
         tr(

@@ -1,0 +1,130 @@
+import 'dart:convert';
+
+import 'package:crispfolio/data/reading_view.dart';
+import 'package:crispfolio/data/shelf.dart';
+import 'package:crispfolio/data/storage.dart';
+import 'package:crispfolio/parts/interlinear_text.dart';
+import 'package:crispfolio/parts/passage_text.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+/// Each word is a line of the source; a stop ends a sentence.
+ImportResult verses(String id, String language, Map<String, String> verses) => importMacula([
+  head,
+  for (final MapEntry(key: ref, value: text) in verses.entries)
+    for (final (i, w) in text.split(' ').indexed)
+      'JHN $ref!${i + 1}\t${w.replaceAll('.', '')}\t${w.endsWith('.') ? '. ' : ' '}\t\t\t\t',
+], info(id, language, 'bible'));
+
+Rect at(WidgetTester tester, String text) => tester.getRect(
+  find.byWidgetPredicate((w) => w is PassageText && w.pack.text(w.from, w.to).startsWith(text)),
+);
+
+void main() {
+  final texts = [
+    verses('gr', 'grc', {
+      '1:1': 'λόγος ἦν ἐκεῖ. ζωὴ ἦν φῶς ἀνθρώπων.',
+      '1:2': 'τέλος ἦν τοῦτο.',
+      '1:4': 'πάλιν ἦν ἐκεῖ.',
+    }),
+    verses('de', 'de', {
+      '1:1': 'Wort war dort. Leben war Licht den Menschen.',
+      '1:2': 'Ende war dies.',
+      '1:3': 'Nur hier steht das.',
+      '1:4': 'Wieder war es dort.',
+    }),
+  ];
+
+  Future<Shelf> open(WidgetTester tester, Size size) async {
+    final shelf = await shelfWith(texts);
+    await show(tester, shelf, size);
+    await tester.tap(find.text('Title of gr'));
+    await tester.pumpAndSettle();
+    return shelf;
+  }
+
+  Future<void> choose(WidgetTester tester, String view) async {
+    await tester.tap(find.byTooltip(view));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  }
+
+  for (final size in [const Size(390, 1600), const Size(320, 1600), desktop]) {
+    testWidgets('every view shows what belongs together ($size)', (tester) async {
+      final shelf = await open(tester, size);
+      // A view that needs a translation asks which.
+      await choose(tester, 'Side by side');
+      await tester.tap(find.text('Title of de').last);
+      await tester.pumpAndSettle();
+      expect(shelf.views, {'gr': ReadingView.columns});
+      expect(shelf.beside, {'gr': 'de'});
+      var second = at(tester, 'ζωὴ'), translation = at(tester, 'Leben');
+      expect((second.top - translation.top).abs(), lessThan(8));
+      expect(translation.left, greaterThan(second.right));
+
+      // A verse that only the translation has stands in its place.
+      final only = at(tester, 'Nur hier');
+      expect(only.top, greaterThan(at(tester, 'Ende').top));
+      expect(only.top, lessThan(at(tester, 'Wieder').top));
+      expect(only.left, closeTo(translation.left, 1));
+      expect(find.text('John 1:3'), findsOneWidget);
+
+      await choose(tester, 'Line by line');
+      second = at(tester, 'ζωὴ');
+      translation = at(tester, 'Leben');
+      expect(translation.top, greaterThanOrEqualTo(second.bottom));
+      expect(at(tester, 'Wort').bottom, lessThan(second.top));
+
+      if (size.width < 1000) await choose(tester, 'What is shown');
+      await tester.tap(find.text('Sentence by sentence'));
+      await tester.pumpAndSettle();
+      expect(at(tester, 'Wort war dort. Leben').top, greaterThan(at(tester, 'λόγος').top));
+
+      await choose(tester, 'Word by word');
+      expect(find.byType(InterlinearText), findsNWidgets(3));
+      expect(find.text('logos'), findsOneWidget);
+      expect(at(tester, 'Wort').top, greaterThan(tester.getRect(find.text('logos')).bottom));
+
+      await choose(tester, 'Text');
+      expect(find.textContaining('Wort', findRichText: true), findsNothing);
+      expect(shelf.beside, {'gr': 'de'}, reason: 'the translation comes back with the next view');
+      await choose(tester, 'Line by line');
+      expect(at(tester, 'Wort').top, greaterThan(at(tester, 'λόγος').top));
+    });
+  }
+
+  testWidgets('closing the choice changes nothing', (tester) async {
+    final shelf = await open(tester, phone);
+    await choose(tester, 'Line by line');
+    expect(find.text('Which text shall stand beside it?'), findsOneWidget);
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pumpAndSettle();
+    expect(shelf.views, isEmpty);
+    expect(find.byType(PassageText), findsNWidgets(3));
+  });
+
+  testWidgets('a chosen word shows its place, also in a sentence', (tester) async {
+    await open(tester, desktop);
+    await choose(tester, 'Side by side');
+    await tester.tap(find.text('Title of de').last);
+    await tester.pumpAndSettle();
+    await tapWord(tester, 'φῶς');
+    expect(find.text('φῶς'), findsWidgets);
+  });
+
+  test('views are kept, and those of earlier versions too', () async {
+    final storage = MemoryStorage();
+    final shelf = await shelfWith(texts, storage: storage)
+      ..views = {'gr': ReadingView.lines}
+      ..bySentence = false;
+    await shelf.saveSettings();
+    final again = await shelfWith(const [], storage: storage);
+    expect(again.views, {'gr': ReadingView.lines});
+    expect(again.bySentence, isFalse);
+    storage.files['settings.json'] = utf8.encode('{"interlinear": ["gr"]}');
+    expect((await shelfWith(const [], storage: storage)).views, {'gr': ReadingView.words});
+  });
+}

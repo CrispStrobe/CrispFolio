@@ -145,6 +145,42 @@ void main() {
     }
   });
 
+  test('a passage stands with its translation, sentence by sentence', () async {
+    Pack bible(String id, String language, Map<String, String> verses) => open(
+      importMacula([
+        'ref\ttext\tafter\tlemma\tstrong\tmorph\tgloss',
+        for (final MapEntry(key: ref, value: text) in verses.entries)
+          for (final (i, w) in text.split(' ').indexed)
+            'JHN $ref!${i + 1}\t${w.replaceAll('.', '')}\t${w.endsWith('.') ? '. ' : ' '}\t\t\t\t',
+      ], info(id, language, 'bible')),
+    );
+    final library = MemoryLibrary([
+      bible('la', 'la', {'1:1': 'unum erat verbum. alterum erat lumen.'}),
+      bible('de', 'de', {'1:1': 'eins war Wort. anderes war Licht.', '1:2': 'nur hier.'}),
+    ]);
+    final read = commands.firstWhere((c) => c.name == 'read');
+    Json asked(String view) => {'text': 'la', 'ref': 'Joh 1', 'with': 'de', 'view': view};
+    final result = await read(library, asked('columns'));
+    final verse = (result['passages'] as List).single as Json;
+    expect(verse['aligned'], [
+      {'text': 'unum erat verbum.', 'beside': 'eins war Wort.'},
+      {'text': 'alterum erat lumen.', 'beside': 'anderes war Licht.'},
+    ]);
+    expect(verse['only_beside_after'], [
+      {'ref': 'JHN.1.2', 'text': 'nur hier.'},
+    ]);
+    expect(read.show(result), contains(RegExp(r'alterum erat lumen\. {20,}anderes war Licht\.\n')));
+    expect(
+      read.show(await read(library, asked('lines'))),
+      contains('  unum erat verbum.\n      eins war Wort.\n'),
+    );
+    await expectLater(read(library, asked('rows')), throwsA(isA<UserError>()));
+    await expectLater(
+      read(library, {...asked('lines'), 'text': 'de', 'ref': 'Joh 1,2', 'with': 'la'}),
+      throwsA(isA<UserError>().having((e) => e.message, 'message', contains('folio align de la'))),
+    );
+  });
+
   test('mistakes are explained', () {
     Matcher says(String text) =>
         throwsA(isA<UserError>().having((e) => e.message, 'message', contains(text)));

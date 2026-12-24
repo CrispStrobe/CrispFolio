@@ -1,0 +1,330 @@
+import 'dart:math' as math;
+
+import 'interlinear.dart';
+import 'links.dart';
+import 'match_texts.dart';
+import 'numbering.dart';
+import 'pack.dart';
+
+/// A stretch of tokens; [to] is exclusive.
+typedef Stretch = ({int from, int to});
+
+/// A sentence, or a few, and what renders it in another text. One of the two
+/// may be missing, but never both.
+class AlignedLine {
+  AlignedLine(this.source, this.other);
+
+  /// Tokens of the text, or null if only the other one says this.
+  final Stretch? source;
+
+  /// Tokens of the other text, one stretch for each of its passages.
+  final List<Stretch> other;
+}
+
+/// Divides [passage] and the passages of [other] that correspond to it into
+/// sentences that belong together, for reading line by line.
+///
+/// Linked words tell which belong together; without them, names and numbers do,
+/// and long sentences are taken to have long translations (Gale and Church
+/// 1993). The order must be the
+/// same in both. Without [other], every sentence stands alone.
+List<AlignedLine> alignedLines(Pack pack, int passage, [Pack? other]) {
+  final there = other == null ? const <int>[] : alongside(pack, passage, other);
+  final whole = [
+    for (final q in there)
+      if (other!.end(q) > other.start(q)) (from: other.start(q), to: other.end(q)),
+  ];
+  final Stretch? mine = pack.end(passage) > pack.start(passage)
+      ? (from: pack.start(passage), to: pack.end(passage))
+      : null;
+  if (mine == null) return [if (whole.isNotEmpty) AlignedLine(null, whole)];
+
+  // Verses are lines only if both editions print them.
+  final verse =
+      _verse(pack, mine) &&
+      (other == null || whole.isNotEmpty && whole.every((s) => _verse(other, s)));
+  final a = _sentences(pack, mine, verse: verse);
+  if (other == null || whole.isEmpty) return [for (final s in a) AlignedLine(s, const [])];
+  final b = [for (final s in whole) ..._sentences(other, s, verse: verse)];
+  if (a.length == 1 || b.length == 1 || a.length * b.length > 400000) {
+    return [AlignedLine(mine, whole)];
+  }
+
+  // Which sentences share words that are linked, or names and numbers, and how
+  // much that says.
+  final shared = <int, double>{};
+  void share(int i, int j, double much) {
+    final cell = i * b.length + j;
+    shared[cell] = (shared[cell] ?? 0) + much;
+  }
+
+  final isLinked = linked(pack, other);
+  if (isLinked) {
+    final ofA = _places(a), ofB = _places(b);
+    for (final l in linksOf(pack, passage, other)) {
+      if ((ofA[l.source], ofB[l.word]) case (final i?, final j?)) share(i, j, l.sure ? 1 : 0.5);
+    }
+  } else {
+    final here = _keys(pack, a), there = _keys(other, b);
+    for (final MapEntry(key: name, value: places) in here.entries) {
+      final others = there[name];
+      if (others == null) continue;
+      final much = 3 / math.max(places.length, others.length);
+      for (final i in places) {
+        for (final j in others) {
+          share(i, j, much);
+        }
+      }
+    }
+  }
+  return [
+    for (final m in _match(
+      a,
+      b,
+      [for (final s in a) _letters(pack, s)],
+      [for (final s in b) _letters(other, s)],
+      shared,
+      told: isLinked && shared.isNotEmpty,
+    ))
+      AlignedLine(
+        m.b == m.a ? null : (from: a[m.a].from, to: a[m.b - 1].to),
+        _joined(b.sublist(m.c, m.d)),
+      ),
+  ];
+}
+
+/// Passages of [other] around [passage] that [pack] does not have, such as
+/// headings, or verses that an edition leaves out: those that begin the section
+/// before it, and those that follow it. Sections that [pack] lacks as a whole
+/// are not among them.
+({List<int> before, List<int> after}) onlyBeside(Pack pack, int passage, Pack other) {
+  final here = alongside(pack, passage, other);
+  if (here.isEmpty) return const (before: [], after: []);
+  bool missing(int q) => alongside(other, q, pack).isEmpty;
+  bool near(int q, int to) => _section(other.refs[q]) == _section(other.refs[to]);
+  final before = <int>[], after = <int>[];
+  final first = here.reduce(math.min), last = here.reduce(math.max);
+  var q = first - 1;
+  for (; q >= 0 && near(q, first) && missing(q); q--) {
+    before.insert(0, q);
+  }
+  // What follows another passage of the section stands there.
+  if (q >= 0 && near(q, first)) before.clear();
+  // Several passages may render the last one. The last of them shows the rest.
+  final back = alongside(other, last, pack);
+  if (back.isEmpty || back.last == passage) {
+    for (var q = last + 1; q < other.passageCount && near(q, last) && missing(q); q++) {
+      after.add(q);
+    }
+  }
+  return (before: before, after: after);
+}
+
+String _section(String ref) {
+  final dot = ref.lastIndexOf('.');
+  return dot < 0 ? '' : ref.substring(0, dot);
+}
+
+/// The columns of [interlinear] that begin within [line].
+List<InterlinearUnit> unitsOf(List<InterlinearUnit> units, Stretch line) => [
+  for (final u in units)
+    if (u.from >= line.from && u.from < line.to) u,
+];
+
+/// The text of [s] as it stands alone: with the marks that open its first word
+/// and without those that open the next.
+String stretchText(Pack pack, Stretch s) {
+  if (s.from >= s.to) return '';
+  final text = pack.layer('text')!, after = pack.layer('after')!;
+  final end = pack.end(pack.passageOf(s.to - 1));
+  final out = StringBuffer(leadBefore(pack, s.from));
+  for (var t = s.from; t < s.to; t++) {
+    out
+      ..write(text.value(t))
+      ..write(t + 1 < s.to || t + 1 == end ? after.value(t) : closing(after.value(t)));
+  }
+  return out.toString().trim();
+}
+
+/// Marks that open the word [token], such as a quotation mark.
+String leadBefore(Pack pack, int token) {
+  final passage = pack.passageOf(token);
+  if (token == pack.start(passage)) return pack.lead(passage);
+  final gap = pack.layer('after')!.value(token - 1), space = gap.lastIndexOf(_space);
+  return space < 0 ? '' : gap.substring(space + 1);
+}
+
+/// The part of the [gap] behind a word that belongs to it. A stroke between
+/// two verses belongs to neither.
+String closing(String gap) {
+  if (gap == ' / ') return '';
+  final space = gap.lastIndexOf(_space);
+  return space < 0 ? gap : gap.substring(0, space).trimRight();
+}
+
+final _space = RegExp(r'\s');
+final _stop = RegExp(r'[.;:!?·…؛؟۔׃]');
+final _break = RegExp(r'\n| / ');
+
+bool _verse(Pack pack, Stretch s) {
+  final after = pack.layer('after')!;
+  for (var t = s.from; t + 1 < s.to; t++) {
+    if (_break.hasMatch(after.value(t))) return true;
+  }
+  return false;
+}
+
+List<Stretch> _sentences(Pack pack, Stretch s, {required bool verse}) {
+  final after = pack.layer('after')!, out = <Stretch>[];
+  var from = s.from;
+  for (var t = s.from; t + 1 < s.to; t++) {
+    final gap = after.value(t);
+    // After one or two words, a stop is more often an abbreviation or a number.
+    final ends = t - from >= 2 && _stop.hasMatch(gap) && _space.hasMatch(gap);
+    if (!ends && !(verse && _break.hasMatch(gap))) continue;
+    out.add((from: from, to: t + 1));
+    from = t + 1;
+  }
+  return out..add((from: from, to: s.to));
+}
+
+int _letters(Pack pack, Stretch s) {
+  final text = pack.layer('text')!;
+  var n = 0;
+  for (var t = s.from; t < s.to; t++) {
+    n += text.value(t).length;
+  }
+  return n;
+}
+
+/// Joins neighbours, but not across passages, which need not follow each other.
+List<Stretch> _joined(List<Stretch> pieces) {
+  final out = <Stretch>[];
+  for (final p in pieces) {
+    if (out.isNotEmpty && out.last.to == p.from) {
+      out.last = (from: out.last.from, to: p.to);
+    } else {
+      out.add(p);
+    }
+  }
+  return out;
+}
+
+/// The number of the sentence that each token stands in.
+Map<int, int> _places(List<Stretch> pieces) => {
+  for (final (i, s) in pieces.indexed)
+    for (var t = s.from; t < s.to; t++) t: i,
+};
+
+/// Names and numbers, and the sentences they stand in.
+Map<String, Set<int>> _keys(Pack pack, List<Stretch> pieces) {
+  final text = pack.layer('text')!, out = <String, Set<int>>{};
+  for (final (i, s) in pieces.indexed) {
+    for (var t = s.from; t < s.to; t++) {
+      final key = likeKey(text.value(t), pack.info.language);
+      if (key != null) (out[key] ??= {}).add(i);
+    }
+  }
+  return out;
+}
+
+const _most = 8;
+
+/// The best way through both lists of sentences: one renders one, or one renders
+/// several, or two render two.
+List<({int a, int b, int c, int d})> _match(
+  List<Stretch> a,
+  List<Stretch> b,
+  List<int> lettersA,
+  List<int> lettersB,
+  Map<int, double> shared, {
+  required bool told,
+}) {
+  final n = a.length, m = b.length, width = m + 1;
+  final kinds = [
+    (1, 1, 0.0),
+    (2, 2, 4.0),
+    for (var k = 2; k <= _most; k++) ...[(1, k, 2.0 * (k - 1)), (k, 1, 2.0 * (k - 1))],
+    (1, 0, 5.0),
+    (0, 1, 5.0),
+  ];
+  final ratio = lettersB.fold(0, (s, l) => s + l) / math.max(1, lettersA.fold(0, (s, l) => s + l));
+  final inA = List.filled(n, false), inB = List.filled(m, false);
+  for (final cell in shared.keys) {
+    inA[cell ~/ m] = inB[cell % m] = true;
+  }
+  final best = List.filled((n + 1) * width, double.negativeInfinity)..[0] = 0;
+  final choice = List.filled((n + 1) * width, 0);
+  for (var i = 0; i <= n; i++) {
+    for (var j = i == 0 ? 1 : 0; j <= m; j++) {
+      for (final (k, (up, back, cost)) in kinds.indexed) {
+        if (up > i || back > j) continue;
+        var value = best[(i - up) * width + j - back] - cost;
+        if (up == 0) {
+          if (told && !inB[j - 1]) value += 2.5;
+        } else if (back == 0) {
+          if (told && !inA[i - 1]) value += 2.5;
+        } else {
+          // A sentence none of whose words are linked here hardly belongs.
+          if (told && up + back > 2) {
+            for (var x = i - up; x < i; x++) {
+              var any = false;
+              for (var y = j - back; y < j && !any; y++) {
+                any = shared.containsKey(x * m + y);
+              }
+              if (!any) value -= 2;
+            }
+            for (var y = j - back; y < j; y++) {
+              var any = false;
+              for (var x = i - up; x < i && !any; x++) {
+                any = shared.containsKey(x * m + y);
+              }
+              if (!any) value -= 2;
+            }
+          }
+          var la = 0.0, lb = 0.0;
+          for (var x = i - up; x < i; x++) {
+            la += lettersA[x] * ratio;
+            for (var y = j - back; y < j; y++) {
+              value += shared[x * m + y] ?? 0;
+            }
+          }
+          for (var y = j - back; y < j; y++) {
+            lb += lettersB[y];
+          }
+          final z = (lb - la) / math.sqrt(4 * (la + lb) + 1);
+          value += 1.5 - math.min(z * z / 2, 25);
+        }
+        if (value > best[i * width + j]) {
+          best[i * width + j] = value;
+          choice[i * width + j] = k;
+        }
+      }
+    }
+  }
+  final out = <({int a, int b, int c, int d})>[];
+  for (var i = n, j = m; i > 0 || j > 0;) {
+    final (up, back, _) = kinds[choice[i * width + j]];
+    out.add((a: i - up, b: i, c: j - back, d: j));
+    i -= up;
+    j -= back;
+  }
+  final beads = out.reversed.toList();
+
+  // Only linked words show that a sentence has no counterpart. Otherwise it goes
+  // with its neighbour.
+  final merged = <({int a, int b, int c, int d})>[];
+  var waiting = false;
+  for (final x in beads) {
+    final alone = (x.a == x.b || x.c == x.d) && !told;
+    if (merged.isNotEmpty && (alone || waiting)) {
+      final l = merged.last;
+      merged.last = (a: l.a, b: x.b, c: l.c, d: x.d);
+      waiting = merged.last.a == merged.last.b || merged.last.c == merged.last.d;
+    } else {
+      merged.add(x);
+      waiting = alone;
+    }
+  }
+  return merged;
+}
