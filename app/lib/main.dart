@@ -2,9 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'data/routes.dart';
 import 'data/shelf.dart';
 import 'data/storage.dart';
 import 'home.dart';
+import 'pages/marks_page.dart';
+import 'pages/reader_page.dart';
 import 'parts/status_bar.dart';
 import 'theme.dart';
 import 'words/words.dart';
@@ -57,9 +60,10 @@ Future<void> main() async {
 }
 
 class FolioApp extends StatefulWidget {
-  const FolioApp({super.key, required this.shelf});
+  const FolioApp({super.key, required this.shelf, this.initialRoute});
 
   final Shelf shelf;
+  final String? initialRoute;
 
   @override
   State<FolioApp> createState() => _FolioAppState();
@@ -99,6 +103,37 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
     (context as Element).visitChildren(rebuild);
   }
 
+  static Route<void> _routeFor(RouteSettings settings) {
+    return switch (parseFolioRoute(settings.name)) {
+      HomeTabRoute(:final index, :final query) => MaterialPageRoute<void>(
+        settings: RouteSettings(name: tabRouteName(index, query: query)),
+        builder: (_) => HomePage(initialTab: index, initialSearch: query),
+      ),
+      ReadRoute(:final id, :final ref, :final query) => MaterialPageRoute<void>(
+        settings: RouteSettings(name: readerRouteName(id, ref: ref)),
+        builder: (_) => ReaderPage(id: id, ref: ref, query: query),
+      ),
+      MarksRoute() => MaterialPageRoute<void>(
+        settings: const RouteSettings(name: '/marks'),
+        builder: (_) => const MarksPage(),
+      ),
+    };
+  }
+
+  static List<Route<void>> _initialRoutes(String initialRouteName) {
+    final parsed = parseFolioRoute(initialRouteName);
+    return switch (parsed) {
+      HomeTabRoute() => [_routeFor(RouteSettings(name: initialRouteName))],
+      ReadRoute() || MarksRoute() => [
+        MaterialPageRoute<void>(
+          settings: const RouteSettings(name: '/'),
+          builder: (_) => const HomePage(),
+        ),
+        _routeFor(RouteSettings(name: initialRouteName)),
+      ],
+    };
+  }
+
   @override
   Widget build(BuildContext context) => ShelfScope(
     shelf: widget.shelf,
@@ -114,7 +149,9 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
         supportedLocales: [for (final l in appLanguages.keys) Locale(l)],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
         builder: (_, child) => NoticeClock(notices: widget.shelf.notices, child: child!),
-        home: const HomePage(),
+        initialRoute: widget.initialRoute,
+        onGenerateInitialRoutes: _initialRoutes,
+        onGenerateRoute: _routeFor,
       ),
     ),
   );

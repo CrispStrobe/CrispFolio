@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-19, Web deep linking and URL routing**: added `FolioRoute` parsing and formatting in
+  `app/lib/data/routes.dart`, wired `onGenerateInitialRoutes`/`onGenerateRoute` into `FolioApp`,
+  synced tab, search (`#/search?q=...`), marks (`#/marks`), and reader (`#/read/<id>/<ref>`) URLs
+  via `RouteSettings` and `SystemNavigator.routeInformationUpdated`, with unit and widget tests in
+  `app/test/routes_test.dart`.
 - **IMP-21, Importer and query hardening with corrupt-input tests**: added checksum verification
   (`verify: true`) and `FormatException` wrapping for decompression/XML errors plus binary bounds
   and Unicode scalar checks across `dictionary.dart`, `sword.dart`, `docx.dart`, `documents.dart`,

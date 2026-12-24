@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/mark.dart';
 import '../data/notices.dart';
 import '../data/reading_view.dart';
+import '../data/routes.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/details.dart';
@@ -34,6 +35,7 @@ Future<void> openReader(BuildContext context, String id, {String? ref, Query? qu
   final shelf = context.getInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
   await Navigator.of(context).push(
     MaterialPageRoute<void>(
+      settings: RouteSettings(name: readerRouteName(id, ref: ref)),
       builder: (_) => ReaderPage(id: id, ref: ref, query: query),
     ),
   );

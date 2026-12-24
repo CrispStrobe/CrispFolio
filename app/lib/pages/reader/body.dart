@@ -117,8 +117,15 @@ class _ReaderState extends State<_Reader> {
   }
 
   void _savePlace() {
-    _shelf!.places[_info.id] = _pack.refs[_current.value];
-    _shelf!.saveSettings(quiet: true);
+    final ref = _pack.refs[_current.value];
+    _shelf!.places[_info.id] = ref;
+    unawaited(_shelf!.saveSettings(quiet: true));
+    unawaited(
+      SystemNavigator.routeInformationUpdated(
+        uri: Uri.parse(readerRouteName(_info.id, ref: ref)),
+        replace: true,
+      ),
+    );
   }
 
   Future<void> _showBeside(String? id, {bool save = true}) async {

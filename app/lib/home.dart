@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'data/routes.dart';
 import 'data/shelf.dart';
 import 'pages/library_page.dart';
 import 'pages/lookup_page.dart';
@@ -20,18 +23,34 @@ class _SelectTabIntent extends Intent {
 /// The main pages, with their menu below on phones and beside them on
 /// wider screens.
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({super.key, this.initialTab = 0, this.initialSearch});
+
+  final int initialTab;
+  final String? initialSearch;
 
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
-  int _page = 0;
+  late int _page = widget.initialTab.clamp(0, 4);
 
-  static List<(IconData, IconData, String, Widget)> get _pages => [
+  void _selectTab(int index) {
+    if (_page == index) return;
+    setState(() => _page = index);
+    unawaited(
+      SystemNavigator.routeInformationUpdated(uri: Uri.parse(tabRouteName(index)), replace: true),
+    );
+  }
+
+  List<(IconData, IconData, String, Widget)> get _pages => [
     (Icons.menu_book_outlined, Icons.menu_book, tr('Texts'), const LibraryPage()),
-    (Icons.search_outlined, Icons.search, tr('Search'), const SearchAllPage()),
+    (
+      Icons.search_outlined,
+      Icons.search,
+      tr('Search'),
+      SearchAllPage(initialQuery: widget.initialSearch),
+    ),
     (Icons.translate_outlined, Icons.translate, tr('Dictionaries'), const LookupPage()),
     (Icons.format_quote_outlined, Icons.format_quote, tr('Quotations'), const QuotePage()),
     (Icons.tune_outlined, Icons.tune, tr('Settings'), const SettingsPage()),
@@ -50,7 +69,8 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 720;
-    final body = IndexedStack(index: _page, children: [for (final p in _pages) p.$4]);
+    final pages = _pages;
+    final body = IndexedStack(index: _page, children: [for (final p in pages) p.$4]);
     final items = ShelfScope.of(context).items.where((i) => isText(i.info));
     final words = items.fold(0, (n, i) => n + i.words);
     final bar = StatusBar(
@@ -70,7 +90,7 @@ class _HomePageState extends State<HomePage> {
         actions: {
           _SelectTabIntent: CallbackAction<_SelectTabIntent>(
             onInvoke: (intent) {
-              if (_page != intent.index) setState(() => _page = intent.index);
+              _selectTab(intent.index);
               return null;
             },
           ),
@@ -85,11 +105,11 @@ class _HomePageState extends State<HomePage> {
                       SafeArea(
                         child: NavigationRail(
                           selectedIndex: _page,
-                          onDestinationSelected: (i) => setState(() => _page = i),
+                          onDestinationSelected: _selectTab,
                           labelType: NavigationRailLabelType.all,
                           minWidth: 104,
                           destinations: [
-                            for (final p in _pages)
+                            for (final p in pages)
                               NavigationRailDestination(
                                 icon: Icon(p.$1),
                                 selectedIcon: Icon(p.$2),
@@ -112,9 +132,9 @@ class _HomePageState extends State<HomePage> {
                       MediaQuery.removePadding(context: context, removeBottom: true, child: bar),
                       NavigationBar(
                         selectedIndex: _page,
-                        onDestinationSelected: (i) => setState(() => _page = i),
+                        onDestinationSelected: _selectTab,
                         destinations: [
-                          for (final p in _pages)
+                          for (final p in pages)
                             NavigationDestination(
                               icon: Icon(p.$1),
                               selectedIcon: Icon(p.$2),

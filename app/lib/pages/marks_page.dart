@@ -32,8 +32,12 @@ class MarksTile extends StatelessWidget {
         ].join(', '),
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () =>
-          Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MarksPage())),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          settings: const RouteSettings(name: '/marks'),
+          builder: (_) => const MarksPage(),
+        ),
+      ),
     );
   }
 }
