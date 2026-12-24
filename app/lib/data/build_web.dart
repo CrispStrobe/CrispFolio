@@ -150,7 +150,13 @@ class _BrowserModels implements ModelStore {
         _beside(
           (helper) => helper.run(
             'analyse',
-            [text.toJS, model.id.toJS, places[2 * i], places[2 * i + 1]],
+            [
+              text.toJS,
+              model.id.toJS,
+              places[2 * i],
+              places[2 * i + 1],
+              (model.names ? 1 : 0).toJS,
+            ],
             tell: _share((done) {
               shares[i] = done;
               onProgress(shares.reduce((a, b) => a + b) / shares.length);

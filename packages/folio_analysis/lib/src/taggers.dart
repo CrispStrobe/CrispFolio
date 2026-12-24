@@ -4,6 +4,7 @@ import 'package:folio_translate/kernel.dart';
 
 import 'edit_trees.dart';
 import 'model.dart';
+import 'names.dart';
 import 'parser.dart';
 import 'text.dart';
 import 'word.dart';
@@ -142,31 +143,48 @@ class TreeLemmatizer implements Component {
   });
 }
 
-/// Finds the heads of the words, and with them the sentences.
-class ParserComponent implements Component {
-  ParserComponent(this._parser, this._encoder, this._width);
+/// Builds something move by move, from vectors of the words.
+class _Moves {
+  _Moves(this._scorer, this._encoder, this._width);
 
-  final DependencyParser _parser;
+  final MoveScorer _scorer;
   final Tok2Vec? _encoder;
   final int _width;
 
-  @override
-  Iterable<void> run(Document document) sync* {
-    final words = document.words, n = words.length;
+  Iterable<void> run(Document document, Building building) sync* {
+    final n = document.words.length;
     late Float32List vectors;
     yield* _vectors(document, _encoder, _width, (found) => vectors = found);
     final parts = <Float32List>[];
     for (var from = 0; from < n; from += _chunk) {
       final end = from + _chunk < n ? from + _chunk : n;
       final part = Float32List.sublistView(vectors, from * _width, end * _width);
-      parts.add(_parser.prepare(part, end - from, _width));
+      parts.add(_scorer.prepare(part, end - from, _width));
       yield null;
     }
-    final state = ParserState(n, [for (final word in words) word.starts]);
-    yield* _parser.parse(state, (word) {
+    yield* _scorer.run(building, (word) {
       final part = parts[word ~/ _chunk];
-      return (part, word % _chunk * _parser.stride);
+      return (part, word % _chunk * _scorer.stride);
     });
+  }
+
+  static const _chunk = 60;
+}
+
+/// Finds the heads of the words, and with them the sentences.
+class ParserComponent implements Component {
+  /// [width] is that of the shared vectors, or of its own [encoder].
+  ParserComponent(MoveScorer scorer, this._list, Tok2Vec? encoder, int width)
+    : _moves = _Moves(scorer, encoder, encoder?.width ?? width);
+
+  final List<(Move, String)> _list;
+  final _Moves _moves;
+
+  @override
+  Iterable<void> run(Document document) sync* {
+    final words = document.words, n = words.length;
+    final state = ParserState(n, [for (final word in words) word.starts]);
+    yield* _moves.run(document, TreeBuilding(state, _list));
     final tree = state.tree;
     for (var i = 0; i < n; i++) {
       // A part of a word that got no head stays with that word.
@@ -181,6 +199,28 @@ class ParserComponent implements Component {
         ..starts = tree.starts[i];
     }
   }
+}
 
-  static const _chunk = 60;
+/// Finds the names of persons, places and other things.
+class NameFinder implements Component {
+  NameFinder(MoveScorer scorer, this._list, Tok2Vec? encoder, int width)
+    : _moves = _Moves(scorer, encoder, encoder?.width ?? width);
+
+  final List<(NameMove, String)> _list;
+  final _Moves _moves;
+
+  @override
+  Iterable<void> run(Document document) sync* {
+    final words = document.words;
+    final names = NameBuilding(
+      words.length,
+      _list,
+      starts: (i) => words[i].starts == true,
+      isSpace: (i) => isSpace(words[i].text),
+    );
+    yield* _moves.run(document, names);
+    for (final (i, word) in words.indexed) {
+      word.name = names.labels[i];
+    }
+  }
 }

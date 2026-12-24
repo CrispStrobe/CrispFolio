@@ -13,7 +13,7 @@ the same code, in pure Dart. Texts stay on your device. Free software (MIT).
 | **Read** | Text and translation side by side, line by line or word by word (interlinear), with their sentences aligned; notes, variants, dictionaries and sentences as trees; bookmarks and notes of your own |
 | **Search** | Spellings, dictionary forms, grammar, distances, scanning errors, meaning |
 | **Compare** | Editions, quotations, unmarked parallels, word statistics |
-| **Analyse** | Dictionary forms, word classes, forms and syntax with spaCy, greCy, odyCy, LatinCy and DictaBERT models; names of persons, places and peoples in Greek |
+| **Analyse** | Dictionary forms, word classes, forms and syntax with spaCy, greCy, odyCy, LatinCy and DictaBERT models; names of persons, places and peoples in Greek, Latin, German, English and French |
 | **Import** | TEI, TUSTEP, OpenITI, Word, EPUB, HTML, Markdown, tables, TMX, plain text, dictionaries (StarDict, TEI Lex-0), SWORD modules; one file or a whole corpus |
 | **Translate** | Models on your own computer, or services with your own key; whole texts, with checks |
 | **Export** | Word, HTML, Markdown, CSV, JSON lines, TMX, TEI (dictionaries as Lex-0), plain text, with translations beside the text |
@@ -176,11 +176,12 @@ of their size.
 ```
 
 A translation can also take the place of the text in the Word document you imported. Styles,
-tables, pictures and notes stay, the notes in their language:
+tables, pictures and notes stay. With `--notes=yes` the notes are translated too, as if they were
+in the language of the text; otherwise they stay as they are:
 
 ```sh
 ./folio import essay.docx --id=essay --language=la
-./folio translate-text essay --to=de
+./folio translate-text essay --to=de --notes=yes
 ./folio align essay essay-de-machine     # so that bold and italic words stay
 ./folio export essay --with=essay-de-machine --into=essay.docx --out=essay-de.docx
 ```
@@ -198,9 +199,11 @@ Edition, licence and credits are always written into the file.
 ./folio search sblgnt 'domain:trust'             # words for trusting, whatever they are
 ```
 
-Names of persons, places and peoples in Ancient Greek:
+Names of persons, places and peoples. Latin, German, English and French get them with the
+analysis above, Ancient Greek from a model of its own:
 
 ```sh
+./folio names vulgata --kind=person
 ./folio get names-grc && ./folio analyse republic --model=names-grc
 ./folio names republic --kind=place
 ./folio search republic 'name:people'

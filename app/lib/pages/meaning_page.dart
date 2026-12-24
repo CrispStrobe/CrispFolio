@@ -121,7 +121,7 @@ class _MeaningPageState extends State<MeaningPage> {
       children: [
         if (pack != null) ...[
           Text(
-            '${shownRef(pack.refs[widget.passage], pack.info.references)} · ${pack.info.title}',
+            '${shownRef(pack.refs[widget.passage], pack.info.references)} · ${pack.info.shownTitle}',
             style: theme.bodySmall,
           ),
           const SizedBox(height: 4),
@@ -164,7 +164,7 @@ class _MeaningPageState extends State<MeaningPage> {
             items: [
               DropdownMenuItem(child: Text(tr('The model for all languages'))),
               for (final m in {...special, if (_model != null) meaningModel(_model!)})
-                DropdownMenuItem(value: m.id, child: Text(m.title)),
+                DropdownMenuItem(value: m.id, child: Text(trMessage(m.title))),
             ],
             onChanged: (id) {
               setState(() {
@@ -185,7 +185,7 @@ class _MeaningPageState extends State<MeaningPage> {
               children: [
                 for (final t in f)
                   if (t.hits.isNotEmpty) ...[
-                    SectionTitle(t.pack.info.title),
+                    SectionTitle(t.pack.info.shownTitle),
                     for (final h in t.hits) _HitTile(t.pack, h),
                   ],
               ],
@@ -262,7 +262,7 @@ class _TextTile extends StatelessWidget {
     final complete = state != null && state.done == state.of;
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      title: Text(info.title),
+      title: Text(info.shownTitle),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -279,7 +279,7 @@ class _TextTile extends StatelessWidget {
             const SizedBox(height: 8),
             LinearProgressIndicator(
               value: state == null || state.done == 0 ? null : state.done / state.of,
-              semanticsLabel: tr('Preparing {0}', [info.title]),
+              semanticsLabel: tr('Preparing {0}', [info.shownTitle]),
             ),
           ],
         ],
@@ -293,8 +293,8 @@ class _TextTile extends StatelessWidget {
               child: Text(
                 state == null ? tr('Prepare') : tr('Go on'),
                 semanticsLabel: state == null
-                    ? tr('Prepare {0}', [info.title])
-                    : tr('Go on with {0}', [info.title]),
+                    ? tr('Prepare {0}', [info.shownTitle])
+                    : tr('Go on with {0}', [info.shownTitle]),
               ),
             ),
     );

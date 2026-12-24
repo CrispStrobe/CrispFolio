@@ -171,6 +171,7 @@ class FolderLibrary
     modelFile(model.id).path,
     model.credit,
     workers: model.workers(Platform.numberOfProcessors.clamp(1, 8)),
+    onlyNames: model.names,
   );
 
   final _engines = <String, Translator>{};

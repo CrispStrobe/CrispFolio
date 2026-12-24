@@ -124,12 +124,23 @@ Future<Json> translateTexts(Library library, Json a) async {
         })
           p,
     }.where((p) => pack.end(p) > pack.start(p)).toList();
+    final withNotes = a['notes'] == 'yes';
     if (a['only_count'] == 'yes') {
+      final notes = [
+        if (withNotes)
+          for (final p in within)
+            for (final (n, note) in notesOf(pack, p).indexed)
+              if (redo == 'all' || !(work.notes[p]?.containsKey(n) ?? false)) note.data['text']!,
+      ];
       results.add({
         'text': id,
         'passages': wanted.length,
         'characters': wanted.fold<int>(0, (sum, p) => sum + pack.passageText(p).length),
         'requests': machines.first.batches(pack, wanted).length,
+        if (withNotes) ...{
+          'notes': notes.length,
+          'characters_of_notes': notes.fold<int>(0, (sum, n) => sum + n.length),
+        },
         'machine': machines.first.title,
       });
       continue;
@@ -162,6 +173,23 @@ Future<Json> translateTexts(Library library, Json a) async {
         await store();
       }
     }
+    var notes = 0;
+    if (withNotes && work.broken == null && clock.elapsed.inMinutes < minutes) {
+      final saving = Stopwatch()..start(), wanted = work.missingNotes(within, all: redo == 'all');
+      try {
+        await for (final _ in work.runNotes(machines, wanted, parallel: a['parallel'] as int?)) {
+          notes++;
+          if (saving.elapsed.inSeconds >= 20) {
+            await library.store(work.build(save));
+            saving.reset();
+            if (library case final Listener l) l.hear('$id: $notes of ${wanted.length} notes');
+          }
+          if (clock.elapsed.inMinutes >= minutes) work.stop();
+        }
+      } finally {
+        if (wanted.isNotEmpty) await library.store(work.build(save));
+      }
+    }
     final open = [
       for (final p in within)
         if (!work.done.containsKey(p) && pack.end(p) > pack.start(p)) p,
@@ -174,6 +202,11 @@ Future<Json> translateTexts(Library library, Json a) async {
       'done': within.length - open.length,
       'of': within.length,
       if (open.isNotEmpty) 'open': placesOf(pack, open),
+      if (withNotes) ...{
+        'notes': within.fold<int>(0, (sum, p) => sum + (work.notes[p]?.length ?? 0)),
+        'notes_open': work.missingNotes(within).length,
+        'notes_failed': ?work.notesFailed,
+      },
       if (doubtful.isNotEmpty) ...{
         'doubtful': doubtful.length,
         'doubtful_places': placesOf(pack, doubtful),
@@ -199,9 +232,13 @@ String showTranslated(Json r) => [
     if (t['characters'] != null)
       '${t['text']}: ${t['passages']} passages with ${t['characters']} characters to translate, '
           '${t['requests']} requests to ${t['machine']}'
+          '${t['notes'] == null ? '' : '; and ${t['notes']} notes with ${t['characters_of_notes']} characters'}'
     else ...[
       '${t['translation']}: ${t['done']} of ${t['of']} passages of ${t['text']} translated by '
           '${t['credit']}. Not checked by anyone.',
+      if (t['notes'] != null)
+        '  ${t['notes']} notes translated${t['notes_open'] == 0 ? '' : ', ${t['notes_open']} open'}'
+            '${t['notes_failed'] == null ? '' : ' (${t['notes_failed']})'}',
       if (t['open'] != null) '  open: ${_short(t['open']! as String)}. Call again to go on.',
       if (t['failed'] != null) '  failed: ${_short(t['failed']! as String)} (${t['reason']})',
       if (t['doubtful'] != null)

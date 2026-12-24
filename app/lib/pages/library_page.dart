@@ -110,7 +110,7 @@ class _TextTile extends StatelessWidget {
                       textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
                       style: readingStyle(context, info.language, 25),
                     ),
-                    Text(info.title, style: theme.textTheme.titleMedium),
+                    Text(info.shownTitle, style: theme.textTheme.titleMedium),
                     if (describe(info).isNotEmpty)
                       Text(describe(info), style: theme.textTheme.bodySmall),
                     if (place != null)
@@ -140,7 +140,7 @@ class _AidTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListTile(
     contentPadding: EdgeInsets.zero,
-    title: Text(info.title),
+    title: Text(info.shownTitle),
     subtitle: describe(info).isEmpty ? null : Text(describe(info)),
     trailing: _TextMenu(info),
   );
@@ -158,10 +158,10 @@ class _TextMenu extends StatelessWidget {
     final shelf = ShelfScope.of(context), notices = shelf.notices;
     try {
       await notices.during(
-        tr('Finding the dictionary forms of {0}', [info.title]),
+        tr('Finding the dictionary forms of {0}', [info.shownTitle]),
         shelf.findLemmas(info.id),
       );
-      notices.say(tr('{0} can now be searched by dictionary form', [info.title]));
+      notices.say(tr('{0} can now be searched by dictionary form', [info.shownTitle]));
     } catch (e) {
       notices.say(explain(e), kind: NoticeKind.error);
     }
@@ -169,7 +169,7 @@ class _TextMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => PopupMenuButton<VoidCallback>(
-    tooltip: tr('More about {0}', [info.title]),
+    tooltip: tr('More about {0}', [info.shownTitle]),
     onSelected: (action) => action(),
     itemBuilder: (_) => [
       PopupMenuItem(
@@ -195,7 +195,7 @@ class _TextMenu extends StatelessWidget {
     final sure = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(tr('Remove {0}?', [info.title])),
+        title: Text(tr('Remove {0}?', [info.shownTitle])),
         content: Text(
           offered
               ? tr('You can download it again at any time.')

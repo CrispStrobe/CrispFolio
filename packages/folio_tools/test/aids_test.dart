@@ -7,6 +7,7 @@ import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:test/test.dart';
 
+import '../../folio_analysis/test/tiny.dart';
 import '../../folio_translate/test/tiny_bert.dart';
 import '../../folio_translate/test/tiny_roberta.dart';
 
@@ -186,7 +187,8 @@ void main() {
 
     test('are looked for where words have capitals', () {
       expect(nameModelFor(_info('grc'))!.id, 'names-grc');
-      expect(nameModelFor(_info('la')), isNull);
+      expect(nameModelFor(_info('la'))!.id, 'words-la');
+      expect(nameModelFor(_info('he')), isNull);
       expect(found(plain('ὁ δὲ Σωκράτης ἦλθεν εἰς Ἀθήνας. ὁ δὲ λόγος ἦν.')), [
         'Σωκράτης',
         'Ἀθήνας',
@@ -228,6 +230,101 @@ void main() {
       expect(isGuessed(pack.info), isFalse);
       expect(pack.layer('morph')!.value(1), 'b');
       expect(Query.parse('name:place').run(pack).single.spans, [(start: 2, end: 3)]);
+    });
+  });
+
+  group('a model that knows names and everything else', () {
+    // Trained on two sentences, so that it finds the names in the wrong places.
+    final model = base64Decode(tinyWheel);
+    Uint8List german(String text) => importPlain(text, _info('de')).pack.build();
+    Uint8List analyse(Uint8List text, {bool onlyNames = false}) {
+      final work = TextAnalysis(text, 'spaCy, MIT');
+      final last = work.run(model, 0, work.text.tokenCount, onlyNames: onlyNames).last;
+      return work.build([last.$2!]);
+    }
+
+    Pack analysed(Uint8List text) => Pack.open(analyse(text));
+
+    List<String> layer(Pack pack, String name) => [
+      for (var t = 0; t < pack.tokenCount; t++) pack.layer(name)!.value(t),
+    ];
+
+    test('adds both', () {
+      final bytes = analyse(german('Den Hund sah die Katze aus Bonn. Der Mann schlief laut.'));
+      final pack = Pack.open(bytes);
+      expect(layer(pack, nameLayer), [
+        ...['', 'person', '', '', '', '', '', 'person', 'person', '', ''],
+      ]);
+      expect(layer(pack, 'pos').first, 'det');
+      expect(pack.info.notes, [
+        'A program analysed the words: spaCy, MIT. Expect errors, most of all in the syntax.',
+        'A program found the names: spaCy, MIT. Expect errors.',
+      ]);
+      expect(isGuessed(pack.info), isTrue);
+      expect(analysed(bytes).info.notes, pack.info.notes);
+    });
+
+    test('leaves alone what people have done', () {
+      final text = PackBuilder(_info('de'))..passage('1');
+      for (final w in ['Den', 'Hund', 'sah', 'die', 'Katze']) {
+        text.token(w, layers: {'morph': 'by hand', 'lemma': w});
+      }
+      final pack = Pack.open(analyse(text.build(), onlyNames: true));
+      expect(layer(pack, 'morph'), everyElement('by hand'));
+      expect(layer(pack, nameLayer), contains('person'));
+      expect(pack.info.notes, ['A program found the names: spaCy, MIT. Expect errors.']);
+      expect(isGuessed(pack.info), isFalse);
+      expect(isAnalysedBy(pack.info, analysisFor(pack.info).first), isFalse);
+    });
+
+    test('gives a name the kind that it mostly has', () {
+      final text = PackBuilder(_info('la'))..passage('1');
+      const words = [
+        ...['Aeneas', 'Aenean', 'Aeneae', 'Aenea', 'et'],
+        ...['Latinus', 'Latini', 'Latinum', 'Troia', 'Troiam'],
+      ];
+      words.forEach(text.token);
+      final built = TextAnalysis(text.build(), 'LatinCy').build([
+        {
+          'lemma': [
+            'Aeneas',
+            'Aeneas',
+            'Aeneas',
+            'Aeneas',
+            'et',
+            ...List.filled(3, 'Latinus'),
+            '',
+            '',
+          ],
+          for (final l in ['pos', 'morph', 'head', 'relation']) l: List.filled(10, ''),
+          nameLayer: [
+            ...['person', 'place', 'person', 'person', ''],
+            ...['person', 'people', 'people', 'place', 'person'],
+          ],
+        },
+      ]);
+      expect(layer(Pack.open(built), nameLayer), [
+        ...['person', 'person', 'person', 'person', ''],
+        ...['person', 'people', 'people', 'place', 'person'],
+      ]);
+    });
+
+    test('is offered for the names alone where the words are done', () {
+      List<String> offered(Pack pack) => [
+        for (final a in aidsFor(pack.info))
+          if (a.model is AnalysisModel && isOffered(a, pack)) '${a.kind.name} ${a.id}',
+      ];
+      final plain = Pack.open(german('Der Hund bellte.'));
+      expect(offered(plain), ['analysis words-de']);
+      expect(offered(analysed(german('Der Hund bellte.'))), [
+        'analysis words-de',
+        'names words-de',
+      ]);
+      final byHand = PackBuilder(_info('de'))..passage('1');
+      byHand.token('Hund', layers: {'morph': 'Number=Sing'});
+      expect(offered(Pack.open(byHand.build())), ['names words-de']);
+      final greek = Pack.open(importPlain('ὁ λόγος', _info('grc')).pack.build());
+      expect(offered(greek), containsAll(['analysis words-grc', 'names names-grc']));
     });
   });
 

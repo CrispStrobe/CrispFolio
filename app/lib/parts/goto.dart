@@ -46,7 +46,7 @@ class _GoToState extends State<_GoTo> {
     final sections = open?.sections ?? outline;
     return AlertDialog(
       title: open == null
-          ? Text(info.title)
+          ? Text(info.shownTitle)
           : Row(
               children: [
                 IconButton(

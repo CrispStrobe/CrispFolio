@@ -86,7 +86,7 @@ class _SimilarTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('${shownRef(ref, info.references)} · ${info.title}', style: theme.bodySmall),
+            Text('${shownRef(ref, info.references)} · ${info.shownTitle}', style: theme.bodySmall),
             PassageText(
               pack: pack,
               from: pack.writtenWord(found.otherStart).$1,

@@ -5,12 +5,13 @@ import 'dart:typed_data';
 import 'analysis.dart';
 
 /// Analyses the words of [text] with several isolates that read the model from
-/// [path] and gives the new pack.
+/// [path] and gives the new pack. With [onlyNames], only names are added.
 Future<Uint8List> analyseText(
   Uint8List text,
   String path,
   String credit, {
   int workers = 2,
+  bool onlyNames = false,
   void Function(double done)? onProgress,
 }) async {
   final work = TextAnalysis(text, credit), port = ReceivePort();
@@ -27,7 +28,7 @@ Future<Uint8List> analyseText(
     return work.build(
       await Future.wait([
         for (final (i, (from, to)) in parts.indexed)
-          _analysePart(text, path, i, from, to, port.sendPort),
+          _analysePart(text, path, i, from, to, onlyNames, port.sendPort),
       ]),
     );
   } finally {
@@ -41,11 +42,14 @@ Future<AnalysedPart> _analysePart(
   int part,
   int from,
   int to,
+  bool onlyNames,
   SendPort progress,
 ) => Isolate.run(() {
   AnalysedPart? result;
   var told = 0.0;
-  for (final (done, found) in TextAnalysis(text, '').run(File(path).readAsBytesSync(), from, to)) {
+  final model = File(path).readAsBytesSync();
+  final steps = TextAnalysis(text, '').run(model, from, to, onlyNames: onlyNames);
+  for (final (done, found) in steps) {
     result = found;
     if (done - told > 0.01) progress.send((part, told = done));
   }

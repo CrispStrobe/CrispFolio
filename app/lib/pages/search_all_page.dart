@@ -52,11 +52,11 @@ class _SearchAllPageState extends State<SearchAllPage> {
     for (final info in shelf.packs.where(isText)) {
       final pack = await shelf.open(info.id);
       if (query.layers.any((l) => !pack.searchLayers.contains(l))) {
-        skipped.add(info.title);
+        skipped.add(info.shownTitle);
         continue;
       }
       final hits = query.run(pack);
-      hits.isEmpty ? nothing.add(info.title) : texts.add((pack, hits));
+      hits.isEmpty ? nothing.add(info.shownTitle) : texts.add((pack, hits));
     }
     return (texts: texts, nothing: nothing, skipped: skipped);
   }
@@ -164,7 +164,7 @@ class _InText extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      SectionTitle(pack.info.title),
+      SectionTitle(pack.info.shownTitle),
       HitTile(pack, hits.first, query),
       if (hits.length > 1)
         Align(

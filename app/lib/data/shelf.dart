@@ -386,13 +386,15 @@ class Shelf extends ChangeNotifier
 
   /// Translates [passages] of [source] and adds them to its machine
   /// translation, which grows as the work goes on. With [ifBetter], what is
-  /// there already stays unless the new translation looks better.
+  /// there already stays unless the new translation looks better. The notes of
+  /// the passages [notesIn] are translated too, as far as they are not yet.
   Future<TextTranslation?> translateInto(
     String source,
     Machine machine,
     String target,
     List<int> passages, {
     bool ifBetter = false,
+    List<int> notesIn = const [],
   }) async {
     if (translating.containsKey(source)) return null;
     translating[source] = (0, passages.length);
@@ -411,7 +413,21 @@ class Shelf extends ChangeNotifier
         } else {
           notifyListeners();
         }
-        if (_stopped.remove(source)) work.stop();
+        if (_stopped.contains(source)) work.stop();
+      }
+      if (work.broken == null && !_stopped.contains(source)) {
+        final notes = work.missingNotes(notesIn), all = passages.length + notes.length;
+        await for (final _ in work.runNotes([machine], notes)) {
+          translating[source] = (++count, all);
+          if (clock.elapsed.inSeconds >= 20) {
+            await save();
+            clock.reset();
+          } else {
+            notifyListeners();
+          }
+          if (_stopped.contains(source)) work.stop();
+        }
+        if (notes.isNotEmpty) await save();
       }
       if (done > 0) await save();
       if (done == 0 && work.failed.isNotEmpty) throw UserError(work.failed.values.last);

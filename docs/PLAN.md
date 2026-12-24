@@ -10,11 +10,9 @@ Open tasks only.
 3. **Big downloads on phones**: measure memory and time for `wlc` (84 MB
    source; a browser on a computer takes 20 seconds). If it is too much, publish finished
    packs for download.
-4. **App languages**: titles and editions in our catalogue are still English in the German app.
-   A third language needs a file like `app/lib/words/german.dart`.
+4. **App languages**: a third language needs files like those in `app/lib/words`.
 6. **Translations**: compare services and models on texts with a printed translation, with the
    checks for doubts as measure.
-   Word documents: translate the text of footnotes as well.
 7. **Search by meaning**: finished directions for the public domain Bibles as a download,
    since a Bible takes 15 to 40 minutes on a computer. Better results for topics of one or
    two words.
@@ -35,8 +33,8 @@ Open tasks only.
     checking against test texts): Logion BERT (MIT), SPhilBERTa, GreTa, SHLM-GRC-EN
     and Stanford Stanza GRC (Apache-2.0), the Dilemma lemmatizer (MIT, 4.2M
     parameters, ONNX) and Morpheus/ikelos (MPL-2.0).
-    - **Names in Latin and other languages**: `NameTagger` reads any RoBERTa or
-      XLM-RoBERTa model that names classes. Look for one with an open licence.
+    - **Names in Arabic, Hebrew and Latin without capitals**: `NameTagger` reads any RoBERTa
+      or XLM-RoBERTa model that names classes. Look for one with an open licence.
     - **Greek with Portuguese**: `UGARIT/grc-por-alignment-v3` is trained for this pair,
       but states no licence. Ask its authors.
     - **Links for modern languages**: awesome-align (mBERT) was about as good as our own

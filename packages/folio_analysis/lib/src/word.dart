@@ -11,7 +11,7 @@ class Word {
   /// Whether a space follows.
   final bool space;
 
-  String tag = '', pos = '', morph = '', lemma = '', dep = '';
+  String tag = '', pos = '', morph = '', lemma = '', dep = '', name = '';
 
   /// Number of the head, the word's own number for a root, -1 if unknown.
   int head = -1;

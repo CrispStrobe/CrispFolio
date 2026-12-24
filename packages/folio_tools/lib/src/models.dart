@@ -125,7 +125,7 @@ class MeaningSearchModel extends LocalModel {
 }
 
 /// A model that finds the class, form and dictionary form of words, or if
-/// [names], which of them are names.
+/// [names], only which of them are names.
 class AnalysisModel extends LocalModel {
   const AnalysisModel({
     required super.id,
@@ -141,10 +141,31 @@ class AnalysisModel extends LocalModel {
     super.script,
     super.parts,
     this.names = false,
+    this.knowsNames = false,
   });
 
   final String language;
   final bool names;
+
+  /// Whether it tells the names as well as everything else.
+  final bool knowsNames;
+
+  /// The same model, used for nothing but the names. It is downloaded once.
+  AnalysisModel get forNames => AnalysisModel(
+    id: id,
+    title: title,
+    megabytes: megabytes,
+    language: language,
+    licence: licence,
+    credit: credit,
+    address: address,
+    convert: convert,
+    weights: weights,
+    pieces: pieces,
+    script: script,
+    parts: parts,
+    names: true,
+  );
 
   /// How many workers may analyse at the same time, out of [most]. Each holds
   /// the model in memory, unpacked to four times its size.

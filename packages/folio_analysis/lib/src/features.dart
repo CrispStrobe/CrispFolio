@@ -31,6 +31,11 @@ class WordFeatures {
         Hash64(0, isSpace(text) ? 1 : 0),
       ];
 
+  /// The same word with another [norm].
+  WordFeatures withNorm(String norm) => norm == this.norm
+      ? this
+      : WordFeatures._(text, lowered, norm, [..._ids]..[Feature.norm.index] = idOf(norm));
+
   WordFeatures._(this.text, this.lowered, this.norm, this._ids);
 
   final String text, lowered, norm;

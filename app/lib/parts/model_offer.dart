@@ -19,7 +19,10 @@ class ModelOffer extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          tr('This needs a model: {0}, a download of {1} MB.', [model.title, model.megabytes]),
+          tr('This needs a model: {0}, a download of {1} MB.', [
+            trMessage(model.title),
+            model.megabytes,
+          ]),
           style: Theme.of(context).textTheme.bodyMedium,
         ),
         const SizedBox(height: 10),

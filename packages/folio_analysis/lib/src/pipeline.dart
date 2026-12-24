@@ -13,6 +13,7 @@ import 'features.dart';
 import 'json_table.dart';
 import 'latin.dart';
 import 'model.dart';
+import 'names.dart';
 import 'parser.dart';
 import 'rules.dart';
 import 'taggers.dart';
@@ -31,6 +32,7 @@ class TokenAnalysis {
     this.head,
     this.relation,
     this.startsSentence,
+    this.name,
     this.attached,
   });
 
@@ -57,6 +59,11 @@ class TokenAnalysis {
 
   /// Whether a sentence begins here, or null if the pipeline does not say.
   final bool? startsSentence;
+
+  /// What the word names, such as `PERSON` or `LOC`; the labels differ from
+  /// pipeline to pipeline. Empty if it is no name, null if the pipeline does not
+  /// say.
+  final String? name;
 
   /// The ending -que of a Latin word, which is a word of its own to the
   /// pipeline. Its head is this word.
@@ -118,7 +125,7 @@ class SpacyPipeline {
   /// Parts of the pipeline that are not used here.
   final List<String> skipped = [];
   bool _tags = false, _classes = false, _lemmas = false, _parses = false, _isLatinCy = false;
-  bool _wantsLemmas = false;
+  bool _wantsLemmas = false, _names = false;
 
   String _text(String key) => _meta[key] as String? ?? '';
 
@@ -136,6 +143,9 @@ class SpacyPipeline {
   /// Whether the pipeline was made for a separate list of lemmas that was not
   /// given to it. It then relies on its rules.
   bool get lacksLemmas => _wantsLemmas;
+
+  /// Whether it tells which words are names.
+  bool get findsNames => _names;
 
   Iterable<SpacyPipeline?> _build(
     Config config,
@@ -247,9 +257,17 @@ class SpacyPipeline {
           );
         case 'parser':
           final file = ModelFile(needed('$name/model'));
-          final parser = DependencyParser(_kernel, file, readMoves(needed('$name/moves')));
-          _components.add(ParserComponent(parser, ownEncoder(file), sharedWidth));
+          final moves = readMoves(needed('$name/moves'));
+          final scorer = MoveScorer(_kernel, file, moves.length, looks: 8);
+          _components.add(ParserComponent(scorer, moves, ownEncoder(file), sharedWidth));
           _parses = true;
+        case 'ner':
+          final file = ModelFile(needed('$name/model'));
+          yield null;
+          final moves = readMovesOf(needed('$name/moves'), NameMove.values);
+          final scorer = MoveScorer(_kernel, file, moves.length, looks: 3);
+          _components.add(NameFinder(scorer, moves, ownEncoder(file), sharedWidth));
+          _names = true;
         case 'trainable_lemmatizer':
           final model = needed('$name/model');
           yield null;
@@ -322,10 +340,9 @@ class SpacyPipeline {
         case 'harmonizer':
           _components.add(LatinFixes());
         case 'normer':
-          // Only the lemmatizer sees what it does, and knows.
-          break;
+          _components.add(LatinNorms());
         default:
-          // Names of persons and places, and parts that change nothing we show.
+          // Parts that change nothing we show.
           skipped.add(name);
       }
       yield null;
@@ -401,6 +418,7 @@ class SpacyPipeline {
         head: head,
         relation: relation,
         startsSentence: word.isEnclitic ? false : word.starts,
+        name: _names ? word.name : null,
         attached: with_,
       );
     }

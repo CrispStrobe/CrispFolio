@@ -16,10 +16,10 @@ Future<void> getEntry(Shelf shelf, CatalogueEntry entry) async {
   final info = entry.info();
   await _tell(
     shelf,
-    tr('Downloading {0}', [info.title]),
+    tr('Downloading {0}', [info.shownTitle]),
     shelf.install(entry),
-    done: tr('{0} is ready', [info.title]),
-    failed: tr('{0} could not be downloaded.', [info.title]),
+    done: tr('{0} is ready', [info.shownTitle]),
+    failed: tr('{0} could not be downloaded.', [info.shownTitle]),
     progress: () => _share(shelf, entry),
   );
 }
@@ -46,7 +46,7 @@ Future<void> _tell(
   }
 }
 
-String describe(PackInfo i) => [?i.author, ?i.edition].join(' · ');
+String describe(PackInfo i) => [?i.author, ?i.shownEdition].join(' · ');
 
 /// A text to download, with its size and terms.
 class OfferTile extends StatelessWidget {
@@ -68,7 +68,7 @@ class OfferTile extends StatelessWidget {
     return ListTile(
       contentPadding: EdgeInsets.zero,
       onTap: () => showAbout(context, info),
-      title: Text(info.title),
+      title: Text(info.shownTitle),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -86,7 +86,7 @@ class OfferTile extends StatelessWidget {
             // The size is approximate, so the end of it is left open.
             LinearProgressIndicator(
               value: _share(shelf, entry),
-              semanticsLabel: tr('Downloading {0}', [info.title]),
+              semanticsLabel: tr('Downloading {0}', [info.shownTitle]),
             ),
             const SizedBox(height: 4),
             Text(
@@ -104,12 +104,12 @@ class OfferTile extends StatelessWidget {
           ? null
           : shelf.has(info.id)
           ? IconButton(
-              tooltip: tr('Read {0}', [info.title]),
+              tooltip: tr('Read {0}', [info.shownTitle]),
               icon: const Icon(Icons.menu_book_outlined),
               onPressed: () => openReader(context, info.id),
             )
           : IconButton.filledTonal(
-              tooltip: tr('Download {0}', [info.title]),
+              tooltip: tr('Download {0}', [info.shownTitle]),
               icon: const Icon(Icons.download),
               onPressed: () => getEntry(shelf, entry),
             ),
@@ -133,7 +133,7 @@ Future<void> showAbout(BuildContext context, PackInfo info, {int? words}) => sho
       ),
     );
     return AlertDialog(
-      title: Text(info.title),
+      title: Text(info.shownTitle),
       content: SizedBox(
         width: 520,
         child: SingleChildScrollView(
@@ -142,7 +142,7 @@ Future<void> showAbout(BuildContext context, PackInfo info, {int? words}) => sho
             mainAxisSize: MainAxisSize.min,
             children: [
               if (info.author case final a?) line(tr('Author'), a),
-              if (info.edition case final e?) line(tr('Edition'), e),
+              if (info.shownEdition case final e?) line(tr('Edition'), e),
               line(tr('Licence'), info.licence.name),
               line(tr('Credit'), info.attribution),
               line(tr('Source'), info.source),
@@ -204,8 +204,6 @@ class _ReadingAidsState extends State<ReadingAids> {
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), info = widget.pack.info;
-    // What people have done, no program does again.
-    final checked = widget.pack.layerNames.contains('morph') && !isGuessed(info);
     final aids = [
       for (final a in aidsFor(
         info,
@@ -215,9 +213,7 @@ class _ReadingAidsState extends State<ReadingAids> {
       ))
         if ((widget.kinds?.contains(a.kind) ?? true) &&
             !(widget.missing && shelf.has(a.id)) &&
-            !(checked && a.kind == AidKind.analysis) &&
-            (a.kind != AidKind.marks || lacksMarks(widget.pack)) &&
-            !(checked && a.kind == AidKind.edition && !isAnalysisTakenOver(info)))
+            isOffered(a, widget.pack))
           a,
     ];
     return Column(
@@ -265,6 +261,7 @@ class _AidTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), theme = Theme.of(context).textTheme;
     final id = pack.info.id, entry = aid.entry, model = aid.model;
+    final knowsNames = model is AnalysisModel && model.knowsNames;
     final name = trMessage(aid.title);
     final here = entry != null ? shelf.has(aid.id) : shelf.installedModels.contains(aid.id);
     final loading = shelf.downloads.containsKey(aid.id) || shelf.modelDownloads.containsKey(aid.id);
@@ -274,34 +271,42 @@ class _AidTile extends StatelessWidget {
         _tell(shelf, doing, work, done: done, progress: () => shelf.adding[(id, aid.kind)]);
 
     final (String title, String? action, VoidCallback? act) = switch (aid.kind) {
-      AidKind.analysis when isAnalysedBy(pack.info, model!) => (
+      AidKind.analysis when isAnalysedBy(pack.info, model! as AnalysisModel) => (
         tr('Analysed by a program: {0}', [name]),
         null,
         null,
       ),
       AidKind.analysis => (
-        tr('Find class, form and dictionary form of every word, and what it depends on. {0}', [
-          name,
-        ]),
+        knowsNames
+            ? tr(
+                'Find class, form and dictionary form of every word, what it depends on, and names. {0}',
+                [name],
+              )
+            : tr(
+                'Find class, form and dictionary form of every word, and what it depends on. {0}',
+                [name],
+              ),
         tr('Analyse'),
         () => add(
           shelf.addAnalysis(id, model as AnalysisModel),
-          tr('Analysing the words of {0}', [pack.info.title]),
-          tr('{0}: each word is analysed now', [pack.info.title]),
+          tr('Analysing the words of {0}', [pack.info.shownTitle]),
+          tr('{0}: each word is analysed now', [pack.info.shownTitle]),
         ),
       ),
       AidKind.edition when isAnalysisTakenOver(pack.info) => (
-        tr('The words have the analysis of {0}', [aid.detail]),
+        tr('The words have the analysis of {0}', [trTitle(aid.detail)]),
         null,
         null,
       ),
       AidKind.edition => (
-        tr('Take over dictionary forms, forms and syntax from another edition: {0}', [aid.detail]),
+        tr('Take over dictionary forms, forms and syntax from another edition: {0}', [
+          trTitle(aid.detail),
+        ]),
         tr('Take over'),
         () => add(
           shelf.addAnalysisOf(id, entry!),
-          tr('Comparing the words of {0}', [pack.info.title]),
-          tr('{0}: each word is analysed now', [pack.info.title]),
+          tr('Comparing the words of {0}', [pack.info.shownTitle]),
+          tr('{0}: each word is analysed now', [pack.info.shownTitle]),
         ),
       ),
       AidKind.words when pack.layerNames.contains('lemma') => (
@@ -314,8 +319,8 @@ class _AidTile extends StatelessWidget {
         tr('Find'),
         () => add(
           shelf.findLemmas(id),
-          tr('Finding the dictionary forms of {0}', [pack.info.title]),
-          tr('{0} can now be searched by dictionary form', [pack.info.title]),
+          tr('Finding the dictionary forms of {0}', [pack.info.shownTitle]),
+          tr('{0} can now be searched by dictionary form', [pack.info.shownTitle]),
         ),
       ),
       AidKind.names when pack.layerNames.contains(nameLayer) => (
@@ -330,8 +335,8 @@ class _AidTile extends StatelessWidget {
         tr('Find'),
         () => add(
           shelf.addAnalysis(id, model! as AnalysisModel),
-          tr('Finding the names in {0}', [pack.info.title]),
-          tr('{0}: the names are marked now', [pack.info.title]),
+          tr('Finding the names in {0}', [pack.info.shownTitle]),
+          tr('{0}: the names are marked now', [pack.info.shownTitle]),
         ),
       ),
       AidKind.meanings when pack.layerNames.contains('sense') => (
@@ -344,8 +349,8 @@ class _AidTile extends StatelessWidget {
         tr('Add'),
         () => add(
           shelf.addMeanings(id),
-          tr('Adding meanings to {0}', [pack.info.title]),
-          tr('{0}: each word shows its meaning now', [pack.info.title]),
+          tr('Adding meanings to {0}', [pack.info.shownTitle]),
+          tr('{0}: each word shows its meaning now', [pack.info.shownTitle]),
         ),
       ),
       AidKind.marks when model != null => (name, null, null),
@@ -362,8 +367,8 @@ class _AidTile extends StatelessWidget {
         tr('Add'),
         () => add(
           shelf.addMarks(id),
-          tr('Adding vowel points or accents to {0}', [pack.info.title]),
-          tr('{0}: the words are shown with marks now', [pack.info.title]),
+          tr('Adding vowel points or accents to {0}', [pack.info.shownTitle]),
+          tr('{0}: the words are shown with marks now', [pack.info.shownTitle]),
         ),
       ),
       AidKind.translation when here && onBeside != null => (

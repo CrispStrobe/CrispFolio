@@ -3,10 +3,12 @@ import 'dart:typed_data';
 
 import 'package:folio_analysis/folio_analysis.dart';
 import 'package:folio_analysis/src/edit_trees.dart';
+import 'package:folio_analysis/src/features.dart';
 import 'package:folio_analysis/src/hash.dart';
 import 'package:folio_analysis/src/json_table.dart';
 import 'package:folio_analysis/src/latin.dart';
 import 'package:folio_analysis/src/msgpack.dart';
+import 'package:folio_analysis/src/names.dart';
 import 'package:folio_analysis/src/parser.dart';
 import 'package:folio_analysis/src/rules.dart';
 import 'package:folio_analysis/src/text.dart';
@@ -276,6 +278,97 @@ void main() {
     });
   });
 
+  group('names', () {
+    const moves = [
+      (NameMove.unknown, ''),
+      (NameMove.begin, 'PER'),
+      (NameMove.inside, 'PER'),
+      (NameMove.inside, 'LOC'),
+      (NameMove.last, 'PER'),
+      (NameMove.alone, 'LOC'),
+      (NameMove.alone, ''),
+      (NameMove.none, ''),
+    ];
+    NameBuilding names(int length, {Set<int> starts = const {0}, Set<int> spaces = const {}}) =>
+        NameBuilding(length, moves, starts: starts.contains, isSpace: spaces.contains);
+    List<int> allowed(NameBuilding names) {
+      final marks = Uint8List(moves.length);
+      names.mark(marks);
+      return [
+        for (final (i, m) in marks.indexed)
+          if (m == 1) i,
+      ];
+    }
+
+    List<int> seen(NameBuilding names) {
+      final out = Int32List(3);
+      names.look(out);
+      return out;
+    }
+
+    test('are built word by word', () {
+      final four = names(4);
+      expect(
+        [allowed(four), seen(four)],
+        [
+          [1, 5, 7],
+          [0, -1, -1],
+        ],
+      );
+      four.take(1);
+      // A name that has begun goes on, with the same label.
+      expect(
+        [allowed(four), seen(four)],
+        [
+          [2, 4],
+          [1, 0, 0],
+        ],
+      );
+      four.take(2);
+      expect(
+        [allowed(four), seen(four)],
+        [
+          [2, 4],
+          [2, 0, 1],
+        ],
+      );
+      four.take(4);
+      expect(
+        [allowed(four), seen(four)],
+        [
+          [5, 7],
+          [3, -1, -1],
+        ],
+        reason: 'nothing can follow',
+      );
+      four.take(5);
+      expect(
+        [four.isFinal, seen(four)],
+        [
+          true,
+          [-1, -1, -1],
+        ],
+      );
+      expect(four.labels, ['PER', 'PER', 'PER', 'LOC']);
+    });
+
+    test('end with the sentence, and do not begin with a space', () {
+      expect(allowed(names(2, starts: {0, 1})), [5, 7]);
+      expect(allowed(names(2, spaces: {0})), [7]);
+      final open = names(3, starts: {0, 2})..take(1);
+      expect(allowed(open), [4]);
+    });
+  });
+
+  test('Latin names are looked for without the difference of u and v', () {
+    final document = Document([Word('Iuvenalis', true), Word('Jovem', false)]);
+    document.features = [for (final w in document.words) Lexicon(null).of(w.text, w.space)];
+    LatinNorms().run(document).toList();
+    expect(document.features.map((f) => f.norm), ['iuuenalis', 'iouem']);
+    expect(document.features.first[Feature.norm], idOf('iuuenalis'));
+    expect(document.features.first[Feature.lower], idOf('iuvenalis'));
+  });
+
   group('rules', () {
     Word word(String text, String pos, [String morph = '']) => Word(text, true)
       ..pos = pos
@@ -448,13 +541,14 @@ void main() {
     final expected = (jsonDecode(tinyResults) as List<Object?>).cast<Map<String, Object?>>();
     List<List<Object?>> rows(List<TokenAnalysis> tokens) => [
       for (final t in tokens)
-        [t.lemma, t.upos, t.feats, t.tag, t.head, t.relation, t.startsSentence],
+        [t.lemma, t.upos, t.feats, t.tag, t.head, t.relation, t.startsSentence, t.name],
     ];
 
     test('finds the same as spaCy', () {
       final pipeline = SpacyPipeline(wheel);
       expect((pipeline.name, pipeline.version, pipeline.licence), ('de_tiny', '0.0.1', 'CC0'));
       expect(pipeline.skipped, isEmpty);
+      expect(pipeline.findsNames, isTrue);
       for (final text in expected) {
         final found = pipeline.analyse(
           (text['words']! as List<Object?>).cast(),

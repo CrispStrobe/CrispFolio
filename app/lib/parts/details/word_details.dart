@@ -109,7 +109,7 @@ class _WordDetailsState extends State<_WordDetails> {
           ),
         const SizedBox(height: 12),
         Text(
-          '${shownRef(_pack.refs[widget.detail.passage], info.references)} · ${info.title}',
+          '${shownRef(_pack.refs[widget.detail.passage], info.references)} · ${info.shownTitle}',
           style: theme.textTheme.bodySmall,
         ),
       ],

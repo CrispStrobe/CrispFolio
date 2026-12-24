@@ -423,7 +423,10 @@ Future<int> _exportInto(FolderLibrary library, ArgResults parsed) async {
   final pack = await library.open(parsed.rest.single), translation = await library.open(other);
   final done = exportInto(await into.readAsBytes(), pack, translation);
   await target.writeAsBytes(done.file);
-  stdout.writeln('${target.path}: ${done.filled} paragraphs translated');
+  stdout.writeln(
+    '${target.path}: ${done.filled} paragraphs translated'
+    '${done.notes > 0 ? ', ${done.notes} notes' : ''}',
+  );
   void left(List<String> refs, String why) {
     if (refs.isEmpty) return;
     final some = refs.take(20).join(', ');

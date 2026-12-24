@@ -88,7 +88,10 @@ class Jobs {
         ].toJS;
       case 'analyse':
         AnalysedPart? result;
-        final work = TextAnalysis(bytes(0), '').run(await _read(text(1)), number(2), number(3));
+        final work = TextAnalysis(
+          bytes(0),
+          '',
+        ).run(await _read(text(1)), number(2), number(3), onlyNames: number(4) == 1);
         await _paced(
           work.map((step) {
             result = step.$2;

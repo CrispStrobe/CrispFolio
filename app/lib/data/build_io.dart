@@ -120,6 +120,7 @@ class _FolderModels implements ModelStore {
       (Platform.numberOfProcessors ~/ 2).clamp(1, _onPhone ? 3 : 8),
       phone: _onPhone,
     ),
+    onlyNames: model.names,
     onProgress: onProgress,
   );
 

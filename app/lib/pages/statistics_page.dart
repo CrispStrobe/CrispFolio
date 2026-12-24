@@ -90,7 +90,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
     ];
     final matches = hits?.fold<int>(0, (n, h) => n + h.spans.length);
     return Scaffold(
-      appBar: AppBar(title: Text(widget.query ?? info.title, overflow: TextOverflow.ellipsis)),
+      appBar: AppBar(title: Text(widget.query ?? info.shownTitle, overflow: TextOverflow.ellipsis)),
       bottomNavigationBar: const StatusBar(),
       body: Align(
         alignment: Alignment.topCenter,
@@ -144,7 +144,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     requestFocusOnTap: false,
                     dropdownMenuEntries: [
                       DropdownMenuEntry(value: null, label: tr('No other text')),
-                      for (final o in others) DropdownMenuEntry(value: o.id, label: o.title),
+                      for (final o in others) DropdownMenuEntry(value: o.id, label: o.shownTitle),
                     ],
                     onSelected: _compare,
                   ),
