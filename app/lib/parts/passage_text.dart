@@ -17,6 +17,7 @@ class PassageText extends StatefulWidget {
     this.selected,
     this.counterparts = const {},
     this.points = false,
+    this.caseEndings = true,
     this.onWord,
   });
 
@@ -39,6 +40,9 @@ class PassageText extends StatefulWidget {
   /// Whether words stand with the points or accents that a program added, the
   /// doubtful ones in grey.
   final bool points;
+
+  /// Whether Arabic words keep their final case and mood vowels.
+  final bool caseEndings;
   final void Function(int token)? onWord;
 
   @override
@@ -51,7 +55,8 @@ class _PassageTextState extends State<PassageText> {
   /// Where each token starts in the shown text, and where the last one ends.
   final _offsets = <int>[];
 
-  String _word(int token) => shownWord(widget.pack, token, marks: widget.points);
+  String _word(int token) =>
+      shownWord(widget.pack, token, marks: widget.points, caseEndings: widget.caseEndings);
 
   void _tap(TapUpDetails details) {
     final box = _key.currentContext!.findRenderObject()! as RenderParagraph;

@@ -68,11 +68,13 @@ class _WordDetailsState extends State<_WordDetails> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          (_shelf.showPoints
-                  ? markedText(_shelf.shown(_pack), word.$2, word.$3)
-                  : _pack.text(word.$2, word.$3))
-              .trim()
-              .replaceAll(RegExp(r'[,.;·:]+$'), ''),
+          markedText(
+            _pack,
+            word.$2,
+            word.$3,
+            marks: _shelf.showPoints,
+            caseEndings: _shelf.showCaseEndings,
+          ).trim().replaceAll(RegExp(r'[,.;·:]+$'), ''),
           textDirection: direction,
           style: readingStyle(context, info.language, 32).copyWith(height: 1.4),
         ),
@@ -122,7 +124,7 @@ class _WordDetailsState extends State<_WordDetails> {
 
   /// Where the points or accents come from that this text does not have itself.
   Widget? _points(BuildContext context, int token) {
-    final added = AddedMarks.of(_shelf.shown(_pack), token);
+    final added = AddedMarks.of(_pack, token);
     if (added == null) return null;
     final theme = Theme.of(context).textTheme, info = _pack.info;
     String percent(double share) => '${(share * 100).round()} %';

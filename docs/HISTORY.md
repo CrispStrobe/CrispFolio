@@ -4,19 +4,53 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
-- **FD-3, FD-5a, FD-5b and FD-6, Models for points and accents**: `folio get marks-arabic`,
-  `marks-hebrew`, `marks-older-hebrew` and `marks-greek`, the last two trained by us in CrispEmbed.
-  They read the words that the texts leave in doubt, in `marks`, `add-marks` and the app, with the native library or
-  in Dart, also in browsers. Of the words of the Bible, 76.2 % are right instead of 71.8 %, of
-  four Greek authors that were not learnt from 96.9 % instead of 84.8 %. The vowels at the ends of Arabic words can be hidden
-  (`--endings=no`, a switch in the reader and on the export page). `mishnah` is a pointed Mishnah
-  to learn from. Results are in [DESIGN.md](DESIGN.md#points-and-accents).
+- **FD-3 and FD-6, Models for points and accents**: `folio get marks-arabic`, `marks-hebrew`,
+  `marks-older-hebrew` and `marks-greek`, the last two trained by us in CrispEmbed. They read the
+  words that the texts leave in doubt, in `marks`, `add-marks` and the app, with the native library
+  or in Dart, also in browsers. Of the words of the Bible, 76.2 % are right instead of 71.8 %; of
+  works by four Greek authors that were not learnt from, 96.9 % instead of 84.8 %. `mishnah` is a pointed
+  Mishnah to learn from. Results are in [DESIGN.md](DESIGN.md#points-and-accents).
+- **FD-5b, Arabic case endings in the app**: added persistent `Shelf.showCaseEndings` setting
+  (`settings.json`), `Case endings` (`Kasusendungen`) `FilterChip` in the reader options bar for
+  vocalised Arabic texts (leaving Persian/Urdu/Ottoman untouched via `hasCaseEndings`), wired
+  `caseEndings` through `PassageText`, `InterlinearText` (Arabic text + transliteration), and
+  `WordDetails`, added `Case endings` switch on `ExportPage`, and added phone/desktop widget tests
+  in `app/test/points_test.dart`.
+- **FH-1, ALTO/PAGE XML and IIIF importers**: added diplomatic ALTO v2–v4 and PAGE XML (`PcGts`)
+  importers (`packages/folio_import/lib/src/alto.dart`) preserving folio/column/line references
+  (`12ra.1`), line coordinates/polygons, low-confidence doubt annotations, and marginalia as
+  anchored notes; added IIIF Presentation v2/v3 manifest parser (`iiif.dart`) with
+  `manuscripta.at` helper and folio-range selection; wired `alto` and `page` auto-detection into
+  `import_text.dart`, `CorpusImport`, and German UI messages.
+- **Variants, Single-manuscript transcriptions from Münster**: added Gregory-Aland witness
+  mapping (`manuscriptDocId`), NTVMR TEI transcription URLs (`manuscriptTranscriptAddress`),
+  `teiraw` XML parser (`manuscriptTranscripts`) handling split verses, supplied text, and scribal
+  corrections, and `importManuscriptTranscript` in `packages/folio_import/lib/src/manuscripts.dart`;
+  added `--witness` to `folio manuscripts` / `manuscript_readings`, interactive witness chips and
+  diplomatic transcription viewer beside the text in `app/lib/parts/details/passage_details.dart`,
+  German translations, and unit/widget tests.
+- **Correction to FD-5a**: the switch for case endings also took the final *i* that links Persian
+  words. It is for Arabic only now (`hasCaseEndings`).
+- **FD-5a, Arabic case endings (core, CLI)**: added `withoutArabicCaseEndings` in `marks_layer.dart`
+  (stripping final Arabic case and mood vowels *iʿrāb*, including accusative tanwīn before bare alif
+  and alif maqṣūra, while keeping shadda, sukūn, and single-letter particles), wired `caseEndings`
+  through `shownWord`, `markedText`, `stretchText`, `transliterate`, `InterlinearUnit.transliteration`,
+  `exportText`, `folio export --case-endings=no`, and `read`/`interlinear`/`marks` (`case_endings: no`),
+  with VM and Chrome unit tests.
+- **TUSTEP non-Latin scripts and footnotes**: fixed two-character combined marks after `%` in
+  Arabic and Greek (such as shadda + kasra `%>//` and `%>""`, Greek `%)/..`), isolated script state
+  inside inline footnotes, apparatus, and margin notes (`TustepDecoder.decodeIsolated`) so notes
+  inside `#G+`/`#H+`/`#A+`/`#T+`/`#Y+` neither inherit nor leak script switches, fixed even-caret
+  escaping (`^^@F+`) and hyphenation after combining marks, and added Greek, Hebrew, Arabic,
+  Coptic, Syriac, and multi-line footnote tests in `packages/folio_import/test/tustep_test.dart`.
 - **FH-0, Medieval HTR benchmark harness**: added `tool/htr_benchmark.py` with stdlib ALTO v4 /
   PAGE XML ground-truth extraction, IIIF Presentation v2/v3 folio fetcher (`manuscripta.at`
   support), leakage-aware Split A (ÖNB Cod. 4135 & 4680, Zenodo `14524944`) vs held-out Split B
   scoring (strict NFD/NFC/folded CER & WER, hallucination-loop rate), lazy runners for
   `kraken-ppocrv6`, `TrOCR_Manicule_2026`, `tridis_v2`, `Medusa0.2Line-4B` and optional BYOK
   expansion, plus offline unit tests (`self-test`).
+- **Correction to IMP-07**: the page with all collections asked for its 16 lists one after another,
+  3.5 s with 150 ms for each answer. They come side by side now.
 - **FD-5, Added marks in files and Latin letters**: `folio export --marks=yes` and a switch in the
   app write a text with the points or accents that were added, and say who added them. The
   transliteration uses them, too: *al-ḥamdi* instead of *alḥmd*. `read --marks=yes` shows them on

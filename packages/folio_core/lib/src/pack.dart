@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'endings.dart';
 import 'fold.dart';
 import 'licence.dart';
 import 'refs.dart';
@@ -175,17 +174,6 @@ class Layer {
   }
 }
 
-/// A column whose values are read in another way than they are stored.
-class _Reread extends Layer {
-  _Reread(Layer of, this._read)
-    : super._(of.name, of.terms, of._column, of._counts, of._offsets, of._data);
-
-  final String Function(int token, String value) _read;
-
-  @override
-  String value(int token) => _read(token, super.value(token));
-}
-
 /// A division of a text.
 class Section {
   Section(this.name, this.first);
@@ -307,31 +295,6 @@ class Pack {
         _section('$name.d'),
       );
     }();
-  }
-
-  /// Whether this is [withoutAddedEndings] of a text that has some.
-  bool get hidesAddedEndings => _layers['marked'] is _Reread;
-
-  /// The same text, where the marks that a program added leave out the vowels at
-  /// the ends of words, in a language where they mostly tell case and mood. For
-  /// showing only. See [withoutEnding].
-  late final Pack withoutAddedEndings = switch (layer('marked')) {
-    final added? when !hidesAddedEndings && hasVowelEndings(info.language) => Pack._(
-      info,
-      tokenCount,
-      layerNames,
-      byteLength,
-      _section,
-    ).._layers['marked'] = _Reread(added, _withoutEnding),
-    _ => this,
-  };
-
-  String _withoutEnding(int token, String marked) {
-    if (marked.isEmpty) return marked;
-    final open = layer('after')!.value(token).isEmpty && token + 1 < tokenCount;
-    // The word may go on with the next token.
-    if (open && passageOf(token) == passageOf(token + 1)) return marked;
-    return withoutEnding(marked, layer('text')!.value(token));
   }
 
   /// Layers a query can name.

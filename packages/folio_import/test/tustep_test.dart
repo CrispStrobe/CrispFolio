@@ -271,4 +271,79 @@ void main() {
     expect(texts(importTustep('1.1  %/a\n1.2  b\n2.1/5  c', info('fr'))), {'1.1': 'á b c'});
     expect(texts(importTustep('eins\nzwei\n\ndrei', info('de'))), {'1': 'eins zwei', '2': 'drei'});
   });
+
+  group('non-Latin scripts and footnotes', () {
+    List<(String, String?, String?)> notes(ImportResult r) {
+      final p = Pack.open(r.pack.build());
+      return [
+        for (final a in p.annotations)
+          if (a.type == 'note') (p.text(a.start, a.end), a.data['series'], a.data['text']),
+      ];
+    }
+
+    test('Greek polytonic with final sigma, combined marks, and inline notes', () {
+      expect(decode(r'#G+%)_En %)arx%?^h %)?hn %(o l%/ogow!#G-'), 'Ἐν ἀρχῇ ἦν ὁ λόγος·');
+      expect(decode('#G+%)/..a#G-'), '\u1F04\u0323');
+
+      final r = importTustep(
+        '#G+%)_En %)arx%?^h@F+cf. Gen. 1,1#G+ l%/ogow#G-@F- &xx100_om. A&xx{ %)?hn %(o l%/ogow.#G-',
+        info('grc'),
+      );
+      expect(texts(r), {'1': 'Ἐν ἀρχῇ ἦν ὁ λόγος.'});
+      expect(notes(r), [('ἀρχῇ', null, 'cf. Gen. 1,1 λόγος'), ('ἀρχῇ', 'Apparatus 1', 'om. A')]);
+      expect(r.warnings, isEmpty);
+    });
+
+    test('Hebrew dagesh, compound hataf vowels, final letters, maqaf, and footnotes', () {
+      expect(decode('#H+B#"0r#"2a#"0#"5w#"8#"1it b-g: ^k^m^n^p^c#H-'), 'בְּרֵאֲשִׁית ב־ג׃ ךםןףץ');
+      final r = importTustep(
+        '#H+B#"0r#"2aw#"8#"1it@F+LXX: #G+%)en %)arx%?^h#G-@F- B#"4r#"4a:#H-',
+        info('hbo'),
+      );
+      expect(texts(r), {'1': 'בְּרֵאשִׁית בָּרָא׃'});
+      expect(notes(r), [('בְּרֵאשִׁית', null, 'LXX: ἐν ἀρχῇ')]);
+      expect(r.warnings, isEmpty);
+    });
+
+    test('Arabic combined marks (shadda + kasra/kasratan), hamza, ligatures, and notes', () {
+      // Shadda + kasra (%>//) and shadda + kasratan (%>"").
+      expect(decode('#A+%>//#?r %>""#?b#A-'), 'رِّ بٍّ');
+      // Hamza carriers, lam-alif ligature, Arabic-Indic digits and punctuation.
+      expect(decode('#A+%)#?a %))#?a %?#?a %)#.^x 12,;#A-'), 'أ إ آ لأ ١٢،؛');
+
+      final r = importTustep('#A+%/#?k%/#?t%/#?b@F+cf. MS B@F- %>//#?r#A-', info('ar'));
+      expect(texts(r), {'1': 'كَتَبَ رِّ'});
+      expect(notes(r), [('كَتَبَ', null, 'cf. MS B')]);
+      expect(r.warnings, isEmpty);
+    });
+
+    test('Coptic superlines, Demotic letters, Syriac text, and separate footnote files', () {
+      expect(decode('#T+%-i%-s %-p%-n%-o%-y%-t%-e SfxhBDGT#T-'), 'ⲓ̄ⲥ̄ ⲡ̄ⲛ̄ⲟ̄ⲩ̄ⲧ̄ⲉ̄ ϣϥϧϩϦϫϭϯ');
+      expect(decode('#Y+brwita alha#Y-'), 'ܒܪܫܝܬܐ ܐܠܗܐ');
+
+      final r = importTustep(
+        '#T+%-p%-n%-o%-y%-t%-e%1#T- / #Y+alha%2#Y-',
+        info('cop'),
+        footnotes: '%1 Coptic: #T+%-i%-s#T-\n%2 Syriac: #Y+brwita#Y-',
+      );
+      expect(texts(r), {'1': 'ⲡ̄ⲛ̄ⲟ̄ⲩ̄ⲧ̄ⲉ̄ / ܐܠܗܐ'});
+      final p = Pack.open(r.pack.build());
+      final found = [
+        for (final a in p.annotations)
+          if (a.type == 'note') (a.data['n'], a.data['text']),
+      ];
+      expect(found, [('1', 'Coptic: ⲓ̄ⲥ̄'), ('2', 'Syriac: ܒܪܫܝܬܐ')]);
+      expect(r.warnings, isEmpty);
+    });
+
+    test('multi-line %0%0 footnotes, unclosed script in note, and escaped caret before @F+', () {
+      final r = importTustep(
+        'Verbum%0%0nota pri-\nma #G+l%/ogow%0%0{ manet.\n\nSignum^^@F+post signum@F- finit.',
+        info('la'),
+      );
+      expect(texts(r), {'1': 'Verbum manet.', '2': 'Signum^ finit.'});
+      expect(notes(r), [('Verbum', null, 'nota prima λόγος'), ('Signum^', null, 'post signum')]);
+      expect(r.warnings, isEmpty);
+    });
+  });
 }

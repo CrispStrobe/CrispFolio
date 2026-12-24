@@ -1,6 +1,5 @@
 import 'dart:typed_data';
 
-import 'endings.dart';
 import 'fold.dart';
 import 'pack.dart';
 import 'similar.dart';
@@ -129,25 +128,6 @@ class Reading {
   /// How likely it is, from 0 to 1. What is missing from 1 over all readings
   /// is for one that was never seen: the rarer the word, the more.
   final double share;
-}
-
-/// The [readings] of the word [printed] without their endings. Those that were
-/// different only there are one, which is likelier than each. The first stays the
-/// first, since it is the one shown. If a model chose it ([byModel]), nothing is
-/// added to its share: those of the others tell how the texts read the word.
-/// See [withoutEnding].
-List<Reading> withoutEndings(List<Reading> readings, String printed, {bool byModel = false}) {
-  if (readings.isEmpty) return const [];
-  final found = <String, Reading>{};
-  for (final (i, r) in readings.indexed) {
-    final text = withoutEnding(r.text, printed);
-    // The sign for "no vowel" makes no other reading, since editions leave it out in places.
-    final known = found.putIfAbsent(text.replaceAll('\u0652', ''), () => Reading(text, 0));
-    if (byModel && i > 0 && known == found.values.first) continue;
-    found[text.replaceAll('\u0652', '')] = Reading(known.text, known.share + r.share);
-  }
-  final [first, ...others] = found.values.toList();
-  return [first, ...others..sort((a, b) => b.share.compareTo(a.share))];
 }
 
 enum Marking {

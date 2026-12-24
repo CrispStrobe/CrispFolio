@@ -28,16 +28,6 @@ MarkModel? _markModel(Library library, String language, String id) {
   return model;
 }
 
-bool _endings(String value, String language) {
-  if (!const {'yes', 'no'}.contains(value)) {
-    throw UserError('Unknown value "$value" for endings: use yes or no');
-  }
-  if (value == 'no' && !hasVowelEndings(language)) {
-    throw UserError('Only Arabic can be marked without the endings, not "$language"');
-  }
-  return value == 'yes';
-}
-
 Future<Json> _marks(Library library, Json a) async {
   final given = a['words'] as String?, id = a['text'] as String?, ref = a['ref'] as String?;
   if ((given == null) == (id == null) || (id == null) != (ref == null)) {
@@ -57,7 +47,9 @@ Future<Json> _marks(Library library, Json a) async {
   if (!const {'yes', 'no'}.contains(accents)) {
     throw UserError('Unknown value "$accents" for accents: use yes or no');
   }
-  final endings = _endings(a['endings'] as String, language);
+  final caseEndings = _wantsCaseEndings(a);
+  final stripCase = !caseEndings && hasCaseEndings(language);
+  String formatWord(String text) => stripCase ? withoutArabicCaseEndings(text) : text;
   final model = _markModel(library, language, a['model'] as String);
   final read = model == null
       ? const <List<Reading>>[]
@@ -90,36 +82,27 @@ Future<Json> _marks(Library library, Json a) async {
             sure: sureShare,
             surer: model?.surer ?? false,
           );
-          String shown(MarkedWord w) =>
-              endings || w.marking == null ? w.text : withoutEnding(w.text, w.original);
           return {
             'ref': ?(pack == null ? null : pack.refs[found[i]]),
-            'text': words.map(shown).join(),
+            'text': words.map((w) => formatWord(w.text)).join(),
             'words': [
               for (final w in words)
-                if ((
-                      w.marking,
-                      endings
-                          ? w.readings
-                          : withoutEndings(
-                              w.readings,
-                              w.original,
-                              byModel: w.marking == Marking.modelled,
-                            ),
-                    )
-                    case (final marking?, final readings))
+                if (w.marking case final marking?)
                   {
-                    'text': shown(w),
+                    'text': formatWord(w.text),
                     'marks': marking.name,
                     if (w.quoted case final q?) 'edition': quoted.indexOf(q),
-                    if (readings.isNotEmpty) ...{
-                      'share': (readings.first.share * 1000).round() / 1000,
-                      if (readings.first.share < sureShare) 'doubtful': true,
-                      if (readings.length > 1 && readings[1].share >= 0.005)
+                    if (w.readings.isNotEmpty) ...{
+                      'share': (w.share * 1000).round() / 1000,
+                      if (w.share < sureShare) 'doubtful': true,
+                      if (w.readings.length > 1 && w.readings[1].share >= 0.005)
                         'other': [
-                          for (final r in readings.skip(1).take(4))
+                          for (final r in w.readings.skip(1).take(4))
                             if (r.share >= 0.005)
-                              {'text': r.text, 'share': (r.share * 1000).round() / 1000},
+                              {
+                                'text': formatWord(r.text),
+                                'share': (r.share * 1000).round() / 1000,
+                              },
                         ],
                     },
                   },
@@ -142,11 +125,7 @@ Future<Json> _marks(Library library, Json a) async {
     'learnt_words': marker.words,
     if (left > 0) 'texts_not_used': left,
     if (model != null)
-      'model': {
-        'title': model.title.split(';').first,
-        'credit': model.credit,
-        'licence': model.licence,
-      },
+      'model': {'title': model.title, 'credit': model.credit, 'licence': model.licence},
     'note': 'Where no edition is named, a program chose the marks.',
   };
 }
@@ -310,9 +289,10 @@ Future<Json> _syntax(Library library, Json a) async {
 }
 
 Future<Json> _interlinear(Library library, Json a) async {
-  final pack = _withoutEndings(await library.open(a['text'] as String), a);
+  final pack = await library.open(a['text'] as String);
   final found = _find(pack, a['ref'] as String), limit = a['limit'] as int;
   final marks = _wantsMarks(pack, a);
+  final caseEndings = _wantsCaseEndings(a);
   Pack? translation;
   if (a['with'] case final String id) {
     translation = await library.open(id);
@@ -332,12 +312,18 @@ Future<Json> _interlinear(Library library, Json a) async {
     }
   }
   return {
-    ..._wordByWord(pack, found.take(limit), translation, marks: marks),
+    ..._wordByWord(pack, found.take(limit), translation, marks: marks, caseEndings: caseEndings),
     if (found.length > limit) 'more': found.length - limit,
   };
 }
 
-Json _wordByWord(Pack pack, Iterable<int> passages, Pack? translation, {bool marks = false}) => {
+Json _wordByWord(
+  Pack pack,
+  Iterable<int> passages,
+  Pack? translation, {
+  bool marks = false,
+  bool caseEndings = true,
+}) => {
   'source': _source(pack.info),
   'direction': pack.info.rightToLeft ? 'rtl' : 'ltr',
   if (translation != null) 'translation': _source(translation.info),
@@ -348,9 +334,12 @@ Json _wordByWord(Pack pack, Iterable<int> passages, Pack? translation, {bool mar
         'words': [
           for (final u in interlinear(pack, p, translation))
             {
-              'text': u.text(pack),
-              if (marks) 'marked': markedText(pack, u.from, u.to),
-              'transliteration': ?u.transliteration(pack, marks: marks),
+              'text': !caseEndings && hasCaseEndings(pack.info.language)
+                  ? markedText(pack, u.from, u.to, marks: false, caseEndings: false).trimRight()
+                  : u.text(pack),
+              if (marks)
+                'marked': markedText(pack, u.from, u.to, caseEndings: caseEndings).trimRight(),
+              'transliteration': ?u.transliteration(pack, marks: marks, caseEndings: caseEndings),
               'lemma': ?u.lemma(pack),
               'gloss': ?u.gloss(pack),
               if (translation != null) ...{

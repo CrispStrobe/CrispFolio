@@ -7,8 +7,10 @@ import 'package:folio_import/folio_import.dart'
         manuscriptBooks,
         manuscriptCredit,
         manuscriptReadings,
-        noteOf,
+        manuscriptTranscriptAddress,
+        manuscriptTranscripts,
         manuscriptsAddress,
+        noteOf,
         worksOf,
         worksWith;
 import 'package:http/http.dart' as http;
@@ -145,11 +147,9 @@ const _withMarks = Param(
   'yes: also with the vowel points or accents that add-marks stored. A program chose them.',
   fallback: 'no',
 );
-
-const _withEndings = Param(
-  'endings',
-  'no: Arabic without the vowels that would be added to the last letters of words, which '
-      'mostly tell case and mood and are the least sure',
+const _withCaseEndings = Param(
+  'case_endings',
+  'no: leave out Arabic case and mood endings',
   fallback: 'yes',
 );
 

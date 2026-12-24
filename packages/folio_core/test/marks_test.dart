@@ -366,5 +366,60 @@ void main() {
     final pack = Pack.open(builder.build()), units = interlinear(pack, 0, null);
     expect([for (final u in units) u.transliteration(pack)], ['qāl', 'allh']);
     expect([for (final u in units) u.transliteration(pack, marks: true)], ['qāla', 'allāhu']);
+    expect(
+      [for (final u in units) u.transliteration(pack, marks: true, caseEndings: false)],
+      ['qāl', 'allāh'],
+    );
+  });
+
+  group('Arabic case endings switch (FD-5a)', () {
+    test(
+      'withoutArabicCaseEndings strips final iʿrāb while keeping shadda, sukūn, and clitics',
+      () {
+        expect(
+          withoutArabicCaseEndings('الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ'),
+          'الْحَمْد لِلّٰه رَبّ الْعَالَمِين',
+        );
+        expect(withoutArabicCaseEndings('مَدِينَةٌ،'), 'مَدِينَة،');
+        expect(withoutArabicCaseEndings('كِتَابًا'), 'كِتَابا');
+        expect(withoutArabicCaseEndings('كِتَاباً'), 'كِتَابا');
+        expect(withoutArabicCaseEndings('هُدًى'), 'هُدى');
+        expect(withoutArabicCaseEndings('مِنْ'), 'مِنْ');
+        // Single-letter particle keeps its vowel.
+        expect(withoutArabicCaseEndings('وَ'), 'وَ');
+        // Non-Arabic text stays untouched.
+        expect(withoutArabicCaseEndings('λόγος'), 'λόγος');
+      },
+    );
+
+    test('the final i that links Persian words is no case ending', () {
+      final pack = Pack.open(
+        (PackBuilder(
+                PackInfo(
+                  id: 'p',
+                  title: 'p',
+                  language: 'fa',
+                  licence: Licence.parse('CC0-1.0'),
+                  attribution: 'x',
+                  source: 'none',
+                ),
+              )
+              ..passage('1')
+              ..token('کِتابِ', after: ' ')
+              ..token('مَن'))
+            .build(),
+      );
+      expect(shownWord(pack, 0, caseEndings: false), pack.layer('text')!.value(0));
+      expect(transliterate('کِتابِ', 'fa', caseEndings: false), transliterate('کِتابِ', 'fa'));
+    });
+
+    test('transliterate supports caseEndings: false for Arabic', () {
+      expect(transliterate('الْحَمْدُ', 'ar'), 'al-ḥamdu');
+      expect(transliterate('الْحَمْدُ', 'ar', caseEndings: false), 'al-ḥamd');
+      expect(transliterate('مَدِينَةٌ', 'ar'), 'madīnatun');
+      expect(transliterate('مَدِينَةٌ', 'ar', caseEndings: false), 'madīnah');
+      expect(transliterate('كِتَابًا', 'ar', caseEndings: false), 'kitāb');
+      expect(transliterate('هُدًى', 'ar', caseEndings: false), 'hudā');
+    });
   });
 }

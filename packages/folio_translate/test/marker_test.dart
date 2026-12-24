@@ -1,5 +1,9 @@
+@TestOn('vm')
+library;
+
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:folio_core/folio_core.dart' show wordPattern;
 import 'package:folio_translate/folio_translate.dart';
@@ -8,9 +12,12 @@ import 'package:test/test.dart';
 
 /// Tiny models with random weights, and what PyTorch makes of them. The scripts of
 /// CrispEmbed in tools/diacritics write such models.
-const _folder = 'test/fixtures';
+late final String _folder;
 
-void main() {
+Future<void> main() async {
+  // The tests may run from the root of the repository, too.
+  final package = await Isolate.resolvePackageUri(Uri.parse('package:folio_translate/'));
+  _folder = package!.resolve('../test/fixtures').toFilePath();
   final expected = jsonDecode(File('$_folder/marker.json').readAsStringSync()) as Map;
 
   for (final kind in ['lstm', 'gru']) {

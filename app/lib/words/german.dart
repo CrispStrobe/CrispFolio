@@ -111,6 +111,7 @@ const german = {
   '{0} is shown with points and accents now. Doubtful words are grey.':
       '{0} wird jetzt mit Vokalzeichen und Akzenten gezeigt. Zweifelhafte Wörter sind grau.',
   'Added points and accents': 'Ergänzte Vokalzeichen und Akzente',
+  'Case endings': 'Kasusendungen',
   'Points and accents as in {0}, {1}': 'Vokalzeichen und Akzente wie in {0}, {1}',
   'This word was never seen with points or accents':
       'Dieses Wort kam nirgends mit Vokalzeichen oder Akzenten vor',
@@ -369,9 +370,6 @@ const german = {
   'Linking the words of {0}: {1} %': 'Wörter von {0} werden verknüpft: {1} %',
   'Transliteration': 'Umschrift',
   'Glosses': 'Glossen',
-  'Vowels at the ends of words': 'Vokale am Wortende',
-  'They mostly tell case and mood, and are the least sure':
-      'Sie zeigen meist Kasus und Modus an und sind am wenigsten sicher',
   'Link the words': 'Wörter verknüpfen',
   'Link the words better': 'Wörter besser verknüpfen',
   'Link': 'Verknüpfen',
@@ -416,6 +414,11 @@ const german = {
   'Ask Münster for the readings of the manuscripts':
       'In Münster nach den Lesarten der Handschriften fragen',
   'Münster has no readings for this verse yet': 'Münster hat zu diesem Vers noch keine Lesarten',
+  'Transcription of a manuscript': 'Abschrift einer Handschrift',
+  'Manuscript {0}': 'Handschrift {0}',
+  'Münster has no transcription of {0} for this verse':
+      'Münster hat zu diesem Vers noch keine Abschrift von {0}',
+  'Correction: {0}': 'Berichtigung: {0}',
   'At the beginning': 'Am Anfang',
   'After "{0}"': 'Nach „{0}“',
   'not preserved': 'nicht erhalten',

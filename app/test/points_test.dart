@@ -1,3 +1,5 @@
+import 'package:crispfolio/data/storage.dart';
+import 'package:crispfolio/pages/export_page.dart';
 import 'package:crispfolio/parts/passage_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -102,6 +104,90 @@ void main() {
     await tester.tap(find.text('Title of gnt'));
     await tester.pumpAndSettle();
     expect(find.textContaining('that this text leaves out'), findsNothing);
+    expect(find.text('Case endings'), findsNothing);
+  });
+
+  for (final size in [phone, desktop]) {
+    testWidgets('Arabic case endings can be hidden in text and word views ($size)', (tester) async {
+      final storage = MemoryStorage();
+      final arabic = importMacula([
+        head,
+        'JHN 1:1!1\tكِتَابٌ\t \tكِتَاب\t\t\tbook',
+        'JHN 1:1!2\tكَبِيرٌ\t \tكَبِير\t\t\tgreat',
+      ], info('ar-vocal', 'ar', 'bible'));
+      final shelf = await shelfWith([arabic], storage: storage);
+      await show(tester, shelf, size);
+      await tester.tap(find.text('Title of ar-vocal'));
+      await tester.pumpAndSettle();
+
+      expect(_shown(tester), ['كِتَابٌ كَبِيرٌ']);
+      if (size == phone) {
+        await tester.tap(find.byTooltip('What is shown'));
+        await tester.pumpAndSettle();
+      }
+      expect(find.text('Case endings'), findsOneWidget);
+      await tester.tap(find.text('Case endings'));
+      await tester.pumpAndSettle();
+
+      expect(shelf.showCaseEndings, isFalse);
+      expect(_shown(tester), ['كِتَاب كَبِير']);
+
+      // Word-by-word view strips case endings from both Arabic and transliteration.
+      await tester.tap(
+        size == phone ? find.byIcon(Icons.table_rows_outlined) : find.text('Word by word'),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('كِتَاب'), findsOneWidget);
+      expect(find.text('kitāb'), findsOneWidget);
+      expect(find.text('كِتَابٌ'), findsNothing);
+
+      // Re-enabling restores them.
+      await tester.tap(find.text('Case endings'));
+      await tester.pumpAndSettle();
+      expect(shelf.showCaseEndings, isTrue);
+      expect(find.text('كِتَابٌ'), findsOneWidget);
+      expect(find.text('kitābun'), findsOneWidget);
+
+      // Setting persists across reload.
+      await tester.tap(find.text('Case endings'));
+      await tester.pumpAndSettle();
+      final reloaded = await shelfWith(const [], storage: storage);
+      expect(reloaded.showCaseEndings, isFalse);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('export page shows Case endings only for Arabic texts', (tester) async {
+    final arabic = importMacula([
+      head,
+      'JHN 1:1!1\tكِتَابٌ\t \tكِتَاب\t\t\tbook',
+    ], info('ar-vocal', 'ar', 'bible'));
+    final persian = importMacula([
+      head,
+      'JHN 1:1!1\tکِتابِ\t \tکِتاب\t\t\tbook',
+    ], info('fa-vocal', 'fa', 'bible'));
+    final shelf = await shelfWith([arabic, persian, greek()]);
+    await show(tester, shelf, desktop);
+
+    final nav = tester.state<NavigatorState>(find.byType(Navigator));
+    nav.push(MaterialPageRoute<void>(builder: (_) => ExportPage(shelf.packs[0])));
+    await tester.pumpAndSettle();
+    expect(find.text('Case endings'), findsOneWidget);
+
+    nav.pop();
+    await tester.pumpAndSettle();
+
+    nav.push(MaterialPageRoute<void>(builder: (_) => ExportPage(shelf.packs[1])));
+    await tester.pumpAndSettle();
+    expect(find.text('Case endings'), findsNothing);
+
+    nav.pop();
+    await tester.pumpAndSettle();
+
+    nav.push(MaterialPageRoute<void>(builder: (_) => ExportPage(shelf.packs[2])));
+    await tester.pumpAndSettle();
+    expect(find.text('Case endings'), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 }
 

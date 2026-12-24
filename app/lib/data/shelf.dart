@@ -287,11 +287,8 @@ class Shelf extends ChangeNotifier
   /// Whether words are shown with the points or accents that were added.
   bool showPoints = true;
 
-  /// Whether that includes the vowels at the ends of Arabic words.
-  bool showEndings = true;
-
-  /// [pack] as its added points are shown.
-  Pack shown(Pack pack) => showEndings ? pack : pack.withoutAddedEndings;
+  /// Whether Arabic words are shown with their final case and mood vowels.
+  bool showCaseEndings = true;
 
   /// Whether the sentence of a word is shown as a tree.
   bool showSentence = false;
@@ -345,7 +342,7 @@ class Shelf extends ChangeNotifier
       showTransliteration = s['transliteration'] as bool? ?? true;
       showGlosses = s['glosses'] as bool? ?? true;
       showPoints = s['points'] as bool? ?? true;
-      showEndings = s['endings'] as bool? ?? true;
+      showCaseEndings = s['caseEndings'] as bool? ?? true;
       showSentence = s['sentence'] as bool? ?? false;
       glossary = s['glossary'] as String? ?? '';
       wishes = s['wishes'] as String? ?? '';
@@ -661,7 +658,7 @@ class Shelf extends ChangeNotifier
       'transliteration': showTransliteration,
       'glosses': showGlosses,
       'points': showPoints,
-      'endings': showEndings,
+      'caseEndings': showCaseEndings,
       'sentence': showSentence,
       'glossary': glossary,
       'wishes': wishes,

@@ -48,36 +48,15 @@ class AddedMarks {
       return AddedMarks._(edition: value.substring(1, space), ref: value.substring(space + 1));
     }
     final byModel = value.startsWith('*');
-    final [share, ...rest] = (byModel ? value.substring(1) : value).split(' ');
-    final likely = int.parse(share) / 100;
-    final others = [
-      for (final o in rest)
-        if (o.lastIndexOf(':') case final at)
-          (o.substring(0, at), int.parse(o.substring(at + 1)) / 100),
-    ];
-    if (!pack.hidesAddedEndings) {
-      return AddedMarks._(share: likely, others: others, byModel: byModel);
-    }
-    // Without their endings, some readings are the same.
-    final after = pack.layer('after')!, last = pack.end(pack.passageOf(token)) - 1;
-    var to = token;
-    while (to < last && after.value(to).isEmpty) {
-      to++;
-    }
-    String word({required bool marks}) =>
-        [for (var t = token; t <= to; t++) shownWord(pack, t, marks: marks)].join();
-    final [first, ...left] = withoutEndings(
-      [
-        Reading(word(marks: true), likely),
-        for (final (text, share) in others) Reading(text, share),
-      ],
-      word(marks: false),
-      byModel: byModel,
-    );
+    final [share, ...others] = (byModel ? value.substring(1) : value).split(' ');
     return AddedMarks._(
-      share: first.share,
-      others: [for (final r in left) (r.text, r.share)],
       byModel: byModel,
+      share: int.parse(share) / 100,
+      others: [
+        for (final o in others)
+          if (o.lastIndexOf(':') case final at)
+            (o.substring(0, at), int.parse(o.substring(at + 1)) / 100),
+      ],
     );
   }
 
@@ -95,16 +74,74 @@ class AddedMarks {
   };
 }
 
+/// Whether words of [language] end in vowels for case and mood. Persian, Urdu and
+/// Ottoman do not: a final *i* there links a word to the next.
+bool hasCaseEndings(String language) => const {'ar', 'ara'}.contains(language);
+
+const _arabicCaseVowels = {0x64B, 0x64C, 0x64D, 0x64E, 0x64F, 0x650};
+final _arabicWordRun = RegExp(r'[\p{Script=Arabic}\p{M}]+', unicode: true);
+
+bool _isArabicLetter(int rune) =>
+    rune != 0x640 && (rune >= 0x621 && rune <= 0x64A || rune >= 0x671 && rune <= 0x6D3);
+
+/// Removes final Arabic case and mood vowels (*iʿrāb*: fatḥa, ḍamma, kasra,
+/// and tanwīn) from each Arabic word of at least two letters in [text],
+/// keeping shadda (`ّ`) and sukūn (`ْ`).
+String withoutArabicCaseEndings(String text) {
+  if (text.isEmpty) return text;
+  return text.replaceAllMapped(_arabicWordRun, (match) => _stripWordCaseEnding(match[0]!));
+}
+
+String _stripWordCaseEnding(String word) {
+  final clusters = <(int, List<int>)>[];
+  for (final rune in word.runes) {
+    if (isMark(rune) && clusters.isNotEmpty) {
+      clusters.last.$2.add(rune);
+    } else {
+      clusters.add((rune, <int>[]));
+    }
+  }
+  final letters = [
+    for (var i = 0; i < clusters.length; i++)
+      if (_isArabicLetter(clusters[i].$1)) i,
+  ];
+  // Keep single-letter particles/prepositions (e.g. وَ, بِ, لِ) untouched.
+  if (letters.length < 2) return word;
+  final last = clusters[letters.last];
+  final hadLastVowel = last.$2.any(_arabicCaseVowels.contains);
+  last.$2.removeWhere(_arabicCaseVowels.contains);
+  // Accusative tanwīn (`ً`) often stands on the letter before a final bare alif
+  // or alif maqṣūra (e.g. كِتَابًا, هُدًى).
+  if (!hadLastVowel && (last.$1 == 0x627 || last.$1 == 0x649) && last.$2.isEmpty) {
+    clusters[letters[letters.length - 2]].$2.remove(0x64B);
+  }
+  final out = StringBuffer();
+  for (final (base, marks) in clusters) {
+    out.writeCharCode(base);
+    for (final m in marks) {
+      out.writeCharCode(m);
+    }
+  }
+  return out.toString();
+}
+
 /// The word [token] as it is shown: with the marks that were added, if [marks].
-String shownWord(Pack pack, int token, {bool marks = true}) {
+/// When [caseEndings] is false on an Arabic text, final case and mood vowels
+/// are left out.
+String shownWord(Pack pack, int token, {bool marks = true, bool caseEndings = true}) {
   final marked = marks ? pack.layer(markedLayer)?.value(token) ?? '' : '';
-  return marked.isEmpty ? pack.layer('text')!.value(token) : marked;
+  final word = marked.isEmpty ? pack.layer('text')!.value(token) : marked;
+  if (!caseEndings && hasCaseEndings(pack.info.language)) {
+    return withoutArabicCaseEndings(word);
+  }
+  return word;
 }
 
 /// The words [from] up to [to] with what stands between them, as [shownWord]
 /// gives them.
-String markedText(Pack pack, int from, int to) => [
-  for (var t = from; t < to; t++) '${shownWord(pack, t)}${pack.layer('after')!.value(t)}',
+String markedText(Pack pack, int from, int to, {bool marks = true, bool caseEndings = true}) => [
+  for (var t = from; t < to; t++)
+    '${shownWord(pack, t, marks: marks, caseEndings: caseEndings)}${pack.layer('after')!.value(t)}',
 ].join();
 
 /// Whether [pack] is written without the marks that its language can have, so

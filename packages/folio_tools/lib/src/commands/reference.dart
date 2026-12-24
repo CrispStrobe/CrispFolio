@@ -221,18 +221,13 @@ Future<Json> _quote(Library library, Json a) async {
   };
 }
 
-Future<Json> _manuscripts(Library _, Json a) async {
-  final ref = normaliseRef(a['ref'] as String, 'bible'), address = manuscriptsAddress(ref);
-  if (address == null) {
-    throw UserError('Name one verse of the New Testament, such as "Mk 1,1"');
-  }
-  String? body;
+Future<String> _fetchMuenster(Uri address) async {
   // The server drops connections now and then.
-  for (var left = 4; body == null; left--) {
+  for (var left = 4; ; left--) {
     try {
       final response = await http.get(address).timeout(const Duration(seconds: 20));
       if (response.statusCode != 200) throw UserError('Münster answered ${response.statusCode}');
-      body = utf8.decode(response.bodyBytes, allowMalformed: true);
+      return utf8.decode(response.bodyBytes, allowMalformed: true);
     } on Exception catch (e) {
       if (e is UserError || left == 1) {
         throw e is UserError ? e : UserError('Münster cannot be reached: $e');
@@ -240,6 +235,42 @@ Future<Json> _manuscripts(Library _, Json a) async {
       await Future<void>.delayed(const Duration(seconds: 1));
     }
   }
+}
+
+Future<Json> _manuscripts(Library _, Json a) async {
+  final ref = normaliseRef(a['ref'] as String, 'bible');
+  final witness = (a['witness'] as String?)?.trim() ?? '';
+  if (witness.isNotEmpty) {
+    final address = manuscriptTranscriptAddress(witness, ref);
+    if (address == null) {
+      throw UserError(
+        'Name a manuscript such as "01", "03" or "P66", and a verse or chapter of the New Testament',
+      );
+    }
+    final body = await _fetchMuenster(address);
+    final verses = manuscriptTranscripts(body);
+    return {
+      'source': manuscriptCredit,
+      'ref': ref,
+      'witness': witness,
+      'verses': [
+        for (final v in verses)
+          {
+            'ref': v.ref,
+            'text': v.text,
+            if (v.corrections.isNotEmpty)
+              'corrections': [
+                for (final c in v.corrections) {'orig': c.orig, 'corr': c.corr, 'hand': ?c.hand},
+              ],
+          },
+      ],
+    };
+  }
+  final address = manuscriptsAddress(ref);
+  if (address == null) {
+    throw UserError('Name one verse of the New Testament, such as "Mk 1,1"');
+  }
+  final body = await _fetchMuenster(address);
   final most = a['witnesses'] as int;
   return {
     'source': manuscriptCredit,

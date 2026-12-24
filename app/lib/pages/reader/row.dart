@@ -117,13 +117,14 @@ class _RowState extends State<_Row> {
       return Padding(
         padding: const EdgeInsets.only(bottom: 6),
         child: InterlinearText(
-          pack: shelf.shown(pack),
+          pack: pack,
           units: unitsOf(_units, part),
           size: size,
           translation: beside != null && linked(pack, beside) ? beside : null,
           transliteration: shelf.showTransliteration,
           glosses: shelf.showGlosses,
           points: shelf.showPoints,
+          caseEndings: shelf.showCaseEndings,
           marked: widget.marked,
           selected: _selected(pack),
           counterparts: _counterparts(pack),
@@ -146,8 +147,9 @@ class _RowState extends State<_Row> {
         ? widget.passage
         : pack.passageOf(part.from);
     final style = readingStyle(context, pack.info.language, size).copyWith(color: color);
+    final shelf = ShelfScope.of(context);
     return PassageText(
-      pack: ShelfScope.of(context).shown(pack),
+      pack: pack,
       from: part.from,
       to: part.to,
       lead: part.from == pack.start(passage) ? pack.lead(passage) : leadBefore(pack, part.from),
@@ -155,7 +157,8 @@ class _RowState extends State<_Row> {
       marked: marked,
       selected: _selected(pack),
       counterparts: _counterparts(pack),
-      points: ShelfScope.of(context).showPoints,
+      points: shelf.showPoints,
+      caseEndings: shelf.showCaseEndings,
       onWord: (token) => widget.onWord(pack, token),
     );
   }

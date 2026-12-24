@@ -10,7 +10,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 3. **Big downloads on phones**: measure memory and time for `wlc` (84 MB
    source; a browser on a computer takes 20 seconds). If it is too much, publish finished
    packs for download.
-4. **App languages**: a third language needs files like those in `app/lib/words`.
+4. **App languages** (claimed): add French (`fr`) in `app/lib/words`.
 6. **Translations**: compare services and models on texts with a printed translation, with the
    checks for doubts as measure.
 7. **Search by meaning**: finished directions for the public domain Bibles as a download,
@@ -21,8 +21,6 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
 11. **Collections**: the columns of Migne for the Patrologia Graeca, which is cited by page and
    line of the scans.
-12. **Variants**: the transcriptions of single manuscripts from Münster beside the text. Their
-    readings are shown already (`folio manuscripts`), for the books that Münster has them for.
 15. **More authors**: Cusanus, Baumgarten and Drey. Needs open transcriptions;
    for Baumgarten and Drey we have found only scans.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
@@ -66,8 +64,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       [cstr/ancient-greek-accents-GGUF](https://huggingface.co/cstr/ancient-greek-accents-GGUF).
       After that, their addresses in `markModels` name a commit instead of `main`. Not tried on a
       real phone yet.
-    - **FD-7, fewer doubts**: the share that a model gives is for the word with its ending. One for
-      the word without it would tell more where the endings are hidden.
+    - **FD-7, fewer doubts without case endings**: readings that differ only there are still listed
+      apart, and the share of each is for the word with its ending. Together they would be surer.
 23. **Manuscript transcription (HTR)** for medieval codices such as `manuscripta.at` (Latin,
     Middle High and Early New High German, plus Ancient Greek, Hebrew, Arabic, Syriac and Persian).
     Default output is strictly diplomatic so the transcribed source is never normalised; abbreviation
@@ -77,11 +75,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     `HTR-03` `kraken-blla-base` Apache-2.0 baseline/region segmenter, `HTR-04`
     `ENC-PSL/Medusa0.2Line-4B` CC-BY-4.0 on Qwen3.5-4B; avoid `stanford-oval/churro-3B`, whose
     Qwen Research License is non-commercial). One lane at a time, each a branch of its own:
-    - **FH-1, ALTO/PAGE XML and IIIF importers** (claimed): parse ALTO v4 and PAGE XML transcriptions
-      (folio/column/line references such as `12ra.1`, marginalia as notes, line coordinates and
-      provenance) and IIIF Presentation v2/v3 manifests (`manuscripta.at/diglit/iiif/...`, ÖNB,
-      e-codices, Gallica, BSB, VatLib) in `folio_import` and `CorpusImport`.
-    - **FH-2, Native CrispEmbed HTR bridge and `folio transcribe`** (after `FH-1` and CrispEmbed
+    - **FH-2, Native CrispEmbed HTR bridge and `folio transcribe`** (after CrispEmbed
       `HTR-01` + `HTR-03`): export BLLA and OCR/PP-OCRv6 symbols in `native/crispembed.cmake`, bind
       them in a cancellable native worker isolate, and add resumable `folio transcribe` writing
       diplomatic packs with per-line confidence/doubt annotations and provenance.

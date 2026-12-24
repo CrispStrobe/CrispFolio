@@ -30,6 +30,8 @@ const germanMessages = {
   'Translation memory (TMX)': 'Übersetzungsspeicher (TMX)',
   'TEI XML, also dictionaries': 'TEI-XML, auch Wörterbücher',
   'TEI XML (dictionaries: TEI Lex-0)': 'TEI-XML (Wörterbücher: TEI Lex-0)',
+  'ALTO XML (OCR/HTR)': 'ALTO-XML (OCR/HTR)',
+  'PAGE XML (HTR)': 'PAGE-XML (HTR)',
   'Dictionary (StarDict)': 'Wörterbuch (StarDict)',
   'SWORD module': 'SWORD-Modul',
   'TUSTEP': 'TUSTEP',
@@ -248,6 +250,8 @@ const germanMessages = {
   'verse position {0}': 'Versstelle {0}',
   'page without a text left out': 'Seite ohne Text weggelassen',
   'empty page left out': 'leere Seite weggelassen',
+  'empty text line left out': 'leere Textzeile weggelassen',
+  'line without legible tokens': 'Zeile ohne lesbare Wörter',
 
   // Dictionaries, manuscripts and models
   'Wörterbuchnetz cannot be reached: {0}': 'Das Wörterbuchnetz ist nicht zu erreichen: {0}',
@@ -257,6 +261,7 @@ const germanMessages = {
   'Münster cannot be reached: {0}': 'Münster ist nicht zu erreichen: {0}',
   'Münster answered {0}': 'Münster hat mit {0} geantwortet',
   'The answer from Münster cannot be read': 'Die Antwort aus Münster lässt sich nicht lesen',
+  'Name a manuscript such as "01", "03" or "P66", and a verse or chapter of the New Testament': 'Nennen Sie eine Handschrift wie „01“, „03“ oder „P66“ und einen Vers oder ein Kapitel des Neuen Testaments',
   '"{0}" and "{1}" have no passages in common': '„{0}“ und „{1}“ haben keine Stellen gemeinsam',
   '"{0}" and "{1}" have nothing in common': '„{0}“ und „{1}“ haben nichts gemeinsam',
   'The words of "{0}" are not analysed': 'Die Wörter von „{0}“ sind nicht bestimmt',
@@ -275,6 +280,18 @@ const germanMessages = {
 
   // Files that cannot be read
   'Malformed TEI XML: {0}': 'Das ist kein gültiges TEI-XML: {0}',
+  'Malformed {0}: {1}': 'Das ist kein gültiges {0}: {1}',
+  'Expected <alto> root, found <{0}>': 'Erwartet wurde <alto>, gefunden wurde <{0}>',
+  'No <Page> element in ALTO XML': 'Kein Element <Page> im ALTO-XML',
+  'Expected <PcGts> root, found <{0}>': 'Erwartet wurde <PcGts>, gefunden wurde <{0}>',
+  'No <Page> element in PAGE XML': 'Kein Element <Page> im PAGE-XML',
+  'Both library code and shelfmark are required':
+      'Bibliothekssigel und Signatur müssen beide angegeben werden',
+  'Malformed IIIF manifest JSON: {0}': 'Das IIIF-Manifest ist kein gültiges JSON: {0}',
+  'IIIF manifest root must be a JSON object': 'Das IIIF-Manifest muss ein JSON-Objekt sein',
+  'IIIF v2 sequence has no canvases': 'Die IIIF-v2-Sequenz enthält keine Seiten',
+  'Not an IIIF Presentation v2 or v3 manifest':
+      'Das ist kein IIIF-Presentation-Manifest (v2 oder v3)',
   'Empty table': 'Die Tabelle ist leer',
   'The table has no column "{0}"': 'Die Tabelle hat keine Spalte „{0}“',
   'Not a MACULA table': 'Das ist keine Tabelle von MACULA',

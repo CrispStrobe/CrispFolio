@@ -4,7 +4,6 @@ library;
 export 'src/align.dart';
 export 'src/align_texts.dart';
 export 'src/aligned.dart';
-export 'src/endings.dart' show hasVowelEndings, withoutEnding;
 export 'src/fold.dart';
 export 'src/interlinear.dart';
 export 'src/lemmatizer.dart';

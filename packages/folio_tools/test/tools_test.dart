@@ -130,7 +130,7 @@ void main() {
     );
   });
 
-  test('a model reads the doubtful words of a whole text, and endings can be left out', () async {
+  test('a model reads the doubtful words of a whole text', () async {
     PackInfo info(String id) => PackInfo(
       id: id,
       title: 'Title of $id',
@@ -154,9 +154,8 @@ void main() {
     ]);
     Future<Json> call(String name, Json a) =>
         commands.firstWhere((c) => c.name == name).call(library, a);
-    Future<String> read([Json more = const {}]) async =>
-        ((((await call('read', {'text': 'bare', 'ref': '1', 'marks': 'yes', ...more}))['passages']
-                        as List)
+    Future<String> read() async =>
+        ((((await call('read', {'text': 'bare', 'ref': '1', 'marks': 'yes'}))['passages'] as List)
                     .single
                 as Json)['marked']
             as String);
@@ -166,13 +165,7 @@ void main() {
     var pack = await library.open('bare');
     expect(isMarkedWithout(pack.info, markModels.first), isTrue);
     expect(await read(), 'كِتَابُ وَكَتَبَ كِتَابِ ولد');
-    expect(await read({'endings': 'no'}), 'كِتَاب وَكَتَب كِتَابِ ولد', reason: 'one is printed');
-    // Both readings are the same without the ending, so that is likelier.
-    final short = pack.withoutAddedEndings, both = AddedMarks.of(pack, 0)!;
-    expect(both.others, hasLength(1));
-    expect(AddedMarks.of(short, 0)!.others, isEmpty);
-    expect(AddedMarks.of(short, 0)!.share, greaterThan(both.share!));
-    expect(short.withoutAddedEndings, same(short));
+    expect(AddedMarks.of(pack, 0)!.others, hasLength(1));
 
     final done = await call('add-marks', {'text': 'bare'});
     expect(done['by_model'], greaterThan(0));
@@ -182,10 +175,6 @@ void main() {
     expect(AddedMarks.of(pack, 4)!.byModel, isTrue);
     expect(AddedMarks.of(pack, 4)!.share, 0.8);
     expect(pack.searchLayers, allOf(contains('marked'), isNot(contains('marks'))));
-    await expectLater(
-      call('read', {'text': 'bare', 'ref': '1', 'endings': 'maybe'}),
-      throwsA(isA<UserError>()),
-    );
   });
 
   test('marks are added to a whole text and stay apart from it', () async {
@@ -291,6 +280,113 @@ void main() {
     expect((await library.open('bare')).info.notes, pack.info.notes);
     expect((await library.open('bare')).info.attribution, pack.info.attribution);
   });
+
+  test(
+    'Arabic case endings can be omitted in read, interlinear, marks, and export (FD-5a)',
+    () async {
+      PackInfo arInfo(String id) => PackInfo(
+        id: id,
+        title: id,
+        language: 'ar',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'By $id',
+        source: 'none',
+      );
+      Uint8List arPack(String id, List<String> words) {
+        final b = PackBuilder(arInfo(id))..passage('1');
+        for (final (i, w) in words.indexed) {
+          b.token(w, after: i + 1 == words.length ? '' : ' ');
+        }
+        return b.build();
+      }
+
+      final edBytes = arPack('ar-ed', ['الْحَمْدُ', 'لِلّٰهِ', 'رَبِّ', 'الْعَالَمِينَ']);
+      final bareBytes = arPack('ar-bare', ['الحمد', 'لله', 'رب', 'العالمين']);
+      final library = MemoryLibrary([Pack.open(edBytes), Pack.open(bareBytes)]);
+      Future<Json> call(String name, Json a) =>
+          commands.firstWhere((c) => c.name == name)(library, a);
+
+      await call('add-marks', {'text': 'ar-bare', 'from': 'ar-ed'});
+      final marked = await library.open('ar-bare');
+
+      // Export with caseEndings: false strips final Arabic case vowels across formats.
+      final plainNoCase = utf8.decode(exportText(marked, 'text', marks: true, caseEndings: false));
+      expect(plainNoCase, contains('الْحَمْد لِلّٰه رَبّ الْعَالَمِين'));
+      expect(plainNoCase, isNot(contains('الْحَمْدُ')));
+      final teiNoCase = utf8.decode(exportText(marked, 'tei', marks: true, caseEndings: false));
+      expect(teiNoCase, contains('الْحَمْد'));
+      expect(teiNoCase, isNot(contains('الْحَمْدُ')));
+
+      // Interlinear export honors caseEndings in both text and transliteration.
+      final wordsWithCase = utf8.decode(
+        exportText(marked, 'html', layout: ExportLayout.words, marks: true),
+      );
+      expect(wordsWithCase, contains('al-ḥamdu'));
+      final wordsNoCase = utf8.decode(
+        exportText(marked, 'html', layout: ExportLayout.words, marks: true, caseEndings: false),
+      );
+      expect(wordsNoCase, contains('al-ḥamd'));
+      expect(wordsNoCase, isNot(contains('al-ḥamdu')));
+
+      // Commands: read, interlinear, and marks honor case_endings: 'no'.
+      final readNoCase = await call('read', {
+        'text': 'ar-bare',
+        'ref': '1',
+        'marks': 'yes',
+        'case_endings': 'no',
+      });
+      final readPassage = (readNoCase['passages'] as List).single as Json;
+      expect(readPassage['marked'], 'الْحَمْد لِلّٰه رَبّ الْعَالَمِين');
+
+      // Also works on natively vocalised Arabic texts without marks=yes.
+      final readNativeNoCase = await call('read', {
+        'text': 'ar-ed',
+        'ref': '1',
+        'case_endings': 'no',
+      });
+      expect(
+        ((readNativeNoCase['passages'] as List).single as Json)['text'],
+        'الْحَمْد لِلّٰه رَبّ الْعَالَمِين',
+      );
+
+      final inter = await call('interlinear', {
+        'text': 'ar-bare',
+        'ref': '1',
+        'marks': 'yes',
+        'case_endings': 'no',
+      });
+      final words = ((inter['passages'] as List).single as Json)['words'] as List;
+      expect((words.first as Json)['marked'], 'الْحَمْد');
+      expect((words.first as Json)['transliteration'], 'al-ḥamd');
+
+      final restoredNoCase = await call('marks', {
+        'words': 'الحمد لله',
+        'from': 'ar-ed',
+        'case_endings': 'no',
+      });
+      expect(((restoredNoCase['passages'] as List).single as Json)['text'], 'الْحَمْد لِلّٰه');
+
+      // CLI export --marks=yes --case-endings=no
+      final temp = Directory.systemTemp.createTempSync('folio_export_marks_');
+      addTearDown(() => temp.deleteSync(recursive: true));
+      final folder = FolderLibrary(temp)
+        ..save('ar-bare', addMarks(Pack.open(bareBytes), [Pack.open(edBytes)]));
+      final outPath = '${temp.path}/out.txt';
+      expect(
+        await runCli([
+          'export',
+          'ar-bare',
+          '--marks=yes',
+          '--case-endings=no',
+          '--out=$outPath',
+        ], library: folder),
+        0,
+      );
+      final exported = File(outPath).readAsStringSync();
+      expect(exported, contains('الْحَمْد لِلّٰه رَبّ الْعَالَمِين'));
+      expect(exported, isNot(contains('الْحَمْدُ')));
+    },
+  );
 
   test('works of the collections are found', () async {
     final all = await run('works', {});

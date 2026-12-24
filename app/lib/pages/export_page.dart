@@ -35,7 +35,8 @@ class _ExportPageState extends State<ExportPage> {
     _ => ExportLayout.columns,
   };
   late bool _sentences = _shelf.bySentence;
-  late bool _points = _shelf.showPoints, _endings = _shelf.showEndings;
+  late bool _points = _shelf.showPoints;
+  late bool _caseEndings = _shelf.showCaseEndings;
   String? _error;
   bool _working = false;
   final _button = GlobalKey();
@@ -84,12 +85,13 @@ class _ExportPageState extends State<ExportPage> {
       final bytes =
           into?.file ??
           exportText(
-            _endings ? pack : pack.withoutAddedEndings,
+            pack,
             _format,
             beside: beside,
             layout: _layout,
             sentences: _sentences,
             marks: _points && hasAddedMarks(pack.info),
+            caseEndings: _caseEndings,
           );
       final left = into == null ? 0 : into.missing.length + into.changed.length;
       if (!mounted) return;
@@ -198,16 +200,12 @@ class _ExportPageState extends State<ExportPage> {
           title: Text(tr('Added points and accents')),
           onChanged: (v) => setState(() => _points = v),
         ),
-      if (_points &&
-          hasAddedMarks(widget.info) &&
-          hasVowelEndings(widget.info.language) &&
-          !_keepsLayout)
+      if (hasCaseEndings(widget.info.language) && !_keepsLayout)
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          value: _endings,
-          title: Text(tr('Vowels at the ends of words')),
-          subtitle: Text(tr('They mostly tell case and mood, and are the least sure')),
-          onChanged: (v) => setState(() => _endings = v),
+          value: _caseEndings,
+          title: Text(tr('Case endings')),
+          onChanged: (v) => setState(() => _caseEndings = v),
         ),
       Message(
         tr(

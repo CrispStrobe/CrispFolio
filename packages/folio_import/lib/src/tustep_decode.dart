@@ -86,6 +86,18 @@ class TustepDecoder {
   /// Back to Latin script, as at the start of a paragraph.
   void reset() => _script = 'L';
 
+  /// Decodes [text] in Latin script without disturbing the active script of
+  /// surrounding text (used for inline footnotes, apparatus, and margin notes).
+  String decodeIsolated(String text) {
+    final saved = _script;
+    _script = 'L';
+    try {
+      return decode(text);
+    } finally {
+      _script = saved;
+    }
+  }
+
   String decode(String text) {
     _s = converted
         ? text.replaceAll('\u00AD', '')
@@ -272,8 +284,17 @@ class TustepDecoder {
       if (length == 0) break;
       marks.add(mark);
       _at += length;
-      // Greek and Arabic also write several signs after one %.
+      // Greek and Arabic also write several signs after one % (including
+      // two-character marks such as // for kasra, "" for kasratan, .. for dot below).
       while ((_script == 'G' || _script == 'A') && _at < _s.length) {
+        if (_at + 2 <= _s.length) {
+          final pair = table['%${_s.substring(_at, _at + 2)}'];
+          if (pair != null) {
+            marks.add(pair);
+            _at += 2;
+            continue;
+          }
+        }
         final next = table['%${_s[_at]}'];
         if (next == null) break;
         marks.add(next);

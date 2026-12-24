@@ -400,11 +400,6 @@ is right if all its marks are:
 - `marks-hebrew` is for modern Hebrew only: on the Bible it has 58 % of the words right, and the
   texts more. For texts in modern Hebrew (`he`), `marks-older-hebrew` is still asked first, since the
   texts with that code in the collections are rabbinic.
-- The vowels at the ends of Arabic words mostly tell case and mood, and are the least sure. They can
-  be hidden (`--endings=no`, a switch in the app); those that are printed stay. Readings that differ
-  only there then count as one, so fewer words are in doubt. The share of a model still includes
-  the ending, so it is lower than it could be. `Pack.withoutAddedEndings` is the text read in this
-  way, for showing and for the export; a pack must not be built from it.
 - The native library of CrispEmbed runs the model if it is there and new enough, some hundreds of
   words in a second in one thread. More threads wait busily for each other, and on a computer with
   other work they took up to fifty times as long.

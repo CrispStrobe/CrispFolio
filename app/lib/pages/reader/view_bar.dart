@@ -224,9 +224,11 @@ class _OptionsBar extends StatelessWidget {
         ? null
         : linkModelsFor(pack, other).where(shelf.canHold).firstOrNull;
     final points = [pack, ?other].any((p) => hasAddedMarks(p.info));
-    final endings =
-        shelf.showPoints &&
-        [pack, ?other].any((p) => hasAddedMarks(p.info) && hasVowelEndings(p.info.language));
+    final caseEndings = [pack, ?other].any(
+      (p) =>
+          hasCaseEndings(p.info.language) &&
+          (!lacksMarks(p) || (hasAddedMarks(p.info) && shelf.showPoints)),
+    );
     final hint = switch (other) {
       null when byWord && !glosses => tr(
         'This text has no glosses. Choose a translation beside it to see it below the words.',
@@ -241,7 +243,7 @@ class _OptionsBar extends StatelessWidget {
       ]),
       _ => null,
     };
-    if (hint == null && !(open && (latin || glosses || points || other != null))) {
+    if (hint == null && !(open && (latin || glosses || points || caseEndings || other != null))) {
       return const SizedBox.shrink();
     }
     return Container(
@@ -282,13 +284,12 @@ class _OptionsBar extends StatelessWidget {
                 shelf.saveSettings();
               },
             ),
-          if (open && endings)
+          if (open && caseEndings)
             FilterChip(
-              label: Text(tr('Vowels at the ends of words')),
-              tooltip: tr('They mostly tell case and mood, and are the least sure'),
-              selected: shelf.showEndings,
+              label: Text(tr('Case endings')),
+              selected: shelf.showCaseEndings,
               onSelected: (v) {
-                shelf.showEndings = v;
+                shelf.showCaseEndings = v;
                 shelf.saveSettings();
               },
             ),

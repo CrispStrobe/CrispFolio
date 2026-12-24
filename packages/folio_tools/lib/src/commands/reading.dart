@@ -12,13 +12,14 @@ List<int> _find(Pack pack, String ref) {
 }
 
 Future<Json> _read(Library library, Json a) async {
-  final pack = _withoutEndings(await library.open(a['text'] as String), a);
+  final pack = await library.open(a['text'] as String);
   final found = _find(pack, a['ref'] as String);
   final limit = a['limit'] as int, view = a['view'] as String;
   if (!const {'columns', 'lines'}.contains(view)) {
     throw UserError('Unknown view "$view": use columns or lines');
   }
   final marks = _wantsMarks(pack, a);
+  final caseEndings = _wantsCaseEndings(a);
   final other = switch (a['with']) {
     final String id => await library.open(id),
     _ => null,
@@ -44,19 +45,26 @@ Future<Json> _read(Library library, Json a) async {
         {
           'ref': pack.refs[p],
           'page': ?_page(pack, p),
-          'text': pack.passageText(p),
+          'text': !caseEndings && hasCaseEndings(pack.info.language)
+              ? '${pack.lead(p)}${markedText(pack, pack.start(p), pack.end(p), marks: false, caseEndings: false)}'
+                    .trim()
+              : pack.passageText(p),
           if (marks) ...{
-            'marked': '${pack.lead(p)}${markedText(pack, pack.start(p), pack.end(p))}'.trim(),
+            'marked':
+                '${pack.lead(p)}${markedText(pack, pack.start(p), pack.end(p), caseEndings: caseEndings)}'
+                    .trim(),
             'doubtful': [
               for (var t = pack.start(p); t < pack.end(p); t++)
-                if (AddedMarks.of(pack, t)?.doubtful ?? false) shownWord(pack, t),
+                if (AddedMarks.of(pack, t)?.doubtful ?? false)
+                  shownWord(pack, t, caseEndings: caseEndings),
             ],
           },
           if (other != null) ...{
             'aligned': [
               for (final l in alignedLines(pack, p, other))
                 {
-                  if (l.source case final s?) 'text': stretchText(pack, s, marks: marks),
+                  if (l.source case final s?)
+                    'text': stretchText(pack, s, marks: marks, caseEndings: caseEndings),
                   if (l.other.isNotEmpty)
                     'beside': [for (final s in l.other) stretchText(other, s)].join(' '),
                 },
@@ -130,9 +138,13 @@ bool _wantsMarks(Pack pack, Json a) {
   return marks == 'yes';
 }
 
-/// [pack], or without the added vowels at the ends of words if that is wanted.
-Pack _withoutEndings(Pack pack, Json a) =>
-    _endings(a['endings'] as String, pack.info.language) ? pack : pack.withoutAddedEndings;
+bool _wantsCaseEndings(Json a) {
+  final value = a['case_endings'] as String;
+  if (!const {'yes', 'no'}.contains(value)) {
+    throw UserError('Unknown value "$value" for case_endings: use yes or no');
+  }
+  return value == 'yes';
+}
 
 String? _page(Pack pack, int passage) =>
     pack.start(passage) < pack.end(passage) ? pack.page(pack.start(passage)) : null;

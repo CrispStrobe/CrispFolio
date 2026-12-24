@@ -138,7 +138,7 @@ List<(String, int, String)>? _numbered(List<String> lines) {
   ];
 }
 
-final _divided = RegExp(r'\p{L}-$', unicode: true);
+final _divided = RegExp(r'\p{L}\p{M}*-$', unicode: true);
 final _goesOn = RegExp(r'^(?!(?:und|oder|bzw|et|and|or)\b)\^?\p{Ll}', unicode: true);
 
 /// Adds the next [line] to [text], and puts a word together that was divided
@@ -367,8 +367,16 @@ class _Layout {
     _write(_comment ? '' : text.substring(at));
   }
 
-  /// `^&` and `^$` are printed characters, not instructions.
-  static bool _isPrinted(String text, int at) => at > 0 && text[at - 1] == '^';
+  /// `^&` and `^$` are printed characters, not instructions; an even number of
+  /// preceding `^` signs (such as `^^`) stands for literal carets before a real
+  /// instruction.
+  static bool _isPrinted(String text, int at) {
+    var carets = 0;
+    while (at - 1 - carets >= 0 && text[at - 1 - carets] == '^') {
+      carets++;
+    }
+    return carets.isOdd;
+  }
 
   void _tag(String tag) {
     final ref = _reference.firstMatch(tag)?[1] ?? _cocoa.firstMatch(tag)?[1];
@@ -428,7 +436,7 @@ class _Layout {
       (m) =>
           _isPrinted(text, m.start) || (m as RegExpMatch).namedGroup('number') != null ? m[0]! : '',
     );
-    return _decoder.decode(kept).replaceAll(RegExp(r'\s+'), ' ').trim();
+    return _decoder.decodeIsolated(kept).replaceAll(RegExp(r'\s+'), ' ').trim();
   }
 
   void _mark(String type, Map<String, String> data) =>
