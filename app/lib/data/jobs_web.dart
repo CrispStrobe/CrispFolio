@@ -20,6 +20,9 @@ class Jobs {
   final Storage _storage;
   final _engines = <String, Object>{};
 
+  /// Between 'learn' and 'finish'.
+  TranslationLinks? _links;
+
   /// Does the work of the given [kind]. [tell] hears of progress and of parts of
   /// the result; it throws if the work is no longer wanted.
   Future<JSAny?> run(String kind, List<JSAny?> given, void Function(JSAny? news) tell) async {
@@ -35,12 +38,36 @@ class Jobs {
       case 'model':
         return await _model(text(0), _seldom(tell));
       case 'link':
-        final links = startLinking((
-          source: bytes(0),
-          translation: bytes(1),
-          helpers: [for (var i = 2; i < given.length; i += 2) (bytes(i), bytes(i + 1))],
-        ));
+        final links = startLinking(_linkJob(given));
         await _paced(links.run(), _seldom(tell));
+        return exactly(links.pack);
+      case 'learn':
+        final links = _links = startLinking(_linkJob(given));
+        await _paced(links.learn(), _seldom(tell));
+        return [
+          for (final (:source, :target) in links.sentences)
+            jsonEncode([source.words, source.gaps, target.words, target.gaps]).toJS,
+        ].toJS;
+      case 'judge':
+        final matcher = WordMatcher.ofFile(await _read(text(0)));
+        final clock = Stopwatch()..start();
+        for (final pair in texts(1)) {
+          final [a, b, c, d] = [
+            for (final l in jsonDecode(pair) as List) (l as List).cast<String>(),
+          ];
+          for (final step in matcher.judge((words: a, gaps: b), (words: c, gaps: d))) {
+            if (step != null) tell(step.toJS);
+            if (clock.elapsedMilliseconds < 40) continue;
+            await Future<void>.delayed(Duration.zero);
+            clock.reset();
+          }
+        }
+        return null;
+      case 'finish':
+        final links = _links!
+          ..finish(linkModels.firstWhere((m) => m.id == text(0)), [
+            for (final j in given.skip(1)) (j as JSFloat32Array).toDart,
+          ]);
         return exactly(links.pack);
       case 'add':
         return exactly(
@@ -99,6 +126,15 @@ class Jobs {
       default:
         throw ArgumentError.value(kind);
     }
+  }
+
+  static LinkJob _linkJob(List<JSAny?> given) {
+    Uint8List bytes(int i) => (given[i] as JSUint8Array).toDart;
+    return (
+      source: bytes(0),
+      translation: bytes(1),
+      helpers: [for (var i = 2; i < given.length; i += 2) (bytes(i), bytes(i + 1))],
+    );
   }
 
   /// Tells of progress in steps of half a percent.

@@ -47,6 +47,10 @@ const germanMessages = {
   'spaCy, French': 'spaCy, Französisch',
   'DictaBERT, Modern Hebrew; for older texts only a first guess':
       'DictaBERT, modernes Hebräisch; für ältere Texte nur eine erste Vermutung',
+  'Better links between Greek or Latin words and an English or Latin translation':
+      'Bessere Verknüpfung griechischer und lateinischer Wörter mit englischer oder lateinischer '
+      'Übersetzung',
+  'Better links between Greek or Latin words and translations in many languages': 'Bessere Verknüpfung griechischer und lateinischer Wörter mit Übersetzungen in vielen Sprachen',
   'Search by meaning, more precise but slower': 'Suche nach dem Sinn, genauer, aber langsamer',
   'Search by meaning in about a hundred languages': 'Suche nach dem Sinn in etwa hundert Sprachen',
   'Parallel passages within the Hebrew Bible, by MiqraBERT':

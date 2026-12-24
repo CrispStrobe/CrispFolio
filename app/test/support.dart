@@ -108,6 +108,24 @@ class FakeModels implements ModelStore, Translator, Encoder {
     ]);
   }
 
+  /// The first words belong together, and the last.
+  @override
+  Future<Uint8List> link(
+    LinkJob job,
+    WordLinkModel model,
+    void Function(double done) onProgress,
+  ) async {
+    onProgress(0.5);
+    final links = startLinking(job)..learn().forEach((_) {});
+    links.finish(model, [
+      for (final (:source, :target) in links.sentences)
+        Float32List(source.words.length * target.words.length)
+          ..first = 1
+          ..last = 1,
+    ]);
+    return links.pack;
+  }
+
   /// Light and its opposite, in two languages.
   @override
   Stream<Float32List> encode(List<String> texts) async* {

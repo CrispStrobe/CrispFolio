@@ -180,12 +180,38 @@ Future<Json> _translate(Library library, Json a) async {
   };
 }
 
+/// The model called [id], or else the best that is installed, unless the texts
+/// are so long that it takes many minutes. Null for none.
+WordLinkModel? _linkModel(Library library, String? id, Pack source, Pack target) {
+  if (id == 'none' || id == null && source.tokenCount + target.tokenCount > 50000) return null;
+  final installed = library is LinkingLibrary ? library.installedModels : const <String>{};
+  final fitting = linkModelsFor(source, target);
+  if (id == null) return fitting.where((m) => installed.contains(m.id)).firstOrNull;
+  final model =
+      fitting.where((m) => m.id == id).firstOrNull ??
+      (throw UserError(
+        'No model called "$id" links ${target.info.language} to ${source.info.language} here. '
+        'There ${fitting.isEmpty ? 'is none' : 'is: ${fitting.map((m) => m.id).join(', ')}'}',
+      ));
+  if (!installed.contains(id)) {
+    throw UserError('The model "$id" is not installed. Get it with: folio get $id');
+  }
+  return model;
+}
+
 Future<Json> _align(Library library, Json a) async {
   if (library is! WritableLibrary) throw UserError('This library cannot be changed');
   final source = await library.open(a['text'] as String);
   final translation = await library.open(a['translation'] as String);
   final helpers = await alignmentHelpers(library, source, translation);
-  final alignment = TranslationLinks(source, translation, helpers: helpers)..run().forEach((_) {});
+  final alignment = TranslationLinks(source, translation, helpers: helpers)
+    ..learn().forEach((_) {});
+  final model = _linkModel(library, a['model'] as String?, source, translation);
+  final pairs = model == null ? const <SentencePair>[] : alignment.sentences;
+  alignment.finish(
+    model,
+    pairs.isEmpty ? const [] : await (library as LinkingLibrary).judge(model!, pairs).toList(),
+  );
   final bytes = alignment.pack;
   await library.store(bytes);
   final stored = Pack.open(bytes), layer = stored.layer(linkLayer(source.info.id))!;
@@ -204,6 +230,7 @@ Future<Json> _align(Library library, Json a) async {
       true => 'reliable',
       false => 'doubtful',
     },
+    if (pairs.isNotEmpty) 'model': model!.credit,
     'words': translation.tokenCount,
     'linked': linkedWords,
     'doubtful': doubtful,

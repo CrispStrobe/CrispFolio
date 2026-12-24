@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
@@ -213,6 +214,34 @@ void main() {
       expect([
         for (final l in aligner.links) l.replaceAll('?', ''),
       ], truth.take(3).expand((l) => l).toList());
+    });
+
+    test('takes the judgement of a model where there is one', () {
+      final s = pack(info('s', 'la'), source), t = pack(info('t', 'en'), target);
+      final aligner = TextAligner(s, t)..learn().forEach((_) {});
+      final pairs = aligner.sentences;
+      expect(pairs, hasLength(400));
+      expect(pairs.first.source.words.join(' '), source['GEN.1.1']);
+      expect(pairs.first.target.words.join(' '), target['GEN.1.1']);
+      expect(pairs.first.target.gaps, hasLength(5));
+
+      // All words of the source beside 0 = nothing, 1 = sure, 2 = likely.
+      List<Float32List> all(List<double> of) => [
+        for (var i = 0; i < 400; i++) Float32List.fromList(of),
+      ];
+      const no = 0.0, some = 1e-5, likely = 0.01;
+      aligner.link(all([no, 1, no, likely, no, no, no, no, no, likely, no, no, some, no, no]));
+      final links = aligner.links.take(5).toList();
+      // What was learnt counts only where the model thinks it possible.
+      expect((links[1], links[2]), ('1', '3?'));
+      // It is sure if both agree, even if the model is not.
+      expect((links[3], links[4]), ('1?', '2'));
+
+      // Where the model knows nothing, all is as without it.
+      aligner.link();
+      final alone = aligner.links;
+      aligner.link(all(List.filled(15, double.nan)));
+      expect(aligner.links, alone);
     });
 
     test('finds the words in long passages by their sentences', () {

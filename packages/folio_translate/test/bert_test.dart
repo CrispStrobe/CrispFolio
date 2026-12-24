@@ -7,7 +7,7 @@ void main() {
   test('only the kind of model that is known is converted', () async {
     await expectLater(
       convertBert(
-        config: tinyConfig('roberta'),
+        config: tinyConfig('gpt2'),
         tokenizer: tinyTokenizer(own: false),
         weights: const Stream.empty(),
         write: (_) async {},

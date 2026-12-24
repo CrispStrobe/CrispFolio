@@ -22,6 +22,10 @@ abstract interface class ModelStore {
   Future<Translator> open(String id);
   Future<Encoder> openEncoder(String id);
 
+  /// Links the words of a translation with the help of [model], as [linkWords]
+  /// does without.
+  Future<Uint8List> link(LinkJob job, WordLinkModel model, void Function(double done) onProgress);
+
   /// Gives [text] with what [model] finds out about its words.
   Future<Uint8List> analyse(
     Uint8List text,
@@ -60,6 +64,9 @@ Uint8List addNow(TextJob job) => switch (job.add) {
 
 /// The files of a translation and its source, and of texts to learn from.
 typedef LinkJob = ({Uint8List source, Uint8List translation, List<(Uint8List, Uint8List)> helpers});
+
+/// What part of the work is done before a model is asked.
+const learningShare = 0.1;
 
 TranslationLinks startLinking(LinkJob job) =>
     TranslationLinks.ofFiles(job.source, job.translation, helpers: job.helpers);

@@ -43,6 +43,42 @@ void main() {
     expect(find.text('ektisen'), findsNothing);
   });
 
+  testWidgets('a model links the words better', (tester) async {
+    ImportResult verse(String id, String language, String text) =>
+        importVerseLines(text, 'JHN 1:1', info(id, language, 'bible'));
+    final shelf = await shelfWith([
+      verse('gr', 'grc', 'θεὸς μέγας ἔκτισεν'),
+      verse('en', 'en', 'God truly made'),
+    ]);
+    shelf.beside['gr'] = 'en';
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of gr'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Word by word'));
+    await tester.pumpAndSettle();
+    expect(find.text('Link the words better'), findsNothing);
+    await tester.tap(find.text('Link the words'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Link the words better'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('takes 1 min or more'), findsOneWidget);
+    expect(find.textContaining('543 MB'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(shelf.installedModels, isEmpty);
+
+    await tester.tap(find.text('Link the words better'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Link'));
+    await tester.pumpAndSettle();
+    expect(shelf.installedModels, {'links'});
+    expect(find.text('Link the words better'), findsNothing);
+    final links = (await shelf.open('en')).layer(linkLayer('gr'))!;
+    expect((links.value(0), links.value(2)), ('1', '3'));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a machine translates a section, and it stands beside the text', (tester) async {
     final shelf = await shelfWith([greek()])
       ..readers = ['de'];

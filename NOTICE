@@ -44,6 +44,11 @@ Models are not part of this repository or of the app either. The user can
 download them; the app shows the credit of each:
 Opus-MT and OPUS-MT tc-bible-big by Helsinki-NLP (CC BY 4.0, Apache 2.0),
 MADLAD-400 by Google (Apache 2.0), multilingual-e5 by Microsoft (MIT).
+Models that link words: PhilBerta-WordAlignment by GLAUx (Apache 2.0), based on PhilBerta
+by Frederick Riemenschneider and Anette Frank ("Exploring Large Language Models for
+Classical Philology", ACL 2023); and the Ancient Greek alignment model by Ugarit (Tariq
+Yousef, Chiara Palladino, Farnoosh Shamsian and others, CC BY 4.0), based on XLM-RoBERTa.
+Both are changed on the device: only the first eight layers are kept, with eight bits.
 The same goes for spaCy pipelines: odyCy and greCy for Greek and LatinCy for Latin
 (MIT), and those of Explosion for German and English (MIT) and French (LGPL-LR); and to
 DictaBERT-tiny-joint by Dicta for Hebrew (CC BY 4.0, converted on the device).

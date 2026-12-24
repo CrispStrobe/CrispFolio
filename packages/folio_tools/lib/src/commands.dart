@@ -18,6 +18,7 @@ import 'columns.dart';
 import 'lemmas.dart';
 import 'meanings.dart';
 import 'library.dart';
+import 'link_models.dart';
 import 'machine.dart';
 import 'meaning.dart';
 import 'models.dart';
@@ -352,10 +353,16 @@ final List<Command> commands = [
     'Works out which words of a translation render which words of its source, and stores the '
         'links with the translation. If the two are divided differently, the sentences are matched '
         'first, and a copy of the translation is stored that is divided like the source. The '
-        'order must be the same in both. A Bible takes about two minutes.',
+        'order must be the same in both. A Bible takes about two minutes. Models make the links '
+        'better, but take about a minute for 10000 words.',
     const [
       Param('text', 'Id of the source', required: true),
       Param('translation', 'Id of the translation', required: true),
+      Param(
+        'model',
+        'Id of a model that helps, such as links or links-ugarit, or none. Else the best that is '
+            'installed helps with texts of up to 50000 words, counted with the translation',
+      ),
     ],
     _align,
     (r) =>
