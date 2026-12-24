@@ -74,9 +74,6 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       The models that exist fail on the Bible: 58 % of the words right, where the texts we
       have give 66 %.
 23. **Codebase improvements** (one lane at a time, each a branch of its own, merged to `main`):
-    - **IMP-05, Bounded Pack LRU cache** (claimed): add a byte-budgeted LRU cache to `FolderLibrary._open`
-      and `Shelf._open` and avoid retaining packs during `search all` to prevent OOM on phones and
-      browsers.
     - **IMP-06, Download resilience and integrity**: add HTTP timeouts and transient error retries
       in `download.dart` and `models.dart`, support resumable `Range` downloads for `.part` model
       files, and verify SHA-256 checksums for prebuilt packs and models.

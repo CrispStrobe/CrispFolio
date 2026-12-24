@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-05, Bounded Pack LRU cache**: added `Pack.byteLength`, a byte-budgeted `PackCache` LRU
+  and `TransientLibrary` (`openTransient`/`openOnce`) in `folio_tools`, wired into `FolderLibrary`
+  (256 MB cap) and `Shelf` (96 MB cap), and updated multi-text `search` to avoid retaining
+  transiently scanned packs.
 - **IMP-03, Native FFI lifecycle and safety**: kept persistent worker isolates with open native
   sessions in `NativeTranslator` and `NativeEncoder` (serialized per-unit requests, explicit
   `close()` + `Finalizer`, safe stream cancellation without killing mid-FFI, `onError` wiring),

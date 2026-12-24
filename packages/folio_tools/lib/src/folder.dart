@@ -19,12 +19,14 @@ import 'whole_texts.dart' show Listener;
 class FolderLibrary
     implements
         WritableLibrary,
+        TransientLibrary,
         ModelLibrary,
         MeaningLibrary,
         LinkingLibrary,
         ServiceLibrary,
         Listener {
-  FolderLibrary(this.folder);
+  FolderLibrary(this.folder, {int cacheBytes = 256 * 1024 * 1024})
+    : _open = PackCache<Pack>(maxBytes: cacheBytes);
 
   /// `$FOLIO_HOME`, or `.crispfolio` in the home folder.
   factory FolderLibrary.standard() {
@@ -34,7 +36,10 @@ class FolderLibrary
   }
 
   final Directory folder;
-  final _open = <String, Pack>{};
+  final PackCache<Pack> _open;
+
+  /// Number of packs currently retained in memory.
+  int get cachedCount => _open.length;
 
   /// Whether a person gives the commands, not an assistant.
   bool byUser = false;
@@ -132,18 +137,27 @@ class FolderLibrary
     }
   }
 
-  @override
-  Future<Pack> open(String id) async {
-    final cached = _open[id];
-    if (cached != null) return cached;
+  Future<Pack> _readPack(String id) async {
     final file = _file(id);
     if (!file.existsSync()) {
       throw UserError(
         'No text "$id". Installed: ${packs.isEmpty ? 'none' : packs.map((p) => p.id).join(', ')}',
       );
     }
-    return _open[id] = Pack.open(await file.readAsBytes());
+    return Pack.open(await file.readAsBytes());
   }
+
+  @override
+  Future<Pack> open(String id) async {
+    final cached = _open.get(id);
+    if (cached != null) return cached;
+    final pack = await _readPack(id);
+    _open.put(id, pack, pack.byteLength);
+    return pack;
+  }
+
+  @override
+  Future<Pack> openTransient(String id) async => _open.get(id) ?? await _readPack(id);
 
   @override
   Future<void> store(Uint8List bytes) async => save(PackInfo.peek(bytes)!.id, bytes);

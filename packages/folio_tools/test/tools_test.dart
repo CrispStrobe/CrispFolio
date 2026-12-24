@@ -711,6 +711,48 @@ void main() {
       0,
     );
   });
+
+  test('PackCache and FolderLibrary evict least-recently-used packs by byte budget', () async {
+    final cache = PackCache<String>(maxBytes: 10);
+    cache.put('a', 'A', 6);
+    cache.put('b', 'B', 6);
+    expect(cache.containsKey('a'), isFalse);
+    expect(cache.containsKey('b'), isTrue);
+    cache.put('c', 'C', 4);
+    expect(cache.get('b'), 'B'); // touches b so c becomes oldest
+    cache.put('d', 'D', 4);
+    expect(
+      [cache.containsKey('b'), cache.containsKey('c'), cache.containsKey('d')],
+      [true, false, true],
+    );
+    expect(cache.totalBytes, 10);
+
+    final dir = Directory.systemTemp.createTempSync('folio-lru-');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final a = importPlain('alpha beta gamma', info('a', 'en', 'plain')).pack.build();
+    final b = importPlain('delta epsilon zeta', info('b', 'en', 'plain')).pack.build();
+    final c = importPlain('eta theta iota', info('c', 'en', 'plain')).pack.build();
+    final lib = FolderLibrary(dir, cacheBytes: a.length + b.length);
+    lib
+      ..save('a', a)
+      ..save('b', b)
+      ..save('c', c);
+
+    await lib.open('a');
+    await lib.open('b');
+    expect(lib.cachedCount, 2);
+    // Searching all texts opens `c` transiently without evicting `a` or `b`.
+    final found = await commands.singleWhere((cmd) => cmd.name == 'search')(lib, {
+      'text': 'all',
+      'query': 'iota',
+    });
+    expect(found['texts'], hasLength(1));
+    expect(lib.cachedCount, 2);
+
+    // Opening `c` permanently evicts the oldest (`a`) to stay within budget.
+    await lib.open('c');
+    expect(lib.cachedCount, 2);
+  });
 }
 
 /// Has a model that says the words backwards.

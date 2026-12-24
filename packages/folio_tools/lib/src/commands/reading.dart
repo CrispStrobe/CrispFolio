@@ -132,7 +132,7 @@ Future<Json> _search(Library library, Json a) async {
   }
   final found = <Json>[], nothing = <String>[], skipped = <String, String>{};
   for (final id in wanted.contains('all') ? _readable(library) : wanted) {
-    final pack = await library.open(id);
+    final pack = await openOnce(library, id);
     try {
       final result = _searchOne(pack, query, a, 3);
       if (result['passages'] == 0) {
