@@ -82,7 +82,7 @@ class _WordDetailsState extends State<_WordDetails> {
           (entries) => entries.isNotEmpty
               ? Entries(entries)
               : _served
-              ? const Message('No dictionary article found for this form.')
+              ? Message(tr('No dictionary article found for this form.'))
               : const SizedBox.shrink(),
         ),
         if (!_served)
@@ -98,7 +98,7 @@ class _WordDetailsState extends State<_WordDetails> {
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
               icon: const Icon(Icons.travel_explore),
-              label: const Text('Look up in Grimm and other dictionaries'),
+              label: Text(tr('Look up in Grimm and other dictionaries')),
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => LookupPage(word: _parts.first['text'], online: true),
@@ -108,7 +108,7 @@ class _WordDetailsState extends State<_WordDetails> {
           ),
         const SizedBox(height: 12),
         Text(
-          '${displayRef(_pack.refs[widget.detail.passage], info.references)} · ${info.title}',
+          '${shownRef(_pack.refs[widget.detail.passage], info.references)} · ${info.title}',
           style: theme.textTheme.bodySmall,
         ),
       ],
@@ -128,21 +128,21 @@ class _WordDetailsState extends State<_WordDetails> {
     String text(NamedWord w) {
       final at = _pack.passageOf(w.from);
       final word = _pack.text(w.from, w.to).replaceAll(RegExp(r'[\s,.;·:]+$'), '');
-      return at == passage ? word : '$word (${displayRef(_pack.refs[at], info.references)})';
+      return at == passage ? word : '$word (${shownRef(_pack.refs[at], info.references)})';
     }
 
     return [
       for (final MapEntry(key: how, value: words) in byHow.entries)
         Text(
           '${switch (how) {
-            'refers' => 'Means',
-            'subject' => 'Subject',
-            'head' => 'Depends on',
-            'A0' => 'Who',
-            'A1' => 'Whom or what',
-            _ => 'Also involved',
+            'refers' => tr('Means'),
+            'subject' => tr('Subject'),
+            'head' => tr('Depends on'),
+            'A0' => tr('Who'),
+            'A1' => tr('Whom or what'),
+            _ => tr('Also involved'),
           }}: ${words.take(4).map(text).join(', ')}${words.length > 4 ? ' …' : ''}'
-          '${how == 'head' && relation.isNotEmpty ? ' (${explainRelation(relation)})' : ''}',
+          '${how == 'head' && relation.isNotEmpty ? ' (${trGrammar(explainRelation(relation))})' : ''}',
           style: Theme.of(context).textTheme.bodyMedium,
         ),
     ];
@@ -169,7 +169,7 @@ class _WordDetailsState extends State<_WordDetails> {
                   ),
                 if (part['lemma'] case final lemma?)
                   TextSpan(
-                    text: alone ? 'from $lemma' : lemma,
+                    text: alone ? tr('from {0}', [lemma]) : lemma,
                     style: readingStyle(
                       context,
                       info.language,
@@ -182,7 +182,7 @@ class _WordDetailsState extends State<_WordDetails> {
           if (part['gloss'] case final gloss?)
             Text(gloss.replaceAll('.', ' '), style: theme.textTheme.bodyLarge),
           if (part['sense'] case final sense?)
-            Text('Meaning here: $sense', style: theme.textTheme.bodyMedium),
+            Text(tr('Meaning here: {0}', [sense]), style: theme.textTheme.bodyMedium),
           if (part['domain'] case final domain?)
             for (final d in domain.split('; '))
               TextButton.icon(
@@ -191,7 +191,7 @@ class _WordDetailsState extends State<_WordDetails> {
                   alignment: Alignment.centerLeft,
                 ),
                 icon: const Icon(Icons.hub_outlined, size: 20),
-                label: Text('Other words for "${d.split(' › ').last}"'),
+                label: Text(tr('Other words for "{0}"', [d.split(' › ').last])),
                 onPressed: () => widget.onSearch(
                   'domain:${fold(d.split(' › ').last, 'en').replaceAll(' ', '_')}',
                 ),
@@ -199,35 +199,39 @@ class _WordDetailsState extends State<_WordDetails> {
           if (code != null)
             Text(
               [
-                if (code.contains('=') && part['pos'] != null) explainWordClass(part['pos']!),
+                if (code.contains('=') && part['pos'] != null)
+                  trGrammar(explainWordClass(part['pos']!)),
                 if (meaning == null)
                   code
                 else if (code.contains('='))
-                  meaning
+                  trGrammar(meaning)
                 else
-                  '$meaning ($code)',
+                  '${trGrammar(meaning)} ($code)',
               ].join(', '),
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             )
           else if (part['pos'] case final pos?)
-            Text(explainWordClass(pos), style: theme.textTheme.bodyMedium),
+            Text(trGrammar(explainWordClass(pos)), style: theme.textTheme.bodyMedium),
           ..._named(context, token),
           if (part['guess'] != null || isGuessed(info))
             Text(
               part['morph'] != null || part['pos'] != null
-                  ? 'Found by a program, not checked'
-                  : 'Lemma guessed, not analysed',
+                  ? tr('Found by a program, not checked')
+                  : tr('Lemma guessed, not analysed'),
               style: theme.textTheme.bodySmall,
             ),
           if (part['supplied'] != null)
-            Text('Supplied by the editor, in whole or in part', style: theme.textTheme.bodySmall),
+            Text(
+              tr('Supplied by the editor, in whole or in part'),
+              style: theme.textTheme.bodySmall,
+            ),
           if (query != null)
             TextButton.icon(
               style: TextButton.styleFrom(padding: EdgeInsets.zero),
               icon: const Icon(Icons.search, size: 20),
-              label: const Text('Find all forms in this text'),
+              label: Text(tr('Find all forms in this text')),
               onPressed: () => widget.onSearch(query),
             ),
         ],
@@ -236,14 +240,14 @@ class _WordDetailsState extends State<_WordDetails> {
   }
 }
 
-const _noteTitles = {
-  'note': 'Note',
-  'reading': 'Reading',
-  'alternative': 'Editor',
-  'deleted': 'Deleted in the source',
-  'added': 'Added in the source',
-  'supplied': 'Supplied by the editor',
-  'unclear': 'Unclear in the source',
-  'gap': 'Gap in the source',
-  Doubt.mark: 'Perhaps wrong',
+Map<String, String> get _noteTitles => {
+  'note': tr('Note'),
+  'reading': tr('Reading'),
+  'alternative': tr('Editor'),
+  'deleted': tr('Deleted in the source'),
+  'added': tr('Added in the source'),
+  'supplied': tr('Supplied by the editor'),
+  'unclear': tr('Unclear in the source'),
+  'gap': tr('Gap in the source'),
+  Doubt.mark: tr('Perhaps wrong'),
 };

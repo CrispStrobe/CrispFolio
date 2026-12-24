@@ -9,6 +9,7 @@ import '../parts/common.dart';
 import '../parts/hits.dart';
 import '../parts/offers.dart';
 import '../theme.dart';
+import '../words/words.dart';
 import 'collections_page.dart';
 import 'export_page.dart';
 import 'import_page.dart';
@@ -43,26 +44,28 @@ class LibraryPage extends StatelessWidget {
               Navigator.of(context)
                   .push(MaterialPageRoute<void>(builder: (_) => const ImportPage())),
           icon: const Icon(Icons.file_open_outlined),
-          label: const Text('Open files'),
+          label: Text(tr('Open files')),
         ),
         const SizedBox(width: 8),
       ],
       children: [
         if (texts.isEmpty)
-          const Message(
-            'No texts yet. Download one below, or open a TEI, TUSTEP or plain text file of your own. '
-            'Texts stay on this device and can be read offline.',
+          Message(
+            tr(
+              'No texts yet. Download one below, or open a TEI, TUSTEP or plain text file of your own. '
+              'Texts stay on this device and can be read offline.',
+            ),
             icon: Icons.menu_book_outlined,
           ),
         for (final i in texts) _TextTile(i),
         if (shelf.marks.isNotEmpty) const MarksTile(),
-        if (aids.isNotEmpty) const SectionTitle('Dictionaries and notes'),
+        if (aids.isNotEmpty) SectionTitle(tr('Dictionaries and notes')),
         for (final i in aids) _AidTile(i.info),
-        const SectionTitle('Collections'),
+        SectionTitle(tr('Collections')),
         const CollectionsTile(),
         for (final (title, aids) in [
-          ('Texts to download', false),
-          ('Dictionaries and notes to download', true),
+          (tr('Texts to download'), false),
+          (tr('Dictionaries and notes to download'), true),
         ])
           if ([
                 for (final e in offered)
@@ -112,7 +115,7 @@ class _TextTile extends StatelessWidget {
                       Text(describe(info), style: theme.textTheme.bodySmall),
                     if (place != null)
                       Text(
-                        'Continue at ${displayRef(place, info.references)}',
+                        tr('Continue at {0}', [shownRef(place, info.references)]),
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.primary,
                         ),
@@ -155,10 +158,10 @@ class _TextMenu extends StatelessWidget {
     final shelf = ShelfScope.of(context), notices = shelf.notices;
     try {
       await notices.during(
-        'Finding the dictionary forms of ${info.title}',
+        tr('Finding the dictionary forms of {0}', [info.title]),
         shelf.findLemmas(info.id),
       );
-      notices.say('${info.title} can now be searched by dictionary form');
+      notices.say(tr('{0} can now be searched by dictionary form', [info.title]));
     } catch (e) {
       notices.say(explain(e), kind: NoticeKind.error);
     }
@@ -166,25 +169,22 @@ class _TextMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => PopupMenuButton<VoidCallback>(
-    tooltip: 'More about ${info.title}',
+    tooltip: tr('More about {0}', [info.title]),
     onSelected: (action) => action(),
     itemBuilder: (_) => [
       PopupMenuItem(
         value: () => showAbout(context, info, words: item?.words),
-        child: const Text('Source and licence'),
+        child: Text(tr('Source and licence')),
       ),
       if (item != null && ShelfScope.of(context).canFindLemmas(item!))
-        PopupMenuItem(
-          value: () => _findLemmas(context),
-          child: const Text('Find dictionary forms'),
-        ),
+        PopupMenuItem(value: () => _findLemmas(context), child: Text(tr('Find dictionary forms'))),
       if (item != null)
         PopupMenuItem(
           value: () =>
               Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ExportPage(info))),
-          child: const Text('Save as a file…'),
+          child: Text(tr('Save as a file…')),
         ),
-      PopupMenuItem(value: () => _remove(context), child: const Text('Remove')),
+      PopupMenuItem(value: () => _remove(context), child: Text(tr('Remove'))),
     ],
   );
 
@@ -195,15 +195,15 @@ class _TextMenu extends StatelessWidget {
     final sure = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Remove ${info.title}?'),
+        title: Text(tr('Remove {0}?', [info.title])),
         content: Text(
           offered
-              ? 'You can download it again at any time.'
-              : 'It was made from your own file. To get it back you need that file.',
+              ? tr('You can download it again at any time.')
+              : tr('It was made from your own file. To get it back you need that file.'),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Keep')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Remove')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Keep'))),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Remove'))),
         ],
       ),
     );

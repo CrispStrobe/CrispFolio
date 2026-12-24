@@ -8,6 +8,7 @@ import '../parts/hits.dart';
 import '../parts/model_offer.dart';
 import '../parts/passage_text.dart';
 import '../theme.dart';
+import '../words/words.dart';
 import 'reader_page.dart';
 
 typedef _Found = List<({Pack pack, List<MeaningHit> hits})>;
@@ -116,11 +117,11 @@ class _MeaningPageState extends State<MeaningPage> {
       (m) => m.languages.isNotEmpty && (pack == null || m.fits(pack.info.language)),
     );
     return PageFrame(
-      title: 'Search by meaning',
+      title: tr('Search by meaning'),
       children: [
         if (pack != null) ...[
           Text(
-            '${displayRef(pack.refs[widget.passage], pack.info.references)} · ${pack.info.title}',
+            '${shownRef(pack.refs[widget.passage], pack.info.references)} · ${pack.info.title}',
             style: theme.bodySmall,
           ),
           const SizedBox(height: 4),
@@ -139,27 +140,29 @@ class _MeaningPageState extends State<MeaningPage> {
             textInputAction: TextInputAction.search,
             onSubmitted: (_) => _search(),
             decoration: InputDecoration(
-              labelText: 'A thought, as a sentence in any language',
+              labelText: tr('A thought, as a sentence in any language'),
               suffixIcon: IconButton(
-                tooltip: 'Search',
+                tooltip: tr('Search'),
                 icon: const Icon(Icons.search),
                 onPressed: _search,
               ),
             ),
           ),
-        const Message(
-          'A model on this device compares what sentences mean, across languages. It finds good '
-          'hints, but it also misses things and errs. Whole sentences work better than single '
-          'words.',
+        Message(
+          tr(
+            'A model on this device compares what sentences mean, across languages. It finds good '
+            'hints, but it also misses things and errs. Whole sentences work better than single '
+            'words.',
+          ),
           icon: Icons.info_outline,
         ),
         if (special.isNotEmpty || _model != null)
           DropdownButtonFormField<String?>(
             initialValue: _model,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: 'Compare with'),
+            decoration: InputDecoration(labelText: tr('Compare with')),
             items: [
-              const DropdownMenuItem(child: Text('The model for all languages')),
+              DropdownMenuItem(child: Text(tr('The model for all languages'))),
               for (final m in {...special, if (_model != null) meaningModel(_model!)})
                 DropdownMenuItem(value: m.id, child: Text(m.title)),
             ],
@@ -188,8 +191,8 @@ class _MeaningPageState extends State<MeaningPage> {
               ],
             ),
           ),
-        const SectionTitle('Texts to search'),
-        if (texts.isEmpty) const Message('No texts installed yet. Download some under Texts.'),
+        SectionTitle(tr('Texts to search')),
+        if (texts.isEmpty) Message(tr('No texts installed yet. Download some under Texts.')),
         if (texts.isNotEmpty && !ready)
           for (final m in meaningModels.reversed)
             if (_shelf.canHold(m) && (_model == null ? m.languages.isEmpty : m.id == _model))
@@ -229,7 +232,7 @@ class _HitTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(displayRef(ref, info.references), style: Theme.of(context).textTheme.bodySmall),
+            Text(shownRef(ref, info.references), style: Theme.of(context).textTheme.bodySmall),
             PassageText(
               pack: pack,
               from: hit.start,
@@ -265,18 +268,18 @@ class _TextTile extends StatelessWidget {
         children: [
           Text(
             complete
-                ? 'Ready'
+                ? tr('Ready')
                 : state == null || state.done == 0
                 ? working
-                      ? 'Starting'
-                      : 'Not prepared yet'
-                : '${state.done} of ${state.of} parts ready',
+                      ? tr('Starting')
+                      : tr('Not prepared yet')
+                : tr('{0} of {1} parts ready', [state.done, state.of]),
           ),
           if (working) ...[
             const SizedBox(height: 8),
             LinearProgressIndicator(
               value: state == null || state.done == 0 ? null : state.done / state.of,
-              semanticsLabel: 'Preparing ${info.title}',
+              semanticsLabel: tr('Preparing {0}', [info.title]),
             ),
           ],
         ],
@@ -284,12 +287,14 @@ class _TextTile extends StatelessWidget {
       trailing: complete
           ? const Icon(Icons.check)
           : working
-          ? TextButton(onPressed: ShelfScope.of(context).stopPreparing, child: const Text('Pause'))
+          ? TextButton(onPressed: ShelfScope.of(context).stopPreparing, child: Text(tr('Pause')))
           : TextButton(
               onPressed: onPrepare,
               child: Text(
-                state == null ? 'Prepare' : 'Go on',
-                semanticsLabel: '${state == null ? 'Prepare' : 'Go on with'} ${info.title}',
+                state == null ? tr('Prepare') : tr('Go on'),
+                semanticsLabel: state == null
+                    ? tr('Prepare {0}', [info.title])
+                    : tr('Go on with {0}', [info.title]),
               ),
             ),
     );

@@ -14,13 +14,14 @@ import '../parts/offers.dart';
 import '../parts/passage_text.dart';
 import '../parts/reader_bar.dart';
 import '../theme.dart';
+import '../words/words.dart';
 import 'search_page.dart';
 import 'statistics_page.dart';
 import 'translate_page.dart';
 
 part 'reader/body.dart';
-part 'reader/row.dart';
 part 'reader/interlinear_bar.dart';
+part 'reader/row.dart';
 
 /// Opens a text at [ref], or where the reader left it. [query] marks its
 /// matches in the text.
@@ -75,4 +76,3 @@ class _ReaderPageState extends State<ReaderPage> {
 
 /// The entry of the menu that opens the page for translating.
 const _machine = ' ';
-

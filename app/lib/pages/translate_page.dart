@@ -5,17 +5,18 @@ import 'package:material_ui/material_ui.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/model_offer.dart';
+import '../words/words.dart';
 
-const _languages = {
-  'de': 'German',
-  'en': 'English',
-  'nl': 'Dutch',
-  'fr': 'French',
-  'it': 'Italian',
-  'es': 'Spanish',
-  'pl': 'Polish',
-  'tr': 'Turkish',
-  'ar': 'Arabic',
+Map<String, String> get _languages => {
+  'de': tr('German'),
+  'en': tr('English'),
+  'nl': tr('Dutch'),
+  'fr': tr('French'),
+  'it': tr('Italian'),
+  'es': tr('Spanish'),
+  'pl': tr('Polish'),
+  'tr': tr('Turkish'),
+  'ar': tr('Arabic'),
 };
 
 /// Lets a model on this device, or a service, translate a text. The page closes with the id of
@@ -147,8 +148,15 @@ class _TranslatePageState extends State<TranslatePage> {
     if (work.failed.isNotEmpty) {
       final n = work.failed.length;
       throw UserError(
-        '${n == 1 ? 'One passage' : '$n passages'} could not be translated: '
-        '${work.failed.values.last}${work.broken == null ? '' : '. The work ended early.'}',
+        [
+          tr(
+            n == 1
+                ? 'One passage could not be translated: {1}'
+                : '{0} passages could not be translated: {1}',
+            [n, trMessage(work.failed.values.last)],
+          ),
+          if (work.broken != null) tr('The work ended early.'),
+        ].join('. '),
       );
     }
     if (mounted && ModalRoute.of(context)!.isCurrent) {
@@ -162,13 +170,15 @@ class _TranslatePageState extends State<TranslatePage> {
     final theme = Theme.of(context).textTheme;
     if (_offered.isEmpty) {
       return PageFrame(
-        title: 'Machine translation',
-        children: const [
+        title: tr('Machine translation'),
+        children: [
           Message(
-            'No model that runs here is good enough for this text. In a browser only Arabic can be '
-            'translated; the app also knows Latin, and Greek and Hebrew in the Bible. The command '
-            'line offers a larger model for other texts. You can also set up a service with your '
-            'own key in the settings.',
+            tr(
+              'No model that runs here is good enough for this text. In a browser only Arabic can be '
+              'translated; the app also knows Latin, and Greek and Hebrew in the Bible. The command '
+              'line offers a larger model for other texts. You can also set up a service with your '
+              'own key in the settings.',
+            ),
           ),
         ],
       );
@@ -177,15 +187,17 @@ class _TranslatePageState extends State<TranslatePage> {
     final machines = _shelf.machinesFor(_pack.info, _target);
     final running = _shelf.translating[_pack.info.id];
     return PageFrame(
-      title: 'Machine translation',
+      title: tr('Machine translation'),
       children: [
         Text(_pack.info.title, style: theme.titleLarge),
-        const Message(
-          'A machine translation can be wrong in any place and still sound right. Use it to find '
-          'your way in the original, not to quote.',
+        Message(
+          tr(
+            'A machine translation can be wrong in any place and still sound right. Use it to find '
+            'your way in the original, not to quote.',
+          ),
           icon: Icons.warning_amber_outlined,
         ),
-        const SectionTitle('Into'),
+        SectionTitle(tr('Into')),
         Wrap(
           spacing: 8,
           runSpacing: 4,
@@ -211,11 +223,16 @@ class _TranslatePageState extends State<TranslatePage> {
           Padding(
             padding: const EdgeInsets.only(top: 10),
             child: Text(
-              '${s.done.length} of ${s.all.length} passages are translated'
-              '${s.doubtful.isEmpty ? '' : ', ${s.doubtful.length} of them may be wrong'}.',
+              s.doubtful.isEmpty
+                  ? tr('{0} of {1} passages are translated.', [s.done.length, s.all.length])
+                  : tr('{0} of {1} passages are translated, {2} of them may be wrong.', [
+                      s.done.length,
+                      s.all.length,
+                      s.doubtful.length,
+                    ]),
             ),
           ),
-        const SectionTitle('How much'),
+        SectionTitle(tr('How much')),
         RadioGroup<_Scope>(
           groupValue: _scope,
           onChanged: (v) => setState(() => _scope = v!),
@@ -224,17 +241,19 @@ class _TranslatePageState extends State<TranslatePage> {
               for (final (scope, label) in [
                 (
                   _Scope.passage,
-                  'Only ${displayRef(_pack.refs[widget.passage], _pack.info.references)}',
+                  tr('Only {0}', [shownRef(_pack.refs[widget.passage], _pack.info.references)]),
                 ),
-                (_Scope.section, 'This section'),
-                (_Scope.rest, 'Everything from here on'),
+                (_Scope.section, tr('This section')),
+                (_Scope.rest, tr('Everything from here on')),
                 (
                   _Scope.missing,
-                  'Everything that is not translated yet (${_state?.missing.length})',
+                  tr('Everything that is not translated yet ({0})', [_state?.missing.length]),
                 ),
                 (
                   _Scope.doubtful,
-                  'Again what may be wrong (${_state?.doubtful.length}), keeping the better one',
+                  tr('Again what may be wrong ({0}), keeping the better one', [
+                    _state?.doubtful.length,
+                  ]),
                 ),
               ].where((s) => _offersScope(s.$1)))
                 RadioListTile<_Scope>(
@@ -250,16 +269,16 @@ class _TranslatePageState extends State<TranslatePage> {
           ExpansionTile(
             tilePadding: EdgeInsets.zero,
             childrenPadding: const EdgeInsets.only(bottom: 12, top: 6),
-            title: const Text('Glossary and wishes'),
-            subtitle: const Text('For language models'),
+            title: Text(tr('Glossary and wishes')),
+            subtitle: Text(tr('For language models')),
             children: [
               TextField(
                 controller: _glossary,
                 minLines: 3,
                 maxLines: 8,
-                decoration: const InputDecoration(
-                  labelText: 'Glossary',
-                  helperText: 'One word on each line, such as: deus = Gott',
+                decoration: InputDecoration(
+                  labelText: tr('Glossary'),
+                  helperText: tr('One word on each line, such as: deus = Gott'),
                   alignLabelWithHint: true,
                 ),
               ),
@@ -268,9 +287,9 @@ class _TranslatePageState extends State<TranslatePage> {
                 controller: _wishes,
                 minLines: 1,
                 maxLines: 4,
-                decoration: const InputDecoration(
-                  labelText: 'Wishes',
-                  helperText: 'What else to observe, such as: keep the sentences short',
+                decoration: InputDecoration(
+                  labelText: tr('Wishes'),
+                  helperText: tr('What else to observe, such as: keep the sentences short'),
                 ),
               ),
             ],
@@ -280,12 +299,12 @@ class _TranslatePageState extends State<TranslatePage> {
         if (running != null) ...[
           LinearProgressIndicator(value: running.$1 == 0 ? null : running.$1 / running.$2),
           const SizedBox(height: 8),
-          Text('${running.$1} of ${running.$2} passages'),
+          Text(tr('{0} of {1} passages', [running.$1, running.$2])),
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton(
               onPressed: () => _shelf.stopTranslating(_pack.info.id),
-              child: const Text('Stop'),
+              child: Text(tr('Stop')),
             ),
           ),
         ] else ...[
@@ -295,16 +314,16 @@ class _TranslatePageState extends State<TranslatePage> {
               child: m is TranslationService
                   ? OutlinedButton(
                       onPressed: () => _translate(m),
-                      child: Text('Translate with ${m.host}'),
+                      child: Text(tr('Translate with {0}', [m.host])),
                     )
                   : FilledButton(
                       onPressed: () => _translate(m),
-                      child: const Text('Translate on this device'),
+                      child: Text(tr('Translate on this device')),
                     ),
             ),
             Credit(
               m is TranslationService
-                  ? 'The passages are sent to ${m.host}. ${m.credit}'
+                  ? tr('The passages are sent to {0}. {1}', [m.host, m.credit])
                   : m.credit,
             ),
           ],

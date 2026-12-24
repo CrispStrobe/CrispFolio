@@ -304,3 +304,9 @@ has). Marks inside the text can be cited too: Plato `514a`.
 - Fonts come with the app. The web build must not load any from elsewhere, since
   that would reveal what is being read (`web/flutter_bootstrap.js`).
 - `tool/icon.py` draws the icon in all sizes.
+
+The code has all words of the app in English, inside `tr('…')`, and `words/german.dart` has
+them in German. What the packages say (errors, names of formats and models, grammar) stays
+English there, for the command line and for other programs; `trMessage` and `trGrammar` look it
+up in `words/german_messages.dart` when the app shows it. A test fails if a text has no German,
+or if a translation belongs to a text that no longer exists.

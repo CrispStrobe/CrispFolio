@@ -104,6 +104,3 @@ class Later<T> extends StatelessWidget {
     },
   );
 }
-
-/// [n] with its thousands set apart.
-String grouped(int n) => '$n'.replaceAllMapped(RegExp(r'\d(?=(\d{3})+$)'), (m) => '${m[0]},');

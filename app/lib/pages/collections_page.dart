@@ -8,6 +8,7 @@ import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/offers.dart';
 import '../parts/status_bar.dart';
+import '../words/words.dart';
 
 /// The collections whose servers this app can reach.
 final List<Collection> collectionsHere = [
@@ -23,10 +24,12 @@ class CollectionsTile extends StatelessWidget {
   Widget build(BuildContext context) => ListTile(
     contentPadding: EdgeInsets.zero,
     leading: const Icon(Icons.search),
-    title: const Text('Find a work in the collections'),
-    subtitle: const Text(
-      'Perseus, GLAUx, church fathers, papyri, inscriptions and more: '
-      'thousands of works, each to be downloaded alone',
+    title: Text(tr('Find a work in the collections')),
+    subtitle: Text(
+      tr(
+        'Perseus, GLAUx, church fathers, papyri, inscriptions and more: '
+        'thousands of works, each to be downloaded alone',
+      ),
     ),
     trailing: const Icon(Icons.chevron_right),
     onTap: () =>
@@ -74,7 +77,11 @@ class _CollectionsPageState extends State<CollectionsPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(widget.collection?.title ?? 'Collections')),
+    appBar: AppBar(
+      title: Text(
+        widget.collection == null ? tr('Collections') : trMessage(widget.collection!.title),
+      ),
+    ),
     bottomNavigationBar: const StatusBar(),
     body: Align(
       alignment: Alignment.topCenter,
@@ -89,9 +96,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
                 controller: _field,
                 onChanged: _changed,
                 textInputAction: TextInputAction.search,
-                decoration: const InputDecoration(
-                  labelText: 'Author, title or edition',
-                  prefixIcon: Icon(Icons.search),
+                decoration: InputDecoration(
+                  labelText: tr('Author, title or edition'),
+                  prefixIcon: const Icon(Icons.search),
                 ),
               ),
             ),
@@ -123,8 +130,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
           for (final (c, works) in all)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(c.title),
-              subtitle: Text('${c.about}. ${grouped(works.length)} works'),
+              title: Text(trMessage(c.title)),
+              subtitle: Text(tr('{0}. {1} works', [trMessage(c.about), grouped(works.length)])),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => Navigator.of(context)
                   .push(MaterialPageRoute<void>(builder: (_) => CollectionsPage(collection: c))),
@@ -146,16 +153,16 @@ class _CollectionsPageState extends State<CollectionsPage> {
             c.entry(w),
             key: ValueKey(w.id),
             language: true,
-            from: widget.collection == null ? c.title : null,
+            from: widget.collection == null ? trMessage(c.title) : null,
           );
         }
-        if (found.isEmpty) return const Message('Nothing found', icon: Icons.search_off);
+        if (found.isEmpty) return Message(tr('Nothing found'), icon: Icons.search_off);
         return Padding(
           padding: const EdgeInsets.only(bottom: 4),
           child: Text(
             [
-              '${grouped(found.length)} ${found.length == 1 ? 'work' : 'works'}',
-              if (widget.collection case final c?) ...[c.about, c.credit],
+              found.length == 1 ? tr('1 work') : tr('{0} works', [grouped(found.length)]),
+              if (widget.collection case final c?) ...[trMessage(c.about), c.credit],
             ].join(' · '),
             style: Theme.of(context).textTheme.bodySmall,
           ),

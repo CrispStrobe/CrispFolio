@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/shelf.dart';
 import '../pages/settings_page.dart';
 import '../theme.dart';
+import '../words/words.dart';
 import 'common.dart';
 import 'offers.dart';
 
@@ -67,17 +68,17 @@ class _QuickTranslationState extends State<QuickTranslation> {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         if (running)
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 12),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
             child: SizedBox.square(
               dimension: 20,
-              child: CircularProgressIndicator(strokeWidth: 2.5, semanticsLabel: 'Translating'),
+              child: CircularProgressIndicator(strokeWidth: 2.5, semanticsLabel: tr('Translating')),
             ),
           )
         else if (machines.isEmpty)
           OutlinedButton(
             onPressed: () => setState(() => _offers = !_offers),
-            child: const Text('Translate'),
+            child: Text(tr('Translate')),
           )
         else
           for (final (i, m) in machines.indexed)
@@ -85,30 +86,33 @@ class _QuickTranslationState extends State<QuickTranslation> {
                 ? OutlinedButton(
                     onPressed: () => _translate(shelf, m, target),
                     child: Text(
-                      '${again ? 'Translate again' : 'Translate'}'
-                      '${m is TranslationService ? ' with ${m.host}' : ''}',
+                      m is TranslationService
+                          ? tr(again ? 'Translate again with {0}' : 'Translate with {0}', [m.host])
+                          : tr(again ? 'Translate again' : 'Translate'),
                     ),
                   )
                 : TextButton(
                     onPressed: () => _translate(shelf, m, target),
                     child: Text(
-                      m is TranslationService ? 'With ${m.host}' : 'With another model: ${m.title}',
+                      m is TranslationService
+                          ? tr('With {0}', [m.host])
+                          : tr('With another model: {0}', [trMessage(m.title)]),
                     ),
                   ),
         if (targets.length > 1)
           PopupMenuButton<String>(
-            tooltip: 'Language of the translation',
+            tooltip: tr('Language of the translation'),
             onSelected: (t) => setState(() => _chosen = t),
             itemBuilder: (_) => [
               for (final t in targets)
-                PopupMenuItem(value: t, child: Text('Into ${readerLanguages[t] ?? t}')),
+                PopupMenuItem(value: t, child: Text(tr('Into {0}', [readerLanguages[t] ?? t]))),
             ],
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Into ${readerLanguages[target] ?? target}'),
+                  Text(tr('Into {0}', [readerLanguages[target] ?? target])),
                   const Icon(Icons.arrow_drop_down),
                 ],
               ),
@@ -134,7 +138,7 @@ class _QuickTranslationState extends State<QuickTranslation> {
                     alignment: Alignment.centerLeft,
                     child: OutlinedButton(
                       onPressed: () => setState(() => _shown = true),
-                      child: const Text('Show the translation'),
+                      child: Text(tr('Show the translation')),
                     ),
                   );
                 }
@@ -147,8 +151,9 @@ class _QuickTranslationState extends State<QuickTranslation> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Machine translation, not checked. '
-                      '${machine.info.attribution.split('Translated by a machine: ').last}',
+                      tr('Machine translation, not checked. {0}', [
+                        machine.info.attribution.split('Translated by a machine: ').last,
+                      ]),
                       style: theme.textTheme.bodySmall,
                     ),
                     const SizedBox(height: 8),
@@ -158,7 +163,7 @@ class _QuickTranslationState extends State<QuickTranslation> {
                       child: TextButton(
                         style: TextButton.styleFrom(padding: EdgeInsets.zero),
                         onPressed: () => setState(() => _shown = false),
-                        child: const Text('Hide the translation'),
+                        child: Text(tr('Hide the translation')),
                       ),
                     ),
                   ],
@@ -170,9 +175,11 @@ class _QuickTranslationState extends State<QuickTranslation> {
           if (_error != null) Message(explain(_error!), icon: Icons.error_outline),
           if (_offers && machines.isEmpty) ...[
             ReadingAids(widget.pack, kinds: const {AidKind.machine}),
-            const Text(
-              'A model works on this device. You can also use a translation service on the '
-              'internet; it then receives the passages you translate.',
+            Text(
+              tr(
+                'A model works on this device. You can also use a translation service on the '
+                'internet; it then receives the passages you translate.',
+              ),
             ),
             Align(
               alignment: Alignment.centerLeft,
@@ -181,7 +188,7 @@ class _QuickTranslationState extends State<QuickTranslation> {
                 onPressed: () =>
                     Navigator.of(context)
                         .push(MaterialPageRoute<void>(builder: (_) => const SettingsPage())),
-                child: const Text('Set up a service'),
+                child: Text(tr('Set up a service')),
               ),
             ),
           ],

@@ -3,6 +3,7 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
+import '../words/words.dart';
 import 'common.dart';
 
 const _none = '', _other = 'other';
@@ -67,7 +68,7 @@ class _ServiceSettingsState extends State<ServiceSettings> {
       final chosen = await showDialog<String>(
         context: context,
         builder: (context) => SimpleDialog(
-          title: Text(all.isEmpty ? '${service.host} names no models' : 'Models'),
+          title: Text(all.isEmpty ? tr('{0} names no models', [service.host]) : tr('Models')),
           children: [
             for (final m in all)
               SimpleDialogOption(onPressed: () => Navigator.pop(context, m), child: Text(m)),
@@ -111,22 +112,19 @@ class _ServiceSettingsState extends State<ServiceSettings> {
         DropdownButtonFormField<String>(
           initialValue: _choice,
           isExpanded: true,
-          decoration: const InputDecoration(labelText: 'Service'),
+          decoration: InputDecoration(labelText: tr('Service')),
           items: [
-            const DropdownMenuItem(
-              value: _none,
-              child: Text('None, translate only on this device'),
-            ),
+            DropdownMenuItem(value: _none, child: Text(tr('None, translate only on this device'))),
             for (final p in providers)
               // DeepL does not answer to web pages.
               if (!kIsWeb || p.kind != ServiceKind.deepl || p.id == _choice)
                 DropdownMenuItem(
                   value: p.id,
-                  child: Text(p.title, overflow: TextOverflow.ellipsis),
+                  child: Text(trMessage(p.title), overflow: TextOverflow.ellipsis),
                 ),
-            const DropdownMenuItem(
+            DropdownMenuItem(
               value: _other,
-              child: Text('Another language model', overflow: TextOverflow.ellipsis),
+              child: Text(tr('Another language model'), overflow: TextOverflow.ellipsis),
             ),
           ],
           onChanged: (choice) => setState(() {
@@ -142,45 +140,50 @@ class _ServiceSettingsState extends State<ServiceSettings> {
         if (kind != null) ...[
           const SizedBox(height: 8),
           Text(switch (_choice) {
-            _other => 'Any server with an interface like that of OpenAI, also your own',
-            'ollama' when kIsWeb =>
+            _other => tr('Any server with an interface like that of OpenAI, also your own'),
+            'ollama' when kIsWeb => tr(
               'Models on your own computer. Ollama must be told to answer this page: start it with '
-                  'OLLAMA_ORIGINS=${Uri.base.origin}',
-            'ollama' => 'Models on your own computer',
-            _ when kind == ServiceKind.chat => 'With your own key',
-            _ => kind.about,
+              'OLLAMA_ORIGINS={0}',
+              [Uri.base.origin],
+            ),
+            'ollama' => tr('Models on your own computer'),
+            _ when kind == ServiceKind.chat => tr('With your own key'),
+            _ => trMessage(kind.about),
           }),
           if (_choice == _other || local || kind == ServiceKind.libre || kind == ServiceKind.lingva)
             field(
               _address,
-              'Address',
-              help: _choice == _other ? 'Such as https://example.org/v1' : null,
+              tr('Address'),
+              help: _choice == _other ? tr('Such as https://example.org/v1') : null,
             ),
           if (kind.takesKey && !local)
             field(
               _key,
-              'Key',
-              help: 'Kept on this device, readable for others who use it',
+              tr('Key'),
+              help: tr('Kept on this device, readable for others who use it'),
               key: true,
             ),
           if (kind.listens) ...[
-            field(_model, 'Model', help: 'As the service calls it'),
+            field(_model, tr('Model'), help: tr('As the service calls it')),
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
                 onPressed: _looking ? null : _listModels,
                 icon: const Icon(Icons.list),
-                label: Text(_looking ? 'Asking' : 'Show the models'),
+                label: Text(_looking ? tr('Asking') : tr('Show the models')),
               ),
             ),
           ],
           if (_error case final e?) Message(e, icon: Icons.error_outline),
           Message(
-            missing ??
+            (missing == null ? null : trMessage(missing)) ??
                 (local
-                    ? 'The passages you translate with it go to ${_shelf.service?.host}.'
-                    : 'The passages you translate with it are sent to ${_shelf.service?.host}. '
-                          'Everything else stays on this device.'),
+                    ? tr('The passages you translate with it go to {0}.', [_shelf.service?.host])
+                    : tr(
+                        'The passages you translate with it are sent to {0}. '
+                        'Everything else stays on this device.',
+                        [_shelf.service?.host],
+                      )),
             icon: missing == null ? Icons.cloud_upload_outlined : Icons.edit_outlined,
           ),
         ],

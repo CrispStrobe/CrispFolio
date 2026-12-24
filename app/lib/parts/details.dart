@@ -6,10 +6,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/mark.dart';
 import '../data/shelf.dart';
-import '../pages/meaning_page.dart';
 import '../pages/lookup_page.dart';
+import '../pages/meaning_page.dart';
 import '../pages/reader_page.dart';
 import '../theme.dart';
+import '../words/words.dart';
 import 'common.dart';
 import 'entries.dart';
 import 'mark_note.dart';
@@ -18,10 +19,10 @@ import 'passage_text.dart';
 import 'quick_translation.dart';
 import 'save_file.dart';
 
-part 'details/word_details.dart';
+part 'details/passage_details.dart';
 part 'details/sentence.dart';
 part 'details/similar.dart';
-part 'details/passage_details.dart';
+part 'details/word_details.dart';
 
 /// What the reader selected: a word or a whole passage.
 class Detail {
@@ -88,4 +89,3 @@ String? _formsQuery(Map<String, String> token) {
   if (lemma != null && !RegExp(r'[\s"|&*?]').hasMatch(lemma)) return 'lemma=$lemma';
   return null;
 }
-

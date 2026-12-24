@@ -316,6 +316,13 @@ void main() {
     expect(displayRef('MAL.4.6-MAT.1.1', 'commentary'), 'Malachi 4:6–Matthew 1:1');
     expect(displayRef('1.35', 'plain'), '1.35');
     expect(displayRef('1.head1', 'plain'), '1, heading');
+    expect(displayRef('JHN.1.51-JHN.2.1', 'bible', language: 'de'), 'Johannes 1,51–2,1');
+    expect(displayRef('1.head1', 'plain', language: 'de'), '1, Überschrift');
+    // What the app writes in German, a reader can type.
+    for (final book in ['1KI', 'SNG', 'EZK', '1MA', 'ODA', 'ACT', 'REV']) {
+      final written = displayRef('$book.3.4', 'bible', language: 'de');
+      expect(normaliseRef(written, 'bible'), '$book.3.4', reason: written);
+    }
   });
 
   test('outline, written words and notes of a passage', () {

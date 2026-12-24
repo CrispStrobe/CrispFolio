@@ -2,6 +2,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
+import '../words/words.dart';
 
 /// A passage word by word: below each word its transliteration, its gloss and
 /// the words of [translation] that render it.
@@ -84,7 +85,7 @@ class InterlinearText extends StatelessWidget {
                         if (rendered.isNotEmpty && !u.sure)
                           TextSpan(
                             text: ' ?',
-                            semanticsLabel: ', doubtful',
+                            semanticsLabel: tr(', doubtful'),
                             style: TextStyle(color: colors.tertiary),
                           ),
                       ],

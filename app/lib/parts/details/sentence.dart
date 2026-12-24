@@ -28,7 +28,9 @@ class _SentenceState extends State<_Sentence> {
           child: TextButton.icon(
             style: TextButton.styleFrom(padding: EdgeInsets.zero),
             icon: const Icon(Icons.account_tree_outlined, size: 20),
-            label: Text(shelf.showSentence ? 'Hide the sentence' : 'The sentence as a tree'),
+            label: Text(
+              shelf.showSentence ? tr('Hide the sentence') : tr('The sentence as a tree'),
+            ),
             onPressed: () {
               shelf.showSentence = !shelf.showSentence;
               shelf.saveSettings();
@@ -44,7 +46,8 @@ class _SentenceState extends State<_Sentence> {
   Widget _line(BuildContext context, int depth, SyntaxWord word) {
     final theme = Theme.of(context), info = widget.pack.info;
     final here = widget.token >= word.from && widget.token < word.to;
-    final relation = relationName(word);
+    final name = relationName(word);
+    final relation = name == null ? null : trGrammar(name);
     return Semantics(
       button: true,
       selected: here,

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/mark.dart';
 import '../data/shelf.dart';
+import '../words/words.dart';
 
 /// Lets the reader write the note of [mark].
 Future<void> editNote(BuildContext context, Mark mark) async {
@@ -27,11 +28,11 @@ Future<void> removeMark(BuildContext context, Mark mark) async {
     final sure = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Remove the note on ${mark.place}?'),
+        title: Text(tr('Remove the note on {0}?', [mark.place])),
         content: Text(mark.note),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Keep')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Remove')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Keep'))),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Remove'))),
         ],
       ),
     );
@@ -60,7 +61,7 @@ class _NoteDialogState extends State<_NoteDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: Text('Note on ${widget.mark.place}'),
+    title: Text(tr('Note on {0}', [widget.mark.place])),
     content: SizedBox(
       width: 420,
       child: TextField(
@@ -69,12 +70,12 @@ class _NoteDialogState extends State<_NoteDialog> {
         minLines: 3,
         maxLines: 10,
         textCapitalization: TextCapitalization.sentences,
-        decoration: const InputDecoration(labelText: 'Note'),
+        decoration: InputDecoration(labelText: tr('Your note')),
       ),
     ),
     actions: [
-      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-      FilledButton(onPressed: () => Navigator.pop(context, _text.text), child: const Text('Save')),
+      TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+      FilledButton(onPressed: () => Navigator.pop(context, _text.text), child: Text(tr('Save'))),
     ],
   );
 }

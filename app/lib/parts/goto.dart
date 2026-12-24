@@ -1,6 +1,8 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../words/words.dart';
+
 /// Asks for a place in the text and returns its passage.
 Future<int?> showGoTo(BuildContext context, Pack pack, int current) => showDialog<int>(
   context: context,
@@ -29,7 +31,7 @@ class _GoToState extends State<_GoTo> {
     if (ref.trim().isEmpty) return;
     final found = widget.pack.resolve(ref);
     if (found.isEmpty) {
-      setState(() => _error = '"$ref" is not in this text');
+      setState(() => _error = tr('"{0}" is not in this text', [ref]));
     } else {
       Navigator.pop(context, found.first);
     }
@@ -48,11 +50,11 @@ class _GoToState extends State<_GoTo> {
           : Row(
               children: [
                 IconButton(
-                  tooltip: bible ? 'All books' : 'All parts',
+                  tooltip: bible ? tr('All books') : tr('All parts'),
                   icon: const Icon(Icons.arrow_back),
                   onPressed: () => setState(() => _open = null),
                 ),
-                Expanded(child: Text(displayRef(open.name, info.references))),
+                Expanded(child: Text(shownRef(open.name, info.references))),
               ],
             ),
       content: SizedBox(
@@ -66,8 +68,8 @@ class _GoToState extends State<_GoTo> {
               textInputAction: TextInputAction.go,
               onSubmitted: _submit,
               decoration: InputDecoration(
-                labelText: 'Go to',
-                hintText: bible ? 'Mk 1,1 or John 3:16' : widget.pack.refs[widget.current],
+                labelText: tr('Go to'),
+                hintText: bible ? tr('Mk 1,1 or John 3:16') : widget.pack.refs[widget.current],
                 errorText: _error,
               ),
             ),
@@ -80,7 +82,7 @@ class _GoToState extends State<_GoTo> {
                   children: [
                     for (final s in sections)
                       ActionChip(
-                        label: Text(open == null ? displayRef(s.name, info.references) : s.name),
+                        label: Text(open == null ? shownRef(s.name, info.references) : s.name),
                         onPressed: () => s.sections.isEmpty
                             ? Navigator.pop(context, s.first)
                             : setState(() => _open = s),

@@ -7,9 +7,9 @@ import 'pages/quote_page.dart';
 import 'pages/search_all_page.dart';
 import 'pages/settings_page.dart';
 
-import 'parts/common.dart';
 import 'parts/hits.dart';
 import 'parts/status_bar.dart';
+import 'words/words.dart';
 
 /// The main pages, with their menu below on phones and beside them on
 /// wider screens.
@@ -23,12 +23,12 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   int _page = 0;
 
-  static const _pages = [
-    (Icons.menu_book_outlined, Icons.menu_book, 'Texts', LibraryPage()),
-    (Icons.search_outlined, Icons.search, 'Search', SearchAllPage()),
-    (Icons.translate_outlined, Icons.translate, 'Dictionaries', LookupPage()),
-    (Icons.format_quote_outlined, Icons.format_quote, 'Quotations', QuotePage()),
-    (Icons.tune_outlined, Icons.tune, 'Settings', SettingsPage()),
+  static List<(IconData, IconData, String, Widget)> get _pages => [
+    (Icons.menu_book_outlined, Icons.menu_book, tr('Texts'), const LibraryPage()),
+    (Icons.search_outlined, Icons.search, tr('Search'), const SearchAllPage()),
+    (Icons.translate_outlined, Icons.translate, tr('Dictionaries'), const LookupPage()),
+    (Icons.format_quote_outlined, Icons.format_quote, tr('Quotations'), const QuotePage()),
+    (Icons.tune_outlined, Icons.tune, tr('Settings'), const SettingsPage()),
   ];
 
   @override
@@ -41,7 +41,9 @@ class _HomePageState extends State<HomePage> {
       facts: [
         if (items.isNotEmpty)
           Text(
-            '${items.length} ${items.length == 1 ? 'text' : 'texts'}, ${grouped(words)} words',
+            items.length == 1
+                ? tr('1 text, {0} words', [grouped(words)])
+                : tr('{0} texts, {1} words', [items.length, grouped(words)]),
             style: Theme.of(context).textTheme.bodySmall,
           ),
       ],

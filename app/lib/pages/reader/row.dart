@@ -100,10 +100,11 @@ class _RowState extends State<_Row> {
   static Widget? _doubt(BuildContext context, Pack beside, int passage) {
     final why = beside.annotationsOf(passage).where((a) => a.type == Doubt.mark).firstOrNull;
     if (why == null) return null;
-    final reasons = [for (final d in Doubt.parse(why.data['why'] ?? '')) d.reason].join(', ');
+    final reasons = [for (final d in Doubt.parse(why.data['why'] ?? '')) trMessage(d.reason)]
+        .join(', ');
     final theme = Theme.of(context);
     return Text(
-      'Perhaps wrong: $reasons',
+      tr('Perhaps wrong: {0}', [reasons]),
       style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
     );
   }
@@ -138,9 +139,9 @@ class _RowState extends State<_Row> {
       // Its own stop for screen readers, apart from the verse.
       container: true,
       button: true,
-      label:
-          'Details of ${displayRef(ref, pack.info.references)}'
-          '${marked == null ? '' : ', marked'}',
+      label: marked == null
+          ? tr('Details of {0}', [shownRef(ref, pack.info.references)])
+          : tr('Details of {0}, marked', [shownRef(ref, pack.info.references)]),
       excludeSemantics: true,
       onTap: widget.onPassage,
       child: InkWell(
@@ -221,7 +222,7 @@ class _RowState extends State<_Row> {
                       child: Semantics(
                         header: true,
                         child: Text(
-                          displayRef(parent, pack.info.references),
+                          shownRef(parent, pack.info.references),
                           textAlign: !columns && pack.info.rightToLeft ? TextAlign.right : null,
                           style: theme.textTheme.titleLarge,
                         ),

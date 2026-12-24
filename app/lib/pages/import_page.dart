@@ -5,20 +5,21 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../words/words.dart';
 import 'reader_page.dart';
 
-const _languages = {
-  '': 'As the file says, or a guess',
-  'la': 'Latin',
-  'grc': 'Ancient Greek',
-  'hbo': 'Biblical Hebrew',
-  'ar': 'Arabic',
-  'fa': 'Persian',
-  'de': 'German',
-  'en': 'English',
-  'fr': 'French',
-  'it': 'Italian',
-  'es': 'Spanish',
+Map<String, String> get _languages => {
+  '': tr('As the file says, or a guess'),
+  'la': tr('Latin'),
+  'grc': tr('Ancient Greek'),
+  'hbo': tr('Biblical Hebrew'),
+  'ar': tr('Arabic'),
+  'fa': tr('Persian'),
+  'de': tr('German'),
+  'en': tr('English'),
+  'fr': tr('French'),
+  'it': tr('Italian'),
+  'es': tr('Spanish'),
 };
 
 const _ownUse = 'LicenseRef-Unknown';
@@ -73,7 +74,7 @@ class _ImportPageState extends State<ImportPage> {
     setState(() {
       _files = files;
       _format = 'auto';
-      if (files.isEmpty) _error = 'There are no files in it';
+      if (files.isEmpty) _error = tr('There are no files in it');
     });
   });
 
@@ -146,19 +147,25 @@ class _ImportPageState extends State<ImportPage> {
   Future<bool?> _ask(List<String> titles) => showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      title: Text(titles.length == 1 ? '${titles.single} is there already' : 'Some are there'),
+      title: Text(
+        titles.length == 1 ? tr('{0} is there already', [titles.single]) : tr('Some are there'),
+      ),
       content: Text(
-        '${titles.length == 1 ? 'A file' : '${titles.length} files'} of the same name '
-        '${titles.length == 1 ? 'has' : 'have'} been opened before. Replacing also removes what '
-        'has been added to the text since, such as dictionary forms.',
+        titles.length == 1
+            ? tr(
+                'A file of the same name has been opened before. Replacing also removes what has '
+                'been added to the text since, such as dictionary forms.',
+              )
+            : tr(
+                '{0} files of the same name have been opened before. Replacing also removes what '
+                'has been added to the texts since, such as dictionary forms.',
+                [titles.length],
+              ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
-        TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('Replace')),
-        FilledButton(
-          onPressed: () => Navigator.pop(context, false),
-          child: const Text('Keep both'),
-        ),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+        TextButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Replace'))),
+        FilledButton(onPressed: () => Navigator.pop(context, false), child: Text(tr('Keep both'))),
       ],
     ),
   );
@@ -169,7 +176,10 @@ class _ImportPageState extends State<ImportPage> {
       final failed = results.where((r) => r.problem != null).length;
       return AlertDialog(
         title: Text(
-          '${texts == 1 ? '1 text' : '$texts texts'} imported${failed > 0 ? ', $failed failed' : ''}',
+          [
+            texts == 1 ? tr('1 text imported') : tr('{0} texts imported', [texts]),
+            if (failed > 0) tr('{0} failed', [failed]),
+          ].join(', '),
         ),
         content: SizedBox(
           width: 480,
@@ -185,18 +195,16 @@ class _ImportPageState extends State<ImportPage> {
                 if (r.warnings.isNotEmpty)
                   Message(
                     [
-                      '${r.file}, left as it is in the file:',
+                      tr('{0}, left as it is in the file:', [r.file]),
                       for (final MapEntry(key: what, value: n) in r.warnings.entries)
-                        n == 1 ? what : '$what ($n times)',
+                        n == 1 ? trMessage(what) : tr('{0} ({1} times)', [trMessage(what), n]),
                     ].join('\n'),
                   ),
               ],
             ],
           ),
         ),
-        actions: [
-          FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Close')),
-        ],
+        actions: [FilledButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
       );
     },
   );
@@ -234,12 +242,14 @@ class _ImportPageState extends State<ImportPage> {
       onPressed: () => _table(use),
     );
     return PageFrame(
-      title: 'Open files',
+      title: tr('Open files'),
       children: [
-        const Text(
-          'Word, EPUB, web pages, Markdown and plain text; TUSTEP, TEI XML and OpenITI mARkdown; '
-          'tables (CSV, JSON lines) and translation memories (TMX) with a text and its '
-          'translations. One file, several, or a ZIP. They stay on this device.',
+        Text(
+          tr(
+            'Word, EPUB, web pages, Markdown and plain text; TUSTEP, TEI XML and OpenITI mARkdown; '
+            'tables (CSV, JSON lines) and translation memories (TMX) with a text and its '
+            'translations. One file, several, or a ZIP. They stay on this device.',
+          ),
         ),
         gap,
         Align(
@@ -248,73 +258,79 @@ class _ImportPageState extends State<ImportPage> {
             onPressed: _done == null ? _choose : null,
             icon: const Icon(Icons.file_open_outlined),
             label: Text(switch (_files.length) {
-              0 => 'Choose files',
+              0 => tr('Choose files'),
               1 => _files.single.name,
-              final n => '$n files',
+              final n => tr('{0} files', [n]),
             }),
           ),
         ),
         if (_error case final e?) Message(e, icon: Icons.error_outline),
         if (_files.isNotEmpty) ...[
           gap,
-          choice('Format', _format, {
-            'auto': 'As the ${_single ? 'file shows' : 'files show'}',
-            ...importFormats,
+          choice(tr('Format'), _format, {
+            'auto': _single ? tr('As the file shows') : tr('As the files show'),
+            for (final MapEntry(:key, :value) in importFormats.entries) key: trMessage(value),
           }, (v) => _format = v),
           gap,
           if (_single) ...[
-            line(_title, 'Title', help: 'Empty: as the file says, or its name'),
+            line(_title, tr('Title'), help: tr('Empty: as the file says, or its name')),
             gap,
           ],
-          line(_author, 'Author'),
+          line(_author, tr('Author')),
           gap,
           choice(
-            'Language',
+            tr('Language'),
             _language,
             _languages,
             (v) => _language = v,
-            help: 'Decides how spelling is matched in searches',
+            help: tr('Decides how spelling is matched in searches'),
           ),
           gap,
-          choice('Licence', _licence, {
-            '': 'As the file says, or unknown',
-            _ownUse: 'Unknown, for my own use',
+          choice(tr('Licence'), _licence, {
+            '': tr('As the file says, or unknown'),
+            _ownUse: tr('Unknown, for my own use'),
             for (final l in Licence.known)
-              if (l.id != _ownUse) l.id: l.name,
+              if (l.id != _ownUse) l.id: trMessage(l.name),
           }, (v) => _licence = v),
           gap,
-          line(_credit, 'Edition or credit line'),
+          line(_credit, tr('Edition or credit line')),
           gap,
           Wrap(
             spacing: 8,
             children: [
               if (!_single)
-                table('Table with titles', _manifest != null, (t) => _manifest = readManifest(t)),
+                table(
+                  tr('Table with titles'),
+                  _manifest != null,
+                  (t) => _manifest = readManifest(t),
+                ),
               if (const {'auto', 'tei', 'tustep'}.contains(_format))
-                table('Character table', _entities != null, (t) => _entities = t),
+                table(tr('Character table'), _entities != null, (t) => _entities = t),
               if (const {'auto', 'tustep'}.contains(_format))
-                table('More TUSTEP codes', _codes != null, (t) => _codes = t),
+                table(tr('More TUSTEP codes'), _codes != null, (t) => _codes = t),
             ],
           ),
           if (!_single)
-            const Padding(
-              padding: EdgeInsets.only(top: 6),
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
               child: Credit(
-                'The table with titles has the column "file", and any of title, author, edition, '
-                'language, licence and attribution.',
+                tr(
+                  'The table with titles has the column "file", and any of title, author, edition, '
+                  'language, licence and attribution.',
+                ),
               ),
             ),
           gap,
           if (_done case final done? when !_single) ...[
             LinearProgressIndicator(value: done / _files.length),
             const SizedBox(height: 8),
-            Text('$done of ${_files.length} files'),
+            Text(tr('{0} of {1} files', [done, _files.length])),
           ] else
             Align(
               alignment: Alignment.centerLeft,
               child: FilledButton(
                 onPressed: _done == null ? _import : null,
-                child: const Text('Add to my texts'),
+                child: Text(tr('Add to my texts')),
               ),
             ),
         ],

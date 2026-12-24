@@ -43,17 +43,17 @@ const _books = {
   'TOB': 'Tob Tobit Tb',
   'JDT': 'Jdt Judith Judit',
   'WIS': 'Wis Weish Wisdom Weisheit Sap',
-  'SIR': 'Sir Sirach Ecclesiasticus',
+  'SIR': 'Sir Sirach JesusSirach Ecclesiasticus',
   'BAR': 'Bar Baruch',
   'LJE': 'EpJer',
   'SUS': 'Sus Susanna',
   'BEL': 'Bel',
-  '1MA': '1Macc 1Makk 1Mcc',
-  '2MA': '2Macc 2Makk 2Mcc',
-  '3MA': '3Macc 3Makk',
-  '4MA': '4Macc 4Makk',
-  '1ES': '1Esd',
-  'ODA': 'Odes',
+  '1MA': '1Macc 1Makk 1Makkabäer 1Maccabees 1Mcc',
+  '2MA': '2Macc 2Makk 2Makkabäer 2Maccabees 2Mcc',
+  '3MA': '3Macc 3Makk 3Makkabäer 3Maccabees',
+  '4MA': '4Macc 4Makk 4Makkabäer 4Maccabees',
+  '1ES': '1Esd 1Esdras',
+  'ODA': 'Odes Oden',
   'PSS': 'PssSol',
   'MAT': 'Matt Mt Matthew Matthäus',
   'MRK': 'Mark Mk Mr Markus Mc',
@@ -202,7 +202,7 @@ const _names = {
   '3MA': '3 Maccabees',
   '4MA': '4 Maccabees',
   '1ES': '1 Esdras',
-  'ODA': 'Odes',
+  'ODA': 'Odes Oden',
   'PSS': 'Psalms of Solomon',
   'SusTh': 'Susanna (Theodotion)',
   'DanTh': 'Daniel (Theodotion)',
@@ -236,21 +236,115 @@ const _names = {
   'REV': 'Revelation',
 };
 
-/// The English name of a biblical book, or [code] itself.
-String bookName(String code) => _names[code] ?? code;
+const _germanNames = {
+  'GEN': 'Genesis',
+  'EXO': 'Exodus',
+  'LEV': 'Levitikus',
+  'NUM': 'Numeri',
+  'DEU': 'Deuteronomium',
+  'JOS': 'Josua',
+  'JDG': 'Richter',
+  'RUT': 'Rut',
+  '1SA': '1 Samuel',
+  '2SA': '2 Samuel',
+  '1KI': '1 Könige',
+  '2KI': '2 Könige',
+  '1CH': '1 Chronik',
+  '2CH': '2 Chronik',
+  'EZR': 'Esra',
+  'NEH': 'Nehemia',
+  'EST': 'Ester',
+  'JOB': 'Ijob',
+  'PSA': 'Psalmen',
+  'PRO': 'Sprüche',
+  'ECC': 'Kohelet',
+  'SNG': 'Hoheslied',
+  'ISA': 'Jesaja',
+  'JER': 'Jeremia',
+  'LAM': 'Klagelieder',
+  'EZK': 'Ezechiel',
+  'DAN': 'Daniel',
+  'HOS': 'Hosea',
+  'JOL': 'Joel',
+  'AMO': 'Amos',
+  'OBA': 'Obadja',
+  'JON': 'Jona',
+  'MIC': 'Micha',
+  'NAM': 'Nahum',
+  'HAB': 'Habakuk',
+  'ZEP': 'Zefanja',
+  'HAG': 'Haggai',
+  'ZEC': 'Sacharja',
+  'MAL': 'Maleachi',
+  'TOB': 'Tobit',
+  'JDT': 'Judit',
+  'WIS': 'Weisheit',
+  'SIR': 'Jesus Sirach',
+  'BAR': 'Baruch',
+  'LJE': 'Brief des Jeremia',
+  'SUS': 'Susanna',
+  'BEL': 'Bel und der Drache',
+  '1MA': '1 Makkabäer',
+  '2MA': '2 Makkabäer',
+  '3MA': '3 Makkabäer',
+  '4MA': '4 Makkabäer',
+  '1ES': '1 Esdras',
+  'ODA': 'Oden',
+  'PSS': 'Psalmen Salomos',
+  'SusTh': 'Susanna (Theodotion)',
+  'DanTh': 'Daniel (Theodotion)',
+  'BelTh': 'Bel (Theodotion)',
+  'MAT': 'Matthäus',
+  'MRK': 'Markus',
+  'LUK': 'Lukas',
+  'JHN': 'Johannes',
+  'ACT': 'Apostelgeschichte',
+  'ROM': 'Römer',
+  '1CO': '1 Korinther',
+  '2CO': '2 Korinther',
+  'GAL': 'Galater',
+  'EPH': 'Epheser',
+  'PHP': 'Philipper',
+  'COL': 'Kolosser',
+  '1TH': '1 Thessalonicher',
+  '2TH': '2 Thessalonicher',
+  '1TI': '1 Timotheus',
+  '2TI': '2 Timotheus',
+  'TIT': 'Titus',
+  'PHM': 'Philemon',
+  'HEB': 'Hebräer',
+  'JAS': 'Jakobus',
+  '1PE': '1 Petrus',
+  '2PE': '2 Petrus',
+  '1JN': '1 Johannes',
+  '2JN': '2 Johannes',
+  '3JN': '3 Johannes',
+  'JUD': 'Judas',
+  'REV': 'Offenbarung',
+};
+
+/// The English name of a biblical book, or the German one, or [code] itself.
+String bookName(String code, {String language = 'en'}) =>
+    (language == 'de' ? _germanNames : _names)[code] ?? code;
 
 /// A reference for readers: `John 1:1` for `JHN.1.1`, `John 1:1–18` for a
-/// range. Other systems keep their numbers; headings are named as such.
-String displayRef(String ref, String system) {
+/// range, and in German `Johannes 1,1–18`. Other systems keep their numbers;
+/// headings are named as such.
+String displayRef(String ref, String system, {String language = 'en'}) {
+  final german = language == 'de';
   if (system != 'bible' && system != 'commentary') {
     return ref.replaceAllMapped(
       RegExp(r'\.?\bhead\d*$'),
-      (m) => m.start == 0 ? 'heading' : ', heading',
+      (m) => '${m.start == 0 ? '' : ', '}${german ? 'Überschrift' : 'heading'}',
     );
   }
+  final colon = german ? ',' : ':';
   String one(String r) {
     final parts = r.split('.');
-    return [bookName(parts.first), if (parts.length > 1) parts.skip(1).join(':')].join(' ');
+    return [
+      bookName(parts.first, language: language),
+      if (parts.length > 1) parts.skip(1).join(colon),
+    ].join(' ');
   }
 
   final ends = ref.split('-');
@@ -260,5 +354,5 @@ String displayRef(String ref, String system) {
   while (shared < to.length - 1 && shared < from.length && from[shared] == to[shared]) {
     shared++;
   }
-  return '${one(ends[0])}–${shared == 0 ? one(ends[1]) : to.skip(shared).join(':')}';
+  return '${one(ends[0])}–${shared == 0 ? one(ends[1]) : to.skip(shared).join(colon)}';
 }

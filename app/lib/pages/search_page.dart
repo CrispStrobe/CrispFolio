@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../parts/hits.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
+import '../words/words.dart';
 import 'statistics_page.dart';
 
 /// Searches one text.
@@ -100,11 +101,11 @@ class _SearchPageState extends State<SearchPage> {
                   onSubmitted: (_) => _run(),
                   style: readingStyle(context, info.language, 19).copyWith(height: 1.3),
                   decoration: InputDecoration(
-                    labelText: 'Search',
+                    labelText: tr('Search'),
                     errorText: _error,
                     errorMaxLines: 3,
                     suffixIcon: IconButton(
-                      tooltip: 'Search',
+                      tooltip: tr('Search'),
                       icon: const Icon(Icons.search),
                       onPressed: _run,
                     ),
@@ -123,9 +124,16 @@ class _SearchPageState extends State<SearchPage> {
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
                   child: Text(
                     hits.isEmpty
-                        ? 'Nothing found'
-                        : 'Found in ${hits.length} ${hits.length == 1 ? 'passage' : 'passages'}, '
-                              '${hits.fold<int>(0, (n, h) => n + h.spans.length)} times in all',
+                        ? tr('Nothing found')
+                        : tr(
+                            hits.length == 1
+                                ? 'Found in 1 passage, {1} times in all'
+                                : 'Found in {0} passages, {1} times in all',
+                            [
+                              grouped(hits.length),
+                              grouped(hits.fold<int>(0, (n, h) => n + h.spans.length)),
+                            ],
+                          ),
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),
@@ -137,11 +145,11 @@ class _SearchPageState extends State<SearchPage> {
                       runSpacing: 4,
                       children: [
                         FilterChip(
-                          label: const Text('Most telling first'),
+                          label: Text(tr('Most telling first')),
                           selected: _byRelevance,
                           onSelected: (on) => setState(() => _byRelevance = on),
                         ),
-                        TextButton(onPressed: _showStatistics, child: const Text('Statistics')),
+                        TextButton(onPressed: _showStatistics, child: Text(tr('Statistics'))),
                       ],
                     ),
                   ),
@@ -166,7 +174,7 @@ class _SearchPageState extends State<SearchPage> {
                           Padding(
                             padding: const EdgeInsets.only(right: 6),
                             child: FilterChip(
-                              label: Text('${displayRef(part, info.references)}  $n'),
+                              label: Text('${shownRef(part, info.references)}  $n'),
                               selected: _within == part,
                               onSelected: (on) => setState(() => _within = on ? part : null),
                             ),
@@ -205,14 +213,14 @@ class _Help extends StatelessWidget {
         ? pack.layer('lemma')!.value(pack.start(0)).split(' ').first
         : null;
     final examples = [
-      (a, 'One word. Accents, vowel points and capitals do not matter.'),
-      ('"$a $b"', 'Words in this order.'),
-      ('$a NEAR/5 $b', 'At most five words apart, in any order.'),
-      ('$a -$b', 'Passages with the first word but without the second.'),
-      ('$a*', 'Words that begin like this.'),
-      ('$a~', 'Other spellings of scribes and early printers too.'),
-      ('$a~1', 'Also with one wrong letter, as in scanned texts.'),
-      if (lemma != null && lemma.isNotEmpty) ('lemma:$lemma', 'All forms of a word.'),
+      (a, tr('One word. Accents, vowel points and capitals do not matter.')),
+      ('"$a $b"', tr('Words in this order.')),
+      ('$a NEAR/5 $b', tr('At most five words apart, in any order.')),
+      ('$a -$b', tr('Passages with the first word but without the second.')),
+      ('$a*', tr('Words that begin like this.')),
+      ('$a~', tr('Other spellings of scribes and early printers too.')),
+      ('$a~1', tr('Also with one wrong letter, as in scanned texts.')),
+      if (lemma != null && lemma.isNotEmpty) ('lemma:$lemma', tr('All forms of a word.')),
     ];
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
@@ -220,8 +228,8 @@ class _Help extends StatelessWidget {
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.format_list_numbered),
-          title: const Text('Word statistics'),
-          subtitle: const Text('Frequent and characteristic words of this text.'),
+          title: Text(tr('Word statistics')),
+          subtitle: Text(tr('Frequent and characteristic words of this text.')),
           onTap: () =>
               Navigator.of(context)
                   .push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: pack))),
@@ -238,8 +246,11 @@ class _Help extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 12),
             child: Text(
-              'You can also search ${layers.where((l) => l != 'text' && l != 'form').join(', ')}, '
-              'and join conditions on one word with &.',
+              tr(
+                'You can also search {0}, '
+                'and join conditions on one word with &.',
+                [layers.where((l) => l != 'text' && l != 'form').join(', ')],
+              ),
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),

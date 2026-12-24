@@ -5,6 +5,7 @@ import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/hits.dart';
 import '../theme.dart';
+import '../words/words.dart';
 import 'meaning_page.dart';
 import 'search_page.dart';
 
@@ -64,14 +65,14 @@ class _SearchAllPageState extends State<SearchAllPage> {
   Widget build(BuildContext context) {
     final small = Theme.of(context).textTheme.bodySmall;
     if (!ShelfScope.of(context).packs.any(isText)) {
-      return const PageFrame(
-        title: 'Search',
-        children: [Message('No texts installed yet. Download some under Texts.')],
+      return PageFrame(
+        title: tr('Search'),
+        children: [Message(tr('No texts installed yet. Download some under Texts.'))],
       );
     }
     final wider = _found == null ? null : withOtherSpellings(_field.text);
     return PageFrame(
-      title: 'Search',
+      title: tr('Search'),
       children: [
         TextField(
           controller: _field,
@@ -79,11 +80,11 @@ class _SearchAllPageState extends State<SearchAllPage> {
           onSubmitted: (_) => _run(),
           style: readingStyle(context, 'grc', 19).copyWith(height: 1.3),
           decoration: InputDecoration(
-            labelText: 'Search in all your texts',
+            labelText: tr('Search in all your texts'),
             errorText: _error,
             errorMaxLines: 3,
             suffixIcon: IconButton(
-              tooltip: 'Search',
+              tooltip: tr('Search'),
               icon: const Icon(Icons.search),
               onPressed: _run,
             ),
@@ -104,17 +105,20 @@ class _SearchAllPageState extends State<SearchAllPage> {
             (f) => Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (f.texts.isEmpty) const Message('Nothing found', icon: Icons.search_off),
+                if (f.texts.isEmpty) Message(tr('Nothing found'), icon: Icons.search_off),
                 for (final (pack, hits) in f.texts) _InText(pack, hits, _query!, _field.text),
                 if (f.texts.isNotEmpty && f.nothing.isNotEmpty) ...[
                   const SizedBox(height: 20),
-                  Text('Nothing in ${f.nothing.join(', ')}', style: small),
+                  Text(tr('Nothing in {0}', [f.nothing.join(', ')]), style: small),
                 ],
                 if (f.skipped.isNotEmpty) ...[
                   const SizedBox(height: 8),
                   Text(
-                    'Not searched, because the words are not analysed there: '
-                    '${f.skipped.join(', ')}',
+                    tr(
+                      'Not searched, because the words are not analysed there: '
+                      '{0}',
+                      [f.skipped.join(', ')],
+                    ),
                     style: small,
                   ),
                 ],
@@ -124,17 +128,19 @@ class _SearchAllPageState extends State<SearchAllPage> {
         else ...[
           const SizedBox(height: 16),
           Text(
-            'Accents, vowel points and capitals do not matter. "Two words" in quotation marks '
-            'stand together, * stands for any letters, and ~ after a word finds other spellings: '
-            'iustitia~ also finds iusticia.',
+            tr(
+              'Accents, vowel points and capitals do not matter. "Two words" in quotation marks '
+              'stand together, * stands for any letters, and ~ after a word finds other spellings: '
+              'iustitia~ also finds iusticia.',
+            ),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: 12),
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.lightbulb_outline),
-            title: const Text('Search by meaning'),
-            subtitle: const Text('Describe a thought, and find it in texts of any language.'),
+            title: Text(tr('Search by meaning')),
+            subtitle: Text(tr('Describe a thought, and find it in texts of any language.')),
             onTap: () =>
                 Navigator.of(context)
                     .push(MaterialPageRoute<void>(builder: (_) => const MeaningPage())),
@@ -169,7 +175,7 @@ class _InText extends StatelessWidget {
                 builder: (_) => SearchPage(pack: pack, query: source),
               ),
             ),
-            child: Text('All ${hits.length} passages'),
+            child: Text(tr('All {0} passages', [hits.length])),
           ),
         ),
       const Divider(),

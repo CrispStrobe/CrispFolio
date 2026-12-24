@@ -52,7 +52,8 @@ Hebrew Old Testament Text Project (`hottp`), parallel passages, study notes in f
 and dictionaries of meanings, people, places, animals, plants and things. `folio aids sblgnt`
 lists what fits a text.
 
-The app needs Flutter 3.50 or later: `cd app && flutter run`.
+The app speaks English and German, as the device does or as chosen in the settings. It needs
+Flutter 3.50 or later: `cd app && flutter run`.
 
 ## Search and compare
 

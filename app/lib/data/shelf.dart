@@ -7,6 +7,7 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../words/words.dart';
 import 'build.dart' as build;
 import 'mark.dart';
 import 'notices.dart';
@@ -66,14 +67,14 @@ class ShelfItem {
 typedef Prepared = ({int done, int of});
 
 /// Languages for which there are translations or dictionaries.
-const readerLanguages = {
-  'de': 'German',
-  'en': 'English',
-  'fr': 'French',
-  'es': 'Spanish',
-  'it': 'Italian',
-  'pt': 'Portuguese',
-  'nl': 'Dutch',
+Map<String, String> get readerLanguages => {
+  'de': tr('German'),
+  'en': tr('English'),
+  'fr': tr('French'),
+  'es': tr('Spanish'),
+  'it': tr('Italian'),
+  'pt': tr('Portuguese'),
+  'nl': tr('Dutch'),
 };
 
 /// The user's texts and settings.
@@ -147,6 +148,9 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     });
   }
 
+  /// The language of the app if the user chose one, or null as on the device.
+  String? language;
+
   /// Languages the user reads, the best first, for translations and dictionaries.
   List<String> readers = readersOf(WidgetsBinding.instance.platformDispatcher.locales);
 
@@ -208,11 +212,20 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       showSentence = s['sentence'] as bool? ?? false;
       glossary = s['glossary'] as String? ?? '';
       wishes = s['wishes'] as String? ?? '';
+      language = s['language'] as String?;
       readers = [...?(s['readers'] as List?)?.cast()];
       if (readers.isEmpty) {
         readers = readersOf(WidgetsBinding.instance.platformDispatcher.locales);
       }
     }
+    speak();
+  }
+
+  /// Sets the language of the app, as chosen or as on the device.
+  void speak() {
+    appLanguage = appLanguages.containsKey(language)
+        ? language!
+        : languageFor(WidgetsBinding.instance.platformDispatcher.locales);
     notifyListeners();
   }
 
@@ -301,7 +314,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     notifyListeners();
     try {
       final index = await openMeaning(this, await open(id), model: model);
-      if (index == null) throw UserError('This needs a model');
+      if (index == null) throw UserError(tr('This needs a model'));
       final clock = Stopwatch()..start();
       await for (final done in prepareMeaning(this, index)) {
         prepared[key] = (done: done, of: index.pieces.length);
@@ -412,6 +425,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       'glossary': glossary,
       'wishes': wishes,
       'readers': readers,
+      'language': ?language,
     });
   }
 
@@ -419,7 +433,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   Future<Pack> open(String id) => _open[id] ??= () async {
     try {
       final bytes = has(id) ? await _storage.read('$id.folio') : null;
-      if (bytes == null) throw UserError('The text "$id" is not installed');
+      if (bytes == null) throw UserError(tr('The text "{0}" is not installed', [id]));
       return Pack.open(bytes);
     } catch (_) {
       _open.remove(id)?.ignore();
@@ -565,7 +579,8 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       _models.analyse(text, model, (_) {});
 
   Future<Uint8List> _bytes(String id) async =>
-      await _storage.read('$id.folio') ?? (throw UserError('The text "$id" is not installed'));
+      await _storage.read('$id.folio') ??
+      (throw UserError(tr('The text "{0}" is not installed', [id])));
 
   @override
   Future<void> store(Uint8List bytes) => add(bytes);
@@ -612,7 +627,7 @@ class ShelfScope extends InheritedNotifier<Shelf> {
 
 /// What went wrong, in words for the reader.
 String explain(Object error) => switch (error) {
-  UserError(:final message) => message,
-  FormatException(:final message) => message,
-  _ => '$error',
+  UserError(:final message) => trMessage(message),
+  FormatException(:final message) => trMessage(message),
+  _ => trMessage('$error'),
 };

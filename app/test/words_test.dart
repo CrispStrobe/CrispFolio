@@ -1,0 +1,176 @@
+import 'dart:io';
+
+import 'package:crispfolio/data/storage.dart';
+import 'package:crispfolio/main.dart';
+import 'package:crispfolio/words/german.dart';
+import 'package:crispfolio/words/german_messages.dart';
+import 'package:crispfolio/words/words.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart';
+
+import 'support.dart';
+
+final _place = RegExp(r'\{\d\}');
+final _literal = RegExp(
+  r"'((?:[^'\\\n]|\\.)*)'"
+  '|'
+  r'"((?:[^"\\\n]|\\.)*)"',
+);
+
+/// The code in [folder], with the pieces of a long text joined.
+Iterable<String> _code(String folder) =>
+    Directory(folder)
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((f) => f.path.endsWith('.dart') && !f.path.endsWith('.g.dart'))
+        .where((f) => !f.path.contains('/words/'))
+        .map((f) => f.readAsStringSync().replaceAll(RegExp(r"'\n\s*'"), ''));
+
+String _plain(String inCode) =>
+    inCode.replaceAll(r'\n', '\n').replaceAllMapped(RegExp(r'''\\(['"$\\])'''), (m) => m[1]!);
+
+/// The texts that [code] gives to `tr`, also both of `tr(one ? 'a' : 'b')`.
+Iterable<String> _told(String code) sync* {
+  for (final call in RegExp(r'\btr\(').allMatches(code)) {
+    var depth = 0;
+    for (var i = call.end; i < code.length; i++) {
+      if (_literal.matchAsPrefix(code, i) case final m?) {
+        yield _plain(m[1] ?? m[2]!);
+        i = m.end - 1;
+      } else if ('([{'.contains(code[i])) {
+        depth++;
+      } else if (')]}'.contains(code[i]) && --depth < 0 || code[i] == ',' && depth == 0) {
+        break;
+      }
+    }
+  }
+}
+
+void main() {
+  tearDown(() => appLanguage = 'en');
+
+  test('all words of the app are there in German, and no others', () {
+    final told = {for (final code in _code('lib')) ..._told(code)};
+    expect(told.length, greaterThan(300));
+    expect(told.difference({...german.keys}), isEmpty, reason: 'without German');
+    expect({...german.keys}.difference(told), isEmpty, reason: 'no longer used');
+  });
+
+  test('what is put into a text has its place in German too', () {
+    Set<String> places(String s) => {for (final m in _place.allMatches(s)) m[0]!};
+    for (final e in {...german, ...germanMessages}.entries) {
+      expect(places(e.value), places(e.key), reason: e.key);
+    }
+  });
+
+  test('the names and remarks of the packages are there in German', () {
+    // Names that are the same in German.
+    const names = {
+      'GLAUx', 'Diorisis', 'I.Sicily', 'LacusCurtius', 'Coptic Scriptorium', //
+      'Corpus scriptorum ecclesiasticorum Latinorum', 'Patrologia Latina', 'The Latin Library',
+      'First Thousand Years of Greek', 'Digital Syriac Corpus',
+    };
+    expect([
+      for (final text in [
+        for (final k in AidKind.values) k.title,
+        ...importFormats.values,
+        for (final (title, _) in exportFormats.values) title,
+        for (final d in Doubt.values) d.reason,
+        for (final m in allModels) m.title,
+        for (final c in collections) ...[c.title, c.about],
+        for (final s in ServiceKind.values)
+          if (s != ServiceKind.chat) s.about,
+      ])
+        if (!germanMessages.containsKey(text) && !names.contains(text)) text,
+    ], isEmpty);
+  });
+
+  test('the packages still say what is translated', () {
+    final said = [
+      for (final p in ['core', 'import', 'tools', 'translate', 'analysis'])
+        ..._code('../packages/folio_$p/lib'),
+      ..._code('lib'),
+    ].join('\n').replaceAll(r'\', '');
+    expect([
+      for (final key in germanMessages.keys)
+        for (final part in key.replaceFirst('Bad state: ', '').split(_place))
+          if (part.length > 3 &&
+              !said.contains(part.replaceFirst(RegExp('^: '), '')) &&
+              // Put together by the package.
+              !part.endsWith(' in query') &&
+              !part.endsWith(' set as an ordinary character') &&
+              part != 'Public Domain')
+            part,
+    ], isEmpty);
+  });
+
+  test('all terms of grammar are there in German', () {
+    appLanguage = 'de';
+    // The stems of Hebrew and Aramaic have the same names.
+    final stem = RegExp(r'^[A-Z][a-z]+$|^(paal|nifal|piel|pual|hifil|hufal|hitpael)$');
+    const codes = {
+      'adj', 'adv', 'aux', 'conj', 'det', 'intj', 'name', 'num', 'prep', 'pron', 'ptcl', 'verb', //
+    };
+    final missing = <String>{};
+    for (final file in ['morphology', 'universal']) {
+      final code = File('../packages/folio_core/lib/src/$file.dart').readAsStringSync();
+      for (final m in RegExp(r"': (?:\()?'([^'$]+)'").allMatches(code)) {
+        final term = m[1]!;
+        if (!stem.hasMatch(term) && !codes.contains(term) && !germanGrammar.containsKey(term)) {
+          missing.add(term);
+        }
+      }
+    }
+    expect(missing, isEmpty);
+    expect(
+      trGrammar(explainMorphology('V-PEI-3S', 'grc')!),
+      'Verb, Präsens Medium oder Passiv Indikativ, 3. Person Singular',
+    );
+    expect(
+      trGrammar(explainMorphology('Vqw3ms', 'hbo')!),
+      'Verb, Qal Imperfectum consecutivum, 3. Person Maskulinum Singular',
+    );
+  });
+
+  test('messages of the packages are found with what stands in them', () {
+    expect(trMessage('host.org: error 401'), 'host.org: error 401');
+    appLanguage = 'de';
+    expect(trMessage('host.org: error 401'), 'host.org: Fehler 401');
+    expect(
+      trMessage('host.org did not answer. It asks to wait for 5 minutes'),
+      'host.org hat nicht geantwortet. Bitte 5 Minuten warten',
+    );
+    expect(trMessage('nobody has translated this'), 'nobody has translated this');
+  });
+
+  test('places and numbers are written as in German', () {
+    appLanguage = 'de';
+    expect(shownRef('JHN.1.1-JHN.1.18', 'bible'), 'Johannes 1,1–18');
+    expect(grouped(1234567), '1.234.567');
+    expect(decimal('1.5 MB'), '1,5 MB');
+    expect(languageFor(const [Locale('fr'), Locale('de', 'AT'), Locale('en')]), 'de');
+    expect(languageFor(const [Locale('fr')]), 'en');
+  });
+
+  testWidgets('the app changes its language at once and keeps it', (tester) async {
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final storage = MemoryStorage();
+    final shelf = await shelfWith([greek()], storage: storage);
+    await tester.pumpWidget(FolioApp(shelf: shelf));
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Deutsch').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Sprache der App'), findsOneWidget);
+    expect(find.text('Texte'), findsOneWidget);
+    expect(find.text('Text size'), findsNothing);
+    final again = await shelfWith([], storage: storage);
+    expect(again.language, 'de');
+    expect(appLanguage, 'de');
+  });
+}

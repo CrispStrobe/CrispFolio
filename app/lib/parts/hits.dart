@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/shelf.dart';
 import '../pages/reader_page.dart';
 import '../theme.dart';
+import '../words/words.dart';
 import 'passage_text.dart';
 
 /// Whether a pack is a text to read, not a dictionary or a commentary.
@@ -26,7 +27,7 @@ class OtherSpellings extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Align(
     alignment: Alignment.centerLeft,
-    child: TextButton(onPressed: onPressed, child: const Text('Include other spellings')),
+    child: TextButton(onPressed: onPressed, child: Text(tr('Include other spellings'))),
   );
 }
 
@@ -57,7 +58,7 @@ class HitTile extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              displayRef(pack.refs[hit.passage], info.references),
+              shownRef(pack.refs[hit.passage], info.references),
               style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.tertiary),
             ),
             PassageText(

@@ -1,6 +1,8 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 
+import '../words/words.dart';
+
 /// A place that the reader marked, perhaps with a note. It names the text too,
 /// so it can be read when the text is no longer here.
 class Mark {
@@ -43,7 +45,7 @@ class Mark {
   final String words;
   final String note;
 
-  String get place => displayRef(ref, references);
+  String get place => shownRef(ref, references);
 
   Json toJson() => {
     'text': text,

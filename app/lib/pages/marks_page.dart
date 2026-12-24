@@ -9,6 +9,7 @@ import '../parts/common.dart';
 import '../parts/mark_note.dart';
 import '../parts/save_file.dart';
 import '../theme.dart';
+import '../words/words.dart';
 import 'reader_page.dart';
 
 /// Leads to the marked places, if there are any.
@@ -22,11 +23,11 @@ class MarksTile extends StatelessWidget {
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.bookmarks_outlined),
-      title: const Text('Bookmarks and notes'),
+      title: Text(tr('Bookmarks and notes')),
       subtitle: Text(
         [
-          '${marks.length} ${marks.length == 1 ? 'place' : 'places'}',
-          if (notes > 0) '$notes with a note',
+          marks.length == 1 ? tr('1 place') : tr('{0} places', [marks.length]),
+          if (notes > 0) tr('{0} with a note', [notes]),
         ].join(', '),
       ),
       trailing: const Icon(Icons.chevron_right),
@@ -63,28 +64,28 @@ class MarksPage extends StatelessWidget {
     }
     return Scaffold(
       body: PageFrame(
-        title: 'Bookmarks and notes',
+        title: tr('Bookmarks and notes'),
         actions: [
           if (byText.isNotEmpty)
             Builder(
               builder: (context) => TextButton.icon(
                 onPressed: () => _save(context),
                 icon: const Icon(Icons.save_alt),
-                label: const Text('Save as a file'),
+                label: Text(tr('Save as a file')),
               ),
             ),
           const SizedBox(width: 8),
         ],
         children: [
           if (byText.isEmpty)
-            const Message(
-              'Nothing marked yet. Select the number of a verse or section, then the bookmark.',
+            Message(
+              tr('Nothing marked yet. Select the number of a verse or section, then the bookmark.'),
               icon: Icons.bookmarks_outlined,
             ),
           for (final some in byText.values) ...[
             SectionTitle(some.first.title),
             if (!shelf.has(some.first.text))
-              const Message('This text is not on this device any more. The notes stay.'),
+              Message(tr('This text is not on this device any more. The notes stay.')),
             for (final m in some) _MarkTile(m),
           ],
         ],
@@ -123,12 +124,12 @@ class _MarkTile extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           IconButton(
-            tooltip: mark.note.isEmpty ? 'Write a note' : 'Change the note',
+            tooltip: mark.note.isEmpty ? tr('Write a note') : tr('Change the note'),
             icon: const Icon(Icons.edit_note),
             onPressed: () => editNote(context, mark),
           ),
           IconButton(
-            tooltip: 'Remove the bookmark',
+            tooltip: tr('Remove the bookmark'),
             icon: const Icon(Icons.bookmark_remove_outlined),
             onPressed: () => removeMark(context, mark),
           ),

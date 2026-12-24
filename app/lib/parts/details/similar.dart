@@ -34,7 +34,7 @@ class _SimilarState extends State<_Similar> {
                     to: widget.pack.end(widget.passage),
                   );
                 }),
-                child: const Text('Find similar passages'),
+                child: Text(tr('Find similar passages')),
               ),
               OutlinedButton(
                 onPressed: () => Navigator.of(context).push(
@@ -42,7 +42,7 @@ class _SimilarState extends State<_Similar> {
                     builder: (_) => MeaningPage(pack: widget.pack, passage: widget.passage),
                   ),
                 ),
-                child: const Text('Search by meaning'),
+                child: Text(tr('Search by meaning')),
               ),
             ],
           ),
@@ -54,13 +54,13 @@ class _SimilarState extends State<_Similar> {
       builder: (context, state) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SectionTitle('Similar passages'),
+          SectionTitle(tr('Similar passages')),
           if (state.hasError)
             Text(explain(state.error!))
           else if (!state.hasData)
             const LinearProgressIndicator()
           else if (state.data!.isEmpty)
-            const Text('No other place in your texts of this language shares its uncommon words.')
+            Text(tr('No other place in your texts of this language shares its uncommon words.'))
           else
             for (final p in state.data!.take(30)) _SimilarTile(p),
         ],
@@ -86,7 +86,7 @@ class _SimilarTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('${displayRef(ref, info.references)} · ${info.title}', style: theme.bodySmall),
+            Text('${shownRef(ref, info.references)} · ${info.title}', style: theme.bodySmall),
             PassageText(
               pack: pack,
               from: pack.writtenWord(found.otherStart).$1,
