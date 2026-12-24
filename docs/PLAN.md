@@ -64,8 +64,8 @@ Open tasks only.
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-1, from the texts we have** (done): `folio marks`, for assistants `add_marks`. Results on
-      works not learnt from are in [DESIGN.md](DESIGN.md#points-and-accents). Open: Hebrew words
-      behind a prefix such as "and" or "the" that were seen only without it, or the other way round.
+      works not learnt from are in [DESIGN.md](DESIGN.md#points-and-accents).
+      Words that were seen only with another prefix get their marks from that form.
     - **FD-2, from an edition** (done): words that stand in an installed text with the same letters
       take its marks, and the answer names the place. Open: quotations in another spelling.
     - **FD-3, with models** (commands done): Ichkil for Arabic and Nakdimon for modern Hebrew,
@@ -83,4 +83,7 @@ Open tasks only.
       from (`folio export --marks`), and the transliteration of Arabic has its vowels.
     - **FD-6, our own models** (after `DIA-04` to `DIA-06`): Biblical and rabbinic Hebrew and Greek.
       The models that exist fail on the Bible: 58 % of the words right, where the texts we
-      have give 66 %.
+      have give 72 %. A model of ours should decide a doubtful word only where it is surer than the
+      texts: with that rule, the first one brought 77.8 to 80.7 % on the books for choosing
+      settings, where the texts alone have 78.2 %. For Ichkil the rule is worse (85.6 instead of
+      87.9 %), so each model needs its own.

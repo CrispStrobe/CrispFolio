@@ -293,6 +293,10 @@ often each stands after and before which word. From that it chooses.
   there stay too, and only readings that agree with them count.
 - A passage teaches only if it is marked throughout. A word without points in a pointed Hebrew
   text teaches nothing: it is one that is not read as written.
+- A Hebrew or Arabic word that was seen only with another prefix, or only without one, gets its
+  readings from that form. How "and", "the", "in" and the like are marked, and what they do to the
+  letter behind them, comes from the words that were seen both ways. Such a word is always called
+  doubtful. In the Bible this halves the words without marks and gets 3 more of 100 right.
 - The share of a reading leaves something for one that was never seen: half a time of all the
   times the word was seen. Below 90 % it is called doubtful.
 - A Greek acute on the last syllable turns grave before another word. Whether it does not, as
@@ -304,13 +308,13 @@ is right if all its marks are:
 
 | Learnt from | Tested on | Right | Never seen | Sure | of these right |
 |---|---|---|---|---|---|
-| `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 68.8 % | 14.4 % | 43 % | 96.6 % |
-| `vandyck` without Luke | Luke (14,827 words) | 81.8 % | 6.5 % | 59 % | 98.2 % |
+| `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 72.0 % | 6.5 % | 43 % | 96.6 % |
+| `vandyck` without Luke | Luke (14,827 words) | 83.2 % | 3.7 % | 59 % | 98.2 % |
 | 17 works, 970,000 words | Plato, Gorgias (27,371 words) | 92.2 % | 5.8 % | 79 % | 98.4 % |
 | the same | Lysias 1 and 12, an author not among them (7,258 words) | 92.4 % | 5.4 % | 82 % | 99.1 % |
 
 - The Arabic figure is for a Bible translation learnt from itself. Other prose will be worse. With
-  `vandyck` alone, only 44 % of the words of the Qur'an come out right, and 74 % of those called
+  `vandyck` alone, only 46 % of the words of the Qur'an come out right, and 74 % of those called
   sure, partly because it is spelled and marked in another way. So "sure" holds for texts like
   those that were learnt from.
 - Learning a million words takes 5 seconds, and the program then takes 600 MB. One that stays open
@@ -321,8 +325,8 @@ is right if all its marks are:
 
 | Learnt from | Tested on | Texts | Model | Both |
 |---|---|---|---|---|
-| `vandyck` without the books tested | Ruth, Jonah, Mark, Ephesians (12,594 words) | 83.0 % | 88.7 % | 90.6 % |
-| `vandyck` | seven surahs of the Qur'an (7,145 words) | 44.9 % | 77.2 % | 75.7 % |
+| `vandyck` without the books tested | Ruth, Jonah, Mark, Ephesians (12,594 words) | 84.4 % | 88.7 % | 90.6 % |
+| `vandyck` | seven surahs of the Qur'an (7,145 words) | 47.2 % | 77.2 % | 75.7 % |
 
 - The model runs in one thread. More of them wait busily for each other, and on a computer with
   other work they took up to fifty times as long. It marks some hundreds of words in a second.
@@ -330,8 +334,8 @@ is right if all its marks are:
 
 In the app, `withMarks` adds two layers to a text: `marked`, the word with its marks, empty where
 nothing was added, and `marking`, where they come from (`howMarked`). `text` stays as printed, so
-quotations, references and the search are the same with and without marks. `Pack.withAddedMarks` is the same text
-read with them, for showing and for the export; a pack must not be built from it.
+quotations, references and the search are the same with and without marks. `Pack.withAddedMarks` is the same
+text read with them, for showing and for the export; a pack must not be built from it.
 
 ## Aids for a text
 

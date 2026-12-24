@@ -69,6 +69,33 @@ void main() {
     expect(hebrew.restore('ברא').single.share, greaterThan(0.9));
   });
 
+  test('a word that was seen only with or without a prefix gets its marks', () {
+    final marker = taught('hbo', [
+      'דָּבָר הַדָּבָר',
+      'גָּמָל הַגָּמָל וְגָמָל',
+      'דָּם וְדָם',
+      'דֶּלֶת הַדֶּלֶת וְדֶלֶת',
+      'גָּדוֹל',
+      'הַדֶּרֶךְ',
+    ]);
+    MarkedWord mark(String word) => marker.restore(word).single;
+    expect(mark('הגדול').text, compose('הַגָּדוֹל'));
+    expect(mark('דרך').text, compose('דֶּרֶךְ'), reason: 'from the word with the article');
+    // The letter behind "and" loses its dagesh, and one prefix gives another.
+    expect(mark('וגדול').text, compose('וְגָדוֹל'));
+    expect(mark('ודרך').text, compose('וְדֶרֶךְ'));
+    expect(mark('הגדול').marking, Marking.added);
+    expect(mark('הגדול').share, allOf(greaterThan(0), lessThan(0.9)));
+    // Marks that are there and fit no reading stay.
+    expect(mark('הִגדול').text, 'הִגדול');
+    // Learning goes on.
+    expect(mark('הנהר').marking, Marking.unknown);
+    marker.learn('נָהָר');
+    expect(mark('הנהר').marking, Marking.unknown, reason: 'no such letter behind it was seen');
+    // Greek has no such prefixes.
+    expect(taught('grc', ['λόγος']).restore('ολογος').single.marking, Marking.unknown);
+  });
+
   test('texts without marks teach nothing', () {
     final marker = Marker('ar');
     expect(marker.learn('في البدء كان الكلمة'), isFalse);

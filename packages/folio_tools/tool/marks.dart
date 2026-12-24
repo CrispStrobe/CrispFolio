@@ -53,6 +53,7 @@ Future<void> main(List<String> args) async {
       quotedRight = 0,
       modelled = 0,
       modelledRight = 0;
+  final bins = <int, List<int>>{};
   final model = args.length < 3 ? null : NativeMarker(nativeLibrary('crispembed')!, args[2]);
   final trust = args.length < 4 ? 0.9 : double.parse(args[3]);
   for (final id in test.keys) {
@@ -89,6 +90,11 @@ Future<void> main(List<String> args) async {
           modelled++;
           if (ok) modelledRight++;
         }
+        if (Platform.environment['BINS'] != null && w.marking == Marking.added) {
+          final b = bins[(w.share * 10).floor().clamp(0, 9)] ??= [0, 0];
+          b[0]++;
+          if (ok) b[1]++;
+        }
         if (w.share >= 0.9) {
           sure++;
           if (ok) sureRight++;
@@ -101,6 +107,7 @@ Future<void> main(List<String> args) async {
   print(
     'learnt     ${marker!.words} words, ${marker.differentWords} different, $learning ms, $skipped passages without marks',
   );
+  print(bins);
   print('tested     $words words, ${watch.elapsedMilliseconds} ms');
   print('right      ${share(right, words)}');
   print('unknown    ${share(unknown, words)}');
