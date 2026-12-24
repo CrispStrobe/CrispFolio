@@ -234,7 +234,7 @@ class FolderLibrary
     final path = modelFile(model.id).path;
     final threads = Platform.numberOfProcessors;
     if (nativeLibrary('crispembed') case final library?) {
-      return NativeEncoder(library, path, threads: threads.clamp(1, 8));
+      return NativeEncoder(library, path, threads: _nativeThreads);
     }
     return IsolateEncoder(path, workers: (threads - 1).clamp(1, 6));
   }();
@@ -248,11 +248,7 @@ class FolderLibrary
   Stream<Float32List> judge(WordLinkModel model, List<SentencePair> pairs) {
     final path = modelFile(model.id).path, processors = Platform.numberOfProcessors;
     if (matchingLibrary case final library?) {
-      final matcher = _matchers[model.id] ??= NativeMatcher(
-        library,
-        path,
-        threads: processors.clamp(1, 8),
-      );
+      final matcher = _matchers[model.id] ??= NativeMatcher(library, path, threads: _nativeThreads);
       return matcher.judge(pairs);
     }
     return matchWords(path, pairs, workers: processors.clamp(1, 4));
@@ -381,3 +377,7 @@ class FileWorkshop implements ResumableWorkshop {
     if (_weights.existsSync()) _weights.deleteSync();
   }
 }
+
+/// The threads of the native library wait for each other all the time. With one
+/// for each processor, a single other busy program makes it 30 times slower.
+final int _nativeThreads = (Platform.numberOfProcessors ~/ 2).clamp(1, 8);

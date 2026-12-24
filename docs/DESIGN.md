@@ -128,8 +128,10 @@ against 82 %. It gives other hints, though, and knows no other language.
   numbers leave out most small words, so the true rates are probably lower, as for Hebrew below.
   Latin with English was only judged by eye. The whole Iliad takes 15 minutes on four cores, a
   dialogue half a minute; a worker in a browser does about 180 words of both texts in a second.
-  With CrispEmbed (`NativeMatcher`) it is about seven times as fast: 200 sentences of the Crito
-  take 4 s and not 26 s on four cores, with the same error rate (21.8 % without other texts
+  With CrispEmbed (`NativeMatcher`) it is over four times as fast: the 9,900 words of the Crito
+  and its translation take 6 s and not 26 s on four cores, with two threads. It must not get a
+  thread for each core: with four, one other busy program makes it 30 times slower, because
+  the threads wait for each other. The error rate is the same (21.8 % without other texts
   to learn from).
 - Both models come as finished files, made by `folio_tools/tool/convert_links.dart` from what the
   authors have published. CrispEmbed reads the same files.

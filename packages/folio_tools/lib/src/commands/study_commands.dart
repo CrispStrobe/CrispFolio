@@ -15,7 +15,8 @@ final List<Command> _studyCommands = [
       Param(
         'model',
         'Id of a model that helps, such as links or links-ugarit, or none. Else the best that is '
-            'installed helps with texts of up to 50000 words, counted with the translation',
+            'installed helps with texts of up to 50000 words, counted with the translation, '
+            'or 200000 with the native library',
       ),
     ],
     _align,

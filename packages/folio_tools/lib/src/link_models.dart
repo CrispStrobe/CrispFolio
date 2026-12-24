@@ -58,7 +58,7 @@ Iterable<WordLinkModel> linkModelsFor(Pack text, Pack translation) =>
 int minutesToLink(Pack text, Pack translation, {bool fast = false}) =>
     ((text.tokenCount + translation.tokenCount) / (fast ? 10000 * _faster : 10000)).ceil();
 
-const _faster = 5;
+const _faster = 4;
 
 /// Whether the words of both are linked soon enough to do it without asking, by
 /// a model if [judged]: in a few minutes at most, and mostly in seconds.
