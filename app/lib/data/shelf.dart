@@ -13,6 +13,7 @@ import 'build.dart' as build;
 import 'mark.dart';
 import 'notices.dart';
 import 'reading_view.dart';
+import 'secrets.dart';
 import 'shelf_notifiers.dart';
 import 'storage.dart';
 
@@ -93,6 +94,7 @@ class Shelf extends ChangeNotifier
     implements WritableLibrary, TransientLibrary, ModelLibrary, MeaningLibrary {
   Shelf(
     this._storage, {
+    this._secrets,
     AddTo? addTo,
     Downloader? downloader,
     Linker? linker,
@@ -104,7 +106,10 @@ class Shelf extends ChangeNotifier
        _openModels = openModels ?? build.openModels,
        _open = PackCache<Future<Pack>>(maxBytes: cacheBytes);
 
+  static const _serviceKeySlot = 'service.api_key';
+
   final Storage _storage;
+  final SecretStore? _secrets;
   final Downloader _download;
   final Linker _link;
   final AddTo _addTo;
@@ -112,6 +117,11 @@ class Shelf extends ChangeNotifier
   late final _models = _openModels(_storage);
   final PackCache<Future<Pack>> _open;
   final _opening = <String, Future<Pack>>{};
+  Future<void> _serviceWrite = Future<void>.value();
+
+  /// Whether service API keys are stored in platform secure storage instead of
+  /// `service.json`.
+  bool get usesSecureKeyStorage => _secrets != null;
 
   List<ShelfItem> items = [];
 
@@ -290,7 +300,7 @@ class Shelf extends ChangeNotifier
   Future<void> load() async {
     final index = await _json('index.json');
     items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
-    service = TranslationService.fromJson(await _json('service.json'));
+    service = await _loadService();
     marks = [
       for (final m in ((await _json('marks.json'))?['marks'] as List? ?? const []))
         Mark.fromJson(m as Json),
@@ -476,10 +486,55 @@ class Shelf extends ChangeNotifier
   /// The service that may translate, if the user has chosen one.
   TranslationService? service;
 
+  Future<TranslationService?> _loadService() async {
+    final loaded = TranslationService.fromJson(await _json('service.json'));
+    final secrets = _secrets;
+    if (loaded == null || secrets == null) return loaded;
+    if (loaded.key.isNotEmpty) {
+      // One-time migration: move plaintext key out of service.json into secure storage.
+      await secrets.write(_serviceKeySlot, loaded.key);
+      final keyless = loaded.toJson()..remove('key');
+      await _save('service.json', keyless);
+      return loaded;
+    }
+    final storedKey = await secrets.read(_serviceKeySlot) ?? '';
+    return TranslationService(
+      loaded.kind,
+      address: loaded.address,
+      key: storedKey,
+      model: loaded.model,
+    );
+  }
+
+  /// Updates [service] in memory for live feedback without writing to storage.
+  void previewService(TranslationService? chosen) {
+    service = chosen;
+    notifyListeners();
+  }
+
   Future<void> setService(TranslationService? chosen) {
     service = chosen;
     notifyListeners();
-    return _save('service.json', chosen?.toJson() ?? const {});
+    final run = _serviceWrite.then(
+      (_) => _persistService(chosen),
+      onError: (_) => _persistService(chosen),
+    );
+    _serviceWrite = run.then((_) {}, onError: (_) {});
+    return run;
+  }
+
+  Future<void> _persistService(TranslationService? chosen) async {
+    final secrets = _secrets;
+    final json = chosen?.toJson();
+    if (secrets != null) {
+      if (chosen != null && chosen.key.isNotEmpty) {
+        await secrets.write(_serviceKeySlot, chosen.key);
+      } else {
+        await secrets.delete(_serviceKeySlot);
+      }
+      json?.remove('key');
+    }
+    await _save('service.json', json ?? const {});
   }
 
   /// What can translate [text] now, models on this device first.

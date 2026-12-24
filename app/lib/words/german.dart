@@ -536,6 +536,8 @@ const german = {
   'Address': 'Adresse',
   'Such as https://example.org/v1': 'Etwa https://example.org/v1',
   'Key': 'Schlüssel',
+  'Kept in the secure key store of this device':
+      'Wird im geschützten Schlüsselspeicher dieses Geräts abgelegt',
   'Kept on this device, readable for others who use it':
       'Bleibt auf diesem Gerät, lesbar für andere, die es benutzen',
   'Model': 'Modell',

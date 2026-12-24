@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'data/routes.dart';
+import 'data/secrets.dart';
 import 'data/shelf.dart';
 import 'data/storage.dart';
 import 'home.dart';
@@ -54,7 +55,7 @@ Future<void> main() async {
       'CC BY 4.0: https://creativecommons.org/licenses/by/4.0/',
     );
   });
-  final shelf = Shelf(await openStorage());
+  final shelf = Shelf(await openStorage(), secrets: openSecretStore());
   await shelf.load();
   runApp(FolioApp(shelf: shelf));
 }

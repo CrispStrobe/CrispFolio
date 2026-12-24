@@ -5,11 +5,13 @@ import 'dart:typed_data';
 
 import 'package:crispfolio/data/build.dart';
 import 'package:crispfolio/data/mark.dart';
+import 'package:crispfolio/data/secrets.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/data/storage_io.dart';
 import 'package:crispfolio/parts/hits.dart';
 import 'package:crispfolio/parts/offers.dart';
+import 'package:crispfolio/parts/service_settings.dart';
 import 'package:crispfolio/parts/status_bar.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -317,4 +319,113 @@ void main() {
     expect(shelf.notices.past, isEmpty);
     expect(tester.takeException(), isNull);
   });
+
+  test('service API key is stored in SecretStore and omitted from service.json', () async {
+    final storage = MemoryStorage();
+    final secrets = MemorySecretStore();
+    final shelf = Shelf(storage, secrets: secrets);
+    addTearDown(shelf.dispose);
+
+    await shelf.setService(
+      TranslationService(ServiceKind.claude, key: 'sk-ant-secret', model: 'claude-sonnet'),
+    );
+
+    final raw = jsonDecode(utf8.decode(storage.files['service.json']!)) as Map<String, Object?>;
+    expect(raw.containsKey('key'), isFalse);
+    expect(raw['kind'], 'claude');
+    expect(raw['model'], 'claude-sonnet');
+    expect(secrets.values['service.api_key'], 'sk-ant-secret');
+
+    final reloaded = Shelf(storage, secrets: secrets);
+    addTearDown(reloaded.dispose);
+    await reloaded.load();
+    expect(reloaded.service?.kind, ServiceKind.claude);
+    expect(reloaded.service?.key, 'sk-ant-secret');
+    expect(reloaded.service?.model, 'claude-sonnet');
+
+    // Clearing the service deletes the stored API key too.
+    await reloaded.setService(null);
+    expect(secrets.values.containsKey('service.api_key'), isFalse);
+  });
+
+  test('load migrates a legacy plaintext key out of service.json into SecretStore', () async {
+    final storage = MemoryStorage();
+    storage.files['service.json'] = Uint8List.fromList(
+      utf8.encode(
+        jsonEncode({
+          'kind': 'claude',
+          'address': 'https://api.anthropic.com/v1',
+          'key': 'legacy-plain-key',
+          'model': 'claude-3-5',
+        }),
+      ),
+    );
+    final secrets = MemorySecretStore();
+    final shelf = Shelf(storage, secrets: secrets);
+    addTearDown(shelf.dispose);
+
+    await shelf.load();
+    expect(shelf.service?.key, 'legacy-plain-key');
+    expect(secrets.values['service.api_key'], 'legacy-plain-key');
+
+    final rewritten =
+        jsonDecode(utf8.decode(storage.files['service.json']!)) as Map<String, Object?>;
+    expect(rewritten.containsKey('key'), isFalse);
+  });
+
+  testWidgets('ServiceSettings debounces keystroke writes and flushes on pause or dispose', (
+    tester,
+  ) async {
+    var writes = 0;
+    final storage = _CountingStorage(
+      onWrite: (name) {
+        if (name == 'service.json') writes++;
+      },
+    );
+    final secrets = MemorySecretStore();
+    final shelf = await shelfWith([], storage: storage, secrets: secrets);
+    addTearDown(shelf.dispose);
+    await shelf.setService(TranslationService(ServiceKind.claude, model: 'claude-sonnet'));
+    writes = 0;
+
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: const MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: ServiceSettings())),
+        ),
+      ),
+    );
+
+    final keyField = find.widgetWithText(TextField, 'Key');
+    await tester.enterText(keyField, 'a');
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.enterText(keyField, 'ab');
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.enterText(keyField, 'abc');
+    await tester.pump(const Duration(milliseconds: 100));
+
+    // In-memory service reflects the latest key immediately, with zero disk writes yet.
+    expect(shelf.service?.key, 'abc');
+    expect(writes, 0);
+
+    // After the debounce interval, one single write persists keylessly to storage + SecretStore.
+    await tester.pump(const Duration(milliseconds: 450));
+    expect(writes, 1);
+    expect(secrets.values['service.api_key'], 'abc');
+    final raw = jsonDecode(utf8.decode(storage.files['service.json']!)) as Map<String, Object?>;
+    expect(raw.containsKey('key'), isFalse);
+  });
+}
+
+class _CountingStorage extends MemoryStorage {
+  _CountingStorage({required this.onWrite});
+
+  final void Function(String name) onWrite;
+
+  @override
+  Future<void> write(String name, Uint8List bytes) {
+    onWrite(name);
+    return super.write(name, bytes);
+  }
 }

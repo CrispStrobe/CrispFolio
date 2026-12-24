@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:crispfolio/data/build.dart';
+import 'package:crispfolio/data/secrets.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/main.dart';
@@ -42,9 +43,10 @@ ImportResult lexicon() => importStepLexicon(
   info('lex', 'grc', 'lexicon'),
 );
 
-Future<Shelf> shelfWith(List<ImportResult> texts, {Storage? storage}) async {
+Future<Shelf> shelfWith(List<ImportResult> texts, {Storage? storage, SecretStore? secrets}) async {
   final shelf = Shelf(
     storage ?? MemoryStorage(),
+    secrets: secrets ?? MemorySecretStore(),
     // The clock of a widget test does not reach into an isolate.
     openModels: (_) => FakeModels(),
     addTo: (job, {cancel}) async {

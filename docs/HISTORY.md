@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-09, Secure API key storage and debounced settings**: added `SecretStore`
+  (`app/lib/data/secrets.dart`, `secrets_io.dart`, `secrets_web.dart`) backed by
+  `flutter_secure_storage` (BSD) on iOS, Android, macOS, Windows, and Linux; kept `service.json`
+  keyless with one-time legacy plaintext key migration and serialised writes in `Shelf`; added
+  `Shelf.previewService` and 400 ms debounced persistence (flushing on submit, provider change,
+  and dispose) in `ServiceSettings` with German helper text and tests in `app/test/shelf_test.dart`.
 - **IMP-24, CLI `SIGINT` cancellation and engine cleanup**: added `CancellationToken.current` /
   `runWithCancellation` zone binding in `cancel.dart` (shared with `McpServer`), wired
   `ProcessSignal.sigint` to cooperative cancellation in `cli.dart` (cancelling `folio get` HTTP
