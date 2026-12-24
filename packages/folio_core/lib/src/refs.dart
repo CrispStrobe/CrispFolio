@@ -99,12 +99,23 @@ final _biblical = RegExp(
   unicode: true,
 );
 
+final _secondEsdras = RegExp(r'^2\s*\.?\s*Esd(ras|r)?$', caseSensitive: false);
+
 /// Turns what a reader writes into the form packs use: `Mk 1,1`, `Mark 1:1`
 /// and `MRK.1.1` all give `MRK.1.1`. In other systems spaces, commas and
 /// colons separate levels, and `§` is dropped.
 String normaliseRef(String ref, String system) {
   if (system == 'bible') {
     final m = _biblical.firstMatch(ref);
+    // The Septuagint counts Ezra and Nehemiah as one book, 2 Esdras.
+    if (m?[1] case final name? when _secondEsdras.hasMatch(name)) {
+      final chapter = int.tryParse(m![2] ?? '') ?? 1;
+      return [
+        chapter > 10 ? 'NEH' : 'EZR',
+        if (m[2] != null) chapter > 10 ? chapter - 10 : chapter,
+        ?m[3],
+      ].join('.');
+    }
     final book = m == null ? null : bookCode(m[1]!);
     if (book != null) return [book, ?m![2], ?m[3]].join('.');
   }
@@ -191,7 +202,6 @@ const _names = {
   '3MA': '3 Maccabees',
   '4MA': '4 Maccabees',
   '1ES': '1 Esdras',
-  '2Esd': '2 Esdras',
   'ODA': 'Odes',
   'PSS': 'Psalms of Solomon',
   'SusTh': 'Susanna (Theodotion)',

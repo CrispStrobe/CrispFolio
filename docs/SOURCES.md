@@ -97,6 +97,9 @@ None is used unless the user sets it up. Their terms apply to what is sent.
 
 - **Corpus Grammaticorum Latinorum** in the copy of the Classical Language Toolkit:
   no licence stated.
+- **Eulogikon** (4,061 Greek works, Public Domain Mark): it does not say where its
+  transcriptions come from. Its notice reckons with "source contamination" and with material from
+  proprietary databases, and argues against claims by an institution with subscribers.
 - **Swete's Septuagint of Open Greek and Latin** (`septuagint-dev`): `lxx-swete` has the same
   edition, corrected and analysed.
 
@@ -106,7 +109,6 @@ Checked in December 2026, not in the catalogue yet.
 
 | Source | Licence | What it would bring |
 |---|---|---|
-| Eulogikon (github.com/eulogikon/ancient-greek-texts) | Public Domain Mark 1.0; metadata CC0 | 4,060 works and 44M words of Greek, Homer to late antiquity; the bulk archive is 799 MB |
 
 Not cleared or not open: Open Greek Corpus (81.9M tokens, layer licences to check),
 MorphGNT (mixed), STEP Bible datasets (individual licences), Quranic Arabic Corpus (GPL),

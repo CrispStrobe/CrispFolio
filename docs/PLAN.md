@@ -25,10 +25,9 @@ Open tasks only.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
 9. **UBS data**: the parallel passages, the textual report on the Hebrew Bible (HOTTP) and the
    dictionaries in French, Spanish and Portuguese are open now as well.
-10. **Septuagint**: Swete's 2 Esdras should appear as Ezra and Nehemiah.
 11. **Collections**: join the analysis of GLAUx to the same work of Perseus, so that one text has
    both the better print and the syntax; the columns of Migne for the Patrologia Graeca.
-12. **Variants**: SBLGNT apparatus, then live readings from the Münster NTVMR.
+12. **Variants**: live readings from the Münster NTVMR.
 13. **Bible Aquifer**: other languages, and ACAI people and places.
 14. **Dictionaries**: exchange as TEI Lex-0; import StarDict. Word forms from the inflection
    tables of Wiktionary, if they improve dictionary forms on the test texts.
@@ -39,8 +38,6 @@ Open tasks only.
    Show the syntax of a sentence as a tree.
 18. **LOGION**: ask for the licence of the weights behind greCy's transformers.
 19. **Greek corpora** (sizes checked December 2026):
-    - Eulogikon, 44M words of Greek, Public Domain Mark, metadata CC0. The bulk
-      archive on Zenodo is 799 MB, so it needs a finished pack for download.
     - Open Greek Corpus (81.9M tokens): the licences of the layers are not cleared, so it waits.
 20. **Models for Greek and Latin** (each needs converting to our engine and
     checking against test texts): Logion BERT (MIT), SPhilBERTa, GreTa, PhilBERTa

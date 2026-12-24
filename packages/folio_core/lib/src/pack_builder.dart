@@ -34,6 +34,15 @@ class PackBuilder {
   int get tokenCount => _columns['text']!.length;
   int get passageCount => _refs.length;
 
+  /// The words so far.
+  List<String> get words => List.unmodifiable(_columns['text']!);
+
+  /// Where the words of each passage so far begin and end.
+  Map<String, (int, int)> get places => {
+    for (final (i, ref) in _refs.indexed)
+      ref: (_starts[i], i + 1 < _starts.length ? _starts[i + 1] : tokenCount),
+  };
+
   /// Starts a passage. [lead] is punctuation before the first token. A
   /// reference used before gets a suffix, and the final reference is returned.
   String passage(String ref, {String lead = ''}) {

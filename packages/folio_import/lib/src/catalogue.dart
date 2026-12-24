@@ -132,6 +132,10 @@ const _swete = {
   '59.Bel_et_Draco_Theodotionis_versio': 'BelTh',
 };
 
+const _sblApparatus =
+    'Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm '
+    'Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev';
+
 /// Texts and dictionaries whose terms have been reviewed for download.
 final List<CatalogueEntry> catalogue = [
   CatalogueEntry(
@@ -148,14 +152,26 @@ final List<CatalogueEntry> catalogue = [
           '$_cherith',
       source: 'https://github.com/Clear-Bible/macula-greek',
       references: 'bible',
-      notes: const ['Semantic domains come with the UBS Dictionary of the Greek New Testament.'],
+      notes: const [
+        'Semantic domains come with the UBS Dictionary of the Greek New Testament.',
+        'The apparatus compares other editions: WH Westcott and Hort 1881, Treg Tregelles 1857–1879, '
+            'NA28 Nestle-Aland, RP Robinson and Pierpont 2005, NIV the text behind the '
+            'New International Version, TR the Textus Receptus.',
+      ],
     ),
-    (info, fetch) async => importMacula(
-      const LineSplitter().convert(
-        await fetch(raw('Clear-Bible/macula-greek/main/SBLGNT/tsv/macula-greek-SBLGNT.tsv')),
-      ),
-      info,
-    ),
+    (info, fetch) async {
+      final [text, ...apparatus] = await fetch.all([
+        raw('Clear-Bible/macula-greek/main/SBLGNT/tsv/macula-greek-SBLGNT.tsv'),
+        for (final book in _sblApparatus.split(' '))
+          raw(
+            'Faithlife/SBLGNT/489e9591fcb25c7d13c953247376aec4e3b5f431/'
+            'data/sblgntapp/text/$book.txt',
+          ),
+      ]);
+      final result = importMacula(const LineSplitter().convert(text), info);
+      addSblApparatus(result, apparatus);
+      return result;
+    },
   ),
   CatalogueEntry(
     9.6,
@@ -278,11 +294,13 @@ final List<CatalogueEntry> catalogue = [
       source: 'https://github.com/nathans/lxx-swete',
       references: 'bible',
       // Found by comparing the length of every chapter with the usual ways.
-      numbering: 'lxx;GEN,EXO,LEV,NUM,DEU,2SA,2KI,1CH,2CH,HOS,MIC,JOL,ZEC,MAL,EZK,ISA,DAN=eng',
+      numbering:
+          'lxx;GEN,EXO,LEV,NUM,DEU,2SA,2KI,1CH,2CH,HOS,MIC,JOL,ZEC,MAL,EZK,ISA,DAN=eng;EZR,NEH=original',
       notes: const [
         'Morphology is automatic and not checked by hand; `guess:yes` finds words without an analysis of their own.',
         'The text has remaining recognition errors.',
         'Ecclesiastes is missing in the transcription.',
+        'Swete prints Ezra and Nehemiah as one book, 2 Esdras 1–10 and 11–23.',
         'Chapter and verse numbers follow Swete and can differ from the Hebrew, above all in Psalms and Jeremiah. Titles of psalms are verse 0.',
       ],
     ),

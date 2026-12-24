@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:folio_core/folio_core.dart';
 
 import 'report.dart';
@@ -197,7 +199,6 @@ String _plainForm(String word) =>
 
 /// The verses of a book as reference and text.
 List<(String, String)> _sweteVerses(LxxBook book, ImportResult result) {
-  final code = bookCode(book.name) ?? book.name;
   final runs = <(String chapter, String verse, List<String> words)>[];
   for (final line in book.text.split('\n')) {
     if (line.isEmpty) continue;
@@ -214,14 +215,16 @@ List<(String, String)> _sweteVerses(LxxBook book, ImportResult result) {
     if (RegExp(r'^[A-Za-z]+$').hasMatch(word)) result.warn('word in Latin letters kept as it is');
     runs.last.$3.add(word);
   }
+  String place(String chapter, String verse) =>
+      normaliseRef('${book.name} $chapter,$verse', 'bible').replaceAll(' ', '.');
   return [
     for (final (i, (chapter, verse, words)) in runs.indexed)
       (
         // What stands before verse 1, such as the title of a psalm, still has
         // the last verse number of the chapter before.
         i > 0 && runs[i - 1].$1 != chapter && runs[i - 1].$2 == verse && verse != '1'
-            ? '$code.$chapter.0'
-            : '$code.$chapter.$verse',
+            ? place(chapter, '0')
+            : place(chapter, verse),
         words.join(' '),
       ),
   ];
@@ -318,3 +321,113 @@ const _robinson = {
   'C': 'pron', 'D': 'pron', 'K': 'pron', 'I': 'pron', 'X': 'pron', 'Q': 'pron', 'F': 'pron',
   'S': 'pron',
 };
+
+/// Adds the apparatus of the SBL Greek New Testament to its text in [result].
+///
+/// The [files] give for each verse what the text reads, which editions have
+/// the same, and what the others read: `χριστοῦ WH ] + υἱοῦ θεοῦ Treg NA28`.
+/// Every reading becomes a remark on the words it is about.
+void addSblApparatus(ImportResult result, Iterable<String> files) {
+  final pack = result.pack;
+  final words = [for (final w in pack.words) _apparatusForm(w)];
+  final verses = pack.places;
+  for (final file in files) {
+    String? ref;
+    var from = 0;
+    for (final line in file.split('\n')) {
+      final text = line.replaceAll('\u00A0', ' ').trim();
+      if (!text.contains(' ] ')) {
+        final heading = RegExp(r'^\d?\s?[A-Za-z]+ \d+:\d+$').hasMatch(text);
+        if (heading) {
+          ref = normaliseRef(text, 'bible');
+          from = verses[ref]?.$1 ?? 0;
+        }
+        continue;
+      }
+      final verse = verses[ref];
+      if (verse == null) {
+        result.warn('variant without a verse in the text left out');
+        continue;
+      }
+      final [ours, others] = text.replaceFirst(RegExp(r'^(•|[\d:–]+)\s*'), '').split(' ] ');
+      final (lemma, support) = _reading(ours);
+      final (start, end) =
+          _place(lemma, words, from, verse.$2) ??
+          _place(lemma, words, verse.$1, verse.$2) ??
+          // Some go on in the next verses.
+          _place(lemma, words, verse.$1, verse.$2, limit: verse.$2 + 200) ??
+          (verse.$1, verse.$1);
+      if (start == end) {
+        result.warn('variant whose words are not in the verse kept as a remark on the verse');
+      } else {
+        // Two remarks can be about the same words, so look there again.
+        from = start;
+      }
+      pack.annotations.add(
+        Annotation('reading', start, end, {'text': lemma, 'wit': support, 'shown': 'yes'}),
+      );
+      for (final other in others.split(_nextReading)) {
+        if (other.trim().isEmpty) continue;
+        final (words, witnesses) = _reading(other);
+        pack.annotations.add(
+          Annotation('reading', start, end, {
+            'text': words.startsWith('+ ') ? '$lemma ${words.substring(2)}' : words,
+            if (witnesses.isNotEmpty) 'wit': witnesses,
+          }),
+        );
+      }
+    }
+  }
+}
+
+const _edition = r'⟦?(?:WH|Treg|NA2[78]|RP|NIV|TR|SBL|Holmes|Greeven)(?:marg|app)?⟧?(?!\w)';
+final _editions = RegExp('((?:\\s+$_edition)+)\\.?\\s*\$', caseSensitive: false);
+
+/// Ends a reading. A semicolon can also be a Greek question mark.
+final _nextReading = RegExp('(?<=$_edition);', caseSensitive: false);
+
+/// The words of a reading, and the editions that have it.
+(String, String) _reading(String source) {
+  final text = source.replaceAll(RegExp('[\u2E00-\u2E05]'), '').trim();
+  final m = _editions.firstMatch(' $text');
+  return m == null
+      ? (text, '')
+      : (' $text'.substring(0, m.start).trim(), m[1]!.trim().replaceAll(RegExp(r'\s+'), ' '));
+}
+
+String _apparatusForm(String word) =>
+    fold(word, 'grc').replaceAll(RegExp(r'[^\p{L}]', unicode: true), '');
+
+/// Where the words of [lemma] stand between [from] and [to]. `…` in it is for
+/// any words. They begin before [to], and end there too or at [limit].
+(int, int)? _place(String lemma, List<String> words, int from, int to, {int? limit}) {
+  final last = min(limit ?? to, words.length);
+  final parts = [
+    for (final part in lemma.split('…'))
+      [
+        for (final w in part.trim().split(RegExp(r'\s+')))
+          if (_apparatusForm(w) case final form when form.isNotEmpty) form,
+      ],
+  ]..removeWhere((p) => p.isEmpty);
+  if (parts.isEmpty) return null;
+  int? find(List<String> part, int from, int to) {
+    for (var i = from; i < to && i + part.length <= last; i++) {
+      var same = 0;
+      while (same < part.length && words[i + same] == part[same]) {
+        same++;
+      }
+      if (same == part.length) return i;
+    }
+    return null;
+  }
+
+  final start = find(parts.first, from, to);
+  if (start == null) return null;
+  var end = start + parts.first.length;
+  for (final part in parts.skip(1)) {
+    final next = find(part, end, last);
+    if (next == null) return null;
+    end = next + part.length;
+  }
+  return (start, end);
+}

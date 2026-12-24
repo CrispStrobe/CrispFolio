@@ -265,6 +265,43 @@ void main() {
     expect(p.passageText(1), 'על\u05BEכן\u05C3');
   });
 
+  test('the SBL apparatus stands with the words it is about', () {
+    final r = importMacula([
+      'ref\ttext\tafter',
+      'MRK 8:36!1\tκερδῆσαι\t ',
+      'MRK 8:36!2\tτὸν\t ',
+      'MRK 8:36!3\tκόσμον\t ',
+      'MRK 8:36!4\tὅλον\t ',
+      'MRK 8:36!5\tκαὶ\t ',
+      'MRK 8:36!6\tτὸν\t. ',
+      'MRK 8:37!1\tτί\t; ',
+    ], info('grc'));
+    addSblApparatus(r, [
+      'ΚΑΤΑ ΜΑΡΚΟΝ\n\nMark 8:36\n'
+          '36\u00A0κερδῆσαι … ὅλον WH NA28 ] τίς; Treg; ἐὰν κερδήσῃ ⟦RP⟧ \n'
+          '• ⸀καὶ WH ] + τὴν Treg \n• τὸν Treg ] – RP\n• τὸν τί WH ] τὸ τί RP\n'
+          '• ἄλλος WH ] – RP\n\nMark 9:44\n44 α WH ] β RP',
+    ]);
+    final found = [
+      for (final a in Pack.open(r.pack.build()).annotations)
+        '${a.start}-${a.end} ${a.data['text']} (${a.data['wit']})',
+    ];
+    expect(found, [
+      '0-4 κερδῆσαι … ὅλον (WH NA28)',
+      '0-4 τίς; (Treg)',
+      '0-4 ἐὰν κερδήσῃ (⟦RP⟧)',
+      '4-5 καὶ (WH)',
+      '4-5 καὶ τὴν (Treg)',
+      '5-6 τὸν (Treg)',
+      '5-6 – (RP)',
+      '5-7 τὸν τί (WH)',
+      '5-7 τὸ τί (RP)',
+      '0-0 ἄλλος (WH)',
+      '0-0 – (RP)',
+    ]);
+    expect(r.warnings.length, 2);
+  });
+
   group('LXX', () {
     String analysis(String ref, String word, String lemma, [String by = 'morpheus']) =>
         '$ref N- ----NSF- $word $word $word $lemma grc $by\n';
@@ -291,6 +328,15 @@ void main() {
         [for (var t = 0; t < 8; t++) p.token(t)['guess']],
         [null, null, null, null, null, 'yes', 'yes', 'yes'],
       );
+    });
+
+    test('2 Esdras is Ezra and Nehemiah', () {
+      final p = Pack.open(
+        importLxx([
+          (name: '2Esd', text: '18.10.44 α\n18.11.1 β\n', analysis: ''),
+        ], info('grc')).pack.build(),
+      );
+      expect([p.refs[0], p.refs[1]], ['EZR.10.44', 'NEH.1.1']);
     });
 
     test('titles before verse 1 become verse 0', () {

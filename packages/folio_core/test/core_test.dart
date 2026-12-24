@@ -68,6 +68,8 @@ void main() {
       expect(normaliseRef('1. Kor 13,4', 'bible'), '1CO.13.4');
       expect(normaliseRef('Röm 5', 'bible'), 'ROM.5');
       expect(normaliseRef('1Kgdms 2:3', 'bible'), '1SA.2.3');
+      expect(normaliseRef('2 Esdras 10:44', 'bible'), 'EZR.10.44');
+      expect(normaliseRef('2Esd 11,1', 'bible'), 'NEH.1.1');
     });
     test('others', () {
       expect(normaliseRef('§ 14', 'plain'), '14');
