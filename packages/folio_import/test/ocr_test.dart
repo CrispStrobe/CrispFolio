@@ -37,4 +37,13 @@ Secundus paragraphus.
       ['DOCTOR SERAPHICUS', 'Verbum istud est.', 'Secundus paragraphus.'],
     );
   });
+
+  test('page markers of the clement315 transcription are removed', () {
+    final r = importOcr('Θεμελιώσαντες οὖν\n\$0=1 \$8=14 \$9=1\nτὴν Ἐκκλησίαν.', info());
+    final p = Pack.open(r.pack.build());
+    expect(
+      [for (var i = 0; i < p.passageCount; i++) p.passageText(i)],
+      ['Θεμελιώσαντες οὖν', 'τὴν Ἐκκλησίαν.'],
+    );
+  });
 }

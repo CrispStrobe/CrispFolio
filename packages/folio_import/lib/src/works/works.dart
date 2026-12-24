@@ -14,7 +14,9 @@ import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
 import 'papyri.g.dart' deferred as papyri;
 import 'patrologia_graeca.g.dart' deferred as patrologia_graeca;
+import 'patrologia_graeca_migne.g.dart' deferred as patrologia_graeca_migne;
 import 'patrologia_latina.g.dart' deferred as patrologia_latina;
+import 'patrologia_latina_migne.g.dart' deferred as patrologia_latina_migne;
 import 'perseus_greek.g.dart' deferred as perseus_greek;
 import 'perseus_latin.g.dart' deferred as perseus_latin;
 import 'public_domain.g.dart' deferred as public_domain;
@@ -49,6 +51,12 @@ Future<String> rowsOf(String collection) async {
     case 'patrologia-latina':
       await patrologia_latina.loadLibrary();
       return patrologia_latina.rows;
+    case 'patrologia-latina-migne':
+      await patrologia_latina_migne.loadLibrary();
+      return patrologia_latina_migne.rows;
+    case 'patrologia-graeca-migne':
+      await patrologia_graeca_migne.loadLibrary();
+      return patrologia_graeca_migne.rows;
     case 'editions':
       await editions.loadLibrary();
       return editions.rows;

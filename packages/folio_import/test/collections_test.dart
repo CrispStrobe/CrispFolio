@@ -222,4 +222,23 @@ void main() {
       );
     },
   );
+  test('full Migne Patrologia Latina and Graeca cover every volume', () async {
+    final latin = await worksOf(named('patrologia-latina-migne'));
+    expect(latin, hasLength(221));
+    expect({for (final w in latin) w.id}, {for (var n = 1; n <= 221; n++) 'migne-latina.$n'});
+    expect(latin.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    final greek = await worksOf(named('patrologia-graeca-migne'));
+    expect(greek, hasLength(164));
+    expect(
+      {for (final w in greek) int.parse(w.id.split('.')[1])},
+      {for (var n = 1; n <= 161; n++) n},
+    );
+    final clement = greek.firstWhere((w) => w.id == 'migne-graeca.1');
+    expect(named('patrologia-graeca-migne').entry(clement).info().licence.id, 'CC-BY-4.0');
+    final archive = greek.firstWhere((w) => w.id == 'migne-graeca.10');
+    expect(
+      named('patrologia-graeca-migne').entry(archive).info().licence.id,
+      'LicenseRef-Public-Domain',
+    );
+  });
 }

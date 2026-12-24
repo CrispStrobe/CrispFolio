@@ -174,6 +174,28 @@ const _perseus =
 const _opened = 'Open Greek and Latin Project, University of Leipzig, CC BY-SA 4.0';
 const _papyri = 'papyri/idp.data/1697e2b850fbe1d5abf9a27efc38c1ef70d31348';
 
+Future<ImportResult> _migneVolume(PackInfo info, Work work, Loader fetch) async {
+  final place = work.place;
+  if (place.startsWith('gh:')) {
+    final parts = place.split(':');
+    final path = parts.skip(2).join(':');
+    return importOcr(
+      await fetch(
+        Uri.parse(
+          'https://raw.githubusercontent.com/clement315/Patrologiae-Graecae-Patris-Migne/'
+          '${parts[1]}/$path',
+        ),
+      ),
+      info,
+    );
+  }
+  final identifier = place.startsWith('ia:') ? place.substring(3) : place;
+  return importOcr(
+    await fetch(Uri.parse('https://archive.org/download/$identifier/${identifier}_djvu.txt')),
+    info,
+  );
+}
+
 Future<ImportResult> _papyrusVolume(PackInfo info, Work work, Loader fetch) async {
   final [corpus, volumes, files] = work.place.split('/');
   final listed = _numbers(files).toList();
@@ -323,13 +345,50 @@ final List<Collection> collections = [
   ),
   Collection(
     id: 'patrologia-latina',
-    title: 'Patrologia Latina',
-    about: 'Latin church writers in the editions of Migne',
+    title: 'Patrologia Latina, corrected selections',
+    about: 'Machine-corrected selections from Migne’s Patrologia Latina, 1,278 works',
     licence: 'CC-BY-SA-4.0',
     credit: _opened,
     source: 'https://github.com/OpenGreekAndLatin/patrologia_latina-dev',
     notes: const ['The text was recognised by a program and has many errors.'],
     build: _cts('OpenGreekAndLatin/patrologia_latina-dev/8c651f859f821f0868755596f1a513946ca25350'),
+  ),
+  Collection(
+    id: 'patrologia-latina-migne',
+    title: 'Patrologia Latina (Migne), all volumes',
+    about:
+        'All 221 volumes of J.-P. Migne’s Patrologia Latina (1844–1864), from public-domain '
+        'scans, one volume at a time',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'J.-P. Migne, Patrologiae cursus completus, Series Latina (public domain); '
+        'OCR from Internet Archive',
+    source: 'https://archive.org/details/pub_patrologia-latina',
+    notes: const [
+      'Raw OCR of microfilm and library scans: not proofread; page headers and OCR errors remain.',
+      'Volumes 43, 76 and 86 come from other public-domain Internet Archive copies of the same '
+          'Migne volumes.',
+    ],
+    build: _migneVolume,
+  ),
+  Collection(
+    id: 'patrologia-graeca-migne',
+    title: 'Patrologia Graeca (Migne), all volumes',
+    about:
+        'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR '
+        'and clement315’s CC BY 4.0 Greek text',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); '
+        'OCR from Internet Archive',
+    source: 'https://archive.org/details/pub_patrologia-graeca',
+    notes: const [
+      'Volumes whose Greek text is available from clement315 use that edition under CC BY 4.0; '
+          'the rest are public-domain Internet Archive OCR.',
+      'Volumes 41–44 come from other public-domain Internet Archive copies of the same Migne volumes.',
+      'OCR is not proofread; Greek OCR errors and page markers remain.',
+    ],
+    build: _migneVolume,
   ),
   Collection(
     id: 'editions',
