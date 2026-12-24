@@ -423,6 +423,42 @@ void main() {
     });
   });
 
+  test('a call does not undo what another one stores at the same time', () async {
+    Pack plain(String id) => open(importPlain('Verba ne', info(id, 'la', 'plain')));
+    final library = MemoryLibrary([
+      open(importForms(info('f', 'la', 'forms'), ['1\tverba\tverbum\tNOUN\t_'])),
+      plain('t'),
+      plain('u'),
+      Pack.open(
+        (PackBuilder.from(plain('m'))
+              ..layer('lemma', ['uerbum', 'ne'])
+              ..layer('morph', ['Case=Acc', '']))
+            .build(),
+      ),
+    ]);
+    final server = McpServer(library);
+    Future<String?> call(int id, String tool, Json arguments) => server.handle(
+      jsonEncode({
+        'id': id,
+        'method': 'tools/call',
+        'params': {'name': tool, 'arguments': arguments},
+      }),
+    );
+    final replies = await Future.wait([
+      call(1, 'analyse_words', {'text': 't', 'from': 'm'}),
+      call(2, 'assign_lemmas', {'text': 't'}),
+      // Given up before its turn.
+      call(3, 'assign_lemmas', {'text': 'u'}),
+      server.handle('{"method": "notifications/cancelled", "params": {"requestId": 3}}'),
+    ]);
+    expect(replies[0], contains('"same":2'));
+    expect(replies[1], contains('t has dictionary forms already'));
+    expect(replies.sublist(2), [null, null]);
+    final text = await library.open('t');
+    expect([text.layer('lemma')?.value(0), text.layer('morph')?.value(0)], ['uerbum', 'Case=Acc']);
+    expect((await library.open('u')).layerNames, isNot(contains('lemma')));
+  });
+
   group('folder', () {
     late Directory folder;
     setUp(() => folder = Directory.systemTemp.createTempSync('folio'));

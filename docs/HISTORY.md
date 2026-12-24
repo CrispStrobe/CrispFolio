@@ -24,6 +24,9 @@ Completed plan items and lanes, newest first.
   segments in `woerterbuchAddress` and guarded Unicode scalar range in `decodeWoerterbuchText`
   (`commands/reference.dart`); quoted unsafe YAML frontmatter scalars in Markdown export and
   expanded CSV formula-injection guarding (`[-=+@\t\r]`) in `export.dart`.
+- **Correction to IMP-16**: calls of an assistant that store something are done one after another
+  again; an analysis taken over from another edition had been overwritten by a second call that ran
+  at the same time. Calls that only read still run side by side.
 - **IMP-16, MCP server hardening and progress/cancellation**: caught `Object` in `McpServer.handle`
   so Dart `Error`s return JSON-RPC `-32603`; marked `translate` (`machine_translate`) `online: true`
   and aligned `serverInfo.version` to `0.2.0`; added concurrent line dispatch in `folio mcp` with

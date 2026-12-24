@@ -60,6 +60,15 @@ class McpServer {
   final Library _library;
   final void Function(String line)? notify;
   final _active = <Object?, _RequestContext>{};
+  Future<void> _stored = Future.value();
+
+  /// Does [work] after all work given before. Two commands that change the same
+  /// text at the same time would undo each other's changes.
+  Future<Json> _inTurn(Future<Json> Function() work) {
+    final result = _stored.then((_) => work());
+    _stored = result.then((_) {}, onError: (_) {});
+    return result;
+  }
 
   /// Answers one line of JSON, or returns null for a notification or cancelled
   /// request.
@@ -136,10 +145,13 @@ class McpServer {
         );
         _active[id] = context;
         try {
-          final result = await runZoned(
-            () => command(_library, arguments),
-            zoneValues: {_contextKey: context},
-          );
+          Future<Json> run() async => context.cancelled
+              ? const {}
+              : await runZoned(
+                  () => command(_library, arguments),
+                  zoneValues: {_contextKey: context},
+                );
+          final result = await (command.stores ? _inTurn(run) : run());
           if (context.cancelled) return null;
           return _result(id, {
             'content': [
