@@ -73,11 +73,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     `HTR-03` `kraken-blla-base` Apache-2.0 baseline/region segmenter, `HTR-04`
     `ENC-PSL/Medusa0.2Line-4B` CC-BY-4.0 on Qwen3.5-4B; avoid `stanford-oval/churro-3B`, whose
     Qwen Research License is non-commercial). One lane at a time, each a branch of its own:
-    - **FH-1, ALTO/PAGE XML and IIIF importers** (claimed): parse ALTO v4 and PAGE XML transcriptions
-      (folio/column/line references such as `12ra.1`, marginalia as notes, line coordinates and
-      provenance) and IIIF Presentation v2/v3 manifests (`manuscripta.at/diglit/iiif/...`, ÖNB,
-      e-codices, Gallica, BSB, VatLib) in `folio_import` and `CorpusImport`.
-    - **FH-2, Native CrispEmbed HTR bridge and `folio transcribe`** (after `FH-1` and CrispEmbed
+    - **FH-2, Native CrispEmbed HTR bridge and `folio transcribe`** (after CrispEmbed
       `HTR-01` + `HTR-03`): export BLLA and OCR/PP-OCRv6 symbols in `native/crispembed.cmake`, bind
       them in a cancellable native worker isolate, and add resumable `folio transcribe` writing
       diplomatic packs with per-line confidence/doubt annotations and provenance.

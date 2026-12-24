@@ -15,6 +15,8 @@ const importFormats = {
   'table': 'Table (CSV, TSV) or JSON lines',
   'tmx': 'Translation memory (TMX)',
   'tei': 'TEI XML, also dictionaries',
+  'alto': 'ALTO XML (OCR/HTR)',
+  'page': 'PAGE XML (HTR)',
   'stardict': 'Dictionary (StarDict)',
   'sword': 'SWORD module',
   'tustep': 'TUSTEP',
@@ -51,6 +53,8 @@ ImportResult importText(
   final result = switch (format) {
     'tei' when isTeiDictionary(source) => importTeiDictionary(source, info),
     'tei' => importTei(source, info, entities: characters),
+    'alto' => importAlto(source, info),
+    'page' => importPageXml(source, info),
     'tustep' => importTustep(
       source,
       info,
@@ -75,6 +79,8 @@ String guessFormat(String source) {
   if (source.startsWith('######OpenITI#')) return 'openiti';
   if (RegExp(r'^\uFEFF?\s*\\id\s+[A-Z0-9]{3}').hasMatch(source)) return 'usfm';
   if (source.contains(RegExp(r'<tmx[\s>]'))) return 'tmx';
+  if (isAltoXml(source)) return 'alto';
+  if (isPageXml(source)) return 'page';
   if (source.startsWith('^TUSTEP[X]:')) return 'tustep';
   final tustep = RegExp(
     r'%[/\\:<>()?]+[A-Za-z]|#[A-Za-z/]\+[^#]*#[A-Za-z/]-|&!?[xX]{1,2}\d|@F\+[^@]*@F-|%0%0\{',

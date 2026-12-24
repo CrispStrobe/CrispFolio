@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **FH-1, ALTO/PAGE XML and IIIF importers**: added diplomatic ALTO v2–v4 and PAGE XML (`PcGts`)
+  importers (`packages/folio_import/lib/src/alto.dart`) preserving folio/column/line references
+  (`12ra.1`), line coordinates/polygons, low-confidence doubt annotations, and marginalia as
+  anchored notes; added IIIF Presentation v2/v3 manifest parser (`iiif.dart`) with
+  `manuscripta.at` helper and folio-range selection; wired `alto` and `page` auto-detection into
+  `import_text.dart`, `CorpusImport`, and German UI messages.
 - **Variants, Single-manuscript transcriptions from Münster**: added Gregory-Aland witness
   mapping (`manuscriptDocId`), NTVMR TEI transcription URLs (`manuscriptTranscriptAddress`),
   `teiraw` XML parser (`manuscriptTranscripts`) handling split verses, supplied text, and scribal
