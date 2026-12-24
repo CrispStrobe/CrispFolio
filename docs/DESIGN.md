@@ -304,6 +304,10 @@ is right if all its marks are:
   other work they took up to fifty times as long. It marks some hundreds of words in a second.
 - Modern Hebrew only: on the Bible, the model has 58 % of the words right, and the texts more.
 
+In the app, `withMarks` adds two layers to a text: `marked`, the word with its marks, empty where
+nothing was added, and `marking`, where they come from (`howMarked`). `text` stays as printed, so
+quotations, references and the search are the same with and without marks.
+
 ## Aids for a text
 
 `aidsFor` lists what the catalogue and the models have for the language of a text and the

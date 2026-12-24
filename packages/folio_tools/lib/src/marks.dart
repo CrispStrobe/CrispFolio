@@ -1,4 +1,7 @@
+import 'dart:typed_data';
+
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
 
 import 'library.dart';
 import 'models.dart';
@@ -66,6 +69,12 @@ String _group(String language) => switch (language.split('-').first) {
 /// What to download for each language if nothing with marks is installed.
 const _advice = {'hbo': 'wlc', 'ar': 'vandyck', 'grc': 'sblgnt'};
 
+/// The text to download first that has the marks which [text] may lack.
+CatalogueEntry? marksFrom(PackInfo text) {
+  final id = hasOptionalMarks(text.language) ? _advice[_group(text.language)] : null;
+  return id == null || id == text.id ? null : catalogue.firstWhere((e) => e.info().id == id);
+}
+
 /// The installed texts that can have the marks for a text in [language]: those
 /// named in [from], or all of the language except [but].
 List<String> markSources(Library library, String language, {List<String>? from, String? but}) => [
@@ -114,6 +123,105 @@ Future<(Marker, List<PackInfo>, int)> markerFor(
   }
   known.clear(); // One is enough to keep: they are large.
   return known[key] = (marker, used, left);
+}
+
+const _by = 'A program added marks to a copy of the words. It learnt from ';
+
+/// Whether [pack] is in a language that leaves marks out, and has them on fewer
+/// than half of its words.
+bool lacksMarks(Pack pack) {
+  final language = pack.info.language;
+  if (!hasOptionalMarks(language)) return false;
+  final text = pack.layer('text')!;
+  final some = [for (var t = 0; t < pack.tokenCount && t < 500; t++) text.value(t)];
+  final bare = some.where((w) => withoutMarks(w, language) == w).length;
+  return some.isNotEmpty && bare > some.length / 2;
+}
+
+/// Gives [text] with its words as they are with marks, learnt from [sources].
+/// The printed words stay: those with marks are the layer `marked`, empty where
+/// nothing was added, and `marking` tells at the first token of each word where
+/// the marks come from. See [howMarked].
+Uint8List withMarks(Uint8List text, List<Uint8List> sources) {
+  final pack = Pack.open(text), language = pack.info.language;
+  final marker = Marker(language), editions = <Pack>[];
+  for (final bytes in sources) {
+    if (marker.words >= _enough) break;
+    final source = Pack.open(bytes), before = marker.words;
+    for (var p = 0; p < source.passageCount; p++) {
+      marker.learn(source.text(source.start(p), source.end(p)));
+    }
+    if (marker.words > before) editions.add(source);
+  }
+  if (editions.isEmpty) throw UserError('There is no text with marks to learn from');
+  final words = pack.layer('text')!, after = pack.layer('after')!;
+  final marked = List.filled(pack.tokenCount, ''), marking = List.filled(pack.tokenCount, '');
+  for (var p = 0; p < pack.passageCount; p++) {
+    final passage = pack.text(pack.start(p), pack.end(p));
+    var token = pack.start(p), start = 0, at = 0;
+    for (final w in marker.restore(passage, quoted: quotedIn(editions, passage))) {
+      final end = at + w.original.length;
+      var first = true;
+      // A written word may be several tokens.
+      while (token < pack.end(p) && start < end) {
+        final length = words.value(token).length;
+        if (w.marking != null && start >= at) {
+          final now = w.part(start - at, start - at + length);
+          if (now != words.value(token)) marked[token] = now;
+          if (first) marking[token] = _describe(w);
+          first = false;
+        }
+        start += length + after.value(token).length;
+        token++;
+      }
+      at = end;
+    }
+  }
+  final info = pack.info.withNotes([
+    for (final n in pack.info.notes)
+      if (!n.startsWith(_by)) n,
+    '$_by${[for (final e in editions) '${e.info.title} (${e.info.licence.id})'].join(', ')}. '
+        'Expect errors.',
+  ]);
+  return (PackBuilder.from(pack, info: info)
+        ..layer('marked', marked)
+        ..layer('marking', marking))
+      .build();
+}
+
+String _describe(MarkedWord w) => switch (w.marking) {
+  Marking.quoted => '=${w.quoted!.ref}|${w.quoted!.pack.info.title}',
+  Marking.unknown => '?',
+  Marking.added || Marking.modelled => [
+    for (final r in w.readings.take(5))
+      if (r == w.readings.first || r.share >= 0.005) '${(r.share * 100).round()} ${r.text}',
+  ].join('|'),
+  _ => '',
+};
+
+/// Where the marks of a word come from: from the passage `ref` of `edition`, or
+/// from what a program found likely, the best of the [readings] first. Null if
+/// nothing was added.
+typedef HowMarked = ({String? ref, String? edition, List<Reading> readings});
+
+/// Reads the layer `marking` at the first token of a word.
+HowMarked? howMarked(Pack pack, int token) {
+  final told = pack.layer('marking')?.value(token) ?? '';
+  if (told.isEmpty) return null;
+  if (told == '?') return (ref: null, edition: null, readings: const []);
+  if (told.startsWith('=')) {
+    final cut = told.indexOf('|');
+    return (ref: told.substring(1, cut), edition: told.substring(cut + 1), readings: const []);
+  }
+  return (
+    ref: null,
+    edition: null,
+    readings: [
+      for (final r in told.split('|'))
+        if (r.indexOf(' ') case final cut)
+          Reading(r.substring(cut + 1), int.parse(r.substring(0, cut)) / 100),
+    ],
+  );
 }
 
 /// The language of [text] by its script, for text without marks.

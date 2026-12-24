@@ -51,7 +51,7 @@ Future<Download> buildFromCatalogue(
 }
 
 /// What can be added to the words of a text.
-enum Addition { lemmas, meanings, analysis }
+enum Addition { lemmas, meanings, analysis, marks }
 
 /// A text, and the files to take the addition from.
 typedef TextJob = ({Addition add, Uint8List text, List<Uint8List> sources});
@@ -60,6 +60,7 @@ Uint8List addNow(TextJob job) => switch (job.add) {
   Addition.lemmas => withLemmas(job.text, job.sources),
   Addition.meanings => withMeanings(job.text, job.sources.single),
   Addition.analysis => withAnalysisOf(job.text, job.sources.single).bytes,
+  Addition.marks => withMarks(job.text, job.sources),
 };
 
 /// The files of a translation and its source, and of texts to learn from.

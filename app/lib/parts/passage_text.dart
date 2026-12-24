@@ -17,6 +17,7 @@ class PassageText extends StatefulWidget {
     this.selected,
     this.counterparts = const {},
     this.onWord,
+    this.marks = false,
   });
 
   final Pack pack;
@@ -36,6 +37,9 @@ class PassageText extends StatefulWidget {
   final Set<int> counterparts;
   final void Function(int token)? onWord;
 
+  /// Whether to show the words with the marks that a program added.
+  final bool marks;
+
   @override
   State<PassageText> createState() => _PassageTextState();
 }
@@ -45,12 +49,13 @@ class _PassageTextState extends State<PassageText> {
 
   /// Where each token starts in the shown text, and where the last one ends.
   final _offsets = <int>[];
+  final _ends = <int>[];
 
   void _tap(TapUpDetails details) {
     final box = _key.currentContext!.findRenderObject()! as RenderParagraph;
     final offset = box.getPositionForOffset(details.localPosition).offset;
     for (var i = 0; i < _offsets.length; i++) {
-      final end = _offsets[i] + widget.pack.layer('text')!.value(widget.from + i).length;
+      final end = _ends[i];
       if (offset < _offsets[i] || offset > end) continue;
       // The end of a line answers for all the empty space behind it.
       final boxes = box.getBoxesForSelection(
@@ -79,6 +84,8 @@ class _PassageTextState extends State<PassageText> {
 
     final end = widget.from < widget.to ? pack.end(pack.passageOf(widget.to - 1)) : widget.to;
     _offsets.clear();
+    _ends.clear();
+    final added = widget.marks ? pack.layer('marked') : null;
     final spans = <TextSpan>[];
     final run = StringBuffer(widget.lead);
     var length = widget.lead.length;
@@ -105,7 +112,9 @@ class _PassageTextState extends State<PassageText> {
       final next = colorOf(t);
       if (next != color) flush(next);
       _offsets.add(length);
-      write(text.value(t));
+      final marked = added?.value(t) ?? '';
+      write(marked.isEmpty ? text.value(t) : marked);
+      _ends.add(length);
       // Do not mark the space behind the last marked word.
       if (color != null && (t + 1 == widget.to || colorOf(t + 1) != color)) flush(null);
       var gap = after.value(t);

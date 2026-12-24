@@ -366,7 +366,7 @@ class _ReaderState extends State<_Reader> {
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
-    final view = _view;
+    final view = _view, marked = _pack.layerNames.contains('marked');
     final beside = view == ReadingView.text ? null : _beside;
     final counterparts = beside == null ? null : _counterparts;
     final list = NotificationListener<ScrollEndNotification>(
@@ -408,11 +408,11 @@ class _ReaderState extends State<_Reader> {
           onBeside: _showBeside,
           onTranslate: _translate,
           onMore: _chooseBeside,
-          onOptions: _roomy || view == ReadingView.text
+          onOptions: _roomy || view == ReadingView.text && !marked
               ? null
               : () => setState(() => _options = !_options),
         ),
-        if (view != ReadingView.text)
+        if (view != ReadingView.text || marked)
           _OptionsBar(
             view: view,
             open: _roomy || _options,

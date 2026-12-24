@@ -260,7 +260,12 @@ class Pack {
   /// Layers a query can name.
   List<String> get searchLayers => [
     for (final n in layerNames)
-      if (n != 'after' && n != 'word' && !n.endsWith('~') && !n.startsWith('link:')) n,
+      if (n != 'after' &&
+          n != 'word' &&
+          n != 'marking' &&
+          !n.endsWith('~') &&
+          !n.startsWith('link:'))
+        n,
   ];
 
   int start(int passage) => _starts[passage];

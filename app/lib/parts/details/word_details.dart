@@ -72,6 +72,7 @@ class _WordDetailsState extends State<_WordDetails> {
           textDirection: direction,
           style: readingStyle(context, info.language, 32).copyWith(height: 1.4),
         ),
+        ?_marks(context, word.$2, word.$3),
         for (final (i, part) in _parts.indexed)
           _part(context, part, word.$2 + i, alone: _parts.length == 1),
         _Sentence(_pack, word.$2, onWord: widget.onWord),
@@ -111,6 +112,44 @@ class _WordDetailsState extends State<_WordDetails> {
           '${shownRef(_pack.refs[widget.detail.passage], info.references)} · ${info.title}',
           style: theme.textTheme.bodySmall,
         ),
+      ],
+    );
+  }
+
+  /// The word with the marks that a program added, and where they come from.
+  Widget? _marks(BuildContext context, int from, int to) {
+    final how = howMarked(_pack, from), marked = _pack.layer('marked');
+    if (how == null || marked == null) return null;
+    final theme = Theme.of(context), info = _pack.info;
+    String percent(Reading r) => '${(r.share * 100).round()} %';
+    final others = [for (final r in how.readings.skip(1)) '${r.text} (${percent(r)})'];
+    final word = [
+      for (var t = from; t < to; t++)
+        marked.value(t).isEmpty ? _pack.layer('text')!.value(t) : marked.value(t),
+    ].join();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (how.ref != null || how.readings.isNotEmpty)
+          Text(
+            word,
+            textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+            style: readingStyle(context, info.language, 26),
+          ),
+        Text(
+          how.ref != null
+              ? tr('Marks after {0}, {1}', [how.edition!, how.ref!])
+              : how.readings.isEmpty
+              ? tr('No text with marks has this word')
+              : tr('Marks chosen by a program: {0} sure', [percent(how.readings.first)]),
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: how.readings.isNotEmpty && how.readings.first.share < sureShare
+                ? theme.colorScheme.error
+                : null,
+          ),
+        ),
+        if (others.isNotEmpty)
+          Text(tr('Or: {0}', [others.join(', ')]), style: theme.textTheme.bodyMedium),
       ],
     );
   }

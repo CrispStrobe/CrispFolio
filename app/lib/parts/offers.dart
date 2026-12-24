@@ -215,6 +215,7 @@ class _ReadingAidsState extends State<ReadingAids> {
         if ((widget.kinds?.contains(a.kind) ?? true) &&
             !(widget.missing && shelf.has(a.id)) &&
             !(checked && a.kind == AidKind.analysis) &&
+            (a.kind != AidKind.marks || lacksMarks(widget.pack)) &&
             !(checked && a.kind == AidKind.edition && !isAnalysisTakenOver(info)))
           a,
     ];
@@ -322,6 +323,23 @@ class _AidTile extends StatelessWidget {
           shelf.addMeanings(id),
           tr('Adding meanings to {0}', [pack.info.title]),
           tr('{0}: each word shows its meaning now', [pack.info.title]),
+        ),
+      ),
+      AidKind.marks when pack.layerNames.contains('marked') => (
+        tr('The words have marks that a program chose'),
+        null,
+        null,
+      ),
+      AidKind.marks => (
+        tr(
+          'Show the words with vowel points or accents, learnt from the texts that have them. '
+          'The text itself stays as it is.',
+        ),
+        tr('Add'),
+        () => add(
+          shelf.addMarks(id),
+          tr('Adding vowel points or accents to {0}', [pack.info.title]),
+          tr('{0}: the words are shown with marks now', [pack.info.title]),
         ),
       ),
       AidKind.translation when here && onBeside != null => (

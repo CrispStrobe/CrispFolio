@@ -277,7 +277,8 @@ Future<Json> _aids(Library library, Json a) async {
     'language': info.language,
     'aids': [
       for (final aid in aidsFor(info, readers: readers, edition: edition))
-        if (!done || !const {AidKind.analysis, AidKind.edition}.contains(aid.kind))
+        if ((!done || !const {AidKind.analysis, AidKind.edition}.contains(aid.kind)) &&
+            (aid.kind != AidKind.marks || lacksMarks(pack)))
           {
             'kind': aid.kind.title,
             'id': aid.id,

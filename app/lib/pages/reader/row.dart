@@ -155,6 +155,7 @@ class _RowState extends State<_Row> {
       selected: _selected(pack),
       counterparts: _counterparts(pack),
       onWord: (token) => widget.onWord(pack, token),
+      marks: ShelfScope.of(context).showMarks,
     );
   }
 

@@ -315,6 +315,18 @@ const german = {
   'Linking the words of {0}: {1} %': 'Wörter von {0} werden verknüpft: {1} %',
   'Transliteration': 'Umschrift',
   'Glosses': 'Glossen',
+  'Added marks': 'Ergänzte Zeichen',
+  'Vowel points or accents that a program chose':
+      'Vokalzeichen oder Akzente, die ein Programm gewählt hat',
+  'The words have marks that a program chose':
+      'Die Wörter haben Zeichen, die ein Programm gewählt hat',
+  'Show the words with vowel points or accents, learnt from the texts that have them. The text itself stays as it is.': 'Die Wörter mit Vokalzeichen oder Akzenten zeigen, gelernt aus den Texten, die sie haben. Der Text selbst bleibt, wie er ist.',
+  'Adding vowel points or accents to {0}': 'Vokalzeichen oder Akzente für {0}',
+  '{0}: the words are shown with marks now': '{0}: Die Wörter erscheinen jetzt mit Zeichen',
+  'Marks after {0}, {1}': 'Zeichen nach {0}, {1}',
+  'No text with marks has this word': 'Kein Text mit Zeichen hat dieses Wort',
+  'Marks chosen by a program: {0} sure': 'Zeichen von einem Programm gewählt: zu {0} sicher',
+  'Or: {0}': 'Oder: {0}',
   'Link the words': 'Wörter verknüpfen',
   'Link the words better': 'Wörter besser verknüpfen',
   'Link': 'Verknüpfen',

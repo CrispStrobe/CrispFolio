@@ -3,6 +3,7 @@ import 'package:folio_import/folio_import.dart';
 
 import 'analysis.dart';
 import 'lemmas.dart';
+import 'marks.dart';
 import 'meanings.dart';
 import 'models.dart';
 
@@ -13,6 +14,7 @@ enum AidKind {
   analysis('Word classes, forms and syntax'),
   words('Dictionary forms'),
   meanings('Meanings at each place'),
+  marks('Vowel points and accents'),
   translation('Printed translations'),
   machine('Machine translation'),
   search('Search by meaning');
@@ -115,6 +117,7 @@ List<Aid> aidsFor(
     if (formsFor(text) case final forms?) Aid._(AidKind.words, entry: forms),
     if (meaningsFor(text, readers: readers) case final entry?)
       Aid._(AidKind.meanings, entry: entry),
+    if (marksFrom(text) case final entry?) Aid._(AidKind.marks, entry: entry),
     if (text.references == 'bible')
       for (final reader in readers)
         if (reader != language)

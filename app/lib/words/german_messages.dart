@@ -8,6 +8,11 @@ const germanMessages = {
   'Word classes, forms and syntax': 'Wortarten, Formen und Syntax',
   'Dictionary forms': 'Grundformen',
   'Meanings at each place': 'Bedeutungen an jeder Stelle',
+  'Vowel points and accents': 'Vokalzeichen und Akzente',
+  'Vowel signs for Arabic; needs the native library of CrispEmbed':
+      'Vokalzeichen für Arabisch; braucht die native Bibliothek von CrispEmbed',
+  'Vowel points for modern Hebrew; needs the native library of CrispEmbed':
+      'Vokalpunkte für modernes Hebräisch; braucht die native Bibliothek von CrispEmbed',
   'Printed translations': 'Gedruckte Übersetzungen',
   'Machine translation': 'Maschinelle Übersetzung',
   'Search by meaning': 'Suche nach dem Sinn',

@@ -169,7 +169,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   final adding = <(String, AidKind), double?>{};
 
   /// What stands below each word there, besides the translation.
-  bool showTransliteration = true, showGlosses = true;
+  bool showTransliteration = true, showGlosses = true, showMarks = true;
 
   /// Whether the sentence of a word is shown as a tree.
   bool showSentence = false;
@@ -222,6 +222,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       bySentence = s['bySentence'] as bool? ?? true;
       showTransliteration = s['transliteration'] as bool? ?? true;
       showGlosses = s['glosses'] as bool? ?? true;
+      showMarks = s['marks'] as bool? ?? true;
       showSentence = s['sentence'] as bool? ?? false;
       glossary = s['glossary'] as String? ?? '';
       wishes = s['wishes'] as String? ?? '';
@@ -435,6 +436,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       'bySentence': bySentence,
       'transliteration': showTransliteration,
       'glosses': showGlosses,
+      'marks': showMarks,
       'sentence': showSentence,
       'glossary': glossary,
       'wishes': wishes,
@@ -560,6 +562,23 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     ));
     if (has(id)) await add(bytes);
   }
+
+  /// Adds vowel points or accents beside the words, learnt from the texts that
+  /// have them. Downloads one if there is none.
+  Future<void> addMarks(String id) => _adding(id, AidKind.marks, () async {
+    final text = packs.firstWhere((p) => p.id == id);
+    Future<List<String>> sources() async => [
+      for (final s in markSources(this, text.language, but: id))
+        if (!lacksMarks(await open(s))) s,
+    ];
+    if ((await sources()).isEmpty) await install(marksFrom(text)!);
+    final bytes = await _addTo((
+      add: build.Addition.marks,
+      text: await _bytes(id),
+      sources: [for (final s in await sources()) await _bytes(s)],
+    ));
+    if (has(id)) await add(bytes);
+  });
 
   /// Takes over the analysis of another [edition] of the same work, which is
   /// downloaded if it is not there yet.

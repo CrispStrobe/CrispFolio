@@ -216,6 +216,7 @@ class _OptionsBar extends StatelessWidget {
     final glosses = byWord && pack.layerNames.contains('gloss');
     final other = beside;
     final isLinked = other != null && linked(pack, other);
+    final marks = !byWord && pack.layerNames.contains('marked');
     // The best of the models that this device can hold.
     final better = other == null
         ? null
@@ -234,7 +235,7 @@ class _OptionsBar extends StatelessWidget {
       ]),
       _ => null,
     };
-    if (hint == null && !(open && (latin || glosses || other != null))) {
+    if (hint == null && !(open && (latin || glosses || marks || other != null))) {
       return const SizedBox.shrink();
     }
     return Container(
@@ -263,6 +264,16 @@ class _OptionsBar extends StatelessWidget {
               selected: shelf.showGlosses,
               onSelected: (v) {
                 shelf.showGlosses = v;
+                shelf.saveSettings();
+              },
+            ),
+          if (open && marks)
+            FilterChip(
+              label: Text(tr('Added marks')),
+              tooltip: tr('Vowel points or accents that a program chose'),
+              selected: shelf.showMarks,
+              onSelected: (v) {
+                shelf.showMarks = v;
                 shelf.saveSettings();
               },
             ),

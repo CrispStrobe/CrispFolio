@@ -161,6 +161,30 @@ class MarkedWord {
   final Quoted? quoted;
 
   double get share => readings.isEmpty ? 0 : readings.first.share;
+
+  /// What became of the characters [from]..[to] of [original]. They must not
+  /// divide a letter from its marks.
+  String part(int from, int to) {
+    if (from <= 0 && to >= original.length) return text;
+    final before = _letterStarts(original), after = _letterStarts(text);
+    int at(int offset) {
+      final letter = before.indexWhere((s) => s >= offset);
+      return letter < 0 || letter >= after.length ? text.length : after[letter];
+    }
+
+    return text.substring(at(from), at(to));
+  }
+
+  /// Where the letters begin. Adding marks changes neither number nor order.
+  static List<int> _letterStarts(String s) {
+    final out = <int>[];
+    var at = 0;
+    for (final rune in s.runes) {
+      if (!isMark(rune) || out.isEmpty) out.add(at);
+      at += rune > 0xFFFF ? 2 : 1;
+    }
+    return out;
+  }
 }
 
 /// Adds marks to words by what stands in texts that have them. It knows only
