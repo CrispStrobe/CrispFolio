@@ -89,6 +89,37 @@ Future<Json> _marks(Library library, Json a) async {
   };
 }
 
+Future<Json> _addMarks(Library library, Json a) async {
+  if (library is! WritableLibrary) throw UserError('This library cannot be changed');
+  final pack = await library.open(a['text'] as String), info = pack.info;
+  if (!hasOptionalMarks(info.language)) {
+    throw UserError(
+      'Marks can be added to Hebrew, Arabic and Ancient Greek, not to "${info.language}"',
+    );
+  }
+  if (!lacksMarks(pack)) throw UserError('${info.id} is written with marks already');
+  final sources = markSources(
+    library,
+    info.language,
+    from: (a['from'] as String?)?.split(',').map((s) => s.trim()).toList(),
+    but: info.id,
+  );
+  final bytes = addMarks(pack, [for (final s in sources) await library.open(s)]);
+  await library.store(bytes);
+  final marked = Pack.open(bytes);
+  final all = [for (var t = 0; t < marked.tokenCount; t++) ?AddedMarks.of(marked, t)];
+  int count(bool Function(AddedMarks m) test) => all.where(test).length;
+  return {
+    'text': info.id,
+    'words': pack.tokenCount,
+    'quoted': count((m) => m.edition != null),
+    'chosen': count((m) => m.share != null),
+    'doubtful': count((m) => m.doubtful),
+    'unknown': count((m) => m.unknown),
+    'learnt_from': sources,
+  };
+}
+
 String showMarks(Json r) {
   final out = <String>[];
   for (final p in _list(r, 'passages')) {
@@ -205,6 +236,7 @@ Future<Json> _syntax(Library library, Json a) async {
 Future<Json> _interlinear(Library library, Json a) async {
   final pack = await library.open(a['text'] as String);
   final found = _find(pack, a['ref'] as String), limit = a['limit'] as int;
+  final marks = _wantsMarks(pack, a);
   Pack? translation;
   if (a['with'] case final String id) {
     translation = await library.open(id);
@@ -224,12 +256,12 @@ Future<Json> _interlinear(Library library, Json a) async {
     }
   }
   return {
-    ..._wordByWord(pack, found.take(limit), translation),
+    ..._wordByWord(pack, found.take(limit), translation, marks: marks),
     if (found.length > limit) 'more': found.length - limit,
   };
 }
 
-Json _wordByWord(Pack pack, Iterable<int> passages, Pack? translation) => {
+Json _wordByWord(Pack pack, Iterable<int> passages, Pack? translation, {bool marks = false}) => {
   'source': _source(pack.info),
   'direction': pack.info.rightToLeft ? 'rtl' : 'ltr',
   if (translation != null) 'translation': _source(translation.info),
@@ -241,7 +273,8 @@ Json _wordByWord(Pack pack, Iterable<int> passages, Pack? translation) => {
           for (final u in interlinear(pack, p, translation))
             {
               'text': u.text(pack),
-              'transliteration': ?u.transliteration(pack),
+              if (marks) 'marked': markedText(pack, u.from, u.to),
+              'transliteration': ?u.transliteration(pack, marks: marks),
               'lemma': ?u.lemma(pack),
               'gloss': ?u.gloss(pack),
               if (translation != null) ...{
@@ -266,7 +299,7 @@ String showInterlinear(Json r) {
       for (final w in _list(p, 'words'))
         [
           for (final k in const ['text', 'transliteration', 'gloss', 'translation'])
-            '${w[k] ?? ''}${k == 'translation' && w['doubtful'] == true ? '?' : ''}',
+            '${(k == 'text' ? w['marked'] : null) ?? w[k] ?? ''}${k == 'translation' && w['doubtful'] == true ? '?' : ''}',
         ],
     ];
     for (final line in wordColumns(words, rightToLeft: r['direction'] == 'rtl')) {

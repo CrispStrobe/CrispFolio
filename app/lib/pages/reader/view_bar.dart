@@ -191,6 +191,7 @@ class _OptionsBar extends StatelessWidget {
     required this.beside,
     required this.progress,
     required this.onLink,
+    this.onCancel,
   });
 
   final ReadingView view;
@@ -203,6 +204,7 @@ class _OptionsBar extends StatelessWidget {
   /// Share of the linking that is done, while it runs.
   final double? progress;
   final void Function([WordLinkModel? model]) onLink;
+  final VoidCallback? onCancel;
 
   @override
   Widget build(BuildContext context) {
@@ -221,6 +223,7 @@ class _OptionsBar extends StatelessWidget {
     final better = other == null
         ? null
         : linkModelsFor(pack, other).where(shelf.canHold).firstOrNull;
+    final points = [pack, ?other].any((p) => hasAddedMarks(p.info));
     final hint = switch (other) {
       null when byWord && !glosses => tr(
         'This text has no glosses. Choose a translation beside it to see it below the words.',
@@ -235,7 +238,7 @@ class _OptionsBar extends StatelessWidget {
       ]),
       _ => null,
     };
-    if (hint == null && !(open && (latin || glosses || other != null))) {
+    if (hint == null && !(open && (latin || glosses || points || other != null))) {
       return const SizedBox.shrink();
     }
     return Container(
@@ -267,6 +270,15 @@ class _OptionsBar extends StatelessWidget {
                 shelf.saveSettings();
               },
             ),
+          if (open && points)
+            FilterChip(
+              label: Text(tr('Added points and accents')),
+              selected: shelf.showPoints,
+              onSelected: (v) {
+                shelf.showPoints = v;
+                shelf.saveSettings();
+              },
+            ),
           if (open && other != null)
             FilterChip(
               label: Text(tr('Sentence by sentence')),
@@ -281,9 +293,27 @@ class _OptionsBar extends StatelessWidget {
           if (other != null && !isLinked)
             progress == null
                 ? FilledButton.tonal(onPressed: onLink, child: Text(tr('Link the words')))
-                : SizedBox(width: 160, child: LinearProgressIndicator(value: progress))
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(width: 160, child: LinearProgressIndicator(value: progress)),
+                      if (onCancel != null) ...[
+                        const SizedBox(width: 6),
+                        TextButton(onPressed: onCancel, child: Text(tr('Cancel'))),
+                      ],
+                    ],
+                  )
           else if (progress != null)
-            SizedBox(width: 160, child: LinearProgressIndicator(value: progress))
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(width: 160, child: LinearProgressIndicator(value: progress)),
+                if (onCancel != null) ...[
+                  const SizedBox(width: 6),
+                  TextButton(onPressed: onCancel, child: Text(tr('Cancel'))),
+                ],
+              ],
+            )
           else if (open && better != null && !isLinkedBy(better, pack.info, other!.info))
             TextButton(onPressed: () => onLink(better), child: Text(tr('Link the words better'))),
         ],

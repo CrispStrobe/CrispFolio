@@ -1,0 +1,114 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      deploy_web:
+        description: 'Build and deploy web app to gh-pages'
+        type: boolean
+        default: true
+      build_cli:
+        description: 'Build CLI binaries (linux, macos, windows)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER_VERSION: '3.50.4'
+
+jobs:
+  web:
+    name: Deploy Web App
+    if: github.event_name == 'push' || inputs.deploy_web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Resolve dependencies
+        run: |
+          dart pub get
+          (cd app && flutter pub get)
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Build and publish to gh-pages
+        run: ./tool/deploy_web.sh
+
+  cli:
+    name: Build CLI (${{ matrix.target }})
+    if: github.event_name == 'push' || inputs.build_cli
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: linux-x64
+            ext: ''
+            archive: tar.gz
+          - os: macos-15
+            target: macos-arm64
+            ext: ''
+            archive: tar.gz
+          - os: windows-latest
+            target: windows-x64
+            ext: .exe
+            archive: zip
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Resolve dependencies
+        run: dart pub get
+      - name: Compile folio binary
+        run: dart compile exe packages/folio_tools/bin/folio.dart -o "folio${{ matrix.ext }}"
+      - name: Package release archive (Unix)
+        if: matrix.archive == 'tar.gz'
+        run: |
+          tar -czf "crispfolio-${{ matrix.target }}.tar.gz" "folio${{ matrix.ext }}" LICENSE NOTICE README.md
+      - name: Package release archive (Windows)
+        if: matrix.archive == 'zip'
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "folio${{ matrix.ext }}", "LICENSE", "NOTICE", "README.md" -DestinationPath "crispfolio-${{ matrix.target }}.zip"
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: crispfolio-${{ matrix.target }}
+          path: crispfolio-${{ matrix.target }}.${{ matrix.archive }}
+
+  publish-release:
+    name: Publish GitHub Release
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [cli]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Generate checksums
+        working-directory: dist
+        run: sha256sum crispfolio-* > SHA256SUMS.txt
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" dist/* \
+            --title "CrispFolio ${{ github.ref_name }}" \
+            --generate-notes

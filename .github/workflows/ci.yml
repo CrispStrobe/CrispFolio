@@ -66,6 +66,8 @@ jobs:
       - name: Licences
         working-directory: .
         run: dart tool/licence_check.dart --app
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed lib test
       - name: Analyse
         run: flutter analyze
       - name: Test

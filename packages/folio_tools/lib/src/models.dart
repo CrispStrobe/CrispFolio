@@ -8,7 +8,9 @@ import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
 
 import 'analysis.dart';
+import 'cancel.dart';
 import 'library.dart';
+import 'persistently.dart';
 import 'link_models.dart';
 import 'machine.dart';
 import 'opus.dart';
@@ -355,45 +357,24 @@ Future<void> downloadModel(
   void Function(double done)? onProgress,
   Duration timeout = const Duration(minutes: 2),
   Duration pause = const Duration(seconds: 1),
+  CancellationToken? cancel,
 }) async {
-  Future<http.StreamedResponse> openResponse(String address, {int offset = 0}) async {
-    for (var turn = 1; ; turn++) {
-      final request = http.Request('GET', Uri.parse(address));
-      if (offset > 0) request.headers['Range'] = 'bytes=$offset-';
-      final http.StreamedResponse response;
-      try {
-        response = await client.send(request).timeout(timeout);
-      } on http.ClientException {
-        if (turn == 4) rethrow;
-        await Future<void>.delayed(pause * (1 << (turn - 1)));
-        continue;
-      } on TimeoutException {
-        if (turn == 4) rethrow;
-        await Future<void>.delayed(pause * (1 << (turn - 1)));
-        continue;
-      }
-      final status = response.statusCode;
-      if (status == 200 || status == 206 && offset > 0 || status == 416 && offset > 0) {
-        return response;
-      }
-      await response.stream.drain<void>();
-      if (!const {429, 500, 502, 503, 504}.contains(status) || turn == 4) {
-        throw UserError('$address answered $status');
-      }
-      final wait = int.tryParse(response.headers['retry-after'] ?? '') ?? 0;
-      final backoff = pause.inMilliseconds == 0
-          ? Duration.zero
-          : Duration(seconds: wait.clamp(1 << (turn - 1), 60));
-      await Future<void>.delayed(backoff);
-    }
-  }
-
-  Future<Stream<List<int>>> open(String address) async =>
-      (await openResponse(address)).stream.timeout(timeout);
+  cancel?.throwIfCancelled();
+  Future<Stream<List<int>>> open(String address) => persistently(pause, () async {
+    final request = http.Request('GET', Uri.parse(address));
+    final stream = (await answerTo(
+      client,
+      request,
+      timeout,
+      cancel: cancel,
+    )).stream.timeout(timeout);
+    return cancel?.bind(stream) ?? stream;
+  }, cancel: cancel);
 
   var arrived = 0;
   const share = 0.85;
   Stream<List<int>> counted(Stream<List<int>> data, double share) => data.map((part) {
+    cancel?.throwIfCancelled();
     arrived += part.length;
     onProgress?.call((arrived / (model.megabytes * 1e6)).clamp(0, 1) * share);
     return part;
@@ -402,33 +383,20 @@ Future<void> downloadModel(
   try {
     if (!model.convert) {
       if (model.parts == 1 && workshop is ResumableWorkshop) {
-        for (var turn = 1; ; turn++) {
-          final offset = workshop.resumeOffset;
-          arrived = offset;
-          try {
-            var response = await openResponse(model.address, offset: offset);
-            if (response.statusCode == 416) {
-              await response.stream.drain<void>();
-              await workshop.reset();
-              arrived = 0;
-              response = await openResponse(model.address);
-            } else if (offset > 0 && response.statusCode == 200) {
-              // Server ignored Range and sent the full file.
-              await workshop.reset();
-              arrived = 0;
-            }
-            await for (final part in counted(response.stream.timeout(timeout), 1)) {
-              await workshop.write(Uint8List.fromList(part));
-            }
-            break;
-          } on http.ClientException {
-            if (turn == 4) rethrow;
-            await Future<void>.delayed(pause * (1 << (turn - 1)));
-          } on TimeoutException {
-            if (turn == 4) rethrow;
-            await Future<void>.delayed(pause * (1 << (turn - 1)));
-          }
-        }
+        var most = workshop.resumeOffset;
+        await persistently(
+          pause,
+          () => _goOn(model.address, client, workshop, timeout, (data) => counted(data, 1), (n) {
+            arrived = n;
+          }, cancel: cancel),
+          furtherOn: () {
+            final further = workshop.resumeOffset > most;
+            if (further) most = workshop.resumeOffset;
+            return further;
+          },
+          cancel: cancel,
+        );
+        cancel?.throwIfCancelled();
         if (model.sha256 case final expected?) {
           final actual = await workshop.digestSha256();
           if (actual != expected.toLowerCase()) {
@@ -441,13 +409,16 @@ Future<void> downloadModel(
       final digest = _DigestSink();
       final hasher = model.sha256 == null ? null : sha256.startChunkedConversion(digest);
       for (var i = 1; i <= model.parts; i++) {
+        cancel?.throwIfCancelled();
         final address = model.parts == 1 ? model.address : '${model.address}.$i';
         await for (final part in counted(await open(address), 1)) {
+          cancel?.throwIfCancelled();
           final chunk = Uint8List.fromList(part);
           hasher?.add(chunk);
           await workshop.write(chunk);
         }
       }
+      cancel?.throwIfCancelled();
       if (hasher != null) {
         hasher.close();
         if (digest.value.toString() != model.sha256!.toLowerCase()) {
@@ -458,7 +429,10 @@ Future<void> downloadModel(
     }
     Future<Uint8List> file(String name) async {
       final out = BytesBuilder(copy: false);
-      await (await open('${model.address}/$name')).forEach(out.add);
+      await for (final chunk in await open('${model.address}/$name')) {
+        cancel?.throwIfCancelled();
+        out.add(chunk);
+      }
       return out.takeBytes();
     }
 
@@ -472,7 +446,10 @@ Future<void> downloadModel(
         weights: counted(await open('${model.address}/${model.weights}'), 1),
         layers: model is WordLinkModel ? WordLinkModel.layers : null,
         script: model.script,
-        write: workshop.write,
+        write: (part) async {
+          cancel?.throwIfCancelled();
+          await workshop.write(part);
+        },
       );
     }
     await convertMarian(
@@ -483,14 +460,79 @@ Future<void> downloadModel(
       sourcePieces: await file('source.spm'),
       targetPieces: await file('target.spm'),
       weights: await workshop.keep(counted(await open('${model.address}/${model.weights}'), share)),
-      write: workshop.write,
-      onProgress: (done) => onProgress?.call(share + done * (1 - share)),
+      write: (part) async {
+        cancel?.throwIfCancelled();
+        await workshop.write(part);
+      },
+      onProgress: (done) {
+        cancel?.throwIfCancelled();
+        onProgress?.call(share + done * (1 - share));
+      },
     );
+  } on CancelledException {
+    rethrow;
   } on http.ClientException catch (e) {
+    if (cancel?.isCancelled ?? false) throw const CancelledException();
     throw UserError('Download failed: ${e.message}');
   } on TimeoutException {
+    if (cancel?.isCancelled ?? false) throw const CancelledException();
     throw UserError('Download timed out');
   }
+}
+
+/// Loads the file at [address] from where [workshop] has got to. [from] hears
+/// where that is.
+Future<void> _goOn(
+  String address,
+  http.Client client,
+  ResumableWorkshop workshop,
+  Duration timeout,
+  Stream<List<int>> Function(Stream<List<int>>) counted,
+  void Function(int offset) from, {
+  CancellationToken? cancel,
+}) async {
+  cancel?.throwIfCancelled();
+  final offset = workshop.resumeOffset;
+  from(offset);
+  final request = http.Request('GET', Uri.parse(address));
+  if (offset > 0) request.headers['Range'] = 'bytes=$offset-';
+  var response = await answerTo(
+    client,
+    request,
+    timeout,
+    good: {
+      200,
+      if (offset > 0) ...{206, 416},
+    },
+    cancel: cancel,
+  );
+  if (offset > 0 && !_continues(response, offset)) {
+    await workshop.reset();
+    from(0);
+    // A server that ignores the range sends the whole file.
+    if (response.statusCode != 200) {
+      await (cancel?.bind(response.stream.timeout(timeout)) ?? response.stream.timeout(timeout))
+          .drain<void>();
+      response = await answerTo(
+        client,
+        http.Request('GET', Uri.parse(address)),
+        timeout,
+        cancel: cancel,
+      );
+    }
+  }
+  final stream = cancel?.bind(response.stream.timeout(timeout)) ?? response.stream.timeout(timeout);
+  await for (final part in counted(stream)) {
+    cancel?.throwIfCancelled();
+    await workshop.write(Uint8List.fromList(part));
+  }
+}
+
+/// Whether [response] is the rest of a file from [offset] on.
+bool _continues(http.StreamedResponse response, int offset) {
+  if (response.statusCode != 206) return false;
+  final range = response.headers['content-range'];
+  return range == null || range.startsWith('bytes $offset-');
 }
 
 class _DigestSink implements Sink<Digest> {

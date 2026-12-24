@@ -4,8 +4,8 @@ part of 'marks.dart';
 /// order would come about by chance in fewer than one of so many texts.
 const _chance = 1000000;
 
-/// Words of a text that stand in an edition with the same letters, one after
-/// the other.
+/// Words of a text that stand in an edition with the same letters (or in
+/// another spelling of the same words), one after the other.
 class Quoted {
   Quoted._(this.pack, this.first, this.count, this.places, this._words);
 
@@ -18,7 +18,8 @@ class Quoted {
   /// Where they stand, as tokens from and up to.
   final List<(int, int)> places;
 
-  /// For each word its letters as printed, or null if the places differ.
+  /// For each word its letters as printed (mapped to the text's own letters
+  /// when spellings differ), or null if places differ or marks cannot be mapped.
   final List<List<_Letter>?> _words;
 
   /// The passage of the first place.
@@ -30,8 +31,8 @@ class Quoted {
 }
 
 /// Finds what [text] has in common with editions: stretches of [least] words
-/// or more with the same letters, unless they are so common that this may be
-/// chance. The longest is taken where several overlap,
+/// or more with the same letters (or another spelling), unless they are so
+/// common that this may be chance. The longest is taken where several overlap,
 /// and the first of [packs] where they are equally long.
 List<Quoted> quotedIn(Iterable<Pack> packs, String text, {int least = 4}) {
   final found = <Quoted>[];
@@ -53,20 +54,28 @@ List<Quoted> quotedIn(Iterable<Pack> packs, String text, {int least = 4}) {
 
 class _Stretches {
   _Stretches(this.pack, List<String> written, this.least)
-    : _layer = pack.layer('word') ?? pack.layer('form')!,
-      _keys = [for (final w in written) _keyOf(_letters(w, familyOf(pack.info.language)))] {
-    for (final w in written) {
-      final form = fold(w, pack.info.language), at = _layer.terms.lowerBound(form);
+    : _family = familyOf(pack.info.language),
+      _layer = pack.layer('word') ?? pack.layer('form')!,
+      _words = [for (final w in written) _letters(w, familyOf(pack.info.language))],
+      _variants = [
+        for (final w in written) spellingKey(fold(w, pack.info.language), pack.info.language),
+      ] {
+    for (var i = 0; i < written.length; i++) {
+      _keys.add(_keyOf(_words[i]));
+      final form = fold(written[i], pack.info.language), at = _layer.terms.lowerBound(form);
       _ids.add(form.isNotEmpty && at < _layer.terms.length && _layer.terms[at] == form ? at : -1);
     }
   }
 
   final Pack pack;
   final int least;
+  final String _family;
 
   /// Whole written words, folded.
   final Layer _layer;
-  final List<String> _keys;
+  final List<List<_Letter>> _words;
+  final _keys = <String>[];
+  final List<String> _variants;
   final _ids = <int>[];
   final _printed = <int, List<_Letter>>{};
   late final Layer _text = pack.layer('text')!;
@@ -90,27 +99,107 @@ class _Stretches {
 
   List<_Letter> _lettersAt(int token) => _printed[token] ??= _letters(
     [for (var t = token, end = _next(token); t < end; t++) _text.value(t)].join(),
-    familyOf(pack.info.language),
+    _family,
   );
 
-  bool _same(int word, int token) =>
+  bool _exact(int word, int token) =>
       token >= 0 &&
       token < pack.tokenCount &&
       _layer.id(token) == _ids[word] &&
       _keyOf(_lettersAt(token)) == _keys[word];
 
+  /// Whether [word] matches [token] either with identical letters or as a
+  /// known spelling variant whose existing marks do not conflict.
+  bool _same(int word, int token) {
+    if (token < 0 || token >= pack.tokenCount) return false;
+    if (_exact(word, token)) return true;
+    final variant = _variants[word];
+    if (variant.length < 2) return false;
+    final edition = _lettersAt(token);
+    if (spellingKey(fold(_keyOf(edition), pack.info.language), pack.info.language) != variant) {
+      return false;
+    }
+    // If the input already carries marks, they must agree with the edition.
+    final mapped = _mapVariant(_words[word], edition, _family);
+    if (mapped != null) return Marker._agrees(_words[word], Marker._reading(mapped).split(','));
+    return !_words[word].any((l) => l.marks.isNotEmpty);
+  }
+
+  /// Transfers [edition]'s marks onto [word]'s letter sequence when they differ
+  /// only by Hebrew mater lectionis (`ו`/`י`) or by equal-length orthographic
+  /// variants (such as Arabic hamza-less alif). Null when letters cannot be
+  /// aligned unambiguously.
+  static List<_Letter>? _mapVariant(List<_Letter> word, List<_Letter> edition, String family) {
+    final a = [
+      for (final l in word)
+        if (l.key.isNotEmpty) l,
+    ];
+    final b = [
+      for (final l in edition)
+        if (l.key.isNotEmpty) l,
+    ];
+    if (a.length == b.length) {
+      return [
+        for (var i = 0; i < a.length; i++)
+          _Letter(a[i].written, a[i].key, List.of(b[i].marks), List.of(b[i].others)),
+      ];
+    }
+    if (family != 'hebrew') return null;
+    // Align consonants, allowing internal mater lectionis ו or י on either side.
+    final out = <_Letter>[];
+    var i = 0, j = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i].key == b[j].key) {
+        out.add(_Letter(a[i].written, a[i].key, List.of(b[j].marks), List.of(b[j].others)));
+        i++;
+        j++;
+      } else if (i > 0 && (a[i].key == 'ו' || a[i].key == 'י')) {
+        // Plene mater lectionis in the text: move holam onto ו (אֱלֹהִים -> אֱלוֹהִים).
+        final marks = <int>[];
+        if (a[i].key == 'ו' && out.isNotEmpty && out.last.marks.remove(0x5B9)) {
+          marks.add(0x5B9);
+        }
+        out.add(_Letter(a[i].written, a[i].key, marks, const []));
+        i++;
+      } else if (j > 0 && (b[j].key == 'ו' || b[j].key == 'י')) {
+        // Defective spelling in the text: move holam male back onto the letter before.
+        if (b[j].key == 'ו' && b[j].marks.contains(0x5B9) && out.isNotEmpty) {
+          if (!out.last.marks.contains(0x5B9)) out.last.marks.add(0x5B9);
+        }
+        j++;
+      } else {
+        return null;
+      }
+    }
+    while (i < a.length) {
+      if (i > 0 && (a[i].key == 'ו' || a[i].key == 'י')) {
+        out.add(_Letter(a[i].written, a[i].key, const [], const []));
+        i++;
+      } else {
+        return null;
+      }
+    }
+    while (j < b.length) {
+      if (j > 0 && (b[j].key == 'ו' || b[j].key == 'י')) {
+        j++;
+      } else {
+        return null;
+      }
+    }
+    return out;
+  }
+
   Iterable<Quoted> find() sync* {
     var from = 0;
     while (from + least <= _keys.length) {
-      // The rarest of the next words says where to look.
-      var rarest = from;
-      var gap = -1;
+      // The rarest exact word in the next window says where to look.
+      var rarest = -1;
       for (var i = from; i < from + least; i++) {
-        if (_ids[i] < 0) gap = i;
-        if (gap < 0 && _layer.count(_ids[i]) < _layer.count(_ids[rarest])) rarest = i;
+        if (_ids[i] < 0) continue;
+        if (rarest < 0 || _layer.count(_ids[i]) < _layer.count(_ids[rarest])) rarest = i;
       }
-      if (gap >= 0) {
-        from = gap + 1;
+      if (rarest < 0) {
+        from += least;
         continue;
       }
       final positions = Uint32List(_layer.count(_ids[rarest]));
@@ -141,15 +230,19 @@ class _Stretches {
         from++;
         continue;
       }
-      if (_quoted(from, longest, starts) case final quoted?) yield quoted;
-      from += longest;
+      if (_quoted(from, longest, starts) case final quoted?) {
+        yield quoted;
+        from += longest;
+      } else {
+        from++;
+      }
     }
   }
 
-  bool _byChance(int first, int count) {
+  bool _byChance(List<int> tokens) {
     var expected = pack.tokenCount * _chance.toDouble();
-    for (var i = first; i < first + count; i++) {
-      expected *= _layer.count(_ids[i]) / pack.tokenCount;
+    for (final t in tokens) {
+      expected *= _layer.count(_layer.id(t)) / pack.tokenCount;
     }
     return expected > 1;
   }
@@ -169,25 +262,44 @@ class _Stretches {
     }
     if (count < least) return null;
     final words = <List<_Letter>?>[], tokens = [...starts];
-    var marked = 0;
+    final firstTokens = <int>[];
+    var marked = 0, exact = 0;
     for (var i = 0; i < count; i++) {
-      final all = [for (final t in tokens) _lettersAt(t)], word = all.first;
-      if (word.any((l) => l.marks.isNotEmpty)) marked++;
-      final sameMarks = {for (final w in all) Marker._reading(w)}.length == 1;
-      final sameAccents =
-          {for (final w in all) w.map((l) => l.others.join(' ')).join(',')}.length == 1;
-      words.add(
-        !sameMarks
-            ? null
-            : sameAccents
-            ? word
-            : [for (final l in word) _Letter(l.written, l.key, l.marks, const [])],
-      );
+      firstTokens.add(tokens.first);
+      final isExact = _exact(first + i, tokens.first);
+      // Same folded form (e.g. Arabic differing only in hamza) counts as a
+      // verbatim anchor alongside exact-letter words.
+      if (isExact || (_ids[first + i] >= 0 && _layer.id(tokens.first) == _ids[first + i])) {
+        exact++;
+      }
+      final editions = [for (final t in tokens) _lettersAt(t)];
+      final mapped = isExact
+          ? editions
+          : [for (final e in editions) _mapVariant(_words[first + i], e, _family)];
+      if (mapped.any((m) => m == null)) {
+        words.add(null);
+      } else {
+        final resolved = mapped.cast<List<_Letter>>();
+        final word = resolved.first;
+        if (word.any((l) => l.marks.isNotEmpty)) marked++;
+        final sameMarks = {for (final w in resolved) Marker._reading(w)}.length == 1;
+        final sameAccents =
+            {for (final w in resolved) w.map((l) => l.others.join(' ')).join(',')}.length == 1;
+        words.add(
+          !sameMarks
+              ? null
+              : sameAccents
+              ? word
+              : [for (final l in word) _Letter(l.written, l.key, l.marks, const [])],
+        );
+      }
       for (var k = 0; k < tokens.length; k++) {
         tokens[k] = _next(tokens[k]);
       }
     }
-    if (marked * 2 < count || _byChance(first, count)) return null;
+    // Require at least half of the stretch (and at least two words) to match verbatim.
+    if (exact < 2 || exact * 2 < count) return null;
+    if (marked * 2 < count || _byChance(firstTokens)) return null;
     return Quoted._(pack, first, count, [
       for (final (k, s) in starts.indexed) (s, tokens[k]),
     ], words);

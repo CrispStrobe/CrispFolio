@@ -57,6 +57,59 @@ void main() {
     expect(hebrew.restore('ברא').single.share, greaterThan(0.9));
   });
 
+  test('Hebrew words behind a prefix and bare stems seen behind a prefix are pointed', () {
+    // Seen bare (`דָּבָר`, `הָאָרֶץ`), now behind a prefix (`ו` / `ל`).
+    final prefixed = hebrew.restore('ודבר והארץ');
+    expect(prefixed.first.marking, Marking.added);
+    expect(prefixed.first.text, compose('וְדָבָר'));
+    expect(prefixed.first.share, lessThan(0.9));
+    expect(prefixed.last.text, compose('וְהָאָרֶץ'));
+    expect(withoutMarks(join(prefixed), 'hbo'), 'ודבר והארץ');
+
+    // Seen only behind `ה` (`הַשָּׁמַיִם`), now bare (`שמים`) — dagesh forte removed.
+    final bare = hebrew.restore('שמים').single;
+    expect(bare.marking, Marking.added);
+    expect(bare.text, compose('שָׁמַיִם'));
+    expect(bare.share, lessThan(0.9));
+    expect(withoutMarks(bare.text, 'hbo'), 'שמים');
+  });
+
+  test('Hebrew prefixes follow the rules of grammar', () {
+    final marker = taught('hbo', [
+      'דָּבָר מֶלֶךְ אִישׁ שְׁמוּאֵל אֲנִי יְהוּדָה שָׁלוֹם',
+      'הַגָּמָל לַנָּבִיא',
+    ]);
+    List<String> readings(String word) => [
+      for (final r in marker.restore(word).single.readings) r.text,
+    ];
+    for (final (bare, marked) in [
+      ('ומלך', 'וּמֶלֶךְ'),
+      ('ושמואל', 'וּשְׁמוּאֵל'),
+      ('ודבר', 'וְדָבָר'),
+      ('מדבר', 'מִדָּבָר'),
+      ('מאיש', 'מֵאִישׁ'),
+      ('שדבר', 'שֶׁדָּבָר'),
+      ('הדבר', 'הַדָּבָר'),
+      ('האיש', 'הָאִישׁ'),
+      // From one prefix to another, or to none.
+      ('גמל', 'גָּמָל'),
+      ('הנביא', 'הַנָּבִיא'),
+    ]) {
+      expect(readings(bare), [compose(marked)], reason: bare);
+    }
+    // With and without the article, "and" and "then".
+    for (final (bare, both) in [
+      ('בדבר', ['בְּדָבָר', 'בַּדָּבָר']),
+      ('לשמואל', ['לִשְׁמוּאֵל', 'לַשְּׁמוּאֵל']),
+      ('ויהודה', ['וִיהוּדָה', 'וַיְהוּדָה']),
+      ('ואני', ['וַאֲנִי', 'וָאֲנִי']),
+    ]) {
+      expect(readings(bare), unorderedEquals(both.map(compose)), reason: bare);
+    }
+    // The vowel after the first letter shows that it is no prefix.
+    expect(marker.restore('לום').single.marking, Marking.unknown);
+  });
+
   test('texts without marks teach nothing', () {
     final marker = Marker('ar');
     expect(marker.learn('في البدء كان الكلمة'), isFalse);
@@ -218,6 +271,28 @@ void main() {
       expect(mark('ην προς τον θεον.'), 'ἦν πρὸς τὸν θεόν.');
       expect(mark('ην προς τον θεον και'), 'ἦν πρὸς τὸν θεὸν καὶ'.replaceFirst('καὶ', 'καί'));
     });
+
+    test('quotations in another spelling keep the reader’s letters and transfer marks', () {
+      // Hebrew plene `אלוהים` quoting defective `אֱלֹהִים`.
+      const plene = 'בראשית ברא אלוהים את השמים ואת הארץ';
+      final quoted = quotedIn([bible], plene);
+      expect(quoted, hasLength(1));
+      expect((quoted.single.first, quoted.single.count), (0, 7));
+      final restored = hebrew.restore(plene, quoted: quoted);
+      expect(join(restored), compose('בְּרֵאשִׁית בָּרָא אֱלוֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ'));
+      expect(withoutMarks(join(restored), 'hbo'), plene);
+      expect(restored.where((w) => w.marking == Marking.quoted), hasLength(7));
+
+      // Arabic without hamza (`الاول` quoting `الْأَوَّلُ`).
+      final arEdition = edition('ar', 'ar', ['أَنَا الْأَوَّلُ وَالْآخِرُ عِنْدَ اللَّهِ']);
+      final arMarker = taught('ar', ['أَنَا الْأَوَّلُ وَالْآخِرُ عِنْدَ اللَّهِ']);
+      const noHamza = 'انا الاول والاخر عند الله';
+      final arQuoted = quotedIn([arEdition], noHamza);
+      expect(arQuoted, hasLength(1));
+      final arRestored = arMarker.restore(noHamza, quoted: arQuoted);
+      expect(withoutMarks(join(arRestored), 'ar'), noHamza);
+      expect(arRestored.where((w) => w.marking == Marking.quoted), hasLength(5));
+    });
   });
 
   test('only for scripts that leave marks out', () {
@@ -227,5 +302,27 @@ void main() {
     expect(hasOptionalMarks('cop'), isFalse);
     expect(hasOptionalMarks('la'), isFalse);
     expect(() => Marker('la'), throwsArgumentError);
+  });
+
+  test('the marks that were added are used for Latin letters', () {
+    final builder = PackBuilder(
+      PackInfo(
+        id: 'a',
+        title: 'a',
+        language: 'ar',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'x',
+        source: 'none',
+      ),
+    )..passage('1');
+    for (final w in ['قال', 'الله']) {
+      builder.token(w);
+    }
+    builder
+      ..layer(markedLayer, [compose('قَالَ'), compose('اللَّهُ')])
+      ..layer(marksLayer, ['95', '80']);
+    final pack = Pack.open(builder.build()), units = interlinear(pack, 0, null);
+    expect([for (final u in units) u.transliteration(pack)], ['qāl', 'allh']);
+    expect([for (final u in units) u.transliteration(pack, marks: true)], ['qāla', 'allāhu']);
   });
 }

@@ -21,21 +21,24 @@ class CollectionsTile extends StatelessWidget {
   const CollectionsTile({super.key});
 
   @override
-  Widget build(BuildContext context) => ListTile(
-    contentPadding: EdgeInsets.zero,
-    leading: const Icon(Icons.search),
-    title: Text(tr('Find a work in the collections')),
-    subtitle: Text(
-      tr(
-        'Perseus, GLAUx, church fathers, papyri, inscriptions and more: '
-        'thousands of works, each to be downloaded alone',
+  Widget build(BuildContext context) {
+    FolioWords.of(context);
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.search),
+      title: Text(tr('Find a work in the collections')),
+      subtitle: Text(
+        tr(
+          'Perseus, GLAUx, church fathers, papyri, inscriptions and more: '
+          'thousands of works, each to be downloaded alone',
+        ),
       ),
-    ),
-    trailing: const Icon(Icons.chevron_right),
-    onTap: () =>
-        Navigator.of(context)
-            .push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage())),
-  );
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage())),
+    );
+  }
 }
 
 /// The works of a collection, or of all of them, to search and to download.
@@ -76,50 +79,53 @@ class _CollectionsPageState extends State<CollectionsPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(
-        widget.collection == null ? tr('Collections') : trMessage(widget.collection!.title),
-      ),
-    ),
-    bottomNavigationBar: const StatusBar(),
-    body: Align(
-      alignment: Alignment.topCenter,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 760),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
-              child: TextField(
-                controller: _field,
-                onChanged: _changed,
-                textInputAction: TextInputAction.search,
-                decoration: InputDecoration(
-                  labelText: tr('Author, title or edition'),
-                  prefixIcon: const Icon(Icons.search),
-                ),
-              ),
-            ),
-            Expanded(
-              child: FutureBuilder(
-                future: _all,
-                builder: (context, s) => switch (s) {
-                  AsyncSnapshot(:final error?) => Message(
-                    explain(error),
-                    icon: Icons.error_outline,
-                  ),
-                  AsyncSnapshot(:final data?) => _list(context, data),
-                  _ => const Center(child: CircularProgressIndicator()),
-                },
-              ),
-            ),
-          ],
+  Widget build(BuildContext context) {
+    FolioWords.of(context);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(
+          widget.collection == null ? tr('Collections') : trMessage(widget.collection!.title),
         ),
       ),
-    ),
-  );
+      bottomNavigationBar: const StatusBar(),
+      body: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 760),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+                child: TextField(
+                  controller: _field,
+                  onChanged: _changed,
+                  textInputAction: TextInputAction.search,
+                  decoration: InputDecoration(
+                    labelText: tr('Author, title or edition'),
+                    prefixIcon: const Icon(Icons.search),
+                  ),
+                ),
+              ),
+              Expanded(
+                child: FutureBuilder(
+                  future: _all,
+                  builder: (context, s) => switch (s) {
+                    AsyncSnapshot(:final error?) => Message(
+                      explain(error),
+                      icon: Icons.error_outline,
+                    ),
+                    AsyncSnapshot(:final data?) => _list(context, data),
+                    _ => const Center(child: CircularProgressIndicator()),
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
   Widget _list(BuildContext context, _Listed all) {
     const sides = EdgeInsets.symmetric(horizontal: 20);
@@ -157,12 +163,13 @@ class _CollectionsPageState extends State<CollectionsPage> {
           );
         }
         if (found.isEmpty) return Message(tr('Nothing found'), icon: Icons.search_off);
+        final words = FolioWords.of(context);
         return Padding(
           padding: const EdgeInsets.only(bottom: 4),
           child: Text(
             [
-              found.length == 1 ? tr('1 work') : tr('{0} works', [grouped(found.length)]),
-              if (widget.collection case final c?) ...[trMessage(c.about), c.credit],
+              words.plural(found.length, '1 work', '{0} works'),
+              if (widget.collection case final c?) ...[words.message(c.about), c.credit],
             ].join(' · '),
             style: Theme.of(context).textTheme.bodySmall,
           ),

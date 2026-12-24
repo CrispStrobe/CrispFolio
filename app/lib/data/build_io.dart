@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
@@ -12,39 +13,27 @@ import 'build.dart';
 import 'storage.dart';
 
 /// Downloads and builds a pack beside the app, so that it stays responsive.
-Future<Download> downloadPack(String id, void Function(int bytes) onBytes) async {
-  final port = ReceivePort()..listen((bytes) => onBytes(bytes as int));
-  try {
-    return await _inIsolate(id, port.sendPort);
-  } finally {
-    port.close();
-  }
-}
-
-Future<Download> _inIsolate(String id, SendPort progress) =>
-    Isolate.run(() => buildFromCatalogue(id, progress.send));
+Future<Download> downloadPack(
+  String id,
+  void Function(int bytes) onBytes, {
+  CancellationToken? cancel,
+}) => _runIsolate<Download, int>(
+  _downloadEntry,
+  id,
+  onProgress: onBytes,
+  cancel: cancel,
+  cooperative: true,
+);
 
 /// Links the words of a translation to its source and gives the new pack.
-Future<Uint8List> linkWords(LinkJob job, void Function(double done) onProgress) async {
-  final port = ReceivePort()..listen((done) => onProgress(done as double));
-  try {
-    return await _linkInIsolate(job, port.sendPort);
-  } finally {
-    port.close();
-  }
-}
+Future<Uint8List> linkWords(
+  LinkJob job,
+  void Function(double done) onProgress, {
+  CancellationToken? cancel,
+}) => _runIsolate<Uint8List, double>(_linkEntry, job, onProgress: onProgress, cancel: cancel);
 
-Future<Uint8List> _linkInIsolate(LinkJob job, SendPort progress) => Isolate.run(() {
-  final links = startLinking(job);
-  var told = 0.0;
-  for (final done in links.run()) {
-    if (done - told < 0.01) continue;
-    progress.send(told = done);
-  }
-  return links.pack;
-});
-
-Future<Uint8List> addTo(TextJob job) => Isolate.run(() => addNow(job));
+Future<Uint8List> addTo(TextJob job, {CancellationToken? cancel}) =>
+    _runIsolate<Uint8List, Never>(_addEntry, job, cancel: cancel);
 
 ModelStore openModels(Storage storage) => _FolderModels(storage.folder!);
 
@@ -64,31 +53,17 @@ class _FolderModels implements ModelStore {
   Future<Set<String>> installed() async => _library.installedModels;
 
   @override
-  Future<void> get(LocalModel model, void Function(double done) onProgress) async {
-    final port = ReceivePort()..listen((done) => onProgress(done as double));
-    try {
-      await _getInIsolate(_folder, model.id, port.sendPort);
-    } finally {
-      port.close();
-    }
-  }
-
-  static Future<void> _getInIsolate(String folder, String id, SendPort progress) =>
-      Isolate.run(() async {
-        final client = http.Client();
-        var told = 0.0;
-        try {
-          await FolderLibrary(Directory(folder)).getModel(
-            allModels.firstWhere((m) => m.id == id),
-            client,
-            onProgress: (done) {
-              if (done - told > 0.005) progress.send(told = done);
-            },
-          );
-        } finally {
-          client.close();
-        }
-      });
+  Future<void> get(
+    LocalModel model,
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  }) => _runIsolate<void, double>(
+    _getModelEntry,
+    (_folder, model.id),
+    onProgress: onProgress,
+    cancel: cancel,
+    cooperative: true,
+  );
 
   @override
   Future<void> remove(String id) async {
@@ -110,8 +85,9 @@ class _FolderModels implements ModelStore {
   Future<Uint8List> analyse(
     Uint8List text,
     AnalysisModel model,
-    void Function(double done) onProgress,
-  ) => analyseText(
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  }) => analyseText(
     text,
     _library.modelFile(model.id).path,
     model.credit,
@@ -121,54 +97,26 @@ class _FolderModels implements ModelStore {
     ),
     onlyNames: model.names,
     onProgress: onProgress,
+    cancel: cancel,
   );
 
   @override
   Future<Uint8List> link(
     LinkJob job,
     WordLinkModel model,
-    void Function(double done) onProgress,
-  ) async {
-    final port = ReceivePort()..listen((done) => onProgress(done as double));
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  }) {
     // Each worker holds the model in memory once.
     final workers = _onPhone ? 1 : (Platform.numberOfProcessors ~/ 2).clamp(1, 4);
-    try {
-      return await _linkBetter(
-        job,
-        linkModels.indexOf(model),
-        _library.modelFile(model.id).path,
-        workers,
-        port.sendPort,
-      );
-    } finally {
-      port.close();
-    }
+    return _runIsolate<Uint8List, double>(
+      _linkBetterEntry,
+      (job, linkModels.indexOf(model), _library.modelFile(model.id).path, workers),
+      onProgress: onProgress,
+      cancel: cancel,
+      cooperative: true,
+    );
   }
-
-  static Future<Uint8List> _linkBetter(
-    LinkJob job,
-    int model,
-    String path,
-    int workers,
-    SendPort progress,
-  ) => Isolate.run(() async {
-    final links = startLinking(job);
-    var told = 0.0;
-    void tell(double done) {
-      if (done - told >= 0.005) progress.send(told = done);
-    }
-
-    for (final done in links.learn()) {
-      tell(done * learningShare);
-    }
-    final pairs = links.sentences, judged = <Float32List>[];
-    await for (final j in matchWords(path, pairs, workers: workers)) {
-      judged.add(j);
-      tell(learningShare + (1 - learningShare) * judged.length / pairs.length);
-    }
-    links.finish(linkModels[model], judged);
-    return links.pack;
-  });
 
   /// Phones have too little memory to unpack the large model.
   @override
@@ -180,4 +128,219 @@ class _FolderModels implements ModelStore {
     }
     return IsolateTranslator(file.path, fast: file.lengthSync() < 150000000);
   }
+}
+
+/// Runs [entry] in a fresh isolate and supports cancellation via [cancel].
+///
+/// When [cooperative] is true, the isolate registers a cancel port and unwinds
+/// cleanly (closing HTTP sockets, keeping resumable `.part` files, and killing
+/// any child worker isolates), with a short fallback kill timer if it stalls.
+/// Otherwise the isolate is killed immediately on cancel.
+Future<T> _runIsolate<T, P>(
+  void Function((SendPort, Object?)) entry,
+  Object? arg, {
+  void Function(P)? onProgress,
+  CancellationToken? cancel,
+  bool cooperative = false,
+}) async {
+  cancel?.throwIfCancelled();
+  final port = ReceivePort();
+  final errorPort = ReceivePort();
+  final exitPort = ReceivePort();
+  final done = Completer<T>();
+  Isolate? isolate;
+  SendPort? cancelPort;
+  Timer? killTimer;
+  var cancelRequested = false;
+
+  void finishError(Object error) {
+    if (!done.isCompleted) done.completeError(error);
+  }
+
+  void triggerCancel() {
+    cancelRequested = true;
+    if (!cooperative) {
+      isolate?.kill(priority: Isolate.immediate);
+      finishError(const CancelledException());
+      return;
+    }
+    cancelPort?.send(null);
+    killTimer ??= Timer(const Duration(seconds: 2), () {
+      isolate?.kill(priority: Isolate.immediate);
+      finishError(const CancelledException());
+    });
+  }
+
+  final detach = cancel?.onCancel(triggerCancel);
+
+  final sub = port.listen((Object? msg) {
+    if (msg is! (String, Object?)) return;
+    final (tag, payload) = msg;
+    switch (tag) {
+      case 'cancelPort':
+        cancelPort = payload! as SendPort;
+        if (cancelRequested) cancelPort!.send(null);
+      case 'progress':
+        if (!cancelRequested) onProgress?.call(payload as P);
+      case 'done':
+        if (!done.isCompleted) done.complete(payload as T);
+      case 'cancelled':
+        finishError(const CancelledException());
+      case 'userError':
+        finishError(UserError(payload! as String));
+      case 'formatError':
+        finishError(FormatException(payload! as String));
+      case 'error':
+        finishError(StateError(payload! as String));
+    }
+  });
+
+  final errSub = errorPort.listen((Object? err) {
+    final message = err is List && err.isNotEmpty ? '${err.first}' : '$err';
+    finishError(StateError(message));
+  });
+
+  final exitSub = exitPort.listen((_) {
+    if (!done.isCompleted) {
+      finishError(
+        cancelRequested
+            ? const CancelledException()
+            : StateError('Background worker exited unexpectedly'),
+      );
+    }
+  });
+
+  try {
+    isolate = await Isolate.spawn(
+      entry,
+      (port.sendPort, arg),
+      onError: errorPort.sendPort,
+      onExit: exitPort.sendPort,
+    );
+    if (cancelRequested) {
+      triggerCancel();
+    }
+    return await done.future;
+  } finally {
+    detach?.call();
+    killTimer?.cancel();
+    await sub.cancel();
+    await errSub.cancel();
+    await exitSub.cancel();
+    port.close();
+    errorPort.close();
+    exitPort.close();
+  }
+}
+
+Future<void> _cooperativeBody<T>(
+  SendPort reply,
+  Future<T> Function(CancellationToken cancel, void Function(Object?) progress) run,
+) async {
+  final cancel = CancellationToken();
+  final cancelPort = ReceivePort();
+  cancelPort.listen((_) => cancel.cancel());
+  reply.send(('cancelPort', cancelPort.sendPort));
+  try {
+    final result = await run(cancel, (p) => reply.send(('progress', p)));
+    reply.send(('done', result));
+  } on CancelledException {
+    reply.send(('cancelled', null));
+  } on UserError catch (e) {
+    reply.send(('userError', e.message));
+  } on FormatException catch (e) {
+    reply.send(('formatError', e.message));
+  } on Object catch (e) {
+    reply.send(('error', '$e'));
+  } finally {
+    cancelPort.close();
+  }
+}
+
+Future<void> _downloadEntry((SendPort, Object?) args) {
+  final (reply, raw) = args;
+  return _cooperativeBody<Download>(
+    reply,
+    (cancel, progress) => buildFromCatalogue(raw! as String, progress, cancel: cancel),
+  );
+}
+
+Future<void> _getModelEntry((SendPort, Object?) args) {
+  final (reply, raw) = args;
+  final (folder, id) = raw! as (String, String);
+  return _cooperativeBody<void>(reply, (cancel, progress) async {
+    final client = http.Client();
+    var told = 0.0;
+    try {
+      await FolderLibrary(Directory(folder)).getModel(
+        allModels.firstWhere((m) => m.id == id),
+        client,
+        onProgress: (done) {
+          if (done - told > 0.005) progress(told = done);
+        },
+        cancel: cancel,
+      );
+    } finally {
+      client.close();
+    }
+  });
+}
+
+void _linkEntry((SendPort, Object?) args) {
+  final (reply, raw) = args;
+  final job = raw! as LinkJob;
+  try {
+    final links = startLinking(job);
+    var told = 0.0;
+    for (final done in links.run()) {
+      if (done - told < 0.01) continue;
+      reply.send(('progress', told = done));
+    }
+    reply.send(('done', links.pack));
+  } on UserError catch (e) {
+    reply.send(('userError', e.message));
+  } on FormatException catch (e) {
+    reply.send(('formatError', e.message));
+  } on Object catch (e) {
+    reply.send(('error', '$e'));
+  }
+}
+
+void _addEntry((SendPort, Object?) args) {
+  final (reply, raw) = args;
+  try {
+    reply.send(('done', addNow(raw! as TextJob)));
+  } on UserError catch (e) {
+    reply.send(('userError', e.message));
+  } on FormatException catch (e) {
+    reply.send(('formatError', e.message));
+  } on Object catch (e) {
+    reply.send(('error', '$e'));
+  }
+}
+
+Future<void> _linkBetterEntry((SendPort, Object?) args) {
+  final (reply, raw) = args;
+  final (job, model, path, workers) = raw! as (LinkJob, int, String, int);
+  return _cooperativeBody<Uint8List>(reply, (cancel, progress) async {
+    final links = startLinking(job);
+    var told = 0.0;
+    void tell(double done) {
+      if (done - told >= 0.005) progress(told = done);
+    }
+
+    for (final done in links.learn()) {
+      cancel.throwIfCancelled();
+      tell(done * learningShare);
+    }
+    cancel.throwIfCancelled();
+    final pairs = links.sentences, judged = <Float32List>[];
+    await for (final j in cancel.bind(matchWords(path, pairs, workers: workers))) {
+      judged.add(j);
+      tell(learningShare + (1 - learningShare) * judged.length / pairs.length);
+    }
+    cancel.throwIfCancelled();
+    links.finish(linkModels[model], judged);
+    return links.pack;
+  });
 }

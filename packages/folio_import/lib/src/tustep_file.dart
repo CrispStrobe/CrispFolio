@@ -39,10 +39,12 @@ String tustepExchange(Uint8List bytes) {
   final body = StringBuffer();
   var at = word(80), previous = 0, read = 0;
   while (at != 0) {
-    final start = at * 4, size = word(start + 16);
+    final start = at * 4;
+    if (start < 0 || start > bytes.length - 20) damaged('address outside the file');
+    final size = word(start + 16);
     if (word(start + 4) != previous) damaged('broken chain of records');
     if (++read > count) damaged('more records than it announces');
-    if (start + 20 + size > bytes.length) damaged('record outside the file');
+    if (size < 0 || size > bytes.length - start - 20) damaged('record outside the file');
     final text = StringBuffer();
     // TUSTEP's own characters are an ASCII character with the high bit set.
     for (final b in Uint8List.sublistView(bytes, start + 20, start + 20 + size)) {
@@ -88,8 +90,9 @@ List<TustepRecord> readTustepExchange(String source) {
     if (m == null) damaged();
     if (m[2] != null) page = int.parse(m[2]!);
     if (m[3] != null) line = int.parse(m[3]!);
-    final end = m.end + int.parse(m[1]!);
-    if (end > stream.length) damaged();
+    final length = int.tryParse(m[1]!);
+    if (length == null || length < 0 || length > stream.length - m.end) damaged();
+    final end = m.end + length;
     records.add((
       page: page,
       line: line * 1000 + int.parse(m[4] ?? '0'),

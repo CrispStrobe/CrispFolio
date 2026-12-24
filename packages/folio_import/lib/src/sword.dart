@@ -145,13 +145,21 @@ class _Data {
     for (final b in bytes) b >= 0x80 && b < 0xA0 ? _windowsSigns[b - 0x80] : b,
   ]);
 
-  Uint8List _unpack(Uint8List bytes) => switch (_packing.toUpperCase()) {
-    'ZIP' => const ZLibDecoder().decodeBytes(bytes),
-    'BZIP2' => BZip2Decoder().decodeBytes(bytes),
-    'XZ' => XZDecoder().decodeBytes(bytes),
-    'LZSS' => _lzss(bytes),
-    _ => throw FormatException('This module is packed in a way we do not read: $_packing'),
-  };
+  Uint8List _unpack(Uint8List bytes) {
+    try {
+      return switch (_packing.toUpperCase()) {
+        'ZIP' => const ZLibDecoder().decodeBytes(bytes, verify: true),
+        'BZIP2' => BZip2Decoder().decodeBytes(bytes, verify: true),
+        'XZ' => XZDecoder().decodeBytes(bytes, verify: true),
+        'LZSS' => _lzss(bytes),
+        _ => throw FormatException('This module is packed in a way we do not read: $_packing'),
+      };
+    } on FormatException {
+      rethrow;
+    } on Object {
+      throw const FormatException('This file is damaged: it cannot be unpacked');
+    }
+  }
 
   /// The oldest packing: letters, and places among the last 4,096 letters.
   static Uint8List _lzss(Uint8List bytes) {
@@ -198,12 +206,13 @@ class _Data {
         final at = places.getUint32(node, Endian.little);
         if (at + 14 > tree.length) return;
         final end = tree.indexOf(0, at + 12);
+        if (end < 0 || end + 3 > tree.length) return;
         final name = _text(Uint8List.sublistView(tree, at + 12, end)).trim();
         if (level > 0 && name.isNotEmpty) out.add(Block(name, level: level.clamp(1, 6)));
-        if (view.getUint16(end + 1, Endian.little) >= 8) {
+        if (view.getUint16(end + 1, Endian.little) >= 8 && end + 11 <= tree.length) {
           final from = view.getUint32(end + 3, Endian.little);
           final size = view.getUint32(end + 7, Endian.little);
-          if (from + size <= texts.length) {
+          if (from <= texts.length && size <= texts.length - from) {
             for (final line in _lines(_text(Uint8List.sublistView(texts, from, from + size)))) {
               if (line != name) out.add(Block(line));
             }
@@ -221,8 +230,14 @@ class _Data {
   final _blocks = <(String, int), Uint8List>{};
   Uint8List _block(String name, int n, Uint8List list, Uint8List packed, int width) {
     if (_blocks[(name, n)] case final known?) return known;
+    if (n < 0 || n * width + 8 > list.length) {
+      throw const FormatException('This file is damaged: it cannot be unpacked');
+    }
     final at = ByteData.sublistView(list, n * width, n * width + 8);
     final from = at.getUint32(0, Endian.little), size = at.getUint32(4, Endian.little);
+    if (from > packed.length || size > packed.length - from) {
+      throw const FormatException('This file is damaged: it cannot be unpacked');
+    }
     // Verses are read in order, so one block at a time is enough.
     if (_blocks.length > 3) _blocks.clear();
     return _blocks[(name, n)] = _unpack(Uint8List.sublistView(packed, from, from + size));
@@ -285,21 +300,17 @@ class _Data {
       var article = Uint8List.sublistView(entry, end + 1);
       if (_packed) {
         if (article.length < 8) continue;
+        final zdx = _named((n) => n.endsWith('.zdx'));
+        final zdt = _named((n) => n.endsWith('.zdt'));
+        if (zdx == null || zdt == null) throw const FormatException(_missing);
         final where = ByteData.sublistView(article);
-        final block = _block(
-          'dict',
-          where.getUint32(0, Endian.little),
-          _named((n) => n.endsWith('.zdx'))!,
-          _named((n) => n.endsWith('.zdt'))!,
-          8,
-        );
+        final block = _block('dict', where.getUint32(0, Endian.little), zdx, zdt, 8);
         final inside = ByteData.sublistView(block), n = where.getUint32(4, Endian.little);
+        if (4 + n * 8 + 8 > block.length) continue;
         final start = inside.getUint32(4 + n * 8, Endian.little);
-        article = Uint8List.sublistView(
-          block,
-          start,
-          start + inside.getUint32(8 + n * 8, Endian.little),
-        );
+        final len = inside.getUint32(8 + n * 8, Endian.little);
+        if (start > block.length || len > block.length - start) continue;
+        article = Uint8List.sublistView(block, start, start + len);
       }
       yield (word, _text(article).replaceAll('\u0000', ''));
     }
@@ -357,20 +368,25 @@ String? _attribute(String tag, String name) {
   return m?[1] ?? m?[2];
 }
 
-String _signs(String text) => text.replaceAllMapped(
-  RegExp(r'&(?:#(\d+)|#x([0-9a-fA-F]+)|(\w+));'),
-  (m) => m[1] != null || m[2] != null
-      ? String.fromCharCode(m[1] != null ? int.parse(m[1]!) : int.parse(m[2]!, radix: 16))
-      : const {
-              'amp': '&',
-              'lt': '<',
-              'gt': '>',
-              'quot': '"',
-              'apos': "'",
-              'nbsp': '\u00A0',
-            }[m[3]] ??
-            m[0]!,
-);
+String _signs(String text) =>
+    text.replaceAllMapped(RegExp(r'&(?:#(\d+)|#x([0-9a-fA-F]+)|(\w+));'), (m) {
+      if (m[1] != null || m[2] != null) {
+        final code = m[1] != null ? int.tryParse(m[1]!) : int.tryParse(m[2]!, radix: 16);
+        if (code == null || code < 0 || code > 0x10FFFF || (code >= 0xD800 && code <= 0xDFFF)) {
+          return m[0]!;
+        }
+        return String.fromCharCode(code);
+      }
+      return const {
+            'amp': '&',
+            'lt': '<',
+            'gt': '>',
+            'quot': '"',
+            'apos': "'",
+            'nbsp': '\u00A0',
+          }[m[3]] ??
+          m[0]!;
+    });
 
 /// `G976` as `G0976`, the way our dictionaries write it.
 String? _strong(String code) {

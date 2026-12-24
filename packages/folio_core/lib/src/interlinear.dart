@@ -1,5 +1,6 @@
 import 'aligned.dart';
 import 'links.dart';
+import 'marks_layer.dart';
 import 'pack.dart';
 import 'transliterate.dart';
 
@@ -26,15 +27,16 @@ class InterlinearUnit {
 
   String? lemma(Pack source) => _join(source, 'lemma', ' + ');
 
-  /// Latin letters for the word, from the edition or by rule.
-  String? transliteration(Pack source) {
+  /// Latin letters for the word, from the edition or by rule. With [marks], the
+  /// rule sees the vowel signs or accents that were added.
+  String? transliteration(Pack source, {bool marks = false}) {
     final given = _join(source, 'translit', '');
     if (given != null) return given;
-    final layer = source.layer('text')!, after = source.layer('after')!;
+    final after = source.layer('after')!;
     final out = StringBuffer();
     for (var t = from; t < to; t++) {
       out
-        ..write(layer.value(t))
+        ..write(shownWord(source, t, marks: marks))
         ..write(after.value(t).isEmpty || t + 1 == to ? '' : ' ');
     }
     return transliterate(out.toString(), source.info.language);

@@ -79,4 +79,41 @@ void main() {
     expect(find.text('from cano', findRichText: true), findsOneWidget);
     expect(find.text('Hide the sentence'), findsOneWidget);
   });
+
+  test('bookmarks, notes and reading places round-trip and merge safely via JSON backup', () async {
+    final storage = MemoryStorage();
+    final shelf = await shelfWith([greek()], storage: storage);
+    final pack = await shelf.open('gnt');
+    await shelf.setMark(Mark.at(pack, 1, 'Existing note'));
+    shelf.places['gnt'] = 'JHN.1.3';
+    await shelf.saveSettings();
+
+    final exported = marksAsJson(
+      [Mark.at(pack, 0, 'First verse'), Mark.at(pack, 1, 'Imported note')],
+      places: const {'gnt': 'JHN.1.1', 'other': '1.2'},
+    );
+    final parsed = marksFromJson(exported);
+    expect(parsed.marks, hasLength(2));
+    expect(parsed.places, {'gnt': 'JHN.1.1', 'other': '1.2'});
+
+    final summary = await shelf.importMarksBackup(parsed);
+    expect(summary, (added: 1, updated: 1, places: 1));
+    expect(shelf.marks.map((m) => m.ref).toList(), ['JHN.1.1', 'JHN.1.2']);
+    expect(shelf.marks[0].note, 'First verse');
+    expect(shelf.marks[1].note, 'Existing note\n\nImported note');
+    // Existing reading place on this device is preserved; missing place is restored.
+    expect(shelf.places['gnt'], 'JHN.1.3');
+    expect(shelf.places['other'], '1.2');
+
+    // Re-importing the same backup is idempotent.
+    final repeat = await shelf.importMarksBackup(parsed);
+    expect(repeat, (added: 0, updated: 0, places: 0));
+
+    // Malformed backups are rejected clearly.
+    expect(() => marksFromJson('not json'), throwsFormatException);
+    expect(() => marksFromJson('[]'), throwsFormatException);
+    expect(() => marksFromJson('{"version":99}'), throwsFormatException);
+    expect(() => marksFromJson('{"marks":[{"text":"a"}]}'), throwsFormatException);
+    expect(() => marksFromJson('{"places":{"a":123}}'), throwsFormatException);
+  });
 }

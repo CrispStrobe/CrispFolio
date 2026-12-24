@@ -1,21 +1,27 @@
+import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/mark.dart';
 import '../data/notices.dart';
 import '../data/reading_view.dart';
+import '../data/routes.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/details.dart';
 import '../parts/goto.dart';
 import '../parts/interlinear_text.dart';
+import '../parts/mark_note.dart';
 import '../parts/offers.dart';
 import '../parts/passage_text.dart';
 import '../parts/reader_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'reader/controller.dart';
 import 'search_page.dart';
 import 'statistics_page.dart';
 import 'translate_page.dart';
@@ -30,6 +36,7 @@ Future<void> openReader(BuildContext context, String id, {String? ref, Query? qu
   final shelf = context.getInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
   await Navigator.of(context).push(
     MaterialPageRoute<void>(
+      settings: RouteSettings(name: readerRouteName(id, ref: ref)),
       builder: (_) => ReaderPage(id: id, ref: ref, query: query),
     ),
   );

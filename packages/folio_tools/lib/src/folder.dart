@@ -9,6 +9,7 @@ import 'package:folio_translate/native.dart';
 import 'package:http/http.dart' as http;
 
 import 'analyse_io.dart';
+import 'cancel.dart';
 import 'library.dart';
 import 'link_models.dart';
 import 'meaning.dart';
@@ -25,7 +26,8 @@ class FolderLibrary
         MeaningLibrary,
         LinkingLibrary,
         ServiceLibrary,
-        Listener {
+        Listener,
+        Closeable {
   FolderLibrary(this.folder, {int cacheBytes = 256 * 1024 * 1024})
     : _open = PackCache<Pack>(maxBytes: cacheBytes);
 
@@ -186,15 +188,29 @@ class FolderLibrary
   };
 
   @override
-  Future<Uint8List> analyse(Uint8List text, AnalysisModel model) => analyseText(
-    text,
-    modelFile(model.id).path,
-    model.credit,
-    workers: model.workers(Platform.numberOfProcessors.clamp(1, 8)),
-    onlyNames: model.names,
-  );
+  Future<Uint8List> analyse(Uint8List text, AnalysisModel model, {CancellationToken? cancel}) =>
+      analyseText(
+        text,
+        modelFile(model.id).path,
+        model.credit,
+        workers: model.workers(Platform.numberOfProcessors.clamp(1, 8)),
+        onlyNames: model.names,
+        cancel: cancel ?? CancellationToken.current,
+      );
 
   final _engines = <String, Translator>{};
+  final _encoders = <String, Encoder>{};
+
+  /// Releases all cached translation and embedding engines held by this library.
+  @override
+  Future<void> close() async {
+    final active = <Object>[..._engines.values, ..._encoders.values];
+    _engines.clear();
+    _encoders.clear();
+    for (final engine in active) {
+      if (engine is Closeable) await engine.close();
+    }
+  }
 
   /// `$CRISPASR_LIBRARY` may name the native library of CrispASR, which is
   /// faster. Without it, the engine in Dart does the work where it can, since it
@@ -212,14 +228,14 @@ class FolderLibrary
   /// The native library of CrispEmbed, if there is one, is
   /// about twice as fast as the engine in Dart, or more with a graphics card.
   @override
-  Future<Encoder> encoder(MeaningSearchModel model) async {
+  Future<Encoder> encoder(MeaningSearchModel model) async => _encoders[model.id] ??= () {
     final path = modelFile(model.id).path;
     final threads = Platform.numberOfProcessors;
     if (nativeLibrary('crispembed') case final library?) {
       return NativeEncoder(library, path, threads: threads.clamp(1, 8));
     }
     return IsolateEncoder(path, workers: (threads - 1).clamp(1, 6));
-  }
+  }();
 
   /// Each worker holds the model in memory, unpacked to twice its size.
   @override
@@ -251,14 +267,36 @@ class FolderLibrary
     LocalModel model,
     http.Client client, {
     void Function(double done)? onProgress,
+    Duration pause = const Duration(seconds: 1),
+    CancellationToken? cancel,
   }) async {
+    cancel?.throwIfCancelled();
     final target = modelFile(model.id);
     target.parent.createSync(recursive: true);
     final resumable = !model.convert && model.parts == 1;
-    final workshop = FileWorkshop(File('${target.path}.part'), resume: resumable);
+    // Only what came from the same address can be continued.
+    final address = sha256.convert(utf8.encode(model.address)).toString().substring(0, 12);
+    final part = File('${target.path}${resumable ? '.$address' : ''}.part');
+    for (final old in target.parent.listSync().whereType<File>()) {
+      final name = old.uri.pathSegments.last;
+      if (name.startsWith('${model.id}.gguf.') && name.endsWith('.part') && old.path != part.path) {
+        old.deleteSync();
+      }
+    }
+    final workshop = FileWorkshop(part, resume: resumable);
     var finished = false;
     try {
-      await downloadModel(model, client, workshop, onProgress: onProgress);
+      await downloadModel(
+        model,
+        client,
+        workshop,
+        onProgress: onProgress,
+        pause: pause,
+        cancel: cancel,
+      );
+      for (final Object? engine in [_engines.remove(model.id), _encoders.remove(model.id)]) {
+        if (engine is Closeable) await engine.close();
+      }
       workshop.finish(target);
       finished = true;
     } finally {

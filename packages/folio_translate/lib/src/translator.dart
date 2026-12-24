@@ -11,6 +11,11 @@ abstract interface class Translator {
   Stream<Rendering> translate(List<String> sentences, {String? target});
 }
 
+/// An engine that holds memory outside of Dart until it is closed.
+abstract interface class Closeable {
+  Future<void> close();
+}
+
 /// Translates with the engine written in Dart.
 class DartTranslator implements Translator {
   DartTranslator(this.model, {this.beams = 4});

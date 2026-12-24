@@ -352,13 +352,19 @@ often each stands after and before which word. From that it chooses.
 - A Greek acute on the last syllable turns grave before another word. Whether it does not, as
   before enclitics, is learnt too.
 - Arabic readings that differ only in signs for "no vowel" are one.
+- A Hebrew word that was seen only without the letter for "and", "the", "in", "as", "to", "from" or
+  "that" before it, or only with one, is marked by the rules of grammar for that letter and the one
+  after it (`marks_prefixes.dart`). What was learnt decides only between "in a" and "in the", or
+  "and" and "then". How often that is right is tried on rare words that are known, for each prefix
+  alone; that is the share the reader sees. Below 25 % the word stays bare. On the books in the
+  table, 50 % of these words are right as a whole, and none is called sure.
 
 Measured with `folio_tools/tool/marks.dart` on works or books that were not learnt from. A word
 is right if all its marks are:
 
 | Learnt from | Tested on | Right | Never seen | Sure | of these right |
 |---|---|---|---|---|---|
-| `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 68.8 % | 14.4 % | 43 % | 96.6 % |
+| `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 71.8 % | 8.6 % | 43 % | 96.6 % |
 | `vandyck` without Luke | Luke (14,827 words) | 81.8 % | 6.5 % | 59 % | 98.2 % |
 | 17 works, 970,000 words | Plato, Gorgias (27,371 words) | 92.2 % | 5.8 % | 79 % | 98.4 % |
 | the same | Lysias 1 and 12, an author not among them (7,258 words) | 92.4 % | 5.4 % | 82 % | 99.1 % |
@@ -371,6 +377,26 @@ is right if all its marks are:
   learns only once. It stops at three million words and says how many texts were not used.
 - A model for words that were never seen, and for the choice between readings, is the next step:
   [docs/PLAN.md](PLAN.md), task 22.
+
+The marks of a whole text are stored with it in two layers (`marks_layer.dart`), made once, in
+the background. The words themselves stay as printed: they are what is searched, copied and
+compared.
+
+- `marked` has each word with its marks, and nothing where that is how it stands in the text.
+- `marks` says where they come from: `=<id> <ref>` for an edition that has the same words, the
+  share of the reading in per cent and then the other readings for one that a program chose,
+  `?` for a word that was never seen.
+- If words were copied from an edition, the text gets its attribution, and its licence if that is
+  the stricter one. What is only learnt from an edition does not change them.
+- The app shows such words in the place of the bare ones, doubtful ones in grey: a line
+  below would run through the points. A tap
+  tells the origin and the other readings. A switch goes back to the text as printed.
+- Files are written with or without them. With them, the credits say that a program added them. The
+  transliteration uses them where they are shown.
+- It is offered only for texts that `lacksMarks` calls bare: fewer than 30 % of the words have a
+  mark.
+- Measured on Isaiah, Jonah and Ruth without their points (28,374 tokens), learnt from the rest of
+  `wlc`: 7 to 13 seconds, 600 MB.
 
 ## Aids for a text
 

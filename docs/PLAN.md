@@ -59,63 +59,38 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     letters that stay as they are, and each says where it comes from. Models and measurements are in
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
-    - **FD-1 follow-up**: Hebrew words behind a prefix such as "and" or "the" that were seen only
-      without it, or the other way round.
-    - **FD-2 follow-up**: quotations in another spelling.
     - **FD-3, with models** (after `DIA-02` and `DIA-03`): Ichkil for Arabic and Nakdimon for modern
       Hebrew, through CrispEmbed on computers and Android. The same GGUF files in Dart for browsers,
       with the same results. Words that FD-1 knows for certain stay as they are.
-    - **FD-4, in the app** (after FD-1): show a text with marks beside or in place of the bare one,
-      doubtful words marked, a tap for other readings, a switch for Arabic case endings. The printed
-      text is not changed: the marks are a layer of their own.
-    - **FD-5, whole texts** (after FD-4): store the layer with its origin, export it, and use it for
-      `transliterate`, which gives only consonants for Arabic without vowel signs.
+    - **FD-5a, Arabic case endings (core, CLI)** (claimed): a switch that hides the endings of cases
+      and moods (`withoutArabicCaseEndings`, `caseEndings` parameter, `--case-endings=no`), also in
+      Latin letters. Export with marks and their transliteration are done, in the app as well: see
+      HISTORY.md. The parameter `marks` of `shownWord`, `transliteration` and `exportText` is there.
+    - **FD-5b, the same in the app** (after FD-5a): the switch in the reader and on the export page.
     - **FD-6, our own models** (after `DIA-04` to `DIA-06`): Biblical and rabbinic Hebrew and Greek.
       The models that exist fail on the Bible: 58 % of the words right, where the texts we
       have give 66 %.
-23. **Codebase improvements** (one lane at a time, each a branch of its own, merged to `main`):
-    - **IMP-08, Decompose `Shelf` and stop rebuild storms**: split `app/lib/data/shelf.dart` into
-      focused notifiers (library, settings, marks, per-task progress `ValueNotifier`s) so
-      background progress ticks do not rebuild `MaterialApp` and every page.
-    - **IMP-09, Secure API key storage and debounced settings**: keep service API keys in platform
-      secure storage on iOS, Android, macOS, Windows and Linux (keeping `service.json` keyless),
-      and debounce keystroke writes in `ServiceSettings`.
-    - **IMP-10, Cancellable background jobs**: add cooperative cancellation for pack downloads,
-      model downloads, word linking and analysis in `build_io.dart`, `build_web.dart` and the app UI.
-    - **IMP-11, Modularise `services`, `export` and `ReaderController`**: split provider adapters
-      in `services.dart` and formatters in `export.dart` into cohesive modules; extract
-      `ReaderController` from `app/lib/pages/reader/body.dart` for direct unit testing.
-    - **IMP-12, Scoped localisation and pluralisation**: replace global mutable `appLanguage` and
-      the full-Element-tree rebuild walk in `app/lib/main.dart` with an `InheritedWidget` /
-      `LocalizationsDelegate` and proper pluralisation helpers.
-    - **IMP-13, Repo metadata, app CI formatting, and stricter app lints** (claimed): switch GitHub
-      default branch to `main`, populate repo description/homepage/topics, add `app/` formatting
-      check to `.github/workflows/ci.yml`, enable `strict-inference`, `cancel_subscriptions`,
-      `close_sinks`, and `unawaited_futures` in `app/analysis_options.yaml`, and add a manual/tag
-      GitHub Actions release workflow for web deployment and CLI binaries.
-    - **IMP-14, Storage write serialisation, URL/entity safety, and export escaping**: serialise
-      concurrent per-key writes in `app/lib/data/storage_io.dart` and persist `SettingsPage` text
-      size on `onChangeEnd`; percent-encode individual path segments in `_woerterbuch` and
-      bounds-check Unicode scalar values in `_plain` (`commands/reference.dart`); quote YAML
-      frontmatter scalars in Markdown export and expand CSV formula-injection guarding in
-      `export.dart`.
-    - **IMP-15, Web worker memory, streaming model storage, and crash recovery**: stream 100 MB
-      chunks directly into IndexedDB during browser model downloads instead of buffering ~3x RAM
-      (`jobs_web.dart`, `storage_web.dart`), guard missing chunks in `_DatabaseStorage.read`, clear
-      `Jobs._links` after `finish`, bound/evict `_engines` caches in `Jobs` and `FolderLibrary`,
-      respawn crashed workers in `Desk` (`office_web.dart`), and use transferable `ArrayBuffer`
-      lists in `postMessage`.
-    - **IMP-16, MCP server hardening and progress/cancellation** (claimed): catch `Object` in
-      `McpServer.handle` so `Error`s return JSON-RPC `-32603` instead of killing `folio mcp`; mark
-      `translate` with `online: true` and align `serverInfo.version`; support MCP
-      `notifications/cancelled` and `notifications/progress` (`_meta.progressToken`) for
-      long-running tools.
-    - **IMP-17, Bookmarks and notes JSON backup and restore**: add JSON export and merge-safe
-      import for marks, notes, and reading places in `app/lib/data/mark.dart` and
-      `app/lib/pages/marks_page.dart` alongside Markdown export.
-    - **IMP-18, Desktop and web keyboard shortcuts**: add `Shortcuts`/`Actions` bindings across the
-      app (`Ctrl/Cmd+K` for search/go-to, `Alt+Left`/`Alt+Right` for reader jump history,
-      `Ctrl/Cmd+B` for bookmark, `Esc` to close detail pane).
-    - **IMP-19, Web deep linking and URL routing**: wire URL state into `FolioApp`
-      (`#/read/<id>/<ref>`, `#/search?q=...`, tab selection) so web passages can be bookmarked or
-      shared and browser Back/Forward works cleanly.
+23. **Manuscript transcription (HTR)** for medieval codices such as `manuscripta.at` (Latin,
+    Middle High and Early New High German, plus Ancient Greek, Hebrew, Arabic, Syriac and Persian).
+    Default output is strictly diplomatic so the transcribed source is never normalised; abbreviation
+    expansion and post-correction live in an optional separate layer with provenance. Models and C++
+    ports belong in CrispEmbed (`HTR-01` `kraken-ppocrv6-{tiny,small,medium}` Apache-2.0, `HTR-02`
+    `LaMOP/TrOCR_Manicule_2026_Latin_Medieval` and `tridis_v2_HTR_historical_manuscripts` MIT,
+    `HTR-03` `kraken-blla-base` Apache-2.0 baseline/region segmenter, `HTR-04`
+    `ENC-PSL/Medusa0.2Line-4B` CC-BY-4.0 on Qwen3.5-4B; avoid `stanford-oval/churro-3B`, whose
+    Qwen Research License is non-commercial). One lane at a time, each a branch of its own:
+    - **FH-1, ALTO/PAGE XML and IIIF importers** (claimed): parse ALTO v4 and PAGE XML transcriptions
+      (folio/column/line references such as `12ra.1`, marginalia as notes, line coordinates and
+      provenance) and IIIF Presentation v2/v3 manifests (`manuscripta.at/diglit/iiif/...`, ÖNB,
+      e-codices, Gallica, BSB, VatLib) in `folio_import` and `CorpusImport`.
+    - **FH-2, Native CrispEmbed HTR bridge and `folio transcribe`** (after `FH-1` and CrispEmbed
+      `HTR-01` + `HTR-03`): export BLLA and OCR/PP-OCRv6 symbols in `native/crispembed.cmake`, bind
+      them in a cancellable native worker isolate, and add resumable `folio transcribe` writing
+      diplomatic packs with per-line confidence/doubt annotations and provenance.
+    - **FH-3, High-accuracy local models and optional expansion layer** (after `FH-2` and CrispEmbed
+      `HTR-02` + `HTR-04`): support `Medusa0.2Line-4B` and optional `--redo=doubtful` / `folio expand`
+      (BYOK LLM/VLM or semi-diplomatic TrOCR) as a separate provenance-tagged layer linked to the
+      diplomatic text.
+    - **FH-4, Folio image viewer in the app** (after `FH-1` and `FH-2`): side-by-side folio scan
+      and diplomatic/expanded text view in the Flutter reader with line-polygon highlighting and
+      doubt inspection.

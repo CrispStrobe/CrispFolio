@@ -5,13 +5,20 @@ import 'hash.dart';
 
 /// Reads data in the MessagePack format, one value after the other.
 class MsgpackReader {
-  MsgpackReader(this._bytes, [this.at = 0]) : _data = ByteData.sublistView(_bytes);
+  MsgpackReader(this._bytes, [this.at = 0]) : _data = ByteData.sublistView(_bytes) {
+    if (at < 0 || at > _bytes.length) {
+      throw const FormatException('Truncated MessagePack data');
+    }
+  }
+
+  static const _maxDepth = 128;
 
   final Uint8List _bytes;
   final ByteData _data;
 
   /// The place of the next value.
   int at;
+  int _depth = 0;
 
   bool get atEnd => at >= _bytes.length;
 
@@ -31,16 +38,16 @@ class MsgpackReader {
       0xC4 => _binary(_byte()),
       0xC5 => _binary(_u16()),
       0xC6 => _binary(_u32()),
-      0xCA => _data.getFloat32((at += 4) - 4),
-      0xCB => _data.getFloat64((at += 8) - 8),
+      0xCA => _f32(),
+      0xCB => _f64(),
       0xCC => _byte(),
       0xCD => _u16(),
       0xCE => _u32(),
       0xCF => _large(),
-      0xD0 => _data.getInt8(at++),
-      0xD1 => _data.getInt16((at += 2) - 2),
-      0xD2 => _data.getInt32((at += 4) - 4),
-      0xD3 => _data.getInt32((at += 4) - 4) * 0x100000000 + _u32(),
+      0xD0 => _i8(),
+      0xD1 => _i16(),
+      0xD2 => _i32(),
+      0xD3 => _i32() * 0x100000000 + _u32(),
       0xD9 => _text(_byte()),
       0xDA => _text(_u16()),
       0xDB => _text(_u32()),
@@ -72,23 +79,23 @@ class MsgpackReader {
       final type = _byte();
       if (type < 0x80 || type >= 0xE0) continue;
       if (type < 0x90) {
-        left += (type & 15) * 2;
+        left += _expectItems((type & 15) * 2);
       } else if (type < 0xA0) {
-        left += type & 15;
+        left += _expectItems(type & 15);
       } else if (type < 0xC0) {
-        at += type & 31;
+        _pass(type & 31);
       } else {
         switch (type) {
           case 0xC0 || 0xC2 || 0xC3:
             break;
           case 0xCC || 0xD0:
-            at++;
+            _pass(1);
           case 0xCD || 0xD1:
-            at += 2;
+            _pass(2);
           case 0xCA || 0xCE || 0xD2:
-            at += 4;
+            _pass(4);
           case 0xCB || 0xCF || 0xD3:
-            at += 8;
+            _pass(8);
           case 0xC4 || 0xD9:
             _pass(_byte());
           case 0xC5 || 0xDA:
@@ -96,43 +103,117 @@ class MsgpackReader {
           case 0xC6 || 0xDB:
             _pass(_u32());
           case 0xDC:
-            left += _u16();
+            left += _expectItems(_u16());
           case 0xDD:
-            left += _u32();
+            left += _expectItems(_u32());
           case 0xDE:
-            left += _u16() * 2;
+            left += _expectItems(_u16() * 2);
           case 0xDF:
-            left += _u32() * 2;
+            left += _expectItems(_u32() * 2);
           default:
             throw FormatException('Unknown MessagePack type $type');
         }
       }
+      if (left - 1 > _bytes.length - at) {
+        throw const FormatException('Truncated MessagePack data');
+      }
     }
   }
 
-  void _pass(int length) => at += length;
+  void _need(int length) {
+    if (length < 0 || length > _bytes.length - at) {
+      throw const FormatException('Truncated MessagePack data');
+    }
+  }
 
-  int _byte() => _bytes[at++];
-  int _u16() => _data.getUint16((at += 2) - 2);
-  int _u32() => _data.getUint32((at += 4) - 4);
+  int _expectItems(int count) {
+    if (count < 0 || count > _bytes.length - at) {
+      throw const FormatException('Truncated MessagePack data');
+    }
+    return count;
+  }
+
+  void _pass(int length) {
+    _need(length);
+    at += length;
+  }
+
+  int _byte() {
+    _need(1);
+    return _bytes[at++];
+  }
+
+  int _i8() {
+    _need(1);
+    return _data.getInt8(at++);
+  }
+
+  int _u16() {
+    _need(2);
+    return _data.getUint16((at += 2) - 2);
+  }
+
+  int _i16() {
+    _need(2);
+    return _data.getInt16((at += 2) - 2);
+  }
+
+  int _u32() {
+    _need(4);
+    return _data.getUint32((at += 4) - 4);
+  }
+
+  int _i32() {
+    _need(4);
+    return _data.getInt32((at += 4) - 4);
+  }
+
+  double _f32() {
+    _need(4);
+    return _data.getFloat32((at += 4) - 4);
+  }
+
+  double _f64() {
+    _need(8);
+    return _data.getFloat64((at += 8) - 8);
+  }
 
   Object _large() {
     final high = _u32(), low = _u32();
     return high < 0x200000 ? high * 0x100000000 + low : Hash64(high, low);
   }
 
-  Uint8List _binary(int length) => Uint8List.sublistView(_bytes, at, at += length);
+  Uint8List _binary(int length) {
+    _need(length);
+    return Uint8List.sublistView(_bytes, at, at += length);
+  }
+
   String _text(int length) => utf8.decode(_binary(length));
-  List<Object?> _list(int length) => [for (var i = 0; i < length; i++) read()];
+
+  List<Object?> _list(int length) {
+    _expectItems(length);
+    if (++_depth > _maxDepth) throw const FormatException('MessagePack nesting is too deep');
+    try {
+      return [for (var i = 0; i < length; i++) read()];
+    } finally {
+      _depth--;
+    }
+  }
 
   Map<Object?, Object?> _map(int length) {
-    final out = <Object?, Object?>{};
-    for (var i = 0; i < length; i++) {
-      final key = read();
-      // Arrays of numpy have names in bytes.
-      out[key is Uint8List ? latin1.decode(key) : key] = read();
+    _expectItems(length * 2);
+    if (++_depth > _maxDepth) throw const FormatException('MessagePack nesting is too deep');
+    try {
+      final out = <Object?, Object?>{};
+      for (var i = 0; i < length; i++) {
+        final key = read();
+        // Arrays of numpy have names in bytes.
+        out[key is Uint8List ? latin1.decode(key) : key] = read();
+      }
+      return out;
+    } finally {
+      _depth--;
     }
-    return out;
   }
 }
 
@@ -146,6 +227,9 @@ class MsgpackTable {
   MsgpackTable(this._bytes, int at) {
     final reader = MsgpackReader(_bytes, at);
     final count = reader.enterMap();
+    if (count < 0 || count * 2 > _bytes.length - reader.at) {
+      throw const FormatException('Truncated MessagePack data');
+    }
     var size = 16;
     while (size < count * 2) {
       size *= 2;

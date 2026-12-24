@@ -29,8 +29,9 @@ Future<Json> _prepare(Library library, Json a) async {
     throw UserError('This needs the model again. Try: folio get ${index.model}');
   }
   final clock = Stopwatch()..start();
-  await for (final _ in prepareMeaning(models, index)) {
-    if (clock.elapsed.inMinutes >= minutes) break;
+  await for (final done in prepareMeaning(models, index)) {
+    reportProgress(done, total: index.pieces.length);
+    if (isRequestCancelled() || clock.elapsed.inMinutes >= minutes) break;
   }
   return {'text': pack.info.id, 'done': index.done, 'of': index.pieces.length};
 }

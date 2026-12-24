@@ -2,9 +2,11 @@ import 'dart:typed_data';
 
 import 'fold.dart';
 import 'pack.dart';
+import 'similar.dart';
 import 'unicode.dart';
 import 'words.dart';
 
+part 'marks_prefixes.dart';
 part 'marks_quoted.dart';
 
 /// The marks that a script can leave out and a reader would add: vowel points
@@ -254,6 +256,34 @@ class Marker {
 
   static void _increase(Map<int, int> map, int key) => map[key] = (map[key] ?? 0) + 1;
 
+  /// For Hebrew, made when it is first needed after something was learnt.
+  _Prefixes? _prefixes;
+
+  /// A Hebrew word that was seen only without the letter for "and", "the" or
+  /// the like before it, or only with one.
+  MarkedWord? _restoreByPrefix(String original, List<_Letter> word, bool marked) {
+    final scores = {
+      for (final e in (_prefixes ??= _Prefixes(_ids, _readings)).readings(_keyOf(word)).entries)
+        if (_agrees(word, e.key.split(','))) e.key: e.value,
+    };
+    if (scores.isEmpty) return null;
+    final sorted = scores.entries.toList()
+      ..sort((a, b) {
+        final byScore = b.value.compareTo(a.value);
+        return byScore != 0 ? byScore : a.key.compareTo(b.key);
+      });
+    final found = [
+      for (final e in sorted) Reading(_write(word, e.key.split(','), grave: false), e.value),
+    ];
+    final text = found.first.text;
+    return MarkedWord(
+      original,
+      text,
+      marked && text == original ? Marking.kept : Marking.added,
+      found,
+    );
+  }
+
   static bool _noPause(String text, Match word, Match next) =>
       text.substring(word.end, next.start).trim().isEmpty;
 
@@ -345,6 +375,9 @@ class Marker {
     final marked = word.any((l) => l.marks.isNotEmpty);
     final readings = _readings[id];
     if (readings == null) {
+      if (_family == 'hebrew') {
+        if (_restoreByPrefix(original, word, marked) case final inferred?) return inferred;
+      }
       return MarkedWord(original, original, marked ? Marking.kept : Marking.unknown, const []);
     }
     int total(Iterable<int?> counts) => counts.fold(0, (sum, n) => sum + (n ?? 0));

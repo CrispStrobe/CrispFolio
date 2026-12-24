@@ -1,0 +1,337 @@
+part of '../commands.dart';
+
+final List<Command> _studyCommands = [
+  Command(
+    'align',
+    'align_translation',
+    'Works out which words of a translation render which words of its source, and stores the '
+        'links with the translation. If the two are divided differently, the sentences are matched '
+        'first, and a copy of the translation is stored that is divided like the source. The '
+        'order must be the same in both. A Bible takes about two minutes. Models make the links '
+        'better, but take about a minute for 10000 words.',
+    const [
+      Param('text', 'Id of the source', required: true),
+      Param('translation', 'Id of the translation', required: true),
+      Param(
+        'model',
+        'Id of a model that helps, such as links or links-ugarit, or none. Else the best that is '
+            'installed helps with texts of up to 50000 words, counted with the translation',
+      ),
+    ],
+    _align,
+    (r) =>
+        '${r['linked']} of ${r['words']} words of ${r['translation']} linked to ${r['text']}, '
+        '${r['doubtful']} of them in doubt'
+        '${r['matched_sentences'] == 'doubtful' ? '\nThe two texts do not fit each other well: many passages may be in the wrong place.' : ''}',
+    stores: true,
+  ),
+  Command(
+    'prepare',
+    'prepare_meaning_search',
+    'Prepares a text for the search by meaning. This can take long for a large text; what is done '
+        'is kept, and the next call goes on from there.',
+    const [
+      _text,
+      Param('minutes', 'How long to work at most', type: 'integer', fallback: 10),
+      _meaningModel,
+    ],
+    _prepare,
+    (r) => r['done'] == r['of']
+        ? '${r['text']} is ready for the search by meaning'
+        : '${r['done']} of ${r['of']} parts of ${r['text']} are ready. Call again to go on.',
+    stores: true,
+  ),
+  Command(
+    'meaning',
+    'search_by_meaning',
+    'Finds passages that mean something similar, also in other languages: a German sentence finds '
+        'its counterpart in a Latin, Greek or Arabic text. Works best with a whole sentence, or '
+        'with a passage of a text as the example (from and ref). The results are a guess of a '
+        'model, not evidence. For words, use a search. The texts must have been prepared.',
+    const [
+      Param('text', 'Ids of the texts to search in, with commas', required: true),
+      Param('query', 'A sentence in any language'),
+      Param('from', 'Instead of a query: the text the example is in'),
+      Param('ref', 'Instead of a query: the reference of the example'),
+      Param('limit', 'Most passages to show for each text', type: 'integer', fallback: 10),
+      _meaningModel,
+    ],
+    _meaning,
+    (r) => [
+      for (final t in _list(r, 'texts')) ...[
+        [
+          if (t['ready'] != null) '(only ${t['ready']} of the text is prepared)',
+          for (final h in _list(t, 'hits')) '${h['closeness']}  ${h['ref']}  ${h['text']}',
+          _credit(t),
+        ].join('\n'),
+      ],
+    ].join('\n\n'),
+  ),
+  Command(
+    'words',
+    'word_statistics',
+    'Counts words. With a query: how the matches are spread, in ten thousand words of each part, '
+        'and which words stand near them more often than elsewhere. Without: the words that '
+        'characterise the text, or a part of it, and the most frequent ones. Dictionary forms are '
+        'counted where the text has them. The weight says how surprising a number is: above 10.8 '
+        'it comes about by chance once in a thousand cases.',
+    const [
+      _text,
+      Param('query', 'What to look for, as in a search'),
+      Param('within', 'Only this part, compared with the rest of the text'),
+      Param('against', 'Ids of texts in the same language to compare with, with commas'),
+      Param('limit', 'Most words to show', type: 'integer', fallback: 25),
+    ],
+    _wordStatistics,
+    (r) {
+      String table(String heading, String key) => [
+        if (_list(r, key).isNotEmpty) heading,
+        for (final w in _list(r, key))
+          '  ${'${w['count']}'.padLeft(6)}  ${w['word']}${w['weight'] == null ? '' : '  (${w['expected']} expected, weight ${w['weight']})'}',
+      ].join('\n');
+      return [
+        if (r['matches'] != null) '${r['matches']} matches',
+        [
+          for (final p in _list(r, 'spread'))
+            '  ${'${p['matches']}'.padLeft(6)}  ${p['part']}  (${p['per_10000']} in 10,000 words)',
+        ].join('\n'),
+        table('Near them:', 'near'),
+        table('Characteristic:', 'characteristic'),
+        table('Most frequent:', 'frequent'),
+        _credit(r),
+      ].where((s) => s.isNotEmpty).join('\n\n');
+    },
+  ),
+  Command(
+    'names',
+    'list_names',
+    'Lists the persons, places and peoples that a text names, the most frequent first, with '
+        'places where each stands. Only for texts whose names have been found: the command '
+        'analyse does it, for Latin, German, English and French along with everything else, and '
+        'for Ancient Greek with the model names-grc. Then name: can be searched '
+        'too, such as name:place or "lemma:Ἀθῆναι&name:place". A program found the names, so '
+        'some are missing or of the wrong kind.',
+    const [
+      _text,
+      Param('kind', 'Only these: person, place, people or other'),
+      Param('within', 'Only in this part of the text'),
+      Param('limit', 'Most names to show', type: 'integer', fallback: 50),
+    ],
+    _names,
+    (r) => [
+      for (final n in _list(r, 'names'))
+        '${'${n['count']}'.padLeft(6)}  ${n['name']}  (${n['kind']})  '
+            '${(n['places']! as List).join('; ')}${n['more_places'] == true ? ' …' : ''}',
+      if (r['more'] != null) '… and ${r['more']} more names',
+      ?r['advice'],
+      _credit(r),
+    ].join('\n'),
+  ),
+  Command(
+    'lemmas',
+    'assign_lemmas',
+    'Finds the dictionary form of every word of a text and stores them with it, so that lemma: '
+        'searches, dictionaries, parallel passages and word links work with all forms of a word. '
+        'It learns from lists of word forms and analysed texts of the same language. About nine '
+        'words of ten come out right.',
+    const [_text],
+    _lemmas,
+    (r) =>
+        '${r['known']} of ${r['words']} words of ${r['text']} have a dictionary form now, '
+        'learnt from ${(r['learnt_from'] as List).join(', ')}'
+        '${r['better_with'] == null ? '' : '. More come out right with: folio get ${r['better_with']}'}',
+    stores: true,
+  ),
+  Command(
+    'analyse',
+    'analyse_words',
+    'Finds for every word of a text its class, its form, its dictionary form and what it depends '
+        'on in the sentence, with a model that runs on this computer, and stores that with the '
+        'text. Then pos:, morph:, lemma: and relation: can be searched, such as pos:verb, '
+        'morph:case=abl or relation:nsubj. What people have checked is not replaced. For Latin, '
+        'German, English and French it finds the names of persons, places and peoples, too; for '
+        'Ancient Greek the model names-grc does that instead. With `from`, '
+        'the analysis of another edition of the same work is taken over instead, such as that of '
+        'GLAUx for a text of Perseus.',
+    const [
+      _text,
+      Param('model', 'Id of the model; without it, the best one that is installed'),
+      Param('from', 'Id of an analysed edition of the same work'),
+    ],
+    _analyse,
+    (r) => r['from'] != null
+        ? '${r['same']} of ${r['words']} words of ${r['text']} have the analysis of ${r['from']} now'
+        : [
+            if (r['only_names'] != true)
+              '${r['words']} words of ${r['text']} analysed by a program, not checked.',
+            if (r['names'] != null)
+              '${r['names']} words of ${r['text']} are names, as a program says; not checked. '
+                  'See: folio names ${r['text']}.',
+            ?r['note'],
+            r['credit'],
+          ].join(' '),
+    stores: true,
+  ),
+  Command(
+    'meanings',
+    'add_meanings',
+    'Adds to a Greek New Testament or Hebrew Bible what each word means at its place, and its '
+        'semantic domain, from the installed UBS dictionary. Then sense: and domain: can be '
+        'searched, such as domain:trust or domain:speak,_talk.',
+    const [_text, Param('for', 'Language of the meanings: en, fr, es or pt', fallback: 'en')],
+    _meanings,
+    (r) =>
+        '${r['known']} of ${r['words']} words of ${r['text']} have a meaning now, from ${r['from']}',
+    stores: true,
+  ),
+  Command(
+    'parallels',
+    'find_parallel_passages',
+    'Finds unmarked quotations, borrowed phrases and parallel accounts: places that share uncommon '
+        'words close together, in any form and order. Compares a passage, a chapter or a whole text '
+        'with itself and the other installed texts of its language. A shared phrase may also be '
+        'chance or common usage: judge each place in its context.',
+    const [
+      _text,
+      Param('ref', 'Only this passage or chapter; without it, the whole text'),
+      Param('with', 'Ids of the texts to compare with, with commas'),
+      Param('limit', 'Most places to show', type: 'integer', fallback: 20),
+    ],
+    _parallels,
+    (r) => [
+      for (final p in _list(r, 'places'))
+        '${p['ref']}  ${p['text']}\n  = ${p['in']} ${p['other_ref']}  ${p['other_text']}\n    ${p['score']}: ${(p['shared'] as List).join(' ')}\n',
+      if (_list(r, 'places').isEmpty) 'Nothing found',
+      if (r['more'] case final n?) '… and $n more',
+    ].join('\n').trimRight(),
+  ),
+  Command(
+    'aids',
+    'list_reading_aids',
+    'Lists what there is to help with a text, by its language: dictionaries, dictionary forms, '
+        'meanings, printed translations, models for translation and for the search by meaning. '
+        'Says what is installed; `folio get <id>` downloads the others.',
+    const [_text, Param('for', 'Languages the reader knows, the best first', fallback: 'de,en')],
+    _aids,
+    (r) => [
+      for (final kind in {for (final a in _list(r, 'aids')) a['kind']}) ...[
+        '$kind:',
+        for (final a in _list(r, 'aids'))
+          if (a['kind'] == kind)
+            '  ${a['installed'] == true ? '✓' : ' '} ${'${a['id']}'.padRight(20)}  ${a['title']} (${a['megabytes']} MB, ${a['licence']})',
+      ],
+    ].join('\n'),
+  ),
+  Command(
+    'define',
+    'look_up_lexicon',
+    'Looks a word up in the installed dictionaries, by headword or Strong number (G3056, H430).',
+    const [
+      Param('word', 'Headword or Strong number', required: true),
+      Param('dictionary', 'Only this dictionary'),
+      Param('language', 'Only dictionaries of this language, such as la or grc'),
+    ],
+    _define,
+    (r) => [
+      for (final e in _list(r, 'entries'))
+        '${e['headword']} (${e['dictionary']}, ${e['ref']})\n${e['text']}\n[${e['licence']}] ${e['attribution']}\n',
+      if (_list(r, 'entries').isEmpty) 'Not found',
+    ].join('\n').trimRight(),
+  ),
+  Command(
+    'compare',
+    'compare_editions',
+    'Puts the same biblical passage from all installed editions side by side. Editions that '
+        'count a verse differently show the verse with the same text.',
+    const [_ref, _counted],
+    _compare,
+    (r) => [
+      for (final e in _list(r, 'editions')) '${e['id']}  ${e['text']}',
+      if (r['note'] != null) 'Note: ${r['note']}',
+    ].join('\n'),
+  ),
+  Command(
+    'notes',
+    'read_commentary',
+    'Shows the study notes that cover a biblical verse.',
+    const [_ref, _counted],
+    _notes,
+    (r) => [
+      for (final n in _list(r, 'notes'))
+        '${n['ref']}\n${n['text']}\n[${n['licence']}] ${n['attribution']}\n',
+      if (_list(r, 'notes').isEmpty) 'No notes',
+    ].join('\n').trimRight(),
+  ),
+  Command(
+    'quote',
+    'check_quotation',
+    'Finds where a quotation comes from and lists every word that differs from the text. '
+        'Use it to check quotations before relying on them.',
+    const [
+      Param('quote', 'The quotation', required: true),
+      Param('text', 'Only look in this text'),
+    ],
+    _quote,
+    (r) => r['found'] == false
+        ? 'Not found in the installed texts'
+        : [
+            '${r['ref']}: ${const {'exact': 'word for word', 'spelling': 'same words, other spelling', 'different': 'words differ'}[r['fidelity']]}'
+                ' (${r['same']} of ${r['words']} words)',
+            '${r['passage']}',
+            for (final d in _list(r, 'differences'))
+              if (r['fidelity'] == 'spelling' || d['spelling'] != true)
+                '  ${d['quoted'] == '' ? '(missing)' : d['quoted']} → ${d['text'] == '' ? '(not in the text)' : d['text']}',
+            if (r['fidelity'] == 'different')
+              if (_list(r, 'differences').where((d) => d['spelling'] == true).length case final n
+                  when n > 0)
+                '  $n more differ only in spelling',
+            _credit(r),
+          ].join('\n'),
+  ),
+  Command(
+    'manuscripts',
+    'manuscript_readings',
+    'Shows for a verse of the New Testament where the manuscripts differ, and which has what, '
+        'from the New Testament Virtual Manuscript Room in Münster. Covers '
+        'Matthew, Mark, Acts and Revelation so far. Needs the internet.',
+    const [
+      Param('ref', 'One verse, such as "Mk 1,1" or "ACT.4.5"', required: true),
+      Param('witnesses', 'Most witnesses to name for a reading', type: 'integer', fallback: 20),
+    ],
+    _manuscripts,
+    (r) => [
+      for (final p in _list(r, 'places')) ...[
+        '${p['after'] == null ? 'At the beginning' : 'After ${p['after']}'}:',
+        for (final e in _list(p, 'readings'))
+          '  ${e['label']}  ${switch (e['kind']) {
+            'missing' => '(not preserved)',
+            'unclear' => '(unclear: ${e['text']})',
+            _ when e['text'] == '' => '(left out)',
+            'spelling' => '${e['text']} (spelling)',
+            'slip' => '${e['text']} (slip)',
+            _ => e['text'],
+          }}\n      ${(e['witnesses'] as List).join(' ').replaceFirst('..', 'all others,')}${e['more'] == null ? '' : ' … and ${e['more']} more'}',
+      ],
+      if (_list(r, 'places').isEmpty) 'Nothing there. Covered so far: ${r['covered']}',
+      '[${r['source']}]',
+    ].join('\n'),
+    online: true,
+  ),
+  Command(
+    'woerterbuch',
+    'german_dictionary',
+    'Looks a headword up in the 48 dictionaries of Wörterbuchnetz (Trier), such as '
+        'DWB (Grimm), GWB (Goethe), Lexer or Adelung, and links to the articles. Needs the internet.',
+    const [
+      Param('word', 'Headword; * stands for any letters', required: true),
+      Param('dictionary', 'Short name of the dictionary', fallback: 'DWB'),
+    ],
+    _woerterbuch,
+    (r) => [
+      for (final e in _list(r, 'entries'))
+        '${e['headword']}${e['grammar'] == null ? '' : ' (${e['grammar']})'}, ${e['dictionary']} ${e['place'] ?? ''}\n  ${e['link']}',
+      if (_list(r, 'entries').isEmpty) 'Not found',
+    ].join('\n'),
+    online: true,
+  ),
+];
