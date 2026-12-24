@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -478,7 +479,7 @@ class Shelf extends ChangeNotifier
         if (has(id)) _open.put(id, Future.value(pack), pack.byteLength);
         return pack;
       } finally {
-        _opening.remove(id);
+        unawaited(_opening.remove(id));
       }
     }();
   }

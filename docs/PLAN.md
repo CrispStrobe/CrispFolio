@@ -88,12 +88,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **IMP-12, Scoped localisation and pluralisation**: replace global mutable `appLanguage` and
       the full-Element-tree rebuild walk in `app/lib/main.dart` with an `InheritedWidget` /
       `LocalizationsDelegate` and proper pluralisation helpers.
-    - **IMP-13, Repo metadata, app CI formatting, and stricter app lints** (claimed): switch GitHub
-      default branch to `main`, populate repo description/homepage/topics, add `app/` formatting
-      check to `.github/workflows/ci.yml`, enable `strict-inference`, `cancel_subscriptions`,
-      `close_sinks`, and `unawaited_futures` in `app/analysis_options.yaml`, and add a manual/tag
-      GitHub Actions release workflow for web deployment and CLI binaries.
-    - **IMP-14, Storage write serialisation, URL/entity safety, and export escaping**: serialise
+    - **IMP-14, Storage write serialisation, URL/entity safety, and export escaping** (claimed): serialise
       concurrent per-key writes in `app/lib/data/storage_io.dart` and persist `SettingsPage` text
       size on `onChangeEnd`; percent-encode individual path segments in `_woerterbuch` and
       bounds-check Unicode scalar values in `_plain` (`commands/reference.dart`); quote YAML

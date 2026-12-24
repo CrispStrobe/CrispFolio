@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-13, Repo metadata, app CI formatting, and stricter app lints**: switched GitHub default
+  branch to `main` and populated repo description, homepage, and topics; added `app/` formatting
+  check to `.github/workflows/ci.yml`; enabled `strict-inference`, `cancel_subscriptions`,
+  `close_sinks`, and `unawaited_futures` in `app/analysis_options.yaml` (fixing `shelf.dart`);
+  added `.github/workflows/release.yml` for `gh-pages` web deployment and cross-platform CLI
+  release binaries.
 - **IMP-07, Per-collection deferred work indices**: converted `folio_import/lib/src/works/works.dart`
   (and `tool/generate_works.py`) to per-collection `deferred` imports so each collection's work
   index loads on demand instead of pulling the entire ~1.7 MB catalogue as one chunk.
