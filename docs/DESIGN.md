@@ -101,8 +101,12 @@ against 82 %. It gives other hints, though, and knows no other language.
   of the same author first, and from the lemmas of the source, such as those of GLAUx.
   `folio_tools/tool/word_links.dart` compares the links with those people made for Ugarit.
   Its error rate (0 % is perfect) with sentences and lemmas is 31 % for the Iliad (146
-  sentences) and 39 % for the Cyropaedia (39), and with other dialogues as well 47 % for the
-  Crito (22). For fragments of historians with Latin it is 25 % (26 sentences of four works).
+  sentences) and 38 % for the Cyropaedia (39), and with other dialogues as well 41 % for the
+  Crito (22). For fragments of historians with Latin it is 23 % (26 sentences of four works).
+  Frequent small words such as δέ used to draw rare words to them. Two things help: the last
+  round of learning distrusts pairs that were seen once, and fewer words are expected to have
+  no counterpart. Other ways of choosing links from what was learnt (grow-diag and its like),
+  and rules for phrases that keep standing together, changed less than one point and are not in.
 - Reading views: `alignedLines` divides a passage and its translation into sentences that belong
   together, when they are shown and without preparation. It goes by linked words, else by names,
   numbers and lengths. With whole chapters as passages and the verse numbers hidden (Mark, John,

@@ -13,8 +13,7 @@ Open tasks only.
 4. **App languages**: titles and editions in our catalogue are still English in the German app.
    A third language needs a file like `app/lib/words/german.dart`.
 6. **Translations**: compare services and models on texts with a printed translation, with the
-   checks for doubts as measure; link words from phrases, not only from single words
-   (`folio_tools/tool/word_links.dart` measures the links).
+   checks for doubts as measure.
    Word documents: translate the text of footnotes as well.
 7. **Search by meaning**: finished directions for the public domain Bibles as a download,
    since a Bible takes 15 to 40 minutes on a computer. Better results for topics of one or
