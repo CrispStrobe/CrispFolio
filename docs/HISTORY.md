@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **App languages, French (`fr`)**: added French (`Français`) as the third UI language across
+  `app/lib/words/{french.dart,french_messages.dart,french_titles.dart}` (100 % parity for UI
+  strings, package error/status messages, catalogue titles, and grammatical terminology),
+  generalised `app/lib/words/words.dart` to table-driven language dispatch with French number
+  formatting (`\u202F` thousands separator, comma decimal), added French biblical book names,
+  reference formatting (`Jean 1,1–18`), and input aliases in `packages/folio_core/lib/src/refs.dart`,
+  included `shelf.activeLanguage` in offered catalogue dictionaries on `LibraryPage`, and extended
+  `words_test.dart`, `language_test.dart`, and `core_test.dart` to verify full German and French
+  parity.
 - **FD-5b, Arabic case endings in the app**: added persistent `Shelf.showCaseEndings` setting
   (`settings.json`), `Case endings` (`Kasusendungen`) `FilterChip` in the reader options bar for
   vocalised Arabic texts (leaving Persian/Urdu/Ottoman untouched via `hasCaseEndings`), wired

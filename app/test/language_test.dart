@@ -62,18 +62,24 @@ void main() {
     final english = _texts(tester);
     expect(english, containsAll(['Settings', 'Find a work in the collections', 'Choose files']));
 
-    shelf.language = 'de';
-    shelf.speak();
     addTearDown(() => appLanguage = 'en');
-    await tester.pumpAndSettle();
-    final shown = _texts(tester);
     void rebuild(Element e) {
       e.markNeedsBuild();
       e.visitChildren(rebuild);
     }
 
-    rebuild(tester.binding.rootElement!);
-    await tester.pumpAndSettle();
-    expect(shown.difference(_texts(tester)), isEmpty);
+    for (final lang in ['de', 'fr']) {
+      shelf.language = lang;
+      shelf.speak();
+      await tester.pumpAndSettle();
+      final shown = _texts(tester);
+      rebuild(tester.binding.rootElement!);
+      await tester.pumpAndSettle();
+      expect(shown.difference(_texts(tester)), isEmpty, reason: lang);
+    }
+    expect(
+      _texts(tester),
+      containsAll(['Paramètres', 'Trouver une œuvre dans les collections', 'Choisir des fichiers']),
+    );
   });
 }
