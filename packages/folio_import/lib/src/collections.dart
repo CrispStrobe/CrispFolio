@@ -9,11 +9,11 @@ import 'epidoc.dart';
 import 'fragments.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
+import 'ocr.dart';
 import 'report.dart';
 import 'scta.dart';
 import 'sefaria.dart';
 import 'tei.dart';
-import 'tustep.dart';
 import 'treebanks.dart';
 import 'web_texts.dart';
 import 'works/works.dart' as index;
@@ -533,7 +533,7 @@ final List<Collection> collections = [
           info,
         );
       }
-      return importPlain(
+      return importOcr(
         await fetch(
           Uri.parse(
             'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
@@ -560,7 +560,7 @@ final List<Collection> collections = [
       'BKV texts are converted from the BKV EPUB; BKV asks users to cite the source.',
       'OCR transcriptions and older translations: quality varies and the text is not proofread.',
     ],
-    build: (info, work, fetch) async => importPlain(
+    build: (info, work, fetch) async => importOcr(
       await fetch(
         Uri.parse(
           'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',

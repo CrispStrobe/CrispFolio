@@ -128,7 +128,8 @@ Per-item dates, evidence links, verdicts and source hashes are in `tool/hf_clear
 [`cstr/crispfolio-sources`](https://huggingface.co/datasets/cstr/crispfolio-sources)
 (published 2026-12-24; 37 mirrored files, about 78 MB). The app exposes the Bonaventure and other
 cleared texts through the `bonaventure` (24 works) and `public-domain` (14 works) collections, plus
-the separate `scta` collection (213 works). A build with `--dart-define=FOLIO_STORE_BUILD=true`
+the separate `scta` collection (213 works). Their readers use `importOcr`, which removes the known
+Archive.org/Google digitisation boilerplate while preserving the printed OCR text and its warnings. A build with `--dart-define=FOLIO_STORE_BUILD=true`
 omits every CC BY-NC or share-alike pack from the catalogue, collections and reading aids.
 
 Not cleared or not open: Open Greek Corpus (81.9M tokens, layer licences to check),
