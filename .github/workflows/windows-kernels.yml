@@ -1,0 +1,56 @@
+# Temporary: builds ggml's VNNI kernels with MSVC. Not for main.
+name: Windows kernels
+on:
+  push:
+    branches: [claude/inspiring-keller-2jkkp9]
+permissions:
+  contents: read
+jobs:
+  msvc:
+    name: ${{ matrix.os }} ${{ matrix.arch }} ${{ matrix.try }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+        arch: [baseline, arch512]
+        try: [1, 2]
+    defaults:
+      run:
+        working-directory: .github/windows-kernels
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: CrispStrobe/ggml
+          ref: 0864d34cab5d91ca1797a1401fd0bf1bbea2fcb1
+          path: .github/windows-kernels/ggml
+      - name: CPU
+        shell: pwsh
+        run: (Get-CimInstance Win32_Processor).Name
+      - name: Use /arch:AVX512, for comparison
+        if: matrix.arch == 'arch512'
+        shell: bash
+        run: sed -i 's#GGML_REPACK_AVX512VNNI_FLAGS /D__AVX512F__ .*)#GGML_REPACK_AVX512VNNI_FLAGS /arch:AVX512 /D__AVX512VNNI__)#' ggml/src/ggml-cpu/CMakeLists.txt && grep -n "AVX512VNNI_FLAGS /" ggml/src/ggml-cpu/CMakeLists.txt
+      - name: Configure
+        run: cmake -S . -B build -A x64 -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DBUILD_SHARED_LIBS=OFF -DGGML_BUILD_TESTS=OFF -DGGML_BUILD_EXAMPLES=OFF
+      - name: Build
+        run: cmake --build build --config Release -j 4
+      - name: Objects
+        shell: pwsh
+        run: ./objects.ps1
+      - name: Tests and speed at every level
+        shell: bash
+        run: |
+          rc=0
+          for level in 2 1 0; do
+            export GGML_REPACK_X86_LEVEL=$level
+            echo "== level $level"
+            for t in test-extra-buft-mul-mat test-flash-attn-cpu; do
+              "$(find build -name $t.exe | head -1)" > out.txt 2>&1 || { rc=1; echo "FAILED $t"; }
+              tail -3 out.txt
+            done
+            "$(find build -name speed.exe | head -1)" 1 | grep "K768.*T64"
+          done
+          exit $rc
