@@ -129,7 +129,7 @@ Json _wordByWord(Pack pack, Iterable<int> passages, Pack? translation) => {
         ],
         if (translation != null)
           'translation': [
-            for (final q in alongside(pack, p, translation)) translation.passageText(q),
+            for (final s in partBeside(pack, p, translation)) stretchText(translation, s),
           ].join(' '),
       },
   ],

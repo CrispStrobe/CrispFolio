@@ -425,7 +425,9 @@ class TextMatcher {
     for (var i = 0; i < _from.length;) {
       final p = source.passageOf(_from[i].from);
       var end = i;
-      while (end < _from.length && source.passageOf(_from[end].from) == p) {
+      // Passages that the translation has as one are looked for together.
+      final lastPart = partsBeside(source, p, translation)?.last ?? p;
+      while (end < _from.length && source.passageOf(_from[end].from) <= lastPart) {
         end++;
       }
       final there = alongside(source, p, translation);

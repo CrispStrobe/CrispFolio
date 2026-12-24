@@ -121,6 +121,9 @@ against 82 %. It gives other hints, though, and knows no other language.
   words first hardly changes this; it serves to show what only one text has. With every 40th section
   taken out of the source, 59 to 95 % of its translation stands alone, and 0.1 to 0.9 % of the rest
   does so wrongly (six pairs).
+  Many translations are divided less finely than their source (Caesar 5.47 for 5.47.1 to 5.47.4).
+  `alongside` then gives the larger passage; the parts are divided together, and each shows only what
+  renders it.
   `onlyBeside` finds passages that only the translation has, so that none is left out silently. The
   app, `folio read --with`, `read_passage` in MCP and the export use the same two functions.
 - `fillDocx` puts a translation into the Word document that a text was imported from. It finds

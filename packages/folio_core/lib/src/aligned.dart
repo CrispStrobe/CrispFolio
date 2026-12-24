@@ -29,25 +29,94 @@ class AlignedLine {
 /// 1993). The order must be the
 /// same in both. Without [other], every sentence stands alone.
 List<AlignedLine> alignedLines(Pack pack, int passage, [Pack? other]) {
-  final there = other == null ? const <int>[] : alongside(pack, passage, other);
+  final parts = other == null ? null : partsBeside(pack, passage, other);
+  if (parts == null) {
+    return _align(
+      pack,
+      [passage],
+      other,
+      other == null ? const [] : alongside(pack, passage, other),
+    );
+  }
+  // The other text has all of these as one passage. They are divided together,
+  // and each shows its own part.
+  final known = _divided[other!];
+  final Map<int, List<AlignedLine>> lines;
+  if (known != null && identical(known.pack, pack) && known.first == parts.first) {
+    lines = known.lines;
+  } else {
+    lines = _byPassage(pack, parts, _align(pack, parts, other, alongside(pack, passage, other)));
+    _divided[other] = (pack: pack, first: parts.first, lines: lines);
+  }
+  return lines[passage] ?? const [];
+}
+
+/// What was divided last, as the parts are shown one after the other.
+final _divided = Expando<({Pack pack, int first, Map<int, List<AlignedLine>> lines})>();
+
+/// Gives each line to its passage. If it extends over several, the one with
+/// most of it gets the translation.
+Map<int, List<AlignedLine>> _byPassage(Pack pack, List<int> passages, List<AlignedLine> lines) {
+  final out = {for (final p in passages) p: <AlignedLine>[]};
+  var last = passages.first;
+  for (final line in lines) {
+    final source = line.source;
+    if (source == null) {
+      out[last]!.add(line);
+      continue;
+    }
+    final pieces = [
+      for (final p in passages)
+        if (math.max(source.from, pack.start(p)) < math.min(source.to, pack.end(p)))
+          (
+            p: p,
+            s: (from: math.max(source.from, pack.start(p)), to: math.min(source.to, pack.end(p))),
+          ),
+    ];
+    final most = pieces.reduce((a, b) => _letters(pack, b.s) > _letters(pack, a.s) ? b : a);
+    for (final piece in pieces) {
+      out[piece.p]!.add(AlignedLine(piece.s, piece == most ? line.other : const []));
+    }
+    last = pieces.last.p;
+  }
+  return out;
+}
+
+/// The part of [other] that renders [passage] as a whole.
+List<Stretch> partBeside(Pack pack, int passage, Pack other) =>
+    partsBeside(pack, passage, other) == null
+    ? [
+        for (final q in alongside(pack, passage, other))
+          if (other.end(q) > other.start(q)) (from: other.start(q), to: other.end(q)),
+      ]
+    : _joined([for (final l in alignedLines(pack, passage, other)) ...l.other]);
+
+/// The passages of [other] that begin with [passage], for their headings.
+List<int> beginningBeside(Pack pack, int passage, Pack other) {
+  final parts = partsBeside(pack, passage, other);
+  return parts == null || parts.first == passage ? alongside(pack, passage, other) : const [];
+}
+
+List<AlignedLine> _align(Pack pack, List<int> passages, Pack? other, List<int> there) {
   final whole = [
     for (final q in there)
       if (other!.end(q) > other.start(q)) (from: other.start(q), to: other.end(q)),
   ];
-  final Stretch? mine = pack.end(passage) > pack.start(passage)
-      ? (from: pack.start(passage), to: pack.end(passage))
-      : null;
-  if (mine == null) return [if (whole.isNotEmpty) AlignedLine(null, whole)];
+  final mine = [
+    for (final p in passages)
+      if (pack.end(p) > pack.start(p)) (from: pack.start(p), to: pack.end(p)),
+  ];
+  if (mine.isEmpty) return [if (whole.isNotEmpty) AlignedLine(null, whole)];
 
   // Verses are lines only if both editions print them.
   final verse =
-      _verse(pack, mine) &&
+      mine.any((s) => _verse(pack, s)) &&
       (other == null || whole.isNotEmpty && whole.every((s) => _verse(other, s)));
-  final a = _sentences(pack, mine, verse: verse);
+  final a = [for (final s in mine) ..._sentences(pack, s, verse: verse)];
   if (other == null || whole.isEmpty) return [for (final s in a) AlignedLine(s, const [])];
   final b = [for (final s in whole) ..._sentences(other, s, verse: verse)];
   if (a.length == 1 || b.length == 1 || a.length * b.length > 400000) {
-    return [AlignedLine(mine, whole)];
+    return [AlignedLine((from: mine.first.from, to: mine.last.to), whole)];
   }
 
   // Which sentences share words that are linked, or names and numbers, and how
@@ -61,8 +130,10 @@ List<AlignedLine> alignedLines(Pack pack, int passage, [Pack? other]) {
   final isLinked = linked(pack, other);
   if (isLinked) {
     final ofA = _places(a), ofB = _places(b);
-    for (final l in linksOf(pack, passage, other)) {
-      if ((ofA[l.source], ofB[l.word]) case (final i?, final j?)) share(i, j, l.sure ? 1 : 0.5);
+    for (final p in passages) {
+      for (final l in linksOf(pack, p, other)) {
+        if ((ofA[l.source], ofB[l.word]) case (final i?, final j?)) share(i, j, l.sure ? 1 : 0.5);
+      }
     }
   } else {
     final here = _keys(pack, a), there = _keys(other, b);
@@ -104,12 +175,14 @@ List<AlignedLine> alignedLines(Pack pack, int passage, [Pack? other]) {
   bool near(int q, int to) => _section(other.refs[q]) == _section(other.refs[to]);
   final before = <int>[], after = <int>[];
   final first = here.reduce(math.min), last = here.reduce(math.max);
+  // Several passages may render the first one. The first of them shows the rest.
+  final parts = partsBeside(pack, passage, other);
   var q = first - 1;
   for (; q >= 0 && near(q, first) && missing(q); q--) {
     before.insert(0, q);
   }
   // What follows another passage of the section stands there.
-  if (q >= 0 && near(q, first)) before.clear();
+  if (q >= 0 && near(q, first) || parts != null && parts.first != passage) before.clear();
   // Several passages may render the last one. The last of them shows the rest.
   final back = alongside(other, last, pack);
   if (back.isEmpty || back.last == passage) {
