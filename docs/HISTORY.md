@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **TUSTEP non-Latin scripts and footnotes**: fixed two-character combined marks after `%` in
+  Arabic and Greek (such as shadda + kasra `%>//` and `%>""`, Greek `%)/..`), isolated script state
+  inside inline footnotes, apparatus, and margin notes (`TustepDecoder.decodeIsolated`) so notes
+  inside `#G+`/`#H+`/`#A+`/`#T+`/`#Y+` neither inherit nor leak script switches, fixed even-caret
+  escaping (`^^@F+`) and hyphenation after combining marks, and added Greek, Hebrew, Arabic,
+  Coptic, Syriac, and multi-line footnote tests in `packages/folio_import/test/tustep_test.dart`.
 - **FH-0, Medieval HTR benchmark harness**: added `tool/htr_benchmark.py` with stdlib ALTO v4 /
   PAGE XML ground-truth extraction, IIIF Presentation v2/v3 folio fetcher (`manuscripta.at`
   support), leakage-aware Split A (ÖNB Cod. 4135 & 4680, Zenodo `14524944`) vs held-out Split B
