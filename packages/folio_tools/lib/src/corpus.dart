@@ -65,11 +65,14 @@ Map<String, Map<String, String>> readManifest(String table) {
 
 String _path(String name) => name.replaceAll(r'\', '/').replaceFirst(RegExp(r'^\./'), '');
 
+/// Maximum total uncompressed bytes accepted when unpacking an archive.
+const _maxArchiveBytes = 512 * 1024 * 1024;
+
 /// Unpacks archives that hold several files. Word documents and EPUBs stay.
 /// The files of a dictionary for StarDict or of a SWORD module become one, named
 /// after its `.ifo` or `.conf`.
-Iterable<UserFile> unzipped(Iterable<UserFile> files) {
-  final all = [for (final f in files) ..._parts(f)];
+Iterable<UserFile> unzipped(Iterable<UserFile> files, {int maxBytes = _maxArchiveBytes}) {
+  final all = [for (final f in files) ..._parts(f, maxBytes: maxBytes)];
   final done = <UserFile>{}, out = <UserFile>[];
   for (final f in all) {
     final belongs = belongingTo(f);
@@ -126,26 +129,38 @@ String? _starDictStem(String name) => RegExp(
   caseSensitive: false,
 ).firstMatch(_path(name))?[1];
 
-Iterable<UserFile> _parts(UserFile f) sync* {
+Iterable<UserFile> _parts(UserFile f, {int maxBytes = _maxArchiveBytes}) sync* {
   final Archive archive;
   if (_isZip(f.bytes)) {
-    if (_zipFormat(f) != null) {
+    archive = ZipDecoder().decodeBytes(f.bytes);
+    if (_zipFormat(archive) != null) {
       yield f;
       return;
     }
-    archive = ZipDecoder().decodeBytes(f.bytes);
   } else {
     final tar = _tar(f);
     if (tar == null) {
       yield f;
       return;
     }
+    if (tar.length > maxBytes) {
+      throw UserError('${f.name} is too large to unpack');
+    }
     archive = TarDecoder().decodeBytes(tar);
   }
+  var total = 0;
   for (final part in archive) {
     final name = part.name.split('/').last;
     if (!part.isFile || name.startsWith('.') || part.name.startsWith('__MACOSX/')) continue;
-    yield (name: part.name, bytes: Uint8List.fromList(part.content as List<int>));
+    if (part.size > maxBytes - total) {
+      throw UserError('${f.name} is too large to unpack');
+    }
+    final content = part.content as List<int>;
+    total += content.length;
+    if (total > maxBytes) {
+      throw UserError('${f.name} is too large to unpack');
+    }
+    yield (name: part.name, bytes: Uint8List.fromList(content));
   }
 }
 
@@ -166,8 +181,8 @@ List<int>? _tar(UserFile f) {
 
 bool _isZip(List<int> bytes) => bytes.length > 4 && bytes[0] == 0x50 && bytes[1] == 0x4B;
 
-String? _zipFormat(UserFile f) {
-  final names = {for (final p in ZipDecoder().decodeBytes(f.bytes)) p.name};
+String? _zipFormat(Archive archive) {
+  final names = {for (final p in archive) p.name};
   if (names.contains('word/document.xml')) return 'docx';
   // What [unzipped] has put together lies in no folder.
   if (names.every((n) => !n.contains('/'))) {
@@ -180,7 +195,8 @@ String? _zipFormat(UserFile f) {
 /// The format of a file, by its content and its name.
 String formatOf(UserFile f) {
   if (_isZip(f.bytes)) {
-    return _zipFormat(f) ?? (throw UserError('${f.name} is an archive of a kind we do not know'));
+    return _zipFormat(ZipDecoder().decodeBytes(f.bytes)) ??
+        (throw UserError('${f.name} is an archive of a kind we do not know'));
   }
   if (f.bytes.length > 4 && ascii.decode(f.bytes.sublist(0, 4), allowInvalid: true) == '%PDF') {
     throw UserError(

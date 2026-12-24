@@ -307,16 +307,23 @@ class Pack {
     return low;
   }
 
+  late final Map<String, List<int>> _prefixIndex = () {
+    final out = <String, List<int>>{};
+    for (var i = 0; i < refs.length; i++) {
+      final r = refs[i];
+      for (var dot = r.indexOf('.'); dot >= 0; dot = r.indexOf('.', dot + 1)) {
+        out.putIfAbsent(r.substring(0, dot), () => []).add(i);
+      }
+    }
+    return out;
+  }();
+
   /// Passages named by [ref]: itself, or everything below it, so `MRK.1`
   /// gives a chapter. Empty if there is none.
   List<int> find(String ref) {
     final exact = _refIndex[ref];
     if (exact != null) return [exact];
-    final prefix = '$ref.';
-    return [
-      for (var i = 0; i < refs.length; i++)
-        if (refs[i].startsWith(prefix)) i,
-    ];
+    return _prefixIndex[ref] ?? const [];
   }
 
   /// Passages for a reference as a reader writes it, ranges included:
@@ -454,12 +461,13 @@ class Pack {
 
   /// The page [token] is on, if the source marks pages.
   String? page(int token) {
-    String? page;
-    for (final a in _pages) {
-      if (a.start > token) break;
-      page = a.data['n'];
+    if (_pages.isEmpty || _pages.first.start > token) return null;
+    var low = 0, high = _pages.length - 1;
+    while (low < high) {
+      final mid = (low + high + 1) >> 1;
+      _pages[mid].start <= token ? low = mid : high = mid - 1;
     }
-    return page;
+    return _pages[low].data['n'];
   }
 
   late final List<Annotation> _pages = [

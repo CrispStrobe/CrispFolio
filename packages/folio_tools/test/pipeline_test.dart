@@ -757,5 +757,15 @@ void main() {
         expect(page, allOf(contains('Primum'), contains('Das erste')));
       }
     });
+
+    test('unzipped rejects archives exceeding the uncompressed size cap', () {
+      final archive = Archive()..addFile(ArchiveFile.bytes('big.txt', utf8.encode('a' * 2048)));
+      final zip = Uint8List.fromList(ZipEncoder().encodeBytes(archive));
+      expect(
+        () => unzipped([(name: 'bundle.zip', bytes: zip)], maxBytes: 1024),
+        throwsA(isA<UserError>()),
+      );
+      expect(unzipped([(name: 'bundle.zip', bytes: zip)], maxBytes: 4096), hasLength(1));
+    });
   });
 }

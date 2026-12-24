@@ -74,14 +74,10 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       The models that exist fail on the Bible: 58 % of the words right, where the texts we
       have give 66 %.
 23. **Codebase improvements** (one lane at a time, each a branch of its own, merged to `main`):
-    - **IMP-03, Native FFI lifecycle and safety**: keep persistent worker isolates with open native
+    - **IMP-03, Native FFI lifecycle and safety** (claimed): keep persistent worker isolates with open native
       sessions in `NativeTranslator` and `NativeEncoder` instead of reloading models on every call,
       prevent native memory leaks on stream cancellation, pass `onError` in `NativeTranslator`, and
       add null-pointer checks in `native/crispasr/translate.cpp`.
-    - **IMP-04, Pack and archive performance** (claimed): avoid decoding zip archives twice and cap
-      decompression size in `CorpusImport`; avoid redundant `PackBuilder.from(pack).build()`
-      round-trips in `commands/meaning.dart`; binary-search `Pack.page()` and index prefix lookups
-      in `Pack.find()`.
     - **IMP-05, Bounded Pack LRU cache**: add a byte-budgeted LRU cache to `FolderLibrary._open`
       and `Shelf._open` and avoid retaining packs during `search all` to prevent OOM on phones and
       browsers.

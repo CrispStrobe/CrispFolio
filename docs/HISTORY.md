@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-04, Pack and archive performance**: binary-searched `Pack.page()` and indexed prefix
+  lookups in `Pack.find()`; decoded zip archives once and enforced a 512 MB uncompressed size cap
+  in `CorpusImport`; removed redundant `PackBuilder.from(pack).build()` serialization round-trips
+  in `_lemmas`, `_analyse`, and `_meanings`.
 - **IMP-02, CI gates and lints**: added `--app`/`--require-app` to `tool/licence_check.dart` and
   wired it into the CI `app` job so app dependencies are no longer skipped; added formatting,
   Chrome browser tests (`folio_core`, `folio_translate`), and web/worker build checks to

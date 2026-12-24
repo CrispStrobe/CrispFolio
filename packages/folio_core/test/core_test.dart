@@ -97,6 +97,34 @@ void main() {
       expect(p.find('9'), isEmpty);
     });
 
+    test('page lookup uses binary search and handles edge positions', () {
+      final b = PackBuilder(info('en'))..passage('GEN.1.1');
+      for (var i = 0; i < 6; i++) {
+        b.token('w$i');
+      }
+      b
+        ..passage('GEN.1.2')
+        ..token('w6')
+        ..passage('GEN.2.1')
+        ..token('w7');
+      b.annotations.addAll([
+        Annotation('page', 2, 2, {'n': '10'}),
+        Annotation('page', 2, 2, {'n': '10b'}),
+        Annotation('page', 5, 5, {'n': '11'}),
+      ]);
+      final p = Pack.open(b.build());
+      expect(p.page(0), isNull);
+      expect(p.page(1), isNull);
+      expect(p.page(2), '10b');
+      expect(p.page(4), '10b');
+      expect(p.page(5), '11');
+      expect(p.page(7), '11');
+      expect(p.find('GEN'), [0, 1, 2]);
+      expect(p.find('GEN.1'), [0, 1]);
+      expect(p.find('GEN.1.2'), [1]);
+      expect(p.find('EXO'), isEmpty);
+    });
+
     test('punctuation can stand right after a word', () {
       final b = PackBuilder(info('en'))..passage('1');
       b.token('word');
