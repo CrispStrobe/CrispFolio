@@ -1,15 +1,22 @@
 import 'fold.dart';
+import 'marks_layer.dart';
 import 'unicode.dart';
 
 /// Latin letters for [text], or null for languages without a rule. Greek
 /// follows the scholarly convention (Library of Congress), Arabic and Persian
 /// that of the Deutsche Morgenländische Gesellschaft. Arabic without vowel
-/// signs gives only its consonants and long vowels.
-String? transliterate(String text, String language) => switch (familyOf(language)) {
-  'greek' when language != 'cop' => _greek(text),
-  'arabic' => _arabic(text, persian: const {'fa', 'fas', 'per'}.contains(language)),
-  _ => null,
-};
+/// signs gives only its consonants and long vowels. When [caseEndings] is false
+/// for Arabic, final case and mood vowels are left out.
+String? transliterate(String text, String language, {bool caseEndings = true}) =>
+    switch (familyOf(language)) {
+      'greek' when language != 'cop' => _greek(text),
+      'arabic' => () {
+        final persian = const {'fa', 'fas', 'per'}.contains(language);
+        final input = !caseEndings && !persian ? withoutArabicCaseEndings(text) : text;
+        return _arabic(input, persian: persian);
+      }(),
+      _ => null,
+    };
 
 const _greekLetters = {
   'α': 'a', 'β': 'b', 'γ': 'g', 'δ': 'd', 'ε': 'e', 'ζ': 'z', 'η': 'ē', 'θ': 'th', //

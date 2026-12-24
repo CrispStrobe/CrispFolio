@@ -56,6 +56,8 @@ typedef _Row = ({
 /// With one text beside it, rows can be [sentences] that belong together
 /// instead of whole passages. [layout] is for documents to read or print. With
 /// [marks], the words of [pack] have the points or accents that were added.
+/// When [caseEndings] is false on an Arabic text, final case and mood vowels
+/// are left out.
 Uint8List exportText(
   Pack pack,
   String format, {
@@ -64,6 +66,7 @@ Uint8List exportText(
   ExportLayout layout = ExportLayout.columns,
   bool sentences = false,
   bool marks = false,
+  bool caseEndings = true,
 }) {
   final document = const {'docx', 'html', 'markdown', 'text'}.contains(format);
   final byWord = document && layout == ExportLayout.words;
@@ -75,8 +78,10 @@ Uint8List exportText(
   List<List<String>> wordsIn(List<InterlinearUnit> units) => [
     for (final u in units)
       [
-        marks ? markedText(pack, u.from, u.to).trim() : u.text(pack).trim(),
-        u.transliteration(pack, marks: marks) ?? '',
+        marks || (!caseEndings && familyOf(pack.info.language) == 'arabic')
+            ? markedText(pack, u.from, u.to, marks: marks, caseEndings: caseEndings).trim()
+            : u.text(pack).trim(),
+        u.transliteration(pack, marks: marks, caseEndings: caseEndings) ?? '',
         (u.gloss(pack) ?? '').replaceAll('.', ' '),
         if (linkedOne != null) u.translationText(linkedOne) else '',
       ],
@@ -119,7 +124,9 @@ Uint8List exportText(
         yield (
           ref: pack.refs[p],
           head: head,
-          pieces: s == null ? const [] : _pieces(pack, p, s, marks: marks),
+          pieces: s == null
+              ? const []
+              : _pieces(pack, p, s, marks: marks, caseEndings: caseEndings),
           others: [
             [for (final o in l.other) stretchText(one, o)].join(' '),
           ],
@@ -130,7 +137,13 @@ Uint8List exportText(
       yield (
         ref: pack.refs[p],
         head: head,
-        pieces: _pieces(pack, p, (from: pack.start(p), to: pack.end(p)), marks: marks),
+        pieces: _pieces(
+          pack,
+          p,
+          (from: pack.start(p), to: pack.end(p)),
+          marks: marks,
+          caseEndings: caseEndings,
+        ),
         others: [
           for (final other in beside)
             partBeside(pack, p, other).map((s) => stretchText(other, s)).join(' ').trim(),
@@ -176,7 +189,13 @@ String _title(Pack pack, int passage) => [
 ].join(' ');
 
 /// The words of [part] of a passage, divided at its notes.
-List<_Piece> _pieces(Pack pack, int passage, Stretch part, {required bool marks}) {
+List<_Piece> _pieces(
+  Pack pack,
+  int passage,
+  Stretch part, {
+  required bool marks,
+  required bool caseEndings,
+}) {
   final start = pack.start(passage), end = pack.end(passage);
   final notes = [
     for (final a in pack.annotationsOf(passage))
@@ -188,7 +207,7 @@ List<_Piece> _pieces(Pack pack, int passage, Stretch part, {required bool marks}
     part.from == start ? pack.lead(passage) : leadBefore(pack, part.from),
   );
   for (var t = part.from; t < part.to; t++) {
-    buffer.write(shownWord(pack, t, marks: marks));
+    buffer.write(shownWord(pack, t, marks: marks, caseEndings: caseEndings));
     final here = [
       for (final n in notes)
         if ((n.end > n.start ? n.end : n.start.clamp(start + 1, end)) == t + 1) n.data['text']!,

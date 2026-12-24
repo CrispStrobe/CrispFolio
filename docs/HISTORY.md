@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **FD-5a, Arabic case endings (core, CLI)**: added `withoutArabicCaseEndings` in `marks_layer.dart`
+  (stripping final Arabic case and mood vowels *iʿrāb*, including accusative tanwīn before bare alif
+  and alif maqṣūra, while keeping shadda, sukūn, and single-letter particles), wired `caseEndings`
+  through `shownWord`, `markedText`, `stretchText`, `transliterate`, `InterlinearUnit.transliteration`,
+  `exportText`, `folio export --case-endings=no`, and `read`/`interlinear`/`marks` (`case_endings: no`),
+  with VM and Chrome unit tests.
 - **TUSTEP non-Latin scripts and footnotes**: fixed two-character combined marks after `%` in
   Arabic and Greek (such as shadda + kasra `%>//` and `%>""`, Greek `%)/..`), isolated script state
   inside inline footnotes, apparatus, and margin notes (`TustepDecoder.decodeIsolated`) so notes

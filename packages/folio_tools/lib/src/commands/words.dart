@@ -30,6 +30,9 @@ Future<Json> _marks(Library library, Json a) async {
   if (!const {'yes', 'no'}.contains(accents)) {
     throw UserError('Unknown value "$accents" for accents: use yes or no');
   }
+  final caseEndings = _wantsCaseEndings(a);
+  final stripCase = !caseEndings && familyOf(language) == 'arabic';
+  String formatWord(String text) => stripCase ? withoutArabicCaseEndings(text) : text;
   final wanted = markSources(
     library,
     language,
@@ -48,12 +51,12 @@ Future<Json> _marks(Library library, Json a) async {
           final words = marker.restore(part, quoted: quoted, accents: accents == 'yes');
           return {
             'ref': ?(pack == null ? null : pack.refs[found[i]]),
-            'text': words.map((w) => w.text).join(),
+            'text': words.map((w) => formatWord(w.text)).join(),
             'words': [
               for (final w in words)
                 if (w.marking case final marking?)
                   {
-                    'text': w.text,
+                    'text': formatWord(w.text),
                     'marks': marking.name,
                     if (w.quoted case final q?) 'edition': quoted.indexOf(q),
                     if (marking == Marking.added) ...{
@@ -63,7 +66,10 @@ Future<Json> _marks(Library library, Json a) async {
                         'other': [
                           for (final r in w.readings.skip(1).take(4))
                             if (r.share >= 0.005)
-                              {'text': r.text, 'share': (r.share * 1000).round() / 1000},
+                              {
+                                'text': formatWord(r.text),
+                                'share': (r.share * 1000).round() / 1000,
+                              },
                         ],
                     },
                   },
@@ -237,6 +243,7 @@ Future<Json> _interlinear(Library library, Json a) async {
   final pack = await library.open(a['text'] as String);
   final found = _find(pack, a['ref'] as String), limit = a['limit'] as int;
   final marks = _wantsMarks(pack, a);
+  final caseEndings = _wantsCaseEndings(a);
   Pack? translation;
   if (a['with'] case final String id) {
     translation = await library.open(id);
@@ -256,12 +263,18 @@ Future<Json> _interlinear(Library library, Json a) async {
     }
   }
   return {
-    ..._wordByWord(pack, found.take(limit), translation, marks: marks),
+    ..._wordByWord(pack, found.take(limit), translation, marks: marks, caseEndings: caseEndings),
     if (found.length > limit) 'more': found.length - limit,
   };
 }
 
-Json _wordByWord(Pack pack, Iterable<int> passages, Pack? translation, {bool marks = false}) => {
+Json _wordByWord(
+  Pack pack,
+  Iterable<int> passages,
+  Pack? translation, {
+  bool marks = false,
+  bool caseEndings = true,
+}) => {
   'source': _source(pack.info),
   'direction': pack.info.rightToLeft ? 'rtl' : 'ltr',
   if (translation != null) 'translation': _source(translation.info),
@@ -272,9 +285,12 @@ Json _wordByWord(Pack pack, Iterable<int> passages, Pack? translation, {bool mar
         'words': [
           for (final u in interlinear(pack, p, translation))
             {
-              'text': u.text(pack),
-              if (marks) 'marked': markedText(pack, u.from, u.to),
-              'transliteration': ?u.transliteration(pack, marks: marks),
+              'text': !caseEndings && familyOf(pack.info.language) == 'arabic'
+                  ? markedText(pack, u.from, u.to, marks: false, caseEndings: false).trimRight()
+                  : u.text(pack),
+              if (marks)
+                'marked': markedText(pack, u.from, u.to, caseEndings: caseEndings).trimRight(),
+              'transliteration': ?u.transliteration(pack, marks: marks, caseEndings: caseEndings),
               'lemma': ?u.lemma(pack),
               'gloss': ?u.gloss(pack),
               if (translation != null) ...{

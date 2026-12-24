@@ -145,6 +145,11 @@ const _withMarks = Param(
   'yes: also with the vowel points or accents that add-marks stored. A program chose them.',
   fallback: 'no',
 );
+const _withCaseEndings = Param(
+  'case_endings',
+  'no: leave out Arabic case and mood endings',
+  fallback: 'yes',
+);
 
 final List<Command> commands = [..._textCommands, ..._studyCommands];
 

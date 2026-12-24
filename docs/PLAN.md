@@ -62,11 +62,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **FD-3, with models** (after `DIA-02` and `DIA-03`): Ichkil for Arabic and Nakdimon for modern
       Hebrew, through CrispEmbed on computers and Android. The same GGUF files in Dart for browsers,
       with the same results. Words that FD-1 knows for certain stay as they are.
-    - **FD-5a, Arabic case endings (core, CLI)** (claimed): a switch that hides the endings of cases
-      and moods (`withoutArabicCaseEndings`, `caseEndings` parameter, `--case-endings=no`), also in
-      Latin letters. Export with marks and their transliteration are done, in the app as well: see
-      HISTORY.md. The parameter `marks` of `shownWord`, `transliteration` and `exportText` is there.
-    - **FD-5b, the same in the app** (after FD-5a): the switch in the reader and on the export page.
+    - **FD-5b, Arabic case endings in the app**: the switch in the reader and on the export page.
     - **FD-6, our own models** (after `DIA-04` to `DIA-06`): Biblical and rabbinic Hebrew and Greek.
       The models that exist fail on the Bible: 58 % of the words right, where the texts we
       have give 66 %.

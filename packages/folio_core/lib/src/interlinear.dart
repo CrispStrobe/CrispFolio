@@ -28,18 +28,19 @@ class InterlinearUnit {
   String? lemma(Pack source) => _join(source, 'lemma', ' + ');
 
   /// Latin letters for the word, from the edition or by rule. With [marks], the
-  /// rule sees the vowel signs or accents that were added.
-  String? transliteration(Pack source, {bool marks = false}) {
+  /// rule sees the vowel signs or accents that were added. When [caseEndings]
+  /// is false for Arabic, final case and mood vowels are left out.
+  String? transliteration(Pack source, {bool marks = false, bool caseEndings = true}) {
     final given = _join(source, 'translit', '');
     if (given != null) return given;
     final after = source.layer('after')!;
     final out = StringBuffer();
     for (var t = from; t < to; t++) {
       out
-        ..write(shownWord(source, t, marks: marks))
+        ..write(shownWord(source, t, marks: marks, caseEndings: caseEndings))
         ..write(after.value(t).isEmpty || t + 1 == to ? '' : ' ');
     }
-    return transliterate(out.toString(), source.info.language);
+    return transliterate(out.toString(), source.info.language, caseEndings: caseEndings);
   }
 
   String? _join(Pack source, String name, String within) {
