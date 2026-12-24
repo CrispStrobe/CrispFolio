@@ -125,6 +125,12 @@ PLAN.md, as each needs its own conversion.
 Texts and lexica are CC BY-SA 4.0, the treebanks and Morpheus CC BY-SA 3.0 US: usable as downloaded
 packs, not inside the app.
 
+## Münster (INTF)
+
+The New Testament Virtual Manuscript Room gives the readings of the manuscripts verse by verse, for
+Matthew, Mark, Acts and Revelation in December 2026. Contributions to it are CC BY; the images have
+terms of their own and are not used. The readings are asked for when a reader wants them, and not stored.
+
 ## Trier (TCDH)
 
 - Wörterbuchnetz has an open JSON interface to 48 dictionaries. No licence for

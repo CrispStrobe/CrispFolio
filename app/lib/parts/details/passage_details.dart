@@ -16,6 +16,15 @@ class _PassageDetailsState extends State<_PassageDetails> {
   late final String _ref = _pack.refs[widget.detail.passage];
   bool _words = false;
 
+  /// Asked for only when the reader wants them, since it goes to the internet.
+  Future<Json>? _manuscripts;
+
+  late final bool _hasManuscripts =
+      _bible &&
+      _pack.info.language == 'grc' &&
+      manuscriptBooks.containsKey(_ref.split('.').first) &&
+      manuscriptsAddress(_ref) != null;
+
   bool get _bible => _pack.info.references == 'bible';
 
   /// Verse numbers depend on the edition.
@@ -140,6 +149,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
             ],
           ),
         ),
+        if (_hasManuscripts) ..._variants(context),
         if (from < to) _Similar(_pack, passage),
         const SizedBox(height: 16),
         Align(
@@ -155,6 +165,26 @@ class _PassageDetailsState extends State<_PassageDetails> {
       ],
     );
   }
+
+  List<Widget> _variants(BuildContext context) => [
+    if (_manuscripts case final asked?) ...[
+      const SectionTitle('Readings of the manuscripts'),
+      Later<Json>(asked, explain: explain, (found) => _Manuscripts(found, _shelf.textSize)),
+    ] else
+      Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            style: TextButton.styleFrom(padding: EdgeInsets.zero),
+            onPressed: () => setState(() {
+              _manuscripts = runCommand(_shelf, 'manuscripts', {'ref': _ref, 'witnesses': 1000});
+            }),
+            child: const Text('Ask Münster for the readings of the manuscripts'),
+          ),
+        ),
+      ),
+  ];
 
   Widget _edition(BuildContext context, Json e) {
     final info = _shelf.packs.firstWhere((p) => p.id == e['id']);
@@ -222,6 +252,81 @@ class _PassageDetailsState extends State<_PassageDetails> {
         style: readingStyle(context, info.language, _shelf.textSize),
       ),
       subtitle: glosses.isEmpty ? null : Text(glosses),
+    );
+  }
+}
+
+/// Where the manuscripts differ in a verse, and which has what.
+class _Manuscripts extends StatefulWidget {
+  const _Manuscripts(this.found, this.textSize);
+
+  /// What the command `manuscripts` gives.
+  final Json found;
+  final double textSize;
+
+  @override
+  State<_Manuscripts> createState() => _ManuscriptsState();
+}
+
+class _ManuscriptsState extends State<_Manuscripts> {
+  /// The readings of which all witnesses are shown.
+  final _open = <Json>{};
+
+  @override
+  Widget build(BuildContext context) {
+    final small = Theme.of(context).textTheme.bodySmall;
+    final places = (widget.found['places'] as List).cast<Json>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (places.isEmpty) Text('Münster has no readings for this verse yet', style: small),
+        for (final place in places) ...[
+          const SizedBox(height: 12),
+          Text(switch (place['after']) {
+            null => 'At the beginning',
+            final word => 'After "$word"',
+          }, style: small),
+          for (final r in (place['readings'] as List).cast<Json>()) _reading(context, r),
+        ],
+        Credit(widget.found['source'] as String),
+      ],
+    );
+  }
+
+  Widget _reading(BuildContext context, Json r) {
+    final theme = Theme.of(context).textTheme;
+    final text = r['text'] as String, all = (r['witnesses'] as List).cast<String>();
+    const most = 12;
+    final open = _open.contains(r) || all.length <= most;
+    final said = switch (r['kind']) {
+      'missing' => 'not preserved',
+      'unclear' => 'unclear: $text',
+      _ when text.isEmpty => 'left out',
+      'spelling' => 'spelling',
+      'slip' => 'slip of the pen',
+      _ => null,
+    };
+    final shows = text.isNotEmpty && !const {'missing', 'unclear'}.contains(r['kind']);
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (shows)
+            SelectableText(text, style: readingStyle(context, 'grc', widget.textSize * 0.92)),
+          if (said != null) Text(said, style: theme.bodyMedium),
+          SelectableText(
+            (open ? all : all.take(most)).join(' ').replaceFirst('..', 'all others,'),
+            style: theme.bodySmall,
+          ),
+          if (!open)
+            TextButton(
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              onPressed: () => setState(() => _open.add(r)),
+              child: Text('${all.length - most} more'),
+            ),
+        ],
+      ),
     );
   }
 }

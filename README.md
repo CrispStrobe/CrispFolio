@@ -65,6 +65,7 @@ The app needs Flutter 3.50 or later: `cd app && flutter run`.
 ./folio compare Gen 1,1                          # all editions
 ./folio quote 'Ἐν ἀρχῇ ἦν ὁ λόγος'               # where is it, and is it right?
 ./folio define ἀρχή
+./folio manuscripts Mk 1,1                       # which manuscript reads what, from Münster
 ./folio woerterbuch Vernunft                     # Grimm and others, through Wörterbuchnetz
 
 ./folio get lxx-swete && ./folio parallels sblgnt --with=lxx-swete     # unmarked quotations

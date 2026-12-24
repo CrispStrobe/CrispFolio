@@ -1,7 +1,15 @@
 import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show collections, worksOf, worksWith;
+import 'package:folio_import/folio_import.dart'
+    show
+        collections,
+        manuscriptBooks,
+        manuscriptCredit,
+        manuscriptReadings,
+        manuscriptsAddress,
+        worksOf,
+        worksWith;
 import 'package:http/http.dart' as http;
 
 import 'aids.dart';
@@ -579,6 +587,35 @@ final List<Command> commands = [
                 '  $n more differ only in spelling',
             _credit(r),
           ].join('\n'),
+  ),
+  Command(
+    'manuscripts',
+    'manuscript_readings',
+    'Shows for a verse of the New Testament where the manuscripts differ, and which has what, '
+        'from the New Testament Virtual Manuscript Room in Münster. Covers '
+        'Matthew, Mark, Acts and Revelation so far. Needs the internet.',
+    const [
+      Param('ref', 'One verse, such as "Mk 1,1" or "ACT.4.5"', required: true),
+      Param('witnesses', 'Most witnesses to name for a reading', type: 'integer', fallback: 20),
+    ],
+    _manuscripts,
+    (r) => [
+      for (final p in _list(r, 'places')) ...[
+        '${p['after'] == null ? 'At the beginning' : 'After ${p['after']}'}:',
+        for (final e in _list(p, 'readings'))
+          '  ${e['label']}  ${switch (e['kind']) {
+            'missing' => '(not preserved)',
+            'unclear' => '(unclear: ${e['text']})',
+            _ when e['text'] == '' => '(left out)',
+            'spelling' => '${e['text']} (spelling)',
+            'slip' => '${e['text']} (slip)',
+            _ => e['text'],
+          }}\n      ${(e['witnesses'] as List).join(' ').replaceFirst('..', 'all others,')}${e['more'] == null ? '' : ' … and ${e['more']} more'}',
+      ],
+      if (_list(r, 'places').isEmpty) 'Nothing there. Covered so far: ${r['covered']}',
+      '[${r['source']}]',
+    ].join('\n'),
+    online: true,
   ),
   Command(
     'woerterbuch',
