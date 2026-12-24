@@ -85,6 +85,7 @@ List<Aid> aidsFor(
           when i.references == 'lexicon' &&
               servesLanguage(i.language, language) &&
               (places == null || !i.id.startsWith(places)) &&
+              (text.references == 'bible' || !i.id.startsWith('ubs-things')) &&
               (explainsIn(i) == language ||
                   const {'de', 'en'}.contains(explainsIn(i)) ||
                   readers.contains(explainsIn(i))))
