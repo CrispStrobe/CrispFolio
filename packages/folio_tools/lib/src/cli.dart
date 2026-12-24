@@ -58,7 +58,8 @@ Future<int> runCli(List<String> arguments, {FolderLibrary? library}) async {
 final _own = {
   'get': (
     'Downloads texts, dictionaries and models',
-    'folio get [<id>…]\n\nWithout an id, lists what there is.',
+    'folio get [<id>…]\n\nWithout an id, lists what there is. The collections have thousands of texts more:\n'
+        'folio works finds their ids.',
   ),
   'import': (
     'Takes in your own files, one or whole folders',
@@ -189,6 +190,10 @@ Future<int> _get(FolderLibrary library, List<String> ids) async {
       final i = e.info();
       stdout.writeln('${i.id.padRight(20)}${i.title} (${i.language}, ${i.licence.id})');
     }
+    stdout.writeln('\nCollections, to be searched with: folio works <query>');
+    for (final c in collections) {
+      stdout.writeln('${c.id.padRight(20)}${c.title}: ${c.about}');
+    }
     stdout.writeln('\nModels for machine translation:');
     for (final m in allModels) {
       stdout.writeln('${m.id.padRight(20)}${m.title} (${m.megabytes} MB, ${m.licence})');
@@ -198,8 +203,8 @@ Future<int> _get(FolderLibrary library, List<String> ids) async {
   final entries = [
     for (final id in ids)
       if (!allModels.any((m) => m.id == id))
-        catalogue.where((e) => e.info().id == id).firstOrNull ??
-            (throw UserError('Nothing called "$id" to download. Try: folio get')),
+        await findEntry(id) ??
+            (throw UserError('Nothing called "$id" to download. Try: folio get, folio works $id')),
   ];
   final client = http.Client();
   try {

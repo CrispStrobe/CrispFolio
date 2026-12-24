@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:js_interop';
 import 'dart:typed_data';
 
-import 'package:folio_import/folio_import.dart' show catalogue, fromMirror, mirrorName;
+import 'package:folio_import/folio_import.dart' show entryOf, fromMirror, mirrorName;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
@@ -121,10 +121,12 @@ class Jobs {
     }
   }
 
-  static Future<Download> _pack(String id, void Function(int bytes) onBytes) {
-    final closed = catalogue.any((e) => e.closedToBrowsers && e.info().id == id);
-    return buildFromCatalogue(id, onBytes, client: closed ? _Mirror() : null);
-  }
+  static Future<Download> _pack(String ticket, void Function(int bytes) onBytes) =>
+      buildFromCatalogue(
+        ticket,
+        onBytes,
+        client: entryOf(ticket).closedToBrowsers ? _Mirror() : null,
+      );
 
   static String _name(String id) => 'model-$id.gguf';
 

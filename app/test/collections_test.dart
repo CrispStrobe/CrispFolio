@@ -1,0 +1,58 @@
+import 'package:crispfolio/pages/collections_page.dart';
+import 'package:crispfolio/parts/offers.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+Finder heading(String title) =>
+    find.descendant(of: find.byType(AppBar), matching: find.text(title));
+
+void main() {
+  for (final size in [phone, desktop]) {
+    testWidgets('find a work in all collections, download it and open it ($size)', (tester) async {
+      final shelf = await shelfWith([greek()]);
+      await show(tester, shelf, size);
+      await tester.scrollUntilVisible(find.text('Find a work in the collections'), 200);
+      await tester.tap(find.text('Find a work in the collections'));
+      await tester.pumpAndSettle();
+      expect(heading('Collections'), findsOneWidget);
+      expect(find.byType(OfferTile), findsNothing);
+
+      await tester.enterText(find.byType(TextField), 'plato ion burnet');
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+      expect(find.text('1 work'), findsOneWidget);
+      expect(find.textContaining('Perseus: Greek · CC BY-SA 4.0'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Download Ion'));
+      await tester.pumpAndSettle();
+      expect(shelf.has('tlg0059.tlg027.perseus-grc2'), isTrue);
+      await tester.tap(find.byTooltip('Read Ion'));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Read Ion'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('a collection lists its works', (tester) async {
+    await show(tester, await shelfWith([]), desktop);
+    final collection = collections.firstWhere((c) => c.id == 'diorisis');
+    await tester.tap(find.text('Find a work in the collections'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(collection.title));
+    await tester.pumpAndSettle();
+    expect(heading(collection.title), findsOneWidget);
+    expect(find.byType(OfferTile), findsWidgets);
+
+    await tester.enterText(find.byType(TextField), 'nothing like this');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    expect(find.text('Nothing found'), findsOneWidget);
+  });
+
+  test('works of closed servers are only hidden in browsers', () {
+    expect(collectionsHere, hasLength(collections.length));
+  });
+}

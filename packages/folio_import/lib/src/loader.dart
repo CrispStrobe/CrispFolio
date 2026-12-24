@@ -1,0 +1,81 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:archive/archive.dart';
+
+/// Loads the file at an address, or a [range] of it: where that begins, and how
+/// many bytes it has. The caller decides how: network, cache, disk.
+typedef Fetch = Future<Uint8List> Function(Uri address, {(int, int)? range});
+
+/// Gives the importers their sources in the form they need.
+class Loader {
+  Loader(this._fetch);
+
+  final Fetch _fetch;
+
+  Future<String> call(Uri address) async =>
+      utf8.decode(await _fetch(address), allowMalformed: true);
+
+  /// The file at [address] as it is, for compressed or binary sources.
+  Future<Uint8List> bytes(Uri address) => _fetch(address);
+
+  /// A part of a large file, in pieces that a phone can hold.
+  Stream<Uint8List> pieces(Uri address, int from, int length) async* {
+    const most = 16000000;
+    for (var done = 0; done < length; done += most) {
+      final left = length - done;
+      yield await _fetch(address, range: (from + done, left < most ? left : most));
+    }
+  }
+
+  /// One file of a large ZIP archive, whose compressed bytes are at [range].
+  Future<String> unzipped(Uri address, (int, int) range) async => utf8.decode(
+    ZLibDecoder().decodeBytes(await _fetch(address, range: range), raw: true),
+    allowMalformed: true,
+  );
+
+  /// The files of a ZIP archive whose names end in [ending], sorted by name.
+  Future<List<String>> zip(Uri address, String ending) async {
+    final files = ZipDecoder()
+        .decodeBytes(await _fetch(address))
+        .files
+        .where((f) => f.isFile && f.name.endsWith(ending))
+        .toList();
+    files.sort((a, b) => a.name.compareTo(b.name));
+    return [for (final f in files) utf8.decode(f.content)];
+  }
+
+  /// Several files, a few at a time, in their order.
+  Future<List<String>> all(Iterable<Uri> addresses) async {
+    final list = addresses.toList(), out = List.filled(list.length, '');
+    var next = 0;
+    await Future.wait([
+      for (var worker = 0; worker < 8; worker++)
+        () async {
+          while (next < list.length) {
+            final i = next++;
+            out[i] = await this(list[i]);
+          }
+        }(),
+    ]);
+    return out;
+  }
+}
+
+/// The address of a file on GitHub: owner, repository, commit and path.
+Uri raw(String path) =>
+    Uri(scheme: 'https', host: 'raw.githubusercontent.com', pathSegments: path.split('/'));
+
+/// The file beside the web app that stands in for the source at [address].
+String mirrorName(Uri address) => '${address.pathSegments.last}${_isZip(address) ? '' : '.gz'}';
+
+bool _isZip(Uri address) => address.path.endsWith('.zip');
+
+/// The contents of such a file for the source [bytes], and back.
+Uint8List toMirror(Uri address, Uint8List bytes) =>
+    _isZip(address) ? bytes : GZipEncoder().encodeBytes(bytes);
+Uint8List fromMirror(Uri address, Uint8List bytes) =>
+    _isZip(address) ? bytes : GZipDecoder().decodeBytes(bytes);
+
+/// The contents of a pack that was compressed for its way through the net.
+Uint8List unpacked(Uint8List bytes) => GZipDecoder().decodeBytes(bytes);

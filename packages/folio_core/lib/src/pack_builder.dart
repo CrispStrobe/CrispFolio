@@ -65,6 +65,10 @@ class PackBuilder {
   void attach(String marks) =>
       _columns['after']!.last = _columns['after']!.last.trimRight() + marks;
 
+  /// What stands between the last token and the next one.
+  String get lastGap => _columns['after']!.last;
+  set lastGap(String gap) => _columns['after']!.last = gap;
+
   /// Sets a whole layer: one value for each token.
   void layer(String name, List<String> values) {
     if (values.length != tokenCount) throw ArgumentError('one value for each token');

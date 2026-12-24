@@ -12,9 +12,6 @@ part 'pack_builder.dart';
 
 const _magic = 'FOLIO1\n\n';
 
-
-
-
 /// Layers in English, whatever the language of the text.
 const _english = {'gloss', 'sense', 'domain'};
 
@@ -297,7 +294,10 @@ class Pack {
     final single = find(normaliseRef(ref, info.references));
     if (single.isNotEmpty) return single;
     final parts = ref.split(RegExp('[-–]'));
-    if (parts.length != 2) return _milestone(ref.trim());
+    if (parts.length != 2) {
+      final marked = _milestone(ref.trim());
+      return marked.isNotEmpty ? marked : _milestone(normaliseRef(ref, info.references));
+    }
     final from = normaliseRef(parts[0], info.references);
     final to = normaliseRef(parts[1], info.references).split('.');
     final first = find(from);

@@ -80,9 +80,24 @@ void main() {
     expect(await run('quote', {'quote': 'arma virumque'}), containsPair('found', false));
   });
 
+  test('works of the collections are found', () async {
+    final all = await run('works', {});
+    expect([for (final c in all['collections'] as List) (c as Json)['id']], contains('glaux'));
+    final ion = await run('works', {'query': 'Plato Ion', 'collection': 'perseus-greek'});
+    expect([
+      for (final w in ion['works'] as List) (w as Json)['id'],
+    ], contains('tlg0059.tlg027.perseus-grc2'));
+    final some = await run('works', {'collection': 'glaux', 'language': 'grc', 'limit': 2});
+    expect((some['works'] as List).length, 2);
+    expect(some['more'], greaterThan(1000));
+    expect(await run('works', {'query': 'xyzzy'}), {'works': <Object?>[]});
+    expect(() => run('works', {'collection': 'no'}), throwsA(isA<UserError>()));
+  });
+
   test('every result can be shown and sent as JSON', () async {
     const arguments = {
       'texts': <String, Object?>{},
+      'works': {'query': 'plato ion'},
       'read': {'text': 'gnt', 'ref': 'JHN.1'},
       'search': {'text': 'gnt', 'query': 'εν'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},

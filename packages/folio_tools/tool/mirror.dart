@@ -32,7 +32,8 @@ Future<void> _copy(String id, String target, String cache) async {
   if (licence.distribution != Distribution.bundle) {
     throw StateError('$id must not be passed on: ${licence.id}');
   }
-  final result = await entry.build((address) async {
+  final result = await entry.build((address, {range}) async {
+    if (range != null) throw UnsupportedError('Only whole files are mirrored');
     final kept = File('$cache/${mirrorName(address)}');
     if (!kept.existsSync()) {
       final response = await http.get(address);

@@ -26,10 +26,17 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 
 ./folio get                        # what can be downloaded, with licences
 ./folio get sblgnt lsj wlc bdb     # texts and dictionaries
+./folio works galen usu            # one of 11,000 works in the collections
+./folio get tlg0059.tlg027.perseus-grc2
 ./folio read sblgnt Joh 1,1-5
 ./folio help                       # all commands
 ./folio help search                # one of them
 ```
+
+`folio get` fetches single texts, dictionaries and models. `folio works` looks through the
+collections: Perseus, First1KGreek, GLAUx, Diorisis, the Latin and Greek church fathers, the
+fragments of the Greek historians, papyri, inscriptions, LacusCurtius, The Latin Library, Syriac,
+Coptic, the Mishnah and both Talmuds. In the app: "Find a work in the collections".
 
 The app needs Flutter 3.50 or later: `cd app && flutter run`.
 
@@ -172,7 +179,7 @@ the app, before `flutter build`. In browsers a small WebAssembly module does the
 | Package | Contents |
 |---|---|
 | `folio_core` | Packs, references, folding, search, quotation check, linking of translations, parallels, statistics. No dependencies, no `dart:io`. |
-| `folio_import` | Importers and the catalogue of sources. |
+| `folio_import` | Importers, the catalogue of sources, and the index of the collections. |
 | `folio_translate` | Engines for translation, for the search by meaning and for the analysis of Hebrew. |
 | `folio_analysis` | Lemmas, word classes, forms and syntax with spaCy pipelines, transformers included. |
 | `folio_tools` | One registry of commands for the command line, MCP and the app; services, corpora, export. |

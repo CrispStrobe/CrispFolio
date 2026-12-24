@@ -1,72 +1,53 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'biblical.dart';
-import 'conllu.dart';
 import 'forms.dart';
+import 'inscriptions.dart';
 import 'islamicate.dart';
-import 'join.dart';
 import 'lexicon.dart';
+import 'loader.dart';
 import 'report.dart';
 import 'tatoeba.dart';
-import 'tei.dart';
 import 'translations.dart';
 import 'ubs.dart';
 import 'usfm.dart';
 import 'words_lexicon.dart';
 
-/// Loads the file at an address. The caller decides how: network, cache, disk.
-typedef Fetch = Future<Uint8List> Function(Uri address);
-
-class _Loader {
-  _Loader(this._fetch);
-
-  final Fetch _fetch;
-
-  Future<String> call(Uri address) async => utf8.decode(await _fetch(address));
-
-  /// The file at [address] as it is, for compressed or binary sources.
-  Future<Uint8List> bytes(Uri address) => _fetch(address);
-
-  /// The files of a ZIP archive whose names end in [ending], sorted by name.
-  Future<List<String>> zip(Uri address, String ending) async {
-    final files = ZipDecoder()
-        .decodeBytes(await _fetch(address))
-        .files
-        .where((f) => f.isFile && f.name.endsWith(ending))
-        .toList();
-    files.sort((a, b) => a.name.compareTo(b.name));
-    return [for (final f in files) utf8.decode(f.content)];
-  }
-}
-
-/// The file beside the web app that stands in for the source at [address].
-String mirrorName(Uri address) => '${address.pathSegments.last}${_isZip(address) ? '' : '.gz'}';
-
-bool _isZip(Uri address) => address.path.endsWith('.zip');
-
-/// The contents of such a file for the source [bytes], and back.
-Uint8List toMirror(Uri address, Uint8List bytes) =>
-    _isZip(address) ? bytes : GZipEncoder().encodeBytes(bytes);
-Uint8List fromMirror(Uri address, Uint8List bytes) =>
-    _isZip(address) ? bytes : GZipDecoder().decodeBytes(bytes);
-
-/// The contents of a pack that was compressed for its way through the net.
-Uint8List unpacked(Uint8List bytes) => GZipDecoder().decodeBytes(bytes);
-
 /// A text the tools can download and turn into a pack.
 class CatalogueEntry {
-  CatalogueEntry(this.megabytes, this.info, this._build, {this.closedToBrowsers = false});
+  CatalogueEntry(
+    this.megabytes,
+    this.info,
+    this._build, {
+    this.closedToBrowsers = false,
+    this._ticket,
+  });
 
   /// A pack made beforehand, because its sources are too large for phones and
   /// browsers. `folio_tools/tool/dictionaries.dart` makes them.
-  CatalogueEntry.made(this.megabytes, this.info) : _build = null, closedToBrowsers = false;
+  CatalogueEntry.made(this.megabytes, this.info)
+    : _build = null,
+      _ticket = null,
+      closedToBrowsers = false;
 
   /// Rough size of the download.
-  final int megabytes;
+  final num megabytes;
+
+  /// [megabytes] for people.
+  String get size => sizeOf(megabytes);
+
+  static String sizeOf(num megabytes) => switch (megabytes) {
+    < 1 => '${(megabytes * 1000).round()} kB',
+    < 10 => '${megabytes.toStringAsFixed(megabytes is int ? 0 : 1)} MB',
+    _ => '${megabytes.round()} MB',
+  };
+
+  /// What `entryOf` makes the same entry of elsewhere, such as in a worker.
+  String get ticket => _ticket ?? info().id;
+  final String? _ticket;
 
   /// Whether the publisher's server refuses requests from web pages. The web
   /// app then needs a copy of the source beside it, see [mirrorName], which the
@@ -75,33 +56,14 @@ class CatalogueEntry {
 
   /// Creates a fresh description, because each build records its own revision.
   final PackInfo Function() info;
-  final Future<ImportResult> Function(PackInfo info, _Loader fetch)? _build;
+  final Future<ImportResult> Function(PackInfo info, Loader fetch)? _build;
 
   /// Where the finished pack is, if there is one.
   Uri? get made => _build == null
       ? Uri.parse('https://crispstrobe.github.io/CrispFolio/packs/${info().id}.folio.gz')
       : null;
 
-  Future<ImportResult> build(Fetch fetch) => _build!(info(), _Loader(fetch));
-}
-
-Uri _raw(String path) => Uri.parse('https://raw.githubusercontent.com/$path');
-
-/// Runs [load] on [items], a few at a time, and keeps their order.
-Future<List<String>> _all(Iterable<Uri> items, _Loader load) async {
-  final list = items.toList();
-  final out = List.filled(list.length, '');
-  var next = 0;
-  await Future.wait([
-    for (var worker = 0; worker < 8; worker++)
-      () async {
-        while (next < list.length) {
-          final i = next++;
-          out[i] = await load(list[i]);
-        }
-      }(),
-  ]);
-  return out;
+  Future<ImportResult> build(Fetch fetch) => _build!(info(), Loader(fetch));
 }
 
 String _two(int n) => '$n'.padLeft(2, '0');
@@ -190,7 +152,31 @@ final List<CatalogueEntry> catalogue = [
     ),
     (info, fetch) async => importMacula(
       const LineSplitter().convert(
-        await fetch(_raw('Clear-Bible/macula-greek/main/SBLGNT/tsv/macula-greek-SBLGNT.tsv')),
+        await fetch(raw('Clear-Bible/macula-greek/main/SBLGNT/tsv/macula-greek-SBLGNT.tsv')),
+      ),
+      info,
+    ),
+  ),
+  CatalogueEntry(
+    9.6,
+    () => PackInfo(
+      id: 'nestle1904',
+      title: 'Novum Testamentum Graece 1904',
+      edition: 'Eberhard Nestle, British and Foreign Bible Society 1904, with morphology',
+      language: 'grc',
+      licence: Licence.parse('CC0-1.0'),
+      attribution:
+          'Nestle 1904: text by Diego Santos, morphology by Ulrik Sandborg-Petersen, markup by Jonathan Robie',
+      source: 'https://github.com/biblicalhumanities/Nestle1904',
+      references: 'bible',
+    ),
+    (info, fetch) async => importNestle(
+      const LineSplitter().convert(
+        await fetch(
+          raw(
+            'biblicalhumanities/Nestle1904/713f28a3b7d4d66132f5aa809fa223fe79762e5d/morph/Nestle1904.csv',
+          ),
+        ),
       ),
       info,
     ),
@@ -227,90 +213,6 @@ final List<CatalogueEntry> catalogue = [
     ),
   ),
   CatalogueEntry(
-    25,
-    () => PackInfo(
-      id: 'syriac',
-      title: 'Syriac texts',
-      edition: 'Digital Syriac Corpus',
-      language: 'syc',
-      licence: Licence.parse('CC-BY-4.0'),
-      attribution: 'Digital Syriac Corpus, ed. Kristian S. Heal and David G. K. Taylor, CC BY 4.0',
-      source: 'https://syriaccorpus.org',
-      notes: const [
-        'Passages are numbered by text, then as the edition numbers them.',
-        'The corpus holds editions of many works, so the texts differ in kind and quality.',
-      ],
-    ),
-    (info, fetch) async {
-      final tree =
-          jsonDecode(
-                await fetch(
-                  Uri.parse(
-                    'https://api.github.com/repos/srophe/syriac-corpus/git/trees/main?recursive=1',
-                  ),
-                ),
-              )
-              as Map<String, Object?>;
-      final paths =
-          [
-            for (final node in tree['tree'] as List<Object?>)
-              if ((node as Map<String, Object?>)['path'] as String case final path
-                  when path.startsWith('data/tei/') && path.endsWith('.xml'))
-                path,
-          ]..sort();
-      if (paths.isEmpty) {
-        throw const FormatException('The Digital Syriac Corpus lists no texts');
-      }
-      final texts = await _all([
-        for (final path in paths) _raw('srophe/syriac-corpus/main/$path'),
-      ], fetch);
-      return joinPacks(info, [for (final text in texts) importTei(text, info)]);
-    },
-  ),
-  CatalogueEntry(
-    8,
-    () => PackInfo(
-      id: 'coptic-ap',
-      title: 'Apophthegmata Patrum',
-      edition: 'Coptic Scriptorium: the sayings of the desert fathers in Sahidic, annotated',
-      language: 'cop',
-      licence: Licence.parse('CC-BY-4.0'),
-      attribution:
-          'Coptic Scriptorium, Caroline T. Schroeder and Amir Zeldes, CC BY 4.0. '
-          'Source material from the project Coptic SCRIPTORIUM.',
-      source: 'https://copticscriptorium.org',
-      notes: const [
-        'Annotated by hand for some texts and by a program for others.',
-        'English translations are notes on each passage.',
-      ],
-    ),
-    (info, fetch) async {
-      final tree =
-          jsonDecode(
-                await fetch(
-                  Uri.parse(
-                    'https://api.github.com/repos/CopticScriptorium/corpora/git/trees/master?recursive=1',
-                  ),
-                ),
-              )
-              as Map<String, Object?>;
-      final paths =
-          [
-            for (final node in tree['tree'] as List<Object?>)
-              if ((node as Map<String, Object?>)['path'] as String case final path
-                  when path.startsWith('AP/') && path.endsWith('.conllu'))
-                path,
-          ]..sort();
-      if (paths.isEmpty) {
-        throw const FormatException('Coptic Scriptorium lists no texts at its address');
-      }
-      final texts = await _all([
-        for (final path in paths) _raw('CopticScriptorium/corpora/master/$path'),
-      ], fetch);
-      return importConllu(info, texts);
-    },
-  ),
-  CatalogueEntry(
     40,
     () => PackInfo(
       id: 'tatoeba-en-de',
@@ -321,7 +223,7 @@ final List<CatalogueEntry> catalogue = [
       attribution: 'Tatoeba contributors, CC BY 2.0 FR, https://tatoeba.org',
       source: 'https://tatoeba.org',
       notes: const [
-        'Every pair is two passages: the English sentence, then its German translation.',
+        'Each English sentence is followed by its German translations: 1276.en, 1276.de.',
         'At most 20,000 linked pairs are taken, in the order of the links file.',
         'The sentences are written by many people and not checked for correctness.',
       ],
@@ -357,33 +259,10 @@ final List<CatalogueEntry> catalogue = [
       attribution: "Whitaker's WORDS by William A. Whitaker, under its permissive notice",
       source: 'https://github.com/mk270/whitakers-words',
       references: 'lexicon',
-      notes: const [
-        'Headwords are the stems of the source. The inflection engine that would make dictionary forms of them is not ported yet.',
-      ],
+      notes: const ['Headwords are made from the stems and inflection numbers of the source.'],
     ),
-    (info, fetch) async => importWordsLexicon(
-      await fetch(_raw('mk270/whitakers-words/master/DICTLINE.GEN')),
-      info,
-    ),
-  ),
-  CatalogueEntry.made(
-    185,
-    () => PackInfo(
-      id: 'diorisis',
-      title: 'Diorisis Ancient Greek Corpus',
-      edition:
-          'Diorisis: Greek texts from Homer to the fifth century AD, with lemmas and morphology',
-      language: 'grc',
-      licence: Licence.parse('CC-BY-4.0'),
-      attribution: 'The Diorisis Ancient Greek Corpus, A. Vatri and B. McGillivray, CC BY 4.0',
-      source:
-          'https://figshare.com/articles/dataset/The_Diorisis_Ancient_Greek_Corpus/6187256',
-      notes: const [
-        'Morphology is often ambiguous: every analysis of the source is kept, separated by "; ".',
-        'Word forms were in Beta Code and are converted to Unicode.',
-        '820 texts and about 10 million words, so the pack is made on a computer.',
-      ],
-    ),
+    (info, fetch) async =>
+        importWordsLexicon(await fetch(raw('mk270/whitakers-words/master/DICTLINE.GEN')), info),
   ),
   CatalogueEntry(
     58,
@@ -409,14 +288,14 @@ final List<CatalogueEntry> catalogue = [
     ),
     (info, fetch) async {
       final names = _swete.keys.toList();
-      final files = await _all([
-        for (final n in names) _raw('nathans/lxx-swete/master/data/$n.txt'),
+      final files = await fetch.all([
+        for (final n in names) raw('nathans/lxx-swete/master/data/$n.txt'),
         for (final (i, n) in names.indexed)
-          _raw(
+          raw(
             'QuantForgeSoftware/lxx/main/data/morph-morpheus/'
             '${'${i + 1}'.padLeft(3, '0')}-${_swete[n]}.txt',
           ),
-      ], fetch);
+      ]);
       return importLxx([
         for (final (i, n) in names.indexed)
           (name: _swete[n]!, text: files[i], analysis: files[names.length + i]),
@@ -452,9 +331,9 @@ final List<CatalogueEntry> catalogue = [
     (info, fetch) async {
       const base = 'openscriptures/HebrewLexicon/master';
       return importBdb(
-        await fetch(_raw('$base/BrownDriverBriggs.xml')),
-        await fetch(_raw('$base/LexicalIndex.xml')),
-        await fetch(_raw('$base/AugIndex.xml')),
+        await fetch(raw('$base/BrownDriverBriggs.xml')),
+        await fetch(raw('$base/LexicalIndex.xml')),
+        await fetch(raw('$base/AugIndex.xml')),
         info,
       );
     },
@@ -584,9 +463,9 @@ final List<CatalogueEntry> catalogue = [
     ),
     (info, fetch) async {
       const base = 'ganjoor/ganjoor-data/main/poets';
-      final book = _object(await fetch(_raw('$base/moulavi/masnavi/daftar1/_cat.json')));
+      final book = _object(await fetch(raw('$base/moulavi/masnavi/daftar1/_cat.json')));
       final poems = (book['Poems'] as List<Object?>).cast<Map<String, Object?>>();
-      final files = await _all([for (final p in poems) _raw('$base${p['FullUrl']}.json')], fetch);
+      final files = await fetch.all([for (final p in poems) raw('$base${p['FullUrl']}.json')]);
       return importGanjoor(files.map(_object), info, book: '1');
     },
   ),
@@ -604,13 +483,46 @@ final List<CatalogueEntry> catalogue = [
     ),
     (info, fetch) async => importOpenIti(
       await fetch(
-        _raw(
+        raw(
           'OpenITI/0525AH/master/data/0505Ghazali/0505Ghazali.Munqidh/'
           '0505Ghazali.Munqidh.Shamela0009246-ara1',
         ),
       ),
       info,
     ),
+  ),
+  CatalogueEntry(
+    260,
+    () => PackInfo(
+      id: 'edh',
+      title: 'Epigraphic Database Heidelberg',
+      edition: '81,883 Latin and Greek inscriptions of the Roman empire, by province',
+      language: 'la',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution:
+          'Epigraphic Database Heidelberg; prepared by the Social Dynamics project, '
+          'Aarhus University (P. Heřmánková), CC BY 4.0',
+      source: 'https://doi.org/10.5281/zenodo.7303886',
+      notes: const [
+        'Abbreviations are resolved. A slash ends a line, and […] is a gap.',
+        '`supplied:yes` finds what the editor restored.',
+      ],
+    ),
+    (info, fetch) async {
+      final reader = ObjectReader(), all = <Inscription>[];
+      await for (final piece in fetch.pieces(
+        Uri.parse(
+          'https://zenodo.org/api/records/7303886/files/EDH_text_cleaned_2022-11-03.json/content',
+        ),
+        0,
+        260361018,
+      )) {
+        for (final o in reader.add(piece)) {
+          if (edhInscription(o) case final i?) all.add(i);
+        }
+      }
+      return importInscriptions(all..sort((a, b) => a.ref.compareTo(b.ref)), info);
+    },
   ),
   CatalogueEntry(
     86,
@@ -835,7 +747,7 @@ CatalogueEntry _stepLexicon(
     references: 'lexicon',
   ),
   (info, fetch) async => importStepLexicon(
-    await fetch(_raw('STEPBible/STEPBible-Data/master/Lexicons/${Uri.encodeComponent(file)}')),
+    await fetch(raw('STEPBible/STEPBible-Data/master/Lexicons/${Uri.encodeComponent(file)}')),
     info,
   ),
 );
@@ -887,11 +799,7 @@ CatalogueEntry _ubs(
   ),
   (info, fetch) async {
     const base = 'ubsicap/ubs-open-license/main/dictionaries';
-    return importUbs(
-      await fetch(_raw('$base/$entries')),
-      await fetch(_raw('$base/$domains')),
-      info,
-    );
+    return importUbs(await fetch(raw('$base/$entries')), await fetch(raw('$base/$domains')), info);
   },
 );
 
@@ -899,14 +807,14 @@ Map<String, Object?> _object(String json) => jsonDecode(json) as Map<String, Obj
 
 Future<ImportResult> _aquifer(
   PackInfo info,
-  _Loader fetch,
+  Loader fetch,
   String repository,
   List<String> files,
 ) async {
   final result = ImportResult(PackBuilder(info));
-  final contents = await _all([
-    for (final f in files) _raw('BibleAquifer/$repository/main/eng/json/$f.content.json'),
-  ], fetch);
+  final contents = await fetch.all([
+    for (final f in files) raw('BibleAquifer/$repository/main/eng/json/$f.content.json'),
+  ]);
   for (final c in contents) {
     importAquifer(jsonDecode(c) as List<Object?>, result);
   }

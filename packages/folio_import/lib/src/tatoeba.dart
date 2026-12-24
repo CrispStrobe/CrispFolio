@@ -6,9 +6,8 @@ import 'tokenise.dart';
 /// Imports linked sentence pairs from Tatoeba.
 ///
 /// [source] and [translation] are the two languages' sentence files (id,
-/// language, text), [links] the pairs of ids. Each pair becomes two passages,
-/// the source sentence first, named `en:123` and `de:456` after their language
-/// and id. At most [limit] pairs are taken, in the order of the links file,
+/// language, text), [links] the pairs of ids. Each sentence is followed by its
+/// translations, under its own id: `123.en`, `123.de`, `123.de~2`. At most [limit] pairs are taken, in the order of the links file,
 /// because a whole language pair is larger than a phone can hold.
 ImportResult importTatoeba(
   PackInfo info, {
@@ -24,6 +23,7 @@ ImportResult importTatoeba(
   final warnings = <String, int>{};
   void warn(String problem) => warnings.update(problem, (n) => n + 1, ifAbsent: () => 1);
 
+  final translations = <String, List<String>>{};
   var taken = 0;
   for (final line in links.split('\n')) {
     if (taken >= limit) break;
@@ -39,10 +39,15 @@ ImportResult importTatoeba(
       warn('link to a sentence that is not in the files');
       continue;
     }
-    addPassage(pack, '$sourceLanguage:$from', one[from]!);
-    addPassage(pack, '$translationLanguage:$to', two[to]!);
+    translations.putIfAbsent(from, () => []).add(two[to]!);
     taken++;
   }
+  translations.forEach((id, sentences) {
+    addPassage(pack, '$id.$sourceLanguage', one[id]!);
+    for (final s in sentences) {
+      addPassage(pack, '$id.$translationLanguage', s);
+    }
+  });
   return ImportResult(pack, warnings);
 }
 

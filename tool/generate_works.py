@@ -1,0 +1,691 @@
+#!/usr/bin/env python3
+"""Makes the index of the collections, packages/folio_import/lib/src/works/.
+
+    python3 -I tool/generate_works.py <folder with the sources> [collection…]
+
+The folder holds a checkout of each repository, named as on GitHub, at the
+commit that packages/folio_import/lib/src/collections.dart names, and
+Diorisis.zip, PG.zip, EDCS.json and glaux/metadata.txt. Works that hold no
+readable text are listed in tool/works_without_text.txt, which
+packages/folio_import/tool/check_works.dart makes.
+"""
+import collections
+import glob
+import html
+import json
+import os
+import re
+import sys
+import zipfile
+from concurrent.futures import ProcessPoolExecutor
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = sys.argv[1].rstrip('/') + '/'
+OUT = HERE + '/packages/folio_import/lib/src/works/'
+MOST = 450_000  # bytes in one file of the index
+
+
+def read(path, most=-1):
+    with open(path, encoding='utf-8', errors='replace') as f:
+        return f.read(most)
+
+
+def clean(s):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s or ''))).strip()
+
+
+def find(pattern, s):
+    m = re.search(pattern, s, re.S)
+    return clean(m[1]) if m else ''
+
+
+def slug(s):
+    return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+
+
+def short(s, most=110):
+    """The text up to the end of a word."""
+    s = re.sub(r'\s+', ' ', s)
+    return s if len(s) <= most else s[:most].rsplit(' ', 1)[0].rstrip(' ,;:.(') + '…'
+
+
+def natural(s):
+    return [int(p) if p.isdigit() else p for p in re.split(r'(\d+)', s)]
+
+
+def ranges(numbers):
+    """`7 20-23` for [7, 20, 21, 22, 23]; other names stay as they are."""
+    out, run = [], []
+
+    def close():
+        if len(run) > 2:
+            out.append(f'{run[0]}-{run[-1]}')
+        else:
+            out.extend(map(str, run))
+        run.clear()
+
+    plain = sorted({int(n) for n in numbers if n.isdigit()})
+    for n in plain:
+        if run and n != run[-1] + 1:
+            close()
+        run.append(n)
+    close()
+    return ' '.join(out + sorted(n for n in numbers if not n.isdigit()))
+
+
+def row(id, language, size, author, title, edition='', place='', licence='', credit='', refs=''):
+    cells = [id.lower(), language, max(1, round(size / 1000)), author, title, edition, place, licence, credit, refs]
+    return [re.sub(r'[\s\x00-\x1f\x7f-\x9f]+', ' ', str(c)).strip() for c in cells]
+
+
+# Editions with canonical references
+
+LANGUAGES = {'grc': 'grc', 'gre': 'grc', 'lat': 'la', 'eng': 'en', 'fre': 'fr', 'ger': 'de', 'ita': 'it',
+             'spa': 'es', 'mul': 'la', 'far': 'fa', 'heb': 'he', 'ara': 'ar', 'cop': 'cop', 'por': 'pt'}
+
+
+def cts(repo, taken=''):
+    base = SRC + repo.split('/')[1]
+    for f in sorted(glob.glob(base + '/data/*/*/*.xml')):
+        name = os.path.basename(f)[:-4]
+        if name == '__cts__':
+            continue
+        head = read(f, 30_000)
+        head = head[:head.find('</teiHeader>')]
+        work = os.path.dirname(f) + '/__cts__.xml'
+        group = os.path.dirname(os.path.dirname(f)) + '/__cts__.xml'
+        w = read(work) if os.path.exists(work) else ''
+        g = read(group) if os.path.exists(group) else ''
+        m = re.search(r'<ti:(edition|translation|commentary)\b[^>]*urn="[^"]*:' + re.escape(name) + r'"(.*?)</ti:\1>',
+                      w, re.S)
+        entry = m[2] if m else ''
+        author = find(r'<ti:groupname[^>]*>(.*?)</ti:groupname>', g) or find(r'<author\b[^>]*>(.*?)</author>', head)
+        title = find(r'<ti:title[^>]*>(.*?)</ti:title>', w) or find(r'<title\b[^>]*>(.*?)</title>', head)
+        about = find(r'<ti:description[^>]*>(.*?)</ti:description>', entry)
+        if not about:
+            source = find(r'<sourceDesc\b.*?>(.*?)</sourceDesc>', head)
+            about = source or find(r'<editor\b[^>]*>(.*?)</editor>', head)
+        # The description repeats the author and the title.
+        about = about.lstrip(' ,.:;')
+        for known in (author, title):
+            # But "Platonis Opera" and "Plato in twelve volumes" are names of books.
+            if known and about.lower().startswith(known.lower()) and re.match(r'\s*([,.:;]|$)', about[len(known):]):
+                about = about[len(known):].lstrip(' ,.:;')
+        language = LANGUAGES.get(re.sub(r'\d.*', '', name.split('-')[-1]))
+        # The licence of the repository holds unless a file has its own.
+        terms = find(r'(<availability\b.*?</availability>|<licence\b.*?</licence>)', re.sub(r'target=', '>', head))
+        if not language or terms and not re.search(r'by-sa|Attribution.Share', terms, re.I):
+            print('  left out:', name, terms[:80])
+            continue
+        parts = name.split('.')
+        derived = f'data/{parts[0]}/{parts[1]}/{name.lower().replace("1st1k", "1st1K")}.xml'
+        path = os.path.relpath(f, base)
+        prefix = 'pl.' if taken and os.path.exists(f'{SRC}{taken}/{path}') else ''
+        place = '' if path == derived and not prefix else f'{repo}/{path}'
+        yield row(prefix + name, language, os.path.getsize(f), author, short(title, 150), short(about), place)
+
+
+FURTHER = {
+    'cag-dev': ('e06e72ba34932631383686041c25c65635328531', 'grc'),
+    'fragmentary-dev': ('f0072f78f6c577805b41ab5b5a0b5fb01a684229', 'grc'),
+    'catenae-dev': ('a519a3b4ce3e7b52b6b4d10f5cce4839af1c179a', 'grc'),
+    'philo-dev': ('32621226b15070f7d16c043884b035ec6ecc83cb', 'grc'),
+    'libanius-dev': ('c8a12179de821c5906ae1e012f3677fb53c3aab5', 'grc'),
+    'athenaeus-dev': ('e0fee93671ff85df80436b9c5f83e1a07bb06f97', 'grc'),
+    'church_fathers-dev': ('dc4bf30e86c407ee18fb109fac788200f7e90a9e', 'grc'),
+}
+
+
+def editions():
+    yield from cts('OpenGreekAndLatin/Latin/260baf3e528ad97733f25801a32524d4a47bbc21')
+    for repo, (commit, language) in FURTHER.items():
+        for f in sorted(glob.glob(f'{SRC}{repo}/**/*.xml', recursive=True)):
+            head = read(f, 40_000)
+            head = head[:head.find('</teiHeader>')]
+            titles = [clean(t) for t in re.findall(r'<title\b[^>]*>(.*?)</title>', head, re.S)]
+            series, own = titles[0], list(dict.fromkeys(t for t in titles[1:] if t != titles[0]))
+            author = find(r'<author\b[^>]*>(.*?)</author>', head) or find(r'<editor\b[^>]*>(.*?)</editor>', head)
+            author = author.title() if author.isupper() else author
+            own = [t.capitalize() if t.isupper() else t for t in own]
+            number = re.fullmatch(r'commentaria_(.*)', os.path.basename(f)[:-4])
+            if number:
+                series = 'Commentaria in Aristotelem Graeca ' + number[1].replace('_', ', ')
+                own = [t for t in own if 'in aristotelem graeca' not in t.lower()] or [series]
+            date = find(r'<sourceDesc\b.*?<date\b[^>]*>(.*?)</date>', head)
+            name = os.path.basename(f)[:-4]
+            lang = 'la' if 'romanorum' in name else language
+            yield row(f'ogl.{slug(name)}', lang, os.path.getsize(f), author, short('; '.join(own) or series, 150),
+                      ', '.join(p for p in (series if own else '', date) if p),
+                      f'OpenGreekAndLatin/{repo}/{commit}/{os.path.relpath(f, SRC + repo)}')
+    yield row('marmor-parium', 'grc', os.path.getsize(SRC + 'DigitalMarmorParium/EpiDoc_versions/dmp_ig_12_5_444.xml'),
+              '', 'Marmor Parium', 'IG XII 5, 444, after F. Hiller von Gaertringen',
+              'OpenGreekAndLatin/DigitalMarmorParium/52a595ec650a86c4b89cdaf2f6ada2e045cb065e/'
+              'EpiDoc_versions/dmp_ig_12_5_444.xml', '', 'Digital Marmor Parium, Monica Berti, CC BY-SA 4.0')
+    yield row('ldlt.bellum-alexandrinum', 'la', os.path.getsize(SRC + 'caesar-balex/ldlt-balex.xml'), '',
+              'Bellum Alexandrinum', 'ed. Cynthia Damon and others, Library of Digital Latin Texts, 2022',
+              'DigitalLatin/caesar-balex/f4ae56bfb28ff462434cf67ec5f60ceac6c86dd6/ldlt-balex.xml', '',
+              'Library of Digital Latin Texts, Cynthia Damon and others, CC BY-SA 4.0')
+    yield row('ldlt.calpurnius-siculus', 'la', os.path.getsize(SRC + 'Calpurnius_Siculus/editio.xml'),
+              'Calpurnius Siculus', 'Bucolica', 'ed. Samuel J. Huskey, Library of Digital Latin Texts',
+              'DigitalLatin/Calpurnius_Siculus/e2a86387815e4f20e932caeffc34622d82aa8313/editio.xml', '',
+              'Library of Digital Latin Texts, Samuel J. Huskey, CC BY-SA 4.0')
+
+
+# Analysed corpora
+
+TERMS = {'CC BY-SA 4.0': '', 'CC-BY-SA 4.0': '', 'CC-BY-SA 3.0': '', 'CC BY-SA 3.0': '', 'CC BY 4.0': '',
+         'CC BY-SA 2.0': '', 'CC BY-SA 2.5': '', 'CC BY-NC-SA 4.0': 'CC-BY-NC-SA-4.0'}
+
+
+def century(start, end):
+    if not re.fullmatch(r'-?\d+', start) or not re.fullmatch(r'-?\d+', end):
+        return ''
+    names = []
+    for year in (int(start), int(end)):
+        n = (abs(year) + 99) // 100 or 1
+        names.append(f'{n}{"th" if 10 < n < 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")} c. '
+                     f'{"BC" if year < 0 else "AD"}')
+    return ' to '.join(dict.fromkeys(names))
+
+
+def glaux():
+    lines = read(SRC + 'glaux/metadata.txt').splitlines()
+    names = lines[0].split('\t')
+    for line in lines[1:]:
+        r = dict(zip(names, line.split('\t')))
+        # The terms of the source text, and of a treebank that went into it.
+        if r['SOURCE_LICENSE'] not in TERMS:
+            continue
+        licence, trees = TERMS[r['SOURCE_LICENSE']], r['TREEBANK_ANNOTATIONS']
+        if re.search(r'PROIEL|Gorman', trees):
+            licence = 'CC-BY-NC-SA-4.0'
+        source = re.sub(r'^https?://(www\.)?([^/]*).*', r'\2', r['SOURCE'])
+        edition = ' · '.join(p for p in (
+            'GLAUx, after ' + source, century(r['STARTDATE'], r['ENDDATE']),
+            '' if trees in ('', 'NA') else 'syntax by hand: ' + trees) if p)
+        credit = 'GLAUx, Alek Keersmaekers, KU Leuven'
+        if trees not in ('', 'NA'):
+            credit += f'; {trees}'
+        credit += f'; text: {source}, {r["SOURCE_LICENSE"].replace("CC-BY", "CC BY")}'
+        yield row(f'glaux.{r["TLG"]}', 'grc', int(r['TOKENS']) * 165, r['AUTHOR_STANDARD'].replace('NA', ''),
+                  r['TITLE_STANDARD'], edition, r['TLG'], licence, credit)
+
+
+def data_start(archive, info):
+    archive.fp.seek(info.header_offset + 26)
+    name, extra = archive.fp.read(2), archive.fp.read(2)
+    return info.header_offset + 30 + int.from_bytes(name, 'little') + int.from_bytes(extra, 'little')
+
+
+def diorisis():
+    with zipfile.ZipFile(SRC + 'Diorisis.zip') as z:
+        for i in sorted(z.infolist(), key=lambda i: i.filename):
+            m = re.fullmatch(r'(?:.*/)?(.*?) \((\w+)\) - (.*?) \((\w+)\)\.xml', i.filename)
+            if m:
+                yield row(f'diorisis.{m[2]}-{m[4]}', 'grc', i.compress_size, m[1], m[3], 'Diorisis',
+                          f'{data_start(z, i)}+{i.compress_size}')
+
+
+# What the volumes hold, as the title pages say.
+MIGNE = {
+    '3': 'Dionysius the Areopagite', '5': 'Ignatius, Polycarp and other fathers of the second century',
+    '6': 'Justin and other apologists', '9': 'Clement of Alexandria', '16_3': 'Origen, Hexapla and Philosophumena',
+    '71': 'Cyril of Alexandria', '73': 'Cyril of Alexandria, On John', '87_1': 'Procopius of Gaza',
+    '101': 'Photius', '109': 'Historians after Theophanes', '112': 'Constantine Porphyrogenitus, On ceremonies',
+    '113': 'Constantine Porphyrogenitus', '118': 'Oecumenius', '121': 'George Cedrenus',
+    '122': 'George Cedrenus, Michael Psellus and others', '123': 'Theophylact of Ohrid',
+    '124': 'Theophylact of Ohrid', '125': 'Theophylact of Ohrid', '126': 'Theophylact of Ohrid',
+    '134': 'John Zonaras', '139': 'Nicetas Choniates and others', '146': 'Nicephorus Callistus Xanthopulus',
+    '148': 'Nicephorus Gregoras', '151': 'Gregory Palamas and others', '153': 'John Cantacuzenus',
+    '155': 'Symeon of Thessalonica', '157': 'Codinus, Ducas and others', '158': 'Michael Glycas and others',
+}
+
+
+def patrologia_graeca():
+    with zipfile.ZipFile(SRC + 'PG.zip') as z:
+        for i in sorted(z.infolist(), key=lambda i: i.filename):
+            m = re.search(r'PG0*(\d+(?:_\d)?)_tagged_text\.vert$', i.filename)
+            if m:
+                yield row(f'pg.{m[1].replace("_", ".")}', 'grc', i.compress_size, '',
+                          f'Patrologia Graeca {m[1].replace("_", ", ")}', MIGNE.get(m[1], ''),
+                          f'{data_start(z, i)}+{i.compress_size}')
+
+
+DFHG = {'volume_1': 'dea88ec3fc690f812ee9c0079ea3d8b95bc64145', 'volume_2': '6e7bec658b5c42621005242d4393166813ec6b07',
+        'volume_3': 'ab82b8fe22446a4d35903461450264521447bd0c', 'volume_4': '9db0765ceecf574a1168455beb791e2e0dffd3e3',
+        'volume_5_1': 'a74dd01eebcaf7a56db3b96f0bde7fcf630df9f6',
+        'volume_5_2': '6f85e7439a2de7b2ff24bbbaee903ddb15a047f7'}
+
+
+def dfhg():
+    seen = collections.Counter()
+    for volume, commit in DFHG.items():
+        for f in sorted(glob.glob(f'{SRC}{volume}/data/xml/*.xml')):
+            name, text = os.path.basename(f)[:-4], read(f)
+            author = find(r'<author>(.*?)</author>', text) or name.replace('_', ' ')
+            author = author.title() if author.isupper() else author
+            id = 'dfhg.' + slug(name)
+            seen[id] += 1
+            if seen[id] > 1:
+                id += f'-{seen[id]}'
+            edition = f'Karl Müller, Fragmenta historicorum Graecorum {volume[7:].replace("_", ", ")}'
+            for suffix, language, tag in (('', 'grc', 'text'), ('.la', 'la', 'translation')):
+                yield row(id + suffix, language, os.path.getsize(f), author,
+                          'Fragmenta' + (' in Latin' if suffix else ''), edition,
+                          f'{volume}/{commit}/{name}' + ('/la' if suffix else ''))
+
+
+# Texts from the web
+
+LACUS = {
+    'Pliny_the_Elder': 'Naturalis historia', 'Vitruvius': 'De architectura', 'Celsus': 'De medicina',
+    'Curtius': 'Historiae Alexandri Magni', 'Quintilian': 'Institutio oratoria', 'Gellius': 'Noctes Atticae',
+    'Valerius_Maximus': 'Facta et dicta memorabilia', 'Velleius_Paterculus': 'Historia Romana',
+    'Ammian': 'Res gestae', 'Censorinus': 'De die natali', 'Macrobius': 'Saturnalia', 'Columella': 'De re rustica',
+    'Frontinus': '', 'Florus': 'Epitome', 'Cato': 'De agri cultura', 'Obsequens': 'De prodigiis',
+    'Ampelius': 'Liber memorialis', 'Dicuil': 'De mensura orbis terrae', 'Statius': 'Silvae',
+    'Historia_Augusta': 'Historia Augusta', 'Suetonius/12Caesars': 'De vita Caesarum', 'Varro': 'De lingua Latina',
+    'Aelian': 'De natura animalium', 'Polemius_Silvius': 'Laterculus', 'Cassius_Dio': 'Historia Romana',
+}
+
+
+def spaced(s):
+    return re.sub(r'\s+', ' ', re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', s.replace('_', ' '))).strip()
+
+
+def lacus():
+    for repo, language in (('latin_text_lacus_curtius', 'la'), ('greek_text_lacus_curtius', 'grc')):
+        base = f'{SRC}{repo}/html/'
+        works = collections.defaultdict(list)
+        for d, _, files in os.walk(base):
+            for f in files:
+                # The site marks what is in the public domain with one asterisk.
+                if not re.fullmatch(r'[^*]*\*\.html', f):
+                    continue
+                path, name = os.path.relpath(os.path.join(d, f), base), f[:-6]
+                folder = os.path.dirname(path)
+                piece = re.fullmatch(r'\d*[A-Z]?|\d+-\d+|pr|praefatio|Prooemium|Praefatio|Preface|text', name)
+                whole = folder if piece or folder in LACUS and folder.count('/') and LACUS[folder] else path[:-6]
+                # Essays about the work, and a second copy of a folder.
+                if whole == 'Cato/De_Agricultura' and name.isalpha() or path.startswith('dio-chrysostom'):
+                    continue
+                works[whole].append((path, name))
+        for whole, files in sorted(works.items()):
+            author, *rest = whole.split('/')
+            title = LACUS.get(whole) or spaced(' '.join(r for r in rest if r != 'text')) or spaced(author)
+            named = not re.match(r'\d|[A-Z]$|pr|P|text', files[0][1])
+            files.sort(key=lambda f: natural(('0' if f[1][:1] in 'pP' and not named else '') + f[1]))
+            # The anchors of a page count from the book that it is, or part of.
+            part = lambda n: n if named else (re.match(r'\d+(?![\d-])', n) or [''])[0]
+            place = '|'.join(p + (f'={part(n)}' if len(files) > 1 and part(n) else '') for p, n in files)
+            author, title = spaced(author.replace('-', '_').replace('Maentho', 'Manetho')), title.replace('-', ' ')
+            if author == 'Historia_Augusta':
+                author, title = '', 'Historia Augusta' + (f': {title}' if rest else '')
+            yield row(f'lacus-curtius.{slug(whole)}', language, sum(os.path.getsize(base + p) for p, _ in files),
+                      '' if not rest and whole not in LACUS else spaced(author), title, 'LacusCurtius', place)
+
+
+ROMAN = r'(?:M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3}))'
+ORDINALS = (r'(?:Primus|Secundus|Tertius|Quartus|Quintus|Prima|Secunda|Tertia|Primum|Secundum|Tertium|'
+            r'PRIMVS|NONVS|One|Two|Three)')
+LIBRARY = {'sha': 'Historia Augusta', 'nepos': 'Nepos', 'caesar': 'Caesar', 'cicero': 'Cicero', 'livy': 'Livy',
+           'ovid': 'Ovid', 'sen': 'Seneca', 'vergil': 'Vergil', 'tacitus': 'Tacitus', 'suetonius': 'Suetonius',
+           'martial': 'Martial', 'juvenal': 'Juvenal', 'justin': 'Justin', 'isidore': 'Isidore of Seville',
+           'aquinas': 'Thomas Aquinas', 'augustine': 'Augustine', 'bede': 'Bede', 'plautus': 'Plautus',
+           'gellius': 'Gellius', 'ammianus': 'Ammianus Marcellinus', 'statius': 'Statius', 'lucan': 'Lucan',
+           'silius': 'Silius Italicus', 'tertullian': 'Tertullian', 'voragine': 'Jacobus de Voragine',
+           'justinian': 'Justinian', 'theodosius': 'Theodosius', 'eutropius': 'Eutropius', 'curtius': 'Curtius Rufus',
+           'columella': 'Columella', 'frontinus': 'Frontinus', 'prudentius': 'Prudentius', 'quintilian': 'Quintilian',
+           'orosius': 'Orosius', 'gregorytours': 'Gregory of Tours', 'williamtyre': 'William of Tyre',
+           'leothegreat': 'Leo the Great', 'arnobius': 'Arnobius', 'cassiodorus': 'Cassiodorus',
+           'pauldeacon': 'Paul the Deacon', 'kempis': 'Thomas à Kempis', 'bacon': 'Francis Bacon',
+           'apuleius': 'Apuleius', 'cato': 'Cato', 'claudian': 'Claudian', 'alcuin': 'Alcuin', 'may': 'Thomas May',
+           'mirandola': 'Pico della Mirandola', 'campion': 'Thomas Campion', 'erasmus': 'Erasmus',
+           'melanchthon': 'Melanchthon', 'martinbraga': 'Martin of Braga', 'ambrose': 'Ambrose',
+           'albertofaix': 'Albert of Aix', 'fulcher': 'Fulcher of Chartres', 'hyginus': 'Hyginus',
+           'sigebert': 'Sigebert of Gembloux', 'propertius': 'Propertius', 'manilius': 'Manilius'}
+# Works of people who died less than seventy years ago, and what is no Latin text.
+MODERN = r'^(ency\.|smarius|1644|index|README|readme|classics|neo|christian|medieval|misc|ius|imperialism|about|' \
+         r'readme|cred|licinius|nuntii|harrius|caesar/index|kremer|vaticana|paulvi|johnpaul|ratzinger|creditur|walton|bill\.rights|declaratio|iabervocius|indices)'
+
+
+def latin_library():
+    base = SRC + 'lat_text_latin_library/'
+    works = collections.defaultdict(list)
+    for f in sorted(glob.glob(base + '**/*.txt', recursive=True), key=natural):
+        path = os.path.relpath(f, base)
+        # The Vulgate is in the catalogue already.
+        if path.startswith('bible/') or re.match(MODERN, path):
+            continue
+        works[re.sub(r'[\d.]*(-\d+)?\.txt$', '', path) or path[:-4]].append(path)
+    # Where many files have the same first line, it names the author alone.
+    common_heads = collections.Counter()
+    first = {}
+    for stem, files in works.items():
+        first[stem] = next((l.strip() for l in read(base + files[0], 3000).splitlines() if l.strip()), '')
+        common_heads[first[stem]] += 1
+    for stem, files in sorted(works.items()):
+        heads = [next((l.strip() for l in read(base + p, 3000).splitlines() if l.strip()), '') for p in files]
+        # Files are parts of one work only if their names count and their titles agree.
+        plain = [re.sub(rf'[\s,.:;-]+(?:(?:Book|Liber|LIBER)\s+)?(?:{ROMAN}|\d+|{ORDINALS})[\s.]*$', '', h) for h in heads]
+        numbers = [re.search(r'(\d+(?:[.-]\d+)*)\.txt$', p) for p in files]
+        heads = [h.title() if h.isupper() else h for h in heads]
+        plain = [h.title() if h.isupper() else h for h in plain]
+        same = len({p.split(':')[-1].strip().lower() for p in plain}) == 1
+        folder = stem.split('/')[0] if '/' in stem else ''
+        if len(files) > 1 and not same and not (folder in LIBRARY and all(numbers)):
+            groups = [([p], h) for p, h in zip(files, heads)]
+        else:
+            common = collections.Counter(plain).most_common(1)[0][0]
+            groups = [(files, common if len(files) > 1 else heads[0])]
+        for some, head in groups:
+            head = re.sub(r'[\x00-\x08\x0e-\x1f\x7f-\x9f]+', '', head).strip(' :')
+            title = short(re.sub(r'\s{2,}.*', '', head) or spaced(os.path.basename(stem)), 90)
+            author, _, own = title.partition(':')
+            if not own or len(author) > 40:
+                author, own = LIBRARY.get(folder, ''), title
+            author = LIBRARY.get(folder, author) if folder else author
+            if common_heads[first[stem]] > 1:
+                author = author or own.strip()
+                own = ''
+            if not re.search(r'\w', own) or own.strip() == author:
+                name = os.path.basename(stem.rstrip('/'))
+                own = {'justin': 'Epitome of Pompeius Trogus', 'juvenal': 'Satires'}.get(
+                    name, spaced(name.split('.')[-1] or name).title())
+            id = 'latin-library.' + slug(re.sub(r'\.txt$', '', some[0]) if len(groups) > 1 or len(some) == 1 else stem)
+            parts = [re.search(r'(\d+(?:[.-]\d+)*)\.txt$', p) for p in some]
+            place = '|'.join(p + (f'={m[1].replace(".", "_") if m else 0}' if len(some) > 1 else '')
+                             for p, m in zip(some, parts))
+            yield row(id, 'la', sum(os.path.getsize(base + p) for p in some), author, own.strip(' .'),
+                      'The Latin Library', place)
+
+
+# Documents
+
+def papyrus(f):
+    s = read(f)
+    own = re.search(r'type="(?:ddb|dclp)-hybrid">([^<]*)', s)
+    at = s.find('type="edition"')
+    text = re.split(r'<div\b[^>]*type="(?:bibliography|commentary|translation|apparatus)', s[at:])[0] if at > 0 else ''
+    text = text.partition('>')[2]
+    if not re.search(r'\w', re.sub(r'<[^>]+>', '', text)):
+        return None
+    if not re.search(r'licenses/by/3\.0', s):
+        return None
+    language = re.search(r'<div\b(?=[^>]*type="edition")[^>]*xml:lang="([\w-]+)', s)
+    series = re.search(r'<bibl type="publication" subtype="principal">.*?<title level="s" type="abbreviated">([^<]*)', s, re.S)
+    described = re.search(r'type="HGV">([^<\s]*)', s)
+    description, abbreviation = None, series and series[1]
+    if described and re.match(r'\d', described[1]):
+        name = described[1]
+        path = f'{SRC}idp.data/HGV_meta_EpiDoc/HGV{int(re.match(r"[0-9]+", name)[0]) // 1000 + 1}/{name}.xml'
+        if os.path.exists(path):
+            h = read(path)
+            description = len(h)
+            m = re.search(r'<title level="s" type="abbreviated">([^<]*)', h)
+            abbreviation = m[1] if m else abbreviation
+    return (os.path.relpath(f, SRC + 'idp.data')[:-4], (own[1] if own else ';;') + ';;',
+            language[1].split('-')[0] if language else 'grc', len(s) + (description or 0),
+            description is not None or not described, clean(abbreviation or ''))
+
+
+def papyri():
+    files = [d + '/' + f for c in ('DDbDP', 'DCLP') for d, _, fs in os.walk(f'{SRC}idp.data/{c}')
+             for f in fs if re.match(r'\d+[a-z]*\.xml$', f)]
+    with ProcessPoolExecutor() as pool:
+        found = [r for r in pool.map(papyrus, sorted(files), chunksize=1000) if r]
+    series = collections.defaultdict(lambda: collections.defaultdict(list))
+    for r in found:
+        name, volume, *_ = r[1].split(';')
+        series[(r[0].split('/')[0], name)][volume].append(r)
+    for (corpus, name), volumes in sorted(series.items()):
+        every = [r for v in volumes.values() for r in v]
+        abbreviation = collections.Counter(r[5] for r in every if r[5]).most_common(1)
+        title = abbreviation[0][0] if abbreviation else '.'.join(p.capitalize() for p in name.split('.'))
+        title = {'tm': 'Literary papyri outside the great editions', 'sb': 'SB'}.get(name, title)
+        title = {'Cde': 'CDE', 'Basp': 'BASP', 'Bgu': 'BGU', 'Chla': 'ChLA', '': 'Single literary papyri'}.get(title, title)
+        name = name or 'single'
+        apart = len(every) > 150 and len(volumes) > 1
+        groups = sorted(volumes.items(), key=lambda v: natural(v[0])) if apart else [('', every)]
+        for volume, documents in groups:
+            language = collections.Counter(r[2] for r in documents).most_common(1)[0][0]
+            prefix = 'dclp.' if corpus == 'DCLP' else 'ddb.'
+            files = ranges([os.path.basename(r[0]) + ('' if r[4] else '!') for r in documents])
+            mode = 'whole' if apart or len(volumes) == 1 else 'volumes'
+            yield row(prefix + '.'.join(filter(None, (slug(name.replace('.', '-')), slug(volume)))), language,
+                      sum(r[3] for r in documents), '', title + (f' {volume.replace("_", ".")}' if volume else ''),
+                      f'{len(documents)} {"literary text" if corpus == "DCLP" else "document"}'
+                      f'{"s" if len(documents) > 1 else ""}, papyri.info',
+                      f'{corpus}/{mode}/{files}')
+
+
+def isicily():
+    """By place. Places with few inscriptions share one text."""
+    places = collections.defaultdict(list)
+    for f in sorted(glob.glob(SRC + 'ISicily/inscriptions/ISic*.xml')):
+        s, name = read(f), os.path.basename(f)[4:-4]
+        m = re.search(r'<div\b[^>]*type="edition"[^>]*>(.*?)</div>', s, re.S)
+        if not name.isdigit() or not m or not re.search(r'\w', re.sub(r'<[^>]+>', '', m[1])):
+            continue
+        if not re.search(r'licenses/by/4\.0', s):
+            continue
+        place = find(r'<origPlace>.*?<placeName[^>]*type="ancient"[^>]*>(.*?)</placeName>', s)
+        language = re.search(r'<textLang[^>]*mainLang="([a-z]+)', s)
+        places[place or 'Unknown place'].append((name, len(s), language[1] if language else 'la'))
+    few = [p for p, d in places.items() if len(d) < 6]
+    places['places with few inscriptions'] = [d for p in few for d in places.pop(p)]
+    for place, documents in sorted(places.items()):
+        language = collections.Counter(d[2] for d in documents).most_common(1)[0][0]
+        yield row('isicily.' + slug(place), language, sum(d[1] for d in documents), '', f'Inscriptions of {place}',
+                  f'I.Sicily, {len(documents)} inscription{"s" if len(documents) > 1 else ""}', ranges([str(int(d[0])) for d in documents]))
+
+
+def edcs():
+    """The records are sorted by province. A part starts at a record."""
+    data = open(SRC + 'EDCS.json', 'rb').read()
+    runs = []
+    for m in re.finditer(rb'"province": ?("(?:[^"\\]|\\.)*"|null|NaN)', data):
+        province = m[1].decode()
+        if not runs or runs[-1][0] != province:
+            start = data.rfind(b'"EDCS-ID"', 0, m.start())
+            runs.append([province, data.rfind(b'{', 0, start), 0])
+        runs[-1][2] += 1
+    ends = [r[1] for r in runs[1:]] + [len(data)]
+    merged = collections.defaultdict(list)
+    for (province, start, count), end in zip(runs, ends):
+        merged[province].append((start, end, count))
+    for province, parts in merged.items():
+        name = json.loads(province) if province.startswith('"') else 'Unknown province'
+        name = re.sub(r'\s*\|\s*', ', ', name)
+        for i, (start, end, count) in enumerate(parts):
+            title = re.sub(r'\s*/\s*Regio.*', '', name).strip()
+            yield row('edcs.' + slug(title) + (f'-{i + 1}' if i else ''), 'la', end - start, '',
+                      f'Inscriptions of {name}', f'EDCS, {count} inscriptions', f'{start}+{end - start}')
+
+
+# Works of the East
+
+def syriac():
+    folder = SRC + 'syriac-corpus/data/tei/'
+    for f in sorted(os.listdir(folder), key=natural):
+        head = read(folder + f)
+        size, head = len(head.encode()), head[:head.find('</teiHeader>')]
+        titles = [t for t in re.findall(r'<title\b[^>]*level="a"[^>]*>(.*?)</title>', head, re.S)]
+        series = [clean(t) for t in re.findall(r'<title\b[^>]*level="s"[^>]*>(.*?)</title>', head, re.S)]
+        series = [t for t in series if t and t != 'Digital Syriac Corpus']
+        title = clean(re.split(r'\s[-–—]\s*<foreign', titles[0], flags=re.S)[0]) if titles else ''
+        author = find(r'<author\b[^>]*>(.*?)</author>', head).replace('Anonymous', '')
+        yield row(f'syriac.{f[:-4]}', 'syc', size, author, short(title or f'Text {f[:-4]}', 150),
+                  ', '.join([*map(short, series[:1]), 'Digital Syriac Corpus']), f[:-4])
+
+
+COPTIC = {
+    'AP': 'Apophthegmata Patrum', 'abraham': 'Abraham our father', 'acts-pilate': 'Acts of Pilate',
+    'besa-letters': 'Letters', 'bohairic-lausiac': 'Lausiac history', 'bohairic-life-isaac': 'Life of Isaac',
+    'bohairic-life-shenoute': 'Life of Shenoute', 'johannes-canons': 'Canons', 'john-constantinople': 'On penitence',
+    'lit-fragments': 'Literary fragments', 'doc-papyri': 'Documentary papyri', 'proclus-homilies': 'Homilies',
+    'pseudo-ephrem': 'Asceticon and letter', 'shenoute-a22': 'Acephalous work 22', 'thomas-gospel': 'Gospel of Thomas',
+    'shenoute-uncertain-xr': 'Uncertain work, codex XR', 'shenoute-unknown5_1': 'Unknown work 5, 1',
+    'theodosius-alexandria': 'Encomium on Michael', 'pistis-sophia': 'Pistis Sophia', 'shenoute-dirt': 'Because of the dirt',
+}
+NEW = ['MAT', 'MRK', 'LUK', 'JHN', 'ACT', 'ROM', '1CO', '2CO', 'GAL', 'EPH', 'PHP', 'COL', '1TH', '2TH', '1TI', '2TI',
+       'TIT', 'PHM', 'HEB', 'JAS', '1PE', '2PE', '1JN', '2JN', '3JN', 'JUD', 'REV']
+SINGLE = {'bohairic-habakkuk': 'HAB', 'bohairic-jonah': 'JON', 'sahidic.jonah': 'JON', 'sahidic.ruth': 'RUT',
+          'sahidica.mark': 'MRK', 'sahidica.1corinthians': '1CO', 'bohairic.mark': 'MRK', 'bohairic.1corinthians': '1CO'}
+
+
+def coptic():
+    base = SRC + 'coptic/'
+    for folder in sorted(glob.glob(base + '*/*_CONLLU')):
+        path, name = os.path.relpath(folder, base), os.path.relpath(folder, base).split('/')[0]
+        # Its own terms allow no copies; and what is in the treebanks is elsewhere too.
+        if name in ('sahidica.nt', 'coptic-treebank', 'bohairic-treebank'):
+            continue
+        files = sorted((f[:-7] for f in os.listdir(folder) if f.endswith('.conllu')), key=natural)
+        head = [read(f, 6000) for f in glob.glob(folder.replace('_CONLLU', '_TEI') + '/*.xml')]
+        if not all('CC-BY 4.0' in h or '<licence' not in h for h in head):
+            print('  left out:', name)
+            continue
+        authors = collections.Counter(find(r'<author\b[^>]*>(.*?)</author>', h) for h in head).most_common(1)
+        author = authors[0][0] if authors and authors[0][0].lower() not in ('unknown', 'none', 'anonymous') else ''
+        if name.startswith('shenoute-') or name == 'abraham':
+            author = 'Shenoute'
+        author = {'besa-letters': 'Besa'}.get(name, author)
+        dialect, refs = 'Bohairic' if name.startswith('bohairic') else 'Sahidic', ''
+        if name == 'bohairic.nt':
+            title, refs = 'New Testament, Bohairic', 'bible'
+            place = [f'{f}={NEW[int(f[:2]) - 1]}_{int(f.rsplit("_", 1)[1])}' for f in files]
+        elif name == 'bohairic.ot':
+            title = 'Old Testament, Bohairic'
+            place = [f'{f}={f.split("_")[1]}_{int(f.rsplit("_", 1)[1])}' for f in files]
+        elif name in SINGLE:
+            book = SINGLE[name]
+            title = {'HAB': 'Habakkuk', 'JON': 'Jonah', 'RUT': 'Ruth', 'MRK': 'Mark', '1CO': '1 Corinthians'}[book]
+            title, author, refs = f'{title}, {dialect}', '', 'bible'
+            place = [f'{f}={book}_{int(f.rsplit("_", 1)[1])}' for f in files]
+        else:
+            title = COPTIC.get(name) or re.sub(r'^(Life|Lament|Martyrdom|Mysteries|Book|Dormition) ', r'\1 of ', re.sub(
+                r'^Shenoute ', '', name.replace('-', ' ').replace('.', ' ').title()))
+            start = os.path.commonprefix(files) if len(files) > 1 else files[0]
+            start = re.sub(r'\d+$', '', start)
+            place = [f'{f}={re.sub(r"[^A-Za-z0-9]+", "_", f[len(start):]).strip("_") if len(files) > 1 else ""}'
+                     for f in files]
+        yield row('coptic.' + slug(name), 'cop', sum(os.path.getsize(f'{folder}/{f}.conllu') for f in files), author,
+                  title, 'Coptic Scriptorium', '|'.join([path, *place]), '', '', refs)
+
+
+SEFARIA = {
+    'Mishnah': ('Mishnah, ed. Romm, Vilna 1913', '', 'Sefaria: Mishnah, ed. Romm, Vilna 1913', 'he', 'mishnah'),
+    'Bavli': ('Wikisource Talmud Bavli', 'CC-BY-SA-4.0', 'Hebrew Wikisource, by way of Sefaria, CC BY-SA 4.0', 'arc',
+              'bavli'),
+    'Yerushalmi': ('The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015',
+                   'CC-BY-4.0', 'Heinrich W. Guggenheimer, De Gruyter, by way of Sefaria, CC BY 4.0', 'arc', 'yerushalmi'),
+}
+
+
+def sefaria():
+    books = json.loads(read(SRC + 'Sefaria-Export/books.json'))
+    books = books['books'] if isinstance(books, dict) else books
+    for b in books:
+        c = b.get('categories', [])
+        kind = c[0] if c[:1] == ['Mishnah'] and len(c) == 2 else c[1] if c[:1] == ['Talmud'] and len(c) < 4 else ''
+        if kind not in SEFARIA or b['language'] != 'Hebrew' or b['versionTitle'] != SEFARIA[kind][0]:
+            continue
+        edition, licence, credit, language, name = SEFARIA[kind]
+        title = re.sub(r'^(Mishnah|Jerusalem Talmud) ', '', b['title'])
+        whole = {'mishnah': 'Mishnah', 'bavli': 'Babylonian Talmud', 'yerushalmi': 'Jerusalem Talmud'}[name]
+        size = {'mishnah': 60_000, 'bavli': 900_000, 'yerushalmi': 500_000}[name]
+        yield row(f'sefaria.{name}.{slug(title)}', language, size, '', f'{whole}, {title}',
+                  re.sub(r'^The Jerusalem Talmud, ', '', edition), b['json_url'].split('/json/')[1], licence, credit)
+
+
+COLLECTIONS = {
+    'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
+    'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
+    'first1k': lambda: cts('OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173'),
+    'glaux': glaux,
+    'diorisis': diorisis,
+    'patrologia-graeca': patrologia_graeca,
+    'csel': lambda: cts('OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4'),
+    'patrologia-latina': lambda: cts(
+        'OpenGreekAndLatin/patrologia_latina-dev/8c651f859f821f0868755596f1a513946ca25350', taken='csel-dev'),
+    'editions': editions,
+    'dfhg': dfhg,
+    'lacus-curtius': lacus,
+    'latin-library': latin_library,
+    'papyri': papyri,
+    'isicily': isicily,
+    'edcs': edcs,
+    'syriac': syriac,
+    'coptic': coptic,
+    'sefaria': sefaria,
+}
+
+
+def write(name, rows):
+    """Splits the rows of a collection into files of a size that Git shows."""
+    for old in glob.glob(f'{OUT}{name.replace("-", "_")}*.g.dart'):
+        os.remove(old)
+    files, size = [[]], 0
+    for r in rows:
+        line = '\t'.join(r).rstrip('\t')
+        assert "'''" not in line and '\r' not in line, line
+        size += len(line.encode()) + 1
+        if size > MOST:
+            files.append([])
+            size = 0
+        files[-1].append(line)
+    for i, lines in enumerate(files):
+        part = '' if len(files) == 1 else f'_{i + 1}'
+        with open(f'{OUT}{name.replace("-", "_")}{part}.g.dart', 'w', encoding='utf-8') as f:
+            f.write("// Made by tool/generate_works.py. Do not change by hand.\n\nconst rows = r'''\n")
+            f.write('\n'.join(lines) + "\n''';\n")
+
+
+def write_library():
+    parts = collections.defaultdict(list)
+    for name in COLLECTIONS:
+        stem = name.replace('-', '_')
+        for f in sorted(glob.glob(f'{OUT}{stem}*.g.dart')):
+            if re.fullmatch(rf'{stem}(_\d)?\.g\.dart', os.path.basename(f)):
+                parts[name].append(os.path.basename(f))
+    alias = lambda f: f[:-7]
+    with open(OUT + 'works.dart', 'w') as f:
+        f.write('// Made by tool/generate_works.py. Do not change by hand.\n\n')
+        for file in sorted(p for ps in parts.values() for p in ps):
+            f.write(f"import '{file}' as {alias(file)};\n")
+        f.write('\n/// The index of a collection, a work on each line.\nString rowsOf(String collection) => switch (collection) {\n')
+        for name, files in parts.items():
+            f.write(f"  '{name}' => {' + '.join(alias(p) + '.rows' for p in files)},\n")
+        f.write("  _ => '',\n};\n")
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    empty = set()
+    if os.path.exists(HERE + '/tool/works_without_text.txt'):
+        empty = {l.split()[0] for l in read(HERE + '/tool/works_without_text.txt').splitlines() if l and l[0] != '#'}
+    seen = {}
+    for name in sys.argv[2:] or COLLECTIONS:
+        rows = []
+        for r in COLLECTIONS[name]():
+            if r[0] in empty:
+                continue
+            if seen.get(r[0]) == name:
+                n = sum(1 for o in rows if re.sub(r'-\d+$', '', o[0]) == r[0]) + 1
+                r[0] += f'-{n}'
+            if r[0] in seen:
+                sys.exit(f'{r[0]} is in {seen[r[0]]} and in {name}')
+            if not re.fullmatch(r'[a-z0-9][a-z0-9._-]*', r[0]):
+                sys.exit(f'{r[0]} cannot be the id of a text')
+            if not r[4]:
+                r[4] = r[0]
+            seen[r[0]] = name
+            rows.append(r)
+        write(name, rows)
+        print(f'{name}: {len(rows)} works, {sum(int(r[2]) for r in rows) / 1000:.0f} MB')
+    write_library()
+
+
+if __name__ == '__main__':
+    main()

@@ -279,3 +279,42 @@ const _mgntPos = {
   'RD': 'pron',
   'RI': 'pron',
 };
+
+/// Reads the table of the Nestle edition of 1904: verse, word, its class and
+/// form by function and by shape, number in Strong's dictionary and lemma.
+ImportResult importNestle(Iterable<String> lines, PackInfo info) {
+  final result = ImportResult(PackBuilder(info)), pack = result.pack;
+  final sign = RegExp(r'[\p{P}\p{S}]+$', unicode: true);
+  String? current;
+  for (final line in lines.skip(1)) {
+    if (line.trim().isEmpty) continue;
+    final cells = line.split('\t');
+    if (cells.length < 6) {
+      result.warn('row with ${cells.length} cells left out');
+      continue;
+    }
+    final [place, written, morph, _, strong, lemma, ...] = cells;
+    if (place != current) pack.passage(normaliseRef(current = place, 'bible'));
+    // An apostrophe belongs to the word.
+    final end = sign.firstMatch(written)?[0]!.replaceFirst(RegExp("^['’ʼ᾽]"), '') ?? '';
+    pack.token(
+      written.substring(0, written.length - end.length),
+      after: '$end ',
+      layers: {
+        'lemma': lemma,
+        'pos': ?_robinson[morph.split('-').first],
+        'morph': morph,
+        'strong': _strong(strong.replaceAll('&', ' '), 'G'),
+      },
+    );
+  }
+  return result;
+}
+
+/// Word classes of Robinson's codes.
+const _robinson = {
+  'N': 'noun', 'A': 'adj', 'T': 'det', 'V': 'verb', 'ADV': 'adv', 'PREP': 'prep', //
+  'CONJ': 'conj', 'COND': 'conj', 'PRT': 'ptcl', 'INJ': 'intj', 'P': 'pron', 'R': 'pron',
+  'C': 'pron', 'D': 'pron', 'K': 'pron', 'I': 'pron', 'X': 'pron', 'Q': 'pron', 'F': 'pron',
+  'S': 'pron',
+};

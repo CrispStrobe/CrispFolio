@@ -1,5 +1,50 @@
 part of '../commands.dart';
 
+Future<Json> _works(Library library, Json a) async {
+  final query = a['query'] as String?, wanted = a['collection'] as String?;
+  final language = a['language'] as String?, limit = a['limit'] as int;
+  if (wanted != null && !collections.any((c) => c.id == wanted)) {
+    throw UserError(
+      'No collection "$wanted". There are: ${collections.map((c) => c.id).join(', ')}',
+    );
+  }
+  if (query == null && wanted == null && language == null) {
+    return {
+      'collections': [
+        for (final c in collections)
+          {
+            'id': c.id,
+            'title': c.title,
+            'about': c.about,
+            'works': (await worksOf(c)).length,
+            'licence': c.licence,
+          },
+      ],
+    };
+  }
+  final found = <Json>[];
+  var count = 0;
+  for (final c in collections) {
+    if (wanted != null && c.id != wanted) continue;
+    for (final w in worksWith(await worksOf(c), query ?? '')) {
+      if (language != null && w.language != language) continue;
+      if (count++ >= limit) continue;
+      found.add({
+        'id': w.id,
+        'author': ?w.author,
+        'title': w.title,
+        'edition': ?w.edition,
+        'language': w.language,
+        'licence': w.licence ?? c.licence,
+        'collection': c.id,
+        'size': c.entry(w).size,
+        'installed': library.packs.any((p) => p.id == w.id),
+      });
+    }
+  }
+  return {'works': found, if (count > limit) 'more': count - limit};
+}
+
 Future<Json> _define(Library library, Json a) async {
   final word = (a['word'] as String).trim();
   final wanted = a['dictionary'] as String?, language = a['language'] as String?;

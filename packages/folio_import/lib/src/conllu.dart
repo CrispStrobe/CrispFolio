@@ -6,10 +6,11 @@ import 'report.dart';
 /// and of Coptic Scriptorium.
 ///
 /// Every sentence is a passage, named by its `sent_id`, numbered by file so
-/// that names stay unique, or by its place. Tokens keep their written form,
+/// that names stay unique, or by its place. If the files have [names], each
+/// sentence is numbered below the name of its file instead: `Ruth_1.4`. Tokens keep their written form,
 /// lemma, word class, morphology and dependency; the parts of a written word
 /// stay together. An English translation in `# text_en` becomes a note.
-ImportResult importConllu(PackInfo info, Iterable<String> files) {
+ImportResult importConllu(PackInfo info, Iterable<String> files, {List<String>? names}) {
   final pack = PackBuilder(info);
   final warnings = <String, int>{};
   final heads = <String>[], relations = <String>[];
@@ -24,7 +25,9 @@ ImportResult importConllu(PackInfo info, Iterable<String> files) {
 
     void flush() {
       if (rows.isEmpty) return;
-      final ref = '${index + 1}.${sentId.isEmpty ? sentence + 1 : sentId}';
+      final ref = names == null
+          ? '${index + 1}.${sentId.isEmpty ? sentence + 1 : sentId}'
+          : [if (names[index].isNotEmpty) names[index], sentence + 1].join('.');
       final first = pack.tokenCount;
       final at = <int, int>{}; // word number -> index of its first token
       final ownHeads = <int, int>{}, ownRelations = <int, String>{};

@@ -48,10 +48,8 @@ Future<Shelf> shelfWith(List<ImportResult> texts, {Storage? storage}) async {
     // The clock of a widget test does not reach into an isolate.
     openModels: (_) => FakeModels(),
     addTo: (job) async => addNow(job),
-    downloader: (id, onBytes) async => (
-      bytes: importForms(catalogue.firstWhere((e) => e.info().id == id).info(), const [
-        '1\tverba\tverbum\tNOUN\t_',
-      ]).pack.build(),
+    downloader: (ticket, onBytes) async => (
+      bytes: importForms(entryOf(ticket).info(), const ['1\tverba\tverbum\tNOUN\t_']).pack.build(),
       warnings: const <String, int>{},
     ),
     linker: (job, onProgress) async {
