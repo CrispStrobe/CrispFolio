@@ -292,6 +292,9 @@ class Shelf extends ChangeNotifier
   /// Whether words are shown with the points or accents that were added.
   bool showPoints = true;
 
+  /// Whether Arabic words are shown with their final case and mood vowels.
+  bool showCaseEndings = true;
+
   /// Whether the sentence of a word is shown as a tree.
   bool showSentence = false;
 
@@ -345,6 +348,7 @@ class Shelf extends ChangeNotifier
       showTransliteration = s['transliteration'] as bool? ?? true;
       showGlosses = s['glosses'] as bool? ?? true;
       showPoints = s['points'] as bool? ?? true;
+      showCaseEndings = s['caseEndings'] as bool? ?? true;
       showSentence = s['sentence'] as bool? ?? false;
       glossary = s['glossary'] as String? ?? '';
       wishes = s['wishes'] as String? ?? '';
@@ -357,7 +361,7 @@ class Shelf extends ChangeNotifier
     speak();
   }
 
-  /// The effective UI language code (`en` or `de`).
+  /// The effective UI language code (`en`, `de`, or `fr`).
   String get activeLanguage => appLanguages.containsKey(language)
       ? language!
       : languageFor(WidgetsBinding.instance.platformDispatcher.locales);
@@ -664,6 +668,7 @@ class Shelf extends ChangeNotifier
       'transliteration': showTransliteration,
       'glosses': showGlosses,
       'points': showPoints,
+      'caseEndings': showCaseEndings,
       'sentence': showSentence,
       'glossary': glossary,
       'wishes': wishes,

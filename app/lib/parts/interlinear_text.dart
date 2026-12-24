@@ -17,6 +17,7 @@ class InterlinearText extends StatelessWidget {
     this.transliteration = true,
     this.glosses = true,
     this.points = false,
+    this.caseEndings = true,
     this.marked = const [],
     this.selected,
     this.counterparts = const {},
@@ -34,6 +35,9 @@ class InterlinearText extends StatelessWidget {
 
   /// Whether words stand with the points or accents that a program added.
   final bool points;
+
+  /// Whether Arabic words keep their final case and mood vowels.
+  final bool caseEndings;
   final List<Span> marked;
   final (int, int)? selected;
   final Set<int> counterparts;
@@ -52,7 +56,9 @@ class InterlinearText extends StatelessWidget {
     final direction = pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
 
     Widget unit(InterlinearUnit u) {
-      final latin = transliteration ? u.transliteration(pack, marks: points) : null;
+      final latin = transliteration
+          ? u.transliteration(pack, marks: points, caseEndings: caseEndings)
+          : null;
       final gloss = glosses ? u.gloss(pack)?.replaceAll('.', ' ') : null;
       final rendered = other == null ? '' : u.translationText(other);
       bool within((int, int) range) => u.from < range.$2 && u.to > range.$1;
@@ -80,7 +86,15 @@ class InterlinearText extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  points ? markedText(pack, u.from, u.to).trim() : u.text(pack).trim(),
+                  points || !caseEndings
+                      ? markedText(
+                          pack,
+                          u.from,
+                          u.to,
+                          marks: points,
+                          caseEndings: caseEndings,
+                        ).trim()
+                      : u.text(pack).trim(),
                   style:
                       points &&
                           [for (var t = u.from; t < u.to; t++) AddedMarks.of(pack, t)]

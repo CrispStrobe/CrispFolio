@@ -293,29 +293,45 @@ final List<Command> _studyCommands = [
     'manuscripts',
     'manuscript_readings',
     'Shows for a verse of the New Testament where the manuscripts differ, and which has what, '
-        'from the New Testament Virtual Manuscript Room in Münster. Covers '
-        'Matthew, Mark, Acts and Revelation so far. Needs the internet.',
+        'or with witness the transcription of a single manuscript, from the New Testament Virtual '
+        'Manuscript Room in Münster. Apparatus covers Matthew, Mark, Acts and Revelation so far. '
+        'Needs the internet.',
     const [
-      Param('ref', 'One verse, such as "Mk 1,1" or "ACT.4.5"', required: true),
+      Param(
+        'ref',
+        'One verse (or chapter/book with witness), such as "Mk 1,1" or "ACT.4.5"',
+        required: true,
+      ),
+      Param('witness', 'Single Gregory-Aland manuscript, such as "01", "03" or "P66"'),
       Param('witnesses', 'Most witnesses to name for a reading', type: 'integer', fallback: 20),
     ],
     _manuscripts,
-    (r) => [
-      for (final p in _list(r, 'places')) ...[
-        '${p['after'] == null ? 'At the beginning' : 'After ${p['after']}'}:',
-        for (final e in _list(p, 'readings'))
-          '  ${e['label']}  ${switch (e['kind']) {
-            'missing' => '(not preserved)',
-            'unclear' => '(unclear: ${e['text']})',
-            _ when e['text'] == '' => '(left out)',
-            'spelling' => '${e['text']} (spelling)',
-            'slip' => '${e['text']} (slip)',
-            _ => e['text'],
-          }}\n      ${(e['witnesses'] as List).join(' ').replaceFirst('..', 'all others,')}${e['more'] == null ? '' : ' … and ${e['more']} more'}',
-      ],
-      if (_list(r, 'places').isEmpty) 'Nothing there. Covered so far: ${r['covered']}',
-      '[${r['source']}]',
-    ].join('\n'),
+    (r) => r['witness'] != null
+        ? [
+            for (final v in _list(r, 'verses')) ...[
+              '${v['ref']}  ${v['text']}',
+              for (final c in _list(v, 'corrections'))
+                '  ${c['orig'] == '' ? '(om.)' : c['orig']} → ${c['corr'] == '' ? '(om.)' : c['corr']}${c['hand'] == null ? '' : ' (${c['hand']})'}',
+            ],
+            if (_list(r, 'verses').isEmpty) 'No transcription for ${r['witness']} at ${r['ref']}',
+            '[${r['source']}]',
+          ].join('\n')
+        : [
+            for (final p in _list(r, 'places')) ...[
+              '${p['after'] == null ? 'At the beginning' : 'After ${p['after']}'}:',
+              for (final e in _list(p, 'readings'))
+                '  ${e['label']}  ${switch (e['kind']) {
+                  'missing' => '(not preserved)',
+                  'unclear' => '(unclear: ${e['text']})',
+                  _ when e['text'] == '' => '(left out)',
+                  'spelling' => '${e['text']} (spelling)',
+                  'slip' => '${e['text']} (slip)',
+                  _ => e['text'],
+                }}\n      ${(e['witnesses'] as List).join(' ').replaceFirst('..', 'all others,')}${e['more'] == null ? '' : ' … and ${e['more']} more'}',
+            ],
+            if (_list(r, 'places').isEmpty) 'Nothing there. Covered so far: ${r['covered']}',
+            '[${r['source']}]',
+          ].join('\n'),
     online: true,
   ),
   Command(

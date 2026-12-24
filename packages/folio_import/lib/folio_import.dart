@@ -2,6 +2,7 @@
 library;
 
 export 'src/acai.dart';
+export 'src/alto.dart';
 export 'src/biblical.dart';
 export 'src/beta_code.dart';
 export 'src/catalogue.dart';
@@ -15,6 +16,7 @@ export 'src/conllu.dart';
 export 'src/diorisis.dart';
 export 'src/forms.dart';
 export 'src/fragments.dart';
+export 'src/iiif.dart';
 export 'src/inscriptions.dart';
 export 'src/islamicate.dart';
 export 'src/lexicon.dart';

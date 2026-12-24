@@ -415,6 +415,10 @@ class _ReaderState extends State<_Reader> {
         ),
       ),
     );
+    final hasCaseEndingsSwitch =
+        hasCaseEndings(_info.language) &&
+        (!lacksMarks(_pack) || (hasAddedMarks(_info) && shelf.showPoints));
+    final hasTextOptions = hasAddedMarks(_info) || hasCaseEndingsSwitch;
     final page = Column(
       children: [
         _ViewBar(
@@ -425,11 +429,11 @@ class _ReaderState extends State<_Reader> {
           onBeside: _showBeside,
           onTranslate: _translate,
           onMore: _chooseBeside,
-          onOptions: _roomy || view == ReadingView.text && !hasAddedMarks(_info)
+          onOptions: _roomy || view == ReadingView.text && !hasTextOptions
               ? null
               : () => setState(() => _options = !_options),
         ),
-        if (view != ReadingView.text || hasAddedMarks(_info))
+        if (view != ReadingView.text || hasTextOptions)
           beside == null || view == ReadingView.text
               ? _OptionsBar(
                   view: view,

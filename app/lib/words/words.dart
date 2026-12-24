@@ -2,18 +2,74 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:folio_core/folio_core.dart' as core;
 
+import 'french.dart';
+import 'french_messages.dart';
+import 'french_titles.dart';
 import 'german.dart';
 import 'german_messages.dart';
 import 'german_titles.dart';
 
-/// The language of the app itself: `en` or `de`.
+/// The language of the app itself: `en`, `de`, or `fr`.
 String appLanguage = 'en';
 
-const appLanguages = {'en': 'English', 'de': 'Deutsch'};
+const appLanguages = {'en': 'English', 'de': 'Deutsch', 'fr': 'Français'};
 
 /// The first of the languages of a device that the app speaks.
 String languageFor(Iterable<Locale> locales) =>
     locales.map((l) => l.languageCode).firstWhere(appLanguages.containsKey, orElse: () => 'en');
+
+class _LanguageTables {
+  _LanguageTables({
+    required this.words,
+    required this.messages,
+    required this.titles,
+    required this.grammar,
+    required this.thousands,
+    required this.decimalMark,
+  });
+
+  final Map<String, String> words, messages, titles, grammar;
+  final String thousands, decimalMark;
+
+  /// The messages with something in them, each as a pattern that finds it.
+  late final List<(RegExp, List<int>, String)> patterns = [
+    for (final MapEntry(key: english, value: text) in messages.entries)
+      if (_place.hasMatch(english))
+        (
+          RegExp(
+            '^${english.splitMapJoin(_place, onMatch: (_) => '(.+?)', onNonMatch: RegExp.escape)}\$',
+            dotAll: true,
+          ),
+          [for (final m in _place.allMatches(english)) int.parse(m[1]!)],
+          text,
+        ),
+  ];
+
+  /// The longest first, since `middle or passive` begins with `middle`.
+  late final RegExp terms = RegExp(
+    '(?<![\\p{L}\\d])(?:${(grammar.keys.toList()..sort((a, b) => b.length - a.length)).map(RegExp.escape).join('|')})(?!\\p{L})',
+    unicode: true,
+  );
+}
+
+final _tables = {
+  'de': _LanguageTables(
+    words: german,
+    messages: germanMessages,
+    titles: germanTitles,
+    grammar: germanGrammar,
+    thousands: '.',
+    decimalMark: ',',
+  ),
+  'fr': _LanguageTables(
+    words: french,
+    messages: frenchMessages,
+    titles: frenchTitles,
+    grammar: frenchGrammar,
+    thousands: '\u202F',
+    decimalMark: ',',
+  ),
+};
 
 /// Scoped localisation and pluralisation for the active app [language].
 ///
@@ -33,11 +89,11 @@ class FolioWords {
   static FolioWords of(BuildContext context) =>
       Localizations.of<FolioWords>(context, FolioWords) ?? FolioWords(appLanguage);
 
-  bool get _german => language == 'de';
+  _LanguageTables? get _pack => _tables[language];
 
   /// Translates [english] and fills `{0}`, `{1}`, ... with [values].
   String tr(String english, [List<Object?> values = const []]) =>
-      _fill(_german ? german[english] ?? english : english, values);
+      _fill(_pack?.words[english] ?? english, values);
 
   /// Selects the singular ([one]) or plural ([other]) form for [count].
   String plural(
@@ -50,10 +106,11 @@ class FolioWords {
 
   /// Translates a package message into [language], if known.
   String message(String english) {
-    if (!_german) return english;
-    final whole = germanMessages[english] ?? german[english] ?? germanTitles[english];
+    final pack = _pack;
+    if (pack == null) return english;
+    final whole = pack.messages[english] ?? pack.words[english] ?? pack.titles[english];
     if (whole != null) return whole;
-    for (final (pattern, places, text) in _patterns) {
+    for (final (pattern, places, text) in pack.patterns) {
       final m = pattern.firstMatch(english);
       if (m == null) continue;
       final values = {for (final (i, place) in places.indexed) place: message(m[i + 1]!)};
@@ -63,21 +120,29 @@ class FolioWords {
   }
 
   /// Translates a catalogue title or edition into [language], if known.
-  String title(String title) => _german ? germanTitles[title] ?? title : title;
+  String title(String title) => _pack?.titles[title] ?? title;
 
   /// Translates grammar terms from `folio_core` into [language].
-  String grammar(String english) =>
-      !_german ? english : english.replaceAllMapped(_terms, (m) => germanGrammar[m[0]]!);
+  String grammar(String english) {
+    final pack = _pack;
+    if (pack == null) return english;
+    return english.replaceAllMapped(pack.terms, (m) => pack.grammar[m[0]]!);
+  }
 
   /// Formats a reference in [language].
   String ref(String ref, String system) => core.displayRef(ref, system, language: language);
 
   /// Formats [n] with thousands separators for [language].
-  String grouped(int n) =>
-      '$n'.replaceAllMapped(RegExp(r'\d(?=(\d{3})+$)'), (m) => '${m[0]}${_german ? '.' : ','}');
+  String grouped(int n) {
+    final sep = _pack?.thousands ?? ',';
+    return '$n'.replaceAllMapped(RegExp(r'\d(?=(\d{3})+$)'), (m) => '${m[0]}$sep');
+  }
 
   /// Formats a decimal string such as `1.5` for [language].
-  String decimal(String number) => _german ? number.replaceFirst('.', ',') : number;
+  String decimal(String number) {
+    final mark = _pack?.decimalMark;
+    return mark == null ? number : number.replaceFirst('.', mark);
+  }
 }
 
 class _FolioLocalizationsDelegate extends LocalizationsDelegate<FolioWords> {
@@ -96,7 +161,7 @@ class _FolioLocalizationsDelegate extends LocalizationsDelegate<FolioWords> {
 
 /// The app's own words in its language. The code has them in English, with
 /// `{0}`, `{1}` for [values]: `tr('{0} is ready', [title])`. A test checks that
-/// `german.dart` has all of them.
+/// `german.dart` and `french.dart` have all of them.
 String tr(String english, [List<Object?> values = const []]) =>
     FolioWords(appLanguage).tr(english, values);
 
@@ -129,28 +194,8 @@ extension ShownInfo on core.PackInfo {
   String? get shownEdition => edition == null ? null : trTitle(edition!);
 }
 
-/// The messages with something in them, each as a pattern that finds it.
-final List<(RegExp, List<int>, String)> _patterns = [
-  for (final MapEntry(key: english, value: text) in germanMessages.entries)
-    if (_place.hasMatch(english))
-      (
-        RegExp(
-          '^${english.splitMapJoin(_place, onMatch: (_) => '(.+?)', onNonMatch: RegExp.escape)}\$',
-          dotAll: true,
-        ),
-        [for (final m in _place.allMatches(english)) int.parse(m[1]!)],
-        text,
-      ),
-];
-
 /// The names of grammar in [english], as `folio_core` gives them.
 String trGrammar(String english) => FolioWords(appLanguage).grammar(english);
-
-/// The longest first, since `middle or passive` begins with `middle`.
-final _terms = RegExp(
-  '(?<![\\p{L}\\d])(?:${(germanGrammar.keys.toList()..sort((a, b) => b.length - a.length)).map(RegExp.escape).join('|')})(?!\\p{L})',
-  unicode: true,
-);
 
 /// A reference as readers of the app's language write it.
 String shownRef(String ref, String system) => FolioWords(appLanguage).ref(ref, system);

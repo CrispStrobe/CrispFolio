@@ -464,9 +464,15 @@ void main() {
     expect(displayRef('1.head1', 'plain'), '1, heading');
     expect(displayRef('JHN.1.51-JHN.2.1', 'bible', language: 'de'), 'Johannes 1,51–2,1');
     expect(displayRef('1.head1', 'plain', language: 'de'), '1, Überschrift');
-    // What the app writes in German, a reader can type.
+    expect(displayRef('JHN.1.51-JHN.2.1', 'bible', language: 'fr'), 'Jean 1,51–2,1');
+    expect(displayRef('1.head1', 'plain', language: 'fr'), '1, titre');
+    // What the app writes in German or French, a reader can type.
     for (final book in ['1KI', 'SNG', 'EZK', '1MA', 'ODA', 'ACT', 'REV']) {
       final written = displayRef('$book.3.4', 'bible', language: 'de');
+      expect(normaliseRef(written, 'bible'), '$book.3.4', reason: written);
+    }
+    for (final book in ['GEN', '1KI', 'ISA', 'EZK', '1MA', 'JHN', 'ACT', 'REV']) {
+      final written = displayRef('$book.3.4', 'bible', language: 'fr');
       expect(normaliseRef(written, 'bible'), '$book.3.4', reason: written);
     }
   });
