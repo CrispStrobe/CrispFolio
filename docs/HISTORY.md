@@ -1,0 +1,25 @@
+# History
+
+Completed plan items and lanes, newest first.
+
+## 2026-12-24
+
+- **TUSTEP footnotes** (`2015939`): footnote files (`%1` at the start of a line) are imported as
+  notes, as the TUSTEP manual describes them.
+- **Translate notes** (`03a8db7`): notes are translated alongside passages, including footnotes in
+  Word documents.
+- **German catalogue titles** (`3ec4648`): German titles and editions for all works in the
+  catalogue (`app/lib/words/german_titles.dart`), verified by `app/test/words_test.dart`.
+- **Named entities in Greek, Latin, German, English and French** (`dbcc01e`, `cc704f9`, `7671eab`):
+  `NameTagger` (including `UGARIT/grc-ner-xlmr`), CLI/MCP commands, and `NamesPage` in the app.
+- **FD-2, diacritics from an edition** (`46b6597`): words standing in an installed text with the
+  same letters take its marks, naming the source edition and place.
+- **FD-1, diacritics from the texts we have** (`6599654`): `folio marks` and MCP `add_marks`,
+  measured in [DESIGN.md](DESIGN.md#points-and-accents).
+- **Hebrew word links measured** (`746394b`): measured on aligned Bibles and learnt from linked
+  Bibles (`folio_tools/tool/bible_links.dart`).
+- **Word links with PhilBerta and Ugarit** (`b274a4f`): neural word alignment models converted
+  on-device and integrated into `folio align` and the app.
+- **Translations in Word layout and coarser divisions** (`7f7b779`, `8ea2545`, `2449849`):
+  translations divided less finely than their source align sentence-by-sentence in the reader,
+  CLI, MCP and Word exports, preserving formatting and layout.

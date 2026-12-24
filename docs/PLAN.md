@@ -1,6 +1,6 @@
 # Plan
 
-Open tasks only.
+Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
    so far only Latin, German, French and Greek were seen in use. The same for footnotes, which
@@ -59,11 +59,9 @@ Open tasks only.
     letters that stay as they are, and each says where it comes from. Models and measurements are in
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
-    - **FD-1, from the texts we have** (done): `folio marks`, for assistants `add_marks`. Results on
-      works not learnt from are in [DESIGN.md](DESIGN.md#points-and-accents). Open: Hebrew words
-      behind a prefix such as "and" or "the" that were seen only without it, or the other way round.
-    - **FD-2, from an edition** (done): words that stand in an installed text with the same letters
-      take its marks, and the answer names the place. Open: quotations in another spelling.
+    - **FD-1 follow-up**: Hebrew words behind a prefix such as "and" or "the" that were seen only
+      without it, or the other way round.
+    - **FD-2 follow-up**: quotations in another spelling.
     - **FD-3, with models** (after `DIA-02` and `DIA-03`): Ichkil for Arabic and Nakdimon for modern
       Hebrew, through CrispEmbed on computers and Android. The same GGUF files in Dart for browsers,
       with the same results. Words that FD-1 knows for certain stay as they are.
@@ -75,3 +73,45 @@ Open tasks only.
     - **FD-6, our own models** (after `DIA-04` to `DIA-06`): Biblical and rabbinic Hebrew and Greek.
       The models that exist fail on the Bible: 58 % of the words right, where the texts we
       have give 66 %.
+23. **Codebase improvements** (one lane at a time, each a branch of its own, merged to `main`):
+    - **IMP-01, Storage and binary safety** (claimed): fix IndexedDB `_clear` upper-bound deletion
+      bug (`storage_web.dart`), validate pack IDs and filenames against path traversal in
+      `_FolderStorage`, `PackInfo.fromJson` / `Pack.open` and `FolderLibrary._directions`, add
+      strict bounds and alignment checks in `Pack.open`, `GgufFile` and `MeaningIndex.read`, and
+      add corrupt-input tests.
+    - **IMP-02, CI gates and lints**: enforce `tool/licence_check.dart` on `app/` in CI (currently
+      skipped silently), add `dart format --output=none --set-exit-if-changed`, add web compilation
+      (`flutter build web`, `dart compile js lib/worker.dart`) and browser tests (`dart test -p chrome`)
+      in CI, and tighten `analysis_options.yaml` (`strict-inference`, `unawaited_futures`,
+      `cancel_subscriptions`, `close_sinks`).
+    - **IMP-03, Native FFI lifecycle and safety**: keep persistent worker isolates with open native
+      sessions in `NativeTranslator` and `NativeEncoder` instead of reloading models on every call,
+      prevent native memory leaks on stream cancellation, pass `onError` in `NativeTranslator`, and
+      add null-pointer checks in `native/crispasr/translate.cpp`.
+    - **IMP-04, Pack and archive performance**: avoid decoding zip archives twice and cap
+      decompression size in `CorpusImport`; avoid redundant `PackBuilder.from(pack).build()`
+      round-trips in `commands/meaning.dart`; binary-search `Pack.page()` and index prefix lookups
+      in `Pack.find()`.
+    - **IMP-05, Bounded Pack LRU cache**: add a byte-budgeted LRU cache to `FolderLibrary._open`
+      and `Shelf._open` and avoid retaining packs during `search all` to prevent OOM on phones and
+      browsers.
+    - **IMP-06, Download resilience and integrity**: add HTTP timeouts and transient error retries
+      in `download.dart` and `models.dart`, support resumable `Range` downloads for `.part` model
+      files, and verify SHA-256 checksums for prebuilt packs and models.
+    - **IMP-07, Per-collection deferred work indices**: split `folio_import/lib/src/works/works.dart`
+      into per-collection deferred imports (or on-demand compressed assets) so the ~1.7 MB
+      generated catalogue is not loaded all at once in the web app and `worker.js`.
+    - **IMP-08, Decompose `Shelf` and stop rebuild storms**: split `app/lib/data/shelf.dart` into
+      focused notifiers (library, settings, marks, per-task progress `ValueNotifier`s) so
+      background progress ticks do not rebuild `MaterialApp` and every page.
+    - **IMP-09, Secure API key storage and debounced settings**: keep service API keys in platform
+      secure storage on iOS, Android, macOS, Windows and Linux (keeping `service.json` keyless),
+      and debounce keystroke writes in `ServiceSettings`.
+    - **IMP-10, Cancellable background jobs**: add cooperative cancellation for pack downloads,
+      model downloads, word linking and analysis in `build_io.dart`, `build_web.dart` and the app UI.
+    - **IMP-11, Modularise `services`, `export` and `ReaderController`**: split provider adapters
+      in `services.dart` and formatters in `export.dart` into cohesive modules; extract
+      `ReaderController` from `app/lib/pages/reader/body.dart` for direct unit testing.
+    - **IMP-12, Scoped localisation and pluralisation**: replace global mutable `appLanguage` and
+      the full-Element-tree rebuild walk in `app/lib/main.dart` with an `InheritedWidget` /
+      `LocalizationsDelegate` and proper pluralisation helpers.
