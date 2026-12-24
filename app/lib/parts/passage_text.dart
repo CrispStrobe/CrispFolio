@@ -18,7 +18,7 @@ class PassageText extends StatefulWidget {
     this.selected,
     this.counterparts = const {},
     this.onWord,
-    this.marks = false,
+    this.shown,
   });
 
   final Pack pack;
@@ -38,8 +38,8 @@ class PassageText extends StatefulWidget {
   final Set<int> counterparts;
   final void Function(int token)? onWord;
 
-  /// Whether to show the words with the marks that a program added.
-  final bool marks;
+  /// The same text as it is shown, if that is with the marks that a program added.
+  final Pack? shown;
 
   @override
   State<PassageText> createState() => _PassageTextState();
@@ -72,7 +72,7 @@ class _PassageTextState extends State<PassageText> {
   @override
   Widget build(BuildContext context) {
     final pack = widget.pack;
-    final shown = widget.marks ? pack.withAddedMarks : pack;
+    final shown = widget.shown ?? pack;
     final text = shown.layer('text')!, after = pack.layer('after')!;
     final colors = Theme.of(context).colorScheme;
     final markedColor = markColor(context);
@@ -122,7 +122,7 @@ class _PassageTextState extends State<PassageText> {
       if (next != color) flush(next);
       if (shown.showsAddedMarks) {
         // What is told at the first token of a word is for all of it.
-        final doubts = switch (howMarked(pack, t)) {
+        final doubts = switch (howMarked(shown, t)) {
           null => doubted && t > widget.from && after.value(t - 1).isEmpty,
           final how => how.readings.isNotEmpty && how.readings.first.share < sureShare,
         };

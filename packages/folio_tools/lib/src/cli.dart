@@ -79,7 +79,7 @@ final _own = {
   ),
   'export': (
     'Writes a text into a file, also with translations beside it',
-    'folio export <text> [--format=…] [--with=…] [--view=…] [--by=…] [--ref=…] [--marks] [--out=…]\n'
+    'folio export <text> [--format=…] [--with=…] [--view=…] [--by=…] [--ref=…] [--marks [--endings=no]] [--out=…]\n'
         'folio export <text> --with=<translation> --into=<document.docx> --out=<new.docx>\n\n'
         'Formats: ${exportFormats.entries.map((e) => '${e.key} (${e.value.$1})').join(', ')}.\n'
         '  --with   ids of the texts beside it, with commas, such as a translation\n'
@@ -88,6 +88,7 @@ final _own = {
         '           say otherwise. This works with one text beside it.\n'
         '  --ref    only this place\n'
         '  --marks  Hebrew, Arabic or Greek with the vowel points or accents that a program adds\n'
+        '  --endings  no: Arabic without the vowels that would be added to the last letters\n'
         '  --into   the Word document the text was imported from: the translation takes the place\n'
         '           of its text, and the layout stays\n'
         '  --out    the file; without it <text>.<ending>',
@@ -362,6 +363,7 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
     ..addOption('by', allowed: const ['passages', 'sentences'])
     ..addOption('ref')
     ..addFlag('marks', negatable: false)
+    ..addOption('endings', allowed: const ['yes', 'no'], defaultsTo: 'yes')
     ..addOption('into')
     ..addOption('out');
   final parsed = parser.parse(arguments);
@@ -369,6 +371,11 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
   if (parsed.option('into') != null) return _exportInto(library, parsed);
   final layout = ExportLayout.values.byName(parsed.option('view')!);
   final pack = await library.open(parsed.rest.single), out = parsed.option('out');
+  final endings = parsed.option('endings') == 'yes';
+  if (!endings && !(parsed.flag('marks') && hasVowelEndings(pack.info.language))) {
+    throw UserError('--endings=no is for Arabic with --marks');
+  }
+  final shown = parsed.flag('marks') ? await readWithMarks(library, pack, endings: endings) : pack;
   // The name of the file may say the format.
   final ending = out?.split('.').last.toLowerCase();
   final format =
@@ -376,7 +383,7 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
       exportFormats.entries.where((e) => e.value.$2 == ending).firstOrNull?.key ??
       'text';
   final bytes = exportText(
-    parsed.flag('marks') ? await readWithMarks(library, pack) : pack,
+    shown,
     format,
     beside: [
       for (final id in parsed.option('with')?.split(',') ?? const <String>[])

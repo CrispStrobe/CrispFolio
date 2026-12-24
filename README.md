@@ -225,6 +225,7 @@ the installed texts that have them:
 ./folio get sblgnt && ./folio marks 'εν αρχη ην ο λογος'  # ἐν ἀρχῇ ἦν ὁ λόγος
 ./folio marks --text=<text> --ref=1                       # a passage of a text
 ./folio marks --accents=yes 'בראשית ברא אלהים את השמים'   # with the accents of the Codex
+./folio marks --endings=no 'ذهب الرجل إلى السوق'           # Arabic without the vowels at the ends of words
 ./folio export <text> --marks --out=marked.docx           # a whole text, or in the app
 ```
 

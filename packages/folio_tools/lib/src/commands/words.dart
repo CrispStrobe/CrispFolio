@@ -25,6 +25,16 @@ MarkModel _markModel(Library library, String language, String id) {
   return model;
 }
 
+bool _endings(String value, String language) {
+  if (!const {'yes', 'no'}.contains(value)) {
+    throw UserError('Unknown value "$value" for endings: use yes or no');
+  }
+  if (value == 'no' && !hasVowelEndings(language)) {
+    throw UserError('Only Arabic can be marked without the endings, not "$language"');
+  }
+  return value == 'yes';
+}
+
 Future<Json> _marks(Library library, Json a) async {
   final given = a['words'] as String?, id = a['text'] as String?, ref = a['ref'] as String?;
   if ((given == null) == (id == null) || (id == null) != (ref == null)) {
@@ -44,6 +54,7 @@ Future<Json> _marks(Library library, Json a) async {
   if (!const {'yes', 'no'}.contains(accents)) {
     throw UserError('Unknown value "$accents" for accents: use yes or no');
   }
+  final endings = _endings(a['endings'] as String, language);
   final use = a['model'] as String;
   final model = switch (use) {
     'no' => null,
@@ -81,22 +92,34 @@ Future<Json> _marks(Library library, Json a) async {
             sure: sureShare,
             surer: model?.surer ?? false,
           );
+          String shown(MarkedWord w) =>
+              endings || w.marking == null ? w.text : withoutEnding(w.text, w.original);
           return {
             'ref': ?(pack == null ? null : pack.refs[found[i]]),
-            'text': words.map((w) => w.text).join(),
+            'text': words.map(shown).join(),
             'words': [
               for (final w in words)
-                if (w.marking case final marking?)
+                if ((
+                      w.marking,
+                      endings
+                          ? w.readings
+                          : withoutEndings(
+                              w.readings,
+                              w.original,
+                              byModel: w.marking == Marking.modelled,
+                            ),
+                    )
+                    case (final marking?, final readings))
                   {
-                    'text': w.text,
+                    'text': shown(w),
                     'marks': marking.name,
                     if (w.quoted case final q?) 'edition': quoted.indexOf(q),
-                    if (w.readings.isNotEmpty) ...{
-                      'share': (w.share * 1000).round() / 1000,
-                      if (w.share < sureShare) 'doubtful': true,
-                      if (w.readings.length > 1 && w.readings[1].share >= 0.005)
+                    if (readings.isNotEmpty) ...{
+                      'share': (readings.first.share * 1000).round() / 1000,
+                      if (readings.first.share < sureShare) 'doubtful': true,
+                      if (readings.length > 1 && readings[1].share >= 0.005)
                         'other': [
-                          for (final r in w.readings.skip(1).take(4))
+                          for (final r in readings.skip(1).take(4))
                             if (r.share >= 0.005)
                               {'text': r.text, 'share': (r.share * 1000).round() / 1000},
                         ],

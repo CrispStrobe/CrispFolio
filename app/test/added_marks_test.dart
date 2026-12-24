@@ -31,8 +31,28 @@ void main() {
     pack = await shelf.open('bare');
     expect(pack.withAddedMarks.passageText(0), endsWith('كَتَبَ'));
     expect(howMarked(pack, 1)!.readings.first.share, 0.95);
+    expect(howMarked(pack.withoutAddedEndings, 1)!.readings.first.share, 0.95);
     expect(isMarkedWithout(pack.info, markModels.first), isFalse);
     expect(shelf.adding, isEmpty);
+  });
+
+  testWidgets('the vowels at the ends of Arabic words can be hidden', (tester) async {
+    final shelf = await shelfWith([
+      importVerseLines('كِتَابُ وَلَدٍ', 'JHN 1:1', info('source', 'ar', 'bible')),
+      importVerseLines('ولد كتاب', 'JHN 1:1', info('bare', 'ar', 'bible')),
+    ]);
+    await shelf.addMarks('bare');
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of bare').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('وَلَدٍ كِتَابُ', findRichText: true), findsWidgets);
+    await tester.tap(find.widgetWithText(FilterChip, 'Vowels at the ends of words'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('وَلَد كِتَاب', findRichText: true), findsWidgets);
+    // Without added marks there is nothing to hide.
+    await tester.tap(find.widgetWithText(FilterChip, 'Added marks'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(FilterChip, 'Vowels at the ends of words'), findsNothing);
   });
 
   testWidgets('doubtful words are underlined', (tester) async {

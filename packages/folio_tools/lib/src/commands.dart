@@ -279,6 +279,12 @@ final List<Command> commands = [
         fallback: 'no',
       ),
       Param(
+        'endings',
+        'no: Arabic without the vowels that would be added to the last letters of words, which '
+            'mostly tell case and mood and are the least sure',
+        fallback: 'yes',
+      ),
+      Param(
         'model',
         'no: only from texts, without a model; or the id of a model, such as marks-hebrew '
             'for modern Hebrew',

@@ -342,6 +342,9 @@ const german = {
   'Transliteration': 'Umschrift',
   'Glosses': 'Glossen',
   'Added marks': 'Ergänzte Zeichen',
+  'Vowels at the ends of words': 'Vokale am Wortende',
+  'They mostly tell case and mood, and are the least sure':
+      'Sie zeigen meist Kasus und Modus an und sind am wenigsten sicher',
   'Vowel points or accents that a program chose':
       'Vokalzeichen oder Akzente, die ein Programm gewählt hat',
   'The words have marks that a program chose':

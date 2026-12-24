@@ -382,6 +382,10 @@ is right if all its marks are:
 | `vandyck` | seven surahs of the Qur'an (7,145 words) | 47.2 % | 77.2 % | 75.7 % |
 | `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 72.0 % | 70.5 % | 76.0 % |
 
+- The vowels at the ends of Arabic words mostly tell case and mood, and are the least sure. They can
+  be hidden (`--endings=no`, a switch in the app); those that are printed stay. Readings that differ
+  only there then count as one, so fewer words are in doubt. The share of a model still includes
+  the ending, so it is lower than it could be.
 - The native library of CrispEmbed runs the model if it is there and new enough, some hundreds of
   words in a second in one thread. More threads wait busily for each other, and on a computer with
   other work they took up to fifty times as long.

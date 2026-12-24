@@ -172,6 +172,15 @@ class Shelf extends ChangeNotifier
   /// What stands below each word there, besides the translation.
   bool showTransliteration = true, showGlosses = true, showMarks = true;
 
+  /// Whether the marks that a program added are shown at the ends of Arabic words.
+  bool showEndings = true;
+
+  /// [pack] as it is shown: with the marks that a program added, or without.
+  Pack shown(Pack pack) => showMarks ? marked(pack) : pack;
+
+  /// [pack] with the marks that a program added.
+  Pack marked(Pack pack) => showEndings ? pack.withAddedMarks : pack.withoutAddedEndings;
+
   /// Whether the sentence of a word is shown as a tree.
   bool showSentence = false;
 
@@ -224,6 +233,7 @@ class Shelf extends ChangeNotifier
       showTransliteration = s['transliteration'] as bool? ?? true;
       showGlosses = s['glosses'] as bool? ?? true;
       showMarks = s['marks'] as bool? ?? true;
+      showEndings = s['endings'] as bool? ?? true;
       showSentence = s['sentence'] as bool? ?? false;
       glossary = s['glossary'] as String? ?? '';
       wishes = s['wishes'] as String? ?? '';
@@ -454,6 +464,7 @@ class Shelf extends ChangeNotifier
       'transliteration': showTransliteration,
       'glosses': showGlosses,
       'marks': showMarks,
+      'endings': showEndings,
       'sentence': showSentence,
       'glossary': glossary,
       'wishes': wishes,

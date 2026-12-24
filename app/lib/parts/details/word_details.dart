@@ -120,7 +120,7 @@ class _WordDetailsState extends State<_WordDetails> {
 
   /// The word with the marks that a program added, and where they come from.
   Widget? _marks(BuildContext context, int from, int to) {
-    final how = howMarked(_pack, from);
+    final marked = ShelfScope.of(context).marked(_pack), how = howMarked(marked, from);
     if (how == null) return null;
     final theme = Theme.of(context), info = _pack.info;
     String percent(Reading r) => '${(r.share * 100).round()} %';
@@ -130,7 +130,7 @@ class _WordDetailsState extends State<_WordDetails> {
       children: [
         if (how.ref != null || how.readings.isNotEmpty)
           Text(
-            _pack.withAddedMarks.text(from, to).replaceAll(_closing, ''),
+            marked.text(from, to).replaceAll(_closing, ''),
             textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
             style: readingStyle(context, info.language, 26),
           ),

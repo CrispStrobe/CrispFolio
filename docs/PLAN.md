@@ -74,7 +74,8 @@ Open tasks only.
       tap tells how sure they are, the other readings or the edition. The marks are layers of their
       own, so the printed text is not changed. An installed model reads the words that the texts
       leave in doubt.
-      Open: a switch for Arabic case endings.
+      The vowels at the ends of Arabic words can be hidden. Open: readings that only spell the
+      article in two ways (الرَّجُل, الْرَّجُل) should count as one.
     - **FD-5, whole texts** (done): the export writes the marks on demand and says where they come
       from (`folio export --marks`), and the transliteration of Arabic has its vowels.
     - **FD-6, our own models**: Biblical and rabbinic Hebrew is trained (`DIA-06`): on the test books of

@@ -117,7 +117,7 @@ class _RowState extends State<_Row> {
       return Padding(
         padding: const EdgeInsets.only(bottom: 6),
         child: InterlinearText(
-          pack: shelf.showMarks ? pack.withAddedMarks : pack,
+          pack: shelf.shown(pack),
           units: unitsOf(_units, part),
           size: size,
           translation: beside != null && linked(pack, beside) ? beside : null,
@@ -155,7 +155,7 @@ class _RowState extends State<_Row> {
       selected: _selected(pack),
       counterparts: _counterparts(pack),
       onWord: (token) => widget.onWord(pack, token),
-      marks: ShelfScope.of(context).showMarks,
+      shown: ShelfScope.of(context).shown(pack),
     );
   }
 

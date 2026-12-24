@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'endings.dart';
 import 'fold.dart';
 import 'licence.dart';
 import 'refs.dart';
@@ -173,15 +174,16 @@ class Layer {
 /// The printed words, each read as [_added] has it if it is there. Terms and
 /// positions stay those of the printed words.
 class _WordsWithMarks extends Layer {
-  _WordsWithMarks(Layer words, this._added)
+  _WordsWithMarks(Layer words, this._added, this._read)
     : super._(words.name, words.terms, words._column, words._counts, words._offsets, words._data);
 
   final Layer _added;
+  final String Function(int token, String word)? _read;
 
   @override
   String value(int token) {
     final added = _added.value(token);
-    return added.isEmpty ? super.value(token) : added;
+    return added.isEmpty ? super.value(token) : _read?.call(token, added) ?? added;
   }
 }
 
@@ -240,13 +242,32 @@ class Pack {
 
   /// The same text, read with the marks that a program added: the layer
   /// `marked`. For showing only. Without such marks, the text itself.
-  late final Pack withAddedMarks = switch (layer('marked')) {
+  late final Pack withAddedMarks = _marked();
+
+  /// The same without the vowels that the program added at the ends of words, in
+  /// a language where they are endings. See [withoutEnding].
+  late final Pack withoutAddedEndings = !hasVowelEndings(info.language)
+      ? withAddedMarks
+      : _marked((token, word) {
+          final open = layer('after')!.value(token).isEmpty && token + 1 < tokenCount;
+          // The word may go on with the next token.
+          if (open && passageOf(token) == passageOf(token + 1)) return word;
+          return withoutEnding(word, layer('text')!.value(token));
+        });
+
+  /// Whether this is [withoutAddedEndings] of a language that has such endings.
+  bool get hidesAddedEndings => switch (_layers['text']) {
+    _WordsWithMarks(:final _read) => _read != null,
+    _ => false,
+  };
+
+  Pack _marked([String Function(int token, String word)? read]) => switch (layer('marked')) {
     final added? when !showsAddedMarks => Pack._(
       info,
       tokenCount,
       layerNames,
       _section,
-    ).._layers['text'] = _WordsWithMarks(layer('text')!, added),
+    ).._layers['text'] = _WordsWithMarks(layer('text')!, added, read),
     _ => this,
   };
 

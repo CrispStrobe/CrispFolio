@@ -37,6 +37,7 @@ class _ExportPageState extends State<ExportPage> {
   late bool _sentences = _shelf.bySentence;
   late final _canMark = widget.info.notes.any((n) => n.startsWith(marksNote));
   late bool _marks = _canMark && _shelf.showMarks;
+  late bool _endings = _shelf.showEndings;
   String? _error;
   bool _working = false;
   final _button = GlobalKey();
@@ -79,7 +80,11 @@ class _ExportPageState extends State<ExportPage> {
     });
     try {
       final pack = await _shelf.open(widget.info.id);
-      final shown = _marks ? pack.withAddedMarks : pack;
+      final shown = !_marks
+          ? pack
+          : _endings
+          ? pack.withAddedMarks
+          : pack.withoutAddedEndings;
       final beside = [for (final id in _beside) await _shelf.open(id)];
       final name = '${idFrom(widget.info.title)}.${exportFormats[_format]!.$2}';
       final into = _keepsLayout ? exportInto(_original!.$2, pack, beside.single) : null;
@@ -193,6 +198,14 @@ class _ExportPageState extends State<ExportPage> {
           title: Text(tr('Added marks')),
           subtitle: Text(tr('Vowel points or accents that a program chose')),
           onChanged: (v) => setState(() => _marks = v),
+        ),
+      if (_canMark && !_keepsLayout && _marks && hasVowelEndings(widget.info.language))
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: _endings,
+          title: Text(tr('Vowels at the ends of words')),
+          subtitle: Text(tr('They mostly tell case and mood, and are the least sure')),
+          onChanged: (v) => setState(() => _endings = v),
         ),
       Message(
         tr(

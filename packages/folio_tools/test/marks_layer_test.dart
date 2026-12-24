@@ -52,6 +52,55 @@ void main() {
     );
   });
 
+  test('Arabic can be shown without the vowels at the ends of words', () async {
+    PackInfo info(String id) => PackInfo(
+      id: id,
+      title: 'Title of $id',
+      language: 'ar',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution: 'Someone',
+      source: 'none',
+      references: 'plain',
+    );
+    Pack text(String id, String words) {
+      final builder = PackBuilder(info(id))..passage('1');
+      for (final w in words.split(' ')) {
+        builder.token(w, after: w == 'وَ' || w == 'و' ? '' : ' ');
+      }
+      return Pack.open(builder.build());
+    }
+
+    final source = text('source', 'قَرَأَ كِتَابُ مَنْ كِتَابِ فِي كِتَابُ لَا وَ كَتَبَ');
+    final bare = text('bare', 'كتاب و كتب كتابِ');
+    final marked = Pack.open(
+      withMarks(PackBuilder.from(bare).build(), [PackBuilder.from(source).build()]),
+    );
+    expect(marked.withAddedMarks.passageText(0).trim(), 'كِتَابُ وَكَتَبَ كِتَابِ');
+    final read = marked.withoutAddedEndings;
+    expect(read.hidesAddedEndings, isTrue);
+    expect(marked.withAddedMarks.hidesAddedEndings, isFalse);
+    expect(read.passageText(0).trim(), 'كِتَاب وَكَتَب كِتَابِ', reason: 'the last was printed');
+    // Both readings are the same without the ending, so that is sure.
+    expect(howMarked(marked, 0)!.readings, hasLength(2));
+    final only = howMarked(read, 0)!.readings.single;
+    expect(only.text, 'كِتَاب');
+    expect(only.share, greaterThan(howMarked(marked, 0)!.readings.first.share));
+
+    final library = MemoryLibrary([source, bare]);
+    expect(
+      (await readWithMarks(library, bare, endings: false)).passageText(0),
+      read.passageText(0),
+    );
+    final command = commands.firstWhere((c) => c.name == 'marks');
+    final result = await command.run(library, {
+      for (final p in command.params) p.name: p.fallback,
+      ...{'text': 'bare', 'ref': '1', 'endings': 'no'},
+    });
+    final passage = (result['passages']! as List).single as Map;
+    expect((passage['text'] as String).trim(), read.passageText(0).trim());
+    expect(((passage['words'] as List).first as Map)['text'], 'كِتَاب');
+  });
+
   test('the marked words are a layer beside the printed ones', () {
     expect(lacksMarks(Pack.open(edition)), isFalse);
     expect(lacksMarks(Pack.open(bare)), isTrue);

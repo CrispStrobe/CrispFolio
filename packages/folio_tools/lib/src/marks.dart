@@ -260,11 +260,13 @@ Uint8List withMarks(Uint8List text, List<Uint8List> sources, {ModelReadings? mod
 }
 
 /// [pack] with added marks to read, learnt now if it does not have them yet.
-Future<Pack> readWithMarks(Library library, Pack pack) async {
+/// Those at the ends of Arabic words only if [endings] is true.
+Future<Pack> readWithMarks(Library library, Pack pack, {bool endings = true}) async {
+  Pack show(Pack marked) => endings ? marked.withAddedMarks : marked.withoutAddedEndings;
   if (!hasOptionalMarks(pack.info.language)) {
     throw UserError('Marks can be added to Hebrew, Arabic and Ancient Greek only');
   }
-  if (pack.layerNames.contains('marked')) return pack.withAddedMarks;
+  if (pack.layerNames.contains('marked')) return show(pack);
   final sources = <Uint8List>[];
   for (final id in markSources(library, pack.info.language, but: pack.info.id)) {
     final source = await library.open(id);
@@ -278,16 +280,18 @@ Future<Pack> readWithMarks(Library library, Pack pack) async {
   }
   final model = markModelFor(library, pack.info.language);
   final read = model == null ? null : await readByModel(library as MarkingLibrary, model, pack);
-  return Pack.open(withMarks(PackBuilder.from(pack).build(), sources, model: read)).withAddedMarks;
+  return show(Pack.open(withMarks(PackBuilder.from(pack).build(), sources, model: read)));
 }
 
 String _describe(MarkedWord w) => switch (w.marking) {
   Marking.quoted => '=${w.quoted!.ref}|${w.quoted!.pack.info.title}',
   Marking.unknown => '?',
-  Marking.added || Marking.modelled => [
-    for (final r in w.readings.take(5))
-      if (r == w.readings.first || r.share >= 0.005) '${(r.share * 100).round()} ${r.text}',
-  ].join('|'),
+  Marking.added || Marking.modelled =>
+    (w.marking == Marking.modelled ? '*' : '') +
+        [
+          for (final r in w.readings.take(5))
+            if (r == w.readings.first || r.share >= 0.005) '${(r.share * 100).round()} ${r.text}',
+        ].join('|'),
   _ => '',
 };
 
@@ -296,24 +300,34 @@ String _describe(MarkedWord w) => switch (w.marking) {
 /// nothing was added.
 typedef HowMarked = ({String? ref, String? edition, List<Reading> readings});
 
-/// Reads the layer `marking` at the first token of a word.
+/// Reads the layer `marking` at the first token of a word. If [pack] hides the
+/// endings, so do the readings, and those that are then the same count together.
 HowMarked? howMarked(Pack pack, int token) {
-  final told = pack.layer('marking')?.value(token) ?? '';
+  var told = pack.layer('marking')?.value(token) ?? '';
   if (told.isEmpty) return null;
   if (told == '?') return (ref: null, edition: null, readings: const []);
   if (told.startsWith('=')) {
     final cut = told.indexOf('|');
     return (ref: told.substring(1, cut), edition: told.substring(cut + 1), readings: const []);
   }
-  return (
-    ref: null,
-    edition: null,
-    readings: [
-      for (final r in told.split('|'))
-        if (r.indexOf(' ') case final cut)
-          Reading(r.substring(cut + 1), int.parse(r.substring(0, cut)) / 100),
-    ],
-  );
+  // A star: a model chose the first reading, and the others are those of the texts.
+  final byModel = told.startsWith('*');
+  if (byModel) told = told.substring(1);
+  var readings = [
+    for (final r in told.split('|'))
+      if (r.indexOf(' ') case final cut)
+        Reading(r.substring(cut + 1), int.parse(r.substring(0, cut)) / 100),
+  ];
+  if (pack.hidesAddedEndings) {
+    final words = pack.layer('text')!, after = pack.layer('after')!;
+    final printed = StringBuffer(), end = pack.end(pack.passageOf(token));
+    for (var t = token; t < end; t++) {
+      printed.write(words.terms[words.id(t)]);
+      if (after.value(t).isNotEmpty) break;
+    }
+    readings = withoutEndings(readings, '$printed', byModel: byModel);
+  }
+  return (ref: null, edition: null, readings: readings);
 }
 
 /// The language of [text] by its script, for text without marks.

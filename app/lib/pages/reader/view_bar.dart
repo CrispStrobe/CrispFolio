@@ -278,6 +278,16 @@ class _OptionsBar extends StatelessWidget {
                 shelf.saveSettings();
               },
             ),
+          if (open && marks && shelf.showMarks && hasVowelEndings(pack.info.language))
+            FilterChip(
+              label: Text(tr('Vowels at the ends of words')),
+              tooltip: tr('They mostly tell case and mood, and are the least sure'),
+              selected: shelf.showEndings,
+              onSelected: (v) {
+                shelf.showEndings = v;
+                shelf.saveSettings();
+              },
+            ),
           if (open && other != null)
             FilterChip(
               label: Text(tr('Sentence by sentence')),
