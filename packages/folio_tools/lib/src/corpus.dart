@@ -66,18 +66,84 @@ Map<String, Map<String, String>> readManifest(String table) {
 String _path(String name) => name.replaceAll(r'\', '/').replaceFirst(RegExp(r'^\./'), '');
 
 /// Unpacks archives that hold several files. Word documents and EPUBs stay.
-Iterable<UserFile> unzipped(Iterable<UserFile> files) sync* {
-  for (final f in files) {
-    if (!_isZip(f.bytes) || _zipFormat(f) != null) {
-      yield f;
-      continue;
+/// The files of a dictionary for StarDict become one, named after its `.ifo`.
+Iterable<UserFile> unzipped(Iterable<UserFile> files) {
+  final all = [for (final f in files) ..._parts(f)];
+  final done = <UserFile>{}, out = <UserFile>[];
+  for (final f in all) {
+    final stem = starDictStem(f.name);
+    if (stem == null || !f.name.toLowerCase().endsWith('.ifo')) continue;
+    final archive = Archive();
+    for (final part in all.where((o) => starDictStem(o.name) == stem)) {
+      done.add(part);
+      archive.addFile(ArchiveFile.bytes(part.name.split('/').last, part.bytes)..lastModTime = 0);
     }
-    for (final part in ZipDecoder().decodeBytes(f.bytes)) {
-      final name = part.name.split('/').last;
-      if (!part.isFile || name.startsWith('.') || part.name.startsWith('__MACOSX/')) continue;
-      yield (name: part.name, bytes: Uint8List.fromList(part.content as List<int>));
-    }
+    // Packed the same way each time, so that a file is known again.
+    out.add((
+      name: f.name,
+      bytes: ZipEncoder().encodeBytes(archive, level: 0, modified: DateTime(2000)),
+    ));
   }
+  return [
+    ...out,
+    for (final f in all)
+      if (!done.contains(f) && (out.isEmpty || !besideDictionary(f.name))) f,
+  ];
+}
+
+/// Whether [name] is that of the licence or the instructions which come with a
+/// program or dictionary.
+bool besideDictionary(String name) => RegExp(
+  r'(^|/)(copying|install|readme|licen[cs]e|authors|news|changelog)(\.(txt|md|html))?$',
+  caseSensitive: false,
+).hasMatch(name.replaceAll(r'\', '/'));
+
+/// The name without its ending if the file is part of a dictionary for
+/// StarDict.
+String? starDictStem(String name) {
+  final m = RegExp(
+    r'^(.*)\.(ifo|idx|dict|syn)(\.gz|\.dz)?$',
+    caseSensitive: false,
+  ).firstMatch(name);
+  return m?[1];
+}
+
+Iterable<UserFile> _parts(UserFile f) sync* {
+  final Archive archive;
+  if (_isZip(f.bytes)) {
+    if (_zipFormat(f) != null) {
+      yield f;
+      return;
+    }
+    archive = ZipDecoder().decodeBytes(f.bytes);
+  } else {
+    final tar = _tar(f);
+    if (tar == null) {
+      yield f;
+      return;
+    }
+    archive = TarDecoder().decodeBytes(tar);
+  }
+  for (final part in archive) {
+    final name = part.name.split('/').last;
+    if (!part.isFile || name.startsWith('.') || part.name.startsWith('__MACOSX/')) continue;
+    yield (name: part.name, bytes: Uint8List.fromList(part.content as List<int>));
+  }
+}
+
+/// The archive in a file such as `name.tar.xz`, or null if it is none.
+List<int>? _tar(UserFile f) {
+  final m = RegExp(
+    r'\.(?:tar(?:\.(gz|xz|bz2))?|t(gz|xz|bz2|bz))$',
+    caseSensitive: false,
+  ).firstMatch(f.name);
+  if (m == null) return null;
+  return switch ((m[1] ?? m[2])?.toLowerCase()) {
+    'gz' => GZipDecoder().decodeBytes(f.bytes),
+    'xz' => XZDecoder().decodeBytes(f.bytes),
+    'bz2' || 'bz' => BZip2Decoder().decodeBytes(f.bytes),
+    _ => f.bytes,
+  };
 }
 
 bool _isZip(List<int> bytes) => bytes.length > 4 && bytes[0] == 0x50 && bytes[1] == 0x4B;
@@ -85,6 +151,10 @@ bool _isZip(List<int> bytes) => bytes.length > 4 && bytes[0] == 0x50 && bytes[1]
 String? _zipFormat(UserFile f) {
   final names = {for (final p in ZipDecoder().decodeBytes(f.bytes)) p.name};
   if (names.contains('word/document.xml')) return 'docx';
+  if (names.any((n) => n.toLowerCase().endsWith('.ifo')) &&
+      names.every((n) => !n.contains('/') && starDictStem(n) != null)) {
+    return 'stardict';
+  }
   return names.contains('META-INF/container.xml') ? 'epub' : null;
 }
 
@@ -182,7 +252,7 @@ class CorpusImport {
     final warnings = <String, int>{};
     ImportResult Function(PackInfo)? make;
     ParallelTexts? parallel;
-    var about = const <String, String>{};
+    var about = const <String, String>{}, dictionary = kind == 'stardict';
     switch (kind) {
       case 'docx':
         (make, about) = readDocx(file.bytes);
@@ -199,10 +269,25 @@ class CorpusImport {
         );
       case 'tmx':
         parallel = readTmx(readText(file.name, file.bytes));
+      case 'stardict':
+        if (!_isZip(file.bytes)) throw UserError('Choose all files of the dictionary together');
+        (make, about) = readStarDict({
+          for (final p in ZipDecoder().decodeBytes(file.bytes)) p.name: p.readBytes()!,
+        });
       default:
         final source = readText(file.name, file.bytes);
         if (kind == 'tei') about = describeTei(source);
+        if (kind == 'tei' && isTeiDictionary(source)) {
+          dictionary = true;
+          about = {...about}..remove('language');
+          if (teiDictionaryLanguage(source) case final l?) about['language'] = l;
+        }
         make = (info) => importText(kind, source, info, entities: entities, codes: codes);
+    }
+    // Names such as `lat-deu` say which language is explained.
+    if (dictionary && !about.containsKey('language')) {
+      final pair = RegExp(r'(?:^|-)([a-z]{3})-[a-z]{3}(?![a-z])').firstMatch(short);
+      if (pair != null) about = {...about, 'language': pair[1]!};
     }
     final known = {
       for (final MapEntry(:key, :value) in about.entries)
@@ -253,7 +338,8 @@ class CorpusImport {
       }
       if (packs.isEmpty) throw UserError('No text found in this file');
     } else {
-      final sample = known['language'] != null
+      // The words of a dictionary may be explained in another language.
+      final sample = known['language'] != null || dictionary
           ? ''
           : _start(Pack.open(make!(info(id, 'und')).pack.build()));
       keep(make!(info(id, _language(known, sample, file.name))));
@@ -270,6 +356,8 @@ class CorpusImport {
       const long = {
         'lat': 'la', 'deu': 'de', 'ger': 'de', 'eng': 'en', 'fra': 'fr', 'fre': 'fr', //
         'heb': 'he', 'ara': 'ar', 'per': 'fa', 'fas': 'fa', 'ita': 'it', 'spa': 'es', 'nld': 'nl',
+        'ell': 'el', 'gre': 'el', 'tur': 'tr', 'por': 'pt', 'pol': 'pl', 'rus': 'ru', 'swe': 'sv',
+        'dan': 'da', 'fin': 'fi', 'ces': 'cs', 'hun': 'hu', 'swa': 'sw', 'gle': 'ga', 'cym': 'cy',
       };
       // `de-DE` says more than we need; `la-x-medieval` does not.
       final plain = said.replaceFirst(RegExp(r'-[a-z]{2}$'), '');

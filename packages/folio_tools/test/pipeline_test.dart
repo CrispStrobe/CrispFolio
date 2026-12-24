@@ -2,10 +2,12 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:test/test.dart';
+import 'package:xml/xml.dart';
 
 PackInfo info(String id, String language, [String references = 'plain']) => PackInfo(
   id: id,
@@ -479,6 +481,88 @@ void main() {
       // Another file must not take its place.
       final other = file('andere/pax.txt', 'aliud est in et non');
       expect(Pack.open(CorpusImport(library).add(other).packs.single).info.id, 'pax-2');
+    });
+
+    test('a dictionary for StarDict is made of several files', () {
+      List<int> number(int n) => (ByteData(4)..setUint32(0, n)).buffer.asUint8List();
+      final articles = [
+        utf8.encode(
+          '<i>noun</i><br><ol><li><div>Ahn</div></li><li><ol><li>Vater</li></ol></li></ol>',
+        ),
+        utf8.encode('weg'),
+      ];
+      final files = <UserFile>[
+        (
+          name: 'x/lat-deu.ifo',
+          bytes: utf8.encode('StarDict\nbookname=Wörterbuch\nsametypesequence=h\n'),
+        ),
+        (
+          name: 'x/lat-deu.idx',
+          bytes: Uint8List.fromList([
+            ...utf8.encode('avus'), 0, ...number(0), ...number(articles[0].length), //
+            ...utf8.encode('via'), 0, ...number(articles[0].length), ...number(3),
+            ...utf8.encode('vis'), 0, ...number(9999), ...number(3),
+          ]),
+        ),
+        (
+          name: 'x/lat-deu.dict.dz',
+          bytes: GZipEncoder().encodeBytes([...articles[0], ...articles[1]]),
+        ),
+        (
+          name: 'x/lat-deu.syn',
+          bytes: Uint8List.fromList([...utf8.encode('avi'), 0, ...number(0)]),
+        ),
+        file('x/COPYING', 'This is the licence and it is long'),
+      ];
+      final tar = Archive();
+      for (final f in files) {
+        tar.addFile(ArchiveFile.bytes(f.name, f.bytes));
+      }
+      final packed = (
+        name: 'd.tar.gz',
+        bytes: GZipEncoder().encodeBytes(TarEncoder().encodeBytes(tar)),
+      );
+      final one = unzipped(files).single, same = unzipped([packed]).single;
+      expect(one.bytes, same.bytes);
+      expect(formatOf(one), 'stardict');
+      final done = CorpusImport(MemoryLibrary(const [])).add(same);
+      expect(done.problem, isNull);
+      expect(done.warnings['entry outside of the file left out'], 1);
+      final pack = Pack.open(done.packs.single), info = pack.info;
+      expect((info.id, info.language, info.title), ('lat-deu', 'la', 'Wörterbuch'));
+      expect(info.references, 'lexicon');
+      expect(
+        [for (var p = 0; p < pack.passageCount; p++) pack.passageText(p)],
+        ['avus\nnoun\n1. Ahn\n2. a) Vater', 'via\nweg', 'avi\n→ avus'],
+      );
+      // One of the files alone is not enough.
+      expect(
+        CorpusImport(MemoryLibrary(const [])).add(unzipped([files.first]).single).problem,
+        contains('.idx'),
+      );
+    });
+
+    test('a dictionary goes to TEI Lex-0 and comes back', () {
+      const tei =
+          '<TEI><teiHeader><fileDesc><titleStmt><title>W</title></titleStmt></fileDesc></teiHeader>'
+          '<text><body><entry><form xml:lang="la"><orth>avus</orth><form type="infl"><orth>avi</orth>'
+          '</form></form><gramGrp><pos>noun</pos><gen>m</gen></gramGrp>'
+          '<sense><cit type="trans"><quote>Ahn</quote></cit><cit type="trans"><quote>Alter</quote>'
+          '</cit></sense><sense><usg>poet.</usg><def>Greis &amp; Vater</def><note>selten</note></sense>'
+          '<etym>dunkel</etym></entry></body></text></TEI>';
+      final first = Pack.open(
+        CorpusImport(MemoryLibrary(const [])).add(file('w.xml', tei)).packs.single,
+      );
+      expect((first.info.references, first.info.language), ('lexicon', 'la'));
+      const article =
+          'avus\nnoun, m (avi)\n1. Ahn, Alter\n2. (poet.) Greis & Vater\nselten\nEtymology: dunkel';
+      expect(first.passageText(0), article);
+      final written = utf8.decode(exportText(first, 'tei'));
+      expect(written, contains('<sense xml:id="e1.s1" n="1"><def>Ahn, Alter</def></sense>'));
+      expect(written, contains('<etym>dunkel</etym>'));
+      XmlDocument.parse(written);
+      final again = CorpusImport(MemoryLibrary(const [])).add(file('w2.xml', written)).packs.single;
+      expect(Pack.open(again).passageText(0), article);
     });
 
     test('a manifest with a wrong column is refused', () {

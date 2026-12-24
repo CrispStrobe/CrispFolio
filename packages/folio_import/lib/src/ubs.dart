@@ -87,7 +87,8 @@ ImportResult importUbs(String entries, String domains, PackInfo info) {
     }
     for (final n in _list(e['Notes'])) {
       final text = _marks(n['Content'] as String? ?? '');
-      if (text.isNotEmpty) line('Note: $text');
+      // Translators have left some of their placeholders.
+      if (text.isNotEmpty && !text.startsWith('NEW NOTE')) line('Note: $text');
     }
     pack.append('\n');
   }

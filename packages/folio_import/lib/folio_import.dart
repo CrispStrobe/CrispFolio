@@ -5,6 +5,7 @@ export 'src/biblical.dart';
 export 'src/beta_code.dart';
 export 'src/catalogue.dart';
 export 'src/describe.dart';
+export 'src/dictionary.dart';
 export 'src/documents.dart';
 export 'src/collections.dart';
 export 'src/conllu.dart';

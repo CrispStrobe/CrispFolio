@@ -14,9 +14,9 @@ the same code, in pure Dart. Texts stay on your device. Free software (MIT).
 | **Search** | Spellings, dictionary forms, grammar, distances, scanning errors, meaning |
 | **Compare** | Editions, quotations, unmarked parallels, word statistics |
 | **Analyse** | Dictionary forms, word classes, forms and syntax with spaCy, greCy, odyCy, LatinCy and DictaBERT models |
-| **Import** | TEI, TUSTEP, OpenITI, Word, EPUB, HTML, Markdown, tables, TMX, plain text; one file or a whole corpus |
+| **Import** | TEI, TUSTEP, OpenITI, Word, EPUB, HTML, Markdown, tables, TMX, plain text, dictionaries (StarDict, TEI Lex-0); one file or a whole corpus |
 | **Translate** | Models on your own computer, or services with your own key; whole texts, with checks |
-| **Export** | Word, HTML, Markdown, CSV, JSON lines, TMX, TEI, plain text, with translations beside the text |
+| **Export** | Word, HTML, Markdown, CSV, JSON lines, TMX, TEI (dictionaries as Lex-0), plain text, with translations beside the text |
 
 ## Start
 

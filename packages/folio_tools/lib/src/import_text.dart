@@ -14,7 +14,8 @@ const importFormats = {
   'markdown': 'Markdown',
   'table': 'Table (CSV, TSV) or JSON lines',
   'tmx': 'Translation memory (TMX)',
-  'tei': 'TEI XML',
+  'tei': 'TEI XML, also dictionaries',
+  'stardict': 'Dictionary (StarDict)',
   'tustep': 'TUSTEP',
   'usfm': 'USFM (Bible)',
   'openiti': 'OpenITI mARkdown',
@@ -45,6 +46,7 @@ ImportResult importText(
       ? const <String, String>{}
       : parseEntities(entities, hexWithoutX: true);
   final result = switch (format) {
+    'tei' when isTeiDictionary(source) => importTeiDictionary(source, info),
     'tei' => importTei(source, info, entities: characters),
     'tustep' => importTustep(
       source,

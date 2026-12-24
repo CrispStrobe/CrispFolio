@@ -256,7 +256,29 @@ Future<int> _import(FolderLibrary library, List<String> arguments) async {
     prefix: parsed.option('prefix') ?? '',
     again: parsed.flag('again'),
   );
-  final paths = [for (final path in rest) ..._filesIn(path)];
+  final found = [for (final path in rest) ..._filesIn(path)];
+  // The files of a dictionary for StarDict belong together.
+  final dictionaries = {
+    for (final (path, _) in found)
+      if (path.toLowerCase().endsWith('.ifo')) starDictStem(path)!,
+  };
+  List<String> together(String path) {
+    final stem = path.toLowerCase().endsWith('.ifo') ? starDictStem(path) : null;
+    if (stem == null) return [path];
+    final all = File(path).parent.listSync().whereType<File>().map((f) => f.path);
+    return [
+      for (final p in all)
+        if (starDictStem(p) == stem || p == path) p,
+    ];
+  }
+
+  final paths = [
+    for (final f in found)
+      if (f.$1.toLowerCase().endsWith('.ifo') ||
+          !dictionaries.contains(starDictStem(f.$1)) &&
+              (dictionaries.isEmpty || !besideDictionary(f.$1)))
+        f,
+  ];
   if (work.facts.containsKey('id') && paths.length > 1) {
     throw UserError('--id is for a single file. Use --prefix, or --manifest for many');
   }
@@ -265,7 +287,14 @@ Future<int> _import(FolderLibrary library, List<String> arguments) async {
   for (final (path, name) in paths) {
     final Iterable<UserFile> files;
     try {
-      files = unzipped([(name: name, bytes: Uint8List.fromList(_bytes(path)))]).toList();
+      final folder = name.substring(0, name.length - name.split(RegExp(r'[/\\]')).last.length);
+      files = unzipped([
+        for (final p in together(path))
+          (
+            name: p == path ? name : '$folder${p.split(RegExp(r'[/\\]')).last}',
+            bytes: Uint8List.fromList(_bytes(p)),
+          ),
+      ]).toList();
     } on FormatException catch (e) {
       failed++;
       stderr.writeln('$path: ${e.message}');

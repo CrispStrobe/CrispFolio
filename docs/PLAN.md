@@ -27,8 +27,8 @@ Open tasks only.
    both the better print and the syntax; the columns of Migne for the Patrologia Graeca.
 12. **Variants**: live readings from the Münster NTVMR.
 13. **Bible Aquifer**: other languages, and ACAI people and places.
-14. **Dictionaries**: exchange as TEI Lex-0; import StarDict. Word forms from the inflection
-   tables of Wiktionary, if they improve dictionary forms on the test texts.
+14. **Dictionaries**: word forms from the inflection tables of Wiktionary, if they improve
+   dictionary forms on the test texts.
 15. **More authors**: Cusanus, Baumgarten and Drey. Needs open transcriptions;
    for Baumgarten and Drey we have found only scans.
 16. **SWORD modules**: import from the user's own modules.
