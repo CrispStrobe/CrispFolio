@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-07, Per-collection deferred work indices**: converted `folio_import/lib/src/works/works.dart`
+  (and `tool/generate_works.py`) to per-collection `deferred` imports so each collection's work
+  index loads on demand instead of pulling the entire ~1.7 MB catalogue as one chunk.
 - **IMP-06, Download resilience and integrity**: added request/stream timeouts and transient error
   retries in `download.dart` and `models.dart`, resumable `Range` downloads for `.part` model
   files via `ResumableWorkshop`/`FileWorkshop`, and optional SHA-256 verification for prebuilt
