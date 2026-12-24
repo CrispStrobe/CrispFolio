@@ -599,6 +599,49 @@ def sefaria():
                   re.sub(r'^The Jerusalem Talmud, ', '', edition), b['json_url'].split('/json/')[1], licence, credit)
 
 
+def bonaventure():
+    data = json.loads(read(HERE + '/tool/hf_clearance.json'))
+    for item in data['items']:
+        if not item.get('mirror') or not item['id'].startswith('bonaventure-'):
+            continue
+        ed = item['edition']
+        parts = [ed.get('edition') or '', ed.get('translator') or ed.get('editor') or '',
+                 ed.get('publisher') or '', ed.get('year') or '']
+        edition = ' · '.join(p for p in parts if p)
+        size = item['source'].get('bytes') or 1
+        yield row('bonaventure.' + item['id'].removeprefix('bonaventure-'), item['language'], size,
+                  item['author'], item['title'], edition, item['mirror_path'],
+                  'LicenseRef-Public-Domain', 'Audited public-domain edition; see tool/hf_clearance.json')
+    yield row('bonaventure.sentences-scta', 'la', 19_000_000, 'Bonaventure',
+              'Commentaria in quatuor libros Sententiarum',
+              'Quaracchi 1882–1889, SCTA transcription', 'scta:bonaventurecommentary',
+              'CC-BY-NC-SA-4.0', 'Scholastic Commentaries and Texts Archive (SCTA), CC BY-NC-SA 4.0')
+
+
+def public_domain():
+    data = json.loads(read(HERE + '/tool/hf_clearance.json'))
+    for item in data['items']:
+        if not item.get('mirror') or item['id'].startswith('bonaventure-'):
+            continue
+        ed = item['edition']
+        parts = [ed.get('edition') or '', ed.get('translator') or ed.get('editor') or '',
+                 ed.get('publisher') or '', ed.get('year') or '']
+        edition = ' · '.join(p for p in parts if p)
+        size = item['source'].get('bytes') or 1
+        yield row('public-domain.' + item['id'], item['language'], size,
+                  item['author'], item['title'], edition, item['mirror_path'],
+                  'LicenseRef-Public-Domain', 'Audited public-domain edition; see tool/hf_clearance.json')
+
+
+def scta():
+    data = json.loads(read(HERE + '/tool/scta_works.json'))
+    for work in data['works']:
+        if work.get('excluded_reason'):
+            continue
+        yield row('scta.' + work['id'], work.get('language', 'la'), work['kilobytes'] * 1000,
+                  work.get('author') or '', work['title'], 'SCTA reading text', work['id'])
+
+
 COLLECTIONS = {
     'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
     'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
@@ -619,6 +662,9 @@ COLLECTIONS = {
     'syriac': syriac,
     'coptic': coptic,
     'sefaria': sefaria,
+    'bonaventure': bonaventure,
+    'public-domain': public_domain,
+    'scta': scta,
 }
 
 

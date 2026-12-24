@@ -1,5 +1,6 @@
 // Made by tool/generate_works.py. Do not change by hand.
 
+import 'bonaventure.g.dart' deferred as bonaventure;
 import 'coptic.g.dart' deferred as coptic;
 import 'csel.g.dart' deferred as csel;
 import 'dfhg.g.dart' deferred as dfhg;
@@ -16,6 +17,8 @@ import 'patrologia_graeca.g.dart' deferred as patrologia_graeca;
 import 'patrologia_latina.g.dart' deferred as patrologia_latina;
 import 'perseus_greek.g.dart' deferred as perseus_greek;
 import 'perseus_latin.g.dart' deferred as perseus_latin;
+import 'public_domain.g.dart' deferred as public_domain;
+import 'scta.g.dart' deferred as scta;
 import 'sefaria.g.dart' deferred as sefaria;
 import 'syriac.g.dart' deferred as syriac;
 
@@ -76,6 +79,15 @@ Future<String> rowsOf(String collection) async {
     case 'sefaria':
       await sefaria.loadLibrary();
       return sefaria.rows;
+    case 'bonaventure':
+      await bonaventure.loadLibrary();
+      return bonaventure.rows;
+    case 'public-domain':
+      await public_domain.loadLibrary();
+      return public_domain.rows;
+    case 'scta':
+      await scta.loadLibrary();
+      return scta.rows;
     default:
       return '';
   }

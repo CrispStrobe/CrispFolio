@@ -10,8 +10,10 @@ import 'fragments.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
 import 'report.dart';
+import 'scta.dart';
 import 'sefaria.dart';
 import 'tei.dart';
+import 'tustep.dart';
 import 'treebanks.dart';
 import 'web_texts.dart';
 import 'works/works.dart' as index;
@@ -503,6 +505,87 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     build: (info, work, fetch) async => importSefaria(
       await fetch(Uri.parse('https://storage.googleapis.com/sefaria-export/json/${work.place}')),
+      info,
+    ),
+  ),
+  Collection(
+    id: 'bonaventure',
+    title: 'Bonaventure in four languages',
+    about: 'Bonaventure in Latin, French, German and English, from audited public-domain editions',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Audited public-domain editions: Archive.org scans and the Bibliothek der Kirchenväter; '
+        'provenance and rights in cstr/crispfolio-sources',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+    notes: const [
+      'OCR transcriptions of old editions: quality varies and the text is not proofread.',
+      'Pseudo-Bonaventuran works are marked as such: the Life of Christ, the German Betrachtungen '
+          'and the Meditations in the first French volume; the Psalter is a traditional attribution.',
+      'French volume 4 is not digitised; titles in the mixed French volumes are attributed per treatise.',
+      'The Sentences commentary comes from SCTA under CC BY-NC-SA 4.0 and is omitted in store builds.',
+    ],
+    build: (info, work, fetch) async {
+      if (work.place == 'scta:bonaventurecommentary') {
+        return importScta(
+          await fetch(
+            Uri.https('scta.info', '/api/corpus/v1/texts/bonaventurecommentary', {'format': 'xml'}),
+          ),
+          info,
+        );
+      }
+      return importPlain(
+        await fetch(
+          Uri.parse(
+            'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
+          ),
+        ),
+        info,
+      );
+    },
+  ),
+  Collection(
+    id: 'public-domain',
+    title: 'Public-domain theology and classics',
+    about:
+        'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict '
+        'and Jacobus de Voragine in audited public-domain editions',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Audited public-domain editions: Archive.org scans, Bibliothek der Kirchenväter and '
+        'Project Gutenberg; provenance and rights in cstr/crispfolio-sources',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+    notes: const [
+      'Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the '
+          'underlying translations and editions are public domain.',
+      'BKV texts are converted from the BKV EPUB; BKV asks users to cite the source.',
+      'OCR transcriptions and older translations: quality varies and the text is not proofread.',
+    ],
+    build: (info, work, fetch) async => importPlain(
+      await fetch(
+        Uri.parse(
+          'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
+        ),
+      ),
+      info,
+    ),
+  ),
+  Collection(
+    id: 'scta',
+    title: 'SCTA: scholastic commentaries',
+    about:
+        'Latin scholastic commentaries, questions and treatises from the Scholastic Commentaries '
+        'and Texts Archive (SCTA)',
+    licence: 'CC-BY-NC-SA-4.0',
+    credit: 'Scholastic Commentaries and Texts Archive (SCTA), https://scta.info, CC BY-NC-SA 4.0',
+    source: 'https://scta.info',
+    notes: const [
+      'Only works that SCTA marks for offline reading are offered; works marked download:false are left out.',
+      'Summa Halensis is held back until its older CC BY-NC-ND 3.0 file notice is settled against '
+          'the corpus CC BY-NC-SA 4.0 notice.',
+      'The text is the SCTA reading text; earlier transcription and OCR errors may remain.',
+    ],
+    build: (info, work, fetch) async => importScta(
+      await fetch(Uri.https('scta.info', '/api/corpus/v1/texts/${work.place}', {'format': 'xml'})),
       info,
     ),
   ),
