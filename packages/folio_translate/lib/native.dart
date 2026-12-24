@@ -10,6 +10,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
+import 'package:folio_core/folio_core.dart' show SentencePair;
 
 import 'folio_translate.dart';
 
@@ -191,43 +192,64 @@ class IsolateEncoder implements Encoder {
   final String model;
   final int workers;
 
+  // Starting takes as long as a few texts.
   @override
-  Stream<Float32List> encode(List<String> texts) async* {
-    // Starting takes as long as a few texts.
-    final count = min(workers, (texts.length / 8).ceil());
-    final ports = [for (var i = 0; i < count; i++) ReceivePort()];
-    final started = <Isolate>[];
-    try {
-      final answers = <StreamIterator<Object?>>[];
-      for (final (i, port) in ports.indexed) {
-        answers.add(StreamIterator(port));
-        final own = [for (var t = i; t < texts.length; t += count) texts[t]];
-        started.add(
-          await Isolate.spawn(_work, (port.sendPort, model, own), onError: port.sendPort),
-        );
-      }
-      for (var t = 0; t < texts.length; t++) {
-        final answer = answers[t % count];
-        await answer.moveNext();
-        if (answer.current case final Float32List direction) {
-          yield direction;
-        } else {
-          throw FormatException('${(answer.current as List).first}');
-        }
-      }
-    } finally {
-      for (final p in ports) {
-        p.close();
-      }
-      for (final i in started) {
-        i.kill(priority: Isolate.immediate);
-      }
-    }
-  }
+  Stream<Float32List> encode(List<String> texts) =>
+      _share(texts, min(workers, (texts.length / 8).ceil()), model, _work);
 
   static Future<void> _work((SendPort, String, List<String>) job) async {
     final (answers, model, texts) = job;
     await DartEncoder.ofFile(File(model).readAsBytesSync()).encode(texts).forEach(answers.send);
+  }
+}
+
+/// Tells how surely the words of each of the [pairs] belong together, with
+/// several isolates that each read the model from [path].
+/// See [WordMatcher.judge].
+Stream<Float32List> matchWords(String path, List<SentencePair> pairs, {int workers = 2}) =>
+    _share(pairs, min(workers, (pairs.length / 16).ceil()), path, _match);
+
+void _match((SendPort, String, List<SentencePair>) job) {
+  final (answers, path, pairs) = job;
+  final matcher = WordMatcher.ofFile(File(path).readAsBytesSync());
+  for (final (:source, :target) in pairs) {
+    answers.send(matcher.judge(source, target).last);
+  }
+}
+
+/// Lets [count] isolates do [work] for the [jobs] in turn, and gives the results
+/// in the order of the jobs.
+Stream<Float32List> _share<T>(
+  List<T> jobs,
+  int count,
+  String model,
+  void Function((SendPort, String, List<T>)) work,
+) async* {
+  final ports = [for (var i = 0; i < count; i++) ReceivePort()];
+  final started = <Isolate>[];
+  try {
+    final answers = <StreamIterator<Object?>>[];
+    for (final (i, port) in ports.indexed) {
+      answers.add(StreamIterator(port));
+      final own = [for (var t = i; t < jobs.length; t += count) jobs[t]];
+      started.add(await Isolate.spawn(work, (port.sendPort, model, own), onError: port.sendPort));
+    }
+    for (var t = 0; t < jobs.length; t++) {
+      final answer = answers[t % count];
+      await answer.moveNext();
+      if (answer.current case final Float32List result) {
+        yield result;
+      } else {
+        throw FormatException('${(answer.current as List).first}');
+      }
+    }
+  } finally {
+    for (final p in ports) {
+      p.close();
+    }
+    for (final i in started) {
+      i.kill(priority: Isolate.immediate);
+    }
   }
 }
 

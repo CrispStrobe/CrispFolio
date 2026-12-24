@@ -314,6 +314,46 @@ void main() {
     expect(showInterlinear(shown), contains('= Mensch sprach'));
   });
 
+  test('a model links the words better, if there is one for the languages', () async {
+    Pack text(String id, String language, String verse) =>
+        open(importVerseLines(verse, 'JHN 1:1', info(id, language, 'bible')));
+    final shelf = _LibraryWithLinks([
+      text('gr', 'grc', 'θεὸς ἔκτισεν'),
+      text('en', 'en', 'he made'),
+      text('de', 'de', 'er schuf'),
+      text('he', 'hbo', 'ברא אלהים'),
+    ]);
+    final align = commands.singleWhere((c) => c.name == 'align');
+    Future<Json> link(String to, [String? model]) =>
+        align(shelf, {'text': 'gr', 'translation': to, 'model': ?model});
+    String at(String id) => shelf.packs.firstWhere((p) => p.id == id).notes.join();
+
+    // The words stand crosswise, which only the model knows.
+    final done = await link('en');
+    expect(done['model'], startsWith('PhilBerta'));
+    final en = await shelf.open('en');
+    expect([for (var t = 0; t < 2; t++) en.layer(linkLayer('gr'))!.value(t)], ['2', '1']);
+    expect(at('en'), contains('PhilBerta'));
+    expect(isLinkedBy(linkModels.first, (await shelf.open('gr')).info, en.info), isTrue);
+
+    // What helped with another text stays noted.
+    await link('en', 'none');
+    expect(at('en'), isEmpty);
+    await link('en');
+    await align(shelf, {'text': 'de', 'translation': 'en'});
+    expect(at('en'), contains('linked the words to gr: PhilBerta'));
+
+    expect(await link('en', 'none'), isNot(contains('model')));
+    expect(at('en'), isEmpty);
+    // This one is for other languages, and not installed.
+    expect(await link('de'), isNot(contains('model')));
+    Matcher says(String text) =>
+        throwsA(isA<UserError>().having((e) => e.message, 'message', contains(text)));
+    await expectLater(link('de', 'links'), says('There is: links-ugarit'));
+    await expectLater(link('de', 'links-ugarit'), says('folio get links-ugarit'));
+    await expectLater(link('he', 'links'), says('There is none'));
+  });
+
   test('works with a translation teach the words of others', () async {
     Pack text(String id, String language, {String references = 'plain', int words = 6}) {
       final builder = PackBuilder(info(id, language, references));
@@ -603,6 +643,25 @@ class _Shelf extends MemoryLibrary implements ModelLibrary, Translator {
             (source: i, weight: words[i] == 'homo' ? 0.1 : 0.9),
         ],
       );
+    }
+  }
+}
+
+/// Has a model that links the first words with the last.
+class _LibraryWithLinks extends MemoryLibrary implements LinkingLibrary {
+  _LibraryWithLinks(super.packs);
+
+  @override
+  Set<String> get installedModels => {'links'};
+
+  @override
+  Stream<Float32List> judge(WordLinkModel model, List<SentencePair> pairs) async* {
+    for (final (:source, :target) in pairs) {
+      final n = target.words.length;
+      yield Float32List.fromList([
+        for (var i = 0; i < source.words.length; i++)
+          for (var j = 0; j < n; j++) i + j == n - 1 ? 1 : 0,
+      ]);
     }
   }
 }

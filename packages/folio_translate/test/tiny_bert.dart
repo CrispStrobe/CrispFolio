@@ -63,7 +63,7 @@ Map<String, List<int>> _norm(String name) => {
 };
 
 /// Numbers that a program in Python can make as well.
-Float32List _numbers(String name, int count) {
+Float32List numbersFor(String name, int count) {
   final seed = name.codeUnits.fold(0, (a, b) => a + b) * 31 + name.length;
   final out = Float32List(count);
   for (var i = 0; i < count; i++) {
@@ -76,11 +76,11 @@ Float32List _numbers(String name, int count) {
 }
 
 /// A file as models are published: safetensors.
-Uint8List _published(Map<String, List<int>> shapes) {
+Uint8List published(Map<String, List<int>> shapes) {
   final head = <String, Object?>{}, data = BytesBuilder();
   shapes.forEach((name, shape) {
     final from = data.length;
-    data.add(Uint8List.sublistView(_numbers(name, shape.reduce((a, b) => a * b))));
+    data.add(Uint8List.sublistView(numbersFor(name, shape.reduce((a, b) => a * b))));
     head[name] = {
       'dtype': 'F32',
       'shape': shape,
@@ -140,16 +140,18 @@ String tinyTokenizer({required bool own}) => jsonEncode({
 });
 
 Future<Uint8List> tinyBert(Map<String, List<int>> shapes, {required bool own}) async {
-  final out = BytesBuilder(), all = _published(shapes);
+  final out = BytesBuilder(), all = published(shapes);
   await convertBert(
     config: tinyConfig(),
     tokenizer: tinyTokenizer(own: own),
-    // In parts that end anywhere, as they arrive from the net.
-    weights: Stream.fromIterable([
-      for (var i = 0; i < all.length; i += 9973)
-        all.sublist(i, i + 9973 > all.length ? all.length : i + 9973),
-    ]),
+    weights: inParts(all),
     write: (part) async => out.add(part),
   );
   return out.takeBytes();
 }
+
+/// In parts that end anywhere, as they arrive from the net.
+Stream<List<int>> inParts(Uint8List all) => Stream.fromIterable([
+  for (var i = 0; i < all.length; i += 9973)
+    all.sublist(i, i + 9973 > all.length ? all.length : i + 9973),
+]);

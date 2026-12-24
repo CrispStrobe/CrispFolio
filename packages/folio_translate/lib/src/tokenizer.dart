@@ -22,22 +22,14 @@ class MarianTokenizer {
       file.values['${pre}scores'] as List,
       file.values['${pre}types'] as List,
     );
-    if (file.values['${pre}charsmap'] case final Uint8List map when map.length > 4) {
-      final size = ByteData.sublistView(map).getUint32(0, Endian.little);
-      final data = ByteData.sublistView(map, 4, 4 + size);
-      _trie = Uint32List.fromList([
-        for (var i = 0; i < size; i += 4) data.getUint32(i, Endian.little),
-      ]);
-      _replacements = Uint8List.sublistView(map, 4 + size);
-    }
+    _normalise = Normaliser(file.values['${pre}charsmap']);
   }
 
   final List<String> _tokens;
   final int _unknown, _end;
   final _ids = <String, int>{};
   late final Pieces _known;
-  Uint32List? _trie;
-  Uint8List _replacements = Uint8List(0);
+  late final Normaliser _normalise;
 
   /// Codes such as `>>deu<<` for models that translate into several languages.
   late final Set<String> targets = {
@@ -79,10 +71,26 @@ class MarianTokenizer {
     }
     return (text: out.toString().trim(), words: words);
   }
+}
 
-  /// Replaces characters by the table of the model, mostly Unicode's
-  /// compatible forms, and closes up spaces.
-  String _normalise(String text) {
+/// Replaces characters by the table of a SentencePiece model.
+class Normaliser {
+  Normaliser(Object? map) {
+    if (map is! Uint8List || map.length <= 4) return;
+    final size = ByteData.sublistView(map).getUint32(0, Endian.little);
+    final data = ByteData.sublistView(map, 4, 4 + size);
+    _trie = Uint32List.fromList([
+      for (var i = 0; i < size; i += 4) data.getUint32(i, Endian.little),
+    ]);
+    _replacements = Uint8List.sublistView(map, 4 + size);
+  }
+
+  Uint32List? _trie;
+  Uint8List _replacements = Uint8List(0);
+
+  /// [text] with other characters, mostly Unicode's compatible forms, and with
+  /// marks for the spaces.
+  String call(String text) {
     final trie = _trie;
     var out = text;
     if (trie != null) {

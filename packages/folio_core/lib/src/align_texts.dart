@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'align.dart';
 import 'fold.dart';
 import 'numbering.dart';
@@ -9,6 +11,12 @@ import 'words.dart';
 
 /// A text and its translation.
 typedef TextPair = ({Pack source, Pack translation});
+
+/// The words of a sentence, and what stands after each: spaces and marks.
+typedef Sentence = ({List<String> words, List<String> gaps});
+
+/// A sentence and its translation.
+typedef SentencePair = ({Sentence source, Sentence target});
 
 /// Links the words of a translation to those of its source. Both texts need
 /// passages that correspond.
@@ -48,7 +56,7 @@ class TextAligner {
 
   /// The values of the layer `link:<source>`, one for each word of the
   /// translation. Complete when [run] has come to its end.
-  late final List<String> links;
+  late List<String> links;
 
   /// Helpers without lemmas take over those of [source].
   late final _lemmas = hasLemmas(source);
@@ -129,6 +137,38 @@ class TextAligner {
 
   /// Does the work in small steps. Each gives the share that is done.
   Iterable<double> run() sync* {
+    yield* learn();
+    link();
+  }
+
+  /// What was learnt about the words of each of [_parts].
+  late final List<List<WordLink>> _learnt;
+
+  /// The sentences whose words belong together, for a model that can judge them.
+  /// Known after [learn]. None if people have linked the texts.
+  List<SentencePair> get sentences {
+    if (_numbered) return const [];
+    Sentence sentence(Pack pack, Iterable<int> tokens) {
+      final text = pack.layer('text')!, after = pack.layer('after')!;
+      return (
+        words: [for (final t in tokens) text.value(t)],
+        gaps: [for (final t in tokens) after.value(t)],
+      );
+    }
+
+    return [
+      for (final (i, (tokens, start)) in _parts.indexed)
+        (
+          source: sentence(source, tokens),
+          target: sentence(translation, [
+            for (var t = 0; t < _pairs[i].target.length; t++) start + t,
+          ]),
+        ),
+    ];
+  }
+
+  /// Learns the words from the texts, the first part of the work.
+  Iterable<double> learn() sync* {
     final long = [..._texts.where(_long)], before = long.isEmpty ? 0.0 : 0.4;
     // Helpers whose passages are short can help to find the sentences too.
     final short = [...helpers.where((h) => !long.contains(h))];
@@ -142,13 +182,57 @@ class TextAligner {
     for (final done in aligner.train()) {
       yield before + done * (0.92 - before);
     }
+    final learnt = <List<WordLink>>[];
+    for (var i = 0; i < _parts.length; i++) {
+      learnt.add(aligner.links(i));
+      if (i % 64 == 0) yield 0.92 + 0.08 * i / _parts.length;
+    }
+    _learnt = learnt;
+  }
+
+  /// What the judgement of a pair of words must be at least: to link them, to be
+  /// sure of it, and to believe what was learnt from the texts.
+  static const _likely = 1e-3, _certain = 0.1, _possible = 1e-8;
+
+  /// The links of part [i], and whether they are sure.
+  Iterable<(int source, int target, bool sure)> _linksOf(int i, Float32List? judged) sync* {
+    final learnt = _learnt[i];
+    if (judged == null) {
+      for (final l in learnt) {
+        yield (l.source, l.target, l.score >= 0.5);
+      }
+      return;
+    }
+    final width = _pairs[i].target.length;
+    final both = <int>{};
+    for (final l in learnt) {
+      final at = l.source * width + l.target, share = judged[at];
+      if (share > _likely) {
+        both.add(at);
+      } else if (share.isNaN) {
+        yield (l.source, l.target, l.score >= 0.5);
+      } else if (share > _possible) {
+        yield (l.source, l.target, false);
+      }
+    }
+    for (var at = 0; at < judged.length; at++) {
+      if (judged[at] > _likely) {
+        yield (at ~/ width, at % width, judged[at] >= _certain || both.contains(at));
+      }
+    }
+  }
+
+  /// Makes the [links] from what was learnt, and from how surely the words of
+  /// each of the [sentences] belong together: for each word of the source, a
+  /// number from 0 to 1 for each word of the translation. It is not a number
+  /// where nothing is known.
+  void link([List<Float32List> judged = const []]) {
     // For each word of the translation, tokens of the source.
     final found = List.generate(translation.tokenCount, (_) => <(int, bool)>[]);
     for (final (i, (tokens, start)) in _parts.indexed) {
-      for (final l in aligner.links(i)) {
-        found[start + l.target].add((tokens[l.source], l.score >= 0.5));
+      for (final (s, t, sure) in _linksOf(i, judged.isEmpty ? null : judged[i])) {
+        found[start + t].add((tokens[s], sure));
       }
-      if (i % 64 == 0) yield 0.92 + 0.08 * i / _parts.length;
     }
 
     final common = commonWords(translation);

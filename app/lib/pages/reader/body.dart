@@ -270,15 +270,49 @@ class _ReaderState extends State<_Reader> {
     if (id != null && mounted) await _showBeside(id);
   }
 
-  Future<void> _linkWords() async {
+  /// Links the words of the translation beside, better with a [model].
+  Future<void> _linkWords([WordLinkModel? model]) async {
     final shelf = _shelf!, other = _beside!.info;
+    if (model != null && await _wantsBetterLinks(model) != true || !mounted) return;
     try {
-      await shelf.linkWords(_info.id, other.id);
+      if (model != null && !shelf.installedModels.contains(model.id)) {
+        await shelf.notices.during(
+          tr('Downloading: {0}', [trMessage(model.title)]),
+          shelf.getModel(model),
+          progress: () => shelf.modelDownloads[model.id],
+        );
+      }
+      await shelf.linkWords(_info.id, other.id, model: model);
       if (mounted && _beside?.info.id == other.id) await _showBeside(other.id, save: false);
     } catch (e) {
       shelf.notices.say(explain(e), kind: NoticeKind.error);
     }
   }
+
+  Future<bool?> _wantsBetterLinks(WordLinkModel model) => showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(tr('Link the words better')),
+      content: Text(
+        [
+          tr(
+            'A language model compares each sentence with its translation and finds far more of the '
+            'right words. Here this takes {0} min or more. You can go on reading.',
+            [minutesToLink(_pack, _beside!)],
+          ),
+          if (!_shelf!.installedModels.contains(model.id))
+            tr('The model is downloaded first, once for all texts: {0} MB, {1}.', [
+              model.megabytes,
+              model.credit,
+            ]),
+        ].join('\n\n'),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+        FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Link'))),
+      ],
+    ),
+  );
 
   /// Keeps readers from taking a machine translation for a printed one.
   void _warn() => WidgetsBinding.instance.addPostFrameCallback(

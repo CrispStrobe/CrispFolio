@@ -122,6 +122,53 @@ class _FolderModels implements ModelStore {
     onProgress: onProgress,
   );
 
+  @override
+  Future<Uint8List> link(
+    LinkJob job,
+    WordLinkModel model,
+    void Function(double done) onProgress,
+  ) async {
+    final port = ReceivePort()..listen((done) => onProgress(done as double));
+    // Each worker holds the model in memory once.
+    final workers = _onPhone ? 1 : (Platform.numberOfProcessors ~/ 2).clamp(1, 4);
+    try {
+      return await _linkBetter(
+        job,
+        linkModels.indexOf(model),
+        _library.modelFile(model.id).path,
+        workers,
+        port.sendPort,
+      );
+    } finally {
+      port.close();
+    }
+  }
+
+  static Future<Uint8List> _linkBetter(
+    LinkJob job,
+    int model,
+    String path,
+    int workers,
+    SendPort progress,
+  ) => Isolate.run(() async {
+    final links = startLinking(job);
+    var told = 0.0;
+    void tell(double done) {
+      if (done - told >= 0.005) progress.send(told = done);
+    }
+
+    for (final done in links.learn()) {
+      tell(done * learningShare);
+    }
+    final pairs = links.sentences, judged = <Float32List>[];
+    await for (final j in matchWords(path, pairs, workers: workers)) {
+      judged.add(j);
+      tell(learningShare + (1 - learningShare) * judged.length / pairs.length);
+    }
+    links.finish(linkModels[model], judged);
+    return links.pack;
+  });
+
   /// Phones have too little memory to unpack the large model.
   @override
   Future<Translator> open(String id) async {

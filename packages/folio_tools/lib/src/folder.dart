@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 
 import 'analyse_io.dart';
 import 'library.dart';
+import 'link_models.dart';
 import 'meaning.dart';
 import 'models.dart';
 import 'services.dart';
@@ -16,7 +17,13 @@ import 'whole_texts.dart' show Listener;
 
 /// Packs stored as `<id>.folio` in one folder.
 class FolderLibrary
-    implements WritableLibrary, ModelLibrary, MeaningLibrary, ServiceLibrary, Listener {
+    implements
+        WritableLibrary,
+        ModelLibrary,
+        MeaningLibrary,
+        LinkingLibrary,
+        ServiceLibrary,
+        Listener {
   FolderLibrary(this.folder);
 
   /// `$FOLIO_HOME`, or `.crispfolio` in the home folder.
@@ -188,6 +195,11 @@ class FolderLibrary
     }
     return IsolateEncoder(path, workers: (threads - 1).clamp(1, 6));
   }
+
+  /// Each worker holds the model in memory, unpacked to twice its size.
+  @override
+  Stream<Float32List> judge(WordLinkModel model, List<SentencePair> pairs) =>
+      matchWords(modelFile(model.id).path, pairs, workers: Platform.numberOfProcessors.clamp(1, 4));
 
   File _directions(String text, String model) {
     _file(text);

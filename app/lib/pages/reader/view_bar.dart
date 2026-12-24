@@ -201,7 +201,7 @@ class _OptionsBar extends StatelessWidget {
 
   /// Share of the linking that is done, while it runs.
   final double? progress;
-  final VoidCallback onLink;
+  final void Function([WordLinkModel? model]) onLink;
 
   @override
   Widget build(BuildContext context) {
@@ -216,6 +216,10 @@ class _OptionsBar extends StatelessWidget {
     final glosses = byWord && pack.layerNames.contains('gloss');
     final other = beside;
     final isLinked = other != null && linked(pack, other);
+    // The best of the models that this device can hold.
+    final better = other == null
+        ? null
+        : linkModelsFor(pack, other).where(shelf.canHold).firstOrNull;
     final hint = switch (other) {
       null when byWord && !glosses => tr(
         'This text has no glosses. Choose a translation beside it to see it below the words.',
@@ -276,7 +280,11 @@ class _OptionsBar extends StatelessWidget {
           if (other != null && !isLinked)
             progress == null
                 ? FilledButton.tonal(onPressed: onLink, child: Text(tr('Link the words')))
-                : SizedBox(width: 160, child: LinearProgressIndicator(value: progress)),
+                : SizedBox(width: 160, child: LinearProgressIndicator(value: progress))
+          else if (progress != null)
+            SizedBox(width: 160, child: LinearProgressIndicator(value: progress))
+          else if (open && better != null && !isLinkedBy(better, pack.info, other!.info))
+            TextButton(onPressed: () => onLink(better), child: Text(tr('Link the words better'))),
         ],
       ),
     );
