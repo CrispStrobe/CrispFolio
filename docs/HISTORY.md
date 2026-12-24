@@ -1,0 +1,53 @@
+# History
+
+Completed plan items and lanes, newest first.
+
+## 2026-12-24
+
+- **IMP-07, Per-collection deferred work indices**: converted `folio_import/lib/src/works/works.dart`
+  (and `tool/generate_works.py`) to per-collection `deferred` imports so each collection's work
+  index loads on demand instead of pulling the entire ~1.7 MB catalogue as one chunk.
+- **IMP-06, Download resilience and integrity**: added request/stream timeouts and transient error
+  retries in `download.dart` and `models.dart`, resumable `Range` downloads for `.part` model
+  files via `ResumableWorkshop`/`FileWorkshop`, and optional SHA-256 verification for prebuilt
+  packs and models.
+- **IMP-05, Bounded Pack LRU cache**: added `Pack.byteLength`, a byte-budgeted `PackCache` LRU
+  and `TransientLibrary` (`openTransient`/`openOnce`) in `folio_tools`, wired into `FolderLibrary`
+  (256 MB cap) and `Shelf` (96 MB cap), and updated multi-text `search` to avoid retaining
+  transiently scanned packs.
+- **IMP-03, Native FFI lifecycle and safety**: kept persistent worker isolates with open native
+  sessions in `NativeTranslator` and `NativeEncoder` (serialized per-unit requests, explicit
+  `close()` + `Finalizer`, safe stream cancellation without killing mid-FFI, `onError` wiring),
+  and added null-pointer guards in `native/crispasr/translate.cpp`.
+- **IMP-04, Pack and archive performance**: binary-searched `Pack.page()` and indexed prefix
+  lookups in `Pack.find()`; decoded zip archives once and enforced a 512 MB uncompressed size cap
+  in `CorpusImport`; removed redundant `PackBuilder.from(pack).build()` serialization round-trips
+  in `_lemmas`, `_analyse`, and `_meanings`.
+- **IMP-02, CI gates and lints**: added `--app`/`--require-app` to `tool/licence_check.dart` and
+  wired it into the CI `app` job so app dependencies are no longer skipped; added formatting,
+  Chrome browser tests (`folio_core`, `folio_translate`), and web/worker build checks to
+  `.github/workflows/ci.yml`; enabled `strict-inference`, `unawaited_futures`,
+  `cancel_subscriptions`, and `close_sinks` in `analysis_options.yaml`.
+- **IMP-01, Storage and binary safety**: fixed IndexedDB `_clear` inclusive upper-bound deletion
+  bug (`storage_web.dart`), added filename and pack ID validation against path traversal in
+  `_FolderStorage`, `PackInfo.fromJson`, and `FolderLibrary`, and added bounds/alignment checks
+  with corrupt-input tests for `Pack.open`, `GgufFile`, and `MeaningIndex.read`.
+- **TUSTEP footnotes** (`2015939`): footnote files (`%1` at the start of a line) are imported as
+  notes, as the TUSTEP manual describes them.
+- **Translate notes** (`03a8db7`): notes are translated alongside passages, including footnotes in
+  Word documents.
+- **German catalogue titles** (`3ec4648`): German titles and editions for all works in the
+  catalogue (`app/lib/words/german_titles.dart`), verified by `app/test/words_test.dart`.
+- **Named entities in Greek, Latin, German, English and French** (`dbcc01e`, `cc704f9`, `7671eab`):
+  `NameTagger` (including `UGARIT/grc-ner-xlmr`), CLI/MCP commands, and `NamesPage` in the app.
+- **FD-2, diacritics from an edition** (`46b6597`): words standing in an installed text with the
+  same letters take its marks, naming the source edition and place.
+- **FD-1, diacritics from the texts we have** (`6599654`): `folio marks` and MCP `add_marks`,
+  measured in [DESIGN.md](DESIGN.md#points-and-accents).
+- **Hebrew word links measured** (`746394b`): measured on aligned Bibles and learnt from linked
+  Bibles (`folio_tools/tool/bible_links.dart`).
+- **Word links with PhilBerta and Ugarit** (`b274a4f`): neural word alignment models converted
+  on-device and integrated into `folio align` and the app.
+- **Translations in Word layout and coarser divisions** (`7f7b779`, `8ea2545`, `2449849`):
+  translations divided less finely than their source align sentence-by-sentence in the reader,
+  CLI, MCP and Word exports, preserving formatting and layout.

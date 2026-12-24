@@ -166,8 +166,13 @@ bool isAnalysisTakenOver(PackInfo text) => text.notes.any((n) => n.startsWith(_f
 /// [text] with what another edition of the same work knows about its words:
 /// dictionary forms, classes, forms and syntax. Words that differ get nothing.
 /// Tells also how many words are the same.
-({Uint8List bytes, int same}) withAnalysisOf(Uint8List text, Uint8List other) {
-  final pack = Pack.open(text), from = Pack.open(other), info = pack.info;
+({Uint8List bytes, int same}) withAnalysisOf(Uint8List text, Uint8List other) =>
+    addAnalysisOf(Pack.open(text), Pack.open(other));
+
+/// [pack] with what another edition [from] of the same work knows about its
+/// words: dictionary forms, classes, forms and syntax.
+({Uint8List bytes, int same}) addAnalysisOf(Pack pack, Pack from) {
+  final info = pack.info;
   final layers = {
     for (final name in ['lemma', 'pos', 'morph', 'relation', 'sense', 'head'])
       name: ?from.layer(name),

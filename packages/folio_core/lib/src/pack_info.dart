@@ -81,6 +81,8 @@ class PackInfo {
     if (notes.isNotEmpty) 'notes': notes,
   };
 
+  static final _safeId = RegExp(r'^[A-Za-z0-9][A-Za-z0-9._-]*$');
+
   /// Reads the description from the first bytes of a pack file, or returns
   /// null if [start] is too short to hold it.
   static PackInfo? peek(Uint8List start) {
@@ -90,21 +92,39 @@ class PackInfo {
     final length = ByteData.sublistView(start).getUint32(8, Endian.little);
     if (12 + length > start.length) return null;
     final header = jsonDecode(utf8.decode(Uint8List.sublistView(start, 12, 12 + length)));
-    return fromJson((header as Map<String, Object?>)['info'] as Map<String, Object?>);
+    if (header is! Map<String, Object?> || header['info'] is! Map<String, Object?>) {
+      throw const FormatException('Not a CrispFolio pack');
+    }
+    return fromJson(header['info']! as Map<String, Object?>);
   }
 
-  static PackInfo fromJson(Map<String, Object?> j) => PackInfo(
-    id: j['id'] as String,
-    title: j['title'] as String,
-    author: j['author'] as String?,
-    edition: j['edition'] as String?,
-    language: j['language'] as String,
-    licence: Licence.parse(j['licence'] as String),
-    attribution: j['attribution'] as String,
-    source: j['source'] as String,
-    revision: j['revision'] as String?,
-    references: j['references'] as String? ?? 'plain',
-    numbering: j['numbering'] as String?,
-    notes: [...?(j['notes'] as List<Object?>?)?.cast<String>()],
-  );
+  static PackInfo fromJson(Map<String, Object?> j) {
+    final id = j['id'];
+    if (id is! String || !_safeId.hasMatch(id) || id.contains('..')) {
+      throw const FormatException('Invalid pack id');
+    }
+    final title = j['title'], language = j['language'], licence = j['licence'];
+    final attribution = j['attribution'], source = j['source'];
+    if (title is! String ||
+        language is! String ||
+        licence is! String ||
+        attribution is! String ||
+        source is! String) {
+      throw const FormatException('Invalid pack metadata');
+    }
+    return PackInfo(
+      id: id,
+      title: title,
+      author: j['author'] as String?,
+      edition: j['edition'] as String?,
+      language: language,
+      licence: Licence.parse(licence),
+      attribution: attribution,
+      source: source,
+      revision: j['revision'] as String?,
+      references: j['references'] as String? ?? 'plain',
+      numbering: j['numbering'] as String?,
+      notes: [...?(j['notes'] as List<Object?>?)?.cast<String>()],
+    );
+  }
 }

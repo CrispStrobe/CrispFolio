@@ -79,17 +79,20 @@ Map<String, String> get readerLanguages => {
 };
 
 /// The user's texts and settings.
-class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, MeaningLibrary {
+class Shelf extends ChangeNotifier
+    implements WritableLibrary, TransientLibrary, ModelLibrary, MeaningLibrary {
   Shelf(
     this._storage, {
     AddTo? addTo,
     Downloader? downloader,
     Linker? linker,
     build.OpenModels? openModels,
+    int cacheBytes = 96 * 1024 * 1024,
   }) : _download = downloader ?? build.downloadPack,
        _link = linker ?? build.linkWords,
        _addTo = addTo ?? build.addTo,
-       _openModels = openModels ?? build.openModels;
+       _openModels = openModels ?? build.openModels,
+       _open = PackCache<Future<Pack>>(maxBytes: cacheBytes);
 
   final Storage _storage;
   final Downloader _download;
@@ -97,7 +100,8 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   final AddTo _addTo;
   final build.OpenModels _openModels;
   late final _models = _openModels(_storage);
-  final _open = <String, Future<Pack>>{};
+  final PackCache<Future<Pack>> _open;
+  final _opening = <String, Future<Pack>>{};
 
   List<ShelfItem> items = [];
 
@@ -459,17 +463,28 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     });
   }
 
+  Future<Pack> _readPack(String id) async {
+    final bytes = has(id) ? await _storage.read('$id.folio') : null;
+    if (bytes == null) throw UserError(tr('The text "{0}" is not installed', [id]));
+    return Pack.open(bytes);
+  }
+
   @override
-  Future<Pack> open(String id) => _open[id] ??= () async {
-    try {
-      final bytes = has(id) ? await _storage.read('$id.folio') : null;
-      if (bytes == null) throw UserError(tr('The text "{0}" is not installed', [id]));
-      return Pack.open(bytes);
-    } catch (_) {
-      _open.remove(id)?.ignore();
-      rethrow;
-    }
-  }();
+  Future<Pack> open(String id) {
+    if (_open.get(id) case final cached?) return cached;
+    return _opening[id] ??= () async {
+      try {
+        final pack = await _readPack(id);
+        if (has(id)) _open.put(id, Future.value(pack), pack.byteLength);
+        return pack;
+      } finally {
+        _opening.remove(id);
+      }
+    }();
+  }
+
+  @override
+  Future<Pack> openTransient(String id) => _open.get(id) ?? _opening[id] ?? _readPack(id);
 
   /// Downloads a text of the catalogue or a collection. Does nothing if that is under way.
   Future<Map<String, int>> install(CatalogueEntry entry) async {
@@ -622,7 +637,8 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     final pack = Pack.open(bytes);
     final id = pack.info.id;
     await _storage.write('$id.folio', bytes);
-    _open[id] = Future.value(pack);
+    _opening.remove(id)?.ignore();
+    _open.put(id, Future.value(pack), bytes.length);
     final item = ShelfItem.of(pack);
     items = has(id) ? [for (final i in items) i.info.id == id ? item : i] : [...items, item];
     await _saveIndex();
@@ -634,6 +650,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       for (final i in items)
         if (i.info.id != id) i,
     ];
+    _opening.remove(id)?.ignore();
     _open.remove(id)?.ignore();
     views.remove(id);
     beside.removeWhere((a, b) => a == id || b == id);

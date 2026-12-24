@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:folio_translate/native.dart';
@@ -19,12 +20,14 @@ import 'whole_texts.dart' show Listener;
 class FolderLibrary
     implements
         WritableLibrary,
+        TransientLibrary,
         ModelLibrary,
         MeaningLibrary,
         LinkingLibrary,
         ServiceLibrary,
         Listener {
-  FolderLibrary(this.folder);
+  FolderLibrary(this.folder, {int cacheBytes = 256 * 1024 * 1024})
+    : _open = PackCache<Pack>(maxBytes: cacheBytes);
 
   /// `$FOLIO_HOME`, or `.crispfolio` in the home folder.
   factory FolderLibrary.standard() {
@@ -34,7 +37,10 @@ class FolderLibrary
   }
 
   final Directory folder;
-  final _open = <String, Pack>{};
+  final PackCache<Pack> _open;
+
+  /// Number of packs currently retained in memory.
+  int get cachedCount => _open.length;
 
   /// Whether a person gives the commands, not an assistant.
   bool byUser = false;
@@ -102,9 +108,15 @@ class FolderLibrary
 
   static final _id = RegExp(r'^[a-z0-9][a-z0-9._-]*$');
 
-  File _file(String id) {
+  void _checkId(String id) {
     // Ids come from callers and must not lead out of the folder.
-    if (!_id.hasMatch(id)) throw UserError('"$id" is not an id: use a-z, 0-9, "-", "_" and "."');
+    if (!_id.hasMatch(id) || id.contains('..')) {
+      throw UserError('"$id" is not an id: use a-z, 0-9, "-", "_" and "."');
+    }
+  }
+
+  File _file(String id) {
+    _checkId(id);
     return File('${folder.path}/$id.folio');
   }
 
@@ -126,18 +138,27 @@ class FolderLibrary
     }
   }
 
-  @override
-  Future<Pack> open(String id) async {
-    final cached = _open[id];
-    if (cached != null) return cached;
+  Future<Pack> _readPack(String id) async {
     final file = _file(id);
     if (!file.existsSync()) {
       throw UserError(
         'No text "$id". Installed: ${packs.isEmpty ? 'none' : packs.map((p) => p.id).join(', ')}',
       );
     }
-    return _open[id] = Pack.open(await file.readAsBytes());
+    return Pack.open(await file.readAsBytes());
   }
+
+  @override
+  Future<Pack> open(String id) async {
+    final cached = _open.get(id);
+    if (cached != null) return cached;
+    final pack = await _readPack(id);
+    _open.put(id, pack, pack.byteLength);
+    return pack;
+  }
+
+  @override
+  Future<Pack> openTransient(String id) async => _open.get(id) ?? await _readPack(id);
 
   @override
   Future<void> store(Uint8List bytes) async => save(PackInfo.peek(bytes)!.id, bytes);
@@ -152,7 +173,10 @@ class FolderLibrary
   }
 
   /// Where the model [id] is or would be.
-  File modelFile(String id) => File('${folder.path}/models/$id.gguf');
+  File modelFile(String id) {
+    _checkId(id);
+    return File('${folder.path}/models/$id.gguf');
+  }
 
   @override
   Set<String> get installedModels => {
@@ -203,7 +227,8 @@ class FolderLibrary
       matchWords(modelFile(model.id).path, pairs, workers: Platform.numberOfProcessors.clamp(1, 4));
 
   File _directions(String text, String model) {
-    _file(text);
+    _checkId(text);
+    _checkId(model);
     return File('${folder.path}/meaning/$text.$model');
   }
 
@@ -229,25 +254,44 @@ class FolderLibrary
   }) async {
     final target = modelFile(model.id);
     target.parent.createSync(recursive: true);
-    final workshop = FileWorkshop(File('${target.path}.part'));
+    final resumable = !model.convert && model.parts == 1;
+    final workshop = FileWorkshop(File('${target.path}.part'), resume: resumable);
+    var finished = false;
     try {
       await downloadModel(model, client, workshop, onProgress: onProgress);
       workshop.finish(target);
+      finished = true;
     } finally {
-      workshop.close();
+      workshop.close(keepPart: resumable && !finished);
     }
   }
 }
 
 /// Puts a model together on the disk.
-class FileWorkshop implements ModelWorkshop {
-  FileWorkshop(this._part) : _out = _part.openSync(mode: FileMode.write);
+class FileWorkshop implements ResumableWorkshop {
+  FileWorkshop(this._part, {bool resume = false})
+    : _out = _part.openSync(mode: resume ? FileMode.append : FileMode.write);
 
   final File _part;
   final RandomAccessFile _out;
   late final _weights = File('${_part.path}.weights');
   RandomAccessFile? _in;
   bool _open = true;
+
+  @override
+  int get resumeOffset => _out.lengthSync();
+
+  @override
+  Future<void> reset() async {
+    _out.truncateSync(0);
+    _out.setPositionSync(0);
+  }
+
+  @override
+  Future<String> digestSha256() async {
+    _out.flushSync();
+    return (await sha256.bind(_part.openRead()).first).toString();
+  }
 
   @override
   Future<ReadPart> keep(Stream<List<int>> weights) async {
@@ -270,12 +314,12 @@ class FileWorkshop implements ModelWorkshop {
     _part.renameSync(target.path);
   }
 
-  /// Leaves nothing behind but the finished file.
-  void close() {
+  /// Leaves nothing behind but the finished file (or the partial file when
+  /// [keepPart] is true so a later attempt can resume).
+  void close({bool keepPart = false}) {
     if (_open) _out.closeSync();
     _in?.closeSync();
-    for (final f in [_part, _weights]) {
-      if (f.existsSync()) f.deleteSync();
-    }
+    if (!keepPart && _part.existsSync()) _part.deleteSync();
+    if (_weights.existsSync()) _weights.deleteSync();
   }
 }

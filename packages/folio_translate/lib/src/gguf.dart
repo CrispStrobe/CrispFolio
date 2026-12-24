@@ -19,12 +19,18 @@ class GgufFile {
       final shape = [for (var d = _u32(); d > 0; d--) _u64()];
       places.add((name, shape, _u32(), _u64()));
     }
-    final unit = values['general.alignment'] as int? ?? 32;
+    final rawUnit = values['general.alignment'];
+    final unit = rawUnit is int && rawUnit > 0 ? rawUnit : 32;
     final start = (_at + unit - 1) ~/ unit * unit;
     for (final (name, shape, type, offset) in places) {
+      if (shape.isEmpty || shape.any((d) => d <= 0)) {
+        throw const FormatException('The model file is incomplete');
+      }
       final columns = shape.first, rows = shape.skip(1).fold(1, (a, b) => a * b);
       final matrix = Matrix._(_bytes, start + offset, rows, columns, type);
-      if (start + offset + matrix._rowBytes * rows > _bytes.length) {
+      if (offset < 0 ||
+          start + offset > _bytes.length ||
+          matrix._rowBytes * rows > _bytes.length - start - offset) {
         throw const FormatException('The model file is incomplete');
       }
       matrices[name] = matrix;
@@ -38,7 +44,16 @@ class GgufFile {
   final values = <String, Object>{};
   final matrices = <String, Matrix>{};
 
-  int _u32() => _data.getUint32((_at += 4) - 4, Endian.little);
+  void _need(int n) {
+    if (n < 0 || n > _bytes.length - _at) {
+      throw const FormatException('The model file is incomplete');
+    }
+  }
+
+  int _u32() {
+    _need(4);
+    return _data.getUint32((_at += 4) - 4, Endian.little);
+  }
 
   // Browsers have no 64-bit integers.
   int _u64() {
@@ -48,31 +63,59 @@ class GgufFile {
 
   String _string() {
     final length = _u64();
+    _need(length);
     _at += length;
     return utf8.decode(Uint8List.sublistView(_bytes, _at - length, _at));
   }
 
-  Object _value(int type) => switch (type) {
-    0 => _data.getUint8(_at++),
-    1 => _data.getInt8(_at++),
-    2 => _data.getUint16((_at += 2) - 2, Endian.little),
-    3 => _data.getInt16((_at += 2) - 2, Endian.little),
-    4 => _u32(),
-    5 => _data.getInt32((_at += 4) - 4, Endian.little),
-    6 => _data.getFloat32((_at += 4) - 4, Endian.little),
-    7 => _data.getUint8(_at++) != 0,
-    8 => _string(),
-    9 => _array(),
-    10 || 11 => _u64(),
-    12 => _data.getFloat64((_at += 8) - 8, Endian.little),
-    _ => throw FormatException('Unknown GGUF value type $type'),
-  };
+  Object _value(int type) {
+    switch (type) {
+      case 0:
+        _need(1);
+        return _data.getUint8(_at++);
+      case 1:
+        _need(1);
+        return _data.getInt8(_at++);
+      case 2:
+        _need(2);
+        return _data.getUint16((_at += 2) - 2, Endian.little);
+      case 3:
+        _need(2);
+        return _data.getInt16((_at += 2) - 2, Endian.little);
+      case 4:
+        return _u32();
+      case 5:
+        _need(4);
+        return _data.getInt32((_at += 4) - 4, Endian.little);
+      case 6:
+        _need(4);
+        return _data.getFloat32((_at += 4) - 4, Endian.little);
+      case 7:
+        _need(1);
+        return _data.getUint8(_at++) != 0;
+      case 8:
+        return _string();
+      case 9:
+        return _array();
+      case 10 || 11:
+        return _u64();
+      case 12:
+        _need(8);
+        return _data.getFloat64((_at += 8) - 8, Endian.little);
+      default:
+        throw FormatException('Unknown GGUF value type $type');
+    }
+  }
 
   Object _array() {
     final type = _u32(), length = _u64();
     if (type == 0) {
+      _need(length);
       _at += length;
       return Uint8List.sublistView(_bytes, _at - length, _at);
+    }
+    if (length > _bytes.length - _at) {
+      throw const FormatException('The model file is incomplete');
     }
     return [for (var i = 0; i < length; i++) _value(type)];
   }

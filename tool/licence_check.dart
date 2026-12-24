@@ -20,7 +20,9 @@ const _allowed = {
 /// The font files of the app, with their licence beside them.
 const _fonts = 'app/assets/fonts/';
 
-void main() {
+void main(List<String> arguments) {
+  final appOnly = arguments.contains('--app');
+  final requireApp = appOnly || arguments.contains('--require-app');
   final problems = <String>[];
   final seen = <String, int>{};
   final checked = <Uri>{};
@@ -41,15 +43,20 @@ void main() {
     }
   }
 
-  final config = File('.dart_tool/package_config.json');
-  if (!config.existsSync()) {
-    stderr.writeln('Run "dart pub get" in the root folder first.');
-    exit(2);
+  if (!appOnly) {
+    final config = File('.dart_tool/package_config.json');
+    if (!config.existsSync()) {
+      stderr.writeln('Run "dart pub get" in the root folder first.');
+      exit(2);
+    }
+    check(config);
   }
-  check(config);
   final app = File('app/.dart_tool/package_config.json');
   if (app.existsSync()) {
     check(app);
+  } else if (requireApp) {
+    stderr.writeln('Run "flutter pub get" in app/ first.');
+    exit(2);
   } else {
     stdout.writeln('App not checked: run "flutter pub get" in app/ first.');
   }
@@ -76,10 +83,7 @@ void main() {
 /// one at its top.
 String? _licence(Uri root) {
   final sdk = root.path.indexOf('/flutter/');
-  final folders = [
-    if (sdk >= 0) root.replace(path: root.path.substring(0, sdk + 9)),
-    root,
-  ];
+  final folders = [if (sdk >= 0) root.replace(path: root.path.substring(0, sdk + 9)), root];
   for (final folder in folders) {
     for (final name in const ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'COPYING']) {
       final file = File.fromUri(folder.resolve(name));

@@ -15,6 +15,7 @@ struct crispasr_session {
 };
 
 SHOWN crispasr_session* crispasr_session_open_explicit(const char* model, const char* backend, int threads) {
+    if (!model || !backend) return nullptr;
     auto* session = new crispasr_session;
     if (std::strcmp(backend, "madlad") == 0) {
         auto params = t5_translate_context_default_params();
@@ -35,6 +36,7 @@ SHOWN crispasr_session* crispasr_session_open_explicit(const char* model, const 
 }
 
 SHOWN int crispasr_session_set_beam_size(crispasr_session* session, int beams) {
+    if (!session) return -1;
     if (session->pairs) m2m100_set_beam_size(session->pairs, beams);
     if (session->madlad) t5_translate_set_beam_size(session->madlad, beams);
     return 0;
@@ -42,9 +44,13 @@ SHOWN int crispasr_session_set_beam_size(crispasr_session* session, int beams) {
 
 SHOWN char* crispasr_session_translate_text(crispasr_session* session, const char* text, const char* from,
                                             const char* to, int limit) {
-    if (session->pairs) return m2m100_translate(session->pairs, text, from, to, limit);
+    if (!session || !text) return nullptr;
+    const char* src = from ? from : "";
+    const char* dst = to ? to : "";
+    if (session->pairs) return m2m100_translate(session->pairs, text, src, dst, limit);
+    if (!session->madlad) return nullptr;
     std::string given = text;
-    const std::string tag = std::string("<2") + to + ">";
+    const std::string tag = std::string("<2") + dst + ">";
     if (t5_has_token(session->madlad, tag.c_str())) given = tag + " " + given;
     return t5_translate(session->madlad, given.c_str(), limit > 0 ? limit : 200);
 }

@@ -34,17 +34,31 @@ class MeaningIndex {
     if (bytes == null || bytes.length < 4) return index;
     final head = ByteData.sublistView(bytes).getUint32(0, Endian.little);
     if (head > bytes.length - 4) return index;
-    final info =
-        jsonDecode(utf8.decode(Uint8List.sublistView(bytes, 4, 4 + head))) as Map<String, Object?>;
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(utf8.decode(Uint8List.sublistView(bytes, 4, 4 + head)));
+    } on FormatException {
+      return index;
+    }
+    if (decoded is! Map<String, Object?>) return index;
+    final info = decoded;
     if (info['model'] != model ||
         info['words'] != pack.tokenCount ||
         info['pieces'] != index.pieces.length) {
       return index;
     }
-    index._size = info['size'] as int;
-    final done = info['done'] as int;
-    for (var i = 0, at = 4 + head; i < done; i++, at += index._size) {
-      index._rows.add(Int8List.sublistView(bytes, at, at + index._size));
+    final size = info['size'], done = info['done'];
+    if (size is! int ||
+        done is! int ||
+        size < 0 ||
+        done < 0 ||
+        done > index.pieces.length ||
+        (done > 0 && (size == 0 || done * size > bytes.length - 4 - head))) {
+      return index;
+    }
+    index._size = size;
+    for (var i = 0, at = 4 + head; i < done; i++, at += size) {
+      index._rows.add(Int8List.sublistView(bytes, at, at + size));
     }
     return index;
   }

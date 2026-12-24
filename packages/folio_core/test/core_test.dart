@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -96,6 +97,34 @@ void main() {
       expect(p.find('9'), isEmpty);
     });
 
+    test('page lookup uses binary search and handles edge positions', () {
+      final b = PackBuilder(info('en'))..passage('GEN.1.1');
+      for (var i = 0; i < 6; i++) {
+        b.token('w$i');
+      }
+      b
+        ..passage('GEN.1.2')
+        ..token('w6')
+        ..passage('GEN.2.1')
+        ..token('w7');
+      b.annotations.addAll([
+        Annotation('page', 2, 2, {'n': '10'}),
+        Annotation('page', 2, 2, {'n': '10b'}),
+        Annotation('page', 5, 5, {'n': '11'}),
+      ]);
+      final p = Pack.open(b.build());
+      expect(p.page(0), isNull);
+      expect(p.page(1), isNull);
+      expect(p.page(2), '10b');
+      expect(p.page(4), '10b');
+      expect(p.page(5), '11');
+      expect(p.page(7), '11');
+      expect(p.find('GEN'), [0, 1, 2]);
+      expect(p.find('GEN.1'), [0, 1]);
+      expect(p.find('GEN.1.2'), [1]);
+      expect(p.find('EXO'), isEmpty);
+    });
+
     test('punctuation can stand right after a word', () {
       final b = PackBuilder(info('en'))..passage('1');
       b.token('word');
@@ -116,6 +145,87 @@ void main() {
       expect(Pack.open(Uint8List.sublistView(shifted, 1)).passageText(0), 'word');
       expect(() => Pack.open(Uint8List.sublistView(good, 0, 40)), throwsFormatException);
       expect(() => Pack.open(Uint8List(40)), throwsFormatException);
+    });
+
+    test('refuses corrupt headers, unaligned sections and unsafe pack ids', () {
+      Uint8List fakePack(Object header, {int extra = 0}) {
+        final encoded = utf8.encode(jsonEncode(header));
+        final base = (12 + encoded.length + 3) & ~3;
+        final out = Uint8List(base + extra);
+        out.setAll(0, ascii.encode('FOLIO1\n\n'));
+        ByteData.sublistView(out).setUint32(8, encoded.length, Endian.little);
+        out.setAll(12, encoded);
+        return out;
+      }
+
+      Map<String, Object?> goodInfo(String id) => {
+        'id': id,
+        'title': 'T',
+        'language': 'en',
+        'licence': 'CC0-1.0',
+        'attribution': 'none',
+        'source': 'none',
+      };
+
+      expect(() => Pack.open(fakePack(['not', 'a', 'map'])), throwsFormatException);
+      expect(
+        () => Pack.open(
+          fakePack({
+            'info': goodInfo('../evil'),
+            'tokens': 0,
+            'layers': <String>[],
+            'sections': <String, Object?>{},
+          }),
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => Pack.open(
+          fakePack({
+            'info': goodInfo('a..b'),
+            'tokens': 0,
+            'layers': <String>[],
+            'sections': <String, Object?>{},
+          }),
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => Pack.open(
+          fakePack({
+            'info': goodInfo('ok'),
+            'tokens': -1,
+            'layers': <String>[],
+            'sections': <String, Object?>{},
+          }),
+        ),
+        throwsFormatException,
+      );
+      // Unaligned section offset or negative size is rejected when read.
+      final unaligned = Pack.open(
+        fakePack({
+          'info': goodInfo('ok'),
+          'tokens': 0,
+          'layers': <String>[],
+          'sections': {
+            'refs.o': [1, 4],
+            'refs.s': [8, 0],
+          },
+        }, extra: 16),
+      );
+      expect(() => unaligned.refs, throwsFormatException);
+      final negative = Pack.open(
+        fakePack({
+          'info': goodInfo('ok'),
+          'tokens': 0,
+          'layers': <String>[],
+          'sections': {
+            'refs.o': [0, -4],
+            'refs.s': [0, 0],
+          },
+        }, extra: 16),
+      );
+      expect(() => negative.refs, throwsFormatException);
     });
   });
 

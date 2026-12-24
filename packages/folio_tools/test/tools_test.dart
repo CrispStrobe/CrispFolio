@@ -687,6 +687,72 @@ void main() {
     });
     expect(call, throwsA(isA<UserError>()));
   });
+
+  test('folder library rejects unsafe ids and MeaningIndex ignores damaged files', () async {
+    final dir = Directory.systemTemp.createTempSync('folio-safe-');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final lib = FolderLibrary(dir);
+    expect(() => lib.modelFile('../evil'), throwsA(isA<UserError>()));
+    expect(() => lib.modelFile('a..b'), throwsA(isA<UserError>()));
+    await expectLater(lib.readDirections('gnt', '../evil'), throwsA(isA<UserError>()));
+    await expectLater(lib.readDirections('a..b', 'meaning'), throwsA(isA<UserError>()));
+
+    final p = open(importPlain('one two three four five', info('t', 'en', 'plain')));
+    final truncatedHeader = utf8.encode(
+      jsonEncode({'model': 'meaning', 'words': p.tokenCount, 'pieces': 1, 'size': 8, 'done': 1}),
+    );
+    final truncated = BytesBuilder()
+      ..add(Uint8List.sublistView(ByteData(4)..setUint32(0, truncatedHeader.length, Endian.little)))
+      ..add(truncatedHeader)
+      ..add(Uint8List(3)); // shorter than 8 bytes
+    expect(MeaningIndex.read(p, 'meaning', truncated.takeBytes()).done, 0);
+    expect(
+      MeaningIndex.read(p, 'meaning', Uint8List.fromList([4, 0, 0, 0, 123, 123, 123, 123])).done,
+      0,
+    );
+  });
+
+  test('PackCache and FolderLibrary evict least-recently-used packs by byte budget', () async {
+    final cache = PackCache<String>(maxBytes: 10);
+    cache.put('a', 'A', 6);
+    cache.put('b', 'B', 6);
+    expect(cache.containsKey('a'), isFalse);
+    expect(cache.containsKey('b'), isTrue);
+    cache.put('c', 'C', 4);
+    expect(cache.get('b'), 'B'); // touches b so c becomes oldest
+    cache.put('d', 'D', 4);
+    expect(
+      [cache.containsKey('b'), cache.containsKey('c'), cache.containsKey('d')],
+      [true, false, true],
+    );
+    expect(cache.totalBytes, 10);
+
+    final dir = Directory.systemTemp.createTempSync('folio-lru-');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final a = importPlain('alpha beta gamma', info('a', 'en', 'plain')).pack.build();
+    final b = importPlain('delta epsilon zeta', info('b', 'en', 'plain')).pack.build();
+    final c = importPlain('eta theta iota', info('c', 'en', 'plain')).pack.build();
+    final lib = FolderLibrary(dir, cacheBytes: a.length + b.length);
+    lib
+      ..save('a', a)
+      ..save('b', b)
+      ..save('c', c);
+
+    await lib.open('a');
+    await lib.open('b');
+    expect(lib.cachedCount, 2);
+    // Searching all texts opens `c` transiently without evicting `a` or `b`.
+    final found = await commands.singleWhere((cmd) => cmd.name == 'search')(lib, {
+      'text': 'all',
+      'query': 'iota',
+    });
+    expect(found['texts'], hasLength(1));
+    expect(lib.cachedCount, 2);
+
+    // Opening `c` permanently evicts the oldest (`a`) to stay within budget.
+    await lib.open('c');
+    expect(lib.cachedCount, 2);
+  });
 }
 
 /// Has a model that says the words backwards.

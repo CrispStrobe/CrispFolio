@@ -25,9 +25,8 @@ String explainsIn(PackInfo info) {
   return info.language == 'de' ? 'de' : 'en';
 }
 
-/// [text] with the layers `sense` and `domain` from [dictionary].
-Uint8List withMeanings(Uint8List text, Uint8List dictionary) {
-  final pack = Pack.open(text), from = Pack.open(dictionary);
+/// [pack] with the layers `sense` and `domain` from [from].
+Uint8List addMeanings(Pack pack, Pack from) {
   final (:senses, :domains) = sensesIn(pack, from);
   if (senses.every((s) => s.isEmpty)) {
     throw FormatException('${from.info.title} covers no place in ${pack.info.title}');
@@ -39,3 +38,7 @@ Uint8List withMeanings(Uint8List text, Uint8List dictionary) {
         ..layer('domain', domains))
       .build();
 }
+
+/// [text] with the layers `sense` and `domain` from [dictionary].
+Uint8List withMeanings(Uint8List text, Uint8List dictionary) =>
+    addMeanings(Pack.open(text), Pack.open(dictionary));

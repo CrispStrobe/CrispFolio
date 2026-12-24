@@ -653,11 +653,18 @@ def write_library():
     with open(OUT + 'works.dart', 'w') as f:
         f.write('// Made by tool/generate_works.py. Do not change by hand.\n\n')
         for file in sorted(p for ps in parts.values() for p in ps):
-            f.write(f"import '{file}' as {alias(file)};\n")
-        f.write('\n/// The index of a collection, a work on each line.\nString rowsOf(String collection) => switch (collection) {\n')
+            f.write(f"import '{file}' deferred as {alias(file)};\n")
+        f.write(
+            '\n/// The index of a collection, a work on each line, loaded on demand.\n'
+            'Future<String> rowsOf(String collection) async {\n'
+            '  switch (collection) {\n'
+        )
         for name, files in parts.items():
-            f.write(f"  '{name}' => {' + '.join(alias(p) + '.rows' for p in files)},\n")
-        f.write("  _ => '',\n};\n")
+            f.write(f"    case '{name}':\n")
+            for p in files:
+                f.write(f'      await {alias(p)}.loadLibrary();\n')
+            f.write(f"      return {' + '.join(alias(p) + '.rows' for p in files)};\n")
+        f.write("    default:\n      return '';\n  }\n}\n")
 
 
 def main():

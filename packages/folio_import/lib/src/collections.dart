@@ -14,7 +14,7 @@ import 'sefaria.dart';
 import 'tei.dart';
 import 'treebanks.dart';
 import 'web_texts.dart';
-import 'works/works.dart' deferred as index;
+import 'works/works.dart' as index;
 
 /// A text of a collection, as a line of the index describes it.
 /// `tool/generate_works.py` makes the index.
@@ -99,13 +99,10 @@ class Collection {
 }
 
 /// The texts of a collection.
-Future<List<Work>> worksOf(Collection collection) async {
-  await index.loadLibrary();
-  return [
-    for (final row in const LineSplitter().convert(index.rowsOf(collection.id)))
-      if (row.isNotEmpty) Work(row),
-  ];
-}
+Future<List<Work>> worksOf(Collection collection) async => [
+  for (final row in const LineSplitter().convert(await index.rowsOf(collection.id)))
+    if (row.isNotEmpty) Work(row),
+];
 
 /// The entry that [CatalogueEntry.ticket] stands for.
 CatalogueEntry entryOf(String ticket) {
