@@ -77,6 +77,20 @@ void main() {
     expect(p.layer('head')!.value(1), '2');
   });
 
+  test('what follows a written word stands on its own line', () {
+    final r = importConllu(info(), [
+      '1-2\tdu\t_\t_\t_\t_\t_\t_\t_\tSpaceAfter=No\n'
+          '1\tde\t_\tADP\t_\t_\t0\troot\t_\t_\n'
+          '2\tle\t_\tDET\t_\t_\t1\tdet\t_\t_\n'
+          '3\t,\t,\tPUNCT\t_\t_\t1\tpunct\t_\t_\n'
+          '4-5\tdamelo\t_\t_\t_\t_\t_\t_\t_\tSpaceAfter=No\n'
+          '4\tdame\t_\tVERB\t_\t_\t1\tdep\t_\t_\n'
+          '5\tlo\t_\tPRON\t_\t_\t4\tobj\t_\t_\n'
+          '6\t.\t.\tPUNCT\t_\t_\t1\tpunct\t_\t_\n',
+    ]);
+    expect(Pack.open(r.pack.build()).passageText(0), 'du, damelo.');
+  });
+
   test('a written word that its parts do not spell is kept whole', () {
     final r = importConllu(info(), [
       '1-2\tdu\t_\t_\t_\t_\t_\t_\t_\t_\n'

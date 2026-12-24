@@ -81,19 +81,17 @@ ImportResult importConllu(PackInfo info, Iterable<String> files, {List<String>? 
           parts.add(rows[j++]);
         }
         i = j - 1;
+        // The written word says what follows it; its parts need not.
+        final gap = noSpace(c) || parts.isNotEmpty && noSpace(parts.last) ? '' : ' ';
         if (parts.isEmpty) {
           warn('written word without parts');
         } else if (parts.map((p) => p[1]).join() == c[1]) {
           for (final (k, part) in parts.indexed) {
-            emit(part, after: k == parts.length - 1 ? null : '');
+            emit(part, after: k == parts.length - 1 ? gap : '');
           }
         } else {
           warn('parts of a written word spell it differently, so they are one word');
-          emit([
-            parts.first[0],
-            c[1],
-            ...parts.first.skip(2),
-          ], after: noSpace(parts.last) ? '' : null);
+          emit([parts.first[0], c[1], ...parts.first.skip(2)], after: gap);
           for (final part in parts) {
             if (int.tryParse(part[0]) case final id? when at.isNotEmpty) {
               at[id] = pack.tokenCount - 1;
