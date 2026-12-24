@@ -75,6 +75,7 @@ class Jobs {
             add: Addition.values[number(0)],
             text: bytes(1),
             sources: [for (var i = 2; i < given.length; i++) bytes(i)],
+            read: null,
           )),
         );
       case 'divide':

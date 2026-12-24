@@ -254,6 +254,12 @@ class _AidTile extends StatelessWidget {
   final void Function(String id)? onBeside;
   final VoidCallback? onTranslate;
 
+  /// Whether a model came after the marks were added.
+  bool _modelCouldHelp(Shelf shelf) {
+    final model = markModelFor(shelf, pack.info.language);
+    return model != null && isMarkedWithout(pack.info, model);
+  }
+
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), theme = Theme.of(context).textTheme;
@@ -325,7 +331,8 @@ class _AidTile extends StatelessWidget {
           tr('{0}: each word shows its meaning now', [pack.info.title]),
         ),
       ),
-      AidKind.marks when pack.layerNames.contains('marked') => (
+      AidKind.marks when model != null => (name, null, null),
+      AidKind.marks when pack.layerNames.contains('marked') && !_modelCouldHelp(shelf) => (
         tr('The words have marks that a program chose'),
         null,
         null,

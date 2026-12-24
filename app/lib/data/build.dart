@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
@@ -32,6 +33,9 @@ abstract interface class ModelStore {
     AnalysisModel model,
     void Function(double done) onProgress,
   );
+
+  /// See [MarkingLibrary.mark].
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts);
 }
 
 typedef OpenModels = ModelStore Function(Storage storage);
@@ -53,14 +57,15 @@ Future<Download> buildFromCatalogue(
 /// What can be added to the words of a text.
 enum Addition { lemmas, meanings, analysis, marks }
 
-/// A text, and the files to take the addition from.
-typedef TextJob = ({Addition add, Uint8List text, List<Uint8List> sources});
+/// A text, and the files to take the addition from. Marks can also come from a
+/// model that has read the text, though not in browsers.
+typedef TextJob = ({Addition add, Uint8List text, List<Uint8List> sources, ModelReadings? read});
 
 Uint8List addNow(TextJob job) => switch (job.add) {
   Addition.lemmas => withLemmas(job.text, job.sources),
   Addition.meanings => withMeanings(job.text, job.sources.single),
   Addition.analysis => withAnalysisOf(job.text, job.sources.single).bytes,
-  Addition.marks => withMarks(job.text, job.sources),
+  Addition.marks => withMarks(job.text, job.sources, model: job.read),
 };
 
 /// The files of a translation and its source, and of texts to learn from.

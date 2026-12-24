@@ -79,7 +79,8 @@ Map<String, String> get readerLanguages => {
 };
 
 /// The user's texts and settings.
-class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, MeaningLibrary {
+class Shelf extends ChangeNotifier
+    implements WritableLibrary, ModelLibrary, MeaningLibrary, MarkingLibrary {
   Shelf(
     this._storage, {
     AddTo? addTo,
@@ -543,6 +544,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       add: build.Addition.lemmas,
       text: await _bytes(id),
       sources: [for (final s in await lemmaSources(this, info)) await _bytes(s)],
+      read: null,
     ));
     if (has(id)) await add(bytes);
   }
@@ -559,12 +561,14 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       add: build.Addition.meanings,
       text: await _bytes(id),
       sources: [await _bytes(dictionary)],
+      read: null,
     ));
     if (has(id)) await add(bytes);
   }
 
   /// Adds vowel points or accents beside the words, learnt from the texts that
-  /// have them. Downloads one if there is none.
+  /// have them, with the help of a model if one is installed. Downloads such a
+  /// text if there is none.
   Future<void> addMarks(String id) => _adding(id, AidKind.marks, () async {
     final text = packs.firstWhere((p) => p.id == id);
     Future<List<String>> sources() async => [
@@ -572,10 +576,23 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
         if (!lacksMarks(await open(s))) s,
     ];
     if ((await sources()).isEmpty) await install(marksFrom(text)!);
+    final model = markModelFor(this, text.language);
+    final read = model == null
+        ? null
+        : await readByModel(
+            this,
+            model,
+            await open(id),
+            onProgress: (done) {
+              adding[(id, AidKind.marks)] = done;
+              notifyListeners();
+            },
+          );
     final bytes = await _addTo((
       add: build.Addition.marks,
       text: await _bytes(id),
       sources: [for (final s in await sources()) await _bytes(s)],
+      read: read,
     ));
     if (has(id)) await add(bytes);
   });
@@ -590,6 +607,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
           add: build.Addition.analysis,
           text: await _bytes(id),
           sources: [await _bytes(other)],
+          read: null,
         ));
         if (has(id)) await add(bytes);
       });
@@ -611,6 +629,10 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   @override
   Future<Uint8List> analyse(Uint8List text, AnalysisModel model) =>
       _models.analyse(text, model, (_) {});
+
+  @override
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) =>
+      _models.mark(model, texts);
 
   Future<Uint8List> _bytes(String id) async =>
       await _storage.read('$id.folio') ??

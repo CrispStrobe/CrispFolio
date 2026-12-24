@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:js_interop';
 import 'dart:typed_data';
 
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
 
@@ -100,6 +101,11 @@ class _BrowserModels implements ModelStore {
 
   @override
   Future<Encoder> openEncoder(String id) async => _DeskEncoder(this, id);
+
+  /// [canHold] offers no model that needs the native library.
+  @override
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) =>
+      throw UnsupportedError('No marks by models in browsers');
 
   @override
   Future<Uint8List> analyse(

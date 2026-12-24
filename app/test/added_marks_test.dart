@@ -16,6 +16,25 @@ ImportResult _bare() => importMacula([
 ], info('bare', 'grc', 'bible'));
 
 void main() {
+  test('a model reads what the texts leave in doubt', () async {
+    final shelf = await shelfWith([
+      importVerseLines('وَلَدٌ', 'JHN 1:1', info('source', 'ar', 'bible')),
+      importVerseLines('ولد كتب', 'JHN 1:1', info('bare', 'ar', 'bible')),
+    ]);
+    await shelf.addMarks('bare');
+    var pack = await shelf.open('bare');
+    expect(pack.withAddedMarks.passageText(0), 'وَلَدٌ كتب');
+    expect(isMarkedWithout(pack.info, markModels.first), isTrue);
+
+    await shelf.getModel(markModels.firstWhere((m) => m.language == 'ar'));
+    await shelf.addMarks('bare');
+    pack = await shelf.open('bare');
+    expect(pack.withAddedMarks.passageText(0), endsWith('كَتَبَ'));
+    expect(howMarked(pack, 1)!.readings.first.share, 0.95);
+    expect(isMarkedWithout(pack.info, markModels.first), isFalse);
+    expect(shelf.adding, isEmpty);
+  });
+
   testWidgets('doubtful words are underlined', (tester) async {
     final shelf = await shelfWith([
       greek(),

@@ -118,6 +118,8 @@ List<Aid> aidsFor(
     if (meaningsFor(text, readers: readers) case final entry?)
       Aid._(AidKind.meanings, entry: entry),
     if (marksFrom(text) case final entry?) Aid._(AidKind.marks, entry: entry),
+    for (final m in markModelsFor(text.language))
+      if (fitsHere(m)) Aid._(AidKind.marks, model: m),
     if (text.references == 'bible')
       for (final reader in readers)
         if (reader != language)

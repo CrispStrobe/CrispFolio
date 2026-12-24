@@ -304,11 +304,9 @@ class Marker {
   ///
   /// Words in [quoted], which [quotedIn] finds for the same text, take the
   /// marks of their edition, with [accents] also its Hebrew accents or signs of
-  /// recitation.
-  /// Adds marks to [text]. [quoted] is what stands in editions, from which come
-  /// also the accents if [accents] is set. A word whose likeliest reading has a
-  /// share below [sure] gets the one of [model] instead, which has one reading
-  /// for each word of [text], if it has any.
+  /// recitation. A word whose likeliest reading has a share below [sure] gets
+  /// the one of [model], which has a reading for each word of [text] or none at
+  /// all.
   List<MarkedWord> restore(
     String text, {
     List<Quoted> quoted = const [],

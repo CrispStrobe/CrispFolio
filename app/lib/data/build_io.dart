@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_tools/io.dart';
 import 'package:folio_translate/folio_translate.dart';
@@ -121,6 +122,10 @@ class _FolderModels implements ModelStore {
     ),
     onProgress: onProgress,
   );
+
+  @override
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) =>
+      _library.mark(model, texts);
 
   @override
   Future<Uint8List> link(

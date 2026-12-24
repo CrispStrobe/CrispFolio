@@ -108,6 +108,12 @@ class FakeModels implements ModelStore, Translator, Encoder {
     ]);
   }
 
+  /// Reads every word as if it were "كَتَبَ".
+  @override
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) async => [
+    for (final t in texts) [for (final _ in wordPattern.allMatches(t)) Reading('كَتَبَ', 0.95)],
+  ];
+
   /// The first words belong together, and the last.
   @override
   Future<Uint8List> link(

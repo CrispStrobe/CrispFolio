@@ -43,19 +43,51 @@ abstract interface class MarkingLibrary implements Library {
   Future<List<List<Reading>>> mark(MarkModel model, List<String> texts);
 }
 
-/// The installed model for [language], if there is one.
-MarkModel? markModelFor(Library library, String language) {
-  if (library is! MarkingLibrary) return null;
+/// The models for [language]. Biblical Hebrew has none: that for modern Hebrew
+/// makes more mistakes there than the texts alone.
+Iterable<MarkModel> markModelsFor(String language) {
   final wanted = switch (language.split('-').first) {
     'ara' => 'ar',
     'heb' => 'he',
     final other => other,
   };
-  for (final m in markModels) {
-    if (m.language == wanted && library.installedModels.contains(m.id)) return m;
-  }
-  return null;
+  return markModels.where((m) => m.language == wanted);
 }
+
+/// The installed model for [language], if there is one.
+MarkModel? markModelFor(Library library, String language) => library is! MarkingLibrary
+    ? null
+    : markModelsFor(language).where((m) => library.installedModels.contains(m.id)).firstOrNull;
+
+/// What a model reads in each passage of a text, word by word.
+typedef ModelReadings = ({String credit, List<List<Reading>> passages});
+
+/// Asks [model] about every passage of [pack], in parts so that [onProgress]
+/// can tell how far it is.
+Future<ModelReadings> readByModel(
+  MarkingLibrary library,
+  MarkModel model,
+  Pack pack, {
+  void Function(double done)? onProgress,
+}) async {
+  final passages = <List<Reading>>[];
+  final part = <String>[];
+  var letters = 0;
+  for (var p = 0; p < pack.passageCount; p++) {
+    part.add(pack.text(pack.start(p), pack.end(p)));
+    letters += part.last.length;
+    if (letters < 10000 && p + 1 < pack.passageCount) continue;
+    passages.addAll(await library.mark(model, part));
+    onProgress?.call(passages.length / pack.passageCount);
+    part.clear();
+    letters = 0;
+  }
+  return (credit: model.credit, passages: passages);
+}
+
+/// Whether a program added the marks of [text] without the help of [model].
+bool isMarkedWithout(PackInfo text, MarkModel model) =>
+    text.notes.any((n) => n.startsWith(marksNote) && !n.contains(model.credit));
 
 final _markers = Expando<Map<String, (Marker, List<PackInfo>, int)>>();
 
@@ -142,8 +174,9 @@ bool lacksMarks(Pack pack) {
 /// Gives [text] with its words as they are with marks, learnt from [sources].
 /// The printed words stay: those with marks are the layer `marked`, empty where
 /// nothing was added, and `marking` tells at the first token of each word where
-/// the marks come from. See [howMarked].
-Uint8List withMarks(Uint8List text, List<Uint8List> sources) {
+/// the marks come from. See [howMarked]. Words that the sources leave in doubt
+/// are read as [model] has them.
+Uint8List withMarks(Uint8List text, List<Uint8List> sources, {ModelReadings? model}) {
   final pack = Pack.open(text), language = pack.info.language;
   final marker = Marker(language), editions = <Pack>[];
   for (final bytes in sources) {
@@ -160,7 +193,13 @@ Uint8List withMarks(Uint8List text, List<Uint8List> sources) {
   for (var p = 0; p < pack.passageCount; p++) {
     final passage = pack.text(pack.start(p), pack.end(p));
     var token = pack.start(p), start = 0, at = 0;
-    for (final w in marker.restore(passage, quoted: quotedIn(editions, passage))) {
+    final parts = marker.restore(
+      passage,
+      quoted: quotedIn(editions, passage),
+      model: model?.passages[p] ?? const [],
+      sure: sureShare,
+    );
+    for (final w in parts) {
       final end = at + w.original.length;
       var first = true;
       // A written word may be several tokens.
@@ -182,6 +221,7 @@ Uint8List withMarks(Uint8List text, List<Uint8List> sources) {
     for (final n in pack.info.notes)
       if (!n.startsWith(marksNote)) n,
     '$marksNote${[for (final e in editions) '${e.info.title} (${e.info.licence.id})'].join(', ')}. '
+        '${model == null ? '' : 'Words that they leave in doubt are read by ${model.credit}. '}'
         'Expect errors.',
   ]);
   return (PackBuilder.from(pack, info: info)
@@ -207,7 +247,9 @@ Future<Pack> readWithMarks(Library library, Pack pack) async {
       'There is no text with marks to learn from.${advice == null ? '' : ' Try: folio get $advice'}',
     );
   }
-  return Pack.open(withMarks(PackBuilder.from(pack).build(), sources)).withAddedMarks;
+  final model = markModelFor(library, pack.info.language);
+  final read = model == null ? null : await readByModel(library as MarkingLibrary, model, pack);
+  return Pack.open(withMarks(PackBuilder.from(pack).build(), sources, model: read)).withAddedMarks;
 }
 
 String _describe(MarkedWord w) => switch (w.marking) {

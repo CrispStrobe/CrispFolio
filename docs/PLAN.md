@@ -76,8 +76,9 @@ Open tasks only.
     - **FD-4, in the app** (mostly done): the app adds the marks to a whole text and shows them in
       place of the bare words, also word by word, with a switch; doubtful words are underlined, and a
       tap tells how sure they are, the other readings or the edition. The marks are layers of their
-      own, so the printed text is not changed. Open: the models of FD-3 in the app, a switch for
-      Arabic case endings.
+      own, so the printed text is not changed. An installed model reads the words that the texts
+      leave in doubt; the libraries in the app need the version of CrispEmbed that FD-3 waits for.
+      Open: a switch for Arabic case endings.
     - **FD-5, whole texts** (done): the export writes the marks on demand and says where they come
       from (`folio export --marks`), and the transliteration of Arabic has its vowels.
     - **FD-6, our own models** (after `DIA-04` to `DIA-06`): Biblical and rabbinic Hebrew and Greek.
