@@ -58,8 +58,9 @@ abstract interface class MarkingLibrary implements Library {
 }
 
 /// The models for [language], the likeliest first. That for modern Hebrew is not
-/// used for the Bible, where it makes more mistakes than the texts alone. But
-/// that for older Hebrew is for `he` too, the code of the Mishnah and Midrash.
+/// used for the Bible, where it makes more mistakes than the texts alone. The
+/// texts in `he` that folio offers are rabbinic, so that for older Hebrew comes
+/// first for them.
 Iterable<MarkModel> markModelsFor(String language) {
   final wanted = switch (language.split('-').first) {
     'ara' => 'ar',
@@ -67,11 +68,11 @@ Iterable<MarkModel> markModelsFor(String language) {
     final other => other,
   };
   return [
-    for (final m in markModels)
-      if (m.language == wanted) m,
     if (wanted == 'he')
       for (final m in markModels)
         if (m.language == 'hbo') m,
+    for (final m in markModels)
+      if (m.language == wanted) m,
   ];
 }
 
@@ -119,12 +120,16 @@ String _group(String language) => switch (language.split('-').first) {
   final other => other,
 };
 
-/// What to download for each language if nothing with marks is installed.
-const _advice = {'hbo': 'wlc', 'ar': 'vandyck', 'grc': 'sblgnt'};
+/// What to download for each language if nothing with marks is installed. The
+/// Mishnah spells and marks more like later Hebrew than the Bible does.
+const _advice = {'hbo': 'wlc', 'he': 'mishnah', 'ar': 'vandyck', 'grc': 'sblgnt'};
+
+String? _advised(String language) =>
+    _advice[language.split('-').first] ?? _advice[_group(language)];
 
 /// The text to download first that has the marks which [text] may lack.
 CatalogueEntry? marksFrom(PackInfo text) {
-  final id = hasOptionalMarks(text.language) ? _advice[_group(text.language)] : null;
+  final id = hasOptionalMarks(text.language) ? _advised(text.language) : null;
   return id == null || id == text.id ? null : catalogue.firstWhere((e) => e.info().id == id);
 }
 
@@ -167,7 +172,8 @@ Future<(Marker, List<PackInfo>, int)> markerFor(
   }
   if (used.isEmpty) {
     if (optional) return (marker, used, left);
-    final advice = _advice[_group(language)];
+    // Of words that were typed, only the script is known.
+    final advice = language == 'he' ? 'wlc mishnah' : _advised(language);
     throw UserError(
       'There is no text with marks to learn from'
       '${wanted.isEmpty ? '' : ' among ${wanted.join(', ')}'}.'

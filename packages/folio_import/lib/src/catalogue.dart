@@ -10,6 +10,7 @@ import 'islamicate.dart';
 import 'lexicon.dart';
 import 'loader.dart';
 import 'report.dart';
+import 'sefaria.dart';
 import 'tatoeba.dart';
 import 'translations.dart';
 import 'ubs.dart';
@@ -227,6 +228,50 @@ final List<CatalogueEntry> catalogue = [
       ),
       info,
     ),
+  ),
+  CatalogueEntry(
+    3.4,
+    () => PackInfo(
+      id: 'mishnah',
+      title: 'Mishnah',
+      edition: "after the Kaufmann manuscript, with vowel points, edited by Dan Be'eri",
+      language: 'he',
+      licence: Licence.parse('LicenseRef-Public-Domain'),
+      attribution: "Mishnah after the Kaufmann manuscript, edited by Dan Be'eri, from Sefaria",
+      source: 'https://github.com/Sefaria/Sefaria-Export',
+      references: 'plain',
+      notes: const [
+        'Chapters and paragraphs are counted as at Sefaria. The small letters with which the '
+            'edition counts the sentences are left out.',
+      ],
+    ),
+    (info, fetch) async {
+      final names = {
+        for (final MapEntry(key: order, value: tractates) in _tractates.entries)
+          for (final t in tractates.split(',')) t: order,
+      };
+      final files = await fetch.all([
+        for (final MapEntry(key: t, value: order) in names.entries)
+          Uri(
+            scheme: 'https',
+            host: 'storage.googleapis.com',
+            pathSegments: [
+              'sefaria-export', 'json', 'Mishnah', 'Seder $order', //
+              switch (t) {
+                'Avot' => 'Pirkei Avot',
+                'Taanit' => "Mishnah Ta'anit",
+                _ => 'Mishnah $t',
+              },
+              'Hebrew',
+              "Mishnah based on the Kaufmann manuscript, edited by Dan Be'eri.json",
+            ],
+            // All have the same name.
+            fragment: 'mishnah-${t.toLowerCase().replaceAll(' ', '-')}.json',
+          ),
+      ]);
+      return importMishnah({for (final (i, t) in names.keys.indexed) t: files[i]}, info);
+    },
+    closedToBrowsers: true,
   ),
   CatalogueEntry(
     40,
@@ -1008,3 +1053,18 @@ CatalogueEntry _aquifer(
     return result;
   },
 );
+
+/// The tractates of the Mishnah in each of its six orders.
+const _tractates = {
+  'Zeraim':
+      'Berakhot,Peah,Demai,Kilayim,Sheviit,Terumot,Maasrot,Maaser Sheni,Challah,Orlah,Bikkurim',
+  'Moed':
+      'Shabbat,Eruvin,Pesachim,Shekalim,Yoma,Sukkah,Beitzah,Rosh Hashanah,Taanit,Megillah,Moed Katan,Chagigah',
+  'Nashim': 'Yevamot,Ketubot,Nedarim,Nazir,Sotah,Gittin,Kiddushin',
+  'Nezikin':
+      'Bava Kamma,Bava Metzia,Bava Batra,Sanhedrin,Makkot,Shevuot,Eduyot,Avodah Zarah,Avot,Horayot',
+  'Kodashim':
+      'Zevachim,Menachot,Chullin,Bekhorot,Arakhin,Temurah,Keritot,Meilah,Tamid,Middot,Kinnim',
+  'Tahorot':
+      'Kelim,Oholot,Negaim,Parah,Tahorot,Mikvaot,Niddah,Makhshirin,Zavim,Tevul Yom,Yadayim,Oktzin',
+};

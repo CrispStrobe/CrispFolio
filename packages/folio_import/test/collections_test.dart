@@ -171,6 +171,27 @@ void main() {
       info(),
     );
     expect(refsOf(Pack.open(mishnah.pack.build())), ['1.1', '2.1', '2.2']);
+    final whole = Pack.open(
+      importMishnah({
+        'Berakhot': '{"text":[["<small>א</small>\\nמֵאֵמָּתַי קוֹרִין"]]}',
+        'Moed Katan': '{"text":[["מַשְׁקִין"]]}',
+      }, info()).pack.build(),
+    );
+    expect(refsOf(whole), ['Berakhot.1.1', 'Moed-Katan.1.1']);
+    expect(whole.passageText(0), 'מֵאֵמָּתַי קוֹרִין');
+  });
+
+  test('sources with the same name have different copies', () async {
+    final names = <String>{};
+    await expectLater(
+      catalogue.firstWhere((e) => e.info().id == 'mishnah').build((address, {range}) async {
+        names.add(mirrorName(address));
+        return utf8.encode('{"text":[["מַשְׁקִין"]]}');
+      }),
+      completes,
+    );
+    expect(names, hasLength(63));
+    expect(names, contains('mishnah-taanit.json.gz'));
   });
 
   test('sizes are for people', () {

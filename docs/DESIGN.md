@@ -356,6 +356,12 @@ is right if all its marks are:
 - `marks-older-hebrew` decides a doubtful word only where it is surer than the texts
   (`MarkModel.surer`). On the books for tuning, that gave 81.1 % of the words right, and 78.6 % if it
   always decided. For Ichkil it is the other way round.
+- For texts in modern Hebrew (`he`), `marks-older-hebrew` is asked first: the texts with that code
+  in the collections are rabbinic. On six tractates of the Mishnah (14,085 words) it gets 81.2 % of
+  the words right with `wlc`, and `wlc` alone 56.6 %.
+- `mishnah` is the pointed edition after the Kaufmann manuscript. On four other tractates (6,371
+  words), the rest of it gives 85.5 % without a model and 88.2 % with one. An unpointed Mishnah takes
+  most of its points from it, with the place. Bible books lose nothing by it (78.5 and 78.2 %).
 
 In the app, `withMarks` adds two layers to a text: `marked`, the word with its marks, empty where
 nothing was added, and `marking`, where they come from (`howMarked`). `text` stays as printed, so

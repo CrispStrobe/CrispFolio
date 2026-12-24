@@ -279,8 +279,8 @@ final List<Command> commands = [
       ),
       Param(
         'model',
-        'no: only from texts, without a model; or the id of a model, such as marks-older-hebrew '
-            'for the Bible and the Mishnah',
+        'no: only from texts, without a model; or the id of a model, such as marks-hebrew '
+            'for modern Hebrew',
         fallback: 'yes',
       ),
       Param('limit', 'Most passages of the text to mark', type: 'integer', fallback: 20),
