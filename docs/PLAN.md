@@ -62,8 +62,12 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **FD-3, with models** (after `DIA-02` and `DIA-03`): Ichkil for Arabic and Nakdimon for modern
       Hebrew, through CrispEmbed on computers and Android. The same GGUF files in Dart for browsers,
       with the same results. Words that FD-1 knows for certain stay as they are.
-    - **FD-5, whole texts**: export the marks that were added, use them for `transliterate`, which
-      gives only consonants for Arabic without vowel signs, and a switch for Arabic case endings.
+    - **FD-5a, whole texts (core, export, CLI)** (claimed): export added marks with provenance
+      credits across all formats (`--marks=yes`), use added marks in `transliterate` / interlinear
+      views so Arabic without original vowel signs gets vowels, and add an Arabic case-endings
+      switch (`withoutArabicCaseEndings`, `caseEndings` parameter, `--case-endings=no`).
+    - **FD-5b, whole texts (app UI)** (after FD-5a): add the Arabic case-endings switch and
+      export-with-marks option in the Flutter reader and export sheets.
     - **FD-6, our own models** (after `DIA-04` to `DIA-06`): Biblical and rabbinic Hebrew and Greek.
       The models that exist fail on the Bible: 58 % of the words right, where the texts we
       have give 66 %.
