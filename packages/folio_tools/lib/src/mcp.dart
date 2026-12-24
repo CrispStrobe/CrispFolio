@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'commands.dart';
@@ -6,13 +7,62 @@ import 'library.dart';
 /// Revisions of the Model Context Protocol whose tool calls work as below.
 const _revisions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 
+/// Version announced in MCP `serverInfo`, matching the app release.
+const mcpServerVersion = '0.2.0';
+
+final _contextKey = Object();
+
+class _RequestContext {
+  _RequestContext(this.progress);
+
+  final void Function(num progress, {num? total, String? message})? progress;
+  final _listeners = <void Function()>[];
+  var cancelled = false;
+
+  void cancel() {
+    if (cancelled) return;
+    cancelled = true;
+    for (final listener in List.of(_listeners)) {
+      listener();
+    }
+    _listeners.clear();
+  }
+
+  void onCancel(void Function() listener) {
+    if (cancelled) {
+      listener();
+    } else {
+      _listeners.add(listener);
+    }
+  }
+}
+
+/// Whether the current MCP request has been cancelled by the client.
+bool isRequestCancelled() => (Zone.current[_contextKey] as _RequestContext?)?.cancelled ?? false;
+
+/// Registers [listener] to run if the current MCP request is cancelled.
+void onRequestCancelled(void Function() listener) =>
+    (Zone.current[_contextKey] as _RequestContext?)?.onCancel(listener);
+
+/// Reports progress for the current MCP request when the client supplied a
+/// `progressToken`.
+void reportProgress(num progress, {num? total, String? message}) =>
+    (Zone.current[_contextKey] as _RequestContext?)?.progress?.call(
+      progress,
+      total: total,
+      message: message,
+    );
+
 /// Serves the commands as tools of the Model Context Protocol.
 class McpServer {
-  McpServer(this._library);
+  McpServer(this._library, {this.notify});
 
   final Library _library;
+  final void Function(String line)? notify;
+  final _active = <Object?, _RequestContext>{};
 
-  /// Answers one line of JSON, or returns null for a notification.
+  /// Answers one line of JSON, or returns null for a notification or cancelled
+  /// request.
   Future<String?> handle(String line) async {
     final Object? message;
     try {
@@ -27,18 +77,23 @@ class McpServer {
       }
       return _error(null, -32600, 'Not a request');
     }
-    if (!message.containsKey('id')) return null;
-    final id = message['id'];
     final params = message['params'] is Json
         ? message['params'] as Json
         : const <String, Object?>{};
+    if (!message.containsKey('id')) {
+      if (message['method'] == 'notifications/cancelled' && params.containsKey('requestId')) {
+        _active[params['requestId']]?.cancel();
+      }
+      return null;
+    }
+    final id = message['id'];
     switch (message['method']) {
       case 'initialize':
         final asked = params['protocolVersion'];
         return _result(id, {
           'protocolVersion': _revisions.contains(asked) ? asked : _revisions.first,
           'capabilities': {'tools': <String, Object?>{}},
-          'serverInfo': {'name': 'crispfolio', 'version': '0.1.0'},
+          'serverInfo': {'name': 'crispfolio', 'version': mcpServerVersion},
           'instructions':
               'Classical and biblical texts with their editions. Start with list_texts. '
               'Quote only what a tool returned, and name edition and licence.',
@@ -62,8 +117,30 @@ class McpServer {
         if (command == null) return _error(id, -32602, 'Unknown tool "${params['name']}"');
         final arguments = params['arguments'] ?? const <String, Object?>{};
         if (arguments is! Json) return _error(id, -32602, 'Arguments must be an object');
+        final token = params['_meta'] is Json ? (params['_meta']! as Json)['progressToken'] : null;
+        final context = _RequestContext(
+          token == null || notify == null
+              ? null
+              : (progress, {total, message}) => notify!(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'method': 'notifications/progress',
+                    'params': {
+                      'progressToken': token,
+                      'progress': progress,
+                      'total': ?total,
+                      'message': ?message,
+                    },
+                  }),
+                ),
+        );
+        _active[id] = context;
         try {
-          final result = await command(_library, arguments);
+          final result = await runZoned(
+            () => command(_library, arguments),
+            zoneValues: {_contextKey: context},
+          );
+          if (context.cancelled) return null;
           return _result(id, {
             'content': [
               {'type': 'text', 'text': jsonEncode(result)},
@@ -71,14 +148,18 @@ class McpServer {
             'structuredContent': result,
           });
         } on UserError catch (e) {
+          if (context.cancelled) return null;
           return _result(id, {
             'content': [
               {'type': 'text', 'text': e.message},
             ],
             'isError': true,
           });
-        } on Exception catch (e) {
+        } on Object catch (e) {
+          if (context.cancelled) return null;
           return _error(id, -32603, '$e');
+        } finally {
+          _active.remove(id);
         }
       default:
         return _error(id, -32601, 'Unknown method "${message['method']}"');

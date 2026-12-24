@@ -100,11 +100,6 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       `Jobs._links` after `finish`, bound/evict `_engines` caches in `Jobs` and `FolderLibrary`,
       respawn crashed workers in `Desk` (`office_web.dart`), and use transferable `ArrayBuffer`
       lists in `postMessage`.
-    - **IMP-16, MCP server hardening and progress/cancellation** (claimed): catch `Object` in
-      `McpServer.handle` so `Error`s return JSON-RPC `-32603` instead of killing `folio mcp`; mark
-      `translate` with `online: true` and align `serverInfo.version`; support MCP
-      `notifications/cancelled` and `notifications/progress` (`_meta.progressToken`) for
-      long-running tools.
     - **IMP-17, Bookmarks and notes JSON backup and restore**: add JSON export and merge-safe
       import for marks, notes, and reading places in `app/lib/data/mark.dart` and
       `app/lib/pages/marks_page.dart` alongside Markdown export.

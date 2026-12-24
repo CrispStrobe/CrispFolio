@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-16, MCP server hardening and progress/cancellation**: caught `Object` in `McpServer.handle`
+  so Dart `Error`s return JSON-RPC `-32603`; marked `translate` (`machine_translate`) `online: true`
+  and aligned `serverInfo.version` to `0.2.0`; added concurrent line dispatch in `folio mcp` with
+  MCP `notifications/cancelled` and `notifications/progress` (`_meta.progressToken`) support for
+  long-running commands (`prepare_meaning_search`, `translate_whole_texts`).
 - **IMP-13, Repo metadata, app CI formatting, and stricter app lints**: switched GitHub default
   branch to `main` and populated repo description, homepage, and topics; added `app/` formatting
   check to `.github/workflows/ci.yml`; enabled `strict-inference`, `cancel_subscriptions`,

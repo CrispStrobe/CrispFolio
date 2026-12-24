@@ -181,12 +181,20 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
 }
 
 Future<int> _serve(Library library) async {
-  final server = McpServer(library);
+  final server = McpServer(library, notify: stdout.writeln);
+  final active = <Future<void>>{};
   await for (final line in stdin.transform(utf8.decoder).transform(const LineSplitter())) {
     if (line.trim().isEmpty) continue;
-    final answer = await server.handle(line);
-    if (answer != null) stdout.writeln(answer);
+    late final Future<void> task;
+    task = server
+        .handle(line)
+        .then((answer) {
+          if (answer != null) stdout.writeln(answer);
+        })
+        .whenComplete(() => active.remove(task));
+    active.add(task);
   }
+  await Future.wait(active);
   await stdout.flush();
   return 0;
 }

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -316,6 +317,109 @@ void main() {
       expect(((await ask({'id': 1, 'method': 'x'}))['error'] as Json)['code'], -32601);
       expect(((await ask([1]))['error'] as Json)['code'], -32600);
       expect(jsonDecode((await server.handle('{'))!), containsPair('id', null));
+    });
+
+    test('announces aligned version, marks machine_translate online, and catches Errors', () async {
+      final init =
+          (await ask({
+                'jsonrpc': '2.0',
+                'id': 10,
+                'method': 'initialize',
+                'params': {'protocolVersion': '2025-11-25'},
+              }))['result']
+              as Json;
+      expect((init['serverInfo'] as Json)['version'], mcpServerVersion);
+
+      final tools =
+          ((await ask({'id': 11, 'method': 'tools/list'}))['result'] as Json)['tools'] as List;
+      final translate = tools.cast<Json>().singleWhere((t) => t['name'] == 'machine_translate');
+      expect((translate['annotations'] as Json)['openWorldHint'], isTrue);
+
+      final broken = McpServer(_ThrowingLibrary());
+      final reply =
+          jsonDecode(
+                (await broken.handle(
+                  jsonEncode({
+                    'id': 12,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'read_passage',
+                      'arguments': {'text': 'x', 'ref': '1'},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      expect((reply['error'] as Json)['code'], -32603);
+      expect((reply['error'] as Json)['message'], contains('boom'));
+    });
+
+    test('emits progress notifications and honours notifications/cancelled', () async {
+      final notes = <Json>[];
+      final lib = _Thoughts([
+        open(
+          importPlain(
+            'lux et veritas in principio\n\nnox et umbra in fine',
+            info('p', 'la', 'plain'),
+          ),
+        ),
+      ]);
+      final progressServer = McpServer(lib, notify: (line) => notes.add(jsonDecode(line) as Json));
+      final reply =
+          jsonDecode(
+                (await progressServer.handle(
+                  jsonEncode({
+                    'id': 20,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'prepare_meaning_search',
+                      'arguments': {'text': 'p'},
+                      '_meta': {'progressToken': 'tok-1'},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      expect((reply['result'] as Json)['structuredContent'], containsPair('done', 2));
+      expect(notes, hasLength(2));
+      expect(notes.first['method'], 'notifications/progress');
+      expect((notes.first['params'] as Json)['progressToken'], 'tok-1');
+      expect((notes.last['params'] as Json)['progress'], 2);
+      expect((notes.last['params'] as Json)['total'], 2);
+
+      final gate = Completer<void>();
+      final slowLib = _SlowThoughts([
+        open(
+          importPlain(
+            'lux et veritas in principio\n\nnox et umbra in fine',
+            info('p', 'la', 'plain'),
+          ),
+        ),
+      ], gate);
+      final cancelServer = McpServer(slowLib);
+      final inflight = cancelServer.handle(
+        jsonEncode({
+          'id': 21,
+          'method': 'tools/call',
+          'params': {
+            'name': 'prepare_meaning_search',
+            'arguments': {'text': 'p'},
+          },
+        }),
+      );
+      await slowLib.started.future;
+      expect(
+        await cancelServer.handle(
+          jsonEncode({
+            'jsonrpc': '2.0',
+            'method': 'notifications/cancelled',
+            'params': {'requestId': 21},
+          }),
+        ),
+        isNull,
+      );
+      gate.complete();
+      expect(await inflight, isNull);
     });
   });
 
@@ -816,6 +920,31 @@ class _Shelf extends MemoryLibrary implements ModelLibrary, Translator {
             (source: i, weight: words[i] == 'homo' ? 0.1 : 0.9),
         ],
       );
+    }
+  }
+}
+
+/// Throws a Dart Error (not Exception) to verify MCP error hardening.
+class _ThrowingLibrary implements Library {
+  @override
+  List<PackInfo> get packs => const [];
+
+  @override
+  Future<Pack> open(String id) async => throw StateError('boom');
+}
+
+class _SlowThoughts extends _Thoughts {
+  _SlowThoughts(super.packs, this._gate);
+
+  final Completer<void> _gate;
+  final started = Completer<void>();
+
+  @override
+  Stream<Float32List> encode(List<String> texts) async* {
+    for (final t in texts) {
+      if (!started.isCompleted) started.complete();
+      await _gate.future;
+      yield* super.encode([t]);
     }
   }
 }

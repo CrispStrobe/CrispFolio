@@ -22,6 +22,7 @@ import 'library.dart';
 import 'link_models.dart';
 import 'machine.dart';
 import 'marks.dart';
+import 'mcp.dart' show isRequestCancelled, reportProgress;
 import 'meaning.dart';
 import 'models.dart';
 import 'parallels.dart';
@@ -323,6 +324,7 @@ final List<Command> commands = [
     _translate,
     (r) => [showInterlinear(r), 'Machine translation, not checked. ${r['credit']}'].join('\n'),
     stores: true,
+    online: true,
   ),
   Command(
     'translate-text',
