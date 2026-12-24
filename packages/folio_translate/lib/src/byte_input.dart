@@ -20,6 +20,7 @@ class ByteInput {
   }
 
   Future<Uint8List> take(int count) async {
+    if (count < 0) throw const FormatException('The model is not as expected');
     final out = Uint8List(count);
     for (var done = 0; done < count;) {
       if (_at == _part.length) await _next();
@@ -56,9 +57,13 @@ class ByteInput {
     return Uint8List.sublistView(all, 0, all.length - mark.length);
   }
 
-  Future<void> skip(int count) => skipTo(_place + count);
+  Future<void> skip(int count) async {
+    if (count < 0) throw const FormatException('The model is not as expected');
+    await skipTo(_place + count);
+  }
 
   Future<void> skipTo(int place) async {
+    if (place < _place) throw const FormatException('The model is not as expected');
     while (_place < place) {
       if (_at == _part.length) await _next();
       final now = min(place - _place, _part.length - _at);

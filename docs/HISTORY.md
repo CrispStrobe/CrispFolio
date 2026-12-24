@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-23, Harden binary model and weight parsers**: added bounds checks, recursion/size caps,
+  4-byte alignment checks, protobuf wire-type validation (VM and JS/Chrome-safe), pickle bounds/
+  step limits, and safetensors header/offset validation across `msgpack.dart`, `model.dart`,
+  `sentencepiece.dart`, `torch_file.dart`, `byte_input.dart`, `convert.dart`, and
+  `convert_bert.dart`, with corrupt-input and fuzz tests in `folio_analysis` and `folio_translate`.
 - **IMP-10b, Cancellable background jobs in the app**: wired `CancellationToken` and clean
   isolate/worker teardown through `build.dart`, `build_io.dart` (cooperative cancel for pack/model
   downloads and model-backed word linking; immediate isolate kill for CPU-only linking/additions;

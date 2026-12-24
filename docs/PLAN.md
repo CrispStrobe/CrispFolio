@@ -71,12 +71,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **IMP-09, Secure API key storage and debounced settings** (claimed): keep service API keys in platform
       secure storage on iOS, Android, macOS, Windows and Linux (keeping `service.json` keyless),
       and debounce keystroke writes in `ServiceSettings`.
-    - **IMP-23, Harden binary model and weight parsers** (claimed): add bounds, alignment,
-      recursion/size caps, and wire-type validation across `msgpack.dart`, `model.dart`,
-      `sentencepiece.dart`, `torch_file.dart`, `byte_input.dart`, `convert.dart`, and
-      `convert_bert.dart`, with corrupt-input and fuzz tests in `folio_analysis` and
-      `folio_translate`.
-    - **IMP-24, CLI `SIGINT` cancellation and engine cleanup**: wire `ProcessSignal.sigint` to
+    - **IMP-24, CLI `SIGINT` cancellation and engine cleanup** (claimed): wire `ProcessSignal.sigint` to
       `CancellationToken` in `cli.dart` (exiting 130 cleanly) and add `FolderLibrary.close()` to
       release cached native engines on exit, with tests.
     - **IMP-25, Modularise `commands.dart` and `catalogue.dart`**: split the remaining two large
