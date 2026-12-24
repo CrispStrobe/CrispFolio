@@ -501,6 +501,13 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   Future<void> _findLemmas(String id) async {
     final info = packs.firstWhere((p) => p.id == id);
     if ((await lemmaSources(this, info)).isEmpty) await install(formsFor(info)!);
+    if (inflectionFor(info) case final tables? when !has(tables.info().id)) {
+      try {
+        await install(tables);
+      } on Exception {
+        // They make it better, but it works without them.
+      }
+    }
     final bytes = await _addTo((
       add: build.Addition.lemmas,
       text: await _bytes(id),

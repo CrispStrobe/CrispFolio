@@ -17,6 +17,12 @@ CatalogueEntry? formsFor(PackInfo text) => catalogue
     .where((e) => Lemmatizer.isFormList(e.info()) && _sameLanguage(e.info(), text))
     .firstOrNull;
 
+/// The inflection tables for the language of [text], which know many more
+/// forms. They are of use together with what [formsFor] gives.
+CatalogueEntry? inflectionFor(PackInfo text) => catalogue
+    .where((e) => e.info().id == 'inflection-${text.language.split('-').first}')
+    .firstOrNull;
+
 /// What is installed to learn dictionary forms from: lists of word forms, and
 /// texts that people have analysed. Lists come first.
 Future<List<String>> lemmaSources(Library library, PackInfo text) async => [
@@ -35,7 +41,7 @@ Future<List<String>> lemmaSources(Library library, PackInfo text) async => [
 /// [text] with a dictionary form for each word, learnt from [sources].
 Uint8List withLemmas(Uint8List text, List<Uint8List> sources) {
   final pack = Pack.open(text), info = pack.info;
-  final lemmas = Lemmatizer(info.language, sources.map(Pack.open)).run(pack);
+  final lemmas = Lemmatizer(info.language, sources.map(Pack.open), text: pack).run(pack);
   final notes = [...info.notes, if (!info.notes.contains(lemmaNote)) lemmaNote];
   return (PackBuilder.from(pack, info: info.withNotes(notes))..layer('lemma', lemmas)).build();
 }

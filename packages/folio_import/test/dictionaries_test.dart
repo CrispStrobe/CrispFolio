@@ -4,17 +4,61 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:test/test.dart';
 
-PackInfo _info(String language) => PackInfo(
+PackInfo _info(String language, [String references = 'lexicon']) => PackInfo(
   id: 'd',
   title: 'D',
   language: language,
   licence: Licence.parse('CC-BY-SA-4.0'),
   attribution: 'A',
   source: 's',
-  references: 'lexicon',
+  references: references,
 );
 
 void main() {
+  test('forms from inflection tables are looked up where texts have none', () {
+    String entry(String word, List<Object> forms, {bool formOf = false}) => jsonEncode({
+      'word': word,
+      'pos': 'verb',
+      'senses': [
+        {
+          'glosses': ['x'],
+          if (formOf)
+            'form_of': [
+              {'word': 'fero'},
+            ],
+        },
+      ],
+      'forms': forms,
+    });
+    Object form(String form, [String tag = 'active']) => {
+      'form': form,
+      'source': 'conjugation',
+      'tags': [tag],
+    };
+    final import = InflectionImport(_info('la', 'forms'))
+      ..add(
+        entry('fero', [
+          form('tulī'),
+          form('lātum est'),
+          form('3', 'class'),
+          {'form': 'nota'},
+        ]),
+      )
+      ..add(entry('tuli', [form('tulis')], formOf: true))
+      ..add(entry('tollo', [form('tulī')]));
+    final table = Pack.open(import.finish().pack.build());
+    expect(table.refs[0], 'fero');
+    expect(table.passageText(0).trim(), 'fero tuli');
+    final text = Pack.open(importPlain('Tulique nota', _info('la', 'plain')).pack.build());
+    final seen = PackBuilder(_info('la', 'forms'))
+      ..passage('tollo')
+      ..token('tuli', layers: {'n': '1'});
+    expect(Lemmatizer('la', [table], text: text).run(text), ['fero', '']);
+    // One place in a text counts more than any table.
+    final both = [Pack.open(seen.build()), table];
+    expect(Lemmatizer('la', both, text: text).run(text), ['tollo', '']);
+  });
+
   test('an entry of a Wiktionary, with smaller meanings below the larger', () {
     final import = WiktionaryImport(_info('grc'));
     import.add(

@@ -14,7 +14,11 @@ import 'unicode.dart';
 class Lemmatizer {
   /// Learns from [sources]: packs with a layer `lemma`, and lists of forms,
   /// whose references are the words and whose tokens are their forms.
-  Lemmatizer(this.language, Iterable<Pack> sources) {
+  ///
+  /// The tables of a dictionary have a million forms and more. Of these, only
+  /// those that [text] can need are read.
+  Lemmatizer(this.language, Iterable<Pack> sources, {Pack? text}) {
+    if (text != null) _wanted = _needs(text);
     for (final pack in sources) {
       isFormList(pack.info) ? _learnList(pack) : _learnText(pack);
     }
@@ -22,6 +26,9 @@ class Lemmatizer {
   }
 
   final String language;
+
+  /// The forms to look up in tables, or null for all.
+  Set<String>? _wanted;
 
   /// For each form, its words and how often they were seen.
   final _known = <String, Map<String, double>>{};
@@ -70,11 +77,19 @@ class Lemmatizer {
     }
   }
 
+  /// How often a form counts that comes from a table and not from a text.
+  static const fromTable = 0.01;
+
   void _learnList(Pack pack) {
     final text = pack.layer('text')!, form = pack.layer('form')!, seen = pack.layer('n')!;
+    final table = seen.terms.length == 1 && seen.terms[0] == '$fromTable', wanted = _wanted;
+    final use = table && wanted != null
+        ? [for (var i = 0; i < form.terms.length; i++) wanted.contains(_key(form.terms[i]))]
+        : null;
     for (var p = 0; p < pack.passageCount; p++) {
-      final word = pack.refs[p].replaceFirst(RegExp(r'~\d+$'), '');
+      late final word = pack.refs[p].replaceFirst(RegExp(r'~\d+$'), '');
       for (var t = pack.start(p); t < pack.end(p); t++) {
+        if (use != null && !use[form.id(t)]) continue;
         final n = double.parse(seen.value(t));
         _learn(_key(form.value(t)), _plain(text.value(t)), word, n);
       }
@@ -128,19 +143,30 @@ class Lemmatizer {
     ),
   };
 
-  Map<String, double>? _split(String form) {
+  Map<String, double>? _split(String form) =>
+      _without(form).map((f) => _known[f]).nonNulls.firstOrNull;
+
+  /// What is left of [form] without the parts that may be attached to it.
+  Iterable<String> _without(String form) sync* {
     final parts = _attached[familyOf(language)];
-    if (parts == null) return null;
+    if (parts == null) return;
     for (final a in ['', ...parts.after]) {
       if (!form.endsWith(a) || form.length - a.length < 2) continue;
       final rest = form.substring(0, form.length - a.length);
       for (final b in ['', ...parts.before]) {
         if (!rest.startsWith(b) || rest.length - b.length < 2) continue;
-        final found = _known[rest.substring(b.length)];
-        if (found != null) return found;
+        yield rest.substring(b.length);
       }
     }
-    return null;
+  }
+
+  Set<String> _needs(Pack pack) {
+    final terms = pack.layer('text')!.terms, out = <String>{};
+    for (var i = 0; i < terms.length; i++) {
+      final form = _key(fold(terms[i], language));
+      if (form.isNotEmpty) out.addAll([form, ..._without(form)]);
+    }
+    return out;
   }
 
   /// What an unknown form may come from, by its ending.

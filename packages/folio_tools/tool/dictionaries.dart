@@ -28,6 +28,11 @@ const sources = {
   'wikt-de': '$_made/dewiktionary/Deutsch/kaikki.org-dictionary-Deutsch.jsonl.gz',
   'wikt-la-de': '$_made/dewiktionary/Latein/kaikki.org-dictionary-Latein.jsonl.gz',
   'wikt-grc-de': '$_made/dewiktionary/Altgriechisch/kaikki.org-dictionary-Altgriechisch.jsonl.gz',
+  'inflection-grc': '$_made/dictionary/Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl.gz',
+  'inflection-la': '$_made/dictionary/Latin/kaikki.org-dictionary-Latin.jsonl.gz',
+  'inflection-ar': '$_made/dictionary/Arabic/kaikki.org-dictionary-Arabic.jsonl.gz',
+  'inflection-fa': '$_made/dictionary/Persian/kaikki.org-dictionary-Persian.jsonl.gz',
+  'inflection-de': '$_made/dictionary/German/kaikki.org-dictionary-German.jsonl.gz',
   'odenet': _odenet,
   'oewn': _oewn,
 };
@@ -86,6 +91,10 @@ Future<void> _make(String id, String folder) async {
     );
     await _read(file).transform(utf8.decoder).transform(const LineSplitter()).forEach(import.add);
     result = import.result;
+  } else if (id.startsWith('inflection-')) {
+    final import = InflectionImport(info);
+    await _read(file).transform(utf8.decoder).transform(const LineSplitter()).forEach(import.add);
+    result = import.finish();
   } else {
     result = importWordnet(
       await _wordnet(id, folder),

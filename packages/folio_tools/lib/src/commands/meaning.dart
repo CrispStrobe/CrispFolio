@@ -145,10 +145,10 @@ Future<Json> _lemmas(Library library, Json a) async {
   }
   final sources = await lemmaSources(library, info);
   if (sources.isEmpty) {
-    final forms = formsFor(info);
+    final lists = [formsFor(info), inflectionFor(info)].nonNulls;
     throw UserError(
       'Nothing to learn dictionary forms from. '
-      '${forms == null ? 'There is no list for "${info.language}" yet' : 'Try: folio get ${forms.info().id} (${forms.megabytes} MB)'}',
+      '${lists.isEmpty ? 'There is no list for "${info.language}" yet' : 'Try: folio get ${lists.map((e) => e.info().id).join(' ')} (${lists.fold<num>(0, (n, e) => n + e.megabytes)} MB)'}',
     );
   }
   final bytes = withLemmas(PackBuilder.from(pack).build(), [
@@ -164,6 +164,7 @@ Future<Json> _lemmas(Library library, Json a) async {
         if (lemmas.value(t).isNotEmpty) t,
     ].length,
     'learnt_from': sources,
+    if (inflectionFor(info)?.info().id case final id? when !sources.contains(id)) 'better_with': id,
   };
 }
 

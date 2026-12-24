@@ -27,6 +27,7 @@ Checked in December 2026 against the publishers' own statements.
 | `pickthall`, `rodwell` | risan/quran-json | Public domain | |
 | `bubenheim` | QuranEnc.com | Own terms | Unchanged, with credit and version |
 | `latin-forms` | Universal Dependencies: ITTB, PROIEL | CC BY-NC-SA 3.0 | Only word forms with their counts |
+| `inflection-la`, `-grc`, `-ar`, `-fa`, `-de` | Inflection tables of the English Wiktionary, read out by Wiktextract | CC BY-SA 4.0 | Word forms for finding dictionary forms. Made beforehand, on the site of the web app |
 | `greek-forms` | Universal Dependencies: PROIEL, Perseus | CC BY-NC-SA 3.0, 2.5 | |
 | `arabic-forms` | Universal Dependencies: PADT | CC BY-NC-SA 3.0 | |
 | `persian-forms`, `german-forms` | Universal Dependencies: Seraji, GSD | CC BY-SA 4.0 | |

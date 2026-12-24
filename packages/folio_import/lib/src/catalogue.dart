@@ -667,6 +667,11 @@ final List<CatalogueEntry> catalogue = [
     'Persian-Seraji': 'fa_seraji',
   }),
   _forms('german-forms', 'German word forms', 'de', 20, 'CC-BY-SA-4.0', {'German-GSD': 'de_gsd'}),
+  _inflection(24, 'grc', 'Ancient Greek'),
+  _inflection(21, 'la', 'Latin'),
+  _inflection(21, 'ar', 'Arabic'),
+  _inflection(0.8, 'fa', 'Persian'),
+  _inflection(12, 'de', 'German'),
   _koran('pickthall', 'en-pickthall', 'The Meaning of the Glorious Koran', 'Marmaduke Pickthall'),
   _koran('rodwell', 'en-rodwell', 'The Koran', 'J. M. Rodwell'),
   CatalogueEntry(
@@ -718,6 +723,24 @@ CatalogueEntry _forms(
         ),
       ),
   ]),
+);
+
+/// The inflection tables of Wiktionary, to know more forms than the treebanks
+/// have.
+CatalogueEntry _inflection(num megabytes, String language, String name) => CatalogueEntry.made(
+  megabytes,
+  () => PackInfo(
+    id: 'inflection-$language',
+    title: '$name inflection',
+    edition: 'More word forms for finding dictionary forms, as of December 2026',
+    language: language,
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Contributors of the English Wiktionary, CC BY-SA 4.0. Read out by Wiktextract '
+        '(Tatu Ylonen, LREC 2022), kaikki.org',
+    source: 'https://en.wiktionary.org',
+    references: 'forms',
+  ),
 );
 
 CatalogueEntry _koran(String id, String file, String title, String author) => CatalogueEntry(

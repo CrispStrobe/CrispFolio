@@ -440,7 +440,8 @@ final List<Command> commands = [
     _lemmas,
     (r) =>
         '${r['known']} of ${r['words']} words of ${r['text']} have a dictionary form now, '
-        'learnt from ${(r['learnt_from'] as List).join(', ')}',
+        'learnt from ${(r['learnt_from'] as List).join(', ')}'
+        '${r['better_with'] == null ? '' : '. More come out right with: folio get ${r['better_with']}'}',
     stores: true,
   ),
   Command(

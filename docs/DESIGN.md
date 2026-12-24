@@ -62,6 +62,18 @@ word it was seen for most often, unknown forms are taken apart by learnt endings
 Latin 91 % (Dante's treatises 87 %), Greek 84 %, Arabic 94 %, German 95 %, Persian 96 %.
 The test texts are mostly of the same kind as those learnt from, so expect less elsewhere.
 
+The inflection tables of Wiktionary (`inflection-…`) add more forms. A form from a table
+counts a hundredth of one seen in a text, and only the forms that a text needs are read. Words right with the lists of
+word forms alone and with the tables, on the test parts of treebanks (Universal Dependencies 2.16):
+
+| | alone | with tables |
+|---|---|---|
+| Greek: PROIEL, Perseus, PTNK (Septuagint) | 94.1, 83.6, 88.2 % | 96.3, 89.5, 92.2 % |
+| Latin: ITTB, PROIEL, Dante, Perseus, LLCT (charters) | 96.6, 91.4, 86.6, 80.2, 82.5 % | 96.8, 93.5, 89.1, 88.0, 85.6 % |
+| Arabic: PADT | 93.8 % | 95.6 % |
+| Persian: Seraji, PerDT | 96.2, 90.3 % | 96.6, 90.9 % |
+| German: GSD | 95.2 % | 96.8 % |
+
 **Search by meaning** (`meaning.dart`): an encoder turns passages into directions. All
 passages of a language point much the same way, so the average of the text is subtracted.
 That matters: of 200 verses of the Qur'an, the small model put the right one of 200
