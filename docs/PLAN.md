@@ -7,7 +7,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    are read as the manual describes them.
 2. **App releases**: build and try on real iOS, Android, macOS and Windows
    devices; then store entries and signing.
-3. **Big downloads on phones**: measure memory and time for `wlc` (84 MB
+3. **Big downloads on phones** (claimed): measure memory and time for `wlc` (84 MB
    source; a browser on a computer takes 20 seconds). If it is too much, publish finished
    packs for download.
 6. **Translations**: compare services and models on texts with a printed translation, with the
