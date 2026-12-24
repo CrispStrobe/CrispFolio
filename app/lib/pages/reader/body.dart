@@ -132,7 +132,7 @@ class _ReaderState extends State<_Reader> {
     if (pack != null && !dividedAlike(_pack, pack)) {
       shelf.beside.remove(_info.id);
       if (_info.references != 'bible') return _offerMatching(pack.info);
-      shelf.notices.say('${pack.info.title} contains none of these passages');
+      shelf.notices.say(tr('{0} contains none of these passages', [pack.info.title]));
       return;
     }
     if (pack != null && Shelf.isMachine(pack.info.id)) _warn();
@@ -186,17 +186,20 @@ class _ReaderState extends State<_Reader> {
     final match = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('${other.title} is divided differently'),
+        title: Text(tr('{0} is divided differently', [other.title])),
         content: Text(
-          'Its passages do not correspond to those of ${_info.title}. If one is a translation of the '
-          'other, the app can match the sentences and link the words. This takes some minutes for a '
-          'long text.',
+          tr(
+            'Its passages do not correspond to those of {0}. If one is a translation of the '
+            'other, the app can match the sentences and link the words. This takes some minutes for a '
+            'long text.',
+            [_info.title],
+          ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Match the sentences'),
+            child: Text(tr('Match the sentences')),
           ),
         ],
       ),
@@ -204,7 +207,7 @@ class _ReaderState extends State<_Reader> {
     if (match != true || !mounted) return;
     try {
       final made = await shelf.notices.during(
-        'Matching ${other.title}. You can go on reading.',
+        tr('Matching {0}. You can go on reading.', [other.title]),
         shelf.linkWords(_info.id, other.id),
         progress: () => shelf.linking[(_info.id, other.id)],
       );
@@ -236,7 +239,7 @@ class _ReaderState extends State<_Reader> {
   /// Keeps readers from taking a machine translation for a printed one.
   void _warn() => WidgetsBinding.instance.addPostFrameCallback(
     (_) => _shelf!.notices.say(
-      'Translated by a machine, not checked by anyone. Do not quote it.',
+      tr('Translated by a machine, not checked by anyone. Do not quote it.'),
       kind: NoticeKind.warning,
     ),
   );
@@ -332,24 +335,27 @@ class _ReaderState extends State<_Reader> {
         titleSpacing: 0,
         actions: [
           IconButton(
-            tooltip: 'Word by word',
+            tooltip: tr('Word by word'),
             isSelected: interlinear,
             icon: const Icon(Icons.table_rows_outlined),
             selectedIcon: Icon(Icons.table_rows, color: Theme.of(context).colorScheme.primary),
             onPressed: _toggleInterlinear,
           ),
           PopupMenuButton<String>(
-            tooltip: 'Show another text beside this one',
+            tooltip: tr('Show another text beside this one'),
             icon: const Icon(Icons.vertical_split_outlined),
             onSelected: (id) => id == _machine ? _translate() : _showBeside(id.isEmpty ? null : id),
             itemBuilder: (_) => [
               // Flutter's CheckedPopupMenuItem cannot be activated by screen
               // readers on the web.
               for (final (id, title) in [
-                ('', 'Only this text'),
+                ('', tr('Only this text')),
                 for (final p in others)
-                  (p.id, Shelf.isMachine(p.id) ? '${p.title} (machine translation)' : p.title),
-                (_machine, 'Translate by machine…'),
+                  (
+                    p.id,
+                    Shelf.isMachine(p.id) ? tr('{0} (machine translation)', [p.title]) : p.title,
+                  ),
+                (_machine, tr('Translate by machine…')),
               ])
                 PopupMenuItem(
                   value: id,
@@ -358,7 +364,7 @@ class _ReaderState extends State<_Reader> {
                       SizedBox(
                         width: 34,
                         child: id == (_beside?.info.id ?? '')
-                            ? const Icon(Icons.check, size: 20, semanticLabel: 'Chosen')
+                            ? Icon(Icons.check, size: 20, semanticLabel: tr('Chosen'))
                             : null,
                       ),
                       Expanded(child: Text(title)),
@@ -368,7 +374,7 @@ class _ReaderState extends State<_Reader> {
             ],
           ),
           IconButton(
-            tooltip: 'Search in ${_info.title}',
+            tooltip: tr('Search in {0}', [_info.title]),
             icon: const Icon(Icons.search),
             onPressed: _search,
           ),
@@ -385,9 +391,9 @@ class _ReaderState extends State<_Reader> {
         onForward: _later.isEmpty ? null : () => _return(_later, _earlier),
         onWarn: _warn,
         onAids: _wide && _detail == null ? null : _showAids,
-        onStatistics: () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
+        onStatistics: () =>
+            Navigator.of(context)
+                .push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
       ),
       body: _wide
           ? Row(
@@ -416,9 +422,11 @@ class _ReaderState extends State<_Reader> {
     padding: const EdgeInsets.fromLTRB(20, 0, 16, 40),
     children: [
       if (_wide)
-        const Message(
-          'Select a word to see its form, meaning and dictionary articles. '
-          'Select a verse number for notes, variants and other editions.',
+        Message(
+          tr(
+            'Select a word to see its form, meaning and dictionary articles. '
+            'Select a verse number for notes, variants and other editions.',
+          ),
           icon: Icons.touch_app_outlined,
         ),
       ReadingAids(_pack, onBeside: _showBeside, onTranslate: _translate),

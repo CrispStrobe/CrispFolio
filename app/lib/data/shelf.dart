@@ -7,7 +7,9 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../words/words.dart';
 import 'build.dart' as build;
+import 'mark.dart';
 import 'notices.dart';
 import 'storage.dart';
 
@@ -65,13 +67,14 @@ class ShelfItem {
 typedef Prepared = ({int done, int of});
 
 /// Languages for which there are translations or dictionaries.
-const readerLanguages = {
-  'de': 'German',
-  'en': 'English',
-  'fr': 'French',
-  'es': 'Spanish',
-  'it': 'Italian',
-  'nl': 'Dutch',
+Map<String, String> get readerLanguages => {
+  'de': tr('German'),
+  'en': tr('English'),
+  'fr': tr('French'),
+  'es': tr('Spanish'),
+  'it': tr('Italian'),
+  'pt': tr('Portuguese'),
+  'nl': tr('Dutch'),
 };
 
 /// The user's texts and settings.
@@ -115,6 +118,39 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   /// Texts shown word by word, with the meaning below each word.
   Set<String> interlinear = {};
 
+  /// Places the reader marked, text by text and in the order of each text.
+  List<Mark> marks = [];
+
+  Mark? markAt(String text, String ref) =>
+      marks.where((m) => m.text == text && m.ref == ref).firstOrNull;
+
+  /// Adds [mark], or puts it in place of the one there.
+  Future<void> setMark(Mark mark) async {
+    final others = marks.where((m) => m.text != mark.text || m.ref != mark.ref).toList();
+    final pack = has(mark.text) ? await open(mark.text) : null;
+    final count = pack?.passageCount ?? 0;
+    final at = {for (var i = 0; i < count; i++) pack!.refs[i]: i};
+    final same = [...others.where((m) => m.text == mark.text), mark]
+      ..sort((a, b) => (at[a.ref] ?? count).compareTo(at[b.ref] ?? count));
+    marks = [...others.where((m) => m.text != mark.text), ...same];
+    await _saveMarks();
+  }
+
+  Future<void> removeMark(String text, String ref) {
+    marks = marks.where((m) => m.text != text || m.ref != ref).toList();
+    return _saveMarks();
+  }
+
+  Future<void> _saveMarks() {
+    notifyListeners();
+    return _save('marks.json', {
+      'marks': [for (final m in marks) m.toJson()],
+    });
+  }
+
+  /// The language of the app if the user chose one, or null as on the device.
+  String? language;
+
   /// Languages the user reads, the best first, for translations and dictionaries.
   List<String> readers = readersOf(WidgetsBinding.instance.platformDispatcher.locales);
 
@@ -130,6 +166,9 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
 
   /// What stands below each word there, besides the translation.
   bool showTransliteration = true, showGlosses = true;
+
+  /// Whether the sentence of a word is shown as a tree.
+  bool showSentence = false;
 
   @override
   Set<String> installedModels = {};
@@ -157,6 +196,10 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     final index = await _json('index.json');
     items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
     service = TranslationService.fromJson(await _json('service.json'));
+    marks = [
+      for (final m in ((await _json('marks.json'))?['marks'] as List? ?? const []))
+        Mark.fromJson(m as Json),
+    ];
     final s = await _json('settings.json');
     if (s != null) {
       theme = ThemeMode.values.asNameMap()[s['theme']] ?? theme;
@@ -166,13 +209,23 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       interlinear = {...?(s['interlinear'] as List?)?.cast()};
       showTransliteration = s['transliteration'] as bool? ?? true;
       showGlosses = s['glosses'] as bool? ?? true;
+      showSentence = s['sentence'] as bool? ?? false;
       glossary = s['glossary'] as String? ?? '';
       wishes = s['wishes'] as String? ?? '';
+      language = s['language'] as String?;
       readers = [...?(s['readers'] as List?)?.cast()];
       if (readers.isEmpty) {
         readers = readersOf(WidgetsBinding.instance.platformDispatcher.locales);
       }
     }
+    speak();
+  }
+
+  /// Sets the language of the app, as chosen or as on the device.
+  void speak() {
+    appLanguage = appLanguages.containsKey(language)
+        ? language!
+        : languageFor(WidgetsBinding.instance.platformDispatcher.locales);
     notifyListeners();
   }
 
@@ -261,7 +314,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     notifyListeners();
     try {
       final index = await openMeaning(this, await open(id), model: model);
-      if (index == null) throw UserError('This needs a model');
+      if (index == null) throw UserError(tr('This needs a model'));
       final clock = Stopwatch()..start();
       await for (final done in prepareMeaning(this, index)) {
         prepared[key] = (done: done, of: index.pieces.length);
@@ -368,9 +421,11 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       'interlinear': [...interlinear],
       'transliteration': showTransliteration,
       'glosses': showGlosses,
+      'sentence': showSentence,
       'glossary': glossary,
       'wishes': wishes,
       'readers': readers,
+      'language': ?language,
     });
   }
 
@@ -378,7 +433,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   Future<Pack> open(String id) => _open[id] ??= () async {
     try {
       final bytes = has(id) ? await _storage.read('$id.folio') : null;
-      if (bytes == null) throw UserError('The text "$id" is not installed');
+      if (bytes == null) throw UserError(tr('The text "{0}" is not installed', [id]));
       return Pack.open(bytes);
     } catch (_) {
       _open.remove(id)?.ignore();
@@ -460,6 +515,13 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   Future<void> _findLemmas(String id) async {
     final info = packs.firstWhere((p) => p.id == id);
     if ((await lemmaSources(this, info)).isEmpty) await install(formsFor(info)!);
+    if (inflectionFor(info) case final tables? when !has(tables.info().id)) {
+      try {
+        await install(tables);
+      } on Exception {
+        // They make it better, but it works without them.
+      }
+    }
     final bytes = await _addTo((
       add: build.Addition.lemmas,
       text: await _bytes(id),
@@ -473,7 +535,8 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   Future<void> addMeanings(String id) => _adding(id, AidKind.meanings, () => _addMeanings(id));
 
   Future<void> _addMeanings(String id) async {
-    final entry = meaningsFor(packs.firstWhere((p) => p.id == id))!, dictionary = entry.info().id;
+    final text = packs.firstWhere((p) => p.id == id);
+    final entry = meaningsFor(text, readers: readers)!, dictionary = entry.info().id;
     if (!has(dictionary)) await install(entry);
     final bytes = await _addTo((
       add: build.Addition.meanings,
@@ -482,6 +545,20 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     ));
     if (has(id)) await add(bytes);
   }
+
+  /// Takes over the analysis of another [edition] of the same work, which is
+  /// downloaded if it is not there yet.
+  Future<void> addAnalysisOf(String id, CatalogueEntry edition) =>
+      _adding(id, AidKind.edition, () async {
+        final other = edition.info().id;
+        if (!has(other)) await install(edition);
+        final bytes = await _addTo((
+          add: build.Addition.analysis,
+          text: await _bytes(id),
+          sources: [await _bytes(other)],
+        ));
+        if (has(id)) await add(bytes);
+      });
 
   /// Finds class, form and syntax of each word. Downloads the model if it is not
   /// there yet.
@@ -502,7 +579,8 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       _models.analyse(text, model, (_) {});
 
   Future<Uint8List> _bytes(String id) async =>
-      await _storage.read('$id.folio') ?? (throw UserError('The text "$id" is not installed'));
+      await _storage.read('$id.folio') ??
+      (throw UserError(tr('The text "{0}" is not installed', [id])));
 
   @override
   Future<void> store(Uint8List bytes) => add(bytes);
@@ -549,7 +627,7 @@ class ShelfScope extends InheritedNotifier<Shelf> {
 
 /// What went wrong, in words for the reader.
 String explain(Object error) => switch (error) {
-  UserError(:final message) => message,
-  FormatException(:final message) => message,
-  _ => '$error',
+  UserError(:final message) => trMessage(message),
+  FormatException(:final message) => trMessage(message),
+  _ => trMessage('$error'),
 };

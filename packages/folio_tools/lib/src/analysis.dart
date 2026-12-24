@@ -127,6 +127,106 @@ bool isAnalysedBy(PackInfo text, LocalModel model) =>
 /// Whether a program made the dictionary forms of a text.
 bool isGuessed(PackInfo text) => text.notes.any((n) => n == lemmaNote || n.startsWith(_by));
 
+const _from = 'The analysis of the words comes from another edition: ';
+
+/// Whether the analysis of [text] was taken over by [withAnalysisOf].
+bool isAnalysisTakenOver(PackInfo text) => text.notes.any((n) => n.startsWith(_from));
+
+/// [text] with what another edition of the same work knows about its words:
+/// dictionary forms, classes, forms and syntax. Words that differ get nothing.
+/// Tells also how many words are the same.
+({Uint8List bytes, int same}) withAnalysisOf(Uint8List text, Uint8List other) {
+  final pack = Pack.open(text), from = Pack.open(other), info = pack.info;
+  final layers = {
+    for (final name in ['lemma', 'pos', 'morph', 'relation', 'sense', 'head'])
+      name: ?from.layer(name),
+  };
+  if (!layers.containsKey('lemma')) {
+    throw FormatException('The words of "${from.info.id}" are not analysed');
+  }
+  List<String> forms(Pack p) {
+    final layer = p.layer('form')!;
+    return [for (var t = 0; t < p.tokenCount; t++) layer.value(t)];
+  }
+
+  final places = sameWords(forms(pack), forms(from));
+  final same = places.nonNulls.length;
+  if (same * 2 < pack.tokenCount) {
+    throw FormatException(
+      'Only $same of ${pack.tokenCount} words of "${info.id}" stand in "${from.info.id}"',
+    );
+  }
+  final here = <int, int>{};
+  for (final (t, place) in places.indexed) {
+    if (place == null) continue;
+    for (var i = 0; i < place.$2; i++) {
+      here.putIfAbsent(place.$1 + i, () => t);
+    }
+  }
+  final morph = layers['morph'], heads = layers['head'], given = pack.layer('text')!;
+  final out = {for (final name in layers.keys) name: List.filled(pack.tokenCount, '')};
+  for (final (t, place) in places.indexed) {
+    // The second half of a word that is one in the other edition.
+    if (place == null || here[place.$1] != t) continue;
+    var source = place.$1;
+    final joined = place.$2 == 2;
+    // Of two words in one, that with a form leads, and else the second: οὔτε.
+    if (joined && (morph?.value(source) ?? '').isEmpty) source++;
+    for (final MapEntry(key: name, value: layer) in layers.entries) {
+      out[name]![t] = layer.value(source);
+    }
+    if (joined && (morph?.value(source) ?? '').isEmpty) {
+      out['lemma']![t] = given.value(t).toLowerCase();
+      out['sense']?[t] = '';
+    }
+    if (heads == null) continue;
+    // Where the word above is missing here, the one above that takes its place.
+    int? head = int.tryParse(heads.value(source));
+    for (var steps = 0; head != null && (here[head] ?? t) == t && steps < 50; steps++) {
+      head = int.tryParse(heads.value(head));
+    }
+    final above = head == null ? null : here[head];
+    out['head']![t] = above == null || above == t ? '' : '$above';
+  }
+  final licence = _stricter(info.licence, from.info.licence);
+  final credit = from.info.attribution;
+  final built = PackBuilder.from(
+    pack,
+    info: PackInfo.fromJson({
+      ...info.toJson(),
+      'licence': licence.id,
+      'attribution': info.attribution.contains(credit)
+          ? info.attribution
+          : '${info.attribution}; analysis: $credit',
+      'notes': [
+        for (final n in info.notes)
+          if (n != lemmaNote && !n.startsWith(_by) && !n.startsWith(_from)) n,
+        '$_from${from.info.title}, ${from.info.edition ?? from.info.id}',
+        for (final n in from.info.notes)
+          if (!info.notes.contains(n)) n,
+      ],
+    }),
+  );
+  out.forEach(built.layer);
+  return (bytes: built.build(), same: same);
+}
+
+/// The licence for a work made of two. A text that may not be sold stays so,
+/// and one that must be shared alike too.
+Licence _stricter(Licence a, Licence b) {
+  if (a.id == b.id) return a;
+  if ([a, b].any((l) => l.distribution == Distribution.live)) {
+    return Licence.parse('LicenseRef-Unknown');
+  }
+  int rank(Licence l) =>
+      (l.nonCommercial ? 4 : 0) + (l.shareAlike ? 2 : 0) + (l.id.contains('4.0') ? 1 : 0);
+  final strict = rank(a) >= rank(b) ? a : b, other = strict == a ? b : a;
+  // Where one forbids sale and the other asks to share alike, both hold.
+  return strict.nonCommercial && !strict.shareAlike && other.shareAlike
+      ? Licence.parse('CC-BY-NC-SA-4.0')
+      : strict;
+}
+
 /// What a program found out about the words of a part of a text: a list for
 /// each layer.
 typedef AnalysedPart = Map<String, List<String>>;

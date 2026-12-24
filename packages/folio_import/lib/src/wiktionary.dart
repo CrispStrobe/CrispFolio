@@ -88,6 +88,56 @@ class WiktionaryImport {
   }
 }
 
+/// Turns the inflection tables of Wiktionary into a list of word forms for a
+/// [Lemmatizer]. The tables do not say how frequent a form is, so what was seen
+/// in texts counts more.
+class InflectionImport {
+  InflectionImport(PackInfo info) : result = ImportResult(PackBuilder(info));
+
+  final ImportResult result;
+  final _forms = <String, Set<String>>{};
+
+  /// Reads one line of the file of a language from kaikki.org.
+  void add(String line) {
+    if (line.isEmpty) return;
+    final e = jsonDecode(line) as Map<String, Object?>;
+    final word = e['word'] as String, senses = _maps(e['senses']);
+    if (word.contains(' ') || word.startsWith('-') || word.endsWith('-')) return;
+    if (senses.isNotEmpty && senses.every((s) => s['form_of'] != null || s['alt_of'] != null)) {
+      return;
+    }
+    final forms = _forms[word] ??= {_plain(word)};
+    for (final f in _maps(e['forms'])) {
+      final form = f['form'] as String? ?? '';
+      // Only tables name their source. The rest are notes and other spellings.
+      if (f['source'] == null || form.isEmpty || form == '-' || form.contains(' ')) continue;
+      if (_strings(f['tags']).any(_noForms.contains)) continue;
+      forms.add(_plain(form));
+    }
+  }
+
+  /// Texts do not print the signs for long and short vowels.
+  static String _plain(String form) =>
+      compose(String.fromCharCodes(decompose(form).where((r) => r != 0x304 && r != 0x306)));
+
+  /// Puts together what was added.
+  ImportResult finish() {
+    _forms.forEach((word, forms) {
+      result.pack.passage(word);
+      for (final form in forms) {
+        result.pack.token(form, layers: const {'n': '${Lemmatizer.fromTable}'});
+      }
+    });
+    _forms.clear();
+    return result;
+  }
+}
+
+const _noForms = {
+  'table-tags', 'inflection-template', 'romanization', 'class', 'error-unrecognized-form', //
+  'multiword-construction',
+};
+
 String _line(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
 
 Iterable<Map<String, Object?>> _maps(Object? list) => (list as List? ?? const []).cast();

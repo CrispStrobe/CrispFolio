@@ -6,6 +6,7 @@ import '../data/notices.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/save_file.dart';
+import '../words/words.dart';
 
 /// Saves a text as a file, with other texts beside it.
 class ExportPage extends StatefulWidget {
@@ -53,7 +54,7 @@ class _ExportPageState extends State<ExportPage> {
       final box = _button.currentContext?.findRenderObject() as RenderBox?;
       final from = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
       if (await saveFile(name, bytes, from: from)) {
-        _shelf.notices.say('$name is ready');
+        _shelf.notices.say(tr('{0} is ready', [name]));
       }
     } catch (e) {
       if (mounted) {
@@ -68,33 +69,36 @@ class _ExportPageState extends State<ExportPage> {
 
   @override
   Widget build(BuildContext context) => PageFrame(
-    title: 'Save as a file',
+    title: tr('Save as a file'),
     children: [
       Text(widget.info.title, style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: 16),
       DropdownButtonFormField<String>(
         initialValue: _format,
         isExpanded: true,
-        decoration: const InputDecoration(labelText: 'Format'),
+        decoration: InputDecoration(labelText: tr('Format')),
         items: [
           for (final MapEntry(:key, :value) in exportFormats.entries)
-            DropdownMenuItem(value: key, child: Text(value.$1)),
+            DropdownMenuItem(value: key, child: Text(trMessage(value.$1))),
         ],
         onChanged: (v) => setState(() => _format = v!),
       ),
-      if (_others.isNotEmpty) const SectionTitle('Beside it'),
+      if (_others.isNotEmpty) SectionTitle(tr('Beside it')),
       for (final p in _others)
         CheckboxListTile(
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
           value: _beside.contains(p.id),
-          title: Text(Shelf.isMachine(p.id) ? '${p.title} (machine translation)' : p.title),
+          title: Text(Shelf.isMachine(p.id) ? tr('{0} (machine translation)', [p.title]) : p.title),
           subtitle: Text(p.licence.name),
           onChanged: (on) => setState(() => on! ? _beside.add(p.id) : _beside.remove(p.id)),
         ),
       Message(
-        'Editions and licences are written at the end. ${widget.info.title}: '
-        '${widget.info.licence.name}. Look at what it allows before you pass the file on.',
+        tr(
+          'Editions and licences are written at the end. {0}: '
+          '{1}. Look at what it allows before you pass the file on.',
+          [widget.info.title, widget.info.licence.name],
+        ),
       ),
       if (_error case final e?) Message(e, icon: Icons.error_outline),
       Align(
@@ -103,7 +107,7 @@ class _ExportPageState extends State<ExportPage> {
           key: _button,
           onPressed: _working ? null : _save,
           icon: const Icon(Icons.save_alt),
-          label: Text(_working ? 'Working' : 'Save'),
+          label: Text(_working ? tr('Working') : tr('Save')),
         ),
       ),
     ],

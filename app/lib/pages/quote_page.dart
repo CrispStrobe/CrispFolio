@@ -1,4 +1,3 @@
-import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +6,7 @@ import '../parts/common.dart';
 import '../parts/entries.dart';
 import '../parts/hits.dart';
 import '../theme.dart';
+import '../words/words.dart';
 import 'reader_page.dart';
 
 /// Finds a quotation in the installed texts and shows where it departs.
@@ -32,22 +32,22 @@ class _QuotePageState extends State<QuotePage> {
     final shelf = ShelfScope.of(context);
     final any = shelf.packs.any(isText);
     return PageFrame(
-      title: 'Quotations',
+      title: tr('Quotations'),
       children: [
         Text(
-          'Paste a quotation to see where it comes from and whether it is accurate.',
+          tr('Paste a quotation to see where it comes from and whether it is accurate.'),
           style: Theme.of(context).textTheme.bodyLarge,
         ),
         const SizedBox(height: 16),
         if (!any)
-          const Message('No texts installed yet. Download the text you quote from under Texts.')
+          Message(tr('No texts installed yet. Download the text you quote from under Texts.'))
         else ...[
           TextField(
             controller: _field,
             minLines: 3,
             maxLines: 8,
             style: readingStyle(context, 'grc', 19),
-            decoration: const InputDecoration(labelText: 'Quotation', alignLabelWithHint: true),
+            decoration: InputDecoration(labelText: tr('Quotation'), alignLabelWithHint: true),
           ),
           const SizedBox(height: 12),
           Align(
@@ -60,7 +60,7 @@ class _QuotePageState extends State<QuotePage> {
                   _result = result;
                 });
               },
-              child: const Text('Check the quotation'),
+              child: Text(tr('Check the quotation')),
             ),
           ),
         ],
@@ -79,8 +79,10 @@ class _Found extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (result['found'] == false) {
-      return const Message(
-        'Not found in your texts. Either it is not there, or more than half of its words differ.',
+      return Message(
+        tr(
+          'Not found in your texts. Either it is not there, or more than half of its words differ.',
+        ),
         icon: Icons.search_off,
       );
     }
@@ -97,9 +99,9 @@ class _Found extends StatelessWidget {
     final differences = other.isEmpty ? all : other;
     final spelled = all.length - differences.length;
     final (icon, verdict) = switch (result['fidelity']) {
-      'exact' => (Icons.check_circle_outline, 'Word for word'),
-      'spelling' => (Icons.check_circle_outline, 'The same words, spelled differently'),
-      _ => (Icons.difference_outlined, 'Some words differ'),
+      'exact' => (Icons.check_circle_outline, tr('Word for word')),
+      'spelling' => (Icons.check_circle_outline, tr('The same words, spelled differently')),
+      _ => (Icons.difference_outlined, tr('Some words differ')),
     };
     final style = readingStyle(context, info.language, shelf.textSize);
     return Column(
@@ -115,7 +117,7 @@ class _Found extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          '${displayRef(ref, info.references)}, ${info.title}',
+          '${shownRef(ref, info.references)}, ${info.title}',
           style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.tertiary),
         ),
         const SizedBox(height: 12),
@@ -134,7 +136,7 @@ class _Found extends StatelessWidget {
             children: [
               TableRow(
                 children: [
-                  for (final t in const ['Quoted', 'In the text'])
+                  for (final t in [tr('Quoted'), tr('In the text')])
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 6),
                       child: Text(t, style: theme.textTheme.bodySmall),
@@ -144,8 +146,8 @@ class _Found extends StatelessWidget {
               for (final d in differences)
                 TableRow(
                   children: [
-                    _cell(context, d['quoted'] as String, 'left out', style),
-                    _cell(context, d['text'] as String, 'not in the text', style),
+                    _cell(context, d['quoted'] as String, tr('left out'), style),
+                    _cell(context, d['text'] as String, tr('not in the text'), style),
                   ],
                 ),
             ],
@@ -156,8 +158,8 @@ class _Found extends StatelessWidget {
             padding: const EdgeInsets.only(top: 10),
             child: Text(
               spelled == 1
-                  ? 'One more word differs only in accents or spelling.'
-                  : '$spelled more words differ only in accents or spelling.',
+                  ? tr('One more word differs only in accents or spelling.')
+                  : tr('{0} more words differ only in accents or spelling.', [spelled]),
               style: theme.textTheme.bodyMedium,
             ),
           ),
@@ -166,7 +168,7 @@ class _Found extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: TextButton.icon(
             icon: const Icon(Icons.menu_book_outlined),
-            label: const Text('Read it in its place'),
+            label: Text(tr('Read it in its place')),
             onPressed: () => openReader(context, info.id, ref: result['start'] as String),
           ),
         ),

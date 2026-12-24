@@ -16,6 +16,15 @@ class _PassageDetailsState extends State<_PassageDetails> {
   late final String _ref = _pack.refs[widget.detail.passage];
   bool _words = false;
 
+  /// Asked for only when the reader wants them, since it goes to the internet.
+  Future<Json>? _manuscripts;
+
+  late final bool _hasManuscripts =
+      _bible &&
+      _pack.info.language == 'grc' &&
+      manuscriptBooks.containsKey(_ref.split('.').first) &&
+      manuscriptsAddress(_ref) != null;
+
   bool get _bible => _pack.info.references == 'bible';
 
   /// Verse numbers depend on the edition.
@@ -40,17 +49,14 @@ class _PassageDetailsState extends State<_PassageDetails> {
     ];
   }();
 
+  String get _quotation =>
+      '${_pack.passageText(widget.detail.passage)}\n'
+      '(${shownRef(_ref, _pack.info.references)}, ${_pack.info.edition ?? _pack.info.title})';
+
   Future<void> _copy() async {
-    final info = _pack.info;
     final notices = ShelfScope.of(context).notices;
-    await Clipboard.setData(
-      ClipboardData(
-        text:
-            '${_pack.passageText(widget.detail.passage)}\n'
-            '(${displayRef(_ref, info.references)}, ${info.edition ?? info.title})',
-      ),
-    );
-    notices.say('Copied with its reference');
+    await Clipboard.setData(ClipboardData(text: _quotation));
+    notices.say(tr('Copied with its reference'));
   }
 
   @override
@@ -60,6 +66,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
     final passage = widget.detail.passage;
     final from = _pack.start(passage), to = _pack.end(passage);
     final page = from < to ? _pack.page(from) : null;
+    final mark = ShelfScope.of(context).markAt(info.id, _ref);
     final annotations = [
       for (final a in _pack.annotationsOf(passage))
         if (_noteTitles.containsKey(a.type)) a,
@@ -70,16 +77,44 @@ class _PassageDetailsState extends State<_PassageDetails> {
         Row(
           children: [
             Expanded(
-              child: Text(displayRef(_ref, info.references), style: theme.textTheme.titleLarge),
+              child: Text(shownRef(_ref, info.references), style: theme.textTheme.titleLarge),
             ),
             IconButton(
-              tooltip: 'Copy with reference',
+              tooltip: mark == null ? tr('Mark this place') : tr('Remove the bookmark'),
+              icon: Icon(mark == null ? Icons.bookmark_add_outlined : Icons.bookmark),
+              onPressed: () => mark == null
+                  ? _shelf.setMark(Mark.at(_pack, passage))
+                  : removeMark(context, mark),
+            ),
+            IconButton(
+              tooltip: mark?.note.isEmpty ?? true ? tr('Write a note') : tr('Change the note'),
+              icon: const Icon(Icons.edit_note),
+              onPressed: () => editNote(context, mark ?? Mark.at(_pack, passage)),
+            ),
+            if (canShareText)
+              Builder(
+                builder: (context) => IconButton(
+                  tooltip: tr('Share with reference'),
+                  icon: const Icon(Icons.share_outlined),
+                  onPressed: () {
+                    final box = context.findRenderObject()! as RenderBox;
+                    shareText(_quotation, from: box.localToGlobal(Offset.zero) & box.size);
+                  },
+                ),
+              ),
+            IconButton(
+              tooltip: tr('Copy with reference'),
               icon: const Icon(Icons.copy_outlined),
               onPressed: _copy,
             ),
           ],
         ),
-        if (page != null) Text('Page $page', style: theme.textTheme.bodySmall),
+        if (page != null) Text(tr('Page {0}', [page]), style: theme.textTheme.bodySmall),
+        if (mark != null && mark.note.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: SelectableText(mark.note, style: theme.textTheme.bodyLarge),
+          ),
         QuickTranslation(_pack, passage),
         for (final a in annotations) _annotation(context, a),
         Later<List<Json>>(
@@ -101,7 +136,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
           (notes) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (notes.isNotEmpty) const SectionTitle('Study notes'),
+              if (notes.isNotEmpty) SectionTitle(tr('Study notes')),
               for (final n in notes) ...[
                 SelectableText(
                   n['text'] as String,
@@ -109,10 +144,12 @@ class _PassageDetailsState extends State<_PassageDetails> {
                 ),
                 const SizedBox(height: 14),
               ],
-              if (notes.isNotEmpty) Credit(notes.first['attribution'] as String),
+              for (final credit in {for (final n in notes) n['attribution'] as String})
+                Credit(credit),
             ],
           ),
         ),
+        if (_hasManuscripts) ..._variants(context),
         if (from < to) _Similar(_pack, passage),
         const SizedBox(height: 16),
         Align(
@@ -120,7 +157,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
           child: TextButton(
             style: TextButton.styleFrom(padding: EdgeInsets.zero),
             onPressed: () => setState(() => _words = !_words),
-            child: Text(_words ? 'Hide the words' : 'Word by word'),
+            child: Text(_words ? tr('Hide the words') : tr('Word by word')),
           ),
         ),
         if (_words)
@@ -128,6 +165,26 @@ class _PassageDetailsState extends State<_PassageDetails> {
       ],
     );
   }
+
+  List<Widget> _variants(BuildContext context) => [
+    if (_manuscripts case final asked?) ...[
+      SectionTitle(tr('Readings of the manuscripts')),
+      Later<Json>(asked, explain: explain, (found) => _Manuscripts(found, _shelf.textSize)),
+    ] else
+      Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            style: TextButton.styleFrom(padding: EdgeInsets.zero),
+            onPressed: () => setState(() {
+              _manuscripts = runCommand(_shelf, 'manuscripts', {'ref': _ref, 'witnesses': 1000});
+            }),
+            child: Text(tr('Ask Münster for the readings of the manuscripts')),
+          ),
+        ),
+      ),
+  ];
 
   Widget _edition(BuildContext context, Json e) {
     final info = _shelf.packs.firstWhere((p) => p.id == e['id']);
@@ -146,12 +203,12 @@ class _PassageDetailsState extends State<_PassageDetails> {
   Widget _annotation(BuildContext context, Annotation a) {
     final theme = Theme.of(context);
     final title = switch (a.type) {
-      'reading' when a.data['shown'] != null => 'Reading in the text',
+      'reading' when a.data['shown'] != null => tr('Reading in the text'),
       'alternative' => switch (a.data['kind']) {
-        'reg' => 'Regular spelling',
-        'corr' => 'Correction',
-        'expan' => 'Expansion',
-        _ => 'Editor',
+        'reg' => tr('Regular spelling'),
+        'corr' => tr('Correction'),
+        'expan' => tr('Expansion'),
+        _ => tr('Editor'),
       },
       _ => _noteTitles[a.type]!,
     };
@@ -159,7 +216,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
     final details = [
       for (final d in a.data.entries)
         if (a.type == Doubt.mark && d.key == 'why')
-          for (final doubt in Doubt.parse(d.value)) doubt.reason
+          for (final doubt in Doubt.parse(d.value)) trMessage(doubt.reason)
         else if (!const {'text', 'kind', 'shown', 'n'}.contains(d.key))
           d.value,
     ].join(', ');
@@ -169,7 +226,11 @@ class _PassageDetailsState extends State<_PassageDetails> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            [title, if (on != null) 'on "$on"', if (details.isNotEmpty) details].join(' · '),
+            [
+              title,
+              if (on != null) tr('on "{0}"', [on]),
+              if (details.isNotEmpty) details,
+            ].join(' · '),
             style: theme.textTheme.bodySmall,
           ),
           if ((a.data['text'] ?? '').isNotEmpty)
@@ -195,6 +256,81 @@ class _PassageDetailsState extends State<_PassageDetails> {
         style: readingStyle(context, info.language, _shelf.textSize),
       ),
       subtitle: glosses.isEmpty ? null : Text(glosses),
+    );
+  }
+}
+
+/// Where the manuscripts differ in a verse, and which has what.
+class _Manuscripts extends StatefulWidget {
+  const _Manuscripts(this.found, this.textSize);
+
+  /// What the command `manuscripts` gives.
+  final Json found;
+  final double textSize;
+
+  @override
+  State<_Manuscripts> createState() => _ManuscriptsState();
+}
+
+class _ManuscriptsState extends State<_Manuscripts> {
+  /// The readings of which all witnesses are shown.
+  final _open = <Json>{};
+
+  @override
+  Widget build(BuildContext context) {
+    final small = Theme.of(context).textTheme.bodySmall;
+    final places = (widget.found['places'] as List).cast<Json>();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (places.isEmpty) Text(tr('Münster has no readings for this verse yet'), style: small),
+        for (final place in places) ...[
+          const SizedBox(height: 12),
+          Text(switch (place['after']) {
+            null => tr('At the beginning'),
+            final word => tr('After "{0}"', [word]),
+          }, style: small),
+          for (final r in (place['readings'] as List).cast<Json>()) _reading(context, r),
+        ],
+        Credit(widget.found['source'] as String),
+      ],
+    );
+  }
+
+  Widget _reading(BuildContext context, Json r) {
+    final theme = Theme.of(context).textTheme;
+    final text = r['text'] as String, all = (r['witnesses'] as List).cast<String>();
+    const most = 12;
+    final open = _open.contains(r) || all.length <= most;
+    final said = switch (r['kind']) {
+      'missing' => tr('not preserved'),
+      'unclear' => tr('unclear: {0}', [text]),
+      _ when text.isEmpty => tr('left out'),
+      'spelling' => tr('spelling'),
+      'slip' => tr('slip of the pen'),
+      _ => null,
+    };
+    final shows = text.isNotEmpty && !const {'missing', 'unclear'}.contains(r['kind']);
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (shows)
+            SelectableText(text, style: readingStyle(context, 'grc', widget.textSize * 0.92)),
+          if (said != null) Text(said, style: theme.bodyMedium),
+          SelectableText(
+            (open ? all : all.take(most)).join(' ').replaceFirst('..', tr('all others,')),
+            style: theme.bodySmall,
+          ),
+          if (!open)
+            TextButton(
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              onPressed: () => setState(() => _open.add(r)),
+              child: Text(tr('{0} more', [all.length - most])),
+            ),
+        ],
+      ),
     );
   }
 }

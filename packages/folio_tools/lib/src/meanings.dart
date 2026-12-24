@@ -1,17 +1,28 @@
 import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue;
+import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue, ubsLanguages;
 
 /// Dictionaries that say which meaning a word has at which place, by the
 /// language of the texts. They come from the same place and work alike.
 const _dictionaries = {'grc': 'ubs-greek', 'hbo': 'ubs-hebrew'};
 
 /// The dictionary that knows what the words of a biblical [text] mean at
-/// their place, if there is one.
-CatalogueEntry? meaningsFor(PackInfo text) {
+/// their place, if there is one, in the first language of [readers] that has it.
+CatalogueEntry? meaningsFor(PackInfo text, {List<String> readers = const ['en']}) {
   final id = text.references == 'bible' ? _dictionaries[text.language] : null;
-  return id == null ? null : catalogue.firstWhere((e) => e.info().id == id);
+  if (id == null) return null;
+  final language = readers.where(ubsLanguages.containsKey).firstOrNull ?? 'en';
+  return catalogue.firstWhere((e) => e.info().id == (language == 'en' ? id : '$id-$language'));
+}
+
+/// The language in which a dictionary or commentary explains things.
+String explainsIn(PackInfo info) {
+  if (info.title.contains('with German')) return 'de';
+  for (final MapEntry(key: code, value: name) in ubsLanguages.entries) {
+    if (info.title.endsWith(', in $name')) return code;
+  }
+  return info.language == 'de' ? 'de' : 'en';
 }
 
 /// [text] with the layers `sense` and `domain` from [dictionary].

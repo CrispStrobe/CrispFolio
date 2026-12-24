@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
 import '../theme.dart';
+import '../words/words.dart';
 import 'common.dart';
 
 /// Runs one of the commands that the command line and assistants use too.
@@ -62,7 +63,7 @@ class _EntryState extends State<_Entry> {
             TextButton(
               onPressed: () => setState(() => _open = !_open),
               style: TextButton.styleFrom(padding: EdgeInsets.zero),
-              child: Text(_open ? 'Show less' : 'Show the whole article'),
+              child: Text(_open ? tr('Show less') : tr('Show the whole article')),
             ),
           if (_open || !long) Credit('${e['attribution']}'),
         ],

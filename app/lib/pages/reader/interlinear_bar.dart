@@ -29,12 +29,17 @@ class _InterlinearBar extends StatelessWidget {
     final other = beside;
     final isLinked = other != null && linked(pack, other);
     final hint = switch (other) {
-      null when !glosses =>
+      null when !glosses => tr(
         'This text has no glosses. Choose a translation beside it to see it below the words.',
-      final o? when !isLinked && progress == null =>
-        'The words of ${o.info.title} are not linked to this text yet.',
-      final o? when !isLinked =>
-        'Linking the words of ${o.info.title}: ${(progress! * 100).floor()} %',
+      ),
+      final o? when !isLinked && progress == null => tr(
+        'The words of {0} are not linked to this text yet.',
+        [o.info.title],
+      ),
+      final o? when !isLinked => tr('Linking the words of {0}: {1} %', [
+        o.info.title,
+        (progress! * 100).floor(),
+      ]),
       _ => null,
     };
     if (!latin && !glosses && hint == null) return const SizedBox.shrink();
@@ -51,7 +56,7 @@ class _InterlinearBar extends StatelessWidget {
         children: [
           if (latin)
             FilterChip(
-              label: const Text('Transliteration'),
+              label: Text(tr('Transliteration')),
               selected: shelf.showTransliteration,
               onSelected: (v) {
                 shelf.showTransliteration = v;
@@ -60,7 +65,7 @@ class _InterlinearBar extends StatelessWidget {
             ),
           if (glosses)
             FilterChip(
-              label: const Text('Glosses'),
+              label: Text(tr('Glosses')),
               selected: shelf.showGlosses,
               onSelected: (v) {
                 shelf.showGlosses = v;
@@ -70,7 +75,7 @@ class _InterlinearBar extends StatelessWidget {
           if (hint != null) Text(hint, style: theme.textTheme.bodyMedium),
           if (other != null && !isLinked)
             progress == null
-                ? FilledButton.tonal(onPressed: onLink, child: const Text('Link the words'))
+                ? FilledButton.tonal(onPressed: onLink, child: Text(tr('Link the words')))
                 : SizedBox(width: 160, child: LinearProgressIndicator(value: progress)),
         ],
       ),

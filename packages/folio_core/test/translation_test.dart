@@ -215,6 +215,30 @@ void main() {
       ], truth.take(3).expand((l) => l).toList());
     });
 
+    test('finds the words in long passages by their sentences', () {
+      Pack pages(PackInfo info, Map<String, String> verses) {
+        final all = verses.values.toList();
+        return pack(info, {
+          for (var i = 0; i < all.length; i += 40)
+            '${i ~/ 40 + 1}': [for (final v in all.skip(i).take(40)) '$v.'].join(' '),
+        });
+      }
+
+      final s = pages(info('s', 'la', references: 'plain'), source);
+      final t = pages(info('t', 'en', references: 'plain'), target);
+      final aligner = TextAligner(s, t)..run().forEach((_) {});
+      final wanted = [
+        for (final (i, l) in truth.indexed)
+          for (final n in l) '${i % 40 * 3 + int.parse(n)}',
+      ];
+      var right = 0;
+      for (final (i, l) in aligner.links.indexed) {
+        if (l.replaceAll('?', '') == wanted[i]) right++;
+      }
+      expect(aligner.links, hasLength(wanted.length));
+      expect(right / wanted.length, greaterThan(0.9));
+    });
+
     test('says so when the texts share no passages', () {
       final s = pack(info('s', 'la'), {'GEN.1.1': 'a'});
       final t = pack(info('t', 'en'), {'EXO.1.1': 'b'});

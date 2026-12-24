@@ -5,11 +5,12 @@ import 'package:url_launcher/url_launcher.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/entries.dart';
+import '../words/words.dart';
 
 /// A selection from the 48 dictionaries of Wörterbuchnetz.
 const _online = {
   'DWB': 'Deutsches Wörterbuch (Grimm)',
-  'DWB2': 'Deutsches Wörterbuch (Grimm), new edition',
+  'DWB2': 'Deutsches Wörterbuch (Grimm), Neubearbeitung',
   'GWB': 'Goethe-Wörterbuch',
   'Adelung': 'Adelung, Wörterbuch der Hochdeutschen Mundart',
   'Campe': 'Campe, Wörterbuch der Deutschen Sprache',
@@ -69,12 +70,12 @@ class _LookupPageState extends State<LookupPage> {
     final installed = shelf.packs.where((p) => p.references == 'lexicon').toList();
     final usable = _isOnline || installed.isNotEmpty;
     return PageFrame(
-      title: 'Dictionaries',
+      title: tr('Dictionaries'),
       children: [
         SegmentedButton<bool>(
-          segments: const [
-            ButtonSegment(value: false, label: Text('On this device')),
-            ButtonSegment(value: true, label: Text('German, online')),
+          segments: [
+            ButtonSegment(value: false, label: Text(tr('On this device'))),
+            ButtonSegment(value: true, label: Text(tr('German, online'))),
           ],
           selected: {_isOnline},
           showSelectedIcon: false,
@@ -88,7 +89,7 @@ class _LookupPageState extends State<LookupPage> {
           DropdownButtonFormField<String>(
             initialValue: _dictionary,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: 'Dictionary'),
+            decoration: InputDecoration(labelText: tr('Dictionary')),
             items: [
               for (final MapEntry(:key, :value) in _online.entries)
                 DropdownMenuItem(
@@ -109,22 +110,24 @@ class _LookupPageState extends State<LookupPage> {
             textInputAction: TextInputAction.search,
             onSubmitted: (_) => _run(),
             decoration: InputDecoration(
-              labelText: 'Word',
+              labelText: tr('Word'),
               helperText: _isOnline
-                  ? 'Headword. Use * for any letters: vernunft*'
-                  : 'Headword or Strong number, with or without accents: λογος, G3056',
+                  ? tr('Headword. Use * for any letters: vernunft*')
+                  : tr('Headword or Strong number, with or without accents: λογος, G3056'),
               helperMaxLines: 2,
               suffixIcon: IconButton(
-                tooltip: 'Look up',
+                tooltip: tr('Look up'),
                 icon: const Icon(Icons.search),
                 onPressed: _run,
               ),
             ),
           )
         else
-          const Message(
-            'No dictionary installed yet. You can download Greek, Hebrew and Bible dictionaries '
-            'under Texts.',
+          Message(
+            tr(
+              'No dictionary installed yet. You can download Greek, Hebrew and Bible dictionaries '
+              'under Texts.',
+            ),
           ),
         if (_result case final result?)
           Later<List<Json>>(
@@ -132,15 +135,17 @@ class _LookupPageState extends State<LookupPage> {
             result,
             explain: explain,
             (entries) => entries.isEmpty
-                ? const Message('Nothing found. Try the basic form of the word.')
+                ? Message(tr('Nothing found. Try the basic form of the word.'))
                 : _isOnline
                 ? Column(children: [for (final e in entries) _OnlineEntry(e)])
                 : Entries(entries),
           ),
         if (_isOnline)
-          const Credit(
-            'Wörterbuchnetz, Trier Center for Digital Humanities. The word you look up is sent '
-            'there. Articles open in the browser.',
+          Credit(
+            tr(
+              'Wörterbuchnetz, Trier Center for Digital Humanities. The word you look up is sent '
+              'there. Articles open in the browser.',
+            ),
           ),
       ],
     );
@@ -159,7 +164,7 @@ class _OnlineEntry extends StatelessWidget {
       contentPadding: EdgeInsets.zero,
       title: Text('${entry['headword']}'),
       subtitle: details.isEmpty ? null : Text(details),
-      trailing: const Icon(Icons.open_in_new, semanticLabel: 'Opens in the browser'),
+      trailing: Icon(Icons.open_in_new, semanticLabel: tr('Opens in the browser')),
       onTap: () async {
         final link = Uri.tryParse('${entry['link']}');
         // The address comes from a server: open nothing but its own pages.

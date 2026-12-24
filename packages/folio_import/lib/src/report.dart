@@ -10,5 +10,6 @@ class ImportResult {
   /// Problem to number of occurrences.
   final Map<String, int> warnings;
 
-  void warn(String problem) => warnings.update(problem, (n) => n + 1, ifAbsent: () => 1);
+  void warn(String problem, [int times = 1]) =>
+      warnings.update(problem, (n) => n + times, ifAbsent: () => times);
 }

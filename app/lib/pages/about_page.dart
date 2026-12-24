@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../words/words.dart';
 
 /// Kept in step with pubspec.yaml by a test.
 const appVersion = '0.2.0';
@@ -25,7 +26,7 @@ class AboutPage extends StatelessWidget {
     final theme = Theme.of(context).textTheme;
     Widget text(String s) => SelectableText(s, style: theme.bodyMedium);
     return PageFrame(
-      title: 'About CrispFolio',
+      title: tr('About CrispFolio'),
       children: [
         Row(
           children: [
@@ -40,39 +41,43 @@ class AboutPage extends StatelessWidget {
                     'Version $appVersion${_commit.isEmpty ? '' : ' ($_commit)'}',
                     style: theme.bodySmall,
                   ),
-                  const Text('Read, search and compare classical texts'),
+                  Text(tr('Read, search and compare classical texts')),
                 ],
               ),
             ),
           ],
         ),
-        const SectionTitle('Impressum'),
+        SectionTitle(tr('Impressum')),
         text('Anbieter / Provider'),
         text('Christian Ströbele\nNikolausstr. 5\n70190 Stuttgart\nDeutschland / Germany'),
         const SizedBox(height: 10),
         text('Kontakt / Contact'),
         const _Link('postmaster@crispstro.be', 'mailto:postmaster@crispstro.be'),
         const _Link('+49 176 6421 8601', 'tel:+4917664218601'),
-        const _Link('Impressum on the web', '$_web/impressum.html'),
-        const SectionTitle('Privacy'),
+        _Link(tr('Impressum on the web'), '$_web/impressum.html'),
+        SectionTitle(tr('Privacy')),
         text(
-          'CrispFolio has no accounts, no advertising and no tracking. Your texts, settings and '
-          'searches stay on this device, and so does all work of the models.\n\n'
-          'The app uses the internet only for what you ask for. Downloads come from the publishers '
-          'of the texts and models, such as GitHub, Hugging Face and tanzil.net. A word looked up '
-          'in Wörterbuchnetz goes to the University of Trier. If you choose a translation service '
-          'in the settings, the passages you translate with it go to that service. As with every '
-          'request, these servers see your IP address.',
+          tr(
+            'CrispFolio has no accounts, no advertising and no tracking. Your texts, settings and '
+            'searches stay on this device, and so does all work of the models.\n\n'
+            'The app uses the internet only for what you ask for. Downloads come from the publishers '
+            'of the texts and models, such as GitHub, Hugging Face and tanzil.net. A word looked up '
+            'in Wörterbuchnetz goes to the University of Trier. If you choose a translation service '
+            'in the settings, the passages you translate with it go to that service. As with every '
+            'request, these servers see your IP address.',
+          ),
         ),
-        const _Link('Privacy policy', '$_web/CrispFolio/privacy.html'),
-        const SectionTitle('Licence'),
+        _Link(tr('Privacy policy'), '$_web/CrispFolio/privacy.html'),
+        SectionTitle(tr('Licence')),
         text(
-          'CrispFolio is free software under the MIT licence. You may use, change and pass it on. '
-          'It comes "as is", without warranty of any kind.\n\n'
-          'Texts, dictionaries and models have licences of their own. Each is named under Texts, '
-          'in the menu beside it.',
+          tr(
+            'CrispFolio is free software under the MIT licence. You may use, change and pass it on. '
+            'It comes "as is", without warranty of any kind.\n\n'
+            'Texts, dictionaries and models have licences of their own. Each is named under Texts, '
+            'in the menu beside it.',
+          ),
         ),
-        const _Link('Source code', _source),
+        _Link(tr('Source code'), _source),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton(
@@ -82,7 +87,7 @@ class AboutPage extends StatelessWidget {
               applicationName: 'CrispFolio',
               applicationVersion: appVersion,
             ),
-            child: const Text('Software and font licences'),
+            child: Text(tr('Software and font licences')),
           ),
         ),
       ],
@@ -103,7 +108,7 @@ class _Link extends StatelessWidget {
       onPressed: () async {
         final notices = ShelfScope.of(context).notices;
         final opened = await launchUrl(Uri.parse(address)).catchError((_) => false);
-        if (!opened) notices.say('Nothing on this device opens $address');
+        if (!opened) notices.say(tr('Nothing on this device opens {0}', [address]));
       },
       child: Text(label),
     ),

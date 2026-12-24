@@ -7,6 +7,10 @@ tables of TUSTEP, Copyright (c) 2011, Eberhard Karls Universität Tübingen,
 Zentrum für Datenverarbeitung, under the revised BSD licence in
 packages/folio_import/lib/LICENSE-TUSTEP.txt.
 
+packages/folio_import/lib/src/sword_canons.g.dart is derived from pysword, Copyright (c)
+2008-2019 Various PySword developers, under the MIT licence in
+packages/folio_import/lib/LICENSE-PYSWORD.txt.
+
 packages/folio_core/lib/src/numbering.g.dart is generated from the versification
 tables of sillsdev/machine.py, Copyright (c) SIL Global, under the MIT licence
 in packages/folio_core/lib/LICENSE-SIL.txt.

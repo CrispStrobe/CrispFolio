@@ -256,7 +256,33 @@ Future<int> _import(FolderLibrary library, List<String> arguments) async {
     prefix: parsed.option('prefix') ?? '',
     again: parsed.flag('again'),
   );
-  final paths = [for (final path in rest) ..._filesIn(path)];
+  final found = [for (final path in rest) ..._filesIn(path)];
+  // Some works are spread over several files, one of which describes them.
+  String whole(String path) => File(path).absolute.path;
+  UserFile read(String path) => (name: whole(path), bytes: Uint8List.fromList(_bytes(path)));
+  final together = <String, List<String>>{}, parts = <String>{};
+  for (final (path, _) in found) {
+    if (!RegExp(r'\.(ifo|conf)$', caseSensitive: false).hasMatch(path)) continue;
+    final belongs = belongingTo(read(path));
+    if (belongs == null) continue;
+    // Given alone, it finds the others beside it, a module below its folder.
+    final folder = File(path).absolute.parent;
+    final near = found.length > 1
+        ? found
+        : _filesIn(path.toLowerCase().endsWith('.conf') ? folder.parent.path : folder.path);
+    final own = [
+      for (final (other, _) in near)
+        if (other != path && belongs(whole(other))) other,
+    ];
+    together[path] = own;
+    parts.addAll(own);
+  }
+  final paths = [
+    for (final f in found)
+      if (together.containsKey(f.$1) ||
+          !parts.contains(f.$1) && (together.isEmpty || !besideDictionary(f.$1)))
+        f,
+  ];
   if (work.facts.containsKey('id') && paths.length > 1) {
     throw UserError('--id is for a single file. Use --prefix, or --manifest for many');
   }
@@ -265,7 +291,13 @@ Future<int> _import(FolderLibrary library, List<String> arguments) async {
   for (final (path, name) in paths) {
     final Iterable<UserFile> files;
     try {
-      files = unzipped([(name: name, bytes: Uint8List.fromList(_bytes(path)))]).toList();
+      final own = together[path];
+      files = own == null
+          ? unzipped([(name: name, bytes: read(path).bytes)]).toList()
+          : [
+              for (final f in unzipped([read(path), ...own.map(read)]))
+                (name: name, bytes: f.bytes),
+            ];
     } on FormatException catch (e) {
       failed++;
       stderr.writeln('$path: ${e.message}');

@@ -10,13 +10,13 @@ the same code, in pure Dart. Texts stay on your device. Free software (MIT).
 
 | | |
 |---|---|
-| **Read** | Editions side by side, word by word, with notes, variants and dictionaries |
+| **Read** | Editions side by side, word by word, with notes, variants, dictionaries and sentences as trees; bookmarks and notes of your own |
 | **Search** | Spellings, dictionary forms, grammar, distances, scanning errors, meaning |
 | **Compare** | Editions, quotations, unmarked parallels, word statistics |
 | **Analyse** | Dictionary forms, word classes, forms and syntax with spaCy, greCy, odyCy, LatinCy and DictaBERT models |
-| **Import** | TEI, TUSTEP, OpenITI, Word, EPUB, HTML, Markdown, tables, TMX, plain text; one file or a whole corpus |
+| **Import** | TEI, TUSTEP, OpenITI, Word, EPUB, HTML, Markdown, tables, TMX, plain text, dictionaries (StarDict, TEI Lex-0), SWORD modules; one file or a whole corpus |
 | **Translate** | Models on your own computer, or services with your own key; whole texts, with checks |
-| **Export** | Word, HTML, Markdown, CSV, JSON lines, TMX, TEI, plain text, with translations beside the text |
+| **Export** | Word, HTML, Markdown, CSV, JSON lines, TMX, TEI (dictionaries as Lex-0), plain text, with translations beside the text |
 
 ## Start
 
@@ -38,7 +38,22 @@ collections: Perseus, First1KGreek, GLAUx, Diorisis, the Latin and Greek church 
 fragments of the Greek historians, papyri, inscriptions, LacusCurtius, The Latin Library, Syriac,
 Coptic, the Mishnah and both Talmuds. In the app: "Find a work in the collections".
 
-The app needs Flutter 3.50 or later: `cd app && flutter run`.
+For most Greek works, GLAUx knows the dictionary form, form and syntax of each word. They can
+be taken over into the text of Perseus, which has the better print:
+
+```sh
+./folio get glaux.0059-027
+./folio analyse tlg0059.tlg027.perseus-grc2 --from=glaux.0059-027
+./folio syntax tlg0059.tlg027.perseus-grc2 530        # sentences as trees
+```
+
+For the Bible there is more than texts: the apparatus of the SBL Greek New Testament, the
+Hebrew Old Testament Text Project (`hottp`), parallel passages, study notes in four languages,
+and dictionaries of meanings, people, places, animals, plants and things. `folio aids sblgnt`
+lists what fits a text.
+
+The app speaks English and German, as the device does or as chosen in the settings. It needs
+Flutter 3.50 or later: `cd app && flutter run`.
 
 ## Search and compare
 
@@ -51,6 +66,7 @@ The app needs Flutter 3.50 or later: `cd app && flutter run`.
 ./folio compare Gen 1,1                          # all editions
 ./folio quote 'Ἐν ἀρχῇ ἦν ὁ λόγος'               # where is it, and is it right?
 ./folio define ἀρχή
+./folio manuscripts Mk 1,1                       # which manuscript reads what, from Münster
 ./folio woerterbuch Vernunft                     # Grimm and others, through Wörterbuchnetz
 
 ./folio get lxx-swete && ./folio parallels sblgnt --with=lxx-swete     # unmarked quotations
@@ -85,6 +101,8 @@ exact search. For Hebrew, `--model=meaning-hebrew` uses MiqraBERT instead.
 - **TUSTEP**: opens TUSTEP's own files, the exchange format (`#UMWANDLE, …, MODUS=TX`) and
   UTF-8 exports, with its complete character table. `--codes=table.txt` adds your own codes and
   tags, one code, tab and meaning per line.
+- **SWORD**: Bibles, commentaries, dictionaries and other books, as `.zip` or from the folder
+  of a program (`./folio import ~/.sword`). Not modules locked by their publisher.
 
 PDF files have no paragraphs, only places on a page. Convert them to Word or text first.
 

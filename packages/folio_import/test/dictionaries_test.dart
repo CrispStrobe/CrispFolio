@@ -4,17 +4,121 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:test/test.dart';
 
-PackInfo _info(String language) => PackInfo(
+PackInfo _info(String language, [String references = 'lexicon']) => PackInfo(
   id: 'd',
   title: 'D',
   language: language,
   licence: Licence.parse('CC-BY-SA-4.0'),
   attribution: 'A',
   source: 's',
-  references: 'lexicon',
+  references: references,
 );
 
 void main() {
+  test('people and places are listed at each verse that names them', () {
+    String record(
+      String id,
+      String primary,
+      String type,
+      List<String> at,
+      Map<String, Object> more,
+    ) => jsonEncode({
+      'id': id,
+      'primary_id': primary,
+      'type': type,
+      'references': at,
+      'localizations': {
+        'eng': {
+          'preferred_label': id.split(':').last,
+          'descriptions': [
+            {'source': 'acai', 'description': 'About $id'},
+          ],
+        },
+        if (id.endsWith('Shechem')) 'fra': {'preferred_label': 'Sichem'},
+      },
+      ...more,
+    });
+    final records = [
+      record(
+        'place:Shechem',
+        'place:Shechem',
+        'place',
+        ['01012006'],
+        {
+          'geocoordinates': {
+            'obi': {'lat': '32.21361', 'lon': '35.28194'},
+          },
+        },
+      ),
+      record('person:Abram', 'person:Abraham', 'person', ['01012006'], {}),
+      record(
+        'person:Abraham',
+        'person:Abraham',
+        'person',
+        ['01012006', '40001001', '99001001'],
+        {
+          'lemmas': {
+            'he': ['Abraham', 'אַבְרָם'],
+          },
+        },
+      ),
+    ];
+    final r = importAcai(records, _info('en', 'commentary')), pack = Pack.open(r.pack.build());
+    expect((pack.refs[0], pack.refs[1], pack.passageCount), ('GEN.12.6', 'MAT.1.1', 2));
+    expect(r.warnings.values, [1]);
+    expect(
+      pack.passageText(0),
+      'People, places and things\nAbraham (Abram, אַבְרָם): About person:Abraham\n'
+      'Shechem: About place:Shechem [32.214, 35.282]',
+    );
+    final french = Pack.open(importAcai(records, _info('fr', 'commentary')).pack.build());
+    expect(french.passageText(0), contains('\nSichem: About place:Shechem'));
+  });
+
+  test('forms from inflection tables are looked up where texts have none', () {
+    String entry(String word, List<Object> forms, {bool formOf = false}) => jsonEncode({
+      'word': word,
+      'pos': 'verb',
+      'senses': [
+        {
+          'glosses': ['x'],
+          if (formOf)
+            'form_of': [
+              {'word': 'fero'},
+            ],
+        },
+      ],
+      'forms': forms,
+    });
+    Object form(String form, [String tag = 'active']) => {
+      'form': form,
+      'source': 'conjugation',
+      'tags': [tag],
+    };
+    final import = InflectionImport(_info('la', 'forms'))
+      ..add(
+        entry('fero', [
+          form('tulī'),
+          form('lātum est'),
+          form('3', 'class'),
+          {'form': 'nota'},
+        ]),
+      )
+      ..add(entry('tuli', [form('tulis')], formOf: true))
+      ..add(entry('tollo', [form('tulī')]));
+    final table = Pack.open(import.finish().pack.build());
+    expect(table.refs[0], 'fero');
+    expect(table.passageText(0).trim(), 'fero tuli');
+    final text = Pack.open(importPlain('Tulique nota', _info('la', 'plain')).pack.build());
+    final seen = PackBuilder(_info('la', 'forms'))
+      ..passage('tollo')
+      ..token('tuli', layers: {'n': '1'});
+    expect(Lemmatizer('la', [table], text: text).run(text), ['fero', '']);
+    // One place in a text counts more than any table.
+    final both = [Pack.open(seen.build()), table];
+    expect(Lemmatizer('la', both, text: text).run(text), ['tollo', '']);
+  });
+
   test('an entry of a Wiktionary, with smaller meanings below the larger', () {
     final import = WiktionaryImport(_info('grc'));
     import.add(

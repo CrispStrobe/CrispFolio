@@ -126,5 +126,12 @@ void importAquifer(List<Object?> articles, ImportResult result) {
 }
 
 const _entities = {
-  'amp': '&', 'lt': '<', 'gt': '>', 'quot': '"', 'apos': "'", '#39': "'", 'nbsp': '\u00A0', //
+  'amp': '&',
+  'lt': '<',
+  'gt': '>',
+  'quot': '"',
+  'apos': "'",
+  '#39': "'",
+  'nbsp': '\u00A0',
+  'shy': '', //
 };

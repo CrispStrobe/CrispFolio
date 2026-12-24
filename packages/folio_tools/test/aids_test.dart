@@ -44,10 +44,61 @@ void main() {
     expect(ids(hebrew, AidKind.dictionary), containsAll(['wikt-he', 'wikt-arc']));
     expect(ids(hebrew, AidKind.dictionary), isNot(contains('ubs-hebrew')));
     expect(ids(hebrew, AidKind.meanings), ['ubs-hebrew']);
+    expect(ids(hebrew, AidKind.meanings, ['fr', 'en']), ['ubs-hebrew-fr']);
+    expect(
+      ids(hebrew, AidKind.dictionary, ['fr', 'en']),
+      isNot(contains(startsWith('ubs-hebrew'))),
+    );
+    expect(ids(_info('grc'), AidKind.dictionary, ['fr', 'en']).first, 'ubs-greek-fr');
+    expect(ids(_info('grc'), AidKind.dictionary), isNot(contains('ubs-greek-fr')));
     expect(ids(_info('de'), AidKind.dictionary), containsAll(['wikt-de', 'odenet']));
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
     expect(ids(_info('fa'), AidKind.dictionary), ['wikt-fa']);
     expect(servesLanguage('grc', 'la'), isFalse);
+  });
+
+  test('the analysis of another edition goes to the same words', () async {
+    PackInfo info(String id, String licence, [List<String> notes = const []]) => PackInfo(
+      id: id,
+      title: id,
+      language: 'grc',
+      licence: Licence.parse(licence),
+      attribution: 'By $id',
+      source: 's',
+      notes: notes,
+    );
+    final text = PackBuilder(info('tlg0059.tlg001.perseus-grc1', 'CC-BY-SA-4.0'))..passage('1');
+    for (final w in ['ΣΩ', 'οὔτε', 'λέγω', 'τόνδε', 'λόγον']) {
+      text.token(w);
+    }
+    final other = PackBuilder(info('glaux', 'CC-BY-NC-SA-4.0', ['By a program']))..passage('1');
+    for (final (w, lemma, morph, head) in [
+      ('οὔ', 'οὐ', '', '1'),
+      ('τε', 'τε', '', '2'),
+      ('λέγω', 'λέγω', 'Person=1', ''),
+      ('τὸν', 'ὁ', 'Case=Acc', '4'),
+      ('λόγον', 'λόγος', 'Case=Acc', '3'),
+    ]) {
+      other.token(w, layers: {'lemma': lemma, 'morph': morph, 'head': head});
+    }
+    final (:bytes, :same) = withAnalysisOf(text.build(), other.build());
+    final pack = Pack.open(bytes);
+    List<String> layer(String name) => [
+      for (var t = 0; t < pack.tokenCount; t++) pack.layer(name)!.value(t),
+    ];
+    expect(same, 3);
+    expect(layer('lemma'), ['', 'οὔτε', 'λέγω', '', 'λόγος']);
+    // The article is another word here, so its noun hangs on what is above it.
+    expect(layer('head'), ['', '2', '', '', '']);
+    expect(pack.info.licence.id, 'CC-BY-NC-SA-4.0');
+    expect(pack.info.attribution, contains('analysis: By glaux'));
+    expect(pack.info.notes, contains('By a program'));
+    expect((isAnalysisTakenOver(pack.info), isGuessed(pack.info)), (true, false));
+
+    final edition = await analysedEdition(pack.info);
+    expect(edition?.info().id, 'glaux.0059-001');
+    expect(await analysedEdition(_info('grc')), isNull);
+    expect(() => withAnalysisOf(other.build(), text.build()), throwsFormatException);
   });
 
   test('Latin with v', () {

@@ -6,15 +6,19 @@ Checked in December 2026 against the publishers' own statements.
 
 | Id | Source | Licence | Remarks |
 |---|---|---|---|
-| `sblgnt` | SBLGNT with MACULA Greek | CC BY 4.0 | Its copy of the UBS semantic domains is left out ("used with permission"); `ubs-greek` gives them under an open licence. Roles, subjects and references of pronouns are kept |
+| `sblgnt` | SBLGNT with MACULA Greek | CC BY 4.0 | Its copy of the UBS semantic domains is left out ("used with permission"); `ubs-greek` gives them under an open licence. Roles, subjects and references of pronouns are kept. The apparatus comes from Faithlife/SBLGNT, CC BY 4.0: 6,934 places where Westcott-Hort, Tregelles, Nestle-Aland 28 or Robinson-Pierpont differ |
 | `wlc` | Leningrad Codex with MACULA Hebrew | CC BY 4.0 | Includes Open Scriptures morphology; UBS dictionary columns left out, see `ubs-hebrew` |
 | `lxx-swete` | Swete, text from nathans/lxx-swete, analysis from QuantForgeSoftware/lxx | CC BY-SA 4.0 | The analysed text alone lacks 24,000 of 588,000 words, so only its analysis is used. Automatic (Morpheus), not checked by hand. Ecclesiastes is missing in both |
 | `bdb` | Open Scriptures Hebrew Lexicon | CC BY 4.0 | More than half of the articles are outlines |
 | `tbesg`, `lsj` | STEPBible | CC BY 4.0 | |
-| `aquifer-dictionary`, `aquifer-notes` | Bible Aquifer | CC BY-SA 4.0 | |
+| `aquifer-dictionary`, `aquifer-notes` | Bible Aquifer | CC BY-SA 4.0 | Also `-fr`, `-es` and `-pt`. The notes in Spanish cover 44 books. Arabic, Chinese, Hindi, Indonesian, Russian and Swahili exist as well and are left out, since the app does not offer them as reading languages |
+| `acai`, `acai-fr`, `acai-es`, `acai-pt` | Bible Aquifer, ACAI (Mission Mutual, BiblioNexus) | CC BY-SA 4.0 | Who and what each verse names: 5,700 people, places, groups, animals, plants, things and key terms. Made beforehand, on the site of the web app. The marks on single words are not taken over |
 | `masnavi-1` | Ganjoor | CC BY-NC-SA 4.0 | |
 | `munqidh` | OpenITI | CC BY-NC-SA 4.0 | |
-| `ubs-greek`, `ubs-hebrew` | United Bible Societies, ubsicap/ubs-open-license | CC BY-SA 4.0 | Meanings with semantic domains and every place where they occur |
+| `ubs-greek`, `ubs-hebrew` | United Bible Societies, ubsicap/ubs-open-license | CC BY-SA 4.0 | Meanings with semantic domains and every place where they occur. Also in French, Spanish and Portuguese: `ubs-greek-fr` and so on |
+| `ubs-things-greek`, `ubs-things-hebrew` | United Bible Societies, handbooks on animals, plants and human-made things | CC BY-SA 4.0 | 760 articles, each with the Greek or Hebrew words that it explains. Without the pictures, whose rights differ |
+| `hottp`, `hottp-fr` | United Bible Societies, Hebrew Old Testament Text Project | CC BY-SA 4.0 | 4,515 places where the Hebrew text is in doubt, with the judgement of the committee, in English or French |
+| `parallel-passages` | United Bible Societies, Parallel Passage Database | CC BY-SA 4.0 | Parallel accounts and quotations. Which words agree is not kept |
 | `wikt-…` | English and German Wiktionary, extracted by kaikki.org (Wiktextract) | CC BY-SA 4.0 | 14 dictionaries. Entries that only name a form are left out |
 | `odenet` | OdeNet 1.4 | CC BY-SA 4.0 | Partly made by machine: some meanings are mixed up |
 | `oewn` | Open English WordNet 2025 | CC BY 4.0 | With German words from OdeNet, so the pack is CC BY-SA 4.0 |
@@ -25,6 +29,7 @@ Checked in December 2026 against the publishers' own statements.
 | `pickthall`, `rodwell` | risan/quran-json | Public domain | |
 | `bubenheim` | QuranEnc.com | Own terms | Unchanged, with credit and version |
 | `latin-forms` | Universal Dependencies: ITTB, PROIEL | CC BY-NC-SA 3.0 | Only word forms with their counts |
+| `inflection-la`, `-grc`, `-ar`, `-fa`, `-de` | Inflection tables of the English Wiktionary, read out by Wiktextract | CC BY-SA 4.0 | Word forms for finding dictionary forms. Made beforehand, on the site of the web app |
 | `greek-forms` | Universal Dependencies: PROIEL, Perseus | CC BY-NC-SA 3.0, 2.5 | |
 | `arabic-forms` | Universal Dependencies: PADT | CC BY-NC-SA 3.0 | |
 | `persian-forms`, `german-forms` | Universal Dependencies: Seraji, GSD | CC BY-SA 4.0 | |
@@ -69,6 +74,7 @@ What can be had with an open licence:
 - **Qur'an**: word by word in Tajik, Russian and Persian (SakinaDevGroup/quran-data). For
   English and German no data with a clear licence was found, so our own aligner does it.
 - **Greek and Latin classics**: only small samples made for testing (Ugarit, CC BY-SA 4.0).
+  We measure our own aligner with them, and they are not part of the app.
 - **Rumi, Ghazali, Cusanus**: nothing found.
 
 ## Translation services
@@ -97,6 +103,9 @@ None is used unless the user sets it up. Their terms apply to what is sent.
 
 - **Corpus Grammaticorum Latinorum** in the copy of the Classical Language Toolkit:
   no licence stated.
+- **Eulogikon** (4,061 Greek works, Public Domain Mark): it does not say where its
+  transcriptions come from. Its notice reckons with "source contamination" and with material from
+  proprietary databases, and argues against claims by an institution with subscribers.
 - **Swete's Septuagint of Open Greek and Latin** (`septuagint-dev`): `lxx-swete` has the same
   edition, corrected and analysed.
 
@@ -106,7 +115,6 @@ Checked in December 2026, not in the catalogue yet.
 
 | Source | Licence | What it would bring |
 |---|---|---|
-| Eulogikon (github.com/eulogikon/ancient-greek-texts) | Public Domain Mark 1.0; metadata CC0 | 4,060 works and 44M words of Greek, Homer to late antiquity; the bulk archive is 799 MB |
 
 Not cleared or not open: Open Greek Corpus (81.9M tokens, layer licences to check),
 MorphGNT (mixed), STEP Bible datasets (individual licences), Quranic Arabic Corpus (GPL),
@@ -117,6 +125,12 @@ PLAN.md, as each needs its own conversion.
 
 Texts and lexica are CC BY-SA 4.0, the treebanks and Morpheus CC BY-SA 3.0 US: usable as downloaded
 packs, not inside the app.
+
+## Münster (INTF)
+
+The New Testament Virtual Manuscript Room gives the readings of the manuscripts verse by verse, for
+Matthew, Mark, Acts and Revelation in December 2026. Contributions to it are CC BY; the images have
+terms of their own and are not used. The readings are asked for when a reader wants them, and not stored.
 
 ## Trier (TCDH)
 

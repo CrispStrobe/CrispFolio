@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
+import 'package:xml/xml.dart';
 
 import 'report.dart';
 
@@ -86,12 +87,235 @@ ImportResult importUbs(String entries, String domains, PackInfo info) {
     }
     for (final n in _list(e['Notes'])) {
       final text = _marks(n['Content'] as String? ?? '');
-      if (text.isNotEmpty) line('Note: $text');
+      // Translators have left some of their placeholders.
+      if (text.isNotEmpty && !text.startsWith('NEW NOTE')) line('Note: $text');
     }
     pack.append('\n');
   }
   return result;
 }
+
+/// Reads the report of the Hebrew Old Testament Text Project: for each place
+/// in doubt the readings, which one a committee of the United Bible Societies
+/// preferred and how sure it was, and why others came up. [info] says whether
+/// in English or French.
+ImportResult importHottp(String source, PackInfo info) {
+  final result = ImportResult(PackBuilder(info)), french = info.language == 'fr';
+  final reasons = french ? _facteurs : _factors;
+  for (final e in XmlDocument.parse(_plain(source)).findAllElements('HOTTP_Entry')) {
+    String text(XmlElement e, String name) =>
+        e.getElement(name)?.innerText.trim().replaceAll(RegExp(r'\s+'), ' ') ?? '';
+    final verses = [
+      for (final r in e.findAllElements('Reference'))
+        if (int.tryParse(r.innerText.padRight(9).substring(0, 9)) case final code?) ?verseRef(code),
+    ];
+    if (verses.isEmpty) {
+      result.warn('entry without a verse left out');
+      continue;
+    }
+    final lines = [
+      for (final a in e.findAllElements('Alternative'))
+        [
+          [
+            text(a, 'Source'),
+            if (text(a, 'Rating') case final rating when rating.isNotEmpty)
+              '– ${rating[0].toUpperCase()}${rating.substring(1)}',
+          ].join(' '),
+          [
+            if (text(a, french ? 'LiteralFR' : 'Literal') case final literal
+                when literal.isNotEmpty)
+              '"$literal"',
+            for (final v in a.findAllElements('Version'))
+              if (text(v, 'Content').isNotEmpty) '${text(v, 'Text')}: ${text(v, 'Content')}',
+          ].join('; '),
+          if ([
+                for (final f in a.findAllElements('Factor'))
+                  reasons[f.innerText.trim()] ?? f.innerText,
+              ]
+              case final why when why.isNotEmpty)
+            '${french ? 'Causes' : 'Reasons'}: ${why.join(', ')}',
+        ].where((l) => l.isNotEmpty).join('\n'),
+      if (text(e, french ? 'SuggestionFR' : 'Suggestion') case final advice when advice.isNotEmpty)
+        '${french ? 'Traduction proposée' : 'Suggested translation'}: $advice',
+      text(e, french ? 'Remark-FR' : 'Remark'),
+    ];
+    _note(
+      result.pack,
+      verses.first == verses.last ? verses.first : '${verses.first}-${verses.last}',
+      french ? 'Le texte hébreu' : 'The Hebrew text',
+      lines.where((l) => l.isNotEmpty).join('\n'),
+    );
+  }
+  return result;
+}
+
+/// Reads the database of parallel passages: for each verse the places that
+/// tell or quote the same.
+ImportResult importParallels(String source, PackInfo info) {
+  final result = ImportResult(PackBuilder(info));
+  final others = <String, Set<String>>{};
+  for (final p in XmlDocument.parse(_plain(source)).findAllElements('Passage')) {
+    final refs = <String>[];
+    for (final v in p.findElements('Verse')) {
+      final m = RegExp(r'^(\w{3}) (\d+):(\d+)(?:-(\d+))?').firstMatch(v.innerText.trim());
+      if (m == null) {
+        result.warn('place that is not a verse left out');
+        continue;
+      }
+      final from = '${m[1]}.${m[2]}.${m[3]}';
+      refs.add(m[4] == null ? from : '$from-${m[1]}.${m[2]}.${m[4]}');
+    }
+    for (final ref in refs) {
+      (others[ref] ??= {}).addAll(refs.where((r) => r != ref));
+    }
+  }
+  int order(String ref) => verseCode(ref.split('-').first) ?? 0;
+  for (final ref in others.keys.toList()..sort((a, b) => order(a).compareTo(order(b)))) {
+    final places = others[ref]!.toList()..sort((a, b) => order(a).compareTo(order(b)));
+    if (places.isEmpty) continue;
+    _note(
+      result.pack,
+      ref,
+      'Parallel passages',
+      [for (final p in places) displayRef(p, 'bible')].join('\n'),
+    );
+  }
+  return result;
+}
+
+/// Reads the handbooks on animals, plants and things of the Bible. The words
+/// of the language of [info], Hebrew with Aramaic or Greek, are the headwords:
+/// one article stands with each word that it explains.
+ImportResult importHandbooks(Iterable<String> sources, PackInfo info) {
+  final result = ImportResult(PackBuilder(info)), pack = result.pack;
+  final own = info.language == 'grc' ? const {'Greek'} : const {'Hebrew', 'Aramaic'};
+  String line(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
+  String shown(XmlElement e) {
+    final out = StringBuffer();
+    void walk(XmlNode n) {
+      if (n is XmlText) out.write(n.value);
+      if (n is! XmlElement) return;
+      if (n.localName != 's') return n.children.forEach(walk);
+      out.write(
+        n.innerText.replaceAllMapped(
+          RegExp(r'([A-Z]?\d{14})(-?)'),
+          (m) => '${_verse(m[1]!) ?? m[1]}${m[2]!.isEmpty ? '' : '–'}',
+        ),
+      );
+    }
+
+    walk(e);
+    // Links to other articles, such as `<REALIA:2.6>`.
+    return line('$out'.replaceAll(RegExp(r'<[A-Z]+:[^>]*>'), ''));
+  }
+
+  for (final source in sources) {
+    for (final entry in XmlDocument.parse(_plain(source)).findAllElements('ThemLex_Entry')) {
+      final title = entry.getElement('Title')!.innerText;
+      final sets = entry.findAllElements('LanguageSet').where((s) {
+        return line(s.getElement('Lemma')?.innerText ?? '').isNotEmpty;
+      }).toList();
+      final body = <String>[
+        for (final section in entry.findAllElements('Section')) ...[
+          if (section.getElement('Heading') case final heading?
+              when !shown(heading).startsWith('Reference'))
+            shown(heading),
+          if (section.getElement('SubHeading') case final heading?) shown(heading),
+          for (final p in section.findAllElements('Paragraph')) shown(p),
+        ],
+      ].where((l) => l.isNotEmpty && !RegExp(r'^[—-]+$').hasMatch(l)).toList();
+      for (final s in sets.where((s) => own.contains(s.getAttribute('Language')))) {
+        final places = {for (final r in s.findAllElements('Reference')) ?_verse(r.innerText)};
+        final others = [
+          for (final o in sets)
+            if (o != s)
+              line(
+                '${o.getElement('Lemma')!.innerText} ${o.getElement('Transliteration')?.innerText ?? ''}',
+              ),
+        ];
+        for (final word in s.getElement('Lemma')!.innerText.split(',').map(line)) {
+          if (word.isEmpty) continue;
+          pack.passage(word.replaceAll(' ', '_'));
+          pack.annotations.add(
+            Annotation('head', pack.tokenCount, pack.tokenCount, {'text': word}),
+          );
+          pack.token(word, after: '\n', layers: {'lemma': word});
+          for (final l in [
+            '${line(title)}: ${line(s.getElement('Transliteration')?.innerText ?? '')}',
+            if (places.isNotEmpty)
+              '${places.take(20).join(', ')}${places.length > 20 ? ' and ${places.length - 20} more' : ''}',
+            if (others.isNotEmpty) 'Also: ${others.join(', ')}',
+            ...body,
+          ]) {
+            pack.token(l, after: '\n');
+          }
+        }
+      }
+    }
+  }
+  return result;
+}
+
+/// The books after Revelation, as the handbooks number them from 67.
+const _further = [
+  'TOB', 'JDT', 'ESG', 'WIS', 'SIR', 'BAR', 'LJE', 'S3Y', 'SUS', 'BEL', '1MA', '2MA', '3MA', //
+  '4MA', '1ES', '2ES', 'MAN', 'PS2', 'ODA', 'PSS',
+];
+
+/// The verse that a code such as `G04402601400048` names, for people.
+String? _verse(String code) {
+  final m = RegExp(r'^\s*[A-Z]?(\d{3})(\d{3})(\d{3})\d{5}').firstMatch(code);
+  if (m == null) return null;
+  final book = int.parse(m[1]!), at = '${int.parse(m[2]!)}.${int.parse(m[3]!)}';
+  final ref = book > 66
+      ? _further.elementAtOrNull(book - 67)
+      : verseRef(book * 1000000)?.split('.').first;
+  return ref == null ? null : displayRef('$ref.$at', 'bible');
+}
+
+void _note(PackBuilder pack, String ref, String title, String text) {
+  pack.passage(ref);
+  pack.token(title, after: '\n', layers: {'lemma': title});
+  for (final m in RegExp(r'(\S+)(\s*)').allMatches(text)) {
+    pack.token(m[1]!, after: m[2]!.contains('\n') ? '\n' : m[2]!);
+  }
+}
+
+/// The factors in the decisions of the committee, by their numbers.
+const _factors = {
+  '1': 'in one tradition only',
+  '2': 'in several traditions that follow one interpretation',
+  '3': 'several forms that go back to one earlier form',
+  '4': 'made easier',
+  '5': 'made like a parallel passage',
+  '6': 'adjusted in translating',
+  '7': 'changed to interpret',
+  '8': 'grammar or word no longer understood',
+  '9': 'history no longer understood',
+  '10': 'something left out by mistake',
+  '11': 'something written twice by mistake',
+  '12': 'other error of a scribe',
+  '13': 'two readings joined',
+  '14': 'conjecture',
+  '15': 'text that cannot be explained',
+};
+const _facteurs = {
+  '1': 'dans une seule tradition',
+  '2': 'dans plusieurs traditions qui suivent une même interprétation',
+  '3': 'plusieurs formes issues d’une forme plus ancienne',
+  '4': 'texte simplifié',
+  '5': 'assimilé à un passage parallèle',
+  '6': 'adapté en traduisant',
+  '7': 'modifié pour interpréter',
+  '8': 'langue mal comprise',
+  '9': 'histoire mal comprise',
+  '10': 'omission accidentelle',
+  '11': 'répétition accidentelle',
+  '12': 'autre erreur de scribe',
+  '13': 'deux leçons réunies',
+  '14': 'conjecture',
+  '15': 'texte inexplicable',
+};
 
 String _plain(String file) => file.startsWith('\uFEFF') ? file.substring(1) : file;
 

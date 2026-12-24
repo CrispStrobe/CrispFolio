@@ -23,3 +23,11 @@ Future<bool> saveFile(String name, Uint8List bytes, {Rect? from}) async {
   await file.saveTo(place.path);
   return true;
 }
+
+/// Whether this device has a sheet for handing text to other apps. Computers
+/// mostly have none, and copying does the same there.
+bool get canShareText =>
+    !kIsWeb && const {TargetPlatform.android, TargetPlatform.iOS}.contains(defaultTargetPlatform);
+
+Future<void> shareText(String text, {Rect? from}) =>
+    SharePlus.instance.share(ShareParams(text: text, sharePositionOrigin: from));

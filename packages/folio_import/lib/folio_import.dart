@@ -1,10 +1,12 @@
 /// Importers from scholarly formats to CrispFolio packs. Pure Dart.
 library;
 
+export 'src/acai.dart';
 export 'src/biblical.dart';
 export 'src/beta_code.dart';
 export 'src/catalogue.dart';
 export 'src/describe.dart';
+export 'src/dictionary.dart';
 export 'src/documents.dart';
 export 'src/collections.dart';
 export 'src/conllu.dart';
@@ -15,8 +17,10 @@ export 'src/inscriptions.dart';
 export 'src/islamicate.dart';
 export 'src/lexicon.dart';
 export 'src/loader.dart' show Fetch, fromMirror, mirrorName, toMirror, unpacked;
+export 'src/manuscripts.dart';
 export 'src/report.dart';
 export 'src/sefaria.dart';
+export 'src/sword.dart';
 export 'src/tatoeba.dart';
 export 'src/tei.dart';
 export 'src/tokenise.dart' show addPassage, FixedToken;

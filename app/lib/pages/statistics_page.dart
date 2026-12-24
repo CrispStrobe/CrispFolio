@@ -2,9 +2,10 @@ import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
-import '../parts/status_bar.dart';
 import '../parts/hits.dart';
+import '../parts/status_bar.dart';
 import '../theme.dart';
+import '../words/words.dart';
 import 'search_page.dart';
 
 /// Counts the words of a text, or what stands near the matches of [hits].
@@ -75,7 +76,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
     }
   }
 
-  String _name(String part) => displayRef(part, _pack.info.references);
+  String _name(String part) => shownRef(part, _pack.info.references);
 
   @override
   Widget build(BuildContext context) {
@@ -100,31 +101,31 @@ class _StatisticsPageState extends State<StatisticsPage> {
             children: [
               if (hits != null) ...[
                 _Words(
-                  'Words that often stand near',
-                  'Up to five words away, more often than chance would have it.',
+                  tr('Words that often stand near'),
+                  tr('Up to five words away, more often than chance would have it.'),
                   _telling,
                   info: info,
                   onTap: _search,
                 ),
                 if (_spread.length > 1 && _parts.isNotEmpty) ...[
                   const SizedBox(height: 28),
-                  _Heading('Where it is found', '$matches times in all'),
+                  _Heading(tr('Where it is found'), tr('{0} times in all', [grouped(matches!)])),
                   for (final p in _spread)
                     _Row(
                       Text(_name(p.part)),
                       p.matches,
-                      '${p.rate.toStringAsFixed(1)} in 10,000 words',
+                      tr('{0} in 10,000 words', [decimal(p.rate.toStringAsFixed(1))]),
                     ),
                 ],
               ] else ...[
                 if (_parts.isNotEmpty)
                   DropdownMenu<String?>(
                     key: ValueKey('part $_part'),
-                    label: const Text('Part'),
+                    label: Text(tr('Part')),
                     initialSelection: _part,
                     requestFocusOnTap: false,
                     dropdownMenuEntries: [
-                      const DropdownMenuEntry(value: null, label: 'The whole text'),
+                      DropdownMenuEntry(value: null, label: tr('The whole text')),
                       for (final p in _parts) DropdownMenuEntry(value: p, label: _name(p)),
                     ],
                     onSelected: (p) => setState(() {
@@ -138,11 +139,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   const SizedBox(height: 16),
                   DropdownMenu<String?>(
                     key: ValueKey('other $_other'),
-                    label: const Text('Compare with'),
+                    label: Text(tr('Compare with')),
                     initialSelection: _other,
                     requestFocusOnTap: false,
                     dropdownMenuEntries: [
-                      const DropdownMenuEntry(value: null, label: 'No other text'),
+                      DropdownMenuEntry(value: null, label: tr('No other text')),
                       for (final o in others) DropdownMenuEntry(value: o.id, label: o.title),
                     ],
                     onSelected: _compare,
@@ -153,17 +154,17 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 const SizedBox(height: 28),
                 if (_part != null || _other != null) ...[
                   _Words(
-                    'Characteristic words',
+                    tr('Characteristic words'),
                     _part != null
-                        ? 'More frequent here than in the rest of the text.'
-                        : 'More frequent here than in the other text.',
+                        ? tr('More frequent here than in the rest of the text.')
+                        : tr('More frequent here than in the other text.'),
                     _telling,
                     info: info,
                     onTap: _search,
                   ),
                   const SizedBox(height: 28),
                 ],
-                _Words('Most frequent words', null, _frequent, info: info, onTap: _search),
+                _Words(tr('Most frequent words'), null, _frequent, info: info, onTap: _search),
               ],
             ],
           ),
@@ -215,14 +216,14 @@ class _Words extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       _Heading(title, explanation),
-      if (words.isEmpty) const Text('No word stands out.'),
+      if (words.isEmpty) Text(tr('No word stands out.')),
       for (final w in words)
         InkWell(
           onTap: () => onTap(w.word),
           child: _Row(
             Text(w.word, style: readingStyle(context, info.language, 19).copyWith(height: 1.3)),
             w.count,
-            w.weight == 0 ? null : '${w.expected.toStringAsFixed(1)} expected',
+            w.weight == 0 ? null : tr('{0} expected', [decimal(w.expected.toStringAsFixed(1))]),
           ),
         ),
     ],

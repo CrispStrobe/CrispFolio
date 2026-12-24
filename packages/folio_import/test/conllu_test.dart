@@ -42,6 +42,26 @@ void main() {
     expect(p.annotationsOf(0).single.data, {'text': 'In the beginning was the word.'});
   });
 
+  test('a sentence is a tree of its words', () {
+    final p = Pack.open(importConllu(info(), [greek]).pack.build());
+    final tree = sentenceTree(p, 0)!;
+    String line((int, SyntaxWord) l) => '${l.$1} ${l.$2.text(p)} ${relationName(l.$2)}';
+    expect(tree.lines.map(line), [
+      '0 ἦν null',
+      '1 Ἐν preposition',
+      '1 ἀρχῇ adverbial noun',
+      '1 λόγος subject',
+    ]);
+    expect(sentenceTree(p, 3)!.from, tree.from, reason: 'the same sentence from every word');
+  });
+
+  test('syntax that goes in a circle ends somewhere', () {
+    final r = importConllu(info(), [
+      '1\ta\ta\tX\t_\t_\t2\tdep\t_\t_\n2\tb\tb\tX\t_\t_\t1\tdep\t_\t_\n',
+    ]);
+    expect(sentenceTree(Pack.open(r.pack.build()), 0)!.lines, hasLength(2));
+  });
+
   test('the parts of a written word stay one word when they spell it', () {
     final r = importConllu(info(), [
       '1-2\tⲉϥ\t_\t_\t_\t_\t_\t_\t_\t_\n'

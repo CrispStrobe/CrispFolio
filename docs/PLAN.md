@@ -10,12 +10,11 @@ Open tasks only.
 3. **Big downloads on phones**: measure memory and time for `wlc` (84 MB
    source; a browser on a computer takes 20 seconds). If it is too much, publish finished
    packs for download.
-4. **App languages**: German first; all wording is English so far.
-5. **App reading aids**: bookmarks and own notes, and handing a passage to
-   other apps.
+4. **App languages**: titles and editions in our catalogue are still English in the German app.
+   A third language needs a file like `app/lib/words/german.dart`.
 6. **Translations**: compare services and models on texts with a printed translation, with the
-   checks for doubts as measure; try the word links against the Ugarit samples for Greek and Latin;
-   link words from phrases, not only from single words.
+   checks for doubts as measure; link words from phrases, not only from single words
+   (`folio_tools/tool/word_links.dart` measures the links).
    Word documents: keep their layout when a translation is written back.
 7. **Search by meaning**: finished directions for the public domain Bibles as a download,
    since a Bible takes 15 to 40 minutes on a computer. Better results for topics of one or
@@ -23,24 +22,15 @@ Open tasks only.
 8. **Native engines in the app**: `native/build.sh` for iOS and Windows, the libraries in the
    Xcode project for macOS, and faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
-9. **UBS data**: the parallel passages, the textual report on the Hebrew Bible (HOTTP) and the
-   dictionaries in French, Spanish and Portuguese are open now as well.
-10. **Septuagint**: Swete's 2 Esdras should appear as Ezra and Nehemiah.
-11. **Collections**: join the analysis of GLAUx to the same work of Perseus, so that one text has
-   both the better print and the syntax; the columns of Migne for the Patrologia Graeca.
-12. **Variants**: SBLGNT apparatus, then live readings from the Münster NTVMR.
-13. **Bible Aquifer**: other languages, and ACAI people and places.
-14. **Dictionaries**: exchange as TEI Lex-0; import StarDict. Word forms from the inflection
-   tables of Wiktionary, if they improve dictionary forms on the test texts.
+11. **Collections**: the columns of Migne for the Patrologia Graeca, which is cited by page and
+   line of the scans.
+12. **Variants**: the transcriptions of single manuscripts from Münster beside the text. Their
+    readings are shown already (`folio manuscripts`), for the books that Münster has them for.
 15. **More authors**: Cusanus, Baumgarten and Drey. Needs open transcriptions;
    for Baumgarten and Drey we have found only scans.
-16. **SWORD modules**: import from the user's own modules.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
-   Show the syntax of a sentence as a tree.
 18. **LOGION**: ask for the licence of the weights behind greCy's transformers.
 19. **Greek corpora** (sizes checked December 2026):
-    - Eulogikon, 44M words of Greek, Public Domain Mark, metadata CC0. The bulk
-      archive on Zenodo is 799 MB, so it needs a finished pack for download.
     - Open Greek Corpus (81.9M tokens): the licences of the layers are not cleared, so it waits.
 20. **Models for Greek and Latin** (each needs converting to our engine and
     checking against test texts): Logion BERT (MIT), SPhilBERTa, GreTa, PhilBERTa

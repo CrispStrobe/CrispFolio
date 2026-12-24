@@ -221,6 +221,49 @@ Future<Json> _quote(Library library, Json a) async {
   };
 }
 
+Future<Json> _manuscripts(Library _, Json a) async {
+  final ref = normaliseRef(a['ref'] as String, 'bible'), address = manuscriptsAddress(ref);
+  if (address == null) {
+    throw UserError('Name one verse of the New Testament, such as "Mk 1,1"');
+  }
+  String? body;
+  // The server drops connections now and then.
+  for (var left = 4; body == null; left--) {
+    try {
+      final response = await http.get(address).timeout(const Duration(seconds: 20));
+      if (response.statusCode != 200) throw UserError('Münster answered ${response.statusCode}');
+      body = utf8.decode(response.bodyBytes, allowMalformed: true);
+    } on Exception catch (e) {
+      if (e is UserError || left == 1) {
+        throw e is UserError ? e : UserError('Münster cannot be reached: $e');
+      }
+      await Future<void>.delayed(const Duration(seconds: 1));
+    }
+  }
+  final most = a['witnesses'] as int;
+  return {
+    'source': manuscriptCredit,
+    'ref': ref,
+    'covered': manuscriptBooks.values.join(', '),
+    'places': [
+      for (final place in manuscriptReadings(body))
+        {
+          'after': ?place.after,
+          'readings': [
+            for (final r in place.readings)
+              {
+                'label': r.label,
+                'kind': r.kind.name,
+                'text': r.text,
+                'witnesses': [...r.witnesses.take(most)],
+                if (r.witnesses.length > most) 'more': r.witnesses.length - most,
+              },
+          ],
+        },
+    ],
+  };
+}
+
 Future<Json> _woerterbuch(Library _, Json a) async {
   final address = Uri.https(
     'api.woerterbuchnetz.de',

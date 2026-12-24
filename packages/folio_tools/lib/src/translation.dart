@@ -4,23 +4,75 @@ import 'package:folio_core/folio_core.dart';
 
 import 'library.dart';
 
-/// Installed Bibles in the languages of [source] and [translation]. They teach
-/// the aligner the vocabulary when the texts themselves are short.
+/// Installed texts with translations in the languages of [source] and
+/// [translation]. They teach the aligner the vocabulary when the texts
+/// themselves are short: other works, those of the same author first, or else
+/// Bibles.
 Future<List<TextPair>> alignmentHelpers(Library library, Pack source, Pack translation) async {
   if (source.tokenCount > 150000) return const [];
-  Future<List<Pack>> bibles(String language) async => [
-    for (final p in library.packs)
-      if (p.references == 'bible' &&
-          p.id != source.info.id &&
-          p.id != translation.info.id &&
-          _sameLanguage(p.language, language))
-        await library.open(p.id),
-  ];
-  final sources = await bibles(source.info.language);
-  final translations = await bibles(translation.info.language);
-  if (sources.isEmpty || translations.isEmpty) return const [];
-  return [(source: sources.first, translation: translations.first)];
+  if (source.info.references != 'bible') {
+    final works = <TextPair>[];
+    var words = source.tokenCount;
+    for (final (s, t) in _worksWithTranslation(library.packs, source.info, translation.info)) {
+      if (words >= _enoughWords) break;
+      final pair = (source: await library.open(s.id), translation: await library.open(t.id));
+      if (!dividedAlike(pair.source, pair.translation)) continue;
+      works.add(pair);
+      words += pair.source.tokenCount;
+    }
+    if (works.isNotEmpty) return works;
+  }
+  PackInfo? bible(String language) => library.packs
+      .where(
+        (p) =>
+            p.references == 'bible' &&
+            p.id != source.info.id &&
+            p.id != translation.info.id &&
+            _sameLanguage(p.language, language),
+      )
+      .firstOrNull;
+  final s = bible(source.info.language), t = bible(translation.info.language);
+  if (s == null || t == null) return const [];
+  return [(source: await library.open(s.id), translation: await library.open(t.id))];
 }
+
+/// More words teach little that is new, and take their time.
+const _enoughWords = 60000;
+
+/// Works beside [source] that are there with a translation, as their ids tell:
+/// `tlg0059.tlg002.perseus-grc2` and `…-eng2`, `dfhg.ephorus` and `….la`. Works
+/// of the same author come first.
+List<(PackInfo, PackInfo)> _worksWithTranslation(
+  List<PackInfo> packs,
+  PackInfo source,
+  PackInfo translation,
+) {
+  final work = _workOf(source.id), translations = <String, PackInfo>{};
+  bool matched(PackInfo p) => p.id.contains('-as-');
+  // A copy divided like the original is better than the translation itself.
+  for (final p in [...packs.where(matched), ...packs.where((p) => !matched(p))]) {
+    if (p.references == source.references &&
+        _sameLanguage(p.language, translation.language) &&
+        // What a machine has translated is no example.
+        !p.id.endsWith('-machine')) {
+      translations.putIfAbsent(_workOf(p.id), () => p);
+    }
+  }
+  final author = work.split('.').first;
+  final out = [
+    for (final p in packs)
+      if (p.references == source.references && _sameLanguage(p.language, source.language))
+        if (_workOf(p.id) case final w when w != work)
+          if (translations[w] case final t? when t.id != p.id) (p, t),
+  ];
+  bool own((PackInfo, PackInfo) pair) => pair.$1.id.split('.').first == author;
+  return [...out.where(own), ...out.where((p) => !own(p))];
+}
+
+/// The id of an edition or translation without what sets it apart from others
+/// of the same work.
+String _workOf(String id) =>
+    id.split('-as-').last.replaceFirst(RegExp(r'\.(?:[\w-]+-[a-z]{3}\d*|[a-z]{2})$'), '');
 
 bool _sameLanguage(String a, String b) {
   String plain(String l) => const {'he': 'hbo', 'heb': 'hbo'}[l] ?? l.split('-').first;

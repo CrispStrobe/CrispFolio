@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/notices.dart';
 import '../data/shelf.dart';
 import '../pages/about_page.dart';
+import '../words/words.dart';
 
 /// Lets each message leave the bar after a while. Stands once above all pages.
 class NoticeClock extends StatefulWidget {
@@ -107,7 +108,7 @@ class StatusBar extends StatelessWidget {
                             if (notices.past.isNotEmpty) const _PastNotices(),
                             TextButton(
                               onPressed: () => openAbout(context),
-                              child: const Text('Impressum'),
+                              child: Text(tr('Impressum')),
                             ),
                           ],
                         ),
@@ -145,7 +146,7 @@ class _NoticeLine extends StatelessWidget {
               child: CircularProgressIndicator(
                 strokeWidth: 2.5,
                 value: notice.progress!(),
-                semanticsLabel: 'Working',
+                semanticsLabel: tr('Working'),
               ),
             )
           else
@@ -165,7 +166,7 @@ class _NoticeLine extends StatelessWidget {
           ),
           if (!notice.running)
             IconButton(
-              tooltip: 'Close this message',
+              tooltip: tr('Close this message'),
               icon: const Icon(Icons.close, size: 18),
               onPressed: shelf.notices.clear,
             ),
@@ -187,7 +188,7 @@ class _PastNotices extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => IconButton(
-    tooltip: 'Earlier messages',
+    tooltip: tr('Earlier messages'),
     icon: const Icon(Icons.history, size: 20),
     onPressed: () => showNotices(context),
   );
@@ -198,7 +199,7 @@ Future<void> showNotices(BuildContext context) {
   return showDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text('Earlier messages'),
+      title: Text(tr('Earlier messages')),
       content: SizedBox(
         width: 480,
         child: ListView(
@@ -213,7 +214,7 @@ Future<void> showNotices(BuildContext context) {
           ],
         ),
       ),
-      actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close'))],
+      actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
     ),
   );
 }

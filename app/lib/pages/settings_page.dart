@@ -4,6 +4,7 @@ import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/service_settings.dart';
 import '../theme.dart';
+import '../words/words.dart';
 import 'about_page.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -13,16 +14,16 @@ class SettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
     return PageFrame(
-      title: 'Settings',
+      title: tr('Settings'),
       children: [
-        const SectionTitle('Text size'),
+        SectionTitle(tr('Text size')),
         Slider(
           value: shelf.textSize.clamp(14, 34),
           min: 14,
           max: 34,
           divisions: 20,
           label: '${shelf.textSize.round()}',
-          semanticFormatterCallback: (v) => 'Text size ${v.round()}',
+          semanticFormatterCallback: (v) => tr('Text size {0}', [v.round()]),
           onChanged: (v) {
             shelf.textSize = v;
             shelf.saveSettings();
@@ -41,14 +42,14 @@ class SettingsPage extends StatelessWidget {
           textAlign: TextAlign.left,
           style: readingStyle(context, 'fa', shelf.textSize),
         ),
-        const SectionTitle('Languages you read, for translations and dictionaries'),
+        SectionTitle(tr('Languages you read, for translations and dictionaries')),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
             for (final MapEntry(key: code, value: name) in readerLanguages.entries)
               FilterChip(
-                label: Text(shelf.readers.firstOrNull == code ? '$name, first' : name),
+                label: Text(shelf.readers.firstOrNull == code ? tr('{0}, first', [name]) : name),
                 selected: shelf.readers.contains(code),
                 onSelected: (on) {
                   // The one chosen last comes last, so the order can be made.
@@ -61,14 +62,30 @@ class SettingsPage extends StatelessWidget {
               ),
           ],
         ),
-        const SectionTitle('Translation service'),
+        SectionTitle(tr('Translation service')),
         const ServiceSettings(),
-        const SectionTitle('Appearance'),
+        SectionTitle(tr('Language of the app')),
+        SegmentedButton<String>(
+          segments: [
+            ButtonSegment(value: '', label: Text(tr('As on this device'))),
+            for (final MapEntry(:key, :value) in appLanguages.entries)
+              ButtonSegment(value: key, label: Text(value)),
+          ],
+          selected: {shelf.language ?? ''},
+          showSelectedIcon: false,
+          onSelectionChanged: (s) {
+            shelf.language = s.single.isEmpty ? null : s.single;
+            shelf
+              ..speak()
+              ..saveSettings(quiet: true);
+          },
+        ),
+        SectionTitle(tr('Appearance')),
         SegmentedButton<ThemeMode>(
-          segments: const [
-            ButtonSegment(value: ThemeMode.system, label: Text('As on this device')),
-            ButtonSegment(value: ThemeMode.light, label: Text('Light')),
-            ButtonSegment(value: ThemeMode.dark, label: Text('Dark')),
+          segments: [
+            ButtonSegment(value: ThemeMode.system, label: Text(tr('As on this device'))),
+            ButtonSegment(value: ThemeMode.light, label: Text(tr('Light'))),
+            ButtonSegment(value: ThemeMode.dark, label: Text(tr('Dark'))),
           ],
           selected: {shelf.theme},
           showSelectedIcon: false,
@@ -77,12 +94,12 @@ class SettingsPage extends StatelessWidget {
             shelf.saveSettings();
           },
         ),
-        const SectionTitle('About'),
+        SectionTitle(tr('About')),
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.info_outline),
-          title: const Text('About CrispFolio and Impressum'),
-          subtitle: const Text('Provider, contact, privacy, licences, version'),
+          title: Text(tr('About CrispFolio and Impressum')),
+          subtitle: Text(tr('Provider, contact, privacy, licences, version')),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => openAbout(context),
         ),

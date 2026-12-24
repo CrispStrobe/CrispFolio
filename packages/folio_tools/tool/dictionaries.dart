@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:archive/archive.dart' show TarDecoder;
 import 'package:crypto/crypto.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:http/http.dart' as http;
@@ -10,6 +11,9 @@ const _made = 'https://kaikki.org';
 const _odenet =
     'https://raw.githubusercontent.com/hdaSprachtechnologie/odenet/master/odenet/wordnet/deWordNet.xml';
 const _oewn = 'https://en-word.net/static/english-wordnet-2025.xml.gz';
+
+const _acai =
+    'https://codeload.github.com/BibleAquifer/ACAI/tar.gz/d63ac077f8dcfaebc53ec26c483b85928341ea6c';
 
 /// Where the entries of each dictionary come from, by its id.
 const sources = {
@@ -28,6 +32,15 @@ const sources = {
   'wikt-de': '$_made/dewiktionary/Deutsch/kaikki.org-dictionary-Deutsch.jsonl.gz',
   'wikt-la-de': '$_made/dewiktionary/Latein/kaikki.org-dictionary-Latein.jsonl.gz',
   'wikt-grc-de': '$_made/dewiktionary/Altgriechisch/kaikki.org-dictionary-Altgriechisch.jsonl.gz',
+  'inflection-grc': '$_made/dictionary/Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl.gz',
+  'inflection-la': '$_made/dictionary/Latin/kaikki.org-dictionary-Latin.jsonl.gz',
+  'inflection-ar': '$_made/dictionary/Arabic/kaikki.org-dictionary-Arabic.jsonl.gz',
+  'inflection-fa': '$_made/dictionary/Persian/kaikki.org-dictionary-Persian.jsonl.gz',
+  'inflection-de': '$_made/dictionary/German/kaikki.org-dictionary-German.jsonl.gz',
+  'acai': _acai,
+  'acai-fr': _acai,
+  'acai-es': _acai,
+  'acai-pt': _acai,
   'odenet': _odenet,
   'oewn': _oewn,
 };
@@ -86,6 +99,17 @@ Future<void> _make(String id, String folder) async {
     );
     await _read(file).transform(utf8.decoder).transform(const LineSplitter()).forEach(import.add);
     result = import.result;
+  } else if (id.startsWith('inflection-')) {
+    final import = InflectionImport(info);
+    await _read(file).transform(utf8.decoder).transform(const LineSplitter()).forEach(import.add);
+    result = import.finish();
+  } else if (id.startsWith('acai')) {
+    final files = TarDecoder().decodeBytes(gzip.decode(await file.readAsBytes()));
+    result = importAcai([
+      for (final f in files)
+        if (f.isFile && RegExp(r'^[^/]+/\w+/json/[^/]+\.json$').hasMatch(f.name))
+          utf8.decode(f.readBytes()!),
+    ], info);
   } else {
     result = importWordnet(
       await _wordnet(id, folder),

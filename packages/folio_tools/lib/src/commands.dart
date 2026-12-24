@@ -1,7 +1,15 @@
 import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show collections, worksOf, worksWith;
+import 'package:folio_import/folio_import.dart'
+    show
+        collections,
+        manuscriptBooks,
+        manuscriptCredit,
+        manuscriptReadings,
+        manuscriptsAddress,
+        worksOf,
+        worksWith;
 import 'package:http/http.dart' as http;
 
 import 'aids.dart';
@@ -178,7 +186,7 @@ final List<Command> commands = [
         '${p['ref']}  ${p['text']}',
         for (final a in _list(p, 'annotations'))
           '    [${a['type']}] ${a['on'] == null ? '' : '${a['on']}: '}'
-              '${(a['data'] as Map).values.join(' · ')}',
+              '${_remark(a['data'] as Map)}',
       ],
       if (r['more'] != null) '… ${r['more']} more',
       _credit(r),
@@ -239,6 +247,27 @@ final List<Command> commands = [
     ],
     _interlinear,
     showInterlinear,
+  ),
+  Command(
+    'syntax',
+    'read_syntax',
+    'Shows the sentences of a passage as trees: below each word stand the words that depend on '
+        'it, with what they are to it, such as subject or object. Only for texts with syntax, '
+        'such as those of the treebanks and GLAUx, or analysed ones.',
+    const [_text, _ref, Param('limit', 'Most sentences to show', type: 'integer', fallback: 5)],
+    _syntax,
+    (r) => [
+      for (final s in _list(r, 'sentences'))
+        [
+          '${s['ref']}',
+          for (final w in _list(s, 'words'))
+            '${'  ' * (w['depth'] as int)}${w['text']}'
+                '${w['relation'] == null ? '' : '  (${w['relation']})'}'
+                '${w['gloss'] == null ? '' : '  ${w['gloss']}'}',
+        ].join('\n'),
+      if (r['more'] != null) '${r['more']} more',
+      _credit(r),
+    ].join('\n\n'),
   ),
   Command(
     'translate',
@@ -419,7 +448,8 @@ final List<Command> commands = [
     _lemmas,
     (r) =>
         '${r['known']} of ${r['words']} words of ${r['text']} have a dictionary form now, '
-        'learnt from ${(r['learnt_from'] as List).join(', ')}',
+        'learnt from ${(r['learnt_from'] as List).join(', ')}'
+        '${r['better_with'] == null ? '' : '. More come out right with: folio get ${r['better_with']}'}',
     stores: true,
   ),
   Command(
@@ -428,10 +458,18 @@ final List<Command> commands = [
     'Finds for every word of a text its class, its form, its dictionary form and what it depends '
         'on in the sentence, with a model that runs on this computer, and stores that with the '
         'text. Then pos:, morph:, lemma: and relation: can be searched, such as pos:verb, '
-        'morph:case=abl or relation:nsubj. What people have checked is not replaced.',
-    const [_text, Param('model', 'Id of the model; without it, the best one that is installed')],
+        'morph:case=abl or relation:nsubj. What people have checked is not replaced. With `from`, '
+        'the analysis of another edition of the same work is taken over instead, such as that of '
+        'GLAUx for a text of Perseus.',
+    const [
+      _text,
+      Param('model', 'Id of the model; without it, the best one that is installed'),
+      Param('from', 'Id of an analysed edition of the same work'),
+    ],
     _analyse,
-    (r) => '${r['words']} words of ${r['text']} analysed by a program, not checked. ${r['credit']}',
+    (r) => r['from'] != null
+        ? '${r['same']} of ${r['words']} words of ${r['text']} have the analysis of ${r['from']} now'
+        : '${r['words']} words of ${r['text']} analysed by a program, not checked. ${r['credit']}',
     stores: true,
   ),
   Command(
@@ -440,7 +478,7 @@ final List<Command> commands = [
     'Adds to a Greek New Testament or Hebrew Bible what each word means at its place, and its '
         'semantic domain, from the installed UBS dictionary. Then sense: and domain: can be '
         'searched, such as domain:trust or domain:speak,_talk.',
-    const [_text],
+    const [_text, Param('for', 'Language of the meanings: en, fr, es or pt', fallback: 'en')],
     _meanings,
     (r) =>
         '${r['known']} of ${r['words']} words of ${r['text']} have a meaning now, from ${r['from']}',
@@ -551,6 +589,35 @@ final List<Command> commands = [
           ].join('\n'),
   ),
   Command(
+    'manuscripts',
+    'manuscript_readings',
+    'Shows for a verse of the New Testament where the manuscripts differ, and which has what, '
+        'from the New Testament Virtual Manuscript Room in Münster. Covers '
+        'Matthew, Mark, Acts and Revelation so far. Needs the internet.',
+    const [
+      Param('ref', 'One verse, such as "Mk 1,1" or "ACT.4.5"', required: true),
+      Param('witnesses', 'Most witnesses to name for a reading', type: 'integer', fallback: 20),
+    ],
+    _manuscripts,
+    (r) => [
+      for (final p in _list(r, 'places')) ...[
+        '${p['after'] == null ? 'At the beginning' : 'After ${p['after']}'}:',
+        for (final e in _list(p, 'readings'))
+          '  ${e['label']}  ${switch (e['kind']) {
+            'missing' => '(not preserved)',
+            'unclear' => '(unclear: ${e['text']})',
+            _ when e['text'] == '' => '(left out)',
+            'spelling' => '${e['text']} (spelling)',
+            'slip' => '${e['text']} (slip)',
+            _ => e['text'],
+          }}\n      ${(e['witnesses'] as List).join(' ').replaceFirst('..', 'all others,')}${e['more'] == null ? '' : ' … and ${e['more']} more'}',
+      ],
+      if (_list(r, 'places').isEmpty) 'Nothing there. Covered so far: ${r['covered']}',
+      '[${r['source']}]',
+    ].join('\n'),
+    online: true,
+  ),
+  Command(
     'woerterbuch',
     'german_dictionary',
     'Looks a headword up in the 48 dictionaries of Wörterbuchnetz (Trier), such as '
@@ -578,3 +645,8 @@ Json _source(PackInfo info) => {
   'licence': info.licence.id,
   'attribution': info.attribution,
 };
+
+/// What a remark says. `shown` only tells that the text itself reads so.
+String _remark(Map<Object?, Object?> data) => [
+  for (final MapEntry(:key, :value) in data.entries) key == 'shown' ? 'in the text' : value,
+].join(' · ');

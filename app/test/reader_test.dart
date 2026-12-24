@@ -1,10 +1,13 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:crispfolio/pages/about_page.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -187,5 +190,45 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Word by word'), findsOneWidget);
     handle.dispose();
+  });
+
+  testWidgets('the readings of the manuscripts are asked for on demand', (tester) async {
+    final mark = importMacula([
+      head,
+      'MRK 1:1!1\tἈρχὴ\t \tἀρχή\t746\tN-NSF\tBeginning',
+    ], info('gnt', 'grc', 'bible'));
+    final asked = <Uri>[];
+    await http.runWithClient(
+      () async {
+        await show(tester, await shelfWith([mark]), desktop);
+        await tester.tap(find.text('Title of gnt'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('1').last);
+        await tester.pumpAndSettle();
+        expect(asked, isEmpty);
+        await tester.tap(find.text('Ask Münster for the readings of the manuscripts'));
+        await tester.pumpAndSettle();
+      },
+      () => MockClient((request) async {
+        asked.add(request.url);
+        final many = [for (var i = 1; i <= 20; i++) '10$i'].join(' ');
+        return http.Response.bytes(
+          utf8.encode(
+            '<segments baselineReading="αρχη"><segment wordsegs="3">'
+            '<segmentReading label="a" reading="υιου θεου" witnesses="$many"/>'
+            '<segmentReading label="b" reading="om." witnesses="01* 038"/>'
+            '</segment></segments>',
+          ),
+          200,
+        );
+      }),
+    );
+    expect(asked.single.queryParameters['indexContent'], 'Mark.1.1');
+    expect(find.text('υιου θεου'), findsOneWidget);
+    expect(find.text('left out'), findsOneWidget);
+    expect(find.textContaining('1020'), findsNothing);
+    await tester.tap(find.text('8 more'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('1020'), findsOneWidget);
   });
 }
