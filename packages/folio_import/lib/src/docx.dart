@@ -139,8 +139,8 @@ FilledDocx fillDocx(
       changed.add(b.ref);
       continue;
     }
-    final there = alongside(source, passage, translation);
-    if (there.every((p) => translation.passageText(p).trim().isEmpty)) {
+    final there = partBeside(source, passage, translation);
+    if (there.isEmpty) {
       missing.add(b.ref);
       continue;
     }
@@ -260,7 +260,7 @@ class _Filling {
   final XmlElement paragraph;
   final Pack source, translation;
   final int passage;
-  final List<int> there;
+  final List<Stretch> there;
   final String? w;
 
   /// The text of the paragraph with tidied spaces, and the look of each letter.
@@ -375,12 +375,15 @@ class _Filling {
     final forms = translation.layer('text')!, after = translation.layer('after')!;
     for (final p in there) {
       if (whole.isNotEmpty && !'$whole'.endsWith(' ')) whole.write(' ');
-      whole.write(whole.isEmpty ? translation.lead(p).trimLeft() : translation.lead(p));
-      for (var t = translation.start(p); t < translation.end(p); t++) {
+      final lead = leadBefore(translation, p.from);
+      whole.write(whole.isEmpty ? lead.trimLeft() : lead);
+      for (var t = p.from; t < p.to; t++) {
         final from = whole.length;
         whole.write(forms.value(t));
         words[t] = (from: from, to: whole.length);
-        whole.write(after.value(t));
+        final gap = after.value(t);
+        final cut = t + 1 == p.to && p.to < translation.end(translation.passageOf(t));
+        whole.write(cut ? closing(gap) : gap);
       }
     }
     return (words, '$whole'.trimRight());

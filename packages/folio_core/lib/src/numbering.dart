@@ -102,7 +102,17 @@ List<int> alongside(Pack pack, int passage, Pack other) {
 List<int>? partsBeside(Pack pack, int passage, Pack other) {
   if (alongside(pack, passage, other) case [final whole]) {
     final ref = other.refs[whole];
-    if (pack.refs[passage].startsWith('$ref.')) return pack.find(ref);
+    if (pack.refs[passage].startsWith('$ref.')) {
+      // What the other text has itself, such as a heading, is not among them.
+      final own = {
+        for (final r in other.refs)
+          if (r.startsWith('$ref.')) r,
+      };
+      return [
+        for (final p in pack.find(ref))
+          if (!own.contains(pack.refs[p])) p,
+      ];
+    }
   }
   return null;
 }

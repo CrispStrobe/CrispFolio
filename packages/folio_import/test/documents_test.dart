@@ -80,6 +80,8 @@ void main() {
     Uint8List document(String body) => zip({
       '[Content_Types].xml': '<Types/>',
       'word/document.xml': '<w:document $w><w:body>$body<w:sectPr/></w:body></w:document>',
+      'word/styles.xml':
+          '<w:styles $w><w:style w:styleId="h"><w:name w:val="heading 1"/></w:style></w:styles>',
       'word/footnotes.xml':
           '<w:footnotes $w><w:footnote w:id="2">${p(t('Asin. 495'))}</w:footnote></w:footnotes>',
       'word/media/a.png': 'picture',
@@ -191,6 +193,29 @@ void main() {
         'sine',
       ]);
       expect(read(done.file).passageText(4), 'Hier siehe a=b dort');
+    });
+
+    test('divides a passage of the translation that renders several paragraphs', () {
+      String head(String text) => '<w:p><w:pPr><w:pStyle w:val="h"/></w:pPr>${t(text)}</w:p>';
+      final file = document(
+        '${head('Prima')}${p(t('Gallia est omnis divisa.'))}${p(t('Roma in aeternum manet.'))}'
+        '${head('Secunda')}${p(t('Finis.'))}',
+      );
+      final done = fillDocx(
+        file,
+        read(file),
+        translated(
+          ['1.head', '1', '2.head', '2'],
+          ['Eins', '«Gallien ist als Ganzes geteilt.» «Rom bleibt in Ewigkeit! »', 'Zwei', 'Ende.'],
+        ),
+      );
+      expect(shown(done.file), [
+        'Eins',
+        '«Gallien ist als Ganzes geteilt.»',
+        '«Rom bleibt in Ewigkeit! »',
+        'Zwei',
+        'Ende.',
+      ]);
     });
 
     test('turns paragraphs whose language runs the other way', () {
