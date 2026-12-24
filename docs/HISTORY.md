@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **Big texts need less memory**: the tables of `wlc` and `bsb` are read line by line from their
+  bytes (`Loader.lines`), and the builder of packs keeps equal values once (`SharedStrings`). The
+  Hebrew Bible needs at most 668 MB in a browser, before 1,639, and 347 MB on a computer, before
+  754; the Berean Bible 290, before 675. The packs are the same to the byte.
 - **App languages, French (`fr`)**: added French (`Français`) as the third UI language across
   `app/lib/words/{french.dart,french_messages.dart,french_titles.dart}` (100 % parity for UI
   strings, package error/status messages, catalogue titles, and grammatical terminology),

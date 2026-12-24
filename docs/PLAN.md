@@ -7,9 +7,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    are read as the manual describes them.
 2. **App releases**: build and try on real iOS, Android, macOS and Windows
    devices; then store entries and signing.
-3. **Big downloads on phones** (claimed): measure memory and time for `wlc` (84 MB
-   source; a browser on a computer takes 20 seconds). If it is too much, publish finished
-   packs for download.
+3. **Big downloads on phones**: `wlc` takes 84 MB of sources, and in a browser on a computer 27
+   seconds and 670 MB of memory at most (it was 1,640 MB). Try it on real phones. A finished pack,
+   as for the dictionaries, would be a smaller download without the work; the same for `bsb`.
 6. **Translations**: compare services and models on texts with a printed translation, with the
    checks for doubts as measure.
 7. **Search by meaning**: finished directions for the public domain Bibles as a download,

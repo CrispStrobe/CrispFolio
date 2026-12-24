@@ -147,12 +147,10 @@ final CatalogueEntry _wlc = CatalogueEntry(
     ],
   ),
   (info, fetch) async => importMacula(
-    const LineSplitter().convert(
-      await fetch(
-        Uri.parse(
-          'https://media.githubusercontent.com/media/'
-          'Clear-Bible/macula-hebrew/main/WLC/tsv/macula-hebrew.tsv',
-        ),
+    await fetch.lines(
+      Uri.parse(
+        'https://media.githubusercontent.com/media/'
+        'Clear-Bible/macula-hebrew/main/WLC/tsv/macula-hebrew.tsv',
       ),
     ),
     info,
@@ -221,10 +219,8 @@ final CatalogueEntry _bsb = CatalogueEntry(
           'counterpart in other editions.',
     ],
   ),
-  (info, fetch) async => importBerean(
-    const LineSplitter().convert(await fetch(Uri.parse('https://bereanbible.com/bsb_tables.tsv'))),
-    info,
-  ),
+  (info, fetch) async =>
+      importBerean(await fetch.lines(Uri.parse('https://bereanbible.com/bsb_tables.tsv')), info),
   closedToBrowsers: true,
 );
 
