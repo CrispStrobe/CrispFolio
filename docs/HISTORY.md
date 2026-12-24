@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-11b, Extract `ReaderController`**: extracted `ReaderController` (`app/lib/pages/reader/controller.dart`)
+  from `app/lib/pages/reader/body.dart` covering anchor/current passage tracking, jump history,
+  parallel text loading/compatibility, view mode resolution, word-link counterparts, and pack
+  reload updates, with direct unit tests in `app/test/reader_controller_test.dart`.
 - **IMP-11a, Modularise `services.dart` and `export.dart`**: split `packages/folio_tools/lib/src/services.dart`
   into core client (`services.dart`), provider registry (`services/providers.dart`), and protocol
   adapters (`services/adapters.dart`), and split `packages/folio_tools/lib/src/export.dart` into

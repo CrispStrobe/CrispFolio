@@ -21,6 +21,7 @@ import '../parts/passage_text.dart';
 import '../parts/reader_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'reader/controller.dart';
 import 'search_page.dart';
 import 'statistics_page.dart';
 import 'translate_page.dart';

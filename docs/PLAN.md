@@ -84,8 +84,6 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **IMP-10b, Cancellable background jobs in the app** (after IMP-10a): wire `CancellationToken`
       and worker/isolate cancellation into `build_io.dart`, `build_web.dart`, `Shelf`, and cancel
       buttons in the app UI.
-    - **IMP-11b, Extract `ReaderController`** (claimed): extract `ReaderController` from
-      `app/lib/pages/reader/body.dart` for direct unit testing.
-    - **IMP-12, Scoped localisation and pluralisation**: replace global mutable `appLanguage` and
-      the full-Element-tree rebuild walk in `app/lib/main.dart` with an `InheritedWidget` /
-      `LocalizationsDelegate` and proper pluralisation helpers.
+    - **IMP-12, Scoped localisation and pluralisation** (claimed): replace global mutable
+      `appLanguage` and the full-Element-tree rebuild walk in `app/lib/main.dart` with an
+      `InheritedWidget` / `LocalizationsDelegate` and proper pluralisation helpers.
