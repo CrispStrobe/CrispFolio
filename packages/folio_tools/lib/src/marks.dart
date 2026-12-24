@@ -31,7 +31,8 @@ const markModels = [
     language: 'he',
     licence: 'MIT',
     credit: 'Nakdimon 2.0.0 by Elazar Gershuni and Yuval Pinter, MIT, converted by cstr',
-    address: 'https://huggingface.co/cstr/nakdimon-GGUF/resolve/main/nakdimon-f16.gguf',
+    address:
+        'https://huggingface.co/cstr/nakdimon-GGUF/resolve/0d2ec27da3e5bf3d6d089677f47b925c7dcab85e/nakdimon-f16.gguf',
   ),
   MarkModel(
     id: 'marks-older-hebrew',

@@ -112,6 +112,9 @@ const germanTitles = {
   'Smith and Van Dyck': 'Smith und Van Dyck',
   'Tanzil, simple text with vowel signs': 'Tanzil, einfacher Text mit Vokalzeichen',
 
+  'Mishnah': 'Mischna',
+  "after the Kaufmann manuscript, with vowel points, edited by Dan Be'eri":
+      'nach der Handschrift Kaufmann, mit Vokalpunkten, herausgegeben von Dan Be’eri',
   // Lists of word forms
   'Latin word forms': 'Lateinische Wortformen',
   'Greek word forms': 'Griechische Wortformen',
@@ -126,7 +129,4 @@ const germanTitles = {
   'For finding dictionary forms': 'Zum Auffinden der Grundformen',
   'More word forms for finding dictionary forms, as of December 2026':
       'Weitere Wortformen zum Auffinden der Grundformen, Stand Dezember 2026',
-  'Mishnah': 'Mischna',
-  "after the Kaufmann manuscript, with vowel points, edited by Dan Be'eri":
-      'nach der Handschrift Kaufmann, mit Vokalpunkten, herausgegeben von Dan Be’eri',
 };
