@@ -67,8 +67,9 @@ Open tasks only.
     - **FD-3, with models** (commands done): Ichkil for Arabic and Nakdimon for modern Hebrew,
       through CrispEmbed. Words that FD-1 knows for certain stay as they are, which gives better
       results than the model alone: [docs/DESIGN.md](DESIGN.md#points-and-accents). The same
-      files run in Dart, so also in browsers and without the native library. Open, after `DIA-03`: the
-      published files with fixed addresses.
+      files run in Dart, so also in browsers and without the native library. The files for
+      Arabic and modern Hebrew are published and have fixed addresses. Open: the file for older
+      Hebrew.
     - **FD-4, in the app** (done): the app adds the marks to a whole text and shows them in
       place of the bare words, also word by word, with a switch; doubtful words are underlined, and a
       tap tells how sure they are, the other readings or the edition. The marks are layers of their
