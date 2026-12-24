@@ -110,7 +110,7 @@ class _ExportPageState extends State<ExportPage> {
   Widget build(BuildContext context) => PageFrame(
     title: tr('Save as a file'),
     children: [
-      Text(widget.info.title, style: Theme.of(context).textTheme.titleLarge),
+      Text(widget.info.shownTitle, style: Theme.of(context).textTheme.titleLarge),
       const SizedBox(height: 16),
       DropdownButtonFormField<String>(
         initialValue: _format,
@@ -128,7 +128,9 @@ class _ExportPageState extends State<ExportPage> {
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
           value: _beside.contains(p.id),
-          title: Text(Shelf.isMachine(p.id) ? tr('{0} (machine translation)', [p.title]) : p.title),
+          title: Text(
+            Shelf.isMachine(p.id) ? tr('{0} (machine translation)', [p.shownTitle]) : p.shownTitle,
+          ),
           subtitle: Text(p.licence.name),
           onChanged: (on) => setState(() => on! ? _beside.add(p.id) : _beside.remove(p.id)),
         ),
@@ -185,7 +187,7 @@ class _ExportPageState extends State<ExportPage> {
         tr(
           'Editions and licences are written at the end. {0}: '
           '{1}. Look at what it allows before you pass the file on.',
-          [widget.info.title, widget.info.licence.name],
+          [widget.info.shownTitle, widget.info.licence.name],
         ),
       ),
       if (_error case final e?) Message(e, icon: Icons.error_outline),

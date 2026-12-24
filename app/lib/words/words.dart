@@ -4,6 +4,7 @@ import 'package:folio_core/folio_core.dart' as core;
 
 import 'german.dart';
 import 'german_messages.dart';
+import 'german_titles.dart';
 
 /// The language of the app itself: `en` or `de`.
 String appLanguage = 'en';
@@ -29,7 +30,7 @@ final _place = RegExp(r'\{(\d)\}');
 /// app, or as it is if nobody has translated it.
 String trMessage(String english) {
   if (appLanguage != 'de') return english;
-  final whole = germanMessages[english] ?? german[english];
+  final whole = germanMessages[english] ?? german[english] ?? germanTitles[english];
   if (whole != null) return whole;
   for (final (pattern, places, text) in _patterns) {
     final m = pattern.firstMatch(english);
@@ -38,6 +39,15 @@ String trMessage(String english) {
     return text.replaceAllMapped(_place, (p) => values[int.parse(p[1]!)]!);
   }
   return english;
+}
+
+/// The title or edition of a work in the language of the app, if our catalogue
+/// describes it in English. The titles of other texts stay as they are.
+String trTitle(String title) => appLanguage == 'de' ? germanTitles[title] ?? title : title;
+
+extension ShownInfo on core.PackInfo {
+  String get shownTitle => trTitle(title);
+  String? get shownEdition => edition == null ? null : trTitle(edition!);
 }
 
 /// The messages with something in them, each as a pattern that finds it.

@@ -25,8 +25,9 @@ class _ViewBar extends StatelessWidget {
   /// Shows or hides the options, where there is no room for them all the time.
   final VoidCallback? onOptions;
 
-  static String nameOf(PackInfo info) =>
-      Shelf.isMachine(info.id) ? tr('{0} (machine translation)', [info.title]) : info.title;
+  static String nameOf(PackInfo info) => Shelf.isMachine(info.id)
+      ? tr('{0} (machine translation)', [info.shownTitle])
+      : info.shownTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -160,7 +161,7 @@ class _BesideChoice extends StatelessWidget {
           ListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(_ViewBar.nameOf(o)),
-            subtitle: o.edition == null ? null : Text(o.edition!),
+            subtitle: o.shownEdition == null ? null : Text(o.shownEdition!),
             onTap: () => Navigator.pop(context, o.id),
           ),
         ListTile(
@@ -226,10 +227,10 @@ class _OptionsBar extends StatelessWidget {
       ),
       final o? when !isLinked && progress == null => tr(
         'The words of {0} are not linked to this text yet.',
-        [o.info.title],
+        [o.info.shownTitle],
       ),
       final o? when !isLinked => tr('Linking the words of {0}: {1} %', [
-        o.info.title,
+        o.info.shownTitle,
         (progress! * 100).floor(),
       ]),
       _ => null,

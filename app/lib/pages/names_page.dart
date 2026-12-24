@@ -62,7 +62,7 @@ class _NamesPageState extends State<NamesPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(info.title, style: theme.titleMedium),
+                      Text(info.shownTitle, style: theme.titleMedium),
                       Text(
                         tr('A program found these names. Some are missing or of the wrong kind.'),
                         style: theme.bodySmall,

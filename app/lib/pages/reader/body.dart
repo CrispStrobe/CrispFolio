@@ -134,7 +134,7 @@ class _ReaderState extends State<_Reader> {
     if (pack != null && !dividedAlike(_pack, pack)) {
       shelf.beside.remove(_info.id);
       if (_info.references != 'bible') return _offerMatching(pack.info);
-      shelf.notices.say(tr('{0} contains none of these passages', [pack.info.title]));
+      shelf.notices.say(tr('{0} contains none of these passages', [pack.info.shownTitle]));
       return;
     }
     if (pack != null && Shelf.isMachine(pack.info.id)) _warn();
@@ -230,13 +230,13 @@ class _ReaderState extends State<_Reader> {
     final match = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(tr('{0} is divided differently', [other.title])),
+        title: Text(tr('{0} is divided differently', [other.shownTitle])),
         content: Text(
           tr(
             'Its passages do not correspond to those of {0}. If one is a translation of the '
             'other, the app can match the sentences and link the words. This takes some minutes for a '
             'long text.',
-            [_info.title],
+            [_info.shownTitle],
           ),
         ),
         actions: [
@@ -251,7 +251,7 @@ class _ReaderState extends State<_Reader> {
     if (match != true || !mounted) return;
     try {
       final made = await shelf.notices.during(
-        tr('Matching {0}. You can go on reading.', [other.title]),
+        tr('Matching {0}. You can go on reading.', [other.shownTitle]),
         shelf.linkWords(_info.id, other.id),
         progress: () => shelf.linking[(_info.id, other.id)],
       );
@@ -426,11 +426,11 @@ class _ReaderState extends State<_Reader> {
     );
     return Scaffold(
       appBar: AppBar(
-        title: Text(_info.title, overflow: TextOverflow.ellipsis),
+        title: Text(_info.shownTitle, overflow: TextOverflow.ellipsis),
         titleSpacing: 0,
         actions: [
           IconButton(
-            tooltip: tr('Search in {0}', [_info.title]),
+            tooltip: tr('Search in {0}', [_info.shownTitle]),
             icon: const Icon(Icons.search),
             onPressed: _search,
           ),

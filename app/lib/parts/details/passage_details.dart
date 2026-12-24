@@ -51,7 +51,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
 
   String get _quotation =>
       '${_pack.passageText(widget.detail.passage)}\n'
-      '(${shownRef(_ref, _pack.info.references)}, ${_pack.info.edition ?? _pack.info.title})';
+      '(${shownRef(_ref, _pack.info.references)}, ${_pack.info.shownEdition ?? _pack.info.shownTitle})';
 
   Future<void> _copy() async {
     final notices = ShelfScope.of(context).notices;

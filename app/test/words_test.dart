@@ -4,6 +4,7 @@ import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/main.dart';
 import 'package:crispfolio/words/german.dart';
 import 'package:crispfolio/words/german_messages.dart';
+import 'package:crispfolio/words/german_titles.dart';
 import 'package:crispfolio/words/words.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -86,6 +87,34 @@ void main() {
       ])
         if (!germanMessages.containsKey(text) && !names.contains(text)) text,
     ], isEmpty);
+  });
+
+  test('the works in the catalogue have their titles in German, and no others', () {
+    // Names of works and editions, and what is written in other languages.
+    const same = {
+      'Novum Testamentum Graece', 'Novum Testamentum Graece 1904', 'Biblia Hebraica', //
+      'Septuaginta', 'Open Scriptures Hebrew Lexicon', 'OdeNet, Offenes Deutsches Wordnet',
+      'Open English WordNet', 'Hebrew Old Testament Text Project', 'Ganjoor',
+      'al-Munqidh min al-ḍalāl', 'OpenITI 0505Ghazali.Munqidh.Shamela0009246',
+      'Berean Standard Bible', 'Lutherbibel', 'Revision von 1912, mit den Nummern von Strong',
+      'Elberfelder Bibel', 'Unrevidierte Fassung', 'Textbibel', 'King James Version',
+      'E. Kautzsch (Altes Testament), C. Weizsäcker (Neues Testament)', 'Clementina',
+      'Young’s Literal Translation', 'Douay-Rheims Bible', 'Biblia Sacra Vulgata',
+      'L. C. L. Brenton', 'La Sainte Bible', 'Louis Segond, 1910', 'La Santa Biblia',
+      'Reina-Valera 1909, con los números de Strong', 'الكتاب المقدس', 'کتاب مقدس',
+      'Old Persian Version', 'القرآن الكريم', 'The Meaning of the Glorious Koran', 'The Koran',
+      'Der edle Qur’an',
+    };
+    final told = {
+      for (final e in catalogue)
+        if (e.info() case final i) ...[i.title, ?i.edition],
+    };
+    expect(told.difference({...germanTitles.keys, ...same}), isEmpty, reason: 'without German');
+    expect({...germanTitles.keys, ...same}.difference(told), isEmpty, reason: 'no longer used');
+    appLanguage = 'de';
+    expect(trTitle('Latin dictionary'), 'Lateinisches Wörterbuch');
+    // Somebody's own text.
+    expect(trTitle('My notes, in French'), 'My notes, in French');
   });
 
   test('the packages still say what is translated', () {

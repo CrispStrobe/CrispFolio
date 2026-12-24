@@ -117,7 +117,7 @@ class _Found extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          '${shownRef(ref, info.references)}, ${info.title}',
+          '${shownRef(ref, info.references)}, ${info.shownTitle}',
           style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.tertiary),
         ),
         const SizedBox(height: 12),
@@ -172,7 +172,7 @@ class _Found extends StatelessWidget {
             onPressed: () => openReader(context, info.id, ref: result['start'] as String),
           ),
         ),
-        Credit('${info.edition ?? info.title}. ${info.attribution}'),
+        Credit('${info.shownEdition ?? info.shownTitle}. ${info.attribution}'),
       ],
     );
   }

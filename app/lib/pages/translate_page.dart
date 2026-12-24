@@ -189,7 +189,7 @@ class _TranslatePageState extends State<TranslatePage> {
     return PageFrame(
       title: tr('Machine translation'),
       children: [
-        Text(_pack.info.title, style: theme.titleLarge),
+        Text(_pack.info.shownTitle, style: theme.titleLarge),
         Message(
           tr(
             'A machine translation can be wrong in any place and still sound right. Use it to find '

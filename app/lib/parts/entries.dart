@@ -53,7 +53,7 @@ class _EntryState extends State<_Entry> {
             e['headword'] as String,
             style: readingStyle(context, info.language, shelf.textSize * 1.15),
           ),
-          Text(info.title, style: Theme.of(context).textTheme.bodySmall),
+          Text(info.shownTitle, style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 6),
           SelectableText(
             long && !_open ? '${text.substring(0, _cut(text, 380))} …' : text,

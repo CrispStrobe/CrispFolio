@@ -84,7 +84,7 @@ class _SearchPageState extends State<SearchPage> {
               if (_part(h.passage) == _within) h,
           ];
     return Scaffold(
-      appBar: AppBar(title: Text(info.title, overflow: TextOverflow.ellipsis)),
+      appBar: AppBar(title: Text(info.shownTitle, overflow: TextOverflow.ellipsis)),
       bottomNavigationBar: const StatusBar(),
       body: Align(
         alignment: Alignment.topCenter,

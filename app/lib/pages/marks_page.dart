@@ -83,7 +83,7 @@ class MarksPage extends StatelessWidget {
               icon: Icons.bookmarks_outlined,
             ),
           for (final some in byText.values) ...[
-            SectionTitle(some.first.title),
+            SectionTitle(trTitle(some.first.title)),
             if (!shelf.has(some.first.text))
               Message(tr('This text is not on this device any more. The notes stay.')),
             for (final m in some) _MarkTile(m),

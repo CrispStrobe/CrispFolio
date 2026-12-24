@@ -10,8 +10,7 @@ Open tasks only.
 3. **Big downloads on phones**: measure memory and time for `wlc` (84 MB
    source; a browser on a computer takes 20 seconds). If it is too much, publish finished
    packs for download.
-4. **App languages**: titles and editions in our catalogue are still English in the German app.
-   A third language needs a file like `app/lib/words/german.dart`.
+4. **App languages**: a third language needs files like those in `app/lib/words`.
 6. **Translations**: compare services and models on texts with a printed translation, with the
    checks for doubts as measure.
    Word documents: translate the text of footnotes as well.
