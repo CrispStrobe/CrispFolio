@@ -355,7 +355,7 @@ class Shelf extends ChangeNotifier
     speak();
   }
 
-  /// The effective UI language code (`en` or `de`).
+  /// The effective UI language code (`en`, `de`, or `fr`).
   String get activeLanguage => appLanguages.containsKey(language)
       ? language!
       : languageFor(WidgetsBinding.instance.platformDispatcher.locales);

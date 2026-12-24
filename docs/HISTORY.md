@@ -10,6 +10,15 @@ Completed plan items and lanes, newest first.
   or in Dart, also in browsers. Of the words of the Bible, 76.2 % are right instead of 71.8 %; of
   works by four Greek authors that were not learnt from, 96.9 % instead of 84.8 %. `mishnah` is a pointed
   Mishnah to learn from. Results are in [DESIGN.md](DESIGN.md#points-and-accents).
+- **App languages, French (`fr`)**: added French (`Français`) as the third UI language across
+  `app/lib/words/{french.dart,french_messages.dart,french_titles.dart}` (100 % parity for UI
+  strings, package error/status messages, catalogue titles, and grammatical terminology),
+  generalised `app/lib/words/words.dart` to table-driven language dispatch with French number
+  formatting (`\u202F` thousands separator, comma decimal), added French biblical book names,
+  reference formatting (`Jean 1,1–18`), and input aliases in `packages/folio_core/lib/src/refs.dart`,
+  included `shelf.activeLanguage` in offered catalogue dictionaries on `LibraryPage`, and extended
+  `words_test.dart`, `language_test.dart`, and `core_test.dart` to verify full German and French
+  parity.
 - **FD-5b, Arabic case endings in the app**: added persistent `Shelf.showCaseEndings` setting
   (`settings.json`), `Case endings` (`Kasusendungen`) `FilterChip` in the reader options bar for
   vocalised Arabic texts (leaving Persian/Urdu/Ottoman untouched via `hasCaseEndings`), wired

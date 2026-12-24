@@ -33,7 +33,7 @@ class LibraryPage extends StatelessWidget {
     final offered = [
       for (final e in catalogue)
         if (!shelf.has(e.info().id) &&
-            {'de', 'en', ...shelf.readers}.contains(explainsIn(e.info())))
+            {shelf.activeLanguage, 'de', 'en', ...shelf.readers}.contains(explainsIn(e.info())))
           e,
     ];
     return PageFrame(
