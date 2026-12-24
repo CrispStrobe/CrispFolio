@@ -184,11 +184,12 @@ Future<Json> _analyse(Library library, Json a) async {
   final fitting = [
     for (final m in analysisFor(info))
       if (wanted == null || m.id == wanted) m,
+    if (nameModelFor(info) case final m? when m.id == wanted) m,
   ];
   if (fitting.isEmpty) {
     throw UserError(
       'There is no such model for the language "${info.language}". Models: '
-      '${analysisModels.map((m) => '${m.id} (${m.language})').join(', ')}',
+      '${[...analysisModels, ...nameModels].map((m) => '${m.id} (${m.language})').join(', ')}',
     );
   }
   final models = library is ModelLibrary ? library as ModelLibrary : null;
@@ -196,11 +197,59 @@ Future<Json> _analyse(Library library, Json a) async {
   if (models == null || model == null) {
     throw UserError('Try first: folio get ${fitting.first.id} (${fitting.first.megabytes} MB)');
   }
-  if (pack.layerNames.contains('morph') && !isGuessed(info)) {
+  if (!model.names && pack.layerNames.contains('morph') && !isGuessed(info)) {
     throw UserError('People have analysed the words of "${info.id}" already');
   }
-  await library.store(await models.analyse(PackBuilder.from(pack).build(), model));
-  return {'text': info.id, 'words': pack.tokenCount, 'credit': model.credit};
+  final bytes = await models.analyse(PackBuilder.from(pack).build(), model);
+  await library.store(bytes);
+  return {
+    'text': info.id,
+    'words': pack.tokenCount,
+    if (model.names) 'names': namesIn(Pack.open(bytes)).fold<int>(0, (n, f) => n + f.tokens.length),
+    'credit': model.credit,
+  };
+}
+
+Future<Json> _names(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String), info = pack.info;
+  final kind = a['kind'] as String?, within = a['within'] as String?, limit = a['limit'] as int;
+  if (kind != null && !nameKinds.contains(kind)) {
+    throw UserError('Unknown kind "$kind": use ${nameKinds.join(', ')}');
+  }
+  if (pack.layer(nameLayer) == null) {
+    final model = nameModelFor(info);
+    final here = library is ModelLibrary && library.installedModels.contains(model?.id);
+    throw UserError(
+      model == null
+          ? 'There is no program yet that finds names in the language "${info.language}"'
+          : 'The names in "${info.id}" have not been looked for. Try: '
+                '${here ? '' : 'folio get ${model.id} (${model.megabytes} MB), then '}'
+                'folio analyse ${info.id} --model=${model.id}',
+    );
+  }
+  final found = namesIn(pack, kind: kind, passages: within == null ? null : _find(pack, within));
+  return {
+    'source': _source(info),
+    'note': 'A program found the names. Some are missing or of the wrong kind.',
+    if (!pack.layerNames.contains('lemma'))
+      'advice':
+          'The forms of a name stand apart, since the text has no dictionary forms. '
+          'Try: folio lemmas ${info.id}',
+    'names': [
+      for (final n in found.take(limit))
+        () {
+          final places = {for (final t in n.tokens) pack.refs[pack.passageOf(t)]};
+          return {
+            'name': n.name,
+            'kind': n.kind,
+            'count': n.tokens.length,
+            'places': places.take(3).toList(),
+            if (places.length > 3) 'more_places': true,
+          };
+        }(),
+    ],
+    if (found.length > limit) 'more': found.length - limit,
+  };
 }
 
 Future<Json> _meanings(Library library, Json a) async {

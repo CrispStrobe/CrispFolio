@@ -23,19 +23,23 @@ class TorchFile {
   static const mark = [0x50, 0x4B, 0x03, 0x04], _after = [0x50, 0x4B, 0x07, 0x08];
   static const _unknown = FormatException('The model is not a file of PyTorch of the usual kind');
 
-  /// The matrices, in the order in which their numbers follow.
+  /// The matrices, in the order in which their numbers follow. Those of whole
+  /// numbers, such as a list of places, are left out: no model needs them.
   Future<List<TorchMatrix>> matrices() async {
     if (!(await _name()).endsWith('/data.pkl')) throw _unknown;
     final list = await _input.until(_after);
     await _input.skip(12);
     final out = _Pickle(list).matrices();
-    for (final m in out) {
+    for (final (m, width) in out) {
       // Two matrices may have the same numbers.
-      final size = m.shape.fold(4, (a, b) => a * b);
+      final size = m.shape.fold(width, (a, b) => a * b);
       if ((_sizes[m.part] ??= size) != size) throw _unknown;
     }
     // The archive has the parts by the letters of their names: 0, 1, 10, 100, 101.
-    return out..sort((a, b) => a.part.compareTo(b.part));
+    return [
+      for (final (m, width) in out)
+        if (width == 4) m,
+    ]..sort((a, b) => a.part.compareTo(b.part));
   }
 
   /// Goes on to the numbers of [matrix]. Those before it are left out.
@@ -112,7 +116,8 @@ class _Pickle {
 
   static const _unknown = TorchFile._unknown;
 
-  List<TorchMatrix> matrices() {
+  /// The matrices, and how many bytes each number of them has.
+  List<(TorchMatrix, int)> matrices() {
     final Object? all;
     try {
       all = _run();
@@ -124,8 +129,8 @@ class _Pickle {
     if (all is! Map) throw _unknown;
     return [
       for (final MapEntry(:key, :value) in all.entries)
-        if (value case (:final String part, :final List<int> shape))
-          (name: key as String, shape: shape, part: part)
+        if (value case (:final String part, :final List<int> shape, :final int width))
+          ((name: key as String, shape: shape, part: part), width)
         else
           throw _unknown,
     ];
@@ -207,9 +212,12 @@ class _Pickle {
       if (steps[i] != all && shape[i] != 1) throw _unknown;
       all *= shape[i];
     }
-    // Others are not needed, such as the numbers of places.
-    if (kind.$1 != 'torch.FloatStorage') throw FormatException('Unsupported numbers: ${kind.$1}');
+    final width = switch (kind.$1) {
+      'torch.FloatStorage' => 4,
+      'torch.LongStorage' => 8,
+      final other => throw FormatException('Unsupported numbers: $other'),
+    };
     if (given[1] != 0 || count != all) throw _unknown;
-    return (part: part, shape: shape);
+    return (part: part, shape: shape, width: width);
   }
 }

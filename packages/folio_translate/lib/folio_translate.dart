@@ -9,5 +9,6 @@ export 'src/gguf.dart' show GgufFile;
 export 'src/hebrew.dart';
 export 'src/meaning.dart';
 export 'src/marian.dart' show MarianModel, Rendering;
+export 'src/name_tagger.dart';
 export 'src/translator.dart';
 export 'src/word_matcher.dart';

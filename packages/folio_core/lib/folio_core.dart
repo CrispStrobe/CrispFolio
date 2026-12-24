@@ -12,6 +12,7 @@ export 'src/links.dart';
 export 'src/marks.dart';
 export 'src/match_texts.dart';
 export 'src/morphology.dart';
+export 'src/names.dart';
 export 'src/numbering.dart';
 export 'src/pack.dart';
 export 'src/query.dart';

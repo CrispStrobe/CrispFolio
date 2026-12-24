@@ -97,6 +97,21 @@ class FakeModels implements ModelStore, Translator, Encoder {
   ) async {
     onProgress(0.5);
     final work = TextAnalysis(text, model.credit), count = work.text.tokenCount;
+    if (model.names) {
+      final words = work.text.layer('text')!;
+      return work.build([
+        {
+          nameLayer: [
+            for (var t = 0; t < count; t++)
+              switch (words.value(t)) {
+                'Παῦλος' => 'person',
+                'Ἀθήνας' => 'place',
+                _ => '',
+              },
+          ],
+        },
+      ]);
+    }
     return work.build([
       {
         'lemma': List.filled(count, 'arma'),

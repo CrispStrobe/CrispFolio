@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:folio_analysis/folio_analysis.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_translate/folio_translate.dart' show GgufFile, HebrewModel;
+import 'package:folio_translate/folio_translate.dart' show GgufFile, HebrewModel, NameTagger;
 
 import 'lemmas.dart';
 import 'models.dart';
@@ -106,6 +106,28 @@ const analysisModels = [
   ),
 ];
 
+/// Models that find the names of persons, places and peoples.
+const nameModels = [
+  AnalysisModel(
+    id: 'names-grc',
+    title: 'Names of persons, places and peoples in Ancient Greek; slow',
+    megabytes: 1110,
+    language: 'grc',
+    licence: 'MIT',
+    credit: 'grc-ner-xlmr by Ugarit (Chiara Palladino and Tariq Yousef), MIT',
+    address: '$_spacy/UGARIT/grc-ner-xlmr/resolve/8a538339b620c0f5c10942c7a63d7fbdf32a2cd7',
+    convert: true,
+    weights: 'pytorch_model.bin',
+    pieces: 'sentencepiece.bpe.model',
+    script: 'Greek',
+    names: true,
+  ),
+];
+
+/// The model that finds names in the language of [text], if there is one.
+AnalysisModel? nameModelFor(PackInfo text) =>
+    nameModels.where((m) => m.language == text.language.split('-').first).firstOrNull;
+
 /// The models that analyse words of the language of [text], the best first.
 List<AnalysisModel> analysisFor(PackInfo text) {
   final own = text.language.split('-').first, language = own == 'hbo' ? 'he' : own;
@@ -120,9 +142,11 @@ const _by = 'A program analysed the words: ';
 /// Whether [text] has dictionary forms that people have checked.
 bool hasCheckedLemmas(Pack text) => text.layerNames.contains('lemma') && !isGuessed(text.info);
 
-/// Whether [model] analysed the words of [text].
+const _namesBy = 'A program found the names: ';
+
+/// Whether [model] analysed the words of [text], or found its names.
 bool isAnalysedBy(PackInfo text, LocalModel model) =>
-    text.notes.any((n) => n.startsWith('$_by${model.credit}'));
+    text.notes.any((n) => [_by, _namesBy].any((by) => n.startsWith('$by${model.credit}')));
 
 /// Whether a program made the dictionary forms of a text.
 bool isGuessed(PackInfo text) => text.notes.any((n) => n == lemmaNote || n.startsWith(_by));
@@ -276,6 +300,13 @@ class TextAnalysis {
   /// Analyses the words [from]..[to] in small steps. Tells the share that is
   /// done, and the result at the end.
   Iterable<(double, AnalysedPart?)> run(Uint8List model, int from, int to) sync* {
+    if (String.fromCharCodes(model.take(4)) == 'GGUF') {
+      final file = GgufFile(model);
+      if (NameTagger.fits(file)) {
+        yield* _findNames(NameTagger(file), from, to);
+        return;
+      }
+    }
     final out = <String, List<String>>{
       for (final l in ['lemma', 'pos', 'morph', 'head', 'relation']) l: List.filled(to - from, ''),
     };
@@ -326,6 +357,66 @@ class TextAnalysis {
     yield (1, out);
   }
 
+  static final _capital = RegExp(r'^\P{L}*[\p{Lu}\p{Lt}]', unicode: true);
+
+  /// Whether names can be told by their capitals: where some words have them, but
+  /// not most, as in inscriptions.
+  late final bool _capitals = () {
+    final words = text.layer('text')!, count = text.tokenCount;
+    final some = [
+      for (var t = 0; t < count; t++)
+        if (_capital.hasMatch(words.value(t))) t,
+    ].length;
+    return some * 300 > count && some * 3 < count;
+  }();
+
+  /// Words that people have found not to be names.
+  late final bool Function(int token) _noName = () {
+    final lemmas = hasCheckedLemmas(text) ? text.layer('lemma')! : null;
+    if (lemmas == null ||
+        !Iterable<int>.generate(text.tokenCount).any((t) => _capital.hasMatch(lemmas.value(t)))) {
+      return (_) => false;
+    }
+    return (int t) => lemmas.value(t).isNotEmpty && !_capital.hasMatch(lemmas.value(t));
+  }();
+
+  /// Reads sentence by sentence. In editions that write names with a capital, a
+  /// sentence without any has no names, and most of the text need not be read.
+  Iterable<(double, AnalysedPart?)> _findNames(NameTagger tagger, int from, int to) sync* {
+    yield (0, null);
+    final words = text.layer('text')!, after = text.layer('after')!;
+    final out = List.filled(to - from, '');
+    bool possible(int t) => !_capitals || _capital.hasMatch(words.value(t)) && !_noName(t);
+    for (var at = from; at < to;) {
+      final first = at, given = <String>[], tokens = <int>[];
+      var wanted = false;
+      while (at < to) {
+        final sign = droppedVowel(text.info.language, words.value(at), after.value(at));
+        given.add('${words.value(at)}$sign');
+        tokens.add(at);
+        wanted |= possible(at);
+        final gap = after.value(at).substring(sign.length);
+        final signs = gap.replaceAll(RegExp(r'\s+'), '');
+        if (signs.isNotEmpty) {
+          given.add(signs);
+          tokens.add(-1);
+        }
+        at++;
+        if (_end.hasMatch(gap) || _starts.contains(at) || given.length >= 500) break;
+      }
+      if (!wanted) continue;
+      List<String>? found;
+      for (final step in tagger.steps(given)) {
+        found = step;
+        yield ((first - from) / (to - from), null);
+      }
+      for (final (i, kind) in found!.indexed) {
+        if (tokens[i] >= 0 && possible(tokens[i])) out[tokens[i] - from] = kind;
+      }
+    }
+    yield (1, {nameLayer: out});
+  }
+
   /// Whether the text is Latin that tells v from u. LatinCy writes only u.
   bool _writesV() =>
       text.info.language.startsWith('la') &&
@@ -336,7 +427,19 @@ class TextAnalysis {
   /// The text with the new layers from [parts] in their order.
   Uint8List build(List<AnalysedPart> parts) {
     List<String> layer(String name) => [for (final p in parts) ...p[name]!];
-    final info = text.info, note = '$_by$credit. Expect errors, most of all in the syntax.';
+    final info = text.info;
+    if (parts.every((p) => p.containsKey(nameLayer))) {
+      final pack = PackBuilder.from(
+        text,
+        info: info.withNotes([
+          for (final n in info.notes)
+            if (!n.startsWith(_namesBy)) n,
+          '$_namesBy$credit. Expect errors.',
+        ]),
+      );
+      return (pack..layer(nameLayer, layer(nameLayer))).build();
+    }
+    final note = '$_by$credit. Expect errors, most of all in the syntax.';
     final pack = PackBuilder.from(
       text,
       info: info.withNotes([

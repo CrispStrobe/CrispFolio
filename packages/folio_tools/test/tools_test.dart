@@ -177,12 +177,65 @@ void main() {
             'meanings',
             'prepare',
             'meaning',
+            'names',
           }.contains(c.name),
     )) {
       final result = await c(library, arguments[c.name]!);
       expect(jsonEncode(result), isNotEmpty);
       expect(c.show(result), isNotEmpty, reason: c.name);
     }
+  });
+
+  test('names are listed by their dictionary forms', () async {
+    final text = PackBuilder(info('acts', 'grc', 'bible'));
+    final lemmas = <String>[], kinds = <String>[];
+    String? last;
+    for (final (ref, word, lemma, kind) in [
+      ('ACT.1.1', 'Παῦλος', 'Παῦλος', 'person'),
+      ('ACT.1.1', 'εἰς', 'εἰς', ''),
+      ('ACT.1.1', 'Ῥώμην', 'ῥώμη', 'place'),
+      ('ACT.1.2', 'Παύλου', 'Παῦλος', 'person'),
+      ('ACT.2.1', 'Ἰουδαῖοι', 'Ἰουδαῖος', 'people'),
+    ]) {
+      if (last != ref) text.passage(last = ref);
+      text.token(word);
+      lemmas.add(lemma);
+      kinds.add(kind);
+    }
+    final before = Pack.open((text..layer('lemma', lemmas)).build());
+    final after = Pack.open((PackBuilder.from(before)..layer(nameLayer, kinds)).build());
+    final command = commands.singleWhere((c) => c.name == 'names');
+    Future<List<Object?>> list(Json more) async => [
+      for (final n
+          in (await command(MemoryLibrary([after]), {'text': 'acts', ...more}))['names'] as List)
+        [
+          for (final k in ['name', 'kind', 'count']) (n as Json)[k],
+        ].join(' '),
+    ];
+    expect(await list({}), ['Παῦλος person 2', 'Ῥώμη place 1', 'Ἰουδαῖος people 1']);
+    expect(await list({'kind': 'place'}), ['Ῥώμη place 1']);
+    expect(await list({'within': 'ACT 1:2'}), ['Παῦλος person 1']);
+    final all = await command(MemoryLibrary([after]), {'text': 'acts', 'limit': 1});
+    expect(all['more'], 2);
+    expect(command.show(all), contains('Παῦλος  (person)  ACT.1.1; ACT.1.2'));
+
+    Future<void> refused(Library library, Json asked, String says) => expectLater(
+      command(library, asked),
+      throwsA(isA<UserError>().having((e) => e.message, 'message', contains(says))),
+    );
+    await refused(MemoryLibrary([after]), {'text': 'acts', 'kind': 'river'}, 'person, place');
+    await refused(MemoryLibrary([before]), {'text': 'acts'}, 'folio get names-grc');
+    expect(all.containsKey('advice'), isFalse);
+    final bare = PackBuilder(info('acts', 'grc', 'bible'))..passage('ACT.1.1');
+    bare.token('Παύλου');
+    final forms = await command(
+      MemoryLibrary([
+        Pack.open((bare..layer(nameLayer, ['person'])).build()),
+      ]),
+      {'text': 'acts'},
+    );
+    expect(command.show(forms), contains('folio lemmas acts'));
+    await refused(_library, {'text': 'comm'}, 'no program yet');
   });
 
   test('a passage stands with its translation, sentence by sentence', () async {

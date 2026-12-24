@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -7,6 +8,7 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:test/test.dart';
 
 import '../../folio_translate/test/tiny_bert.dart';
+import '../../folio_translate/test/tiny_roberta.dart';
 
 PackInfo _info(String language, [String references = 'plain']) => PackInfo(
   id: 'x',
@@ -152,6 +154,80 @@ void main() {
         if (relation.isNotEmpty) expect(relation == 'root', head.isEmpty);
       }
     }
+  });
+
+  group('names', () {
+    late Uint8List model;
+    // This model takes every word for a place.
+    setUpAll(
+      () async => model = await convertRoberta(
+        robertaAsTorch(
+          more: {
+            'classifier.weight': [3, tinySize],
+            'classifier.bias': [3],
+          },
+        ),
+        labels: ['B-LOC', 'I-LOC', 'I-LOC'],
+      ),
+    );
+    List<String> found(Uint8List text) {
+      final work = TextAnalysis(text, 'A program');
+      final last = work.run(model, 0, work.text.tokenCount).last;
+      expect(last.$1, 1);
+      final pack = Pack.open(work.build([last.$2!]));
+      return [
+        for (var t = 0; t < pack.tokenCount; t++)
+          if (pack.layer(nameLayer)!.value(t) == 'place') pack.layer('text')!.value(t),
+      ];
+    }
+
+    Uint8List plain(String text) => importPlain(text, _info('grc')).pack.build();
+
+    test('are looked for where words have capitals', () {
+      expect(nameModelFor(_info('grc'))!.id, 'names-grc');
+      expect(nameModelFor(_info('la')), isNull);
+      expect(found(plain('ὁ δὲ Σωκράτης ἦλθεν εἰς Ἀθήνας. ὁ δὲ λόγος ἦν.')), [
+        'Σωκράτης',
+        'Ἀθήνας',
+      ]);
+      // Without any, or with nothing else, capitals say nothing.
+      expect(found(plain('ὁ λόγος ἦν.')), ['ὁ', 'λόγος', 'ἦν']);
+      expect(found(plain('Ο ΛΟΓΟΣ ΗΝ.')), ['Ο', 'ΛΟΓΟΣ', 'ΗΝ']);
+    });
+
+    test('are not words that people have given a small dictionary form', () {
+      final text = PackBuilder(_info('grc'))..passage('1');
+      final lemmas = <String>[];
+      for (final (word, lemma) in [
+        ('Ἐν', 'ἐν'), ('ἀρχῇ', 'ἀρχή'), ('ἦν', 'εἰμί'), ('ὁ', 'ὁ'), ('Παῦλος', 'Παῦλος'), //
+        ('καὶ', 'καί'), ('ὁ', 'ὁ'),
+      ]) {
+        text.token(word);
+        lemmas.add(lemma);
+      }
+      expect(found((text..layer('lemma', lemmas)).build()), ['Παῦλος']);
+    });
+
+    test('are added to everything else, and only once', () {
+      final text = PackBuilder(_info('grc').withNotes(['By hand']))..passage('1');
+      for (final w in ['ὁ', 'δὲ', 'Παῦλος', 'ἦν']) {
+        text.token(w);
+      }
+      text.layer('morph', ['a', 'b', 'c', 'd']);
+      var bytes = text.build();
+      for (var i = 0; i < 2; i++) {
+        final work = TextAnalysis(bytes, 'grc-ner, MIT');
+        bytes = work.build([work.run(model, 0, 2).last.$2!, work.run(model, 2, 4).last.$2!]);
+      }
+      final pack = Pack.open(bytes);
+      expect(pack.info.notes, [
+        'By hand',
+        'A program found the names: grc-ner, MIT. Expect errors.',
+      ]);
+      expect(isGuessed(pack.info), isFalse);
+      expect(pack.layer('morph')!.value(1), 'b');
+      expect(Query.parse('name:place').run(pack).single.spans, [(start: 2, end: 3)]);
+    });
   });
 
   test('every pack made beforehand lies under its id', () {

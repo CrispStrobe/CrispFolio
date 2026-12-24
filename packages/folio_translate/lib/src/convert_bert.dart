@@ -15,8 +15,13 @@ import 'torch_file.dart';
 /// (`tokenizer.json`), or for XLM-RoBERTa in [pieces]
 /// (`sentencepiece.bpe.model`). Of a model with more, only the first [layers] are taken.
 ///
+/// With [script], such as `Greek`, pieces with letters of other scripts are left out.
+/// XLM-RoBERTa knows a hundred languages, and their pieces are two thirds of its
+/// size. Text in this script is read as before.
+///
 /// Names and settings are those of CrispEmbed's `convert-bert-to-gguf.py`. The
-/// parts of a model for word analysis (see `HebrewModel`) keep their own names.
+/// parts of a model for word analysis (see `HebrewModel`) or names (see
+/// `NameTagger`) keep their own names.
 Future<void> convertBert({
   required String config,
   String? tokenizer,
@@ -25,6 +30,7 @@ Future<void> convertBert({
   required Future<void> Function(Uint8List part) write,
   String name = 'bert',
   int? layers,
+  String? script,
   void Function(double done)? onProgress,
 }) async {
   final settings = jsonDecode(config) as Map<String, Object?>;
@@ -55,8 +61,18 @@ Future<void> convertBert({
     ..whole('bert.context_length', number('max_position_embeddings') - unused)
     ..whole('bert.pooling_type', 1)
     ..yes('bert.normalize_embeddings', true);
+  final labels = settings['id2label'];
+  if ('${settings['architectures']}'.contains('ForTokenClassification') && labels is Map) {
+    out
+      ..whole('ner.num_labels', labels.length)
+      ..list('ner.labels', 8, [
+        for (var i = 0; i < labels.length; i++) '${labels['$i']}',
+      ], out.string);
+  }
+  // The rows of the pieces that are wanted, or null for all.
+  List<int>? kept;
   if (pieces != null) {
-    _sentencePieces(out, pieces, number('vocab_size'));
+    kept = _sentencePieces(out, pieces, number('vocab_size'), script);
   } else {
     _tokenizer(out, jsonDecode(tokenizer!) as Map<String, Object?>);
   }
@@ -74,7 +90,9 @@ Future<void> convertBert({
       final rows = before.isEmpty ? 1 : before.first - (name == _places ? unused : 0);
       matrices.add((
         name: name,
-        shape: before.isEmpty ? m.shape : [rows, last],
+        shape: before.isEmpty
+            ? m.shape
+            : [if (name == _pieces) kept?.length ?? rows else rows, last],
         type: small ? 0 : 8,
         at: i,
       ));
@@ -96,14 +114,37 @@ Future<void> convertBert({
     var done = 0;
     for (final m in matrices) {
       await open(m.at);
-      final rows = m.shape.length == 1 ? 1 : m.shape.first, columns = m.shape.last;
+      final chosen = m.name == _pieces ? kept : null;
+      final rows = chosen != null
+          ? number('vocab_size')
+          : m.shape.length == 1
+          ? 1
+          : m.shape.first;
+      final columns = m.shape.last;
+      var next = 0;
       if (m.name == _places) await input.skip(unused * columns * 4);
       final filled = shapeOf(m.shape, m.type), wide = filled.last;
       // About a megabyte at a time, to spare memory.
       final most = max(1, (1 << 18) ~/ columns);
       for (var r = 0; r < rows; r += most) {
-        final count = min(rows - r, most);
-        var numbers = floatsOf(await input.take(count * columns * 4));
+        final read = min(rows - r, most);
+        var count = read, numbers = floatsOf(await input.take(read * columns * 4));
+        if (chosen != null) {
+          final from = next;
+          while (next < chosen.length && chosen[next] < r + read) {
+            next++;
+          }
+          final some = Float32List((count = next - from) * columns);
+          for (var i = 0; i < count; i++) {
+            some.setRange(
+              i * columns,
+              (i + 1) * columns,
+              numbers,
+              (chosen[from + i] - r) * columns,
+            );
+          }
+          numbers = some;
+        }
         if (wide != columns) {
           final all = Float32List(count * wide);
           for (var i = 0; i < count; i++) {
@@ -112,7 +153,7 @@ Future<void> convertBert({
           numbers = all;
         }
         await write(m.type == 8 ? eightBits(numbers) : Uint8List.sublistView(numbers));
-        onProgress?.call((done += count * columns) / total);
+        onProgress?.call((done += read * columns) / total);
       }
       final gap = alignedSize(m.type, filled) - sizeOf(m.type, filled);
       if (gap > 0) await write(Uint8List(gap));
@@ -160,24 +201,40 @@ Future<_Contents> _contents(ByteInput input) async {
 }
 
 /// The pieces of XLM-RoBERTa, which has its own marks at the start and the end.
-void _sentencePieces(GgufWriter out, Uint8List file, int count) {
+/// Returns the numbers of those without letters of other scripts than [script],
+/// if one is wanted.
+List<int>? _sentencePieces(GgufWriter out, Uint8List file, int count, String? script) {
   final model = readPieces(file);
   const marks = ['<s>', '<pad>', '</s>', '<unk>'];
   if (count != model.pieces.length + 2 || model.pieces.take(3).join() != '<unk><s></s>') {
     throw const FormatException('This model cuts text in a way that is not supported');
   }
+  final tokens = [...marks, ...model.pieces.skip(3), '<mask>'];
+  final scores = [0.0, 0.0, 0.0, 0.0, ...model.scores.skip(3), 0.0];
+  final types = [3, 3, 3, 2, ...model.types.skip(3), 3];
+  List<int>? kept;
+  if (script != null) {
+    // Signs belong to no script, also those that count as letters, as in `δʼ`.
+    final wanted = RegExp(
+      '^[\\p{Script=$script}\\p{Script=Common}\\p{Script=Inherited}]*\$',
+      unicode: true,
+    );
+    kept = [
+      for (final (i, t) in tokens.indexed)
+        if (types[i] != 1 || wanted.hasMatch(t)) i,
+    ];
+  }
+  List<T> of<T>(List<T> all) => kept == null ? all : [for (final i in kept) all[i]];
   out
     ..text('tokenizer.ggml.model', 't5')
-    ..list('tokenizer.ggml.tokens', 8, [...marks, ...model.pieces.skip(3), '<mask>'], out.string)
-    ..list('tokenizer.ggml.scores', 6, [
-      0.0, 0.0, 0.0, 0.0, //
-      ...model.scores.skip(3), 0.0,
-    ], out.f32)
-    ..list('tokenizer.ggml.token_type', 5, [3, 3, 3, 2, ...model.types.skip(3), 3], out.u32)
+    ..list('tokenizer.ggml.tokens', 8, of(tokens), out.string)
+    ..list('tokenizer.ggml.scores', 6, of(scores), out.f32)
+    ..list('tokenizer.ggml.token_type', 5, of(types), out.u32)
     ..raw('tokenizer.ggml.precompiled_charsmap', model.map);
   for (final (i, name) in ['bos', 'padding', 'eos', 'unknown'].indexed) {
     out.whole('tokenizer.ggml.${name}_token_id', i);
   }
+  return kept;
 }
 
 /// Describes how the model cuts text, from its `tokenizer.json`.
@@ -260,7 +317,7 @@ void _bytePairs(GgufWriter out, Map<String, Object?> json, Map<String, Object?> 
   ], out.string);
 }
 
-const _places = 'position_embd.weight';
+const _places = 'position_embd.weight', _pieces = 'token_embd.weight';
 const _outside = {
   'embeddings.word_embeddings.weight': 'token_embd.weight',
   'embeddings.position_embeddings.weight': _places,

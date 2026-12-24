@@ -139,6 +139,11 @@ terms of their own and are not used. The readings are asked for when a reader wa
 - FuD exchanges TEI and TSV, so the TEI importer covers it.
 - Transcribo's XML is not documented. No published TEI schema was found.
 
+## Names in Greek
+
+`UGARIT/grc-ner-xlmr` by Chiara Palladino and Tariq Yousef is under the MIT licence. It is loaded
+from its own page when a reader wants it and converted on the device; we keep no copy.
+
 ## greCy
 
 The pipelines (Jacobo Myerston) are under the MIT licence, and so are our copies on the site,

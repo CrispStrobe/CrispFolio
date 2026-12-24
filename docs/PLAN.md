@@ -35,10 +35,8 @@ Open tasks only.
     checking against test texts): Logion BERT (MIT), SPhilBERTa, GreTa, SHLM-GRC-EN
     and Stanford Stanza GRC (Apache-2.0), the Dilemma lemmatizer (MIT, 4.2M
     parameters, ONNX) and Morpheus/ikelos (MPL-2.0).
-    - **Names in Greek**: `UGARIT/grc-ner-xlmr` (MIT) marks persons, places and
-      peoples; its authors report F1 of 93, 82 and 90 %. Our engine reads its kind of
-      model already. It needs the layer that names the classes, a place to store them,
-      and a list and search of the names in the app.
+    - **Names in Latin and other languages**: `NameTagger` reads any RoBERTa or
+      XLM-RoBERTa model that names classes. Look for one with an open licence.
     - **Greek with Portuguese**: `UGARIT/grc-por-alignment-v3` is trained for this pair,
       but states no licence. Ask its authors.
     - **Links for modern languages**: awesome-align (mBERT) was about as good as our own

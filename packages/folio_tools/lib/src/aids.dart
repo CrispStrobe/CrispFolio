@@ -13,6 +13,7 @@ enum AidKind {
   edition('Analysis from another edition'),
   analysis('Word classes, forms and syntax'),
   words('Dictionary forms'),
+  names('Persons, places and peoples'),
   meanings('Meanings at each place'),
   marks('Vowel points and accents'),
   translation('Printed translations'),
@@ -115,6 +116,7 @@ List<Aid> aidsFor(
     for (final m in analysisFor(text))
       if (fitsHere(m)) Aid._(AidKind.analysis, model: m),
     if (formsFor(text) case final forms?) Aid._(AidKind.words, entry: forms),
+    if (nameModelFor(text) case final m? when fitsHere(m)) Aid._(AidKind.names, model: m),
     if (meaningsFor(text, readers: readers) case final entry?)
       Aid._(AidKind.meanings, entry: entry),
     if (marksFrom(text) case final entry?) Aid._(AidKind.marks, entry: entry),

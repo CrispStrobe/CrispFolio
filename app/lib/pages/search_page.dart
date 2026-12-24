@@ -5,6 +5,7 @@ import '../parts/hits.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'names_page.dart';
 import 'statistics_page.dart';
 
 /// Searches one text.
@@ -234,6 +235,16 @@ class _Help extends StatelessWidget {
               Navigator.of(context)
                   .push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: pack))),
         ),
+        if (layers.contains(nameLayer))
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.place_outlined),
+            title: Text(tr('Names')),
+            subtitle: Text(tr('Persons, places and peoples in this text.')),
+            onTap: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => NamesPage(pack: pack))),
+          ),
         const Divider(),
         for (final (query, meaning) in examples)
           ListTile(
