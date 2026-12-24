@@ -31,7 +31,7 @@ Future<Json> _marks(Library library, Json a) async {
     throw UserError('Unknown value "$accents" for accents: use yes or no');
   }
   final caseEndings = _wantsCaseEndings(a);
-  final stripCase = !caseEndings && familyOf(language) == 'arabic';
+  final stripCase = !caseEndings && hasCaseEndings(language);
   String formatWord(String text) => stripCase ? withoutArabicCaseEndings(text) : text;
   final wanted = markSources(
     library,
@@ -285,7 +285,7 @@ Json _wordByWord(
         'words': [
           for (final u in interlinear(pack, p, translation))
             {
-              'text': !caseEndings && familyOf(pack.info.language) == 'arabic'
+              'text': !caseEndings && hasCaseEndings(pack.info.language)
                   ? markedText(pack, u.from, u.to, marks: false, caseEndings: false).trimRight()
                   : u.text(pack),
               if (marks)

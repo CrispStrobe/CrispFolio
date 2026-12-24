@@ -78,7 +78,7 @@ Uint8List exportText(
   List<List<String>> wordsIn(List<InterlinearUnit> units) => [
     for (final u in units)
       [
-        marks || (!caseEndings && familyOf(pack.info.language) == 'arabic')
+        marks || (!caseEndings && hasCaseEndings(pack.info.language))
             ? markedText(pack, u.from, u.to, marks: marks, caseEndings: caseEndings).trim()
             : u.text(pack).trim(),
         u.transliteration(pack, marks: marks, caseEndings: caseEndings) ?? '',

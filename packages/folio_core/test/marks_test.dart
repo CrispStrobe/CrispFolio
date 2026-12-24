@@ -350,6 +350,27 @@ void main() {
       },
     );
 
+    test('the final i that links Persian words is no case ending', () {
+      final pack = Pack.open(
+        (PackBuilder(
+                PackInfo(
+                  id: 'p',
+                  title: 'p',
+                  language: 'fa',
+                  licence: Licence.parse('CC0-1.0'),
+                  attribution: 'x',
+                  source: 'none',
+                ),
+              )
+              ..passage('1')
+              ..token('کِتابِ', after: ' ')
+              ..token('مَن'))
+            .build(),
+      );
+      expect(shownWord(pack, 0, caseEndings: false), pack.layer('text')!.value(0));
+      expect(transliterate('کِتابِ', 'fa', caseEndings: false), transliterate('کِتابِ', 'fa'));
+    });
+
     test('transliterate supports caseEndings: false for Arabic', () {
       expect(transliterate('الْحَمْدُ', 'ar'), 'al-ḥamdu');
       expect(transliterate('الْحَمْدُ', 'ar', caseEndings: false), 'al-ḥamd');

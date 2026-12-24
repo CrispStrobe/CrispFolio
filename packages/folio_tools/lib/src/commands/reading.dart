@@ -45,7 +45,7 @@ Future<Json> _read(Library library, Json a) async {
         {
           'ref': pack.refs[p],
           'page': ?_page(pack, p),
-          'text': !caseEndings && familyOf(pack.info.language) == 'arabic'
+          'text': !caseEndings && hasCaseEndings(pack.info.language)
               ? '${pack.lead(p)}${markedText(pack, pack.start(p), pack.end(p), marks: false, caseEndings: false)}'
                     .trim()
               : pack.passageText(p),

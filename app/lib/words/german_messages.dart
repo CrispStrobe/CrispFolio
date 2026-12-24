@@ -286,7 +286,8 @@ const germanMessages = {
   'Malformed IIIF manifest JSON: {0}': 'Das IIIF-Manifest ist kein gültiges JSON: {0}',
   'IIIF manifest root must be a JSON object': 'Das IIIF-Manifest muss ein JSON-Objekt sein',
   'IIIF v2 sequence has no canvases': 'Die IIIF-v2-Sequenz enthält keine Seiten',
-  'Not an IIIF Presentation v2 or v3 manifest': 'Das ist kein IIIF-Presentation-Manifest (v2 oder v3)',
+  'Not an IIIF Presentation v2 or v3 manifest':
+      'Das ist kein IIIF-Presentation-Manifest (v2 oder v3)',
   'Empty table': 'Die Tabelle ist leer',
   'The table has no column "{0}"': 'Die Tabelle hat keine Spalte „{0}“',
   'Not a MACULA table': 'Das ist keine Tabelle von MACULA',

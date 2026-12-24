@@ -7,16 +7,17 @@ import 'unicode.dart';
 /// that of the Deutsche Morgenländische Gesellschaft. Arabic without vowel
 /// signs gives only its consonants and long vowels. When [caseEndings] is false
 /// for Arabic, final case and mood vowels are left out.
-String? transliterate(String text, String language, {bool caseEndings = true}) =>
-    switch (familyOf(language)) {
-      'greek' when language != 'cop' => _greek(text),
-      'arabic' => () {
-        final persian = const {'fa', 'fas', 'per'}.contains(language);
-        final input = !caseEndings && !persian ? withoutArabicCaseEndings(text) : text;
-        return _arabic(input, persian: persian);
-      }(),
-      _ => null,
-    };
+String? transliterate(String text, String language, {bool caseEndings = true}) => switch (familyOf(
+  language,
+)) {
+  'greek' when language != 'cop' => _greek(text),
+  'arabic' => () {
+    final persian = const {'fa', 'fas', 'per'}.contains(language);
+    final input = !caseEndings && hasCaseEndings(language) ? withoutArabicCaseEndings(text) : text;
+    return _arabic(input, persian: persian);
+  }(),
+  _ => null,
+};
 
 const _greekLetters = {
   'α': 'a', 'β': 'b', 'γ': 'g', 'δ': 'd', 'ε': 'e', 'ζ': 'z', 'η': 'ē', 'θ': 'th', //

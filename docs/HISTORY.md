@@ -17,6 +17,8 @@ Completed plan items and lanes, newest first.
   added `--witness` to `folio manuscripts` / `manuscript_readings`, interactive witness chips and
   diplomatic transcription viewer beside the text in `app/lib/parts/details/passage_details.dart`,
   German translations, and unit/widget tests.
+- **Correction to FD-5a**: the switch for case endings also took the final *i* that links Persian
+  words. It is for Arabic only now (`hasCaseEndings`).
 - **FD-5a, Arabic case endings (core, CLI)**: added `withoutArabicCaseEndings` in `marks_layer.dart`
   (stripping final Arabic case and mood vowels *iʿrāb*, including accusative tanwīn before bare alif
   and alif maqṣūra, while keeping shadda, sukūn, and single-letter particles), wired `caseEndings`

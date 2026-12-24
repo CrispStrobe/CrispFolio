@@ -1,4 +1,3 @@
-import 'fold.dart';
 import 'marks.dart';
 import 'pack.dart';
 import 'unicode.dart';
@@ -64,6 +63,10 @@ class AddedMarks {
   };
 }
 
+/// Whether words of [language] end in vowels for case and mood. Persian, Urdu and
+/// Ottoman do not: a final *i* there links a word to the next.
+bool hasCaseEndings(String language) => const {'ar', 'ara'}.contains(language);
+
 const _arabicCaseVowels = {0x64B, 0x64C, 0x64D, 0x64E, 0x64F, 0x650};
 final _arabicWordRun = RegExp(r'[\p{Script=Arabic}\p{M}]+', unicode: true);
 
@@ -117,7 +120,7 @@ String _stripWordCaseEnding(String word) {
 String shownWord(Pack pack, int token, {bool marks = true, bool caseEndings = true}) {
   final marked = marks ? pack.layer(markedLayer)?.value(token) ?? '' : '';
   final word = marked.isEmpty ? pack.layer('text')!.value(token) : marked;
-  if (!caseEndings && familyOf(pack.info.language) == 'arabic') {
+  if (!caseEndings && hasCaseEndings(pack.info.language)) {
     return withoutArabicCaseEndings(word);
   }
   return word;
