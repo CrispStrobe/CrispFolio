@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
@@ -26,6 +28,7 @@ sealed class LocalModel {
     this.script,
     this.parts = 1,
     this.native,
+    this.sha256,
   });
 
   final String id, title;
@@ -49,6 +52,9 @@ sealed class LocalModel {
 
   /// How many parts a finished file comes in: `address.1`, `address.2` and so on.
   final int parts;
+
+  /// Expected lowercase hex SHA-256 of the finished model file, if pinned.
+  final String? sha256;
 
   /// Whether it is converted as it arrives, without keeping what was loaded.
   bool get convertsInPassing => convert && this is! TranslationModel;
@@ -78,6 +84,7 @@ class TranslationModel extends LocalModel {
     super.convert,
     this.bibleOnly = const {},
     super.native,
+    super.sha256,
   });
 
   /// Languages of the texts it was made for. Empty means nearly all.
@@ -111,6 +118,7 @@ class MeaningSearchModel extends LocalModel {
     super.convert,
     this.languages = const {},
     this.prompt = 'query: ',
+    super.sha256,
   });
 
   /// The languages it was made for. Empty means nearly all. A model for a few
@@ -141,6 +149,7 @@ class AnalysisModel extends LocalModel {
     super.parts,
     this.names = false,
     this.knowsNames = false,
+    super.sha256,
   });
 
   final String language;
@@ -186,6 +195,7 @@ class WordLinkModel extends LocalModel {
     required super.address,
     super.weights,
     super.pieces,
+    super.sha256,
   }) : super(convert: true);
 
   /// The languages of the texts and of their translations.
@@ -323,6 +333,19 @@ abstract interface class ModelWorkshop {
   Future<void> write(Uint8List part);
 }
 
+/// A [ModelWorkshop] that can resume an interrupted single-file download from
+/// bytes already written on disk.
+abstract interface class ResumableWorkshop implements ModelWorkshop {
+  /// Bytes already written to the partial file.
+  int get resumeOffset;
+
+  /// Discards any partial data and starts writing from byte 0 again.
+  Future<void> reset();
+
+  /// Computes the SHA-256 hex digest of the bytes written so far.
+  Future<String> digestSha256();
+}
+
 /// Loads [model] and hands the finished file to [workshop], part by part.
 /// [onProgress] hears the share that is done.
 Future<void> downloadModel(
@@ -330,12 +353,43 @@ Future<void> downloadModel(
   http.Client client,
   ModelWorkshop workshop, {
   void Function(double done)? onProgress,
+  Duration timeout = const Duration(minutes: 2),
+  Duration pause = const Duration(seconds: 1),
 }) async {
-  Future<Stream<List<int>>> open(String address) async {
-    final response = await client.send(http.Request('GET', Uri.parse(address)));
-    if (response.statusCode != 200) throw UserError('$address answered ${response.statusCode}');
-    return response.stream;
+  Future<http.StreamedResponse> openResponse(String address, {int offset = 0}) async {
+    for (var turn = 1; ; turn++) {
+      final request = http.Request('GET', Uri.parse(address));
+      if (offset > 0) request.headers['Range'] = 'bytes=$offset-';
+      final http.StreamedResponse response;
+      try {
+        response = await client.send(request).timeout(timeout);
+      } on http.ClientException {
+        if (turn == 4) rethrow;
+        await Future<void>.delayed(pause * (1 << (turn - 1)));
+        continue;
+      } on TimeoutException {
+        if (turn == 4) rethrow;
+        await Future<void>.delayed(pause * (1 << (turn - 1)));
+        continue;
+      }
+      final status = response.statusCode;
+      if (status == 200 || status == 206 && offset > 0 || status == 416 && offset > 0) {
+        return response;
+      }
+      await response.stream.drain<void>();
+      if (!const {429, 500, 502, 503, 504}.contains(status) || turn == 4) {
+        throw UserError('$address answered $status');
+      }
+      final wait = int.tryParse(response.headers['retry-after'] ?? '') ?? 0;
+      final backoff = pause.inMilliseconds == 0
+          ? Duration.zero
+          : Duration(seconds: wait.clamp(1 << (turn - 1), 60));
+      await Future<void>.delayed(backoff);
+    }
   }
+
+  Future<Stream<List<int>>> open(String address) async =>
+      (await openResponse(address)).stream.timeout(timeout);
 
   var arrived = 0;
   const share = 0.85;
@@ -347,10 +401,57 @@ Future<void> downloadModel(
 
   try {
     if (!model.convert) {
+      if (model.parts == 1 && workshop is ResumableWorkshop) {
+        for (var turn = 1; ; turn++) {
+          final offset = workshop.resumeOffset;
+          arrived = offset;
+          try {
+            var response = await openResponse(model.address, offset: offset);
+            if (response.statusCode == 416) {
+              await response.stream.drain<void>();
+              await workshop.reset();
+              arrived = 0;
+              response = await openResponse(model.address);
+            } else if (offset > 0 && response.statusCode == 200) {
+              // Server ignored Range and sent the full file.
+              await workshop.reset();
+              arrived = 0;
+            }
+            await for (final part in counted(response.stream.timeout(timeout), 1)) {
+              await workshop.write(Uint8List.fromList(part));
+            }
+            break;
+          } on http.ClientException {
+            if (turn == 4) rethrow;
+            await Future<void>.delayed(pause * (1 << (turn - 1)));
+          } on TimeoutException {
+            if (turn == 4) rethrow;
+            await Future<void>.delayed(pause * (1 << (turn - 1)));
+          }
+        }
+        if (model.sha256 case final expected?) {
+          final actual = await workshop.digestSha256();
+          if (actual != expected.toLowerCase()) {
+            await workshop.reset();
+            throw UserError('Checksum mismatch for ${model.id}');
+          }
+        }
+        return;
+      }
+      final digest = _DigestSink();
+      final hasher = model.sha256 == null ? null : sha256.startChunkedConversion(digest);
       for (var i = 1; i <= model.parts; i++) {
         final address = model.parts == 1 ? model.address : '${model.address}.$i';
         await for (final part in counted(await open(address), 1)) {
-          await workshop.write(Uint8List.fromList(part));
+          final chunk = Uint8List.fromList(part);
+          hasher?.add(chunk);
+          await workshop.write(chunk);
+        }
+      }
+      if (hasher != null) {
+        hasher.close();
+        if (digest.value.toString() != model.sha256!.toLowerCase()) {
+          throw UserError('Checksum mismatch for ${model.id}');
         }
       }
       return;
@@ -387,5 +488,17 @@ Future<void> downloadModel(
     );
   } on http.ClientException catch (e) {
     throw UserError('Download failed: ${e.message}');
+  } on TimeoutException {
+    throw UserError('Download timed out');
   }
+}
+
+class _DigestSink implements Sink<Digest> {
+  late Digest value;
+
+  @override
+  void add(Digest data) => value = data;
+
+  @override
+  void close() {}
 }

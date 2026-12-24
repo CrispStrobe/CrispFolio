@@ -74,9 +74,6 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       The models that exist fail on the Bible: 58 % of the words right, where the texts we
       have give 66 %.
 23. **Codebase improvements** (one lane at a time, each a branch of its own, merged to `main`):
-    - **IMP-06, Download resilience and integrity**: add HTTP timeouts and transient error retries
-      in `download.dart` and `models.dart`, support resumable `Range` downloads for `.part` model
-      files, and verify SHA-256 checksums for prebuilt packs and models.
     - **IMP-07, Per-collection deferred work indices**: split `folio_import/lib/src/works/works.dart`
       into per-collection deferred imports (or on-demand compressed assets) so the ~1.7 MB
       generated catalogue is not loaded all at once in the web app and `worker.js`.

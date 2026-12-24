@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-06, Download resilience and integrity**: added request/stream timeouts and transient error
+  retries in `download.dart` and `models.dart`, resumable `Range` downloads for `.part` model
+  files via `ResumableWorkshop`/`FileWorkshop`, and optional SHA-256 verification for prebuilt
+  packs and models.
 - **IMP-05, Bounded Pack LRU cache**: added `Pack.byteLength`, a byte-budgeted `PackCache` LRU
   and `TransientLibrary` (`openTransient`/`openOnce`) in `folio_tools`, wired into `FolderLibrary`
   (256 MB cap) and `Shelf` (96 MB cap), and updated multi-text `search` to avoid retaining

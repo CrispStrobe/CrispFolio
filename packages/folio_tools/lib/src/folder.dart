@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:folio_translate/native.dart';
@@ -253,25 +254,44 @@ class FolderLibrary
   }) async {
     final target = modelFile(model.id);
     target.parent.createSync(recursive: true);
-    final workshop = FileWorkshop(File('${target.path}.part'));
+    final resumable = !model.convert && model.parts == 1;
+    final workshop = FileWorkshop(File('${target.path}.part'), resume: resumable);
+    var finished = false;
     try {
       await downloadModel(model, client, workshop, onProgress: onProgress);
       workshop.finish(target);
+      finished = true;
     } finally {
-      workshop.close();
+      workshop.close(keepPart: resumable && !finished);
     }
   }
 }
 
 /// Puts a model together on the disk.
-class FileWorkshop implements ModelWorkshop {
-  FileWorkshop(this._part) : _out = _part.openSync(mode: FileMode.write);
+class FileWorkshop implements ResumableWorkshop {
+  FileWorkshop(this._part, {bool resume = false})
+    : _out = _part.openSync(mode: resume ? FileMode.append : FileMode.write);
 
   final File _part;
   final RandomAccessFile _out;
   late final _weights = File('${_part.path}.weights');
   RandomAccessFile? _in;
   bool _open = true;
+
+  @override
+  int get resumeOffset => _out.lengthSync();
+
+  @override
+  Future<void> reset() async {
+    _out.truncateSync(0);
+    _out.setPositionSync(0);
+  }
+
+  @override
+  Future<String> digestSha256() async {
+    _out.flushSync();
+    return (await sha256.bind(_part.openRead()).first).toString();
+  }
 
   @override
   Future<ReadPart> keep(Stream<List<int>> weights) async {
@@ -294,12 +314,12 @@ class FileWorkshop implements ModelWorkshop {
     _part.renameSync(target.path);
   }
 
-  /// Leaves nothing behind but the finished file.
-  void close() {
+  /// Leaves nothing behind but the finished file (or the partial file when
+  /// [keepPart] is true so a later attempt can resume).
+  void close({bool keepPart = false}) {
     if (_open) _out.closeSync();
     _in?.closeSync();
-    for (final f in [_part, _weights]) {
-      if (f.existsSync()) f.deleteSync();
-    }
+    if (!keepPart && _part.existsSync()) _part.deleteSync();
+    if (_weights.existsSync()) _weights.deleteSync();
   }
 }
