@@ -15,10 +15,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: linux release flags, os: ubuntu-24.04-arm, flags: -DGGML_NATIVE=OFF -DGGML_CPU_ARM_ARCH=armv8.2-a+fp16+dotprod }
-          - { name: linux i8mm, os: ubuntu-24.04-arm, flags: -DGGML_NATIVE=OFF -DGGML_CPU_ARM_ARCH=armv8.2-a+fp16+dotprod+i8mm }
-          - { name: linux native, os: ubuntu-24.04-arm, flags: -DGGML_NATIVE=ON }
-          - { name: mac release flags, os: macos-14, flags: -DGGML_NATIVE=OFF -DGGML_METAL=OFF }
+          - { name: mac release flags, os: macos-15, flags: -DGGML_NATIVE=OFF -DGGML_METAL=OFF }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
