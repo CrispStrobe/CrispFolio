@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -116,6 +117,72 @@ void main() {
       expect(Pack.open(Uint8List.sublistView(shifted, 1)).passageText(0), 'word');
       expect(() => Pack.open(Uint8List.sublistView(good, 0, 40)), throwsFormatException);
       expect(() => Pack.open(Uint8List(40)), throwsFormatException);
+    });
+
+    test('refuses corrupt headers, unaligned sections and unsafe pack ids', () {
+      Uint8List fakePack(Object header, {int extra = 0}) {
+        final encoded = utf8.encode(jsonEncode(header));
+        final base = (12 + encoded.length + 3) & ~3;
+        final out = Uint8List(base + extra);
+        out.setAll(0, ascii.encode('FOLIO1\n\n'));
+        ByteData.sublistView(out).setUint32(8, encoded.length, Endian.little);
+        out.setAll(12, encoded);
+        return out;
+      }
+
+      Map<String, Object?> goodInfo(String id) => {
+        'id': id,
+        'title': 'T',
+        'language': 'en',
+        'licence': 'CC0-1.0',
+        'attribution': 'none',
+        'source': 'none',
+      };
+
+      expect(() => Pack.open(fakePack(['not', 'a', 'map'])), throwsFormatException);
+      expect(
+        () => Pack.open(
+          fakePack({'info': goodInfo('../evil'), 'tokens': 0, 'layers': [], 'sections': {}}),
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => Pack.open(
+          fakePack({'info': goodInfo('a..b'), 'tokens': 0, 'layers': [], 'sections': {}}),
+        ),
+        throwsFormatException,
+      );
+      expect(
+        () => Pack.open(
+          fakePack({'info': goodInfo('ok'), 'tokens': -1, 'layers': [], 'sections': {}}),
+        ),
+        throwsFormatException,
+      );
+      // Unaligned section offset or negative size is rejected when read.
+      final unaligned = Pack.open(
+        fakePack({
+          'info': goodInfo('ok'),
+          'tokens': 0,
+          'layers': <String>[],
+          'sections': {
+            'refs.o': [1, 4],
+            'refs.s': [8, 0],
+          },
+        }, extra: 16),
+      );
+      expect(() => unaligned.refs, throwsFormatException);
+      final negative = Pack.open(
+        fakePack({
+          'info': goodInfo('ok'),
+          'tokens': 0,
+          'layers': <String>[],
+          'sections': {
+            'refs.o': [0, -4],
+            'refs.s': [0, 0],
+          },
+        }, extra: 16),
+      );
+      expect(() => negative.refs, throwsFormatException);
     });
   });
 

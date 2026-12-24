@@ -19,7 +19,14 @@ class _FolderStorage implements Storage {
   @override
   String get folder => _folder.path;
 
-  File _file(String name) => File('${_folder.path}/$name');
+  static final _safeName = RegExp(r'^[A-Za-z0-9][A-Za-z0-9._-]*$');
+
+  File _file(String name) {
+    if (!_safeName.hasMatch(name) || name.contains('..')) {
+      throw ArgumentError.value(name, 'name', 'Invalid storage file name');
+    }
+    return File('${_folder.path}/$name');
+  }
 
   @override
   Future<Uint8List?> read(String name) async {

@@ -169,5 +169,22 @@ void main() {
       () => GgufFile(Uint8List.sublistView(bytes, 0, bytes.length - 500)),
       throwsFormatException,
     );
+    // Truncated string length and truncated array length throw FormatException, not RangeError.
+    final badStr = Uint8List(36)
+      ..setAll(0, ascii.encode('GGUF'))
+      ..buffer.asByteData().setUint32(4, 3, Endian.little)
+      ..buffer.asByteData().setUint32(8, 0, Endian.little) // tensors
+      ..buffer.asByteData().setUint32(16, 1, Endian.little) // kv count
+      ..buffer.asByteData().setUint32(24, 9999, Endian.little); // string length past EOF
+    expect(() => GgufFile(badStr), throwsFormatException);
+    // Empty tensor shape is rejected.
+    final emptyShape = Uint8List(48)
+      ..setAll(0, ascii.encode('GGUF'))
+      ..buffer.asByteData().setUint32(4, 3, Endian.little)
+      ..buffer.asByteData().setUint32(8, 1, Endian.little) // 1 tensor
+      ..buffer.asByteData().setUint32(16, 0, Endian.little) // 0 kv
+      ..buffer.asByteData().setUint32(24, 1, Endian.little) // name len 1
+      ..[32] = 0x78; // 'x', then 0 dims, type 0, offset 0
+    expect(() => GgufFile(emptyShape), throwsFormatException);
   });
 }

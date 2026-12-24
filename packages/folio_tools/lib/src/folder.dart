@@ -102,9 +102,15 @@ class FolderLibrary
 
   static final _id = RegExp(r'^[a-z0-9][a-z0-9._-]*$');
 
-  File _file(String id) {
+  void _checkId(String id) {
     // Ids come from callers and must not lead out of the folder.
-    if (!_id.hasMatch(id)) throw UserError('"$id" is not an id: use a-z, 0-9, "-", "_" and "."');
+    if (!_id.hasMatch(id) || id.contains('..')) {
+      throw UserError('"$id" is not an id: use a-z, 0-9, "-", "_" and "."');
+    }
+  }
+
+  File _file(String id) {
+    _checkId(id);
     return File('${folder.path}/$id.folio');
   }
 
@@ -152,7 +158,10 @@ class FolderLibrary
   }
 
   /// Where the model [id] is or would be.
-  File modelFile(String id) => File('${folder.path}/models/$id.gguf');
+  File modelFile(String id) {
+    _checkId(id);
+    return File('${folder.path}/models/$id.gguf');
+  }
 
   @override
   Set<String> get installedModels => {
@@ -203,7 +212,8 @@ class FolderLibrary
       matchWords(modelFile(model.id).path, pairs, workers: Platform.numberOfProcessors.clamp(1, 4));
 
   File _directions(String text, String model) {
-    _file(text);
+    _checkId(text);
+    _checkId(model);
     return File('${folder.path}/meaning/$text.$model');
   }
 

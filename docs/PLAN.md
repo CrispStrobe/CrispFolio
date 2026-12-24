@@ -74,12 +74,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       The models that exist fail on the Bible: 58 % of the words right, where the texts we
       have give 66 %.
 23. **Codebase improvements** (one lane at a time, each a branch of its own, merged to `main`):
-    - **IMP-01, Storage and binary safety** (claimed): fix IndexedDB `_clear` upper-bound deletion
-      bug (`storage_web.dart`), validate pack IDs and filenames against path traversal in
-      `_FolderStorage`, `PackInfo.fromJson` / `Pack.open` and `FolderLibrary._directions`, add
-      strict bounds and alignment checks in `Pack.open`, `GgufFile` and `MeaningIndex.read`, and
-      add corrupt-input tests.
-    - **IMP-02, CI gates and lints**: enforce `tool/licence_check.dart` on `app/` in CI (currently
+    - **IMP-02, CI gates and lints** (claimed): enforce `tool/licence_check.dart` on `app/` in CI (currently
       skipped silently), add `dart format --output=none --set-exit-if-changed`, add web compilation
       (`flutter build web`, `dart compile js lib/worker.dart`) and browser tests (`dart test -p chrome`)
       in CI, and tighten `analysis_options.yaml` (`strict-inference`, `unawaited_futures`,

@@ -157,13 +157,17 @@ class Layer {
   /// Writes the positions of term [id] into [out] and returns the new offset.
   int positions(int id, Uint32List out, int at) {
     final data = _data!;
+    final end = _offsets![id + 1];
+    if (end > data.length) throw const FormatException('Truncated pack');
     var value = 0;
-    for (var i = _offsets![id]; i < _offsets[id + 1];) {
+    for (var i = _offsets[id]; i < end;) {
       var shift = 0, byte = data[i++], delta = byte & 0x7F;
       while (byte >= 0x80) {
+        if (i >= end || shift >= 28) throw const FormatException('Truncated pack');
         byte = data[i++];
         delta |= (byte & 0x7F) << (shift += 7);
       }
+      if (at >= out.length) throw const FormatException('Truncated pack');
       out[at++] = value += delta;
     }
     return at;
@@ -194,24 +198,36 @@ class Pack {
     final data = bytes.offsetInBytes % 4 == 0 ? bytes : Uint8List.fromList(bytes);
     final length = ByteData.sublistView(data).getUint32(8, Endian.little);
     if (12 + length > data.length) throw const FormatException('Truncated pack');
-    final header =
-        jsonDecode(utf8.decode(Uint8List.sublistView(data, 12, 12 + length)))
-            as Map<String, Object?>;
-    final table = header['sections'] as Map<String, Object?>;
+    final header = jsonDecode(utf8.decode(Uint8List.sublistView(data, 12, 12 + length)));
+    if (header is! Map<String, Object?>) throw const FormatException('Not a CrispFolio pack');
+    final infoJson = header['info'],
+        tokens = header['tokens'],
+        layersRaw = header['layers'],
+        table = header['sections'];
+    if (infoJson is! Map<String, Object?> ||
+        tokens is! int ||
+        tokens < 0 ||
+        layersRaw is! List<Object?> ||
+        layersRaw.any((l) => l is! String) ||
+        table is! Map<String, Object?>) {
+      throw const FormatException('Not a CrispFolio pack');
+    }
     final base = _align(12 + length);
+    if (base > data.length) throw const FormatException('Truncated pack');
     Uint8List? section(String name) {
-      final at = (table[name] as List<Object?>?)?.cast<int>();
-      if (at == null) return null;
-      if (base + at[0] + at[1] > data.length) throw const FormatException('Truncated pack');
-      return Uint8List.sublistView(data, base + at[0], base + at[0] + at[1]);
+      final raw = table[name];
+      if (raw == null) return null;
+      if (raw is! List<Object?> || raw.length != 2 || raw[0] is! int || raw[1] is! int) {
+        throw const FormatException('Truncated pack');
+      }
+      final offset = raw[0]! as int, size = raw[1]! as int;
+      if (offset < 0 || size < 0 || offset % 4 != 0 || size > data.length - base - offset) {
+        throw const FormatException('Truncated pack');
+      }
+      return Uint8List.sublistView(data, base + offset, base + offset + size);
     }
 
-    return Pack._(
-      PackInfo.fromJson(header['info'] as Map<String, Object?>),
-      header['tokens'] as int,
-      (header['layers'] as List<Object?>).cast<String>(),
-      section,
-    );
+    return Pack._(PackInfo.fromJson(infoJson), tokens, layersRaw.cast<String>(), section);
   }
 
   final PackInfo info;
@@ -220,18 +236,29 @@ class Pack {
   final Uint8List? Function(String) _section;
   final _layers = <String, Layer>{};
 
-  Uint32List _words(String name) => _section(
-    name,
-  )!.buffer.asUint32List(_section(name)!.offsetInBytes, _section(name)!.length ~/ 4);
+  Uint8List _require(String name) =>
+      _section(name) ?? (throw const FormatException('Truncated pack'));
 
-  Strings _table(String name) => Strings._(_words('$name.o'), _section('$name.s')!);
+  Uint32List _words(String name) {
+    final bytes = _require(name);
+    if (bytes.length % 4 != 0) throw const FormatException('Truncated pack');
+    return bytes.buffer.asUint32List(bytes.offsetInBytes, bytes.length ~/ 4);
+  }
+
+  Strings _table(String name) {
+    final offsets = _words('$name.o'), data = _require('$name.s');
+    if (offsets.isEmpty || offsets.last > data.length) {
+      throw const FormatException('Truncated pack');
+    }
+    return Strings._(offsets, data);
+  }
 
   late final Strings refs = _table('refs');
   late final Strings _leads = _table('leads');
   late final Uint32List _starts = _words('starts');
   late final Map<String, int> _refIndex = {for (var i = 0; i < refs.length; i++) refs[i]: i};
   late final List<Annotation> annotations = [
-    for (final a in jsonDecode(utf8.decode(_section('annotations')!)) as List<Object?>)
+    for (final a in jsonDecode(utf8.decode(_require('annotations'))) as List<Object?>)
       Annotation.fromJson(a as Map<String, Object?>),
   ];
 
@@ -241,15 +268,19 @@ class Pack {
   Layer? layer(String name) {
     if (!layerNames.contains(name)) return null;
     return _layers[name] ??= () {
-      final column = _section('$name.c')!;
+      final column = _require('$name.c');
       final indexed = _section('$name.d') != null;
       final terms = _table(name);
+      final wide = terms.length > 0x10000;
+      if (column.length < tokenCount * (wide ? 4 : 2)) {
+        throw const FormatException('Truncated pack');
+      }
       return Layer._(
         name,
         terms,
-        terms.length <= 0x10000
-            ? column.buffer.asUint16List(column.offsetInBytes, tokenCount)
-            : column.buffer.asUint32List(column.offsetInBytes, tokenCount),
+        wide
+            ? column.buffer.asUint32List(column.offsetInBytes, tokenCount)
+            : column.buffer.asUint16List(column.offsetInBytes, tokenCount),
         indexed ? _words('$name.n') : null,
         indexed ? _words('$name.p') : null,
         _section('$name.d'),

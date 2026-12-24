@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-01, Storage and binary safety**: fixed IndexedDB `_clear` inclusive upper-bound deletion
+  bug (`storage_web.dart`), added filename and pack ID validation against path traversal in
+  `_FolderStorage`, `PackInfo.fromJson`, and `FolderLibrary`, and added bounds/alignment checks
+  with corrupt-input tests for `Pack.open`, `GgufFile`, and `MeaningIndex.read`.
 - **TUSTEP footnotes** (`2015939`): footnote files (`%1` at the start of a line) are imported as
   notes, as the TUSTEP manual describes them.
 - **Translate notes** (`03a8db7`): notes are translated alongside passages, including footnotes in

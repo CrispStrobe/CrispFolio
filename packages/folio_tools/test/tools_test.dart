@@ -687,6 +687,30 @@ void main() {
     });
     expect(call, throwsA(isA<UserError>()));
   });
+
+  test('folder library rejects unsafe ids and MeaningIndex ignores damaged files', () async {
+    final dir = Directory.systemTemp.createTempSync('folio-safe-');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final lib = FolderLibrary(dir);
+    expect(() => lib.modelFile('../evil'), throwsA(isA<UserError>()));
+    expect(() => lib.modelFile('a..b'), throwsA(isA<UserError>()));
+    await expectLater(lib.readDirections('gnt', '../evil'), throwsA(isA<UserError>()));
+    await expectLater(lib.readDirections('a..b', 'meaning'), throwsA(isA<UserError>()));
+
+    final p = open(importPlain('one two three four five', info('t', 'en', 'plain')));
+    final truncatedHeader = utf8.encode(
+      jsonEncode({'model': 'meaning', 'words': p.tokenCount, 'pieces': 1, 'size': 8, 'done': 1}),
+    );
+    final truncated = BytesBuilder()
+      ..add(Uint8List.sublistView(ByteData(4)..setUint32(0, truncatedHeader.length, Endian.little)))
+      ..add(truncatedHeader)
+      ..add(Uint8List(3)); // shorter than 8 bytes
+    expect(MeaningIndex.read(p, 'meaning', truncated.takeBytes()).done, 0);
+    expect(
+      MeaningIndex.read(p, 'meaning', Uint8List.fromList([4, 0, 0, 0, 123, 123, 123, 123])).done,
+      0,
+    );
+  });
 }
 
 /// Has a model that says the words backwards.

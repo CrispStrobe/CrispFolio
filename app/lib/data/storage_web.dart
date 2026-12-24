@@ -83,7 +83,8 @@ class _DatabaseStorage implements Storage {
   /// Deletes a file and all its parts, whose names begin with `name/`.
   static void _clear(IDBObjectStore files, String name) {
     files.delete(name.toJS);
-    files.delete(IDBKeyRange.bound('$name/'.toJS, '${name}0'.toJS));
+    // Upper bound must be open so a sibling key named `${name}0` is not deleted.
+    files.delete(IDBKeyRange.bound('$name/'.toJS, '${name}0'.toJS, false, true));
   }
 
   /// Waits until the change is stored for good. A request succeeds before that,
