@@ -310,13 +310,14 @@ class Marker {
   /// marks of their edition, with [accents] also its Hebrew accents or signs of
   /// recitation. A word whose likeliest reading has a share below [sure] gets
   /// the one of [model], which has a reading for each word of [text] or none at
-  /// all.
+  /// all. With [surer] only if the model gives it a larger share.
   List<MarkedWord> restore(
     String text, {
     List<Quoted> quoted = const [],
     bool accents = false,
     List<Reading> model = const [],
     double sure = 0.9,
+    bool surer = false,
   }) {
     final printed = <int, (Quoted, List<_Letter>)>{
       for (final q in quoted)
@@ -369,8 +370,9 @@ class Marker {
         noPause: noPause,
       );
       final open = word.marking == Marking.unknown || word.marking == Marking.added;
-      if (open && word.share < sure && model.isNotEmpty && model[i].text != m[0]) {
-        final chosen = model[i], same = compose(chosen.text);
+      final chosen = open && word.share < sure && model.isNotEmpty ? model[i] : null;
+      if (chosen != null && chosen.text != m[0] && (!surer || chosen.share > word.share)) {
+        final same = compose(chosen.text);
         out.add(
           MarkedWord(m[0]!, chosen.text, Marking.modelled, [
             chosen,

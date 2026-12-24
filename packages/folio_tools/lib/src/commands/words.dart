@@ -64,6 +64,7 @@ Future<Json> _marks(Library library, Json a) async {
             accents: accents == 'yes',
             model: model == null ? const [] : read[i],
             sure: sureShare,
+            surer: model?.surer ?? false,
           );
           return {
             'ref': ?(pack == null ? null : pack.refs[found[i]]),

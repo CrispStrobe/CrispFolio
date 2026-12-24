@@ -1,11 +1,13 @@
 // Measures how well folio adds accents and vowel points to words:
 //
-//   dart run packages/folio_tools/tool/marks.dart <learn from> <test on> [model.gguf [sure]]
+//   dart run packages/folio_tools/tool/marks.dart <learn from> <test on> [model.gguf [sure [surer]]]
 //
 // Both are ids of installed texts, with commas. A part of a text is written
 // `wlc:RUT+JON`. What is tested on is never learnt from. The other texts also
 // give their marks where they have the same words. A model marks the words without a
-// reading that has at least the share `sure`; it needs $CRISPEMBED_LIBRARY.
+// reading that has at least the share `sure`, with `surer` only where it is surer
+// than the texts; it needs $CRISPEMBED_LIBRARY. With $BINS, it also shows how many
+// words were right by the share that they had.
 import 'dart:io';
 
 import 'package:folio_core/folio_core.dart';
@@ -13,8 +15,8 @@ import 'package:folio_tools/io.dart';
 import 'package:folio_translate/native.dart';
 
 Future<void> main(List<String> args) async {
-  if (args.length < 2 || args.length > 4) {
-    stderr.writeln('Usage: marks.dart <learn from> <test on> [model.gguf [sure]]');
+  if (args.length < 2 || args.length > 5) {
+    stderr.writeln('Usage: marks.dart <learn from> <test on> [model.gguf [sure [surer]]]');
     exit(64);
   }
   final library = FolderLibrary.standard();
@@ -70,6 +72,7 @@ Future<void> main(List<String> args) async {
         quoted: quotedIn(editions, bare),
         model: read?[p] ?? const [],
         sure: trust,
+        surer: args.length == 5,
       );
       if (withoutMarks([for (final w in done) w.text].join(), language) != bare) letters++;
       final expected = [for (final m in wordPattern.allMatches(truth)) compose(m[0]!)];
@@ -107,7 +110,12 @@ Future<void> main(List<String> args) async {
   print(
     'learnt     ${marker!.words} words, ${marker.differentWords} different, $learning ms, $skipped passages without marks',
   );
-  print(bins);
+  if (bins.isNotEmpty) {
+    final by = bins.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
+    print(
+      'by share   ${[for (final b in by) '0.${b.key}: ${share(b.value[1], b.value[0])} of ${b.value[0]}'].join(', ')}',
+    );
+  }
   print('tested     $words words, ${watch.elapsedMilliseconds} ms');
   print('right      ${share(right, words)}');
   print('unknown    ${share(unknown, words)}');

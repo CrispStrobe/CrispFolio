@@ -36,6 +36,10 @@ void main() {
     final same = hebrew.restore('דבר', model: [Reading('דָּבָר', 0.6)]).single;
     expect(same.readings, hasLength(2), reason: 'each reading is named once');
     expect(() => hebrew.restore('ברא', model: model), throwsArgumentError);
+    final less = [Reading('דְּבַר', 0.3)];
+    expect(hebrew.restore('דבר', model: less).single.text, 'דְּבַר');
+    expect(hebrew.restore('דבר', model: less, surer: true).single.marking, Marking.added);
+    expect(hebrew.restore('חדש', model: [model.last], surer: true).single.text, 'חָדָשׁ');
   });
 
   test('the words before and after decide between readings', () {

@@ -60,7 +60,7 @@ MarkModel? markModelFor(Library library, String language) => library is! Marking
     : markModelsFor(language).where((m) => library.installedModels.contains(m.id)).firstOrNull;
 
 /// What a model reads in each passage of a text, word by word.
-typedef ModelReadings = ({String credit, List<List<Reading>> passages});
+typedef ModelReadings = ({String credit, bool surer, List<List<Reading>> passages});
 
 /// Asks [model] about every passage of [pack], in parts so that [onProgress]
 /// can tell how far it is.
@@ -82,7 +82,7 @@ Future<ModelReadings> readByModel(
     part.clear();
     letters = 0;
   }
-  return (credit: model.credit, passages: passages);
+  return (credit: model.credit, surer: model.surer, passages: passages);
 }
 
 /// Whether a program added the marks of [text] without the help of [model].
@@ -198,6 +198,7 @@ Uint8List withMarks(Uint8List text, List<Uint8List> sources, {ModelReadings? mod
       quoted: quotedIn(editions, passage),
       model: model?.passages[p] ?? const [],
       sure: sureShare,
+      surer: model?.surer ?? false,
     );
     for (final w in parts) {
       final end = at + w.original.length;

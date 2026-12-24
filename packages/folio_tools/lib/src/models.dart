@@ -173,9 +173,14 @@ class MarkModel extends LocalModel {
     required super.licence,
     required super.credit,
     required super.address,
+    this.surer = false,
   }) : super(native: 'diacritizer');
 
   final String language;
+
+  /// Whether it decides a doubtful word only where it is surer than the texts.
+  /// What is better depends on the model: measure it with tool/marks.dart.
+  final bool surer;
 }
 
 /// Models for the search by meaning, the best first.
