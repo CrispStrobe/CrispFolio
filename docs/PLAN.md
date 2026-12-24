@@ -65,9 +65,11 @@ Open tasks only.
       behind a prefix such as "and" or "the" that were seen only without it, or the other way round.
     - **FD-2, from an edition** (done): words that stand in an installed text with the same letters
       take its marks, and the answer names the place. Open: quotations in another spelling.
-    - **FD-3, with models** (after `DIA-02` and `DIA-03`): Ichkil for Arabic and Nakdimon for modern
-      Hebrew, through CrispEmbed on computers and Android. The same GGUF files in Dart for browsers,
-      with the same results. Words that FD-1 knows for certain stay as they are.
+    - **FD-3, with models** (commands done): Ichkil for Arabic and Nakdimon for modern Hebrew,
+      through CrispEmbed. Words that FD-1 knows for certain stay as they are, which gives better
+      results than the model alone: [docs/DESIGN.md](DESIGN.md#points-and-accents). Open, after
+      `DIA-03`: the published files with fixed addresses, a version of CrispEmbed with this engine in
+      `native/build.sh`, Android; then the same GGUF files in Dart for browsers.
     - **FD-4, in the app** (after FD-1): show a text with marks beside or in place of the bare one,
       doubtful words marked, a tap for other readings, a switch for Arabic case endings. The printed
       text is not changed: the marks are a layer of their own.

@@ -26,6 +26,18 @@ void main() {
     expect(withoutMarks(marked, 'hbo'), bare);
   });
 
+  test('a model marks only the words without a sure reading', () {
+    final model = [Reading('בָּרָא', 0.5), Reading('דְּבַר', 0.95), Reading('חָדָשׁ', 0.8)];
+    final words = hebrew.restore('ברא דבר חדש', model: model).where((w) => w.marking != null);
+    expect([for (final w in words) w.marking], [Marking.added, Marking.modelled, Marking.modelled]);
+    expect(words.elementAt(1).text, 'דְּבַר');
+    expect([for (final r in words.elementAt(1).readings) r.text], contains(compose('דָּבָר')));
+    expect(words.last.share, 0.8);
+    final same = hebrew.restore('דבר', model: [Reading('דָּבָר', 0.6)]).single;
+    expect(same.readings, hasLength(2), reason: 'each reading is named once');
+    expect(() => hebrew.restore('ברא', model: model), throwsArgumentError);
+  });
+
   test('the words before and after decide between readings', () {
     expect(join(hebrew.restore('דבר טוב')), compose('דָּבָר טוֹב'));
     expect(join(hebrew.restore('דבר כבד')), compose('דֶּבֶר כָּבֵד'));

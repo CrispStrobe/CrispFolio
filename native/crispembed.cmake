@@ -14,7 +14,9 @@ function(add_folio)
   add_library(folio SHARED ${CMAKE_BINARY_DIR}/empty.cpp)
   target_link_libraries(folio PRIVATE crispembed)
   set_target_properties(folio PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
-  folio_library(crispembed_init crispembed_encode_batch crispembed_free)
+  folio_library(
+    crispembed_init crispembed_encode_batch crispembed_free crispembed_diacritizer_open
+    crispembed_diacritizer_restore crispembed_diacritizer_result_free crispembed_diacritizer_close)
 endfunction()
 # When the engine has described all its parts.
 cmake_language(DEFER CALL add_folio)

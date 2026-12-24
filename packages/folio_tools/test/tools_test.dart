@@ -102,6 +102,23 @@ void main() {
     await expectLater(run('marks', {'text': 'gnt', 'ref': 'JHN.1.1'}), says('folio get sblgnt'));
   });
 
+  test('an installed model marks what no text knows, and is named', () async {
+    final library = _LibraryWithMarks([]);
+    Future<Json> marks(Json a) => commands.firstWhere((c) => c.name == 'marks').call(library, a);
+    final marked = await marks({'words': 'كتب, ولد'});
+    final passage = (marked['passages'] as List).single as Json;
+    expect(passage['text'], 'كَتب, وَلد');
+    expect(
+      [for (final w in passage['words'] as List) (w as Json)['marks']],
+      ['modelled', 'modelled'],
+    );
+    expect(showMarks(marked), allOf(contains('By Ichkil 0.3.0'), contains('كَتب (80 %)')));
+    expect(showMarks(marked), isNot(contains('Learnt from')));
+    // Only for the language it was made for, and only if it is wanted.
+    await expectLater(marks({'words': 'كتب', 'model': 'no'}), throwsA(isA<UserError>()));
+    await expectLater(marks({'words': 'ברא'}), throwsA(isA<UserError>()));
+  });
+
   test('works of the collections are found', () async {
     final all = await run('works', {});
     expect([for (final c in all['collections'] as List) (c as Json)['id']], contains('glaux'));
@@ -668,6 +685,23 @@ class _Shelf extends MemoryLibrary implements ModelLibrary, Translator {
       );
     }
   }
+}
+
+/// Has a model that puts a fatha on the first letter of each word.
+class _LibraryWithMarks extends MemoryLibrary implements MarkingLibrary {
+  _LibraryWithMarks(super.packs);
+
+  @override
+  Set<String> get installedModels => {'marks-arabic'};
+
+  @override
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) async => [
+    for (final t in texts)
+      [
+        for (final m in wordPattern.allMatches(t))
+          Reading('${m[0]![0]}\u064E${m[0]!.substring(1)}', 0.8),
+      ],
+  ];
 }
 
 /// Has a model that links the first words with the last.

@@ -261,7 +261,9 @@ final List<Command> commands = [
         'that is written without them. It learns from the installed texts that have them, by the '
         'words before and after. Four words or more that stand in one of them with the same '
         'letters take their marks from there, and the answer names the place. The letters stay '
-        'as they are, and so do marks that are there. Words it has never seen stay bare. Where '
+        'as they are, and so do marks that are there. If a model for the language is installed, it '
+        'marks the words of which the texts give no sure reading; otherwise words that no text '
+        'has stay bare. Where '
         'no edition is named, it can choose the wrong reading: say which words are doubtful.',
     const [
       Param('words', 'The words to mark'),
@@ -275,6 +277,7 @@ final List<Command> commands = [
             'words that take their marks from one',
         fallback: 'no',
       ),
+      Param('model', 'no: only from texts, without a model', fallback: 'yes'),
       Param('limit', 'Most passages of the text to mark', type: 'integer', fallback: 20),
     ],
     _marks,

@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 import 'analyse_io.dart';
 import 'library.dart';
 import 'link_models.dart';
+import 'marks.dart';
 import 'meaning.dart';
 import 'models.dart';
 import 'services.dart';
@@ -22,6 +23,7 @@ class FolderLibrary
         ModelLibrary,
         MeaningLibrary,
         LinkingLibrary,
+        MarkingLibrary,
         ServiceLibrary,
         Listener {
   FolderLibrary(this.folder);
@@ -157,9 +159,12 @@ class FolderLibrary
   @override
   Set<String> get installedModels => {
     for (final m in allModels)
-      if (modelFile(m.id).existsSync() && (m.native == null || nativeLibrary('crispasr') != null))
-        m.id,
+      if (modelFile(m.id).existsSync() && canRun(m)) m.id,
   };
+
+  /// Whether the native library that [model] needs, if any, is here.
+  static bool canRun(LocalModel model) =>
+      model.native == null || nativeLibrary(model is MarkModel ? 'crispembed' : 'crispasr') != null;
 
   @override
   Future<Uint8List> analyse(Uint8List text, AnalysisModel model) => analyseText(
@@ -200,6 +205,10 @@ class FolderLibrary
   @override
   Stream<Float32List> judge(WordLinkModel model, List<SentencePair> pairs) =>
       matchWords(modelFile(model.id).path, pairs, workers: Platform.numberOfProcessors.clamp(1, 4));
+
+  @override
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) =>
+      NativeMarker(nativeLibrary('crispembed')!, modelFile(model.id).path).mark(texts);
 
   File _directions(String text, String model) {
     _file(text);

@@ -213,6 +213,14 @@ the installed texts that have them:
 ./folio marks --accents=yes 'בראשית ברא אלהים את השמים'   # with the accents of the Codex
 ```
 
+A model marks words that the texts do not know for sure. It needs the native library of CrispEmbed
+(see [below](#faster-with-native-libraries)):
+
+```sh
+./folio get marks-arabic    # Ichkil, for Arabic
+./folio get marks-hebrew    # Nakdimon, for modern Hebrew
+```
+
 The letters and the marks that are there stay as they are. A known quotation takes the marks of
 the edition, and the answer names the place. Doubtful words are listed with their
 other readings, words that no text has stay bare. The more texts of the same kind are installed,
@@ -231,8 +239,8 @@ others or see your keys.
 
 `$CRISPASR_LIBRARY` and `$CRISPEMBED_LIBRARY` may name the libraries of
 [CrispASR](https://github.com/CrispStrobe/CrispASR) and
-[CrispEmbed](https://github.com/CrispStrobe/CrispEmbed). They are needed only for MADLAD, and
-speed up the search by meaning. `native/build.sh linux`, `macos` or `android` builds them into
+[CrispEmbed](https://github.com/CrispStrobe/CrispEmbed). They are needed only for MADLAD and
+for the models that add marks, and speed up the search by meaning. `native/build.sh linux`, `macos` or `android` builds them into
 the app, before `flutter build`. In browsers a small WebAssembly module does the arithmetic.
 
 ## Packages

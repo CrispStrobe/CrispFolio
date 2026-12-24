@@ -134,6 +134,9 @@ enum Marking {
   /// The likeliest reading.
   added,
 
+  /// The marks that a model chose, for want of a sure reading.
+  modelled,
+
   /// The marks that were there are all that the word gets.
   kept,
 
@@ -150,7 +153,8 @@ class MarkedWord {
   /// Null between words.
   final Marking? marking;
 
-  /// The likeliest first. Empty unless [marking] is [Marking.added].
+  /// The likeliest first. Empty unless [marking] is [Marking.added] or
+  /// [Marking.modelled].
   final List<Reading> readings;
 
   /// Where the marks come from, if [marking] is [Marking.quoted].
@@ -277,7 +281,17 @@ class Marker {
   /// Words in [quoted], which [quotedIn] finds for the same text, take the
   /// marks of their edition, with [accents] also its Hebrew accents or signs of
   /// recitation.
-  List<MarkedWord> restore(String text, {List<Quoted> quoted = const [], bool accents = false}) {
+  /// Adds marks to [text]. [quoted] is what stands in editions, from which come
+  /// also the accents if [accents] is set. A word whose likeliest reading has a
+  /// share below [sure] gets the one of [model] instead, which has one reading
+  /// for each word of [text], if it has any.
+  List<MarkedWord> restore(
+    String text, {
+    List<Quoted> quoted = const [],
+    bool accents = false,
+    List<Reading> model = const [],
+    double sure = 0.9,
+  }) {
     final printed = <int, (Quoted, List<_Letter>)>{
       for (final q in quoted)
         for (final (i, word) in q._words.indexed)
@@ -286,6 +300,9 @@ class Marker {
     final out = <MarkedWord>[];
     final matches = wordPattern.allMatches(text).toList();
     final words = [for (final m in matches) _letters(m[0]!, _family)];
+    if (model.isNotEmpty && model.length != words.length) {
+      throw ArgumentError('${words.length} words, but ${model.length} readings of the model');
+    }
     const unseen = -2;
     final ids = [for (final w in words) _ids[_keyOf(w)] ?? unseen];
     var at = 0;
@@ -317,16 +334,27 @@ class Marker {
           continue;
         }
       }
-      out.add(
-        _restore(
-          m[0]!,
-          words[i],
-          ids[i],
-          i == 0 ? _none : ids[i - 1],
-          next == null ? _none : ids[i + 1],
-          noPause: noPause,
-        ),
+      final word = _restore(
+        m[0]!,
+        words[i],
+        ids[i],
+        i == 0 ? _none : ids[i - 1],
+        next == null ? _none : ids[i + 1],
+        noPause: noPause,
       );
+      final open = word.marking == Marking.unknown || word.marking == Marking.added;
+      if (open && word.share < sure && model.isNotEmpty && model[i].text != m[0]) {
+        final chosen = model[i], same = compose(chosen.text);
+        out.add(
+          MarkedWord(m[0]!, chosen.text, Marking.modelled, [
+            chosen,
+            for (final r in word.readings)
+              if (compose(r.text) != same) r,
+          ]),
+        );
+      } else {
+        out.add(word);
+      }
     }
     if (at < text.length) out.add(_between(text.substring(at)));
     return out;

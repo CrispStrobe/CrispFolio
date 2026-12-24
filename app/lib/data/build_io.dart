@@ -56,7 +56,7 @@ class _FolderModels implements ModelStore {
 
   @override
   bool canHold(LocalModel model) =>
-      model.native == null || !_onPhone && nativeLibrary('crispasr') != null;
+      FolderLibrary.canRun(model) && (model.native == null || model is MarkModel || !_onPhone);
 
   static final _onPhone = Platform.isAndroid || Platform.isIOS;
 

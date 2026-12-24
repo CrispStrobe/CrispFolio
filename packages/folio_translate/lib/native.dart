@@ -3,6 +3,7 @@
 library;
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
@@ -10,7 +11,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
-import 'package:folio_core/folio_core.dart' show SentencePair;
+import 'package:folio_core/folio_core.dart' show Reading, SentencePair, wordPattern;
 
 import 'folio_translate.dart';
 
@@ -339,5 +340,120 @@ class NativeEncoder implements Encoder {
       }
       close(session);
     });
+  }
+}
+
+final class _Letter extends Struct {
+  @Uint32()
+  external int inputOffset, inputLength, outputOffset, outputLength;
+  @Float()
+  external double probability;
+  @Uint32()
+  external int added;
+}
+
+final class _Marked extends Struct {
+  external Pointer<Utf8> text;
+  @Size()
+  external int length;
+  external Pointer<_Letter> letters;
+  @Size()
+  external int count;
+}
+
+/// Adds vowel points to Hebrew or vowel signs to Arabic with `libcrispembed`,
+/// which leaves the letters and the marks that are there as they are.
+class NativeMarker {
+  NativeMarker(this.library, this.model, {this.threads = 1});
+
+  /// Path of the library and of the model file.
+  final String library, model;
+
+  /// More than one is hardly faster, and dozens of times slower while the
+  /// computer is busy with something else.
+  final int threads;
+
+  /// For each text the reading of each of its words. Its share is that of all
+  /// its letters together, as the model sees it.
+  Future<List<List<Reading>>> mark(List<String> texts) {
+    final (library, model, threads) = (this.library, this.model, this.threads);
+    return Isolate.run(() => _mark(library, model, threads, texts));
+  }
+
+  static List<List<Reading>> _mark(
+    String library,
+    String model,
+    int threads,
+    List<String> texts,
+  ) => using((arena) {
+    final DynamicLibrary code;
+    try {
+      code = DynamicLibrary.open(library);
+    } on ArgumentError {
+      throw FormatException('Cannot load the library $library');
+    }
+    if (!code.providesSymbol('crispembed_diacritizer_open')) {
+      throw FormatException('The library $library is too old to add marks');
+    }
+    final open = code
+        .lookupFunction<
+          Pointer<Void> Function(Pointer<Utf8>, Int, Pointer<Utf8>, Size),
+          Pointer<Void> Function(Pointer<Utf8>, int, Pointer<Utf8>, int)
+        >('crispembed_diacritizer_open');
+    final restore = code
+        .lookupFunction<
+          Int Function(Pointer<Void>, Pointer<Utf8>, Size, Uint32, Pointer<_Marked>),
+          int Function(Pointer<Void>, Pointer<Utf8>, int, int, Pointer<_Marked>)
+        >('crispembed_diacritizer_restore');
+    final free = code
+        .lookupFunction<Void Function(Pointer<_Marked>), void Function(Pointer<_Marked>)>(
+          'crispembed_diacritizer_result_free',
+        );
+    final close = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+      'crispembed_diacritizer_close',
+    );
+    const room = 512;
+    final reason = arena<Uint8>(room);
+    final session = open(model.toNativeUtf8(allocator: arena), threads, reason.cast(), room);
+    if (session == nullptr) {
+      throw FormatException('Cannot read the model $model: ${reason.cast<Utf8>().toDartString()}');
+    }
+    try {
+      return [
+        for (final text in texts)
+          using((arena) {
+            final given = text.toNativeUtf8(allocator: arena), result = arena<_Marked>();
+            try {
+              if (restore(session, given, given.length, 0, result) != 0) {
+                throw const FormatException('The library could not mark this passage');
+              }
+              return _readings(result.ref);
+            } finally {
+              free(result);
+            }
+          }),
+      ];
+    } finally {
+      close(session);
+    }
+  });
+
+  static List<Reading> _readings(_Marked result) {
+    final text = result.text.toDartString(length: result.length);
+    var letter = 0, bytes = 0, at = 0;
+    return [
+      for (final m in wordPattern.allMatches(text))
+        () {
+          bytes += utf8.encode(text.substring(at, m.end)).length;
+          at = m.end;
+          var share = 1.0;
+          for (; letter < result.count; letter++) {
+            final l = (result.letters + letter).ref;
+            if (l.outputOffset >= bytes) break;
+            share *= l.probability;
+          }
+          return Reading(m[0]!, share);
+        }(),
+    ];
   }
 }

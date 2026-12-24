@@ -9,6 +9,7 @@ import 'analysis.dart';
 import 'library.dart';
 import 'link_models.dart';
 import 'machine.dart';
+import 'marks.dart';
 import 'opus.dart';
 
 /// A model that can be downloaded and works on this device.
@@ -162,6 +163,21 @@ class WordLinkModel extends LocalModel {
   }
 }
 
+/// A model that adds the marks that are often left out, in the native library.
+class MarkModel extends LocalModel {
+  const MarkModel({
+    required super.id,
+    required super.title,
+    required super.megabytes,
+    required this.language,
+    required super.licence,
+    required super.credit,
+    required super.address,
+  }) : super(native: 'diacritizer');
+
+  final String language;
+}
+
 /// Models for the search by meaning, the best first.
 const meaningModels = [
   MeaningSearchModel(
@@ -197,7 +213,13 @@ const meaningModels = [
   ),
 ];
 
-const List<LocalModel> allModels = [...models, ...meaningModels, ...analysisModels, ...linkModels];
+const List<LocalModel> allModels = [
+  ...models,
+  ...meaningModels,
+  ...analysisModels,
+  ...linkModels,
+  ...markModels,
+];
 
 /// Models for translation, the better ones for a pair of languages first.
 const models = [
