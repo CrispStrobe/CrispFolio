@@ -477,27 +477,28 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
 
   /// Works out which words of [translation] render which of [source]. Returns
   /// the id of the linked text: a new one if the two were divided differently.
-  Future<String> linkWords(String source, String translation) async {
+  /// An installed [model] does it better but more slowly.
+  Future<String> linkWords(String source, String translation, {WordLinkModel? model}) async {
     final key = (source, translation);
     if (linking.containsKey(key)) return translation;
     linking[key] = 0;
     notifyListeners();
     try {
       final helpers = await alignmentHelpers(this, await open(source), await open(translation));
-      final bytes = await _link(
-        (
-          source: await _bytes(source),
-          translation: await _bytes(translation),
-          helpers: [
-            for (final h in helpers)
-              (await _bytes(h.source.info.id), await _bytes(h.translation.info.id)),
-          ],
-        ),
-        (done) {
-          linking[key] = done;
-          notifyListeners();
-        },
+      final job = (
+        source: await _bytes(source),
+        translation: await _bytes(translation),
+        helpers: [
+          for (final h in helpers)
+            (await _bytes(h.source.info.id), await _bytes(h.translation.info.id)),
+        ],
       );
+      void tell(double done) {
+        linking[key] = done;
+        notifyListeners();
+      }
+
+      final bytes = await (model == null ? _link(job, tell) : _models.link(job, model, tell));
       // It may have been removed meanwhile.
       if (has(translation)) await add(bytes);
       return PackInfo.peek(bytes)!.id;

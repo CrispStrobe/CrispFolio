@@ -32,9 +32,17 @@ Open tasks only.
 19. **Greek corpora** (sizes checked December 2026):
     - Open Greek Corpus (81.9M tokens): the licences of the layers are not cleared, so it waits.
 20. **Models for Greek and Latin** (each needs converting to our engine and
-    checking against test texts): Logion BERT (MIT), SPhilBERTa, GreTa, PhilBERTa
-    WordAlignment, SHLM-GRC-EN and Stanford Stanza GRC (Apache-2.0), the Dilemma
-    lemmatizer (MIT, 4.2M parameters, ONNX) and Morpheus/ikelos (MPL-2.0).
+    checking against test texts): Logion BERT (MIT), SPhilBERTa, GreTa, SHLM-GRC-EN
+    and Stanford Stanza GRC (Apache-2.0), the Dilemma lemmatizer (MIT, 4.2M
+    parameters, ONNX) and Morpheus/ikelos (MPL-2.0).
+    - **Names in Greek**: `UGARIT/grc-ner-xlmr` (MIT) marks persons, places and
+      peoples; its authors report F1 of 93, 82 and 90 %. Our engine reads its kind of
+      model already. It needs the layer that names the classes, a place to store them,
+      and a list and search of the names in the app.
+    - **Greek with Portuguese**: `UGARIT/grc-por-alignment-v3` is trained for this pair,
+      but states no licence. Ask its authors.
+    - **Links for modern languages**: awesome-align (mBERT) was about as good as our own
+      method for German and English. It could help short texts, which teach little.
 21. **Greek morphology engines** (checked December 2026). MPL-2.0 is allowed, so
     we need not write Ancient Greek analysis from scratch:
     - perseids-tools/morpheus (C) and ikelos, used by greCy (Python), both

@@ -127,6 +127,37 @@ class _BrowserModels implements ModelStore {
     final pack = await desk.run('assemble', [text.toJS, model.credit.toJS, ...parts]);
     return (pack as JSUint8Array).toDart;
   }, _storage);
+
+  @override
+  Future<Uint8List> link(LinkJob job, WordLinkModel model, void Function(double done) onProgress) =>
+      _beside((desk) async {
+        final pairs = await desk.run('learn', [
+          job.source.toJS,
+          job.translation.toJS,
+          for (final (a, b) in job.helpers) ...[a.toJS, b.toJS],
+        ], tell: _share((done) => onProgress(done * learningShare)));
+        final all = [for (final p in (pairs as JSArray<JSAny?>).toDart) p as JSString];
+        // Reading the model takes as long as some dozen sentences.
+        final most = (all.length / 50).ceil(), count = most < spareWorkers ? most : spareWorkers;
+        final judged = List<JSAny?>.filled(all.length, null);
+        var done = 0;
+        await Future.wait([
+          for (var i = 0; i < count; i++)
+            _beside((helper) async {
+              var at = i;
+              await for (final j in helper.news('judge', [
+                model.id.toJS,
+                for (var p = i; p < all.length; p += count) all[p],
+              ])) {
+                judged[at] = j;
+                at += count;
+                onProgress(learningShare + (1 - learningShare) * ++done / all.length);
+              }
+            }, _storage),
+        ]);
+        final pack = await desk.run('finish', [model.id.toJS, ...judged]);
+        return (pack as JSUint8Array).toDart;
+      }, _storage);
 }
 
 class _DeskTranslator implements Translator {

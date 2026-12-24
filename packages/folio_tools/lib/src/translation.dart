@@ -3,6 +3,8 @@ import 'dart:typed_data';
 import 'package:folio_core/folio_core.dart';
 
 import 'library.dart';
+import 'link_models.dart';
+import 'models.dart';
 
 /// Installed texts with translations in the languages of [source] and
 /// [translation]. They teach the aligner the vocabulary when the texts
@@ -106,6 +108,35 @@ class TranslationLinks {
 
   /// Does the work in small steps. Each gives the share that is done.
   Iterable<double> run() sync* {
+    yield* learn();
+    finish();
+  }
+
+  late final TextAligner _aligner;
+
+  /// Learns the words from the texts, the first part of the work. It matches
+  /// the sentences first if the texts are divided differently.
+  Iterable<double> learn() sync* {
+    yield* _matched();
+    yield* _aligner.learn().map((v) => _reliable == null ? v : (1 + v) / 2);
+  }
+
+  /// The sentences for a [WordLinkModel], none if people have linked the texts.
+  /// Known after [learn].
+  List<SentencePair> get sentences => _aligner.sentences;
+
+  /// Makes the links, also from what the [model] says of each of the [sentences].
+  void finish([WordLinkModel? model, List<Float32List> judged = const []]) {
+    _aligner.link(judged);
+    final info = _translation.info, note = linkNote(_source.info);
+    final others = [...info.notes.where((n) => !n.startsWith(note))];
+    pack = (PackBuilder.from(
+      _translation,
+      info: info.withNotes([...others, if (judged.isNotEmpty) '$note${model!.credit}']),
+    )..layer(linkLayer(_source.info.id), _aligner.links)).build();
+  }
+
+  Iterable<double> _matched() sync* {
     final match = !dividedAlike(_source, _translation);
     if (match) {
       final matcher = TextMatcher(_source, _translation, helpers: _helpers);
@@ -118,14 +149,10 @@ class TranslationLinks {
       _reliable = matcher.reliable;
       _translation = Pack.open(matcher.build(id: matchedId(_source.info.id, _translation.info.id)));
     }
-    final aligner = TextAligner(_source, _translation, helpers: _helpers);
-    yield* aligner.run().map((v) => match ? (1 + v) / 2 : v);
-    pack = (PackBuilder.from(
-      _translation,
-    )..layer(linkLayer(_source.info.id), aligner.links)).build();
+    _aligner = TextAligner(_source, _translation, helpers: _helpers);
   }
 
-  /// The translation with the links, once [run] has come to its end.
+  /// The translation with the links, once all is done.
   late final Uint8List pack;
 }
 

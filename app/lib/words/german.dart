@@ -316,6 +316,14 @@ const german = {
   'Transliteration': 'Umschrift',
   'Glosses': 'Glossen',
   'Link the words': 'Wörter verknüpfen',
+  'Link the words better': 'Wörter besser verknüpfen',
+  'Link': 'Verknüpfen',
+  'A language model compares each sentence with its translation and finds far more of the '
+          'right words. Here this takes {0} min or more. You can go on reading.':
+      'Ein Sprachmodell vergleicht jeden Satz mit seiner Übersetzung und findet weit mehr der '
+      'richtigen Wörter. Hier dauert das {0} min oder länger. Sie können weiterlesen.',
+  'The model is downloaded first, once for all texts: {0} MB, {1}.':
+      'Das Modell wird zuerst heruntergeladen, einmal für alle Texte: {0} MB, {1}.',
   'Perhaps wrong: {0}': 'Vielleicht falsch: {0}',
   'Details of {0}': 'Einzelheiten zu {0}',
   'Details of {0}, marked': 'Einzelheiten zu {0}, gemerkt',

@@ -151,6 +151,18 @@ program, also when the two are divided differently:
 ./folio interlinear sblgnt Joh 1,1 --with=luther         # word by word
 ```
 
+For Greek and Latin, a language model finds far more of the right words. It takes about a
+minute for 10,000 words, and helps with shorter texts without being asked:
+
+```sh
+./folio get links                  # for English and Latin translations (PhilBerta, 543 MB)
+./folio get links-ugarit           # for many other languages (Ugarit, 1.1 GB)
+./folio align tlg0059.tlg003.perseus-grc2 tlg0059.tlg003.perseus-eng2 --model=links  # Plato's Crito
+```
+
+In the app, "Link the words better" stands beside a translation. Models are kept at a quarter
+of their size.
+
 ## Export
 
 ```sh

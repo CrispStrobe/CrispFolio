@@ -1,7 +1,7 @@
 /// Measures how well the words of translations are linked to their source,
 /// against links that people have made.
 ///
-///     dart run packages/folio_tools/tool/word_links.dart <gold.json> <from> <to> [--alone] <text+translation> …
+///     dart run packages/folio_tools/tool/word_links.dart <gold.json> <from> <to> [--alone] [--model=links] <text+translation> …
 ///
 /// The gold standards are those of Ugarit for Ancient Greek, with English or
 /// Latin (github.com/UgaritAlignment/Alignment-Gold-Standards, CC BY-SA 4.0):
@@ -9,7 +9,7 @@
 /// Plato's Crito and Xenophon's Cyropaedia. Each pair of texts is linked as
 /// the app does it, and judged by the sentences found in it. The texts are in
 /// `$FOLIO_HOME`; others there with a translation are learnt from as well,
-/// unless `--alone` is given.
+/// unless `--alone` is given. `--model` takes the help of an installed model.
 library;
 
 import 'dart:convert';
@@ -40,14 +40,21 @@ Future<void> main(List<String> arguments) async {
       ),
   ];
   final alone = named.contains('--alone'), library = FolderLibrary(Directory(home));
+  final wanted = named.where((n) => n.startsWith('--model=')).firstOrNull?.substring(8);
+  final model = wanted == null ? null : linkModels.singleWhere((m) => m.id == wanted);
   final all = _Score();
-  for (final ids in named.where((n) => n != '--alone')) {
+  for (final ids in named.where((n) => !n.startsWith('--'))) {
     final (:source, :translation) = pair(ids);
     final helpers = alone
         ? const <TextPair>[]
         : await alignmentHelpers(library, source, translation);
     final watch = Stopwatch()..start();
-    final work = TranslationLinks(source, translation, helpers: helpers)..run().forEach((_) {});
+    final work = TranslationLinks(source, translation, helpers: helpers)..learn().forEach((_) {});
+    if (model == null) {
+      work.finish();
+    } else {
+      work.finish(model, await library.judge(model, work.sentences).toList());
+    }
     watch.stop();
     final score = _judge(source, Pack.open(work.pack), gold);
     if (score.sentences == 0) continue;

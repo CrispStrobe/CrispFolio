@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 
 import 'analysis.dart';
 import 'library.dart';
+import 'link_models.dart';
 import 'machine.dart';
 import 'opus.dart';
 
@@ -128,6 +129,39 @@ class AnalysisModel extends LocalModel {
       convert || megabytes < 100 ? most : most.clamp(1, phone ? 1 : 3);
 }
 
+/// A model that tells which words of a sentence and its translation belong
+/// together.
+class WordLinkModel extends LocalModel {
+  const WordLinkModel({
+    required super.id,
+    required super.title,
+    required super.megabytes,
+    required this.from,
+    required this.to,
+    required super.licence,
+    required super.credit,
+    required super.address,
+    this.weights = 'model.safetensors',
+    this.pieces,
+  }) : super(convert: true);
+
+  /// The languages of the texts and of their translations.
+  final Set<String> from, to;
+
+  /// The names of the files with the numbers and, if it is not
+  /// `tokenizer.json`, with the pieces of words.
+  final String weights;
+  final String? pieces;
+
+  /// These models tell most in the middle, as awesome-align found for BERT.
+  static const layers = 8;
+
+  bool fits(PackInfo text, PackInfo translation) {
+    final a = text.language.split('-').first, b = translation.language.split('-').first;
+    return a != b && from.contains(a) && to.contains(b);
+  }
+}
+
 /// Models for the search by meaning, the best first.
 const meaningModels = [
   MeaningSearchModel(
@@ -163,7 +197,7 @@ const meaningModels = [
   ),
 ];
 
-const List<LocalModel> allModels = [...models, ...meaningModels, ...analysisModels];
+const List<LocalModel> allModels = [...models, ...meaningModels, ...analysisModels, ...linkModels];
 
 /// Models for translation, the better ones for a pair of languages first.
 const models = [
@@ -283,6 +317,18 @@ Future<void> downloadModel(
       return out.takeBytes();
     }
 
+    if (model is WordLinkModel) {
+      final pieces = model.pieces;
+      return await convertBert(
+        name: model.id,
+        config: utf8.decode(await file('config.json')),
+        tokenizer: pieces == null ? utf8.decode(await file('tokenizer.json')) : null,
+        pieces: pieces == null ? null : await file(pieces),
+        weights: counted(await open('${model.address}/${model.weights}'), 1),
+        layers: WordLinkModel.layers,
+        write: workshop.write,
+      );
+    }
     if (model.convertsInPassing) {
       return await convertBert(
         name: model.id,
