@@ -163,8 +163,7 @@ class FolderLibrary
   };
 
   /// Whether the native library that [model] needs, if any, is here.
-  static bool canRun(LocalModel model) =>
-      model.native == null || nativeLibrary(model is MarkModel ? 'crispembed' : 'crispasr') != null;
+  static bool canRun(LocalModel model) => model.native == null || nativeLibrary('crispasr') != null;
 
   @override
   Future<Uint8List> analyse(Uint8List text, AnalysisModel model) => analyseText(
@@ -207,8 +206,14 @@ class FolderLibrary
       matchWords(modelFile(model.id).path, pairs, workers: Platform.numberOfProcessors.clamp(1, 4));
 
   @override
-  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) =>
-      NativeMarker(nativeLibrary('crispembed')!, modelFile(model.id).path).mark(texts);
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts, {int? workers}) {
+    final path = modelFile(model.id).path;
+    if (nativeLibrary('crispembed') case final library? when NativeMarker.isIn(library)) {
+      return NativeMarker(library, path).mark(texts);
+    }
+    final most = workers ?? Platform.numberOfProcessors - 1;
+    return markWords(path, texts, workers: most.clamp(1, 6));
+  }
 
   File _directions(String text, String model) {
     _file(text);

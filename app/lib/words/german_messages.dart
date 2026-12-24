@@ -10,12 +10,9 @@ const germanMessages = {
   'Persons, places and peoples': 'Personen, Orte und Völker',
   'Meanings at each place': 'Bedeutungen an jeder Stelle',
   'Vowel points and accents': 'Vokalzeichen und Akzente',
-  'Vowel signs for Arabic; needs the native library of CrispEmbed':
-      'Vokalzeichen für Arabisch; braucht die native Bibliothek von CrispEmbed',
-  'Vowel points for modern Hebrew; needs the native library of CrispEmbed':
-      'Vokalpunkte für modernes Hebräisch; braucht die native Bibliothek von CrispEmbed',
-  'Vowel points for the Bible and the Mishnah; needs the native library of CrispEmbed':
-      'Vokalpunkte für Bibel und Mischna; braucht die native Bibliothek von CrispEmbed',
+  'Vowel signs for Arabic': 'Vokalzeichen für Arabisch',
+  'Vowel points for modern Hebrew': 'Vokalpunkte für modernes Hebräisch',
+  'Vowel points for the Bible and the Mishnah': 'Vokalpunkte für Bibel und Mischna',
   'Printed translations': 'Gedruckte Übersetzungen',
   'Machine translation': 'Maschinelle Übersetzung',
   'Search by meaning': 'Suche nach dem Sinn',

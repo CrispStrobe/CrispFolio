@@ -180,7 +180,7 @@ class WordLinkModel extends LocalModel {
   }
 }
 
-/// A model that adds the marks that are often left out, in the native library.
+/// A model that adds the marks that are often left out.
 class MarkModel extends LocalModel {
   const MarkModel({
     required super.id,
@@ -191,7 +191,7 @@ class MarkModel extends LocalModel {
     required super.credit,
     required super.address,
     this.surer = false,
-  }) : super(native: 'diacritizer');
+  });
 
   final String language;
 

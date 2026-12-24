@@ -68,14 +68,15 @@ Open tasks only.
       take its marks, and the answer names the place. Open: quotations in another spelling.
     - **FD-3, with models** (commands done): Ichkil for Arabic and Nakdimon for modern Hebrew,
       through CrispEmbed. Words that FD-1 knows for certain stay as they are, which gives better
-      results than the model alone: [docs/DESIGN.md](DESIGN.md#points-and-accents). Open, after
-      `DIA-03`: the published files with fixed addresses, a version of CrispEmbed with this engine in
-      `native/build.sh`, Android; then the same GGUF files in Dart for browsers.
+      results than the model alone: [docs/DESIGN.md](DESIGN.md#points-and-accents). The same
+      files run in Dart, so also in browsers and without the native library. Open, after `DIA-03`: the
+      published files with fixed addresses, and a version of CrispEmbed with this engine in
+      `native/build.sh`.
     - **FD-4, in the app** (mostly done): the app adds the marks to a whole text and shows them in
       place of the bare words, also word by word, with a switch; doubtful words are underlined, and a
       tap tells how sure they are, the other readings or the edition. The marks are layers of their
       own, so the printed text is not changed. An installed model reads the words that the texts
-      leave in doubt; the libraries in the app need the version of CrispEmbed that FD-3 waits for.
+      leave in doubt.
       Open: a switch for Arabic case endings.
     - **FD-5, whole texts** (done): the export writes the marks on demand and says where they come
       from (`folio export --marks`), and the transliteration of Arabic has its vowels.

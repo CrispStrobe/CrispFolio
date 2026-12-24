@@ -57,7 +57,7 @@ class _FolderModels implements ModelStore {
 
   @override
   bool canHold(LocalModel model) =>
-      FolderLibrary.canRun(model) && (model.native == null || model is MarkModel || !_onPhone);
+      FolderLibrary.canRun(model) && (model.native == null || !_onPhone);
 
   static final _onPhone = Platform.isAndroid || Platform.isIOS;
 
@@ -125,7 +125,7 @@ class _FolderModels implements ModelStore {
 
   @override
   Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) =>
-      _library.mark(model, texts);
+      _library.mark(model, texts, workers: _onPhone ? 2 : Platform.numberOfProcessors ~/ 2);
 
   @override
   Future<Uint8List> link(

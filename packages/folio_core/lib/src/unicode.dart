@@ -34,7 +34,8 @@ int _markClass(int rune) {
 /// and cantillation, Arabic vowel signs.
 bool isMark(int rune) => _markClass(rune) != 0;
 
-int _combiningClass(int rune) {
+/// The place of a mark in canonical order, and 0 for all that stays where it is.
+int combiningClass(int rune) {
   final c = _markClass(rune);
   return c == 255 ? 0 : c;
 }
@@ -63,11 +64,11 @@ List<int> decompose(String text) {
   }
   // Insertion sort inside each run of marks: runs are a handful long.
   for (var i = 1; i < out.length; i++) {
-    final c = _combiningClass(out[i]);
+    final c = combiningClass(out[i]);
     if (c == 0) continue;
     final rune = out[i];
     var j = i;
-    while (j > 0 && _combiningClass(out[j - 1]) > c) {
+    while (j > 0 && combiningClass(out[j - 1]) > c) {
       out[j] = out[j - 1];
       j--;
     }
@@ -83,7 +84,7 @@ String compose(String text) {
   var starter = -1;
   var lastClass = 0;
   for (final rune in runes) {
-    final c = _combiningClass(rune);
+    final c = combiningClass(rune);
     if (starter >= 0) {
       final blocked = out.length - 1 != starter && (lastClass == 0 || lastClass >= c);
       if (!blocked) {

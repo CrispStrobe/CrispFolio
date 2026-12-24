@@ -218,9 +218,22 @@ void _match((SendPort, String, List<SentencePair>) job) {
   }
 }
 
+/// Adds marks to [texts] with several isolates that each read the model from
+/// [path]. See [DartMarker].
+Future<List<List<Reading>>> markWords(String path, List<String> texts, {int workers = 2}) {
+  final letters = texts.fold(0, (n, t) => n + t.length);
+  final most = min(workers, min(texts.length, (letters / 1000).ceil()));
+  return _share<String, List<Reading>>(texts, max(most, 1), path, _markWords).toList();
+}
+
+void _markWords((SendPort, String, List<String>) job) {
+  final (answers, path, texts) = job;
+  DartMarker.ofFile(File(path).readAsBytesSync()).steps(texts).last!.forEach(answers.send);
+}
+
 /// Lets [count] isolates do [work] for the [jobs] in turn, and gives the results
 /// in the order of the jobs.
-Stream<Float32List> _share<T>(
+Stream<R> _share<T, R>(
   List<T> jobs,
   int count,
   String model,
@@ -238,7 +251,7 @@ Stream<Float32List> _share<T>(
     for (var t = 0; t < jobs.length; t++) {
       final answer = answers[t % count];
       await answer.moveNext();
-      if (answer.current case final Float32List result) {
+      if (answer.current case final R result) {
         yield result;
       } else {
         throw FormatException('${(answer.current as List).first}');
@@ -365,6 +378,15 @@ final class _Marked extends Struct {
 /// which leaves the letters and the marks that are there as they are.
 class NativeMarker {
   NativeMarker(this.library, this.model, {this.threads = 1});
+
+  /// Whether [library] is new enough. Otherwise [markWords] does the same.
+  static bool isIn(String library) {
+    try {
+      return DynamicLibrary.open(library).providesSymbol('crispembed_diacritizer_open');
+    } on ArgumentError {
+      return false;
+    }
+  }
 
   /// Path of the library and of the model file.
   final String library, model;

@@ -339,9 +339,8 @@ is right if all its marks are:
   those that were learnt from.
 - Learning a million words takes 5 seconds, and the program then takes 600 MB. One that stays open
   learns only once. It stops at three million words and says how many texts were not used.
-- A model (`folio get marks-arabic`, `marks-hebrew` or `marks-older-hebrew`, run by the native library of CrispEmbed)
-  marks the words whose likeliest reading has a share below 90 %, and those that were never seen.
-  Both together are better than either:
+- A model (`folio get marks-arabic`, `marks-hebrew` or `marks-older-hebrew`) marks the words whose
+  likeliest reading has a share below 90 %, and those that were never seen. Both together are better than either:
 
 | Learnt from | Tested on | Texts | Model | Both |
 |---|---|---|---|---|
@@ -349,8 +348,12 @@ is right if all its marks are:
 | `vandyck` | seven surahs of the Qur'an (7,145 words) | 47.2 % | 77.2 % | 75.7 % |
 | `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 72.0 % | 70.5 % | 76.0 % |
 
-- The model runs in one thread. More of them wait busily for each other, and on a computer with
-  other work they took up to fifty times as long. It marks some hundreds of words in a second.
+- The native library of CrispEmbed runs the model if it is there and new enough, some hundreds of
+  words in a second in one thread. More threads wait busily for each other, and on a computer with
+  other work they took up to fifty times as long.
+- Otherwise `DartMarker` does it, also in browsers: 80 to 190 words in a second for each isolate or
+  worker. On 5,900 words of Hebrew and Arabic its marks were those of the native library, with
+  models of 16 or 32 bits. With 8 bits, 5 words differed, since it rounds only the weights.
 - `marks-hebrew` is for modern Hebrew only: on the Bible it has 58 % of the words right, and the
   texts more.
 - `marks-older-hebrew` decides a doubtful word only where it is surer than the texts

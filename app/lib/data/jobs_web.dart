@@ -124,6 +124,21 @@ class Jobs {
         final engine = _engines[text(0)] ??= DartEncoder.ofFile(await _read(text(0)));
         await (engine as Encoder).encode(texts(1)).forEach((d) => tell(d.toJS));
         return null;
+      case 'mark':
+        final engine = _engines[text(0)] ??= DartMarker.ofFile(await _read(text(0)));
+        for (final step in (engine as DartMarker).steps(texts(1))) {
+          if (step == null) {
+            await Future<void>.delayed(Duration.zero);
+            continue;
+          }
+          return jsonEncode([
+            for (final words in step)
+              [
+                for (final w in words) [w.text, w.share],
+              ],
+          ]).toJS;
+        }
+        return null;
       default:
         throw ArgumentError.value(kind);
     }

@@ -225,8 +225,8 @@ the installed texts that have them:
 ./folio export <text> --marks --out=marked.docx           # a whole text, or in the app
 ```
 
-A model marks words that the texts do not know for sure. It needs the native library of CrispEmbed
-(see [below](#faster-with-native-libraries)):
+A model marks words that the texts do not know for sure. The native library of CrispEmbed makes it
+faster (see [below](#faster-with-native-libraries)):
 
 ```sh
 ./folio get marks-arabic         # Ichkil, for Arabic
@@ -256,9 +256,9 @@ others or see your keys.
 
 `$CRISPASR_LIBRARY` and `$CRISPEMBED_LIBRARY` may name the libraries of
 [CrispASR](https://github.com/CrispStrobe/CrispASR) and
-[CrispEmbed](https://github.com/CrispStrobe/CrispEmbed). They are needed only for MADLAD and
-for the models that add marks, and speed up the search by meaning. `native/build.sh linux`, `macos` or `android` builds them into
-the app, before `flutter build`. In browsers a small WebAssembly module does the arithmetic.
+[CrispEmbed](https://github.com/CrispStrobe/CrispEmbed). They are needed only for MADLAD, and
+speed up the search by meaning and the models that add marks. `native/build.sh linux`, `macos` or
+`android` builds them into the app, before `flutter build`. In browsers a small WebAssembly module does the arithmetic.
 
 ## Packages
 
@@ -266,7 +266,7 @@ the app, before `flutter build`. In browsers a small WebAssembly module does the
 |---|---|
 | `folio_core` | Packs, references, folding, search, quotation check, linking of translations, parallels, statistics. No dependencies, no `dart:io`. |
 | `folio_import` | Importers, the catalogue of sources, and the index of the collections. |
-| `folio_translate` | Engines for translation, for the search by meaning and for the analysis of Hebrew. |
+| `folio_translate` | Engines for translation, for the search by meaning, for the analysis of Hebrew and for adding marks. |
 | `folio_analysis` | Lemmas, word classes, forms and syntax with spaCy pipelines, transformers included. |
 | `folio_tools` | One registry of commands for the command line, MCP and the app; services, corpora, export. |
 | `app` | The Flutter app. Outside the pub workspace, so that the packages need no Flutter. |

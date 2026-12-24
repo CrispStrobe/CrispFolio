@@ -17,7 +17,7 @@ const _enough = 3000000;
 const markModels = [
   MarkModel(
     id: 'marks-arabic',
-    title: 'Vowel signs for Arabic; needs the native library of CrispEmbed',
+    title: 'Vowel signs for Arabic',
     megabytes: 8,
     language: 'ar',
     licence: 'MIT',
@@ -26,7 +26,7 @@ const markModels = [
   ),
   MarkModel(
     id: 'marks-hebrew',
-    title: 'Vowel points for modern Hebrew; needs the native library of CrispEmbed',
+    title: 'Vowel points for modern Hebrew',
     megabytes: 16,
     language: 'he',
     licence: 'MIT',
@@ -35,7 +35,7 @@ const markModels = [
   ),
   MarkModel(
     id: 'marks-older-hebrew',
-    title: 'Vowel points for the Bible and the Mishnah; needs the native library of CrispEmbed',
+    title: 'Vowel points for the Bible and the Mishnah',
     megabytes: 12,
     language: 'hbo',
     licence: 'MIT',
