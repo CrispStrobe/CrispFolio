@@ -9,6 +9,7 @@ import 'package:folio_translate/native.dart';
 import 'package:http/http.dart' as http;
 
 import 'analyse_io.dart';
+import 'cancel.dart';
 import 'library.dart';
 import 'link_models.dart';
 import 'meaning.dart';
@@ -253,7 +254,9 @@ class FolderLibrary
     http.Client client, {
     void Function(double done)? onProgress,
     Duration pause = const Duration(seconds: 1),
+    CancellationToken? cancel,
   }) async {
+    cancel?.throwIfCancelled();
     final target = modelFile(model.id);
     target.parent.createSync(recursive: true);
     final resumable = !model.convert && model.parts == 1;
@@ -269,7 +272,14 @@ class FolderLibrary
     final workshop = FileWorkshop(part, resume: resumable);
     var finished = false;
     try {
-      await downloadModel(model, client, workshop, onProgress: onProgress, pause: pause);
+      await downloadModel(
+        model,
+        client,
+        workshop,
+        onProgress: onProgress,
+        pause: pause,
+        cancel: cancel,
+      );
       for (final Object? engine in [_engines.remove(model.id), _encoders.remove(model.id)]) {
         if (engine is Closeable) await engine.close();
       }

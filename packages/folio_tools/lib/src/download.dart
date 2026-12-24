@@ -6,6 +6,7 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:http/http.dart' as http;
 
+import 'cancel.dart';
 import 'library.dart';
 import 'persistently.dart';
 
@@ -22,10 +23,13 @@ Future<Download> download(
   Duration timeout = const Duration(minutes: 2),
   Duration pause = const Duration(seconds: 1),
   String? expectedSha256,
+  CancellationToken? cancel,
 }) async {
+  cancel?.throwIfCancelled();
   final digests = <String, Digest>{};
   var total = 0;
   Future<Uint8List> load(Uri address, [(int, int)? range]) async {
+    cancel?.throwIfCancelled();
     final request = http.Request('GET', address);
     if (range case (final from, final length)) {
       request.headers['Range'] = 'bytes=$from-${from + length - 1}';
@@ -36,6 +40,7 @@ Future<Download> download(
       range: range,
       timeout: timeout,
       pause: pause,
+      cancel: cancel,
       onBytes: (n) => onBytes?.call(total += n),
     );
   }
@@ -44,6 +49,7 @@ Future<Download> download(
   try {
     if (entry.made case final address?) {
       final raw = await load(address);
+      cancel?.throwIfCancelled();
       if (expectedSha256 != null) {
         final actual = sha256.convert(raw).toString();
         if (actual != expectedSha256.toLowerCase()) {
@@ -59,11 +65,16 @@ Future<Download> download(
       );
       return bytes;
     });
+  } on CancelledException {
+    rethrow;
   } on http.ClientException catch (e) {
+    if (cancel?.isCancelled ?? false) throw const CancelledException();
     throw UserError('Download failed: ${e.message}');
   } on TimeoutException {
+    if (cancel?.isCancelled ?? false) throw const CancelledException();
     throw UserError('Download timed out');
   }
+  cancel?.throwIfCancelled();
   // One number for all files, whatever order they arrived in.
   final all = [for (final a in digests.keys.toList()..sort()) '$a ${digests[a]}'].join('\n');
   result.pack.info.revision = 'sha256:${sha256.convert(utf8.encode(all))}';
@@ -80,13 +91,22 @@ Future<Uint8List> _fetchBytes(
   (int, int)? range,
   required Duration timeout,
   required Duration pause,
+  CancellationToken? cancel,
   void Function(int bytes)? onBytes,
 }) => persistently(pause, () async {
   final again = http.Request(request.method, request.url)..headers.addAll(request.headers);
-  final response = await answerTo(client, again, timeout, good: {200, if (range != null) 206});
+  final response = await answerTo(
+    client,
+    again,
+    timeout,
+    good: {200, if (range != null) 206},
+    cancel: cancel,
+  );
   final parts = BytesBuilder(copy: false);
+  final stream = cancel?.bind(response.stream.timeout(timeout)) ?? response.stream.timeout(timeout);
   try {
-    await for (final part in response.stream.timeout(timeout)) {
+    await for (final part in stream) {
+      cancel?.throwIfCancelled();
       parts.add(part);
       onBytes?.call(part.length);
     }
@@ -98,4 +118,4 @@ Future<Uint8List> _fetchBytes(
   // Some servers send the whole file all the same.
   if (range == null || response.statusCode == 206) return bytes;
   return Uint8List.sublistView(bytes, range.$1, range.$1 + range.$2);
-});
+}, cancel: cancel);

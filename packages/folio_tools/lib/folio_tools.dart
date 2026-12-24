@@ -4,6 +4,7 @@ library;
 
 export 'src/aids.dart';
 export 'src/analysis.dart';
+export 'src/cancel.dart';
 export 'src/commands.dart';
 export 'src/corpus.dart';
 export 'src/download.dart';

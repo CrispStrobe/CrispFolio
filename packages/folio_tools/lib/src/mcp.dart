@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'cancel.dart';
 import 'commands.dart';
 import 'library.dart';
 
@@ -16,33 +17,18 @@ class _RequestContext {
   _RequestContext(this.progress);
 
   final void Function(num progress, {num? total, String? message})? progress;
-  final _listeners = <void Function()>[];
-  var cancelled = false;
-
-  void cancel() {
-    if (cancelled) return;
-    cancelled = true;
-    for (final listener in List.of(_listeners)) {
-      listener();
-    }
-    _listeners.clear();
-  }
-
-  void onCancel(void Function() listener) {
-    if (cancelled) {
-      listener();
-    } else {
-      _listeners.add(listener);
-    }
-  }
+  final token = CancellationToken();
 }
 
+/// The cancellation token for the current MCP request, if any.
+CancellationToken? currentCancellationToken() =>
+    (Zone.current[_contextKey] as _RequestContext?)?.token;
+
 /// Whether the current MCP request has been cancelled by the client.
-bool isRequestCancelled() => (Zone.current[_contextKey] as _RequestContext?)?.cancelled ?? false;
+bool isRequestCancelled() => currentCancellationToken()?.isCancelled ?? false;
 
 /// Registers [listener] to run if the current MCP request is cancelled.
-void onRequestCancelled(void Function() listener) =>
-    (Zone.current[_contextKey] as _RequestContext?)?.onCancel(listener);
+void onRequestCancelled(void Function() listener) => currentCancellationToken()?.onCancel(listener);
 
 /// Reports progress for the current MCP request when the client supplied a
 /// `progressToken`.
@@ -91,7 +77,7 @@ class McpServer {
         : const <String, Object?>{};
     if (!message.containsKey('id')) {
       if (message['method'] == 'notifications/cancelled' && params.containsKey('requestId')) {
-        _active[params['requestId']]?.cancel();
+        _active[params['requestId']]?.token.cancel();
       }
       return null;
     }
@@ -145,22 +131,24 @@ class McpServer {
         );
         _active[id] = context;
         try {
-          Future<Json> run() async => context.cancelled
+          Future<Json> run() async => context.token.isCancelled
               ? const {}
               : await runZoned(
                   () => command(_library, arguments),
                   zoneValues: {_contextKey: context},
                 );
           final result = await (command.stores ? _inTurn(run) : run());
-          if (context.cancelled) return null;
+          if (context.token.isCancelled) return null;
           return _result(id, {
             'content': [
               {'type': 'text', 'text': jsonEncode(result)},
             ],
             'structuredContent': result,
           });
+        } on CancelledException {
+          return null;
         } on UserError catch (e) {
-          if (context.cancelled) return null;
+          if (context.token.isCancelled) return null;
           return _result(id, {
             'content': [
               {'type': 'text', 'text': e.message},
@@ -168,7 +156,7 @@ class McpServer {
             'isError': true,
           });
         } on Object catch (e) {
-          if (context.cancelled) return null;
+          if (context.token.isCancelled) return null;
           return _error(id, -32603, '$e');
         } finally {
           _active.remove(id);

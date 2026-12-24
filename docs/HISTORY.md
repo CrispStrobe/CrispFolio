@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-10a, Cooperative cancellation in `folio_tools`**: added `CancellationToken` and
+  `CancelledException` (`packages/folio_tools/lib/src/cancel.dart`) with `delay()` and stream
+  `bind()` cancellation; wired cooperative cancellation through `persistently`/`answerTo`,
+  `download` (rolling back reported bytes on abort), `downloadModel` and `FolderLibrary.getModel`
+  (preserving resumable `.part` files), `analyseText` (killing spawned worker isolates immediately
+  on cancel), and `McpServer`, with unit tests in `packages/folio_tools/test/cancel_test.dart`.
 - **IMP-11b, Extract `ReaderController`**: extracted `ReaderController` (`app/lib/pages/reader/controller.dart`)
   from `app/lib/pages/reader/body.dart` covering anchor/current passage tracking, jump history,
   parallel text loading/compatibility, view mode resolution, word-link counterparts, and pack
