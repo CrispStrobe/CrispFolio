@@ -70,8 +70,7 @@ Open tasks only.
       through CrispEmbed. Words that FD-1 knows for certain stay as they are, which gives better
       results than the model alone: [docs/DESIGN.md](DESIGN.md#points-and-accents). The same
       files run in Dart, so also in browsers and without the native library. Open, after `DIA-03`: the
-      published files with fixed addresses, and a version of CrispEmbed with this engine in
-      `native/build.sh`.
+      published files with fixed addresses.
     - **FD-4, in the app** (mostly done): the app adds the marks to a whole text and shows them in
       place of the bare words, also word by word, with a switch; doubtful words are underlined, and a
       tap tells how sure they are, the other readings or the edition. The marks are layers of their

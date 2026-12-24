@@ -52,7 +52,7 @@ both() {
 
 mkdir -p "$work"
 asr=$(source_of CrispASR v0.8.61 "${CRISPASR_SOURCE:-}")
-embed=$(source_of CrispEmbed v0.17.21 "${CRISPEMBED_SOURCE:-}")
+embed=$(source_of CrispEmbed 5e2a1e56655f3fc0b61ff0f415123cd36bc173d3 "${CRISPEMBED_SOURCE:-}")
 case $platform in
   linux) both linux "$app/linux/engines" ;;
   macos)
