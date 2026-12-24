@@ -212,6 +212,7 @@ class _ImportPageState extends State<ImportPage> {
 
   @override
   Widget build(BuildContext context) {
+    FolioWords.of(context);
     const gap = SizedBox(height: 14);
     Widget choice(
       String label,

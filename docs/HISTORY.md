@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **Correction to IMP-12**: a tile on the start page, the collections and the import page stayed in
+  the old language after a switch. A test now opens every page at once and compares.
 - **Corrections to IMP-09 and IMP-24**: a key that the secure storage refuses stays in
   `service.json`, where it was lost at the next start; on macOS the app uses the keychain that
   needs no entitlement, since the other refused every key. Ctrl+C ends the command line within a

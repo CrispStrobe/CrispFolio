@@ -28,6 +28,8 @@ class FolioWords {
   static const LocalizationsDelegate<FolioWords> delegate = _FolioLocalizationsDelegate();
 
   /// Returns the [FolioWords] for [context], subscribing [context] to locale changes.
+  /// A widget that uses [tr] and is `const` or a page has to call this or
+  /// `ShelfScope.of`, or it stays in the old language.
   static FolioWords of(BuildContext context) =>
       Localizations.of<FolioWords>(context, FolioWords) ?? FolioWords(appLanguage);
 
