@@ -388,7 +388,8 @@ compared.
   `?` for a word that was never seen.
 - If words were copied from an edition, the text gets its attribution, and its licence if that is
   the stricter one. What is only learnt from an edition does not change them.
-- The app shows such words in the place of the bare ones, doubtful ones with dots below. A tap
+- The app shows such words in the place of the bare ones, doubtful ones in grey: a line
+  below would run through the points. A tap
   tells the origin and the other readings. A switch goes back to the text as printed.
 - It is offered only for texts that `lacksMarks` calls bare: fewer than 30 % of the words have a
   mark.

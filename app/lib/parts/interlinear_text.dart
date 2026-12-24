@@ -81,7 +81,12 @@ class InterlinearText extends StatelessWidget {
               children: [
                 Text(
                   points ? markedText(pack, u.from, u.to).trim() : u.text(pack).trim(),
-                  style: source,
+                  style:
+                      points &&
+                          [for (var t = u.from; t < u.to; t++) AddedMarks.of(pack, t)]
+                              .any((m) => m?.doubtful ?? false)
+                      ? source.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)
+                      : source,
                   textDirection: direction,
                 ),
                 if (latin != null) Text(latin, style: small, textDirection: TextDirection.ltr),

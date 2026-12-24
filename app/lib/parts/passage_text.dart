@@ -37,7 +37,7 @@ class PassageText extends StatefulWidget {
   final Set<int> counterparts;
 
   /// Whether words stand with the points or accents that a program added, the
-  /// doubtful ones underlined.
+  /// doubtful ones in grey.
   final bool points;
   final void Function(int token)? onWord;
 
@@ -102,9 +102,7 @@ class _PassageTextState extends State<PassageText> {
                 ? null
                 : TextStyle(
                     backgroundColor: color,
-                    decoration: doubtful ? TextDecoration.underline : null,
-                    decorationStyle: TextDecorationStyle.dotted,
-                    decorationColor: colors.tertiary,
+                    color: doubtful ? colors.onSurfaceVariant : null,
                   ),
           ),
         );

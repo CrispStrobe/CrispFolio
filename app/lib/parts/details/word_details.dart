@@ -142,14 +142,14 @@ class _WordDetailsState extends State<_WordDetails> {
         children: [
           Text(told, style: theme.bodySmall),
           for (final (text, share) in added.others)
-            Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(text: text, style: readingStyle(context, info.language, 20)),
-                  TextSpan(text: '  ${percent(share)}'),
-                ],
-              ),
-              style: theme.bodySmall,
+            // Two texts, so that a word from right to left does not turn the number.
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              children: [
+                Text(text, style: readingStyle(context, info.language, 20)),
+                Text(percent(share), style: theme.bodySmall),
+              ],
             ),
         ],
       ),

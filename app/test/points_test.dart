@@ -56,6 +56,15 @@ void main() {
       expect(pack.text(0, 4).trim(), 'λογος, ην τις εκει');
       expect(hasAddedMarks(pack.info), isTrue);
 
+      // What is doubtful is grey, here and word for word.
+      final grey = Theme.of(tester.element(find.byType(PassageText).first)).colorScheme;
+      expect(_styled(tester, find.byType(PassageText).first, grey.onSurfaceVariant), [
+        compose('λόγος'),
+        compose('ἦν'),
+        compose('τίς'),
+        compose('ἐκεῖ'),
+      ]);
+
       // A tap finds the word although the letters before it have changed.
       Future<void> tap(String word) async {
         await tester.tapOnText(
@@ -94,6 +103,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('that this text leaves out'), findsNothing);
   });
+}
+
+/// The words in [color].
+List<String> _styled(WidgetTester tester, Finder text, Color color) {
+  final words = <String>[];
+  tester
+      .widget<RichText>(find.descendant(of: text, matching: find.byType(RichText)))
+      .text
+      .visitChildren((span) {
+        if (span is TextSpan && span.text != null && span.style?.color == color) {
+          words.add(compose(span.text!));
+        }
+        return true;
+      });
+  return words;
 }
 
 List<String> _shown(WidgetTester tester) => [

@@ -108,9 +108,8 @@ const german = {
   'Add the accents and breathings that this text leaves out':
       'Die Akzente und Spiritus ergänzen, die dieser Text weglässt',
   'Adding points and accents to {0}': 'Vokalzeichen und Akzente werden ergänzt: {0}',
-  '{0} is shown with points and accents now. Doubtful words are underlined.':
-      '{0} wird jetzt mit Vokalzeichen und Akzenten gezeigt. Zweifelhafte Wörter sind '
-      'unterstrichen.',
+  '{0} is shown with points and accents now. Doubtful words are grey.':
+      '{0} wird jetzt mit Vokalzeichen und Akzenten gezeigt. Zweifelhafte Wörter sind grau.',
   'Added points and accents': 'Ergänzte Vokalzeichen und Akzente',
   'Points and accents as in {0}, {1}': 'Vokalzeichen und Akzente wie in {0}, {1}',
   'This word was never seen with points or accents':

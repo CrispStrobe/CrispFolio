@@ -373,7 +373,7 @@ class _AidTile extends StatelessWidget {
         () => add(
           shelf.addPoints(id),
           tr('Adding points and accents to {0}', [pack.info.shownTitle]),
-          tr('{0} is shown with points and accents now. Doubtful words are underlined.', [
+          tr('{0} is shown with points and accents now. Doubtful words are grey.', [
             pack.info.shownTitle,
           ]),
         ),
