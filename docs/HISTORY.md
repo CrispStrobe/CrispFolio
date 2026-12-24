@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-03, Native FFI lifecycle and safety**: kept persistent worker isolates with open native
+  sessions in `NativeTranslator` and `NativeEncoder` (serialized per-unit requests, explicit
+  `close()` + `Finalizer`, safe stream cancellation without killing mid-FFI, `onError` wiring),
+  and added null-pointer guards in `native/crispasr/translate.cpp`.
 - **IMP-04, Pack and archive performance**: binary-searched `Pack.page()` and indexed prefix
   lookups in `Pack.find()`; decoded zip archives once and enforced a 512 MB uncompressed size cap
   in `CorpusImport`; removed redundant `PackBuilder.from(pack).build()` serialization round-trips
