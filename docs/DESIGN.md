@@ -112,6 +112,15 @@ against 82 %. It gives other hints, though, and knows no other language.
   numbers and lengths. With whole chapters as passages and the verse numbers hidden (Mark, John,
   Acts, Romans 1–16), 99 % of the words stand beside their verse for the Greek New Testament with
   Luther and King James, whose words are linked, and 92 % for the Vulgate, whose words are not.
+  `folio_tools/tool/sentence_lines.dart` does the same for prose with numbered sections. In eleven
+  pairs (Xenophon, Thucydides, Plato, Plutarch, Caesar, Cicero, Tacitus and Augustine with English,
+  Thucydides also with German and French), 97 to 100 % of the words stand beside their section
+  without links, half of them in lines of up to 17 to 36 words. With Livy it is 89 %, because the two
+  editions often number a sentence apart: most lines counted as wrong there are right. Of 60 lines
+  picked at random from all twelve and read, 57 were right and three a sentence off. Linking the
+  words first hardly changes this; it serves to show what only one text has. With every 40th section
+  taken out of the source, 59 to 95 % of its translation stands alone, and 0.1 to 0.9 % of the rest
+  does so wrongly (six pairs).
   `onlyBeside` finds passages that only the translation has, so that none is left out silently. The
   app, `folio read --with`, `read_passage` in MCP and the export use the same two functions.
 - `fillDocx` puts a translation into the Word document that a text was imported from. It finds

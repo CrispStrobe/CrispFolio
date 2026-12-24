@@ -67,6 +67,31 @@ void main() {
     ));
   });
 
+  test('shortened names and ordinal numbers do not end a sentence', () {
+    List<String> sentences(String language, String words) => [
+      for (final (line, _) in read(text('x', language, {'1': words}), 0, null)) line,
+    ];
+    expect(
+      sentences(
+        'la',
+        'Senatus ob res feliciter a P. Scipione gestas supplicationem decrevit. Is venit.',
+      ),
+      ['Senatus ob res feliciter a P. Scipione gestas supplicationem decrevit.', 'Is venit.'],
+    );
+    expect(sentences('la', 'Eo anno consul Cn. Domitius fuit. Bellum gerebat.'), [
+      'Eo anno consul Cn. Domitius fuit.',
+      'Bellum gerebat.',
+    ]);
+    expect(sentences('de', 'Er kam erst am 2. April z. B. nach Rom. Dann ging er.'), [
+      'Er kam erst am 2. April z. B. nach Rom.',
+      'Dann ging er.',
+    ]);
+    expect(sentences('en', 'He is older than I. But she is not.'), [
+      'He is older than I.',
+      'But she is not.',
+    ]);
+  });
+
   test('without another text, sentences stand alone', () {
     expect(read(latin, 0, null).map((r) => r.$1), [
       'Omnis homo naturaliter scire desiderat.',
