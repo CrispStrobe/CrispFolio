@@ -38,6 +38,15 @@ collections: Perseus, First1KGreek, GLAUx, Diorisis, the Latin and Greek church 
 fragments of the Greek historians, papyri, inscriptions, LacusCurtius, The Latin Library, Syriac,
 Coptic, the Mishnah and both Talmuds. In the app: "Find a work in the collections".
 
+For most Greek works, GLAUx knows the dictionary form, form and syntax of each word. They can
+be taken over into the text of Perseus, which has the better print:
+
+```sh
+./folio get glaux.0059-027
+./folio analyse tlg0059.tlg027.perseus-grc2 --from=glaux.0059-027
+./folio syntax tlg0059.tlg027.perseus-grc2 530        # sentences as trees
+```
+
 For the Bible there is more than texts: the apparatus of the SBL Greek New Testament, the
 Hebrew Old Testament Text Project (`hottp`), parallel passages, study notes in four languages,
 and dictionaries of meanings, people, places, animals, plants and things. `folio aids sblgnt`

@@ -172,12 +172,16 @@ class ReadingAids extends StatefulWidget {
 class _ReadingAidsState extends State<ReadingAids> {
   final _all = <AidKind>{};
   bool _asked = false;
+  CatalogueEntry? _edition;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_asked) return;
     _asked = true;
+    analysedEdition(widget.pack.info).then((found) {
+      if (mounted && found != null) setState(() => _edition = found);
+    }).ignore();
     final shelf = ShelfScope.of(context);
     WidgetsBinding.instance.addPostFrameCallback((_) => shelf.loadModels().ignore());
   }
@@ -188,8 +192,16 @@ class _ReadingAidsState extends State<ReadingAids> {
     // What people have done, no program does again.
     final checked = widget.pack.layerNames.contains('morph') && !isGuessed(info);
     final aids = [
-      for (final a in aidsFor(info, readers: shelf.readers, canHold: shelf.canHold))
-        if ((widget.kinds?.contains(a.kind) ?? true) && !(checked && a.kind == AidKind.analysis)) a,
+      for (final a in aidsFor(
+        info,
+        readers: shelf.readers,
+        canHold: shelf.canHold,
+        edition: _edition,
+      ))
+        if ((widget.kinds?.contains(a.kind) ?? true) &&
+            !(checked && a.kind == AidKind.analysis) &&
+            !(checked && a.kind == AidKind.edition && !isAnalysisTakenOver(info)))
+          a,
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -254,6 +266,20 @@ class _AidTile extends StatelessWidget {
         () => add(
           shelf.addAnalysis(id, model as AnalysisModel),
           'Analysing the words of ${pack.info.title}',
+          'each word is analysed now',
+        ),
+      ),
+      AidKind.edition when isAnalysisTakenOver(pack.info) => (
+        'The words have the analysis of ${aid.detail}',
+        null,
+        null,
+      ),
+      AidKind.edition => (
+        'Take over dictionary forms, forms and syntax from another edition: ${aid.detail}',
+        'Take over',
+        () => add(
+          shelf.addAnalysisOf(id, entry!),
+          'Comparing the words of ${pack.info.title}',
           'each word is analysed now',
         ),
       ),
@@ -366,7 +392,7 @@ class _AidTile extends StatelessWidget {
   }
 
   bool get _isAddition =>
-      const {AidKind.words, AidKind.meanings, AidKind.analysis}.contains(aid.kind);
+      const {AidKind.words, AidKind.meanings, AidKind.analysis, AidKind.edition}.contains(aid.kind);
 }
 
 /// A model that only works for certain languages has to be chosen.

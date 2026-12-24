@@ -9,6 +9,7 @@ import 'models.dart';
 /// What helps with reading a text, in the order in which it is offered.
 enum AidKind {
   dictionary('Dictionaries'),
+  edition('Analysis from another edition'),
   analysis('Word classes, forms and syntax'),
   words('Dictionary forms'),
   meanings('Meanings at each place'),
@@ -59,13 +60,21 @@ bool servesLanguage(String dictionary, String text) {
   return a == b || _related.any((group) => group.contains(a) && group.contains(b));
 }
 
+/// The edition of the same Greek work in GLAUx, whose words are analysed, for a
+/// [text] of Perseus or First1KGreek. See [withAnalysisOf].
+Future<CatalogueEntry?> analysedEdition(PackInfo text) async {
+  final m = RegExp(r'^tlg(\d{4})\.tlg(\d{3})\..*-grc').firstMatch(text.id);
+  return m == null ? null : await findEntry('glaux.${m[1]}-${m[2]}');
+}
+
 /// Everything there is for [text], installed or not. The definitions and
 /// translations in one of the [readers] languages come first; translations
-/// into others are left out.
+/// into others are left out. [edition] comes from [analysedEdition].
 List<Aid> aidsFor(
   PackInfo text, {
   List<String> readers = const ['de', 'en'],
   bool Function(LocalModel model)? canHold,
+  CatalogueEntry? edition,
 }) {
   final language = _main(text.language);
   // It is offered for the meanings, and is a dictionary as well.
@@ -99,6 +108,7 @@ List<Aid> aidsFor(
   ];
   return [
     for (final d in dictionaries) Aid._(AidKind.dictionary, entry: d.entry),
+    if (edition != null) Aid._(AidKind.edition, entry: edition),
     for (final m in analysisFor(text))
       if (fitsHere(m)) Aid._(AidKind.analysis, model: m),
     if (formsFor(text) case final forms?) Aid._(AidKind.words, entry: forms),

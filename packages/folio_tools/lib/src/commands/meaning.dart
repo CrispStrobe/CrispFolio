@@ -171,6 +171,15 @@ Future<Json> _lemmas(Library library, Json a) async {
 Future<Json> _analyse(Library library, Json a) async {
   if (library is! WritableLibrary) throw UserError('This library cannot be changed');
   final pack = await library.open(a['text'] as String), info = pack.info;
+  if (a['from'] case final String from) {
+    if (pack.layerNames.contains('morph') && !isGuessed(info) && !isAnalysisTakenOver(info)) {
+      throw UserError('People have analysed the words of "${info.id}" already');
+    }
+    final other = PackBuilder.from(await library.open(from)).build();
+    final (:bytes, :same) = withAnalysisOf(PackBuilder.from(pack).build(), other);
+    await library.store(bytes);
+    return {'text': info.id, 'from': from, 'words': pack.tokenCount, 'same': same};
+  }
   final wanted = a['model'] as String?;
   final fitting = [
     for (final m in analysisFor(info))
@@ -262,12 +271,13 @@ Future<Json> _aids(Library library, Json a) async {
   final done = pack.layerNames.contains('morph') && !isGuessed(info);
   final models = library is ModelLibrary ? library.installedModels : const <String>{};
   final readers = [for (final l in (a['for'] as String).split(',')) l.trim()];
+  final edition = await analysedEdition(info);
   return {
     'text': id,
     'language': info.language,
     'aids': [
-      for (final aid in aidsFor(info, readers: readers))
-        if (!done || aid.kind != AidKind.analysis)
+      for (final aid in aidsFor(info, readers: readers, edition: edition))
+        if (!done || !const {AidKind.analysis, AidKind.edition}.contains(aid.kind))
           {
             'kind': aid.kind.title,
             'id': aid.id,

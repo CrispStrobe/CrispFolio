@@ -450,10 +450,18 @@ final List<Command> commands = [
     'Finds for every word of a text its class, its form, its dictionary form and what it depends '
         'on in the sentence, with a model that runs on this computer, and stores that with the '
         'text. Then pos:, morph:, lemma: and relation: can be searched, such as pos:verb, '
-        'morph:case=abl or relation:nsubj. What people have checked is not replaced.',
-    const [_text, Param('model', 'Id of the model; without it, the best one that is installed')],
+        'morph:case=abl or relation:nsubj. What people have checked is not replaced. With `from`, '
+        'the analysis of another edition of the same work is taken over instead, such as that of '
+        'GLAUx for a text of Perseus.',
+    const [
+      _text,
+      Param('model', 'Id of the model; without it, the best one that is installed'),
+      Param('from', 'Id of an analysed edition of the same work'),
+    ],
     _analyse,
-    (r) => '${r['words']} words of ${r['text']} analysed by a program, not checked. ${r['credit']}',
+    (r) => r['from'] != null
+        ? '${r['same']} of ${r['words']} words of ${r['text']} have the analysis of ${r['from']} now'
+        : '${r['words']} words of ${r['text']} analysed by a program, not checked. ${r['credit']}',
     stores: true,
   ),
   Command(

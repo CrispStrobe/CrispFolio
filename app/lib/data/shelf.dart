@@ -532,6 +532,20 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     if (has(id)) await add(bytes);
   }
 
+  /// Takes over the analysis of another [edition] of the same work, which is
+  /// downloaded if it is not there yet.
+  Future<void> addAnalysisOf(String id, CatalogueEntry edition) =>
+      _adding(id, AidKind.edition, () async {
+        final other = edition.info().id;
+        if (!has(other)) await install(edition);
+        final bytes = await _addTo((
+          add: build.Addition.analysis,
+          text: await _bytes(id),
+          sources: [await _bytes(other)],
+        ));
+        if (has(id)) await add(bytes);
+      });
+
   /// Finds class, form and syntax of each word. Downloads the model if it is not
   /// there yet.
   Future<void> addAnalysis(String id, AnalysisModel model) =>
