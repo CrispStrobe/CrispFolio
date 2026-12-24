@@ -89,7 +89,3 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **IMP-12, Scoped localisation and pluralisation**: replace global mutable `appLanguage` and
       the full-Element-tree rebuild walk in `app/lib/main.dart` with an `InheritedWidget` /
       `LocalizationsDelegate` and proper pluralisation helpers.
-    - **IMP-22, Hebrew prefixes by rule** (claimed): of the words that FD-1 now marks through their
-      prefix only 26 % are right on the test books, though they are shown with a share of 50 to 67 %.
-      Vowels of the prefixes by the rules of grammar instead of by words that begin with the same
-      letter, and a share that is true.

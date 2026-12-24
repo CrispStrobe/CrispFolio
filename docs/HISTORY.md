@@ -23,6 +23,11 @@ Completed plan items and lanes, newest first.
   `HomePage` (`Ctrl/Cmd+K` for Search, `Alt+1`–`5` for tabs) and `ReaderPage` (`Ctrl/Cmd+K` for
   Go-to, `Ctrl/Cmd+F` for in-text search, `Ctrl/Cmd+B` to toggle bookmark, `Alt+Left`/`Alt+Right`
   for jump history, `Esc` to close the detail pane), with widget tests in `reader_test.dart`.
+- **IMP-22, Hebrew prefixes by rule**: vowels of the prefixes follow the rules of grammar
+  (`marks_prefixes.dart`) instead of words that begin with the same letter. On the test books 50 %
+  of the words marked this way are right instead of 26 %, 71.8 % of all words instead of 70.7 % (68.8 %
+  without them); the share shown is measured on the texts learnt from, and a guess that would mostly
+  be wrong is not made.
 - **IMP-17, Bookmarks and notes JSON backup and restore**: added versioned JSON export/import
   (`marksAsJson`, `marksFromJson`) in `app/lib/data/mark.dart`, merge-safe `Shelf.importMarksBackup`
   preserving existing notes and active reading places, backup/restore controls on `MarksPage` and

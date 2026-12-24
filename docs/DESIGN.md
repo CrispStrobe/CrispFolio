@@ -352,13 +352,19 @@ often each stands after and before which word. From that it chooses.
 - A Greek acute on the last syllable turns grave before another word. Whether it does not, as
   before enclitics, is learnt too.
 - Arabic readings that differ only in signs for "no vowel" are one.
+- A Hebrew word that was seen only without the letter for "and", "the", "in", "as", "to", "from" or
+  "that" before it, or only with one, is marked by the rules of grammar for that letter and the one
+  after it (`marks_prefixes.dart`). What was learnt decides only between "in a" and "in the", or
+  "and" and "then". How often that is right is tried on rare words that are known, for each prefix
+  alone; that is the share the reader sees. Below 25 % the word stays bare. On the books in the
+  table, 50 % of these words are right as a whole, and none is called sure.
 
 Measured with `folio_tools/tool/marks.dart` on works or books that were not learnt from. A word
 is right if all its marks are:
 
 | Learnt from | Tested on | Right | Never seen | Sure | of these right |
 |---|---|---|---|---|---|
-| `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 68.8 % | 14.4 % | 43 % | 96.6 % |
+| `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 71.8 % | 8.6 % | 43 % | 96.6 % |
 | `vandyck` without Luke | Luke (14,827 words) | 81.8 % | 6.5 % | 59 % | 98.2 % |
 | 17 works, 970,000 words | Plato, Gorgias (27,371 words) | 92.2 % | 5.8 % | 79 % | 98.4 % |
 | the same | Lysias 1 and 12, an author not among them (7,258 words) | 92.4 % | 5.4 % | 82 % | 99.1 % |

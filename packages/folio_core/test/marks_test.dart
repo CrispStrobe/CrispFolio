@@ -74,6 +74,42 @@ void main() {
     expect(withoutMarks(bare.text, 'hbo'), 'שמים');
   });
 
+  test('Hebrew prefixes follow the rules of grammar', () {
+    final marker = taught('hbo', [
+      'דָּבָר מֶלֶךְ אִישׁ שְׁמוּאֵל אֲנִי יְהוּדָה שָׁלוֹם',
+      'הַגָּמָל לַנָּבִיא',
+    ]);
+    List<String> readings(String word) => [
+      for (final r in marker.restore(word).single.readings) r.text,
+    ];
+    for (final (bare, marked) in [
+      ('ומלך', 'וּמֶלֶךְ'),
+      ('ושמואל', 'וּשְׁמוּאֵל'),
+      ('ודבר', 'וְדָבָר'),
+      ('מדבר', 'מִדָּבָר'),
+      ('מאיש', 'מֵאִישׁ'),
+      ('שדבר', 'שֶׁדָּבָר'),
+      ('הדבר', 'הַדָּבָר'),
+      ('האיש', 'הָאִישׁ'),
+      // From one prefix to another, or to none.
+      ('גמל', 'גָּמָל'),
+      ('הנביא', 'הַנָּבִיא'),
+    ]) {
+      expect(readings(bare), [compose(marked)], reason: bare);
+    }
+    // With and without the article, "and" and "then".
+    for (final (bare, both) in [
+      ('בדבר', ['בְּדָבָר', 'בַּדָּבָר']),
+      ('לשמואל', ['לִשְׁמוּאֵל', 'לַשְּׁמוּאֵל']),
+      ('ויהודה', ['וִיהוּדָה', 'וַיְהוּדָה']),
+      ('ואני', ['וַאֲנִי', 'וָאֲנִי']),
+    ]) {
+      expect(readings(bare), unorderedEquals(both.map(compose)), reason: bare);
+    }
+    // The vowel after the first letter shows that it is no prefix.
+    expect(marker.restore('לום').single.marking, Marking.unknown);
+  });
+
   test('texts without marks teach nothing', () {
     final marker = Marker('ar');
     expect(marker.learn('في البدء كان الكلمة'), isFalse);
