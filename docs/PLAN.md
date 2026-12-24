@@ -62,7 +62,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **FD-3, with models** (after `DIA-02` and `DIA-03`): Ichkil for Arabic and Nakdimon for modern
       Hebrew, through CrispEmbed on computers and Android. The same GGUF files in Dart for browsers,
       with the same results. Words that FD-1 knows for certain stay as they are.
-    - **FD-4, in the app** (after FD-1): show a text with marks beside or in place of the bare one,
+    - **FD-4, in the app** (claimed): show a text with marks beside or in place of the bare one,
       doubtful words marked, a tap for other readings, a switch for Arabic case endings. The printed
       text is not changed: the marks are a layer of their own.
     - **FD-5, whole texts** (after FD-4): store the layer with its origin, export it, and use it for
