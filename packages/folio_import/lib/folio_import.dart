@@ -23,6 +23,7 @@ export 'src/lexicon.dart';
 export 'src/loader.dart' show Fetch, fromMirror, mirrorName, toMirror, unpacked;
 export 'src/manuscripts.dart';
 export 'src/report.dart';
+export 'src/scta.dart';
 export 'src/sefaria.dart';
 export 'src/sword.dart';
 export 'src/tatoeba.dart';

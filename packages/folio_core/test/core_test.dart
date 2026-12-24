@@ -61,6 +61,21 @@ void main() {
     expect(Licence.parse('LicenseRef-Public-Domain').distribution, Distribution.bundle);
   });
 
+  test('store builds leave out non-commercial and share-alike packs', () {
+    for (final id in ['LicenseRef-Public-Domain', 'CC0-1.0', 'CC-BY-4.0', 'LicenseRef-QuranEnc']) {
+      expect(Licence.parse(id).storeSafe, isTrue, reason: id);
+    }
+    for (final id in [
+      'CC-BY-SA-3.0',
+      'CC-BY-SA-4.0',
+      'CC-BY-NC-4.0',
+      'CC-BY-NC-SA-3.0',
+      'CC-BY-NC-SA-4.0',
+    ]) {
+      expect(Licence.parse(id).storeSafe, isFalse, reason: id);
+    }
+  });
+
   group('references', () {
     test('biblical', () {
       for (final s in ['Mk 1,1', 'Mark 1:1', 'MRK.1.1', 'mk 1.1']) {

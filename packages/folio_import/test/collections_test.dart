@@ -202,4 +202,24 @@ void main() {
       ['43 kB', '3.1 MB', '7 MB', '260 MB'],
     );
   });
+  test(
+    'Bonaventure, public-domain and SCTA collections are indexed and hold back excluded works',
+    () async {
+      final bonaventure = await worksOf(named('bonaventure'));
+      expect(bonaventure, hasLength(24));
+      expect(bonaventure.any((w) => w.id == 'bonaventure.sentences-scta'), isTrue);
+      final life = bonaventure.where((w) => w.title.contains('Life of Christ')).single;
+      expect(life.author, 'Pseudo-Bonaventure');
+      final publicDomain = await worksOf(named('public-domain'));
+      expect(publicDomain, hasLength(14));
+      final scta = await worksOf(named('scta'));
+      expect(scta, hasLength(213));
+      expect(scta.any((w) => w.place == 'summahalensis'), isFalse);
+      expect(named('scta').entry(scta.first).info().licence.id, 'CC-BY-NC-SA-4.0');
+      expect(
+        named('bonaventure').entry(bonaventure.first).info().licence.id,
+        'LicenseRef-Public-Domain',
+      );
+    },
+  );
 }

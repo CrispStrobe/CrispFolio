@@ -6,7 +6,10 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    so far only Latin, German, French and Greek were seen in use. The same for footnotes, which
    are read as the manual describes them.
 2. **App releases**: build and try on real iOS, Android, macOS and Windows
-   devices; then store entries and signing.
+   devices; then store entries and signing. Keep an App Store build
+   (`--dart-define=FOLIO_STORE_BUILD=true`) that omits NC/share-alike
+   downloadable packs, and a full build that offers all of them. No CC
+   BY-NC/BY-SA text may ship in either app binary.
 3. **Big downloads on phones**: try `wlc` on real phones. It comes as a finished pack of 17 MB now;
    a browser on a computer needs 3 seconds and 220 MB of memory for it.
 6. **Translations**: run `packages/folio_tools/tool/compare_translations.dart` to compare live
@@ -20,7 +23,13 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 11. **Collections**: the columns of Migne for the Patrologia Graeca, which is cited by page and
    line of the scans.
 15. **More authors**: Cusanus, Baumgarten and Drey. Needs open transcriptions;
-   for Baumgarten and Drey we have found only scans.
+   for Baumgarten and Drey we have found only scans. The `scta` collection now
+   offers 213 works marked download:true by the LombardPress Reader (Summa
+   Halensis held back pending its CC BY-NC-ND 3.0 notice). The `bonaventure`
+   and `public-domain` collections use the audited files in
+   `cstr/crispfolio-sources`; clearance is in `tool/hf_clearance.json`. Next:
+   add held-back items once their rights are settled, extract BKV’s large
+   Summa versions, and clean OCR texts before prebuilt packs.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
 18. **LOGION**: ask for the licence of the weights behind greCy's transformers.
 19. **Greek corpora** (sizes checked December 2026):
