@@ -42,10 +42,16 @@ typedef _Piece = ({int from, int to, int letters});
 /// round (as in hunalign, Varga and others 2005). The order must be the same in
 /// both; parts missing in one of them are passed over.
 class TextMatcher {
-  /// [helpers] are other texts in the same languages to learn words from.
-  TextMatcher(this.source, this.translation, {List<TextPair> helpers = const []})
-    : _from = _pieces(source, atPassages: true),
-      _to = _pieces(translation, atPassages: false) {
+  /// [helpers] are other texts in the same languages to learn words from. The
+  /// passages of texts [alike] correspond, and only the sentences within them
+  /// are to be found.
+  TextMatcher(
+    this.source,
+    this.translation, {
+    List<TextPair> helpers = const [],
+    this.alike = false,
+  }) : _from = _pieces(source, atPassages: true),
+       _to = _pieces(translation, atPassages: false) {
     final lemmas = [source, for (final h in helpers) h.source].every(hasLemmas);
     _sourceWords = _numbers(source, _sourceNumbers, lemmas: lemmas);
     _targetWords = _numbers(translation, _targetNumbers, lemmas: false);
@@ -69,6 +75,7 @@ class TextMatcher {
   }
 
   final Pack source, translation;
+  final bool alike;
   final List<_Piece> _from, _to;
   final _sourceNumbers = <String, int>{}, _targetNumbers = <String, int>{};
   late final List<int> _sourceWords, _targetWords;
@@ -88,6 +95,13 @@ class TextMatcher {
     final done = _beads.where((b) => b.b > b.a).fold(0, (n, b) => n + b.d - b.c);
     return _to.isEmpty ? 0 : done / _to.length;
   }
+
+  /// The sentences that belong together, as ranges of tokens.
+  Iterable<({int from, int to, int start, int end})> get sentences => [
+    for (final b in _beads)
+      if (b.b > b.a && b.d > b.c)
+        (from: _from[b.a].from, to: _from[b.b - 1].to, start: _to[b.c].from, end: _to[b.d - 1].to),
+  ];
 
   static List<int> _numbers(Pack pack, Map<String, int> numbers, {required bool lemmas}) {
     final words = WordNumbers(pack, numbers, lemmas: lemmas);
@@ -131,19 +145,20 @@ class TextMatcher {
   /// Does the work in small steps. Each gives the share that is done.
   ///
   /// It is done twice: once expecting a complete translation, once expecting
-  /// gaps. The words tell which was right.
+  /// gaps. The words tell which was right. Texts that are divided [alike] have
+  /// few gaps.
   Iterable<double> run() sync* {
     if (_from.isEmpty || _to.isEmpty) return;
-    final prepare = _helpers.isEmpty ? 0 : 1, total = prepare + 2;
+    final prepare = _helpers.isEmpty ? 0 : 1, total = prepare + (alike ? 1 : 2);
     if (_helpers.isNotEmpty) yield* _learn(_helpers).map((v) => v / total);
     final start = _dictionary;
     var best = _beads, dictionary = start;
-    for (final (i, (gap, need)) in const [(5.0, 0.0), (0.2, 0.08)].indexed) {
+    for (final (i, (gap, need)) in [(5.0, 0.0), if (!alike) (0.2, 0.08)].indexed) {
       _beads = [];
       _dictionary = start;
       yield* _attempt(gap, need).map((v) => (prepare + i + v) / total);
       final evidence = _weigh();
-      if (evidence <= _evidence) continue;
+      if (evidence <= _evidence && !alike) continue;
       _evidence = evidence;
       best = _beads;
       dictionary = _dictionary;
@@ -156,7 +171,7 @@ class TextMatcher {
     for (var round = 0; round < _rounds; round++) {
       final first = round < 2;
       yield* _match(
-        coarse: first,
+        coarse: first && !alike,
         gap: first ? gap : 0.5,
         need: first ? need : 0.05,
       ).map((v) => (round + v / 2) / _rounds);
@@ -283,7 +298,9 @@ class TextMatcher {
     final n = _from.length, m = _to.length;
     final reach = coarse ? math.min(600, math.max(60, m ~/ 6)) : 80;
     final centre = Int32List(n + 1);
-    if (_beads.isEmpty) {
+    if (_beads.isEmpty && alike) {
+      _guess(centre);
+    } else if (_beads.isEmpty) {
       final all = _from.fold(0, (s, p) => s + p.letters), other = Int32List(m + 1);
       for (var j = 0; j < m; j++) {
         other[j + 1] = other[j] + _to[j].letters;
@@ -387,6 +404,37 @@ class TextMatcher {
       j -= back;
     }
     _beads = beads.reversed.toList();
+  }
+
+  /// Where each piece of the source may stand in the translation, going by the
+  /// passages of both and by the place within the passage.
+  void _guess(Int32List centre) {
+    final first = Int32List(translation.passageCount + 1)
+      ..fillRange(0, translation.passageCount + 1, _to.length);
+    for (var j = _to.length - 1; j >= 0; j--) {
+      first[translation.passageOf(_to[j].from)] = j;
+    }
+    // Passages without words begin where the next one does.
+    for (var p = translation.passageCount - 1; p >= 0; p--) {
+      if (first[p] > first[p + 1]) first[p] = first[p + 1];
+    }
+    var last = 0;
+    for (var i = 0; i < _from.length;) {
+      final p = source.passageOf(_from[i].from);
+      var end = i;
+      while (end < _from.length && source.passageOf(_from[end].from) == p) {
+        end++;
+      }
+      final there = alongside(source, p, translation);
+      final from = there.isEmpty ? last : first[there.first];
+      final to = there.isEmpty ? last : first[there.last + 1];
+      for (var k = i; k < end; k++) {
+        centre[k] = from + (to - from) * (k - i) ~/ (end - i);
+      }
+      last = to;
+      i = end;
+    }
+    centre[_from.length] = _to.length;
   }
 
   /// The translation, divided like the source, once [run] has come to its end.

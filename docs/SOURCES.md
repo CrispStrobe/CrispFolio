@@ -74,6 +74,7 @@ What can be had with an open licence:
 - **Qur'an**: word by word in Tajik, Russian and Persian (SakinaDevGroup/quran-data). For
   English and German no data with a clear licence was found, so our own aligner does it.
 - **Greek and Latin classics**: only small samples made for testing (Ugarit, CC BY-SA 4.0).
+  We measure our own aligner with them, and they are not part of the app.
 - **Rumi, Ghazali, Cusanus**: nothing found.
 
 ## Translation services

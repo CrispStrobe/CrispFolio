@@ -96,6 +96,13 @@ against 82 %. It gives other hints, though, and knows no other language.
   sentences by length, names and learnt words. With the verse numbers of a Bible hidden,
   86 to 98 % of the words came back into the right verse; where parts are missing it gets
   worse, and the result says whether it can be relied on.
+- Where passages are pages or chapters, as in Plato, `TextAligner` matches the sentences
+  within them first. It also learns from other installed works that have a translation, those
+  of the same author first, and from the lemmas of the source, such as those of GLAUx.
+  `folio_tools/tool/word_links.dart` compares the links with those people made for Ugarit.
+  Its error rate (0 % is perfect) with sentences and lemmas is 31 % for the Iliad (146
+  sentences) and 39 % for the Cyropaedia (39), and with other dialogues as well 47 % for the
+  Crito (22). For fragments of historians with Latin it is 25 % (26 sentences of four works).
 - Verse numbers: `PackInfo.numbering` names the way of counting, and `alongside` finds
   the same verse in an edition that counts differently.
 - Machine translation runs on the device. A model gets one sentence at a time. Models that

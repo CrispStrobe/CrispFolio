@@ -251,6 +251,53 @@ void main() {
     expect(showInterlinear(shown), contains('= Mensch sprach'));
   });
 
+  test('works with a translation teach the words of others', () async {
+    Pack text(String id, String language, {String references = 'plain', int words = 6}) {
+      final builder = PackBuilder(info(id, language, references));
+      for (var p = 1; p <= 3; p++) {
+        builder.passage(references == 'bible' ? 'GEN.1.$p' : '1.$p');
+        for (var w = 0; w < words; w++) {
+          builder.token('w$w', after: ' ');
+        }
+      }
+      return Pack.open(builder.build());
+    }
+
+    final crito = text('tlg0059.tlg003.perseus-grc2', 'grc');
+    final english = text('tlg0059.tlg003.perseus-eng2', 'en');
+    final bibles = [
+      text('gnt', 'grc', references: 'bible'),
+      text('kjv', 'en', references: 'bible'),
+    ];
+    Future<List<String>> helpers(List<Pack> packs) async => [
+      for (final h in await alignmentHelpers(
+        MemoryLibrary([crito, english, ...bibles, ...packs]),
+        crito,
+        english,
+      ))
+        '${h.source.info.id}+${h.translation.info.id}',
+    ];
+    expect(await helpers([]), ['gnt+kjv']);
+    expect(
+      await helpers([
+        text('tlg0032.tlg007.perseus-grc2', 'grc'),
+        text('tlg0032.tlg007.perseus-eng2', 'en'),
+        text('tlg0059.tlg002.perseus-grc2', 'grc'),
+        text('tlg0059.tlg002.perseus-eng2', 'en'),
+        // Without a translation, with one by a machine, or divided otherwise.
+        text('tlg0059.tlg004.perseus-grc2', 'grc'),
+        text('tlg0059.tlg005.perseus-grc2', 'grc'),
+        text('tlg0059.tlg005.perseus-grc2-en-machine', 'en'),
+        text('tlg0059.tlg006.perseus-grc2', 'grc'),
+        text('tlg0059.tlg006.perseus-eng2', 'en', words: 90),
+      ]),
+      [
+        'tlg0059.tlg002.perseus-grc2+tlg0059.tlg002.perseus-eng2',
+        'tlg0032.tlg007.perseus-grc2+tlg0032.tlg007.perseus-eng2',
+      ],
+    );
+  });
+
   test('editions with other verse numbers are compared by content', () async {
     Pack psalm(String id, String language, String? numbering, List<String> refs) {
       final builder = PackBuilder(
