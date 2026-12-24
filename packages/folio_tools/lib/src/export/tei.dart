@@ -1,6 +1,6 @@
 part of '../export.dart';
 
-List<String> _teiHead(List<Pack> texts, {String type = ''}) {
+List<String> _teiHead(List<Pack> texts, List<String> credits, {String type = ''}) {
   final info = texts.first.info;
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -9,7 +9,7 @@ List<String> _teiHead(List<Pack> texts, {String type = ''}) {
         '${info.author == null ? '' : '<author>${_x(info.author!)}</author>'}</titleStmt>',
     '<publicationStmt><availability><licence>${_x(info.licence.id)}</licence></availability>'
         '</publicationStmt>',
-    '<sourceDesc>${[for (final c in _credits(texts)) '<p>${_x(c)}</p>'].join()}</sourceDesc>',
+    '<sourceDesc>${[for (final c in credits) '<p>${_x(c)}</p>'].join()}</sourceDesc>',
     '</fileDesc><profileDesc><langUsage><language ident="${_attribute(info.language)}"/></langUsage>'
         '</profileDesc></teiHeader>',
   ];
@@ -19,7 +19,7 @@ List<String> _teiHead(List<Pack> texts, {String type = ''}) {
 /// above them describes the word.
 String _lex0(Pack pack, Iterable<int> passages) {
   final info = pack.info, language = _attribute(info.language), text = pack.layer('text')!;
-  final out = _teiHead([pack], type: ' type="lex-0"')..add('<text><body>');
+  final out = _teiHead([pack], _credits([pack]), type: ' type="lex-0"')..add('<text><body>');
   for (final p in passages) {
     final start = pack.start(p), end = pack.end(p);
     if (start == end) continue;
@@ -61,7 +61,7 @@ final _afterMeanings = RegExp(
   'Oberbegriffe|Unterbegriffe|Sinnverwandte Wörter|Redewendungen): ',
 );
 
-String _tei(List<Pack> texts, List<_Row> rows) {
+String _tei(List<Pack> texts, List<_Row> rows, List<String> credits) {
   String body(int text) => [
     for (final r in rows)
       if (text == 0)
@@ -75,7 +75,7 @@ String _tei(List<Pack> texts, List<_Row> rows) {
       '<text xml:lang="${_attribute(texts[i].info.language)}"'
       '${texts.length > 1 ? ' n="${_attribute(texts[i].info.id)}"' : ''}><body>\n${body(i)}\n</body></text>';
   return [
-    ..._teiHead(texts),
+    ..._teiHead(texts, credits),
     if (texts.length == 1)
       one(0)
     else

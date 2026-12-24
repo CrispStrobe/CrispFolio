@@ -7,6 +7,7 @@ import 'package:folio_import/folio_import.dart' show FilledDocx, fillDocx;
 
 import 'columns.dart';
 import 'library.dart';
+import 'marks.dart';
 
 part 'export/docx.dart';
 part 'export/tei.dart';
@@ -53,7 +54,8 @@ typedef _Row = ({
 /// the texts [beside]. Editions, licences and credits always go with them.
 ///
 /// With one text beside it, rows can be [sentences] that belong together
-/// instead of whole passages. [layout] is for documents to read or print.
+/// instead of whole passages. [layout] is for documents to read or print. With
+/// [marks], the words of [pack] have the points or accents that were added.
 Uint8List exportText(
   Pack pack,
   String format, {
@@ -61,6 +63,7 @@ Uint8List exportText(
   Iterable<int>? passages,
   ExportLayout layout = ExportLayout.columns,
   bool sentences = false,
+  bool marks = false,
 }) {
   final document = const {'docx', 'html', 'markdown', 'text'}.contains(format);
   final byWord = document && layout == ExportLayout.words;
@@ -72,8 +75,8 @@ Uint8List exportText(
   List<List<String>> wordsIn(List<InterlinearUnit> units) => [
     for (final u in units)
       [
-        u.text(pack).trim(),
-        u.transliteration(pack) ?? '',
+        marks ? markedText(pack, u.from, u.to).trim() : u.text(pack).trim(),
+        u.transliteration(pack, marks: marks) ?? '',
         (u.gloss(pack) ?? '').replaceAll('.', ' '),
         if (linkedOne != null) u.translationText(linkedOne) else '',
       ],
@@ -116,7 +119,7 @@ Uint8List exportText(
         yield (
           ref: pack.refs[p],
           head: head,
-          pieces: s == null ? const [] : _pieces(pack, p, s),
+          pieces: s == null ? const [] : _pieces(pack, p, s, marks: marks),
           others: [
             [for (final o in l.other) stretchText(one, o)].join(' '),
           ],
@@ -127,7 +130,7 @@ Uint8List exportText(
       yield (
         ref: pack.refs[p],
         head: head,
-        pieces: _pieces(pack, p, (from: pack.start(p), to: pack.end(p))),
+        pieces: _pieces(pack, p, (from: pack.start(p), to: pack.end(p)), marks: marks),
         others: [
           for (final other in beside)
             partBeside(pack, p, other).map((s) => stretchText(other, s)).join(' ').trim(),
@@ -143,19 +146,20 @@ Uint8List exportText(
       if (pack.end(p) > pack.start(p) || pack.lead(p).trim().isNotEmpty) ...rowsOf(p),
   ];
   final texts = [pack, ...beside];
+  final credits = _credits(texts, marks: marks);
   if (format == 'tei' && pack.info.references == 'lexicon') {
     return utf8.encode(_lex0(pack, passages ?? Iterable<int>.generate(pack.passageCount)));
   }
   return switch (format) {
-    'docx' => _docx(texts, rows, layout),
-    'html' => utf8.encode(_html(texts, rows, layout)),
-    'markdown' => utf8.encode(_markdown(texts, rows)),
-    'text' => utf8.encode(_plain(texts, rows)),
+    'docx' => _docx(texts, rows, credits, layout),
+    'html' => utf8.encode(_html(texts, rows, credits, layout)),
+    'markdown' => utf8.encode(_markdown(texts, rows, credits)),
+    'text' => utf8.encode(_plain(texts, rows, credits)),
     // Spreadsheets need the mark at the beginning to see that it is UTF-8.
     'csv' => utf8.encode('\uFEFF${_csv(texts, rows)}'),
     'jsonl' => utf8.encode(_jsonl(texts, rows)),
-    'tmx' => utf8.encode(_tmx(texts, rows)),
-    'tei' => utf8.encode(_tei(texts, rows)),
+    'tmx' => utf8.encode(_tmx(texts, rows, credits)),
+    'tei' => utf8.encode(_tei(texts, rows, credits)),
     _ => throw UserError('Unknown format "$format". There are ${exportFormats.keys.join(', ')}'),
   };
 }
@@ -172,19 +176,19 @@ String _title(Pack pack, int passage) => [
 ].join(' ');
 
 /// The words of [part] of a passage, divided at its notes.
-List<_Piece> _pieces(Pack pack, int passage, Stretch part) {
+List<_Piece> _pieces(Pack pack, int passage, Stretch part, {required bool marks}) {
   final start = pack.start(passage), end = pack.end(passage);
   final notes = [
     for (final a in pack.annotationsOf(passage))
       if (a.type == 'note' && (a.data['text'] ?? '').isNotEmpty) a,
   ];
   final out = <_Piece>[];
-  final text = pack.layer('text')!, after = pack.layer('after')!;
+  final after = pack.layer('after')!;
   final buffer = StringBuffer(
     part.from == start ? pack.lead(passage) : leadBefore(pack, part.from),
   );
   for (var t = part.from; t < part.to; t++) {
-    buffer.write(text.value(t));
+    buffer.write(shownWord(pack, t, marks: marks));
     final here = [
       for (final n in notes)
         if ((n.end > n.start ? n.end : n.start.clamp(start + 1, end)) == t + 1) n.data['text']!,
@@ -210,7 +214,8 @@ List<_Piece> _pieces(Pack pack, int passage, Stretch part) {
 String _text(_Row r) => r.pieces.map((p) => p.text).join().trim();
 
 /// Titles, editions, licences and credits.
-List<String> _credits(List<Pack> texts) => [
+/// With [marks], also who added the marks of the first text.
+List<String> _credits(List<Pack> texts, {bool marks = false}) => [
   for (final (i, t) in texts.indexed) ...[
     [
       '${t.info.title}${t.info.author == null ? '' : ', ${t.info.author}'}',
@@ -218,7 +223,7 @@ List<String> _credits(List<Pack> texts) => [
       t.info.attribution,
       if (t.info.licence.id != 'LicenseRef-Unknown') 'Licence: ${t.info.licence.name}',
     ].join('. '),
-    if (i > 0) ...t.info.notes,
+    if (i > 0) ...t.info.notes else if (marks) ...marksNotes(t.info),
   ],
 ];
 

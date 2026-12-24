@@ -94,7 +94,10 @@ String languageToMark(String text) {
 const _marksBy = 'A program added the vowel points or accents: ';
 
 /// Whether a program added marks to [text], which are in layers of their own.
-bool hasAddedMarks(PackInfo text) => text.notes.any((n) => n.startsWith(_marksBy));
+bool hasAddedMarks(PackInfo text) => marksNotes(text).isNotEmpty;
+
+/// What a text says of the marks that a program added to it.
+Iterable<String> marksNotes(PackInfo text) => text.notes.where((n) => n.startsWith(_marksBy));
 
 /// What can be downloaded to learn the marks for [text] from.
 CatalogueEntry? marksFor(PackInfo text) {

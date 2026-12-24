@@ -1,6 +1,6 @@
 part of '../export.dart';
 
-String _plain(List<Pack> texts, List<_Row> rows) => [
+String _plain(List<Pack> texts, List<_Row> rows, List<String> credits) => [
   for (final r in rows) ...[
     [
       if (r.words.isEmpty)
@@ -13,11 +13,11 @@ String _plain(List<Pack> texts, List<_Row> rows) => [
   ],
   '* * *',
   '',
-  ..._credits(texts),
+  ...credits,
   '',
 ].join('\n');
 
-String _markdown(List<Pack> texts, List<_Row> rows) {
+String _markdown(List<Pack> texts, List<_Row> rows, List<String> credits) {
   final notes = <String>[], out = <String>[];
   String safe(String s) => s.replaceAllMapped(RegExp(r'[\\*_`\[\]]'), (m) => '\\${m[0]}');
   final info = texts.first.info;
@@ -52,12 +52,12 @@ String _markdown(List<Pack> texts, List<_Row> rows) {
   out.addAll([
     '---',
     '',
-    for (final c in _credits(texts)) ...[safe(c), ''],
+    for (final c in credits) ...[safe(c), ''],
   ]);
   return out.join('\n');
 }
 
-String _html(List<Pack> texts, List<_Row> rows, ExportLayout layout) {
+String _html(List<Pack> texts, List<_Row> rows, List<String> credits, ExportLayout layout) {
   final info = texts.first.info, notes = <String>[];
   String cell(String tag, PackInfo i, String content, {String more = ''}) =>
       '<$tag lang="${_attribute(i.language)}"${i.rightToLeft ? ' dir="rtl"' : ''}$more>'
@@ -120,7 +120,7 @@ String _html(List<Pack> texts, List<_Row> rows, ExportLayout layout) {
     out.write('</ol>\n');
   }
   out.write('<footer>\n');
-  for (final c in _credits(texts)) {
+  for (final c in credits) {
     out.write('<p><small>${_x(c)}</small></p>\n');
   }
   out.write('</footer>\n</body></html>\n');
@@ -176,7 +176,7 @@ String _jsonl(List<Pack> texts, List<_Row> rows) {
   ].join('\n');
 }
 
-String _tmx(List<Pack> texts, List<_Row> rows) {
+String _tmx(List<Pack> texts, List<_Row> rows, List<String> credits) {
   if (texts.length < 2) throw UserError('A translation memory needs a translation beside the text');
   // Sentences of one passage are told apart.
   final count = <String, int>{};
@@ -194,7 +194,7 @@ String _tmx(List<Pack> texts, List<_Row> rows) {
     '<tmx version="1.4"><header creationtool="CrispFolio" creationtoolversion="1" '
         'segtype="paragraph" o-tmf="folio" adminlang="en" datatype="plaintext" '
         'srclang="${_attribute(texts.first.info.language)}">',
-    for (final c in _credits(texts)) '<note>${_x(c)}</note>',
+    for (final c in credits) '<note>${_x(c)}</note>',
     '</header><body>',
     for (final (i, r) in rows.indexed)
       if (_text(r).isNotEmpty && r.others.any((o) => o.isNotEmpty))

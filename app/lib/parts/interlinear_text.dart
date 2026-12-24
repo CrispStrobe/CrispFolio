@@ -52,7 +52,7 @@ class InterlinearText extends StatelessWidget {
     final direction = pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
 
     Widget unit(InterlinearUnit u) {
-      final latin = transliteration ? u.transliteration(pack) : null;
+      final latin = transliteration ? u.transliteration(pack, marks: points) : null;
       final gloss = glosses ? u.gloss(pack)?.replaceAll('.', ' ') : null;
       final rendered = other == null ? '' : u.translationText(other);
       bool within((int, int) range) => u.from < range.$2 && u.to > range.$1;

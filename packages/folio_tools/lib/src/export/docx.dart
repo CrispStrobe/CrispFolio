@@ -28,7 +28,7 @@ String _wordTable(List<List<String>> words, {required bool right}) {
       '${[for (final k in used) '<w:tr>${words.map((w) => cell(w[k], k)).join()}</w:tr>'].join()}</w:tbl>';
 }
 
-Uint8List _docx(List<Pack> texts, List<_Row> rows, ExportLayout layout) {
+Uint8List _docx(List<Pack> texts, List<_Row> rows, List<String> credits, ExportLayout layout) {
   final info = texts.first.info, notes = <String>[];
   String paragraph(String runs, {String? style, bool right = false}) =>
       '<w:p><w:pPr>${style == null ? '' : '<w:pStyle w:val="$style"/>'}'
@@ -110,7 +110,7 @@ Uint8List _docx(List<Pack> texts, List<_Row> rows, ExportLayout layout) {
     body.write('</w:tbl>');
   }
   body.write(paragraph(''));
-  for (final c in _credits(texts)) {
+  for (final c in credits) {
     body.write(paragraph(_run(c, properties: '<w:sz w:val="16"/>')));
   }
 

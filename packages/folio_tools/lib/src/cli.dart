@@ -17,6 +17,7 @@ import 'export.dart';
 import 'folder.dart';
 import 'import_text.dart';
 import 'library.dart';
+import 'marks.dart';
 import 'mcp.dart';
 import 'models.dart';
 import 'services.dart';
@@ -123,13 +124,14 @@ final _own = {
   ),
   'export': (
     'Writes a text into a file, also with translations beside it',
-    'folio export <text> [--format=…] [--with=…] [--view=…] [--by=…] [--ref=…] [--out=…]\n'
+    'folio export <text> [--format=…] [--with=…] [--view=…] [--by=…] [--marks=yes] [--ref=…] [--out=…]\n'
         'folio export <text> --with=<translation> --into=<document.docx> --out=<new.docx>\n\n'
         'Formats: ${exportFormats.entries.map((e) => '${e.key} (${e.value.$1})').join(', ')}.\n'
         '  --with   ids of the texts beside it, with commas, such as a translation\n'
         '  --view   columns: side by side; lines: line by line; words: word by word\n'
         '  --by     passages, or sentences that belong together. Lines are sentences unless you\n'
         '           say otherwise. This works with one text beside it.\n'
+        '  --marks  yes: with the vowel points or accents that add-marks stored\n'
         '  --ref    only this place\n'
         '  --into   the Word document the text was imported from: the translation takes the place\n'
         '           of its text, and the layout stays\n'
@@ -431,6 +433,7 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
     ..addOption('with')
     ..addOption('view', allowed: ExportLayout.values.map((l) => l.name), defaultsTo: 'columns')
     ..addOption('by', allowed: const ['passages', 'sentences'])
+    ..addOption('marks', allowed: const ['yes', 'no'], defaultsTo: 'no')
     ..addOption('ref')
     ..addOption('into')
     ..addOption('out');
@@ -439,6 +442,10 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
   if (parsed.option('into') != null) return _exportInto(library, parsed);
   final layout = ExportLayout.values.byName(parsed.option('view')!);
   final pack = await library.open(parsed.rest.single), out = parsed.option('out');
+  final marks = parsed.option('marks') == 'yes';
+  if (marks && !hasAddedMarks(pack.info)) {
+    throw UserError('No marks were added to this text. Try: folio add-marks ${pack.info.id}');
+  }
   // The name of the file may say the format.
   final ending = out?.split('.').last.toLowerCase();
   final format =
@@ -453,6 +460,7 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
         await library.open(id.trim()),
     ],
     layout: layout,
+    marks: marks,
     sentences: switch (parsed.option('by')) {
       null => layout == ExportLayout.lines,
       final by => by == 'sentences',
@@ -478,7 +486,7 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
 Future<int> _exportInto(FolderLibrary library, ArgResults parsed) async {
   final into = File(parsed.option('into')!), out = parsed.option('out');
   final other = parsed.option('with');
-  final more = ['format', 'view', 'by', 'ref'].where(parsed.wasParsed);
+  final more = ['format', 'view', 'by', 'ref', 'marks'].where(parsed.wasParsed);
   if (other == null || other.contains(',') || out == null || more.isNotEmpty) {
     throw UserError(
       'This needs one translation and a new file, and nothing else: '

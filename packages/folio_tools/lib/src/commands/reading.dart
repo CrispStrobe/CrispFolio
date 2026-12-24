@@ -18,13 +18,7 @@ Future<Json> _read(Library library, Json a) async {
   if (!const {'columns', 'lines'}.contains(view)) {
     throw UserError('Unknown view "$view": use columns or lines');
   }
-  final marks = a['marks'] as String;
-  if (!const {'yes', 'no'}.contains(marks)) {
-    throw UserError('Unknown value "$marks" for marks: use yes or no');
-  }
-  if (marks == 'yes' && !hasAddedMarks(pack.info)) {
-    throw UserError('No marks were added to this text. Try: folio add-marks ${pack.info.id}');
-  }
+  final marks = _wantsMarks(pack, a);
   final other = switch (a['with']) {
     final String id => await library.open(id),
     _ => null,
@@ -51,13 +45,18 @@ Future<Json> _read(Library library, Json a) async {
           'ref': pack.refs[p],
           'page': ?_page(pack, p),
           'text': pack.passageText(p),
-          if (marks == 'yes')
+          if (marks) ...{
             'marked': '${pack.lead(p)}${markedText(pack, pack.start(p), pack.end(p))}'.trim(),
+            'doubtful': [
+              for (var t = pack.start(p); t < pack.end(p); t++)
+                if (AddedMarks.of(pack, t)?.doubtful ?? false) shownWord(pack, t),
+            ],
+          },
           if (other != null) ...{
             'aligned': [
               for (final l in alignedLines(pack, p, other))
                 {
-                  if (l.source case final s?) 'text': stretchText(pack, s),
+                  if (l.source case final s?) 'text': stretchText(pack, s, marks: marks),
                   if (l.other.isNotEmpty)
                     'beside': [for (final s in l.other) stretchText(other, s)].join(' '),
                 },
@@ -88,7 +87,11 @@ String _showPassage(Json p, {required bool columns}) {
     for (final a in _list(p, 'annotations'))
       '    [${a['type']}] ${a['on'] == null ? '' : '${a['on']}: '}${_remark(a['data'] as Map)}',
   ];
-  if (p['aligned'] == null) return ['${p['ref']}  ${p['text']}', ...notes].join('\n');
+  final marked = p['marked'] as String?, doubtful = (p['doubtful'] as List?) ?? const [];
+  if (doubtful.isNotEmpty) notes.insert(0, '    doubtful marks: ${doubtful.join(', ')}');
+  if (p['aligned'] == null) {
+    return ['${p['ref']}  ${marked ?? p['text']}', ...notes].join('\n');
+  }
   List<String> pairs(List<(String, String)> of) => columns
       ? textColumns(of)
       : [
@@ -113,6 +116,18 @@ String _showPassage(Json p, {required bool columns}) {
           '',
         ],
   ].join('\n');
+}
+
+/// Whether the marks that were added to [pack] are to be shown.
+bool _wantsMarks(Pack pack, Json a) {
+  final marks = a['marks'] as String;
+  if (!const {'yes', 'no'}.contains(marks)) {
+    throw UserError('Unknown value "$marks" for marks: use yes or no');
+  }
+  if (marks == 'yes' && !hasAddedMarks(pack.info)) {
+    throw UserError('No marks were added to this text. Try: folio add-marks ${pack.info.id}');
+  }
+  return marks == 'yes';
 }
 
 String? _page(Pack pack, int passage) =>

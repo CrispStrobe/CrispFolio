@@ -303,4 +303,26 @@ void main() {
     expect(hasOptionalMarks('la'), isFalse);
     expect(() => Marker('la'), throwsArgumentError);
   });
+
+  test('the marks that were added are used for Latin letters', () {
+    final builder = PackBuilder(
+      PackInfo(
+        id: 'a',
+        title: 'a',
+        language: 'ar',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'x',
+        source: 'none',
+      ),
+    )..passage('1');
+    for (final w in ['قال', 'الله']) {
+      builder.token(w);
+    }
+    builder
+      ..layer(markedLayer, [compose('قَالَ'), compose('اللَّهُ')])
+      ..layer(marksLayer, ['95', '80']);
+    final pack = Pack.open(builder.build()), units = interlinear(pack, 0, null);
+    expect([for (final u in units) u.transliteration(pack)], ['qāl', 'allh']);
+    expect([for (final u in units) u.transliteration(pack, marks: true)], ['qāla', 'allāhu']);
+  });
 }

@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **FD-5, Added marks in files and Latin letters**: `folio export --marks=yes` and a switch in the
+  app write a text with the points or accents that were added, and say who added them. The
+  transliteration uses them, too: *al-ḥamdi* instead of *alḥmd*. `read --marks=yes` shows them on
+  the command line, which it did not, and lists the doubtful words.
 - **Correction to IMP-12**: a tile on the start page, the collections and the import page stayed in
   the old language after a switch. A test now opens every page at once and compares.
 - **Corrections to IMP-09 and IMP-24**: a key that the secure storage refuses stays in

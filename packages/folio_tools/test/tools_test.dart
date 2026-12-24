@@ -168,7 +168,22 @@ void main() {
     expect(passage['text'], 'אלהים את השמים ואת הארץ');
     expect(passage['marked'], compose('אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ'));
 
+    final shown = commands.firstWhere((c) => c.name == 'read').show(read);
+    expect(shown, contains(compose('אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ')));
+    final second = await call('read', {'text': 'bare', 'ref': '2', 'marks': 'yes'});
+    expect(((second['passages'] as List).single as Json)['doubtful'], contains(compose('דָּבָר')));
+
     final pack = await library.open('bare');
+    // A file has them only if wished, and says then who added them.
+    for (final format in ['text', 'html', 'markdown', 'tei', 'jsonl']) {
+      final with_ = utf8.decode(exportText(pack, format, marks: true));
+      final without = utf8.decode(exportText(pack, format));
+      expect(with_, contains(compose('הַשָּׁמַיִם')), reason: format);
+      // Lines of JSON are bare data, without any credits.
+      if (format != 'jsonl') expect(with_, contains('A program added the vowel points'));
+      expect(without, contains('השמים'), reason: format);
+      expect(without, isNot(contains('A program added')), reason: format);
+    }
     // What was copied from an edition has its licence, too.
     expect(pack.info.licence.id, 'CC-BY-SA-4.0');
     expect(pack.info.attribution, 'By bare; marks: By edition');

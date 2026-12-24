@@ -236,6 +236,7 @@ Future<Json> _syntax(Library library, Json a) async {
 Future<Json> _interlinear(Library library, Json a) async {
   final pack = await library.open(a['text'] as String);
   final found = _find(pack, a['ref'] as String), limit = a['limit'] as int;
+  final marks = _wantsMarks(pack, a);
   Pack? translation;
   if (a['with'] case final String id) {
     translation = await library.open(id);
@@ -255,12 +256,12 @@ Future<Json> _interlinear(Library library, Json a) async {
     }
   }
   return {
-    ..._wordByWord(pack, found.take(limit), translation),
+    ..._wordByWord(pack, found.take(limit), translation, marks: marks),
     if (found.length > limit) 'more': found.length - limit,
   };
 }
 
-Json _wordByWord(Pack pack, Iterable<int> passages, Pack? translation) => {
+Json _wordByWord(Pack pack, Iterable<int> passages, Pack? translation, {bool marks = false}) => {
   'source': _source(pack.info),
   'direction': pack.info.rightToLeft ? 'rtl' : 'ltr',
   if (translation != null) 'translation': _source(translation.info),
@@ -272,7 +273,8 @@ Json _wordByWord(Pack pack, Iterable<int> passages, Pack? translation) => {
           for (final u in interlinear(pack, p, translation))
             {
               'text': u.text(pack),
-              'transliteration': ?u.transliteration(pack),
+              if (marks) 'marked': markedText(pack, u.from, u.to),
+              'transliteration': ?u.transliteration(pack, marks: marks),
               'lemma': ?u.lemma(pack),
               'gloss': ?u.gloss(pack),
               if (translation != null) ...{
@@ -297,7 +299,7 @@ String showInterlinear(Json r) {
       for (final w in _list(p, 'words'))
         [
           for (final k in const ['text', 'transliteration', 'gloss', 'translation'])
-            '${w[k] ?? ''}${k == 'translation' && w['doubtful'] == true ? '?' : ''}',
+            '${(k == 'text' ? w['marked'] : null) ?? w[k] ?? ''}${k == 'translation' && w['doubtful'] == true ? '?' : ''}',
         ],
     ];
     for (final line in wordColumns(words, rightToLeft: r['direction'] == 'rtl')) {

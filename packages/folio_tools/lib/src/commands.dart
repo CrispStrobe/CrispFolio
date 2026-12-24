@@ -140,6 +140,11 @@ const _ref = Param(
   'Place in the text: "Mk 1,1-8", "Mark 1" or "MRK.1.1" in the Bible, "1.35" in numbered texts',
   required: true,
 );
+const _withMarks = Param(
+  'marks',
+  'yes: also with the vowel points or accents that add-marks stored. A program chose them.',
+  fallback: 'no',
+);
 
 final List<Command> commands = [..._textCommands, ..._studyCommands];
 

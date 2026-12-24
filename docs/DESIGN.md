@@ -391,6 +391,8 @@ compared.
 - The app shows such words in the place of the bare ones, doubtful ones in grey: a line
   below would run through the points. A tap
   tells the origin and the other readings. A switch goes back to the text as printed.
+- Files are written with or without them. With them, the credits say that a program added them. The
+  transliteration uses them where they are shown.
 - It is offered only for texts that `lacksMarks` calls bare: fewer than 30 % of the words have a
   mark.
 - Measured on Isaiah, Jonah and Ruth without their points (28,374 tokens), learnt from the rest of
