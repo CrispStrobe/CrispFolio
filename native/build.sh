@@ -13,12 +13,18 @@ platform=${1:?linux, android or macos}
 shift
 jobs=${JOBS:-$(getconf _NPROCESSORS_ONLN)}
 
-source_of() { # name, version, given folder
+source_of() { # name, version or commit, given folder
   if [ -n "$3" ]; then echo "$3"; return; fi
   folder=$work/source/$1-$2
   if [ ! -d "$folder" ]; then
-    git clone -q --depth 1 --branch "$2" --recurse-submodules --shallow-submodules \
-      "https://github.com/CrispStrobe/$1.git" "$folder.part" >&2
+    rm -rf "$folder.part"
+    git init -q "$folder.part"
+    ( # A version or a commit
+      cd "$folder.part"
+      git fetch -q --depth 1 "https://github.com/CrispStrobe/$1.git" "$2"
+      git checkout -q FETCH_HEAD
+      git submodule -q update --init --recursive --depth 1
+    ) >&2
     mv "$folder.part" "$folder"
   fi
   echo "$folder"
