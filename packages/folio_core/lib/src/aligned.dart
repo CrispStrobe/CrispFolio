@@ -175,18 +175,42 @@ bool _verse(Pack pack, Stretch s) {
 }
 
 List<Stretch> _sentences(Pack pack, Stretch s, {required bool verse}) {
-  final after = pack.layer('after')!, out = <Stretch>[];
+  final text = pack.layer('text')!, after = pack.layer('after')!, out = <Stretch>[];
   var from = s.from;
   for (var t = s.from; t + 1 < s.to; t++) {
     final gap = after.value(t);
     // After one or two words, a stop is more often an abbreviation or a number.
-    final ends = t - from >= 2 && _stop.hasMatch(gap) && _space.hasMatch(gap);
+    final ends =
+        t - from >= 2 &&
+        _stop.hasMatch(gap) &&
+        _space.hasMatch(gap) &&
+        !_abbreviated(text.value(t), gap, pack.info.language);
     if (!ends && !(verse && _break.hasMatch(gap))) continue;
     out.add((from: from, to: t + 1));
     from = t + 1;
   }
   return out..add((from: from, to: s.to));
 }
+
+/// Whether the stop in [gap] marks [word] as shortened, as in `a P. Scipione`,
+/// or as an ordinal number, as in `am 2. April`.
+bool _abbreviated(String word, String gap, String language) {
+  if (!_point.hasMatch(gap)) return false;
+  if (_letter.hasMatch(word)) return !(language == 'en' && word == 'I');
+  if (language == 'de' && _ordinal.hasMatch(word)) return true;
+  return _short.contains(word);
+}
+
+final _point = RegExp(r'^\.\s+$');
+final _letter = RegExp(r'^[A-Za-z]$');
+final _ordinal = RegExp(r'^\d{1,2}$');
+
+/// Roman first names, and what is commonly shortened before another word.
+const _short = {
+  ...{'Ap', 'Cn', 'Mam', 'Ser', 'Sex', 'Sp', 'Ti', 'Tib', 'Kal', 'Id'},
+  ...{'Mr', 'Mrs', 'Messrs', 'Dr', 'St', 'vol', 'ch', 'cf', 'viz', 'Mme', 'Mgr'},
+  ...{'bzw', 'ca', 'Hl', 'hl', 'Hr', 'Fr', 'Nr', 'Bd', 'Kap', 'vgl', 'Vgl', 'sog', 'evtl', 'Prof'},
+};
 
 int _letters(Pack pack, Stretch s) {
   final text = pack.layer('text')!;
@@ -261,9 +285,9 @@ List<({int a, int b, int c, int d})> _match(
         if (up > i || back > j) continue;
         var value = best[(i - up) * width + j - back] - cost;
         if (up == 0) {
-          if (told && !inB[j - 1]) value += 2.5;
+          if (told && !inB[j - 1]) value += 1.25;
         } else if (back == 0) {
-          if (told && !inA[i - 1]) value += 2.5;
+          if (told && !inA[i - 1]) value += 1.25;
         } else {
           // A sentence none of whose words are linked here hardly belongs.
           if (told && up + back > 2) {
