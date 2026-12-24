@@ -35,13 +35,15 @@ String readText(String name, List<int> bytes) {
 }
 
 /// Imports a user's own text. [entities] is a table of character entities,
-/// [codes] a table of further TUSTEP codes, both as file contents.
+/// [codes] a table of further TUSTEP codes, [footnotes] the file with the notes
+/// of a TUSTEP text, all as file contents.
 ImportResult importText(
   String format,
   String source,
   PackInfo info, {
   String? entities,
   String? codes,
+  String? footnotes,
 }) {
   final characters = entities == null
       ? const <String, String>{}
@@ -54,6 +56,7 @@ ImportResult importText(
       info,
       entities: characters,
       codes: codes == null ? null : TustepCodes.parse(codes),
+      footnotes: footnotes,
     ),
     'usfm' => importUsfm([source], _bible(info, source)),
     'openiti' => importOpenIti(source, info),
@@ -74,7 +77,7 @@ String guessFormat(String source) {
   if (source.contains(RegExp(r'<tmx[\s>]'))) return 'tmx';
   if (source.startsWith('^TUSTEP[X]:')) return 'tustep';
   final tustep = RegExp(
-    r'%[/\\:<>()?]+[A-Za-z]|#[A-Za-z/]\+[^#]*#[A-Za-z/]-|&!?[xX]{1,2}\d',
+    r'%[/\\:<>()?]+[A-Za-z]|#[A-Za-z/]\+[^#]*#[A-Za-z/]-|&!?[xX]{1,2}\d|@F\+[^@]*@F-|%0%0\{',
   ).hasMatch(source);
   if (tustep) return 'tustep';
   if (RegExp(r'<TEI[\s>.]|<text[\s>]').hasMatch(source)) return 'tei';

@@ -17,33 +17,33 @@ export 'tustep_decode.dart' show TustepCodes, TustepDecoder;
 /// of the record they start with or by a tag such as `<v ref="Gn 1,1"/>`;
 /// apparatus entries become notes, and typesetting instructions are left out
 /// and counted.
+///
+/// Footnotes stand in the text, between `@F+` and `@F-` or `%0%0` and `%0%0{`,
+/// or in a file of their own, [footnotes], where each starts a line with the
+/// number that the text has in its place, such as `%1%2`.
 ImportResult importTustep(
   String source,
   PackInfo info, {
   TustepCodes? codes,
   Map<String, String> entities = const {},
+  String? footnotes,
 }) {
   final warnings = <String, int>{};
   void warn(String w) => warnings.update(w, (n) => n + 1, ifAbsent: () => 1);
 
-  final records = isTustepExchange(source) ? readTustepExchange(source) : null;
-  // No record contains a line break: control characters are coded.
-  var text = records == null ? source : records.map((r) => r.text).join('\n');
-  final converted = records == null && isUnicodeExport(source);
-  if (converted) text = fromUnicodeExport(text);
-  codes ??= TustepCodes();
-  if (codes.tags.isNotEmpty) {
-    text = text.replaceAllMapped(RegExp('<[^<>]*>'), (m) => codes!.tags[m[0]] ?? m[0]!);
-  }
-  final decoder = TustepDecoder(codes, warn, converted: converted);
+  final own = codes ?? TustepCodes();
+  final (:records, :text, :converted) = _read(source, own);
+  final decoder = TustepDecoder(own, warn, converted: converted);
 
   final ImportResult result;
   if (RegExp(r'<text[\s>]').hasMatch(text)) {
     // A printed & must not look like the start of an entity.
     result = importTei(decoder.decode(text.replaceAll('^&', '&amp;')), info, entities: entities);
+    if (footnotes != null) warn('file with footnotes not used, since the text is TEI');
   } else {
     if (_isBible(text)) info = PackInfo.fromJson({...info.toJson(), 'references': 'bible'});
     final layout = _Layout(ImportResult(PackBuilder(info)), decoder, warn);
+    if (footnotes != null) layout.notes = _Footnotes(_notesIn(footnotes, own, warn));
     if (records != null) {
       final texts = text.split('\n');
       layout.records([
@@ -53,9 +53,138 @@ ImportResult importTustep(
       layout.lines(text.replaceAll('\uFEFF', '').split(RegExp(r'\r?\n')));
     }
     result = layout.result;
+    for (var i = layout.notes?.unused ?? 0; i > 0; i--) {
+      warn('footnote without its number in the text left out');
+    }
   }
   warnings.forEach((w, n) => result.warnings.update(w, (v) => v + n, ifAbsent: () => n));
   return result;
+}
+
+/// What a file holds: its records, if it has any, and its text without the
+/// differences between the ways of writing it.
+({List<TustepRecord>? records, String text, bool converted}) _read(
+  String source,
+  TustepCodes codes,
+) {
+  final records = isTustepExchange(source) ? readTustepExchange(source) : null;
+  // No record contains a line break: control characters are coded.
+  var text = records == null ? source : records.map((r) => r.text).join('\n');
+  final converted = records == null && isUnicodeExport(source);
+  if (converted) text = fromUnicodeExport(text);
+  if (codes.tags.isNotEmpty) {
+    text = text.replaceAllMapped(RegExp('<[^<>]*>'), (m) => codes.tags[m[0]] ?? m[0]!);
+  }
+  return (records: records, text: text, converted: converted);
+}
+
+/// The footnotes of a file that holds nothing else, with their numbers.
+List<(String, String)> _notesIn(String source, TustepCodes codes, void Function(String) warn) {
+  final (:records, :text, :converted) = _read(source, codes);
+  final decoder = TustepDecoder(codes, warn, converted: converted);
+  final layout = _Layout(ImportResult(PackBuilder(_noInfo)), decoder, warn);
+  final lines = text.replaceAll('\uFEFF', '').split(RegExp(r'\r?\n'));
+  final out = <(String, StringBuffer)>[];
+  for (final line in records == null ? _numbered(lines)?.map((r) => r.$3) ?? lines : lines) {
+    final number = _noteNumber.matchAsPrefix(line);
+    if (number != null) {
+      out.add((_plainNumber(number[0]!), StringBuffer(line.substring(number.end))));
+    } else if (out.isNotEmpty) {
+      _join(out.last.$2, line);
+    } else if (line.trim().isNotEmpty) {
+      warn('text before the first footnote left out');
+    }
+  }
+  if (out.isEmpty) {
+    throw const FormatException(
+      'The file with the footnotes has none: each must start a line with its number, such as %1%2',
+    );
+  }
+  return [
+    for (final (number, note) in out)
+      (
+        number,
+        () {
+          decoder.reset();
+          return layout._plain('$note');
+        }(),
+      ),
+  ];
+}
+
+final _noInfo = PackInfo(
+  id: 'notes',
+  title: '',
+  language: 'und',
+  licence: Licence.parse('LicenseRef-Unknown'),
+  attribution: '',
+  source: '',
+);
+
+/// Up to four digits and a letter, each with its sign.
+final _noteNumber = RegExp(r'(?:%\d){1,4}(?:%[a-z])?');
+
+String _plainNumber(String number) => number.replaceAll('%', '');
+
+/// The records of an export made for reading, in which every line starts with
+/// a number such as `12.7`.
+List<(String, int, String)>? _numbered(List<String> lines) {
+  final numbered = RegExp(r'^\s*(\d+)\.(\d+(?:/\d+)?)(?:\s+(.*))?$');
+  final filled = lines.where((l) => l.trim().isNotEmpty).toList();
+  if (filled.isEmpty || !filled.every(numbered.hasMatch)) return null;
+  return [
+    for (final m in filled.map((l) => numbered.firstMatch(l)!))
+      ('${m[1]}.${m[2]}', int.parse(m[1]!), m[3] ?? ''),
+  ];
+}
+
+final _divided = RegExp(r'\p{L}-$', unicode: true);
+final _goesOn = RegExp(r'^(?!(?:und|oder|bzw|et|and|or)\b)\^?\p{Ll}', unicode: true);
+
+/// Adds the next [line] to [text], and puts a word together that was divided
+/// between them. Says whether there was one.
+bool _join(StringBuffer text, String line) {
+  final before = '$text';
+  if (_divided.hasMatch(before) && _goesOn.hasMatch(line)) {
+    text
+      ..clear()
+      ..write(before.substring(0, before.length - 1))
+      ..write(line);
+    return true;
+  }
+  text.write(' $line');
+  return false;
+}
+
+/// Finds the footnote for a number in the text. The numbers may start again,
+/// with every chapter or page.
+class _Footnotes {
+  _Footnotes(List<(String, String)> notes) {
+    var last = double.infinity;
+    for (final (number, text) in notes) {
+      final digits = int.parse(RegExp(r'\d+').firstMatch(number)![0]!);
+      final letter = RegExp('[a-z]').firstMatch(number)?[0]?.codeUnitAt(0) ?? 0;
+      final value = digits + letter / 1000;
+      if (value <= last) _series.add({});
+      last = value;
+      _series.last[number] = text;
+    }
+  }
+
+  final _series = <Map<String, String>>[];
+  final _used = <(int, String)>{};
+  int _now = 0;
+
+  String? of(String number) {
+    final next = _series.elementAtOrNull(_now + 1);
+    final known = _series[_now].containsKey(number) && !_used.contains((_now, number));
+    if (!known && next?.keys.first == number) _now++;
+    final text = _series[_now][number];
+    if (text != null) _used.add((_now, number));
+    return text;
+  }
+
+  int get unused => _series.fold<int>(0, (sum, s) => sum + s.length) - _used.length;
 }
 
 /// Whether the references in tags are verses, such as `<v ref="Gn 1,1"/>`. Then
@@ -76,6 +205,8 @@ final _block = RegExp(r'^(?:p|h\d?|u\d|head|title|l|lg|li|item|div|quote|tr|dt|d
 final _instruction = RegExp(
   [
     r'(?<apparatus>&[xX][xX]\d)|(?<apparatusEnd>&[xX][xX]\{)',
+    r'(?<note>@F\+|(?<!%\d)%0%0(?:%0){0,2}(?![%{]))|(?<noteEnd>@F-|(?<!%\d)%0%0\{)',
+    r'(?<recount>@F(?:@F)?(?![\w+-]))|(?<number>(?<!%\d)(?:%\d){1,4}(?:%[a-z])?)',
     r'(?<comment>&[xX](?![xX{])|&&&&)|(?<commentEnd>&[xX]\{)',
     // Page and column breaks, room for pictures, spacing.
     r'(?<skip>(?<break>&{2,3})(?:[-+=*]\d+|[RLNS])\k<break>\{'
@@ -110,22 +241,20 @@ class _Layout {
 
   /// Entries that wait for the end of the words they refer to, by apparatus.
   final _open = <String, int>{};
+
+  /// The footnotes, if they have a file of their own.
+  _Footnotes? notes;
+
+  /// A footnote in the text that goes on in the next line.
+  StringBuffer? _footnote;
   String? _ref, _number, _segment;
   int _page = 0, _passages = 0;
-  bool _tagged = false, _comment = false, _space = false;
+  bool _onlyNotes = false, _tagged = false, _comment = false, _space = false;
 
   /// Text without record numbers: blank lines separate the passages, which are
-  /// counted. If every line starts with a number such as `12.7`, as in an
-  /// export made for reading, these are the records.
+  /// counted, or the lines have the numbers of their records.
   void lines(List<String> lines) {
-    final numbered = RegExp(r'^\s*(\d+)\.(\d+(?:/\d+)?)(?:\s+(.*))?$');
-    final filled = lines.where((l) => l.trim().isNotEmpty).toList();
-    if (filled.isNotEmpty && filled.every(numbered.hasMatch)) {
-      return records([
-        for (final m in filled.map((l) => numbered.firstMatch(l)!))
-          ('${m[1]}.${m[2]}', int.parse(m[1]!), m[3] ?? ''),
-      ]);
-    }
+    if (_numbered(lines) case final numbered?) return records(numbered);
     for (final line in lines) {
       _record(line);
     }
@@ -155,10 +284,23 @@ class _Layout {
 
   void _record(String text) {
     if (text.trim().isEmpty) return _flush();
+    if (_footnote case final open?) {
+      final end = text.indexOf(_noteEnd);
+      _join(open, end < 0 ? text : text.substring(0, end));
+      if (end < 0) return;
+      _closeNote();
+      return _run(text.substring(_noteEnd.matchAsPrefix(text, end)!.end));
+    }
+    // A file with footnotes alone: each is a passage.
+    final number = _noteNumber.matchAsPrefix(text);
+    if (number != null && (_onlyNotes || _passages == 0 && _text.isEmpty && notes == null)) {
+      _flush();
+      _onlyNotes = true;
+      _ref = _plainNumber(number[0]!);
+      return _run(text.substring(number.end).trimLeft());
+    }
     final before = _text.toString();
-    if (_text.isNotEmpty &&
-        RegExp(r'\p{L}-$', unicode: true).hasMatch(before) &&
-        RegExp(r'^(?!(?:und|oder|bzw|et|and|or)\b)\^?\p{Ll}', unicode: true).hasMatch(text)) {
+    if (_text.isNotEmpty && _divided.hasMatch(before) && _goesOn.hasMatch(text)) {
       _text
         ..clear()
         ..write(before.substring(0, before.length - 1));
@@ -180,6 +322,24 @@ class _Layout {
         _comment = false;
       } else if (_comment) {
         continue;
+      } else if (m.namedGroup('note') != null) {
+        final end = text.indexOf(_noteEnd, at);
+        _footnote = StringBuffer(text.substring(at, end < 0 ? text.length : end));
+        if (end < 0) return;
+        _closeNote();
+        at = _noteEnd.matchAsPrefix(text, end)!.end;
+      } else if (m.namedGroup('noteEnd') != null) {
+        _warn('end of a footnote without its beginning left out');
+      } else if (m.namedGroup('recount') != null) {
+        continue;
+      } else if (m.namedGroup('number') case final number?) {
+        final plain = _plainNumber(number), found = notes?.of(plain);
+        if (found != null) {
+          _afterWord({'n': plain, 'text': found});
+        } else {
+          _write(number);
+          if (notes != null) _warn('number of a footnote that the file does not have');
+        }
       } else if (m.namedGroup('comment') != null) {
         _comment = true;
         _warn('comment left out');
@@ -245,17 +405,29 @@ class _Layout {
     // 00 and 0-0 stand for line numbers that only typesetting fills in.
     final entry = _plain(text.replaceFirst(RegExp(r'(?<!\d)(?:00|0-0)(?!\d)_?'), ''));
     if (RegExp(r'(?<!\d)0-0(?!\d)').hasMatch(text)) _open[apparatus] = _marks.length;
+    _afterWord({'series': 'Apparatus $apparatus', 'text': entry});
+  }
+
+  static final _noteEnd = RegExp(r'(?<!\^)(?:@F-|(?<!%\d)%0%0\{)');
+
+  void _closeNote() {
+    final text = _plain('$_footnote');
+    _footnote = null;
+    if (text.isNotEmpty) _afterWord({'text': text});
+  }
+
+  /// A note on the word before.
+  void _afterWord(Map<String, String> data) {
     final word = RegExp(r'\S+\s*$').firstMatch('$_text')?.start ?? 0;
-    _marks.add((
-      start: word,
-      end: _text.length,
-      type: 'note',
-      data: {'series': 'Apparatus $apparatus', 'text': entry},
-    ));
+    _marks.add((start: word, end: _text.length, type: 'note', data: data));
   }
 
   String _plain(String text) {
-    final kept = text.replaceAllMapped(_instruction, (m) => _isPrinted(text, m.start) ? m[0]! : '');
+    final kept = text.replaceAllMapped(
+      _instruction,
+      (m) =>
+          _isPrinted(text, m.start) || (m as RegExpMatch).namedGroup('number') != null ? m[0]! : '',
+    );
     return _decoder.decode(kept).replaceAll(RegExp(r'\s+'), ' ').trim();
   }
 
@@ -276,6 +448,10 @@ class _Layout {
   }
 
   void _flush() {
+    if (_footnote != null) {
+      _warn('footnote without its end');
+      _closeNote();
+    }
     _decoder.reset();
     final text = _text.toString().trimRight();
     if (text.isNotEmpty) {

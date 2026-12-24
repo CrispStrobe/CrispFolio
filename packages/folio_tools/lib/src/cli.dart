@@ -74,7 +74,8 @@ final _own = {
         '  --manifest   a table with the column "file" and any of the above, for many files\n'
         '  --prefix     what the ids begin with that are made from file names\n'
         '  --again      also files that have not changed since the last time\n'
-        '  --entities   a character table, --codes: your own TUSTEP codes and tags\n\n'
+        '  --entities   a character table, --codes: your own TUSTEP codes and tags\n'
+        '  --footnotes  the file with the footnotes of a TUSTEP text\n\n'
         'A file that fails does not stop the others.',
   ),
   'export': (
@@ -241,7 +242,7 @@ Future<int> _get(FolderLibrary library, List<String> ids) async {
 
 Future<int> _import(FolderLibrary library, List<String> arguments) async {
   final parser = ArgParser()..addFlag('again', negatable: false);
-  for (final o in [...textFacts, 'manifest', 'prefix', 'entities', 'codes']) {
+  for (final o in [...textFacts, 'manifest', 'prefix', 'entities', 'codes', 'footnotes']) {
     parser.addOption(o);
   }
   final parsed = parser.parse(arguments), rest = parsed.rest.toList();
@@ -262,6 +263,7 @@ Future<int> _import(FolderLibrary library, List<String> arguments) async {
     },
     entities: table('entities'),
     codes: table('codes'),
+    footnotes: table('footnotes'),
     prefix: parsed.option('prefix') ?? '',
     again: parsed.flag('again'),
   );
@@ -294,6 +296,9 @@ Future<int> _import(FolderLibrary library, List<String> arguments) async {
   ];
   if (work.facts.containsKey('id') && paths.length > 1) {
     throw UserError('--id is for a single file. Use --prefix, or --manifest for many');
+  }
+  if (work.footnotes != null && paths.length > 1) {
+    throw UserError('--footnotes is for a single file');
   }
   var texts = 0, same = 0, failed = 0;
   // One after the other, since a corpus may be larger than memory.

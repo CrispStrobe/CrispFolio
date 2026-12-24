@@ -39,7 +39,7 @@ class _ImportPageState extends State<ImportPage> {
       _credit = TextEditingController();
   List<UserFile> _files = const [];
   Map<String, Map<String, String>>? _manifest;
-  String? _error, _entities, _codes;
+  String? _error, _entities, _codes, _footnotes;
   String _format = 'auto', _language = '', _licence = '';
 
   /// How many files are done, while the work goes on.
@@ -102,6 +102,7 @@ class _ImportPageState extends State<ImportPage> {
       },
       entities: _entities,
       codes: _codes,
+      footnotes: _single && const {'auto', 'tustep'}.contains(_format) ? _footnotes : null,
       prefix: 'own-',
       again: true,
       replace: replace,
@@ -308,6 +309,8 @@ class _ImportPageState extends State<ImportPage> {
                 table(tr('Character table'), _entities != null, (t) => _entities = t),
               if (const {'auto', 'tustep'}.contains(_format))
                 table(tr('More TUSTEP codes'), _codes != null, (t) => _codes = t),
+              if (_single && const {'auto', 'tustep'}.contains(_format))
+                table(tr('Footnotes from TUSTEP'), _footnotes != null, (t) => _footnotes = t),
             ],
           ),
           if (!_single)

@@ -3,8 +3,8 @@
 Open tasks only.
 
 1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
-   so far only Latin, German, French and Greek were seen in use. Read footnote files
-   (`%1` at the start of a line) as notes.
+   so far only Latin, German, French and Greek were seen in use. The same for footnotes, which
+   are read as the manual describes them.
 2. **App releases**: build and try on real iOS, Android, macOS and Windows
    devices; then store entries and signing.
 3. **Big downloads on phones**: measure memory and time for `wlc` (84 MB

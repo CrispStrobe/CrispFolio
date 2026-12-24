@@ -147,6 +147,7 @@ const german = {
   'Table with titles': 'Tabelle mit Titeln',
   'Character table': 'Zeichentabelle',
   'More TUSTEP codes': 'Weitere TUSTEP-Codes',
+  'Footnotes from TUSTEP': 'Fußnoten aus TUSTEP',
   'The table with titles has the column "file", and any of title, author, edition, language, licence and attribution.': 'Die Tabelle mit Titeln hat die Spalte „file“ und beliebige aus title, author, edition, language, licence und attribution.',
   '{0} of {1} files': '{0} von {1} Dateien',
   'Add to my texts': 'Zu meinen Texten hinzufügen',
