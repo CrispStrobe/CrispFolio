@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-25, Modularise `commands.dart` and `catalogue.dart`**: split `packages/folio_tools/lib/src/commands.dart`
+  into core types/helpers (`commands.dart`), text/translation specs (`commands/text_commands.dart`),
+  and study/reference specs (`commands/study_commands.dart`), and split `packages/folio_import/lib/src/catalogue.dart`
+  into `CatalogueEntry`/assembly (`catalogue.dart`), biblical texts (`catalogue/biblical.dart`),
+  lexicons/commentaries/forms (`catalogue/lexicons.dart`), and literary/epigraphic/Islamicate
+  corpora (`catalogue/corpora.dart`), preserving exact command and catalogue ordering.
 - **IMP-09, Secure API key storage and debounced settings**: added `SecretStore`
   (`app/lib/data/secrets.dart`, `secrets_io.dart`, `secrets_web.dart`) backed by
   `flutter_secure_storage` (BSD) on iOS, Android, macOS, Windows, and Linux; kept `service.json`

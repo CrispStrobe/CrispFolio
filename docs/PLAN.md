@@ -67,6 +67,3 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **FD-6, our own models** (after `DIA-04` to `DIA-06`): Biblical and rabbinic Hebrew and Greek.
       The models that exist fail on the Bible: 58 % of the words right, where the texts we
       have give 66 %.
-23. **Codebase improvements** (one lane at a time, each a branch of its own, merged to `main`):
-    - **IMP-25, Modularise `commands.dart` and `catalogue.dart`** (claimed): split the remaining
-      two large non-generated monoliths in `folio_tools` and `folio_import` into focused submodules.
