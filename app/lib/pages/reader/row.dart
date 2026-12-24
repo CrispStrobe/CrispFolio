@@ -70,17 +70,13 @@ class _RowState extends State<_Row> {
     final now = (pack, beside, widget.view, bySentence);
     if (now == _shown) return;
     _shown = now;
-    final there = beside == null ? const <int>[] : alongside(pack, passage, beside);
     _lines = bySentence && beside != null
         ? alignedLines(pack, passage, beside)
         : [
-            AlignedLine(
-              (from: pack.start(passage), to: pack.end(passage)),
-              [
-                for (final q in there)
-                  if (beside!.end(q) > beside.start(q)) (from: beside.start(q), to: beside.end(q)),
-              ],
-            ),
+            AlignedLine((
+              from: pack.start(passage),
+              to: pack.end(passage),
+            ), beside == null ? const [] : partBeside(pack, passage, beside)),
           ];
     if (_lines.isEmpty) {
       _lines = [AlignedLine((from: pack.start(passage), to: pack.end(passage)), const [])];
@@ -308,7 +304,7 @@ class _RowState extends State<_Row> {
     final titles = _titles(pack, widget.passage);
     final otherTitles = [
       if (beside != null)
-        for (final q in alongside(pack, widget.passage, beside)) ..._titles(beside, q),
+        for (final q in beginningBeside(pack, widget.passage, beside)) ..._titles(beside, q),
     ];
     final direct = columns ? TextDirection.ltr : direction;
     final gap = beside == null || columns && _lines.length == 1 ? 0.0 : 8.0;

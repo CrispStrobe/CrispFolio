@@ -1,5 +1,5 @@
+import 'aligned.dart';
 import 'links.dart';
-import 'numbering.dart';
 import 'pack.dart';
 import 'transliterate.dart';
 
@@ -104,8 +104,8 @@ List<InterlinearUnit> interlinear(Pack source, int passage, [Pack? translation])
 List<int> unlinkedWords(Pack source, int passage, Pack translation) {
   final linked = {for (final l in linksOf(source, passage, translation)) l.word};
   return [
-    for (final p in alongside(source, passage, translation))
-      for (var t = translation.start(p); t < translation.end(p); t++)
+    for (final s in partBeside(source, passage, translation))
+      for (var t = s.from; t < s.to; t++)
         if (!linked.contains(t)) t,
   ];
 }

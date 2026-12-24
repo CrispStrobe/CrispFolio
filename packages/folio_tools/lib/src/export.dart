@@ -84,7 +84,11 @@ Uint8List exportText(
     final titles = [
       _title(pack, p),
       for (final other in beside)
-        alongside(pack, p, other).map((q) => _title(other, q)).where((t) => t.isNotEmpty).join(' '),
+        beginningBeside(
+          pack,
+          p,
+          other,
+        ).map((q) => _title(other, q)).where((t) => t.isNotEmpty).join(' '),
     ];
     if (document && beside.isNotEmpty && titles.any((t) => t.isNotEmpty)) {
       yield (
@@ -121,7 +125,7 @@ Uint8List exportText(
         pieces: _pieces(pack, p, (from: pack.start(p), to: pack.end(p))),
         others: [
           for (final other in beside)
-            alongside(pack, p, other).map(other.passageText).join(' ').trim(),
+            partBeside(pack, p, other).map((s) => stretchText(other, s)).join(' ').trim(),
         ],
         words: wordsIn(units),
       );

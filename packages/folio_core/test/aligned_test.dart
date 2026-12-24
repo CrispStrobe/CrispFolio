@@ -140,6 +140,58 @@ void main() {
     }
   });
 
+  test('sections stand beside their part of a larger one', () {
+    final caesar = text('caesar', 'la', {
+      '5.46': 'Caesar litteras accepit.',
+      '5.47.1': 'Hora circiter tertia ab antecursoribus de Crassi adventu certior factus est.',
+      '5.47.2': 'Eo die milia passuum viginti procedit. Crassum Samarobrivae praeficit',
+      '5.47.3': 'legionemque ibi totam attribuit. Fabius cum legione in itinere occurrit.',
+      '5.48': 'Finis est.',
+    });
+    final english = text('caesar-en', 'en', {
+      '5.46': 'Caesar received the letter.',
+      '5.47':
+          'About the third hour he learned from the scouts of the arrival of Crassus. '
+          'That day he advances twenty miles. He appoints Crassus over Samarobriva and '
+          'assigns him a legion. Fabius meets him on the march with his legion.',
+      '5.49': 'Something else.',
+    });
+    expect(dividedAlike(caesar, english), isTrue);
+    expect(
+      [for (var p = 0; p < 5; p++) alongside(caesar, p, english)],
+      [
+        [0],
+        [1],
+        [1],
+        [1],
+        isEmpty,
+      ],
+    );
+    expect(read(caesar, 1, english), [
+      (
+        'Hora circiter tertia ab antecursoribus de Crassi adventu certior factus est.',
+        'About the third hour he learned from the scouts of the arrival of Crassus.',
+      ),
+    ]);
+    expect(read(caesar, 2, english), [
+      ('Eo die milia passuum viginti procedit.', 'That day he advances twenty miles.'),
+      (
+        'Crassum Samarobrivae praeficit',
+        'He appoints Crassus over Samarobriva and assigns him a legion.',
+      ),
+    ]);
+    expect(read(caesar, 3, english), [
+      ('legionemque ibi totam attribuit.', ''),
+      ('Fabius cum legione in itinere occurrit.', 'Fabius meets him on the march with his legion.'),
+    ]);
+    expect(
+      [for (var p = 1; p < 4; p++) ...partBeside(caesar, p, english)].map((s) => s.to - s.from),
+      [14, 16, 9],
+    );
+    expect(beginningBeside(caesar, 1, english), [1]);
+    expect(beginningBeside(caesar, 2, english), isEmpty);
+  });
+
   test('passages that only the other text has find a place', () {
     Pack bible(String id, List<String> refs) =>
         text(id, 'en', {for (final r in refs) r: 'word of $r'}, references: 'bible');

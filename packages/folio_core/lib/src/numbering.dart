@@ -64,11 +64,20 @@ class Numbering {
 
 /// The passages of [other] that hold the same text as [passage] of [pack].
 /// Differences in counting biblical verses are allowed for, and titles of
-/// psalms that an edition prints within the first verse.
+/// psalms that an edition prints within the first verse. If [other] is divided
+/// less finely, it is the passage that [passage] is a part of: 5.47 for 5.47.2.
 List<int> alongside(Pack pack, int passage, Pack other) {
   final ref = pack.refs[passage];
   if (pack.info.references != 'bible' || pack.info.numbering == other.info.numbering) {
-    return other.find(ref);
+    final found = other.find(ref);
+    if (found.isNotEmpty || pack.info.references == 'bible') return found;
+    for (var dot = ref.lastIndexOf('.'); dot > 0; dot = ref.lastIndexOf('.', dot - 1)) {
+      final larger = other.find(ref.substring(0, dot));
+      if (larger.isEmpty) continue;
+      // Otherwise they are its neighbours, and it is missing there.
+      return larger.length == 1 && other.refs[larger.single].length == dot ? larger : const [];
+    }
+    return const [];
   }
   final title = ref.startsWith('PSA.') && ref.endsWith('.1')
       ? '${ref.substring(0, ref.length - 1)}0'
@@ -86,6 +95,16 @@ List<int> alongside(Pack pack, int passage, Pack other) {
         final found => found,
       },
   }.toList();
+}
+
+/// The passages of [pack] that [other] has as a single one, if [passage] is one
+/// of several. Otherwise null.
+List<int>? partsBeside(Pack pack, int passage, Pack other) {
+  if (alongside(pack, passage, other) case [final whole]) {
+    final ref = other.refs[whole];
+    if (pack.refs[passage].startsWith('$ref.')) return pack.find(ref);
+  }
+  return null;
 }
 
 /// The references in [to] for [ref] in [from].
