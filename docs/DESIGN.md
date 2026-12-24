@@ -107,6 +107,27 @@ against 82 %. It gives other hints, though, and knows no other language.
   round of learning distrusts pairs that were seen once, and fewer words are expected to have
   no counterpart. Other ways of choosing links from what was learnt (grow-diag and its like),
   and rules for phrases that keep standing together, changed less than one point and are not in.
+- Two models to download (`linkModels`) do better for Greek and Latin: PhilBerta-WordAlignment
+  for English and Latin translations, and Ugarit's aligner for other languages. Each word is
+  compared with all of the other sentence, as awesome-align does it, with the vectors of the
+  eighth layer; the layers above are not kept. A link counts if its score is over 0.001. A link
+  that was learnt from the texts stays if the score is over 0.00000001: that is better than
+  either alone. Error rates with `word_links.dart`:
+
+  | | learnt from the texts | with PhilBerta | with Ugarit |
+  | --- | --- | --- | --- |
+  | Iliad, English | 31 % | 18 % | |
+  | Cyropaedia, English | 38 % | 19 % | |
+  | Crito, English | 41 % | 21 % | 25 % |
+  | Historians, Latin (26 sentences) | 23 % | 13 % | 12 % |
+
+  Ugarit's model has seen parts of these texts in its training, and it is not documented what
+  PhilBerta has seen, so other texts may do worse. For 183 verses of the New Testament, judged
+  by the links of Strong's numbers, PhilBerta helps with English (26 to 22 %), and neither
+  model with Luther (29 %; Ugarit 29 %), where a whole Bible has taught the words already. For
+  Hebrew both are far worse than no model, so they are not offered. Latin with English was
+  only judged by eye. The whole Iliad takes 15 minutes on four cores, a dialogue half a
+  minute; a worker in a browser does about 180 words of both texts in a second.
 - Reading views: `alignedLines` divides a passage and its translation into sentences that belong
   together, when they are shown and without preparation. It goes by linked words, else by names,
   numbers and lengths. With whole chapters as passages and the verse numbers hidden (Mark, John,
