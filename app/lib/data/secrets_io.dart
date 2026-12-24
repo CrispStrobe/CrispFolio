@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import 'secrets.dart';
@@ -9,43 +8,20 @@ SecretStore? openSecretStore() => SecureSecretStore();
 /// Android, Credential Manager on Windows, libsecret on Linux).
 class SecureSecretStore implements SecretStore {
   SecureSecretStore([FlutterSecureStorage? storage])
-    : _storage = storage ?? const FlutterSecureStorage();
+    : _storage =
+          storage ??
+          // The other keychain of macOS needs an entitlement with a provisioning
+          // profile, and refuses everything without it.
+          const FlutterSecureStorage(mOptions: MacOsOptions(usesDataProtectionKeychain: false));
 
   final FlutterSecureStorage _storage;
-  final _fallback = <String, String>{};
 
   @override
-  Future<String?> read(String key) async {
-    try {
-      return await _storage.read(key: key) ?? _fallback[key];
-    } on MissingPluginException {
-      return _fallback[key];
-    } on PlatformException {
-      return _fallback[key];
-    }
-  }
+  Future<String?> read(String key) => _storage.read(key: key);
 
   @override
-  Future<void> write(String key, String value) async {
-    try {
-      await _storage.write(key: key, value: value);
-      _fallback.remove(key);
-    } on MissingPluginException {
-      _fallback[key] = value;
-    } on PlatformException {
-      _fallback[key] = value;
-    }
-  }
+  Future<void> write(String key, String value) => _storage.write(key: key, value: value);
 
   @override
-  Future<void> delete(String key) async {
-    _fallback.remove(key);
-    try {
-      await _storage.delete(key: key);
-    } on MissingPluginException {
-      // Nothing stored in platform key store.
-    } on PlatformException {
-      // Keyring unavailable on this host.
-    }
-  }
+  Future<void> delete(String key) => _storage.delete(key: key);
 }

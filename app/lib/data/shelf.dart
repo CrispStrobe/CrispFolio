@@ -120,8 +120,23 @@ class Shelf extends ChangeNotifier
   Future<void> _serviceWrite = Future<void>.value();
 
   /// Whether service API keys are stored in platform secure storage instead of
-  /// `service.json`.
-  bool get usesSecureKeyStorage => _secrets != null;
+  /// `service.json`. Not if it has refused one.
+  bool get usesSecureKeyStorage => _secrets != null && !_secretsRefused;
+  bool _secretsRefused = false;
+
+  /// Puts [key] into the secure storage, or takes it out if it is empty.
+  /// Returns whether it is safe there, so that no file needs to have it.
+  Future<bool> _keepSecret(SecretStore secrets, String key) async {
+    try {
+      key.isEmpty
+          ? await secrets.delete(_serviceKeySlot)
+          : await secrets.write(_serviceKeySlot, key);
+      _secretsRefused = false;
+    } on Exception {
+      _secretsRefused = true;
+    }
+    return !_secretsRefused;
+  }
 
   List<ShelfItem> items = [];
 
@@ -492,12 +507,18 @@ class Shelf extends ChangeNotifier
     if (loaded == null || secrets == null) return loaded;
     if (loaded.key.isNotEmpty) {
       // One-time migration: move plaintext key out of service.json into secure storage.
-      await secrets.write(_serviceKeySlot, loaded.key);
+      // It stays there if the storage refuses it.
+      if (!await _keepSecret(secrets, loaded.key)) return loaded;
       final keyless = loaded.toJson()..remove('key');
       await _save('service.json', keyless);
       return loaded;
     }
-    final storedKey = await secrets.read(_serviceKeySlot) ?? '';
+    var storedKey = '';
+    try {
+      storedKey = await secrets.read(_serviceKeySlot) ?? '';
+    } on Exception {
+      _secretsRefused = true;
+    }
     return TranslationService(
       loaded.kind,
       address: loaded.address,
@@ -527,12 +548,9 @@ class Shelf extends ChangeNotifier
     final secrets = _secrets;
     final json = chosen?.toJson();
     if (secrets != null) {
-      if (chosen != null && chosen.key.isNotEmpty) {
-        await secrets.write(_serviceKeySlot, chosen.key);
-      } else {
-        await secrets.delete(_serviceKeySlot);
-      }
-      json?.remove('key');
+      final before = _secretsRefused;
+      if (await _keepSecret(secrets, chosen?.key ?? '')) json?.remove('key');
+      if (before != _secretsRefused) notifyListeners();
     }
     await _save('service.json', json ?? const {});
   }

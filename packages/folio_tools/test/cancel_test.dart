@@ -365,6 +365,29 @@ void main() {
       expect(library.packs, isEmpty);
     });
 
+    test('Ctrl+C ends a server that waits for its client', () async {
+      final temp = Directory.systemTemp.createTempSync('folio_sigint_');
+      addTearDown(() => temp.deleteSync(recursive: true));
+      final process = await Process.start(
+        Platform.resolvedExecutable,
+        [
+          'run',
+          File('bin/folio.dart').existsSync()
+              ? 'bin/folio.dart'
+              : 'packages/folio_tools/bin/folio.dart',
+          'mcp',
+        ],
+        environment: {'FOLIO_HOME': temp.path},
+      );
+      addTearDown(() => process.kill(ProcessSignal.sigkill));
+      unawaited(process.stderr.drain<void>());
+      // It answers, so it is there.
+      process.stdin.writeln('{"jsonrpc":"2.0","id":1,"method":"ping"}');
+      await process.stdout.first.timeout(const Duration(seconds: 60));
+      process.kill(ProcessSignal.sigint);
+      expect(await process.exitCode.timeout(const Duration(seconds: 10)), 130);
+    }, testOn: '!windows');
+
     test('FolderLibrary.close is idempotent', () async {
       final temp = Directory.systemTemp.createTempSync('folio_close_');
       addTearDown(() => temp.deleteSync(recursive: true));

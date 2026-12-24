@@ -2,6 +2,9 @@ import 'secrets_io.dart' if (dart.library.js_interop) 'secrets_web.dart' as plat
 
 /// Small key-value store for sensitive values such as service API keys.
 ///
+/// [write] and [delete] throw if the platform refuses, as Linux does without a
+/// keyring. Whoever stores a value has to know that it is not kept.
+///
 /// Backed by platform secure storage on iOS, Android, macOS, Windows, and
 /// Linux; null on web where browser storage is used instead.
 abstract interface class SecretStore {

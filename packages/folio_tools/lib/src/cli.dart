@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:args/args.dart';
@@ -22,6 +23,19 @@ import 'services.dart';
 
 final _formats = importFormats.keys;
 
+/// Ends the program a second after Ctrl+C, or at the second one, if it has not
+/// stopped by itself. A computation keeps its own isolate from hearing of the
+/// signal, and a server waits for its client. Files are stored whole or not at
+/// all, so nothing is left half done.
+void _guard(void _) {
+  var pressed = false;
+  ProcessSignal.sigint.watch().listen((_) {
+    if (pressed) exit(130);
+    pressed = true;
+    Timer(const Duration(seconds: 1), () => exit(130));
+  });
+}
+
 /// Runs the command line and returns the exit code.
 Future<int> runCli(
   List<String> arguments, {
@@ -37,14 +51,11 @@ Future<int> runCli(
 
   final token = cancel ?? CancellationToken();
   StreamSubscription<ProcessSignal>? sigint;
+  Isolate? guard;
   if (cancel == null) {
     try {
-      sigint = ProcessSignal.sigint.watch().listen((_) {
-        token.cancel();
-        // Let a second Ctrl+C terminate immediately via the OS default handler.
-        unawaited(sigint?.cancel());
-        sigint = null;
-      });
+      sigint = ProcessSignal.sigint.watch().listen((_) => token.cancel());
+      guard = await Isolate.spawn(_guard, null);
     } on SignalException {
       // Signal watching is unavailable on some platforms or test runners.
     }
@@ -82,6 +93,7 @@ Future<int> runCli(
     return 2;
   } finally {
     await sigint?.cancel();
+    guard?.kill(priority: Isolate.immediate);
     if (ownedLibrary) await shelf.close();
   }
 }

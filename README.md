@@ -53,7 +53,8 @@ and dictionaries of meanings, people, places, animals, plants and things. `folio
 lists what fits a text.
 
 The app speaks English and German, as the device does or as chosen in the settings. It needs
-Flutter 3.50 or later: `cd app && flutter run`.
+Flutter 3.50 or later: `cd app && flutter run`. On Linux the package `libsecret-1-dev` must be
+installed, since keys for services are kept in the keyring.
 
 ## Search and compare
 

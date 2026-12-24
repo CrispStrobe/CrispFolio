@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **Corrections to IMP-09 and IMP-24**: a key that the secure storage refuses stays in
+  `service.json`, where it was lost at the next start; on macOS the app uses the keychain that
+  needs no entitlement, since the other refused every key. Ctrl+C ends the command line within a
+  second again, also `folio mcp` and long computations, which had stopped to hear it.
 - **IMP-25, Modularise `commands.dart` and `catalogue.dart`**: split `packages/folio_tools/lib/src/commands.dart`
   into core types/helpers (`commands.dart`), text/translation specs (`commands/text_commands.dart`),
   and study/reference specs (`commands/study_commands.dart`), and split `packages/folio_import/lib/src/catalogue.dart`

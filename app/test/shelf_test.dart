@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:crispfolio/data/build.dart';
 import 'package:crispfolio/data/mark.dart';
@@ -13,6 +12,7 @@ import 'package:crispfolio/parts/hits.dart';
 import 'package:crispfolio/parts/offers.dart';
 import 'package:crispfolio/parts/service_settings.dart';
 import 'package:crispfolio/parts/status_bar.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -373,6 +373,25 @@ void main() {
     expect(rewritten.containsKey('key'), isFalse);
   });
 
+  test('a key that the secure storage refuses stays in the file', () async {
+    final storage = MemoryStorage();
+    final old = utf8.encode(jsonEncode({'kind': 'claude', 'key': 'old', 'model': 'm'}));
+    storage.files['service.json'] = old;
+    final shelf = Shelf(storage, secrets: _Refusing());
+    addTearDown(shelf.dispose);
+    Object? kept() => (jsonDecode(utf8.decode(storage.files['service.json']!)) as Map)['key'];
+
+    await shelf.load();
+    expect(shelf.service?.key, 'old');
+    expect(kept(), 'old');
+    expect(shelf.usesSecureKeyStorage, isFalse);
+
+    await shelf.setService(TranslationService(ServiceKind.claude, key: 'new', model: 'm'));
+    expect(kept(), 'new');
+    await shelf.setService(null);
+    expect(kept(), isNull);
+  });
+
   testWidgets('ServiceSettings debounces keystroke writes and flushes on pause or dispose', (
     tester,
   ) async {
@@ -416,6 +435,20 @@ void main() {
     final raw = jsonDecode(utf8.decode(storage.files['service.json']!)) as Map<String, Object?>;
     expect(raw.containsKey('key'), isFalse);
   });
+}
+
+/// As on Linux without a keyring.
+class _Refusing implements SecretStore {
+  Future<Never> _refuse() async => throw PlatformException(code: 'Libsecret error');
+
+  @override
+  Future<String?> read(String key) => _refuse();
+
+  @override
+  Future<void> write(String key, String value) => _refuse();
+
+  @override
+  Future<void> delete(String key) => _refuse();
 }
 
 class _CountingStorage extends MemoryStorage {
