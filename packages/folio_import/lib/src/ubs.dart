@@ -183,6 +183,96 @@ ImportResult importParallels(String source, PackInfo info) {
   return result;
 }
 
+/// Reads the handbooks on animals, plants and things of the Bible. The words
+/// of the language of [info], Hebrew with Aramaic or Greek, are the headwords:
+/// one article stands with each word that it explains.
+ImportResult importHandbooks(Iterable<String> sources, PackInfo info) {
+  final result = ImportResult(PackBuilder(info)), pack = result.pack;
+  final own = info.language == 'grc' ? const {'Greek'} : const {'Hebrew', 'Aramaic'};
+  String line(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
+  String shown(XmlElement e) {
+    final out = StringBuffer();
+    void walk(XmlNode n) {
+      if (n is XmlText) out.write(n.value);
+      if (n is! XmlElement) return;
+      if (n.localName != 's') return n.children.forEach(walk);
+      out.write(
+        n.innerText.replaceAllMapped(
+          RegExp(r'([A-Z]?\d{14})(-?)'),
+          (m) => '${_verse(m[1]!) ?? m[1]}${m[2]!.isEmpty ? '' : '–'}',
+        ),
+      );
+    }
+
+    walk(e);
+    // Links to other articles, such as `<REALIA:2.6>`.
+    return line('$out'.replaceAll(RegExp(r'<[A-Z]+:[^>]*>'), ''));
+  }
+
+  for (final source in sources) {
+    for (final entry in XmlDocument.parse(_plain(source)).findAllElements('ThemLex_Entry')) {
+      final title = entry.getElement('Title')!.innerText;
+      final sets = entry.findAllElements('LanguageSet').where((s) {
+        return line(s.getElement('Lemma')?.innerText ?? '').isNotEmpty;
+      }).toList();
+      final body = <String>[
+        for (final section in entry.findAllElements('Section')) ...[
+          if (section.getElement('Heading') case final heading?
+              when !shown(heading).startsWith('Reference'))
+            shown(heading),
+          if (section.getElement('SubHeading') case final heading?) shown(heading),
+          for (final p in section.findAllElements('Paragraph')) shown(p),
+        ],
+      ].where((l) => l.isNotEmpty && !RegExp(r'^[—-]+$').hasMatch(l)).toList();
+      for (final s in sets.where((s) => own.contains(s.getAttribute('Language')))) {
+        final places = {for (final r in s.findAllElements('Reference')) ?_verse(r.innerText)};
+        final others = [
+          for (final o in sets)
+            if (o != s)
+              line(
+                '${o.getElement('Lemma')!.innerText} ${o.getElement('Transliteration')?.innerText ?? ''}',
+              ),
+        ];
+        for (final word in s.getElement('Lemma')!.innerText.split(',').map(line)) {
+          if (word.isEmpty) continue;
+          pack.passage(word.replaceAll(' ', '_'));
+          pack.annotations.add(
+            Annotation('head', pack.tokenCount, pack.tokenCount, {'text': word}),
+          );
+          pack.token(word, after: '\n', layers: {'lemma': word});
+          for (final l in [
+            '${line(title)}: ${line(s.getElement('Transliteration')?.innerText ?? '')}',
+            if (places.isNotEmpty)
+              '${places.take(20).join(', ')}${places.length > 20 ? ' and ${places.length - 20} more' : ''}',
+            if (others.isNotEmpty) 'Also: ${others.join(', ')}',
+            ...body,
+          ]) {
+            pack.token(l, after: '\n');
+          }
+        }
+      }
+    }
+  }
+  return result;
+}
+
+/// The books after Revelation, as the handbooks number them from 67.
+const _further = [
+  'TOB', 'JDT', 'ESG', 'WIS', 'SIR', 'BAR', 'LJE', 'S3Y', 'SUS', 'BEL', '1MA', '2MA', '3MA', //
+  '4MA', '1ES', '2ES', 'MAN', 'PS2', 'ODA', 'PSS',
+];
+
+/// The verse that a code such as `G04402601400048` names, for people.
+String? _verse(String code) {
+  final m = RegExp(r'^\s*[A-Z]?(\d{3})(\d{3})(\d{3})\d{5}').firstMatch(code);
+  if (m == null) return null;
+  final book = int.parse(m[1]!), at = '${int.parse(m[2]!)}.${int.parse(m[3]!)}';
+  final ref = book > 66
+      ? _further.elementAtOrNull(book - 67)
+      : verseRef(book * 1000000)?.split('.').first;
+  return ref == null ? null : displayRef('$ref.$at', 'bible');
+}
+
 void _note(PackBuilder pack, String ref, String title, String text) {
   pack.passage(ref);
   pack.token(title, after: '\n', layers: {'lemma': title});

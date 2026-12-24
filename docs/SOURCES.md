@@ -11,10 +11,12 @@ Checked in December 2026 against the publishers' own statements.
 | `lxx-swete` | Swete, text from nathans/lxx-swete, analysis from QuantForgeSoftware/lxx | CC BY-SA 4.0 | The analysed text alone lacks 24,000 of 588,000 words, so only its analysis is used. Automatic (Morpheus), not checked by hand. Ecclesiastes is missing in both |
 | `bdb` | Open Scriptures Hebrew Lexicon | CC BY 4.0 | More than half of the articles are outlines |
 | `tbesg`, `lsj` | STEPBible | CC BY 4.0 | |
-| `aquifer-dictionary`, `aquifer-notes` | Bible Aquifer | CC BY-SA 4.0 | |
+| `aquifer-dictionary`, `aquifer-notes` | Bible Aquifer | CC BY-SA 4.0 | Also `-fr`, `-es` and `-pt`. The notes in Spanish cover 44 books. Arabic, Chinese, Hindi, Indonesian, Russian and Swahili exist as well and are left out, since the app does not offer them as reading languages |
+| `acai`, `acai-fr`, `acai-es`, `acai-pt` | Bible Aquifer, ACAI (Mission Mutual, BiblioNexus) | CC BY-SA 4.0 | Who and what each verse names: 5,700 people, places, groups, animals, plants, things and key terms. Made beforehand, on the site of the web app. The marks on single words are not taken over |
 | `masnavi-1` | Ganjoor | CC BY-NC-SA 4.0 | |
 | `munqidh` | OpenITI | CC BY-NC-SA 4.0 | |
 | `ubs-greek`, `ubs-hebrew` | United Bible Societies, ubsicap/ubs-open-license | CC BY-SA 4.0 | Meanings with semantic domains and every place where they occur. Also in French, Spanish and Portuguese: `ubs-greek-fr` and so on |
+| `ubs-things-greek`, `ubs-things-hebrew` | United Bible Societies, handbooks on animals, plants and human-made things | CC BY-SA 4.0 | 760 articles, each with the Greek or Hebrew words that it explains. Without the pictures, whose rights differ |
 | `hottp`, `hottp-fr` | United Bible Societies, Hebrew Old Testament Text Project | CC BY-SA 4.0 | 4,515 places where the Hebrew text is in doubt, with the judgement of the committee, in English or French |
 | `parallel-passages` | United Bible Societies, Parallel Passage Database | CC BY-SA 4.0 | Parallel accounts and quotations. Which words agree is not kept |
 | `wikt-…` | English and German Wiktionary, extracted by kaikki.org (Wiktextract) | CC BY-SA 4.0 | 14 dictionaries. Entries that only name a form are left out |

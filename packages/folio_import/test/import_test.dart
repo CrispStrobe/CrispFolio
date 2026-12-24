@@ -290,6 +290,27 @@ void main() {
     expect(french.passageText(0), contains('Causes: assimilé à un passage parallèle'));
   });
 
+  test('an article on a thing stands with each word for it', () {
+    const article =
+        '<Thematic_Lexicon><ThemLex_Entry Key="1"><Title>Goad</Title><Sections><Section>'
+        '<Heading>References:</Heading><LanguageSets>'
+        '<LanguageSet Language="Hebrew"><Lemma>דָּרְבָן, מַלְמַד</Lemma><Transliteration>darvan</Transliteration>'
+        '<References><Reference>00901302100030</Reference></References></LanguageSet>'
+        '<LanguageSet Language="Greek"><Lemma>κέντρον</Lemma><Transliteration>kentron</Transliteration>'
+        '<References><Reference>G04402601400048</Reference><Reference>L07103802500020</Reference>'
+        '</References></LanguageSet></LanguageSets></Section><Section><Heading>Usage:</Heading>'
+        '<Paragraphs><Paragraph><Image Id="x"/>A <i>stick</i> in <s>H00700303100030</s>, see '
+        '<l target="REALIA:2.6">2.6 Javelin&lt;REALIA:2.6&gt;</l>.</Paragraph><Paragraph>———'
+        '</Paragraph></Paragraphs></Section></Sections></ThemLex_Entry></Thematic_Lexicon>';
+    final greek = Pack.open(importHandbooks([article], info('grc')).pack.build());
+    expect(greek.passageCount, 1);
+    expect(
+      greek.passageText(0),
+      'κέντρον\nGoad: kentron\nActs 26:14, Sirach 38:25\nAlso: דָּרְבָן, מַלְמַד darvan\nUsage:\n'
+      'A stick in Judges 3:31, see 2.6 Javelin.',
+    );
+  });
+
   test('parallel passages are listed at each of their verses', () {
     final r = importParallels(
       '<Passages><Passage><Verse HEB="0">GEN 2:24</Verse><Verse GRK="0">MRK 10:7-8</Verse>'

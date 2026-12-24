@@ -76,7 +76,9 @@ List<Aid> aidsFor(
           when i.references == 'lexicon' &&
               servesLanguage(i.language, language) &&
               (places == null || !i.id.startsWith(places)) &&
-              (const {'de', 'en'}.contains(explainsIn(i)) || readers.contains(explainsIn(i))))
+              (explainsIn(i) == language ||
+                  const {'de', 'en'}.contains(explainsIn(i)) ||
+                  readers.contains(explainsIn(i))))
         (entry: e, info: i),
   ];
   // The rest keeps the order of the catalogue, with the best first.

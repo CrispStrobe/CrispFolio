@@ -21,12 +21,9 @@ Open tasks only.
 8. **Native engines in the app**: `native/build.sh` for iOS and Windows, the libraries in the
    Xcode project for macOS, and faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
-9. **UBS data**: the handbooks on animals, plants and things (`flora-fauna-realia`), found from
-   the Hebrew and Greek words they explain.
 11. **Collections**: join the analysis of GLAUx to the same work of Perseus, so that one text has
    both the better print and the syntax; the columns of Migne for the Patrologia Graeca.
 12. **Variants**: live readings from the Münster NTVMR.
-13. **Bible Aquifer**: other languages, and ACAI people and places.
 15. **More authors**: Cusanus, Baumgarten and Drey. Needs open transcriptions;
    for Baumgarten and Drey we have found only scans.
 16. **SWORD modules**: import from the user's own modules.

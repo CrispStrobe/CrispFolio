@@ -392,6 +392,8 @@ final List<CatalogueEntry> catalogue = [
       language,
     ),
   ],
+  _handbooks('ubs-things-greek', 'grc', 'Greek'),
+  _handbooks('ubs-things-hebrew', 'hbo', 'Hebrew'),
   _wiktionary(5, 'wikt-grc', 'grc', 'Ancient Greek'),
   _wiktionary(1, 'wikt-grc-de', 'grc', 'Ancient Greek', german: true),
   _wiktionary(9, 'wikt-la', 'la', 'Latin'),
@@ -438,38 +440,50 @@ final List<CatalogueEntry> catalogue = [
       references: 'lexicon',
     ),
   ),
-  CatalogueEntry(
-    22,
-    () => PackInfo(
-      id: 'aquifer-dictionary',
-      title: 'Aquifer Open Bible Dictionary',
-      language: 'en',
-      licence: Licence.parse('CC-BY-SA-4.0'),
-      attribution:
-          'Mission Mutual, adapted from Tyndale Open Bible Dictionary © 2023 Tyndale House Publishers, CC BY-SA 4.0',
-      source: 'https://github.com/BibleAquifer/AquiferOpenBibleDictionary',
-      references: 'lexicon',
+  for (final (language, dictionary, notes) in const [
+    ('en', 26, null),
+    ('fr', 24, null),
+    // Some books have no notes in Spanish yet.
+    ('es', 27, _spanishNotes),
+    ('pt', 27, null),
+  ]) ...[
+    _aquifer(
+      language == 'en' ? 22 : 18,
+      language,
+      'aquifer-dictionary',
+      'Aquifer Open Bible Dictionary',
+      'Tyndale Open Bible Dictionary',
+      'lexicon',
+      [for (var i = 1; i <= dictionary; i++) '$i'.padLeft(3, '0')],
     ),
-    (info, fetch) => _aquifer(info, fetch, 'AquiferOpenBibleDictionary', [
-      for (var i = 1; i <= 26; i++) '$i'.padLeft(3, '0'),
-    ]),
-  ),
-  CatalogueEntry(
-    28,
-    () => PackInfo(
-      id: 'aquifer-notes',
-      title: 'Aquifer Open Study Notes',
-      language: 'en',
-      licence: Licence.parse('CC-BY-SA-4.0'),
-      attribution:
-          'Mission Mutual, adapted from Tyndale Open Study Notes © 2023 Tyndale House Publishers, CC BY-SA 4.0',
-      source: 'https://github.com/BibleAquifer/AquiferOpenStudyNotes',
-      references: 'commentary',
-      numbering: 'eng',
+    _aquifer(
+      language == 'es' ? 24 : 28,
+      language,
+      'aquifer-notes',
+      'Aquifer Open Study Notes',
+      'Tyndale Open Study Notes',
+      'commentary',
+      [
+        for (var i = 1; i <= 66; i++)
+          if (notes?.contains(i) ?? true) _two(i),
+      ],
     ),
-    (info, fetch) =>
-        _aquifer(info, fetch, 'AquiferOpenStudyNotes', [for (var i = 1; i <= 66; i++) _two(i)]),
-  ),
+    CatalogueEntry.made(
+      3,
+      () => PackInfo(
+        id: language == 'en' ? 'acai' : 'acai-$language',
+        title:
+            'People, places and things of the Bible (ACAI)'
+            '${language == 'en' ? '' : ', in ${ubsLanguages[language]}'}',
+        edition: 'Who and what is named in each verse, with a short description',
+        language: language,
+        licence: Licence.parse('CC-BY-SA-4.0'),
+        attribution: 'ACAI © 2025 Mission Mutual, 2024 BiblioNexus, CC BY-SA 4.0',
+        source: 'https://github.com/BibleAquifer/ACAI',
+        references: 'commentary',
+      ),
+    ),
+  ],
   _hottp('en'),
   _hottp('fr'),
   CatalogueEntry(
@@ -844,7 +858,64 @@ CatalogueEntry _wiktionary(
 /// dictionary in English has the plain id, the others end in `-fr` and so on.
 const ubsLanguages = {'en': 'English', 'fr': 'French', 'es': 'Spanish', 'pt': 'Portuguese'};
 
+/// The books that have Aquifer Open Study Notes in Spanish.
+const _spanishNotes = {
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  18,
+  19,
+  20,
+  23,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49, //
+  50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66,
+};
+
 const _ubsFiles = 'ubsicap/ubs-open-license/cead258c2b143966d9890bbe8e38d375b5fff6a7';
+
+CatalogueEntry _handbooks(String id, String language, String name) => CatalogueEntry(
+  5,
+  () => PackInfo(
+    id: id,
+    title: 'Animals, plants and things of the Bible, by their $name words',
+    edition: 'UBS handbooks on fauna, flora and realia: 760 articles with advice for translators',
+    language: language,
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Animals in the Bible; Plants and Trees in the Bible; Human-made Things in the Bible © '
+        'United Bible Societies, 2025. Adapted from books by Edward R. Hope © 2005, Robert Koops '
+        '© 2012 and Ray Pritz © 2009 United Bible Societies. CC BY-SA 4.0',
+    source: 'https://github.com/ubsicap/ubs-open-license',
+    references: 'lexicon',
+    notes: const ['The pictures of the handbooks are left out.'],
+  ),
+  (info, fetch) async => importHandbooks(
+    await fetch.all([
+      for (final f in ['FAUNA', 'FLORA', 'REALIA'])
+        raw('$_ubsFiles/flora-fauna-realia/XML/${f}_1.1_en.xml'),
+    ]),
+    info,
+  ),
+);
 
 CatalogueEntry _hottp(String language) => CatalogueEntry(
   9,
@@ -904,18 +975,36 @@ CatalogueEntry _ubs(
 
 Map<String, Object?> _object(String json) => jsonDecode(json) as Map<String, Object?>;
 
-Future<ImportResult> _aquifer(
-  PackInfo info,
-  Loader fetch,
-  String repository,
+/// A work of the Bible Aquifer, whose [files] are in one folder for each
+/// language.
+CatalogueEntry _aquifer(
+  num megabytes,
+  String language,
+  String id,
+  String title,
+  String original,
+  String references,
   List<String> files,
-) async {
-  final result = ImportResult(PackBuilder(info));
-  final contents = await fetch.all([
-    for (final f in files) raw('BibleAquifer/$repository/main/eng/json/$f.content.json'),
-  ]);
-  for (final c in contents) {
-    importAquifer(jsonDecode(c) as List<Object?>, result);
-  }
-  return result;
-}
+) => CatalogueEntry(
+  megabytes,
+  () => PackInfo(
+    id: language == 'en' ? id : '$id-$language',
+    title: language == 'en' ? title : '$title, in ${ubsLanguages[language]}',
+    language: language,
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Mission Mutual, adapted from $original © 2023 Tyndale House Publishers, CC BY-SA 4.0',
+    source: 'https://github.com/BibleAquifer/${title.replaceAll(' ', '')}',
+    references: references,
+    numbering: references == 'commentary' ? 'eng' : null,
+  ),
+  (info, fetch) async {
+    const folders = {'en': 'eng', 'fr': 'fra', 'es': 'spa', 'pt': 'por'};
+    final base = 'BibleAquifer/${title.replaceAll(' ', '')}/main/${folders[language]}/json';
+    final result = ImportResult(PackBuilder(info));
+    for (final c in await fetch.all([for (final f in files) raw('$base/$f.content.json')])) {
+      importAquifer(jsonDecode(c) as List<Object?>, result);
+    }
+    return result;
+  },
+);

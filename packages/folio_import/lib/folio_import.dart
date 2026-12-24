@@ -1,6 +1,7 @@
 /// Importers from scholarly formats to CrispFolio packs. Pure Dart.
 library;
 
+export 'src/acai.dart';
 export 'src/biblical.dart';
 export 'src/beta_code.dart';
 export 'src/catalogue.dart';
