@@ -77,8 +77,13 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **IMP-09, Secure API key storage and debounced settings**: keep service API keys in platform
       secure storage on iOS, Android, macOS, Windows and Linux (keeping `service.json` keyless),
       and debounce keystroke writes in `ServiceSettings`.
-    - **IMP-10, Cancellable background jobs**: add cooperative cancellation for pack downloads,
-      model downloads, word linking and analysis in `build_io.dart`, `build_web.dart` and the app UI.
+    - **IMP-10a, Cooperative cancellation in `folio_tools`** (claimed): add `CancellationToken` /
+      `CancelledException` and wire cooperative cancellation through `persistently`, `download`,
+      `downloadModel`, `FolderLibrary.getModel`, `analyseText` (killing worker isolates on cancel),
+      and `McpServer`, with unit tests.
+    - **IMP-10b, Cancellable background jobs in the app** (after IMP-10a): wire `CancellationToken`
+      and worker/isolate cancellation into `build_io.dart`, `build_web.dart`, `Shelf`, and cancel
+      buttons in the app UI.
     - **IMP-11b, Extract `ReaderController`** (claimed): extract `ReaderController` from
       `app/lib/pages/reader/body.dart` for direct unit testing.
     - **IMP-12, Scoped localisation and pluralisation**: replace global mutable `appLanguage` and
