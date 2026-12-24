@@ -151,6 +151,9 @@ program, also when the two are divided differently:
 ./folio interlinear sblgnt Joh 1,1 --with=luther         # word by word
 ```
 
+Your own translation of a single book of the Bible learns from another Bible in its language,
+if one is installed. Best is one with Strong's numbers, such as `kjv` or `luther`, or `bsb`.
+
 For Greek and Latin, a language model finds far more of the right words. It takes about a
 minute for 10,000 words, and helps with shorter texts without being asked:
 

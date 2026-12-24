@@ -441,6 +441,34 @@ void main() {
     );
   });
 
+  test('another translation of the Bible teaches a short one', () async {
+    Pack bible(String id, String language, {String? layer}) {
+      final builder = PackBuilder(info(id, language, 'bible'));
+      for (var p = 1; p <= 3; p++) {
+        builder
+          ..passage('GEN.1.$p')
+          ..token('w', layers: {?layer: 'H1'});
+      }
+      return Pack.open(builder.build());
+    }
+
+    final hebrew = bible('wlc', 'hbo', layer: 'strong'), mine = bible('mine', 'en');
+    Future<List<String>> helpers(List<Pack> others) async => [
+      for (final h in await alignmentHelpers(
+        MemoryLibrary([hebrew, mine, ...others]),
+        hebrew,
+        mine,
+      ))
+        '${h.source.info.id}+${h.translation.info.id}',
+    ];
+    expect(await helpers([]), isEmpty);
+    expect(await helpers([bible('luther', 'de', layer: 'strong')]), isEmpty);
+    expect(await helpers([bible('wlc-en-machine', 'en')]), isEmpty);
+    expect(await helpers([bible('web', 'en')]), ['wlc+web']);
+    // One that people have linked is better.
+    expect(await helpers([bible('web', 'en'), bible('kjv', 'en', layer: 'strong')]), ['wlc+kjv']);
+  });
+
   test('editions with other verse numbers are compared by content', () async {
     Pack psalm(String id, String language, String? numbering, List<String> refs) {
       final builder = PackBuilder(

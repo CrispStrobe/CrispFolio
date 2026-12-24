@@ -43,6 +43,9 @@ Open tasks only.
       but states no licence. Ask its authors.
     - **Links for modern languages**: awesome-align (mBERT) was about as good as our own
       method for German and English. It could help short texts, which teach little.
+    - **Links for Hebrew**: Ugarit's model, given the text without points, could fill gaps
+      (Ruth: 8.8 to 7.3 %). A model trained on the links of github.com/Clear-Bible/Alignments
+      would have to beat 8 to 9 %, for whole books that it has not seen.
 21. **Greek morphology engines** (checked December 2026). MPL-2.0 is allowed, so
     we need not write Ancient Greek analysis from scratch:
     - perseids-tools/morpheus (C) and ikelos, used by greCy (Python), both

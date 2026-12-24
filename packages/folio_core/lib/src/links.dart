@@ -29,6 +29,14 @@ String? linkLayerBetween(Pack source, Pack translation) {
       : null;
 }
 
+/// Whether people linked the words of [translation] to those of [source], and
+/// not a program.
+bool linkedByPeople(Pack source, Pack translation) =>
+    switch (linkLayerBetween(source, translation)) {
+      null => false,
+      final layer => layer != linkLayer(source.info.id),
+    };
+
 /// Whether words of these two texts can be shown side by side.
 bool linked(Pack a, Pack b) => linkLayerBetween(a, b) != null || linkLayerBetween(b, a) != null;
 
