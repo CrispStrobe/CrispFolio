@@ -6,11 +6,12 @@ import 'common.dart';
 
 /// Offers to download a model, and shows how far that is.
 class ModelOffer extends StatelessWidget {
-  const ModelOffer(this.model, this.progress, this.onGet, {super.key});
+  const ModelOffer(this.model, this.progress, this.onGet, {super.key, this.onCancel});
 
   final LocalModel model;
   final double? progress;
   final VoidCallback onGet;
+  final VoidCallback? onCancel;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -26,9 +27,12 @@ class ModelOffer extends StatelessWidget {
           style: Theme.of(context).textTheme.bodyMedium,
         ),
         const SizedBox(height: 10),
-        progress == null
-            ? FilledButton.tonal(onPressed: onGet, child: Text(tr('Download the model')))
-            : LinearProgressIndicator(value: progress),
+        if (progress == null)
+          FilledButton.tonal(onPressed: onGet, child: Text(tr('Download the model')))
+        else ...[
+          LinearProgressIndicator(value: progress),
+          if (onCancel != null) TextButton(onPressed: onCancel, child: Text(tr('Cancel'))),
+        ],
         Credit(model.credit),
       ],
     ),

@@ -298,6 +298,7 @@ const germanMessages = {
   'Stopped': 'Abgebrochen',
   'Unexpected worker message': 'Die Arbeit im Hintergrund hat eine unerwartete Antwort gegeben',
   'Analysis worker exited unexpectedly': 'Die Analyse im Hintergrund ist unerwartet abgebrochen',
+  'Background worker exited unexpectedly': 'Die Arbeit im Hintergrund ist unerwartet abgebrochen',
   'The model does not know names': 'Das Modell kennt keine Namen',
 };
 

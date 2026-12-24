@@ -16,9 +16,17 @@ import 'reading_view.dart';
 import 'shelf_notifiers.dart';
 import 'storage.dart';
 
-typedef AddTo = Future<Uint8List> Function(build.TextJob job);
-typedef Linker = Future<Uint8List> Function(build.LinkJob job, void Function(double) onProgress);
-typedef Downloader = Future<Download> Function(String id, void Function(int bytes) onBytes);
+typedef AddTo = Future<Uint8List> Function(build.TextJob job, {CancellationToken? cancel});
+typedef Linker = Future<Uint8List> Function(
+  build.LinkJob job,
+  void Function(double) onProgress, {
+  CancellationToken? cancel,
+});
+typedef Downloader = Future<Download> Function(
+  String id,
+  void Function(int bytes) onBytes, {
+  CancellationToken? cancel,
+});
 
 /// An installed text as the library lists it.
 class ShelfItem {
@@ -355,8 +363,23 @@ class Shelf extends ChangeNotifier
 
   bool canHold(LocalModel model) => _models.canHold(model);
 
-  Future<void> getModel(LocalModel model) async {
+  final _downloadCancels = <String, CancellationToken>{};
+  final _modelCancels = <String, CancellationToken>{};
+  final _linkCancels = <(String, String), CancellationToken>{};
+  final _addCancels = <(String, AidKind), CancellationToken>{};
+
+  void cancelDownload(String id) => _downloadCancels[id]?.cancel();
+
+  void cancelModelDownload(String id) => _modelCancels[id]?.cancel();
+
+  void cancelLinking(String source, String translation) =>
+      _linkCancels[(source, translation)]?.cancel();
+
+  void cancelAdding(String id, AidKind kind) => _addCancels[(id, kind)]?.cancel();
+
+  Future<void> getModel(LocalModel model, {CancellationToken? cancel}) async {
     if (modelDownloads.containsKey(model.id)) return;
+    final token = _modelCancels[model.id] = cancel ?? CancellationToken();
     modelDownloads[model.id] = 0;
     progress.setModel(model.id, 0);
     notifyListeners();
@@ -364,8 +387,9 @@ class Shelf extends ChangeNotifier
       await _models.get(model, (done) {
         modelDownloads[model.id] = done;
         progress.setModel(model.id, done);
-      });
+      }, cancel: token);
     } finally {
+      _modelCancels.remove(model.id);
       modelDownloads.remove(model.id);
       progress.setModel(model.id, null);
       await loadModels();
@@ -589,9 +613,10 @@ class Shelf extends ChangeNotifier
   Future<Pack> openTransient(String id) => _open.get(id) ?? _opening[id] ?? _readPack(id);
 
   /// Downloads a text of the catalogue or a collection. Does nothing if that is under way.
-  Future<Map<String, int>> install(CatalogueEntry entry) async {
+  Future<Map<String, int>> install(CatalogueEntry entry, {CancellationToken? cancel}) async {
     final id = entry.info().id;
     if (downloads.containsKey(id)) return const {};
+    final token = _downloadCancels[id] = cancel ?? CancellationToken();
     downloads[id] = 0;
     progress.setDownload(id, 0);
     notifyListeners();
@@ -600,10 +625,12 @@ class Shelf extends ChangeNotifier
         final before = downloads[id] ?? 0;
         downloads[id] = bytes;
         if (bytes ~/ 500000 != before ~/ 500000) progress.setDownload(id, bytes);
-      });
+      }, cancel: token);
+      token.throwIfCancelled();
       await add(built.bytes);
       return built.warnings;
     } finally {
+      _downloadCancels.remove(id);
       downloads.remove(id);
       progress.setDownload(id, null);
       notifyListeners();
@@ -616,11 +643,13 @@ class Shelf extends ChangeNotifier
   Future<String> linkWords(String source, String translation, {WordLinkModel? model}) async {
     final key = (source, translation);
     if (linking.containsKey(key)) return translation;
+    final token = _linkCancels[key] = CancellationToken();
     linking[key] = 0;
     progress.setLinking(key, 0);
     notifyListeners();
     try {
       final helpers = await alignmentHelpers(this, await open(source), await open(translation));
+      token.throwIfCancelled();
       final job = (
         source: await _bytes(source),
         translation: await _bytes(translation),
@@ -629,16 +658,21 @@ class Shelf extends ChangeNotifier
             (await _bytes(h.source.info.id), await _bytes(h.translation.info.id)),
         ],
       );
+      token.throwIfCancelled();
       void tell(double done) {
         linking[key] = done;
         progress.setLinking(key, done);
       }
 
-      final bytes = await (model == null ? _link(job, tell) : _models.link(job, model, tell));
+      final bytes = await (model == null
+          ? _link(job, tell, cancel: token)
+          : _models.link(job, model, tell, cancel: token));
+      token.throwIfCancelled();
       // It may have been removed meanwhile.
       if (has(translation)) await add(bytes);
       return PackInfo.peek(bytes)!.id;
     } finally {
+      _linkCancels.remove(key);
       linking.remove(key);
       progress.setLinking(key, null);
       notifyListeners();
@@ -650,68 +684,85 @@ class Shelf extends ChangeNotifier
 
   /// Finds the dictionary forms of a text. Downloads a list of word forms for
   /// its language first if there is nothing to learn them from.
-  Future<void> findLemmas(String id) => _adding(id, AidKind.words, () => _findLemmas(id));
+  Future<void> findLemmas(String id) =>
+      _adding(id, AidKind.words, (cancel) => _findLemmas(id, cancel));
 
-  Future<void> _adding(String id, AidKind kind, Future<void> Function() work) async {
+  Future<void> _adding(
+    String id,
+    AidKind kind,
+    Future<void> Function(CancellationToken cancel) work,
+  ) async {
     final key = (id, kind);
     if (adding.containsKey(key)) return;
+    final token = _addCancels[key] = CancellationToken();
     adding[key] = null;
     progress.setAdding(key, null);
     notifyListeners();
     try {
-      await work();
+      await work(token);
     } finally {
+      _addCancels.remove(key);
       adding.remove(key);
       progress.setAdding(key, null);
       notifyListeners();
     }
   }
 
-  Future<void> _findLemmas(String id) async {
+  Future<void> _findLemmas(String id, CancellationToken cancel) async {
     final info = packs.firstWhere((p) => p.id == id);
-    if ((await lemmaSources(this, info)).isEmpty) await install(formsFor(info)!);
+    if ((await lemmaSources(this, info)).isEmpty) await install(formsFor(info)!, cancel: cancel);
+    cancel.throwIfCancelled();
     if (inflectionFor(info) case final tables? when !has(tables.info().id)) {
       try {
-        await install(tables);
+        await install(tables, cancel: cancel);
+      } on CancelledException {
+        rethrow;
       } on Exception {
         // They make it better, but it works without them.
       }
     }
+    cancel.throwIfCancelled();
     final bytes = await _addTo((
       add: build.Addition.lemmas,
       text: await _bytes(id),
       sources: [for (final s in await lemmaSources(this, info)) await _bytes(s)],
-    ));
+    ), cancel: cancel);
+    cancel.throwIfCancelled();
     if (has(id)) await add(bytes);
   }
 
   /// Adds what each word means at its place. Downloads the dictionary that
   /// knows it if it is not there yet.
-  Future<void> addMeanings(String id) => _adding(id, AidKind.meanings, () => _addMeanings(id));
+  Future<void> addMeanings(String id) =>
+      _adding(id, AidKind.meanings, (cancel) => _addMeanings(id, cancel));
 
-  Future<void> _addMeanings(String id) async {
+  Future<void> _addMeanings(String id, CancellationToken cancel) async {
     final text = packs.firstWhere((p) => p.id == id);
     final entry = meaningsFor(text, readers: readers)!, dictionary = entry.info().id;
-    if (!has(dictionary)) await install(entry);
+    if (!has(dictionary)) await install(entry, cancel: cancel);
+    cancel.throwIfCancelled();
     final bytes = await _addTo((
       add: build.Addition.meanings,
       text: await _bytes(id),
       sources: [await _bytes(dictionary)],
-    ));
+    ), cancel: cancel);
+    cancel.throwIfCancelled();
     if (has(id)) await add(bytes);
   }
 
   /// Takes over the analysis of another [edition] of the same work, which is
   /// downloaded if it is not there yet.
   Future<void> addAnalysisOf(String id, CatalogueEntry edition) =>
-      _adding(id, AidKind.edition, () async {
+      _adding(id, AidKind.edition, (cancel) async {
         final other = edition.info().id;
-        if (!has(other)) await install(edition);
+        if (!has(other)) await install(edition, cancel: cancel);
+        cancel.throwIfCancelled();
         final bytes = await _addTo((
           add: build.Addition.analysis,
           text: await _bytes(id),
           sources: [await _bytes(other)],
-        ));
+        ), cancel: cancel);
+        cancel.throwIfCancelled();
         if (has(id)) await add(bytes);
       });
 
@@ -719,14 +770,16 @@ class Shelf extends ChangeNotifier
   /// can. Downloads it if it is not there yet.
   Future<void> addAnalysis(String id, AnalysisModel model) {
     final kind = model.names ? AidKind.names : AidKind.analysis;
-    return _adding(id, kind, () async {
-      if (!installedModels.contains(model.id)) await getModel(model);
+    return _adding(id, kind, (cancel) async {
+      if (!installedModels.contains(model.id)) await getModel(model, cancel: cancel);
+      cancel.throwIfCancelled();
       var told = 0.0;
       final bytes = await _models.analyse(await _bytes(id), model, (done) {
         if (done - told < 0.01) return;
         adding[(id, kind)] = told = done;
         progress.setAdding((id, kind), told);
-      });
+      }, cancel: cancel);
+      cancel.throwIfCancelled();
       if (has(id)) await add(bytes);
     });
   }
@@ -778,6 +831,14 @@ class Shelf extends ChangeNotifier
 
   @override
   void dispose() {
+    for (final t in [
+      ..._downloadCancels.values,
+      ..._modelCancels.values,
+      ..._linkCancels.values,
+      ..._addCancels.values,
+    ]) {
+      t.cancel();
+    }
     appearance.dispose();
     library.dispose();
     marksNotifier.dispose();

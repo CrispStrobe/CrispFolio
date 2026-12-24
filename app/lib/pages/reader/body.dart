@@ -204,8 +204,11 @@ class _ReaderState extends State<_Reader> {
         tr('Matching {0}. You can go on reading.', [other.shownTitle]),
         shelf.linkWords(_info.id, other.id),
         progress: () => shelf.linking[(_info.id, other.id)],
+        onCancel: () => shelf.cancelLinking(_info.id, other.id),
       );
       if (mounted) await _showBeside(made);
+    } on CancelledException {
+      return;
     } catch (e) {
       shelf.notices.say(explain(e), kind: NoticeKind.error);
     }
@@ -230,12 +233,15 @@ class _ReaderState extends State<_Reader> {
           tr('Downloading: {0}', [trMessage(model.title)]),
           shelf.getModel(model),
           progress: () => shelf.modelDownloads[model.id],
+          onCancel: () => shelf.cancelModelDownload(model.id),
         );
       }
       await shelf.linkWords(_info.id, other.id, model: model);
       if (mounted && _controller!.beside?.info.id == other.id) {
         await _showBeside(other.id, save: false);
       }
+    } on CancelledException {
+      return;
     } catch (e) {
       shelf.notices.say(explain(e), kind: NoticeKind.error);
     }
@@ -409,6 +415,7 @@ class _ReaderState extends State<_Reader> {
                     beside: beside,
                     progress: linkingProgress ?? shelf.linking[(_info.id, beside.info.id)],
                     onLink: _linkWords,
+                    onCancel: () => shelf.cancelLinking(_info.id, beside.info.id),
                   ),
                 ),
         Expanded(child: list),

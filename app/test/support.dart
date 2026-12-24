@@ -47,13 +47,23 @@ Future<Shelf> shelfWith(List<ImportResult> texts, {Storage? storage}) async {
     storage ?? MemoryStorage(),
     // The clock of a widget test does not reach into an isolate.
     openModels: (_) => FakeModels(),
-    addTo: (job) async => addNow(job),
-    downloader: (ticket, onBytes) async => (
-      bytes: importForms(entryOf(ticket).info(), const ['1\tverba\tverbum\tNOUN\t_']).pack.build(),
-      warnings: const <String, int>{},
-    ),
-    linker: (job, onProgress) async {
+    addTo: (job, {cancel}) async {
+      cancel?.throwIfCancelled();
+      return addNow(job);
+    },
+    downloader: (ticket, onBytes, {cancel}) async {
+      cancel?.throwIfCancelled();
+      return (
+        bytes: importForms(entryOf(ticket).info(), const [
+          '1\tverba\tverbum\tNOUN\t_',
+        ]).pack.build(),
+        warnings: const <String, int>{},
+      );
+    },
+    linker: (job, onProgress, {cancel}) async {
+      cancel?.throwIfCancelled();
       final links = startLinking(job)..run().forEach(onProgress);
+      cancel?.throwIfCancelled();
       return links.pack;
     },
   );
@@ -75,7 +85,12 @@ class FakeModels implements ModelStore, Translator, Encoder {
   Future<Set<String>> installed() async => {..._here};
 
   @override
-  Future<void> get(LocalModel model, void Function(double done) onProgress) async {
+  Future<void> get(
+    LocalModel model,
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  }) async {
+    cancel?.throwIfCancelled();
     onProgress(0.5);
     _here.add(model.id);
   }
@@ -93,8 +108,10 @@ class FakeModels implements ModelStore, Translator, Encoder {
   Future<Uint8List> analyse(
     Uint8List text,
     AnalysisModel model,
-    void Function(double done) onProgress,
-  ) async {
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  }) async {
+    cancel?.throwIfCancelled();
     onProgress(0.5);
     final work = TextAnalysis(text, model.credit), count = work.text.tokenCount;
     if (model.names) {
@@ -128,8 +145,10 @@ class FakeModels implements ModelStore, Translator, Encoder {
   Future<Uint8List> link(
     LinkJob job,
     WordLinkModel model,
-    void Function(double done) onProgress,
-  ) async {
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  }) async {
+    cancel?.throwIfCancelled();
     onProgress(0.5);
     final links = startLinking(job)..learn().forEach((_) {});
     links.finish(model, [

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:js_interop';
 
-import 'package:folio_tools/folio_tools.dart' show UserError;
+import 'package:folio_tools/folio_tools.dart' show CancellationToken, CancelledException, UserError;
 import 'package:web/web.dart' hide Storage;
 
 import 'jobs_web.dart';
@@ -83,6 +83,9 @@ class Desk {
       case 'done':
         _open.remove(id);
         job.done.complete(news);
+      case 'cancelled':
+        _open.remove(id);
+        job.done.completeError(const CancelledException());
       case 'refused':
         _open.remove(id);
         job.done.completeError(UserError((news as JSString).toDart));
@@ -97,33 +100,36 @@ class Desk {
     List<JSAny?> given, {
     void Function(JSAny? news)? tell,
     Future<void>? stop,
+    CancellationToken? cancel,
     bool transfer = false,
   }) async {
+    cancel?.throwIfCancelled();
     if (_closed) throw StateError('The browser worker has been closed');
-    var stopped = false;
+    final token = cancel ?? (stop != null ? CancellationToken() : null);
+    if (stop != null && token != null) {
+      unawaited(stop.then((_) => token.cancel()));
+    }
     void hear(JSAny? news) {
-      if (!stopped) tell?.call(news);
+      if (!(token?.isCancelled ?? false)) tell?.call(news);
     }
 
     final worker = _fallback ? null : await (_ready ?? _start()).future;
+    token?.throwIfCancelled();
     if (_closed) throw StateError('The browser worker has been closed');
     if (worker == null) {
-      unawaited(stop?.then((_) => stopped = true));
       // Let the page show first that something is going on.
-      await Future<void>.delayed(const Duration(milliseconds: 100));
+      await (token?.delay(const Duration(milliseconds: 100)) ??
+          Future<void>.delayed(const Duration(milliseconds: 100)));
       return _own.run(kind, given, (news) {
-        if (stopped) throw StateError('Stopped');
+        token?.throwIfCancelled();
         hear(news);
-      });
+      }, cancel: token);
     }
     final id = _count++, done = Completer<JSAny?>();
     _open[id] = (tell: hear, done: done);
-    unawaited(
-      stop?.then((_) {
-        stopped = true;
-        if (_open.containsKey(id)) worker.postMessage([id.toJS].toJS);
-      }),
-    );
+    final detach = token?.onCancel(() {
+      if (_open.containsKey(id)) worker.postMessage([id.toJS].toJS);
+    });
     final payload = given.toJS;
     final message = [id.toJS, kind.toJS, payload].toJS;
     if (transfer) {
@@ -136,24 +142,39 @@ class Desk {
     } else {
       worker.postMessage(message);
     }
-    return done.future;
+    try {
+      return await done.future;
+    } finally {
+      detach?.call();
+    }
   }
 
   /// What a job tells, as a stream. If nobody listens any more, the job ends.
-  Stream<JSAny?> news(String kind, List<JSAny?> given, {bool transfer = false}) {
-    final stop = Completer<void>();
+  Stream<JSAny?> news(
+    String kind,
+    List<JSAny?> given, {
+    bool transfer = false,
+    CancellationToken? cancel,
+  }) {
+    final token = CancellationToken();
+    final detach = cancel?.onCancel(token.cancel);
     late final StreamController<JSAny?> out;
     out = StreamController(
       onListen: () async {
         try {
-          await run(kind, given, tell: out.add, stop: stop.future, transfer: transfer);
+          await run(kind, given, tell: out.add, cancel: token, transfer: transfer);
+        } on CancelledException catch (e, trace) {
+          if (cancel?.isCancelled ?? false) out.addError(e, trace);
         } on Object catch (e, trace) {
-          if (!stop.isCompleted) out.addError(e, trace);
+          if (!token.isCancelled) out.addError(e, trace);
+        } finally {
+          detach?.call();
+          unawaited(out.close());
         }
-        unawaited(out.close());
       },
       onCancel: () {
-        if (!stop.isCompleted) stop.complete();
+        detach?.call();
+        token.cancel();
       },
     );
     return out.stream;

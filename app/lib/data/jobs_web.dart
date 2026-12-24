@@ -41,7 +41,13 @@ class Jobs {
 
   /// Does the work of the given [kind]. [tell] hears of progress and of parts of
   /// the result; it throws if the work is no longer wanted.
-  Future<JSAny?> run(String kind, List<JSAny?> given, void Function(JSAny? news) tell) async {
+  Future<JSAny?> run(
+    String kind,
+    List<JSAny?> given,
+    void Function(JSAny? news) tell, {
+    CancellationToken? cancel,
+  }) async {
+    cancel?.throwIfCancelled();
     String text(int i) => (given[i] as JSString).toDart;
     int number(int i) => (given[i] as JSNumber).toDartInt;
     Uint8List bytes(int i) => (given[i] as JSUint8Array).toDart;
@@ -49,17 +55,19 @@ class Jobs {
 
     switch (kind) {
       case 'pack':
-        final done = await _pack(text(0), (bytes) => tell(bytes.toJS));
+        final done = await _pack(text(0), (bytes) => tell(bytes.toJS), cancel: cancel);
         return [exactly(done.bytes), jsonEncode(done.warnings).toJS].toJS;
       case 'model':
-        return await _model(text(0), _seldom(tell));
+        return await _model(text(0), _seldom(tell), cancel: cancel);
       case 'link':
         final links = startLinking(_linkJob(given));
-        await _paced(links.run(), _seldom(tell));
+        await _paced(links.run(), _seldom(tell), cancel: cancel);
+        cancel?.throwIfCancelled();
         return exactly(links.pack);
       case 'learn':
         final links = _links = startLinking(_linkJob(given));
-        await _paced(links.learn(), _seldom(tell));
+        await _paced(links.learn(), _seldom(tell), cancel: cancel);
+        cancel?.throwIfCancelled();
         return [
           for (final (:source, :target) in links.sentences)
             jsonEncode([source.words, source.gaps, target.words, target.gaps]).toJS,
@@ -68,10 +76,12 @@ class Jobs {
         final matcher = WordMatcher.ofFile(await _read(text(0)));
         final clock = Stopwatch()..start();
         for (final pair in texts(1)) {
+          cancel?.throwIfCancelled();
           final [a, b, c, d] = [
             for (final l in jsonDecode(pair) as List) (l as List).cast<String>(),
           ];
           for (final step in matcher.judge((words: a, gaps: b), (words: c, gaps: d))) {
+            cancel?.throwIfCancelled();
             if (step != null) tell(step.toJS);
             if (clock.elapsedMilliseconds < 40) continue;
             await Future<void>.delayed(Duration.zero);
@@ -114,7 +124,9 @@ class Jobs {
             return step.$1;
           }),
           _seldom(tell),
+          cancel: cancel,
         );
+        cancel?.throwIfCancelled();
         return jsonEncode(result).toJS;
       case 'assemble':
         return exactly(
@@ -131,6 +143,7 @@ class Jobs {
         );
         final target = (given[1] as JSString?)?.toDart;
         await for (final r in engine.translate(texts(2), target: target)) {
+          cancel?.throwIfCancelled();
           tell(
             jsonEncode([
               r.text,
@@ -145,7 +158,10 @@ class Jobs {
           'encode:$id',
           () async => DartEncoder.ofFile(await _read(id)),
         );
-        await engine.encode(texts(1)).forEach((d) => tell(d.toJS));
+        await for (final d in engine.encode(texts(1))) {
+          cancel?.throwIfCancelled();
+          tell(d.toJS);
+        }
         return null;
       default:
         throw ArgumentError.value(kind);
@@ -171,9 +187,14 @@ class Jobs {
 
   /// Leaves time for other things now and then: for the page, if there is no
   /// worker, and else for word that the work is no longer wanted.
-  static Future<void> _paced(Iterable<double> work, void Function(double) tell) async {
+  static Future<void> _paced(
+    Iterable<double> work,
+    void Function(double) tell, {
+    CancellationToken? cancel,
+  }) async {
     final clock = Stopwatch()..start();
     for (final done in work) {
+      cancel?.throwIfCancelled();
       if (clock.elapsedMilliseconds < 40) continue;
       tell(done);
       await Future<void>.delayed(Duration.zero);
@@ -181,19 +202,23 @@ class Jobs {
     }
   }
 
-  static Future<Download> _pack(String ticket, void Function(int bytes) onBytes) =>
-      buildFromCatalogue(
-        ticket,
-        onBytes,
-        client: entryOf(ticket).closedToBrowsers ? _Mirror() : null,
-      );
+  static Future<Download> _pack(
+    String ticket,
+    void Function(int bytes) onBytes, {
+    CancellationToken? cancel,
+  }) => buildFromCatalogue(
+    ticket,
+    onBytes,
+    client: entryOf(ticket).closedToBrowsers ? _Mirror() : null,
+    cancel: cancel,
+  );
 
   static String _name(String id) => 'model-$id.gguf';
 
   Future<Uint8List> _read(String id) async =>
       await _storage.read(_name(id)) ?? (throw UserError('The model is not on this device'));
 
-  Future<JSAny?> _model(String id, void Function(double) tell) async {
+  Future<JSAny?> _model(String id, void Function(double) tell, {CancellationToken? cancel}) async {
     final model = allModels.firstWhere((m) => m.id == id);
     final client = http.Client();
     final storage = _storage;
@@ -201,7 +226,8 @@ class Jobs {
       final writer = await storage.startWrite(_name(id));
       final workshop = _ChunkedWorkshop(writer, idbChunkSize);
       try {
-        await downloadModel(model, client, workshop, onProgress: tell);
+        await downloadModel(model, client, workshop, onProgress: tell, cancel: cancel);
+        cancel?.throwIfCancelled();
         await workshop.finish();
       } catch (_) {
         await writer.abort();
@@ -213,7 +239,8 @@ class Jobs {
     }
     final memory = _Memory();
     try {
-      await downloadModel(model, client, memory, onProgress: tell);
+      await downloadModel(model, client, memory, onProgress: tell, cancel: cancel);
+      cancel?.throwIfCancelled();
     } finally {
       client.close();
     }

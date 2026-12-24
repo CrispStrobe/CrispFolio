@@ -191,6 +191,7 @@ class _OptionsBar extends StatelessWidget {
     required this.beside,
     required this.progress,
     required this.onLink,
+    this.onCancel,
   });
 
   final ReadingView view;
@@ -203,6 +204,7 @@ class _OptionsBar extends StatelessWidget {
   /// Share of the linking that is done, while it runs.
   final double? progress;
   final void Function([WordLinkModel? model]) onLink;
+  final VoidCallback? onCancel;
 
   @override
   Widget build(BuildContext context) {
@@ -281,9 +283,27 @@ class _OptionsBar extends StatelessWidget {
           if (other != null && !isLinked)
             progress == null
                 ? FilledButton.tonal(onPressed: onLink, child: Text(tr('Link the words')))
-                : SizedBox(width: 160, child: LinearProgressIndicator(value: progress))
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(width: 160, child: LinearProgressIndicator(value: progress)),
+                      if (onCancel != null) ...[
+                        const SizedBox(width: 6),
+                        TextButton(onPressed: onCancel, child: Text(tr('Cancel'))),
+                      ],
+                    ],
+                  )
           else if (progress != null)
-            SizedBox(width: 160, child: LinearProgressIndicator(value: progress))
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(width: 160, child: LinearProgressIndicator(value: progress)),
+                if (onCancel != null) ...[
+                  const SizedBox(width: 6),
+                  TextButton(onPressed: onCancel, child: Text(tr('Cancel'))),
+                ],
+              ],
+            )
           else if (open && better != null && !isLinkedBy(better, pack.info, other!.info))
             TextButton(onPressed: () => onLink(better), child: Text(tr('Link the words better'))),
         ],

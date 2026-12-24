@@ -17,21 +17,31 @@ abstract interface class ModelStore {
   bool canHold(LocalModel model);
 
   Future<Set<String>> installed();
-  Future<void> get(LocalModel model, void Function(double done) onProgress);
+  Future<void> get(
+    LocalModel model,
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  });
   Future<void> remove(String id);
   Future<Translator> open(String id);
   Future<Encoder> openEncoder(String id);
 
   /// Links the words of a translation with the help of [model], as [linkWords]
   /// does without.
-  Future<Uint8List> link(LinkJob job, WordLinkModel model, void Function(double done) onProgress);
+  Future<Uint8List> link(
+    LinkJob job,
+    WordLinkModel model,
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  });
 
   /// Gives [text] with what [model] finds out about its words.
   Future<Uint8List> analyse(
     Uint8List text,
     AnalysisModel model,
-    void Function(double done) onProgress,
-  );
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  });
 }
 
 typedef OpenModels = ModelStore Function(Storage storage);
@@ -41,10 +51,11 @@ Future<Download> buildFromCatalogue(
   String ticket,
   void Function(int bytes) onBytes, {
   http.Client? client,
+  CancellationToken? cancel,
 }) async {
   client ??= http.Client();
   try {
-    return await download(entryOf(ticket), client, onBytes: onBytes);
+    return await download(entryOf(ticket), client, onBytes: onBytes, cancel: cancel);
   } finally {
     client.close();
   }

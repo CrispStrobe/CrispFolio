@@ -57,6 +57,8 @@ class _MeaningPageState extends State<MeaningPage> {
     setState(() => _error = null);
     try {
       await work();
+    } on CancelledException {
+      return;
     } catch (e) {
       if (mounted) setState(() => _error = e);
     }
@@ -202,6 +204,7 @@ class _MeaningPageState extends State<MeaningPage> {
                   m,
                   done ?? _shelf.modelDownloads[m.id],
                   () => _try(() => _shelf.getModel(m)),
+                  onCancel: () => _shelf.cancelModelDownload(m.id),
                 ),
               ),
         for (final info in texts)

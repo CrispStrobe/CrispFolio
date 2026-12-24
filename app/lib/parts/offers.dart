@@ -21,6 +21,7 @@ Future<void> getEntry(Shelf shelf, CatalogueEntry entry) async {
     done: tr('{0} is ready', [info.shownTitle]),
     failed: tr('{0} could not be downloaded.', [info.shownTitle]),
     progress: () => _share(shelf, entry),
+    onCancel: () => shelf.cancelDownload(info.id),
   );
 }
 
@@ -37,10 +38,13 @@ Future<void> _tell(
   required String done,
   String failed = '',
   double? Function()? progress,
+  VoidCallback? onCancel,
 }) async {
   try {
-    await shelf.notices.during(doing, work, progress: progress);
+    await shelf.notices.during(doing, work, progress: progress, onCancel: onCancel);
     shelf.notices.say(done);
+  } on CancelledException {
+    return;
   } catch (e) {
     shelf.notices.say('$failed ${explain(e)}'.trim(), kind: NoticeKind.error);
   }
@@ -112,7 +116,11 @@ class OfferTile extends StatelessWidget {
         ],
       ),
       trailing: received != null
-          ? null
+          ? IconButton(
+              tooltip: tr('Cancel'),
+              icon: const Icon(Icons.close),
+              onPressed: () => shelf.cancelDownload(info.id),
+            )
           : shelf.has(info.id)
           ? IconButton(
               tooltip: tr('Read {0}', [info.shownTitle]),
@@ -272,8 +280,14 @@ class _AidTile extends StatelessWidget {
     final loading = shelf.downloads.containsKey(aid.id) || shelf.modelDownloads.containsKey(aid.id);
     final adding = shelf.adding.containsKey((id, aid.kind));
 
-    void add(Future<void> work, String doing, String done) =>
-        _tell(shelf, doing, work, done: done, progress: () => shelf.adding[(id, aid.kind)]);
+    void add(Future<void> work, String doing, String done) => _tell(
+      shelf,
+      doing,
+      work,
+      done: done,
+      progress: () => shelf.adding[(id, aid.kind)],
+      onCancel: () => shelf.cancelAdding(id, aid.kind),
+    );
 
     final (String title, String? action, VoidCallback? act) = switch (aid.kind) {
       AidKind.analysis when isAnalysedBy(pack.info, model! as AnalysisModel) => (
@@ -386,7 +400,18 @@ class _AidTile extends StatelessWidget {
             done: tr('Ready: {0}', [name]),
             failed: tr('The model could not be downloaded.'),
             progress: () => shelf.modelDownloads[aid.id],
+            onCancel: () => shelf.cancelModelDownload(aid.id),
           );
+    void cancel() {
+      if (adding) {
+        shelf.cancelAdding(id, aid.kind);
+      } else if (entry != null) {
+        shelf.cancelDownload(aid.id);
+      } else {
+        shelf.cancelModelDownload(aid.id);
+      }
+    }
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
@@ -406,23 +431,33 @@ class _AidTile extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           if (loading || adding)
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: SizedBox.square(
-                dimension: 20,
-                child: ListenableBuilder(
-                  listenable: shelf.progress,
-                  builder: (_, _) => CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    value: adding
-                        ? shelf.adding[(id, aid.kind)]
-                        : entry != null
-                        ? _share(shelf, entry)
-                        : shelf.modelDownloads[aid.id],
-                    semanticsLabel: tr('Working on {0}', [name]),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: SizedBox.square(
+                    dimension: 20,
+                    child: ListenableBuilder(
+                      listenable: shelf.progress,
+                      builder: (_, _) => CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        value: adding
+                            ? shelf.adding[(id, aid.kind)]
+                            : entry != null
+                            ? _share(shelf, entry)
+                            : shelf.modelDownloads[aid.id],
+                        semanticsLabel: tr('Working on {0}', [name]),
+                      ),
+                    ),
                   ),
                 ),
-              ),
+                IconButton(
+                  tooltip: tr('Cancel'),
+                  icon: const Icon(Icons.close, size: 18),
+                  onPressed: cancel,
+                ),
+              ],
             )
           else if (done)
             Padding(

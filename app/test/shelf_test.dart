@@ -9,10 +9,13 @@ import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/data/storage_io.dart';
 import 'package:crispfolio/parts/hits.dart';
+import 'package:crispfolio/parts/offers.dart';
+import 'package:crispfolio/parts/status_bar.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
 
@@ -55,7 +58,7 @@ void main() {
     var tries = 0;
     final shelf = Shelf(
       MemoryStorage(),
-      downloader: (id, onBytes) async {
+      downloader: (id, onBytes, {cancel}) async {
         onBytes(10);
         if (tries++ == 0) throw UserError('offline');
         return (bytes: greek().pack.build(), warnings: const <String, int>{});
@@ -100,6 +103,18 @@ void main() {
     expect(Pack.open(bytes).layerNames, contains('link:a'));
   });
 
+  test('linkWords isolate honours cancellation token', () async {
+    final texts = [
+      for (final (id, language, text) in [('a', 'la', 'deus dixit'), ('b', 'de', 'Gott sprach')])
+        importVerseLines(text, 'JHN 1:1', info(id, language, 'bible')).pack.build(),
+    ];
+    final token = CancellationToken()..cancel();
+    await expectLater(
+      linkWords((source: texts[0], translation: texts[1], helpers: []), (_) {}, cancel: token),
+      throwsA(isA<CancelledException>()),
+    );
+  });
+
   test('folder storage serialises concurrent writes to the same file', () async {
     final dir = await Directory.systemTemp.createTemp('folio-storage-');
     addTearDown(() => dir.delete(recursive: true));
@@ -136,7 +151,7 @@ void main() {
       final id = entry.info().id;
       final shelf = Shelf(
         MemoryStorage(),
-        downloader: (ticket, onBytes) async {
+        downloader: (ticket, onBytes, {cancel}) async {
           onBytes(500000);
           onBytes(1000000);
           onBytes(1500000);
@@ -171,6 +186,62 @@ void main() {
       expect(downloadNotifier.value, isNull);
     },
   );
+
+  test('cancelling an active Shelf download aborts cleanly and clears state', () async {
+    final entry = catalogue.first;
+    final id = entry.info().id;
+    var cancelledInside = false;
+    final shelf = Shelf(
+      MemoryStorage(),
+      downloader: (ticket, onBytes, {cancel}) async {
+        onBytes(500000);
+        try {
+          await cancel!.delay(const Duration(seconds: 30));
+        } on CancelledException {
+          cancelledInside = true;
+          rethrow;
+        }
+        return (bytes: greek().pack.build(), warnings: const <String, int>{});
+      },
+    );
+    addTearDown(shelf.dispose);
+
+    final future = shelf.install(entry);
+    await Future<void>.delayed(Duration.zero);
+    expect(shelf.downloads.containsKey(id), isTrue);
+
+    shelf.cancelDownload(id);
+    await expectLater(future, throwsA(isA<CancelledException>()));
+    expect(cancelledInside, isTrue);
+    expect(shelf.downloads.containsKey(id), isFalse);
+    expect(shelf.progress.download(id).value, isNull);
+    expect(shelf.has(id), isFalse);
+  });
+
+  test('cancelling active linking clears linking state without saving partial pack', () async {
+    final storage = MemoryStorage();
+    final shelf = Shelf(
+      storage,
+      openModels: (_) => FakeModels(),
+      linker: (job, onProgress, {cancel}) async {
+        onProgress(0.25);
+        await cancel!.delay(const Duration(seconds: 30));
+        return job.translation;
+      },
+    );
+    addTearDown(shelf.dispose);
+    await shelf.add(greek().pack.build());
+    await shelf.add(latin().pack.build());
+
+    final future = shelf.linkWords('gnt', 'vulgate');
+    await Future<void>.delayed(Duration.zero);
+    expect(shelf.linking.containsKey(('gnt', 'vulgate')), isTrue);
+
+    shelf.cancelLinking('gnt', 'vulgate');
+    await expectLater(future, throwsA(isA<CancelledException>()));
+    expect(shelf.linking.containsKey(('gnt', 'vulgate')), isFalse);
+    expect(shelf.progress.linking('gnt', 'vulgate').value, isNull);
+  });
 
   test('appearance, library, and marks notifiers fire only for their own domains', () async {
     final shelf = await shelfWith([greek()]);
@@ -209,5 +280,41 @@ void main() {
     // Removing a text notifies library only.
     await shelf.remove('gnt');
     expect([appearanceTicks, libraryTicks, marksTicks], [1, 1, 1]);
+  });
+
+  testWidgets('OfferTile cancel button stops an active download without error notice', (
+    tester,
+  ) async {
+    final entry = catalogue.first;
+    final id = entry.info().id;
+    final shelf = Shelf(
+      MemoryStorage(),
+      downloader: (ticket, onBytes, {cancel}) async {
+        onBytes(500000);
+        await cancel!.delay(const Duration(seconds: 30));
+        return (bytes: greek().pack.build(), warnings: const <String, int>{});
+      },
+    );
+    addTearDown(shelf.dispose);
+
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: Scaffold(body: OfferTile(entry), bottomNavigationBar: const StatusBar()),
+        ),
+      ),
+    );
+
+    await tester.tap(find.byIcon(Icons.download));
+    await tester.pump();
+    expect(shelf.downloads.containsKey(id), isTrue);
+    expect(find.byTooltip('Cancel'), findsAtLeastNWidgets(1));
+
+    await tester.tap(find.byTooltip('Cancel').first);
+    await tester.pump();
+    expect(shelf.downloads.containsKey(id), isFalse);
+    expect(shelf.notices.past, isEmpty);
+    expect(tester.takeException(), isNull);
   });
 }

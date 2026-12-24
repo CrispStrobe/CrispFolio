@@ -4,6 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-10b, Cancellable background jobs in the app**: wired `CancellationToken` and clean
+  isolate/worker teardown through `build.dart`, `build_io.dart` (cooperative cancel for pack/model
+  downloads and model-backed word linking; immediate isolate kill for CPU-only linking/additions;
+  forwarded `cancel` to `analyseText`), `build_web.dart`/`office_web.dart`/`jobs_web.dart`/`worker.dart`,
+  `Shelf` (`cancelDownload`, `cancelModelDownload`, `cancelLinking`, `cancelAdding`, and cleanup on
+  `dispose`), and cancel controls in `StatusBar`, `OfferTile`, `ReadingAids`, `ModelOffer`, and
+  reader `_OptionsBar`, ignoring `CancelledException` without error notices, with unit and widget
+  tests in `app/test/shelf_test.dart`.
 - **IMP-08, Decompose `Shelf` and stop rebuild storms**: added scoped `AppearanceNotifier`,
   `LibraryNotifier`, `MarksNotifier`, and per-task `TaskProgressNotifier` `ValueNotifier`s in
   `app/lib/data/shelf_notifiers.dart`; scoped `MaterialApp` in `app/lib/main.dart` to

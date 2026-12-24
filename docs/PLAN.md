@@ -71,12 +71,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       The models that exist fail on the Bible: 58 % of the words right, where the texts we
       have give 66 %.
 23. **Codebase improvements** (one lane at a time, each a branch of its own, merged to `main`):
-    - **IMP-09, Secure API key storage and debounced settings**: keep service API keys in platform
+    - **IMP-09, Secure API key storage and debounced settings** (claimed): keep service API keys in platform
       secure storage on iOS, Android, macOS, Windows and Linux (keeping `service.json` keyless),
       and debounce keystroke writes in `ServiceSettings`.
-    - **IMP-10b, Cancellable background jobs in the app** (claimed): wire `CancellationToken` and
-      worker/isolate cancellation into `build_io.dart`, `build_web.dart`, `Shelf`, and cancel
-      buttons in the app UI.
     - **IMP-23, Harden binary model and weight parsers** (claimed): add bounds, alignment,
       recursion/size caps, and wire-type validation across `msgpack.dart`, `model.dart`,
       `sentencepiece.dart`, `torch_file.dart`, `byte_input.dart`, `convert.dart`, and

@@ -66,7 +66,7 @@ class StatusBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final notices = ShelfScope.of(context).notices;
+    final notices = ShelfScope.read(context).notices;
     return ListenableBuilder(
       listenable: notices,
       builder: (context, _) {
@@ -167,7 +167,13 @@ class _NoticeLine extends StatelessWidget {
               ),
             ),
           ),
-          if (!notice.running)
+          if (notice.running && notice.onCancel != null)
+            IconButton(
+              tooltip: tr('Cancel'),
+              icon: const Icon(Icons.close, size: 18),
+              onPressed: notice.onCancel,
+            )
+          else if (!notice.running)
             IconButton(
               tooltip: tr('Close this message'),
               icon: const Icon(Icons.close, size: 18),
