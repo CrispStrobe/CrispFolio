@@ -13,6 +13,7 @@ import 'build.dart' as build;
 import 'mark.dart';
 import 'notices.dart';
 import 'reading_view.dart';
+import 'shelf_notifiers.dart';
 import 'storage.dart';
 
 typedef AddTo = Future<Uint8List> Function(build.TextJob job);
@@ -108,6 +109,18 @@ class Shelf extends ChangeNotifier
 
   /// What the app has to say about its work.
   final notices = Notices();
+
+  /// Scoped notifier for app-level [theme] and UI language only.
+  late final appearance = AppearanceNotifier(theme, activeLanguage);
+
+  /// Scoped notifier for installed texts and models.
+  final library = LibraryNotifier();
+
+  /// Scoped notifier for bookmarks and notes.
+  final marksNotifier = MarksNotifier();
+
+  /// Per-task progress notifiers that never trigger full [Shelf] rebuilds.
+  final progress = TaskProgressNotifier();
 
   /// Bytes received so far, for texts being downloaded.
   final downloads = <String, int>{};
@@ -212,6 +225,7 @@ class Shelf extends ChangeNotifier
   }
 
   Future<void> _saveMarks() {
+    marksNotifier.notify();
     notifyListeners();
     return _save('marks.json', {
       'marks': [for (final m in marks) m.toJson()],
@@ -308,6 +322,9 @@ class Shelf extends ChangeNotifier
   /// Sets the language of the app, as chosen or as on the device.
   void speak() {
     appLanguage = activeLanguage;
+    appearance.update(theme, activeLanguage);
+    library.notify();
+    marksNotifier.notify();
     notifyListeners();
   }
 
@@ -332,6 +349,7 @@ class Shelf extends ChangeNotifier
       for (final MapEntry(:key, :value) in (list ?? const {}).entries)
         if (has(key.split(' ').first)) key: (done: (value as List)[0] as int, of: value[1] as int),
     };
+    library.notify();
     notifyListeners();
   }
 
@@ -340,14 +358,16 @@ class Shelf extends ChangeNotifier
   Future<void> getModel(LocalModel model) async {
     if (modelDownloads.containsKey(model.id)) return;
     modelDownloads[model.id] = 0;
+    progress.setModel(model.id, 0);
     notifyListeners();
     try {
       await _models.get(model, (done) {
         modelDownloads[model.id] = done;
-        notifyListeners();
+        progress.setModel(model.id, done);
       });
     } finally {
       modelDownloads.remove(model.id);
+      progress.setModel(model.id, null);
       await loadModels();
     }
   }
@@ -402,7 +422,7 @@ class Shelf extends ChangeNotifier
       final clock = Stopwatch()..start();
       await for (final done in prepareMeaning(this, index)) {
         prepared[key] = (done: done, of: index.pieces.length);
-        notifyListeners();
+        progress.setPreparing(key, (done, index.pieces.length));
         // The app may be closed at any time.
         if (clock.elapsed.inSeconds >= 30) {
           await _savePrepared();
@@ -413,6 +433,7 @@ class Shelf extends ChangeNotifier
       if (index.complete) prepared[key] = (done: index.done, of: index.done);
     } finally {
       preparing = null;
+      progress.setPreparing(key, null);
       await _savePrepared();
       notifyListeners();
     }
@@ -467,6 +488,7 @@ class Shelf extends ChangeNotifier
   }) async {
     if (translating.containsKey(source)) return null;
     translating[source] = (0, passages.length);
+    progress.setTranslating(source, (0, passages.length));
     notifyListeners();
     try {
       final work = await translationOf(source, target);
@@ -474,26 +496,26 @@ class Shelf extends ChangeNotifier
       final clock = Stopwatch()..start();
       var count = 0, done = 0;
       await for (final p in work.run([machine], passages, ifBetter: ifBetter)) {
-        translating[source] = (++count, passages.length);
+        final tick = (++count, passages.length);
+        translating[source] = tick;
         if (!work.failed.containsKey(p)) done++;
         if (done == 1 || done > 0 && clock.elapsed.inSeconds >= 20) {
           await save();
           clock.reset();
-        } else {
-          notifyListeners();
         }
+        progress.setTranslating(source, tick);
         if (_stopped.contains(source)) work.stop();
       }
       if (work.broken == null && !_stopped.contains(source)) {
         final notes = work.missingNotes(notesIn), all = passages.length + notes.length;
         await for (final _ in work.runNotes([machine], notes)) {
-          translating[source] = (++count, all);
+          final tick = (++count, all);
+          translating[source] = tick;
           if (clock.elapsed.inSeconds >= 20) {
             await save();
             clock.reset();
-          } else {
-            notifyListeners();
           }
+          progress.setTranslating(source, tick);
           if (_stopped.contains(source)) work.stop();
         }
         if (notes.isNotEmpty) await save();
@@ -504,6 +526,7 @@ class Shelf extends ChangeNotifier
     } finally {
       translating.remove(source);
       _stopped.remove(source);
+      progress.setTranslating(source, null);
       notifyListeners();
     }
   }
@@ -518,6 +541,7 @@ class Shelf extends ChangeNotifier
   }
 
   Future<void> saveSettings({bool quiet = false}) {
+    appearance.update(theme, activeLanguage);
     if (!quiet) notifyListeners();
     return _save('settings.json', {
       'theme': theme.name,
@@ -569,17 +593,19 @@ class Shelf extends ChangeNotifier
     final id = entry.info().id;
     if (downloads.containsKey(id)) return const {};
     downloads[id] = 0;
+    progress.setDownload(id, 0);
     notifyListeners();
     try {
       final built = await _download(entry.ticket, (bytes) {
         final before = downloads[id] ?? 0;
         downloads[id] = bytes;
-        if (bytes ~/ 500000 != before ~/ 500000) notifyListeners();
+        if (bytes ~/ 500000 != before ~/ 500000) progress.setDownload(id, bytes);
       });
       await add(built.bytes);
       return built.warnings;
     } finally {
       downloads.remove(id);
+      progress.setDownload(id, null);
       notifyListeners();
     }
   }
@@ -591,6 +617,7 @@ class Shelf extends ChangeNotifier
     final key = (source, translation);
     if (linking.containsKey(key)) return translation;
     linking[key] = 0;
+    progress.setLinking(key, 0);
     notifyListeners();
     try {
       final helpers = await alignmentHelpers(this, await open(source), await open(translation));
@@ -604,7 +631,7 @@ class Shelf extends ChangeNotifier
       );
       void tell(double done) {
         linking[key] = done;
-        notifyListeners();
+        progress.setLinking(key, done);
       }
 
       final bytes = await (model == null ? _link(job, tell) : _models.link(job, model, tell));
@@ -613,6 +640,7 @@ class Shelf extends ChangeNotifier
       return PackInfo.peek(bytes)!.id;
     } finally {
       linking.remove(key);
+      progress.setLinking(key, null);
       notifyListeners();
     }
   }
@@ -625,13 +653,16 @@ class Shelf extends ChangeNotifier
   Future<void> findLemmas(String id) => _adding(id, AidKind.words, () => _findLemmas(id));
 
   Future<void> _adding(String id, AidKind kind, Future<void> Function() work) async {
-    if (adding.containsKey((id, kind))) return;
-    adding[(id, kind)] = null;
+    final key = (id, kind);
+    if (adding.containsKey(key)) return;
+    adding[key] = null;
+    progress.setAdding(key, null);
     notifyListeners();
     try {
       await work();
     } finally {
-      adding.remove((id, kind));
+      adding.remove(key);
+      progress.setAdding(key, null);
       notifyListeners();
     }
   }
@@ -694,7 +725,7 @@ class Shelf extends ChangeNotifier
       final bytes = await _models.analyse(await _bytes(id), model, (done) {
         if (done - told < 0.01) return;
         adding[(id, kind)] = told = done;
-        notifyListeners();
+        progress.setAdding((id, kind), told);
       });
       if (has(id)) await add(bytes);
     });
@@ -720,6 +751,7 @@ class Shelf extends ChangeNotifier
     final item = ShelfItem.of(pack);
     items = has(id) ? [for (final i in items) i.info.id == id ? item : i] : [...items, item];
     await _saveIndex();
+    library.notify();
     notifyListeners();
   }
 
@@ -740,7 +772,17 @@ class Shelf extends ChangeNotifier
     final before = prepared.length;
     prepared.removeWhere((key, _) => key.split(' ').first == id);
     if (prepared.length < before) await _savePrepared();
+    library.notify();
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    appearance.dispose();
+    library.dispose();
+    marksNotifier.dispose();
+    progress.dispose();
+    super.dispose();
   }
 }
 
@@ -751,6 +793,10 @@ class ShelfScope extends InheritedNotifier<Shelf> {
 
   static Shelf of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
+
+  /// Reads the [Shelf] without subscribing [context] to rebuilds.
+  static Shelf read(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
 }
 
 /// What went wrong, in words for the reader.

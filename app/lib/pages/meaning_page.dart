@@ -196,20 +196,30 @@ class _MeaningPageState extends State<MeaningPage> {
         if (texts.isNotEmpty && !ready)
           for (final m in meaningModels.reversed)
             if (_shelf.canHold(m) && (_model == null ? m.languages.isEmpty : m.id == _model))
-              ModelOffer(m, _shelf.modelDownloads[m.id], () => _try(() => _shelf.getModel(m))),
+              ValueListenableBuilder<double?>(
+                valueListenable: _shelf.progress.model(m.id),
+                builder: (_, done, _) => ModelOffer(
+                  m,
+                  done ?? _shelf.modelDownloads[m.id],
+                  () => _try(() => _shelf.getModel(m)),
+                ),
+              ),
         for (final info in texts)
           if (Shelf.preparation(info.id, _model) case final key
               when ready || _shelf.prepared.containsKey(key))
-            _TextTile(
-              info,
-              _shelf.prepared[key],
-              working: _shelf.preparing == key,
-              onPrepare: ready && _shelf.preparing == null
-                  ? () => _try(() async {
-                      await _shelf.prepare(info.id, model: _model);
-                      if (mounted) _search();
-                    })
-                  : null,
+            ValueListenableBuilder<(int, int)?>(
+              valueListenable: _shelf.progress.preparing(key),
+              builder: (_, live, _) => _TextTile(
+                info,
+                live == null ? _shelf.prepared[key] : (done: live.$1, of: live.$2),
+                working: _shelf.preparing == key,
+                onPrepare: ready && _shelf.preparing == null
+                    ? () => _try(() async {
+                        await _shelf.prepare(info.id, model: _model);
+                        if (mounted) _search();
+                      })
+                    : null,
+              ),
             ),
       ],
     );

@@ -81,23 +81,34 @@ class OfferTile extends StatelessWidget {
               decimal(entry.size),
             ].join(' · '),
           ),
-          if (received != null) ...[
-            const SizedBox(height: 8),
-            // The size is approximate, so the end of it is left open.
-            LinearProgressIndicator(
-              value: _share(shelf, entry),
-              semanticsLabel: tr('Downloading {0}', [info.shownTitle]),
+          if (received != null)
+            ValueListenableBuilder<int?>(
+              valueListenable: shelf.progress.download(info.id),
+              builder: (_, live, _) {
+                final bytes = live ?? received;
+                final share = _share(shelf, entry);
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 8),
+                    // The size is approximate, so the end of it is left open.
+                    LinearProgressIndicator(
+                      value: share,
+                      semanticsLabel: tr('Downloading {0}', [info.shownTitle]),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      share == null
+                          ? tr('Preparing for reading and search')
+                          : tr('{0} of {1}', [
+                              decimal(CatalogueEntry.sizeOf(bytes / 1e6)),
+                              decimal(entry.size),
+                            ]),
+                    ),
+                  ],
+                );
+              },
             ),
-            const SizedBox(height: 4),
-            Text(
-              _share(shelf, entry) == null
-                  ? tr('Preparing for reading and search')
-                  : tr('{0} of {1}', [
-                      decimal(CatalogueEntry.sizeOf(received / 1e6)),
-                      decimal(entry.size),
-                    ]),
-            ),
-          ],
         ],
       ),
       trailing: received != null
@@ -399,14 +410,17 @@ class _AidTile extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               child: SizedBox.square(
                 dimension: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.5,
-                  value: adding
-                      ? shelf.adding[(id, aid.kind)]
-                      : entry != null
-                      ? _share(shelf, entry)
-                      : shelf.modelDownloads[aid.id],
-                  semanticsLabel: tr('Working on {0}', [name]),
+                child: ListenableBuilder(
+                  listenable: shelf.progress,
+                  builder: (_, _) => CircularProgressIndicator(
+                    strokeWidth: 2.5,
+                    value: adding
+                        ? shelf.adding[(id, aid.kind)]
+                        : entry != null
+                        ? _share(shelf, entry)
+                        : shelf.modelDownloads[aid.id],
+                    semanticsLabel: tr('Working on {0}', [name]),
+                  ),
                 ),
               ),
             )

@@ -391,14 +391,26 @@ class _ReaderState extends State<_Reader> {
               : () => setState(() => _options = !_options),
         ),
         if (view != ReadingView.text)
-          _OptionsBar(
-            view: view,
-            open: _roomy || _options,
-            pack: _pack,
-            beside: beside,
-            progress: beside == null ? null : shelf.linking[(_info.id, beside.info.id)],
-            onLink: _linkWords,
-          ),
+          beside == null
+              ? _OptionsBar(
+                  view: view,
+                  open: _roomy || _options,
+                  pack: _pack,
+                  beside: null,
+                  progress: null,
+                  onLink: _linkWords,
+                )
+              : ValueListenableBuilder<double?>(
+                  valueListenable: shelf.progress.linking(_info.id, beside.info.id),
+                  builder: (_, linkingProgress, _) => _OptionsBar(
+                    view: view,
+                    open: _roomy || _options,
+                    pack: _pack,
+                    beside: beside,
+                    progress: linkingProgress ?? shelf.linking[(_info.id, beside.info.id)],
+                    onLink: _linkWords,
+                  ),
+                ),
         Expanded(child: list),
       ],
     );

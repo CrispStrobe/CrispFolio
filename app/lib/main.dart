@@ -121,14 +121,14 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
   Widget build(BuildContext context) => ShelfScope(
     shelf: widget.shelf,
     child: ListenableBuilder(
-      listenable: widget.shelf,
+      listenable: widget.shelf.appearance,
       builder: (context, _) => MaterialApp(
         title: 'CrispFolio',
         debugShowCheckedModeBanner: false,
         theme: folioTheme(Brightness.light),
         darkTheme: folioTheme(Brightness.dark),
-        themeMode: widget.shelf.theme,
-        locale: Locale(widget.shelf.activeLanguage),
+        themeMode: widget.shelf.appearance.theme,
+        locale: Locale(widget.shelf.appearance.language),
         supportedLocales: [for (final l in appLanguages.keys) Locale(l)],
         localizationsDelegates: [FolioWords.delegate, ...GlobalMaterialLocalizations.delegates],
         builder: (_, child) => NoticeClock(notices: widget.shelf.notices, child: child!),

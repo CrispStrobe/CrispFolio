@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-08, Decompose `Shelf` and stop rebuild storms**: added scoped `AppearanceNotifier`,
+  `LibraryNotifier`, `MarksNotifier`, and per-task `TaskProgressNotifier` `ValueNotifier`s in
+  `app/lib/data/shelf_notifiers.dart`; scoped `MaterialApp` in `app/lib/main.dart` to
+  `Shelf.appearance`, routed intermediate download/model/linking/addition/translation/preparation
+  progress ticks exclusively through `Shelf.progress` (`status_bar.dart`, `offers.dart`,
+  `reader/body.dart`, `meaning_page.dart`, `translate_page.dart`), and added rebuild-isolation
+  tests in `app/test/shelf_test.dart`.
 - **IMP-12, Scoped localisation and pluralisation**: added `FolioWords` with
   `LocalizationsDelegate` (`FolioWords.delegate`, `FolioWords.of(context)`) and `plural`/`trPlural`
   helpers in `app/lib/words/words.dart`; removed the full-Element-tree rebuild walk in

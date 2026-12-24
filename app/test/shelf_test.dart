@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:crispfolio/data/build.dart';
+import 'package:crispfolio/data/mark.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/data/storage_io.dart';
@@ -125,5 +126,88 @@ void main() {
     expect(shelf.textSize, 26);
     expect(notifications, 1);
     expect(storage.files.containsKey('settings.json'), isFalse);
+  });
+
+  test(
+    'download progress ticks notify progress listeners without rebuilding Shelf or appearance',
+    () async {
+      final gate = Completer<void>();
+      final entry = catalogue.first;
+      final id = entry.info().id;
+      final shelf = Shelf(
+        MemoryStorage(),
+        downloader: (ticket, onBytes) async {
+          onBytes(500000);
+          onBytes(1000000);
+          onBytes(1500000);
+          await gate.future;
+          return (bytes: greek().pack.build(), warnings: const <String, int>{});
+        },
+      );
+      addTearDown(shelf.dispose);
+
+      var shelfTicks = 0;
+      var appearanceTicks = 0;
+      var libraryTicks = 0;
+      final seenBytes = <int?>[];
+      shelf.addListener(() => shelfTicks++);
+      shelf.appearance.addListener(() => appearanceTicks++);
+      shelf.library.addListener(() => libraryTicks++);
+      final downloadNotifier = shelf.progress.download(id);
+      downloadNotifier.addListener(() => seenBytes.add(downloadNotifier.value));
+
+      final future = shelf.install(entry);
+      await Future<void>.delayed(Duration.zero);
+
+      // Exactly one Shelf notification on start; intermediate ticks stay on progress.
+      expect(shelfTicks, 1);
+      expect(appearanceTicks, 0);
+      expect(seenBytes, [0, 500000, 1000000, 1500000]);
+
+      gate.complete();
+      await future;
+      expect(appearanceTicks, 0);
+      expect(libraryTicks, 1);
+      expect(downloadNotifier.value, isNull);
+    },
+  );
+
+  test('appearance, library, and marks notifiers fire only for their own domains', () async {
+    final shelf = await shelfWith([greek()]);
+    addTearDown(shelf.dispose);
+
+    var appearanceTicks = 0;
+    var libraryTicks = 0;
+    var marksTicks = 0;
+    shelf.appearance.addListener(() => appearanceTicks++);
+    shelf.library.addListener(() => libraryTicks++);
+    shelf.marksNotifier.addListener(() => marksTicks++);
+
+    // Text size does not change ThemeMode or locale.
+    shelf.textSize = 24;
+    await shelf.saveSettings();
+    expect([appearanceTicks, libraryTicks, marksTicks], [0, 0, 0]);
+
+    // Bookmarks/notes notify marksNotifier only.
+    await shelf.setMark(
+      Mark(
+        text: 'gnt',
+        title: 'Greek',
+        references: 'bible',
+        ref: 'JHN.1.1',
+        words: 'Ἐν ἀρχῇ',
+        note: '',
+      ),
+    );
+    expect([appearanceTicks, libraryTicks, marksTicks], [0, 0, 1]);
+
+    // Language change notifies appearance only.
+    shelf.language = 'de';
+    await shelf.saveSettings();
+    expect([appearanceTicks, libraryTicks, marksTicks], [1, 0, 1]);
+
+    // Removing a text notifies library only.
+    await shelf.remove('gnt');
+    expect([appearanceTicks, libraryTicks, marksTicks], [1, 1, 1]);
   });
 }

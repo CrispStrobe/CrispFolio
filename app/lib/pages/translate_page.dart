@@ -326,9 +326,20 @@ class _TranslatePageState extends State<TranslatePage> {
         const SizedBox(height: 16),
         if (_error != null) Message(explain(_error!), icon: Icons.error_outline),
         if (running != null) ...[
-          LinearProgressIndicator(value: running.$1 == 0 ? null : running.$1 / running.$2),
-          const SizedBox(height: 8),
-          Text(tr('{0} of {1} passages', [running.$1, running.$2])),
+          ValueListenableBuilder<(int, int)?>(
+            valueListenable: _shelf.progress.translating(_pack.info.id),
+            builder: (context, live, _) {
+              final current = live ?? running;
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  LinearProgressIndicator(value: current.$1 == 0 ? null : current.$1 / current.$2),
+                  const SizedBox(height: 8),
+                  Text(tr('{0} of {1} passages', [current.$1, current.$2])),
+                ],
+              );
+            },
+          ),
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton(
@@ -358,7 +369,14 @@ class _TranslatePageState extends State<TranslatePage> {
           ],
           if (!machines.any((m) => m is LocalMachine))
             for (final m in fitting)
-              ModelOffer(m, _shelf.modelDownloads[m.id], () => _try(() => _shelf.getModel(m))),
+              ValueListenableBuilder<double?>(
+                valueListenable: _shelf.progress.model(m.id),
+                builder: (_, done, _) => ModelOffer(
+                  m,
+                  done ?? _shelf.modelDownloads[m.id],
+                  () => _try(() => _shelf.getModel(m)),
+                ),
+              ),
         ],
       ],
     );
