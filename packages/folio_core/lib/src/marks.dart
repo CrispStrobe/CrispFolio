@@ -136,17 +136,16 @@ class Reading {
 /// See [withoutEnding].
 List<Reading> withoutEndings(List<Reading> readings, String printed, {bool byModel = false}) {
   if (readings.isEmpty) return const [];
-  final first = withoutEnding(readings.first.text, printed), shares = <String, double>{};
-  for (final r in byModel ? readings.skip(1) : readings) {
+  final found = <String, Reading>{};
+  for (final (i, r) in readings.indexed) {
     final text = withoutEnding(r.text, printed);
-    shares[text] = (shares[text] ?? 0) + r.share;
+    // The sign for "no vowel" makes no other reading, since editions leave it out in places.
+    final known = found.putIfAbsent(text.replaceAll('\u0652', ''), () => Reading(text, 0));
+    if (byModel && i > 0 && known == found.values.first) continue;
+    found[text.replaceAll('\u0652', '')] = Reading(known.text, known.share + r.share);
   }
-  final own = shares.remove(first);
-  return [
-    Reading(first, byModel ? readings.first.share : own!),
-    ...[for (final e in shares.entries) Reading(e.key, e.value)]
-      ..sort((a, b) => b.share.compareTo(a.share)),
-  ];
+  final [first, ...others] = found.values.toList();
+  return [first, ...others..sort((a, b) => b.share.compareTo(a.share))];
 }
 
 enum Marking {
@@ -393,12 +392,14 @@ class Marker {
       final open = word.marking == Marking.unknown || word.marking == Marking.added;
       final chosen = open && word.share < sure && model.isNotEmpty ? model[i] : null;
       if (chosen != null && chosen.text != m[0] && (!surer || chosen.share > word.share)) {
-        final same = compose(chosen.text);
+        // Without the sign for "no vowel", which editions leave out in places.
+        String plain(String word) => compose(word).replaceAll('\u0652', '');
+        final same = plain(chosen.text);
         out.add(
           MarkedWord(m[0]!, chosen.text, Marking.modelled, [
             chosen,
             for (final r in word.readings)
-              if (compose(r.text) != same) r,
+              if (plain(r.text) != same) r,
           ]),
         );
       } else {

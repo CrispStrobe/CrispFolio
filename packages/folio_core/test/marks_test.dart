@@ -36,6 +36,9 @@ void main() {
     final same = hebrew.restore('דבר', model: [Reading('דָּבָר', 0.6)]).single;
     expect(same.readings, hasLength(2), reason: 'each reading is named once');
     expect(() => hebrew.restore('ברא', model: model), throwsArgumentError);
+    final arabic = Marker('ar')..learn('الْرَّجُلُ الْرَّجُلِ');
+    final read = arabic.restore('الرجل', model: [Reading('الرَّجُلُ', 0.6)]).single;
+    expect([for (final r in read.readings) r.text], ['الرَّجُلُ', 'الْرَّجُلِ']);
     final less = [Reading('דְּבַר', 0.3)];
     expect(hebrew.restore('דבר', model: less).single.text, 'דְּבַר');
     expect(hebrew.restore('דבר', model: less, surer: true).single.marking, Marking.added);

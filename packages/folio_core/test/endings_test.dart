@@ -25,7 +25,7 @@ void main() {
 
   test('readings that differ in the ending are one', () {
     final all = [
-      Reading('عِلْمُ', .4), Reading('عَلَمَ', .3), Reading('عِلْمِ', .2), Reading('عَلِمَ', .1), //
+      Reading('عِلْمُ', .4), Reading('عَلَمَ', .3), Reading('عِلمِ', .2), Reading('عَلِمَ', .1), //
     ];
     final read = withoutEndings(all, 'علم');
     expect([for (final r in read) r.text], ['عِلْم', 'عَلَم', 'عَلِم']);
@@ -39,6 +39,9 @@ void main() {
     expect(apart.first.share, .7);
     expect(apart.last.share, closeTo(.7, 1e-9));
     expect(withoutEndings([], 'علم'), isEmpty);
+    final spelled = [Reading('الرَّجُلُ', .6), Reading('الْرَّجُلِ', .4)];
+    final one = withoutEndings(spelled, 'الرجل', byModel: true).single;
+    expect((one.text, one.share), ('الرَّجُل', .6));
   });
 
   test('only Arabic has them', () {

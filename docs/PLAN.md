@@ -69,13 +69,11 @@ Open tasks only.
       results than the model alone: [docs/DESIGN.md](DESIGN.md#points-and-accents). The same
       files run in Dart, so also in browsers and without the native library. Open, after `DIA-03`: the
       published files with fixed addresses.
-    - **FD-4, in the app** (mostly done): the app adds the marks to a whole text and shows them in
+    - **FD-4, in the app** (done): the app adds the marks to a whole text and shows them in
       place of the bare words, also word by word, with a switch; doubtful words are underlined, and a
       tap tells how sure they are, the other readings or the edition. The marks are layers of their
       own, so the printed text is not changed. An installed model reads the words that the texts
-      leave in doubt.
-      The vowels at the ends of Arabic words can be hidden. Open: readings that only spell the
-      article in two ways (الرَّجُل, الْرَّجُل) should count as one.
+      leave in doubt. The vowels at the ends of Arabic words can be hidden.
     - **FD-5, whole texts** (done): the export writes the marks on demand and says where they come
       from (`folio export --marks`), and the transliteration of Arabic has its vowels.
     - **FD-6, our own models**: Biblical and rabbinic Hebrew is trained (`DIA-06`): on the test books of
