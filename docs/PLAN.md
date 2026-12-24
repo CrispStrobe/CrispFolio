@@ -79,8 +79,6 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       and debounce keystroke writes in `ServiceSettings`.
     - **IMP-10, Cancellable background jobs**: add cooperative cancellation for pack downloads,
       model downloads, word linking and analysis in `build_io.dart`, `build_web.dart` and the app UI.
-    - **IMP-11a, Modularise `services.dart` and `export.dart`** (claimed): split provider registry
-      and adapters in `services.dart` and formatters in `export.dart` into cohesive modules.
     - **IMP-11b, Extract `ReaderController`** (claimed): extract `ReaderController` from
       `app/lib/pages/reader/body.dart` for direct unit testing.
     - **IMP-12, Scoped localisation and pluralisation**: replace global mutable `appLanguage` and
