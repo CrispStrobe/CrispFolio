@@ -148,6 +148,13 @@ void main() {
     // Not before an enclitic, and not in a question word.
     expect(join(greek.restore('θεον τις')).split(' ').first, 'θεόν');
     expect(join(greek.restore('τι λεγει')), 'τί λέγει');
+    // So are those that a model writes.
+    List<String> read(String text, List<String> words) => [
+      for (final w in greek.restore(text, model: [for (final m in words) Reading(m, 0.8)]))
+        if (w.marking != null) w.text,
+    ];
+    expect(read('σοφος ανηρ', ['σοφός', 'ἀνήρ']), ['σοφὸς', 'ἀνήρ']);
+    expect(read('σοφος, ανηρ', ['σοφός', 'ἀνήρ']), ['σοφός', 'ἀνήρ']);
   });
 
   test('whatever the text, only marks are added', () {

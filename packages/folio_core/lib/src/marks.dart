@@ -330,7 +330,8 @@ class Marker {
   /// marks of their edition, with [accents] also its Hebrew accents or signs of
   /// recitation. A word whose likeliest reading has a share below [sure] gets
   /// the one of [model], which has a reading for each word of [text] or none at
-  /// all. With [surer] only if the model gives it a larger share.
+  /// all. With [surer] only if the model gives it a larger share. A Greek model
+  /// need not know when an acute turns grave.
   List<MarkedWord> restore(
     String text, {
     List<Quoted> quoted = const [],
@@ -390,7 +391,13 @@ class Marker {
         noPause: noPause,
       );
       final open = word.marking == Marking.unknown || word.marking == Marking.added;
-      final chosen = open && word.share < sure && model.isNotEmpty ? model[i] : null;
+      var chosen = open && word.share < sure && model.isNotEmpty ? model[i] : null;
+      if (chosen != null && _family == 'greek') {
+        // Models write each acute as such, also where it turns grave.
+        final grave = _turnsGrave(ids[i], next == null ? _none : ids[i + 1], noPause: noPause);
+        final marks = _reading(_letters(chosen.text, _family)).split(',');
+        chosen = Reading(_write(words[i], marks, grave: grave), chosen.share);
+      }
       if (chosen != null && chosen.text != m[0] && (!surer || chosen.share > word.share)) {
         // Without the sign for "no vowel", which editions leave out in places.
         String plain(String word) => compose(word).replaceAll('\u0652', '');
