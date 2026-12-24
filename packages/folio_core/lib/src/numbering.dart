@@ -105,8 +105,8 @@ List<int>? partsBeside(Pack pack, int passage, Pack other) {
     if (pack.refs[passage].startsWith('$ref.')) {
       // What the other text has itself, such as a heading, is not among them.
       final own = {
-        for (final r in other.refs)
-          if (r.startsWith('$ref.')) r,
+        for (var q = 0; q < other.passageCount; q++)
+          if (other.refs[q].startsWith('$ref.')) other.refs[q],
       };
       return [
         for (final p in pack.find(ref))
