@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **FH-0, Medieval HTR benchmark harness**: added `tool/htr_benchmark.py` with stdlib ALTO v4 /
+  PAGE XML ground-truth extraction, IIIF Presentation v2/v3 folio fetcher (`manuscripta.at`
+  support), leakage-aware Split A (ÖNB Cod. 4135 & 4680, Zenodo `14524944`) vs held-out Split B
+  scoring (strict NFD/NFC/folded CER & WER, hallucination-loop rate), lazy runners for
+  `kraken-ppocrv6`, `TrOCR_Manicule_2026`, `tridis_v2`, `Medusa0.2Line-4B` and optional BYOK
+  expansion, plus offline unit tests (`self-test`).
 - **FD-5, Added marks in files and Latin letters**: `folio export --marks=yes` and a switch in the
   app write a text with the points or accents that were added, and say who added them. The
   transliteration uses them, too: *al-ḥamdi* instead of *alḥmd*. `read --marks=yes` shows them on
