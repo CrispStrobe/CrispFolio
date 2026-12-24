@@ -13,7 +13,7 @@ const _main = 'word/document.xml';
 /// Imports a Word document. Deleted text is left out, inserted text is kept.
 (ImportResult Function(PackInfo), About) readDocx(Uint8List bytes) {
   final archive = openArchive(bytes);
-  final blocks = [for (final (_, b) in _paragraphs(archive, _document(archive))) b];
+  final blocks = [for (final (_, b, _) in _paragraphs(archive, _document(archive))) b];
   final about = <String, String>{};
   if (partOf(archive, 'docProps/core.xml') case final core?) {
     for (final e in XmlDocument.parse(core).descendantElements) {
@@ -32,8 +32,8 @@ XmlDocument _document(Archive archive) => XmlDocument.parse(
   partOf(archive, _main) ?? (throw const FormatException('This is not a Word document')),
 );
 
-/// The paragraphs of [document] in their order, and what they say.
-List<(XmlElement, Block)> _paragraphs(Archive archive, XmlDocument document) {
+/// The paragraphs of [document] in their order, what they say, and their notes.
+List<(XmlElement, Block, List<_NoteMark>)> _paragraphs(Archive archive, XmlDocument document) {
   final headings = <String, int>{};
   if (partOf(archive, 'word/styles.xml') case final styles?) {
     for (final s in elementsNamed(XmlDocument.parse(styles), 'style')) {
@@ -57,24 +57,29 @@ List<(XmlElement, Block)> _paragraphs(Archive archive, XmlDocument document) {
   }
 
   final footnotes = notes('footnote'), endnotes = notes('endnote');
-  final out = <(XmlElement, Block)>[];
+  final out = <(XmlElement, Block, List<_NoteMark>)>[];
   for (final p in elementsNamed(document, 'p')) {
     // Word stores text boxes twice.
     if (p.ancestorElements.any((a) => a.localName == 'Fallback')) continue;
-    final (text, at) = _paragraph(p, footnotes, endnotes);
+    final marks = <_NoteMark>[];
+    final (text, at) = _paragraph(p, footnotes, endnotes, marks: marks);
     final style = _value(elementsNamed(p, 'pStyle').firstOrNull);
-    out.add((p, Block(text, level: headings[style] ?? 0, notes: at)));
+    out.add((p, Block(text, level: headings[style] ?? 0, notes: at), marks));
   }
   return out;
 }
+
+/// Where the text of a note is.
+typedef _NoteMark = ({String kind, String id});
 
 String? _value(XmlElement? e) => e == null ? null : attributeOf(e, 'val');
 
 (String, List<(int, String)>) _paragraph(
   XmlElement p,
   Map<String, String> footnotes,
-  Map<String, String> endnotes,
-) {
+  Map<String, String> endnotes, {
+  List<_NoteMark>? marks,
+}) {
   final text = StringBuffer(), notes = <(int, String)>[];
   void walk(XmlElement e) {
     for (final c in e.childElements) {
@@ -86,8 +91,12 @@ String? _value(XmlElement? e) => e == null ? null : attributeOf(e, 'val');
         case 'noBreakHyphen':
           text.write('\u2011');
         case 'footnoteReference' || 'endnoteReference':
-          final all = c.localName.startsWith('foot') ? footnotes : endnotes;
-          if (all[attributeOf(c, 'id')] case final note?) notes.add((text.length, note));
+          final foot = c.localName.startsWith('foot'), id = attributeOf(c, 'id');
+          if ((foot ? footnotes : endnotes)[id] case final note?) {
+            notes.add((text.length, note));
+            // Empty notes do not come into the text.
+            if (note.isNotEmpty) marks?.add((kind: foot ? 'footnote' : 'endnote', id: id!));
+          }
         // Paragraphs in text boxes are passages of their own.
         case 'del' || 'moveFrom' || 'pPr' || 'rPr' || 'p' || 'Fallback':
           break;
@@ -108,6 +117,9 @@ typedef FilledDocx = ({
   /// How many paragraphs are translated now.
   int filled,
 
+  /// How many notes are translated now.
+  int notes,
+
   /// References of those that have no translation.
   List<String> missing,
 
@@ -118,7 +130,8 @@ typedef FilledDocx = ({
 
 /// Puts [translation] in the place of the text of a Word document, from which
 /// [source] was imported. The layout stays: styles, tables, pictures, headers,
-/// and the marks of notes, whose text is not translated.
+/// and the marks of notes. The notes themselves are translated where the
+/// translation has them, see [noteOf].
 ///
 /// Bold or italic words need links between the two texts, to say which words
 /// render them. Without links, a paragraph gets the look that most of it has.
@@ -132,8 +145,9 @@ FilledDocx fillDocx(
   final archive = openArchive(original), document = _document(archive);
   final paragraphs = _paragraphs(archive, document);
   final missing = <String>[], changed = <String>[];
+  final notes = _NoteTexts(archive, source.info, translation.info);
   var filled = 0;
-  for (final b in placeBlocks([for (final (_, b) in paragraphs) b])) {
+  for (final b in placeBlocks([for (final (_, b, _) in paragraphs) b])) {
     final passage = source.find(b.ref).where((p) => source.refs[p] == b.ref).firstOrNull;
     if (passage == null || source.passageText(passage).trim() != b.text) {
       changed.add(b.ref);
@@ -144,7 +158,14 @@ FilledDocx fillDocx(
       missing.add(b.ref);
       continue;
     }
-    _Filling(paragraphs[b.index].$1, source, passage, translation, there).run();
+    final (paragraph, _, marks) = paragraphs[b.index];
+    _Filling(paragraph, source, passage, translation, there).run();
+    for (final at in {for (final s in there) translation.passageOf(s.from)}) {
+      for (final a in translation.annotationsOf(at)) {
+        final mark = marks.elementAtOrNull(int.tryParse(a.data[noteOf] ?? '') ?? marks.length);
+        if (mark != null) notes.fill(mark, a.data['text'] ?? '');
+      }
+    }
     filled++;
   }
   if (filled + missing.length < changed.length) {
@@ -161,12 +182,62 @@ FilledDocx fillDocx(
   }
   _credit(document, credits);
   archive.addFile(ArchiveFile.string(_main, document.toXmlString()));
+  notes.save();
   return (
     file: Uint8List.fromList(ZipEncoder().encode(archive)),
     filled: filled,
+    notes: notes.filled,
     missing: missing,
     changed: changed,
   );
+}
+
+/// In a translation, the note that another one renders: its number in the
+/// passage of the source, from 0.
+const noteOf = 'of';
+
+/// The files of a document that hold its notes.
+class _NoteTexts {
+  _NoteTexts(this.archive, this.source, this.translation);
+
+  final Archive archive;
+  final PackInfo source, translation;
+  final _files = <String, XmlDocument>{};
+  int filled = 0;
+
+  static String _path(String kind) => 'word/${kind}s.xml';
+
+  /// Puts [text] into the note that [mark] leads to. Its sign and look stay. If
+  /// it has several paragraphs, the first gets everything.
+  void fill(_NoteMark mark, String text) {
+    final file = _files[mark.kind] ??= XmlDocument.parse(partOf(archive, _path(mark.kind))!);
+    final note = elementsNamed(file, mark.kind).firstWhere((n) => attributeOf(n, 'id') == mark.id);
+    final paragraphs = [
+      for (final p in elementsNamed(note, 'p'))
+        if (_paragraph(p, const {}, const {}).$1.trim().isNotEmpty) p,
+    ];
+    if (paragraphs.isEmpty || text.trim().isEmpty) return;
+    final first = paragraphs.first, before = _paragraph(first, const {}, const {}).$1;
+    final other = _alone(text, translation);
+    _Filling(first, _alone(before, source), 0, other, [(from: 0, to: other.tokenCount)]).run();
+    if (before.startsWith(RegExp(r'\s'))) {
+      final t = elementsNamed(first, 't').first;
+      t.innerText = ' ${t.innerText}';
+    }
+    for (final p in paragraphs.skip(1)) {
+      p.remove();
+    }
+    filled++;
+  }
+
+  static Pack _alone(String text, PackInfo info) =>
+      Pack.open(importBlocks([Block(text)], info).pack.build());
+
+  void save() {
+    for (final MapEntry(key: kind, value: file) in _files.entries) {
+      archive.addFile(ArchiveFile.string(_path(kind), file.toXmlString()));
+    }
+  }
 }
 
 void _credit(XmlDocument document, List<String> credits) {

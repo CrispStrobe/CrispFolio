@@ -49,6 +49,22 @@ class _PassageDetailsState extends State<_PassageDetails> {
     ];
   }();
 
+  /// What machines have made of the notes of this passage, by their number.
+  late final Future<Map<int, List<String>>> _translated = () async {
+    final out = <int, List<String>>{}, id = _pack.info.id;
+    for (final p in _shelf.packs) {
+      if (p.id != machineId(id, p.language)) continue;
+      final machine = await _shelf.open(p.id);
+      for (final at in machine.find(_ref)) {
+        for (final a in machine.annotationsOf(at)) {
+          final n = int.tryParse(a.data[noteOf] ?? '');
+          if (n != null && a.type == 'note') (out[n] ??= []).add(a.data['text'] ?? '');
+        }
+      }
+    }
+    return out;
+  }();
+
   String get _quotation =>
       '${_pack.passageText(widget.detail.passage)}\n'
       '(${shownRef(_ref, _pack.info.references)}, ${_pack.info.shownEdition ?? _pack.info.shownTitle})';
@@ -217,7 +233,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
       for (final d in a.data.entries)
         if (a.type == Doubt.mark && d.key == 'why')
           for (final doubt in Doubt.parse(d.value)) trMessage(doubt.reason)
-        else if (!const {'text', 'kind', 'shown', 'n'}.contains(d.key))
+        else if (!const {'text', 'kind', 'shown', 'n', noteOf}.contains(d.key))
           d.value,
     ].join(', ');
     return Padding(
@@ -237,6 +253,22 @@ class _PassageDetailsState extends State<_PassageDetails> {
             SelectableText(
               a.data['text']!,
               style: readingStyle(context, _pack.info.language, _shelf.textSize * 0.92),
+            ),
+          if (a.type == 'note')
+            FutureBuilder(
+              future: _translated,
+              builder: (context, all) => Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final text
+                      in all.data?[notesOf(_pack, widget.detail.passage).indexOf(a)] ??
+                          const <String>[]) ...[
+                    const SizedBox(height: 4),
+                    Text(tr('Translated by a machine'), style: theme.textTheme.bodySmall),
+                    SelectableText(text, style: theme.textTheme.bodyLarge),
+                  ],
+                ],
+              ),
             ),
         ],
       ),

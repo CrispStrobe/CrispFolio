@@ -115,6 +115,41 @@ void main() {
     expect(shelf.translating, isEmpty);
   });
 
+  testWidgets('translates the notes too, and shows them with the original', (tester) async {
+    final shelf =
+        await shelfWith([
+            importBlocks([
+              Block('λόγος ἦν', notes: [(5, 'ὅρα τὸν νόμον')]),
+              Block('θεὸς ἦν'),
+            ], info('gnt', 'grc', 'bible')),
+          ])
+          ..readers = ['de'];
+    await shelf.getModel(models.firstWhere((m) => m.id == 'many-languages'));
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of gnt'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Translate by machine…'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Everything from here on'));
+    await tester.ensureVisible(find.text('Also the notes'));
+    await tester.tap(find.text('Also the notes'));
+    await tester.pumpAndSettle();
+    expect(find.text('Everything that is not translated yet (2)'), findsOneWidget);
+    await tester.ensureVisible(find.text('Translate on this device'));
+    await tester.tap(find.text('Translate on this device'));
+    await tester.pumpAndSettle();
+    final made = await shelf.open(machineId('gnt', 'de'));
+    expect(made.passageCount, 2);
+    expect(made.annotations.where((a) => a.type == 'note').single.data['text'], contains('Wort'));
+    await tester.tap(find.bySemanticsLabel(RegExp('^Details of')).first);
+    await tester.pumpAndSettle();
+    expect(find.text('ὅρα τὸν νόμον'), findsOneWidget);
+    expect(find.text('Translated by a machine'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('the pane offers what fits, and translates a passage', (tester) async {
     final shelf = await shelfWith([greek()]);
     await show(tester, shelf, desktop);

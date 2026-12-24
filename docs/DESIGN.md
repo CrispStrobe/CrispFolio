@@ -175,6 +175,9 @@ against 82 %. It gives other hints, though, and knows no other language.
   the paragraphs as the import does, and changes only those whose text is still the same.
   Runs of bold or coloured words, links and the marks of notes go with the words that render
   theirs, by the links between the words, or else to the same place in proportion.
+  Notes are translated on their own (`TextTranslation.runNotes`), and only when wanted, since they
+  are often in another language than the text. The translation holds them as annotations; `of` is
+  the number of the note in the passage of the source, by which `fillDocx` finds it in the file.
 - Verse numbers: `PackInfo.numbering` names the way of counting, and `alongside` finds
   the same verse in an edition that counts differently.
 - Machine translation runs on the device. A model gets one sentence at a time. Models that

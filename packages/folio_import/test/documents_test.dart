@@ -165,6 +165,56 @@ void main() {
       expect(text.annotations.single.data['text'], 'Asin. 495');
     });
 
+    test('translates the notes that the translation has', () {
+      final mark = '<w:r><w:rPr><w:rStyle w:val="z"/></w:rPr><w:footnoteRef/></w:r>';
+      final file = zip({
+        '[Content_Types].xml': '<Types/>',
+        'word/document.xml':
+            '<w:document $w><w:body>'
+            '${p('${t('Homo')}<w:r><w:footnoteReference w:id="3"/></w:r>${t(' lupus.')}'
+            '<w:r><w:footnoteReference w:id="2"/></w:r><w:r><w:endnoteReference w:id="2"/></w:r>'
+            '<w:r><w:footnoteReference w:id="4"/></w:r>')}'
+            '<w:sectPr/></w:body></w:document>',
+        'word/media/a.png': 'picture',
+        'word/footnotes.xml':
+            '<w:footnotes $w><w:footnote w:type="separator" w:id="-1"><w:p/></w:footnote>'
+            '<w:footnote w:id="2">${p('$mark${t(' Vide ')}${t('Plautum', '<w:i/>')}')}'
+            '${p(t('et alios.'))}</w:footnote>'
+            '<w:footnote w:id="3">${p('$mark${t(' ')}')}</w:footnote>'
+            '<w:footnote w:id="4">${p('$mark${t(' Manet.')}')}</w:footnote></w:footnotes>',
+        'word/endnotes.xml':
+            '<w:endnotes $w><w:endnote w:id="2">${p(t('Finis.'))}</w:endnote></w:endnotes>',
+      });
+      final source = read(file);
+      expect(
+        [for (final a in source.annotations) a.data['text']],
+        ['Vide Plautum et alios.', 'Finis.', 'Manet.'],
+      );
+      final de = PackBuilder(translated(['1'], ['x']).info);
+      addPassage(de, '1', 'Der Mensch ist ein Wolf.');
+      de.annotations
+        ..add(Annotation('note', 4, 5, {'text': 'Siehe Plautus & andere.', noteOf: '0'}))
+        ..add(Annotation('note', 4, 5, {'text': 'Ende.', noteOf: '1'}))
+        ..add(Annotation('note', 4, 5, {'text': 'Von jemand anderem.'}));
+      final done = fillDocx(file, source, Pack.open(de.build()));
+      expect((done.filled, done.notes), (1, 2));
+      final archive = ZipDecoder().decodeBytes(done.file);
+      XmlDocument part(String name) =>
+          XmlDocument.parse(utf8.decode(archive.findFile('word/$name.xml')!.content as List<int>));
+      final notes = part('footnotes').findAllElements('w:footnote').toList();
+      expect(
+        [for (final n in notes) n.innerText],
+        ['', ' Siehe Plautus & andere.', ' ', ' Manet.'],
+      );
+      expect(notes[1].findAllElements('w:p'), hasLength(1));
+      expect(notes[1].findAllElements('w:r').first.findElements('w:footnoteRef'), hasLength(1));
+      expect(part('endnotes').innerText, 'Ende.');
+      expect(
+        [for (final a in read(done.file).annotations) a.data['text']],
+        ['Siehe Plautus & andere.', 'Ende.', 'Manet.'],
+      );
+    });
+
     test('without links gives a paragraph the look of most of it', () {
       final file = document(
         '${p('${t('Eins ', '<w:b/>')}${t('duo tria quattuor')}<w:r><w:tab/></w:r>${t('quinque')}')}'

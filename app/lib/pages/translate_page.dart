@@ -43,7 +43,12 @@ class _TranslatePageState extends State<TranslatePage> {
       _shelf.readers.where(_offered.containsKey).firstOrNull ?? _offered.keys.first;
   late _Scope _scope = _usual;
   Object? _error;
-  bool _asked = false;
+  bool _asked = false, _withNotes = false;
+
+  late final bool _hasNotes = [
+    for (final a in _pack.annotations)
+      if (a.type == 'note') a,
+  ].isNotEmpty;
 
   /// What there is of the translation into [_target].
   TextTranslation? _state;
@@ -91,7 +96,7 @@ class _TranslatePageState extends State<TranslatePage> {
 
   bool _offersScope(_Scope scope) => switch (scope) {
     _Scope.section => _section.length > 1,
-    _Scope.missing => _state != null && _state!.missing.isNotEmpty,
+    _Scope.missing => _open > 0,
     _Scope.doubtful => _state != null && _state!.doubtful.isNotEmpty,
     _ => true,
   };
@@ -120,6 +125,12 @@ class _TranslatePageState extends State<TranslatePage> {
     ];
   }();
 
+  /// How many passages, and notes if they are wanted, are not translated yet.
+  int get _open => switch (_state) {
+    final s? => s.missing.length + (_withNotes ? s.missingNotes(s.all).length : 0),
+    _ => 0,
+  };
+
   List<int> get _passages => switch (_scope) {
     _Scope.passage => [widget.passage],
     _Scope.section => _section,
@@ -142,9 +153,17 @@ class _TranslatePageState extends State<TranslatePage> {
       _target,
       _passages,
       ifBetter: _scope == _Scope.doubtful,
+      notesIn: !_withNotes
+          ? const []
+          : _scope == _Scope.missing
+          ? _state!.all
+          : _passages,
     );
     if (work == null) return;
     if (mounted) await _look();
+    if (work.notesFailed case final reason?) {
+      throw UserError(tr('Some notes could not be translated: {0}', [trMessage(reason)]));
+    }
     if (work.failed.isNotEmpty) {
       final n = work.failed.length;
       throw UserError(
@@ -245,10 +264,7 @@ class _TranslatePageState extends State<TranslatePage> {
                 ),
                 (_Scope.section, tr('This section')),
                 (_Scope.rest, tr('Everything from here on')),
-                (
-                  _Scope.missing,
-                  tr('Everything that is not translated yet ({0})', [_state?.missing.length]),
-                ),
+                (_Scope.missing, tr('Everything that is not translated yet ({0})', [_open])),
                 (
                   _Scope.doubtful,
                   tr('Again what may be wrong ({0}), keeping the better one', [
@@ -265,6 +281,19 @@ class _TranslatePageState extends State<TranslatePage> {
             ],
           ),
         ),
+        if (_hasNotes)
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            value: _withNotes,
+            onChanged: running != null
+                ? null
+                : (v) => setState(() {
+                    _withNotes = v;
+                    if (!_offersScope(_scope)) _scope = _usual;
+                  }),
+            title: Text(tr('Also the notes')),
+            subtitle: Text(tr('They are taken to be in the language of the text')),
+          ),
         if (machines.any((m) => m is TranslationService && m.kind.listens))
           ExpansionTile(
             tilePadding: EdgeInsets.zero,

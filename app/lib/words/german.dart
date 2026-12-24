@@ -445,6 +445,12 @@ const german = {
   'Only {0}': 'Nur {0}',
   'This section': 'Dieser Abschnitt',
   'Everything from here on': 'Alles ab hier',
+  'Also the notes': 'Auch die Anmerkungen',
+  'They are taken to be in the language of the text':
+      'Sie gelten als in der Sprache des Textes geschrieben',
+  'Some notes could not be translated: {0}':
+      'Einige Anmerkungen konnten nicht übersetzt werden: {0}',
+  'Translated by a machine': 'Von einer Maschine übersetzt',
   'Everything that is not translated yet ({0})': 'Alles, was noch nicht übersetzt ist ({0})',
   'Again what may be wrong ({0}), keeping the better one':
       'Noch einmal, was falsch sein könnte ({0}); das Bessere bleibt',

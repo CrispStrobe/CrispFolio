@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart' show addPassage, noteOf;
 
 import 'guide.dart';
 import 'library.dart';
@@ -42,6 +43,11 @@ class TextTranslation {
     }
     for (var i = 0; i < earlier.passageCount; i++) {
       for (final a in earlier.annotationsOf(i)) {
+        if (int.tryParse(a.data[noteOf] ?? '') case final n? when a.type == 'note') {
+          for (final p in pack.find(earlier.refs[i])) {
+            if (n < notesOf(pack, p).length) (notes[p] ??= {})[n] = a.data['text']!;
+          }
+        }
         if (a.type != Doubt.mark || !Doubt.parse(a.data['why'] ?? '').contains(Doubt.meaning)) {
           continue;
         }
@@ -60,6 +66,9 @@ class TextTranslation {
 
   /// What could not be translated, and why.
   final failed = <int, String>{};
+
+  /// The translated notes of a passage, by their number in it.
+  final notes = <int, Map<int, String>>{};
   final _credits = <String>{};
   final _seen = <int, Set<Doubt>>{};
   final _meaning = <int>{};
@@ -84,7 +93,60 @@ class TextTranslation {
   ];
 
   /// Ends the work after the requests that are under way.
-  void stop() => _stopped = true;
+  void stop() {
+    _stopped = true;
+    _ofNotes?.stop();
+  }
+
+  /// The work on the notes, while it goes on.
+  TextTranslation? _ofNotes;
+
+  /// The notes of [passages] that are not translated yet, by passage and number,
+  /// or all of them. Those of passages without a translation have to wait for it.
+  List<(int, int)> missingNotes(Iterable<int> passages, {bool all = false}) => [
+    for (final p in passages)
+      if (done.containsKey(p))
+        for (var n = 0; n < notesOf(pack, p).length; n++)
+          if (all || !(notes[p]?.containsKey(n) ?? false)) (p, n),
+  ];
+
+  /// Why notes could not be translated, if there are such.
+  String? notesFailed;
+
+  /// Translates the [wanted] notes, see [missingNotes], and gives the passage of
+  /// each. They are taken to be in the language of the text.
+  Stream<int> runNotes(List<Machine> machines, List<(int, int)> wanted, {int? parallel}) async* {
+    notesFailed = null;
+    final builder = PackBuilder(pack.info), sent = <(int, int)>[];
+    for (final (p, n) in wanted) {
+      final text = notesOf(pack, p)[n].data['text']!;
+      if (wordPattern.hasMatch(text)) {
+        sent.add((p, n));
+        addPassage(builder, '${sent.length}', text);
+      } else {
+        // A note of mere signs stays as it is.
+        (notes[p] ??= {})[n] = text;
+      }
+    }
+    if (sent.isEmpty) return;
+    final work = _ofNotes = TextTranslation(
+      Pack.open(builder.build()),
+      target,
+      guide: Guide(glossary: guide.glossary, wishes: guide.wishes),
+    );
+    try {
+      await for (final i in work.run(machines, work.all, parallel: parallel)) {
+        final (p, n) = sent[i];
+        if (work.done[i] case final found?) (notes[p] ??= {})[n] = found.text;
+        _credits.addAll(work._credits);
+        notesFailed = work.failed.values.lastOrNull;
+        yield p;
+      }
+      broken ??= work.broken;
+    } finally {
+      _ofNotes = null;
+    }
+  }
 
   /// Translates [passages] and gives each when it is ready, or when all
   /// [machines] have failed. The later machines only get what the earlier ones
@@ -327,6 +389,7 @@ class TextTranslation {
     id: id,
     earlier: _earlier,
     doubts: {for (final p in doubtful) p: doubtsOf(p)},
+    notes: notes,
   );
 }
 

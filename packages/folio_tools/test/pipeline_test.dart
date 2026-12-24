@@ -139,6 +139,78 @@ void main() {
       expect(requests, hasLength(3));
     });
 
+    test('notes are translated when wanted, and only once', () async {
+      answer = (_, body) => (200, says(echo(asked(body))));
+      final text = importBlocks([
+        Block('Homo homini lupus est.', notes: [(4, 'Vide Plautum.'), (22, '***')]),
+        Block('Sine nota.'),
+        Block('Finis operis.', notes: [(5, 'Nota ultima.')]),
+      ], info('t', 'la')).pack;
+      final shelf = _Shelf([Pack.open(text.build())], {'s': service()});
+      Future<Json> run([Json more = const {}]) async =>
+          ((await call(shelf, 'translate-text', {
+                        'text': 't',
+                        'to': 'de',
+                        'model': 's',
+                        ...more,
+                      }))['texts']!
+                      as List)
+                  .single
+              as Json;
+      expect((await run())['notes'], isNull);
+      expect((await shelf.open('t-de-machine')).annotations, isEmpty);
+      final count = await run({'notes': 'yes', 'only_count': 'yes'});
+      expect((count['passages'], count['notes'], count['characters_of_notes']), (0, 3, 28));
+
+      requests.clear();
+      final r = await run({'notes': 'yes'});
+      expect((r['done'], r['notes'], r['notes_open'], r['notes_failed']), (3, 3, 0, null));
+      expect(requests, hasLength(1));
+      List<Object?> noted(Pack p) => [
+        for (final a in p.annotations)
+          if (a.type == 'note') (p.refs[p.passageOf(a.start)], a.data[noteOf], a.data['text']),
+      ];
+      final all = [
+        ('1', '0', 'de Vide Plautum.'),
+        ('1', '1', '***'),
+        ('3', '0', 'de Nota ultima.'),
+      ];
+      final made = await shelf.open('t-de-machine');
+      expect(noted(made), unorderedEquals(all));
+      expect(made.passageText(0), 'de Homo homini lupus est.');
+
+      requests.clear();
+      await run({'notes': 'yes'});
+      expect(requests, isEmpty);
+      // Work without the notes keeps them.
+      await run({'redo': 'all'});
+      expect(noted(await shelf.open('t-de-machine')), unorderedEquals(all));
+      requests.clear();
+      await run({'redo': 'all', 'notes': 'yes'});
+      expect(requests, hasLength(2)); // The passages, and the notes.
+
+      // What fails stays open, and is said.
+      answer = (_, body) => asked(body).contains('Nota')
+          ? (
+              400,
+              {
+                'error': {'message': 'no notes'},
+              },
+            )
+          : (200, says(echo(asked(body))));
+      final other = _Shelf([Pack.open(text.build())], {'s': service()});
+      final failed = await call(other, 'translate-text', {
+        'text': 't',
+        'to': 'de',
+        'model': 's',
+        'notes': 'yes',
+      });
+      final state = (failed['texts']! as List).single as Json;
+      expect(state['done'], 3);
+      expect(state['notes_failed'], contains('no notes'));
+      expect(state['notes_open'], greaterThan(0));
+    });
+
     test('when numbers get mixed up, it asks for fewer passages', () async {
       answer = (_, body) {
         final text = echo(asked(body));

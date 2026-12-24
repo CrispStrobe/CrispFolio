@@ -3,7 +3,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show addPassage;
+import 'package:folio_import/folio_import.dart' show addPassage, noteOf;
 import 'package:folio_translate/folio_translate.dart';
 
 import 'guide.dart';
@@ -206,7 +206,8 @@ const _by = '. Translated by a machine: ';
 
 /// Puts translated passages together to a pack linked to its source. It
 /// carries the licence of the source and names the machine, [credit], besides
-/// those that worked on an [earlier] state.
+/// those that worked on an [earlier] state. [notes] are the translated notes of
+/// a passage by their number in it.
 Uint8List machinePack(
   Pack source,
   String credit,
@@ -215,6 +216,7 @@ Uint8List machinePack(
   String? id,
   Pack? earlier,
   Map<int, Set<Doubt>> doubts = const {},
+  Map<int, Map<int, String>> notes = const {},
 }) {
   final info = source.info;
   final before = earlier?.info.attribution.split(_by).elementAtOrNull(1)?.split('; ');
@@ -246,12 +248,35 @@ Uint8List machinePack(
         }),
       );
     }
+    if (notes[p.passage] case final own? when pack.tokenCount > start) {
+      final all = notesOf(source, p.passage);
+      for (final MapEntry(key: n, value: text) in own.entries) {
+        final word = all[n].start - source.start(p.passage);
+        final at = start + _rendering(p.links, word, source, p.passage, pack.tokenCount - start);
+        pack.annotations.add(Annotation('note', at, at + 1, {'text': text, noteOf: '$n'}));
+      }
+    }
     // Services do not say which words belong together.
     links.addAll(p.links);
     links.addAll(List.filled(pack.tokenCount - links.length, ''));
   }
   if (links.any((l) => l.isNotEmpty)) pack.layer(linkLayer(info.id), links);
   return pack.build();
+}
+
+/// The notes of [passage] that have a text.
+List<Annotation> notesOf(Pack pack, int passage) => [
+  for (final a in pack.annotationsOf(passage))
+    if (a.type == 'note' && (a.data['text'] ?? '').trim().isNotEmpty) a,
+];
+
+/// Which of the [count] words of a translation renders the [word] of [passage]:
+/// the last one with a link to it, or else one in the same place in proportion.
+int _rendering(List<String> links, int word, Pack source, int passage, int count) {
+  final linked = links.lastIndexWhere((l) => l.split(' ').contains('${word + 1}'));
+  if (linked >= 0 && linked < count) return linked;
+  final all = max(1, source.end(passage) - source.start(passage));
+  return ((word + 1) * count / all).round().clamp(1, count) - 1;
 }
 
 /// The passages of [machine], a pack from [machinePack], to continue it.

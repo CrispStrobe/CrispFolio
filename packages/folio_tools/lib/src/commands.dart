@@ -7,6 +7,7 @@ import 'package:folio_import/folio_import.dart'
         manuscriptBooks,
         manuscriptCredit,
         manuscriptReadings,
+        noteOf,
         manuscriptsAddress,
         worksOf,
         worksWith;
@@ -344,6 +345,10 @@ final List<Command> commands = [
         'nothing: only what is missing; doubtful: also try again what looks wrong, and keep '
             'the better one; all: everything anew',
         fallback: 'nothing',
+      ),
+      Param(
+        'notes',
+        'yes: also translate the notes, which are taken to be in the language of the text',
       ),
       _glossary,
       Param('wishes', 'For language models: what else to observe, in a few words'),
@@ -721,5 +726,6 @@ Json _source(PackInfo info) => {
 
 /// What a remark says. `shown` only tells that the text itself reads so.
 String _remark(Map<Object?, Object?> data) => [
-  for (final MapEntry(:key, :value) in data.entries) key == 'shown' ? 'in the text' : value,
+  for (final MapEntry(:key, :value) in data.entries)
+    if (key != noteOf) key == 'shown' ? 'in the text' : value,
 ].join(' · ');
