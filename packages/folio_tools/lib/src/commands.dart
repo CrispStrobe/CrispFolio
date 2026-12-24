@@ -20,6 +20,7 @@ import 'meanings.dart';
 import 'library.dart';
 import 'link_models.dart';
 import 'machine.dart';
+import 'marks.dart';
 import 'meaning.dart';
 import 'models.dart';
 import 'parallels.dart';
@@ -252,6 +253,32 @@ final List<Command> commands = [
     ],
     _interlinear,
     showInterlinear,
+  ),
+  Command(
+    'marks',
+    'add_marks',
+    'Adds vowel points to Hebrew, vowel signs to Arabic, and accents and breathings to Greek '
+        'that is written without them. It learns from the installed texts that have them, by the '
+        'words before and after. Four words or more that stand in one of them with the same '
+        'letters take their marks from there, and the answer names the place. The letters stay '
+        'as they are, and so do marks that are there. Words it has never seen stay bare. Where '
+        'no edition is named, it can choose the wrong reading: say which words are doubtful.',
+    const [
+      Param('words', 'The words to mark'),
+      Param('text', 'Instead of words: id of an installed text, with ref'),
+      Param('ref', 'Place in that text'),
+      Param('language', 'hbo, he, ar or grc; without it, by the script'),
+      Param('from', 'Ids of the texts to learn from, with commas; without it, all that fit'),
+      Param(
+        'accents',
+        'yes: also the Hebrew accents (cantillation) or signs of recitation of the edition, for '
+            'words that take their marks from one',
+        fallback: 'no',
+      ),
+      Param('limit', 'Most passages of the text to mark', type: 'integer', fallback: 20),
+    ],
+    _marks,
+    showMarks,
   ),
   Command(
     'syntax',

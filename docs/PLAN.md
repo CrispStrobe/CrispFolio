@@ -60,13 +60,11 @@ Open tasks only.
     letters that stay as they are, and each says where it comes from. Models and measurements are in
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
-    - **FD-1, from the texts we have** (active, `claude/amazing-darwin-j4gmep`): learn from installed
-      texts with marks which form goes with which letters, by the word before. Add the marks, keep
-      those that are there, list the other readings, and mark what is doubtful or unknown. In
-      `folio_core`, with a command for the command line and assistants. Done when removing the added
-      marks always gives back the input, and words right are measured on works not learnt from.
-    - **FD-2, from an edition** (after FD-1): a passage found by `folio quote` takes the marks of that
-      edition and names it. Only this way are there cantillation and signs of recitation.
+    - **FD-1, from the texts we have** (done): `folio marks`, for assistants `add_marks`. Results on
+      works not learnt from are in [DESIGN.md](DESIGN.md#points-and-accents). Open: Hebrew words
+      behind a prefix such as "and" or "the" that were seen only without it, or the other way round.
+    - **FD-2, from an edition** (done): words that stand in an installed text with the same letters
+      take its marks, and the answer names the place. Open: quotations in another spelling.
     - **FD-3, with models** (after `DIA-02` and `DIA-03`): Ichkil for Arabic and Nakdimon for modern
       Hebrew, through CrispEmbed on computers and Android. The same GGUF files in Dart for browsers,
       with the same results. Words that FD-1 knows for certain stay as they are.

@@ -253,6 +253,47 @@ words[0].lemma;    // בית
 - Abbreviations written with `"` or `״` inside are two words in our texts, so the model does not
   recognise them.
 
+## Points and accents
+
+`Marker` in `folio_core` learns from passages with marks which readings a bare word has, and how
+often each stands after and before which word. From that it chooses.
+
+- Only marks that belong to a word are added. Hebrew accents, meteg and the signs of recitation
+  follow a tradition, so only an edition can give them. In a text they are left alone.
+- Four words or more that stand in an installed text with the same letters take their marks from
+  there, and the answer names the place (`quotedIn`). The longest stretch wins. Words so common
+  that they could stand together by chance do not count, and a word that is marked differently at
+  several such places is left to the readings. Only from an edition, and only when asked for,
+  come Hebrew accents and signs of recitation (`--accents=yes`).
+- Letters stay as they are: without the added marks, the text is what it was. Marks that are
+  there stay too, and only readings that agree with them count.
+- A passage teaches only if it is marked throughout. A word without points in a pointed Hebrew
+  text teaches nothing: it is one that is not read as written.
+- The share of a reading leaves something for one that was never seen: half a time of all the
+  times the word was seen. Below 90 % it is called doubtful.
+- A Greek acute on the last syllable turns grave before another word. Whether it does not, as
+  before enclitics, is learnt too.
+- Arabic readings that differ only in signs for "no vowel" are one.
+
+Measured with `folio_tools/tool/marks.dart` on works or books that were not learnt from. A word
+is right if all its marks are:
+
+| Learnt from | Tested on | Right | Never seen | Sure | of these right |
+|---|---|---|---|---|---|
+| `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 68.8 % | 14.4 % | 43 % | 96.6 % |
+| `vandyck` without Luke | Luke (14,827 words) | 81.8 % | 6.5 % | 59 % | 98.2 % |
+| 17 works, 970,000 words | Plato, Gorgias (27,371 words) | 92.2 % | 5.8 % | 79 % | 98.4 % |
+| the same | Lysias 1 and 12, an author not among them (7,258 words) | 92.4 % | 5.4 % | 82 % | 99.1 % |
+
+- The Arabic figure is for a Bible translation learnt from itself. Other prose will be worse. With
+  `vandyck` alone, only 44 % of the words of the Qur'an come out right, and 74 % of those called
+  sure, partly because it is spelled and marked in another way. So "sure" holds for texts like
+  those that were learnt from.
+- Learning a million words takes 5 seconds, and the program then takes 600 MB. One that stays open
+  learns only once. It stops at three million words and says how many texts were not used.
+- A model for words that were never seen, and for the choice between readings, is the next step:
+  [docs/PLAN.md](PLAN.md), task 22.
+
 ## Aids for a text
 
 `aidsFor` lists what the catalogue and the models have for the language of a text and the
