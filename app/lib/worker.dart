@@ -10,6 +10,7 @@ import 'package:web/web.dart';
 
 import 'data/jobs_web.dart';
 import 'data/storage.dart' as files;
+import 'data/storage_web.dart' show transferables;
 
 Future<void> main() async {
   final scope = globalContext as DedicatedWorkerGlobalScope;
@@ -18,8 +19,16 @@ Future<void> main() async {
   var last = Future<void>.value();
 
   Future<void> work(int id, String kind, List<JSAny?> given) async {
-    void say(String what, JSAny? news) =>
-        scope.postMessage([id.toJS, what.toJS, news].toJS as JSAny);
+    void say(String what, JSAny? news) {
+      final message = [id.toJS, what.toJS, news].toJS as JSAny;
+      final list = transferables(news);
+      if (list.length > 0) {
+        scope.postMessage(message, list);
+      } else {
+        scope.postMessage(message);
+      }
+    }
+
     if (stopped.remove(id)) return;
     try {
       final result = await (await jobs).run(kind, given, (news) {

@@ -9,7 +9,7 @@ import 'package:http/http.dart' as http;
 
 import 'build.dart';
 import 'storage.dart';
-import 'storage_web.dart' show exactly;
+import 'storage_web.dart' show ChunkedStorage, ChunkedWriter, exactly, idbChunkSize;
 
 /// The long work of the app in browsers. It is done by a worker (see
 /// worker.dart), or by the page itself where that is not possible. What goes in
@@ -17,11 +17,27 @@ import 'storage_web.dart' show exactly;
 class Jobs {
   Jobs(this._storage);
 
+  static const _maxEngines = 2;
+
   final Storage _storage;
   final _engines = <String, Object>{};
 
   /// Between 'learn' and 'finish'.
   TranslationLinks? _links;
+
+  Future<T> _engine<T extends Object>(String key, Future<T> Function() load) async {
+    final existing = _engines.remove(key);
+    if (existing is T) {
+      _engines[key] = existing;
+      return existing;
+    }
+    while (_engines.length >= _maxEngines) {
+      _engines.remove(_engines.keys.first);
+    }
+    final created = await load();
+    _engines[key] = created;
+    return created;
+  }
 
   /// Does the work of the given [kind]. [tell] hears of progress and of parts of
   /// the result; it throws if the work is no longer wanted.
@@ -64,10 +80,11 @@ class Jobs {
         }
         return null;
       case 'finish':
-        final links = _links!
-          ..finish(linkModels.firstWhere((m) => m.id == text(0)), [
-            for (final j in given.skip(1)) (j as JSFloat32Array).toDart,
-          ]);
+        final links = _links!;
+        _links = null;
+        links.finish(linkModels.firstWhere((m) => m.id == text(0)), [
+          for (final j in given.skip(1)) (j as JSFloat32Array).toDart,
+        ]);
         return exactly(links.pack);
       case 'add':
         return exactly(
@@ -107,13 +124,13 @@ class Jobs {
           ]),
         );
       case 'translate':
-        final engine = _engines[text(0)] ??= DartTranslator.ofFile(
-          await _read(text(0)),
-          fast: true,
-          beams: 2,
+        final id = text(0);
+        final engine = await _engine<Translator>(
+          'translate:$id',
+          () async => DartTranslator.ofFile(await _read(id), fast: true, beams: 2),
         );
         final target = (given[1] as JSString?)?.toDart;
-        await for (final r in (engine as Translator).translate(texts(2), target: target)) {
+        await for (final r in engine.translate(texts(2), target: target)) {
           tell(
             jsonEncode([
               r.text,
@@ -123,8 +140,12 @@ class Jobs {
         }
         return null;
       case 'encode':
-        final engine = _engines[text(0)] ??= DartEncoder.ofFile(await _read(text(0)));
-        await (engine as Encoder).encode(texts(1)).forEach((d) => tell(d.toJS));
+        final id = text(0);
+        final engine = await _engine<Encoder>(
+          'encode:$id',
+          () async => DartEncoder.ofFile(await _read(id)),
+        );
+        await engine.encode(texts(1)).forEach((d) => tell(d.toJS));
         return null;
       default:
         throw ArgumentError.value(kind);
@@ -173,14 +194,30 @@ class Jobs {
       await _storage.read(_name(id)) ?? (throw UserError('The model is not on this device'));
 
   Future<JSAny?> _model(String id, void Function(double) tell) async {
-    final client = http.Client(), memory = _Memory();
+    final model = allModels.firstWhere((m) => m.id == id);
+    final client = http.Client();
+    final storage = _storage;
+    if (storage is ChunkedStorage) {
+      final writer = await storage.startWrite(_name(id));
+      final workshop = _ChunkedWorkshop(writer, idbChunkSize);
+      try {
+        await downloadModel(model, client, workshop, onProgress: tell);
+        await workshop.finish();
+      } catch (_) {
+        await writer.abort();
+        rethrow;
+      } finally {
+        client.close();
+      }
+      return null;
+    }
+    final memory = _Memory();
     try {
-      final model = allModels.firstWhere((m) => m.id == id);
       await downloadModel(model, client, memory, onProgress: tell);
     } finally {
       client.close();
     }
-    await _storage.write(_name(id), memory.bytes.takeBytes());
+    await storage.write(_name(id), memory.bytes.takeBytes());
     return null;
   }
 }
@@ -211,4 +248,39 @@ class _Memory implements ModelWorkshop {
 
   @override
   Future<void> write(Uint8List part) async => bytes.add(Uint8List.fromList(part));
+}
+
+/// Buffers incoming model bytes up to [_chunkSize] and flushes each chunk
+/// directly to IndexedDB, keeping peak RAM bounded to ~1 chunk.
+class _ChunkedWorkshop implements ModelWorkshop {
+  _ChunkedWorkshop(this._writer, this._chunkSize);
+
+  final ChunkedWriter _writer;
+  final int _chunkSize;
+  final _buffer = BytesBuilder(copy: false);
+
+  @override
+  Future<ReadPart> keep(Stream<List<int>> weights) =>
+      throw UnsupportedError('Models are not converted in browsers');
+
+  @override
+  Future<void> write(Uint8List part) async {
+    var offset = 0;
+    while (offset < part.length) {
+      final space = _chunkSize - _buffer.length;
+      final take = part.length - offset < space ? part.length - offset : space;
+      _buffer.add(Uint8List.fromList(Uint8List.sublistView(part, offset, offset + take)));
+      offset += take;
+      if (_buffer.length == _chunkSize) {
+        await _writer.writeChunk(_buffer.takeBytes());
+      }
+    }
+  }
+
+  Future<void> finish() async {
+    if (_buffer.isNotEmpty) {
+      await _writer.writeChunk(_buffer.takeBytes());
+    }
+    await _writer.finish();
+  }
 }

@@ -88,13 +88,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **IMP-12, Scoped localisation and pluralisation**: replace global mutable `appLanguage` and
       the full-Element-tree rebuild walk in `app/lib/main.dart` with an `InheritedWidget` /
       `LocalizationsDelegate` and proper pluralisation helpers.
-    - **IMP-15, Web worker memory, streaming model storage, and crash recovery** (claimed): stream
-      100 MB chunks directly into IndexedDB during browser model downloads instead of buffering ~3x
-      RAM (`jobs_web.dart`, `storage_web.dart`), guard missing chunks in `_DatabaseStorage.read`,
-      clear `Jobs._links` after `finish`, bound/evict `Jobs._engines`, respawn crashed workers in
-      `Desk` (`office_web.dart`), and use transferable `ArrayBuffer` lists in `postMessage`.
-    - **IMP-17, Bookmarks and notes JSON backup and restore**: add JSON export and merge-safe
-      import for marks, notes, and reading places in `app/lib/data/mark.dart` and
+    - **IMP-17, Bookmarks and notes JSON backup and restore** (claimed): add JSON export and
+      merge-safe import for marks, notes, and reading places in `app/lib/data/mark.dart` and
       `app/lib/pages/marks_page.dart` alongside Markdown export.
     - **IMP-18, Desktop and web keyboard shortcuts**: add `Shortcuts`/`Actions` bindings across the
       app (`Ctrl/Cmd+K` for search/go-to, `Alt+Left`/`Alt+Right` for reader jump history,

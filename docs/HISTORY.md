@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-15, Web worker memory, streaming model storage, and crash recovery**: streamed 100 MB model
+  chunks directly into IndexedDB via `ChunkedStorage`/`_ChunkedWorkshop` (`storage_web.dart`,
+  `jobs_web.dart`) instead of buffering ~3x RAM; guarded missing chunks and wired `onerror` in
+  `_DatabaseStorage`; cleared `Jobs._links` after `finish` and bounded `Jobs._engines` LRU;
+  respawned crashed workers lazily in `Desk` (`office_web.dart`); transferred owned `ArrayBuffer`s
+  zero-copy in `worker.dart`, `office_web.dart`, and `build_web.dart`.
 - **IMP-14, Storage write serialisation, URL/entity safety, and export escaping**: serialised
   per-key writes/deletes with unique temp files in `_FolderStorage` (`storage_io.dart`) and
   persisted text size on `onChangeEnd` via `Shelf.previewTextSize`; encoded individual path

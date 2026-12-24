@@ -37,11 +37,16 @@ void Function(JSAny?) _share(void Function(double) onProgress) =>
 /// Links the words of a translation to its source and gives the new pack.
 Future<Uint8List> linkWords(LinkJob job, void Function(double done) onProgress) =>
     _beside((desk) async {
-      final pack = await desk.run('link', [
-        job.source.toJS,
-        job.translation.toJS,
-        for (final (a, b) in job.helpers) ...[a.toJS, b.toJS],
-      ], tell: _share(onProgress));
+      final pack = await desk.run(
+        'link',
+        [
+          job.source.toJS,
+          job.translation.toJS,
+          for (final (a, b) in job.helpers) ...[a.toJS, b.toJS],
+        ],
+        tell: _share(onProgress),
+        transfer: true,
+      );
       return (pack as JSUint8Array).toDart;
     });
 
@@ -50,7 +55,7 @@ Future<Uint8List> addTo(TextJob job) => _beside((desk) async {
     job.add.index.toJS,
     job.text.toJS,
     for (final s in job.sources) s.toJS,
-  ]);
+  ], transfer: true);
   return (pack as JSUint8Array).toDart;
 });
 
@@ -137,11 +142,16 @@ class _BrowserModels implements ModelStore {
   @override
   Future<Uint8List> link(LinkJob job, WordLinkModel model, void Function(double done) onProgress) =>
       _beside((desk) async {
-        final pairs = await desk.run('learn', [
-          job.source.toJS,
-          job.translation.toJS,
-          for (final (a, b) in job.helpers) ...[a.toJS, b.toJS],
-        ], tell: _share((done) => onProgress(done * learningShare)));
+        final pairs = await desk.run(
+          'learn',
+          [
+            job.source.toJS,
+            job.translation.toJS,
+            for (final (a, b) in job.helpers) ...[a.toJS, b.toJS],
+          ],
+          tell: _share((done) => onProgress(done * learningShare)),
+          transfer: true,
+        );
         final all = [for (final p in (pairs as JSArray<JSAny?>).toDart) p as JSString];
         // Reading the model takes as long as some dozen sentences.
         final most = (all.length / 50).ceil(), count = most < spareWorkers ? most : spareWorkers;
@@ -161,7 +171,7 @@ class _BrowserModels implements ModelStore {
               }
             }, _storage),
         ]);
-        final pack = await desk.run('finish', [model.id.toJS, ...judged]);
+        final pack = await desk.run('finish', [model.id.toJS, ...judged], transfer: true);
         return (pack as JSUint8Array).toDart;
       }, _storage);
 }
