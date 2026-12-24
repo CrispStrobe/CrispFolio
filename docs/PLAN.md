@@ -71,7 +71,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       The models that exist fail on the Bible: 58 % of the words right, where the texts we
       have give 66 %.
 23. **Codebase improvements** (one lane at a time, each a branch of its own, merged to `main`):
-    - **IMP-08, Decompose `Shelf` and stop rebuild storms**: split `app/lib/data/shelf.dart` into
+    - **IMP-08, Decompose `Shelf` and stop rebuild storms** (claimed): split `app/lib/data/shelf.dart` into
       focused notifiers (library, settings, marks, per-task progress `ValueNotifier`s) so
       background progress ticks do not rebuild `MaterialApp` and every page.
     - **IMP-09, Secure API key storage and debounced settings**: keep service API keys in platform
