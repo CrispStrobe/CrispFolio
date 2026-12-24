@@ -119,3 +119,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **IMP-19, Web deep linking and URL routing**: wire URL state into `FolioApp`
       (`#/read/<id>/<ref>`, `#/search?q=...`, tab selection) so web passages can be bookmarked or
       shared and browser Back/Forward works cleanly.
+    - **IMP-20, Corrections to IMP-03, IMP-05 and IMP-06** (claimed): one native engine for each
+      model instead of a new one for every search, and its memory given back when it is idle or the
+      model is removed; one row of attempts for a download, not attempts within attempts (128
+      requests and 35 s before "no network"); no progress counted twice; a half-loaded model only
+      continued from the same address; no outdated pack in the cache after a text is replaced.
