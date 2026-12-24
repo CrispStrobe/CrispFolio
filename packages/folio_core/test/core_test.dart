@@ -266,6 +266,41 @@ void main() {
       }
     });
 
+    test('random malformed queries only throw FormatException and valid ones run safely', () {
+      const tokens = [
+        'a',
+        'λογος',
+        '"',
+        '-',
+        'NEAR/3',
+        'NEAR/0',
+        '..2',
+        'lemma:',
+        'text=',
+        'morph:',
+        '|',
+        '&',
+        '*',
+        '?',
+        '~',
+        '~1',
+        '~2',
+        ' ',
+      ];
+      final rng = Random(42);
+      for (var i = 0; i < 300; i++) {
+        final len = rng.nextInt(7) + 1;
+        final src = [
+          for (var j = 0; j < len; j++) tokens[rng.nextInt(tokens.length)],
+        ].join(rng.nextBool() ? ' ' : '');
+        try {
+          Query.parse(src).run(p);
+        } on FormatException {
+          // Expected for invalid query syntax.
+        }
+      }
+    });
+
     test('words split into parts match whole or in part', () {
       final b = PackBuilder(info('hbo'))..passage('GEN.1.1');
       b.token('בְּ', after: '');

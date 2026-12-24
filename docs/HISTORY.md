@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-21, Importer and query hardening with corrupt-input tests**: added checksum verification
+  (`verify: true`) and `FormatException` wrapping for decompression/XML errors plus binary bounds
+  and Unicode scalar checks across `dictionary.dart`, `sword.dart`, `docx.dart`, `documents.dart`,
+  `tei.dart`, and `tustep_file.dart`, along with `corrupt_input_test.dart` and randomized
+  `Query.parse` fuzz tests.
 - **IMP-18, Desktop and web keyboard shortcuts**: added `Shortcuts`/`Actions` bindings in
   `HomePage` (`Ctrl/Cmd+K` for Search, `Alt+1`–`5` for tabs) and `ReaderPage` (`Ctrl/Cmd+K` for
   Go-to, `Ctrl/Cmd+F` for in-text search, `Ctrl/Cmd+B` to toggle bookmark, `Alt+Left`/`Alt+Right`

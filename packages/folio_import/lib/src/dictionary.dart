@@ -43,7 +43,11 @@ String _line(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
       final n = name.toLowerCase();
       if (n.endsWith('.$ending')) return bytes;
       if (n.endsWith('.$ending.gz') || n.endsWith('.$ending.dz')) {
-        return GZipDecoder().decodeBytes(bytes);
+        try {
+          return GZipDecoder().decodeBytes(bytes, verify: true);
+        } on Object {
+          throw const FormatException('This file is damaged: it cannot be unpacked');
+        }
       }
     }
     return null;
@@ -70,7 +74,7 @@ String _line(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
     (info) {
       final out = _Articles(info);
       for (final (word, from, size) in words) {
-        if (from + size > articles.length) {
+        if (from < 0 || size < 0 || from > articles.length || size > articles.length - from) {
           out.result.warn('entry outside of the file left out');
           continue;
         }
@@ -122,8 +126,10 @@ Iterable<String> _fields(Uint8List bytes, String same) sync* {
     if (kind == kind.toUpperCase()) {
       if (!last) {
         if (at + 4 > bytes.length) return;
-        end = at + 4 + ByteData.sublistView(bytes, at).getUint32(0);
+        final length = ByteData.sublistView(bytes, at).getUint32(0);
         at += 4;
+        if (length > bytes.length - at) return;
+        end = at + length;
       }
     } else if (!last) {
       final zero = bytes.indexOf(0, at);

@@ -16,7 +16,7 @@ const _main = 'word/document.xml';
   final blocks = [for (final (_, b, _) in _paragraphs(archive, _document(archive))) b];
   final about = <String, String>{};
   if (partOf(archive, 'docProps/core.xml') case final core?) {
-    for (final e in XmlDocument.parse(core).descendantElements) {
+    for (final e in parseXml(core, 'This is not a Word document').descendantElements) {
       final value = e.innerText.trim();
       if (value.isEmpty) continue;
       switch (e.localName) {
@@ -28,15 +28,16 @@ const _main = 'word/document.xml';
   return ((info) => importBlocks(blocks, info), about);
 }
 
-XmlDocument _document(Archive archive) => XmlDocument.parse(
+XmlDocument _document(Archive archive) => parseXml(
   partOf(archive, _main) ?? (throw const FormatException('This is not a Word document')),
+  'This is not a Word document',
 );
 
 /// The paragraphs of [document] in their order, what they say, and their notes.
 List<(XmlElement, Block, List<_NoteMark>)> _paragraphs(Archive archive, XmlDocument document) {
   final headings = <String, int>{};
   if (partOf(archive, 'word/styles.xml') case final styles?) {
-    for (final s in elementsNamed(XmlDocument.parse(styles), 'style')) {
+    for (final s in elementsNamed(parseXml(styles, 'This is not a Word document'), 'style')) {
       final name = _value(elementsNamed(s, 'name').firstOrNull)?.toLowerCase() ?? '';
       final level = RegExp(r'^heading (\d)$').firstMatch(name)?[1];
       final id = attributeOf(s, 'styleId');
@@ -48,7 +49,7 @@ List<(XmlElement, Block, List<_NoteMark>)> _paragraphs(Archive archive, XmlDocum
     final part = partOf(archive, 'word/${kind}s.xml');
     return {
       if (part != null)
-        for (final n in elementsNamed(XmlDocument.parse(part), kind))
+        for (final n in elementsNamed(parseXml(part, 'This is not a Word document'), kind))
           if (attributeOf(n, 'type') == null)
             attributeOf(n, 'id') ?? '': [
               for (final p in elementsNamed(n, 'p')) _paragraph(p, const {}, const {}).$1,

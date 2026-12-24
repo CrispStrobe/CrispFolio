@@ -14,7 +14,11 @@ Map<String, String> parseEntities(String source, {bool hexWithoutX = false}) {
   for (final m in RegExp(r'<!ENTITY\s+(\S+)\s+"([^"]*)"').allMatches(source)) {
     out[m[1]!] = m[2]!.replaceAllMapped(RegExp(r'&#(x?)([0-9A-Fa-f]+);'), (r) {
       final hex = r[1]!.isNotEmpty || hexWithoutX;
-      return String.fromCharCode(int.parse(r[2]!, radix: hex ? 16 : 10));
+      final code = int.tryParse(r[2]!, radix: hex ? 16 : 10);
+      if (code == null || code < 0 || code > 0x10FFFF || (code >= 0xD800 && code <= 0xDFFF)) {
+        return r[0]!;
+      }
+      return String.fromCharCode(code);
     });
   }
   return out;
@@ -52,7 +56,12 @@ ImportResult importTei(
   bool cited = false,
 }) {
   final result = ImportResult(PackBuilder(info));
-  final document = _parse(source, result, entities);
+  final XmlDocument document;
+  try {
+    document = _parse(source, result, entities);
+  } on XmlException catch (e) {
+    throw FormatException('Malformed TEI XML: ${e.message}');
+  }
   final texts = document.descendantElements.where((e) => e.localName == 'text');
   final outer = [
     for (final t in texts)

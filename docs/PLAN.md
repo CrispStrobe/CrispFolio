@@ -79,19 +79,16 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       and debounce keystroke writes in `ServiceSettings`.
     - **IMP-10, Cancellable background jobs**: add cooperative cancellation for pack downloads,
       model downloads, word linking and analysis in `build_io.dart`, `build_web.dart` and the app UI.
-    - **IMP-11, Modularise `services`, `export` and `ReaderController`**: split provider adapters
-      in `services.dart` and formatters in `export.dart` into cohesive modules; extract
-      `ReaderController` from `app/lib/pages/reader/body.dart` for direct unit testing.
+    - **IMP-11a, Modularise `services.dart` and `export.dart`** (claimed): split provider registry
+      and adapters in `services.dart` and formatters in `export.dart` into cohesive modules.
+    - **IMP-11b, Extract `ReaderController`**: extract `ReaderController` from
+      `app/lib/pages/reader/body.dart` for direct unit testing (after IMP-18).
     - **IMP-12, Scoped localisation and pluralisation**: replace global mutable `appLanguage` and
       the full-Element-tree rebuild walk in `app/lib/main.dart` with an `InheritedWidget` /
       `LocalizationsDelegate` and proper pluralisation helpers.
     - **IMP-19, Web deep linking and URL routing** (claimed): wire URL state into `FolioApp`
       (`#/read/<id>/<ref>`, `#/search?q=...`, tab selection) so web passages can be bookmarked or
       shared and browser Back/Forward works cleanly.
-    - **IMP-21, Importer and query hardening with corrupt-input tests** (claimed): convert raw
-      decompression/archive/XML exceptions into `FormatException` and bounds-check binary offsets
-      across `dictionary.dart` (StarDict), `sword.dart`, `docx.dart`, `documents.dart` (EPUB),
-      `tei.dart`, and `tustep.dart`, plus corrupt-input and query fuzz tests.
     - **IMP-22, Hebrew prefixes by rule** (claimed): of the words that FD-1 now marks through their
       prefix only 26 % are right on the test books, though they are shown with a share of 50 to 67 %.
       Vowels of the prefixes by the rules of grammar instead of by words that begin with the same
