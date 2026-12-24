@@ -81,9 +81,9 @@ Open tasks only.
       Open: a switch for Arabic case endings.
     - **FD-5, whole texts** (done): the export writes the marks on demand and says where they come
       from (`folio export --marks`), and the transliteration of Arabic has its vowels.
-    - **FD-6, our own models** (after `DIA-04` to `DIA-06`): Biblical and rabbinic Hebrew and Greek.
-      The models that exist fail on the Bible: 58 % of the words right, where the texts we
-      have give 72 %. A model of ours should decide a doubtful word only where it is surer than the
-      texts: with that rule, the first one brought 77.8 to 80.7 % on the books for choosing
-      settings, where the texts alone have 78.2 %. For Ichkil the rule is worse (85.6 instead of
-      87.9 %), so each model needs its own.
+    - **FD-6, our own models**: Biblical and rabbinic Hebrew is trained (`DIA-06`): on the test books of
+      the Bible 76.0 % of the words are right with it, 72.0 % from the texts alone, 58 % with
+      Nakdimon. It decides a doubtful word only where it is surer than the texts (`MarkModel.surer`);
+      on the books for tuning that gave 81.1 instead of 78.6 %. For Ichkil the rule is worse (85.6
+      instead of 87.9 %), so each model has its own. Open: publish it and add it to `markModels`
+      for `hbo`; Greek (`DIA-05`).
