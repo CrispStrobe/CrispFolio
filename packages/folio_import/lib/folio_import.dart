@@ -7,7 +7,9 @@ export 'src/beta_code.dart';
 export 'src/catalogue.dart';
 export 'src/describe.dart';
 export 'src/dictionary.dart';
-export 'src/documents.dart';
+export 'src/documents.dart'
+    hide PlacedBlock, attributeOf, elementsNamed, openArchive, partOf, placeBlocks, tidyText;
+export 'src/docx.dart';
 export 'src/collections.dart';
 export 'src/conllu.dart';
 export 'src/diorisis.dart';

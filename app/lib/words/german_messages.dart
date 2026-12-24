@@ -185,6 +185,7 @@ const germanMessages = {
   'This file is damaged: it cannot be unpacked':
       'Diese Datei ist beschädigt: sie lässt sich nicht entpacken',
   'This is not a Word document': 'Das ist kein Word-Dokument',
+  '"{0}" was not made from this document': '„{0}“ stammt nicht aus diesem Dokument',
   'This is not an EPUB': 'Das ist kein EPUB',
   'Line {0} is not a JSON object': 'Zeile {0} ist kein JSON-Objekt',
   'The first line must name the columns: ref, text, note, or languages such as la and de':

@@ -54,8 +54,9 @@ class WordAligner {
         _backward.collect(p, _forward.posterior);
         if (p % 64 == 0) yield done / total;
       }
-      _forward.maximise();
-      _backward.maximise();
+      final last = round + 1 == _plainRounds + rounds;
+      _forward.maximise(careful: last);
+      _backward.maximise(careful: last);
     }
   }
 
@@ -137,7 +138,7 @@ class _Direction {
   final Float64List _none, _noneCount;
 
   static const _reach = 60;
-  static const _noneShare = 0.1;
+  static const _noneShare = 0.05;
   final _jump = Float64List(2 * _reach + 1);
   final _jumpCount = Float64List(2 * _reach + 1);
 
@@ -355,17 +356,23 @@ class _Direction {
     }
   }
 
-  static const _smooth = 0.01;
+  static const _smooth = 0.01, _doubt = 0.1;
 
-  void maximise() {
+  /// Learns from what was counted. A [careful] look trusts pairs that were
+  /// counted once or less much less than their share (variational Bayes, Riley
+  /// and Gildea 2012). Otherwise frequent small words draw rare ones to them.
+  void maximise({required bool careful}) {
     for (var w = 0; w + 1 < _starts.length; w++) {
       final from = _starts[w], to = _starts[w + 1];
       var sum = 0.0;
       for (var c = from; c < to; c++) {
         sum += _tableCount[c] + _smooth;
       }
+      final all = careful ? _discounted(sum + (_doubt - _smooth) * (to - from)) : sum;
       for (var c = from; c < to; c++) {
-        _table[c] = (_tableCount[c] + _smooth) / sum;
+        _table[c] = careful
+            ? _discounted(_tableCount[c] + _doubt) / all
+            : (_tableCount[c] + _smooth) / all;
         _tableCount[c] = 0;
       }
     }
@@ -386,4 +393,15 @@ class _Direction {
       _learnt = 0;
     }
   }
+}
+
+/// `exp(digamma(x))`: near `x - 0.5` for large numbers, and next to nothing for
+/// those far below 1.
+double _discounted(double x) {
+  var sum = 0.0;
+  for (; x < 6; x++) {
+    sum -= 1 / x;
+  }
+  final f = 1 / (x * x);
+  return math.exp(sum + math.log(x) - 0.5 / x - f * (1 / 12 - f * (1 / 120 - f / 252)));
 }

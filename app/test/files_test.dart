@@ -27,6 +27,13 @@ class _Files extends FileSelectorPlatform {
   }) async => picked;
 
   @override
+  Future<XFile?> openFile({
+    List<XTypeGroup>? acceptedTypeGroups,
+    String? initialDirectory,
+    String? confirmButtonText,
+  }) async => picked.firstOrNull;
+
+  @override
   Future<FileSaveLocation?> getSaveLocation({
     List<XTypeGroup>? acceptedTypeGroups,
     SaveDialogOptions options = const SaveDialogOptions(),
@@ -117,6 +124,47 @@ void main() {
     await tester.pumpAndSettle();
     final saved = File('${folder.path}/title-of-t.csv').readAsStringSync();
     expect(saved, contains('1,unum,eins,\r\n2,duo,zwei,'));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a translation takes the place of the text in a Word document', (tester) async {
+    final folder = Directory.systemTemp.createTempSync('folio');
+    addTearDown(() => folder.deleteSync(recursive: true));
+    final source = importPlain('unum\n\nduo', info('t', 'la', 'plain'));
+    final shelf = await shelfWith([source, importPlain('eins', info('t-de', 'de', 'plain'))]);
+    await show(tester, shelf, const Size(420, 1000));
+    await open(tester, ExportPage(shelf.packs.firstWhere((p) => p.id == 't')));
+    expect(find.text('Keep the layout of the original'), findsNothing);
+    await tap(tester, 'Title of t-de');
+    final original = exportText(Pack.open(source.pack.build()), 'docx');
+    files.picked = [_file('scan.pdf', '%PDF')];
+    await tap(tester, 'Keep the layout of the original');
+    expect(find.text('In the layout of scan.pdf'), findsOneWidget);
+    expect(find.text('Text and translation'), findsNothing);
+    files.target = folder.path;
+    await tap(tester, 'Save');
+    expect(find.text('This is not a Word document'), findsOneWidget);
+
+    // The title and the credits of this document are not in the text.
+    files.picked = [XFile.fromData(original, name: 't.docx', path: 't.docx')];
+    await tap(tester, 'In the layout of scan.pdf');
+    expect(find.text('This is not a Word document'), findsNothing);
+    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+    await tester.tap(find.text('Save'));
+    for (var i = 0; i < 5; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+      await tester.pump();
+    }
+    debugDefaultTargetPlatformOverride = null;
+    await tester.pumpAndSettle();
+    final (make, _) = readDocx(File('${folder.path}/title-of-t.docx').readAsBytesSync());
+    final saved = Pack.open(make(info('new', 'de', 'plain')).pack.build());
+    expect(saved.passageText(1), 'eins');
+    expect(saved.passageText(2), 'duo');
+    expect(
+      shelf.notices.past.map((n) => n.text).join(),
+      contains('Paragraphs that stay as they were: 3'),
+    );
     expect(tester.takeException(), isNull);
   });
 

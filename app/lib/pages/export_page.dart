@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'package:file_selector/file_selector.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,6 +39,11 @@ class _ExportPageState extends State<ExportPage> {
   bool _working = false;
   final _button = GlobalKey();
 
+  /// The Word document the text comes from, if its layout is to stay.
+  (String, Uint8List)? _original;
+  bool get _canKeepLayout => _format == 'docx' && _beside.length == 1;
+  bool get _keepsLayout => _canKeepLayout && _original != null;
+
   late final _others = [
     for (final p in _shelf.packs)
       if (p.id != widget.info.id && p.references == widget.info.references && _belongs(p)) p,
@@ -47,6 +55,21 @@ class _ExportPageState extends State<ExportPage> {
       _shelf.beside[widget.info.id] == other.id ||
       other.id.startsWith('${widget.info.id}-');
 
+  Future<void> _choose() async {
+    try {
+      final file = await openFile();
+      if (file == null) return;
+      final bytes = await file.readAsBytes();
+      if (!mounted) return;
+      setState(() {
+        _original = (file.name, bytes);
+        _error = null;
+      });
+    } catch (e) {
+      if (mounted) setState(() => _error = explain(e));
+    }
+  }
+
   Future<void> _save() async {
     setState(() {
       _working = true;
@@ -56,18 +79,21 @@ class _ExportPageState extends State<ExportPage> {
       final pack = await _shelf.open(widget.info.id);
       final beside = [for (final id in _beside) await _shelf.open(id)];
       final name = '${idFrom(widget.info.title)}.${exportFormats[_format]!.$2}';
-      final bytes = exportText(
-        pack,
-        _format,
-        beside: beside,
-        layout: _layout,
-        sentences: _sentences,
-      );
+      final into = _keepsLayout ? exportInto(_original!.$2, pack, beside.single) : null;
+      final bytes =
+          into?.file ??
+          exportText(pack, _format, beside: beside, layout: _layout, sentences: _sentences);
+      final left = into == null ? 0 : into.missing.length + into.changed.length;
       if (!mounted) return;
       final box = _button.currentContext?.findRenderObject() as RenderBox?;
       final from = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
       if (await saveFile(name, bytes, from: from)) {
-        _shelf.notices.say(tr('{0} is ready', [name]));
+        _shelf.notices.say(
+          [
+            tr('{0} is ready', [name]),
+            if (left > 0) tr('Paragraphs that stay as they were: {0}', [left]),
+          ].join('. '),
+        );
       }
     } catch (e) {
       if (mounted) {
@@ -106,7 +132,36 @@ class _ExportPageState extends State<ExportPage> {
           subtitle: Text(p.licence.name),
           onChanged: (on) => setState(() => on! ? _beside.add(p.id) : _beside.remove(p.id)),
         ),
-      if (const {'docx', 'html', 'markdown', 'text'}.contains(_format)) ...[
+      if (_canKeepLayout)
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.description_outlined),
+          title: Text(
+            _original == null
+                ? tr('Keep the layout of the original')
+                : tr('In the layout of {0}', [_original!.$1]),
+          ),
+          subtitle: Text(
+            _original == null
+                ? tr(
+                    'Choose the Word document this text comes from. '
+                    'The translation takes the place of its text.',
+                  )
+                : tr(
+                    'Styles, tables, pictures and notes stay. Bold and italic words within a '
+                    'paragraph stay only if the words of both texts are linked.',
+                  ),
+          ),
+          trailing: _original == null
+              ? null
+              : IconButton(
+                  icon: const Icon(Icons.close),
+                  tooltip: tr('Do not use this document'),
+                  onPressed: () => setState(() => _original = null),
+                ),
+          onTap: _choose,
+        ),
+      if (!_keepsLayout && const {'docx', 'html', 'markdown', 'text'}.contains(_format)) ...[
         const SizedBox(height: 16),
         DropdownButtonFormField<ExportLayout>(
           initialValue: _layout,
@@ -119,7 +174,7 @@ class _ExportPageState extends State<ExportPage> {
           onChanged: (v) => setState(() => _layout = v!),
         ),
       ],
-      if (_beside.length == 1 && _format != 'tei')
+      if (_beside.length == 1 && _format != 'tei' && !_keepsLayout)
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           value: _sentences,

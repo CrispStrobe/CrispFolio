@@ -262,6 +262,33 @@ void main() {
       expect(await import(['--id=own3', '--licence=CC0-1.0']), 2);
       expect(shelf.packs, hasLength(1));
     });
+
+    test('puts a translation into the document it was made from', () async {
+      final folder = Directory.systemTemp.createTempSync('folio');
+      addTearDown(() => folder.deleteSync(recursive: true));
+      final shelf = FolderLibrary(Directory('${folder.path}/lib'));
+      final text = importPlain('unum duo', info('la', 'la', 'plain'));
+      final document = File('${folder.path}/a.docx')
+        ..writeAsBytesSync(exportText(open(text), 'docx'));
+      final filled = File('${folder.path}/b.docx');
+      Future<int> folio(List<String> arguments) => runCli(arguments, library: shelf);
+      expect(await folio(['import', document.path, '--id=la', '--language=la']), 0);
+      final la = await shelf.open('la'), one = la.refs[1];
+      final german = PackBuilder(info('de', 'de', 'plain'));
+      addPassage(german, one, 'eins zwei');
+      await shelf.store(german.build());
+      final into = ['export', 'la', '--into=${document.path}'];
+      expect(await folio([...into, '--with=de']), 2);
+      expect(await folio([...into, '--out=${filled.path}']), 2);
+      expect(await folio([...into, '--with=de', '--out=${document.path}']), 2);
+      expect(await folio([...into, '--with=de', '--out=${filled.path}', '--by=sentences']), 2);
+      expect(await folio(['export', 'la', '--into=no.docx', '--with=de', '--out=c.docx']), 2);
+      expect(await folio([...into, '--with=de', '--out=${filled.path}']), 0);
+      expect(await folio(['import', filled.path, '--id=new', '--language=de']), 0);
+      final made = await shelf.open('new');
+      expect(made.passageText(0), la.passageText(0));
+      expect(made.passageText(1), 'eins zwei');
+    });
   });
 
   test('texts are aligned, then shown word by word', () async {

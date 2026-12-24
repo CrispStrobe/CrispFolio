@@ -290,6 +290,17 @@ const german = {
   'More translations…': 'Weitere Übersetzungen …',
   'Which text shall stand beside it?': 'Welcher Text soll danebenstehen?',
   'Sentence by sentence': 'Satz für Satz',
+  'Keep the layout of the original': 'Layout des Originals behalten',
+  'In the layout of {0}': 'Im Layout von {0}',
+  'Choose the Word document this text comes from. The translation takes the place of its text.':
+      'Wählen Sie das Word-Dokument, aus dem dieser Text stammt. Die Übersetzung tritt an die '
+      'Stelle seines Textes.',
+  'Styles, tables, pictures and notes stay. Bold and italic words within a paragraph stay only if '
+          'the words of both texts are linked.':
+      'Formatvorlagen, Tabellen, Bilder und Anmerkungen bleiben. Fette und kursive Wörter in einem '
+      'Absatz bleiben nur, wenn die Wörter beider Texte verknüpft sind.',
+  'Do not use this document': 'Dieses Dokument nicht verwenden',
+  'Paragraphs that stay as they were: {0}': 'Unveränderte Absätze: {0}',
   'Sentences that belong together begin on the same line':
       'Sätze, die zusammengehören, beginnen auf derselben Zeile',
   'Show another text beside this one': 'Einen anderen Text danebenstellen',

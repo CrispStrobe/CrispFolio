@@ -1,9 +1,11 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:test/test.dart';
+import 'package:xml/xml.dart';
 
 PackInfo info([String language = 'la']) => PackInfo(
   id: 't',
@@ -68,6 +70,190 @@ void main() {
     ]);
     expect(() => readDocx(zip({'a': 'b'})), throwsFormatException);
     expect(() => readDocx(Uint8List.fromList([1, 2, 3])), throwsFormatException);
+  });
+
+  group('a translation in a Word document', () {
+    const w = 'xmlns:w="w" xmlns:m="m"';
+    String t(String s, [String look = '']) =>
+        '<w:r>${look.isEmpty ? '' : '<w:rPr>$look</w:rPr>'}<w:t xml:space="preserve">$s</w:t></w:r>';
+    String p(String runs) => '<w:p><w:pPr><w:jc w:val="both"/></w:pPr>$runs</w:p>';
+    Uint8List document(String body) => zip({
+      '[Content_Types].xml': '<Types/>',
+      'word/document.xml': '<w:document $w><w:body>$body<w:sectPr/></w:body></w:document>',
+      'word/styles.xml':
+          '<w:styles $w><w:style w:styleId="h"><w:name w:val="heading 1"/></w:style></w:styles>',
+      'word/footnotes.xml':
+          '<w:footnotes $w><w:footnote w:id="2">${p(t('Asin. 495'))}</w:footnote></w:footnotes>',
+      'word/media/a.png': 'picture',
+    });
+    Pack read(Uint8List file) => open(readDocx(file).$1(info()));
+
+    /// The translation, with links to the words of the source, from 1.
+    Pack translated(List<String> refs, List<String> texts, [List<String>? links]) {
+      final pack = PackBuilder(
+        PackInfo(
+          id: 'de',
+          title: 'Deutsch',
+          language: 'de',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'N. N.',
+          source: 'none',
+          references: info().references,
+        ),
+      );
+      for (final (i, r) in refs.indexed) {
+        addPassage(pack, r, texts[i]);
+      }
+      if (links != null) pack.layer(linkLayer(info().id), links);
+      return Pack.open(pack.build());
+    }
+
+    /// The paragraphs of the new document, looks in front of their text.
+    List<String> shown(Uint8List file) {
+      final archive = ZipDecoder().decodeBytes(file);
+      expect(utf8.decode(archive.findFile('word/media/a.png')!.content as List<int>), 'picture');
+      final xml = XmlDocument.parse(
+        utf8.decode(archive.findFile('word/document.xml')!.content as List<int>),
+      );
+      expect(xml.findAllElements('w:body').single.childElements.last.localName, 'sectPr');
+      return [
+        for (final p in xml.findAllElements('w:p'))
+          [
+            for (final e in p.descendantElements)
+              switch (e.localName) {
+                'b' => '*',
+                'hyperlink' => '@',
+                't' => e.innerText,
+                'footnoteReference' => '[note]',
+                'tab' => '[tab]',
+                'drawing' => '[picture]',
+                'instrText' => '[field]',
+                _ => '',
+              },
+          ].join(),
+      ];
+    }
+
+    test('keeps looks, links, notes and pictures at the words they belong to', () {
+      final file = document(
+        p(
+          '${t('Homo ', '<w:lang w:val="la"/>')}${t('homini', '<w:b/>')}'
+          '<w:r><w:footnoteReference w:id="2"/></w:r>${t(' lupus ')}'
+          '<w:hyperlink w:anchor="x">${t('est')}</w:hyperlink>${t('.')}'
+          '<w:del><w:r><w:delText>weg</w:delText></w:r></w:del>'
+          '<w:r><w:drawing/></w:r><w:r><w:tab/></w:r>${t('Finis.')}',
+        ),
+      );
+      final de = translated(['1'], ['Der Mensch ist dem Menschen ein Wolf. Ende.'], [
+        '1',
+        '1',
+        '4',
+        '2',
+        '2',
+        '3',
+        '3',
+        '5',
+      ]);
+      final done = fillDocx(file, read(file), de, credits: ['N. N.']);
+      expect([done.filled, ...done.missing, ...done.changed], [1]);
+      expect(shown(done.file), [
+        'Der Mensch @ist *dem Menschen[note] ein Wolf.[picture][tab]Ende.',
+        'N. N.',
+      ]);
+      final text = read(done.file);
+      expect(text.passageText(0), 'Der Mensch ist dem Menschen ein Wolf. Ende.');
+      expect(text.annotations.single.data['text'], 'Asin. 495');
+    });
+
+    test('without links gives a paragraph the look of most of it', () {
+      final file = document(
+        '${p('${t('Eins ', '<w:b/>')}${t('duo tria quattuor')}<w:r><w:tab/></w:r>${t('quinque')}')}'
+        '<w:tbl><w:tr><w:tc>${p(t('Omnia', '<w:b/>'))}</w:tc></w:tr></w:tbl>${p('')}'
+        '${p('<w:r><w:pict>${p(t('intus'))}</w:pict></w:r>${t('foris')}')}'
+        '${p('${t('Vide ')}<m:oMath><m:r><m:t>a=b</m:t></m:r></m:oMath>${t(' hic')}')}'
+        '${p(t('sine'))}',
+      );
+      final source = read(file);
+      final done = fillDocx(
+        file,
+        source,
+        translated(
+          ['1', '2', '3', '4', '5'],
+          ['Eins zwei drei vier fünf', 'Alles', 'draußen', 'innen', 'Hier siehe a=b dort'],
+        ),
+      );
+      expect(done.missing, ['6']);
+      expect(shown(done.file), [
+        'Eins zwei drei vier[tab]fünf',
+        '*Alles',
+        '',
+        'innendraußen',
+        'innen',
+        'Hier siehe a=b dort',
+        'sine',
+      ]);
+      expect(read(done.file).passageText(4), 'Hier siehe a=b dort');
+    });
+
+    test('divides a passage of the translation that renders several paragraphs', () {
+      String head(String text) => '<w:p><w:pPr><w:pStyle w:val="h"/></w:pPr>${t(text)}</w:p>';
+      final file = document(
+        '${head('Prima')}${p(t('Gallia est omnis divisa.'))}${p(t('Roma in aeternum manet.'))}'
+        '${head('Secunda')}${p(t('Finis.'))}',
+      );
+      final done = fillDocx(
+        file,
+        read(file),
+        translated(
+          ['1.head', '1', '2.head', '2'],
+          ['Eins', '«Gallien ist als Ganzes geteilt.» «Rom bleibt in Ewigkeit! »', 'Zwei', 'Ende.'],
+        ),
+      );
+      expect(shown(done.file), [
+        'Eins',
+        '«Gallien ist als Ganzes geteilt.»',
+        '«Rom bleibt in Ewigkeit! »',
+        'Zwei',
+        'Ende.',
+      ]);
+    });
+
+    test('turns paragraphs whose language runs the other way', () {
+      final file = document(p(t('Pax', '<w:b/><w:lang w:val="la"/>')));
+      final pack = PackBuilder(
+        PackInfo(
+          id: 'ar',
+          title: 'ar',
+          language: 'ar',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'N. N.',
+          source: 'none',
+          references: info().references,
+        ),
+      );
+      addPassage(pack, '1', 'سلام');
+      final done = fillDocx(file, read(file), Pack.open(pack.build()));
+      expect(
+        utf8.decode(
+          ZipDecoder().decodeBytes(done.file).findFile('word/document.xml')!.content as List<int>,
+        ),
+        contains(
+          '<w:pPr><w:bidi w:val="1"/><w:jc w:val="both"/></w:pPr>'
+          '<w:r><w:rPr><w:b/><w:rtl w:val="1"/><w:lang w:bidi="ar"/></w:rPr>',
+        ),
+      );
+    });
+
+    test('says when the document is another one', () {
+      final file = document(p(t('Eins')) + p(t('Zwei')));
+      final source = read(file), de = translated(['1', '2'], ['one', 'two']);
+      final altered = document(p(t('Eins')) + p(t('Drei')) + p(t('Vier')));
+      expect(() => fillDocx(altered, source, de), throwsFormatException);
+      final one = fillDocx(document(p(t('Eins')) + p(t('Zwo'))), source, de);
+      expect([one.filled, ...one.changed], [1, '2']);
+      expect(shown(one.file), ['one', 'Zwo']);
+      expect(() => fillDocx(file, source, translated(['7'], ['x'])), throwsFormatException);
+    });
   });
 
   test('a web page: no menus, and links to notes become notes', () {
