@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
@@ -11,7 +12,8 @@ import 'models.dart';
 /// themselves are short: other works, those of the same author first, or else
 /// Bibles.
 Future<List<TextPair>> alignmentHelpers(Library library, Pack source, Pack translation) async {
-  if (source.tokenCount > 150000) return const [];
+  // Of a whole Bible, a translation of one book meets only that book.
+  if (min(source.tokenCount, translation.tokenCount) > 150000) return const [];
   if (source.info.references != 'bible') {
     final works = <TextPair>[];
     var words = source.tokenCount;
@@ -24,19 +26,33 @@ Future<List<TextPair>> alignmentHelpers(Library library, Pack source, Pack trans
     }
     if (works.isNotEmpty) return works;
   }
-  PackInfo? bible(String language) => library.packs
-      .where(
-        (p) =>
-            p.references == 'bible' &&
-            p.id != source.info.id &&
-            p.id != translation.info.id &&
-            _sameLanguage(p.language, language),
-      )
-      .firstOrNull;
-  final s = bible(source.info.language), t = bible(translation.info.language);
-  if (s == null || t == null) return const [];
-  return [(source: await library.open(s.id), translation: await library.open(t.id))];
+  Iterable<PackInfo> bibles(String language) => library.packs.where(
+    (p) =>
+        p.references == 'bible' &&
+        p.id != source.info.id &&
+        p.id != translation.info.id &&
+        !p.id.endsWith('-machine') &&
+        _sameLanguage(p.language, language),
+  );
+  // Another translation of the same text teaches most.
+  final original = source.info.references == 'bible'
+      ? source
+      : switch (bibles(source.info.language).firstOrNull) {
+          final info? => await library.open(info.id),
+          null => null,
+        };
+  if (original == null) return const [];
+  TextPair? first;
+  for (final info in bibles(translation.info.language).take(_bibles)) {
+    final pair = (source: original, translation: await library.open(info.id));
+    if (linkedByPeople(pair.source, pair.translation)) return [pair];
+    first ??= pair;
+  }
+  return [?first];
 }
+
+/// So many Bibles are opened to find one whose words people have linked.
+const _bibles = 4;
 
 /// More words teach little that is new, and take their time.
 const _enoughWords = 60000;

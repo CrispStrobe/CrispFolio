@@ -19,7 +19,11 @@ typedef WordLink = ({int source, int target, double score});
 class WordAligner {
   /// Learns nothing yet: run [train] first. Numbers of words start at 0 on
   /// both sides.
-  WordAligner(this.pairs, {this.rounds = 4}) {
+  ///
+  /// People may have linked some of the pairs. [given] has their links by the
+  /// number of the pair: for each word of the target the places of its words in
+  /// the source, none where nothing is known.
+  WordAligner(this.pairs, {this.rounds = 4, Map<int, List<List<int>>> given = const {}}) {
     final sources = _count(pairs.map((p) => p.source));
     final targets = _count(pairs.map((p) => p.target));
     _forward = _Direction(
@@ -27,12 +31,14 @@ class WordAligner {
       [for (final p in pairs) p.target],
       sources,
       targets,
+      given,
     );
     _backward = _Direction(
       [for (final p in pairs) p.target],
       [for (final p in pairs) p.source],
       targets,
       sources,
+      const {},
     );
   }
 
@@ -100,7 +106,7 @@ class WordAligner {
 /// The model in which every word of the output follows from a word of the
 /// input, or from none.
 class _Direction {
-  _Direction(this.inputs, this.outputs, int inputWords, this.outputWords)
+  _Direction(this.inputs, this.outputs, int inputWords, this.outputWords, this.given)
     : _none = Float64List(outputWords),
       _noneCount = Float64List(outputWords) {
     _number(inputWords);
@@ -122,6 +128,9 @@ class _Direction {
 
   final List<List<int>> inputs, outputs;
   final int outputWords;
+
+  /// For pairs that people have linked, the inputs behind each output.
+  final Map<int, List<List<int>>> given;
 
   /// Numbers for the pairs of words that ever meet. For passage `p`, word `j`
   /// of the output and `i` of the input, the pair is
@@ -200,6 +209,26 @@ class _Direction {
     if (posterior.length < n * m) posterior = Float64List(n * m * 2);
     if (_posteriorNone.length < m) _posteriorNone = Float64List(m * 2);
     ordered ? _expectOrdered(p, n, m) : _expectPlain(p, n, m);
+    if (given[p] case final links?) _follow(links, n);
+  }
+
+  /// Leaves only what people have linked. Where they gave several words
+  /// together, what was learnt still says which of them it is.
+  void _follow(List<List<int>> links, int n) {
+    for (final (j, places) in links.indexed) {
+      if (places.isEmpty) continue;
+      final row = j * n;
+      var sum = 0.0;
+      for (final i in places) {
+        sum += posterior[row + i] += 1e-6;
+      }
+      final kept = [for (final i in places) posterior[row + i] / sum];
+      posterior.fillRange(row, row + n, 0);
+      for (final (k, i) in places.indexed) {
+        posterior[row + i] = kept[k];
+      }
+      _posteriorNone[j] = 0;
+    }
   }
 
   void _expectPlain(int p, int n, int m) {

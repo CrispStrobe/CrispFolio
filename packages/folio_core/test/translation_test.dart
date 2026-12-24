@@ -216,6 +216,33 @@ void main() {
       ], truth.take(3).expand((l) => l).toList());
     });
 
+    test('learns from the links that people gave another translation', () {
+      // Two words that never stand without each other: only people can tell
+      // which is which.
+      final verses = {for (var i = 1; i <= 5; i++) 'GEN.1.$i': 'a b'};
+      final other = {for (final r in verses.keys) r: 'X Y'};
+      final s = pack(info('s', 'la'), verses);
+      final t = pack(info('t', 'en'), {'GEN.1.1': 'X Y'});
+      List<String> links(Pack helper) {
+        final aligner = TextAligner(s, t, helpers: [(source: s, translation: helper)]);
+        aligner.run().forEach((_) {});
+        return [for (final l in aligner.links) l.replaceAll('?', '')];
+      }
+
+      expect(links(pack(info('h', 'en'), other)), ['1', '2']);
+      final linked = PackBuilder.from(pack(info('h', 'en'), other))
+        ..layer(wordLinkLayer('la'), [
+          for (var i = 0; i < 5; i++) ...['2:b', '1:a'],
+        ]);
+      expect(links(Pack.open(linked.build())), ['2', '1']);
+      // What a program has linked is not taken for true.
+      final guessed = PackBuilder.from(pack(info('h', 'en'), other))
+        ..layer(linkLayer('s'), [
+          for (var i = 0; i < 5; i++) ...['2', '1'],
+        ]);
+      expect(links(Pack.open(guessed.build())), ['1', '2']);
+    });
+
     test('takes the judgement of a model where there is one', () {
       final s = pack(info('s', 'la'), source), t = pack(info('t', 'en'), target);
       final aligner = TextAligner(s, t)..learn().forEach((_) {});

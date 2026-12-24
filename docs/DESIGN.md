@@ -124,10 +124,34 @@ against 82 %. It gives other hints, though, and knows no other language.
   Ugarit's model has seen parts of these texts in its training, and it is not documented what
   PhilBerta has seen, so other texts may do worse. For 183 verses of the New Testament, judged
   by the links of Strong's numbers, PhilBerta helps with English (26 to 22 %), and neither
-  model with Luther (29 %; Ugarit 29 %), where a whole Bible has taught the words already. For
-  Hebrew both are far worse than no model, so they are not offered. Latin with English was
-  only judged by eye. The whole Iliad takes 15 minutes on four cores, a dialogue half a
-  minute; a worker in a browser does about 180 words of both texts in a second.
+  model with Luther (29 %; Ugarit 29 %), where a whole Bible has taught the words already. Those
+  numbers leave out most small words, so the true rates are probably lower, as for Hebrew below.
+  Latin with English was only judged by eye. The whole Iliad takes 15 minutes on four cores, a
+  dialogue half a minute; a worker in a browser does about 180 words of both texts in a second.
+- For Hebrew, `folio_tools/tool/bible_links.dart` compares the links with those people made for
+  all of Young's Literal Translation (github.com/Clear-Bible/Alignments, CC BY 4.0). The Hebrew
+  there has the same words as `wlc`, prefixes apart. Written words are judged, without the English
+  *of*, which people link now to one noun and now to the other. Error rates:
+
+  | | alone | with King James | with the Berean Bible |
+  | --- | --- | --- | --- |
+  | Whole Old Testament | 9.2 % | 9.1 % | |
+  | Ruth and Jonah | 16.5 % | 9.0 % | 11.7 % |
+  | Ecclesiastes | 13.2 % | 7.8 % | 8.7 % |
+  | Haggai and Malachi | 13.3 % | 9.1 % | 9.6 % |
+
+  So a translation of a few books learns from another Bible in its language, best from one whose
+  words people have linked: with Strong's numbers, or with the tables of the Berean Bible. Their
+  links are followed in learning (`WordAligner.given`), but only from the translation to the
+  source. If a Hebrew word is also kept from any other word than its own, `hath` finds no place
+  beside `come`, and King James teaches less than without its numbers (11.1 % for Ruth and Jonah).
+  Judged by Strong's numbers alone, as we did first, the rate seemed to be 47 %.
+- No model is offered for Hebrew. PhilBerta does not know it. Ugarit's needs the text without
+  points (Ruth alone, *of* included: 17 % instead of 36 %, and 21 % without a model). Beside King James it makes
+  Ruth worse if used as for Greek (8.8 to 14.4 %), and a little better if it only fills the gaps
+  (7.3 %).
+- The links people made for the Berean Bible in the same collection are coarser, whole phrases, and
+  in about one verse of a hundred they are shifted (as in Ruth 1:1), so they are not the measure.
 - Reading views: `alignedLines` divides a passage and its translation into sentences that belong
   together, when they are shown and without preparation. It goes by linked words, else by names,
   numbers and lengths. With whole chapters as passages and the verse numbers hidden (Mark, John,
