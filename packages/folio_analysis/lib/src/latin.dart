@@ -48,6 +48,17 @@ int encliticIn(String word) {
 /// The spelling that stands in for the lemma of a word without a rule.
 String latinNorm(String text) => lower(text).replaceAll('v', 'u').replaceAll('j', 'i');
 
+/// Lets the parts that follow see the words without the difference of u and v.
+class LatinNorms implements Component {
+  @override
+  Iterable<void> run(Document document) sync* {
+    document.features = [
+      for (final (i, features) in document.features.indexed)
+        features.withNorm(latinNorm(document.words[i].text)),
+    ];
+  }
+}
+
 /// Corrects the beginnings of sentences around quotes, brackets and dashes.
 class SentenceFixes implements Component {
   @override

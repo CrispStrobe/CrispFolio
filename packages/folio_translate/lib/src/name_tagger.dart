@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:folio_core/folio_core.dart' show compose;
+import 'package:folio_core/folio_core.dart' show compose, nameKindOf;
 
 import 'bert.dart';
 import 'gguf.dart';
@@ -18,7 +18,7 @@ class NameTagger {
       _end = file.values['tokenizer.ggml.eos_token_id'] as int,
       _kinds = [
         for (final label in file.values[_labels] as List)
-          _names[RegExp(r'[^-]+$').firstMatch('$label')?[0]] ?? '',
+          nameKindOf(RegExp(r'[^-]+$').firstMatch('$label')?[0] ?? ''),
       ] {
     _judge = BertEncoder.layer(file, 'classifier', columns: _encoder.size, kernel: _encoder.kernel);
   }
@@ -29,12 +29,6 @@ class NameTagger {
   static bool fits(GgufFile file) => file.values.containsKey(_labels);
 
   static const _labels = 'ner.labels';
-
-  /// The usual short forms. NORP stands for nationalities, religious and
-  /// political groups.
-  static const _names = {
-    'PER': 'person', 'LOC': 'place', 'GPE': 'place', 'NORP': 'people', 'MISC': 'other', //
-  };
 
   final BertEncoder _encoder;
   final List<int> Function(String word) _cut;

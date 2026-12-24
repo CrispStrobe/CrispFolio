@@ -195,9 +195,9 @@ words[1].attached?.lemma; // que
 ```
 
 - It covers MultiHashEmbed, floret vectors and MaxoutWindowEncoder, and transformers of the
-  kind BERT; tagger, morphologizer, senter, parser; edit trees, word lists and
-  rules for lemmas; the attribute ruler; the additions of odyCy and LatinCy. Names of
-  persons and places are left out (`skipped`), and anything unknown is refused.
+  kind BERT; tagger, morphologizer, senter, parser, entity recognizer; edit trees, word
+  lists and rules for lemmas; the attribute ruler; the additions of odyCy and LatinCy.
+  Parts that change nothing we show are listed in `skipped`, and anything unknown is refused.
 - `TextAnalysis` in `folio_tools` writes the results into a text. It keeps dictionary forms
   that people have checked, and notes the program in the description of the text.
 - The words are ours, so spaCy's tokenizer is not needed. Accents are joined with their
@@ -256,6 +256,37 @@ words[1].attached?.lemma; // que
   people have checked the dictionary forms, these must have a capital too: that sorts out the
   first words of sentences.
 - The Republic took eight minutes with four processors.
+
+In Latin, German, English and French, the pipelines for the words find the names as well, so
+nothing more is downloaded.
+
+- `NameFinder` in `folio_analysis` is the entity recognizer of spaCy. It shares its scorer
+  (`MoveScorer`) with the parser. On test sentences of four languages, every word had the same
+  label as with spaCy 3.8 (40,000 words, 19,000 of them Latin).
+- An analysis of the words writes both. Where people have analysed the words, or a program did
+  before it knew names, the same model adds the names alone. `isOffered` says which of the two
+  a text still needs.
+- Labels differ by language; `nameKindOf` brings them to the same four kinds. Dates and numbers
+  are no names.
+- Compared with words that people marked as proper nouns in Universal Dependencies, in per cent:
+
+  | | found | right |
+  |---|---|---|
+  | Latin (PROIEL) | 92 | 79 |
+  | French (GSD) | 92 | 74 |
+  | German (GSD) | 80 | 63 |
+  | English (EWT) | 69 | 75 |
+
+  The two do not mean the same: `Pharisaei` is a people to us, but no proper noun there, and
+  `Freitag` is one. Apart from the Latin, these are news and web pages, not literature.
+- The Latin of the treebank of Thomas Aquinas has no capitals, and there LatinCy found not one
+  of 49 names.
+- The kind is less certain than the name. `TextAnalysis` gives a name the kind that it has in
+  more than two thirds of its places. In the Aeneid that changed 152 of 4,161 words, by our
+  own reading about 135 of them for the better: Aeneas was a town 17 times. Names that are
+  spread more evenly stay as they are, such as Latinus and the Latins.
+- Names that were found elsewhere in a text are not filled in where the model missed them: of
+  the words this added, between a third and three fifths were wrong.
 
 ### Hebrew
 

@@ -159,6 +159,27 @@ void main() {
     expect(find.text('Found by a program, not checked'), findsOneWidget);
   });
 
+  testWidgets('one model finds the names with everything else', (tester) async {
+    final shelf = await shelfWith([importPlain('Arma virumque cano.', info('aen', 'la', 'plain'))]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of aen'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('what it depends on, and names'), findsOneWidget);
+    const names = 'Find the names of persons, places and peoples';
+    expect(find.text(names), findsNothing);
+    await tester.tap(find.text('Analyse'));
+    await tester.pumpAndSettle();
+    // This one found none, as those did that were used before.
+    expect(find.text(names), findsOneWidget);
+    await tester.ensureVisible(find.text('Find').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Find').last);
+    await tester.pumpAndSettle();
+    expect(find.text('The names in this text are marked'), findsOneWidget);
+    expect(find.textContaining('Analysed by a program: LatinCy'), findsOneWidget);
+    expect(shelf.installedModels, {'words-la'});
+  });
+
   testWidgets('a program finds the names in a text', (tester) async {
     final shelf = await shelfWith([
       importPlain('Παῦλος δὲ ἦλθεν εἰς Ἀθήνας.', info('acts', 'grc', 'plain')),

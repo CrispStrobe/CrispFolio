@@ -144,6 +144,9 @@ terms of their own and are not used. The readings are asked for when a reader wa
 `UGARIT/grc-ner-xlmr` by Chiara Palladino and Tariq Yousef is under the MIT licence. It is loaded
 from its own page when a reader wants it and converted on the device; we keep no copy.
 
+Names in Latin, German, English and French come from the pipelines that analyse the words
+(LatinCy and spaCy).
+
 ## greCy
 
 The pipelines (Jacobo Myerston) are under the MIT licence, and so are our copies on the site,

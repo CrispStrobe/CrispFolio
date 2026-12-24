@@ -132,6 +132,20 @@ List<Aid> aidsFor(
   ];
 }
 
+/// Whether [aid] can add something to [text] in the state it is in, or has done
+/// so.
+bool isOffered(Aid aid, Pack text) => switch (aid.kind) {
+  // What people have done, no program does again.
+  AidKind.analysis => !text.layerNames.contains('morph') || isGuessed(text.info),
+  AidKind.edition =>
+    !text.layerNames.contains('morph') || isGuessed(text.info) || isAnalysisTakenOver(text.info),
+  // While the words have not been analysed, the same model finds the names with
+  // everything else.
+  AidKind.names =>
+    nameModels.contains(aid.model) || text.layerNames.any((l) => l == 'morph' || l == nameLayer),
+  _ => true,
+};
+
 /// The Quran is counted like a Bible with one book, so the ids tell them apart.
 bool _alike(PackInfo a, PackInfo b) => _quran(a) == _quran(b);
 bool _quran(PackInfo i) => i.source.contains('quran') || i.source.contains('tanzil');

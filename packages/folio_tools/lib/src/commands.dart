@@ -480,7 +480,8 @@ final List<Command> commands = [
     'list_names',
     'Lists the persons, places and peoples that a text names, the most frequent first, with '
         'places where each stands. Only for texts whose names have been found: the command '
-        'analyse does it for Ancient Greek with the model names-grc. Then name: can be searched '
+        'analyse does it, for Latin, German, English and French along with everything else, and '
+        'for Ancient Greek with the model names-grc. Then name: can be searched '
         'too, such as name:place or "lemma:Ἀθῆναι&name:place". A program found the names, so '
         'some are missing or of the wrong kind.',
     const [
@@ -520,8 +521,9 @@ final List<Command> commands = [
     'Finds for every word of a text its class, its form, its dictionary form and what it depends '
         'on in the sentence, with a model that runs on this computer, and stores that with the '
         'text. Then pos:, morph:, lemma: and relation: can be searched, such as pos:verb, '
-        'morph:case=abl or relation:nsubj. What people have checked is not replaced. The model '
-        'names-grc finds the names of persons, places and peoples instead. With `from`, '
+        'morph:case=abl or relation:nsubj. What people have checked is not replaced. For Latin, '
+        'German, English and French it finds the names of persons, places and peoples, too; for '
+        'Ancient Greek the model names-grc does that instead. With `from`, '
         'the analysis of another edition of the same work is taken over instead, such as that of '
         'GLAUx for a text of Perseus.',
     const [
@@ -532,10 +534,15 @@ final List<Command> commands = [
     _analyse,
     (r) => r['from'] != null
         ? '${r['same']} of ${r['words']} words of ${r['text']} have the analysis of ${r['from']} now'
-        : r['names'] != null
-        ? '${r['names']} words of ${r['text']} are names, as a program says; not checked. '
-              'See: folio names ${r['text']}. ${r['credit']}'
-        : '${r['words']} words of ${r['text']} analysed by a program, not checked. ${r['credit']}',
+        : [
+            if (r['only_names'] != true)
+              '${r['words']} words of ${r['text']} analysed by a program, not checked.',
+            if (r['names'] != null)
+              '${r['names']} words of ${r['text']} are names, as a program says; not checked. '
+                  'See: folio names ${r['text']}.',
+            ?r['note'],
+            r['credit'],
+          ].join(' '),
     stores: true,
   ),
   Command(

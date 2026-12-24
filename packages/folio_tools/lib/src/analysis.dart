@@ -66,6 +66,7 @@ const analysisModels = [
     licence: 'MIT',
     credit: 'LatinCy by Patrick J. Burns, MIT',
     address: '$_spacy/latincy/la_core_web_sm/resolve/main/la_core_web_sm-3.9.8-py3-none-any.whl',
+    knowsNames: true,
   ),
   AnalysisModel(
     id: 'words-de',
@@ -75,6 +76,7 @@ const analysisModels = [
     licence: 'MIT',
     credit: 'de_core_news_sm by Explosion, MIT, from the TIGER corpus',
     address: '$_spacy/spacy/de_core_news_sm/resolve/main/de_core_news_sm-any-py3-none-any.whl',
+    knowsNames: true,
   ),
   AnalysisModel(
     id: 'words-en',
@@ -84,6 +86,7 @@ const analysisModels = [
     licence: 'MIT',
     credit: 'en_core_web_sm by Explosion, MIT',
     address: '$_spacy/spacy/en_core_web_sm/resolve/main/en_core_web_sm-any-py3-none-any.whl',
+    knowsNames: true,
   ),
   AnalysisModel(
     id: 'words-fr',
@@ -93,6 +96,7 @@ const analysisModels = [
     licence: 'LGPL-LR',
     credit: 'fr_core_news_sm by Explosion, LGPL-LR, from the UD Sequoia treebank',
     address: '$_spacy/spacy/fr_core_news_sm/resolve/main/fr_core_news_sm-any-py3-none-any.whl',
+    knowsNames: true,
   ),
   AnalysisModel(
     id: 'words-he',
@@ -124,9 +128,11 @@ const nameModels = [
   ),
 ];
 
-/// The model that finds names in the language of [text], if there is one.
+/// The model that finds names in the language of [text], if there is one. Some
+/// that analyse words can do that, too.
 AnalysisModel? nameModelFor(PackInfo text) =>
-    nameModels.where((m) => m.language == text.language.split('-').first).firstOrNull;
+    nameModels.where((m) => m.language == text.language.split('-').first).firstOrNull ??
+    analysisFor(text).where((m) => m.knowsNames).firstOrNull?.forNames;
 
 /// The models that analyse words of the language of [text], the best first.
 List<AnalysisModel> analysisFor(PackInfo text) {
@@ -144,9 +150,10 @@ bool hasCheckedLemmas(Pack text) => text.layerNames.contains('lemma') && !isGues
 
 const _namesBy = 'A program found the names: ';
 
-/// Whether [model] analysed the words of [text], or found its names.
-bool isAnalysedBy(PackInfo text, LocalModel model) =>
-    text.notes.any((n) => [_by, _namesBy].any((by) => n.startsWith('$by${model.credit}')));
+/// Whether [model] analysed the words of [text], or if it is only for names,
+/// found those.
+bool isAnalysedBy(PackInfo text, AnalysisModel model) =>
+    text.notes.any((n) => n.startsWith('${model.names ? _namesBy : _by}${model.credit}'));
 
 /// Whether a program made the dictionary forms of a text.
 bool isGuessed(PackInfo text) => text.notes.any((n) => n == lemmaNote || n.startsWith(_by));
@@ -299,7 +306,13 @@ class TextAnalysis {
 
   /// Analyses the words [from]..[to] in small steps. Tells the share that is
   /// done, and the result at the end.
-  Iterable<(double, AnalysedPart?)> run(Uint8List model, int from, int to) sync* {
+  /// With [onlyNames], the result has nothing else.
+  Iterable<(double, AnalysedPart?)> run(
+    Uint8List model,
+    int from,
+    int to, {
+    bool onlyNames = false,
+  }) sync* {
     if (String.fromCharCodes(model.take(4)) == 'GGUF') {
       final file = GgufFile(model);
       if (NameTagger.fits(file)) {
@@ -310,7 +323,9 @@ class TextAnalysis {
     final out = <String, List<String>>{
       for (final l in ['lemma', 'pos', 'morph', 'head', 'relation']) l: List.filled(to - from, ''),
     };
-    final read = _readerOf(model);
+    final (:read, :findsNames) = _readerOf(model);
+    if (findsNames) out[nameLayer] = List.filled(to - from, '');
+    if (onlyNames && !findsNames) throw const FormatException('The model does not know names');
     yield (0, null);
     final words = text.layer('text')!, after = text.layer('after')!;
     final withV = _writesV();
@@ -344,6 +359,10 @@ class TextAnalysis {
       for (final (i, word) in result.indexed) {
         if (tokens[i] < 0) continue;
         final own = tokens[i] - from, lemma = word.lemma ?? '';
+        if (findsNames && _mayBeName(tokens[i])) {
+          out[nameLayer]![own] = nameKindOf(word.name ?? '');
+        }
+        if (onlyNames) continue;
         out['lemma']![own] = withV ? latinWithV(lemma) : lemma;
         out['pos']![own] = wordClassOf(word.upos ?? '');
         out['morph']![own] = word.feats;
@@ -354,7 +373,7 @@ class TextAnalysis {
       }
       at = t;
     }
-    yield (1, out);
+    yield (1, onlyNames ? {nameLayer: out[nameLayer]!} : out);
   }
 
   static final _capital = RegExp(r'^\P{L}*[\p{Lu}\p{Lt}]', unicode: true);
@@ -367,7 +386,9 @@ class TextAnalysis {
       for (var t = 0; t < count; t++)
         if (_capital.hasMatch(words.value(t))) t,
     ].length;
-    return some * 300 > count && some * 3 < count;
+    // German writes every noun with one.
+    final most = text.info.language.startsWith('de') ? 2 : 1;
+    return some * 300 > count && some * 3 < count * most;
   }();
 
   /// Words that people have found not to be names.
@@ -380,13 +401,15 @@ class TextAnalysis {
     return (int t) => lemmas.value(t).isNotEmpty && !_capital.hasMatch(lemmas.value(t));
   }();
 
+  bool _mayBeName(int t) =>
+      !_capitals || _capital.hasMatch(text.layer('text')!.value(t)) && !_noName(t);
+
   /// Reads sentence by sentence. In editions that write names with a capital, a
   /// sentence without any has no names, and most of the text need not be read.
   Iterable<(double, AnalysedPart?)> _findNames(NameTagger tagger, int from, int to) sync* {
     yield (0, null);
     final words = text.layer('text')!, after = text.layer('after')!;
     final out = List.filled(to - from, '');
-    bool possible(int t) => !_capitals || _capital.hasMatch(words.value(t)) && !_noName(t);
     for (var at = from; at < to;) {
       final first = at, given = <String>[], tokens = <int>[];
       var wanted = false;
@@ -394,7 +417,7 @@ class TextAnalysis {
         final sign = droppedVowel(text.info.language, words.value(at), after.value(at));
         given.add('${words.value(at)}$sign');
         tokens.add(at);
-        wanted |= possible(at);
+        wanted |= _mayBeName(at);
         final gap = after.value(at).substring(sign.length);
         final signs = gap.replaceAll(RegExp(r'\s+'), '');
         if (signs.isNotEmpty) {
@@ -411,7 +434,7 @@ class TextAnalysis {
         yield ((first - from) / (to - from), null);
       }
       for (final (i, kind) in found!.indexed) {
-        if (tokens[i] >= 0 && possible(tokens[i])) out[tokens[i] - from] = kind;
+        if (tokens[i] >= 0 && _mayBeName(tokens[i])) out[tokens[i] - from] = kind;
       }
     }
     yield (1, {nameLayer: out});
@@ -428,26 +451,30 @@ class TextAnalysis {
   Uint8List build(List<AnalysedPart> parts) {
     List<String> layer(String name) => [for (final p in parts) ...p[name]!];
     final info = text.info;
-    if (parts.every((p) => p.containsKey(nameLayer))) {
-      final pack = PackBuilder.from(
-        text,
-        info: info.withNotes([
-          for (final n in info.notes)
-            if (!n.startsWith(_namesBy)) n,
-          '$_namesBy$credit. Expect errors.',
-        ]),
-      );
-      return (pack..layer(nameLayer, layer(nameLayer))).build();
-    }
-    final note = '$_by$credit. Expect errors, most of all in the syntax.';
+    final names = parts.every((p) => p.containsKey(nameLayer));
+    final words = parts.any((p) => p.length > 1 || !p.containsKey(nameLayer));
     final pack = PackBuilder.from(
       text,
       info: info.withNotes([
         for (final n in info.notes)
-          if (n != lemmaNote && !n.startsWith(_by)) n,
-        note,
+          if (!(words && (n == lemmaNote || n.startsWith(_by)) || names && n.startsWith(_namesBy)))
+            n,
+        if (words) '$_by$credit. Expect errors, most of all in the syntax.',
+        if (names) '$_namesBy$credit. Expect errors.',
       ]),
     );
+    if (names) {
+      final forms = text.layer('text')!, own = text.layer('lemma');
+      final found = words && !hasCheckedLemmas(text) ? layer('lemma') : null;
+      pack.layer(
+        nameLayer,
+        _settleKinds(layer(nameLayer), (t) {
+          final lemma = found?[t] ?? own?.value(t) ?? '';
+          return lemma.isEmpty ? forms.value(t) : lemma;
+        }),
+      );
+    }
+    if (!words) return pack.build();
     if (!hasCheckedLemmas(text)) pack.layer('lemma', layer('lemma'));
     for (final name in ['pos', 'morph', 'head', 'relation']) {
       final values = layer(name);
@@ -455,6 +482,26 @@ class TextAnalysis {
     }
     return pack.build();
   }
+}
+
+/// Gives a name the same kind everywhere if it has that in more than two thirds
+/// of its places. A program that takes Aeneas for a person two hundred times is
+/// wrong where it takes him for a town. King Latinus and the Latins are more
+/// evenly spread, and stay as they are.
+List<String> _settleKinds(List<String> kinds, String Function(int token) nameOf) {
+  final counts = <String, Map<String, int>>{};
+  for (final (t, kind) in kinds.indexed) {
+    if (kind.isEmpty) continue;
+    final own = counts[nameOf(t)] ??= {};
+    own[kind] = (own[kind] ?? 0) + 1;
+  }
+  final settled = {
+    for (final MapEntry(key: name, value: own) in counts.entries)
+      if (own.length > 1)
+        for (final MapEntry(key: kind, value: n) in own.entries)
+          if (n * 3 > own.values.reduce((a, b) => a + b) * 2) name: kind,
+  };
+  return [for (final (t, kind) in kinds.indexed) kind.isEmpty ? '' : settled[nameOf(t)] ?? kind];
 }
 
 /// The sign for a dropped vowel that follows [word] in Greek (`δ’`) or French
@@ -478,25 +525,34 @@ typedef _Reader =
     );
 
 /// The engine for a model: DictaBERT comes in a GGUF file, spaCy in a wheel.
-_Reader _readerOf(Uint8List model) {
+({_Reader read, bool findsNames}) _readerOf(Uint8List model) {
   if (String.fromCharCodes(model.take(4)) == 'GGUF') {
     final hebrew = HebrewModel(GgufFile(model));
-    return (words, _, sentences) => _readHebrew(hebrew, words, sentences);
+    return (
+      read: (words, _, sentences) => _readHebrew(hebrew, words, sentences),
+      findsNames: false,
+    );
   }
   final pipeline = SpacyPipeline(model);
   final greCy = RegExp('^grc_(proiel|perseus)_').hasMatch(pipeline.name),
       dropped = RegExp(r"^(.+)['’᾽]$");
-  return (words, spaces, sentences) sync* {
+  Iterable<List<TokenAnalysis>?> read(
+    List<String> words,
+    List<bool> spaces,
+    List<bool?> sentences,
+  ) sync* {
     // greCy knows only this sign for a dropped vowel.
-    final read = greCy
+    final given = greCy
         ? [for (final w in words) w.replaceFirstMapped(dropped, (m) => '${m[1]}ʼ')]
         : words;
-    final job = pipeline.begin(read, spaces, sentences: sentences);
+    final job = pipeline.begin(given, spaces, sentences: sentences);
     while (job.step()) {
       yield null;
     }
     yield job.result;
-  };
+  }
+
+  return (read: read, findsNames: pipeline.findsNames);
 }
 
 /// DictaBERT reads one sentence at a time and has to be told where it ends.

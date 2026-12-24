@@ -7,6 +7,20 @@ const nameLayer = 'name';
 /// What a name can stand for.
 const nameKinds = ['person', 'place', 'people', 'other'];
 
+/// The kind of name for a [label] of a model, in the usual sets of labels, or
+/// nothing: `PER` and `PERSON` are persons, but a `DATE` is no name.
+String nameKindOf(String label) => _kinds[label] ?? '';
+
+/// NORP stands for nationalities, religious and political groups, GPE for
+/// countries and cities, FAC for buildings.
+const _kinds = {
+  'PER': 'person', 'PERSON': 'person', //
+  'LOC': 'place', 'GPE': 'place', 'FAC': 'place',
+  'NORP': 'people',
+  'ORG': 'other', 'MISC': 'other', 'WORK_OF_ART': 'other', 'EVENT': 'other', 'LAW': 'other',
+  'PRODUCT': 'other',
+};
+
 /// A name in all its forms, and the words where it stands.
 typedef FoundName = ({String name, String kind, List<int> tokens});
 

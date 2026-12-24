@@ -218,7 +218,10 @@ void main() {
       {'text': 'acts'},
     );
     expect(command.show(forms), contains('folio lemmas acts'));
-    await refused(_library, {'text': 'comm'}, 'no program yet');
+    await refused(_library, {'text': 'comm'}, 'folio get words-en');
+    final hebrew = PackBuilder(info('gen', 'hbo', 'bible'))..passage('GEN.1.1');
+    hebrew.token('בראשית');
+    await refused(MemoryLibrary([Pack.open(hebrew.build())]), {'text': 'gen'}, 'no program yet');
   });
 
   test('a passage stands with its translation, sentence by sentence', () async {

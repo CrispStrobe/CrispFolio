@@ -181,9 +181,11 @@ Future<Json> _analyse(Library library, Json a) async {
     return {'text': info.id, 'from': from, 'words': pack.tokenCount, 'same': same};
   }
   final wanted = a['model'] as String?;
+  // What people have found out about the words stays; only names are added.
+  final isDone = pack.layerNames.contains('morph') && !isGuessed(info);
   final fitting = [
     for (final m in analysisFor(info))
-      if (wanted == null || m.id == wanted) m,
+      if (wanted == null || m.id == wanted) isDone && m.knowsNames ? m.forNames : m,
     if (nameModelFor(info) case final m? when m.id == wanted) m,
   ];
   if (fitting.isEmpty) {
@@ -197,7 +199,7 @@ Future<Json> _analyse(Library library, Json a) async {
   if (models == null || model == null) {
     throw UserError('Try first: folio get ${fitting.first.id} (${fitting.first.megabytes} MB)');
   }
-  if (!model.names && pack.layerNames.contains('morph') && !isGuessed(info)) {
+  if (!model.names && isDone) {
     throw UserError('People have analysed the words of "${info.id}" already');
   }
   final bytes = await models.analyse(PackBuilder.from(pack).build(), model);
@@ -205,7 +207,10 @@ Future<Json> _analyse(Library library, Json a) async {
   return {
     'text': info.id,
     'words': pack.tokenCount,
-    if (model.names) 'names': namesIn(Pack.open(bytes)).fold<int>(0, (n, f) => n + f.tokens.length),
+    if (model.names) 'only_names': true,
+    if (model.names || model.knowsNames)
+      'names': namesIn(Pack.open(bytes)).fold<int>(0, (n, f) => n + f.tokens.length),
+    if (model.names && isDone) 'note': 'Only the names are new: people have analysed the words.',
     'credit': model.credit,
   };
 }
@@ -316,8 +321,6 @@ Future<Json> _aids(Library library, Json a) async {
       library.packs.where((p) => p.id == id).firstOrNull ??
       (throw UserError('The text "$id" is not installed'));
   final pack = await library.open(id), packs = {for (final p in library.packs) p.id};
-  // What people have analysed needs no program.
-  final done = pack.layerNames.contains('morph') && !isGuessed(info);
   final models = library is ModelLibrary ? library.installedModels : const <String>{};
   final readers = [for (final l in (a['for'] as String).split(',')) l.trim()];
   final edition = await analysedEdition(info);
@@ -326,7 +329,7 @@ Future<Json> _aids(Library library, Json a) async {
     'language': info.language,
     'aids': [
       for (final aid in aidsFor(info, readers: readers, edition: edition))
-        if (!done || !const {AidKind.analysis, AidKind.edition}.contains(aid.kind))
+        if (isOffered(aid, pack))
           {
             'kind': aid.kind.title,
             'id': aid.id,

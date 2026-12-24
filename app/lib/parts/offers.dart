@@ -204,8 +204,6 @@ class _ReadingAidsState extends State<ReadingAids> {
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), info = widget.pack.info;
-    // What people have done, no program does again.
-    final checked = widget.pack.layerNames.contains('morph') && !isGuessed(info);
     final aids = [
       for (final a in aidsFor(
         info,
@@ -215,8 +213,7 @@ class _ReadingAidsState extends State<ReadingAids> {
       ))
         if ((widget.kinds?.contains(a.kind) ?? true) &&
             !(widget.missing && shelf.has(a.id)) &&
-            !(checked && a.kind == AidKind.analysis) &&
-            !(checked && a.kind == AidKind.edition && !isAnalysisTakenOver(info)))
+            isOffered(a, widget.pack))
           a,
     ];
     return Column(
@@ -258,6 +255,7 @@ class _AidTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), theme = Theme.of(context).textTheme;
     final id = pack.info.id, entry = aid.entry, model = aid.model;
+    final knowsNames = model is AnalysisModel && model.knowsNames;
     final name = trMessage(aid.title);
     final here = entry != null ? shelf.has(aid.id) : shelf.installedModels.contains(aid.id);
     final loading = shelf.downloads.containsKey(aid.id) || shelf.modelDownloads.containsKey(aid.id);
@@ -267,15 +265,21 @@ class _AidTile extends StatelessWidget {
         _tell(shelf, doing, work, done: done, progress: () => shelf.adding[(id, aid.kind)]);
 
     final (String title, String? action, VoidCallback? act) = switch (aid.kind) {
-      AidKind.analysis when isAnalysedBy(pack.info, model!) => (
+      AidKind.analysis when isAnalysedBy(pack.info, model! as AnalysisModel) => (
         tr('Analysed by a program: {0}', [name]),
         null,
         null,
       ),
       AidKind.analysis => (
-        tr('Find class, form and dictionary form of every word, and what it depends on. {0}', [
-          name,
-        ]),
+        knowsNames
+            ? tr(
+                'Find class, form and dictionary form of every word, what it depends on, and names. {0}',
+                [name],
+              )
+            : tr(
+                'Find class, form and dictionary form of every word, and what it depends on. {0}',
+                [name],
+              ),
         tr('Analyse'),
         () => add(
           shelf.addAnalysis(id, model as AnalysisModel),

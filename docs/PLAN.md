@@ -35,8 +35,8 @@ Open tasks only.
     checking against test texts): Logion BERT (MIT), SPhilBERTa, GreTa, SHLM-GRC-EN
     and Stanford Stanza GRC (Apache-2.0), the Dilemma lemmatizer (MIT, 4.2M
     parameters, ONNX) and Morpheus/ikelos (MPL-2.0).
-    - **Names in Latin and other languages**: `NameTagger` reads any RoBERTa or
-      XLM-RoBERTa model that names classes. Look for one with an open licence.
+    - **Names in Arabic, Hebrew and Latin without capitals**: `NameTagger` reads any RoBERTa
+      or XLM-RoBERTa model that names classes. Look for one with an open licence.
     - **Greek with Portuguese**: `UGARIT/grc-por-alignment-v3` is trained for this pair,
       but states no licence. Ask its authors.
     - **Links for modern languages**: awesome-align (mBERT) was about as good as our own

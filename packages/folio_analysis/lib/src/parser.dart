@@ -231,15 +231,19 @@ class ParserState {
   );
 }
 
-/// The moves in the order in which a model scores them, from the file `moves`.
-List<(Move, String)> readMoves(Uint8List file) {
+/// The moves of a parser in the order in which it scores them, from the file
+/// `moves`.
+List<(Move, String)> readMoves(Uint8List file) => readMovesOf(file, Move.values);
+
+/// The same for a model that knows other [kinds] of moves.
+List<(M, String)> readMovesOf<M>(Uint8List file, List<M> kinds) {
   final moves = (MsgpackReader(file).read()! as Map<Object?, Object?>)['moves']! as String;
   final byAction = jsonDecode(moves) as Map<String, Object?>;
-  final out = <(Move, String)>[], late = <(int, String, Move)>[];
-  int down((int, String, Move) a, (int, String, Move) b) =>
+  final out = <(M, String)>[], late = <(int, String, M)>[];
+  int down((int, String, M) a, (int, String, M) b) =>
       a.$1 != b.$1 ? b.$1 - a.$1 : b.$2.compareTo(a.$2);
   for (final action in byAction.keys.toList()..sort()) {
-    final move = Move.values[int.parse(action)];
+    final move = kinds[int.parse(action)];
     final labels = [
       for (final MapEntry(:key, :value) in (byAction[action]! as Map<String, Object?>).entries)
         (value! as int, key, move),
@@ -257,9 +261,65 @@ List<(Move, String)> readMoves(Uint8List file) {
   return out;
 }
 
-/// spaCy's TransitionBasedParser for trees.
-class DependencyParser {
-  DependencyParser(Kernel kernel, ModelFile file, this._moves) {
+/// Something that is built move by move, as a [MoveScorer] says.
+abstract interface class Building {
+  /// How many moves there are.
+  int get moves;
+
+  bool get isFinal;
+
+  /// The words that the model looks at, -1 where there is none.
+  void look(Int32List out);
+
+  /// Puts 1 for each move that is allowed now, and 0 for the others.
+  void mark(Uint8List allowed);
+
+  void take(int move);
+
+  /// Ends at once. Only for the case that no move is allowed.
+  void give();
+}
+
+/// A tree that is built with [_moves].
+class TreeBuilding implements Building {
+  TreeBuilding(this.state, this._moves);
+
+  final ParserState state;
+  final List<(Move, String)> _moves;
+  final _kinds = List.filled(Move.values.length, false);
+
+  @override
+  int get moves => _moves.length;
+
+  @override
+  bool get isFinal => state.isFinal;
+
+  @override
+  void look(Int32List out) => state.look(out);
+
+  @override
+  void mark(Uint8List allowed) {
+    for (final move in Move.values) {
+      _kinds[move.index] = state.allows(move);
+    }
+    for (var i = 0; i < _moves.length; i++) {
+      final (move, label) = _moves[i];
+      final may = _kinds[move.index] && (label != 'subtok' || state.allows(move, label));
+      allowed[i] = may ? 1 : 0;
+    }
+  }
+
+  @override
+  void take(int move) => state.apply(_moves[move].$1, _moves[move].$2);
+
+  @override
+  void give() => state.give();
+}
+
+/// spaCy's TransitionBasedParser: it looks at a few words and scores each of
+/// [_moves] moves.
+class MoveScorer {
+  MoveScorer(Kernel kernel, ModelFile file, this._moves, {required int looks}) : _looks = looks {
     final model = file.named('parser_model').single,
         lower = file.nodes[model.refs['lower']! as int];
     // Parsers for transformers score the moves without this layer.
@@ -269,8 +329,8 @@ class DependencyParser {
     _reduce = Affine.of(kernel, file.named('linear').firstWhere((node) => !identical(node, upper)));
     _upper = upper == null ? null : Affine.of(kernel, upper);
     final weights = lower.matrix('W');
-    final [looks, hidden, pieces, inner] = weights.shape;
-    if (looks != _looks || (_upper?.rows ?? hidden) < _moves.length) {
+    final [seen, hidden, pieces, inner] = weights.shape;
+    if (seen != looks || (_upper?.rows ?? hidden) < _moves) {
       throw const FormatException('The parser of the pipeline is of an unknown kind');
     }
     _pieces = pieces;
@@ -284,9 +344,7 @@ class DependencyParser {
     }
   }
 
-  static const _looks = 8;
-
-  final List<(Move, String)> _moves;
+  final int _looks, _moves;
   final Set<int> _unseen = {};
   late final Affine _reduce, _lower;
   late final Affine? _upper;
@@ -313,15 +371,14 @@ class DependencyParser {
     return _lower.apply(y, n);
   }
 
-  /// Parses step by step. [prepared] gives what [prepare] found for a word, and
+  /// Builds step by step. [prepared] gives what [prepare] found for a word, and
   /// where that begins.
-  Iterable<void> parse(ParserState state, (Float32List, int) Function(int word) prepared) sync* {
+  Iterable<void> run(Building building, (Float32List, int) Function(int word) prepared) sync* {
     final size = _hidden * _pieces, sums = Float32List(size), words = Int32List(_looks);
     final upper = _upper, count = upper?.rows ?? _hidden;
-    final x = Float32List(upper?.columns ?? _hidden),
-        allowed = List.filled(Move.values.length, false);
-    for (var step = 1; !state.isFinal; step++) {
-      state.look(words);
+    final x = Float32List(upper?.columns ?? _hidden), allowed = Uint8List(_moves);
+    for (var step = 1; !building.isFinal; step++) {
+      building.look(words);
       sums.setAll(0, _bias);
       for (var f = 0; f < _looks; f++) {
         final (numbers, start) = words[f] < 0 ? (_pad, 0) : prepared(words[f]);
@@ -348,21 +405,12 @@ class DependencyParser {
           scores[i] = least;
         }
       }
-      for (final move in Move.values) {
-        allowed[move.index] = state.allows(move);
-      }
+      building.mark(allowed);
       var best = -1;
-      for (var i = 0; i < _moves.length; i++) {
-        final (move, label) = _moves[i];
-        if (!allowed[move.index] || label == 'subtok' && !state.allows(move, label)) continue;
-        if (best < 0 || scores[i] > scores[best]) best = i;
+      for (var i = 0; i < _moves; i++) {
+        if (allowed[i] == 1 && (best < 0 || scores[i] > scores[best])) best = i;
       }
-      if (best < 0) {
-        state.give();
-      } else {
-        final (move, label) = _moves[best];
-        state.apply(move, label);
-      }
+      best < 0 ? building.give() : building.take(best);
       if (step % 64 == 0) yield null;
     }
   }
