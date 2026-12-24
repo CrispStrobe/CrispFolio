@@ -15,7 +15,7 @@ function(add_folio)
   target_link_libraries(folio PRIVATE crispembed)
   set_target_properties(folio PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
   set(functions crispembed_init crispembed_encode_batch crispembed_free)
-  # To link words, since 0.17.22.
+  # To link words, in versions newer than 0.17.21.
   file(STRINGS ${CMAKE_SOURCE_DIR}/src/crispembed.h found REGEX "crispembed_encode_words\\(")
   if(found)
     list(APPEND functions crispembed_encode_words crispembed_word_align_error)

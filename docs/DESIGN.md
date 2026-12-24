@@ -460,7 +460,7 @@ their own, so `library.cmake` hides all symbols but the few functions we call.
 `nativeLibrary` finds what came with the program. Without them everything but MADLAD works.
 
 - CrispEmbed is used wherever it is there. It is also in the app for Android. It links words
-  from version 0.17.22 on; with an older one, the engine in Dart does that (`matchingLibrary`).
+  in versions newer than 0.17.21; with an older one, the engine in Dart does that (`matchingLibrary`).
 - Of CrispASR only the two translators are built (`native/crispasr`), without its speech part.
   It only runs models that the engine in Dart cannot (MADLAD, 1.7 GB, so not on phones).
   Marian models stay with the engine in Dart, since it also links the words.

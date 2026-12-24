@@ -16,8 +16,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 7. **Search by meaning**: finished directions for the public domain Bibles as a download,
    since a Bible takes 15 to 40 minutes on a computer. Better results for topics of one or
    two words.
-8. **Native engines in the app**: CrispEmbed 0.17.22 in `native/build.sh` once it is out, which links
-   words about seven times as fast; `native/build.sh` for iOS and Windows, the libraries in the
+8. **Native engines in the app**: the first CrispEmbed after 0.17.21 in `native/build.sh`, which
+   links words about seven times as fast; `native/build.sh` for iOS and Windows, the libraries in the
    Xcode project for macOS, and faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
 11. **Collections**: the columns of Migne for the Patrologia Graeca, which is cited by page and

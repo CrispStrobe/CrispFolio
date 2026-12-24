@@ -383,7 +383,7 @@ void _match((SendPort, String, List<SentencePair>) job) {
 }
 
 /// The library of `crispembed` for a [NativeMatcher]: see [nativeLibrary]. Null
-/// if there is none, or one from before 0.17.22, which does not know single words.
+/// if there is none, or one up to 0.17.21, which does not know single words.
 final String? matchingLibrary = () {
   final library = nativeLibrary('crispembed');
   if (library == null) return null;
