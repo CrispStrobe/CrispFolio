@@ -65,6 +65,9 @@ class TextAligner {
   final _sourceWords = <String, int>{}, _targetWords = <String, int>{};
   final _pairs = <Bitext>[];
 
+  /// The links that people gave for some of the [_pairs].
+  final _given = <int, List<List<int>>>{};
+
   /// What the first [_pairs] are made of: tokens of the source, and where the
   /// words of the translation begin.
   final _parts = <(List<int>, int)>[];
@@ -105,9 +108,29 @@ class TextAligner {
       }
       return;
     }
+    final links = helper && linkedByPeople(source, translation) ? _linksByWord(texts) : null;
     for (var p = 0; p < translation.passageCount; p++) {
-      pair(_tokens(source, translation, p), translation.start(p), translation.end(p));
+      final tokens = _tokens(source, translation, p);
+      if (links != null) {
+        final place = {for (final (i, t) in tokens.indexed) t: i};
+        _given[_pairs.length] = [
+          for (var t = translation.start(p); t < translation.end(p); t++)
+            [for (final s in links[t] ?? const <int>[]) ?place[s]],
+        ];
+      }
+      pair(tokens, translation.start(p), translation.end(p));
     }
+  }
+
+  /// For words of the translation, the words of the source they are linked to.
+  static Map<int, List<int>> _linksByWord(TextPair texts) {
+    final out = <int, List<int>>{};
+    for (var p = 0; p < texts.source.passageCount; p++) {
+      for (final l in linksOf(texts.source, p, texts.translation)) {
+        (out[l.word] ??= []).add(l.source);
+      }
+    }
+    return out;
   }
 
   static List<int> _tokens(Pack source, Pack translation, int passage) => [
@@ -178,7 +201,7 @@ class TextAligner {
       _sentences[t] = matcher.sentences;
     }
     _prepare();
-    final aligner = WordAligner(_pairs);
+    final aligner = WordAligner(_pairs, given: _given);
     for (final done in aligner.train()) {
       yield before + done * (0.92 - before);
     }
