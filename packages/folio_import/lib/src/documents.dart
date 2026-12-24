@@ -24,33 +24,45 @@ class Block {
 /// `licence`.
 typedef About = Map<String, String>;
 
-/// Makes the paragraphs of a document to passages. If it has several headings
-/// of a kind, they count its parts: `2.7` is the seventh paragraph of the
-/// second part. Without them, the paragraphs are numbered throughout.
-ImportResult importBlocks(List<Block> blocks, PackInfo info) {
-  final result = ImportResult(PackBuilder(info)), pack = result.pack;
+/// A [Block] with its place in the text, its spaces tidied.
+typedef PlacedBlock = ({int index, String ref, String text, List<(int, String)> notes, bool head});
+
+/// Gives the paragraphs of a document their references. If it has several
+/// headings of a kind, they count its parts: `2.7` is the seventh paragraph of
+/// the second part. Without them, the paragraphs are numbered throughout. Empty
+/// ones are left out.
+Iterable<PlacedBlock> placeBlocks(List<Block> blocks) sync* {
   final levels = <int, int>{};
   for (final b in blocks) {
     if (b.level > 0) levels[b.level] = (levels[b.level] ?? 0) + 1;
   }
   final parts = (levels.keys.where((l) => levels[l]! > 1).toList()..sort()).firstOrNull;
   var part = 0, number = 0, heads = 0;
-  for (final b in blocks) {
-    final (text, notes) = _tidy(b.text, b.notes);
+  for (final (index, b) in blocks.indexed) {
+    final (text, notes) = tidyText(b.text, b.notes);
     if (text.isEmpty) continue;
     if (parts != null && b.level == parts) {
       part++;
       number = heads = 0;
     }
     final own = b.level > 0 ? 'head${heads++ == 0 ? '' : heads}' : '${++number}';
-    final first = pack.tokenCount;
-    final at = addPassage(
-      pack,
-      parts == null ? own : '$part.$own',
-      text,
-      marks: [for (final (at, _) in notes) at],
+    yield (
+      index: index,
+      ref: parts == null ? own : '$part.$own',
+      text: text,
+      notes: notes,
+      head: b.level > 0,
     );
-    if (b.level > 0) pack.annotations.add(Annotation('head', first, pack.tokenCount));
+  }
+}
+
+/// Makes the paragraphs of a document to passages, see [placeBlocks].
+ImportResult importBlocks(List<Block> blocks, PackInfo info) {
+  final result = ImportResult(PackBuilder(info)), pack = result.pack;
+  for (final (index: _, :ref, :text, :notes, :head) in placeBlocks(blocks)) {
+    final first = pack.tokenCount;
+    final at = addPassage(pack, ref, text, marks: [for (final (at, _) in notes) at]);
+    if (head) pack.annotations.add(Annotation('head', first, pack.tokenCount));
     for (final (i, (_, note)) in notes.indexed) {
       // A note stands after the word it belongs to.
       final word = at[i] > first ? at[i] - 1 : first;
@@ -65,7 +77,7 @@ ImportResult importBlocks(List<Block> blocks, PackInfo info) {
 final _spaces = RegExp(r'[ \t\r\n\u00A0]+');
 
 /// Joins spaces and moves the notes along.
-(String, List<(int, String)>) _tidy(String text, List<(int, String)> notes) {
+(String, List<(int, String)>) tidyText(String text, List<(int, String)> notes) {
   final out = StringBuffer(), moved = <(int, String)>[];
   var from = 0;
   void add(String part) {
@@ -83,7 +95,8 @@ final _spaces = RegExp(r'[ \t\r\n\u00A0]+');
   return (out.toString().trimRight(), moved);
 }
 
-Archive _open(List<int> bytes) {
+/// The files packed in [bytes].
+Archive openArchive(List<int> bytes) {
   try {
     return ZipDecoder().decodeBytes(bytes);
   } catch (_) {
@@ -91,100 +104,19 @@ Archive _open(List<int> bytes) {
   }
 }
 
-String? _part(Archive archive, String name) {
+/// The text of the file [name] in [archive].
+String? partOf(Archive archive, String name) {
   final file = archive.findFile(name);
   return file == null ? null : utf8.decode(file.content as List<int>, allowMalformed: true);
 }
 
-/// Imports a Word document. Deleted text is left out, inserted text is kept.
-(ImportResult Function(PackInfo), About) readDocx(Uint8List bytes) {
-  final archive = _open(bytes);
-  final source =
-      _part(archive, 'word/document.xml') ??
-      (throw const FormatException('This is not a Word document'));
-  final headings = <String, int>{};
-  if (_part(archive, 'word/styles.xml') case final styles?) {
-    for (final s in _named(XmlDocument.parse(styles), 'style')) {
-      final name = _value(_named(s, 'name').firstOrNull)?.toLowerCase() ?? '';
-      final level = RegExp(r'^heading (\d)$').firstMatch(name)?[1];
-      final id = _attribute(s, 'styleId');
-      if (id != null && level != null) headings[id] = int.parse(level) + 1;
-      if (id != null && name == 'title') headings[id] = 1;
-    }
-  }
-  Map<String, String> notes(String kind) {
-    final part = _part(archive, 'word/${kind}s.xml');
-    return {
-      if (part != null)
-        for (final n in _named(XmlDocument.parse(part), kind))
-          if (_attribute(n, 'type') == null)
-            _attribute(n, 'id') ?? '': [
-              for (final p in _named(n, 'p')) _paragraph(p, const {}, const {}).$1,
-            ].join(' ').trim(),
-    };
-  }
-
-  final footnotes = notes('footnote'), endnotes = notes('endnote');
-  final blocks = <Block>[];
-  for (final p in _named(XmlDocument.parse(source), 'p')) {
-    // Word stores text boxes twice.
-    if (p.ancestorElements.any((a) => a.localName == 'Fallback')) continue;
-    final (text, at) = _paragraph(p, footnotes, endnotes);
-    final style = _value(_named(p, 'pStyle').firstOrNull);
-    blocks.add(Block(text, level: headings[style] ?? 0, notes: at));
-  }
-  final about = <String, String>{};
-  if (_part(archive, 'docProps/core.xml') case final core?) {
-    for (final e in XmlDocument.parse(core).descendantElements) {
-      final value = e.innerText.trim();
-      if (value.isEmpty) continue;
-      switch (e.localName) {
-        case 'title' || 'language':
-          about[e.localName] = value;
-      }
-    }
-  }
-  return ((info) => importBlocks(blocks, info), about);
-}
-
-Iterable<XmlElement> _named(XmlNode node, String name) =>
-    node.descendantElements.where((e) => e.localName == name);
-
-String? _attribute(XmlElement e, String name) =>
+/// The attribute [name] of [e], whatever its namespace.
+String? attributeOf(XmlElement e, String name) =>
     e.attributes.where((a) => a.localName == name).firstOrNull?.value;
 
-String? _value(XmlElement? e) => e == null ? null : _attribute(e, 'val');
-
-(String, List<(int, String)>) _paragraph(
-  XmlElement p,
-  Map<String, String> footnotes,
-  Map<String, String> endnotes,
-) {
-  final text = StringBuffer(), notes = <(int, String)>[];
-  void walk(XmlElement e) {
-    for (final c in e.childElements) {
-      switch (c.localName) {
-        case 't':
-          text.write(c.innerText);
-        case 'tab' || 'br' || 'cr':
-          text.write(' ');
-        case 'noBreakHyphen':
-          text.write('\u2011');
-        case 'footnoteReference' || 'endnoteReference':
-          final all = c.localName.startsWith('foot') ? footnotes : endnotes;
-          if (all[_attribute(c, 'id')] case final note?) notes.add((text.length, note));
-        // Paragraphs in text boxes are passages of their own.
-        case 'del' || 'moveFrom' || 'pPr' || 'rPr' || 'p' || 'Fallback':
-          break;
-        default:
-          walk(c);
-      }
-    }
-  }
-
-  walk(p);
-  return (text.toString(), notes);
-}
+/// Elements below [node] called [name], whatever their namespace.
+Iterable<XmlElement> elementsNamed(XmlNode node, String name) =>
+    node.descendantElements.where((e) => e.localName == name);
 
 const _blockTags = {
   'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'li', 'blockquote', 'div', 'section', 'article', //
@@ -300,25 +232,28 @@ List<Block> _blocks(dom.Element? body) {
 
 /// Imports an EPUB, in the order in which it is read.
 (ImportResult Function(PackInfo), About) readEpub(Uint8List bytes) {
-  final archive = _open(bytes);
+  final archive = openArchive(bytes);
   Never damaged() => throw const FormatException('This is not an EPUB');
-  final container = _part(archive, 'META-INF/container.xml') ?? damaged();
+  final container = partOf(archive, 'META-INF/container.xml') ?? damaged();
   final path =
-      _named(XmlDocument.parse(container), 'rootfile').firstOrNull?.getAttribute('full-path') ??
+      elementsNamed(
+        XmlDocument.parse(container),
+        'rootfile',
+      ).firstOrNull?.getAttribute('full-path') ??
       damaged();
-  final book = XmlDocument.parse(_part(archive, path) ?? damaged());
-  final items = {for (final i in _named(book, 'item')) i.getAttribute('id'): i};
+  final book = XmlDocument.parse(partOf(archive, path) ?? damaged());
+  final items = {for (final i in elementsNamed(book, 'item')) i.getAttribute('id'): i};
   final blocks = <Block>[];
-  for (final i in _named(book, 'itemref')) {
+  for (final i in elementsNamed(book, 'itemref')) {
     final item = items[i.getAttribute('idref')];
     final href = item?.getAttribute('href');
     if (href == null || (item!.getAttribute('properties') ?? '').contains('nav')) continue;
     final name = Uri.parse(path).resolve(href).path;
-    final page = _part(archive, Uri.decodeComponent(name)) ?? _part(archive, name);
+    final page = partOf(archive, Uri.decodeComponent(name)) ?? partOf(archive, name);
     if (page != null) blocks.addAll(_blocks(html.parse(page).body));
   }
   String? about(String name) {
-    final value = _named(book, name).firstOrNull?.innerText.trim();
+    final value = elementsNamed(book, name).firstOrNull?.innerText.trim();
     return value == null || value.isEmpty ? null : value;
   }
 
@@ -581,15 +516,18 @@ List<List<String>> parseTable(String text) {
 /// Reads a translation memory (TMX).
 ParallelTexts readTmx(String source) {
   final document = XmlDocument.parse(source);
-  final first = _named(document, 'header').firstOrNull?.getAttribute('srclang')?.toLowerCase();
+  final first = elementsNamed(
+    document,
+    'header',
+  ).firstOrNull?.getAttribute('srclang')?.toLowerCase();
   final languages = <String>{if (first != null && first != '*all*') first};
   final units = <(String, Map<String, String>, String)>[];
   final ids = <String>{};
-  for (final (i, unit) in _named(document, 'tu').indexed) {
+  for (final (i, unit) in elementsNamed(document, 'tu').indexed) {
     final texts = <String, String>{};
     for (final v in unit.childElements.where((e) => e.localName == 'tuv')) {
-      final language = _attribute(v, 'lang')?.toLowerCase();
-      final segment = _named(v, 'seg').firstOrNull;
+      final language = attributeOf(v, 'lang')?.toLowerCase();
+      final segment = elementsNamed(v, 'seg').firstOrNull;
       if (language == null || segment == null) continue;
       texts[language] = segment.innerText;
       languages.add(language);

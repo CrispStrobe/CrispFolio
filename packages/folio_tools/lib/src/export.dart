@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart' show FilledDocx, fillDocx;
 
 import 'columns.dart';
 import 'library.dart';
@@ -150,6 +151,11 @@ Uint8List exportText(
     _ => throw UserError('Unknown format "$format". There are ${exportFormats.keys.join(', ')}'),
   };
 }
+
+/// Writes [translation] into the Word document that [pack] was imported from,
+/// and keeps its layout. Credits go to its end.
+FilledDocx exportInto(Uint8List original, Pack pack, Pack translation) =>
+    fillDocx(original, pack, translation, credits: _credits([pack, translation]));
 
 /// A heading that an edition prints above a passage.
 String _title(Pack pack, int passage) => [

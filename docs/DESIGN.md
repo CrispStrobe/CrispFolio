@@ -110,6 +110,10 @@ against 82 %. It gives other hints, though, and knows no other language.
   Luther and King James, whose words are linked, and 92 % for the Vulgate, whose words are not.
   `onlyBeside` finds passages that only the translation has, so that none is left out silently. The
   app, `folio read --with`, `read_passage` in MCP and the export use the same two functions.
+- `fillDocx` puts a translation into the Word document that a text was imported from. It finds
+  the paragraphs as the import does, and changes only those whose text is still the same.
+  Runs of bold or coloured words, links and the marks of notes go with the words that render
+  theirs, by the links between the words, or else to the same place in proportion.
 - Verse numbers: `PackInfo.numbering` names the way of counting, and `alongside` finds
   the same verse in an edition that counts differently.
 - Machine translation runs on the device. A model gets one sentence at a time. Models that

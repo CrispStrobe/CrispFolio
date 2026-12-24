@@ -78,13 +78,16 @@ final _own = {
   ),
   'export': (
     'Writes a text into a file, also with translations beside it',
-    'folio export <text> [--format=…] [--with=…] [--view=…] [--by=…] [--ref=…] [--out=…]\n\n'
+    'folio export <text> [--format=…] [--with=…] [--view=…] [--by=…] [--ref=…] [--out=…]\n'
+        'folio export <text> --with=<translation> --into=<document.docx> --out=<new.docx>\n\n'
         'Formats: ${exportFormats.entries.map((e) => '${e.key} (${e.value.$1})').join(', ')}.\n'
         '  --with   ids of the texts beside it, with commas, such as a translation\n'
         '  --view   columns: side by side; lines: line by line; words: word by word\n'
         '  --by     passages, or sentences that belong together. Lines are sentences unless you\n'
         '           say otherwise. This works with one text beside it.\n'
         '  --ref    only this place\n'
+        '  --into   the Word document the text was imported from: the translation takes the place\n'
+        '           of its text, and the layout stays\n'
         '  --out    the file; without it <text>.<ending>',
   ),
   'services': (
@@ -356,9 +359,11 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
     ..addOption('view', allowed: ExportLayout.values.map((l) => l.name), defaultsTo: 'columns')
     ..addOption('by', allowed: const ['passages', 'sentences'])
     ..addOption('ref')
+    ..addOption('into')
     ..addOption('out');
   final parsed = parser.parse(arguments);
   if (parsed.rest.length != 1) throw UserError(_help('export'));
+  if (parsed.option('into') != null) return _exportInto(library, parsed);
   final layout = ExportLayout.values.byName(parsed.option('view')!);
   final pack = await library.open(parsed.rest.single), out = parsed.option('out');
   // The name of the file may say the format.
@@ -393,6 +398,43 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
   }
   await target.writeAsBytes(bytes);
   stdout.writeln(target.path);
+  return 0;
+}
+
+/// Puts a translation into the document that the text comes from.
+Future<int> _exportInto(FolderLibrary library, ArgResults parsed) async {
+  final into = File(parsed.option('into')!), out = parsed.option('out');
+  final other = parsed.option('with');
+  final more = ['format', 'view', 'by', 'ref'].where(parsed.wasParsed);
+  if (other == null || other.contains(',') || out == null || more.isNotEmpty) {
+    throw UserError(
+      'This needs one translation and a new file, and nothing else: '
+      'folio export <text> --with=<translation> --into=<document.docx> --out=<new.docx>',
+    );
+  }
+  final target = File(out);
+  if (!into.existsSync()) throw UserError('There is no file "${into.path}"');
+  if (target.existsSync() && FileSystemEntity.identicalSync(into.path, target.path)) {
+    throw UserError('--out must name another file than --into');
+  }
+  final pack = await library.open(parsed.rest.single), translation = await library.open(other);
+  final done = exportInto(await into.readAsBytes(), pack, translation);
+  await target.writeAsBytes(done.file);
+  stdout.writeln('${target.path}: ${done.filled} paragraphs translated');
+  void left(List<String> refs, String why) {
+    if (refs.isEmpty) return;
+    final some = refs.take(20).join(', ');
+    stdout.writeln('  ${refs.length} $why: $some${refs.length > 20 ? ' …' : ''}');
+  }
+
+  left(done.missing, 'have no translation and stay as they were');
+  left(done.changed, 'are not the same in the text and stay as they were');
+  if (!linked(pack, translation)) {
+    stdout.writeln(
+      '  Bold and italic words are lost where only a part of a paragraph has them. To keep them, '
+      'first link the words: folio align ${pack.info.id} ${translation.info.id}',
+    );
+  }
   return 0;
 }
 

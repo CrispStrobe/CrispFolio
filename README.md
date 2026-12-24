@@ -160,6 +160,16 @@ program, also when the two are divided differently:
 ./folio export munqidh --with=munqidh-de-machine --by=sentences --out=munqidh.tmx  # for CAT programs
 ```
 
+A translation can also take the place of the text in the Word document you imported. Styles,
+tables, pictures and notes stay, the notes in their language:
+
+```sh
+./folio import essay.docx --id=essay --language=la
+./folio translate-text essay --to=de
+./folio align essay essay-de-machine     # so that bold and italic words stay
+./folio export essay --with=essay-de-machine --into=essay.docx --out=essay-de.docx
+```
+
 Edition, licence and credits are always written into the file.
 
 ## Analyse
