@@ -191,6 +191,7 @@ class _OptionsBar extends StatelessWidget {
     required this.beside,
     required this.progress,
     required this.onLink,
+    this.onCancel,
   });
 
   final ReadingView view;
@@ -203,6 +204,7 @@ class _OptionsBar extends StatelessWidget {
   /// Share of the linking that is done, while it runs.
   final double? progress;
   final void Function([WordLinkModel? model]) onLink;
+  final VoidCallback? onCancel;
 
   @override
   Widget build(BuildContext context) {
@@ -217,11 +219,14 @@ class _OptionsBar extends StatelessWidget {
     final glosses = byWord && pack.layerNames.contains('gloss');
     final other = beside;
     final isLinked = other != null && linked(pack, other);
-    final marks = pack.layerNames.contains('marked');
     // The best of the models that this device can hold.
     final better = other == null
         ? null
         : linkModelsFor(pack, other).where(shelf.canHold).firstOrNull;
+    final points = [pack, ?other].any((p) => hasAddedMarks(p.info));
+    final endings =
+        shelf.showPoints &&
+        [pack, ?other].any((p) => hasAddedMarks(p.info) && hasVowelEndings(p.info.language));
     final hint = switch (other) {
       null when byWord && !glosses => tr(
         'This text has no glosses. Choose a translation beside it to see it below the words.',
@@ -236,7 +241,7 @@ class _OptionsBar extends StatelessWidget {
       ]),
       _ => null,
     };
-    if (hint == null && !(open && (latin || glosses || marks || other != null))) {
+    if (hint == null && !(open && (latin || glosses || points || other != null))) {
       return const SizedBox.shrink();
     }
     return Container(
@@ -268,17 +273,16 @@ class _OptionsBar extends StatelessWidget {
                 shelf.saveSettings();
               },
             ),
-          if (open && marks)
+          if (open && points)
             FilterChip(
-              label: Text(tr('Added marks')),
-              tooltip: tr('Vowel points or accents that a program chose'),
-              selected: shelf.showMarks,
+              label: Text(tr('Added points and accents')),
+              selected: shelf.showPoints,
               onSelected: (v) {
-                shelf.showMarks = v;
+                shelf.showPoints = v;
                 shelf.saveSettings();
               },
             ),
-          if (open && marks && shelf.showMarks && hasVowelEndings(pack.info.language))
+          if (open && endings)
             FilterChip(
               label: Text(tr('Vowels at the ends of words')),
               tooltip: tr('They mostly tell case and mood, and are the least sure'),
@@ -302,9 +306,27 @@ class _OptionsBar extends StatelessWidget {
           if (other != null && !isLinked)
             progress == null
                 ? FilledButton.tonal(onPressed: onLink, child: Text(tr('Link the words')))
-                : SizedBox(width: 160, child: LinearProgressIndicator(value: progress))
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(width: 160, child: LinearProgressIndicator(value: progress)),
+                      if (onCancel != null) ...[
+                        const SizedBox(width: 6),
+                        TextButton(onPressed: onCancel, child: Text(tr('Cancel'))),
+                      ],
+                    ],
+                  )
           else if (progress != null)
-            SizedBox(width: 160, child: LinearProgressIndicator(value: progress))
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(width: 160, child: LinearProgressIndicator(value: progress)),
+                if (onCancel != null) ...[
+                  const SizedBox(width: 6),
+                  TextButton(onPressed: onCancel, child: Text(tr('Cancel'))),
+                ],
+              ],
+            )
           else if (open && better != null && !isLinkedBy(better, pack.info, other!.info))
             TextButton(onPressed: () => onLink(better), child: Text(tr('Link the words better'))),
         ],

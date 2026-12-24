@@ -18,21 +18,31 @@ abstract interface class ModelStore {
   bool canHold(LocalModel model);
 
   Future<Set<String>> installed();
-  Future<void> get(LocalModel model, void Function(double done) onProgress);
+  Future<void> get(
+    LocalModel model,
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  });
   Future<void> remove(String id);
   Future<Translator> open(String id);
   Future<Encoder> openEncoder(String id);
 
   /// Links the words of a translation with the help of [model], as [linkWords]
   /// does without.
-  Future<Uint8List> link(LinkJob job, WordLinkModel model, void Function(double done) onProgress);
+  Future<Uint8List> link(
+    LinkJob job,
+    WordLinkModel model,
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  });
 
   /// Gives [text] with what [model] finds out about its words.
   Future<Uint8List> analyse(
     Uint8List text,
     AnalysisModel model,
-    void Function(double done) onProgress,
-  );
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  });
 
   /// See [MarkingLibrary.mark].
   Future<List<List<Reading>>> mark(MarkModel model, List<String> texts);
@@ -45,27 +55,28 @@ Future<Download> buildFromCatalogue(
   String ticket,
   void Function(int bytes) onBytes, {
   http.Client? client,
+  CancellationToken? cancel,
 }) async {
   client ??= http.Client();
   try {
-    return await download(entryOf(ticket), client, onBytes: onBytes);
+    return await download(entryOf(ticket), client, onBytes: onBytes, cancel: cancel);
   } finally {
     client.close();
   }
 }
 
 /// What can be added to the words of a text.
-enum Addition { lemmas, meanings, analysis, marks }
+enum Addition { lemmas, meanings, analysis, points }
 
-/// A text, and the files to take the addition from. Marks can also come from a
-/// model that has read the text, though not in browsers.
+/// A text, and the files to take the addition from. Points can also come from a
+/// model that has read the text.
 typedef TextJob = ({Addition add, Uint8List text, List<Uint8List> sources, ModelReadings? read});
 
 Uint8List addNow(TextJob job) => switch (job.add) {
   Addition.lemmas => withLemmas(job.text, job.sources),
   Addition.meanings => withMeanings(job.text, job.sources.single),
   Addition.analysis => withAnalysisOf(job.text, job.sources.single).bytes,
-  Addition.marks => withMarks(job.text, job.sources, model: job.read),
+  Addition.points => withMarks(job.text, job.sources, model: job.read),
 };
 
 /// The files of a translation and its source, and of texts to learn from.

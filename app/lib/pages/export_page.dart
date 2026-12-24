@@ -35,9 +35,7 @@ class _ExportPageState extends State<ExportPage> {
     _ => ExportLayout.columns,
   };
   late bool _sentences = _shelf.bySentence;
-  late final _canMark = widget.info.notes.any((n) => n.startsWith(marksNote));
-  late bool _marks = _canMark && _shelf.showMarks;
-  late bool _endings = _shelf.showEndings;
+  late bool _points = _shelf.showPoints, _endings = _shelf.showEndings;
   String? _error;
   bool _working = false;
   final _button = GlobalKey();
@@ -80,17 +78,19 @@ class _ExportPageState extends State<ExportPage> {
     });
     try {
       final pack = await _shelf.open(widget.info.id);
-      final shown = !_marks
-          ? pack
-          : _endings
-          ? pack.withAddedMarks
-          : pack.withoutAddedEndings;
       final beside = [for (final id in _beside) await _shelf.open(id)];
       final name = '${idFrom(widget.info.title)}.${exportFormats[_format]!.$2}';
       final into = _keepsLayout ? exportInto(_original!.$2, pack, beside.single) : null;
       final bytes =
           into?.file ??
-          exportText(shown, _format, beside: beside, layout: _layout, sentences: _sentences);
+          exportText(
+            _endings ? pack : pack.withoutAddedEndings,
+            _format,
+            beside: beside,
+            layout: _layout,
+            sentences: _sentences,
+            marks: _points && hasAddedMarks(pack.info),
+          );
       final left = into == null ? 0 : into.missing.length + into.changed.length;
       if (!mounted) return;
       final box = _button.currentContext?.findRenderObject() as RenderBox?;
@@ -191,15 +191,17 @@ class _ExportPageState extends State<ExportPage> {
           title: Text(tr('Sentence by sentence')),
           onChanged: (v) => setState(() => _sentences = v),
         ),
-      if (_canMark && !_keepsLayout)
+      if (hasAddedMarks(widget.info) && !_keepsLayout)
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          value: _marks,
-          title: Text(tr('Added marks')),
-          subtitle: Text(tr('Vowel points or accents that a program chose')),
-          onChanged: (v) => setState(() => _marks = v),
+          value: _points,
+          title: Text(tr('Added points and accents')),
+          onChanged: (v) => setState(() => _points = v),
         ),
-      if (_canMark && !_keepsLayout && _marks && hasVowelEndings(widget.info.language))
+      if (_points &&
+          hasAddedMarks(widget.info) &&
+          hasVowelEndings(widget.info.language) &&
+          !_keepsLayout)
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           value: _endings,

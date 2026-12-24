@@ -347,22 +347,25 @@ often each stands after and before which word. From that it chooses.
   there stay too, and only readings that agree with them count.
 - A passage teaches only if it is marked throughout. A word without points in a pointed Hebrew
   text teaches nothing: it is one that is not read as written.
-- A Hebrew or Arabic word that was seen only with another prefix, or only without one, gets its
-  readings from that form. How "and", "the", "in" and the like are marked, and what they do to the
-  letter behind them, comes from the words that were seen both ways. Such a word is always called
-  doubtful. In the Bible this halves the words without marks and gets 3 more of 100 right.
 - The share of a reading leaves something for one that was never seen: half a time of all the
   times the word was seen. Below 90 % it is called doubtful.
 - A Greek acute on the last syllable turns grave before another word. Whether it does not, as
   before enclitics, is learnt too.
 - Arabic readings that differ only in signs for "no vowel" are one.
+- A Hebrew word that was seen only without the letter for "and", "the", "in", "as", "to", "from" or
+  "that" before it, or only with one, is marked by the rules of grammar for that letter and the one
+  after it (`marks_prefixes.dart`). What was learnt decides only between "in a" and "in the", or
+  "and" and "then". How often that is right is tried on rare words that are known, for each prefix
+  alone; that is the share the reader sees. Below 25 % the word stays bare. On the books in the
+  table, 50 % of these words are right as a whole, and none is called sure.
+- In Arabic the same is learnt from the words that were seen both ways (`marks_learnt_prefixes.dart`).
 
 Measured with `folio_tools/tool/marks.dart` on works or books that were not learnt from. A word
 is right if all its marks are:
 
 | Learnt from | Tested on | Right | Never seen | Sure | of these right |
 |---|---|---|---|---|---|
-| `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 72.0 % | 6.5 % | 43 % | 96.6 % |
+| `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 71.8 % | 8.6 % | 43 % | 96.6 % |
 | `vandyck` without Luke | Luke (14,827 words) | 83.2 % | 3.7 % | 59 % | 98.2 % |
 | 17 works, 970,000 words | Plato, Gorgias (27,371 words) | 92.2 % | 5.8 % | 79 % | 98.4 % |
 | the same | Lysias 1 and 12, an author not among them (7,258 words) | 92.4 % | 5.4 % | 82 % | 99.1 % |
@@ -373,41 +376,61 @@ is right if all its marks are:
   those that were learnt from.
 - Learning a million words takes 5 seconds, and the program then takes 600 MB. One that stays open
   learns only once. It stops at three million words and says how many texts were not used.
-- A model (`folio get marks-arabic`, `marks-hebrew` or `marks-older-hebrew`) marks the words whose
-  likeliest reading has a share below 90 %, and those that were never seen. Both together are better than either:
+- A model (`folio get marks-arabic`, `marks-hebrew`, `marks-older-hebrew` or `marks-greek`) marks
+  the words whose likeliest reading has a share below 90 %, and those that were never seen:
 
-| Learnt from | Tested on | Texts | Model | Both |
-|---|---|---|---|---|
-| `vandyck` without the books tested | Ruth, Jonah, Mark, Ephesians (12,594 words) | 84.4 % | 88.7 % | 90.6 % |
-| `vandyck` | seven surahs of the Qur'an (7,145 words) | 47.2 % | 77.2 % | 75.7 % |
-| `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 72.0 % | 70.5 % | 76.0 % |
+| Learnt from | Tested on | Texts alone | With the model |
+|---|---|---|---|
+| `vandyck` without the books tested | Ruth, Jonah, Mark, Ephesians (12,593 words) | 84.4 % | 90.6 % |
+| `vandyck` | seven surahs of the Qur'an (7,145 words) | 47.2 % | 75.7 % |
+| `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 71.8 % | 76.2 % |
+| `wlc` | six tractates of the Mishnah (14,134 words) | 56.5 % | 79.4 % |
+| `wlc` and the rest of `mishnah` | four other tractates (6,350 words) | 86.6 % | 88.9 % |
+| 16 Greek works, 710,000 words | Antiphon 1 and 2 (4,279 words) | 88.0 % | 97.3 % |
+| the same | Xenophon, Anabasis (56,525 words) | 88.4 % | 98.0 % |
+| the same | Philostratus, `tlg0638.tlg001` (83,864 words) | 83.9 % | 96.9 % |
+| the same | Euripides, Medea (8,229 words) | 68.6 % | 89.3 % |
 
+- On the Qur'an the model alone is better (77.2 %). The Greek authors are not among those that the
+  model learnt from. Words that an edition itself leaves without points are not counted.
+- `marks-older-hebrew` and `marks-greek` decide a doubtful word only where they are surer than the
+  texts (`MarkModel.surer`). On the books for tuning, that gave 81.1 % of the Hebrew words right,
+  and 78.6 % if the model always decided. For Ichkil it is the other way round.
+- The Greek model writes a grave as an acute. `Marker` turns it by the words around it.
+- `marks-hebrew` is for modern Hebrew only: on the Bible it has 58 % of the words right, and the
+  texts more. For texts in modern Hebrew (`he`), `marks-older-hebrew` is still asked first, since the
+  texts with that code in the collections are rabbinic.
 - The vowels at the ends of Arabic words mostly tell case and mood, and are the least sure. They can
   be hidden (`--endings=no`, a switch in the app); those that are printed stay. Readings that differ
   only there then count as one, so fewer words are in doubt. The share of a model still includes
-  the ending, so it is lower than it could be.
+  the ending, so it is lower than it could be. `Pack.withoutAddedEndings` is the text read in this
+  way, for showing and for the export; a pack must not be built from it.
 - The native library of CrispEmbed runs the model if it is there and new enough, some hundreds of
   words in a second in one thread. More threads wait busily for each other, and on a computer with
   other work they took up to fifty times as long.
 - Otherwise `DartMarker` does it, also in browsers: 80 to 190 words in a second for each isolate or
   worker. On 5,900 words of Hebrew and Arabic its marks were those of the native library, with
   models of 16 or 32 bits. With 8 bits, 5 words differed, since it rounds only the weights.
-- `marks-hebrew` is for modern Hebrew only: on the Bible it has 58 % of the words right, and the
-  texts more.
-- `marks-older-hebrew` decides a doubtful word only where it is surer than the texts
-  (`MarkModel.surer`). On the books for tuning, that gave 81.1 % of the words right, and 78.6 % if it
-  always decided. For Ichkil it is the other way round.
-- For texts in modern Hebrew (`he`), `marks-older-hebrew` is asked first: the texts with that code
-  in the collections are rabbinic. On six tractates of the Mishnah (14,085 words) it gets 81.2 % of
-  the words right with `wlc`, and `wlc` alone 56.6 %.
-- `mishnah` is the pointed edition after the Kaufmann manuscript. On four other tractates (6,371
-  words), the rest of it gives 85.5 % without a model and 88.2 % with one. An unpointed Mishnah takes
-  most of its points from it, with the place. Bible books lose nothing by it (78.5 and 78.2 %).
 
-In the app, `withMarks` adds two layers to a text: `marked`, the word with its marks, empty where
-nothing was added, and `marking`, where they come from (`howMarked`). `text` stays as printed, so
-quotations, references and the search are the same with and without marks. `Pack.withAddedMarks` is the same
-text read with them, for showing and for the export; a pack must not be built from it.
+The marks of a whole text are stored with it in two layers (`marks_layer.dart`), made once, in
+the background. The words themselves stay as printed: they are what is searched, copied and
+compared.
+
+- `marked` has each word with its marks, and nothing where that is how it stands in the text.
+- `marks` says where they come from: `=<id> <ref>` for an edition that has the same words, the
+  share of the reading in per cent and then the other readings for one that a program chose, with
+  a `*` before it if that was a model, `?` for a word that was never seen.
+- If words were copied from an edition, the text gets its attribution, and its licence if that is
+  the stricter one. What is only learnt from an edition does not change them.
+- The app shows such words in the place of the bare ones, doubtful ones in grey: a line
+  below would run through the points. A tap
+  tells the origin and the other readings. A switch goes back to the text as printed.
+- Files are written with or without them. With them, the credits say that a program added them. The
+  transliteration uses them where they are shown.
+- It is offered only for texts that `lacksMarks` calls bare: fewer than 30 % of the words have a
+  mark.
+- Measured on Isaiah, Jonah and Ruth without their points (28,374 tokens), learnt from the rest of
+  `wlc`: 7 to 13 seconds, 600 MB.
 
 ## Aids for a text
 

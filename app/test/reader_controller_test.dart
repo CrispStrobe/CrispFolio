@@ -1,0 +1,94 @@
+import 'package:crispfolio/data/reading_view.dart';
+import 'package:crispfolio/pages/reader/controller.dart';
+import 'package:crispfolio/parts/details.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+
+import 'support.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('ReaderController resolves initial ref, jump history, and place persistence', () async {
+    final shelf = await shelfWith([greek()]);
+    final pack = await shelf.open('gnt');
+    final controller = ReaderController(pack: pack, shelf: shelf, ref: 'JHN.1.2');
+    addTearDown(controller.dispose);
+
+    expect(controller.anchor, 1);
+    expect(controller.current.value, 1);
+    expect(controller.canGoBack, isFalse);
+    expect(controller.canGoForward, isFalse);
+
+    // Jump to John 2:1 (index 51) and verify history stack.
+    final john2 = pack.find('JHN.2.1').single;
+    expect(controller.jump(john2), isTrue);
+    expect(controller.anchor, john2);
+    expect(controller.current.value, john2);
+    expect(shelf.places['gnt'], 'JHN.2.1');
+    expect(controller.canGoBack, isTrue);
+    expect(controller.canGoForward, isFalse);
+
+    // Jumping to the same passage is a no-op.
+    expect(controller.jump(john2), isFalse);
+
+    // Go back and forward.
+    expect(controller.goBack(), isTrue);
+    expect(controller.anchor, 1);
+    expect(shelf.places['gnt'], 'JHN.1.2');
+    expect(controller.canGoBack, isFalse);
+    expect(controller.canGoForward, isTrue);
+
+    expect(controller.goForward(), isTrue);
+    expect(controller.anchor, john2);
+    expect(shelf.places['gnt'], 'JHN.2.1');
+  });
+
+  test('ReaderController manages beside texts, view modes, and word detail reloads', () async {
+    final primary = greek();
+    final derived = importMacula([
+      head,
+      'JHN 1:1!1\tIn\t \tin\t\t\t',
+      'JHN 1:2!1\tword\t.\tword\t\t\t',
+    ], info('gnt-en-machine', 'en', 'bible'));
+    final unrelated = importMacula([
+      head,
+      'GEN 1:1!1\tGod\t.\tgod\t\t\t',
+    ], info('ot', 'en', 'bible'));
+    final shelf = await shelfWith([primary, derived, unrelated]);
+    final pack = await shelf.open('gnt');
+    final controller = ReaderController(pack: pack, shelf: shelf, query: Query.parse('λογος'));
+    addTearDown(controller.dispose);
+
+    expect(controller.marked, isNotEmpty);
+    // Derived texts appear before unrelated ones with the same reference scheme.
+    expect(controller.others.map((p) => p.id).toList(), ['gnt-en-machine', 'ot']);
+    expect(controller.viewFor(roomy: true), ReadingView.text);
+
+    // Incompatible biblical edition returns BesideIncompatible.
+    final bad = await controller.setBeside('ot', roomy: true);
+    expect(bad, isA<BesideIncompatible>());
+    expect(controller.beside, isNull);
+
+    // Compatible machine translation attaches and switches default view.
+    final shown = await controller.setBeside('gnt-en-machine', roomy: true);
+    expect(shown, isA<BesideShown>().having((s) => s.isMachine, 'isMachine', isTrue));
+    expect(controller.beside?.info.id, 'gnt-en-machine');
+    expect(controller.viewFor(roomy: true), ReadingView.columns);
+    expect(controller.viewFor(roomy: false), ReadingView.lines);
+
+    // Selecting a word detail survives a pack reload with updated layers.
+    controller.selectDetail(Detail.word(pack, 0));
+    final reloaded = Pack.open(primary.pack.build());
+    controller.updatePack(reloaded);
+    expect(identical(controller.detail?.pack, reloaded), isTrue);
+    expect(controller.detail?.token, 0);
+
+    // Clearing beside resets to single-text mode.
+    final cleared = await controller.setBeside(null, roomy: true);
+    expect(cleared, isA<BesideCleared>());
+    expect(controller.beside, isNull);
+    expect(controller.viewFor(roomy: true), ReadingView.text);
+  });
+}

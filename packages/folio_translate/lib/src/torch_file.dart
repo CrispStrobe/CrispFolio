@@ -32,7 +32,11 @@ class TorchFile {
     final out = _Pickle(list).matrices();
     for (final (m, width) in out) {
       // Two matrices may have the same numbers.
-      final size = m.shape.fold(width, (a, b) => a * b);
+      var size = width;
+      for (final dim in m.shape) {
+        if (dim < 0 || (dim > 0 && size > _maxTensorBytes ~/ dim)) throw _unknown;
+        size *= dim;
+      }
       if ((_sizes[m.part] ??= size) != size) throw _unknown;
     }
     // The archive has the parts by the letters of their names: 0, 1, 10, 100, 101.
@@ -83,19 +87,40 @@ class TorchFile {
 }
 
 /// Follows the commands of a pickle that builds a list of matrices.
+const _maxTensorBytes = 0x1000000000;
+
 class _Pickle {
   _Pickle(this._bytes) : _data = ByteData.sublistView(_bytes);
+
+  static const _maxSteps = 2000000;
 
   final Uint8List _bytes;
   final ByteData _data;
   int _at = 0;
   final _stack = <Object?>[], _marks = <int>[], _known = <int, Object?>{};
 
-  int get _byte => _bytes[_at++];
-  int get _long => _data.getUint32((_at += 4) - 4, Endian.little);
-  String _text(int length) => utf8.decode(Uint8List.sublistView(_bytes, _at, _at += length));
+  void _need(int count) {
+    if (count < 0 || count > _bytes.length - _at) throw _unknown;
+  }
+
+  int get _byte {
+    _need(1);
+    return _bytes[_at++];
+  }
+
+  int get _long {
+    _need(4);
+    return _data.getUint32((_at += 4) - 4, Endian.little);
+  }
+
+  String _text(int length) {
+    _need(length);
+    return utf8.decode(Uint8List.sublistView(_bytes, _at, _at += length));
+  }
+
   String get _line {
     final end = _bytes.indexOf(10, _at);
+    if (end < 0) throw _unknown;
     final out = _text(end - _at);
     _at++;
     return out;
@@ -103,12 +128,14 @@ class _Pickle {
 
   /// What was put on the pile since the last mark.
   List<Object?> _taken() {
+    if (_marks.isEmpty) throw _unknown;
     final from = _marks.removeLast(), out = _stack.sublist(from);
     _stack.length = from;
     return out;
   }
 
   List<Object?> _last(int count) {
+    if (_stack.length < count) throw _unknown;
     final out = _stack.sublist(_stack.length - count);
     _stack.length -= count;
     return out;
@@ -125,21 +152,27 @@ class _Pickle {
       throw _unknown;
     } on TypeError {
       throw _unknown;
+    } on StateError {
+      throw _unknown;
     }
     if (all is! Map) throw _unknown;
     return [
       for (final MapEntry(:key, :value) in all.entries)
-        if (value case (:final String part, :final List<int> shape, :final int width))
-          ((name: key as String, shape: shape, part: part), width)
+        if ((key, value) case (
+          final String name,
+          (:final String part, :final List<int> shape, :final int width),
+        ))
+          ((name: name, shape: shape, part: part), width)
         else
           throw _unknown,
     ];
   }
 
   Object? _run() {
-    while (true) {
+    for (var step = 0; step < _maxSteps; step++) {
       switch (_byte) {
         case 0x80: // the version
+          _need(1);
           _at++;
         case 0x63: // a function, of which only the name is of interest
           _stack.add(('$_line.$_line',));
@@ -156,8 +189,10 @@ class _Pickle {
         case 0x4B:
           _stack.add(_byte);
         case 0x4D:
+          _need(2);
           _stack.add(_data.getUint16((_at += 2) - 2, Endian.little));
         case 0x4A:
+          _need(4);
           _stack.add(_data.getInt32((_at += 4) - 4, Endian.little));
         case 0x88:
           _stack.add(true);
@@ -188,6 +223,7 @@ class _Pickle {
           (_stack.last as Map)[key] = value;
         case 0x75:
           final all = _taken(), map = _stack.last as Map;
+          if (all.length.isOdd) throw _unknown;
           for (var i = 0; i < all.length; i += 2) {
             map[all[i]] = all[i + 1];
           }
@@ -199,17 +235,29 @@ class _Pickle {
           throw _unknown;
       }
     }
+    throw _unknown;
   }
 
   Object _made((String,) function, List<Object?> given) {
     if (function.$1 == 'collections.OrderedDict') return <Object?, Object?>{};
     if (function.$1 != 'torch._utils._rebuild_tensor_v2') throw _unknown;
+    if (given.length < 4) throw _unknown;
     final (kind as (String,), String part, int count) = given[0]! as (Object?, String, int);
-    final shape = (given[2]! as List).cast<int>(), steps = (given[3]! as List).cast<int>();
+    if (given[2] is! List || given[3] is! List) throw _unknown;
+    final rawShape = given[2]! as List, rawSteps = given[3]! as List;
+    if (rawShape.length != rawSteps.length) throw _unknown;
+    final shape = <int>[], steps = <int>[];
+    for (var i = 0; i < rawShape.length; i++) {
+      final d = rawShape[i], s = rawSteps[i];
+      if (d is! int || s is! int || d < 0 || s < 0) throw _unknown;
+      shape.add(d);
+      steps.add(s);
+    }
     // Row by row, from the first number to the last.
     var all = 1;
     for (var i = shape.length - 1; i >= 0; i--) {
       if (steps[i] != all && shape[i] != 1) throw _unknown;
+      if (shape[i] > 0 && all > _maxTensorBytes ~/ shape[i]) throw _unknown;
       all *= shape[i];
     }
     final width = switch (kind.$1) {

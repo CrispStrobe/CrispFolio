@@ -1,0 +1,82 @@
+import 'package:crispfolio/data/routes.dart';
+import 'package:crispfolio/main.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+void main() {
+  test('route parser and formatter handle tabs, search queries, marks, and reader refs', () {
+    expect(parseFolioRoute('/'), isA<HomeTabRoute>().having((r) => r.index, 'index', 0));
+    expect(parseFolioRoute('/texts'), isA<HomeTabRoute>().having((r) => r.index, 'index', 0));
+    expect(
+      parseFolioRoute('/search?q=%CE%BB%CE%BF%CE%B3%CE%BF%CF%82'),
+      isA<HomeTabRoute>()
+          .having((r) => r.index, 'index', 1)
+          .having((r) => r.query, 'query', 'λογος'),
+    );
+    expect(
+      parseFolioRoute('#/dictionaries'),
+      isA<HomeTabRoute>().having((r) => r.index, 'index', 2),
+    );
+    expect(parseFolioRoute('/quotations'), isA<HomeTabRoute>().having((r) => r.index, 'index', 3));
+    expect(parseFolioRoute('/settings'), isA<HomeTabRoute>().having((r) => r.index, 'index', 4));
+    expect(parseFolioRoute('/marks'), isA<MarksRoute>());
+
+    final read = parseFolioRoute('/read/sblgnt/JHN.1.1?q=%CE%BB%CE%BF%CE%B3%CE%BF%CF%82');
+    expect(
+      read,
+      isA<ReadRoute>()
+          .having((r) => r.id, 'id', 'sblgnt')
+          .having((r) => r.ref, 'ref', 'JHN.1.1')
+          .having((r) => r.query, 'query', isNotNull),
+    );
+    // Invalid query string in URL does not crash parsing.
+    expect(
+      parseFolioRoute('/read/sblgnt/JHN.1.1?q=%22unclosed'),
+      isA<ReadRoute>().having((r) => r.query, 'query', isNull),
+    );
+    expect(
+      parseFolioRoute('/unknown/path'),
+      isA<HomeTabRoute>().having((r) => r.index, 'index', 0),
+    );
+
+    for (final damaged in ['/read/sblgnt/%E0%A4%A', '/search?q=%FF', '#/read/%FF/1']) {
+      expect(parseFolioRoute(damaged), isA<HomeTabRoute>(), reason: damaged);
+    }
+
+    expect(tabRouteName(0), '/');
+    expect(tabRouteName(1, query: 'λογος'), '/search?q=%CE%BB%CE%BF%CE%B3%CE%BF%CF%82');
+    expect(readerRouteName('sblgnt', ref: 'Joh 1,1'), '/read/sblgnt/Joh%201%2C1');
+  });
+
+  testWidgets('deep link to /read/<id>/<ref> opens passage and backs to HomePage', (tester) async {
+    final shelf = await shelfWith([greek()]);
+    tester.view
+      ..physicalSize = desktop
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: '/read/gnt/JHN.2.1'));
+    await tester.pumpAndSettle();
+    expect(find.text('Title of gnt'), findsOneWidget);
+    expect(find.textContaining('2:1'), findsWidgets);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationRail), findsOneWidget);
+  });
+
+  testWidgets('deep link to /search?q= opens Search tab and runs the query', (tester) async {
+    final shelf = await shelfWith([greek()]);
+    tester.view
+      ..physicalSize = desktop
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: '/search?q=λογος'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<NavigationRail>(find.byType(NavigationRail)).selectedIndex, 1);
+    expect(find.textContaining('λόγος', findRichText: true), findsWidgets);
+  });
+}

@@ -27,13 +27,22 @@ jobs:
           cache: true
       - name: Resolve
         run: dart pub get
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed packages tool/licence_check.dart
       - name: Analyse
-        run: dart analyze packages
+        run: dart analyze packages tool/licence_check.dart
       - name: Test
         run: |
           for package in packages/*/; do
             echo "::group::$package"
             dart test "$package"
+            echo "::endgroup::"
+          done
+      - name: Browser tests
+        run: |
+          for package in packages/folio_core packages/folio_translate; do
+            echo "::group::$package (chrome)"
+            (cd "$package" && dart test -p chrome)
             echo "::endgroup::"
           done
       - name: Licences
@@ -54,7 +63,16 @@ jobs:
           cache: true
       - name: Resolve
         run: flutter pub get
+      - name: Licences
+        working-directory: .
+        run: dart tool/licence_check.dart --app
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed lib test
       - name: Analyse
         run: flutter analyze
       - name: Test
         run: flutter test
+      - name: Web build
+        run: |
+          flutter build web --no-web-resources-cdn
+          dart compile js -O2 --no-source-maps lib/worker.dart -o build/web/worker.js

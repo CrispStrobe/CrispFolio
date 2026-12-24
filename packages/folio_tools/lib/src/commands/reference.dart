@@ -264,17 +264,15 @@ Future<Json> _manuscripts(Library _, Json a) async {
   };
 }
 
+/// Builds the Wörterbuchnetz API URL with each path segment encoded individually.
+Uri woerterbuchAddress(String dictionary, String word) => Uri(
+  scheme: 'https',
+  host: 'api.woerterbuchnetz.de',
+  pathSegments: ['open-api', 'dictionaries', dictionary, 'lemmata', word],
+);
+
 Future<Json> _woerterbuch(Library _, Json a) async {
-  final address = Uri.https(
-    'api.woerterbuchnetz.de',
-    [
-      'open-api',
-      'dictionaries',
-      a['dictionary'] as String,
-      'lemmata',
-      a['word'] as String,
-    ].join('/'),
-  );
+  final address = woerterbuchAddress(a['dictionary'] as String, a['word'] as String);
   final http.Response response;
   try {
     response = await http.get(address).timeout(const Duration(seconds: 20));
@@ -297,10 +295,10 @@ Future<Json> _woerterbuch(Library _, Json a) async {
       if (entries is List<Object?>)
         for (final e in entries.whereType<Json>().take(100))
           {
-            'headword': _plain(e['lemma']),
+            'headword': decodeWoerterbuchText(e['lemma']),
             'dictionary': e['sigle'],
-            'grammar': ?_plain(e['gram']),
-            'place': ?_plain(e['bookref']),
+            'grammar': ?decodeWoerterbuchText(e['gram']),
+            'place': ?decodeWoerterbuchText(e['bookref']),
             'link': e['wbnetzlink'],
           },
     ],
@@ -309,13 +307,12 @@ Future<Json> _woerterbuch(Library _, Json a) async {
 
 /// Wörterbuchnetz leaves character references in its JSON and writes unknown
 /// parts of a page number as `[?]`.
-String? _plain(Object? value) {
+String? decodeWoerterbuchText(Object? value) {
   if (value is! String) return null;
-  final text = value
-      .replaceAllMapped(
-        RegExp(r'&#x([0-9a-fA-F]{1,6});'),
-        (m) => String.fromCharCode(int.parse(m[1]!, radix: 16)),
-      )
-      .trim();
+  final text = value.replaceAllMapped(RegExp(r'&#x([0-9a-fA-F]{1,6});'), (m) {
+    final code = int.parse(m[1]!, radix: 16);
+    if (code > 0x10FFFF || (code >= 0xD800 && code <= 0xDFFF)) return m[0]!;
+    return String.fromCharCode(code);
+  }).trim();
   return text.isEmpty || text.contains('[?]') ? null : text;
 }

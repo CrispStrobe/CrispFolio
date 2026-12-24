@@ -3,9 +3,11 @@ import 'dart:typed_data';
 import 'endings.dart';
 import 'fold.dart';
 import 'pack.dart';
+import 'similar.dart';
 import 'unicode.dart';
 import 'words.dart';
 
+part 'marks_learnt_prefixes.dart';
 part 'marks_prefixes.dart';
 part 'marks_quoted.dart';
 
@@ -182,30 +184,6 @@ class MarkedWord {
   final Quoted? quoted;
 
   double get share => readings.isEmpty ? 0 : readings.first.share;
-
-  /// What became of the characters [from]..[to] of [original]. They must not
-  /// divide a letter from its marks.
-  String part(int from, int to) {
-    if (from <= 0 && to >= original.length) return text;
-    final before = _letterStarts(original), after = _letterStarts(text);
-    int at(int offset) {
-      final letter = before.indexWhere((s) => s >= offset);
-      return letter < 0 || letter >= after.length ? text.length : after[letter];
-    }
-
-    return text.substring(at(from), at(to));
-  }
-
-  /// Where the letters begin. Adding marks changes neither number nor order.
-  static List<int> _letterStarts(String s) {
-    final out = <int>[];
-    var at = 0;
-    for (final rune in s.runes) {
-      if (!isMark(rune) || out.isEmpty) out.add(at);
-      at += rune > 0xFFFF ? 2 : 1;
-    }
-    return out;
-  }
 }
 
 /// Adds marks to words by what stands in texts that have them. It knows only
@@ -268,6 +246,7 @@ class Marker {
     final matches = wordPattern.allMatches(passage).toList();
     final words = [for (final m in matches) _form(m[0]!)];
     _prefixes = null;
+    _learntPrefixes = null;
     var letters = 0, marked = 0, wordsMarked = 0;
     for (final word in words) {
       letters += word.letters;
@@ -302,9 +281,38 @@ class Marker {
     return true;
   }
 
+  static void _increase(Map<int, int> map, int key) => map[key] = (map[key] ?? 0) + 1;
+
+  /// For Hebrew, made when it is first needed after something was learnt.
   _Prefixes? _prefixes;
 
-  static void _increase(Map<int, int> map, int key) => map[key] = (map[key] ?? 0) + 1;
+  /// The same for Arabic.
+  _LearntPrefixes? _learntPrefixes;
+
+  /// A Hebrew word that was seen only without the letter for "and", "the" or
+  /// the like before it, or only with one.
+  MarkedWord? _restoreByPrefix(String original, List<_Letter> word, bool marked) {
+    final scores = {
+      for (final e in (_prefixes ??= _Prefixes(_ids, _readings)).readings(_keyOf(word)).entries)
+        if (_agrees(word, e.key.split(','))) e.key: e.value,
+    };
+    if (scores.isEmpty) return null;
+    final sorted = scores.entries.toList()
+      ..sort((a, b) {
+        final byScore = b.value.compareTo(a.value);
+        return byScore != 0 ? byScore : a.key.compareTo(b.key);
+      });
+    final found = [
+      for (final e in sorted) Reading(_write(word, e.key.split(','), grave: false), e.value),
+    ];
+    final text = found.first.text;
+    return MarkedWord(
+      original,
+      text,
+      marked && text == original ? Marking.kept : Marking.added,
+      found,
+    );
+  }
 
   static bool _noPause(String text, Match word, Match next) =>
       text.substring(word.end, next.start).trim().isEmpty;
@@ -430,7 +438,12 @@ class Marker {
     final marked = word.any((l) => l.marks.isNotEmpty);
     final readings = _readings[id];
     if (readings == null) {
-      return _derive(original, word) ??
+      final inferred = switch (_family) {
+        'hebrew' => _restoreByPrefix(original, word, marked),
+        'arabic' => _derive(original, word),
+        _ => null,
+      };
+      return inferred ??
           MarkedWord(original, original, marked ? Marking.kept : Marking.unknown, const []);
     }
     int total(Iterable<int?> counts) => counts.fold(0, (sum, n) => sum + (n ?? 0));
@@ -475,8 +488,11 @@ class Marker {
   MarkedWord? _derive(String original, List<_Letter> word) {
     final letters = _prefixLetters[_family];
     if (letters == null) return null;
-    final scores = (_prefixes ??= _Prefixes(letters, _ids, _readings)).readings(_keyOf(word))
-      ..removeWhere((reading, _) => !_agrees(word, reading.split(',')));
+    final scores = (_learntPrefixes ??= _LearntPrefixes(
+      letters,
+      _ids,
+      _readings,
+    )).readings(_keyOf(word))..removeWhere((reading, _) => !_agrees(word, reading.split(',')));
     if (scores.isEmpty) return null;
     if (_family == 'arabic') _joinSukuns(scores);
     final sorted = scores.entries.toList()

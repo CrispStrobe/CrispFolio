@@ -31,17 +31,38 @@ class ModelNode {
     final array = _parameters[name];
     if (array case {
       'type': '<f4',
-      'shape': final List<Object?> shape,
+      'shape': final List<Object?> rawShape,
       'data': final Uint8List data,
     }) {
-      return Matrix(shape.cast<int>(), floats(data));
+      final shape = <int>[];
+      var expected = 1;
+      for (final dim in rawShape) {
+        if (dim is! int || dim < 0) {
+          throw FormatException('The layer ${this.name} has an invalid matrix shape for $name');
+        }
+        if (dim > 0 && expected > (data.length ~/ 4) ~/ dim + 1) {
+          throw FormatException('The layer ${this.name} matrix $name does not match its data size');
+        }
+        shape.add(dim);
+        expected *= dim;
+      }
+      final numbers = floats(data);
+      if (shape.isNotEmpty && numbers.length != expected) {
+        throw FormatException('The layer ${this.name} matrix $name does not match its data size');
+      }
+      return Matrix(shape, numbers);
     }
     throw FormatException('The layer ${this.name} has no matrix $name that can be read');
   }
 }
 
 /// Little-endian numbers of 32 bits, copied to where the processor wants them.
-Float32List floats(Uint8List data) => Uint8List.fromList(data).buffer.asFloat32List();
+Float32List floats(Uint8List data) {
+  if (data.length % 4 != 0) {
+    throw FormatException('Matrix byte length ${data.length} is not a multiple of 4');
+  }
+  return Uint8List.fromList(data).buffer.asFloat32List();
+}
 
 /// The layers in the file of a model, in the order in which thinc visits them.
 class ModelFile {
@@ -50,17 +71,15 @@ class ModelFile {
       'nodes': final List<Object?> nodes,
       'attrs': final List<Object?> attributes,
       'params': final List<Object?> parameters,
-    }) {
+    } when attributes.length == nodes.length && parameters.length == nodes.length) {
       for (final (i, node) in nodes.indexed) {
         if (node case {'name': final String name, 'refs': final Map<Object?, Object?> refs}) {
-          this.nodes.add(
-            ModelNode(
-              name,
-              refs,
-              attributes[i]! as Map<Object?, Object?>,
-              parameters[i]! as Map<Object?, Object?>,
-            ),
-          );
+          final attrs = attributes[i];
+          final params = parameters[i];
+          if (attrs is! Map<Object?, Object?> || params is! Map<Object?, Object?>) {
+            throw const FormatException('The file is not a thinc model');
+          }
+          this.nodes.add(ModelNode(name, refs, attrs, params));
         }
       }
     } else {

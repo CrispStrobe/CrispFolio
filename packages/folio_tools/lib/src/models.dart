@@ -1,12 +1,16 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
 
 import 'analysis.dart';
+import 'cancel.dart';
 import 'library.dart';
+import 'persistently.dart';
 import 'link_models.dart';
 import 'machine.dart';
 import 'marks.dart';
@@ -27,6 +31,7 @@ sealed class LocalModel {
     this.script,
     this.parts = 1,
     this.native,
+    this.sha256,
   });
 
   final String id, title;
@@ -50,6 +55,9 @@ sealed class LocalModel {
 
   /// How many parts a finished file comes in: `address.1`, `address.2` and so on.
   final int parts;
+
+  /// Expected lowercase hex SHA-256 of the finished model file, if pinned.
+  final String? sha256;
 
   /// Whether it is converted as it arrives, without keeping what was loaded.
   bool get convertsInPassing => convert && this is! TranslationModel;
@@ -79,6 +87,7 @@ class TranslationModel extends LocalModel {
     super.convert,
     this.bibleOnly = const {},
     super.native,
+    super.sha256,
   });
 
   /// Languages of the texts it was made for. Empty means nearly all.
@@ -112,6 +121,7 @@ class MeaningSearchModel extends LocalModel {
     super.convert,
     this.languages = const {},
     this.prompt = 'query: ',
+    super.sha256,
   });
 
   /// The languages it was made for. Empty means nearly all. A model for a few
@@ -142,6 +152,7 @@ class AnalysisModel extends LocalModel {
     super.parts,
     this.names = false,
     this.knowsNames = false,
+    super.sha256,
   });
 
   final String language;
@@ -187,6 +198,7 @@ class WordLinkModel extends LocalModel {
     required super.address,
     super.weights,
     super.pieces,
+    super.sha256,
   }) : super(convert: true);
 
   /// The languages of the texts and of their translations.
@@ -345,6 +357,19 @@ abstract interface class ModelWorkshop {
   Future<void> write(Uint8List part);
 }
 
+/// A [ModelWorkshop] that can resume an interrupted single-file download from
+/// bytes already written on disk.
+abstract interface class ResumableWorkshop implements ModelWorkshop {
+  /// Bytes already written to the partial file.
+  int get resumeOffset;
+
+  /// Discards any partial data and starts writing from byte 0 again.
+  Future<void> reset();
+
+  /// Computes the SHA-256 hex digest of the bytes written so far.
+  Future<String> digestSha256();
+}
+
 /// Loads [model] and hands the finished file to [workshop], part by part.
 /// [onProgress] hears the share that is done.
 Future<void> downloadModel(
@@ -352,16 +377,26 @@ Future<void> downloadModel(
   http.Client client,
   ModelWorkshop workshop, {
   void Function(double done)? onProgress,
+  Duration timeout = const Duration(minutes: 2),
+  Duration pause = const Duration(seconds: 1),
+  CancellationToken? cancel,
 }) async {
-  Future<Stream<List<int>>> open(String address) async {
-    final response = await client.send(http.Request('GET', Uri.parse(address)));
-    if (response.statusCode != 200) throw UserError('$address answered ${response.statusCode}');
-    return response.stream;
-  }
+  cancel?.throwIfCancelled();
+  Future<Stream<List<int>>> open(String address) => persistently(pause, () async {
+    final request = http.Request('GET', Uri.parse(address));
+    final stream = (await answerTo(
+      client,
+      request,
+      timeout,
+      cancel: cancel,
+    )).stream.timeout(timeout);
+    return cancel?.bind(stream) ?? stream;
+  }, cancel: cancel);
 
   var arrived = 0;
   const share = 0.85;
   Stream<List<int>> counted(Stream<List<int>> data, double share) => data.map((part) {
+    cancel?.throwIfCancelled();
     arrived += part.length;
     onProgress?.call((arrived / (model.megabytes * 1e6)).clamp(0, 1) * share);
     return part;
@@ -369,17 +404,57 @@ Future<void> downloadModel(
 
   try {
     if (!model.convert) {
+      if (model.parts == 1 && workshop is ResumableWorkshop) {
+        var most = workshop.resumeOffset;
+        await persistently(
+          pause,
+          () => _goOn(model.address, client, workshop, timeout, (data) => counted(data, 1), (n) {
+            arrived = n;
+          }, cancel: cancel),
+          furtherOn: () {
+            final further = workshop.resumeOffset > most;
+            if (further) most = workshop.resumeOffset;
+            return further;
+          },
+          cancel: cancel,
+        );
+        cancel?.throwIfCancelled();
+        if (model.sha256 case final expected?) {
+          final actual = await workshop.digestSha256();
+          if (actual != expected.toLowerCase()) {
+            await workshop.reset();
+            throw UserError('Checksum mismatch for ${model.id}');
+          }
+        }
+        return;
+      }
+      final digest = _DigestSink();
+      final hasher = model.sha256 == null ? null : sha256.startChunkedConversion(digest);
       for (var i = 1; i <= model.parts; i++) {
+        cancel?.throwIfCancelled();
         final address = model.parts == 1 ? model.address : '${model.address}.$i';
         await for (final part in counted(await open(address), 1)) {
-          await workshop.write(Uint8List.fromList(part));
+          cancel?.throwIfCancelled();
+          final chunk = Uint8List.fromList(part);
+          hasher?.add(chunk);
+          await workshop.write(chunk);
+        }
+      }
+      cancel?.throwIfCancelled();
+      if (hasher != null) {
+        hasher.close();
+        if (digest.value.toString() != model.sha256!.toLowerCase()) {
+          throw UserError('Checksum mismatch for ${model.id}');
         }
       }
       return;
     }
     Future<Uint8List> file(String name) async {
       final out = BytesBuilder(copy: false);
-      await (await open('${model.address}/$name')).forEach(out.add);
+      await for (final chunk in await open('${model.address}/$name')) {
+        cancel?.throwIfCancelled();
+        out.add(chunk);
+      }
       return out.takeBytes();
     }
 
@@ -393,7 +468,10 @@ Future<void> downloadModel(
         weights: counted(await open('${model.address}/${model.weights}'), 1),
         layers: model is WordLinkModel ? WordLinkModel.layers : null,
         script: model.script,
-        write: workshop.write,
+        write: (part) async {
+          cancel?.throwIfCancelled();
+          await workshop.write(part);
+        },
       );
     }
     await convertMarian(
@@ -404,10 +482,87 @@ Future<void> downloadModel(
       sourcePieces: await file('source.spm'),
       targetPieces: await file('target.spm'),
       weights: await workshop.keep(counted(await open('${model.address}/${model.weights}'), share)),
-      write: workshop.write,
-      onProgress: (done) => onProgress?.call(share + done * (1 - share)),
+      write: (part) async {
+        cancel?.throwIfCancelled();
+        await workshop.write(part);
+      },
+      onProgress: (done) {
+        cancel?.throwIfCancelled();
+        onProgress?.call(share + done * (1 - share));
+      },
     );
+  } on CancelledException {
+    rethrow;
   } on http.ClientException catch (e) {
+    if (cancel?.isCancelled ?? false) throw const CancelledException();
     throw UserError('Download failed: ${e.message}');
+  } on TimeoutException {
+    if (cancel?.isCancelled ?? false) throw const CancelledException();
+    throw UserError('Download timed out');
   }
+}
+
+/// Loads the file at [address] from where [workshop] has got to. [from] hears
+/// where that is.
+Future<void> _goOn(
+  String address,
+  http.Client client,
+  ResumableWorkshop workshop,
+  Duration timeout,
+  Stream<List<int>> Function(Stream<List<int>>) counted,
+  void Function(int offset) from, {
+  CancellationToken? cancel,
+}) async {
+  cancel?.throwIfCancelled();
+  final offset = workshop.resumeOffset;
+  from(offset);
+  final request = http.Request('GET', Uri.parse(address));
+  if (offset > 0) request.headers['Range'] = 'bytes=$offset-';
+  var response = await answerTo(
+    client,
+    request,
+    timeout,
+    good: {
+      200,
+      if (offset > 0) ...{206, 416},
+    },
+    cancel: cancel,
+  );
+  if (offset > 0 && !_continues(response, offset)) {
+    await workshop.reset();
+    from(0);
+    // A server that ignores the range sends the whole file.
+    if (response.statusCode != 200) {
+      await (cancel?.bind(response.stream.timeout(timeout)) ?? response.stream.timeout(timeout))
+          .drain<void>();
+      response = await answerTo(
+        client,
+        http.Request('GET', Uri.parse(address)),
+        timeout,
+        cancel: cancel,
+      );
+    }
+  }
+  final stream = cancel?.bind(response.stream.timeout(timeout)) ?? response.stream.timeout(timeout);
+  await for (final part in counted(stream)) {
+    cancel?.throwIfCancelled();
+    await workshop.write(Uint8List.fromList(part));
+  }
+}
+
+/// Whether [response] is the rest of a file from [offset] on.
+bool _continues(http.StreamedResponse response, int offset) {
+  if (response.statusCode != 206) return false;
+  final range = response.headers['content-range'];
+  return range == null || range.startsWith('bytes $offset-');
+}
+
+class _DigestSink implements Sink<Digest> {
+  late Digest value;
+
+  @override
+  void add(Digest data) => value = data;
+
+  @override
+  void close() {}
 }

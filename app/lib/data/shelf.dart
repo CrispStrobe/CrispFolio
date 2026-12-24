@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -12,11 +13,21 @@ import 'build.dart' as build;
 import 'mark.dart';
 import 'notices.dart';
 import 'reading_view.dart';
+import 'secrets.dart';
+import 'shelf_notifiers.dart';
 import 'storage.dart';
 
-typedef AddTo = Future<Uint8List> Function(build.TextJob job);
-typedef Linker = Future<Uint8List> Function(build.LinkJob job, void Function(double) onProgress);
-typedef Downloader = Future<Download> Function(String id, void Function(int bytes) onBytes);
+typedef AddTo = Future<Uint8List> Function(build.TextJob job, {CancellationToken? cancel});
+typedef Linker = Future<Uint8List> Function(
+  build.LinkJob job,
+  void Function(double) onProgress, {
+  CancellationToken? cancel,
+});
+typedef Downloader = Future<Download> Function(
+  String id,
+  void Function(int bytes) onBytes, {
+  CancellationToken? cancel,
+});
 
 /// An installed text as the library lists it.
 class ShelfItem {
@@ -80,30 +91,69 @@ Map<String, String> get readerLanguages => {
 
 /// The user's texts and settings.
 class Shelf extends ChangeNotifier
-    implements WritableLibrary, ModelLibrary, MeaningLibrary, MarkingLibrary {
+    implements WritableLibrary, TransientLibrary, ModelLibrary, MeaningLibrary, MarkingLibrary {
   Shelf(
     this._storage, {
+    this._secrets,
     AddTo? addTo,
     Downloader? downloader,
     Linker? linker,
     build.OpenModels? openModels,
+    int cacheBytes = 96 * 1024 * 1024,
   }) : _download = downloader ?? build.downloadPack,
        _link = linker ?? build.linkWords,
        _addTo = addTo ?? build.addTo,
-       _openModels = openModels ?? build.openModels;
+       _openModels = openModels ?? build.openModels,
+       _open = PackCache<Future<Pack>>(maxBytes: cacheBytes);
+
+  static const _serviceKeySlot = 'service.api_key';
 
   final Storage _storage;
+  final SecretStore? _secrets;
   final Downloader _download;
   final Linker _link;
   final AddTo _addTo;
   final build.OpenModels _openModels;
   late final _models = _openModels(_storage);
-  final _open = <String, Future<Pack>>{};
+  final PackCache<Future<Pack>> _open;
+  final _opening = <String, Future<Pack>>{};
+  Future<void> _serviceWrite = Future<void>.value();
+
+  /// Whether service API keys are stored in platform secure storage instead of
+  /// `service.json`. Not if it has refused one.
+  bool get usesSecureKeyStorage => _secrets != null && !_secretsRefused;
+  bool _secretsRefused = false;
+
+  /// Puts [key] into the secure storage, or takes it out if it is empty.
+  /// Returns whether it is safe there, so that no file needs to have it.
+  Future<bool> _keepSecret(SecretStore secrets, String key) async {
+    try {
+      key.isEmpty
+          ? await secrets.delete(_serviceKeySlot)
+          : await secrets.write(_serviceKeySlot, key);
+      _secretsRefused = false;
+    } on Exception {
+      _secretsRefused = true;
+    }
+    return !_secretsRefused;
+  }
 
   List<ShelfItem> items = [];
 
   /// What the app has to say about its work.
   final notices = Notices();
+
+  /// Scoped notifier for app-level [theme] and UI language only.
+  late final appearance = AppearanceNotifier(theme, activeLanguage);
+
+  /// Scoped notifier for installed texts and models.
+  final library = LibraryNotifier();
+
+  /// Scoped notifier for bookmarks and notes.
+  final marksNotifier = MarksNotifier();
+
+  /// Per-task progress notifiers that never trigger full [Shelf] rebuilds.
+  final progress = TaskProgressNotifier();
 
   /// Bytes received so far, for texts being downloaded.
   final downloads = <String, int>{};
@@ -146,7 +196,69 @@ class Shelf extends ChangeNotifier
     return _saveMarks();
   }
 
+  /// Merges [backup] into the current bookmarks, notes, and reading places
+  /// without discarding existing notes or current reading positions.
+  Future<({int added, int updated, int places})> importMarksBackup(MarksBackup backup) async {
+    final byKey = <(String, String), Mark>{for (final m in marks) (m.text, m.ref): m};
+    var added = 0, updated = 0;
+    final touchedTexts = <String>{};
+    for (final incoming in backup.marks) {
+      final key = (incoming.text, incoming.ref);
+      final existing = byKey[key];
+      if (existing == null) {
+        byKey[key] = incoming;
+        added++;
+        touchedTexts.add(incoming.text);
+      } else if (incoming.note.isNotEmpty && existing.note != incoming.note) {
+        final mergedNote = existing.note.isEmpty
+            ? incoming.note
+            : existing.note.contains(incoming.note)
+            ? existing.note
+            : '${existing.note}\n\n${incoming.note}';
+        if (mergedNote != existing.note) {
+          byKey[key] = Mark(
+            text: existing.text,
+            title: existing.title,
+            references: existing.references,
+            ref: existing.ref,
+            words: existing.words,
+            note: mergedNote,
+          );
+          updated++;
+        }
+      }
+    }
+    var restoredPlaces = 0;
+    for (final MapEntry(:key, :value) in backup.places.entries) {
+      if (!places.containsKey(key)) {
+        places[key] = value;
+        restoredPlaces++;
+      }
+    }
+    if (added > 0 || updated > 0) {
+      final byText = <String, List<Mark>>{};
+      for (final m in byKey.values) {
+        (byText[m.text] ??= []).add(m);
+      }
+      for (final textId in touchedTexts) {
+        if (!has(textId)) continue;
+        final pack = await open(textId);
+        final at = {for (var i = 0; i < pack.passageCount; i++) pack.refs[i]: i};
+        byText[textId]!.sort(
+          (a, b) => (at[a.ref] ?? pack.passageCount).compareTo(at[b.ref] ?? pack.passageCount),
+        );
+      }
+      marks = [for (final list in byText.values) ...list];
+      await _saveMarks();
+    }
+    if (restoredPlaces > 0) {
+      await saveSettings(quiet: added > 0 || updated > 0);
+    }
+    return (added: added, updated: updated, places: restoredPlaces);
+  }
+
   Future<void> _saveMarks() {
+    marksNotifier.notify();
     notifyListeners();
     return _save('marks.json', {
       'marks': [for (final m in marks) m.toJson()],
@@ -170,16 +282,16 @@ class Shelf extends ChangeNotifier
   final adding = <(String, AidKind), double?>{};
 
   /// What stands below each word there, besides the translation.
-  bool showTransliteration = true, showGlosses = true, showMarks = true;
+  bool showTransliteration = true, showGlosses = true;
 
-  /// Whether the marks that a program added are shown at the ends of Arabic words.
+  /// Whether words are shown with the points or accents that were added.
+  bool showPoints = true;
+
+  /// Whether that includes the vowels at the ends of Arabic words.
   bool showEndings = true;
 
-  /// [pack] as it is shown: with the marks that a program added, or without.
-  Pack shown(Pack pack) => showMarks ? marked(pack) : pack;
-
-  /// [pack] with the marks that a program added.
-  Pack marked(Pack pack) => showEndings ? pack.withAddedMarks : pack.withoutAddedEndings;
+  /// [pack] as its added points are shown.
+  Pack shown(Pack pack) => showEndings ? pack : pack.withoutAddedEndings;
 
   /// Whether the sentence of a word is shown as a tree.
   bool showSentence = false;
@@ -209,7 +321,7 @@ class Shelf extends ChangeNotifier
   Future<void> load() async {
     final index = await _json('index.json');
     items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
-    service = TranslationService.fromJson(await _json('service.json'));
+    service = await _loadService();
     marks = [
       for (final m in ((await _json('marks.json'))?['marks'] as List? ?? const []))
         Mark.fromJson(m as Json),
@@ -232,7 +344,7 @@ class Shelf extends ChangeNotifier
       bySentence = s['bySentence'] as bool? ?? true;
       showTransliteration = s['transliteration'] as bool? ?? true;
       showGlosses = s['glosses'] as bool? ?? true;
-      showMarks = s['marks'] as bool? ?? true;
+      showPoints = s['points'] as bool? ?? true;
       showEndings = s['endings'] as bool? ?? true;
       showSentence = s['sentence'] as bool? ?? false;
       glossary = s['glossary'] as String? ?? '';
@@ -246,11 +358,17 @@ class Shelf extends ChangeNotifier
     speak();
   }
 
+  /// The effective UI language code (`en` or `de`).
+  String get activeLanguage => appLanguages.containsKey(language)
+      ? language!
+      : languageFor(WidgetsBinding.instance.platformDispatcher.locales);
+
   /// Sets the language of the app, as chosen or as on the device.
   void speak() {
-    appLanguage = appLanguages.containsKey(language)
-        ? language!
-        : languageFor(WidgetsBinding.instance.platformDispatcher.locales);
+    appLanguage = activeLanguage;
+    appearance.update(theme, activeLanguage);
+    library.notify();
+    marksNotifier.notify();
     notifyListeners();
   }
 
@@ -275,29 +393,50 @@ class Shelf extends ChangeNotifier
       for (final MapEntry(:key, :value) in (list ?? const {}).entries)
         if (has(key.split(' ').first)) key: (done: (value as List)[0] as int, of: value[1] as int),
     };
+    library.notify();
     notifyListeners();
   }
 
   bool canHold(LocalModel model) => _models.canHold(model);
 
-  Future<void> getModel(LocalModel model) async {
+  final _downloadCancels = <String, CancellationToken>{};
+  final _modelCancels = <String, CancellationToken>{};
+  final _linkCancels = <(String, String), CancellationToken>{};
+  final _addCancels = <(String, AidKind), CancellationToken>{};
+
+  void cancelDownload(String id) => _downloadCancels[id]?.cancel();
+
+  void cancelModelDownload(String id) => _modelCancels[id]?.cancel();
+
+  void cancelLinking(String source, String translation) =>
+      _linkCancels[(source, translation)]?.cancel();
+
+  void cancelAdding(String id, AidKind kind) => _addCancels[(id, kind)]?.cancel();
+
+  Future<void> getModel(LocalModel model, {CancellationToken? cancel}) async {
     if (modelDownloads.containsKey(model.id)) return;
+    final token = _modelCancels[model.id] = cancel ?? CancellationToken();
     modelDownloads[model.id] = 0;
+    progress.setModel(model.id, 0);
     notifyListeners();
     try {
       await _models.get(model, (done) {
         modelDownloads[model.id] = done;
-        notifyListeners();
-      });
+        progress.setModel(model.id, done);
+      }, cancel: token);
     } finally {
+      _modelCancels.remove(model.id);
       modelDownloads.remove(model.id);
+      progress.setModel(model.id, null);
       await loadModels();
     }
   }
 
   Future<void> removeModel(String id) async {
-    _engines.remove(id);
-    _encoders.remove(id);
+    // A file in use cannot be deleted everywhere.
+    for (final Object? engine in [_engines.remove(id), _encoders.remove(id)]) {
+      if (engine is Closeable) await engine.close();
+    }
     await _models.remove(id);
     await loadModels();
   }
@@ -343,7 +482,7 @@ class Shelf extends ChangeNotifier
       final clock = Stopwatch()..start();
       await for (final done in prepareMeaning(this, index)) {
         prepared[key] = (done: done, of: index.pieces.length);
-        notifyListeners();
+        progress.setPreparing(key, (done, index.pieces.length));
         // The app may be closed at any time.
         if (clock.elapsed.inSeconds >= 30) {
           await _savePrepared();
@@ -354,6 +493,7 @@ class Shelf extends ChangeNotifier
       if (index.complete) prepared[key] = (done: index.done, of: index.done);
     } finally {
       preparing = null;
+      progress.setPreparing(key, null);
       await _savePrepared();
       notifyListeners();
     }
@@ -368,10 +508,58 @@ class Shelf extends ChangeNotifier
   /// The service that may translate, if the user has chosen one.
   TranslationService? service;
 
+  Future<TranslationService?> _loadService() async {
+    final loaded = TranslationService.fromJson(await _json('service.json'));
+    final secrets = _secrets;
+    if (loaded == null || secrets == null) return loaded;
+    if (loaded.key.isNotEmpty) {
+      // One-time migration: move plaintext key out of service.json into secure storage.
+      // It stays there if the storage refuses it.
+      if (!await _keepSecret(secrets, loaded.key)) return loaded;
+      final keyless = loaded.toJson()..remove('key');
+      await _save('service.json', keyless);
+      return loaded;
+    }
+    var storedKey = '';
+    try {
+      storedKey = await secrets.read(_serviceKeySlot) ?? '';
+    } on Exception {
+      _secretsRefused = true;
+    }
+    return TranslationService(
+      loaded.kind,
+      address: loaded.address,
+      key: storedKey,
+      model: loaded.model,
+    );
+  }
+
+  /// Updates [service] in memory for live feedback without writing to storage.
+  void previewService(TranslationService? chosen) {
+    service = chosen;
+    notifyListeners();
+  }
+
   Future<void> setService(TranslationService? chosen) {
     service = chosen;
     notifyListeners();
-    return _save('service.json', chosen?.toJson() ?? const {});
+    final run = _serviceWrite.then(
+      (_) => _persistService(chosen),
+      onError: (_) => _persistService(chosen),
+    );
+    _serviceWrite = run.then((_) {}, onError: (_) {});
+    return run;
+  }
+
+  Future<void> _persistService(TranslationService? chosen) async {
+    final secrets = _secrets;
+    final json = chosen?.toJson();
+    if (secrets != null) {
+      final before = _secretsRefused;
+      if (await _keepSecret(secrets, chosen?.key ?? '')) json?.remove('key');
+      if (before != _secretsRefused) notifyListeners();
+    }
+    await _save('service.json', json ?? const {});
   }
 
   /// What can translate [text] now, models on this device first.
@@ -408,6 +596,7 @@ class Shelf extends ChangeNotifier
   }) async {
     if (translating.containsKey(source)) return null;
     translating[source] = (0, passages.length);
+    progress.setTranslating(source, (0, passages.length));
     notifyListeners();
     try {
       final work = await translationOf(source, target);
@@ -415,26 +604,26 @@ class Shelf extends ChangeNotifier
       final clock = Stopwatch()..start();
       var count = 0, done = 0;
       await for (final p in work.run([machine], passages, ifBetter: ifBetter)) {
-        translating[source] = (++count, passages.length);
+        final tick = (++count, passages.length);
+        translating[source] = tick;
         if (!work.failed.containsKey(p)) done++;
         if (done == 1 || done > 0 && clock.elapsed.inSeconds >= 20) {
           await save();
           clock.reset();
-        } else {
-          notifyListeners();
         }
+        progress.setTranslating(source, tick);
         if (_stopped.contains(source)) work.stop();
       }
       if (work.broken == null && !_stopped.contains(source)) {
         final notes = work.missingNotes(notesIn), all = passages.length + notes.length;
         await for (final _ in work.runNotes([machine], notes)) {
-          translating[source] = (++count, all);
+          final tick = (++count, all);
+          translating[source] = tick;
           if (clock.elapsed.inSeconds >= 20) {
             await save();
             clock.reset();
-          } else {
-            notifyListeners();
           }
+          progress.setTranslating(source, tick);
           if (_stopped.contains(source)) work.stop();
         }
         if (notes.isNotEmpty) await save();
@@ -445,6 +634,7 @@ class Shelf extends ChangeNotifier
     } finally {
       translating.remove(source);
       _stopped.remove(source);
+      progress.setTranslating(source, null);
       notifyListeners();
     }
   }
@@ -452,7 +642,14 @@ class Shelf extends ChangeNotifier
   /// Ends the translation of [source] after the present passages.
   void stopTranslating(String source) => _stopped.add(source);
 
+  /// Updates [textSize] in memory for live preview without writing to storage.
+  void previewTextSize(double size) {
+    textSize = size;
+    notifyListeners();
+  }
+
   Future<void> saveSettings({bool quiet = false}) {
+    appearance.update(theme, activeLanguage);
     if (!quiet) notifyListeners();
     return _save('settings.json', {
       'theme': theme.name,
@@ -463,7 +660,7 @@ class Shelf extends ChangeNotifier
       'bySentence': bySentence,
       'transliteration': showTransliteration,
       'glosses': showGlosses,
-      'marks': showMarks,
+      'points': showPoints,
       'endings': showEndings,
       'sentence': showSentence,
       'glossary': glossary,
@@ -473,34 +670,55 @@ class Shelf extends ChangeNotifier
     });
   }
 
+  Future<Pack> _readPack(String id) async {
+    final bytes = has(id) ? await _storage.read('$id.folio') : null;
+    if (bytes == null) throw UserError(tr('The text "{0}" is not installed', [id]));
+    return Pack.open(bytes);
+  }
+
   @override
-  Future<Pack> open(String id) => _open[id] ??= () async {
-    try {
-      final bytes = has(id) ? await _storage.read('$id.folio') : null;
-      if (bytes == null) throw UserError(tr('The text "{0}" is not installed', [id]));
-      return Pack.open(bytes);
-    } catch (_) {
-      _open.remove(id)?.ignore();
-      rethrow;
-    }
-  }();
+  Future<Pack> open(String id) {
+    if (_open.get(id) case final cached?) return cached;
+    if (_opening[id] case final opening?) return opening;
+    // The text may be replaced or removed while the old file is still read.
+    late final Future<Pack> own;
+    bool current() => identical(_opening[id], own);
+    own = () async {
+      try {
+        final pack = await _readPack(id);
+        if (current()) _open.put(id, Future.value(pack), pack.byteLength);
+        return pack;
+      } finally {
+        if (current()) _opening.remove(id)?.ignore();
+      }
+    }();
+    return _opening[id] = own;
+  }
+
+  @override
+  Future<Pack> openTransient(String id) => _open.get(id) ?? _opening[id] ?? _readPack(id);
 
   /// Downloads a text of the catalogue or a collection. Does nothing if that is under way.
-  Future<Map<String, int>> install(CatalogueEntry entry) async {
+  Future<Map<String, int>> install(CatalogueEntry entry, {CancellationToken? cancel}) async {
     final id = entry.info().id;
     if (downloads.containsKey(id)) return const {};
+    final token = _downloadCancels[id] = cancel ?? CancellationToken();
     downloads[id] = 0;
+    progress.setDownload(id, 0);
     notifyListeners();
     try {
       final built = await _download(entry.ticket, (bytes) {
         final before = downloads[id] ?? 0;
         downloads[id] = bytes;
-        if (bytes ~/ 500000 != before ~/ 500000) notifyListeners();
-      });
+        if (bytes ~/ 500000 != before ~/ 500000) progress.setDownload(id, bytes);
+      }, cancel: token);
+      token.throwIfCancelled();
       await add(built.bytes);
       return built.warnings;
     } finally {
+      _downloadCancels.remove(id);
       downloads.remove(id);
+      progress.setDownload(id, null);
       notifyListeners();
     }
   }
@@ -511,10 +729,13 @@ class Shelf extends ChangeNotifier
   Future<String> linkWords(String source, String translation, {WordLinkModel? model}) async {
     final key = (source, translation);
     if (linking.containsKey(key)) return translation;
+    final token = _linkCancels[key] = CancellationToken();
     linking[key] = 0;
+    progress.setLinking(key, 0);
     notifyListeners();
     try {
       final helpers = await alignmentHelpers(this, await open(source), await open(translation));
+      token.throwIfCancelled();
       final job = (
         source: await _bytes(source),
         translation: await _bytes(translation),
@@ -523,17 +744,23 @@ class Shelf extends ChangeNotifier
             (await _bytes(h.source.info.id), await _bytes(h.translation.info.id)),
         ],
       );
+      token.throwIfCancelled();
       void tell(double done) {
         linking[key] = done;
-        notifyListeners();
+        progress.setLinking(key, done);
       }
 
-      final bytes = await (model == null ? _link(job, tell) : _models.link(job, model, tell));
+      final bytes = await (model == null
+          ? _link(job, tell, cancel: token)
+          : _models.link(job, model, tell, cancel: token));
+      token.throwIfCancelled();
       // It may have been removed meanwhile.
       if (has(translation)) await add(bytes);
       return PackInfo.peek(bytes)!.id;
     } finally {
+      _linkCancels.remove(key);
       linking.remove(key);
+      progress.setLinking(key, null);
       notifyListeners();
     }
   }
@@ -543,67 +770,64 @@ class Shelf extends ChangeNotifier
 
   /// Finds the dictionary forms of a text. Downloads a list of word forms for
   /// its language first if there is nothing to learn them from.
-  Future<void> findLemmas(String id) => _adding(id, AidKind.words, () => _findLemmas(id));
+  Future<void> findLemmas(String id) =>
+      _adding(id, AidKind.words, (cancel) => _findLemmas(id, cancel));
 
-  Future<void> _adding(String id, AidKind kind, Future<void> Function() work) async {
-    if (adding.containsKey((id, kind))) return;
-    adding[(id, kind)] = null;
+  Future<void> _adding(
+    String id,
+    AidKind kind,
+    Future<void> Function(CancellationToken cancel) work,
+  ) async {
+    final key = (id, kind);
+    if (adding.containsKey(key)) return;
+    final token = _addCancels[key] = CancellationToken();
+    adding[key] = null;
+    progress.setAdding(key, null);
     notifyListeners();
     try {
-      await work();
+      await work(token);
     } finally {
-      adding.remove((id, kind));
+      _addCancels.remove(key);
+      adding.remove(key);
+      progress.setAdding(key, null);
       notifyListeners();
     }
   }
 
-  Future<void> _findLemmas(String id) async {
+  Future<void> _findLemmas(String id, CancellationToken cancel) async {
     final info = packs.firstWhere((p) => p.id == id);
-    if ((await lemmaSources(this, info)).isEmpty) await install(formsFor(info)!);
+    if ((await lemmaSources(this, info)).isEmpty) await install(formsFor(info)!, cancel: cancel);
+    cancel.throwIfCancelled();
     if (inflectionFor(info) case final tables? when !has(tables.info().id)) {
       try {
-        await install(tables);
+        await install(tables, cancel: cancel);
+      } on CancelledException {
+        rethrow;
       } on Exception {
         // They make it better, but it works without them.
       }
     }
+    cancel.throwIfCancelled();
     final bytes = await _addTo((
       add: build.Addition.lemmas,
       text: await _bytes(id),
       sources: [for (final s in await lemmaSources(this, info)) await _bytes(s)],
       read: null,
-    ));
+    ), cancel: cancel);
+    cancel.throwIfCancelled();
     if (has(id)) await add(bytes);
   }
 
-  /// Adds what each word means at its place. Downloads the dictionary that
-  /// knows it if it is not there yet.
-  Future<void> addMeanings(String id) => _adding(id, AidKind.meanings, () => _addMeanings(id));
+  /// Adds the vowel points or accents that the writing of a text leaves out.
+  /// Downloads a text that has them if there is none to learn from. A model that
+  /// is installed reads the words that such texts leave in doubt.
+  Future<void> addPoints(String id) =>
+      _adding(id, AidKind.points, (cancel) => _addPoints(id, cancel));
 
-  Future<void> _addMeanings(String id) async {
-    final text = packs.firstWhere((p) => p.id == id);
-    final entry = meaningsFor(text, readers: readers)!, dictionary = entry.info().id;
-    if (!has(dictionary)) await install(entry);
-    final bytes = await _addTo((
-      add: build.Addition.meanings,
-      text: await _bytes(id),
-      sources: [await _bytes(dictionary)],
-      read: null,
-    ));
-    if (has(id)) await add(bytes);
-  }
-
-  /// Adds vowel points or accents beside the words, learnt from the texts that
-  /// have them, with the help of a model if one is installed. Downloads such a
-  /// text if there is none.
-  Future<void> addMarks(String id) => _adding(id, AidKind.marks, () async {
-    final text = packs.firstWhere((p) => p.id == id);
-    Future<List<String>> sources() async => [
-      for (final s in markSources(this, text.language, but: id))
-        if (!lacksMarks(await open(s))) s,
-    ];
-    if ((await sources()).isEmpty) await install(marksFrom(text)!);
-    final model = markModelFor(this, text.language);
+  Future<void> _addPoints(String id, CancellationToken cancel) async {
+    final info = packs.firstWhere((p) => p.id == id), entry = marksFor(info)!;
+    if (markSources(this, info.language, but: id).isEmpty) await install(entry, cancel: cancel);
+    final model = markModelFor(this, info.language);
     final read = model == null
         ? null
         : await readByModel(
@@ -611,31 +835,68 @@ class Shelf extends ChangeNotifier
             model,
             await open(id),
             onProgress: (done) {
-              adding[(id, AidKind.marks)] = done;
-              notifyListeners();
+              cancel.throwIfCancelled();
+              adding[(id, AidKind.points)] = done;
+              progress.setAdding((id, AidKind.points), done);
             },
           );
-    final bytes = await _addTo((
-      add: build.Addition.marks,
-      text: await _bytes(id),
-      sources: [for (final s in await sources()) await _bytes(s)],
-      read: read,
-    ));
+    Future<Uint8List> learn() async {
+      cancel.throwIfCancelled();
+      return _addTo((
+        add: build.Addition.points,
+        text: await _bytes(id),
+        sources: [for (final s in markSources(this, info.language, but: id)) await _bytes(s)],
+        read: read,
+      ), cancel: cancel);
+    }
+
+    Uint8List bytes;
+    try {
+      bytes = await learn();
+    } on UserError {
+      // What is installed may be written without them, too.
+      if (has(entry.info().id)) rethrow;
+      await install(entry, cancel: cancel);
+      bytes = await learn();
+    }
+    cancel.throwIfCancelled();
     if (has(id)) await add(bytes);
-  });
+  }
+
+  /// Adds what each word means at its place. Downloads the dictionary that
+  /// knows it if it is not there yet.
+  Future<void> addMeanings(String id) =>
+      _adding(id, AidKind.meanings, (cancel) => _addMeanings(id, cancel));
+
+  Future<void> _addMeanings(String id, CancellationToken cancel) async {
+    final text = packs.firstWhere((p) => p.id == id);
+    final entry = meaningsFor(text, readers: readers)!, dictionary = entry.info().id;
+    if (!has(dictionary)) await install(entry, cancel: cancel);
+    cancel.throwIfCancelled();
+    final bytes = await _addTo((
+      add: build.Addition.meanings,
+      text: await _bytes(id),
+      sources: [await _bytes(dictionary)],
+      read: null,
+    ), cancel: cancel);
+    cancel.throwIfCancelled();
+    if (has(id)) await add(bytes);
+  }
 
   /// Takes over the analysis of another [edition] of the same work, which is
   /// downloaded if it is not there yet.
   Future<void> addAnalysisOf(String id, CatalogueEntry edition) =>
-      _adding(id, AidKind.edition, () async {
+      _adding(id, AidKind.edition, (cancel) async {
         final other = edition.info().id;
-        if (!has(other)) await install(edition);
+        if (!has(other)) await install(edition, cancel: cancel);
+        cancel.throwIfCancelled();
         final bytes = await _addTo((
           add: build.Addition.analysis,
           text: await _bytes(id),
           sources: [await _bytes(other)],
           read: null,
-        ));
+        ), cancel: cancel);
+        cancel.throwIfCancelled();
         if (has(id)) await add(bytes);
       });
 
@@ -643,14 +904,16 @@ class Shelf extends ChangeNotifier
   /// can. Downloads it if it is not there yet.
   Future<void> addAnalysis(String id, AnalysisModel model) {
     final kind = model.names ? AidKind.names : AidKind.analysis;
-    return _adding(id, kind, () async {
-      if (!installedModels.contains(model.id)) await getModel(model);
+    return _adding(id, kind, (cancel) async {
+      if (!installedModels.contains(model.id)) await getModel(model, cancel: cancel);
+      cancel.throwIfCancelled();
       var told = 0.0;
       final bytes = await _models.analyse(await _bytes(id), model, (done) {
         if (done - told < 0.01) return;
         adding[(id, kind)] = told = done;
-        notifyListeners();
-      });
+        progress.setAdding((id, kind), told);
+      }, cancel: cancel);
+      cancel.throwIfCancelled();
       if (has(id)) await add(bytes);
     });
   }
@@ -674,10 +937,12 @@ class Shelf extends ChangeNotifier
     final pack = Pack.open(bytes);
     final id = pack.info.id;
     await _storage.write('$id.folio', bytes);
-    _open[id] = Future.value(pack);
+    _opening.remove(id)?.ignore();
+    _open.put(id, Future.value(pack), bytes.length);
     final item = ShelfItem.of(pack);
     items = has(id) ? [for (final i in items) i.info.id == id ? item : i] : [...items, item];
     await _saveIndex();
+    library.notify();
     notifyListeners();
   }
 
@@ -686,6 +951,7 @@ class Shelf extends ChangeNotifier
       for (final i in items)
         if (i.info.id != id) i,
     ];
+    _opening.remove(id)?.ignore();
     _open.remove(id)?.ignore();
     views.remove(id);
     beside.removeWhere((a, b) => a == id || b == id);
@@ -697,7 +963,25 @@ class Shelf extends ChangeNotifier
     final before = prepared.length;
     prepared.removeWhere((key, _) => key.split(' ').first == id);
     if (prepared.length < before) await _savePrepared();
+    library.notify();
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    for (final t in [
+      ..._downloadCancels.values,
+      ..._modelCancels.values,
+      ..._linkCancels.values,
+      ..._addCancels.values,
+    ]) {
+      t.cancel();
+    }
+    appearance.dispose();
+    library.dispose();
+    marksNotifier.dispose();
+    progress.dispose();
+    super.dispose();
   }
 }
 
@@ -708,6 +992,10 @@ class ShelfScope extends InheritedNotifier<Shelf> {
 
   static Shelf of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
+
+  /// Reads the [Shelf] without subscribing [context] to rebuilds.
+  static Shelf read(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
 }
 
 /// What went wrong, in words for the reader.

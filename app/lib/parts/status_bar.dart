@@ -66,7 +66,7 @@ class StatusBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final notices = ShelfScope.of(context).notices;
+    final notices = ShelfScope.read(context).notices;
     return ListenableBuilder(
       listenable: notices,
       builder: (context, _) {
@@ -134,7 +134,7 @@ class _NoticeLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context), shelf = ShelfScope.of(context);
+    final theme = Theme.of(context), shelf = ShelfScope.read(context);
     final (icon, color) = _look(theme, notice.kind);
     return Semantics(
       liveRegion: true,
@@ -143,10 +143,13 @@ class _NoticeLine extends StatelessWidget {
           if (notice.running)
             SizedBox.square(
               dimension: 18,
-              child: CircularProgressIndicator(
-                strokeWidth: 2.5,
-                value: notice.progress!(),
-                semanticsLabel: tr('Working'),
+              child: ListenableBuilder(
+                listenable: shelf.progress,
+                builder: (_, _) => CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  value: notice.progress!(),
+                  semanticsLabel: tr('Working'),
+                ),
               ),
             )
           else
@@ -164,7 +167,13 @@ class _NoticeLine extends StatelessWidget {
               ),
             ),
           ),
-          if (!notice.running)
+          if (notice.running && notice.onCancel != null)
+            IconButton(
+              tooltip: tr('Cancel'),
+              icon: const Icon(Icons.close, size: 18),
+              onPressed: notice.onCancel,
+            )
+          else if (!notice.running)
             IconButton(
               tooltip: tr('Close this message'),
               icon: const Icon(Icons.close, size: 18),

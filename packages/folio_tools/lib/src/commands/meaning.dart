@@ -29,8 +29,9 @@ Future<Json> _prepare(Library library, Json a) async {
     throw UserError('This needs the model again. Try: folio get ${index.model}');
   }
   final clock = Stopwatch()..start();
-  await for (final _ in prepareMeaning(models, index)) {
-    if (clock.elapsed.inMinutes >= minutes) break;
+  await for (final done in prepareMeaning(models, index)) {
+    reportProgress(done, total: index.pieces.length);
+    if (isRequestCancelled() || clock.elapsed.inMinutes >= minutes) break;
   }
   return {'text': pack.info.id, 'done': index.done, 'of': index.pieces.length};
 }
@@ -151,9 +152,7 @@ Future<Json> _lemmas(Library library, Json a) async {
       '${lists.isEmpty ? 'There is no list for "${info.language}" yet' : 'Try: folio get ${lists.map((e) => e.info().id).join(' ')} (${lists.fold<num>(0, (n, e) => n + e.megabytes)} MB)'}',
     );
   }
-  final bytes = withLemmas(PackBuilder.from(pack).build(), [
-    for (final s in sources) PackBuilder.from(await library.open(s)).build(),
-  ]);
+  final bytes = addLemmas(pack, [for (final s in sources) await library.open(s)]);
   await library.store(bytes);
   final lemmas = Pack.open(bytes).layer('lemma')!;
   return {
@@ -175,8 +174,7 @@ Future<Json> _analyse(Library library, Json a) async {
     if (pack.layerNames.contains('morph') && !isGuessed(info) && !isAnalysisTakenOver(info)) {
       throw UserError('People have analysed the words of "${info.id}" already');
     }
-    final other = PackBuilder.from(await library.open(from)).build();
-    final (:bytes, :same) = withAnalysisOf(PackBuilder.from(pack).build(), other);
+    final (:bytes, :same) = addAnalysisOf(pack, await library.open(from));
     await library.store(bytes);
     return {'text': info.id, 'from': from, 'words': pack.tokenCount, 'same': same};
   }
@@ -268,10 +266,7 @@ Future<Json> _meanings(Library library, Json a) async {
   if (!library.packs.any((p) => p.id == dictionary.id)) {
     throw UserError('Try first: folio get ${dictionary.id} (${entry.megabytes} MB)');
   }
-  final bytes = withMeanings(
-    PackBuilder.from(pack).build(),
-    PackBuilder.from(await library.open(dictionary.id)).build(),
-  );
+  final bytes = addMeanings(pack, await library.open(dictionary.id));
   await library.store(bytes);
   final senses = Pack.open(bytes).layer('sense')!;
   return {

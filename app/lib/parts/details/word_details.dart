@@ -68,11 +68,15 @@ class _WordDetailsState extends State<_WordDetails> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          _pack.text(word.$2, word.$3).replaceAll(_closing, ''),
+          (_shelf.showPoints
+                  ? markedText(_shelf.shown(_pack), word.$2, word.$3)
+                  : _pack.text(word.$2, word.$3))
+              .trim()
+              .replaceAll(RegExp(r'[,.;·:]+$'), ''),
           textDirection: direction,
           style: readingStyle(context, info.language, 32).copyWith(height: 1.4),
         ),
-        ?_marks(context, word.$2, word.$3),
+        ?_points(context, word.$2),
         for (final (i, part) in _parts.indexed)
           _part(context, part, word.$2 + i, alone: _parts.length == 1),
         _Sentence(_pack, word.$2, onWord: widget.onWord),
@@ -116,39 +120,41 @@ class _WordDetailsState extends State<_WordDetails> {
     );
   }
 
-  static final _closing = RegExp(r'[,.;·:]+$');
-
-  /// The word with the marks that a program added, and where they come from.
-  Widget? _marks(BuildContext context, int from, int to) {
-    final marked = ShelfScope.of(context).marked(_pack), how = howMarked(marked, from);
-    if (how == null) return null;
-    final theme = Theme.of(context), info = _pack.info;
-    String percent(Reading r) => '${(r.share * 100).round()} %';
-    final others = [for (final r in how.readings.skip(1)) '${r.text} (${percent(r)})'];
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (how.ref != null || how.readings.isNotEmpty)
-          Text(
-            marked.text(from, to).replaceAll(_closing, ''),
-            textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
-            style: readingStyle(context, info.language, 26),
-          ),
-        Text(
-          how.ref != null
-              ? tr('Marks after {0}, {1}', [how.edition!, how.ref!])
-              : how.readings.isEmpty
-              ? tr('No text with marks has this word')
-              : tr('Marks chosen by a program: {0} sure', [percent(how.readings.first)]),
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: how.readings.isNotEmpty && how.readings.first.share < sureShare
-                ? theme.colorScheme.error
-                : null,
-          ),
-        ),
-        if (others.isNotEmpty)
-          Text(tr('Or: {0}', [others.join(', ')]), style: theme.textTheme.bodyMedium),
-      ],
+  /// Where the points or accents come from that this text does not have itself.
+  Widget? _points(BuildContext context, int token) {
+    final added = AddedMarks.of(_shelf.shown(_pack), token);
+    if (added == null) return null;
+    final theme = Theme.of(context).textTheme, info = _pack.info;
+    String percent(double share) => '${(share * 100).round()} %';
+    final told = switch (added) {
+      AddedMarks(edition: final id?, :final ref?) => tr('Points and accents as in {0}, {1}', [
+        _shelf.packs.where((p) => p.id == id).firstOrNull?.shownTitle ?? id,
+        [for (final r in ref.split('-')) shownRef(r, info.references)].join('–'),
+      ]),
+      AddedMarks(unknown: true) => tr('This word was never seen with points or accents'),
+      AddedMarks(:final share!) =>
+        added.doubtful
+            ? tr('Points and accents added by a program, doubtful ({0})', [percent(share)])
+            : tr('Points and accents added by a program ({0})', [percent(share)]),
+    };
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(told, style: theme.bodySmall),
+          for (final (text, share) in added.others)
+            // Two texts, so that a word from right to left does not turn the number.
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              children: [
+                Text(text, style: readingStyle(context, info.language, 20)),
+                Text(percent(share), style: theme.bodySmall),
+              ],
+            ),
+        ],
+      ),
     );
   }
 

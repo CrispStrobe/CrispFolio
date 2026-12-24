@@ -4,7 +4,7 @@ enum NoticeKind { info, warning, error }
 
 /// Something the app has to say, shown in the bar at the bottom.
 class Notice {
-  Notice(this.text, {this.kind = NoticeKind.info, this.progress});
+  Notice(this.text, {this.kind = NoticeKind.info, this.progress, this.onCancel});
 
   final String text;
   final NoticeKind kind;
@@ -12,6 +12,9 @@ class Notice {
   /// How much of the work it speaks of is done, for work under way: from 0 to
   /// 1, or null if that is not known.
   final double? Function()? progress;
+
+  /// Stops the running work, if it can be cancelled.
+  final VoidCallback? onCancel;
 
   bool get running => progress != null;
 
@@ -45,8 +48,13 @@ class Notices extends ChangeNotifier {
   }
 
   /// Shows [text] for as long as [work] takes.
-  Future<T> during<T>(String text, Future<T> work, {double? Function()? progress}) async {
-    final notice = Notice(text, progress: progress ?? () => null);
+  Future<T> during<T>(
+    String text,
+    Future<T> work, {
+    double? Function()? progress,
+    VoidCallback? onCancel,
+  }) async {
+    final notice = Notice(text, progress: progress ?? () => null, onCancel: onCancel);
     _running.add(notice);
     notifyListeners();
     try {

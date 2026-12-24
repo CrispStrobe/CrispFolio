@@ -1,0 +1,206 @@
+# History
+
+Completed plan items and lanes, newest first.
+
+## 2026-12-24
+
+- **FD-3, FD-5a, FD-5b and FD-6, Models for points and accents**: `folio get marks-arabic`,
+  `marks-hebrew`, `marks-older-hebrew` and `marks-greek`, the last two trained by us in CrispEmbed.
+  They read the words that the texts leave in doubt, in `marks`, `add-marks` and the app, with the native library or
+  in Dart, also in browsers. Of the words of the Bible, 76.2 % are right instead of 71.8 %, of
+  four Greek authors that were not learnt from 96.9 % instead of 84.8 %. The vowels at the ends of Arabic words can be hidden
+  (`--endings=no`, a switch in the reader and on the export page). `mishnah` is a pointed Mishnah
+  to learn from. Results are in [DESIGN.md](DESIGN.md#points-and-accents).
+- **FH-0, Medieval HTR benchmark harness**: added `tool/htr_benchmark.py` with stdlib ALTO v4 /
+  PAGE XML ground-truth extraction, IIIF Presentation v2/v3 folio fetcher (`manuscripta.at`
+  support), leakage-aware Split A (ÖNB Cod. 4135 & 4680, Zenodo `14524944`) vs held-out Split B
+  scoring (strict NFD/NFC/folded CER & WER, hallucination-loop rate), lazy runners for
+  `kraken-ppocrv6`, `TrOCR_Manicule_2026`, `tridis_v2`, `Medusa0.2Line-4B` and optional BYOK
+  expansion, plus offline unit tests (`self-test`).
+- **FD-5, Added marks in files and Latin letters**: `folio export --marks=yes` and a switch in the
+  app write a text with the points or accents that were added, and say who added them. The
+  transliteration uses them, too: *al-ḥamdi* instead of *alḥmd*. `read --marks=yes` shows them on
+  the command line, which it did not, and lists the doubtful words.
+- **Correction to IMP-12**: a tile on the start page, the collections and the import page stayed in
+  the old language after a switch. A test now opens every page at once and compares.
+- **Corrections to IMP-09 and IMP-24**: a key that the secure storage refuses stays in
+  `service.json`, where it was lost at the next start; on macOS the app uses the keychain that
+  needs no entitlement, since the other refused every key. Ctrl+C ends the command line within a
+  second again, also `folio mcp` and long computations, which had stopped to hear it.
+- **IMP-25, Modularise `commands.dart` and `catalogue.dart`**: split `packages/folio_tools/lib/src/commands.dart`
+  into core types/helpers (`commands.dart`), text/translation specs (`commands/text_commands.dart`),
+  and study/reference specs (`commands/study_commands.dart`), and split `packages/folio_import/lib/src/catalogue.dart`
+  into `CatalogueEntry`/assembly (`catalogue.dart`), biblical texts (`catalogue/biblical.dart`),
+  lexicons/commentaries/forms (`catalogue/lexicons.dart`), and literary/epigraphic/Islamicate
+  corpora (`catalogue/corpora.dart`), preserving exact command and catalogue ordering.
+- **IMP-09, Secure API key storage and debounced settings**: added `SecretStore`
+  (`app/lib/data/secrets.dart`, `secrets_io.dart`, `secrets_web.dart`) backed by
+  `flutter_secure_storage` (BSD) on iOS, Android, macOS, Windows, and Linux; kept `service.json`
+  keyless with one-time legacy plaintext key migration and serialised writes in `Shelf`; added
+  `Shelf.previewService` and 400 ms debounced persistence (flushing on submit, provider change,
+  and dispose) in `ServiceSettings` with German helper text and tests in `app/test/shelf_test.dart`.
+- **IMP-24, CLI `SIGINT` cancellation and engine cleanup**: added `CancellationToken.current` /
+  `runWithCancellation` zone binding in `cancel.dart` (shared with `McpServer`), wired
+  `ProcessSignal.sigint` to cooperative cancellation in `cli.dart` (cancelling `folio get` HTTP
+  transfers, batch `folio import`, and zone-aware commands with exit code `130`), and implemented
+  `Closeable` (`FolderLibrary.close()`) in `folder.dart` to release cached native engines on exit,
+  with unit tests in `packages/folio_tools/test/cancel_test.dart`.
+- **IMP-23, Harden binary model and weight parsers**: added bounds checks, recursion/size caps,
+  4-byte alignment checks, protobuf wire-type validation (VM and JS/Chrome-safe), pickle bounds/
+  step limits, and safetensors header/offset validation across `msgpack.dart`, `model.dart`,
+  `sentencepiece.dart`, `torch_file.dart`, `byte_input.dart`, `convert.dart`, and
+  `convert_bert.dart`, with corrupt-input and fuzz tests in `folio_analysis` and `folio_translate`.
+- **IMP-10b, Cancellable background jobs in the app**: wired `CancellationToken` and clean
+  isolate/worker teardown through `build.dart`, `build_io.dart` (cooperative cancel for pack/model
+  downloads and model-backed word linking; immediate isolate kill for CPU-only linking/additions;
+  forwarded `cancel` to `analyseText`), `build_web.dart`/`office_web.dart`/`jobs_web.dart`/`worker.dart`,
+  `Shelf` (`cancelDownload`, `cancelModelDownload`, `cancelLinking`, `cancelAdding`, and cleanup on
+  `dispose`), and cancel controls in `StatusBar`, `OfferTile`, `ReadingAids`, `ModelOffer`, and
+  reader `_OptionsBar`, ignoring `CancelledException` without error notices, with unit and widget
+  tests in `app/test/shelf_test.dart`.
+- **FD-4, Points and accents in the app**: "Add the vowel points that this text leaves out" among
+  the aids of a Hebrew, Arabic or Greek text, `folio add-marks` and `store_marks` in the tools,
+  and `read --marks=yes`. They are kept in two layers beside the text, with the edition and place
+  they were copied from, or how likely each is. Doubtful words are grey, a tap shows the
+  other readings, and a switch hides it all.
+- **IMP-08, Decompose `Shelf` and stop rebuild storms**: added scoped `AppearanceNotifier`,
+  `LibraryNotifier`, `MarksNotifier`, and per-task `TaskProgressNotifier` `ValueNotifier`s in
+  `app/lib/data/shelf_notifiers.dart`; scoped `MaterialApp` in `app/lib/main.dart` to
+  `Shelf.appearance`, routed intermediate download/model/linking/addition/translation/preparation
+  progress ticks exclusively through `Shelf.progress` (`status_bar.dart`, `offers.dart`,
+  `reader/body.dart`, `meaning_page.dart`, `translate_page.dart`), and added rebuild-isolation
+  tests in `app/test/shelf_test.dart`.
+- **IMP-12, Scoped localisation and pluralisation**: added `FolioWords` with
+  `LocalizationsDelegate` (`FolioWords.delegate`, `FolioWords.of(context)`) and `plural`/`trPlural`
+  helpers in `app/lib/words/words.dart`; removed the full-Element-tree rebuild walk in
+  `app/lib/main.dart` and wired `Shelf.activeLanguage` into `MaterialApp.locale`; updated plural
+  call sites (`home.dart`, `marks_page.dart`, `collections_page.dart`, `import_page.dart`),
+  `PageFrame`, and `words_test.dart`.
+- **IMP-10a follow-up**: a request that is stopped while the server prepares its answer ends at once
+  and its connection too. Before, the whole file was still downloaded unseen (200 of 200 MB in the
+  trial, now 4 MB).
+- **IMP-10a, Cooperative cancellation in `folio_tools`**: added `CancellationToken` and
+  `CancelledException` (`packages/folio_tools/lib/src/cancel.dart`) with `delay()` and stream
+  `bind()` cancellation; wired cooperative cancellation through `persistently`/`answerTo`,
+  `download` (rolling back reported bytes on abort), `downloadModel` and `FolderLibrary.getModel`
+  (preserving resumable `.part` files), `analyseText` (killing spawned worker isolates immediately
+  on cancel), and `McpServer`, with unit tests in `packages/folio_tools/test/cancel_test.dart`.
+- **IMP-11b, Extract `ReaderController`**: extracted `ReaderController` (`app/lib/pages/reader/controller.dart`)
+  from `app/lib/pages/reader/body.dart` covering anchor/current passage tracking, jump history,
+  parallel text loading/compatibility, view mode resolution, word-link counterparts, and pack
+  reload updates, with direct unit tests in `app/test/reader_controller_test.dart`.
+- **IMP-11a, Modularise `services.dart` and `export.dart`**: split `packages/folio_tools/lib/src/services.dart`
+  into core client (`services.dart`), provider registry (`services/providers.dart`), and protocol
+  adapters (`services/adapters.dart`), and split `packages/folio_tools/lib/src/export.dart` into
+  dispatcher/shared helpers (`export.dart`), plain-text/HTML/Markdown/CSV/JSONL formatters
+  (`export/text_formats.dart`), TEI XML (`export/tei.dart`), and DOCX (`export/docx.dart`).
+- **IMP-19, Web deep linking and URL routing**: added `FolioRoute` parsing and formatting in
+  `app/lib/data/routes.dart`, wired `onGenerateInitialRoutes`/`onGenerateRoute` into `FolioApp`,
+  synced tab, search (`#/search?q=...`), marks (`#/marks`), and reader (`#/read/<id>/<ref>`) URLs
+  via `RouteSettings` and `SystemNavigator.routeInformationUpdated`, with unit and widget tests in
+  `app/test/routes_test.dart`.
+- **IMP-21, Importer and query hardening with corrupt-input tests**: added checksum verification
+  (`verify: true`) and `FormatException` wrapping for decompression/XML errors plus binary bounds
+  and Unicode scalar checks across `dictionary.dart`, `sword.dart`, `docx.dart`, `documents.dart`,
+  `tei.dart`, and `tustep_file.dart`, along with `corrupt_input_test.dart` and randomized
+  `Query.parse` fuzz tests.
+- **IMP-18, Desktop and web keyboard shortcuts**: added `Shortcuts`/`Actions` bindings in
+  `HomePage` (`Ctrl/Cmd+K` for Search, `Alt+1`–`5` for tabs) and `ReaderPage` (`Ctrl/Cmd+K` for
+  Go-to, `Ctrl/Cmd+F` for in-text search, `Ctrl/Cmd+B` to toggle bookmark, `Alt+Left`/`Alt+Right`
+  for jump history, `Esc` to close the detail pane), with widget tests in `reader_test.dart`.
+- **IMP-19 and IMP-17 follow-ups**: an address with damaged characters (`#/read/x/%E0%A4%A`) opens
+  the list of texts instead of an empty page. What goes wrong with files, backups, downloads and
+  services is said in German; a test finds messages without it.
+- **IMP-22, Hebrew prefixes by rule**: vowels of the prefixes follow the rules of grammar
+  (`marks_prefixes.dart`) instead of words that begin with the same letter. On the test books 50 %
+  of the words marked this way are right instead of 26 %, 71.8 % of all words instead of 70.7 % (68.8 %
+  without them); the share shown is measured on the texts learnt from, and a guess that would mostly
+  be wrong is not made.
+- **IMP-17, Bookmarks and notes JSON backup and restore**: added versioned JSON export/import
+  (`marksAsJson`, `marksFromJson`) in `app/lib/data/mark.dart`, merge-safe `Shelf.importMarksBackup`
+  preserving existing notes and active reading places, backup/restore controls on `MarksPage` and
+  `SettingsPage`, German translations, and round-trip/validation tests.
+- **FD-1 & FD-2 follow-ups**: added Hebrew inseparable-prefix vocalisation fallback (learning
+  prefix pointing and stripped stems in both directions, handling begadkefat dagesh lene and
+  dagesh forte) in `marks.dart`, and spelling-variant quotation matching and mark transfer
+  (Hebrew plene/defective `ו`/`י` and Arabic hamza variants) in `marks_quoted.dart`.
+- **IMP-15, Web worker memory, streaming model storage, and crash recovery**: streamed 100 MB model
+  chunks directly into IndexedDB via `ChunkedStorage`/`_ChunkedWorkshop` (`storage_web.dart`,
+  `jobs_web.dart`) instead of buffering ~3x RAM; guarded missing chunks and wired `onerror` in
+  `_DatabaseStorage`; cleared `Jobs._links` after `finish` and bounded `Jobs._engines` LRU;
+  respawned crashed workers lazily in `Desk` (`office_web.dart`); transferred owned `ArrayBuffer`s
+  zero-copy in `worker.dart`, `office_web.dart`, and `build_web.dart`.
+- **IMP-14, Storage write serialisation, URL/entity safety, and export escaping**: serialised
+  per-key writes/deletes with unique temp files in `_FolderStorage` (`storage_io.dart`) and
+  persisted text size on `onChangeEnd` via `Shelf.previewTextSize`; encoded individual path
+  segments in `woerterbuchAddress` and guarded Unicode scalar range in `decodeWoerterbuchText`
+  (`commands/reference.dart`); quoted unsafe YAML frontmatter scalars in Markdown export and
+  expanded CSV formula-injection guarding (`[-=+@\t\r]`) in `export.dart`.
+- **Correction to IMP-16**: calls of an assistant that store something are done one after another
+  again; an analysis taken over from another edition had been overwritten by a second call that ran
+  at the same time. Calls that only read still run side by side.
+- **IMP-16, MCP server hardening and progress/cancellation**: caught `Object` in `McpServer.handle`
+  so Dart `Error`s return JSON-RPC `-32603`; marked `translate` (`machine_translate`) `online: true`
+  and aligned `serverInfo.version` to `0.2.0`; added concurrent line dispatch in `folio mcp` with
+  MCP `notifications/cancelled` and `notifications/progress` (`_meta.progressToken`) support for
+  long-running commands (`prepare_meaning_search`, `translate_whole_texts`).
+- **IMP-20, Corrections to IMP-03, IMP-05 and IMP-06**: `FolderLibrary` keeps one encoder for each
+  model (each search by meaning had left a session of 170 MB behind); native sessions are given back
+  after five minutes without work and opened again when needed, and closed before a model is removed
+  (`Closeable`); one row of four attempts for a download (`persistently`), where attempts within
+  attempts had made 128 requests and taken 35 s without a network; bytes of a broken attempt are not
+  counted; a half-loaded model goes on only from the same address and as long as each attempt gets
+  further; a text replaced while the old one is read no longer comes back from the cache.
+- **IMP-13, Repo metadata, app CI formatting, and stricter app lints**: switched GitHub default
+  branch to `main` and populated repo description, homepage, and topics; added `app/` formatting
+  check to `.github/workflows/ci.yml`; enabled `strict-inference`, `cancel_subscriptions`,
+  `close_sinks`, and `unawaited_futures` in `app/analysis_options.yaml` (fixing `shelf.dart`);
+  added `.github/workflows/release.yml` for `gh-pages` web deployment and cross-platform CLI
+  release binaries.
+- **IMP-07, Per-collection deferred work indices**: converted `folio_import/lib/src/works/works.dart`
+  (and `tool/generate_works.py`) to per-collection `deferred` imports so each collection's work
+  index loads on demand instead of pulling the entire ~1.7 MB catalogue as one chunk.
+- **IMP-06, Download resilience and integrity**: added request/stream timeouts and transient error
+  retries in `download.dart` and `models.dart`, resumable `Range` downloads for `.part` model
+  files via `ResumableWorkshop`/`FileWorkshop`, and optional SHA-256 verification for prebuilt
+  packs and models.
+- **IMP-05, Bounded Pack LRU cache**: added `Pack.byteLength`, a byte-budgeted `PackCache` LRU
+  and `TransientLibrary` (`openTransient`/`openOnce`) in `folio_tools`, wired into `FolderLibrary`
+  (256 MB cap) and `Shelf` (96 MB cap), and updated multi-text `search` to avoid retaining
+  transiently scanned packs.
+- **IMP-03, Native FFI lifecycle and safety**: kept persistent worker isolates with open native
+  sessions in `NativeTranslator` and `NativeEncoder` (serialized per-unit requests, explicit
+  `close()` + `Finalizer`, safe stream cancellation without killing mid-FFI, `onError` wiring),
+  and added null-pointer guards in `native/crispasr/translate.cpp`.
+- **IMP-04, Pack and archive performance**: binary-searched `Pack.page()` and indexed prefix
+  lookups in `Pack.find()`; decoded zip archives once and enforced a 512 MB uncompressed size cap
+  in `CorpusImport`; removed redundant `PackBuilder.from(pack).build()` serialization round-trips
+  in `_lemmas`, `_analyse`, and `_meanings`.
+- **IMP-02, CI gates and lints**: added `--app`/`--require-app` to `tool/licence_check.dart` and
+  wired it into the CI `app` job so app dependencies are no longer skipped; added formatting,
+  Chrome browser tests (`folio_core`, `folio_translate`), and web/worker build checks to
+  `.github/workflows/ci.yml`; enabled `strict-inference`, `unawaited_futures`,
+  `cancel_subscriptions`, and `close_sinks` in `analysis_options.yaml`.
+- **IMP-01, Storage and binary safety**: fixed IndexedDB `_clear` inclusive upper-bound deletion
+  bug (`storage_web.dart`), added filename and pack ID validation against path traversal in
+  `_FolderStorage`, `PackInfo.fromJson`, and `FolderLibrary`, and added bounds/alignment checks
+  with corrupt-input tests for `Pack.open`, `GgufFile`, and `MeaningIndex.read`.
+- **TUSTEP footnotes** (`2015939`): footnote files (`%1` at the start of a line) are imported as
+  notes, as the TUSTEP manual describes them.
+- **Translate notes** (`03a8db7`): notes are translated alongside passages, including footnotes in
+  Word documents.
+- **German catalogue titles** (`3ec4648`): German titles and editions for all works in the
+  catalogue (`app/lib/words/german_titles.dart`), verified by `app/test/words_test.dart`.
+- **Named entities in Greek, Latin, German, English and French** (`dbcc01e`, `cc704f9`, `7671eab`):
+  `NameTagger` (including `UGARIT/grc-ner-xlmr`), CLI/MCP commands, and `NamesPage` in the app.
+- **FD-2, diacritics from an edition** (`46b6597`): words standing in an installed text with the
+  same letters take its marks, naming the source edition and place.
+- **FD-1, diacritics from the texts we have** (`6599654`): `folio marks` and MCP `add_marks`,
+  measured in [DESIGN.md](DESIGN.md#points-and-accents).
+- **Hebrew word links measured** (`746394b`): measured on aligned Bibles and learnt from linked
+  Bibles (`folio_tools/tool/bible_links.dart`).
+- **Word links with PhilBerta and Ugarit** (`b274a4f`): neural word alignment models converted
+  on-device and integrated into `folio align` and the app.
+- **Translations in Word layout and coarser divisions** (`7f7b779`, `8ea2545`, `2449849`):
+  translations divided less finely than their source align sentence-by-sentence in the reader,
+  CLI, MCP and Word exports, preserving formatting and layout.

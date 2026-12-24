@@ -8,11 +8,12 @@ const germanMessages = {
   'Word classes, forms and syntax': 'Wortarten, Formen und Syntax',
   'Dictionary forms': 'Grundformen',
   'Persons, places and peoples': 'Personen, Orte und Völker',
+  'Points and accents': 'Vokalzeichen und Akzente',
   'Meanings at each place': 'Bedeutungen an jeder Stelle',
-  'Vowel points and accents': 'Vokalzeichen und Akzente',
   'Vowel signs for Arabic': 'Vokalzeichen für Arabisch',
   'Vowel points for modern Hebrew': 'Vokalpunkte für modernes Hebräisch',
   'Vowel points for the Bible and the Mishnah': 'Vokalpunkte für Bibel und Mischna',
+  'Accents and breathings for Ancient Greek': 'Akzente und Spiritus für Altgriechisch',
   'Printed translations': 'Gedruckte Übersetzungen',
   'Machine translation': 'Maschinelle Übersetzung',
   'Search by meaning': 'Suche nach dem Sinn',
@@ -271,6 +272,39 @@ const germanMessages = {
   'Bad state: The browser has stopped this work': 'Der Browser hat diese Arbeit abgebrochen',
   'The model is not on this device': 'Das Modell ist nicht auf diesem Gerät',
   'The model file is incomplete': 'Die Datei des Modells ist unvollständig',
+
+  // Files that cannot be read
+  'Malformed TEI XML: {0}': 'Das ist kein gültiges TEI-XML: {0}',
+  'Empty table': 'Die Tabelle ist leer',
+  'The table has no column "{0}"': 'Die Tabelle hat keine Spalte „{0}“',
+  'Not a MACULA table': 'Das ist keine Tabelle von MACULA',
+  'More lines than verses': 'Es sind mehr Zeilen als Verse',
+  'No OpenITI magic value in the first line':
+      'In der ersten Zeile fehlt das Kennzeichen von OpenITI',
+  'The file with the footnotes has none: each must start a line with its number, such as %1%2':
+      'Die Datei mit den Fußnoten enthält keine: Jede muss eine Zeile mit ihrer Nummer beginnen, '
+      'zum Beispiel %1%2',
+  'Backup is not valid JSON: {0}': 'Die Sicherung ist kein gültiges JSON: {0}',
+  'Backup must be a JSON object': 'Das ist keine Sicherung: Es muss ein JSON-Objekt sein',
+  'Unsupported backup version: {0}': 'Diese Version der Sicherung wird nicht unterstützt: {0}',
+  'Backup "marks" must be a list': 'Die Sicherung ist beschädigt: „marks“ muss eine Liste sein',
+  'Backup "places" must be an object':
+      'Die Sicherung ist beschädigt: „places“ muss ein Objekt sein',
+  'Each bookmark must be a JSON object':
+      'Die Sicherung ist beschädigt: Jedes Lesezeichen muss ein JSON-Objekt sein',
+  'Bookmark is missing required text fields':
+      'Die Sicherung ist beschädigt: Einem Lesezeichen fehlen Angaben',
+  'Each reading place must be a string':
+      'Die Sicherung ist beschädigt: Jede Lesestelle muss ein Text sein',
+
+  // Work in the background
+  'The browser has stopped this work': 'Der Browser hat diese Arbeit abgebrochen',
+  'The browser worker has been closed': 'Der Browser hat diese Arbeit beendet',
+  'Stopped': 'Abgebrochen',
+  'Unexpected worker message': 'Die Arbeit im Hintergrund hat eine unerwartete Antwort gegeben',
+  'Analysis worker exited unexpectedly': 'Die Analyse im Hintergrund ist unerwartet abgebrochen',
+  'Background worker exited unexpectedly': 'Die Arbeit im Hintergrund ist unerwartet abgebrochen',
+  'The model does not know names': 'Das Modell kennt keine Namen',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

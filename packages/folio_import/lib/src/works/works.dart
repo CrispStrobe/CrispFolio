@@ -1,43 +1,82 @@
 // Made by tool/generate_works.py. Do not change by hand.
 
-import 'coptic.g.dart' as coptic;
-import 'csel.g.dart' as csel;
-import 'dfhg.g.dart' as dfhg;
-import 'diorisis.g.dart' as diorisis;
-import 'edcs.g.dart' as edcs;
-import 'editions.g.dart' as editions;
-import 'first1k.g.dart' as first1k;
-import 'glaux.g.dart' as glaux;
-import 'isicily.g.dart' as isicily;
-import 'lacus_curtius.g.dart' as lacus_curtius;
-import 'latin_library.g.dart' as latin_library;
-import 'papyri.g.dart' as papyri;
-import 'patrologia_graeca.g.dart' as patrologia_graeca;
-import 'patrologia_latina.g.dart' as patrologia_latina;
-import 'perseus_greek.g.dart' as perseus_greek;
-import 'perseus_latin.g.dart' as perseus_latin;
-import 'sefaria.g.dart' as sefaria;
-import 'syriac.g.dart' as syriac;
+import 'coptic.g.dart' deferred as coptic;
+import 'csel.g.dart' deferred as csel;
+import 'dfhg.g.dart' deferred as dfhg;
+import 'diorisis.g.dart' deferred as diorisis;
+import 'edcs.g.dart' deferred as edcs;
+import 'editions.g.dart' deferred as editions;
+import 'first1k.g.dart' deferred as first1k;
+import 'glaux.g.dart' deferred as glaux;
+import 'isicily.g.dart' deferred as isicily;
+import 'lacus_curtius.g.dart' deferred as lacus_curtius;
+import 'latin_library.g.dart' deferred as latin_library;
+import 'papyri.g.dart' deferred as papyri;
+import 'patrologia_graeca.g.dart' deferred as patrologia_graeca;
+import 'patrologia_latina.g.dart' deferred as patrologia_latina;
+import 'perseus_greek.g.dart' deferred as perseus_greek;
+import 'perseus_latin.g.dart' deferred as perseus_latin;
+import 'sefaria.g.dart' deferred as sefaria;
+import 'syriac.g.dart' deferred as syriac;
 
-/// The index of a collection, a work on each line.
-String rowsOf(String collection) => switch (collection) {
-  'perseus-greek' => perseus_greek.rows,
-  'perseus-latin' => perseus_latin.rows,
-  'first1k' => first1k.rows,
-  'glaux' => glaux.rows,
-  'diorisis' => diorisis.rows,
-  'patrologia-graeca' => patrologia_graeca.rows,
-  'csel' => csel.rows,
-  'patrologia-latina' => patrologia_latina.rows,
-  'editions' => editions.rows,
-  'dfhg' => dfhg.rows,
-  'lacus-curtius' => lacus_curtius.rows,
-  'latin-library' => latin_library.rows,
-  'papyri' => papyri.rows,
-  'isicily' => isicily.rows,
-  'edcs' => edcs.rows,
-  'syriac' => syriac.rows,
-  'coptic' => coptic.rows,
-  'sefaria' => sefaria.rows,
-  _ => '',
-};
+/// The index of a collection, a work on each line, loaded on demand.
+Future<String> rowsOf(String collection) async {
+  switch (collection) {
+    case 'perseus-greek':
+      await perseus_greek.loadLibrary();
+      return perseus_greek.rows;
+    case 'perseus-latin':
+      await perseus_latin.loadLibrary();
+      return perseus_latin.rows;
+    case 'first1k':
+      await first1k.loadLibrary();
+      return first1k.rows;
+    case 'glaux':
+      await glaux.loadLibrary();
+      return glaux.rows;
+    case 'diorisis':
+      await diorisis.loadLibrary();
+      return diorisis.rows;
+    case 'patrologia-graeca':
+      await patrologia_graeca.loadLibrary();
+      return patrologia_graeca.rows;
+    case 'csel':
+      await csel.loadLibrary();
+      return csel.rows;
+    case 'patrologia-latina':
+      await patrologia_latina.loadLibrary();
+      return patrologia_latina.rows;
+    case 'editions':
+      await editions.loadLibrary();
+      return editions.rows;
+    case 'dfhg':
+      await dfhg.loadLibrary();
+      return dfhg.rows;
+    case 'lacus-curtius':
+      await lacus_curtius.loadLibrary();
+      return lacus_curtius.rows;
+    case 'latin-library':
+      await latin_library.loadLibrary();
+      return latin_library.rows;
+    case 'papyri':
+      await papyri.loadLibrary();
+      return papyri.rows;
+    case 'isicily':
+      await isicily.loadLibrary();
+      return isicily.rows;
+    case 'edcs':
+      await edcs.loadLibrary();
+      return edcs.rows;
+    case 'syriac':
+      await syriac.loadLibrary();
+      return syriac.rows;
+    case 'coptic':
+      await coptic.loadLibrary();
+      return coptic.rows;
+    case 'sefaria':
+      await sefaria.loadLibrary();
+      return sefaria.rows;
+    default:
+      return '';
+  }
+}

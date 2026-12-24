@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -129,6 +130,168 @@ void main() {
     );
   });
 
+  test('a model reads the doubtful words of a whole text, and endings can be left out', () async {
+    PackInfo info(String id) => PackInfo(
+      id: id,
+      title: 'Title of $id',
+      language: 'ar',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution: 'By $id',
+      source: 'none',
+      references: 'plain',
+    );
+    Pack text(String id, String words) {
+      final builder = PackBuilder(info(id))..passage('1');
+      for (final w in words.split(' ')) {
+        builder.token(w, after: w == 'وَ' || w == 'و' ? '' : ' ');
+      }
+      return Pack.open(builder.build());
+    }
+
+    final library = _LibraryWithMarks([
+      text('source', 'قَرَأَ كِتَابُ مَنْ كِتَابِ فِي كِتَابُ لَا وَ كَتَبَ'),
+      text('bare', 'كتاب و كتب كتابِ ولد'),
+    ]);
+    Future<Json> call(String name, Json a) =>
+        commands.firstWhere((c) => c.name == name).call(library, a);
+    Future<String> read([Json more = const {}]) async =>
+        ((((await call('read', {'text': 'bare', 'ref': '1', 'marks': 'yes', ...more}))['passages']
+                        as List)
+                    .single
+                as Json)['marked']
+            as String);
+
+    final alone = await call('add-marks', {'text': 'bare', 'model': 'no'});
+    expect(alone['by_model'], isNull);
+    var pack = await library.open('bare');
+    expect(isMarkedWithout(pack.info, markModels.first), isTrue);
+    expect(await read(), 'كِتَابُ وَكَتَبَ كِتَابِ ولد');
+    expect(await read({'endings': 'no'}), 'كِتَاب وَكَتَب كِتَابِ ولد', reason: 'one is printed');
+    // Both readings are the same without the ending, so that is likelier.
+    final short = pack.withoutAddedEndings, both = AddedMarks.of(pack, 0)!;
+    expect(both.others, hasLength(1));
+    expect(AddedMarks.of(short, 0)!.others, isEmpty);
+    expect(AddedMarks.of(short, 0)!.share, greaterThan(both.share!));
+    expect(short.withoutAddedEndings, same(short));
+
+    final done = await call('add-marks', {'text': 'bare'});
+    expect(done['by_model'], greaterThan(0));
+    pack = await library.open('bare');
+    expect(isMarkedWithout(pack.info, markModels.first), isFalse);
+    expect(shownWord(pack, 4), 'وَلد');
+    expect(AddedMarks.of(pack, 4)!.byModel, isTrue);
+    expect(AddedMarks.of(pack, 4)!.share, 0.8);
+    expect(pack.searchLayers, allOf(contains('marked'), isNot(contains('marks'))));
+    await expectLater(
+      call('read', {'text': 'bare', 'ref': '1', 'endings': 'maybe'}),
+      throwsA(isA<UserError>()),
+    );
+  });
+
+  test('marks are added to a whole text and stay apart from it', () async {
+    PackInfo own(String id, String language) => PackInfo(
+      id: id,
+      title: id,
+      language: language,
+      licence: Licence.parse(id == 'edition' ? 'CC-BY-SA-4.0' : 'CC0-1.0'),
+      attribution: 'By $id',
+      source: 'none',
+    );
+    Uint8List text(String id, List<List<String>> passages) {
+      final pack = PackBuilder(own(id, 'hbo'));
+      for (final (i, words) in passages.indexed) {
+        pack.passage('${i + 1}');
+        for (final w in words) {
+          pack.token(w, after: w == 'ו' || w == 'וְ' ? '' : ' ');
+        }
+      }
+      return pack.build();
+    }
+
+    final library = MemoryLibrary([
+      for (final bytes in [
+        text('edition', [
+          for (var i = 0; i < 9; i++)
+            ['בָּרָא', 'אֱלֹהִים', 'אֵת', 'הַשָּׁמַיִם', 'וְ', 'אֵת', 'הָאָרֶץ'],
+          ['דָּבָר', 'טוֹב'],
+          ['דֶּבֶר', 'כָּבֵד'],
+          // Enough other words that five in a row are no chance.
+          for (var i = 0; i < 300; i++)
+            [
+              for (var j = 0; j < 10; j++)
+                'זַ${String.fromCharCodes([0x5E0 + i % 9, 0x5D0 + i ~/ 9 % 9, 0x5D0 + i ~/ 81, 0x5D0 + j])}',
+            ],
+        ]),
+        // Quoted without its first word; "and" is a token of its own.
+        text('bare', [
+          ['אלהים', 'את', 'השמים', 'ו', 'את', 'הארץ'],
+          ['מחשב', 'דבר', 'טוב', 'דבר'],
+        ]),
+        text('chosen', [
+          ['דבר', 'טוב'],
+        ]),
+      ])
+        Pack.open(bytes),
+    ]);
+    Future<Json> call(String name, Json a) =>
+        commands.firstWhere((c) => c.name == name)(library, a);
+    Matcher says(String text) =>
+        throwsA(isA<UserError>().having((e) => e.message, 'message', contains(text)));
+    await expectLater(
+      call('read', {'text': 'bare', 'ref': '1', 'marks': 'yes'}),
+      says('add-marks bare'),
+    );
+    await expectLater(call('add-marks', {'text': 'edition'}), says('with marks already'));
+
+    final done = await call('add-marks', {'text': 'bare', 'from': 'edition'});
+    expect(done, containsPair('words', 10));
+    expect(done, containsPair('quoted', 6));
+    expect(done, containsPair('chosen', 3));
+    expect(done, containsPair('unknown', 1));
+    final read = await call('read', {'text': 'bare', 'ref': '1', 'marks': 'yes'});
+    final passage = (read['passages'] as List).single as Json;
+    expect(passage['text'], 'אלהים את השמים ואת הארץ');
+    expect(passage['marked'], compose('אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ'));
+
+    final shown = commands.firstWhere((c) => c.name == 'read').show(read);
+    expect(shown, contains(compose('אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ')));
+    final second = await call('read', {'text': 'bare', 'ref': '2', 'marks': 'yes'});
+    expect(((second['passages'] as List).single as Json)['doubtful'], contains(compose('דָּבָר')));
+
+    final pack = await library.open('bare');
+    // A file has them only if wished, and says then who added them.
+    for (final format in ['text', 'html', 'markdown', 'tei', 'jsonl']) {
+      final with_ = utf8.decode(exportText(pack, format, marks: true));
+      final without = utf8.decode(exportText(pack, format));
+      expect(with_, contains(compose('הַשָּׁמַיִם')), reason: format);
+      // Lines of JSON are bare data, without any credits.
+      if (format != 'jsonl') expect(with_, contains('A program added the vowel points'));
+      expect(without, contains('השמים'), reason: format);
+      expect(without, isNot(contains('A program added')), reason: format);
+    }
+    // What was copied from an edition has its licence, too.
+    expect(pack.info.licence.id, 'CC-BY-SA-4.0');
+    expect(pack.info.attribution, 'By bare; marks: By edition');
+    expect(hasAddedMarks(pack.info), isTrue);
+    expect(lacksMarks(pack), isTrue);
+    final quoted = AddedMarks.of(pack, 0)!, unknown = AddedMarks.of(pack, 6)!;
+    expect((quoted.edition, quoted.ref, quoted.share), ('edition', '1', null));
+    expect((unknown.unknown, shownWord(pack, 6)), (true, 'מחשב'));
+    final chosen = AddedMarks.of(pack, 7)!;
+    expect(chosen.doubtful, isTrue);
+    expect(chosen.others.single.$1, compose('דֶּבֶר'));
+    expect(shownWord(pack, 7, marks: false), 'דבר');
+    // The words are found as before.
+    expect(Query.parse('דבר').run(pack), hasLength(1));
+
+    await call('add-marks', {'text': 'chosen', 'from': 'edition'});
+    expect((await library.open('chosen')).info.licence.id, 'CC0-1.0');
+    // Once more changes nothing.
+    await call('add-marks', {'text': 'bare', 'from': 'edition'});
+    expect((await library.open('bare')).info.notes, pack.info.notes);
+    expect((await library.open('bare')).info.attribution, pack.info.attribution);
+  });
+
   test('works of the collections are found', () async {
     final all = await run('works', {});
     expect([for (final c in all['collections'] as List) (c as Json)['id']], contains('glaux'));
@@ -183,6 +346,7 @@ void main() {
           !const {
             'translate',
             'lemmas',
+            'add-marks',
             'analyse',
             'meanings',
             'prepare',
@@ -344,6 +508,145 @@ void main() {
       expect(((await ask([1]))['error'] as Json)['code'], -32600);
       expect(jsonDecode((await server.handle('{'))!), containsPair('id', null));
     });
+
+    test('announces aligned version, marks machine_translate online, and catches Errors', () async {
+      final init =
+          (await ask({
+                'jsonrpc': '2.0',
+                'id': 10,
+                'method': 'initialize',
+                'params': {'protocolVersion': '2025-11-25'},
+              }))['result']
+              as Json;
+      expect((init['serverInfo'] as Json)['version'], mcpServerVersion);
+
+      final tools =
+          ((await ask({'id': 11, 'method': 'tools/list'}))['result'] as Json)['tools'] as List;
+      final translate = tools.cast<Json>().singleWhere((t) => t['name'] == 'machine_translate');
+      expect((translate['annotations'] as Json)['openWorldHint'], isTrue);
+
+      final broken = McpServer(_ThrowingLibrary());
+      final reply =
+          jsonDecode(
+                (await broken.handle(
+                  jsonEncode({
+                    'id': 12,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'read_passage',
+                      'arguments': {'text': 'x', 'ref': '1'},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      expect((reply['error'] as Json)['code'], -32603);
+      expect((reply['error'] as Json)['message'], contains('boom'));
+    });
+
+    test('emits progress notifications and honours notifications/cancelled', () async {
+      final notes = <Json>[];
+      final lib = _Thoughts([
+        open(
+          importPlain(
+            'lux et veritas in principio\n\nnox et umbra in fine',
+            info('p', 'la', 'plain'),
+          ),
+        ),
+      ]);
+      final progressServer = McpServer(lib, notify: (line) => notes.add(jsonDecode(line) as Json));
+      final reply =
+          jsonDecode(
+                (await progressServer.handle(
+                  jsonEncode({
+                    'id': 20,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'prepare_meaning_search',
+                      'arguments': {'text': 'p'},
+                      '_meta': {'progressToken': 'tok-1'},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      expect((reply['result'] as Json)['structuredContent'], containsPair('done', 2));
+      expect(notes, hasLength(2));
+      expect(notes.first['method'], 'notifications/progress');
+      expect((notes.first['params'] as Json)['progressToken'], 'tok-1');
+      expect((notes.last['params'] as Json)['progress'], 2);
+      expect((notes.last['params'] as Json)['total'], 2);
+
+      final gate = Completer<void>();
+      final slowLib = _SlowThoughts([
+        open(
+          importPlain(
+            'lux et veritas in principio\n\nnox et umbra in fine',
+            info('p', 'la', 'plain'),
+          ),
+        ),
+      ], gate);
+      final cancelServer = McpServer(slowLib);
+      final inflight = cancelServer.handle(
+        jsonEncode({
+          'id': 21,
+          'method': 'tools/call',
+          'params': {
+            'name': 'prepare_meaning_search',
+            'arguments': {'text': 'p'},
+          },
+        }),
+      );
+      await slowLib.started.future;
+      expect(
+        await cancelServer.handle(
+          jsonEncode({
+            'jsonrpc': '2.0',
+            'method': 'notifications/cancelled',
+            'params': {'requestId': 21},
+          }),
+        ),
+        isNull,
+      );
+      gate.complete();
+      expect(await inflight, isNull);
+    });
+  });
+
+  test('a call does not undo what another one stores at the same time', () async {
+    Pack plain(String id) => open(importPlain('Verba ne', info(id, 'la', 'plain')));
+    final library = MemoryLibrary([
+      open(importForms(info('f', 'la', 'forms'), ['1\tverba\tverbum\tNOUN\t_'])),
+      plain('t'),
+      plain('u'),
+      Pack.open(
+        (PackBuilder.from(plain('m'))
+              ..layer('lemma', ['uerbum', 'ne'])
+              ..layer('morph', ['Case=Acc', '']))
+            .build(),
+      ),
+    ]);
+    final server = McpServer(library);
+    Future<String?> call(int id, String tool, Json arguments) => server.handle(
+      jsonEncode({
+        'id': id,
+        'method': 'tools/call',
+        'params': {'name': tool, 'arguments': arguments},
+      }),
+    );
+    final replies = await Future.wait([
+      call(1, 'analyse_words', {'text': 't', 'from': 'm'}),
+      call(2, 'assign_lemmas', {'text': 't'}),
+      // Given up before its turn.
+      call(3, 'assign_lemmas', {'text': 'u'}),
+      server.handle('{"method": "notifications/cancelled", "params": {"requestId": 3}}'),
+    ]);
+    expect(replies[0], contains('"same":2'));
+    expect(replies[1], contains('t has dictionary forms already'));
+    expect(replies.sublist(2), [null, null]);
+    final text = await library.open('t');
+    expect([text.layer('lemma')?.value(0), text.layer('morph')?.value(0)], ['uerbum', 'Case=Acc']);
+    expect((await library.open('u')).layerNames, isNot(contains('lemma')));
   });
 
   group('folder', () {
@@ -714,6 +1017,72 @@ void main() {
     });
     expect(call, throwsA(isA<UserError>()));
   });
+
+  test('folder library rejects unsafe ids and MeaningIndex ignores damaged files', () async {
+    final dir = Directory.systemTemp.createTempSync('folio-safe-');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final lib = FolderLibrary(dir);
+    expect(() => lib.modelFile('../evil'), throwsA(isA<UserError>()));
+    expect(() => lib.modelFile('a..b'), throwsA(isA<UserError>()));
+    await expectLater(lib.readDirections('gnt', '../evil'), throwsA(isA<UserError>()));
+    await expectLater(lib.readDirections('a..b', 'meaning'), throwsA(isA<UserError>()));
+
+    final p = open(importPlain('one two three four five', info('t', 'en', 'plain')));
+    final truncatedHeader = utf8.encode(
+      jsonEncode({'model': 'meaning', 'words': p.tokenCount, 'pieces': 1, 'size': 8, 'done': 1}),
+    );
+    final truncated = BytesBuilder()
+      ..add(Uint8List.sublistView(ByteData(4)..setUint32(0, truncatedHeader.length, Endian.little)))
+      ..add(truncatedHeader)
+      ..add(Uint8List(3)); // shorter than 8 bytes
+    expect(MeaningIndex.read(p, 'meaning', truncated.takeBytes()).done, 0);
+    expect(
+      MeaningIndex.read(p, 'meaning', Uint8List.fromList([4, 0, 0, 0, 123, 123, 123, 123])).done,
+      0,
+    );
+  });
+
+  test('PackCache and FolderLibrary evict least-recently-used packs by byte budget', () async {
+    final cache = PackCache<String>(maxBytes: 10);
+    cache.put('a', 'A', 6);
+    cache.put('b', 'B', 6);
+    expect(cache.containsKey('a'), isFalse);
+    expect(cache.containsKey('b'), isTrue);
+    cache.put('c', 'C', 4);
+    expect(cache.get('b'), 'B'); // touches b so c becomes oldest
+    cache.put('d', 'D', 4);
+    expect(
+      [cache.containsKey('b'), cache.containsKey('c'), cache.containsKey('d')],
+      [true, false, true],
+    );
+    expect(cache.totalBytes, 10);
+
+    final dir = Directory.systemTemp.createTempSync('folio-lru-');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final a = importPlain('alpha beta gamma', info('a', 'en', 'plain')).pack.build();
+    final b = importPlain('delta epsilon zeta', info('b', 'en', 'plain')).pack.build();
+    final c = importPlain('eta theta iota', info('c', 'en', 'plain')).pack.build();
+    final lib = FolderLibrary(dir, cacheBytes: a.length + b.length);
+    lib
+      ..save('a', a)
+      ..save('b', b)
+      ..save('c', c);
+
+    await lib.open('a');
+    await lib.open('b');
+    expect(lib.cachedCount, 2);
+    // Searching all texts opens `c` transiently without evicting `a` or `b`.
+    final found = await commands.singleWhere((cmd) => cmd.name == 'search')(lib, {
+      'text': 'all',
+      'query': 'iota',
+    });
+    expect(found['texts'], hasLength(1));
+    expect(lib.cachedCount, 2);
+
+    // Opening `c` permanently evicts the oldest (`a`) to stay within budget.
+    await lib.open('c');
+    expect(lib.cachedCount, 2);
+  });
 }
 
 /// Has a model that says the words backwards.
@@ -777,6 +1146,31 @@ class _Shelf extends MemoryLibrary implements ModelLibrary, Translator {
             (source: i, weight: words[i] == 'homo' ? 0.1 : 0.9),
         ],
       );
+    }
+  }
+}
+
+/// Throws a Dart Error (not Exception) to verify MCP error hardening.
+class _ThrowingLibrary implements Library {
+  @override
+  List<PackInfo> get packs => const [];
+
+  @override
+  Future<Pack> open(String id) async => throw StateError('boom');
+}
+
+class _SlowThoughts extends _Thoughts {
+  _SlowThoughts(super.packs, this._gate);
+
+  final Completer<void> _gate;
+  final started = Completer<void>();
+
+  @override
+  Stream<Float32List> encode(List<String> texts) async* {
+    for (final t in texts) {
+      if (!started.isCompleted) started.complete();
+      await _gate.future;
+      yield* super.encode([t]);
     }
   }
 }

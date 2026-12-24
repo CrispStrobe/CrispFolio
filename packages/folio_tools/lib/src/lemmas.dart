@@ -38,10 +38,14 @@ Future<List<String>> lemmaSources(Library library, PackInfo text) async => [
         p.id,
 ];
 
-/// [text] with a dictionary form for each word, learnt from [sources].
-Uint8List withLemmas(Uint8List text, List<Uint8List> sources) {
-  final pack = Pack.open(text), info = pack.info;
-  final lemmas = Lemmatizer(info.language, sources.map(Pack.open), text: pack).run(pack);
+/// [pack] with a dictionary form for each word, learnt from [sources].
+Uint8List addLemmas(Pack pack, Iterable<Pack> sources) {
+  final info = pack.info;
+  final lemmas = Lemmatizer(info.language, sources, text: pack).run(pack);
   final notes = [...info.notes, if (!info.notes.contains(lemmaNote)) lemmaNote];
   return (PackBuilder.from(pack, info: info.withNotes(notes))..layer('lemma', lemmas)).build();
 }
+
+/// [text] with a dictionary form for each word, learnt from [sources].
+Uint8List withLemmas(Uint8List text, List<Uint8List> sources) =>
+    addLemmas(Pack.open(text), sources.map(Pack.open));

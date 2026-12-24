@@ -9,7 +9,7 @@ import 'package:http/http.dart' as http;
 
 import 'build.dart';
 import 'storage.dart';
-import 'storage_web.dart' show exactly;
+import 'storage_web.dart' show ChunkedStorage, ChunkedWriter, exactly, idbChunkSize;
 
 /// The long work of the app in browsers. It is done by a worker (see
 /// worker.dart), or by the page itself where that is not possible. What goes in
@@ -17,15 +17,37 @@ import 'storage_web.dart' show exactly;
 class Jobs {
   Jobs(this._storage);
 
+  static const _maxEngines = 2;
+
   final Storage _storage;
   final _engines = <String, Object>{};
 
   /// Between 'learn' and 'finish'.
   TranslationLinks? _links;
 
+  Future<T> _engine<T extends Object>(String key, Future<T> Function() load) async {
+    final existing = _engines.remove(key);
+    if (existing is T) {
+      _engines[key] = existing;
+      return existing;
+    }
+    while (_engines.length >= _maxEngines) {
+      _engines.remove(_engines.keys.first);
+    }
+    final created = await load();
+    _engines[key] = created;
+    return created;
+  }
+
   /// Does the work of the given [kind]. [tell] hears of progress and of parts of
   /// the result; it throws if the work is no longer wanted.
-  Future<JSAny?> run(String kind, List<JSAny?> given, void Function(JSAny? news) tell) async {
+  Future<JSAny?> run(
+    String kind,
+    List<JSAny?> given,
+    void Function(JSAny? news) tell, {
+    CancellationToken? cancel,
+  }) async {
+    cancel?.throwIfCancelled();
     String text(int i) => (given[i] as JSString).toDart;
     int number(int i) => (given[i] as JSNumber).toDartInt;
     Uint8List bytes(int i) => (given[i] as JSUint8Array).toDart;
@@ -33,17 +55,19 @@ class Jobs {
 
     switch (kind) {
       case 'pack':
-        final done = await _pack(text(0), (bytes) => tell(bytes.toJS));
+        final done = await _pack(text(0), (bytes) => tell(bytes.toJS), cancel: cancel);
         return [exactly(done.bytes), jsonEncode(done.warnings).toJS].toJS;
       case 'model':
-        return await _model(text(0), _seldom(tell));
+        return await _model(text(0), _seldom(tell), cancel: cancel);
       case 'link':
         final links = startLinking(_linkJob(given));
-        await _paced(links.run(), _seldom(tell));
+        await _paced(links.run(), _seldom(tell), cancel: cancel);
+        cancel?.throwIfCancelled();
         return exactly(links.pack);
       case 'learn':
         final links = _links = startLinking(_linkJob(given));
-        await _paced(links.learn(), _seldom(tell));
+        await _paced(links.learn(), _seldom(tell), cancel: cancel);
+        cancel?.throwIfCancelled();
         return [
           for (final (:source, :target) in links.sentences)
             jsonEncode([source.words, source.gaps, target.words, target.gaps]).toJS,
@@ -52,10 +76,12 @@ class Jobs {
         final matcher = WordMatcher.ofFile(await _read(text(0)));
         final clock = Stopwatch()..start();
         for (final pair in texts(1)) {
+          cancel?.throwIfCancelled();
           final [a, b, c, d] = [
             for (final l in jsonDecode(pair) as List) (l as List).cast<String>(),
           ];
           for (final step in matcher.judge((words: a, gaps: b), (words: c, gaps: d))) {
+            cancel?.throwIfCancelled();
             if (step != null) tell(step.toJS);
             if (clock.elapsedMilliseconds < 40) continue;
             await Future<void>.delayed(Duration.zero);
@@ -64,10 +90,11 @@ class Jobs {
         }
         return null;
       case 'finish':
-        final links = _links!
-          ..finish(linkModels.firstWhere((m) => m.id == text(0)), [
-            for (final j in given.skip(1)) (j as JSFloat32Array).toDart,
-          ]);
+        final links = _links!;
+        _links = null;
+        links.finish(linkModels.firstWhere((m) => m.id == text(0)), [
+          for (final j in given.skip(1)) (j as JSFloat32Array).toDart,
+        ]);
         return exactly(links.pack);
       case 'add':
         return exactly(
@@ -98,7 +125,9 @@ class Jobs {
             return step.$1;
           }),
           _seldom(tell),
+          cancel: cancel,
         );
+        cancel?.throwIfCancelled();
         return jsonEncode(result).toJS;
       case 'assemble':
         return exactly(
@@ -108,13 +137,14 @@ class Jobs {
           ]),
         );
       case 'translate':
-        final engine = _engines[text(0)] ??= DartTranslator.ofFile(
-          await _read(text(0)),
-          fast: true,
-          beams: 2,
+        final id = text(0);
+        final engine = await _engine<Translator>(
+          'translate:$id',
+          () async => DartTranslator.ofFile(await _read(id), fast: true, beams: 2),
         );
         final target = (given[1] as JSString?)?.toDart;
-        await for (final r in (engine as Translator).translate(texts(2), target: target)) {
+        await for (final r in engine.translate(texts(2), target: target)) {
+          cancel?.throwIfCancelled();
           tell(
             jsonEncode([
               r.text,
@@ -124,8 +154,15 @@ class Jobs {
         }
         return null;
       case 'encode':
-        final engine = _engines[text(0)] ??= DartEncoder.ofFile(await _read(text(0)));
-        await (engine as Encoder).encode(texts(1)).forEach((d) => tell(d.toJS));
+        final id = text(0);
+        final engine = await _engine<Encoder>(
+          'encode:$id',
+          () async => DartEncoder.ofFile(await _read(id)),
+        );
+        await for (final d in engine.encode(texts(1))) {
+          cancel?.throwIfCancelled();
+          tell(d.toJS);
+        }
         return null;
       case 'mark':
         final engine = _engines[text(0)] ??= DartMarker.ofFile(await _read(text(0)));
@@ -166,9 +203,14 @@ class Jobs {
 
   /// Leaves time for other things now and then: for the page, if there is no
   /// worker, and else for word that the work is no longer wanted.
-  static Future<void> _paced(Iterable<double> work, void Function(double) tell) async {
+  static Future<void> _paced(
+    Iterable<double> work,
+    void Function(double) tell, {
+    CancellationToken? cancel,
+  }) async {
     final clock = Stopwatch()..start();
     for (final done in work) {
+      cancel?.throwIfCancelled();
       if (clock.elapsedMilliseconds < 40) continue;
       tell(done);
       await Future<void>.delayed(Duration.zero);
@@ -176,27 +218,49 @@ class Jobs {
     }
   }
 
-  static Future<Download> _pack(String ticket, void Function(int bytes) onBytes) =>
-      buildFromCatalogue(
-        ticket,
-        onBytes,
-        client: entryOf(ticket).closedToBrowsers ? _Mirror() : null,
-      );
+  static Future<Download> _pack(
+    String ticket,
+    void Function(int bytes) onBytes, {
+    CancellationToken? cancel,
+  }) => buildFromCatalogue(
+    ticket,
+    onBytes,
+    client: entryOf(ticket).closedToBrowsers ? _Mirror() : null,
+    cancel: cancel,
+  );
 
   static String _name(String id) => 'model-$id.gguf';
 
   Future<Uint8List> _read(String id) async =>
       await _storage.read(_name(id)) ?? (throw UserError('The model is not on this device'));
 
-  Future<JSAny?> _model(String id, void Function(double) tell) async {
-    final client = http.Client(), memory = _Memory();
+  Future<JSAny?> _model(String id, void Function(double) tell, {CancellationToken? cancel}) async {
+    final model = allModels.firstWhere((m) => m.id == id);
+    final client = http.Client();
+    final storage = _storage;
+    if (storage is ChunkedStorage) {
+      final writer = await storage.startWrite(_name(id));
+      final workshop = _ChunkedWorkshop(writer, idbChunkSize);
+      try {
+        await downloadModel(model, client, workshop, onProgress: tell, cancel: cancel);
+        cancel?.throwIfCancelled();
+        await workshop.finish();
+      } catch (_) {
+        await writer.abort();
+        rethrow;
+      } finally {
+        client.close();
+      }
+      return null;
+    }
+    final memory = _Memory();
     try {
-      final model = allModels.firstWhere((m) => m.id == id);
-      await downloadModel(model, client, memory, onProgress: tell);
+      await downloadModel(model, client, memory, onProgress: tell, cancel: cancel);
+      cancel?.throwIfCancelled();
     } finally {
       client.close();
     }
-    await _storage.write(_name(id), memory.bytes.takeBytes());
+    await storage.write(_name(id), memory.bytes.takeBytes());
     return null;
   }
 }
@@ -227,4 +291,39 @@ class _Memory implements ModelWorkshop {
 
   @override
   Future<void> write(Uint8List part) async => bytes.add(Uint8List.fromList(part));
+}
+
+/// Buffers incoming model bytes up to [_chunkSize] and flushes each chunk
+/// directly to IndexedDB, keeping peak RAM bounded to ~1 chunk.
+class _ChunkedWorkshop implements ModelWorkshop {
+  _ChunkedWorkshop(this._writer, this._chunkSize);
+
+  final ChunkedWriter _writer;
+  final int _chunkSize;
+  final _buffer = BytesBuilder(copy: false);
+
+  @override
+  Future<ReadPart> keep(Stream<List<int>> weights) =>
+      throw UnsupportedError('Models are not converted in browsers');
+
+  @override
+  Future<void> write(Uint8List part) async {
+    var offset = 0;
+    while (offset < part.length) {
+      final space = _chunkSize - _buffer.length;
+      final take = part.length - offset < space ? part.length - offset : space;
+      _buffer.add(Uint8List.fromList(Uint8List.sublistView(part, offset, offset + take)));
+      offset += take;
+      if (_buffer.length == _chunkSize) {
+        await _writer.writeChunk(_buffer.takeBytes());
+      }
+    }
+  }
+
+  Future<void> finish() async {
+    if (_buffer.isNotEmpty) {
+      await _writer.writeChunk(_buffer.takeBytes());
+    }
+    await _writer.finish();
+  }
 }

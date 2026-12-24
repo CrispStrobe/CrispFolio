@@ -11,6 +11,7 @@ export 'src/lemmatizer.dart';
 export 'src/licence.dart';
 export 'src/links.dart';
 export 'src/marks.dart';
+export 'src/marks_layer.dart';
 export 'src/match_texts.dart';
 export 'src/morphology.dart';
 export 'src/names.dart';

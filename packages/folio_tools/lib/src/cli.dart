@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:args/args.dart';
@@ -7,6 +9,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:http/http.dart' as http;
 
+import 'cancel.dart';
 import 'commands.dart';
 import 'corpus.dart';
 import 'download.dart';
@@ -21,37 +24,78 @@ import 'services.dart';
 
 final _formats = importFormats.keys;
 
+/// Ends the program a second after Ctrl+C, or at the second one, if it has not
+/// stopped by itself. A computation keeps its own isolate from hearing of the
+/// signal, and a server waits for its client. Files are stored whole or not at
+/// all, so nothing is left half done.
+void _guard(void _) {
+  var pressed = false;
+  ProcessSignal.sigint.watch().listen((_) {
+    if (pressed) exit(130);
+    pressed = true;
+    Timer(const Duration(seconds: 1), () => exit(130));
+  });
+}
+
 /// Runs the command line and returns the exit code.
-Future<int> runCli(List<String> arguments, {FolderLibrary? library}) async {
+Future<int> runCli(
+  List<String> arguments, {
+  FolderLibrary? library,
+  CancellationToken? cancel,
+  http.Client? client,
+}) async {
+  final ownedLibrary = library == null;
   final shelf = library ?? FolderLibrary.standard();
   final name = arguments.firstOrNull;
   final rest = arguments.skip(1).toList();
   shelf.byUser = name != 'mcp';
-  try {
-    switch (name) {
-      case null || 'help' || '--help' || '-h':
-        stdout.writeln(rest.isEmpty ? _usage() : _help(rest.first));
-        return 0;
-      case 'mcp':
-        return await _serve(shelf);
-      case 'get':
-        return await _get(shelf, rest);
-      case 'import':
-        return await _import(shelf, rest);
-      case 'export':
-        return await _export(shelf, rest);
-      case 'services':
-        return await _setUpServices(shelf, rest);
+
+  final token = cancel ?? CancellationToken();
+  StreamSubscription<ProcessSignal>? sigint;
+  Isolate? guard;
+  if (cancel == null) {
+    try {
+      sigint = ProcessSignal.sigint.watch().listen((_) => token.cancel());
+      guard = await Isolate.spawn(_guard, null);
+    } on SignalException {
+      // Signal watching is unavailable on some platforms or test runners.
     }
-    final command = commands.where((c) => c.name == name).firstOrNull;
-    if (command == null) throw UserError('Unknown command "$name". Try: folio help');
-    return await _run(shelf, command, rest);
+  }
+
+  try {
+    return await runWithCancellation(token, () async {
+      switch (name) {
+        case null || 'help' || '--help' || '-h':
+          stdout.writeln(rest.isEmpty ? _usage() : _help(rest.first));
+          return 0;
+        case 'mcp':
+          return await _serve(shelf);
+        case 'get':
+          return await _get(shelf, rest, cancel: token, client: client);
+        case 'import':
+          return await _import(shelf, rest, cancel: token);
+        case 'export':
+          return await _export(shelf, rest);
+        case 'services':
+          return await _setUpServices(shelf, rest);
+      }
+      final command = commands.where((c) => c.name == name).firstOrNull;
+      if (command == null) throw UserError('Unknown command "$name". Try: folio help');
+      return await _run(shelf, command, rest);
+    });
+  } on CancelledException {
+    stderr.writeln('Cancelled');
+    return 130;
   } on UserError catch (e) {
     stderr.writeln(e.message);
     return 2;
   } on FormatException catch (e) {
     stderr.writeln(e.message);
     return 2;
+  } finally {
+    await sigint?.cancel();
+    guard?.kill(priority: Isolate.immediate);
+    if (ownedLibrary) await shelf.close();
   }
 }
 
@@ -80,16 +124,16 @@ final _own = {
   ),
   'export': (
     'Writes a text into a file, also with translations beside it',
-    'folio export <text> [--format=…] [--with=…] [--view=…] [--by=…] [--ref=…] [--marks [--endings=no]] [--out=…]\n'
+    'folio export <text> [--format=…] [--with=…] [--view=…] [--by=…] [--marks=yes [--endings=no]] [--ref=…] [--out=…]\n'
         'folio export <text> --with=<translation> --into=<document.docx> --out=<new.docx>\n\n'
         'Formats: ${exportFormats.entries.map((e) => '${e.key} (${e.value.$1})').join(', ')}.\n'
         '  --with   ids of the texts beside it, with commas, such as a translation\n'
         '  --view   columns: side by side; lines: line by line; words: word by word\n'
         '  --by     passages, or sentences that belong together. Lines are sentences unless you\n'
         '           say otherwise. This works with one text beside it.\n'
+        '  --marks  yes: with the vowel points or accents that add-marks stored\n'
+        '  --endings  no: Arabic without the vowels that were added to the last letters\n'
         '  --ref    only this place\n'
-        '  --marks  Hebrew, Arabic or Greek with the vowel points or accents that a program adds\n'
-        '  --endings  no: Arabic without the vowels that would be added to the last letters\n'
         '  --into   the Word document the text was imported from: the translation takes the place\n'
         '           of its text, and the layout stays\n'
         '  --out    the file; without it <text>.<ending>',
@@ -184,17 +228,30 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
 }
 
 Future<int> _serve(Library library) async {
-  final server = McpServer(library);
+  final server = McpServer(library, notify: stdout.writeln);
+  final active = <Future<void>>{};
   await for (final line in stdin.transform(utf8.decoder).transform(const LineSplitter())) {
     if (line.trim().isEmpty) continue;
-    final answer = await server.handle(line);
-    if (answer != null) stdout.writeln(answer);
+    late final Future<void> task;
+    task = server
+        .handle(line)
+        .then((answer) {
+          if (answer != null) stdout.writeln(answer);
+        })
+        .whenComplete(() => active.remove(task));
+    active.add(task);
   }
+  await Future.wait(active);
   await stdout.flush();
   return 0;
 }
 
-Future<int> _get(FolderLibrary library, List<String> ids) async {
+Future<int> _get(
+  FolderLibrary library,
+  List<String> ids, {
+  required CancellationToken cancel,
+  http.Client? client,
+}) async {
   if (ids.isEmpty) {
     for (final e in catalogue) {
       final i = e.info();
@@ -210,23 +267,27 @@ Future<int> _get(FolderLibrary library, List<String> ids) async {
     }
     return 0;
   }
+  cancel.throwIfCancelled();
   final entries = [
     for (final id in ids)
       if (!allModels.any((m) => m.id == id))
         await findEntry(id) ??
             (throw UserError('Nothing called "$id" to download. Try: folio get, folio works $id')),
   ];
-  final client = http.Client();
+  final ownedClient = client == null;
+  final httpClient = client ?? http.Client();
+  final stopClient = ownedClient ? cancel.onCancel(httpClient.close) : null;
   try {
     for (final entry in entries) {
-      final (:bytes, :warnings) = await download(entry, client);
+      final (:bytes, :warnings) = await download(entry, httpClient, cancel: cancel);
       _store(library, bytes, warnings);
     }
     for (final model in allModels.where((m) => ids.contains(m.id))) {
       var told = -1;
       await library.getModel(
         model,
-        client,
+        httpClient,
+        cancel: cancel,
         onProgress: (done) {
           final tenth = (done * 10).floor();
           if (tenth > told) stderr.writeln('${model.id}: ${(told = tenth) * 10} %');
@@ -235,12 +296,18 @@ Future<int> _get(FolderLibrary library, List<String> ids) async {
       stdout.writeln('${model.id}: ready');
     }
   } finally {
-    client.close();
+    stopClient?.call();
+    if (ownedClient) httpClient.close();
   }
   return 0;
 }
 
-Future<int> _import(FolderLibrary library, List<String> arguments) async {
+Future<int> _import(
+  FolderLibrary library,
+  List<String> arguments, {
+  required CancellationToken cancel,
+}) async {
+  cancel.throwIfCancelled();
   final parser = ArgParser()..addFlag('again', negatable: false);
   for (final o in [...textFacts, 'manifest', 'prefix', 'entities', 'codes', 'footnotes']) {
     parser.addOption(o);
@@ -303,6 +370,7 @@ Future<int> _import(FolderLibrary library, List<String> arguments) async {
   var texts = 0, same = 0, failed = 0;
   // One after the other, since a corpus may be larger than memory.
   for (final (path, name) in paths) {
+    cancel.throwIfCancelled();
     final Iterable<UserFile> files;
     try {
       final own = together[path];
@@ -366,9 +434,9 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
     ..addOption('with')
     ..addOption('view', allowed: ExportLayout.values.map((l) => l.name), defaultsTo: 'columns')
     ..addOption('by', allowed: const ['passages', 'sentences'])
-    ..addOption('ref')
-    ..addFlag('marks', negatable: false)
+    ..addOption('marks', allowed: const ['yes', 'no'], defaultsTo: 'no')
     ..addOption('endings', allowed: const ['yes', 'no'], defaultsTo: 'yes')
+    ..addOption('ref')
     ..addOption('into')
     ..addOption('out');
   final parsed = parser.parse(arguments);
@@ -376,11 +444,14 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
   if (parsed.option('into') != null) return _exportInto(library, parsed);
   final layout = ExportLayout.values.byName(parsed.option('view')!);
   final pack = await library.open(parsed.rest.single), out = parsed.option('out');
-  final endings = parsed.option('endings') == 'yes';
-  if (!endings && !(parsed.flag('marks') && hasVowelEndings(pack.info.language))) {
-    throw UserError('--endings=no is for Arabic with --marks');
+  final marks = parsed.option('marks') == 'yes';
+  if (marks && !hasAddedMarks(pack.info)) {
+    throw UserError('No marks were added to this text. Try: folio add-marks ${pack.info.id}');
   }
-  final shown = parsed.flag('marks') ? await readWithMarks(library, pack, endings: endings) : pack;
+  final endings = parsed.option('endings') == 'yes';
+  if (!endings && !(marks && hasVowelEndings(pack.info.language))) {
+    throw UserError('--endings=no is for Arabic with --marks=yes');
+  }
   // The name of the file may say the format.
   final ending = out?.split('.').last.toLowerCase();
   final format =
@@ -388,13 +459,14 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
       exportFormats.entries.where((e) => e.value.$2 == ending).firstOrNull?.key ??
       'text';
   final bytes = exportText(
-    shown,
+    endings ? pack : pack.withoutAddedEndings,
     format,
     beside: [
       for (final id in parsed.option('with')?.split(',') ?? const <String>[])
         await library.open(id.trim()),
     ],
     layout: layout,
+    marks: marks,
     sentences: switch (parsed.option('by')) {
       null => layout == ExportLayout.lines,
       final by => by == 'sentences',
@@ -420,7 +492,7 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
 Future<int> _exportInto(FolderLibrary library, ArgResults parsed) async {
   final into = File(parsed.option('into')!), out = parsed.option('out');
   final other = parsed.option('with');
-  final more = ['format', 'view', 'by', 'ref'].where(parsed.wasParsed);
+  final more = ['format', 'view', 'by', 'ref', 'marks', 'endings'].where(parsed.wasParsed);
   if (other == null || other.contains(',') || out == null || more.isNotEmpty) {
     throw UserError(
       'This needs one translation and a new file, and nothing else: '

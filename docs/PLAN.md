@@ -1,6 +1,6 @@
 # Plan
 
-Open tasks only.
+Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
    so far only Latin, German, French and Greek were seen in use. The same for footnotes, which
@@ -59,26 +59,36 @@ Open tasks only.
     letters that stay as they are, and each says where it comes from. Models and measurements are in
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
-    - **FD-1, from the texts we have** (done): `folio marks`, for assistants `add_marks`. Results on
-      works not learnt from are in [DESIGN.md](DESIGN.md#points-and-accents).
-      Words that were seen only with another prefix get their marks from that form.
-    - **FD-2, from an edition** (done): words that stand in an installed text with the same letters
-      take its marks, and the answer names the place. Open: quotations in another spelling.
-    - **FD-3, with models** (commands done): Ichkil for Arabic and Nakdimon for modern Hebrew,
-      through CrispEmbed. Words that FD-1 knows for certain stay as they are, which gives better
-      results than the model alone: [docs/DESIGN.md](DESIGN.md#points-and-accents). The same
-      files run in Dart, so also in browsers and without the native library. The files for
-      Arabic and modern Hebrew are published and have fixed addresses. Open: the file for older
-      Hebrew.
-    - **FD-4, in the app** (done): the app adds the marks to a whole text and shows them in
-      place of the bare words, also word by word, with a switch; doubtful words are underlined, and a
-      tap tells how sure they are, the other readings or the edition. The marks are layers of their
-      own, so the printed text is not changed. An installed model reads the words that the texts
-      leave in doubt. The vowels at the ends of Arabic words can be hidden.
-    - **FD-5, whole texts** (done): the export writes the marks on demand and says where they come
-      from (`folio export --marks`), and the transliteration of Arabic has its vowels.
-    - **FD-6, our own models**: Biblical and rabbinic Hebrew is trained (`DIA-06`): on the test books of
-      the Bible 76.0 % of the words are right with it, 72.0 % from the texts alone, 58 % with
-      Nakdimon. It is `marks-older-hebrew` in `markModels`. Open: its file in
-      [cstr/older-hebrew-points-GGUF](https://huggingface.co/cstr/older-hebrew-points-GGUF); Greek
-      (`DIA-05`, in training).
+    - **FD-3 and FD-6, with models**: done but for two files, which have to be uploaded:
+      `older-hebrew-points-q8_0.gguf` to
+      [cstr/older-hebrew-points-GGUF](https://huggingface.co/cstr/older-hebrew-points-GGUF) and
+      `ancient-greek-accents-q8_0.gguf` to
+      [cstr/ancient-greek-accents-GGUF](https://huggingface.co/cstr/ancient-greek-accents-GGUF).
+      After that, their addresses in `markModels` name a commit instead of `main`. Not tried on a
+      real phone yet.
+    - **FD-7, fewer doubts**: the share that a model gives is for the word with its ending. One for
+      the word without it would tell more where the endings are hidden.
+23. **Manuscript transcription (HTR)** for medieval codices such as `manuscripta.at` (Latin,
+    Middle High and Early New High German, plus Ancient Greek, Hebrew, Arabic, Syriac and Persian).
+    Default output is strictly diplomatic so the transcribed source is never normalised; abbreviation
+    expansion and post-correction live in an optional separate layer with provenance. Models and C++
+    ports belong in CrispEmbed (`HTR-01` `kraken-ppocrv6-{tiny,small,medium}` Apache-2.0, `HTR-02`
+    `LaMOP/TrOCR_Manicule_2026_Latin_Medieval` and `tridis_v2_HTR_historical_manuscripts` MIT,
+    `HTR-03` `kraken-blla-base` Apache-2.0 baseline/region segmenter, `HTR-04`
+    `ENC-PSL/Medusa0.2Line-4B` CC-BY-4.0 on Qwen3.5-4B; avoid `stanford-oval/churro-3B`, whose
+    Qwen Research License is non-commercial). One lane at a time, each a branch of its own:
+    - **FH-1, ALTO/PAGE XML and IIIF importers** (claimed): parse ALTO v4 and PAGE XML transcriptions
+      (folio/column/line references such as `12ra.1`, marginalia as notes, line coordinates and
+      provenance) and IIIF Presentation v2/v3 manifests (`manuscripta.at/diglit/iiif/...`, ÖNB,
+      e-codices, Gallica, BSB, VatLib) in `folio_import` and `CorpusImport`.
+    - **FH-2, Native CrispEmbed HTR bridge and `folio transcribe`** (after `FH-1` and CrispEmbed
+      `HTR-01` + `HTR-03`): export BLLA and OCR/PP-OCRv6 symbols in `native/crispembed.cmake`, bind
+      them in a cancellable native worker isolate, and add resumable `folio transcribe` writing
+      diplomatic packs with per-line confidence/doubt annotations and provenance.
+    - **FH-3, High-accuracy local models and optional expansion layer** (after `FH-2` and CrispEmbed
+      `HTR-02` + `HTR-04`): support `Medusa0.2Line-4B` and optional `--redo=doubtful` / `folio expand`
+      (BYOK LLM/VLM or semi-diplomatic TrOCR) as a separate provenance-tagged layer linked to the
+      diplomatic text.
+    - **FH-4, Folio image viewer in the app** (after `FH-1` and `FH-2`): side-by-side folio scan
+      and diplomatic/expanded text view in the Flutter reader with line-polygon highlighting and
+      doubt inspection.

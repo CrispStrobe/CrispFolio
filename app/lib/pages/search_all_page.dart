@@ -1,6 +1,10 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/routes.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/hits.dart';
@@ -14,17 +18,28 @@ typedef _Found = ({List<(Pack, List<Hit>)> texts, List<String> nothing, List<Str
 
 /// Searches every text at once.
 class SearchAllPage extends StatefulWidget {
-  const SearchAllPage({super.key});
+  const SearchAllPage({super.key, this.initialQuery});
+
+  final String? initialQuery;
 
   @override
   State<SearchAllPage> createState() => _SearchAllPageState();
 }
 
 class _SearchAllPageState extends State<SearchAllPage> {
-  final _field = TextEditingController();
+  late final _field = TextEditingController(text: widget.initialQuery ?? '');
   Query? _query;
   String? _error;
   Future<_Found>? _found;
+  var _ranInitial = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_ranInitial) return;
+    _ranInitial = true;
+    if (_field.text.trim().isNotEmpty) _run(updateUrl: false);
+  }
 
   @override
   void dispose() {
@@ -32,12 +47,21 @@ class _SearchAllPageState extends State<SearchAllPage> {
     super.dispose();
   }
 
-  void _run() {
+  void _run({bool updateUrl = true}) {
     final shelf = ShelfScope.of(context);
+    final trimmed = _field.text.trim();
+    if (updateUrl) {
+      unawaited(
+        SystemNavigator.routeInformationUpdated(
+          uri: Uri.parse(tabRouteName(1, query: trimmed)),
+          replace: true,
+        ),
+      );
+    }
     setState(() {
       _error = null;
       _found = null;
-      if (_field.text.trim().isEmpty) return;
+      if (trimmed.isEmpty) return;
       try {
         final query = _query = Query.parse(_field.text);
         _found = _search(shelf, query);

@@ -53,7 +53,8 @@ and dictionaries of meanings, people, places, animals, plants and things. `folio
 lists what fits a text.
 
 The app speaks English and German, as the device does or as chosen in the settings. It needs
-Flutter 3.50 or later: `cd app && flutter run`.
+Flutter 3.50 or later: `cd app && flutter run`. On Linux the package `libsecret-1-dev` must be
+installed, since keys for services are kept in the keyring.
 
 ## Search and compare
 
@@ -225,9 +226,11 @@ the installed texts that have them:
 ./folio get wlc && ./folio marks 'בראשית ברא אלהים'       # בְּרֵאשִׁית בָּרָא אֱלֹהִים
 ./folio get sblgnt && ./folio marks 'εν αρχη ην ο λογος'  # ἐν ἀρχῇ ἦν ὁ λόγος
 ./folio marks --text=<text> --ref=1                       # a passage of a text
+./folio add-marks <text>                                  # the whole text, stored beside it
+./folio read <text> 1 --marks=yes                         # and shown; also with interlinear, export
 ./folio marks --accents=yes 'בראשית ברא אלהים את השמים'   # with the accents of the Codex
 ./folio marks --endings=no 'ذهب الرجل إلى السوق'           # Arabic without the vowels at the ends of words
-./folio export <text> --marks --out=marked.docx           # a whole text, or in the app
+./folio export <text> --marks=yes --out=marked.docx       # into a file, after add-marks
 ```
 
 A model marks words that the texts do not know for sure. The native library of CrispEmbed makes it
@@ -237,6 +240,7 @@ faster (see [below](#faster-with-native-libraries)):
 ./folio get marks-arabic         # Ichkil, for Arabic
 ./folio get marks-hebrew         # Nakdimon, for modern Hebrew
 ./folio get marks-older-hebrew   # our own, for the Bible and the Mishnah
+./folio get marks-greek          # our own, for Ancient Greek
 ```
 
 If both models for Hebrew are installed, that for older Hebrew is used. For a modern text, add

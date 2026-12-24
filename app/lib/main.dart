@@ -2,9 +2,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'data/routes.dart';
+import 'data/secrets.dart';
 import 'data/shelf.dart';
 import 'data/storage.dart';
 import 'home.dart';
+import 'pages/marks_page.dart';
+import 'pages/reader_page.dart';
 import 'parts/status_bar.dart';
 import 'theme.dart';
 import 'words/words.dart';
@@ -51,34 +55,31 @@ Future<void> main() async {
       'CC BY 4.0: https://creativecommons.org/licenses/by/4.0/',
     );
   });
-  final shelf = Shelf(await openStorage());
+  final shelf = Shelf(await openStorage(), secrets: openSecretStore());
   await shelf.load();
   runApp(FolioApp(shelf: shelf));
 }
 
 class FolioApp extends StatefulWidget {
-  const FolioApp({super.key, required this.shelf});
+  const FolioApp({super.key, required this.shelf, this.initialRoute});
 
   final Shelf shelf;
+  final String? initialRoute;
 
   @override
   State<FolioApp> createState() => _FolioAppState();
 }
 
 class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
-  late String _language = appLanguage;
-
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    widget.shelf.addListener(_translate);
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    widget.shelf.removeListener(_translate);
     super.dispose();
   }
 
@@ -86,35 +87,55 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
   @override
   void didChangeLocales(List<Locale>? locales) => widget.shelf.speak();
 
-  /// In another language every part of the app has to be written again, also
-  /// those that never change otherwise.
-  void _translate() {
-    if (_language == appLanguage) return;
-    _language = appLanguage;
-    void rebuild(Element e) {
-      e.markNeedsBuild();
-      e.visitChildren(rebuild);
-    }
+  static Route<void> _routeFor(RouteSettings settings) {
+    return switch (parseFolioRoute(settings.name)) {
+      HomeTabRoute(:final index, :final query) => MaterialPageRoute<void>(
+        settings: RouteSettings(name: tabRouteName(index, query: query)),
+        builder: (_) => HomePage(initialTab: index, initialSearch: query),
+      ),
+      ReadRoute(:final id, :final ref, :final query) => MaterialPageRoute<void>(
+        settings: RouteSettings(name: readerRouteName(id, ref: ref)),
+        builder: (_) => ReaderPage(id: id, ref: ref, query: query),
+      ),
+      MarksRoute() => MaterialPageRoute<void>(
+        settings: const RouteSettings(name: '/marks'),
+        builder: (_) => const MarksPage(),
+      ),
+    };
+  }
 
-    (context as Element).visitChildren(rebuild);
+  static List<Route<void>> _initialRoutes(String initialRouteName) {
+    final parsed = parseFolioRoute(initialRouteName);
+    return switch (parsed) {
+      HomeTabRoute() => [_routeFor(RouteSettings(name: initialRouteName))],
+      ReadRoute() || MarksRoute() => [
+        MaterialPageRoute<void>(
+          settings: const RouteSettings(name: '/'),
+          builder: (_) => const HomePage(),
+        ),
+        _routeFor(RouteSettings(name: initialRouteName)),
+      ],
+    };
   }
 
   @override
   Widget build(BuildContext context) => ShelfScope(
     shelf: widget.shelf,
     child: ListenableBuilder(
-      listenable: widget.shelf,
+      listenable: widget.shelf.appearance,
       builder: (context, _) => MaterialApp(
         title: 'CrispFolio',
         debugShowCheckedModeBanner: false,
         theme: folioTheme(Brightness.light),
         darkTheme: folioTheme(Brightness.dark),
-        themeMode: widget.shelf.theme,
-        locale: Locale(appLanguage),
+        themeMode: widget.shelf.appearance.theme,
+        locale: Locale(widget.shelf.appearance.language),
         supportedLocales: [for (final l in appLanguages.keys) Locale(l)],
-        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        localizationsDelegates: [FolioWords.delegate, ...GlobalMaterialLocalizations.delegates],
         builder: (_, child) => NoticeClock(notices: widget.shelf.notices, child: child!),
-        home: const HomePage(),
+        initialRoute: widget.initialRoute,
+        onGenerateInitialRoutes: _initialRoutes,
+        onGenerateRoute: _routeFor,
       ),
     ),
   );

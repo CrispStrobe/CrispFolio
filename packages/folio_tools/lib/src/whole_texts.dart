@@ -4,6 +4,7 @@ import 'commands.dart' show Json;
 import 'guide.dart';
 import 'library.dart';
 import 'machine.dart';
+import 'mcp.dart' show isRequestCancelled, onRequestCancelled, reportProgress;
 import 'meaning.dart';
 import 'models.dart';
 import 'services.dart';
@@ -153,6 +154,7 @@ Future<Json> translateTexts(Library library, Json a) async {
         changed = false;
       }
 
+      onRequestCancelled(work.stop);
       try {
         await for (final p in work.run(
           machines,
@@ -162,29 +164,38 @@ Future<Json> translateTexts(Library library, Json a) async {
         )) {
           count++;
           changed |= !work.failed.containsKey(p);
+          reportProgress(count, total: wanted.length, message: '$id: $count of ${wanted.length}');
           if (saving.elapsed.inSeconds >= 20) {
             await store();
             saving.reset();
             if (library case final Listener l) l.hear('$id: $count of ${wanted.length}');
           }
-          if (clock.elapsed.inMinutes >= minutes) work.stop();
+          if (isRequestCancelled() || clock.elapsed.inMinutes >= minutes) work.stop();
         }
       } finally {
         await store();
       }
     }
     var notes = 0;
-    if (withNotes && work.broken == null && clock.elapsed.inMinutes < minutes) {
+    if (withNotes &&
+        work.broken == null &&
+        !isRequestCancelled() &&
+        clock.elapsed.inMinutes < minutes) {
       final saving = Stopwatch()..start(), wanted = work.missingNotes(within, all: redo == 'all');
       try {
         await for (final _ in work.runNotes(machines, wanted, parallel: a['parallel'] as int?)) {
           notes++;
+          reportProgress(
+            notes,
+            total: wanted.length,
+            message: '$id: $notes of ${wanted.length} notes',
+          );
           if (saving.elapsed.inSeconds >= 20) {
             await library.store(work.build(save));
             saving.reset();
             if (library case final Listener l) l.hear('$id: $notes of ${wanted.length} notes');
           }
-          if (clock.elapsed.inMinutes >= minutes) work.stop();
+          if (isRequestCancelled() || clock.elapsed.inMinutes >= minutes) work.stop();
         }
       } finally {
         if (wanted.isNotEmpty) await library.store(work.build(save));

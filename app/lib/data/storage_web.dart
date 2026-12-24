@@ -9,6 +9,22 @@ import 'storage.dart';
 
 const _store = 'files';
 
+/// Chunk size stored per IndexedDB entry (Chromium rejects single entries >133 MB).
+const idbChunkSize = 100000000;
+
+/// Incrementally writes a large file to storage chunk by chunk.
+abstract interface class ChunkedWriter {
+  Future<void> writeChunk(Uint8List chunk);
+  Future<void> finish();
+  Future<void> abort();
+}
+
+/// A [Storage] that supports streaming chunked writes without buffering whole
+/// files in memory.
+abstract interface class ChunkedStorage implements Storage {
+  Future<ChunkedWriter> startWrite(String name);
+}
+
 Future<Storage> openStorage() async {
   final request = (globalContext['indexedDB'] as IDBFactory).open('crispfolio', 1);
   request.onupgradeneeded = ((Event _) {
@@ -31,7 +47,7 @@ Future<JSAny?> _result(IDBRequest request) {
   return done.future;
 }
 
-class _DatabaseStorage implements Storage {
+class _DatabaseStorage implements ChunkedStorage {
   _DatabaseStorage(this._database);
 
   final IDBDatabase _database;
@@ -39,9 +55,6 @@ class _DatabaseStorage implements Storage {
   @override
   String? get folder => null;
 
-  /// Chromium stores at most 133 MB at once. Larger files are stored in parts,
-  /// and under their own name only how many there are.
-  static const _most = 100000000;
   static JSString _part(String name, int i) => '$name/$i'.toJS;
 
   @override
@@ -50,12 +63,15 @@ class _DatabaseStorage implements Storage {
     IDBObjectStore files() => _database.transaction(_store.toJS, 'readonly').objectStore(_store);
     final value = await _result(files().get(name.toJS));
     if (!value.isA<JSNumber>()) return (value as JSUint8Array?)?.toDart;
+    final count = (value as JSNumber).toDartInt;
+    if (count <= 0) return null;
     final rest = files();
     final parts = await Future.wait([
-      for (var i = 0; i < (value as JSNumber).toDartInt; i++) _result(rest.get(_part(name, i))),
+      for (var i = 0; i < count; i++) _result(rest.get(_part(name, i))),
     ]);
     final all = BytesBuilder(copy: false);
     for (final p in parts) {
+      if (p == null || !p.isA<JSUint8Array>()) return null;
       all.add((p as JSUint8Array).toDart);
     }
     return all.takeBytes();
@@ -64,18 +80,24 @@ class _DatabaseStorage implements Storage {
   @override
   Future<void> write(String name, Uint8List bytes) => _change((files) {
     _clear(files, name);
-    if (bytes.length <= _most) {
+    if (bytes.length <= idbChunkSize) {
       files.put(exactly(bytes), name.toJS);
       return;
     }
-    final count = (bytes.length / _most).ceil();
+    final count = (bytes.length / idbChunkSize).ceil();
     for (var i = 0; i < count; i++) {
-      final end = (i + 1) * _most;
-      final part = Uint8List.sublistView(bytes, i * _most, end < bytes.length ? end : null);
+      final end = (i + 1) * idbChunkSize;
+      final part = Uint8List.sublistView(bytes, i * idbChunkSize, end < bytes.length ? end : null);
       files.put(exactly(part), _part(name, i));
     }
     files.put(count.toJS, name.toJS);
   });
+
+  @override
+  Future<ChunkedWriter> startWrite(String name) async {
+    await delete(name);
+    return _DatabaseChunkWriter(this, name);
+  }
 
   @override
   Future<void> delete(String name) => _change((files) => _clear(files, name));
@@ -83,7 +105,8 @@ class _DatabaseStorage implements Storage {
   /// Deletes a file and all its parts, whose names begin with `name/`.
   static void _clear(IDBObjectStore files, String name) {
     files.delete(name.toJS);
-    files.delete(IDBKeyRange.bound('$name/'.toJS, '${name}0'.toJS));
+    // Upper bound must be open so a sibling key named `${name}0` is not deleted.
+    files.delete(IDBKeyRange.bound('$name/'.toJS, '${name}0'.toJS, false, true));
   }
 
   /// Waits until the change is stored for good. A request succeeds before that,
@@ -95,14 +118,67 @@ class _DatabaseStorage implements Storage {
       done.completeError(StateError(work.error?.message ?? 'The browser refused to store data'));
     }
 
-    work.oncomplete = ((Event _) => done.complete()).toJS;
+    work.oncomplete = ((Event _) {
+      if (!done.isCompleted) done.complete();
+    }).toJS;
     work.onabort = fail.toJS;
+    work.onerror = fail.toJS;
     make(work.objectStore(_store));
     return done.future;
   }
+}
+
+class _DatabaseChunkWriter implements ChunkedWriter {
+  _DatabaseChunkWriter(this._storage, this._name);
+
+  final _DatabaseStorage _storage;
+  final String _name;
+  var _count = 0;
+
+  @override
+  Future<void> writeChunk(Uint8List chunk) {
+    final index = _count++;
+    return _storage._change((files) {
+      files.put(exactly(chunk), _DatabaseStorage._part(_name, index));
+    });
+  }
+
+  @override
+  Future<void> finish() => _storage._change((files) {
+    files.put(_count.toJS, _name.toJS);
+  });
+
+  @override
+  Future<void> abort() => _storage.delete(_name);
 }
 
 /// The bytes alone. A view of a larger buffer would be stored or sent with all of
 /// it.
 JSUint8Array exactly(Uint8List bytes) =>
     (bytes.lengthInBytes == bytes.buffer.lengthInBytes ? bytes : Uint8List.fromList(bytes)).toJS;
+
+/// Collects unique full-buffer [JSArrayBuffer]s inside [value] (a typed array
+/// or nested [JSArray]) for zero-copy `postMessage` transfer.
+JSArray<JSObject> transferables(JSAny? value) {
+  final buffers = <JSObject>[];
+  void collect(JSAny? item) {
+    if (item == null) return;
+    if (item.isA<JSTypedArray>()) {
+      final view = item as JSObject;
+      final buffer = view['buffer'] as JSObject;
+      final offset = (view['byteOffset'] as JSNumber).toDartInt;
+      final length = (view['byteLength'] as JSNumber).toDartInt;
+      final total = (buffer['byteLength'] as JSNumber).toDartInt;
+      if (offset == 0 && length == total && !buffers.contains(buffer)) {
+        buffers.add(buffer);
+      }
+    } else if (item.isA<JSArray>()) {
+      for (final child in (item as JSArray<JSAny?>).toDart) {
+        collect(child);
+      }
+    }
+  }
+
+  collect(value);
+  return buffers.toJS;
+}

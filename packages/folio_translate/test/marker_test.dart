@@ -41,7 +41,7 @@ void main() {
         }
       }
       expect(together[2], isEmpty);
-      final shared = await markWords(path, texts, workers: 2);
+      final shared = await markTexts(path, texts, workers: 2);
       expect(
         [
           for (final t in shared)
@@ -70,6 +70,6 @@ void main() {
       () => DartMarker.ofFile(utf8.encode('no model, but long enough')),
       throwsFormatException,
     );
-    await expectLater(markWords('$_folder/marker.json', ['ab']), throwsFormatException);
+    await expectLater(markTexts('$_folder/marker.json', ['ab']), throwsFormatException);
   });
 }

@@ -81,6 +81,12 @@ Future<void> main(List<String> args) async {
           if (w.marking != null) w,
       ];
       for (final (i, w) in found.indexed) {
+        // An edition that points its words but not this one does not say how it is read.
+        if (familyOf(language) != 'greek' &&
+            expected[i].length > 1 &&
+            withoutMarks(expected[i], language) == expected[i]) {
+          continue;
+        }
         final ok = compose(w.text) == expected[i];
         words++;
         if (ok) right++;
