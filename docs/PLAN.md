@@ -71,8 +71,5 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **IMP-09, Secure API key storage and debounced settings** (claimed): keep service API keys in platform
       secure storage on iOS, Android, macOS, Windows and Linux (keeping `service.json` keyless),
       and debounce keystroke writes in `ServiceSettings`.
-    - **IMP-24, CLI `SIGINT` cancellation and engine cleanup** (claimed): wire `ProcessSignal.sigint` to
-      `CancellationToken` in `cli.dart` (exiting 130 cleanly) and add `FolderLibrary.close()` to
-      release cached native engines on exit, with tests.
-    - **IMP-25, Modularise `commands.dart` and `catalogue.dart`**: split the remaining two large
-      non-generated monoliths in `folio_tools` and `folio_import` into focused submodules.
+    - **IMP-25, Modularise `commands.dart` and `catalogue.dart`** (claimed): split the remaining
+      two large non-generated monoliths in `folio_tools` and `folio_import` into focused submodules.

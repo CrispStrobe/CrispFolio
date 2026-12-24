@@ -10,9 +10,18 @@ class CancelledException implements Exception {
   String toString() => message;
 }
 
+final _cancelZoneKey = Object();
+
+/// Runs [body] with [token] bound as [CancellationToken.current].
+T runWithCancellation<T>(CancellationToken token, T Function() body) =>
+    runZoned(body, zoneValues: {_cancelZoneKey: token});
+
 /// Coordinates cooperative cancellation across downloads, model transfers,
-/// analysis workers, and MCP tool calls.
+/// analysis workers, CLI commands, and MCP tool calls.
 class CancellationToken {
+  /// The active [CancellationToken] in the current zone, if any.
+  static CancellationToken? get current => Zone.current[_cancelZoneKey] as CancellationToken?;
+
   var _cancelled = false;
   final _listeners = <void Function()>[];
 

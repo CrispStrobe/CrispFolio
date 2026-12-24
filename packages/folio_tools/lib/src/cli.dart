@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -7,6 +8,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:http/http.dart' as http;
 
+import 'cancel.dart';
 import 'commands.dart';
 import 'corpus.dart';
 import 'download.dart';
@@ -21,36 +23,66 @@ import 'services.dart';
 final _formats = importFormats.keys;
 
 /// Runs the command line and returns the exit code.
-Future<int> runCli(List<String> arguments, {FolderLibrary? library}) async {
+Future<int> runCli(
+  List<String> arguments, {
+  FolderLibrary? library,
+  CancellationToken? cancel,
+  http.Client? client,
+}) async {
+  final ownedLibrary = library == null;
   final shelf = library ?? FolderLibrary.standard();
   final name = arguments.firstOrNull;
   final rest = arguments.skip(1).toList();
   shelf.byUser = name != 'mcp';
-  try {
-    switch (name) {
-      case null || 'help' || '--help' || '-h':
-        stdout.writeln(rest.isEmpty ? _usage() : _help(rest.first));
-        return 0;
-      case 'mcp':
-        return await _serve(shelf);
-      case 'get':
-        return await _get(shelf, rest);
-      case 'import':
-        return await _import(shelf, rest);
-      case 'export':
-        return await _export(shelf, rest);
-      case 'services':
-        return await _setUpServices(shelf, rest);
+
+  final token = cancel ?? CancellationToken();
+  StreamSubscription<ProcessSignal>? sigint;
+  if (cancel == null) {
+    try {
+      sigint = ProcessSignal.sigint.watch().listen((_) {
+        token.cancel();
+        // Let a second Ctrl+C terminate immediately via the OS default handler.
+        unawaited(sigint?.cancel());
+        sigint = null;
+      });
+    } on SignalException {
+      // Signal watching is unavailable on some platforms or test runners.
     }
-    final command = commands.where((c) => c.name == name).firstOrNull;
-    if (command == null) throw UserError('Unknown command "$name". Try: folio help');
-    return await _run(shelf, command, rest);
+  }
+
+  try {
+    return await runWithCancellation(token, () async {
+      switch (name) {
+        case null || 'help' || '--help' || '-h':
+          stdout.writeln(rest.isEmpty ? _usage() : _help(rest.first));
+          return 0;
+        case 'mcp':
+          return await _serve(shelf);
+        case 'get':
+          return await _get(shelf, rest, cancel: token, client: client);
+        case 'import':
+          return await _import(shelf, rest, cancel: token);
+        case 'export':
+          return await _export(shelf, rest);
+        case 'services':
+          return await _setUpServices(shelf, rest);
+      }
+      final command = commands.where((c) => c.name == name).firstOrNull;
+      if (command == null) throw UserError('Unknown command "$name". Try: folio help');
+      return await _run(shelf, command, rest);
+    });
+  } on CancelledException {
+    stderr.writeln('Cancelled');
+    return 130;
   } on UserError catch (e) {
     stderr.writeln(e.message);
     return 2;
   } on FormatException catch (e) {
     stderr.writeln(e.message);
     return 2;
+  } finally {
+    await sigint?.cancel();
+    if (ownedLibrary) await shelf.close();
   }
 }
 
@@ -199,7 +231,12 @@ Future<int> _serve(Library library) async {
   return 0;
 }
 
-Future<int> _get(FolderLibrary library, List<String> ids) async {
+Future<int> _get(
+  FolderLibrary library,
+  List<String> ids, {
+  required CancellationToken cancel,
+  http.Client? client,
+}) async {
   if (ids.isEmpty) {
     for (final e in catalogue) {
       final i = e.info();
@@ -215,23 +252,27 @@ Future<int> _get(FolderLibrary library, List<String> ids) async {
     }
     return 0;
   }
+  cancel.throwIfCancelled();
   final entries = [
     for (final id in ids)
       if (!allModels.any((m) => m.id == id))
         await findEntry(id) ??
             (throw UserError('Nothing called "$id" to download. Try: folio get, folio works $id')),
   ];
-  final client = http.Client();
+  final ownedClient = client == null;
+  final httpClient = client ?? http.Client();
+  final stopClient = ownedClient ? cancel.onCancel(httpClient.close) : null;
   try {
     for (final entry in entries) {
-      final (:bytes, :warnings) = await download(entry, client);
+      final (:bytes, :warnings) = await download(entry, httpClient, cancel: cancel);
       _store(library, bytes, warnings);
     }
     for (final model in allModels.where((m) => ids.contains(m.id))) {
       var told = -1;
       await library.getModel(
         model,
-        client,
+        httpClient,
+        cancel: cancel,
         onProgress: (done) {
           final tenth = (done * 10).floor();
           if (tenth > told) stderr.writeln('${model.id}: ${(told = tenth) * 10} %');
@@ -240,12 +281,18 @@ Future<int> _get(FolderLibrary library, List<String> ids) async {
       stdout.writeln('${model.id}: ready');
     }
   } finally {
-    client.close();
+    stopClient?.call();
+    if (ownedClient) httpClient.close();
   }
   return 0;
 }
 
-Future<int> _import(FolderLibrary library, List<String> arguments) async {
+Future<int> _import(
+  FolderLibrary library,
+  List<String> arguments, {
+  required CancellationToken cancel,
+}) async {
+  cancel.throwIfCancelled();
   final parser = ArgParser()..addFlag('again', negatable: false);
   for (final o in [...textFacts, 'manifest', 'prefix', 'entities', 'codes', 'footnotes']) {
     parser.addOption(o);
@@ -308,6 +355,7 @@ Future<int> _import(FolderLibrary library, List<String> arguments) async {
   var texts = 0, same = 0, failed = 0;
   // One after the other, since a corpus may be larger than memory.
   for (final (path, name) in paths) {
+    cancel.throwIfCancelled();
     final Iterable<UserFile> files;
     try {
       final own = together[path];

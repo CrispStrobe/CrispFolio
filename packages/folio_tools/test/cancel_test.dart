@@ -312,4 +312,65 @@ void main() {
     await left.future.timeout(const Duration(seconds: 5));
     expect(read, 1);
   });
+
+  group('CLI cancellation & FolderLibrary cleanup', () {
+    test('runWithCancellation exposes token via CancellationToken.current', () {
+      expect(CancellationToken.current, isNull);
+      final token = CancellationToken();
+      runWithCancellation(token, () {
+        expect(CancellationToken.current, same(token));
+        expect(currentCancellationToken(), same(token));
+        expect(isRequestCancelled(), isFalse);
+        token.cancel();
+        expect(isRequestCancelled(), isTrue);
+      });
+      expect(CancellationToken.current, isNull);
+    });
+
+    test('runCli get exits 130 on cancellation and preserves partial model', () async {
+      final temp = Directory.systemTemp.createTempSync('folio_cli_cancel_');
+      addTearDown(() => temp.deleteSync(recursive: true));
+      final library = FolderLibrary(temp);
+      final token = CancellationToken();
+      final stream = StreamController<List<int>>();
+      addTearDown(stream.close);
+      final client = MockClient.streaming((_, _) async {
+        return http.StreamedResponse(stream.stream, 200);
+      });
+
+      final future = runCli(['get', 'meaning'], library: library, cancel: token, client: client);
+      stream.add(List<int>.filled(256, 7));
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      token.cancel();
+
+      expect(await future, 130);
+      final parts = Directory(
+        '${temp.path}/models',
+      ).listSync().whereType<File>().where((f) => f.path.endsWith('.part')).toList();
+      expect(parts, hasLength(1));
+      expect(parts.single.lengthSync(), 256);
+    });
+
+    test('runCli import exits 130 when pre-cancelled without storing packs', () async {
+      final temp = Directory.systemTemp.createTempSync('folio_cli_import_cancel_');
+      addTearDown(() => temp.deleteSync(recursive: true));
+      final library = FolderLibrary(temp);
+      final file = File('${temp.path}/sample.txt')..writeAsStringSync('1 Salve\n');
+      final token = CancellationToken()..cancel();
+
+      expect(
+        await runCli(['import', file.path, '--language=la'], library: library, cancel: token),
+        130,
+      );
+      expect(library.packs, isEmpty);
+    });
+
+    test('FolderLibrary.close is idempotent', () async {
+      final temp = Directory.systemTemp.createTempSync('folio_close_');
+      addTearDown(() => temp.deleteSync(recursive: true));
+      final library = FolderLibrary(temp);
+      await library.close();
+      await library.close();
+    });
+  });
 }

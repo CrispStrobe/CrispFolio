@@ -26,7 +26,8 @@ class FolderLibrary
         MeaningLibrary,
         LinkingLibrary,
         ServiceLibrary,
-        Listener {
+        Listener,
+        Closeable {
   FolderLibrary(this.folder, {int cacheBytes = 256 * 1024 * 1024})
     : _open = PackCache<Pack>(maxBytes: cacheBytes);
 
@@ -187,16 +188,29 @@ class FolderLibrary
   };
 
   @override
-  Future<Uint8List> analyse(Uint8List text, AnalysisModel model) => analyseText(
-    text,
-    modelFile(model.id).path,
-    model.credit,
-    workers: model.workers(Platform.numberOfProcessors.clamp(1, 8)),
-    onlyNames: model.names,
-  );
+  Future<Uint8List> analyse(Uint8List text, AnalysisModel model, {CancellationToken? cancel}) =>
+      analyseText(
+        text,
+        modelFile(model.id).path,
+        model.credit,
+        workers: model.workers(Platform.numberOfProcessors.clamp(1, 8)),
+        onlyNames: model.names,
+        cancel: cancel ?? CancellationToken.current,
+      );
 
   final _engines = <String, Translator>{};
   final _encoders = <String, Encoder>{};
+
+  /// Releases all cached translation and embedding engines held by this library.
+  @override
+  Future<void> close() async {
+    final active = <Object>[..._engines.values, ..._encoders.values];
+    _engines.clear();
+    _encoders.clear();
+    for (final engine in active) {
+      if (engine is Closeable) await engine.close();
+    }
+  }
 
   /// `$CRISPASR_LIBRARY` may name the native library of CrispASR, which is
   /// faster. Without it, the engine in Dart does the work where it can, since it

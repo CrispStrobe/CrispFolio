@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-24, CLI `SIGINT` cancellation and engine cleanup**: added `CancellationToken.current` /
+  `runWithCancellation` zone binding in `cancel.dart` (shared with `McpServer`), wired
+  `ProcessSignal.sigint` to cooperative cancellation in `cli.dart` (cancelling `folio get` HTTP
+  transfers, batch `folio import`, and zone-aware commands with exit code `130`), and implemented
+  `Closeable` (`FolderLibrary.close()`) in `folder.dart` to release cached native engines on exit,
+  with unit tests in `packages/folio_tools/test/cancel_test.dart`.
 - **IMP-23, Harden binary model and weight parsers**: added bounds checks, recursion/size caps,
   4-byte alignment checks, protobuf wire-type validation (VM and JS/Chrome-safe), pickle bounds/
   step limits, and safetensors header/offset validation across `msgpack.dart`, `model.dart`,

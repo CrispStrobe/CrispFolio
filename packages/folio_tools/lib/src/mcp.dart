@@ -20,9 +20,9 @@ class _RequestContext {
   final token = CancellationToken();
 }
 
-/// The cancellation token for the current MCP request, if any.
+/// The cancellation token for the current MCP request or CLI run, if any.
 CancellationToken? currentCancellationToken() =>
-    (Zone.current[_contextKey] as _RequestContext?)?.token;
+    (Zone.current[_contextKey] as _RequestContext?)?.token ?? CancellationToken.current;
 
 /// Whether the current MCP request has been cancelled by the client.
 bool isRequestCancelled() => currentCancellationToken()?.isCancelled ?? false;
@@ -133,9 +133,12 @@ class McpServer {
         try {
           Future<Json> run() async => context.token.isCancelled
               ? const {}
-              : await runZoned(
-                  () => command(_library, arguments),
-                  zoneValues: {_contextKey: context},
+              : await runWithCancellation(
+                  context.token,
+                  () => runZoned(
+                    () => command(_library, arguments),
+                    zoneValues: {_contextKey: context},
+                  ),
                 );
           final result = await (command.stores ? _inTurn(run) : run());
           if (context.token.isCancelled) return null;
