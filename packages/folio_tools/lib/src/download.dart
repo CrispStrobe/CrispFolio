@@ -7,6 +7,7 @@ import 'package:folio_import/folio_import.dart';
 import 'package:http/http.dart' as http;
 
 import 'library.dart';
+import 'persistently.dart';
 
 /// A finished pack, with what the importer could not read.
 typedef Download = ({Uint8List bytes, Map<String, int> warnings});
@@ -69,6 +70,10 @@ Future<Download> download(
   return (bytes: result.pack.build(), warnings: result.warnings);
 }
 
+/// Loads what [request] asks for, and again after a while if the server is too
+/// busy or the connection breaks. A text can consist of hundreds of files, and
+/// one refusal should not lose them. [onBytes] hears how much more has arrived;
+/// what a broken attempt brought is taken back.
 Future<Uint8List> _fetchBytes(
   http.Client client,
   http.Request request, {
@@ -76,62 +81,21 @@ Future<Uint8List> _fetchBytes(
   required Duration timeout,
   required Duration pause,
   void Function(int bytes)? onBytes,
-}) async {
-  for (var turn = 1; ; turn++) {
-    try {
-      final response = await _send(client, request, timeout: timeout, pause: pause);
-      final parts = BytesBuilder(copy: false);
-      await for (final part in response.stream.timeout(timeout)) {
-        parts.add(part);
-        onBytes?.call(part.length);
-      }
-      final bytes = parts.takeBytes();
-      // Some servers send the whole file all the same.
-      if (range == null || response.statusCode == 206) return bytes;
-      return Uint8List.sublistView(bytes, range.$1, range.$1 + range.$2);
-    } on http.ClientException {
-      if (turn == 4) rethrow;
-      await Future<void>.delayed(pause * (1 << (turn - 1)));
-    } on TimeoutException {
-      if (turn == 4) rethrow;
-      await Future<void>.delayed(pause * (1 << (turn - 1)));
+}) => persistently(pause, () async {
+  final again = http.Request(request.method, request.url)..headers.addAll(request.headers);
+  final response = await answerTo(client, again, timeout, good: {200, if (range != null) 206});
+  final parts = BytesBuilder(copy: false);
+  try {
+    await for (final part in response.stream.timeout(timeout)) {
+      parts.add(part);
+      onBytes?.call(part.length);
     }
+  } on Object {
+    onBytes?.call(-parts.length);
+    rethrow;
   }
-}
-
-/// Sends [request], and again after a while if the server is too busy or fails
-/// transiently. A text can consist of hundreds of files, and one refusal should
-/// not lose them.
-Future<http.StreamedResponse> _send(
-  http.Client client,
-  http.Request request, {
-  required Duration timeout,
-  required Duration pause,
-}) async {
-  for (var turn = 1; ; turn++) {
-    final again = http.Request(request.method, request.url)..headers.addAll(request.headers);
-    final http.StreamedResponse response;
-    try {
-      response = await client.send(again).timeout(timeout);
-    } on http.ClientException {
-      if (turn == 4) rethrow;
-      await Future<void>.delayed(pause * (1 << (turn - 1)));
-      continue;
-    } on TimeoutException {
-      if (turn == 4) rethrow;
-      await Future<void>.delayed(pause * (1 << (turn - 1)));
-      continue;
-    }
-    final status = response.statusCode;
-    if (status == 200 || status == 206 && request.headers.containsKey('Range')) return response;
-    await response.stream.drain<void>();
-    if (!const {429, 500, 502, 503, 504}.contains(status) || turn == 4) {
-      throw UserError('${request.url} answered $status');
-    }
-    final wait = int.tryParse(response.headers['retry-after'] ?? '') ?? 0;
-    final backoff = pause.inMilliseconds == 0
-        ? Duration.zero
-        : Duration(seconds: wait.clamp(1 << (turn - 1), 60));
-    await Future<void>.delayed(backoff);
-  }
-}
+  final bytes = parts.takeBytes();
+  // Some servers send the whole file all the same.
+  if (range == null || response.statusCode == 206) return bytes;
+  return Uint8List.sublistView(bytes, range.$1, range.$1 + range.$2);
+});

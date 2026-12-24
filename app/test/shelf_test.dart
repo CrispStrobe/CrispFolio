@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -13,6 +14,18 @@ import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 
 import 'support.dart';
+
+/// Hands out what it has read only when it is told to.
+class SlowStorage extends MemoryStorage {
+  Completer<void>? gate;
+
+  @override
+  Future<Uint8List?> read(String name) async {
+    final bytes = files[name];
+    await gate?.future;
+    return bytes;
+  }
+}
 
 void main() {
   // These are plain tests, but the shelf uses the widgets binding.
@@ -52,6 +65,24 @@ void main() {
     await shelf.install(catalogue.first);
     expect(shelf.items, hasLength(1));
   });
+
+  test('a text that is replaced while the old one is read stays replaced', () async {
+    final storage = SlowStorage();
+    await shelfWith([greek()], storage: storage);
+    final shelf = Shelf(storage);
+    await shelf.load();
+    final gate = storage.gate = Completer();
+    final old = shelf.open('gnt');
+    final again = importMacula([
+      head,
+      'JHN 1:1!1\tἘν\t \tἐν\t1722\tPREP\tIn',
+    ], info('gnt', 'grc', 'bible'));
+    await shelf.add(again.pack.build());
+    gate.complete();
+    expect((await old).passageCount, 80);
+    expect((await shelf.open('gnt')).passageCount, 1);
+  });
+
   test('other spellings are asked for word by word', () {
     expect(
       withOtherSpellings('"in principio" -caelum NEAR/5 λόγος'),

@@ -350,8 +350,10 @@ class Shelf extends ChangeNotifier
   }
 
   Future<void> removeModel(String id) async {
-    _engines.remove(id);
-    _encoders.remove(id);
+    // A file in use cannot be deleted everywhere.
+    for (final Object? engine in [_engines.remove(id), _encoders.remove(id)]) {
+      if (engine is Closeable) await engine.close();
+    }
     await _models.remove(id);
     await loadModels();
   }
@@ -540,15 +542,20 @@ class Shelf extends ChangeNotifier
   @override
   Future<Pack> open(String id) {
     if (_open.get(id) case final cached?) return cached;
-    return _opening[id] ??= () async {
+    if (_opening[id] case final opening?) return opening;
+    // The text may be replaced or removed while the old file is still read.
+    late final Future<Pack> own;
+    bool current() => identical(_opening[id], own);
+    own = () async {
       try {
         final pack = await _readPack(id);
-        if (has(id)) _open.put(id, Future.value(pack), pack.byteLength);
+        if (current()) _open.put(id, Future.value(pack), pack.byteLength);
         return pack;
       } finally {
-        unawaited(_opening.remove(id));
+        if (current()) _opening.remove(id)?.ignore();
       }
     }();
+    return _opening[id] = own;
   }
 
   @override

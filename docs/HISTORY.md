@@ -29,6 +29,13 @@ Completed plan items and lanes, newest first.
   and aligned `serverInfo.version` to `0.2.0`; added concurrent line dispatch in `folio mcp` with
   MCP `notifications/cancelled` and `notifications/progress` (`_meta.progressToken`) support for
   long-running commands (`prepare_meaning_search`, `translate_whole_texts`).
+- **IMP-20, Corrections to IMP-03, IMP-05 and IMP-06**: `FolderLibrary` keeps one encoder for each
+  model (each search by meaning had left a session of 170 MB behind); native sessions are given back
+  after five minutes without work and opened again when needed, and closed before a model is removed
+  (`Closeable`); one row of four attempts for a download (`persistently`), where attempts within
+  attempts had made 128 requests and taken 35 s without a network; bytes of a broken attempt are not
+  counted; a half-loaded model goes on only from the same address and as long as each attempt gets
+  further; a text replaced while the old one is read no longer comes back from the cache.
 - **IMP-13, Repo metadata, app CI formatting, and stricter app lints**: switched GitHub default
   branch to `main` and populated repo description, homepage, and topics; added `app/` formatting
   check to `.github/workflows/ci.yml`; enabled `strict-inference`, `cancel_subscriptions`,

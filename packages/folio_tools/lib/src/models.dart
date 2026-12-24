@@ -9,6 +9,7 @@ import 'package:http/http.dart' as http;
 
 import 'analysis.dart';
 import 'library.dart';
+import 'persistently.dart';
 import 'link_models.dart';
 import 'machine.dart';
 import 'opus.dart';
@@ -356,40 +357,10 @@ Future<void> downloadModel(
   Duration timeout = const Duration(minutes: 2),
   Duration pause = const Duration(seconds: 1),
 }) async {
-  Future<http.StreamedResponse> openResponse(String address, {int offset = 0}) async {
-    for (var turn = 1; ; turn++) {
-      final request = http.Request('GET', Uri.parse(address));
-      if (offset > 0) request.headers['Range'] = 'bytes=$offset-';
-      final http.StreamedResponse response;
-      try {
-        response = await client.send(request).timeout(timeout);
-      } on http.ClientException {
-        if (turn == 4) rethrow;
-        await Future<void>.delayed(pause * (1 << (turn - 1)));
-        continue;
-      } on TimeoutException {
-        if (turn == 4) rethrow;
-        await Future<void>.delayed(pause * (1 << (turn - 1)));
-        continue;
-      }
-      final status = response.statusCode;
-      if (status == 200 || status == 206 && offset > 0 || status == 416 && offset > 0) {
-        return response;
-      }
-      await response.stream.drain<void>();
-      if (!const {429, 500, 502, 503, 504}.contains(status) || turn == 4) {
-        throw UserError('$address answered $status');
-      }
-      final wait = int.tryParse(response.headers['retry-after'] ?? '') ?? 0;
-      final backoff = pause.inMilliseconds == 0
-          ? Duration.zero
-          : Duration(seconds: wait.clamp(1 << (turn - 1), 60));
-      await Future<void>.delayed(backoff);
-    }
-  }
-
-  Future<Stream<List<int>>> open(String address) async =>
-      (await openResponse(address)).stream.timeout(timeout);
+  Future<Stream<List<int>>> open(String address) => persistently(pause, () async {
+    final request = http.Request('GET', Uri.parse(address));
+    return (await answerTo(client, request, timeout)).stream.timeout(timeout);
+  });
 
   var arrived = 0;
   const share = 0.85;
@@ -402,33 +373,18 @@ Future<void> downloadModel(
   try {
     if (!model.convert) {
       if (model.parts == 1 && workshop is ResumableWorkshop) {
-        for (var turn = 1; ; turn++) {
-          final offset = workshop.resumeOffset;
-          arrived = offset;
-          try {
-            var response = await openResponse(model.address, offset: offset);
-            if (response.statusCode == 416) {
-              await response.stream.drain<void>();
-              await workshop.reset();
-              arrived = 0;
-              response = await openResponse(model.address);
-            } else if (offset > 0 && response.statusCode == 200) {
-              // Server ignored Range and sent the full file.
-              await workshop.reset();
-              arrived = 0;
-            }
-            await for (final part in counted(response.stream.timeout(timeout), 1)) {
-              await workshop.write(Uint8List.fromList(part));
-            }
-            break;
-          } on http.ClientException {
-            if (turn == 4) rethrow;
-            await Future<void>.delayed(pause * (1 << (turn - 1)));
-          } on TimeoutException {
-            if (turn == 4) rethrow;
-            await Future<void>.delayed(pause * (1 << (turn - 1)));
-          }
-        }
+        var most = workshop.resumeOffset;
+        await persistently(
+          pause,
+          () => _goOn(model.address, client, workshop, timeout, (data) => counted(data, 1), (n) {
+            arrived = n;
+          }),
+          furtherOn: () {
+            final further = workshop.resumeOffset > most;
+            if (further) most = workshop.resumeOffset;
+            return further;
+          },
+        );
         if (model.sha256 case final expected?) {
           final actual = await workshop.digestSha256();
           if (actual != expected.toLowerCase()) {
@@ -491,6 +447,50 @@ Future<void> downloadModel(
   } on TimeoutException {
     throw UserError('Download timed out');
   }
+}
+
+/// Loads the file at [address] from where [workshop] has got to. [from] hears
+/// where that is.
+Future<void> _goOn(
+  String address,
+  http.Client client,
+  ResumableWorkshop workshop,
+  Duration timeout,
+  Stream<List<int>> Function(Stream<List<int>>) counted,
+  void Function(int offset) from,
+) async {
+  final offset = workshop.resumeOffset;
+  from(offset);
+  final request = http.Request('GET', Uri.parse(address));
+  if (offset > 0) request.headers['Range'] = 'bytes=$offset-';
+  var response = await answerTo(
+    client,
+    request,
+    timeout,
+    good: {
+      200,
+      if (offset > 0) ...{206, 416},
+    },
+  );
+  if (offset > 0 && !_continues(response, offset)) {
+    await workshop.reset();
+    from(0);
+    // A server that ignores the range sends the whole file.
+    if (response.statusCode != 200) {
+      await response.stream.timeout(timeout).drain<void>();
+      response = await answerTo(client, http.Request('GET', Uri.parse(address)), timeout);
+    }
+  }
+  await for (final part in counted(response.stream.timeout(timeout))) {
+    await workshop.write(Uint8List.fromList(part));
+  }
+}
+
+/// Whether [response] is the rest of a file from [offset] on.
+bool _continues(http.StreamedResponse response, int offset) {
+  if (response.statusCode != 206) return false;
+  final range = response.headers['content-range'];
+  return range == null || range.startsWith('bytes $offset-');
 }
 
 class _DigestSink implements Sink<Digest> {

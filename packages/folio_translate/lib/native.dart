@@ -153,21 +153,85 @@ class _NativeWorker {
   }
 }
 
+/// Answers what a [_NativeWorker] asks. The model takes much memory, so its
+/// session is given back when nobody has asked for [idle], and opened again
+/// for the next request.
+Future<void> _serve<T>(
+  SendPort handshake,
+  Duration idle, {
+  required String model,
+  required Pointer<Void> Function() open,
+  required void Function(Pointer<Void>) close,
+  required Object Function(Pointer<Void> session, T request) answer,
+}) async {
+  final unreadable = 'The library cannot read the model $model';
+  var session = open();
+  if (session == nullptr) {
+    handshake.send([unreadable]);
+    return;
+  }
+  Timer? rest;
+  void free() {
+    if (session != nullptr) close(session);
+    session = nullptr;
+  }
+
+  final commands = ReceivePort();
+  handshake.send(commands.sendPort);
+  SendPort? closeAck;
+  try {
+    await for (final message in commands) {
+      if (message == null) break;
+      if (message is SendPort) {
+        closeAck = message;
+        break;
+      }
+      rest?.cancel();
+      final (T request, SendPort reply) = message as (T, SendPort);
+      try {
+        if (session == nullptr) session = open();
+        reply.send(session == nullptr ? [unreadable] : answer(session, request));
+      } on Object catch (e) {
+        reply.send(['$e']);
+      }
+      rest = Timer(idle, free);
+    }
+  } finally {
+    rest?.cancel();
+    commands.close();
+    free();
+    closeAck?.send(true);
+  }
+}
+
+/// How long an engine keeps a model in memory that nobody uses.
+const _idle = Duration(minutes: 5);
+
 /// Translates with `libcrispasr`. It is several times faster than the engine
 /// in Dart, but does not tell which words belong together.
-class NativeTranslator implements Translator {
-  NativeTranslator(this.library, this.model, {this.kind = 'marian', this.threads = 4});
+class NativeTranslator implements Translator, Closeable {
+  NativeTranslator(
+    this.library,
+    this.model, {
+    this.kind = 'marian',
+    this.threads = 4,
+    this.idle = _idle,
+  });
 
   /// Path of the library and of the model file.
   final String library, model;
   final int threads;
 
+  /// After how long without work the model leaves the memory.
+  final Duration idle;
+
   /// What kind of model it is, in the terms of CrispASR: `marian`, `madlad`.
   final String kind;
 
-  late final _worker = _NativeWorker(_work, (library, model, kind, threads));
+  late final _worker = _NativeWorker(_work, (library, model, kind, threads, idle));
 
   /// Frees the native session and shuts down the worker isolate.
+  @override
   Future<void> close() => _worker.close();
 
   @override
@@ -186,7 +250,7 @@ class NativeTranslator implements Translator {
 
   static Future<void> _work((SendPort, Object) init) async {
     final (handshake, config) = init;
-    final (library, model, kind, threads) = config as (String, String, String, int);
+    final (library, model, kind, threads, idle) = config as (String, String, String, int, Duration);
     final DynamicLibrary code;
     try {
       code = DynamicLibrary.open(library);
@@ -210,53 +274,35 @@ class NativeTranslator implements Translator {
         .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
           'crispasr_session_close',
         );
-    final session = using(
-      (arena) =>
-          open(model.toNativeUtf8(allocator: arena), kind.toNativeUtf8(allocator: arena), threads),
-    );
-    if (session == nullptr) {
-      handshake.send(['The library cannot read the model $model']);
-      return;
-    }
-    final commands = ReceivePort();
-    handshake.send(commands.sendPort);
-    SendPort? closeAck;
-    try {
-      await for (final message in commands) {
-        if (message == null) break;
-        if (message is SendPort) {
-          closeAck = message;
-          break;
-        }
-        final ((String text, String to), SendPort reply) = message as ((String, String), SendPort);
+    await _serve<(String, String)>(
+      handshake,
+      idle,
+      model: model,
+      open: () => using(
+        (arena) => open(
+          model.toNativeUtf8(allocator: arena),
+          kind.toNativeUtf8(allocator: arena),
+          threads,
+        ),
+      ),
+      close: closeSession,
+      answer: (session, request) => using((arena) {
+        final (text, to) = request;
+        final answer = translate(
+          session,
+          text.toNativeUtf8(allocator: arena),
+          ''.toNativeUtf8(allocator: arena),
+          to.toNativeUtf8(allocator: arena),
+          400,
+        );
+        if (answer == nullptr) return ['The library could not translate this passage'];
         try {
-          using((arena) {
-            final answer = translate(
-              session,
-              text.toNativeUtf8(allocator: arena),
-              ''.toNativeUtf8(allocator: arena),
-              to.toNativeUtf8(allocator: arena),
-              400,
-            );
-            if (answer == nullptr) {
-              reply.send(['The library could not translate this passage']);
-              return;
-            }
-            try {
-              reply.send(answer.toDartString());
-            } finally {
-              free(answer);
-            }
-          });
-        } on Object catch (e) {
-          reply.send(['$e']);
+          return answer.toDartString();
+        } finally {
+          free(answer);
         }
-      }
-    } finally {
-      commands.close();
-      closeSession(session);
-      closeAck?.send(true);
-    }
+      }),
+    );
   }
 }
 
@@ -374,16 +420,20 @@ Stream<Float32List> _share<T>(
 
 /// Finds the direction of texts with `libcrispembed`, about twice as fast as
 /// the engine in Dart on the same processor.
-class NativeEncoder implements Encoder {
-  NativeEncoder(this.library, this.model, {this.threads = 4});
+class NativeEncoder implements Encoder, Closeable {
+  NativeEncoder(this.library, this.model, {this.threads = 4, this.idle = _idle});
 
   /// Path of the library and of the model file.
   final String library, model;
   final int threads;
 
-  late final _worker = _NativeWorker(_work, (library, model, threads));
+  /// After how long without work the model leaves the memory.
+  final Duration idle;
+
+  late final _worker = _NativeWorker(_work, (library, model, threads, idle));
 
   /// Frees the native session and shuts down the worker isolate.
+  @override
   Future<void> close() => _worker.close();
 
   @override
@@ -402,7 +452,7 @@ class NativeEncoder implements Encoder {
 
   static Future<void> _work((SendPort, Object) init) async {
     final (handshake, config) = init;
-    final (library, model, threads) = config as (String, String, int);
+    final (library, model, threads, idle) = config as (String, String, int, Duration);
     final DynamicLibrary code;
     try {
       code = DynamicLibrary.open(library);
@@ -424,47 +474,25 @@ class NativeEncoder implements Encoder {
         .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
           'crispembed_free',
         );
-    final session = using((arena) => open(model.toNativeUtf8(allocator: arena), threads));
-    if (session == nullptr) {
-      handshake.send(['The library cannot read the model $model']);
-      return;
-    }
-    final commands = ReceivePort();
-    handshake.send(commands.sendPort);
-    SendPort? closeAck;
-    try {
-      await for (final message in commands) {
-        if (message == null) break;
-        if (message is SendPort) {
-          closeAck = message;
-          break;
+    await _serve<List<String>>(
+      handshake,
+      idle,
+      model: model,
+      open: () => using((arena) => open(model.toNativeUtf8(allocator: arena), threads)),
+      close: closeSession,
+      answer: (session, texts) => using((arena) {
+        final size = arena<Int>();
+        final batch = arena<Pointer<Utf8>>(texts.length);
+        for (var i = 0; i < texts.length; i++) {
+          batch[i] = texts[i].toNativeUtf8(allocator: arena);
         }
-        final (List<String> texts, SendPort reply) = message as (List<String>, SendPort);
-        try {
-          using((arena) {
-            final size = arena<Int>();
-            final batch = arena<Pointer<Utf8>>(texts.length);
-            for (var i = 0; i < texts.length; i++) {
-              batch[i] = texts[i].toNativeUtf8(allocator: arena);
-            }
-            final answer = encode(session, batch, texts.length, size);
-            if (answer == nullptr) {
-              reply.send(['The library could not read this passage']);
-              return;
-            }
-            reply.send([
-              for (var i = 0; i < texts.length; i++)
-                toLength1(Float32List.fromList((answer + i * size.value).asTypedList(size.value))),
-            ]);
-          });
-        } on Object catch (e) {
-          reply.send(['$e']);
-        }
-      }
-    } finally {
-      commands.close();
-      closeSession(session);
-      closeAck?.send(true);
-    }
+        final answer = encode(session, batch, texts.length, size);
+        if (answer == nullptr) return ['The library could not read this passage'];
+        return [
+          for (var i = 0; i < texts.length; i++)
+            toLength1(Float32List.fromList((answer + i * size.value).asTypedList(size.value))),
+        ];
+      }),
+    );
   }
 }

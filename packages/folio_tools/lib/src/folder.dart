@@ -195,6 +195,7 @@ class FolderLibrary
   );
 
   final _engines = <String, Translator>{};
+  final _encoders = <String, Encoder>{};
 
   /// `$CRISPASR_LIBRARY` may name the native library of CrispASR, which is
   /// faster. Without it, the engine in Dart does the work where it can, since it
@@ -212,14 +213,14 @@ class FolderLibrary
   /// The native library of CrispEmbed, if there is one, is
   /// about twice as fast as the engine in Dart, or more with a graphics card.
   @override
-  Future<Encoder> encoder(MeaningSearchModel model) async {
+  Future<Encoder> encoder(MeaningSearchModel model) async => _encoders[model.id] ??= () {
     final path = modelFile(model.id).path;
     final threads = Platform.numberOfProcessors;
     if (nativeLibrary('crispembed') case final library?) {
       return NativeEncoder(library, path, threads: threads.clamp(1, 8));
     }
     return IsolateEncoder(path, workers: (threads - 1).clamp(1, 6));
-  }
+  }();
 
   /// Each worker holds the model in memory, unpacked to twice its size.
   @override
@@ -251,14 +252,27 @@ class FolderLibrary
     LocalModel model,
     http.Client client, {
     void Function(double done)? onProgress,
+    Duration pause = const Duration(seconds: 1),
   }) async {
     final target = modelFile(model.id);
     target.parent.createSync(recursive: true);
     final resumable = !model.convert && model.parts == 1;
-    final workshop = FileWorkshop(File('${target.path}.part'), resume: resumable);
+    // Only what came from the same address can be continued.
+    final address = sha256.convert(utf8.encode(model.address)).toString().substring(0, 12);
+    final part = File('${target.path}${resumable ? '.$address' : ''}.part');
+    for (final old in target.parent.listSync().whereType<File>()) {
+      final name = old.uri.pathSegments.last;
+      if (name.startsWith('${model.id}.gguf.') && name.endsWith('.part') && old.path != part.path) {
+        old.deleteSync();
+      }
+    }
+    final workshop = FileWorkshop(part, resume: resumable);
     var finished = false;
     try {
-      await downloadModel(model, client, workshop, onProgress: onProgress);
+      await downloadModel(model, client, workshop, onProgress: onProgress, pause: pause);
+      for (final Object? engine in [_engines.remove(model.id), _encoders.remove(model.id)]) {
+        if (engine is Closeable) await engine.close();
+      }
       workshop.finish(target);
       finished = true;
     } finally {
