@@ -8,6 +8,7 @@ const germanMessages = {
   'Word classes, forms and syntax': 'Wortarten, Formen und Syntax',
   'Dictionary forms': 'Grundformen',
   'Persons, places and peoples': 'Personen, Orte und Völker',
+  'Points and accents': 'Vokalzeichen und Akzente',
   'Meanings at each place': 'Bedeutungen an jeder Stelle',
   'Printed translations': 'Gedruckte Übersetzungen',
   'Machine translation': 'Maschinelle Übersetzung',

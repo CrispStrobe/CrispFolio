@@ -358,6 +358,26 @@ class _AidTile extends StatelessWidget {
           tr('{0}: the names are marked now', [pack.info.shownTitle]),
         ),
       ),
+      AidKind.points when hasAddedMarks(pack.info) => (
+        tr('Points and accents were added to this text by a program'),
+        null,
+        null,
+      ),
+      AidKind.points => (
+        switch (familyOf(pack.info.language)) {
+          'hebrew' => tr('Add the vowel points that this text leaves out'),
+          'arabic' => tr('Add the vowel signs that this text leaves out'),
+          _ => tr('Add the accents and breathings that this text leaves out'),
+        },
+        tr('Add'),
+        () => add(
+          shelf.addPoints(id),
+          tr('Adding points and accents to {0}', [pack.info.shownTitle]),
+          tr('{0} is shown with points and accents now. Doubtful words are underlined.', [
+            pack.info.shownTitle,
+          ]),
+        ),
+      ),
       AidKind.meanings when pack.layerNames.contains('sense') => (
         tr('Every word has its meaning at its place'),
         null,
@@ -480,6 +500,7 @@ class _AidTile extends StatelessWidget {
   bool get _isAddition => const {
     AidKind.words,
     AidKind.names,
+    AidKind.points,
     AidKind.meanings,
     AidKind.analysis,
     AidKind.edition,

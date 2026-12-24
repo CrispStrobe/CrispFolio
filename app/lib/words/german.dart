@@ -99,6 +99,26 @@ const german = {
   'Finding the names in {0}': 'Namen werden gesucht: {0}',
   '{0}: the names are marked now': '{0}: die Namen sind jetzt bezeichnet',
   'The names in this text are marked': 'Die Namen in diesem Text sind bezeichnet',
+  'Points and accents were added to this text by a program':
+      'Ein Programm hat diesem Text Vokalzeichen oder Akzente hinzugefügt',
+  'Add the vowel points that this text leaves out':
+      'Die Vokalzeichen ergänzen, die dieser Text weglässt',
+  'Add the vowel signs that this text leaves out':
+      'Die Vokalzeichen ergänzen, die dieser Text weglässt',
+  'Add the accents and breathings that this text leaves out':
+      'Die Akzente und Spiritus ergänzen, die dieser Text weglässt',
+  'Adding points and accents to {0}': 'Vokalzeichen und Akzente werden ergänzt: {0}',
+  '{0} is shown with points and accents now. Doubtful words are underlined.':
+      '{0} wird jetzt mit Vokalzeichen und Akzenten gezeigt. Zweifelhafte Wörter sind '
+      'unterstrichen.',
+  'Added points and accents': 'Ergänzte Vokalzeichen und Akzente',
+  'Points and accents as in {0}, {1}': 'Vokalzeichen und Akzente wie in {0}, {1}',
+  'This word was never seen with points or accents':
+      'Dieses Wort kam nirgends mit Vokalzeichen oder Akzenten vor',
+  'Points and accents added by a program, doubtful ({0})':
+      'Vokalzeichen und Akzente von einem Programm ergänzt, zweifelhaft ({0})',
+  'Points and accents added by a program ({0})':
+      'Vokalzeichen und Akzente von einem Programm ergänzt ({0})',
   'Every word has its meaning at its place': 'Jedes Wort hat seine Bedeutung an der Stelle',
   'What each word means at its place, with its semantic domain. {0}':
       'Was jedes Wort an seiner Stelle bedeutet, mit seinem Wortfeld. {0}',

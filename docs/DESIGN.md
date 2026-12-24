@@ -378,6 +378,23 @@ is right if all its marks are:
 - A model for words that were never seen, and for the choice between readings, is the next step:
   [docs/PLAN.md](PLAN.md), task 22.
 
+The marks of a whole text are stored with it in two layers (`marks_layer.dart`), made once, in
+the background. The words themselves stay as printed: they are what is searched, copied and
+compared.
+
+- `marked` has each word with its marks, and nothing where that is how it stands in the text.
+- `marks` says where they come from: `=<id> <ref>` for an edition that has the same words, the
+  share of the reading in per cent and then the other readings for one that a program chose,
+  `?` for a word that was never seen.
+- If words were copied from an edition, the text gets its attribution, and its licence if that is
+  the stricter one. What is only learnt from an edition does not change them.
+- The app shows such words in the place of the bare ones, doubtful ones with dots below. A tap
+  tells the origin and the other readings. A switch goes back to the text as printed.
+- It is offered only for texts that `lacksMarks` calls bare: fewer than 30 % of the words have a
+  mark.
+- Measured on Isaiah, Jonah and Ruth without their points (28,374 tokens), learnt from the rest of
+  `wlc`: 7 to 13 seconds, 600 MB.
+
 ## Aids for a text
 
 `aidsFor` lists what the catalogue and the models have for the language of a text and the

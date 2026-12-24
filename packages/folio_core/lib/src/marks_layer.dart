@@ -78,7 +78,11 @@ String markedText(Pack pack, int from, int to) => [
 /// Whether [pack] is written without the marks that its language can have, so
 /// that adding them helps. A few words with marks do not count: they are there
 /// to tell two words apart.
-bool lacksMarks(Pack pack) {
+bool lacksMarks(Pack pack) => _lacking[pack] ??= _lacksMarks(pack);
+
+final _lacking = Expando<bool>();
+
+bool _lacksMarks(Pack pack) {
   final language = pack.info.language;
   if (!hasOptionalMarks(language)) return false;
   final text = pack.layer('text')!;

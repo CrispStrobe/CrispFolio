@@ -259,6 +259,9 @@ class Shelf extends ChangeNotifier
   /// What stands below each word there, besides the translation.
   bool showTransliteration = true, showGlosses = true;
 
+  /// Whether words are shown with the points or accents that were added.
+  bool showPoints = true;
+
   /// Whether the sentence of a word is shown as a tree.
   bool showSentence = false;
 
@@ -310,6 +313,7 @@ class Shelf extends ChangeNotifier
       bySentence = s['bySentence'] as bool? ?? true;
       showTransliteration = s['transliteration'] as bool? ?? true;
       showGlosses = s['glosses'] as bool? ?? true;
+      showPoints = s['points'] as bool? ?? true;
       showSentence = s['sentence'] as bool? ?? false;
       glossary = s['glossary'] as String? ?? '';
       wishes = s['wishes'] as String? ?? '';
@@ -576,6 +580,7 @@ class Shelf extends ChangeNotifier
       'bySentence': bySentence,
       'transliteration': showTransliteration,
       'glosses': showGlosses,
+      'points': showPoints,
       'sentence': showSentence,
       'glossary': glossary,
       'wishes': wishes,
@@ -727,6 +732,36 @@ class Shelf extends ChangeNotifier
       text: await _bytes(id),
       sources: [for (final s in await lemmaSources(this, info)) await _bytes(s)],
     ), cancel: cancel);
+    cancel.throwIfCancelled();
+    if (has(id)) await add(bytes);
+  }
+
+  /// Adds the vowel points or accents that the writing of a text leaves out.
+  /// Downloads a text that has them if there is none to learn from.
+  Future<void> addPoints(String id) =>
+      _adding(id, AidKind.points, (cancel) => _addPoints(id, cancel));
+
+  Future<void> _addPoints(String id, CancellationToken cancel) async {
+    final info = packs.firstWhere((p) => p.id == id), entry = marksFor(info)!;
+    if (markSources(this, info.language, but: id).isEmpty) await install(entry, cancel: cancel);
+    Future<Uint8List> learn() async {
+      cancel.throwIfCancelled();
+      return _addTo((
+        add: build.Addition.points,
+        text: await _bytes(id),
+        sources: [for (final s in markSources(this, info.language, but: id)) await _bytes(s)],
+      ), cancel: cancel);
+    }
+
+    Uint8List bytes;
+    try {
+      bytes = await learn();
+    } on UserError {
+      // What is installed may be written without them, too.
+      if (has(entry.info().id)) rethrow;
+      await install(entry, cancel: cancel);
+      bytes = await learn();
+    }
     cancel.throwIfCancelled();
     if (has(id)) await add(bytes);
   }

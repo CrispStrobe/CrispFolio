@@ -123,6 +123,7 @@ class _RowState extends State<_Row> {
           translation: beside != null && linked(pack, beside) ? beside : null,
           transliteration: shelf.showTransliteration,
           glosses: shelf.showGlosses,
+          points: shelf.showPoints,
           marked: widget.marked,
           selected: _selected(pack),
           counterparts: _counterparts(pack),
@@ -154,6 +155,7 @@ class _RowState extends State<_Row> {
       marked: marked,
       selected: _selected(pack),
       counterparts: _counterparts(pack),
+      points: ShelfScope.of(context).showPoints,
       onWord: (token) => widget.onWord(pack, token),
     );
   }

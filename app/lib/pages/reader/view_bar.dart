@@ -223,6 +223,7 @@ class _OptionsBar extends StatelessWidget {
     final better = other == null
         ? null
         : linkModelsFor(pack, other).where(shelf.canHold).firstOrNull;
+    final points = [pack, ?other].any((p) => hasAddedMarks(p.info));
     final hint = switch (other) {
       null when byWord && !glosses => tr(
         'This text has no glosses. Choose a translation beside it to see it below the words.',
@@ -237,7 +238,7 @@ class _OptionsBar extends StatelessWidget {
       ]),
       _ => null,
     };
-    if (hint == null && !(open && (latin || glosses || other != null))) {
+    if (hint == null && !(open && (latin || glosses || points || other != null))) {
       return const SizedBox.shrink();
     }
     return Container(
@@ -266,6 +267,15 @@ class _OptionsBar extends StatelessWidget {
               selected: shelf.showGlosses,
               onSelected: (v) {
                 shelf.showGlosses = v;
+                shelf.saveSettings();
+              },
+            ),
+          if (open && points)
+            FilterChip(
+              label: Text(tr('Added points and accents')),
+              selected: shelf.showPoints,
+              onSelected: (v) {
+                shelf.showPoints = v;
                 shelf.saveSettings();
               },
             ),

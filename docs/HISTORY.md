@@ -12,6 +12,11 @@ Completed plan items and lanes, newest first.
   `dispose`), and cancel controls in `StatusBar`, `OfferTile`, `ReadingAids`, `ModelOffer`, and
   reader `_OptionsBar`, ignoring `CancelledException` without error notices, with unit and widget
   tests in `app/test/shelf_test.dart`.
+- **FD-4, Points and accents in the app**: "Add the vowel points that this text leaves out" among
+  the aids of a Hebrew, Arabic or Greek text, `folio add-marks` and `store_marks` in the tools,
+  and `read --marks=yes`. They are kept in two layers beside the text, with the edition and place
+  they were copied from, or how likely each is. Doubtful words are underlined, a tap shows the
+  other readings, and a switch hides it all.
 - **IMP-08, Decompose `Shelf` and stop rebuild storms**: added scoped `AppearanceNotifier`,
   `LibraryNotifier`, `MarksNotifier`, and per-task `TaskProgressNotifier` `ValueNotifier`s in
   `app/lib/data/shelf_notifiers.dart`; scoped `MaterialApp` in `app/lib/main.dart` to

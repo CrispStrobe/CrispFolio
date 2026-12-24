@@ -16,6 +16,7 @@ class PassageText extends StatefulWidget {
     this.marked = const [],
     this.selected,
     this.counterparts = const {},
+    this.points = false,
     this.onWord,
   });
 
@@ -34,6 +35,10 @@ class PassageText extends StatefulWidget {
 
   /// Words that render the selected word of the text beside this one.
   final Set<int> counterparts;
+
+  /// Whether words stand with the points or accents that a program added, the
+  /// doubtful ones underlined.
+  final bool points;
   final void Function(int token)? onWord;
 
   @override
@@ -46,11 +51,13 @@ class _PassageTextState extends State<PassageText> {
   /// Where each token starts in the shown text, and where the last one ends.
   final _offsets = <int>[];
 
+  String _word(int token) => shownWord(widget.pack, token, marks: widget.points);
+
   void _tap(TapUpDetails details) {
     final box = _key.currentContext!.findRenderObject()! as RenderParagraph;
     final offset = box.getPositionForOffset(details.localPosition).offset;
     for (var i = 0; i < _offsets.length; i++) {
-      final end = _offsets[i] + widget.pack.layer('text')!.value(widget.from + i).length;
+      final end = _offsets[i] + _word(widget.from + i).length;
       if (offset < _offsets[i] || offset > end) continue;
       // The end of a line answers for all the empty space behind it.
       final boxes = box.getBoxesForSelection(
@@ -66,7 +73,7 @@ class _PassageTextState extends State<PassageText> {
   @override
   Widget build(BuildContext context) {
     final pack = widget.pack;
-    final text = pack.layer('text')!, after = pack.layer('after')!;
+    final after = pack.layer('after')!;
     final colors = Theme.of(context).colorScheme;
     final markedColor = markColor(context);
     Color? colorOf(int token) {
@@ -82,18 +89,29 @@ class _PassageTextState extends State<PassageText> {
     final spans = <TextSpan>[];
     final run = StringBuffer(widget.lead);
     var length = widget.lead.length;
+    final doubted = widget.points && pack.layerNames.contains(marksLayer);
+    bool isDoubtful(int token) => doubted && (AddedMarks.of(pack, token)?.doubtful ?? false);
     Color? color;
-    void flush(Color? next) {
+    var doubtful = false;
+    void flush(Color? next, {bool nextDoubtful = false}) {
       if (run.isNotEmpty) {
         spans.add(
           TextSpan(
             text: run.toString(),
-            style: color == null ? null : TextStyle(backgroundColor: color),
+            style: color == null && !doubtful
+                ? null
+                : TextStyle(
+                    backgroundColor: color,
+                    decoration: doubtful ? TextDecoration.underline : null,
+                    decorationStyle: TextDecorationStyle.dotted,
+                    decorationColor: colors.tertiary,
+                  ),
           ),
         );
         run.clear();
       }
       color = next;
+      doubtful = nextDoubtful;
     }
 
     void write(String s) {
@@ -102,12 +120,14 @@ class _PassageTextState extends State<PassageText> {
     }
 
     for (var t = widget.from; t < widget.to; t++) {
-      final next = colorOf(t);
-      if (next != color) flush(next);
+      final next = colorOf(t), doubt = isDoubtful(t);
+      if (next != color || doubt != doubtful) flush(next, nextDoubtful: doubt);
       _offsets.add(length);
-      write(text.value(t));
+      write(_word(t));
       // Do not mark the space behind the last marked word.
-      if (color != null && (t + 1 == widget.to || colorOf(t + 1) != color)) flush(null);
+      if (doubtful || color != null && (t + 1 == widget.to || colorOf(t + 1) != color)) {
+        flush(color != null && t + 1 < widget.to && colorOf(t + 1) == color ? color : null);
+      }
       var gap = after.value(t);
       if (t + 1 == widget.to) gap = t + 1 == end ? gap.trimRight() : closing(gap);
       // Hemistichs are joined by a stroke in the text and stand on lines here.

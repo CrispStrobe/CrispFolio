@@ -30,7 +30,14 @@ class _ReaderState extends State<_Reader> {
   void didUpdateWidget(_Reader old) {
     super.didUpdateWidget(old);
     _controller?.updatePack(widget.pack);
+    if (identical(old.pack, widget.pack)) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _updates.value++;
+    });
   }
+
+  /// For the aids on phones, which are not part of this page.
+  final _updates = ValueNotifier(0);
 
   @override
   void initState() {
@@ -62,6 +69,7 @@ class _ReaderState extends State<_Reader> {
   @override
   void dispose() {
     _scroll.dispose();
+    _updates.dispose();
     _controller
       ?..removeListener(_onControllerChanged)
       ..dispose();
@@ -392,12 +400,12 @@ class _ReaderState extends State<_Reader> {
           onBeside: _showBeside,
           onTranslate: _translate,
           onMore: _chooseBeside,
-          onOptions: _roomy || view == ReadingView.text
+          onOptions: _roomy || view == ReadingView.text && !hasAddedMarks(_info)
               ? null
               : () => setState(() => _options = !_options),
         ),
-        if (view != ReadingView.text)
-          beside == null
+        if (view != ReadingView.text || hasAddedMarks(_info))
+          beside == null || view == ReadingView.text
               ? _OptionsBar(
                   view: view,
                   open: _roomy || _options,
@@ -542,7 +550,10 @@ class _ReaderState extends State<_Reader> {
       expand: false,
       initialChildSize: 0.6,
       maxChildSize: 0.92,
-      builder: (_, controller) => _aids(controller),
+      builder: (_, controller) => ValueListenableBuilder(
+        valueListenable: _updates,
+        builder: (_, _, _) => _aids(controller),
+      ),
     ),
   );
 
