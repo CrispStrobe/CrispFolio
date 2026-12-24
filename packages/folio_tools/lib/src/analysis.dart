@@ -224,7 +224,7 @@ bool isAnalysisTakenOver(PackInfo text) => text.notes.any((n) => n.startsWith(_f
     final above = head == null ? null : here[head];
     out['head']![t] = above == null || above == t ? '' : '$above';
   }
-  final licence = _stricter(info.licence, from.info.licence);
+  final licence = stricterLicence(info.licence, from.info.licence);
   final credit = from.info.attribution;
   final built = PackBuilder.from(
     pack,
@@ -249,7 +249,7 @@ bool isAnalysisTakenOver(PackInfo text) => text.notes.any((n) => n.startsWith(_f
 
 /// The licence for a work made of two. A text that may not be sold stays so,
 /// and one that must be shared alike too.
-Licence _stricter(Licence a, Licence b) {
+Licence stricterLicence(Licence a, Licence b) {
   if (a.id == b.id) return a;
   if ([a, b].any((l) => l.distribution == Distribution.live)) {
     return Licence.parse('LicenseRef-Unknown');

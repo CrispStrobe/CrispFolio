@@ -190,6 +190,11 @@ final List<Command> commands = [
       _ref,
       Param('with', 'Id of a text to show beside it, such as a translation'),
       Param('view', 'columns: side by side; lines: one below the other', fallback: 'columns'),
+      Param(
+        'marks',
+        'yes: also with the vowel points or accents that add-marks stored. A program chose them.',
+        fallback: 'no',
+      ),
       Param('limit', 'Most passages to show', type: 'integer', fallback: 50),
     ],
     _read,
@@ -281,6 +286,24 @@ final List<Command> commands = [
     ],
     _marks,
     showMarks,
+  ),
+  Command(
+    'add-marks',
+    'store_marks',
+    'Adds vowel points, vowel signs or accents to a whole text that is written without them, as '
+        'add_marks does for a few words, and stores them beside it: the text itself stays as it '
+        'is, and is searched as before. read_passage shows them with marks=yes.',
+    const [
+      _text,
+      Param('from', 'Ids of the texts to learn from, with commas; without it, all that fit'),
+    ],
+    _addMarks,
+    (r) =>
+        '${r['words']} words of ${r['text']}: ${r['quoted']} have the marks of an edition, for '
+        '${r['chosen']} a program chose them (${r['doubtful']} doubtful), ${r['unknown']} were '
+        'never seen. Learnt from ${(r['learnt_from'] as List).join(', ')}. '
+        'Try: folio read ${r['text']} <ref> --marks=yes',
+    stores: true,
   ),
   Command(
     'syntax',

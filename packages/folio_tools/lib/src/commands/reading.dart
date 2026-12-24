@@ -18,6 +18,13 @@ Future<Json> _read(Library library, Json a) async {
   if (!const {'columns', 'lines'}.contains(view)) {
     throw UserError('Unknown view "$view": use columns or lines');
   }
+  final marks = a['marks'] as String;
+  if (!const {'yes', 'no'}.contains(marks)) {
+    throw UserError('Unknown value "$marks" for marks: use yes or no');
+  }
+  if (marks == 'yes' && !hasAddedMarks(pack.info)) {
+    throw UserError('No marks were added to this text. Try: folio add-marks ${pack.info.id}');
+  }
   final other = switch (a['with']) {
     final String id => await library.open(id),
     _ => null,
@@ -44,6 +51,8 @@ Future<Json> _read(Library library, Json a) async {
           'ref': pack.refs[p],
           'page': ?_page(pack, p),
           'text': pack.passageText(p),
+          if (marks == 'yes')
+            'marked': '${pack.lead(p)}${markedText(pack, pack.start(p), pack.end(p))}'.trim(),
           if (other != null) ...{
             'aligned': [
               for (final l in alignedLines(pack, p, other))

@@ -103,6 +103,95 @@ void main() {
     await expectLater(run('marks', {'text': 'gnt', 'ref': 'JHN.1.1'}), says('folio get sblgnt'));
   });
 
+  test('marks are added to a whole text and stay apart from it', () async {
+    PackInfo own(String id, String language) => PackInfo(
+      id: id,
+      title: id,
+      language: language,
+      licence: Licence.parse(id == 'edition' ? 'CC-BY-SA-4.0' : 'CC0-1.0'),
+      attribution: 'By $id',
+      source: 'none',
+    );
+    Uint8List text(String id, List<List<String>> passages) {
+      final pack = PackBuilder(own(id, 'hbo'));
+      for (final (i, words) in passages.indexed) {
+        pack.passage('${i + 1}');
+        for (final w in words) {
+          pack.token(w, after: w == 'ו' || w == 'וְ' ? '' : ' ');
+        }
+      }
+      return pack.build();
+    }
+
+    final library = MemoryLibrary([
+      for (final bytes in [
+        text('edition', [
+          for (var i = 0; i < 9; i++)
+            ['בָּרָא', 'אֱלֹהִים', 'אֵת', 'הַשָּׁמַיִם', 'וְ', 'אֵת', 'הָאָרֶץ'],
+          ['דָּבָר', 'טוֹב'],
+          ['דֶּבֶר', 'כָּבֵד'],
+          // Enough other words that five in a row are no chance.
+          for (var i = 0; i < 300; i++)
+            [
+              for (var j = 0; j < 10; j++)
+                'זַ${String.fromCharCodes([0x5E0 + i % 9, 0x5D0 + i ~/ 9 % 9, 0x5D0 + i ~/ 81, 0x5D0 + j])}',
+            ],
+        ]),
+        // Quoted without its first word; "and" is a token of its own.
+        text('bare', [
+          ['אלהים', 'את', 'השמים', 'ו', 'את', 'הארץ'],
+          ['מחשב', 'דבר', 'טוב', 'דבר'],
+        ]),
+        text('chosen', [
+          ['דבר', 'טוב'],
+        ]),
+      ])
+        Pack.open(bytes),
+    ]);
+    Future<Json> call(String name, Json a) =>
+        commands.firstWhere((c) => c.name == name)(library, a);
+    Matcher says(String text) =>
+        throwsA(isA<UserError>().having((e) => e.message, 'message', contains(text)));
+    await expectLater(
+      call('read', {'text': 'bare', 'ref': '1', 'marks': 'yes'}),
+      says('add-marks bare'),
+    );
+    await expectLater(call('add-marks', {'text': 'edition'}), says('with marks already'));
+
+    final done = await call('add-marks', {'text': 'bare', 'from': 'edition'});
+    expect(done, containsPair('words', 10));
+    expect(done, containsPair('quoted', 6));
+    expect(done, containsPair('chosen', 3));
+    expect(done, containsPair('unknown', 1));
+    final read = await call('read', {'text': 'bare', 'ref': '1', 'marks': 'yes'});
+    final passage = (read['passages'] as List).single as Json;
+    expect(passage['text'], 'אלהים את השמים ואת הארץ');
+    expect(passage['marked'], compose('אֱלֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ'));
+
+    final pack = await library.open('bare');
+    // What was copied from an edition has its licence, too.
+    expect(pack.info.licence.id, 'CC-BY-SA-4.0');
+    expect(pack.info.attribution, 'By bare; marks: By edition');
+    expect(hasAddedMarks(pack.info), isTrue);
+    expect(lacksMarks(pack), isTrue);
+    final quoted = AddedMarks.of(pack, 0)!, unknown = AddedMarks.of(pack, 6)!;
+    expect((quoted.edition, quoted.ref, quoted.share), ('edition', '1', null));
+    expect((unknown.unknown, shownWord(pack, 6)), (true, 'מחשב'));
+    final chosen = AddedMarks.of(pack, 7)!;
+    expect(chosen.doubtful, isTrue);
+    expect(chosen.others.single.$1, compose('דֶּבֶר'));
+    expect(shownWord(pack, 7, marks: false), 'דבר');
+    // The words are found as before.
+    expect(Query.parse('דבר').run(pack), hasLength(1));
+
+    await call('add-marks', {'text': 'chosen', 'from': 'edition'});
+    expect((await library.open('chosen')).info.licence.id, 'CC0-1.0');
+    // Once more changes nothing.
+    await call('add-marks', {'text': 'bare', 'from': 'edition'});
+    expect((await library.open('bare')).info.notes, pack.info.notes);
+    expect((await library.open('bare')).info.attribution, pack.info.attribution);
+  });
+
   test('works of the collections are found', () async {
     final all = await run('works', {});
     expect([for (final c in all['collections'] as List) (c as Json)['id']], contains('glaux'));
@@ -157,6 +246,7 @@ void main() {
           !const {
             'translate',
             'lemmas',
+            'add-marks',
             'analyse',
             'meanings',
             'prepare',

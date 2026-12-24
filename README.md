@@ -225,6 +225,8 @@ the installed texts that have them:
 ./folio get wlc && ./folio marks 'בראשית ברא אלהים'       # בְּרֵאשִׁית בָּרָא אֱלֹהִים
 ./folio get sblgnt && ./folio marks 'εν αρχη ην ο λογος'  # ἐν ἀρχῇ ἦν ὁ λόγος
 ./folio marks --text=<text> --ref=1                       # a passage of a text
+./folio add-marks <text>                                  # the whole text, stored beside it
+./folio read <text> 1 --marks=yes                         # and shown
 ./folio marks --accents=yes 'בראשית ברא אלהים את השמים'   # with the accents of the Codex
 ```
 

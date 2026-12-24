@@ -89,6 +89,37 @@ Future<Json> _marks(Library library, Json a) async {
   };
 }
 
+Future<Json> _addMarks(Library library, Json a) async {
+  if (library is! WritableLibrary) throw UserError('This library cannot be changed');
+  final pack = await library.open(a['text'] as String), info = pack.info;
+  if (!hasOptionalMarks(info.language)) {
+    throw UserError(
+      'Marks can be added to Hebrew, Arabic and Ancient Greek, not to "${info.language}"',
+    );
+  }
+  if (!lacksMarks(pack)) throw UserError('${info.id} is written with marks already');
+  final sources = markSources(
+    library,
+    info.language,
+    from: (a['from'] as String?)?.split(',').map((s) => s.trim()).toList(),
+    but: info.id,
+  );
+  final bytes = addMarks(pack, [for (final s in sources) await library.open(s)]);
+  await library.store(bytes);
+  final marked = Pack.open(bytes);
+  final all = [for (var t = 0; t < marked.tokenCount; t++) ?AddedMarks.of(marked, t)];
+  int count(bool Function(AddedMarks m) test) => all.where(test).length;
+  return {
+    'text': info.id,
+    'words': pack.tokenCount,
+    'quoted': count((m) => m.edition != null),
+    'chosen': count((m) => m.share != null),
+    'doubtful': count((m) => m.doubtful),
+    'unknown': count((m) => m.unknown),
+    'learnt_from': sources,
+  };
+}
+
 String showMarks(Json r) {
   final out = <String>[];
   for (final p in _list(r, 'passages')) {
