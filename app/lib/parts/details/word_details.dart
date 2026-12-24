@@ -68,9 +68,13 @@ class _WordDetailsState extends State<_WordDetails> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          (_shelf.showPoints ? markedText(_pack, word.$2, word.$3) : _pack.text(word.$2, word.$3))
-              .trim()
-              .replaceAll(RegExp(r'[,.;·:]+$'), ''),
+          markedText(
+            _pack,
+            word.$2,
+            word.$3,
+            marks: _shelf.showPoints,
+            caseEndings: _shelf.showCaseEndings,
+          ).trim().replaceAll(RegExp(r'[,.;·:]+$'), ''),
           textDirection: direction,
           style: readingStyle(context, info.language, 32).copyWith(height: 1.4),
         ),

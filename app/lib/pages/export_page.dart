@@ -36,6 +36,7 @@ class _ExportPageState extends State<ExportPage> {
   };
   late bool _sentences = _shelf.bySentence;
   late bool _points = _shelf.showPoints;
+  late bool _caseEndings = _shelf.showCaseEndings;
   String? _error;
   bool _working = false;
   final _button = GlobalKey();
@@ -90,6 +91,7 @@ class _ExportPageState extends State<ExportPage> {
             layout: _layout,
             sentences: _sentences,
             marks: _points && hasAddedMarks(pack.info),
+            caseEndings: _caseEndings,
           );
       final left = into == null ? 0 : into.missing.length + into.changed.length;
       if (!mounted) return;
@@ -197,6 +199,13 @@ class _ExportPageState extends State<ExportPage> {
           value: _points,
           title: Text(tr('Added points and accents')),
           onChanged: (v) => setState(() => _points = v),
+        ),
+      if (hasCaseEndings(widget.info.language) && !_keepsLayout)
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: _caseEndings,
+          title: Text(tr('Case endings')),
+          onChanged: (v) => setState(() => _caseEndings = v),
         ),
       Message(
         tr(

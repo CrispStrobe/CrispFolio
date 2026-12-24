@@ -224,6 +224,11 @@ class _OptionsBar extends StatelessWidget {
         ? null
         : linkModelsFor(pack, other).where(shelf.canHold).firstOrNull;
     final points = [pack, ?other].any((p) => hasAddedMarks(p.info));
+    final caseEndings = [pack, ?other].any(
+      (p) =>
+          hasCaseEndings(p.info.language) &&
+          (!lacksMarks(p) || (hasAddedMarks(p.info) && shelf.showPoints)),
+    );
     final hint = switch (other) {
       null when byWord && !glosses => tr(
         'This text has no glosses. Choose a translation beside it to see it below the words.',
@@ -238,7 +243,7 @@ class _OptionsBar extends StatelessWidget {
       ]),
       _ => null,
     };
-    if (hint == null && !(open && (latin || glosses || points || other != null))) {
+    if (hint == null && !(open && (latin || glosses || points || caseEndings || other != null))) {
       return const SizedBox.shrink();
     }
     return Container(
@@ -276,6 +281,15 @@ class _OptionsBar extends StatelessWidget {
               selected: shelf.showPoints,
               onSelected: (v) {
                 shelf.showPoints = v;
+                shelf.saveSettings();
+              },
+            ),
+          if (open && caseEndings)
+            FilterChip(
+              label: Text(tr('Case endings')),
+              selected: shelf.showCaseEndings,
+              onSelected: (v) {
+                shelf.showCaseEndings = v;
                 shelf.saveSettings();
               },
             ),

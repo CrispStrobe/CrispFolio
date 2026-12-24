@@ -124,6 +124,7 @@ class _RowState extends State<_Row> {
           transliteration: shelf.showTransliteration,
           glosses: shelf.showGlosses,
           points: shelf.showPoints,
+          caseEndings: shelf.showCaseEndings,
           marked: widget.marked,
           selected: _selected(pack),
           counterparts: _counterparts(pack),
@@ -146,6 +147,7 @@ class _RowState extends State<_Row> {
         ? widget.passage
         : pack.passageOf(part.from);
     final style = readingStyle(context, pack.info.language, size).copyWith(color: color);
+    final shelf = ShelfScope.of(context);
     return PassageText(
       pack: pack,
       from: part.from,
@@ -155,7 +157,8 @@ class _RowState extends State<_Row> {
       marked: marked,
       selected: _selected(pack),
       counterparts: _counterparts(pack),
-      points: ShelfScope.of(context).showPoints,
+      points: shelf.showPoints,
+      caseEndings: shelf.showCaseEndings,
       onWord: (token) => widget.onWord(pack, token),
     );
   }

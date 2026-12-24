@@ -111,6 +111,7 @@ const german = {
   '{0} is shown with points and accents now. Doubtful words are grey.':
       '{0} wird jetzt mit Vokalzeichen und Akzenten gezeigt. Zweifelhafte Wörter sind grau.',
   'Added points and accents': 'Ergänzte Vokalzeichen und Akzente',
+  'Case endings': 'Kasusendungen',
   'Points and accents as in {0}, {1}': 'Vokalzeichen und Akzente wie in {0}, {1}',
   'This word was never seen with points or accents':
       'Dieses Wort kam nirgends mit Vokalzeichen oder Akzenten vor',

@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **FD-5b, Arabic case endings in the app**: added persistent `Shelf.showCaseEndings` setting
+  (`settings.json`), `Case endings` (`Kasusendungen`) `FilterChip` in the reader options bar for
+  vocalised Arabic texts (leaving Persian/Urdu/Ottoman untouched via `hasCaseEndings`), wired
+  `caseEndings` through `PassageText`, `InterlinearText` (Arabic text + transliteration), and
+  `WordDetails`, added `Case endings` switch on `ExportPage`, and added phone/desktop widget tests
+  in `app/test/points_test.dart`.
 - **FH-1, ALTO/PAGE XML and IIIF importers**: added diplomatic ALTO v2–v4 and PAGE XML (`PcGts`)
   importers (`packages/folio_import/lib/src/alto.dart`) preserving folio/column/line references
   (`12ra.1`), line coordinates/polygons, low-confidence doubt annotations, and marginalia as
