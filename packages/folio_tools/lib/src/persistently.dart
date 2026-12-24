@@ -63,11 +63,7 @@ Future<http.StreamedResponse> answerTo(
   CancellationToken? cancel,
 }) async {
   cancel?.throwIfCancelled();
-  final response = await client.send(request).timeout(timeout);
-  if (cancel?.isCancelled ?? false) {
-    unawaited(response.stream.drain<void>().catchError((Object _) {}));
-    throw const CancelledException();
-  }
+  final response = await _unlessCancelled(client.send(request).timeout(timeout), cancel);
   final status = response.statusCode;
   if (good.contains(status)) return response;
   await (cancel?.bind(response.stream.timeout(timeout)) ?? response.stream.timeout(timeout))
@@ -77,4 +73,31 @@ Future<http.StreamedResponse> answerTo(
   if (!const {429, 500, 502, 503, 504}.contains(status)) throw UserError(message);
   final wait = int.tryParse(response.headers['retry-after'] ?? '') ?? 0;
   throw _Busy(message, Duration(seconds: wait.clamp(0, 60)));
+}
+
+/// What [sent] brings, or at once a [CancelledException]. An answer that comes
+/// after that is not read, which ends its connection.
+Future<http.StreamedResponse> _unlessCancelled(
+  Future<http.StreamedResponse> sent,
+  CancellationToken? cancel,
+) async {
+  if (cancel == null) return sent;
+  final first = Completer<http.StreamedResponse>();
+  final remove = cancel.onCancel(() => first.completeError(const CancelledException()));
+  unawaited(
+    sent.then(
+      (response) {
+        if (!first.isCompleted) return first.complete(response);
+        unawaited(response.stream.listen(null, onError: (Object _) {}).cancel());
+      },
+      onError: (Object e, StackTrace s) {
+        if (!first.isCompleted) first.completeError(e, s);
+      },
+    ),
+  );
+  try {
+    return await first.future;
+  } finally {
+    remove();
+  }
 }

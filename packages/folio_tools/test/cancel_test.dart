@@ -292,4 +292,24 @@ void main() {
       );
     });
   });
+
+  test('a request that was stopped does not wait for its answer, nor read it', () async {
+    final answer = Completer<http.StreamedResponse>(), left = Completer<void>();
+    var read = 0;
+    final body = StreamController<List<int>>(onListen: () => read++, onCancel: left.complete);
+    addTearDown(body.close);
+    final token = CancellationToken();
+    final request = answerTo(
+      MockClient.streaming((_, _) => answer.future),
+      http.Request('GET', Uri.parse('https://example.org/large')),
+      const Duration(seconds: 30),
+      cancel: token,
+    );
+    token.cancel();
+    await expectLater(request, throwsA(isA<CancelledException>()));
+    // The answer comes after all.
+    answer.complete(http.StreamedResponse(body.stream, 200));
+    await left.future.timeout(const Duration(seconds: 5));
+    expect(read, 1);
+  });
 }

@@ -10,6 +10,9 @@ Completed plan items and lanes, newest first.
   `app/lib/main.dart` and wired `Shelf.activeLanguage` into `MaterialApp.locale`; updated plural
   call sites (`home.dart`, `marks_page.dart`, `collections_page.dart`, `import_page.dart`),
   `PageFrame`, and `words_test.dart`.
+- **IMP-10a follow-up**: a request that is stopped while the server prepares its answer ends at once
+  and its connection too. Before, the whole file was still downloaded unseen (200 of 200 MB in the
+  trial, now 4 MB).
 - **IMP-10a, Cooperative cancellation in `folio_tools`**: added `CancellationToken` and
   `CancelledException` (`packages/folio_tools/lib/src/cancel.dart`) with `delay()` and stream
   `bind()` cancellation; wired cooperative cancellation through `persistently`/`answerTo`,
