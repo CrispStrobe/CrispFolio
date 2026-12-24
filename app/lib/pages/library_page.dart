@@ -1,5 +1,6 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/notices.dart';
@@ -30,7 +31,9 @@ class LibraryPage extends StatelessWidget {
     ];
     final offered = [
       for (final e in catalogue)
-        if (!shelf.has(e.info().id)) e,
+        if (!shelf.has(e.info().id) &&
+            {'de', 'en', ...shelf.readers}.contains(explainsIn(e.info())))
+          e,
     ];
     return PageFrame(
       title: 'CrispFolio',

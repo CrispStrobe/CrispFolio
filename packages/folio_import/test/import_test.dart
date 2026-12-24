@@ -265,6 +265,44 @@ void main() {
     expect(p.passageText(1), 'על\u05BEכן\u05C3');
   });
 
+  test('the report on the Hebrew text says what was preferred and why', () {
+    const report =
+        '<HOTTP_Entries><HOTTP_Entry Id="1"><References><Reference>00301600100022</Reference>'
+        '<Reference>00301600200024</Reference></References><Remark />'
+        '<Suggestion>when they approached</Suggestion><SuggestionFR>en s’approchant</SuggestionFR>'
+        '<Alternatives><Alternative><Source>בקרבתם</Source><Rating>A</Rating><Versions><Version>'
+        '<Text>RSV</Text><Content>when they drew near</Content></Version></Versions><Factors />'
+        '<Literal>when they approached</Literal><LiteralFR>lorsqu’ils s’approchèrent</LiteralFR>'
+        '</Alternative><Alternative><Source>[בהקריבם]</Source><Rating /><Versions />'
+        '<Factors><Factor>5</Factor></Factors><Literal>when they brought</Literal></Alternative>'
+        '</Alternatives></HOTTP_Entry><HOTTP_Entry Id="2"><References /></HOTTP_Entry></HOTTP_Entries>';
+    final english = importHottp(report, info('en'));
+    final p = Pack.open(english.pack.build());
+    expect(english.warnings.values, [1]);
+    expect(p.refs[0], 'LEV.16.1-LEV.16.2');
+    expect(
+      p.passageText(0),
+      'The Hebrew text\nבקרבתם – A\n"when they approached"; RSV: when they drew near\n'
+      '[בהקריבם]\n"when they brought"\nReasons: made like a parallel passage\n'
+      'Suggested translation: when they approached',
+    );
+    final french = Pack.open(importHottp(report, info('fr')).pack.build());
+    expect(french.passageText(0), contains('Causes: assimilé à un passage parallèle'));
+  });
+
+  test('parallel passages are listed at each of their verses', () {
+    final r = importParallels(
+      '<Passages><Passage><Verse HEB="0">GEN 2:24</Verse><Verse GRK="0">MRK 10:7-8</Verse>'
+      '<Verse GRK="0">MAT 19:5</Verse></Passage><Passage><Verse>GEN 2:24</Verse>'
+      '<Verse>EPH 5:31</Verse></Passage></Passages>',
+      info('en'),
+    );
+    final p = Pack.open(r.pack.build());
+    expect(p.refs[0], 'GEN.2.24');
+    expect(p.passageText(0), 'Parallel passages\nMatthew 19:5\nMark 10:7–8\nEphesians 5:31');
+    expect(p.passageCount, 4);
+  });
+
   test('the SBL apparatus stands with the words it is about', () {
     final r = importMacula([
       'ref\ttext\tafter',
@@ -280,7 +318,7 @@ void main() {
       'ΚΑΤΑ ΜΑΡΚΟΝ\n\nMark 8:36\n'
           '36\u00A0κερδῆσαι … ὅλον WH NA28 ] τίς; Treg; ἐὰν κερδήσῃ ⟦RP⟧ \n'
           '• ⸀καὶ WH ] + τὴν Treg \n• τὸν Treg ] – RP\n• τὸν τί WH ] τὸ τί RP\n'
-          '• ἄλλος WH ] – RP\n\nMark 9:44\n44 α WH ] β RP',
+          '• ἄλλος WH ] – RP\n• κόσμον WH ] + υἱοῦ θεοῦ Treg; υἱοῦ τοῦ θεοῦ RP\n\nMark 9:44\n44 α WH ] β RP',
     ]);
     final found = [
       for (final a in Pack.open(r.pack.build()).annotations)
@@ -298,6 +336,9 @@ void main() {
       '5-7 τὸ τί (RP)',
       '0-0 ἄλλος (WH)',
       '0-0 – (RP)',
+      '2-3 κόσμον (WH)',
+      '2-3 κόσμον υἱοῦ θεοῦ (Treg)',
+      '2-3 κόσμον υἱοῦ τοῦ θεοῦ (RP)',
     ]);
     expect(r.warnings.length, 2);
   });

@@ -178,7 +178,7 @@ final List<Command> commands = [
         '${p['ref']}  ${p['text']}',
         for (final a in _list(p, 'annotations'))
           '    [${a['type']}] ${a['on'] == null ? '' : '${a['on']}: '}'
-              '${(a['data'] as Map).values.join(' · ')}',
+              '${_remark(a['data'] as Map)}',
       ],
       if (r['more'] != null) '… ${r['more']} more',
       _credit(r),
@@ -461,7 +461,7 @@ final List<Command> commands = [
     'Adds to a Greek New Testament or Hebrew Bible what each word means at its place, and its '
         'semantic domain, from the installed UBS dictionary. Then sense: and domain: can be '
         'searched, such as domain:trust or domain:speak,_talk.',
-    const [_text],
+    const [_text, Param('for', 'Language of the meanings: en, fr, es or pt', fallback: 'en')],
     _meanings,
     (r) =>
         '${r['known']} of ${r['words']} words of ${r['text']} have a meaning now, from ${r['from']}',
@@ -599,3 +599,8 @@ Json _source(PackInfo info) => {
   'licence': info.licence.id,
   'attribution': info.attribution,
 };
+
+/// What a remark says. `shown` only tells that the text itself reads so.
+String _remark(Map<Object?, Object?> data) => [
+  for (final MapEntry(:key, :value) in data.entries) key == 'shown' ? 'in the text' : value,
+].join(' · ');

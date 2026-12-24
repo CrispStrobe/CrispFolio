@@ -44,6 +44,10 @@ void main() {
     expect(ids(hebrew, AidKind.dictionary), containsAll(['wikt-he', 'wikt-arc']));
     expect(ids(hebrew, AidKind.dictionary), isNot(contains('ubs-hebrew')));
     expect(ids(hebrew, AidKind.meanings), ['ubs-hebrew']);
+    expect(ids(hebrew, AidKind.meanings, ['fr', 'en']), ['ubs-hebrew-fr']);
+    expect(ids(hebrew, AidKind.dictionary, ['fr', 'en']), isNot(contains(startsWith('ubs-'))));
+    expect(ids(_info('grc'), AidKind.dictionary, ['fr', 'en']).first, 'ubs-greek-fr');
+    expect(ids(_info('grc'), AidKind.dictionary), isNot(contains('ubs-greek-fr')));
     expect(ids(_info('de'), AidKind.dictionary), containsAll(['wikt-de', 'odenet']));
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
     expect(ids(_info('fa'), AidKind.dictionary), ['wikt-fa']);

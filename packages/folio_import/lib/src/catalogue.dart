@@ -364,30 +364,34 @@ final List<CatalogueEntry> catalogue = [
     'grc',
     'TFLSJ  0-5624 - Translators Formatted full LSJ Bible lexicon - STEPBible.org CC BY.txt',
   ),
-  _ubs(
-    17,
-    'ubs-greek',
-    'UBS Dictionary of the Greek New Testament',
-    'Meanings and semantic domains after Louw and Nida, with every place',
-    'grc',
-    'UBS Dictionary of New Testament Greek, © United Bible Societies, 2023. Adapted from Semantic '
-        'Dictionary of Biblical Greek, © United Bible Societies 2018-2023, which is adapted from '
-        'Greek-English Lexicon of the New Testament: Based on Semantic Domains, eds. J. P. Louw, '
-        'Eugene Albert Nida, © United Bible Societies 1988, 1989. CC BY-SA 4.0',
-    'greek/JSON/UBSGreekNTDic-v1.1-en.JSON',
-    'greek/JSON/UBSGreekNTDicLexicalDomains-v1.1-en.JSON',
-  ),
-  _ubs(
-    26,
-    'ubs-hebrew',
-    'UBS Dictionary of Biblical Hebrew',
-    'Meanings and semantic domains, with every place',
-    'hbo',
-    'UBS Dictionary of Biblical Hebrew © United Bible Societies, 2026. Adapted from Semantic '
-        'Dictionary of Biblical Hebrew © 2000-2026 United Bible Societies. CC BY-SA 4.0',
-    'hebrew/JSON/UBSHebrewDic-v0.9.4-en.JSON',
-    'hebrew/JSON/UBSHebrewDicLexicalDomains-v0.9.4-en.JSON',
-  ),
+  for (final language in ubsLanguages.keys) ...[
+    _ubs(
+      17,
+      'ubs-greek',
+      'UBS Dictionary of the Greek New Testament',
+      'Meanings and semantic domains after Louw and Nida, with every place',
+      'grc',
+      'UBS Dictionary of New Testament Greek, © United Bible Societies, 2023. Adapted from Semantic '
+          'Dictionary of Biblical Greek, © United Bible Societies 2018-2023, which is adapted from '
+          'Greek-English Lexicon of the New Testament: Based on Semantic Domains, eds. J. P. Louw, '
+          'Eugene Albert Nida, © United Bible Societies 1988, 1989. CC BY-SA 4.0',
+      'greek/JSON/UBSGreekNTDic-v1.1',
+      'greek/JSON/UBSGreekNTDicLexicalDomains-v1.1',
+      language,
+    ),
+    _ubs(
+      26,
+      'ubs-hebrew',
+      'UBS Dictionary of Biblical Hebrew',
+      'Meanings and semantic domains, with every place',
+      'hbo',
+      'UBS Dictionary of Biblical Hebrew © United Bible Societies, 2026. Adapted from Semantic '
+          'Dictionary of Biblical Hebrew © 2000-2026 United Bible Societies. CC BY-SA 4.0',
+      'hebrew/JSON/UBSHebrewDic-v0.9.4',
+      'hebrew/JSON/UBSHebrewDicLexicalDomains-v0.9.4',
+      language,
+    ),
+  ],
   _wiktionary(5, 'wikt-grc', 'grc', 'Ancient Greek'),
   _wiktionary(1, 'wikt-grc-de', 'grc', 'Ancient Greek', german: true),
   _wiktionary(9, 'wikt-la', 'la', 'Latin'),
@@ -465,6 +469,25 @@ final List<CatalogueEntry> catalogue = [
     ),
     (info, fetch) =>
         _aquifer(info, fetch, 'AquiferOpenStudyNotes', [for (var i = 1; i <= 66; i++) _two(i)]),
+  ),
+  _hottp('en'),
+  _hottp('fr'),
+  CatalogueEntry(
+    1,
+    () => PackInfo(
+      id: 'parallel-passages',
+      title: 'Parallel passages of the Bible',
+      edition: 'Parallel accounts and quotations in both Testaments, from Paratext',
+      language: 'en',
+      licence: Licence.parse('CC-BY-SA-4.0'),
+      attribution: 'UBS Parallel Passage Database © 2023 United Bible Societies. CC BY-SA 4.0',
+      source: 'https://github.com/ubsicap/ubs-open-license',
+      references: 'commentary',
+    ),
+    (info, fetch) async => importParallels(
+      await fetch(raw('$_ubsFiles/parallel passages/ParallelPassages.xml')),
+      info,
+    ),
   ),
   CatalogueEntry(
     7,
@@ -794,6 +817,36 @@ CatalogueEntry _wiktionary(
   ),
 );
 
+/// The languages in which the United Bible Societies explain words. The
+/// dictionary in English has the plain id, the others end in `-fr` and so on.
+const ubsLanguages = {'en': 'English', 'fr': 'French', 'es': 'Spanish', 'pt': 'Portuguese'};
+
+const _ubsFiles = 'ubsicap/ubs-open-license/cead258c2b143966d9890bbe8e38d375b5fff6a7';
+
+CatalogueEntry _hottp(String language) => CatalogueEntry(
+  9,
+  () => PackInfo(
+    id: language == 'en' ? 'hottp' : 'hottp-$language',
+    title: language == 'en'
+        ? 'Hebrew Old Testament Text Project'
+        : 'Hebrew Old Testament Text Project, in French',
+    edition: 'Preliminary and Interim Report: 4,515 places where the Hebrew text is in doubt',
+    language: language,
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Preliminary and Interim Report on the Hebrew Old Testament Text Project © United Bible '
+        'Societies 1973-1980, 2003-2023. CC BY-SA 4.0',
+    source: 'https://github.com/ubsicap/ubs-open-license',
+    references: 'commentary',
+    notes: const [
+      'The letters say how likely the committee thought its reading: A very high probability, '
+          'B some doubt, C considerable doubt, D highly uncertain.',
+      'Square brackets: no Hebrew witness has this reading, it was inferred.',
+    ],
+  ),
+  (info, fetch) async => importHottp(await fetch(raw('$_ubsFiles/HOTTP/HOTTP.XML')), info),
+);
+
 CatalogueEntry _ubs(
   int megabytes,
   String id,
@@ -803,11 +856,12 @@ CatalogueEntry _ubs(
   String attribution,
   String entries,
   String domains,
+  String explainedIn,
 ) => CatalogueEntry(
   megabytes,
   () => PackInfo(
-    id: id,
-    title: title,
+    id: explainedIn == 'en' ? id : '$id-$explainedIn',
+    title: explainedIn == 'en' ? title : '$title, in ${ubsLanguages[explainedIn]}',
     edition: edition,
     language: language,
     licence: Licence.parse('CC-BY-SA-4.0'),
@@ -816,8 +870,12 @@ CatalogueEntry _ubs(
     references: 'lexicon',
   ),
   (info, fetch) async {
-    const base = 'ubsicap/ubs-open-license/main/dictionaries';
-    return importUbs(await fetch(raw('$base/$entries')), await fetch(raw('$base/$domains')), info);
+    const base = '$_ubsFiles/dictionaries';
+    return importUbs(
+      await fetch(raw('$base/$entries-$explainedIn.JSON')),
+      await fetch(raw('$base/$domains-$explainedIn.JSON')),
+      info,
+    );
   },
 );
 

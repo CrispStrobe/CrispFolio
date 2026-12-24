@@ -72,6 +72,7 @@ const readerLanguages = {
   'fr': 'French',
   'es': 'Spanish',
   'it': 'Italian',
+  'pt': 'Portuguese',
   'nl': 'Dutch',
 };
 
@@ -513,7 +514,8 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   Future<void> addMeanings(String id) => _adding(id, AidKind.meanings, () => _addMeanings(id));
 
   Future<void> _addMeanings(String id) async {
-    final entry = meaningsFor(packs.firstWhere((p) => p.id == id))!, dictionary = entry.info().id;
+    final text = packs.firstWhere((p) => p.id == id);
+    final entry = meaningsFor(text, readers: readers)!, dictionary = entry.info().id;
     if (!has(dictionary)) await install(entry);
     final bytes = await _addTo((
       add: build.Addition.meanings,

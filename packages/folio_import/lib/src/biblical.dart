@@ -371,7 +371,11 @@ void addSblApparatus(ImportResult result, Iterable<String> files) {
         final (words, witnesses) = _reading(other);
         pack.annotations.add(
           Annotation('reading', start, end, {
-            'text': words.startsWith('+ ') ? '$lemma ${words.substring(2)}' : words,
+            'text': words.startsWith('+ ')
+                ? '$lemma ${words.substring(2)}'
+                : _addsToo.contains(words)
+                ? '$lemma $words'
+                : words,
             if (witnesses.isNotEmpty) 'wit': witnesses,
           }),
         );
@@ -379,6 +383,10 @@ void addSblApparatus(ImportResult result, Iterable<String> files) {
     }
   }
 }
+
+/// Readings that follow one with a plus and add something as well, though they
+/// have no plus of their own: in Mark 1:1 and 1:40 and in Hebrews 9:19.
+const _addsToo = {'υἱοῦ τοῦ θεοῦ', 'αὐτὸν καὶ', 'καὶ τράγων'};
 
 const _edition = r'⟦?(?:WH|Treg|NA2[78]|RP|NIV|TR|SBL|Holmes|Greeven)(?:marg|app)?⟧?(?!\w)';
 final _editions = RegExp('((?:\\s+$_edition)+)\\.?\\s*\$', caseSensitive: false);

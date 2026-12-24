@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
+import 'package:xml/xml.dart';
 
 import 'report.dart';
 
@@ -92,6 +93,138 @@ ImportResult importUbs(String entries, String domains, PackInfo info) {
   }
   return result;
 }
+
+/// Reads the report of the Hebrew Old Testament Text Project: for each place
+/// in doubt the readings, which one a committee of the United Bible Societies
+/// preferred and how sure it was, and why others came up. [info] says whether
+/// in English or French.
+ImportResult importHottp(String source, PackInfo info) {
+  final result = ImportResult(PackBuilder(info)), french = info.language == 'fr';
+  final reasons = french ? _facteurs : _factors;
+  for (final e in XmlDocument.parse(_plain(source)).findAllElements('HOTTP_Entry')) {
+    String text(XmlElement e, String name) =>
+        e.getElement(name)?.innerText.trim().replaceAll(RegExp(r'\s+'), ' ') ?? '';
+    final verses = [
+      for (final r in e.findAllElements('Reference'))
+        if (int.tryParse(r.innerText.padRight(9).substring(0, 9)) case final code?) ?verseRef(code),
+    ];
+    if (verses.isEmpty) {
+      result.warn('entry without a verse left out');
+      continue;
+    }
+    final lines = [
+      for (final a in e.findAllElements('Alternative'))
+        [
+          [
+            text(a, 'Source'),
+            if (text(a, 'Rating') case final rating when rating.isNotEmpty)
+              '– ${rating[0].toUpperCase()}${rating.substring(1)}',
+          ].join(' '),
+          [
+            if (text(a, french ? 'LiteralFR' : 'Literal') case final literal
+                when literal.isNotEmpty)
+              '"$literal"',
+            for (final v in a.findAllElements('Version'))
+              if (text(v, 'Content').isNotEmpty) '${text(v, 'Text')}: ${text(v, 'Content')}',
+          ].join('; '),
+          if ([
+                for (final f in a.findAllElements('Factor'))
+                  reasons[f.innerText.trim()] ?? f.innerText,
+              ]
+              case final why when why.isNotEmpty)
+            '${french ? 'Causes' : 'Reasons'}: ${why.join(', ')}',
+        ].where((l) => l.isNotEmpty).join('\n'),
+      if (text(e, french ? 'SuggestionFR' : 'Suggestion') case final advice when advice.isNotEmpty)
+        '${french ? 'Traduction proposée' : 'Suggested translation'}: $advice',
+      text(e, french ? 'Remark-FR' : 'Remark'),
+    ];
+    _note(
+      result.pack,
+      verses.first == verses.last ? verses.first : '${verses.first}-${verses.last}',
+      french ? 'Le texte hébreu' : 'The Hebrew text',
+      lines.where((l) => l.isNotEmpty).join('\n'),
+    );
+  }
+  return result;
+}
+
+/// Reads the database of parallel passages: for each verse the places that
+/// tell or quote the same.
+ImportResult importParallels(String source, PackInfo info) {
+  final result = ImportResult(PackBuilder(info));
+  final others = <String, Set<String>>{};
+  for (final p in XmlDocument.parse(_plain(source)).findAllElements('Passage')) {
+    final refs = <String>[];
+    for (final v in p.findElements('Verse')) {
+      final m = RegExp(r'^(\w{3}) (\d+):(\d+)(?:-(\d+))?').firstMatch(v.innerText.trim());
+      if (m == null) {
+        result.warn('place that is not a verse left out');
+        continue;
+      }
+      final from = '${m[1]}.${m[2]}.${m[3]}';
+      refs.add(m[4] == null ? from : '$from-${m[1]}.${m[2]}.${m[4]}');
+    }
+    for (final ref in refs) {
+      (others[ref] ??= {}).addAll(refs.where((r) => r != ref));
+    }
+  }
+  int order(String ref) => verseCode(ref.split('-').first) ?? 0;
+  for (final ref in others.keys.toList()..sort((a, b) => order(a).compareTo(order(b)))) {
+    final places = others[ref]!.toList()..sort((a, b) => order(a).compareTo(order(b)));
+    if (places.isEmpty) continue;
+    _note(
+      result.pack,
+      ref,
+      'Parallel passages',
+      [for (final p in places) displayRef(p, 'bible')].join('\n'),
+    );
+  }
+  return result;
+}
+
+void _note(PackBuilder pack, String ref, String title, String text) {
+  pack.passage(ref);
+  pack.token(title, after: '\n', layers: {'lemma': title});
+  for (final m in RegExp(r'(\S+)(\s*)').allMatches(text)) {
+    pack.token(m[1]!, after: m[2]!.contains('\n') ? '\n' : m[2]!);
+  }
+}
+
+/// The factors in the decisions of the committee, by their numbers.
+const _factors = {
+  '1': 'in one tradition only',
+  '2': 'in several traditions that follow one interpretation',
+  '3': 'several forms that go back to one earlier form',
+  '4': 'made easier',
+  '5': 'made like a parallel passage',
+  '6': 'adjusted in translating',
+  '7': 'changed to interpret',
+  '8': 'grammar or word no longer understood',
+  '9': 'history no longer understood',
+  '10': 'something left out by mistake',
+  '11': 'something written twice by mistake',
+  '12': 'other error of a scribe',
+  '13': 'two readings joined',
+  '14': 'conjecture',
+  '15': 'text that cannot be explained',
+};
+const _facteurs = {
+  '1': 'dans une seule tradition',
+  '2': 'dans plusieurs traditions qui suivent une même interprétation',
+  '3': 'plusieurs formes issues d’une forme plus ancienne',
+  '4': 'texte simplifié',
+  '5': 'assimilé à un passage parallèle',
+  '6': 'adapté en traduisant',
+  '7': 'modifié pour interpréter',
+  '8': 'langue mal comprise',
+  '9': 'histoire mal comprise',
+  '10': 'omission accidentelle',
+  '11': 'répétition accidentelle',
+  '12': 'autre erreur de scribe',
+  '13': 'deux leçons réunies',
+  '14': 'conjecture',
+  '15': 'texte inexplicable',
+};
 
 String _plain(String file) => file.startsWith('\uFEFF') ? file.substring(1) : file;
 

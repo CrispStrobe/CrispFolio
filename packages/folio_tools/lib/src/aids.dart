@@ -70,15 +70,19 @@ List<Aid> aidsFor(
   final language = _main(text.language);
   // It is offered for the meanings, and is a dictionary as well.
   final places = meaningsFor(text)?.info().id;
-  bool german(PackInfo d) => d.title.contains('with German') || d.language == 'de';
   final dictionaries = [
     for (final e in catalogue)
       if (e.info() case final i
-          when i.references == 'lexicon' && i.id != places && servesLanguage(i.language, language))
+          when i.references == 'lexicon' &&
+              servesLanguage(i.language, language) &&
+              (places == null || !i.id.startsWith(places)) &&
+              (const {'de', 'en'}.contains(explainsIn(i)) || readers.contains(explainsIn(i))))
         (entry: e, info: i),
   ];
-  if (readers.first == 'de') {
-    dictionaries.sort((a, b) => (german(b.info) ? 1 : 0) - (german(a.info) ? 1 : 0));
+  // The rest keeps the order of the catalogue, with the best first.
+  if (readers.first != 'en') {
+    bool first(PackInfo d) => explainsIn(d) == readers.first;
+    dictionaries.sort((a, b) => (first(b.info) ? 1 : 0) - (first(a.info) ? 1 : 0));
   }
   bool fitsHere(LocalModel m) => canHold?.call(m) ?? true;
   final machines = [
@@ -96,7 +100,8 @@ List<Aid> aidsFor(
     for (final m in analysisFor(text))
       if (fitsHere(m)) Aid._(AidKind.analysis, model: m),
     if (formsFor(text) case final forms?) Aid._(AidKind.words, entry: forms),
-    if (meaningsFor(text) case final entry?) Aid._(AidKind.meanings, entry: entry),
+    if (meaningsFor(text, readers: readers) case final entry?)
+      Aid._(AidKind.meanings, entry: entry),
     if (text.references == 'bible')
       for (final reader in readers)
         if (reader != language)

@@ -135,7 +135,8 @@ class _PassageDetailsState extends State<_PassageDetails> {
                 ),
                 const SizedBox(height: 14),
               ],
-              if (notes.isNotEmpty) Credit(notes.first['attribution'] as String),
+              for (final credit in {for (final n in notes) n['attribution'] as String})
+                Credit(credit),
             ],
           ),
         ),

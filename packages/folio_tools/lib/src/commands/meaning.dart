@@ -196,7 +196,7 @@ Future<Json> _analyse(Library library, Json a) async {
 Future<Json> _meanings(Library library, Json a) async {
   if (library is! WritableLibrary) throw UserError('This library cannot be changed');
   final pack = await library.open(a['text'] as String), info = pack.info;
-  final entry = meaningsFor(info);
+  final entry = meaningsFor(info, readers: [a['for'] as String]);
   if (entry == null) {
     throw UserError('Meanings by place exist for the Greek New Testament and the Hebrew Bible');
   }
