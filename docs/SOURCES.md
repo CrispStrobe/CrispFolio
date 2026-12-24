@@ -115,6 +115,31 @@ Checked in December 2026, not in the catalogue yet.
 
 | Source | Licence | What it would bring |
 |---|---|---|
+| SCTA, `scta/scta-corpus` 2026.10 | CC BY-NC-SA 4.0 | 391 texts, 1.4 GB. The LombardPress Reader lists 341 works on 2026-12-24: 214 marked download:true (205 of them also in the 2026.10 HF corpus, 9 more available from the API) and 127 marked download:false, which are left out. Summa Halensis, Henry of Ghent, Bonaventure’s Sentences commentary, Albert, Wodeham, Anselm, Aquinas and many scholastics. Older files can carry their original notice: the Summa Halensis XML says CC BY-NC-ND 3.0, which must be settled before redistribution. The corpus text columns are normalised without punctuation; the SCTA API XML keeps punctuation and the paragraph ids. Implemented as the separate downloadable `scta` collection with 213 works (snapshot in `tool/scta_works.json`), fetched from the SCTA corpus API; Summa Halensis is held back. Kept out of the public-domain aggregation and never in the app binary |
+| Bonaventure | Public domain for the editions below; SCTA CC BY-NC-SA 4.0 | SCTA has only the Sentences commentary. Cleared and aggregated from Archive.org: Quaracchi *Opera omnia* vols I–X in 11 files (1882–1902; corporate editors); *Tria opuscula* (1911); *Opuscula duo* (1861, ed. Karl Joseph von Hefele 1809–1893); French Berthaumier *Œuvres spirituelles* vols 1–3 and 5–6 (translator Louis Berthaumier 1819–1870; vol. 4 is not digitised; `…bert4` is a duplicate of vol. 1 and `…berts1` is a 1868 reissue of vol. 1); German *Der Lebensbaum* 1888 (anonymous translator, second edition), *Geistesübungen* 1903 (tr. Thomas Villanova Gerster 1869–1940), *Die Betrachtungen über das Leben Christi* 1896 (tr. Johann Jakob Hansen 1840–1924; Pseudo-Bonaventure, *Meditationes vitae Christi*); English *The Psalter of the Blessed Virgin Mary* 1852 (tr. John Cumming 1807–1881; traditional attribution) and *The Life of Christ* 1881 (tr. W. H. Hutchings 1835–1912; Pseudo-Bonaventure). Held back: *Seraphische Theologie* 1854 (compilers Célestin Alix and Acc. Alix, death dates unknown); *Holiness of Life* 1928 (tr. Laurence Costello 1870–1909, but editor Fr. Wilfrid b. 1877, death unknown); *The Life of Saint Francis* 1904 (tr. Emma Gurney Salter 1865–1967, EU/UK copyright to 2038); *The Mirrour of the Blessed Lyf* 1908 (ed. Lawrence F. Powell 1881–1975, EU/UK editorial copyright to 2046; Pseudo-Bonaventure); *Mystisches Leben* 1869 (derivative paraphrase with unverified adapter). No public-domain English *Itinerarium* found |
+| Bibliothek der Kirchenväter, bkv.unifr.ch | No formal licence; the site says the texts are no longer under copyright and may be used freely with a source note | Mostly patristic, in German with some French and English. Per-item audit: cleared and mirrored as EPUB→text: German Benedict (tr. Pius Bihlmeyer 1876–1931, 1914) and French Jacobus de Voragine (tr. J.-B. M. Roze 1810–1899, 1902). Cleared but not mirrored yet: German Aquinas *Summa* (tr. Ceslaus Maria Schneider 1840–1908, 1886–92) and Latin Leonine *Summa* (1888), because BKV serves these huge versions only as division HTML, not a bulk file. Held back: German John of Damascus 1923 (tr. Dionys Steinhofer, death date unknown); German Boethius 1932 (tr. Eberhard Gothein 1853–1923; US copyright until 2028). The site statement is not a per-file licence; keep the BKV attribution header |
+| Project Gutenberg | US public domain; the Project Gutenberg licence and trademark apply to their files | Cleared and mirrored: English Aquinas *Summa theologica* parts I, I-II, II-II and III (Fathers of the English Dominican Province, corporate/anonymous translation, 1911–25); Boethius (tr. H. F. Stewart 1863–1948 and E. K. Rand 1871–1945, 1918; tr. H. R. James 1862–1931, 1897; Chaucer/Morris 1868); Bernard, *Life of St Malachy* (tr./ed. H. J. Lawlor 1860–1938, 1920); à Kempis (tr. William Benham 1831–1910; tr. Richard Challoner 1691–1781; French tr. Lamennais 1782–1854, 1859 edition); Julian of Norwich (ed. Grace Warrack 1855–1932, 1901). PG e-texts are kept verbatim with their PG licence header/footer. PG 21152 (*On Loving God*) is audio only, no text. Check local copyright before use; no whole-corpus assumption |
+
+SCTA’s corpus is the right place for the scholastics, but it should be added as downloadable packs, not
+bundled: its current licence is CC BY-NC-SA 4.0 and some legacy headers are more restrictive. Bonaventure
+needs a separate multilingual set from public-domain editions (SCTA only covers the Sentences commentary).
+BKV and Project Gutenberg are useful secondary sources after per-text checks, not wholesale open corpora.
+
+### Cleared-source aggregation
+
+Each item’s edition date, translator/editor death date, evidence links, copyright assessment and verdict is
+recorded per item in `tool/hf_clearance.json` (47 audited entries: 37 mirrored, 2 cleared but not yet mirrored,
+4 pending and 4 excluded, including SCTA). `tool/aggregate_hf.py` verifies source SHA-256 hashes, writes the
+mirrored texts, copies the full audit to `audit/clearance.json`, writes `manifest.jsonl` with per-file rights
+and provenance, and generates the dataset card. A local build was verified on 2026-12-24: 37 files, about
+78 MB; the target is [`cstr/crispfolio-sources`](https://huggingface.co/datasets/cstr/crispfolio-sources),
+published on 2026-12-24 (commit `732e6ee`), and the output path can be pointed at
+`/Volumes/PortableSSD/CrispFolio/…`. Rebuild and push with `python3 tool/aggregate_hf.py --push`. The mirrored files are raw source texts (Archive.org OCR,
+PG e-text, BKV EPUB text) and vary in OCR quality; pseudo-Bonaventuran works are labelled in the audit.
+The app exposes them through the `bonaventure` collection (24 works, including SCTA’s Sentences
+commentary) and the separate `scta` collection (213 works). A build with
+`--dart-define=FOLIO_STORE_BUILD=true` omits every CC BY-NC or share-alike pack from the catalogue,
+collections and reading aids.
 
 Not cleared or not open: Open Greek Corpus (81.9M tokens, layer licences to check),
 MorphGNT (mixed), STEP Bible datasets (individual licences), Quranic Arabic Corpus (GPL),

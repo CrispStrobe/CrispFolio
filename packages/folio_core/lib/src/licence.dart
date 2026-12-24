@@ -11,6 +11,11 @@ enum Distribution {
   live,
 }
 
+/// Whether this build is for a store that must not offer packs under
+/// non-commercial or share-alike licences. Set at build time with
+/// `--dart-define=FOLIO_STORE_BUILD=true`.
+const bool storeBuild = bool.fromEnvironment('FOLIO_STORE_BUILD');
+
 /// The licence of a text, dictionary or annotation layer.
 class Licence {
   const Licence(this.id, this.distribution, {this.shareAlike = false, this.nonCommercial = false});
@@ -27,6 +32,10 @@ class Licence {
   final Distribution distribution;
   final bool shareAlike;
   final bool nonCommercial;
+
+  /// Whether a store build may offer this pack: public-domain, attribution or
+  /// permissive licences only, never non-commercial or share-alike terms.
+  bool get storeSafe => !nonCommercial && !shareAlike;
 
   /// Every licence that has been reviewed.
   static const known = [

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -57,10 +58,20 @@ class _CollectionsPageState extends State<CollectionsPage> {
   Timer? _pause;
   String _query = '';
 
-  Future<_Listed> _load() async => [
-    for (final c in widget.collection == null ? collectionsHere : [widget.collection!])
-      (c, await worksOf(c)),
-  ];
+  Future<_Listed> _load() async {
+    final out = <(Collection, List<Work>)>[];
+    for (final c in widget.collection == null ? collectionsHere : [widget.collection!]) {
+      var works = await worksOf(c);
+      if (storeBuild) {
+        works = [
+          for (final w in works)
+            if (c.entry(w).info().licence.storeSafe) w,
+        ];
+      }
+      if (works.isNotEmpty) out.add((c, works));
+    }
+    return out;
+  }
 
   @override
   void dispose() {

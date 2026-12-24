@@ -1,5 +1,6 @@
 // Made by tool/generate_works.py. Do not change by hand.
 
+import 'bonaventure.g.dart' as bonaventure;
 import 'coptic.g.dart' as coptic;
 import 'csel.g.dart' as csel;
 import 'dfhg.g.dart' as dfhg;
@@ -16,6 +17,7 @@ import 'patrologia_graeca.g.dart' as patrologia_graeca;
 import 'patrologia_latina.g.dart' as patrologia_latina;
 import 'perseus_greek.g.dart' as perseus_greek;
 import 'perseus_latin.g.dart' as perseus_latin;
+import 'scta.g.dart' as scta;
 import 'sefaria.g.dart' as sefaria;
 import 'syriac.g.dart' as syriac;
 
@@ -39,5 +41,7 @@ String rowsOf(String collection) => switch (collection) {
   'syriac' => syriac.rows,
   'coptic' => coptic.rows,
   'sefaria' => sefaria.rows,
+  'bonaventure' => bonaventure.rows,
+  'scta' => scta.rows,
   _ => '',
 };

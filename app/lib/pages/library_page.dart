@@ -33,6 +33,7 @@ class LibraryPage extends StatelessWidget {
     final offered = [
       for (final e in catalogue)
         if (!shelf.has(e.info().id) &&
+            (!storeBuild || e.info().licence.storeSafe) &&
             {'de', 'en', ...shelf.readers}.contains(explainsIn(e.info())))
           e,
     ];

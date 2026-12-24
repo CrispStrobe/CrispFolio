@@ -1,0 +1,217 @@
+// Made by tool/generate_works.py. Do not change by hand.
+
+const rows = r'''
+scta.ghyaf3	la	3403	Adam Wodeham	Abbreviatio	SCTA reading text	GHYaf3
+scta.aw98wa	la	6705	Adam Wodeham	Ordinatio	SCTA reading text	aw98wa
+scta.wodehamlectura	la	77	Adam Wodeham	Lectura Secunda	SCTA reading text	wodehamlectura
+scta.almn78	la	9773	Albert the Great	Summa Theologica	SCTA reading text	Almn78
+scta.alalal	la	15914	Albert the Great	Commentarius in Libros Sententiarum	SCTA reading text	alalal
+scta.albertusdeanima	la	1513	Albert the Great	De Anima	SCTA reading text	albertusdeanima
+scta.qda	la	26	Albertus De Saxonia	Quaestiones in libros De anima	SCTA reading text	qda
+scta.at8va9	la	4076	Alphonso Vargas of Toledo	Commentarius in libros sententiarum	SCTA reading text	at8va9
+scta.vargasdeanima	la	9	Alphonso Vargas of Toledo	Alphonsus Toletanus Vargas De Anima Commentary	SCTA reading text	vargasdeanima
+scta.yyy8uu	la	11903	Amandus Polanus von Polansdorf	Syntagma Theologiae Christianae	SCTA reading text	yyy8Uu
+scta.d78nca	la	6215	Andreas de Novo Castro	Commentarius in Libros Sententiarum	SCTA reading text	D78nca
+scta.cnyt3a	la	114	Anonymous	In libros Sententiarum	SCTA reading text	Cnyt3a
+scta.mnvhfy	la	3	Anonymous	Orationes	SCTA reading text	mnvhfy
+scta.aqaa4a	la	70	Anselm	De grammatico	SCTA reading text	aQaa4a
+scta.anselmmonologion	la	223	Anselm	Monologion	SCTA reading text	anselmmonologion
+scta.glossaordinariamarginalia	la	31	Anselm of Laon	Glossa ordinaria	SCTA reading text	glossaordinariamarginalia
+scta.ans3av	la	1	Anselm of Lucca	Canonum Collectio Anselmiana, Libri I-IX	SCTA reading text	Ans3av
+scta.huy7yz	la	248	Antoine de Chandieu	Loci Theologici	SCTA reading text	Huy7yz
+scta.hicjds	la	10190	Antony Hickey	Commentarius in Quartum Librum Sententiarum Scoti	SCTA reading text	hicjds
+scta.arneth	la	606	Aristotle	N. Ethica	SCTA reading text	ArNeTH
+scta.aaaadc	la	315	Aristotle	De Caelo	SCTA reading text	aaaadc
+scta.aristotledeanima	la	223	Aristotle	De Anima	SCTA reading text	aristotledeanima
+scta.aristotledephysica	la	603	Aristotle	De Physica	SCTA reading text	aristotledephysica
+scta.aristotlemetaphysics	la	766	Aristotle	Metaphysics	SCTA reading text	aristotlemetaphysics
+scta.acnkop	la	7	Athanasius of Alexandria	Symbolum	SCTA reading text	acnkop
+scta.agcmfu	la	132	Augustine	Contra epistolam Manichaei quam vocant fundamenti	SCTA reading text	AgCMfu
+scta.aldx7s	la	367	Augustine	De libero arbitrio	SCTA reading text	aldx7s
+scta.augustine83quest	la	355	Augustine	Eighty-Three Different Questions	SCTA reading text	augustine83quest
+scta.augustineconfessiones	la	782	Augustine	Confessions	SCTA reading text	augustineconfessiones
+scta.augustinedecivitatedei	la	2815	Augustine	De civitate Dei	SCTA reading text	augustinedecivitatedei
+scta.augustinededoctrinachristiana	la	425	Augustine	De Doctrina Christiana	SCTA reading text	augustinededoctrinachristiana
+scta.augustinedetrinitate	la	1139	Augustine	De Trinitate	SCTA reading text	augustinedetrinitate
+scta.augustineenchiridion	la	210	Augustine	Enchiridion	SCTA reading text	augustineenchiridion
+scta.augustineretractionum	la	282	Augustine	Retractionum	SCTA reading text	augustineretractionum
+scta.bnh77h	la	71	Augustine	Quaestionum in heptateuchum	SCTA reading text	bnh77h
+scta.iuy75t	la	2582	Augustine	In Evangelium Ioannis Tractatus	SCTA reading text	iuy75t
+scta.n6mspi	la	363	Augustine	In epistolam Ioannis ad Parthos	SCTA reading text	n6MsPi
+scta.wn2gea	la	968	Augustine	De genesi ad litteram	SCTA reading text	wN2gEA
+scta.anconacommentary	la	35	Augustinus de Ancona	Commentarius in Libros Sententiarum	SCTA reading text	anconacommentary
+scta.cnag1q	la	2652	Averroes	In Physica	SCTA reading text	cnag1q
+scta.iu7r3b	la	978	Averroes	In De Anima	SCTA reading text	iu7r3b
+scta.juh67y	la	1788	Averroes	In De Caelo	SCTA reading text	juh67y
+scta.xch7dn	la	1832	Averroes	Commentarius in Metaphysica	SCTA reading text	xch7dn
+scta.faw3vv	la	8	Bartholomeus Brixiensis	Revised Glossa ordinaria Johannis Teutonici in Decretum	SCTA reading text	faw3vv
+scta.mastridisputationestheologicae	la	1	Bartolomeo Mastri	Disputationes theologicae	SCTA reading text	mastridisputationestheologicae
+scta.cy8th8	la	815	Bartolomé de las Casas	De thesauris	SCTA reading text	cy8th8
+scta.dc7aa7	la	637	Bartolomé de las Casas	Doce dudas	SCTA reading text	dc7aa7
+scta.guqs8x	la	1	Bartolomé de las Casas	De unico vocationis modo	SCTA reading text	guqs8x
+scta.la30px	la	46	Bartolomé de las Casas	Treinta proposiciones	SCTA reading text	la30px
+scta.lca8s8	la	1022	Bartolomé de las Casas	Apologia	SCTA reading text	lca8s8
+scta.ogytbr	es	228	Bartolomé de las Casas	Brevísima relación de la destrucción de las Indias	SCTA reading text	ogytbr
+scta.bplext	la	17	Bernard of Parma	Glossa ordinaria	SCTA reading text	bplext
+scta.bptdom	la	756	Bernardus de Parentis	Expositio officii missae	SCTA reading text	bptdom
+scta.hy7y6y	la	262	Boethius	Consolatio philosophiae	SCTA reading text	hy7y6y
+scta.bonaventurecommentary	la	18157	Bonaventure	Bonaventure Commentary	SCTA reading text	bonaventurecommentary
+scta.wef6td	la	864	Boniface VIII	Liber Sextus Decretalium	SCTA reading text	wef6td
+scta.kdhaws	la	359	Clement V	Constitutiones Clementinae	SCTA reading text	kdhaWs
+scta.ddbrugescommentary	la	3	Dionysius de Bruges	Dionysius de Bruges Commentary	SCTA reading text	ddbrugescommentary
+scta.oooo3o	la	3071	Dionysius de Montina	Commentarius in libros Sententiarum	SCTA reading text	oooo3o
+scta.dds8ng	la	1910	Domingo de Soto	De natura et gratia	SCTA reading text	dds8ng
+scta.dds99a	la	136	Domingo de Soto	Apologia ad Catharinum de certitudine gratiae	SCTA reading text	dds99a
+scta.ddsliv	la	8584	Domingo de Soto	Commentarii in quartum librum Sententiarum	SCTA reading text	ddsliv
+scta.dipc8h	la	34	Durand of Champagne	De informatione principum	SCTA reading text	dipc8h
+scta.jsnvu6	la	10595	Durandus of St. Pourcain	Commentarius in libros Sententiarum (Redactio C)	SCTA reading text	jsnvu6
+scta.cax7ya	la	931	Feofan Prokopovych	De processione Spiritus Sancti a solo Patre	SCTA reading text	cax7ya
+scta.szdada	la	13281	Fracisco Suárez	De Deo effectore creaturarum omnium	SCTA reading text	szdada
+scta.szdleg	la	8188	Fracisco Suárez	De legibus	SCTA reading text	szdleg
+scta.szduep	la	5711	Fracisco Suárez	De uno et primo	SCTA reading text	szduep
+scta.szovsr	la	29635	Fracisco Suárez	De virtute et statu religionis	SCTA reading text	szovsr
+scta.szstco	la	8199	Fracisco Suárez	De incarnatione	SCTA reading text	szstco
+scta.szthvi	la	5200	Fracisco Suárez	De virtutibus theologicis	SCTA reading text	szthvi
+scta.ferv7a	la	3466	Francesco Silvestri	Summa contra gentiles	SCTA reading text	ferv7a
+scta.frmq88	la	985	Francis of Meyronnes	Quodlibeta	SCTA reading text	FrMQ88
+scta.frms88	la	6293	Francis of Meyronnes	Commentarius in libros Sententiarum	SCTA reading text	FrMS88
+scta.mm30o9	la	9269	Franciscus Lychetus	Commentarius in Commentarium in Libros Sententiarum Scoti	SCTA reading text	mm30o9
+scta.turrettinusinstitutio	la	225	Franciscus Turrettinus	Institutio theologiae elencticiae	SCTA reading text	turrettinusinstitutio
+scta.ccc7yd	la	6145	Frederico Niccolo Gavardi	Theologia Ex Antiquata	SCTA reading text	ccc7yd
+scta.augch8	la	142	Fulgentius of Ruspe	De fide ad Petrum	SCTA reading text	AuGch8
+scta.gbs333	la	10685	Gabriel Biel	Commentarius in Libros Sententiarum	SCTA reading text	gbs333
+scta.tavaz1	la	10682	Gabriel Vazquez	Commentarius in summa theologiae	SCTA reading text	tavaz1
+scta.cbevvc	la	5	Geoffrey of Trani	Summa super titulis decretalium	SCTA reading text	CBevVC
+scta.gsx5ty	la	4204	Gerard of Siena	Commentarius in libros Sententiarum	SCTA reading text	gsX5tY
+scta.bhy6yh	la	1980	Geremia da Montagnone	Compendium moralium notabilium	SCTA reading text	bHY6yh
+scta.gi9qrr	la	16253	Giles of Rome	Commentarius in Libros Sententiarum	SCTA reading text	Gi9qrR
+scta.gilesromaquodlibeta	la	1	Giles of Rome	Quodlibeta	SCTA reading text	gilesromaquodlibeta
+scta.gvscgv	la	15	Giles of Viterbo	Commentarius in Libros Sententiarum	SCTA reading text	gvscgv
+scta.v27ab7	la	2811	Godfrey of Fontaines	Quodlibeta	SCTA reading text	v27ab7
+scta.gd13aa	la	10	Gratian	Decretum Prima redactio	SCTA reading text	gd13aa
+scta.gratiandecretum	la	4614	Gratian	Decretum	SCTA reading text	gratiandecretum
+scta.grvnzz	la	4328	Gregory of Rimini	Commentarius in Libros Sententiarum	SCTA reading text	grvnZZ
+scta.bt67yj	la	6407	Guillelmus Estius	Commentarius in Libros Sententiarum	SCTA reading text	bt67yj
+scta.v23d83	la	6	Henningus Boltenhagen	Sentences Commentary	SCTA reading text	v23d83
+scta.n3av8a	la	10192	Henry of Ghent	Quodlibeta	SCTA reading text	n3av8a
+scta.vn58an	la	9572	Henry of Ghent	Summa quaestionum ordinariarum	SCTA reading text	vn58an
+scta.hx2hx3	la	3460	Herveus Natalis	Commentarius in libros Sententiarum	SCTA reading text	hx2hx3
+scta.hxpdpd	la	391	Herveus Natalis	De potestate papae	SCTA reading text	hxpdpd
+scta.nbht7y	la	10218	Hostiensis	Summa Aurea super titulis Decretalium	SCTA reading text	nbht7y
+scta.hsvhsv	la	1806	Hugh of St. Victor	De sacramentis	SCTA reading text	hsvhsv
+scta.tgy5tz	la	22	Inokentii Gizel	Logica	SCTA reading text	tgy5tz
+scta.ja2dae	la	196	Jacques Almain	De auctoritate ecclesiae	SCTA reading text	ja2dae
+scta.ja4mor	la	1039	Jacques Almain	Moralia	SCTA reading text	ja4mor
+scta.ja88rh	la	211	Jacques Almain	Dictata super sententias magistri Roberti Holcot	SCTA reading text	ja88rh
+scta.ja8dpe	la	535	Jacques Almain	De potestate ecclesiae	SCTA reading text	ja8dpe
+scta.ja9ves	la	69	Jacques Almain	Quaestio vesperiarum	SCTA reading text	ja9ves
+scta.jacs34	la	2754	Jacques Almain	Commentarius in libros Sententiarum	SCTA reading text	jacs34
+scta.buzcv2	la	644	Jean Buridan	Quaestiones in analytica posteriora	SCTA reading text	Buzcv2
+scta.pondsc	la	2676	Joannes Poncius	Supplementum Commentariorum Lycheti in Libros Sententiarum Scoti	SCTA reading text	pondsc
+scta.capsco	la	15172	Johannes Capreolus	Commentarius in libros Sententiarum	SCTA reading text	capsco
+scta.tri8ut	la	535	Johannes De Fonte	Auctoritates Aristotelis	SCTA reading text	tRi8UT
+scta.nyf6td	la	2505	Johannes Monachus	Glossa aurea super Sexto	SCTA reading text	nyf6td
+scta.mnbzzz	la	65	Johannes de Wesalia	Commentarius in Libros Sententiarum	SCTA reading text	mnbzzz
+scta.qrdbas	la	13954	John Bassolis	Commentarius in libros Sententiarum	SCTA reading text	qrdBas
+scta.rawswa	la	633	John Belethus	Rationale Divinorum Officiorum	SCTA reading text	raWSwa
+scta.jdso8u	la	6199	John Duns Scotus	Ordinatio	SCTA reading text	jdso8u
+scta.hiltalingencommentary	la	1616	John Hiltalingen of Basel	John Hiltalingen of Basel Commentary	SCTA reading text	hiltalingencommentary
+scta.jm7jmz	la	4180	John Mair	In Quartum Sententiarum (Redactio A)	SCTA reading text	JM7jmZ
+scta.jmaet9	la	2515	John Mair	Commentarius in libros Ethicorum Aristotelis	SCTA reading text	JMAet9
+scta.jmqv4a	la	6467	John Mair	In Quartum Sententiarum (Redactio B)	SCTA reading text	jMqv4a
+scta.jb2v19	la	3722	John Mair	Commentarius in librum secundum Sententiarum (Redactio B)	SCTA reading text	jb2v19
+scta.jm12w4	la	2751	John Mair	In Primum Sententiarum (Redactio A)	SCTA reading text	jm12w4
+scta.jm3cbb	la	3168	John Mair	In Tertium Sententiarum	SCTA reading text	jm3cbb
+scta.mirecourtcommentary	la	60	John Mirecourt	John Mirecourt Commentary	SCTA reading text	mirecourtcommentary
+scta.jrpxxx	la	76	John of Ripa	Commentarius in Libros Sententiarum	SCTA reading text	JRPxXx
+scta.jwalesbreviloquium	la	53	John of Wales	Breviloquium de sapientia sanctorum	SCTA reading text	jwalesbreviloquium
+scta.azsw2e	la	4089	Justinian I	Codex	SCTA reading text	azsw2e
+scta.bgy6gt	la	9621	Justinian I	Digest	SCTA reading text	bgy6gt
+scta.cv8jk9	la	1075	Lambertus Daneau	Commentarius in Libros Sententiarum	SCTA reading text	cv8jk9
+scta.gu87nn	la	227	Lambertus de Monte	Commentarius in Libros Sententiarum	SCTA reading text	gU87nn
+scta.ghcsda	la	334	Marcantonio Zimara	Solutiones Contradictionum in De Anima	SCTA reading text	GHcsDA
+scta.ghcsqq	la	335	Marcantonio Zimara	Solutiones Contradictionum in Metaphysica	SCTA reading text	GHcsQQ
+scta.ctd99a	la	488	Marcus Tulius Cicero	Tusculanae disputationes	SCTA reading text	ctd99a
+scta.gpza5l	la	360	Marcus Tulius Cicero	De officiis	SCTA reading text	gpza5l
+scta.lut8h6	la	1	Martin Luther	Commentarius in Libros Sententiarum	SCTA reading text	LuT8H6
+scta.addilu	la	1	Martin Luther	Zirkulardisputation De veste nuptiali	SCTA reading text	adDiLU
+scta.z4yt34	la	2805	Melchor Cano	De locis theologicis	SCTA reading text	Z4Yt34
+scta.p9i7y5	la	1680	Niccolo Cabeo	Philosophia Magnetica	SCTA reading text	p9i7y5
+scta.dinkelsbuhllectura	la	815	Nicolas de Dinkelsbuhl	Nicolas de Dinkelsbuhl Lectura Mellicensis	SCTA reading text	dinkelsbuhllectura
+scta.nbnt23	la	992	Nicolaus Bonetus	Theologia naturalis	SCTA reading text	nbnt23
+scta.nbpr23	la	317	Nicolaus Bonetus	De praedicamentis	SCTA reading text	nbpr23
+scta.pc99ia	la	504	Paolo Cortese	Commentarius in Libros Sententiarum	SCTA reading text	pc99ia
+scta.ooij7j	la	152	Pedro Garcia	Determinationes magistrales contra conclusiones Joannis Pici Mirandulae	SCTA reading text	ooij7j
+scta.vn7pel	la	14203	Pelbartus de Themeswar	Aureum Rosarium Theologiae	SCTA reading text	Vn7Pel
+scta.xabsen	la	158	Peter Abelard	Sic et non	SCTA reading text	xAbSeN
+scta.ol96b1	la	8008	Peter Aureoli	Scriptum	SCTA reading text	ol96b1
+scta.olm8ij	la	7072	Peter Aureoli	Commentarius in Libros Sententiarum	SCTA reading text	olm8ij
+scta.paqqap	la	1473	Peter Aureoli	Quodlibeta	SCTA reading text	paqqap
+scta.gh7uyz	la	187	Peter Jean Olivi	Tractatus de missa	SCTA reading text	gh7uyz
+scta.olivicommentary	la	1372	Peter Jean Olivi	Peter Jean Olivi Commentary	SCTA reading text	olivicommentary
+scta.lombardsententia	la	2548	Peter Lombard	Sententiae	SCTA reading text	lombardsententia
+scta.plaoulcommentary	la	3383	Peter Plaoul	Sentences Commentary	SCTA reading text	plaoulcommentary
+scta.plaoulreportatio	la	2426	Peter Plaoul	Reportatio Sentences Commentary	SCTA reading text	plaoulreportatio
+scta.plaoulreportatioa	la	2317	Peter Plaoul	Reportatio A Sentences Commentary	SCTA reading text	plaoulreportatioA
+scta.khj78y	la	5775	Peter of Palude	Commentarius in libros sententiarum	SCTA reading text	khj78y
+scta.graciliscommentary	la	2566	Petrus Gracilis	Commentarius in libros Sententiarum	SCTA reading text	graciliscommentary
+scta.bhy7bd	la	1205	Petrus Hispanus	Scientia libri de anima	SCTA reading text	Bhy7bd
+scta.a7y6tt	la	448	Petrus Hispanus	Expositio in librorum De divinis nominibus beati Dionysii	SCTA reading text	a7y6tt
+scta.aqzw3s	la	15	Petrus Hispanus	Expositio in epistolas Beati Dionysi	SCTA reading text	aqzw3s
+scta.bhyeeq	la	153	Petrus Hispanus	De morte et vita	SCTA reading text	bhyEEQ
+scta.hispanusangelica	la	200	Petrus Hispanus	Expositio in librorum De angelica hierarchia beati Dionysii	SCTA reading text	hispanusangelica
+scta.hispanusdeanima	la	1812	Petrus Hispanus	Sententia cum quaestionibus libri De anima I-II	SCTA reading text	hispanusdeanima
+scta.hispanusecclesiastica	la	188	Petrus Hispanus	Expositio in librorum De ecclesiastica hierarchia beati Dionysii	SCTA reading text	hispanusecclesiastica
+scta.hispanussummulaelogicales	la	525	Petrus Hispanus	Tractatus / Summulae logicales	SCTA reading text	hispanussummulaelogicales
+scta.hispanussyncategoreumata	la	565	Petrus Hispanus	Syncategoreumata	SCTA reading text	hispanussyncategoreumata
+scta.mhy5ty	la	41	Petrus Hispanus	Expositio in Librum De Mystica Theologia	SCTA reading text	mhy5ty
+scta.vnad2h	la	24	Petrus Hispanus	Liber naturalis de rebus principalibus	SCTA reading text	vnad2h
+scta.m8ag89	la	13	Petrus Peregrinus de Maricourt	Tractatus de magnete	SCTA reading text	M8ag89
+scta.qweqwe	la	2606	Petrus de Ailly	Commentarius in libros Sententiarum	SCTA reading text	qweqwe
+scta.pdt7y6	la	2604	Petrus de Tarantasia	Commentarius in libros Sententiarum	SCTA reading text	pdt7y6
+scta.erf8hf	la	357	Philip Melanchthon	Loci Communes	SCTA reading text	erf8hf
+scta.nqqq3t	la	6653	Philippus Probus	Glossa aurea super Sexto	SCTA reading text	nqqq3t
+scta.picoapologia	la	56	Pico Della Mirandola	Apologia	SCTA reading text	picoapologia
+scta.melanderdeanima	la	38	Placidus Aegidius Melander	Melander De Anima Commentary	SCTA reading text	melanderdeanima
+scta.lat22al	la	21	Pope Innocent II	Second Lateran Council	SCTA reading text	lat22al
+scta.nhyjhg	la	148	Pope Innocent III	Fourth Lateran Council	SCTA reading text	nhyjhg
+scta.inleiv	la	7472	Pope Innocent IV	Commentaria super libros quinque decretalium	SCTA reading text	inleiv
+scta.y7898a	la	103	Pseudo-Augustinus	Dialogus Quaestionum LXV	SCTA reading text	y7898a
+scta.kjde3s	la	233	Pseudo-Dionysius	De divinis nominibus	SCTA reading text	KJde3s
+scta.ly8dhj	la	14	Pseudo-Dionysius	De Mystica Theologia	SCTA reading text	Ly8dhJ
+scta.ou7yhg	la	7	Pseudo-Dionysius	Epistolas	SCTA reading text	Ou7yHg
+scta.dionysiusangelica	la	121	Pseudo-Dionysius	De angelica hierarchia	SCTA reading text	dionysiusangelica
+scta.dionysiusecclesiastica	la	172	Pseudo-Dionysius	De ecclesiastica hierarchia	SCTA reading text	dionysiusecclesiastica
+scta.rbdcir	la	525	Rabanus Maurus	De institutione clericorum	SCTA reading text	rbdcir
+scta.liberextra	la	4208	Raymond Of Penyafort	Liber Extra	SCTA reading text	liberextra
+scta.dor5dc	la	82	René Descartes	Principia	SCTA reading text	dor5dc
+scta.kzz7yh	la	3207	Ricardus de Mediavilla	Commentarius in Libros Sententiarum	SCTA reading text	kzz7yh
+scta.hby3dh	la	20	Richard Fishacre	Commentary on the Sentences	SCTA reading text	hby3dh
+scta.gfhtyt	la	112	Richard FitzRalph	Commentarius in libros Sententiarum	SCTA reading text	gfhtyt
+scta.pqir89	la	504	Robert Baron	Philosophia theologiae ancillans	SCTA reading text	pqir89
+scta.beq3sc	la	66	Robert Holcot	Quodlibeta	SCTA reading text	beq3sc
+scta.holcotcommentary	la	2026	Robert Holcot	Commentarius in libros sententiarum	SCTA reading text	holcotcommentary
+scta.holcotwisdom	la	3752	Robert Holcot	Commentarius in librum sapientiae	SCTA reading text	holcotwisdom
+scta.vnssas	la	197	Robert Holcot	Moralitates	SCTA reading text	vnsSaS
+scta.mnh3nj	la	6	Robert of Cricklade	Speculum fidei	SCTA reading text	mnh3nj
+scta.ho8ccf	la	2422	Stanislaus Hosius	Confessio catholicae fidei christiana	SCTA reading text	ho8ccf
+scta.x53goz	la	1	Stefan Yavorskyi	Introductio ad logicam vulgo dialecticam	SCTA reading text	x53goz
+scta.y789tt	la	61	Stefan Yavorskyi	Metaphysica	SCTA reading text	y789tt
+scta.yth33t	la	504	Stefan Yavorskyi	Tractus theologicus augustissimo incarnationis mysterio traditus	SCTA reading text	yth33t
+scta.ru7y7y	la	8	Stephanus de Entzendorf	Quaestiones	SCTA reading text	ru7y7y
+scta.z88d99	la	55	Stephen Tempier	Articuli Parisius condemnati	SCTA reading text	z88d99
+scta.taca84	la	13770	Thomas Aquinas	Summa theologiae	SCTA reading text	TAca84
+scta.aquinasscriptum	la	16031	Thomas Aquinas	Scriptum	SCTA reading text	aquinasscriptum
+scta.v8nata	la	1232	Thomas Aquinas	Summa contra gentiles	SCTA reading text	v8naTA
+scta.dcn2br	la	6615	Thomas Bradwardine	De causa dei	SCTA reading text	dcn2br
+scta.taccaj	la	10417	Thomas Cajetan	Commentarius in summa theologiae	SCTA reading text	TAcCaj
+scta.manipulusflorum	la	507	Thomas Of Ireland	Manipulus Florum	SCTA reading text	manipulusflorum
+scta.huygta	la	9710	Thomas of Strasbourg	Commentarius in Libros Sententiarum	SCTA reading text	HuYgTa
+scta.j5lijf	la	50	Thomas of Sutton	Sentences Commentary	SCTA reading text	J5LijF
+scta.bcg6es	la	1305	William St. Amour	\n Collectiones catholicae et canonicae scripturae \n	SCTA reading text	bcg6es
+scta.wwpoi1	la	2011	William Whitaker	Disputatio de sacra scriptura contra huius temporis Papistas	SCTA reading text	wWpoi1
+scta.rothwellcommentary	la	595	William de Rothwell	William de Rothwell Commentary	SCTA reading text	rothwellcommentary
+scta.wuv37d	la	5690	William de Vaurouillon	Commentarius in Libros Sententiarum	SCTA reading text	WuV37d
+scta.v78d89	la	61	William of Melitona	Liber 4 Summae Halensis	SCTA reading text	v78d89
+scta.wo8uy7	la	7057	William of Ockham	Scriptum in libros sententiarum	SCTA reading text	wo8uy7
+''';

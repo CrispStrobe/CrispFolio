@@ -212,6 +212,7 @@ class _ReadingAidsState extends State<ReadingAids> {
         edition: _edition,
       ))
         if ((widget.kinds?.contains(a.kind) ?? true) &&
+            (!storeBuild || (a.entry?.info().licence.storeSafe ?? true)) &&
             !(widget.missing && shelf.has(a.id)) &&
             isOffered(a, widget.pack))
           a,
