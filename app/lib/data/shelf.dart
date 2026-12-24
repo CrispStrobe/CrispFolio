@@ -8,6 +8,7 @@ import 'package:folio_translate/folio_translate.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'build.dart' as build;
+import 'mark.dart';
 import 'notices.dart';
 import 'storage.dart';
 
@@ -115,6 +116,36 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
   /// Texts shown word by word, with the meaning below each word.
   Set<String> interlinear = {};
 
+  /// Places the reader marked, text by text and in the order of each text.
+  List<Mark> marks = [];
+
+  Mark? markAt(String text, String ref) =>
+      marks.where((m) => m.text == text && m.ref == ref).firstOrNull;
+
+  /// Adds [mark], or puts it in place of the one there.
+  Future<void> setMark(Mark mark) async {
+    final others = marks.where((m) => m.text != mark.text || m.ref != mark.ref).toList();
+    final pack = has(mark.text) ? await open(mark.text) : null;
+    final count = pack?.passageCount ?? 0;
+    final at = {for (var i = 0; i < count; i++) pack!.refs[i]: i};
+    final same = [...others.where((m) => m.text == mark.text), mark]
+      ..sort((a, b) => (at[a.ref] ?? count).compareTo(at[b.ref] ?? count));
+    marks = [...others.where((m) => m.text != mark.text), ...same];
+    await _saveMarks();
+  }
+
+  Future<void> removeMark(String text, String ref) {
+    marks = marks.where((m) => m.text != text || m.ref != ref).toList();
+    return _saveMarks();
+  }
+
+  Future<void> _saveMarks() {
+    notifyListeners();
+    return _save('marks.json', {
+      'marks': [for (final m in marks) m.toJson()],
+    });
+  }
+
   /// Languages the user reads, the best first, for translations and dictionaries.
   List<String> readers = readersOf(WidgetsBinding.instance.platformDispatcher.locales);
 
@@ -130,6 +161,9 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
 
   /// What stands below each word there, besides the translation.
   bool showTransliteration = true, showGlosses = true;
+
+  /// Whether the sentence of a word is shown as a tree.
+  bool showSentence = false;
 
   @override
   Set<String> installedModels = {};
@@ -157,6 +191,10 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
     final index = await _json('index.json');
     items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
     service = TranslationService.fromJson(await _json('service.json'));
+    marks = [
+      for (final m in ((await _json('marks.json'))?['marks'] as List? ?? const []))
+        Mark.fromJson(m as Json),
+    ];
     final s = await _json('settings.json');
     if (s != null) {
       theme = ThemeMode.values.asNameMap()[s['theme']] ?? theme;
@@ -166,6 +204,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       interlinear = {...?(s['interlinear'] as List?)?.cast()};
       showTransliteration = s['transliteration'] as bool? ?? true;
       showGlosses = s['glosses'] as bool? ?? true;
+      showSentence = s['sentence'] as bool? ?? false;
       glossary = s['glossary'] as String? ?? '';
       wishes = s['wishes'] as String? ?? '';
       readers = [...?(s['readers'] as List?)?.cast()];
@@ -368,6 +407,7 @@ class Shelf extends ChangeNotifier implements WritableLibrary, ModelLibrary, Mea
       'interlinear': [...interlinear],
       'transliteration': showTransliteration,
       'glosses': showGlosses,
+      'sentence': showSentence,
       'glossary': glossary,
       'wishes': wishes,
       'readers': readers,

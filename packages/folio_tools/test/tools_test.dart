@@ -106,6 +106,7 @@ void main() {
       'notes': {'ref': 'JHN.1.1'},
       'quote': {'quote': 'εν αρχη'},
       'interlinear': {'text': 'gnt', 'ref': 'JHN.1.1'},
+      'syntax': {'text': 'tree', 'ref': '1'},
       'parallels': {'text': 'gnt'},
       'words': {'text': 'gnt'},
       'align': {'text': 'gnt', 'translation': 'gnt-de'},
@@ -115,7 +116,17 @@ void main() {
     final library = MemoryLibrary([
       for (final p in _library.packs) await _library.open(p.id),
       open(importVerseLines('Im Anfang', 'JHN 1:1', info('gnt-de', 'de', 'bible'))),
+      open(
+        importConllu(info('tree', 'la', 'numbers'), [
+          '1\tArma\tarma\tNOUN\t_\t_\t2\tobj\t_\t_\n2\tcano\tcano\tVERB\t_\t_\t0\troot\t_\t_\n',
+        ]),
+      ),
     ]);
+    final trees = await run('syntax', {
+      'text': 'gnt',
+      'ref': 'JHN.1',
+    }).then((_) => '', onError: (Object e) => '$e');
+    expect(trees, contains('has no syntax'));
     for (final c in commands.where(
       (c) =>
           !c.online &&

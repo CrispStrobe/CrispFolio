@@ -11,6 +11,7 @@ import '../theme.dart';
 import 'collections_page.dart';
 import 'export_page.dart';
 import 'import_page.dart';
+import 'marks_page.dart';
 import 'reader_page.dart';
 
 class LibraryPage extends StatelessWidget {
@@ -51,6 +52,7 @@ class LibraryPage extends StatelessWidget {
             icon: Icons.menu_book_outlined,
           ),
         for (final i in texts) _TextTile(i),
+        if (shelf.marks.isNotEmpty) const MarksTile(),
         if (aids.isNotEmpty) const SectionTitle('Dictionaries and notes'),
         for (final i in aids) _AidTile(i.info),
         const SectionTitle('Collections'),

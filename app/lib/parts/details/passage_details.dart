@@ -40,16 +40,13 @@ class _PassageDetailsState extends State<_PassageDetails> {
     ];
   }();
 
+  String get _quotation =>
+      '${_pack.passageText(widget.detail.passage)}\n'
+      '(${displayRef(_ref, _pack.info.references)}, ${_pack.info.edition ?? _pack.info.title})';
+
   Future<void> _copy() async {
-    final info = _pack.info;
     final notices = ShelfScope.of(context).notices;
-    await Clipboard.setData(
-      ClipboardData(
-        text:
-            '${_pack.passageText(widget.detail.passage)}\n'
-            '(${displayRef(_ref, info.references)}, ${info.edition ?? info.title})',
-      ),
-    );
+    await Clipboard.setData(ClipboardData(text: _quotation));
     notices.say('Copied with its reference');
   }
 
@@ -60,6 +57,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
     final passage = widget.detail.passage;
     final from = _pack.start(passage), to = _pack.end(passage);
     final page = from < to ? _pack.page(from) : null;
+    final mark = ShelfScope.of(context).markAt(info.id, _ref);
     final annotations = [
       for (final a in _pack.annotationsOf(passage))
         if (_noteTitles.containsKey(a.type)) a,
@@ -73,6 +71,29 @@ class _PassageDetailsState extends State<_PassageDetails> {
               child: Text(displayRef(_ref, info.references), style: theme.textTheme.titleLarge),
             ),
             IconButton(
+              tooltip: mark == null ? 'Mark this place' : 'Remove the bookmark',
+              icon: Icon(mark == null ? Icons.bookmark_add_outlined : Icons.bookmark),
+              onPressed: () => mark == null
+                  ? _shelf.setMark(Mark.at(_pack, passage))
+                  : removeMark(context, mark),
+            ),
+            IconButton(
+              tooltip: mark?.note.isEmpty ?? true ? 'Write a note' : 'Change the note',
+              icon: const Icon(Icons.edit_note),
+              onPressed: () => editNote(context, mark ?? Mark.at(_pack, passage)),
+            ),
+            if (canShareText)
+              Builder(
+                builder: (context) => IconButton(
+                  tooltip: 'Share with reference',
+                  icon: const Icon(Icons.share_outlined),
+                  onPressed: () {
+                    final box = context.findRenderObject()! as RenderBox;
+                    shareText(_quotation, from: box.localToGlobal(Offset.zero) & box.size);
+                  },
+                ),
+              ),
+            IconButton(
               tooltip: 'Copy with reference',
               icon: const Icon(Icons.copy_outlined),
               onPressed: _copy,
@@ -80,6 +101,11 @@ class _PassageDetailsState extends State<_PassageDetails> {
           ],
         ),
         if (page != null) Text('Page $page', style: theme.textTheme.bodySmall),
+        if (mark != null && mark.note.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: SelectableText(mark.note, style: theme.textTheme.bodyLarge),
+          ),
         QuickTranslation(_pack, passage),
         for (final a in annotations) _annotation(context, a),
         Later<List<Json>>(

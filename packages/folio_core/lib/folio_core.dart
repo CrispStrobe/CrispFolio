@@ -19,6 +19,7 @@ export 'src/refs.dart';
 export 'src/senses.dart';
 export 'src/similar.dart' show similar;
 export 'src/statistics.dart';
+export 'src/syntax.dart';
 export 'src/transliterate.dart';
 export 'src/unicode.dart';
 export 'src/universal.dart';

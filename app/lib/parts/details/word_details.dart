@@ -1,10 +1,11 @@
 part of '../details.dart';
 
 class _WordDetails extends StatefulWidget {
-  const _WordDetails(this.detail, {required this.onSearch});
+  const _WordDetails(this.detail, {required this.onSearch, required this.onWord});
 
   final Detail detail;
   final void Function(String query) onSearch;
+  final void Function(int token) onWord;
 
   @override
   State<_WordDetails> createState() => _WordDetailsState();
@@ -73,6 +74,7 @@ class _WordDetailsState extends State<_WordDetails> {
         ),
         for (final (i, part) in _parts.indexed)
           _part(context, part, word.$2 + i, alone: _parts.length == 1),
+        _Sentence(_pack, word.$2, onWord: widget.onWord),
         QuickTranslation(_pack, widget.detail.passage),
         Later<List<Json>>(
           _entries,

@@ -1,0 +1,82 @@
+import 'package:crispfolio/data/mark.dart';
+import 'package:crispfolio/data/storage.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+void main() {
+  testWidgets('a place is marked, gets a note and is found again', (tester) async {
+    final storage = MemoryStorage();
+    final shelf = await shelfWith([greek()], storage: storage);
+    await show(tester, shelf, desktop);
+    expect(find.text('Bookmarks and notes'), findsNothing);
+    await tester.tap(find.text('Title of gnt'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Details of John 1:2').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Mark this place'));
+    await tester.pumpAndSettle();
+    expect(shelf.marks.single.ref, 'JHN.1.2');
+    expect(find.byTooltip('Remove the bookmark'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Write a note'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'Compare Genesis 1 ');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('Compare Genesis 1'), findsOneWidget);
+    final bar = await shelf.open('gnt');
+    await shelf.setMark(Mark.at(bar, 0));
+
+    // The notes are still there the next time.
+    final again = await shelfWith([], storage: storage);
+    expect(
+      [for (final m in again.marks) '${m.place}: ${m.note}'],
+      ['John 1:1: ', 'John 1:2: Compare Genesis 1'],
+    );
+    expect(marksAsMarkdown(again.marks), contains('**John 1:2** λόγος.\n\nCompare Genesis 1\n'));
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('2 places, 1 with a note'), findsOneWidget);
+    await tester.tap(find.text('Bookmarks and notes'));
+    await tester.pumpAndSettle();
+    // Taking away a note asks first, taking away a bookmark does not.
+    await tester.tap(find.byTooltip('Remove the bookmark').first);
+    await tester.pumpAndSettle();
+    expect(shelf.marks, hasLength(1));
+    await tester.tap(find.byTooltip('Remove the bookmark'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Keep'));
+    await tester.pumpAndSettle();
+    expect(shelf.marks, hasLength(1));
+
+    await shelf.remove('gnt');
+    await tester.pumpAndSettle();
+    expect(find.text('Compare Genesis 1'), findsOneWidget);
+    expect(find.textContaining('not on this device any more'), findsOneWidget);
+  });
+
+  testWidgets('the sentence of a word is shown as a tree', (tester) async {
+    final text = importConllu(info('tree', 'la', 'plain'), [
+      '1\tArma\tarma\tNOUN\t_\t_\t2\tobj\t_\t_\n'
+          '2\tcano\tcano\tVERB\t_\t_\t0\troot\t_\t_\n',
+    ]);
+    final shelf = await shelfWith([text]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of tree'));
+    await tester.pumpAndSettle();
+    await tapWord(tester, 'Arma');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('The sentence as a tree'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Arma  object', findRichText: true), findsOneWidget);
+    expect(find.text('from arma', findRichText: true), findsOneWidget);
+    await tester.tap(find.text('cano', findRichText: true).last);
+    await tester.pumpAndSettle();
+    expect(find.text('from cano', findRichText: true), findsOneWidget);
+    expect(find.text('Hide the sentence'), findsOneWidget);
+  });
+}

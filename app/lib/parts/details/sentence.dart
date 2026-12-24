@@ -1,0 +1,81 @@
+part of '../details.dart';
+
+/// The sentence of a word as a tree: below each word those that depend on it.
+class _Sentence extends StatefulWidget {
+  const _Sentence(this.pack, this.token, {required this.onWord});
+
+  final Pack pack;
+  final int token;
+  final void Function(int token) onWord;
+
+  @override
+  State<_Sentence> createState() => _SentenceState();
+}
+
+class _SentenceState extends State<_Sentence> {
+  late final SyntaxWord? _tree = sentenceTree(widget.pack, widget.token);
+
+  @override
+  Widget build(BuildContext context) {
+    final tree = _tree;
+    if (tree == null) return const SizedBox.shrink();
+    final shelf = ShelfScope.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            style: TextButton.styleFrom(padding: EdgeInsets.zero),
+            icon: const Icon(Icons.account_tree_outlined, size: 20),
+            label: Text(shelf.showSentence ? 'Hide the sentence' : 'The sentence as a tree'),
+            onPressed: () {
+              shelf.showSentence = !shelf.showSentence;
+              shelf.saveSettings();
+            },
+          ),
+        ),
+        if (shelf.showSentence)
+          for (final (depth, word) in tree.lines) _line(context, depth, word),
+      ],
+    );
+  }
+
+  Widget _line(BuildContext context, int depth, SyntaxWord word) {
+    final theme = Theme.of(context), info = widget.pack.info;
+    final here = widget.token >= word.from && widget.token < word.to;
+    final relation = relationName(word);
+    return Semantics(
+      button: true,
+      selected: here,
+      child: InkWell(
+        onTap: () => widget.onWord(word.from),
+        child: Container(
+          color: here ? theme.colorScheme.primaryContainer : null,
+          // Deep sentences would leave no room for the words.
+          padding: EdgeInsetsDirectional.only(start: 16.0 * (depth > 9 ? 9 : depth), end: 4),
+          child: Container(
+            decoration: depth == 0
+                ? null
+                : BoxDecoration(
+                    border: Border(left: BorderSide(color: theme.colorScheme.outlineVariant)),
+                  ),
+            padding: EdgeInsets.fromLTRB(depth == 0 ? 0 : 10, 5, 0, 5),
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: word.text(widget.pack),
+                    style: readingStyle(context, info.language, 19).copyWith(height: 1.3),
+                  ),
+                  if (relation != null)
+                    TextSpan(text: '  $relation', style: theme.textTheme.bodySmall),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

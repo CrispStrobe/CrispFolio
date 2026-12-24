@@ -37,6 +37,48 @@ const _hows = {
   'A1': 'to whom or what',
 };
 
+Future<Json> _syntax(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String);
+  if (pack.layer('head') == null) {
+    throw UserError(
+      '"${pack.info.id}" has no syntax. For Latin, Greek and Hebrew it can be found with: '
+      'folio analyse ${pack.info.id}',
+    );
+  }
+  final trees = <int, SyntaxWord>{}, seen = <int>{};
+  for (final p in _find(pack, a['ref'] as String)) {
+    for (var t = pack.start(p); t < pack.end(p); t++) {
+      if (seen.contains(t)) continue;
+      final tree = sentenceTree(pack, t);
+      if (tree == null) continue;
+      trees.putIfAbsent(tree.from, () => tree);
+      for (final (_, w) in tree.lines) {
+        seen.addAll([for (var i = w.from; i < w.to; i++) i]);
+      }
+    }
+  }
+  final limit = a['limit'] as int;
+  return {
+    'source': _source(pack.info),
+    'sentences': [
+      for (final tree in trees.values.take(limit))
+        {
+          'ref': pack.refs[pack.passageOf(tree.from)],
+          'words': [
+            for (final (depth, w) in tree.lines)
+              {
+                'depth': depth,
+                'text': w.text(pack),
+                'relation': ?relationName(w),
+                'gloss': ?pack.token(w.from)['gloss'],
+              },
+          ],
+        },
+    ],
+    if (trees.length > limit) 'more': trees.length - limit,
+  };
+}
+
 Future<Json> _interlinear(Library library, Json a) async {
   final pack = await library.open(a['text'] as String);
   final found = _find(pack, a['ref'] as String), limit = a['limit'] as int;

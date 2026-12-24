@@ -133,11 +133,14 @@ class _RowState extends State<_Row> {
     final narrow = MediaQuery.sizeOf(context).width < 600;
     final gutter = narrow ? 46.0 : 60.0;
 
+    final marked = ShelfScope.of(context).markAt(pack.info.id, ref);
     final number = Semantics(
       // Its own stop for screen readers, apart from the verse.
       container: true,
       button: true,
-      label: 'Details of ${displayRef(ref, pack.info.references)}',
+      label:
+          'Details of ${displayRef(ref, pack.info.references)}'
+          '${marked == null ? '' : ', marked'}',
       excludeSemantics: true,
       onTap: widget.onPassage,
       child: InkWell(
@@ -154,12 +157,23 @@ class _RowState extends State<_Row> {
                   borderRadius: BorderRadius.circular(6),
                 )
               : null,
-          child: Text(
-            '${ref.split('.').last.replaceFirst(RegExp(r'^head\d*$'), '¶')}${marks ? ' †' : ''}',
-            maxLines: 1,
-            overflow: TextOverflow.fade,
-            softWrap: false,
-            style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.tertiary),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '${ref.split('.').last.replaceFirst(RegExp(r'^head\d*$'), '¶')}${marks ? ' †' : ''}',
+                maxLines: 1,
+                overflow: TextOverflow.fade,
+                softWrap: false,
+                style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.tertiary),
+              ),
+              if (marked != null)
+                Icon(
+                  marked.note.isEmpty ? Icons.bookmark : Icons.sticky_note_2_outlined,
+                  size: 16,
+                  color: theme.colorScheme.primary,
+                ),
+            ],
           ),
         ),
       ),

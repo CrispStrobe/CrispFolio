@@ -241,6 +241,27 @@ final List<Command> commands = [
     showInterlinear,
   ),
   Command(
+    'syntax',
+    'read_syntax',
+    'Shows the sentences of a passage as trees: below each word stand the words that depend on '
+        'it, with what they are to it, such as subject or object. Only for texts with syntax, '
+        'such as those of the treebanks and GLAUx, or analysed ones.',
+    const [_text, _ref, Param('limit', 'Most sentences to show', type: 'integer', fallback: 5)],
+    _syntax,
+    (r) => [
+      for (final s in _list(r, 'sentences'))
+        [
+          '${s['ref']}',
+          for (final w in _list(s, 'words'))
+            '${'  ' * (w['depth'] as int)}${w['text']}'
+                '${w['relation'] == null ? '' : '  (${w['relation']})'}'
+                '${w['gloss'] == null ? '' : '  ${w['gloss']}'}',
+        ].join('\n'),
+      if (r['more'] != null) '${r['more']} more',
+      _credit(r),
+    ].join('\n\n'),
+  ),
+  Command(
     'translate',
     'machine_translate',
     'Translates passages of a text with a model that runs on this computer, and shows which '

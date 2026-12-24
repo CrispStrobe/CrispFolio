@@ -11,8 +11,6 @@ Open tasks only.
    source; a browser on a computer takes 20 seconds). If it is too much, publish finished
    packs for download.
 4. **App languages**: German first; all wording is English so far.
-5. **App reading aids**: bookmarks and own notes, and handing a passage to
-   other apps.
 6. **Translations**: compare services and models on texts with a printed translation, with the
    checks for doubts as measure; try the word links against the Ugarit samples for Greek and Latin;
    link words from phrases, not only from single words.
@@ -35,7 +33,6 @@ Open tasks only.
    for Baumgarten and Drey we have found only scans.
 16. **SWORD modules**: import from the user's own modules.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
-   Show the syntax of a sentence as a tree.
 18. **LOGION**: ask for the licence of the weights behind greCy's transformers.
 19. **Greek corpora** (sizes checked December 2026):
     - Open Greek Corpus (81.9M tokens): the licences of the layers are not cleared, so it waits.
