@@ -31,9 +31,13 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    offers 213 works marked download:true by the LombardPress Reader (Summa
    Halensis held back pending its CC BY-NC-ND 3.0 notice). The `bonaventure`
    and `public-domain` collections use the audited files in
-   `cstr/crispfolio-sources`; clearance is in `tool/hf_clearance.json`. Next:
-   add held-back items once their rights are settled, extract BKV’s large
-   Summa versions, and clean OCR texts before prebuilt packs.
+   `cstr/crispfolio-sources`; clearance is in `tool/hf_clearance.json`.
+   Full Migne coverage is now in the catalogue: `patrologia-latina-migne`
+   (all 221 volumes, public-domain Internet Archive OCR) and
+   `patrologia-graeca-migne` (all 161 volumes, clement315 CC BY 4.0 Greek
+   where available and public-domain OCR for the rest). Next: add held-back
+   items once their rights are settled, extract BKV’s large Summa versions,
+   and clean OCR texts before prebuilt packs.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
 18. **LOGION**: ask for the licence of the weights behind greCy's transformers.
 19. **Greek corpora** (sizes checked December 2026):

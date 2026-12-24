@@ -642,6 +642,35 @@ def scta():
                   work.get('author') or '', work['title'], 'SCTA reading text', work['id'])
 
 
+def patrologia_latina_migne():
+    data = json.loads(read(HERE + '/tool/migne_latina_volumes.json'))
+    for w in data['volumes']:
+        n = w['volume']
+        yield row(f'migne-latina.{n}', 'la', w['bytes'], 'Patres Ecclesiae Latinae',
+                  f'Patrologia Latina, vol. {n}',
+                  'J.-P. Migne, Patrologiae cursus completus, Series Latina (1844–1864)',
+                  f"ia:{w['identifier']}", 'LicenseRef-Public-Domain', '')
+
+
+def patrologia_graeca_migne():
+    data = json.loads(read(HERE + '/tool/migne_graeca_volumes.json'))
+    commit = data['clement315']['commit']
+    for w in data['volumes']:
+        n, part = w['volume'], w.get('part')
+        title = f'Patrologia Graeca, vol. {n}' + (f', pars {part}' if part else '')
+        id = f'migne-graeca.{n}' + (f'.{part}' if part else '')
+        edition = 'J.-P. Migne, Patrologiae cursus completus, Series Graeca (1857–1866)'
+        if w['origin'] == 'clement315':
+            place = f"gh:{commit}:{w['path']}"
+            licence = 'CC-BY-4.0'
+            credit = 'clement315, Patrologiae Graecae Patris Migne, CC BY 4.0, https://github.com/clement315/Patrologiae-Graecae-Patris-Migne'
+        else:
+            place = f"ia:{w['identifier']}"
+            licence = 'LicenseRef-Public-Domain'
+            credit = 'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); OCR Internet Archive'
+        yield row(id, 'grc', w['bytes'], 'Patres Ecclesiae Graecae', title, edition, place, licence, credit)
+
+
 COLLECTIONS = {
     'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
     'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
@@ -652,6 +681,8 @@ COLLECTIONS = {
     'csel': lambda: cts('OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4'),
     'patrologia-latina': lambda: cts(
         'OpenGreekAndLatin/patrologia_latina-dev/8c651f859f821f0868755596f1a513946ca25350', taken='csel-dev'),
+    'patrologia-latina-migne': patrologia_latina_migne,
+    'patrologia-graeca-migne': patrologia_graeca_migne,
     'editions': editions,
     'dfhg': dfhg,
     'lacus-curtius': lacus,

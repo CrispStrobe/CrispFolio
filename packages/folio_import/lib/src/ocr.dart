@@ -28,7 +28,10 @@ final _ocrNoise = [
 /// itself is not corrected.
 ImportResult importOcr(String source, PackInfo info) {
   final blocks = <String>[];
-  for (final block in source.replaceAll('\uFEFF', '').split(RegExp(r'(?:\r?\n[ \t]*){2,}'))) {
+  final split = source
+      .replaceAll('\uFEFF', '')
+      .replaceAll(RegExp(r'^[ \t]*\$\d+=[^\r\n]*$', multiLine: true), '\n\n');
+  for (final block in split.split(RegExp(r'(?:\r?\n[ \t]*){2,}'))) {
     final text = block.replaceAll(RegExp(r'\s+'), ' ').trim();
     if (text.isEmpty || _ocrNoise.any((re) => re.hasMatch(text))) continue;
     blocks.add(text);
