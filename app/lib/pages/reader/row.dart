@@ -117,7 +117,7 @@ class _RowState extends State<_Row> {
       return Padding(
         padding: const EdgeInsets.only(bottom: 6),
         child: InterlinearText(
-          pack: pack,
+          pack: shelf.showMarks ? pack.withAddedMarks : pack,
           units: unitsOf(_units, part),
           size: size,
           translation: beside != null && linked(pack, beside) ? beside : null,

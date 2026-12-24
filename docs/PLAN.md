@@ -73,13 +73,13 @@ Open tasks only.
       results than the model alone: [docs/DESIGN.md](DESIGN.md#points-and-accents). Open, after
       `DIA-03`: the published files with fixed addresses, a version of CrispEmbed with this engine in
       `native/build.sh`, Android; then the same GGUF files in Dart for browsers.
-    - **FD-4, in the app** (first part done): the app adds the marks to a whole text and shows them in
-      place of the bare words, with a switch; a tap tells how sure they are, the other readings or the
-      edition. The marks are layers of their own, so the printed text is not changed. Open: the models
-      of FD-3 in the app, doubtful words marked in the text, the view word by word, a switch for
+    - **FD-4, in the app** (mostly done): the app adds the marks to a whole text and shows them in
+      place of the bare words, also word by word, with a switch; doubtful words are underlined, and a
+      tap tells how sure they are, the other readings or the edition. The marks are layers of their
+      own, so the printed text is not changed. Open: the models of FD-3 in the app, a switch for
       Arabic case endings.
-    - **FD-5, whole texts** (layer with its origin done): export it, and use it for `transliterate`,
-      which gives only consonants for Arabic without vowel signs.
+    - **FD-5, whole texts** (done): the export writes the marks on demand and says where they come
+      from (`folio export --marks`), and the transliteration of Arabic has its vowels.
     - **FD-6, our own models** (after `DIA-04` to `DIA-06`): Biblical and rabbinic Hebrew and Greek.
       The models that exist fail on the Bible: 58 % of the words right, where the texts we
       have give 66 %.

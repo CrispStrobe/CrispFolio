@@ -35,6 +35,8 @@ class _ExportPageState extends State<ExportPage> {
     _ => ExportLayout.columns,
   };
   late bool _sentences = _shelf.bySentence;
+  late final _canMark = widget.info.notes.any((n) => n.startsWith(marksNote));
+  late bool _marks = _canMark && _shelf.showMarks;
   String? _error;
   bool _working = false;
   final _button = GlobalKey();
@@ -77,12 +79,13 @@ class _ExportPageState extends State<ExportPage> {
     });
     try {
       final pack = await _shelf.open(widget.info.id);
+      final shown = _marks ? pack.withAddedMarks : pack;
       final beside = [for (final id in _beside) await _shelf.open(id)];
       final name = '${idFrom(widget.info.title)}.${exportFormats[_format]!.$2}';
       final into = _keepsLayout ? exportInto(_original!.$2, pack, beside.single) : null;
       final bytes =
           into?.file ??
-          exportText(pack, _format, beside: beside, layout: _layout, sentences: _sentences);
+          exportText(shown, _format, beside: beside, layout: _layout, sentences: _sentences);
       final left = into == null ? 0 : into.missing.length + into.changed.length;
       if (!mounted) return;
       final box = _button.currentContext?.findRenderObject() as RenderBox?;
@@ -180,6 +183,14 @@ class _ExportPageState extends State<ExportPage> {
           value: _sentences,
           title: Text(tr('Sentence by sentence')),
           onChanged: (v) => setState(() => _sentences = v),
+        ),
+      if (_canMark && !_keepsLayout)
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: _marks,
+          title: Text(tr('Added marks')),
+          subtitle: Text(tr('Vowel points or accents that a program chose')),
+          onChanged: (v) => setState(() => _marks = v),
         ),
       Message(
         tr(

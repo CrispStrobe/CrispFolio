@@ -330,7 +330,8 @@ is right if all its marks are:
 
 In the app, `withMarks` adds two layers to a text: `marked`, the word with its marks, empty where
 nothing was added, and `marking`, where they come from (`howMarked`). `text` stays as printed, so
-quotations, references and the search are the same with and without marks.
+quotations, references and the search are the same with and without marks. `Pack.withAddedMarks` is the same text
+read with them, for showing and for the export; a pack must not be built from it.
 
 ## Aids for a text
 

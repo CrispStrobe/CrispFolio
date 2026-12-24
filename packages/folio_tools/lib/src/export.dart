@@ -7,6 +7,7 @@ import 'package:folio_import/folio_import.dart' show FilledDocx, fillDocx;
 
 import 'columns.dart';
 import 'library.dart';
+import 'marks.dart';
 
 /// Formats a text can be written in, with their names and file endings.
 const exportFormats = {
@@ -214,7 +215,8 @@ List<String> _credits(List<Pack> texts) => [
       t.info.attribution,
       if (t.info.licence.id != 'LicenseRef-Unknown') 'Licence: ${t.info.licence.name}',
     ].join('. '),
-    if (i > 0) ...t.info.notes,
+    for (final n in t.info.notes)
+      if (n.startsWith(marksNote) ? t.showsAddedMarks : i > 0) n,
   ],
 ];
 

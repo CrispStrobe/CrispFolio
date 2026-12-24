@@ -14,6 +14,7 @@ import 'export.dart';
 import 'folder.dart';
 import 'import_text.dart';
 import 'library.dart';
+import 'marks.dart';
 import 'mcp.dart';
 import 'models.dart';
 import 'services.dart';
@@ -78,7 +79,7 @@ final _own = {
   ),
   'export': (
     'Writes a text into a file, also with translations beside it',
-    'folio export <text> [--format=…] [--with=…] [--view=…] [--by=…] [--ref=…] [--out=…]\n'
+    'folio export <text> [--format=…] [--with=…] [--view=…] [--by=…] [--ref=…] [--marks] [--out=…]\n'
         'folio export <text> --with=<translation> --into=<document.docx> --out=<new.docx>\n\n'
         'Formats: ${exportFormats.entries.map((e) => '${e.key} (${e.value.$1})').join(', ')}.\n'
         '  --with   ids of the texts beside it, with commas, such as a translation\n'
@@ -86,6 +87,7 @@ final _own = {
         '  --by     passages, or sentences that belong together. Lines are sentences unless you\n'
         '           say otherwise. This works with one text beside it.\n'
         '  --ref    only this place\n'
+        '  --marks  Hebrew, Arabic or Greek with the vowel points or accents that a program adds\n'
         '  --into   the Word document the text was imported from: the translation takes the place\n'
         '           of its text, and the layout stays\n'
         '  --out    the file; without it <text>.<ending>',
@@ -359,6 +361,7 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
     ..addOption('view', allowed: ExportLayout.values.map((l) => l.name), defaultsTo: 'columns')
     ..addOption('by', allowed: const ['passages', 'sentences'])
     ..addOption('ref')
+    ..addFlag('marks', negatable: false)
     ..addOption('into')
     ..addOption('out');
   final parsed = parser.parse(arguments);
@@ -373,7 +376,7 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
       exportFormats.entries.where((e) => e.value.$2 == ending).firstOrNull?.key ??
       'text';
   final bytes = exportText(
-    pack,
+    parsed.flag('marks') ? await readWithMarks(library, pack) : pack,
     format,
     beside: [
       for (final id in parsed.option('with')?.split(',') ?? const <String>[])

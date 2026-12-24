@@ -125,7 +125,8 @@ Future<(Marker, List<PackInfo>, int)> markerFor(
   return known[key] = (marker, used, left);
 }
 
-const _by = 'A program added marks to a copy of the words. It learnt from ';
+/// Begins the note of a text with marks that a program added.
+const marksNote = 'A program added marks to a copy of the words. It learnt from ';
 
 /// Whether [pack] is in a language that leaves marks out, and has them on fewer
 /// than half of its words.
@@ -179,14 +180,34 @@ Uint8List withMarks(Uint8List text, List<Uint8List> sources) {
   }
   final info = pack.info.withNotes([
     for (final n in pack.info.notes)
-      if (!n.startsWith(_by)) n,
-    '$_by${[for (final e in editions) '${e.info.title} (${e.info.licence.id})'].join(', ')}. '
+      if (!n.startsWith(marksNote)) n,
+    '$marksNote${[for (final e in editions) '${e.info.title} (${e.info.licence.id})'].join(', ')}. '
         'Expect errors.',
   ]);
   return (PackBuilder.from(pack, info: info)
         ..layer('marked', marked)
         ..layer('marking', marking))
       .build();
+}
+
+/// [pack] with added marks to read, learnt now if it does not have them yet.
+Future<Pack> readWithMarks(Library library, Pack pack) async {
+  if (!hasOptionalMarks(pack.info.language)) {
+    throw UserError('Marks can be added to Hebrew, Arabic and Ancient Greek only');
+  }
+  if (pack.layerNames.contains('marked')) return pack.withAddedMarks;
+  final sources = <Uint8List>[];
+  for (final id in markSources(library, pack.info.language, but: pack.info.id)) {
+    final source = await library.open(id);
+    if (!lacksMarks(source)) sources.add(PackBuilder.from(source).build());
+  }
+  if (sources.isEmpty) {
+    final advice = marksFrom(pack.info)?.info().id;
+    throw UserError(
+      'There is no text with marks to learn from.${advice == null ? '' : ' Try: folio get $advice'}',
+    );
+  }
+  return Pack.open(withMarks(PackBuilder.from(pack).build(), sources)).withAddedMarks;
 }
 
 String _describe(MarkedWord w) => switch (w.marking) {

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
@@ -38,6 +40,18 @@ void main() {
             ..token('και', after: ''))
           .build();
 
+  test('a text can be read with marks without storing them', () async {
+    final library = MemoryLibrary([Pack.open(edition), Pack.open(bare)]);
+    final read = await readWithMarks(library, await library.open('bare'));
+    expect(read.passageText(1), 'καί');
+    expect((await library.open('bare')).layerNames, isNot(contains('marked')));
+    final alone = MemoryLibrary([Pack.open(bare)]);
+    expect(
+      () async => readWithMarks(alone, await alone.open('bare')),
+      throwsA(isA<UserError>().having((e) => '$e', 'advice', contains('folio get sblgnt'))),
+    );
+  });
+
   test('the marked words are a layer beside the printed ones', () {
     expect(lacksMarks(Pack.open(edition)), isFalse);
     expect(lacksMarks(Pack.open(bare)), isTrue);
@@ -50,6 +64,17 @@ void main() {
     expect(howMarked(marked, 2)!.readings, isEmpty, reason: 'never seen');
     expect(marked.info.notes.single, contains('Title of edition (CC-BY-4.0)'));
     expect(marked.searchLayers, allOf(contains('marked'), isNot(contains('marking'))));
+    // Read with them, only the shown words differ.
+    final read = marked.withAddedMarks;
+    expect(read.showsAddedMarks, isTrue);
+    expect(read.withAddedMarks, same(read));
+    expect(read.passageText(0), '«λόγος αγνωστον ἀρχῇ.');
+    expect(read.layer('text')!.terms[read.layer('text')!.id(0)], 'λο');
+    expect(marked.passageText(0), '«λογος αγνωστον ἀρχη.');
+    expect(Pack.open(bare).withAddedMarks.showsAddedMarks, isFalse);
+    String written(Pack p) => utf8.decode(exportText(p, 'text'));
+    expect(written(marked), allOf(contains('λογος'), isNot(contains(marksNote))));
+    expect(written(read), allOf(contains('λόγος'), contains(marksNote)));
     // Doing it again replaces the note.
     expect(Pack.open(withMarks(withMarks(bare, [edition]), [edition])).info.notes, hasLength(1));
     expect(() => withMarks(bare, [bare]), throwsA(isA<UserError>()));

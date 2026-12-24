@@ -170,6 +170,21 @@ class Layer {
   }
 }
 
+/// The printed words, each read as [_added] has it if it is there. Terms and
+/// positions stay those of the printed words.
+class _WordsWithMarks extends Layer {
+  _WordsWithMarks(Layer words, this._added)
+    : super._(words.name, words.terms, words._column, words._counts, words._offsets, words._data);
+
+  final Layer _added;
+
+  @override
+  String value(int token) {
+    final added = _added.value(token);
+    return added.isEmpty ? super.value(token) : added;
+  }
+}
+
 /// A division of a text.
 class Section {
   Section(this.name, this.first);
@@ -219,6 +234,21 @@ class Pack {
   final List<String> layerNames;
   final Uint8List? Function(String) _section;
   final _layers = <String, Layer>{};
+
+  /// Whether the words are read with the marks that a program added.
+  bool get showsAddedMarks => _layers['text'] is _WordsWithMarks;
+
+  /// The same text, read with the marks that a program added: the layer
+  /// `marked`. For showing only. Without such marks, the text itself.
+  late final Pack withAddedMarks = switch (layer('marked')) {
+    final added? when !showsAddedMarks => Pack._(
+      info,
+      tokenCount,
+      layerNames,
+      _section,
+    ).._layers['text'] = _WordsWithMarks(layer('text')!, added),
+    _ => this,
+  };
 
   Uint32List _words(String name) => _section(
     name,

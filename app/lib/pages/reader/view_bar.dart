@@ -216,7 +216,7 @@ class _OptionsBar extends StatelessWidget {
     final glosses = byWord && pack.layerNames.contains('gloss');
     final other = beside;
     final isLinked = other != null && linked(pack, other);
-    final marks = !byWord && pack.layerNames.contains('marked');
+    final marks = pack.layerNames.contains('marked');
     // The best of the models that this device can hold.
     final better = other == null
         ? null

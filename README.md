@@ -214,6 +214,7 @@ the installed texts that have them:
 ./folio get sblgnt && ./folio marks 'εν αρχη ην ο λογος'  # ἐν ἀρχῇ ἦν ὁ λόγος
 ./folio marks --text=<text> --ref=1                       # a passage of a text
 ./folio marks --accents=yes 'בראשית ברא אלהים את השמים'   # with the accents of the Codex
+./folio export <text> --marks --out=marked.docx           # a whole text, or in the app
 ```
 
 A model marks words that the texts do not know for sure. It needs the native library of CrispEmbed

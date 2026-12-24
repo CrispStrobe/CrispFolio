@@ -68,7 +68,7 @@ class _WordDetailsState extends State<_WordDetails> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          _pack.text(word.$2, word.$3).replaceAll(RegExp(r'[,.;·:]+$'), ''),
+          _pack.text(word.$2, word.$3).replaceAll(_closing, ''),
           textDirection: direction,
           style: readingStyle(context, info.language, 32).copyWith(height: 1.4),
         ),
@@ -116,23 +116,21 @@ class _WordDetailsState extends State<_WordDetails> {
     );
   }
 
+  static final _closing = RegExp(r'[,.;·:]+$');
+
   /// The word with the marks that a program added, and where they come from.
   Widget? _marks(BuildContext context, int from, int to) {
-    final how = howMarked(_pack, from), marked = _pack.layer('marked');
-    if (how == null || marked == null) return null;
+    final how = howMarked(_pack, from);
+    if (how == null) return null;
     final theme = Theme.of(context), info = _pack.info;
     String percent(Reading r) => '${(r.share * 100).round()} %';
     final others = [for (final r in how.readings.skip(1)) '${r.text} (${percent(r)})'];
-    final word = [
-      for (var t = from; t < to; t++)
-        marked.value(t).isEmpty ? _pack.layer('text')!.value(t) : marked.value(t),
-    ].join();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (how.ref != null || how.readings.isNotEmpty)
           Text(
-            word,
+            _pack.withAddedMarks.text(from, to).replaceAll(_closing, ''),
             textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
             style: readingStyle(context, info.language, 26),
           ),

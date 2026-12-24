@@ -1,4 +1,6 @@
+import 'package:crispfolio/parts/passage_text.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,6 +16,34 @@ ImportResult _bare() => importMacula([
 ], info('bare', 'grc', 'bible'));
 
 void main() {
+  testWidgets('doubtful words are underlined', (tester) async {
+    final shelf = await shelfWith([
+      greek(),
+      importMacula([
+        head,
+        'JHN 1:1!1\tτις\t \t\t\t\t',
+        'JHN 1:1!2\tτίς\t \t\t\t\t',
+        'JHN 1:1!3\tτὶς\t \t\t\t\t',
+      ], info('who', 'grc', 'bible')),
+      importMacula([
+        head,
+        'JHN 1:1!1\tτις\t \t\t\t\t',
+        'JHN 1:1!2\tλογος\t.\t\t\t\t',
+      ], info('bare', 'grc', 'bible')),
+    ]);
+    await shelf.addMarks('bare');
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of bare').first);
+    await tester.pumpAndSettle();
+    final text = find.descendant(of: find.byType(PassageText), matching: find.byType(RichText));
+    final underlined = [
+      for (final s in (tester.widget<RichText>(text.first).text as TextSpan).children!)
+        if (s.style?.decoration == TextDecoration.underline) s.toPlainText(),
+    ];
+    expect(underlined, hasLength(1));
+    expect(withoutMarks(underlined.single, 'grc'), 'τις');
+  });
+
   for (final size in [phone, desktop]) {
     testWidgets('marks are shown on demand, with where they come from ($size)', (tester) async {
       final shelf = await shelfWith([greek(), _bare()]);

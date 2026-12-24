@@ -1,5 +1,6 @@
 import 'package:flutter/rendering.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
@@ -71,7 +72,8 @@ class _PassageTextState extends State<PassageText> {
   @override
   Widget build(BuildContext context) {
     final pack = widget.pack;
-    final text = pack.layer('text')!, after = pack.layer('after')!;
+    final shown = widget.marks ? pack.withAddedMarks : pack;
+    final text = shown.layer('text')!, after = pack.layer('after')!;
     final colors = Theme.of(context).colorScheme;
     final markedColor = markColor(context);
     Color? colorOf(int token) {
@@ -85,17 +87,24 @@ class _PassageTextState extends State<PassageText> {
     final end = widget.from < widget.to ? pack.end(pack.passageOf(widget.to - 1)) : widget.to;
     _offsets.clear();
     _ends.clear();
-    final added = widget.marks ? pack.layer('marked') : null;
     final spans = <TextSpan>[];
     final run = StringBuffer(widget.lead);
     var length = widget.lead.length;
     Color? color;
+    var doubted = false;
     void flush(Color? next) {
       if (run.isNotEmpty) {
         spans.add(
           TextSpan(
             text: run.toString(),
-            style: color == null ? null : TextStyle(backgroundColor: color),
+            style: color == null && !doubted
+                ? null
+                : TextStyle(
+                    backgroundColor: color,
+                    decoration: doubted ? TextDecoration.underline : null,
+                    decorationStyle: TextDecorationStyle.dotted,
+                    decorationColor: colors.tertiary,
+                  ),
           ),
         );
         run.clear();
@@ -111,12 +120,26 @@ class _PassageTextState extends State<PassageText> {
     for (var t = widget.from; t < widget.to; t++) {
       final next = colorOf(t);
       if (next != color) flush(next);
+      if (shown.showsAddedMarks) {
+        // What is told at the first token of a word is for all of it.
+        final doubts = switch (howMarked(pack, t)) {
+          null => doubted && t > widget.from && after.value(t - 1).isEmpty,
+          final how => how.readings.isNotEmpty && how.readings.first.share < sureShare,
+        };
+        if (doubts != doubted) {
+          flush(next);
+          doubted = doubts;
+        }
+      }
       _offsets.add(length);
-      final marked = added?.value(t) ?? '';
-      write(marked.isEmpty ? text.value(t) : marked);
+      write(text.value(t));
       _ends.add(length);
       // Do not mark the space behind the last marked word.
       if (color != null && (t + 1 == widget.to || colorOf(t + 1) != color)) flush(null);
+      if (doubted && after.value(t).isNotEmpty) {
+        flush(color);
+        doubted = false;
+      }
       var gap = after.value(t);
       if (t + 1 == widget.to) gap = t + 1 == end ? gap.trimRight() : closing(gap);
       // Hemistichs are joined by a stroke in the text and stand on lines here.
