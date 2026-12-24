@@ -57,6 +57,23 @@ void main() {
     expect(hebrew.restore('ברא').single.share, greaterThan(0.9));
   });
 
+  test('Hebrew words behind a prefix and bare stems seen behind a prefix are pointed', () {
+    // Seen bare (`דָּבָר`, `הָאָרֶץ`), now behind a prefix (`ו` / `ל`).
+    final prefixed = hebrew.restore('ודבר והארץ');
+    expect(prefixed.first.marking, Marking.added);
+    expect(prefixed.first.text, compose('וְדָבָר'));
+    expect(prefixed.first.share, lessThan(0.9));
+    expect(prefixed.last.text, compose('וְהָאָרֶץ'));
+    expect(withoutMarks(join(prefixed), 'hbo'), 'ודבר והארץ');
+
+    // Seen only behind `ה` (`הַשָּׁמַיִם`), now bare (`שמים`) — dagesh forte removed.
+    final bare = hebrew.restore('שמים').single;
+    expect(bare.marking, Marking.added);
+    expect(bare.text, compose('שָׁמַיִם'));
+    expect(bare.share, lessThan(0.9));
+    expect(withoutMarks(bare.text, 'hbo'), 'שמים');
+  });
+
   test('texts without marks teach nothing', () {
     final marker = Marker('ar');
     expect(marker.learn('في البدء كان الكلمة'), isFalse);
@@ -217,6 +234,28 @@ void main() {
       String mark(String text) => join(greek.restore(text, quoted: quotedIn([john], text)));
       expect(mark('ην προς τον θεον.'), 'ἦν πρὸς τὸν θεόν.');
       expect(mark('ην προς τον θεον και'), 'ἦν πρὸς τὸν θεὸν καὶ'.replaceFirst('καὶ', 'καί'));
+    });
+
+    test('quotations in another spelling keep the reader’s letters and transfer marks', () {
+      // Hebrew plene `אלוהים` quoting defective `אֱלֹהִים`.
+      const plene = 'בראשית ברא אלוהים את השמים ואת הארץ';
+      final quoted = quotedIn([bible], plene);
+      expect(quoted, hasLength(1));
+      expect((quoted.single.first, quoted.single.count), (0, 7));
+      final restored = hebrew.restore(plene, quoted: quoted);
+      expect(join(restored), compose('בְּרֵאשִׁית בָּרָא אֱלוֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ'));
+      expect(withoutMarks(join(restored), 'hbo'), plene);
+      expect(restored.where((w) => w.marking == Marking.quoted), hasLength(7));
+
+      // Arabic without hamza (`الاول` quoting `الْأَوَّلُ`).
+      final arEdition = edition('ar', 'ar', ['أَنَا الْأَوَّلُ وَالْآخِرُ عِنْدَ اللَّهِ']);
+      final arMarker = taught('ar', ['أَنَا الْأَوَّلُ وَالْآخِرُ عِنْدَ اللَّهِ']);
+      const noHamza = 'انا الاول والاخر عند الله';
+      final arQuoted = quotedIn([arEdition], noHamza);
+      expect(arQuoted, hasLength(1));
+      final arRestored = arMarker.restore(noHamza, quoted: arQuoted);
+      expect(withoutMarks(join(arRestored), 'ar'), noHamza);
+      expect(arRestored.where((w) => w.marking == Marking.quoted), hasLength(5));
     });
   });
 

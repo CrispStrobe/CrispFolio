@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **FD-1 & FD-2 follow-ups**: added Hebrew inseparable-prefix vocalisation fallback (learning
+  prefix pointing and stripped stems in both directions, handling begadkefat dagesh lene and
+  dagesh forte) in `marks.dart`, and spelling-variant quotation matching and mark transfer
+  (Hebrew plene/defective `ו`/`י` and Arabic hamza variants) in `marks_quoted.dart`.
 - **IMP-15, Web worker memory, streaming model storage, and crash recovery**: streamed 100 MB model
   chunks directly into IndexedDB via `ChunkedStorage`/`_ChunkedWorkshop` (`storage_web.dart`,
   `jobs_web.dart`) instead of buffering ~3x RAM; guarded missing chunks and wired `onerror` in

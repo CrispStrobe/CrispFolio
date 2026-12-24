@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'fold.dart';
 import 'pack.dart';
+import 'similar.dart';
 import 'unicode.dart';
 import 'words.dart';
 
@@ -187,6 +188,11 @@ class Marker {
   /// and in question words, it stays acute.
   final _toneBefore = <int, (int, int)>{}, _toneIn = <int, (int, int)>{};
 
+  /// For Hebrew: learnt marks on inseparable prefixes (`ו ה ב כ ל מ ש`) before
+  /// a following letter, and stems observed behind a prefix.
+  final _prefixMarks = <String, Map<String, int>>{};
+  final _stripped = <String, Map<String, int>>{};
+
   /// Words learnt.
   int get words => _words;
   int _words = 0;
@@ -211,6 +217,7 @@ class Marker {
       marked: word.where((l) => l.marks.isNotEmpty).length,
       grave: accents.contains(_grave) ? 1 : 0,
       acute: accents.contains(_acute) ? 1 : 0,
+      key: _keyOf(word),
     );
   }();
 
@@ -238,6 +245,7 @@ class Marker {
         () => _Count(_readingCount++),
       );
       count.times++;
+      if (_family == 'hebrew' && word.letters >= 3) _learnHebrewPrefix(word.key, word.reading);
       final last = i + 1 == words.length;
       _increase(_after, _pair(count.number, i == 0 ? _none : words[i - 1].id));
       _increase(_before, _pair(count.number, last ? _none : words[i + 1].id));
@@ -253,6 +261,133 @@ class Marker {
   }
 
   static void _increase(Map<int, int> map, int key) => map[key] = (map[key] ?? 0) + 1;
+
+  static void _bump(Map<String, Map<String, int>> table, String key, String value) {
+    final inner = table[key] ??= {};
+    inner[value] = (inner[value] ?? 0) + 1;
+  }
+
+  static const _hebrewPrefixes = {'ו', 'ה', 'ב', 'כ', 'ל', 'מ', 'ש'};
+  static const _begadkefat = {'ב', 'ג', 'ד', 'כ', 'פ', 'ת'};
+  static const _dageshPrefixes = {'ה', 'מ', 'ש'};
+  static const _defaultHebrewPrefix = {
+    'ו': '\u05B0',
+    'ה': '\u05B7',
+    'ב': '\u05B0',
+    'כ': '\u05B0',
+    'ל': '\u05B0',
+    'מ': '\u05B4',
+    'ש': '\u05B6',
+  };
+
+  /// Records prefix pointing and the stem beneath an inseparable Hebrew prefix
+  /// so words seen only with or only without a prefix can still be pointed.
+  void _learnHebrewPrefix(String key, String reading) {
+    final marks = reading.split(',');
+    if (key.length != marks.length) return;
+    void record(String wordKey, List<String> wordMarks) {
+      if (wordKey.length < 3) return;
+      final prefix = wordKey[0];
+      if (!_hebrewPrefixes.contains(prefix)) return;
+      final next = wordKey[1];
+      _bump(_prefixMarks, '$prefix:$next', wordMarks[0]);
+      _bump(_prefixMarks, '$prefix:', wordMarks[0]);
+      final stemKey = wordKey.substring(1);
+      final stemMarks = wordMarks.sublist(1);
+      // Remove dagesh forte induced by ה/מ/ש on non-begadkefat letters.
+      if (_dageshPrefixes.contains(prefix) && !_begadkefat.contains(next)) {
+        stemMarks[0] = stemMarks[0].replaceAll('\u05BC', '');
+      }
+      _bump(_stripped, stemKey, stemMarks.join(','));
+      if (prefix == 'ו' && stemKey.length >= 3 && _hebrewPrefixes.contains(stemKey[0])) {
+        record(stemKey, stemMarks);
+      }
+    }
+
+    record(key, marks);
+  }
+
+  String _bestPrefixMark(String prefix, String nextKey) {
+    Map<String, int>? options = _prefixMarks['$prefix:$nextKey'] ?? _prefixMarks['$prefix:'];
+    if (options == null || options.isEmpty) return _defaultHebrewPrefix[prefix] ?? '';
+    return (options.entries.toList()..sort((a, b) => b.value.compareTo(a.value))).first.key;
+  }
+
+  /// Fallback for Hebrew words seen only without a leading prefix, or seen only
+  /// behind one.
+  MarkedWord? _restoreHebrewPrefix(String original, List<_Letter> word, bool marked) {
+    final key = _keyOf(word);
+    if (key.length < 2) return null;
+    final candidates = <String, double>{};
+
+    void addStem(List<String> prefixes, String stemKey) {
+      final stemId = _ids[stemKey];
+      final Map<String, int>? stemReadings = stemId != null && _readings[stemId] != null
+          ? {for (final e in _readings[stemId]!.entries) e.key: e.value.times}
+          : _stripped[stemKey];
+      if (stemReadings == null || stemReadings.isEmpty) return;
+      final prefixMarks = <String>[];
+      var rest = stemKey;
+      for (var i = prefixes.length - 1; i >= 0; i--) {
+        prefixMarks.insert(0, _bestPrefixMark(prefixes[i], rest[0]));
+        rest = '${prefixes[i]}$rest';
+      }
+      for (final MapEntry(key: stemReading, value: count) in stemReadings.entries) {
+        final stemMarks = stemReading.split(',');
+        // Begadkefat letters lose dagesh lene behind vocalic prefixes (ו/ב/כ/ל).
+        if (!_dageshPrefixes.contains(prefixes.last) &&
+            _begadkefat.contains(stemKey[0]) &&
+            stemMarks.isNotEmpty) {
+          stemMarks[0] = stemMarks[0].replaceAll('\u05BC', '');
+        }
+        final full = [...prefixMarks, ...stemMarks];
+        if (!_agrees(word, full)) continue;
+        final joined = full.join(',');
+        candidates[joined] = (candidates[joined] ?? 0) + count;
+      }
+    }
+
+    // 1. Word has a prefix whose stem was learnt bare (or under another prefix).
+    if (key.length >= 3 && _hebrewPrefixes.contains(key[0])) {
+      addStem([key[0]], key.substring(1));
+      if (candidates.isEmpty &&
+          key.length >= 4 &&
+          key[0] == 'ו' &&
+          _hebrewPrefixes.contains(key[1])) {
+        addStem([key[0], key[1]], key.substring(2));
+      }
+    }
+
+    // 2. Bare word seen only behind an inseparable prefix.
+    if (candidates.isEmpty) {
+      if (_stripped[key] case final fromPrefix?) {
+        for (final MapEntry(key: reading, value: count) in fromPrefix.entries) {
+          if (!_agrees(word, reading.split(','))) continue;
+          candidates[reading] = (candidates[reading] ?? 0) + count;
+        }
+      }
+    }
+
+    if (candidates.isEmpty) return null;
+    // Discount inferred readings so they stay clearly less certain than exact hits.
+    final total = candidates.values.reduce((a, b) => a + b);
+    final sum = total * 1.5 + 0.5;
+    final sorted = candidates.entries.toList()
+      ..sort((a, b) {
+        final byScore = b.value.compareTo(a.value);
+        return byScore != 0 ? byScore : a.key.compareTo(b.key);
+      });
+    final found = [
+      for (final e in sorted) Reading(_write(word, e.key.split(','), grave: false), e.value / sum),
+    ];
+    final text = found.first.text;
+    return MarkedWord(
+      original,
+      text,
+      marked && text == original ? Marking.kept : Marking.added,
+      found,
+    );
+  }
 
   static bool _noPause(String text, Match word, Match next) =>
       text.substring(word.end, next.start).trim().isEmpty;
@@ -345,6 +480,9 @@ class Marker {
     final marked = word.any((l) => l.marks.isNotEmpty);
     final readings = _readings[id];
     if (readings == null) {
+      if (_family == 'hebrew') {
+        if (_restoreHebrewPrefix(original, word, marked) case final inferred?) return inferred;
+      }
       return MarkedWord(original, original, marked ? Marking.kept : Marking.unknown, const []);
     }
     int total(Iterable<int?> counts) => counts.fold(0, (sum, n) => sum + (n ?? 0));
@@ -457,11 +595,13 @@ class _Form {
     required this.marked,
     required this.grave,
     required this.acute,
+    required this.key,
   });
 
   /// Number of the bare word.
   final int id;
   final String reading;
+  final String key;
 
   /// Letters, those with marks, and the accents on the last syllable.
   final int letters, marked, grave, acute;

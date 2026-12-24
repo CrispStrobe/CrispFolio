@@ -59,9 +59,6 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     letters that stay as they are, and each says where it comes from. Models and measurements are in
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
-    - **FD-1 follow-up** (claimed): Hebrew words behind a prefix such as "and" or "the" that were seen only
-      without it, or the other way round.
-    - **FD-2 follow-up** (claimed): quotations in another spelling.
     - **FD-3, with models** (after `DIA-02` and `DIA-03`): Ichkil for Arabic and Nakdimon for modern
       Hebrew, through CrispEmbed on computers and Android. The same GGUF files in Dart for browsers,
       with the same results. Words that FD-1 knows for certain stay as they are.
@@ -102,3 +99,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       model is removed; one row of attempts for a download, not attempts within attempts (128
       requests and 35 s before "no network"); no progress counted twice; a half-loaded model only
       continued from the same address; no outdated pack in the cache after a text is replaced.
+    - **IMP-21, Importer and query hardening with corrupt-input tests** (claimed): convert raw
+      decompression/archive/XML exceptions into `FormatException` and bounds-check binary offsets
+      across `dictionary.dart` (StarDict), `sword.dart`, `docx.dart`, `documents.dart` (EPUB),
+      `tei.dart`, and `tustep.dart`, plus corrupt-input and query fuzz tests.
