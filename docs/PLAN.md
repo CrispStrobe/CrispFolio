@@ -74,16 +74,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       The models that exist fail on the Bible: 58 % of the words right, where the texts we
       have give 66 %.
 23. **Codebase improvements** (one lane at a time, each a branch of its own, merged to `main`):
-    - **IMP-02, CI gates and lints** (claimed): enforce `tool/licence_check.dart` on `app/` in CI (currently
-      skipped silently), add `dart format --output=none --set-exit-if-changed`, add web compilation
-      (`flutter build web`, `dart compile js lib/worker.dart`) and browser tests (`dart test -p chrome`)
-      in CI, and tighten `analysis_options.yaml` (`strict-inference`, `unawaited_futures`,
-      `cancel_subscriptions`, `close_sinks`).
     - **IMP-03, Native FFI lifecycle and safety**: keep persistent worker isolates with open native
       sessions in `NativeTranslator` and `NativeEncoder` instead of reloading models on every call,
       prevent native memory leaks on stream cancellation, pass `onError` in `NativeTranslator`, and
       add null-pointer checks in `native/crispasr/translate.cpp`.
-    - **IMP-04, Pack and archive performance**: avoid decoding zip archives twice and cap
+    - **IMP-04, Pack and archive performance** (claimed): avoid decoding zip archives twice and cap
       decompression size in `CorpusImport`; avoid redundant `PackBuilder.from(pack).build()`
       round-trips in `commands/meaning.dart`; binary-search `Pack.page()` and index prefix lookups
       in `Pack.find()`.

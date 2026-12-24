@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-02, CI gates and lints**: added `--app`/`--require-app` to `tool/licence_check.dart` and
+  wired it into the CI `app` job so app dependencies are no longer skipped; added formatting,
+  Chrome browser tests (`folio_core`, `folio_translate`), and web/worker build checks to
+  `.github/workflows/ci.yml`; enabled `strict-inference`, `unawaited_futures`,
+  `cancel_subscriptions`, and `close_sinks` in `analysis_options.yaml`.
 - **IMP-01, Storage and binary safety**: fixed IndexedDB `_clear` inclusive upper-bound deletion
   bug (`storage_web.dart`), added filename and pack ID validation against path traversal in
   `_FolderStorage`, `PackInfo.fromJson`, and `FolderLibrary`, and added bounds/alignment checks

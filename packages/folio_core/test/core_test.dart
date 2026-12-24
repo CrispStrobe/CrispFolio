@@ -142,19 +142,34 @@ void main() {
       expect(() => Pack.open(fakePack(['not', 'a', 'map'])), throwsFormatException);
       expect(
         () => Pack.open(
-          fakePack({'info': goodInfo('../evil'), 'tokens': 0, 'layers': [], 'sections': {}}),
+          fakePack({
+            'info': goodInfo('../evil'),
+            'tokens': 0,
+            'layers': <String>[],
+            'sections': <String, Object?>{},
+          }),
         ),
         throwsFormatException,
       );
       expect(
         () => Pack.open(
-          fakePack({'info': goodInfo('a..b'), 'tokens': 0, 'layers': [], 'sections': {}}),
+          fakePack({
+            'info': goodInfo('a..b'),
+            'tokens': 0,
+            'layers': <String>[],
+            'sections': <String, Object?>{},
+          }),
         ),
         throwsFormatException,
       );
       expect(
         () => Pack.open(
-          fakePack({'info': goodInfo('ok'), 'tokens': -1, 'layers': [], 'sections': {}}),
+          fakePack({
+            'info': goodInfo('ok'),
+            'tokens': -1,
+            'layers': <String>[],
+            'sections': <String, Object?>{},
+          }),
         ),
         throwsFormatException,
       );
