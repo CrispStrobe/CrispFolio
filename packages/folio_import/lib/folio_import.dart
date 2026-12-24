@@ -19,6 +19,7 @@ export 'src/lexicon.dart';
 export 'src/loader.dart' show Fetch, fromMirror, mirrorName, toMirror, unpacked;
 export 'src/report.dart';
 export 'src/sefaria.dart';
+export 'src/sword.dart';
 export 'src/tatoeba.dart';
 export 'src/tei.dart';
 export 'src/tokenise.dart' show addPassage, FixedToken;

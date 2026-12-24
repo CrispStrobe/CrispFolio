@@ -257,26 +257,30 @@ Future<int> _import(FolderLibrary library, List<String> arguments) async {
     again: parsed.flag('again'),
   );
   final found = [for (final path in rest) ..._filesIn(path)];
-  // The files of a dictionary for StarDict belong together.
-  final dictionaries = {
-    for (final (path, _) in found)
-      if (path.toLowerCase().endsWith('.ifo')) starDictStem(path)!,
-  };
-  List<String> together(String path) {
-    final stem = path.toLowerCase().endsWith('.ifo') ? starDictStem(path) : null;
-    if (stem == null) return [path];
-    final all = File(path).parent.listSync().whereType<File>().map((f) => f.path);
-    return [
-      for (final p in all)
-        if (starDictStem(p) == stem || p == path) p,
+  // Some works are spread over several files, one of which describes them.
+  String whole(String path) => File(path).absolute.path;
+  UserFile read(String path) => (name: whole(path), bytes: Uint8List.fromList(_bytes(path)));
+  final together = <String, List<String>>{}, parts = <String>{};
+  for (final (path, _) in found) {
+    if (!RegExp(r'\.(ifo|conf)$', caseSensitive: false).hasMatch(path)) continue;
+    final belongs = belongingTo(read(path));
+    if (belongs == null) continue;
+    // Given alone, it finds the others beside it, a module below its folder.
+    final folder = File(path).absolute.parent;
+    final near = found.length > 1
+        ? found
+        : _filesIn(path.toLowerCase().endsWith('.conf') ? folder.parent.path : folder.path);
+    final own = [
+      for (final (other, _) in near)
+        if (other != path && belongs(whole(other))) other,
     ];
+    together[path] = own;
+    parts.addAll(own);
   }
-
   final paths = [
     for (final f in found)
-      if (f.$1.toLowerCase().endsWith('.ifo') ||
-          !dictionaries.contains(starDictStem(f.$1)) &&
-              (dictionaries.isEmpty || !besideDictionary(f.$1)))
+      if (together.containsKey(f.$1) ||
+          !parts.contains(f.$1) && (together.isEmpty || !besideDictionary(f.$1)))
         f,
   ];
   if (work.facts.containsKey('id') && paths.length > 1) {
@@ -287,14 +291,13 @@ Future<int> _import(FolderLibrary library, List<String> arguments) async {
   for (final (path, name) in paths) {
     final Iterable<UserFile> files;
     try {
-      final folder = name.substring(0, name.length - name.split(RegExp(r'[/\\]')).last.length);
-      files = unzipped([
-        for (final p in together(path))
-          (
-            name: p == path ? name : '$folder${p.split(RegExp(r'[/\\]')).last}',
-            bytes: Uint8List.fromList(_bytes(p)),
-          ),
-      ]).toList();
+      final own = together[path];
+      files = own == null
+          ? unzipped([(name: name, bytes: read(path).bytes)]).toList()
+          : [
+              for (final f in unzipped([read(path), ...own.map(read)]))
+                (name: name, bytes: f.bytes),
+            ];
     } on FormatException catch (e) {
       failed++;
       stderr.writeln('$path: ${e.message}');

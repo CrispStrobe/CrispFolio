@@ -16,6 +16,7 @@ const importFormats = {
   'tmx': 'Translation memory (TMX)',
   'tei': 'TEI XML, also dictionaries',
   'stardict': 'Dictionary (StarDict)',
+  'sword': 'SWORD module',
   'tustep': 'TUSTEP',
   'usfm': 'USFM (Bible)',
   'openiti': 'OpenITI mARkdown',

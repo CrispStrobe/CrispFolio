@@ -10,8 +10,14 @@ import 'tokenise.dart';
 /// the layer `supplied`, and Strong's numbers the layer `strong` if [strongs]
 /// is set. Some editions carry numbers guessed by a program: leave those out.
 /// The title of a psalm becomes verse 0 where the edition does not count it.
-ImportResult importUsfm(Iterable<String> files, PackInfo info, {bool strongs = true}) {
-  final reader = _UsfmReader(ImportResult(PackBuilder(info)), strongs: strongs);
+/// With [lemmas], dictionary forms and codes for the form of words are read too.
+ImportResult importUsfm(
+  Iterable<String> files,
+  PackInfo info, {
+  bool strongs = true,
+  bool lemmas = false,
+}) {
+  final reader = _UsfmReader(ImportResult(PackBuilder(info)), strongs: strongs, lemmas: lemmas);
   for (final file in files) {
     reader.read(file.replaceFirst('\uFEFF', ''));
   }
@@ -30,6 +36,11 @@ String? guessNumbering(Iterable<String> files, String language) {
       m[1] == 'c' ? chapter = n : last[chapter] = n;
     }
   }
+  return numberingOf(last, language);
+}
+
+/// The same from the last verse of each psalm.
+String? numberingOf(Map<int, int> last, String language) {
   // Greek and Latin join Psalms 9 and 10, so that 22 is the short 23.
   if ((last[22] ?? 99) < 10) return language.startsWith('gr') ? 'lxx' : 'vul';
   return last[3] == 9 ? null : 'eng';
@@ -51,10 +62,10 @@ final _about = RegExp(r'^(ide|h|toc|toca|rem|sts|usfm|cl|cp|cd|ip|is|iot|io|imt|
 final _parallels = RegExp(r'^(r|mr|sr)$');
 
 class _UsfmReader {
-  _UsfmReader(this.result, {required this.strongs});
+  _UsfmReader(this.result, {required this.strongs, required this.lemmas});
 
   final ImportResult result;
-  final bool strongs;
+  final bool strongs, lemmas;
 
   static final _marker = RegExp(r'\\(\+?)([a-z]+-?[a-z]*\d*)(\*| ?)');
 
@@ -144,9 +155,19 @@ class _UsfmReader {
           }
           final parts = text.split('|');
           final number = parts.length > 1 && strongs
-              ? (RegExp(r'strong="([GH]\d+[a-z]?)').firstMatch(parts[1])?.group(1))
+              ? (RegExp(
+                  r'strong="([GH]\d+[a-z]?(?: [GH]\d+[a-z]?)*)',
+                ).firstMatch(parts[1])?.group(1))
               : null;
-          _write(parts.first, added: added, strong: number);
+          String? about(String name) => parts.length > 1 && lemmas
+              ? RegExp('\\b$name="([^"]+)"').firstMatch(parts[1])?.group(1)
+              : null;
+          _write(
+            parts.first,
+            added: added,
+            strong: number,
+            more: {'lemma': ?about('lemma'), 'morph': ?about('x-morph')},
+          );
         case _ when _headings.hasMatch(name):
           endAside();
           mode = 'heading';
@@ -185,15 +206,20 @@ class _UsfmReader {
     r'^(p|m|po|pr|cls|pmo|pm|pmc|pmr|pi|mi|nb|pc|ph|b|q|qr|qc|qm|qd|li|lh|lf|lim|tr|tc|th)\d?$',
   );
 
-  void _write(String text, {required bool added, String? strong}) {
+  void _write(
+    String text, {
+    required bool added,
+    String? strong,
+    Map<String, String> more = const {},
+  }) {
     final at = _text.length;
     _text.write(text);
-    if (!added && strong == null) return;
+    if (!added && strong == null && more.isEmpty) return;
     for (final w in wordPattern.allMatches(text)) {
       _fixed.add((
         start: at + w.start,
         end: at + w.end,
-        layers: {'strong': ?strong, if (added) 'supplied': 'yes'},
+        layers: {'strong': ?strong, ...more, if (added) 'supplied': 'yes'},
       ));
     }
   }

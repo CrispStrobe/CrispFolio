@@ -66,15 +66,16 @@ Map<String, Map<String, String>> readManifest(String table) {
 String _path(String name) => name.replaceAll(r'\', '/').replaceFirst(RegExp(r'^\./'), '');
 
 /// Unpacks archives that hold several files. Word documents and EPUBs stay.
-/// The files of a dictionary for StarDict become one, named after its `.ifo`.
+/// The files of a dictionary for StarDict or of a SWORD module become one, named
+/// after its `.ifo` or `.conf`.
 Iterable<UserFile> unzipped(Iterable<UserFile> files) {
   final all = [for (final f in files) ..._parts(f)];
   final done = <UserFile>{}, out = <UserFile>[];
   for (final f in all) {
-    final stem = starDictStem(f.name);
-    if (stem == null || !f.name.toLowerCase().endsWith('.ifo')) continue;
+    final belongs = belongingTo(f);
+    if (belongs == null) continue;
     final archive = Archive();
-    for (final part in all.where((o) => starDictStem(o.name) == stem)) {
+    for (final part in all.where((o) => identical(o, f) || belongs(o.name))) {
       done.add(part);
       archive.addFile(ArchiveFile.bytes(part.name.split('/').last, part.bytes)..lastModTime = 0);
     }
@@ -92,21 +93,38 @@ Iterable<UserFile> unzipped(Iterable<UserFile> files) {
 }
 
 /// Whether [name] is that of the licence or the instructions which come with a
-/// program or dictionary.
+/// dictionary, or of a file that a SWORD module brings along but does not use.
 bool besideDictionary(String name) => RegExp(
-  r'(^|/)(copying|install|readme|licen[cs]e|authors|news|changelog)(\.(txt|md|html))?$',
+  r'(^|/)(copying|install|readme|licen[cs]e|authors|news|changelog)(\.(txt|md|html))?$|'
+  r'(^|/)(mods\.d|modules/(texts|comments|lexdict|genbook))/',
   caseSensitive: false,
 ).hasMatch(name.replaceAll(r'\', '/'));
 
-/// The name without its ending if the file is part of a dictionary for
-/// StarDict.
-String? starDictStem(String name) {
-  final m = RegExp(
-    r'^(.*)\.(ifo|idx|dict|syn)(\.gz|\.dz)?$',
-    caseSensitive: false,
-  ).firstMatch(name);
-  return m?[1];
+/// If [f] describes a work that is spread over several files, tells by their
+/// names which others belong to it.
+bool Function(String name)? belongingTo(UserFile f) {
+  final name = _path(f.name).toLowerCase();
+  if (name.endsWith('.ifo')) {
+    final stem = _starDictStem(f.name);
+    return (other) => _starDictStem(other) == stem;
+  }
+  if (!name.endsWith('.conf')) return null;
+  final facts = swordFacts(f.bytes), driver = facts['ModDrv']?.first.toLowerCase();
+  final data = facts['DataPath']?.first.replaceFirst(RegExp(r'^\./'), '').toLowerCase();
+  if (data == null || driver == null) return null;
+  // Except for Bibles and commentaries, it ends with the beginning of the file names.
+  final folder = data.endsWith('/') || !RegExp('ld|genbook').hasMatch(driver);
+  final start = folder ? '${data.replaceFirst(RegExp(r'/$'), '')}/' : data;
+  return (other) {
+    final path = '/${_path(other).toLowerCase()}', at = path.indexOf('/$start');
+    return at >= 0 && !path.substring(at + 1 + start.length).contains('/');
+  };
 }
+
+String? _starDictStem(String name) => RegExp(
+  r'^(.*)\.(ifo|idx|dict|syn)(\.gz|\.dz)?$',
+  caseSensitive: false,
+).firstMatch(_path(name))?[1];
 
 Iterable<UserFile> _parts(UserFile f) sync* {
   final Archive archive;
@@ -151,9 +169,10 @@ bool _isZip(List<int> bytes) => bytes.length > 4 && bytes[0] == 0x50 && bytes[1]
 String? _zipFormat(UserFile f) {
   final names = {for (final p in ZipDecoder().decodeBytes(f.bytes)) p.name};
   if (names.contains('word/document.xml')) return 'docx';
-  if (names.any((n) => n.toLowerCase().endsWith('.ifo')) &&
-      names.every((n) => !n.contains('/') && starDictStem(n) != null)) {
-    return 'stardict';
+  // What [unzipped] has put together lies in no folder.
+  if (names.every((n) => !n.contains('/'))) {
+    if (names.any((n) => n.toLowerCase().endsWith('.ifo'))) return 'stardict';
+    if (names.any((n) => n.toLowerCase().endsWith('.conf'))) return 'sword';
   }
   return names.contains('META-INF/container.xml') ? 'epub' : null;
 }
@@ -269,11 +288,12 @@ class CorpusImport {
         );
       case 'tmx':
         parallel = readTmx(readText(file.name, file.bytes));
-      case 'stardict':
-        if (!_isZip(file.bytes)) throw UserError('Choose all files of the dictionary together');
-        (make, about) = readStarDict({
+      case 'stardict' || 'sword':
+        if (!_isZip(file.bytes)) throw UserError('Choose all files of ${file.name} together');
+        final parts = {
           for (final p in ZipDecoder().decodeBytes(file.bytes)) p.name: p.readBytes()!,
-        });
+        };
+        (make, about) = kind == 'sword' ? readSword(parts) : readStarDict(parts);
       default:
         final source = readText(file.name, file.bytes);
         if (kind == 'tei') about = describeTei(source);

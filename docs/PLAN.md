@@ -26,7 +26,6 @@ Open tasks only.
 12. **Variants**: live readings from the Münster NTVMR.
 15. **More authors**: Cusanus, Baumgarten and Drey. Needs open transcriptions;
    for Baumgarten and Drey we have found only scans.
-16. **SWORD modules**: import from the user's own modules.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
 18. **LOGION**: ask for the licence of the weights behind greCy's transformers.
 19. **Greek corpora** (sizes checked December 2026):

@@ -10,11 +10,11 @@ the same code, in pure Dart. Texts stay on your device. Free software (MIT).
 
 | | |
 |---|---|
-| **Read** | Editions side by side, word by word, with notes, variants and dictionaries |
+| **Read** | Editions side by side, word by word, with notes, variants, dictionaries and sentences as trees; bookmarks and notes of your own |
 | **Search** | Spellings, dictionary forms, grammar, distances, scanning errors, meaning |
 | **Compare** | Editions, quotations, unmarked parallels, word statistics |
 | **Analyse** | Dictionary forms, word classes, forms and syntax with spaCy, greCy, odyCy, LatinCy and DictaBERT models |
-| **Import** | TEI, TUSTEP, OpenITI, Word, EPUB, HTML, Markdown, tables, TMX, plain text, dictionaries (StarDict, TEI Lex-0); one file or a whole corpus |
+| **Import** | TEI, TUSTEP, OpenITI, Word, EPUB, HTML, Markdown, tables, TMX, plain text, dictionaries (StarDict, TEI Lex-0), SWORD modules; one file or a whole corpus |
 | **Translate** | Models on your own computer, or services with your own key; whole texts, with checks |
 | **Export** | Word, HTML, Markdown, CSV, JSON lines, TMX, TEI (dictionaries as Lex-0), plain text, with translations beside the text |
 
@@ -37,6 +37,11 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 collections: Perseus, First1KGreek, GLAUx, Diorisis, the Latin and Greek church fathers, the
 fragments of the Greek historians, papyri, inscriptions, LacusCurtius, The Latin Library, Syriac,
 Coptic, the Mishnah and both Talmuds. In the app: "Find a work in the collections".
+
+For the Bible there is more than texts: the apparatus of the SBL Greek New Testament, the
+Hebrew Old Testament Text Project (`hottp`), parallel passages, study notes in four languages,
+and dictionaries of meanings, people, places, animals, plants and things. `folio aids sblgnt`
+lists what fits a text.
 
 The app needs Flutter 3.50 or later: `cd app && flutter run`.
 
@@ -85,6 +90,8 @@ exact search. For Hebrew, `--model=meaning-hebrew` uses MiqraBERT instead.
 - **TUSTEP**: opens TUSTEP's own files, the exchange format (`#UMWANDLE, …, MODUS=TX`) and
   UTF-8 exports, with its complete character table. `--codes=table.txt` adds your own codes and
   tags, one code, tab and meaning per line.
+- **SWORD**: Bibles, commentaries, dictionaries and other books, as `.zip` or from the folder
+  of a program (`./folio import ~/.sword`). Not modules locked by their publisher.
 
 PDF files have no paragraphs, only places on a page. Convert them to Word or text first.
 

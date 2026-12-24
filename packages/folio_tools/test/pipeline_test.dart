@@ -483,6 +483,28 @@ void main() {
       expect(Pack.open(CorpusImport(library).add(other).packs.single).info.id, 'pax-2');
     });
 
+    test('the modules of a SWORD folder are told apart by their descriptions', () {
+      UserFile module(String id, String driver, String path) =>
+          file('.sword/mods.d/$id.conf', '[$id]\nModDrv=$driver\nDataPath=./modules/$path\n');
+      final files = [
+        module('one', 'RawLD', 'lexdict/rawld/one/one'),
+        module('two', 'RawText', 'texts/rawtext/two'),
+        file('.sword/modules/lexdict/rawld/one/one.idx', 'idx'),
+        file('.sword/modules/lexdict/rawld/one/one.dat', 'dat'),
+        file('.sword/modules/lexdict/rawld/one/dict.old', 'not used'),
+        file('.sword/modules/texts/rawtext/two/nt', 'nt'),
+        file('.sword/modules/texts/rawtext/two/nt.vss', 'vss'),
+        file('.sword/modules/texts/rawtext/two2/nt.vss', 'not used'),
+        file('mine.txt', 'My own text'),
+      ];
+      final [one, two, mine] = unzipped(files).toList();
+      List<String> parts(UserFile f) => [for (final p in ZipDecoder().decodeBytes(f.bytes)) p.name];
+      expect((formatOf(one), formatOf(two)), ('sword', 'sword'));
+      expect(parts(one), ['one.conf', 'one.idx', 'one.dat']);
+      expect(parts(two), ['two.conf', 'nt', 'nt.vss']);
+      expect(mine.name, 'mine.txt');
+    });
+
     test('a dictionary for StarDict is made of several files', () {
       List<int> number(int n) => (ByteData(4)..setUint32(0, n)).buffer.asUint8List();
       final articles = [
