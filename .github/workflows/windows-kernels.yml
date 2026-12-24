@@ -3,6 +3,7 @@ name: Windows kernels
 on:
   push:
     branches: [claude/inspiring-keller-2jkkp9]
+    paths: ['.github/windows-kernels/**', '.github/workflows/windows-kernels.yml']
 permissions:
   contents: read
 jobs:
