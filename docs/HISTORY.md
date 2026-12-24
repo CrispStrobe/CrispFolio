@@ -39,6 +39,9 @@ Completed plan items and lanes, newest first.
   `HomePage` (`Ctrl/Cmd+K` for Search, `Alt+1`–`5` for tabs) and `ReaderPage` (`Ctrl/Cmd+K` for
   Go-to, `Ctrl/Cmd+F` for in-text search, `Ctrl/Cmd+B` to toggle bookmark, `Alt+Left`/`Alt+Right`
   for jump history, `Esc` to close the detail pane), with widget tests in `reader_test.dart`.
+- **IMP-19 and IMP-17 follow-ups**: an address with damaged characters (`#/read/x/%E0%A4%A`) opens
+  the list of texts instead of an empty page. What goes wrong with files, backups, downloads and
+  services is said in German; a test finds messages without it.
 - **IMP-22, Hebrew prefixes by rule**: vowels of the prefixes follow the rules of grammar
   (`marks_prefixes.dart`) instead of words that begin with the same letter. On the test books 50 %
   of the words marked this way are right instead of 26 %, 71.8 % of all words instead of 70.7 % (68.8 %

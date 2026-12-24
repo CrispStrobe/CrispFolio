@@ -110,6 +110,23 @@ void main() {
     ], isEmpty);
   });
 
+  test('what goes wrong with files, downloads and services is said in German', () {
+    appLanguage = 'de';
+    final thrown = RegExp(r'(?:Exception|StateError)\(\s*');
+    final inserted = RegExp(r'\$\{(?:[^{}]|\{[^{}]*\})*\}|\$\w+');
+    final said = {
+      for (final folder in ['../packages/folio_import/lib', '../packages/folio_tools/lib', 'lib'])
+        for (final code in _code(folder).map((c) => c.replaceAll(inserted, 'XY')))
+          for (final t in thrown.allMatches(code))
+            if (_literal.matchAsPrefix(code, t.end) case final m?) _plain(m[1] ?? m[2]!),
+    }..remove('XY');
+    expect(said.length, greaterThan(40));
+    expect([
+      for (final s in said)
+        if (trMessage(s) == s) s,
+    ], isEmpty);
+  });
+
   test('the works in the catalogue have their titles in German, and no others', () {
     // Names of works and editions, and what is written in other languages.
     const same = {

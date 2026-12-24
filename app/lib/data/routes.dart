@@ -53,12 +53,16 @@ FolioRoute parseFolioRoute(String? raw) {
   final trimmed = raw.startsWith('#') ? raw.substring(1) : raw;
   final uri = Uri.tryParse(trimmed.startsWith('/') ? trimmed : '/$trimmed');
   if (uri == null) return const HomeTabRoute(0);
-  final segments = [
-    for (final s in uri.pathSegments)
-      if (s.isNotEmpty) s,
-  ];
+  final List<String> segments;
+  final String? queryText;
+  try {
+    segments = uri.pathSegments.where((s) => s.isNotEmpty).toList();
+    queryText = uri.queryParameters['q']?.trim();
+  } on FormatException {
+    // Characters that were cut off or damaged on the way.
+    return const HomeTabRoute(0);
+  }
   if (segments.isEmpty) return const HomeTabRoute(0);
-  final queryText = uri.queryParameters['q']?.trim();
   switch (segments.first) {
     case 'texts':
       return const HomeTabRoute(0);

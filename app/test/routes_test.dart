@@ -41,6 +41,10 @@ void main() {
       isA<HomeTabRoute>().having((r) => r.index, 'index', 0),
     );
 
+    for (final damaged in ['/read/sblgnt/%E0%A4%A', '/search?q=%FF', '#/read/%FF/1']) {
+      expect(parseFolioRoute(damaged), isA<HomeTabRoute>(), reason: damaged);
+    }
+
     expect(tabRouteName(0), '/');
     expect(tabRouteName(1, query: 'λογος'), '/search?q=%CE%BB%CE%BF%CE%B3%CE%BF%CF%82');
     expect(readerRouteName('sblgnt', ref: 'Joh 1,1'), '/read/sblgnt/Joh%201%2C1');
