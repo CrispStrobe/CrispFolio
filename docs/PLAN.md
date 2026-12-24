@@ -88,3 +88,34 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **IMP-12, Scoped localisation and pluralisation**: replace global mutable `appLanguage` and
       the full-Element-tree rebuild walk in `app/lib/main.dart` with an `InheritedWidget` /
       `LocalizationsDelegate` and proper pluralisation helpers.
+    - **IMP-13, Repo metadata, app CI formatting, and stricter app lints** (claimed): switch GitHub
+      default branch to `main`, populate repo description/homepage/topics, add `app/` formatting
+      check to `.github/workflows/ci.yml`, enable `strict-inference`, `cancel_subscriptions`,
+      `close_sinks`, and `unawaited_futures` in `app/analysis_options.yaml`, and add a manual/tag
+      GitHub Actions release workflow for web deployment and CLI binaries.
+    - **IMP-14, Storage write serialisation, URL/entity safety, and export escaping**: serialise
+      concurrent per-key writes in `app/lib/data/storage_io.dart` and persist `SettingsPage` text
+      size on `onChangeEnd`; percent-encode individual path segments in `_woerterbuch` and
+      bounds-check Unicode scalar values in `_plain` (`commands/reference.dart`); quote YAML
+      frontmatter scalars in Markdown export and expand CSV formula-injection guarding in
+      `export.dart`.
+    - **IMP-15, Web worker memory, streaming model storage, and crash recovery**: stream 100 MB
+      chunks directly into IndexedDB during browser model downloads instead of buffering ~3x RAM
+      (`jobs_web.dart`, `storage_web.dart`), guard missing chunks in `_DatabaseStorage.read`, clear
+      `Jobs._links` after `finish`, bound/evict `_engines` caches in `Jobs` and `FolderLibrary`,
+      respawn crashed workers in `Desk` (`office_web.dart`), and use transferable `ArrayBuffer`
+      lists in `postMessage`.
+    - **IMP-16, MCP server hardening and progress/cancellation**: catch `Object` in
+      `McpServer.handle` so `Error`s return JSON-RPC `-32603` instead of killing `folio mcp`; mark
+      `translate` with `online: true` and align `serverInfo.version`; support MCP
+      `notifications/cancelled` and `notifications/progress` (`_meta.progressToken`) for
+      long-running tools.
+    - **IMP-17, Bookmarks and notes JSON backup and restore**: add JSON export and merge-safe
+      import for marks, notes, and reading places in `app/lib/data/mark.dart` and
+      `app/lib/pages/marks_page.dart` alongside Markdown export.
+    - **IMP-18, Desktop and web keyboard shortcuts**: add `Shortcuts`/`Actions` bindings across the
+      app (`Ctrl/Cmd+K` for search/go-to, `Alt+Left`/`Alt+Right` for reader jump history,
+      `Ctrl/Cmd+B` for bookmark, `Esc` to close detail pane).
+    - **IMP-19, Web deep linking and URL routing**: wire URL state into `FolioApp`
+      (`#/read/<id>/<ref>`, `#/search?q=...`, tab selection) so web passages can be bookmarked or
+      shared and browser Back/Forward works cleanly.
