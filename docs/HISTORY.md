@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **Variants, Single-manuscript transcriptions from Münster**: added Gregory-Aland witness
+  mapping (`manuscriptDocId`), NTVMR TEI transcription URLs (`manuscriptTranscriptAddress`),
+  `teiraw` XML parser (`manuscriptTranscripts`) handling split verses, supplied text, and scribal
+  corrections, and `importManuscriptTranscript` in `packages/folio_import/lib/src/manuscripts.dart`;
+  added `--witness` to `folio manuscripts` / `manuscript_readings`, interactive witness chips and
+  diplomatic transcription viewer beside the text in `app/lib/parts/details/passage_details.dart`,
+  German translations, and unit/widget tests.
 - **FD-5a, Arabic case endings (core, CLI)**: added `withoutArabicCaseEndings` in `marks_layer.dart`
   (stripping final Arabic case and mood vowels *iʿrāb*, including accusative tanwīn before bare alif
   and alif maqṣūra, while keeping shadda, sukūn, and single-letter particles), wired `caseEndings`

@@ -209,9 +209,31 @@ void main() {
         expect(asked, isEmpty);
         await tester.tap(find.text('Ask Münster for the readings of the manuscripts'));
         await tester.pumpAndSettle();
+        expect(find.text('υιου θεου'), findsOneWidget);
+        expect(find.text('left out'), findsOneWidget);
+        expect(find.textContaining('1020'), findsNothing);
+        await tester.tap(find.text('8 more'));
+        await tester.pumpAndSettle();
+        expect(find.textContaining('1020'), findsOneWidget);
+
+        // Selecting witness 01 fetches its single-manuscript transcription beside the text.
+        await tester.ensureVisible(find.widgetWithText(ChoiceChip, '01'));
+        await tester.tap(find.widgetWithText(ChoiceChip, '01'));
+        await tester.pumpAndSettle();
       },
       () => MockClient((request) async {
         asked.add(request.url);
+        if (request.url.path.contains('/transcript/get/')) {
+          return http.Response.bytes(
+            utf8.encode(
+              '<TEI><text><body><ab n="B02K1V1">'
+              '<w>αρχη</w><w>του</w><w>ευαγγελιου</w><w>ιυ</w><w>χυ</w>'
+              '<app><rdg type="orig"></rdg><rdg type="corr" hand="C1"><w>υυ</w><w>θυ</w></rdg></app>'
+              '</ab></body></text></TEI>',
+            ),
+            200,
+          );
+        }
         final many = [for (var i = 1; i <= 20; i++) '10$i'].join(' ');
         return http.Response.bytes(
           utf8.encode(
@@ -224,13 +246,13 @@ void main() {
         );
       }),
     );
-    expect(asked.single.queryParameters['indexContent'], 'Mark.1.1');
-    expect(find.text('υιου θεου'), findsOneWidget);
-    expect(find.text('left out'), findsOneWidget);
-    expect(find.textContaining('1020'), findsNothing);
-    await tester.tap(find.text('8 more'));
-    await tester.pumpAndSettle();
-    expect(find.textContaining('1020'), findsOneWidget);
+    expect(asked, hasLength(2));
+    expect(asked.first.queryParameters['indexContent'], 'Mark.1.1');
+    expect(asked.last.queryParameters['docID'], '20001');
+    expect(asked.last.queryParameters['format'], 'teiraw');
+    expect(find.text('Manuscript 01'), findsOneWidget);
+    expect(find.text('αρχη του ευαγγελιου ιυ χυ'), findsOneWidget);
+    expect(find.text('Correction: left out → υυ θυ (C1)'), findsOneWidget);
   });
 
   testWidgets('keyboard shortcuts switch tabs, bookmark, jump history and close details', (

@@ -253,6 +253,7 @@ const germanMessages = {
   'Münster cannot be reached: {0}': 'Münster ist nicht zu erreichen: {0}',
   'Münster answered {0}': 'Münster hat mit {0} geantwortet',
   'The answer from Münster cannot be read': 'Die Antwort aus Münster lässt sich nicht lesen',
+  'Name a manuscript such as "01", "03" or "P66", and a verse or chapter of the New Testament': 'Nennen Sie eine Handschrift wie „01“, „03“ oder „P66“ und einen Vers oder ein Kapitel des Neuen Testaments',
   '"{0}" and "{1}" have no passages in common': '„{0}“ und „{1}“ haben keine Stellen gemeinsam',
   '"{0}" and "{1}" have nothing in common': '„{0}“ und „{1}“ haben nichts gemeinsam',
   'The words of "{0}" are not analysed': 'Die Wörter von „{0}“ sind nicht bestimmt',

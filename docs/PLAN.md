@@ -21,8 +21,6 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
 11. **Collections**: the columns of Migne for the Patrologia Graeca, which is cited by page and
    line of the scans.
-12. **Variants**: the transcriptions of single manuscripts from Münster beside the text. Their
-    readings are shown already (`folio manuscripts`), for the books that Münster has them for.
 15. **More authors**: Cusanus, Baumgarten and Drey. Needs open transcriptions;
    for Baumgarten and Drey we have found only scans.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
@@ -62,7 +60,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **FD-3, with models** (after `DIA-02` and `DIA-03`): Ichkil for Arabic and Nakdimon for modern
       Hebrew, through CrispEmbed on computers and Android. The same GGUF files in Dart for browsers,
       with the same results. Words that FD-1 knows for certain stay as they are.
-    - **FD-5b, Arabic case endings in the app**: the switch in the reader and on the export page.
+    - **FD-5b, Arabic case endings in the app** (claimed): the switch in the reader and on the export page.
     - **FD-6, our own models** (after `DIA-04` to `DIA-06`): Biblical and rabbinic Hebrew and Greek.
       The models that exist fail on the Bible: 58 % of the words right, where the texts we
       have give 66 %.

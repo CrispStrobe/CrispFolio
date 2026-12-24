@@ -7,8 +7,10 @@ import 'package:folio_import/folio_import.dart'
         manuscriptBooks,
         manuscriptCredit,
         manuscriptReadings,
-        noteOf,
+        manuscriptTranscriptAddress,
+        manuscriptTranscripts,
         manuscriptsAddress,
+        noteOf,
         worksOf,
         worksWith;
 import 'package:http/http.dart' as http;

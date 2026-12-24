@@ -413,6 +413,11 @@ const german = {
   'Ask Münster for the readings of the manuscripts':
       'In Münster nach den Lesarten der Handschriften fragen',
   'Münster has no readings for this verse yet': 'Münster hat zu diesem Vers noch keine Lesarten',
+  'Transcription of a manuscript': 'Abschrift einer Handschrift',
+  'Manuscript {0}': 'Handschrift {0}',
+  'Münster has no transcription of {0} for this verse':
+      'Münster hat zu diesem Vers noch keine Abschrift von {0}',
+  'Correction: {0}': 'Berichtigung: {0}',
   'At the beginning': 'Am Anfang',
   'After "{0}"': 'Nach „{0}“',
   'not preserved': 'nicht erhalten',
