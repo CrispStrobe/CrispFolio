@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-17, Bookmarks and notes JSON backup and restore**: added versioned JSON export/import
+  (`marksAsJson`, `marksFromJson`) in `app/lib/data/mark.dart`, merge-safe `Shelf.importMarksBackup`
+  preserving existing notes and active reading places, backup/restore controls on `MarksPage` and
+  `SettingsPage`, German translations, and round-trip/validation tests.
 - **FD-1 & FD-2 follow-ups**: added Hebrew inseparable-prefix vocalisation fallback (learning
   prefix pointing and stripped stems in both directions, handling begadkefat dagesh lene and
   dagesh forte) in `marks.dart`, and spelling-variant quotation matching and mark transfer

@@ -150,6 +150,67 @@ class Shelf extends ChangeNotifier
     return _saveMarks();
   }
 
+  /// Merges [backup] into the current bookmarks, notes, and reading places
+  /// without discarding existing notes or current reading positions.
+  Future<({int added, int updated, int places})> importMarksBackup(MarksBackup backup) async {
+    final byKey = <(String, String), Mark>{for (final m in marks) (m.text, m.ref): m};
+    var added = 0, updated = 0;
+    final touchedTexts = <String>{};
+    for (final incoming in backup.marks) {
+      final key = (incoming.text, incoming.ref);
+      final existing = byKey[key];
+      if (existing == null) {
+        byKey[key] = incoming;
+        added++;
+        touchedTexts.add(incoming.text);
+      } else if (incoming.note.isNotEmpty && existing.note != incoming.note) {
+        final mergedNote = existing.note.isEmpty
+            ? incoming.note
+            : existing.note.contains(incoming.note)
+            ? existing.note
+            : '${existing.note}\n\n${incoming.note}';
+        if (mergedNote != existing.note) {
+          byKey[key] = Mark(
+            text: existing.text,
+            title: existing.title,
+            references: existing.references,
+            ref: existing.ref,
+            words: existing.words,
+            note: mergedNote,
+          );
+          updated++;
+        }
+      }
+    }
+    var restoredPlaces = 0;
+    for (final MapEntry(:key, :value) in backup.places.entries) {
+      if (!places.containsKey(key)) {
+        places[key] = value;
+        restoredPlaces++;
+      }
+    }
+    if (added > 0 || updated > 0) {
+      final byText = <String, List<Mark>>{};
+      for (final m in byKey.values) {
+        (byText[m.text] ??= []).add(m);
+      }
+      for (final textId in touchedTexts) {
+        if (!has(textId)) continue;
+        final pack = await open(textId);
+        final at = {for (var i = 0; i < pack.passageCount; i++) pack.refs[i]: i};
+        byText[textId]!.sort(
+          (a, b) => (at[a.ref] ?? pack.passageCount).compareTo(at[b.ref] ?? pack.passageCount),
+        );
+      }
+      marks = [for (final list in byText.values) ...list];
+      await _saveMarks();
+    }
+    if (restoredPlaces > 0) {
+      await saveSettings(quiet: added > 0 || updated > 0);
+    }
+    return (added: added, updated: updated, places: restoredPlaces);
+  }
+
   Future<void> _saveMarks() {
     notifyListeners();
     return _save('marks.json', {

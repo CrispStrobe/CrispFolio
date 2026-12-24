@@ -188,6 +188,14 @@ const german = {
   'Mark this place': 'Diese Stelle merken',
   'Remove the note on {0}?': 'Notiz zu {0} entfernen?',
   'Note on {0}': 'Notiz zu {0}',
+  'Save backup': 'Sicherung speichern',
+  'Restore backup': 'Sicherung einspielen',
+  'Save as Markdown': 'Als Markdown speichern',
+  'Backup and restore': 'Sicherung und Wiederherstellung',
+  'Save or restore bookmarks, notes and reading places':
+      'Lesezeichen, Notizen und Lesestellen sichern oder wiederherstellen',
+  'Restored {0} bookmarks and {1} reading places': '{0} Lesezeichen und {1} Lesestellen übernommen',
+  'Nothing new in this backup': 'Nichts Neues in dieser Sicherung',
   'Your note': 'Ihre Notiz',
   'Note': 'Anmerkung',
 

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:file_selector/file_selector.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/mark.dart';
@@ -41,7 +42,7 @@ class MarksTile extends StatelessWidget {
 class MarksPage extends StatelessWidget {
   const MarksPage({super.key});
 
-  Future<void> _save(BuildContext context) async {
+  Future<void> _saveMarkdown(BuildContext context) async {
     final shelf = ShelfScope.of(context);
     final box = context.findRenderObject() as RenderBox?;
     try {
@@ -49,6 +50,38 @@ class MarksPage extends StatelessWidget {
         'crispfolio-notes.md',
         utf8.encode(marksAsMarkdown(shelf.marks)),
         from: box == null ? null : box.localToGlobal(Offset.zero) & box.size,
+      );
+    } catch (e) {
+      shelf.notices.say(explain(e), kind: NoticeKind.error);
+    }
+  }
+
+  Future<void> _saveBackup(BuildContext context) async {
+    final shelf = ShelfScope.of(context);
+    final box = context.findRenderObject() as RenderBox?;
+    try {
+      await saveFile(
+        'crispfolio-backup.json',
+        utf8.encode(marksAsJson(shelf.marks, places: shelf.places)),
+        from: box == null ? null : box.localToGlobal(Offset.zero) & box.size,
+      );
+    } catch (e) {
+      shelf.notices.say(explain(e), kind: NoticeKind.error);
+    }
+  }
+
+  Future<void> _restoreBackup(BuildContext context) async {
+    final shelf = ShelfScope.of(context);
+    try {
+      final file = await openFile();
+      if (file == null) return;
+      final backup = marksFromJson(utf8.decode(await file.readAsBytes()));
+      final done = await shelf.importMarksBackup(backup);
+      final changed = done.added + done.updated;
+      shelf.notices.say(
+        changed == 0 && done.places == 0
+            ? tr('Nothing new in this backup')
+            : tr('Restored {0} bookmarks and {1} reading places', [changed, done.places]),
       );
     } catch (e) {
       shelf.notices.say(explain(e), kind: NoticeKind.error);
@@ -66,12 +99,28 @@ class MarksPage extends StatelessWidget {
       body: PageFrame(
         title: tr('Bookmarks and notes'),
         actions: [
-          if (byText.isNotEmpty)
+          TextButton.icon(
+            onPressed: () => _restoreBackup(context),
+            icon: const Icon(Icons.restore),
+            label: Text(tr('Restore backup')),
+          ),
+          if (byText.isNotEmpty || shelf.places.isNotEmpty)
             Builder(
-              builder: (context) => TextButton.icon(
-                onPressed: () => _save(context),
+              builder: (context) => PopupMenuButton<String>(
+                tooltip: tr('Save as a file'),
                 icon: const Icon(Icons.save_alt),
-                label: Text(tr('Save as a file')),
+                onSelected: (choice) {
+                  if (choice == 'json') {
+                    _saveBackup(context);
+                  } else {
+                    _saveMarkdown(context);
+                  }
+                },
+                itemBuilder: (_) => [
+                  PopupMenuItem(value: 'json', child: Text(tr('Save backup'))),
+                  if (byText.isNotEmpty)
+                    PopupMenuItem(value: 'md', child: Text(tr('Save as Markdown'))),
+                ],
               ),
             ),
           const SizedBox(width: 8),

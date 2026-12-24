@@ -85,12 +85,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **IMP-12, Scoped localisation and pluralisation**: replace global mutable `appLanguage` and
       the full-Element-tree rebuild walk in `app/lib/main.dart` with an `InheritedWidget` /
       `LocalizationsDelegate` and proper pluralisation helpers.
-    - **IMP-17, Bookmarks and notes JSON backup and restore** (claimed): add JSON export and
-      merge-safe import for marks, notes, and reading places in `app/lib/data/mark.dart` and
-      `app/lib/pages/marks_page.dart` alongside Markdown export.
-    - **IMP-18, Desktop and web keyboard shortcuts**: add `Shortcuts`/`Actions` bindings across the
-      app (`Ctrl/Cmd+K` for search/go-to, `Alt+Left`/`Alt+Right` for reader jump history,
-      `Ctrl/Cmd+B` for bookmark, `Esc` to close detail pane).
+    - **IMP-18, Desktop and web keyboard shortcuts** (claimed): add `Shortcuts`/`Actions` bindings
+      across the app (`Ctrl/Cmd+K` for search/go-to, `Alt+Left`/`Alt+Right` for reader jump
+      history, `Ctrl/Cmd+B` for bookmark, `Esc` to close detail pane).
     - **IMP-19, Web deep linking and URL routing**: wire URL state into `FolioApp`
       (`#/read/<id>/<ref>`, `#/search?q=...`, tab selection) so web passages can be bookmarked or
       shared and browser Back/Forward works cleanly.
