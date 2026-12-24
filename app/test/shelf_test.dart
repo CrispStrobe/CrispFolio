@@ -1,6 +1,11 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:crispfolio/data/build.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
+import 'package:crispfolio/data/storage_io.dart';
 import 'package:crispfolio/parts/hits.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -61,5 +66,33 @@ void main() {
     ];
     final bytes = await linkWords((source: texts[0], translation: texts[1], helpers: []), (_) {});
     expect(Pack.open(bytes).layerNames, contains('link:a'));
+  });
+
+  test('folder storage serialises concurrent writes to the same file', () async {
+    final dir = await Directory.systemTemp.createTemp('folio-storage-');
+    addTearDown(() => dir.delete(recursive: true));
+    final storage = openFolderStorage(dir);
+
+    await Future.wait([
+      for (var i = 0; i < 30; i++)
+        storage.write('settings.json', Uint8List.fromList(utf8.encode('{"n":$i}'))),
+    ]);
+
+    final saved = await storage.read('settings.json');
+    expect(utf8.decode(saved!), '{"n":29}');
+    final leftover = dir.listSync().where((e) => e.path.endsWith('.part')).toList();
+    expect(leftover, isEmpty);
+  });
+
+  test('previewTextSize notifies listeners without writing to storage', () {
+    final storage = MemoryStorage();
+    final shelf = Shelf(storage);
+    var notifications = 0;
+    shelf.addListener(() => notifications++);
+
+    shelf.previewTextSize(26);
+    expect(shelf.textSize, 26);
+    expect(notifications, 1);
+    expect(storage.files.containsKey('settings.json'), isFalse);
   });
 }

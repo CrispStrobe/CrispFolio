@@ -445,6 +445,12 @@ class Shelf extends ChangeNotifier
   /// Ends the translation of [source] after the present passages.
   void stopTranslating(String source) => _stopped.add(source);
 
+  /// Updates [textSize] in memory for live preview without writing to storage.
+  void previewTextSize(double size) {
+    textSize = size;
+    notifyListeners();
+  }
+
   Future<void> saveSettings({bool quiet = false}) {
     if (!quiet) notifyListeners();
     return _save('settings.json', {

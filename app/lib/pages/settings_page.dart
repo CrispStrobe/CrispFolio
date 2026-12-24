@@ -24,7 +24,8 @@ class SettingsPage extends StatelessWidget {
           divisions: 20,
           label: '${shelf.textSize.round()}',
           semanticFormatterCallback: (v) => tr('Text size {0}', [v.round()]),
-          onChanged: (v) {
+          onChanged: shelf.previewTextSize,
+          onChangeEnd: (v) {
             shelf.textSize = v;
             shelf.saveSettings();
           },

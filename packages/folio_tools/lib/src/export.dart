@@ -250,9 +250,14 @@ String _markdown(List<Pack> texts, List<_Row> rows) {
   final notes = <String>[], out = <String>[];
   String safe(String s) => s.replaceAllMapped(RegExp(r'[\\*_`\[\]]'), (m) => '\\${m[0]}');
   final info = texts.first.info;
-  out.addAll(['---', 'title: ${info.title}']);
-  if (info.author != null) out.add('author: ${info.author}');
-  out.addAll(['language: ${info.language}', 'licence: ${info.licence.id}', '---', '']);
+  out.addAll(['---', 'title: ${_yaml(info.title)}']);
+  if (info.author != null) out.add('author: ${_yaml(info.author!)}');
+  out.addAll([
+    'language: ${_yaml(info.language)}',
+    'licence: ${_yaml(info.licence.id)}',
+    '---',
+    '',
+  ]);
   for (final r in rows) {
     final text = [
       for (final p in r.pieces) ...[
@@ -359,10 +364,16 @@ List<String> _columns(List<Pack> texts) {
       : [for (final t in texts) t.info.id];
 }
 
+final _yamlUnsafe = RegExp(r'''(^[\s\-?:,\[\]{}#&*!|>'"%@`]|[\s:]$|:\s|\s#|[\n\r\t"'\\])''');
+
+/// Formats [s] as a safe YAML scalar, quoting it when it contains indicators or
+/// control characters.
+String _yaml(String s) => s.isEmpty || _yamlUnsafe.hasMatch(s) ? jsonEncode(s) : s;
+
 String _csv(List<Pack> texts, List<_Row> rows) {
   String cell(String s) {
     // A spreadsheet would take these for a formula.
-    final safe = RegExp('^[=+@]').hasMatch(s) ? ' $s' : s;
+    final safe = RegExp(r'^[=+\-@\t\r]').hasMatch(s) ? ' $s' : s;
     return RegExp('[",\n;]').hasMatch(safe) ? '"${safe.replaceAll('"', '""')}"' : safe;
   }
 

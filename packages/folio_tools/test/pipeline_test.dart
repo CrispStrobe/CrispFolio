@@ -767,5 +767,51 @@ void main() {
       );
       expect(unzipped([(name: 'bundle.zip', bytes: zip)], maxBytes: 4096), hasLength(1));
     });
+
+    test('Markdown quotes unsafe YAML frontmatter scalars and CSV guards formula prefixes', () {
+      final riskyInfo = PackInfo(
+        id: 'civ',
+        title: 'De civitate Dei: libri #22\n"editio"',
+        author: 'Aurelius: Augustinus',
+        language: 'la',
+        licence: Licence.known.first,
+        attribution: 'A civ',
+        source: 's',
+      );
+      final builder = readTable(
+        'ref;text\n1.1;-sum\n1.2;+plus\n1.3;@at',
+        language: 'la',
+      ).of(0, riskyInfo).pack;
+      builder.annotations.add(Annotation('note', 0, 1, {'text': '\ttab'}));
+      final risky = Pack.open(builder.build());
+      final md = utf8.decode(exportText(risky, 'markdown'));
+      expect(md, contains('title: "De civitate Dei: libri #22\\n\\"editio\\""'));
+      expect(md, contains('author: "Aurelius: Augustinus"'));
+      expect(md, contains('language: la'));
+
+      final csv = utf8.decode(exportText(risky, 'csv'));
+      final rows = readTable(csv).rows;
+      expect(rows.map((r) => r.$2.first).toList(), [' -sum', ' +plus', ' @at']);
+      expect(csv, contains(', \ttab\r\n'));
+    });
+
+    test('woerterbuchAddress encodes segments and decodeWoerterbuchText guards code points', () {
+      final uri = woerterbuchAddress('DWB/../../evil', 'foo/bar?x=1');
+      expect(
+        uri.toString(),
+        'https://api.woerterbuchnetz.de/open-api/dictionaries/DWB%2F..%2F..%2Fevil/lemmata/foo%2Fbar%3Fx=1',
+      );
+      expect(uri.pathSegments, [
+        'open-api',
+        'dictionaries',
+        'DWB/../../evil',
+        'lemmata',
+        'foo/bar?x=1',
+      ]);
+      expect(decodeWoerterbuchText('&#x00fc;ber &#x1f600;'), 'über 😀');
+      expect(decodeWoerterbuchText('bad &#xFFFFFF; and &#xD800;'), 'bad &#xFFFFFF; and &#xD800;');
+      expect(decodeWoerterbuchText('12 [?]'), isNull);
+      expect(decodeWoerterbuchText(123), isNull);
+    });
   });
 }

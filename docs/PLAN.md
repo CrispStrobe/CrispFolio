@@ -88,18 +88,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **IMP-12, Scoped localisation and pluralisation**: replace global mutable `appLanguage` and
       the full-Element-tree rebuild walk in `app/lib/main.dart` with an `InheritedWidget` /
       `LocalizationsDelegate` and proper pluralisation helpers.
-    - **IMP-14, Storage write serialisation, URL/entity safety, and export escaping** (claimed): serialise
-      concurrent per-key writes in `app/lib/data/storage_io.dart` and persist `SettingsPage` text
-      size on `onChangeEnd`; percent-encode individual path segments in `_woerterbuch` and
-      bounds-check Unicode scalar values in `_plain` (`commands/reference.dart`); quote YAML
-      frontmatter scalars in Markdown export and expand CSV formula-injection guarding in
-      `export.dart`.
-    - **IMP-15, Web worker memory, streaming model storage, and crash recovery**: stream 100 MB
-      chunks directly into IndexedDB during browser model downloads instead of buffering ~3x RAM
-      (`jobs_web.dart`, `storage_web.dart`), guard missing chunks in `_DatabaseStorage.read`, clear
-      `Jobs._links` after `finish`, bound/evict `_engines` caches in `Jobs` and `FolderLibrary`,
-      respawn crashed workers in `Desk` (`office_web.dart`), and use transferable `ArrayBuffer`
-      lists in `postMessage`.
+    - **IMP-15, Web worker memory, streaming model storage, and crash recovery** (claimed): stream
+      100 MB chunks directly into IndexedDB during browser model downloads instead of buffering ~3x
+      RAM (`jobs_web.dart`, `storage_web.dart`), guard missing chunks in `_DatabaseStorage.read`,
+      clear `Jobs._links` after `finish`, bound/evict `Jobs._engines`, respawn crashed workers in
+      `Desk` (`office_web.dart`), and use transferable `ArrayBuffer` lists in `postMessage`.
     - **IMP-17, Bookmarks and notes JSON backup and restore**: add JSON export and merge-safe
       import for marks, notes, and reading places in `app/lib/data/mark.dart` and
       `app/lib/pages/marks_page.dart` alongside Markdown export.

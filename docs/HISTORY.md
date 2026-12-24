@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **IMP-14, Storage write serialisation, URL/entity safety, and export escaping**: serialised
+  per-key writes/deletes with unique temp files in `_FolderStorage` (`storage_io.dart`) and
+  persisted text size on `onChangeEnd` via `Shelf.previewTextSize`; encoded individual path
+  segments in `woerterbuchAddress` and guarded Unicode scalar range in `decodeWoerterbuchText`
+  (`commands/reference.dart`); quoted unsafe YAML frontmatter scalars in Markdown export and
+  expanded CSV formula-injection guarding (`[-=+@\t\r]`) in `export.dart`.
 - **IMP-16, MCP server hardening and progress/cancellation**: caught `Object` in `McpServer.handle`
   so Dart `Error`s return JSON-RPC `-32603`; marked `translate` (`machine_translate`) `online: true`
   and aligned `serverInfo.version` to `0.2.0`; added concurrent line dispatch in `folio mcp` with
