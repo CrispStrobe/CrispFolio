@@ -46,6 +46,15 @@ void main() {
     final collection = collections.firstWhere((c) => c.id == 'diorisis');
     await tester.tap(find.text('Find a work in the collections'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text(collection.title),
+      200,
+      scrollable: find
+          .descendant(of: find.byType(ListView), matching: find.byType(Scrollable))
+          .last,
+    );
+    await tester.ensureVisible(find.text(collection.title));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(collection.title));
     await tester.pumpAndSettle();
     expect(heading(collection.title), findsOneWidget);
