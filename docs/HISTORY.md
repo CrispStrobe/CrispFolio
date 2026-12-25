@@ -4,6 +4,21 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Scholarly reader UX, multi-column Bible comparison, source search, and technical metadata**:
+  replaced the multi-row reader `SegmentedButton` + `_OptionsBar` chips with a single compact
+  horizontal dropdown row (`Reading view`, `Compare` / `Translation`, `Display`) in
+  `app/lib/pages/reader/view_bar.dart`; added direct multi-column Bible comparison (e.g.
+  `Lutherbibel | Vulgata | GNT` aligned by versification, with column header bar and quick-install
+  core source Bibles) in `controller.dart`, `row.dart`, and `body.dart`; shortened reader and
+  library empty-state prose behind `(i)` help buttons; enriched `showAbout` and `showModelAbout`
+  behind `(i)` buttons with Pack/Model ID, BCP 47 language code, reference scheme/versification,
+  layers, annotation counts, SHA-256, and revision; replaced vague model descriptions (`Search by
+  meaning in about a hundred languages`, etc.) with exact upstream model identifiers (`multilingual-e5-small`,
+  `multilingual-e5-base`, `MiqraBERT`, `MADLAD-400-3B-MT`, `OPUS-MT`, `PhilBerta-WordAlignment`,
+  `UGARIT`, `Ichkil 0.3.0`, `Nakdimon 2.0.0`, `odyCy`, `greCy`, `LatinCy`, `DictaBERT`, `spaCy`);
+  upgraded `CollectionsPage` with unified catalogue+collections search, Collection/Language/Licence
+  dropdown filters, and `(i)` provenance dialogs; updated EN/DE/FR translations and widget tests;
+  and added `tool/mirror_assets_to_hf.py` for offloading heavy `gh-pages` assets to Hugging Face.
 - **Manuscript doubt inspection in `ScreenPage` and `FolioScanView`:** Added a `Doubts (N)` tab to
   `ScreenPage` (`app/lib/pages/screen_page.dart`) whenever a pack carries `doubt` annotations (e.g.
   from `folio transcribe`, `folio expand`, or `folio translate`), listing passage ref, confidence,

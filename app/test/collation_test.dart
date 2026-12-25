@@ -57,7 +57,6 @@ void main() {
 
     // Edition text is shown by default when an edition layer exists.
     expect(_shownText(tester), ['scientia quaestio perfectio est.']);
-    expect(find.text('Edition text'), findsOneWidget);
 
     // WordDetails shows the diplomatic counterpart beneath the edition word.
     await tester.tapOnText(
@@ -72,8 +71,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Diplomatic text: ſcientia'), findsOneWidget);
 
-    // Toggling Edition text off reveals the strictly diplomatic transcription.
-    await tester.tap(find.text('Edition text'));
+    // Toggling Edition text off via Display dropdown reveals the diplomatic transcription.
+    await tester.tap(find.byTooltip('Options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Edition text').last);
     await tester.pumpAndSettle();
     expect(_shownText(tester), ['ſcientia quæſtio ꝑfectio est.']);
     expect(find.text('Edition text: scientia'), findsOneWidget);

@@ -234,7 +234,7 @@ class MarkModel extends LocalModel {
 const meaningModels = [
   MeaningSearchModel(
     id: 'meaning-large',
-    title: 'Search by meaning, more precise but slower',
+    title: 'multilingual-e5-base (Q8_0, 768-d, ~100 languages)',
     megabytes: 302,
     licence: 'MIT',
     credit: 'multilingual-e5-base by Microsoft, MIT, converted by cstr',
@@ -245,7 +245,7 @@ const meaningModels = [
   ),
   MeaningSearchModel(
     id: 'meaning',
-    title: 'Search by meaning in about a hundred languages',
+    title: 'multilingual-e5-small (Q8_0, 384-d, ~100 languages)',
     megabytes: 132,
     licence: 'MIT',
     credit: 'multilingual-e5-small by Microsoft, MIT, converted by cstr',
@@ -256,7 +256,7 @@ const meaningModels = [
   ),
   MeaningSearchModel(
     id: 'meaning-hebrew',
-    title: 'Parallel passages within the Hebrew Bible, by MiqraBERT',
+    title: 'MiqraBERT (AlephBERT Hebrew Bible embeddings)',
     megabytes: 504,
     licence: 'Apache-2.0',
     credit: 'MiqraBERT by David M. Smiley, Apache 2.0, based on AlephBERT',
@@ -282,7 +282,7 @@ const List<LocalModel> allModels = [
 const models = [
   TranslationModel(
     id: 'madlad',
-    title: 'Nearly all languages, best for prose; needs the native library of CrispASR',
+    title: 'MADLAD-400-3B-MT (Q4_K, ~400 languages, native)',
     megabytes: 2037,
     from: {},
     to: {
@@ -297,7 +297,7 @@ const models = [
   ),
   TranslationModel(
     id: 'arabic-german',
-    title: 'Arabic to German',
+    title: 'OPUS-MT ar→de (Q8_0)',
     megabytes: 87,
     from: {'ar'},
     to: {'de': null},
@@ -307,7 +307,7 @@ const models = [
   ),
   TranslationModel(
     id: 'arabic-english',
-    title: 'Arabic to English',
+    title: 'OPUS-MT ar→en (Q8_0)',
     megabytes: 87,
     from: {'ar'},
     to: {'en': null},
@@ -317,7 +317,7 @@ const models = [
   ),
   TranslationModel(
     id: 'many-languages',
-    title: 'Latin, Hebrew, Persian, Arabic and others to German, English and Dutch',
+    title: 'OPUS-MT tc-bible-big (mul → de/en/nl)',
     megabytes: 945,
     from: {
       'la', 'grc', 'hbo', 'he', 'arc', 'syr', 'ar', 'fa', 'ota', 'got', 'cu', 'sa', 'ang', //

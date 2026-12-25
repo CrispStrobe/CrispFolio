@@ -87,11 +87,10 @@ void main() {
       if (size == phone) {
         await tester.tapAt(const Offset(200, 20));
         await tester.pumpAndSettle();
-        await tester.tap(find.byTooltip('What is shown'));
-        await tester.pumpAndSettle();
       }
-
-      await tester.tap(find.text('Added points and accents'));
+      await tester.tap(find.byTooltip('Options'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Added points and accents').last);
       await tester.pumpAndSettle();
       expect(_shown(tester), ['λογος, ην τις εκει', 'ζωη ην']);
       expect(shelf.showPoints, isFalse);
@@ -121,35 +120,37 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(_shown(tester), ['كِتَابٌ كَبِيرٌ']);
-      if (size == phone) {
-        await tester.tap(find.byTooltip('What is shown'));
-        await tester.pumpAndSettle();
-      }
+      await tester.tap(find.byTooltip('Options'));
+      await tester.pumpAndSettle();
       expect(find.text('Case endings'), findsOneWidget);
-      await tester.tap(find.text('Case endings'));
+      await tester.tap(find.text('Case endings').last);
       await tester.pumpAndSettle();
 
       expect(shelf.showCaseEndings, isFalse);
       expect(_shown(tester), ['كِتَاب كَبِير']);
 
       // Word-by-word view strips case endings from both Arabic and transliteration.
-      await tester.tap(
-        size == phone ? find.byIcon(Icons.table_rows_outlined) : find.text('Word by word'),
-      );
+      await tester.tap(find.byTooltip('Reading view'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Word by word').last);
       await tester.pumpAndSettle();
       expect(find.text('كِتَاب'), findsOneWidget);
       expect(find.text('kitāb'), findsOneWidget);
       expect(find.text('كِتَابٌ'), findsNothing);
 
       // Re-enabling restores them.
-      await tester.tap(find.text('Case endings'));
+      await tester.tap(find.byTooltip('Options'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Case endings').last);
       await tester.pumpAndSettle();
       expect(shelf.showCaseEndings, isTrue);
       expect(find.text('كِتَابٌ'), findsOneWidget);
       expect(find.text('kitābun'), findsOneWidget);
 
       // Setting persists across reload.
-      await tester.tap(find.text('Case endings'));
+      await tester.tap(find.byTooltip('Options'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Case endings').last);
       await tester.pumpAndSettle();
       final reloaded = await shelfWith(const [], storage: storage);
       expect(reloaded.showCaseEndings, isFalse);

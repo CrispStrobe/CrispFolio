@@ -15,7 +15,7 @@ const _enough = 3000000;
 const markModels = [
   MarkModel(
     id: 'marks-arabic',
-    title: 'Vowel signs for Arabic',
+    title: 'Ichkil 0.3.0 (Arabic diacritization, Q8_0)',
     megabytes: 8,
     language: 'ar',
     licence: 'MIT',
@@ -26,7 +26,7 @@ const markModels = [
   ),
   MarkModel(
     id: 'marks-hebrew',
-    title: 'Vowel points for modern Hebrew',
+    title: 'Nakdimon 2.0.0 (Modern Hebrew niqqud, F16)',
     megabytes: 16,
     language: 'he',
     licence: 'MIT',
@@ -37,7 +37,7 @@ const markModels = [
   ),
   MarkModel(
     id: 'marks-older-hebrew',
-    title: 'Vowel points for the Bible and the Mishnah',
+    title: 'older-hebrew-points (Biblical/Mishnaic niqqud, Q8_0)',
     megabytes: 12,
     language: 'hbo',
     licence: 'MIT',
@@ -52,7 +52,7 @@ const markModels = [
   ),
   MarkModel(
     id: 'marks-greek',
-    title: 'Accents and breathings for Ancient Greek',
+    title: 'ancient-greek-accents (polytonic diacritics, Q8_0)',
     megabytes: 12,
     language: 'grc',
     licence: 'CC-BY-SA-4.0',

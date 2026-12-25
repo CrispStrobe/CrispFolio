@@ -5,19 +5,58 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/offers.dart';
 import '../parts/status_bar.dart';
 import '../words/words.dart';
 
-/// The collections whose servers this app can reach.
+/// Collections whose files this platform can fetch.
 final List<Collection> collectionsHere = [
   for (final c in collections)
-    if (!kIsWeb || !c.closedToBrowsers || c.alsoMade) c,
+    if (!kIsWeb || !c.closedToBrowsers) c,
 ];
 
-/// Leads to the works of all collections.
+/// Shows full scholarly & technical provenance for a [Collection] behind `(i)`.
+Future<void> showCollectionAbout(BuildContext context, Collection c, {int? workCount}) =>
+    showDialog<void>(
+      context: context,
+      builder: (context) {
+        final theme = Theme.of(context).textTheme;
+        Widget line(String label, String value) => Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(label, style: theme.bodySmall),
+              SelectableText(value, style: theme.bodyMedium),
+            ],
+          ),
+        );
+        return AlertDialog(
+          title: Text(trMessage(c.title)),
+          content: SizedBox(
+            width: 560,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  line(tr('Identifier'), c.id),
+                  if (workCount != null) line(tr('Size'), grouped(workCount)),
+                  line(tr('Licence'), c.licence),
+                  line(tr('Credit'), c.credit),
+                  line(tr('Source'), c.source),
+                  for (final n in c.notes) line(tr('Please note'), n),
+                ],
+              ),
+            ),
+          ),
+          actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+        );
+      },
+    );
+
+/// Leads from the library to the collections.
 class CollectionsTile extends StatelessWidget {
   const CollectionsTile({super.key});
 
@@ -35,18 +74,23 @@ class CollectionsTile extends StatelessWidget {
         ),
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () =>
-          Navigator.of(context)
-              .push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage())),
+      onTap: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage())),
     );
   }
 }
 
-/// The works of a collection, or of all of them, to search and to download.
+enum _LicenceFilter { all, permissive, ccBy, shareAlike, nonCommercial }
+
+const _catalogueFilterId = ':catalogue';
+
+/// Scholarly source browser and search across the catalogue and all collections,
+/// with compact 1-row Collection, Language, and Licence dropdown filters.
 class CollectionsPage extends StatefulWidget {
   const CollectionsPage({super.key, this.collection});
 
-  /// Null for all.
+  /// Null for all sources (catalogue + collections).
   final Collection? collection;
 
   @override
@@ -60,6 +104,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
   final _field = TextEditingController();
   Timer? _pause;
   String _query = '';
+  String? _collectionId;
+  String? _language;
+  _LicenceFilter _licence = _LicenceFilter.all;
 
   /// Each index is a file of its own on the web, so they come side by side.
   Future<_Listed> _load() async {
@@ -93,7 +140,80 @@ class _CollectionsPageState extends State<CollectionsPage> {
   /// Waits for the end of a word, because there are many works to look through.
   void _changed(String text) {
     _pause?.cancel();
-    _pause = Timer(const Duration(milliseconds: 250), () => setState(() => _query = text));
+    _pause = Timer(const Duration(milliseconds: 200), () {
+      if (mounted) setState(() => _query = text);
+    });
+  }
+
+  bool get _hasFilters =>
+      _query.trim().isNotEmpty ||
+      _collectionId != null ||
+      _language != null ||
+      _licence != _LicenceFilter.all;
+
+  static bool _matchesLicence(Licence lic, _LicenceFilter filter) => switch (filter) {
+    _LicenceFilter.all => true,
+    _LicenceFilter.permissive =>
+      lic.distribution == Distribution.bundle || lic.id == 'LicenseRef-Public-Domain',
+    _LicenceFilter.ccBy => !lic.shareAlike && !lic.nonCommercial && lic.id.startsWith('CC-BY'),
+    _LicenceFilter.shareAlike => lic.shareAlike && !lic.nonCommercial,
+    _LicenceFilter.nonCommercial => lic.nonCommercial,
+  };
+
+  static String _licenceLabel(_LicenceFilter f) => switch (f) {
+    _LicenceFilter.all => tr('All licences'),
+    _LicenceFilter.permissive => 'PD / CC0',
+    _LicenceFilter.ccBy => 'CC BY',
+    _LicenceFilter.shareAlike => 'CC BY-SA',
+    _LicenceFilter.nonCommercial => 'CC BY-NC',
+  };
+
+  static bool _matchesQueryInfo(PackInfo info, String query) {
+    final q = query.trim();
+    if (q.isEmpty) return true;
+    final sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
+    String plain(String s) => ' ${fold(s, 'la').replaceAll(sign, ' ')}';
+    final words = [
+      for (final w in plain(q).split(' '))
+        if (w.isNotEmpty) ' $w',
+    ];
+    final hay = plain('${info.author ?? ''} ${info.title} ${info.edition ?? ''} ${info.id}');
+    return words.every(hay.contains);
+  }
+
+  Widget _filterChip(BuildContext context, {required String label, bool active = false}) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Container(
+      constraints: const BoxConstraints(maxWidth: 200, minHeight: 32),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: active ? colors.secondaryContainer : colors.surface,
+        border: Border.all(color: active ? colors.secondaryContainer : colors.outlineVariant),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: active ? colors.onSecondaryContainer : colors.onSurface,
+              ),
+            ),
+          ),
+          const SizedBox(width: 2),
+          Icon(
+            Icons.arrow_drop_down,
+            size: 16,
+            color: active ? colors.onSecondaryContainer : colors.onSurfaceVariant,
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -104,17 +224,26 @@ class _CollectionsPageState extends State<CollectionsPage> {
         title: Text(
           widget.collection == null ? tr('Collections') : trMessage(widget.collection!.title),
         ),
+        actions: [
+          if (widget.collection case final c?)
+            IconButton(
+              tooltip: tr('Technical metadata'),
+              icon: const Icon(Icons.info_outline),
+              onPressed: () => showCollectionAbout(context, c),
+            ),
+          const SizedBox(width: 8),
+        ],
       ),
       bottomNavigationBar: const StatusBar(),
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 760),
+          constraints: const BoxConstraints(maxWidth: 820),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
                 child: TextField(
                   controller: _field,
                   onChanged: _changed,
@@ -122,6 +251,17 @@ class _CollectionsPageState extends State<CollectionsPage> {
                   decoration: InputDecoration(
                     labelText: tr('Author, title or edition'),
                     prefixIcon: const Icon(Icons.search),
+                    suffixIcon: _field.text.isEmpty && _query.isEmpty
+                        ? null
+                        : IconButton(
+                            tooltip: tr('Clear'),
+                            icon: const Icon(Icons.close),
+                            onPressed: () {
+                              _pause?.cancel();
+                              _field.clear();
+                              setState(() => _query = '');
+                            },
+                          ),
                   ),
                 ),
               ),
@@ -133,7 +273,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
                       explain(error),
                       icon: Icons.error_outline,
                     ),
-                    AsyncSnapshot(:final data?) => _list(context, data),
+                    AsyncSnapshot(:final data?) => _body(context, data),
                     _ => const Center(child: CircularProgressIndicator()),
                   },
                 ),
@@ -145,9 +285,130 @@ class _CollectionsPageState extends State<CollectionsPage> {
     );
   }
 
-  Widget _list(BuildContext context, _Listed all) {
+  Widget _body(BuildContext context, _Listed all) {
+    final catEntries = widget.collection != null
+        ? const <CatalogueEntry>[]
+        : [
+            for (final e in catalogue)
+              if ((!kIsWeb || !e.closedToBrowsers) && (!storeBuild || e.info().licence.storeSafe))
+                e,
+          ];
+
+    // Collect language counts across the current scope for the Language dropdown.
+    final langCounts = <String, int>{};
+    for (final e in catEntries) {
+      final code = e.info().language.split('-').first;
+      langCounts[code] = (langCounts[code] ?? 0) + 1;
+    }
+    for (final (_, works) in all) {
+      for (final w in works) {
+        final code = w.language.split('-').first;
+        langCounts[code] = (langCounts[code] ?? 0) + 1;
+      }
+    }
+    final languages = langCounts.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+
+    final selectedCol = _collectionId == null || _collectionId == _catalogueFilterId
+        ? null
+        : all.where((e) => e.$1.id == _collectionId).firstOrNull?.$1;
+    final colLabel = _collectionId == _catalogueFilterId
+        ? tr('Catalogue')
+        : selectedCol != null
+        ? trMessage(selectedCol.title)
+        : tr('All sources');
+    final langLabel = _language == null
+        ? tr('All languages')
+        : '${languageName(_language!)} ($_language)';
+
+    final filterBar = Padding(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+            if (widget.collection == null) ...[
+              PopupMenuButton<String>(
+                tooltip: tr('Source'),
+                onSelected: (v) => setState(() => _collectionId = v.isEmpty ? null : v),
+                itemBuilder: (_) => [
+                  PopupMenuItem(value: '', child: Text(tr('All sources'))),
+                  if (catEntries.isNotEmpty)
+                    PopupMenuItem(
+                      value: _catalogueFilterId,
+                      child: Text('${tr('Catalogue')} (${grouped(catEntries.length)})'),
+                    ),
+                  const PopupMenuDivider(),
+                  for (final (c, works) in all)
+                    PopupMenuItem(
+                      value: c.id,
+                      child: Text('${trMessage(c.title)} (${grouped(works.length)})'),
+                    ),
+                ],
+                child: _filterChip(context, label: colLabel, active: _collectionId != null),
+              ),
+              const SizedBox(width: 8),
+            ],
+            PopupMenuButton<String>(
+              tooltip: tr('Language'),
+              onSelected: (v) => setState(() => _language = v.isEmpty ? null : v),
+              itemBuilder: (_) => [
+                PopupMenuItem(value: '', child: Text(tr('All languages'))),
+                const PopupMenuDivider(),
+                for (final e in languages)
+                  PopupMenuItem(
+                    value: e.key,
+                    child: Text('${languageName(e.key)} (${e.key}) · ${grouped(e.value)}'),
+                  ),
+              ],
+              child: _filterChip(context, label: langLabel, active: _language != null),
+            ),
+            const SizedBox(width: 8),
+            PopupMenuButton<_LicenceFilter>(
+              tooltip: tr('Licence'),
+              onSelected: (v) => setState(() => _licence = v),
+              itemBuilder: (_) => [
+                for (final f in _LicenceFilter.values)
+                  PopupMenuItem(value: f, child: Text(_licenceLabel(f))),
+              ],
+              child: _filterChip(
+                context,
+                label: _licenceLabel(_licence),
+                active: _licence != _LicenceFilter.all,
+              ),
+            ),
+            if (_hasFilters) ...[
+              const SizedBox(width: 8),
+              TextButton(
+                onPressed: () {
+                  _pause?.cancel();
+                  _field.clear();
+                  setState(() {
+                    _query = '';
+                    _collectionId = null;
+                    _language = null;
+                    _licence = _LicenceFilter.all;
+                  });
+                },
+                child: Text(tr('Reset')),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        filterBar,
+        Expanded(child: _list(context, all, catEntries)),
+      ],
+    );
+  }
+
+  Widget _list(BuildContext context, _Listed all, List<CatalogueEntry> catEntries) {
     const sides = EdgeInsets.symmetric(horizontal: 20);
-    if (widget.collection == null && _query.trim().isEmpty) {
+    if (widget.collection == null && !_hasFilters) {
       return ListView(
         padding: sides,
         children: [
@@ -156,29 +417,54 @@ class _CollectionsPageState extends State<CollectionsPage> {
               contentPadding: EdgeInsets.zero,
               title: Text(trMessage(c.title)),
               subtitle: Text(tr('{0}. {1} works', [trMessage(c.about), grouped(works.length)])),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => CollectionsPage(collection: c))),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    tooltip: tr('Technical metadata'),
+                    icon: const Icon(Icons.info_outline, size: 20),
+                    onPressed: () => showCollectionAbout(context, c, workCount: works.length),
+                  ),
+                  const Icon(Icons.chevron_right),
+                ],
+              ),
+              onTap: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => CollectionsPage(collection: c))),
             ),
         ],
       );
     }
-    final found = [
-      for (final (c, works) in all)
-        for (final w in worksWith(works, _query)) (c, w),
-    ];
+
+    final found = <(CatalogueEntry entry, String? from)>[];
+    if (_collectionId == null || _collectionId == _catalogueFilterId) {
+      for (final e in catEntries) {
+        final info = e.info();
+        if (_language != null && info.language.split('-').first != _language) continue;
+        if (!_matchesLicence(info.licence, _licence)) continue;
+        if (!_matchesQueryInfo(info, _query)) continue;
+        found.add((e, tr('Catalogue')));
+      }
+    }
+    if (_collectionId != _catalogueFilterId) {
+      for (final (c, works) in all) {
+        if (_collectionId != null && c.id != _collectionId) continue;
+        for (final w in worksWith(works, _query)) {
+          if (_language != null && w.language.split('-').first != _language) continue;
+          final lic = Licence.parse(w.licence ?? c.licence);
+          if (!_matchesLicence(lic, _licence)) continue;
+          found.add((c.entry(w), widget.collection == null ? trMessage(c.title) : null));
+        }
+      }
+    }
+
     return ListView.builder(
       padding: sides,
       itemCount: found.length + 1,
       itemBuilder: (context, i) {
         if (i > 0) {
-          final (c, w) = found[i - 1];
-          return OfferTile(
-            c.entry(w),
-            key: ValueKey(w.id),
-            language: true,
-            from: widget.collection == null ? trMessage(c.title) : null,
-          );
+          final (entry, from) = found[i - 1];
+          return OfferTile(entry, key: ValueKey(entry.info().id), language: true, from: from);
         }
         if (found.isEmpty) return Message(tr('Nothing found'), icon: Icons.search_off);
         final words = FolioWords.of(context);

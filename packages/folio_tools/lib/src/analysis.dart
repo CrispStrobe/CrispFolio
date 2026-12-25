@@ -17,7 +17,7 @@ const _own = 'https://crispstrobe.github.io/CrispFolio/models';
 const analysisModels = [
   AnalysisModel(
     id: 'words-grc',
-    title: 'odyCy, Ancient Greek of all periods',
+    title: 'odyCy grc_odycy_joint_sm (Ancient Greek)',
     megabytes: 20,
     language: 'grc',
     licence: 'MIT',
@@ -27,7 +27,7 @@ const analysisModels = [
   ),
   AnalysisModel(
     id: 'words-grc-classical',
-    title: 'greCy, most precise for classical prose and poetry; slow',
+    title: 'greCy grc_perseus_trf (Perseus + LOGION, Classical Greek)',
     megabytes: 168,
     language: 'grc',
     licence: 'MIT',
@@ -39,7 +39,7 @@ const analysisModels = [
   ),
   AnalysisModel(
     id: 'words-grc-koine',
-    title: 'greCy, most precise for the New Testament and Herodotus; slow',
+    title: 'greCy grc_proiel_trf (PROIEL + LOGION, NT/Herodotus)',
     megabytes: 168,
     language: 'grc',
     licence: 'MIT',
@@ -51,7 +51,7 @@ const analysisModels = [
   ),
   AnalysisModel(
     id: 'words-grc-nt',
-    title: 'greCy, small, for the New Testament and Herodotus',
+    title: 'greCy grc_proiel_sm (PROIEL, NT/Herodotus)',
     megabytes: 66,
     language: 'grc',
     licence: 'MIT',
@@ -60,7 +60,7 @@ const analysisModels = [
   ),
   AnalysisModel(
     id: 'words-la',
-    title: 'LatinCy, Latin of all periods',
+    title: 'LatinCy la_core_web_sm (Latin)',
     megabytes: 19,
     language: 'la',
     licence: 'MIT',
@@ -70,7 +70,7 @@ const analysisModels = [
   ),
   AnalysisModel(
     id: 'words-de',
-    title: 'spaCy, German',
+    title: 'spaCy de_core_news_sm (German)',
     megabytes: 15,
     language: 'de',
     licence: 'MIT',
@@ -80,7 +80,7 @@ const analysisModels = [
   ),
   AnalysisModel(
     id: 'words-en',
-    title: 'spaCy, English',
+    title: 'spaCy en_core_web_sm (English)',
     megabytes: 13,
     language: 'en',
     licence: 'MIT',
@@ -90,7 +90,7 @@ const analysisModels = [
   ),
   AnalysisModel(
     id: 'words-fr',
-    title: 'spaCy, French',
+    title: 'spaCy fr_core_news_sm (French)',
     megabytes: 16,
     language: 'fr',
     licence: 'LGPL-LR',
@@ -100,7 +100,7 @@ const analysisModels = [
   ),
   AnalysisModel(
     id: 'words-he',
-    title: 'DictaBERT, Modern Hebrew; for older texts only a first guess',
+    title: 'DictaBERT-tiny-joint (Modern Hebrew)',
     megabytes: 185,
     language: 'he',
     licence: 'CC-BY-4.0',
@@ -114,7 +114,7 @@ const analysisModels = [
 const nameModels = [
   AnalysisModel(
     id: 'names-grc',
-    title: 'Names of persons, places and peoples in Ancient Greek; slow',
+    title: 'UGARIT grc-ner-xlmr (Ancient Greek NER)',
     megabytes: 1110,
     language: 'grc',
     licence: 'MIT',

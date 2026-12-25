@@ -12,7 +12,7 @@ import 'models.dart';
 const linkModels = [
   WordLinkModel(
     id: 'links',
-    title: 'Better links between Greek or Latin words and an English or Latin translation',
+    title: 'PhilBerta-WordAlignment (grc/la ↔ en/la)',
     megabytes: 116,
     from: {'grc', 'la'},
     to: {'en', 'la', 'grc'},
@@ -27,7 +27,7 @@ const linkModels = [
   ),
   WordLinkModel(
     id: 'links-ugarit',
-    title: 'Better links between Greek or Latin words and translations in many languages',
+    title: 'UGARIT grc-alignment (XLM-R multilingual)',
     megabytes: 272,
     from: {'grc', 'la'},
     // What XLM-RoBERTa learnt with much text.

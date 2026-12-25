@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue;
 
 import '../../data/reading_view.dart';
 import '../../data/shelf.dart';
@@ -63,6 +64,14 @@ class ReaderController extends ChangeNotifier {
 
   Pack? _beside;
   Pack? get beside => _beside;
+
+  /// Additional Bible editions displayed alongside [_beside] in multi-column
+  /// side-by-side comparison (e.g. Luther + Vulgate + Greek NT).
+  final _extraColumns = <Pack>[];
+  List<Pack> get extraColumns => List.unmodifiable(_extraColumns);
+
+  /// All parallel editions currently shown beside [pack].
+  List<Pack> get compared => [?_beside, ..._extraColumns];
 
   final _earlier = <int>[];
   final _later = <int>[];
@@ -149,13 +158,46 @@ class ReaderController extends ChangeNotifier {
   }
 
   /// Texts with the same reference scheme; derived texts come first.
+  /// For Bibles, original-language editions (`grc`, `hbo`, `la`) come first so
+  /// scholars can directly compare a translation with its Greek/Hebrew/Latin source.
   List<PackInfo> get others {
     final all = [
       for (final p in shelf.packs)
         if (p.id != info.id && p.references == info.references) p,
     ];
+    if (info.references == 'bible') {
+      int rank(PackInfo p) {
+        final lang = p.language.split('-').first;
+        if (lang == 'grc') return 0;
+        if (lang == 'hbo' || lang == 'he') return 1;
+        if (lang == 'la') return 2;
+        return 3;
+      }
+
+      all.sort((a, b) {
+        final byRank = rank(a).compareTo(rank(b));
+        if (byRank != 0) return byRank;
+        return a.title.compareTo(b.title);
+      });
+      return all;
+    }
     bool made(PackInfo p) => p.id.startsWith('${info.id}-') || p.id.endsWith('-as-${info.id}');
     return [...all.where(made), ...all.where((p) => !made(p))];
+  }
+
+  /// Core Bible source editions from the catalogue that are not installed yet,
+  /// offered directly in the Bible compare menu.
+  List<CatalogueEntry> get suggestedBibles {
+    if (info.references != 'bible') return const [];
+    const core = ['gnt', 'wlc', 'lxx-swete', 'vulgata', 'luther', 'kjv'];
+    return [
+      for (final id in core)
+        for (final e in catalogue)
+          if (e.info().id == id &&
+              !shelf.has(id) &&
+              (!shelf.forStore || e.info().licence.storeSafe))
+            e,
+    ];
   }
 
   /// Words of the other text that correspond to the currently selected word.
@@ -202,6 +244,7 @@ class ReaderController extends ChangeNotifier {
     if (other == null) {
       _anchor = current.value;
       _beside = null;
+      _extraColumns.clear();
       notifyListeners();
       return const BesideCleared();
     }
@@ -215,7 +258,49 @@ class ReaderController extends ChangeNotifier {
     // Rows change height, so hold on to the passage being read.
     _anchor = current.value;
     _beside = other;
+    _extraColumns.removeWhere((p) => p.info.id == other.info.id);
     notifyListeners();
+    return BesideShown(other, isMachine: Shelf.isMachine(other.info.id));
+  }
+
+  /// Toggles [id] in or out of multi-column Bible comparison (like
+  /// die-bibel.de parallel columns: e.g. Luther + Vulgate + Greek NT).
+  Future<BesideOutcome> toggleBibleColumn(String id, {required bool roomy}) async {
+    if (_extraColumns.any((p) => p.info.id == id)) {
+      _extraColumns.removeWhere((p) => p.info.id == id);
+      _anchor = current.value;
+      notifyListeners();
+      return _beside == null
+          ? const BesideCleared()
+          : BesideShown(_beside!, isMachine: Shelf.isMachine(_beside!.info.id));
+    }
+    if (_beside?.info.id == id) {
+      if (_extraColumns.isNotEmpty) {
+        final next = _extraColumns.removeAt(0);
+        shelf.beside[info.id] = next.info.id;
+        await shelf.saveSettings(quiet: true);
+        _beside = next;
+        _anchor = current.value;
+        notifyListeners();
+        return BesideShown(next, isMachine: Shelf.isMachine(next.info.id));
+      }
+      return setBeside(null, roomy: roomy);
+    }
+    if (_beside == null) {
+      final outcome = await setBeside(id, roomy: roomy);
+      if (outcome is BesideShown && viewFor(roomy: roomy) != ReadingView.columns) {
+        await setView(ReadingView.columns);
+      }
+      return outcome;
+    }
+    if (!shelf.has(id)) return const BesideCleared();
+    final other = await shelf.open(id);
+    if (!dividedAlike(_pack, other)) return BesideIncompatible(other.info);
+    _extraColumns.add(other);
+    shelf.views[info.id] = ReadingView.columns;
+    _anchor = current.value;
+    notifyListeners();
+    await shelf.saveSettings(quiet: true);
     return BesideShown(other, isMachine: Shelf.isMachine(other.info.id));
   }
 

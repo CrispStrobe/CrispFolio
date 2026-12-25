@@ -41,9 +41,9 @@ class LibraryPage extends StatelessWidget {
       title: 'CrispFolio',
       actions: [
         TextButton.icon(
-          onPressed: () =>
-              Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => const ImportPage())),
+          onPressed: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute<void>(builder: (_) => const ImportPage())),
           icon: const Icon(Icons.file_open_outlined),
           label: Text(tr('Open files')),
         ),
@@ -51,12 +51,40 @@ class LibraryPage extends StatelessWidget {
       ],
       children: [
         if (texts.isEmpty)
-          Message(
-            tr(
-              'No texts yet. Download one below, or open a TEI, TUSTEP or plain text file of your own. '
-              'Texts stay on this device and can be read offline.',
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.menu_book_outlined,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: 12),
+                Expanded(child: Text(tr('No texts installed yet.'))),
+                IconButton(
+                  tooltip: tr('Help'),
+                  icon: const Icon(Icons.info_outline, size: 20),
+                  onPressed: () => showDialog<void>(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: Text(tr('Library')),
+                      content: Text(
+                        tr(
+                          'Download a text below or open a local TEI, TUSTEP or plain-text file. '
+                          'All texts stay on this device for offline reading.',
+                        ),
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: Text(tr('Close')),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
-            icon: Icons.menu_book_outlined,
           ),
         for (final i in texts) _TextTile(i),
         if (shelf.marks.isNotEmpty) const MarksTile(),
@@ -127,6 +155,11 @@ class _TextTile extends StatelessWidget {
             ),
           ),
         ),
+        IconButton(
+          tooltip: tr('Technical metadata'),
+          icon: const Icon(Icons.info_outline, size: 20),
+          onPressed: () => showAbout(context, info, words: item.words),
+        ),
         _TextMenu(info, item: item),
       ],
     );
@@ -143,7 +176,17 @@ class _AidTile extends StatelessWidget {
     contentPadding: EdgeInsets.zero,
     title: Text(info.shownTitle),
     subtitle: describe(info).isEmpty ? null : Text(describe(info)),
-    trailing: _TextMenu(info),
+    trailing: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        IconButton(
+          tooltip: tr('Technical metadata'),
+          icon: const Icon(Icons.info_outline, size: 20),
+          onPressed: () => showAbout(context, info),
+        ),
+        _TextMenu(info),
+      ],
+    ),
   );
 }
 

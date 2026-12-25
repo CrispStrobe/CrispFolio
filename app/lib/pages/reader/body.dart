@@ -163,6 +163,23 @@ class _ReaderState extends State<_Reader> {
   Future<void> _showBeside(String? id, {bool save = true}) async {
     final outcome = await _controller!.setBeside(id, save: save, roomy: _roomy);
     if (!mounted) return;
+    await _handleBesideOutcome(outcome);
+  }
+
+  Future<void> _toggleBibleColumn(String id) async {
+    final outcome = await _controller!.toggleBibleColumn(id, roomy: _roomy);
+    if (!mounted) return;
+    await _handleBesideOutcome(outcome);
+  }
+
+  Future<void> _installAndCompareBible(CatalogueEntry entry) async {
+    final shelf = _shelf!;
+    await getEntry(shelf, entry);
+    if (!mounted || !shelf.has(entry.info().id)) return;
+    await _toggleBibleColumn(entry.info().id);
+  }
+
+  Future<void> _handleBesideOutcome(BesideOutcome outcome) async {
     switch (outcome) {
       case BesideCleared():
         if (_scroll.hasClients) _scroll.jumpTo(0);
@@ -344,7 +361,6 @@ class _ReaderState extends State<_Reader> {
 
   /// Whether the text has room for two columns and more.
   bool get _roomy => MediaQuery.sizeOf(context).width - (_wide ? _aside : 0) >= 640;
-  bool _options = false;
 
   bool get _wide => MediaQuery.sizeOf(context).width >= 1000;
 
@@ -441,50 +457,40 @@ class _ReaderState extends State<_Reader> {
         ),
       ),
     );
-    final hasCaseEndingsSwitch =
-        hasCaseEndings(_info.language) &&
-        (!lacksMarks(_pack) || (hasAddedMarks(_info) && shelf.showPoints));
-    final hasTextOptions =
-        isArabic(_info.language) ||
-        hasAddedMarks(_info) ||
-        hasCaseEndingsSwitch ||
-        _pack.layerNames.contains(editionLayer);
+    final compared = view == ReadingView.text ? const <Pack>[] : controller.compared;
+    Widget viewBar(double? linkingProgress) => _ViewBar(
+      pack: _pack,
+      view: view,
+      compared: compared,
+      others: _others,
+      suggestedBibles: controller.suggestedBibles,
+      progress: linkingProgress,
+      onView: _showAs,
+      onBeside: _showBeside,
+      onToggleBible: _toggleBibleColumn,
+      onInstallBible: _installAndCompareBible,
+      onTranslate: _translate,
+      onMore: _chooseBeside,
+      onLink: _linkWords,
+      onCancelLink: beside == null ? null : () => shelf.cancelLinking(_info.id, beside.info.id),
+    );
     final page = Column(
       children: [
-        _ViewBar(
-          view: view,
-          beside: beside?.info,
-          others: _others,
-          onView: _showAs,
-          onBeside: _showBeside,
-          onTranslate: _translate,
-          onMore: _chooseBeside,
-          onOptions: _roomy || view == ReadingView.text && !hasTextOptions
-              ? null
-              : () => setState(() => _options = !_options),
-        ),
-        if (view != ReadingView.text || hasTextOptions)
-          beside == null || view == ReadingView.text
-              ? _OptionsBar(
-                  view: view,
-                  open: _roomy || _options,
-                  pack: _pack,
-                  beside: null,
-                  progress: null,
-                  onLink: _linkWords,
-                )
-              : ValueListenableBuilder<double?>(
-                  valueListenable: shelf.progress.linking(_info.id, beside.info.id),
-                  builder: (_, linkingProgress, _) => _OptionsBar(
-                    view: view,
-                    open: _roomy || _options,
-                    pack: _pack,
-                    beside: beside,
-                    progress: linkingProgress ?? shelf.linking[(_info.id, beside.info.id)],
-                    onLink: _linkWords,
-                    onCancel: () => shelf.cancelLinking(_info.id, beside.info.id),
-                  ),
-                ),
+        beside == null || view == ReadingView.text
+            ? viewBar(null)
+            : ValueListenableBuilder<double?>(
+                valueListenable: shelf.progress.linking(_info.id, beside.info.id),
+                builder: (_, linkingProgress, _) =>
+                    viewBar(linkingProgress ?? shelf.linking[(_info.id, beside.info.id)]),
+              ),
+        if (view == ReadingView.columns && compared.isNotEmpty)
+          _BibleColumnsHeader(
+            base: _info,
+            compared: compared,
+            onRemove: (id) => _info.references == 'bible'
+                ? unawaited(_toggleBibleColumn(id))
+                : unawaited(_showBeside(null)),
+          ),
         Expanded(child: list),
       ],
     );
@@ -542,6 +548,11 @@ class _ReaderState extends State<_Reader> {
                     onPressed: () => setState(() => _showScan = !(_showScan ?? _wide)),
                   ),
                 IconButton(
+                  tooltip: tr('Technical metadata'),
+                  icon: const Icon(Icons.info_outline),
+                  onPressed: () => showAbout(context, _info, pack: _pack),
+                ),
+                IconButton(
                   tooltip: tr('Search in {0}', [_info.shownTitle]),
                   icon: const Icon(Icons.search),
                   onPressed: _search,
@@ -560,9 +571,9 @@ class _ReaderState extends State<_Reader> {
               onForward: controller.canGoForward ? _goForward : null,
               onWarn: _warn,
               onAids: _wide && detail == null ? null : _showAids,
-              onStatistics: () =>
-                  Navigator.of(context)
-                      .push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
+              onStatistics: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
               onCitations: hasCitationPeers(shelf, _info)
                   ? () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
@@ -648,12 +659,46 @@ class _ReaderState extends State<_Reader> {
     padding: const EdgeInsets.fromLTRB(20, 0, 16, 40),
     children: [
       if (_wide)
-        Message(
-          tr(
-            'Select a word to see its form, meaning and dictionary articles. '
-            'Select a verse number for notes, variants and other editions.',
+        Padding(
+          padding: const EdgeInsets.only(top: 12, bottom: 4),
+          child: Row(
+            children: [
+              Icon(
+                Icons.touch_app_outlined,
+                size: 18,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  tr('Select a word or reference'),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+              IconButton(
+                tooltip: tr('Help'),
+                icon: const Icon(Icons.info_outline, size: 18),
+                visualDensity: VisualDensity.compact,
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    title: Text(tr('Reading pane')),
+                    content: Text(
+                      tr(
+                        'Select a word for morphology, glosses and lexicons. '
+                        'Select a reference for notes, variants, citations and parallel editions.',
+                      ),
+                    ),
+                    actions: [
+                      TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
-          icon: Icons.touch_app_outlined,
         ),
       ReadingAids(_pack, onBeside: _showBeside, onTranslate: _translate),
     ],
@@ -714,6 +759,7 @@ class _ReaderState extends State<_Reader> {
       passage: passage,
       view: view,
       beside: view == ReadingView.text ? null : controller.beside,
+      extraColumns: view == ReadingView.columns ? controller.extraColumns : const [],
       marked: controller.marked[passage] ?? const [],
       selected: detail?.word,
       counterparts: counterparts,

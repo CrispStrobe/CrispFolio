@@ -115,29 +115,46 @@ class OfferTile extends StatelessWidget {
             ),
         ],
       ),
-      trailing: received != null
-          ? IconButton(
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            tooltip: tr('Technical metadata'),
+            icon: const Icon(Icons.info_outline, size: 20),
+            onPressed: () => showAbout(context, info),
+          ),
+          if (received != null)
+            IconButton(
               tooltip: tr('Cancel'),
               icon: const Icon(Icons.close),
               onPressed: () => shelf.cancelDownload(info.id),
             )
-          : shelf.has(info.id)
-          ? IconButton(
+          else if (shelf.has(info.id))
+            IconButton(
               tooltip: tr('Read {0}', [info.shownTitle]),
               icon: const Icon(Icons.menu_book_outlined),
               onPressed: () => openReader(context, info.id),
             )
-          : IconButton.filledTonal(
+          else
+            IconButton.filledTonal(
               tooltip: tr('Download {0}', [info.shownTitle]),
               icon: const Icon(Icons.download),
               onPressed: () => getEntry(shelf, entry),
             ),
+        ],
+      ),
     );
   }
 }
 
-/// Everything known about a text and the terms it comes with.
-Future<void> showAbout(BuildContext context, PackInfo info, {int? words}) => showDialog<void>(
+/// Everything known about a text: scholarly provenance, technical identifiers,
+/// layers, annotations, and licence terms.
+Future<void> showAbout(
+  BuildContext context,
+  PackInfo info, {
+  int? words,
+  Pack? pack,
+}) => showDialog<void>(
   context: context,
   builder: (context) {
     final theme = Theme.of(context).textTheme;
@@ -151,21 +168,52 @@ Future<void> showAbout(BuildContext context, PackInfo info, {int? words}) => sho
         ],
       ),
     );
+    final layers = pack == null
+        ? const <String>[]
+        : [
+            for (final name in pack.layerNames)
+              if (name != 'after' && name != 'form' && name != 'word' && !name.endsWith('~')) name,
+          ];
+    final annCounts = <String, int>{};
+    if (pack != null) {
+      for (final a in pack.annotations) {
+        annCounts[a.type] = (annCounts[a.type] ?? 0) + 1;
+      }
+    }
+    final annSummary = [
+      for (final e in annCounts.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
+        '${e.key} (${grouped(e.value)})',
+    ].join(', ');
+    final refInfo = info.references == 'bible'
+        ? '${info.references} · ${info.numbering ?? 'MT / NA'}'
+        : info.references;
     return AlertDialog(
       title: Text(info.shownTitle),
       content: SizedBox(
-        width: 520,
+        width: 560,
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
+              line(tr('Identifier'), info.id),
+              line(tr('Language'), '${languageName(info.language)} (${info.language})'),
               if (info.author case final a?) line(tr('Author'), a),
               if (info.shownEdition case final e?) line(tr('Edition'), e),
-              line(tr('Licence'), info.licence.name),
+              line(tr('Reference scheme'), refInfo),
+              if (pack != null)
+                line(
+                  tr('Size'),
+                  '${grouped(pack.passageCount)} · ${tr('{0} words', [grouped(pack.tokenCount)])}',
+                )
+              else if (words != null)
+                line(tr('Words'), grouped(words)),
+              if (layers.isNotEmpty) line(tr('Layers'), layers.join(', ')),
+              if (annSummary.isNotEmpty) line(tr('Annotations'), annSummary),
+              line(tr('Licence'), '${info.licence.name} (${info.licence.id})'),
               line(tr('Credit'), info.attribution),
               line(tr('Source'), info.source),
-              if (words != null) line(tr('Words'), '$words'),
+              if (info.revision case final rev? when rev.isNotEmpty) line(tr('Revision'), rev),
               for (final n in info.notes) line(tr('Please note'), n),
             ],
           ),
@@ -352,9 +400,9 @@ class _AidTile extends StatelessWidget {
       AidKind.names when pack.layerNames.contains(nameLayer) => (
         tr('The names in this text are marked'),
         tr('Show'),
-        () =>
-            Navigator.of(context)
-                .push(MaterialPageRoute<void>(builder: (_) => NamesPage(pack: pack))),
+        () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute<void>(builder: (_) => NamesPage(pack: pack))),
       ),
       AidKind.names => (
         tr('Find the names of persons, places and peoples'),

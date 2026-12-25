@@ -47,7 +47,17 @@ void main() {
   }
 
   Future<void> choose(WidgetTester tester, String view) async {
-    await tester.tap(find.byTooltip(view));
+    await tester.tap(find.byTooltip('Reading view'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(view).last);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  }
+
+  Future<void> toggleOption(WidgetTester tester, String option) async {
+    await tester.tap(find.byTooltip('Options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(option).last);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   }
@@ -78,9 +88,7 @@ void main() {
       expect(translation.top, greaterThanOrEqualTo(second.bottom));
       expect(at(tester, 'Wort').bottom, lessThan(second.top));
 
-      if (size.width < 1000) await choose(tester, 'What is shown');
-      await tester.tap(find.text('Sentence by sentence'));
-      await tester.pumpAndSettle();
+      await toggleOption(tester, 'Sentence by sentence');
       expect(at(tester, 'Wort war dort. Leben').top, greaterThan(at(tester, 'λόγος').top));
 
       await choose(tester, 'Word by word');
@@ -126,5 +134,43 @@ void main() {
     expect(again.bySentence, isFalse);
     storage.files['settings.json'] = utf8.encode('{"interlinear": ["gr"]}');
     expect((await shelfWith(const [], storage: storage)).views, {'gr': ReadingView.words});
+  });
+
+  testWidgets('multi-column Bible comparison shows three editions side by side', (tester) async {
+    final shelf = await shelfWith([
+      verses('luther', 'de', {'1:1': 'Im Anfang war das Wort.'}),
+      verses('vulgata', 'la', {'1:1': 'In principio erat Verbum.'}),
+      verses('gnt', 'grc', {'1:1': 'Ἐν ἀρχῇ ἦν ὁ λόγος.'}),
+    ]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of luther'));
+    await tester.pumpAndSettle();
+
+    // Open Compare dropdown and enable Vulgata, then Greek NT.
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Title of vulgata').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Title of gnt').last);
+    await tester.pumpAndSettle();
+
+    final deRect = at(tester, 'Im Anfang');
+    final laRect = at(tester, 'In principio');
+    final grcRect = at(tester, 'Ἐν ἀρχῇ');
+    expect((deRect.top - laRect.top).abs(), lessThan(8));
+    expect((laRect.top - grcRect.top).abs(), lessThan(8));
+    expect(laRect.left, greaterThan(deRect.right));
+    expect(grcRect.left, greaterThan(laRect.right));
+
+    // Technical metadata dialog opens from the (i) button in the AppBar.
+    await tester.tap(find.byTooltip('Technical metadata'));
+    await tester.pumpAndSettle();
+    expect(find.text('Identifier'), findsOneWidget);
+    expect(find.text('luther'), findsOneWidget);
+    expect(find.text('Reference scheme'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

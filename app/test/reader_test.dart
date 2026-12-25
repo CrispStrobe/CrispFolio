@@ -129,8 +129,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Show another text beside this one'));
     await tester.pumpAndSettle();
-    // Only this text, the other edition, a machine translation, and downloads.
-    expect(find.byType(PopupMenuItem<String>), findsNWidgets(4));
+    // Only this text, the other edition, suggested core Bibles, machine translation, and more.
+    expect(find.byType(PopupMenuItem<String>), findsAtLeastNWidgets(4));
     await tester.tap(
       find.byWidgetPredicate((w) => w is PopupMenuItem<String> && w.value == 'vulgate'),
     );
@@ -189,7 +189,7 @@ void main() {
           SemanticsAction.tap,
         );
     await tester.pumpAndSettle();
-    expect(find.text('Word by word'), findsOneWidget);
+    expect(find.byTooltip('Reading view'), findsOneWidget);
     handle.dispose();
   });
 

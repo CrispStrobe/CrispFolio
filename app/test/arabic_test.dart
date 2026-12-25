@@ -112,25 +112,27 @@ void main() {
     };
     expect(families(), {'Scheherazade New'});
 
+    Future<void> toggleOption(String label) async {
+      await tester.tap(find.byTooltip('Options'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label).last);
+      await tester.pumpAndSettle();
+    }
+
     await tester.runAsync(ArabicLetters.vowels.load);
-    await tester.tap(find.text('Vowel signs by the font'));
-    await tester.pumpAndSettle();
+    await toggleOption('Vowel signs by the font');
     expect(families(), {'Tashkeel Kitab'});
-    await tester.tap(find.text('Case endings'));
-    await tester.pumpAndSettle();
+    await toggleOption('Case endings');
     expect(s.showCaseEndings, isFalse);
-    await tester.tap(find.text('Case endings'));
-    await tester.pumpAndSettle();
+    await toggleOption('Case endings');
 
     await tester.runAsync(ArabicLetters.metre.load);
-    await tester.tap(find.text('Metre'));
-    await tester.pumpAndSettle();
+    await toggleOption('Metre');
     // Prose is no broken verse.
     expect(families(), {'Scheherazade New'});
     expect(families(_verse), {'Poetry Kitab'});
     expect((await shelf(const [], storage: storage)).arabicLetters, ArabicLetters.metre);
-    await tester.tap(find.text('Metre'));
-    await tester.pumpAndSettle();
+    await toggleOption('Metre');
     expect(families(_verse), {'Scheherazade New'});
     expect(tester.takeException(), isNull);
   });
@@ -172,12 +174,16 @@ void main() {
     await tester.tap(find.text('Title of ar'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Case endings'));
+    await tester.tap(find.byTooltip('Options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Case endings').last);
     await tester.pumpAndSettle();
     expect(s.showCaseEndings, isFalse);
 
     await tester.runAsync(ArabicLetters.metre.load);
-    await tester.tap(find.text('Metre'));
+    await tester.tap(find.byTooltip('Options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Metre').last);
     await tester.pumpAndSettle();
     // Vocalised verse keeps its final case vowels so Poetry Kitab scans the metre.
     expect(find.textContaining(_verse, findRichText: true), findsOneWidget);

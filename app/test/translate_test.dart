@@ -27,14 +27,16 @@ void main() {
     await show(tester, shelf, desktop);
     await tester.tap(find.text('Title of gr'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Word by word'));
+    await tester.tap(find.byTooltip('Reading view'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Word by word').last);
     await tester.pumpAndSettle();
     expect(find.text('ektisen'), findsNWidgets(2));
-    expect(find.textContaining('not linked to this text yet'), findsOneWidget);
 
-    await tester.tap(find.text('Link the words'));
+    await tester.tap(find.byTooltip('Options'));
     await tester.pumpAndSettle();
-    expect(find.text('Link the words'), findsNothing);
+    await tester.tap(find.text('Link the words').last);
+    await tester.pumpAndSettle();
     expect(find.text('schuf', findRichText: true), findsNWidgets(2));
 
     await tester.tap(find.text('ektisen').first);
@@ -42,7 +44,9 @@ void main() {
     final beside = tester.widget<PassageText>(find.byType(PassageText).first);
     expect(beside.pack.text(beside.counterparts.single, beside.counterparts.single + 1), 'schuf');
 
-    await tester.tap(find.text('Transliteration'));
+    await tester.tap(find.byTooltip('Options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Transliteration').last);
     await tester.pumpAndSettle();
     expect(find.text('ektisen'), findsNothing);
   });
@@ -60,13 +64,20 @@ void main() {
     await show(tester, shelf, desktop);
     await tester.tap(find.text('Title of gr'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Word by word'));
+    await tester.tap(find.byTooltip('Reading view'));
     await tester.pumpAndSettle();
-    expect(find.text('Link the words better'), findsNothing);
-    await tester.tap(find.text('Link the words'));
+    await tester.tap(find.text('Word by word').last);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Link the words better'));
+    await tester.tap(find.byTooltip('Options'));
+    await tester.pumpAndSettle();
+    expect(find.text('Link the words better'), findsNothing);
+    await tester.tap(find.text('Link the words').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Link the words better').last);
     await tester.pumpAndSettle();
     expect(find.textContaining('takes 1 min or more'), findsOneWidget);
     expect(find.textContaining('116 MB'), findsOneWidget);
@@ -74,12 +85,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(shelf.installedModels, isEmpty);
 
-    await tester.tap(find.text('Link the words better'));
+    await tester.tap(find.byTooltip('Options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Link the words better').last);
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Link'));
     await tester.pumpAndSettle();
     expect(shelf.installedModels, {'links'});
-    expect(find.text('Link the words better'), findsNothing);
     final links = (await shelf.open('en')).layer(linkLayer('gr'))!;
     expect((links.value(0), links.value(2)), ('1', '3'));
     expect(tester.takeException(), isNull);
@@ -107,18 +119,26 @@ void main() {
     // No model that is here knows German: the texts teach what they can.
     await tester.tap(find.byTooltip('Show another text beside this one'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Only this text').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Title of de').last);
     await tester.pumpAndSettle();
     expect((await shelf.open('de')).layerNames, contains(linkLayer('gr')));
 
     // Who does not want that is asked, and the choice is kept.
-    await tester.tap(find.text('Link words automatically'));
+    await tester.tap(find.byTooltip('Options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Link words automatically').last);
     await tester.pumpAndSettle();
     expect(shelf.linkAlone, isFalse);
     await shelf.add(texts.last.pack.build());
     await tester.tap(find.byTooltip('Back').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Title of gr'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Options'));
     await tester.pumpAndSettle();
     expect(find.text('Link the words'), findsOneWidget);
     expect((await shelf.open('de')).layerNames, isNot(contains(linkLayer('gr'))));
@@ -379,9 +399,9 @@ void main() {
       importPlain('Fiat lux et facta est.', info('la', 'la', 'plain')),
     ]);
     await show(tester, shelf, desktop);
-    Navigator.of(tester.element(find.byType(Scaffold).first))
-        .push(MaterialPageRoute<void>(builder: (_) => const MeaningPage()))
-        .ignore();
+    Navigator.of(
+      tester.element(find.byType(Scaffold).first),
+    ).push(MaterialPageRoute<void>(builder: (_) => const MeaningPage())).ignore();
     await tester.pumpAndSettle();
     expect(find.text('Can be downloaded, 12 MB'), findsOneWidget);
     expect(find.text('For other texts and words of your own'), findsOneWidget);
@@ -394,9 +414,9 @@ void main() {
       importPlain('Es werde Licht.', info('la-de-machine', 'de', 'plain')),
     ]);
     await show(tester, shelf, desktop);
-    Navigator.of(tester.element(find.byType(Scaffold).first))
-        .push(MaterialPageRoute<void>(builder: (_) => const MeaningPage()))
-        .ignore();
+    Navigator.of(
+      tester.element(find.byType(Scaffold).first),
+    ).push(MaterialPageRoute<void>(builder: (_) => const MeaningPage())).ignore();
     await tester.pumpAndSettle();
     await tester.tap(find.text('Download the model').first);
     await tester.pumpAndSettle();

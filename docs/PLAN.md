@@ -16,7 +16,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    services and models on texts with a printed translation, with the checks for doubts and chrF as
    measure.
 7. **Search by meaning**: finished directions for more Bibles than the nine there are would take
-   the site (some 800 MB) close to the 1 GB that GitHub Pages allows, so they need another place.
+   the site (some 800 MB) close to the 1 GB that GitHub Pages allows, so they need another place
+   (`tool/mirror_assets_to_hf.py --upload` stages and mirrors `packs/`, `models/`, `meaning/`, and
+   `sources/` from `gh-pages` to Hugging Face `cstr/crispfolio-assets`).
 8. **Native engines in the app**: build for iOS on a Mac (`native/build.sh ios`) and try it; Windows and
    macOS too. Faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.

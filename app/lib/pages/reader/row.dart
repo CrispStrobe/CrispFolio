@@ -9,6 +9,7 @@ class _Row extends StatefulWidget {
     required this.passage,
     required this.view,
     required this.beside,
+    this.extraColumns = const [],
     required this.marked,
     required this.selected,
     required this.counterparts,
@@ -24,6 +25,7 @@ class _Row extends StatefulWidget {
   final int passage;
   final ReadingView view;
   final Pack? beside;
+  final List<Pack> extraColumns;
   final List<Span> marked;
   final (Pack, int, int)? selected;
   final (Pack, Set<int>)? counterparts;
@@ -179,35 +181,45 @@ class _RowState extends State<_Row> {
     );
   }
 
-  /// A stretch of the text beside this one, with its number if that is another.
-  Widget _other(BuildContext context, Stretch part, double size, {bool alone = false}) {
-    final beside = widget.beside!, passage = beside.passageOf(part.from);
-    final ref = beside.refs[passage], theme = Theme.of(context);
+  /// A stretch of a parallel edition, with its number if that differs from the base.
+  Widget _otherOf(
+    BuildContext context,
+    Pack otherPack,
+    Stretch part,
+    double size, {
+    bool alone = false,
+  }) {
+    final passage = otherPack.passageOf(part.from);
+    final ref = otherPack.refs[passage], theme = Theme.of(context);
     final below = widget.view != ReadingView.columns;
     return Directionality(
-      textDirection: beside.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+      textDirection: otherPack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (part.from == beside.start(passage) &&
+          if (part.from == otherPack.start(passage) &&
               (alone ||
-                  beside.info.references == 'bible' && ref != widget.pack.refs[widget.passage]))
+                  otherPack.info.references == 'bible' && ref != widget.pack.refs[widget.passage]))
             Text(
-              shownRef(ref, beside.info.references),
+              shownRef(ref, otherPack.info.references),
               style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.tertiary),
             ),
           _words(
             context,
-            beside,
+            otherPack,
             part,
             size,
             color: below ? theme.colorScheme.onSurfaceVariant : null,
           ),
-          if (part.to == beside.end(passage)) ?_doubt(context, beside, passage),
+          if (part.to == otherPack.end(passage)) ?_doubt(context, otherPack, passage),
         ],
       ),
     );
   }
+
+  /// A stretch of the primary text beside this one, with its number if that is another.
+  Widget _other(BuildContext context, Stretch part, double size, {bool alone = false}) =>
+      _otherOf(context, widget.beside!, part, size, alone: alone);
 
   /// Why a machine translation or diplomatic transcription may be wrong here.
   static Widget? _doubt(BuildContext context, Pack pack, int passage) {
@@ -378,20 +390,50 @@ class _RowState extends State<_Row> {
                     number,
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          for (final l in _lines)
-                            Padding(
-                              padding: EdgeInsets.only(bottom: gap),
-                              child: pair(
-                                l.source == null ? null : _text(context, l.source!, size),
-                                [for (final s in l.other) _other(context, s, small)],
-                              ),
+                      child: columns && widget.extraColumns.isNotEmpty
+                          ? Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                                    children: [
+                                      _text(context, (
+                                        from: pack.start(widget.passage),
+                                        to: pack.end(widget.passage),
+                                      ), size),
+                                      ?_doubt(context, pack, widget.passage),
+                                    ],
+                                  ),
+                                ),
+                                for (final otherPack in [?beside, ...widget.extraColumns]) ...[
+                                  SizedBox(width: narrow ? 12 : 24),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                                      children: [
+                                        for (final s in partBeside(pack, widget.passage, otherPack))
+                                          _otherOf(context, otherPack, s, small),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                for (final l in _lines)
+                                  Padding(
+                                    padding: EdgeInsets.only(bottom: gap),
+                                    child: pair(
+                                      l.source == null ? null : _text(context, l.source!, size),
+                                      [for (final s in l.other) _other(context, s, small)],
+                                    ),
+                                  ),
+                                ?_doubt(context, pack, widget.passage),
+                              ],
                             ),
-                          ?_doubt(context, pack, widget.passage),
-                        ],
-                      ),
                     ),
                     SizedBox(width: narrow ? 10 : 0),
                   ],

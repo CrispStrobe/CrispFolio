@@ -55,4 +55,28 @@ void main() {
   test('works of closed servers are only hidden in browsers', () {
     expect(collectionsHere, hasLength(collections.length));
   });
+
+  testWidgets('source search filters by language and shows collection metadata', (tester) async {
+    await show(tester, await shelfWith([]), desktop);
+    await tester.tap(find.text('Find a work in the collections'));
+    await tester.pumpAndSettle();
+
+    // Open (i) technical metadata for the first collection.
+    await tester.tap(find.byTooltip('Technical metadata').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Identifier'), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+
+    // Filter by language dropdown and reset.
+    await tester.tap(find.byTooltip('Language'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('(grc)').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Reset'), findsOneWidget);
+    await tester.tap(find.text('Reset'));
+    await tester.pumpAndSettle();
+    expect(find.text('Reset'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 }

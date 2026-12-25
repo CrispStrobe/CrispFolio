@@ -10,10 +10,12 @@ const germanMessages = {
   'Persons, places and peoples': 'Personen, Orte und Völker',
   'Points and accents': 'Vokalzeichen und Akzente',
   'Meanings at each place': 'Bedeutungen an jeder Stelle',
-  'Vowel signs for Arabic': 'Vokalzeichen für Arabisch',
-  'Vowel points for modern Hebrew': 'Vokalpunkte für modernes Hebräisch',
-  'Vowel points for the Bible and the Mishnah': 'Vokalpunkte für Bibel und Mischna',
-  'Accents and breathings for Ancient Greek': 'Akzente und Spiritus für Altgriechisch',
+  'Ichkil 0.3.0 (Arabic diacritization, Q8_0)': 'Ichkil 0.3.0 (Arabische Vokalisierung, Q8_0)',
+  'Nakdimon 2.0.0 (Modern Hebrew niqqud, F16)': 'Nakdimon 2.0.0 (Modernhebräischer Niqqud, F16)',
+  'older-hebrew-points (Biblical/Mishnaic niqqud, Q8_0)':
+      'older-hebrew-points (Bibel-/Mischna-Niqqud, Q8_0)',
+  'ancient-greek-accents (polytonic diacritics, Q8_0)':
+      'ancient-greek-accents (Altgriechische Akzente/Spiritus, Q8_0)',
   'Printed translations': 'Gedruckte Übersetzungen',
   'Machine translation': 'Maschinelle Übersetzung',
   'Search by meaning': 'Suche nach dem Sinn',
@@ -42,36 +44,31 @@ const germanMessages = {
   'Unknown': 'unbekannt',
 
   // Models
-  'odyCy, Ancient Greek of all periods': 'odyCy, Altgriechisch aller Zeiten',
-  'greCy, most precise for classical prose and poetry; slow':
-      'greCy, am genauesten für klassische Prosa und Dichtung; langsam',
-  'greCy, most precise for the New Testament and Herodotus; slow':
-      'greCy, am genauesten für das Neue Testament und Herodot; langsam',
-  'greCy, small, for the New Testament and Herodotus':
-      'greCy, klein, für das Neue Testament und Herodot',
-  'Names of persons, places and peoples in Ancient Greek; slow':
-      'Namen von Personen, Orten und Völkern im Altgriechischen; langsam',
-  'LatinCy, Latin of all periods': 'LatinCy, Latein aller Zeiten',
-  'spaCy, German': 'spaCy, Deutsch',
-  'spaCy, English': 'spaCy, Englisch',
-  'spaCy, French': 'spaCy, Französisch',
-  'DictaBERT, Modern Hebrew; for older texts only a first guess':
-      'DictaBERT, modernes Hebräisch; für ältere Texte nur eine erste Vermutung',
-  'Better links between Greek or Latin words and an English or Latin translation':
-      'Bessere Verknüpfung griechischer und lateinischer Wörter mit englischer oder lateinischer '
-      'Übersetzung',
-  'Better links between Greek or Latin words and translations in many languages':
-      'Bessere Verknüpfung griechischer und lateinischer Wörter mit Übersetzungen in vielen Sprachen',
-  'Search by meaning, more precise but slower': 'Suche nach dem Sinn, genauer, aber langsamer',
-  'Search by meaning in about a hundred languages': 'Suche nach dem Sinn in etwa hundert Sprachen',
-  'Parallel passages within the Hebrew Bible, by MiqraBERT':
-      'Parallelstellen innerhalb der Hebräischen Bibel, mit MiqraBERT',
-  'Nearly all languages, best for prose; needs the native library of CrispASR':
-      'Fast alle Sprachen, am besten für Prosa; braucht die native Bibliothek von CrispASR',
-  'Latin, Hebrew, Persian, Arabic and others to German, English and Dutch':
-      'Latein, Hebräisch, Persisch, Arabisch und andere ins Deutsche, Englische und Niederländische',
-  'Arabic to German': 'Arabisch – Deutsch',
-  'Arabic to English': 'Arabisch – Englisch',
+  'odyCy grc_odycy_joint_sm (Ancient Greek)': 'odyCy grc_odycy_joint_sm (Altgriechisch)',
+  'greCy grc_perseus_trf (Perseus + LOGION, Classical Greek)':
+      'greCy grc_perseus_trf (Perseus + LOGION, klassisches Griechisch)',
+  'greCy grc_proiel_trf (PROIEL + LOGION, NT/Herodotus)':
+      'greCy grc_proiel_trf (PROIEL + LOGION, NT/Herodot)',
+  'greCy grc_proiel_sm (PROIEL, NT/Herodotus)': 'greCy grc_proiel_sm (PROIEL, NT/Herodot)',
+  'UGARIT grc-ner-xlmr (Ancient Greek NER)': 'UGARIT grc-ner-xlmr (Altgriechisch NER)',
+  'LatinCy la_core_web_sm (Latin)': 'LatinCy la_core_web_sm (Latein)',
+  'spaCy de_core_news_sm (German)': 'spaCy de_core_news_sm (Deutsch)',
+  'spaCy en_core_web_sm (English)': 'spaCy en_core_web_sm (Englisch)',
+  'spaCy fr_core_news_sm (French)': 'spaCy fr_core_news_sm (Französisch)',
+  'DictaBERT-tiny-joint (Modern Hebrew)': 'DictaBERT-tiny-joint (Modernes Hebräisch)',
+  'PhilBerta-WordAlignment (grc/la ↔ en/la)': 'PhilBerta-WordAlignment (grc/la ↔ en/la)',
+  'UGARIT grc-alignment (XLM-R multilingual)': 'UGARIT grc-alignment (XLM-R mehrsprachig)',
+  'multilingual-e5-base (Q8_0, 768-d, ~100 languages)':
+      'multilingual-e5-base (Q8_0, 768-d, ~100 Sprachen)',
+  'multilingual-e5-small (Q8_0, 384-d, ~100 languages)':
+      'multilingual-e5-small (Q8_0, 384-d, ~100 Sprachen)',
+  'MiqraBERT (AlephBERT Hebrew Bible embeddings)':
+      'MiqraBERT (AlephBERT-Embeddings, Hebräische Bibel)',
+  'MADLAD-400-3B-MT (Q4_K, ~400 languages, native)':
+      'MADLAD-400-3B-MT (Q4_K, ~400 Sprachen, nativ)',
+  'OPUS-MT tc-bible-big (mul → de/en/nl)': 'OPUS-MT tc-bible-big (mul → de/en/nl)',
+  'OPUS-MT ar→de (Q8_0)': 'OPUS-MT ar→de (Q8_0)',
+  'OPUS-MT ar→en (Q8_0)': 'OPUS-MT ar→en (Q8_0)',
   'English to German': 'Englisch – Deutsch',
   'English to French': 'Englisch – Französisch',
   'English to Spanish': 'Englisch – Spanisch',
