@@ -105,6 +105,40 @@ Future<Json> _define(Library library, Json a) async {
   return {'entries': entries};
 }
 
+Future<Json> _attested(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String), passages = _find(pack, a['ref'] as String);
+  final wanted = a['dictionary'] as String?;
+  final dictionaries = [
+    for (final p in library.packs)
+      if (p.references == 'lexicon' && (wanted == null || p.id == wanted)) p,
+  ];
+  if (dictionaries.isEmpty) {
+    throw UserError('No such dictionary installed. See: folio aids ${pack.info.id}');
+  }
+  final articles = <Json>[];
+  for (final info in isCitedByDictionaries(pack.info) ? dictionaries : const <PackInfo>[]) {
+    final dictionary = await library.open(info.id);
+    final cited = await dictionaryCitations(dictionary, pack);
+    for (final p in passages) {
+      for (final c in cited[p] ?? const <DictionaryCitation>[]) {
+        articles.add({
+          'ref': pack.refs[p],
+          'dictionary': info.id,
+          'headword': dictionary.layer('lemma')!.value(dictionary.start(c.article)),
+          'said': beforeCitation(dictionary, c),
+          'licence': info.licence.id,
+          'attribution': info.attribution,
+        });
+      }
+    }
+  }
+  return {
+    'total': articles.length,
+    'articles': articles.take(a['limit'] as int).toList(),
+    'source': _source(pack.info),
+  };
+}
+
 /// The first translations of an article, if its dictionary tells them apart.
 String? _firstMeanings(Pack pack, int article) {
   final gloss = pack.layer('gloss')?.value(pack.start(article)) ?? '';

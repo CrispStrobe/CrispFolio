@@ -1,5 +1,6 @@
 import 'package:crispfolio/pages/lookup_page.dart';
 import 'package:crispfolio/pages/reader_page.dart';
+import 'package:crispfolio/parts/details.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -23,6 +24,33 @@ ImportResult _text(String line, PackInfo info) => ImportResult(
 );
 
 void main() {
+  testWidgets('a passage names the articles that cite it', (tester) async {
+    final shelf = await shelfWith([
+      _dictionary(),
+      _text('μῆνιν ἄειδε θεά', info('tlg0012.tlg001.perseus-grc2', 'grc', 'plain')),
+    ]);
+    await show(tester, shelf, phone);
+    final pack = await shelf.open('tlg0012.tlg001.perseus-grc2');
+    tester
+        .state<NavigatorState>(find.byType(Navigator).first)
+        .push(
+          MaterialPageRoute<void>(
+            builder: (_) => Material(
+              child: DetailView(detail: Detail.passage(pack, 0), onSearch: (_) {}),
+            ),
+          ),
+        )
+        .ignore();
+    await tester.pumpAndSettle();
+    expect(find.text('Cited in dictionaries'), findsOneWidget);
+    expect(find.textContaining('wrath, Il. 1.1'), findsOneWidget);
+    await tester.ensureVisible(find.text('μῆνις'));
+    await tester.tap(find.text('μῆνις'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LookupPage), findsOneWidget);
+    expect(find.textContaining('Hdt. 7.134'), findsWidgets);
+  });
+
   for (final size in [phone, desktop]) {
     testWidgets('a place in a dictionary opens the text ($size)', (tester) async {
       final shelf = await shelfWith([

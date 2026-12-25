@@ -249,6 +249,7 @@ const phone = Size(390, 844), desktop = Size(1280, 850);
 /// Takes [option] from the menu that is called [menu].
 Future<void> choose(WidgetTester tester, String menu, String option) async {
   await tester.ensureVisible(find.byTooltip(menu));
+  await tester.pumpAndSettle();
   await tester.tap(find.byTooltip(menu));
   await tester.pumpAndSettle();
   await tester.tap(find.widgetWithText(MenuItemButton, option));

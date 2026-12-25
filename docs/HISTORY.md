@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Checking a scanned text without six rows of buttons**: in `ProofreadPage` the passage, the
+  jumps, OCR and what reads the scan, and the corrections stand in one bar, and the state of the
+  passage and saving stay in view below the text. On a phone a missing scan takes one line. Models of
+  several sizes that analyse the words of a language are one card with a menu (Latin had three), and
+  long entries of a `ChoiceMenu` wrap.
+- **What dictionaries say about a passage**: below a passage the app lists the articles that cite it, with the
+  words before the citation: at *Aen.* 4.545 `revello`, "to tear away, remove", and `Sidon`. The command line has
+  `folio attested`, assistants `find_articles_citing`. Finding the marks of a text is quicker for it, too: all
+  4,230 places in the *History of Animals* take 0.3 seconds instead of 4.5.
 - **Hardened `crispstro.be` companion server, IIIF proxy, and live OCR spellcheck chips**:
   built zero-dependency Python 3.12 companion server in `server/` (`app.py`, `Dockerfile`,
   `docker-compose.yml`, `Caddyfile`, `README.md`, `test_server.py`, wired into CI) enforcing
@@ -112,7 +121,6 @@ Completed plan items and lanes, newest first.
 - **Parallel search evaluation (DID-01)**. A local benchmark runs the four modes on
   Greek and Latin references, scores distinct passages and reports control hits. See
   [README](../README.md#checking-parallel-search) for scope and interpretation.
-
 - **Places in dictionaries open the text**: a tap on `Il. 1.1` in the complete Liddell-Scott-Jones or in Lewis
   and Short shows the line and a translation from the library, or offers the text for download. Of 700,000
   citations with an address in the files of Perseus, 9 of 10 belong to works that the collections have. The

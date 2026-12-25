@@ -510,6 +510,7 @@ const french = {
   'Citations': 'Références',
   'Cites': 'Cite',
   'Cited by': 'Cité par',
+  'Cited in dictionaries': 'Cité dans les dictionnaires',
   'Scripture': 'Écriture',
   'Classical': 'Classique',
   'Scholastic': 'Scolastique',
@@ -877,9 +878,13 @@ const french = {
   'Open source record': 'Ouvrir la notice source',
   'Rights evidence': 'Preuve de droits',
   'Open facsimile': 'Ouvrir le fac-similé',
-  'Discovery only. Image download and redistribution are not cleared.':
-      'Repérage uniquement. Le téléchargement et la redistribution des images ne sont pas autorisés.',
+  'Discovery only. Image download and redistribution are not cleared.': 'Repérage uniquement. Le téléchargement et la redistribution des images ne sont pas autorisés.',
   'Previous page': 'Page précédente',
   'Next page': 'Page suivante',
   'Could not open facsimile': 'Impossible d’ouvrir le fac-similé',
+  'Go to the next one': 'Aller au suivant',
+  'What reads the scan': 'Ce qui lit le scan',
+  'Corrections': 'Corrections',
+  'State of this passage': 'État de ce passage',
+  'Checked': 'Vérifié',
 };

@@ -69,6 +69,13 @@ bool holdsWork(PackInfo info, String work) {
   return false;
 }
 
+/// Whether a dictionary may cite the work that [info] has, as far as its id and its
+/// kind tell. For all others there is no need to open a dictionary.
+bool isCitedByDictionaries(PackInfo info) =>
+    info.references == 'bible' || _numbered.hasMatch(info.id);
+
+final _numbered = RegExp(r'^(?:tlg|phi|glaux\.)\d{4}');
+
 /// On Youth and On Respiration, which are parts of one treatise in some editions.
 const _treatise = {'tlg0086.tlg018', 'tlg0086.tlg037'};
 
@@ -157,6 +164,15 @@ List<int> _onlyLine(Pack pack, String line) {
   return [?found];
 }
 
+/// The marks for sections in a text, where they stand and their numbers.
+final _sections = Expando<List<(int, int)>>();
+
+List<(int, int)> _sectionsOf(Pack pack) => [
+  for (final a in pack.annotations)
+    if (a.type == 'milestone' && a.data['unit'] == 'section')
+      if (int.tryParse(a.data['n'] ?? '') case final n?) (a.start, n),
+]..sort((a, b) => a.$1 - b.$1);
+
 /// The passage that has section `10.§133`, or begins it, by the marks for sections
 /// in its book.
 List<int> _section(Pack pack, String ref) {
@@ -166,12 +182,10 @@ List<int> _section(Pack pack, String ref) {
   if (wanted == null || within.isEmpty) return const [];
   final from = pack.start(within.first), to = pack.end(within.last);
   int? at, number;
-  for (final a in pack.annotations) {
-    if (a.type != 'milestone' || a.data['unit'] != 'section' || a.start < from || a.start >= to) {
-      continue;
-    }
-    final n = int.tryParse(a.data['n'] ?? '');
-    if (n != null && n <= wanted && n >= (number ?? 0)) (at, number) = (a.start, n);
+  for (final (start, n) in _sections[pack] ??= _sectionsOf(pack)) {
+    if (start < from) continue;
+    if (start >= to) break;
+    if (n <= wanted && n >= (number ?? 0)) (at, number) = (start, n);
   }
   return at == null ? const [] : [pack.passageOf(at)];
 }
@@ -189,3 +203,66 @@ List<int> _verseOfScene(Pack pack, String ref) {
 }
 
 final _verse = RegExp(r'\.(\d+)[a-z]?$');
+
+/// Where a dictionary cites a passage of a text: in the line [token] of
+/// [article], from [start] to [end], as the place [ref].
+typedef DictionaryCitation = ({int article, int token, int start, int end, String ref});
+
+/// The passages of [text] that [dictionary] cites, each with where. A place that
+/// covers more than a few passages, such as a whole book, says nothing about any
+/// of them and is left out.
+///
+/// The app does other things in between where [pause] says so.
+Future<Map<int, List<DictionaryCitation>>> dictionaryCitations(
+  Pack dictionary,
+  Pack text, {
+  Future<void>? Function()? pause,
+}) async {
+  const most = 8;
+  final out = <int, List<DictionaryCitation>>{}, layer = dictionary.layer(placesLayer);
+  if (layer == null) return out;
+  // Lines often name the same place, and few lines name this work.
+  final holds = <String, bool>{}, named = <int, List<CitedPlace>>{};
+  for (var i = 0; i < layer.terms.length; i++) {
+    final places = [
+      for (final p in readPlaces(layer.terms[i]))
+        if (holds[p.work] ??= holdsWork(text.info, p.work)) p,
+    ];
+    if (places.isNotEmpty) named[i] = places;
+    if (pause?.call() case final wait?) await wait;
+  }
+  if (named.isEmpty) return out;
+  final found = <(String, String), List<int>>{};
+  for (var article = 0; article < dictionary.passageCount; article++) {
+    for (var t = dictionary.start(article); t < dictionary.end(article); t++) {
+      for (final p in named[layer.id(t)] ?? const <CitedPlace>[]) {
+        final passages = found[(p.work, p.ref)] ??= findCitedPlace(text, p.work, p.ref);
+        if (passages.length > most) continue;
+        for (final passage in passages) {
+          (out[passage] ??= []).add((
+            article: article,
+            token: t,
+            start: p.start,
+            end: p.end,
+            ref: p.ref,
+          ));
+        }
+      }
+    }
+    if (pause?.call() case final wait?) await wait;
+  }
+  return out;
+}
+
+/// The words of an article up to the place that it cites: what the dictionary
+/// says there, and mostly the quotation.
+String beforeCitation(Pack dictionary, DictionaryCitation at) {
+  const most = 110;
+  final line = dictionary.layer('text')!.value(at.token);
+  final end = at.end.clamp(0, line.length);
+  var from = at.start.clamp(0, end) - most;
+  if (from <= 0) return line.substring(0, end).trim();
+  final space = line.indexOf(RegExp(r'\s'), from);
+  if (space >= 0 && space < at.start) from = space;
+  return '… ${line.substring(from, end).trim()}';
+}

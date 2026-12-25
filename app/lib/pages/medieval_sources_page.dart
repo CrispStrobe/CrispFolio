@@ -161,16 +161,19 @@ class MedievalSourcesTile extends StatelessWidget {
   const MedievalSourcesTile({super.key});
 
   @override
-  Widget build(BuildContext context) => ListTile(
-    contentPadding: EdgeInsets.zero,
-    leading: const Icon(Icons.auto_stories_outlined),
-    title: Text(tr('Medieval manuscripts and early prints')),
-    subtitle: Text(tr('Sentences commentaries, Eckhart, Cusanus and mystical theology')),
-    trailing: const Icon(Icons.chevron_right),
-    onTap: () =>
-        Navigator.of(context)
-            .push(MaterialPageRoute<void>(builder: (_) => const MedievalSourcesPage())),
-  );
+  Widget build(BuildContext context) {
+    FolioWords.of(context);
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.auto_stories_outlined),
+      title: Text(tr('Medieval manuscripts and early prints')),
+      subtitle: Text(tr('Sentences commentaries, Eckhart, Cusanus and mystical theology')),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => const MedievalSourcesPage())),
+    );
+  }
 }
 
 class MedievalSourcesPage extends StatefulWidget {
