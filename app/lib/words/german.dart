@@ -111,6 +111,12 @@ const german = {
   '{0} is shown with points and accents now. Doubtful words are grey.':
       '{0} wird jetzt mit Vokalzeichen und Akzenten gezeigt. Zweifelhafte Wörter sind grau.',
   'Added points and accents': 'Ergänzte Vokalzeichen und Akzente',
+  'Vowel signs by the font': 'Vokalzeichen durch die Schrift',
+  'The font Tashkeel Kitab shows the vowel signs that a text leaves out. It guesses them by rules, so some are wrong. They are not added to the text.': 'Die Schrift Tashkeel Kitab zeigt die Vokalzeichen, die ein Text weglässt. Sie errät sie nach Regeln, einige sind also falsch. In den Text kommen sie nicht.',
+  'Metre': 'Versmaß',
+  'The font Poetry Kitab names the metre of classical verses that have all vowel signs, and marks where it breaks.': 'Die Schrift Poetry Kitab nennt das Versmaß klassischer Verse mit allen Vokalzeichen und zeigt, wo es bricht.',
+  'Arabic in Latin letters': 'Arabisch in lateinischen Buchstaben',
+  'Type mar7aba or marhaba for مرحبا': 'Mit mar7aba oder marhaba schreiben Sie مرحبا',
   'Case endings': 'Kasusendungen',
   'Points and accents as in {0}, {1}': 'Vokalzeichen und Akzente wie in {0}, {1}',
   'This word was never seen with points or accents':

@@ -54,6 +54,11 @@ flutter:
     - assets/fonts/OFL-notosanssyriac.txt
     - assets/fonts/OFL-notoserifhebrew.txt
     - assets/fonts/OFL-scheherazadenew.txt
+    # Loaded when a reader chooses them, see lib/data/arabic_letters.dart. As
+    # fonts they would be loaded at every start in browsers.
+    - assets/fonts/PoetryKitab.ttf
+    - assets/fonts/TashkeelKitab.ttf
+    - packages/folio_tools/arabic_words.xz
     - packages/folio_import/LICENSE-TUSTEP.txt
     - packages/folio_import/LICENSE-PYSWORD.txt
     - packages/folio_core/LICENSE-SIL.txt

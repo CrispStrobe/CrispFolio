@@ -49,6 +49,7 @@ class _SearchAllPageState extends State<SearchAllPage> {
   }
 
   void _run({bool updateUrl = true}) {
+    ArabicTyping.finish(_field);
     final shelf = ShelfScope.of(context);
     final trimmed = _field.text.trim();
     if (updateUrl) {
@@ -101,6 +102,7 @@ class _SearchAllPageState extends State<SearchAllPage> {
       children: [
         Typed(
           _field,
+          languages: [for (final p in ShelfScope.of(context).packs.where(isText)) p.language],
           (direction) => TextField(
             controller: _field,
             textDirection: direction,

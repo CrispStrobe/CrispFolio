@@ -54,6 +54,7 @@ class _LookupPageState extends State<LookupPage> {
   }
 
   void _run() {
+    ArabicTyping.finish(_field);
     final word = _field.text.trim();
     if (word.isEmpty) return;
     final shelf = ShelfScope.of(context);
@@ -108,6 +109,7 @@ class _LookupPageState extends State<LookupPage> {
         if (usable)
           Typed(
             _field,
+            languages: _isOnline ? const [] : [for (final p in installed) p.language],
             (direction) => TextField(
               controller: _field,
               textDirection: direction,

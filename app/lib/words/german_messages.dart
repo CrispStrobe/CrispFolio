@@ -207,6 +207,8 @@ const germanMessages = {
   'Download failed: {0}': 'Download gescheitert: {0}',
   '{0} answered {1}': '{0} hat mit {1} geantwortet',
   'Damaged pack {0}': 'Beschädigter Text {0}',
+  'Not a word list': 'Das ist keine Wörterliste',
+  'Not a word list: {0}': 'Das ist keine Wörterliste: {0}',
   'Not a CrispFolio pack': 'Das ist kein Text von CrispFolio',
   'Truncated pack': 'Der Text ist unvollständig',
   'No text found in this file': 'In dieser Datei wurde kein Text gefunden',

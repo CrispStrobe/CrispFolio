@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'data/arabic_letters.dart';
+import 'data/shelf.dart';
+
 const _fallback = [
   'Gentium Plus',
   'Noto Serif Hebrew',
@@ -84,10 +87,26 @@ ThemeData folioTheme(Brightness brightness) {
 
 /// The style for reading [language]. Scripts look equally large at different
 /// sizes, and pointed Hebrew and Arabic need more room between lines.
-TextStyle readingStyle(BuildContext context, String language, double size) {
+///
+/// Arabic is shown in the letters that the reader chose, but not in fields to
+/// write in, where what is [typed] should look as it is. The metre is shown for
+/// a [verse] only.
+TextStyle readingStyle(
+  BuildContext context,
+  String language,
+  double size, {
+  bool typed = false,
+  bool verse = false,
+}) {
+  final shelf = isArabic(language) && !typed ? ShelfScope.of(context) : null;
+  final letters = switch (shelf?.arabicLetters) {
+    ArabicLetters.metre when !verse => ArabicLetters.plain,
+    final chosen => chosen ?? ArabicLetters.plain,
+  };
   final (family, scale, height) = switch (language.split('-').first) {
     'hbo' || 'he' || 'arc' || 'yi' => ('Noto Serif Hebrew', 1.1, 1.85),
-    'ar' || 'fa' || 'ota' || 'ur' => ('Scheherazade New', 1.3, 1.75),
+    'ar' => (letters.family, 1.3, 1.75),
+    'fa' || 'ota' || 'ur' => ('Scheherazade New', 1.3, 1.75),
     'syc' || 'syr' => ('Noto Sans Syriac', 1.15, 1.75),
     'cop' => ('Noto Sans Coptic', 1.0, 1.6),
     _ => ('Gentium Plus', 1.0, 1.55),
@@ -97,6 +116,9 @@ TextStyle readingStyle(BuildContext context, String language, double size) {
     fontFamilyFallback: _fallback,
     fontSize: size * scale,
     height: height,
+    fontFeatures: letters == ArabicLetters.vowels && !shelf!.showCaseEndings
+        ? [FontFeature.stylisticSet(1)]
+        : null,
     letterSpacing: 0,
     color: Theme.of(context).colorScheme.onSurface,
   );

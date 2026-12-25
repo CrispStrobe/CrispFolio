@@ -210,6 +210,8 @@ const frenchMessages = {
   'Download failed: {0}': 'Échec du téléchargement : {0}',
   '{0} answered {1}': '{0} a répondu {1}',
   'Damaged pack {0}': 'Fichier endommagé {0}',
+  'Not a word list': 'Ce n’est pas une liste de mots',
+  'Not a word list: {0}': 'Ce n’est pas une liste de mots : {0}',
   'Not a CrispFolio pack': 'Ce n’est pas un fichier CrispFolio',
   'Truncated pack': 'Fichier incomplet',
   'No text found in this file': 'Aucun texte trouvé dans ce fichier',

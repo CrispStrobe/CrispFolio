@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
 import '../words/words.dart';
+import 'arabic_letters.dart';
 import 'build.dart' as build;
 import 'mark.dart';
 import 'notices.dart';
@@ -100,12 +101,14 @@ class Shelf extends ChangeNotifier
     Downloader? downloader,
     Linker? linker,
     build.OpenModels? openModels,
+    Future<LatinToArabic> Function()? arabicReader,
     int cacheBytes = 96 * 1024 * 1024,
     this.forStore = storeBuild,
   }) : _download = downloader ?? build.downloadPack,
        _link = linker ?? build.linkWords,
        _addTo = addTo ?? build.addTo,
        _openModels = openModels ?? build.openModels,
+       _loadArabicReader = arabicReader ?? loadArabicReader,
        _open = PackCache<Future<Pack>>(maxBytes: cacheBytes);
 
   static const _serviceKeySlot = 'service.api_key';
@@ -119,6 +122,7 @@ class Shelf extends ChangeNotifier
   final Linker _link;
   final AddTo _addTo;
   final build.OpenModels _openModels;
+  final Future<LatinToArabic> Function() _loadArabicReader;
   late final _models = _openModels(_storage);
   final PackCache<Future<Pack>> _open;
   final _opening = <String, Future<Pack>>{};
@@ -303,6 +307,22 @@ class Shelf extends ChangeNotifier
   /// Whether Arabic words are shown with their final case and mood vowels.
   bool showCaseEndings = true;
 
+  /// The letters in which Arabic is shown.
+  ArabicLetters arabicLetters = ArabicLetters.plain;
+
+  /// Chooses the letters for Arabic and loads their font.
+  Future<void> showArabicIn(ArabicLetters letters) async {
+    arabicLetters = letters;
+    await saveSettings();
+    await letters.load();
+  }
+
+  /// Whether Latin letters become Arabic in fields for words of any language.
+  bool typesArabic = false;
+
+  /// Reads Arabic typed in Latin letters. Loaded when it is first needed.
+  late final Future<LatinToArabic> arabicReader = _loadArabicReader();
+
   /// Whether texts with an expanded/normalised edition layer show that layer
   /// instead of the strictly diplomatic transcription.
   bool showEdition = true;
@@ -362,6 +382,8 @@ class Shelf extends ChangeNotifier
       showGlosses = s['glosses'] as bool? ?? true;
       showPoints = s['points'] as bool? ?? true;
       showCaseEndings = s['caseEndings'] as bool? ?? true;
+      arabicLetters = ArabicLetters.values.asNameMap()[s['arabicLetters']] ?? arabicLetters;
+      typesArabic = s['typesArabic'] as bool? ?? false;
       showEdition = s['edition'] as bool? ?? true;
       showSentence = s['sentence'] as bool? ?? false;
       glossary = s['glossary'] as String? ?? '';
@@ -372,6 +394,7 @@ class Shelf extends ChangeNotifier
         readers = readersOf(WidgetsBinding.instance.platformDispatcher.locales);
       }
     }
+    unawaited(arabicLetters.load());
     speak();
   }
 
@@ -772,6 +795,8 @@ class Shelf extends ChangeNotifier
       'glosses': showGlosses,
       'points': showPoints,
       'caseEndings': showCaseEndings,
+      'arabicLetters': arabicLetters.name,
+      'typesArabic': typesArabic,
       'edition': showEdition,
       'sentence': showSentence,
       'glossary': glossary,

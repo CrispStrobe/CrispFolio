@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Arabic in Latin letters, vowel signs and metre**: search fields and the dictionary turn
+  `mar7aba` into مرحبا and offer other spellings; the reader can show Arabic in Tashkeel Kitab
+  (vowel signs by the rules of the font) or Poetry Kitab (metre of vocalised verses). See
+  [DESIGN.md](DESIGN.md#app).
 - **Words broken at the end of a line in TEI texts** are joined, as in texts read by OCR, also across marks of
   lines, columns and pages: in the Patrologia Latina selections one word in 25 was in two pieces (`Grego- rius`),
   so that neither search nor dictionaries knew it. Counted in 200 files of the five collections of CTS texts:

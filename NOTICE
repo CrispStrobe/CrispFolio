@@ -56,4 +56,11 @@ DictaBERT-tiny-joint by Dicta for Hebrew (CC BY 4.0, converted on the device).
 The app includes these fonts, unmodified, under the SIL Open Font License 1.1.
 Their licences are beside them in app/assets/fonts:
 Alegreya Sans, Gentium Plus, Noto Serif Hebrew, Noto Sans Syriac, Noto Sans Coptic,
+Scheherazade New, and Tashkeel Kitab and Poetry Kitab by ieasybooks, which derive from
 Scheherazade New.
+
+packages/folio_tools/lib/src/arabic_typing comes from crisp-diacritics, by the owner of this
+project. Its list of words, packages/folio_tools/lib/arabic_words.xz, holds words and how
+frequent they are, counted from Wikipedia in Arabic and Moroccan Arabic (CC BY-SA 4.0), from
+"arabic_tweets_dialects" by amgadhasan (MIT) and from the Arabic Dialects Dataset by Mahmoud
+El-Haj, Paul Rayson and Mariam Aboelezz (CC BY 4.0).

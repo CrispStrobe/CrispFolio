@@ -619,6 +619,16 @@ in the same language.
 - Red marks references and nothing else.
 - Fonts come with the app. The web build must not load any from elsewhere, since
   that would reveal what is being read (`web/flutter_bootstrap.js`).
+- Arabic can be shown in two more fonts, both by ieasybooks. Tashkeel Kitab adds vowel signs by
+  its own rules to what is shown, not to the text, so searching, copying and export do not have
+  them; "Points and accents" does that. Poetry Kitab names the metre of a verse and underlines
+  where it breaks. It is used only for passages that have their vowel signs, since it would call
+  any other a broken verse. The two fonts are assets, not declared as fonts, because browsers
+  would load all 11 MB at every start.
+- In fields to search Arabic texts, Arabic can be typed in Latin letters (`mar7aba`), always if
+  there is no other language, else if the reader turns it on. `parts/typed.dart` takes the
+  likeliest spelling at a space and offers the others. Words in capitals and what stands behind a
+  slash stay, as they may be operators. The reader itself is kept in crisp-diacritics and copied.
 - `tool/icon.py` draws the icon in all sizes.
 
 The code has all words of the app in English, inside `tr('…')`, and `words/german.dart` has

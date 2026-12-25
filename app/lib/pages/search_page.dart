@@ -45,7 +45,12 @@ class _SearchPageState extends State<SearchPage> {
     super.dispose();
   }
 
-  void _run() => setState(() {
+  void _run() {
+    ArabicTyping.finish(_field);
+    setState(_search);
+  }
+
+  void _search() {
     _within = null;
     _error = null;
     _hits = _ranked = null;
@@ -56,7 +61,7 @@ class _SearchPageState extends State<SearchPage> {
     } on FormatException catch (e) {
       _error = e.message;
     }
-  });
+  }
 
   void _showStatistics() => Navigator.of(context).push(
     MaterialPageRoute<void>(
@@ -98,13 +103,19 @@ class _SearchPageState extends State<SearchPage> {
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
                 child: Typed(
                   _field,
+                  languages: [info.language],
                   (direction) => TextField(
                     controller: _field,
                     textDirection: direction,
                     autofocus: widget.query == null,
                     textInputAction: TextInputAction.search,
                     onSubmitted: (_) => _run(),
-                    style: readingStyle(context, info.language, 19).copyWith(height: 1.3),
+                    style: readingStyle(
+                      context,
+                      info.language,
+                      19,
+                      typed: true,
+                    ).copyWith(height: 1.3),
                     decoration: InputDecoration(
                       labelText: tr('Search'),
                       errorText: _error,

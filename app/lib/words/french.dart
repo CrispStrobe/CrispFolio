@@ -111,6 +111,12 @@ const french = {
   '{0} is shown with points and accents now. Doubtful words are grey.':
       '{0} s’affiche désormais avec voyelles et accents. Les mots incertains sont en gris.',
   'Added points and accents': 'Voyelles et accents ajoutés',
+  'Vowel signs by the font': 'Voyelles ajoutées par la police',
+  'The font Tashkeel Kitab shows the vowel signs that a text leaves out. It guesses them by rules, so some are wrong. They are not added to the text.': 'La police Tashkeel Kitab montre les voyelles qu’un texte omet. Elle les devine selon des règles, certaines sont donc fausses. Elles ne sont pas ajoutées au texte.',
+  'Metre': 'Mètre',
+  'The font Poetry Kitab names the metre of classical verses that have all vowel signs, and marks where it breaks.': 'La police Poetry Kitab nomme le mètre des vers classiques qui portent toutes leurs voyelles et montre où il se rompt.',
+  'Arabic in Latin letters': 'Arabe en lettres latines',
+  'Type mar7aba or marhaba for مرحبا': 'Tapez mar7aba ou marhaba pour مرحبا',
   'Case endings': 'Désinences casuelles',
   'Points and accents as in {0}, {1}': 'Voyelles et accents comme dans {0}, {1}',
   'This word was never seen with points or accents':

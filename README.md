@@ -256,6 +256,12 @@ the edition, and the answer names the place. Doubtful words are listed with thei
 other readings, words that no text has stay bare. The more texts of the same kind are installed,
 the better: see [docs/DESIGN.md](docs/DESIGN.md#points-and-accents).
 
+Without any download, the app can show Arabic in two fonts by ieasybooks, chosen above the text:
+[Tashkeel Kitab](https://github.com/ieasybooks/tashkeel-kitab) guesses the vowel signs, and
+[Poetry Kitab](https://github.com/ieasybooks/poetry-kitab) names the metre of verses that have
+them. Neither changes the text. To search Arabic texts, type Arabic in Latin letters if you like:
+`mar7aba` or `marhaba` becomes مرحبا, and other spellings are offered.
+
 ## Assistants (MCP)
 
 ```json

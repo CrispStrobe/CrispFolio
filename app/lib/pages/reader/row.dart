@@ -150,8 +150,17 @@ class _RowState extends State<_Row> {
     final passage = widget.pack == pack && part.from == part.to
         ? widget.passage
         : pack.passageOf(part.from);
-    final style = readingStyle(context, pack.info.language, size).copyWith(color: color);
     final shelf = ShelfScope.of(context);
+    final verse =
+        shelf.arabicLetters == ArabicLetters.metre &&
+        isArabic(pack.info.language) &&
+        hasVowelSigns(markedText(pack, part.from, part.to, marks: shelf.showPoints));
+    final style = readingStyle(
+      context,
+      pack.info.language,
+      size,
+      verse: verse,
+    ).copyWith(color: color);
     return PassageText(
       pack: pack,
       from: part.from,

@@ -228,8 +228,11 @@ class _OptionsBar extends StatelessWidget {
     final caseEndings = [pack, ?other].any(
       (p) =>
           hasCaseEndings(p.info.language) &&
-          (!lacksMarks(p) || (hasAddedMarks(p.info) && shelf.showPoints)),
+          (!lacksMarks(p) ||
+              (hasAddedMarks(p.info) && shelf.showPoints) ||
+              shelf.arabicLetters == ArabicLetters.vowels),
     );
+    final arabic = [pack, ?other].any((p) => isArabic(p.info.language));
     final hint = switch (other) {
       null when byWord && !glosses => tr(
         'This text has no glosses. Choose a translation beside it to see it below the words.',
@@ -245,7 +248,8 @@ class _OptionsBar extends StatelessWidget {
       _ => null,
     };
     if (hint == null &&
-        !(open && (latin || glosses || points || edition || caseEndings || other != null))) {
+        !(open &&
+            (latin || glosses || points || edition || caseEndings || arabic || other != null))) {
       return const SizedBox.shrink();
     }
     return Container(
@@ -304,6 +308,31 @@ class _OptionsBar extends StatelessWidget {
                 shelf.saveSettings();
               },
             ),
+          if (open && arabic)
+            for (final (letters, label, explanation) in [
+              (
+                ArabicLetters.vowels,
+                tr('Vowel signs by the font'),
+                tr(
+                  'The font Tashkeel Kitab shows the vowel signs that a text leaves out. It guesses '
+                  'them by rules, so some are wrong. They are not added to the text.',
+                ),
+              ),
+              (
+                ArabicLetters.metre,
+                tr('Metre'),
+                tr(
+                  'The font Poetry Kitab names the metre of classical verses that have all '
+                  'vowel signs, and marks where it breaks.',
+                ),
+              ),
+            ])
+              FilterChip(
+                label: Text(label),
+                tooltip: explanation,
+                selected: shelf.arabicLetters == letters,
+                onSelected: (v) => shelf.showArabicIn(v ? letters : ArabicLetters.plain),
+              ),
           if (open && other != null)
             FilterChip(
               label: Text(tr('Sentence by sentence')),
