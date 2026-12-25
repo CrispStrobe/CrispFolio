@@ -4,6 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Attested forms in tables**: the word study arranges the forms of a word that a text really has as
+  a grammar does: a table for each tense, voice and mood, or for each gender, with cases or persons by
+  number and how often each form occurs. Works with the analyses of all our texts: Greek New
+  Testament, Septuagint, Hebrew Bible (verbs by stem, words with a pronoun at the end apart) and
+  Universal Dependencies, thus Latin. Accents and capitals that come only from the sentence do not
+  count. A form leads to its passages. Also `folio paradigm sblgnt λόγος` and the MCP tool
+  `word_paradigm` (`paradigm.dart` in `folio_core`).
+- **Fixed**: the word study finds `H559` in texts that write `H0559`, such as the Hebrew Bible.
 - **`lector-4b-v2` / `lector-2b-v1` Markdown importer, `Qari-OCR` (Arabic) & Tesseract Fraktur FFI, and OCR model catalog**:
   added `packages/folio_import/lib/src/lector.dart` (`importLector`, `unloopLectorOutput`,
   `isLectorMarkdown`, verbatim `lector4bV2Prompt` & `lector2bV1Prompt`, wired into `importText` and

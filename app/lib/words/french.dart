@@ -805,6 +805,9 @@ const french = {
   'Word study': 'Étude du mot',
   '{0} occurrences in this text': '{0} occurrences dans ce texte',
   'Forms': 'Formes',
+  'Attested forms': 'Formes attestées',
+  'Only what occurs in this text, without the accents of the sentence':
+      'Seulement ce qui se trouve dans ce texte, sans les accents de la phrase',
   'Distribution': 'Répartition',
   'Choose word aligner…': 'Choisir l’aligneur de mots…',
   'Choose word aligner': 'Choisir l’aligneur de mots',

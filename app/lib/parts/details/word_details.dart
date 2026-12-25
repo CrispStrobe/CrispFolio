@@ -486,7 +486,7 @@ class _WordDetailsState extends State<_WordDetails> {
                     style: TextButton.styleFrom(padding: EdgeInsets.zero),
                     icon: const Icon(Icons.analytics_outlined, size: 20),
                     label: Text(tr('Word study')),
-                    onPressed: () => _showWordStudy(context, studyTarget),
+                    onPressed: () => _showWordStudy(context, studyTarget, part['lemma']),
                   ),
               ],
             ),
@@ -495,13 +495,18 @@ class _WordDetailsState extends State<_WordDetails> {
     );
   }
 
-  Future<void> _showWordStudy(BuildContext context, String target) async {
+  Future<void> _showWordStudy(BuildContext context, String target, String? lemma) async {
     final study = studyWord(_pack, target);
+    final tables = paradigmOf(_pack, target);
+    // Then the tables have all forms, and without the accents of the sentence.
+    final arranged = tables.fold(0, (n, t) => n + t.count) == study.total;
     final theme = Theme.of(context).textTheme;
     await showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('${tr('Word study')}: ${study.target}'),
+        title: Text(
+          '${tr('Word study')}: ${study.byStrong && lemma != null ? '$lemma · ${study.target}' : study.target}',
+        ),
         content: SizedBox(
           width: 520,
           child: SingleChildScrollView(
@@ -510,7 +515,7 @@ class _WordDetailsState extends State<_WordDetails> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(tr('{0} occurrences in this text', [grouped(study.total)])),
-                if (study.forms.isNotEmpty) ...[
+                if (study.forms.isNotEmpty && !arranged) ...[
                   const SizedBox(height: 12),
                   Text(tr('Forms'), style: theme.titleSmall),
                   const SizedBox(height: 4),
@@ -552,6 +557,22 @@ class _WordDetailsState extends State<_WordDetails> {
                         '${s.key} (${grouped(s.value)})',
                     ].join(', '),
                     style: theme.bodySmall,
+                  ),
+                ],
+                if (tables.isNotEmpty) ...[
+                  const SizedBox(height: 20),
+                  Text(tr('Attested forms'), style: theme.titleMedium),
+                  Text(
+                    tr('Only what occurs in this text, without the accents of the sentence'),
+                    style: theme.bodySmall,
+                  ),
+                  ParadigmView(
+                    tables: tables,
+                    language: _pack.info.language,
+                    onForm: (form) {
+                      Navigator.pop(context);
+                      widget.onSearch('"$form"');
+                    },
                   ),
                 ],
               ],

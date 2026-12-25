@@ -814,3 +814,36 @@ Future<Json> _study(Library library, Json a) async {
     ],
   };
 }
+
+Future<Json> _paradigm(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String);
+  final word = a['word'] as String;
+  return {
+    'source': _source(pack.info),
+    'word': word,
+    'tables': [
+      for (final t in paradigmOf(pack, word))
+        {
+          'title': t.title,
+          'count': t.count,
+          'rows': [
+            for (final r in t.rows)
+              {
+                'name': r.name,
+                'cells': [
+                  for (final (i, forms) in r.cells.indexed)
+                    if (forms.isNotEmpty)
+                      {
+                        'number': t.columns[i],
+                        'forms': [
+                          for (final f in forms)
+                            {'form': f.form, 'count': f.count, 'first': pack.refs[f.first]},
+                        ],
+                      },
+                ],
+              },
+          ],
+        },
+    ],
+  };
+}
