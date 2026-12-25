@@ -48,6 +48,7 @@ flutter:
   assets:
     - assets/icon.png
     - assets/engines.txt
+    - assets/medieval_sources.json
     - assets/fonts/OFL-alegreyasans.txt
     - assets/fonts/OFL-gentiumplus.txt
     - assets/fonts/OFL-notosanscoptic.txt

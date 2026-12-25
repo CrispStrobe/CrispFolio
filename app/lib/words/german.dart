@@ -868,4 +868,24 @@ const german = {
   'Corrections': 'Korrekturen',
   'State of this passage': 'Stand dieser Stelle',
   'Checked': 'Geprüft',
+
+  // Medieval manuscripts and early prints browser (MED)
+  'Cannot open link': 'Link konnte nicht geöffnet werden',
+  'Medieval manuscripts and early prints': 'Mittelalterliche Handschriften und Frühdrucke',
+  'Sentences commentaries, Eckhart, Cusanus and mystical theology':
+      'Sentenzenkommentare, Eckhart, Cusanus und mystische Theologie',
+  'Search authors, works or shelfmarks': 'Autoren, Werke oder Signaturen suchen',
+  'Only rights-cleared digitised witnesses': 'Nur rechtegeklärte Digitalisate',
+  'Source records: {0}': 'Quelleneinträge: {0}',
+  'Edition status': 'Editionsstand',
+  'Source relationship evidence': 'Quellenbeziehung (Nachweis)',
+  'Image rights unverified': 'Bildrechte ungeklärt',
+  'Open source record': 'Quelleneintrag öffnen',
+  'Rights evidence': 'Rechtenachweis',
+  'Open facsimile': 'Faksimile öffnen',
+  'Discovery only. Image download and redistribution are not cleared.':
+      'Nur Nachweis. Bilddownload und Weiterverbreitung sind nicht freigegeben.',
+  'Previous page': 'Vorherige Seite',
+  'Next page': 'Nächste Seite',
+  'Could not open facsimile': 'Faksimile konnte nicht geöffnet werden',
 };
