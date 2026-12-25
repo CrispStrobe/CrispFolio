@@ -38,7 +38,7 @@ Completed plan items and lanes, newest first.
   and bumped the CrispEmbed pin in `native/build.sh` and `native/build.bat` to `4757079d` (PR #352
   Medusa numpy fix, word-alignment registry entries, LightOnOCR-2 HF parity, and opt-in
   multi-threaded quantization).
-- **Eriugena's Dionysius, his opponents, and Boethius' Aristotle**: 94 more works in Latin after Migne, 1.8 million
+- **Eriugena's Dionysius, his opponents, and Boethius' Aristotle**: 94 more works in Latin after Migne, 1.9 million
   words. `migne-carolingian` (now 142 works) has Eriugena's translation of Dionysius the Areopagite, Prudentius, Florus,
   Hincmar and Ratramnus on predestination, Agobard, Lupus and Gerbert; `migne-fathers` (now 171) Boethius'
   translations of Aristotle, Marius Victorinus and Fulgentius. `importMigne` reads verses without brackets

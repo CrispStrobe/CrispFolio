@@ -300,9 +300,10 @@ class _Migne {
     // this is another number.
     final due = RegExp('(?:^|[\\s:—-])${last + 1}\\.\\s', multiLine: true);
     final begins = m.start == 0 || text[m.start - 1] == '\n' || text[m.start - 1] == ':';
-    if (words[level] == '%')
+    if (words[level] == '%') {
       return begins ||
           n == last + 2 && _afterWord(m, text) && !_comes(last + 1, text.substring(m.end));
+    }
     return (_fresh || begins || n <= last + 3) && !due.hasMatch(text.substring(m.end, sectionEnd));
   }
 
