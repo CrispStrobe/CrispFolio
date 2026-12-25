@@ -799,8 +799,7 @@ const french = {
   'Contributor credit': 'Mention du contributeur',
   'Editorial notes': 'Notes éditoriales',
   'Fix long s & ligatures': 'Corriger s long et ligatures',
-  'I confirm this translation or transcription is cleared for the chosen open licence.':
-      'Je confirme que cette traduction ou transcription est autorisée sous la licence ouverte choisie.',
+  'I confirm this translation or transcription is cleared for the chosen open licence.': 'Je confirme que cette traduction ou transcription est autorisée sous la licence ouverte choisie.',
   'Next doubtful': 'Suivant douteux',
   'Next passage': 'Passage suivant',
   'Next unproofread': 'Suivant non relu',
@@ -828,8 +827,7 @@ const french = {
   'Save contribution archive (.zip)': 'Enregistrer l’archive (.zip)',
   'Scholarly edition': 'Édition scientifique',
   'Server access token (optional)': 'Jeton d’accès serveur (facultatif)',
-  'Set a CrispFolio server URL in Settings first, or save the .zip archive for a GitHub/Hugging Face PR.':
-      'Indiquez d’abord une URL de serveur CrispFolio dans les paramètres ou enregistrez l’archive .zip pour une PR GitHub/Hugging Face.',
+  'Set a CrispFolio server URL in Settings first, or save the .zip archive for a GitHub/Hugging Face PR.': 'Indiquez d’abord une URL de serveur CrispFolio dans les paramètres ou enregistrez l’archive .zip pour une PR GitHub/Hugging Face.',
   'Source edition or witness': 'Édition source ou témoin',
   'Transcription ({0})': 'Transcription ({0})',
   'Upload': 'Envoyer',

@@ -800,8 +800,7 @@ const german = {
   'Contributor credit': 'Urheberangabe (Mitwirkende)',
   'Editorial notes': 'Editorische Hinweise',
   'Fix long s & ligatures': 'Langes s & Ligaturen korrigieren',
-  'I confirm this translation or transcription is cleared for the chosen open licence.':
-      'Ich bestätige, dass diese Übersetzung oder Transkription für die gewählte offene Lizenz freigegeben ist.',
+  'I confirm this translation or transcription is cleared for the chosen open licence.': 'Ich bestätige, dass diese Übersetzung oder Transkription für die gewählte offene Lizenz freigegeben ist.',
   'Next doubtful': 'Nächste zweifelhafte',
   'Next passage': 'Nächste Stelle',
   'Next unproofread': 'Nächste ungeprüfte',
@@ -829,13 +828,13 @@ const german = {
   'Save contribution archive (.zip)': 'Beitragsarchiv speichern (.zip)',
   'Scholarly edition': 'Wissenschaftliche Ausgabe',
   'Server access token (optional)': 'Server-Zugangstoken (optional)',
-  'Set a CrispFolio server URL in Settings first, or save the .zip archive for a GitHub/Hugging Face PR.':
-      'Zuerst eine CrispFolio-Server-URL in den Einstellungen eintragen oder das .zip-Archiv für einen GitHub-/Hugging-Face-PR speichern.',
+  'Set a CrispFolio server URL in Settings first, or save the .zip archive for a GitHub/Hugging Face PR.': 'Zuerst eine CrispFolio-Server-URL in den Einstellungen eintragen oder das .zip-Archiv für einen GitHub-/Hugging-Face-PR speichern.',
   'Source edition or witness': 'Quellenausgabe oder Textzeuge',
   'Transcription ({0})': 'Transkription ({0})',
   'Upload': 'Hochladen',
   'Upload to server': 'Auf Server hochladen',
-  'Upload to server (configure in Settings)': 'Auf Server hochladen (in Einstellungen konfigurieren)',
+  'Upload to server (configure in Settings)':
+      'Auf Server hochladen (in Einstellungen konfigurieren)',
   'Upload translation or OCR': 'Übersetzung oder OCR hochladen',
   'Upload translation or OCR…': 'Übersetzung oder OCR hochladen…',
   'Validated': 'Validiert',

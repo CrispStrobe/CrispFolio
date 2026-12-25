@@ -517,7 +517,9 @@ class _ProofreadPageState extends State<ProofreadPage> {
           textDirection: _pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
           style: readingStyle(context, _pack.info.language, shelf.textSize, typed: true),
           decoration: InputDecoration(
-            labelText: tr('Transcription ({0})', [_pack.refs.isEmpty ? '' : _pack.refs[_passage]]),
+            labelText: tr('Transcription ({0})', [
+              _pack.refs.length == 0 ? '' : _pack.refs[_passage],
+            ]),
             alignLabelWithHint: true,
           ),
           onChanged: (_) => setState(() => _dirty = true),

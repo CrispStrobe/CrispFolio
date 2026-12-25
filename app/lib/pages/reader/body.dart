@@ -617,11 +617,8 @@ class _ReaderState extends State<_Reader> {
       Navigator.push(
         context,
         MaterialPageRoute<void>(
-          builder: (_) => ProofreadPage(
-            pack: _pack,
-            initialPassage: controller.current.value,
-            onJump: _jump,
-          ),
+          builder: (_) =>
+              ProofreadPage(pack: _pack, initialPassage: controller.current.value, onJump: _jump),
         ),
       ),
     );

@@ -150,7 +150,11 @@ class ChoiceMenu<T> extends StatelessWidget {
               color: option == value ? null : Colors.transparent,
             ),
             onPressed: onChanged == null ? null : () => onChanged!(option),
-            child: Text(name),
+            // Long names go on in the next line, and are not cut off by the menu.
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 290),
+              child: Text(name),
+            ),
           ),
       ],
       builder: (context, menu, _) => Tooltip(
