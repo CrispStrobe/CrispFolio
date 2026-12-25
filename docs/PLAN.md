@@ -182,3 +182,10 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     from inaccessible editions, and bibliographic record counts from digitised/transcribed
     witness counts. No bulk import of restricted or unverified catalogues or scans; preserve
     existing separately controlled optional-collection and store-build policies.
+    - **First implementation:** [MEDIEVAL_ACQUISITION.md](MEDIEVAL_ACQUISITION.md).
+      MED-01, MED-02, MED-05/06 and MED-09 have initial rights-gated acquisition and
+      remote facsimile browsing functionality. Registry: 29 objects, 12 cleared, 1,620
+      canvases; counts are not works or completed transcriptions. Local acquisition
+      tool writes images and checksums outside Git. MED-03/07/08 have discovery leads;
+      full witness coverage, authority ingestion, edition-gap research, HTR,
+      editorial source graph and offline release remain open.
