@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
 
+import 'alignment_semantics.dart';
 import 'library.dart';
 import 'link_models.dart';
 import 'models.dart';
@@ -110,20 +111,40 @@ bool _sameLanguage(String a, String b) {
 class TranslationLinks {
   TranslationLinks(this._source, this._translation, {this._helpers = const []});
 
-  /// Takes files, so that it can be made in an isolate.
-  TranslationLinks.ofFiles(
+  /// Takes files, so that it can be made in an isolate, and what a model says of
+  /// the sentences.
+  factory TranslationLinks.ofFiles(
     Uint8List source,
     Uint8List translation, {
     List<(Uint8List, Uint8List)> helpers = const [],
-  }) : this(
-         Pack.open(source),
-         Pack.open(translation),
-         helpers: [for (final (s, t) in helpers) (source: Pack.open(s), translation: Pack.open(t))],
-       );
+    SentenceDirections? directions,
+  }) {
+    final links = TranslationLinks(
+      Pack.open(source),
+      Pack.open(translation),
+      helpers: [for (final (s, t) in helpers) (source: Pack.open(s), translation: Pack.open(t))],
+    );
+    if (directions != null) links.matcher?.similarity = similarityOf(directions);
+    return links;
+  }
 
   final Pack _source;
   Pack _translation;
   final List<TextPair> _helpers;
+
+  /// Finds the sentences that belong together, if the texts are divided
+  /// differently, or else null. Whoever has a model for it can set its
+  /// [TextMatcher.similarity] before [learn], and known places as its
+  /// [TextMatcher.anchors]. After that it tells how sure the result is.
+  TextMatcher? get matcher => _matcher;
+  late TextMatcher? _matcher = dividedAlike(_source, _translation)
+      ? null
+      : TextMatcher(_source, _translation, helpers: _helpers);
+
+  /// Whether to try numbers that both texts have in common, see
+  /// [suggestAnchors]. In trials they helped only where no model said which
+  /// sentences mean the same.
+  bool? tryNumbers;
 
   /// Whether the translation had to be matched, and how sure that is. Null if
   /// both texts are divided alike.
@@ -161,10 +182,23 @@ class TranslationLinks {
   }
 
   Iterable<double> _matched() sync* {
-    final match = !dividedAlike(_source, _translation);
-    if (match) {
-      final matcher = TextMatcher(_source, _translation, helpers: _helpers);
-      yield* matcher.run().map((v) => v / 2);
+    if (_matcher case var matcher?) {
+      final numbers = tryNumbers ?? (matcher.similarity == null && matcher.anchors.isEmpty)
+          ? suggestAnchors(_source, _translation)
+          : const <Anchor>[];
+      final share = numbers.isEmpty ? 2 : 4;
+      yield* matcher.run().map((v) => v / share);
+      if (numbers.isNotEmpty) {
+        final other = TextMatcher(
+          _source,
+          _translation,
+          helpers: _helpers,
+          similarity: matcher.similarity,
+          anchors: numbers,
+        );
+        yield* other.run().map((v) => 0.25 + v / 4);
+        if (other.proof > matcher.proof) _matcher = matcher = other;
+      }
       if (matcher.matched == 0) {
         throw FormatException(
           '"${_source.info.id}" and "${_translation.info.id}" have nothing in common',

@@ -54,6 +54,14 @@ String? likeKey(String word, String language) {
 /// A sentence, or part of one, as token positions, and how many letters it has.
 typedef _Piece = ({int from, int to, int letters});
 
+/// The beginning of the note in a text about places where the sentences may not
+/// belong to the passages that a [TextMatcher] put them in.
+const matchDoubt = 'The program was not sure of its division here: ';
+
+/// A word of the source and one of the translation that stand at the same
+/// place. [weight] tells how much that counts: 0 only shows where to look.
+typedef Anchor = ({int source, int translation, double weight});
+
 /// Finds which sentences of a translation render which of its source, for texts
 /// that are divided differently, and divides the translation like the source.
 ///
@@ -70,6 +78,8 @@ class TextMatcher {
     this.translation, {
     List<TextPair> helpers = const [],
     this.alike = false,
+    this.similarity,
+    this.anchors = const [],
   }) : _from = _pieces(source, atPassages: true),
        _to = _pieces(translation, atPassages: false) {
     final lemmas = [source, for (final h in helpers) h.source].every(hasLemmas);
@@ -96,6 +106,28 @@ class TextMatcher {
 
   final Pack source, translation;
   final bool alike;
+
+  /// How much a sentence of the source, by its place in [sourcePieces], and one
+  /// of the translation, by its place in [translationPieces], mean the same, as
+  /// a model sees them: 0 if no more than any two sentences of these texts, 1 at
+  /// most. It is asked very often. To be set before [run].
+  double Function(int source, int translation)? similarity;
+
+  /// Places that are known, in the order of the texts.
+  List<Anchor> anchors;
+
+  /// The sentences, or parts of long ones, that are matched.
+  late final List<String> sourcePieces = _texts(source, _from);
+  late final List<String> translationPieces = _texts(translation, _to);
+
+  static List<String> _texts(Pack pack, List<_Piece> pieces) {
+    final text = pack.layer('text')!, after = pack.layer('after')!;
+    return [
+      for (final p in pieces)
+        [for (var t = p.from; t < p.to; t++) '${text.value(t)}${after.value(t)}'].join().trim(),
+    ];
+  }
+
   final List<_Piece> _from, _to;
   final _sourceNumbers = <String, int>{}, _targetNumbers = <String, int>{};
   late final List<int> _sourceWords, _targetWords;
@@ -107,6 +139,10 @@ class TextMatcher {
   Map<int, Map<int, double>> _dictionary = {};
   late final _names = _likeNames();
 
+  /// The line on which the places of both texts correspond, counted in letters:
+  /// `y = shift + slope * x`. Null for the way from corner to corner.
+  ({double slope, double shift})? _line;
+
   /// The pieces that belong together: ranges of [_from] and [_to].
   List<({int a, int b, int c, int d})> _beads = [];
 
@@ -114,6 +150,12 @@ class TextMatcher {
   double get matched {
     final done = _beads.where((b) => b.b > b.a).fold(0, (n, b) => n + b.d - b.c);
     return _to.isEmpty ? 0 : done / _to.length;
+  }
+
+  /// How much of the source found its translation, from 0 to 1.
+  double get covered {
+    final done = _beads.where((b) => b.d > b.c).fold(0, (n, b) => n + b.b - b.a);
+    return _from.isEmpty ? 0 : done / _from.length;
   }
 
   /// The sentences that belong together, as ranges of tokens.
@@ -154,10 +196,15 @@ class TextMatcher {
     return out;
   }
 
-  /// Whether the words bear the result out. In trials with Bibles whose verses
-  /// were hidden, nine words of ten then stood in the right verse; below, there
-  /// were often fewer than half.
-  bool get reliable => _evidence >= 1.2;
+  /// Whether the words bear the result out, see [proof]. In trials with works of
+  /// Plato whose sections were hidden, it was 0.80 to 0.93 if nine words of ten
+  /// came back into the right one, and 0.47 to 0.60 with another work.
+  /// A part of the text that fits badly makes the whole unreliable.
+  bool get reliable => _proof >= 0.75 && doubtful.isEmpty;
+
+  /// Stretches of the source, as ranges of tokens, whose words do not bear the
+  /// result out although others may.
+  List<({int from, int to})> doubtful = const [];
   var _evidence = 0.0;
 
   static const _rounds = 4;
@@ -172,19 +219,115 @@ class TextMatcher {
     final prepare = _helpers.isEmpty ? 0 : 1, total = prepare + (alike ? 1 : 2);
     if (_helpers.isNotEmpty) yield* _learn(_helpers).map((v) => v / total);
     final start = _dictionary;
+    if (!alike) _line = _locate();
+    _fixed = {
+      for (final a in anchors)
+        if (a.weight > 0) (_piece(_from, a.source), _piece(_to, a.translation)): a.weight,
+    };
     var best = _beads, dictionary = start;
-    for (final (i, (gap, need)) in [(5.0, 0.0), if (!alike) (0.2, 0.08)].indexed) {
+    Iterable<double> attempt(double gap, double need) sync* {
       _beads = [];
-      _dictionary = start;
-      yield* _attempt(gap, need).map((v) => (prepare + i + v) / total);
+      yield* _attempt(gap, need);
       final evidence = _weigh();
-      if (evidence <= _evidence && !alike) continue;
+      if (evidence <= _evidence && !alike) return;
       _evidence = evidence;
       best = _beads;
       dictionary = _dictionary;
     }
+
+    for (final (i, (gap, need)) in [(5.0, 0.0), if (!alike) (0.2, 0.08)].indexed) {
+      _dictionary = start;
+      yield* attempt(gap, need).map((v) => (prepare + i + v) / total);
+    }
     _beads = best;
+    if (!alike && covered < 0.8) {
+      // With the words learnt from the part that was found, the rest may be too.
+      _dictionary = dictionary;
+      _line = _locate();
+      yield* attempt(5, 0).map((_) => 1);
+    }
+    _beads = best;
+    if (!alike) _proof = _prove(start);
     _dictionary = dictionary;
+  }
+
+  /// The pairs of pieces that the [anchors] name.
+  Map<(int, int), double> _fixed = const {};
+
+  /// The piece that has the word [token].
+  static int _piece(List<_Piece> pieces, int token) {
+    var low = 0, high = pieces.length - 1;
+    while (low < high) {
+      final middle = (low + high) ~/ 2;
+      pieces[middle].to <= token ? low = middle + 1 : high = middle;
+    }
+    return low;
+  }
+
+  /// How often a sentence fits its counterpart better than one nearby, going by
+  /// words learnt from other sentences, by names and by [similarity]: 0.5 if it
+  /// is chance, 1 at most.
+  double get proof => _proof;
+  var _proof = 0.0;
+
+  static const _stretch = 25;
+
+  /// Learns the words from every other pair of sentences, and tries them on the
+  /// rest. Words learnt from the same sentences would always fit.
+  double _prove(Map<int, Map<int, double>> known) {
+    final pairs = [
+      for (final b in _beads)
+        if (b.b > b.a && b.d > b.c) b,
+    ];
+    final learnt = [
+      for (var i = 0; i < pairs.length; i += 2)
+        (
+          source: _sourceWords.sublist(_from[pairs[i].a].from, _from[pairs[i].b - 1].to),
+          target: _targetWords.sublist(_to[pairs[i].c].from, _to[pairs[i].d - 1].to),
+        ),
+    ];
+    if (learnt.length < 4) return 0;
+    _dictionary = known;
+    _learn([...learnt, ..._helpers]).forEach((_) {});
+    var won = 0.0, tried = 0;
+    final parts = <({int from, int to, double won, int tried})>[];
+    var begin = 0, wonBefore = 0.0, triedBefore = 0;
+    for (var i = 1; i < pairs.length; i += 2) {
+      final own = pairs[i], expected = <int, double>{};
+      for (var q = own.a; q < own.b; q++) {
+        _expect(_from[q], expected);
+      }
+      double fit(({int a, int b, int c, int d}) other) {
+        var sum = 0.0, words = 0;
+        for (var t = _to[other.c].from; t < _to[other.d - 1].to; t++, words++) {
+          sum += _gain(expected, t);
+        }
+        return sum / words;
+      }
+
+      final value = fit(own);
+      for (final step in const [-14, -10, -6, 6, 10, 14]) {
+        if (i + step < 0 || i + step >= pairs.length) continue;
+        final other = fit(pairs[i + step]);
+        won += value > other ? 1 : (value == other ? 0.5 : 0);
+        tried++;
+      }
+      if (i - begin >= 2 * _stretch || i + 2 >= pairs.length) {
+        parts.add((
+          from: _from[pairs[begin].a].from,
+          to: _from[own.b - 1].to,
+          won: won - wonBefore,
+          tried: tried - triedBefore,
+        ));
+        (begin, wonBefore, triedBefore) = (math.min(i + 1, pairs.length - 1), won, tried);
+      }
+    }
+    doubtful = [
+      for (final p in parts)
+        // A short rest at the end tells too little.
+        if (p.tried >= 3 * _stretch && p.won < 0.6 * p.tried) (from: p.from, to: p.to),
+    ];
+    return tried == 0 ? 0 : won / tried;
   }
 
   Iterable<double> _attempt(double gap, double need) sync* {
@@ -301,36 +444,57 @@ class TextMatcher {
     final n = _from.length, m = _to.length;
     final reach = coarse ? math.min(600, math.max(60, m ~/ 6)) : 80;
     final centre = Int32List(n + 1);
+    final here = _letters(_from), there = _letters(_to);
+    var ratio = there[m] / math.max(1, here[n]);
+    // Where nothing else is known yet, matches stay near the places that are.
+    final pull = _beads.isEmpty && anchors.isNotEmpty ? 0.1 : 0.0;
     if (_beads.isEmpty && alike) {
       _guess(centre);
     } else if (_beads.isEmpty) {
-      final all = _from.fold(0, (s, p) => s + p.letters), other = Int32List(m + 1);
-      for (var j = 0; j < m; j++) {
-        other[j + 1] = other[j] + _to[j].letters;
-      }
-      for (var i = 0, j = 0, at = 0; i <= n; i++) {
-        while (j < m && other[j] / other[m] < at / all) {
+      final line = _line ?? (slope: ratio, shift: 0.0);
+      ratio = line.slope;
+      final known = [
+        for (final a in anchors)
+          (x: here[_piece(_from, a.source)], y: there[_piece(_to, a.translation)]),
+      ];
+      for (var i = 0, j = 0, next = 0; i <= n; i++) {
+        while (next < known.length && known[next].x <= here[i]) {
+          next++;
+        }
+        final before = next > 0 ? known[next - 1] : null;
+        final after = next < known.length ? known[next] : null;
+        final wanted = switch ((before, after)) {
+          (null, null) => line.shift + line.slope * here[i],
+          (final b?, null) => b.y + line.slope * (here[i] - b.x),
+          (null, final a?) => a.y - line.slope * (a.x - here[i]),
+          (final b?, final a?) => b.y + (a.y - b.y) * (here[i] - b.x) / (a.x - b.x),
+        };
+        while (j < m && there[j] < wanted) {
           j++;
         }
         centre[i] = j;
-        if (i < n) at += _from[i].letters;
       }
     } else {
+      var ls = 0, lt = 0, last = 0;
       for (final b in _beads) {
         for (var i = b.a; i <= b.b; i++) {
           centre[i] = b.c;
         }
+        if (b.a == b.b || b.c == b.d) continue;
+        ls += here[b.b] - here[b.a];
+        lt += there[b.d] - there[b.c];
+        last = b.d;
       }
-      centre[n] = m;
+      if (ls > 0) ratio = lt / ls;
+      centre[n] = last;
     }
-
-    final ratio =
-        _to.fold(0, (s, p) => s + p.letters) / math.max(1, _from.fold(0, (s, p) => s + p.letters));
     final width = 2 * reach + 1;
     final like = List.generate(4, (_) => Float32List(width));
+    final close = List.generate(4, (_) => Float32List(width));
     final best = List.generate(n + 1, (_) => Float64List(0));
     final kind = List.generate(n + 1, (_) => Int8List(0));
     int low(int i) => centre[i] - reach;
+    var highest = double.negativeInfinity, lastI = n, lastJ = m;
 
     for (var i = 0; i <= n; i++) {
       if (i % 16 == 0) yield i / n;
@@ -348,14 +512,24 @@ class TextMatcher {
           for (var t = _to[j - 1].from; t < _to[j - 1].to; t++) {
             sum += _gain(expected, t);
           }
-          now[x] = sum;
+          now[x] = sum + (_fixed[(i - 1, j - 1)] ?? 0);
+        }
+        if (similarity case final similarity?) {
+          final means = close[i % 4]..fillRange(0, width, 0);
+          for (var x = 0; x < width; x++) {
+            final j = low(i) + x;
+            if (j < 1 || j > m) continue;
+            // Of a few words a model cannot tell much.
+            final sure = math.min(1, math.min(_from[i - 1].letters, _to[j - 1].letters) / 40);
+            means[x] = _meaning * sure * (similarity(i - 1, j - 1) - _alikeByChance);
+          }
         }
       }
       for (var x = 0; x < width; x++) {
         final j = low(i) + x;
         if (j < 0 || j > m) continue;
-        if (i == 0 && j == 0) {
-          row[x] = 0;
+        if (i == 0 || j == 0) {
+          row[x] = -_outside(i + j, gap);
           continue;
         }
         for (var k = 0; k < _kinds.length; k++) {
@@ -377,12 +551,36 @@ class TextMatcher {
             }
             final mean = (ls * ratio + lt) / 2;
             final z = (lt - ls * ratio) / math.sqrt(8 * mean + 1);
-            value += 1.5 - math.min(z * z / 2, 25) - lt * need;
+            value += 1.5 - math.min(z * z / 2, 25) - lt * need - pull * (j - centre[i]).abs();
             for (var q = 0; q < a; q++) {
               for (var r = 0; r < b; r++) {
                 final at = j - r - low(i - q);
                 if (at >= 0 && at < width) value += like[(i - q) % 4][at];
               }
+            }
+            if (similarity != null) {
+              double at(int q, int r) {
+                final at = j - r - low(i - q);
+                return at >= 0 && at < width ? close[(i - q) % 4][at] : -_meaning * _alikeByChance;
+              }
+
+              // Every sentence needs one that means the same.
+              var sum = 0.0;
+              for (var q = 0; q < a; q++) {
+                var most = at(q, 0);
+                for (var r = 1; r < b; r++) {
+                  most = math.max(most, at(q, r));
+                }
+                sum += most;
+              }
+              for (var r = 0; r < b; r++) {
+                var most = at(0, r);
+                for (var q = 1; q < a; q++) {
+                  most = math.max(most, at(q, r));
+                }
+                sum += most;
+              }
+              value += sum / 2;
             }
           }
           if (value > row[x]) {
@@ -392,14 +590,32 @@ class TextMatcher {
         }
       }
       if (i >= 4) best[i - 4] = Float64List(0);
+      void end(int j) {
+        final x = j - low(i);
+        if (x < 0 || x >= width) return;
+        final value = row[x] - _outside(n - i + m - j, gap);
+        if (value > highest) (highest, lastI, lastJ) = (value, i, j);
+      }
+
+      if (i < n) {
+        end(m);
+      } else {
+        for (var j = 0; j <= m; j++) {
+          end(j);
+        }
+      }
     }
 
     final beads = <({int a, int b, int c, int d})>[];
-    for (var i = n, j = m; i > 0 || j > 0;) {
-      final x = j - low(i);
-      // Outside the band there is nothing but parts one side lacks.
-      final (a, b, _) = x >= 0 && x < width && (i > 0 || j > 0)
-          ? _kinds[kind[i][x]]
+    for (var j = m; j > lastJ; j--) {
+      beads.add((a: lastI, b: lastI, c: j - 1, d: j));
+    }
+    for (var i = n; i > lastI; i--) {
+      beads.add((a: i - 1, b: i, c: lastJ, d: lastJ));
+    }
+    for (var i = lastI, j = lastJ; i > 0 || j > 0;) {
+      final (a, b, _) = i > 0 && j > 0
+          ? _kinds[kind[i][j - low(i)]]
           : (i > 0 ? (1, 0, 0) : (0, 1, 0));
       final (up, back) = (math.min(a, i), math.min(b, j));
       beads.add((a: i - up, b: i, c: j - back, d: j));
@@ -407,6 +623,136 @@ class TextMatcher {
       j -= back;
     }
     _beads = beads.reversed.toList();
+  }
+
+  /// How much the [similarity] counts, and what is still chance.
+  static const _meaning = 40.0, _alikeByChance = 0.1;
+
+  /// What it costs that so many pieces at the beginning or end have no
+  /// counterpart. One text may be only a part of the other, or have a preface.
+  static double _outside(int pieces, double gap) => math.min(pieces * gap, 10);
+
+  /// How many letters stand before each piece, and at the end.
+  static Int32List _letters(List<_Piece> pieces) {
+    final out = Int32List(pieces.length + 1);
+    for (final (i, p) in pieces.indexed) {
+      out[i + 1] = out[i] + p.letters;
+    }
+    return out;
+  }
+
+  /// Finds out whether one text is only a part of the other, such as a dialogue
+  /// in a volume of several, by where names and known words meet: the straight
+  /// line through both texts on which they do so most.
+  ({double slope, double shift})? _locate() {
+    const most = 300;
+    final here = _letters(_from), there = _letters(_to);
+    final (x, y) = (here.last, there.last);
+    final across = math.min(most, x ~/ 600 + 1), up = math.min(most, y ~/ 600 + 1);
+    if (across < 4 || up < 4) return null;
+    int column(int i) => (here[i] + here[i + 1]) ~/ 2 * across ~/ x;
+    int row(int j) => (there[j] + there[j + 1]) ~/ 2 * up ~/ y;
+
+    // Where each word of the translation stands, and how often.
+    final places = <int, Map<int, int>>{};
+    for (var j = 0; j < _to.length; j++) {
+      for (var t = _to[j].from; t < _to[j].to; t++) {
+        (places[_targetWords[t]] ??= {}).update(row(j), (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
+    var met = List.generate(across, (_) => Float64List(up));
+    for (var i = 0; i < _from.length;) {
+      final expected = <int, double>{}, at = column(i);
+      for (; i < _from.length && column(i) == at; i++) {
+        _expect(_from[i], expected);
+      }
+      expected.forEach((w, p) {
+        final gain = math.log(1 + p * _targetWords.length / (_count[w] + 1) / 20);
+        // The same name ten times in a row says little more than once.
+        places[w]?.forEach((b, n) => met[at][b] += gain * math.sqrt(n));
+      });
+    }
+    // Some parts have more names than others: what counts is meeting more than
+    // is usual there.
+    void compare(double Function(double found, double usual) more) {
+      final rows = Float64List(up), columns = Float64List(across);
+      var all = 0.0;
+      for (var a = 0; a < across; a++) {
+        for (var b = 0; b < up; b++) {
+          rows[b] += met[a][b];
+          columns[a] += met[a][b];
+          all += met[a][b];
+        }
+      }
+      if (all == 0) return;
+      for (var a = 0; a < across; a++) {
+        for (var b = 0; b < up; b++) {
+          met[a][b] = more(met[a][b], columns[a] * rows[b] / all);
+        }
+      }
+    }
+
+    compare((found, usual) => (found - usual) / math.sqrt(usual + 1));
+    if (similarity case final similarity?) {
+      final words = met;
+      met = _meetings(similarity, across, up, column, row);
+      compare((found, usual) => found - usual);
+      var sum = 0.0;
+      for (final c in met) {
+        sum += c.fold(0.0, (s, v) => s + v * v);
+      }
+      final usual = math.sqrt(sum / across / up);
+      for (var a = 0; a < across; a++) {
+        for (var b = 0; b < up; b++) {
+          met[a][b] = words[a][b] + (usual == 0 ? 0 : met[a][b] / usual);
+        }
+      }
+    }
+
+    double along(double slope, double shift) {
+      var sum = 0.0, n = 0;
+      for (var a = 0; a < across; a++) {
+        final at = (shift + slope * (a + 0.5) * x / across) * up / y - 0.5;
+        final b = at.floor();
+        if (b < 0 || b + 1 >= up) continue;
+        sum += met[a][b] * (b + 1 - at) + met[a][b + 1] * (at - b);
+        n++;
+      }
+      // A few places may meet by chance.
+      return n * 4 < math.min(across, up) || n < 4 ? 0 : sum / math.sqrt(n);
+    }
+
+    final whole = along(y / x, 0);
+    var best = whole, slope = y / x, shift = 0.0;
+    for (var s = 0.6; s < 2.5; s *= 1.04) {
+      for (var d = -s * x; d < y; d += y / up / 2) {
+        final value = along(s, d);
+        if (value > best) (best, slope, shift) = (value, s, d);
+      }
+    }
+    return best > whole * 1.2 + 1 ? (slope: slope, shift: shift) : null;
+  }
+
+  /// How much the parts of both texts mean the same, going by some of their
+  /// sentences.
+  List<Float64List> _meetings(
+    double Function(int, int) similarity,
+    int across,
+    int up,
+    int Function(int) column,
+    int Function(int) row,
+  ) {
+    const most = 1500;
+    final out = List.generate(across, (_) => Float64List(up));
+    final each = (_from.length / most).ceil(), every = (_to.length / most).ceil();
+    for (var i = 0; i < _from.length; i += each) {
+      if (_from[i].letters < 20) continue;
+      final c = out[column(i)];
+      for (var j = 0; j < _to.length; j += every) {
+        if (_to[j].letters >= 20) c[row(j)] += math.max(0, similarity(i, j) - _alikeByChance);
+      }
+    }
+    return out;
   }
 
   /// Where each piece of the source may stand in the translation, going by the
@@ -442,8 +788,31 @@ class TextMatcher {
     centre[_from.length] = _to.length;
   }
 
+  /// The words of the translation that render the source, once [run] has come to
+  /// its end. A volume may have much more before and after them, and an edition a
+  /// preface. Less than that is not left out.
+  ({int from, int to}) get part {
+    final found = _beads.where((b) => b.b > b.a && b.d > b.c);
+    if (found.isEmpty) return (from: 0, to: translation.tokenCount);
+    final from = _to[found.first.c].from, to = _to[found.last.d - 1].to;
+    return (
+      from: from >= _preface ? from : 0,
+      to: translation.tokenCount - to >= _preface ? to : translation.tokenCount,
+    );
+  }
+
+  static const _preface = 300;
+
   /// The translation, divided like the source, once [run] has come to its end.
   /// Marks in the text keep the places it had before.
+  /// Where the match is [doubtful], or everywhere if nothing proves it.
+  String _doubtfulPlaces() => proof < 0.75 || doubtful.isEmpty
+      ? 'everywhere'
+      : [
+          for (final d in doubtful)
+            '${source.refs[source.passageOf(d.from)]}–${source.refs[source.passageOf(d.to - 1)]}',
+        ].join(', ');
+
   Uint8List build({required String id}) {
     // The passage of the source that each word belongs to.
     final place = Int32List(translation.tokenCount);
@@ -460,6 +829,7 @@ class TextMatcher {
       first == last ? place.fillRange(from, to, last) : _divide(b.a, b.b, from, to, place);
     }
 
+    final (:from, :to) = part;
     final info = translation.info;
     final out = PackBuilder(
       PackInfo(
@@ -477,14 +847,19 @@ class TextMatcher {
         notes: [
           ...info.notes,
           'A program divided this text like “${source.info.title}”. Places can be off by a sentence.',
+          if (to - from < translation.tokenCount)
+            'Left out was what does not belong to “${source.info.title}”: $from words before and '
+                '${translation.tokenCount - to} after it.',
+          if (!reliable) '$matchDoubt${_doubtfulPlaces()}.',
         ],
       ),
     );
     final text = translation.layer('text')!, after = translation.layer('after')!;
     for (var p = 0, t = 0; p < translation.passageCount; p++) {
       for (; t < translation.end(p); t++) {
+        if (t < from || t >= to) continue;
         final begins = t == translation.start(p);
-        if (t == 0 || place[t] != place[t - 1]) {
+        if (t == from || place[t] != place[t - 1]) {
           out.passage(source.refs[place[t]], lead: begins ? translation.lead(p) : '');
         } else if (begins && translation.lead(p).isNotEmpty) {
           out.append(translation.lead(p));
@@ -502,16 +877,23 @@ class TextMatcher {
       // Links count words from the start of a passage, which has moved.
       if (name.startsWith('link:')) continue;
       final layer = translation.layer(name)!;
-      out.layer(name, [for (var t = 0; t < translation.tokenCount; t++) layer.value(t)]);
+      out.layer(name, [for (var t = from; t < to; t++) layer.value(t)]);
     }
     out.annotations
-      ..addAll(translation.annotations)
+      ..addAll([
+        for (final a in translation.annotations)
+          if (a.start < to && (a.end > from || a.start >= from))
+            Annotation(a.type, math.max(0, a.start - from), math.min(a.end, to) - from, a.data),
+      ])
       ..addAll([
         for (var p = 0; p < translation.passageCount; p++)
-          Annotation('milestone', translation.start(p), translation.start(p), {
-            'unit': 'place',
-            'n': translation.refs[p],
-          }),
+          if (translation.start(p) < to && translation.end(p) > from)
+            Annotation(
+              'milestone',
+              math.max(0, translation.start(p) - from),
+              math.max(0, translation.start(p) - from),
+              {'unit': 'place', 'n': translation.refs[p]},
+            ),
       ])
       ..sort((a, b) => a.start.compareTo(b.start));
     return out.build();
@@ -560,4 +942,60 @@ class TextMatcher {
       end = start;
     }
   }
+}
+
+/// Places where a number that is printed in the translation is that of a
+/// passage of the source, as editions of Plato have the page of Stephanus in
+/// the margin or the text: 227 stands where 227a begins.
+///
+/// These are only suggestions. The numbers of the pages of the book look the
+/// same, and may even rise as fast. So numbers far from where they should be are
+/// left out here, and whoever uses the others should match the texts with and
+/// without them, and compare the [TextMatcher.proof].
+List<Anchor> suggestAnchors(Pack source, Pack translation) {
+  final starts = <String, int>{};
+  for (var p = source.passageCount - 1; p >= 0; p--) {
+    final m = _numbered.firstMatch(source.refs[p]);
+    if (m == null || source.end(p) == source.start(p)) continue;
+    starts[m[0]!] = source.start(p);
+    starts[m[1]!] = source.start(p);
+  }
+  if (starts.isEmpty) return const [];
+  final matcher = TextMatcher(source, translation);
+  final here = TextMatcher._letters(matcher._from), there = TextMatcher._letters(matcher._to);
+  final line = matcher._locate() ?? (slope: there.last / math.max(1, here.last), shift: 0.0);
+  final text = translation.layer('text')!, found = <Anchor>[];
+  for (var t = 0; t < translation.tokenCount; t++) {
+    final start = starts[text.value(t)];
+    if (start == null) continue;
+    final x = here[TextMatcher._piece(matcher._from, start)];
+    final y = there[TextMatcher._piece(matcher._to, t)];
+    if ((line.shift + line.slope * x - y).abs() > 2000 + 0.1 * line.slope * here.last) continue;
+    found.add((source: start, translation: t, weight: 30));
+  }
+  return _rising(found);
+}
+
+final _numbered = RegExp(r'^(\d+)[a-z]?$');
+
+/// The most of [anchors] that have the same order in both texts.
+List<Anchor> _rising(List<Anchor> anchors) {
+  final length = List.filled(anchors.length, 1), before = List.filled(anchors.length, -1);
+  var last = -1;
+  for (var i = 0; i < anchors.length; i++) {
+    for (var j = 0; j < i; j++) {
+      if (anchors[j].source < anchors[i].source &&
+          anchors[j].translation < anchors[i].translation &&
+          length[j] >= length[i]) {
+        length[i] = length[j] + 1;
+        before[i] = j;
+      }
+    }
+    if (last < 0 || length[i] > length[last]) last = i;
+  }
+  final out = <Anchor>[];
+  for (var i = last; i >= 0; i = before[i]) {
+    out.add(anchors[i]);
+  }
+  return out.reversed.toList();
 }

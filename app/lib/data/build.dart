@@ -31,6 +31,10 @@ abstract interface class ModelStore {
   /// Whether [link] has the native library, and not only the engine in Dart.
   bool get linksFast;
 
+  /// The sentences that a model for meaning should read before [job] is done.
+  /// Null if both texts are divided alike.
+  Future<SentencePieces?> pieces(LinkJob job);
+
   /// Links the words of a translation with the help of [model], as [linkWords]
   /// does without.
   Future<Uint8List> link(
@@ -114,11 +118,26 @@ ModelReadings? readingsFromJson(String? json) {
   );
 }
 
-/// The files of a translation and its source, and of texts to learn from.
-typedef LinkJob = ({Uint8List source, Uint8List translation, List<(Uint8List, Uint8List)> helpers});
+/// The files of a translation and its source, and of texts to learn from. A
+/// model can have read the sentences, if the texts are divided differently.
+typedef LinkJob = ({
+  Uint8List source,
+  Uint8List translation,
+  List<(Uint8List, Uint8List)> helpers,
+  SentenceDirections? directions,
+});
 
 /// What part of the work is done before a model is asked.
 const learningShare = 0.1;
 
-TranslationLinks startLinking(LinkJob job) =>
-    TranslationLinks.ofFiles(job.source, job.translation, helpers: job.helpers);
+/// What part of the work is done once a model has read the sentences.
+const readingShare = 0.4;
+
+TranslationLinks startLinking(LinkJob job) => TranslationLinks.ofFiles(
+  job.source,
+  job.translation,
+  helpers: job.helpers,
+  directions: job.directions,
+);
+
+SentencePieces? piecesNow(LinkJob job) => piecesOf(startLinking(job).matcher);

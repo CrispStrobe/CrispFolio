@@ -103,7 +103,12 @@ void main() {
       for (final (id, language, text) in [('a', 'la', 'deus dixit'), ('b', 'de', 'Gott sprach')])
         importVerseLines(text, 'JHN 1:1', info(id, language, 'bible')).pack.build(),
     ];
-    final bytes = await linkWords((source: texts[0], translation: texts[1], helpers: []), (_) {});
+    final bytes = await linkWords((
+      source: texts[0],
+      translation: texts[1],
+      helpers: [],
+      directions: null,
+    ), (_) {});
     expect(Pack.open(bytes).layerNames, contains('link:a'));
   });
 
@@ -114,7 +119,11 @@ void main() {
     ];
     final token = CancellationToken()..cancel();
     await expectLater(
-      linkWords((source: texts[0], translation: texts[1], helpers: []), (_) {}, cancel: token),
+      linkWords(
+        (source: texts[0], translation: texts[1], helpers: [], directions: null),
+        (_) {},
+        cancel: token,
+      ),
       throwsA(isA<CancelledException>()),
     );
   });
@@ -245,6 +254,39 @@ void main() {
     await expectLater(future, throwsA(isA<CancelledException>()));
     expect(shelf.linking.containsKey(('gnt', 'vulgate')), isFalse);
     expect(shelf.progress.linking('gnt', 'vulgate').value, isNull);
+  });
+
+  test('a model for meaning reads the sentences of texts divided differently', () async {
+    final jobs = <LinkJob>[];
+    final shelf = Shelf(
+      MemoryStorage(),
+      openModels: (_) => FakeModels(),
+      linker: (job, onProgress, {cancel}) async {
+        jobs.add(job);
+        return (startLinking(job)..run().forEach(onProgress)).pack;
+      },
+    );
+    addTearDown(shelf.dispose);
+    const lines = ['In domo lux.', 'Nox in via.', 'De lumine lumen.', 'Mors et somnus.'];
+    ImportResult text(String id, String between) =>
+        importPlain(lines.join(between), info(id, 'la', 'plain'));
+    for (final t in [text('one', '\n\n'), text('two', '\n\n'), text('whole', ' ')]) {
+      await shelf.add(t.pack.build());
+    }
+    await shelf.linkWords('one', 'whole');
+    expect(jobs.last.directions, isNull);
+    await shelf.getModel(meaningModel('meaning'));
+    await shelf.linkWords('one', 'two');
+    expect(jobs.last.directions, isNull, reason: 'both are divided alike');
+    final told = <double>[], progress = shelf.progress.linking('one', 'whole');
+    progress.addListener(() => told.add(progress.value ?? 0));
+    expect(await shelf.linkWords('one', 'whole'), 'whole-as-one');
+    final close = similarityOf(jobs.last.directions!);
+    expect(close(0, 2), greaterThan(0.9));
+    expect(close(0, 1), lessThan(-0.9));
+    expect(told, contains(readingShare));
+    // It goes through a real isolate too.
+    expect(PackInfo.peek(await linkWords(jobs.last, (_) {}))!.id, 'whole-as-one');
   });
 
   test('what is added to a text while its words are linked is not lost', () async {

@@ -109,6 +109,12 @@ class _FolderModels implements ModelStore {
       _library.mark(model, texts, workers: _onPhone ? 2 : Platform.numberOfProcessors ~/ 2);
 
   @override
+  Future<SentencePieces?> pieces(LinkJob job) => _pieces(job);
+
+  // Apart, so that the isolate gets nothing but the job.
+  static Future<SentencePieces?> _pieces(LinkJob job) => Isolate.run(() => piecesNow(job));
+
+  @override
   Future<Uint8List> link(
     LinkJob job,
     WordLinkModel model,

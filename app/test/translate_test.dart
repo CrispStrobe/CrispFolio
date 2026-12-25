@@ -362,8 +362,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byWidgetPredicate((w) => w is PopupMenuItem<String> && w.value == 'de'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Compare the meaning too'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Match the sentences'));
     await tester.pumpAndSettle();
+    expect(shelf.installedModels, {'meaning'});
     expect(shelf.beside, {'la': 'de-as-la'});
     final source = await shelf.open('la'), made = await shelf.open('de-as-la');
     expect(made.passageCount, 60);

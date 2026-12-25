@@ -135,8 +135,36 @@ for passages like one in such a text, no model is needed then; for words of one'
 - `TranslationLinks` learns word pairs from the two texts and from other linked
   translations. If the texts are divided differently, `TextMatcher` first matches
   sentences by length, names and learnt words. With the verse numbers of a Bible hidden,
-  86 to 98 % of the words came back into the right verse; where parts are missing it gets
-  worse, and the result says whether it can be relied on.
+  86 to 98 % of the words came back into the right verse.
+- The translation may be a part of a volume, or have a preface. `TextMatcher` first looks for the
+  straight line through both texts along which names and known words meet more often than chance
+  has it, and matches there. What stands before and after is left out of the copy, which says so.
+- A model for the search by meaning can say which sentences mean the same (`alignmentSemantics`,
+  `folio align --semantic=meaning`; by itself if one is installed). Each sentence is read once. It
+  counts beside length, names and learnt words, not instead of them (the app offers it with the
+  question whether to match): of multilingual-e5-small's
+  nearest English sentences to Plato's Greek, only 12 to 22 % are in the right section.
+- Whether a result can be relied on is tried out: words learnt from every other pair of sentences
+  must tell the remaining pairs from sentences nearby (`TextMatcher.proof`). Chance gives 0.5.
+  `reliable` needs 0.75, and no stretch of about 50 sentences below 0.6; `doubtful` names those.
+  How many sentences found a partner says nothing: with another work it can be 99 %.
+- Known places (`--anchors=227a=12,230b=15`) guide the matching. Numbers of passages that are
+  printed in the translation are suggested by `suggestAnchors`; since page numbers look the same,
+  they are only used if `proof` is better with them, and only tried if no model helps.
+- `folio_tools/tool/alignment_benchmark.dart` measures this. Words in the right Stephanus section,
+  for six dialogues of Plato (Burnet's Greek, Loeb's English, cut into pages of 400 words):
+
+  | | before | now | with the model |
+  | --- | --- | --- | --- |
+  | complete | 89–93 % | 89–93 % | 91–94 % |
+  | one letter in 25 misread | 87–93 % | 87–93 % | 91–94 % |
+  | every tenth section missing on both sides | 51–63 % | 51–63 % | 85–90 % |
+  | in a volume between two others | 1–4 % | 57–94 % | 91–95 % |
+
+  The 57 % is the Parmenides, which has few names; it is called doubtful, and so are all six
+  pairs of works that do not belong together. The weight of the model was chosen on four of the
+  dialogues; the two others gained as much. The Greek New Testament finds its verses in the whole
+  Luther Bible with 97 % (before: 0 %).
 - Where passages are pages or chapters, as in Plato, `TextAligner` matches the sentences
   within them first. It also learns from other installed works that have a translation, those
   of the same author first, and from the lemmas of the source, such as those of GLAUx.

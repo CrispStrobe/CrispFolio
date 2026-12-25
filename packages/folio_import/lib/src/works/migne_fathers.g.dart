@@ -137,6 +137,10 @@ migne-fathers.boethius-utrum-pater-et-filius	la	4	Boethius	Utrum Pater et Filius
 migne-fathers.boethius-quomodo-substantiae	la	9	Boethius	Quomodo substantiae bonae sint	Migne, Patrologia Latina 64	¶;229850
 migne-fathers.boethius-de-fide-catholica	la	15	Boethius	De fide catholica	Migne, Patrologia Latina 64	¶;229851
 migne-fathers.boethius-contra-eutychen	la	42	Boethius	De persona et duabus naturis contra Eutychen et Nestorium	Migne, Patrologia Latina 64	CAPUT,¶;229852
+migne-fathers.boethius-analytica-posteriora	la	145	Boethius	Analytica posteriora Aristotelis Latine versa	Migne, Patrologia Latina 64	LIBER,CAPUT,¶;264128
+migne-fathers.boethius-analytica-priora	la	216	Boethius	Analytica priora Aristotelis Latine versa	Migne, Patrologia Latina 64	LIBER,CAPUT,¶;264129
+migne-fathers.boethius-elenchi-sophistici	la	95	Boethius	Elenchi sophistici Aristotelis Latine versi	Migne, Patrologia Latina 64	LIBER,CAPUT,¶;264126
+migne-fathers.boethius-topica-aristotelis	la	287	Boethius	Topica Aristotelis Latine versa	Migne, Patrologia Latina 64	LIBER,CAPUT,¶;232035
 migne-fathers.hilarius-in-psalmos	la	1490	Hilarius Pictaviensis	Tractatus super Psalmos	Migne, Patrologia Latina 9	PSALMUS,?LITTERA,#,~Maur.;229434=0|229435=1|229436=2|229437=9|229438=13|229439=14|229440=51|229441=52|229442=53|229443=54|229444=55|229445=56|229446=57|229447=58|229448=59|229449=60|229450=61|229451=62|229452=63|229460=64|229453=65|229454=66|229455=67|229456=68|229457=69|229458=91|229459=118|229461=119|229462=120|229491=121|229463=122|229464=123|229466=125|229467=126|229468=127|229469=128|229470=129|229471=130|229472=131|229473=132|229474=133|229475=134|229476=135|229477=136|229478=137|229479=138|229480=139|229481=140|229490=141|229482=142|229483=143|230375=144|229484=145|229485=146|229486=147|229487=148|229488=149|229489=150
 migne-fathers.hilarius-in-matthaeum	la	340	Hilarius Pictaviensis	Commentarius in Matthaeum	Migne, Patrologia Latina 9	CAPUT,#,~Maur.;263975
 migne-fathers.hilarius-fragmenta-historica	la	158	Hilarius Pictaviensis	Fragmenta ex opere historico	Migne, Patrologia Latina 10	FRAGMENTUM,#,~Maur.;229516
@@ -146,4 +150,26 @@ migne-fathers.hilarius-ad-constantium-2	la	13	Hilarius Pictaviensis	Ad Constanti
 migne-fathers.hilarius-contra-constantium	la	41	Hilarius Pictaviensis	Contra Constantium imperatorem	Migne, Patrologia Latina 10	#,~Maur.;213348
 migne-fathers.hilarius-contra-auxentium	la	18	Hilarius Pictaviensis	Contra Arianos vel Auxentium Mediolanensem	Migne, Patrologia Latina 10	#,~Maur.;229515
 migne-fathers.hilarius-ad-abram	la	8	Hilarius Pictaviensis	Epistula ad Abram filiam	Migne, Patrologia Latina 10	#,~Maur.;256626
+migne-fathers.victorinus-adversus-arium	la	300	Marius Victorinus	Adversus Arium	Migne, Patrologia Latina 8	LIBER,%,¶;264983
+migne-fathers.victorinus-contra-duo-principia	la	28	Marius Victorinus	Ad Iustinum contra duo principia Manichaeorum (auctor dubius)	Migne, Patrologia Latina 8	%;264794
+migne-fathers.victorinus-de-generatione-divini-verbi	la	36	Marius Victorinus	De generatione divini Verbi	Migne, Patrologia Latina 8	%;225578
+migne-fathers.victorinus-de-homoousio-recipiendo	la	9	Marius Victorinus	De homoousio recipiendo	Migne, Patrologia Latina 8	%;225579
+migne-fathers.victorinus-de-physicis	la	43	Marius Victorinus	De physicis (auctor dubius)	Migne, Patrologia Latina 8	%;229408
+migne-fathers.victorinus-de-verbis-scripturae	la	14	Marius Victorinus	De verbis Scripturae (auctor dubius)	Migne, Patrologia Latina 8	¶;229412
+migne-fathers.victorinus-hymni	la	15	Marius Victorinus	Hymni	Migne, Patrologia Latina 8	=,¶;258031
+migne-fathers.victorinus-in-ephesios	la	162	Marius Victorinus	In epistulam Pauli ad Ephesios	Migne, Patrologia Latina 8	-LIBER,CAP,@;263986
+migne-fathers.victorinus-in-galatas	la	132	Marius Victorinus	In epistulam Pauli ad Galatas	Migne, Patrologia Latina 8	-LIBER,CAP,@;263987
+migne-fathers.victorinus-in-philippenses	la	98	Marius Victorinus	In epistulam Pauli ad Philippenses	Migne, Patrologia Latina 8	CAP,@;263988
+migne-fathers.fulgentius-ad-monimum	la	164	Fulgentius Ruspensis	Ad Monimum libri III	Migne, Patrologia Latina 65	LIBER,CAPUT,¶,~Mang.;229813
+migne-fathers.fulgentius-ad-trasimundum	la	226	Fulgentius Ruspensis	Ad Trasimundum libri III	Migne, Patrologia Latina 65	LIBER,CAPUT,¶,~Mang.;229815
+migne-fathers.fulgentius-contra-arianos	la	36	Fulgentius Ruspensis	Contra Arianos	Migne, Patrologia Latina 65	#,¶,~Mang.;229814
+migne-fathers.fulgentius-contra-fabianum	la	251	Fulgentius Ruspensis	Contra Fabianum fragmenta	Migne, Patrologia Latina 65	FRAGMENTUM,¶,~Mang.;229831
+migne-fathers.fulgentius-contra-fastidiosum	la	58	Fulgentius Ruspensis	Contra sermonem Fastidiosi Ariani	Migne, Patrologia Latina 65	CAPUT,¶,~Mang.;264988
+migne-fathers.fulgentius-de-fide-ad-petrum	la	95	Fulgentius Ruspensis	De fide ad Petrum	Migne, Patrologia Latina 40	#,~Mang.;230373
+migne-fathers.fulgentius-de-incarnatione	la	87	Fulgentius Ruspensis	De incarnatione Filii Dei ad Scarilam	Migne, Patrologia Latina 65	#,~Mang.;229820
+migne-fathers.fulgentius-de-remissione-peccatorum	la	130	Fulgentius Ruspensis	De remissione peccatorum	Migne, Patrologia Latina 65	LIBER,CAPUT,¶,~Mang.;229819
+migne-fathers.fulgentius-de-trinitate	la	33	Fulgentius Ruspensis	De Trinitate ad Felicem	Migne, Patrologia Latina 65	CAPUT,¶,~Mang.;229817
+migne-fathers.fulgentius-de-veritate-praedestinationis	la	196	Fulgentius Ruspensis	De veritate praedestinationis et gratiae Dei	Migne, Patrologia Latina 65	LIBER,#,~Mang.;229821
+migne-fathers.fulgentius-epistulae	la	555	Fulgentius Ruspensis	Epistulae	Migne, Patrologia Latina 65	EPISTOLA,#,~Mang.;256281
+migne-fathers.fulgentius-sermones	la	84	Fulgentius Ruspensis	Sermones	Migne, Patrologia Latina 65	SERMO,#,~Mang.;229824
 ''';

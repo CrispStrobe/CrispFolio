@@ -35,7 +35,7 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 
 `folio get` fetches single texts, dictionaries and models. `folio works` looks through the
 collections: Perseus, First1KGreek, GLAUx, Diorisis, the Latin and Greek church fathers (Ambrose,
-Jerome, Augustine, Leo, Boethius, Gregory the Great, Isidore, Bede, Eriugena, Alcuin and others by book, chapter and
+Jerome, Augustine, Leo, Boethius, Gregory the Great, Isidore, Bede, Eriugena, Alcuin, Hincmar and others by book, chapter and
 paragraph, 1,985 Greek works by the columns of Migne), the fragments of the Greek historians, papyri, inscriptions, LacusCurtius, The Latin
 Library, Syriac, Coptic, the Mishnah and both Talmuds. In the app: "Find a work in the
 collections".
@@ -166,6 +166,7 @@ texts without being asked:
 ./folio get links                  # for English and Latin translations (PhilBerta, 116 MB)
 ./folio get links-ugarit           # for many other languages (Ugarit, 272 MB)
 ./folio align tlg0059.tlg003.perseus-grc2 tlg0059.tlg003.perseus-eng2 --model=links  # Plato's Crito
+./folio align tlg0059.tlg012.plato-grc philosophy-translations.schleiermacher-1-1   # finds the Phaedrus in the volume
 ```
 
 The app links the words of a translation by itself as soon as it stands beside a text, unless

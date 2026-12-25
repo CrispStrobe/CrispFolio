@@ -362,6 +362,11 @@ const german = {
   '{0} contains none of these passages': '{0} enthält keine dieser Stellen',
   '{0} is divided differently': '{0} ist anders eingeteilt',
   'Its passages do not correspond to those of {0}. If one is a translation of the other, the app can match the sentences and link the words. This takes some minutes for a long text.': 'Die Abschnitte entsprechen nicht denen von {0}. Ist einer der Texte eine Übersetzung des anderen, kann die App die Sätze einander zuordnen und die Wörter verknüpfen. Bei einem langen Text dauert das einige Minuten.',
+  'Compare the meaning too': 'Auch die Bedeutung vergleichen',
+  'This finds more where one of the texts has gaps, but takes longer.':
+      'Das findet mehr, wo einer der Texte Lücken hat, dauert aber länger.',
+  'Not all sentences of {0} could be matched with certainty.':
+      'Nicht alle Sätze von {0} ließen sich sicher zuordnen.',
   'Match the sentences': 'Sätze zuordnen',
   'Matching {0}. You can go on reading.': '{0} wird zugeordnet. Sie können weiterlesen.',
   'Translated by a machine, not checked by anyone. Do not quote it.':

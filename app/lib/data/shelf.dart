@@ -922,7 +922,8 @@ class Shelf extends ChangeNotifier
 
   /// Works out which words of [translation] render which of [source]. Returns
   /// the id of the linked text: a new one if the two were divided differently.
-  /// An installed [model] does it better but more slowly.
+  /// An installed [model] does it better but more slowly. If the texts are divided
+  /// differently, an installed model for meaning helps to match the sentences.
   Future<String> linkWords(String source, String translation, {WordLinkModel? model}) async {
     final key = (source, translation);
     if (linking.containsKey(key)) return translation;
@@ -931,10 +932,13 @@ class Shelf extends ChangeNotifier
     progress.setLinking(key, 0);
     notifyListeners();
     try {
-      final helpers = await alignmentHelpers(this, await open(source), await open(translation));
+      final texts = (await open(source), await open(translation));
+      final helpers = await alignmentHelpers(this, texts.$1, texts.$2);
       token.throwIfCancelled();
       final version = _versions[translation];
-      final job = (
+      final reader = alignmentModel(installedModels, texts.$1, texts.$2, fast: linksFast);
+      var job = (
+        directions: null as SentenceDirections?,
         source: await _bytes(source),
         translation: await _bytes(translation),
         helpers: [
@@ -943,11 +947,32 @@ class Shelf extends ChangeNotifier
         ],
       );
       token.throwIfCancelled();
-      void tell(double done) {
+      final read = reader == null ? 0.0 : build.readingShare;
+      void show(double done) {
         linking[key] = done;
         progress.setLinking(key, done);
       }
 
+      void tell(double done) => show(read + (1 - read) * done);
+      if (reader != null) {
+        final pieces = await _models.pieces(job);
+        token.throwIfCancelled();
+        final directions = await sentenceDirections(
+          await encoder(reader),
+          reader,
+          pieces!,
+          onProgress: (done) {
+            token.throwIfCancelled();
+            show(read * done);
+          },
+        );
+        job = (
+          source: job.source,
+          translation: job.translation,
+          helpers: job.helpers,
+          directions: directions,
+        );
+      }
       final bytes = await (model == null
           ? _link(job, tell, cancel: token)
           : _models.link(job, model, tell, cancel: token));
