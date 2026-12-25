@@ -54,6 +54,16 @@ String? likeKey(String word, String language) {
 /// A sentence, or part of one, as token positions, and how many letters it has.
 typedef _Piece = ({int from, int to, int letters});
 
+/// A known pair of token positions that the aligner must pass through. Token
+/// positions are zero-based; a token inside a sentence-piece snaps to the start
+/// of that piece. Anchors must be monotonic in both texts; conflicting or
+/// out-of-order ones are ignored.
+class MatchAnchor {
+  const MatchAnchor(this.sourceToken, this.translationToken);
+
+  final int sourceToken, translationToken;
+}
+
 /// Finds which sentences of a translation render which of its source, for texts
 /// that are divided differently, and divides the translation like the source.
 ///
@@ -70,8 +80,12 @@ class TextMatcher {
     this.translation, {
     List<TextPair> helpers = const [],
     this.alike = false,
+    this.anchors = const [],
+    this.similarity,
+    this.similarityWeight = 4.0,
   }) : _from = _pieces(source, atPassages: true),
        _to = _pieces(translation, atPassages: false) {
+    _anchorCells = _resolveAnchors();
     final lemmas = [source, for (final h in helpers) h.source].every(hasLemmas);
     _sourceWords = _numbers(source, _sourceNumbers, lemmas: lemmas);
     _targetWords = _numbers(translation, _targetNumbers, lemmas: false);
@@ -96,7 +110,30 @@ class TextMatcher {
 
   final Pack source, translation;
   final bool alike;
+  final List<MatchAnchor> anchors;
+
+  /// Optional semantic similarity between source piece [i] and translation
+  /// piece [j], for example the cosine of sentence embeddings. Higher is
+  /// better; it is added with [similarityWeight] to the alignment score.
+  final double Function(int sourcePiece, int translationPiece)? similarity;
+  final double similarityWeight;
+
   final List<_Piece> _from, _to;
+  late final List<({int a, int c})> _anchorCells;
+  late final Map<int, int> _anchorAt = {for (final p in _anchorCells) p.a: p.c};
+  final _similarityCache = <int, double>{};
+
+  /// The words of each source piece, in the segmentation used for alignment.
+  List<String> get sourcePieces => [for (final p in _from) source.text(p.from, p.to)];
+
+  /// The words of each translation piece, in the segmentation used for alignment.
+  List<String> get translationPieces => [for (final p in _to) translation.text(p.from, p.to)];
+
+  double _similarityOf(int sourcePiece, int translationPiece) {
+    final key = sourcePiece * _to.length + translationPiece;
+    return _similarityCache.putIfAbsent(key, () => similarity!(sourcePiece, translationPiece));
+  }
+
   final _sourceNumbers = <String, int>{}, _targetNumbers = <String, int>{};
   late final List<int> _sourceWords, _targetWords;
   late final Int32List _count;
@@ -290,6 +327,57 @@ class TextMatcher {
     }
   }
 
+  int _pieceOf(List<_Piece> pieces, int token, int count) {
+    if (token <= 0) return 0;
+    if (token >= count) return pieces.length;
+    var low = 0, high = pieces.length - 1, found = pieces.length;
+    while (low <= high) {
+      final mid = (low + high) >> 1;
+      if (pieces[mid].to > token) {
+        found = mid;
+        high = mid - 1;
+      } else {
+        low = mid + 1;
+      }
+    }
+    return found;
+  }
+
+  List<({int a, int c})> _resolveAnchors() {
+    final cells = <({int a, int c})>[];
+    for (final anchor in anchors) {
+      final a = _pieceOf(_from, anchor.sourceToken, source.tokenCount);
+      final c = _pieceOf(_to, anchor.translationToken, translation.tokenCount);
+      // Endpoints are implied by the texts; an anchor inside either text must
+      // have a piece on both sides.
+      if (a <= 0 || c <= 0 || a >= _from.length || c >= _to.length) continue;
+      cells.add((a: a, c: c));
+    }
+    cells.sort((x, y) => x.a == y.a ? x.c.compareTo(y.c) : x.a.compareTo(y.a));
+    final out = <({int a, int c})>[];
+    for (final cell in cells) {
+      if (out.isEmpty || (cell.a > out.last.a && cell.c > out.last.c)) out.add(cell);
+    }
+    return out;
+  }
+
+  /// Puts the band centre on the fixed anchors, with a straight interpolation
+  /// between them. The band can then be narrow without losing a wanted path.
+  void _anchorCentres(Int32List centre) {
+    final points = <({int a, int c})>[
+      (a: 0, c: 0),
+      ..._anchorCells,
+      (a: _from.length, c: _to.length),
+    ];
+    for (var k = 0; k + 1 < points.length; k++) {
+      final p0 = points[k], p1 = points[k + 1];
+      final da = p1.a - p0.a, dc = p1.c - p0.c;
+      for (var i = p0.a; i <= p1.a; i++) {
+        centre[i] = da == 0 ? p0.c : p0.c + (dc * (i - p0.a) / da).round();
+      }
+    }
+  }
+
   /// Kinds of matches, and what the rarer ones cost.
   static const _kinds = [
     (1, 1, 0.0), (1, 2, 2.0), (2, 1, 2.0), (1, 3, 4.0), (3, 1, 4.0), (2, 2, 4.0), //
@@ -323,6 +411,7 @@ class TextMatcher {
       }
       centre[n] = m;
     }
+    if (_anchorCells.isNotEmpty) _anchorCentres(centre);
 
     final ratio =
         _to.fold(0, (s, p) => s + p.letters) / math.max(1, _from.fold(0, (s, p) => s + p.letters));
@@ -384,11 +473,25 @@ class TextMatcher {
                 if (at >= 0 && at < width) value += like[(i - q) % 4][at];
               }
             }
+            if (similarity != null) {
+              var sum = 0.0;
+              for (var q = i - a; q < i; q++) {
+                for (var r = j - b; r < j; r++) {
+                  sum += _similarityOf(q, r);
+                }
+              }
+              value += similarityWeight * sum / (a * b);
+            }
           }
           if (value > row[x]) {
             row[x] = value;
             choice[x] = k;
           }
+        }
+        final anchor = _anchorAt[i];
+        if (anchor != null && anchor == j && row[x] != double.negativeInfinity) {
+          // A known pair is worth more than any length or vocabulary evidence.
+          row[x] += 1e8;
         }
       }
       if (i >= 4) best[i - 4] = Float64List(0);

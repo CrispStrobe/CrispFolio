@@ -137,6 +137,33 @@ for passages like one in such a text, no model is needed then; for words of one'
   sentences by length, names and learnt words. With the verse numbers of a Bible hidden,
   86 to 98 % of the words came back into the right verse; where parts are missing it gets
   worse, and the result says whether it can be relied on.
+- **Generic passage alignment** is deliberately one engine for any source/translation
+  pair, not a recipe for one author. `TextMatcher` works on sentence pieces cut inside
+  the source's reference units (verses, sections, lines) and inside the translation's
+  passages, aligns them monotonically by length, cognate names/numbers and a dictionary
+  learnt from the pair and helper texts, and writes a copy of the translation with the
+  source's references. Three layers make it useful for large and noisy tasks:
+  - **Anchors**: `MatchAnchor(sourceToken, translationToken)` forces the monotonic path
+    through known token pairs. Anchors should come from reliable metadata (page/chapter
+    markers, contents, reference numbers, manually checked headings), not guesses; out-of-order
+    pairs are dropped. They split long books into independent windows, stop drift, and make
+    a single-work source align inside a multi-work volume. `sourcePieces` and
+    `translationPieces` expose the sentence segmentation.
+  - **Semantic scorer**: an optional `similarity(sourcePiece, translationPiece)` callback
+    adds cosine similarity of multilingual sentence embeddings to the score, for pairs
+    with little shared orthography or heavy OCR noise. The alignment remains monotonic and
+    still reports `matched` and `reliable`; the callback is cached per piece pair.
+  - **Hierarchy**: the source pack decides the granularity. A pack with Stephanus sections
+    yields section references; to project finer lines, build a source pack at line refs
+    (e.g. Burnet line numbers) or run a word aligner inside aligned sections afterward.
+    Sentence/line boundaries in a translation are not inherently exact, so finer than
+    the reference unit should be treated as an estimate.
+  A batch procedure for hundreds of pairs is: normalize/import both sides; select or
+  detect reliable anchors and the target reference unit; align; check `reliable`,
+  `matched`, and a sample of anchors; only then store the aligned copy. For Schleiermacher's
+  German Plato the raw volume-level OCR currently has neither dialogue splitting nor reliable
+  section anchors, which is why it is stored unaligned; the generic improvement is dialogue
+  splitting/anchor extraction plus this engine, not a separate Schleiermacher-specific aligner.
 - Where passages are pages or chapters, as in Plato, `TextAligner` matches the sentences
   within them first. It also learns from other installed works that have a translation, those
   of the same author first, and from the lemmas of the source, such as those of GLAUx.

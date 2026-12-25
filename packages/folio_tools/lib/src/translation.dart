@@ -108,22 +108,32 @@ bool _sameLanguage(String a, String b) {
 /// Links the words of a translation to its source. A translation that is divided
 /// differently is first matched sentence by sentence.
 class TranslationLinks {
-  TranslationLinks(this._source, this._translation, {this._helpers = const []});
+  TranslationLinks(
+    this._source,
+    this._translation, {
+    this._helpers = const [],
+    this.anchors = const [],
+  });
 
   /// Takes files, so that it can be made in an isolate.
   TranslationLinks.ofFiles(
     Uint8List source,
     Uint8List translation, {
     List<(Uint8List, Uint8List)> helpers = const [],
+    List<MatchAnchor> anchors = const [],
   }) : this(
          Pack.open(source),
          Pack.open(translation),
          helpers: [for (final (s, t) in helpers) (source: Pack.open(s), translation: Pack.open(t))],
+         anchors: anchors,
        );
 
   final Pack _source;
   Pack _translation;
   final List<TextPair> _helpers;
+
+  /// Known token pairs where the two texts meet, for long or noisy editions.
+  final List<MatchAnchor> anchors;
 
   /// Whether the translation had to be matched, and how sure that is. Null if
   /// both texts are divided alike.
@@ -163,7 +173,7 @@ class TranslationLinks {
   Iterable<double> _matched() sync* {
     final match = !dividedAlike(_source, _translation);
     if (match) {
-      final matcher = TextMatcher(_source, _translation, helpers: _helpers);
+      final matcher = TextMatcher(_source, _translation, helpers: _helpers, anchors: anchors);
       yield* matcher.run().map((v) => v / 2);
       if (matcher.matched == 0) {
         throw FormatException(

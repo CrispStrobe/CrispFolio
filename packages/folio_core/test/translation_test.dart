@@ -351,6 +351,51 @@ void main() {
       expect(right(Pack.open(matcher.build(id: 'new'))), greaterThan(105));
     });
 
+    test('anchors keep a noisy, partly missing volume upright', () {
+      final prefix = 'xxxx0 xxxx1 xxxx2.';
+      final which = [for (var i = 10; i < 150; i++) i];
+      final target = pack(info('t', 'de', references: 'plain'), {
+        'pre': prefix,
+        for (var k = 0; k < which.length; k += 5)
+          'ch${k ~/ 5}': [
+            for (final j in which.skip(k).take(5)) '${say('zo', sentences[j].reversed)}.',
+          ].join(' '),
+      });
+      int sourceToken(int sentence) => sentences.take(sentence).fold(0, (n, s) => n + s.length);
+      int targetToken(int sentence) =>
+          3 + which.takeWhile((i) => i < sentence).fold(0, (n, i) => n + sentences[i].length);
+      final anchors = [
+        for (final i in [10, 60, 100, 149]) MatchAnchor(sourceToken(i), targetToken(i)),
+      ];
+      final matcher = TextMatcher(source, target, anchors: anchors)..run().forEach((_) {});
+      final made = Pack.open(matcher.build(id: 'anchored'));
+      String at(int i) {
+        final found = made.find('1.${i + 1}');
+        return found.isEmpty ? '' : made.passageText(found.first);
+      }
+
+      expect(at(60), contains(say('zo', sentences[60].reversed)));
+      expect(at(100), contains(say('zo', sentences[100].reversed)));
+      expect(right(made), greaterThan(130));
+    });
+
+    test('a semantic scorer can guide otherwise unanchored pieces', () {
+      final s = pack(info('s', 'la', references: 'plain'), {'1': 'alpha beta', '2': 'gamma delta'});
+      final t = pack(info('t', 'en', references: 'plain'), {'1': 'one two', '2': 'three four'});
+      final matcher = TextMatcher(
+        s,
+        t,
+        similarity: (a, b) => a == b ? 1 : -5,
+        similarityWeight: 10,
+      );
+      expect(matcher.sourcePieces, ['alpha beta', 'gamma delta']);
+      expect(matcher.translationPieces, ['one two', 'three four']);
+      matcher.run().forEach((_) {});
+      final made = Pack.open(matcher.build(id: 'x'));
+      expect(made.passageText(made.find('1').single), 'one two');
+      expect(made.passageText(made.find('2').single), 'three four');
+    });
+
     test('and texts that do not belong together are noticed', () {
       final other = pack(info('t', 'de', references: 'plain'), {
         for (var i = 0; i < 90; i++)
