@@ -156,10 +156,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **DID-02 · Logeion / Alpheios**. Check the two-column layout on physical tablets
       with system text enlargement. Run [usage profiles](../README.md#profiling-word-usage)
       on large Greek and Hebrew collections, recording device, peak memory and latency.
-    - **DID-05 · Metre**. Record [Latin benchmark](../README.md#checking-metre) results
-      and expand the sample beyond Vergil with independently annotated verse and prose.
-      Evaluate a Greek candidate on a larger held-out set before enabling suggestions.
-      The two Iliad references only check the evaluation path.
+    - **DID-05 · Metre**. Run the [marked and unmarked benchmarks](../README.md#checking-metre)
+      with Dart. Review the unresolved and false-positive cases. Reserve independent
+      lines for blind testing, including synizesis and Greek loans in Latin. The 21 Latin
+      and 17 Greek fixtures in the repository are for regression checks. Evaluate Greek
+      predictions on unseen lines before enabling automatic suggestions.
 
 26. **Medieval primary-source digitisation, incunabula and unedited theology** — see
     [MEDIEVAL_SOURCES.md](MEDIEVAL_SOURCES.md) for the dated licence/data audit,

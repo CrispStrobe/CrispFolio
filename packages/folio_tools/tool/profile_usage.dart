@@ -40,6 +40,8 @@ Future<void> main(List<String> args) async {
     final elapsed = timer.elapsedMicroseconds;
     books.add({
       'id': id,
+      'edition': ?book.info.edition,
+      'revision': ?book.info.revision,
       'tokens': book.tokenCount,
       'open_us': open,
       'count_us': elapsed,
@@ -56,6 +58,9 @@ Future<void> main(List<String> args) async {
       'warm_max_us': samples.last,
       'collocations_before': first.collocationsBefore.length,
       'collocations_after': first.collocationsAfter.length,
+      'os': Platform.operatingSystem,
+      'dart': Platform.version,
+      'peak_rss_bytes': ProcessInfo.maxRss,
       'rss_before': before,
       'rss_after': ProcessInfo.currentRss,
       'books': books,

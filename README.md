@@ -321,6 +321,7 @@ are flagged separately. Lemma mode skips a query without tags or with no tagged
 target in the expected passages. The review report lists partial coverage separately.
 It averages over evaluated cases and returns null for a mode with no observations.
 Its review list contains references, ranks and labels without exporting passage text.
+It preserves edition and revision when present and rejects conflicting labels or versions.
 
 ## Studying a word
 
@@ -341,20 +342,37 @@ From `packages/folio_tools`, run `dart run tool/profile_usage.dart wlc 0` or
 `dart run tool/profile_usage.dart sblgnt 0 lxx-swete`. Replace zero with the selected
 token's zero-based index. Append installed IDs of the same language to vary the corpus.
 The JSON includes first-call and seven warm timings in microseconds, neighbour counts,
-per-book lookup time, and process resident bytes before and after the run. Use a separate profiler to measure peak memory. A null count means that the requested layer is absent.
+per-book lookup time, OS, Dart version, available edition metadata and process memory.
+Peak RSS covers the whole process, including startup. A null count means that the
+requested layer is absent.
 
 ## Checking metre
 
-From `packages/folio_tools`, run `dart run tool/benchmark_metre.dart`. The Latin sample
-covers five lines of *Aeneid* 1 and three prose controls. The report scores all five
-variable feet together, tracks elided word positions from zero and lists accepted
-prose by zero-based index. The sample includes regression cases and is too small
-for an estimate of accuracy on new authors.
+Run from `packages/folio_tools` with no downloaded packs:
 
-Greek has a separate evaluator. Optionally pass a JSON file mapping `Il.1.1` and
-`Il.1.2` to five letters each (`D` for dactyl, `S` for spondee). The final foot is
-fixed. Missing predictions lower coverage. With no predictions the score is null.
-The reader keeps automatic Greek scansion disabled. See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer)
+```sh
+dart test test/benchmark_metre_test.dart
+dart run tool/benchmark_metre.dart
+```
+
+The Latin fixtures cover 21 hexameters from Vergil (*Aeneid* and *Eclogues*),
+Ovid (*Metamorphoses*) and Lucretius (*De rerum natura*), plus six prose controls.
+The report compares the same lines with and without marked vowel quantities. It
+lists results by work, unresolved lines, elided word positions (zero-based) and
+prose accepted as verse. These are regression examples, not held-out accuracy data.
+
+The Greek fixtures contain 17 manually divided lines from the *Iliad*, *Odyssey*
+and *Homeric Hymn to Hermes*. Dots separate metrical positions, bars separate
+feet and a slash marks a selected caesura. The tests reconstruct six feet from
+these divisions and check them against the five-letter keys. The sixth foot is
+fixed. *Iliad* 1.1 includes synizesis and 23.221 has five spondees before the close.
+
+To evaluate Greek predictions separately, pass a JSON file to the same command.
+Map reference IDs such as `Il.1.1`, `Od.1.2` and `Hymn.4.1` to five letters each
+(`D` for dactyl, `S` for spondee). The report lists coverage, errors per foot,
+incorrect references and accuracy on submitted lines. No submissions means null
+accuracy. The reader keeps automatic Greek scansion disabled. See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer),
+the [Dickinson metre handout](https://dcc.dickinson.edu/sites/default/files/The%20Dactylic%20Hexameter-%20Greek_0.pdf)
 and [Homer reading notes](https://jeffapierson.com/journal_tools/languages/78-classical-greek/21-readings.html).
 
 ## Assistants (MCP)

@@ -52,6 +52,15 @@ void main() {
       },
     );
 
+    test('eu distinguishes ordinary hiatus from particles and interjections', () {
+      for (final word in ['deum', 'meus', 'deus']) {
+        expect(scanLatinHexameter(word).syllables, hasLength(2), reason: word);
+      }
+      for (final word in ['ceu', 'heu', 'neu', 'seu', 'heus']) {
+        expect(scanLatinHexameter(word).syllables, hasLength(1), reason: word);
+      }
+    });
+
     test('qu is one consonant and initial consonantal i prevents elision', () {
       final aqua = scanLatinHexameter('ăqua');
       expect(aqua.syllables.first.byPosition, isFalse);

@@ -330,7 +330,16 @@ FootKind _classifyFoot(List<SyllableQuantity> qs, {required int footNumber}) {
 const _longVowels = {'ā', 'ē', 'ī', 'ō', 'ū', 'ȳ', 'Ā', 'Ē', 'Ī', 'Ō', 'Ū', 'Ȳ'};
 const _shortVowels = {'ă', 'ĕ', 'ĭ', 'ŏ', 'ŭ', 'Ă', 'Ĕ', 'Ĭ', 'Ŏ', 'Ŭ'};
 const _plainVowels = {'a', 'e', 'i', 'o', 'u', 'y', 'A', 'E', 'I', 'O', 'U', 'Y'};
-const _diphthongs = {'ae', 'oe', 'au', 'eu'};
+const _diphthongs = {'ae', 'oe', 'au'};
+
+// Ordinary Latin e + u is hiatus (deum, meus). Only a small group of
+// particles, interjections and loans normally has the diphthong.
+bool _joinedEu(String word, int offset) {
+  final lower = word.toLowerCase();
+  if (offset == 0) return lower.length == 2 || !_isVowelChar(lower[2]);
+  return const {'ceu', 'neu', 'seu', 'heu', 'heus', 'orpheus'}.contains(lower);
+}
+
 const _mutes = {'p', 't', 'c', 'b', 'd', 'g', 'f'};
 const _liquids = {'l', 'r'};
 
@@ -432,7 +441,8 @@ HexameterLineScan scanLatinHexameter(String line, {String ref = '', String langu
       var endPos = i + 1;
       if (!fixedLong && !fixedShort && i + 1 < chars.length) {
         final pair = '$curr$next';
-        if (_diphthongs.contains(pair) &&
+        final joined = _diphthongs.contains(pair) || (pair == 'eu' && _joinedEu(w, i));
+        if (joined &&
             !_longVowels.contains(chars[i + 1]) &&
             !_shortVowels.contains(chars[i + 1])) {
           nucleus = '${chars[i]}${chars[i + 1]}';

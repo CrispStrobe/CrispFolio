@@ -8,8 +8,19 @@ MODES = ("auto", "exact", "spelling", "lemma")
 
 def report(rows):
     runs = defaultdict(dict)
+    editions = {}
     for row in rows:
         case = tuple(row[k] for k in ("source", "query", "target"))
+        for side in ("source", "target"):
+            pack = row[side]
+            metadata = {k: row.get(f"{side}_{k}") for k in ("edition", "revision")}
+            if editions.setdefault(pack, metadata) != metadata:
+                raise ValueError(f"Inconsistent edition or revision for {pack}")
+        if runs[case]:
+            first = next(iter(runs[case].values()))
+            for field in ("expected_refs", "control_refs"):
+                if set(first[field]) != set(row[field]):
+                    raise ValueError(f"Inconsistent {field} for {case}")
         mode = row["mode"]
         if mode not in MODES or mode in runs[case]:
             raise ValueError(f"Unknown or duplicate mode {mode} for {case}")
@@ -49,7 +60,7 @@ def report(rows):
                             known_precision_at_10=hits/(10*tested) if tested else None,
                             recall_at_10=recall/tested if tested else None,
                             mrr_at_10=rr/tested if tested else None, control_hits=controls))
-    return {"summary": summary, "review": review}
+    return {"editions": editions, "summary": summary, "review": review}
 
 
 if __name__ == "__main__":

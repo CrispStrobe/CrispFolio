@@ -71,8 +71,12 @@ Iterable<Map<String, Object>> evaluate(
   for (final mode in ParallelMode.values) {
     final meta = {
       'source': source.info.id,
+      'source_edition': ?source.info.edition,
+      'source_revision': ?source.info.revision,
       'query': ref,
       'target': target.info.id,
+      'target_edition': ?target.info.edition,
+      'target_revision': ?target.info.revision,
       'gold': gold,
       'controls': negative,
       'mode': mode.name,

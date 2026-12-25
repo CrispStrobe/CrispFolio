@@ -4,6 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **DID-05**. Added annotated hexameters across four Latin works and three Greek
+  works. Tests cover metre, elision, two caesura types, synizesis, the spondaic
+  fifth foot and Greek annotation round trips. Latin now separates the vowels of
+  *deum* while preserving the diphthong in *seu*. The benchmark compares marked
+  and unmarked Latin, with a separate breakdown of Greek prediction errors.
+- **DID-01 and DID-02**. Reports carry edition metadata where available. Review
+  rejects inconsistent versions and labels. The word profiler records peak RSS.
+
 - **DID-01**. Added Acts, Romans and optional Augustine labels, passage-level lemma
   coverage checks, and a per-mode summary with a review list of candidate references.
 - **DID-02**. Dictionary columns account for enlarged text. Added viewport tests

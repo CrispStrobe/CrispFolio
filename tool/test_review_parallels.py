@@ -37,6 +37,14 @@ class ReviewTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 report(invalid)
 
+    def test_edition_provenance_and_label_drift(self):
+        rows = [dict(row, source_revision="abc", target_edition="Printed") for row in cases()]
+        self.assertEqual(report(rows)["editions"]["a"]["revision"], "abc")
+        self.assertEqual(report(rows)["editions"]["b"]["edition"], "Printed")
+        for change in (dict(source_revision="xyz"), dict(expected_refs=["C"])):
+            with self.assertRaises(ValueError):
+                report([*rows[:-1], dict(rows[-1], **change)])
+
     def test_checked_in_labels(self):
         root = Path(__file__).resolve().parents[1] / "packages/folio_tools/tool"
         for name, count in [("parallel_cases.tsv", 10), ("parallel_augustine.tsv", 2)]:
