@@ -61,7 +61,7 @@ class _LookupPageState extends State<LookupPage> {
     final shelf = ShelfScope.of(context);
     final answer = _isOnline
         ? runCommand(shelf, 'woerterbuch', {'word': word, 'dictionary': _dictionary})
-        : runCommand(shelf, 'define', {'word': word});
+        : runCommand(shelf, 'define', {'word': word, 'places': 'yes'});
     setState(() {
       _result = answer.then((r) => (r['entries'] as List).cast<Json>());
     });

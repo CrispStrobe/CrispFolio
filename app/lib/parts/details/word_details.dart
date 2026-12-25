@@ -41,6 +41,7 @@ class _WordDetailsState extends State<_WordDetails> {
           ((await runCommand(_shelf, 'define', {
                     'word': word,
                     'language': _pack.info.language,
+                    'places': 'yes',
                   }))['entries']
                   as List)
               .cast();

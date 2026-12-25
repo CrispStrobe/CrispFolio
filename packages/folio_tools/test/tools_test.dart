@@ -52,6 +52,36 @@ Future<Json> run(String name, Json arguments) =>
     commands.singleWhere((c) => c.name == name)(_library, arguments);
 
 void main() {
+  test('a dictionary names the places that it cites', () async {
+    final dictionary = PackBuilder(info('lex', 'grc', 'lexicon'))
+      ..passage('μῆνις')
+      ..token('μῆνις', after: '\n', layers: const {'lemma': 'μῆνις'})
+      ..token('wrath', after: '\n')
+      ..token(
+        'of gods, Il. 1.1',
+        after: '\n',
+        layers: {
+          placesLayer: writePlaces(const [(start: 9, end: 16, work: 'tlg0012.tlg001', ref: '1.1')]),
+        },
+      );
+    final library = MemoryLibrary([Pack.open(dictionary.build())]);
+    final define = commands.firstWhere((c) => c.name == 'define');
+    Future<Json> entry(Json a) async =>
+        ((await define(library, {'word': 'μηνις', ...a}))['entries'] as List).single as Json;
+    expect(await entry({}), isNot(contains('places')));
+    final found = await entry({'places': 'yes'});
+    final place = (found['places'] as List).single as Json;
+    expect(
+      (found['text'] as String).substring(place['start'] as int, place['end'] as int),
+      'Il. 1.1',
+    );
+    expect([place['work'], place['ref']], ['tlg0012.tlg001', '1.1']);
+    expect(
+      define.show(await define(library, {'word': 'μηνις', 'places': 'yes'})),
+      contains('Places: tlg0012.tlg001:1.1'),
+    );
+  });
+
   test('commands answer with edition and licence', () async {
     final read = await run('read', {'text': 'gnt', 'ref': 'Joh 1,1-2'});
     expect([for (final p in read['passages'] as List) (p as Json)['text']], ['Ἐν ἀρχῇ', 'οὗτος.']);

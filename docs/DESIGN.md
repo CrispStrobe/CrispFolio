@@ -32,7 +32,7 @@ are in English and indexed only folded. `refers`, `subject`, `frame` and `head` 
 numbers of other words of the text (`wordLayers`), `relation` says what a word is to its head.
 
 In dictionaries made from Wiktionary and the wordnets a token is a line, not a word, and
-lines are not folded. That halves their size.
+lines are not folded. That halves their size. `places` has the citations of such a line.
 
 ## Search
 
@@ -647,6 +647,29 @@ rather misses one than invents one.
 - Editions of one part of the Summa (`Prima Secundae`) have `90.4` for `I-II, q. 90, a. 4`.
 - The app works through a library in slices of a few milliseconds (`Slices`), opens one text
   after the other, and keeps only what it found.
+
+#### Places in dictionaries
+
+The dictionaries of Perseus give most citations an address, `tlg0012.tlg001:1:1`. The layer `places`
+of a line keeps where the citation stands, the work, and the place: `9+7=tlg0012.tlg001:1.1`. A work is
+not named again if it is the same. How a dictionary counts is settled when the pack is made, what a text
+has is settled when a reader taps:
+
+| Cited | Kept | Found as |
+|---|---|---|
+| `Il. 24.80, 83` | `24.80`, `24.83` | the second number has its book from the first |
+| `Cic. Tusc. 4, 14, 33` | `4.(14).33` | `4.33`, as sections are counted on from chapter to chapter |
+| `Cic. Phil. 2, 41` | `2.(41).104` | the first section that any citation gives for this chapter |
+| `Plin. 10, 48, 68, § 133` | `10.§133` | the mark for this section, or the last before it |
+| `Plaut. Aul. 2, 2, 43` | `2.2.#43` | the 43rd verse of the scene; parts of one verse are one |
+| `Arist. Metaph. 1022b32` | `5.1022b.32` | `1022b` |
+| `A. Ag. 107` | `107` | `1.107`, if no other song has this line |
+| `LXX Ps. 39(40).2` | `39.2` | `PSA.39.2` in a whole Septuagint |
+
+If nothing fits, the app says so and does not show a place nearby. To see whether the places are right, we
+looked for the first letters of the headword there, on up to 500 random citations for each of 24 works. They
+stand in 70 to 93 % of the places in most works, against 1 to 18 % of places drawn at random; what is missing is
+mostly other stems (ὁράω, εἶδον). Editions without the pages of Bekker have no places for Aristotle.
 
 ### Witnesses
 

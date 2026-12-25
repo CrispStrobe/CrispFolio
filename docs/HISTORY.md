@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Places in dictionaries open the text**: a tap on `Il. 1.1` in the complete Liddell-Scott-Jones or in Lewis
+  and Short shows the line and a translation from the library, or offers the text for download. Of 700,000
+  citations with an address in the files of Perseus, 9 of 10 belong to works that the collections have. The
+  packs keep them in the layer `places`; `folio define --places yes` lists them. Dictionaries count differently
+  from texts in places (Cicero, Pliny, Plautus, songs in tragedies, single numbers after a full citation), which
+  `PerseusPlaces` and `findCitedPlace` settle. Tried on 24 works: 97 to 100 % of the places are found where
+  the edition is complete and has the numbers by which it is cited. Details in [DESIGN](DESIGN.md).
 - **Arabic words read by a model are no longer all doubtful**: the share that the reader sees for
   `marks-arabic` and `marks-hebrew` is now how often such words were right, measured on texts that
   the models did not learn from. Before, 998 of 1,000 Arabic words were grey. The marks themselves do

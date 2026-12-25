@@ -166,6 +166,35 @@ Future<CatalogueEntry?> findEntry(String id) async {
   return null;
 }
 
+/// What there is to download of a [work] that a dictionary for words of [language]
+/// cites, `tlg0012.tlg001`: editions in this language first, then translations.
+Future<List<CatalogueEntry>> editionsOf(String work, String language) async {
+  final isNew = work.startsWith('tlg0031.');
+  if (isNew || work.startsWith('tlg0527.')) {
+    // Whole Bibles are of more use than single books.
+    final id = language == 'la'
+        ? 'vulgata'
+        : isNew
+        ? 'sblgnt'
+        : 'lxx-swete';
+    return [?await findEntry(id)];
+  }
+  final ids = work.startsWith('phi')
+      ? const ['perseus-latin']
+      : const ['perseus-greek', 'plato', 'first1k', 'glaux'];
+  final found = <(Work, Collection)>[
+    for (final c in collections)
+      if (ids.contains(c.id))
+        for (final w in await worksOf(c))
+          if (idHoldsWork(w.id, work)) (w, c),
+  ];
+  final (own, others) = (
+    found.where((f) => f.$1.language == language),
+    found.where((f) => f.$1.language != language),
+  );
+  return [for (final (w, c) in own.followedBy(others)) c.entry(w)];
+}
+
 /// The works that have all words of [query], or words that begin like them, in
 /// author, title, edition or id. Accents and capitals do not matter.
 Iterable<Work> worksWith(Iterable<Work> works, String query) {
