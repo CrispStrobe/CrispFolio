@@ -15,6 +15,7 @@ export 'src/documents.dart'
 export 'src/docx.dart';
 export 'src/collections.dart';
 export 'src/conllu.dart';
+export 'src/cross_references.dart';
 export 'src/diorisis.dart';
 export 'src/forms.dart';
 export 'src/gutenberg.dart';

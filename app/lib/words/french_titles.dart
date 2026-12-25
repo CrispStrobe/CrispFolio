@@ -92,6 +92,8 @@ const frenchTitles = {
       'Projet d’analyse textuelle de l’Ancien Testament hébreu, en français',
   'Preliminary and Interim Report: 4,515 places where the Hebrew text is in doubt':
       'Rapport préliminaire : 4\u202F515 passages où le texte hébreu est incertain',
+  'Cross-references of the Bible': 'Références croisées de la Bible',
+  '340,000 places that belong together, most from the Treasury of Scripture Knowledge, with the votes of readers': '340 000 passages liés, la plupart tirés du Treasury of Scripture Knowledge, avec les votes des lecteurs',
   'Parallel passages of the Bible': 'Passages parallèles de la Bible',
   'Parallel accounts and quotations in both Testaments, from Paratext':
       'Récits parallèles et citations dans les deux Testaments, depuis Paratext',

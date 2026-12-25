@@ -25,6 +25,7 @@ import 'save_file.dart';
 
 part 'details/citations.dart';
 part 'details/citing_articles.dart';
+part 'details/cross_references.dart';
 part 'details/passage_details.dart';
 part 'details/sentence.dart';
 part 'details/similar.dart';

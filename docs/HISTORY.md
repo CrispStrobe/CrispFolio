@@ -9,6 +9,11 @@ Completed plan items and lanes, newest first.
   passage and saving stay in view below the text. On a phone a missing scan takes one line. Models of
   several sizes that analyse the words of a language are one card with a menu (Latin had three), and
   long entries of a `ChoiceMenu` wrap.
+- **Cross-references of the Bible**: below a verse the app lists the places that belong to it, the best first by
+  the votes of readers, with their text: from the edition itself, or from another Bible where a New Testament
+  does not have what it quotes. 340,000 places from OpenBible.info, most of them from the Treasury of Scripture
+  Knowledge. They follow the count of the edition, so that Hebrew Psalm 51:3 has those of the English 51:1. The
+  command line has `folio crossrefs`, assistants `find_cross_references`.
 - **What dictionaries say about a passage**: below a passage the app lists the articles that cite it, with the
   words before the citation: at *Aen.* 4.545 `revello`, "to tear away, remove", and `Sidon`. The command line has
   `folio attested`, assistants `find_articles_citing`. A tap opens the article at the citation, which may be

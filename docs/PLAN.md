@@ -2,10 +2,8 @@
 
 Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
-**Taken** on 25 December 2026 by `claude/inspiring-keller-2jkkp9`, in this order (please pick something else):
+**Taken** on 25 December 2026 by `claude/inspiring-keller-2jkkp9` (please pick something else):
 
-- **Dictionaries as a commentary**: an article that is opened from a passage opens at the place that cites it.
-- **Treasury of Scripture Knowledge** (item 23): cross-references of a verse, from a source with a clear licence.
 - **Plato** (item 23): one row for each speaker's turn.
 
 1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
@@ -147,8 +145,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       - **Permissive transformer morphology & paradigms**: convert `grc_odycy_joint_trf` (MIT,
         store-safe) and `la_core_web_trf` (MIT, store-safe), plus Morpheus/greCy 3.8.2 lemmatisation
         and declension/conjugation paradigm tables.
-      - **SWORD / Bible Workshop**: Treasury of Scripture Knowledge (TSK, public domain) verse-level
-        cross-reference panel and reverse-interlinear export.
+      - **SWORD / Bible Workshop**: reverse-interlinear export.
       - **Quran Workshop**: Surah/Juz/revelation-order navigator, word-by-word Quranic root/lemma
         concordance, and permissive tafsir editions.
       - **Plato Reader**: one row per speaker turn (currently grouped by Stephanus section),

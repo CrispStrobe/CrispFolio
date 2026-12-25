@@ -16,6 +16,7 @@ enum AidKind {
   words('Dictionary forms'),
   names('Persons, places and peoples'),
   meanings('Meanings at each place'),
+  crossReferences('Cross-references'),
   translation('Printed translations'),
   machine('Machine translation'),
   search('Search by meaning');
@@ -129,6 +130,10 @@ List<Aid> aidsFor(
     if (nameModelFor(text) case final m? when fitsHere(m)) Aid._(AidKind.names, model: m),
     if (meaningsFor(text, readers: readers) case final entry?)
       Aid._(AidKind.meanings, entry: entry),
+    // The Quran is counted like a Bible, too.
+    if (text.references == 'bible' && !_quran(text))
+      for (final e in catalogue)
+        if (e.info().references == crossReferences) Aid._(AidKind.crossReferences, entry: e),
     if (text.references == 'bible')
       for (final reader in readers)
         if (reader != language)
