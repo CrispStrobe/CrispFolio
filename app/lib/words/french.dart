@@ -666,4 +666,16 @@ const french = {
   'Insert': 'Insérer',
   'Beta Code to Greek': 'Beta Code vers le grec',
   'Delete': 'Effacer',
+
+  // Translation backends, diplomatic edition expansion, and library quick-search
+  'Backend': 'Moteur de traduction',
+  'Expand edition': 'Développer l’édition',
+  'Expand': 'Développer',
+  'Derives a separate edition layer deterministically while keeping the diplomatic text unchanged.': 'Dérive de manière déterministe une couche d’édition distincte tout en conservant intact le texte diplomatique.',
+  'Abbreviations (TSV)': 'Abréviations (TSV)',
+  'Spelling map (TSV)': 'Table orthographique (TSV)',
+  '{0} words expanded into edition layer': '{0} mots développés dans la couche d’édition',
+  'Filter library or search sources': 'Filtrer la bibliothèque ou chercher des sources',
+  'Search inside all texts for "{0}"': 'Rechercher « {0} » dans tous les textes',
+  'Search collections for "{0}"': 'Rechercher « {0} » dans les collections',
 };

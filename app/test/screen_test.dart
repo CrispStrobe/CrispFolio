@@ -197,6 +197,39 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
     expect(find.text('langes s (ſ)'), findsOneWidget);
+  });
+
+  testWidgets('ScreenPage expands diplomatic text into an edition layer in-app', (tester) async {
+    final shelf = await shelfWith([
+      importPlain('ſcientia quæſtio ꝑfectio.', info('ms-raw', 'la', 'plain')),
+    ]);
+
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of ms-raw'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Check text'));
+    await tester.pumpAndSettle();
+    expect(find.text('Edition text'), findsNothing);
+    expect(find.text('ſcientia'), findsOneWidget);
+
+    await tester.tap(find.text('Expand edition'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Abbreviations (TSV)'),
+      'ꝑ\tper\tliteral\tbarred p',
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Expand'));
+    await tester.pumpAndSettle();
+
+    // Now switched to Edition text layer with all 3 issues resolved.
+    expect(find.text('Edition text'), findsOneWidget);
+    expect(find.text('No mechanical orthography issues found.'), findsOneWidget);
+    final updated = await shelf.open('ms-raw');
+    expect(updated.layerNames, contains(editionLayer));
+    expect(updated.layer(editionLayer)!.value(0), 'scientia');
+    expect(updated.layer(editionLayer)!.value(2), 'perfectio');
+    expect(updated.layer('text')!.value(0), 'ſcientia');
     expect(tester.takeException(), isNull);
   });
 }

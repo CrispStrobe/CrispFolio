@@ -38,14 +38,22 @@ part 'reader/body.dart';
 part 'reader/row.dart';
 part 'reader/view_bar.dart';
 
-/// Opens a text at [ref], or where the reader left it. [query] marks its
-/// matches in the text.
-Future<void> openReader(BuildContext context, String id, {String? ref, Query? query}) async {
+/// Opens a text at [ref], or where the reader left it. [compared] opens
+/// parallel editions alongside it; [query] marks its matches in the text.
+Future<void> openReader(
+  BuildContext context,
+  String id, {
+  List<String> compared = const [],
+  String? ref,
+  Query? query,
+}) async {
   final shelf = context.getInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
   await Navigator.of(context).push(
     MaterialPageRoute<void>(
-      settings: RouteSettings(name: readerRouteName(id, ref: ref)),
-      builder: (_) => ReaderPage(id: id, ref: ref, query: query),
+      settings: RouteSettings(
+        name: readerRouteName(id, compared: compared, ref: ref),
+      ),
+      builder: (_) => ReaderPage(id: id, compared: compared, ref: ref, query: query),
     ),
   );
   // The library shows the place that was reached.
@@ -53,9 +61,10 @@ Future<void> openReader(BuildContext context, String id, {String? ref, Query? qu
 }
 
 class ReaderPage extends StatefulWidget {
-  const ReaderPage({super.key, required this.id, this.ref, this.query});
+  const ReaderPage({super.key, required this.id, this.compared = const [], this.ref, this.query});
 
   final String id;
+  final List<String> compared;
   final String? ref;
   final Query? query;
 
@@ -77,7 +86,7 @@ class _ReaderPageState extends State<ReaderPage> {
   Widget build(BuildContext context) => FutureBuilder<Pack>(
     future: _pack,
     builder: (context, s) => s.hasData
-        ? _Reader(pack: s.data!, ref: widget.ref, query: widget.query)
+        ? _Reader(pack: s.data!, compared: widget.compared, ref: widget.ref, query: widget.query)
         : Scaffold(
             appBar: AppBar(),
             body: s.hasError

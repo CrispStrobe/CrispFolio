@@ -14,7 +14,12 @@ void main() {
     testWidgets('find a work in all collections, download it and open it ($size)', (tester) async {
       final shelf = await shelfWith([greek()]);
       await show(tester, shelf, size);
-      await tester.scrollUntilVisible(find.text('Find a work in the collections'), 200);
+      await tester.scrollUntilVisible(
+        find.text('Find a work in the collections'),
+        200,
+        // The field above the texts scrolls too.
+        scrollable: find.byType(Scrollable).first,
+      );
       await tester.tap(find.text('Find a work in the collections'));
       await tester.pumpAndSettle();
       expect(heading('Collections'), findsOneWidget);

@@ -1,9 +1,10 @@
 part of '../reader_page.dart';
 
 class _Reader extends StatefulWidget {
-  const _Reader({required this.pack, this.ref, this.query});
+  const _Reader({required this.pack, this.compared = const [], this.ref, this.query});
 
   final Pack pack;
+  final List<String> compared;
   final String? ref;
   final Query? query;
 
@@ -83,8 +84,18 @@ class _ReaderState extends State<_Reader> {
       query: widget.query,
     )..addListener(_onControllerChanged);
     if (controller.isMachine) _warn();
-    if (shelf.beside[controller.info.id] case final id?) {
+    if (widget.compared.isNotEmpty) {
+      unawaited(_openCompared(widget.compared));
+    } else if (shelf.beside[controller.info.id] case final id?) {
       unawaited(_showBeside(id, save: false));
+    }
+  }
+
+  Future<void> _openCompared(List<String> ids) async {
+    await _controller!.compareWith(ids, roomy: _roomy);
+    if (!mounted) return;
+    if (_controller!.beside case final other?) {
+      await _handleBesideOutcome(BesideShown(other, isMachine: Shelf.isMachine(other.info.id)));
     }
   }
 
@@ -151,10 +162,14 @@ class _ReaderState extends State<_Reader> {
   }
 
   void _syncRouteUrl() {
-    final ref = _pack.refs[_controller!.current.value];
+    final controller = _controller!;
+    final ref = _pack.refs[controller.current.value];
+    final compared = _view == ReadingView.text
+        ? const <String>[]
+        : [for (final p in controller.compared) p.info.id];
     unawaited(
       SystemNavigator.routeInformationUpdated(
-        uri: Uri.parse(readerRouteName(_info.id, ref: ref)),
+        uri: Uri.parse(readerRouteName(_info.id, compared: compared, ref: ref)),
         replace: true,
       ),
     );
@@ -183,9 +198,11 @@ class _ReaderState extends State<_Reader> {
     switch (outcome) {
       case BesideCleared():
         if (_scroll.hasClients) _scroll.jumpTo(0);
+        _syncRouteUrl();
       case BesideShown(:final pack, :final isMachine):
         if (isMachine) _warn();
         if (_scroll.hasClients) _scroll.jumpTo(0);
+        _syncRouteUrl();
         // More may be translated into a machine's work at any time.
         if (!isMachine) unawaited(_linkAlone(pack));
       case BesideNeedsMatching(:final other):
@@ -203,7 +220,10 @@ class _ReaderState extends State<_Reader> {
       if (!mounted || _controller!.beside == null) return;
     }
     await _controller!.setView(view);
-    if (mounted && _scroll.hasClients) _scroll.jumpTo(0);
+    if (mounted) {
+      if (_scroll.hasClients) _scroll.jumpTo(0);
+      _syncRouteUrl();
+    }
   }
 
   List<PackInfo> get _others => _controller!.others;
@@ -546,6 +566,12 @@ class _ReaderState extends State<_Reader> {
                     tooltip: tr('Folio scan'),
                     icon: Icon((_showScan ?? _wide) ? Icons.image : Icons.image_outlined),
                     onPressed: () => setState(() => _showScan = !(_showScan ?? _wide)),
+                  ),
+                if (!Shelf.isMachine(_info.id))
+                  IconButton(
+                    tooltip: tr('Machine translation'),
+                    icon: const Icon(Icons.translate),
+                    onPressed: _translate,
                   ),
                 IconButton(
                   tooltip: tr('Technical metadata'),

@@ -4,6 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **On-device WMT21 & M2M-100 translation, backend picker, multi-column Bible URLs, in-app edition expander, and library quick-search**:
+  wired optional `source` language forwarding through `Translator.translate` (`folio_translate`,
+  `NativeTranslator` `m2m100` backend, and `translatePassages` in `folio_tools`) and registered
+  `wmt21-en-x` (`WMT21 dense-24-wide en→x`, MIT), `wmt21-x-en` (`WMT21 dense-24-wide x→en`, MIT),
+  and `m2m100` (`M2M-100 418M`, MIT) GGUF models; added a `Backend` selector dropdown with
+  installed/size status and `(i)` `showModelAbout` metadata in `TranslatePage` plus a 1-tap
+  `Machine translation` action in `ReaderPage`'s `AppBar`; extended `ReadRoute` / `readerRouteName`
+  with comma-separated multi-column deep links (`/read/luther,vulgata,sblgnt/GEN.1.1`) synced live
+  with open parallel Bible columns; added an in-app deterministic `Expand edition` dialog (`FH-3a`,
+  long-s, ligatures, vocalic V, TSV abbreviations and spelling map) in `ScreenPage`; added a
+  quick-search filter bar to `LibraryPage` with 1-tap jumps to full-text search and pre-filled
+  `CollectionsPage`; updated EN/DE/FR i18n and unit/widget tests.
 - **The Plato Reader corpus and parity features**: mirrored 36 Burnet Greek works (CC0),
   36 public-domain Loeb English translations (Perseus TEI, CC BY-SA 4.0) and Jowett's
   edition for 12 works, 84 variants at 13.1 MB, with row-level Stephanus section citations

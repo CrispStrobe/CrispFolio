@@ -281,6 +281,32 @@ const List<LocalModel> allModels = [
 /// Models for translation, the better ones for a pair of languages first.
 const models = [
   TranslationModel(
+    id: 'wmt21-en-x',
+    title: 'WMT21 dense-24-wide en→x (Q4_K, 7 languages, native)',
+    megabytes: 2543,
+    from: {'en'},
+    to: {'de': 'de', 'cs': 'cs', 'ha': 'ha', 'is': 'is', 'ja': 'ja', 'ru': 'ru', 'zh': 'zh'},
+    licence: 'MIT',
+    credit: 'WMT21 dense-24-wide-en-x by Meta AI, MIT, converted by cstr',
+    address:
+        'https://huggingface.co/cstr/wmt21-dense-24-wide-en-x-GGUF/resolve/main/'
+        'wmt21-dense-24-wide-en-x-q4_k.gguf',
+    native: 'm2m100',
+  ),
+  TranslationModel(
+    id: 'wmt21-x-en',
+    title: 'WMT21 dense-24-wide x→en (Q4_K, 7 languages, native)',
+    megabytes: 2543,
+    from: {'de', 'cs', 'ha', 'is', 'ja', 'ru', 'zh'},
+    to: {'en': 'en'},
+    licence: 'MIT',
+    credit: 'WMT21 dense-24-wide-x-en by Meta AI, MIT, converted by cstr',
+    address:
+        'https://huggingface.co/cstr/wmt21-dense-24-wide-x-en-GGUF/resolve/main/'
+        'wmt21-dense-24-wide-x-en-q4_k.gguf',
+    native: 'm2m100',
+  ),
+  TranslationModel(
     id: 'madlad',
     title: 'MADLAD-400-3B-MT (Q4_K, ~400 languages, native)',
     megabytes: 2037,
@@ -294,6 +320,24 @@ const models = [
     address:
         'https://huggingface.co/cstr/madlad400-3b-mt-GGUF/resolve/main/madlad400-3b-mt-q4_k.gguf',
     native: 'madlad',
+  ),
+  TranslationModel(
+    id: 'm2m100',
+    title: 'M2M-100 418M (Q8_0, 100 languages, native)',
+    megabytes: 502,
+    from: {
+      'de', 'en', 'nl', 'fr', 'es', 'it', 'pt', 'pl', 'ru', 'tr', 'ar', 'fa', 'he', 'el', //
+      'cs', 'ja', 'zh', 'id', 'ur', 'uk', 'sv', 'da', 'no', 'fi', 'hu', 'ro', 'bg', 'hr', //
+      'sr', 'sk', 'sl', 'ca', 'is', 'ga', 'cy', 'hy', 'ka', 'hi', 'ko', 'vi', 'th', 'yi',
+    },
+    to: {
+      'de': 'de', 'en': 'en', 'nl': 'nl', 'fr': 'fr', 'es': 'es', 'it': 'it', 'pt': 'pt', //
+      'pl': 'pl', 'ru': 'ru', 'tr': 'tr', 'ar': 'ar', 'fa': 'fa', 'id': 'id', 'ur': 'ur',
+    },
+    licence: 'MIT',
+    credit: 'M2M-100 418M by Meta AI, MIT, converted by cstr',
+    address: 'https://huggingface.co/cstr/m2m100-418m-GGUF/resolve/main/m2m100-418m-q8_0.gguf',
+    native: 'm2m100',
   ),
   TranslationModel(
     id: 'arabic-german',

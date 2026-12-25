@@ -8,7 +8,7 @@ import 'meaning.dart';
 abstract interface class Translator {
   /// Translates [sentences] one after the other. Each gives its translation
   /// and, if the engine knows them, the links between the words.
-  Stream<Rendering> translate(List<String> sentences, {String? target});
+  Stream<Rendering> translate(List<String> sentences, {String? source, String? target});
 }
 
 /// An engine that holds memory outside of Dart until it is closed.
@@ -27,7 +27,7 @@ class DartTranslator implements Translator {
   final int beams;
 
   @override
-  Stream<Rendering> translate(List<String> sentences, {String? target}) async* {
+  Stream<Rendering> translate(List<String> sentences, {String? source, String? target}) async* {
     final breath = _Breath();
     for (final sentence in sentences) {
       for (final step in model.translate(sentence, target: target, beams: beams)) {

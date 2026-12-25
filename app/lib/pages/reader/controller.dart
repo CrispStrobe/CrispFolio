@@ -286,6 +286,30 @@ class ReaderController extends ChangeNotifier {
     return BesideShown(other, isMachine: Shelf.isMachine(other.info.id));
   }
 
+  /// Puts the texts with [ids] beside this one, as a link asks for: one in any
+  /// view that shows two, and several books of the Bible in columns. Those that
+  /// are not installed or have none of the passages are left out.
+  Future<void> compareWith(Iterable<String> ids, {required bool roomy}) async {
+    final others = <Pack>[];
+    for (final id in ids) {
+      if (id == info.id || !shelf.has(id)) continue;
+      final other = await shelf.open(id);
+      if (dividedAlike(_pack, other)) others.add(other);
+    }
+    if (others.isEmpty) return;
+    if (others.length > 1 && info.references == 'bible') {
+      shelf.views[info.id] = ReadingView.columns;
+    } else if (viewFor(roomy: roomy) == ReadingView.text) {
+      shelf.views.remove(info.id);
+    }
+    _anchor = current.value;
+    _beside = others.first;
+    _extraColumns
+      ..clear()
+      ..addAll(info.references == 'bible' ? others.skip(1) : const []);
+    notifyListeners();
+  }
+
   /// Toggles [id] in or out of multi-column Bible comparison (like
   /// die-bibel.de parallel columns: e.g. Luther + Vulgate + Greek NT).
   Future<BesideOutcome> toggleBibleColumn(String id, {required bool roomy}) async {

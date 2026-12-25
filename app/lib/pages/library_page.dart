@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
@@ -15,26 +17,62 @@ import 'export_page.dart';
 import 'import_page.dart';
 import 'marks_page.dart';
 import 'reader_page.dart';
+import 'search_all_page.dart';
 
-class LibraryPage extends StatelessWidget {
+class LibraryPage extends StatefulWidget {
   const LibraryPage({super.key});
+
+  @override
+  State<LibraryPage> createState() => _LibraryPageState();
+}
+
+class _LibraryPageState extends State<LibraryPage> {
+  final _field = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _field.dispose();
+    super.dispose();
+  }
+
+  static bool _matches(PackInfo info, String query) {
+    final q = query.trim();
+    if (q.isEmpty) return true;
+    final sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
+    String plain(String s) => ' ${fold(s, 'la').replaceAll(sign, ' ')}';
+    final words = [
+      for (final w in plain(q).split(' '))
+        if (w.isNotEmpty) ' $w',
+    ];
+    final hay = plain(
+      '${info.author ?? ''} ${info.title} ${info.edition ?? ''} ${info.id} ${info.language}',
+    );
+    return words.every(hay.contains);
+  }
 
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
-    final texts = [
+    final q = _query.trim();
+    final allTexts = [
       for (final i in shelf.items)
         if (const {'bible', 'plain'}.contains(i.info.references)) i,
     ];
+    final texts = [
+      for (final i in allTexts)
+        if (_matches(i.info, q)) i,
+    ];
     final aids = [
       for (final i in shelf.items)
-        if (!texts.contains(i)) i,
+        if (!allTexts.contains(i) && _matches(i.info, q)) i,
     ];
     final offered = [
       for (final e in catalogue)
         if (!shelf.has(e.info().id) &&
             (!storeBuild || e.info().licence.storeSafe) &&
-            {shelf.activeLanguage, 'de', 'en', ...shelf.readers}.contains(explainsIn(e.info())))
+            {shelf.activeLanguage, 'de', 'en', ...shelf.readers}.contains(explainsIn(e.info())) &&
+            _matches(e.info(), q))
           e,
     ];
     void openFiles() =>
@@ -58,7 +96,56 @@ class LibraryPage extends StatelessWidget {
         const SizedBox(width: 8),
       ],
       children: [
-        if (texts.isEmpty)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: TextField(
+            controller: _field,
+            onChanged: (v) => setState(() => _query = v),
+            textInputAction: TextInputAction.search,
+            decoration: InputDecoration(
+              labelText: tr('Filter library or search sources'),
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: q.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: tr('Clear'),
+                      icon: const Icon(Icons.close),
+                      onPressed: () {
+                        _field.clear();
+                        setState(() => _query = '');
+                      },
+                    ),
+            ),
+          ),
+        ),
+        if (q.isNotEmpty) ...[
+          if (allTexts.isNotEmpty)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.manage_search),
+              title: Text(tr('Search inside all texts for "{0}"', [q])),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                final route = MaterialPageRoute<void>(
+                  builder: (_) => SearchAllPage(initialQuery: q),
+                );
+                unawaited(Navigator.of(context).push(route));
+              },
+            ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.travel_explore),
+            title: Text(tr('Search collections for "{0}"', [q])),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              final route = MaterialPageRoute<void>(
+                builder: (_) => CollectionsPage(initialQuery: q),
+              );
+              unawaited(Navigator.of(context).push(route));
+            },
+          ),
+        ],
+        if (allTexts.isEmpty && q.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: Row(
@@ -95,11 +182,10 @@ class LibraryPage extends StatelessWidget {
             ),
           ),
         for (final i in texts) _TextTile(i),
-        if (shelf.marks.isNotEmpty) const MarksTile(),
+        if (q.isEmpty && shelf.marks.isNotEmpty) const MarksTile(),
         if (aids.isNotEmpty) SectionTitle(tr('Dictionaries and notes')),
         for (final i in aids) _AidTile(i.info),
-        SectionTitle(tr('Collections')),
-        const CollectionsTile(),
+        if (q.isEmpty) ...[SectionTitle(tr('Collections')), const CollectionsTile()],
         for (final (title, aids) in [
           (tr('Texts to download'), false),
           (tr('Dictionaries and notes to download'), true),

@@ -89,10 +89,13 @@ const _catalogueFilterId = ':catalogue';
 /// Scholarly source browser and search across the catalogue and all collections,
 /// with compact 1-row Collection, Language, and Licence dropdown filters.
 class CollectionsPage extends StatefulWidget {
-  const CollectionsPage({super.key, this.collection});
+  const CollectionsPage({super.key, this.collection, this.initialQuery});
 
   /// Null for all sources (catalogue + collections).
   final Collection? collection;
+
+  /// Optional search query pre-filled from the library quick-search bar.
+  final String? initialQuery;
 
   @override
   State<CollectionsPage> createState() => _CollectionsPageState();
@@ -102,9 +105,9 @@ typedef _Listed = List<(Collection, List<Work>)>;
 
 class _CollectionsPageState extends State<CollectionsPage> {
   late final Future<_Listed> _all = _load();
-  final _field = TextEditingController();
+  late final _field = TextEditingController(text: widget.initialQuery ?? '');
   Timer? _pause;
-  String _query = '';
+  late String _query = widget.initialQuery ?? '';
   String? _collectionId;
   String? _language;
   _LicenceFilter _licence = _LicenceFilter.all;

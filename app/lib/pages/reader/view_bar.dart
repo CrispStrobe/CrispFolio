@@ -189,6 +189,8 @@ class _ViewBar extends StatelessWidget {
         : '${activeCompared.first.info.shownTitle} +${activeCompared.length - 1}';
 
     return Container(
+      width: double.infinity,
+      alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: theme.dividerTheme.color!)),

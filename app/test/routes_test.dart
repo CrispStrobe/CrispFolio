@@ -1,6 +1,8 @@
+import 'package:crispfolio/data/reading_view.dart';
 import 'package:crispfolio/data/routes.dart';
 import 'package:crispfolio/main.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -48,6 +50,17 @@ void main() {
     expect(tabRouteName(0), '/');
     expect(tabRouteName(1, query: 'λογος'), '/search?q=%CE%BB%CE%BF%CE%B3%CE%BF%CF%82');
     expect(readerRouteName('sblgnt', ref: 'Joh 1,1'), '/read/sblgnt/Joh%201%2C1');
+    expect(
+      readerRouteName('luther', compared: ['vulgata', 'sblgnt'], ref: 'GEN.1.1'),
+      '/read/luther,vulgata,sblgnt/GEN.1.1',
+    );
+    expect(
+      parseFolioRoute('/read/luther,vulgata,sblgnt/GEN.1.1'),
+      isA<ReadRoute>()
+          .having((r) => r.id, 'id', 'luther')
+          .having((r) => r.compared, 'compared', ['vulgata', 'sblgnt'])
+          .having((r) => r.ref, 'ref', 'GEN.1.1'),
+    );
   });
 
   testWidgets('deep link to /read/<id>/<ref> opens passage and backs to HomePage', (tester) async {
@@ -78,5 +91,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.widget<NavigationRail>(find.byType(NavigationRail)).selectedIndex, 1);
     expect(find.textContaining('λόγος', findRichText: true), findsWidgets);
+  });
+
+  testWidgets('multi-column Bible deep link /read/a,b,c/REF opens parallel columns', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      greek(),
+      importVerseLines('In principio erat verbum', 'JHN 1:1', info('vul', 'la', 'bible')),
+      importVerseLines('Im Anfang war das Wort', 'JHN 1:1', info('lut', 'de', 'bible')),
+    ]);
+    // The link wins over how the text was read the last time.
+    shelf.views['lut'] = ReadingView.text;
+    tester.view
+      ..physicalSize = desktop
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: '/read/lut,vul,gnt/JHN.1.1'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Im Anfang', findRichText: true), findsWidgets);
+    expect(find.textContaining('In principio', findRichText: true), findsWidgets);
+    expect(find.textContaining('ἀρχῇ', findRichText: true), findsWidgets);
+    expect(tester.takeException(), isNull);
   });
 }
