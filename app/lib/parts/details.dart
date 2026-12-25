@@ -1,11 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
-    show manuscriptBooks, manuscriptDocId, manuscriptsAddress, noteOf;
+    show Collection, collectionsOf, manuscriptBooks, manuscriptDocId, manuscriptsAddress, noteOf;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../data/arabic_letters.dart';
+import '../data/arabic_letters.dart' show isArabic;
 import '../data/mark.dart';
 import '../data/shelf.dart';
 import '../pages/lookup_page.dart';

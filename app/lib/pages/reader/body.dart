@@ -164,9 +164,7 @@ class _ReaderState extends State<_Reader> {
   void _syncRouteUrl() {
     final controller = _controller!;
     final ref = _pack.refs[controller.current.value];
-    final compared = _view == ReadingView.text
-        ? const <String>[]
-        : [for (final p in controller.compared) p.info.id];
+    final compared = [for (final p in controller.comparedIn(_view)) p.info.id];
     unawaited(
       SystemNavigator.routeInformationUpdated(
         uri: Uri.parse(readerRouteName(_info.id, compared: compared, ref: ref)),

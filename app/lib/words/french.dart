@@ -495,6 +495,8 @@ const french = {
   'Analyses recorded for this form': 'Analyses attestées pour cette forme',
   'Most frequent before': 'Mots précédents les plus fréquents',
   'Most frequent after': 'Mots suivants les plus fréquents',
+  'Most distinctive before': 'Mots précédents les plus caractéristiques',
+  'Most distinctive after': 'Mots suivants les plus caractéristiques',
   'Dictionary form': 'Forme de dictionnaire',
   'Automatic matching': 'Automatique',
   'Exact tokens': 'Formes exactes',

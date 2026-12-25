@@ -8,6 +8,20 @@ Completed plan items and lanes, newest first.
   words before the citation: at *Aen.* 4.545 `revello`, "to tear away, remove", and `Sidon`. The command line has
   `folio attested`, assistants `find_articles_citing`. Finding the marks of a text is quicker for it, too: all
   4,230 places in the *History of Animals* take 0.3 seconds instead of 4.5.
+- **DID-02 collocations, named collection filter, and phrase/UI audit fixes**: added
+  background-frequency collocation scoring (`WordUsage.collocationsBefore` / `collocationsAfter`
+  with `Frequency` / `Distinctiveness` toggle in `WordDetails`) and named collection filtering
+  (`collectionsOf` / `collectionOf` in `folio_import`, collection filter chips for installed-text
+  counts in `WordDetails`, with EN/DE/FR labels); fixed `PhraseStatistics` stopping n-gram
+  counting early when a two-text comparison yields no surprising 2-grams despite surprising
+  3–5-grams; replaced the uncancellable `Future.delayed` in `PhrasesPage` with a cancellable
+  `Timer`, switched corpus/comparison pack loading to `openTransient`, and wired
+  `ArabicTyping.finish` on submit; added Enter-to-insert on the Beta Code field in
+  `ScriptKeysButton`; synced reader route URLs with `controller.comparedIn(_view)`; fixed
+  `tool/test_mirror_assets_to_hf.py` root `unittest` import path and ignored `__pycache__/`;
+  repaired `03173e1` regressions (missing `isArabic` import in `details.dart`, root `folio_tools`
+  `dev_dependency` for `tool/benchmark_aligners.dart`, `CollectionsPage` filter bar wrapping so
+  `Reset` never clips off-screen, and message-file formatting); and added unit and widget tests.
 - **Crisp Diacritics OpenType fonts & complete reader Display/Options menu**:
   integrated `CrispStrobe/crisp-diacritics` fonts for all three classical scripts (all SIL OFL 1.1 /
   MIT, store-safe): `Niqqud Noto` for Hebrew & Aramaic (with OpenType stylistic sets `ss01`

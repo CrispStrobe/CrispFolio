@@ -475,10 +475,13 @@ class _Usage extends StatefulWidget {
 
 class _UsageState extends State<_Usage> {
   bool _open = false;
+  bool _distinctive = false;
   late final _usage = WordUsage(widget.pack, widget.token);
   int _run = 0;
   bool _busy = false;
   String? _summary;
+  String? _collectionId;
+  Map<String, Collection>? _collections;
 
   void _stop() {
     _run++;
@@ -486,18 +489,44 @@ class _UsageState extends State<_Usage> {
     _summary = null;
   }
 
-  Future<void> _countTexts() async {
-    final shelf = ShelfScope.of(context);
-    final pack = widget.pack;
-    final language = pack.info.language.split('-').first;
-    final byLemma = _usage.lemmaCount != null;
-    final value = pack.layer(byLemma ? 'lemma' : 'text')!.value(widget.token);
-    final ids = [
+  List<PackInfo> _languageTexts(Shelf shelf) {
+    final language = widget.pack.info.language.split('-').first;
+    return [
       for (final p in shelf.packs)
         if ((p.references == 'plain' || p.references == 'bible') &&
             p.language.split('-').first == language)
-          p.id,
+          p,
     ];
+  }
+
+  Future<void> _loadCollections() async {
+    if (_collections != null) return;
+    final shelf = ShelfScope.of(context);
+    final found = await collectionsOf(_languageTexts(shelf));
+    if (!mounted) return;
+    setState(() {
+      _collections = found;
+      if (_collectionId != null && !found.values.any((c) => c.id == _collectionId)) {
+        _collectionId = null;
+      }
+    });
+  }
+
+  Future<void> _countTexts() async {
+    final shelf = ShelfScope.of(context);
+    final pack = widget.pack;
+    final byLemma = _usage.lemmaCount != null;
+    final value = pack.layer(byLemma ? 'lemma' : 'text')!.value(widget.token);
+    final texts = _languageTexts(shelf);
+    final map = _collections ?? await collectionsOf(texts);
+    if (!mounted) return;
+    _collections ??= map;
+    final filter = _collectionId;
+    final ids = [
+      for (final p in texts)
+        if (filter == null || map[p.id]?.id == filter) p.id,
+    ];
+    final collection = filter == null ? null : map.values.where((c) => c.id == filter).firstOrNull;
     final run = ++_run;
     setState(() {
       _busy = true;
@@ -517,7 +546,7 @@ class _UsageState extends State<_Usage> {
       }
       if (!mounted || run != _run) return;
       final label = byLemma ? tr('Dictionary form') : tr('This token form');
-      final scope = tr('Texts counted');
+      final scope = collection == null ? tr('Texts counted') : trMessage(collection.title);
       setState(() => _summary = '$label · $value × $total · $scope $covered/${ids.length}');
     } catch (error) {
       if (mounted && run == _run) setState(() => _summary = explain(error));
@@ -530,6 +559,16 @@ class _UsageState extends State<_Usage> {
   Widget build(BuildContext context) {
     final pack = widget.pack;
     final style = Theme.of(context).textTheme.bodySmall;
+    final namedCollections = <String, Collection>{};
+    if (_collections case final map?) {
+      for (final c in map.values) {
+        namedCollections.putIfAbsent(c.id, () => c);
+      }
+    }
+    final hasCollocations =
+        _usage.collocationsBefore.isNotEmpty || _usage.collocationsAfter.isNotEmpty;
+    final useDistinctive = _distinctive && hasCollocations;
+
     Widget example(String text, int count, int token) {
       final ref = pack.refs[pack.passageOf(token)];
       return TextButton(
@@ -539,6 +578,18 @@ class _UsageState extends State<_Usage> {
     }
 
     Widget neighbours(String title, List<UsageExample<String>> items) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: style),
+        Wrap(
+          children: [
+            for (final item in items.take(5)) example(item.value, item.count, item.example),
+          ],
+        ),
+      ],
+    );
+
+    Widget collocations(String title, List<Collocation> items) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(title, style: style),
@@ -560,16 +611,50 @@ class _UsageState extends State<_Usage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextButton.icon(
-          onPressed: () => setState(() {
-            _open = !_open;
-            if (!_open) _stop();
-          }),
+          onPressed: () {
+            setState(() {
+              _open = !_open;
+              if (!_open) _stop();
+            });
+            if (_open) _loadCollections();
+          },
           icon: Icon(_open ? Icons.expand_less : Icons.expand_more),
           label: Text(tr('Usage in this edition')),
         ),
         if (_open) ...[
           Text('${tr('This token form')} × ${_usage.count}'),
           if (_usage.lemmaCount case final count?) Text('${tr('Dictionary form')} × $count'),
+          if (namedCollections.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  ChoiceChip(
+                    label: Text(tr('All')),
+                    selected: _collectionId == null,
+                    onSelected: _busy
+                        ? null
+                        : (_) => setState(() {
+                            _collectionId = null;
+                            _summary = null;
+                          }),
+                  ),
+                  for (final c in namedCollections.values)
+                    ChoiceChip(
+                      label: Text(trMessage(c.title)),
+                      selected: _collectionId == c.id,
+                      onSelected: _busy
+                          ? null
+                          : (_) => setState(() {
+                              _collectionId = c.id;
+                              _summary = null;
+                            }),
+                    ),
+                ],
+              ),
+            ),
           TextButton(
             onPressed: _busy ? () => setState(_stop) : _countTexts,
             child: Text(_busy ? tr('Stop counting') : tr('Count in installed texts')),
@@ -580,8 +665,35 @@ class _UsageState extends State<_Usage> {
             Text(tr('Analyses recorded for this form'), style: style),
             for (final r in _usage.readings) example(analysis(r.value), r.count, r.example),
           ],
-          if (_usage.before.isNotEmpty) neighbours(tr('Most frequent before'), _usage.before),
-          if (_usage.after.isNotEmpty) neighbours(tr('Most frequent after'), _usage.after),
+          if (hasCollocations)
+            Padding(
+              padding: const EdgeInsets.only(top: 6, bottom: 4),
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  ChoiceChip(
+                    label: Text(tr('Frequency')),
+                    selected: !useDistinctive,
+                    onSelected: (_) => setState(() => _distinctive = false),
+                  ),
+                  ChoiceChip(
+                    label: Text(tr('Distinctiveness')),
+                    selected: useDistinctive,
+                    onSelected: (_) => setState(() => _distinctive = true),
+                  ),
+                ],
+              ),
+            ),
+          if (useDistinctive) ...[
+            if (_usage.collocationsBefore.isNotEmpty)
+              collocations(tr('Most distinctive before'), _usage.collocationsBefore),
+            if (_usage.collocationsAfter.isNotEmpty)
+              collocations(tr('Most distinctive after'), _usage.collocationsAfter),
+          ] else ...[
+            if (_usage.before.isNotEmpty) neighbours(tr('Most frequent before'), _usage.before),
+            if (_usage.after.isNotEmpty) neighbours(tr('Most frequent after'), _usage.after),
+          ],
         ],
       ],
     );
