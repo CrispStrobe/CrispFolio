@@ -38,9 +38,8 @@ class CatalogueEntry {
 
   /// A pack made beforehand, because its sources are too large for phones and
   /// browsers. `folio_tools/tool/dictionaries.dart` makes them.
-  CatalogueEntry.made(this.megabytes, this.info, {this.madeAt = ourSite})
+  CatalogueEntry.made(this.megabytes, this.info, {this.madeAt = ourSite, this._ticket})
     : _build = null,
-      _ticket = null,
       alsoMade = true,
       closedToBrowsers = false;
 

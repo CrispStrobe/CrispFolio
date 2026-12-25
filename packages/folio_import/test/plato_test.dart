@@ -36,12 +36,37 @@ void main() {
     expect(() => importPlato('[{"ref":"1a"}]', info), throwsFormatException);
   });
 
+  test('Schleiermacher is a finished pack beside the Greek', () async {
+    final plato = collections.singleWhere((c) => c.id == 'plato');
+    final works = [
+      for (final w in await worksOf(plato))
+        if (w.place.startsWith('pack:')) w,
+    ];
+    expect(works, hasLength(30));
+    final entry = plato.entry(works.firstWhere((w) => w.title == 'Menon'));
+    expect(entry.canBuild, isFalse);
+    expect(
+      '${entry.made}',
+      matches(
+        r'^https://huggingface\.co/datasets/cstr/crispfolio-sources/resolve/[0-9a-f]{40}/packs/'
+        r'tlg0059\.tlg024\.schleiermacher-deu\.folio\.gz$',
+      ),
+    );
+    final info = entry.info();
+    expect(info.source, 'https://archive.org/details/platonswerke21plat');
+    expect(info.licence.id, 'LicenseRef-Public-Domain');
+    expect(info.notes.single, contains('not proofread'));
+    // A worker finds the same entry again.
+    expect(entryOf(entry.ticket).made, entry.made);
+    expect((await findEntry(info.id))?.made, entry.made);
+  });
+
   test(
     'Plato works populate group and description without colliding with Bible book columns',
     () async {
       final plato = collections.singleWhere((c) => c.id == 'plato');
       final works = await worksOf(plato);
-      expect(works, hasLength(84));
+      expect(works, hasLength(114));
       final euthyphro = works.firstWhere((w) => w.id == 'tlg0059.tlg001.plato-grc');
       expect(euthyphro.book, isNull);
       expect(euthyphro.numbering, isNull);
