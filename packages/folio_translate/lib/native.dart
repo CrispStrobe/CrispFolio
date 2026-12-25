@@ -3,6 +3,7 @@
 library;
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
@@ -494,5 +495,339 @@ class NativeEncoder implements Encoder, Closeable {
         ];
       }),
     );
+  }
+}
+
+/// Segments and diplomatically transcribes manuscript folio images using
+/// CrispEmbed's Kraken BLLA segmenter (`crispembed_blla_*`) and Kraken
+/// PP-OCRv6 recognizer (`ppocrv6_ocr_*`) inside one persistent worker isolate.
+class NativeHtrEngine implements HtrEngine, Closeable {
+  NativeHtrEngine(
+    this.library, {
+    required this.segmenterModel,
+    required this.recognizerModel,
+    this.threads = 4,
+    this.idle = _idle,
+  });
+
+  /// Path to `libfolio_crispembed` / `libcrispembed`.
+  final String library;
+
+  /// Path to the Kraken BLLA GGUF (`arch="kraken_blla"`).
+  final String segmenterModel;
+
+  /// Path to the Kraken PP-OCRv6 GGUF (`arch="ppocrv6"`).
+  final String recognizerModel;
+
+  final int threads;
+  final Duration idle;
+
+  late final _worker = _NativeWorker(
+    _work,
+    (library, segmenterModel, recognizerModel, threads, idle),
+  );
+
+  @override
+  Future<void> close() => _worker.close();
+
+  @override
+  Future<HtrPageResult> transcribeImage(
+    Uint8List imageBytes, {
+    double baselineThreshold = 0.30,
+    double regionThreshold = 0.50,
+    HtrCropMode cropMode = HtrCropMode.band,
+  }) async {
+    final answer = await _worker.call((
+      TransferableTypedData.fromList([imageBytes]),
+      baselineThreshold,
+      regionThreshold,
+      cropMode == HtrCropMode.polygonMask,
+    ));
+    if (answer is! String) throw FormatException('${(answer as List).first}');
+    return HtrPageResult.fromJson(jsonDecode(answer) as Map<String, Object?>);
+  }
+
+  static bool _pointInPolygon(double x, double y, List<HtrPoint> poly) {
+    var inside = false;
+    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      final xi = poly[i].x, yi = poly[i].y;
+      final xj = poly[j].x, yj = poly[j].y;
+      final intersect = ((yi > y) != (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) + 1e-12) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  static String _basename(String path) {
+    final idx = max(path.lastIndexOf('/'), path.lastIndexOf('\\'));
+    return idx < 0 ? path : path.substring(idx + 1);
+  }
+
+  static Future<void> _work((SendPort, Object) init) async {
+    final (handshake, config) = init;
+    final (library, segModel, recModel, threads, idle) =
+        config as (String, String, String, int, Duration);
+    final DynamicLibrary code;
+    try {
+      code = DynamicLibrary.open(library);
+    } on ArgumentError {
+      handshake.send(['Cannot load the library $library']);
+      return;
+    }
+
+    final bllaInit = code
+        .lookupFunction<
+          Pointer<Void> Function(Pointer<Utf8>, Int),
+          Pointer<Void> Function(Pointer<Utf8>, int)
+        >('crispembed_blla_init');
+    final bllaFree = code
+        .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+          'crispembed_blla_free',
+        );
+    final bllaSegment = code
+        .lookupFunction<
+          Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, Int, Int, Int, Float, Float),
+          Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, int, int, int, double, double)
+        >('crispembed_blla_segment');
+    final bllaLastError = code
+        .lookupFunction<Pointer<Utf8> Function(Pointer<Void>), Pointer<Utf8> Function(Pointer<Void>)>(
+          'crispembed_blla_last_error',
+        );
+
+    final recInit = code
+        .lookupFunction<
+          Pointer<Void> Function(Pointer<Utf8>, Int),
+          Pointer<Void> Function(Pointer<Utf8>, int)
+        >('ppocrv6_ocr_init');
+    final recFree = code
+        .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+          'ppocrv6_ocr_free',
+        );
+    final recRaw = code
+        .lookupFunction<
+          Pointer<Utf8> Function(
+            Pointer<Void>,
+            Pointer<Uint8>,
+            Int,
+            Int,
+            Int,
+            Pointer<Int>,
+            Pointer<Float>,
+          ),
+          Pointer<Utf8> Function(
+            Pointer<Void>,
+            Pointer<Uint8>,
+            int,
+            int,
+            int,
+            Pointer<Int>,
+            Pointer<Float>,
+          )
+        >('ppocrv6_ocr_recognize_raw_with_confidence');
+
+    final stbiLoad = code
+        .lookupFunction<
+          Pointer<Uint8> Function(
+            Pointer<Uint8>,
+            Int,
+            Pointer<Int>,
+            Pointer<Int>,
+            Pointer<Int>,
+            Int,
+          ),
+          Pointer<Uint8> Function(
+            Pointer<Uint8>,
+            int,
+            Pointer<Int>,
+            Pointer<Int>,
+            Pointer<Int>,
+            int,
+          )
+        >('stbi_load_from_memory');
+    final stbiFree = code
+        .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+          'stbi_image_free',
+        );
+
+    Pointer<Void> blla = nullptr;
+    Pointer<Void> rec = nullptr;
+    bool openBoth() {
+      return using((arena) {
+        blla = bllaInit(segModel.toNativeUtf8(allocator: arena), threads);
+        if (blla == nullptr) return false;
+        rec = recInit(recModel.toNativeUtf8(allocator: arena), threads);
+        if (rec == nullptr) {
+          bllaFree(blla);
+          blla = nullptr;
+          return false;
+        }
+        return true;
+      });
+    }
+
+    void closeBoth() {
+      if (rec != nullptr) {
+        recFree(rec);
+        rec = nullptr;
+      }
+      if (blla != nullptr) {
+        bllaFree(blla);
+        blla = nullptr;
+      }
+    }
+
+    final unreadable = 'The library cannot read the HTR models ($segModel, $recModel)';
+    if (!openBoth()) {
+      handshake.send([unreadable]);
+      return;
+    }
+
+    Timer? rest;
+    final commands = ReceivePort();
+    handshake.send(commands.sendPort);
+    SendPort? closeAck;
+    final segName = _basename(segModel);
+    final recName = _basename(recModel);
+
+    try {
+      await for (final message in commands) {
+        if (message == null) break;
+        if (message is SendPort) {
+          closeAck = message;
+          break;
+        }
+        rest?.cancel();
+        final (request, SendPort reply) = message as (Object, SendPort);
+        try {
+          if (blla == nullptr || rec == nullptr) {
+            if (!openBoth()) {
+              reply.send([unreadable]);
+              continue;
+            }
+          }
+          final (TransferableTypedData tdata, double blThresh, double regThresh, bool polyMask) =
+              request as (TransferableTypedData, double, double, bool);
+          final encoded = tdata.materialize().asUint8List();
+
+          final result = using<Object>((arena) {
+            final inBuf = arena<Uint8>(encoded.length);
+            inBuf.asTypedList(encoded.length).setAll(0, encoded);
+            final pw = arena<Int>();
+            final ph = arena<Int>();
+            final pch = arena<Int>();
+            final rgb = stbiLoad(inBuf, encoded.length, pw, ph, pch, 3);
+            if (rgb == nullptr || pw.value <= 0 || ph.value <= 0) {
+              return ['Cannot decode folio image bytes'];
+            }
+            try {
+              final w = pw.value;
+              final h = ph.value;
+              final segPtr = bllaSegment(blla, rgb, w, h, 3, blThresh, regThresh);
+              if (segPtr == nullptr) {
+                final errPtr = bllaLastError(blla);
+                final errMsg = errPtr == nullptr ? 'segmentation failed' : errPtr.toDartString();
+                return ['BLLA segmentation failed: $errMsg'];
+              }
+              final segJson = jsonDecode(segPtr.toDartString()) as Map<String, Object?>;
+              final regions = [
+                for (final r in (segJson['regions'] as List<Object?>? ?? const []))
+                  HtrRegion.fromJson(r as Map<String, Object?>),
+              ];
+              final rawLines = (segJson['lines'] as List<Object?>? ?? const [])
+                  .cast<Map<String, Object?>>();
+
+              final pagePixels = rgb.asTypedList(w * h * 3);
+              final outLen = arena<Int>();
+              final meanConf = arena<Float>();
+              final lines = <HtrLine>[];
+
+              for (final rawLine in rawLines) {
+                final parsed = HtrLine.fromJson(rawLine);
+                if (parsed.bbox.length < 4) continue;
+                const pad = 4;
+                final x0 = max(0, parsed.bbox[0].floor() - pad);
+                final y0 = max(0, parsed.bbox[1].floor() - pad);
+                final x1 = min(w, parsed.bbox[2].ceil() + pad);
+                final y1 = min(h, parsed.bbox[3].ceil() + pad);
+                final cw = x1 - x0;
+                final ch = y1 - y0;
+                if (cw <= 1 || ch <= 1) continue;
+
+                final cropPtr = arena<Uint8>(cw * ch * 3);
+                final cropView = cropPtr.asTypedList(cw * ch * 3);
+                final useMask = polyMask && parsed.boundary.length >= 3;
+                if (!useMask) {
+                  for (var cy = 0; cy < ch; cy++) {
+                    final srcRow = ((y0 + cy) * w + x0) * 3;
+                    final dstRow = cy * cw * 3;
+                    cropView.setRange(dstRow, dstRow + cw * 3, pagePixels, srcRow);
+                  }
+                } else {
+                  cropView.fillRange(0, cw * ch * 3, 255);
+                  for (var cy = 0; cy < ch; cy++) {
+                    final py = y0 + cy + 0.5;
+                    for (var cx = 0; cx < cw; cx++) {
+                      if (_pointInPolygon(x0 + cx + 0.5, py, parsed.boundary)) {
+                        final si = ((y0 + cy) * w + (x0 + cx)) * 3;
+                        final di = (cy * cw + cx) * 3;
+                        cropView[di] = pagePixels[si];
+                        cropView[di + 1] = pagePixels[si + 1];
+                        cropView[di + 2] = pagePixels[si + 2];
+                      }
+                    }
+                  }
+                }
+
+                outLen.value = 0;
+                meanConf.value = -1.0;
+                final txtPtr = recRaw(rec, cropPtr, cw, ch, 3, outLen, meanConf);
+                final text = txtPtr == nullptr
+                    ? ''
+                    : utf8.decode(
+                        txtPtr.cast<Uint8>().asTypedList(max(0, outLen.value)),
+                        allowMalformed: true,
+                      );
+                lines.add(
+                  HtrLine(
+                    id: parsed.id,
+                    type: parsed.type,
+                    regionId: parsed.regionId,
+                    column: parsed.column,
+                    baseline: parsed.baseline,
+                    boundary: parsed.boundary,
+                    bbox: parsed.bbox,
+                    score: parsed.score,
+                    text: text,
+                    confidence: meanConf.value,
+                  ),
+                );
+              }
+
+              return jsonEncode(
+                HtrPageResult(
+                  width: w,
+                  height: h,
+                  regions: regions,
+                  lines: lines,
+                  segmenter: segName,
+                  recognizer: recName,
+                ).toJson(),
+              );
+            } finally {
+              stbiFree(rgb.cast<Void>());
+            }
+          });
+          reply.send(result);
+        } on Object catch (e) {
+          reply.send(['$e']);
+        }
+        rest = Timer(idle, closeBoth);
+      }
+    } finally {
+      rest?.cancel();
+      commands.close();
+      closeBoth();
+      closeAck?.send(true);
+    }
   }
 }

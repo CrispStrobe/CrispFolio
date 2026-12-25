@@ -2,6 +2,19 @@
 
 Completed plan items and lanes, newest first.
 
+## 2026-12-25
+
+- **FH-2, Native CrispEmbed HTR bridge and `folio transcribe`**: exported `crispembed_blla_*`,
+  `ppocrv6_ocr_*`, and `stbi_load_from_memory`/`stbi_image_free` in `native/crispembed.cmake`;
+  added pure-Dart HTR models (`packages/folio_translate/lib/src/htr.dart`) and persistent
+  cancellable `NativeHtrEngine` worker isolate (`packages/folio_translate/lib/native.dart`)
+  supporting `band` and `polygon-mask` line crops; added resumable, cancellable
+  `transcribeManuscript` and `folio transcribe` (`packages/folio_tools/lib/src/transcribe.dart`,
+  `cli.dart`) handling local images/folders and IIIF manifests and emitting strictly diplomatic
+  packs with per-line coordinates, confidence, doubt annotations, and model provenance. Verified
+  with unit/resume/IIIF tests and a live FFI run against `libfolio_crispembed.so` +
+  `kraken-blla-base` F16 + `kraken-ppocrv6-small` F16.
+
 ## 2026-12-24
 
 - **FH-1, ALTO/PAGE XML and IIIF importers**: added diplomatic ALTO v2–v4 and PAGE XML (`PcGts`)

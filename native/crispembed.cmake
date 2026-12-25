@@ -7,14 +7,27 @@ include(${CMAKE_CURRENT_LIST_DIR}/library.cmake)
 set(CRISPEMBED_NATIVE OFF CACHE BOOL "" FORCE)
 set(CRISPEMBED_BUILD_SHARED OFF CACHE BOOL "" FORCE)
 # This engine does not mark its public functions.
-set_source_files_properties(src/crispembed.cpp PROPERTIES COMPILE_OPTIONS -fvisibility=default)
+set_source_files_properties(
+  src/crispembed.cpp
+  src/ppocrv6_ocr.cpp
+  src/kraken_blla.cpp
+  src/image_preprocess.cpp
+  PROPERTIES COMPILE_OPTIONS -fvisibility=default
+)
 
 function(add_folio)
   file(WRITE ${CMAKE_BINARY_DIR}/empty.cpp "")
   add_library(folio SHARED ${CMAKE_BINARY_DIR}/empty.cpp)
   target_link_libraries(folio PRIVATE crispembed)
   set_target_properties(folio PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
-  folio_library(crispembed_init crispembed_encode_batch crispembed_free)
+  folio_library(
+    crispembed_init crispembed_encode_batch crispembed_free
+    crispembed_blla_init crispembed_blla_segment crispembed_blla_heatmap
+    crispembed_blla_last_error crispembed_blla_free
+    ppocrv6_ocr_init ppocrv6_ocr_recognize_raw
+    ppocrv6_ocr_recognize_raw_with_confidence ppocrv6_ocr_free
+    stbi_load_from_memory stbi_image_free
+  )
 endfunction()
 # When the engine has described all its parts.
 cmake_language(DEFER CALL add_folio)

@@ -4,3 +4,4 @@ library;
 export 'src/analyse_io.dart';
 export 'src/cli.dart';
 export 'src/folder.dart';
+export 'src/transcribe.dart';
