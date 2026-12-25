@@ -7,10 +7,13 @@ import 'library.dart';
 /// Fewer words than this in other texts say too little about which words there are.
 const correctionWords = 100000;
 
-/// Whether [info] says that a program read the text from pictures.
+/// Whether [info] says that a program read the text from pictures, as with all text that
+/// the Internet Archive has for its scans.
 bool isScanned(PackInfo info) =>
     info.notes.contains(misreadNote) ||
-    '${info.edition} ${info.attribution}'.contains(RegExp(r'\bOCR\b|text recognition'));
+    '${info.edition} ${info.attribution}'.contains(
+      RegExp(r'\bOCR\b|text recognition|archive\.org/details'),
+    );
 
 /// Whether misread words of a text have been corrected already.
 bool isCorrected(PackInfo info) =>

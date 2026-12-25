@@ -1,12 +1,12 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
-Pack text(String id, List<String> passages) {
+Pack text(String id, List<String> passages, [String language = 'de']) {
   final builder = PackBuilder(
     PackInfo(
       id: id,
       title: id,
-      language: 'de',
+      language: language,
       licence: Licence.parse('CC0-1.0'),
       attribution: 'test',
       source: 'none',
@@ -68,13 +68,29 @@ void main() {
   test('a Latin print with ligatures', () {
     const said = 'Quae sunt aeterna, prae filio nec poenae vestrae.';
     const printed = 'Quæ sunt æterna, præ filio nec pœnæ vestræ.';
-    final by = text('latin', [for (var i = 0; i < 40; i++) said]);
+    final by = text('latin', [for (var i = 0; i < 40; i++) said], 'la');
     final scan = text('scan', [
       for (var i = 0; i < 60; i++) printed,
       for (var i = 0; i < 9; i++) 'Quz sunt zterna, pre ſilio nec pœnz vestre, vestrz.',
-    ]);
+    ], 'la');
     final pack = Pack.open(correctMisreadings(scan, [by]));
     expect(pack.passageText(60), 'Quæ sunt æterna, præ filio nec pœnæ vestræ, vestræ.');
+  });
+
+  test('an old print with its own u, v, i and long s', () {
+    const said =
+        'Unum est verum sive non, et ejus esse ipsum in se sic possit. Veritate veritatem.';
+    const printed = 'Vnum est verum siue non, et eius esse ipsum in se sic possit. ';
+    const read = 'Vnum eft yerum fiue non, et eíus effe ipfum ín fe fic poffit. ';
+    final by = text('latin', [for (var i = 0; i < 40; i++) said], 'la');
+    final scan = text('scan', [
+      for (var i = 0; i < 30; i++) '${printed}veritaté',
+      for (var i = 0; i < 30; i++) '${read}veritaté',
+    ], 'la');
+    final pack = Pack.open(correctMisreadings(scan, [by]));
+    // The last word is short for `veritatem`.
+    expect(pack.passageText(59), '${printed}veritaté');
+    expect(pack.passageText(0), '${printed}veritaté');
   });
 
   test('what was read is kept', () {

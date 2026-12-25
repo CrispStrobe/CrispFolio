@@ -14,7 +14,11 @@ i:r r:i r:t t:r r:n n:r b:h h:b k:h h:k b:l h:l r:v v:r v:y y:v w:v g:z z:g x:k 
 lı:b li:b lc:k ic:k lı:k li:k lk:k cl:d d:cl fl:s fl:ß sl:st ft:st fi:si fc:sc lt:st gc:ge cn:en cr:er
 ıi:i iı:i ch:eh eh:ch cb:ch oh:ch uf:n tı:n rı:n rı:u il:n iı:u iı:n ıı:u ıı:n ıi:n li:n ln:in lu:in lm:im jn:in
 jm:im ij:y hi:lu tz:z ll:il hh:bh ﬁ:fi ﬂ:fl fch:sch lch:sch cli:ch clı:ch
-z:æ e:æ s:æ a:æ œ:æ æ:œ e:œ ſ:f ſ:s ſ:fi ſi:ffi ſl:ffi ſſ:ff ſf:ff fſ:ff ſſ:ss''';
+í:i ì:i î:i z:æ e:æ s:æ a:æ œ:æ æ:œ e:œ ſ:f ſ:s ſ:fi ſi:ffi ſl:ffi ſſ:ff ſf:ff fſ:ff ſſ:ss''';
+
+/// In Latin such a letter mostly stands for one with a stroke, as in `veritatē`, which is
+/// short for `veritatem` and not `veritate`.
+final _strokes = RegExp('^[éëèàäöü]:.\$');
 
 /// Changes that also make another good word of one, as `druckt` and `drückt` are both.
 const _delicate = {'a:ä', 'o:ö', 'u:ü', 'r:n', 'n:r', 'e:o', 'z:g', 'g:z', 'm:n', 'e:æ', 'a:æ'};
@@ -32,9 +36,23 @@ typedef _Best = ({String word, double expected, double chance, double lead, List
 /// to capitals.
 class Misreadings {
   /// How often each word is in texts without such mistakes, and in the text itself.
-  Misreadings({required Map<String, int> reference, required Map<String, int> text})
-    : _reference = _lower(reference),
-      _text = _lower(text) {
+  Misreadings({
+    required Map<String, int> reference,
+    required Map<String, int> text,
+    String language = '',
+  }) : _reference = _lower(reference),
+       _text = _lower(text) {
+    final letters = <int, int>{};
+    var most = 0;
+    _reference.forEach((word, n) {
+      for (final letter in word.codeUnits) {
+        letters.update(letter, (c) => c + n, ifAbsent: () => n);
+      }
+      most += word.length * n;
+    });
+    letters.forEach((letter, n) {
+      if (n * 100000 >= most) _letters.add(letter);
+    });
     int sum(Map<String, int> counts) => counts.values.fold(0, (a, b) => a + b);
     final share = sum(_text) / math.max(1, sum(_reference));
     // A word that the text has fifty times as often as others is another one there:
@@ -44,7 +62,7 @@ class Misreadings {
       if (n >= 3) _expected[word] = n * share;
     });
     _text.forEach((word, n) {
-      if (_reference.containsKey(word) || n >= 4 && !word.contains('ı')) {
+      if (_reference.containsKey(word) || n >= 4 && !_isStrange(word)) {
         _expected.update(word, (e) => e + n, ifAbsent: () => n.toDouble());
       }
       for (var i = 0; i < word.length; i++) {
@@ -58,6 +76,7 @@ class Misreadings {
       for (var end = word.length; end > 0 && _beginnings.add(word.substring(0, end)); end--) {}
     }
     for (final pair in _alike.split(RegExp(r'\s+'))) {
+      if (language == 'la' && _strokes.hasMatch(pair)) continue;
       final [read, printed] = pair.split(':');
       final change = (read: read, printed: printed);
       (_changes[read] ??= []).add(change);
@@ -90,6 +109,9 @@ class Misreadings {
   }
 
   final Map<String, int> _reference, _text;
+
+  /// The letters that the reference texts have more than now and then.
+  final _letters = <int>{};
 
   /// How often the text should have each word.
   final _expected = <String, double>{};
@@ -132,7 +154,7 @@ class Misreadings {
     final least = _least(word) / _most;
     final found = <String, ({double chance, List<_Change> changes})>{};
     final changes = <_Change>[];
-    final most = word.contains('ı') ? 4 : 3;
+    final most = _isStrange(word) ? 4 : 3;
     // Reads on from [at], where [made] is what is printed before.
     void read(String made, int at, double chance) {
       if (at == word.length) {
@@ -183,9 +205,17 @@ class Misreadings {
     return null;
   }
 
-  /// How often the text should have the printed word misread as [word]. No German, Latin
-  /// or Greek word has an i without its dot, so that one is wrong in any case.
-  double _least(String word) => word.contains('ı')
+  /// Whether [word] has a letter that the language does not: no German, Latin or Greek
+  /// word has an i without its dot, so such a one is misread in any case.
+  bool _isStrange(String word) {
+    for (var i = 0; i < word.length; i++) {
+      if (!_letters.contains(word.codeUnitAt(i))) return true;
+    }
+    return false;
+  }
+
+  /// How often the text should have the printed word misread as [word].
+  double _least(String word) => _isStrange(word)
       ? .0002
       : word.length > 4
       ? .1
@@ -193,13 +223,19 @@ class Misreadings {
 
   String? _accepted(String word, _Best? best) {
     if (best == null) return null;
-    final sure = word.contains('ı');
+    final sure = _isStrange(word);
+    // Two words that only the text has can both be misread ones of a third.
+    if (!sure && !_reference.containsKey(best.word) && _text[best.word]! < 4 * (_text[word] ?? 0)) {
+      return null;
+    }
     if (!sure &&
         best.expected < 1 &&
         best.changes.any((c) => _delicate.contains('${c.read}:${c.printed}'))) {
       return null;
     }
-    return best.word.length >= (sure ? 2 : 3) &&
+    // Of two letters one is only taken for misread if it often is.
+    final short = sure || best.chance > .2 && best.lead >= 20;
+    return best.word.length >= (short ? 2 : 3) &&
             best.lead >= (sure ? 3 : 8) &&
             // Letters that are misread more often than not leave few of the words as printed.
             (best.chance > .2 || best.expected >= _least(word) * math.max(1, _text[word] ?? 0))
@@ -222,6 +258,34 @@ class Misreadings {
 const misreadNote =
     'A program corrected words that had been misread; what was read is kept beside them.';
 
+/// Spells words as a print with these [words] does: `æ` for `ae`, and in old ones `vnum`,
+/// `siue` and `eius` for `unum`, `sive` and `ejus`.
+String Function(String word) _spelledAsIn(Map<String, int> words) {
+  int having(String pattern) {
+    final matcher = RegExp(pattern, caseSensitive: false);
+    return [
+      for (final MapEntry(:key, :value) in words.entries)
+        if (matcher.hasMatch(key)) value,
+    ].fold(0, (a, b) => a + b);
+  }
+
+  final joined = having('æ') > having('ae');
+  final oneU = having('^v[bcdfglmnprstxz]') > having('^u[bcdfglmnprstxz]');
+  final oneI = having('(^|[aeou])i[aeou]') > 5 * having('j');
+  final initial = RegExp('^[uU]'), within = RegExp('(?<=.)v');
+  return (word) {
+    var made = word;
+    if (joined) made = made.replaceAll('ae', 'æ').replaceAll('oe', 'œ');
+    if (oneU) {
+      made = made
+          .replaceFirstMapped(initial, (m) => m[0] == 'u' ? 'v' : 'V')
+          .replaceAll(within, 'u');
+    }
+    if (oneI) made = made.replaceAll('j', 'i').replaceAll('J', 'I');
+    return made;
+  };
+}
+
 /// The layer that says what a program read where [correctMisreadings] changed a word.
 const misreadLayer = 'misread';
 
@@ -242,18 +306,15 @@ Uint8List correctMisreadings(Pack pack, Iterable<Pack> reference, {String? id}) 
   }
 
   final words = count([pack]);
-  int having(String letters) => [
-    for (final MapEntry(:key, :value) in words.entries)
-      if (key.contains(letters)) value,
-  ].fold(0, (a, b) => a + b);
-  // A text that prints æ is compared with words that are written so.
-  final joined = having('æ') > having('ae');
-  final known = <String, int>{};
+  final spelled = _spelledAsIn(words), known = <String, int>{};
   count(reference).forEach((word, n) {
-    final written = joined ? word.replaceAll('ae', 'æ').replaceAll('oe', 'œ') : word;
-    known.update(written, (v) => v + n, ifAbsent: () => n);
+    known.update(spelled(word), (v) => v + n, ifAbsent: () => n);
   });
-  final found = Misreadings(reference: known, text: words);
+  final found = Misreadings(
+    reference: known,
+    text: words,
+    language: pack.info.language.split('-').first,
+  );
   int times(String word) =>
       (known[word] ?? 0) + (known[word.toLowerCase()] ?? 0) + (known[_capital(word)] ?? 0);
   bool isKnown(String word) => times(word) >= 3;
@@ -310,7 +371,10 @@ Uint8List correctMisreadings(Pack pack, Iterable<Pack> reference, {String? id}) 
         final open = next.trim() != next || t + 1 == pack.end(p);
         final joins = isKnown(made)
             ? times(made) * 200 >= small && (open || small < 3)
-            : open && !isKnown(rest) && next.startsWith(RegExp('[-=]')) && _letters.hasMatch(whole);
+            : open &&
+                  !isKnown(rest) &&
+                  next.startsWith(RegExp('[-=]')) &&
+                  _onlyLetters.hasMatch(whole);
         if (joins &&
             rest == rest.toLowerCase() &&
             !const {'und', 'oder', 'noch', 'bis', 'als'}.contains(rest)) {
@@ -340,7 +404,7 @@ Uint8List correctMisreadings(Pack pack, Iterable<Pack> reference, {String? id}) 
   return out.build();
 }
 
-final _letters = RegExp(r'^\p{L}+$', unicode: true);
+final _onlyLetters = RegExp(r'^\p{L}+$', unicode: true);
 
 /// A word goes on in the next line; its hyphen is often misread.
 final _broken = RegExp(r'^[-=¬»«]\s*$');

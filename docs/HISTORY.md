@@ -9,7 +9,9 @@ Completed plan items and lanes, newest first.
   language and stores a corrected copy. It learns from the scan itself which letters are confused (`dafs` for
   `daß`, `spracli` for `sprach`, `ſacit` for `facit`, `quz` for `quæ`), joins words that a line or page has
   broken and parts those that ran together. What had been read is kept, and the app shows it with the word.
-  In volume 158 of the Patrologia Latina 33,000 of 533,000 words were corrected, in 5 seconds.
+  With 50 works of the Fathers after Migne, 34,000 of 533,000 words were corrected in volume 158 of the Patrologia
+  Latina, 49,000 of 878,000 in Bonaventure's second volume, and 69,000 of 315,000 in the Cusanus of 1514, in
+  about 6 seconds each. Old prints keep their spelling (`vnum`, `siue`, `quæ`).
 - **Schleiermacher's Plato with fewer mistakes**: all 31 works were made anew so, with some 26,000 words
   corrected, the names of the speakers put right, and without the numbers of pages and sheets.
 - **What else a word may be, by the model**: a doubtful word that a model marked also names its next
