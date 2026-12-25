@@ -85,7 +85,7 @@ void main() {
     final info = entry.info();
     expect(info.source, 'https://archive.org/details/platonswerke21plat');
     expect(info.licence.id, 'LicenseRef-Public-Domain');
-    expect(info.notes.single, contains('not proofread'));
+    expect(info.notes.single, contains('No person has proofread it'));
     // A worker finds the same entry again.
     expect(entryOf(entry.ticket).made, entry.made);
     expect((await findEntry(info.id))?.made, entry.made);
