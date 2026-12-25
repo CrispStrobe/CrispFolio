@@ -14,6 +14,10 @@ on:
         description: 'Build CLI binaries (linux, macos, windows)'
         type: boolean
         default: false
+      build_apps:
+        description: 'Build Flutter apps (Android, iOS, macOS, Windows, Linux — full & store editions)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -80,22 +84,200 @@ jobs:
       - name: Package release archive (Unix)
         if: matrix.archive == 'tar.gz'
         run: |
-          tar -czf "crispfolio-${{ matrix.target }}.tar.gz" "folio${{ matrix.ext }}" LICENSE NOTICE README.md
+          tar -czf "crispfolio-cli-${{ matrix.target }}.tar.gz" "folio${{ matrix.ext }}" LICENSE NOTICE README.md
       - name: Package release archive (Windows)
         if: matrix.archive == 'zip'
         shell: pwsh
         run: |
-          Compress-Archive -Path "folio${{ matrix.ext }}", "LICENSE", "NOTICE", "README.md" -DestinationPath "crispfolio-${{ matrix.target }}.zip"
+          Compress-Archive -Path "folio${{ matrix.ext }}", "LICENSE", "NOTICE", "README.md" -DestinationPath "crispfolio-cli-${{ matrix.target }}.zip"
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: crispfolio-${{ matrix.target }}
-          path: crispfolio-${{ matrix.target }}.${{ matrix.archive }}
+          name: crispfolio-cli-${{ matrix.target }}
+          path: crispfolio-cli-${{ matrix.target }}.${{ matrix.archive }}
+
+  app-android:
+    name: Build App (Android full & store)
+    if: github.event_name == 'push' || inputs.build_apps
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Resolve dependencies
+        run: (cd app && flutter pub get)
+      - name: Build Android APK (full open-licence edition)
+        working-directory: app
+        run: |
+          flutter build apk --release --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
+          cp build/app/outputs/flutter-apk/app-release.apk ../crispfolio-android-full.apk
+      - name: Build Android APK & AAB (store-safe permissive edition)
+        working-directory: app
+        run: |
+          flutter build apk --release \
+            --dart-define=FOLIO_STORE_BUILD=true \
+            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
+          cp build/app/outputs/flutter-apk/app-release.apk ../crispfolio-android-store.apk
+          flutter build appbundle --release \
+            --dart-define=FOLIO_STORE_BUILD=true \
+            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
+          cp build/app/outputs/bundle/release/app-release.aab ../crispfolio-android-store.aab
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: crispfolio-android
+          path: |
+            crispfolio-android-full.apk
+            crispfolio-android-store.apk
+            crispfolio-android-store.aab
+
+  app-linux:
+    name: Build App (Linux x64 full & store)
+    if: github.event_name == 'push' || inputs.build_apps
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux desktop dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev liblzma-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Resolve dependencies
+        run: (cd app && flutter pub get)
+      - name: Build Linux (full open-licence edition)
+        working-directory: app
+        run: |
+          flutter build linux --release --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
+          tar -czf ../crispfolio-linux-x64-full.tar.gz -C build/linux/x64/release/bundle .
+      - name: Build Linux (store-safe permissive edition)
+        working-directory: app
+        run: |
+          flutter build linux --release \
+            --dart-define=FOLIO_STORE_BUILD=true \
+            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
+          tar -czf ../crispfolio-linux-x64-store.tar.gz -C build/linux/x64/release/bundle .
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: crispfolio-linux
+          path: |
+            crispfolio-linux-x64-full.tar.gz
+            crispfolio-linux-x64-store.tar.gz
+
+  app-windows:
+    name: Build App (Windows x64 full & store)
+    if: github.event_name == 'push' || inputs.build_apps
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Resolve dependencies
+        working-directory: app
+        run: flutter pub get
+      - name: Build Windows (full open-licence edition)
+        working-directory: app
+        shell: pwsh
+        run: |
+          $hash = git rev-parse --short HEAD
+          flutter build windows --release --dart-define="GIT_HASH=$hash"
+          Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "..\crispfolio-windows-x64-full.zip" -Force
+      - name: Build Windows (store-safe permissive edition)
+        working-directory: app
+        shell: pwsh
+        run: |
+          $hash = git rev-parse --short HEAD
+          flutter build windows --release --dart-define=FOLIO_STORE_BUILD=true --dart-define="GIT_HASH=$hash"
+          Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "..\crispfolio-windows-x64-store.zip" -Force
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: crispfolio-windows
+          path: |
+            crispfolio-windows-x64-full.zip
+            crispfolio-windows-x64-store.zip
+
+  app-macos:
+    name: Build App (macOS arm64 full & store)
+    if: github.event_name == 'push' || inputs.build_apps
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Resolve dependencies
+        working-directory: app
+        run: flutter pub get
+      - name: Build macOS (full open-licence edition)
+        working-directory: app
+        run: |
+          flutter build macos --release --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
+          ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/CrispFolio.app ../crispfolio-macos-arm64-full.zip
+      - name: Build macOS (store-safe permissive edition)
+        working-directory: app
+        run: |
+          flutter build macos --release \
+            --dart-define=FOLIO_STORE_BUILD=true \
+            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
+          ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/CrispFolio.app ../crispfolio-macos-arm64-store.zip
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: crispfolio-macos
+          path: |
+            crispfolio-macos-arm64-full.zip
+            crispfolio-macos-arm64-store.zip
+
+  app-ios:
+    name: Build App (iOS store unsigned IPA)
+    if: github.event_name == 'push' || inputs.build_apps
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Resolve dependencies
+        working-directory: app
+        run: flutter pub get
+      - name: Build iOS unsigned (store-safe permissive edition)
+        working-directory: app
+        run: |
+          flutter build ios --release --no-codesign \
+            --dart-define=FOLIO_STORE_BUILD=true \
+            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qr ../crispfolio-ios-store-unsigned.ipa Payload
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: crispfolio-ios
+          path: crispfolio-ios-store-unsigned.ipa
 
   publish-release:
     name: Publish GitHub Release
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    needs: [cli]
+    needs: [web, cli, app-android, app-linux, app-windows, app-macos, app-ios]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4

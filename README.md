@@ -10,13 +10,13 @@ the same code, in pure Dart. Texts stay on your device. Free software (MIT).
 
 | | |
 |---|---|
-| **Read** | Text and translation side by side, line by line or word by word (interlinear), with their sentences aligned; notes, variants, dictionaries and sentences as trees; bookmarks and notes of your own |
-| **Search** | Spellings, dictionary forms, grammar, distances, scanning errors, meaning |
-| **Compare** | Editions, quotations, unmarked parallels, word statistics |
-| **Analyse** | Dictionary forms, word classes, forms and syntax with spaCy, greCy, odyCy, LatinCy and DictaBERT models; names of persons, places and peoples in Greek, Latin, German, English and French |
-| **Import** | TEI, TUSTEP, OpenITI, Word, EPUB, HTML, Markdown, tables, TMX, plain text, dictionaries (StarDict, TEI Lex-0), SWORD modules; one file or a whole corpus |
-| **Translate** | Models on your own computer, or services with your own key; whole texts, with checks |
-| **Export** | Word, HTML, Markdown, CSV, JSON lines, TMX, TEI (dictionaries as Lex-0), plain text, with translations beside the text |
+| **Read** | Author → Work → Language/Edition hierarchy; simultaneous multi-column parallel reading (e.g. `Lutherbibel \| Vulgata \| SBLGNT` or Plato Burnet + Loeb + Jowett) with deep links (`/read/a,b,c/REF`), line-by-line or word-by-word interlinear, sentence trees, folio scans, bookmarks and notes |
+| **Search** | Spellings, dictionary forms, grammar, Strong’s numbers, distances, OCR errors, recurrent phrases (`PhraseStatistics`/`PhraseCorpus`), corpus lexicon, semantic search |
+| **Compare** | Multi-edition comparison, two-witness collation, inline citation resolver, quotations, unmarked parallels, Perseus/BibleWorks-style word-study breakdown (`folio study`) |
+| **Analyse** | Permissive-licence morphology & syntax: `odyCy` (MIT, Greek), `LatinCy sm/md/lg` (MIT, Latin), `DictaBERT-tiny-joint` & `DictaBERT-joint` (CC BY 4.0, Hebrew), built-in offline Arabic clitic/root analyser (MIT), `spaCy` (MIT, German/English), plus `greCy` (`CC-BY-NC-SA-4.0`) in the full open edition |
+| **Import** | TEI, TUSTEP, OpenITI, Word, EPUB, HTML, Markdown, tables, TMX, ALTO/PAGE XML, plain text, dictionaries (StarDict, TEI Lex-0), SWORD modules; deterministic diplomatic → edition expansion |
+| **Translate** | Selectable backends: on-device `WMT21 dense-24-wide` (MIT), `M2M-100 418M` (MIT), `MADLAD-400-3B-MT` (Apache-2.0), `OPUS-MT`, Ollama, or API services with your own key; selectable word aligners + per-language benchmark (`tool/benchmark_aligners.dart`) |
+| **Export** | Word, HTML, Markdown, CSV, JSON lines, TMX, TEI (dictionaries as Lex-0), plain text, with translations or diplomatic/edition layers |
 
 ## Start
 
@@ -337,10 +337,22 @@ Checks: `dart analyze .`, `dart test` in each package, `flutter test` in `app`, 
 `.github/workflows/ci.yml` runs the checks on every push and pull request.
 `tool/deploy_web.sh` publishes the web app.
 
-## State and licences
+## State, builds, and licences
 
-The web app (in Chromium) and the command line on Linux are tested. The apps for phones, macOS
-and Windows have not been tried on devices yet; see [docs/PLAN.md](docs/PLAN.md).
+CrispFolio ships in **two build flavours** from `.github/workflows/release.yml` (Web, CLI for
+Linux/macOS/Windows, Android APK/AAB, Linux, Windows, macOS, and unsigned iOS IPA):
+
+1. **Full open-licence edition** (Web, Android APK, Windows, Linux, macOS): enables all
+   open-licence downloadable texts, dictionaries, and models (including `CC BY-SA` and
+   `CC BY-NC-SA` resources such as Perseus, GLAUx, greCy, Sefaria, and Hadith).
+2. **Store-safe permissive edition** (`--dart-define=FOLIO_STORE_BUILD=true`, for Apple App Store
+   and Google Play): restricts downloads strictly to public-domain, `CC0`, `CC-BY`, `MIT`,
+   `Apache-2.0`, and `BSD` texts and models — no copyleft, no `CC-SA`, no `CC-NC`, and no
+   `LGPL-LR`.
+
+The web app, CLI/MCP server, and full Dart/Flutter test suites run on every push in
+`.github/workflows/ci.yml`. Real-device testing and store signing for phones, macOS, and Windows
+remain open; see [docs/PLAN.md](docs/PLAN.md).
 
 The code is under the MIT licence. Texts, dictionaries and models have their own, which every
 answer names; only public domain works come with the app. [docs/SOURCES.md](docs/SOURCES.md)

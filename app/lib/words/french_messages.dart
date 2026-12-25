@@ -84,10 +84,14 @@ const frenchMessages = {
   'greCy grc_proiel_sm (PROIEL, NT/Herodotus)': 'greCy grc_proiel_sm (PROIEL, NT/Hérodote)',
   'UGARIT grc-ner-xlmr (Ancient Greek NER)': 'UGARIT grc-ner-xlmr (NER grec ancien)',
   'LatinCy la_core_web_sm (Latin)': 'LatinCy la_core_web_sm (latin)',
+  'LatinCy la_core_web_md (Latin, vectors)': 'LatinCy la_core_web_md (latin, vecteurs)',
+  'LatinCy la_core_web_lg (Latin, large vectors)': 'LatinCy la_core_web_lg (latin, grands vecteurs)',
   'spaCy de_core_news_sm (German)': 'spaCy de_core_news_sm (allemand)',
   'spaCy en_core_web_sm (English)': 'spaCy en_core_web_sm (anglais)',
   'spaCy fr_core_news_sm (French)': 'spaCy fr_core_news_sm (français)',
   'DictaBERT-tiny-joint (Modern Hebrew)': 'DictaBERT-tiny-joint (hébreu moderne)',
+  'DictaBERT-joint (Modern Hebrew, 12-layer BERT)':
+      'DictaBERT-joint (hébreu moderne, BERT 12 couches)',
   'PhilBerta-WordAlignment (grc/la ↔ en/la)': 'PhilBerta-WordAlignment (grc/la ↔ en/la)',
   'UGARIT grc-alignment (XLM-R multilingual)': 'UGARIT grc-alignment (XLM-R multilingue)',
   'multilingual-e5-base (Q8_0, 768-d, ~100 languages)':

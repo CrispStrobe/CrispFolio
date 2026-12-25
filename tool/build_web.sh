@@ -10,12 +10,17 @@ full=${GIT_HASH_FULL:-$(git rev-parse HEAD)}
 version=$(sed -n 's/^version:[[:space:]]*//p' app/pubspec.yaml | head -1)
 [ -n "$version" ] || { echo 'No version in app/pubspec.yaml' >&2; exit 1; }
 
-(cd app && flutter build web --no-web-resources-cdn \
-  --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$full")
+set -- --no-web-resources-cdn --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$full"
+store=""
+if [ "${FOLIO_STORE_BUILD:-}" = true ]; then
+  set -- "$@" --dart-define=FOLIO_STORE_BUILD=true
+  store="-DFOLIO_STORE_BUILD=true"
+fi
+(cd app && flutter build web "$@")
 site=app/build/web
 # The worker for long work beside the page.
 (cd app && dart compile js -O2 --no-source-maps \
-  -DGIT_HASH="$hash" -DGIT_HASH_FULL="$full" \
+  -DGIT_HASH="$hash" -DGIT_HASH_FULL="$full" $store \
   lib/worker.dart -o build/web/worker.js && rm -f build/web/worker.js.deps)
 # Addresses relative to the page, so that the site works in any folder.
 sed -i.bak 's|<base href="/">|<base href="./">|' "$site/index.html"

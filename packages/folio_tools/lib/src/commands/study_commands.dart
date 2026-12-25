@@ -567,4 +567,36 @@ final List<Command> _studyCommands = [
             '  [${e['works']}w]',
     ].join('\n'),
   ),
+  Command(
+    'study',
+    'word_study',
+    'Perseus / BibleWorks style grammatical word-study breakdown for a lemma or Strong’s number '
+        '(e.g. "λόγος" or "G3056") across a text: surface forms, POS, morphological feature counts '
+        '(case, tense, mood, voice, number), book/section spread, and sample references.',
+    const [
+      _text,
+      Param(
+        'word',
+        'Lemma (diacritic-insensitive) or Strong’s number (G/H prefix)',
+        required: true,
+      ),
+      Param('samples', 'Maximum sample occurrences to list', type: 'integer', fallback: 10),
+    ],
+    _study,
+    (r) {
+      final features = r['features'] as Map<String, Object?>;
+      final forms = r['forms'] as Map<String, Object?>;
+      final sections = r['sections'] as Map<String, Object?>;
+      return [
+        '${r['target']}: ${r['total']} occurrence(s)',
+        if (forms.isNotEmpty)
+          'Forms: ${[for (final e in forms.entries.take(12)) '${e.key} (${e.value})'].join(', ')}',
+        for (final f in features.entries)
+          '  ${f.key}: ${[for (final v in (f.value as Map<String, Object?>).entries) '${v.key} ${v.value}'].join(', ')}',
+        if (sections.isNotEmpty)
+          'Sections: ${[for (final e in sections.entries.take(12)) '${e.key} (${e.value})'].join(', ')}',
+        _credit(r),
+      ].join('\n');
+    },
+  ),
 ];

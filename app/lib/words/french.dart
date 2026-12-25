@@ -739,4 +739,26 @@ const french = {
   'This work is not among the texts that CrispFolio offers.':
       'Cette œuvre ne fait pas partie des textes proposés par CrispFolio.',
   'This work is not in your library yet.': 'Cette œuvre n’est pas encore dans votre bibliothèque.',
+
+  // Author/work browsing, word study, Arabic morphology, and selectable word aligners
+  'Browse': 'Parcourir',
+  'Browse by author and work': 'Parcourir par auteur et œuvre',
+  'Editions and translations grouped by author, work, and language':
+      'Éditions et traductions regroupées par auteur, œuvre et langue',
+  'Group by': 'Regrouper par',
+  'By author': 'Par auteur',
+  'By source': 'Par source',
+  'More dictionaries': 'Autres dictionnaires',
+  'Root': 'Racine',
+  'Search root {0}': 'Rechercher la racine {0}',
+  'Word study': 'Étude du mot',
+  '{0} occurrences in this text': '{0} occurrences dans ce texte',
+  'Forms': 'Formes',
+  'Distribution': 'Répartition',
+  'Choose word aligner…': 'Choisir l’aligneur de mots…',
+  'Choose word aligner': 'Choisir l’aligneur de mots',
+  'Statistical (built-in, offline)': 'Statistique (intégré, hors ligne)',
+  'Co-occurrence alignment from the texts alone': 'Alignement par cooccurrence à partir des textes seuls',
+  'Co-occurrence alignment with Arabic clitic stemming':
+      'Alignement par cooccurrence avec segmentation des clitiques arabes',
 };

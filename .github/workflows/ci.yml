@@ -48,6 +48,8 @@ jobs:
           done
       - name: Licences
         run: dart run tool/licence_check.dart
+      - name: Tool unit tests
+        run: PYTHONPATH=tool python3 -B -m unittest discover -s tool -p 'test_*.py' -v
 
   app:
     name: App
@@ -73,5 +75,7 @@ jobs:
         run: flutter analyze
       - name: Test
         run: flutter test
-      - name: Web build
+      - name: Web build (store-safe permissive edition)
+        run: FOLIO_STORE_BUILD=true ../tool/build_web.sh
+      - name: Web build (full open-licence edition)
         run: ../tool/build_web.sh
