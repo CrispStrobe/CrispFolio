@@ -15,7 +15,7 @@ typedef Download = ({Uint8List bytes, Map<String, int> warnings});
 
 /// Loads the sources of [entry] and builds its pack, or loads the finished
 /// pack. With [fresh], the sources serve even if there is a finished pack; they
-/// also do if the site has none. [onBytes] hears how much has arrived in total. The pack records a
+/// also do if that is not to be had. [onBytes] hears how much has arrived in total. The pack records a
 /// checksum of all sources.
 Future<Download> download(
   CatalogueEntry entry,

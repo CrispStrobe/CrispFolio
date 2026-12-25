@@ -6,7 +6,7 @@ import 'package:folio_tools/io.dart';
 import 'package:http/http.dart' as http;
 
 /// Makes the directions for the search by meaning of the large texts, for the
-/// web app's site to offer. What the folder has already stays. The library at
+/// app to download. What the folder has already stays. The library at
 /// `$FOLIO_HOME` needs the model "meaning", keeps the texts, and what is done of
 /// them if this is stopped. With `$CRISPEMBED_LIBRARY`, a Bible takes some ten
 /// minutes.

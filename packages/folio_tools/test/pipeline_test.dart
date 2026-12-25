@@ -758,6 +758,52 @@ void main() {
       }
     });
 
+    test('a translation with its original below each word', () {
+      final hebrew = PackBuilder(info('h', 'hbo', 'bible'))..passage('GEN.1.1');
+      for (final (word, lemma, morph, strong) in const [
+        ('בראשית', 'ראשית', 'Ncfsa', 'H7225'),
+        ('ברא', 'ברא', 'Vqp3ms', 'H1254'),
+        ('אלהים', 'אלהים', 'Ncmpa', 'H0430'),
+      ]) {
+        hebrew.token(word, layers: {'lemma': lemma, 'morph': morph, 'strong': strong});
+      }
+      final builder = PackBuilder(info('g', 'de', 'bible'))..passage('GEN.1.1');
+      for (final (word, link) in const [
+        ('Am', '1'),
+        ('Anfang', '1'),
+        ('schuf', '2?'),
+        ('Gott', '3'),
+      ]) {
+        builder.token(word, after: ' ', layers: {'link:h': link});
+      }
+      final h = Pack.open(hebrew.build()), g = Pack.open(builder.build());
+      Uint8List out(String format, [Set<OriginalLine> lines = const {...OriginalLine.values}]) =>
+          exportText(g, format, beside: [h], layout: ExportLayout.words, original: lines);
+      final text = utf8.decode(out('text')).replaceAll('\u200E', '').split('\n');
+      expect(text.first, 'Genesis 1:1');
+      expect(text[1].split(RegExp(' {2,}')), ['Am Anfang', 'schuf', 'Gott']);
+      expect(text[2].split(RegExp(' {2,}')), ['בראשית¹', 'ברא² ?', 'אלהים³']);
+      expect(text, contains(startsWith('Ncfsa')));
+      expect(
+        text,
+        contains(startsWith('Grammar: Ncfsa = noun, feminine singular absolute; Ncmpa')),
+      );
+      final few = utf8.decode(out('text', {OriginalLine.lemma}));
+      expect(few, isNot(contains('Ncfsa')));
+      expect(
+        utf8.decode(out('html')),
+        contains('<span>Am Anfang</span><span lang="hbo" dir="rtl">בראשית¹</span>'),
+      );
+      final page = utf8.decode(
+        ZipDecoder().decodeBytes(out('docx')).findFile('word/document.xml')!.content,
+      );
+      XmlDocument.parse(page);
+      expect(page, contains('<w:rtl/></w:rPr><w:t xml:space="preserve">בראשית¹'));
+      // The other way round, the translation stands below as before.
+      final forward = exportText(h, 'html', beside: [g], layout: ExportLayout.words);
+      expect(utf8.decode(forward), contains('<small dir="auto">Am Anfang</small>'));
+    });
+
     test('unzipped rejects archives exceeding the uncompressed size cap', () {
       final archive = Archive()..addFile(ArchiveFile.bytes('big.txt', utf8.encode('a' * 2048)));
       final zip = Uint8List.fromList(ZipEncoder().encodeBytes(archive));

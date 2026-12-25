@@ -33,6 +33,7 @@ export 'src/parallels.dart';
 export 'src/phrases.dart';
 export 'src/proofread.dart';
 export 'src/quote.dart';
+export 'src/quran.dart';
 export 'src/refs.dart';
 export 'src/rights.dart';
 export 'src/same_words.dart';

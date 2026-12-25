@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart' show CatalogueEntry;
 import 'package:folio_translate/folio_translate.dart';
 
 import 'library.dart';
@@ -24,7 +25,7 @@ abstract interface class MeaningLibrary implements Library {
   Future<Uint8List?> finishedDirections(Uri address);
 }
 
-/// The texts whose directions the site has, so that nobody needs to wait for
+/// The texts whose directions we have made, so that nobody needs to wait for
 /// them, with their size in MB. `tool/meanings.dart` made them, with the model
 /// [finishedModel].
 const finishedMeanings = {
@@ -42,7 +43,7 @@ const finishedModel = 'meaning';
 
 Uri? finishedMeaning(String text, [String? model]) =>
     finishedMeanings.containsKey(text) && (model ?? finishedModel) == finishedModel
-    ? Uri.parse('https://crispstrobe.github.io/CrispFolio/meaning/$text.$finishedModel')
+    ? Uri.parse('${CatalogueEntry.ourFiles}/meaning/$text.$finishedModel')
     : null;
 
 /// A place that means something similar: tokens [start] to [end], and how
@@ -356,7 +357,7 @@ Future<MeaningIndex?> openMeaning(MeaningLibrary library, Pack text, {String? mo
   return best;
 }
 
-/// The state of [text] to go on from with [prepareMeaning]. If the site has its
+/// The state of [text] to go on from with [prepareMeaning]. If we have made its
 /// directions, they are fetched, which needs no model.
 Future<MeaningIndex?> beginMeaning(MeaningLibrary library, Pack text, {String? model}) async {
   final own = await openMeaning(library, text, model: model);

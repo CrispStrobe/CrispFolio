@@ -18,6 +18,28 @@ Completed plan items and lanes, newest first.
   documented exact verified Hugging Face SHA-256 provenance pins for CrispEmbed in
   `docs/LECTOR_CRISPEMBED.md`; added unit tests (`lector_test.dart`, `htr_catalog_test.dart`) and
   DE/FR message strings.
+- **The Quran by sura, by revelation and by juz**: "Go to" lists the 114 suras with their Arabic
+  names, Mecca or Medina and the number of verses, in their order or in that of revelation, and the
+  thirty parts for reading. Names lead to places everywhere, also in the CLI: `Al-Baqara 255`,
+  `Ya-Sin`, `البقرة`, `Sure 2,255`, `Juz 30`. Each sura has its name above it. All this works for the
+  translations, too (`quran.dart` in `folio_core`; metadata of the Tanzil project, CC BY).
+- **Reverse interlinear**: a translation word by word has the Hebrew or Greek below, in the order of
+  the translation. Each word of the original has its number in the verse (`אֱלֹהִים³`); where a second
+  part of the translation renders the same word, only the number is repeated. In files
+  (`folio export bsb --with=wlc --view=words`, or "Word by word" when saving in the app) the
+  transliteration, dictionary form, grammar and Strong's number follow, as chosen (`--below`), with a
+  key to the abbreviations of grammar. The reader shows the words, their numbers and the
+  transliteration. `OriginalWords` in `folio_core`. Also: columns in plain text keep the order of
+  Hebrew and Arabic words, and name the verse.
+- **Finished files moved from the site to Hugging Face**: 127 packs, the copies of greCy and the
+  directions for the search by meaning of nine Bibles (774 MB) are in `cstr/crispfolio-sources` now.
+  All editions load them from there, at a fixed commit. The site of the web app had 860 MB and grew
+  with each new dictionary; GitHub Pages allows 1 GB, and every deployment uploaded everything
+  again. It has some 90 MB now. `tool/publish_assets.py` (before: `mirror_assets_to_hf.py`) uploads
+  such files with their licences and checksums, and `tool/deploy_web.sh` leaves them out.
+- **Only builds for Apple's App Store leave out CC BY-SA and CC BY-NC-SA.** The releases for Android,
+  Linux and Windows have one edition, with everything; macOS has the normal one and one for the App
+  Store.
 - **Bonaventure and Cusanus with misread words corrected**: the eleven parts of the Quaracchi *Opera omnia*,
   two smaller Latin editions and the *Opera* of Nicholas of Cusa (Paris 1514) are now finished packs (74 MB
   in `cstr/crispfolio-sources`). A program corrected 531,839 of 7,334,411 words by those of 83 Latin texts

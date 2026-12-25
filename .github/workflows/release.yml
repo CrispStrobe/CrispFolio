@@ -15,7 +15,7 @@ on:
         type: boolean
         default: false
       build_apps:
-        description: 'Build Flutter apps (Android, iOS, macOS, Windows, Linux — full & store editions)'
+        description: 'Build Flutter apps (Android, iOS, macOS, Windows, Linux)'
         type: boolean
         default: false
 
@@ -126,7 +126,7 @@ jobs:
           path: crispfolio-cli-${{ matrix.target }}.${{ matrix.archive }}
 
   app-android:
-    name: Build App (Android full & store)
+    name: Build App (Android)
     if: github.event_name == 'push' || inputs.build_apps
     runs-on: ubuntu-latest
     steps:
@@ -142,33 +142,24 @@ jobs:
           cache: true
       - name: Resolve dependencies
         run: (cd app && flutter pub get)
-      - name: Build Android APK (full open-licence edition)
+      - name: Build Android APK and AAB
         working-directory: app
         run: |
-          flutter build apk --release --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
-          cp build/app/outputs/flutter-apk/app-release.apk ../crispfolio-android-full.apk
-      - name: Build Android APK & AAB (store-safe permissive edition)
-        working-directory: app
-        run: |
-          flutter build apk --release \
-            --dart-define=FOLIO_STORE_BUILD=true \
-            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
-          cp build/app/outputs/flutter-apk/app-release.apk ../crispfolio-android-store.apk
-          flutter build appbundle --release \
-            --dart-define=FOLIO_STORE_BUILD=true \
-            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
-          cp build/app/outputs/bundle/release/app-release.aab ../crispfolio-android-store.aab
+          hash=$(git rev-parse --short HEAD)
+          flutter build apk --release --dart-define=GIT_HASH="$hash"
+          cp build/app/outputs/flutter-apk/app-release.apk ../crispfolio-android.apk
+          flutter build appbundle --release --dart-define=GIT_HASH="$hash"
+          cp build/app/outputs/bundle/release/app-release.aab ../crispfolio-android.aab
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: crispfolio-android
           path: |
-            crispfolio-android-full.apk
-            crispfolio-android-store.apk
-            crispfolio-android-store.aab
+            crispfolio-android.apk
+            crispfolio-android.aab
 
   app-linux:
-    name: Build App (Linux x64 full & store)
+    name: Build App (Linux x64)
     if: github.event_name == 'push' || inputs.build_apps
     runs-on: ubuntu-latest
     steps:
@@ -184,28 +175,20 @@ jobs:
           cache: true
       - name: Resolve dependencies
         run: (cd app && flutter pub get)
-      - name: Build Linux (full open-licence edition)
+      - name: Build Linux
         working-directory: app
         run: |
           flutter build linux --release --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
-          tar -czf ../crispfolio-linux-x64-full.tar.gz -C build/linux/x64/release/bundle .
-      - name: Build Linux (store-safe permissive edition)
-        working-directory: app
-        run: |
-          flutter build linux --release \
-            --dart-define=FOLIO_STORE_BUILD=true \
-            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
-          tar -czf ../crispfolio-linux-x64-store.tar.gz -C build/linux/x64/release/bundle .
+          tar -czf ../crispfolio-linux-x64.tar.gz -C build/linux/x64/release/bundle .
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: crispfolio-linux
           path: |
-            crispfolio-linux-x64-full.tar.gz
-            crispfolio-linux-x64-store.tar.gz
+            crispfolio-linux-x64.tar.gz
 
   app-windows:
-    name: Build App (Windows x64 full & store)
+    name: Build App (Windows x64)
     if: github.event_name == 'push' || inputs.build_apps
     runs-on: windows-latest
     steps:
@@ -218,30 +201,22 @@ jobs:
       - name: Resolve dependencies
         working-directory: app
         run: flutter pub get
-      - name: Build Windows (full open-licence edition)
+      - name: Build Windows
         working-directory: app
         shell: pwsh
         run: |
           $hash = git rev-parse --short HEAD
           flutter build windows --release --dart-define="GIT_HASH=$hash"
-          Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "..\crispfolio-windows-x64-full.zip" -Force
-      - name: Build Windows (store-safe permissive edition)
-        working-directory: app
-        shell: pwsh
-        run: |
-          $hash = git rev-parse --short HEAD
-          flutter build windows --release --dart-define=FOLIO_STORE_BUILD=true --dart-define="GIT_HASH=$hash"
-          Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "..\crispfolio-windows-x64-store.zip" -Force
+          Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "..\crispfolio-windows-x64.zip" -Force
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: crispfolio-windows
           path: |
-            crispfolio-windows-x64-full.zip
-            crispfolio-windows-x64-store.zip
+            crispfolio-windows-x64.zip
 
   app-macos:
-    name: Build App (macOS arm64 full & store)
+    name: Build App (macOS arm64, and for the App Store)
     if: github.event_name == 'push' || inputs.build_apps
     runs-on: macos-15
     steps:
@@ -254,28 +229,28 @@ jobs:
       - name: Resolve dependencies
         working-directory: app
         run: flutter pub get
-      - name: Build macOS (full open-licence edition)
+      - name: Build macOS
         working-directory: app
         run: |
           flutter build macos --release --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
-          ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/CrispFolio.app ../crispfolio-macos-arm64-full.zip
-      - name: Build macOS (store-safe permissive edition)
+          ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/CrispFolio.app ../crispfolio-macos-arm64.zip
+      - name: Build macOS (App Store edition)
         working-directory: app
         run: |
           flutter build macos --release \
             --dart-define=FOLIO_STORE_BUILD=true \
             --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
-          ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/CrispFolio.app ../crispfolio-macos-arm64-store.zip
+          ditto -c -k --sequesterRsrc --keepParent build/macos/Build/Products/Release/CrispFolio.app ../crispfolio-macos-arm64-appstore.zip
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: crispfolio-macos
           path: |
-            crispfolio-macos-arm64-full.zip
-            crispfolio-macos-arm64-store.zip
+            crispfolio-macos-arm64.zip
+            crispfolio-macos-arm64-appstore.zip
 
   app-ios:
-    name: Build App (iOS store unsigned IPA)
+    name: Build App (iOS for the App Store, unsigned)
     if: github.event_name == 'push' || inputs.build_apps
     runs-on: macos-15
     steps:
@@ -288,7 +263,7 @@ jobs:
       - name: Resolve dependencies
         working-directory: app
         run: flutter pub get
-      - name: Build iOS unsigned (store-safe permissive edition)
+      - name: Build iOS unsigned (App Store edition)
         working-directory: app
         run: |
           flutter build ios --release --no-codesign \
@@ -296,12 +271,12 @@ jobs:
             --dart-define=GIT_HASH="$(git rev-parse --short HEAD)"
           mkdir -p Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
-          zip -qr ../crispfolio-ios-store-unsigned.ipa Payload
+          zip -qr ../crispfolio-ios-appstore-unsigned.ipa Payload
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: crispfolio-ios
-          path: crispfolio-ios-store-unsigned.ipa
+          path: crispfolio-ios-appstore-unsigned.ipa
 
   publish-release:
     name: Publish GitHub Release

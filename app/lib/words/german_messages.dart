@@ -22,6 +22,10 @@ const germanMessages = {
   'Old Church Slavonic': 'Altkirchenslawisch',
   'Sanskrit': 'Sanskrit',
 
+  // What stands below the words of an original
+  'Grammar': 'Grammatik',
+  'Strong’s number': 'Strong-Nummer',
+
   // What the check of a text finds
   'medieval abbreviation glyph': 'mittelalterliches Kürzungszeichen',
   'enclitic q; abbreviation': 'q; als Kürzung von -que',

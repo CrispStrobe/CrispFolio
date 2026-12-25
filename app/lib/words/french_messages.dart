@@ -22,6 +22,10 @@ const frenchMessages = {
   'Old Church Slavonic': 'Vieux-slave',
   'Sanskrit': 'Sanskrit',
 
+  // What stands below the words of an original
+  'Grammar': 'Grammaire',
+  'Strong’s number': 'Numéro Strong',
+
   // What the check of a text finds
   'medieval abbreviation glyph': 'signe d’abréviation médiéval',
   'enclitic q; abbreviation': 'q; pour l’enclitique -que',

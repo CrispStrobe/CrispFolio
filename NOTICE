@@ -11,6 +11,11 @@ packages/folio_import/lib/src/sword_canons.g.dart is derived from pysword, Copyr
 2008-2019 Various PySword developers, under the MIT licence in
 packages/folio_import/lib/LICENSE-PYSWORD.txt.
 
+The names of the chapters of the Quran, their order of revelation and the parts for
+reading in packages/folio_core/lib/src/quran.dart are from the metadata of the Tanzil
+project, Copyright (c) 2008-2009 Tanzil.info, under CC BY
+(https://tanzil.net/docs/quran_metadata).
+
 packages/folio_core/lib/src/numbering.g.dart is generated from the versification
 tables of sillsdev/machine.py, Copyright (c) SIL Global, under the MIT licence
 in packages/folio_core/lib/LICENSE-SIL.txt.

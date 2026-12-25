@@ -8,8 +8,9 @@ String _run(String text, {bool right = false, String properties = ''}) =>
     '<w:r><w:rPr>$properties${right ? '<w:rtl/>' : ''}</w:rPr><w:t xml:space="preserve">'
     '${_x(text.replaceAll(RegExp('[\x00-\x08\x0B\x0C\x0E-\x1F]'), ''))}</w:t></w:r>';
 
-/// A line of words, each with what stands below it.
-String _wordTable(List<List<String>> words, {required bool right}) {
+/// A line of words, each with what stands below it. With [original], the second
+/// row has the words of the original, which are read from the right if it is true.
+String _wordTable(List<List<String>> words, {required bool right, bool? original}) {
   final used = [
     for (var k = 0; k < words.first.length; k++)
       if (words.any((w) => w[k].isNotEmpty)) k,
@@ -21,14 +22,20 @@ String _wordTable(List<List<String>> words, {required bool right}) {
           : row == 0
           ? '<w:bidi/>'
           : '<w:jc w:val="right"/>'}</w:pPr>'
-      '${_run(text, right: row == 0 && right, properties: row == 0 ? '' : '<w:sz w:val="17"/>')}'
+      '${_run(text, right: row == 0 ? right : row == 1 && (original ?? false), properties: row == 0 || row == 1 && original != null ? '' : '<w:sz w:val="17"/><w:szCs w:val="17"/>')}'
       '</w:p></w:tc>';
   return '<w:tbl><w:tblPr>${right ? '<w:bidiVisual/>' : ''}<w:tblW w:w="0" w:type="auto"/></w:tblPr>'
       '<w:tblGrid>${'<w:gridCol/>' * words.length}</w:tblGrid>'
       '${[for (final k in used) '<w:tr>${words.map((w) => cell(w[k], k)).join()}</w:tr>'].join()}</w:tbl>';
 }
 
-Uint8List _docx(List<Pack> texts, List<_Row> rows, List<String> credits, ExportLayout layout) {
+Uint8List _docx(
+  List<Pack> texts,
+  List<_Row> rows,
+  List<String> credits,
+  ExportLayout layout, {
+  bool reverse = false,
+}) {
   final info = texts.first.info, notes = <String>[];
   String paragraph(String runs, {String? style, bool right = false}) =>
       '<w:p><w:pPr>${style == null ? '' : '<w:pStyle w:val="$style"/>'}'
@@ -49,7 +56,13 @@ Uint8List _docx(List<Pack> texts, List<_Row> rows, List<String> credits, ExportL
       if (r.words.isNotEmpty) {
         if (numbers[i].isNotEmpty) body.write(paragraph(_run(numbers[i], properties: small)));
         for (final line in wordLines(r.words, width: 80)) {
-          body.write(_wordTable(line, right: info.rightToLeft));
+          body.write(
+            _wordTable(
+              line,
+              right: info.rightToLeft,
+              original: reverse ? texts[1].info.rightToLeft : null,
+            ),
+          );
           // Tables that touch become one.
           body.write(paragraph(_run('', properties: small)));
         }

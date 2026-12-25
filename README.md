@@ -342,16 +342,16 @@ Checks: `dart analyze .`, `dart test` in each package, `flutter test` in `app`, 
 
 ## State, builds, and licences
 
-CrispFolio ships in **two build flavours** from `.github/workflows/release.yml` (Web, CLI for
-Linux/macOS/Windows, Android APK/AAB, Linux, Windows, macOS, and unsigned iOS IPA):
+`.github/workflows/release.yml` builds the web app, the CLI for Linux, macOS and Windows, and the
+app for Android (APK and AAB), Linux, Windows, macOS and iOS (unsigned).
 
-1. **Full open-licence edition** (Web, Android APK, Windows, Linux, macOS): enables all
-   open-licence downloadable texts, dictionaries, and models (including `CC BY-SA` and
-   `CC BY-NC-SA` resources such as Perseus, GLAUx, greCy, Sefaria, and Hadith).
-2. **Store-safe permissive edition** (`--dart-define=FOLIO_STORE_BUILD=true`, for Apple App Store
-   and Google Play): restricts downloads strictly to public-domain, `CC0`, `CC-BY`, `MIT`,
-   `Apache-2.0`, and `BSD` texts and models — no copyleft, no `CC-SA`, no `CC-NC`, and no
-   `LGPL-LR`.
+**All builds and deployments offer everything with an open licence**, also texts, dictionaries and
+models under `CC BY-SA` and `CC BY-NC-SA`, such as Perseus, GLAUx, greCy, Sefaria and Hadith. Each
+names its licence.
+
+The only exception are the **builds for Apple's App Store** (iOS, and `…-appstore` for macOS), made
+with `--dart-define=FOLIO_STORE_BUILD=true`. They offer public domain, `CC0`, `CC BY`, `MIT`,
+`Apache-2.0` and `BSD` only.
 
 The web app, CLI/MCP server, and full Dart/Flutter test suites run on every push in
 `.github/workflows/ci.yml`. Real-device testing and store signing for phones, macOS, and Windows
