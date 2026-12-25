@@ -4,6 +4,48 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Schleiermacher's Republic beside the Greek**, from the edition of 1870 (`tool/platos_staat.py` leaves out its
+  editor's notes); so all 31 works that he translated are there. The Meno no longer has two pages twice.
+- **Checking a scanned text without six rows of buttons**: in `ProofreadPage` the passage, the
+  jumps, OCR and what reads the scan, and the corrections stand in one bar, and the state of the
+  passage and saving stay in view below the text. On a phone a missing scan takes one line. Models of
+  several sizes that analyse the words of a language are one card with a menu (Latin had three), and
+  long entries of a `ChoiceMenu` wrap.
+- **What dictionaries say about a passage**: below a passage the app lists the articles that cite it, with the
+  words before the citation: at *Aen.* 4.545 `revello`, "to tear away, remove", and `Sidon`. The command line has
+  `folio attested`, assistants `find_articles_citing`. Finding the marks of a text is quicker for it, too: all
+  4,230 places in the *History of Animals* take 0.3 seconds instead of 4.5.
+- **Hardened `crispstro.be` companion server, IIIF proxy, and live OCR spellcheck chips**:
+  built zero-dependency Python 3.12 companion server in `server/` (`app.py`, `Dockerfile`,
+  `docker-compose.yml`, `Caddyfile`, `README.md`, `test_server.py`, wired into CI) enforcing
+  authenticated HMAC-SHA256 sessions, SSRF-hardened allow-listed `/api/iiif-proxy` (DNS/private-IP
+  blocking, no redirects, MIME/size caps, disk cache, IP rate limit), validated
+  `POST /api/contributions` (zip-bomb, path traversal, DTD/XXE, SHA-256, SPDX open-licence,
+  per-user quotas), collaborative `GET/PUT` proofreading locks (`ETag`/`If-Match`, two-scholar
+  validation rule), and quota-limited CPU Tesseract `POST /api/ocr`; wired `iiifProxyEndpoint` into
+  `Shelf`, `SettingsPage`, and `ProofreadPage`, and added live confusion-pair OCR correction chips
+  (`suggestOcrCorrections`) in `ProofreadPage`.
+- **Incunabula/early-print discovery & work/authority registry (MED-03, MED-04) and PR #18 integration**.
+  Added `incunabula.dart` (`BibliographicCatalogue`, link-out builders for GW/ISTC/VD16/VD17/VD18/BSB-Ink/USTC,
+  `EditionRecord`, `PhysicalCopyRecord`, and `EditionCrosswalk` keeping copies, missing leaves,
+  marginalia, and per-copy image rights distinct from shared edition IDs) and `authorities.dart`
+  (`PersonAuthority`, `WorkAuthority`, `AuthorityRegistry`, `parseAuthoritySnapshotJson` enforcing
+  fail-closed permissive rights on GND/Wikidata CC0, Biblissima Etalab 2.0, and Digital Scriptorium
+  CC BY 4.0 snapshots while preserving homonyms and rejecting ambiguous auto-merges); integrated
+  PR #18's rights-gated medieval facsimile browser (`medieval_sources_page.dart`,
+  `app/assets/medieval_sources.json`, `tool/medieval_acquire.py`) with German/French l10n and
+  analyzer fixes.
+- **On-device CrispEmbed OCR, multi-provider BYOK Vision OCR, and CrispSorter-style bulk proofreading**:
+  wired native `CrispEmbed` `NativeHtrEngine` (`crispembed_blla` + `ppocrv6` / `trocr` / `qwen35_ocr`
+  Medusa) through `ModelStore` (`build.dart`, `build_io.dart`, `build_web.dart`), `Shelf`,
+  `SettingsPage` (GGUF file pickers & engine selector), and `ProofreadPage` (automatic per-line
+  `recognizeLines` when folio boxes exist or full-page `transcribeImage`); added pure-Dart
+  `ocr_service.dart` supporting BYOK Vision OCR across both OpenAI/Gemini/Ollama/Mistral
+  (`/chat/completions`) and Anthropic Claude (`/messages`) with automatic PNG/JPEG/WebP detection;
+  adopted CrispSorter's bulk Find & Replace with preview + protected-term / proofread-passage guards
+  (`previewBulkCorrection`, `applyBulkCorrection`) and confusion-pair fuzzy suggestions
+  (`suggestOcrCorrections`) in `proofread.dart` + `ProofreadPage`, with EN/DE/FR i18n and unit/widget
+  tests (`proofread_test.dart`, `ocr_service_test.dart`, `proofread_contribute_test.dart`).
 - **OCR Proofreading Mode (`ProofreadPage`) & Translation/OCR Contribution Uploads (`ContributePage`)**:
   added pure-Dart non-destructive proofreading engine (`packages/folio_core/lib/src/proofread.dart`)
   with Wikisource-compatible four-state verification (`unproofread` / `problematic` / `proofread` /
@@ -30,10 +72,6 @@ Completed plan items and lanes, newest first.
   `1290a78b` and wired `CRISPEMBED_DIACRITIZER_GREEK_SPELLING` in `NativeMarker`
   for Ancient Greek (`grc`) models with fallback on older native libraries. Fixed
   `translate_test.dart` LatinCy widget selectors for the `sm`/`md`/`lg` model lineup.
-- **What dictionaries say about a passage**: below a passage the app lists the articles that cite it, with the
-  words before the citation: at *Aen.* 4.545 `revello`, "to tear away, remove", and `Sidon`. The command line has
-  `folio attested`, assistants `find_articles_citing`. Finding the marks of a text is quicker for it, too: all
-  4,230 places in the *History of Animals* take 0.3 seconds instead of 4.5.
 - **DID-02 collocations, named collection filter, and phrase/UI audit fixes**: added
   background-frequency collocation scoring (`WordUsage.collocationsBefore` / `collocationsAfter`
   with `Frequency` / `Distinctiveness` toggle in `WordDetails`) and named collection filtering

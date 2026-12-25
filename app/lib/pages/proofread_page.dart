@@ -1,25 +1,31 @@
 import 'dart:async';
-import 'dart:convert';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_translate/folio_translate.dart' show HtrLine, HtrPoint;
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/notices.dart';
 import '../data/shelf.dart';
+import '../parts/common.dart';
 import '../parts/folio_scan.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'contribute_page.dart';
 
+/// OCR backend selection inside [ProofreadPage].
+enum OcrBackendChoice { auto, crispEmbed, byokVision, server }
+
 /// Scholarly side-by-side OCR correction and proofreading workspace
 /// (Wikisource ProofreadPage-inspired, enhanced with line-synced folio scans,
-/// non-destructive raw OCR snapshots, inline word diffs, mechanical OCR fixes,
-/// four-state verification badges, and optional Vision-LLM / server OCR).
+/// on-device CrispEmbed HTR/OCR, BYOK Vision OCR across OpenAI/Claude/Gemini/Ollama,
+/// CrispSorter-style bulk find/replace with protected terms, non-destructive raw
+/// OCR snapshots, inline word diffs, and four-state verification badges).
 class ProofreadPage extends StatefulWidget {
   const ProofreadPage({
     super.key,
@@ -52,6 +58,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
   late final TextEditingController _note = TextEditingController();
   late final TextEditingController _reviewer = TextEditingController();
   ProofreadStatus _status = ProofreadStatus.unproofread;
+  OcrBackendChoice _ocrBackend = OcrBackendChoice.auto;
   bool _saving = false;
   bool _runningOcr = false;
   bool _dirty = false;
@@ -167,7 +174,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
     });
   }
 
-  Future<Uint8List?> _currentScanBytes(http.Client client) async {
+  Future<Uint8List?> _currentScanBytes(http.Client client, Shelf shelf) async {
     if (_folios.isNotEmpty) {
       final page = _folios.firstWhere(
         (p) => _passage >= p.firstPassage && _passage <= p.lastPassage,
@@ -175,7 +182,11 @@ class _ProofreadPageState extends State<ProofreadPage> {
       );
       if (_localImages[page.folio] case final bytes?) return bytes;
       if (page.imageUrl case final uri?) {
-        final response = await client.get(uri);
+        final proxy = shelf.iiifProxyEndpoint.trim();
+        final target = proxy.isNotEmpty
+            ? Uri.parse('$proxy?url=${Uri.encodeQueryComponent(uri.toString())}')
+            : uri;
+        final response = await client.get(target);
         if (response.statusCode == 200 && response.bodyBytes.isNotEmpty) {
           return response.bodyBytes;
         }
@@ -184,14 +195,59 @@ class _ProofreadPageState extends State<ProofreadPage> {
     return _attachedScan;
   }
 
+  List<HtrLine>? _activeHtrLines() {
+    for (final page in _folios) {
+      for (final line in page.lines) {
+        if (line.passage != _passage) continue;
+        final bounds = line.bounds;
+        if (bounds == null) continue;
+        return [
+          HtrLine(
+            id: line.ref,
+            type: 'default',
+            regionId: line.region,
+            column: 0,
+            baseline: [for (final p in line.baseline) HtrPoint(p.dx, p.dy)],
+            boundary: [for (final p in line.polygon) HtrPoint(p.dx, p.dy)],
+            bbox: [bounds.left, bounds.top, bounds.right, bounds.bottom],
+            score: 1.0,
+            text: _pack.passageText(_passage).trim(),
+            confidence: line.confidence ?? -1.0,
+          ),
+        ];
+      }
+    }
+    return null;
+  }
+
+  OcrBackendChoice? _resolveOcrBackend(Shelf shelf) {
+    final canLocal = shelf.supportsLocalOcr && shelf.htrRecognizerPath.trim().isNotEmpty;
+    final canByok = shelf.service != null && shelf.service!.kind.listens;
+    final canServer = shelf.ocrEndpoint.trim().isNotEmpty;
+    return switch (_ocrBackend) {
+      OcrBackendChoice.crispEmbed => canLocal ? OcrBackendChoice.crispEmbed : null,
+      OcrBackendChoice.byokVision => canByok ? OcrBackendChoice.byokVision : null,
+      OcrBackendChoice.server => canServer ? OcrBackendChoice.server : null,
+      OcrBackendChoice.auto =>
+        canLocal
+            ? OcrBackendChoice.crispEmbed
+            : canByok
+            ? OcrBackendChoice.byokVision
+            : canServer
+            ? OcrBackendChoice.server
+            : null,
+    };
+  }
+
   Future<void> _runOcr() async {
     if (_runningOcr) return;
     final shelf = ShelfScope.of(context);
-    final ocrUrl = shelf.ocrEndpoint.trim();
-    final service = shelf.service;
-    if (ocrUrl.isEmpty && service == null) {
+    final chosen = _resolveOcrBackend(shelf);
+    if (chosen == null) {
       shelf.notices.say(
-        tr('Configure an OCR server or Vision API in Settings first.'),
+        tr(
+          'Configure on-device CrispEmbed OCR, a BYOK Vision API, or an OCR server in Settings first.',
+        ),
         kind: NoticeKind.warning,
       );
       return;
@@ -199,75 +255,47 @@ class _ProofreadPageState extends State<ProofreadPage> {
     setState(() => _runningOcr = true);
     final client = widget.httpClient ?? http.Client();
     try {
-      final bytes = await _currentScanBytes(client);
+      final bytes = await _currentScanBytes(client, shelf);
       if (bytes == null) {
         if (mounted) {
           shelf.notices.say(tr('Attach a folio scan image first.'), kind: NoticeKind.warning);
         }
         return;
       }
-      final b64 = base64Encode(bytes);
-      String? extracted;
-      if (ocrUrl.isNotEmpty) {
-        final resp = await client.post(
-          Uri.parse(ocrUrl),
-          headers: const {'Content-Type': 'application/json'},
-          body: jsonEncode({
-            'image_base64': b64,
-            'language': _pack.info.language,
-            'ref': _pack.refs[_passage],
-          }),
-        );
-        if (resp.statusCode < 200 || resp.statusCode >= 300) {
-          throw UserError('OCR server HTTP ${resp.statusCode}');
-        }
-        final decoded = jsonDecode(resp.body) as Map<String, Object?>;
-        extracted = (decoded['text'] as String?)?.trim();
-      } else if (service != null) {
-        final base = service.address.replaceAll(RegExp(r'/+$'), '');
-        final uri = Uri.parse('$base/chat/completions');
-        final headers = <String, String>{
-          'Content-Type': 'application/json',
-          if (service.key.isNotEmpty) 'Authorization': 'Bearer ${service.key}',
-        };
-        final prompt =
-            'Transcribe the exact diplomatic text of this historical scan in '
-            '${_pack.info.language} (${_pack.info.title}, passage ${_pack.refs[_passage]}). '
-            'Preserve original spelling and diacritics; output only the transcription.';
-        final resp = await client.post(
-          uri,
-          headers: headers,
-          body: jsonEncode({
-            'model': service.model,
-            'messages': [
-              {
-                'role': 'user',
-                'content': [
-                  {'type': 'text', 'text': prompt},
-                  {
-                    'type': 'image_url',
-                    'image_url': {'url': 'data:image/jpeg;base64,$b64'},
-                  },
-                ],
-              },
-            ],
-          }),
-        );
-        if (resp.statusCode < 200 || resp.statusCode >= 300) {
-          throw UserError('Vision OCR HTTP ${resp.statusCode}');
-        }
-        final decoded = jsonDecode(resp.body) as Map<String, Object?>;
-        final choices = decoded['choices'] as List<Object?>?;
-        final first = choices?.firstOrNull as Map<String, Object?>?;
-        final message = first?['message'] as Map<String, Object?>?;
-        extracted = (message?['content'] as String?)?.trim();
+      final String extracted;
+      switch (chosen) {
+        case OcrBackendChoice.crispEmbed:
+          final result = await shelf.ocrImage(bytes, lines: _activeHtrLines());
+          extracted = [for (final l in result.lines) l.text.trim()]
+              .where((t) => t.isNotEmpty)
+              .join('\n')
+              .trim();
+        case OcrBackendChoice.byokVision:
+          extracted = await ocrWithByokService(
+            shelf.service!,
+            bytes,
+            language: _pack.info.language,
+            title: _pack.info.shownTitle,
+            ref: _pack.refs[_passage],
+            client: client,
+          );
+        case OcrBackendChoice.server:
+          extracted = await ocrWithServer(
+            shelf.ocrEndpoint.trim(),
+            bytes,
+            language: _pack.info.language,
+            ref: _pack.refs[_passage],
+            client: client,
+          );
+        case OcrBackendChoice.auto:
+          extracted = '';
       }
       if (!mounted) return;
-      if (extracted == null || extracted.isEmpty) {
+      if (extracted.isEmpty) {
         shelf.notices.say(tr('OCR returned no text.'), kind: NoticeKind.warning);
       } else {
         setState(() {
-          _editor.text = extracted!;
+          _editor.text = extracted;
           _dirty = true;
         });
         shelf.notices.say(tr('OCR text inserted for review'));
@@ -280,6 +308,117 @@ class _ProofreadPageState extends State<ProofreadPage> {
     }
   }
 
+  Future<void> _openBulkReplace() async {
+    if (_dirty) {
+      await _saveCurrent();
+      if (!mounted) return;
+    }
+    final shelf = ShelfScope.of(context);
+    // The fields are still there while the dialog closes, so they keep their own text.
+    var find = '', replaceWith = '', protectedTerms = '';
+    var wholeWord = false;
+    var caseSensitive = true;
+    var includeProofread = false;
+
+    BulkCorrectionPreview computePreview() => previewBulkCorrection(
+      _pack,
+      find: find,
+      replace: replaceWith,
+      wholeWord: wholeWord,
+      caseSensitive: caseSensitive,
+      includeProofread: includeProofread,
+      protectedTerms: protectedTerms.split(','),
+    );
+
+    final confirmed = await showDialog<BulkCorrectionPreview>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) {
+          final preview = computePreview();
+          return AlertDialog(
+            title: Text(tr('Bulk find & replace')),
+            content: SizedBox(
+              width: 440,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TextField(
+                      decoration: InputDecoration(labelText: tr('Find')),
+                      onChanged: (v) => setDialogState(() => find = v),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      decoration: InputDecoration(labelText: tr('Replace with')),
+                      onChanged: (v) => setDialogState(() => replaceWith = v),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      decoration: InputDecoration(
+                        labelText: tr('Protected terms (comma-separated)'),
+                      ),
+                      onChanged: (v) => setDialogState(() => protectedTerms = v),
+                    ),
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      value: wholeWord,
+                      title: Text(tr('Whole words only')),
+                      onChanged: (v) => setDialogState(() => wholeWord = v ?? false),
+                    ),
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      value: caseSensitive,
+                      title: Text(tr('Case sensitive')),
+                      onChanged: (v) => setDialogState(() => caseSensitive = v ?? true),
+                    ),
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      value: includeProofread,
+                      title: Text(tr('Include already proofread passages')),
+                      onChanged: (v) => setDialogState(() => includeProofread = v ?? false),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      tr('{0} passages to update · {1} proofread skipped · {2} protected skipped', [
+                        preview.matchCount,
+                        preview.skippedProofread,
+                        preview.skippedProtected,
+                      ]),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+              FilledButton(
+                onPressed: preview.matchCount == 0 ? null : () => Navigator.pop(context, preview),
+                child: Text(tr('Apply ({0})', [preview.matchCount])),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    if (confirmed == null || !mounted) return;
+
+    final bytes = applyBulkCorrection(_pack, confirmed, reviewer: _reviewer.text.trim());
+    await shelf.add(bytes);
+    final updated = await shelf.open(_pack.info.id);
+    if (!mounted) return;
+    setState(() {
+      _pack = updated;
+      _folios = folioPagesOf(updated);
+      _loadPassage(_passage);
+    });
+    shelf.notices.say(tr('{0} passages updated', [confirmed.matchCount]));
+  }
+
   void _insertSymbol(String symbol) {
     final selection = _editor.selection;
     final text = _editor.text;
@@ -290,6 +429,63 @@ class _ProofreadPageState extends State<ProofreadPage> {
       selection: TextSelection.collapsed(offset: start + symbol.length),
     );
     setState(() => _dirty = true);
+  }
+
+  static final _ocrWordRe = RegExp(r'[\p{L}\p{M}]{3,}', unicode: true);
+
+  /// Collects a lightweight offline reference vocabulary from the pack's
+  /// already-proofread passages and recurring forms (≥ 2 occurrences) so
+  /// confusion-pair OCR typos surface as 1-click chips without a server.
+  Set<String> _packVocabulary() {
+    final counts = <String, int>{};
+    final trusted = <String>{};
+    final textLayer = _pack.layer('text');
+    if (textLayer == null) return const {};
+    for (var p = 0; p < _pack.passageCount; p++) {
+      final st = proofreadStateOf(_pack, p).status;
+      final isProof = st == ProofreadStatus.proofread || st == ProofreadStatus.validated;
+      final from = _pack.start(p), to = _pack.end(p);
+      for (var t = from; t < to; t++) {
+        final w = textLayer.value(t).trim();
+        if (w.length < 3 || w.contains('ſ')) continue;
+        counts[w] = (counts[w] ?? 0) + 1;
+        if (isProof) trusted.add(w);
+      }
+    }
+    return {
+      ...trusted,
+      for (final MapEntry(:key, :value) in counts.entries)
+        if (value >= 2) key,
+    };
+  }
+
+  /// Finds up to 5 high-signal confusion-pair OCR correction suggestions for
+  /// tokens currently in the editor.
+  List<({String from, String to})> _liveSuggestions() {
+    final vocab = _packVocabulary();
+    if (vocab.isEmpty) return const [];
+    final lowerVocab = {for (final w in vocab) w.toLowerCase()};
+    final seen = <String>{};
+    final out = <({String from, String to})>[];
+    for (final m in _ocrWordRe.allMatches(_editor.text)) {
+      final word = m.group(0)!;
+      if (lowerVocab.contains(word.toLowerCase()) || !seen.add(word)) continue;
+      final hits = suggestOcrCorrections(word, vocab, limit: 1);
+      if (hits.isNotEmpty && hits.first.confusionMatch) {
+        out.add((from: word, to: hits.first.word));
+        if (out.length >= 5) break;
+      }
+    }
+    return out;
+  }
+
+  void _applyWordSuggestion(String from, String to) {
+    final next = _editor.text.replaceFirst(from, to);
+    if (next == _editor.text) return;
+    setState(() {
+      _editor.text = next;
+      _dirty = true;
+    });
   }
 
   void _applyQuickFix({bool longS = false, bool ligatures = false, bool brokenHyphens = false}) {
@@ -306,9 +502,17 @@ class _ProofreadPageState extends State<ProofreadPage> {
     });
   }
 
+  Widget _menu(IconData icon, String tooltip, List<Widget> items) => MenuAnchor(
+    menuChildren: items,
+    builder: (_, menu, _) => IconButton(
+      tooltip: tooltip,
+      icon: Icon(icon),
+      onPressed: () => menu.isOpen ? menu.close() : menu.open(),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
-    FolioWords.of(context);
     final shelf = ShelfScope.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -394,6 +598,51 @@ class _ProofreadPageState extends State<ProofreadPage> {
                   ),
           );
 
+    final ocrIcon = _runningOcr
+        ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
+        : const Icon(Icons.document_scanner_outlined, size: 18);
+
+    // Stays below the text, however long that is.
+    final saving = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        alignment: WrapAlignment.end,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          ChoiceMenu<ProofreadStatus>(
+            label: tr('State of this passage'),
+            options: [
+              (ProofreadStatus.unproofread, tr('Raw')),
+              (ProofreadStatus.problematic, tr('Problem')),
+              (ProofreadStatus.proofread, tr('Checked')),
+              (ProofreadStatus.validated, tr('Validated')),
+            ],
+            value: _status,
+            onChanged: (status) => setState(() {
+              _status = status;
+              _dirty = true;
+            }),
+          ),
+          IconButton(
+            tooltip: tr('Save'),
+            onPressed: _saving ? null : () => unawaited(_saveCurrent()),
+            icon: const Icon(Icons.save_outlined),
+          ),
+          FilledButton.icon(
+            onPressed: _saving
+                ? null
+                : () => unawaited(
+                    _saveCurrent(overrideStatus: ProofreadStatus.proofread, advance: true),
+                  ),
+            icon: const Icon(Icons.check, size: 18),
+            label: Text(tr('Save & mark proofread')),
+          ),
+        ],
+      ),
+    );
+
     final editorPane = ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -411,95 +660,110 @@ class _ProofreadPageState extends State<ProofreadPage> {
                 style: theme.textTheme.labelMedium?.copyWith(color: colors.onSurfaceVariant),
               ),
             ),
-            if (_pack.passageCount > 0)
-              Text(
-                _pack.refs[_passage],
-                style: theme.textTheme.titleSmall?.copyWith(color: colors.tertiary),
-              ),
           ],
         ),
         const SizedBox(height: 6),
         LinearProgressIndicator(value: summary.fractionDone),
         const SizedBox(height: 12),
 
-        // Navigation & OCR trigger row
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            IconButton(
-              tooltip: tr('Previous passage'),
-              onPressed: _passage > 0 ? () => unawaited(_selectPassage(_passage - 1)) : null,
-              icon: const Icon(Icons.chevron_left),
-            ),
-            IconButton(
-              tooltip: tr('Next passage'),
-              onPressed: _passage + 1 < _pack.passageCount
-                  ? () => unawaited(_selectPassage(_passage + 1))
-                  : null,
-              icon: const Icon(Icons.chevron_right),
-            ),
-            OutlinedButton(
-              onPressed: () => _jumpNextMatching((s) => s.status == ProofreadStatus.unproofread),
-              child: Text(tr('Next unproofread')),
-            ),
-            OutlinedButton(
-              onPressed: () => _jumpNextMatching((s) => s.status == ProofreadStatus.problematic),
-              child: Text(tr('Next doubtful')),
-            ),
-            OutlinedButton.icon(
-              onPressed: _runningOcr ? null : _runOcr,
-              icon: _runningOcr
-                  ? const SizedBox(
-                      width: 14,
-                      height: 14,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.document_scanner_outlined, size: 18),
-              label: Text(tr('Run OCR')),
-            ),
-          ],
+        LayoutBuilder(
+          builder: (context, box) => Row(
+            children: [
+              IconButton(
+                tooltip: tr('Previous passage'),
+                onPressed: _passage > 0 ? () => unawaited(_selectPassage(_passage - 1)) : null,
+                icon: const Icon(Icons.chevron_left),
+              ),
+              if (_pack.passageCount > 0)
+                Flexible(
+                  child: Text(
+                    _pack.refs[_passage],
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleSmall?.copyWith(color: colors.tertiary),
+                  ),
+                ),
+              IconButton(
+                tooltip: tr('Next passage'),
+                onPressed: _passage + 1 < _pack.passageCount
+                    ? () => unawaited(_selectPassage(_passage + 1))
+                    : null,
+                icon: const Icon(Icons.chevron_right),
+              ),
+              _menu(Icons.skip_next_outlined, tr('Go to the next one'), [
+                MenuItemButton(
+                  onPressed: () =>
+                      _jumpNextMatching((s) => s.status == ProofreadStatus.unproofread),
+                  child: Text(tr('Next unproofread')),
+                ),
+                MenuItemButton(
+                  onPressed: () =>
+                      _jumpNextMatching((s) => s.status == ProofreadStatus.problematic),
+                  child: Text(tr('Next doubtful')),
+                ),
+              ]),
+              const Spacer(),
+              if (box.maxWidth < 480)
+                IconButton(
+                  tooltip: tr('Run OCR'),
+                  onPressed: _runningOcr ? null : _runOcr,
+                  icon: ocrIcon,
+                )
+              else
+                OutlinedButton.icon(
+                  onPressed: _runningOcr ? null : _runOcr,
+                  icon: ocrIcon,
+                  label: Text(tr('Run OCR')),
+                ),
+              _menu(Icons.arrow_drop_down, tr('What reads the scan'), [
+                for (final (backend, name) in [
+                  (OcrBackendChoice.auto, tr('OCR: Auto')),
+                  if (shelf.supportsLocalOcr) (OcrBackendChoice.crispEmbed, tr('OCR: CrispEmbed')),
+                  (OcrBackendChoice.byokVision, tr('OCR: BYOK Vision')),
+                  (OcrBackendChoice.server, tr('OCR: Server')),
+                ])
+                  MenuItemButton(
+                    leadingIcon: Icon(
+                      Icons.check,
+                      size: 18,
+                      color: backend == _ocrBackend ? null : Colors.transparent,
+                    ),
+                    onPressed: () => setState(() => _ocrBackend = backend),
+                    child: Text(name),
+                  ),
+              ]),
+              _menu(Icons.auto_fix_high_outlined, tr('Corrections'), [
+                MenuItemButton(
+                  onPressed: () => _applyQuickFix(longS: true, ligatures: true),
+                  child: Text(tr('Fix long s & ligatures')),
+                ),
+                MenuItemButton(
+                  onPressed: () => _applyQuickFix(brokenHyphens: true),
+                  child: Text(tr('Rejoin hyphens')),
+                ),
+                MenuItemButton(
+                  onPressed: () => unawaited(_openBulkReplace()),
+                  child: Text(tr('Find & replace')),
+                ),
+                MenuItemButton(
+                  onPressed: rawOcr == _editor.text.trim()
+                      ? null
+                      : () => setState(() {
+                          _editor.text = rawOcr;
+                          _dirty = true;
+                        }),
+                  child: Text(tr('Revert to raw OCR')),
+                ),
+              ]),
+            ],
+          ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
 
-        // Wikisource 4-state status selector
-        SegmentedButton<ProofreadStatus>(
-          selected: {_status},
-          onSelectionChanged: (values) => setState(() {
-            _status = values.first;
-            _dirty = true;
-          }),
-          segments: [
-            ButtonSegment(value: ProofreadStatus.unproofread, label: Text(tr('Raw'))),
-            ButtonSegment(value: ProofreadStatus.problematic, label: Text(tr('Problem'))),
-            ButtonSegment(value: ProofreadStatus.proofread, label: Text(tr('Proofread'))),
-            ButtonSegment(value: ProofreadStatus.validated, label: Text(tr('Validated'))),
-          ],
-        ),
-        const SizedBox(height: 12),
-
-        // Quick mechanical OCR fixes + scholarly glyphs
+        // Signs that a keyboard lacks
         Wrap(
           spacing: 6,
           runSpacing: 6,
           children: [
-            ActionChip(
-              label: Text(tr('Fix long s & ligatures')),
-              onPressed: () => _applyQuickFix(longS: true, ligatures: true),
-            ),
-            ActionChip(
-              label: Text(tr('Rejoin hyphens')),
-              onPressed: () => _applyQuickFix(brokenHyphens: true),
-            ),
-            if (rawOcr != _editor.text.trim())
-              ActionChip(
-                label: Text(tr('Revert to raw OCR')),
-                onPressed: () => setState(() {
-                  _editor.text = rawOcr;
-                  _dirty = true;
-                }),
-              ),
             for (final sym in const ['ſ', 'æ', 'œ', '—', '†', '[?]'])
               ActionChip(
                 label: Text(sym),
@@ -508,6 +772,22 @@ class _ProofreadPageState extends State<ProofreadPage> {
               ),
           ],
         ),
+        if (_liveSuggestions() case final suggestions when suggestions.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final s in suggestions)
+                ActionChip(
+                  avatar: const Icon(Icons.spellcheck, size: 16),
+                  label: Text('${s.from} → ${s.to}'),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () => _applyWordSuggestion(s.from, s.to),
+                ),
+            ],
+          ),
+        ],
         const SizedBox(height: 12),
 
         // Editable passage text
@@ -519,7 +799,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
           style: readingStyle(context, _pack.info.language, shelf.textSize, typed: true),
           decoration: InputDecoration(
             labelText: tr('Transcription ({0})', [
-              _pack.passageCount == 0 ? '' : _pack.refs[_passage],
+              _pack.refs.length == 0 ? '' : _pack.refs[_passage],
             ]),
             alignLabelWithHint: true,
           ),
@@ -597,29 +877,6 @@ class _ProofreadPageState extends State<ProofreadPage> {
             ),
           ],
         ),
-        const SizedBox(height: 14),
-
-        // Save actions
-        Wrap(
-          spacing: 10,
-          runSpacing: 8,
-          children: [
-            OutlinedButton.icon(
-              onPressed: _saving ? null : () => unawaited(_saveCurrent()),
-              icon: const Icon(Icons.save_outlined, size: 18),
-              label: Text(tr('Save')),
-            ),
-            FilledButton.icon(
-              onPressed: _saving
-                  ? null
-                  : () => unawaited(
-                      _saveCurrent(overrideStatus: ProofreadStatus.proofread, advance: true),
-                    ),
-              icon: const Icon(Icons.check, size: 18),
-              label: Text(tr('Save & mark proofread')),
-            ),
-          ],
-        ),
       ],
     );
 
@@ -636,15 +893,15 @@ class _ProofreadPageState extends State<ProofreadPage> {
                 widget.onJump!(_passage);
               },
             ),
-          TextButton.icon(
+          BarAction(
             onPressed: () => unawaited(
               Navigator.push(
                 context,
                 MaterialPageRoute<void>(builder: (_) => ContributePage(pack: _pack)),
               ),
             ),
-            icon: const Icon(Icons.cloud_upload_outlined, size: 18),
-            label: Text(tr('Upload')),
+            icon: Icons.cloud_upload_outlined,
+            label: tr('Upload'),
           ),
           const SizedBox(width: 8),
         ],
@@ -655,15 +912,41 @@ class _ProofreadPageState extends State<ProofreadPage> {
               children: [
                 Expanded(flex: 5, child: scanPane),
                 const VerticalDivider(width: 1),
-                Expanded(flex: 5, child: editorPane),
+                Expanded(
+                  flex: 5,
+                  child: Column(
+                    children: [
+                      Expanded(child: editorPane),
+                      const Divider(height: 1),
+                      Align(alignment: AlignmentDirectional.centerEnd, child: saving),
+                    ],
+                  ),
+                ),
               ],
             )
-          : Column(
-              children: [
-                SizedBox(height: 240, child: scanPane),
-                const Divider(height: 1),
-                Expanded(child: editorPane),
-              ],
+          : LayoutBuilder(
+              builder: (context, box) => Column(
+                children: [
+                  if (_folios.isEmpty && _attachedScan == null)
+                    ListTile(
+                      dense: true,
+                      leading: const Icon(Icons.document_scanner_outlined),
+                      title: Text(tr('No page scan attached yet')),
+                      trailing: IconButton(
+                        tooltip: tr('Attach page scan'),
+                        icon: const Icon(Icons.upload_file),
+                        onPressed: _attachStandaloneScan,
+                      ),
+                    )
+                  else
+                    // Less of it while the keyboard is there.
+                    SizedBox(height: min(240, box.maxHeight * 0.35), child: scanPane),
+                  const Divider(height: 1),
+                  Expanded(child: editorPane),
+                  const Divider(height: 1),
+                  saving,
+                ],
+              ),
             ),
     );
   }

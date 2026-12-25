@@ -75,6 +75,58 @@ class _FolderModels implements ModelStore {
   @override
   bool get linksFast => matchingLibrary != null;
 
+  @override
+  bool get supportsLocalOcr {
+    final lib = nativeLibrary('crispembed');
+    return lib != null && NativeHtrEngine.isIn(lib);
+  }
+
+  @override
+  Future<HtrPageResult> ocrImage(
+    Uint8List imageBytes, {
+    required String recognizerPath,
+    String segmenterPath = '',
+    HtrRecognizerKind kind = HtrRecognizerKind.auto,
+    List<HtrLine>? lines,
+  }) async {
+    final lib = nativeLibrary('crispembed');
+    if (lib == null) {
+      throw UserError('Native CrispEmbed library is not installed on this device.');
+    }
+    if (recognizerPath.trim().isEmpty) {
+      throw UserError('Configure a CrispEmbed recognizer GGUF model path in Settings first.');
+    }
+    final threads = (Platform.numberOfProcessors ~/ 2).clamp(1, 8);
+    final engine = NativeHtrEngine(
+      lib,
+      segmenterModel: segmenterPath.trim(),
+      recognizerModel: recognizerPath.trim(),
+      recognizerKind: kind,
+      threads: threads,
+    );
+    try {
+      if (lines != null && lines.isNotEmpty) {
+        final recognized = await engine.recognizeLines(imageBytes, lines);
+        return HtrPageResult(
+          width: 0,
+          height: 0,
+          regions: const [],
+          lines: recognized,
+          recognizer: engine.recognizerName,
+        );
+      }
+      if (segmenterPath.trim().isEmpty) {
+        throw UserError(
+          'Full-page on-device OCR needs a Kraken BLLA segmenter GGUF path in Settings, '
+          'or a folio scan with pre-segmented line boxes.',
+        );
+      }
+      return await engine.transcribeImage(imageBytes);
+    } finally {
+      await engine.close();
+    }
+  }
+
   /// Each worker of the engine in Dart holds the model in memory once.
   @override
   Future<Encoder> openEncoder(String id) async {

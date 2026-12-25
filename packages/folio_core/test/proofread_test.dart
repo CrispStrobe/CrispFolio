@@ -127,4 +127,50 @@ void main() {
       isTrue,
     );
   });
+
+  test('previewBulkCorrection skips proofread passages and protected terms', () {
+    final pack0 = _sampleOcrPack();
+    // Mark passage 0 as already proofread so bulk replace skips it by default.
+    final pack1 = Pack.open(setProofreadStatus(pack0, 0, ProofreadStatus.proofread));
+    final preview = previewBulkCorrection(
+      pack1,
+      find: 'ſ',
+      replace: 's',
+      protectedTerms: const ['ſapientia'],
+    );
+    expect(preview.skippedProofread, 1);
+    expect(preview.matchCount, 0);
+
+    // On unproofread passages, protected term blocks replacement on matching word.
+    final preview2 = previewBulkCorrection(
+      pack0,
+      find: 'ſ',
+      replace: 's',
+      protectedTerms: const ['ſapientia'],
+    );
+    expect(preview2.skippedProtected, 1);
+    expect(preview2.matchCount, 0);
+
+    // Without protection, bulk replacement updates passage 0 and preserves raw OCR.
+    final preview3 = previewBulkCorrection(pack0, find: 'ſ', replace: 's');
+    expect(preview3.matchCount, 1);
+    final applied = Pack.open(applyBulkCorrection(pack0, preview3, reviewer: 'C.S.'));
+    expect(applied.passageText(0).trim(), 'In principio sapientia.');
+    expect(proofreadStateOf(applied, 0).rawOcr, 'In principio ſapientia.');
+  });
+
+  test('suggestOcrCorrections ranks confusion-pair hits first', () {
+    final suggestions = suggestOcrCorrections('ſapientia', const [
+      'sapientia',
+      'scientia',
+      'patientia',
+      'sapientiam',
+    ]);
+    expect(suggestions.first.word, 'sapientia');
+    expect(suggestions.first.confusionMatch, isTrue);
+
+    final rnSuggestions = suggestOcrCorrections('rnagna', const ['magna', 'magni', 'ragna']);
+    expect(rnSuggestions.first.word, 'magna');
+    expect(rnSuggestions.first.confusionMatch, isTrue);
+  });
 }

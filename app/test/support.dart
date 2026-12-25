@@ -151,6 +151,23 @@ class FakeModels implements ModelStore, Translator, Encoder {
   @override
   bool get linksFast => false;
 
+  Future<HtrPageResult> Function(Uint8List imageBytes, List<HtrLine>? lines)? onLocalOcr;
+
+  @override
+  bool get supportsLocalOcr => onLocalOcr != null;
+
+  @override
+  Future<HtrPageResult> ocrImage(
+    Uint8List imageBytes, {
+    required String recognizerPath,
+    String segmenterPath = '',
+    HtrRecognizerKind kind = HtrRecognizerKind.auto,
+    List<HtrLine>? lines,
+  }) async {
+    if (onLocalOcr case final fn?) return fn(imageBytes, lines);
+    throw UserError('Local CrispEmbed OCR is not configured in this test.');
+  }
+
   /// Reads every word as if it were "كَتَبَ".
   @override
   Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) async => [
@@ -232,6 +249,7 @@ const phone = Size(390, 844), desktop = Size(1280, 850);
 /// Takes [option] from the menu that is called [menu].
 Future<void> choose(WidgetTester tester, String menu, String option) async {
   await tester.ensureVisible(find.byTooltip(menu));
+  await tester.pumpAndSettle();
   await tester.tap(find.byTooltip(menu));
   await tester.pumpAndSettle();
   await tester.tap(find.widgetWithText(MenuItemButton, option));

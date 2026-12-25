@@ -293,6 +293,11 @@ const frenchMessages = {
       'Ce fichier est endommagé : impossible de le décompresser',
   'This is not a Word document': 'Ce n’est pas un document Word',
   '"{0}" was not made from this document': '« {0} » ne provient pas de ce document',
+  'Unsupported contribution licence "{0}". Choose one of: {1}.':
+      'Une contribution ne peut pas être sous la licence « {0} ». Au choix : {1}.',
+  'Author and work are required for a contribution.':
+      'Une contribution doit indiquer l’auteur et l’œuvre.',
+  'Contributor credit is required.': 'Il manque le nom du contributeur à mentionner.',
   'This is not an EPUB': 'Ce n’est pas un fichier EPUB',
   'Line {0} is not a JSON object': 'La ligne {0} n’est pas un objet JSON',
   'The first line must name the columns: ref, text, note, or languages such as la and de':
@@ -396,6 +401,14 @@ const frenchMessages = {
       'Refus d’empaqueter le témoin non vérifié « {0} » : {1}',
   'No resolved licence for witness "{0}"': 'Aucune licence résolue pour le témoin « {0} »',
   'Invalid cached IIIF response JSON': 'JSON invalide dans la réponse IIIF mise en cache',
+  'Image rights not cleared': 'Droits d’image non vérifiés',
+  'Manifest rights or identity changed': 'Les droits ou l’identité du manifeste ont changé',
+  'Multiple sequences require review': 'Plusieurs séquences nécessitent une vérification',
+  'Manifest canvases or image origins changed':
+      'Les pages ou les origines d’images du manifeste ont changé',
+  'Unknown registry version': 'Version inconnue du registre',
+  'HTTP {0}': 'Erreur HTTP {0}',
+  'Manifest too large': 'Le manifeste est trop volumineux',
   'Empty table': 'La table est vide',
   'The table has no column "{0}"': 'La table ne contient pas de colonne « {0} »',
   'Not a MACULA table': 'Ce n’est pas une table MACULA',
@@ -428,7 +441,7 @@ const frenchMessages = {
 
   // Plato collection
   'Plato: complete works': 'Platon : œuvres complètes',
-  'The 36 works of the Thrasyllan Plato in Burnet’s Greek, with English Loeb translations and Jowett’s alternate version for twelve works, and in German by Schleiermacher for thirty, cited by Stephanus section': 'Les 36 œuvres du canon thrasylléen de Platon en grec de Burnet, avec les traductions anglaises Loeb, la version parallèle de Jowett pour douze œuvres et la traduction allemande de Schleiermacher pour trente, citées par section de Stephanus',
+  'The 36 works of the Thrasyllan Plato in Burnet’s Greek, with English Loeb translations and Jowett’s alternate version for twelve works, and in German by Schleiermacher for 31, cited by Stephanus section': 'Les 36 œuvres du canon thrasylléen de Platon en grec de Burnet, avec les traductions anglaises Loeb, la version parallèle de Jowett pour douze œuvres et la traduction allemande de Schleiermacher pour 31, citées par section de Stephanus',
   'Plato text is not a list': 'Le texte de Platon n’est pas une liste',
   'Plato row is not an object': 'La ligne de Platon n’est pas un objet',
   'Plato row needs ref and text': 'La ligne de Platon a besoin d’une référence et d’un texte',
