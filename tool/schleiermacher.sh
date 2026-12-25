@@ -15,6 +15,9 @@
 #   folio import text staat.txt --id=schleiermacher-staat --title='Der Staat' --author=Plato \
 #     --language=de --licence=LicenseRef-Public-Domain
 #
+# What the scan has misread is corrected by the words of others who wrote German then
+# (folio get idealism-edition.fichte.fsw-1 …, all of `$others` below).
+#
 # Titles and sources come from tool/schleiermacher_works.json,
 # by way of the collection `plato`. Read what it says of each work: how far it can be
 # relied on, and whether two claim the same words.
@@ -27,6 +30,13 @@ trap 'rm -rf "$bin"' EXIT
 dart compile exe packages/folio_tools/tool/match_volume.dart -o "$bin/match" >/dev/null
 
 volumes=philosophy-translations.schleiermacher
+others=
+for w in fichte.fsw-1 fichte.fsw-4 fichte.fsw-5 fichte.fsw-6 fichte.fsw-7 fichte.fsw-8 \
+  schelling.sw-i-03 schelling.sw-i-05 schelling.sw-i-07 schelling.sw-ii-01 schelling.sw-ii-02 \
+  schelling.sw-ii-03 hegel.gw-4 hegel.gw-9 hegel.gw-15 hegel.gw-18 hegel.gw-20 jacobi.jw-1 \
+  jacobi.jw-3 jacobi.jw-4-3; do
+  others=$others${others:+,}idealism-edition.$w
+done
 
 # The volume, what is to be left out of it if anything, and the works.
 volume() {
@@ -39,7 +49,8 @@ volume() {
     shift
   done
   echo "$name"
-  "$bin/match" --semantic=meaning --keep="$out/.read" --out="$out" --as=schleiermacher-deu \
+  "$bin/match" --no-page-numbers --correct="$others" --speakers=tool/schleiermacher_works.json \
+    --semantic=meaning --keep="$out/.read" --out="$out" --as=schleiermacher-deu \
     $without "$name" "$@"
 }
 

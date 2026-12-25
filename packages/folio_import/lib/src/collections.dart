@@ -466,10 +466,11 @@ final List<Collection> collections = [
     ],
     build: _plato,
     packs: (
-      at: 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/57fe77dedc75820368d9286034fc282d1098f6b2/packs',
+      at: 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/066d5d9515562025b5a72de3976db9941b8fbd29/packs',
       notes: const [
-        'Friedrich Schleiermacher’s translation as a computer read it from the printed volumes. It is '
-            'not proofread: words are misread, and some headings and page numbers stand in the text.',
+        'Friedrich Schleiermacher’s translation as a computer read it from the printed volumes. A '
+            'program corrected many misread words, and each keeps what had been read. No person has '
+            'proofread it: some words are still wrong, and some headings stand in the text.',
       ],
     ),
   ),

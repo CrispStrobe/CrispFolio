@@ -455,6 +455,7 @@ const germanMessages = {
   'Aristotle row needs ref and text': 'Aristoteles-Zeile braucht Abschnitt und Text',
   'Philosophy in translation': 'Philosophie in Übersetzung',
   'Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche': 'Gemeinfreie Übersetzungen Platons ins Deutsche von Schleiermacher sowie von Aristoteles, Epiktet, Mark Aurel, Seneca, Lukrez, Descartes, Spinoza, Kant, Hume und Nietzsche',
+  'A program corrected words that had been misread; what was read is kept beside them.': 'Ein Programm hat falsch gelesene Wörter berichtigt; was gelesen worden war, steht noch dabei.',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

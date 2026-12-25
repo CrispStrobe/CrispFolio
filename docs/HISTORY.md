@@ -9,6 +9,16 @@ Completed plan items and lanes, newest first.
   It is kept when the marks are added again.
 - **FD-9, one choice for all places**: the details of such a word offer the same reading for the other
   doubtful places where the word was read the same way, and the way back for those that were changed.
+- **Misread words of scanned books are put right**: "Correct misread words" in the menu of a scanned text, or
+  `folio correct <text>` (assistants: `correct_misreadings`), compares it with well-proofread texts in its
+  language and stores a corrected copy. It learns from the scan itself which letters are confused (`dafs` for
+  `daß`, `spracli` for `sprach`, `ſacit` for `facit`, `quz` for `quæ`), joins words that a line or page has
+  broken and parts those that ran together. What had been read is kept, and the app shows it with the word.
+  With 50 works of the Fathers after Migne, 34,000 of 533,000 words were corrected in volume 158 of the Patrologia
+  Latina, 49,000 of 878,000 in Bonaventure's second volume, and 69,000 of 315,000 in the Cusanus of 1514, in
+  about 6 seconds each. Old prints keep their spelling (`vnum`, `siue`, `quæ`).
+- **Schleiermacher's Plato with fewer mistakes**: all 31 works were made anew so, with some 26,000 words
+  corrected, the names of the speakers put right, and without the numbers of pages and sheets.
 - **What else a word may be, by the model**: a doubtful word that a model marked also names its next
   two readings, in the app, `folio marks` and `add_marks` ("by the model"), and in the marks stored
   with a text. Results are in [DESIGN.md](DESIGN.md#points-and-accents).

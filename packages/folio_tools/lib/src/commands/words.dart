@@ -136,6 +136,43 @@ Future<Json> _marks(Library library, Json a) async {
   };
 }
 
+Future<Json> _correct(Library library, Json a) async {
+  if (library is! WritableLibrary) throw UserError('This library cannot be changed');
+  final pack = await library.open(a['text'] as String), info = pack.info;
+  final as = a['id'] as String? ?? correctedId(info);
+  final from =
+      (a['from'] as String?)?.split(',').map((s) => s.trim()).toList() ??
+      [for (final p in correctionSources(library, info)) p.id];
+  final others = [for (final id in from) await library.open(id)];
+  final known = others.fold(0, (n, p) => n + p.tokenCount);
+  if (known < correctionWords) {
+    throw UserError(
+      'To correct ${info.id}, texts in the same language with 100,000 words or more are needed; '
+      'there are $known. Try: folio works --language=${info.language}',
+    );
+  }
+  final bytes = correctMisreadings(pack, others, id: as), made = Pack.open(bytes);
+  currentCancellationToken()?.throwIfCancelled();
+  await library.store(bytes);
+  final read = made.layer(misreadLayer)!, text = made.layer('text')!;
+  final changes = <(String, String), int>{};
+  for (var t = 0; t < made.tokenCount; t++) {
+    if (read.value(t).isEmpty) continue;
+    changes.update((read.value(t), text.value(t)), (n) => n + 1, ifAbsent: () => 1);
+  }
+  final most = changes.entries.toList()..sort((x, y) => y.value - x.value);
+  return {
+    'stored': as,
+    'words': made.tokenCount,
+    'corrected': changes.values.fold<int>(0, (x, y) => x + y),
+    'learnt_from': [for (final p in others) p.info.id],
+    'most_often': [
+      for (final MapEntry(key: (read, printed), value: times) in most.take(20))
+        {'read': read, 'printed': printed, 'times': times},
+    ],
+  };
+}
+
 Future<Json> _addMarks(Library library, Json a) async {
   if (library is! WritableLibrary) throw UserError('This library cannot be changed');
   final pack = await library.open(a['text'] as String), info = pack.info;

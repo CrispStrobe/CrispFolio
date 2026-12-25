@@ -343,6 +343,13 @@ class _WordDetailsState extends State<_WordDetails> {
               ],
             ),
           ),
+          if (part[misreadLayer] case final read?)
+            Text(
+              tr('Corrected by a program; “{0}” had been read', [read]),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
           if (part['gloss'] case final gloss?)
             Text(gloss.replaceAll('.', ' '), style: theme.textTheme.bodyLarge),
           if (part['sense'] case final sense?)

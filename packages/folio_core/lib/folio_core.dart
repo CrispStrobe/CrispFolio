@@ -21,6 +21,7 @@ export 'src/links.dart';
 export 'src/marks.dart';
 export 'src/marks_layer.dart';
 export 'src/match_texts.dart';
+export 'src/misreadings.dart';
 export 'src/morphology.dart';
 export 'src/names.dart';
 export 'src/numbering.dart';

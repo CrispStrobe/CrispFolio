@@ -329,6 +329,21 @@ class _TextMenu extends StatelessWidget {
     }
   }
 
+  Future<void> _correct(BuildContext context) async {
+    final shelf = ShelfScope.of(context), notices = shelf.notices;
+    try {
+      final words = await notices.during(
+        tr('Correcting misread words in {0}', [info.shownTitle]),
+        shelf.correct(info.id),
+      );
+      notices.say(
+        tr('{0} words corrected. The corrected text stands beside the old one.', [grouped(words)]),
+      );
+    } catch (e) {
+      notices.say(explain(e), kind: NoticeKind.error);
+    }
+  }
+
   @override
   Widget build(BuildContext context) => PopupMenuButton<VoidCallback>(
     tooltip: tr('More about {0}', [info.shownTitle]),
@@ -340,6 +355,8 @@ class _TextMenu extends StatelessWidget {
       ),
       if (item != null && ShelfScope.of(context).canFindLemmas(item!))
         PopupMenuItem(value: () => _findLemmas(context), child: Text(tr('Find dictionary forms'))),
+      if (item != null && ShelfScope.of(context).canCorrect(item!))
+        PopupMenuItem(value: () => _correct(context), child: Text(tr('Correct misread words'))),
       if (item != null)
         PopupMenuItem(
           value: () =>

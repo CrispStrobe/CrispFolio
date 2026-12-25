@@ -70,6 +70,10 @@ const french = {
   'Texts to download': 'Textes à télécharger',
   'Dictionaries and notes to download': 'Dictionnaires et notes à télécharger',
   'Continue at {0}': 'Reprendre à {0}',
+  'Correcting misread words in {0}': 'Correction des mots mal lus dans {0}',
+  '{0} words corrected. The corrected text stands beside the old one.':
+      '{0} mots corrigés. Le texte corrigé se trouve à côté de l’ancien.',
+  'Correct misread words': 'Corriger les mots mal lus',
   'Finding the dictionary forms of {0}': 'Recherche des formes de base de {0}',
   '{0} can now be searched by dictionary form':
       '{0} peut désormais être recherché par forme de base',
@@ -574,6 +578,8 @@ const french = {
   'from {0}': 'de {0}',
   'Meaning here: {0}': 'Sens ici : {0}',
   'Other words for "{0}"': 'Autres mots pour « {0} »',
+  'Corrected by a program; “{0}” had been read':
+      'Corrigé par un programme ; il avait été lu « {0} »',
   'Found by a program, not checked': 'Déterminé par un programme, non vérifié',
   'Lemma guessed, not analysed': 'Lemme supposé, non analysé',
   'Supplied by the editor, in whole or in part': 'Restitué par l’éditeur, en tout ou en partie',

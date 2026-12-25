@@ -70,6 +70,10 @@ const german = {
   'Texts to download': 'Texte zum Herunterladen',
   'Dictionaries and notes to download': 'Wörterbücher und Anmerkungen zum Herunterladen',
   'Continue at {0}': 'Weiter bei {0}',
+  'Correcting misread words in {0}': 'Falsch gelesene Wörter in {0} werden berichtigt',
+  '{0} words corrected. The corrected text stands beside the old one.':
+      '{0} Wörter berichtigt. Der berichtigte Text steht neben dem alten.',
+  'Correct misread words': 'Falsch gelesene Wörter berichtigen',
   'Finding the dictionary forms of {0}': 'Grundformen werden gesucht: {0}',
   '{0} can now be searched by dictionary form': '{0} lässt sich jetzt nach Grundformen durchsuchen',
   'More about {0}': 'Mehr zu {0}',
@@ -574,6 +578,8 @@ const german = {
   'from {0}': 'von {0}',
   'Meaning here: {0}': 'Bedeutung hier: {0}',
   'Other words for "{0}"': 'Andere Wörter für „{0}“',
+  'Corrected by a program; “{0}” had been read':
+      'Von einem Programm berichtigt; gelesen worden war „{0}“',
   'Found by a program, not checked': 'Von einem Programm bestimmt, nicht geprüft',
   'Lemma guessed, not analysed': 'Grundform geraten, nicht bestimmt',
   'Supplied by the editor, in whole or in part': 'Ganz oder teilweise vom Herausgeber ergänzt',
