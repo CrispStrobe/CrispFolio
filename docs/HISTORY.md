@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- `folio transcribe` keeps earlier pages only if image, models and settings are the same, and says so
+  if the installed CrispEmbed cannot read manuscripts. The apps ask for its functions only if the
+  CrispEmbed they are built with has them.
 - **FH-2, Native CrispEmbed HTR bridge and `folio transcribe`**: exported `crispembed_blla_*`,
   `ppocrv6_ocr_*`, and `stbi_load_from_memory`/`stbi_image_free` in `native/crispembed.cmake`;
   added pure-Dart HTR models (`packages/folio_translate/lib/src/htr.dart`) and persistent

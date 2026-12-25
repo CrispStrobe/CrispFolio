@@ -185,6 +185,16 @@ void main() {
       );
       expect(exitAgain, 0);
       expect(thirdEngine.calls, 2);
+
+      // 4. What was made with other settings does not count
+      final fourthEngine = _FakeHtrEngine((bytes, idx) async => _twoColumnPage('masked'));
+      final exitOther = await runCli(
+        ['transcribe', scans.path, '--id=cod4135', '--crop=polygon-mask'],
+        library: lib,
+        htrEngine: fourthEngine,
+      );
+      expect(exitOther, 0);
+      expect(fourthEngine.calls, 2);
     },
   );
 

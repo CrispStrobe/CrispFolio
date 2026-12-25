@@ -665,6 +665,15 @@ class NativeHtrEngine implements HtrEngine, Closeable {
     this.idle = _idle,
   });
 
+  /// Whether [library] can read manuscripts. Older ones cannot.
+  static bool isIn(String library) {
+    try {
+      return DynamicLibrary.open(library).providesSymbol('crispembed_blla_init');
+    } on ArgumentError {
+      return false;
+    }
+  }
+
   /// Path to `libfolio_crispembed` / `libcrispembed`.
   final String library;
 

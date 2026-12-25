@@ -344,13 +344,23 @@ Future<TranscriptionSummary> transcribeManuscript(
     cancel?.throwIfCancelled();
     final source = sources[i];
     final cacheFile = File('${stateDir.path}/${_safeFileKey(source.folio, i)}');
+    // Another image, model or setting gives another text.
+    final made = [
+      source.imageRef,
+      if (engine case NativeHtrEngine(:final segmenterModel, :final recognizerModel)) ...[
+        segmenterModel,
+        recognizerModel,
+      ],
+      '$baselineThreshold $regionThreshold ${cropMode.name}',
+    ].join('\n');
     HtrPageResult pageResult;
     var fromCache = false;
+    final earlier = !again && cacheFile.existsSync()
+        ? jsonDecode(await cacheFile.readAsString()) as Map<String, Object?>
+        : null;
 
-    if (!again && cacheFile.existsSync()) {
-      pageResult = HtrPageResult.fromJson(
-        jsonDecode(await cacheFile.readAsString()) as Map<String, Object?>,
-      );
+    if (earlier != null && earlier['made'] == made) {
+      pageResult = HtrPageResult.fromJson(earlier);
       cached++;
       fromCache = true;
     } else {
@@ -364,7 +374,7 @@ Future<TranscriptionSummary> transcribeManuscript(
       );
       final part = File('${cacheFile.path}.part');
       await part.writeAsString(
-        '${const JsonEncoder.withIndent('  ').convert(pageResult.toJson())}\n',
+        '${const JsonEncoder.withIndent('  ').convert({'made': made, ...pageResult.toJson()})}\n',
       );
       await part.rename(cacheFile.path);
       transcribed++;
@@ -416,6 +426,9 @@ NativeHtrEngine openNativeHtrEngine({
     throw UserError(
       'Native CrispEmbed library not found. Build it with native/build.sh or set CRISPEMBED_LIBRARY.',
     );
+  }
+  if (!NativeHtrEngine.isIn(lib)) {
+    throw UserError('This CrispEmbed cannot read manuscripts yet. It needs a newer one: $lib');
   }
   if (!File(segmenterModel).existsSync()) {
     throw UserError('Segmenter model not found: $segmenterModel');
