@@ -296,6 +296,10 @@ class Shelf extends ChangeNotifier
   /// Whether Arabic words are shown with their final case and mood vowels.
   bool showCaseEndings = true;
 
+  /// Whether texts with an expanded/normalised edition layer show that layer
+  /// instead of the strictly diplomatic transcription.
+  bool showEdition = true;
+
   /// Whether the sentence of a word is shown as a tree.
   bool showSentence = false;
 
@@ -350,6 +354,7 @@ class Shelf extends ChangeNotifier
       showGlosses = s['glosses'] as bool? ?? true;
       showPoints = s['points'] as bool? ?? true;
       showCaseEndings = s['caseEndings'] as bool? ?? true;
+      showEdition = s['edition'] as bool? ?? true;
       showSentence = s['sentence'] as bool? ?? false;
       glossary = s['glossary'] as String? ?? '';
       wishes = s['wishes'] as String? ?? '';
@@ -680,6 +685,7 @@ class Shelf extends ChangeNotifier
       'glosses': showGlosses,
       'points': showPoints,
       'caseEndings': showCaseEndings,
+      'edition': showEdition,
       'sentence': showSentence,
       'glossary': glossary,
       'wishes': wishes,

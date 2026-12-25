@@ -25,6 +25,7 @@ import '../parts/reader_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'citations_page.dart';
+import 'collation_page.dart';
 import 'reader/controller.dart';
 import 'search_page.dart';
 import 'statistics_page.dart';

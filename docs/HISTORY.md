@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Diplomatic/edition reader toggle and witness collation UI in the app**: added persistent
+  `Shelf.showEdition` and an `Edition text` toggle in the reader options bar whenever a pack carries
+  a deterministic `edition` layer (`FH-3a`), wired through `PassageText` and `WordDetails` (showing
+  the diplomatic or edition counterpart beneath the headline whenever they differ); added
+  `CollationPage` (`app/lib/pages/collation_page.dart`) reachable from `ReaderBar` (`Collate`) to
+  run `collateWitnesses` (`COL-1`) offline between any two installed witnesses or between a pack's
+  diplomatic `text` and `edition` layers, with agreement stats, spelling/punctuation toggles,
+  per-kind filters, jump-to-passage, and witness opening; added German and French translations and
+  widget tests in `app/test/collation_test.dart`.
 - **FH-3, High-accuracy local HTR models, `--redo=doubtful`, and LLM/semi-diplomatic `folio expand`**:
   exported `math_ocr_*` (medieval TrOCR) and `qwen35_ocr_*` (`Medusa0.2Line-4B`) conditionally
   alongside Kraken BLLA and PP-OCRv6 in `native/crispembed.cmake`; extended `NativeHtrEngine`

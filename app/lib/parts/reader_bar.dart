@@ -20,6 +20,7 @@ class ReaderBar extends StatefulWidget {
     required this.onStatistics,
     required this.onAids,
     this.onCitations,
+    this.onCollate,
   });
 
   final Pack pack;
@@ -28,7 +29,7 @@ class ReaderBar extends StatefulWidget {
   /// Whether a machine translation is on the page.
   final bool machine;
   final VoidCallback onGoTo, onWarn, onStatistics;
-  final VoidCallback? onCitations;
+  final VoidCallback? onCitations, onCollate;
   final void Function(int passage) onJump;
 
   /// Null if the aids for the text are on the page already.
@@ -140,6 +141,8 @@ class _ReaderBarState extends State<ReaderBar> {
                   PopupMenuItem(value: widget.onStatistics, child: Text(tr('Statistics'))),
                   if (widget.onCitations case final citations?)
                     PopupMenuItem(value: citations, child: Text(tr('Citations'))),
+                  if (widget.onCollate case final collate?)
+                    PopupMenuItem(value: collate, child: Text(tr('Collate'))),
                   if (widget.onAids case final aids?)
                     PopupMenuItem(value: aids, child: Text(tr('Dictionaries and other aids'))),
                   PopupMenuItem(
@@ -199,6 +202,8 @@ class _ReaderBarState extends State<ReaderBar> {
             Text('$share %', style: theme.textTheme.bodySmall),
             if (widget.onCitations case final citations?)
               TextButton(onPressed: citations, child: Text(tr('Citations'))),
+            if (widget.onCollate case final collate?)
+              TextButton(onPressed: collate, child: Text(tr('Collate'))),
             if (widget.onAids case final aids?)
               TextButton(onPressed: aids, child: Text(tr('Aids'))),
             if (width >= 1000)

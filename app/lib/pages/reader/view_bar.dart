@@ -224,6 +224,7 @@ class _OptionsBar extends StatelessWidget {
         ? null
         : linkModelsFor(pack, other).where(shelf.canHold).firstOrNull;
     final points = [pack, ?other].any((p) => hasAddedMarks(p.info));
+    final edition = [pack, ?other].any((p) => p.layerNames.contains(editionLayer));
     final caseEndings = [pack, ?other].any(
       (p) =>
           hasCaseEndings(p.info.language) &&
@@ -243,7 +244,8 @@ class _OptionsBar extends StatelessWidget {
       ]),
       _ => null,
     };
-    if (hint == null && !(open && (latin || glosses || points || caseEndings || other != null))) {
+    if (hint == null &&
+        !(open && (latin || glosses || points || edition || caseEndings || other != null))) {
       return const SizedBox.shrink();
     }
     return Container(
@@ -281,6 +283,15 @@ class _OptionsBar extends StatelessWidget {
               selected: shelf.showPoints,
               onSelected: (v) {
                 shelf.showPoints = v;
+                shelf.saveSettings();
+              },
+            ),
+          if (open && edition)
+            FilterChip(
+              label: Text(tr('Edition text')),
+              selected: shelf.showEdition,
+              onSelected: (v) {
+                shelf.showEdition = v;
                 shelf.saveSettings();
               },
             ),

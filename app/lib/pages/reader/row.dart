@@ -163,6 +163,7 @@ class _RowState extends State<_Row> {
       counterparts: _counterparts(pack),
       points: shelf.showPoints,
       caseEndings: shelf.showCaseEndings,
+      edition: shelf.showEdition && pack.layerNames.contains(editionLayer),
       citations: identical(pack, widget.pack) ? widget.citations : const [],
       onWord: (token) => widget.onWord(pack, token),
       onCitation: identical(pack, widget.pack) ? widget.onCitation : null,

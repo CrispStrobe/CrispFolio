@@ -64,20 +64,41 @@ class _WordDetailsState extends State<_WordDetails> {
     final info = _pack.info;
     final word = widget.detail.word!;
     final direction = info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
+    final diplomatic = markedText(
+      _pack,
+      word.$2,
+      word.$3,
+      marks: _shelf.showPoints,
+      caseEndings: _shelf.showCaseEndings,
+    ).trim().replaceAll(RegExp(r'[,.;·:]+$'), '');
+    final edLayer = _pack.layer(editionLayer);
+    final editionText = edLayer == null
+        ? null
+        : [
+            for (var t = word.$2; t < word.$3; t++)
+              '${edLayer.value(t).isEmpty ? _pack.layer('text')!.value(t) : edLayer.value(t)}'
+                  '${_pack.layer('after')!.value(t)}',
+          ].join().trim().replaceAll(RegExp(r'[,.;·:]+$'), '');
+    final hasDiff = editionText != null && editionText.isNotEmpty && editionText != diplomatic;
+    final shownHeadline = hasDiff && _shelf.showEdition ? editionText : diplomatic;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          markedText(
-            _pack,
-            word.$2,
-            word.$3,
-            marks: _shelf.showPoints,
-            caseEndings: _shelf.showCaseEndings,
-          ).trim().replaceAll(RegExp(r'[,.;·:]+$'), ''),
+          shownHeadline,
           textDirection: direction,
           style: readingStyle(context, info.language, 32).copyWith(height: 1.4),
         ),
+        if (hasDiff)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(
+              _shelf.showEdition
+                  ? tr('Diplomatic text: {0}', [diplomatic])
+                  : tr('Edition text: {0}', [editionText]),
+              style: theme.textTheme.bodySmall,
+            ),
+          ),
         ?_points(context, word.$2),
         for (final (i, part) in _parts.indexed)
           _part(context, part, word.$2 + i, alone: _parts.length == 1),

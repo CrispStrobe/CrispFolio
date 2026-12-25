@@ -20,6 +20,7 @@ class PassageText extends StatefulWidget {
     this.counterparts = const {},
     this.points = false,
     this.caseEndings = true,
+    this.edition = false,
     this.citations = const [],
     this.onWord,
     this.onCitation,
@@ -48,6 +49,9 @@ class PassageText extends StatefulWidget {
   /// Whether Arabic words keep their final case and mood vowels.
   final bool caseEndings;
 
+  /// Whether to show the `edition` layer instead of the diplomatic `text`.
+  final bool edition;
+
   /// Verified inline citations in this passage that link to installed texts.
   final List<ResolvedCitation> citations;
   final void Function(int token)? onWord;
@@ -66,8 +70,13 @@ class _PassageTextState extends State<PassageText> {
   /// Rendered character ranges of verified inline citations in this paragraph.
   final _citationRanges = <({int start, int end, ResolvedCitation citation})>[];
 
-  String _word(int token) =>
-      shownWord(widget.pack, token, marks: widget.points, caseEndings: widget.caseEndings);
+  String _word(int token) {
+    if (widget.edition) {
+      final ed = widget.pack.layer(editionLayer)?.value(token);
+      if (ed != null && ed.isNotEmpty) return ed;
+    }
+    return shownWord(widget.pack, token, marks: widget.points, caseEndings: widget.caseEndings);
+  }
 
   void _tap(TapUpDetails details) {
     final box = _key.currentContext!.findRenderObject()! as RenderParagraph;

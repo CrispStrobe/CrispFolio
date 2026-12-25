@@ -444,7 +444,8 @@ class _ReaderState extends State<_Reader> {
     final hasCaseEndingsSwitch =
         hasCaseEndings(_info.language) &&
         (!lacksMarks(_pack) || (hasAddedMarks(_info) && shelf.showPoints));
-    final hasTextOptions = hasAddedMarks(_info) || hasCaseEndingsSwitch;
+    final hasTextOptions =
+        hasAddedMarks(_info) || hasCaseEndingsSwitch || _pack.layerNames.contains(editionLayer);
     final page = Column(
       children: [
         _ViewBar(
@@ -563,6 +564,17 @@ class _ReaderState extends State<_Reader> {
                   ? () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => CitationsPage(pack: _pack, onJump: _jump),
+                      ),
+                    )
+                  : null,
+              onCollate: canCollate(shelf, _pack)
+                  ? () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => CollationPage(
+                          pack: _pack,
+                          initialWitnessId: beside?.info.id,
+                          onJump: _jump,
+                        ),
                       ),
                     )
                   : null,

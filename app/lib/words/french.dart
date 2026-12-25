@@ -471,6 +471,24 @@ const french = {
   'Show in this text': 'Voir dans ce texte',
   'No citations found between this text and the other texts in your library.':
       'Aucune citation trouvée entre ce texte et les autres textes de votre bibliothèque.',
+  'Edition text': 'Texte édité',
+  'Diplomatic text: {0}': 'Texte diplomatique : {0}',
+  'Edition text: {0}': 'Texte édité : {0}',
+  'Diplomatic → Edition': 'Diplomatique → Édition',
+  'Collate': 'Collationner',
+  'No other witness available to collate.': 'Aucun autre témoin disponible pour la collation.',
+  'Witness': 'Témoin',
+  '{0} % agreement · {1} differences': '{0} % de concordance · {1} différences',
+  'Spelling variants': 'Variantes orthographiques',
+  'Quotation marks and brackets': 'Guillemets et crochets',
+  'Omission': 'Omission',
+  'Insertion': 'Ajout',
+  'Substitution': 'Substitution',
+  'Spelling': 'Orthographe',
+  'Punctuation': 'Ponctuation',
+  'No differences found between these two texts.':
+      'Aucune différence trouvée entre ces deux textes.',
+  'Open witness': 'Ouvrir le témoin',
 
   // A word
   'Hide the sentence': 'Masquer la phrase',
