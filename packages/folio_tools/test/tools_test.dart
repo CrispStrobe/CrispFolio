@@ -1592,6 +1592,8 @@ void main() {
       'CC-BY-SA-4.0',
       'CC-BY-NC-SA-4.0',
       'LGPL-LR',
+      // Free also in apps that are sold, as for the fonts of the app.
+      'OFL-1.1',
     };
     final ids = <String>{};
     for (final m in allModels) {
@@ -1611,6 +1613,7 @@ void main() {
     expect(allModels.singleWhere((m) => m.id == 'm2m100').storeSafe, isTrue);
     expect(allModels.singleWhere((m) => m.id == 'words-grc').storeSafe, isTrue);
     expect(allModels.singleWhere((m) => m.id == 'names-grc').storeSafe, isTrue);
+    expect(allModels.singleWhere((m) => m.id == 'marks-older-hebrew-rules').storeSafe, isTrue);
     expect(allModels.singleWhere((m) => m.id == 'words-grc-classical').storeSafe, isFalse);
     expect(allModels.singleWhere((m) => m.id == 'words-grc-koine').storeSafe, isFalse);
     expect(allModels.singleWhere((m) => m.id == 'words-grc-nt').storeSafe, isFalse);
