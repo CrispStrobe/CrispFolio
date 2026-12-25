@@ -67,7 +67,8 @@ const frenchMessages = {
       'Recherche par le sens dans une centaine de langues',
   'Parallel passages within the Hebrew Bible, by MiqraBERT':
       'Passages parallèles au sein de la Bible hébraïque, par MiqraBERT',
-  'Nearly all languages, best for prose; needs the native library of CrispASR': 'Presque toutes les langues, idéal pour la prose ; nécessite la bibliothèque native de CrispASR',
+  'Nearly all languages, best for prose; needs the native library of CrispASR':
+      'Presque toutes les langues, idéal pour la prose ; nécessite la bibliothèque native de CrispASR',
   'Latin, Hebrew, Persian, Arabic and others to German, English and Dutch':
       'Latin, hébreu, persan, arabe et autres vers l’allemand, l’anglais et le néerlandais',
   'Arabic to German': 'Arabe – allemand',
@@ -91,10 +92,14 @@ const frenchMessages = {
 
   // Services of translation
   'With your own key from Anthropic': 'Avec votre propre clé Anthropic',
-  'With your own key. Few old languages. Web pages cannot reach it, so not in the browser': 'Avec votre propre clé. Peu de langues anciennes. Inaccessible depuis une page web, donc indisponible dans le navigateur',
-  'Modern languages only. libretranslate.com needs a key, your own server does not': 'Langues modernes uniquement. libretranslate.com exige une clé, contrairement à votre propre serveur',
-  'Passes texts on to Google Translate, without a key. The address can be any server that runs Lingva, best your own': 'Transmet les textes à Google Traduction, sans clé. L’adresse peut être tout serveur exécutant Lingva, de préférence le vôtre',
-  'Free without a key, a few thousand characters a day. Little known for old texts': 'Gratuit sans clé, quelques milliers de caractères par jour. Peu éprouvé pour les textes anciens',
+  'With your own key. Few old languages. Web pages cannot reach it, so not in the browser':
+      'Avec votre propre clé. Peu de langues anciennes. Inaccessible depuis une page web, donc indisponible dans le navigateur',
+  'Modern languages only. libretranslate.com needs a key, your own server does not':
+      'Langues modernes uniquement. libretranslate.com exige une clé, contrairement à votre propre serveur',
+  'Passes texts on to Google Translate, without a key. The address can be any server that runs Lingva, best your own':
+      'Transmet les textes à Google Traduction, sans clé. L’adresse peut être tout serveur exécutant Lingva, de préférence le vôtre',
+  'Free without a key, a few thousand characters a day. Little known for old texts':
+      'Gratuit sans clé, quelques milliers de caractères par jour. Peu éprouvé pour les textes anciens',
   'Name the model to use': 'Indiquez le modèle à utiliser',
   'The address must begin with https:// or http://':
       'L’adresse doit commencer par https:// ou http://',
@@ -130,7 +135,8 @@ const frenchMessages = {
   'Perseus: Latin': 'Perseus : latin',
   'Latin authors of the republic and the empire, many with an English translation':
       'Auteurs latins de la République et de l’Empire, souvent avec traduction anglaise',
-  'Greek works to AD 1000 that Perseus does not have: medicine, philosophy, church fathers': 'Œuvres grecques jusqu’à l’an 1000 absentes de Perseus : médecine, philosophie, Pères de l’Église',
+  'Greek works to AD 1000 that Perseus does not have: medicine, philosophy, church fathers':
+      'Œuvres grecques jusqu’à l’an 1000 absentes de Perseus : médecine, philosophie, Pères de l’Église',
   'Greek texts from Homer to late antiquity with lemma, form and syntax of every word':
       'Textes grecs d’Homère à l’Antiquité tardive avec lemme, forme et syntaxe de chaque mot',
   'Greek texts from Homer to the fifth century with lemmas and morphology':
@@ -140,10 +146,18 @@ const frenchMessages = {
       'Volumes de Migne absents des autres corpus, avec lemme et catégorie de chaque mot',
   'Latin church fathers in the Vienna editions':
       'Pères de l’Église latins dans les éditions de Vienne',
-  'Latin church writers in the editions of Migne':
-      'Écrivains ecclésiastiques latins dans les éditions de Migne',
+  'Patrologia Latina, corrected selections': 'Patrologia Latina, choix corrigé',
+  'Machine-corrected selections from Migne’s Patrologia Latina, 1,278 works':
+      'Sélection corrigée automatiquement de la Patrologia Latina de Migne, 1 278 œuvres',
+  'Patrologia Latina (Migne), all volumes': 'Patrologia Latina (Migne), tous les volumes',
+  'All 221 volumes of J.-P. Migne’s Patrologia Latina (1844–1864), from public-domain scans, one volume at a time':
+      'Les 221 volumes de la Patrologia Latina de J.-P. Migne (1844–1864), numérisations du domaine public, volume par volume',
+  'Patrologia Graeca (Migne), all volumes': 'Patrologia Graeca (Migne), tous les volumes',
+  'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text':
+      'Les 161 volumes de la Patrologia Graeca de J.-P. Migne (1857–1866), OCR du domaine public et texte grec CC BY 4.0 de clement315',
   'Further editions': 'Autres éditions',
-  'Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae': 'Commentaires sur Aristote, fragments de poètes et de philosophes, Philon, Libanios, chaînes exégétiques',
+  'Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae':
+      'Commentaires sur Aristote, fragments de poètes et de philosophes, Philon, Libanios, chaînes exégétiques',
   'Fragments of the Greek historians': 'Fragments des historiens grecs',
   'Karl Müller’s collection of lost historians, with his Latin translation':
       'Recueil d’historiens perdus par Karl Müller, avec sa traduction latine',
@@ -165,6 +179,21 @@ const frenchMessages = {
       'Œuvres syriaques des Odes de Salomon au Moyen Âge, et les Évangiles de la Peshitta',
   'Sahidic and Bohairic texts with lemma, class and syntax of every word':
       'Textes sahidiques et bohaïriques avec lemme, catégorie et syntaxe de chaque mot',
+  'Bonaventure in four languages': 'Bonaventure en quatre langues',
+  'Bonaventure in Latin, French, German and English, from audited public-domain editions':
+      'Bonaventure en latin, français, allemand et anglais, d’éditions vérifiées du domaine public',
+  'Public-domain theology and classics': 'Théologie et classiques du domaine public',
+  'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions':
+      'Thomas d’Aquin, Boèce, Bernard de Clairvaux, Thomas a Kempis, Julienne de Norwich, Benoît, Jacques de Voragine et Nicolas de Cues dans des éditions vérifiées du domaine public',
+  'Vetera Novis: scholastic texts': 'Vetera Novis : textes scolastiques',
+  'Complete works from Vetera Novis (veteranovis.org) with public-domain, CC0 or CC BY 4.0 sources: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and more':
+      'Œuvres complètes de Vetera Novis (veteranovis.org) issues de sources du domaine public, CC0 ou CC BY 4.0 : Cajétan, Salmanticenses, Jean de Saint-Thomas, Billuart, Alain de Lille, Thomas d’Aquin, Bonaventure et autres',
+  'Vetera Novis: share-alike works': 'Vetera Novis : œuvres sous partage à l’identique',
+  'CC BY-SA 4.0 works from Vetera Novis, mostly Greek philosophical texts; downloadable only and omitted from store builds':
+      'Œuvres CC BY-SA 4.0 de Vetera Novis, surtout des textes philosophiques grecs ; téléchargement uniquement, absentes des versions de boutique',
+  'SCTA: scholastic commentaries': 'SCTA : commentaires scolastiques',
+  'Latin scholastic commentaries, questions and treatises from the Scholastic Commentaries and Texts Archive (SCTA)':
+      'Commentaires, questions et traités scolastiques latins du Scholastic Commentaries and Texts Archive (SCTA)',
 
   // Searches
   'Unclosed or misplaced quotation mark in query':
@@ -264,7 +293,8 @@ const frenchMessages = {
   'Münster cannot be reached: {0}': 'Impossible de joindre Münster : {0}',
   'Münster answered {0}': 'Münster a répondu {0}',
   'The answer from Münster cannot be read': 'La réponse de Münster est illisible',
-  'Name a manuscript such as "01", "03" or "P66", and a verse or chapter of the New Testament': 'Indiquez un manuscrit tel que « 01 », « 03 » ou « P66 », ainsi qu’un verset ou un chapitre du Nouveau Testament',
+  'Name a manuscript such as "01", "03" or "P66", and a verse or chapter of the New Testament':
+      'Indiquez un manuscrit tel que « 01 », « 03 » ou « P66 », ainsi qu’un verset ou un chapitre du Nouveau Testament',
   '"{0}" and "{1}" have no passages in common': '« {0} » et « {1} » n’ont aucun passage en commun',
   '"{0}" and "{1}" have nothing in common': '« {0} » et « {1} » n’ont rien en commun',
   'The words of "{0}" are not analysed': 'Les mots de « {0} » ne sont pas analysés',
@@ -300,7 +330,8 @@ const frenchMessages = {
   'More lines than verses': 'Il y a plus de lignes que de versets',
   'No OpenITI magic value in the first line':
       'La première ligne ne contient pas le marqueur OpenITI',
-  'The file with the footnotes has none: each must start a line with its number, such as %1%2': 'Le fichier de notes n’en contient aucune : chacune doit commencer une ligne par son numéro, par exemple %1%2',
+  'The file with the footnotes has none: each must start a line with its number, such as %1%2':
+      'Le fichier de notes n’en contient aucune : chacune doit commencer une ligne par son numéro, par exemple %1%2',
   'Backup is not valid JSON: {0}': 'La sauvegarde n’est pas un JSON valide : {0}',
   'Backup must be a JSON object': 'Ce n’est pas une sauvegarde : un objet JSON est attendu',
   'Unsupported backup version: {0}': 'Version de sauvegarde non prise en charge : {0}',

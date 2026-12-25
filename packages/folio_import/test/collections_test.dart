@@ -252,5 +252,33 @@ void main() {
     expect(sa.any((w) => w.id == 'vetera-novis-sa.plato-apology'), isTrue);
     expect(named('vetera-novis-sa').entry(sa.first).info().licence.id, 'CC-BY-SA-4.0');
     expect(named('vetera-novis-sa').entry(sa.first).info().licence.storeSafe, isFalse);
+
+    // Building a Vetera Novis work fetches from cstr/crispfolio-sources and
+    // imports TEI body text with footnotes and citations intact.
+    final brev = safe.firstWhere((w) => w.id == 'vetera-novis.bonaventure-breviloquium');
+    Uri? fetched;
+    const tei = '''
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="la">
+  <text><body>
+    <div type="prologus" n="1">
+      <head>Prologus</head>
+      <div type="edition" xml:lang="la">
+        <p>Flecto genua mea ad Patrem.<note place="foot" n="1">Ephes. 3, 14.</note></p>
+      </div>
+    </div>
+  </body></text>
+</TEI>''';
+    final built = await named('vetera-novis').entry(brev).build((uri, {range}) async {
+      fetched = uri;
+      return utf8.encode(tei);
+    });
+    expect(
+      '$fetched',
+      'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/'
+          'vetera-novis/works/bonaventure-breviloquium.tei.xml',
+    );
+    final pack = Pack.open(built.pack.build());
+    expect(pack.passageText(1).trim(), 'Flecto genua mea ad Patrem.');
+    expect(pack.annotations.where((a) => a.type == 'note'), hasLength(1));
   });
 }

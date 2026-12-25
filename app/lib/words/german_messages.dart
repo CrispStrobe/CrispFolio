@@ -60,14 +60,16 @@ const germanMessages = {
   'Better links between Greek or Latin words and an English or Latin translation':
       'Bessere Verknüpfung griechischer und lateinischer Wörter mit englischer oder lateinischer '
       'Übersetzung',
-  'Better links between Greek or Latin words and translations in many languages': 'Bessere Verknüpfung griechischer und lateinischer Wörter mit Übersetzungen in vielen Sprachen',
+  'Better links between Greek or Latin words and translations in many languages':
+      'Bessere Verknüpfung griechischer und lateinischer Wörter mit Übersetzungen in vielen Sprachen',
   'Search by meaning, more precise but slower': 'Suche nach dem Sinn, genauer, aber langsamer',
   'Search by meaning in about a hundred languages': 'Suche nach dem Sinn in etwa hundert Sprachen',
   'Parallel passages within the Hebrew Bible, by MiqraBERT':
       'Parallelstellen innerhalb der Hebräischen Bibel, mit MiqraBERT',
   'Nearly all languages, best for prose; needs the native library of CrispASR':
       'Fast alle Sprachen, am besten für Prosa; braucht die native Bibliothek von CrispASR',
-  'Latin, Hebrew, Persian, Arabic and others to German, English and Dutch': 'Latein, Hebräisch, Persisch, Arabisch und andere ins Deutsche, Englische und Niederländische',
+  'Latin, Hebrew, Persian, Arabic and others to German, English and Dutch':
+      'Latein, Hebräisch, Persisch, Arabisch und andere ins Deutsche, Englische und Niederländische',
   'Arabic to German': 'Arabisch – Deutsch',
   'Arabic to English': 'Arabisch – Englisch',
   'English to German': 'Englisch – Deutsch',
@@ -89,10 +91,12 @@ const germanMessages = {
 
   // Services of translation
   'With your own key from Anthropic': 'Mit eigenem Schlüssel von Anthropic',
-  'With your own key. Few old languages. Web pages cannot reach it, so not in the browser': 'Mit eigenem Schlüssel. Kaum alte Sprachen. Für Webseiten nicht erreichbar, also nicht im Browser',
+  'With your own key. Few old languages. Web pages cannot reach it, so not in the browser':
+      'Mit eigenem Schlüssel. Kaum alte Sprachen. Für Webseiten nicht erreichbar, also nicht im Browser',
   'Modern languages only. libretranslate.com needs a key, your own server does not':
       'Nur moderne Sprachen. libretranslate.com braucht einen Schlüssel, ein eigener Server nicht',
-  'Passes texts on to Google Translate, without a key. The address can be any server that runs Lingva, best your own': 'Reicht Texte an Google Translate weiter, ohne Schlüssel. Die Adresse kann jeder Server sein, auf dem Lingva läuft, am besten ein eigener',
+  'Passes texts on to Google Translate, without a key. The address can be any server that runs Lingva, best your own':
+      'Reicht Texte an Google Translate weiter, ohne Schlüssel. Die Adresse kann jeder Server sein, auf dem Lingva läuft, am besten ein eigener',
   'Free without a key, a few thousand characters a day. Little known for old texts':
       'Ohne Schlüssel kostenlos, einige Tausend Zeichen am Tag. Für alte Texte kaum erprobt',
   'Name the model to use': 'Nennen Sie das Modell, das verwendet werden soll',
@@ -128,7 +132,8 @@ const germanMessages = {
   'Perseus: Latin': 'Perseus: Latein',
   'Latin authors of the republic and the empire, many with an English translation':
       'Lateinische Autoren der Republik und der Kaiserzeit, viele mit englischer Übersetzung',
-  'Greek works to AD 1000 that Perseus does not have: medicine, philosophy, church fathers': 'Griechische Werke bis 1000 n. Chr., die bei Perseus fehlen: Medizin, Philosophie, Kirchenväter',
+  'Greek works to AD 1000 that Perseus does not have: medicine, philosophy, church fathers':
+      'Griechische Werke bis 1000 n. Chr., die bei Perseus fehlen: Medizin, Philosophie, Kirchenväter',
   'Greek texts from Homer to late antiquity with lemma, form and syntax of every word':
       'Griechische Texte von Homer bis zur Spätantike mit Grundform, Form und Syntax jedes Wortes',
   'Greek texts from Homer to the fifth century with lemmas and morphology':
@@ -137,10 +142,18 @@ const germanMessages = {
   'Volumes of Migne that no other corpus has, with lemma and class of every word':
       'Bände von Migne, die kein anderes Korpus hat, mit Grundform und Wortart jedes Wortes',
   'Latin church fathers in the Vienna editions': 'Lateinische Kirchenväter in den Wiener Ausgaben',
-  'Latin church writers in the editions of Migne':
-      'Lateinische Kirchenschriftsteller in den Ausgaben von Migne',
+  'Patrologia Latina, corrected selections': 'Patrologia Latina, korrigierte Auswahl',
+  'Machine-corrected selections from Migne’s Patrologia Latina, 1,278 works':
+      'Maschinell korrigierte Auswahl aus Mignes Patrologia Latina, 1.278 Werke',
+  'Patrologia Latina (Migne), all volumes': 'Patrologia Latina (Migne), alle Bände',
+  'All 221 volumes of J.-P. Migne’s Patrologia Latina (1844–1864), from public-domain scans, one volume at a time':
+      'Alle 221 Bände von J.-P. Mignes Patrologia Latina (1844–1864) aus gemeinfreien Scans, Band für Band',
+  'Patrologia Graeca (Migne), all volumes': 'Patrologia Graeca (Migne), alle Bände',
+  'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text':
+      'Alle 161 Bände von J.-P. Mignes Patrologia Graeca (1857–1866) aus gemeinfreier OCR und clement315s griechischem Text (CC BY 4.0)',
   'Further editions': 'Weitere Ausgaben',
-  'Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae': 'Kommentare zu Aristoteles, Fragmente von Dichtern und Philosophen, Philon, Libanios, Katenen',
+  'Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae':
+      'Kommentare zu Aristoteles, Fragmente von Dichtern und Philosophen, Philon, Libanios, Katenen',
   'Fragments of the Greek historians': 'Fragmente der griechischen Historiker',
   'Karl Müller’s collection of lost historians, with his Latin translation':
       'Karl Müllers Sammlung verlorener Historiker mit seiner lateinischen Übersetzung',
@@ -162,6 +175,21 @@ const germanMessages = {
       'Syrische Werke von den Oden Salomos bis ins Mittelalter und die Evangelien der Peschitta',
   'Sahidic and Bohairic texts with lemma, class and syntax of every word':
       'Sahidische und bohairische Texte mit Grundform, Wortart und Syntax jedes Wortes',
+  'Bonaventure in four languages': 'Bonaventura in vier Sprachen',
+  'Bonaventure in Latin, French, German and English, from audited public-domain editions':
+      'Bonaventura auf Latein, Französisch, Deutsch und Englisch, aus geprüften gemeinfreien Ausgaben',
+  'Public-domain theology and classics': 'Gemeinfreie Theologie und Klassiker',
+  'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions':
+      'Thomas von Aquin, Boethius, Bernhard von Clairvaux, Thomas von Kempen, Julian von Norwich, Benedikt, Jacobus de Voragine und Nikolaus von Kues in geprüften gemeinfreien Ausgaben',
+  'Vetera Novis: scholastic texts': 'Vetera Novis: scholastische Texte',
+  'Complete works from Vetera Novis (veteranovis.org) with public-domain, CC0 or CC BY 4.0 sources: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and more':
+      'Vollständige Werke von Vetera Novis (veteranovis.org) mit gemeinfreien, CC0- oder CC-BY-4.0-Quellen: Cajetan, Salmanticenses, Johannes a S. Thoma, Billuart, Alanus ab Insulis, Thomas von Aquin, Bonaventura und weitere',
+  'Vetera Novis: share-alike works': 'Vetera Novis: Share-Alike-Werke',
+  'CC BY-SA 4.0 works from Vetera Novis, mostly Greek philosophical texts; downloadable only and omitted from store builds':
+      'CC-BY-SA-4.0-Werke von Vetera Novis, überwiegend griechische philosophische Texte; nur zum Herunterladen und nicht in Store-Ausgaben',
+  'SCTA: scholastic commentaries': 'SCTA: scholastische Kommentare',
+  'Latin scholastic commentaries, questions and treatises from the Scholastic Commentaries and Texts Archive (SCTA)':
+      'Lateinische scholastische Kommentare, Quästionen und Traktate aus dem Scholastic Commentaries and Texts Archive (SCTA)',
 
   // Searches
   'Unclosed or misplaced quotation mark in query':
@@ -262,7 +290,8 @@ const germanMessages = {
   'Münster cannot be reached: {0}': 'Münster ist nicht zu erreichen: {0}',
   'Münster answered {0}': 'Münster hat mit {0} geantwortet',
   'The answer from Münster cannot be read': 'Die Antwort aus Münster lässt sich nicht lesen',
-  'Name a manuscript such as "01", "03" or "P66", and a verse or chapter of the New Testament': 'Nennen Sie eine Handschrift wie „01“, „03“ oder „P66“ und einen Vers oder ein Kapitel des Neuen Testaments',
+  'Name a manuscript such as "01", "03" or "P66", and a verse or chapter of the New Testament':
+      'Nennen Sie eine Handschrift wie „01“, „03“ oder „P66“ und einen Vers oder ein Kapitel des Neuen Testaments',
   '"{0}" and "{1}" have no passages in common': '„{0}“ und „{1}“ haben keine Stellen gemeinsam',
   '"{0}" and "{1}" have nothing in common': '„{0}“ und „{1}“ haben nichts gemeinsam',
   'The words of "{0}" are not analysed': 'Die Wörter von „{0}“ sind nicht bestimmt',

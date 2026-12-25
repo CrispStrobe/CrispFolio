@@ -4,6 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Medieval, Migne, Cusanus, SCTA, and Vetera Novis collections + HF `cstr/crispfolio-sources`
+  mirror**: integrated seven new collections (`bonaventure`, `public-domain` including Nicholas of
+  Cusa’s Paris 1514 *Opera*, `vetera-novis`, `vetera-novis-sa`, `scta`, `patrologia-latina-migne`
+  covering all 221 volumes, `patrologia-graeca-migne` covering all 161 volumes), SCTA TEI and OCR
+  boilerplate importers (`scta.dart`, `ocr.dart`), `FOLIO_STORE_BUILD` store-safe licence filtering
+  across catalogue, collections, and reading aids (preserving parallel `Future.wait` loading),
+  German/French translations for all new collections, and transient peer-pack loading plus stale
+  cache eviction in `app/lib/parts/citations.dart`.
 - **Diplomatic/edition reader toggle and witness collation UI in the app**: added persistent
   `Shelf.showEdition` and an `Edition text` toggle in the reader options bar whenever a pack carries
   a deterministic `edition` layer (`FH-3a`), wired through `PassageText` and `WordDetails` (showing

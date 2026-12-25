@@ -23,7 +23,12 @@ find "$site/canvaskit" \( -name '*.symbols' -o -name 'skwasm*' -o -name 'wimp*' 
 # Public domain sources whose own servers refuse web pages. Copies are kept, so
 # that they are downloaded only once.
 root=$PWD
-(cd packages/folio_tools && dart run tool/mirror.dart "$root/$site/sources" "$root/.dart_tool/sources")
+sources=$root/.dart_tool/sources
+mkdir -p "$sources"
+if [ -z "$(ls "$sources" 2>/dev/null)" ] && git fetch -q origin gh-pages 2>/dev/null; then
+  git archive FETCH_HEAD sources 2>/dev/null | tar -x -C "$sources" --strip-components=1 || true
+fi
+(cd packages/folio_tools && dart run tool/mirror.dart "$root/$site/sources" "$sources")
 # Dictionaries made beforehand. Those already published are used again; delete
 # one from the cache and pass its id to make it anew from its present source.
 packs=$root/.dart_tool/packs

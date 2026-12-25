@@ -41,9 +41,9 @@ class LibraryPage extends StatelessWidget {
       title: 'CrispFolio',
       actions: [
         TextButton.icon(
-          onPressed: () =>
-              Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => const ImportPage())),
+          onPressed: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute<void>(builder: (_) => const ImportPage())),
           icon: const Icon(Icons.file_open_outlined),
           label: Text(tr('Open files')),
         ),

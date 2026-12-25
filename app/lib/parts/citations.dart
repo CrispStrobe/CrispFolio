@@ -70,7 +70,9 @@ Future<List<Pack>> _openPeers(
     if (isBible && !includeBibles) continue;
     if (!isBible && !includeNonBibles) continue;
     try {
-      out.add(await shelf.open(info.id));
+      // Open peer packs transiently so scanning the library for citations does
+      // not evict the user's open books from Shelf's LRU cache.
+      out.add(await shelf.openTransient(info.id));
     } catch (_) {
       // Skip any unreadable pack so one broken file does not hide valid links.
     }
@@ -100,8 +102,13 @@ Future<List<ResolvedCitation>> resolvePassageCitations(Shelf shelf, Pack pack, i
 /// citations and incoming backlinks for [pack].
 Future<CitationIndex> loadCitationIndex(Shelf shelf, Pack pack) {
   final cache = _indexCache[shelf] ??= {};
-  final key = '${pack.info.id}\x00${pack.tokenCount}\x00${_libraryKey(shelf)}';
-  return cache.putIfAbsent(key, () => _buildCitationIndex(shelf, pack));
+  final prefix = '${pack.info.id}\x00';
+  final key = '$prefix${pack.tokenCount}\x00${_libraryKey(shelf)}';
+  final existing = cache[key];
+  if (existing != null) return existing;
+  // Drop stale entries for this pack after library or token-count changes.
+  cache.removeWhere((k, _) => k.startsWith(prefix));
+  return cache[key] = _buildCitationIndex(shelf, pack);
 }
 
 Future<CitationIndex> _buildCitationIndex(Shelf shelf, Pack pack) async {
