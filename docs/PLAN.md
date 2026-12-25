@@ -2,28 +2,15 @@
 
 Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
-**Taken** on 25 December 2026 by `claude/inspiring-keller-2jkkp9` (please pick something else):
-
-- **Reverse interlinear** (item 23): a translation word by word with the Hebrew or Greek below, to export.
-- **Quran navigator** (item 23): by surah, by juz and in the order of revelation.
-
-**Taken** on 25 December 2026 by `claude/zen-faraday-sl211x`:
-
-- **Word links to correct on a phone**: go through linking, correcting and comparing with a finger only.
-
 1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
    so far only Latin, German, French and Greek were seen in use. The same for footnotes, which
    are read as the manual describes them.
-2. **App releases & two build flavours**: `.github/workflows/release.yml` now builds all supported
-   platforms (Web, CLI for Linux/macOS/Windows, Android APK/AAB, Linux, Windows, macOS, and
-   unsigned iOS IPA) on `v*` tags in two explicit flavours:
-   - **Full open-licence edition** (Web, Android APK, Windows, Linux, macOS): allows downloading
-     all open-licence corpora and models (including CC BY-SA / CC BY-NC-SA downloads such as
-     Perseus, GLAUx, greCy, Sefaria, Hadith).
-   - **Store-safe permissive edition** (`--dart-define=FOLIO_STORE_BUILD=true`, for Apple App Store
-     / iOS / macOS & Google Play): strictly permissive/PD/CC0/CC-BY/MIT/Apache-2.0/BSD only — zero
-     copyleft, zero CC BY-SA, zero CC BY-NC, zero `LGPL-LR` texts or models (`Shelf.canHold` and
-     catalogue/collection filters enforce `storeSafe`).
+2. **App releases**: `.github/workflows/release.yml` builds the web app, the CLI and the apps on
+   `v*` tags. The rule for licences: normal builds and deployments offer texts and models under
+   CC BY-SA and CC BY-NC-SA too. Only the builds for Apple's App Store (iOS and macOS,
+   `--dart-define=FOLIO_STORE_BUILD=true`) leave them out (`Shelf.canHold` and the filters of
+   catalogue and collections). An option, not decided: let readers of the App Store edition
+   download these, too, from `cstr/crispfolio-sources`, if they ask for it in the settings.
    Still open: code-signing certificates, real-device testing on iOS/Android/macOS/Windows, and
    store metadata/submissions.
 3. **Big downloads on phones**: try `wlc` on real phones. It comes as a finished pack of 17 MB now;
@@ -31,10 +18,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 6. **Translations**: run `packages/folio_tools/tool/compare_translations.dart` to compare live
    services and models on texts with a printed translation, with the checks for doubts and chrF as
    measure.
-7. **Search by meaning**: finished directions for more Bibles than the nine there are would take
-   the site (some 800 MB) close to the 1 GB that GitHub Pages allows, so they need another place
-   (`tool/mirror_assets_to_hf.py --upload` stages and mirrors `packs/`, `models/`, `meaning/`, and
-   `sources/` from `gh-pages` to Hugging Face `cstr/crispfolio-assets`).
+7. **Search by meaning**: finished directions for more Bibles than the nine there are. They have
+   room now: `tool/publish_assets.py` puts them into `cstr/crispfolio-sources`.
 8. **Native engines in the app**: build for iOS on a Mac (`native/build.sh ios`) and try it; Windows and
    macOS too. Faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
@@ -74,8 +59,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    `hadith` collection (9 unvocalized Arabic books, ODbL 1.0; non-store). Font problems on the
    Greek/Hebrew corpora are recorded in `CrispStrobe/crisp-diacritics/PLAN.md`. No ghazali.org
    text is mirrored: the site asserts copyright and forbids redistribution; its works would need
-   a separate openly licensed source. Next: add vocalized hadith or OpenITI alternatives if a
-   store-safe licence is found, and more Sefaria texts as needed.
+   a separate openly licensed source. Next: add vocalized hadith or OpenITI alternatives if an
+   open licence is found, and more Sefaria texts as needed.
 17. **Word analysis & morphology (permissive licences)**:
     - **Latin (`la`)**: `LatinCy` `sm` (19 MB), `md` (70 MB), and `lg` (283 MB) are all MIT and
       store-safe; next: convert `la_core_web_trf` (MIT transformer) via `tool/grecy_transformer.py`
@@ -130,8 +115,20 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-    - **FD-13, chosen readings teach** (next): what a reader chose in one text counts when marks are
-      added to another; now only editions and the model do.
+    - **FD-17, rules for older Hebrew** (next): let the rules of Crisp Diacritics speak where the texts
+      are in doubt, in place of the model. Measured with the Leningrad Codex and the Mishnah to learn
+      from, on 6,033 words of Rashi and 6,007 of the Jerusalem Talmud (panels of CrispEmbed,
+      `docs/diacritics.md`), words right:
+
+      | | Rashi | Jerusalem Talmud |
+      |---|---:|---:|
+      | the texts | 75.0 % | 60.7 % |
+      | the texts and the model (now) | 77.7 % | 62.4 % |
+      | the texts and the rules, below 0.9 | 82.7 % | 68.2 % |
+      | the rules alone | 83.4 % | 68.4 % |
+
+      The Bible is no test, as the rules contain it. Open: how sure the rules are, how a reader sees
+      that they spoke, and the download of 2.7 MB under the SIL Open Font License 1.1.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
     - **Done**: canonical `Author → Work → Language → Source/Variant` hierarchy (`work_identity.dart`,
       author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, same-work
@@ -152,42 +149,28 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       - **Permissive transformer morphology & paradigms**: convert `grc_odycy_joint_trf` (MIT,
         store-safe) and `la_core_web_trf` (MIT, store-safe), plus Morpheus/greCy 3.8.2 lemmatisation
         and declension/conjugation paradigm tables.
-      - **SWORD / Bible Workshop**: reverse-interlinear export.
-      - **Quran Workshop**: Surah/Juz/revelation-order navigator, word-by-word Quranic root/lemma
+      - **Quran Workshop**: word-by-word Quranic root/lemma
         concordance, and permissive tafsir editions.
 24. **Aristotle in Greek, English and German**: the `aristotle` collection mirrors 47 Greek works from The Aristotle Reader (CC0), English facing translations for all 47 works (public domain, Perseus CC BY-SA 4.0, or the Reader's column-aligned public-domain secondaries Owen and Wallace), and three German Project Gutenberg translations (Rolfes, Gudemann), aligned per Bekker column with line-milestone annotations. Still open: more German translations (IA OCR and further PD editions), paragraph-level English/German projections inside columns, and citations for the remaining minor works.
 25. **Classical reading tools** from the [Didaskalia directory](https://didaskalia.app/tools/).
     Use these as design references. Keep processing local and check code, data and model
     licences independently before importing anything.
-    - **DID-01 · Tesserae / Diogenes**. Run the [benchmark](../packages/folio_tools/tool/parallel_cases.tsv)
-      against installed editions. Review unlabelled results, expand beyond Matthew with
-      independent Latin prose and harder controls, and report coverage by mode. Keep
-      possible echoes distinct from verified citations.
-    - **DID-02 · Logeion / Alpheios**. Named collection filter for installed-text counts
-      (`collectionsOf`) and background-frequency collocation scoring (`WordUsage.collocationsBefore`
-      / `collocationsAfter` with Frequency/Distinctiveness toggle) are done. Still open:
-      distinguish parser suggestions (item 21) from analyses already recorded in the edition, check
-      the dictionary columns on real tablets and profile large Hebrew and Greek libraries.
-    - **DID-03 · Sefaria / Scaife / Perseus** *(done — see [HISTORY.md](HISTORY.md))*. Cited-range
-      deep links round-trip `(edition, compared, start, end)` via `ReadRoute` / `readerRouteName` /
-      `parseFolioRoute`, highlight cited ranges alongside parallel translations and commentary
-      (`Detail.range`, `compare` and `notes` range recounting across mismatched verse numbering,
-      milestone ranges in `Pack.resolve`), preserve Hebrew RTL directionality, and report missing
-      or incompatible editions and missing references explicitly without silent substitution.
-    - **DID-04 · Papyri.info** *(done — see [HISTORY.md](HISTORY.md))*. Round-trips an openly
-      licensed EpiDoc fixture (`P.Oxy. I 119`, CC BY 3.0) through TEI import (`importEpidoc` /
-      `importTei(..., lines: true)`) and export (`exportText(..., 'tei')`), preserving line numbers
-      (including mid-word `break="no"`), gaps, full- and sub-word uncertain letters (`<unclear>`),
-      supplied text (`<supplied>` / `<ex>`), and `<choice>` regularisations/corrections/expansions;
-      populates `editionLayer` while keeping `text` diplomatic and renders Leiden signs in
-      diplomatic view so readers switch diplomatic and normalised views without losing the source.
-    - **DID-05 · Hypotactic / Pede Certo / Hexameter.co** *(core Latin scansion layer done — see
-      [HISTORY.md](HISTORY.md))*. `folio_core/src/scansion.dart` parses manually annotated Latin
-      hexameters (`parseManualHexameter`), provides a deterministic Latin hexameter solver
-      (`scanLatinHexameter` handling diphthongs, macrons, intervocalic `i`, *muta cum liquida*,
-      elision, and explicit `unresolved` reporting while refusing Greek), and attaches scans as a
-      separate non-destructive `scansion` annotation layer (`attachScansionLayer`, `scansionOf`).
-      Still open: reader UI toggle for the metrical overlay and separate evaluation for Greek.
+    - **DID-01 · Tesserae / Diogenes**. Run the [parallel benchmark](../README.md#checking-parallel-search)
+      on pinned Greek and Latin editions, including the separate Augustine cases. Review
+      the exported unjudged passages and control hits before changing the ranking.
+      Record edition IDs, annotation coverage and metrics by mode.
+    - **DID-02 · Logeion / Alpheios**. Check the two-column layout on physical tablets
+      with system text enlargement. Run [usage profiles](../README.md#profiling-word-usage)
+      on large Greek and Hebrew collections, recording device, peak memory and latency.
+    - **DID-05 · Metre**. The reader offers local experimental Ancient Greek hexameter
+      alongside Latin. Saved readings take precedence. The [evaluation guide](HEXAMETER.md)
+      records recovery of 73 Latin regressions, prose controls and fresh Greek
+      and Latin caesura tests. Review ambiguous pauses, especially fourth-foot
+      alternatives, and the five false positives on 24 new prose controls. Seek
+      independently adjudicated principal breaks, measure elision separately
+      and reserve new books for further comparisons.
+      Run the reader widget tests in Flutter.
+
 
 26. **Medieval primary-source digitisation, incunabula and unedited theology** — see
     [MEDIEVAL_SOURCES.md](MEDIEVAL_SOURCES.md) for the dated licence/data audit,
@@ -218,9 +201,18 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
         model/rights provenance (`folio_core/src/ocr_quality.dart`), and reproducible permissive
         source-pack release manifest builder (`folio_core/src/source_pack.dart`); pinned `CrispEmbed`
         commit bumped to `c82798a5`.
-      - **Still open:** live bulk witness acquisition outside Git (`MED-05/06`), running `MED-11`
-        against held-out real manuscript/early-print ground truth pages, and correspondence with
-        GW/ISTC/CHeST/holders.
+      - **MED-05/06 acquisition batch 2026-12-25:** [MEDIEVAL_TEXTS.md](MEDIEVAL_TEXTS.md):
+        28 historical OCR files (88,931,583 bytes), including 5 incunable editions,
+        26 images (110,439,747 bytes) across nine Fragmentarium records, and the 203-page
+        Wrocław I F 724 PDF (294,110,255 bytes) downloaded
+        and checksum-verified locally; source registry, rights, catalog integration and reproducible
+        HF publisher in Git. HF publication remains unverified until the dataset write job succeeds.
+      - **Still open:**
+        - **MED-05/06**: expand bulk rights-cleared witness acquisition outside Git from the
+          [acquisition inventory](MEDIEVAL_ACQUISITION.md), recording licence and stable address for
+          each scan, and confirm outstanding terms with GW, ISTC and CHeST.
+        - **MED-11**: run the existing CER/WER harness against held-out real manuscript/early-print
+          transcriptions and publish script-specific scores with model and rights provenance.
 
 27. **OCR Correction Mode, Contributions & Optional `crispstro.be` Companion Server**:
     - **Done (Phase 1 — client-side, on-device CrispEmbed/CrispASR & BYOK)**:
@@ -258,8 +250,19 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
         validation enforcement), and authenticated CPU Tesseract `POST /api/ocr`.
       - Wired `iiifProxyEndpoint` in `Shelf`, `SettingsPage`, and `ProofreadPage` plus live
         confusion-pair OCR spellcheck chips (`suggestOcrCorrections`) directly in `ProofreadPage`.
-    - **Still open (Phase 2b)**: deploy `server/` to `crispstro.be` with OAuth callback routes,
-      downloadable GGUF OCR model catalog entries (like CrispSorter's `modelGate`), optional lazy
-      `tesseract.js` WebWorker fallback on Web, 1:1 cropped active-line loupe strip in
-      `FolioScanView`, and a frozen historical-scan CER qualification panel (`latin`, `grc`,
-      `fraktur`, `hbo`, `ar`).
+      - **Curated permissive OCR/HTR model integration (`lector-4b-v2`, `lector-2b-v1`, `Qari-OCR`,
+        Tesseract `frk`/`GT4HistOCR` Fraktur)** — see [LECTOR_CRISPEMBED.md](LECTOR_CRISPEMBED.md):
+        added `importLector` + `unloopLectorOutput` (`folio_import/lib/src/lector.dart`, wired into
+        `importText`/`guessFormat`), extended `HtrRecognizerKind` (`qwen2vl`, `tesseract`,
+        `lighton4b`, `lector2b`) + `knownOcrModels` catalog with pinned HF revisions & SHA-256
+        metadata (`htr.dart`), exported `qwen2vl_ocr_*` and `tesseract_lstm_*` in
+        `native/crispembed.cmake`, added full-page VLM support (zero segmenter required) + verbatim
+        Lector prompts in `NativeHtrEngine` / `build_io.dart` / `ProofreadPage` / `SettingsPage`,
+        and added `frk` Fraktur to `server/app.py` & `server/Dockerfile`.
+    - **Still open (Phase 2b)**: add the pinned `lector-4b-v2` (identical 723-tensor LightOnOCR-3-4B
+      geometry) and `lector-2b-v1` (24-layer Qwen3.5-2B) profiles in `CrispStrobe/CrispEmbed` and
+      publish Q4_K_M/Q6_K GGUFs to `cstr/crispfolio-assets`, deploy `server/` to `crispstro.be` with
+      OAuth callback routes, add downloadable GGUF OCR model catalog entries (like CrispSorter's
+      `modelGate`), optional lazy `tesseract.js` WebWorker fallback on Web, 1:1 cropped active-line
+      loupe strip in `FolioScanView`, and a frozen historical-scan CER qualification panel (`latin`,
+      `grc`, `fraktur`, `hbo`, `ar`).

@@ -26,6 +26,7 @@ import 'save_file.dart';
 
 part 'details/citations.dart';
 part 'details/citing_articles.dart';
+part 'details/counterparts.dart';
 part 'details/cross_references.dart';
 part 'details/passage_details.dart';
 part 'details/sentence.dart';
@@ -71,6 +72,8 @@ class DetailView extends StatefulWidget {
     this.onWord,
     this.onCopyLink,
     this.onVisit,
+    this.beside,
+    this.onLinked,
   });
 
   final Detail detail;
@@ -85,6 +88,12 @@ class DetailView extends StatefulWidget {
 
   /// Called to show a passage in the text, too.
   final void Function(int passage)? onVisit;
+
+  /// The text that is shown beside the given one, or null.
+  final Pack? Function(Pack pack)? beside;
+
+  /// Called after the links with the text beside were corrected.
+  final VoidCallback? onLinked;
 
   @override
   State<DetailView> createState() => _DetailViewState();
@@ -115,6 +124,8 @@ class _DetailViewState extends State<DetailView> {
         _WordDetails(
           _detail,
           key: ObjectKey(_detail.pack),
+          beside: widget.beside,
+          onLinked: widget.onLinked,
           onSearch: widget.onSearch,
           onWord: _word,
           onVisit: (token) {

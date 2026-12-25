@@ -67,7 +67,7 @@ class MarksPage extends StatelessWidget {
     try {
       await saveFile(
         'crispfolio-backup.json',
-        utf8.encode(marksAsJson(shelf.marks, places: shelf.places)),
+        utf8.encode(marksAsJson(shelf.marks, places: shelf.places, choices: shelf.choices)),
         from: box == null ? null : box.localToGlobal(Offset.zero) & box.size,
       );
     } catch (e) {
@@ -84,8 +84,14 @@ class MarksPage extends StatelessWidget {
       final done = await shelf.importMarksBackup(backup);
       final changed = done.added + done.updated;
       shelf.notices.say(
-        changed == 0 && done.places == 0
+        changed == 0 && done.places == 0 && done.readings == 0
             ? tr('Nothing new in this backup')
+            : done.readings > 0
+            ? tr('Restored {0} bookmarks, {1} reading places and {2} chosen readings', [
+                changed,
+                done.places,
+                done.readings,
+              ])
             : tr('Restored {0} bookmarks and {1} reading places', [changed, done.places]),
       );
     } catch (e) {
@@ -109,7 +115,7 @@ class MarksPage extends StatelessWidget {
             icon: Icons.restore,
             onPressed: () => _restoreBackup(context),
           ),
-          if (byText.isNotEmpty || shelf.places.isNotEmpty)
+          if (byText.isNotEmpty || shelf.places.isNotEmpty || shelf.choices.isNotEmpty)
             Builder(
               builder: (context) => PopupMenuButton<String>(
                 tooltip: tr('Save as a file'),

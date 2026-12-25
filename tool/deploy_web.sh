@@ -18,32 +18,9 @@ if [ -z "$(ls "$sources" 2>/dev/null)" ] && git fetch -q origin gh-pages 2>/dev/
   git archive FETCH_HEAD sources 2>/dev/null | tar -x -C "$sources" --strip-components=1 || true
 fi
 (cd packages/folio_tools && dart run tool/mirror.dart "$root/$site/sources" "$sources")
-# Dictionaries made beforehand. Those already published are used again; delete
-# one from the cache and pass its id to make it anew from its present source.
-packs=$root/.dart_tool/packs
-mkdir -p "$packs"
-if [ -z "$(ls "$packs"/*.folio.gz 2>/dev/null)" ] && git fetch -q origin gh-pages 2>/dev/null; then
-  git archive FETCH_HEAD packs 2>/dev/null | tar -x -C "$packs" --strip-components=1 || true
-fi
-(cd packages/folio_tools && dart run tool/dictionaries.dart "$packs")
-mkdir -p "$site/packs"
-cp "$packs"/*.folio.gz "$site/packs/"
-# Models that their own servers do not give to web pages. tool/grecy.sh made them.
-models=$root/.dart_tool/models
-mkdir -p "$models"
-if [ -z "$(ls "$models")" ] && git fetch -q origin gh-pages 2>/dev/null; then
-  git archive FETCH_HEAD models 2>/dev/null | tar -x -C "$models" --strip-components=1 || true
-fi
-mkdir -p "$site/models"
-cp "$models"/* "$site/models/"
-# Directions for the search by meaning. tool/meanings.dart made them.
-meaning=$root/.dart_tool/meaning
-mkdir -p "$meaning"
-if [ -z "$(ls "$meaning")" ] && git fetch -q origin gh-pages 2>/dev/null; then
-  git archive FETCH_HEAD meaning 2>/dev/null | tar -x -C "$meaning" --strip-components=1 || true
-fi
-mkdir -p "$site/meaning"
-[ -z "$(ls "$meaning")" ] || cp "$meaning"/* "$site/meaning/"
+# Finished packs, models and directions for the search by meaning are not part of the
+# site: see tool/publish_assets.py. A folder of an older build may still have them.
+rm -rf "$site/packs" "$site/models" "$site/meaning"
 touch "$site/.nojekyll"   # serve the files as they are
 [ "${1:-}" = --build ] && exit
 

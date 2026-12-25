@@ -268,6 +268,7 @@ Future<Json> _chooseReading(Library library, Json a) async {
   if (all && alike.isNotEmpty) bytes = withReading(pack, [token, ...alike], reading);
   currentCancellationToken()?.throwIfCancelled();
   await library.store(bytes);
+  forgetMarkers(library);
   return {
     'text': info.id,
     'reading': reading,

@@ -1,11 +1,10 @@
 #!/bin/sh
-# Makes our copies of the greCy models, which tool/deploy_web.sh publishes.
+# Makes our copies of the greCy models, which tool/publish_assets.py uploads.
 #
 #   tool/grecy.sh FOLDER [PYTHON]
 #
-# PYTHON needs msgpack, torch and safetensors. FOLDER then holds the files for
-# .dart_tool/models. This has to be done only once: later on, they are taken
-# from the branch gh-pages.
+# PYTHON needs msgpack, torch and safetensors. FOLDER should be the folder models/ of
+# what tool/publish_assets.py uploads. This has to be done only for new versions.
 set -eu
 folder=$(mkdir -p "$1" && cd "$1" && pwd) python=${2:-python3}
 cd "$(dirname "$0")/.."

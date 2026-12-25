@@ -67,11 +67,11 @@ void main() {
     });
     var told = 0;
     final made = await download(entry(alsoMade: true), site(has: true));
-    expect(asked, ['crispstrobe.github.io']);
+    expect(asked, ['huggingface.co']);
     expect(made.bytes, finished);
     asked.clear();
     final built = await download(entry(alsoMade: true), site(has: false), onBytes: (n) => told = n);
-    expect(asked, ['crispstrobe.github.io', 'example.org']);
+    expect(asked, ['huggingface.co', 'example.org']);
     expect((Pack.open(built.bytes).passageText(0), told), ('salve', file.length));
     asked.clear();
     await download(entry(alsoMade: true), site(has: true), fresh: true);

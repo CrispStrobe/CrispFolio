@@ -1,0 +1,41 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:test/test.dart';
+
+void main() {
+  const opening = 'μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος';
+
+  test('Iliad 1.1 preserves hiatus and reads final epsilon omega together', () {
+    for (final line in [opening, String.fromCharCodes(decompose(opening))]) {
+      final scan = scanGreekHexameter(line, ref: 'Il.1.1');
+      expect(scan.sourceText, line);
+      expect(scan.language, 'grc');
+      expect(scan.provenance, ScanProvenance.automatic);
+      expect(scan.firstFourScheme, 'DDSD');
+      expect(scan.feet[4].kind, FootKind.dactyl);
+      expect(scan.feet.last.pattern, '—×');
+      expect(scan.caesuraFoot, 3);
+      expect(scan.syllables[9].text, 'ϊ');
+      expect(scan.syllables[11].text, 'εω');
+      expect(scan.syllables[11].wordIndex, 3);
+      expect(HexameterLineScan.fromJson(scan.toJson()).toJson(), scan.toJson());
+    }
+  });
+
+  test('Odyssey 1.1 allows correption of moi before a vowel', () {
+    final scan = scanGreekHexameter('ἄνδρα μοι ἔννεπε μοῦσα πολύτροπον ὃς μάλα πολλά');
+    expect(scan.firstFourScheme, 'DDDD');
+    expect(scan.feet[4].kind, FootKind.dactyl);
+    expect(scan.syllables.first.byPosition, isTrue);
+    expect(scan.syllables[2].quantity, SyllableQuantity.short);
+  });
+
+  test('rejects mixed scripts and abstains on fragments and impossible quantities', () {
+    expect(() => scanGreekHexameter('$opening arma'), throwsFormatException);
+    for (final line in ['', 'λόγος', '$opening\n$opening', 'ε ' * 12, 'ω' * 17]) {
+      final scan = scanGreekHexameter(line);
+      expect(scan.resolved, isFalse);
+      expect(scan.unresolvedReason, isNotEmpty);
+      expect(scan.feet, isEmpty);
+    }
+  });
+}

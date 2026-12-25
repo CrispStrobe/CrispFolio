@@ -122,8 +122,8 @@ MiqraBERT, a model for the Hebrew Bible alone, can be chosen for Hebrew texts, w
 a known parallel (such as 2 Kings 18 and Isaiah 36) it put the right verse of the other book
 first for 95 %, the small model for 97 %, and where fewer than 40 % of the words are shared, 74 %
 against 82 %. It gives other hints, though, and knows no other language.
-For nine large Bibles (`finishedMeanings`) the site has the directions already, 3 to 14 MB each, made
-by `tool/meanings.dart`. `beginMeaning` fetches them. They name a digest of the words as the model
+For nine large Bibles (`finishedMeanings`) the directions are made already, 3 to 14 MB each, by
+`tool/meanings.dart`. `beginMeaning` fetches them. They name a digest of the words as the model
 reads them, and serve only for a text with the same one; otherwise the device computes them. To look
 for passages like one in such a text, no model is needed then; for words of one's own it is.
 
@@ -352,9 +352,9 @@ words[1].attached?.lemma; // que
   | greCy `perseus_sm` | 96, 83, 60 | 89, 81, 82 |
   | greCy `perseus_trf` | | 89, 91, 94 |
 
-- The files of a GitHub release cannot be loaded by web pages, so the site has its own copies
-  of greCy, in parts of less than 100 MB. The part `senter` of `perseus_trf` needs vectors that
-  the package lacks: spaCy 3.8 stops there, we leave it out.
+- The files of a GitHub release cannot be loaded by web pages, so we have our own copies of
+  greCy (see [Finished files](#finished-files)), in parts of less than 100 MB. The part `senter`
+  of `perseus_trf` needs vectors that the package lacks: spaCy 3.8 stops there, we leave it out.
 - How often the analysis is right depends on the text. On Greek of the treebank it was
   trained on (PROIEL), the small greCy pipeline has 95 % of the lemmas and 86 % of the
   forms; on that of the other one (Perseus) 86 % and 56 %, partly because the treebanks
@@ -379,7 +379,7 @@ words[1].attached?.lemma; // que
   On 859 words of Acts and the Republic with 83 names, our engine with 8 bits gave each word the
   same class as PyTorch.
 - The model knows a hundred languages. Only the pieces with Greek letters, and signs, are kept,
-  9,700 of 250,000. That makes the file 100 MB in place of 302, small enough for the site.
+  9,700 of 250,000. That makes the file 100 MB in place of 302, small enough for phones.
   Latin words in a Greek text, such as notes of an editor, are then unknown to it.
 - In editions that write names with a capital, a sentence without any is not read, and a small
   word is never a name. That spares nearly three quarters of the Republic, and of 16 such words that the
@@ -559,7 +559,9 @@ compared.
   share of the reading in per cent and then the other readings for one that a program chose, with
   a `*` before it if that was a model, whose own other readings have the share 0, `?` for a word that was never seen.
 - `!` in `marks` says that a reader chose the reading, with what was shown before among the others
-  (`withReading`). `placesLikeChosen` finds where else the word was read so. `addMarks` keeps these words. The whole file is written anew, which takes 0.6 to
+  (`withReading`). `placesLikeChosen` finds where else the word was read so. `addMarks` keeps these words, and
+  `teachChosen` learns from them. The app keeps them in `choices.json`, too, by place, letters and marks
+  (`chosenReadings`), and puts them back into a text that was downloaded anew (`withChosenReadings`). The whole file is written anew, which takes 0.6 to
   1.8 seconds for a Bible, so the app does it in the background.
 - If words were copied from an edition, the text gets its attribution, and its licence if that is
   the stricter one. What is only learnt from an edition does not change them.
@@ -579,10 +581,22 @@ compared.
 languages of the reader. The app shows it beside the text, `folio aids` prints it.
 
 Dictionaries whose sources are too large for phones and browsers (German Wiktionary:
-3.4 GB) are made beforehand with `folio_tools/tool/dictionaries.dart` and lie on the site
-under `packs/`. `CatalogueEntry.made` names them. So do four texts with large sources (`alsoMade`:
-`wlc`, `lxx-swete`, `bsb`, `edh`). For them, `download` goes back to the sources where the site has
-no pack, or with `fresh`.
+3.4 GB) are made beforehand with `folio_tools/tool/dictionaries.dart`. `CatalogueEntry.made` names them. So do four texts with large sources (`alsoMade`:
+`wlc`, `lxx-swete`, `bsb`, `edh`). For them, `download` goes back to the sources if the pack
+is not to be had, or with `fresh`.
+
+### Finished files
+
+Finished packs, our copies of greCy and the directions for the search by meaning are in the
+dataset `cstr/crispfolio-sources` on Hugging Face, in `packs/`, `models/` and `meaning/`. All
+editions of the app download them from there. They were on the site of the web app until it had
+860 MB of the 1 GB that GitHub Pages allows, all of which each deployment uploaded again. The site
+now has only the app and the copies in `sources/` for servers that refuse web pages
+(`tool/mirror.dart`), some 90 MB.
+
+`CatalogueEntry.ourFiles` names a commit of the dataset, so what an older app downloads never
+changes. To publish something: `tool/publish_assets.py FOLDER --upload`, then put the commit that it
+prints there.
 
 ## Import
 

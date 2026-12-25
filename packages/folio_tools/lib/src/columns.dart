@@ -5,7 +5,14 @@ import 'package:folio_core/folio_core.dart';
 /// Letters that take up space: marks stand above or below others.
 int widthOf(String s) => s.runes.where((r) => !isMark(r)).length;
 
-String _padded(String s, int width) => s + ' ' * math.max(0, width - widthOf(s));
+/// Letters that are read from the right.
+final _fromRight = RegExp('[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]');
+
+/// [s] for a line that is read from the left. Without the marks, words from
+/// the right that follow each other would be shown in the opposite order.
+String _fenced(String s) => _fromRight.hasMatch(s) ? '\u200E$s\u200E' : s;
+
+String _padded(String s, int width) => _fenced(s) + ' ' * math.max(0, width - widthOf(s));
 
 /// Words with what stands below them, broken into lines like running text. Each
 /// of [words] has the same number of rows; rows that are always empty are left

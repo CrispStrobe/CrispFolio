@@ -642,6 +642,94 @@ void main() {
       expect(placesLikeChosen(back, 0).doubtful, [3], reason: 'read otherwise in doubt');
     });
 
+    test('a chosen reading teaches where the word stands between the same ones', () {
+      Pack text(String id, List<String> passages) {
+        final b = PackBuilder(
+          PackInfo(
+            id: id,
+            title: id,
+            language: 'he',
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'x',
+            source: 'none',
+          ),
+        );
+        for (final (i, passage) in passages.indexed) {
+          b.passage('$i');
+          for (final word in passage.split(' ')) {
+            b.token(word, after: ' ');
+          }
+        }
+        return Pack.open(b.build());
+      }
+
+      const tav = 'דָּבָר', segol = 'דֶּבֶר';
+      final bare = text('bare', ['אמר דבר טוב']);
+      final read = Pack.open(
+        (PackBuilder.from(bare)
+              ..layer(markedLayer, ['', tav, ''])
+              ..layer(marksLayer, ['', '60 $segol:40', '']))
+            .build(),
+      );
+      final marker = Marker('he');
+      for (var i = 0; i < 4; i++) {
+        marker.learn('הִנֵּה $tav גָּדוֹל');
+      }
+      marker.learn('הִנֵּה $segol גָּדוֹל');
+      String shown(String words) => marker.restore(words)[2].text;
+      expect(teachChosen(marker, read), 0, reason: 'nobody chose');
+      expect(shown('אמר דבר טוב'), compose(tav));
+      expect(teachChosen(marker, Pack.open(withReading(read, [1], segol))), 1);
+      expect(shown('אמר דבר טוב'), compose(segol));
+      expect(shown('הנה דבר גדול'), compose(tav));
+    });
+
+    test('choices are kept apart and put back', () {
+      const tav = 'דָּבָר', segol = 'דֶּבֶר', verb = 'דִּבֵּר';
+      Pack text(List<(String, String)> read) {
+        final b = PackBuilder(
+          PackInfo(
+            id: 'he-k',
+            title: 'Hebrew',
+            language: 'he',
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'x',
+            source: 'none',
+          ),
+        )..passage('1');
+        for (final _ in read) {
+          b
+            ..token('ו', after: '')
+            ..token('דבר');
+        }
+        b
+          ..layer(markedLayer, [
+            for (final (word, _) in read) ...['וְ', word],
+          ])
+          ..layer(marksLayer, [
+            for (final (_, origin) in read) ...[origin, origin],
+          ]);
+        return Pack.open(b.build());
+      }
+
+      final pack = text([(tav, '95 וְ$segol:5'), (tav, '60 וְ$segol:40'), (tav, '60 וְ$segol:40')]);
+      final chosen = chosenReadings(Pack.open(withReading(pack, [3], 'וְ$segol')));
+      expect(chosen, [(ref: '1', word: 'ודבר', nth: 1, reading: 'וְ$segol')]);
+
+      // The same text later, read otherwise: also a reading that no program names.
+      final later = text([(tav, '95'), (verb, '*50'), (tav, '60 וְ$segol:40')]);
+      final again = Pack.open(withChosenReadings(later, chosen)!);
+      expect(
+        [for (var t = 0; t < 6; t += 2) shownWholeWord(again, t)],
+        ['וְ$tav', 'וְ$segol', 'וְ$tav'],
+      );
+      expect(AddedMarks.of(again, 2)!.chosen, isTrue);
+      expect(AddedMarks.of(again, 2)!.others, [('וְ$verb', 0.0)]);
+      expect(withChosenReadings(again, chosen), isNull, reason: 'it is there');
+      final other = text([(tav, '95')]);
+      expect(withChosenReadings(other, chosen), isNull, reason: 'no such word');
+    });
+
     test('the next doubt, and how many are left in the chapter', () {
       final b = PackBuilder(
         PackInfo(

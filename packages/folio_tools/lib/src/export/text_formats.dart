@@ -5,8 +5,11 @@ String _plain(List<Pack> texts, List<_Row> rows, List<String> credits) => [
     [
       if (r.words.isEmpty)
         _text(r)
-      else
+      else ...[
+        // Words in columns are hard to find a place in.
+        _shown(r, texts.first.info),
         ...wordColumns(r.words, rightToLeft: texts.first.info.rightToLeft, width: 88),
+      ],
       ...r.others,
     ].where((t) => t.isNotEmpty || r.words.isNotEmpty).join('\n'),
     '',
@@ -38,7 +41,7 @@ String _markdown(List<Pack> texts, List<_Row> rows, List<String> credits) {
     ].join().trim();
     if (r.words.isNotEmpty) {
       final lines = wordColumns(r.words, rightToLeft: info.rightToLeft, width: 88);
-      out.addAll(['```text', ...lines, '```', '']);
+      out.addAll(['**${_shown(r, info)}**', '', '```text', ...lines, '```', '']);
     } else if (text.isNotEmpty) {
       out.addAll(['${r.head ? '## ' : ''}$text', '']);
     }
@@ -57,7 +60,13 @@ String _markdown(List<Pack> texts, List<_Row> rows, List<String> credits) {
   return out.join('\n');
 }
 
-String _html(List<Pack> texts, List<_Row> rows, List<String> credits, ExportLayout layout) {
+String _html(
+  List<Pack> texts,
+  List<_Row> rows,
+  List<String> credits,
+  ExportLayout layout, {
+  bool reverse = false,
+}) {
   final info = texts.first.info, notes = <String>[];
   String cell(String tag, PackInfo i, String content, {String more = ''}) =>
       '<$tag lang="${_attribute(i.language)}"${i.rightToLeft ? ' dir="rtl"' : ''}$more>'
@@ -69,8 +78,8 @@ String _html(List<Pack> texts, List<_Row> rows, List<String> credits, ExportLayo
     '<style>body{max-width:${texts.length > 1 ? 70 : 40}em;margin:2em auto;padding:0 1em;'
     'font:1.05em/1.6 Georgia,serif}td{vertical-align:top;padding:.3em .8em}td:first-child,small'
     '{color:#666;font-size:.8em}.pair{margin:0 0 1em}.pair p{margin:0}.pair .t,.w small'
-    '{color:#555}.w{display:inline-block;vertical-align:top;margin:0 .7em .6em 0;line-height:1.35}'
-    '.w span,.w small{display:block}[dir=rtl] .w small{text-align:right}</style></head><body>\n<h1>${_x(info.title)}</h1>\n',
+    '{color:#555}.w{display:inline-block;vertical-align:top;margin:0 .7em .6em 0;line-height:1.35;text-align:left}[dir=rtl] .w{text-align:right}'
+    '.w span,.w small{display:block}</style></head><body>\n<h1>${_x(info.title)}</h1>\n',
   );
   final numbers = _numbers(rows, info);
   final several = texts.length > 1, byWord = layout == ExportLayout.words;
@@ -97,7 +106,7 @@ String _html(List<Pack> texts, List<_Row> rows, List<String> credits, ExportLayo
         for (final w in r.words)
           '<div class="w"><span>${_x(w.first)}</span>'
               '${[for (final (k, below) in w.indexed)
-                if (k > 0 && below.isNotEmpty) '<small dir="auto">${_x(below)}</small>'].join()}</div>',
+                if (k > 0 && below.isNotEmpty) reverse && k == 1 ? cell('span', texts[1].info, _x(below)) : '<small dir="auto">${_x(below)}</small>'].join()}</div>',
       ].join();
       out.write(
         '<div class="pair">$number'

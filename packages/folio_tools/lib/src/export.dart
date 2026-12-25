@@ -42,7 +42,8 @@ enum ExportLayout {
 
 /// A passage, or a sentence of it, with its counterparts in the other texts.
 /// [words] are given for the layout word by word: text, transliteration, gloss
-/// and translation of each.
+/// and translation of each. Below a translation stand the words of the original,
+/// and what [OriginalLine] says of them.
 typedef _Row = ({
   String ref,
   bool head,
@@ -59,6 +60,9 @@ typedef _Row = ({
 /// [marks], the words of [pack] have the points or accents that were added.
 /// When [caseEndings] is false on an Arabic text, final case and mood vowels
 /// are left out.
+///
+/// Word by word, a translation can have its original beside it. Then [original]
+/// says what stands below each word of that.
 Uint8List exportText(
   Pack pack,
   String format, {
@@ -69,6 +73,7 @@ Uint8List exportText(
   bool marks = false,
   bool caseEndings = true,
   bool edition = false,
+  Set<OriginalLine> original = const {...OriginalLine.values},
 }) {
   final document = const {'docx', 'html', 'markdown', 'text'}.contains(format);
   final byWord = document && layout == ExportLayout.words;
@@ -78,22 +83,42 @@ Uint8List exportText(
   final linkedOne = one != null && linked(pack, one) ? one : null;
   final useEdition = edition && pack.layerNames.contains(editionLayer);
 
-  List<List<String>> wordsIn(List<InterlinearUnit> units) => [
-    for (final u in units)
-      [
-        useEdition
-            ? [
-                for (var t = u.from; t < u.to; t++)
-                  '${_exportWord(pack, t, marks: marks, caseEndings: caseEndings, edition: true)}'
-                      '${pack.layer('after')!.value(t)}',
-              ].join().trim()
-            : marks || (!caseEndings && hasCaseEndings(pack.info.language))
-            ? markedText(pack, u.from, u.to, marks: marks, caseEndings: caseEndings).trim()
-            : u.text(pack).trim(),
-        u.transliteration(pack, marks: marks, caseEndings: caseEndings) ?? '',
-        (u.gloss(pack) ?? '').replaceAll('.', ' '),
-        if (linkedOne != null) u.translationText(linkedOne, caseEndings: caseEndings) else '',
-      ],
+  // The original below each word of its translation.
+  final reverse = byWord && linkedOne != null && rendersWordsOf(pack, linkedOne);
+  final codes = <String, String>{};
+  List<List<String>> originalsIn(int p, List<InterlinearUnit> units) {
+    final words = OriginalWords(pack, p, linkedOne!);
+    if (original.contains(OriginalLine.grammar)) codes.addAll(words.grammar);
+    return [
+      for (final u in units)
+        [
+          stretchText(pack, (from: u.from, to: u.to)),
+          '${words.text(u, caseEndings: caseEndings)}${u.sure ? '' : ' ?'}',
+          for (final l in OriginalLine.values)
+            original.contains(l) ? words.line(u, l, caseEndings: caseEndings) : '',
+        ],
+    ];
+  }
+
+  List<List<String>> wordsIn(int p, List<InterlinearUnit> units) => [
+    if (reverse)
+      ...originalsIn(p, units)
+    else
+      for (final u in units)
+        [
+          useEdition
+              ? [
+                  for (var t = u.from; t < u.to; t++)
+                    '${_exportWord(pack, t, marks: marks, caseEndings: caseEndings, edition: true)}'
+                        '${pack.layer('after')!.value(t)}',
+                ].join().trim()
+              : marks || (!caseEndings && hasCaseEndings(pack.info.language))
+              ? markedText(pack, u.from, u.to, marks: marks, caseEndings: caseEndings).trim()
+              : stretchText(pack, (from: u.from, to: u.to)),
+          u.transliteration(pack, marks: marks, caseEndings: caseEndings) ?? '',
+          (u.gloss(pack) ?? '').replaceAll('.', ' '),
+          if (linkedOne != null) u.translationText(linkedOne, caseEndings: caseEndings) else '',
+        ],
   ];
   _Row besideOnly(int q) => (
     ref: one!.refs[q],
@@ -139,7 +164,7 @@ Uint8List exportText(
           others: [
             [for (final o in l.other) stretchText(one, o, caseEndings: caseEndings)].join(' '),
           ],
-          words: s == null ? const [] : wordsIn(unitsOf(units, s)),
+          words: s == null ? const [] : wordsIn(p, unitsOf(units, s)),
         );
       }
     } else {
@@ -162,7 +187,7 @@ Uint8List exportText(
               other,
             ).map((s) => stretchText(other, s, caseEndings: caseEndings)).join(' ').trim(),
         ],
-        words: wordsIn(units),
+        words: wordsIn(p, units),
       );
     }
     yield* (only?.after ?? const []).map(besideOnly);
@@ -173,13 +198,17 @@ Uint8List exportText(
       if (pack.end(p) > pack.start(p) || pack.lead(p).trim().isNotEmpty) ...rowsOf(p),
   ];
   final texts = [pack, ...beside];
-  final credits = _credits(texts, marks: marks, edition: useEdition);
+  final credits = [
+    if (codes.isNotEmpty)
+      'Grammar: ${[for (final c in codes.keys.toList()..sort()) '$c = ${codes[c]}'].join('; ')}',
+    ..._credits(texts, marks: marks, edition: useEdition),
+  ];
   if (format == 'tei' && pack.info.references == 'lexicon') {
     return utf8.encode(_lex0(pack, passages ?? Iterable<int>.generate(pack.passageCount)));
   }
   return switch (format) {
-    'docx' => _docx(texts, rows, credits, layout),
-    'html' => utf8.encode(_html(texts, rows, credits, layout)),
+    'docx' => _docx(texts, rows, credits, layout, reverse: reverse),
+    'html' => utf8.encode(_html(texts, rows, credits, layout, reverse: reverse)),
     'markdown' => utf8.encode(_markdown(texts, rows, credits)),
     'text' => utf8.encode(_plain(texts, rows, credits)),
     // Spreadsheets need the mark at the beginning to see that it is UTF-8.

@@ -4,6 +4,7 @@ import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart' show lector2bV1Prompt, lector4bV2Prompt;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_tools/io.dart';
 import 'package:folio_translate/folio_translate.dart';
@@ -96,12 +97,19 @@ class _FolderModels implements ModelStore {
     if (recognizerPath.trim().isEmpty) {
       throw UserError('Configure a CrispEmbed recognizer GGUF model path in Settings first.');
     }
+    final resolvedKind = NativeHtrEngine.resolveKind(kind, recognizerPath.trim());
+    final prompt = switch (resolvedKind) {
+      HtrRecognizerKind.lighton4b => lector4bV2Prompt,
+      HtrRecognizerKind.lector2b => lector2bV1Prompt,
+      _ => '',
+    };
     final threads = (Platform.numberOfProcessors ~/ 2).clamp(1, 8);
     final engine = NativeHtrEngine(
       lib,
       segmenterModel: segmenterPath.trim(),
       recognizerModel: recognizerPath.trim(),
-      recognizerKind: kind,
+      recognizerKind: resolvedKind,
+      recognizerPrompt: prompt,
       threads: threads,
     );
     try {
@@ -115,10 +123,11 @@ class _FolderModels implements ModelStore {
           recognizer: engine.recognizerName,
         );
       }
-      if (segmenterPath.trim().isEmpty) {
+      if (segmenterPath.trim().isEmpty && !resolvedKind.isFullPageVlm) {
         throw UserError(
           'Full-page on-device OCR needs a Kraken BLLA segmenter GGUF path in Settings, '
-          'or a folio scan with pre-segmented line boxes.',
+          'a folio scan with pre-segmented line boxes, or a full-page VLM (Lector-4B-v2, '
+          'Lector-2B-v1, LightOnOCR-3-4B, or Qari-OCR).',
         );
       }
       return await engine.transcribeImage(imageBytes);

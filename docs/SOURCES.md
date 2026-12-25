@@ -13,14 +13,14 @@ Checked in December 2026 against the publishers' own statements.
 | `bdb` | Open Scriptures Hebrew Lexicon | CC BY 4.0 | More than half of the articles are outlines |
 | `tbesg`, `lsj` | STEPBible | CC BY 4.0 | |
 | `aquifer-dictionary`, `aquifer-notes` | Bible Aquifer | CC BY-SA 4.0 | Also `-fr`, `-es` and `-pt`. The notes in Spanish cover 44 books. Arabic, Chinese, Hindi, Indonesian, Russian and Swahili exist as well and are left out, since the app does not offer them as reading languages |
-| `acai`, `acai-fr`, `acai-es`, `acai-pt` | Bible Aquifer, ACAI (Mission Mutual, BiblioNexus) | CC BY-SA 4.0 | Who and what each verse names: 5,700 people, places, groups, animals, plants, things and key terms. Made beforehand, on the site of the web app. The marks on single words are not taken over |
+| `acai`, `acai-fr`, `acai-es`, `acai-pt` | Bible Aquifer, ACAI (Mission Mutual, BiblioNexus) | CC BY-SA 4.0 | Who and what each verse names: 5,700 people, places, groups, animals, plants, things and key terms. Made beforehand, in `cstr/crispfolio-sources`. The marks on single words are not taken over |
 | `masnavi-1` | Ganjoor | CC BY-NC-SA 4.0 | |
 | `munqidh` | OpenITI | CC BY-NC-SA 4.0 | |
 | `ubs-greek`, `ubs-hebrew` | United Bible Societies, ubsicap/ubs-open-license | CC BY-SA 4.0 | Meanings with semantic domains and every place where they occur. Also in French, Spanish and Portuguese: `ubs-greek-fr` and so on |
 | `ubs-things-greek`, `ubs-things-hebrew` | United Bible Societies, handbooks on animals, plants and human-made things | CC BY-SA 4.0 | 760 articles, each with the Greek or Hebrew words that it explains. Without the pictures, whose rights differ |
 | `hottp`, `hottp-fr` | United Bible Societies, Hebrew Old Testament Text Project | CC BY-SA 4.0 | 4,515 places where the Hebrew text is in doubt, with the judgement of the committee, in English or French |
 | `parallel-passages` | United Bible Societies, Parallel Passage Database | CC BY-SA 4.0 | Parallel accounts and quotations. Which words agree is not kept |
-| `cross-references` | OpenBible.info, `a.openbible.info/data/cross-references.zip` | CC BY | 341,506 places for 29,321 verses, most from the Treasury of Scripture Knowledge (public domain), with the votes of readers. The 3,293 that most readers found wrong, or that have no votes, are left out. A finished pack is on the site of the web app, since the server refuses web pages |
+| `cross-references` | OpenBible.info, `a.openbible.info/data/cross-references.zip` | CC BY | 341,506 places for 29,321 verses, most from the Treasury of Scripture Knowledge (public domain), with the votes of readers. The 3,293 that most readers found wrong, or that have no votes, are left out. A finished pack is in `cstr/crispfolio-sources`, since the server refuses web pages |
 | `wikt-…` | English and German Wiktionary, extracted by kaikki.org (Wiktextract) | CC BY-SA 4.0 | 14 dictionaries. Entries that only name a form are left out |
 | `lsj-full`, `lewis-short` | Perseus Digital Library, `PerseusDL/lexica` at `1c34cdf` | CC BY-SA 4.0 | The complete Liddell-Scott-Jones (1940) and Lewis and Short (1879), as packs made beforehand in `cstr/crispfolio-sources`. Not in store builds |
 | `odenet` | OdeNet 1.4 | CC BY-SA 4.0 | Partly made by machine: some meanings are mixed up |
@@ -32,7 +32,7 @@ Checked in December 2026 against the publishers' own statements.
 | `pickthall`, `rodwell` | risan/quran-json | Public domain | |
 | `bubenheim` | QuranEnc.com | Own terms | Unchanged, with credit and version |
 | `latin-forms` | Universal Dependencies: ITTB, PROIEL | CC BY-NC-SA 3.0 | Only word forms with their counts |
-| `inflection-la`, `-grc`, `-ar`, `-fa`, `-de` | Inflection tables of the English Wiktionary, read out by Wiktextract | CC BY-SA 4.0 | Word forms for finding dictionary forms. Made beforehand, on the site of the web app |
+| `inflection-la`, `-grc`, `-ar`, `-fa`, `-de` | Inflection tables of the English Wiktionary, read out by Wiktextract | CC BY-SA 4.0 | Word forms for finding dictionary forms. Made beforehand, in `cstr/crispfolio-sources` |
 | `greek-forms` | Universal Dependencies: PROIEL, Perseus | CC BY-NC-SA 3.0, 2.5 | |
 | `arabic-forms` | Universal Dependencies: PADT | CC BY-NC-SA 3.0 | |
 | `persian-forms`, `german-forms` | Universal Dependencies: Seraji, GSD | CC BY-SA 4.0 | |
@@ -187,10 +187,9 @@ The same source and terms as Augustine: 38 works of Ambrose, 30 of Jerome, 27 of
 Isidore of Seville, 12 of Fulgentius of Ruspe, 10 of Marius Victorinus, 9 of Hilary of Poitiers, 6 of Gregory the
 Great and 3 of Leo the Great, only from
 pages that name Corpus Corporum as their source. `tool/migne_fathers.json` has pages, versions and
-divisions. The packs for browsers are in `cstr/crispfolio-sources` on Hugging Face, folder `packs/`, as our
-site has no room for them. **After a change of `importMigne`** make them again with
+divisions. The packs for browsers are in `cstr/crispfolio-sources` on Hugging Face, folder `packs/`. **After a change of `importMigne`** make them again with
 `dart run tool/dictionaries.dart <folder> <ids>` (Wikisource answers 429 if asked for all at once), upload
-them, and put the new commit into `madeAt` of the collection.
+them with `tool/publish_assets.py`, and put the new commit into `madeAt` of the collection.
 
 Commentaries of Jerome are cited by chapter and verse of the Bible (*In Matth.* 1.18), with the book of the
 commentary before it in the longer ones. In most of Bede, and in Ambrose's *De Iacob*, *Explanatio symboli* and
@@ -324,7 +323,8 @@ the separate `scta` collection (210 works; three of its files hold no text). The
 Archive.org/Google digitisation boilerplate while preserving the printed OCR text and its warnings. The Latin
 Bonaventure volumes and the Cusanus of 1514 come instead as finished packs whose misread words a program has corrected
 (`tool/corrected_works.json`, made by `folio_tools/tool/corrected.dart`); the raw OCR stays in the mirror. A build with `--dart-define=FOLIO_STORE_BUILD=true`
-omits every CC BY-NC or share-alike pack from the catalogue, collections and reading aids.
+(only for Apple's App Store; all other builds have everything) omits every CC BY-NC or share-alike
+pack from the catalogue, collections and reading aids.
 
 Not cleared or not open: Open Greek Corpus (81.9M tokens, layer licences to check),
 MorphGNT (mixed), STEP Bible datasets (individual licences), Quranic Arabic Corpus (GPL),
@@ -365,7 +365,8 @@ Names in Latin, German, English and French come from the pipelines that analyse 
   3.0) and Perseus (CC BY-NC-SA 2.5) treebanks; `grc_ner_trf` is CC BY-SA 4.0. The earlier 3.7.5
   release we converted (CrispStrobe's `v1.0-models`) had only the MIT code licence in its repository,
   but the same treebank-derived weights, so we now label those copies CC BY-NC-SA 4.0 too. They are
-  download-only and omitted from store builds. The LOGION pre-training weights have no separate
+  download-only, from `models/` in `cstr/crispfolio-sources`, and omitted from builds for Apple's App
+  Store. The LOGION pre-training weights have no separate
   licence statement.
 - **What CrispFolio already uses:** odyCy (`grc_odycy_joint_sm`, MIT) for fast Greek analysis, and
   three converted greCy pipelines: `grc_perseus_trf` (classical), `grc_proiel_trf` (Koine/NT) and

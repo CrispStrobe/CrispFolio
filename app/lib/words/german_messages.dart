@@ -22,6 +22,10 @@ const germanMessages = {
   'Old Church Slavonic': 'Altkirchenslawisch',
   'Sanskrit': 'Sanskrit',
 
+  // What stands below the words of an original
+  'Grammar': 'Grammatik',
+  'Strong’s number': 'Strong-Nummer',
+
   // What the check of a text finds
   'medieval abbreviation glyph': 'mittelalterliches Kürzungszeichen',
   'enclitic q; abbreviation': 'q; als Kürzung von -que',
@@ -69,6 +73,7 @@ const germanMessages = {
   'TEI XML (diplomatic manuscript)': 'TEI-XML (diplomatische Handschrift)',
   'ALTO XML (OCR/HTR)': 'ALTO-XML (OCR/HTR)',
   'PAGE XML (HTR)': 'PAGE-XML (HTR)',
+  'Lector Markdown (OCR/HTR)': 'Lector-Markdown (OCR/HTR)',
   'Dictionary (StarDict)': 'Wörterbuch (StarDict)',
   'SWORD module': 'SWORD-Modul',
   'TUSTEP': 'TUSTEP',
@@ -431,6 +436,10 @@ const germanMessages = {
       'Die Sicherung ist beschädigt: Jedes Lesezeichen muss ein JSON-Objekt sein',
   'Bookmark is missing required text fields':
       'Die Sicherung ist beschädigt: Einem Lesezeichen fehlen Angaben',
+  'Backup "choices" must be an object':
+      'Die Sicherung ist beschädigt: „choices“ muss ein Objekt sein',
+  'Each chosen reading needs its place, word, number and marks':
+      'Die Sicherung ist beschädigt: Einer gewählten Lesung fehlen Angaben',
   'Each reading place must be a string':
       'Die Sicherung ist beschädigt: Jede Lesestelle muss ein Text sein',
 

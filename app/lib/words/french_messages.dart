@@ -22,6 +22,10 @@ const frenchMessages = {
   'Old Church Slavonic': 'Vieux-slave',
   'Sanskrit': 'Sanskrit',
 
+  // What stands below the words of an original
+  'Grammar': 'Grammaire',
+  'Strong’s number': 'Numéro Strong',
+
   // What the check of a text finds
   'medieval abbreviation glyph': 'signe d’abréviation médiéval',
   'enclitic q; abbreviation': 'q; pour l’enclitique -que',
@@ -69,6 +73,7 @@ const frenchMessages = {
   'TEI XML (diplomatic manuscript)': 'TEI XML (manuscrit diplomatique)',
   'ALTO XML (OCR/HTR)': 'ALTO XML (OCR/HTR)',
   'PAGE XML (HTR)': 'PAGE XML (HTR)',
+  'Lector Markdown (OCR/HTR)': 'Markdown Lector (OCR/HTR)',
   'Dictionary (StarDict)': 'Dictionnaire (StarDict)',
   'SWORD module': 'Module SWORD',
   'TUSTEP': 'TUSTEP',
@@ -427,6 +432,9 @@ const frenchMessages = {
       'Sauvegarde endommagée : chaque signet doit être un objet JSON',
   'Bookmark is missing required text fields':
       'Sauvegarde endommagée : des champs manquent à un signet',
+  'Backup "choices" must be an object': 'Sauvegarde endommagée : « choices » doit être un objet',
+  'Each chosen reading needs its place, word, number and marks':
+      'Sauvegarde endommagée : des champs manquent à une lecture choisie',
   'Each reading place must be a string':
       'Sauvegarde endommagée : chaque repère de lecture doit être un texte',
 

@@ -8,6 +8,7 @@ RUN apt-get update \
        tesseract-ocr-grc \
        tesseract-ocr-deu \
        tesseract-ocr-deu-frak \
+       tesseract-ocr-frk \
        tesseract-ocr-eng \
        tesseract-ocr-fra \
        tesseract-ocr-heb \

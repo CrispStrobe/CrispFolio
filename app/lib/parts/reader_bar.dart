@@ -85,7 +85,8 @@ class _ReaderBarState extends State<ReaderBar> {
         final chapters = info.references == 'bible';
         final before = _before(passage), after = _after(passage);
         final shown = _held?.round() ?? passage;
-        final place = shownRef(widget.pack.refs[shown], info.references);
+        final number = shownRef(widget.pack.refs[shown], info.references);
+        final place = isQuran(widget.pack) ? '${suraOf(widget.pack, shown).name} $number' : number;
         final share = last == 0 ? 100 : (100 * shown / last).round();
         Widget step(String tooltip, IconData icon, VoidCallback? action) =>
             IconButton(tooltip: tooltip, icon: Icon(icon), onPressed: action);

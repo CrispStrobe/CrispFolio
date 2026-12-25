@@ -126,6 +126,162 @@ void main() {
       );
     });
 
+    test('a reverse interlinear has the original below the translation', () {
+      final s = pack(
+        info('s', 'hbo'),
+        {'GEN.1.1': 'בראשית ברא אלהים והארץ'},
+        layers: {
+          0: {'lemma': 'ראשית', 'strong': 'H7225', 'morph': 'Ncfsa', 'translit': 'bᵉrēʾšîṯ'},
+          1: {'lemma': 'ברא', 'strong': 'H1254', 'morph': 'Vqp3ms', 'translit': 'bārāʾ-'},
+        },
+      );
+      final t = pack(
+        info('t', 'de'),
+        {'GEN.1.1': 'Am Anfang hat Gott geschaffen und die Erde'},
+        layers: {
+          0: {'link:s': '1'},
+          1: {'link:s': '1'},
+          2: {'link:s': '2'},
+          3: {'link:s': '3'},
+          4: {'link:s': '2'},
+        },
+      );
+      expect([rendersWordsOf(t, s), rendersWordsOf(s, t)], [true, false]);
+      final words = OriginalWords(t, 0, s), units = interlinear(t, 0, s);
+      expect(
+        [for (final u in units) (u.text(t).trim(), words.text(u))],
+        [
+          ('Am Anfang', 'בראשית¹'),
+          ('hat', 'ברא²'),
+          ('Gott', 'אלהים³'),
+          // Its word stands below another one already.
+          ('geschaffen', '²'),
+          ('und', ''),
+          ('die', ''),
+          ('Erde', ''),
+        ],
+      );
+      expect(
+        [for (final l in OriginalLine.values) words.line(units[1], l)],
+        ['bārāʾ', 'ברא', 'Vqp3ms', 'H1254'],
+      );
+      expect(words.grammar, {
+        'Ncfsa': 'noun, feminine singular absolute',
+        'Vqp3ms': 'verb, Qal perfect, 3rd person masculine singular',
+      });
+      expect(shortMorphology('Case=Nom|Number=Sing'), 'Nom.Sing');
+    });
+
+    group('corrected by a reader', () {
+      final s = pack(info('s', 'grc'), {'JHN.1.1': 'θεὸς ἔκτισεν τὸν οὐρανόν'});
+      var t = pack(
+        info('t', 'de'),
+        {'JHN.1.1': 'Gott schuf nun den Himmel'},
+        layers: {
+          0: {'link:s': '1'},
+          1: {'link:s': '1?'},
+          2: {'link:s': '2'},
+          3: {'link:s': '3'},
+          4: {'link:s': '4'},
+        },
+      );
+      final program = t;
+      setUp(() => t = program);
+      Pack change(Pack s, Pack t, LinkChange c) => Pack.open(
+        withCorrectedLinks(
+          PackBuilder.from(s).build(),
+          PackBuilder.from(t).build(),
+          linksToJson(c.links),
+        ),
+      );
+      Map<String, String> shown(Pack s, Pack t) => {
+        for (final u in interlinear(s, 0, t))
+          if (u.translationText(t).isNotEmpty) u.text(s): u.translationText(t),
+      };
+
+      test('from the source', () {
+        final c = linkChange(s, 1, 2, t, {1});
+        expect((c.stored, c.source), ('t', 's'));
+        // What the program had linked it to is given up.
+        expect(c.links, {
+          1: [1],
+          2: isEmpty,
+        });
+        t = change(s, t, c);
+        expect(shown(s, t), {
+          'θεὸς': 'Gott',
+          'ἔκτισεν': 'schuf',
+          'τὸν': 'den',
+          'οὐρανόν': 'Himmel',
+        });
+        expect(unlinkedWords(s, 0, t), [2]);
+        expect(linksOf(s, 0, t).every((l) => l.sure), isTrue);
+        // The other way round, too.
+        expect(shown(t, s)['schuf'], 'ἔκτισεν');
+        // A word can render two, if the reader says so twice.
+        t = change(s, t, linkChange(s, 2, 3, t, {3, 1}));
+        expect(
+          [for (final l in linksOf(s, 0, t)) (l.word, l.source)],
+          [(0, 0), (1, 1), (1, 2), (3, 2), (4, 3)],
+        );
+      });
+
+      test('from the translation, which keeps the links', () {
+        final c = linkChange(t, 2, 3, s, const {});
+        expect((c.stored, c.source), ('t', 's'));
+        t = change(s, t, c);
+        expect(unlinkedWords(s, 0, t), [2]);
+        t = change(s, t, linkChange(t, 2, 3, s, {1, 2}));
+        expect(
+          [
+            for (final l in linksOf(s, 0, t))
+              if (l.word == 2) l.source,
+          ],
+          [1, 2],
+        );
+      });
+
+      test('what is right already is not stored', () {
+        expect(linkChange(s, 0, 1, t, {0, 1}).links, {
+          1: [0],
+        });
+        expect(linkChange(s, 3, 4, t, {4}).links, isEmpty);
+      });
+
+      test('stays when a program links the texts anew, and can be taken back', () {
+        expect(linkUndo(s, 1, 2, t), isNull);
+        t = change(s, t, linkChange(s, 1, 2, t, {1}));
+        t = Pack.open((PackBuilder.from(t)..layer('link:s', ['1', '1', '1', '3', '4'])).build());
+        expect(shown(s, t)['ἔκτισεν'], 'schuf');
+        t = change(s, t, linkUndo(s, 1, 2, t)!);
+        expect(linkUndo(s, 1, 2, t), isNull);
+        expect(shown(s, t)['ἔκτισεν'], isNull);
+      });
+
+      test('where numbers link the words', () {
+        final s = pack(
+          info('s', 'grc'),
+          {'JHN.1.1': 'ἦν λόγος'},
+          layers: {
+            0: {'strong': 'G2258'},
+            1: {'strong': 'G3056'},
+          },
+        );
+        var t = pack(
+          info('t', 'de'),
+          {'JHN.1.1': 'war das Wort'},
+          layers: {
+            0: {'strong': 'G2258'},
+            2: {'strong': 'G3056'},
+          },
+        );
+        expect(shown(s, t), {'ἦν': 'war', 'λόγος': 'das Wort'});
+        t = change(s, t, linkChange(s, 1, 2, t, {2}));
+        expect(shown(s, t), {'ἦν': 'war', 'λόγος': 'Wort'});
+        expect(t.searchLayers, isNot(contains(startsWith('link:'))));
+      });
+    });
+
     test('by word, in an edition that adds and respells words', () {
       final s = pack(info('any', 'grc'), {'JHN.1.1': 'καὶ ἐν ἀρχῆι ἦν λόγος'});
       final t = pack(

@@ -183,10 +183,14 @@ List<String> markSources(Library library, String language, {List<String>? from, 
   if (from == null)
     for (final p in library.packs)
       if (p.id != but &&
-          const {'bible', 'plain'}.contains(p.references) &&
+          // What a reader chose counts anywhere.
+          (const {'bible', 'plain'}.contains(p.references) || hasAddedMarks(p)) &&
           _group(p.language) == _group(language))
         p.id,
 ]..sort();
+
+/// To be called after a reader chose a reading in a text of [library].
+void forgetMarkers(Library library) => _markers[library] = null;
 
 /// Learns from the texts [wanted]. Returns also what was learnt from, and how
 /// many texts were left out because there were enough. There may be nothing to
@@ -214,15 +218,17 @@ Future<(Marker, List<PackInfo>, int)> markerFor(
   final marker = Marker(language), used = <PackInfo>[];
   var left = 0;
   for (final pack in sources) {
+    final taught = teachChosen(marker, pack);
+    if (taught > 0) used.add(pack.info);
     if (marker.words >= _enough) {
-      left++;
+      if (taught == 0) left++;
       continue;
     }
     final before = marker.words;
     for (var p = 0; p < pack.passageCount; p++) {
       marker.learn(pack.text(pack.start(p), pack.end(p)));
     }
-    if (marker.words > before) used.add(pack.info);
+    if (marker.words > before && taught == 0) used.add(pack.info);
   }
   if (used.isEmpty && !optional) {
     // Of words that were typed, only the script is known.
@@ -284,12 +290,30 @@ Uint8List withChosenReading(Uint8List text, Uint8List choice) {
   return withReading(Pack.open(text), tokens.cast(), reading);
 }
 
+/// What a reader chose in a text, to keep it as JSON.
+List<Object?> choicesToJson(List<ChosenReading> chosen) => [
+  for (final c in chosen) [c.ref, c.word, c.nth, c.reading],
+];
+
+/// [text], to which marks were added anew, with what a reader chose before, as
+/// JSON of [choicesToJson].
+Uint8List withKeptChoices(Uint8List text, Uint8List choices) {
+  final kept = [
+    for (final c in jsonDecode(utf8.decode(choices)) as List)
+      if (c case [final String ref, final String word, final int nth, final String reading])
+        (ref: ref, word: word, nth: nth, reading: reading),
+  ];
+  return withChosenReadings(Pack.open(text), kept) ?? text;
+}
+
 /// [pack] with the marks that its writing leaves out, in layers of their own,
 /// learnt from [sources]. What stands there with the same words gives its marks.
 /// Words that the sources leave in doubt are read as [model] has them.
 Uint8List addMarks(Pack pack, List<Pack> sources, {ModelReadings? model}) {
   final info = pack.info, language = info.language;
   final (marker, used, _) = _learn(language, sources, optional: model != null);
+  // What a reader chose here serves the other places, too.
+  teachChosen(marker, pack);
   final quoted = <Pack>{};
   final found = markWords(
     pack,

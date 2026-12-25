@@ -7,6 +7,12 @@ This is a research and acquisition specification, not a declaration that all lin
 
 ## 1. Decisions and acquisition policy
 
+> **Rule since 25 December 2026:** CrispFolio takes in sources under NC and SA licences, too, for all
+> normal builds and deployments, labelled with their licence. Only builds for Apple's App Store leave
+> them out. Where this document speaks of a "permissive corpus", it means what the App Store edition
+> may have, and green, amber and red say what may go into that. ND and unclear licences stay out
+> of everything.
+
 * Build a source graph of **works → editions/witnesses → physical copies/codices → text-bearing folios/pages → digitised objects → transcription layers**. A catalogue record is not a digitisation, a scan is not a transcription, and a witness is not a distinct work.
 * First acquire public-domain or explicitly permissively licensed facsimiles and metadata, not necessarily already-edited texts. A fifteenth-century printed book can be the best available textual witness even when no modern critical edition exists. Prioritise manuscripts where print is absent, incomplete or corrupt, and manuscript/print pairs where both exist.
 * Default production whitelist for new **data**: public domain/PDM (verify status and provider terms), CC0, CC BY 3.0/4.0, equivalent permissive public-sector data licences (e.g. Etalab Open Licence 2.0); review any special terms. CC BY requires attribution, changes indication and licence link. The existing software licensing policy is separate. NC, ND, SA and unclear licences are not candidates for the new permissive redistribution corpus. This does not change the existing separately controlled optional collections or store-build exclusions.

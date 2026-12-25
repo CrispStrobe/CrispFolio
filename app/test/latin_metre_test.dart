@@ -1,0 +1,65 @@
+import 'package:crispfolio/parts/details.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
+
+Pack _line(String text, {String language = 'la'}) {
+  final info = PackInfo(
+    id: 'metre',
+    title: 'Sample',
+    language: language,
+    licence: Licence.parse('CC0-1.0'),
+    attribution: 'test',
+    source: 'test',
+  );
+  final builder = PackBuilder(info);
+  builder.passage('1');
+  for (final word in text.split(' ')) {
+    builder.token(word);
+  }
+  return Pack.open(builder.build());
+}
+
+Widget _reader(Pack pack) {
+  final panel = VerseMetre(pack: pack, passage: 0);
+  return MaterialApp(home: Scaffold(body: panel));
+}
+
+void main() {
+  testWidgets('epic Greek suggestions stay local', (tester) async {
+    final pack = _line('μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος', language: 'grc');
+    await tester.pumpWidget(_reader(pack));
+    await tester.tap(find.text('Experimental Greek hexameter'));
+    await tester.pump();
+    expect(find.text('Suggested scansion'), findsOneWidget);
+    expect(scansionOf(pack, 0), isNull);
+  });
+
+  testWidgets('a stored reading takes precedence and can be hidden', (tester) async {
+    final pack = _line('Arma virumque canō, Trōiae quī prīmus ab ōrīs');
+    final manual = parseManualHexameter(
+      ref: '1',
+      sourceText: pack.passageText(0),
+      annotation: '- u u | - u u | - // - | - - | - u u | - x',
+    );
+    final annotated = Pack.open(attachScansionLayer(pack, [manual]));
+    await tester.pumpWidget(_reader(annotated));
+    expect(find.text('Manual scansion'), findsNothing);
+    await tester.tap(find.text('Latin hexameter'));
+    await tester.pump();
+    expect(find.text('Manual scansion'), findsOneWidget);
+    expect(find.text('Caesura in foot 3'), findsOneWidget);
+    await tester.tap(find.text('Hide scansion'));
+    await tester.pump();
+    expect(find.text('Manual scansion'), findsNothing);
+  });
+
+  testWidgets('short prose stays unresolved without altering the pack', (tester) async {
+    final pack = _line('Gallia est');
+    await tester.pumpWidget(_reader(pack));
+    await tester.tap(find.text('Latin hexameter'));
+    await tester.pump();
+    expect(find.text('No reliable scansion for this line'), findsOneWidget);
+    expect(scansionOf(pack, 0), isNull);
+  });
+}

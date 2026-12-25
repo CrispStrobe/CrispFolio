@@ -176,13 +176,16 @@ final _own = {
   ),
   'export': (
     'Writes a text into a file, also with translations beside it',
-    'folio export <text> [--format=…] [--with=…] [--view=…] [--by=…] [--marks=yes] [--case-endings=no] [--ref=…] [--out=…]\n'
+    'folio export <text> [--format=…] [--with=…] [--view=…] [--by=…] [--below=…] [--marks=yes] [--case-endings=no] [--ref=…] [--out=…]\n'
         'folio export <text> --with=<translation> --into=<document.docx> --out=<new.docx>\n\n'
         'Formats: ${exportFormats.entries.map((e) => '${e.key} (${e.value.$1})').join(', ')}.\n'
         '  --with   ids of the texts beside it, with commas, such as a translation\n'
         '  --view   columns: side by side; lines: line by line; words: word by word\n'
         '  --by     passages, or sentences that belong together. Lines are sentences unless you\n'
         '           say otherwise. This works with one text beside it.\n'
+        '  --below  word by word, a translation has the words of its original below, if that is\n'
+        '           beside it: which lines follow, of ${OriginalLine.values.map((l) => l.name).join(', ')},\n'
+        '           with commas. Without it all, or none\n'
         '  --marks  yes: with the vowel points or accents that add-marks stored\n'
         '  --case-endings  no: leave out Arabic case and mood endings\n'
         '  --ref    only this place\n'
@@ -500,6 +503,7 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
     ..addOption('with')
     ..addOption('view', allowed: ExportLayout.values.map((l) => l.name), defaultsTo: 'columns')
     ..addOption('by', allowed: const ['passages', 'sentences'])
+    ..addMultiOption('below', allowed: ['none', for (final l in OriginalLine.values) l.name])
     ..addOption('marks', allowed: const ['yes', 'no'], defaultsTo: 'no')
     ..addOption('edition', allowed: const ['yes', 'no'], defaultsTo: 'no')
     ..addOption(
@@ -541,6 +545,12 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
     marks: marks,
     caseEndings: parsed.option('case-endings') == 'yes',
     edition: edition,
+    original: parsed.wasParsed('below')
+        ? {
+            for (final l in OriginalLine.values)
+              if (parsed.multiOption('below').contains(l.name)) l,
+          }
+        : const {...OriginalLine.values},
     sentences: switch (parsed.option('by')) {
       null => layout == ExportLayout.lines,
       final by => by == 'sentences',
@@ -682,7 +692,13 @@ HtrRecognizerKind _parseRecognizerKind(String raw) => switch (raw.toLowerCase())
   'ppocrv6' || 'kraken' => HtrRecognizerKind.ppocrv6,
   'trocr' || 'math_ocr' => HtrRecognizerKind.trocr,
   'qwen35' || 'qwen35_ocr' || 'medusa' => HtrRecognizerKind.qwen35,
-  _ => throw UserError('Unknown --engine="$raw" (use auto, ppocrv6, trocr, or qwen35)'),
+  'qwen2vl' || 'qari' || 'qari-ocr' => HtrRecognizerKind.qwen2vl,
+  'tesseract' || 'fraktur' || 'frk' => HtrRecognizerKind.tesseract,
+  'lighton4b' || 'lector4b' || 'lector-4b-v2' => HtrRecognizerKind.lighton4b,
+  'lector2b' || 'lector-2b-v1' => HtrRecognizerKind.lector2b,
+  _ => throw UserError(
+    'Unknown --engine="$raw" (use auto, ppocrv6, trocr, qwen35, qwen2vl, tesseract, lighton4b, or lector2b)',
+  ),
 };
 
 Future<int> _transcribe(

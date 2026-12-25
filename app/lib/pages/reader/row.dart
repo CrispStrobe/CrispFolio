@@ -71,6 +71,7 @@ class _RowState extends State<_Row> {
   late List<AlignedLine> _lines;
   late ({List<int> before, List<int> after}) _only;
   late List<InterlinearUnit> _units;
+  OriginalWords? _originals;
   (Pack, Pack?, ReadingView, bool)? _shown;
 
   void _arrange(bool bySentence) {
@@ -93,6 +94,9 @@ class _RowState extends State<_Row> {
     _units = widget.view == ReadingView.words
         ? interlinear(pack, passage, beside != null && linked(pack, beside) ? beside : null)
         : const [];
+    _originals = widget.view == ReadingView.words && beside != null && rendersWordsOf(pack, beside)
+        ? OriginalWords(pack, passage, beside)
+        : null;
   }
 
   static bool _isHeading(Pack pack, int passage) => pack
@@ -103,7 +107,11 @@ class _RowState extends State<_Row> {
   static List<String> _titles(Pack pack, int passage) => [
     for (final a in pack.annotationsOf(passage))
       if (a.type == 'head' && a.end == a.start) a.data['text'] ?? '',
+    // The Quran does not come with the names of its chapters.
+    if (isQuran(pack) && pack.refs[passage].endsWith('.1')) _named(suraOf(pack, passage)),
   ];
+
+  static String _named(Sura s) => '${s.number} ${s.name} · ${s.arabic}';
 
   Widget _title(BuildContext context, Pack pack, String title) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 10),
@@ -129,6 +137,7 @@ class _RowState extends State<_Row> {
           units: unitsOf(_units, part),
           size: size,
           translation: beside != null && linked(pack, beside) ? beside : null,
+          originals: _originals,
           transliteration: shelf.showTransliteration,
           glosses: shelf.showGlosses,
           points: shelf.showPoints,

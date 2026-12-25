@@ -314,6 +314,22 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
           items: [
             DropdownMenuItem(value: HtrRecognizerKind.auto, child: Text(tr('Automatic (GGUF)'))),
             const DropdownMenuItem(
+              value: HtrRecognizerKind.lighton4b,
+              child: Text('Lector-4B-v2 / LightOnOCR-3-4B (Latin & print)'),
+            ),
+            const DropdownMenuItem(
+              value: HtrRecognizerKind.lector2b,
+              child: Text('Lector-2B-v1 (Latin print, compact)'),
+            ),
+            const DropdownMenuItem(
+              value: HtrRecognizerKind.qwen2vl,
+              child: Text('Qari-OCR / Qwen2-VL (Arabic with diacritics)'),
+            ),
+            const DropdownMenuItem(
+              value: HtrRecognizerKind.tesseract,
+              child: Text('Tesseract LSTM (Fraktur frk/GT4HistOCR, ara, grc)'),
+            ),
+            const DropdownMenuItem(
               value: HtrRecognizerKind.ppocrv6,
               child: Text('PP-OCRv6 / Kraken CTC'),
             ),

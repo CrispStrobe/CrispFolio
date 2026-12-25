@@ -52,6 +52,12 @@ const _additions = {
   'K': 'contracted with καί', 'ATT': 'Attic form', 'P': 'with particle',
 };
 
+/// A morphology code as short as can be. Those of Universal Dependencies name
+/// each feature: `Case=Nom|Number=Sing` becomes `Nom.Sing`.
+String shortMorphology(String code) => !code.contains('=')
+    ? code
+    : [for (final f in code.split('|')) f.substring(f.indexOf('=') + 1)].join('.');
+
 final _verb = RegExp(r'^2?([PIFARL])([AMPEDON])([ISOMNP])$');
 final _nominal = RegExp(r'^([123])?([SP])?([NGDAV])([SPD])([MFN])?$');
 

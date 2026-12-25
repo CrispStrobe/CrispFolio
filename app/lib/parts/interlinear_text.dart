@@ -14,6 +14,7 @@ class InterlinearText extends StatelessWidget {
     required this.size,
     required this.onWord,
     this.translation,
+    this.originals,
     this.transliteration = true,
     this.glosses = true,
     this.points = false,
@@ -30,6 +31,10 @@ class InterlinearText extends StatelessWidget {
 
   /// A text whose words are linked to those of [pack].
   final Pack? translation;
+
+  /// If [pack] is a translation of that text instead: its words, for a reverse
+  /// interlinear text.
+  final OriginalWords? originals;
   final double size;
   final bool transliteration, glosses;
 
@@ -60,7 +65,13 @@ class InterlinearText extends StatelessWidget {
           ? u.transliteration(pack, marks: points, caseEndings: caseEndings)
           : null;
       final gloss = glosses ? u.gloss(pack)?.replaceAll('.', ' ') : null;
-      final rendered = other == null ? '' : u.translationText(other, caseEndings: caseEndings);
+      final rendered = other == null
+          ? ''
+          : originals?.text(u, caseEndings: caseEndings) ??
+                u.translationText(other, caseEndings: caseEndings);
+      final sounds = transliteration
+          ? originals?.line(u, OriginalLine.transliteration, caseEndings: caseEndings) ?? ''
+          : '';
       bool within((int, int) range) => u.from < range.$2 && u.to > range.$1;
       final chosen =
           (selected != null && within(selected!)) ||
@@ -126,6 +137,7 @@ class InterlinearText extends StatelessWidget {
                         : below,
                     textDirection: other.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
                   ),
+                if (sounds.isNotEmpty) Text(sounds, style: small, textDirection: TextDirection.ltr),
               ],
             ),
           ),

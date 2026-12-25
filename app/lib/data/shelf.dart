@@ -214,9 +214,11 @@ class Shelf extends ChangeNotifier
     return _saveMarks();
   }
 
-  /// Merges [backup] into the current bookmarks, notes, and reading places
-  /// without discarding existing notes or current reading positions.
-  Future<({int added, int updated, int places})> importMarksBackup(MarksBackup backup) async {
+  /// Merges [backup] into the current bookmarks, notes, reading places, and
+  /// chosen readings without discarding existing ones.
+  Future<({int added, int updated, int places, int readings})> importMarksBackup(
+    MarksBackup backup,
+  ) async {
     final byKey = <(String, String), Mark>{for (final m in marks) (m.text, m.ref): m};
     var added = 0, updated = 0;
     final touchedTexts = <String>{};
@@ -272,8 +274,43 @@ class Shelf extends ChangeNotifier
     if (restoredPlaces > 0) {
       await saveSettings(quiet: added > 0 || updated > 0);
     }
-    return (added: added, updated: updated, places: restoredPlaces);
+    return (
+      added: added,
+      updated: updated,
+      places: restoredPlaces,
+      readings: await _importChoices(backup.choices),
+    );
   }
+
+  /// Adds the readings of [incoming] for words where none was chosen here, also
+  /// in the texts that are marked already. Returns how many.
+  Future<int> _importChoices(Choices incoming) async {
+    var added = 0;
+    for (final MapEntry(key: id, value: list) in incoming.entries) {
+      String word(Object? choice) => jsonEncode((choice! as List).take(3).toList());
+      final own = choices[id] ?? const [], known = own.map(word).toSet();
+      final more = [
+        for (final c in list)
+          if (known.add(word(c))) c,
+      ];
+      if (more.isEmpty) continue;
+      added += more.length;
+      choices[id] = [...own, ...more];
+      if (!has(id) || !hasAddedMarks((await open(id)).info)) continue;
+      final cancel = CancellationToken();
+      await _inTurn(id, cancel, () => _change(id, cancel, (text) => _putBack(id, text, cancel)));
+    }
+    if (added > 0) await _save('choices.json', choices);
+    return added;
+  }
+
+  /// [text] with the readings that were chosen in it before.
+  Future<Uint8List> _putBack(String id, Uint8List text, CancellationToken cancel) => _addTo((
+    add: build.Addition.choices,
+    text: text,
+    sources: [utf8.encode(jsonEncode(choices[id]))],
+    read: null,
+  ), cancel: cancel);
 
   Future<void> _saveMarks() {
     marksNotifier.notify();
@@ -484,6 +521,7 @@ class Shelf extends ChangeNotifier
       for (final m in ((await _json('marks.json'))?['marks'] as List? ?? const []))
         Mark.fromJson(m as Json),
     ];
+    choices = {...?(await _json('choices.json'))?.cast()};
     final s = await _json('settings.json');
     if (s != null) {
       theme = ThemeMode.values.asNameMap()[s['theme']] ?? theme;
@@ -1330,15 +1368,18 @@ class Shelf extends ChangeNotifier
         ), cancel: cancel);
       }
 
+      Uint8List marked;
       try {
-        return await learn(text);
+        marked = await learn(text);
       } on UserError {
         // What is installed may be written without them, too.
         if (has(entry.info().id)) rethrow;
         await install(entry, cancel: cancel);
         // In browsers, the first attempt has given its bytes away.
-        return learn(await _bytes(id));
+        marked = await learn(await _bytes(id));
       }
+      // The text may have been downloaded anew since the reader chose.
+      return choices[id] == null ? marked : _putBack(id, marked, cancel);
     });
   }
 
@@ -1355,6 +1396,32 @@ class Shelf extends ChangeNotifier
           add: build.Addition.reading,
           text: text,
           sources: [Uint8List.fromList(choice)],
+          read: null,
+        ), cancel: cancel),
+      );
+    });
+    final pack = await open(id);
+    choices[id] = choicesToJson(chosenReadings(pack));
+    await _save('choices.json', choices);
+    return pack;
+  }
+
+  /// The readings that the user chose, by text. As notes, they outlast its file.
+  Choices choices = {};
+
+  /// Stores how a reader corrected the links between two texts, and gives the
+  /// one that holds them.
+  Future<Pack> correctLinks(LinkChange change) async {
+    final id = change.stored, cancel = CancellationToken();
+    await _inTurn(id, cancel, () async {
+      if (!has(id)) return;
+      await _change(
+        id,
+        cancel,
+        (text) async => _addTo((
+          add: build.Addition.links,
+          text: text,
+          sources: [await _bytes(change.source), linksToJson(change.links)],
           read: null,
         ), cancel: cancel),
       );
