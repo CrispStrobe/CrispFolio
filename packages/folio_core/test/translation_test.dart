@@ -361,13 +361,22 @@ void main() {
 
     /// The translation of [which], between so many other sentences. They share a
     /// few words with it, as works of the same author do.
-    Pack volume(Iterable<int> which, int before, int after, {String Function(int)? number}) {
+    Pack volume(
+      Iterable<int> which,
+      int before,
+      int after, {
+      String Function(int)? number,
+      Set<int> strange = const {},
+    }) {
       final other = Random(8);
       String filler() =>
           '${say('zo', List.generate(8, (_) => other.nextInt(5) == 0 ? other.nextInt(80) : 100 + other.nextInt(200)))}.';
       final all = [
         for (var i = 0; i < before; i++) filler(),
-        for (final j in which) '${number?.call(j) ?? ''}${say('zo', sentences[j].reversed)}.',
+        for (final j in which)
+          strange.contains(j)
+              ? '${[for (final w in sentences[j]) 'O$w'].join('. ')}.'
+              : '${number?.call(j) ?? ''}${say('zo', sentences[j].reversed)}.',
         for (var i = 0; i < after; i++) filler(),
       ];
       return pack(info('t', 'de', references: 'plain'), {
@@ -385,9 +394,16 @@ void main() {
         200,
         150,
         number: (j) => j % 6 == 0 ? 'Name${'klmnp'[j ~/ 6 % 5] * 5} ' : '',
+        strange: {0, 1, 148, 149},
       );
       final matcher = TextMatcher(names, all)..run().forEach((_) {});
       expect(matcher.reliable, isTrue);
+      // Nor is a sentence lost at either end that a scan has broken to pieces.
+      final text = Pack.open(matcher.build(id: 'new')).layer('text')!;
+      final words = {for (var t = 0; t < matcher.part.to - matcher.part.from; t++) text.value(t)};
+      for (final j in [0, 1, 148, 149]) {
+        expect(words, contains('O${sentences[j].first}'));
+      }
       expect(matcher.covered, greaterThan(0.95));
       final part = matcher.part, made = Pack.open(matcher.build(id: 'new'));
       expect(part.from, closeTo(200 * 8, 20));
