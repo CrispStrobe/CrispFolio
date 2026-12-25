@@ -253,28 +253,37 @@ class _Row extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context).textTheme;
     const figures = [FontFeature.tabularFigures()];
+    final number = Text(
+      '$count',
+      textAlign: TextAlign.end,
+      style: theme.bodyLarge?.copyWith(fontFeatures: figures),
+    );
+    final remark = note == null
+        ? null
+        : Text(
+            note!,
+            textAlign: TextAlign.end,
+            style: theme.bodySmall?.copyWith(fontFeatures: figures),
+          );
+    // Large letters on a phone leave no room for three columns.
+    final below = MediaQuery.sizeOf(context).width < MediaQuery.textScalerOf(context).scale(340);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 7),
       child: Row(
         children: [
           Expanded(child: name),
-          SizedBox(
-            width: 64,
-            child: Text(
-              '$count',
-              textAlign: TextAlign.end,
-              style: theme.bodyLarge?.copyWith(fontFeatures: figures),
-            ),
-          ),
-          if (note != null)
-            SizedBox(
-              width: 150,
-              child: Text(
-                note!,
-                textAlign: TextAlign.end,
-                style: theme.bodySmall?.copyWith(fontFeatures: figures),
+          if (below)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [number, ?remark],
               ),
-            ),
+            )
+          else ...[
+            SizedBox(width: 64, child: number),
+            if (remark != null) SizedBox(width: 150, child: remark),
+          ],
         ],
       ),
     );

@@ -149,6 +149,13 @@ void main() {
     expect(clock.elapsedMilliseconds, lessThan(4000));
   });
 
+  test('leaves addresses, dotted names and file names alone', () {
+    expect(reader.convert('mar7aba, https://example.com/test'), 'مرحبا، https://example.com/test');
+    expect(reader.convert('salam user@example.com'), 'سلام user@example.com');
+    expect(reader.convert('w https://example.com'), 'و https://example.com');
+    expect(reader.convert('file_name foo.bar mar7aba.'), 'file_name foo.bar مرحبا.');
+  });
+
   test('refuses other files', () {
     expect(
       () => LatinToArabic.read(_packageFile('pubspec.yaml').readAsBytesSync()),

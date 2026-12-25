@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Every page on a small phone and with large letters**: `app/test/narrow_test.dart` opens all 26 pages
+  at 360 × 640 in large letters, from left to right and from right to left, and looks for what is cut
+  off and for titles without room. Repaired: the bars of the library and of the bookmarks, the marks
+  in the options of the reader, the language of the lexicon, and switches whose words were broken in
+  the middle, which are a menu now where they have no room. On the search page the count, the filters
+  and the statistics scroll away with the passages, which had no room left on a small phone. Menus show
+  long names in full, in several lines, where different editions looked the same before; the main bar
+  has room for its German and French names on a phone, and names only the chosen page in large letters.
+- **One runner for the checks**: Packages and App are one job, as every runner has to be waited for.
 - **DID-03 · Cited ranges, shareable links, commentary, RTL, and missing-edition checks**:
   `ReadRoute`, `readerRouteName`, and `parseFolioRoute` round-trip `(edition, compared, start, end)`
   through shareable `/read/<ids>/<start>-<end>` links (with `?to=` fallback when refs contain hyphens).

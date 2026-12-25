@@ -227,24 +227,18 @@ class _ScreenPageState extends State<ScreenPage> {
                     children: [
                       Text(info.shownTitle, style: theme.textTheme.titleMedium),
                       const SizedBox(height: 12),
-                      SegmentedButton<_ScreenTab>(
-                        showSelectedIcon: false,
-                        selected: {_tab},
-                        onSelectionChanged: (v) => setState(() => _tab = v.single),
-                        segments: [
-                          ButtonSegment(
-                            value: _ScreenTab.issues,
-                            label: Text('${tr('Orthography checks')} (${report.findings.length})'),
+                      ViewSwitch<_ScreenTab>(
+                        label: tr('What is shown'),
+                        value: _tab,
+                        onChanged: (tab) => setState(() => _tab = tab),
+                        options: [
+                          (
+                            _ScreenTab.issues,
+                            '${tr('Orthography checks')} (${report.findings.length})',
                           ),
-                          ButtonSegment(
-                            value: _ScreenTab.variants,
-                            label: Text('${tr('Spelling variants')} (${variants.length})'),
-                          ),
+                          (_ScreenTab.variants, '${tr('Spelling variants')} (${variants.length})'),
                           if (_doubts.isNotEmpty)
-                            ButtonSegment(
-                              value: _ScreenTab.doubts,
-                              label: Text(tr('Doubts ({0})', [_doubts.length])),
-                            ),
+                            (_ScreenTab.doubts, tr('Doubts ({0})', [_doubts.length])),
                         ],
                       ),
                       if (hasLayers || hasKinds) ...[

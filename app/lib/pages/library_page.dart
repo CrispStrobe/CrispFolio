@@ -83,19 +83,13 @@ class _LibraryPageState extends State<LibraryPage> {
     return PageFrame(
       title: 'CrispFolio',
       actions: [
-        // In French the words leave no room for the title on a narrow phone.
-        if (MediaQuery.sizeOf(context).width < 360)
-          IconButton(
-            tooltip: tr('Open files'),
-            onPressed: openFiles,
-            icon: const Icon(Icons.file_open_outlined),
-          )
-        else
-          TextButton.icon(
-            onPressed: openFiles,
-            icon: const Icon(Icons.file_open_outlined),
-            label: Text(tr('Open files')),
-          ),
+        // In French the words leave no room for the title on a narrower phone.
+        BarAction(
+          label: tr('Open files'),
+          icon: Icons.file_open_outlined,
+          onPressed: openFiles,
+          room: 360,
+        ),
         const SizedBox(width: 8),
       ],
       children: [

@@ -145,72 +145,81 @@ class _SearchPageState extends State<SearchPage> {
                     _run();
                   }),
                 )
-              else ...[
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-                  child: Text(
-                    hits.isEmpty
-                        ? tr('Nothing found')
-                        : tr(
-                            hits.length == 1
-                                ? 'Found in 1 passage, {1} times in all'
-                                : 'Found in {0} passages, {1} times in all',
-                            [
-                              grouped(hits.length),
-                              grouped(hits.fold<int>(0, (n, h) => n + h.spans.length)),
-                            ],
-                          ),
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                ),
-                if (hits.length > 1)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-                    child: Wrap(
-                      spacing: 8,
-                      runSpacing: 4,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        if (parts.length > 1)
-                          ChoiceMenu<String?>(
-                            label: tr('Parts of the text'),
-                            icon: Icons.filter_list,
-                            value: _within,
-                            onChanged: (part) => setState(() => _within = part),
-                            options: [
-                              (null, tr('The whole text')),
-                              for (final MapEntry(key: part, value: n) in parts.entries)
-                                (part, '${shownRef(part, info.references)} ($n)'),
-                            ],
-                          ),
-                        FilterChip(
-                          label: Text(tr('Most telling first')),
-                          selected: _byRelevance,
-                          onSelected: (on) => setState(() => _byRelevance = on),
-                        ),
-                        TextButton(onPressed: _showStatistics, child: Text(tr('Statistics'))),
-                      ],
-                    ),
-                  ),
-                if (wider != null)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: OtherSpellings(
-                      onPressed: () {
-                        _field.text = wider;
-                        _run();
-                      },
-                    ),
-                  ),
+              else
                 Expanded(
                   child: ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 40),
-                    itemCount: shown!.length,
-                    separatorBuilder: (_, _) => const Divider(),
-                    itemBuilder: (context, i) => HitTile(widget.pack, shown[i], _query!),
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 40),
+                    // What stands above the passages scrolls with them: a phone has no room for both.
+                    itemCount: shown!.length + 1,
+                    separatorBuilder: (_, i) => i == 0 ? const SizedBox.shrink() : const Divider(),
+                    itemBuilder: (context, i) => i > 0
+                        ? HitTile(widget.pack, shown[i - 1], _query!)
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 6),
+                                child: Text(
+                                  hits.isEmpty
+                                      ? tr('Nothing found')
+                                      : tr(
+                                          hits.length == 1
+                                              ? 'Found in 1 passage, {1} times in all'
+                                              : 'Found in {0} passages, {1} times in all',
+                                          [
+                                            grouped(hits.length),
+                                            grouped(
+                                              hits.fold<int>(0, (n, h) => n + h.spans.length),
+                                            ),
+                                          ],
+                                        ),
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
+                              ),
+                              if (hits.length > 1)
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 4),
+                                  child: Wrap(
+                                    spacing: 8,
+                                    runSpacing: 4,
+                                    crossAxisAlignment: WrapCrossAlignment.center,
+                                    children: [
+                                      if (parts.length > 1)
+                                        ChoiceMenu<String?>(
+                                          label: tr('Parts of the text'),
+                                          icon: Icons.filter_list,
+                                          value: _within,
+                                          onChanged: (part) => setState(() => _within = part),
+                                          options: [
+                                            (null, tr('The whole text')),
+                                            for (final MapEntry(key: part, value: n)
+                                                in parts.entries)
+                                              (part, '${shownRef(part, info.references)} ($n)'),
+                                          ],
+                                        ),
+                                      FilterChip(
+                                        label: Text(tr('Most telling first')),
+                                        selected: _byRelevance,
+                                        onSelected: (on) => setState(() => _byRelevance = on),
+                                      ),
+                                      TextButton(
+                                        onPressed: _showStatistics,
+                                        child: Text(tr('Statistics')),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              if (wider != null)
+                                OtherSpellings(
+                                  onPressed: () {
+                                    _field.text = wider;
+                                    _run();
+                                  },
+                                ),
+                            ],
+                          ),
                   ),
                 ),
-              ],
             ],
           ),
         ),

@@ -144,11 +144,18 @@ class _ViewBar extends StatelessWidget {
               width: 28,
               child: selected ? Icon(Icons.check, size: 18, semanticLabel: tr('Chosen')) : null,
             ),
-            Expanded(child: Text(label, overflow: TextOverflow.ellipsis)),
-            if (badge != null) ...[
-              const SizedBox(width: 8),
-              Text(badge, style: const TextStyle(fontSize: 12)),
-            ],
+            // Where there is no room beside the name, the badge stands below it.
+            Expanded(
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                children: [
+                  Text(label),
+                  if (badge != null) Text(badge, style: const TextStyle(fontSize: 12)),
+                ],
+              ),
+            ),
           ],
         ),
       );
@@ -160,7 +167,7 @@ class _ViewBar extends StatelessWidget {
         child: Row(
           children: [
             SizedBox(width: 28, child: Icon(icon, size: 18)),
-            Expanded(child: Text(label, overflow: TextOverflow.ellipsis)),
+            Expanded(child: Text(label)),
           ],
         ),
       );
@@ -312,6 +319,7 @@ class _ViewBar extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   '${e.info().shownTitle} (${e.info().language})',
+                                  maxLines: 3,
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
