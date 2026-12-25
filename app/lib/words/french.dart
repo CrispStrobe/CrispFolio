@@ -678,4 +678,13 @@ const french = {
   'Filter library or search sources': 'Filtrer la bibliothèque ou chercher des sources',
   'Search inside all texts for "{0}"': 'Rechercher « {0} » dans tous les textes',
   'Search collections for "{0}"': 'Rechercher « {0} » dans les collections',
+  'Smooth breathing': 'Esprit doux',
+  'Rough breathing': 'Esprit rude',
+  'Acute': 'Accent aigu',
+  'Grave': 'Accent grave',
+  'Circumflex': 'Accent circonflexe',
+  'Diaeresis': 'Tréma',
+  'Iota subscript': 'Iota souscrit',
+  'Space': 'Espace',
+  '{0} in the other': '{0} dans l’autre',
 };

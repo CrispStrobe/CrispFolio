@@ -117,7 +117,9 @@ class _SearchAllPageState extends State<SearchAllPage> {
               suffixIcon: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  GreekKeysButton(controller: _field),
+                  ?GreekKeysButton.unlessForeign(_field, [
+                    for (final p in ShelfScope.of(context).packs.where(isText)) p.language,
+                  ]),
                   IconButton(
                     tooltip: tr('Search'),
                     icon: const Icon(Icons.search),

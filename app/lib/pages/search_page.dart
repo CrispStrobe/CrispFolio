@@ -125,8 +125,7 @@ class _SearchPageState extends State<SearchPage> {
                       suffixIcon: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          if (const {'grc', 'el'}.contains(info.language.split('-').first))
-                            GreekKeysButton(controller: _field),
+                          ?GreekKeysButton.unlessForeign(_field, [info.language]),
                           IconButton(
                             tooltip: tr('Search'),
                             icon: const Icon(Icons.search),
