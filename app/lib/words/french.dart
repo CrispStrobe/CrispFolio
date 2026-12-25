@@ -524,6 +524,11 @@ const french = {
   'Normalised spelling': 'Orthographe normalisée',
   'Match lemmas': 'Lemmes seuls',
   'Tap a highlighted word to see its match': 'Touchez un mot surligné pour voir sa correspondance',
+  'Tap the words that belong to it': 'Touchez les mots qui lui correspondent',
+  'No word is linked to it there': 'Aucun mot n’y est lié',
+  'Correct the link': 'Corriger le lien',
+  'Back to the link of the program': 'Revenir au lien du programme',
+  'Show all words': 'Afficher tous les mots',
   'Matching key': 'Clé de comparaison',
   'Similar passages': 'Passages similaires',
   'No other place in your texts of this language shares its uncommon words.':

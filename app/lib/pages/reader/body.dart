@@ -592,11 +592,23 @@ class _ReaderState extends State<_Reader> {
           onCopyLink: () =>
               unawaited(_copyShareLink(passage: detail.passage, endPassage: detail.endPassage)),
           onVisit: _reveal,
+          beside: _besideOf,
+          onLinked: () => unawaited(_controller!.renewBeside()),
         ),
       ),
     ).then((_) {
       if (mounted) _controller!.clearDetail();
     });
+  }
+
+  /// The text that stands beside [pack], which is one of the two.
+  Pack? _besideOf(Pack pack) {
+    final other = _controller!.beside;
+    return pack.info.id == _info.id
+        ? other
+        : pack.info.id == other?.info.id
+        ? _pack
+        : null;
   }
 
   void _search([String? query]) => Navigator.of(context).push(
@@ -947,6 +959,8 @@ class _ReaderState extends State<_Reader> {
                                   ),
                                 ),
                                 onVisit: _reveal,
+                                beside: _besideOf,
+                                onLinked: () => unawaited(_controller!.renewBeside()),
                               ),
                       ),
                     ],

@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'fold.dart';
 import 'numbering.dart';
 import 'pack.dart';
@@ -16,6 +19,12 @@ String linkLayer(String id) => 'link:$id';
 /// its source in [language]. Its values also hold the word, folded: `3:λογοσ`.
 /// So the links find their place in editions that add or leave out words.
 String wordLinkLayer(String language) => 'link:@$language';
+
+/// Name of the layer with the links to pack [id] that a reader corrected. For
+/// the words that it names it goes before every other layer, also after the
+/// texts were linked anew. Its values are those of [linkLayer]; `0` stands for a
+/// word that renders nothing.
+String correctedLinkLayer(String id) => 'link:=$id';
 
 /// How the words of [translation] are linked to those of [source]: by the name
 /// of a layer, or null. The layer `strong` links them if both texts have it,
@@ -59,8 +68,160 @@ List<TextLink> linksOf(Pack source, int passage, Pack translation) {
   ];
 }
 
-/// The links stored with [passage] of [translation].
+/// The links stored with [passage] of [translation], as a reader corrected them.
 List<TextLink> _stored(Pack source, Pack translation, int passage) {
+  final own = _correctedIn(source, translation, passage);
+  final found = _byProgram(source, translation, passage);
+  if (own.isEmpty) return found;
+  return [
+    for (final l in found)
+      if (!own.containsKey(l.word)) l,
+    for (final MapEntry(key: word, value: sources) in own.entries)
+      for (final t in sources) (source: t, word: word, sure: true),
+  ]..sort((a, b) => a.word == b.word ? a.source.compareTo(b.source) : a.word.compareTo(b.word));
+}
+
+/// The words of [passage] of [translation] whose links a reader corrected, with
+/// the words of [source] that they render.
+Map<int, List<int>> _correctedIn(Pack source, Pack translation, int passage) {
+  final layer = translation.layer(correctedLinkLayer(source.info.id));
+  if (layer == null) return const {};
+  final out = <int, List<int>>{};
+  List<int>? tokens;
+  for (var t = translation.start(passage); t < translation.end(passage); t++) {
+    final value = layer.value(t);
+    if (value.isEmpty) continue;
+    tokens ??= _tokensAlongside(translation, passage, source);
+    out[t] = [
+      for (final n in value.split(' ').map(int.parse))
+        if (n > 0 && n <= tokens.length) tokens[n - 1],
+    ];
+  }
+  return out;
+}
+
+/// The words of [other] that are linked to the word [from] to [to] of [pack].
+Set<int> linkedTo(Pack pack, int from, int to, Pack other) => {
+  for (final l in linksOf(pack, pack.passageOf(from), other))
+    if (l.source >= from && l.source < to) l.word,
+};
+
+/// What a reader changed about the links of a word: for words of the text
+/// [stored] the words of the text [source] that they render from now on, or
+/// null to follow the program again.
+typedef LinkChange = ({String stored, String source, Map<int, List<int>?> links});
+
+/// Whether [a] or [b] keeps the links between the two.
+(Pack source, Pack translation) _sides(Pack a, Pack b) =>
+    linkLayerBetween(a, b) != null ? (a, b) : (b, a);
+
+/// Links the word [from] to [to] of [pack] to the words [chosen] of [other], and
+/// to no others there.
+///
+/// A word that the reader adds loses what a program linked it to, because that
+/// was most likely the mistake. What readers linked it to themselves stays, so a
+/// word can render two.
+LinkChange linkChange(Pack pack, int from, int to, Pack other, Set<int> chosen) {
+  final (source, translation) = _sides(pack, other);
+  final passage = pack.passageOf(from);
+  final links = <int, List<int>?>{};
+  if (identical(translation, pack)) {
+    for (var t = from; t < to; t++) {
+      links[t] = chosen.toList()..sort();
+    }
+    return (stored: translation.info.id, source: source.info.id, links: links);
+  }
+  for (final p in alongside(pack, passage, other)) {
+    final own = _correctedIn(source, translation, p);
+    final now = <int, Set<int>>{}, doubtful = <int>{};
+    for (final l in _stored(source, translation, p)) {
+      (now[l.word] ??= {}).add(l.source);
+      if (!l.sure) doubtful.add(l.word);
+    }
+    final word = {for (var t = from; t < to; t++) t};
+    for (var t = translation.start(p); t < translation.end(p); t++) {
+      final before = now[t] ?? const {};
+      final Set<int> after;
+      if (!chosen.contains(t)) {
+        after = before.difference(word);
+      } else if (before.containsAll(word)) {
+        after = before;
+      } else {
+        after = {if (own.containsKey(t)) ...before, ...word};
+      }
+      if (after.length == before.length && after.containsAll(before)) {
+        if (!chosen.contains(t) || !doubtful.contains(t)) continue;
+      }
+      links[t] = after.toList()..sort();
+    }
+  }
+  return (stored: translation.info.id, source: source.info.id, links: links);
+}
+
+/// Takes back what a reader changed about the links of the word [from] to [to]
+/// of [pack] with [other], or null if nothing was.
+LinkChange? linkUndo(Pack pack, int from, int to, Pack other) {
+  final (source, translation) = _sides(pack, other);
+  final links = <int, List<int>?>{};
+  bool ours(int t) => t >= from && t < to;
+  if (identical(translation, pack)) {
+    links.addEntries([
+      for (final t in _correctedIn(source, pack, pack.passageOf(from)).keys)
+        if (ours(t)) MapEntry(t, null),
+    ]);
+  } else {
+    for (final p in alongside(pack, pack.passageOf(from), other)) {
+      final own = _correctedIn(source, translation, p);
+      if (own.isEmpty) continue;
+      final before = {
+        for (final l in _byProgram(source, translation, p))
+          if (ours(l.source)) l.word,
+      };
+      for (final MapEntry(key: t, value: sources) in own.entries) {
+        if (before.contains(t) || sources.any(ours)) links[t] = null;
+      }
+    }
+  }
+  return links.isEmpty ? null : (stored: translation.info.id, source: source.info.id, links: links);
+}
+
+/// [translation] with the links to [source] that a reader corrected.
+Uint8List withLinks(Pack source, Pack translation, Map<int, List<int>?> links) {
+  final name = correctedLinkLayer(source.info.id), layer = translation.layer(name);
+  final values = [for (var t = 0; t < translation.tokenCount; t++) layer?.value(t) ?? ''];
+  final places = <int, Map<int, int>>{};
+  for (final MapEntry(key: t, value: sources) in links.entries) {
+    final passage = translation.passageOf(t);
+    final place = places[passage] ??= {
+      for (final (i, s) in _tokensAlongside(translation, passage, source).indexed) s: i + 1,
+    };
+    values[t] = switch (sources) {
+      null => '',
+      [] => '0',
+      _ => [
+        for (final s in sources) place[s] ?? (throw ArgumentError('$s is elsewhere')),
+      ].join(' '),
+    };
+  }
+  return (PackBuilder.from(translation)..layer(name, values)).build();
+}
+
+/// A [LinkChange] for a worker, which only takes bytes. See [withCorrectedLinks].
+Uint8List linksToJson(Map<int, List<int>?> links) => utf8.encode(
+  jsonEncode([
+    for (final e in links.entries) [e.key, e.value],
+  ]),
+);
+
+/// As [withLinks], for the files of two texts and what [linksToJson] gave.
+Uint8List withCorrectedLinks(Uint8List source, Uint8List translation, Uint8List links) =>
+    withLinks(Pack.open(source), Pack.open(translation), {
+      for (final [word, sources] in (jsonDecode(utf8.decode(links)) as List).cast<List<dynamic>>())
+        word as int: (sources as List?)?.cast(),
+    });
+
+/// The links stored with [passage] of [translation], without corrections.
+List<TextLink> _byProgram(Pack source, Pack translation, int passage) {
   final layer = translation.layer(linkLayerBetween(source, translation)!)!;
   if (layer.name == 'strong') return _byNumber(source, translation, passage);
   final start = translation.start(passage), end = translation.end(passage);

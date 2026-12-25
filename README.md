@@ -173,6 +173,8 @@ texts without being asked:
 The app links the words of a translation by itself as soon as it stands beside a text, unless
 both are very long, and with such a model if it is there. "Link words automatically" in the
 options turns that off. "Link the words better" offers the model.
+Where a link is wrong, tap the word and then "Correct the link"; it stays when the texts are linked
+again.
 
 ## Export
 

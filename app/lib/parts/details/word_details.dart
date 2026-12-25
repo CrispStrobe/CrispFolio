@@ -4,6 +4,8 @@ class _WordDetails extends StatefulWidget {
   const _WordDetails(
     this.detail, {
     super.key,
+    required this.beside,
+    required this.onLinked,
     required this.onSearch,
     required this.onWord,
     required this.onVisit,
@@ -11,6 +13,8 @@ class _WordDetails extends StatefulWidget {
   });
 
   final Detail detail;
+  final Pack? Function(Pack pack)? beside;
+  final VoidCallback? onLinked;
   final void Function(String query) onSearch;
   final void Function(int token) onWord;
 
@@ -134,6 +138,15 @@ class _WordDetailsState extends State<_WordDetails> {
             ),
           ),
         ?_points(context, word.$2),
+        if (widget.beside?.call(_pack) case final other? when linked(_pack, other))
+          _Counterparts(
+            _pack,
+            word.$2,
+            word.$3,
+            other,
+            key: ValueKey((word.$2, other.info.id)),
+            onChanged: widget.onLinked,
+          ),
         for (final (i, part) in _parts.indexed)
           _part(context, part, word.$2 + i, alone: _parts.length == 1),
         _Sentence(_pack, word.$2, onWord: widget.onWord),

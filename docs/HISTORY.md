@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Word links corrected by hand**: a tap on a word shows in its details what it is linked to in
+  the text beside it, from either side. "Correct the link" offers the words of the passage there as
+  buttons for a finger, and "Back to the link of the program" takes a correction back. Corrections
+  stand in a layer of their own (`link:=<source>`), so they stay when the texts are linked again,
+  and every view and export that uses links follows them. A word that the reader adds gives up what
+  a program had linked it to. Tested at 360 × 640 and on a desktop in `translate_test.dart`.
 - **DID-05 · Latin hexameter scansion layer (`scansion.dart`)**: added `parseManualHexameter`,
   `scanLatinHexameter`, `attachScansionLayer`, and `scansionOf` storing quantities, elisions,
   feet, caesurae, and explicit unresolved diagnostics as a separate non-destructive `scansion`

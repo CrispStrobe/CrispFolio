@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:crispfolio/data/reading_view.dart';
 import 'package:crispfolio/pages/meaning_page.dart';
 import 'package:crispfolio/parts/passage_text.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,6 +51,51 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('ektisen'), findsNothing);
   });
+
+  for (final (name, size) in [('a phone', const Size(360, 640)), ('a desktop', desktop)]) {
+    testWidgets('a wrong link is corrected by hand on $name', (tester) async {
+      ImportResult verses(String id, String language, List<String> text) => importVerseLines(
+        text.join('\n'),
+        [for (var i = 1; i <= text.length; i++) 'JHN 1:$i'].join('\n'),
+        info(id, language, 'bible'),
+      );
+      final shelf = await shelfWith([
+        verses('gr', 'grc', ['θεὸς ἔκτισεν', 'θεὸς εἶπεν', 'ἄνθρωπος εἶπεν', 'ἄνθρωπος ἔκτισεν']),
+        verses('de', 'de', ['Gott schuf', 'Gott sprach', 'Mensch sprach', 'Mensch schuf']),
+      ]);
+      shelf
+        ..linkAlone = false
+        ..beside['gr'] = 'de'
+        ..views['gr'] = ReadingView.words;
+      await shelf.linkWords('gr', 'de');
+      await show(tester, shelf, size);
+      await tester.tap(find.text('Title of gr'));
+      await tester.pumpAndSettle();
+      Future<Set<int>> links() async =>
+          linkedTo(await shelf.open('gr'), 1, 2, await shelf.open('de'));
+      Future<void> tap(Finder finder) async {
+        await tester.ensureVisible(finder);
+        await tester.pumpAndSettle();
+        await tester.tap(finder);
+        await tester.pumpAndSettle();
+      }
+
+      expect(await links(), {1});
+      await tap(find.text('ektisen').first);
+      await tap(find.text('Correct the link'));
+      expect(tester.getSize(find.widgetWithText(FilterChip, 'Gott')).height, greaterThan(40));
+      await tap(find.widgetWithText(FilterChip, 'Gott'));
+      await tap(find.widgetWithText(FilterChip, 'schuf'));
+      await tap(find.text('Save'));
+      expect(await links(), {0});
+      expect(find.text('Correct the link'), findsOneWidget);
+
+      await tap(find.text('Back to the link of the program'));
+      expect(await links(), {1});
+      expect(find.text('Back to the link of the program'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('a model links the words better', (tester) async {
     ImportResult verse(String id, String language, String text) =>

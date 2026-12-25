@@ -339,25 +339,9 @@ class ReaderController extends ChangeNotifier {
     final word = _detail?.word, other = _beside;
     if (word == null || other == null || !linked(_pack, other)) return null;
     final (sourcePack, from, to) = word;
-    bool chosen(int token) => token >= from && token < to;
-    if (identical(sourcePack, _pack)) {
-      final links = linksOf(_pack, _pack.passageOf(from), other);
-      return (
-        other,
-        {
-          for (final l in links)
-            if (chosen(l.source)) l.word,
-        },
-      );
-    }
-    return (
-      _pack,
-      {
-        for (final p in alongside(other, other.passageOf(from), _pack))
-          for (final l in linksOf(_pack, p, other))
-            if (chosen(l.word)) l.source,
-      },
-    );
+    return identical(sourcePack, _pack)
+        ? (other, linkedTo(_pack, from, to, other))
+        : (_pack, linkedTo(other, from, to, _pack));
   }
 
   /// Updates the reading view and pins the current passage as anchor.
@@ -510,6 +494,9 @@ class ReaderController extends ChangeNotifier {
     if (id == null || !shelf.has(id)) return;
     final next = await shelf.open(id);
     if (_beside?.info.id != id || identical(_beside, next)) return;
+    if (_detail case final d? when d.token != null && identical(d.pack, _beside)) {
+      _detail = Detail.word(next, d.token!);
+    }
     _beside = next;
     notifyListeners();
   }
