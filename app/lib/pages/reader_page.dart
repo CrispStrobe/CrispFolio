@@ -11,6 +11,7 @@ import '../data/mark.dart';
 import '../data/notices.dart';
 import '../data/reading_view.dart';
 import '../data/routes.dart';
+import '../data/arabic_letters.dart';
 import '../data/shelf.dart';
 import '../parts/citations.dart';
 import '../parts/common.dart';

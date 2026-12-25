@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Arabic in Latin letters, vowel signs and metre**: search fields and the dictionary turn
+  `mar7aba` into مرحبا and offer other spellings; the reader can show Arabic in Tashkeel Kitab
+  (vowel signs by the rules of the font) or Poetry Kitab (metre of vocalised verses). See
+  [DESIGN.md](DESIGN.md#app).
+
 - **Vetera Novis divided as it is cited**: 235 of the 321 works had passages of more than 1,000
   words, up to 42,387; all of Plato's *Apology* was one. `importVeteraNovis` makes a passage of each
   verse and each page of Stephanus (`2.4`, `17a`) and otherwise of each paragraph, and finds places in

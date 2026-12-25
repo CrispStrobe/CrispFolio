@@ -445,7 +445,10 @@ class _ReaderState extends State<_Reader> {
         hasCaseEndings(_info.language) &&
         (!lacksMarks(_pack) || (hasAddedMarks(_info) && shelf.showPoints));
     final hasTextOptions =
-        hasAddedMarks(_info) || hasCaseEndingsSwitch || _pack.layerNames.contains(editionLayer);
+        isArabic(_info.language) ||
+        hasAddedMarks(_info) ||
+        hasCaseEndingsSwitch ||
+        _pack.layerNames.contains(editionLayer);
     final page = Column(
       children: [
         _ViewBar(

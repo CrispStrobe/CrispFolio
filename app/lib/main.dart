@@ -30,6 +30,10 @@ Future<void> main() async {
       ], await rootBundle.loadString('assets/fonts/OFL-$file.txt'));
     }
     yield LicenseEntryWithLineBreaks([
+      'Tashkeel Kitab',
+      'Poetry Kitab',
+    ], await rootBundle.loadString('assets/fonts/OFL-scheherazadenew.txt'));
+    yield LicenseEntryWithLineBreaks([
       'TUSTEP (character table)',
     ], await rootBundle.loadString('packages/folio_import/LICENSE-TUSTEP.txt'));
     yield LicenseEntryWithLineBreaks(const [

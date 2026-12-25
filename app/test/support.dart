@@ -43,10 +43,16 @@ ImportResult lexicon() => importStepLexicon(
   info('lex', 'grc', 'lexicon'),
 );
 
-Future<Shelf> shelfWith(List<ImportResult> texts, {Storage? storage, SecretStore? secrets}) async {
+Future<Shelf> shelfWith(
+  List<ImportResult> texts, {
+  Storage? storage,
+  SecretStore? secrets,
+  Future<LatinToArabic> Function()? arabicReader,
+}) async {
   final shelf = Shelf(
     storage ?? MemoryStorage(),
     secrets: secrets ?? MemorySecretStore(),
+    arabicReader: arabicReader,
     // The clock of a widget test does not reach into an isolate.
     openModels: (_) => FakeModels(),
     addTo: (job, {cancel}) async {
