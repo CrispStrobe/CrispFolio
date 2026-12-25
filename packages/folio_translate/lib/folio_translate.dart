@@ -7,6 +7,7 @@ export 'src/convert.dart';
 export 'src/convert_bert.dart';
 export 'src/gguf.dart' show GgufFile;
 export 'src/hebrew.dart';
+export 'src/htr.dart';
 export 'src/meaning.dart';
 export 'src/marian.dart' show MarianModel, Rendering;
 export 'src/name_tagger.dart';

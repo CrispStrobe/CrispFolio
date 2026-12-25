@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:args/args.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_translate/folio_translate.dart' show Closeable, HtrCropMode, HtrEngine;
 import 'package:http/http.dart' as http;
 
 import 'cancel.dart';
@@ -21,6 +22,7 @@ import 'marks.dart';
 import 'mcp.dart';
 import 'models.dart';
 import 'services.dart';
+import 'transcribe.dart';
 
 final _formats = importFormats.keys;
 
@@ -43,6 +45,7 @@ Future<int> runCli(
   FolderLibrary? library,
   CancellationToken? cancel,
   http.Client? client,
+  HtrEngine? htrEngine,
 }) async {
   final ownedLibrary = library == null;
   final shelf = library ?? FolderLibrary.standard();
@@ -74,6 +77,14 @@ Future<int> runCli(
           return await _get(shelf, rest, cancel: token, client: client);
         case 'import':
           return await _import(shelf, rest, cancel: token);
+        case 'transcribe':
+          return await _transcribe(
+            shelf,
+            rest,
+            cancel: token,
+            client: client,
+            engineOverride: htrEngine,
+          );
         case 'export':
           return await _export(shelf, rest);
         case 'services':
@@ -121,6 +132,24 @@ final _own = {
         '  --entities   a character table, --codes: your own TUSTEP codes and tags\n'
         '  --footnotes  the file with the footnotes of a TUSTEP text\n\n'
         'A file that fails does not stop the others.',
+  ),
+  'transcribe': (
+    'Diplomatically transcribes manuscript scans or IIIF manifests with CrispEmbed HTR',
+    'folio transcribe <image, folder or iiif-manifest>… --id=<id> --segmenter=<blla.gguf> --recognizer=<ppocrv6.gguf>\n\n'
+        'Produces a strictly diplomatic pack (never normalises the transcribed text) with per-line\n'
+        'coordinates, confidence and doubt annotations. Completed folios are cached so interrupted\n'
+        'runs resume where they stopped.\n\n'
+        '  --id         pack id for the transcribed manuscript (required)\n'
+        '  --segmenter  Kraken BLLA GGUF path (or \$FOLIO_HTR_SEGMENTER)\n'
+        '  --recognizer Kraken PP-OCRv6 GGUF path (or \$FOLIO_HTR_RECOGNIZER)\n'
+        '  --library    CrispEmbed shared library path (or \$CRISPEMBED_LIBRARY)\n'
+        '  --folios     folio range to select, e.g. 1r-10v or 3r,4v\n'
+        '  --crop       band (default) or polygon-mask\n'
+        '  --doubt      confidence threshold below which lines are marked doubtful (0.75)\n'
+        '  --threads    CPU threads for native inference (4)\n'
+        '  --title --author --edition --attribution --source --language --licence\n'
+        '  --again      re-transcribe folios already stored in the resume cache\n'
+        '  --json       machine-readable summary',
   ),
   'export': (
     'Writes a text into a file, also with translations beside it',
@@ -598,4 +627,143 @@ void _store(FolderLibrary library, Uint8List bytes, Map<String, int> warnings) {
   library.save(pack.info.id, bytes);
   stdout.writeln('${pack.info.id}: ${pack.passageCount} passages, ${pack.tokenCount} words');
   warnings.forEach((w, n) => stderr.writeln('  $n × $w'));
+}
+
+Future<int> _transcribe(
+  FolderLibrary library,
+  List<String> arguments, {
+  required CancellationToken cancel,
+  http.Client? client,
+  HtrEngine? engineOverride,
+}) async {
+  final parser = ArgParser()
+    ..addFlag('again', negatable: false)
+    ..addFlag('json', negatable: false);
+  for (final o in [
+    'id',
+    'title',
+    'author',
+    'edition',
+    'attribution',
+    'source',
+    'language',
+    'licence',
+    'segmenter',
+    'recognizer',
+    'library',
+    'folios',
+    'crop',
+    'doubt',
+    'baseline-threshold',
+    'region-threshold',
+    'threads',
+    'max-width',
+  ]) {
+    parser.addOption(o);
+  }
+  final parsed = parser.parse(arguments);
+  if (parsed.rest.isEmpty) throw UserError(_help('transcribe'));
+
+  final id = parsed.option('id')?.trim() ?? '';
+  if (id.isEmpty) {
+    throw UserError('Give --id=<id> for the transcribed manuscript pack');
+  }
+  if (!RegExp(r'^[a-z0-9][a-z0-9._-]*$').hasMatch(id) || id.contains('..')) {
+    throw UserError('"$id" is not an id: use a-z, 0-9, "-", "_" and "."');
+  }
+
+  final doubt = double.tryParse(parsed.option('doubt') ?? '0.75') ?? 0.75;
+  final baselineThreshold = double.tryParse(parsed.option('baseline-threshold') ?? '0.30') ?? 0.30;
+  final regionThreshold = double.tryParse(parsed.option('region-threshold') ?? '0.50') ?? 0.50;
+  final threads = int.tryParse(parsed.option('threads') ?? '4') ?? 4;
+  final maxWidth = int.tryParse(parsed.option('max-width') ?? '2000') ?? 2000;
+  final cropArg = (parsed.option('crop') ?? 'band').toLowerCase();
+  final cropMode = switch (cropArg) {
+    'band' => HtrCropMode.band,
+    'polygon-mask' || 'polygon' => HtrCropMode.polygonMask,
+    _ => throw UserError('Unknown --crop="$cropArg" (use band or polygon-mask)'),
+  };
+
+  final resolved = await resolveFolioSources(
+    parsed.rest,
+    folioRange: parsed.option('folios'),
+    maxImageWidth: maxWidth,
+    client: client,
+  );
+  final manifest = resolved.manifest;
+
+  final licence = parsed.option('licence') != null
+      ? Licence.parse(parsed.option('licence')!)
+      : (manifest?.licence ?? Licence.parse('LicenseRef-Unknown'));
+  final info = PackInfo(
+    id: id,
+    title: parsed.option('title') ?? (manifest != null && manifest.title.isNotEmpty ? manifest.title : id),
+    author: parsed.option('author'),
+    edition: parsed.option('edition'),
+    language: parsed.option('language') ?? 'la',
+    references: 'numbered',
+    licence: licence,
+    attribution:
+        parsed.option('attribution') ??
+        (manifest != null && manifest.attribution.isNotEmpty ? manifest.attribution : 'Diplomatic HTR'),
+    source: parsed.option('source') ?? (manifest != null && manifest.id.isNotEmpty ? manifest.id : ''),
+  );
+
+  final HtrEngine engine;
+  final bool ownedEngine;
+  if (engineOverride != null) {
+    engine = engineOverride;
+    ownedEngine = false;
+  } else {
+    final seg = parsed.option('segmenter') ?? Platform.environment['FOLIO_HTR_SEGMENTER'] ?? '';
+    final rec = parsed.option('recognizer') ?? Platform.environment['FOLIO_HTR_RECOGNIZER'] ?? '';
+    if (seg.isEmpty) {
+      throw UserError('Give --segmenter=<blla.gguf> or set FOLIO_HTR_SEGMENTER');
+    }
+    if (rec.isEmpty) {
+      throw UserError('Give --recognizer=<ppocrv6.gguf> or set FOLIO_HTR_RECOGNIZER');
+    }
+    engine = openNativeHtrEngine(
+      libraryPath: parsed.option('library'),
+      segmenterModel: seg,
+      recognizerModel: rec,
+      threads: threads,
+    );
+    ownedEngine = true;
+  }
+
+  try {
+    final summary = await transcribeManuscript(
+      library,
+      sources: resolved.sources,
+      engine: engine,
+      info: info,
+      baselineThreshold: baselineThreshold,
+      regionThreshold: regionThreshold,
+      doubtThreshold: doubt,
+      cropMode: cropMode,
+      again: parsed.flag('again'),
+      cancel: cancel,
+      onProgress: (done, total, folio, cached) {
+        stderr.writeln(
+          '[$done/$total] $folio${cached ? ' (cached)' : ''}',
+        );
+      },
+    );
+    if (parsed.flag('json')) {
+      stdout.writeln(const JsonEncoder.withIndent('  ').convert(summary.toJson()));
+    } else {
+      stdout.writeln(
+        '${summary.id}: ${summary.foliosTotal} folios '
+        '(${summary.foliosTranscribed} new, ${summary.foliosCached} cached), '
+        '${summary.passages} lines, ${summary.words} words'
+        '${summary.doubtfulLines > 0 ? ', ${summary.doubtfulLines} doubtful' : ''}',
+      );
+    }
+    return 0;
+  } finally {
+    if (ownedEngine && engine is Closeable) {
+      await (engine as Closeable).close();
+    }
+  }
 }

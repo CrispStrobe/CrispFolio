@@ -71,11 +71,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     `HTR-03` `kraken-blla-base` Apache-2.0 baseline/region segmenter, `HTR-04`
     `ENC-PSL/Medusa0.2Line-4B` CC-BY-4.0 on Qwen3.5-4B; avoid `stanford-oval/churro-3B`, whose
     Qwen Research License is non-commercial). One lane at a time, each a branch of its own:
-    - **FH-2, Native CrispEmbed HTR bridge and `folio transcribe`** (after CrispEmbed
-      `HTR-01` + `HTR-03`): export BLLA and OCR/PP-OCRv6 symbols in `native/crispembed.cmake`, bind
-      them in a cancellable native worker isolate, and add resumable `folio transcribe` writing
-      diplomatic packs with per-line confidence/doubt annotations and provenance.
-    - **FH-3, High-accuracy local models and optional expansion layer** (after `FH-2` and CrispEmbed
-      `HTR-02` + `HTR-04`): support `Medusa0.2Line-4B` and optional `--redo=doubtful` / `folio expand`
-      (BYOK LLM/VLM or semi-diplomatic TrOCR) as a separate provenance-tagged layer linked to the
-      diplomatic text.
+    - **FH-3, High-accuracy local models and optional expansion layer** (after CrispEmbed
+      `HTR-02` + `HTR-04`): support `Medusa0.2Line-4B`, medieval TrOCR, and optional
+      `--redo=doubtful` / `folio expand` (BYOK LLM/VLM or semi-diplomatic TrOCR) as a separate
+      provenance-tagged layer linked to the diplomatic text.
