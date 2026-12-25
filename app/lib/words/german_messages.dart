@@ -454,19 +454,6 @@ const germanMessages = {
   'Aristotle row needs ref and text': 'Aristoteles-Zeile braucht Abschnitt und Text',
   'Philosophy in translation': 'Philosophie in Übersetzung',
   'Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche': 'Gemeinfreie Übersetzungen Platons ins Deutsche von Schleiermacher sowie von Aristoteles, Epiktet, Mark Aurel, Seneca, Lukrez, Descartes, Spinoza, Kant, Hume und Nietzsche',
-  'Unsupported contribution licence "{0}". Choose one of: {1}.':
-      'Nicht unterstützte Beitragslizenz „{0}“. Wählen Sie eine der folgenden: {1}.',
-  'Author and work are required for a contribution.':
-      'Für einen Beitrag sind Autor und Werk erforderlich.',
-  'Contributor credit is required.': 'Eine Urheberangabe ist erforderlich.',
-  'Image rights not cleared': 'Bildrechte nicht geklärt',
-  'Manifest rights or identity changed': 'Rechte oder Identität des Manifests haben sich geändert',
-  'Multiple sequences require review': 'Mehrere Sequenzen müssen geprüft werden',
-  'Manifest canvases or image origins changed':
-      'Canvases oder Bildquellen des Manifests haben sich geändert',
-  'Unknown registry version': 'Unbekannte Registry-Version',
-  'HTTP {0}': 'HTTP-Fehler {0}',
-  'Manifest too large': 'Manifest ist zu groß',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.
