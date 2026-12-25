@@ -7,6 +7,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_tools/io.dart';
+import 'package:folio_tools/src/meaning_styles.g.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:test/test.dart';
 
@@ -1004,6 +1005,41 @@ void main() {
       expect((await prepared('Licht war überall\n\nDunkel ist es', finished)).asked, 2);
       expect((await prepared(words, made.bytes)).asked, 2, reason: 'no digest');
       expect((await prepared(words, null)).asked, 2);
+    });
+
+    test('what a query says of its language and kind is taken away', () {
+      for (final MapEntry(:key, :value) in meaningStyles.entries) {
+        final bytes = base64.decode(value.data);
+        expect(bytes.length % value.size, 0);
+        for (var at = 0; at < bytes.length; at += value.size) {
+          final style = Float32List.fromList([
+            for (var i = 0; i < value.size; i++) bytes[at + i].toSigned(8) / 1,
+          ]);
+          toLength1(style);
+          // Half of it is style, the other half a direction that says something.
+          final said = withoutStyle(key, Float32List(value.size)..[at % 97] = 1);
+          final mixed = Float32List.fromList([
+            for (var i = 0; i < value.size; i++) said[i] + style[i],
+          ]);
+          final rest = withoutStyle(key, mixed);
+          var alike = 0.0;
+          for (var i = 0; i < value.size; i++) {
+            alike += rest[i] * said[i];
+          }
+          expect(alike, greaterThan(0.999));
+        }
+      }
+      // Of another size: not the model that was measured.
+      expect(
+        withoutStyle('meaning', Float32List.fromList([0.6, 0.8])).map((x) => x.toStringAsFixed(1)),
+        ['0.6', '0.8'],
+      );
+    });
+
+    test('typed Hebrew and Arabic is read without vowel signs, like the texts', () async {
+      await call('prepare', {'text': 'la'});
+      await call('meaning', {'text': 'la', 'query': 'יְהִי אוֹר, «لِيَكُنْ نُورٌ», été'});
+      expect(library.last, 'query: יהי אור, «ليكن نور», été');
     });
 
     test('a prepared passage needs no model', () async {

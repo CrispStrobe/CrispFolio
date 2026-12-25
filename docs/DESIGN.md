@@ -79,7 +79,27 @@ passages of a language point much the same way, so the average of the text is su
 That matters: of 200 verses of the Qur'an, the small model put the right one of 200
 German verses first for 15 % without it and for 73 % with it; Vulgate to Luther 83 %,
 Hebrew 72 %, Greek New Testament 73 %, Septuagint 62 %. `multilingual-e5-base` reaches
-86 to 92 %. Topics of one or two words give far weaker results than sentences.
+86 to 92 %.
+What the user types has no text whose average could be subtracted. `withoutStyle` therefore takes
+away what words, everyday sentences and verses in several languages have in common; 18 directions
+at right angles to each other (`tool/meaning_styles.dart`) hold that. With it, the small model puts
+the right verse first, of all verses of the other text:
+
+| Typed verse, searched in | Before | Now |
+|---|---|---|
+| Luther in the King James Bible, and back | 80, 59 % | 89, 83 % |
+| Vulgate in Luther | 32 % | 57 % |
+| Van Dyck (Arabic) in Luther, and back | 6, 41 % | 56, 59 % |
+| Hebrew Bible in Luther, and back | 0, 22 % | 24, 26 % |
+| Qur'an: English (Pickthall) in German, and back | 53, 60 % | 74, 75 % |
+| Qur'an: Arabic in German | 6 % | 35 % |
+
+The larger model gains as much: 71 to 86 % from Pickthall and 5 to 61 % from Arabic, both in the
+German Qur'an. Arabic and Hebrew gained also because the vowel signs are now left out of what is typed, as they are
+from the texts. Neither Luther, the King James Bible nor the Qur'an took part in the 18 directions;
+the Vulgate and Van Dyck did. Topics of one or two words stay far weaker: for some 400 things and
+ideas whose verses ACAI lists, in five Bibles, 13 to 14 % of the first ten verses were right, before
+10 to 11 %.
 MiqraBERT, a model for the Hebrew Bible alone, can be chosen for Hebrew texts, with
 `--model=meaning-hebrew`. It is not the default: for 724 verses with
 a known parallel (such as 2 Kings 18 and Isaiah 36) it put the right verse of the other book

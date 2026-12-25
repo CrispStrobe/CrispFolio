@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Search by meaning finds typed sentences better**: what a query says of its language and kind is
+  taken away before it is compared (`withoutStyle`), and typed Hebrew and Arabic loses its vowel
+  signs, as the texts do. The right verse comes first for 83 to 89 % between Luther and the King
+  James Bible, before 59 to 80 %, and for 74 % between two Qur'an translations, before 53 %; the
+  table is in DESIGN. The search takes a third of the time.
 - **Search by meaning without the wait**: nine large Bibles (Hebrew Bible, Septuagint, Greek New
   Testament, Vulgate, Luther, King James, Segond, Reina-Valera, Van Dyck) no longer need 15 to 40
   minutes of preparation. Their directions are a download of 3 to 14 MB, and verses like one in
