@@ -372,10 +372,13 @@ To evaluate Greek predictions separately, pass a JSON file to the same command.
 Map reference IDs such as `Il.1.1`, `Od.1.2` and `Hymn.4.1` to five letters each
 (`D` for dactyl, `S` for spondee). The report lists coverage, errors per foot,
 incorrect references and accuracy on submitted lines. No submissions means null
-accuracy. To run the automatic scanners on 100 additional unmarked Latin verses
-and four Homeric books with independent annotations, follow the
-[hexameter evaluation guide](docs/HEXAMETER.md). It documents licensing, data
-preparation, provisional results and limitations.
+accuracy.
+
+On independently annotated verse, the Dart scanners matched all five variable
+feet on **3,550 of 3,820 unmarked Latin lines (92.93%)** and **2,028 of 2,059
+Greek lines (98.49%)**. Unresolved lines count as misses. The
+[evaluation guide](docs/HEXAMETER.md) includes results by book, licences,
+limitations and commands to repeat the comparison.
 
 See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer),
 the [Dickinson metre handout](https://dcc.dickinson.edu/sites/default/files/The%20Dactylic%20Hexameter-%20Greek_0.pdf)

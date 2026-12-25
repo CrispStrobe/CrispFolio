@@ -14,8 +14,11 @@ void main() {
     expect(lines.where((s) => s.startsWith('Met.1.')), hasLength(35));
     final result = evaluate(lines, scanLatinHexameter);
     expect(result['total'], 100);
-    expect(result['resolved'], greaterThanOrEqualTo(99));
-    expect(result['exact'], greaterThanOrEqualTo(71));
+    expect(result['resolved'], 100);
+    final books = result['byBook'] as Map<String, Map<String, int>>;
+    expect(books['Aen.2']!['total'], 65);
+    expect(books['Met.1']!['resolved'], 35);
+    expect(result['exact'], greaterThanOrEqualTo(97));
   });
 
   test('only unsegmented text goes to the scanner and abstentions count', () {

@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **DID-05**. Improved Latin glide, diphthong and hiatus handling and ranked
+  readings using word endings and word breaks. Verified Latin and Greek in Dart.
+  [Independent benchmarks](HEXAMETER.md) include a new CC BY Latin test set of
+  3,820 distinct lines across four poets.
+
 - **DID-05**. Added annotated hexameters across four Latin works and three Greek
   works. Tests cover metre, elision, two caesura types, synizesis, the spondaic
   fifth foot and Greek annotation round trips. Latin now separates the vowels of

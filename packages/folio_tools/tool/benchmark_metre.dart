@@ -151,7 +151,10 @@ Map<String, Object> scoreLatin({bool plain = false}) {
   ];
   return {
     'lines': rows,
-    'unresolved': [for (final row in rows) if (row['predicted'] == null) row['ref']],
+    'unresolved': [
+      for (final row in rows)
+        if (row['predicted'] == null) row['ref'],
+    ],
     'by_work': {
       for (final work in latin.map((line) => line.$1.split('.').first).toSet())
         work: _workScores(rows.where((r) => (r['ref'] as String).startsWith('$work.'))),

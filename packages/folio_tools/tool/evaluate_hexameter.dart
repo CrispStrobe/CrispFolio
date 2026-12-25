@@ -8,6 +8,7 @@ import 'benchmark_metre.dart' show scheme;
 /// TSV columns are reference, five-foot key and unsegmented verse.
 /// Only the verse is provided to the predictor. Abstentions count as misses.
 Map<String, Object> evaluate(Iterable<String> rows, HexameterLineScan Function(String) scan) {
+  final byBook = <String, Map<String, int>>{};
   final seen = <String>{};
   final missed = <String>[];
   final errors = <String, String>{};
@@ -24,10 +25,16 @@ Map<String, Object> evaluate(Iterable<String> rows, HexameterLineScan Function(S
     }
     final [ref, key, line] = fields;
     final guess = scheme(scan(line));
+    final separator = ref.lastIndexOf('.');
+    final book = separator < 0 ? ref : ref.substring(0, separator);
+    final counts = byBook.putIfAbsent(book, () => {'total': 0, 'resolved': 0, 'exact': 0});
+    counts['total'] = counts['total']! + 1;
     if (guess == null) {
       missed.add(ref);
       continue;
     }
+    counts['resolved'] = counts['resolved']! + 1;
+    if (guess == key) counts['exact'] = counts['exact']! + 1;
     if (guess != key) errors[ref] = '$guess vs $key';
     for (var i = 0; i < 5; i++) {
       if (guess[i] == key[i]) correct[i]++;
@@ -42,6 +49,7 @@ Map<String, Object> evaluate(Iterable<String> rows, HexameterLineScan Function(S
     'exact': exact,
     'accuracy': exact / seen.length,
     'correctByFoot': correct,
+    'byBook': byBook,
     'unresolved': missed,
     'wrong': errors,
   };

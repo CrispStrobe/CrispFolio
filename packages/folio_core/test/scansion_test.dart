@@ -5,6 +5,50 @@ import 'package:test/test.dart';
 
 void main() {
   group('DID-05 Latin hexameter scansion layer', () {
+    test('separates hiatus from contracted pairs in unmarked epic', () {
+      for (final (word, count) in [
+        ('aer', 2),
+        ('aere', 3),
+        ('aetas', 2),
+        ('Danaum', 3),
+        ('aurum', 2),
+        ('coercuit', 4),
+        ('coeptis', 2),
+        ('Teucria', 3),
+        ('deinde', 2),
+        ('cui', 1),
+        ('huic', 1),
+        ('fuit', 2),
+      ]) {
+        expect(scanLatinHexameter(word).syllables, hasLength(count), reason: word);
+      }
+    });
+
+    test('glides do not consume marked short vowels or a following nucleus', () {
+      for (final (word, count) in [
+        ('sanguine', 3),
+        ('lingua', 2),
+        ('suadent', 2),
+        ('sua', 2),
+        ('persuādet', 3),
+        ('subiectis', 3),
+        ('coniugis', 3),
+        ('quia', 2),
+        ('abiete', 3),
+        ('abĭete', 4),
+      ]) {
+        expect(scanLatinHexameter(word).syllables, hasLength(count), reason: word);
+      }
+      expect(scanLatinHexameter('sanguine').syllables.first.byPosition, isTrue);
+      expect(scanLatinHexameter('subiectis').syllables.first.byPosition, isTrue);
+    });
+
+    test('ambiguous aere allows bronze if the air reading cannot fit', () {
+      final scan = scanLatinHexameter('aere cavo clipeum, magni gestamen Abantis');
+      expect(scan.resolved, isTrue);
+      expect(scan.syllables.first.text, 'ae');
+      expect(scan.caesuraFoot, isNull);
+    });
     test(
       'parses manually annotated Vergil Aeneid 1.1–3 with caesurae, elisions, and unresolved lines',
       () {

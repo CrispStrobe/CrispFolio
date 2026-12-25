@@ -339,6 +339,7 @@ const _diphthongs = {'ae', 'oe', 'au'};
 bool _joinedEu(String word, int offset) {
   final lower = word.toLowerCase();
   if (offset == 0) return lower.length == 2 || !_isVowelChar(lower[2]);
+  if (offset == 1 && lower.startsWith('teucr')) return true;
   return const {'ceu', 'neu', 'seu', 'heu', 'heus', 'orpheus'}.contains(lower);
 }
 
@@ -358,18 +359,52 @@ String _stripMacron(String c) => switch (c.toLowerCase()) {
   final other => other,
 };
 
+// Common hiatus and contracted pairs in otherwise unmarked text.
+bool _joinedPair(String word, int offset, String pair, bool bronze) {
+  if (pair == 'eu') return _joinedEu(word, offset);
+  if (pair == 'ae' && offset == 0 && _air.hasMatch(word)) return bronze;
+  // Greek genitive plural -a-um, e.g. Danaum and Achaum.
+  if (pair == 'au' && word.endsWith('aum') && offset == word.length - 3) return false;
+  if (pair == 'oe' && offset == 1 && word.startsWith('coerc')) return false;
+  if (pair == 'ei' && offset == 1 && word.startsWith('deind')) return true;
+  if (pair == 'ui' && offset == 1 && (word == 'huic' || word == 'cui')) return true;
+  return _diphthongs.contains(pair);
+}
+
+final _air = RegExp(r'^aer($|a$|e$|is$|em$|i$|i[auo])');
+final _glideU = RegExp(r'^(?:ad|as|con|dis|per|in)?su(?:a[dsv]|et)');
+final _glideI = RegExp(r'^(?:ab|ad|con|dis|in|ob|sub|trans|pro|re)(?=i(?:ect|ung|ug|ur|us|ac))');
+
+// Soft preferences apply only to ambiguous nuclei. They never override
+// explicit lengths or length by position.
+int _longPreference(String word, int start, int end) {
+  if (end < word.length && _isVowelChar(word[end])) return -5;
+  if (word == 'et' || word == 'ad' || word == 'in' || word == 'ut') return -5;
+  if (word == 'non') return 3;
+  if (word.length - start > 2) return 0;
+  final ending = word.substring(start);
+  if (ending == 'e') return word.endsWith('que') || word.endsWith('ve') ? -6 : -3;
+  if (ending == 'o' || ending == 'i' || ending == 'u') return 2;
+  if (ending == 'as' || ending == 'os' || ending == 'es') return 3;
+  if (ending == 'us' || ending == 'er' || ending == 'is') return -1;
+  if (ending.length == 2 && 'tm'.contains(ending[1])) return -4;
+  return 0;
+}
+
 class _RawSyllable {
   _RawSyllable({
     required this.text,
     required this.wordIndex,
     required this.fixedLong,
     required this.fixedShort,
+    required this.preference,
   });
 
   final String text;
   final int wordIndex;
   bool fixedLong;
-  bool fixedShort;
+  final bool fixedShort;
+  final int preference;
   bool byPosition = false;
   bool elided = false;
 }
@@ -401,61 +436,75 @@ HexameterLineScan scanLatinHexameter(String line, {String ref = '', String langu
     );
   }
 
+  final first = _scanLatin(words, line, ref, language, bronze: false);
+  // Unmarked aere can be āere (air) or aere (bronze). Try the
+  // diphthong only if the hiatus reading fails.
+  if (!first.resolved && words.any((w) => _air.hasMatch(w.toLowerCase()))) {
+    final other = _scanLatin(words, line, ref, language, bronze: true);
+    if (other.resolved) return other;
+  }
+  return first;
+}
+
+HexameterLineScan _scanLatin(
+  List<String> words,
+  String line,
+  String ref,
+  String language, {
+  required bool bronze,
+}) {
   final raw = <_RawSyllable>[];
   final elisions = <ElisionMark>[];
 
-  // Segment each word into vowel nuclei and track trailing/leading consonants.
-  final wordSyllableRanges = <({int start, int end, String word})>[];
+  // Record consonants and offsets in the same pass that chooses nuclei.
+  // This keeps glides and diphthongs in sync with positional length.
+  final stream = StringBuffer();
+  final offsets = <int>[];
+  final wordSyllableRanges = <({int start, int end})>[];
   for (var wIdx = 0; wIdx < words.length; wIdx++) {
     final w = words[wIdx];
-    final chars = w.split('');
+    final lower = w.toLowerCase();
     final startIdx = raw.length;
-    var i = 0;
-    while (i < chars.length) {
-      final ch = chars[i];
-      // Treat consonantal 'u' after 'q' (and 'gu'/'su' before vowel) as consonant.
+    final plain = lower.split('').map(_stripMacron).join();
+    final prefix = _glideI.firstMatch(plain);
+    final glideU = _glideU.hasMatch(plain) ? plain.indexOf('su') + 1 : -1;
+    for (var i = 0; i < w.length; i++) {
+      final ch = w[i];
+      final c = lower[i];
       if (!_isVowelChar(ch)) {
-        i++;
+        if (c != 'h') stream.write(c);
         continue;
       }
-      final prev = i > 0 ? _stripMacron(chars[i - 1]) : '';
-      final curr = _stripMacron(ch);
-      final next = i + 1 < chars.length ? _stripMacron(chars[i + 1]) : '';
-      if (curr == 'u' && prev == 'q' && next.isNotEmpty && _isVowelChar(chars[i + 1])) {
-        i++;
-        continue;
-      }
-      // Word-initial or intervocalic consonantal i before vowel (e.g. iactatus, Troiae, maior).
-      final prevIsVowel = i > 0 && _isVowelChar(chars[i - 1]);
-      if (curr == 'i' &&
-          (i == 0 || prevIsVowel) &&
-          next.isNotEmpty &&
-          _isVowelChar(chars[i + 1]) &&
-          !_longVowels.contains(ch)) {
-        i++;
-        continue;
-      }
-      var nucleus = ch;
-      var fixedLong = _longVowels.contains(ch);
-      var fixedShort = _shortVowels.contains(ch);
-      var endPos = i + 1;
-      if (!fixedLong && !fixedShort && i + 1 < chars.length) {
-        final pair = '$curr$next';
-        final joined = _diphthongs.contains(pair) || (pair == 'eu' && _joinedEu(w, i));
-        if (joined &&
-            !_longVowels.contains(chars[i + 1]) &&
-            !_shortVowels.contains(chars[i + 1])) {
-          nucleus = '${chars[i]}${chars[i + 1]}';
-          fixedLong = true;
-          endPos = i + 2;
+      final beforeVowel = i + 1 < w.length && _isVowelChar(w[i + 1]);
+      if (beforeVowel && c == 'u' && i > 0) {
+        if (lower[i - 1] == 'q' || (i >= 2 && lower.substring(i - 2, i) == 'ng') || i == glideU) {
+          continue;
         }
       }
+      if (beforeVowel && c == 'i') {
+        final between = i > 0 && _isVowelChar(w[i - 1]) && !(i >= 2 && lower[i - 2] == 'q');
+        final compound = prefix?.end == i;
+        if (i == 0 || between || compound || (i == 2 && plain.startsWith('abiet'))) {
+          stream.write(between ? 'jj' : 'j');
+          continue;
+        }
+      }
+      final joined = beforeVowel && _joinedPair(lower, i, lower.substring(i, i + 2), bronze);
+      final end = i + (joined ? 2 : 1);
       raw.add(
-        _RawSyllable(text: nucleus, wordIndex: wIdx, fixedLong: fixedLong, fixedShort: fixedShort),
+        _RawSyllable(
+          text: w.substring(i, end),
+          wordIndex: wIdx,
+          fixedLong: joined || _longVowels.contains(ch),
+          fixedShort: _shortVowels.contains(ch),
+          preference: _longPreference(lower, i, end),
+        ),
       );
-      i = endPos;
+      stream.write('V');
+      offsets.add(stream.length);
+      i = end - 1;
     }
-    wordSyllableRanges.add((start: startIdx, end: raw.length, word: w));
+    wordSyllableRanges.add((start: startIdx, end: raw.length));
   }
 
   // Detect elision (final vowel or vowel + 'm' before vowel or 'h' + vowel).
@@ -491,7 +540,7 @@ HexameterLineScan scanLatinHexameter(String line, {String ref = '', String langu
   }
 
   // Compute length by position across the flattened letter stream of non-elided nuclei.
-  _applyLengthByPosition(words, raw);
+  _applyLengthByPosition(stream.toString(), offsets, raw);
 
   final active = [
     for (var i = 0; i < raw.length; i++)
@@ -599,51 +648,7 @@ HexameterLineScan scanLatinHexameter(String line, {String ref = '', String langu
   );
 }
 
-void _applyLengthByPosition(List<String> words, List<_RawSyllable> raw) {
-  // Flatten words into a letter stream with syllable nucleus positions.
-  final stream = StringBuffer();
-  final nucleusEndOffsets = <int>[];
-  var sylIdx = 0;
-  for (var wIdx = 0; wIdx < words.length; wIdx++) {
-    final w = words[wIdx];
-    final chars = w.split('');
-    var i = 0;
-    while (i < chars.length) {
-      final ch = chars[i];
-      if (_isVowelChar(ch)) {
-        final prev = i > 0 ? _stripMacron(chars[i - 1]) : '';
-        final curr = _stripMacron(ch);
-        final next = i + 1 < chars.length ? _stripMacron(chars[i + 1]) : '';
-        if (curr == 'u' && prev == 'q' && next.isNotEmpty && _isVowelChar(chars[i + 1])) {
-          // The q is already present. Latin qu counts as one consonant.
-          i++;
-          continue;
-        }
-        final prevIsVowel = i > 0 && _isVowelChar(chars[i - 1]);
-        if (curr == 'i' &&
-            (i == 0 || prevIsVowel) &&
-            next.isNotEmpty &&
-            _isVowelChar(chars[i + 1]) &&
-            !_longVowels.contains(ch)) {
-          stream.write(prevIsVowel ? 'jj' : 'j');
-          i++;
-          continue;
-        }
-        final syl = raw[sylIdx];
-        final step = syl.text.length;
-        stream.write('V');
-        nucleusEndOffsets.add(stream.length);
-        sylIdx++;
-        i += step;
-      } else {
-        final lc = ch.toLowerCase();
-        if (lc != 'h') stream.write(lc);
-        i++;
-      }
-    }
-  }
-
-  final flat = stream.toString();
+void _applyLengthByPosition(String flat, List<int> nucleusEndOffsets, List<_RawSyllable> raw) {
   for (var s = 0; s < raw.length; s++) {
     if (raw[s].elided) continue;
     final start = nucleusEndOffsets[s];
@@ -670,7 +675,18 @@ List<Map<int, SyllableQuantity>>? _solveHexameterFeet(List<_RawSyllable> raw, Li
   bool canBeShort(int idx) => !raw[idx].fixedLong;
 
   List<Map<int, SyllableQuantity>>? best;
-  var bestScore = -1;
+  int preference(int idx) => raw[idx].fixedLong ? 0 : raw[idx].preference;
+
+  // A break after the third foot's first long is common. An exact word
+  // boundary between feet three and four is less usual in Latin epic.
+  int breakScore(int foot, int start, int end) {
+    if (foot != 2) return 0;
+    if (raw[active[start]].wordIndex != raw[active[start + 1]].wordIndex) return 4;
+    if (raw[active[end - 1]].wordIndex != raw[active[end]].wordIndex) return -2;
+    return 0;
+  }
+
+  int? bestScore;
 
   void backtrack(int foot, int pos, List<Map<int, SyllableQuantity>> acc, int score) {
     final remainingFeet = 6 - foot;
@@ -684,7 +700,7 @@ List<Map<int, SyllableQuantity>>? _solveHexameterFeet(List<_RawSyllable> raw, Li
       if (!canBeLong(a)) return;
       final foot6 = {a: SyllableQuantity.long, b: SyllableQuantity.anceps};
       final candidate = [...acc, foot6];
-      if (score > bestScore) {
+      if (bestScore == null || score > bestScore!) {
         bestScore = score;
         best = candidate;
       }
@@ -694,10 +710,11 @@ List<Map<int, SyllableQuantity>>? _solveHexameterFeet(List<_RawSyllable> raw, Li
     // Prefer dactyl in foot 5 (standard heroic hexameter), allow spondee too.
     final tryDactylFirst = foot == 4;
     void tryDactyl() {
-      if (pos + 3 > active.length) return;
+      if (pos + 3 >= active.length) return;
       final a = active[pos], b = active[pos + 1], c = active[pos + 2];
       if (canBeLong(a) && canBeShort(b) && canBeShort(c)) {
-        final bonus = (foot == 4 ? 10 : 1) + (raw[a].fixedLong ? 2 : 0);
+        final bonus =
+            preference(a) + breakScore(foot, pos, pos + 3) + const [2, 0, 0, -1, 12][foot];
         backtrack(foot + 1, pos + 3, [
           ...acc,
           {a: SyllableQuantity.long, b: SyllableQuantity.short, c: SyllableQuantity.short},
@@ -706,10 +723,10 @@ List<Map<int, SyllableQuantity>>? _solveHexameterFeet(List<_RawSyllable> raw, Li
     }
 
     void trySpondee() {
-      if (pos + 2 > active.length) return;
+      if (pos + 2 >= active.length) return;
       final a = active[pos], b = active[pos + 1];
       if (canBeLong(a) && canBeLong(b)) {
-        final bonus = (raw[a].fixedLong ? 2 : 0) + (raw[b].fixedLong ? 2 : 0);
+        final bonus = preference(a) + preference(b) + breakScore(foot, pos, pos + 2);
         backtrack(foot + 1, pos + 2, [
           ...acc,
           {a: SyllableQuantity.long, b: SyllableQuantity.long},
