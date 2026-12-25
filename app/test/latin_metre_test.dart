@@ -1,7 +1,7 @@
 import 'package:crispfolio/parts/details.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:material_ui/material_ui.dart';
 
 Pack _line(String text, {String language = 'la'}) {
   final info = PackInfo(

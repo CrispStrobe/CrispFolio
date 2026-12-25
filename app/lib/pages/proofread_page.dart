@@ -267,9 +267,10 @@ class _ProofreadPageState extends State<ProofreadPage> {
       switch (chosen) {
         case OcrBackendChoice.crispEmbed:
           final result = await shelf.ocrImage(bytes, lines: _activeHtrLines());
-          final rawText = [
-            for (final l in result.lines) l.text.trim(),
-          ].where((t) => t.isNotEmpty).join('\n').trim();
+          final rawText = [for (final l in result.lines) l.text.trim()]
+              .where((t) => t.isNotEmpty)
+              .join('\n')
+              .trim();
           extracted =
               shelf.htrKind == HtrRecognizerKind.lighton4b ||
                   shelf.htrKind == HtrRecognizerKind.lector2b
