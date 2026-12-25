@@ -396,17 +396,16 @@ class _ManuscriptsState extends State<_Manuscripts> {
           const SizedBox(height: 16),
           Text(tr('Transcription of a manuscript'), style: small),
           const SizedBox(height: 6),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              for (final w in witnesses)
-                ChoiceChip(
-                  label: Text(w),
-                  selected: _selectedWitness == w,
-                  onSelected: (_) => _openWitness(w),
-                ),
-            ],
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: ChoiceMenu<String?>(
+              label: tr('Witness'),
+              icon: Icons.history_edu_outlined,
+              value: _selectedWitness,
+              hint: tr('Choose a manuscript'),
+              onChanged: (w) => _openWitness(w!),
+              options: [for (final w in witnesses) (w, w)],
+            ),
           ),
           if (_transcript case final loading? when _selectedWitness != null) ...[
             const SizedBox(height: 10),

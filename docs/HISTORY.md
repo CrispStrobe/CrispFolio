@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Menus in place of rows of buttons**: the screen keyboard has no buttons for languages above the
+  keys. A globe beside the space bar opens a menu with the keyboards, Beta Code and the switch for
+  Arabic in Latin letters, which had a row of its own under every search field; the space bar names
+  the keyboard. `ChoiceMenu` (`app/lib/parts/common.dart`) is one small button for a choice of
+  several and replaces the chips on the pages for collation, checks, citations (now with all works,
+  not only twelve), names, search in one text, manuscripts of a verse, translation and settings.
+  The page for quotations has the screen keyboard too.
 - **CLI/MCP `phrases` and `lexicon` commands, `Shelf.canHold` store-safety, and 14-column `Work` layout**:
   added `phrases` (MCP `find_phrases`, single-text, comparative `--against`, and multi-text
   `PhraseCorpus`) and `lexicon` (MCP `corpus_lexicon`, cross-corpus lemma frequency, work coverage,

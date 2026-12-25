@@ -119,42 +119,38 @@ class _CitationsPageState extends State<CitationsPage> {
                             ),
                           ],
                         ),
-                        if (kinds.length > 1) ...[
+                        if (kinds.length > 1 || works.length > 1) ...[
                           const SizedBox(height: 12),
                           Wrap(
                             spacing: 8,
                             runSpacing: 8,
                             children: [
-                              ChoiceChip(
-                                label: Text(tr('All')),
-                                selected: activeKind == null,
-                                onSelected: (_) => setState(() => _kind = null),
-                              ),
-                              for (final kind in CitationKind.values)
-                                if (kinds.contains(kind))
-                                  ChoiceChip(
-                                    label: Text(citationKindLabel(kind)),
-                                    selected: activeKind == kind,
-                                    onSelected: (_) => setState(() => _kind = kind),
-                                  ),
-                            ],
-                          ),
-                        ],
-                        if (works.length > 1) ...[
-                          const SizedBox(height: 10),
-                          Wrap(
-                            spacing: 8,
-                            runSpacing: 8,
-                            children: [
-                              for (final entry in works.take(12))
-                                FilterChip(
-                                  label: Text(
-                                    '${packsById[entry.key]?.shownTitle ?? entry.key} (${entry.value})',
-                                  ),
-                                  selected: activeWork == entry.key,
-                                  onSelected: (_) => setState(
-                                    () => _work = activeWork == entry.key ? null : entry.key,
-                                  ),
+                              if (kinds.length > 1)
+                                ChoiceMenu<CitationKind?>(
+                                  label: tr('Kinds of citations'),
+                                  icon: Icons.filter_list,
+                                  value: activeKind,
+                                  onChanged: (kind) => setState(() => _kind = kind),
+                                  options: [
+                                    (null, tr('All')),
+                                    for (final kind in CitationKind.values)
+                                      if (kinds.contains(kind)) (kind, citationKindLabel(kind)),
+                                  ],
+                                ),
+                              if (works.length > 1)
+                                ChoiceMenu<String?>(
+                                  label: tr('Works'),
+                                  icon: Icons.menu_book_outlined,
+                                  value: activeWork,
+                                  onChanged: (work) => setState(() => _work = work),
+                                  options: [
+                                    (null, tr('All works')),
+                                    for (final entry in works)
+                                      (
+                                        entry.key,
+                                        '${packsById[entry.key]?.shownTitle ?? entry.key} (${entry.value})',
+                                      ),
+                                  ],
                                 ),
                             ],
                           ),

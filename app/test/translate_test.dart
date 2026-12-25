@@ -304,8 +304,7 @@ void main() {
     await tester.tap(find.text('Show'));
     await tester.pumpAndSettle();
     expect(find.text('Name of a person'), findsOneWidget);
-    await tester.tap(find.text('Places'));
-    await tester.pumpAndSettle();
+    await choose(tester, 'Kinds of names', 'Places');
     expect(find.text('Παῦλος'), findsNothing);
     await tester.tap(find.text('Ἀθήνας'));
     await tester.pumpAndSettle();

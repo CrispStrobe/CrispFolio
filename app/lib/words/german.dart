@@ -695,4 +695,16 @@ const german = {
       'Wörter nach Grundform über die installierten Texte.',
   'No dictionary forms yet. Add a text with analysis, such as GLAUx or MACULA.':
       'Noch keine Grundformen. Fügen Sie einen Text mit Analyse hinzu, etwa GLAUx oder MACULA.',
+
+  // Menus that choose one of several
+  'Choose a keyboard': 'Tastatur wählen',
+  'Kinds of differences': 'Arten von Unterschieden',
+  'Kinds of findings': 'Arten von Befunden',
+  'Kinds of citations': 'Arten von Zitaten',
+  'Kinds of names': 'Arten von Namen',
+  'Works': 'Werke',
+  'All works': 'Alle Werke',
+  'Choose a manuscript': 'Handschrift wählen',
+  'Parts of the text': 'Teile des Textes',
+  'Add a language': 'Sprache hinzufügen',
 };

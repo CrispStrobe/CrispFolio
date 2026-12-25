@@ -313,8 +313,15 @@ void main() {
     await tester.pumpWidget(FolioApp(shelf: shelf));
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Deutsch').first);
+    shelf.readers = ['de'];
+    await choose(tester, 'Add a language', 'Italian');
+    expect(shelf.readers, ['de', 'it']);
+    expect(find.text('German, first'), findsOneWidget);
+    await tester.tap(find.byTooltip('Remove').first);
     await tester.pumpAndSettle();
+    expect(find.text('Italian'), findsOneWidget);
+    expect(find.byTooltip('Remove'), findsNothing);
+    await choose(tester, 'Language of the app', 'Deutsch');
     expect(find.text('Sprache der App'), findsOneWidget);
     expect(find.text('Texte'), findsOneWidget);
     expect(find.text('Text size'), findsNothing);
@@ -322,8 +329,7 @@ void main() {
     expect(again.language, 'de');
     expect(appLanguage, 'de');
 
-    await tester.tap(find.text('Français').first);
-    await tester.pumpAndSettle();
+    await choose(tester, 'Sprache der App', 'Français');
     expect(find.text('Langue de l’application'), findsOneWidget);
     expect(find.text('Textes'), findsOneWidget);
     expect(find.text('Sprache der App'), findsNothing);

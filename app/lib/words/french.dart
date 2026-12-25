@@ -694,4 +694,16 @@ const french = {
   'Words by dictionary form across installed texts.':
       'Mots par forme de dictionnaire dans les textes installés.',
   'No dictionary forms yet. Add a text with analysis, such as GLAUx or MACULA.': 'Aucune forme de dictionnaire pour l’instant. Ajoutez un texte analysé, par exemple GLAUx ou MACULA.',
+
+  // Menus that choose one of several
+  'Choose a keyboard': 'Choisir un clavier',
+  'Kinds of differences': 'Types de différences',
+  'Kinds of findings': 'Types de résultats',
+  'Kinds of citations': 'Types de citations',
+  'Kinds of names': 'Types de noms',
+  'Works': 'Œuvres',
+  'All works': 'Toutes les œuvres',
+  'Choose a manuscript': 'Choisir un manuscrit',
+  'Parts of the text': 'Parties du texte',
+  'Add a language': 'Ajouter une langue',
 };

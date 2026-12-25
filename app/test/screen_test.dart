@@ -64,14 +64,12 @@ void main() {
     expect(find.text('ꝑfectio'), findsOneWidget);
 
     // Filter to Abbreviation marks only.
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Abbreviation marks (1)'));
-    await tester.pumpAndSettle();
+    await choose(tester, 'Kinds of findings', 'Abbreviation marks (1)');
     expect(find.text('ꝑfectio'), findsOneWidget);
     expect(find.text('ſcientia'), findsNothing);
 
     // Switch to Edition text layer — all mechanical issues are resolved.
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Edition text'));
-    await tester.pumpAndSettle();
+    await choose(tester, 'Layers', 'Edition text');
     expect(find.text('No mechanical orthography issues found.'), findsOneWidget);
 
     // Spelling variants tab shows caelum (2) and coelum (2), tapping opens SearchPage.
