@@ -134,3 +134,15 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **DID-05 · Hypotactic / Pede Certo / Hexameter.co**. Start with a manually annotated
       Latin hexameter. Show quantities, elision, feet and unresolved scans as a separate
       layer. Evaluate Greek separately before adding automatic suggestions.
+
+26. **Medieval primary-source digitisation, incunabula and unedited theology** — see
+    [MEDIEVAL_SOURCES.md](MEDIEVAL_SOURCES.md) for the dated licence/data audit,
+    GW/ISTC/VD16 discovery versus actual scan rights, witness inventory, and scoped MED-01–12
+    tasks. Prioritise manuscripts and early prints of Sentences commentaries, quaestiones,
+    summae, tractatus, mystical theology and sermons; build an independently verified
+    Eckhart/Cusanus source-network including Aldobrandinus de Tuscanella and Cusa's annotated
+    library. Begin with per-layer rights validation and MDZ rights-cleared IIIF pilots,
+    then the Sentences and Aldobrandinus witness pilots. Distinguish modern-edition gaps
+    from inaccessible editions, and bibliographic record counts from digitised/transcribed
+    witness counts. No bulk import of restricted or unverified catalogues or scans; preserve
+    existing separately controlled optional-collection and store-build policies.
