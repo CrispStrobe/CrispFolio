@@ -164,10 +164,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       on large Greek and Hebrew collections, recording device, peak memory and latency.
     - **DID-05 · Metre**. The reader offers local experimental Ancient Greek hexameter
       alongside Latin. Saved readings take precedence. The [evaluation guide](HEXAMETER.md)
-      records Dart verification on 3,820 held-out Latin lines (92.93% exact) and
-      2,059 Greek lines (98.49%). Review the 73 Latin regressions, especially problems
-      in Lucretius, and Greek synizesis. Add length-matched prose controls, evaluate
-      caesura and elision separately, and reserve fresh books for the next comparison.
+      records recovery of 73 Latin regressions, prose controls and fresh Greek
+      and Latin caesura tests. Review ambiguous pauses, especially fourth-foot
+      alternatives, and the five false positives on 24 new prose controls. Seek
+      independently adjudicated principal breaks, measure elision separately
+      and reserve new books for further comparisons.
       Run the reader widget tests in Flutter.
 
 

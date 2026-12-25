@@ -374,11 +374,13 @@ Map reference IDs such as `Il.1.1`, `Od.1.2` and `Hymn.4.1` to five letters each
 incorrect references and accuracy on submitted lines. No submissions means null
 accuracy.
 
-On independently annotated verse, the Dart scanners matched all five variable
-feet on **3,550 of 3,820 unmarked Latin lines (92.93%)** and **2,028 of 2,059
-Greek lines (98.49%)**. Unresolved lines count as misses. The
-[evaluation guide](docs/HEXAMETER.md) includes results by book, licences,
-limitations and commands to repeat the comparison.
+On fresh verse the Dart scanners matched all five variable feet on 741 of 807
+lines from *Aeneid* VII and 957 of 967 lines from *Iliad* VI and XII.
+Where the annotated quantities and word divisions allowed just one central
+break, they located it on 308/318 Latin and 466/470 Greek lines. Agreement
+with editorial punctuation was lower. The [evaluation guide](docs/HEXAMETER.md)
+separates structural breaks, explicit tags and punctuation, and reports
+regressions, prose false positives, licences and reproduction commands.
 
 See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer),
 the [Dickinson metre handout](https://dcc.dickinson.edu/sites/default/files/The%20Dactylic%20Hexameter-%20Greek_0.pdf)

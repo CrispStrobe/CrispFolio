@@ -5,6 +5,25 @@ import 'package:test/test.dart';
 
 void main() {
   group('DID-05 Latin hexameter scansion layer', () {
+    test('possessive suas retains two vowels and lexical hints allow third-foot breaks', () {
+      expect(scanLatinHexameter('suas').syllables, hasLength(2));
+      expect(scanLatinHexameter('suadet').syllables, hasLength(2));
+      final line = scanLatinHexameter('At regina gravi iamdudum saucia cura');
+      expect(line.firstFourScheme, 'SDSS');
+      expect(line.suggestedCaesura?.wordIndex, 2);
+      expect(scanLatinHexameter('regĭna').syllables[1].quantity, SyllableQuantity.short);
+    });
+
+    test('manual annotations without a caesura never acquire one', () {
+      final line = parseManualHexameter(
+        ref: '1',
+        sourceText: 'Arma virumque cano Troiae qui primus ab oris',
+        annotation: '-uu|-uu|--|--|-uu|-x',
+      );
+      expect(line.suggestedCaesura, isNull);
+      expect(line.caesuraFoot, isNull);
+    });
+
     test('separates hiatus from contracted pairs in unmarked epic', () {
       for (final (word, count) in [
         ('aer', 2),
@@ -47,7 +66,7 @@ void main() {
       final scan = scanLatinHexameter('aere cavo clipeum, magni gestamen Abantis');
       expect(scan.resolved, isTrue);
       expect(scan.syllables.first.text, 'ae');
-      expect(scan.caesuraFoot, isNull);
+      expect(scan.suggestedCaesura?.foot, 3);
     });
     test(
       'parses manually annotated Vergil Aeneid 1.1–3 with caesurae, elisions, and unresolved lines',
@@ -120,7 +139,7 @@ void main() {
     test('automatically scans Latin hexameters with elision and marks prose unresolved', () {
       final aen1 = scanLatinHexameter('Arma virumque canō, Trōiae quī prīmus ab ōrīs', ref: '1.1');
       expect(aen1.resolved, isTrue);
-      expect(aen1.caesuraFoot, isNull);
+      expect(aen1.suggestedCaesura, (foot: 3, offset: 1, after: 7, wordIndex: 2));
       expect(aen1.provenance, ScanProvenance.automatic);
       expect(aen1.feet, hasLength(6));
       expect(aen1.feet[4].kind, FootKind.dactyl);

@@ -11,10 +11,75 @@ spondees (S) in feet 1–5. The sixth foot is long plus anceps. Exact agreement
 requires all five feet. Abstentions count as misses. This metric does not test
 syllable alignment, word links, caesura choice or elision placement.
 
-## Independent Latin evaluation
+## Regression review and prose controls
+
+Dart 3.14.5 on Linux ran both production scanners. The original five Latin
+books are now a regression set. The latest revision recovered all 73 lines
+lost between `e0c5bba` and `d9fa332`, plus 24 other lines, without losing a
+previously correct scheme on those books. Exact matches rose from 3,550 to
+3,647/3,820 (95.47%). There were 113 wrong suggestions and 60 abstentions.
+This result includes tuning on those examples. Use the fresh comparison below
+to assess generalisation.
+
+The scanner distinguishes possessive *suas* from glides, compares alternate
+readings of *aere* and *sueti*, and ranks ambiguous nuclei using a small
+original quantity lexicon. Explicit vowel marks and length by position
+take precedence. Several conflicting vowel lengths or an unusual closing
+rhythm with weak support can cause abstention on unmarked input.
+
+| Plain Latin controls | Previous false positives | Current false positives |
+| --- | ---: | ---: |
+| Six original examples, included in development | 2/6 | 0/6 |
+| All development prose | 15/30 | 3/30 |
+| Separate sentences written after freezing the filter | 10/24 | 5/24 |
+
+These project sentences are short prose examples of varying lengths.
+They do not estimate the error rate on running prose. The scanner still
+expects the reader to select verse.
+
+## Fresh caesura evaluation
+
+The [Hypotactic description](https://hypotactic.com/latin/about.html) explains
+that many caesurae are generated dynamically. The converter uses the CC BY
+syllable and word annotations, without running the site's scripts. The scanner
+receives only unsegmented words with punctuation hidden and Latin macrons
+removed. A candidate is a word boundary after the first long of foot three
+or four, or after the first short of a third-foot dactyl. Elided endings do
+not qualify. The prediction prefers the first long of foot three, then the
+third-foot short in Greek or the fourth-foot long in Latin.
+
+| Source | Lines | Five feet exact | One possible cut | One punctuated cut | Explicit source mark |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Vergil, Aeneid 6 and Ovid, Metamorphoses 5 | 1,573 | 1,448 | 556/583 | 358/472 | 62/64 |
+| Vergil, Aeneid 7, confirmation | 807 | 741 | 308/318 | 127/188 | 59/66 |
+| Homer, Iliad 6 and 12 | 967 | 957 | 466/470 | 146/167 | None available |
+
+The first Latin run yielded 1,447 exact schemes and 555 unambiguous hits.
+Review of Met. 5.660 corrected the lexical hint for *fēcit*. The table gives
+the rerun. Aeneid 7 was scored only after this correction. No Greek examples
+were used to tune the scanner during this evaluation.
+
+The three denominators overlap. A candidate hit requires the exact foot,
+offset within that foot, active syllable count and preceding word index.
+With only one possible cut this measures structural alignment. The punctuation
+column tests agreement with editorial pauses hidden from the predictor.
+On the harder subset with multiple candidates and one punctuated break the
+scores were 240/346, 69/127 and 92/112 respectively, in table order.
+Sparse literal `caesura` tags are scored separately by syllable and word.
+Their selection is uneven and they may be machine-generated. None of these
+measures establishes a single authoritative reading of ambiguous lines.
+Abstentions count as misses.
+
+The source and credit below apply to these five additional HTML files too.
+The converter checks pinned digests, strips markup, counts elided syllables
+only in the text, rejects incomplete scans and deduplicates against earlier
+fixtures and benchmarks. Latin discarded 13 invalid lines and 3 duplicates.
+Greek discarded 33 duplicates. Keep the attribution with derived JSONL.
+
+## Earlier Latin evaluation at d9fa332
 
 Dart 3.14.5 on Linux ran both production scanners. The Latin comparison uses
-the same input for the previous implementation (`e0c5bba`) and the revision.
+the same input for the previous implementation (`e0c5bba`) and the revision at `d9fa332`.
 We used *Aeneid* 3 and *Metamorphoses* 2 for development (1,584 lines,
 1,214 → 1,487 exact). We froze the scanner before evaluating the five books
 below. No external weights, author names, line numbers or keys enter the solver.
@@ -97,7 +162,7 @@ With Python 3, curl, the project Dart SDK and resolved packages, run
 
 ```sh
 work=$(mktemp -d)
-for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2; do
+for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12; do
   curl -fsSL "https://hypotactic.com/latin/$book.html" -o "$work/$book.html" || exit 1
 done
 python3 tool/prepare_latin_hexameter.py "$work" dev > "$work/dev.tsv" || exit 1
@@ -108,7 +173,14 @@ for book in iliad4 iliad22 odyssey10 odyssey22; do
   curl -fsSL "$src/$book.txt" -o "$work/$book.txt" || exit 1
 done
 python3 tool/prepare_hexameter.py "$work" > "$work/greek.tsv" || exit 1
+for split in la grc confirm; do
+  python3 tool/prepare_caesura.py "$work" "$split" > "$work/$split.jsonl" || exit 1
+done
 cd packages/folio_tools
+dart run tool/evaluate_caesura.dart la "$work/la.jsonl"
+dart run tool/evaluate_caesura.dart la "$work/confirm.jsonl"
+dart run tool/evaluate_caesura.dart grc "$work/grc.jsonl"
+dart test test/evaluate_caesura_test.dart
 dart run tool/evaluate_hexameter.dart la "$work/dev.tsv"
 dart run tool/evaluate_hexameter.dart la "$work/test.tsv"
 dart run tool/evaluate_hexameter.dart grc "$work/greek.tsv"
@@ -116,7 +188,7 @@ dart run tool/evaluate_hexameter.dart la test/data/latin_verse.tsv
 dart test test/evaluate_hexameter_test.dart
 ```
 
-Each report includes totals by book, correct counts per foot, incorrect guesses beside the
+Each five-foot report includes totals by book, correct counts per foot, incorrect guesses beside the
 reference keys and unresolved IDs. To evaluate another collection supply a
 UTF-8 TSV with no header, one unique reference, five-letter key and plain
 verse per row. Keep the keys out of the input text.
