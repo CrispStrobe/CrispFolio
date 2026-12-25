@@ -280,4 +280,56 @@ void main() {
     final pages = [page('EPISTOLA I.\n\nUnum.'), page('642\n\nEPISTOLA II.\n\nDuo.')];
     expect(read(pages, 'EPISTOLA,¶').keys, ['1.1', '2.1']);
   });
+
+  test('columns of volumes with three digits, and those without a volume', () {
+    const text =
+        "'''[[Patrologia Latina/120|Migne]]'''\n\nLIBER PRIMUS.\n111.0028A|\n\nUnum 111.0028B| idem.\n\n"
+        'p. 0029| Duo.\n\n1 MONITUM PRAEVIUM. Editor';
+    final pack = open([page(text)], 'LIBER,¶');
+    expect([for (var i = 0; i < 2; i++) pack.passageText(i).trim()], ['Unum idem.', 'Duo.']);
+    expect([for (final a in pack.annotations) a.data['n']].nonNulls, ['111.28', '120.29']);
+  });
+
+  test('numbers with long texts have paragraphs, and a book may lack its first number', () {
+    const text =
+        'LIBER PRIMUS.\n\n1.\nUnum.\n\nIterum.\n\n2.\nDuo.\n\n'
+        'LIBER SECUNDUS.\n\nSine numero.\n\n2.\nDuo.\n\nFinis.';
+    expect(read([page(text)], 'LIBER,#,¶').keys, [
+      '1.1.1', '1.1.2', '1.2.1', //
+      '2.1.1', '2.2.1', '2.2.2',
+    ]);
+  });
+
+  test('numbers of psalms that do not count up are right if the division says so', () {
+    const text = 'PSALMUS VI.\n\nUnum.\n\nPSALMUS CI.\n\nDuo.\n\nPSALMUS XXXI.\n\nTria.';
+    expect(read([page(text)], '^PSALMUS,¶').keys, ['6.1', '31.1', '101.1']);
+  });
+
+  test('a letter before the first book is not a table of contents', () {
+    final letter = 'I.\n${List.filled(150, 'verba').join(' ')}.\n\nII.\n$words';
+    final text = '$letter\n\nLIBER PRIMUS.\n\nI.\nUnum.\n\nII.\nDuo.';
+    expect(read([page(text)], 'LIBER,%').keys, ['0.1', '0.2', '1.1', '1.2']);
+    expect(read([page('I. De uno.\n\nII. De duobus.\n\nLIBER PRIMUS.\n\nI.\nUnum.')], 'LIBER,%'), {
+      '1.1': '[LIBER PRIMUS] Unum.',
+    });
+  });
+
+  test('two versions on one page that begin alike are both kept, a repeated one is not', () {
+    const start = 'Quod si in quibuslibet gradibus providenter curandum est, ';
+    final one = '$start$words $words', two = '${start}aliter ${words.toUpperCase()} $words';
+    String twice(String a, String b) => 'EPISTOLA XII.\n\n$a\n\nEPISTOLA XII.\n\n$b';
+    String version(String text) => 'CAPUT I.\n\n$text\n\nCAPUT II.\n\n$words';
+    final both = 'EPISTOLA XII.\n\n${version(one)}\n\n${version(two)}';
+    expect(read([page(both)], 'EPISTOLA,CAPUT,#').keys, ['12.1', '12.2', '12.1/2']);
+    expect(read([page(twice(one, '$one Finis.'))], 'EPISTOLA,#').keys, ['12']);
+  });
+
+  test('a verse after its chapter is not a page number', () {
+    final text = [
+      for (var i = 1; i < 12; i++)
+        '$i. Verba ${20 + i} nostra (Psal. XXXVIII, ${i + 1} et seq.) sunt.',
+    ].join('\n\n');
+    final found = read([page(text)], '#,~Maur.');
+    expect(found['3'], 'Verba nostra (Psal. XXXVIII, 4 et seq.) sunt.');
+  });
 }

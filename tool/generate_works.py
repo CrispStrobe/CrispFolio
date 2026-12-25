@@ -909,6 +909,7 @@ COLLECTIONS = {
         'OpenGreekAndLatin/patrologia_latina-dev/8c651f859f821f0868755596f1a513946ca25350', taken='csel-dev'),
     'migne-latin': lambda: migne('migne_works', 'migne-latin.augustinus-'),
     'migne-fathers': lambda: migne('migne_fathers', 'migne-fathers.'),
+    'migne-carolingian': lambda: migne('migne_carolingian', 'migne-carolingian.'),
     'patrologia-latina-migne': patrologia_latina_migne,
     'patrologia-graeca-migne': patrologia_graeca_migne,
     'patrologia-graeca-works': patrologia_graeca_works,

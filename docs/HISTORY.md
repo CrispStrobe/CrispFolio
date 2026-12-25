@@ -38,6 +38,12 @@ Completed plan items and lanes, newest first.
   and bumped the CrispEmbed pin in `native/build.sh` and `native/build.bat` to `4757079d` (PR #352
   Medusa numpy fix, word-alignment registry entries, LightOnOCR-2 HF parity, and opt-in
   multi-threaded quantization).
+- **Eriugena, Alcuin, Rabanus Maurus and Paschasius Radbertus in Latin, after Migne** (collection
+  `migne-carolingian`): 74 works, 4 million words, with the columns of Migne and the pages of the editions of Froben
+  and Sirmond. For apps, CLI and MCP; the website follows when the packs are uploaded. `importMigne` reads columns of
+  volumes with three digits, counts paragraphs below numbers with long texts, keeps both versions of a letter that
+  begin alike (Leo's 12th had lost a part of the first), and no longer takes a verse as in *Psal. XXXVIII, 2 et
+  seq.* for the page of an older edition (125 verses were missing in Ambrose's *De officiis*).
 - **On-device WMT21 & M2M-100 translation, backend picker, multi-column Bible URLs, in-app edition expander, and library quick-search**:
   wired optional `source` language forwarding through `Translator.translate` (`folio_translate`,
   `NativeTranslator` `m2m100` backend, and `translatePassages` in `folio_tools`) and registered

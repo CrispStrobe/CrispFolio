@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:folio_core/folio_core.dart';
 
 import 'report.dart';
@@ -14,12 +16,13 @@ import 'web_texts.dart' show TextPage;
 /// of their own, in each of which the next smaller ones begin at 1 again. A word
 /// with a minus (`-CAPUT`) gives headings but is not part of the reference,
 /// since sermons and letters are cited by paragraph alone, and one with a
-/// question mark (`?SERMO`) only is where there are such.
+/// question mark (`?SERMO`) only is where there are such. The numbers of a word
+/// with `^` (`^PSALMUS`) are right as they are, though they do not count up.
 ///
 /// Commentaries on the Bible name its verses, `(Cap. II.--Vers. 3, 4.)`: `CAP`
 /// are the chapters of the Bible and `@` the verses. Where Migne has nothing
-/// below the chapter, `¶` counts paragraphs, long ones in parts, and `/` the lines
-/// of a poem. `=` are parts with only a heading of the wiki, `==…==`.
+/// below the chapter, or numbers with long texts (`#,¶`), `¶` counts paragraphs,
+/// long ones in parts, and `/` the lines of a poem. `=` are parts with only a heading of the wiki, `==…==`.
 /// `~Vall.` are the page numbers of an earlier edition of this name within the
 /// text, which become marks. `!grc` leaves out the paragraphs of a translation into
 /// Greek.
@@ -59,8 +62,9 @@ class _Migne {
     this._given,
     this._edition, {
     required this.withoutGreek,
-  }) : words = [for (final d in division) d.startsWith(RegExp('[-?]')) ? d.substring(1) : d],
+  }) : words = [for (final d in division) d.startsWith(RegExp('[-?^]')) ? d.substring(1) : d],
        optional = [for (final d in division) d.startsWith('?')],
+       _right = [for (final d in division) d.startsWith('^')],
        cited = [for (final d in division) !d.startsWith('-')],
        numbers = [for (final d in division) d == '*' ? 1 : 0];
 
@@ -72,6 +76,9 @@ class _Migne {
   /// The divisions, whether each is part of the reference, and where we are.
   final List<String> words;
   final List<bool> cited, optional;
+
+  /// Whether the numbers are never misprints.
+  final List<bool> _right;
   final List<int> numbers;
 
   /// Numbers of `#` count on over chapters; they are [_shown] once one has come.
@@ -93,6 +100,9 @@ class _Migne {
   var _open = true;
   var _marks = <_Mark>[];
   final _passages = <String, ({String text, List<_Mark> marks})>{};
+
+  /// The references that the present page has given.
+  final _onPage = <String>{};
   var _headings = 0;
 
   late final _signs = RegExp(
@@ -110,9 +120,9 @@ class _Migne {
         else if (w == 'CAP')
           '\\((?:CAP|Cap)\\. (?<n$i>[IVXLC]+)\\.?\\)(?=\\s*(?:\\(Cap|\$))|^(?:CAP|Cap)(?:UT|ut)?\\.? (?<h$i>[IVXLC]+)\\.?[ \\t]*\$'
         else if (w == '#')
-          '(?<=^|[\\s:—«"()|\\]-])(?<!\\d-)(?<n$i>\\d{1,3})\\.(?=\\s*\$|\\s*(?:\\(\\d{4}[A-D]?\\)|\\d\\d\\.\\d{4}[A-D]?\\||\\[|(?:\\d+a )?[«"“(—-]*\\s*(?!$_books)\\p{Lu}))'
+          '(?<=^|[\\s:—«"()|\\]-])(?<!\\d-)(?<n$i>\\d{1,3})\\.(?=\\s*\$|\\s*(?:\\(\\d{4}[A-D]?\\)|\\d{2,3}\\.\\d{4}[A-D]?\\||\\[|(?:\\d+a )?[«"“(—-]*\\s*(?!$_books)\\p{Lu}))'
         else if (w == '%')
-          '(?:^|(?<=[.?!»)]\\s))(?:QUAEST(?:IO)?\\.? )?(?:[IVXLC]+-)?(?<n$i>[IVXLC]+)\\.(?=\\s)'
+          '(?:^:?|(?<=[.?!»)]\\s))(?:QUAEST(?:IO)?\\.? )?(?:[IVXLC]+-)?(?<n$i>[IVXLC]+)\\.(?=\\s)'
         else
           '(?<!\\p{L})(?:$w)\\s+(?:ALTERUM\\s+)?:?(?<n$i>[IVXLC]+(?!\\p{L})|\\d+(?=\\.)|\\p{Lu}{4,}(?:\\s+(?:ET\\s+)?\\p{Lu}{4,})?(?!\\p{L}))',
     ].join('|'),
@@ -124,6 +134,7 @@ class _Migne {
     // A page may begin with the end of the last once more.
     _flush();
     _ref = '';
+    _onPage.clear();
     final (text, begin) = _withoutContents(
       _plain(
         withoutGreek ? _latinOf(page.text) : page.text,
@@ -162,6 +173,11 @@ class _Migne {
           : signs.skip(i + 1).where((s) => s.$2 == next).firstOrNull;
       // The first heading has the number of the page, however it is printed.
       _enter(next, next == 0 && given && n != null ? numbers[0] : n, after?.$3);
+      // Migne may leave out the first number of a book.
+      final below = next + 1;
+      if (!_isNumber(next) && below == words.indexOf('#') && words.last == '¶') {
+        if (signs.skip(i + 1).firstOrNull case (_, final l, 2) when l == below) _enter(below, 1);
+      }
       if (next == 0) given = false;
       level = next;
       heading = _isNumber(next) || _isBible(next)
@@ -182,7 +198,12 @@ class _Migne {
     if (ones.isEmpty) return (text, 0);
     if (level == 0) return (text, ones.last);
     final parent = text.indexOf(RegExp('^(?:${words[level - 1]})\\s', multiLine: true));
-    return (ones.first < parent ? text.replaceRange(ones.first, parent, '') : text, 0);
+    if (ones.first >= parent) return (text, 0);
+    // A letter before the first book may be divided too, but not into single lines.
+    final list = text.substring(ones.first, parent);
+    final items = RegExp(r'^[IVXLC]+\.\s', multiLine: true).allMatches(list).length;
+    if (list.split(_space).length > 60 * items) return (text, 0);
+    return (text.replaceRange(ones.first, parent, ''), 0);
   }
 
   bool _isNumber(int level) => level >= 0 && (words[level] == '#' || words[level] == '%');
@@ -218,7 +239,7 @@ class _Migne {
     final ends = <int, int>{};
     var last = -1;
     for (final (i, (_, n)) in all.indexed) {
-      for (var d = 1; d <= 4; d++) {
+      for (var d = 1; d <= 8; d++) {
         final j = ends[n - d];
         if (j != null && length[j] >= length[i]) {
           length[i] = length[j] + 1;
@@ -291,6 +312,7 @@ class _Migne {
       if (words[level] == '#') {
         _shown = true;
         _fresh = false;
+        if (words.last == '¶') numbers.last = 0;
       }
       return;
     }
@@ -305,11 +327,13 @@ class _Migne {
     if (again) numbers[level - 1]++;
     // The headings may be right to leave some out or to begin again, if they go on
     // from there. `XXVIII` before `VIII` is not.
-    final early = !again && next != null && next < n! && next > last + 1;
+    final early = !_right[level] && !again && next != null && next < n! && next > last + 1;
     // A book may begin with an earlier chapter of the Bible than the last ended with.
     final starts = _inPreface && words[level] == 'CAP';
     final misprinted =
-        !starts && (early || !again && next != n! + 1 && (n < last || last > 0 && n > last + 20));
+        !starts &&
+        !_right[level] &&
+        (early || !again && next != n! + 1 && (n < last || last > 0 && n > last + 20));
     _misprint = misprinted ? n : null;
     if (misprinted) result.warn('heading numbered by its place');
     numbers[level] = early
@@ -474,7 +498,7 @@ class _Migne {
   }
 
   void _markColumn(RegExpMatch m) {
-    final volume = _given ?? m[1] ?? _named, column = int.parse(m[2] ?? m[3]!);
+    final volume = _given ?? m[1] ?? _named, column = int.parse(m[2] ?? m[3] ?? m[4]!);
     if (volume == null || '$volume.$column' == _lastColumn) return;
     _lastColumn = '$volume.$column';
     _marks.add((at: _text.length, type: 'milestone', data: {'unit': 'PL', 'n': '$volume.$column'}));
@@ -497,15 +521,22 @@ class _Migne {
     }
     _stray = false;
     var ref = _ref;
-    // Pages may overlap, and then the later one has the whole passage.
-    bool overlaps(String other) =>
-        text.length > 30 && other.startsWith(text.substring(0, 30)) || other == text;
-    for (var i = 2; _passages.containsKey(ref) && !overlaps(_passages[ref]!.text); i++) {
+    // Pages may overlap, and then the later one has the whole passage. On one page a second
+    // explanation of the same verse may begin alike.
+    bool overlaps(String ref) {
+      final other = _passages[ref]!.text;
+      if (other == text) return true;
+      final least = _onPage.contains(ref) ? min(text.length, other.length) ~/ 2 : 30;
+      return text.length > 30 && other.startsWith(text.substring(0, max(30, least)));
+    }
+
+    for (var i = 2; _passages.containsKey(ref) && !overlaps(ref); i++) {
       ref = '$_ref/$i';
     }
     if (ref != _ref) result.warn('place given twice');
     if (_passages.containsKey(ref)) result.warn('passage on two pages');
     _passages[ref] = (text: text, marks: _marks);
+    _onPage.add(ref);
     _marks = [];
     _text.clear();
     _open = true;
@@ -569,8 +600,10 @@ class _Migne {
 final _space = RegExp(r'\s+');
 final _dashes = RegExp(r'^[\s—-]+');
 
-/// `42.0819|` or `(0819)`, where a column begins.
-final _column = RegExp(r'(\d\d)\.(\d{4})[A-D]?\|?|[(\[](\d{4})[A-D]?[)\]]');
+/// `42.0819|`, `p. 0819|` or `(0819)`, where a column begins.
+final _column = RegExp(
+  r'(\d{2,3})\.(\d{4}|\d{3}(?=[A-D]\|))[A-D]?\|?|p\. (\d{4})[A-D]?\||[(\[](\d{4})[A-D]?[)\]]',
+);
 
 /// The end of a sentence, not of an abbreviation as in `(Galat. II)`.
 final _sentence = RegExp(
@@ -579,14 +612,17 @@ final _sentence = RegExp(
 );
 final _letter = RegExp(r'\p{L}', unicode: true);
 
-/// A number by itself, which may be that of a page.
+/// A number by itself, which may be that of a page, but not a verse (`Psal. XXXVIII, 2 et seq.`)
+/// or a year.
 final _page = RegExp(
-  r'(?<=^|\s)(?<!Vers\.\s|Cap\.\s)(\d{1,4})(?:-\d{1,4})?(?=\s+(?:[^\s\d]|\d{1,3}\.\s)|\s*$)',
+  r'(?<=^|\s)(?<!Vers\.\s|Cap\.\s|Ibid\.\s|\banno\s|\d,?\svel\s)(\d{1,4})(?:-\d{1,4})?'
+  r'(?!(?<=[IVXLC],\s\d+)\s*(?:et\b|ac\b|seq|usque|\)))(?=\s+(?:[^\s\d]|\d{1,3}\.\s)|\s*$)',
   multiLine: true,
 );
 
 /// Books of the Bible, before which a number is not that of a paragraph: `1. Cor.`
 const _books = r'(?:Cor|Tim|Thess?|Reg|Petr?|Joann?|Par|Paral|Mach|Esdr?|Sam)\b';
+final _division = RegExp(r'^=+\s*(?:Caput|Liber)\s+\p{L}+', multiLine: true, unicode: true);
 final _title = RegExp(r'\|\s*OperaeTitulus *=([^|\n}]*)');
 final _volumeOf = RegExp(r'Patrologia Latina/(\d+)');
 
@@ -612,12 +648,22 @@ String _plain(String source, {bool headings = false, bool titled = true}) {
   if (!titled && title.isNotEmpty) {
     text = text.replaceFirst(RegExp('^${RegExp.escape(title)}\\s*\\n', multiLine: true), '');
   }
+  // So many asterisks refer to notes that the page does not have. A few may be those of Origen.
+  final stars = RegExp(r'(?<=[\p{L},]) \*(?= \p{L})', unicode: true);
+  if (stars.allMatches(text).length > 100) text = text.replaceAll(stars, '');
+  // An editor's note to the title may stand after the end.
+  final note = text.lastIndexOf(RegExp(r'^1 MONITUM ', multiLine: true));
+  if (note > text.length ~/ 2) text = text.substring(0, note);
   return text
       .replaceAll(RegExp(r'\[\[Categoria:[^\]]*\]\]', caseSensitive: false), '')
       .replaceAll(_added, '')
+      .replaceAll('(no apparatus)', '')
+      .replaceAll(RegExp(r'\[https?:[^\]\n]*\]'), '')
       .replaceAllMapped(RegExp(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]'), (m) => m[1]!)
       .replaceAll(RegExp(r'</?[A-Za-z][^<>]*>'), '')
       .replaceAll('&nbsp;', ' ')
+      // `===Caput primum.===` is `CAPUT PRIMUM.`
+      .replaceAllMapped(_division, (m) => m[0]!.toUpperCase())
       .replaceAll(RegExp('__[A-Z]+__'), '')
       .replaceAll(RegExp(r"''+"), '')
       .replaceAll(RegExp(r'^=+[ \t]*(?:\d+|[IVX]+|a)?[ \t]*=+[ \t]*$', multiLine: true), '')
@@ -638,7 +684,7 @@ String _plain(String source, {bool headings = false, bool titled = true}) {
 final _added = RegExp(
   r"^(?:'*\[\[Patrologia Latina/.*|\*+ *\[\[.*| ?- +[A-Z]{2,}.*|"
   r"[^\n]*Corpus Corporum project[^\n]*|cc_id:.*|(?:[A-Z]+ CLASSIS|CLASSIS [A-Z]+)\b.*(?:\n+(?:Epistolae quas|COMPLECTENS) .*)?|.*\([^()\n]*\), J\. P\. Migne|"
-  r"\d\d\.\d{4}[A-D]?|p\. \d{4}|'''[^'\n]*'''|\(no apparatus\)|\* ?ADMONITIO DE SEQUENTIBUS[^\n]*)[ \t]*$",
+  r"\d{2,3}\.\d{4}[A-D]?|p\. \d{4}[A-D]?|Quotation analysis|[1c¶]|'''[^'\n]*'''|\(no apparatus\)|\* ?ADMONITIO DE SEQUENTIBUS[^\n]*)[ \t]*$",
   multiLine: true,
 );
 

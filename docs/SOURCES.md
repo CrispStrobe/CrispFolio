@@ -209,6 +209,20 @@ Migne prints Pope Zacharias's Greek translation beside the *Dialogi*: `!grc` in 
 Hilary's Psalms have the number of the page, as some headings are misprinted. A second version of a letter of Leo, or its
 translation into Greek, has `/2` after its number.
 
+### Carolingian writers (Latin Wikisource)
+
+The same source, terms and importer: 35 works of Rabanus Maurus, 23 of Alcuin, 10 of Paschasius Radbertus and
+6 of John Scotus Eriugena, in `tool/migne_carolingian.json`. *De divisione naturae* is cited by book, number and
+paragraph (`LIBER,#,¶`), and like all of them by the columns of Migne (`122.441`). The pages of Froben's Alcuin
+(1777) and Sirmond's Paschasius (1618) are marks. The collection is closed to browsers until its packs are in our
+mirror; then it gets `alsoMade` and `madeAt` like the church fathers.
+
+Left out, since an automatic correction has turned part of their Latin into Italian (*intellettualis*,
+*tradizionem*, *CAPITOLO*): Eriugena's *Expositiones super Ierarchiam caelestem*; Rabanus' *De ecclesiastica
+disciplina*, *De videndo Deum*, *De vitiis et virtutibus*, *Paenitentium liber* and the *Vita* of Mary Magdalene
+ascribed to him; and Cassiodorus, whose *Variae*, *De anima* and *Institutiones* have the same. Such words are
+found by comparison: rare on all the pages after Migne, with a Latin form that is common there.
+
 ### Catalog and unvocalized texts
 
 [`cstr/crispfolio-sources`](https://huggingface.co/datasets/cstr/crispfolio-sources) now uses
