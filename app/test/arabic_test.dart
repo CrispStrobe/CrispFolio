@@ -141,4 +141,46 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Vowel signs by the font'), findsNothing);
   });
+
+  testWidgets('clearing search field after typing Latin Arabic does not throw', (tester) async {
+    final s = await shelf([_arabic()]);
+    await show(tester, s, phone);
+    final pack = await s.open('ar');
+    tester
+        .state<NavigatorState>(find.byType(Navigator).first)
+        .push(MaterialPageRoute<void>(builder: (_) => SearchPage(pack: pack)))
+        .ignore();
+    await tester.pumpAndSettle();
+    await tester.showKeyboard(find.byType(TextField));
+
+    await type(tester, 'kitab mar7aba');
+    expect(find.widgetWithText(ActionChip, 'مرحبا'), findsOneWidget);
+
+    // Select all and delete — previously threw RangeError in startsWith(last.text, last.start).
+    tester.testTextInput.updateEditingValue(
+      const TextEditingValue(text: '', selection: TextSelection.collapsed(offset: 0)),
+    );
+    await tester.pump();
+    expect(written(tester), '');
+    expect(find.widgetWithText(ActionChip, 'مرحبا'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Poetry Kitab keeps case endings even when Case endings is off', (tester) async {
+    final s = await shelf([_arabic()]);
+    await show(tester, s, desktop);
+    await tester.tap(find.text('Title of ar'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Case endings'));
+    await tester.pumpAndSettle();
+    expect(s.showCaseEndings, isFalse);
+
+    await tester.runAsync(ArabicLetters.metre.load);
+    await tester.tap(find.text('Metre'));
+    await tester.pumpAndSettle();
+    // Vocalised verse keeps its final case vowels so Poetry Kitab scans the metre.
+    expect(find.textContaining(_verse, findRichText: true), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

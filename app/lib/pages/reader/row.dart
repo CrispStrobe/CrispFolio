@@ -171,7 +171,7 @@ class _RowState extends State<_Row> {
       selected: _selected(pack),
       counterparts: _counterparts(pack),
       points: shelf.showPoints,
-      caseEndings: shelf.showCaseEndings,
+      caseEndings: verse || shelf.showCaseEndings,
       edition: shelf.showEdition && pack.layerNames.contains(editionLayer),
       citations: identical(pack, widget.pack) ? widget.citations : const [],
       onWord: (token) => widget.onWord(pack, token),

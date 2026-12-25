@@ -406,5 +406,34 @@ void main() {
     // Nothing needs to be opened that does not have the column.
     final cited = findCitations('PG 3, 588').single, matcher = CitationMatcher(source.info);
     expect([for (final p in library) matcher.means(cited, p.info)], [false, true, false, false]);
+
+    // A Latin PL edition with an explicit column range filters cleanly without throwing.
+    final conf = PackBuilder(
+      PackInfo(
+        id: 'migne-latin.conf',
+        title: 'Confessiones',
+        edition: 'Migne, Patrologia Latina 32, 659–868',
+        language: 'la',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'test',
+        source: 'test',
+      ),
+    );
+    conf
+      ..passage('1.1.1')
+      ..token('magnus');
+    conf.annotations.add(Annotation('milestone', 0, 0, {'unit': 'PL', 'n': '32.661'}));
+    final plPack = Pack.open(conf.build());
+    final plSource = _makePack(
+      id: 'note',
+      title: 'Note',
+      language: 'la',
+      passages: {'1': 'PL 32, 661 et PL 32, 900'},
+    );
+    final plRes = resolveCitations(plSource, [plPack]);
+    expect(plRes.resolved.map((r) => '${r.targetPackId} ${r.targetRef}'), [
+      'migne-latin.conf 1.1.1',
+    ]);
+    expect(plRes.unresolved.map((u) => u.$2.display), ['PL 32, 900']);
   });
 }

@@ -84,6 +84,9 @@ class _ArabicTypingState extends State<ArabicTyping> {
     super.didUpdateWidget(old);
     if (old.controller == widget.controller) return;
     old.controller.removeListener(_typed);
+    if (ArabicTyping._fields[old.controller] == this) {
+      ArabicTyping._fields[old.controller] = null;
+    }
     _attach();
   }
 
@@ -121,6 +124,8 @@ class _ArabicTypingState extends State<ArabicTyping> {
       _typed();
     } catch (error) {
       if (mounted) ShelfScope.read(context).notices.say(explain(error));
+    } finally {
+      _loading = false;
     }
   }
 
@@ -151,7 +156,8 @@ class _ArabicTypingState extends State<ArabicTyping> {
     final word = _latinAt(text, caret);
     if (word != null) {
       setState(() => _word = word);
-    } else if (_word case final last? when !text.startsWith(last.text, last.start)) {
+    } else if (_word case final last?
+        when last.start > text.length || !text.startsWith(last.text, last.start)) {
       setState(() => _word = null);
     }
   }
@@ -170,7 +176,11 @@ class _ArabicTypingState extends State<ArabicTyping> {
   void _write(_Word word, String spelling) {
     final value = widget.controller.value;
     final end = word.start + word.text.length, longer = spelling.length - word.text.length;
-    if (!value.text.startsWith(word.text, word.start)) return;
+    if (word.start < 0 ||
+        word.start > value.text.length ||
+        !value.text.startsWith(word.text, word.start)) {
+      return;
+    }
     final caret = value.selection.baseOffset;
     _writing = true;
     widget.controller.value = TextEditingValue(

@@ -34,11 +34,17 @@ enum ArabicLetters {
 
   /// Loads the font, if it is not one that is there from the start. Text on the
   /// screen is laid out again when it has come.
-  Future<void> load() => this == plain
-      ? Future.value()
-      : _loaded[this] ??= (FontLoader(
-          family,
-        )..addFont(rootBundle.load('assets/fonts/${family.replaceAll(' ', '')}.ttf'))).load();
+  Future<void> load() {
+    if (this == plain) return Future.value();
+    return _loaded[this] ??=
+        (FontLoader(family)
+              ..addFont(rootBundle.load('assets/fonts/${family.replaceAll(' ', '')}.ttf')))
+            .load()
+            .catchError((Object error, StackTrace stack) {
+              _loaded.remove(this);
+              Error.throwWithStackTrace(error, stack);
+            });
+  }
 }
 
 /// The reader of Arabic in Latin letters, with its list of words.

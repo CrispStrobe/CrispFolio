@@ -312,16 +312,31 @@ class Shelf extends ChangeNotifier
 
   /// Chooses the letters for Arabic and loads their font.
   Future<void> showArabicIn(ArabicLetters letters) async {
+    final previous = arabicLetters;
     arabicLetters = letters;
     await saveSettings();
-    await letters.load();
+    try {
+      await letters.load();
+    } catch (error) {
+      notices.say(explain(error));
+      if (arabicLetters == letters) {
+        arabicLetters = previous;
+        await saveSettings();
+      }
+    }
   }
 
   /// Whether Latin letters become Arabic in fields for words of any language.
   bool typesArabic = false;
 
+  Future<LatinToArabic>? _arabicReader;
+
   /// Reads Arabic typed in Latin letters. Loaded when it is first needed.
-  late final Future<LatinToArabic> arabicReader = _loadArabicReader();
+  Future<LatinToArabic> get arabicReader =>
+      _arabicReader ??= _loadArabicReader().catchError((Object error, StackTrace stack) {
+        _arabicReader = null;
+        Error.throwWithStackTrace(error, stack);
+      });
 
   /// Whether texts with an expanded/normalised edition layer show that layer
   /// instead of the strictly diplomatic transcription.
@@ -394,7 +409,7 @@ class Shelf extends ChangeNotifier
         readers = readersOf(WidgetsBinding.instance.platformDispatcher.locales);
       }
     }
-    unawaited(arabicLetters.load());
+    unawaited(arabicLetters.load().catchError((Object _) {}));
     speak();
   }
 

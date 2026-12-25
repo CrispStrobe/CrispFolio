@@ -832,7 +832,7 @@ class CitationMatcher {
         // Many works share a volume; only one or two have the column.
         final at = _inMigne.firstMatch(target.edition!)!, end = citation.targetEndRef;
         if (at[4] != null) {
-          final column = int.parse(ref);
+          final column = int.parse(ref.split('.').last);
           if (column < int.parse(at[4]!) || column > int.parse(at[5]!)) return const [];
         }
         return [if (end != null) '$ref-$end', ref];
