@@ -477,4 +477,53 @@ void main() {
     expect(refsOf(pack), ['1', '2']);
     expect(pack.passageText(0), 'حدثنا الحميدي قال حدثنا سفيان');
   });
+
+  test('single books of the Bible are cited as in whole Bibles', () async {
+    final byzantine = (await worksOf(named('byzantine-nt')))[1];
+    final editions = await worksOf(named('greek-nt-editions'));
+    final latin = [
+      for (final w in await worksOf(named('vetera-novis')))
+        if (w.author == 'Sacred Scripture') w,
+    ];
+    expect(editions.map((w) => w.book).toSet(), hasLength(27));
+    expect(latin.map((w) => w.book).toSet(), hasLength(73));
+    expect([
+      for (final w in [...editions, ...latin])
+        if (w.references != 'bible') w.id,
+    ], isEmpty);
+
+    Future<Pack> made(String collection, Work work, String source) async {
+      final entry = named(collection).entry(work);
+      expect(entry.info().references, 'bible');
+      return Pack.open((await entry.build((_, {range}) async => utf8.encode(source))).pack.build());
+    }
+
+    final mark = await made(
+      'byzantine-nt',
+      byzantine,
+      '<TEI><text><body><div type="book" n="B02">'
+          '<div type="chapter" n="B02K1"><ab n="B02K1V1"><w>αρχη</w></ab><ab n="B02K1V2"><w>ως</w></ab></div>'
+          '<div type="chapter" n="B02K2"><ab n="B02K2V1"><w>και</w></ab></div>'
+          '</div></body></text></TEI>',
+    );
+    expect(refsOf(mark), ['MRK.1.1', 'MRK.1.2', 'MRK.2.1']);
+
+    final jude = editions.firstWhere((w) => w.book == 'JUD');
+    expect(refsOf(await made('greek-nt-editions', jude, '1:1 ιουδας\n1:2 ελεος')), [
+      'JUD.1.1',
+      'JUD.1.2',
+    ]);
+
+    // A title before the first verse is part of it.
+    final song = await made(
+      'vetera-novis',
+      latin.firstWhere((w) => w.book == 'SNG'),
+      '<TEI><text><body><div type="chapter" n="0"><head>Caput 1</head>'
+          '<div type="edition"><p><hi rend="italic">Sponsa.</hi> <milestone unit="verse" n="1:1"/>Osculetur me. '
+          '<milestone unit="verse" n="1:2"/>Fragrantia.</p></div></div></body></text></TEI>',
+    );
+    expect(song.info.numbering, 'vul');
+    expect(refsOf(song).where((r) => !r.contains('head')), ['SNG.1.1', 'SNG.1.2']);
+    expect(song.passageText(song.find('SNG.1.1').single), 'Sponsa. Osculetur me.');
+  });
 }

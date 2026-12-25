@@ -68,6 +68,16 @@ class PackBuilder {
     return unique;
   }
 
+  /// Gives every passage so far the reference that [name] makes of its own.
+  void rename(String Function(String ref) name) {
+    final old = [..._refs];
+    _seen.clear();
+    for (final (i, ref) in old.indexed) {
+      final n = _seen.update(name(ref), (v) => v + 1, ifAbsent: () => 1);
+      _refs[i] = n == 1 ? name(ref) : '${name(ref)}~$n';
+    }
+  }
+
   void token(String text, {String after = ' ', Map<String, String> layers = const {}}) {
     if (_refs.isEmpty) throw StateError('token before the first passage');
     final at = tokenCount;

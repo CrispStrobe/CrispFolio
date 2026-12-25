@@ -56,6 +56,13 @@ class Work {
 
   /// How it is referred to, see [PackInfo.references].
   String get references => _cell(9) ?? 'plain';
+
+  /// The book of the Bible that it is, such as `MAT`, if its files only have
+  /// chapters and verses.
+  String? get book => _cell(10);
+
+  /// How its verses are counted, see [PackInfo.numbering].
+  String? get numbering => _cell(11);
 }
 
 /// A corpus of many texts, each to be downloaded alone.
@@ -106,9 +113,14 @@ class Collection {
       attribution: work.credit ?? credit,
       source: source,
       references: work.references,
+      numbering: work.numbering,
       notes: notes,
     ),
-    (info, fetch) => _build(info, work, fetch),
+    (info, fetch) async {
+      final result = await _build(info, work, fetch);
+      if (work.book case final book?) result.pack.rename((ref) => '$book.$ref');
+      return result;
+    },
     closedToBrowsers: closedToBrowsers,
     alsoMade: alsoMade,
     madeAt: madeAt,
@@ -217,7 +229,7 @@ Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async 
     importSefaria(await fetch(_catalog(work.place)), info);
 
 Future<ImportResult> _byztxt(PackInfo info, Work work, Loader fetch) async =>
-    importTei(await fetch(_catalog(work.place)), info);
+    importByzantine(await fetch(_catalog(work.place)), info);
 
 Future<ImportResult> _benYehuda(PackInfo info, Work work, Loader fetch) async =>
     importBenYehuda(await fetch(_catalog(work.place)), info);

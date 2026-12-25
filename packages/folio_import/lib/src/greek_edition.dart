@@ -1,6 +1,8 @@
 import 'package:folio_core/folio_core.dart';
+import 'package:xml/xml.dart';
 
 import 'report.dart';
+import 'tei.dart';
 import 'tokenise.dart';
 
 /// Imports a byztxt unaccented Greek New Testament edition text file.
@@ -48,3 +50,28 @@ ImportResult importGreekEdition(String source, PackInfo info) {
   flush();
   return result;
 }
+
+/// Imports a book of the Byzantine New Testament in TEI, whose parts are
+/// numbered as in transcriptions of manuscripts: `B01K5V3` is verse 3 of
+/// chapter 5 in the first book. The passages are chapters and verses, `5.3`.
+ImportResult importByzantine(String source, PackInfo info) => importTei(
+  source,
+  info,
+  prepare: (text) {
+    for (final e in text.descendantElements.toList()) {
+      final place = _place.firstMatch(e.getAttribute('n') ?? '');
+      if (place == null) continue;
+      if (place[2] ?? place[1] case final number?) {
+        e.setAttribute('n', number);
+      } else {
+        // The whole book, which is the text itself.
+        final chapters = e.children.toList();
+        e.children.clear();
+        e.parent!.children.insertAll(e.parent!.children.indexOf(e), chapters);
+        e.remove();
+      }
+    }
+  },
+);
+
+final _place = RegExp(r'^B\d+(?:K(\d+)(?:V(\d+))?)?$');
