@@ -155,9 +155,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **DID-05 · Metre**. The reader offers local experimental Ancient Greek hexameter
       alongside Latin. Saved readings take precedence. The [evaluation guide](HEXAMETER.md)
       compares conventional and contextual breaks and scores Latin elisions.
-      Review the nine extra elisions in the earlier Latin samples and the four
-      Caesar prose windows that still admit a scan. Seek independently adjudicated
-      pauses before changing the default and reserve new books for comparison.
+      The optional mixed-text filter accepted 2/90 new prose windows at a
+      cost of 145 correct scans on 4,004 verses. Check other lengths and
+      authors before offering automatic genre detection. Review the four
+      extra elisions on the last set. Seek independently adjudicated pauses
+      before changing the default ranking.
       Run the reader widget tests in Flutter.
 
 

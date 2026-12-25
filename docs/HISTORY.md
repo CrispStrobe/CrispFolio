@@ -12,6 +12,10 @@ Completed plan items and lanes, newest first.
   count. A form leads to its passages. Also `folio paradigm sblgnt λόγος` and the MCP tool
   `word_paradigm` (`paradigm.dart` in `folio_core`).
 - **Fixed**: the word study finds `H559` in texts that write `H0559`, such as the Hebrew Bible.
+- **DID-05**. Improved Latin syllable grouping and added optional mixed-text
+  screening. [Break and prose tests](HEXAMETER.md) cover twelve additional
+  books of verse and five more prose authors.
+
 - **DID-05**. Added a comparison of proposed caesurae, separate Latin elision
   scoring and a stricter check on double spondees. The [new test sets](HEXAMETER.md)
   cover three more books and prose windows from Caesar.

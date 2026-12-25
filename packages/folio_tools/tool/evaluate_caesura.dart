@@ -108,14 +108,16 @@ Map<String, int> scoreCuts(Iterable<String> rows, HexameterLineScan Function(Str
 }
 
 void main(List<String> args) {
-  if (args.length != 2 || !const ['la', 'grc'].contains(args.first)) {
-    stderr.writeln('Usage: dart run tool/evaluate_caesura.dart la|grc FILE.jsonl');
+  if (args.length != 2 || !const ['la', 'la-mixed', 'grc'].contains(args.first)) {
+    stderr.writeln('Usage: dart run tool/evaluate_caesura.dart la|la-mixed|grc FILE.jsonl');
     exitCode = 64;
     return;
   }
   final rows = File(args.last).readAsLinesSync();
-  final result = args.first == 'la'
-      ? scoreCuts(rows, scanLatinHexameter)
-      : scoreCuts(rows, scanGreekHexameter);
+  final result = switch (args.first) {
+    'la' => scoreCuts(rows, scanLatinHexameter),
+    'la-mixed' => scoreCuts(rows, (line) => scanLatinHexameter(line, mixedText: true)),
+    _ => scoreCuts(rows, scanGreekHexameter),
+  };
   stdout.writeln(const JsonEncoder.withIndent('  ').convert(result));
 }

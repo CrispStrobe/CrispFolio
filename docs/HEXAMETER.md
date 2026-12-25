@@ -11,6 +11,60 @@ spondees (S) in feet 1–5. The sixth foot is long plus anceps. Exact agreement
 requires all five feet. Abstentions count as misses. This metric does not test
 syllable alignment, word links, caesura choice or elision placement.
 
+## Latin verse and mixed text after PR 25
+
+The Latin scanner groups *eu* in additional Greek names and uses more
+word-level quantity hints. These change where a foot ends without forcing
+a particular pause. The reader retains the conventional ranking. On the
+three earlier Latin break sets the default matched 181/185 explicit marks,
+up from 175/185. Those books informed development.
+
+We evaluated in three stages against PR 25. Each stage excludes earlier
+rows after normalization. The first two sets informed the final design.
+A trial ranking improved some results in the first stage but dropped from
+490 to 479 matches on 678 ambiguous punctuation cues in the second.
+We discarded it along with a stricter default cadence filter. The table
+compares the **shipped rules** with PR 25, including abstentions as misses.
+
+| Split and books | Lines | Exact feet before → after | Unique break before → after | Explicit marks before → after |
+| --- | ---: | ---: | ---: | ---: |
+| `latin_mixed` · Aeneid 9, Metamorphoses 9, Lucan 2 | 2,333 | 2,176 → 2,177 | 836 → 836 / 863 | 59 → 59 / 63 |
+| `latin_final` · Aeneid 10–11, Metamorphoses 10, Lucan 3 | 3,299 | 3,076 → 3,076 | 1,229 → 1,229 / 1,267 | 128 → 128 / 131 |
+| `latin_check` · Aeneid 12, Metamorphoses 11–12, Lucan 4–5 | 4,004 | 3,733 → 3,745 | 1,367 → 1,370 / 1,412 | 70 → 70 / 72 |
+
+Only the last five books were unseen by the final rules. On these, the
+default matched 721/944 ambiguous punctuation cues (previously 719).
+The contextual alternative matched 730 (previously 727) but only 64/72
+explicit marks. A unique metrical boundary and a punctuation cue are
+proxies. Neither establishes the intended rhetorical pause. The small
+gains do not establish an improvement on explicit marks. The annotations
+come from the same independent project as before, David Chamberlain's
+[Hypotactic](https://hypotactic.com/latin/about.html) (CC BY 4.0).
+We omitted 15, 15 and 3 unsuitable rows and 4, 10 and 7 duplicates
+respectively. Two final elisions in Aeneid 10 require the following line,
+so the converter excludes them from this single-line task.
+
+Use `scanLatinHexameter(line, mixedText: true)` to screen unmarked text
+when its genre is unknown. This requires a central break, a dactylic
+fifth, a two- or three-syllable ending and stronger quantity evidence.
+The cost was 3,600/4,004 exact schemes and 66/72 explicit marks on the
+last set. Use the ordinary mode for known poetry.
+
+| Seven-word prose windows | PR 25 | Ordinary | Mixed |
+| --- | ---: | ---: | ---: |
+| Caesar (development) | 4/24 | 2/24 | 0/24 |
+| Cicero and Sallust | 6/38 | 6/38 | 2/38 |
+| Livy and Nepos | 2/35 | 2/35 | 0/35 |
+| Tacitus | 1/17 | 1/17 | 0/17 |
+
+The five new public-domain excerpts start at Cicero, *In Catilinam* 1.1,
+Sallust, *Bellum Catilinae* 1, Livy and Cornelius Nepos, respective
+prefaces, and Tacitus, *Annales* 1.1. We transcribed the openings, stripped
+punctuation and took consecutive non-overlapping groups of seven words,
+omitting incomplete tails. All five were unseen when the mixed filter
+was defined. Only Tacitus was added after the last scanner revision.
+These small samples measure accidental fits at one window length.
+
 ## Follow-up after PR 21
 
 The scanner now exposes all central candidates in `caesuraCandidates`. The
@@ -199,7 +253,7 @@ With Python 3, curl, the project Dart SDK and resolved packages, run
 
 ```sh
 work=$(mktemp -d)
-for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8; do
+for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5; do
   curl -fsSL "https://hypotactic.com/latin/$book.html" -o "$work/$book.html" || exit 1
 done
 python3 tool/prepare_latin_hexameter.py "$work" dev > "$work/dev.tsv" || exit 1
@@ -210,7 +264,7 @@ for book in iliad4 iliad22 odyssey10 odyssey22; do
   curl -fsSL "$src/$book.txt" -o "$work/$book.txt" || exit 1
 done
 python3 tool/prepare_hexameter.py "$work" > "$work/greek.tsv" || exit 1
-for split in la grc confirm latin_next greek_next; do
+for split in la grc confirm latin_next greek_next latin_mixed latin_final latin_check; do
   python3 tool/prepare_caesura.py "$work" "$split" > "$work/$split.jsonl" || exit 1
 done
 cd packages/folio_tools
@@ -219,6 +273,10 @@ dart run tool/evaluate_caesura.dart la "$work/confirm.jsonl"
 dart run tool/evaluate_caesura.dart grc "$work/grc.jsonl"
 dart run tool/evaluate_caesura.dart la "$work/latin_next.jsonl"
 dart run tool/evaluate_caesura.dart grc "$work/greek_next.jsonl"
+for split in latin_mixed latin_final latin_check; do
+  dart run tool/evaluate_caesura.dart la "$work/$split.jsonl"
+  dart run tool/evaluate_caesura.dart la-mixed "$work/$split.jsonl"
+done
 dart test test/evaluate_caesura_test.dart
 dart run tool/evaluate_hexameter.dart la "$work/dev.tsv"
 dart run tool/evaluate_hexameter.dart la "$work/test.tsv"
