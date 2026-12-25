@@ -206,7 +206,13 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
         model/rights provenance (`folio_core/src/ocr_quality.dart`), and reproducible permissive
         source-pack release manifest builder (`folio_core/src/source_pack.dart`); pinned `CrispEmbed`
         commit bumped to `c82798a5`.
-      - **Still open:** live bulk witness acquisition outside Git (`MED-05/06`), running `MED-11`
+      - **MED-05/06 acquisition batch 2026-12-25:** [MEDIEVAL_TEXTS.md](MEDIEVAL_TEXTS.md):
+        28 historical OCR files (88,931,583 bytes), including 5 incunable editions,
+        26 images (110,439,747 bytes) across nine Fragmentarium records, and the 203-page
+        Wrocław I F 724 PDF (294,110,255 bytes) downloaded
+        and checksum-verified locally; source registry, rights, catalog integration and reproducible
+        HF publisher in Git. HF publication remains unverified until the dataset write job succeeds.
+      - **Still open:** expand bulk witness acquisition outside Git (`MED-05/06`), running `MED-11`
         against held-out real manuscript/early-print ground truth pages, and correspondence with
         GW/ISTC/CHeST/holders.
 

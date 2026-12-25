@@ -549,6 +549,21 @@ def main() -> int:
                 "raw_file": v.get("raw_file"),
             })
 
+    # MED: historical OCR; acquire the pinned text payloads before rebuilding.
+    from mirror_medieval_texts import REGISTRY as med_registry, SUPPLEMENT, snapshot, records as med_records
+    med = json.load(open(med_registry, encoding="utf-8"))
+    med["texts"].extend(json.loads(SUPPLEMENT.read_bytes())["texts"])
+    for w in med["texts"]:
+        size, sha = c.file_info(w["path"])
+        if size != w["bytes"] or sha != w["sha256"]:
+            raise RuntimeError(f"MED payload checksum mismatch: {w['path']}")
+        r = med_records(w)
+        c.add_author(w["author"], w["author_name"])
+        c.add_work(w["author"], w["work"], w["work_title"])
+        a, b, d = w["author"], w["work"], w["source"]
+        c.add_source(a, b, d, {k: v for k, v in r["sources"].items() if k not in ("id", "author", "work", "source")})
+        c.add_variant(a, b, d, r["variants"]["variant"], {k: v for k, v in r["variants"].items() if k not in ("id", "author", "work", "source", "variant")})
+
     c.write()
 
     # Snapshot copies for auditability.
@@ -566,6 +581,8 @@ def main() -> int:
         (os.path.join(ROOT, "tool", "plato_works.json"), "plato_works.json"),
         (os.path.join(ROOT, "tool", "philosophy_works.json"), "philosophy_works.json"),
         (os.path.join(ROOT, "tool", "aristotle_works.json"), "aristotle_works.json"),
+        (str(med_registry), "medieval_text_sources_2026-12-25.json"),
+        (str(SUPPLEMENT), snapshot(SUPPLEMENT.read_bytes())),
     ):
         shutil.copyfile(src, os.path.join(audit, name))
 
@@ -687,6 +704,10 @@ tables under `catalog/` are the same data split by level.
   Hume and Nietzsche, plus Schleiermacher's German Plato (six OCR volumes from Internet Archive).
   The Project Gutenberg files retain the PG License verbatim; Schleiermacher's volumes are raw OCR,
   not proofread and without Stephanus alignment. Snapshot: `audit/philosophy_works.json`.
+
+- **Medieval historical witnesses:** {len(med["texts"])} public-domain raw OCR volumes;
+  not proofread or critical editions. Corresponding audit records also identify
+  nine Fragmentarium records and Wrocław I F 724 under `digitizations/`.
 
 Total: **{len(c.variants)} files**, **{total_bytes / 1e6:.1f} MB**.
 
