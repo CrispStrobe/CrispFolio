@@ -93,7 +93,7 @@ Map<String, String> get readerLanguages => {
 
 /// The user's texts and settings.
 class Shelf extends ChangeNotifier
-    implements WritableLibrary, TransientLibrary, ModelLibrary, MeaningLibrary {
+    implements WritableLibrary, TransientLibrary, ModelLibrary, MeaningLibrary, MarkingLibrary {
   Shelf(
     this._storage, {
     this._secrets,
@@ -836,25 +836,41 @@ class Shelf extends ChangeNotifier
       add: build.Addition.lemmas,
       text: await _bytes(id),
       sources: [for (final s in await lemmaSources(this, info)) await _bytes(s)],
+      read: null,
     ), cancel: cancel);
     cancel.throwIfCancelled();
     if (has(id)) await add(bytes);
   }
 
   /// Adds the vowel points or accents that the writing of a text leaves out.
-  /// Downloads a text that has them if there is none to learn from.
+  /// Downloads a text that has them if there is none to learn from. A model that
+  /// is installed reads the words that such texts leave in doubt.
   Future<void> addPoints(String id) =>
       _adding(id, AidKind.points, (cancel) => _addPoints(id, cancel));
 
   Future<void> _addPoints(String id, CancellationToken cancel) async {
     final info = packs.firstWhere((p) => p.id == id), entry = marksFor(info)!;
     if (markSources(this, info.language, but: id).isEmpty) await install(entry, cancel: cancel);
+    final model = markModelFor(this, info.language);
+    final read = model == null
+        ? null
+        : await readByModel(
+            this,
+            model,
+            await open(id),
+            onProgress: (done) {
+              cancel.throwIfCancelled();
+              adding[(id, AidKind.points)] = done;
+              progress.setAdding((id, AidKind.points), done);
+            },
+          );
     Future<Uint8List> learn() async {
       cancel.throwIfCancelled();
       return _addTo((
         add: build.Addition.points,
         text: await _bytes(id),
         sources: [for (final s in markSources(this, info.language, but: id)) await _bytes(s)],
+        read: read,
       ), cancel: cancel);
     }
 
@@ -885,6 +901,7 @@ class Shelf extends ChangeNotifier
       add: build.Addition.meanings,
       text: await _bytes(id),
       sources: [await _bytes(dictionary)],
+      read: null,
     ), cancel: cancel);
     cancel.throwIfCancelled();
     if (has(id)) await add(bytes);
@@ -901,6 +918,7 @@ class Shelf extends ChangeNotifier
           add: build.Addition.analysis,
           text: await _bytes(id),
           sources: [await _bytes(other)],
+          read: null,
         ), cancel: cancel);
         cancel.throwIfCancelled();
         if (has(id)) await add(bytes);
@@ -927,6 +945,10 @@ class Shelf extends ChangeNotifier
   @override
   Future<Uint8List> analyse(Uint8List text, AnalysisModel model) =>
       _models.analyse(text, model, (_) {});
+
+  @override
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) =>
+      _models.mark(model, texts);
 
   Future<Uint8List> _bytes(String id) async =>
       await _storage.read('$id.folio') ??

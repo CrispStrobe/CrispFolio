@@ -153,6 +153,13 @@ const _withCaseEndings = Param(
   fallback: 'yes',
 );
 
+const _markModelParam = Param(
+  'model',
+  'no: only from texts, without a model; or the id of a model, such as marks-hebrew for modern '
+      'Hebrew',
+  fallback: 'yes',
+);
+
 final List<Command> commands = [..._textCommands, ..._studyCommands];
 
 List<Json> _list(Json j, String key) => ((j[key] as List<Object?>?) ?? const []).cast<Json>();

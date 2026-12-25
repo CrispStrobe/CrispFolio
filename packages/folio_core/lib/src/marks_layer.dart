@@ -14,7 +14,13 @@ const sureShare = 0.9;
 
 /// Where the marks of a word come from.
 class AddedMarks {
-  const AddedMarks._({this.share, this.edition, this.ref, this.others = const []});
+  const AddedMarks._({
+    this.share,
+    this.edition,
+    this.ref,
+    this.others = const [],
+    this.byModel = false,
+  });
 
   /// How likely the reading is that a program chose, from 0 to 1. Null if the
   /// marks are those of an [edition], or if the word was never seen.
@@ -25,6 +31,9 @@ class AddedMarks {
 
   /// What else the word may be, the likeliest first.
   final List<(String, double)> others;
+
+  /// Whether a model chose the reading. The [others] are then those of the texts.
+  final bool byModel;
 
   bool get unknown => share == null && edition == null;
   bool get doubtful => share != null && share! < sureShare;
@@ -38,8 +47,10 @@ class AddedMarks {
       final space = value.indexOf(' ');
       return AddedMarks._(edition: value.substring(1, space), ref: value.substring(space + 1));
     }
-    final [share, ...others] = value.split(' ');
+    final byModel = value.startsWith('*');
+    final [share, ...others] = (byModel ? value.substring(1) : value).split(' ');
     return AddedMarks._(
+      byModel: byModel,
       share: int.parse(share) / 100,
       others: [
         for (final o in others)
@@ -54,8 +65,8 @@ class AddedMarks {
   static String _written(MarkedWord word) => switch (word.marking) {
     Marking.unknown => '?',
     Marking.quoted => '=${word.quoted!.pack.info.id} ${word.quoted!.ref}',
-    Marking.added => [
-      _percent(word.share),
+    Marking.added || Marking.modelled => [
+      '${word.marking == Marking.modelled ? '*' : ''}${_percent(word.share)}',
       for (final r in word.readings.skip(1).take(4))
         if (r.share >= 0.005) '${r.text}:${_percent(r.share)}',
     ].join(' '),
@@ -161,11 +172,16 @@ bool _lacksMarks(Pack pack) {
 /// The values of [markedLayer] and [marksLayer] for a whole text. The marks
 /// come from [editions] where they have the same words, and else from what
 /// [marker] has learnt. [onQuoted] hears of each edition that gave some.
+///
+/// Words that are still doubtful get what a [model] reads in each passage, with
+/// [surer] only where it is surer. See [Marker.restore].
 ({List<String> marked, List<String> marks}) markWords(
   Pack pack,
   Marker marker,
   List<Pack> editions, {
   void Function(Pack edition)? onQuoted,
+  List<List<Reading>>? model,
+  bool surer = false,
 }) {
   final marked = List.filled(pack.tokenCount, ''), marks = List.filled(pack.tokenCount, '');
   final words = pack.layer('text')!, after = pack.layer('after')!;
@@ -185,7 +201,14 @@ bool _lacksMarks(Pack pack) {
     // Words and tokens differ: some editions write "and" as a token of its own.
     // The letters are the same in both, so they tell what belongs together.
     final given = <String>[], shown = <String>[], origins = <String>[];
-    for (final word in marker.restore('$text', quoted: quoted)) {
+    final restored = marker.restore(
+      '$text',
+      quoted: quoted,
+      model: model?[p] ?? const [],
+      sure: sureShare,
+      surer: surer,
+    );
+    for (final word in restored) {
       final letters = _letters(word.original);
       given.addAll(letters);
       shown.addAll(_letters(word.text));

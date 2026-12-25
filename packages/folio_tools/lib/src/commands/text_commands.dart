@@ -128,7 +128,9 @@ final List<Command> _textCommands = [
         'that is written without them. It learns from the installed texts that have them, by the '
         'words before and after. Four words or more that stand in one of them with the same '
         'letters take their marks from there, and the answer names the place. The letters stay '
-        'as they are, and so do marks that are there. Words it has never seen stay bare. Where '
+        'as they are, and so do marks that are there. If a model for the language is installed, it '
+        'marks the words of which the texts give no sure reading; otherwise words that no text '
+        'has stay bare. Where '
         'no edition is named, it can choose the wrong reading: say which words are doubtful.',
     const [
       Param('words', 'The words to mark'),
@@ -143,6 +145,7 @@ final List<Command> _textCommands = [
         fallback: 'no',
       ),
       _withCaseEndings,
+      _markModelParam,
       Param('limit', 'Most passages of the text to mark', type: 'integer', fallback: 20),
     ],
     _marks,
@@ -157,12 +160,14 @@ final List<Command> _textCommands = [
     const [
       _text,
       Param('from', 'Ids of the texts to learn from, with commas; without it, all that fit'),
+      _markModelParam,
     ],
     _addMarks,
     (r) =>
         '${r['words']} words of ${r['text']}: ${r['quoted']} have the marks of an edition, for '
         '${r['chosen']} a program chose them (${r['doubtful']} doubtful), ${r['unknown']} were '
         'never seen. Learnt from ${(r['learnt_from'] as List).join(', ')}. '
+        '${r['by_model'] == null ? '' : 'A model chose ${r['by_model']}. '}'
         'Try: folio read ${r['text']} <ref> --marks=yes',
     stores: true,
   ),

@@ -30,6 +30,14 @@ function(add_folio)
   if(found)
     list(APPEND functions crispembed_encode_words crispembed_word_align_error)
   endif()
+  # Diacritics restoration (FD-3 / FD-6).
+  file(STRINGS ${CMAKE_SOURCE_DIR}/src/crispembed.h found_diac REGEX "crispembed_diacritizer_open\\(")
+  if(found_diac OR EXISTS ${CMAKE_SOURCE_DIR}/src/diacritizer.h)
+    list(APPEND functions
+      crispembed_diacritizer_open crispembed_diacritizer_restore
+      crispembed_diacritizer_result_free crispembed_diacritizer_close
+    )
+  endif()
   # Diplomatic HTR baseline segmentation and PP-OCRv6 recognition (FH-2).
   if(EXISTS ${CMAKE_SOURCE_DIR}/src/kraken_blla.cpp)
     list(APPEND functions

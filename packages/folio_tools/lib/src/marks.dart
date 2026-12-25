@@ -5,9 +5,120 @@ import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue;
 
 import 'analysis.dart';
 import 'library.dart';
+import 'models.dart';
 
 /// The most words to learn from. More hardly helps, and takes time and memory.
 const _enough = 3000000;
+
+/// Models that add marks. Measured in CrispEmbed: docs/diacritics.md there.
+const markModels = [
+  MarkModel(
+    id: 'marks-arabic',
+    title: 'Vowel signs for Arabic',
+    megabytes: 8,
+    language: 'ar',
+    licence: 'MIT',
+    credit: 'Ichkil 0.3.0 by Maaouia BenHamed, MIT, converted by cstr',
+    address:
+        'https://huggingface.co/cstr/ichkil-GGUF/resolve/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf',
+  ),
+  MarkModel(
+    id: 'marks-hebrew',
+    title: 'Vowel points for modern Hebrew',
+    megabytes: 16,
+    language: 'he',
+    licence: 'MIT',
+    credit: 'Nakdimon 2.0.0 by Elazar Gershuni and Yuval Pinter, MIT, converted by cstr',
+    address:
+        'https://huggingface.co/cstr/nakdimon-GGUF/resolve/0d2ec27da3e5bf3d6d089677f47b925c7dcab85e/nakdimon-f16.gguf',
+  ),
+  MarkModel(
+    id: 'marks-older-hebrew',
+    title: 'Vowel points for the Bible and the Mishnah',
+    megabytes: 12,
+    language: 'hbo',
+    licence: 'MIT',
+    credit:
+        'Older Hebrew points by CrispStrobe, MIT, trained on the Leningrad Codex and the '
+        'Mishnah after the Kaufmann manuscript',
+    address:
+        'https://huggingface.co/cstr/older-hebrew-points-GGUF/resolve/main/'
+        'older-hebrew-points-q8_0.gguf',
+    surer: true,
+  ),
+  MarkModel(
+    id: 'marks-greek',
+    title: 'Accents and breathings for Ancient Greek',
+    megabytes: 12,
+    language: 'grc',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Ancient Greek accents by CrispStrobe, CC BY-SA 4.0, trained on the Greek works of the '
+        'Perseus Digital Library',
+    address:
+        'https://huggingface.co/cstr/ancient-greek-accents-GGUF/resolve/main/'
+        'ancient-greek-accents-q8_0.gguf',
+    surer: true,
+  ),
+];
+
+/// A library that can ask a [MarkModel].
+abstract interface class MarkingLibrary implements Library {
+  Set<String> get installedModels;
+
+  /// For each text the reading of each of its words.
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts);
+}
+
+/// The models for [language], the likeliest first. That for modern Hebrew is not
+/// used for the Bible, where it makes more mistakes than the texts alone. The
+/// texts in `he` that folio offers are rabbinic, so that for older Hebrew comes
+/// first for them.
+Iterable<MarkModel> markModelsFor(String language) {
+  final wanted = switch (language.split('-').first) {
+    'ara' => 'ar',
+    'heb' => 'he',
+    final other => other,
+  };
+  return [
+    if (wanted == 'he')
+      for (final m in markModels)
+        if (m.language == 'hbo') m,
+    for (final m in markModels)
+      if (m.language == wanted) m,
+  ];
+}
+
+/// The installed model for [language], if there is one.
+MarkModel? markModelFor(Library library, String language) => library is! MarkingLibrary
+    ? null
+    : markModelsFor(language).where((m) => library.installedModels.contains(m.id)).firstOrNull;
+
+/// What a model reads in each passage of a text, word by word.
+typedef ModelReadings = ({String credit, bool surer, List<List<Reading>> passages});
+
+/// Asks [model] about every passage of [pack], in parts so that [onProgress]
+/// can tell how far it is.
+Future<ModelReadings> readByModel(
+  MarkingLibrary library,
+  MarkModel model,
+  Pack pack, {
+  void Function(double done)? onProgress,
+}) async {
+  final passages = <List<Reading>>[];
+  final part = <String>[];
+  var letters = 0;
+  for (var p = 0; p < pack.passageCount; p++) {
+    part.add(pack.text(pack.start(p), pack.end(p)));
+    letters += part.last.length;
+    if (letters < 10000 && p + 1 < pack.passageCount) continue;
+    passages.addAll(await library.mark(model, part));
+    onProgress?.call(passages.length / pack.passageCount);
+    part.clear();
+    letters = 0;
+  }
+  return (credit: model.credit, surer: model.surer, passages: passages);
+}
 
 final _markers = Expando<Map<String, (Marker, List<PackInfo>, int)>>();
 
@@ -18,8 +129,12 @@ String _group(String language) => switch (language.split('-').first) {
   final other => other,
 };
 
-/// What to download for each language if nothing with marks is installed.
-const _advice = {'hbo': 'wlc', 'ar': 'vandyck', 'grc': 'sblgnt'};
+/// What to download for each language if nothing with marks is installed. The
+/// Mishnah spells and marks more like later Hebrew than the Bible does.
+const _advice = {'hbo': 'wlc', 'he': 'mishnah', 'ar': 'vandyck', 'grc': 'sblgnt'};
+
+String? _advised(String language) =>
+    _advice[language.split('-').first] ?? _advice[_group(language)];
 
 /// The installed texts that can have the marks for a text in [language]: those
 /// named in [from], or all of the language except [but].
@@ -34,12 +149,14 @@ List<String> markSources(Library library, String language, {List<String>? from, 
 ]..sort();
 
 /// Learns from the texts [wanted]. Returns also what was learnt from, and how
-/// many texts were left out because there were enough.
+/// many texts were left out because there were enough. There may be nothing to
+/// learn from if a model does the work, which [optional] tells.
 Future<(Marker, List<PackInfo>, int)> markerFor(
   Library library,
   String language,
-  List<String> wanted,
-) async {
+  List<String> wanted, {
+  bool optional = false,
+}) async {
   final known = _markers[library] ??= {};
   final key = '$language ${wanted.join(' ')}';
   if (known[key] case final found?) return found;
@@ -47,12 +164,13 @@ Future<(Marker, List<PackInfo>, int)> markerFor(
   for (final id in wanted) {
     packs.add(await library.open(id));
   }
-  final learnt = _learn(language, packs);
+  final learnt = _learn(language, packs, optional: optional);
+  if (learnt.$2.isEmpty) return learnt;
   known.clear(); // One is enough to keep: they are large.
   return known[key] = learnt;
 }
 
-(Marker, List<PackInfo>, int) _learn(String language, List<Pack> sources) {
+(Marker, List<PackInfo>, int) _learn(String language, List<Pack> sources, {bool optional = false}) {
   final marker = Marker(language), used = <PackInfo>[];
   var left = 0;
   for (final pack in sources) {
@@ -66,8 +184,9 @@ Future<(Marker, List<PackInfo>, int)> markerFor(
     }
     if (marker.words > before) used.add(pack.info);
   }
-  if (used.isEmpty) {
-    final advice = _advice[_group(language)];
+  if (used.isEmpty && !optional) {
+    // Of words that were typed, only the script is known.
+    final advice = language == 'he' ? 'wlc mishnah' : _advised(language);
     throw UserError(
       'There is no text with marks to learn from'
       '${sources.isEmpty ? '' : ' among ${sources.map((s) => s.info.id).join(', ')}'}.'
@@ -99,24 +218,36 @@ bool hasAddedMarks(PackInfo text) => marksNotes(text).isNotEmpty;
 /// What a text says of the marks that a program added to it.
 Iterable<String> marksNotes(PackInfo text) => text.notes.where((n) => n.startsWith(_marksBy));
 
+/// Whether a program added the marks of [text] without the help of [model].
+bool isMarkedWithout(PackInfo text, MarkModel model) =>
+    hasAddedMarks(text) && !marksNotes(text).any((n) => n.contains(model.credit));
+
 /// What can be downloaded to learn the marks for [text] from.
 CatalogueEntry? marksFor(PackInfo text) {
-  final id = hasOptionalMarks(text.language) ? _advice[_group(text.language)] : null;
+  final id = hasOptionalMarks(text.language) ? _advised(text.language) : null;
   return id == null ? null : catalogue.where((e) => e.info().id == id).firstOrNull;
 }
 
 /// [text] with the marks that its writing leaves out, in layers of their own,
 /// learnt from [sources].
-Uint8List withMarks(Uint8List text, List<Uint8List> sources) =>
-    addMarks(Pack.open(text), sources.map(Pack.open).toList());
+Uint8List withMarks(Uint8List text, List<Uint8List> sources, {ModelReadings? model}) =>
+    addMarks(Pack.open(text), sources.map(Pack.open).toList(), model: model);
 
 /// [pack] with the marks that its writing leaves out, in layers of their own,
 /// learnt from [sources]. What stands there with the same words gives its marks.
-Uint8List addMarks(Pack pack, List<Pack> sources) {
+/// Words that the sources leave in doubt are read as [model] has them.
+Uint8List addMarks(Pack pack, List<Pack> sources, {ModelReadings? model}) {
   final info = pack.info, language = info.language;
-  final (marker, used, _) = _learn(language, sources);
+  final (marker, used, _) = _learn(language, sources, optional: model != null);
   final quoted = <Pack>{};
-  final found = markWords(pack, marker, sources, onQuoted: quoted.add);
+  final found = markWords(
+    pack,
+    marker,
+    sources,
+    onQuoted: quoted.add,
+    model: model?.passages,
+    surer: model?.surer ?? false,
+  );
   // To learn how words are marked copies nothing. To take whole stretches does.
   var licence = info.licence, attribution = info.attribution;
   for (final q in quoted) {
@@ -135,8 +266,14 @@ Uint8List addMarks(Pack pack, List<Pack> sources) {
             'notes': [
               for (final n in info.notes)
                 if (!n.startsWith(_marksBy)) n,
-              '${_marksBy}learnt from ${titles.take(8).join('; ')}'
-                  '${titles.length > 8 ? ' and ${titles.length - 8} more' : ''}. Expect errors.',
+              [
+                if (used.isNotEmpty)
+                  '${_marksBy}learnt from ${titles.take(8).join('; ')}'
+                      '${titles.length > 8 ? ' and ${titles.length - 8} more' : ''}.',
+                if (model != null)
+                  '${used.isEmpty ? _marksBy : 'Words in doubt are '}read by ${model.credit}.',
+                'Expect errors.',
+              ].join(' '),
             ],
           }),
         )

@@ -13,6 +13,7 @@ import 'library.dart';
 import 'persistently.dart';
 import 'link_models.dart';
 import 'machine.dart';
+import 'marks.dart';
 import 'opus.dart';
 
 /// A model that can be downloaded and works on this device.
@@ -207,6 +208,26 @@ class WordLinkModel extends LocalModel {
   }
 }
 
+/// A model that adds the marks that are often left out.
+class MarkModel extends LocalModel {
+  const MarkModel({
+    required super.id,
+    required super.title,
+    required super.megabytes,
+    required this.language,
+    required super.licence,
+    required super.credit,
+    required super.address,
+    this.surer = false,
+  });
+
+  final String language;
+
+  /// Whether it decides a doubtful word only where it is surer than the texts.
+  /// What is better depends on the model: measure it with tool/marks.dart.
+  final bool surer;
+}
+
 /// Models for the search by meaning, the best first.
 const meaningModels = [
   MeaningSearchModel(
@@ -248,6 +269,7 @@ const List<LocalModel> allModels = [
   ...analysisModels,
   ...nameModels,
   ...linkModels,
+  ...markModels,
 ];
 
 /// Models for translation, the better ones for a pair of languages first.

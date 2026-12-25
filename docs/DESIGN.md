@@ -394,6 +394,7 @@ often each stands after and before which word. From that it chooses.
   "and" and "then". How often that is right is tried on rare words that are known, for each prefix
   alone; that is the share the reader sees. Below 25 % the word stays bare. On the books in the
   table, 50 % of these words are right as a whole, and none is called sure.
+- In Arabic the same is learnt from the words that were seen both ways (`marks_learnt_prefixes.dart`).
 
 Measured with `folio_tools/tool/marks.dart` on works or books that were not learnt from. A word
 is right if all its marks are:
@@ -401,18 +402,46 @@ is right if all its marks are:
 | Learnt from | Tested on | Right | Never seen | Sure | of these right |
 |---|---|---|---|---|---|
 | `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 71.8 % | 8.6 % | 43 % | 96.6 % |
-| `vandyck` without Luke | Luke (14,827 words) | 81.8 % | 6.5 % | 59 % | 98.2 % |
+| `vandyck` without Luke | Luke (14,827 words) | 83.2 % | 3.7 % | 59 % | 98.2 % |
 | 17 works, 970,000 words | Plato, Gorgias (27,371 words) | 92.2 % | 5.8 % | 79 % | 98.4 % |
 | the same | Lysias 1 and 12, an author not among them (7,258 words) | 92.4 % | 5.4 % | 82 % | 99.1 % |
 
 - The Arabic figure is for a Bible translation learnt from itself. Other prose will be worse. With
-  `vandyck` alone, only 44 % of the words of the Qur'an come out right, and 74 % of those called
+  `vandyck` alone, only 46 % of the words of the Qur'an come out right, and 74 % of those called
   sure, partly because it is spelled and marked in another way. So "sure" holds for texts like
   those that were learnt from.
 - Learning a million words takes 5 seconds, and the program then takes 600 MB. One that stays open
   learns only once. It stops at three million words and says how many texts were not used.
-- A model for words that were never seen, and for the choice between readings, is the next step:
-  [docs/PLAN.md](PLAN.md), task 22.
+- A model (`folio get marks-arabic`, `marks-hebrew`, `marks-older-hebrew` or `marks-greek`) marks
+  the words whose likeliest reading has a share below 90 %, and those that were never seen:
+
+| Learnt from | Tested on | Texts alone | With the model |
+|---|---|---|---|
+| `vandyck` without the books tested | Ruth, Jonah, Mark, Ephesians (12,593 words) | 84.4 % | 90.6 % |
+| `vandyck` | seven surahs of the Qur'an (7,145 words) | 47.2 % | 75.7 % |
+| `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 71.8 % | 76.2 % |
+| `wlc` | six tractates of the Mishnah (14,134 words) | 56.5 % | 79.4 % |
+| `wlc` and the rest of `mishnah` | four other tractates (6,350 words) | 86.6 % | 88.9 % |
+| 16 Greek works, 710,000 words | Antiphon 1 and 2 (4,279 words) | 88.0 % | 97.3 % |
+| the same | Xenophon, Anabasis (56,525 words) | 88.4 % | 98.0 % |
+| the same | Philostratus, `tlg0638.tlg001` (83,864 words) | 83.9 % | 96.9 % |
+| the same | Euripides, Medea (8,229 words) | 68.6 % | 89.3 % |
+
+- On the Qur'an the model alone is better (77.2 %). The Greek authors are not among those that the
+  model learnt from. Words that an edition itself leaves without points are not counted.
+- `marks-older-hebrew` and `marks-greek` decide a doubtful word only where they are surer than the
+  texts (`MarkModel.surer`). On the books for tuning, that gave 81.1 % of the Hebrew words right,
+  and 78.6 % if the model always decided. For Ichkil it is the other way round.
+- The Greek model writes a grave as an acute. `Marker` turns it by the words around it.
+- `marks-hebrew` is for modern Hebrew only: on the Bible it has 58 % of the words right, and the
+  texts more. For texts in modern Hebrew (`he`), `marks-older-hebrew` is still asked first, since the
+  texts with that code in the collections are rabbinic.
+- The native library of CrispEmbed runs the model if it is there and new enough, some hundreds of
+  words in a second in one thread. More threads wait busily for each other, and on a computer with
+  other work they took up to fifty times as long.
+- Otherwise `DartMarker` does it, also in browsers: 80 to 190 words in a second for each isolate or
+  worker. On 5,900 words of Hebrew and Arabic its marks were those of the native library, with
+  models of 16 or 32 bits. With 8 bits, 5 words differed, since it rounds only the weights.
 
 The marks of a whole text are stored with it in two layers (`marks_layer.dart`), made once, in
 the background. The words themselves stay as printed: they are what is searched, copied and
@@ -420,8 +449,8 @@ compared.
 
 - `marked` has each word with its marks, and nothing where that is how it stands in the text.
 - `marks` says where they come from: `=<id> <ref>` for an edition that has the same words, the
-  share of the reading in per cent and then the other readings for one that a program chose,
-  `?` for a word that was never seen.
+  share of the reading in per cent and then the other readings for one that a program chose, with
+  a `*` before it if that was a model, `?` for a word that was never seen.
 - If words were copied from an edition, the text gets its attribution, and its licence if that is
   the stricter one. What is only learnt from an edition does not change them.
 - The app shows such words in the place of the bare ones, doubtful ones in grey: a line

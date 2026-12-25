@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
 
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_tools/io.dart';
 import 'package:folio_translate/folio_translate.dart';
@@ -45,7 +46,7 @@ class _FolderModels implements ModelStore {
 
   @override
   bool canHold(LocalModel model) =>
-      model.native == null || !_onPhone && nativeLibrary('crispasr') != null;
+      FolderLibrary.canRun(model) && (model.native == null || !_onPhone);
 
   static final _onPhone = Platform.isAndroid || Platform.isIOS;
 
@@ -102,6 +103,10 @@ class _FolderModels implements ModelStore {
     onProgress: onProgress,
     cancel: cancel,
   );
+
+  @override
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) =>
+      _library.mark(model, texts, workers: _onPhone ? 2 : Platform.numberOfProcessors ~/ 2);
 
   @override
   Future<Uint8List> link(

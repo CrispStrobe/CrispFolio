@@ -57,6 +57,12 @@ void main() {
     expect(ids(_info('de'), AidKind.dictionary), containsAll(['wikt-de', 'odenet']));
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
     expect(ids(_info('fa'), AidKind.dictionary), ['wikt-fa']);
+    expect(ids(_info('ar'), AidKind.points), ['vandyck', 'marks-arabic']);
+    // The model for modern Hebrew makes the Bible worse.
+    expect(ids(_info('hbo'), AidKind.points), ['wlc', 'marks-older-hebrew']);
+    expect(ids(_info('he'), AidKind.points), ['mishnah', 'marks-older-hebrew', 'marks-hebrew']);
+    expect(ids(_info('grc'), AidKind.points), ['sblgnt', 'marks-greek']);
+    expect(ids(_info('la'), AidKind.points), isEmpty);
     expect(servesLanguage('grc', 'la'), isFalse);
   });
 

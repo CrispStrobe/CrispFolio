@@ -57,6 +57,12 @@ Completed plan items and lanes, newest first.
   without a tap, by the model for Greek and Latin if it is there; the models are finished files of
   116 and 272 MB, no longer downloads of 543 and 1,116 MB that are converted on the device; CrispEmbed
   does the work where its library knows single words (newer than 0.17.21), over four times as fast.
+- **FD-3 and FD-6, Models for points and accents**: `folio get marks-arabic`, `marks-hebrew`,
+  `marks-older-hebrew` and `marks-greek`, the last two trained by us in CrispEmbed. They read the
+  words that the texts leave in doubt, in `marks`, `add-marks` and the app, with the native library
+  or in Dart, also in browsers. Of the words of the Bible, 76.2 % are right instead of 71.8 %; of
+  works by four Greek authors that were not learnt from, 96.9 % instead of 84.8 %. `mishnah` is a pointed
+  Mishnah to learn from. Results are in [DESIGN.md](DESIGN.md#points-and-accents).
 - **Big texts need less memory**: the tables of `wlc` and `bsb` are read line by line from their
   bytes (`Loader.lines`), and the builder of packs keeps equal values once (`SharedStrings`). The
   Hebrew Bible needs at most 668 MB in a browser, before 1,639, and 347 MB on a computer, before

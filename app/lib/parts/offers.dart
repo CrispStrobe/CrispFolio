@@ -270,6 +270,12 @@ class _AidTile extends StatelessWidget {
   final void Function(String id)? onBeside;
   final VoidCallback? onTranslate;
 
+  /// Whether a model came after the points were added.
+  bool _modelCouldHelp(Shelf shelf) {
+    final model = markModelFor(shelf, pack.info.language);
+    return model != null && isMarkedWithout(pack.info, model);
+  }
+
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), theme = Theme.of(context).textTheme;
@@ -358,7 +364,8 @@ class _AidTile extends StatelessWidget {
           tr('{0}: the names are marked now', [pack.info.shownTitle]),
         ),
       ),
-      AidKind.points when hasAddedMarks(pack.info) => (
+      AidKind.points when model != null => (name, null, null),
+      AidKind.points when hasAddedMarks(pack.info) && !_modelCouldHelp(shelf) => (
         tr('Points and accents were added to this text by a program'),
         null,
         null,

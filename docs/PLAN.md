@@ -57,12 +57,15 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     letters that stay as they are, and each says where it comes from. Models and measurements are in
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
-    - **FD-3, with models** (after `DIA-02` and `DIA-03`): Ichkil for Arabic and Nakdimon for modern
-      Hebrew, through CrispEmbed on computers and Android. The same GGUF files in Dart for browsers,
-      with the same results. Words that FD-1 knows for certain stay as they are.
-    - **FD-6, our own models** (after `DIA-04` to `DIA-06`): Biblical and rabbinic Hebrew and Greek.
-      The models that exist fail on the Bible: 58 % of the words right, where the texts we
-      have give 66 %.
+    - **FD-3 and FD-6, with models**: done but for two files, which have to be uploaded:
+      `older-hebrew-points-q8_0.gguf` to
+      [cstr/older-hebrew-points-GGUF](https://huggingface.co/cstr/older-hebrew-points-GGUF) and
+      `ancient-greek-accents-q8_0.gguf` to
+      [cstr/ancient-greek-accents-GGUF](https://huggingface.co/cstr/ancient-greek-accents-GGUF).
+      After that, their addresses in `markModels` name a commit instead of `main`. Not tried on a
+      real phone yet.
+    - **FD-7, fewer doubts without case endings**: readings that differ only there are still listed
+      apart, and the share of each is for the word with its ending. Together they would be surer.
 23. **Manuscript transcription (HTR)** for medieval codices such as `manuscripta.at` (Latin,
     Middle High and Early New High German, plus Ancient Greek, Hebrew, Arabic, Syriac and Persian).
     Default output is strictly diplomatic so the transcribed source is never normalised; abbreviation

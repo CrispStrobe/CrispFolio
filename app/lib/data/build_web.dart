@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:js_interop';
+import 'dart:math' show min;
 import 'dart:typed_data';
 
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
 
@@ -153,6 +155,39 @@ class _BrowserModels implements ModelStore {
 
   @override
   Future<Encoder> openEncoder(String id) async => _DeskEncoder(this, id);
+
+  @override
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) async {
+    // Reading the model takes as long as some hundred letters.
+    final letters = texts.fold(0, (n, t) => n + t.length);
+    final count = min(min((letters / 1000).ceil(), texts.length), spareWorkers);
+    final helpers = [for (var i = 1; i < count; i++) Desk(_storage)];
+    final desks = [_office, ...helpers];
+    try {
+      final answers = await Future.wait([
+        for (final (i, desk) in desks.indexed)
+          desk.run('mark', [
+            model.id.toJS,
+            for (var t = i; t < texts.length; t += desks.length) texts[t].toJS,
+          ]),
+      ]);
+      final parts = [
+        for (final a in answers) (jsonDecode((a as JSString).toDart) as List).cast<List<dynamic>>(),
+      ];
+      return [
+        for (var t = 0; t < texts.length; t++)
+          [
+            for (final [text, share]
+                in parts[t % desks.length][t ~/ desks.length].cast<List<dynamic>>())
+              Reading(text as String, (share as num).toDouble()),
+          ],
+      ];
+    } finally {
+      for (final h in helpers) {
+        h.close();
+      }
+    }
+  }
 
   @override
   Future<Uint8List> analyse(

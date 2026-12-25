@@ -134,6 +134,48 @@ Float32List multiply(Matrix matrix, Float32List bias, Float32List x, int n) {
   return out;
 }
 
+/// Lets [n] vectors look at each other with [heads] heads: each gets the mean of
+/// [v], weighted by how well its [q] fits the [k] of the others.
+Float32List attend(Kernel kernel, Float32List q, Float32List k, Float32List v, int n, int heads) {
+  // The kernel takes four numbers at a time: narrow heads are filled up with zeros.
+  final narrow = q.length ~/ n ~/ heads, width = (narrow + 3) & ~3, quads = width ~/ 4;
+  final row = heads * width, out = Float32List(n * row);
+  final q4 = quadsOf(_respace(q, narrow, width)), k4 = quadsOf(_respace(k, narrow, width));
+  final v4 = quadsOf(_respace(v, narrow, width)), o4 = quadsOf(out);
+  if (width == narrow && kernel.attend(q, k, v, n, heads, width, out)) return out;
+  final root = 1 / sqrt(narrow), weights = Float64List(n);
+  for (var h = 0; h < heads; h++) {
+    for (var i = 0; i < n; i++) {
+      final at = (i * row + h * width) ~/ 4;
+      var top = double.negativeInfinity;
+      for (var j = 0; j < n; j++) {
+        final w = weights[j] = dot(q4, at, k4, (j * row + h * width) ~/ 4, quads) * root;
+        if (w > top) top = w;
+      }
+      var sum = 0.0;
+      for (var j = 0; j < n; j++) {
+        sum += weights[j] = exp(weights[j] - top);
+      }
+      for (var j = 0; j < n; j++) {
+        addScaled(o4, at, v4, (j * row + h * width) ~/ 4, weights[j] / sum, quads);
+      }
+    }
+  }
+  return _respace(out, width, narrow);
+}
+
+/// Rows of [from] numbers become rows of [to] numbers.
+Float32List _respace(Float32List x, int from, int to) {
+  if (from == to) return x;
+  final rows = x.length ~/ from, out = Float32List(rows * to), both = min(from, to);
+  for (var r = 0; r < rows; r++) {
+    for (var j = 0; j < both; j++) {
+      out[r * to + j] = x[r * from + j];
+    }
+  }
+  return out;
+}
+
 const _steps = 512, _reach = 6;
 
 /// The Gaussian error linear unit, from a table between -6 and 6.

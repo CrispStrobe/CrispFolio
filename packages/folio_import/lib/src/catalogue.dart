@@ -10,6 +10,7 @@ import 'islamicate.dart';
 import 'lexicon.dart';
 import 'loader.dart';
 import 'report.dart';
+import 'sefaria.dart';
 import 'tatoeba.dart';
 import 'translations.dart';
 import 'ubs.dart';
@@ -88,6 +89,7 @@ final List<CatalogueEntry> catalogue = [
   _sblgnt,
   _nestle1904,
   _wlc,
+  _mishnah,
   _tatoebaEnDe,
   _whitakerLa,
   _lxxSwete,

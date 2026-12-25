@@ -70,8 +70,12 @@ class Loader {
 Uri raw(String path) =>
     Uri(scheme: 'https', host: 'raw.githubusercontent.com', pathSegments: path.split('/'));
 
-/// The file beside the web app that stands in for the source at [address].
-String mirrorName(Uri address) => '${address.pathSegments.last}${_isZip(address) ? '' : '.gz'}';
+/// The file beside the web app that stands in for the source at [address]. A
+/// fragment gives it a name if several sources have the same.
+String mirrorName(Uri address) {
+  final name = address.hasFragment ? address.fragment : address.pathSegments.last;
+  return '$name${_isZip(address) ? '' : '.gz'}';
+}
 
 bool _isZip(Uri address) => address.path.endsWith('.zip');
 

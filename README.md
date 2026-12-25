@@ -231,7 +231,23 @@ the installed texts that have them:
 ./folio add-marks <text>                                  # the whole text, stored beside it
 ./folio read <text> 1 --marks=yes                         # and shown; also with interlinear, export
 ./folio marks --accents=yes 'בראשית ברא אלהים את השמים'   # with the accents of the Codex
+./folio marks --case-endings=no 'ذهب الرجل إلى السوق'  # Arabic without the vowels at the ends of words
+./folio export <text> --marks=yes --out=marked.docx       # into a file, after add-marks
 ```
+
+A model marks words that the texts do not know for sure. The native library of CrispEmbed makes it
+faster (see [below](#faster-with-native-libraries)):
+
+```sh
+./folio get marks-arabic         # Ichkil, for Arabic
+./folio get marks-hebrew         # Nakdimon, for modern Hebrew
+./folio get marks-older-hebrew   # our own, for the Bible and the Mishnah
+./folio get marks-greek          # our own, for Ancient Greek
+```
+
+If both models for Hebrew are installed, that for older Hebrew is used. For a modern text, add
+`--model=marks-hebrew`. `./folio get mishnah` installs a pointed Mishnah, which helps with all
+rabbinic Hebrew.
 
 The letters and the marks that are there stay as they are. A known quotation takes the marks of
 the edition, and the answer names the place. Doubtful words are listed with their
@@ -252,8 +268,8 @@ others or see your keys.
 `$CRISPASR_LIBRARY` and `$CRISPEMBED_LIBRARY` may name the libraries of
 [CrispASR](https://github.com/CrispStrobe/CrispASR) and
 [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed). They are needed only for MADLAD, and
-speed up the search by meaning. `native/build.sh linux`, `macos` or `android` builds them into
-the app, before `flutter build`. In browsers a small WebAssembly module does the arithmetic.
+speed up the search by meaning and the models that add marks. `native/build.sh linux`, `macos` or
+`android` builds them into the app, before `flutter build`. In browsers a small WebAssembly module does the arithmetic.
 
 ## Packages
 
@@ -261,7 +277,7 @@ the app, before `flutter build`. In browsers a small WebAssembly module does the
 |---|---|
 | `folio_core` | Packs, references, folding, search, quotation check, linking of translations, parallels, statistics. No dependencies, no `dart:io`. |
 | `folio_import` | Importers, the catalogue of sources, and the index of the collections. |
-| `folio_translate` | Engines for translation, for the search by meaning and for the analysis of Hebrew. |
+| `folio_translate` | Engines for translation, for the search by meaning, for the analysis of Hebrew and for adding marks. |
 | `folio_analysis` | Lemmas, word classes, forms and syntax with spaCy pipelines, transformers included. |
 | `folio_tools` | One registry of commands for the command line, MCP and the app; services, corpora, export. |
 | `app` | The Flutter app. Outside the pub workspace, so that the packages need no Flutter. |

@@ -1,4 +1,3 @@
-import 'dart:math';
 import 'dart:typed_data';
 
 import 'gguf.dart';
@@ -97,51 +96,11 @@ class BertEncoder {
     x = _first(x, n);
     for (final layer in _layers) {
       yield null;
-      final seen = _attend(layer.q(x, n), layer.k(x, n), layer.v(x, n), n);
+      final seen = attend(kernel, layer.q(x, n), layer.k(x, n), layer.v(x, n), n, _heads);
       x = layer.attended.add(x, layer.o(seen, n), n);
       final fed = feed(kernel, layer.up, layer.down, Activation.gelu, x, n);
       x = layer.forwarded.add(x, fed, n);
     }
     yield x;
-  }
-
-  Float32List _attend(Float32List q, Float32List k, Float32List v, int n) {
-    // The kernel takes four numbers at a time: narrow heads are filled up with zeros.
-    final narrow = size ~/ _heads, width = (narrow + 3) & ~3, quads = width ~/ 4;
-    final row = _heads * width, out = Float32List(n * row);
-    final q4 = quadsOf(_respace(q, narrow, width)), k4 = quadsOf(_respace(k, narrow, width));
-    final v4 = quadsOf(_respace(v, narrow, width)), o4 = quadsOf(out);
-    if (width == narrow && kernel.attend(q, k, v, n, _heads, width, out)) return out;
-    final root = 1 / sqrt(narrow), weights = Float64List(n);
-    for (var h = 0; h < _heads; h++) {
-      for (var i = 0; i < n; i++) {
-        final at = (i * row + h * width) ~/ 4;
-        var top = double.negativeInfinity;
-        for (var j = 0; j < n; j++) {
-          final w = weights[j] = dot(q4, at, k4, (j * row + h * width) ~/ 4, quads) * root;
-          if (w > top) top = w;
-        }
-        var sum = 0.0;
-        for (var j = 0; j < n; j++) {
-          sum += weights[j] = exp(weights[j] - top);
-        }
-        for (var j = 0; j < n; j++) {
-          addScaled(o4, at, v4, (j * row + h * width) ~/ 4, weights[j] / sum, quads);
-        }
-      }
-    }
-    return _respace(out, width, narrow);
-  }
-
-  /// Rows of [from] numbers become rows of [to] numbers.
-  static Float32List _respace(Float32List x, int from, int to) {
-    if (from == to) return x;
-    final rows = x.length ~/ from, out = Float32List(rows * to), both = min(from, to);
-    for (var r = 0; r < rows; r++) {
-      for (var j = 0; j < both; j++) {
-        out[r * to + j] = x[r * from + j];
-      }
-    }
-    return out;
   }
 }

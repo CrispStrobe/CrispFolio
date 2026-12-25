@@ -13,6 +13,7 @@ import 'cancel.dart';
 import 'download.dart';
 import 'library.dart';
 import 'link_models.dart';
+import 'marks.dart';
 import 'meaning.dart';
 import 'models.dart';
 import 'services.dart';
@@ -26,6 +27,7 @@ class FolderLibrary
         ModelLibrary,
         MeaningLibrary,
         LinkingLibrary,
+        MarkingLibrary,
         ServiceLibrary,
         Listener,
         Closeable {
@@ -184,9 +186,11 @@ class FolderLibrary
   @override
   Set<String> get installedModels => {
     for (final m in allModels)
-      if (modelFile(m.id).existsSync() && (m.native == null || nativeLibrary('crispasr') != null))
-        m.id,
+      if (modelFile(m.id).existsSync() && canRun(m)) m.id,
   };
+
+  /// Whether the native library that [model] needs, if any, is here.
+  static bool canRun(LocalModel model) => model.native == null || nativeLibrary('crispasr') != null;
 
   @override
   Future<Uint8List> analyse(Uint8List text, AnalysisModel model, {CancellationToken? cancel}) =>
@@ -253,6 +257,16 @@ class FolderLibrary
       return matcher.judge(pairs);
     }
     return matchWords(path, pairs, workers: processors.clamp(1, 4));
+  }
+
+  @override
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts, {int? workers}) {
+    final path = modelFile(model.id).path;
+    if (nativeLibrary('crispembed') case final library? when NativeMarker.isIn(library)) {
+      return NativeMarker(library, path).mark(texts);
+    }
+    final most = workers ?? Platform.numberOfProcessors - 1;
+    return markTexts(path, texts, workers: most.clamp(1, 6));
   }
 
   File _directions(String text, String model) {

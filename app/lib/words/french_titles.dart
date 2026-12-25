@@ -113,6 +113,10 @@ const frenchTitles = {
   'Smith and Van Dyck': 'Smith et Van Dyck',
   'Tanzil, simple text with vowel signs': 'Tanzil, texte simple avec voyelles',
 
+  'Mishnah': 'Mishna',
+  "after the Kaufmann manuscript, with vowel points, edited by Dan Be'eri":
+      'd’après le manuscrit Kaufmann, avec points-voyelles, édité par Dan Be’eri',
+
   // Lists of word forms
   'Latin word forms': 'Formes fléchies du latin',
   'Greek word forms': 'Formes fléchies du grec',

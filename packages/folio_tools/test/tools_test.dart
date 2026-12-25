@@ -104,6 +104,80 @@ void main() {
     await expectLater(run('marks', {'text': 'gnt', 'ref': 'JHN.1.1'}), says('folio get sblgnt'));
   });
 
+  test('an installed model marks what no text knows, and is named', () async {
+    final library = _LibraryWithMarks([]);
+    Future<Json> marks(Json a) => commands.firstWhere((c) => c.name == 'marks').call(library, a);
+    final marked = await marks({'words': 'كتب, ولد'});
+    final passage = (marked['passages'] as List).single as Json;
+    expect(passage['text'], 'كَتب, وَلد');
+    expect(
+      [for (final w in passage['words'] as List) (w as Json)['marks']],
+      ['modelled', 'modelled'],
+    );
+    expect(showMarks(marked), allOf(contains('By Ichkil 0.3.0'), contains('كَتب (80 %)')));
+    expect(showMarks(marked), isNot(contains('Learnt from')));
+    // Only for the language it was made for, and only if it is wanted.
+    await expectLater(marks({'words': 'كتب', 'model': 'no'}), throwsA(isA<UserError>()));
+    await expectLater(marks({'words': 'λογος'}), throwsA(isA<UserError>()));
+    // Rabbinic texts have the code of modern Hebrew.
+    expect(showMarks(await marks({'words': 'ברא'})), contains('By Older Hebrew points'));
+    await expectLater(
+      marks({'words': 'ברא', 'model': 'marks-hebrew'}),
+      throwsA(isA<UserError>().having((e) => '$e', 'text', contains('folio get marks-hebrew'))),
+    );
+    await expectLater(
+      marks({'words': 'ברא', 'model': 'marks-arabic'}),
+      throwsA(isA<UserError>().having((e) => '$e', 'text', contains('marks-older-hebrew'))),
+    );
+  });
+
+  test('a model reads the doubtful words of a whole text', () async {
+    PackInfo info(String id) => PackInfo(
+      id: id,
+      title: 'Title of $id',
+      language: 'ar',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution: 'By $id',
+      source: 'none',
+      references: 'plain',
+    );
+    Pack text(String id, String words) {
+      final builder = PackBuilder(info(id))..passage('1');
+      for (final w in words.split(' ')) {
+        builder.token(w, after: w == 'وَ' || w == 'و' ? '' : ' ');
+      }
+      return Pack.open(builder.build());
+    }
+
+    final library = _LibraryWithMarks([
+      text('source', 'قَرَأَ كِتَابُ مَنْ كِتَابِ فِي كِتَابُ لَا وَ كَتَبَ'),
+      text('bare', 'كتاب و كتب كتابِ ولد'),
+    ]);
+    Future<Json> call(String name, Json a) =>
+        commands.firstWhere((c) => c.name == name).call(library, a);
+    Future<String> read() async =>
+        ((((await call('read', {'text': 'bare', 'ref': '1', 'marks': 'yes'}))['passages'] as List)
+                    .single
+                as Json)['marked']
+            as String);
+
+    final alone = await call('add-marks', {'text': 'bare', 'model': 'no'});
+    expect(alone['by_model'], isNull);
+    var pack = await library.open('bare');
+    expect(isMarkedWithout(pack.info, markModels.first), isTrue);
+    expect(await read(), 'كِتَابُ وَكَتَبَ كِتَابِ ولد');
+    expect(AddedMarks.of(pack, 0)!.others, hasLength(1));
+
+    final done = await call('add-marks', {'text': 'bare'});
+    expect(done['by_model'], greaterThan(0));
+    pack = await library.open('bare');
+    expect(isMarkedWithout(pack.info, markModels.first), isFalse);
+    expect(shownWord(pack, 4), 'وَلد');
+    expect(AddedMarks.of(pack, 4)!.byModel, isTrue);
+    expect(AddedMarks.of(pack, 4)!.share, 0.8);
+    expect(pack.searchLayers, allOf(contains('marked'), isNot(contains('marks'))));
+  });
+
   test('marks are added to a whole text and stay apart from it', () async {
     PackInfo own(String id, String language) => PackInfo(
       id: id,
@@ -1265,6 +1339,23 @@ class _SlowThoughts extends _Thoughts {
       yield* super.encode([t]);
     }
   }
+}
+
+/// Has a model that puts a fatha on the first letter of each word.
+class _LibraryWithMarks extends MemoryLibrary implements MarkingLibrary {
+  _LibraryWithMarks(super.packs);
+
+  @override
+  Set<String> get installedModels => {'marks-arabic', 'marks-older-hebrew'};
+
+  @override
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) async => [
+    for (final t in texts)
+      [
+        for (final m in wordPattern.allMatches(t))
+          Reading('${m[0]![0]}\u064E${m[0]!.substring(1)}', 0.8),
+      ],
+  ];
 }
 
 /// Has a model that links the first words with the last.

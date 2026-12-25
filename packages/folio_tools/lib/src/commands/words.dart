@@ -11,6 +11,23 @@ Future<Json> _word(Library library, Json a) async {
   return {'source': _source(pack.info), 'words': words};
 }
 
+/// The model that [id] names, if it is not just yes or no.
+MarkModel? _markModel(Library library, String language, String id) {
+  if (id == 'no') return null;
+  if (id == 'yes') return markModelFor(library, language);
+  final models = markModelsFor(language);
+  final model = models.where((m) => m.id == id).firstOrNull;
+  if (model == null) {
+    throw UserError(
+      'Unknown value "$id" for model: use ${['yes', 'no', for (final m in models) m.id].join(', ')}',
+    );
+  }
+  if (library is! MarkingLibrary || !library.installedModels.contains(id)) {
+    throw UserError('The model "$id" is not installed. Get it with: folio get $id');
+  }
+  return model;
+}
+
 Future<Json> _marks(Library library, Json a) async {
   final given = a['words'] as String?, id = a['text'] as String?, ref = a['ref'] as String?;
   if ((given == null) == (id == null) || (id == null) != (ref == null)) {
@@ -33,13 +50,22 @@ Future<Json> _marks(Library library, Json a) async {
   final caseEndings = _wantsCaseEndings(a);
   final stripCase = !caseEndings && hasCaseEndings(language);
   String formatWord(String text) => stripCase ? withoutArabicCaseEndings(text) : text;
+  final model = _markModel(library, language, a['model'] as String);
+  final read = model == null
+      ? const <List<Reading>>[]
+      : await (library as MarkingLibrary).mark(model, parts);
   final wanted = markSources(
     library,
     language,
     from: (a['from'] as String?)?.split(',').map((s) => s.trim()).toList(),
     but: id,
   );
-  final (marker, sources, left) = await markerFor(library, language, wanted);
+  final (marker, sources, left) = await markerFor(
+    library,
+    language,
+    wanted,
+    optional: model != null && a['from'] == null,
+  );
   final editions = [for (final s in wanted) await library.open(s)];
   return {
     'language': language,
@@ -48,7 +74,14 @@ Future<Json> _marks(Library library, Json a) async {
       for (final (i, part) in parts.indexed)
         () {
           final quoted = quotedIn(editions, part);
-          final words = marker.restore(part, quoted: quoted, accents: accents == 'yes');
+          final words = marker.restore(
+            part,
+            quoted: quoted,
+            accents: accents == 'yes',
+            model: model == null ? const [] : read[i],
+            sure: sureShare,
+            surer: model?.surer ?? false,
+          );
           return {
             'ref': ?(pack == null ? null : pack.refs[found[i]]),
             'text': words.map((w) => formatWord(w.text)).join(),
@@ -59,7 +92,7 @@ Future<Json> _marks(Library library, Json a) async {
                     'text': formatWord(w.text),
                     'marks': marking.name,
                     if (w.quoted case final q?) 'edition': quoted.indexOf(q),
-                    if (marking == Marking.added) ...{
+                    if (w.readings.isNotEmpty) ...{
                       'share': (w.share * 1000).round() / 1000,
                       if (w.share < sureShare) 'doubtful': true,
                       if (w.readings.length > 1 && w.readings[1].share >= 0.005)
@@ -91,6 +124,8 @@ Future<Json> _marks(Library library, Json a) async {
     'learnt_from': [for (final s in sources) _source(s)],
     'learnt_words': marker.words,
     if (left > 0) 'texts_not_used': left,
+    if (model != null)
+      'model': {'title': model.title, 'credit': model.credit, 'licence': model.licence},
     'note': 'Where no edition is named, a program chose the marks.',
   };
 }
@@ -110,7 +145,10 @@ Future<Json> _addMarks(Library library, Json a) async {
     from: (a['from'] as String?)?.split(',').map((s) => s.trim()).toList(),
     but: info.id,
   );
-  final bytes = addMarks(pack, [for (final s in sources) await library.open(s)]);
+  final model = _markModel(library, info.language, a['model'] as String);
+  final bytes = addMarks(pack, [
+    for (final s in sources) await library.open(s),
+  ], model: model == null ? null : await readByModel(library as MarkingLibrary, model, pack));
   await library.store(bytes);
   final marked = Pack.open(bytes);
   final all = [for (var t = 0; t < marked.tokenCount; t++) ?AddedMarks.of(marked, t)];
@@ -122,6 +160,7 @@ Future<Json> _addMarks(Library library, Json a) async {
     'chosen': count((m) => m.share != null),
     'doubtful': count((m) => m.doubtful),
     'unknown': count((m) => m.unknown),
+    'by_model': ?(model == null ? null : count((m) => m.byModel)),
     'learnt_from': sources,
   };
 }
@@ -156,11 +195,21 @@ String showMarks(Json r) {
   if (r['more'] != null) out.add('… ${r['more']} more');
   final sources = _list(r, 'learnt_from');
   out.add(
-    '${r['note']} Learnt from ${r['learnt_words']} words: '
-    '${[for (final s in sources.take(8)) '${s['title']} (${s['licence']})'].join(', ')}'
-    '${sources.length > 8 ? ' and ${sources.length - 8} more' : ''}.'
-    '${r['texts_not_used'] == null ? '' : ' ${r['texts_not_used']} more texts were not needed.'}',
+    sources.isEmpty
+        ? '${r['note']}'
+        : '${r['note']} Learnt from ${r['learnt_words']} words: '
+              '${[for (final s in sources.take(8)) '${s['title']} (${s['licence']})'].join(', ')}'
+              '${sources.length > 8 ? ' and ${sources.length - 8} more' : ''}.'
+              '${r['texts_not_used'] == null ? '' : ' ${r['texts_not_used']} more texts were not needed.'}',
   );
+  final byModel = {
+    for (final p in _list(r, 'passages'))
+      for (final w in _list(p, 'words'))
+        if (w['marks'] == Marking.modelled.name) w['text'],
+  };
+  if (byModel.isNotEmpty) {
+    out.add('By ${(r['model']! as Json)['credit']}: ${byModel.join(', ')}');
+  }
   if (r['source'] != null) out.add(_credit(r));
   out.addAll({
     for (final p in _list(r, 'passages'))

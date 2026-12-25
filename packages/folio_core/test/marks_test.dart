@@ -26,6 +26,25 @@ void main() {
     expect(withoutMarks(marked, 'hbo'), bare);
   });
 
+  test('a model marks only the words without a sure reading', () {
+    final model = [Reading('בָּרָא', 0.5), Reading('דְּבַר', 0.95), Reading('חָדָשׁ', 0.8)];
+    final words = hebrew.restore('ברא דבר חדש', model: model).where((w) => w.marking != null);
+    expect([for (final w in words) w.marking], [Marking.added, Marking.modelled, Marking.modelled]);
+    expect(words.elementAt(1).text, 'דְּבַר');
+    expect([for (final r in words.elementAt(1).readings) r.text], contains(compose('דָּבָר')));
+    expect(words.last.share, 0.8);
+    final same = hebrew.restore('דבר', model: [Reading('דָּבָר', 0.6)]).single;
+    expect(same.readings, hasLength(2), reason: 'each reading is named once');
+    expect(() => hebrew.restore('ברא', model: model), throwsArgumentError);
+    final arabic = Marker('ar')..learn('الْرَّجُلُ الْرَّجُلِ');
+    final read = arabic.restore('الرجل', model: [Reading('الرَّجُلُ', 0.6)]).single;
+    expect([for (final r in read.readings) r.text], ['الرَّجُلُ', 'الْرَّجُلِ']);
+    final less = [Reading('דְּבַר', 0.3)];
+    expect(hebrew.restore('דבר', model: less).single.text, 'דְּבַר');
+    expect(hebrew.restore('דבר', model: less, surer: true).single.marking, Marking.added);
+    expect(hebrew.restore('חדש', model: [model.last], surer: true).single.text, 'חָדָשׁ');
+  });
+
   test('the words before and after decide between readings', () {
     expect(join(hebrew.restore('דבר טוב')), compose('דָּבָר טוֹב'));
     expect(join(hebrew.restore('דבר כבד')), compose('דֶּבֶר כָּבֵד'));
@@ -110,6 +129,22 @@ void main() {
     expect(marker.restore('לום').single.marking, Marking.unknown);
   });
 
+  test('an Arabic word that was seen only with or without a prefix gets its marks', () {
+    final marker = taught('ar', [
+      'بَيْتُ وَبَيْتُ',
+      'قَلَمُ وَقَلَمُ',
+      'كِلَابُ وَكِلَابُ',
+      'كِتَابُ',
+      'وَرَجُلُ',
+    ]);
+    final book = marker.restore('وكتاب').single;
+    expect(book.text, 'وَكِتَابُ');
+    expect(book.marking, Marking.added);
+    expect(book.share, lessThan(0.9), reason: 'always doubtful');
+    expect(marker.restore('رجل').single.text, 'رَجُلُ');
+    expect(marker.restore('وشمس').single.marking, Marking.unknown);
+  });
+
   test('texts without marks teach nothing', () {
     final marker = Marker('ar');
     expect(marker.learn('في البدء كان الكلمة'), isFalse);
@@ -155,6 +190,13 @@ void main() {
     // Not before an enclitic, and not in a question word.
     expect(join(greek.restore('θεον τις')).split(' ').first, 'θεόν');
     expect(join(greek.restore('τι λεγει')), 'τί λέγει');
+    // So are those that a model writes.
+    List<String> read(String text, List<String> words) => [
+      for (final w in greek.restore(text, model: [for (final m in words) Reading(m, 0.8)]))
+        if (w.marking != null) w.text,
+    ];
+    expect(read('σοφος ανηρ', ['σοφός', 'ἀνήρ']), ['σοφὸς', 'ἀνήρ']);
+    expect(read('σοφος, ανηρ', ['σοφός', 'ἀνήρ']), ['σοφός', 'ἀνήρ']);
   });
 
   test('whatever the text, only marks are added', () {

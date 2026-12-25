@@ -32,7 +32,7 @@ if errorlevel 1 (
 )
 
 call :source_of CrispASR v0.8.61 "%CRISPASR_SOURCE%" ASR || exit /b 1
-call :source_of CrispEmbed v0.17.21 "%CRISPEMBED_SOURCE%" EMBED || exit /b 1
+call :source_of CrispEmbed 5e2a1e56655f3fc0b61ff0f415123cd36bc173d3 "%CRISPEMBED_SOURCE%" EMBED || exit /b 1
 
 set "RESULT=%APP%\windows\engines"
 if not exist "%RESULT%" mkdir "%RESULT%"
@@ -52,7 +52,12 @@ if not "%_given%"=="" (
 )
 set "_folder=%WORK%\source\%_name%-%_ver%"
 if not exist "%_folder%" (
-  git clone -q --depth 1 --branch "%_ver%" --recurse-submodules --shallow-submodules "https://github.com/CrispStrobe/%_name%.git" "%_folder%.part" || exit /b 1
+  if exist "%_folder%.part" rmdir /s /q "%_folder%.part"
+  REM A version or a commit
+  git init -q "%_folder%.part" || exit /b 1
+  git -C "%_folder%.part" fetch -q --depth 1 "https://github.com/CrispStrobe/%_name%.git" "%_ver%" || exit /b 1
+  git -C "%_folder%.part" checkout -q FETCH_HEAD || exit /b 1
+  git -C "%_folder%.part" submodule -q update --init --recursive --depth 1 || exit /b 1
   move "%_folder%.part" "%_folder%" >nul || exit /b 1
 )
 set "%_outvar%=%_folder%"

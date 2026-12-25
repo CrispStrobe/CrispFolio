@@ -15,12 +15,18 @@ platform=${1:?linux, android, macos, ios or windows}
 shift
 jobs=${JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)}
 
-source_of() { # name, version, given folder
+source_of() { # name, version or commit, given folder
   if [ -n "$3" ]; then echo "$3"; return; fi
   folder=$work/source/$1-$2
   if [ ! -d "$folder" ]; then
-    git clone -q --depth 1 --branch "$2" --recurse-submodules --shallow-submodules \
-      "https://github.com/CrispStrobe/$1.git" "$folder.part" >&2
+    rm -rf "$folder.part"
+    git init -q "$folder.part"
+    ( # A version or a commit
+      cd "$folder.part"
+      git fetch -q --depth 1 "https://github.com/CrispStrobe/$1.git" "$2"
+      git checkout -q FETCH_HEAD
+      git submodule -q update --init --recursive --depth 1
+    ) >&2
     mv "$folder.part" "$folder"
   fi
   echo "$folder"
@@ -58,7 +64,7 @@ both() {
 
 mkdir -p "$work"
 asr=$(source_of CrispASR v0.8.61 "${CRISPASR_SOURCE:-}")
-embed=$(source_of CrispEmbed v0.17.21 "${CRISPEMBED_SOURCE:-}")
+embed=$(source_of CrispEmbed 5e2a1e56655f3fc0b61ff0f415123cd36bc173d3 "${CRISPEMBED_SOURCE:-}")
 case $platform in
   linux) both linux "$app/linux/engines" ;;
   macos)
