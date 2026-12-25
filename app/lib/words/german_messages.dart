@@ -420,8 +420,7 @@ const germanMessages = {
   'Plato row is not an object': 'Platon-Zeile ist kein Objekt',
   'Plato row needs ref and text': 'Platon-Zeile braucht Abschnitt und Text',
   'Philosophy in translation': 'Philosophie in Übersetzung',
-  'Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche':
-      'Gemeinfreie Übersetzungen Platons ins Deutsche von Schleiermacher sowie von Aristoteles, Epiktet, Mark Aurel, Seneca, Lukrez, Descartes, Spinoza, Kant, Hume und Nietzsche',
+  'Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche': 'Gemeinfreie Übersetzungen Platons ins Deutsche von Schleiermacher sowie von Aristoteles, Epiktet, Mark Aurel, Seneca, Lukrez, Descartes, Spinoza, Kant, Hume und Nietzsche',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.
