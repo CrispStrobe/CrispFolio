@@ -140,6 +140,36 @@ void main() {
     expect(read(misread: 3, nune: 0), isNull, reason: 'few words show it');
   });
 
+  test('a good word is none that is misread, however often a volume has it', () {
+    String? read(String word, int times) => Misreadings(
+      language: 'la',
+      reference: {
+        'papa': 50, 'papæ': 40, 'quum': 3, 'quam': 30000, 'cepit': 6, 'cœpit': 90, //
+        'suum': 6000,
+        'ævum': 80,
+        'villam': 900,
+        'quæ': 60000,
+        'terræ': 5000,
+        'animæ': 4000,
+        'vitæ': 5000,
+      },
+      text: {
+        word: times,
+        'papæ': 20, 'quam': 300, 'cœpit': 10, 'suum': 60, 'ævum': 2, //
+        'quæ': 300, 'qua': 300, 'terræ': 25, 'terra': 25, 'animæ': 20, 'anima': 20,
+        'villelmi': 4000, 'terre': 25, 'vite': 25,
+      },
+    ).printed(word);
+    expect(read('papa', 600), isNull);
+    expect(read('quum', 60), isNull);
+    expect(read('cepit', 60), isNull);
+    expect(read('willelmi', 2), isNull);
+    expect(read('witæ', 2), 'vitæ');
+    expect(read('svum', 20), 'suum');
+    expect(read('SVUM', 20), 'SUUM');
+    expect(read('SVVM', 20), isNull, reason: 'capitals are printed so');
+  });
+
   test('a program that does not know æ', () {
     final by = text('latin', [
       for (var i = 0; i < 60; i++) 'Quae res haec est, suae vitae et animae hoc.',
