@@ -114,3 +114,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     simultaneous three-column translation comparison (pairwise side-by-side works), one row per
     speaker turn (currently grouped by Stephanus section), and exact section alignment for
     Schleiermacher (currently volume-level OCR without Stephanus alignment).
+24. **Aristotle in Greek, English and German**: the `aristotle` collection mirrors 47 Greek works
+    from The Aristotle Reader (CC0), 43 English translations (public domain or Perseus CC BY-SA
+    4.0), and three German Project Gutenberg translations (Rolfes, Gudemann), aligned per Bekker
+    column with line-milestone annotations. Still open: English for Categories, De
+    Interpretatione, Posterior Analytics and De Anima (only non-worldwide/unsafe primaries or
+    secondary overlays so far), more German translations (IA OCR and further PD editions),
+    paragraph-level English/German projections inside columns, and full Aristotle citation
+    patterns for all works.

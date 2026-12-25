@@ -54,6 +54,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `glaux` | GLAUx, alekkeersmaekers/glaux | 1,241 | CC BY-SA 4.0; some CC BY-NC-SA 4.0 | Lemma, form and syntax, mostly by a program. The Septuagint is part of it. Each text also has the terms of its source: those with ND or GPL terms, and those taken from the NA text or OpenEdition, are left out |
 | `philosophy-translations` | Project Gutenberg and Internet Archive OCR | 27 works | Public domain | 21 PG e-texts (Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume, Nietzsche; PG License retained verbatim) plus Schleiermacher’s six-volume German Plato from public-domain Internet Archive OCR (not proofread, volume-level works without Stephanus alignment); snapshot `tool/philosophy_works.json`, mirrored under `authors/<author>/works/<work>/<source>/` |
 | `plato` | The Plato Reader, `johnhboyer-sys/plato-reader` at `2042e5abe12b1db32bdecd5747a51032e20e5dd3` | 36 Greek, 36 primary English and 12 Jowett variants (84) | Greek CC0 1.0; English and aligned Jowett rows CC BY-SA 4.0 | Burnet’s Greek from the team’s CC0 release, with public-domain Loeb translations (Fowler, Lamb, Bury, Shorey) via Perseus TEI and Jowett 1892 for twelve works. Rows follow Stephanus sections (`17a`) and carry the printed speaker sigla; only text rows are mirrored, not the reader’s web app, morphology or LSJ data. Greek works are store-safe; the translations are download-only and omitted from store builds. For word analysis, add the matching GLAUx work as an aid |
+| `aristotle` | The Aristotle Reader, `johnhboyer-sys/aristotle-reader` at `82e392f93282ac0c16764129d475db1fe89d284c`, plus Project Gutenberg | 47 works, 93 variants (47 Greek, 43 English, 3 German) | Greek CC0 1.0; English public domain or CC BY-SA 4.0; German public domain | Greek from the Reader’s line corpus (including Porphyry’s Isagoge); English facing translations are from the Reader where worldwide PD clearance was verified (or Perseus TEI CC BY-SA 4.0 for Metaphysics, Politics and other Perseus-based primaries); German Project Gutenberg translations by Rolfes (Topik, Erste Analytik) and Gudemann (Poetik). One JSON row per Bekker column (or synthetic chapter column), with milestone annotations for canonical Bekker lines (`1094a1`, …). Categories, De Interpretatione, Posterior Analytics and De Anima are Greek-only for now. English rows are download-only and omitted from store builds; Greek and German are store-safe. Snapshot `tool/aristotle_works.json` |
 | `diorisis` | The Diorisis Ancient Greek Corpus, figshare 6187256 | 820 | CC BY-SA 3.0 | 10.2 million words, converted from Beta Code. The page says CC BY 4.0, but every file says CC BY-SA 3.0 US, so that is what we name. Where the program could not decide, all analyses are kept. Figshare refuses web pages, so not in the web app |
 | `patrologia-graeca` | Calfa and GREgORI, Zenodo 19915273 | 28 | CC BY 4.0 | Recognised and analysed by a program. Cited by page and line of the scan, not by Migne's columns |
 | `patrologia-graeca-migne` | Internet Archive `pub_patrologia-graeca` (157 volumes), other public-domain Internet Archive copies for volumes 41–44, and clement315’s Greek text for 99 volumes (102 parts) at commit `7f6462d` | 164 works, covering all 161 volumes | Public domain; clement315 texts CC BY 4.0 | Complete Migne Series Graeca. clement315’s Greek-only text is used where available; the rest is raw Internet Archive OCR (microfilm and scans). Volumes 41–44 are from Google-digitised public-domain copies. OCR is not proofread |
@@ -256,13 +257,33 @@ as a reading aid for word analysis (the Greek work IDs are `tlg0059.tlgNNN.plato
 finds `glaux.0059-NNN` automatically). The Greek texts are store-safe; the English and Jowett
 variants are download-only and omitted from store builds.
 
+### Aristotle
+
+The `aristotle` collection follows [The Aristotle Reader](https://aristotle.johnhboyer.com) by
+John H. Boyer (code MIT, `johnhboyer-sys/aristotle-reader`, commit
+`82e392f93282ac0c16764129d475db1fe89d284c`), together with Project Gutenberg German
+translations. It contains 47 works (including Porphyry's *Isagoge*): the Greek line corpus
+released CC0 1.0; the Reader's primary English facing translations where worldwide public-domain
+clearance was verified; Perseus TEI English translations under CC BY-SA 4.0 for works whose
+Reader primary was not clearable (Metaphysics, Politics) or is the same Perseus translation
+(Nicomachean Ethics, Poetics, Rhetoric); and three Project Gutenberg German translations by
+Eugen Rolfes (*Topik*, *Lehre vom Schluss / Erste Analytik*) and Alfred Gudemann (*Über die
+Dichtkunst*). Rows are JSON objects with `ref`, `text` and optional `lines` (`{n, offset}`),
+one per Bekker column (for example `1094a`) or synthetic chapter column; `importAristotle`
+turns the line offsets into milestone annotations (`1094a1`, `1094a2`, …), so canonical line
+citations resolve to their column. German Project Gutenberg files are parsed at their printed
+Bekker marginalia and the raw e-texts are mirrored alongside the aligned JSON. Categories,
+De Interpretatione, Posterior Analytics and De Anima currently have Greek only; their Reader
+primaries were not cleared worldwide. Snapshot: `tool/aristotle_works.json`. Greek and German
+packs are store-safe; English packs are download-only and omitted from store builds.
+
 ### Cleared-source aggregation
 
 Per-item dates, evidence links, verdicts and source hashes are in `tool/hf_clearance.json`.
 `tool/aggregate_hf.py` verifies the hashes of the cleared sources and writes them into the
 catalog tree of [`cstr/crispfolio-sources`](https://huggingface.co/datasets/cstr/crispfolio-sources);
-`tool/build_hf_catalog.py` combines them with all other mirrored collections (1,738 files at
-`8e8c398`). The app exposes the Bonaventure and other
+`tool/build_hf_catalog.py` combines them with all other mirrored collections (1,831 files at
+`73595c6`). The app exposes the Bonaventure and other
 cleared texts through the `bonaventure` (24 works) and `public-domain` (15 works) collections, plus
 the separate `scta` collection (210 works; three of its files hold no text). Their readers use `importOcr`, which removes the known
 Archive.org/Google digitisation boilerplate while preserving the printed OCR text and its warnings. A build with `--dart-define=FOLIO_STORE_BUILD=true`

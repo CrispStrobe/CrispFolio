@@ -1,5 +1,6 @@
 // Made by tool/generate_works.py. Do not change by hand.
 
+import 'aristotle.g.dart' deferred as aristotle;
 import 'ben_yehuda.g.dart' deferred as ben_yehuda;
 import 'bonaventure.g.dart' deferred as bonaventure;
 import 'byzantine_nt.g.dart' deferred as byzantine_nt;
@@ -43,6 +44,9 @@ import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
   switch (collection) {
+    case 'aristotle':
+      await aristotle.loadLibrary();
+      return aristotle.rows;
     case 'plato':
       await plato.loadLibrary();
       return plato.rows;

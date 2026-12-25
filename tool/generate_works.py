@@ -837,6 +837,37 @@ PLATO_SHELVES = {
 PLATO_SHELF_OF = {wid: shelf for shelf, ids in PLATO_SHELVES.items() for wid in ids}
 
 
+ARISTOTLE_SHELVES = {
+    'Α · Logic and language (Organon)': ['Cat', 'Int', 'Isa', 'APr', 'APo', 'Top', 'SE'],
+    'Β · Nature, life and soul': [
+        'Phys', 'Cael', 'GC', 'Mete', 'DA', 'Sens', 'Mem', 'Somn', 'Insomn', 'DivSomn',
+        'Long', 'Juv', 'HA', 'PA', 'MA', 'IA', 'GA'],
+    'Γ · Metaphysics': ['Meta'],
+    'Δ · Ethics and politics': ['EN', 'EE', 'MM', 'VV', 'Pol', 'Oec', 'AthPol'],
+    'Ε · Rhetoric and poetics': ['Rhet', 'Poet'],
+    'Ϛ · Spurious and physical problems': [
+        'DM', 'Mech', 'Prob', 'Col', 'Phgn', 'Plant', 'MXG', 'Aud', 'Lin', 'Spir', 'Vent',
+        'Mirab', 'RhetAl'],
+}
+ARISTOTLE_SHELF_OF = {wid: shelf for shelf, ids in ARISTOTLE_SHELVES.items() for wid in ids}
+
+
+def aristotle():
+    data = json.loads(read(HERE + '/tool/aristotle_works.json'))
+    for w in data['works']:
+        shelf = ARISTOTLE_SHELF_OF.get(w['id'], '')
+        note = w.get('blurb') or ''
+        if w.get('authenticity'):
+            note = f"{w['authenticity'].capitalize()}. {note}".strip()
+        for v in w['variants'].values():
+            edition = v.get('edition') or ''
+            if v.get('translator') and v['translator'] not in edition:
+                edition = (edition + '; ' if edition else '') + v['translator']
+            yield row(f"{w['base_id']}.{v['pack_suffix']}", v['language'], v['bytes'], w['author'],
+                      w['title'], edition, v['file'], v['licence'], v['credit'],
+                      group=shelf, description=note)
+
+
 def plato():
     data = json.loads(read(HERE + '/tool/plato_works.json'))
     for w in data['works']:
@@ -866,6 +897,7 @@ def philosophy_translations():
 
 
 COLLECTIONS = {
+    'aristotle': aristotle,
     'plato': plato,
     'philosophy-translations': philosophy_translations,
     'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),

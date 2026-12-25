@@ -2,6 +2,7 @@
 library;
 
 export 'src/acai.dart';
+export 'src/aristotle.dart';
 export 'src/alto.dart';
 export 'src/biblical.dart';
 export 'src/ben_yehuda.dart';
