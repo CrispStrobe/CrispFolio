@@ -1045,6 +1045,60 @@ void main() {
     expect(showInterlinear(shown), contains('= Mensch sprach'));
   });
 
+  test('texts divided differently are matched with a model for meaning and known places', () async {
+    // Every third sentence is about light, which only the model sees in both.
+    String latin(int i) => i % 3 == 0 ? 'lux venit $i' : 'nox abit $i';
+    String german(int i) => i % 3 == 0 ? 'das Licht kam $i' : 'es wurde dunkel $i';
+    Pack text(String id, String language, Iterable<(String, String)> passages) {
+      final out = PackBuilder(info(id, language, 'plain'));
+      for (final (ref, words) in passages) {
+        out.passage(ref);
+        for (final w in words.split(' ')) {
+          out.token(w.replaceAll('.', ''), after: w.endsWith('.') ? '. ' : ' ');
+        }
+      }
+      return Pack.open(out.build());
+    }
+
+    final packs = [
+      text('la', 'la', [for (var i = 0; i < 40; i++) ('1.${i + 1}', '${latin(i)}.')]),
+      text('de', 'de', [
+        for (var p = 0; p < 8; p++)
+          ('s$p', [for (var i = 5 * p; i < 5 * p + 5; i++) '${german(i)}.'].join(' ')),
+      ]),
+    ];
+    final align = commands.singleWhere((c) => c.name == 'align');
+    Future<Json> call(MemoryLibrary shelf, [Json more = const {}]) =>
+        align(shelf, {'text': 'la', 'translation': 'de', 'model': 'none', ...more});
+
+    final shelf = _Thoughts(packs), done = await call(shelf);
+    expect(done['semantic'], startsWith('multilingual-e5-small'));
+    expect(shelf.asked, 80);
+    expect(shelf.last, startsWith('query: '));
+    expect(done['source_found'], greaterThan(90));
+    expect(done['translation'], 'de-as-la');
+    final made = await shelf.open('de-as-la');
+    expect(made.passageText(made.resolve('1.7').single).trim(), 'das Licht kam 6.');
+
+    final without = _Thoughts(packs);
+    expect(await call(without, {'semantic': 'none'}), isNot(contains('semantic')));
+    expect(without.asked, 0);
+    expect(await call(MemoryLibrary(packs)), isNot(contains('semantic')));
+    expect((await call(without, {'anchors': '1.6=s1, 1.31=s6'}))['anchors'], 2);
+
+    Matcher says(String text) =>
+        throwsA(isA<UserError>().having((e) => e.message, 'message', contains(text)));
+    await expectLater(call(shelf, {'anchors': '1.31=s6,1.6=s1'}), says('goes back'));
+    await expectLater(call(shelf, {'anchors': '9.9=s1'}), says('no "9.9" in la'));
+    await expectLater(call(shelf, {'anchors': 'some'}), says('pairs of places'));
+    await expectLater(call(shelf, {'semantic': 'meaning-large'}), says('folio get meaning-large'));
+    await expectLater(call(shelf, {'semantic': 'meaning-hebrew'}), says('languages'));
+    await expectLater(
+      align(shelf, {'text': 'la', 'translation': 'de-as-la', 'anchors': 'auto'}),
+      says('divided alike'),
+    );
+  });
+
   test('a model links the words better, if there is one for the languages', () async {
     Pack text(String id, String language, String verse) =>
         open(importVerseLines(verse, 'JHN 1:1', info(id, language, 'bible')));

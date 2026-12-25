@@ -43,6 +43,11 @@ Completed plan items and lanes, newest first.
   and bumped the CrispEmbed pin in `native/build.sh` and `native/build.bat` to `4757079d` (PR #352
   Medusa numpy fix, word-alignment registry entries, LightOnOCR-2 HF parity, and opt-in
   multi-threaded quantization).
+- **Translations find their place in a volume, and say how sure that is**: `folio align` finds a dialogue
+  in one of Schleiermacher's volumes, or the New Testament in a whole Bible, and leaves the rest out. A
+  model for the search by meaning helps where parts are missing (`--semantic`), known places too
+  (`--anchors`). `reliable` is now tried out on sentences that were not learnt from, and doubtful stretches
+  are named. Measured on Plato with hidden sections by `tool/alignment_benchmark.dart` (docs/DESIGN.md).
 - **Eriugena, Alcuin, Rabanus Maurus and Paschasius Radbertus in Latin, after Migne** (collection
   `migne-carolingian`): 74 works, 4 million words, with the columns of Migne and the pages of the editions of Froben
   and Sirmond. Packs for browsers in `cstr/crispfolio-sources`, with better ones of 17 works of the fathers. `importMigne` reads columns of
