@@ -779,5 +779,4 @@ const french = {
   'Word & phrase statistics': 'Statistiques de mots et d’expressions',
   'Collate with witness': 'Collationner avec un témoin',
   'Inline citations': 'Citations internes',
-  'Save as a file…': 'Enregistrer dans un fichier…',
 };

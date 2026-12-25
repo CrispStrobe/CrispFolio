@@ -585,10 +585,7 @@ class _ReaderState extends State<_Reader> {
     );
     final compared = controller.comparedIn(view);
     void openStatistics() => unawaited(
-      Navigator.push(
-        context,
-        MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack)),
-      ),
+      Navigator.push(context, MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
     );
     void openCitations() => unawaited(
       Navigator.push(
@@ -602,11 +599,8 @@ class _ReaderState extends State<_Reader> {
       Navigator.push(
         context,
         MaterialPageRoute<void>(
-          builder: (_) => CollationPage(
-            pack: _pack,
-            initialWitnessId: beside?.info.id,
-            onJump: _jump,
-          ),
+          builder: (_) =>
+              CollationPage(pack: _pack, initialWitnessId: beside?.info.id, onJump: _jump),
         ),
       ),
     );

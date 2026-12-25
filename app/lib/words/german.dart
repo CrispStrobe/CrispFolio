@@ -780,5 +780,4 @@ const german = {
   'Word & phrase statistics': 'Wort- & Phrasenstatistik',
   'Collate with witness': 'Mit Textzeuge kollationieren',
   'Inline citations': 'Binnenzitate',
-  'Save as a file…': 'Als Datei speichern…',
 };
