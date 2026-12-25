@@ -10,7 +10,7 @@ verified. Do not equate this GitHub registry with published HF holdings.
 
 ## Historical printed witnesses
 
-20 OCR files, 69,101,766 bytes, 14 author groupings. All item metadata explicitly
+21 OCR files, 73,793,833 bytes, 14 author groupings. All item metadata explicitly
 marks the source public domain (PDM 1.0; a status marker, not a contractual licence).
 The historical editions are independently out of copyright; no modern critical
 editions are included. The machine OCR is preserved verbatim, not converted into
@@ -40,6 +40,7 @@ not a verified mapping of every page; multiple editions remain separate witnesse
 | Peter Lombard | 1491 | [Sententiarum libri quattuor](https://archive.org/details/A336096) | 2,566,141 |
 | Meister Eckhart | 1857 | [Deutsche Mystiker II: Meister Eckhart (historical attributions)](https://archive.org/details/bub_gb_dgktAAAAYAAJ) | 2,121,352 |
 
+| Gregory of Rimini | 1503 | [Commentary on the Sentences, books I–II](https://archive.org/details/bub_gb_YKKRbthoHrAC) | 4,692,067 |
 
 By GW/ISTC policy, incunable identifications are copy-specific, not title-only;
 the five pre-1501 witnesses are Capreolus (1484), Palude (1493), Mayronis (1476),
@@ -58,6 +59,25 @@ dimensions, image URL, digest, credit and exact source manifest digest.
 The fragment is **not transcribed**; neither completeness nor authorial
 attribution is inferred from filenames. It is an HTR/proofreading priority.
 
+## Other acquired manuscript fragments
+
+All canvases of five additional Fragmentarium witnesses were acquired (15 images);
+with F-7nce this makes **18 images, 91,248,409 bytes**. These are actual
+digitizations, not text transcriptions or claims of modern-edition gaps.
+
+| Fragment | Attribution / subject | Canvas count | Image rights |
+|---|---|---:|---|
+| [F-u0ji](https://fragmentarium.ms/overview/F-u0ji) | Francis of Mayronis, Sentences | 2 | PDM |
+| [F-jdwh](https://fragmentarium.ms/overview/F-jdwh) | Anonymous, Sentences IV | 4 | PDM |
+| [F-boxn](https://fragmentarium.ms/overview/F-boxn) | Bonaventure, Sentences II | 5 | CC BY 4.0 |
+| [F-ylvg](https://fragmentarium.ms/overview/F-ylvg) | Bonaventure, Sentences II | 2 | PDM |
+| [F-4gqc](https://fragmentarium.ms/overview/F-4gqc) | Bonaventure, Sentences reconstruction | 2 | PDM |
+
+CC BY 4.0 images retain provider credit, source, rights URI and unchanged JPEG;
+commercial redistribution is permitted subject to attribution. No incomplete
+download is advertised as complete. F-ukx6 (Eckhart/uncertain mystical fragment)
+returned HTTP 503 twice; all eight canvases remain pending.
+
 ## Exclusions / source-network gaps
 
 - Two HAB Cusanus 1565 items (`drucke_413-theol-2f_01014-01031`,
@@ -65,8 +85,8 @@ attribution is inferred from filenames. It is an HTR/proofreading priority.
   of terms of use, not the Cusanus works. They are excluded even though the
   item-level IA record was marked PDM. Locate actual pages and individual image
   rights at HAB before HTR; do not ingest the modern notice.
-- Scotus 1530 `bub_gb_wfZC3BRo0agC` returned HTTP 500. Gregory of Rimini
-  `bub_gb_YKKRbthoHrAC` not yet validated. Retry separately.
+- Scotus 1530 `bub_gb_wfZC3BRo0agC` returned HTTP 500. Retry separately. Gregory of Rimini
+  `bub_gb_YKKRbthoHrAC` subsequently downloaded and verified.
 - Eckhart Pfeiffer 1857 title page confirms volume II; historical attributions
   including possibly spurious pieces must be reviewed against modern scholarship.
   Do not import a copyrighted modern critical edition.
@@ -82,8 +102,8 @@ attribution is inferred from filenames. It is an HTR/proofreading priority.
   verified model rights and actual held-out page CER/WER.
 - Prioritise unedited Sentences commentaries, quaestiones, summae, tractatus
   and mystical sermons; seek witness-specific folio ranges and distinguish
-  original-language text from translator/editor contributions. The 20 OCR
-  witnesses here are historical prints, not 20 newly edited medieval works.
+  original-language text from translator/editor contributions. The 21 OCR
+  witnesses here are historical prints, not 21 newly edited medieval works.
 
 ## Reproduce / publish
 

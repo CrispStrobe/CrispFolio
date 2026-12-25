@@ -12,6 +12,7 @@ import urllib.request
 REGISTRY = Path(__file__).with_name("medieval_text_sources.json")
 REPO = "cstr/crispfolio-sources"
 PDM = "https://creativecommons.org/publicdomain/mark/1.0"
+CC_BY = "https://creativecommons.org/licenses/by/4.0"
 TABLES = ("authors", "works", "sources", "variants")
 def canonical_rights(s):
     return s.replace("http://", "https://", 1).rstrip("/")
@@ -47,13 +48,13 @@ def validate_path(row):
     path = row["path"]
     if not re.fullmatch(r"[a-z0-9][a-z0-9/_-]*\.(txt|jpg)", path) or ".." in path:
         raise ValueError("invalid path")
-    if canonical_rights(row["rights_uri"]) != PDM:
+    if canonical_rights(row["rights_uri"]) not in ({PDM} if row.get("identifier") else {PDM, CC_BY}):
         raise ValueError("rights not cleared")
     if row.get("identifier"):
         expected = f'authors/{row["author"]}/works/{row["work"]}/{row["source"]}/{row["language"]}-ocr.txt'
         if path != expected:
             raise ValueError("path does not match metadata")
-    elif not path.startswith("digitizations/fragmentarium/f-7nce/"):
+    elif not re.fullmatch(r"digitizations/fragmentarium/f-[a-z0-9]{4}/[0-9]{5}\.jpg", path):
         raise ValueError("unexpected manuscript path")
 
 def acquire(row, output):
@@ -150,7 +151,7 @@ def publish(registry, output):
     add("manifest.jsonl", jsonl(manifest))
     add("audit/medieval_text_sources_2026-12-25.json", REGISTRY.read_bytes())
     if operations:
-        result=api.create_commit(REPO,operations=operations,commit_message="MED: historical OCR and Aldobrandinus manuscript witnesses",repo_type="dataset",revision="main",parent_commit=revision)
+        result=api.create_commit(REPO,operations=operations,commit_message="MED: historical OCR and manuscript fragment witnesses",repo_type="dataset",revision="main",parent_commit=revision)
         revision=result.oid
     for row in registry["texts"]+registry["images"]:
         verify_bytes(row,remote(row["path"],revision))

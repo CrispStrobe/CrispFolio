@@ -219,8 +219,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
         source-pack release manifest builder (`folio_core/src/source_pack.dart`); pinned `CrispEmbed`
         commit bumped to `c82798a5`.
       - **MED-05/06 acquisition batch 2026-12-25:** [MEDIEVAL_TEXTS.md](MEDIEVAL_TEXTS.md):
-        20 historical OCR files (69,101,766 bytes), including 5 incunable editions,
-        and all three scans of the Aldobrandinus fragment F-7nce (5,792,861 bytes) downloaded
+        21 historical OCR files (73,793,833 bytes), including 5 incunable editions,
+        and 18 scans (91,248,409 bytes) across six complete Fragmentarium witnesses,
+        including Aldobrandinus F-7nce, downloaded
         and checksum-verified locally; source registry, rights, catalog integration and reproducible
         HF publisher in Git. HF publication remains unverified until the dataset write job succeeds.
       - **Still open:** expand bulk witness acquisition outside Git (`MED-05/06`), running `MED-11`
