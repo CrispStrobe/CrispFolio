@@ -11,7 +11,8 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
-import 'package:folio_core/folio_core.dart' show Reading, Sentence, SentencePair, wordPattern;
+import 'package:folio_core/folio_core.dart'
+    show Reading, Sentence, SentencePair, sureShare, wordPattern;
 
 import 'folio_translate.dart';
 
@@ -1279,6 +1280,33 @@ final class _Marked extends Struct {
   external int count;
 }
 
+final class _WordRead extends Struct {
+  @Uint32()
+  external int inputOffset;
+  @Uint32()
+  external int inputLength;
+  @Uint32()
+  external int outputOffset;
+  @Uint32()
+  external int outputLength;
+  @Float()
+  external double certainty;
+  @Uint32()
+  external int readingOffset;
+  @Uint32()
+  external int readingCount;
+}
+
+final class _WordsRead extends Struct {
+  external _Marked marked;
+  external Pointer<_WordRead> words;
+  @Size()
+  external int count;
+  external Pointer<Uint8> readings;
+  @Size()
+  external int readingsLength;
+}
+
 /// Adds vowel points to Hebrew or vowel signs to Arabic with `libcrispembed`,
 /// which leaves the letters and the marks that are there as they are.
 class NativeMarker {
@@ -1346,6 +1374,28 @@ class NativeMarker {
     final close = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
       'crispembed_diacritizer_close',
     );
+    // Later than the rest. Without it there are no other readings.
+    final several = code.providesSymbol('crispembed_diacritizer_read_words');
+    final readWords = !several
+        ? null
+        : code.lookupFunction<
+            Int Function(
+              Pointer<Void>,
+              Pointer<Utf8>,
+              Size,
+              Uint32,
+              Float,
+              Uint32,
+              Pointer<_WordsRead>,
+            ),
+            int Function(Pointer<Void>, Pointer<Utf8>, int, int, double, int, Pointer<_WordsRead>)
+          >('crispembed_diacritizer_read_words');
+    final freeWords = !several
+        ? null
+        : code.lookupFunction<
+            Void Function(Pointer<_WordsRead>),
+            void Function(Pointer<_WordsRead>)
+          >('crispembed_diacritizer_words_free');
     const room = 512;
     final reason = arena<Uint8>(room);
     final session = open(model.toNativeUtf8(allocator: arena), threads, reason.cast(), room);
@@ -1360,6 +1410,18 @@ class NativeMarker {
         for (final text in texts)
           using((arena) {
             final given = text.toNativeUtf8(allocator: arena), result = arena<_Marked>();
+            if (readWords != null) {
+              final read = arena<_WordsRead>();
+              try {
+                // The share of a whole word may be small where each letter is likely.
+                if (readWords(session, given, given.length, flags, 1, 2, read) != 0) {
+                  throw const FormatException('The library could not mark this passage');
+                }
+                return _readings(read.ref.marked, read.ref);
+              } finally {
+                freeWords!(read);
+              }
+            }
             try {
               var status = restore(session, given, given.length, flags, result);
               if (status == 1 && flags != 0) {
@@ -1381,14 +1443,15 @@ class NativeMarker {
     }
   });
 
-  static List<Reading> _readings(_Marked result) {
+  static List<Reading> _readings(_Marked result, [_WordsRead? read]) {
     final text = result.text.toDartString(length: result.length);
-    var letter = 0, bytes = 0, at = 0;
+    var letter = 0, bytes = 0, at = 0, word = 0;
     return [
       for (final m in wordPattern.allMatches(text))
         () {
           bytes += utf8.encode(text.substring(at, m.end)).length;
           at = m.end;
+          final marked = utf8.encode(m[0]!), start = bytes - marked.length;
           var share = 1.0, weakest = 1.0;
           for (; letter < result.count; letter++) {
             final l = (result.letters + letter).ref;
@@ -1396,7 +1459,26 @@ class NativeMarker {
             share *= l.probability;
             weakest = min(weakest, l.probability);
           }
-          return Reading(m[0]!, share, weakest: weakest);
+          // The library knows words without apostrophes, so that there may be more.
+          final others = <String>[];
+          for (; read != null && word < read.count; word++) {
+            final w = (read.words + word).ref, from = w.outputOffset - start;
+            if (w.outputOffset >= bytes) break;
+            if (from < 0 || share >= sureShare) continue;
+            var next = read.readings + w.readingOffset;
+            for (var i = 0; i < w.readingCount; i++) {
+              final other = next.cast<Utf8>();
+              others.add(
+                utf8.decode([
+                  ...marked.take(from),
+                  ...next.asTypedList(other.length),
+                  ...marked.skip(from + w.outputLength),
+                ]),
+              );
+              next += other.length + 1;
+            }
+          }
+          return Reading(m[0]!, share, weakest: weakest, others: others.take(2).toList());
         }(),
     ];
   }

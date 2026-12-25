@@ -249,7 +249,7 @@ class MarkModel extends LocalModel {
       if (sure > x) share = y + (nextY - y) * (min(sure, nextX) - x) / (nextX - x);
       (x, y) = (nextX, nextY);
     }
-    return Reading(reading.text, share, weakest: sure);
+    return Reading(reading.text, share, weakest: sure, others: reading.others);
   }
 
   /// Whether it decides a doubtful word only where it is surer than the texts.
