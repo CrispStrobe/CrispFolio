@@ -8,6 +8,19 @@ Completed plan items and lanes, newest first.
   words before the citation: at *Aen.* 4.545 `revello`, "to tear away, remove", and `Sidon`. The command line has
   `folio attested`, assistants `find_articles_citing`. Finding the marks of a text is quicker for it, too: all
   4,230 places in the *History of Animals* take 0.3 seconds instead of 4.5.
+- **Crisp Diacritics OpenType fonts & complete reader Display/Options menu**:
+  integrated `CrispStrobe/crisp-diacritics` fonts for all three classical scripts (all SIL OFL 1.1 /
+  MIT, store-safe): `Niqqud Noto` for Hebrew & Aramaic (with OpenType stylistic sets `ss01`
+  vowels-only, `ss03` known lexicon words only, `ss04` bare Tetragrammaton) and `Polytonic Gentium`
+  for Ancient Greek (`ss02` breathings & iota only, `ss06` acute instead of grave) loaded on demand
+  and cached offline in `Storage` (`diacritics_fonts.dart`), alongside bundled `Tashkeel Kitab` and
+  `Poetry Kitab` for Arabic; exposed all Crisp Diacritics toggles in `SettingsPage` and expanded the
+  reader's `Display` (`Options`) dropdown (`view_bar.dart`, `body.dart`) so every display option,
+  font stylistic set, word-alignment control, and text capability (`Reading aids & models…`,
+  `Check text & expand edition`, `Word & phrase statistics`, `Machine translation`,
+  `Collate with witness`, `Inline citations`, `Folio scan`, `Save as a file…`) is accessible in one
+  place; added `LicenseRegistry` entries, EN/DE/FR i18n, and unit/widget tests
+  (`diacritics_fonts_test.dart`).
 - **Multi-platform dual-flavour releases, Author→Work hierarchy, permissive morphology, WordStudy, and aligner benchmarks**:
   expanded `.github/workflows/release.yml` to build all supported platforms (Web, CLI for
   Linux/macOS/Windows, Android APK/AAB, Linux, Windows, macOS, and unsigned iOS IPA) in both

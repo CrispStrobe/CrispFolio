@@ -584,6 +584,46 @@ class _ReaderState extends State<_Reader> {
       ),
     );
     final compared = controller.comparedIn(view);
+    void openStatistics() => unawaited(
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack)),
+      ),
+    );
+    void openCitations() => unawaited(
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => CitationsPage(pack: _pack, onJump: _jump),
+        ),
+      ),
+    );
+    void openCollate() => unawaited(
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => CollationPage(
+            pack: _pack,
+            initialWitnessId: beside?.info.id,
+            onJump: _jump,
+          ),
+        ),
+      ),
+    );
+    void openScreen() => unawaited(
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => ScreenPage(pack: _pack, onJump: _jump),
+        ),
+      ),
+    );
+    void openExport() => unawaited(
+      Navigator.push(context, MaterialPageRoute<void>(builder: (_) => ExportPage(_info))),
+    );
+    final canCite = hasCitationPeers(shelf, _info);
+    final canCol = canCollate(shelf, _pack);
+    final scanOpen = _folios.isNotEmpty && (_showScan ?? _wide);
     Widget viewBar(double? linkingProgress) => _ViewBar(
       pack: _pack,
       view: view,
@@ -600,6 +640,16 @@ class _ReaderState extends State<_Reader> {
       onLink: _linkWords,
       onChooseAligner: _chooseAligner,
       onCancelLink: beside == null ? null : () => shelf.cancelLinking(_info.id, beside.info.id),
+      onAids: _showAids,
+      onScreen: openScreen,
+      onStatistics: openStatistics,
+      onCollate: canCol ? openCollate : null,
+      onCitations: canCite ? openCitations : null,
+      onToggleScan: _folios.isEmpty
+          ? null
+          : () => setState(() => _showScan = !(_showScan ?? _wide)),
+      scanOpen: scanOpen,
+      onExport: openExport,
     );
     final page = Column(
       children: [

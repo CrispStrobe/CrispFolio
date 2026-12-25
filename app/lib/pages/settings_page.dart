@@ -1,5 +1,9 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
+import '../data/arabic_letters.dart';
+import '../data/diacritics_fonts.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/service_settings.dart';
@@ -53,6 +57,31 @@ class SettingsPage extends StatelessWidget {
           textDirection: TextDirection.rtl,
           textAlign: TextAlign.left,
           style: readingStyle(context, 'fa', shelf.textSize),
+        ),
+        SectionTitle(tr('Crisp Diacritics fonts')),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: shelf.arabicLetters == ArabicLetters.vowels,
+          title: Text(tr('Vowel signs by the font')),
+          subtitle: const Text('Tashkeel Kitab · Arabic (bundled, SIL OFL 1.1)'),
+          onChanged: (on) =>
+              unawaited(shelf.showArabicIn(on ? ArabicLetters.vowels : ArabicLetters.plain)),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: shelf.hebrewLetters == HebrewLetters.niqqud,
+          title: Text(tr('Niqqud by the font')),
+          subtitle: const Text('Niqqud Noto · Hebrew & Aramaic (15 MB, SIL OFL 1.1)'),
+          onChanged: (on) =>
+              unawaited(shelf.showHebrewIn(on ? HebrewLetters.niqqud : HebrewLetters.plain)),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: shelf.greekLetters == GreekLetters.polytonic,
+          title: Text(tr('Polytonic accents by the font')),
+          subtitle: const Text('Polytonic Gentium · Ancient Greek (7.5 MB, SIL OFL 1.1)'),
+          onChanged: (on) =>
+              unawaited(shelf.showGreekIn(on ? GreekLetters.polytonic : GreekLetters.plain)),
         ),
         SectionTitle(tr('Languages you read, for translations and dictionaries')),
         Wrap(
