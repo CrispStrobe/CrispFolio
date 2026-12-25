@@ -46,4 +46,37 @@ Secundus paragraphus.
       ['Θεμελιώσαντες οὖν', 'τὴν Ἐκκλησίαν.'],
     );
   });
+
+  test('texts of the Bibliothek der Kirchenväter', () {
+    const head =
+        'Source: Bibliothek der Kirchenväter, https://bkv.unifr.ch\n\nTitel Werk: Regula\n';
+    final p = Pack.open(
+      importBkv(
+        '${head}Es hebt an der Prolog1 .\nS. 241Lausche, neige das Ohr deines Herzens2 , s. S. 24 f.\n'
+        'XL KAPITEL. Vom Rat.\nIm Jahre 529 kam3 er.\nVgl. Kap. 4.↩︎\nPs. 33.↩︎\nCassian.↩︎\n',
+        info(),
+      ).pack.build(),
+    );
+    expect(
+      {for (var i = 0; i < p.passageCount; i++) p.refs[i]: p.passageText(i)},
+      {
+        '0.1': 'Es hebt an der Prolog.',
+        '0.2': 'Lausche, neige das Ohr deines Herzens, s. S. 24 f.',
+        '1.head1': 'XL KAPITEL. Vom Rat.',
+        '1.1': 'Im Jahre 529 kam er.',
+      },
+    );
+    expect(p.annotationsOf(1).single.data, {'n': '2', 'text': 'Ps. 33.'});
+    expect(p.page(p.start(1)), '241');
+
+    // Notes that start anew in each chapter stay at the end.
+    final legend = Pack.open(
+      importBkv('Le saint2.\nLe 1er mai1.\nLiv. IV.↩︎\nBède.↩︎\nSermon.↩︎', info()).pack.build(),
+    );
+    expect(
+      [for (var i = 0; i < legend.passageCount; i++) legend.refs[i]],
+      ['1', '2', '3', '4', '5'],
+    );
+    expect(legend.passageText(0), 'Le saint2.');
+  });
 }

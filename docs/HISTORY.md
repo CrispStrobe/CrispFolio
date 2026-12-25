@@ -11,6 +11,9 @@ Completed plan items and lanes, newest first.
   number in their heading; the one used before was the place in the file, so Acts 2 was cited as 1.
   *City of God*, *Confessions* and *On the Trinity* are left out: their Latin files have no text.
   Texts downloaded before keep the old division until they are downloaded again.
+- **Texts of the Bibliothek der Kirchenväter**: `importBkv` divides them by lines, which are their
+  paragraphs; the *Légende dorée* was four passages, one of 446,872 words. In Benedict the page
+  numbers and notes, which stuck to the words (`241Lausche`, `Herzens2`), are at their place again.
 - **Our own mirror at a fixed commit**: the 360 works from `cstr/crispfolio-sources` could not be
   downloaded any more after its folders were rearranged; `_mirrored` in `collections.dart` names the
   commit. `generate_works.py` no longer deletes the lists of collections whose names begin alike.

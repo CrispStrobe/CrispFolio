@@ -625,7 +625,9 @@ final List<Collection> collections = [
       'The Paris 1514 Opera of Nicholas of Cusa is a noisy OCR of the 3-volume folio edition; '
           'its contents index lists De docta ignorantia, De coniecturis, De visione Dei and other works.',
     ],
-    build: (info, work, fetch) async => importOcr(await fetch(_mirrored(work.place)), info),
+    build: (info, work, fetch) async => (work.id.startsWith('public-domain.bkv-')
+        ? importBkv
+        : importOcr)(await fetch(_mirrored(work.place)), info),
   ),
   Collection(
     id: 'vetera-novis',
