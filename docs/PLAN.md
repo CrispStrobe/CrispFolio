@@ -33,9 +33,12 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    Full Migne coverage is now in the catalogue: `patrologia-latina-migne`
    (all 221 volumes, public-domain Internet Archive OCR) and
    `patrologia-graeca-migne` (all 161 volumes, clement315 CC BY 4.0 Greek
-   where available and public-domain OCR for the rest). Next: add held-back
-   items once their rights are settled, extract BKV’s large Summa versions,
-   and clean OCR texts before prebuilt packs.
+   where available and public-domain OCR for the rest). Vetera Novis adds
+   `vetera-novis` (241 complete PD/CC0/CC-BY works, mirrored to HF) and
+   `vetera-novis-sa` (80 CC BY-SA works, non-store); permission-only and
+   incomplete works remain on the site only. Next: add held-back items once
+   their rights are settled, extract BKV’s large Summa versions, and clean OCR
+   texts before prebuilt packs.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
 18. **LOGION**: ask for the licence of the weights behind greCy's transformers.
 19. **Greek corpora** (sizes checked December 2026):

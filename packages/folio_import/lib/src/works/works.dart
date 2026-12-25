@@ -23,6 +23,8 @@ import 'public_domain.g.dart' deferred as public_domain;
 import 'scta.g.dart' deferred as scta;
 import 'sefaria.g.dart' deferred as sefaria;
 import 'syriac.g.dart' deferred as syriac;
+import 'vetera_novis.g.dart' deferred as vetera_novis;
+import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
 
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
@@ -57,6 +59,12 @@ Future<String> rowsOf(String collection) async {
     case 'patrologia-graeca-migne':
       await patrologia_graeca_migne.loadLibrary();
       return patrologia_graeca_migne.rows;
+    case 'vetera-novis':
+      await vetera_novis.loadLibrary();
+      return vetera_novis.rows;
+    case 'vetera-novis-sa':
+      await vetera_novis_sa.loadLibrary();
+      return vetera_novis_sa.rows;
     case 'editions':
       await editions.loadLibrary();
       return editions.rows;

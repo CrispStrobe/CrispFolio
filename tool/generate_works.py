@@ -671,6 +671,26 @@ def patrologia_graeca_migne():
         yield row(id, 'grc', w['bytes'], 'Patres Ecclesiae Graecae', title, edition, place, licence, credit)
 
 
+def vetera_novis(collection):
+    data = json.loads(read(HERE + '/tool/vetera_novis_works.json'))
+    for w in data['works']:
+        if w['collection'] != collection:
+            continue
+        prefix = 'vetera-novis-sa' if collection == 'vetera-novis-sa' else 'vetera-novis'
+        yield row(prefix + '.' + w['slug'], w['language'], max(1, w.get('bytes') or 1),
+                  w.get('author') or '', w['title'],
+                  w.get('original_title') or 'Vetera Novis transcription',
+                  w['file'], w['licence'], w.get('credit') or 'Vetera Novis (veteranovis.org)')
+
+
+def vetera_novis_safe():
+    yield from vetera_novis('vetera-novis')
+
+
+def vetera_novis_sa():
+    yield from vetera_novis('vetera-novis-sa')
+
+
 COLLECTIONS = {
     'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
     'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
@@ -683,6 +703,8 @@ COLLECTIONS = {
         'OpenGreekAndLatin/patrologia_latina-dev/8c651f859f821f0868755596f1a513946ca25350', taken='csel-dev'),
     'patrologia-latina-migne': patrologia_latina_migne,
     'patrologia-graeca-migne': patrologia_graeca_migne,
+    'vetera-novis': vetera_novis_safe,
+    'vetera-novis-sa': vetera_novis_sa,
     'editions': editions,
     'dfhg': dfhg,
     'lacus-curtius': lacus,
