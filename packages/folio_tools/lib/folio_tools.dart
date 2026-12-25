@@ -20,6 +20,7 @@ export 'src/link_models.dart';
 export 'src/machine.dart';
 export 'src/marks.dart';
 export 'src/mcp.dart';
+export 'src/alignment_semantics.dart';
 export 'src/meaning.dart';
 export 'src/models.dart';
 export 'src/parallels.dart';

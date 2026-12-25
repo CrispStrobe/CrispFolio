@@ -18,12 +18,26 @@ final List<Command> _studyCommands = [
             'installed helps with texts of up to 50000 words, counted with the translation, '
             'or 200000 with the native library',
       ),
+      Param(
+        'semantic',
+        'If the texts are divided differently: id of a model that tells which sentences mean the '
+            'same, such as meaning, or none. Else the best that is installed helps with texts of '
+            'the same lengths. It finds what is missing in one of them',
+      ),
+      Param(
+        'anchors',
+        'If the texts are divided differently: known places, first that of the source, such as '
+            '227a=12,230b=15, or auto to try numbers of passages printed in the translation, or '
+            'none. Else such numbers are tried if no model tells what the sentences mean',
+      ),
     ],
     _align,
     (r) =>
         '${r['linked']} of ${r['words']} words of ${r['translation']} linked to ${r['text']}, '
         '${r['doubtful']} of them in doubt'
-        '${r['matched_sentences'] == 'doubtful' ? '\nThe two texts do not fit each other well: many passages may be in the wrong place.' : ''}',
+        '${r['words_left_out'] == null ? '' : '\n${r['words_left_out']} words belong to something else, such as a preface or another work, and were left out.'}'
+        '${(r['source_found'] as int? ?? 100) >= 90 ? '' : '\nA translation was found for only ${r['source_found']} % of ${r['text']}.'}'
+        '${r['matched_sentences'] != 'doubtful' ? '' : '\nThe two texts do not fit each other well: many passages may be in the wrong place${r['doubtful_places'] == null ? '' : ', above all in ${(r['doubtful_places'] as List).join(', ')}'}.'}',
     stores: true,
   ),
   Command(

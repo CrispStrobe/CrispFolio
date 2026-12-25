@@ -436,13 +436,82 @@ WordLinkModel? _linkModel(Library library, String? id, Pack source, Pack target)
   return model;
 }
 
+/// The model called [id] to tell which sentences mean the same, or else the best
+/// that is installed, unless that takes many minutes. Null for none.
+MeaningSearchModel? _semanticModel(Library library, String? id, Pack source, Pack target) {
+  final fast = library is LinkingLibrary && library.judgesFast;
+  if (id == 'none' || id == null && !isSoonLinked(source, target, judged: true, fast: fast)) {
+    return null;
+  }
+  final installed = library is MeaningLibrary ? library.installedModels : const <String>{};
+  bool fits(MeaningSearchModel m) => m.fits(source.info.language) && m.fits(target.info.language);
+  if (id == null) {
+    return meaningModels.where((m) => m.languages.isEmpty && installed.contains(m.id)).firstOrNull;
+  }
+  final model = meaningModel(id);
+  if (!fits(model)) throw UserError('"$id" does not know the languages of both texts');
+  if (!installed.contains(id)) {
+    throw UserError('The model "$id" is not installed. Get it with: folio get $id');
+  }
+  return model;
+}
+
+/// Reads pairs of places such as `227a=12, 230b=15`: the passage 12 of the
+/// translation has the beginning of 227a.
+List<Anchor> _anchors(Pack source, Pack translation, String pairs) {
+  int start(Pack pack, String ref) => switch (pack.resolve(ref.trim())) {
+    [final p, ...] => pack.start(p),
+    _ => throw UserError('There is no "${ref.trim()}" in ${pack.info.id}'),
+  };
+  final out = <Anchor>[];
+  for (final pair in pairs.split(',')) {
+    final parts = pair.split('=');
+    if (parts.length != 2) {
+      throw UserError(
+        'Give anchors as auto, none or pairs of places, first that of the source: 227a=12,230b=15',
+      );
+    }
+    final next = (
+      source: start(source, parts.first),
+      translation: start(translation, parts.last),
+      weight: 0.0,
+    );
+    if (out.isNotEmpty &&
+        (next.source <= out.last.source || next.translation <= out.last.translation)) {
+      throw UserError('Anchors must have the order of both texts: "${pair.trim()}" goes back');
+    }
+    out.add(next);
+  }
+  return out;
+}
+
 Future<Json> _align(Library library, Json a) async {
   if (library is! WritableLibrary) throw UserError('This library cannot be changed');
   final source = await library.open(a['text'] as String);
   final translation = await library.open(a['translation'] as String);
   final helpers = await alignmentHelpers(library, source, translation);
-  final alignment = TranslationLinks(source, translation, helpers: helpers)
-    ..learn().forEach((_) {});
+  final alignment = TranslationLinks(source, translation, helpers: helpers);
+  MeaningSearchModel? reader;
+  if (alignment.matcher case final matcher?) {
+    final anchors = a['anchors'] as String?;
+    if (anchors == 'auto' || anchors == 'none') {
+      alignment.tryNumbers = anchors == 'auto';
+    } else if (anchors != null) {
+      matcher.anchors = _anchors(source, translation, anchors);
+    }
+    reader = _semanticModel(library, a['semantic'] as String?, source, translation);
+    if (reader != null) {
+      final encoder = await (library as MeaningLibrary).encoder(reader);
+      matcher.similarity = await alignmentSemantics(encoder, reader, matcher);
+      currentCancellationToken()?.throwIfCancelled();
+    }
+  } else if (a['anchors'] != null || a['semantic'] != null) {
+    throw UserError(
+      '"${source.info.id}" and "${translation.info.id}" are divided alike: there are no sentences '
+      'to match, so "anchors" and "semantic" have nothing to do',
+    );
+  }
+  alignment.learn().forEach((_) {});
   final model = _linkModel(library, a['model'] as String?, source, translation);
   final pairs = model == null ? const <SentencePair>[] : alignment.sentences;
   alignment.finish(
@@ -454,7 +523,7 @@ Future<Json> _align(Library library, Json a) async {
   await library.store(bytes);
   final stored = Pack.open(bytes), layer = stored.layer(linkLayer(source.info.id))!;
   var linkedWords = 0, doubtful = 0;
-  for (var t = 0; t < translation.tokenCount; t++) {
+  for (var t = 0; t < stored.tokenCount; t++) {
     final value = layer.value(t);
     if (value.isEmpty) continue;
     linkedWords++;
@@ -468,8 +537,20 @@ Future<Json> _align(Library library, Json a) async {
       true => 'reliable',
       false => 'doubtful',
     },
+    if (alignment.matcher case final m?) ...{
+      'source_found': (m.covered * 100).round(),
+      if (m.doubtful.isNotEmpty)
+        'doubtful_places': [
+          for (final d in m.doubtful)
+            '${source.refs[source.passageOf(d.from)]}–${source.refs[source.passageOf(d.to - 1)]}',
+        ],
+      if (translation.tokenCount - (m.part.to - m.part.from) case final n when n > 0)
+        'words_left_out': n,
+      if (m.anchors.isNotEmpty) 'anchors': m.anchors.length,
+    },
+    if (reader != null) 'semantic': reader.credit,
     if (pairs.isNotEmpty) 'model': model!.credit,
-    'words': translation.tokenCount,
+    'words': stored.tokenCount,
     'linked': linkedWords,
     'doubtful': doubtful,
     if (helpers.isNotEmpty)
