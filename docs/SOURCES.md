@@ -214,8 +214,8 @@ translation into Greek, has `/2` after its number.
 The same source, terms and importer: 35 works of Rabanus Maurus, 23 of Alcuin, 10 of Paschasius Radbertus and
 6 of John Scotus Eriugena, in `tool/migne_carolingian.json`. *De divisione naturae* is cited by book, number and
 paragraph (`LIBER,#,¶`), and like all of them by the columns of Migne (`122.441`). The pages of Froben's Alcuin
-(1777) and Sirmond's Paschasius (1618) are marks. The collection is closed to browsers until its packs are in our
-mirror; then it gets `alsoMade` and `madeAt` like the church fathers.
+(1777) and Sirmond's Paschasius (1618) are marks. The packs for browsers are in our mirror too, and are made
+again like those of the church fathers after a change of the importer.
 
 Left out, since an automatic correction has turned part of their Latin into Italian (*intellettualis*,
 *tradizionem*, *CAPITOLO*): Eriugena's *Expositiones super Ierarchiam caelestem*; Rabanus' *De ecclesiastica
