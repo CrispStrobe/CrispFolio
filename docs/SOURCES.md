@@ -21,6 +21,7 @@ Checked in December 2026 against the publishers' own statements.
 | `hottp`, `hottp-fr` | United Bible Societies, Hebrew Old Testament Text Project | CC BY-SA 4.0 | 4,515 places where the Hebrew text is in doubt, with the judgement of the committee, in English or French |
 | `parallel-passages` | United Bible Societies, Parallel Passage Database | CC BY-SA 4.0 | Parallel accounts and quotations. Which words agree is not kept |
 | `wikt-…` | English and German Wiktionary, extracted by kaikki.org (Wiktextract) | CC BY-SA 4.0 | 14 dictionaries. Entries that only name a form are left out |
+| `lsj-full`, `lewis-short` | Perseus Digital Library, `PerseusDL/lexica` at `1c34cdf` | CC BY-SA 4.0 | The complete Liddell-Scott-Jones (1940) and Lewis and Short (1879), as packs made beforehand in `cstr/crispfolio-sources`. Not in store builds |
 | `odenet` | OdeNet 1.4 | CC BY-SA 4.0 | Partly made by machine: some meanings are mixed up |
 | `oewn` | Open English WordNet 2025 | CC BY 4.0 | With German words from OdeNet, so the pack is CC BY-SA 4.0 |
 | `bsb` | Berean Standard Bible, tables | Public domain | Every word linked to the Hebrew, Aramaic or Greek one |
@@ -354,9 +355,10 @@ Names in Latin, German, English and French come from the pipelines that analyse 
   engine is bundled yet; it would need a Dart port or an ikelos-style service. Automatically
   derived analyses from a licensed Morpheus engine are not copied from The Plato Reader, whose
   attribution simply says "Open".
-- **LSJ:** Perseus's complete Liddell–Scott–Jones (`PerseusDL/lexica`, 27 TEI P4 files) is
-  **CC BY-SA 4.0**, attribution to the Perseus Digital Library required; it is a download-only,
-  non-store candidate for a future `lsj-full` pack. The existing `lsj` catalogue entry is
+- **LSJ and Lewis and Short:** the complete dictionaries of Perseus (`PerseusDL/lexica`, TEI P4) are
+  **CC BY-SA 4.0**, attribution to the Perseus Digital Library with a link required; `lsj-full` and
+  `lewis-short` are made of them and left out of store builds. In the Greek file some words have a
+  capital Χ by mistake (about 5 % of those with this letter); we keep them as they are. The `lsj` entry is
   STEPBible's *TFLSJ* selection of full articles for biblical headwords, **CC BY 4.0**, and is
   store-safe. Perseids' `lsj-js` code is MIT, but its vendored LSJ JSON comes from an Archive.org
   upload whose own rights statement is not enough to treat the text as cleared; use Perseus's

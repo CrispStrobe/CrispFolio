@@ -42,17 +42,31 @@ const _marks = {
   '+': '\u0308', // diaeresis
 };
 
-/// The order marks are composed in: breathing, diaeresis, accent, iota
+/// The marks of short and long vowels in dictionaries. Elsewhere these characters
+/// stand for themselves.
+const _lengths = {'^': '\u0306', '_': '\u0304'};
+
+/// The order marks are composed in: length, breathing, diaeresis, accent, iota
 /// subscript. Greek letters have precomposed forms only in this order.
-const _order = ['\u0313', '\u0314', '\u0308', '\u0300', '\u0301', '\u0342', '\u0345'];
+const _order = [
+  '\u0306',
+  '\u0304',
+  '\u0313',
+  '\u0314',
+  '\u0308',
+  '\u0300',
+  '\u0301',
+  '\u0342',
+  '\u0345',
+];
 
 /// Converts Greek in Beta Code to Unicode: `a)/nqrwpos` is ἄνθρωπος and
 /// `*logos` is Λόγος.
 ///
 /// Marks may stand in any order and before or after their letter, as some
 /// sources write them; they are put in the canonical order and composed. Text
-/// that is not Greek passes through as it is.
-String betaCodeToGreek(String source) {
+/// that is not Greek passes through as it is. With [lengths], `a^` is ᾰ and `a_` is ᾱ.
+String betaCodeToGreek(String source, {bool lengths = false}) {
   final out = StringBuffer();
   var upper = false;
   var base = '';
@@ -76,6 +90,8 @@ String betaCodeToGreek(String source) {
     } else if (_letters[c.toLowerCase()] case final letter?) {
       flush();
       base = letter;
+    } else if (lengths && base.isNotEmpty && _lengths.containsKey(c)) {
+      marks.add(_lengths[c]!);
     } else if (_marks[c] case final mark?) {
       marks.add(mark);
     } else {

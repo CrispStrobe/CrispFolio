@@ -94,6 +94,7 @@ Future<Json> _define(Library library, Json a) async {
         'dictionary': info.id,
         'ref': pack.refs[p],
         'headword': pack.layer('lemma')!.value(pack.start(p)),
+        'gloss': ?_firstMeanings(pack, p),
         'text': pack.text(pack.start(p) + 1, pack.end(p)),
         'licence': info.licence.id,
         'attribution': info.attribution,
@@ -101,6 +102,12 @@ Future<Json> _define(Library library, Json a) async {
     }
   }
   return {'entries': entries};
+}
+
+/// The first translations of an article, if its dictionary tells them apart.
+String? _firstMeanings(Pack pack, int article) {
+  final gloss = pack.layer('gloss')?.value(pack.start(article)) ?? '';
+  return gloss.isEmpty ? null : gloss;
 }
 
 /// How the reference in the arguments [a] counts its verses.

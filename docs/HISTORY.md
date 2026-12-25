@@ -9,6 +9,17 @@ Completed plan items and lanes, newest first.
   the models did not learn from. Before, 998 of 1,000 Arabic words were grey. The marks themselves do
   not change. Texts that were marked before keep their old shares until marks are added again, which
   the app offers for them (or `folio add-marks`). Greek and older Hebrew are as they were. Details in [DESIGN](DESIGN.md).
+- **Downloads that did not work**: the STEPBible lexicons `lsj` and `tbesg` could not be downloaded since
+  24 December, because their address was encoded twice; a test asks all addresses of the catalogue now.
+  94 of the new works after Migne had no packs, without which browsers cannot have them. They are at
+  Hugging Face now.
+- **The complete Liddell-Scott-Jones and Lewis and Short** (`lsj-full`, `lewis-short`): 116,000 Greek
+  and 51,000 Latin words with their places, from the files of the Perseus Digital Library (CC BY-SA 4.0,
+  not in store builds). Until now the app had full articles for the 5,624 Greek words of the Bible only,
+  and for Latin a list of words. Each meaning has its line, vowel lengths are kept, and other spellings
+  such as `adclamo` lead to their article. As long articles begin with forms and places, dictionaries now
+  show the first translation of each main meaning above them (`gloss` in the answer of `define`). `PerseusLexicon` reads the
+  files; `folio_tools/tool/dictionaries.dart` makes the packs, which are at Hugging Face.
 - **Books of Project Gutenberg with their chapters** (`importGutenberg`): the 21 philosophical works
   had come in as paragraphs in a row, Kant's Critique of Pure Reason as 1,461 of them. Parts, books,
   chapters and sections are now told by their headings, also where an introduction or appendix

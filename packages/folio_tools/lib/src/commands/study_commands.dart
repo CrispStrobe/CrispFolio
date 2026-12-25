@@ -236,7 +236,8 @@ final List<Command> _studyCommands = [
     _define,
     (r) => [
       for (final e in _list(r, 'entries'))
-        '${e['headword']} (${e['dictionary']}, ${e['ref']})\n${e['text']}\n[${e['licence']}] ${e['attribution']}\n',
+        '${e['headword']} (${e['dictionary']}, ${e['ref']})${e['gloss'] == null ? '' : ': ${e['gloss']}'}\n'
+            '${e['text']}\n[${e['licence']}] ${e['attribution']}\n',
       if (_list(r, 'entries').isEmpty) 'Not found',
     ].join('\n').trimRight(),
   ),

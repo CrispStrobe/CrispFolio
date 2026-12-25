@@ -94,11 +94,17 @@ List<Aid> aidsFor(
                   readers.contains(explainsIn(i))))
         (entry: e, info: i),
   ];
+  // Lexicons of the Bible lack most words of other texts. For the Bible they are
+  // enough: what they have of Liddell, Scott and Jones are the full articles.
+  bool fitsLess(PackInfo d) => text.references == 'bible'
+      ? d.id == 'lsj-full'
+      : const {'tbesg', 'lsj'}.contains(d.id) || d.id.startsWith('ubs-greek');
+  int rank(PackInfo d) =>
+      (readers.first == 'en' || explainsIn(d) == readers.first ? 0 : 2) + (fitsLess(d) ? 1 : 0);
   // The rest keeps the order of the catalogue, with the best first.
-  if (readers.first != 'en') {
-    bool first(PackInfo d) => explainsIn(d) == readers.first;
-    dictionaries.sort((a, b) => (first(b.info) ? 1 : 0) - (first(a.info) ? 1 : 0));
-  }
+  dictionaries.setAll(0, [
+    for (var r = 0; r < 4; r++) ...dictionaries.where((d) => rank(d.info) == r),
+  ]);
   bool fitsHere(LocalModel m) => canHold?.call(m) ?? true;
   final machines = [
     for (final m in models)

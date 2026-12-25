@@ -89,10 +89,6 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       Eulexis is CC BY-NC 4.0.
     - greek-accentuation, greek-inflection and greek-inflexion-eee (MIT): accent,
       syllable and paradigm work, useful beside a parser.
-    - LSJ: the full Perseus lexicon (`PerseusDL/lexica`, 27 TEI files) is CC BY-SA 4.0
-      (download-only, non-store); STEPBible's TFLSJ (currently `lsj`, CC BY 4.0) has full
-      articles for 5,624 biblical headwords only. Perseids' `lsj-js` data is not used as a
-      rights source; a full LSJ pack would come from Perseus's own files.
     The greCy way is worth copying: predict the grammatical features, then choose
     the Morpheus analysis that fits them. CrispFolio already runs greCy's converted
     taggers, morphologizers, parsers and lookup lemmatizers (CC BY-NC-SA 4.0, non-store);
@@ -111,8 +107,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     public-domain philosophy translations (Schleiermacher's German Plato OCR plus Project
     Gutenberg translations of Aristotle through Nietzsche). Existing features cover parallel
     side-by-side reading, clickable dictionary forms, lemma/morph search with GLAUx or greCy
-    aids, exact Stephanus citation lookup, resume, offline packs and themes. Still open: full
-    Perseus LSJ pack (CC BY-SA 4.0, non-store) and Morpheus/greCy 3.8.2 lemmatisation in Dart
-    (MPL-2.0 routes above; currently GLAUx + STEPBible TFLSJ + greCy 3.7.5 models), one row per
+    aids, exact Stephanus citation lookup, resume, offline packs and themes. Still open: Morpheus/greCy 3.8.2 lemmatisation in Dart
+    (MPL-2.0 routes above; currently GLAUx + LSJ + greCy 3.7.5 models), one row per
     speaker turn (currently grouped by Stephanus section), and exact section alignment for
     Schleiermacher (currently volume-level OCR without Stephanus alignment).
