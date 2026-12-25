@@ -3,6 +3,9 @@ name: CI
 on:
   push:
     branches: [main]
+    # Runners are shared by all repositories of the account and often have to be waited for. Pull
+    # requests are always checked: without a run, their required checks would never be there.
+    paths-ignore: ['docs/**', '*.md']
   pull_request:
 
 concurrency:
@@ -78,8 +81,6 @@ jobs:
       - name: Test
         run: flutter test
       - name: Web build (store-safe permissive edition)
-        run: flutter build web --no-web-resources-cdn --dart-define=FOLIO_STORE_BUILD=true
+        run: FOLIO_STORE_BUILD=true ../tool/build_web.sh
       - name: Web build (full open-licence edition)
-        run: |
-          flutter build web --no-web-resources-cdn
-          dart compile js -O2 --no-source-maps lib/worker.dart -o build/web/worker.js
+        run: ../tool/build_web.sh

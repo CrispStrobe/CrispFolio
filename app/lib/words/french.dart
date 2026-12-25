@@ -511,6 +511,7 @@ const french = {
   'Citations': 'Références',
   'Cites': 'Cite',
   'Cited by': 'Cité par',
+  'Cross-references': 'Références croisées',
   'Cited in dictionaries': 'Cité dans les dictionnaires',
   'Scripture': 'Écriture',
   'Classical': 'Classique',

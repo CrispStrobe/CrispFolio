@@ -254,6 +254,17 @@ Future<Map<int, List<DictionaryCitation>>> dictionaryCitations(
   return out;
 }
 
+/// Where the place that [at] cites begins in the text of its article, which does
+/// not count the headword.
+int placeInArticle(Pack dictionary, DictionaryCitation at) {
+  final text = dictionary.layer('text')!, after = dictionary.layer('after')!;
+  var before = 0;
+  for (var t = dictionary.start(at.article) + 1; t < at.token; t++) {
+    before += text.value(t).length + after.value(t).length;
+  }
+  return before + at.start;
+}
+
 /// The words of an article up to the place that it cites: what the dictionary
 /// says there, and mostly the quotation.
 String beforeCitation(Pack dictionary, DictionaryCitation at) {

@@ -25,6 +25,7 @@ import 'mcp.dart';
 import 'models.dart';
 import 'services.dart';
 import 'transcribe.dart';
+import 'version.dart';
 
 final _formats = importFormats.keys;
 
@@ -73,6 +74,9 @@ Future<int> runCli(
       switch (name) {
         case null || 'help' || '--help' || '-h':
           stdout.writeln(rest.isEmpty ? _usage() : _help(rest.first));
+          return 0;
+        case 'version' || '--version' || '-V':
+          stdout.writeln('CrispFolio $folioVersionLabel');
           return 0;
         case 'mcp':
           return await _serve(shelf);
@@ -125,6 +129,7 @@ Future<int> runCli(
 
 /// Commands that only a person can give: what they do in one line, and how.
 final _own = {
+  'version': ('Shows the version and the GitHub commit hash', 'folio version'),
   'get': (
     'Downloads texts, dictionaries and models',
     'folio get [<id>…]\n\nWithout an id, lists what there is. The collections have thousands of texts more:\n'

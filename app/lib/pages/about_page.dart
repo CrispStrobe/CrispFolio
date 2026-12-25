@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:folio_tools/folio_tools.dart'
+    show folioVersion, folioBuild, folioVersionFull, folioVersionLabel;
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/shelf.dart';
@@ -6,10 +8,11 @@ import '../parts/common.dart';
 import '../words/words.dart';
 
 /// Kept in step with pubspec.yaml by a test.
-const appVersion = '0.2.0';
+const appVersion = folioVersion;
+const appBuild = folioBuild;
 
-/// The commit the app was built from. tool/deploy_web.sh sets it.
-const _commit = String.fromEnvironment('GIT_HASH');
+/// The commit the app was built from. tool/build_web.sh sets it.
+const _version = folioVersionLabel;
 
 const _source = 'https://github.com/CrispStrobe/CrispFolio';
 const _web = 'https://crispstrobe.github.io';
@@ -37,10 +40,7 @@ class AboutPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('CrispFolio', style: theme.titleLarge),
-                  SelectableText(
-                    'Version $appVersion${_commit.isEmpty ? '' : ' ($_commit)'}',
-                    style: theme.bodySmall,
-                  ),
+                  Text('Version $_version', style: theme.bodySmall),
                   Text(tr('Read, search and compare classical texts')),
                 ],
               ),
@@ -85,7 +85,7 @@ class AboutPage extends StatelessWidget {
             onPressed: () => showLicensePage(
               context: context,
               applicationName: 'CrispFolio',
-              applicationVersion: appVersion,
+              applicationVersion: folioVersionFull,
             ),
             child: Text(tr('Software and font licences')),
           ),

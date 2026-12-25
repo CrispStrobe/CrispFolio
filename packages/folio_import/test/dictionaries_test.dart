@@ -75,6 +75,25 @@ void main() {
     expect(french.passageText(0), contains('\nSichem: About place:Shechem'));
   });
 
+  test('cross-references have the best first, without those voted down', () {
+    final r = importCrossReferences([
+      'From Verse\tTo Verse\tVotes\t#www.openbible.info CC-BY',
+      'John.1.1\tProv.8.22-Prov.8.31\t108',
+      'John.1.1\tGen.1.1\t347',
+      'John.1.1\t2Kgs.1.1\t-4',
+      'Gen.1.1\tJohn.1.1-John.1.3\t9',
+      'Nowhere.1.1\tGen.1.1\t9',
+    ], _info('en', crossReferences));
+    final pack = Pack.open(r.pack.build());
+    expect(r.warnings.values, [1]);
+    expect(pack.refs[0], 'GEN.1.1');
+    expect(pack.passageText(1), 'GEN.1.1 PRO.8.22-PRO.8.31');
+    expect(crossReferencesFor(pack, 'JHN.1.1', _info('grc', 'bible')), [
+      (ref: 'GEN.1.1', end: 'GEN.1.1', votes: 347),
+      (ref: 'PRO.8.22', end: 'PRO.8.31', votes: 108),
+    ]);
+  });
+
   test('forms from inflection tables are looked up where texts have none', () {
     String entry(String word, List<Object> forms, {bool formOf = false}) => jsonEncode({
       'word': word,

@@ -9,6 +9,7 @@ export 'src/authorities.dart';
 export 'src/citations.dart';
 export 'src/cited_places.dart';
 export 'src/collate.dart';
+export 'src/cross_references.dart';
 export 'src/edition.dart';
 export 'src/fold.dart';
 export 'src/incunabula.dart';

@@ -36,7 +36,7 @@ void main() {
     final shelf = await shelfWith([_ocrText()], storage: storage);
     final pack = await shelf.open('cusanus-ocr');
 
-    await show(tester, shelf, const Size(1100, 900));
+    await show(tester, shelf, const Size(1100, 1400));
     final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
     nav.push(MaterialPageRoute<void>(builder: (_) => ProofreadPage(pack: pack))).ignore();
     await tester.pumpAndSettle();

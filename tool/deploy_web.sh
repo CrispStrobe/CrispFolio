@@ -7,19 +7,8 @@
 set -eu
 cd "$(dirname "$0")/.."
 
-(cd app && flutter build web --no-web-resources-cdn \
-  --dart-define=GIT_HASH="$(git rev-parse --short HEAD)")
-
+./tool/build_web.sh
 site=app/build/web
-# The worker for long work beside the page.
-(cd app && dart compile js -O2 --no-source-maps -DGIT_HASH="$(git rev-parse --short HEAD)" \
-  lib/worker.dart -o build/web/worker.js && rm -f build/web/worker.js.deps)
-# Addresses relative to the page, so that the site works in any folder.
-sed -i.bak 's|<base href="/">|<base href="./">|' "$site/index.html"
-rm "$site/index.html.bak"
-grep -q '<base href="./">' "$site/index.html"
-# Debug symbols, and engines that only builds with --wasm load.
-find "$site/canvaskit" \( -name '*.symbols' -o -name 'skwasm*' -o -name 'wimp*' \) -delete
 # Public domain sources whose own servers refuse web pages. Copies are kept, so
 # that they are downloaded only once.
 root=$PWD

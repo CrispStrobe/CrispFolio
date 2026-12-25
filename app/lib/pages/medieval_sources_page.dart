@@ -294,62 +294,65 @@ class _FacsimilePageState extends State<_FacsimilePage> {
   int _index = 0;
 
   @override
-  Widget build(BuildContext context) => PageFrame(
-    title: widget.entry.shelfmark,
-    children: [
-      Later(_manifest, (manifest) {
-        final canvas = manifest.canvases[_index];
-        return Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                IconButton(
-                  tooltip: tr('Previous page'),
-                  onPressed: _index == 0 ? null : () => setState(() => _index--),
-                  icon: const Icon(Icons.chevron_left),
-                ),
-                Flexible(
-                  child: Text('${canvas.label} · ${_index + 1}/${manifest.canvases.length}'),
-                ),
-                IconButton(
-                  tooltip: tr('Next page'),
-                  onPressed: _index + 1 == manifest.canvases.length
-                      ? null
-                      : () => setState(() => _index++),
-                  icon: const Icon(Icons.chevron_right),
-                ),
-              ],
-            ),
-            if (manifest.canvases.length > 1)
-              Slider(
-                value: _index.toDouble(),
-                max: (manifest.canvases.length - 1).toDouble(),
-                divisions: manifest.canvases.length - 1,
-                onChanged: (value) => setState(() => _index = value.round()),
+  Widget build(BuildContext context) {
+    FolioWords.of(context);
+    return PageFrame(
+      title: widget.entry.shelfmark,
+      children: [
+        Later(_manifest, (manifest) {
+          final canvas = manifest.canvases[_index];
+          return Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  IconButton(
+                    tooltip: tr('Previous page'),
+                    onPressed: _index == 0 ? null : () => setState(() => _index--),
+                    icon: const Icon(Icons.chevron_left),
+                  ),
+                  Flexible(
+                    child: Text('${canvas.label} · ${_index + 1}/${manifest.canvases.length}'),
+                  ),
+                  IconButton(
+                    tooltip: tr('Next page'),
+                    onPressed: _index + 1 == manifest.canvases.length
+                        ? null
+                        : () => setState(() => _index++),
+                    icon: const Icon(Icons.chevron_right),
+                  ),
+                ],
               ),
-            SizedBox(
-              height: 520,
-              child: InteractiveViewer(
-                key: ValueKey(canvas.id),
-                minScale: 1,
-                maxScale: 6,
-                child: Image.network(
-                  _imageAddress(widget.entry, canvas),
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) => Message('$error'),
+              if (manifest.canvases.length > 1)
+                Slider(
+                  value: _index.toDouble(),
+                  max: (manifest.canvases.length - 1).toDouble(),
+                  divisions: manifest.canvases.length - 1,
+                  onChanged: (value) => setState(() => _index = value.round()),
+                ),
+              SizedBox(
+                height: 520,
+                child: InteractiveViewer(
+                  key: ValueKey(canvas.id),
+                  minScale: 1,
+                  maxScale: 6,
+                  child: Image.network(
+                    _imageAddress(widget.entry, canvas),
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) => Message('$error'),
+                  ),
                 ),
               ),
-            ),
-            SelectableText(canvas.id),
-            Credit('${widget.entry.credit}\n${manifest.rights}'),
-            TextButton(
-              onPressed: () => _openLink(context, widget.entry.source),
-              child: Text(tr('Open source record')),
-            ),
-          ],
-        );
-      }, explain: (error) => '${tr('Could not open facsimile')}: $error'),
-    ],
-  );
+              SelectableText(canvas.id),
+              Credit('${widget.entry.credit}\n${manifest.rights}'),
+              TextButton(
+                onPressed: () => _openLink(context, widget.entry.source),
+                child: Text(tr('Open source record')),
+              ),
+            ],
+          );
+        }, explain: (error) => '${tr('Could not open facsimile')}: $error'),
+      ],
+    );
+  }
 }

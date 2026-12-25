@@ -28,6 +28,7 @@ List<PackInfo> _witnesses(Shelf shelf, PackInfo pack) {
       if (p.id != pack.id &&
           p.references != 'lexicon' &&
           p.references != 'forms' &&
+          p.references != crossReferences &&
           (p.references == 'commentary') == (pack.references == 'commentary') &&
           language(p) == language(pack) &&
           !Shelf.isMachine(p.id))

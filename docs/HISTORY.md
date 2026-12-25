@@ -16,9 +16,22 @@ Completed plan items and lanes, newest first.
   long entries of a `ChoiceMenu` wrap. Suggestions for misread words no longer read the whole text
   again at every key (`OcrConfusions`), and correct the word itself, not its letters within another
   one. The server and OCR model settings are folded in.
+- **Speakers in Plato begin a line**, in Greek and in the translations, and in the dialogues of Perseus such as
+  Lucian's. The sections of Stephanus stay the passages, because Plato is cited by them and the translations
+  stand beside the Greek by them. The names are a fixed list, since `Yes.` and `Certainly.` look like speakers.
+  Checked against the Greek: all 63 sections of Jowett's *Euthyphro* and 241 of 249 of his *Sophist* have as many
+  turns, and works that Socrates tells, such as the *Republic*, have none. Quick exchanges in the *Gorgias* and
+  *Meno* stay as Burnet prints them, with dashes. Texts that are installed already keep their form until they are
+  downloaded again.
+- **Cross-references of the Bible**: below a verse the app lists the places that belong to it, the best first by
+  the votes of readers, with their text: from the edition itself, or from another Bible where a New Testament
+  does not have what it quotes. 340,000 places from OpenBible.info, most of them from the Treasury of Scripture
+  Knowledge. They follow the count of the edition, so that Hebrew Psalm 51:3 has those of the English 51:1. The
+  command line has `folio crossrefs`, assistants `find_cross_references`.
 - **What dictionaries say about a passage**: below a passage the app lists the articles that cite it, with the
   words before the citation: at *Aen.* 4.545 `revello`, "to tear away, remove", and `Sidon`. The command line has
-  `folio attested`, assistants `find_articles_citing`. Finding the marks of a text is quicker for it, too: all
+  `folio attested`, assistants `find_articles_citing`. A tap opens the article at the citation, which may be
+  many screens down. Finding the marks of a text is quicker for it, too: all
   4,230 places in the *History of Animals* take 0.3 seconds instead of 4.5.
 - **Hardened `crispstro.be` companion server, IIIF proxy, and live OCR spellcheck chips**:
   built zero-dependency Python 3.12 companion server in `server/` (`app.py`, `Dockerfile`,
