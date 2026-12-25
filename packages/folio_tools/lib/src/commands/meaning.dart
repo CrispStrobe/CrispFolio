@@ -317,6 +317,18 @@ List<Json> _parallelMatches(Pack pack, Pack other, Parallel p) {
   return matches;
 }
 
+Iterable<String> _parallelCredits(Json result) sync* {
+  final places = _list(result, 'places');
+  if (places.isEmpty) return;
+  final seen = <String>{};
+  final source = result['source'] as Json;
+  for (final s in [source, for (final p in places) p['other_source'] as Json]) {
+    if (!seen.add(s['id'] as String)) continue;
+    final edition = s['edition'] ?? s['title'];
+    yield '${s['id']} · $edition [${s['licence']}] ${s['attribution']}';
+  }
+}
+
 String _showParallel(Json p) {
   final pairs = [
     for (final m in _list(p, 'matches'))

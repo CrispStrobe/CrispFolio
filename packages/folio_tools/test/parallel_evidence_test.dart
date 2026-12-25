@@ -48,6 +48,8 @@ void main() {
       expect((hit['other_source'] as Json)['edition'], 'Edition b');
       expect((hit['other_source'] as Json)['licence'], 'CC0-1.0');
       expect((result['source'] as Json)['attribution'], 'Credit a');
+      expect(command.show(result), contains('Edition a [CC0-1.0] Credit a'));
+      expect(command.show(result), contains('Edition b [CC0-1.0] Credit b'));
       final pairs = (hit['matches'] as List<Object?>).cast<Json>();
       expect(pairs.map((m) => m['other_token']), [1001, 1000, 1002, 1003, 1004]);
       expect(pairs.map((m) => m['word']), hit['shared']);

@@ -219,6 +219,7 @@ final List<Command> _studyCommands = [
       for (final p in _list(r, 'places')) _showParallel(p),
       if (_list(r, 'places').isEmpty) 'Nothing found',
       if (r['more'] case final n?) '… and $n more',
+      ..._parallelCredits(r),
     ].join('\n').trimRight(),
   ),
   Command(
