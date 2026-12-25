@@ -23,6 +23,18 @@ const markModels = [
     address:
         'https://huggingface.co/cstr/ichkil-GGUF/resolve/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf',
     sha256: '58512cdcb82777174786fee001cf03a6c81e527369ae2a4328e32a01070f19fd',
+    // On WikiNews.
+    measured: [
+      (0.405, 0.27),
+      (0.491, 0.36),
+      (0.586, 0.48),
+      (0.734, 0.67),
+      (0.845, 0.87),
+      (0.885, 0.93),
+      (0.899, 0.95),
+      (0.904, 0.97),
+      (0.906, 0.99),
+    ],
   ),
   MarkModel(
     id: 'marks-hebrew',
@@ -34,6 +46,16 @@ const markModels = [
     address:
         'https://huggingface.co/cstr/nakdimon-GGUF/resolve/0d2ec27da3e5bf3d6d089677f47b925c7dcab85e/nakdimon-f16.gguf',
     sha256: '1a0e012a1fa14826426d8df488f4b3e418024cbfe5eebc9e7952e3ffbad6f5ef',
+    // On the test texts of Nakdimon.
+    measured: [
+      (0.39, 0.25),
+      (0.517, 0.38),
+      (0.615, 0.5),
+      (0.792, 0.75),
+      (0.923, 0.93),
+      (0.975, 0.98),
+      (0.993, 0.99),
+    ],
   ),
   MarkModel(
     id: 'marks-older-hebrew',
@@ -71,9 +93,20 @@ const markModels = [
 abstract interface class MarkingLibrary implements Library {
   Set<String> get installedModels;
 
-  /// For each text the reading of each of its words.
+  /// For each text the reading of each of its words, with the share that the
+  /// model itself gives. [readMarks] gives shares that mean the same for all.
   Future<List<List<Reading>>> mark(MarkModel model, List<String> texts);
 }
+
+/// For each text what [model] reads for each of its words, and how likely each
+/// reading is right.
+Future<List<List<Reading>>> readMarks(
+  MarkingLibrary library,
+  MarkModel model,
+  List<String> texts,
+) async => [
+  for (final words in await library.mark(model, texts)) [for (final r in words) model.judged(r)],
+];
 
 /// The models for [language], the likeliest first. That for modern Hebrew is not
 /// used for the Bible, where it makes more mistakes than the texts alone. The
@@ -117,7 +150,7 @@ Future<ModelReadings> readByModel(
     part.add(pack.text(pack.start(p), pack.end(p)));
     letters += part.last.length;
     if (letters < 10000 && p + 1 < pack.passageCount) continue;
-    passages.addAll(await library.mark(model, part));
+    passages.addAll(await readMarks(library, model, part));
     currentCancellationToken()?.throwIfCancelled();
     onProgress?.call(passages.length / pack.passageCount);
     part.clear();

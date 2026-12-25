@@ -53,7 +53,7 @@ Future<Json> _marks(Library library, Json a) async {
   final model = _markModel(library, language, a['model'] as String);
   final read = model == null
       ? const <List<Reading>>[]
-      : await (library as MarkingLibrary).mark(model, parts);
+      : await readMarks(library as MarkingLibrary, model, parts);
   final wanted = markSources(
     library,
     language,

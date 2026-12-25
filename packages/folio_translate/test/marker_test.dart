@@ -22,8 +22,12 @@ Future<void> main() async {
 
   for (final kind in ['lstm', 'gru']) {
     final path = '$_folder/marker-$kind.gguf';
-    final {'text': text as String, 'marked': marked as String, 'shares': shares as List} =
-        expected[kind] as Map;
+    final {
+      'text': text as String,
+      'marked': marked as String,
+      'shares': shares as List,
+      'weakest': weakest as List,
+    } = expected[kind] as Map;
     final words = [for (final m in wordPattern.allMatches(marked)) m[0]!];
 
     test('$kind: the marks and shares are those of the original', () {
@@ -31,6 +35,7 @@ Future<void> main() async {
       expect([for (final r in read) r.text], words);
       for (final (i, r) in read.indexed) {
         expect(r.share, closeTo(shares[i] as num, 1e-5));
+        expect(r.weakest, closeTo(weakest[i] as num, 1e-5));
       }
     });
 
