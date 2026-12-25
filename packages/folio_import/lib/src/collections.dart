@@ -88,7 +88,7 @@ class Collection {
     this.notes = const [],
     this.closedToBrowsers = false,
     this.alsoMade = false,
-    this.madeAt = CatalogueEntry.ourSite,
+    this.madeAt = CatalogueEntry.ourPacks,
     this.packs,
   });
 

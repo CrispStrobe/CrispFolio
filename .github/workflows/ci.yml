@@ -83,11 +83,11 @@ jobs:
         if: ${{ !cancelled() }}
         working-directory: app
         run: flutter test
-      - name: App, web build (store-safe permissive edition)
+      - name: App, web build (as for Apple's App Store)
         if: ${{ !cancelled() }}
         working-directory: app
         run: FOLIO_STORE_BUILD=true ../tool/build_web.sh
-      - name: App, web build (full open-licence edition)
+      - name: App, web build
         if: ${{ !cancelled() }}
         working-directory: app
         run: ../tool/build_web.sh

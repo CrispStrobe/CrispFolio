@@ -14,16 +14,12 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
    so far only Latin, German, French and Greek were seen in use. The same for footnotes, which
    are read as the manual describes them.
-2. **App releases & two build flavours**: `.github/workflows/release.yml` now builds all supported
-   platforms (Web, CLI for Linux/macOS/Windows, Android APK/AAB, Linux, Windows, macOS, and
-   unsigned iOS IPA) on `v*` tags in two explicit flavours:
-   - **Full open-licence edition** (Web, Android APK, Windows, Linux, macOS): allows downloading
-     all open-licence corpora and models (including CC BY-SA / CC BY-NC-SA downloads such as
-     Perseus, GLAUx, greCy, Sefaria, Hadith).
-   - **Store-safe permissive edition** (`--dart-define=FOLIO_STORE_BUILD=true`, for Apple App Store
-     / iOS / macOS & Google Play): strictly permissive/PD/CC0/CC-BY/MIT/Apache-2.0/BSD only — zero
-     copyleft, zero CC BY-SA, zero CC BY-NC, zero `LGPL-LR` texts or models (`Shelf.canHold` and
-     catalogue/collection filters enforce `storeSafe`).
+2. **App releases**: `.github/workflows/release.yml` builds the web app, the CLI and the apps on
+   `v*` tags. The rule for licences: normal builds and deployments offer texts and models under
+   CC BY-SA and CC BY-NC-SA too. Only the builds for Apple's App Store (iOS and macOS,
+   `--dart-define=FOLIO_STORE_BUILD=true`) leave them out (`Shelf.canHold` and the filters of
+   catalogue and collections). An option, not decided: let readers of the App Store edition
+   download these, too, from `cstr/crispfolio-sources`, if they ask for it in the settings.
    Still open: code-signing certificates, real-device testing on iOS/Android/macOS/Windows, and
    store metadata/submissions.
 3. **Big downloads on phones**: try `wlc` on real phones. It comes as a finished pack of 17 MB now;
@@ -31,10 +27,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 6. **Translations**: run `packages/folio_tools/tool/compare_translations.dart` to compare live
    services and models on texts with a printed translation, with the checks for doubts and chrF as
    measure.
-7. **Search by meaning**: finished directions for more Bibles than the nine there are would take
-   the site (some 800 MB) close to the 1 GB that GitHub Pages allows, so they need another place
-   (`tool/mirror_assets_to_hf.py --upload` stages and mirrors `packs/`, `models/`, `meaning/`, and
-   `sources/` from `gh-pages` to Hugging Face `cstr/crispfolio-assets`).
+7. **Search by meaning**: finished directions for more Bibles than the nine there are. They have
+   room now: `tool/publish_assets.py` puts them into `cstr/crispfolio-sources`.
 8. **Native engines in the app**: build for iOS on a Mac (`native/build.sh ios`) and try it; Windows and
    macOS too. Faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
@@ -74,8 +68,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    `hadith` collection (9 unvocalized Arabic books, ODbL 1.0; non-store). Font problems on the
    Greek/Hebrew corpora are recorded in `CrispStrobe/crisp-diacritics/PLAN.md`. No ghazali.org
    text is mirrored: the site asserts copyright and forbids redistribution; its works would need
-   a separate openly licensed source. Next: add vocalized hadith or OpenITI alternatives if a
-   store-safe licence is found, and more Sefaria texts as needed.
+   a separate openly licensed source. Next: add vocalized hadith or OpenITI alternatives if an
+   open licence is found, and more Sefaria texts as needed.
 17. **Word analysis & morphology (permissive licences)**:
     - **Latin (`la`)**: `LatinCy` `sm` (19 MB), `md` (70 MB), and `lg` (283 MB) are all MIT and
       store-safe; next: convert `la_core_web_trf` (MIT transformer) via `tool/grecy_transformer.py`

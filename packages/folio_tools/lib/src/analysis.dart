@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:folio_analysis/folio_analysis.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart' show CatalogueEntry;
 import 'package:folio_translate/folio_translate.dart' show GgufFile, HebrewModel, NameTagger;
 
 import 'lemmas.dart';
@@ -11,7 +12,7 @@ const _spacy = 'https://huggingface.co';
 
 /// Our own copies, which web pages can load, too. GitHub does not let them load
 /// the files of a release, where greCy is. See `tool/grecy.sh`.
-const _own = 'https://crispstrobe.github.io/CrispFolio/models';
+const _own = '${CatalogueEntry.ourFiles}/models';
 
 /// Models that analyse words, the best for a language first.
 const analysisModels = [

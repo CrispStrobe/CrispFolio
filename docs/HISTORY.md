@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Finished files moved from the site to Hugging Face**: 127 packs, the copies of greCy and the
+  directions for the search by meaning of nine Bibles (774 MB) are in `cstr/crispfolio-sources` now.
+  All editions load them from there, at a fixed commit. The site of the web app had 860 MB and grew
+  with each new dictionary; GitHub Pages allows 1 GB, and every deployment uploaded everything
+  again. It has some 90 MB now. `tool/publish_assets.py` (before: `mirror_assets_to_hf.py`) uploads
+  such files with their licences and checksums, and `tool/deploy_web.sh` leaves them out.
+- **Only builds for Apple's App Store leave out CC BY-SA and CC BY-NC-SA.** The releases for Android,
+  Linux and Windows have one edition, with everything; macOS has the normal one and one for the App
+  Store.
 - **DID-05 · Latin hexameter scansion layer (`scansion.dart`)**: added `parseManualHexameter`,
   `scanLatinHexameter`, `attachScansionLayer`, and `scansionOf` storing quantities, elisions,
   feet, caesurae, and explicit unresolved diagnostics as a separate non-destructive `scansion`

@@ -30,16 +30,22 @@ class CatalogueEntry {
     this._build, {
     this.closedToBrowsers = false,
     this.alsoMade = false,
-    this.madeAt = ourSite,
+    this.madeAt = ourPacks,
     this._ticket,
   });
 
-  /// The packs that are published with the web app.
-  static const ourSite = 'https://crispstrobe.github.io/CrispFolio/packs';
+  /// Where our finished packs, models and directions for the search by meaning
+  /// are. They are too large for the site of the web app, which may have 1 GB. The
+  /// address names a commit, so the files of an older app stay as they were;
+  /// `tool/publish_assets.py` adds files and prints the next one.
+  static const ourFiles =
+      'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+      'b19dc9ccff504b28c79f89829f382187a2774fc9';
+  static const ourPacks = '$ourFiles/packs';
 
   /// A pack made beforehand, because its sources are too large for phones and
   /// browsers. `folio_tools/tool/dictionaries.dart` makes them.
-  CatalogueEntry.made(this.megabytes, this.info, {this.madeAt = ourSite, this._ticket})
+  CatalogueEntry.made(this.megabytes, this.info, {this.madeAt = ourPacks, this._ticket})
     : _build = null,
       alsoMade = true,
       closedToBrowsers = false;
@@ -48,7 +54,7 @@ class CatalogueEntry {
   /// still serve if it is not to be had.
   final bool alsoMade;
 
-  /// The folder of that pack: [ourSite], or elsewhere if there is no room on it.
+  /// The folder of that pack: [ourPacks], or the same at another commit.
   final String madeAt;
 
   /// Whether [build] can make the pack here.
