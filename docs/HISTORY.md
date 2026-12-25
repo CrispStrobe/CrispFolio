@@ -163,6 +163,9 @@ Completed plan items and lanes, newest first.
   Crisp Diacritics (2.7 MB). They decide where the texts are in doubt. Words right with `wlc` and
   `mishnah`: Rashi 82.7 % (with the model 77.7 %), Jerusalem Talmud 68.2 % (62.4 %). On 26,125 words,
   the marks were those of the package crisp_diacritics 0.2.0.
+- **FD-18, rules and model together**: tried and not kept. If the model decides between the texts and
+  the rules where they differ, Rashi loses 0.4 % and the Jerusalem Talmud 0.3 %, and only the Mishnah
+  gains (84.5 → 86.3 %), which is there with its points anyway. It would need both downloads.
 - **FD-12, the native library gives other readings**: the pin of CrispEmbed moved to `c82798a5`. For
   Greek (4,279 words of two speeches of Antiphon, after 21 other texts), the right reading is among
   those shown for 99.09 % of the words, before for 98.92 %. The chosen marks are the same.
