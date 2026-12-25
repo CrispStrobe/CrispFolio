@@ -250,16 +250,41 @@ class _ReaderState extends State<_Reader> {
   Future<void> _offerMatching(PackInfo other) async {
     final shelf = _shelf!, id = matchedId(_info.id, other.id);
     if (shelf.has(id)) return _showBeside(id);
+    final model = _modelToMatch(await shelf.openTransient(other.id));
+    if (!mounted) return;
+    var withModel = false;
     final match = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(tr('{0} is divided differently', [other.shownTitle])),
-        content: Text(
-          tr(
-            'Its passages do not correspond to those of {0}. If one is a translation of the '
-            'other, the app can match the sentences and link the words. This takes some minutes for a '
-            'long text.',
-            [_info.shownTitle],
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                tr(
+                  'Its passages do not correspond to those of {0}. If one is a translation of the '
+                  'other, the app can match the sentences and link the words. This takes some minutes for a '
+                  'long text.',
+                  [_info.shownTitle],
+                ),
+              ),
+              if (model != null)
+                StatefulBuilder(
+                  builder: (context, setState) => CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    value: withModel,
+                    onChanged: (v) => setState(() => withModel = v!),
+                    title: Text(tr('Compare the meaning too')),
+                    subtitle: Text(
+                      '${tr('This finds more where one of the texts has gaps, but takes longer.')} '
+                      '${tr('The model is downloaded first, once for all texts: {0} MB, {1}.', [model.megabytes, model.credit])}',
+                    ),
+                  ),
+                ),
+            ],
           ),
         ),
         actions: [
@@ -273,6 +298,7 @@ class _ReaderState extends State<_Reader> {
     );
     if (match != true || !mounted) return;
     try {
+      if (model != null && withModel) await _download(model);
       final made = await shelf.notices.during(
         tr('Matching {0}. You can go on reading.', [other.shownTitle]),
         shelf.linkWords(_info.id, other.id),
@@ -280,12 +306,39 @@ class _ReaderState extends State<_Reader> {
         onCancel: () => shelf.cancelLinking(_info.id, other.id),
       );
       if (mounted) await _showBeside(made);
+      if (shelf.packs.any((p) => p.id == made && p.notes.any((n) => n.startsWith(matchDoubt)))) {
+        shelf.notices.say(
+          tr('Not all sentences of {0} could be matched with certainty.', [other.shownTitle]),
+          kind: NoticeKind.warning,
+        );
+      }
     } on CancelledException {
       return;
     } catch (e) {
       shelf.notices.say(explain(e), kind: NoticeKind.error);
     }
   }
+
+  /// The smallest model that would help to match the sentences of [other], if
+  /// none is here yet.
+  MeaningSearchModel? _modelToMatch(Pack other) {
+    final shelf = _shelf!;
+    MeaningSearchModel? best(Set<String> models) =>
+        alignmentModel(models, _pack, other, fast: shelf.linksFast);
+    if (best(shelf.installedModels) != null) return null;
+    final fitting = [
+      for (final m in meaningModels)
+        if (shelf.canHold(m) && best({m.id}) != null) m,
+    ]..sort((a, b) => a.megabytes - b.megabytes);
+    return fitting.firstOrNull;
+  }
+
+  Future<void> _download(LocalModel model) => _shelf!.notices.during(
+    tr('Downloading: {0}', [trMessage(model.title)]),
+    _shelf!.getModel(model),
+    progress: () => _shelf!.modelDownloads[model.id],
+    onCancel: () => _shelf!.cancelModelDownload(model.id),
+  );
 
   Future<void> _translate() async {
     final id = await Navigator.of(context).push(
@@ -324,14 +377,7 @@ class _ReaderState extends State<_Reader> {
     final shelf = _shelf!, other = _controller!.beside!.info;
     if (model != null && await _wantsBetterLinks(model) != true || !mounted) return;
     try {
-      if (model != null && !shelf.installedModels.contains(model.id)) {
-        await shelf.notices.during(
-          tr('Downloading: {0}', [trMessage(model.title)]),
-          shelf.getModel(model),
-          progress: () => shelf.modelDownloads[model.id],
-          onCancel: () => shelf.cancelModelDownload(model.id),
-        );
-      }
+      if (model != null && !shelf.installedModels.contains(model.id)) await _download(model);
       await shelf.linkWords(_info.id, other.id, model: model);
       if (mounted && _controller!.beside?.info.id == other.id) {
         await _showBeside(other.id, save: false);

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
 
+import 'alignment_semantics.dart';
 import 'library.dart';
 import 'link_models.dart';
 import 'models.dart';
@@ -110,16 +111,22 @@ bool _sameLanguage(String a, String b) {
 class TranslationLinks {
   TranslationLinks(this._source, this._translation, {this._helpers = const []});
 
-  /// Takes files, so that it can be made in an isolate.
-  TranslationLinks.ofFiles(
+  /// Takes files, so that it can be made in an isolate, and what a model says of
+  /// the sentences.
+  factory TranslationLinks.ofFiles(
     Uint8List source,
     Uint8List translation, {
     List<(Uint8List, Uint8List)> helpers = const [],
-  }) : this(
-         Pack.open(source),
-         Pack.open(translation),
-         helpers: [for (final (s, t) in helpers) (source: Pack.open(s), translation: Pack.open(t))],
-       );
+    SentenceDirections? directions,
+  }) {
+    final links = TranslationLinks(
+      Pack.open(source),
+      Pack.open(translation),
+      helpers: [for (final (s, t) in helpers) (source: Pack.open(s), translation: Pack.open(t))],
+    );
+    if (directions != null) links.matcher?.similarity = similarityOf(directions);
+    return links;
+  }
 
   final Pack _source;
   Pack _translation;
@@ -139,11 +146,6 @@ class TranslationLinks {
   /// sentences mean the same.
   bool? tryNumbers;
 
-  /// Whether the translation had to be matched, and how sure that is. Null if
-  /// both texts are divided alike.
-  bool? get matchReliable => _reliable;
-  bool? _reliable;
-
   /// Does the work in small steps. Each gives the share that is done.
   Iterable<double> run() sync* {
     yield* learn();
@@ -156,7 +158,7 @@ class TranslationLinks {
   /// the sentences first if the texts are divided differently.
   Iterable<double> learn() sync* {
     yield* _matched();
-    yield* _aligner.learn().map((v) => _reliable == null ? v : (1 + v) / 2);
+    yield* _aligner.learn().map((v) => _matcher == null ? v : (1 + v) / 2);
   }
 
   /// The sentences for a [WordLinkModel], none if people have linked the texts.
@@ -197,7 +199,6 @@ class TranslationLinks {
           '"${_source.info.id}" and "${_translation.info.id}" have nothing in common',
         );
       }
-      _reliable = matcher.reliable;
       _translation = Pack.open(matcher.build(id: matchedId(_source.info.id, _translation.info.id)));
     }
     _aligner = TextAligner(_source, _translation, helpers: _helpers);

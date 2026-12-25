@@ -54,6 +54,14 @@ String? likeKey(String word, String language) {
 /// A sentence, or part of one, as token positions, and how many letters it has.
 typedef _Piece = ({int from, int to, int letters});
 
+/// How far the result of a [TextMatcher] can be relied on: places can be off by a
+/// sentence, or by some, or the texts may not belong together at all.
+enum MatchTrust { reliable, approximate, doubtful }
+
+/// The beginning of the note in a text about places where the sentences may not
+/// belong to the passages that a [TextMatcher] put them in.
+const matchDoubt = 'The program was not sure of its division here: ';
+
 /// A word of the source and one of the translation that stand at the same
 /// place. [weight] tells how much that counts: 0 only shows where to look.
 typedef Anchor = ({int source, int translation, double weight});
@@ -194,9 +202,18 @@ class TextMatcher {
 
   /// Whether the words bear the result out, see [proof]. In trials with works of
   /// Plato whose sections were hidden, it was 0.80 to 0.93 if nine words of ten
-  /// came back into the right one, and 0.47 to 0.60 with another work.
-  /// A part of the text that fits badly makes the whole unreliable.
-  bool get reliable => _proof >= 0.75 && doubtful.isEmpty;
+  /// came back into the right one, 0.65 to 0.80 with a freer translation (eight
+  /// words of ten, the others mostly one section off), and 0.42 to 0.60 with
+  /// another work. A part of the text that fits badly makes the whole doubtful.
+  MatchTrust get trust => _proof < _fair || doubtful.isNotEmpty
+      ? MatchTrust.doubtful
+      : _proof < 0.75
+      ? MatchTrust.approximate
+      : MatchTrust.reliable;
+
+  static const _fair = 0.65;
+
+  bool get reliable => trust == MatchTrust.reliable;
 
   /// Stretches of the source, as ranges of tokens, whose words do not bear the
   /// result out although others may.
@@ -801,6 +818,14 @@ class TextMatcher {
 
   /// The translation, divided like the source, once [run] has come to its end.
   /// Marks in the text keep the places it had before.
+  /// Where the match is [doubtful], or everywhere if nothing proves it.
+  String _doubtfulPlaces() => proof < _fair
+      ? 'everywhere'
+      : [
+          for (final d in doubtful)
+            '${source.refs[source.passageOf(d.from)]}–${source.refs[source.passageOf(d.to - 1)]}',
+        ].join(', ');
+
   Uint8List build({required String id}) {
     // The passage of the source that each word belongs to.
     final place = Int32List(translation.tokenCount);
@@ -834,10 +859,12 @@ class TextMatcher {
         numbering: source.info.numbering,
         notes: [
           ...info.notes,
-          'A program divided this text like “${source.info.title}”. Places can be off by a sentence.',
+          'A program divided this text like “${source.info.title}”. Places can be off by '
+              '${trust == MatchTrust.reliable ? 'a sentence' : 'some sentences'}.',
           if (to - from < translation.tokenCount)
             'Left out was what does not belong to “${source.info.title}”: $from words before and '
                 '${translation.tokenCount - to} after it.',
+          if (trust == MatchTrust.doubtful) '$matchDoubt${_doubtfulPlaces()}.',
         ],
       ),
     );

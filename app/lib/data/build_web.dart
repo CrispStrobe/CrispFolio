@@ -62,6 +62,16 @@ Future<Download> downloadPack(
 void Function(JSAny?) _share(void Function(double) onProgress) =>
     (done) => onProgress((done as JSNumber).toDartDouble);
 
+/// What a worker makes a [LinkJob] of again.
+List<JSAny?> _linkValues(LinkJob job) => [
+  job.source.toJS,
+  job.translation.toJS,
+  job.directions?.source.toJS,
+  job.directions?.translation.toJS,
+  (job.directions?.width ?? 0).toJS,
+  for (final (a, b) in job.helpers) ...[a.toJS, b.toJS],
+];
+
 /// Links the words of a translation to its source and gives the new pack.
 Future<Uint8List> linkWords(
   LinkJob job,
@@ -71,11 +81,7 @@ Future<Uint8List> linkWords(
   (desk) async {
     final pack = await desk.run(
       'link',
-      [
-        job.source.toJS,
-        job.translation.toJS,
-        for (final (a, b) in job.helpers) ...[a.toJS, b.toJS],
-      ],
+      _linkValues(job),
       tell: _share(onProgress),
       cancel: cancel,
       transfer: true,
@@ -252,6 +258,16 @@ class _BrowserModels implements ModelStore {
   bool get linksFast => false;
 
   @override
+  Future<SentencePieces?> pieces(LinkJob job) => _beside((desk) async {
+    final found = await desk.run('pieces', _linkValues(job));
+    if (found == null) return null;
+    final [source, translation] = [
+      for (final l in jsonDecode((found as JSString).toDart) as List) (l as List).cast<String>(),
+    ];
+    return (source: source, translation: translation);
+  });
+
+  @override
   Future<Uint8List> link(
     LinkJob job,
     WordLinkModel model,
@@ -261,11 +277,7 @@ class _BrowserModels implements ModelStore {
     (desk) async {
       final pairs = await desk.run(
         'learn',
-        [
-          job.source.toJS,
-          job.translation.toJS,
-          for (final (a, b) in job.helpers) ...[a.toJS, b.toJS],
-        ],
+        _linkValues(job),
         tell: _share((done) => onProgress(done * learningShare)),
         cancel: cancel,
         transfer: true,

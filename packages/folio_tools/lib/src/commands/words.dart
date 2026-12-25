@@ -440,14 +440,10 @@ WordLinkModel? _linkModel(Library library, String? id, Pack source, Pack target)
 /// that is installed, unless that takes many minutes. Null for none.
 MeaningSearchModel? _semanticModel(Library library, String? id, Pack source, Pack target) {
   final fast = library is LinkingLibrary && library.judgesFast;
-  if (id == 'none' || id == null && !isSoonLinked(source, target, judged: true, fast: fast)) {
-    return null;
-  }
+  if (id == 'none') return null;
   final installed = library is MeaningLibrary ? library.installedModels : const <String>{};
   bool fits(MeaningSearchModel m) => m.fits(source.info.language) && m.fits(target.info.language);
-  if (id == null) {
-    return meaningModels.where((m) => m.languages.isEmpty && installed.contains(m.id)).firstOrNull;
-  }
+  if (id == null) return alignmentModel(installed, source, target, fast: fast);
   final model = meaningModel(id);
   if (!fits(model)) throw UserError('"$id" does not know the languages of both texts');
   if (!installed.contains(id)) {
@@ -532,11 +528,7 @@ Future<Json> _align(Library library, Json a) async {
   return {
     'text': source.info.id,
     'translation': stored.info.id,
-    'matched_sentences': ?switch (alignment.matchReliable) {
-      null => null,
-      true => 'reliable',
-      false => 'doubtful',
-    },
+    'matched_sentences': ?alignment.matcher?.trust.name,
     if (alignment.matcher case final m?) ...{
       'source_found': (m.covered * 100).round(),
       if (m.doubtful.isNotEmpty)

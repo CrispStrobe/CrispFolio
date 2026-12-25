@@ -366,6 +366,10 @@ const french = {
   '{0} contains none of these passages': '{0} ne contient aucun de ces passages',
   '{0} is divided differently': '{0} est découpé autrement',
   'Its passages do not correspond to those of {0}. If one is a translation of the other, the app can match the sentences and link the words. This takes some minutes for a long text.': 'Ses divisions ne correspondent pas à celles de {0}. Si l’un est une traduction de l’autre, l’application peut aligner les phrases et relier les mots. Cela prend quelques minutes pour un texte long.',
+  'Compare the meaning too': 'Comparer aussi le sens',
+  'This finds more where one of the texts has gaps, but takes longer.': 'On trouve ainsi davantage là où l’un des textes a des lacunes, mais cela prend plus de temps.',
+  'Not all sentences of {0} could be matched with certainty.':
+      'Toutes les phrases de {0} n’ont pas pu être alignées avec certitude.',
   'Match the sentences': 'Aligner les phrases',
   'Matching {0}. You can go on reading.': 'Alignement de {0}. Vous pouvez continuer à lire.',
   'Translated by a machine, not checked by anyone. Do not quote it.':

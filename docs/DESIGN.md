@@ -141,11 +141,13 @@ for passages like one in such a text, no model is needed then; for words of one'
   has it, and matches there. What stands before and after is left out of the copy, which says so.
 - A model for the search by meaning can say which sentences mean the same (`alignmentSemantics`,
   `folio align --semantic=meaning`; by itself if one is installed). Each sentence is read once. It
-  counts beside length, names and learnt words, not instead of them: of multilingual-e5-small's
+  counts beside length, names and learnt words, not instead of them (the app offers it with the
+  question whether to match): of multilingual-e5-small's
   nearest English sentences to Plato's Greek, only 12 to 22 % are in the right section.
 - Whether a result can be relied on is tried out: words learnt from every other pair of sentences
   must tell the remaining pairs from sentences nearby (`TextMatcher.proof`). Chance gives 0.5.
-  `reliable` needs 0.75, and no stretch of about 50 sentences below 0.6; `doubtful` names those.
+  `reliable` needs 0.75, `approximate` 0.65, and no stretch of about 50 sentences below 0.6;
+  `doubtful` names those.
   How many sentences found a partner says nothing: with another work it can be 99 %.
 - Known places (`--anchors=227a=12,230b=15`) guide the matching. Numbers of passages that are
   printed in the translation are suggested by `suggestAnchors`; since page numbers look the same,
@@ -159,6 +161,11 @@ for passages like one in such a text, no model is needed then; for words of one'
   | one letter in 25 misread | 87–93 % | 87–93 % | 91–94 % |
   | every tenth section missing on both sides | 51–63 % | 51–63 % | 85–90 % |
   | in a volume between two others | 1–4 % | 57–94 % | 91–95 % |
+
+  With Jowett's freer translation, 77 to 86 % of the words of five complete works are in the right
+  section and practically all others in the one beside it. Two of the five are called `reliable`,
+  one `approximate`, and two `doubtful`, each for one stretch: with a free translation the trial
+  is stricter than it need be. No work beside the wrong translation got past `doubtful`.
 
   The 57 % is the Parmenides, which has few names; it is called doubtful, and so are all six
   pairs of works that do not belong together. The weight of the model was chosen on four of the
