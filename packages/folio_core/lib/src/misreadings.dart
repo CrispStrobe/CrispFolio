@@ -19,6 +19,13 @@ n:a s:a a:s d:t t:s a:o o:a o:u u:o y:u ſ:i g:a e:s s:e b:d d:b m:w j:z ro:w fd
 ii:u ii:n iii:m u:ll mn:um it:n tt:n ti:n li:u
 í:i ì:i î:i z:æ e:æ s:æ a:æ œ:æ æ:œ e:œ ſ:f ſ:s ſ:fi ſi:ffi ſl:ffi ſſ:ff ſf:ff fſ:ff ſſ:ss''';
 
+/// In Latin prints `v` and `u` are one letter, and `svum` is `suum`.
+const _alikeInLatin = 'v:u u:v';
+
+/// Good words that the texts of the fathers have far less often than a look-alike:
+/// `quum` for `cum`, and `ib.` for `ibidem`.
+const _genuine = {'quum', 'ib'};
+
 /// In Latin such a letter mostly stands for one with a stroke, as in `veritatē`, which is
 /// short for `veritatem` and not `veritate`.
 final _strokes = RegExp('^[éëèàäöü]:.\$');
@@ -27,7 +34,7 @@ final _digit = RegExp('[0-9]');
 
 /// Changes that also make another good word of one, as `druckt` and `drückt` are both.
 const _delicate = {
-  'a:ä', 'o:ö', 'u:ü', 'r:n', 'n:r', 'e:o', 'z:g', 'g:z', 'm:n', 'e:æ', 'a:æ', //
+  'a:ä', 'o:ö', 'u:ü', 'r:n', 'n:r', 'e:o', 'z:g', 'g:z', 'm:n', 'e:æ', //
   'a:o', 'o:a', 'o:u', 'u:o', 's:e', 'e:s', 'd:t', 't:s', 'a:s', 's:a', 'n:a', 'a:n', //
 };
 
@@ -70,6 +77,7 @@ class Misreadings {
       final here = _text[word] ?? 0;
       if (n * 100000 <= size && here >= 5 && here > 20 * n * share) _doubtful.add(word);
     });
+    _others.addAll(_reference);
     // A word that the text has fifty times as often as others is another one there:
     // `weils` is a word, but hardly one that a dialogue has at every turn.
     _reference.removeWhere((word, n) => (_text[word] ?? 0) > 50 * math.max(1, n * share));
@@ -90,8 +98,9 @@ class Misreadings {
     for (final word in _expected.keys) {
       for (var end = word.length; end > 0 && _beginnings.add(word.substring(0, end)); end--) {}
     }
-    for (final pair in _alike.split(RegExp(r'\s+'))) {
-      if (language == 'la' && _strokes.hasMatch(pair)) continue;
+    final latin = language == 'la';
+    for (final pair in '$_alike${latin ? ' $_alikeInLatin' : ''}'.split(RegExp(r'\s+'))) {
+      if (latin && _strokes.hasMatch(pair)) continue;
       final [read, printed] = pair.split(':');
       final change = (read: read, printed: printed);
       (_changes[read] ??= []).add(change);
@@ -130,6 +139,9 @@ class Misreadings {
 
   /// How many words the text has for each of the reference texts.
   late final double _share;
+
+  /// How often the reference texts have each word, even one that is not taken for known.
+  final _others = <String, int>{};
 
   /// Words that the reference texts have, but perhaps by mistake.
   final _doubtful = <String>{};
@@ -208,6 +220,8 @@ class Misreadings {
         for (final change in _changes[word.substring(at, end)] ?? const <_Change>[]) {
           final less = chance * _chance[change]!;
           if (less < least) continue;
+          // `papa` and `papæ` are both good.
+          if (end == word.length && change.read == 'a' && change.printed == 'æ') continue;
           final other = made + change.printed;
           if (!_beginnings.contains(other)) continue;
           changes.add(change);
@@ -272,7 +286,17 @@ class Misreadings {
       : .5;
 
   String? _accepted(String word, _Best? best) {
-    if (best == null) return null;
+    if (best == null || _genuine.contains(word)) return null;
+    // A volume on the popes has `papa` far more often than others do, but it is no
+    // misprint of theirs, as `hoe` can be, which they have once for 40,000 `hoc`.
+    if (_others[word] case final n?) {
+      if ((_others[best.word] ?? 0) < (n < 3 ? 20 : 100) * n) return null;
+    }
+    // Only names have a `w` in Latin: `Willelmus` is not misread, but `wobis` is.
+    if (best.changes.every((c) => c.read == 'w' && c.printed == 'v') &&
+        (_others[best.word] ?? 0) * 100000 < _size) {
+      return null;
+    }
     if (_reference[word] case final n?) {
       if (n * 1000000 > _size) {
         return _mostly(best) && !_isDelicate(best) || _fillsGap(word, best) ? best.word : null;
@@ -348,7 +372,12 @@ class Misreadings {
     final lower = word.toLowerCase();
     final made = _known.putIfAbsent(lower, () => _accepted(lower, _best(lower)));
     if (made == null) return null;
-    if (word.length > 1 && word == word.toUpperCase() && word != lower) return made.toUpperCase();
+    if (word.length > 1 && word == word.toUpperCase() && word != lower) {
+      final large = made.toUpperCase();
+      // Among capitals `CHRISTVM` is printed so.
+      final kept = word.contains('V') && !word.contains('U') ? large.replaceAll('U', 'V') : large;
+      return kept == word ? null : kept;
+    }
     return word[0] == lower[0] ? made : made[0].toUpperCase() + made.substring(1);
   }
 }

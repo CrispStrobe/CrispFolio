@@ -313,7 +313,7 @@ const _correctedNote =
 
 /// Finished packs of scans whose misread words `folio_tools/tool/corrected.dart` corrected.
 const _correctedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/7d80b19cd8381d55339ba6e4dfcebafe12569a6b/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/de6724fb9730d24dc134b2718cf179d67b0671bd/packs';
 
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'

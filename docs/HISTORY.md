@@ -92,7 +92,7 @@ Completed plan items and lanes, newest first.
   Store.
 - **Bonaventure and Cusanus with misread words corrected**: the eleven parts of the Quaracchi *Opera omnia*,
   two smaller Latin editions and the *Opera* of Nicholas of Cusa (Paris 1514) are now finished packs (74 MB
-  in `cstr/crispfolio-sources`). A program corrected 607,259 of 7,334,220 words by those of 83 Latin texts
+  in `cstr/crispfolio-sources`). A program corrected 608,334 of 7,334,303 words by those of 83 Latin texts
   (8.3 %; in the print of 1514 it is 24 %), and keeps what was read. No person has proofread them. The French
   and English volumes had few mistakes and the German ones are in Gothic type that was read too badly, so these
   stay as they were. The correction itself (`Misreadings`) now also finds frequent mistakes with letters that
@@ -102,7 +102,9 @@ Completed plan items and lanes, newest first.
   with proofread texts of the same works. In seven volumes 79 to 90 % of the words were right before and
   93 to 97 % are now; of the corrections 96 to 98 % are right. The comparison showed which
   letters were still missing, such as `8` for `s`, `c` for `g` and `ii` for `n`, and for Gothic type `b` for `d`
-  and `m` for `w`: in a German volume of 1896, 26,700 of 102,900 words are corrected now, 8,000 before.
+  and `m` for `w`: in a German volume of 1896, 25,600 of 102,900 words are corrected now, 8,000 before.
+  All changes in the 221 volumes of Migne were then counted: a good word that a volume has very often (`papa`,
+  `regula`, `basilica`) had been changed there each time, and no longer is.
 - **DID-05 · Latin hexameter scansion layer (`scansion.dart`)**: added `parseManualHexameter`,
   `scanLatinHexameter`, `attachScansionLayer`, and `scansionOf` storing quantities, elisions,
   feet, caesurae, and explicit unresolved diagnostics as a separate non-destructive `scansion`
