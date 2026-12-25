@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:file_selector/file_selector.dart';
+import 'package:folio_translate/folio_translate.dart' show HtrRecognizerKind;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/arabic_letters.dart';
@@ -193,19 +195,42 @@ class _ServerEndpointSettings extends StatefulWidget {
 class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
   late final TextEditingController _hub = TextEditingController(text: widget.shelf.hubEndpoint);
   late final TextEditingController _ocr = TextEditingController(text: widget.shelf.ocrEndpoint);
+  late final TextEditingController _seg = TextEditingController(
+    text: widget.shelf.htrSegmenterPath,
+  );
+  late final TextEditingController _rec = TextEditingController(
+    text: widget.shelf.htrRecognizerPath,
+  );
+  late HtrRecognizerKind _htrKind = widget.shelf.htrKind;
 
   @override
   void dispose() {
     _hub.dispose();
     _ocr.dispose();
+    _seg.dispose();
+    _rec.dispose();
     super.dispose();
   }
 
   void _save() {
     widget.shelf
       ..hubEndpoint = _hub.text.trim()
-      ..ocrEndpoint = _ocr.text.trim();
+      ..ocrEndpoint = _ocr.text.trim()
+      ..htrSegmenterPath = _seg.text.trim()
+      ..htrRecognizerPath = _rec.text.trim()
+      ..htrKind = _htrKind;
     unawaited(widget.shelf.saveSettings(quiet: true));
+  }
+
+  Future<void> _pickGguf(TextEditingController target) async {
+    final file = await openFile(
+      acceptedTypeGroups: const [
+        XTypeGroup(extensions: ['gguf']),
+      ],
+    );
+    if (file == null || file.path.isEmpty || !mounted) return;
+    setState(() => target.text = file.path);
+    _save();
   }
 
   @override
@@ -229,6 +254,59 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
         ),
         onChanged: (_) => _save(),
       ),
+      if (widget.shelf.supportsLocalOcr) ...[
+        const SizedBox(height: 14),
+        Text(tr('On-device OCR (CrispEmbed GGUF)'), style: Theme.of(context).textTheme.titleSmall),
+        const SizedBox(height: 8),
+        TextField(
+          controller: _rec,
+          decoration: InputDecoration(
+            labelText: tr('Recognizer GGUF (ppocrv6, TrOCR, Qwen3.5 / Medusa)'),
+            suffixIcon: IconButton(
+              tooltip: tr('Choose file'),
+              icon: const Icon(Icons.folder_open_outlined),
+              onPressed: () => unawaited(_pickGguf(_rec)),
+            ),
+          ),
+          onChanged: (_) => _save(),
+        ),
+        const SizedBox(height: 10),
+        TextField(
+          controller: _seg,
+          decoration: InputDecoration(
+            labelText: tr('Segmenter GGUF (Kraken BLLA, optional for line boxes)'),
+            suffixIcon: IconButton(
+              tooltip: tr('Choose file'),
+              icon: const Icon(Icons.folder_open_outlined),
+              onPressed: () => unawaited(_pickGguf(_seg)),
+            ),
+          ),
+          onChanged: (_) => _save(),
+        ),
+        const SizedBox(height: 10),
+        DropdownButtonFormField<HtrRecognizerKind>(
+          initialValue: _htrKind,
+          isExpanded: true,
+          decoration: InputDecoration(labelText: tr('CrispEmbed OCR engine')),
+          items: [
+            DropdownMenuItem(value: HtrRecognizerKind.auto, child: Text(tr('Automatic (GGUF)'))),
+            const DropdownMenuItem(
+              value: HtrRecognizerKind.ppocrv6,
+              child: Text('PP-OCRv6 / Kraken CTC'),
+            ),
+            const DropdownMenuItem(value: HtrRecognizerKind.trocr, child: Text('TrOCR (medieval)')),
+            const DropdownMenuItem(
+              value: HtrRecognizerKind.qwen35,
+              child: Text('Qwen3.5-VL / Medusa'),
+            ),
+          ],
+          onChanged: (v) {
+            if (v == null) return;
+            setState(() => _htrKind = v);
+            _save();
+          },
+        ),
+      ],
     ],
   );
 }

@@ -443,6 +443,22 @@ class Shelf extends ChangeNotifier
   /// server-side OCR. Empty means local/BYOK mode.
   String hubEndpoint = '', ocrEndpoint = '';
 
+  /// Local CrispEmbed GGUF paths for on-device OCR/HTR (desktop & mobile).
+  String htrSegmenterPath = '', htrRecognizerPath = '';
+  HtrRecognizerKind htrKind = HtrRecognizerKind.auto;
+
+  /// Whether on-device CrispEmbed OCR is available on this platform.
+  bool get supportsLocalOcr => _models.supportsLocalOcr;
+
+  /// Runs on-device CrispEmbed OCR on [imageBytes] using the configured GGUF models.
+  Future<HtrPageResult> ocrImage(Uint8List imageBytes, {List<HtrLine>? lines}) => _models.ocrImage(
+    imageBytes,
+    recognizerPath: htrRecognizerPath,
+    segmenterPath: htrSegmenterPath,
+    kind: htrKind,
+    lines: lines,
+  );
+
   /// Reads raw `.folio` pack bytes for export or contribution packaging.
   Future<Uint8List?> readPackBytes(String id) => _storage.read('$id.folio');
 
@@ -503,6 +519,9 @@ class Shelf extends ChangeNotifier
       wishes = s['wishes'] as String? ?? '';
       hubEndpoint = s['hubEndpoint'] as String? ?? '';
       ocrEndpoint = s['ocrEndpoint'] as String? ?? '';
+      htrSegmenterPath = s['htrSegmenterPath'] as String? ?? '';
+      htrRecognizerPath = s['htrRecognizerPath'] as String? ?? '';
+      htrKind = HtrRecognizerKind.values.asNameMap()[s['htrKind']] ?? HtrRecognizerKind.auto;
       language = s['language'] as String?;
       readers = [...?(s['readers'] as List?)?.cast()];
       if (readers.isEmpty) {
@@ -945,6 +964,9 @@ class Shelf extends ChangeNotifier
       'wishes': wishes,
       'hubEndpoint': hubEndpoint,
       'ocrEndpoint': ocrEndpoint,
+      'htrSegmenterPath': htrSegmenterPath,
+      'htrRecognizerPath': htrRecognizerPath,
+      'htrKind': htrKind.name,
       'readers': readers,
       'language': ?language,
     });

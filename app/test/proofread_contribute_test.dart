@@ -6,6 +6,7 @@ import 'package:crispfolio/pages/proofread_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_translate/folio_translate.dart' show HtrRecognizerKind;
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
@@ -125,6 +126,45 @@ void main() {
     expect(postedUrl, 'https://crispstro.be/api/contributions');
     expect(postedBody?['fileName'], 'de-docta-ignorantia-la-ocr-correction.crisp-contrib.zip');
     expect((postedBody?['manifest'] as Map<String, Object?>)['licence'], 'CC-BY-4.0');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('ProofreadPage bulk find & replace skips protected terms and persists HTR settings', (
+    tester,
+  ) async {
+    final storage = MemoryStorage();
+    final shelf = await shelfWith([_ocrText()], storage: storage);
+    shelf
+      ..htrSegmenterPath = '/models/blla.gguf'
+      ..htrRecognizerPath = '/models/medusa.gguf'
+      ..htrKind = HtrRecognizerKind.qwen35;
+    await shelf.saveSettings();
+    final reloaded = await shelfWith(const [], storage: storage);
+    expect(reloaded.htrSegmenterPath, '/models/blla.gguf');
+    expect(reloaded.htrRecognizerPath, '/models/medusa.gguf');
+    expect(reloaded.htrKind, HtrRecognizerKind.qwen35);
+
+    final pack = await shelf.open('cusanus-ocr');
+    await show(tester, shelf, const Size(1100, 900));
+    final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
+    nav.push(MaterialPageRoute<void>(builder: (_) => ProofreadPage(pack: pack))).ignore();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Find & replace'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextField, 'Find'), 'ſ');
+    await tester.enterText(find.widgetWithText(TextField, 'Replace with'), 's');
+    await tester.pumpAndSettle();
+    expect(
+      find.text('1 passages to update · 0 proofread skipped · 0 protected skipped'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('Apply (1)'));
+    await tester.pumpAndSettle();
+    final updated = await shelf.open('cusanus-ocr');
+    expect(updated.passageText(0).trim(), 'In principio sapientia.');
+    expect(proofreadStateOf(updated, 0).rawOcr, 'In principio ſapientia.');
     expect(tester.takeException(), isNull);
   });
 }

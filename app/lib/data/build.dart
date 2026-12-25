@@ -54,6 +54,20 @@ abstract interface class ModelStore {
 
   /// See [MarkingLibrary.mark].
   Future<List<List<Reading>>> mark(MarkModel model, List<String> texts);
+
+  /// Whether native on-device OCR/HTR via CrispEmbed is available on this platform.
+  bool get supportsLocalOcr;
+
+  /// Runs on-device CrispEmbed OCR/HTR on [imageBytes]. When [lines] is provided
+  /// and non-empty, re-recognizes only those pre-segmented lines without running
+  /// layout segmentation.
+  Future<HtrPageResult> ocrImage(
+    Uint8List imageBytes, {
+    required String recognizerPath,
+    String segmenterPath = '',
+    HtrRecognizerKind kind = HtrRecognizerKind.auto,
+    List<HtrLine>? lines,
+  });
 }
 
 typedef OpenModels = ModelStore Function(Storage storage);

@@ -1,10 +1,10 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_translate/folio_translate.dart' show HtrLine, HtrPoint;
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
@@ -16,10 +16,14 @@ import '../theme.dart';
 import '../words/words.dart';
 import 'contribute_page.dart';
 
+/// OCR backend selection inside [ProofreadPage].
+enum OcrBackendChoice { auto, crispEmbed, byokVision, server }
+
 /// Scholarly side-by-side OCR correction and proofreading workspace
 /// (Wikisource ProofreadPage-inspired, enhanced with line-synced folio scans,
-/// non-destructive raw OCR snapshots, inline word diffs, mechanical OCR fixes,
-/// four-state verification badges, and optional Vision-LLM / server OCR).
+/// on-device CrispEmbed HTR/OCR, BYOK Vision OCR across OpenAI/Claude/Gemini/Ollama,
+/// CrispSorter-style bulk find/replace with protected terms, non-destructive raw
+/// OCR snapshots, inline word diffs, and four-state verification badges).
 class ProofreadPage extends StatefulWidget {
   const ProofreadPage({
     super.key,
@@ -52,6 +56,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
   late final TextEditingController _note = TextEditingController();
   late final TextEditingController _reviewer = TextEditingController();
   ProofreadStatus _status = ProofreadStatus.unproofread;
+  OcrBackendChoice _ocrBackend = OcrBackendChoice.auto;
   bool _saving = false;
   bool _runningOcr = false;
   bool _dirty = false;
@@ -184,14 +189,59 @@ class _ProofreadPageState extends State<ProofreadPage> {
     return _attachedScan;
   }
 
+  List<HtrLine>? _activeHtrLines() {
+    for (final page in _folios) {
+      for (final line in page.lines) {
+        if (line.passage != _passage) continue;
+        final bounds = line.bounds;
+        if (bounds == null) continue;
+        return [
+          HtrLine(
+            id: line.ref,
+            type: 'default',
+            regionId: line.region,
+            column: 0,
+            baseline: [for (final p in line.baseline) HtrPoint(p.dx, p.dy)],
+            boundary: [for (final p in line.polygon) HtrPoint(p.dx, p.dy)],
+            bbox: [bounds.left, bounds.top, bounds.right, bounds.bottom],
+            score: 1.0,
+            text: _pack.passageText(_passage).trim(),
+            confidence: line.confidence ?? -1.0,
+          ),
+        ];
+      }
+    }
+    return null;
+  }
+
+  OcrBackendChoice? _resolveOcrBackend(Shelf shelf) {
+    final canLocal = shelf.supportsLocalOcr && shelf.htrRecognizerPath.trim().isNotEmpty;
+    final canByok = shelf.service != null && shelf.service!.kind.listens;
+    final canServer = shelf.ocrEndpoint.trim().isNotEmpty;
+    return switch (_ocrBackend) {
+      OcrBackendChoice.crispEmbed => canLocal ? OcrBackendChoice.crispEmbed : null,
+      OcrBackendChoice.byokVision => canByok ? OcrBackendChoice.byokVision : null,
+      OcrBackendChoice.server => canServer ? OcrBackendChoice.server : null,
+      OcrBackendChoice.auto =>
+        canLocal
+            ? OcrBackendChoice.crispEmbed
+            : canByok
+            ? OcrBackendChoice.byokVision
+            : canServer
+            ? OcrBackendChoice.server
+            : null,
+    };
+  }
+
   Future<void> _runOcr() async {
     if (_runningOcr) return;
     final shelf = ShelfScope.of(context);
-    final ocrUrl = shelf.ocrEndpoint.trim();
-    final service = shelf.service;
-    if (ocrUrl.isEmpty && service == null) {
+    final chosen = _resolveOcrBackend(shelf);
+    if (chosen == null) {
       shelf.notices.say(
-        tr('Configure an OCR server or Vision API in Settings first.'),
+        tr(
+          'Configure on-device CrispEmbed OCR, a BYOK Vision API, or an OCR server in Settings first.',
+        ),
         kind: NoticeKind.warning,
       );
       return;
@@ -206,68 +256,39 @@ class _ProofreadPageState extends State<ProofreadPage> {
         }
         return;
       }
-      final b64 = base64Encode(bytes);
-      String? extracted;
-      if (ocrUrl.isNotEmpty) {
-        final resp = await client.post(
-          Uri.parse(ocrUrl),
-          headers: const {'Content-Type': 'application/json'},
-          body: jsonEncode({
-            'image_base64': b64,
-            'language': _pack.info.language,
-            'ref': _pack.refs[_passage],
-          }),
-        );
-        if (resp.statusCode < 200 || resp.statusCode >= 300) {
-          throw UserError('OCR server HTTP ${resp.statusCode}');
-        }
-        final decoded = jsonDecode(resp.body) as Map<String, Object?>;
-        extracted = (decoded['text'] as String?)?.trim();
-      } else if (service != null) {
-        final base = service.address.replaceAll(RegExp(r'/+$'), '');
-        final uri = Uri.parse('$base/chat/completions');
-        final headers = <String, String>{
-          'Content-Type': 'application/json',
-          if (service.key.isNotEmpty) 'Authorization': 'Bearer ${service.key}',
-        };
-        final prompt =
-            'Transcribe the exact diplomatic text of this historical scan in '
-            '${_pack.info.language} (${_pack.info.title}, passage ${_pack.refs[_passage]}). '
-            'Preserve original spelling and diacritics; output only the transcription.';
-        final resp = await client.post(
-          uri,
-          headers: headers,
-          body: jsonEncode({
-            'model': service.model,
-            'messages': [
-              {
-                'role': 'user',
-                'content': [
-                  {'type': 'text', 'text': prompt},
-                  {
-                    'type': 'image_url',
-                    'image_url': {'url': 'data:image/jpeg;base64,$b64'},
-                  },
-                ],
-              },
-            ],
-          }),
-        );
-        if (resp.statusCode < 200 || resp.statusCode >= 300) {
-          throw UserError('Vision OCR HTTP ${resp.statusCode}');
-        }
-        final decoded = jsonDecode(resp.body) as Map<String, Object?>;
-        final choices = decoded['choices'] as List<Object?>?;
-        final first = choices?.firstOrNull as Map<String, Object?>?;
-        final message = first?['message'] as Map<String, Object?>?;
-        extracted = (message?['content'] as String?)?.trim();
+      final String extracted;
+      switch (chosen) {
+        case OcrBackendChoice.crispEmbed:
+          final result = await shelf.ocrImage(bytes, lines: _activeHtrLines());
+          extracted = [
+            for (final l in result.lines) l.text.trim(),
+          ].where((t) => t.isNotEmpty).join('\n').trim();
+        case OcrBackendChoice.byokVision:
+          extracted = await ocrWithByokService(
+            shelf.service!,
+            bytes,
+            language: _pack.info.language,
+            title: _pack.info.shownTitle,
+            ref: _pack.refs[_passage],
+            client: client,
+          );
+        case OcrBackendChoice.server:
+          extracted = await ocrWithServer(
+            shelf.ocrEndpoint.trim(),
+            bytes,
+            language: _pack.info.language,
+            ref: _pack.refs[_passage],
+            client: client,
+          );
+        case OcrBackendChoice.auto:
+          extracted = '';
       }
       if (!mounted) return;
-      if (extracted == null || extracted.isEmpty) {
+      if (extracted.isEmpty) {
         shelf.notices.say(tr('OCR returned no text.'), kind: NoticeKind.warning);
       } else {
         setState(() {
-          _editor.text = extracted!;
+          _editor.text = extracted;
           _dirty = true;
         });
         shelf.notices.say(tr('OCR text inserted for review'));
@@ -278,6 +299,124 @@ class _ProofreadPageState extends State<ProofreadPage> {
       if (widget.httpClient == null) client.close();
       if (mounted) setState(() => _runningOcr = false);
     }
+  }
+
+  Future<void> _openBulkReplace() async {
+    if (_dirty) {
+      await _saveCurrent();
+      if (!mounted) return;
+    }
+    final shelf = ShelfScope.of(context);
+    final findCtrl = TextEditingController();
+    final replaceCtrl = TextEditingController();
+    final protectedCtrl = TextEditingController();
+    var wholeWord = false;
+    var caseSensitive = true;
+    var includeProofread = false;
+
+    BulkCorrectionPreview computePreview() => previewBulkCorrection(
+      _pack,
+      find: findCtrl.text,
+      replace: replaceCtrl.text,
+      wholeWord: wholeWord,
+      caseSensitive: caseSensitive,
+      includeProofread: includeProofread,
+      protectedTerms: protectedCtrl.text.split(','),
+    );
+
+    final confirmed = await showDialog<BulkCorrectionPreview>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) {
+          final preview = computePreview();
+          return AlertDialog(
+            title: Text(tr('Bulk find & replace')),
+            content: SizedBox(
+              width: 440,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TextField(
+                      controller: findCtrl,
+                      decoration: InputDecoration(labelText: tr('Find')),
+                      onChanged: (_) => setDialogState(() {}),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: replaceCtrl,
+                      decoration: InputDecoration(labelText: tr('Replace with')),
+                      onChanged: (_) => setDialogState(() {}),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: protectedCtrl,
+                      decoration: InputDecoration(
+                        labelText: tr('Protected terms (comma-separated)'),
+                      ),
+                      onChanged: (_) => setDialogState(() {}),
+                    ),
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      value: wholeWord,
+                      title: Text(tr('Whole words only')),
+                      onChanged: (v) => setDialogState(() => wholeWord = v ?? false),
+                    ),
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      value: caseSensitive,
+                      title: Text(tr('Case sensitive')),
+                      onChanged: (v) => setDialogState(() => caseSensitive = v ?? true),
+                    ),
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      value: includeProofread,
+                      title: Text(tr('Include already proofread passages')),
+                      onChanged: (v) => setDialogState(() => includeProofread = v ?? false),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      tr('{0} passages to update · {1} proofread skipped · {2} protected skipped', [
+                        preview.matchCount,
+                        preview.skippedProofread,
+                        preview.skippedProtected,
+                      ]),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+              FilledButton(
+                onPressed: preview.matchCount == 0 ? null : () => Navigator.pop(context, preview),
+                child: Text(tr('Apply ({0})', [preview.matchCount])),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+    findCtrl.dispose();
+    replaceCtrl.dispose();
+    protectedCtrl.dispose();
+    if (confirmed == null || !mounted) return;
+
+    final bytes = applyBulkCorrection(_pack, confirmed, reviewer: _reviewer.text.trim());
+    await shelf.add(bytes);
+    final updated = await shelf.open(_pack.info.id);
+    if (!mounted) return;
+    setState(() {
+      _pack = updated;
+      _folios = folioPagesOf(updated);
+      _loadPassage(_passage);
+    });
+    shelf.notices.say(tr('{0} passages updated', [confirmed.matchCount]));
   }
 
   void _insertSymbol(String symbol) {
@@ -457,6 +596,31 @@ class _ProofreadPageState extends State<ProofreadPage> {
                     )
                   : const Icon(Icons.document_scanner_outlined, size: 18),
               label: Text(tr('Run OCR')),
+            ),
+            DropdownButton<OcrBackendChoice>(
+              value: _ocrBackend,
+              underline: const SizedBox.shrink(),
+              items: [
+                DropdownMenuItem(value: OcrBackendChoice.auto, child: Text(tr('OCR: Auto'))),
+                if (shelf.supportsLocalOcr)
+                  DropdownMenuItem(
+                    value: OcrBackendChoice.crispEmbed,
+                    child: Text(tr('OCR: CrispEmbed')),
+                  ),
+                DropdownMenuItem(
+                  value: OcrBackendChoice.byokVision,
+                  child: Text(tr('OCR: BYOK Vision')),
+                ),
+                DropdownMenuItem(value: OcrBackendChoice.server, child: Text(tr('OCR: Server'))),
+              ],
+              onChanged: (v) {
+                if (v != null) setState(() => _ocrBackend = v);
+              },
+            ),
+            OutlinedButton.icon(
+              onPressed: () => unawaited(_openBulkReplace()),
+              icon: const Icon(Icons.find_replace, size: 18),
+              label: Text(tr('Find & replace')),
             ),
           ],
         ),
