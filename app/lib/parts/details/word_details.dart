@@ -52,8 +52,28 @@ class _WordDetailsState extends State<_WordDetails> {
       found.addAll(byNumber);
       final asked = {for (final e in byNumber) e['dictionary']};
       // Dictionaries that do not know the numbers know the word.
-      for (final e in await define(part['lemma'] ?? part['text']!)) {
-        if (!asked.contains(e['dictionary'])) found.add(e);
+      final primaryWord = part['lemma'] ?? part['text']!;
+      for (final e in await define(primaryWord)) {
+        if (!asked.contains(e['dictionary'])) {
+          found.add(e);
+          asked.add(e['dictionary']);
+        }
+      }
+      // For inflected Arabic words without a lemma layer, fall back to the
+      // clitic-stripped stem and consonantal root so dictionaries still answer.
+      if (found.isEmpty && isArabic(_pack.info.language) && part['lemma'] == null) {
+        final morph = analyzeArabicWord(part['text'] ?? '');
+        if (morph != null) {
+          for (final candidate in {morph.stem, morph.root}) {
+            if (candidate.isEmpty || candidate == primaryWord) continue;
+            for (final e in await define(candidate)) {
+              if (!asked.contains(e['dictionary'])) {
+                found.add(e);
+                asked.add(e['dictionary']);
+              }
+            }
+          }
+        }
       }
     }
     return found;
@@ -114,13 +134,21 @@ class _WordDetailsState extends State<_WordDetails> {
               ? Message(tr('No dictionary article found for this form.'))
               : const SizedBox.shrink(),
         ),
-        if (!_served)
+        if (!_served || !_parts.any((p) => p.containsKey('lemma')))
           ReadingAids(
             _pack,
             kinds: {
-              AidKind.dictionary,
+              if (!_served) AidKind.dictionary,
               if (!_parts.any((p) => p.containsKey('lemma'))) AidKind.words,
             },
+          ),
+        if (_served)
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Text(tr('More dictionaries'), style: theme.textTheme.bodyMedium),
+            children: [
+              ReadingAids(_pack, kinds: const {AidKind.dictionary}),
+            ],
           ),
         if (info.language.startsWith('de'))
           Align(
@@ -221,6 +249,10 @@ class _WordDetailsState extends State<_WordDetails> {
     final code = part['morph'];
     final meaning = code == null ? null : explainMorphology(code, part['lang'] ?? info.language);
     final query = _formsQuery(part);
+    final arabicMorph = part['lemma'] == null && part['pos'] == null && isArabic(info.language)
+        ? analyzeArabicWord(part['text'] ?? '')
+        : null;
+    final studyTarget = part['strong'] ?? part['lemma'];
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Column(
@@ -281,6 +313,26 @@ class _WordDetailsState extends State<_WordDetails> {
             )
           else if (part['pos'] case final pos?)
             Text(trGrammar(explainWordClass(pos)), style: theme.textTheme.bodyMedium),
+          _Usage(key: ValueKey((_pack, token)), pack: _pack, token: token),
+          if (arabicMorph != null) ...[
+            Text(
+              [
+                if (arabicMorph.pos != null) trGrammar(explainWordClass(arabicMorph.pos!)),
+                if (arabicMorph.proclitics.isNotEmpty || arabicMorph.enclitics.isNotEmpty)
+                  arabicMorph.segmentation,
+                '${tr('Root')}: ${arabicMorph.root}',
+              ].join(' · '),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            TextButton.icon(
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              icon: const Icon(Icons.search, size: 20),
+              label: Text(tr('Search root {0}', [arabicMorph.root])),
+              onPressed: () => widget.onSearch(arabicMorph.root),
+            ),
+          ],
           ..._named(context, token),
           if (part[nameLayer] case final kind?) ...[
             Text(
@@ -307,13 +359,93 @@ class _WordDetailsState extends State<_WordDetails> {
               style: theme.textTheme.bodySmall,
             ),
           if (query != null)
-            TextButton.icon(
-              style: TextButton.styleFrom(padding: EdgeInsets.zero),
-              icon: const Icon(Icons.search, size: 20),
-              label: Text(tr('Find all forms in this text')),
-              onPressed: () => widget.onSearch(query),
+            Wrap(
+              spacing: 8,
+              children: [
+                TextButton.icon(
+                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                  icon: const Icon(Icons.search, size: 20),
+                  label: Text(tr('Find all forms in this text')),
+                  onPressed: () => widget.onSearch(query),
+                ),
+                if (studyTarget != null && studyTarget.isNotEmpty)
+                  TextButton.icon(
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                    icon: const Icon(Icons.analytics_outlined, size: 20),
+                    label: Text(tr('Word study')),
+                    onPressed: () => _showWordStudy(context, studyTarget),
+                  ),
+              ],
             ),
         ],
+      ),
+    );
+  }
+
+  Future<void> _showWordStudy(BuildContext context, String target) async {
+    final study = studyWord(_pack, target);
+    final theme = Theme.of(context).textTheme;
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('${tr('Word study')}: ${study.target}'),
+        content: SizedBox(
+          width: 520,
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(tr('{0} occurrences in this text', [grouped(study.total)])),
+                if (study.forms.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  Text(tr('Forms'), style: theme.titleSmall),
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final e in study.forms.entries.take(16))
+                        ActionChip(
+                          label: Text('${e.key} (${grouped(e.value)})'),
+                          onPressed: () {
+                            Navigator.pop(context);
+                            widget.onSearch('"${e.key}"');
+                          },
+                        ),
+                    ],
+                  ),
+                ],
+                for (final f in study.features.entries) ...[
+                  const SizedBox(height: 12),
+                  Text(f.key, style: theme.titleSmall),
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final v in f.value.entries)
+                        Chip(label: Text('${v.key}: ${grouped(v.value)}')),
+                    ],
+                  ),
+                ],
+                if (study.sections.length > 1) ...[
+                  const SizedBox(height: 12),
+                  Text(tr('Distribution'), style: theme.titleSmall),
+                  const SizedBox(height: 4),
+                  Text(
+                    [
+                      for (final s in study.sections.entries.take(20))
+                        '${s.key} (${grouped(s.value)})',
+                    ].join(', '),
+                    style: theme.bodySmall,
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
       ),
     );
   }
@@ -330,3 +462,128 @@ Map<String, String> get _noteTitles => {
   'gap': tr('Gap in the source'),
   Doubt.mark: tr('Perhaps wrong'),
 };
+
+class _Usage extends StatefulWidget {
+  const _Usage({super.key, required this.pack, required this.token});
+
+  final Pack pack;
+  final int token;
+
+  @override
+  State<_Usage> createState() => _UsageState();
+}
+
+class _UsageState extends State<_Usage> {
+  bool _open = false;
+  late final _usage = WordUsage(widget.pack, widget.token);
+  int _run = 0;
+  bool _busy = false;
+  String? _summary;
+
+  void _stop() {
+    _run++;
+    _busy = false;
+    _summary = null;
+  }
+
+  Future<void> _countTexts() async {
+    final shelf = ShelfScope.of(context);
+    final pack = widget.pack;
+    final language = pack.info.language.split('-').first;
+    final byLemma = _usage.lemmaCount != null;
+    final value = pack.layer(byLemma ? 'lemma' : 'text')!.value(widget.token);
+    final ids = [
+      for (final p in shelf.packs)
+        if ((p.references == 'plain' || p.references == 'bible') &&
+            p.language.split('-').first == language)
+          p.id,
+    ];
+    final run = ++_run;
+    setState(() {
+      _busy = true;
+      _summary = null;
+    });
+    var total = 0, covered = 0;
+    try {
+      for (final id in ids) {
+        await Future<void>.delayed(Duration.zero);
+        if (!mounted || run != _run) return;
+        final book = id == pack.info.id ? pack : await shelf.openTransient(id);
+        if (!mounted || run != _run) return;
+        final n = WordUsage.occurrences(book, value, byLemma: byLemma);
+        if (n == null) continue;
+        total += n;
+        covered++;
+      }
+      if (!mounted || run != _run) return;
+      final label = byLemma ? tr('Dictionary form') : tr('This token form');
+      final scope = tr('Texts counted');
+      setState(() => _summary = '$label · $value × $total · $scope $covered/${ids.length}');
+    } catch (error) {
+      if (mounted && run == _run) setState(() => _summary = explain(error));
+    } finally {
+      if (mounted && run == _run) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pack = widget.pack;
+    final style = Theme.of(context).textTheme.bodySmall;
+    Widget example(String text, int count, int token) {
+      final ref = pack.refs[pack.passageOf(token)];
+      return TextButton(
+        onPressed: () => openReader(context, pack.info.id, ref: ref),
+        child: Text('$text × $count · ${shownRef(ref, pack.info.references)}'),
+      );
+    }
+
+    Widget neighbours(String title, List<UsageExample<String>> items) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: style),
+        Wrap(
+          children: [
+            for (final item in items.take(5)) example(item.value, item.count, item.example),
+          ],
+        ),
+      ],
+    );
+
+    String analysis(AttestedReading r) => [
+      if (r.lemma.isNotEmpty) r.lemma,
+      if (r.pos.isNotEmpty) trGrammar(explainWordClass(r.pos)),
+      if (r.morph.isNotEmpty) trGrammar(explainMorphology(r.morph, pack.info.language) ?? r.morph),
+    ].join(' · ');
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextButton.icon(
+          onPressed: () => setState(() {
+            _open = !_open;
+            if (!_open) _stop();
+          }),
+          icon: Icon(_open ? Icons.expand_less : Icons.expand_more),
+          label: Text(tr('Usage in this edition')),
+        ),
+        if (_open) ...[
+          Text('${tr('This token form')} × ${_usage.count}'),
+          if (_usage.lemmaCount case final count?) Text('${tr('Dictionary form')} × $count'),
+          TextButton(
+            onPressed: _busy ? () => setState(_stop) : _countTexts,
+            child: Text(_busy ? tr('Stop counting') : tr('Count in installed texts')),
+          ),
+          if (_busy) const LinearProgressIndicator(),
+          if (_summary case final summary?) Text(summary, style: style),
+          if (_usage.readings.isNotEmpty) ...[
+            Text(tr('Analyses recorded for this form'), style: style),
+            for (final r in _usage.readings) example(analysis(r.value), r.count, r.example),
+          ],
+          if (_usage.before.isNotEmpty) neighbours(tr('Most frequent before'), _usage.before),
+          if (_usage.after.isNotEmpty) neighbours(tr('Most frequent after'), _usage.after),
+        ],
+      ],
+    );
+  }
+}

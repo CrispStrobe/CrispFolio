@@ -89,6 +89,7 @@ class Collection {
     this.closedToBrowsers = false,
     this.alsoMade = false,
     this.madeAt = CatalogueEntry.ourSite,
+    this.packs,
   });
 
   final String id;
@@ -110,25 +111,45 @@ class Collection {
   /// The folder of these packs, see [CatalogueEntry.madeAt].
   final String madeAt;
 
+  /// Of the works that are only to be had as finished packs, whose place is
+  /// `pack:` and the name of the scan in the Internet Archive that they come from:
+  /// the folder of the packs, and what is to be known of them.
+  final ({String at, List<String> notes})? packs;
+
   /// Whether a web page can download its texts, from their server or as packs.
   bool get inBrowsers => !closedToBrowsers || alsoMade;
   final Future<ImportResult> Function(PackInfo info, Work work, Loader fetch) _build;
 
-  CatalogueEntry entry(Work work) => CatalogueEntry(
+  CatalogueEntry entry(Work work) => work.place.startsWith('pack:')
+      ? CatalogueEntry.made(
+          work.kilobytes / 1000,
+          () => _info(
+            work,
+            source: 'https://archive.org/details/${work.place.substring(5)}',
+            notes: packs!.notes,
+          ),
+          madeAt: packs!.at,
+          ticket: '$id\t${work.row}',
+        )
+      : _entry(work);
+
+  PackInfo _info(Work work, {required String source, required List<String> notes}) => PackInfo(
+    id: work.id,
+    title: work.title,
+    author: work.author,
+    edition: work.edition,
+    language: work.language,
+    licence: Licence.parse(work.licence ?? licence),
+    attribution: work.credit ?? credit,
+    source: source,
+    references: work.references,
+    numbering: work.numbering,
+    notes: notes,
+  );
+
+  CatalogueEntry _entry(Work work) => CatalogueEntry(
     work.kilobytes / 1000,
-    () => PackInfo(
-      id: work.id,
-      title: work.title,
-      author: work.author,
-      edition: work.edition,
-      language: work.language,
-      licence: Licence.parse(work.licence ?? licence),
-      attribution: work.credit ?? credit,
-      source: source,
-      references: work.references,
-      numbering: work.numbering,
-      notes: notes,
-    ),
+    () => _info(work, source: source, notes: notes),
     (info, fetch) async {
       final result = await _build(info, work, fetch);
       if (work.book case final book?) result.pack.rename((ref) => '$book.$ref');
@@ -385,12 +406,14 @@ final List<Collection> collections = [
     title: 'Plato: complete works',
     about:
         'The 36 works of the Thrasyllan Plato in Burnet’s Greek, with English Loeb translations '
-        'and Jowett’s alternate version for twelve works, cited by Stephanus section',
+        'and Jowett’s alternate version for twelve works, and in German by Schleiermacher for thirty, '
+        'cited by Stephanus section',
     licence: 'CC-BY-SA-4.0',
     credit:
         'The Plato Reader, John H. Boyer (code MIT), https://github.com/johnhboyer-sys/plato-reader; '
         'Greek: John Burnet, Opera (OCT 1900–07), released CC0 1.0; English: public-domain Loeb '
-        'translations via Perseus TEI (CC BY-SA 4.0); Jowett (3rd ed. 1892, public domain)',
+        'translations via Perseus TEI (CC BY-SA 4.0); Jowett (3rd ed. 1892, public domain); '
+        'Schleiermacher (1804–1809, public domain)',
     source: 'https://plato.johnhboyer.com',
     notes: const [
       'Greek text: Burnet’s Oxford edition, released CC0 1.0 by The Plato Reader; rows follow the '
@@ -403,6 +426,13 @@ final List<Collection> collections = [
       'For word-by-word analysis, add the GLAUx edition of the same work as an aid to the Greek text.',
     ],
     build: _plato,
+    packs: (
+      at: 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/d5820d6314b5d1d2c0459ae900c34d8aa5df6fa8/packs',
+      notes: const [
+        'Friedrich Schleiermacher’s translation as a computer read it from the printed volumes. It is '
+            'not proofread: words are misread, and some headings and page numbers stand in the text.',
+      ],
+    ),
   ),
   Collection(
     id: 'philosophy-translations',

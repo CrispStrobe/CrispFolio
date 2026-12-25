@@ -501,16 +501,24 @@ class TextMatcher {
       if (ls > 0) ratio = lt / ls;
       centre[n] = last;
     }
-    final width = 2 * reach + 1;
-    final like = List.generate(4, (_) => Float32List(width));
-    final close = List.generate(4, (_) => Float32List(width));
+    // Which pieces are in reach of each place. Where the text goes on far from there, such as after a
+    // long passage of its own, the reach goes that far: else no way would lead across.
+    final widths = Int32List(n + 1);
+    int low(int i) => centre[i] - reach;
+    for (var i = 0; i <= n; i++) {
+      final last = math.max(centre[math.max(i - 1, 0)], centre[math.min(i + 1, n)]);
+      widths[i] = math.max(centre[i] + reach, last) - low(i) + 1;
+    }
+    final widest = widths.reduce(math.max);
+    final like = List.generate(4, (_) => Float32List(widest));
+    final close = List.generate(4, (_) => Float32List(widest));
     final best = List.generate(n + 1, (_) => Float64List(0));
     final kind = List.generate(n + 1, (_) => Int8List(0));
-    int low(int i) => centre[i] - reach;
     var highest = double.negativeInfinity, lastI = n, lastJ = m;
 
     for (var i = 0; i <= n; i++) {
       if (i % 16 == 0) yield i / n;
+      final width = widths[i];
       final row = best[i] = Float64List(width)..fillRange(0, width, double.negativeInfinity);
       final choice = kind[i] = Int8List(width);
       // How well each piece in reach fits the source piece before this place.
@@ -550,7 +558,7 @@ class TextMatcher {
           final cost = a > 0 && b > 0 ? usual : gap;
           if (a > i || b > j) continue;
           final y = j - b - low(i - a);
-          if (y < 0 || y >= width) continue;
+          if (y < 0 || y >= widths[i - a]) continue;
           final before = best[i - a][y];
           if (before == double.negativeInfinity) continue;
           var value = before - cost;
@@ -568,13 +576,15 @@ class TextMatcher {
             for (var q = 0; q < a; q++) {
               for (var r = 0; r < b; r++) {
                 final at = j - r - low(i - q);
-                if (at >= 0 && at < width) value += like[(i - q) % 4][at];
+                if (at >= 0 && at < widths[i - q]) value += like[(i - q) % 4][at];
               }
             }
             if (similarity != null) {
               double at(int q, int r) {
                 final at = j - r - low(i - q);
-                return at >= 0 && at < width ? close[(i - q) % 4][at] : -_meaning * _alikeByChance;
+                return at >= 0 && at < widths[i - q]
+                    ? close[(i - q) % 4][at]
+                    : -_meaning * _alikeByChance;
               }
 
               // Every sentence needs one that means the same.

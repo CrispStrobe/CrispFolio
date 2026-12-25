@@ -487,6 +487,21 @@ const french = {
   'Gap in the source': 'Lacune dans la source',
   'Perhaps wrong': 'Peut-être erroné',
   'Find similar passages': 'Chercher des passages similaires',
+  'Texts counted': 'Textes pris en compte',
+  'Stop counting': 'Arrêter le comptage',
+  'Count in installed texts': 'Compter dans les textes installés',
+  'Usage in this edition': 'Emploi dans cette édition',
+  'This token form': 'Cette forme',
+  'Analyses recorded for this form': 'Analyses attestées pour cette forme',
+  'Most frequent before': 'Mots précédents les plus fréquents',
+  'Most frequent after': 'Mots suivants les plus fréquents',
+  'Dictionary form': 'Forme de dictionnaire',
+  'Automatic matching': 'Automatique',
+  'Exact tokens': 'Formes exactes',
+  'Normalised spelling': 'Orthographe normalisée',
+  'Match lemmas': 'Lemmes seuls',
+  'Tap a highlighted word to see its match': 'Touchez un mot surligné pour voir sa correspondance',
+  'Matching key': 'Clé de comparaison',
   'Similar passages': 'Passages similaires',
   'No other place in your texts of this language shares its uncommon words.':
       'Aucun autre passage de vos textes dans cette langue ne partage ces mots rares.',
@@ -725,4 +740,26 @@ const french = {
   'This work is not among the texts that CrispFolio offers.':
       'Cette œuvre ne fait pas partie des textes proposés par CrispFolio.',
   'This work is not in your library yet.': 'Cette œuvre n’est pas encore dans votre bibliothèque.',
+
+  // Author/work browsing, word study, Arabic morphology, and selectable word aligners
+  'Browse': 'Parcourir',
+  'Browse by author and work': 'Parcourir par auteur et œuvre',
+  'Editions and translations grouped by author, work, and language':
+      'Éditions et traductions regroupées par auteur, œuvre et langue',
+  'Group by': 'Regrouper par',
+  'By author': 'Par auteur',
+  'By source': 'Par source',
+  'More dictionaries': 'Autres dictionnaires',
+  'Root': 'Racine',
+  'Search root {0}': 'Rechercher la racine {0}',
+  'Word study': 'Étude du mot',
+  '{0} occurrences in this text': '{0} occurrences dans ce texte',
+  'Forms': 'Formes',
+  'Distribution': 'Répartition',
+  'Choose word aligner…': 'Choisir l’aligneur de mots…',
+  'Choose word aligner': 'Choisir l’aligneur de mots',
+  'Statistical (built-in, offline)': 'Statistique (intégré, hors ligne)',
+  'Co-occurrence alignment from the texts alone': 'Alignement par cooccurrence à partir des textes seuls',
+  'Co-occurrence alignment with Arabic clitic stemming':
+      'Alignement par cooccurrence avec segmentation des clitiques arabes',
 };

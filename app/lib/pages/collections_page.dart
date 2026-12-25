@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/hits.dart';
 import '../parts/offers.dart';
 import '../parts/status_bar.dart';
 import '../words/words.dart';
@@ -87,15 +88,20 @@ enum _LicenceFilter { all, permissive, ccBy, shareAlike, nonCommercial }
 const _catalogueFilterId = ':catalogue';
 
 /// Scholarly source browser and search across the catalogue and all collections,
-/// with compact 1-row Collection, Language, and Licence dropdown filters.
+/// supporting both the canonical `Author → Work → Language / Source / Variant`
+/// hierarchy and technical corpus/collection browsing, with 1-row dropdown filters.
 class CollectionsPage extends StatefulWidget {
-  const CollectionsPage({super.key, this.collection, this.initialQuery});
+  const CollectionsPage({super.key, this.collection, this.initialQuery, this.byAuthor = false});
 
   /// Null for all sources (catalogue + collections).
   final Collection? collection;
 
   /// Optional search query pre-filled from the library quick-search bar.
   final String? initialQuery;
+
+  /// Whether to start in `Author → Work → Variant` grouping instead of the
+  /// technical per-collection list.
+  final bool byAuthor;
 
   @override
   State<CollectionsPage> createState() => _CollectionsPageState();
@@ -108,6 +114,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
   late final _field = TextEditingController(text: widget.initialQuery ?? '');
   Timer? _pause;
   late String _query = widget.initialQuery ?? '';
+  late bool _byAuthor = widget.byAuthor;
   String? _collectionId;
   String? _language;
   _LicenceFilter _licence = _LicenceFilter.all;
@@ -331,6 +338,20 @@ class _CollectionsPageState extends State<CollectionsPage> {
         child: Row(
           children: [
             if (widget.collection == null) ...[
+              PopupMenuButton<bool>(
+                tooltip: tr('Group by'),
+                onSelected: (v) => setState(() => _byAuthor = v),
+                itemBuilder: (_) => [
+                  PopupMenuItem(value: true, child: Text(tr('By author'))),
+                  PopupMenuItem(value: false, child: Text(tr('By source'))),
+                ],
+                child: _filterChip(
+                  context,
+                  label: _byAuthor ? tr('By author') : tr('By source'),
+                  active: _byAuthor,
+                ),
+              ),
+              const SizedBox(width: 8),
               PopupMenuButton<String>(
                 tooltip: tr('Source'),
                 onSelected: (v) => setState(() => _collectionId = v.isEmpty ? null : v),
@@ -412,6 +433,51 @@ class _CollectionsPageState extends State<CollectionsPage> {
 
   Widget _list(BuildContext context, _Listed all, List<CatalogueEntry> catEntries) {
     const sides = EdgeInsets.symmetric(horizontal: 20);
+    if (widget.collection == null && !_hasFilters && _byAuthor) {
+      final counts = <String, ({int variants, Set<String> languages})>{};
+      void tally(PackInfo info) {
+        final author = authorGroupOf(info);
+        if (author.isEmpty) return;
+        final cur = counts.putIfAbsent(author, () => (variants: 0, languages: <String>{}));
+        cur.languages.add(info.language.split('-').first);
+        counts[author] = (variants: cur.variants + 1, languages: cur.languages);
+      }
+
+      for (final e in catEntries) {
+        if (isText(e.info())) tally(e.info());
+      }
+      for (final (c, works) in all) {
+        for (final w in works) {
+          tally(c.entry(w).info());
+        }
+      }
+      final authors = counts.entries.toList()
+        ..sort((a, b) {
+          if (a.key == 'Bible') return -1;
+          if (b.key == 'Bible') return 1;
+          if (a.key == "Qur'an") return -1;
+          if (b.key == "Qur'an") return 1;
+          return b.value.variants.compareTo(a.value.variants);
+        });
+      return ListView.builder(
+        padding: sides,
+        itemCount: authors.length,
+        itemBuilder: (context, i) {
+          final e = authors[i];
+          final langs = (e.value.languages.toList()..sort()).take(5).join(', ');
+          return ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(e.key),
+            subtitle: Text('${grouped(e.value.variants)} · $langs'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              _field.text = e.key;
+              setState(() => _query = e.key);
+            },
+          );
+        },
+      );
+    }
     if (widget.collection == null && !_hasFilters) {
       return ListView(
         padding: sides,

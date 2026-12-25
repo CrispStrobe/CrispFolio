@@ -155,8 +155,10 @@ for passages like one in such a text, no model is needed then; for words of one'
 - `tool/schleiermacher.sh` divides the scanned volumes of Schleiermacher's Plato so. In the first five
   volumes all 30 works were found where they are, none on the words of another, and all are called
   `reliable` (without a model five of the 26 that were tried were not, and the Parmenides was lost).
-  Of some 35 places that were read beside the Greek, one was a few sentences off. The Republic is
-  `doubtful` in 498d–502a: it is divided rightly there too, but the scan can hardly be read.
+  Of some 35 places that were read beside the Greek, one was a few sentences off. The Republic
+  comes from an edition of 1870, whose notes `tool/platos_staat.py` leaves out by where the lines stand
+  on the page. That edition prints the numbers of Stephanus in the margin: of 209 that could be
+  read, all fit, not counting that the scan often reads 3 for 2.
 - `folio_tools/tool/alignment_benchmark.dart` measures this. Words in the right Stephanus section,
   for six dialogues of Plato (Burnet's Greek, Loeb's English, cut into pages of 400 words):
 

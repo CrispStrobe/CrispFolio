@@ -662,6 +662,7 @@ void main() {
       'check': {'text': 'gnt', 'translation': 'gnt-de'},
       'phrases': {'text': 'gnt'},
       'lexicon': {'language': 'grc'},
+      'study': {'text': 'gnt', 'word': 'λόγος'},
     };
     final library = MemoryLibrary([
       for (final p in _library.packs) await _library.open(p.id),
@@ -1495,6 +1496,43 @@ void main() {
     expect(((verbs['lemmas'] as List).single as Map)['lemma'], 'εἰμί');
     final filtered = await lexicon(lib, {'query': 'θεο'});
     expect(((filtered['lemmas'] as List).single as Map)['lemma'], 'θεός');
+  });
+
+  test('study command returns Perseus-style grammatical breakdown for lemma and Strongs', () async {
+    final b = PackBuilder(info('gnt-s', 'grc', 'bible'))
+      ..passage('JHN.1.1')
+      ..token(
+        'λόγος',
+        after: ' ',
+        layers: {
+          'lemma': 'λόγος',
+          'strong': 'G3056',
+          'pos': 'NOUN',
+          'morph': 'Case=Nom|Number=Sing',
+        },
+      )
+      ..passage('JHN.1.14')
+      ..token(
+        'λόγον',
+        after: '.',
+        layers: {
+          'lemma': 'λόγος',
+          'strong': 'G3056',
+          'pos': 'NOUN',
+          'morph': 'Case=Acc|Number=Sing',
+        },
+      );
+    final lib = MemoryLibrary([Pack.open(b.build())]);
+    final study = commands.singleWhere((c) => c.name == 'study');
+
+    final byLemma = await study(lib, {'text': 'gnt-s', 'word': 'λογος'});
+    expect(byLemma['total'], 2);
+    expect((byLemma['features'] as Map)['Case'], {'Acc': 1, 'Nom': 1});
+    expect(study.show(byLemma), contains('λόγος: 2 occurrence(s)'));
+
+    final byStrong = await study(lib, {'text': 'gnt-s', 'word': 'G3056'});
+    expect(byStrong['by_strong'], isTrue);
+    expect(byStrong['total'], 2);
   });
 
   test('a model that repeats itself is cut off', () async {

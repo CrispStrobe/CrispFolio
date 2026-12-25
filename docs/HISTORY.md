@@ -8,6 +8,30 @@ Completed plan items and lanes, newest first.
   words before the citation: at *Aen.* 4.545 `revello`, "to tear away, remove", and `Sidon`. The command line has
   `folio attested`, assistants `find_articles_citing`. Finding the marks of a text is quicker for it, too: all
   4,230 places in the *History of Animals* take 0.3 seconds instead of 4.5.
+- **Multi-platform dual-flavour releases, Author→Work hierarchy, permissive morphology, WordStudy, and aligner benchmarks**:
+  expanded `.github/workflows/release.yml` to build all supported platforms (Web, CLI for
+  Linux/macOS/Windows, Android APK/AAB, Linux, Windows, macOS, and unsigned iOS IPA) in both
+  **full open-licence** and **store-safe permissive** (`FOLIO_STORE_BUILD=true`) flavours, and
+  added store-safe web build & Python tool unit test checks to `.github/workflows/ci.yml`;
+  added canonical `Author → Work → Language → Source/Variant` grouping (`work_identity.dart`),
+  author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, and
+  same-work parallel filtering in `ReaderController` (never offering unrelated authored works for
+  alignment); registered permissive `LatinCy la_core_web_md` (70 MB, MIT), `LatinCy la_core_web_lg`
+  (283 MB, MIT), and `DictaBERT-joint` (710 MB, CC BY 4.0); added pure-Dart MIT Classical/Quranic
+  Arabic morphological segmenter & root extractor (`arabic_morph.dart`), wired into `DetailView`,
+  dictionary stem/root fallback, and Arabic statistical word alignment (`wordStem`); fixed
+  `_WordDetails` so morphological analysis aids and additional dictionaries are always available
+  even when Wiktionary is installed; added Perseus/BibleWorks-style `WordStudy` (`word_study.dart`,
+  `folio study` / MCP `word_study`, and `DetailView` dialog); added selectable word aligners
+  (`Choose word aligner…`) and per-language Precision/Recall/F1/AER benchmark harness
+  (`align_benchmark.dart`, `tool/benchmark_aligners.dart`); updated `PLAN.md`, `README.md`,
+  EN/DE/FR i18n, and unit tests.
+- **Word usage (DID-02)**. Counts of forms and lemmas, recorded analyses of the same
+  form and frequent adjacent tokens with links to examples. Optional counts across
+  installed texts report coverage. Dictionary articles share two columns when space permits.
+- **Parallel search evaluation (DID-01)**. A local benchmark runs the four modes on
+  Greek and Latin references, scores distinct passages and reports control hits. See
+  [README](../README.md#checking-parallel-search) for scope and interpretation.
 - **Places in dictionaries open the text**: a tap on `Il. 1.1` in the complete Liddell-Scott-Jones or in Lewis
   and Short shows the line and a translation from the library, or offers the text for download. Of 700,000
   citations with an address in the files of Perseus, 9 of 10 belong to works that the collections have. The
@@ -15,6 +39,14 @@ Completed plan items and lanes, newest first.
   from texts in places (Cicero, Pliny, Plautus, songs in tragedies, single numbers after a full citation), which
   `PerseusPlaces` and `findCitedPlace` settle. Tried on 24 works: 97 to 100 % of the places are found where
   the edition is complete and has the numbers by which it is cited. Details in [DESIGN](DESIGN.md).
+- **Inspect parallel passages (DID-01)**. Tap a match in either excerpt to highlight
+  its partner. Both headings open the respective editions. The app, CLI and MCP share
+  automatic, exact token, normalised spelling and strict lemma modes. Strict lemma
+  matching skips texts without lemma layers and individual words without a lemma.
+- **Parallel passages (DID-01)**. The command line now shows paired words and reference
+  ranges. Structured results include both source records, token positions and the spelling
+  key used for each form or lemma. Repeated keys pair in reading order. Ranking is unchanged.
+
 - **Aristotle in Greek, English and German**: added the `aristotle` collection and
   `mirror_aristotle.py`: 47 works (including Porphyry's *Isagoge*) from The Aristotle Reader's
   CC0 line corpus; English facing translations for all 47 works (Reader primaries where
@@ -97,6 +129,10 @@ Completed plan items and lanes, newest first.
   and bumped the CrispEmbed pin in `native/build.sh` and `native/build.bat` to `4757079d` (PR #352
   Medusa numpy fix, word-alignment registry entries, LightOnOCR-2 HF parity, and opt-in
   multi-threaded quantization).
+- **Matching no longer fails at a long passage of its own**: a translation with more than some 160 sentences in
+  one place that the source does not have, such as pages scanned twice, ended in an error.
+- **Schleiermacher's Plato beside the Greek**: thirty works of the `plato` collection in German, as finished
+  packs from `cstr/crispfolio-sources`, all but the Republic, whose scan can hardly be read.
 - **Schleiermacher's Plato, divided like the Greek**: `tool/schleiermacher.sh` finds each dialogue in the scanned
   volumes and gives it the sections of Stephanus, linked word by word (`tool/match_volume.dart` does so for any
   volume, and tells if two works claim the same words). A translation keeps its first and last sentences if a

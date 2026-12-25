@@ -84,10 +84,14 @@ const frenchMessages = {
   'greCy grc_proiel_sm (PROIEL, NT/Herodotus)': 'greCy grc_proiel_sm (PROIEL, NT/Hérodote)',
   'UGARIT grc-ner-xlmr (Ancient Greek NER)': 'UGARIT grc-ner-xlmr (NER grec ancien)',
   'LatinCy la_core_web_sm (Latin)': 'LatinCy la_core_web_sm (latin)',
+  'LatinCy la_core_web_md (Latin, vectors)': 'LatinCy la_core_web_md (latin, vecteurs)',
+  'LatinCy la_core_web_lg (Latin, large vectors)': 'LatinCy la_core_web_lg (latin, grands vecteurs)',
   'spaCy de_core_news_sm (German)': 'spaCy de_core_news_sm (allemand)',
   'spaCy en_core_web_sm (English)': 'spaCy en_core_web_sm (anglais)',
   'spaCy fr_core_news_sm (French)': 'spaCy fr_core_news_sm (français)',
   'DictaBERT-tiny-joint (Modern Hebrew)': 'DictaBERT-tiny-joint (hébreu moderne)',
+  'DictaBERT-joint (Modern Hebrew, 12-layer BERT)':
+      'DictaBERT-joint (hébreu moderne, BERT 12 couches)',
   'PhilBerta-WordAlignment (grc/la ↔ en/la)': 'PhilBerta-WordAlignment (grc/la ↔ en/la)',
   'UGARIT grc-alignment (XLM-R multilingual)': 'UGARIT grc-alignment (XLM-R multilingue)',
   'multilingual-e5-base (Q8_0, 768-d, ~100 languages)':
@@ -412,7 +416,7 @@ const frenchMessages = {
 
   // Plato collection
   'Plato: complete works': 'Platon : œuvres complètes',
-  'The 36 works of the Thrasyllan Plato in Burnet’s Greek, with English Loeb translations and Jowett’s alternate version for twelve works, cited by Stephanus section': 'Les 36 œuvres du canon thrasylléen de Platon en grec de Burnet, avec les traductions anglaises Loeb et la version parallèle de Jowett pour douze œuvres, citées par section de Stephanus',
+  'The 36 works of the Thrasyllan Plato in Burnet’s Greek, with English Loeb translations and Jowett’s alternate version for twelve works, and in German by Schleiermacher for thirty, cited by Stephanus section': 'Les 36 œuvres du canon thrasylléen de Platon en grec de Burnet, avec les traductions anglaises Loeb, la version parallèle de Jowett pour douze œuvres et la traduction allemande de Schleiermacher pour trente, citées par section de Stephanus',
   'Plato text is not a list': 'Le texte de Platon n’est pas une liste',
   'Plato row is not an object': 'La ligne de Platon n’est pas un objet',
   'Plato row needs ref and text': 'La ligne de Platon a besoin d’une référence et d’un texte',

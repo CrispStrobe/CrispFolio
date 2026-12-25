@@ -1,7 +1,7 @@
 /// Finds several works in a volume of translations, and divides each like its
 /// source, as `folio align` does for one.
 ///
-///     dart run packages/folio_tools/tool/match_volume.dart [--semantic=<model>] [--keep=<folder>] [--out=<folder> [--as=<name>]] <volume> <text>[=<title>] …
+///     dart run packages/folio_tools/tool/match_volume.dart [--semantic=<model>] [--keep=<folder>] [--out=<folder> [--as=<name>]] <volume> <text> …
 ///
 /// Prints for each work, in the order of the volume, which words of the volume it
 /// is, and how far that can be relied on. Works that claim the same words are
@@ -9,12 +9,14 @@
 /// sentence is kept in the folder `--keep`; the volume is then read only once.
 /// `--out` is for the finished texts. With `--as=schleiermacher-deu`, that beside
 /// `tlg0059.tlg012.plato-grc` is called `tlg0059.tlg012.schleiermacher-deu`, so
-/// that the two are known to be one work. The texts are in `$FOLIO_HOME`.
+/// that the two are known to be one work; if a collection has a text of that name,
+/// its title, edition and source are taken from there. The texts are in `$FOLIO_HOME`.
 library;
 
 import 'dart:io';
 
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_tools/io.dart';
 
@@ -38,8 +40,7 @@ Future<void> main(List<String> arguments) async {
   final encoder = model == null ? null : KeptEncoder(await library.encoder(model), option('keep'));
 
   final found = <_Found>[];
-  for (final work in ids.skip(1)) {
-    final [id, ...title] = work.split('=');
+  for (final id in ids.skip(1)) {
     final source = await library.open(id);
     final links = TranslationLinks(source, volume), matcher = links.matcher!;
     if (encoder != null) {
@@ -60,10 +61,15 @@ Future<void> main(List<String> arguments) async {
     ));
     if (out != null) {
       final made = Pack.open(links.pack), name = option('as');
+      final as = name == null ? made.info.id : '${id.substring(0, id.lastIndexOf('.'))}.$name';
+      final known = (await findEntry(as))?.info();
       final info = PackInfo.fromJson({
         ...made.info.toJson(),
-        if (name != null) 'id': '${id.substring(0, id.lastIndexOf('.'))}.$name',
-        if (title.isNotEmpty) 'title': title.single,
+        ...?known?.toJson(),
+        'id': as,
+        // What was said of the volume does not hold for the work, but how it was divided does.
+        if (known != null)
+          'notes': [...known.notes, ...made.info.notes.skip(volume.info.notes.length)],
       });
       File('$out/${info.id}.folio').writeAsBytesSync(PackBuilder.from(made, info: info).build());
     }

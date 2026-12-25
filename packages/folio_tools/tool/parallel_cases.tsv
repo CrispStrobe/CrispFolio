@@ -1,0 +1,9 @@
+# source pack	query	target pack	known targets	unrelated controls
+# Matthew, replies in the wilderness. Compare the cross-references at Matthew 4:4,7,10.
+sblgnt	MAT.4.4	lxx-swete	DEU.8.3	GEN.10.2
+sblgnt	MAT.4.7	lxx-swete	DEU.6.16	GEN.10.2
+sblgnt	MAT.4.10	lxx-swete	DEU.6.13	GEN.10.2
+# Latin biblical prose, including competing Gospel passages in the search corpus.
+vulgata	MAT.4.4	vulgata	DEU.8.3	GEN.10.2
+vulgata	MAT.4.7	vulgata	DEU.6.16	GEN.10.2
+vulgata	MAT.4.10	vulgata	DEU.6.13	GEN.10.2

@@ -206,19 +206,26 @@ final List<Command> _studyCommands = [
     'Finds unmarked quotations, borrowed phrases and parallel accounts: places that share uncommon '
         'words close together, in any form and order. Compares a passage, a chapter or a whole text '
         'with itself and the other installed texts of its language. A shared phrase may also be '
-        'chance or common usage: judge each place in its context.',
+        'chance or common usage: judge each place in its context. Matches give the key, '
+        'lemma or form, and zero-based token positions in each text.',
     const [
       _text,
       Param('ref', 'Only this passage or chapter; without it, the whole text'),
       Param('with', 'Ids of the texts to compare with, with commas'),
+      Param(
+        'mode',
+        'auto uses lemmas where available, exact compares printed tokens, spelling normalises '
+            'variants, lemma requires both texts to be tagged and skips untagged words',
+        fallback: 'auto',
+      ),
       Param('limit', 'Most places to show', type: 'integer', fallback: 20),
     ],
     _parallels,
     (r) => [
-      for (final p in _list(r, 'places'))
-        '${p['ref']}  ${p['text']}\n  = ${p['in']} ${p['other_ref']}  ${p['other_text']}\n    ${p['score']}: ${(p['shared'] as List).join(' ')}\n',
+      for (final p in _list(r, 'places')) _showParallel(p),
       if (_list(r, 'places').isEmpty) 'Nothing found',
       if (r['more'] case final n?) '… and $n more',
+      ..._parallelCredits(r),
     ].join('\n').trimRight(),
   ),
   Command(
@@ -581,5 +588,37 @@ final List<Command> _studyCommands = [
             '${(e['gloss'] as String).isEmpty ? '' : '  — ${e['gloss']}'}'
             '  [${e['works']}w]',
     ].join('\n'),
+  ),
+  Command(
+    'study',
+    'word_study',
+    'Perseus / BibleWorks style grammatical word-study breakdown for a lemma or Strong’s number '
+        '(e.g. "λόγος" or "G3056") across a text: surface forms, POS, morphological feature counts '
+        '(case, tense, mood, voice, number), book/section spread, and sample references.',
+    const [
+      _text,
+      Param(
+        'word',
+        'Lemma (diacritic-insensitive) or Strong’s number (G/H prefix)',
+        required: true,
+      ),
+      Param('samples', 'Maximum sample occurrences to list', type: 'integer', fallback: 10),
+    ],
+    _study,
+    (r) {
+      final features = r['features'] as Map<String, Object?>;
+      final forms = r['forms'] as Map<String, Object?>;
+      final sections = r['sections'] as Map<String, Object?>;
+      return [
+        '${r['target']}: ${r['total']} occurrence(s)',
+        if (forms.isNotEmpty)
+          'Forms: ${[for (final e in forms.entries.take(12)) '${e.key} (${e.value})'].join(', ')}',
+        for (final f in features.entries)
+          '  ${f.key}: ${[for (final v in (f.value as Map<String, Object?>).entries) '${v.key} ${v.value}'].join(', ')}',
+        if (sections.isNotEmpty)
+          'Sections: ${[for (final e in sections.entries.take(12)) '${e.key} (${e.value})'].join(', ')}',
+        _credit(r),
+      ].join('\n');
+    },
   ),
 ];

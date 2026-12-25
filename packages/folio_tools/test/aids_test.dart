@@ -140,7 +140,8 @@ void main() {
 
   test('Hebrew is analysed by a model of another kind', () async {
     for (final language in ['he', 'hbo']) {
-      expect(analysisFor(_info(language)).single.id, 'words-he');
+      expect(analysisFor(_info(language)).first.id, 'words-he');
+      expect(analysisFor(_info(language)).map((m) => m.id), ['words-he', 'words-he-large']);
     }
     final text = importPlain(
       'בראשית ברא אלהים. את הארץ, ואת השמים.\n\nברא אלהים',

@@ -5,11 +5,18 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
    so far only Latin, German, French and Greek were seen in use. The same for footnotes, which
    are read as the manual describes them.
-2. **App releases**: build and try on real iOS, Android, macOS and Windows
-   devices; then store entries and signing. Keep an App Store build
-   (`--dart-define=FOLIO_STORE_BUILD=true`) that omits NC/share-alike
-   downloadable packs, and a full build that offers all of them. No CC
-   BY-NC/BY-SA text may ship in either app binary.
+2. **App releases & two build flavours**: `.github/workflows/release.yml` now builds all supported
+   platforms (Web, CLI for Linux/macOS/Windows, Android APK/AAB, Linux, Windows, macOS, and
+   unsigned iOS IPA) on `v*` tags in two explicit flavours:
+   - **Full open-licence edition** (Web, Android APK, Windows, Linux, macOS): allows downloading
+     all open-licence corpora and models (including CC BY-SA / CC BY-NC-SA downloads such as
+     Perseus, GLAUx, greCy, Sefaria, Hadith).
+   - **Store-safe permissive edition** (`--dart-define=FOLIO_STORE_BUILD=true`, for Apple App Store
+     / iOS / macOS & Google Play): strictly permissive/PD/CC0/CC-BY/MIT/Apache-2.0/BSD only — zero
+     copyleft, zero CC BY-SA, zero CC BY-NC, zero `LGPL-LR` texts or models (`Shelf.canHold` and
+     catalogue/collection filters enforce `storeSafe`).
+   Still open: code-signing certificates, real-device testing on iOS/Android/macOS/Windows, and
+   store metadata/submissions.
 3. **Big downloads on phones**: try `wlc` on real phones. It comes as a finished pack of 17 MB now;
    a browser on a computer needs 3 seconds and 220 MB of memory for it.
 6. **Translations**: run `packages/folio_tools/tool/compare_translations.dart` to compare live
@@ -60,7 +67,23 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    text is mirrored: the site asserts copyright and forbids redistribution; its works would need
    a separate openly licensed source. Next: add vocalized hadith or OpenITI alternatives if a
    store-safe licence is found, and more Sefaria texts as needed.
-17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
+17. **Word analysis & morphology (permissive licences)**:
+    - **Latin (`la`)**: `LatinCy` `sm` (19 MB), `md` (70 MB), and `lg` (283 MB) are all MIT and
+      store-safe; next: convert `la_core_web_trf` (MIT transformer) via `tool/grecy_transformer.py`
+      for full transformer accuracy in the store-safe edition.
+    - **Ancient Greek (`grc`)**: `odyCy grc_odycy_joint_sm` (20 MB, MIT, store-safe) is live;
+      `chcaa/grc_odycy_joint_trf` (474 MB, MIT) is verified on HF and next to convert for
+      store-safe Greek transformer morphology/syntax; `greCy` (`CC-BY-NC-SA-4.0`) stays in the full
+      edition.
+    - **Hebrew (`hbo` / `he`)**: `MACULA Hebrew` (CC BY 4.0, complete Bible morph+syntax),
+      `DictaBERT-tiny-joint` (185 MB, CC BY 4.0), and `DictaBERT-joint` (710 MB, 12-layer BERT,
+      CC BY 4.0) are all store-safe.
+    - **Arabic (`ar`)**: lightweight pure-Dart MIT morphological & triliteral root analyser
+      (`analyzeArabicWord` in `folio_core`) now runs offline in `DetailView`, dictionary stem/root
+      fallback, and statistical word alignment (`wordStem`); next: convert Apache-2.0
+      `CAMeL-Lab/bert-base-arabic-camelbert-ca-pos-msa` for full Classical Arabic POS/syntax and
+      import Quranic Arabic morphology/root tables under a permissive licence.
+    - **Still open**: Persian, Syriac, and Coptic neural analysers under permissive licences.
 18. **LOGION / greCy model licence**: resolved in December 2026 for our use: greCy code is MIT but the
     treebank-trained models are CC BY-NC-SA 4.0 (NER CC BY-SA 4.0), so we label and filter them as
     non-store downloads. The LOGION pre-training weights still have no separate licence statement;
@@ -98,21 +121,63 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-23. **The Plato Reader parity**: the `plato` collection mirrors the 36-work Greek (Burnet,
-    CC0), Loeb English and Jowett variants with Stephanus section refs and speaker labels; added
-    the six-shelf grouped collection view with blurbs and disputed-work labels, a recurrent
-    phrase page with per-text and all-installed-texts corpus scope (`PhraseStatistics`), a corpus-wide lemma lexicon page (`LexiconPage`), a Greek keyboard/Beta Code
-    sheet, simultaneous multi-column translation comparison for all parallel works (including
-    Plato Burnet + Loeb + Jowett via the Compare dropdown and `/read/a,b,c/REF` deep links), and
-    public-domain philosophy translations (Schleiermacher's German Plato OCR plus Project
-    Gutenberg translations of Aristotle through Nietzsche). Existing features cover parallel
-    side-by-side reading, clickable dictionary forms, lemma/morph search with GLAUx or greCy
-    aids, exact Stephanus citation lookup, resume, offline packs and themes. Still open: Morpheus/greCy 3.8.2 lemmatisation in Dart
-    (MPL-2.0 routes above; currently GLAUx + LSJ + greCy 3.7.5 models), one row per
-    speaker turn (currently grouped by Stephanus section), and exact section alignment for
-    Schleiermacher in the collection: `tool/schleiermacher.sh` makes one pack for each work, divided like
-    the Greek (see "Translations" in docs/DESIGN.md). They wait for an upload to
-    `cstr/crispfolio-sources` and a place in the `plato` collection. The scan of volume 2-1 has two pages
-    twice (Meno 97e–99e), which stand in the text as they are.
-    The scan of volume 3-1 (Republic) is too badly read to be offered: find a better one.
+23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
+    - **Done**: canonical `Author → Work → Language → Source/Variant` hierarchy (`work_identity.dart`,
+      author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, same-work
+      parallel candidate filtering in `ReaderController`), multi-column comparison & `/read/a,b,c/REF`
+      deep links for all parallel works (Bibles, Plato Burnet + Loeb + Jowett + 30 Schleiermacher
+      works, Aristotle, Quran, etc.), complete Perseus LSJ (`lsj-full`) and Lewis & Short
+      (`lewis-short`) with clickable citations, Perseus/BibleWorks-style `WordStudy` & `WordUsage`
+      (`studyWord`, `folio study` / MCP `word_study`, `DetailView`), multi-dictionary lookup +
+      independent morphology aid offers (fixing the Wiktionary-hides-morphology bug), live offline
+      Arabic morphology & root search, selectable word aligners (`Choose word aligner…`) with
+      `tool/benchmark_aligners.dart` (Precision/Recall/F1/AER per language pair), on-device WMT21 &
+      M2M-100 translation with backend picker, in-app deterministic diplomatic → edition expander,
+      `PhraseStatistics.of`, `LexiconPage`, and CLI/MCP `phrases`/`lexicon`.
+    - **Still open**:
+      - **Word alignment for `ar ↔ de` / `he ↔ de` / modern pairs**: convert & benchmark multilingual
+        neural aligners (`awesome-align` Apache-2.0 / `multilingual-e5` SimAlign MIT) per language
+        pair (`grc-en`, `grc-de`, `la-de`, `ar-de`, `ar-en`, `hbo-de`) against gold alignments.
+      - **Permissive transformer morphology & paradigms**: convert `grc_odycy_joint_trf` (MIT,
+        store-safe) and `la_core_web_trf` (MIT, store-safe), plus Morpheus/greCy 3.8.2 lemmatisation
+        and declension/conjugation paradigm tables.
+      - **SWORD / Bible Workshop**: Treasury of Scripture Knowledge (TSK, public domain) verse-level
+        cross-reference panel and reverse-interlinear export.
+      - **Quran Workshop**: Surah/Juz/revelation-order navigator, word-by-word Quranic root/lemma
+        concordance, and permissive tafsir editions.
+      - **Plato Reader**: one row per speaker turn (currently grouped by Stephanus section),
+        upload Schleiermacher's Republic (`tool/platos_staat.py`) to `cstr/crispfolio-sources`, and
+        deduplicate the two twice-scanned pages in volume 2-1 (Meno 97e–99e).
 24. **Aristotle in Greek, English and German**: the `aristotle` collection mirrors 47 Greek works from The Aristotle Reader (CC0), English facing translations for all 47 works (public domain, Perseus CC BY-SA 4.0, or the Reader's column-aligned public-domain secondaries Owen and Wallace), and three German Project Gutenberg translations (Rolfes, Gudemann), aligned per Bekker column with line-milestone annotations. Still open: more German translations (IA OCR and further PD editions), paragraph-level English/German projections inside columns, and citations for the remaining minor works.
+25. **Classical reading tools** from the [Didaskalia directory](https://didaskalia.app/tools/).
+    Use these as design references. Keep processing local and check code, data and model
+    licences independently before importing anything.
+    - **DID-01 · Tesserae / Diogenes**. Run the [benchmark](../packages/folio_tools/tool/parallel_cases.tsv)
+      against installed editions. Review unlabelled results, expand beyond Matthew with
+      independent Latin prose and harder controls, and report coverage by mode. Keep
+      possible echoes distinct from verified citations.
+    - **DID-02 · Logeion / Alpheios**. Add a named collection filter to installed-text
+      counts, score collocations against background frequency and distinguish parser
+      suggestions (item 21) from analyses already recorded in the edition. Check the
+      dictionary columns on real tablets and profile large Hebrew and Greek libraries.
+    - **DID-03 · Sefaria / Scaife / Perseus**. Open a cited range alongside commentary and
+      translations. Round-trip edition, start and end through a shareable link. Exercise
+      Hebrew RTL, mismatched verse numbering and missing editions without silent substitution.
+    - **DID-04 · Papyri.info**. Round-trip an openly licensed EpiDoc fixture through TEI
+      import and export. Preserve line numbers, gaps, uncertain letters and supplied text.
+      Let readers switch diplomatic and normalised views without losing the source.
+    - **DID-05 · Hypotactic / Pede Certo / Hexameter.co**. Start with a manually annotated
+      Latin hexameter. Show quantities, elision, feet and unresolved scans as a separate
+      layer. Evaluate Greek separately before adding automatic suggestions.
+
+26. **Medieval primary-source digitisation, incunabula and unedited theology** — see
+    [MEDIEVAL_SOURCES.md](MEDIEVAL_SOURCES.md) for the dated licence/data audit,
+    GW/ISTC/VD16 discovery versus actual scan rights, witness inventory, and scoped MED-01–12
+    tasks. Prioritise manuscripts and early prints of Sentences commentaries, quaestiones,
+    summae, tractatus, mystical theology and sermons; build an independently verified
+    Eckhart/Cusanus source-network including Aldobrandinus de Tuscanella and Cusa's annotated
+    library. Begin with per-layer rights validation and MDZ rights-cleared IIIF pilots,
+    then the Sentences and Aldobrandinus witness pilots. Distinguish modern-edition gaps
+    from inaccessible editions, and bibliographic record counts from digitised/transcribed
+    witness counts. No bulk import of restricted or unverified catalogues or scans; preserve
+    existing separately controlled optional-collection and store-build policies.
