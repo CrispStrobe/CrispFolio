@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **DID-05**. Revised Latin syllabification and mixed-text screening.
+  [Independent checks](HEXAMETER.md) cover 13 additional Latin books,
+  four Greek books and prose windows of six to nine words.
+
 - **Attested forms in tables**: the word study arranges the forms of a word that a text really has as
   a grammar does: a table for each tense, voice and mood, or for each gender, with cases or persons by
   number and how often each form occurs. Works with the analyses of all our texts: Greek New

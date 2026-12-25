@@ -430,6 +430,8 @@ const _diphthongs = {'ae', 'oe', 'au'};
 // particles, interjections and loans normally has the diphthong.
 bool _joinedEu(String word, int offset) {
   final lower = word.toLowerCase();
+  // Present participle of eo, including the compound forms.
+  if (lower.startsWith('eunt', offset)) return false;
   if (offset == 0) return lower.length == 2 || !_isVowelChar(lower[2]);
   if (offset == 1 && lower.startsWith('teucr')) return true;
   return const {
@@ -444,6 +446,9 @@ bool _joinedEu(String word, int offset) {
     'peleus',
     'atreus',
     'tydeus',
+    'nereus',
+    'proteus',
+    'prometheus',
   }.contains(lower);
 }
 
@@ -469,15 +474,33 @@ bool _joinedPair(String word, int offset, String pair, bool bronze) {
   if (pair == 'ae' && offset == 0 && _air.hasMatch(word)) return bronze;
   // Greek genitive plural -a-um, e.g. Danaum and Achaum.
   if (pair == 'au' && word.endsWith('aum') && offset == word.length - 3) return false;
+  // Tro-es has hiatus, but Troezen and its inflections keep oe.
+  if (pair == 'oe' && offset == 2 && (word.startsWith('troes') || word == 'troem')) {
+    return false;
+  }
   if (pair == 'oe' && offset == 1 && word.startsWith('coerc')) return false;
   if (pair == 'ei' && offset == 1 && word.startsWith('deind')) return true;
-  if (pair == 'ui' && offset == 1 && (word == 'huic' || word == 'cui')) return true;
+  if (pair == 'ui' &&
+      offset == 1 &&
+      (word == 'huic' ||
+          word == 'cui' ||
+          word.startsWith('cuique') ||
+          word.startsWith('cuiquam') ||
+          word == 'cuivis')) {
+    return true;
+  }
   return _diphthongs.contains(pair);
 }
 
+// Iulus has vocalic initial i, unlike Iuppiter and ius.
+final _iulus = RegExp(r'^iul(us|um|o|i|e)$');
+// The Greek patronymic Priam-e-i-a has a syllabic i between vowels.
+final _priamEia = RegExp(r'^priamei[ao](?:m|s|que)?$');
 final _air = RegExp(r'^aer($|a$|e$|is$|em$|i$|i[auo])');
 final _glideU = RegExp(r'^(?:ad|as|con|dis|per|in)?su(?:a[dv]|as[aeiou]|et)');
-final _glideI = RegExp(r'^(?:ab|ad|con|dis|in|ob|sub|trans|pro|re)(?=i(?:ect|ung|ug|ur|us|ac))');
+final _glideI = RegExp(
+  r'^(?:ab|ad|con|dis|in|ob|sub|trans|pro|re)(?=i(?:ect|ung|unx|unc|ug|ur|us|ac))',
+);
 
 // Small original quantity lexicon. Unmarked letters stay ambiguous, including
 // inflectional endings and common variants. No reference or verse is a key.
@@ -485,6 +508,10 @@ final _quantityHints = <String, String>{
   for (final form
       in '''
     mē tē sē dē ē quī quōs quā sī sīc ō nōbīs sēsē
+    ăit ĕgŏ nĕquĕ dĕdĭt tū nē hīs quō dĕŭs dĕās dĕī
+    crūdēlĭs ămŏr crūdēlī pĭĕtātĕ sŏlĭō
+    ŏpŭlĕntĭa nŏdīs prĭŏr fīnĭs rŭĭt ĭgnī sēcum
+    cŭpīdō vĭcēs hērōs lăcrĭmās ĕquōs ĕquō
     trōiānus trōiāna trōiānō trōiānīs trōiānōs trōiānum
     rŭtŭlō rŭtŭlī rŭtŭlōs crīnīta crīnītus lībāte lĭbĕt
     pătĕrās prĕcĭbŭs grăvĭdī lăcĕssīta cedrō itălus
@@ -658,10 +685,13 @@ HexameterLineScan scanLatinHexameter(
           continue;
         }
       }
-      if (beforeVowel && c == 'i') {
+      if (beforeVowel && c == 'i' && !(i == 6 && _priamEia.hasMatch(plain))) {
         final between = i > 0 && _isVowelChar(w[i - 1]) && !(i >= 2 && lower[i - 2] == 'q');
         final compound = prefix?.end == i;
-        if (i == 0 || between || compound || (i == 2 && plain.startsWith('abiet'))) {
+        if ((i == 0 && !_iulus.hasMatch(plain)) ||
+            between ||
+            compound ||
+            (i == 2 && plain.startsWith('abiet'))) {
           stream.write(between ? 'jj' : 'j');
           continue;
         }
@@ -711,7 +741,10 @@ HexameterLineScan scanLatinHexameter(
         lowerCurr.endsWith('m') &&
         _isVowelChar(currWord[currWord.length - 2]);
     final initialGlide =
-        lowerNext.startsWith('i') && nextWord.length > 1 && _isVowelChar(nextWord[1]);
+        lowerNext.startsWith('i') &&
+        !_iulus.hasMatch(lowerNext.split('').map(_stripMacron).join()) &&
+        nextWord.length > 1 &&
+        _isVowelChar(nextWord[1]);
     final nextStartsVowelOrH =
         (!initialGlide && _isVowelChar(nextWord[0])) ||
         (lowerNext.startsWith('h') && nextWord.length >= 2 && _isVowelChar(nextWord[1]));
@@ -845,10 +878,21 @@ HexameterLineScan scanLatinHexameter(
           2;
   final marked = raw.any((v) => _longVowels.contains(v.text) || v.fixedShort);
   final single = raw[active[active.length - 2]].wordIndex != tail;
-  if (mixedText &&
-      !marked &&
-      (noBreak || single || longEnding || spondaic || conflicts > 0 || doubtful >= 2)) {
-    return decline('Insufficient evidence for verse in mixed Latin text');
+  if (mixedText && !marked) {
+    // One unusual boundary is common in verse (especially a final est).
+    // Only relax the normal cadence when independent quantities support it.
+    final unusual = (noBreak ? 1 : 0) + (single || longEnding ? 1 : 0);
+    final supported = active
+        .take(active.length - 1)
+        .where((i) => raw[i].fixedLong || raw[i].hint == 1)
+        .length;
+    if (spondaic ||
+        conflicts > 0 ||
+        unusual > 1 ||
+        (unusual == 1 && (doubtful > 1 || supported < 4)) ||
+        (doubtful >= 2 && (doubtful > 2 || supported < 6))) {
+      return decline('Insufficient evidence for verse in mixed Latin text');
+    }
   }
   if (!marked &&
       (weakClose ||

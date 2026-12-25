@@ -11,6 +11,69 @@ spondees (S) in feet 1–5. The sixth foot is long plus anceps. Exact agreement
 requires all five feet. Abstentions count as misses. This metric does not test
 syllable alignment, word links, caesura choice or elision placement.
 
+## Latin recall and independent Greek check after PR 26
+
+The Latin scanner distinguishes consonantal *i* in *coniunx* from vocalic
+*i* in *Iulus*, and treats *Troes*, *euntis* and *cuique* separately.
+Additional word quantities are soft preferences. The conventional caesura
+ranking stays in place. A better syllable count can move the predicted break.
+
+For unmarked Latin, `mixedText: true` still rejects a spondaic fifth or a
+lexical quantity conflict. A single unusual ending or absent central break
+can now pass when four non-final syllables have independent support for
+length. This recovers verse ending in *est*. The ordinary mode remains
+the reader default. The following counts are exact matches over all lines,
+with PR 26 first and the revised scanner second.
+
+| Sample | Lines | Ordinary feet | Mixed feet | Unique break, ordinary | Explicit marks, ordinary |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `latin_recall` · Georgics 3–4, Metamorphoses 13–15, Lucan 6–7 | 5,520 | 5,222 → 5,264 | 5,044 → 5,202 | 2,063 → 2,071 of 2,117 | None |
+| `latin_marks` · Aeneid 1 and 5 | 1,582 | 1,477 → 1,500 | 1,400 → 1,473 | 587 → 594 of 612 | 135 → 136 of 142 |
+| `latin_followup` · Metamorphoses 4 and 6, Lucan 8–9 | 3,495 | 3,283 → 3,316 | 3,160 → 3,258 | 1,186 → 1,193 of 1,221 | None |
+| `greek_recall` · Iliad 10 and 15, Odyssey 11 and 16 | 2,286 | 2,228 → 2,228 | N/A | 1,034 → 1,034 of 1,052 | None |
+
+We froze the initial rules before scoring the first two Latin samples.
+They yielded 6,760 ordinary and 6,671 mixed exact patterns. Four newly
+missed lines showed that *Troezena* keeps its diphthong and *Priameia*
+needs a separate *i*. Correcting these recovered all four in both modes.
+The table reports that rerun. In ordinary mode all 6,699 previously correct
+lines survived. Mixed mode gained 240 and lost nine. On the explicit Aeneid
+marks, mixed mode rose from 129 to 135. The one additional explicit match
+in ordinary mode is too small to establish a general gain.
+
+Only the third Latin sample was reserved through those corrections. Its
+net gap between ordinary and mixed exact matches fell from 123 to 58.
+Among lines with multiple candidate breaks and one hidden punctuation
+cue, ordinary matches rose from 757 to 766 of 911. Greek matched 272 of
+327 such cues. These cues and unique possible breaks are proxies, distinct
+from explicit annotation. Greek predictions were unchanged.
+
+The independent annotations are David Chamberlain's [Hypotactic](https://hypotactic.com/latin/about.html)
+HTML syllable tags ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+These are new books from the same annotator. No verse corpus ships with
+the app. In table order, the converter removed 3, 15, 6 and 1 unsuitable
+rows and 7, 30, 1 and 158 normalized duplicates before scoring. The common
+conversion and attribution notes below apply to these sets as well.
+
+### Prose at four window lengths
+
+The new public-domain transcriptions in `latin_prose_passages.txt` begin
+with Seneca, *Epistulae* 1, Cato, *De agri cultura* preface, and Pliny
+the Younger, *Epistulae* 6.16. Punctuation was stripped. For each width
+the test restarts at each passage and drops the incomplete tail. Windows
+from different widths overlap, so the 171 observations are correlated.
+
+| Words | Windows | Ordinary, both | Mixed PR 26 | Mixed revised |
+| ---: | ---: | ---: | ---: | ---: |
+| 6 | 52 | 3 | 0 | 0 |
+| 7 | 45 | 8 | 0 | 2 |
+| 8 | 39 | 2 | 0 | 0 |
+| 9 | 35 | 2 | 0 | 1 |
+
+The gain in verse recall cost three extra prose matches. Mixed screening
+still accepted only 2/90 of the five earlier prose authors' windows.
+These samples do not warrant automatic genre classification.
+
 ## Latin verse and mixed text after PR 25
 
 The Latin scanner groups *eu* in additional Greek names and uses more
@@ -253,7 +316,7 @@ With Python 3, curl, the project Dart SDK and resolved packages, run
 
 ```sh
 work=$(mktemp -d)
-for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5; do
+for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16; do
   curl -fsSL "https://hypotactic.com/latin/$book.html" -o "$work/$book.html" || exit 1
 done
 python3 tool/prepare_latin_hexameter.py "$work" dev > "$work/dev.tsv" || exit 1
@@ -264,7 +327,7 @@ for book in iliad4 iliad22 odyssey10 odyssey22; do
   curl -fsSL "$src/$book.txt" -o "$work/$book.txt" || exit 1
 done
 python3 tool/prepare_hexameter.py "$work" > "$work/greek.tsv" || exit 1
-for split in la grc confirm latin_next greek_next latin_mixed latin_final latin_check; do
+for split in la grc confirm latin_next greek_next greek_recall latin_mixed latin_final latin_check latin_recall latin_marks latin_followup; do
   python3 tool/prepare_caesura.py "$work" "$split" > "$work/$split.jsonl" || exit 1
 done
 cd packages/folio_tools
@@ -273,7 +336,8 @@ dart run tool/evaluate_caesura.dart la "$work/confirm.jsonl"
 dart run tool/evaluate_caesura.dart grc "$work/grc.jsonl"
 dart run tool/evaluate_caesura.dart la "$work/latin_next.jsonl"
 dart run tool/evaluate_caesura.dart grc "$work/greek_next.jsonl"
-for split in latin_mixed latin_final latin_check; do
+dart run tool/evaluate_caesura.dart grc "$work/greek_recall.jsonl"
+for split in latin_mixed latin_final latin_check latin_recall latin_marks latin_followup; do
   dart run tool/evaluate_caesura.dart la "$work/$split.jsonl"
   dart run tool/evaluate_caesura.dart la-mixed "$work/$split.jsonl"
 done

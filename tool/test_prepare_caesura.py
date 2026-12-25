@@ -1,9 +1,14 @@
 import unittest
 
-from prepare_caesura import reference
+from prepare_caesura import BOOKS, GREEK, LATIN, reference
 
 
 class CaesuraTest(unittest.TestCase):
+    def test_every_split_has_an_overlap_order(self):
+        self.assertCountEqual((*GREEK, *LATIN), BOOKS.keys())
+        books = [name for split in BOOKS.values() for name in split]
+        self.assertEqual(len(books), len(set(books)))
+
     def test_blind_text_excludes_punctuation_and_elided_break(self):
         def word(pattern):
             labels = {"-": "long", "u": "short", "_": "elided"}
