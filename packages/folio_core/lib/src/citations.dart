@@ -396,6 +396,16 @@ final _platoRe = RegExp(
   unicode: true,
 );
 
+/// The Patrologiae of Migne are cited by volume and column: `PG 3, 585 B`, `PL XXXII, 661`,
+/// `P.G., t. 87/3, col. 2852-2856`. The columns go on through the parts of a volume.
+final _migneRe = RegExp(
+  r'(?<![\p{L}\p{M}\d])M?P\.?\s?([GL])\.?\s*,?\s*(?:(?:tom|vol|[Bb]d|t)\.\s*)?'
+  r'(\d{1,3}|[IVXLC]{1,9})(?:\s?[./]\s?[1-3](?=\s*[,:]|\s+col)|[¹²³])?'
+  r'(?:\s*[,.:]\s*(?:(?:col{1,2}|cc?|Sp)\.\s*)?|\s+col{1,2}\.\s*)'
+  r'(\d{1,4})(?!\d)(?:\s?[A-D](?!\p{L}))?(?:\s?[-–]\s?(?:(\d{1,4})(?!\d)(?:\s?[A-D](?!\p{L}))?|[A-D](?!\p{L}))|\s?(?:sqq?|ff?|ss?)(?!\p{L})\.?)?(?![\p{L}\d])',
+  unicode: true,
+);
+
 /// Titles that several have used, such as De Trinitate, count only with the author.
 final List<_ClassicalPattern> _classicalPatterns = [
   _ofAristotle('metaphysica', r'Metaph(?:ysic(?:a|s|orum))?'),
@@ -535,7 +545,28 @@ List<InlineCitation> findCitations(String text) {
     );
   }
 
-  // 4. Scripture.
+  // 4. Migne, by volume and column.
+  for (final m in _migneRe.allMatches(text)) {
+    final volume = _parseNumber(m[2]!);
+    if (volume == null || volume > (m[1] == 'G' ? 161 : 221)) continue;
+    final column = int.parse(m[3]!), last = int.tryParse(m[4] ?? '') ?? 0;
+    // The works of Augustine have marks with the volume, as they can go over two.
+    final greek = m[1] == 'G';
+    found.add(
+      InlineCitation(
+        start: m.start,
+        end: m.end,
+        display: m[0]!,
+        kind: CitationKind.classical,
+        targetRef: greek ? '$column' : '$volume.$column',
+        targetEndRef: greek && last > column ? '$last' : null,
+        authorHint: 'migne',
+        workHint: 'p${m[1]!.toLowerCase()}$volume',
+      ),
+    );
+  }
+
+  // 5. Scripture.
   for (final m in _scriptureRe.allMatches(text)) {
     final name = m[2]!, hasDot = m[3] != null, compact = m[6]!.isEmpty;
     var start = m.start;
@@ -715,6 +746,10 @@ List<_Holding> _holdingsOf(PackInfo info) => _holdings[info] ??= () {
       names.any((name) => text.contains(plain(name).trimRight()));
   final id = plain(info.id);
   return [
+    // The edition says where in Migne it is: `PG 3, 585–998`, `Migne, Patrologia Latina 36–37`.
+    if (_inMigne.firstMatch(info.edition ?? '') case final m?)
+      for (var v = int.parse(m[2]!); v <= int.parse(m[3] ?? m[2]!); v++)
+        (author: 'migne', work: '${m[1] == 'PG' ? 'pg' : 'pl'}$v', part: null),
     for (final (author: author, work: work) in _works)
       if (begins(by, _authorAliases[author]!) &&
           (begins(titles, _workAliases[work]!) || id.contains(' ${_workIds[work] ?? '-'} ')))
@@ -725,6 +760,10 @@ List<_Holding> _holdingsOf(PackInfo info) => _holdings[info] ??= () {
         ),
   ];
 }();
+
+final _inMigne = RegExp(
+  r'^(PG|Migne, Patrologia Latina) (\d+)(?:–(\d+))?(?:\.\d)?(?:, (\d+)–(\d+))?$',
+);
 
 /// Whether a citation can lead to a text at all. For most of a library it
 /// cannot, and nothing needs to be read to know that.
@@ -789,6 +828,15 @@ class CitationMatcher {
     }
     for (final h in _holdingsOf(target)) {
       if (h.author != citation.authorHint || h.work != citation.workHint) continue;
+      if (h.author == 'migne') {
+        // Many works share a volume; only one or two have the column.
+        final at = _inMigne.firstMatch(target.edition!)!, end = citation.targetEndRef;
+        if (at[4] != null) {
+          final column = int.parse(ref);
+          if (column < int.parse(at[4]!) || column > int.parse(at[5]!)) return const [];
+        }
+        return [if (end != null) '$ref-$end', ref];
+      }
       final part = h.part;
       if (part != null) return [if (ref.startsWith('$part.')) ref.substring(part.length + 1)];
       final page = RegExp(r'^\d+[ab](?=\d)').stringMatch(ref);
@@ -810,7 +858,10 @@ class CitationMatcher {
   ResolvedCitation? match(int passage, String ref, InlineCitation citation, Pack target) {
     if (!means(citation, target.info)) return null;
     for (final place in _places(citation, target.info)) {
-      final found = target.resolve(place);
+      // `36.279` is a column, and `36.2` could also be the second sermon on Psalm 36.
+      final found = (citation.workHint ?? '').startsWith('pl') && citation.authorHint == 'migne'
+          ? target.marked(place)
+          : target.resolve(place);
       if (found.isEmpty) continue;
       return ResolvedCitation(
         citation: citation,

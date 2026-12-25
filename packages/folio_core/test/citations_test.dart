@@ -5,6 +5,7 @@ Pack _makePack({
   required String id,
   required String title,
   String? author,
+  String? edition,
   String language = 'la',
   String references = 'plain',
   String? numbering,
@@ -15,6 +16,7 @@ Pack _makePack({
       id: id,
       title: title,
       author: author,
+      edition: edition,
       language: language,
       licence: Licence.parse('CC0-1.0'),
       attribution: 'test',
@@ -331,5 +333,78 @@ void main() {
       found('Augustine, Confessions X, 27'),
       'confessiones 10.27 (Augustine, Confessions X, 27)',
     );
+  });
+
+  test('the Patrologiae by volume and column', () {
+    String found(String text) => [
+      for (final c in findCitations(text))
+        '${c.workHint} ${[c.targetRef, ?c.targetEndRef].join('-')} (${c.display})',
+    ].join('; ');
+    expect(found('vgl. PG 3, 585 B.'), 'pg3 585 (PG 3, 585 B)');
+    expect(found('(PG 3, 585A-588C)'), 'pg3 585-588 (PG 3, 585A-588C)');
+    expect(found('PG 3, 585 A–C und'), 'pg3 585 (PG 3, 585 A–C)');
+    expect(found('PG 3, 585 – und'), 'pg3 585 (PG 3, 585)');
+    expect(
+      found('Migne, P. G., t. LXXXVII, col. 2852'),
+      'pg87 2852 (P. G., t. LXXXVII, col. 2852)',
+    );
+    expect(
+      found('PG 87/3, 2852; PG 87³, 2853'),
+      'pg87 2852 (PG 87/3, 2852); pg87 2853 (PG 87³, 2853)',
+    );
+    expect(found('MPL 32 col. 661'), 'pl32 32.661 (MPL 32 col. 661)');
+    expect(found('PL 32,661sq. et'), 'pl32 32.661 (PL 32,661sq.)');
+    expect(found('PG 3, 585 ff.)'), 'pg3 585 (PG 3, 585 ff.)');
+    // No such volume, no column, and no Migne.
+    expect(found('PL 222, 5; PG 162, 5; PG 3; OPG 3, 5; PG 3, 58599'), isEmpty);
+  });
+
+  test('columns of Migne lead to the work that has them', () {
+    Pack greek(String id, String edition, String column) => _makePack(
+      id: id,
+      title: id,
+      edition: edition,
+      language: 'grc',
+      passages: {'$column.1': 'λόγος ἦν', '$column.2': 'καὶ θεὸς'},
+    );
+    final heaven = greek('pg3.a', 'PG 3, 115–370', '300');
+    final names = greek('pg3.b', 'PG 3, 585–998', '588');
+    final third = greek('pg87-3.c', 'PG 87.3, 2851–3112', '2852');
+    final sermons = PackBuilder(
+      PackInfo(
+        id: 'migne-latin.psalms',
+        title: 'Enarrationes in Psalmos',
+        edition: 'Migne, Patrologia Latina 36–37',
+        language: 'la',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'test',
+        source: 'test',
+      ),
+    );
+    sermons
+      ..passage('36.2.1')
+      ..token('sermo')
+      ..passage('37.1.1')
+      ..token('psalmus');
+    sermons.annotations.add(Annotation('milestone', 1, 1, {'unit': 'PL', 'n': '36.395'}));
+    final library = [heaven, names, third, Pack.open(sermons.build())];
+    expect(library.every((p) => canBeCited(p.info)), isTrue);
+
+    final source = _makePack(
+      id: 'book',
+      title: 'Ein Buch',
+      language: 'de',
+      passages: {'1': 'PG 3, 588 B und PG 87, 2852 und PL 36, 395 aber PL 36, 2 und PG 3, 400'},
+    );
+    final (:resolved, :unresolved) = resolveCitations(source, library);
+    expect(
+      [for (final r in resolved) '${r.targetPackId} ${r.targetRef} ${r.targetPassages.length}'],
+      ['pg3.b 588.1 2', 'pg87-3.c 2852.1 2', 'migne-latin.psalms 37.1.1 1'],
+    );
+    // `36.2` is a sermon here, not a column.
+    expect([for (final (_, c) in unresolved) c.display], ['PL 36, 2', 'PG 3, 400']);
+    // Nothing needs to be opened that does not have the column.
+    final cited = findCitations('PG 3, 588').single, matcher = CitationMatcher(source.info);
+    expect([for (final p in library) matcher.means(cited, p.info)], [false, true, false, false]);
   });
 }

@@ -353,8 +353,8 @@ class Pack {
     if (single.isNotEmpty) return single;
     final parts = ref.split(RegExp('[-–]'));
     if (parts.length != 2) {
-      final marked = _milestone(ref.trim());
-      return marked.isNotEmpty ? marked : _milestone(normaliseRef(ref, info.references));
+      final found = marked(ref.trim());
+      return found.isNotEmpty ? found : marked(normaliseRef(ref, info.references));
     }
     final from = normaliseRef(parts[0], info.references);
     final to = normaliseRef(parts[1], info.references).split('.');
@@ -427,7 +427,7 @@ class Pack {
 
   /// Passages from a milestone up to the next of its kind. Plato and Aristotle
   /// are cited this way: `514a` is a mark inside the numbered text.
-  List<int> _milestone(String n) {
+  List<int> marked(String n) {
     final marks = [
       for (final a in annotations)
         if (a.type == 'milestone' || a.type == 'page') a,

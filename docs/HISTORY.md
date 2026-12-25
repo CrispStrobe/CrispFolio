@@ -8,7 +8,8 @@ Completed plan items and lanes, newest first.
   volumes and parts, 21.9 million words, each with its author and cited by the columns of Migne:
   `585.2` is the second paragraph in column 585. "Go to" also takes `585 B`. Until now there were
   only whole volumes, cut into paragraphs without the columns. Lines that the text recognition was
-  unsure of are marked as doubtful.
+  unsure of are marked as doubtful. Citations such as `PG 3, 585 B` and `PL 32, 661` in other texts
+  lead to the passage, in Augustine after Migne too.
 - **Citations and witnesses reviewed**: a tap on a passage opened every text of the library, up to 30
   seconds on the thread that draws. Now `canBeCited` tells from author and title which texts can be
   meant, they are opened one after the other, and the work is done in slices. Verses are mapped
