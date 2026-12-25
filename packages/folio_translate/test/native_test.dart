@@ -55,6 +55,32 @@ void main() {
     await m2m.close();
   });
 
+  test('nativeTranslateRequest formats Marian, MADLAD, and M2M-100/WMT21 payloads', () {
+    expect(nativeTranslateRequest('marian', 'Salve', source: 'la-x-medieval', target: 'deu'), (
+      '>>deu<< Salve',
+      '',
+      '',
+    ));
+    expect(nativeTranslateRequest('marian', 'مرحبا', source: 'ar'), ('مرحبا', '', ''));
+    expect(nativeTranslateRequest('madlad', 'Ἐν ἀρχῇ', source: 'grc', target: 'de'), (
+      'Ἐν ἀρχῇ',
+      '',
+      'de',
+    ));
+    expect(nativeTranslateRequest('madlad', 'Hello'), ('Hello', '', 'en'));
+    expect(nativeTranslateRequest('m2m100', 'Sapere aude.', source: 'de-DE', target: 'en-US'), (
+      'Sapere aude.',
+      'de',
+      'en',
+    ));
+    expect(nativeTranslateRequest('m2m100', 'Hello world.', source: 'en', target: 'de'), (
+      'Hello world.',
+      'en',
+      'de',
+    ));
+    expect(nativeTranslateRequest('m2m100', 'Fallback'), ('Fallback', 'en', 'en'));
+  });
+
   test('NativeMatcher handles empty input, missing libraries, and close cleanly', () async {
     final matcher = NativeMatcher('/nonexistent/libfolio_crispembed.so', '/nonexistent/m.gguf');
     expect(await matcher.judge(const []).toList(), isEmpty);

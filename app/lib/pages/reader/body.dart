@@ -92,24 +92,11 @@ class _ReaderState extends State<_Reader> {
   }
 
   Future<void> _openCompared(List<String> ids) async {
-    final shelf = _shelf!;
-    final available = [
-      for (final id in ids)
-        if (id != _info.id && shelf.has(id)) id,
-    ];
-    if (available.isEmpty) return;
-    await _showBeside(available.first, save: false);
+    await _controller!.compareWith(ids, roomy: _roomy);
     if (!mounted) return;
-    if (_info.references == 'bible') {
-      for (final id in available.skip(1)) {
-        await _toggleBibleColumn(id);
-        if (!mounted) return;
-      }
-      if (available.length > 1 && _view != ReadingView.columns) {
-        await _controller!.setView(ReadingView.columns);
-      }
+    if (_controller!.beside case final other?) {
+      await _handleBesideOutcome(BesideShown(other, isMachine: Shelf.isMachine(other.info.id)));
     }
-    if (mounted) _syncRouteUrl();
   }
 
   void _onControllerChanged() {
@@ -520,9 +507,7 @@ class _ReaderState extends State<_Reader> {
           _BibleColumnsHeader(
             base: _info,
             compared: compared,
-            onRemove: (id) => _info.references == 'bible'
-                ? unawaited(_toggleBibleColumn(id))
-                : unawaited(_showBeside(null)),
+            onRemove: (id) => unawaited(_toggleBibleColumn(id)),
           ),
         Expanded(child: list),
       ],

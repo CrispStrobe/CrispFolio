@@ -286,9 +286,35 @@ class ReaderController extends ChangeNotifier {
     return BesideShown(other, isMachine: Shelf.isMachine(other.info.id));
   }
 
-  /// Toggles [id] in or out of multi-column Bible comparison (like
-  /// die-bibel.de parallel columns: e.g. Luther + Vulgate + Greek NT).
-  Future<BesideOutcome> toggleBibleColumn(String id, {required bool roomy}) async {
+  /// Puts the texts with [ids] beside this one, as a link asks for: one in any
+  /// view that shows two, and several compatible editions (Bibles, Plato
+  /// Burnet + Loeb + Jowett, etc.) side by side in columns. Those that are not
+  /// installed or have none of the passages are left out.
+  Future<void> compareWith(Iterable<String> ids, {required bool roomy}) async {
+    final others = <Pack>[];
+    for (final id in ids) {
+      if (id == info.id || !shelf.has(id)) continue;
+      final other = await shelf.open(id);
+      if (dividedAlike(_pack, other)) others.add(other);
+    }
+    if (others.isEmpty) return;
+    if (others.length > 1) {
+      shelf.views[info.id] = ReadingView.columns;
+    } else if (viewFor(roomy: roomy) == ReadingView.text) {
+      shelf.views.remove(info.id);
+    }
+    _anchor = current.value;
+    _beside = others.first;
+    _extraColumns
+      ..clear()
+      ..addAll(others.skip(1));
+    notifyListeners();
+  }
+
+  /// Toggles [id] in or out of multi-column parallel comparison (for Bibles as
+  /// well as any other work with aligned editions, e.g. Plato Burnet + Loeb +
+  /// Jowett).
+  Future<BesideOutcome> toggleColumn(String id, {required bool roomy}) async {
     final view = viewFor(roomy: roomy);
     // What is chosen but not to be seen counts as not chosen.
     if (view == ReadingView.text) {
@@ -324,7 +350,11 @@ class ReaderController extends ChangeNotifier {
     if (_beside == null) return setBeside(id, roomy: roomy);
     if (!shelf.has(id)) return const BesideCleared();
     final other = await shelf.open(id);
-    if (!dividedAlike(_pack, other)) return BesideIncompatible(other.info);
+    if (!dividedAlike(_pack, other)) {
+      return info.references != 'bible'
+          ? BesideNeedsMatching(other.info)
+          : BesideIncompatible(other.info);
+    }
     // Somebody may have tapped twice while it was opened.
     if (!compared.any((p) => p.info.id == id)) _extraColumns.add(other);
     shelf.views[info.id] = ReadingView.columns;
@@ -333,6 +363,10 @@ class ReaderController extends ChangeNotifier {
     await shelf.saveSettings(quiet: true);
     return BesideShown(other, isMachine: Shelf.isMachine(other.info.id));
   }
+
+  /// Compatibility alias for [toggleColumn].
+  Future<BesideOutcome> toggleBibleColumn(String id, {required bool roomy}) =>
+      toggleColumn(id, roomy: roomy);
 
   /// Takes the text beside anew after links were added to it. The page stays
   /// where it is.

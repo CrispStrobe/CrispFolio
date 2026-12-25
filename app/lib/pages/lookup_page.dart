@@ -125,7 +125,8 @@ class _LookupPageState extends State<LookupPage> {
                 suffixIcon: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (!_isOnline) GreekKeysButton(controller: _field),
+                    if (!_isOnline)
+                      ?GreekKeysButton.unlessForeign(_field, installed.map((p) => p.language)),
                     IconButton(
                       tooltip: tr('Look up'),
                       icon: const Icon(Icons.search),

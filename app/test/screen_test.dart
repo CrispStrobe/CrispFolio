@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:crispfolio/pages/collections_page.dart';
 import 'package:crispfolio/pages/export_page.dart';
 import 'package:crispfolio/pages/screen_page.dart';
+import 'package:crispfolio/pages/search_all_page.dart';
 import 'package:crispfolio/pages/search_page.dart';
 import 'package:crispfolio/words/words.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -175,6 +177,30 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('ScreenPage opens at once for a long text and says what it finds in German', (
+    tester,
+  ) async {
+    addTearDown(() => appLanguage = 'en');
+    final long = _latinDoc('long', 'Codex longus', [
+      ('1', ['ſcientia', for (var i = 0; i < 50000; i++) 'est']),
+    ]);
+    final shelf = await shelfWith([])
+      ..language = 'de'
+      ..speak();
+    await show(tester, shelf, phone);
+    unawaited(
+      tester
+          .state<NavigatorState>(find.byType(Navigator))
+          .push(MaterialPageRoute<void>(builder: (_) => ScreenPage(pack: long))),
+    );
+    await tester.pump();
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(find.text('langes s (ſ)'), findsOneWidget);
+  });
+
   testWidgets('ScreenPage expands diplomatic text into an edition layer in-app', (tester) async {
     final shelf = await shelfWith([
       importPlain('ſcientia quæſtio ꝑfectio.', info('ms-raw', 'la', 'plain')),
@@ -209,28 +235,77 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('ScreenPage opens at once for a long text and says what it finds in German', (
+  testWidgets('LibraryPage filters by localised language name and ScreenPage translates doubts', (
     tester,
   ) async {
     addTearDown(() => appLanguage = 'en');
-    final long = _latinDoc('long', 'Codex longus', [
-      ('1', ['ſcientia', for (var i = 0; i < 50000; i++) 'est']),
-    ]);
-    final shelf = await shelfWith([])
-      ..language = 'de'
-      ..speak();
-    await show(tester, shelf, phone);
-    unawaited(
-      tester
-          .state<NavigatorState>(find.byType(Navigator))
-          .push(MaterialPageRoute<void>(builder: (_) => ScreenPage(pack: long))),
+    final page = ManuscriptPage(
+      folio: '1r',
+      image: '1r.jpg',
+      width: 1000,
+      height: 1400,
+      regions: [
+        ManuscriptRegion(
+          id: 'r1',
+          type: 'MainZone',
+          lines: [ManuscriptLine(id: 'l1', text: 'et uerbum', confidence: 0.52)],
+        ),
+      ],
     );
+    final shelf =
+        await shelfWith([
+            greek(),
+            importManuscriptPages([page], info('ms-de', 'la', 'plain')),
+          ])
+          ..language = 'de'
+          ..speak();
+
+    await show(tester, shelf, desktop);
+    await tester.enterText(find.byType(TextField), 'Altgriechisch');
     await tester.pump();
+    expect(find.text('Title of gnt'), findsOneWidget);
+    expect(find.text('Title of ms-de'), findsNothing);
+
+    await tester.enterText(find.byType(TextField), 'Latein');
     await tester.pump();
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
-    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Title of ms-de'), findsOneWidget);
+
+    await tester.tap(find.text('Title of ms-de'));
     await tester.pumpAndSettle();
-    expect(find.text('langes s (ſ)'), findsOneWidget);
+    await tester.tap(find.byTooltip('Text prüfen'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Unsicher (1)'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('geringe Erkennungssicherheit'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('LibraryPage quick-search filters texts and jumps to full-text search', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      importPlain('In principio erat verbum.', info('vul', 'la', 'plain')),
+      importPlain('Ἐν ἀρχῇ ἦν ὁ λόγος.', info('gnt', 'grc', 'plain')),
+    ]);
+    await show(tester, shelf, desktop);
+    expect(find.text('Title of vul'), findsOneWidget);
+    expect(find.text('Title of gnt'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'verbum');
+    await tester.pumpAndSettle();
+    expect(find.text('Search inside all texts for "verbum"'), findsOneWidget);
+    expect(find.text('Search collections for "verbum"'), findsOneWidget);
+
+    await tester.tap(find.text('Search inside all texts for "verbum"'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SearchAllPage), findsOneWidget);
+    expect(find.textContaining('verbum', findRichText: true), findsWidgets);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Search collections for "verbum"'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CollectionsPage), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

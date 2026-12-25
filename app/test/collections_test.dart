@@ -17,7 +17,7 @@ void main() {
       await tester.scrollUntilVisible(
         find.text('Find a work in the collections'),
         200,
-        // The field that searches the library scrolls as well.
+        // The field above the texts scrolls too.
         scrollable: find.byType(Scrollable).first,
       );
       await tester.tap(find.text('Find a work in the collections'));

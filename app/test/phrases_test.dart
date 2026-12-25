@@ -1,0 +1,73 @@
+import 'package:crispfolio/pages/phrases_page.dart';
+import 'package:crispfolio/pages/search_page.dart';
+import 'package:crispfolio/parts/greek_keys.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+void main() {
+  ImportResult text(String id, List<String> parts) =>
+      importPlain(parts.join('\n\n'), info(id, 'grc', 'plain'));
+
+  testWidgets('phrases are found, and compared with another text', (tester) async {
+    final shelf = await shelfWith([
+      text('here', [for (var i = 0; i < 12; i++) 'ἐν ἀρχῇ ἦν ὁ λόγος', 'ὁ λόγος', 'ἐν ἀρχῇ']),
+      text('there', ['ἦν ὁ λόγος', for (var i = 0; i < 12; i++) 'καὶ ὁ θεὸς εἶπεν']),
+    ]);
+    await show(tester, shelf, phone);
+    final pack = await shelf.open('here');
+    Navigator.of(tester.element(find.byType(Scaffold).first))
+        .push(MaterialPageRoute<void>(builder: (_) => PhrasesPage(pack: pack)))
+        .ignore();
+    await tester.pumpAndSettle();
+    expect(find.text('ἐν ἀρχῇ ἦν ὁ λόγος'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).first, 'ο λο');
+    await tester.pumpAndSettle();
+    expect(find.text('ὁ λόγος'), findsOneWidget);
+    expect(find.text('ἐν ἀρχῇ'), findsNothing);
+
+    await tester.tap(find.byType(DropdownMenu<String?>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Title of there').last);
+    await tester.pumpAndSettle();
+    expect(find.text('1 in the other'), findsWidgets);
+    await tester.tap(find.text('ὁ λόγος'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SearchPage), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a breathing can be typed before or after the accent', (tester) async {
+    final field = TextEditingController();
+    addTearDown(field.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: GreekKeysButton(controller: field)),
+      ),
+    );
+    await tester.tap(find.byType(GreekKeysButton));
+    await tester.pumpAndSettle();
+    Future<void> press(List<String> keys) async {
+      for (final k in keys) {
+        await tester.tap(k.length > 1 ? find.bySemanticsLabel(k) : find.text(k));
+        await tester.pump();
+      }
+    }
+
+    await press(['α', 'Acute', 'Smooth breathing', 'ν', 'Space']);
+    await press(['ω', 'Iota subscript', 'Circumflex', 'Rough breathing']);
+    expect(field.text, 'ἄν ᾧ');
+    await press(['Smooth breathing', 'Acute']);
+    expect(field.text, 'ἄν ᾤ');
+  });
+
+  test('the keyboard is offered for Greek only', () {
+    final field = TextEditingController();
+    expect(GreekKeysButton.unlessForeign(field, ['la', 'hbo']), isNull);
+    expect(GreekKeysButton.unlessForeign(field, ['la', 'grc']), isNotNull);
+    field.dispose();
+  });
+}

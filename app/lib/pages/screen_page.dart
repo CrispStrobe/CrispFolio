@@ -331,7 +331,7 @@ class _ScreenPageState extends State<ScreenPage> {
                 final d = _doubts[i - 1];
                 final meta = [
                   if (d.conf case final c?) '${(c * 100).round()} %',
-                  if (d.reason.isNotEmpty) d.reason,
+                  if (d.reason.isNotEmpty) trMessage(d.reason),
                 ].join(' · ');
                 return InkWell(
                   onTap: widget.onJump == null ? null : () => _jumpTo(d.passage),
@@ -392,7 +392,8 @@ class _ScreenPageState extends State<ScreenPage> {
   }
 }
 
-/// Asks how the edition layer is to be made.
+/// Asks what to write out in the edition of a text. It has a state of its own,
+/// since its fields are still needed while it fades away.
 class _ExpandDialog extends StatefulWidget {
   const _ExpandDialog();
 
@@ -401,12 +402,10 @@ class _ExpandDialog extends StatefulWidget {
 }
 
 class _ExpandDialogState extends State<_ExpandDialog> {
-  final _abbreviations = TextEditingController();
-  final _spelling = TextEditingController();
-  bool _longS = true, _ligatures = true, _capitalV = false;
+  var _longS = true, _ligatures = true, _capitalV = false;
+  final _abbreviations = TextEditingController(), _spelling = TextEditingController();
   String? _error;
 
-  // The fields are still painted while the dialog fades out.
   @override
   void dispose() {
     _abbreviations.dispose();
@@ -474,7 +473,7 @@ class _ExpandDialogState extends State<_ExpandDialog> {
             ),
             if (_error != null) ...[
               const SizedBox(height: 12),
-              Message(_error!, icon: Icons.error_outline),
+              Message(trMessage(_error!), icon: Icons.error_outline),
             ],
           ],
         ),

@@ -1,3 +1,4 @@
+import 'package:crispfolio/data/reading_view.dart';
 import 'package:crispfolio/data/routes.dart';
 import 'package:crispfolio/main.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -100,6 +101,8 @@ void main() {
       importVerseLines('In principio erat verbum', 'JHN 1:1', info('vul', 'la', 'bible')),
       importVerseLines('Im Anfang war das Wort', 'JHN 1:1', info('lut', 'de', 'bible')),
     ]);
+    // The link wins over how the text was read the last time.
+    shelf.views['lut'] = ReadingView.text;
     tester.view
       ..physicalSize = desktop
       ..devicePixelRatio = 1;
@@ -110,6 +113,25 @@ void main() {
     expect(find.textContaining('Im Anfang', findRichText: true), findsWidgets);
     expect(find.textContaining('In principio', findRichText: true), findsWidgets);
     expect(find.textContaining('ἀρχῇ', findRichText: true), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('multi-column non-Bible deep link opens three parallel editions', (tester) async {
+    final shelf = await shelfWith([
+      importPlain('Δοκῶ μοι περὶ ὧν πυνθάνεσθε.', info('symp', 'grc', 'plain')),
+      importPlain('In my belief I am well rehearsed.', info('loeb', 'en', 'plain')),
+      importPlain('Concerning the things you ask.', info('jowett', 'en', 'plain')),
+    ]);
+    tester.view
+      ..physicalSize = desktop
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: '/read/symp,loeb,jowett/1'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Δοκῶ μοι', findRichText: true), findsWidgets);
+    expect(find.textContaining('well rehearsed', findRichText: true), findsWidgets);
+    expect(find.textContaining('Concerning the things', findRichText: true), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 }

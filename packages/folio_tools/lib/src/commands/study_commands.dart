@@ -491,4 +491,52 @@ final List<Command> _studyCommands = [
     ].join('\n'),
     online: true,
   ),
+  Command(
+    'phrases',
+    'find_phrases',
+    'Finds recurrent phrases of 2 to 5 words in one text or across a comma-separated corpus of '
+        'texts, ranked by distinctiveness above chance, or by log-likelihood against another text.',
+    const [
+      Param('text', 'Id(s) of the text(s), comma-separated for a corpus', required: true),
+      Param('against', 'Id of another text to compare against (single text only)'),
+      Param('length', 'Exact phrase length in words (2 to 5)', type: 'integer'),
+      Param('min_count', 'Minimum number of occurrences', type: 'integer', fallback: 2),
+      Param('find', 'Only phrases containing these words'),
+      Param('sort', 'Order: score, frequency, length, or alphabet', fallback: 'score'),
+      Param('limit', 'Most phrases to show', type: 'integer', fallback: 50),
+    ],
+    _phrases,
+    (r) => [
+      for (final p in _list(r, 'phrases'))
+        '  ${'${p['count']}'.padLeft(5)}  ${p['phrase']}'
+            '${p['there'] == null ? '' : '  (${p['there']} in other)'}'
+            '  [score ${p['score']}]',
+      if (_list(r, 'phrases').isEmpty) 'No recurring phrases found.',
+      if (r['source'] != null) _credit(r),
+    ].join('\n'),
+  ),
+  Command(
+    'lexicon',
+    'corpus_lexicon',
+    'Lists dictionary forms (lemmas) across one or all installed analysed texts, with frequency, '
+        'work coverage, part of speech, and glosses.',
+    const [
+      Param('text', 'Id(s) of texts, comma-separated; omit for all installed texts'),
+      Param('language', 'Filter to texts of this language code (e.g. grc, la, hbo)'),
+      Param('query', 'Filter lemmas containing these letters (diacritic-insensitive)'),
+      Param('pos', 'Filter by part of speech (e.g. NOUN, VERB)'),
+      Param('min_count', 'Minimum occurrences across texts', type: 'integer', fallback: 1),
+      Param('limit', 'Most lemmas to show', type: 'integer', fallback: 50),
+    ],
+    _lexicon,
+    (r) => [
+      '${r['total_lemmas']} lemmas across ${r['texts']} analysed text(s)'
+          '${(r['skipped'] as int) > 0 ? ' (${r['skipped']} unanalysed skipped)' : ''}',
+      for (final e in _list(r, 'lemmas'))
+        '  ${'${e['count']}'.padLeft(6)}  ${e['lemma']}'
+            '${(e['pos'] as String).isEmpty ? '' : '  (${e['pos']})'}'
+            '${(e['gloss'] as String).isEmpty ? '' : '  — ${e['gloss']}'}'
+            '  [${e['works']}w]',
+    ].join('\n'),
+  ),
 ];
