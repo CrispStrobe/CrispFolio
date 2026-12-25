@@ -1,6 +1,6 @@
 import 'package:crispfolio/parts/details.dart';
 import 'package:crispfolio/parts/passage_text.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 
