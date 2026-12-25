@@ -880,6 +880,8 @@ const french = {
   'Search authors, works or shelfmarks': 'Rechercher auteurs, œuvres ou cotes',
   'Only rights-cleared digitised witnesses': 'Uniquement les témoins numérisés aux droits vérifiés',
   'Source records: {0}': 'Notices sources : {0}',
+  '{0} works · {1} witnesses ({2} cleared, {3} pending, {4} restricted) · {5} canvases':
+      '{0} œuvres · {1} témoins ({2} vérifiés, {3} en attente, {4} restreints) · {5} vues',
   'Edition status': 'État éditorial',
   'Source relationship evidence': 'Preuve de relation source',
   'Image rights unverified': 'Droits d’image non vérifiés',

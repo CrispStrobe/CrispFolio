@@ -183,13 +183,26 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     from inaccessible editions, and bibliographic record counts from digitised/transcribed
     witness counts. No bulk import of restricted or unverified catalogues or scans; preserve
     existing separately controlled optional-collection and store-build policies.
-    - **First implementation:** [MEDIEVAL_ACQUISITION.md](MEDIEVAL_ACQUISITION.md).
-      MED-01, MED-02, MED-05/06 and MED-09 have initial rights-gated acquisition and
-      remote facsimile browsing functionality. Registry: 29 objects, 12 cleared, 1,620
-      canvases; counts are not works or completed transcriptions. Local acquisition
-      tool writes images and checksums outside Git. MED-03/07/08 have discovery leads;
-      full witness coverage, authority ingestion, edition-gap research, HTR,
-      editorial source graph and offline release remain open.
+    - **Implemented so far:** [MEDIEVAL_ACQUISITION.md](MEDIEVAL_ACQUISITION.md).
+      - **MED-01–04** core data models & adapters are implemented: fail-closed per-layer rights
+        registry (`folio_core/src/rights.dart`, hardened `Licence.storeSafe`), BSB/SBB/UB Frankfurt
+        IIIF v2/v3 adapters & conditional HTTP retrieval (`iiif.dart`, `medieval_providers.dart`,
+        `iiif_fetch.dart`), incunabula/early-print GW/ISTC/VD16/VD17/VD18/BSB-Ink/USTC link-outs
+        and multi-copy crosswalks (`incunabula.dart`), work/authority registry with fail-closed
+        snapshot import and ambiguous auto-merge rejection (`authorities.dart`), plus PR #18's
+        rights-gated remote facsimile browser (`medieval_sources_page.dart`, 29 curated records,
+        12 cleared / 1,620 canvases) and bounded local downloader (`tool/medieval_acquire.py`).
+      - **MED-07/08, MED-10, MED-12** core modules & UI wiring are implemented: Eckhart & Cusanus
+        source-network citation graph with typed evidence edges, marginalia hand links, and edition
+        comparison notes (`folio_core/src/source_graph.dart`), edition-gap & digitisation coverage
+        dashboard separating works, witnesses, clearance states, and canvases
+        (`folio_core/src/edition_gap.dart`, wired into `MedievalSourcesPage`), and reproducible
+        permissive source-pack release manifest builder with fail-closed leak & storage-class guards
+        (`folio_core/src/source_pack.dart`); pinned `CrispEmbed` commit bumped to `c82798a5`
+        (including DIA-08 word certainty & alternatives).
+      - **Still open:** live bulk witness acquisition outside Git (`MED-05/06`), full TEI
+        side-by-side manuscript transcription workflow (`MED-09`), held-out early-print/manuscript
+        HTR CER/WER evaluation (`MED-11`), and correspondence with GW/ISTC/CHeST/holders.
 
 27. **OCR Correction Mode, Contributions & Optional `crispstro.be` Companion Server**:
     - **Done (Phase 1 — client-side, on-device CrispEmbed/CrispASR & BYOK)**:

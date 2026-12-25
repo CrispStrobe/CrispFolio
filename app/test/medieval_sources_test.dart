@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:crispfolio/pages/medieval_sources_page.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart' show EditionGapDashboard;
 
 const pd = 'https://creativecommons.org/publicdomain/mark/1.0/';
 const nc = 'https://rightsstatements.org/vocab/NoC-NC/1.0/';
@@ -65,4 +67,24 @@ void main() {
     expect(pending.cleared, isFalse);
     expect(() => checkedMedievalManifest(pending, jsonEncode(manifest())), throwsFormatException);
   });
+
+  test(
+    'EditionGapDashboard summarises curated medieval_sources.json without inflating canvases',
+    () {
+      final decoded = jsonDecode(
+        File('assets/medieval_sources.json').readAsStringSync(),
+      ) as Map<String, Object?>;
+      final records = (decoded['witnesses']! as List<Object?>).cast<Map<String, Object?>>();
+      final dash = EditionGapDashboard.fromCuratedRecords(records);
+
+      expect(dash.witnessCount, records.length);
+      expect(dash.workCount, greaterThan(0));
+      expect(dash.workCount, lessThanOrEqualTo(dash.witnessCount));
+      expect(
+        dash.clearedWitnessCount + dash.pendingWitnessCount + dash.restrictedWitnessCount,
+        dash.witnessCount,
+      );
+      expect(dash.totalCanvases, greaterThan(dash.witnessCount));
+    },
+  );
 }

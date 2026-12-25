@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
+import 'package:folio_core/folio_core.dart' show EditionGapDashboard;
 import 'package:folio_import/folio_import.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
@@ -206,10 +207,24 @@ class _MedievalSourcesPageState extends State<MedievalSourcesPage> {
           onChanged: (value) => setState(() => _onlyCleared = value),
         ),
         Later(_entries, (entries) {
+          final gap = EditionGapDashboard.fromCuratedRecords([for (final e in entries) e.data]);
           final shown = entries.where((e) => (!_onlyCleared || e.cleared) && e.matches(_query));
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Text(
+                tr(
+                  '{0} works · {1} witnesses ({2} cleared, {3} pending, {4} restricted) · {5} canvases',
+                  [
+                    '${gap.workCount}',
+                    '${gap.witnessCount}',
+                    '${gap.clearedWitnessCount}',
+                    '${gap.pendingWitnessCount}',
+                    '${gap.restrictedWitnessCount}',
+                    '${gap.totalCanvases}',
+                  ],
+                ),
+              ),
               Text(tr('Source records: {0}', ['${shown.length}'])),
               for (final entry in shown)
                 ListTile(
