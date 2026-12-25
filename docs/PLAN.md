@@ -7,10 +7,6 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 - **Reverse interlinear** (item 23): a translation word by word with the Hebrew or Greek below, to export.
 - **Quran navigator** (item 23): by surah, by juz and in the order of revelation.
 
-**Taken** on 25 December 2026 by `claude/zen-faraday-sl211x`:
-
-- **Word links to correct on a phone**: go through linking, correcting and comparing with a finger only.
-
 1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
    so far only Latin, German, French and Greek were seen in use. The same for footnotes, which
    are read as the manual describes them.

@@ -524,6 +524,11 @@ const german = {
   'Normalised spelling': 'Normalisierte Schreibung',
   'Match lemmas': 'Nur Grundformen',
   'Tap a highlighted word to see its match': 'Markiertes Wort für die Entsprechung antippen',
+  'Tap the words that belong to it': 'Tippen Sie auf die Wörter, die dazugehören',
+  'No word is linked to it there': 'Dort ist kein Wort damit verknüpft',
+  'Correct the link': 'Verknüpfung berichtigen',
+  'Back to the link of the program': 'Zurück zur Verknüpfung des Programms',
+  'Show all words': 'Alle Wörter zeigen',
   'Matching key': 'Vergleichsschlüssel',
   'Similar passages': 'Ähnliche Stellen',
   'No other place in your texts of this language shares its uncommon words.':

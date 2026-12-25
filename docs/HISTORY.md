@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Word links corrected by hand**: a tap on a word shows in its details what it is linked to in
+  the text beside it, from either side. "Correct the link" offers the words of the passage there as
+  buttons for a finger, and "Back to the link of the program" takes a correction back. Corrections
+  stand in a layer of their own (`link:=<source>`), so they stay when the texts are linked again,
+  and every view and export that uses links follows them. A word that the reader adds gives up what
+  a program had linked it to. Tested at 360 × 640 and on a desktop in `translate_test.dart`.
 - **Finished files moved from the site to Hugging Face**: 127 packs, the copies of greCy and the
   directions for the search by meaning of nine Bibles (774 MB) are in `cstr/crispfolio-sources` now.
   All editions load them from there, at a fixed commit. The site of the web app had 860 MB and grew
