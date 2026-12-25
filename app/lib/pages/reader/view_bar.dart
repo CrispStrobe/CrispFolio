@@ -61,12 +61,14 @@ class _ViewBar extends StatelessWidget {
     ReadingView.columns => Icons.vertical_split_outlined,
   };
 
+  /// What opens a menu. With [short] it is only the icon, for want of room.
   Widget _dropdownChip(
     BuildContext context, {
     required IconData icon,
     required String label,
+    required double maxWidth,
     bool active = false,
-    double maxWidth = 220,
+    bool short = false,
   }) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -85,18 +87,21 @@ class _ViewBar extends StatelessWidget {
             icon,
             size: 16,
             color: active ? colors.onSecondaryContainer : colors.onSurfaceVariant,
+            semanticLabel: short ? label : null,
           ),
-          const SizedBox(width: 6),
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.labelLarge?.copyWith(
-                color: active ? colors.onSecondaryContainer : colors.onSurface,
+          if (!short) ...[
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: active ? colors.onSecondaryContainer : colors.onSurface,
+                ),
               ),
             ),
-          ),
+          ],
           const SizedBox(width: 2),
           Icon(
             Icons.arrow_drop_down,
@@ -188,230 +193,244 @@ class _ViewBar extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: theme.dividerTheme.color!)),
       ),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // 1. View mode dropdown
-            PopupMenuButton<ReadingView>(
-              tooltip: tr('Reading view'),
-              onSelected: onView,
-              itemBuilder: (_) => [
-                for (final v in const [
-                  ReadingView.text,
-                  ReadingView.words,
-                  ReadingView.lines,
-                  ReadingView.columns,
-                ])
-                  _checkItem(v, _viewLabel(v), v == view),
-              ],
-              child: _dropdownChip(
-                context,
-                icon: _viewIcon(view),
-                label: _viewLabel(view),
-                maxWidth: 165,
-              ),
-            ),
-            const SizedBox(width: 8),
-
-            // 2. Parallel text / Bible edition comparison dropdown
-            PopupMenuButton<String>(
-              tooltip: tr('Show another text beside this one'),
-              onSelected: (id) {
-                if (id == _machine) {
-                  onTranslate();
-                } else if (id == _more) {
-                  onMore();
-                } else if (id.startsWith(_installPrefix)) {
-                  final targetId = id.substring(_installPrefix.length);
-                  final entry = suggestedBibles.where((e) => e.info().id == targetId).firstOrNull;
-                  if (entry != null) onInstallBible(entry);
-                } else if (id.isEmpty) {
-                  onBeside(null);
-                } else if (isBible) {
-                  onToggleBible(id);
-                } else {
-                  onBeside(id);
-                }
-              },
-              itemBuilder: (_) => [
-                _checkItem('', tr('Only this text'), activeIds.isEmpty),
-                for (final o in others)
-                  _checkItem(
-                    o.id,
-                    nameOf(o),
-                    activeIds.contains(o.id),
-                    badge: isBible ? o.language : null,
-                  ),
-                if (isBible && suggestedBibles.isNotEmpty) ...[
-                  const PopupMenuDivider(),
-                  for (final e in suggestedBibles)
-                    PopupMenuItem<String>(
-                      value: '$_installPrefix${e.info().id}',
-                      child: Row(
-                        children: [
-                          const SizedBox(width: 28, child: Icon(Icons.download, size: 18)),
-                          Expanded(
-                            child: Text(
-                              '${e.info().shownTitle} (${e.info().language})',
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
-                const PopupMenuDivider(),
-                PopupMenuItem<String>(
-                  value: _machine,
-                  child: Row(
-                    children: [
-                      const SizedBox(width: 28, child: Icon(Icons.translate, size: 18)),
-                      Expanded(child: Text(tr('Translate by machine…'))),
-                    ],
-                  ),
-                ),
-                PopupMenuItem<String>(
-                  value: _more,
-                  child: Row(
-                    children: [
-                      const SizedBox(width: 28, child: Icon(Icons.library_add_outlined, size: 18)),
-                      Expanded(child: Text(tr('More translations…'))),
-                    ],
-                  ),
-                ),
-              ],
-              child: _dropdownChip(
-                context,
-                icon: isBible ? Icons.compare_arrows : Icons.translate,
-                label: compareLabel,
-                active: activeCompared.isNotEmpty,
-                maxWidth: 230,
-              ),
-            ),
-
-            // 3. Display options dropdown (consolidates all former option chips)
-            if (hasDisplayOptions) ...[
-              const SizedBox(width: 8),
-              PopupMenuButton<String>(
-                tooltip: tr('Options'),
-                onSelected: (action) {
-                  switch (action) {
-                    case 'latin':
-                      shelf.showTransliteration = !shelf.showTransliteration;
-                      unawaited(shelf.saveSettings());
-                    case 'glosses':
-                      shelf.showGlosses = !shelf.showGlosses;
-                      unawaited(shelf.saveSettings());
-                    case 'points':
-                      shelf.showPoints = !shelf.showPoints;
-                      unawaited(shelf.saveSettings());
-                    case 'edition':
-                      shelf.showEdition = !shelf.showEdition;
-                      unawaited(shelf.saveSettings());
-                    case 'case':
-                      shelf.showCaseEndings = !shelf.showCaseEndings;
-                      unawaited(shelf.saveSettings());
-                    case 'vowels':
-                      unawaited(
-                        shelf.showArabicIn(
-                          shelf.arabicLetters == ArabicLetters.vowels
-                              ? ArabicLetters.plain
-                              : ArabicLetters.vowels,
-                        ),
-                      );
-                    case 'metre':
-                      unawaited(
-                        shelf.showArabicIn(
-                          shelf.arabicLetters == ArabicLetters.metre
-                              ? ArabicLetters.plain
-                              : ArabicLetters.metre,
-                        ),
-                      );
-                    case 'sentence':
-                      shelf.bySentence = !shelf.bySentence;
-                      unawaited(shelf.saveSettings());
-                    case 'linkAlone':
-                      shelf.linkAlone = !shelf.linkAlone;
-                      unawaited(shelf.saveSettings());
-                    case 'link':
-                      onLink();
-                    case 'linkBetter':
-                      if (better != null) onLink(better);
-                  }
-                },
+      // Everything has to be in sight: who does not see the options cannot know
+      // that there are any.
+      child: LayoutBuilder(
+        builder: (context, room) {
+          final short = room.maxWidth < 560;
+          return Row(
+            children: [
+              // 1. View mode dropdown
+              PopupMenuButton<ReadingView>(
+                tooltip: tr('Reading view'),
+                onSelected: onView,
                 itemBuilder: (_) => [
-                  if (latin) _checkItem('latin', tr('Transliteration'), shelf.showTransliteration),
-                  if (glosses) _checkItem('glosses', tr('Glosses'), shelf.showGlosses),
-                  if (points)
-                    _checkItem('points', tr('Added points and accents'), shelf.showPoints),
-                  if (edition) _checkItem('edition', tr('Edition text'), shelf.showEdition),
-                  if (caseEndings) _checkItem('case', tr('Case endings'), shelf.showCaseEndings),
-                  if (arabic) ...[
-                    _checkItem(
-                      'vowels',
-                      tr('Vowel signs by the font'),
-                      shelf.arabicLetters == ArabicLetters.vowels,
-                    ),
-                    _checkItem('metre', tr('Metre'), shelf.arabicLetters == ArabicLetters.metre),
-                  ],
-                  if (primary != null) ...[
-                    _checkItem('sentence', tr('Sentence by sentence'), shelf.bySentence),
-                    _checkItem('linkAlone', tr('Link words automatically'), shelf.linkAlone),
-                  ],
-                  if (needsLink || canLinkBetter) const PopupMenuDivider(),
-                  if (needsLink)
-                    PopupMenuItem<String>(
-                      value: 'link',
-                      child: Row(
-                        children: [
-                          const SizedBox(width: 28, child: Icon(Icons.link, size: 18)),
-                          Expanded(child: Text(tr('Link the words'))),
-                        ],
-                      ),
-                    ),
-                  if (canLinkBetter)
-                    PopupMenuItem<String>(
-                      value: 'linkBetter',
-                      child: Row(
-                        children: [
-                          const SizedBox(width: 28, child: Icon(Icons.auto_awesome, size: 18)),
-                          Expanded(child: Text(tr('Link the words better'))),
-                        ],
-                      ),
-                    ),
+                  for (final v in const [
+                    ReadingView.text,
+                    ReadingView.words,
+                    ReadingView.lines,
+                    ReadingView.columns,
+                  ])
+                    _checkItem(v, _viewLabel(v), v == view),
                 ],
                 child: _dropdownChip(
                   context,
-                  icon: Icons.tune,
-                  label: tr('Display'),
-                  maxWidth: 130,
+                  icon: _viewIcon(view),
+                  label: _viewLabel(view),
+                  maxWidth: 165,
+                  short: short,
                 ),
               ),
-            ],
+              const SizedBox(width: 8),
 
-            // Inline linking status (only while linking runs)
-            if (progress != null) ...[
-              const SizedBox(width: 10),
-              SizedBox(width: 80, child: LinearProgressIndicator(value: progress)),
-              if (onCancelLink != null)
-                IconButton(
-                  tooltip: tr('Cancel'),
-                  icon: const Icon(Icons.close, size: 18),
-                  visualDensity: VisualDensity.compact,
-                  onPressed: onCancelLink,
+              // 2. Parallel text / Bible edition comparison dropdown
+              Flexible(
+                child: PopupMenuButton<String>(
+                  tooltip: tr('Show another text beside this one'),
+                  onSelected: (id) {
+                    if (id == _machine) {
+                      onTranslate();
+                    } else if (id == _more) {
+                      onMore();
+                    } else if (id.startsWith(_installPrefix)) {
+                      final targetId = id.substring(_installPrefix.length);
+                      final entry = suggestedBibles
+                          .where((e) => e.info().id == targetId)
+                          .firstOrNull;
+                      if (entry != null) onInstallBible(entry);
+                    } else if (id.isEmpty) {
+                      onBeside(null);
+                    } else if (isBible) {
+                      onToggleBible(id);
+                    } else {
+                      onBeside(id);
+                    }
+                  },
+                  itemBuilder: (_) => [
+                    _checkItem('', tr('Only this text'), activeIds.isEmpty),
+                    for (final o in others)
+                      _checkItem(
+                        o.id,
+                        nameOf(o),
+                        activeIds.contains(o.id),
+                        badge: isBible ? o.language : null,
+                      ),
+                    if (isBible && suggestedBibles.isNotEmpty) ...[
+                      const PopupMenuDivider(),
+                      for (final e in suggestedBibles)
+                        PopupMenuItem<String>(
+                          value: '$_installPrefix${e.info().id}',
+                          child: Row(
+                            children: [
+                              const SizedBox(width: 28, child: Icon(Icons.download, size: 18)),
+                              Expanded(
+                                child: Text(
+                                  '${e.info().shownTitle} (${e.info().language})',
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                    const PopupMenuDivider(),
+                    PopupMenuItem<String>(
+                      value: _machine,
+                      child: Row(
+                        children: [
+                          const SizedBox(width: 28, child: Icon(Icons.translate, size: 18)),
+                          Expanded(child: Text(tr('Translate by machine…'))),
+                        ],
+                      ),
+                    ),
+                    PopupMenuItem<String>(
+                      value: _more,
+                      child: Row(
+                        children: [
+                          const SizedBox(
+                            width: 28,
+                            child: Icon(Icons.library_add_outlined, size: 18),
+                          ),
+                          Expanded(child: Text(tr('More translations…'))),
+                        ],
+                      ),
+                    ),
+                  ],
+                  child: _dropdownChip(
+                    context,
+                    icon: isBible ? Icons.compare_arrows : Icons.translate,
+                    label: compareLabel,
+                    active: activeCompared.isNotEmpty,
+                    maxWidth: 230,
+                  ),
                 ),
+              ),
+
+              // 3. Display options dropdown (consolidates all former option chips)
+              if (hasDisplayOptions) ...[
+                const SizedBox(width: 8),
+                PopupMenuButton<String>(
+                  tooltip: tr('Options'),
+                  onSelected: (action) {
+                    switch (action) {
+                      case 'latin':
+                        shelf.showTransliteration = !shelf.showTransliteration;
+                        unawaited(shelf.saveSettings());
+                      case 'glosses':
+                        shelf.showGlosses = !shelf.showGlosses;
+                        unawaited(shelf.saveSettings());
+                      case 'points':
+                        shelf.showPoints = !shelf.showPoints;
+                        unawaited(shelf.saveSettings());
+                      case 'edition':
+                        shelf.showEdition = !shelf.showEdition;
+                        unawaited(shelf.saveSettings());
+                      case 'case':
+                        shelf.showCaseEndings = !shelf.showCaseEndings;
+                        unawaited(shelf.saveSettings());
+                      case 'vowels':
+                        unawaited(
+                          shelf.showArabicIn(
+                            shelf.arabicLetters == ArabicLetters.vowels
+                                ? ArabicLetters.plain
+                                : ArabicLetters.vowels,
+                          ),
+                        );
+                      case 'metre':
+                        unawaited(
+                          shelf.showArabicIn(
+                            shelf.arabicLetters == ArabicLetters.metre
+                                ? ArabicLetters.plain
+                                : ArabicLetters.metre,
+                          ),
+                        );
+                      case 'sentence':
+                        shelf.bySentence = !shelf.bySentence;
+                        unawaited(shelf.saveSettings());
+                      case 'linkAlone':
+                        shelf.linkAlone = !shelf.linkAlone;
+                        unawaited(shelf.saveSettings());
+                      case 'link':
+                        onLink();
+                      case 'linkBetter':
+                        if (better != null) onLink(better);
+                    }
+                  },
+                  itemBuilder: (_) => [
+                    if (latin)
+                      _checkItem('latin', tr('Transliteration'), shelf.showTransliteration),
+                    if (glosses) _checkItem('glosses', tr('Glosses'), shelf.showGlosses),
+                    if (points)
+                      _checkItem('points', tr('Added points and accents'), shelf.showPoints),
+                    if (edition) _checkItem('edition', tr('Edition text'), shelf.showEdition),
+                    if (caseEndings) _checkItem('case', tr('Case endings'), shelf.showCaseEndings),
+                    if (arabic) ...[
+                      _checkItem(
+                        'vowels',
+                        tr('Vowel signs by the font'),
+                        shelf.arabicLetters == ArabicLetters.vowels,
+                      ),
+                      _checkItem('metre', tr('Metre'), shelf.arabicLetters == ArabicLetters.metre),
+                    ],
+                    if (primary != null) ...[
+                      _checkItem('sentence', tr('Sentence by sentence'), shelf.bySentence),
+                      _checkItem('linkAlone', tr('Link words automatically'), shelf.linkAlone),
+                    ],
+                    if (needsLink || canLinkBetter) const PopupMenuDivider(),
+                    if (needsLink)
+                      PopupMenuItem<String>(
+                        value: 'link',
+                        child: Row(
+                          children: [
+                            const SizedBox(width: 28, child: Icon(Icons.link, size: 18)),
+                            Expanded(child: Text(tr('Link the words'))),
+                          ],
+                        ),
+                      ),
+                    if (canLinkBetter)
+                      PopupMenuItem<String>(
+                        value: 'linkBetter',
+                        child: Row(
+                          children: [
+                            const SizedBox(width: 28, child: Icon(Icons.auto_awesome, size: 18)),
+                            Expanded(child: Text(tr('Link the words better'))),
+                          ],
+                        ),
+                      ),
+                  ],
+                  child: _dropdownChip(
+                    context,
+                    icon: Icons.tune,
+                    label: tr('Display'),
+                    maxWidth: 130,
+                    short: short,
+                  ),
+                ),
+              ],
+
+              // Inline linking status (only while linking runs)
+              if (progress != null) ...[
+                const SizedBox(width: 10),
+                SizedBox(
+                  width: short ? 32 : 80,
+                  child: LinearProgressIndicator(value: progress),
+                ),
+                if (onCancelLink != null)
+                  IconButton(
+                    tooltip: tr('Cancel'),
+                    icon: const Icon(Icons.close, size: 18),
+                    visualDensity: VisualDensity.compact,
+                    onPressed: onCancelLink,
+                  ),
+              ],
             ],
-          ],
-        ),
+          );
+        },
       ),
     );
   }
 }
 
-const _machine = '\x00machine';
-const _more = '\x00more';
 const _installPrefix = '\x00install:';
 
 /// Compact 1-line header above synchronized side-by-side columns (e.g.

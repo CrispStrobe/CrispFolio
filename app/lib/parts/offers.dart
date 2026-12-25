@@ -79,7 +79,7 @@ class OfferTile extends StatelessWidget {
           if (describe(info).isNotEmpty) Text(describe(info)),
           Text(
             [
-              if (language) languageName(info.language),
+              if (language) trLanguage(info.language),
               ?from,
               info.licence.name,
               decimal(entry.size),
@@ -197,7 +197,7 @@ Future<void> showAbout(
             mainAxisSize: MainAxisSize.min,
             children: [
               line(tr('Identifier'), info.id),
-              line(tr('Language'), '${languageName(info.language)} (${info.language})'),
+              line(tr('Language'), '${trLanguage(info.language)} (${info.language})'),
               if (info.author case final a?) line(tr('Author'), a),
               if (info.shownEdition case final e?) line(tr('Edition'), e),
               line(tr('Reference scheme'), refInfo),
@@ -400,9 +400,9 @@ class _AidTile extends StatelessWidget {
       AidKind.names when pack.layerNames.contains(nameLayer) => (
         tr('The names in this text are marked'),
         tr('Show'),
-        () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => NamesPage(pack: pack))),
+        () =>
+            Navigator.of(context)
+                .push(MaterialPageRoute<void>(builder: (_) => NamesPage(pack: pack))),
       ),
       AidKind.names => (
         tr('Find the names of persons, places and peoples'),

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:folio_core/folio_core.dart' as core;
+import 'package:folio_tools/folio_tools.dart' show languageNames;
 
 import 'french.dart';
 import 'french_messages.dart';
@@ -184,6 +185,13 @@ final _place = RegExp(r'\{(\d)\}');
 /// A message of the packages, which only speak English, in the language of the
 /// app, or as it is if nobody has translated it.
 String trMessage(String english) => FolioWords(appLanguage).message(english);
+
+/// The name of the language of a text. The packages know them in English. Of a
+/// language that nobody has named, only the [code].
+String trLanguage(String code) {
+  final english = languageNames[code.split('-').first];
+  return english == null ? code : trMessage(english);
+}
 
 /// The title or edition of a work in the language of the app, if our catalogue
 /// describes it in English. The titles of other texts stay as they are.

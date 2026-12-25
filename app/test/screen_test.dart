@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:crispfolio/pages/export_page.dart';
 import 'package:crispfolio/pages/screen_page.dart';
 import 'package:crispfolio/pages/search_page.dart';
+import 'package:crispfolio/words/words.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -170,6 +172,31 @@ void main() {
     await tester.tap(find.text('et uerbum erat apud dnm'));
     await tester.pumpAndSettle();
     expect(find.byType(ScreenPage), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('ScreenPage opens at once for a long text and says what it finds in German', (
+    tester,
+  ) async {
+    addTearDown(() => appLanguage = 'en');
+    final long = _latinDoc('long', 'Codex longus', [
+      ('1', ['ſcientia', for (var i = 0; i < 50000; i++) 'est']),
+    ]);
+    final shelf = await shelfWith([])
+      ..language = 'de'
+      ..speak();
+    await show(tester, shelf, phone);
+    unawaited(
+      tester
+          .state<NavigatorState>(find.byType(Navigator))
+          .push(MaterialPageRoute<void>(builder: (_) => ScreenPage(pack: long))),
+    );
+    await tester.pump();
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(find.text('langes s (ſ)'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

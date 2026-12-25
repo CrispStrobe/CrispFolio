@@ -181,32 +181,41 @@ const List<Provider> providers = [
   ),
 ];
 
+/// The English names of the languages of texts, by their codes.
+const languageNames = {
+  'la': 'Latin',
+  'grc': 'Ancient Greek',
+  'el': 'Greek',
+  'hbo': 'Biblical Hebrew',
+  'he': 'Hebrew',
+  'arc': 'Aramaic',
+  'syc': 'Classical Syriac',
+  'syr': 'Syriac',
+  'cop': 'Coptic',
+  'ar': 'Arabic',
+  'fa': 'Persian',
+  'ota': 'Ottoman Turkish',
+  'tr': 'Turkish',
+  'gmh': 'Middle High German',
+  'goh': 'Old High German',
+  'de': 'German',
+  'en': 'English',
+  'fr': 'French',
+  'es': 'Spanish',
+  'it': 'Italian',
+  'nl': 'Dutch',
+  'scx': 'Sicel',
+  'xpu': 'Punic',
+  'xly': 'Elymian',
+  'pt': 'Portuguese',
+  'pl': 'Polish',
+  'enm': 'Middle English',
+  'ang': 'Old English',
+  'got': 'Gothic',
+  'cu': 'Old Church Slavonic',
+  'sa': 'Sanskrit',
+};
+
 /// The English name of the language of a text.
 String languageName(String code) =>
-    const {
-      'la': 'Latin',
-      'grc': 'Ancient Greek',
-      'el': 'Greek',
-      'hbo': 'Biblical Hebrew',
-      'he': 'Hebrew',
-      'arc': 'Aramaic',
-      'syc': 'Classical Syriac',
-      'syr': 'Syriac',
-      'cop': 'Coptic',
-      'ar': 'Arabic',
-      'fa': 'Persian',
-      'ota': 'Ottoman Turkish',
-      'tr': 'Turkish',
-      'gmh': 'Middle High German',
-      'goh': 'Old High German',
-      'de': 'German',
-      'en': 'English',
-      'fr': 'French',
-      'es': 'Spanish',
-      'it': 'Italian',
-      'nl': 'Dutch',
-      'scx': 'Sicel',
-      'xpu': 'Punic',
-      'xly': 'Elymian',
-    }[code.split('-').first] ??
-    'the language with the code "$code"';
+    languageNames[code.split('-').first] ?? 'the language with the code "$code"';

@@ -5,6 +5,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/offers.dart';
 import '../parts/status_bar.dart';
@@ -13,7 +14,7 @@ import '../words/words.dart';
 /// Collections whose files this platform can fetch.
 final List<Collection> collectionsHere = [
   for (final c in collections)
-    if (!kIsWeb || !c.closedToBrowsers) c,
+    if (!kIsWeb || !c.closedToBrowsers || c.alsoMade) c,
 ];
 
 /// Shows full scholarly & technical provenance for a [Collection] behind `(i)`.
@@ -74,9 +75,9 @@ class CollectionsTile extends StatelessWidget {
         ),
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => Navigator.of(
-        context,
-      ).push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage())),
+      onTap: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage())),
     );
   }
 }
@@ -290,8 +291,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
         ? const <CatalogueEntry>[]
         : [
             for (final e in catalogue)
-              if ((!kIsWeb || !e.closedToBrowsers) && (!storeBuild || e.info().licence.storeSafe))
-                e,
+              if (!storeBuild || e.info().licence.storeSafe) e,
           ];
 
     // Collect language counts across the current scope for the Language dropdown.
@@ -318,7 +318,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
         : tr('All sources');
     final langLabel = _language == null
         ? tr('All languages')
-        : '${languageName(_language!)} ($_language)';
+        : '${trLanguage(_language!)} ($_language)';
 
     final filterBar = Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
@@ -357,7 +357,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
                 for (final e in languages)
                   PopupMenuItem(
                     value: e.key,
-                    child: Text('${languageName(e.key)} (${e.key}) · ${grouped(e.value)}'),
+                    child: Text('${trLanguage(e.key)} (${e.key}) · ${grouped(e.value)}'),
                   ),
               ],
               child: _filterChip(context, label: langLabel, active: _language != null),
@@ -428,9 +428,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
                   const Icon(Icons.chevron_right),
                 ],
               ),
-              onTap: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute<void>(builder: (_) => CollectionsPage(collection: c))),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => CollectionsPage(collection: c))),
             ),
         ],
       );

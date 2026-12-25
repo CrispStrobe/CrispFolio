@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -43,6 +45,23 @@ class _ScreenPageState extends State<ScreenPage> {
   late String _layer = 'text';
   _ScreenTab _tab = _ScreenTab.issues;
   ScreenKind? _kind;
+
+  /// The checks of a whole Bible take a second or more, so the page comes first.
+  late bool _ready = widget.pack.tokenCount < 50000;
+  Timer? _opening;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_ready) return;
+    _opening = Timer(const Duration(milliseconds: 400), () => setState(() => _ready = true));
+  }
+
+  @override
+  void dispose() {
+    _opening?.cancel();
+    super.dispose();
+  }
 
   final _reports = <String, ScreenReport>{};
   final _variants = <String, List<SpellingCandidate>>{};
@@ -92,6 +111,13 @@ class _ScreenPageState extends State<ScreenPage> {
     final info = widget.pack.info;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    if (!_ready) {
+      return Scaffold(
+        appBar: AppBar(title: Text(tr('Check text'))),
+        bottomNavigationBar: const StatusBar(),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
     final report = _reportFor(_layer);
     final variants = _variantsFor(_layer);
 
@@ -241,7 +267,7 @@ class _ScreenPageState extends State<ScreenPage> {
                           textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
                           style: readingStyle(context, info.language, shelf.textSize * 0.94),
                         ),
-                        Text(f.detail, style: theme.textTheme.bodySmall),
+                        Text(trMessage(f.detail), style: theme.textTheme.bodySmall),
                       ],
                     ),
                   ),
