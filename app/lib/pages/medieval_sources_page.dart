@@ -75,6 +75,11 @@ class MedievalWitness {
   String get rights => value('image_rights');
   String get credit => value('credit');
   int get count => data['canvases'] as int? ?? 0;
+  int get openingIndex {
+    final scan = data['opening_scan'];
+    return scan is int && scan >= 1 && scan <= count ? scan - 1 : 0;
+  }
+
   Set<String> get hosts => _hosts[value('provider')] ?? const {};
   bool get cleared =>
       status == 'cleared' &&
@@ -314,7 +319,7 @@ class _FacsimilePage extends StatefulWidget {
 
 class _FacsimilePageState extends State<_FacsimilePage> {
   late final _manifest = _loadManifest(widget.entry);
-  int _index = 0;
+  late int _index = widget.entry.openingIndex;
 
   @override
   Widget build(BuildContext context) {

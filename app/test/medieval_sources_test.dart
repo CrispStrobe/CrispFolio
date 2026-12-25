@@ -44,6 +44,16 @@ Map<String, Object?> manifest({String? rights = pd, String? pageRights, String? 
 };
 
 void main() {
+  test('opening scans use one-based canvas numbers within the witness', () {
+    expect(source.openingIndex, 0);
+    for (final scan in [null, 0, -1, 401, '28', 28.5]) {
+      final item = MedievalWitness({...source.data, 'canvases': 400, 'opening_scan': scan});
+      expect(item.openingIndex, 0);
+    }
+    final item = MedievalWitness({...source.data, 'canvases': 400, 'opening_scan': 28});
+    expect(item.openingIndex, 27);
+  });
+
   test('permissive witness opens and searches by author, shelfmark and group', () {
     expect(source.cleared, isTrue);
     expect(source.matches('Marsilius Sentences 62'), isTrue);
