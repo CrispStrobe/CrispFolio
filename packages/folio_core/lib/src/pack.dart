@@ -406,7 +406,10 @@ class Pack {
       var first = passageOf(a.start < tokenCount ? a.start : tokenCount), last = first;
       if (a.end > a.start) {
         last = passageOf(a.end - 1);
-      } else if (a.type != 'head' && a.start == start(first)) {
+      } else if (a.type != 'head' &&
+          a.type != 'milestone' &&
+          a.data['at'] == null &&
+          a.start == start(first)) {
         // Between two passages, a point belongs to the end of the earlier one.
         while (first > 0 && start(first) == a.start) {
           first--;

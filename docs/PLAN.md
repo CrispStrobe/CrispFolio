@@ -176,9 +176,13 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       (`Detail.range`, `compare` and `notes` range recounting across mismatched verse numbering,
       milestone ranges in `Pack.resolve`), preserve Hebrew RTL directionality, and report missing
       or incompatible editions and missing references explicitly without silent substitution.
-    - **DID-04 · Papyri.info**. Round-trip an openly licensed EpiDoc fixture through TEI
-      import and export. Preserve line numbers, gaps, uncertain letters and supplied text.
-      Let readers switch diplomatic and normalised views without losing the source.
+    - **DID-04 · Papyri.info** *(done — see [HISTORY.md](HISTORY.md))*. Round-trips an openly
+      licensed EpiDoc fixture (`P.Oxy. I 119`, CC BY 3.0) through TEI import (`importEpidoc` /
+      `importTei(..., lines: true)`) and export (`exportText(..., 'tei')`), preserving line numbers
+      (including mid-word `break="no"`), gaps, full- and sub-word uncertain letters (`<unclear>`),
+      supplied text (`<supplied>` / `<ex>`), and `<choice>` regularisations/corrections/expansions;
+      populates `editionLayer` while keeping `text` diplomatic and renders Leiden signs in
+      diplomatic view so readers switch diplomatic and normalised views without losing the source.
     - **DID-05 · Hypotactic / Pede Certo / Hexameter.co**. Start with a manually annotated
       Latin hexameter. Show quantities, elision, feet and unresolved scans as a separate
       layer. Evaluate Greek separately before adding automatic suggestions.

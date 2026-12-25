@@ -21,6 +21,7 @@ class PassageText extends StatefulWidget {
     this.points = false,
     this.caseEndings = true,
     this.edition = false,
+    this.diplomatic = false,
     this.citations = const [],
     this.onWord,
     this.onCitation,
@@ -52,6 +53,10 @@ class PassageText extends StatefulWidget {
   /// Whether to show the `edition` layer instead of the diplomatic `text`.
   final bool edition;
 
+  /// Whether to render EpiDoc/Leiden diplomatic signs (line numbers, gaps,
+  /// uncertain underdots, and supplied brackets) from passage annotations.
+  final bool diplomatic;
+
   /// Verified inline citations in this passage that link to installed texts.
   final List<ResolvedCitation> citations;
   final void Function(int token)? onWord;
@@ -64,18 +69,28 @@ class PassageText extends StatefulWidget {
 class _PassageTextState extends State<PassageText> {
   final _key = GlobalKey();
 
-  /// Where each token starts in the shown text, and where the last one ends.
+  /// Where each token starts in the shown text, and its rendered length.
   final _offsets = <int>[];
+  final _wordLengths = <int>[];
 
   /// Rendered character ranges of verified inline citations in this paragraph.
   final _citationRanges = <({int start, int end, ResolvedCitation citation})>[];
 
-  String _word(int token) {
+  String _word(int token, {int? passage, List<Annotation> annotations = const []}) {
     if (widget.edition) {
       final ed = widget.pack.layer(editionLayer)?.value(token);
       if (ed != null && ed.isNotEmpty) return ed;
     }
-    return shownWord(widget.pack, token, marks: widget.points, caseEndings: widget.caseEndings);
+    final shown = shownWord(
+      widget.pack,
+      token,
+      marks: widget.points,
+      caseEndings: widget.caseEndings,
+    );
+    if (widget.diplomatic && passage != null && annotations.isNotEmpty) {
+      return formatLeidenToken(widget.pack, passage, token, shown, annotations);
+    }
+    return shown;
   }
 
   void _tap(TapUpDetails details) {
@@ -95,7 +110,7 @@ class _PassageTextState extends State<PassageText> {
     }
     if (widget.onWord == null) return;
     for (var i = 0; i < _offsets.length; i++) {
-      final end = _offsets[i] + _word(widget.from + i).length;
+      final end = _offsets[i] + _wordLengths[i];
       if (offset < _offsets[i] || offset > end) continue;
       // The end of a line answers for all the empty space behind it.
       final boxes = box.getBoxesForSelection(
@@ -125,7 +140,12 @@ class _PassageTextState extends State<PassageText> {
 
     final passage = widget.from < widget.to ? pack.passageOf(widget.from) : null;
     final end = widget.from < widget.to ? pack.end(pack.passageOf(widget.to - 1)) : widget.to;
+    final passageNotes = widget.diplomatic && passage != null
+        ? pack.annotationsOf(passage)
+        : const <Annotation>[];
+    final refPrefix = passage == null ? '' : '${pack.refs[passage]}.';
     _offsets.clear();
+    _wordLengths.clear();
     _citationRanges.clear();
     final hasCitations = widget.citations.isNotEmpty && passage != null;
     var rawPos = 0;
@@ -217,15 +237,38 @@ class _PassageTextState extends State<PassageText> {
     writePiece(widget.lead, widget.lead.length, null, false);
 
     for (var t = widget.from; t < widget.to; t++) {
+      if (passageNotes.isNotEmpty) {
+        for (final a in passageNotes) {
+          if (a.start != t || a.end != t) continue;
+          if (a.type == 'milestone' && a.data['unit'] == 'line' && a.data['at'] == null) {
+            var n = a.data['n'] ?? '';
+            if (n.startsWith(refPrefix)) n = n.substring(refPrefix.length);
+            if (n.isNotEmpty) {
+              writePlain(t > widget.from ? '\n$n ' : '$n ', null, true, null);
+            }
+          } else if (a.type == 'gap') {
+            writePlain('${formatLeidenGap(a.data)} ', null, true, null);
+          }
+        }
+      }
       final next = colorOf(t), doubt = isDoubtful(t);
+      final rendered = _word(t, passage: passage, annotations: passageNotes);
       _offsets.add(length);
-      writePiece(_word(t), rawText.value(t).length, next, doubt);
+      _wordLengths.add(rendered.length);
+      writePiece(rendered, rawText.value(t).length, next, doubt);
       final gapColor = next != null && t + 1 < widget.to && colorOf(t + 1) == next ? next : null;
       final rawGap = after.value(t);
       var gap = rawGap;
       if (t + 1 == widget.to) gap = t + 1 == end ? gap.trimRight() : closing(gap);
       // Hemistichs are joined by a stroke in the text and stand on lines here.
       writePiece(gap == ' / ' ? '\n' : gap, rawGap.length, gapColor, false);
+    }
+    if (passageNotes.isNotEmpty && widget.to == end) {
+      for (final a in passageNotes) {
+        if (a.type == 'gap' && a.start == end && a.end == end) {
+          writePlain(' ${formatLeidenGap(a.data)}', null, true, null);
+        }
+      }
     }
     flush(null);
 

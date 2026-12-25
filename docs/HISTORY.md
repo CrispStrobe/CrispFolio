@@ -4,6 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **DID-04 · Papyri.info EpiDoc TEI round-trip and diplomatic/normalised reader views**:
+  Added openly licensed `P.Oxy. I 119` EpiDoc XML fixture (CC BY 3.0) and upgraded TEI/EpiDoc
+  import (`tokenSpans`, `importTei(..., lines: true)`, `importEpidoc`) and TEI export
+  (`exportText(..., 'tei')`) to round-trip line numbers (`<lb n="..."/>`, including mid-word
+  `break="no"`), gaps (`<gap .../>`), full- and sub-word uncertain letters (`<unclear>`),
+  supplied text (`<supplied>` / `<ex>`), deletions, notes, and `<choice>` alternatives
+  byte-for-byte cleanly. `importTei` / `importEpidoc` now populate `editionLayer` from `<choice>`
+  regularisations/corrections/expansions while leaving `text` strictly diplomatic, and
+  `PassageText` + `_ViewBar` render Leiden signs (line numbers, `[...]`/`[…]` gaps, combining
+  underdots `\u0323`, `[...]` supplied brackets, `(...)` abbreviations) in diplomatic view so
+  readers can switch diplomatic and normalised views without losing the source. Verified in
+  `epidoc_roundtrip_test.dart` and `app/test/epidoc_view_test.dart`.
 - **Single-job GitHub Pages deployment (`pages.yml`, `release.yml`, `tool/deploy_web.sh`)**: replaced
   GitHub's multi-job legacy `pages-build-deployment` (which cancelled in-flight deploys whenever
   `gh-pages` received a new push while waiting in the shared runner queue) with a single-job

@@ -61,6 +61,7 @@ ImportResult importTei(
   PackInfo info, {
   Map<String, String> entities = const {},
   bool cited = false,
+  bool lines = false,
   bool paragraphs = false,
   Set<String> starts = const {},
   void Function(XmlElement text)? prepare,
@@ -85,11 +86,42 @@ ImportResult importTei(
       result,
       outer.length > 1 ? text.getAttribute('n') : null,
       cited: cited,
+      lines: lines,
       paragraphs: paragraphs,
       starts: starts,
     ).run(text);
   }
+  _attachEditionLayer(result.pack);
   return result;
+}
+
+/// Populates [editionLayer] from TEI `<choice>` regularisations, corrections,
+/// and expansions while keeping the primary `text` layer strictly diplomatic.
+void _attachEditionLayer(PackBuilder pack) {
+  final overrides = <int, String>{};
+  for (final a in pack.annotations) {
+    if (a.type != 'alternative' || a.end <= a.start) continue;
+    final kind = a.data['kind'];
+    if (!const {'reg', 'corr', 'expan'}.contains(kind)) continue;
+    final norm = (a.data['text'] ?? '').trim();
+    if (norm.isEmpty) continue;
+    final spanCount = a.end - a.start;
+    if (spanCount == 1) {
+      overrides[a.start] = norm;
+    } else {
+      final words = [for (final m in wordPattern.allMatches(norm)) m[0]!];
+      if (words.length == spanCount) {
+        for (var i = 0; i < spanCount; i++) {
+          overrides[a.start + i] = words[i];
+        }
+      }
+    }
+  }
+  if (overrides.isEmpty) return;
+  final diplomatic = pack.words;
+  pack.layer(editionLayer, [
+    for (var t = 0; t < pack.tokenCount; t++) overrides[t] ?? diplomatic[t],
+  ]);
 }
 
 /// Joins the words that end in a hyphen before the end of a line, a column or a page.
@@ -191,13 +223,16 @@ ImportResult importEpidoc(Iterable<TeiDocument> documents, PackInfo info) {
         )
         .firstOrNull;
     final pack = result.pack, from = pack.tokenCount;
-    if (edition != null) _TeiWalker(result, d.ref, cited: true, lines: true).whole(edition);
+    if (edition != null) {
+      _TeiWalker(result, d.ref.isEmpty ? null : d.ref, cited: true, lines: true).whole(edition);
+    }
     if (pack.tokenCount == from) {
       result.warn('document without legible words');
     } else if (d.heading.isNotEmpty) {
       pack.annotations.add(Annotation('head', from, from, {'text': d.heading}));
     }
   }
+  _attachEditionLayer(result.pack);
   return result;
 }
 
@@ -350,13 +385,15 @@ class _TeiWalker {
           _mark('milestone', _text.length, {'unit': unit ?? '', 'n': n ?? ''});
         }
         if (lines && name == 'lb' && n != null) {
+          final prefix = _path.isNotEmpty ? _path : [?_ref];
           _mark('milestone', _text.length, {
             'unit': 'line',
-            'n': [..._path, n].join('.'),
+            'n': [...prefix, n].join('.'),
+            if (e.getAttribute('break') == 'no') 'break': 'no',
           });
         }
         _break(e);
-      case 'ex' when lines:
+      case 'ex':
         final start = _text.length;
         _children(e);
         _mark('supplied', start, const {'reason': 'abbreviation'});
@@ -429,7 +466,8 @@ class _TeiWalker {
     _flush();
     // A division named by a CTS address repeats the work, not a level.
     final named = n != null && !n.startsWith('urn:');
-    final numbered = named || (name.startsWith('div') && n == null && !cited);
+    final isEditionDiv = name == 'div' && e.getAttribute('type') == 'edition';
+    final numbered = named || (name.startsWith('div') && n == null && !cited && !isEditionDiv);
     if (cited && n == null && const {'toc', 'MSS'}.contains(e.getAttribute('subtype'))) {
       // Its chapters have the numbers of those in the text.
       final place = _path.join('.');
@@ -604,25 +642,57 @@ class _TeiWalker {
     // Page breaks between passages wait for the next one.
     if (ref != null && (text.isNotEmpty || _marks.any((m) => m.type != 'page'))) {
       final pack = _result.pack;
-      final at = addPassage(
-        pack,
-        ref,
-        text,
-        // A word can end in the space that trimming took away.
-        fixed: [
-          for (final f in _fixed)
-            if (f.start < text.length)
-              (start: f.start, end: f.end.clamp(0, text.length), layers: f.layers),
-        ],
-        marks: [
-          for (final m in _marks) ...[m.start, m.end],
-        ],
-      );
-      for (var i = 0; i < _marks.length; i++) {
-        final m = _marks[i];
-        final start = at[2 * i];
-        final end = at[2 * i + 1];
-        pack.annotations.add(Annotation(m.type, start, end < start ? start : end, m.data));
+      final fixed = [
+        for (final f in _fixed)
+          if (f.start < text.length)
+            (start: f.start, end: f.end.clamp(0, text.length), layers: f.layers),
+      ];
+      final first = pack.tokenCount;
+      final spans = tokenSpans(text, fixed: fixed);
+      addPassage(pack, ref, text, fixed: fixed);
+      for (final m in _marks) {
+        if (m.end > m.start) {
+          var firstIdx = -1, lastIdx = -1;
+          for (var i = 0; i < spans.length; i++) {
+            if (spans[i].end > m.start && spans[i].start < m.end) {
+              if (firstIdx < 0) firstIdx = i;
+              lastIdx = i;
+            }
+          }
+          if (firstIdx >= 0) {
+            final baseStart = spans[firstIdx].start;
+            final baseEnd = spans[lastIdx].end;
+            final relFrom = (m.start - baseStart).clamp(0, baseEnd - baseStart);
+            final relTo = (m.end - baseStart).clamp(relFrom, baseEnd - baseStart);
+            final data = relFrom > 0 || relTo < baseEnd - baseStart
+                ? {...m.data, 'from': '$relFrom', 'to': '$relTo'}
+                : m.data;
+            pack.annotations.add(Annotation(m.type, first + firstIdx, first + lastIdx + 1, data));
+          } else {
+            final pos = first + spans.where((s) => s.end <= m.start).length;
+            pack.annotations.add(Annotation(m.type, pos, pos, m.data));
+          }
+        } else {
+          int? insideIdx;
+          for (var i = 0; i < spans.length; i++) {
+            if (spans[i].start < m.start && m.start < spans[i].end) {
+              insideIdx = i;
+              break;
+            }
+          }
+          if (insideIdx != null) {
+            final rel = m.start - spans[insideIdx].start;
+            pack.annotations.add(
+              Annotation(m.type, first + insideIdx, first + insideIdx, {...m.data, 'at': '$rel'}),
+            );
+          } else {
+            final pos = first + spans.where((s) => s.end <= m.start).length;
+            final atStart =
+                m.type == 'gap' && spans.isNotEmpty && pos == first && m.start <= spans.first.start;
+            final data = atStart ? {...m.data, 'at': '0'} : m.data;
+            pack.annotations.add(Annotation(m.type, pos, pos, data));
+          }
+        }
       }
       _marks.clear();
     } else {
