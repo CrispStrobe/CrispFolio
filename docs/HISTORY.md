@@ -4,6 +4,32 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **OCR Proofreading Mode (`ProofreadPage`) & Translation/OCR Contribution Uploads (`ContributePage`)**:
+  added pure-Dart non-destructive proofreading engine (`packages/folio_core/lib/src/proofread.dart`)
+  with Wikisource-compatible four-state verification (`unproofread` / `problematic` / `proofread` /
+  `validated`), raw OCR snapshot preservation (`ocr` annotations), line/page bounding-box remapping,
+  word-level diffing (`proofreadDiff`), and deterministic quick fixes (`applyQuickOcrFixes`);
+  added `buildContributionArchive` (`packages/folio_tools/lib/src/contribution.dart`) generating
+  canonical `authors/<author>/works/<work>/...` checksummed `.crisp-contrib.zip` bundles with
+  mandatory SPDX licence checks; added `ProofreadPage` (side-by-side `FolioScanView` / scan attach,
+  live diff, status chips, Vision-LLM or custom `ocrEndpoint` trigger) and `ContributePage`
+  (`.zip` export + direct HTTP server upload to configurable `hubEndpoint`, e.g. `crispstro.be`),
+  wired into Reader `Options`, `ScreenPage`, and `SettingsPage`, with EN/DE/FR i18n and unit/widget
+  tests (`proofread_test.dart`, `contribution_test.dart`, `proofread_contribute_test.dart`).
+- **Medieval rights registry and BSB/SBB/UB Frankfurt IIIF adapters (MED-01, MED-02)**.
+  Added fail-closed per-layer rights records (`RightsLayer`, `RightsStatus`,
+  `RightsRecord`, `RightsRegistry`, `validatePermissiveRights`, `classifyLicenceUri`)
+  in `folio_core` with attribution export and tightened `Licence.storeSafe` so
+  `LicenseRef-Unknown` and no-derivatives licences are rejected for store builds
+  (and added `LicenseRef-Etalab-2.0`). Extended `parseIiifManifest` to preserve
+  `seeAlso`, `rendering`, `homepage`/`related`, and v2/v3 `structures` ranges; added
+  BSB/MDZ, SBB Berlin, and UB Frankfurt provider URI builders, scoped source IDs,
+  fail-closed offline pack assembly (`medieval_providers.dart`), and conditional HTTP
+  manifest retrieval (`If-None-Match` / `If-Modified-Since` / `304 Not Modified` +
+  SHA-256 checksum in `iiif_fetch.dart`). Bumped the pinned `CrispEmbed` commit to
+  `1290a78b` and wired `CRISPEMBED_DIACRITIZER_GREEK_SPELLING` in `NativeMarker`
+  for Ancient Greek (`grc`) models with fallback on older native libraries. Fixed
+  `translate_test.dart` LatinCy widget selectors for the `sm`/`md`/`lg` model lineup.
 - **DID-02 collocations, named collection filter, and phrase/UI audit fixes**: added
   background-frequency collocation scoring (`WordUsage.collocationsBefore` / `collocationsAfter`
   with `Frequency` / `Distinctiveness` toggle in `WordDetails`) and named collection filtering

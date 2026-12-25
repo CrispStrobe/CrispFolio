@@ -114,6 +114,8 @@ class SettingsPage extends StatelessWidget {
         ),
         SectionTitle(tr('Translation service')),
         const ServiceSettings(),
+        SectionTitle(tr('Contribution & OCR server')),
+        _ServerEndpointSettings(shelf: shelf),
         SectionTitle(tr('Language of the app')),
         Align(
           alignment: AlignmentDirectional.centerStart,
@@ -177,4 +179,56 @@ class SettingsPage extends StatelessWidget {
       ],
     );
   }
+}
+
+class _ServerEndpointSettings extends StatefulWidget {
+  const _ServerEndpointSettings({required this.shelf});
+
+  final Shelf shelf;
+
+  @override
+  State<_ServerEndpointSettings> createState() => _ServerEndpointSettingsState();
+}
+
+class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
+  late final TextEditingController _hub = TextEditingController(text: widget.shelf.hubEndpoint);
+  late final TextEditingController _ocr = TextEditingController(text: widget.shelf.ocrEndpoint);
+
+  @override
+  void dispose() {
+    _hub.dispose();
+    _ocr.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    widget.shelf
+      ..hubEndpoint = _hub.text.trim()
+      ..ocrEndpoint = _ocr.text.trim();
+    unawaited(widget.shelf.saveSettings(quiet: true));
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      TextField(
+        controller: _hub,
+        decoration: InputDecoration(
+          labelText: tr('Contribution upload URL'),
+          hintText: 'https://crispstro.be/api/contributions',
+        ),
+        onChanged: (_) => _save(),
+      ),
+      const SizedBox(height: 10),
+      TextField(
+        controller: _ocr,
+        decoration: InputDecoration(
+          labelText: tr('OCR server URL'),
+          hintText: 'https://crispstro.be/api/ocr',
+        ),
+        onChanged: (_) => _save(),
+      ),
+    ],
+  );
 }

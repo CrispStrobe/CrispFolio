@@ -1322,11 +1322,18 @@ class NativeMarker {
     if (!code.providesSymbol('crispembed_diacritizer_open')) {
       throw FormatException('The library $library is too old to add marks');
     }
+    const greekSpellingFlag = 2; // CRISPEMBED_DIACRITIZER_GREEK_SPELLING
     final open = code
         .lookupFunction<
           Pointer<Void> Function(Pointer<Utf8>, Int, Pointer<Utf8>, Size),
           Pointer<Void> Function(Pointer<Utf8>, int, Pointer<Utf8>, int)
         >('crispembed_diacritizer_open');
+    final languageOf = code.providesSymbol('crispembed_diacritizer_language')
+        ? code.lookupFunction<
+            Pointer<Utf8> Function(Pointer<Void>),
+            Pointer<Utf8> Function(Pointer<Void>)
+          >('crispembed_diacritizer_language')
+        : null;
     final restore = code
         .lookupFunction<
           Int Function(Pointer<Void>, Pointer<Utf8>, Size, Uint32, Pointer<_Marked>),
@@ -1346,12 +1353,21 @@ class NativeMarker {
       throw FormatException('Cannot read the model $model: ${reason.cast<Utf8>().toDartString()}');
     }
     try {
+      final langPtr = languageOf?.call(session);
+      final lang = langPtr != null && langPtr != nullptr ? langPtr.toDartString() : '';
+      var flags = lang == 'grc' ? greekSpellingFlag : 0;
       return [
         for (final text in texts)
           using((arena) {
             final given = text.toNativeUtf8(allocator: arena), result = arena<_Marked>();
             try {
-              if (restore(session, given, given.length, 0, result) != 0) {
+              var status = restore(session, given, given.length, flags, result);
+              if (status == 1 && flags != 0) {
+                // Older libcrispembed without CRISPEMBED_DIACRITIZER_GREEK_SPELLING.
+                flags = 0;
+                status = restore(session, given, given.length, 0, result);
+              }
+              if (status != 0) {
                 throw const FormatException('The library could not mark this passage');
               }
               return _readings(result.ref);

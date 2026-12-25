@@ -18,7 +18,13 @@ const bool storeBuild = bool.fromEnvironment('FOLIO_STORE_BUILD');
 
 /// The licence of a text, dictionary or annotation layer.
 class Licence {
-  const Licence(this.id, this.distribution, {this.shareAlike = false, this.nonCommercial = false});
+  const Licence(
+    this.id,
+    this.distribution, {
+    this.shareAlike = false,
+    this.nonCommercial = false,
+    this.noDerivatives = false,
+  });
 
   /// SPDX identifier, or `LicenseRef-...` where SPDX has none.
   final String id;
@@ -32,10 +38,13 @@ class Licence {
   final Distribution distribution;
   final bool shareAlike;
   final bool nonCommercial;
+  final bool noDerivatives;
 
   /// Whether a store build may offer this pack: public-domain, attribution or
-  /// permissive licences only, never non-commercial or share-alike terms.
-  bool get storeSafe => !nonCommercial && !shareAlike;
+  /// permissive licences only, never non-commercial, share-alike,
+  /// no-derivatives, or live/unknown terms.
+  bool get storeSafe =>
+      distribution != Distribution.live && !nonCommercial && !shareAlike && !noDerivatives;
 
   /// Every licence that has been reviewed.
   static const known = [
@@ -45,6 +54,8 @@ class Licence {
     Licence('CC-BY-4.0', Distribution.download),
     // Tatoeba's sentence files.
     Licence('CC-BY-2.0-FR', Distribution.download),
+    // Etalab Open Licence 2.0 (e.g. data.bnf.fr, Biblissima authority exports).
+    Licence('LicenseRef-Etalab-2.0', Distribution.download),
     // Whitaker's WORDS: a permissive notice of its own, not an SPDX licence.
     Licence('LicenseRef-WORDS', Distribution.download),
     // Open-Hadith-Data database: share-alike database terms, never in store builds.

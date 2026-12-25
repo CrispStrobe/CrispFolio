@@ -110,6 +110,41 @@ class IiifImage {
   }
 }
 
+/// An external linked resource in an IIIF manifest (`seeAlso`, `rendering`,
+/// `homepage`, or v2 `related`), such as METS/MODS XML, MARCXML, PDF, or a
+/// catalogue landing page.
+class IiifLink {
+  const IiifLink({required this.id, this.label = '', this.format = '', this.profile = ''});
+
+  final String id;
+  final String label;
+  final String format;
+  final String profile;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    if (label.isNotEmpty) 'label': label,
+    if (format.isNotEmpty) 'format': format,
+    if (profile.isNotEmpty) 'profile': profile,
+  };
+}
+
+/// A structural range (table of contents / codicological section) from an IIIF
+/// manifest's `structures`.
+class IiifRange {
+  const IiifRange({
+    required this.id,
+    required this.label,
+    this.canvasIds = const [],
+    this.children = const [],
+  });
+
+  final String id;
+  final String label;
+  final List<String> canvasIds;
+  final List<IiifRange> children;
+}
+
 /// A parsed IIIF Presentation v2 or v3 manuscript manifest.
 class IiifManifest {
   IiifManifest({
@@ -120,6 +155,10 @@ class IiifManifest {
     this.rights = '',
     this.attribution = '',
     this.metadata = const {},
+    this.seeAlso = const [],
+    this.rendering = const [],
+    this.homepage = const [],
+    this.ranges = const [],
   });
 
   /// `2` for Presentation API 2.x, `3` for Presentation API 3.x.
@@ -130,6 +169,10 @@ class IiifManifest {
   final String attribution;
   final Map<String, String> metadata;
   final List<IiifCanvas> canvases;
+  final List<IiifLink> seeAlso;
+  final List<IiifLink> rendering;
+  final List<IiifLink> homepage;
+  final List<IiifRange> ranges;
 
   /// Known CrispFolio licence parsed from [rights], or null if unrecognised.
   Licence? get licence => rights.isEmpty ? null : licenceIn(rights);
@@ -146,7 +189,8 @@ Uri manuscriptaAtManifest(String libraryCode, String shelfmark) {
 }
 
 /// Parses an IIIF Presentation v2 or v3 manifest JSON string (as served by
-/// `manuscripta.at`, ÖNB, e-codices, Gallica, BSB, VatLib and others).
+/// `manuscripta.at`, ÖNB, e-codices, Gallica, BSB, SBB, UB Frankfurt, VatLib
+/// and others).
 IiifManifest parseIiifManifest(String jsonSource, {int maxHeight = 2200}) {
   final Object? decoded;
   try {
@@ -165,6 +209,9 @@ IiifManifest parseIiifManifest(String jsonSource, {int maxHeight = 2200}) {
     decoded['attribution'] ?? (requiredStmt is Map ? requiredStmt['value'] : null),
   );
   final metadata = _parseMetadata(decoded['metadata']);
+  final seeAlso = _parseLinks(decoded['seeAlso']);
+  final rendering = _parseLinks(decoded['rendering']);
+  final homepage = _parseLinks(decoded['homepage'] ?? decoded['related']);
 
   if (decoded['items'] is List) {
     final canvases = _parseV3Canvases(decoded['items'] as List, maxHeight: maxHeight);
@@ -176,6 +223,10 @@ IiifManifest parseIiifManifest(String jsonSource, {int maxHeight = 2200}) {
       attribution: attribution,
       metadata: metadata,
       canvases: canvases,
+      seeAlso: seeAlso,
+      rendering: rendering,
+      homepage: homepage,
+      ranges: _parseV3Ranges(decoded['structures']),
     );
   }
 
@@ -193,6 +244,10 @@ IiifManifest parseIiifManifest(String jsonSource, {int maxHeight = 2200}) {
       attribution: attribution,
       metadata: metadata,
       canvases: canvases,
+      seeAlso: seeAlso,
+      rendering: rendering,
+      homepage: homepage,
+      ranges: _parseV2Ranges(decoded['structures']),
     );
   }
 
@@ -325,6 +380,138 @@ Map<String, String> _parseMetadata(Object? raw) {
     if (k.isNotEmpty && v.isNotEmpty) out[k] = v;
   }
   return out;
+}
+
+List<IiifLink> _parseLinks(Object? raw) {
+  if (raw == null) return const [];
+  final items = raw is List ? raw : [raw];
+  final out = <IiifLink>[];
+  for (final item in items) {
+    if (item is String) {
+      final id = item.trim();
+      if (id.isNotEmpty) out.add(IiifLink(id: id));
+    } else if (item is Map) {
+      final id = _stringOf(item['id'] ?? item['@id']);
+      if (id.isEmpty) continue;
+      out.add(
+        IiifLink(
+          id: id,
+          label: _textOf(item['label']),
+          format: _stringOf(item['format']),
+          profile: _stringOf(item['profile']),
+        ),
+      );
+    }
+  }
+  return out;
+}
+
+List<IiifRange> _parseV2Ranges(Object? raw) {
+  if (raw is! List) return const [];
+  final byId = <String, Map<Object?, Object?>>{};
+  final ordered = <Map<Object?, Object?>>[];
+  final referenced = <String>{};
+  for (final item in raw) {
+    if (item is! Map) continue;
+    final id = _stringOf(item['@id'] ?? item['id']);
+    ordered.add(item);
+    if (id.isNotEmpty) byId[id] = item;
+    final childRanges = item['ranges'];
+    if (childRanges is List) {
+      for (final ref in childRanges) {
+        if (ref is String && ref.trim().isNotEmpty) {
+          referenced.add(ref.trim());
+        } else if (ref is Map) {
+          final rid = _stringOf(ref['@id'] ?? ref['id']);
+          if (rid.isNotEmpty) referenced.add(rid);
+        }
+      }
+    }
+  }
+  if (ordered.isEmpty) return const [];
+
+  IiifRange build(Map<Object?, Object?> node, Set<String> seen) {
+    final id = _stringOf(node['@id'] ?? node['id']);
+    final nextSeen = id.isEmpty ? seen : {...seen, id};
+    final canvases = <String>[];
+    if (node['canvases'] is List) {
+      for (final c in node['canvases'] as List) {
+        final cid = c is Map ? _stringOf(c['@id'] ?? c['id']) : _stringOf(c);
+        if (cid.isNotEmpty) canvases.add(cid);
+      }
+    }
+    final children = <IiifRange>[];
+    if (node['ranges'] is List) {
+      for (final ref in node['ranges'] as List) {
+        if (ref is String) {
+          final rid = ref.trim();
+          final target = byId[rid];
+          if (target != null && !nextSeen.contains(rid)) {
+            children.add(build(target, nextSeen));
+          }
+        } else if (ref is Map) {
+          final rid = _stringOf(ref['@id'] ?? ref['id']);
+          if (rid.isEmpty || !nextSeen.contains(rid)) {
+            children.add(build(ref, nextSeen));
+          }
+        }
+      }
+    }
+    return IiifRange(
+      id: id,
+      label: _textOf(node['label']),
+      canvasIds: canvases,
+      children: children,
+    );
+  }
+
+  final tops = [
+    for (final node in ordered)
+      if (_stringOf(node['viewingHint']).toLowerCase() == 'top') node,
+  ];
+  final roots = tops.isNotEmpty
+      ? tops
+      : [
+          for (final node in ordered)
+            if (!referenced.contains(_stringOf(node['@id'] ?? node['id']))) node,
+        ];
+  return [for (final root in roots.isEmpty ? ordered : roots) build(root, const {})];
+}
+
+List<IiifRange> _parseV3Ranges(Object? raw) {
+  if (raw is! List) return const [];
+  IiifRange? parseNode(Object? item) {
+    if (item is! Map) return null;
+    final id = _stringOf(item['id'] ?? item['@id']);
+    final canvases = <String>[];
+    final children = <IiifRange>[];
+    if (item['items'] is List) {
+      for (final child in item['items'] as List) {
+        if (child is String) {
+          final cid = child.trim();
+          if (cid.isNotEmpty) canvases.add(cid);
+          continue;
+        }
+        if (child is! Map) continue;
+        final type = _stringOf(child['type']).toLowerCase();
+        if (type == 'range' || child['items'] is List) {
+          final parsed = parseNode(child);
+          if (parsed != null) children.add(parsed);
+        } else {
+          final cid = _stringOf(child['id'] ?? child['@id']);
+          if (cid.isNotEmpty) canvases.add(cid);
+        }
+      }
+    }
+    return IiifRange(
+      id: id,
+      label: _textOf(item['label']),
+      canvasIds: canvases,
+      children: children,
+    );
+  }
+
+  return [for (final item in raw) ?parseNode(item)];
 }
 
 String _stringOf(Object? value) => value is String ? value.trim() : '';
