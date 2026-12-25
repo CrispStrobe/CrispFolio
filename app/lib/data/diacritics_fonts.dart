@@ -143,7 +143,7 @@ class DiacriticsFontLoader {
   static Future<Uint8List> _download(String url) async {
     final response = await http.get(Uri.parse(url));
     if (response.statusCode != 200 || response.bodyBytes.isEmpty) {
-      throw Exception('$url answered ${response.statusCode}');
+      throw Exception('Failed to download font ($url): HTTP ${response.statusCode}');
     }
     return response.bodyBytes;
   }
