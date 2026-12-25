@@ -26,6 +26,14 @@ Completed plan items and lanes, newest first.
 - **Only builds for Apple's App Store leave out CC BY-SA and CC BY-NC-SA.** The releases for Android,
   Linux and Windows have one edition, with everything; macOS has the normal one and one for the App
   Store.
+- **Bonaventure and Cusanus with misread words corrected**: the eleven parts of the Quaracchi *Opera omnia*,
+  two smaller Latin editions and the *Opera* of Nicholas of Cusa (Paris 1514) are now finished packs (74 MB
+  in `cstr/crispfolio-sources`). A program corrected 495,058 of 7,334,465 words by those of 83 Latin texts
+  (6.7 %; in the print of 1514 it is 23 %), and keeps what was read. No person has proofread them. The French
+  and English volumes had few mistakes and the German ones are in Gothic type that was read too badly, so these
+  stay as they were. The correction itself (`Misreadings`) now also finds frequent mistakes with letters that
+  never stand together (`flnis`, `inflnitum`), and no longer makes `Siehe` of a misread `Liebe`.
+  `folio_tools/tool/corrected.dart` makes such packs.
 - **DID-05 · Latin hexameter scansion layer (`scansion.dart`)**: added `parseManualHexameter`,
   `scanLatinHexameter`, `attachScansionLayer`, and `scansionOf` storing quantities, elisions,
   feet, caesurae, and explicit unresolved diagnostics as a separate non-destructive `scansion`
