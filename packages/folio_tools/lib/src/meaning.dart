@@ -10,6 +10,7 @@ import 'library.dart';
 import 'machine.dart' show plainForMachine;
 import 'meaning_styles.g.dart';
 import 'models.dart';
+import 'translation.dart' show sameWork;
 
 /// A library that can search by meaning: it holds the models and, for each
 /// text, the directions of its passages.
@@ -207,6 +208,26 @@ class MeaningIndex {
     return found ? toLength1(out) : null;
   }
 
+  /// What [passages] have in common: the average of their directions. It is the
+  /// shorter, the less they agree. Null if none of them has been prepared.
+  Float32List? average(Set<int> passages) {
+    final out = Float32List(_size);
+    var found = 0;
+    for (var i = 0; i < done; i++) {
+      if (!passages.contains(pieces[i].passage)) continue;
+      final row = _centred(i);
+      for (var j = 0; j < _size; j++) {
+        out[j] += row[j];
+      }
+      found++;
+    }
+    if (found == 0) return null;
+    for (var j = 0; j < _size; j++) {
+      out[j] /= found;
+    }
+    return out;
+  }
+
   /// The passages closest to [direction], each at most once.
   List<MeaningHit> nearest(Float32List direction, {int limit = 20, bool Function(int)? where}) {
     final best = <int, MeaningHit>{}, mean = this.mean;
@@ -385,6 +406,122 @@ class Meaning {
   final int from, to;
   final String _text;
   final _directions = <String, Float32List>{};
+
+  /// The passages that have all the words typed, by text.
+  final _having = <String, (Pack, List<int>)?>{};
+  final _averages = <(String, String), Float32List?>{};
+
+  /// Where to look in [index]. A word or two tell the model little, but the
+  /// passages that have them tell more. So their average is added: in a text of
+  /// the same work, that of the same passages, or else that of the passages
+  /// where the words stand. With such passages, no model is needed.
+  Future<Float32List> directionIn(MeaningLibrary library, MeaningIndex index) async {
+    final words = pack == null
+        ? [for (final m in _word.allMatches(_text)) m[0]!]
+        : const <String>[];
+    if (words.isEmpty || words.length > _fewWords) return direction(library, index.model);
+    final kind = meaningModel(index.model);
+    final reads = kind.languages.isEmpty || _hebrew.hasMatch(_text);
+    final own = reads && library.installedModels.contains(index.model)
+        ? await direction(library, index.model)
+        : null;
+    final example = await _example(library, index, words, own);
+    if (example == null) return own ?? await direction(library, index.model);
+    if (own == null) return toLength1(example);
+    return toLength1(
+      Float32List.fromList([for (var i = 0; i < own.length; i++) own[i] + 4 * example[i]]),
+    );
+  }
+
+  static const _fewWords = 3, _mostLanguages = 6, _mostPassages = 400;
+  static final _word = RegExp(r'[\p{L}\p{M}\p{N}]+', unicode: true);
+
+  /// The same word may mean something else in another language: `Gift` is
+  /// poison in German. So the texts of each language are asked, and the language
+  /// that fits the model's [own] idea of the words best is taken. Without that,
+  /// the one whose passages agree most.
+  Future<Float32List?> _example(
+    MeaningLibrary library,
+    MeaningIndex index,
+    List<String> words,
+    Float32List? own,
+  ) async {
+    final target = index.pack.info;
+    Float32List? best;
+    var most = double.negativeInfinity;
+    void offer(Float32List? average) {
+      if (average == null) return;
+      var fit = 0.0;
+      for (var i = 0; i < average.length; i++) {
+        fit += average[i] * (own ?? average)[i];
+      }
+      if (fit > most) (best, most) = (average, fit);
+    }
+
+    // Two of each, for one may hold only a part of the work.
+    final same = <String, List<PackInfo>>{};
+    for (final info in [
+      target,
+      ...library.packs.where((p) => p.id != target.id && sameWork(p, target)),
+    ]) {
+      if (same.length == _mostLanguages && !same.containsKey(info.language)) continue;
+      final list = same[info.language] ??= [];
+      if (list.length < 2) list.add(info);
+    }
+    for (final texts in same.values) {
+      final there = <int>{};
+      for (final info in texts) {
+        if (await _look(library, info, words) case (final source, final passages)) {
+          info.id == target.id
+              ? there.addAll(passages)
+              : there.addAll(passages.expand((p) => alongside(source, p, index.pack)));
+        }
+      }
+      offer(index.average(there));
+    }
+    if (best != null) return best;
+    // Other works, as far as they have been prepared.
+    final languages = <String>{};
+    for (final info in library.packs) {
+      if (languages.length >= _mostLanguages || sameWork(info, target)) continue;
+      final key = (info.id, index.model);
+      if (!_averages.containsKey(key)) {
+        final stored = await library.readDirections(info.id, index.model);
+        if (stored == null || !languages.add(info.language)) continue;
+        final found = await _look(library, info, words);
+        _averages[key] = found == null
+            ? null
+            : MeaningIndex.read(found.$1, index.model, stored).average(found.$2.toSet());
+      } else {
+        languages.add(info.language);
+      }
+      offer(_averages[key]);
+    }
+    return best;
+  }
+
+  /// The passages of a text with all the [words], whose endings may differ.
+  /// Null if there are none, or too many to say anything.
+  Future<(Pack, List<int>)?> _look(
+    MeaningLibrary library,
+    PackInfo info,
+    List<String> words,
+  ) async {
+    if (_having.containsKey(info.id)) return _having[info.id];
+    final pack = await library.open(info.id);
+    final found = {
+      for (final query in [
+        words.map((w) => w.length < 4 ? w : '$w|$w?|$w??|$w???').join(' '),
+        if (pack.layerNames.contains('lemma')) words.map((w) => 'lemma:$w').join(' '),
+      ])
+        for (final hit in Query.parse(query).run(pack)) hit.passage,
+    };
+    final all = found.toList()..sort(), step = max(1, (all.length / _mostPassages).ceil());
+    return _having[info.id] = all.isEmpty || all.length * 10 > pack.passageCount
+        ? null
+        : (pack, [for (var i = 0; i < all.length; i += step) all[i]]);
+  }
+
   static final _hebrew = RegExp('[\u05D0-\u05EA]');
 
   /// Hebrew and Arabic, which the model reads without vowel signs.

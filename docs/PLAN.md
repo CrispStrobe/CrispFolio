@@ -12,10 +12,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 6. **Translations**: run `packages/folio_tools/tool/compare_translations.dart` to compare live
    services and models on texts with a printed translation, with the checks for doubts and chrF as
    measure.
-7. **Search by meaning** (claimed): better results for topics of one or two words; `withoutStyle` helped
-   them only a little (from 10 to 13 % right among the first ten). Finished directions for more Bibles
-   than the nine there are would take the site (some 800 MB) close to the 1 GB that GitHub Pages
-   allows, so they need another place.
+7. **Search by meaning**: finished directions for more Bibles than the nine there are would take
+   the site (some 800 MB) close to the 1 GB that GitHub Pages allows, so they need another place.
 8. **Native engines in the app**: faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
 11. **Collections**: the columns of Migne for the Patrologia Graeca, which is cited by page and

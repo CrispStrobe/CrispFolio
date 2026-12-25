@@ -97,9 +97,26 @@ the right verse first, of all verses of the other text:
 The larger model gains as much: 71 to 86 % from Pickthall and 5 to 61 % from Arabic, both in the
 German Qur'an. Arabic and Hebrew gained also because the vowel signs are now left out of what is typed, as they are
 from the texts. Neither Luther, the King James Bible nor the Qur'an took part in the 18 directions;
-the Vulgate and Van Dyck did. Topics of one or two words stay far weaker: for some 400 things and
-ideas whose verses ACAI lists, in five Bibles, 13 to 14 % of the first ten verses were right, before
-10 to 11 %.
+the Vulgate and Van Dyck did.
+
+One to three words tell the model little. `Meaning.directionIn` therefore looks for passages that
+have them, in the text itself and in other texts of the same work, two for each language, and adds the
+average direction of the same passages in the text to search. In other works, it takes the average of the passages found.
+The language whose passages fit the model's idea of the words best counts, for `Gift` is poison
+in German. Of the first ten verses, so many were right for things and ideas whose verses ACAI
+lists (every eighth of its topics, 47 in English and 51 in French, fewer for the Hebrew Bible):
+
+| Topic typed in | English, before | now | French, before | now |
+|---|---|---|---|---|
+| King James Bible | 32 % | 36 % | 17 % | 44 % |
+| Luther | 12 % | 32 % | 9 % | 38 % |
+| Segond | 23 % | 38 % | 40 % | 54 % |
+| Vulgate | 13 % | 26 % | 15 % | 41 % |
+| Hebrew Bible | 4 % | 36 % | 6 % | 47 % |
+| Van Dyck | 6 % | 24 % | 4 % | 34 % |
+
+This works as far as a translation with the word is installed. ACAI starts from the words of the
+original texts, so verses that have the word are often right by definition.
 MiqraBERT, a model for the Hebrew Bible alone, can be chosen for Hebrew texts, with
 `--model=meaning-hebrew`. It is not the default: for 724 verses with
 a known parallel (such as 2 Kings 18 and Isaiah 36) it put the right verse of the other book

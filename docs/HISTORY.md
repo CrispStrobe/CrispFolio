@@ -21,6 +21,9 @@ Completed plan items and lanes, newest first.
   per-doubt breakdown, and clean vs doubtful chrF calibration) plus Markdown and JSON output, a CLI
   runner (`packages/folio_tools/tool/compare_translations.dart`), and unit tests in
   `packages/folio_tools/test/evaluate_translation_test.dart`.
+- **Search by meaning finds topics of one to three words**: the passages that have the words, also
+  in other translations, show where to look (`Meaning.directionIn`). French topics in Luther's
+  Bible: 38 % of the first ten verses are right, before 9 %; English ones 32 %, before 12 %.
 - **FH-4, Folio image viewer in the app**: added `FolioScanView` and folio geometry parser
   (`app/lib/parts/folio_scan.dart`) reading `page`, `line`, `doubt`, and marginal `note`
   annotations from ALTO/PAGE XML (and future HTR) packs, with interactive zoom/pan, line-polygon
