@@ -109,9 +109,10 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     side-by-side reading, clickable dictionary forms, lemma/morph search with GLAUx or greCy
     aids, exact Stephanus citation lookup, resume, offline packs and themes. Still open: Morpheus/greCy 3.8.2 lemmatisation in Dart
     (MPL-2.0 routes above; currently GLAUx + LSJ + greCy 3.7.5 models), one row per
-    speaker turn (currently grouped by Stephanus section), and Schleiermacher's Republic: the scan of
-    volume 3-1 is too badly read to be offered like his other thirty works (`tool/schleiermacher.sh`),
-    find a better one. In volume 2-1 two pages were scanned twice (Meno 97e–99e): leave one out.
+    speaker turn (currently grouped by Stephanus section), and Schleiermacher's Republic: made with
+    `tool/platos_staat.py` from the edition of 1870 (scan of the first can hardly be read), not yet uploaded
+    to `cstr/crispfolio-sources` beside his other thirty works. In volume 2-1 two pages were scanned twice
+    (Meno 97e–99e): leave one out.
 24. **Aristotle in Greek, English and German**: the `aristotle` collection mirrors 47 Greek works from The Aristotle Reader (CC0), English facing translations for all 47 works (public domain, Perseus CC BY-SA 4.0, or the Reader's column-aligned public-domain secondaries Owen and Wallace), and three German Project Gutenberg translations (Rolfes, Gudemann), aligned per Bekker column with line-milestone annotations. Still open: more German translations (IA OCR and further PD editions), paragraph-level English/German projections inside columns, and citations for the remaining minor works.
 25. **Classical reading tools** from the [Didaskalia directory](https://didaskalia.app/tools/).
     Use these as design references. Keep processing local and check code, data and model

@@ -351,6 +351,37 @@ void main() {
       expect(right(Pack.open(matcher.build(id: 'new'))), greaterThan(105));
     });
 
+    test('also when it has a long passage of its own', () {
+      final other = Random(4);
+      final long = [
+        for (var i = 0; i < 900; i++)
+          List.generate(4 + other.nextInt(9), (_) => other.nextInt(200)),
+      ];
+      final original = pack(info('s', 'la', references: 'plain'), {
+        for (final (i, s) in long.indexed) '1.${i + 1}': '${say('ba', s)}.',
+      });
+      final all = [
+        for (final (i, s) in long.indexed) ...[
+          if (i == 450)
+            for (var k = 0; k < 175; k++)
+              '${say('xu', List.generate(8, (_) => other.nextInt(400)))}.',
+          '${say('zo', s.reversed)}.',
+        ],
+      ];
+      final longer = pack(info('t', 'de', references: 'plain'), {
+        for (var k = 0; k < all.length; k += 5) 'p${k ~/ 5}': all.skip(k).take(5).join(' '),
+      });
+      final matcher = TextMatcher(original, longer)..run().forEach((_) {});
+      final made = Pack.open(matcher.build(id: 'new'));
+      final found = [
+        for (final (i, s) in long.indexed)
+          if (made.resolve('1.${i + 1}') case [final p, ...])
+            if (made.passageText(p).contains('${say('zo', s.reversed)}.')) i,
+      ];
+      expect(found.where((i) => i < 450), hasLength(greaterThan(430)));
+      expect(found.where((i) => i >= 450), hasLength(greaterThan(430)));
+    });
+
     test('and texts that do not belong together are noticed', () {
       final other = pack(info('t', 'de', references: 'plain'), {
         for (var i = 0; i < 90; i++)
