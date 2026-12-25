@@ -16,7 +16,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    than the nine there are would take the site (some 800 MB) close to the 1 GB that GitHub Pages
    allows, so they need another place.
 8. **Native engines in the app**: `native/build.sh` for iOS and Windows, the libraries in the
-   Xcode project for macOS, and faster arithmetic on newer ARM processors.
+   Xcode project for macOS (claimed), and faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
 11. **Collections**: the columns of Migne for the Patrologia Graeca, which is cited by page and
    line of the scans.
