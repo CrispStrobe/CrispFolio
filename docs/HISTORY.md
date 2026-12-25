@@ -12,6 +12,8 @@ Completed plan items and lanes, newest first.
   texts are counted by the same code as those of one (`PhraseStatistics.of`, which replaces
   `PhraseCorpus`): the SBL New Testament, Herodotus and the Septuagint in 0.6 instead of 5.6 seconds,
   the King James Bible with Clarke's commentary in 3.5 instead of 28.
+  A search for an exact form (`lemma=λαός`) also finds the words that a text encodes in another way.
+  It had left them out where the text has both: 11 of 8,984 times καί in the SBL New Testament.
 - **CLI/MCP `phrases` and `lexicon` commands, `Shelf.canHold` store-safety, and 14-column `Work` layout**:
   added `phrases` (MCP `find_phrases`, single-text, comparative `--against`, and multi-text
   `PhraseStatistics.of`) and `lexicon` (MCP `corpus_lexicon`, cross-corpus lemma frequency, work coverage,

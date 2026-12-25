@@ -5,13 +5,7 @@ import 'universal.dart';
 
 /// A dictionary form in some texts, which `lemma=` finds. [gloss] and [pos] are
 /// those it has most often. It comes [count] times, in [texts] of them.
-typedef LexiconEntry = ({
-  String lemma,
-  String gloss,
-  String pos,
-  int count,
-  int texts,
-});
+typedef LexiconEntry = ({String lemma, String gloss, String pos, int count, int texts});
 
 /// The dictionary forms of texts of one language, the most frequent first.
 ///
@@ -93,7 +87,7 @@ class Lexicon {
       if (w.count > 0)
         (
           lemma: lemma,
-            gloss: _mostly(w.glosses),
+          gloss: _mostly(w.glosses),
           pos: _mostly(w.classes),
           count: w.count,
           texts: w.texts,
