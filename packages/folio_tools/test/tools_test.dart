@@ -1275,6 +1275,9 @@ class _LibraryWithLinks extends MemoryLibrary implements LinkingLibrary {
   Set<String> get installedModels => {'links'};
 
   @override
+  bool get judgesFast => false;
+
+  @override
   Stream<Float32List> judge(WordLinkModel model, List<SentencePair> pairs) async* {
     for (final (:source, :target) in pairs) {
       final n = target.words.length;

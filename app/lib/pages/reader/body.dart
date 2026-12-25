@@ -161,9 +161,11 @@ class _ReaderState extends State<_Reader> {
     switch (outcome) {
       case BesideCleared():
         if (_scroll.hasClients) _scroll.jumpTo(0);
-      case BesideShown(:final isMachine):
+      case BesideShown(:final pack, :final isMachine):
         if (isMachine) _warn();
         if (_scroll.hasClients) _scroll.jumpTo(0);
+        // More may be translated into a machine's work at any time.
+        if (!isMachine) unawaited(_linkAlone(pack));
       case BesideNeedsMatching(:final other):
         await _offerMatching(other);
       case BesideIncompatible(:final other):
@@ -252,6 +254,29 @@ class _ReaderState extends State<_Reader> {
     if (id != null && mounted) await _showBeside(id);
   }
 
+  /// The texts whose words this page has linked, or tried to link, unasked.
+  final _linkedAlone = <String>{};
+
+  /// Links the words of the translation [other] without being asked, if that is
+  /// soon done: with the best model that is here, or by what the texts teach.
+  Future<void> _linkAlone(Pack other) async {
+    final shelf = _shelf!, pack = _pack;
+    if (!shelf.linkAlone || linked(pack, other)) return;
+    final model = linkModelsFor(
+      pack,
+      other,
+    ).where((m) => shelf.canHold(m) && shelf.installedModels.contains(m.id)).firstOrNull;
+    final judged = model != null && isSoonLinked(pack, other, judged: true, fast: shelf.linksFast);
+    if (!judged && !isSoonLinked(pack, other) || !_linkedAlone.add(other.info.id)) return;
+    try {
+      await shelf.linkWords(pack.info.id, other.info.id, model: judged ? model : null);
+      if (mounted) await _controller!.renewBeside();
+    } on Object {
+      // Nobody asked for it. The button is still there, and says what is wrong.
+      return;
+    }
+  }
+
   /// Links the words of the translation beside, better with a [model].
   Future<void> _linkWords([WordLinkModel? model]) async {
     final shelf = _shelf!, other = _controller!.beside!.info;
@@ -285,7 +310,7 @@ class _ReaderState extends State<_Reader> {
           tr(
             'A language model compares each sentence with its translation and finds far more of the '
             'right words. Here this takes {0} min or more. You can go on reading.',
-            [minutesToLink(_pack, _controller!.beside!)],
+            [minutesToLink(_pack, _controller!.beside!, fast: _shelf!.linksFast)],
           ),
           if (!_shelf!.installedModels.contains(model.id))
             tr('The model is downloaded first, once for all texts: {0} MB, {1}.', [

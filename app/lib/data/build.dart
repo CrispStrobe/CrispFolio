@@ -26,6 +26,9 @@ abstract interface class ModelStore {
   Future<Translator> open(String id);
   Future<Encoder> openEncoder(String id);
 
+  /// Whether [link] has the native library, and not only the engine in Dart.
+  bool get linksFast;
+
   /// Links the words of a translation with the help of [model], as [linkWords]
   /// does without.
   Future<Uint8List> link(

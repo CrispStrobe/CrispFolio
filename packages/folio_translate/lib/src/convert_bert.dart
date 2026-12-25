@@ -19,6 +19,8 @@ import 'torch_file.dart';
 /// XLM-RoBERTa knows a hundred languages, and their pieces are two thirds of its
 /// size. Text in this script is read as before.
 ///
+/// [notes] are written into the file as they are: texts and whole numbers.
+///
 /// Names and settings are those of CrispEmbed's `convert-bert-to-gguf.py`. The
 /// parts of a model for word analysis (see `HebrewModel`) or names (see
 /// `NameTagger`) keep their own names.
@@ -31,6 +33,7 @@ Future<void> convertBert({
   String name = 'bert',
   int? layers,
   String? script,
+  Map<String, Object> notes = const {},
   void Function(double done)? onProgress,
 }) async {
   final settings = jsonDecode(config) as Map<String, Object?>;
@@ -61,6 +64,9 @@ Future<void> convertBert({
     ..whole('bert.context_length', number('max_position_embeddings') - unused)
     ..whole('bert.pooling_type', 1)
     ..yes('bert.normalize_embeddings', true);
+  for (final MapEntry(:key, :value) in notes.entries) {
+    value is int ? out.whole(key, value) : out.text(key, value as String);
+  }
   final labels = settings['id2label'];
   if ('${settings['architectures']}'.contains('ForTokenClassification') && labels is Map) {
     out

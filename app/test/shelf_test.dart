@@ -245,6 +245,39 @@ void main() {
     expect(shelf.progress.linking('gnt', 'vulgate').value, isNull);
   });
 
+  test('what is added to a text while its words are linked is not lost', () async {
+    late final Shelf shelf;
+    Future<void> Function()? meanwhile;
+    shelf = Shelf(
+      MemoryStorage(),
+      openModels: (_) => FakeModels(),
+      linker: (job, onProgress, {cancel}) async {
+        final links = startLinking(job)..run().forEach(onProgress);
+        await meanwhile?.call();
+        return links.pack;
+      },
+    );
+    addTearDown(shelf.dispose);
+    await shelf.add(greek().pack.build());
+    await shelf.add(latin().pack.build());
+    meanwhile = () async {
+      final now = await shelf.open('vulgate');
+      await shelf.add(
+        (PackBuilder.from(now)..layer('lemma', List.filled(now.tokenCount, 'x'))).build(),
+      );
+    };
+    await shelf.linkWords('gnt', 'vulgate');
+    final both = await shelf.open('vulgate');
+    expect(both.layerNames, containsAll(['lemma', linkLayer('gnt')]));
+    expect(both.layer('lemma')!.value(0), 'x');
+
+    // Other words have other links, so these are not taken over.
+    final other = importVerseLines('Verba alia', 'JHN 1:1', info('vulgate', 'la', 'bible'));
+    meanwhile = () => shelf.add(other.pack.build());
+    await shelf.linkWords('gnt', 'vulgate');
+    expect((await shelf.open('vulgate')).layerNames, isNot(contains(linkLayer('gnt'))));
+  });
+
   test('appearance, library, and marks notifiers fire only for their own domains', () async {
     final shelf = await shelfWith([greek()]);
     addTearDown(shelf.dispose);

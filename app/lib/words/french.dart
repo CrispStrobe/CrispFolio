@@ -376,6 +376,11 @@ const french = {
   'Transliteration': 'Translittération',
   'Glosses': 'Gloses',
   'Link the words': 'Relier les mots',
+  'Link words automatically': 'Relier les mots automatiquement',
+  'The app finds out which words belong together as soon as a translation stands '
+          'beside a text, unless both are very long':
+      'L’application cherche quels mots se correspondent dès qu’une traduction est placée à côté '
+      'd’un texte, sauf si les deux sont très longs',
   'Link the words better': 'Mieux relier les mots',
   'Link': 'Relier',
   'A language model compares each sentence with its translation and finds far more of the '

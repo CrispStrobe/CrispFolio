@@ -24,14 +24,27 @@ function(add_folio)
   set_target_properties(folio PROPERTIES
     LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
-  folio_library(
-    crispembed_init crispembed_encode_batch crispembed_free
-    crispembed_blla_init crispembed_blla_segment crispembed_blla_heatmap
-    crispembed_blla_last_error crispembed_blla_free
-    ppocrv6_ocr_init ppocrv6_ocr_recognize_raw
-    ppocrv6_ocr_recognize_raw_with_confidence ppocrv6_ocr_free
-    stbi_load_from_memory stbi_image_free
-  )
+  set(functions crispembed_init crispembed_encode_batch crispembed_free)
+  # To link words, in versions newer than 0.17.21.
+  file(STRINGS ${CMAKE_SOURCE_DIR}/src/crispembed.h found REGEX "crispembed_encode_words\\(")
+  if(found)
+    list(APPEND functions crispembed_encode_words crispembed_word_align_error)
+  endif()
+  # Diplomatic HTR baseline segmentation and PP-OCRv6 recognition (FH-2).
+  if(EXISTS ${CMAKE_SOURCE_DIR}/src/kraken_blla.cpp)
+    list(APPEND functions
+      crispembed_blla_init crispembed_blla_segment crispembed_blla_heatmap
+      crispembed_blla_last_error crispembed_blla_free
+    )
+  endif()
+  if(EXISTS ${CMAKE_SOURCE_DIR}/src/ppocrv6_ocr.cpp)
+    list(APPEND functions
+      ppocrv6_ocr_init ppocrv6_ocr_recognize_raw
+      ppocrv6_ocr_recognize_raw_with_confidence ppocrv6_ocr_free
+      stbi_load_from_memory stbi_image_free
+    )
+  endif()
+  folio_library(${functions})
 endfunction()
 # When the engine has described all its parts.
 cmake_language(DEFER CALL add_folio)

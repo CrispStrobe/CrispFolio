@@ -355,7 +355,10 @@ Future<Json> _translate(Library library, Json a) async {
 /// The model called [id], or else the best that is installed, unless the texts
 /// are so long that it takes many minutes. Null for none.
 WordLinkModel? _linkModel(Library library, String? id, Pack source, Pack target) {
-  if (id == 'none' || id == null && source.tokenCount + target.tokenCount > 50000) return null;
+  final fast = library is LinkingLibrary && library.judgesFast;
+  if (id == 'none' || id == null && !isSoonLinked(source, target, judged: true, fast: fast)) {
+    return null;
+  }
   final installed = library is LinkingLibrary ? library.installedModels : const <String>{};
   final fitting = linkModelsFor(source, target);
   if (id == null) return fitting.where((m) => installed.contains(m.id)).firstOrNull;

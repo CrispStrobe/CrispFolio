@@ -195,16 +195,11 @@ class WordLinkModel extends LocalModel {
     required super.licence,
     required super.credit,
     required super.address,
-    super.weights,
-    super.pieces,
     super.sha256,
-  }) : super(convert: true);
+  });
 
   /// The languages of the texts and of their translations.
   final Set<String> from, to;
-
-  /// These models tell most in the middle, as awesome-align found for BERT.
-  static const layers = 8;
 
   bool fits(PackInfo text, PackInfo translation) {
     final a = text.language.split('-').first, b = translation.language.split('-').first;
@@ -444,7 +439,6 @@ Future<void> downloadModel(
         tokenizer: pieces == null ? utf8.decode(await file('tokenizer.json')) : null,
         pieces: pieces == null ? null : await file(pieces),
         weights: counted(await open('${model.address}/${model.weights}'), 1),
-        layers: model is WordLinkModel ? WordLinkModel.layers : null,
         script: model.script,
         write: (part) async {
           cancel?.throwIfCancelled();

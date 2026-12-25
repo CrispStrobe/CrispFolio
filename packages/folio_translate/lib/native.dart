@@ -11,7 +11,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
-import 'package:folio_core/folio_core.dart' show SentencePair;
+import 'package:folio_core/folio_core.dart' show Sentence, SentencePair;
 
 import 'folio_translate.dart';
 
@@ -383,7 +383,7 @@ class IsolateEncoder implements Encoder {
 
 /// Tells how surely the words of each of the [pairs] belong together, with
 /// several isolates that each read the model from [path].
-/// See [WordMatcher.judge].
+/// See [WordMatcher.judge], and [NativeMatcher] for a faster way.
 Stream<Float32List> matchWords(String path, List<SentencePair> pairs, {int workers = 2}) =>
     _share(pairs, min(workers, (pairs.length / 16).ceil()), path, _match);
 
@@ -392,6 +392,136 @@ void _match((SendPort, String, List<SentencePair>) job) {
   final matcher = WordMatcher.ofFile(File(path).readAsBytesSync());
   for (final (:source, :target) in pairs) {
     answers.send(matcher.judge(source, target).last);
+  }
+}
+
+/// The library of `crispembed` for a [NativeMatcher]: see [nativeLibrary]. Null
+/// if there is none, or one up to 0.17.21, which does not know single words.
+final String? matchingLibrary = () {
+  final library = nativeLibrary('crispembed');
+  if (library == null) return null;
+  try {
+    return DynamicLibrary.open(library).providesSymbol('crispembed_encode_words') ? library : null;
+  } on ArgumentError {
+    return null;
+  }
+}();
+
+/// Does the work of [matchWords] with `libcrispembed`, several times faster.
+class NativeMatcher implements Closeable {
+  NativeMatcher(this.library, this.model, {this.threads = 4, this.idle = _idle});
+
+  /// Path of the library and of the model file.
+  final String library, model;
+  final int threads;
+
+  /// After how long without work the model leaves the memory.
+  final Duration idle;
+
+  late final _worker = _NativeWorker(_work, (library, model, threads, idle));
+
+  /// Frees the native session and shuts down the worker isolate.
+  @override
+  Future<void> close() => _worker.close();
+
+  /// See [WordMatcher.judge].
+  Stream<Float32List> judge(List<SentencePair> pairs) async* {
+    for (final pair in pairs) {
+      final answer = await _worker.call(pair);
+      if (answer is! Float32List) throw FormatException('${(answer as List).first}');
+      yield answer;
+    }
+  }
+
+  static Future<void> _work((SendPort, Object) init) async {
+    final (handshake, config) = init;
+    final (library, model, threads, idle) = config as (String, String, int, Duration);
+    final DynamicLibrary code;
+    try {
+      code = DynamicLibrary.open(library);
+    } on ArgumentError {
+      handshake.send(['Cannot load the library $library']);
+      return;
+    }
+    if (!code.providesSymbol('crispembed_encode_words')) {
+      handshake.send(['The library $library is too old to link words']);
+      return;
+    }
+    final open = code
+        .lookupFunction<
+          Pointer<Void> Function(Pointer<Utf8>, Int),
+          Pointer<Void> Function(Pointer<Utf8>, int)
+        >('crispembed_init');
+    final encode = code
+        .lookupFunction<
+          Pointer<Float> Function(
+            Pointer<Void>,
+            Pointer<Pointer<Utf8>>,
+            Int,
+            Int,
+            Pointer<Pointer<Int32>>,
+            Pointer<Int>,
+            Pointer<Int>,
+          ),
+          Pointer<Float> Function(
+            Pointer<Void>,
+            Pointer<Pointer<Utf8>>,
+            int,
+            int,
+            Pointer<Pointer<Int32>>,
+            Pointer<Int>,
+            Pointer<Int>,
+          )
+        >('crispembed_encode_words');
+    final closeSession = code
+        .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+          'crispembed_free',
+        );
+    final error = code
+        .lookupFunction<
+          Pointer<Utf8> Function(Pointer<Void>),
+          Pointer<Utf8> Function(Pointer<Void>)
+        >('crispembed_word_align_error');
+
+    ReadSentence read(Pointer<Void> session, Sentence sentence) => using((arena) {
+      final all = WordMatcher.wordsAndMarks(sentence), count = sentence.words.length;
+      final nothing = (vectors: Float32List(0), words: const <int>[], done: count, count: count);
+      if (all.isEmpty) return nothing;
+      final texts = arena<Pointer<Utf8>>(all.length);
+      for (final (i, (text, _)) in all.indexed) {
+        texts[i] = text.toNativeUtf8(allocator: arena);
+      }
+      final places = arena<Pointer<Int32>>(), rows = arena<Int>(), size = arena<Int>();
+      final vectors = encode(session, texts, all.length, -1, places, rows, size);
+      if (vectors == nullptr) {
+        final why = error(session).toDartString();
+        // Words of signs that the model does not know at all.
+        if (why.contains('no tokens')) return nothing;
+        throw FormatException('The library could not read a sentence: $why');
+      }
+      final of = places.value.asTypedList(rows.value);
+      // What did not fit is left out at the end, perhaps within a word.
+      final left = all.indexed.skip(of.last + 1).where((w) => w.$2.$1.trim().isNotEmpty);
+      final done = left.isEmpty
+          ? count
+          : all.take(of.last + 1).where((w) => w.$2 >= 0).length - (all[of.last].$2 < 0 ? 0 : 1);
+      return (
+        vectors: Float32List.fromList(vectors.asTypedList(rows.value * size.value)),
+        words: [for (final w in of) all[w].$2],
+        done: done,
+        count: count,
+      );
+    });
+
+    await _serve<SentencePair>(
+      handshake,
+      idle,
+      model: model,
+      open: () => using((arena) => open(model.toNativeUtf8(allocator: arena), threads)),
+      close: closeSession,
+      answer: (session, pair) =>
+          WordMatcher.compareWords(read(session, pair.source), read(session, pair.target)),
+    );
   }
 }
 

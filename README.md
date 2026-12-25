@@ -157,16 +157,18 @@ Your own translation of a single book of the Bible learns from another Bible in 
 if one is installed. Best is one with Strong's numbers, such as `kjv` or `luther`, or `bsb`.
 
 For Greek and Latin, a language model finds far more of the right words. It takes about a
-minute for 10,000 words, and helps with shorter texts without being asked:
+minute for 10,000 words, or some ten seconds with the native library, and helps with shorter
+texts without being asked:
 
 ```sh
-./folio get links                  # for English and Latin translations (PhilBerta, 543 MB)
-./folio get links-ugarit           # for many other languages (Ugarit, 1.1 GB)
+./folio get links                  # for English and Latin translations (PhilBerta, 116 MB)
+./folio get links-ugarit           # for many other languages (Ugarit, 272 MB)
 ./folio align tlg0059.tlg003.perseus-grc2 tlg0059.tlg003.perseus-eng2 --model=links  # Plato's Crito
 ```
 
-In the app, "Link the words better" stands beside a translation. Models are kept at a quarter
-of their size.
+The app links the words of a translation by itself as soon as it stands beside a text, unless
+both are very long, and with such a model if it is there. "Link words automatically" in the
+options turns that off. "Link the words better" offers the model.
 
 ## Export
 

@@ -303,6 +303,19 @@ class _OptionsBar extends StatelessWidget {
                 shelf.saveSettings();
               },
             ),
+          if (open && other != null)
+            FilterChip(
+              label: Text(tr('Link words automatically')),
+              tooltip: tr(
+                'The app finds out which words belong together as soon as a translation stands '
+                'beside a text, unless both are very long',
+              ),
+              selected: shelf.linkAlone,
+              onSelected: (v) {
+                shelf.linkAlone = v;
+                shelf.saveSettings();
+              },
+            ),
           if (hint != null) Text(hint, style: theme.textTheme.bodyMedium),
           if (other != null && !isLinked)
             progress == null

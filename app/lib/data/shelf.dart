@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
@@ -174,6 +175,10 @@ class Shelf extends ChangeNotifier
   /// Whether sentences that belong together stand together, or whole passages.
   bool bySentence = true;
 
+  /// Whether the words of a text and the translation beside it are linked
+  /// without asking, where that is soon done.
+  bool linkAlone = true;
+
   /// Places the reader marked, text by text and in the order of each text.
   List<Mark> marks = [];
 
@@ -340,6 +345,7 @@ class Shelf extends ChangeNotifier
           key: ?byName[value],
       };
       bySentence = s['bySentence'] as bool? ?? true;
+      linkAlone = s['linkAlone'] as bool? ?? true;
       showTransliteration = s['transliteration'] as bool? ?? true;
       showGlosses = s['glosses'] as bool? ?? true;
       showPoints = s['points'] as bool? ?? true;
@@ -396,6 +402,9 @@ class Shelf extends ChangeNotifier
   }
 
   bool canHold(LocalModel model) => _models.canHold(model);
+
+  /// Whether models link words with the native library, much faster.
+  bool get linksFast => _models.linksFast;
 
   final _downloadCancels = <String, CancellationToken>{};
   final _modelCancels = <String, CancellationToken>{};
@@ -666,6 +675,7 @@ class Shelf extends ChangeNotifier
       'beside': beside,
       'views': {for (final MapEntry(:key, :value) in views.entries) key: value.name},
       'bySentence': bySentence,
+      'linkAlone': linkAlone,
       'transliteration': showTransliteration,
       'glosses': showGlosses,
       'points': showPoints,
@@ -762,9 +772,15 @@ class Shelf extends ChangeNotifier
           ? _link(job, tell, cancel: token)
           : _models.link(job, model, tell, cancel: token));
       token.throwIfCancelled();
-      // It may have been removed meanwhile.
-      if (has(translation)) await add(bytes);
-      return PackInfo.peek(bytes)!.id;
+      final id = PackInfo.peek(bytes)!.id;
+      // It may have been removed meanwhile, or something was added to it.
+      if (!has(translation)) return id;
+      final now = id == translation ? await _bytes(translation) : null;
+      final done = now == null || listEquals(now, job.translation)
+          ? bytes
+          : withLinksOf(now, bytes, source);
+      if (done != null) await add(done);
+      return id;
     } finally {
       _linkCancels.remove(key);
       linking.remove(key);
