@@ -539,7 +539,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/0aad139a2c0ada65f94a5235e69a7286e94628c6/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c7ae607a0e4b60b5738097b6d47c7d5cca06feb8/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -560,6 +560,9 @@ final List<Collection> collections = [
           'than 500 words divided.',
     ],
     closedToBrowsers: true,
+    alsoMade: true,
+    madeAt:
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c7ae607a0e4b60b5738097b6d47c7d5cca06feb8/packs',
     build: _migneLatin,
   ),
   Collection(

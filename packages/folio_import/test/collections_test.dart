@@ -34,7 +34,7 @@ List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[
 
 void main() {
   test('web pages offer closed collections that have packs', () {
-    for (final id in ['migne-latin', 'migne-fathers']) {
+    for (final id in ['migne-latin', 'migne-fathers', 'migne-carolingian']) {
       expect(named(id).closedToBrowsers, isTrue);
       expect(named(id).inBrowsers, isTrue);
     }
@@ -254,14 +254,15 @@ void main() {
     );
   });
 
-  test('the Carolingian writers are for apps and the command line', () async {
+  test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
     expect(works, hasLength(74));
     expect(
       {for (final w in works) w.author},
       {'Iohannes Scotus Eriugena', 'Alcuinus', 'Rabanus Maurus', 'Paschasius Radbertus'},
     );
-    expect(collection.closedToBrowsers, isTrue);
+    final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('eriugena-versus')));
+    expect('${entry.made}', endsWith('/packs/migne-carolingian.eriugena-versus.folio.gz'));
   });
 
   test('sizes are for people', () {
