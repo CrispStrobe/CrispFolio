@@ -193,15 +193,19 @@ class _RowState extends State<_Row> {
     );
   }
 
-  /// Why a machine translation may be wrong here.
-  static Widget? _doubt(BuildContext context, Pack beside, int passage) {
-    final why = beside.annotationsOf(passage).where((a) => a.type == Doubt.mark).firstOrNull;
+  /// Why a machine translation or diplomatic transcription may be wrong here.
+  static Widget? _doubt(BuildContext context, Pack pack, int passage) {
+    final why = pack.annotationsOf(passage).where((a) => a.type == Doubt.mark).firstOrNull;
     if (why == null) return null;
-    final reasons = [for (final d in Doubt.parse(why.data['why'] ?? '')) trMessage(d.reason)]
-        .join(', ');
+    final parts = <String>[
+      for (final d in Doubt.parse(why.data['why'] ?? '')) trMessage(d.reason),
+      if (why.data['reason'] case final reason? when reason.isNotEmpty) trMessage(reason),
+      if (double.tryParse(why.data['conf'] ?? '') case final conf?) '${(conf * 100).round()} %',
+    ];
+    if (parts.isEmpty) return null;
     final theme = Theme.of(context);
     return Text(
-      tr('Perhaps wrong: {0}', [reasons]),
+      tr('Perhaps wrong: {0}', [parts.join(', ')]),
       style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
     );
   }
@@ -215,7 +219,7 @@ class _RowState extends State<_Row> {
     final startsSection =
         parent != null && (widget.passage == 0 || _parent(pack.refs[widget.passage - 1]) != parent);
     final notes = pack.annotationsOf(widget.passage);
-    final marks = notes.any((a) => a.type != 'head' && a.type != 'milestone');
+    final marks = notes.any((a) => a.type != 'head' && a.type != 'milestone' && a.type != 'line');
     final shelf = ShelfScope.of(context);
     _arrange(shelf.bySentence);
     final columns = widget.view == ReadingView.columns;
@@ -369,6 +373,7 @@ class _RowState extends State<_Row> {
                                 [for (final s in l.other) _other(context, s, small)],
                               ),
                             ),
+                          ?_doubt(context, pack, widget.passage),
                         ],
                       ),
                     ),

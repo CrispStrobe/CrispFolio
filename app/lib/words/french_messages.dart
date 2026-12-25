@@ -117,6 +117,7 @@ const frenchMessages = {
   'it is in the wrong script': 'elle n’est pas dans la bonne écriture',
   'a word of the glossary is missing': 'un mot du glossaire manque',
   'it seems to mean something else': 'elle semble signifier autre chose',
+  'low recognition confidence': 'faible confiance de reconnaissance',
 
   // Collections
   'Perseus: Greek': 'Perseus : grec',

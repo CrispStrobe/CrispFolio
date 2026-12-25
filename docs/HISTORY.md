@@ -4,6 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **FH-4, Folio image viewer in the app**: added `FolioScanView` and folio geometry parser
+  (`app/lib/parts/folio_scan.dart`) reading `page`, `line`, `doubt`, and marginal `note`
+  annotations from ALTO/PAGE XML (and future HTR) packs, with interactive zoom/pan, line-polygon
+  and baseline overlays, low-confidence doubt highlighting, IIIF/HTTP and local scan image loading,
+  and bidirectional line sync; integrated side-by-side (desktop) and top-split (phone) into
+  `ReaderPage`, rendered recognition-confidence doubts in `row.dart` and `passage_details.dart`,
+  excluded line geometry from `†` marks, added German and French translations, and added unit and
+  widget tests in `app/test/folio_scan_test.dart`.
 - **Native engines build and bundling for iOS, Windows, and macOS**: added `WIN32` (`.def` exports,
   MSVC/MinGW flags, `PREFIX ""`) and Apple `@rpath` install-name support in `native/library.cmake`
   and `native/crispembed.cmake`; added `ios` (`iphoneos`/`iphonesimulator`) and `windows` targets

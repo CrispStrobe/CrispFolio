@@ -421,6 +421,16 @@ const german = {
   'Münster has no transcription of {0} for this verse':
       'Münster hat zu diesem Vers noch keine Abschrift von {0}',
   'Correction: {0}': 'Berichtigung: {0}',
+  'Folio scan': 'Folio-Scan',
+  'Previous folio': 'Voriges Folio',
+  'Next folio': 'Nächstes Folio',
+  'Folio {0}': 'Folio {0}',
+  'Lines': 'Zeilen',
+  'Doubts ({0})': 'Unsicher ({0})',
+  'Choose scan image': 'Scan-Bild wählen',
+  'Scan image: {0}': 'Scan-Bild: {0}',
+  'Select a line on the folio to jump to it':
+      'Wählen Sie eine Zeile auf dem Folio, um dorthin zu springen',
   'At the beginning': 'Am Anfang',
   'After "{0}"': 'Nach „{0}“',
   'not preserved': 'nicht erhalten',
