@@ -1,0 +1,110 @@
+# Medieval witness acquisition — 25 December 2026
+
+This is an actual acquisition batch, not a discovery-only inventory. The source bytes
+were downloaded and checked against provider SHA-1 (OCR) and SHA-256 (all payloads).
+GitHub holds the registry, code, tests and scope only. The destination for all
+payload bytes is [cstr/crispfolio-sources](https://huggingface.co/datasets/cstr/crispfolio-sources).
+
+**Publication status:** local acquisition verified; HF write access has not been
+verified. Do not equate this GitHub registry with published HF holdings.
+
+## Historical printed witnesses
+
+20 OCR files, 69,101,766 bytes, 14 author groupings. All item metadata explicitly
+marks the source public domain (PDM 1.0; a status marker, not a contractual licence).
+The historical editions are independently out of copyright; no modern critical
+editions are included. The machine OCR is preserved verbatim, not converted into
+an apparently corrected or diplomatic text. The labels describe the edition record,
+not a verified mapping of every page; multiple editions remain separate witnesses.
+
+| Author | Date | Witness / source | OCR bytes |
+|---|---:|---|---:|
+| Gabriel Biel | 1532 | [Commentary on the Sentences](https://archive.org/details/ARes05405) | 7,064,728 |
+| John Capreolus | 1484 | [Defensiones theologiae Thomae Aquinatis](https://archive.org/details/A335122) | 4,338,346 |
+| Peter of Palude | 1493 | [Scriptum in IV Sententiarum](https://archive.org/details/A336076) | 3,469,379 |
+| Gabriel Biel | 1574 | [Commentary on the Sentences, book I](https://archive.org/details/bub_gb_BBOVAlqWQBUC) | 1,824,701 |
+| Gabriel Biel | 1574 | [Commentary on the Sentences, book II](https://archive.org/details/bub_gb_H2O2wHwTgnoC) | 1,578,189 |
+| Gabriel Biel | 1574 | [Commentary on the Sentences, book III](https://archive.org/details/bub_gb_1ppJNFt7WwsC) | 1,747,463 |
+| John Duns Scotus | 1520 | [Scriptum in I Sententiarum](https://archive.org/details/bub_gb_FWafRcdnQbkC) | 2,039,475 |
+| John Duns Scotus | 1620 | [Commentary on the Sentences, books I–II](https://archive.org/details/bub_gb_RUsdwzA1Fi4C) | 6,016,656 |
+| Marsilius of Inghen | 1501 | [Quaestiones super quattuor libros Sententiarum](https://archive.org/details/A336148) | 3,432,982 |
+| Francis of Mayronis | 1476 | [Super primo libro Sententiarum](https://archive.org/details/A336045) | 2,009,820 |
+| Francis of Mayronis | 1520 | [In quatuor libros Sententiarum; quodlibeta; tractatus](https://archive.org/details/bub_gb_QJ4loltkxYEC) | 2,183,058 |
+| Henry of Ghent | 1518 | [Quodlibeta](https://archive.org/details/bub_gb_Vh2_ZKXqbwEC) | 7,154,082 |
+| William of Ockham | 1495 | [Quaestiones et decisiones in IV libros Sententiarum](https://archive.org/details/A336059) | 3,052,638 |
+| Gregory of Rimini | 1518 | [Commentary on the Sentences, books I–II](https://archive.org/details/bub_gb_ZTcUh0pC_NQC) | 5,698,705 |
+| Giles of Rome | 1581 | [In secundum librum Sententiarum quaestiones](https://archive.org/details/bub_gb_hYJJAAAAcAAJ) | 4,360,202 |
+| Nicholas of Orbellis | 1507 | [Commentary on the Sentences, with Peter Lombard](https://archive.org/details/bub_gb_Ou2aVOQM5M8C) | 3,207,196 |
+| Denis the Carthusian | 1535 | [Commentary on the Sentences (edition volume)](https://archive.org/details/ARes103141) | 1,340,202 |
+| Denis the Carthusian | 1535 | [Commentary on the Sentences (edition volume)](https://archive.org/details/ARes13301) | 3,896,451 |
+| Peter Lombard | 1491 | [Sententiarum libri quattuor](https://archive.org/details/A336096) | 2,566,141 |
+| Meister Eckhart | 1857 | [Deutsche Mystiker II: Meister Eckhart (historical attributions)](https://archive.org/details/bub_gb_dgktAAAAYAAJ) | 2,121,352 |
+
+
+By GW/ISTC policy, incunable identifications are copy-specific, not title-only;
+the five pre-1501 witnesses are Capreolus (1484), Palude (1493), Mayronis (1476),
+Ockham (1495), Lombard (1491). Sevilla supplies explicit [GW 6032 for Capreolus](https://archive.org/metadata/A335122).
+Sole item metadata may not establish that every advertised volume is actually scanned.
+No modern critical-edition gap has been asserted from a historical print alone.
+
+## Unedited/manuscript lane: Aldobrandinus
+
+[Fragmentarium F-7nce](https://fragmentarium.ms/overview/F-7nce), Utopia
+Tra.MF.2019.09.01; attribution to Aldobrandinus de Tuscanella is reported in
+scholarship and not independently established by this OCR pipeline. All three
+canvases (5,792,861 bytes) downloaded under object-level PDM, preserved in HF
+`digitizations/fragmentarium/f-7nce/`. The registry captures each IIIF canvas,
+dimensions, image URL, digest, credit and exact source manifest digest.
+The fragment is **not transcribed**; neither completeness nor authorial
+attribution is inferred from filenames. It is an HTR/proofreading priority.
+
+## Exclusions / source-network gaps
+
+- Two HAB Cusanus 1565 items (`drucke_413-theol-2f_01014-01031`,
+  `drucke_413-theol-2f_01191-01194`) had identical 4,555-byte OCR derivatives
+  of terms of use, not the Cusanus works. They are excluded even though the
+  item-level IA record was marked PDM. Locate actual pages and individual image
+  rights at HAB before HTR; do not ingest the modern notice.
+- Scotus 1530 `bub_gb_wfZC3BRo0agC` returned HTTP 500. Gregory of Rimini
+  `bub_gb_YKKRbthoHrAC` not yet validated. Retry separately.
+- Eckhart Pfeiffer 1857 title page confirms volume II; historical attributions
+  including possibly spurious pieces must be reviewed against modern scholarship.
+  Do not import a copyrighted modern critical edition.
+- Next: Cusanus annotated library and source citations; Eckhart's Latin/German
+  sources (including Aldobrandinus, Albert the Great, Aquinas, Dietrich of Freiberg,
+  Berthold of Moosburg, Pseudo-Dionysius, Augustine, Proclus, Avicenna, Maimonides);
+  separate direct attestation, possible influence, and contextual parallels.
+  Verify individual passage and witness evidence, not just author similarity.
+- Expand across GW/ISTC/VD16, HSP, Biblissima, FAMA, Pinakes and institutional
+  IIIF portals. For CHeST and manuscript-only commentaries, distinguish
+  unedited, partially edited, unavailable digital edition and unknown status.
+  Acquire object-level cleared scans, then perform HTR with separately
+  verified model rights and actual held-out page CER/WER.
+- Prioritise unedited Sentences commentaries, quaestiones, summae, tractatus
+  and mystical sermons; seek witness-specific folio ranges and distinguish
+  original-language text from translator/editor contributions. The 20 OCR
+  witnesses here are historical prints, not 20 newly edited medieval works.
+
+## Reproduce / publish
+
+```sh
+python -m unittest discover -s tool -p test_mirror_medieval_texts.py
+python tool/mirror_medieval_texts.py --output /path/to/hf-crispfolio-sources
+# With fine-grained HF_TOKEN set securely:
+python tool/mirror_medieval_texts.py --output /path/to/hf-crispfolio-sources --publish
+```
+
+The main-only GitHub Actions job also supports workflow_dispatch. Configure
+a repository Actions secret `HF_TOKEN` scoped to write this single HF dataset.
+Never put the token into Git or chat. The publisher checks live IA metadata and
+pinned source files; it requires the exact Fragmentarium manifest, then merges
+the existing HF catalog and manifest by ID, preserves other entries, rejects
+source/variant collisions and uses the parent revision for an atomic additive
+commit. It verifies all published payloads by SHA-256 at the committed revision.
+The existing full catalog builder requires these same verified text payloads
+when rebuilding; run the acquisition command into its output directory first.
+The image files are intentionally outside the text catalog (no fake OCR).
+A dated rights audit accompanies both the text and image payloads on HF.
+
+The metadata file is [tool/medieval_text_sources.json](../tool/medieval_text_sources.json).
+No raw OCR or manuscript pixels are committed to GitHub.

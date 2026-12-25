@@ -1,0 +1,32 @@
+name: Publish medieval source corpus to HF
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tool/medieval_text_sources.json
+      - tool/mirror_medieval_texts.py
+      - .github/workflows/medieval-text-publish.yml
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-medieval-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tool -p test_mirror_medieval_texts.py
+      - run: python -m pip install 'huggingface_hub==0.36.0'
+      - name: Acquire and publish verified assets
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          test -n "$HF_TOKEN" || { echo "::error::Configure HF_TOKEN with write access to cstr/crispfolio-sources"; exit 1; }
+          python tool/mirror_medieval_texts.py --output "$RUNNER_TEMP/medieval" --publish
