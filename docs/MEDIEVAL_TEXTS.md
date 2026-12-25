@@ -156,3 +156,42 @@ A dated rights audit accompanies both the text and image payloads on HF.
 
 The metadata file is [tool/medieval_text_sources.json](../tool/medieval_text_sources.json).
 No raw OCR or manuscript pixels are committed to GitHub.
+
+## Dionysian tradition and Sentences supplement
+
+The [six additional OCR files](../tool/medieval_dionysius.json) total 19,874,986
+uncompressed bytes. Each Internet Archive item carries PDM 1.0. The registry
+records the provider file checksum separately from the decoded text checksum.
+One source uses gzipped hOCR search text. The other five supply DjVuTXT.
+
+| Digitization | Use and limits |
+|---|---|
+| [Cologne 1536](https://archive.org/details/DDionysiiCarthusianiSuperOmnesSDio) | Denis the Carthusian on Dionysius. The record lists multiple Latin translations. Compare individual readings before assigning a translator. |
+| Paris 1561 [A](https://archive.org/details/bub_gb_LC2XO2vkQ9oC), [B](https://archive.org/details/bub_gb_jx-gE2th_wwC), [C](https://archive.org/details/bub_gb_CeWze1KxcKYC) | Greek corpus and commentary tradition. Records overlap and include Pachymeres. Do not count as three independent textual witnesses. |
+| [Paris 1562](https://archive.org/details/bub_gb_yjunQKl8k68C) | Apparatus material. The OCR loses Greek script and is unsuitable for quotation. |
+| [Paris 1615](https://archive.org/details/bub_gb_wVoQBsi_FRQC) | Greek and Latin with scholia. The primary catalogue language is Latin. |
+
+For the [reception of Dionysius](https://plato.stanford.edu/entries/pseudo-dionysius-areopagite/),
+distinguish a work known to Eckhart or Cusa from a particular exemplar. All
+six printings postdate both authors. Search for parallels first, then verify
+against scans and the medieval Latin translation in question.
+
+### Complete codex targets
+
+- [Munich Clm 13501](https://www.digitale-sammlungen.de/de/details/bsb00140532)
+  contains an anonymous candidate beginning at catalogue f. 13. Verify foliation,
+  incipit, explicit and attribution before inferring edition status. The 400
+  scans include other texts. Some leaves are extremely faint.
+- [Ansbach Ms. lat. 62](https://www.digitale-sammlungen.de/de/details/bsb00106067)
+  contains Marsilius of Inghen, books II–III. Compare individual questions with
+  the printed tradition. Witness-specific material remains to be assessed.
+
+Both IIIF manifests mark the images PDM 1.0. The [scan checksums](../tool/medieval_scan_pins.json)
+cover locally verified samples only (Munich scans 23–46 and Ansbach 7–14). The main workflow requests all 400 and 433
+canvases in sequence, checks the pinned manifests, verifies existing sample
+hashes and records newly observed SHA-256 values for the rest. Reproduce with
+`python tool/mirror_medieval_codices.py bsb00140532 --output /tmp/med` and
+repeat with `bsb00106067`. Add `--publish` only with dataset write access.
+Each group of up to 50 receives a content-addressed audit under `audit/`.
+Original JPEGs go to `digitizations/mdz/<id>/<scan>.jpg`. Confirm the HF
+revision and page counts before marking either codex complete.

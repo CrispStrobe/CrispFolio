@@ -550,8 +550,9 @@ def main() -> int:
             })
 
     # MED: historical OCR; acquire the pinned text payloads before rebuilding.
-    from mirror_medieval_texts import REGISTRY as med_registry, records as med_records
+    from mirror_medieval_texts import REGISTRY as med_registry, SUPPLEMENT, snapshot, records as med_records
     med = json.load(open(med_registry, encoding="utf-8"))
+    med["texts"].extend(json.loads(SUPPLEMENT.read_bytes())["texts"])
     for w in med["texts"]:
         size, sha = c.file_info(w["path"])
         if size != w["bytes"] or sha != w["sha256"]:
@@ -581,6 +582,7 @@ def main() -> int:
         (os.path.join(ROOT, "tool", "philosophy_works.json"), "philosophy_works.json"),
         (os.path.join(ROOT, "tool", "aristotle_works.json"), "aristotle_works.json"),
         (str(med_registry), "medieval_text_sources_2026-12-25.json"),
+        (str(SUPPLEMENT), snapshot(SUPPLEMENT.read_bytes())),
     ):
         shutil.copyfile(src, os.path.join(audit, name))
 

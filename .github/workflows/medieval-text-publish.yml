@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - tool/medieval_text_sources.json
+      - tool/medieval_dionysius.json
+      - tool/mirror_medieval_codices.py
+      - tool/medieval_scan_pins.json
       - tool/mirror_medieval_texts.py
       - .github/workflows/medieval-text-publish.yml
 permissions:
@@ -14,6 +17,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    env:
+      HF_HUB_DOWNLOAD_TIMEOUT: "120"
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -22,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tool -p test_mirror_medieval_texts.py
+      - run: python -m unittest discover -s tool -p 'test_*medieval*.py'
       - run: python -m pip install 'huggingface_hub==0.36.0'
       - name: Acquire and publish verified assets
         env:
@@ -30,3 +35,27 @@ jobs:
         run: |
           test -n "$HF_TOKEN" || { echo "::error::Configure HF_TOKEN with write access to cstr/crispfolio-sources"; exit 1; }
           python tool/mirror_medieval_texts.py --output "$RUNNER_TEMP/medieval" --publish
+  codices:
+    if: github.ref == 'refs/heads/main'
+    needs: publish
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        witness: [bsb00140532, bsb00106067]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'huggingface_hub==0.36.0'
+      - name: Mirror PDM canvases and verify HF batches
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+          WITNESS: ${{ matrix.witness }}
+        run: python tool/mirror_medieval_codices.py "$WITNESS" --output "$RUNNER_TEMP/medieval" --publish

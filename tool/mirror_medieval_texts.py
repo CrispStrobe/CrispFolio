@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Mirror pinned public-domain historical OCR and manuscript images; never put payloads in Git."""
 import argparse
+import gzip
+import io
 import time
 import urllib.error
 from functools import lru_cache
@@ -108,6 +110,13 @@ def validate_path(row):
     elif not re.fullmatch(r"digitizations/fragmentarium/f-[a-z0-9]{4}/[0-9]{5}\.jpg", path):
         raise ValueError("unexpected manuscript path")
 
+def unpack_search_text(row, data):
+    if len(data) != row["source_bytes"] or hashlib.sha1(data).hexdigest() != row["source_sha1"]:
+        raise ValueError("compressed source changed")
+    with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
+        return stream.read(row["bytes"] + 1)
+
+
 def acquire(row, output):
     validate_path(row)
     if row["path"] == PDF_PATH:
@@ -121,7 +130,9 @@ def acquire(row, output):
         meta = md["metadata"]
         if canonical_rights(meta.get("licenseurl", "")) != PDM or str(meta.get("access-restricted-item", "false")).lower() not in ("false", "0", "none", ""):
             raise ValueError("rights changed or restricted")
-        fs = [f for f in md["files"] if f.get("format") == "DjVuTXT" and not f.get("private") and f.get("sha1") == row["sha1"] and int(f["size"]) == row["bytes"]]
+        fs = [f for f in md["files"] if f.get("format") == row.get("ia_format", "DjVuTXT")
+              and not f.get("private") and f.get("sha1") == row.get("source_sha1", row["sha1"])
+              and int(f["size"]) == row.get("source_bytes", row["bytes"])]
         if len(fs) != 1 or row["download_url"] != "https://archive.org/download/" + id + "/" + urllib.parse.quote(fs[0]["name"]):
             raise ValueError("source file changed")
         host = "archive.org"
@@ -131,7 +142,10 @@ def acquire(row, output):
             raise ValueError("manuscript manifest changed; re-audit")
         host = "fragmentarium.ms"
     path = output / row["path"]
-    data = path.read_bytes() if path.exists() else fetch(row["download_url"], host)
+    cached = path.exists()
+    data = path.read_bytes() if cached else fetch(row["download_url"], host)
+    if not cached and row.get("ia_format") == "OCR Search Text":
+        data = unpack_search_text(row, data)
     verify_bytes(row, data)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
@@ -181,7 +195,14 @@ def payloads(registry):
     return registry["texts"] + registry["images"] + registry.get("documents", [])
 
 
-def publish(registry, output):
+SUPPLEMENT = REGISTRY.with_name("medieval_dionysius.json")
+
+
+def snapshot(data):
+    return "medieval_" + hashlib.sha256(data).hexdigest() + ".json"
+
+
+def publish(registry, output, audit=None):
     from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
     token = os.environ.get("HF_TOKEN")
     if not token:
@@ -201,22 +222,28 @@ def publish(registry, output):
         operations.append(CommitOperationAdd(path_in_repo=path, path_or_fileobj=data))
     for row in payloads(registry):
         add(row["path"], (output/row["path"]).read_bytes())
-    tables = {t:load_jsonl(remote(f"catalog/{t}.jsonl")) for t in TABLES}
-    manifest = load_jsonl(remote("manifest.jsonl"))
-    merge_catalog(tables, manifest, registry["texts"])
-    for t in TABLES:
-        add(f"catalog/{t}.jsonl", jsonl(tables[t]))
-    add("manifest.jsonl", jsonl(manifest))
-    add("audit/medieval_text_sources_2026-12-25.json", REGISTRY.read_bytes())
+    catalogs = {}
+    if registry["texts"]:
+        tables = {t:load_jsonl(remote(f"catalog/{t}.jsonl")) for t in TABLES}
+        manifest = load_jsonl(remote("manifest.jsonl"))
+        merge_catalog(tables, manifest, registry["texts"])
+        catalogs = {f"catalog/{t}.jsonl": tables[t] for t in TABLES}
+        catalogs["manifest.jsonl"] = manifest
+        for path, rows in catalogs.items():
+            add(path, jsonl(rows))
+    name = "medieval_text_sources_2026-12-25.json" if audit is None else snapshot(audit)
+    audit = REGISTRY.read_bytes() if audit is None else audit
+    add("audit/" + name, audit)
     if operations:
         result=api.create_commit(repo_id=REPO,operations=operations,commit_message="MED: historical OCR and manuscript fragment witnesses",repo_type="dataset",revision="main",parent_commit=revision)
         revision=result.oid
     for row in payloads(registry):
         verify_bytes(row,remote(row["path"],revision))
-    for name, rows in {**{f"catalog/{t}.jsonl": tables[t] for t in TABLES},
-                       "manifest.jsonl": manifest}.items():
-        if load_jsonl(remote(name, revision)) != rows:
-            raise ValueError("remote catalog mismatch: " + name)
+    for path, rows in catalogs.items():
+        if load_jsonl(remote(path, revision)) != rows:
+            raise ValueError("remote catalog mismatch: " + path)
+    if remote("audit/" + name, revision) != audit:
+        raise ValueError("audit mismatch")
     print("Verified HF revision:",revision)
 
 def main():
@@ -224,15 +251,20 @@ def main():
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--publish",action="store_true")
     args=parser.parse_args()
-    registry=json.loads(REGISTRY.read_text())
+    for source in (REGISTRY, SUPPLEMENT):
+        process(source, args.output, args.publish)
+
+
+def process(source, output, do_publish):
+    registry=json.loads(source.read_text())
     rows=payloads(registry)
     if len({r["path"] for r in rows}) != len(rows):
         raise ValueError("duplicate paths")
     for row in rows:
-        acquire(row,args.output)
+        acquire(row,output)
         print("Verified",row["path"],row["bytes"],flush=True)
-    if args.publish:
-        publish(registry,args.output)
+    if do_publish:
+        publish(registry,output,None if source == REGISTRY else source.read_bytes())
 
 if __name__=="__main__":
     main()
