@@ -510,7 +510,7 @@ void main() {
 
   test('what a model has read reaches a worker of the browser whole', () {
     final read = (
-      credit: 'By a model',
+      readBy: 'By a model',
       surer: true,
       passages: [
         [Reading('كَتَبَ', 0.95), Reading('وَلَدٌ', 1)],
@@ -518,7 +518,7 @@ void main() {
       ],
     );
     final got = readingsFromJson(readingsToJson(read))!;
-    expect((got.credit, got.surer), (read.credit, read.surer));
+    expect((got.readBy, got.surer), (read.readBy, read.surer));
     expect(
       [
         for (final p in got.passages) [for (final r in p) (r.text, r.share)],

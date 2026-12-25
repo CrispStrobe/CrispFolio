@@ -222,6 +222,12 @@ void main() {
     expect(done['by_model'], greaterThan(0));
     pack = await library.open('bare');
     expect(isMarkedWithout(pack.info, markModels.first), isFalse);
+    // Before, all that the model read was doubtful. Such a text can be done again.
+    final before = PackInfo.fromJson({
+      ...pack.info.toJson(),
+      'notes': [for (final n in pack.info.notes) n.replaceFirst(', with measured certainty', '')],
+    });
+    expect(isMarkedWithout(before, markModels.first), isTrue);
     expect(shownWord(pack, 4), 'وَلد');
     expect(AddedMarks.of(pack, 4)!.byModel, isTrue);
     expect(AddedMarks.of(pack, 4)!.share, 0.79);

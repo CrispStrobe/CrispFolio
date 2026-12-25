@@ -7,8 +7,8 @@ Completed plan items and lanes, newest first.
 - **Arabic words read by a model are no longer all doubtful**: the share that the reader sees for
   `marks-arabic` and `marks-hebrew` is now how often such words were right, measured on texts that
   the models did not learn from. Before, 998 of 1,000 Arabic words were grey. The marks themselves do
-  not change. Texts that were marked before keep their old shares until marks are added again
-  (`folio add-marks`). Greek and older Hebrew are as they were. Details in [DESIGN](DESIGN.md).
+  not change. Texts that were marked before keep their old shares until marks are added again, which
+  the app offers for them (or `folio add-marks`). Greek and older Hebrew are as they were. Details in [DESIGN](DESIGN.md).
 - **CLI/MCP `phrases` and `lexicon` commands, `Shelf.canHold` store-safety, and 14-column `Work` layout**:
   added `phrases` (MCP `find_phrases`, single-text, comparative `--against`, and multi-text
   `PhraseCorpus`) and `lexicon` (MCP `corpus_lexicon`, cross-corpus lemma frequency, work coverage,

@@ -133,7 +133,7 @@ MarkModel? markModelFor(Library library, String language) => library is! Marking
     : markModelsFor(language).where((m) => library.installedModels.contains(m.id)).firstOrNull;
 
 /// What a model reads in each passage of a text, word by word.
-typedef ModelReadings = ({String credit, bool surer, List<List<Reading>> passages});
+typedef ModelReadings = ({String readBy, bool surer, List<List<Reading>> passages});
 
 /// Asks [model] about every passage of [pack], in parts so that [onProgress]
 /// can tell how far it is. Stops between two parts if the work is cancelled.
@@ -156,7 +156,7 @@ Future<ModelReadings> readByModel(
     part.clear();
     letters = 0;
   }
-  return (credit: model.credit, surer: model.surer, passages: passages);
+  return (readBy: _readBy(model), surer: model.surer, passages: passages);
 }
 
 final _markers = Expando<Map<String, (Marker, List<PackInfo>, int)>>();
@@ -257,9 +257,13 @@ bool hasAddedMarks(PackInfo text) => marksNotes(text).isNotEmpty;
 /// What a text says of the marks that a program added to it.
 Iterable<String> marksNotes(PackInfo text) => text.notes.where((n) => n.startsWith(_marksBy));
 
-/// Whether a program added the marks of [text] without the help of [model].
+/// Whether a program added the marks of [text] without the help of [model], or
+/// before it was measured how often what this says is right.
 bool isMarkedWithout(PackInfo text, MarkModel model) =>
-    hasAddedMarks(text) && !marksNotes(text).any((n) => n.contains(model.credit));
+    hasAddedMarks(text) && !marksNotes(text).any((n) => n.contains(_readBy(model)));
+
+String _readBy(MarkModel model) =>
+    'read by ${model.credit}${model.measured.isEmpty ? '' : ', with measured certainty'}.';
 
 /// What can be downloaded to learn the marks for [text] from.
 CatalogueEntry? marksFor(PackInfo text) {
@@ -310,7 +314,7 @@ Uint8List addMarks(Pack pack, List<Pack> sources, {ModelReadings? model}) {
                   '${_marksBy}learnt from ${titles.take(8).join('; ')}'
                       '${titles.length > 8 ? ' and ${titles.length - 8} more' : ''}.',
                 if (model != null)
-                  '${used.isEmpty ? _marksBy : 'Words in doubt are '}read by ${model.credit}.',
+                  '${used.isEmpty ? _marksBy : 'Words in doubt are '}${model.readBy}',
                 'Expect errors.',
               ].join(' '),
             ],
