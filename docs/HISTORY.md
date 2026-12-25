@@ -4,6 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Catalog layout, unvocalized Greek and Hebrew, and hadiths**: merged `origin/main` and open
+  PR #11 (Migne Greek works, Augustine/Ambrose/Jerome/Bede, citations/ witnesses/ manuscript
+  review) with the medieval-sources lane; brought in the unmerged `FD-7` measurement commit.
+  Rebuilt `cstr/crispfolio-sources` at `d531800` in the author/work/source/variant layout (1,627
+  files, 716.1 MB) and added `idealism-edition` (305), `byzantine-nt` (27), `greek-nt-editions`
+  (135), `ben-yehuda` (715), `tosefta` (33), `sefaria-classics` (10), `midrash` (21),
+  `minor-tractates` (13) and the download-only `hadith` collection (9 unvocalized Arabic books,
+  ODbL 1.0). Audited ghazali.org and excluded it: all rights reserved, no redistribution.
 - **Native HTR, CrispEmbed pin (`429a63d2`), and CI fixes:** Updated `native/build.sh` and
   `native/build.bat` to CrispEmbed `429a63d2` (including `HTR-04` `ENC-PSL/Medusa0.2Line-4B`,
   diacritics/license-gate fixes, direct sentence-matching word alignment, and MSVC fixes); exported

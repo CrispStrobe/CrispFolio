@@ -48,9 +48,16 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    critical editions (Dodds’ Proclus, Gauthier’s Aquinas, the Grottaferrata Lombard, Staats’ Great
    Letter, d’Alverny’s sermon) may stay. The site calls them CC0 or CC BY, but by our own rule in
    `tool/hf_clearance.json` (life + 70 years) they would not be cleared.
-   `tool/aggregate_hf.py` and `tool/mirror_vetera_novis.py` still write the folders that
-   `cstr/crispfolio-sources` had before 2026-12-25; adapt them before the next upload, then move
-   the app from the pinned commit to `catalog/variants.jsonl`.
+   `tool/aggregate_hf.py` and `tool/mirror_vetera_novis.py` now follow the catalog paths and
+   leave root catalog files to `tool/build_hf_catalog.py`; the app still uses fixed commits in
+   its addresses, and could later read `catalog/variants.jsonl` instead. Added unvocalized
+   collections `byzantine-nt` (27), `greek-nt-editions` (135), `ben-yehuda` (715), `tosefta`
+   (33), `sefaria-classics` (10), `midrash` (21), `minor-tractates` (13) and the download-only
+   `hadith` collection (9 unvocalized Arabic books, ODbL 1.0; non-store). Font problems on the
+   Greek/Hebrew corpora are recorded in `CrispStrobe/crisp-diacritics/PLAN.md`. No ghazali.org
+   text is mirrored: the site asserts copyright and forbids redistribution; its works would need
+   a separate openly licensed source. Next: add vocalized hadith or OpenITI alternatives if a
+   store-safe licence is found, and more Sefaria texts as needed.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
 18. **LOGION**: ask for the licence of the weights behind greCy's transformers.
 19. **Greek corpora** (sizes checked December 2026):

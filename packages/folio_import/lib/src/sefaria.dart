@@ -27,6 +27,11 @@ void _import(String source, ImportResult result, List<String> above) {
   final leaves = (json['sectionNames'] as List<Object?>?)?.firstOrNull == 'Daf';
   void walk(Object? node, List<String> place) {
     switch (node) {
+      case final Map<Object?, Object?> sections:
+        for (final entry in sections.entries) {
+          final name = '${entry.key ?? ''}'.trim();
+          walk(entry.value, [...place, if (name.isNotEmpty) name]);
+        }
       case final List<Object?> parts:
         for (final (i, part) in parts.indexed) {
           // Two sides to each leaf, and the first text is on leaf 2.

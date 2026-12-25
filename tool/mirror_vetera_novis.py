@@ -5,8 +5,8 @@
 
 Reads tool/vetera_novis_works.json, downloads the original-language TEI export
 for each selected work from api.scholathomistica.com, writes
-vetera-novis/works/<slug>.tei.xml, updates credits/checksums/sizes in the
-snapshot, and writes vetera-novis/manifest.jsonl and vetera-novis/README.md.
+catalog paths from the snapshot, updates credits/checksums/sizes in the
+snapshot, and writes audit/vetera_novis_manifest.jsonl and audit/vetera_novis.md.
 Existing files are reused when their snapshot sha256 still matches.
 """
 from __future__ import annotations
@@ -96,9 +96,9 @@ def fetch_work(work: dict, out_root: str) -> dict:
 
 
 def write_docs(snapshot: dict, out_root: str) -> None:
-    folder = os.path.join(out_root, "vetera-novis")
+    folder = os.path.join(out_root, "audit")
     os.makedirs(folder, exist_ok=True)
-    manifest_path = os.path.join(folder, "manifest.jsonl")
+    manifest_path = os.path.join(folder, "vetera_novis_manifest.jsonl")
     with open(manifest_path, "w", encoding="utf-8") as f:
         for w in snapshot["works"]:
             rec = {
@@ -120,7 +120,7 @@ library of Scholastic texts with page scans and critical transcriptions. The
 mirror is used by CrispFolio so the texts are readable without relying on the
 upstream API's cross-origin policy.
 
-- `works/<slug>.tei.xml`: original-language TEI export for each work
+- `authors/<author>/works/<work>/vetera-novis/<lang>-tei.xml`: original-language TEI export for each work
 - `manifest.jsonl`: title, author, language, licence, credit, source URL and
   SHA-256 for every file
 
@@ -133,13 +133,13 @@ in store builds). Works with permission-only components and incomplete works are
 omitted. Translations available on veteranovis.org are not mirrored here.
 
 Each TEI header carries the bibliographic source and attribution of the print
-edition. Credit lines are also in `manifest.jsonl`. The underlying prints are
+edition. Credit lines are also in `catalog/sources.jsonl` and `manifest.jsonl`. The underlying prints are
 public domain; Vetera Novis's transcriptions and editorial work are used under
 the licences recorded per work.
 
 Snapshot date: {snapshot.get('checked', '')}.
 """
-    with open(os.path.join(folder, "README.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(folder, "vetera_novis.md"), "w", encoding="utf-8") as f:
         f.write(readme)
 
 

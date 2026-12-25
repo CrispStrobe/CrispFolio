@@ -1,6 +1,8 @@
 // Made by tool/generate_works.py. Do not change by hand.
 
+import 'ben_yehuda.g.dart' deferred as ben_yehuda;
 import 'bonaventure.g.dart' deferred as bonaventure;
+import 'byzantine_nt.g.dart' deferred as byzantine_nt;
 import 'coptic.g.dart' deferred as coptic;
 import 'csel.g.dart' deferred as csel;
 import 'dfhg.g.dart' deferred as dfhg;
@@ -9,11 +11,16 @@ import 'edcs.g.dart' deferred as edcs;
 import 'editions.g.dart' deferred as editions;
 import 'first1k.g.dart' deferred as first1k;
 import 'glaux.g.dart' deferred as glaux;
+import 'greek_nt_editions.g.dart' deferred as greek_nt_editions;
+import 'hadith.g.dart' deferred as hadith;
+import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
+import 'midrash.g.dart' deferred as midrash;
 import 'migne_fathers.g.dart' deferred as migne_fathers;
 import 'migne_latin.g.dart' deferred as migne_latin;
+import 'minor_tractates.g.dart' deferred as minor_tractates;
 import 'papyri.g.dart' deferred as papyri;
 import 'patrologia_graeca.g.dart' deferred as patrologia_graeca;
 import 'patrologia_graeca_migne.g.dart' deferred as patrologia_graeca_migne;
@@ -25,7 +32,9 @@ import 'perseus_latin.g.dart' deferred as perseus_latin;
 import 'public_domain.g.dart' deferred as public_domain;
 import 'scta.g.dart' deferred as scta;
 import 'sefaria.g.dart' deferred as sefaria;
+import 'sefaria_classics.g.dart' deferred as sefaria_classics;
 import 'syriac.g.dart' deferred as syriac;
+import 'tosefta.g.dart' deferred as tosefta;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
 
@@ -77,6 +86,33 @@ Future<String> rowsOf(String collection) async {
     case 'vetera-novis-sa':
       await vetera_novis_sa.loadLibrary();
       return vetera_novis_sa.rows;
+    case 'idealism-edition':
+      await idealism_edition.loadLibrary();
+      return idealism_edition.rows;
+    case 'byzantine-nt':
+      await byzantine_nt.loadLibrary();
+      return byzantine_nt.rows;
+    case 'ben-yehuda':
+      await ben_yehuda.loadLibrary();
+      return ben_yehuda.rows;
+    case 'greek-nt-editions':
+      await greek_nt_editions.loadLibrary();
+      return greek_nt_editions.rows;
+    case 'tosefta':
+      await tosefta.loadLibrary();
+      return tosefta.rows;
+    case 'sefaria-classics':
+      await sefaria_classics.loadLibrary();
+      return sefaria_classics.rows;
+    case 'midrash':
+      await midrash.loadLibrary();
+      return midrash.rows;
+    case 'minor-tractates':
+      await minor_tractates.loadLibrary();
+      return minor_tractates.rows;
+    case 'hadith':
+      await hadith.loadLibrary();
+      return hadith.rows;
     case 'editions':
       await editions.loadLibrary();
       return editions.rows;

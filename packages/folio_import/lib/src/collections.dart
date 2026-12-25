@@ -2,11 +2,14 @@ import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
 
+import 'ben_yehuda.dart';
 import 'catalogue.dart';
 import 'conllu.dart';
 import 'diorisis.dart';
 import 'epidoc.dart';
 import 'fragments.dart';
+import 'greek_edition.dart';
+import 'hadith.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
 import 'migne.dart';
@@ -196,6 +199,31 @@ Uri _mirrored(String place) => Uri.parse(
 
 Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async =>
     importVeteraNovis(await fetch(_mirrored(work.place)), info);
+
+/// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
+/// by author/work/source/variant; older pinned addresses above remain valid.
+const _catalogCommit = 'd531800b13b0452e2203c1e33abf5530ab36548e';
+Uri _catalog(String place) => Uri.parse(
+  'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_catalogCommit/$place',
+);
+
+Future<ImportResult> _idealismEdition(PackInfo info, Work work, Loader fetch) async =>
+    importTei(await fetch(_catalog(work.place)), info, cited: true);
+
+Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async =>
+    importGreekEdition(await fetch(_catalog(work.place)), info);
+
+Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async =>
+    importSefaria(await fetch(_catalog(work.place)), info);
+
+Future<ImportResult> _byztxt(PackInfo info, Work work, Loader fetch) async =>
+    importTei(await fetch(_catalog(work.place)), info);
+
+Future<ImportResult> _benYehuda(PackInfo info, Work work, Loader fetch) async =>
+    importBenYehuda(await fetch(_catalog(work.place)), info);
+
+Future<ImportResult> _hadith(PackInfo info, Work work, Loader fetch) async =>
+    importHadith(await fetch(_catalog(work.place)), info);
 
 /// The place is the division of the work, a semicolon, and the versions of its
 /// pages as in [_pages].
@@ -766,6 +794,153 @@ final List<Collection> collections = [
       'Mirrored TEI exports in the original language; translations remain on veteranovis.org.',
     ],
     build: _veteraNovis,
+  ),
+  Collection(
+    id: 'idealism-edition',
+    title: 'Edition Deutscher Idealismus',
+    about:
+        'Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller '
+        'in the Edition Deutscher Idealismus: 305 German TEI volumes',
+    licence: 'CC-BY-4.0',
+    credit:
+        'Edition Deutscher Idealismus, Giuliano Infantino, https://www.idealismedition.com, CC BY 4.0; '
+        'each work names its edition and version',
+    source: 'https://www.idealismedition.com',
+    notes: const [
+      'Public-domain texts; transcription, markup and TEI by Giuliano Infantino under CC BY 4.0.',
+      'TEI in the DTA base format (DTABf), mirrored from the ten edition sites.',
+      'Only the TEI volumes are mirrored; the site’s analysis tools are not included.',
+    ],
+    build: _idealismEdition,
+  ),
+  Collection(
+    id: 'byzantine-nt',
+    title: 'Byzantine Greek New Testament (unaccented)',
+    about:
+        'The Robinson–Pierpont Byzantine Textform in unaccented, unaspirated Greek: all 27 books',
+    licence: 'CC0-1.0',
+    credit:
+        'Maurice A. Robinson and William G. Pierpont, The New Testament in the Original Greek: '
+        'Byzantine Textform (RP2018 with 2023 adjustments), public domain / CC0 1.0',
+    source: 'https://github.com/byztxt/byzantine-majority-text',
+    notes: const [
+      'Unaccented and unaspirated Greek TEI of the Byzantine Textform (RP2018 with 2023 adjustments).',
+      'Each book is one unaccented text from the byztxt repository; the font test reads these without accents.',
+    ],
+    build: _byztxt,
+  ),
+  Collection(
+    id: 'ben-yehuda',
+    title: 'Project Ben-Yehuda: unpointed Hebrew',
+    about: '715 public-domain Hebrew works from Project Ben-Yehuda, unpointed and without niqqud',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Project Ben-Yehuda volunteers, https://benyehuda.org',
+    source: 'https://github.com/projectbenyehuda/public_domain_dump',
+    notes: const [
+      'Unpointed (txt_stripped) texts from the Project Ben-Yehuda public-domain dump.',
+      'All authors and translators died by 1955; source editions are dated 1856–1930; public domain in Israel and the US.',
+      'No niqqud is present: read with the auto-diacritic font or add marks later.',
+    ],
+    build: _benYehuda,
+  ),
+  Collection(
+    id: 'greek-nt-editions',
+    title: 'Unaccented Greek New Testament editions',
+    about:
+        'Five public-domain Greek New Testament editions, unaccented: Westcott–Hort, Elzevir, '
+        'Stephanus, Scrivener and Antoniades (27 books each)',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Maurice A. Robinson transcriptions of Westcott–Hort, Elzevir, Stephanus, Scrivener '
+        'and Antoniades New Testament editions; public domain; https://github.com/byztxt',
+    source: 'https://github.com/byztxt',
+    notes: const [
+      'Converted from the public-domain byztxt textonly Beta Code files to Unicode Greek; no accents were added.',
+      'Antoniades retains its printed punctuation and bracketed readings; the other editions are unpunctuated.',
+      'These are text-only transcriptions; the Byzantine RP2018-2023 edition is in its own collection.',
+    ],
+    build: _greekEdition,
+  ),
+  Collection(
+    id: 'tosefta',
+    title: 'Tosefta (Lieberman Edition)',
+    about: '33 tractates of the Tosefta in unpointed Hebrew, Lieberman edition, via Sefaria',
+    licence: 'CC-BY-4.0',
+    credit:
+        'Saul Lieberman (ed.), The Tosefta according to Codex Vienna, Third Augmented Edition, '
+        'JTS 2001; via Sefaria, CC BY 4.0, https://www.sefaria.org',
+    source: 'https://www.sefaria.org',
+    notes: const [
+      'Unpointed Hebrew; Lieberman edition main text as exported by Sefaria.',
+      'CC BY 4.0: attribution to Saul Lieberman, JTS and Sefaria is required.',
+    ],
+    build: _sefariaWork,
+  ),
+  Collection(
+    id: 'sefaria-classics',
+    title: 'Sefaria: Halakhah and Jewish Thought',
+    about:
+        'Ten public-domain unpointed Hebrew classics: Shulchan Arukh, Guide for the Perplexed, '
+        'Eight Chapters, Akeidat Yitzchak, The Wars of the Lord, HaEmunot veHaDeot and Ohr Hashem',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Joseph Karo, Moses Maimonides (tr. Samuel ibn Tibbon), Isaac Arama, Levi ben Gerson, '
+        'Saadia Gaon and Hasdai Crescas; via Sefaria, public domain, https://www.sefaria.org',
+    source: 'https://www.sefaria.org',
+    notes: const [
+      'Unpointed Hebrew editions mirrored from Sefaria-Export; source editions and credits are in each work.',
+      'The Guide for the Perplexed is Samuel ibn Tibbon’s Hebrew translation; Eight Chapters is the Wikisource transcription.',
+    ],
+    build: _sefariaWork,
+  ),
+  Collection(
+    id: 'midrash',
+    title: 'Midrash (Sefaria)',
+    about:
+        'Twenty-one unpointed midrashim, from Bereshit Rabbah and Midrash Tanchuma to Pesikta Rabbati, via Sefaria',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Midrashim and editions via Sefaria, https://www.sefaria.org; individual editions and credits '
+        'are listed per work. Pesikta DeRav Kahana (Dov Mandelbaum ed.) is CC BY 4.0; the rest are public domain.',
+    source: 'https://www.sefaria.org',
+    notes: const [
+      'Unpointed Hebrew editions mirrored from Sefaria-Export; source editions are named on each work.',
+      'Most works are public domain; Pesikta DeRav Kahana (Mandelbaum edition) is CC BY 4.0.',
+    ],
+    build: _sefariaWork,
+  ),
+  Collection(
+    id: 'minor-tractates',
+    title: 'Talmud: Minor Tractates',
+    about:
+        'Thirteen minor tractates of the Babylonian Talmud in unpointed Hebrew and Aramaic, Vilna 1883 edition, via Sefaria',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Talmud Bavli, Vilna 1883 ed.; via Sefaria, public domain, https://www.sefaria.org',
+    source: 'https://www.sefaria.org',
+    notes: const [
+      'Unpointed Hebrew/Aramaic text of the thirteen minor tractates from the Vilna Talmud, via Sefaria.',
+      'Public domain; includes Avadim, Derekh Eretz, Gerim, Kallah, Kutim, Mezuzah, Sefer Torah, Semachot, Soferim, Tefillin and Tzitzit.',
+    ],
+    build: _sefariaWork,
+  ),
+  Collection(
+    id: 'hadith',
+    title: 'Hadith: the nine books (unvocalized Arabic)',
+    about:
+        'The Six Books plus Muwatta Malik, Musnad Ahmad ibn Hanbal and Sunan al-Darimi in '
+        'unvocalized Arabic, from Open-Hadith-Data',
+    licence: 'LicenseRef-ODbL-1.0',
+    credit:
+        'Open-Hadith-Data Project (mhashim6), https://github.com/mhashim6/Open-Hadith-Data, '
+        'ODbL 1.0 / DbCL 1.0; original CSV from IslamWare via ceefour/hadith-islamware; '
+        'Arabic hadith texts are public domain',
+    source: 'https://github.com/mhashim6/Open-Hadith-Data',
+    notes: const [
+      'Database licence ODbL 1.0 with DbCL 1.0 contents: download-only and share-alike; omitted from store builds.',
+      'Arabic hadith texts are public domain; these are the clean unvocalized CSVs, one passage per hadith.',
+      'The same upstream project also has vocalized texts with commentary; those are not mirrored here.',
+    ],
+    build: _hadith,
   ),
   Collection(
     id: 'scta',

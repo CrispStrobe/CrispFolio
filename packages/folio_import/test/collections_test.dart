@@ -344,12 +344,137 @@ void main() {
       '$fetched',
       'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
           'ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/'
-          'vetera-novis/works/bonaventure-breviloquium.tei.xml',
+          'authors/bonaventure/works/bonaventure-breviloquium/vetera-novis/la-tei.xml',
     );
     final pack = Pack.open(built.pack.build());
     expect(pack.refs[0], 'prologus.1');
     expect(pack.passageText(0).trim(), 'Flecto genua mea ad Patrem.');
     expect(brev.credit, contains('veteranovis.org'));
     expect(pack.annotations.where((a) => a.type == 'note'), hasLength(1));
+  });
+  test('Idealism Edition collection has 305 German TEI volumes', () async {
+    final works = await worksOf(named('idealism-edition'));
+    expect(works, hasLength(305));
+    expect(works.every((w) => w.language == 'de'), isTrue);
+    expect(works.every((w) => w.licence == 'CC-BY-4.0'), isTrue);
+    final entry = named('idealism-edition').entry(works.first).info();
+    expect(entry.licence.id, 'CC-BY-4.0');
+    expect(entry.licence.storeSafe, isTrue);
+  });
+  test('unvocalized Byzantine Greek and Project Ben-Yehuda collections', () async {
+    final greek = await worksOf(named('byzantine-nt'));
+    expect(greek, hasLength(27));
+    expect(greek.every((w) => w.language == 'grc'), isTrue);
+    expect(greek.every((w) => w.licence == 'CC0-1.0'), isTrue);
+    expect(greek.any((w) => w.id == 'byzantine-nt.matthew'), isTrue);
+    final gEntry = named('byzantine-nt').entry(greek.first).info();
+    expect(gEntry.licence.storeSafe, isTrue);
+
+    final hebrew = await worksOf(named('ben-yehuda'));
+    expect(hebrew, hasLength(715));
+    expect(hebrew.every((w) => w.language == 'he'), isTrue);
+    expect(hebrew.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    final hEntry = named('ben-yehuda').entry(hebrew.first).info();
+    expect(hEntry.licence.storeSafe, isTrue);
+
+    final plain = importBenYehuda(
+      'כותרת\n\t\n\n1\n\nשלום עולם\n\nשורה שנייה',
+      PackInfo(
+        id: 'pby-test',
+        title: 'Test',
+        language: 'he',
+        licence: Licence.parse('LicenseRef-Public-Domain'),
+        attribution: 'Test',
+        source: 'Test',
+      ),
+    );
+    final pack = Pack.open(plain.pack.build());
+    expect(refsOf(pack), ['1', '2']);
+    expect(pack.passageText(0), 'שלום עולם');
+  });
+  test('additional Greek NT editions and Sefaria Hebrew collections', () async {
+    final greek = await worksOf(named('greek-nt-editions'));
+    expect(greek, hasLength(135));
+    expect(greek.every((w) => w.language == 'grc'), isTrue);
+    expect(greek.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    expect(greek.any((w) => w.id == 'greek-nt-editions.westcott-hort.matthew'), isTrue);
+    expect(named('greek-nt-editions').entry(greek.first).info().licence.storeSafe, isTrue);
+    final ge = importGreekEdition(
+      '1:1 [ΤΟ ΚΑΤΑ ΜΑΤΘΑΙΟΝ]\n\n βιβλος γενεσεως\n ιησου χριστου\n1:2 [ο ιησους] αβρααμ\n',
+      PackInfo(
+        id: 'gnt-test',
+        title: 'Test',
+        language: 'grc',
+        licence: Licence.parse('LicenseRef-Public-Domain'),
+        attribution: 'Test',
+        source: 'Test',
+      ),
+    );
+    final gp = Pack.open(ge.pack.build());
+    expect(refsOf(gp), ['1.1', '1.2']);
+    expect(gp.passageText(0), 'βιβλος γενεσεως ιησου χριστου');
+    expect(gp.passageText(1), '[ο ιησους] αβρααμ');
+
+    final tosefta = await worksOf(named('tosefta'));
+    expect(tosefta, hasLength(33));
+    expect(tosefta.every((w) => w.language == 'he'), isTrue);
+    expect(tosefta.every((w) => w.licence == 'CC-BY-4.0'), isTrue);
+    expect(named('tosefta').entry(tosefta.first).info().licence.storeSafe, isTrue);
+    final classics = await worksOf(named('sefaria-classics'));
+    expect(classics, hasLength(10));
+    expect(classics.every((w) => w.language == 'he'), isTrue);
+    expect(classics.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    expect(named('sefaria-classics').entry(classics.first).info().licence.storeSafe, isTrue);
+    final dict = importSefaria(
+      '{"text":{"Introduction":["פתיחה"],"Chapter":["דבר"]}}',
+      PackInfo(
+        id: 'sef-test',
+        title: 'Test',
+        language: 'he',
+        licence: Licence.parse('LicenseRef-Public-Domain'),
+        attribution: 'Test',
+        source: 'Test',
+      ),
+    );
+    final dp = Pack.open(dict.pack.build());
+    expect(refsOf(dp), ['Introduction.1', 'Chapter.1']);
+    expect(dp.passageText(0), 'פתיחה');
+  });
+  test('Midrash and minor tractates collections are complete and store-safe', () async {
+    final midrash = await worksOf(named('midrash'));
+    expect(midrash, hasLength(21));
+    expect(midrash.every((w) => w.language == 'he'), isTrue);
+    final pesikta = midrash.firstWhere((w) => w.id == 'midrash.pesikta-derav-kahana');
+    expect(named('midrash').entry(pesikta).info().licence.id, 'CC-BY-4.0');
+    expect(named('midrash').entry(pesikta).info().licence.storeSafe, isTrue);
+    final bereshit = midrash.firstWhere((w) => w.id == 'midrash.bereshit-rabbah');
+    expect(named('midrash').entry(bereshit).info().licence.id, 'LicenseRef-Public-Domain');
+    final minor = await worksOf(named('minor-tractates'));
+    expect(minor, hasLength(13));
+    expect(minor.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    expect(minor.any((w) => w.id == 'minor-tractates.soferim'), isTrue);
+    expect(named('minor-tractates').entry(minor.first).info().licence.storeSafe, isTrue);
+  });
+  test('Hadith collection mirrors nine unvocalized Arabic books under ODbL', () async {
+    final hadith = await worksOf(named('hadith'));
+    expect(hadith, hasLength(9));
+    expect(hadith.every((w) => w.language == 'ar'), isTrue);
+    expect(hadith.every((w) => w.licence == 'LicenseRef-ODbL-1.0'), isTrue);
+    expect(hadith.any((w) => w.id == 'hadith.bukhari.sahih'), isTrue);
+    expect(named('hadith').entry(hadith.first).info().licence.storeSafe, isFalse);
+    final r = importHadith(
+      '"1"," حدثنا الحميدي قال حدثنا سفيان "\n"2","قال رسول الله إنما الأعمال بالنيات"\n',
+      PackInfo(
+        id: 'hadith-test',
+        title: 'Test',
+        language: 'ar',
+        licence: Licence.parse('LicenseRef-ODbL-1.0'),
+        attribution: 'Test',
+        source: 'Test',
+      ),
+    );
+    final pack = Pack.open(r.pack.build());
+    expect(refsOf(pack), ['1', '2']);
+    expect(pack.passageText(0), 'حدثنا الحميدي قال حدثنا سفيان');
   });
 }

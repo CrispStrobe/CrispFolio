@@ -764,6 +764,60 @@ def migne(file, prefix):
                   w['title'], 'Migne, Patrologia Latina ' + '–'.join(w['volumes']), w['division'] + ';' + pages)
 
 
+def idealism_edition():
+    data = json.loads(read(HERE + '/tool/idealism_works.json'))
+    for w in data['works']:
+        edition = w.get('original_title') or w.get('edition_title') or 'Edition Deutscher Idealismus'
+        yield row(f"idealism-edition.{w['author']}.{w['work_slug']}", 'de', w['bytes'],
+                  w['author_name'], w['title'], edition, w['file'], 'CC-BY-4.0', w['credit'])
+
+
+def byztxt():
+    data = json.loads(read(HERE + '/tool/byztxt_works.json'))
+    for w in data['works']:
+        yield row('byzantine-nt.' + w['work_id'], w['language'], w['bytes'], w['author'],
+                  w['title'], data.get('edition') or '', w['file'], w['licence'], w['credit'])
+
+
+def ben_yehuda():
+    data = json.loads(read(HERE + '/tool/ben_yehuda_works.json'))
+    authors = data['authors']
+    for w in data['works']:
+        a = authors[w['author_id']]
+        name = a.get('english') or a.get('name') or w['author_id']
+        place = f"authors/{w['author_id']}/works/{w['work_id']}/project-ben-yehuda/he-plain.txt"
+        edition = f"Project Ben-Yehuda; {w.get('source_edition') or ''}".strip()
+        yield row('ben-yehuda.' + w['work_id'], 'he', w['bytes'], name, w['title'], edition, place,
+                  'LicenseRef-Public-Domain', data.get('credit') or 'Project Ben-Yehuda volunteers')
+
+
+def greek_nt_editions():
+    data = json.loads(read(HERE + '/tool/greek_editions_works.json'))
+    editions = data['editions']
+    for w in data['works']:
+        ed = editions[w['edition_id']]
+        yield row('greek-nt-editions.' + w['edition_id'] + '.' + w['work_id'], 'grc', w['bytes'],
+                  w['author'], f"{w['title']} ({ed['title']})", ed['edition'], w['file'],
+                  w['licence'], w['credit'])
+
+
+def sefaria_hebrew(collection):
+    data = json.loads(read(HERE + '/tool/sefaria_hebrew_works.json'))
+    for w in data['works']:
+        if w['collection'] != collection:
+            continue
+        edition = ' · '.join(x for x in (w.get('source_title'), w.get('edition_title')) if x)
+        yield row(collection + '.' + w['work_id'], w['language'], w['bytes'], w['author'],
+                  w['title'], edition, w['file'], w['licence'], w['credit'])
+
+
+def hadith():
+    data = json.loads(read(HERE + '/tool/hadith_works.json'))
+    for w in data['works']:
+        yield row('hadith.' + w['author_id'] + '.' + w['work_id'], w['language'], w['bytes'],
+                  w['author'], w['title'], w['edition_title'], w['file'], w['licence'], w['credit'])
+
+
 COLLECTIONS = {
     'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
     'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
@@ -781,6 +835,15 @@ COLLECTIONS = {
     'patrologia-graeca-works': patrologia_graeca_works,
     'vetera-novis': vetera_novis_safe,
     'vetera-novis-sa': vetera_novis_sa,
+    'idealism-edition': idealism_edition,
+    'byzantine-nt': byztxt,
+    'ben-yehuda': ben_yehuda,
+    'greek-nt-editions': greek_nt_editions,
+    'tosefta': lambda: sefaria_hebrew('tosefta'),
+    'sefaria-classics': lambda: sefaria_hebrew('sefaria-classics'),
+    'midrash': lambda: sefaria_hebrew('midrash'),
+    'minor-tractates': lambda: sefaria_hebrew('minor-tractates'),
+    'hadith': hadith,
     'editions': editions,
     'dfhg': dfhg,
     'lacus-curtius': lacus,

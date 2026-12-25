@@ -47,6 +47,8 @@ class Licence {
     Licence('CC-BY-2.0-FR', Distribution.download),
     // Whitaker's WORDS: a permissive notice of its own, not an SPDX licence.
     Licence('LicenseRef-WORDS', Distribution.download),
+    // Open-Hadith-Data database: share-alike database terms, never in store builds.
+    Licence('LicenseRef-ODbL-1.0', Distribution.download, shareAlike: true),
     Licence('CC-BY-SA-3.0', Distribution.download, shareAlike: true),
     Licence('CC-BY-SA-4.0', Distribution.download, shareAlike: true),
     Licence('CC-BY-NC-4.0', Distribution.download, nonCommercial: true),
