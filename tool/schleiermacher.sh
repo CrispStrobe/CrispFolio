@@ -28,23 +28,27 @@ dart compile exe packages/folio_tools/tool/match_volume.dart -o "$bin/match" >/d
 
 volumes=philosophy-translations.schleiermacher
 
+# The volume, what is to be left out of it if anything, and the works.
 volume() {
   name=$1
   shift
+  without=
+  case $1 in --without=*) without=$1; shift ;; esac
   for work; do
     set -- "$@" "tlg0059.tlg$work.plato-grc"
     shift
   done
   echo "$name"
   "$bin/match" --semantic=meaning --keep="$out/.read" --out="$out" --as=schleiermacher-deu \
-    "$name" "$@"
+    $without "$name" "$@"
 }
 
 for v in ${*:-1-1 1-2 2-1 2-2 2-3}; do
   case $v in
     1-1) volume $volumes-1-1 012 020 022 019 ;;
     1-2) volume $volumes-1-2 018 001 010 002 003 027 026 015 033 014 ;;
-    2-1) volume $volumes-2-1 023 006 024 021 ;;
+    # Two pages were scanned twice.
+    2-1) volume $volumes-2-1 --without=91869-92283 023 006 024 021 ;;
     2-2) volume $volumes-2-2 005 007 008 009 ;;
     2-3) volume $volumes-2-3 004 011 017 016 013 028 025 029 ;;
     staat) volume schleiermacher-staat 030 ;;

@@ -294,6 +294,10 @@ const germanMessages = {
       'Diese Datei ist beschädigt: sie lässt sich nicht entpacken',
   'This is not a Word document': 'Das ist kein Word-Dokument',
   '"{0}" was not made from this document': '„{0}“ stammt nicht aus diesem Dokument',
+  'Unsupported contribution licence "{0}". Choose one of: {1}.':
+      'Ein Beitrag kann nicht unter der Lizenz „{0}“ stehen. Möglich sind: {1}.',
+  'Author and work are required for a contribution.': 'Ein Beitrag braucht Autor und Werk.',
+  'Contributor credit is required.': 'Es fehlt, wer als Mitwirkender genannt werden soll.',
   'This is not an EPUB': 'Das ist kein EPUB',
   'Line {0} is not a JSON object': 'Zeile {0} ist kein JSON-Objekt',
   'The first line must name the columns: ref, text, note, or languages such as la and de':
@@ -389,6 +393,23 @@ const germanMessages = {
   'IIIF v2 sequence has no canvases': 'Die IIIF-v2-Sequenz enthält keine Seiten',
   'Not an IIIF Presentation v2 or v3 manifest':
       'Das ist kein IIIF-Presentation-Manifest (v2 oder v3)',
+  'Invalid BSB/MDZ identifier "{0}" (expected e.g. bsb00038569)':
+      'Ungültige BSB/MDZ-Kennung „{0}“ (erwartet z. B. bsb00038569)',
+  'Invalid SBB Berlin PPN "{0}" (expected e.g. PPN749031527)':
+      'Ungültige SBB-Berlin-PPN „{0}“ (erwartet z. B. PPN749031527)',
+  'Invalid UB Frankfurt object identifier "{0}"': 'Ungültige Objektkennung der UB Frankfurt „{0}“',
+  'Refusing to pack uncleared witness "{0}": {1}':
+      'Ungeklärter Textzeuge „{0}“ wird nicht gepackt: {1}',
+  'No resolved licence for witness "{0}"': 'Keine geklärte Lizenz für den Textzeugen „{0}“',
+  'Invalid cached IIIF response JSON': 'Ungültiges JSON in der zwischengespeicherten IIIF-Antwort',
+  'Image rights not cleared': 'Bildrechte sind nicht geklärt',
+  'Manifest rights or identity changed': 'Rechte oder Kennung des Manifests haben sich geändert',
+  'Multiple sequences require review': 'Mehrere Sequenzen müssen zuerst geprüft werden',
+  'Manifest canvases or image origins changed':
+      'Seiten oder Bildquellen des Manifests haben sich geändert',
+  'Unknown registry version': 'Unbekannte Version des Quellenverzeichnisses',
+  'HTTP {0}': 'HTTP-Fehler {0}',
+  'Manifest too large': 'Das Manifest ist zu groß',
   'Empty table': 'Die Tabelle ist leer',
   'The table has no column "{0}"': 'Die Tabelle hat keine Spalte „{0}“',
   'Not a MACULA table': 'Das ist keine Tabelle von MACULA',

@@ -146,8 +146,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       - **Quran Workshop**: Surah/Juz/revelation-order navigator, word-by-word Quranic root/lemma
         concordance, and permissive tafsir editions.
       - **Plato Reader**: one row per speaker turn (currently grouped by Stephanus section),
-        upload Schleiermacher's Republic (`tool/platos_staat.py`) to `cstr/crispfolio-sources`, and
-        deduplicate the two twice-scanned pages in volume 2-1 (Meno 97e–99e).
+        upload Schleiermacher's Republic (`tool/platos_staat.py`) to `cstr/crispfolio-sources`,
+        and a Meno without the two pages that were scanned twice (97e–99e).
 24. **Aristotle in Greek, English and German**: the `aristotle` collection mirrors 47 Greek works from The Aristotle Reader (CC0), English facing translations for all 47 works (public domain, Perseus CC BY-SA 4.0, or the Reader's column-aligned public-domain secondaries Owen and Wallace), and three German Project Gutenberg translations (Rolfes, Gudemann), aligned per Bekker column with line-milestone annotations. Still open: more German translations (IA OCR and further PD editions), paragraph-level English/German projections inside columns, and citations for the remaining minor works.
 25. **Classical reading tools** from the [Didaskalia directory](https://didaskalia.app/tools/).
     Use these as design references. Keep processing local and check code, data and model
@@ -182,3 +182,52 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     from inaccessible editions, and bibliographic record counts from digitised/transcribed
     witness counts. No bulk import of restricted or unverified catalogues or scans; preserve
     existing separately controlled optional-collection and store-build policies.
+    - **First implementation:** [MEDIEVAL_ACQUISITION.md](MEDIEVAL_ACQUISITION.md).
+      MED-01, MED-02, MED-05/06 and MED-09 have initial rights-gated acquisition and
+      remote facsimile browsing functionality. Registry: 29 objects, 12 cleared, 1,620
+      canvases; counts are not works or completed transcriptions. Local acquisition
+      tool writes images and checksums outside Git. MED-03/07/08 have discovery leads;
+      full witness coverage, authority ingestion, edition-gap research, HTR,
+      editorial source graph and offline release remain open.
+
+27. **OCR Correction Mode, Contributions & Optional `crispstro.be` Companion Server**:
+    - **Done (Phase 1 — client-side, on-device CrispEmbed/CrispASR & BYOK)**:
+      - **On-device OCR via CrispEmbed (`NativeHtrEngine`)**: wired `supportsLocalOcr` & `ocrImage`
+        through `ModelStore` (`build_io.dart` / `build_web.dart`), `Shelf`, `SettingsPage`
+        (`htrSegmenterPath`, `htrRecognizerPath`, `htrKind`: `auto` / `ppocrv6` / `trocr` /
+        `qwen35`), and `ProofreadPage` (automatic per-line `recognizeLines` when folio line boxes
+        exist, full-page Kraken BLLA `transcribeImage` otherwise).
+      - **On-device translation via CrispASR**: already wired via `native/crispasr/translate.cpp`
+        (`m2m100` for WMT21 / M2M-100 / OPUS-MT; `madlad` for MADLAD-400-3B-MT) + pure-Dart browser
+        fallback.
+      - **Multi-provider BYOK Vision OCR (`ocr_service.dart`)**: `ocrWithByokService` supports
+        OpenAI / Gemini / Ollama / Mistral / OpenRouter (`/chat/completions` `image_url`) AND
+        Anthropic Claude (`/messages` `image` base64 block) with automatic PNG/JPEG/WebP MIME
+        detection, plus `ocrWithServer` for custom endpoints.
+      - **CrispSorter-inspired proofreading (`proofread.dart` + `ProofreadPage`)**: Wikisource
+        4-state status (`unproofread` / `problematic` / `proofread` / `validated`), raw OCR
+        snapshot preservation (`ocr` annotations), line/page bbox remapping, word-level
+        `proofreadDiff`, 1-click mechanical fixes (`applyQuickOcrFixes`), **bulk Find & Replace
+        with preview & protected-term / proofread-passage guards** (`previewBulkCorrection` /
+        `applyBulkCorrection`), and **confusion-pair fuzzy suggestions** (`suggestOcrCorrections`).
+      - **Licence-checked contributions (`contribution.dart` + `ContributePage`)**: canonical
+        `authors/<author>/works/<work>/...` TEI + `.folio` + SHA-256 `manifest.json`
+        `.crisp-contrib.zip` archives and direct `POST` upload to configurable `hubEndpoint`.
+    - **Done (Phase 2a — hardened `crispstro.be` companion server, PR #18 integration & client wiring)**:
+      - Merged PR #18 (`medieval-facsimiles-med-01-06`: rights-gated medieval acquisition & facsimile
+        browser) with complete DE/FR i18n and formatting cleanups.
+      - Scaffolded hardened CPU-only `server/` companion service for `crispstro.be` (`server/app.py`,
+        `Dockerfile`, `docker-compose.yml`, `Caddyfile`, `README.md`, `server/test_server.py`, wired
+        into `.github/workflows/ci.yml`): HMAC-SHA256 sessions (GitHub/ORCID OAuth + admin token),
+        SSRF-hardened allow-listed `/api/iiif-proxy` (DNS/private-IP blocklist, redirects blocked,
+        MIME/size caps, disk cache, IP rate limit), authenticated `POST /api/contributions` (zip-bomb,
+        path traversal, DTD/XXE, SHA-256, SPDX open-licence, daily & pending quotas), collaborative
+        `GET/PUT /api/books/<id>/pages/<n>` (`ETag`/`If-Match`, 30-min lock TTL, two-scholar
+        validation enforcement), and authenticated CPU Tesseract `POST /api/ocr`.
+      - Wired `iiifProxyEndpoint` in `Shelf`, `SettingsPage`, and `ProofreadPage` plus live
+        confusion-pair OCR spellcheck chips (`suggestOcrCorrections`) directly in `ProofreadPage`.
+    - **Still open (Phase 2b)**: deploy `server/` to `crispstro.be` with OAuth callback routes,
+      downloadable GGUF OCR model catalog entries (like CrispSorter's `modelGate`), optional lazy
+      `tesseract.js` WebWorker fallback on Web, 1:1 cropped active-line loupe strip in
+      `FolioScanView`, and a frozen historical-scan CER qualification panel (`latin`, `grc`,
+      `fraktur`, `hbo`, `ar`).

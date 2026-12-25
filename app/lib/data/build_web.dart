@@ -165,6 +165,23 @@ class _BrowserModels implements ModelStore {
   Future<Translator> open(String id) async => _DeskTranslator(this, id);
 
   @override
+  bool get supportsLocalOcr => false;
+
+  @override
+  Future<HtrPageResult> ocrImage(
+    Uint8List imageBytes, {
+    required String recognizerPath,
+    String segmenterPath = '',
+    HtrRecognizerKind kind = HtrRecognizerKind.auto,
+    List<HtrLine>? lines,
+  }) => Future.error(
+    UserError(
+      'On-device CrispEmbed OCR requires the desktop or mobile app. '
+      'In the browser, use BYOK Vision OCR or an OCR server in Settings.',
+    ),
+  );
+
+  @override
   Future<Encoder> openEncoder(String id) async => _DeskEncoder(this, id);
 
   @override
