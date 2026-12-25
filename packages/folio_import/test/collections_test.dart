@@ -230,7 +230,7 @@ void main() {
 
   test('the Latin fathers have their packs in our mirror', () async {
     final collection = named('migne-fathers'), works = await worksOf(collection);
-    expect(works, hasLength(145));
+    expect(works, hasLength(171));
     expect(
       {for (final w in works) w.author},
       {
@@ -242,6 +242,8 @@ void main() {
         'Isidorus Hispalensis',
         'Boethius',
         'Hilarius Pictaviensis',
+        'Marius Victorinus',
+        'Fulgentius Ruspensis',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('beda-de-templo')));
@@ -256,10 +258,22 @@ void main() {
 
   test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
-    expect(works, hasLength(74));
+    expect(works, hasLength(142));
     expect(
       {for (final w in works) w.author},
-      {'Iohannes Scotus Eriugena', 'Alcuinus', 'Rabanus Maurus', 'Paschasius Radbertus'},
+      {
+        'Iohannes Scotus Eriugena',
+        'Alcuinus',
+        'Rabanus Maurus',
+        'Paschasius Radbertus',
+        'Ratramnus Corbeiensis',
+        'Prudentius Trecensis',
+        'Florus Lugdunensis',
+        'Hincmarus Remensis',
+        'Gerbertus Aureliacensis (Silvester II)',
+        'Lupus Ferrariensis',
+        'Agobardus Lugdunensis',
+      },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('eriugena-versus')));
     expect('${entry.made}', endsWith('/packs/migne-carolingian.eriugena-versus.folio.gz'));

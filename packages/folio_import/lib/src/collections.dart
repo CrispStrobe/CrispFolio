@@ -525,9 +525,10 @@ final List<Collection> collections = [
     id: 'migne-fathers',
     title: 'Latin church fathers, after Migne',
     about:
-        'Works of eight writers in Latin: Ambrose, Jerome, Hilary, Leo, Gregory the Great and Bede '
-        'on the Bible and in sermons and letters, Boethius on logic, music and arithmetic, Isidore of '
-        'Seville with his Etymologies',
+        'Works of ten writers in Latin: Ambrose, Jerome, Hilary, Marius Victorinus, Fulgentius, Leo, '
+        'Gregory the Great and Bede on the Bible, on doctrine and in sermons and letters, Boethius on'
+        ' logic, music and arithmetic with his translations of Aristotle, Isidore of Seville with his'
+        ' Etymologies',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -549,8 +550,10 @@ final List<Collection> collections = [
     id: 'migne-carolingian',
     title: 'Carolingian writers, after Migne',
     about:
-        'Works of four scholars of the 9th century in Latin: John Scotus Eriugena with his Periphyseon, '
-        'Alcuin, Rabanus Maurus with his encyclopedia and commentaries on the Bible, Paschasius Radbertus',
+        'Works of eleven scholars of the 9th and 10th centuries in Latin: John Scotus Eriugena with '
+        'his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, '
+        'Florus and Hincmar, Alcuin, Rabanus Maurus, Paschasius Radbertus, Ratramnus, Agobard, Lupus '
+        'of Ferrières, Gerbert',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '

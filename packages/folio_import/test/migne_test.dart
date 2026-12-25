@@ -332,4 +332,36 @@ void main() {
     final found = read([page(text)], '#,~Maur.');
     expect(found['3'], 'Verba nostra (Psal. XXXVIII, 4 et seq.) sunt.');
   });
+
+  test('verses of a commentary without brackets', () {
+    const text =
+        'LIBER PRIMUS.\n\nCAP.I.--VERS. 1.\n\nUnum.\n\nVERS. 2, 3.\n\nDuo.\n\n'
+        'Sic subjungit, VERS. 5:-- Quinque (I Cor. VERS. 9).\n\nLIBER SECUNDUS.\n\nPraefatio.\n\n'
+        'CAP. II.\n\nVERS.1.-- Iterum.';
+    expect(read([page(text)], '-LIBER,CAP,@'), {
+      '1.1': '[LIBER PRIMUS] Unum.',
+      '1.2': 'VERS. 2, 3. Duo. Sic subjungit,',
+      '1.5': 'Quinque (I Cor. VERS. 9).',
+      '2.1': '[LIBER SECUNDUS. Praefatio.] Iterum.',
+    });
+  });
+
+  test('one Roman number may be missing within a paragraph, unless it still comes', () {
+    const missing = 'I.\nUnum erat. II. Duo erant verba. IV. Quattuor (Psal. VI. Verba).';
+    expect(read([page(missing)], '%').keys, ['1', '2', '4']);
+    const later = 'I.\nUnum erat. II. Duo erant verba. IV. Quattuor sunt. III. Tria.';
+    expect(read([page(later)], '%').keys, ['1', '2', '3']);
+  });
+
+  test('a stop after the word of a heading', () {
+    const text = 'CAPUT PRIMUM.\n\nUnum.\n\nCAPUT. II.\n\nDuo.';
+    expect(read([page(text)], 'CAPUT,¶').keys, ['1.1', '2.1']);
+  });
+
+  test('the title before and after the line that names the edition is not text', () {
+    const text =
+        'Ad regem\n\nAd regem (Auctor incertus (Hincmarus?)), J. P. Migne\n125.0989A\n\n'
+        'Ad regem\n\nCAPUT PRIMUM.\n\nUnum.';
+    expect(read([page(text)], 'CAPUT,¶').keys, ['0.1', '1.1']);
+  });
 }
