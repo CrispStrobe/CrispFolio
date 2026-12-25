@@ -40,7 +40,7 @@ Completed plan items and lanes, newest first.
   multi-threaded quantization).
 - **Eriugena, Alcuin, Rabanus Maurus and Paschasius Radbertus in Latin, after Migne** (collection
   `migne-carolingian`): 74 works, 4 million words, with the columns of Migne and the pages of the editions of Froben
-  and Sirmond. For apps, CLI and MCP; the website follows when the packs are uploaded. `importMigne` reads columns of
+  and Sirmond. Packs for browsers in `cstr/crispfolio-sources`, with better ones of 17 works of the fathers. `importMigne` reads columns of
   volumes with three digits, counts paragraphs below numbers with long texts, keeps both versions of a letter that
   begin alike (Leo's 12th had lost a part of the first), and no longer takes a verse as in *Psal. XXXVIII, 2 et
   seq.* for the page of an older edition (125 verses were missing in Ambrose's *De officiis*).
