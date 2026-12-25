@@ -38,6 +38,8 @@ Completed plan items and lanes, newest first.
   and bumped the CrispEmbed pin in `native/build.sh` and `native/build.bat` to `4757079d` (PR #352
   Medusa numpy fix, word-alignment registry entries, LightOnOCR-2 HF parity, and opt-in
   multi-threaded quantization).
+- **The app matches sentences by their meaning too**: when a translation is divided differently, the app offers
+  the model with the question whether to match, uses one that is there, and says if the result is doubtful.
 - **Translations find their place in a volume, and say how sure that is**: `folio align` finds a dialogue
   in one of Schleiermacher's volumes, or the New Testament in a whole Bible, and leaves the rest out. A
   model for the search by meaning helps where parts are missing (`--semantic`), known places too

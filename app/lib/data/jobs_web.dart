@@ -64,6 +64,9 @@ class Jobs {
         await _paced(links.run(), _seldom(tell), cancel: cancel);
         cancel?.throwIfCancelled();
         return exactly(links.pack);
+      case 'pieces':
+        final pieces = piecesNow(_linkJob(given));
+        return pieces == null ? null : jsonEncode([pieces.source, pieces.translation]).toJS;
       case 'learn':
         final links = _links = startLinking(_linkJob(given));
         await _paced(links.learn(), _seldom(tell), cancel: cancel);
@@ -186,10 +189,14 @@ class Jobs {
 
   static LinkJob _linkJob(List<JSAny?> given) {
     Uint8List bytes(int i) => (given[i] as JSUint8Array).toDart;
+    Float32List numbers(int i) => (given[i] as JSFloat32Array).toDart;
     return (
       source: bytes(0),
       translation: bytes(1),
-      helpers: [for (var i = 2; i < given.length; i += 2) (bytes(i), bytes(i + 1))],
+      directions: given[2] == null
+          ? null
+          : (source: numbers(2), translation: numbers(3), width: (given[4] as JSNumber).toDartInt),
+      helpers: [for (var i = 5; i < given.length; i += 2) (bytes(i), bytes(i + 1))],
     );
   }
 
