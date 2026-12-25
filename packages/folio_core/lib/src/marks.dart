@@ -270,6 +270,28 @@ class Marker {
     return true;
   }
 
+  /// Learns [word] with its marks as if it stood three times in an edition, with
+  /// the words [before] and [after] in the same passage. Measured: more often
+  /// makes hardly a difference, once helps less.
+  void teach(String word, {String? before, String? after}) {
+    _prefixes = null;
+    _learntPrefixes = null;
+    final form = _form(word);
+    if (form.marked == 0) return;
+    final count = form.count ??= (_readings[form.id] ??= {}).putIfAbsent(
+      form.reading,
+      () => _Count(_readingCount++),
+    );
+    final last = before == null ? _none : _form(before).id;
+    final next = after == null ? _none : _form(after).id;
+    for (var i = 0; i < 3; i++) {
+      _words++;
+      count.times++;
+      _increase(_after, _pair(count.number, last));
+      _increase(_before, _pair(count.number, next));
+    }
+  }
+
   static void _increase(Map<int, int> map, int key) => map[key] = (map[key] ?? 0) + 1;
 
   /// For Hebrew, made when it is first needed after something was learnt.

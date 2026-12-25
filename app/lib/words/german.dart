@@ -160,6 +160,8 @@ const german = {
       'Nächstes zweifelhaftes Wort (noch eines in diesem Abschnitt)',
   'Next doubtful word ({0} more in this section)':
       'Nächstes zweifelhaftes Wort (noch {0} in diesem Abschnitt)',
+  'Restored {0} bookmarks, {1} reading places and {2} chosen readings':
+      '{0} Lesezeichen, {1} Lesestellen und {2} gewählte Lesungen übernommen',
   'by the model': 'laut Modell',
   'This word was never seen with points or accents':
       'Dieses Wort kam nirgends mit Vokalzeichen oder Akzenten vor',

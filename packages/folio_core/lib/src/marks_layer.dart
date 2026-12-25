@@ -390,6 +390,40 @@ String shownWholeWord(Pack pack, int token) => _shownIn(pack, _wholeWord(pack, t
   return (next: next, near: near);
 }
 
+/// Teaches [marker] the readings that a reader chose in [pack], with the words
+/// around them. Returns how many.
+int teachChosen(Marker marker, Pack pack) {
+  final origins = pack.layer(marksLayer);
+  if (origins == null) return 0;
+  final words = pack.layer('text')!, after = pack.layer('after')!;
+  var taught = 0;
+  for (var p = 0; p < pack.passageCount; p++) {
+    final chosen = [
+      for (var t = pack.start(p); t < pack.end(p); t++)
+        if (origins.value(t).startsWith('!') && _wholeWord(pack, t).$1 == t) t,
+    ];
+    if (chosen.isEmpty) continue;
+    final text = StringBuffer(), places = <int, int>{};
+    for (var t = pack.start(p); t < pack.end(p); t++) {
+      places[text.length] = t;
+      text.write('${words.value(t)}${after.value(t)}');
+    }
+    final found = wordPattern.allMatches('$text').toList();
+    for (final (i, m) in found.indexed) {
+      if (!chosen.contains(places[m.start])) continue;
+      final word = shownWholeWord(pack, places[m.start]!);
+      if (withoutMarks(word, marker.language) != withoutMarks(m[0]!, marker.language)) continue;
+      marker.teach(
+        word,
+        before: i == 0 ? null : found[i - 1][0],
+        after: i + 1 == found.length ? null : found[i + 1][0],
+      );
+      taught++;
+    }
+  }
+  return taught;
+}
+
 /// Where else the word of [token] is shown as it was here before a reader chose
 /// another reading, with that reading among the others: where a program is not
 /// sure, and where a reader chose it. Empty if nobody chose here.
@@ -417,37 +451,91 @@ String shownWholeWord(Pack pack, int token) => _shownIn(pack, _wholeWord(pack, t
 /// of the [AddedMarks.others] there, with or without its case ending. What was
 /// shown before becomes the first of these.
 Uint8List withReading(Pack pack, List<int> tokens, String reading) {
-  final words = pack.layer('text')!, origins = pack.layer(marksLayer);
-  final shown = pack.layer(markedLayer);
-  final marked = [for (var t = 0; t < pack.tokenCount; t++) shown?.value(t) ?? ''];
-  final marks = [for (var t = 0; t < pack.tokenCount; t++) origins?.value(t) ?? ''];
-  for (final token in tokens) {
-    final before = AddedMarks.of(pack, token);
-    final others = [...?before?.others];
-    var chosen = others.indexWhere((o) => o.$1 == reading);
-    if (chosen < 0 && hasCaseEndings(pack.info.language)) {
-      chosen = others.indexWhere((o) => withoutArabicCaseEndings(o.$1) == reading);
-    }
-    if (before == null || chosen < 0) {
-      throw ArgumentError('${words.value(token)} has no reading $reading');
-    }
-    final letters = _letters(others.removeAt(chosen).$1);
+  final endings = hasCaseEndings(pack.info.language);
+  String named(int token) {
+    final others = [...?AddedMarks.of(pack, token)?.others.map((o) => o.$1)];
+    return others.where((o) => o == reading).firstOrNull ??
+        others.where((o) => endings && withoutArabicCaseEndings(o) == reading).firstOrNull ??
+        (throw ArgumentError('${pack.layer('text')!.value(token)} has no reading $reading'));
+  }
+
+  return _withReadings(pack, [for (final token in tokens) (token, named(token))]);
+}
+
+/// A reading that a reader chose for the word with the letters [word] in the
+/// passage [ref], the [nth] one there with these letters, from 0.
+typedef ChosenReading = ({String ref, String word, int nth, String reading});
+
+/// The words of [passage] to which marks were added, with their letters and
+/// which one with these letters each is.
+Iterable<(int token, String word, int nth)> _numbered(Pack pack, int passage) sync* {
+  final words = pack.layer('text')!, seen = <String, int>{};
+  for (final t in wordStarts(pack, passage)) {
+    final (from, to) = _wholeWord(pack, t);
+    final word = [for (var i = from; i < to; i++) words.value(i)].join();
+    yield (t, word, seen.update(word, (n) => n + 1, ifAbsent: () => 0));
+  }
+}
+
+/// What a reader chose in [pack], to be kept apart from it.
+List<ChosenReading> chosenReadings(Pack pack) {
+  final origins = pack.layer(marksLayer);
+  if (origins == null) return const [];
+  bool chosen(int t) => origins.value(t).startsWith('!');
+  return [
+    for (var p = 0; p < pack.passageCount; p++)
+      if ([for (var t = pack.start(p); t < pack.end(p); t++) t].any(chosen))
+        for (final (t, word, nth) in _numbered(pack, p))
+          if (chosen(t))
+            (ref: pack.refs[p], word: word, nth: nth, reading: shownWholeWord(pack, t)),
+  ];
+}
+
+/// [pack], to which marks were added anew, with what a reader chose before.
+/// Null if that is there already, or none of these words.
+Uint8List? withChosenReadings(Pack pack, List<ChosenReading> chosen) {
+  if (pack.layer(marksLayer) == null) return null;
+  final byRef = <String, List<ChosenReading>>{};
+  for (final c in chosen) {
+    (byRef[c.ref] ??= []).add(c);
+  }
+  final changes = [
+    for (final MapEntry(key: ref, value: list) in byRef.entries)
+      for (final p in pack.find(ref).take(1))
+        if (pack.refs[p] == ref)
+          for (final (t, word, nth) in _numbered(pack, p))
+            for (final c in list)
+              if (c.word == word && c.nth == nth && !AddedMarks.of(pack, t)!.chosen) (t, c.reading),
+  ];
+  return changes.isEmpty ? null : _withReadings(pack, changes);
+}
+
+Uint8List _withReadings(Pack pack, List<(int, String)> changes) {
+  final words = pack.layer('text')!, origins = pack.layer(marksLayer)!;
+  final shown = pack.layer(markedLayer)!;
+  final marked = [for (var t = 0; t < pack.tokenCount; t++) shown.value(t)];
+  final marks = [for (var t = 0; t < pack.tokenCount; t++) origins.value(t)];
+  for (final (token, reading) in changes) {
+    final before = AddedMarks.of(pack, token)!, letters = _letters(reading);
     final (from, to) = _wholeWord(pack, token);
     final own = [for (var t = from; t < to; t++) ..._letters(words.value(t))];
     String bare(List<String> letters) =>
         [for (final l in letters) String.fromCharCode(l.runes.first)].join();
     if (bare(own) != bare(letters)) throw StateError('Marks changed the letters');
     // A model's share does not compare with those of the texts.
-    final share = before.byModel || before.chosen ? 0.0 : before.share!;
+    final share = before.byModel ? 0.0 : before.share ?? 0.0;
     final named = [
-      for (final (text, share) in [(_shownIn(pack, (from, to)), share), ...others])
-        '$text:${AddedMarks._percent(share)}',
+      for (final (text, share) in [
+        if (!before.unknown) (_shownIn(pack, (from, to)), share),
+        ...before.others,
+      ])
+        if (text != reading) '$text:${AddedMarks._percent(share)}',
     ].join(' ');
     var at = 0;
     for (var t = from; t < to; t++) {
       final next = at + _letters(words.value(t)).length, word = letters.sublist(at, next).join();
       marked[t] = word == words.value(t) ? '' : word;
-      marks[t] = '!0 $named';
+      marks[t] = '!0 $named'.trim();
       at = next;
     }
   }

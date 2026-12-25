@@ -59,15 +59,24 @@ class Mark {
   };
 }
 
-/// A portable backup of bookmarks, notes, and last reading places.
-typedef MarksBackup = ({List<Mark> marks, Map<String, String> places});
+/// The readings that the user chose for words that a program marked, by text, as
+/// [choicesToJson] writes them.
+typedef Choices = Map<String, List<Object?>>;
 
-/// All [marks] and [places] as a versioned JSON backup.
-String marksAsJson(Iterable<Mark> marks, {Map<String, String> places = const {}}) =>
+/// A portable backup of bookmarks, notes, last reading places, and chosen readings.
+typedef MarksBackup = ({List<Mark> marks, Map<String, String> places, Choices choices});
+
+/// All [marks], [places] and [choices] as a versioned JSON backup.
+String marksAsJson(
+  Iterable<Mark> marks, {
+  Map<String, String> places = const {},
+  Choices choices = const {},
+}) =>
     '${const JsonEncoder.withIndent('  ').convert({
       'version': 1,
       'marks': [for (final m in marks) m.toJson()],
       if (places.isNotEmpty) 'places': places,
+      if (choices.isNotEmpty) 'choices': choices,
     })}\n';
 
 /// Reads a JSON backup written by [marksAsJson].
@@ -127,7 +136,22 @@ MarksBackup marksFromJson(String source) {
     }
     places[entry.key] = value;
   }
-  return (marks: marks, places: places);
+  final rawChoices = decoded['choices'] ?? const <String, Object?>{};
+  if (rawChoices is! Map<String, Object?>) {
+    throw const FormatException('Backup "choices" must be an object');
+  }
+  final choices = <String, List<Object?>>{};
+  for (final MapEntry(:key, :value) in rawChoices.entries) {
+    bool complete(Object? choice) => switch (choice) {
+      [String _, String _, int _, String _] => true,
+      _ => false,
+    };
+    if (value is! List<Object?> || !value.every(complete)) {
+      throw const FormatException('Each chosen reading needs its place, word, number and marks');
+    }
+    choices[key] = value;
+  }
+  return (marks: marks, places: places, choices: choices);
 }
 
 /// All [marks] as Markdown, text by text, to keep or to work with elsewhere.

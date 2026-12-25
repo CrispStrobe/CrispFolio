@@ -115,8 +115,20 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-    - **FD-13, chosen readings teach** (next): what a reader chose in one text counts when marks are
-      added to another; now only editions and the model do.
+    - **FD-17, rules for older Hebrew** (next): let the rules of Crisp Diacritics speak where the texts
+      are in doubt, in place of the model. Measured with the Leningrad Codex and the Mishnah to learn
+      from, on 6,033 words of Rashi and 6,007 of the Jerusalem Talmud (panels of CrispEmbed,
+      `docs/diacritics.md`), words right:
+
+      | | Rashi | Jerusalem Talmud |
+      |---|---:|---:|
+      | the texts | 75.0 % | 60.7 % |
+      | the texts and the model (now) | 77.7 % | 62.4 % |
+      | the texts and the rules, below 0.9 | 82.7 % | 68.2 % |
+      | the rules alone | 83.4 % | 68.4 % |
+
+      The Bible is no test, as the rules contain it. Open: how sure the rules are, how a reader sees
+      that they spoke, and the download of 2.7 MB under the SIL Open Font License 1.1.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
     - **Done**: canonical `Author → Work → Language → Source/Variant` hierarchy (`work_identity.dart`,
       author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, same-work
