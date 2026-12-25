@@ -4,7 +4,7 @@
   "commit": "82e392f93282ac0c16764129d475db1fe89d284c",
   "works_ts_url": "https://raw.githubusercontent.com/johnhboyer-sys/aristotle-reader/82e392f93282ac0c16764129d475db1fe89d284c/shared/lib/works.ts",
   "checked": "2026-12-25",
-  "note": "Aristotle (and Porphyry's Isagoge) from The Aristotle Reader's deployed corpus, with Greek released CC0 1.0. English translations are the Reader's primary facing translations where worldwide public-domain clearance was verified, or Perseus TEI translations under CC BY-SA 4.0 (Meta, Pol and works whose primary may not be used). Unsuitable primary translations (Cat, Int, APo, DA) are omitted from English; Greek remains. German Project Gutenberg translations (Rolfes, Gudemann) are public domain and split at their printed Bekker marginalia. Rows are per Bekker column; line milestones give canonical Bekker line starts. Only text rows are mirrored, not the Reader's morphology, LSJ, or web app.",
+  "note": "Aristotle (and Porphyry's Isagoge) from The Aristotle Reader's deployed corpus, with Greek released CC0 1.0. English translations are the Reader's primary facing translations where worldwide public-domain clearance was verified, or Perseus TEI translations under CC BY-SA 4.0 (Meta, Pol and works whose primary may not be used). Where a primary translation was not cleared worldwide (Cat, Int, APo, DA), the Reader's column-aligned public-domain secondary translations are used instead: Owen for Cat, Int and APo, Wallace for DA. German Project Gutenberg translations (Rolfes, Gudemann) are public domain and split at their printed Bekker marginalia. Rows are per Bekker column; line milestones give canonical Bekker line starts. Only text rows are mirrored, not the Reader's morphology, LSJ, or web app.",
   "works": [
     {
       "id": "Cat",
@@ -50,6 +50,21 @@
               "segments": 30
             }
           ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Octavius Freire Owen (1816–1873) translation, public domain; column rows from The Aristotle Reader, John H. Boyer",
+          "edition": "E. M. Edghill (Oxford, 1928)",
+          "translator": "Octavius Freire Owen",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/cat/aristotle-reader/eng.json",
+          "rows": 30,
+          "bytes": 75692,
+          "sha256": "c2ab546bfb1a5255d63aa974c0398962b404eb57cce34691ebbf3cece2b5c5ee",
+          "rights_basis": "Octavius Freire Owen died 1873; translation published 1853 (Bohn). Public domain in the US and EU/UK."
         }
       }
     },
@@ -97,6 +112,21 @@
               "segments": 18
             }
           ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Octavius Freire Owen (1816–1873) translation, public domain; column rows from The Aristotle Reader, John H. Boyer",
+          "edition": "E. M. Edghill (Oxford, 1928)",
+          "translator": "Octavius Freire Owen",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/int/aristotle-reader/eng.json",
+          "rows": 18,
+          "bytes": 47897,
+          "sha256": "6d3d0c6471b720aa2efbeaa1e88b917bd770b58a7b441ba8f216af32f7425d29",
+          "rights_basis": "Octavius Freire Owen died 1873; translation published 1853 (Bohn). Public domain in the US and EU/UK."
         }
       }
     },
@@ -550,6 +580,21 @@
               "segments": 23
             }
           ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Edwin Wallace (1848–1884) translation, public domain; column rows from The Aristotle Reader, John H. Boyer",
+          "edition": "J. A. Smith (Oxford, 1931)",
+          "translator": "Edwin Wallace",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/da/aristotle-reader/eng.json",
+          "rows": 68,
+          "bytes": 210726,
+          "sha256": "7e0d4e4d7cf18b62a866cbfed8f8e2baaa390e8a5dfbf4a555a520b7b82990af",
+          "rights_basis": "Edwin Wallace died 1884; translation published 1882 (Cambridge). Public domain in the US and EU/UK."
         }
       }
     },
@@ -1664,6 +1709,21 @@
               "segments": 23
             }
           ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Octavius Freire Owen (1816–1873) translation, public domain; column rows from The Aristotle Reader, John H. Boyer",
+          "edition": "G. R. G. Mure (Oxford, 1928)",
+          "translator": "Octavius Freire Owen",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/apo/aristotle-reader/eng.json",
+          "rows": 60,
+          "bytes": 172147,
+          "sha256": "ca075d33dd28067480d7874704e439f3676da71d5e5486968fe3da82214ecedb",
+          "rights_basis": "Octavius Freire Owen died 1873; translation published 1853 (Bohn). Public domain in the US and EU/UK."
         }
       }
     },

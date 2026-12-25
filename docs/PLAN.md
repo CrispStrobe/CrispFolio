@@ -117,8 +117,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 24. **Aristotle in Greek, English and German**: the `aristotle` collection mirrors 47 Greek works
     from The Aristotle Reader (CC0), 43 English translations (public domain or Perseus CC BY-SA
     4.0), and three German Project Gutenberg translations (Rolfes, Gudemann), aligned per Bekker
-    column with line-milestone annotations. Still open: English for Categories, De
-    Interpretatione, Posterior Analytics and De Anima (only non-worldwide/unsafe primaries or
-    secondary overlays so far), more German translations (IA OCR and further PD editions),
-    paragraph-level English/German projections inside columns, and full Aristotle citation
-    patterns for all works.
+    column with line-milestone annotations. All 47 works have English (the four gaps filled with
+    the Reader's column-aligned public-domain secondaries: Owen for Categories, De
+    Interpretatione and Posterior Analytics; Wallace for De Anima). Still open: more German
+    translations (IA OCR and further PD editions; currently Rolfes's Topik and Erste Analytik
+    and Gudemann's Poetik), paragraph-level English/German projections inside columns, and full
+    Aristotle citation patterns for all works.

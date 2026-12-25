@@ -210,7 +210,7 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.
-const _catalogCommit = '73595c657d613875095a13d81ad03499b149f9ea';
+const _catalogCommit = 'f6bef505cf1e977965a31dbbe545a1c726bb13e1';
 Uri _catalog(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_catalogCommit/$place',
 );
@@ -397,11 +397,12 @@ final List<Collection> collections = [
           'one passage per Bekker column (for example 1094a), with milestone annotations for the '
           'printed Bekker lines (1094a1, 1094a2, …). The synthetic columns of the Athenian '
           'Constitution (chapter 1a, 1b, …) and other non-Bekker works follow the Reader’s scheme.',
-      'English: the Reader’s primary facing translations where worldwide public-domain clearance '
-          'was verified, and Perseus TEI translations under CC BY-SA 4.0 (Metaphysics, Politics, '
-          'and other primary translations that are not public domain worldwide). English rows are '
-          'download-only and omitted from store builds. Categories, De Interpretatione, Posterior '
-          'Analytics and De Anima are Greek-only here for now.',
+      'English: all 47 works have an English facing translation: the Reader’s primary translations '
+          'where worldwide public-domain clearance was verified; Perseus TEI translations under '
+          'CC BY-SA 4.0 for Metaphysics, Politics and other non-public-domain primaries; and the '
+          'Reader’s column-aligned public-domain secondary translations (Owen for Categories, De '
+          'Interpretatione and Posterior Analytics; Wallace for De Anima). English rows are '
+          'download-only and omitted from store builds.',
       'German: Project Gutenberg public-domain translations by Eugen Rolfes (Topik, Erste '
           'Analytik) and Alfred Gudemann (Poetik), split at the printed Bekker marginalia and '
           'aligned to the Greek by Bekker column. These are store-safe.',

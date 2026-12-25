@@ -341,6 +341,27 @@ def extract_site_work(w: dict, data: list[tuple[int, dict, str]]) -> dict:
     return {"grc": merge_rows(greek_rows), "eng": merge_rows(english_rows), "source_books": source_books}
 
 
+def extract_secondary_rows(data: list[tuple[int, dict, str]], key: str, overlay: bool = False) -> list[dict]:
+    """Rows from the Reader's column chunks for a secondary translation/overlay.
+
+    Each segment already carries the pieces of the secondary translation for
+    that Bekker column (sometimes more than one chapter in the same column), so
+    joining them in order gives one aligned row per column without guessing.
+    """
+    rows: list[dict] = []
+    for _book_no, book, _sha in data:
+        for seg in book.get("segments") or []:
+            ref = str(seg.get("column") or "").strip()
+            if not ref:
+                continue
+            arr = (seg.get("overlays") or {}).get(key, []) if overlay else seg.get(key, [])
+            parts = [clean(str(x.get("text") or "")) for x in arr if x.get("text")]
+            text = clean(" ".join(parts))
+            if text:
+                rows.append({"ref": ref, "text": text, "lines": []})
+    return merge_rows(rows)
+
+
 def parse_tei_columns(xml: str) -> list[dict]:
     """Perseus English TEI: one row per Bekker column milestone."""
     root = ET.fromstring(xml)
@@ -604,7 +625,19 @@ PERSEUS_PRIMARY = {
     "Poet": ("034", "fyfe", "W. H. Fyfe", "1932"),
     "Rhet": ("038", "freese", "John Henry Freese", "1926"),
 }
-SKIP_ENGLISH = {"Cat", "Int", "APo", "DA"}
+SKIP_ENGLISH: set[str] = set()
+# When the primary English facing translation is not cleared worldwide, use
+# the Reader's already-column-aligned public-domain secondary/overlay text.
+SECONDARY_ENGLISH = {
+    "Cat": ("owen", True, "Octavius Freire Owen", "1816–1873", "1853",
+            "Octavius Freire Owen died 1873; translation published 1853 (Bohn). Public domain in the US and EU/UK."),
+    "Int": ("owen", True, "Octavius Freire Owen", "1816–1873", "1853",
+            "Octavius Freire Owen died 1873; translation published 1853 (Bohn). Public domain in the US and EU/UK."),
+    "DA": ("ross", False, "Edwin Wallace", "1848–1884", "1882",
+           "Edwin Wallace died 1884; translation published 1882 (Cambridge). Public domain in the US and EU/UK."),
+    "APo": ("third", False, "Octavius Freire Owen", "1816–1873", "1853",
+            "Octavius Freire Owen died 1873; translation published 1853 (Bohn). Public domain in the US and EU/UK."),
+}
 # The Reader's built-in Greek output for these works takes its column refs
 # from a synthetic scheme; all are already covered by the Reader's segments.
 
@@ -709,7 +742,14 @@ def main() -> int:
             primary = w.get("primary_translation") or {}
             tid = primary.get("id") or ""
             translation_label = primary.get("name") or tid
-            if wid in PERSEUS_ENGLISH:
+            if wid in SECONDARY_ENGLISH:
+                skey, is_overlay, person, dates, year, basis = SECONDARY_ENGLISH[wid]
+                rows = extract_secondary_rows(data, skey, overlay=is_overlay)
+                vedition = f"{translation_label}"
+                vcredit = f"{person} ({dates}) translation, public domain; column rows from The Aristotle Reader, John H. Boyer"
+                vlicence = PD_LICENCE
+                translator = person
+            elif wid in PERSEUS_ENGLISH:
                 tlg, pid, person, year = PERSEUS_ENGLISH[wid]
                 rows = p_eng[wid]
                 vedition = f"{person} ({year}); Perseus Digital Library"
@@ -804,8 +844,9 @@ def main() -> int:
             "with Greek released CC0 1.0. English translations are the Reader's primary facing "
             "translations where worldwide public-domain clearance was verified, or Perseus TEI "
             "translations under CC BY-SA 4.0 (Meta, Pol and works whose primary may not be used). "
-            "Unsuitable primary translations (Cat, Int, APo, DA) are omitted from English; Greek "
-            "remains. German Project Gutenberg translations (Rolfes, Gudemann) are public domain "
+            "Where a primary translation was not cleared worldwide (Cat, Int, APo, DA), the "
+            "Reader's column-aligned public-domain secondary translations are used instead: Owen "
+            "for Cat, Int and APo, Wallace for DA. German Project Gutenberg translations (Rolfes, Gudemann) are public domain "
             "and split at their printed Bekker marginalia. Rows are per Bekker column; line "
             "milestones give canonical Bekker line starts. Only text rows are mirrored, not the "
             "Reader's morphology, LSJ, or web app."

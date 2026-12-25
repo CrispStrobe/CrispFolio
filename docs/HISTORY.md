@@ -6,15 +6,18 @@ Completed plan items and lanes, newest first.
 
 - **Aristotle in Greek, English and German**: added the `aristotle` collection and
   `mirror_aristotle.py`: 47 works (including Porphyry's *Isagoge*) from The Aristotle Reader's
-  CC0 line corpus; 43 English facing translations (public domain, or Perseus TEI CC BY-SA 4.0
-  for Metaphysics, Politics, Nicomachean Ethics, Poetics, Rhetoric and other unsafe primaries);
-  and three Project Gutenberg German translations by Rolfes (*Topik*, *Erste Analytik*) and
+  CC0 line corpus; English facing translations for all 47 works (Reader primaries where
+  worldwide PD clearance was verified, Perseus TEI CC BY-SA 4.0 for Metaphysics, Politics and
+  other unsafe primaries, and the Reader's column-aligned public-domain secondaries: Owen for
+  *Categories*, *De Interpretatione* and *Posterior Analytics*, Wallace for *De Anima*); and
+  three Project Gutenberg German translations by Rolfes (*Topik*, *Erste Analytik*) and
   Gudemann (*Poetik*). Rows are aligned per Bekker column with canonical line milestone
   annotations (`1094a1`, …); Greek lines are dehyphenated. Derived JSON and raw PG files are
   mirrored under `authors/<author>/works/<work>/<source>/`; snapshot `tool/aristotle_works.json`;
-  HF commit `73595c6` (1,831 variants, 767.0 MB). Categories, De Interpretatione, Posterior
-  Analytics and De Anima remain Greek-only for now; English packs are download-only, Greek and
-  German store-safe.
+  HF commit `f6bef50` (1,835 variants, 767.5 MB). English packs are download-only; Greek and
+  German are store-safe. Extended Aristotle citation patterns beyond the five original works
+  (Categories, Analytics, Topics, Poetics, Rhetoric, Eudemian/Magna Moralia, natural works and
+  more).
 - **Philosophy translations, lexicon, corpus phrases and licence audit**: added
   `philosophy-translations` (21 Project Gutenberg public-domain translations of Aristotle,
   Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche,
