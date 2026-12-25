@@ -583,6 +583,8 @@ void main() {
       'align': {'text': 'gnt', 'translation': 'gnt-de'},
       'aids': {'text': 'gnt'},
       'check': {'text': 'gnt', 'translation': 'gnt-de'},
+      'phrases': {'text': 'gnt'},
+      'lexicon': {'language': 'grc'},
     };
     final library = MemoryLibrary([
       for (final p in _library.packs) await _library.open(p.id),
@@ -1275,6 +1277,93 @@ void main() {
         expect(sha, matches(RegExp(r'^[0-9a-f]{64}$')), reason: m.id);
       }
     }
+    // Store-safety rules: NC/SA/LGPL-LR models are hidden in store builds; permissive ones pass.
+    expect(allModels.singleWhere((m) => m.id == 'wmt21-x-en').storeSafe, isTrue);
+    expect(allModels.singleWhere((m) => m.id == 'm2m100').storeSafe, isTrue);
+    expect(allModels.singleWhere((m) => m.id == 'words-grc').storeSafe, isTrue);
+    expect(allModels.singleWhere((m) => m.id == 'names-grc').storeSafe, isTrue);
+    expect(allModels.singleWhere((m) => m.id == 'words-grc-classical').storeSafe, isFalse);
+    expect(allModels.singleWhere((m) => m.id == 'words-grc-koine').storeSafe, isFalse);
+    expect(allModels.singleWhere((m) => m.id == 'words-grc-nt').storeSafe, isFalse);
+    expect(allModels.singleWhere((m) => m.id == 'words-fr').storeSafe, isFalse);
+  });
+
+  test('phrases command finds recurrent, comparative, and corpus phrases', () async {
+    final a = Pack.open(
+      importPlain(
+        'In principio erat verbum. In principio creavit Deus. In principio lux.',
+        info('a', 'la', 'plain'),
+      ).pack.build(),
+    );
+    final b = Pack.open(
+      importPlain(
+        'In principio erat lux. Terra autem erat inanis.',
+        info('b', 'la', 'plain'),
+      ).pack.build(),
+    );
+    final lib = MemoryLibrary([a, b]);
+    final phrases = commands.singleWhere((c) => c.name == 'phrases');
+
+    final single = await phrases(lib, {'text': 'a', 'length': 2, 'min_count': 2});
+    final list = (single['phrases'] as List).cast<Map<String, Object?>>();
+    expect(list.first['phrase'], 'In principio');
+    expect(list.first['count'], 3);
+    expect(phrases.show(single), contains('In principio'));
+
+    // Multi-text corpus mode
+    final corpus = await phrases(lib, {'text': 'a,b', 'length': 2, 'min_count': 2});
+    final cList = (corpus['phrases'] as List).cast<Map<String, Object?>>();
+    expect(cList.first['count'], 4);
+
+    // Invalid parameters rejected cleanly
+    await expectLater(() => phrases(lib, {'text': 'a', 'length': 9}), throwsA(isA<UserError>()));
+    await expectLater(
+      () => phrases(lib, {'text': 'a,b', 'against': 'b'}),
+      throwsA(isA<UserError>()),
+    );
+    await expectLater(
+      () => phrases(lib, {'text': 'a', 'sort': 'bogus'}),
+      throwsA(isA<UserError>()),
+    );
+  });
+
+  test('lexicon command aggregates lemmas across analysed texts and filters properly', () async {
+    Pack analysed(String id, List<(String text, String lemma, String pos, String gloss)> tokens) {
+      final b = PackBuilder(info(id, 'grc', 'plain'))..passage('1');
+      for (final (text, lemma, pos, gloss) in tokens) {
+        b.token(text, after: ' ', layers: {'lemma': lemma, 'pos': pos, 'gloss': gloss});
+      }
+      return Pack.open(b.build());
+    }
+
+    final p1 = analysed('p1', const [
+      ('λόγος', 'λόγος', 'NOUN', 'word'),
+      ('λόγον', 'λόγος', 'NOUN', 'word'),
+      ('ἦν', 'εἰμί', 'VERB', 'be'),
+    ]);
+    final p2 = analysed('p2', const [
+      ('λόγου', 'λόγος', 'NOUN', 'word'),
+      ('θεός', 'θεός', 'NOUN', 'god'),
+    ]);
+    final raw = Pack.open(importPlain('ἄνθρωπος', info('raw', 'grc', 'plain')).pack.build());
+    final lib = MemoryLibrary([p1, p2, raw]);
+    final lexicon = commands.singleWhere((c) => c.name == 'lexicon');
+
+    final all = await lexicon(lib, {'language': 'grc'});
+    expect(all['texts'], 2);
+    expect(all['skipped'], 1);
+    final rows = (all['lemmas'] as List).cast<Map<String, Object?>>();
+    expect(rows.first['lemma'], 'λόγος');
+    expect(rows.first['count'], 3);
+    expect(rows.first['works'], 2);
+    expect(rows.first['gloss'], 'word');
+    expect(lexicon.show(all), contains('λόγος'));
+
+    // Filter by POS and diacritic-insensitive query
+    final verbs = await lexicon(lib, {'pos': 'VERB'});
+    expect(((verbs['lemmas'] as List).single as Map)['lemma'], 'εἰμί');
+    final filtered = await lexicon(lib, {'query': 'θεο'});
+    expect(((filtered['lemmas'] as List).single as Map)['lemma'], 'θεός');
   });
 
   test('a model that repeats itself is cut off', () async {

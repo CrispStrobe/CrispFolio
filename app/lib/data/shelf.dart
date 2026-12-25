@@ -456,7 +456,7 @@ class Shelf extends ChangeNotifier
     };
   }
 
-  bool canHold(LocalModel model) => _models.canHold(model);
+  bool canHold(LocalModel model) => (!forStore || model.storeSafe) && _models.canHold(model);
 
   /// Whether models link words with the native library, much faster.
   bool get linksFast => _models.linksFast;

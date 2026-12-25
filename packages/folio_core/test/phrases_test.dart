@@ -96,12 +96,24 @@ void main() {
 
   test('a corpus counts phrases across works and scores against all tokens', () {
     final a = packOf('en', ['the cat sat on the mat', 'the dog saw the cat']);
-    final b = packOf('en', ['the cat sat']);
+    final b = packOf('en', ['the cat sat', 'the mat sat']);
     final corpus = PhraseCorpus([a, b]);
     expect(corpus.packCount, 2);
+    expect(corpus.tokenCount, greaterThan(10));
     final phrases = corpus.phrases(length: 2, minCount: 2);
     expect(phrases.first.phrase, 'the cat');
     expect(phrases.first.count, 3);
+    expect(phrases.first.there, 0);
     expect(phrases.first.score, greaterThan(0));
+
+    // Unified find and PhraseOrder filtering/sorting work on PhraseCorpus too.
+    expect(corpus.phrases(find: 'cat sat', length: 2).single.key, 'cat sat');
+    expect(
+      corpus.phrases(find: 'sat', length: 2, order: PhraseOrder.alphabet).first.key,
+      'cat sat',
+    );
+    expect(corpus.phrases(order: PhraseOrder.length, minCount: 2).first.length, 3);
+    expect(corpus.phrases(order: PhraseOrder.frequency, length: 2).first.count, 3);
+    expect(PhraseCorpus(const []).phrases(), isEmpty);
   });
 }

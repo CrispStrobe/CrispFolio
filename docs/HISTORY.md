@@ -4,6 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **CLI/MCP `phrases` and `lexicon` commands, `Shelf.canHold` store-safety, and 14-column `Work` layout**:
+  added `phrases` (MCP `find_phrases`, single-text, comparative `--against`, and multi-text
+  `PhraseCorpus`) and `lexicon` (MCP `corpus_lexicon`, cross-corpus lemma frequency, work coverage,
+  POS, and diacritic-insensitive filtering) to `folio_tools`; separated `Work.group`/`description`
+  (columns 12–13) from single-book Bible `book`/`numbering` (columns 10–11) so Plato shelves and
+  single-book Bibles coexist cleanly; enforced `LocalModel.storeSafe` inside `Shelf.canHold`;
+  localised `LexiconPage` language dropdown via `trLanguage`; and added unit tests across
+  `folio_core`, `folio_import`, `folio_tools`, and `app`.
 - **Philosophy translations, lexicon, corpus phrases and licence audit**: added
   `philosophy-translations` (21 Project Gutenberg public-domain translations of Aristotle,
   Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche,
