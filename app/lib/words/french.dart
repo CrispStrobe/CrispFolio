@@ -461,6 +461,16 @@ const french = {
   'Similar passages': 'Passages similaires',
   'No other place in your texts of this language shares its uncommon words.':
       'Aucun autre passage de vos textes dans cette langue ne partage ces mots rares.',
+  'Citations': 'Citations',
+  'Cites': 'Cite',
+  'Cited by': 'Cité par',
+  'Scripture': 'Écriture',
+  'Classical': 'Classique',
+  'Scholastic': 'Scolastique',
+  'All': 'Toutes',
+  'Show in this text': 'Voir dans ce texte',
+  'No citations found between this text and the other texts in your library.':
+      'Aucune citation trouvée entre ce texte et les autres textes de votre bibliothèque.',
 
   // A word
   'Hide the sentence': 'Masquer la phrase',

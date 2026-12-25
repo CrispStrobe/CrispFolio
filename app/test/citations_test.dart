@@ -1,0 +1,193 @@
+import 'package:crispfolio/pages/citations_page.dart';
+import 'package:crispfolio/parts/passage_text.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+ImportResult _packFromPassages({
+  required String id,
+  required String title,
+  required String language,
+  required String references,
+  String? author,
+  required List<(String ref, String text)> passages,
+}) {
+  final b = PackBuilder(
+    PackInfo(
+      id: id,
+      title: title,
+      author: author,
+      language: language,
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'test',
+      source: 'test',
+      references: references,
+    ),
+  );
+  final tokenRe = RegExp(r'([^\s.,;:()]+)(\s*[.,;:()]*\s*)');
+  for (final (ref, text) in passages) {
+    b.passage(ref);
+    for (final m in tokenRe.allMatches(text)) {
+      b.token(m[1]!, after: m[2]!);
+    }
+  }
+  return ImportResult(b);
+}
+
+List<ImportResult> _citationLibrary() => [
+  _packFromPassages(
+    id: 'vulgate',
+    title: 'Vulgate',
+    language: 'la',
+    references: 'bible',
+    passages: const [
+      ('ROM.5.12', 'Propterea sicut per unum hominem peccatum in hunc mundum intravit.'),
+      ('ROM.5.13', 'Usque ad legem enim peccatum erat in mundo.'),
+    ],
+  ),
+  _packFromPassages(
+    id: 'aristotle-metaph',
+    title: 'Metaphysica',
+    author: 'Aristotle',
+    language: 'la',
+    references: 'plain',
+    passages: const [('4.2', 'Ens autem dicitur multipliciter sed ad unum principium.')],
+  ),
+  _packFromPassages(
+    id: 'aquinas-st',
+    title: 'Summa Theologiae',
+    author: 'Thomas Aquinas',
+    language: 'la',
+    references: 'plain',
+    passages: const [
+      ('1.1.1', 'Ut dicit Apostolus Rom. 5, 12 et Philosophus Arist. Metaph. IV 2 et Gen. 99, 1.'),
+    ],
+  ),
+];
+
+void main() {
+  testWidgets('verified inline citations are underlined and jump to target passage on tap', (
+    tester,
+  ) async {
+    final shelf = await shelfWith(_citationLibrary());
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Summa Theologiae'));
+    await tester.pumpAndSettle();
+
+    // Verified citations (Rom. 5, 12 and Arist. Metaph. IV 2) are underlined;
+    // unresolvable Gen. 99, 1 stays plain.
+    final richText = tester.widget<RichText>(
+      find.descendant(of: find.byType(PassageText).first, matching: find.byType(RichText)),
+    );
+    final underlined = <String>[];
+    richText.text.visitChildren((span) {
+      if (span is TextSpan &&
+          span.text != null &&
+          span.style?.decoration == TextDecoration.underline) {
+        underlined.add(span.text!);
+      }
+      return true;
+    });
+    expect(underlined.join(' '), contains('Rom. 5, 12'));
+    expect(underlined.join(' '), contains('Arist. Metaph. IV 2'));
+    expect(underlined.join(' '), isNot(contains('Gen. 99, 1')));
+
+    // Tapping a normal word still opens WordDetails rather than navigating away.
+    await tester.tapOnText(
+      find.textRange.ofSubstring(
+        'Apostolus',
+        descendentOf: find.descendant(
+          of: find.byType(PassageText).first,
+          matching: find.byType(RichText),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Summa Theologiae'), findsOneWidget);
+
+    // Tapping the inline Scripture citation opens the Vulgate at Romans 5:12.
+    await tester.tapOnText(
+      find.textRange.ofSubstring(
+        'Rom. 5, 12',
+        descendentOf: find.descendant(
+          of: find.byType(PassageText).first,
+          matching: find.byType(RichText),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Vulgate'), findsOneWidget);
+    expect(
+      find.textContaining('Propterea sicut per unum hominem', findRichText: true),
+      findsOneWidget,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('passage details show outgoing Citations and incoming Cited by backlinks', (
+    tester,
+  ) async {
+    final shelf = await shelfWith(_citationLibrary());
+    await show(tester, shelf, desktop);
+
+    // Outgoing citations in Aquinas passage details.
+    await tester.tap(find.text('Summa Theologiae'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel('Details of 1.1.1'));
+    await tester.pumpAndSettle();
+    expect(find.text('Citations'), findsAtLeastNWidgets(1));
+    expect(find.text('Romans 5:12 · Vulgate'), findsOneWidget);
+    expect(find.text('4.2 · Metaphysica'), findsOneWidget);
+    expect(find.textContaining('Propterea sicut'), findsOneWidget);
+
+    // Tapping a citation tile opens the cited passage.
+    await tester.tap(find.text('Romans 5:12 · Vulgate'));
+    await tester.pumpAndSettle();
+    expect(find.text('Vulgate'), findsOneWidget);
+
+    // Incoming "Cited by" backlink on Vulgate Romans 5:12.
+    await tester.tap(find.bySemanticsLabel('Details of Romans 5:12'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cited by'), findsOneWidget);
+    expect(find.text('1.1.1 · Summa Theologiae'), findsOneWidget);
+    expect(find.textContaining('Ut dicit Apostolus'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('CitationsPage explorer filters by direction, kind, and work', (tester) async {
+    final shelf = await shelfWith(_citationLibrary());
+    await show(tester, shelf, desktop);
+
+    // Open CitationsPage from ReaderBar on Aquinas.
+    await tester.tap(find.text('Summa Theologiae'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Citations'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CitationsPage), findsOneWidget);
+    expect(find.text('Cites (2)'), findsOneWidget);
+    expect(find.text('Cited by (0)'), findsOneWidget);
+    expect(find.text('Romans 5:12 · Vulgate'), findsOneWidget);
+    expect(find.text('4.2 · Metaphysica'), findsOneWidget);
+
+    // Filter to Classical only.
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Classical'));
+    await tester.pumpAndSettle();
+    expect(find.text('4.2 · Metaphysica'), findsOneWidget);
+    expect(find.text('Romans 5:12 · Vulgate'), findsNothing);
+
+    // Open target from explorer -> opens Metaphysica.
+    await tester.tap(find.text('4.2 · Metaphysica'));
+    await tester.pumpAndSettle();
+    expect(find.text('Metaphysica'), findsOneWidget);
+
+    // Opening Citations on Metaphysica defaults to Cited by (1).
+    await tester.tap(find.text('Citations'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cited by (1)'), findsOneWidget);
+    expect(find.text('1.1.1 · Summa Theologiae'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}

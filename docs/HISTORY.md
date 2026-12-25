@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **CIT-2, Citation links and explorer in the app**: added app-level citation resolution,
+  `Expando`-cached whole-pack graph index, and preview snippets (`app/lib/parts/citations.dart`);
+  rendered verified inline citations in `PassageText` with category-coloured underlines (Scripture,
+  Classical, Scholastic) and direct tap-to-open navigation to the cited passage while keeping word
+  taps and text selection intact; added passage-level **Citations** and **Cited by** backlink
+  sections with excerpts in `PassageDetails` (`app/lib/parts/details/citations.dart`); added the
+  whole-text `CitationsPage` explorer (`app/lib/pages/citations_page.dart`) reachable from
+  `ReaderBar` with Cites/Cited-by toggle, category and work filters, and jump-to-passage actions;
+  added German and French translations and widget tests in `app/test/citations_test.dart`.
 - **COL-1, General two-witness word collation**: added pure-Dart anchor-based two-witness word
   collation (`collateWitnesses`, `CollationReport`, `CollationFlag`, `CollationKind`) in
   `packages/folio_core/lib/src/collate.dart` using two-stage exact + historical `spellingKey`

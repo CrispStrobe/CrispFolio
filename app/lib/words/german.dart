@@ -460,6 +460,15 @@ const german = {
   'Similar passages': 'Ähnliche Stellen',
   'No other place in your texts of this language shares its uncommon words.':
       'Keine andere Stelle in Ihren Texten dieser Sprache hat dieselben seltenen Wörter.',
+  'Citations': 'Zitate',
+  'Cites': 'Zitiert',
+  'Cited by': 'Zitiert von',
+  'Scripture': 'Bibel',
+  'Classical': 'Antike',
+  'Scholastic': 'Scholastik',
+  'All': 'Alle',
+  'Show in this text': 'In diesem Text zeigen',
+  'No citations found between this text and the other texts in your library.': 'Zwischen diesem Text und den anderen Texten in Ihrer Bibliothek wurden keine Zitate gefunden.',
 
   // A word
   'Hide the sentence': 'Satz ausblenden',

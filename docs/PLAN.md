@@ -75,7 +75,3 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       `HTR-02` + `HTR-04`): support `Medusa0.2Line-4B`, medieval TrOCR, and optional
       `--redo=doubtful` / LLM-backed expansion as a separate provenance-tagged layer linked to the
       diplomatic text.
-24. **Editorial QA, citations and collation** (inspired by Vetera Novis / Exscriptor; one lane at a
-    time, each a branch of its own):
-    - **CIT-2, Citation links and explorer in the app** (claimed): clickable inline citations and
-      "cited by" panel in the Flutter reader.

@@ -15,6 +15,8 @@ class _Row extends StatefulWidget {
     required this.active,
     required this.onWord,
     required this.onPassage,
+    this.citations = const [],
+    this.onCitation,
   });
 
   final Map<int, BuildContext> rows;
@@ -28,6 +30,8 @@ class _Row extends StatefulWidget {
   final bool active;
   final void Function(Pack pack, int token) onWord;
   final VoidCallback onPassage;
+  final List<ResolvedCitation> citations;
+  final void Function(ResolvedCitation citation)? onCitation;
 
   @override
   State<_Row> createState() => _RowState();
@@ -159,7 +163,9 @@ class _RowState extends State<_Row> {
       counterparts: _counterparts(pack),
       points: shelf.showPoints,
       caseEndings: shelf.showCaseEndings,
+      citations: identical(pack, widget.pack) ? widget.citations : const [],
       onWord: (token) => widget.onWord(pack, token),
+      onCitation: identical(pack, widget.pack) ? widget.onCitation : null,
     );
   }
 

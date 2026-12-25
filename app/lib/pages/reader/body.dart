@@ -27,6 +27,9 @@ class _ReaderState extends State<_Reader> {
   late List<FolioPage> _folios = folioPagesOf(widget.pack);
   bool? _showScan;
   final _folioImages = <String, Uint8List>{};
+  final _citationsCache = <int, List<ResolvedCitation>>{};
+  final _citationsPending = <int>{};
+  String _citationsLibraryKey = '';
 
   /// Something was added to the words of the text. Places stay the same.
   @override
@@ -35,6 +38,8 @@ class _ReaderState extends State<_Reader> {
     _controller?.updatePack(widget.pack);
     if (identical(old.pack, widget.pack)) return;
     _folios = folioPagesOf(widget.pack);
+    _citationsCache.clear();
+    _citationsPending.clear();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _updates.value++;
     });
@@ -554,6 +559,13 @@ class _ReaderState extends State<_Reader> {
               onStatistics: () =>
                   Navigator.of(context)
                       .push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
+              onCitations: hasCitationPeers(shelf, _info)
+                  ? () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => CitationsPage(pack: _pack, onJump: _jump),
+                      ),
+                    )
+                  : null,
             ),
             body: () {
               final scanOpen = _folios.isNotEmpty && (_showScan ?? _wide);
@@ -644,6 +656,34 @@ class _ReaderState extends State<_Reader> {
     ),
   );
 
+  List<ResolvedCitation> _citationsFor(int passage) {
+    final shelf = _shelf;
+    if (shelf == null || !hasCitationPeers(shelf, _info)) return const [];
+    final libKey = [for (final p in shelf.packs) p.id].join('\x00');
+    if (libKey != _citationsLibraryKey) {
+      _citationsLibraryKey = libKey;
+      _citationsCache.clear();
+      _citationsPending.clear();
+    }
+    final cached = _citationsCache[passage];
+    if (cached != null) return cached;
+    final pack = _pack;
+    if (findCitations(pack.passageText(passage)).isEmpty) {
+      return _citationsCache[passage] = const [];
+    }
+    if (_citationsPending.add(passage)) {
+      unawaited(
+        resolvePassageCitations(shelf, pack, passage).then((resolved) {
+          _citationsPending.remove(passage);
+          if (!mounted || !identical(_pack, pack) || _citationsLibraryKey != libKey) return;
+          _citationsCache[passage] = resolved;
+          if (resolved.isNotEmpty) setState(() {});
+        }),
+      );
+    }
+    return const [];
+  }
+
   Widget _row(int passage, ReadingView view, (Pack, Set<int>)? counterparts) {
     final controller = _controller!;
     final detail = controller.detail;
@@ -658,6 +698,8 @@ class _ReaderState extends State<_Reader> {
       selected: detail?.word,
       counterparts: counterparts,
       active: detail?.passage == passage && detail?.word == null,
+      citations: _citationsFor(passage),
+      onCitation: (c) => unawaited(openReader(context, c.targetPackId, ref: c.targetRef)),
       onWord: (pack, token) => _show(Detail.word(pack, token)),
       onPassage: () => _show(Detail.passage(_pack, passage)),
     );
