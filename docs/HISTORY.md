@@ -12,6 +12,11 @@ Completed plan items and lanes, newest first.
   stay as they were. The correction itself (`Misreadings`) now also finds frequent mistakes with letters that
   never stand together (`flnis`, `inflnitum`), and no longer makes `Siehe` of a misread `Liebe`.
   `folio_tools/tool/corrected.dart` makes such packs.
+- **Correction of misread words, measured and improved**: `correction_benchmark.dart` compares corrected scans
+  with proofread texts of the same works. In seven volumes 80 to 90 % of the words were right before and
+  90 to 96 % are now; of the corrections 97 to 99 % are right (Boethius: 90 %). The comparison showed which
+  letters were still missing, such as `8` for `s`, `c` for `g` and `ii` for `n`, and for Gothic type `b` for `d`
+  and `m` for `w`: in a German volume of 1896, 25,400 of 102,900 words are corrected now, 8,000 before.
 - **DID-05 · Latin hexameter scansion layer (`scansion.dart`)**: added `parseManualHexameter`,
   `scanLatinHexameter`, `attachScansionLayer`, and `scansionOf` storing quantities, elisions,
   feet, caesurae, and explicit unresolved diagnostics as a separate non-destructive `scansion`
