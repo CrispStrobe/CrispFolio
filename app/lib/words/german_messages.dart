@@ -431,6 +431,10 @@ const germanMessages = {
       'Die Sicherung ist beschädigt: Jedes Lesezeichen muss ein JSON-Objekt sein',
   'Bookmark is missing required text fields':
       'Die Sicherung ist beschädigt: Einem Lesezeichen fehlen Angaben',
+  'Backup "choices" must be an object':
+      'Die Sicherung ist beschädigt: „choices“ muss ein Objekt sein',
+  'Each chosen reading needs its place, word, number and marks':
+      'Die Sicherung ist beschädigt: Einer gewählten Lesung fehlen Angaben',
   'Each reading place must be a string':
       'Die Sicherung ist beschädigt: Jede Lesestelle muss ein Text sein',
 

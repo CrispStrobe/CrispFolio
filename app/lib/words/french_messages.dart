@@ -427,6 +427,9 @@ const frenchMessages = {
       'Sauvegarde endommagée : chaque signet doit être un objet JSON',
   'Bookmark is missing required text fields':
       'Sauvegarde endommagée : des champs manquent à un signet',
+  'Backup "choices" must be an object': 'Sauvegarde endommagée : « choices » doit être un objet',
+  'Each chosen reading needs its place, word, number and marks':
+      'Sauvegarde endommagée : des champs manquent à une lecture choisie',
   'Each reading place must be a string':
       'Sauvegarde endommagée : chaque repère de lecture doit être un texte',
 
