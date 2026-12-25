@@ -43,10 +43,16 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    incomplete works remain on the site only. Edition Deutscher Idealismus adds
    `idealism-edition` (305 CC BY 4.0 TEI volumes, 306 MB). The HF dataset now
    uses the author/work/source/variant layout under `authors/` with `catalog/`
-   tables; source-first paths were removed. Next: add held-back items once their
-   rights are settled, extract BKV’s large Summa versions, clean OCR texts
-   before prebuilt packs, and build our own vocabulary/definition/context/
-   borrowing/style tools rather than importing the Idealism tools data.
+   tables; source-first paths were removed. For diacritics testing, added
+   `byzantine-nt` (27 unaccented CC0/PD Robinson–Pierpont Byzantine Greek NT
+   books) and `ben-yehuda` (715 unpointed public-domain Hebrew works, audited
+   per work). The crisp-diacritics fonts render both, but tests found pitch,
+   breathing and lexical errors on Byzantine Greek (worse without punctuation),
+   ~32% conflicting vocalizations on modern/literary Hebrew, and acronym/loanword
+   failures — see `CrispStrobe/crisp-diacritics/PLAN.md`. Next: add held-back
+   items once their rights are settled, extract BKV’s large Summa versions, clean
+   OCR texts before prebuilt packs, and build our own vocabulary/definition/
+   context/borrowing/style tools rather than importing the Idealism tools data.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
 18. **LOGION**: ask for the licence of the weights behind greCy's transformers.
 19. **Greek corpora** (sizes checked December 2026):

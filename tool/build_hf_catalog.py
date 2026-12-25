@@ -246,6 +246,82 @@ def main() -> int:
             "source_url": w["source_url"],
         })
 
+    # 4. Robinson-Pierpont Byzantine Greek New Testament (unaccented).
+    byz = json.load(open(os.path.join(ROOT, "tool", "byztxt_works.json"), encoding="utf-8"))
+    for w in byz["works"]:
+        aid, wid, sid, vid = w["author_id"], w["work_id"], w["source_id"], w["variant_id"]
+        path = w["file"]
+        size, sha = c.file_info(path)
+        c.add_author(aid, w["author"])
+        c.add_work(aid, wid, w["title"])
+        c.add_source(aid, wid, sid, {
+            "title": byz["edition"],
+            "publisher": byz.get("publisher"),
+            "year": byz.get("year"),
+            "editor": "Maurice A. Robinson, William G. Pierpont",
+            "licence": w["licence"],
+            "credit": w["credit"],
+            "url": w["source_url"],
+            "notes": byz.get("note", ""),
+            "quality": "tei",
+            "original_title": w.get("original_title", ""),
+            "order": w.get("order"),
+        })
+        c.add_variant(aid, wid, sid, vid, {
+            "path": path, "language": w["language"], "format": "xml",
+            "licence": w["licence"], "credit": w["credit"],
+            "bytes": size, "sha256": sha, "quality": "tei",
+            "notes": "Unaccented, unaspirated Robinson-Pierpont Byzantine Greek TEI.",
+            "source_url": w["source_url"],
+        })
+
+    # 5. Project Ben-Yehuda unpointed public-domain Hebrew works.
+    pby = json.load(open(os.path.join(ROOT, "tool", "ben_yehuda_works.json"), encoding="utf-8"))
+    pby_authors = pby["authors"]
+    pby_commit = pby["pby_commit"]
+    pby_credit = pby["credit"]
+    for w in pby["works"]:
+        aid, wid = w["author_id"], w["work_id"]
+        sid, vid = "project-ben-yehuda", "he-plain"
+        path = f"authors/{aid}/works/{wid}/{sid}/{vid}.txt"
+        size, sha = c.file_info(path)
+        am = pby_authors[aid]
+        c.add_author(aid, am.get("name") or aid)
+        for co in w.get("coauthors", []):
+            cm = pby_authors.get(co.get("id", ""), {})
+            c.add_author(co["id"], cm.get("name") or co.get("name") or co["id"])
+        c.add_work(aid, wid, w["title"])
+        rel = "txt_stripped/" + w["pby_path"].lstrip("/") + ".txt"
+        source_url = f"https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/{pby_commit}/{rel}"
+        c.add_source(aid, wid, sid, {
+            "title": "Project Ben-Yehuda public-domain dump (unpointed)",
+            "publisher": "Project Ben-Yehuda",
+            "year": w.get("source_edition_year"),
+            "licence": "LicenseRef-Public-Domain",
+            "credit": pby_credit,
+            "url": source_url,
+            "notes": w.get("source_edition") or "",
+            "quality": "plain-transcription",
+            "genre": w.get("genre"),
+            "pby_id": w.get("pby_id"),
+            "pby_path": w.get("pby_path"),
+            "creator_deaths": w.get("creator_deaths", []),
+            "coauthors": w.get("coauthors", []),
+            "translators": w.get("translators", []),
+            "source_edition": w.get("source_edition"),
+            "source_edition_year": w.get("source_edition_year"),
+            "wikidata": am.get("wikidata"),
+            "death_year_source": am.get("death_year_source"),
+        })
+        c.add_variant(aid, wid, sid, vid, {
+            "path": path, "language": "he", "format": "txt",
+            "licence": "LicenseRef-Public-Domain", "credit": pby_credit,
+            "bytes": size, "sha256": sha, "quality": "plain-transcription",
+            "notes": "Unpointed (txt_stripped) Project Ben-Yehuda text; public domain in Israel and the US; "
+                     "all creators died by 1955 and the source edition is dated 1856–1930.",
+            "source_url": source_url,
+        })
+
     c.write()
 
     # Snapshot copies for auditability.
@@ -255,6 +331,8 @@ def main() -> int:
         (os.path.join(ROOT, "tool", "hf_clearance.json"), "clearance.json"),
         (os.path.join(ROOT, "tool", "vetera_novis_works.json"), "vetera_novis_works.json"),
         (os.path.join(ROOT, "tool", "idealism_works.json"), "idealism_works.json"),
+        (os.path.join(ROOT, "tool", "byztxt_works.json"), "byztxt_works.json"),
+        (os.path.join(ROOT, "tool", "ben_yehuda_works.json"), "ben_yehuda_works.json"),
     ):
         shutil.copyfile(src, os.path.join(audit, name))
 
@@ -272,12 +350,14 @@ language:
 - en
 - enm
 - es
+- he
 tags:
 - medieval
 - scholasticism
 - classics
 - public-domain
 - cc-by-4.0
+- cc0
 ---
 
 # CrispFolio source texts
@@ -323,6 +403,17 @@ tables under `catalog/` are the same data split by level.
   Schiller. Public-domain texts; transcription, markup and TEI by Giuliano
   Infantino under CC BY 4.0. Snapshot: `audit/idealism_works.json`. Their tools
   data are deliberately not mirrored; we will build our own analyses.
+- **Robinson–Pierpont Byzantine Greek New Testament (unaccented):**
+  {len(byz['works'])} unaccented, unaspirated Greek TEI books (RP2018 with 2023
+  adjustments), public domain / CC0 1.0, from
+  [byztxt/byzantine-majority-text](https://github.com/byztxt/byzantine-majority-text).
+  Snapshot: `audit/byztxt_works.json`.
+- **Project Ben-Yehuda (unpointed Hebrew):** {len(pby['works'])} public-domain
+  Hebrew works from [benyehuda.org](https://benyehuda.org), unpointed
+  (`txt_stripped`) and mirrored in full. Selection and per-work audit in
+  `audit/ben_yehuda_works.json`: public domain in Israel and the US (all
+  authors/translators died by 1955; source editions 1856–1930). Credit:
+  Project Ben-Yehuda volunteers, https://benyehuda.org.
 
 Total: **{len(c.variants)} files**, **{total_bytes / 1e6:.1f} MB**.
 

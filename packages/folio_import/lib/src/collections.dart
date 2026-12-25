@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
 
+import 'ben_yehuda.dart';
 import 'catalogue.dart';
 import 'conllu.dart';
 import 'diorisis.dart';
@@ -180,6 +181,20 @@ Future<ImportResult> _idealismEdition(PackInfo info, Work work, Loader fetch) as
   ),
   info,
   cited: true,
+);
+
+Future<ImportResult> _byztxt(PackInfo info, Work work, Loader fetch) async => importTei(
+  await fetch(
+    Uri.parse('https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}'),
+  ),
+  info,
+);
+
+Future<ImportResult> _benYehuda(PackInfo info, Work work, Loader fetch) async => importBenYehuda(
+  await fetch(
+    Uri.parse('https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}'),
+  ),
+  info,
 );
 
 Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async => importTei(
@@ -701,6 +716,36 @@ final List<Collection> collections = [
       'Only the TEI volumes are mirrored; the site’s analysis tools are not included.',
     ],
     build: _idealismEdition,
+  ),
+  Collection(
+    id: 'byzantine-nt',
+    title: 'Byzantine Greek New Testament (unaccented)',
+    about:
+        'The Robinson–Pierpont Byzantine Textform in unaccented, unaspirated Greek: all 27 books',
+    licence: 'CC0-1.0',
+    credit:
+        'Maurice A. Robinson and William G. Pierpont, The New Testament in the Original Greek: '
+        'Byzantine Textform (RP2018 with 2023 adjustments), public domain / CC0 1.0',
+    source: 'https://github.com/byztxt/byzantine-majority-text',
+    notes: const [
+      'Unaccented and unaspirated Greek TEI of the Byzantine Textform (RP2018 with 2023 adjustments).',
+      'Each book is one unaccented text from the byztxt repository; the font test reads these without accents.',
+    ],
+    build: _byztxt,
+  ),
+  Collection(
+    id: 'ben-yehuda',
+    title: 'Project Ben-Yehuda: unpointed Hebrew',
+    about: '715 public-domain Hebrew works from Project Ben-Yehuda, unpointed and without niqqud',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Project Ben-Yehuda volunteers, https://benyehuda.org',
+    source: 'https://github.com/projectbenyehuda/public_domain_dump',
+    notes: const [
+      'Unpointed (txt_stripped) texts from the Project Ben-Yehuda public-domain dump.',
+      'All authors and translators died by 1955; source editions are dated 1856–1930; public domain in Israel and the US.',
+      'No niqqud is present: read with the auto-diacritic font or add marks later.',
+    ],
+    build: _benYehuda,
   ),
   Collection(
     id: 'scta',

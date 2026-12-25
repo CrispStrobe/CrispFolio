@@ -68,6 +68,8 @@ are listed in `tool/works_without_text.txt` and left out.
 | `vetera-novis` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/vetera-novis/works`) | 241 | Public domain, CC0 1.0 or CC BY 4.0 per work | Complete works from [Vetera Novis](https://veteranovis.org) whose source and transcription components are only PD/CC0/CC BY: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and others. Original language only; translations stay on veteranovis.org. Per-work licence and attribution are in the TEI header and `manifest.jsonl`; mirrored 2026-12-25. API exports have no CORS, so the app reads the mirrored TEI |
 | `vetera-novis-sa` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/vetera-novis/works`) | 80 | CC BY-SA 4.0 | Complete works with CC BY-SA source/transcription components, mostly Greek (Plato, Aristotle, Plotinus and others). Downloadable only; omitted from store builds |
 | `idealism-edition` | Edition Deutscher Idealismus, ten author sites (`idealismedition.com`), mirrored TEI from `cstr/crispfolio-sources/authors` | 305 volumes | CC BY 4.0 (transcription/markup/TEI); public-domain texts | Fichte (11), Schelling (14), Hegel (16), Jacobi (8), Reinhold (6), Maimon (7), Schulze (3), Herder (32), Goethe (143), Schiller (65). 305 DTABf TEI files, 306 MB; all downloadable individually from the edition sites. Attribution: Giuliano Infantino, respective edition and version, CC BY 4.0. Tools data not mirrored |
+| `byzantine-nt` | [`byztxt/byzantine-majority-text`](https://github.com/byztxt/byzantine-majority-text) at commit `ec71074459e13b7ef9c3831fcc804d5e364f2dfc`, `editions/rp2018-2023/tei/unaccented/` | 27 books | Public domain / CC0 1.0 | Robinson–Pierpont *The New Testament in the Original Greek: Byzantine Textform* (RP2018 with 2023 adjustments), unaccented and unaspirated Greek TEI; 3.7 MB. Mirrored under `authors/new-testament/works/<book>/byztxt-rp2018-2023/grc-unaccented-tei.xml`; snapshot `tool/byztxt_works.json`; mirror script `tool/mirror_byztxt.py` |
+| `ben-yehuda` | Project Ben-Yehuda `public_domain_dump` at commit `5e4277fead7b565f32cc4b352abd3565023a77d8`, with HeOCR/htext per-entry rights index at `dfd22d675b41a2f69730606c99980ed32d5d830b` | 715 works | Public domain | Unpointed (`txt_stripped`) Hebrew works public domain in Israel and the US: every author/translator has a recorded death year ≤1955, every source edition is dated 1856–1930, and PBY's dump licence is public domain. Mirrored under `authors/<author>/works/<pby-id>/project-ben-yehuda/he-plain.txt`; snapshot `tool/ben_yehuda_works.json`; mirror script `tool/mirror_ben_yehuda.py`. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 
 ## Word-aligned translations
 
@@ -142,6 +144,17 @@ API has no CORS headers and its robots file disallows `/api`, so the app uses th
 GitHub repository `julioalonzom/vetera-novis-diplomatic` (CC BY 4.0) has page-by-page diplomatic
 Latin for 24 works only; `julioalonzom` on Hugging Face has the CC BY 4.0 `lector-bench` OCR
 benchmark and Lector/Interpres models, not a full Vetera Novis corpus dataset.
+
+### Unvocalized Greek and Hebrew
+
+For testing live auto-diacritics, two unvocalized collections were added on 2026-12-25:
+`byzantine-nt` (27 unaccented, unaspirated Robinson–Pierpont Byzantine Greek NT books, CC0
+1.0/public domain, 3.7 MB) and `ben-yehuda` (715 unpointed Project Ben-Yehuda public-domain
+Hebrew works, 22.8 MB). Both are mirrored in `cstr/crispfolio-sources` under the catalog
+hierarchy and are store-safe. The PBY selection was audited per work from the HeOCR/htext
+rights index and its creator death-year table; see `tool/ben_yehuda_works.json` and
+`tool/byztxt_works.json`. Tests of the crisp-diacritics fonts on these corpora and the
+problems found are recorded in `CrispStrobe/crisp-diacritics/PLAN.md`.
 
 ### Catalog layout
 

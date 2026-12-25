@@ -2,6 +2,7 @@
 library;
 
 export 'src/acai.dart';
+export 'src/ben_yehuda.dart';
 export 'src/biblical.dart';
 export 'src/beta_code.dart';
 export 'src/catalogue.dart';

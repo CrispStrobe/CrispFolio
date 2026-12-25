@@ -241,4 +241,35 @@ void main() {
     expect(entry.licence.id, 'CC-BY-4.0');
     expect(entry.licence.storeSafe, isTrue);
   });
+  test('unvocalized Byzantine Greek and Project Ben-Yehuda collections', () async {
+    final greek = await worksOf(named('byzantine-nt'));
+    expect(greek, hasLength(27));
+    expect(greek.every((w) => w.language == 'grc'), isTrue);
+    expect(greek.every((w) => w.licence == 'CC0-1.0'), isTrue);
+    expect(greek.any((w) => w.id == 'byzantine-nt.matthew'), isTrue);
+    final gEntry = named('byzantine-nt').entry(greek.first).info();
+    expect(gEntry.licence.storeSafe, isTrue);
+
+    final hebrew = await worksOf(named('ben-yehuda'));
+    expect(hebrew, hasLength(715));
+    expect(hebrew.every((w) => w.language == 'he'), isTrue);
+    expect(hebrew.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    final hEntry = named('ben-yehuda').entry(hebrew.first).info();
+    expect(hEntry.licence.storeSafe, isTrue);
+
+    final plain = importBenYehuda(
+      'כותרת\n\t\n\n1\n\nשלום עולם\n\nשורה שנייה',
+      PackInfo(
+        id: 'pby-test',
+        title: 'Test',
+        language: 'he',
+        licence: Licence.parse('LicenseRef-Public-Domain'),
+        attribution: 'Test',
+        source: 'Test',
+      ),
+    );
+    final pack = Pack.open(plain.pack.build());
+    expect(refsOf(pack), ['1', '2']);
+    expect(pack.passageText(0), 'שלום עולם');
+  });
 }

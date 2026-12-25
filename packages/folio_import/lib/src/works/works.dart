@@ -1,6 +1,8 @@
 // Made by tool/generate_works.py. Do not change by hand.
 
+import 'ben_yehuda.g.dart' deferred as ben_yehuda;
 import 'bonaventure.g.dart' deferred as bonaventure;
+import 'byzantine_nt.g.dart' deferred as byzantine_nt;
 import 'coptic.g.dart' deferred as coptic;
 import 'csel.g.dart' deferred as csel;
 import 'dfhg.g.dart' deferred as dfhg;
@@ -69,6 +71,12 @@ Future<String> rowsOf(String collection) async {
     case 'idealism-edition':
       await idealism_edition.loadLibrary();
       return idealism_edition.rows;
+    case 'byzantine-nt':
+      await byzantine_nt.loadLibrary();
+      return byzantine_nt.rows;
+    case 'ben-yehuda':
+      await ben_yehuda.loadLibrary();
+      return ben_yehuda.rows;
     case 'editions':
       await editions.loadLibrary();
       return editions.rows;
