@@ -22,7 +22,8 @@
       "manifest_sha256": "4600207f4333245dc77836e0aa46b9cb310094f23ce0ce1a545d34d8d96844e1",
       "metadata_rights": "https://creativecommons.org/publicdomain/zero/1.0/",
       "metadata_rights_evidence": "https://www.digitale-sammlungen.de/de/details/bsb00106067",
-      "manifest_evidence": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00106067/manifest"
+      "manifest_evidence": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00106067/manifest",
+      "opening_scan": 7
     },
     {
       "id": "bsb00038569",
@@ -81,7 +82,7 @@
       "provider": "mdz",
       "manifest": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00140532/manifest",
       "credit": "Bayerische Staatsbibliothek",
-      "note": "14th century; catalogue places commentary at f. 13. Author, end folio and edition status need research; high-priority anonymous candidate.",
+      "note": "14th century. Working range ff. 13r–77r (scans 28–158). Fol. 77v is blank. The Psalms commentary begins at f. 78r. Attribution and edition status remain open.",
       "editorial_status": "unknown",
       "status": "cleared",
       "checked": "2026-12-25",
@@ -91,7 +92,9 @@
       "manifest_sha256": "c59f176b4da58bae894a7d465f15e501a73e80b706aaf0d3ab457ddfcd5b8fd2",
       "metadata_rights": "https://creativecommons.org/publicdomain/zero/1.0/",
       "metadata_rights_evidence": "https://www.digitale-sammlungen.de/de/details/bsb00140532",
-      "manifest_evidence": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00140532/manifest"
+      "manifest_evidence": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00140532/manifest",
+      "opening_scan": 28,
+      "last_text_scan": 158
     },
     {
       "id": "bsb00033085",
@@ -672,6 +675,27 @@
       "canvases": 2,
       "manifest_sha256": "2783188c86ace7d99d2b750169d59e84a92dbf08f36cc049b9537c82d92325b5",
       "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-r4bb/manifest.json"
+    },
+    {
+      "id": "cus-96",
+      "author": "Albert the Great",
+      "title": "Commentaries on Pseudo-Dionysius",
+      "shelfmark": "Cod. Cus. 96",
+      "group": "Cusanus sources",
+      "kind": "manuscript",
+      "source": "https://cusanus.de/handschriften/",
+      "provider": "cusanus-stift",
+      "manifest": "",
+      "credit": "St. Nikolaus-Hospital, Bernkastel-Kues",
+      "note": "Compare the marginal note at f. 105rb on De divinis nominibus. Facsimile rights remain unverified.",
+      "editorial_status": "unknown",
+      "status": "pending",
+      "checked": "2026-12-25",
+      "relation": {
+        "target": "Nicholas of Cusa",
+        "note": "Manuscript in his library. The 1651 printing is a later comparison text.",
+        "evidence": "https://www.cambridge.org/core/books/christian-platonism/northern-renaissance-platonism-from-nicholas-of-cusa-to-jacob-bohme/0FDC185E980B3A762F33447093B6D6E6"
+      }
     }
   ]
 }
