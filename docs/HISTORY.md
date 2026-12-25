@@ -4,6 +4,23 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Citations and witnesses reviewed**: a tap on a passage opened every text of the library, up to 30
+  seconds on the thread that draws. Now `canBeCited` tells from author and title which texts can be
+  meant, they are opened one after the other, and the work is done in slices. Verses are mapped
+  between ways of counting (Ps 50 of a Latin author is Ps 51), parts of the Summa and of *Contra
+  Gentiles* are found, and Plato and Aristotle by the pages of Stephanus and Bekker. Witnesses are
+  compared chapter by chapter; the page offers texts in the same language, shows how far it is, and
+  says if two texts are not the same work. German quotation marks (`»…«`) are known.
+- **Manuscripts reviewed**: Münster names verses in two ways (`B02K1V1`, `Mark.1.1`); both are read.
+  ALTO and PAGE lines are counted per column, and PAGE tables and nested regions are kept. `folio
+  transcribe` finds finished pages by their image, not by their place in the selection. `folio
+  expand`: `--folios` takes ranges as `folio transcribe` does and keeps the other folios; another
+  model, mode or corrected source expands again, with the right credit; `--id` never overwrites
+  another text; rules also find letters whose marks are written apart.
+- **SCTA and credits**: words with variant readings keep the reading of the edition, and words go on
+  over the end of a line. Three SCTA files hold no text and are left out (210 works). Credits name
+  the site a text comes from; the volumes of Migne's Patrologia Graeca from the Internet Archive are
+  marked as Latin, since their text recognition knew no Greek.
 - **Vetera Novis divided as it is cited**: 235 of the 321 works had passages of more than 1,000
   words, up to 42,387; all of Plato's *Apology* was one. `importVeteraNovis` makes a passage of each
   verse and each page of Stephanus (`2.4`, `17a`) and otherwise of each paragraph, and finds places in
