@@ -56,21 +56,19 @@ class Misreadings {
       for (final letter in word.codeUnits) {
         letters.update(letter, (c) => c + n, ifAbsent: () => n);
       }
-      for (var end = 3; end <= word.length; end++) {
-        _threes.add(word.substring(end - 3, end));
-      }
+      _threes.addAll(_threesOf(word));
       most += word.length * n;
     });
     letters.forEach((letter, n) {
       if (n * 100000 >= most) _letters.add(letter);
     });
     int sum(Map<String, int> counts) => counts.values.fold(0, (a, b) => a + b);
-    final size = sum(_reference), share = sum(_text) / math.max(1, size);
+    final size = _size = sum(_reference), share = _share = sum(_text) / math.max(1, size);
     // Such a word can be a misprint there, too, as `hoe` for `hoc`, if the text has it
     // time and again.
     _reference.forEach((word, n) {
       final here = _text[word] ?? 0;
-      if (n * 1000000 <= size && here >= 5 && here > 20 * n * share) _doubtful.add(word);
+      if (n * 100000 <= size && here >= 5 && here > 20 * n * share) _doubtful.add(word);
     });
     // A word that the text has fifty times as often as others is another one there:
     // `weils` is a word, but hardly one that a dialogue has at every turn.
@@ -127,6 +125,12 @@ class Misreadings {
 
   final Map<String, int> _reference, _text;
 
+  /// How many words the reference texts have.
+  late final int _size;
+
+  /// How many words the text has for each of the reference texts.
+  late final double _share;
+
   /// Words that the reference texts have, but perhaps by mistake.
   final _doubtful = <String>{};
 
@@ -150,16 +154,21 @@ class Misreadings {
   final _chance = <_Change, double>{};
   final _known = <String, String?>{};
 
+  /// In how many words each change was found.
+  final _words = <_Change, int>{};
+
   /// How often the text should have its most frequent word.
   late final double _most;
 
   /// Learns how often each letter is misread, from words that each stand for some others.
   void _learn(Iterable<(String, int)> words) {
     final seen = <_Change, double>{};
+    _words.clear();
     for (final (word, others) in words) {
       final best = _best(word);
       if (best == null || best.lead < 4) continue;
       for (final change in best.changes) {
+        _words.update(change, (n) => n + others, ifAbsent: () => others);
         seen.update(
           change,
           (v) => v + _text[word]! * others,
@@ -243,11 +252,14 @@ class Misreadings {
 
   /// Whether [word] has three letters one after the other that no word of the reference
   /// texts has, as `fln` in `flnis`. Then it is misread even if the text has it often.
-  bool _isUnheard(String word) {
-    for (var end = 3; end <= word.length; end++) {
-      if (!_threes.contains(word.substring(end - 3, end))) return true;
+  bool _isUnheard(String word) => !_threesOf(word).every(_threes.contains);
+
+  /// Beginning and end count as letters, too: no word begins with `lr`.
+  static Iterable<String> _threesOf(String word) sync* {
+    final whole = ' $word ';
+    for (var end = 3; end <= whole.length; end++) {
+      yield whole.substring(end - 3, end);
     }
-    return false;
   }
 
   /// How often the text should have the printed word misread as [word].
@@ -262,6 +274,9 @@ class Misreadings {
   String? _accepted(String word, _Best? best) {
     if (best == null) return null;
     if (_reference[word] case final n?) {
+      if (n * 1000000 > _size) {
+        return _mostly(best) && !_isDelicate(best) || _fillsGap(word, best) ? best.word : null;
+      }
       if (best.expected < 1 || (_reference[best.word] ?? 0) < 500 * n) return null;
     }
     final sure = _isStrange(word);
@@ -269,19 +284,44 @@ class Misreadings {
     if (!sure && !_reference.containsKey(best.word) && _text[best.word]! < 4 * (_text[word] ?? 0)) {
       return null;
     }
-    if (!sure &&
-        best.expected < 1 &&
-        best.changes.any((c) => _delicate.contains('${c.read}:${c.printed}'))) {
+    if (!sure && best.expected < 1 && _isDelicate(best)) {
       return null;
     }
+    if (_fillsGap(word, best)) return best.word;
     // Of two letters one is only taken for misread if it often is.
-    final short = sure || best.chance > .2 && best.lead >= 20;
+    final short = sure || _mostly(best);
     return best.word.length >= (short ? 2 : 3) &&
             best.lead >= (sure ? 3 : 8) &&
             // Letters that are misread more often than not leave few of the words as printed.
             (best.chance > .2 || best.expected >= _least(word) * math.max(1, _text[word] ?? 0))
         ? best.word
         : null;
+  }
+
+  bool _isDelicate(_Best best) =>
+      best.changes.any((c) => _delicate.contains('${c.read}:${c.printed}'));
+
+  /// Whether the letters are misread so often that even a short word is one.
+  bool _mostly(_Best best) =>
+      best.chance > .2 && best.lead >= 20 || best.chance > .5 && best.lead >= 10;
+
+  /// Whether [word] stands where [best] is missing. If a text has `hoe` 800 times, and
+  /// `hoc` less often than others do by as many, then `hoe` is no spelling of its own.
+  bool _fillsGap(String word, _Best best) {
+    // That fewer texts do not have a word says little.
+    if (_size < 1000000 || best.changes.length > 1) return false;
+    final change = best.changes.single;
+    if (best.lead < (word.length > 2 ? 8 : 20) || _isDelicate(best)) {
+      return false;
+    }
+    final others = _reference[best.word] ?? 0, usual = others * _share;
+    final here = _text[word] ?? 0;
+    return others >= 200 * math.max(1, _reference[word] ?? 0) &&
+        here <= usual &&
+        here <= 8 * best.expected &&
+        // The same letters have to be misread in many other words, too: `sieh` is no `sich`.
+        (_words[change] ?? 0) >= 12 &&
+        here + (_text[best.word] ?? 0) <= 2 * usual;
   }
 
   /// The word that is printed where the text has [word], or null if that is not
@@ -310,7 +350,9 @@ String Function(String word) _spelledAsIn(Map<String, int> words) {
     ].fold(0, (a, b) => a + b);
   }
 
-  final joined = having('æ') > having('ae');
+  // Some programs do not know `æ` and read `quz` and `hzc`.
+  final joined =
+      having('æ') > having('ae') || having(r'^(qu|su|h)[zx]c?$') > having(r'^(quae|suae|haec)$');
   final oneU = having('^v[bcdfglmnprstxz]') > having('^u[bcdfglmnprstxz]');
   final oneI = having('(^|[aeou])i[aeou]') > 5 * having('j');
   final initial = RegExp('^[uU]'), within = RegExp('(?<=.)v');
