@@ -73,7 +73,12 @@ class _CrossReferencesState extends State<_CrossReferences> {
                 p.name,
                 if (info != null && info.id != widget.pack.info.id) info.shownTitle,
               ].join(' · '),
-              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary),
+              // Without a Bible that has it, there is nothing to open.
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: info == null
+                    ? theme.colorScheme.onSurfaceVariant
+                    : theme.colorScheme.primary,
+              ),
             ),
             if (info != null)
               Text(
