@@ -246,12 +246,15 @@ final List<Command> _studyCommands = [
       Param('word', 'Headword or Strong number', required: true),
       Param('dictionary', 'Only this dictionary'),
       Param('language', 'Only dictionaries of this language, such as la or grc'),
+      Param('places', 'Also list the places that the articles cite: yes or no', fallback: 'no'),
     ],
     _define,
     (r) => [
       for (final e in _list(r, 'entries'))
         '${e['headword']} (${e['dictionary']}, ${e['ref']})${e['gloss'] == null ? '' : ': ${e['gloss']}'}\n'
-            '${e['text']}\n[${e['licence']}] ${e['attribution']}\n',
+            '${e['text']}\n'
+            '${e['places'] is List && (e['places'] as List).isNotEmpty ? 'Places: ${_cited(e)}\n' : ''}'
+            '[${e['licence']}] ${e['attribution']}\n',
       if (_list(r, 'entries').isEmpty) 'Not found',
     ].join('\n').trimRight(),
   ),

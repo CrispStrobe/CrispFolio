@@ -1,9 +1,11 @@
+import 'package:flutter/gestures.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'cited_place.dart';
 import 'common.dart';
 
 /// Runs one of the commands that the command line and assistants use too.
@@ -35,13 +37,62 @@ class _Entry extends StatefulWidget {
 class _EntryState extends State<_Entry> {
   bool _open = false;
 
+  /// One for each place that the article cites.
+  late final _taps = [
+    for (final p in _places)
+      TapGestureRecognizer()
+        ..onTap = () => showCitedPlace(
+          context,
+          work: p['work'] as String,
+          ref: p['ref'] as String,
+          printed: _text.substring(p['start'] as int, p['end'] as int),
+          language: ShelfScope.of(context).packs
+              .firstWhere((d) => d.id == widget.entry['dictionary'])
+              .language,
+        ),
+  ];
+
+  String get _text => widget.entry['text'] as String;
+  List<Json> get _places => (widget.entry['places'] as List? ?? const []).cast();
+
+  @override
+  void dispose() {
+    for (final t in _taps) {
+      t.dispose();
+    }
+    super.dispose();
+  }
+
+  /// The text up to [end], with links to the places that it cites.
+  TextSpan _linked(int end, TextStyle style) {
+    final color = Theme.of(context).colorScheme.primary;
+    final spans = <TextSpan>[];
+    var at = 0;
+    for (final (i, p) in _places.indexed) {
+      final from = p['start'] as int, to = p['end'] as int;
+      if (to > end) break;
+      spans
+        ..add(TextSpan(text: _text.substring(at, from)))
+        ..add(
+          TextSpan(
+            text: _text.substring(from, to),
+            style: TextStyle(color: color),
+            recognizer: _taps[i],
+          ),
+        );
+      at = to;
+    }
+    spans.add(TextSpan(text: '${_text.substring(at, end)}${end < _text.length ? ' …' : ''}'));
+    return TextSpan(style: style, children: spans);
+  }
+
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
     final e = widget.entry;
     final id = e['dictionary'] as String;
     final info = shelf.packs.firstWhere((p) => p.id == id);
-    final text = e['text'] as String;
+    final text = _text;
     final long = text.length > 420;
     final style = readingStyle(context, 'en', shelf.textSize * 0.88);
     return Padding(
@@ -64,10 +115,7 @@ class _EntryState extends State<_Entry> {
               ),
             ),
           const SizedBox(height: 6),
-          SelectableText(
-            long && !_open ? '${text.substring(0, _cut(text, 380))} …' : text,
-            style: style,
-          ),
+          SelectableText.rich(_linked(long && !_open ? _cut(text, 380) : text.length, style)),
           if (long)
             TextButton(
               onPressed: () => setState(() => _open = !_open),

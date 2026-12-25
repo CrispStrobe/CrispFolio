@@ -80,4 +80,60 @@ void main() {
     // It has an article of its own.
     expect(_article(p, 'quom').trim(), 'quom, v. 2. cum');
   });
+
+  test('a line has the places that it cites', () {
+    List<(String, String, String)> cited(Pack p) {
+      final text = p.layer('text')!, places = p.layer(placesLayer)!;
+      return [
+        for (var t = 0; t < p.tokenCount; t++)
+          for (final c in readPlaces(places.value(t)))
+            (text.value(t).substring(c.start, c.end), c.work, c.ref),
+      ];
+    }
+
+    String bibl(String address, String printed) => '<bibl n="urn:cts:$address">$printed</bibl>';
+    final greek = _import(
+      'grc',
+      '<entryFree key="a"><orth lang="greek">a</orth>, <sense n="A" level="1"><tr>x</tr>, '
+          '${bibl('greekLit:tlg0012.tlg001.perseus-grc1:24:80', '\n<author>Il.</author> 24.80 ')} , '
+          '${bibl('greekLit:tlg0012.tlg001:83', '83')}; ${bibl('greekLit:tlg0527.tlg035:18:15', 'LXX Wi. 18.15')}, '
+          '${bibl('greekLit:tlg0527.tlg027:39(40).2', 'Ps. 39(40).2')}, '
+          '<bibl>Eust.</bibl> ${bibl('latinLit:phi0978.phi001:10:133', 'Plin. HN 10.133')}</sense></entryFree>',
+    );
+    expect(
+      greek.text(1, greek.tokenCount),
+      'α, x, Il. 24.80, 83; LXX Wi. 18.15, Ps. 39(40).2, Eust. Plin. HN 10.133',
+    );
+    expect(cited(greek), [
+      ('Il. 24.80', 'tlg0012.tlg001', '24.80'),
+      ('83', 'tlg0012.tlg001', '24.83'),
+      ('LXX Wi. 18.15', 'tlg0527.tlg033', '18.15'),
+      ('Ps. 39(40).2', 'tlg0527.tlg027', '39.2'),
+      ('Plin. HN 10.133', 'phi0978.phi001', '10.§133'),
+    ]);
+    final latin = _import(
+      'la',
+      '<entryFree n="2" key="b"><orth>b</orth>, <sense n="I" level="1">x '
+          '${bibl('latinLit:phi0474.phi049:4:14:33', 'Cic. Tusc. 4, 14, 33')}; '
+          '${bibl('latinLit:phi0474.phi049:4:14', 'id. Tusc. 4, 14')}; '
+          '${bibl('latinLit:phi0474.phi049:4:15', 'id. Tusc. 4, 15')}; '
+          '${bibl('latinLit:phi0474.phi002:Rosc:29:80', 'id. Rosc. Am. 29, 80')}; '
+          '${bibl('latinLit:phi0474.phi056:2:18:3', 'id. Fam. 2, 18, 3')}; '
+          '${bibl('latinLit:phi0119.phi003:2:2:43', 'Plaut. Aul. 2, 2, 43')}; '
+          '${bibl('latinLit:phi0119.phi003:prol', 'id. ib. prol. 7')}; '
+          '${bibl('greekLit:tlg0031.tlg026:9:16', 'Vulg. Jud. 9, 16')}; '
+          '${bibl('greekLit:tlg0527.tlg030:20:11', 'id. Eccl. 20, 11')}; '
+          '${bibl('latinLit:phi0978.phi001:5:9', 'Plin. 5, 9')}</sense></entryFree>',
+    );
+    expect(cited(latin), [
+      ('Cic. Tusc. 4, 14, 33', 'phi0474.phi049', '4.(14).33'),
+      ('id. Tusc. 4, 14', 'phi0474.phi049', '4.(14).33'),
+      ('id. Rosc. Am. 29, 80', 'phi0474.phi002', '(29).80'),
+      ('id. Fam. 2, 18, 3', 'phi0474.phi056', '2.18.3'),
+      ('Plaut. Aul. 2, 2, 43', 'phi0119.phi003', '2.2.#43'),
+      ('id. ib. prol. 7', 'phi0119.phi003', '7'),
+      ('Vulg. Jud. 9, 16', 'tlg0527.tlg009', '9.16'),
+      ('id. Eccl. 20, 11', 'tlg0527.tlg034', '20.11'),
+    ]);
+  });
 }

@@ -1,0 +1,87 @@
+import 'package:crispfolio/pages/lookup_page.dart';
+import 'package:crispfolio/pages/reader_page.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+ImportResult _dictionary() =>
+    (PerseusLexicon(info('lsj', 'grc', 'lexicon'))..add('''
+<entryFree key="mh=nis"><orth lang="greek">mh=nis</orth>, <sense n="A" level="1"><tr>wrath</tr>,
+<bibl n="urn:cts:greekLit:tlg0012.tlg001:1:1">Il. 1.1</bibl>,
+<bibl n="urn:cts:greekLit:tlg0012.tlg001:9:9">9.9</bibl>;
+<bibl n="urn:cts:greekLit:tlg0016.tlg001:7:134">Hdt. 7.134</bibl>;
+<bibl n="urn:cts:greekLit:tlg4083.tlg001:1:2">Eust. 1.2</bibl></sense></entryFree>'''))
+        .finish();
+
+ImportResult _text(String line, PackInfo info) => ImportResult(
+  PackBuilder(info)
+    ..passage('1.1')
+    ..token(line),
+);
+
+void main() {
+  for (final size in [phone, desktop]) {
+    testWidgets('a place in a dictionary opens the text ($size)', (tester) async {
+      final shelf = await shelfWith([
+        _dictionary(),
+        _text('μῆνιν ἄειδε θεά', info('tlg0012.tlg001.perseus-grc2', 'grc', 'plain')),
+        _text('Sing, goddess, the wrath', info('tlg0012.tlg001.x-eng1', 'en', 'plain')),
+      ]);
+      await show(tester, shelf, size);
+      tester
+          .state<NavigatorState>(find.byType(Navigator).first)
+          .push(MaterialPageRoute<void>(builder: (_) => const LookupPage()))
+          .ignore();
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.descendant(of: find.byType(LookupPage), matching: find.byType(TextField)),
+        'μηνις',
+      );
+      await tester.tap(find.byTooltip('Look up'));
+      await tester.pumpAndSettle();
+
+      Future<void> tapPlace(String printed) async {
+        // The article can be selected, so it is drawn like a field.
+        final article = tester
+            .stateList<EditableTextState>(find.byType(EditableText))
+            .firstWhere((e) => e.textEditingValue.text.contains(printed));
+        final at = article.textEditingValue.text.indexOf(printed);
+        final caret = article.renderEditable.getLocalRectForCaret(TextPosition(offset: at + 1));
+        await tester.tapAt(article.renderEditable.localToGlobal(caret.center));
+        await tester.pumpAndSettle();
+      }
+
+      Future<void> close() async {
+        await tester.tapAt(const Offset(10, 10));
+        await tester.pumpAndSettle();
+      }
+
+      await tapPlace('Il. 1.1');
+      expect(find.text('μῆνιν ἄειδε θεά'), findsOneWidget);
+      expect(find.text('Sing, goddess, the wrath'), findsOneWidget);
+      await close();
+
+      await tapPlace('9.9');
+      expect(find.text('The editions in your library do not have this place.'), findsOneWidget);
+      await close();
+
+      // What the library lacks can be had at once.
+      await tapPlace('Hdt. 7.134');
+      expect(find.text('This work is not in your library yet.'), findsOneWidget);
+      expect(find.byIcon(Icons.download), findsWidgets);
+      await close();
+
+      await tapPlace('Eust. 1.2');
+      expect(find.text('This work is not among the texts that CrispFolio offers.'), findsOneWidget);
+      await close();
+
+      await tapPlace('Il. 1.1');
+      await tester.tap(find.text('Read on').first);
+      await tester.pumpAndSettle();
+      expect(find.byType(ReaderPage), findsOneWidget);
+    });
+  }
+}

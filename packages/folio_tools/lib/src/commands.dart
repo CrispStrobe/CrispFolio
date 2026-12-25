@@ -166,6 +166,10 @@ final List<Command> commands = [..._textCommands, ..._studyCommands];
 
 List<Json> _list(Json j, String key) => ((j[key] as List<Object?>?) ?? const []).cast<Json>();
 
+/// The places that a dictionary article cites, one after the other.
+String _cited(Json entry) =>
+    [for (final p in _list(entry, 'places')) '${p['work']}:${p['ref']}'].join(' ');
+
 Json _source(PackInfo info) => {
   'id': info.id,
   'title': info.title,

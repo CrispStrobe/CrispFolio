@@ -380,7 +380,8 @@ Names in Latin, German, English and French come from the pipelines that analyse 
 - **LSJ and Lewis and Short:** the complete dictionaries of Perseus (`PerseusDL/lexica`, TEI P4) are
   **CC BY-SA 4.0**, attribution to the Perseus Digital Library with a link required; `lsj-full` and
   `lewis-short` are made of them and left out of store builds. In the Greek file some words have a
-  capital Χ by mistake (about 5 % of those with this letter); we keep them as they are. The `lsj` entry is
+  capital Χ by mistake (about 5 % of those with this letter); we keep them as they are. The addresses of
+  cited places come from the same files. The `lsj` entry is
   STEPBible's *TFLSJ* selection of full articles for biblical headwords, **CC BY 4.0**, and is
   store-safe. Perseids' `lsj-js` code is MIT, but its vendored LSJ JSON comes from an Archive.org
   upload whose own rights statement is not enough to treat the text as cleared; use Perseus's

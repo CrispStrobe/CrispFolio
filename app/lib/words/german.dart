@@ -720,4 +720,10 @@ const german = {
   '{0} texts have no dictionary forms': '{0} Texte ohne Grundformen',
   '1 text': '1 Text',
   '{0} texts': '{0} Texte',
+  'Read on': 'Weiterlesen',
+  'The editions in your library do not have this place.':
+      'Die Ausgaben in Ihrer Bibliothek haben diese Stelle nicht.',
+  'This work is not among the texts that CrispFolio offers.':
+      'Dieses Werk gehört nicht zu den Texten, die CrispFolio anbietet.',
+  'This work is not in your library yet.': 'Dieses Werk ist noch nicht in Ihrer Bibliothek.',
 };

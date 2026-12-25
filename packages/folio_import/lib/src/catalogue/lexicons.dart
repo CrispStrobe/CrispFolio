@@ -68,7 +68,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     'TFLSJ  0-5624 - Translators Formatted full LSJ Bible lexicon - STEPBible.org CC BY.txt',
   ),
   _perseusLexicon(
-    26,
+    31,
     'lsj-full',
     'Greek-English Lexicon (Liddell, Scott, Jones), complete',
     'Ninth edition, 1940: 116,000 words with their places, from Homer to late antiquity',
@@ -77,7 +77,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
         'Jones with the assistance of Roderick McKenzie, Oxford 1940',
   ),
   _perseusLexicon(
-    17,
+    20,
     'lewis-short',
     'A Latin Dictionary (Lewis and Short)',
     'Edition of 1879: 51,000 words with their places, from the beginnings to the Church Fathers',
@@ -352,7 +352,7 @@ CatalogueEntry _perseusLexicon(
 );
 
 const _perseusPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cbc5dcab790416c183e3d07c29fd1677b983c168/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b50996a73ef3451db3fa59fe619ed6ab05d25beb/packs';
 
 CatalogueEntry _wiktionary(
   int megabytes,

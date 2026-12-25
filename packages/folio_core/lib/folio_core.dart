@@ -5,6 +5,7 @@ export 'src/align.dart';
 export 'src/align_texts.dart';
 export 'src/aligned.dart';
 export 'src/citations.dart';
+export 'src/cited_places.dart';
 export 'src/collate.dart';
 export 'src/edition.dart';
 export 'src/fold.dart';

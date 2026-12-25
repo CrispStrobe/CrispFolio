@@ -3,19 +3,22 @@ import 'package:xml/xml.dart';
 import 'package:xml/xml_events.dart';
 
 import 'beta_code.dart';
+import 'perseus_places.dart';
 import 'report.dart';
 
 /// Reads the great dictionaries of the Perseus Digital Library, Liddell-Scott-Jones
 /// and Lewis and Short: one article for each word, one line for each meaning.
 ///
 /// The headword has the first translations as its `gloss`, because long articles
-/// begin with forms. Other spellings that an article names lead to it.
+/// begin with forms. Other spellings that an article names lead to it. The places
+/// that a line cites are in the layer [placesLayer].
 class PerseusLexicon {
   PerseusLexicon(PackInfo info) : result = ImportResult(PackBuilder(info));
 
   final ImportResult result;
   final _heads = <String>{};
   final _others = <(String, String)>[];
+  final _places = PerseusPlaces();
 
   String get _language => result.pack.info.language;
 
@@ -24,6 +27,7 @@ class PerseusLexicon {
 
   /// Adds the articles of one of the files.
   void add(String source) {
+    _places.learn(source);
     for (final m in _entry.allMatches(source)) {
       final Iterable<XmlEvent> events;
       try {
@@ -39,7 +43,7 @@ class PerseusLexicon {
   /// Adds the other spellings, when all articles are there.
   ImportResult finish() {
     for (final (spelling, headword) in _others) {
-      if (_heads.add(fold(spelling, _language))) _write(spelling, ['→ $headword'], '');
+      if (_heads.add(fold(spelling, _language))) _write(spelling, [('→ $headword', const [])], '');
     }
     return result;
   }
@@ -56,6 +60,11 @@ class PerseusLexicon {
     final open = <(String, bool)>[];
     final said = StringBuffer();
     var hidden = 0;
+    // The number and the address of the citation that is open, and its text.
+    (int, String)? cited;
+    final printed = StringBuffer();
+    final places = <(String, String)?>[];
+    _places.begin();
     // Translations of the word stand before the places, those of the places after.
     var isExplained = false;
     for (final event in events) {
@@ -64,6 +73,12 @@ class PerseusLexicon {
         if (_hidden.contains(name) && !event.isSelfClosing) hidden++;
         if (event.isSelfClosing) continue;
         if (name == 'cit' || name == 'bibl') isExplained = true;
+        if (name == 'bibl' && hidden == 0) {
+          senses.last.text.write('$_opens${places.length}$_named');
+          cited = (places.length, _attribute(event, 'n') ?? '');
+          printed.clear();
+          places.add(null);
+        }
         if (name == 'etym' && !_isBeta) senses.last.text.write('[');
         if (name == 'sense') {
           isExplained = false;
@@ -88,6 +103,11 @@ class PerseusLexicon {
         if (_hidden.contains(name)) hidden--;
         final text = _line('$said');
         if (name == 'orth') spellings.add(text);
+        if (cited case (final number, final address) when name == 'bibl' && hidden == 0) {
+          places[number] = _places.place(address, _line('$printed'));
+          senses.last.text.write(_closes);
+          cited = null;
+        }
         if (name == 'etym' && !_isBeta) senses.last.text.write(']');
         if (_translation(name) && hidden == 0 && (_isBeta || senses.length > 1)) {
           (isExplained ? others : translations).add((senses.length - 1, text));
@@ -98,12 +118,17 @@ class PerseusLexicon {
         final text = open.isNotEmpty && open.last.$2 ? _greek(raw) : raw;
         senses.last.text.write(text);
         said.write(text);
+        if (cited != null) printed.write(text);
       }
     }
     final number = _isBeta ? null : _attribute(first, 'n');
-    final lines = _lines(senses);
+    final lines = [for (final l in _lines(senses)) _cited(l, places)];
     if (lines.isEmpty) return result.warn('article without a text left out');
-    if (number != null) lines.first = '$number. ${lines.first}';
+    if (number != null) {
+      final (text, found) = lines.first;
+      final before = '$number. ';
+      lines.first = (before + text, [for (final p in found) _moved(p, before.length)]);
+    }
     _heads.add(fold(headword, _language));
     final gloss = _gloss(senses, translations);
     _write(headword, lines, gloss.isEmpty ? _gloss(senses, others) : gloss);
@@ -112,7 +137,7 @@ class PerseusLexicon {
     }
   }
 
-  void _write(String headword, List<String> lines, String gloss) {
+  void _write(String headword, List<(String, List<CitedPlace>)> lines, String gloss) {
     final pack = result.pack..passage(headword.replaceAll(' ', '_'));
     pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': headword}));
     pack.token(
@@ -120,8 +145,8 @@ class PerseusLexicon {
       after: '\n',
       layers: {'lemma': headword, if (gloss.isNotEmpty) 'gloss': gloss},
     );
-    for (final l in lines) {
-      pack.token(l, after: '\n');
+    for (final (text, places) in lines) {
+      pack.token(text, after: '\n', layers: {placesLayer: writePlaces(places)});
     }
   }
 
@@ -188,8 +213,37 @@ String _entities(String text) =>
 String withoutLengths(String text) =>
     compose(String.fromCharCodes(decompose(text).where((r) => r != 0x304 && r != 0x306)));
 
+/// Stand around a citation until its line is complete: before and after its
+/// number, and at its end.
+const _opens = '\uE000', _named = '\uE001', _closes = '\uE002';
+final _citation = RegExp('$_opens(\\d+)$_named([^$_opens$_closes]*)$_closes');
+
+/// [line] without the signs around its citations, and those with a known place.
+(String, List<CitedPlace>) _cited(String line, List<(String, String)?> places) {
+  final text = StringBuffer(), found = <CitedPlace>[];
+  var at = 0;
+  for (final m in _citation.allMatches(line)) {
+    text.write(line.substring(at, m.start));
+    final start = text.length;
+    text.write(m[2]);
+    if (places[int.parse(m[1]!)] case (final work, final ref) when m[2]!.isNotEmpty) {
+      found.add((start: start, end: text.length, work: work, ref: ref));
+    }
+    at = m.end;
+  }
+  text.write(line.substring(at));
+  return ('$text'.replaceAll(RegExp('$_opens\\d+$_named|$_closes'), ''), found);
+}
+
+CitedPlace _moved(CitedPlace p, int by) =>
+    (start: p.start + by, end: p.end + by, work: p.work, ref: p.ref);
+
 String _line(String text) => text
     .replaceAll(RegExp(r'\s+'), ' ')
+    // Spaces do not belong to a citation.
+    .replaceAllMapped(RegExp('($_opens\\d+$_named) '), (m) => ' ${m[1]}')
+    .replaceAll(' $_closes', '$_closes ')
+    .replaceAll(RegExp(' +'), ' ')
     // The files have line breaks around their elements.
     .replaceAll(RegExp(r' (?=[,;:)\]](?!\w))|(?<!\.) (?=\.(?! ?[.\d]))'), '')
     .replaceAllMapped(RegExp(r' ([,;:])(?=\p{L})', unicode: true), (m) => '${m[1]} ')

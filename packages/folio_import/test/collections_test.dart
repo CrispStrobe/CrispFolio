@@ -568,4 +568,25 @@ void main() {
     expect(refsOf(song).where((r) => !r.contains('head')), ['SNG.1.1', 'SNG.1.2']);
     expect(song.passageText(song.find('SNG.1.1').single), 'Sponsa. Osculetur me.');
   });
+
+  test('the works that dictionaries cite can be downloaded', () async {
+    Future<List<String>> ids(String work, [String language = 'grc']) async => [
+      for (final e in await editionsOf(work, language)) e.info().id,
+    ];
+    final iliad = await ids('tlg0012.tlg001');
+    expect(iliad.first, 'tlg0012.tlg001.perseus-grc2');
+    expect(iliad, contains('glaux.0012-001'));
+    // Aristotle is cited by lines, which this edition has.
+    expect((await ids('tlg0086.tlg025')).first, 'tlg0086.tlg025.reader-grc');
+    // Translations come after all editions.
+    final republic = await ids('tlg0059.tlg030');
+    expect(republic.last, contains('eng'));
+    expect(republic.indexWhere((i) => i.contains('eng')), greaterThan(1));
+    expect(await ids('phi0690.phi003', 'la'), contains('phi0690.phi003.perseus-lat2'));
+    expect(await ids('phi1348.phi011', 'la'), contains('phi1348.abo011.perseus-lat2'));
+    expect(await ids('tlg0031.tlg004'), ['sblgnt']);
+    expect(await ids('tlg0527.tlg001'), ['lxx-swete']);
+    expect(await ids('tlg0031.tlg004', 'la'), ['vulgata']);
+    expect(await ids('tlg4083.tlg001'), isEmpty);
+  });
 }

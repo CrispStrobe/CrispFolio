@@ -718,4 +718,10 @@ const french = {
   '{0} texts have no dictionary forms': '{0} textes sans formes de dictionnaire',
   '1 text': '1 texte',
   '{0} texts': '{0} textes',
+  'Read on': 'Lire la suite',
+  'The editions in your library do not have this place.':
+      'Les éditions de votre bibliothèque n’ont pas ce passage.',
+  'This work is not among the texts that CrispFolio offers.':
+      'Cette œuvre ne fait pas partie des textes proposés par CrispFolio.',
+  'This work is not in your library yet.': 'Cette œuvre n’est pas encore dans votre bibliothèque.',
 };
