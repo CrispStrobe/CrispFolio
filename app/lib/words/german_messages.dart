@@ -442,6 +442,10 @@ const germanMessages = {
   'Aristotle row needs ref and text': 'Aristoteles-Zeile braucht Abschnitt und Text',
   'Philosophy in translation': 'Philosophie in Übersetzung',
   'Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche': 'Gemeinfreie Übersetzungen Platons ins Deutsche von Schleiermacher sowie von Aristoteles, Epiktet, Mark Aurel, Seneca, Lukrez, Descartes, Spinoza, Kant, Hume und Nietzsche',
+  'Unsupported contribution licence "{0}". Choose one of: {1}.':
+      'Die Lizenz „{0}“ geht für Beiträge nicht. Möglich sind: {1}.',
+  'Author and work are required for a contribution.': 'Ein Beitrag braucht Autor und Werk.',
+  'Contributor credit is required.': 'Die Angabe, von wem der Beitrag stammt, fehlt.',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

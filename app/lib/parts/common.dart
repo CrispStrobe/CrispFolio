@@ -178,3 +178,18 @@ class ChoiceMenu<T> extends StatelessWidget {
     );
   }
 }
+
+/// A button in the bar of a page: with its name where there is room, and only
+/// its sign on a phone.
+class BarAction extends StatelessWidget {
+  const BarAction({super.key, required this.icon, required this.label, this.onPressed});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.sizeOf(context).width < 600
+      ? IconButton(tooltip: label, icon: Icon(icon), onPressed: onPressed)
+      : TextButton.icon(onPressed: onPressed, icon: Icon(icon, size: 18), label: Text(label));
+}

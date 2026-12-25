@@ -439,6 +439,11 @@ const frenchMessages = {
   'Aristotle row needs ref and text': 'La ligne d’Aristote a besoin d’une référence et d’un texte',
   'Philosophy in translation': 'La philosophie en traduction',
   'Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche': 'Traductions du domaine public de Platon en allemand par Schleiermacher, et d’Aristote, Épictète, Marc Aurèle, Sénèque, Lucrèce, Descartes, Spinoza, Kant, Hume et Nietzsche',
+  'Unsupported contribution licence "{0}". Choose one of: {1}.':
+      'La licence « {0} » ne convient pas aux contributions. Possibles : {1}.',
+  'Author and work are required for a contribution.':
+      'Une contribution demande un auteur et une œuvre.',
+  'Contributor credit is required.': 'Il manque la mention de l’auteur de la contribution.',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

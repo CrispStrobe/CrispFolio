@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart';
@@ -10,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/notices.dart';
 import '../data/shelf.dart';
+import '../parts/common.dart';
 import '../parts/folio_scan.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
@@ -260,9 +262,10 @@ class _ProofreadPageState extends State<ProofreadPage> {
       switch (chosen) {
         case OcrBackendChoice.crispEmbed:
           final result = await shelf.ocrImage(bytes, lines: _activeHtrLines());
-          extracted = [
-            for (final l in result.lines) l.text.trim(),
-          ].where((t) => t.isNotEmpty).join('\n').trim();
+          extracted = [for (final l in result.lines) l.text.trim()]
+              .where((t) => t.isNotEmpty)
+              .join('\n')
+              .trim();
         case OcrBackendChoice.byokVision:
           extracted = await ocrWithByokService(
             shelf.service!,
@@ -307,104 +310,10 @@ class _ProofreadPageState extends State<ProofreadPage> {
       if (!mounted) return;
     }
     final shelf = ShelfScope.of(context);
-    final findCtrl = TextEditingController();
-    final replaceCtrl = TextEditingController();
-    final protectedCtrl = TextEditingController();
-    var wholeWord = false;
-    var caseSensitive = true;
-    var includeProofread = false;
-
-    BulkCorrectionPreview computePreview() => previewBulkCorrection(
-      _pack,
-      find: findCtrl.text,
-      replace: replaceCtrl.text,
-      wholeWord: wholeWord,
-      caseSensitive: caseSensitive,
-      includeProofread: includeProofread,
-      protectedTerms: protectedCtrl.text.split(','),
-    );
-
     final confirmed = await showDialog<BulkCorrectionPreview>(
       context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setDialogState) {
-          final preview = computePreview();
-          return AlertDialog(
-            title: Text(tr('Bulk find & replace')),
-            content: SizedBox(
-              width: 440,
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    TextField(
-                      controller: findCtrl,
-                      decoration: InputDecoration(labelText: tr('Find')),
-                      onChanged: (_) => setDialogState(() {}),
-                    ),
-                    const SizedBox(height: 8),
-                    TextField(
-                      controller: replaceCtrl,
-                      decoration: InputDecoration(labelText: tr('Replace with')),
-                      onChanged: (_) => setDialogState(() {}),
-                    ),
-                    const SizedBox(height: 8),
-                    TextField(
-                      controller: protectedCtrl,
-                      decoration: InputDecoration(
-                        labelText: tr('Protected terms (comma-separated)'),
-                      ),
-                      onChanged: (_) => setDialogState(() {}),
-                    ),
-                    CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      controlAffinity: ListTileControlAffinity.leading,
-                      value: wholeWord,
-                      title: Text(tr('Whole words only')),
-                      onChanged: (v) => setDialogState(() => wholeWord = v ?? false),
-                    ),
-                    CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      controlAffinity: ListTileControlAffinity.leading,
-                      value: caseSensitive,
-                      title: Text(tr('Case sensitive')),
-                      onChanged: (v) => setDialogState(() => caseSensitive = v ?? true),
-                    ),
-                    CheckboxListTile(
-                      contentPadding: EdgeInsets.zero,
-                      controlAffinity: ListTileControlAffinity.leading,
-                      value: includeProofread,
-                      title: Text(tr('Include already proofread passages')),
-                      onChanged: (v) => setDialogState(() => includeProofread = v ?? false),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      tr('{0} passages to update · {1} proofread skipped · {2} protected skipped', [
-                        preview.matchCount,
-                        preview.skippedProofread,
-                        preview.skippedProtected,
-                      ]),
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
-              FilledButton(
-                onPressed: preview.matchCount == 0 ? null : () => Navigator.pop(context, preview),
-                child: Text(tr('Apply ({0})', [preview.matchCount])),
-              ),
-            ],
-          );
-        },
-      ),
+      builder: (_) => _BulkReplaceDialog(_pack),
     );
-    findCtrl.dispose();
-    replaceCtrl.dispose();
-    protectedCtrl.dispose();
     if (confirmed == null || !mounted) return;
 
     final bytes = applyBulkCorrection(_pack, confirmed, reviewer: _reviewer.text.trim());
@@ -444,6 +353,15 @@ class _ProofreadPageState extends State<ProofreadPage> {
       _dirty = true;
     });
   }
+
+  Widget _menu(IconData icon, String tooltip, List<Widget> items) => MenuAnchor(
+    menuChildren: items,
+    builder: (_, menu, _) => IconButton(
+      tooltip: tooltip,
+      icon: Icon(icon),
+      onPressed: () => menu.isOpen ? menu.close() : menu.open(),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -532,6 +450,51 @@ class _ProofreadPageState extends State<ProofreadPage> {
                   ),
           );
 
+    final ocrIcon = _runningOcr
+        ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
+        : const Icon(Icons.document_scanner_outlined, size: 18);
+
+    // Stays below the text, however long that is.
+    final saving = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        alignment: WrapAlignment.end,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          ChoiceMenu<ProofreadStatus>(
+            label: tr('State of this passage'),
+            options: [
+              (ProofreadStatus.unproofread, tr('Raw')),
+              (ProofreadStatus.problematic, tr('Problem')),
+              (ProofreadStatus.proofread, tr('Checked')),
+              (ProofreadStatus.validated, tr('Validated')),
+            ],
+            value: _status,
+            onChanged: (status) => setState(() {
+              _status = status;
+              _dirty = true;
+            }),
+          ),
+          IconButton(
+            tooltip: tr('Save'),
+            onPressed: _saving ? null : () => unawaited(_saveCurrent()),
+            icon: const Icon(Icons.save_outlined),
+          ),
+          FilledButton.icon(
+            onPressed: _saving
+                ? null
+                : () => unawaited(
+                    _saveCurrent(overrideStatus: ProofreadStatus.proofread, advance: true),
+                  ),
+            icon: const Icon(Icons.check, size: 18),
+            label: Text(tr('Save & mark proofread')),
+          ),
+        ],
+      ),
+    );
+
     final editorPane = ListView(
       padding: const EdgeInsets.all(16),
       children: [
@@ -549,120 +512,110 @@ class _ProofreadPageState extends State<ProofreadPage> {
                 style: theme.textTheme.labelMedium?.copyWith(color: colors.onSurfaceVariant),
               ),
             ),
-            if (_pack.passageCount > 0)
-              Text(
-                _pack.refs[_passage],
-                style: theme.textTheme.titleSmall?.copyWith(color: colors.tertiary),
-              ),
           ],
         ),
         const SizedBox(height: 6),
         LinearProgressIndicator(value: summary.fractionDone),
         const SizedBox(height: 12),
 
-        // Navigation & OCR trigger row
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            IconButton(
-              tooltip: tr('Previous passage'),
-              onPressed: _passage > 0 ? () => unawaited(_selectPassage(_passage - 1)) : null,
-              icon: const Icon(Icons.chevron_left),
-            ),
-            IconButton(
-              tooltip: tr('Next passage'),
-              onPressed: _passage + 1 < _pack.passageCount
-                  ? () => unawaited(_selectPassage(_passage + 1))
-                  : null,
-              icon: const Icon(Icons.chevron_right),
-            ),
-            OutlinedButton(
-              onPressed: () => _jumpNextMatching((s) => s.status == ProofreadStatus.unproofread),
-              child: Text(tr('Next unproofread')),
-            ),
-            OutlinedButton(
-              onPressed: () => _jumpNextMatching((s) => s.status == ProofreadStatus.problematic),
-              child: Text(tr('Next doubtful')),
-            ),
-            OutlinedButton.icon(
-              onPressed: _runningOcr ? null : _runOcr,
-              icon: _runningOcr
-                  ? const SizedBox(
-                      width: 14,
-                      height: 14,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.document_scanner_outlined, size: 18),
-              label: Text(tr('Run OCR')),
-            ),
-            DropdownButton<OcrBackendChoice>(
-              value: _ocrBackend,
-              underline: const SizedBox.shrink(),
-              items: [
-                DropdownMenuItem(value: OcrBackendChoice.auto, child: Text(tr('OCR: Auto'))),
-                if (shelf.supportsLocalOcr)
-                  DropdownMenuItem(
-                    value: OcrBackendChoice.crispEmbed,
-                    child: Text(tr('OCR: CrispEmbed')),
+        LayoutBuilder(
+          builder: (context, box) => Row(
+            children: [
+              IconButton(
+                tooltip: tr('Previous passage'),
+                onPressed: _passage > 0 ? () => unawaited(_selectPassage(_passage - 1)) : null,
+                icon: const Icon(Icons.chevron_left),
+              ),
+              if (_pack.passageCount > 0)
+                Flexible(
+                  child: Text(
+                    _pack.refs[_passage],
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleSmall?.copyWith(color: colors.tertiary),
                   ),
-                DropdownMenuItem(
-                  value: OcrBackendChoice.byokVision,
-                  child: Text(tr('OCR: BYOK Vision')),
                 ),
-                DropdownMenuItem(value: OcrBackendChoice.server, child: Text(tr('OCR: Server'))),
-              ],
-              onChanged: (v) {
-                if (v != null) setState(() => _ocrBackend = v);
-              },
-            ),
-            OutlinedButton.icon(
-              onPressed: () => unawaited(_openBulkReplace()),
-              icon: const Icon(Icons.find_replace, size: 18),
-              label: Text(tr('Find & replace')),
-            ),
-          ],
+              IconButton(
+                tooltip: tr('Next passage'),
+                onPressed: _passage + 1 < _pack.passageCount
+                    ? () => unawaited(_selectPassage(_passage + 1))
+                    : null,
+                icon: const Icon(Icons.chevron_right),
+              ),
+              _menu(Icons.skip_next_outlined, tr('Go to the next one'), [
+                MenuItemButton(
+                  onPressed: () =>
+                      _jumpNextMatching((s) => s.status == ProofreadStatus.unproofread),
+                  child: Text(tr('Next unproofread')),
+                ),
+                MenuItemButton(
+                  onPressed: () =>
+                      _jumpNextMatching((s) => s.status == ProofreadStatus.problematic),
+                  child: Text(tr('Next doubtful')),
+                ),
+              ]),
+              const Spacer(),
+              if (box.maxWidth < 480)
+                IconButton(
+                  tooltip: tr('Run OCR'),
+                  onPressed: _runningOcr ? null : _runOcr,
+                  icon: ocrIcon,
+                )
+              else
+                OutlinedButton.icon(
+                  onPressed: _runningOcr ? null : _runOcr,
+                  icon: ocrIcon,
+                  label: Text(tr('Run OCR')),
+                ),
+              _menu(Icons.arrow_drop_down, tr('What reads the scan'), [
+                for (final (backend, name) in [
+                  (OcrBackendChoice.auto, tr('OCR: Auto')),
+                  if (shelf.supportsLocalOcr) (OcrBackendChoice.crispEmbed, tr('OCR: CrispEmbed')),
+                  (OcrBackendChoice.byokVision, tr('OCR: BYOK Vision')),
+                  (OcrBackendChoice.server, tr('OCR: Server')),
+                ])
+                  MenuItemButton(
+                    leadingIcon: Icon(
+                      Icons.check,
+                      size: 18,
+                      color: backend == _ocrBackend ? null : Colors.transparent,
+                    ),
+                    onPressed: () => setState(() => _ocrBackend = backend),
+                    child: Text(name),
+                  ),
+              ]),
+              _menu(Icons.auto_fix_high_outlined, tr('Corrections'), [
+                MenuItemButton(
+                  onPressed: () => _applyQuickFix(longS: true, ligatures: true),
+                  child: Text(tr('Fix long s & ligatures')),
+                ),
+                MenuItemButton(
+                  onPressed: () => _applyQuickFix(brokenHyphens: true),
+                  child: Text(tr('Rejoin hyphens')),
+                ),
+                MenuItemButton(
+                  onPressed: () => unawaited(_openBulkReplace()),
+                  child: Text(tr('Find & replace')),
+                ),
+                MenuItemButton(
+                  onPressed: rawOcr == _editor.text.trim()
+                      ? null
+                      : () => setState(() {
+                          _editor.text = rawOcr;
+                          _dirty = true;
+                        }),
+                  child: Text(tr('Revert to raw OCR')),
+                ),
+              ]),
+            ],
+          ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
 
-        // Wikisource 4-state status selector
-        SegmentedButton<ProofreadStatus>(
-          selected: {_status},
-          onSelectionChanged: (values) => setState(() {
-            _status = values.first;
-            _dirty = true;
-          }),
-          segments: [
-            ButtonSegment(value: ProofreadStatus.unproofread, label: Text(tr('Raw'))),
-            ButtonSegment(value: ProofreadStatus.problematic, label: Text(tr('Problem'))),
-            ButtonSegment(value: ProofreadStatus.proofread, label: Text(tr('Proofread'))),
-            ButtonSegment(value: ProofreadStatus.validated, label: Text(tr('Validated'))),
-          ],
-        ),
-        const SizedBox(height: 12),
-
-        // Quick mechanical OCR fixes + scholarly glyphs
+        // Signs that a keyboard lacks
         Wrap(
           spacing: 6,
           runSpacing: 6,
           children: [
-            ActionChip(
-              label: Text(tr('Fix long s & ligatures')),
-              onPressed: () => _applyQuickFix(longS: true, ligatures: true),
-            ),
-            ActionChip(
-              label: Text(tr('Rejoin hyphens')),
-              onPressed: () => _applyQuickFix(brokenHyphens: true),
-            ),
-            if (rawOcr != _editor.text.trim())
-              ActionChip(
-                label: Text(tr('Revert to raw OCR')),
-                onPressed: () => setState(() {
-                  _editor.text = rawOcr;
-                  _dirty = true;
-                }),
-              ),
             for (final sym in const ['ſ', 'æ', 'œ', '—', '†', '[?]'])
               ActionChip(
                 label: Text(sym),
@@ -760,29 +713,6 @@ class _ProofreadPageState extends State<ProofreadPage> {
             ),
           ],
         ),
-        const SizedBox(height: 14),
-
-        // Save actions
-        Wrap(
-          spacing: 10,
-          runSpacing: 8,
-          children: [
-            OutlinedButton.icon(
-              onPressed: _saving ? null : () => unawaited(_saveCurrent()),
-              icon: const Icon(Icons.save_outlined, size: 18),
-              label: Text(tr('Save')),
-            ),
-            FilledButton.icon(
-              onPressed: _saving
-                  ? null
-                  : () => unawaited(
-                      _saveCurrent(overrideStatus: ProofreadStatus.proofread, advance: true),
-                    ),
-              icon: const Icon(Icons.check, size: 18),
-              label: Text(tr('Save & mark proofread')),
-            ),
-          ],
-        ),
       ],
     );
 
@@ -799,15 +729,15 @@ class _ProofreadPageState extends State<ProofreadPage> {
                 widget.onJump!(_passage);
               },
             ),
-          TextButton.icon(
+          BarAction(
             onPressed: () => unawaited(
               Navigator.push(
                 context,
                 MaterialPageRoute<void>(builder: (_) => ContributePage(pack: _pack)),
               ),
             ),
-            icon: const Icon(Icons.cloud_upload_outlined, size: 18),
-            label: Text(tr('Upload')),
+            icon: Icons.cloud_upload_outlined,
+            label: tr('Upload'),
           ),
           const SizedBox(width: 8),
         ],
@@ -818,16 +748,150 @@ class _ProofreadPageState extends State<ProofreadPage> {
               children: [
                 Expanded(flex: 5, child: scanPane),
                 const VerticalDivider(width: 1),
-                Expanded(flex: 5, child: editorPane),
+                Expanded(
+                  flex: 5,
+                  child: Column(
+                    children: [
+                      Expanded(child: editorPane),
+                      const Divider(height: 1),
+                      Align(alignment: AlignmentDirectional.centerEnd, child: saving),
+                    ],
+                  ),
+                ),
               ],
             )
-          : Column(
-              children: [
-                SizedBox(height: 240, child: scanPane),
-                const Divider(height: 1),
-                Expanded(child: editorPane),
-              ],
+          : LayoutBuilder(
+              builder: (context, box) => Column(
+                children: [
+                  if (_folios.isEmpty && _attachedScan == null)
+                    ListTile(
+                      dense: true,
+                      leading: const Icon(Icons.document_scanner_outlined),
+                      title: Text(tr('No page scan attached yet')),
+                      trailing: IconButton(
+                        tooltip: tr('Attach page scan'),
+                        icon: const Icon(Icons.upload_file),
+                        onPressed: _attachStandaloneScan,
+                      ),
+                    )
+                  else
+                    // Less of it while the keyboard is there.
+                    SizedBox(height: min(240, box.maxHeight * 0.35), child: scanPane),
+                  const Divider(height: 1),
+                  Expanded(child: editorPane),
+                  const Divider(height: 1),
+                  saving,
+                ],
+              ),
             ),
+    );
+  }
+}
+
+/// Puts one text in place of another in all passages, and says how many before.
+class _BulkReplaceDialog extends StatefulWidget {
+  const _BulkReplaceDialog(this.pack);
+
+  final Pack pack;
+
+  @override
+  State<_BulkReplaceDialog> createState() => _BulkReplaceDialogState();
+}
+
+class _BulkReplaceDialogState extends State<_BulkReplaceDialog> {
+  final _find = TextEditingController();
+  final _replace = TextEditingController();
+  final _protected = TextEditingController();
+  bool _wholeWord = false;
+  bool _caseSensitive = true;
+  bool _includeProofread = false;
+
+  @override
+  void dispose() {
+    _find.dispose();
+    _replace.dispose();
+    _protected.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final preview = previewBulkCorrection(
+      widget.pack,
+      find: _find.text,
+      replace: _replace.text,
+      wholeWord: _wholeWord,
+      caseSensitive: _caseSensitive,
+      includeProofread: _includeProofread,
+      protectedTerms: _protected.text.split(','),
+    );
+    return AlertDialog(
+      title: Text(tr('Bulk find & replace')),
+      content: SizedBox(
+        width: 440,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextField(
+                controller: _find,
+                decoration: InputDecoration(labelText: tr('Find')),
+                onChanged: (_) => setState(() {}),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _replace,
+                decoration: InputDecoration(labelText: tr('Replace with')),
+                onChanged: (_) => setState(() {}),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _protected,
+                decoration: InputDecoration(labelText: tr('Protected terms (comma-separated)')),
+                onChanged: (_) => setState(() {}),
+              ),
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: _wholeWord,
+                title: Text(tr('Whole words only')),
+                onChanged: (v) => setState(() => _wholeWord = v ?? false),
+              ),
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: _caseSensitive,
+                title: Text(tr('Case sensitive')),
+                onChanged: (v) => setState(() => _caseSensitive = v ?? true),
+              ),
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: _includeProofread,
+                title: Text(tr('Include already proofread passages')),
+                onChanged: (v) => setState(() => _includeProofread = v ?? false),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                tr('{0} passages to update · {1} proofread skipped · {2} protected skipped', [
+                  preview.matchCount,
+                  preview.skippedProofread,
+                  preview.skippedProtected,
+                ]),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+        FilledButton(
+          onPressed: preview.matchCount == 0 ? null : () => Navigator.pop(context, preview),
+          child: Text(tr('Apply ({0})', [preview.matchCount])),
+        ),
+      ],
     );
   }
 }

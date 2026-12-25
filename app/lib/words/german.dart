@@ -789,8 +789,7 @@ const german = {
   'Attach page scan': 'Seitenscan anhängen',
   'Canonical catalog path': 'Kanonischer Katalogpfad',
   'Changes against raw OCR': 'Änderungen gegenüber der Roh-OCR',
-  'Configure on-device CrispEmbed OCR, a BYOK Vision API, or an OCR server in Settings first.':
-      'Bitte zuerst On-Device-CrispEmbed-OCR, eine BYOK-Vision-API oder einen OCR-Server in den Einstellungen einrichten.',
+  'Configure on-device CrispEmbed OCR, a BYOK Vision API, or an OCR server in Settings first.': 'Bitte zuerst On-Device-CrispEmbed-OCR, eine BYOK-Vision-API oder einen OCR-Server in den Einstellungen einrichten.',
   'Confirm the licence and rights declaration first.':
       'Bitte zuerst Lizenz- und Rechteerklärung bestätigen.',
   'Contribution & OCR server': 'Beitrags- & OCR-Server',
@@ -864,4 +863,9 @@ const german = {
   '{0} passages to update · {1} proofread skipped · {2} protected skipped':
       '{0} Stellen werden geändert · {1} geprüfte übersprungen · {2} geschützte übersprungen',
   '{0} passages updated': '{0} Stellen aktualisiert',
+  'Go to the next one': 'Zur nächsten Stelle',
+  'What reads the scan': 'Womit der Scan gelesen wird',
+  'Corrections': 'Korrekturen',
+  'State of this passage': 'Stand dieser Stelle',
+  'Checked': 'Geprüft',
 };

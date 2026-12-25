@@ -190,7 +190,7 @@ class _ScreenPageState extends State<ScreenPage> {
       appBar: AppBar(
         title: Text(tr('Check text')),
         actions: [
-          TextButton.icon(
+          BarAction(
             onPressed: () => unawaited(
               Navigator.push(
                 context,
@@ -199,13 +199,13 @@ class _ScreenPageState extends State<ScreenPage> {
                 ),
               ),
             ),
-            icon: const Icon(Icons.edit_document, size: 18),
-            label: Text(tr('Proofread')),
+            icon: Icons.edit_document,
+            label: tr('Proofread'),
           ),
-          TextButton.icon(
+          BarAction(
             onPressed: _expandEdition,
-            icon: const Icon(Icons.auto_fix_high_outlined, size: 18),
-            label: Text(tr('Expand edition')),
+            icon: Icons.auto_fix_high_outlined,
+            label: tr('Expand edition'),
           ),
           const SizedBox(width: 8),
         ],
