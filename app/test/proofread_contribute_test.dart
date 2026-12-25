@@ -137,12 +137,14 @@ void main() {
     shelf
       ..htrSegmenterPath = '/models/blla.gguf'
       ..htrRecognizerPath = '/models/medusa.gguf'
-      ..htrKind = HtrRecognizerKind.qwen35;
+      ..htrKind = HtrRecognizerKind.qwen35
+      ..iiifProxyEndpoint = 'https://folio.crispstro.be/api/iiif-proxy';
     await shelf.saveSettings();
     final reloaded = await shelfWith(const [], storage: storage);
     expect(reloaded.htrSegmenterPath, '/models/blla.gguf');
     expect(reloaded.htrRecognizerPath, '/models/medusa.gguf');
     expect(reloaded.htrKind, HtrRecognizerKind.qwen35);
+    expect(reloaded.iiifProxyEndpoint, 'https://folio.crispstro.be/api/iiif-proxy');
 
     final pack = await shelf.open('cusanus-ocr');
     await show(tester, shelf, const Size(1100, 900));

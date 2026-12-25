@@ -861,4 +861,25 @@ const french = {
   '{0} passages to update · {1} proofread skipped · {2} protected skipped':
       '{0} passages à modifier · {1} relus ignorés · {2} protégés ignorés',
   '{0} passages updated': '{0} passages mis à jour',
+  'IIIF proxy URL': 'URL du proxy IIIF',
+
+  // Medieval manuscripts & early prints (PR #18)
+  'Cannot open link': 'Impossible d’ouvrir le lien',
+  'Could not open facsimile': 'Impossible d’ouvrir le fac-similé',
+  'Discovery only. Image download and redistribution are not cleared.':
+      'Repérage uniquement. Le téléchargement et la redistribution des images ne sont pas autorisés.',
+  'Edition status': 'État de l’édition',
+  'Image rights unverified': 'Droits d’image non vérifiés',
+  'Medieval manuscripts and early prints': 'Manuscrits médiévaux et imprimés anciens',
+  'Next page': 'Page suivante',
+  'Only rights-cleared digitised witnesses': 'Uniquement les témoins numérisés libres de droits',
+  'Open facsimile': 'Ouvrir le fac-similé',
+  'Open source record': 'Ouvrir la notice source',
+  'Previous page': 'Page précédente',
+  'Rights evidence': 'Preuve de droits',
+  'Search authors, works or shelfmarks': 'Rechercher auteurs, œuvres ou cotes',
+  'Sentences commentaries, Eckhart, Cusanus and mystical theology':
+      'Commentaires des Sentences, Eckhart, Cues et théologie mystique',
+  'Source records: {0}': 'Notices sources : {0}',
+  'Source relationship evidence': 'Preuves de relations entre sources',
 };

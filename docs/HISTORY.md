@@ -4,6 +4,19 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Hardened `crispstro.be` companion server, PR #18 medieval facsimile browser integration, IIIF proxy, and live OCR spellcheck chips**:
+  merged PR #18 (`medieval-facsimiles-med-01-06`: rights-gated medieval acquisition & facsimile
+  browser with 29 curated witnesses, 12 cleared, 1,620 canvases, `tool/medieval_acquire.py`, and
+  `MedievalSourcesPage`) with complete EN/DE/FR i18n and formatting cleanups; built zero-dependency
+  Python 3.12 companion server in `server/` (`app.py`, `Dockerfile`, `docker-compose.yml`,
+  `Caddyfile`, `README.md`, `test_server.py`, wired into CI) enforcing authenticated HMAC-SHA256
+  sessions, SSRF-hardened allow-listed `/api/iiif-proxy` (DNS/private-IP blocking, no redirects,
+  MIME/size caps, disk cache, IP rate limit), validated `POST /api/contributions` (zip-bomb, path
+  traversal, DTD/XXE, SHA-256, SPDX open-licence, per-user quotas), collaborative `GET/PUT`
+  proofreading locks (`ETag`/`If-Match`, two-scholar validation rule), and quota-limited CPU
+  Tesseract `POST /api/ocr`; wired `iiifProxyEndpoint` into `Shelf`, `SettingsPage`, and
+  `ProofreadPage`, and added live confusion-pair OCR correction chips (`suggestOcrCorrections`) in
+  `ProofreadPage`.
 - **On-device CrispEmbed OCR, multi-provider BYOK Vision OCR, and CrispSorter-style bulk proofreading**:
   wired native `CrispEmbed` `NativeHtrEngine` (`crispembed_blla` + `ppocrv6` / `trocr` / `qwen35_ocr`
   Medusa) through `ModelStore` (`build.dart`, `build_io.dart`, `build_web.dart`), `Shelf`,
