@@ -121,7 +121,7 @@ String withoutMarks(String text, String language) {
 
 /// One way to mark a word.
 class Reading {
-  Reading(this.text, this.share, {this.weakest});
+  Reading(this.text, this.share, {this.weakest, this.others = const []});
 
   final String text;
 
@@ -133,6 +133,9 @@ class Reading {
   /// words better than the share of all letters together, but compares with none
   /// of the texts.
   final double? weakest;
+
+  /// What a model that is not sure would read next, the likeliest first.
+  final List<String> others;
 }
 
 enum Marking {
@@ -162,7 +165,8 @@ class MarkedWord {
   final Marking? marking;
 
   /// The likeliest first. Empty unless [marking] is [Marking.added] or
-  /// [Marking.modelled].
+  /// [Marking.modelled]. For the latter, what else the model would read comes
+  /// last, with a share of 0: it does not compare with those of the texts.
   final List<Reading> readings;
 
   /// Where the marks come from, if [marking] is [Marking.quoted].
@@ -388,18 +392,26 @@ class Marker {
       if (chosen != null && _family == 'greek') {
         // Models write each acute as such, also where it turns grave.
         final grave = _turnsGrave(ids[i], next == null ? _none : ids[i + 1], noPause: noPause);
-        final marks = _reading(_letters(chosen.text, _family)).split(',');
-        chosen = Reading(_write(words[i], marks, grave: grave), chosen.share);
+        String printed(String read) =>
+            _write(words[i], _reading(_letters(read, _family)).split(','), grave: grave);
+        chosen = Reading(
+          printed(chosen.text),
+          chosen.share,
+          others: [for (final o in chosen.others) printed(o)],
+        );
       }
       if (chosen != null && chosen.text != m[0] && (!surer || chosen.share > word.share)) {
         // Without the sign for "no vowel", which editions leave out in places.
         String plain(String word) => compose(word).replaceAll('\u0652', '');
-        final same = plain(chosen.text);
+        final seen = {plain(chosen.text)};
         out.add(
           MarkedWord(m[0]!, chosen.text, Marking.modelled, [
             chosen,
             for (final r in word.readings)
-              if (plain(r.text) != same) r,
+              if (seen.add(plain(r.text))) r,
+            if (chosen.share < sure)
+              for (final o in chosen.others)
+                if (seen.add(plain(o))) Reading(o, 0),
           ]),
         );
       } else {

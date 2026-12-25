@@ -499,6 +499,12 @@ is right if all its marks are:
   sure instead of 59 %, and 97.2 % of them right instead of 98.2 %. Which words are chosen is the same.
 - The two models that are compared with the texts keep the share of the whole word. With the other
   one, Greek lost 0.2 % of its words, since the texts are too sure of themselves as well.
+- For a doubtful word that a model decides, its next two readings are named as well: the marks of one
+  letter changed, or a Greek accent moved (`Reading.others`, without a share, since it would not
+  compare with those of the texts). The right reading is then among those named for 98.2 % of the
+  words of Luke instead of 97.3 %, for 89.8 % of Ruth, Jonah, Malachi and Ecclesiastes instead of
+  88.7 %, and for 80.3 % of seven suras instead of 78.4 %. `DartMarker` finds them itself; the native
+  library has them since `crispembed_diacritizer_read_words`, and without it there are none.
 - The Greek model writes a grave as an acute. `Marker` turns it by the words around it.
 - `marks-hebrew` is for modern Hebrew only: on the Bible it has 58 % of the words right, and the
   texts more. For texts in modern Hebrew (`he`), `marks-older-hebrew` is still asked first, since the
@@ -517,7 +523,7 @@ compared.
 - `marked` has each word with its marks, and nothing where that is how it stands in the text.
 - `marks` says where they come from: `=<id> <ref>` for an edition that has the same words, the
   share of the reading in per cent and then the other readings for one that a program chose, with
-  a `*` before it if that was a model, `?` for a word that was never seen.
+  a `*` before it if that was a model, whose own other readings have the share 0, `?` for a word that was never seen.
 - If words were copied from an edition, the text gets its attribution, and its licence if that is
   the stricter one. What is only learnt from an edition does not change them.
 - The app shows such words in the place of the bare ones, doubtful ones in grey: a line

@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **What else a word may be, by the model**: a doubtful word that a model marked also names its next
+  two readings, in the app, `folio marks` and `add_marks` ("by the model"), and in the marks stored
+  with a text. Results are in [DESIGN.md](DESIGN.md#points-and-accents).
 - **On-device CrispEmbed OCR, multi-provider BYOK Vision OCR, and CrispSorter-style bulk proofreading**:
   wired native `CrispEmbed` `NativeHtrEngine` (`crispembed_blla` + `ppocrv6` / `trocr` / `qwen35_ocr`
   Medusa) through `ModelStore` (`build.dart`, `build_io.dart`, `build_web.dart`), `Shelf`,

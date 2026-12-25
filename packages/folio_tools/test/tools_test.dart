@@ -261,6 +261,9 @@ void main() {
     expect(shownWord(pack, 4), 'وَلد');
     expect(AddedMarks.of(pack, 4)!.byModel, isTrue);
     expect(AddedMarks.of(pack, 4)!.share, 0.79);
+    expect(AddedMarks.of(pack, 4)!.others, [('وُلد', 0.0)]);
+    final shown = await call('marks', {'words': 'ولد'});
+    expect(showMarks(shown), contains('وَلد (79 %), or وُلد (by the model)'));
     expect(pack.searchLayers, allOf(contains('marked'), isNot(contains('marks'))));
   });
 
@@ -2044,7 +2047,12 @@ class _LibraryWithMarks extends MemoryLibrary implements MarkingLibrary {
     for (final t in texts)
       [
         for (final m in wordPattern.allMatches(t))
-          Reading('${m[0]![0]}\u064E${m[0]!.substring(1)}', 0.3, weakest: 0.8),
+          Reading(
+            '${m[0]![0]}\u064E${m[0]!.substring(1)}',
+            0.3,
+            weakest: 0.8,
+            others: ['${m[0]![0]}\u064F${m[0]!.substring(1)}'],
+          ),
       ],
   ];
 }

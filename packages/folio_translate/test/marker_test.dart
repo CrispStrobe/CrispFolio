@@ -75,6 +75,23 @@ Future<void> main() async {
       expect(read.last.text, contains('\u0301'));
       expect(read.last.text, isNot(contains('\u0308')));
     });
+
+    test('$kind: a doubtful word has other readings, which keep what is there', () {
+      final marker = DartMarker.ofFile(File(path).readAsBytesSync());
+      final read = marker.steps(['a\u0301b cab, abc']).last!.single;
+      expect(read.where((r) => r.others.isNotEmpty), isNotEmpty);
+      for (final r in read) {
+        expect(r.others.length, lessThanOrEqualTo(2));
+        expect({r.text, ...r.others}, hasLength(r.others.length + 1));
+        for (final o in r.others) {
+          expect(
+            o.replaceAll(RegExp(r'\p{M}', unicode: true), ''),
+            r.text.replaceAll(RegExp(r'\p{M}', unicode: true), ''),
+          );
+        }
+      }
+      expect(read.first.others, everyElement(contains('\u0301')));
+    });
   }
 
   test('other files are refused', () async {

@@ -211,7 +211,9 @@ void main() {
           ..token('كتاب');
     b
       ..layer(markedLayer, [compose('كِتَابٌ')])
-      ..layer(marksLayer, ['55 ${compose('كِتَابٍ')}:40 ${compose('كُتُبٌ')}:5']);
+      ..layer(marksLayer, [
+        '55 ${compose('كِتَابٍ')}:40 ${compose('كُتُبٌ')}:5 ${compose('كَتَّابٌ')}:0',
+      ]);
     final shelf = await shelfWith([ImportResult(b)]);
     await show(tester, shelf, desktop);
     await tester.tap(find.text('Title of ar-doubt'));
@@ -236,6 +238,8 @@ void main() {
     expect(find.text('Points and accents added by a program, doubtful (55 %)'), findsOneWidget);
     expect(find.text(compose('كِتَابٍ')), findsOneWidget);
     expect(find.text(compose('كُتُبٌ')), findsOneWidget);
+    expect(find.text(compose('كَتَّابٌ')), findsOneWidget);
+    expect(find.text('by the model'), findsOneWidget);
 
     // Hide case endings: كِتَابٌ (55 %) + كِتَابٍ (40 %) merge to 95 %, no longer doubtful.
     await tester.tap(find.byTooltip('Options'));
