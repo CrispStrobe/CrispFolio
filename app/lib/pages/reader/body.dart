@@ -613,6 +613,26 @@ class _ReaderState extends State<_Reader> {
     void openExport() => unawaited(
       Navigator.push(context, MaterialPageRoute<void>(builder: (_) => ExportPage(_info))),
     );
+    void openProofread() => unawaited(
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => ProofreadPage(
+            pack: _pack,
+            initialPassage: controller.current.value,
+            onJump: _jump,
+          ),
+        ),
+      ),
+    );
+    void openContribute() => unawaited(
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => ContributePage(pack: _pack, sourcePack: beside),
+        ),
+      ),
+    );
     final canCite = hasCitationPeers(shelf, _info);
     final canCol = canCollate(shelf, _pack);
     final scanOpen = _folios.isNotEmpty && (_showScan ?? _wide);
@@ -641,6 +661,8 @@ class _ReaderState extends State<_Reader> {
           ? null
           : () => setState(() => _showScan = !(_showScan ?? _wide)),
       scanOpen: scanOpen,
+      onProofread: openProofread,
+      onContribute: openContribute,
       onExport: openExport,
     );
     final page = Column(

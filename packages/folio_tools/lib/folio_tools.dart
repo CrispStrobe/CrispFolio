@@ -8,6 +8,7 @@ export 'src/analysis.dart';
 export 'src/arabic_typing/latin_arabic.dart';
 export 'src/cancel.dart';
 export 'src/commands.dart';
+export 'src/contribution.dart';
 export 'src/corpus.dart';
 export 'src/download.dart';
 export 'src/evaluate_translation.dart';

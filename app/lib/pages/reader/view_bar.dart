@@ -26,6 +26,8 @@ class _ViewBar extends StatelessWidget {
     this.onCitations,
     this.onToggleScan,
     this.scanOpen = false,
+    this.onProofread,
+    this.onContribute,
     this.onExport,
   });
 
@@ -58,6 +60,8 @@ class _ViewBar extends StatelessWidget {
   final VoidCallback? onCitations;
   final VoidCallback? onToggleScan;
   final bool scanOpen;
+  final VoidCallback? onProofread;
+  final VoidCallback? onContribute;
   final VoidCallback? onExport;
 
   static String nameOf(PackInfo info) => Shelf.isMachine(info.id)
@@ -224,6 +228,8 @@ class _ViewBar extends StatelessWidget {
         onCollate != null ||
         onCitations != null ||
         onToggleScan != null ||
+        onProofread != null ||
+        onContribute != null ||
         onExport != null;
     final hasDisplayOptions = hasTopOptions || hasTools;
 
@@ -441,6 +447,10 @@ class _ViewBar extends StatelessWidget {
                         onCitations?.call();
                       case 'scan':
                         onToggleScan?.call();
+                      case 'proofread':
+                        onProofread?.call();
+                      case 'contribute':
+                        onContribute?.call();
                       case 'export':
                         onExport?.call();
                     }
@@ -554,6 +564,18 @@ class _ViewBar extends StatelessWidget {
                     if (onCitations != null)
                       _actionItem('citations', Icons.format_quote_outlined, tr('Inline citations')),
                     if (onToggleScan != null) _checkItem('scan', tr('Folio scan'), scanOpen),
+                    if (onProofread != null)
+                      _actionItem(
+                        'proofread',
+                        Icons.edit_document,
+                        tr('Proofread & OCR correction…'),
+                      ),
+                    if (onContribute != null)
+                      _actionItem(
+                        'contribute',
+                        Icons.cloud_upload_outlined,
+                        tr('Upload translation or OCR…'),
+                      ),
                     if (onExport != null)
                       _actionItem('export', Icons.save_alt, tr('Save as a file…')),
                   ],

@@ -4,6 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **OCR Proofreading Mode (`ProofreadPage`) & Translation/OCR Contribution Uploads (`ContributePage`)**:
+  added pure-Dart non-destructive proofreading engine (`packages/folio_core/lib/src/proofread.dart`)
+  with Wikisource-compatible four-state verification (`unproofread` / `problematic` / `proofread` /
+  `validated`), raw OCR snapshot preservation (`ocr` annotations), line/page bounding-box remapping,
+  word-level diffing (`proofreadDiff`), and deterministic quick fixes (`applyQuickOcrFixes`);
+  added `buildContributionArchive` (`packages/folio_tools/lib/src/contribution.dart`) generating
+  canonical `authors/<author>/works/<work>/...` checksummed `.crisp-contrib.zip` bundles with
+  mandatory SPDX licence checks; added `ProofreadPage` (side-by-side `FolioScanView` / scan attach,
+  live diff, status chips, Vision-LLM or custom `ocrEndpoint` trigger) and `ContributePage`
+  (`.zip` export + direct HTTP server upload to configurable `hubEndpoint`, e.g. `crispstro.be`),
+  wired into Reader `Options`, `ScreenPage`, and `SettingsPage`, with EN/DE/FR i18n and unit/widget
+  tests (`proofread_test.dart`, `contribution_test.dart`, `proofread_contribute_test.dart`).
 - **Medieval rights registry and BSB/SBB/UB Frankfurt IIIF adapters (MED-01, MED-02)**.
   Added fail-closed per-layer rights records (`RightsLayer`, `RightsStatus`,
   `RightsRecord`, `RightsRegistry`, `validatePermissiveRights`, `classifyLicenceUri`)
