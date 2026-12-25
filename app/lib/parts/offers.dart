@@ -272,6 +272,9 @@ class ReadingAids extends StatefulWidget {
 
 class _ReadingAidsState extends State<ReadingAids> {
   final _all = <AidKind>{};
+
+  /// The program chosen among several that analyse the words.
+  String? _analyser;
   bool _asked = false;
   CatalogueEntry? _edition;
 
@@ -314,9 +317,17 @@ class _ReadingAidsState extends State<ReadingAids> {
               ]
               case final some when some.isNotEmpty) ...[
             SectionTitle(trMessage(kind.title)),
-            for (final a in _all.contains(kind) ? some : some.take(4))
-              _AidTile(a, widget.pack, onBeside: widget.onBeside, onTranslate: widget.onTranslate),
-            if (some.length > 4 && !_all.contains(kind))
+            if (kind == AidKind.analysis && some.length > 1)
+              _analysis(shelf, some)
+            else
+              for (final a in _all.contains(kind) ? some : some.take(4))
+                _AidTile(
+                  a,
+                  widget.pack,
+                  onBeside: widget.onBeside,
+                  onTranslate: widget.onTranslate,
+                ),
+            if (some.length > 4 && !_all.contains(kind) && kind != AidKind.analysis)
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton(
@@ -329,15 +340,43 @@ class _ReadingAidsState extends State<ReadingAids> {
       ],
     );
   }
+
+  /// Several programs do the same for a language, some of them larger.
+  Widget _analysis(Shelf shelf, List<Aid> aids) {
+    Aid? first(bool Function(Aid a) test) => aids.where(test).firstOrNull;
+    final chosen =
+        first((a) => a.id == _analyser) ??
+        first((a) => isAnalysedBy(widget.pack.info, a.model! as AnalysisModel)) ??
+        first((a) => shelf.installedModels.contains(a.id)) ??
+        aids.first;
+    return _AidTile(
+      chosen,
+      widget.pack,
+      choice: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: ChoiceMenu<String>(
+          label: tr('Model'),
+          options: [for (final a in aids) (a.id, '${trMessage(a.title)} · ${a.megabytes} MB')],
+          value: chosen.id,
+          onChanged: shelf.adding.containsKey((widget.pack.info.id, AidKind.analysis))
+              ? null
+              : (id) => setState(() => _analyser = id),
+        ),
+      ),
+    );
+  }
 }
 
 class _AidTile extends StatelessWidget {
-  const _AidTile(this.aid, this.pack, {this.onBeside, this.onTranslate});
+  const _AidTile(this.aid, this.pack, {this.onBeside, this.onTranslate, this.choice});
 
   final Aid aid;
   final Pack pack;
   final void Function(String id)? onBeside;
   final VoidCallback? onTranslate;
+
+  /// Chooses another program for the same; it names the one chosen.
+  final Widget? choice;
 
   /// Whether a model came after the points were added.
   bool _modelCouldHelp(Shelf shelf) {
@@ -374,12 +413,12 @@ class _AidTile extends StatelessWidget {
         knowsNames
             ? tr(
                 'Find class, form and dictionary form of every word, what it depends on, and names. {0}',
-                [name],
-              )
+                [choice == null ? name : ''],
+              ).trim()
             : tr(
                 'Find class, form and dictionary form of every word, and what it depends on. {0}',
-                [name],
-              ),
+                [choice == null ? name : ''],
+              ).trim(),
         tr('Analyse'),
         () => add(
           shelf.addAnalysis(id, model as AnalysisModel),
@@ -517,6 +556,7 @@ class _AidTile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title, style: theme.bodyMedium),
+                ?choice,
                 if (!done && !marked)
                   Text(
                     [if (!here) '${aid.megabytes} MB', trMessage(aid.licence)].join(' · '),

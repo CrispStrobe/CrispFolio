@@ -149,12 +149,6 @@ class _ScreenPageState extends State<ScreenPage> {
     }
   }
 
-  /// A button of the bar at the top; on a phone only the sign has room.
-  Widget _action(IconData icon, String label, VoidCallback onPressed) =>
-      MediaQuery.sizeOf(context).width < 600
-      ? IconButton(tooltip: label, onPressed: onPressed, icon: Icon(icon))
-      : TextButton.icon(onPressed: onPressed, icon: Icon(icon, size: 18), label: Text(label));
-
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
@@ -196,10 +190,8 @@ class _ScreenPageState extends State<ScreenPage> {
       appBar: AppBar(
         title: Text(tr('Check text')),
         actions: [
-          _action(
-            Icons.edit_document,
-            tr('Proofread'),
-            () => unawaited(
+          BarAction(
+            onPressed: () => unawaited(
               Navigator.push(
                 context,
                 MaterialPageRoute<void>(
@@ -207,8 +199,14 @@ class _ScreenPageState extends State<ScreenPage> {
                 ),
               ),
             ),
+            icon: Icons.edit_document,
+            label: tr('Proofread'),
           ),
-          _action(Icons.auto_fix_high_outlined, tr('Expand edition'), _expandEdition),
+          BarAction(
+            onPressed: _expandEdition,
+            icon: Icons.auto_fix_high_outlined,
+            label: tr('Expand edition'),
+          ),
           const SizedBox(width: 8),
         ],
       ),

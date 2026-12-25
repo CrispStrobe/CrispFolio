@@ -883,4 +883,9 @@ const french = {
   'Previous page': 'Page précédente',
   'Next page': 'Page suivante',
   'Could not open facsimile': 'Impossible d’ouvrir le fac-similé',
+  'Go to the next one': 'Aller au suivant',
+  'What reads the scan': 'Ce qui lit le scan',
+  'Corrections': 'Corrections',
+  'State of this passage': 'État de ce passage',
+  'Checked': 'Vérifié',
 };

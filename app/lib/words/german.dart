@@ -885,4 +885,9 @@ const german = {
   'Previous page': 'Vorherige Seite',
   'Next page': 'Nächste Seite',
   'Could not open facsimile': 'Faksimile konnte nicht geöffnet werden',
+  'Go to the next one': 'Zur nächsten Stelle',
+  'What reads the scan': 'Womit der Scan gelesen wird',
+  'Corrections': 'Korrekturen',
+  'State of this passage': 'Stand dieser Stelle',
+  'Checked': 'Geprüft',
 };
