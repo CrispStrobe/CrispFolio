@@ -239,26 +239,24 @@ class _TranslatePageState extends State<TranslatePage> {
           icon: Icons.warning_amber_outlined,
         ),
         SectionTitle(tr('Into')),
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          children: [
-            for (final MapEntry(:key, :value) in _offered.entries)
-              ChoiceChip(
-                label: Text(value),
-                selected: key == _target,
-                onSelected: running != null
-                    ? null
-                    : (_) {
-                        setState(() {
-                          _target = key;
-                          _state = null;
-                          if (!_offersScope(_scope)) _scope = _usual;
-                        });
-                        _look();
-                      },
-              ),
-          ],
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: ChoiceMenu<String>(
+            label: tr('Language of the translation'),
+            icon: Icons.language,
+            value: _target,
+            onChanged: running != null
+                ? null
+                : (language) {
+                    setState(() {
+                      _target = language;
+                      _state = null;
+                      if (!_offersScope(_scope)) _scope = _usual;
+                    });
+                    _look();
+                  },
+            options: [for (final MapEntry(:key, :value) in _offered.entries) (key, value)],
+          ),
         ),
         if (options.isNotEmpty && selected != null) ...[
           SectionTitle(tr('Backend')),

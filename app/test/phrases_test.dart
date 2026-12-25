@@ -75,7 +75,9 @@ void main() {
     );
     await tester.tap(find.byType(ScriptKeysButton));
     await tester.pumpAndSettle();
+    // The space bar names the keyboard; the others are in a menu.
     expect(find.text('Hebrew'), findsOneWidget);
+    expect(find.text('Arabic'), findsNothing);
     for (final (script, word) in [
       ('Hebrew', 'שלום'),
       ('Arabic', 'سلام'),
@@ -87,8 +89,8 @@ void main() {
       ('Greek', 'λογος'),
     ]) {
       field.clear();
-      await tester.tap(find.text(script));
-      await tester.pumpAndSettle();
+      await choose(tester, 'Choose a keyboard', script);
+      expect(find.text(script), findsOneWidget);
       for (final letter in word.split('')) {
         await tester.tap(find.text(letter));
       }
@@ -96,5 +98,28 @@ void main() {
       expect(tester.takeException(), isNull, reason: script);
     }
     expect(ScriptKeysButton.forLanguages(field, ['la', 'de']), isNull);
+
+    await choose(tester, 'Choose a keyboard', 'Greek, Beta Code');
+    await tester.enterText(find.byType(TextField), 'lo/gos');
+    await tester.pump();
+    field.clear();
+    await tester.tap(find.byTooltip('Insert'));
+    expect(field.text, 'λόγος');
+  });
+
+  testWidgets('one script needs no menu', (tester) async {
+    final field = TextEditingController();
+    addTearDown(field.dispose);
+    await tester.pumpWidget(
+      MaterialApp(home: Scaffold(body: ScriptKeysButton.forLanguages(field, ['syc']))),
+    );
+    await tester.tap(find.byType(ScriptKeysButton));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Choose a keyboard'), findsNothing);
+    await tester.tap(find.text('ܫ'));
+    await tester.tap(find.bySemanticsLabel('Space'));
+    expect(field.text, 'ܫ ');
+    await tester.tap(find.byTooltip('Delete'));
+    expect(field.text, 'ܫ');
   });
 }

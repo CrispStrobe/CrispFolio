@@ -271,7 +271,20 @@ class _CollationPageState extends State<CollationPage> {
                                 Wrap(
                                   spacing: 8,
                                   runSpacing: 8,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
                                   children: [
+                                    if (activeKinds.length > 1)
+                                      ChoiceMenu<CollationKind?>(
+                                        label: tr('Kinds of differences'),
+                                        icon: Icons.filter_list,
+                                        value: _kind,
+                                        onChanged: (kind) => setState(() => _kind = kind),
+                                        options: [
+                                          (null, tr('All')),
+                                          for (final k in activeKinds)
+                                            (k, '${_kindLabel(k)} (${report!.counts[k]})'),
+                                        ],
+                                      ),
                                     FilterChip(
                                       label: Text(tr('Spelling variants')),
                                       selected: _showSpelling,
@@ -290,26 +303,6 @@ class _CollationPageState extends State<CollationPage> {
                                     ),
                                   ],
                                 ),
-                                if (activeKinds.length > 1) ...[
-                                  const SizedBox(height: 10),
-                                  Wrap(
-                                    spacing: 8,
-                                    runSpacing: 8,
-                                    children: [
-                                      ChoiceChip(
-                                        label: Text(tr('All')),
-                                        selected: _kind == null,
-                                        onSelected: (_) => setState(() => _kind = null),
-                                      ),
-                                      for (final k in activeKinds)
-                                        ChoiceChip(
-                                          label: Text('${_kindLabel(k)} (${report!.counts[k]})'),
-                                          selected: _kind == k,
-                                          onSelected: (_) => setState(() => _kind = k),
-                                        ),
-                                    ],
-                                  ),
-                                ],
                                 if (report != null && visible.isEmpty)
                                   Padding(
                                     padding: const EdgeInsets.only(top: 24),

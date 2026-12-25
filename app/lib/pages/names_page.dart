@@ -1,6 +1,7 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../parts/common.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
@@ -75,24 +76,24 @@ class _NamesPageState extends State<NamesPage> {
                           style: theme.bodySmall,
                         ),
                       const SizedBox(height: 16),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (final (kind, label) in [
-                            (null, tr('All names')),
-                            ('person', tr('Persons')),
-                            ('place', tr('Places')),
-                            ('people', tr('Peoples')),
-                            ('other', tr('Others')),
-                          ])
-                            if (kind == null || kinds.contains(kind))
-                              ChoiceChip(
-                                label: Text(label),
-                                selected: _kind == kind,
-                                onSelected: (_) => setState(() => _kind = kind),
-                              ),
-                        ],
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: ChoiceMenu<String?>(
+                          label: tr('Kinds of names'),
+                          icon: Icons.filter_list,
+                          value: _kind,
+                          onChanged: (kind) => setState(() => _kind = kind),
+                          options: [
+                            for (final (kind, label) in [
+                              (null, tr('All names')),
+                              ('person', tr('Persons')),
+                              ('place', tr('Places')),
+                              ('people', tr('Peoples')),
+                              ('other', tr('Others')),
+                            ])
+                              if (kind == null || kinds.contains(kind)) (kind, label),
+                          ],
+                        ),
                       ),
                       if (shown.isEmpty)
                         Padding(

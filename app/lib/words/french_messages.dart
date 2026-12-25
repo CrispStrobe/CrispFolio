@@ -416,6 +416,11 @@ const frenchMessages = {
   'Plato text is not a list': 'Le texte de Platon n’est pas une liste',
   'Plato row is not an object': 'La ligne de Platon n’est pas un objet',
   'Plato row needs ref and text': 'La ligne de Platon a besoin d’une référence et d’un texte',
+  'Aristotle: complete works': 'Aristote : œuvres complètes',
+  'The Aristotelian corpus in Greek from The Aristotle Reader, with English translations facing it by Bekker column and German Project Gutenberg translations aligned to the same Bekker columns and lines, plus Porphyry’s Isagoge': 'Le corpus aristotélicien en grec d’après The Aristotle Reader, avec des traductions anglaises en regard par colonne de Bekker et des traductions allemandes de Project Gutenberg alignées sur les mêmes colonnes et lignes de Bekker, plus l’Isagoge de Porphyre',
+  'Aristotle text is not a list': 'Le texte d’Aristote n’est pas une liste',
+  'Aristotle row is not an object': 'La ligne d’Aristote n’est pas un objet',
+  'Aristotle row needs ref and text': 'La ligne d’Aristote a besoin d’une référence et d’un texte',
   'Philosophy in translation': 'La philosophie en traduction',
   'Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche': 'Traductions du domaine public de Platon en allemand par Schleiermacher, et d’Aristote, Épictète, Marc Aurèle, Sénèque, Lucrèce, Descartes, Spinoza, Kant, Hume et Nietzsche',
 };

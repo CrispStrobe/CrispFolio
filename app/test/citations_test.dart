@@ -175,8 +175,7 @@ void main() {
     expect(find.text('4.2 · Metaphysica'), findsOneWidget);
 
     // Filter to Classical only.
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Classical'));
-    await tester.pumpAndSettle();
+    await choose(tester, 'Kinds of citations', 'Classical');
     expect(find.text('4.2 · Metaphysica'), findsOneWidget);
     expect(find.text('Romans 5:12 · Vulgate'), findsNothing);
 

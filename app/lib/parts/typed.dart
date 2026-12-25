@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/arabic_letters.dart';
 import '../data/shelf.dart';
-import '../words/words.dart';
 
 final _letter = RegExp(r'\p{L}', unicode: true);
 final _rightToLeft = RegExp('[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]');
@@ -17,7 +16,8 @@ TextDirection directionOf(String text) => switch (_letter.firstMatch(text)?[0]) 
 /// A field for words in any language, which runs the way they are written.
 ///
 /// With Arabic among the [languages] of the words, they can be typed in Latin
-/// letters: always if there is no other language, else if the reader wants it.
+/// letters: always if there is no other language, else if the reader turned it on
+/// in the menu of the screen keyboard.
 class Typed extends StatelessWidget {
   const Typed(this.controller, this.field, {super.key, this.languages = const []});
 
@@ -206,34 +206,23 @@ class _ArabicTypingState extends State<ArabicTyping> {
 
   @override
   Widget build(BuildContext context) {
-    final shelf = ShelfScope.of(context), word = _isOn ? _word : null;
-    if (widget.only && word == null) return const SizedBox.shrink();
+    final word = _isOn ? _word : null;
+    if (word == null) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: 6),
       child: Wrap(
         spacing: 8,
         runSpacing: 4,
         children: [
-          if (!widget.only)
-            FilterChip(
-              label: Text(tr('Arabic in Latin letters')),
-              tooltip: tr('Type mar7aba or marhaba for مرحبا'),
-              selected: shelf.typesArabic,
-              onSelected: (v) {
-                shelf.typesArabic = v;
-                shelf.saveSettings();
-              },
-            ),
-          if (word != null)
-            for (final spelling in {...word.spellings, word.latin})
-              if (spelling != word.text)
-                ActionChip(
-                  label: Text(
-                    spelling,
-                    style: spelling == word.latin ? null : const TextStyle(fontSize: 19),
-                  ),
-                  onPressed: () => _write(word, spelling),
+          for (final spelling in {...word.spellings, word.latin})
+            if (spelling != word.text)
+              ActionChip(
+                label: Text(
+                  spelling,
+                  style: spelling == word.latin ? null : const TextStyle(fontSize: 19),
                 ),
+                onPressed: () => _write(word, spelling),
+              ),
         ],
       ),
     );

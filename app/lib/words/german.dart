@@ -652,6 +652,18 @@ const german = {
   'Software and font licences': 'Lizenzen von Software und Schriften',
   'Nothing on this device opens {0}': 'Nichts auf diesem Gerät öffnet {0}',
 
+  // Menus that choose one of several
+  'Choose a keyboard': 'Tastatur wählen',
+  'Kinds of differences': 'Arten von Unterschieden',
+  'Kinds of findings': 'Arten von Befunden',
+  'Kinds of citations': 'Arten von Zitaten',
+  'Kinds of names': 'Arten von Namen',
+  'Works': 'Werke',
+  'All works': 'Alle Werke',
+  'Choose a manuscript': 'Handschrift wählen',
+  'Parts of the text': 'Teile des Textes',
+  'Add a language': 'Sprache hinzufügen',
+
   // Phrases and Greek input
   'Phrases': 'Wortfolgen',
   'Recurrent phrases': 'Wiederkehrende Wortfolgen',

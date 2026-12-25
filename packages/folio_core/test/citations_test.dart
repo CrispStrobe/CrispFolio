@@ -193,7 +193,8 @@ void main() {
     expect(cited('Summa', author: 'Thomas Aquinas', id: 'aquinas-st'), isTrue);
     expect(cited('Aristotelis Physica', author: 'Simplicius'), isFalse);
     expect(cited('Augsburg Confession', author: 'Philipp Melanchthon', language: 'en'), isFalse);
-    expect(cited('Poetics', author: 'Aristotle', id: 'aristotle-poetics', language: 'en'), isFalse);
+    expect(cited('Poetics', author: 'Aristotle', id: 'aristotle-poetics', language: 'en'), isTrue);
+    expect(cited('Metaphysics', author: 'Aristotle', language: 'en'), isTrue);
   });
 
   group('resolveCitations & citationGraph', () {
@@ -328,6 +329,12 @@ void main() {
     expect(
       found('Aristotle, Nicomachean Ethics 2.1'),
       'ethica-nicomachea 2.1 (Aristotle, Nicomachean Ethics 2.1)',
+    );
+    expect(found('Aristotle, Poetics 1447a8'), 'poetica 1447a8 (Aristotle, Poetics 1447a8)');
+    expect(found('Aristotle, Categories 1a1'), 'categoriae 1a1 (Aristotle, Categories 1a1)');
+    expect(
+      found('Aristotle, Prior Analytics 24a10'),
+      'analytica-priora 24a10 (Aristotle, Prior Analytics 24a10)',
     );
     expect(
       found('Augustine, Confessions X, 27'),

@@ -11,6 +11,21 @@ Completed plan items and lanes, newest first.
   from texts in places (Cicero, Pliny, Plautus, songs in tragedies, single numbers after a full citation), which
   `PerseusPlaces` and `findCitedPlace` settle. Tried on 24 works: 97 to 100 % of the places are found where
   the edition is complete and has the numbers by which it is cited. Details in [DESIGN](DESIGN.md).
+- **Aristotle in Greek, English and German**: added the `aristotle` collection and
+  `mirror_aristotle.py`: 47 works (including Porphyry's *Isagoge*) from The Aristotle Reader's
+  CC0 line corpus; English facing translations for all 47 works (Reader primaries where
+  worldwide PD clearance was verified, Perseus TEI CC BY-SA 4.0 for Metaphysics, Politics,
+  Nicomachean Ethics, Poetics, Rhetoric and other unsafe primaries, and the Reader's
+  column-aligned public-domain secondaries: Owen for *Categories*, *De Interpretatione* and
+  *Posterior Analytics*, Wallace for *De Anima*); and three Project Gutenberg German
+  translations by Rolfes (*Topik*, *Erste Analytik*) and Gudemann (*Poetik*). Rows are aligned
+  per Bekker column with canonical line milestone annotations (`1094a1`, …); Greek lines are
+  dehyphenated. Derived JSON and raw PG files are mirrored under
+  `authors/<author>/works/<work>/<source>/`; snapshot `tool/aristotle_works.json`;
+  HF commit `f6bef50` (1,835 variants, 767.5 MB). English packs are download-only; Greek and
+  German are store-safe. Extended Aristotle citation patterns beyond the five original works
+  (Categories, Analytics, Topics, Poetics, Rhetoric, Eudemian/Magna Moralia, natural works and
+  more).
 - **Arabic words read by a model are no longer all doubtful**: the share that the reader sees for
   `marks-arabic` and `marks-hebrew` is now how often such words were right, measured on texts that
   the models did not learn from. Before, 998 of 1,000 Arabic words were grey. The marks themselves do
@@ -393,6 +408,13 @@ Completed plan items and lanes, newest first.
   from Vetera Novis are cited like whole Bibles (`MAT.5.3`), so they are compared, searched and
   found like them. All 35,809 verses of the Vulgate match the Clementina; of the 39,768 Greek ones,
   39,696 are in Nestle 1904, and the others are differences of the editions.
+- **Menus in place of rows of buttons**: the screen keyboard has no buttons for languages above the
+  keys. A globe beside the space bar opens a menu with the keyboards, Beta Code and the switch for
+  Arabic in Latin letters, which had a row of its own under every search field; the space bar names
+  the keyboard. `ChoiceMenu` (`app/lib/parts/common.dart`) is one small button for a choice of
+  several and replaces the chips on the pages for collation, checks, citations (now with all works,
+  not only twelve), names, search in one text, manuscripts of a verse, translation and settings.
+  The page for quotations has the screen keyboard too.
 - **Screen keyboard for more scripts** (`app/lib/parts/script_keys.dart`): Hebrew, Arabic, Persian,
   Urdu, Ottoman, Syriac and Coptic as well as Greek, with the layouts of crisp-diacritics.
 - **Phrases and the Greek keyboard reviewed**: phrases are counted once, in 0.6 seconds or less for a

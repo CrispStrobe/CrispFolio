@@ -2,6 +2,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/shelf.dart';
 import '../theme.dart';
 import '../words/words.dart';
 
@@ -80,27 +81,41 @@ class ScriptKeysButton extends StatelessWidget {
   final List<_Keys> _scripts;
 
   @override
-  Widget build(BuildContext context) => IconButton(
-    tooltip: tr('Screen keyboard'),
-    icon: const Icon(Icons.keyboard_outlined),
-    onPressed: () => showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => _ScriptKeysSheet(controller: controller, scripts: _scripts),
-    ),
-  );
+  Widget build(BuildContext context) {
+    // Where nothing but Arabic is meant, Latin letters are always read as such.
+    final shelf = _scripts.contains(_Keys.arabic) && _scripts.length > 1
+        ? context.dependOnInheritedWidgetOfExactType<ShelfScope>()?.notifier
+        : null;
+    return IconButton(
+      tooltip: tr('Screen keyboard'),
+      isSelected: shelf?.typesArabic ?? false,
+      icon: const Icon(Icons.keyboard_outlined),
+      selectedIcon: const Icon(Icons.keyboard),
+      onPressed: () => showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (_) =>
+            _ScriptKeysSheet(controller: controller, scripts: _scripts, latinArabic: shelf),
+      ),
+    );
+  }
 }
 
 class _ScriptKeysSheet extends StatefulWidget {
-  const _ScriptKeysSheet({required this.controller, required this.scripts});
+  const _ScriptKeysSheet({required this.controller, required this.scripts, this.latinArabic});
 
   final TextEditingController controller;
   final List<_Keys> scripts;
 
+  /// Keeps whether Latin letters are read as Arabic, if that can be chosen.
+  final Shelf? latinArabic;
+
   @override
   State<_ScriptKeysSheet> createState() => _ScriptKeysSheetState();
 }
+
+const _keyShape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8)));
 
 class _ScriptKeysSheetState extends State<_ScriptKeysSheet> {
   final _beta = TextEditingController();
@@ -197,6 +212,81 @@ class _ScriptKeysSheetState extends State<_ScriptKeysSheet> {
     );
   }
 
+  /// What the keyboard can be. No choice, no button.
+  List<Widget> _languages() {
+    final beta = widget.scripts.contains(_Keys.greek), shelf = widget.latinArabic;
+    if (widget.scripts.length < 2 && !beta) return const [];
+    MenuItemButton item(String title, _Keys keys, {bool beta = false}) => MenuItemButton(
+      leadingIcon: Icon(
+        Icons.check,
+        size: 18,
+        color: keys == _keys && beta == _betaMode ? null : Colors.transparent,
+      ),
+      onPressed: () => setState(() {
+        _keys = keys;
+        _betaMode = beta;
+      }),
+      child: Text(title),
+    );
+    return [
+      MenuAnchor(
+        menuChildren: [
+          for (final keys in widget.scripts) ...[
+            item(keys.title, keys),
+            if (keys == _Keys.greek) item('${keys.title}, ${tr('Beta Code')}', keys, beta: true),
+          ],
+          if (shelf != null) ...[
+            const Divider(height: 9),
+            CheckboxMenuButton(
+              value: shelf.typesArabic,
+              onChanged: (on) {
+                shelf
+                  ..typesArabic = on!
+                  ..saveSettings();
+                Navigator.pop(context);
+              },
+              child: Tooltip(
+                message: tr('Type mar7aba or marhaba for مرحبا'),
+                child: Text(tr('Arabic in Latin letters')),
+              ),
+            ),
+          ],
+        ],
+        builder: (context, menu, _) => IconButton(
+          tooltip: tr('Choose a keyboard'),
+          icon: const Icon(Icons.language),
+          onPressed: () => menu.isOpen ? menu.close() : menu.open(),
+        ),
+      ),
+      const SizedBox(width: 4),
+    ];
+  }
+
+  /// The row with the space bar, which names the keyboard as on phones.
+  Widget _bottomRow() => Row(
+    children: [
+      ..._languages(),
+      Expanded(
+        child: OutlinedButton(
+          style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44), shape: _keyShape),
+          onPressed: () => _insert(' '),
+          child: Text(
+            _betaMode ? tr('Beta Code') : _keys.title,
+            semanticsLabel: tr('Space'),
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+          ),
+        ),
+      ),
+      const SizedBox(width: 4),
+      IconButton(
+        tooltip: tr('Delete'),
+        icon: const Icon(Icons.backspace_outlined),
+        onPressed: _backspace,
+      ),
+    ],
+  );
+
   Widget _key(String label, VoidCallback onTap, {double size = 18, String? name}) => Expanded(
     child: Padding(
       padding: const EdgeInsets.all(2),
@@ -204,6 +294,7 @@ class _ScriptKeysSheetState extends State<_ScriptKeysSheet> {
         style: OutlinedButton.styleFrom(
           padding: const EdgeInsets.symmetric(vertical: 10),
           minimumSize: const Size(0, 44),
+          shape: _keyShape,
         ),
         onPressed: onTap,
         child: Text(
@@ -217,7 +308,6 @@ class _ScriptKeysSheetState extends State<_ScriptKeysSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.viewInsetsOf(context).bottom),
@@ -225,31 +315,6 @@ class _ScriptKeysSheetState extends State<_ScriptKeysSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final keys in widget.scripts) ...[
-                  ChoiceChip(
-                    label: Text(keys.title),
-                    selected: keys == _keys && !_betaMode,
-                    onSelected: (_) => setState(() {
-                      _keys = keys;
-                      _betaMode = false;
-                    }),
-                  ),
-                  if (keys == _Keys.greek)
-                    ChoiceChip(
-                      label: Text(tr('Beta Code')),
-                      selected: _betaMode,
-                      onSelected: (_) => setState(() {
-                        _keys = keys;
-                        _betaMode = true;
-                      }),
-                    ),
-                ],
-              ],
-            ),
-            const SizedBox(height: 12),
             if (_betaMode) ...[
               TextField(
                 controller: _beta,
@@ -287,25 +352,9 @@ class _ScriptKeysSheetState extends State<_ScriptKeysSheet> {
                   ],
                 ),
               ],
-              const SizedBox(height: 4),
-              Row(
-                children: [
-                  _key('␣', () => _insert(' '), name: tr('Space')),
-                  Expanded(
-                    flex: 2,
-                    child: Padding(
-                      padding: const EdgeInsets.all(2),
-                      child: OutlinedButton.icon(
-                        style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
-                        onPressed: _backspace,
-                        icon: const Icon(Icons.backspace_outlined, size: 20),
-                        label: Text(tr('Delete'), style: theme.textTheme.labelLarge),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
             ],
+            const SizedBox(height: 4),
+            _bottomRow(),
           ],
         ),
       ),

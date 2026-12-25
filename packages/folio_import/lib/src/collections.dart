@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
 
+import 'aristotle.dart';
 import 'ben_yehuda.dart';
 import 'catalogue.dart';
 import 'conllu.dart';
@@ -255,7 +256,7 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.
-const _catalogCommit = '8e8c39816eb9d2313b17e2af9f448aaf472d17e8';
+const _catalogCommit = 'f6bef505cf1e977965a31dbbe545a1c726bb13e1';
 Uri _catalog(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_catalogCommit/$place',
 );
@@ -277,6 +278,9 @@ Future<ImportResult> _benYehuda(PackInfo info, Work work, Loader fetch) async =>
 
 Future<ImportResult> _hadith(PackInfo info, Work work, Loader fetch) async =>
     importHadith(await fetch(_catalog(work.place)), info);
+
+Future<ImportResult> _aristotle(PackInfo info, Work work, Loader fetch) async =>
+    importAristotle(await fetch(_catalog(work.place)), info);
 
 Future<ImportResult> _plato(PackInfo info, Work work, Loader fetch) async =>
     importPlato(await fetch(_catalog(work.place)), info);
@@ -422,6 +426,38 @@ final List<Collection> collections = [
           'cstr/crispfolio-sources/audit/philosophy_works.json.',
     ],
     build: _philosophy,
+  ),
+  Collection(
+    id: 'aristotle',
+    title: 'Aristotle: complete works',
+    about:
+        'The Aristotelian corpus in Greek from The Aristotle Reader, with English translations '
+        'facing it by Bekker column and German Project Gutenberg translations aligned to the same '
+        'Bekker columns and lines, plus Porphyry’s Isagoge',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'The Aristotle Reader, John H. Boyer (code MIT), https://github.com/johnhboyer-sys/aristotle-reader; '
+        'Greek text released CC0 1.0; English translations public domain or Perseus TEI CC BY-SA 4.0; '
+        'German translations from Project Gutenberg, public domain',
+    source: 'https://aristotle.johnhboyer.com',
+    notes: const [
+      'Greek: The Aristotle Reader’s line corpus (CC0 1.0), following editions named per work; '
+          'one passage per Bekker column (for example 1094a), with milestone annotations for the '
+          'printed Bekker lines (1094a1, 1094a2, …). The synthetic columns of the Athenian '
+          'Constitution (chapter 1a, 1b, …) and other non-Bekker works follow the Reader’s scheme.',
+      'English: all 47 works have an English facing translation: the Reader’s primary translations '
+          'where worldwide public-domain clearance was verified; Perseus TEI translations under '
+          'CC BY-SA 4.0 for Metaphysics, Politics and other non-public-domain primaries; and the '
+          'Reader’s column-aligned public-domain secondary translations (Owen for Categories, De '
+          'Interpretatione and Posterior Analytics; Wallace for De Anima). English rows are '
+          'download-only and omitted from store builds.',
+      'German: Project Gutenberg public-domain translations by Eugen Rolfes (Topik, Erste '
+          'Analytik) and Alfred Gudemann (Poetik), split at the printed Bekker marginalia and '
+          'aligned to the Greek by Bekker column. These are store-safe.',
+      'Line milestones are exact for the Greek printed lines and approximate for translations. '
+          'For morphology or lemmata, add the matching GLAUx or Perseus edition as an aid.',
+    ],
+    build: _aristotle,
   ),
   Collection(
     id: 'perseus-greek',

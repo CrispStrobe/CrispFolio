@@ -116,6 +116,8 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).last,
     );
+    await tester.ensureVisible(find.text('About CrispFolio and Impressum'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('About CrispFolio and Impressum'));
     await tester.pumpAndSettle();
     expect(find.textContaining('70190 Stuttgart'), findsOneWidget);
@@ -220,9 +222,7 @@ void main() {
         expect(find.textContaining('1020'), findsOneWidget);
 
         // Selecting witness 01 fetches its single-manuscript transcription beside the text.
-        await tester.ensureVisible(find.widgetWithText(ChoiceChip, '01'));
-        await tester.tap(find.widgetWithText(ChoiceChip, '01'));
-        await tester.pumpAndSettle();
+        await choose(tester, 'Witness', '01');
       },
       () => MockClient((request) async {
         asked.add(request.url);
