@@ -50,12 +50,17 @@ Completed plan items and lanes, newest first.
 
 - **Bonaventure and Cusanus with misread words corrected**: the eleven parts of the Quaracchi *Opera omnia*,
   two smaller Latin editions and the *Opera* of Nicholas of Cusa (Paris 1514) are now finished packs (74 MB
-  in `cstr/crispfolio-sources`). A program corrected 495,058 of 7,334,465 words by those of 83 Latin texts
-  (6.7 %; in the print of 1514 it is 23 %), and keeps what was read. No person has proofread them. The French
+  in `cstr/crispfolio-sources`). A program corrected 531,839 of 7,334,411 words by those of 83 Latin texts
+  (7.3 %; in the print of 1514 it is 23 %), and keeps what was read. No person has proofread them. The French
   and English volumes had few mistakes and the German ones are in Gothic type that was read too badly, so these
   stay as they were. The correction itself (`Misreadings`) now also finds frequent mistakes with letters that
   never stand together (`flnis`, `inflnitum`), and no longer makes `Siehe` of a misread `Liebe`.
   `folio_tools/tool/corrected.dart` makes such packs.
+- **Correction of misread words, measured and improved**: `correction_benchmark.dart` compares corrected scans
+  with proofread texts of the same works. In seven volumes 80 to 90 % of the words were right before and
+  90 to 96 % are now; of the corrections 97 to 99 % are right (Boethius: 90 %). The comparison showed which
+  letters were still missing, such as `8` for `s`, `c` for `g` and `ii` for `n`, and for Gothic type `b` for `d`
+  and `m` for `w`: in a German volume of 1896, 25,400 of 102,900 words are corrected now, 8,000 before.
 - **DID-05 · Latin hexameter scansion layer (`scansion.dart`)**: added `parseManualHexameter`,
   `scanLatinHexameter`, `attachScansionLayer`, and `scansionOf` storing quantities, elisions,
   feet, caesurae, and explicit unresolved diagnostics as a separate non-destructive `scansion`

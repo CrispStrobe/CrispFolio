@@ -14,8 +14,9 @@ import 'package:http/http.dart' as http;
 ///     dart run tool/corrected.dart folder [beginning of the ids …]
 ///
 /// Run it in `packages/folio_tools`. The texts named under `reference` there have to be in
-/// `$FOLIO_HOME` (`folio get …`), since it takes from them which words there are. Afterwards
-/// `tool/generate_works.py` brings the sizes into the catalogue.
+/// `$FOLIO_HOME` (`folio get …`), since it takes from them which words there are.
+/// `$SOURCES`, if set, is a folder with sources that need not be loaded again, each as
+/// `<id>.txt.gz`. Afterwards `tool/generate_works.py` brings the sizes into the catalogue.
 Future<void> main(List<String> arguments) async {
   final folder = Directory(arguments.first)..createSync(recursive: true);
   final file = File('../../tool/corrected_works.json');
@@ -41,12 +42,24 @@ Future<void> main(List<String> arguments) async {
           final id = chosen[next++], work = works[id]!, from = '${work['from']}';
           final language = (await findEntry(id))!.info().language;
           final by = reference[language]!.cast<String>();
-          final bytes = await Isolate.run(() => _make(id, from, by, folder.path));
-          work['bytes'] = bytes;
+          // What an earlier run has made stays.
+          final made = File('${folder.path}/$id.folio.gz');
+          work['bytes'] = made.existsSync()
+              ? made.lengthSync()
+              : await Isolate.run(() => _make(id, from, by, made));
         }
       }(),
   ]);
   file.writeAsStringSync(const JsonEncoder.withIndent(' ').convert(all));
+}
+
+Future<List<int>> _source(String id, String from) async {
+  final kept = File('${Platform.environment['SOURCES']}/$id.txt.gz');
+  if (kept.existsSync()) return gzip.decode(kept.readAsBytesSync());
+  final address = Uri.parse(from.startsWith('https:') ? from : '$_copies$from');
+  final response = await http.get(address);
+  if (response.statusCode != 200) throw HttpException('${response.statusCode}', uri: address);
+  return response.bodyBytes;
 }
 
 File _stored(String id) => File(
@@ -58,21 +71,21 @@ const _copies =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
     'ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/';
 
-Future<int> _make(String id, String from, List<String> by, String folder) async {
-  final address = Uri.parse(from.startsWith('https:') ? from : '$_copies$from');
-  final response = await http.get(address);
-  if (response.statusCode != 200) throw HttpException('${response.statusCode}', uri: address);
-  final scan = importOcr(utf8.decode(response.bodyBytes), (await findEntry(id))!.info());
+Future<int> _make(String id, String from, List<String> by, File file) async {
+  final scan = importOcr(utf8.decode(await _source(id, from)), (await findEntry(id))!.info());
   final made = correctMisreadings(
     Pack.open(scan.pack.build()),
     by.map((id) => Pack.open(_stored(id).readAsBytesSync())),
   );
   final packed = GZipCodec(level: 9).encode(made);
-  File('$folder/$id.folio.gz').writeAsBytesSync(packed);
   final pack = Pack.open(made);
   stdout.writeln(
     '$id: ${correctedWords(pack)} of ${pack.tokenCount} words corrected, '
     '${(packed.length / 1e6).toStringAsFixed(1)} MB',
   );
+  // Under its name only when it is whole.
+  File('${file.path}.part')
+    ..writeAsBytesSync(packed)
+    ..renameSync(file.path);
   return packed.length;
 }
