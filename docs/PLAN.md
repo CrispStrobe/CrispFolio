@@ -64,8 +64,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       [cstr/ancient-greek-accents-GGUF](https://huggingface.co/cstr/ancient-greek-accents-GGUF).
       After that, their addresses in `markModels` name a commit instead of `main`. Not tried on a
       real phone yet.
-    - **FD-7, fewer doubts without case endings**: readings that differ only there are still listed
-      apart, and the share of each is for the word with its ending. Together they would be surer.
+    - **FD-7, fewer doubts without case endings** (claimed): readings that differ only there are
+      still listed apart, and the share of each is for the word with its ending. Together they
+      would be surer.
 23. **Manuscript transcription (HTR)** for medieval codices such as `manuscripta.at` (Latin,
     Middle High and Early New High German, plus Ancient Greek, Hebrew, Arabic, Syriac and Persian).
     Default output is strictly diplomatic so the transcribed source is never normalised; abbreviation

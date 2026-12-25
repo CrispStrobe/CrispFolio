@@ -697,7 +697,9 @@ Future<int> _transcribe(
       : (manifest?.licence ?? Licence.parse('LicenseRef-Unknown'));
   final info = PackInfo(
     id: id,
-    title: parsed.option('title') ?? (manifest != null && manifest.title.isNotEmpty ? manifest.title : id),
+    title:
+        parsed.option('title') ??
+        (manifest != null && manifest.title.isNotEmpty ? manifest.title : id),
     author: parsed.option('author'),
     edition: parsed.option('edition'),
     language: parsed.option('language') ?? 'la',
@@ -705,8 +707,11 @@ Future<int> _transcribe(
     licence: licence,
     attribution:
         parsed.option('attribution') ??
-        (manifest != null && manifest.attribution.isNotEmpty ? manifest.attribution : 'Diplomatic HTR'),
-    source: parsed.option('source') ?? (manifest != null && manifest.id.isNotEmpty ? manifest.id : ''),
+        (manifest != null && manifest.attribution.isNotEmpty
+            ? manifest.attribution
+            : 'Diplomatic HTR'),
+    source:
+        parsed.option('source') ?? (manifest != null && manifest.id.isNotEmpty ? manifest.id : ''),
   );
 
   final HtrEngine engine;
@@ -745,9 +750,7 @@ Future<int> _transcribe(
       again: parsed.flag('again'),
       cancel: cancel,
       onProgress: (done, total, folio, cached) {
-        stderr.writeln(
-          '[$done/$total] $folio${cached ? ' (cached)' : ''}',
-        );
+        stderr.writeln('[$done/$total] $folio${cached ? ' (cached)' : ''}');
       },
     );
     if (parsed.flag('json')) {

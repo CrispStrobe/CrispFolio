@@ -96,97 +96,97 @@ void main() {
     expect(folioLabelFromPath('front.png', 4), 'front');
   });
 
-  test('transcribeManuscript builds diplomatic multi-column pack, marks doubts, cancels & resumes', () async {
-    final tmp = Directory.systemTemp.createTempSync('folio_htr_test_');
-    addTearDown(() => tmp.deleteSync(recursive: true));
+  test(
+    'transcribeManuscript builds diplomatic multi-column pack, marks doubts, cancels & resumes',
+    () async {
+      final tmp = Directory.systemTemp.createTempSync('folio_htr_test_');
+      addTearDown(() => tmp.deleteSync(recursive: true));
 
-    final scans = Directory('${tmp.path}/scans')..createSync();
-    File('${scans.path}/cod_001r.png').writeAsBytesSync(utf8.encode('fake-1r'));
-    File('${scans.path}/cod_001v.png').writeAsBytesSync(utf8.encode('fake-1v'));
+      final scans = Directory('${tmp.path}/scans')..createSync();
+      File('${scans.path}/cod_001r.png').writeAsBytesSync(utf8.encode('fake-1r'));
+      File('${scans.path}/cod_001v.png').writeAsBytesSync(utf8.encode('fake-1v'));
 
-    final lib = FolderLibrary(Directory('${tmp.path}/shelf'));
-    final cancel = CancellationToken();
+      final lib = FolderLibrary(Directory('${tmp.path}/shelf'));
+      final cancel = CancellationToken();
 
-    // 1. First run cancels right after folio 1r completes
-    final firstEngine = _FakeHtrEngine((bytes, idx) async {
-      final label = utf8.decode(bytes);
-      if (idx == 0) {
-        cancel.cancel();
-      }
-      return _twoColumnPage(label);
-    });
+      // 1. First run cancels right after folio 1r completes
+      final firstEngine = _FakeHtrEngine((bytes, idx) async {
+        final label = utf8.decode(bytes);
+        if (idx == 0) {
+          cancel.cancel();
+        }
+        return _twoColumnPage(label);
+      });
 
-    final exitCancelled = await runCli(
-      [
-        'transcribe',
-        scans.path,
-        '--id=cod4135',
-        '--title=Cod. 4135',
-        '--language=la',
-        '--doubt=0.75',
-      ],
-      library: lib,
-      cancel: cancel,
-      htrEngine: firstEngine,
-    );
-    expect(exitCancelled, 130);
-    expect(firstEngine.calls, 1);
+      final exitCancelled = await runCli(
+        [
+          'transcribe',
+          scans.path,
+          '--id=cod4135',
+          '--title=Cod. 4135',
+          '--language=la',
+          '--doubt=0.75',
+        ],
+        library: lib,
+        cancel: cancel,
+        htrEngine: firstEngine,
+      );
+      expect(exitCancelled, 130);
+      expect(firstEngine.calls, 1);
 
-    // 2. Second run resumes: 1r comes from cache, only 1v invokes engine
-    final secondEngine = _FakeHtrEngine((bytes, idx) async {
-      return _twoColumnPage(utf8.decode(bytes));
-    });
-    final exitOk = await runCli(
-      [
-        'transcribe',
-        scans.path,
-        '--id=cod4135',
-        '--title=Cod. 4135',
-        '--language=la',
-        '--doubt=0.75',
-      ],
-      library: lib,
-      htrEngine: secondEngine,
-    );
-    expect(exitOk, 0);
-    expect(secondEngine.calls, 1); // 1r was cached!
+      // 2. Second run resumes: 1r comes from cache, only 1v invokes engine
+      final secondEngine = _FakeHtrEngine((bytes, idx) async {
+        return _twoColumnPage(utf8.decode(bytes));
+      });
+      final exitOk = await runCli(
+        [
+          'transcribe',
+          scans.path,
+          '--id=cod4135',
+          '--title=Cod. 4135',
+          '--language=la',
+          '--doubt=0.75',
+        ],
+        library: lib,
+        htrEngine: secondEngine,
+      );
+      expect(exitOk, 0);
+      expect(secondEngine.calls, 1); // 1r was cached!
 
-    final pack = await lib.open('cod4135');
-    expect(pack.info.edition, contains('Diplomatic HTR'));
-    expect(pack.info.edition, contains('kraken-ppocrv6-small-f16.gguf'));
-    expect(pack.passageCount, 4);
-    expect(pack.refs[0], '1ra.1');
-    expect(pack.refs[1], '1rb.1');
-    expect(pack.refs[2], '1va.1');
-    expect(pack.refs[3], '1vb.1');
+      final pack = await lib.open('cod4135');
+      expect(pack.info.edition, contains('Diplomatic HTR'));
+      expect(pack.info.edition, contains('kraken-ppocrv6-small-f16.gguf'));
+      expect(pack.passageCount, 4);
+      expect(pack.refs[0], '1ra.1');
+      expect(pack.refs[1], '1rb.1');
+      expect(pack.refs[2], '1va.1');
+      expect(pack.refs[3], '1vb.1');
 
-    // Strictly diplomatic characters preserved unmodified
-    expect(pack.passageText(0), contains('p\u0303ncipio'));
-    expect(pack.passageText(0), contains('fake-1r'));
-    expect(pack.passageText(1), contains('\u017fcriptu\u0303'));
-    expect(pack.passageText(2), contains('fake-1v'));
+      // Strictly diplomatic characters preserved unmodified
+      expect(pack.passageText(0), contains('p\u0303ncipio'));
+      expect(pack.passageText(0), contains('fake-1r'));
+      expect(pack.passageText(1), contains('\u017fcriptu\u0303'));
+      expect(pack.passageText(2), contains('fake-1v'));
 
-    // Line annotations & doubt annotations present
-    final lineAnns = pack.annotations.where((a) => a.type == 'line').toList();
-    expect(lineAnns.length, 4);
-    final doubtAnns = pack.annotations.where((a) => a.type == 'doubt').toList();
-    expect(doubtAnns.length, 2); // column b lines (0.62 < 0.75)
+      // Line annotations & doubt annotations present
+      final lineAnns = pack.annotations.where((a) => a.type == 'line').toList();
+      expect(lineAnns.length, 4);
+      final doubtAnns = pack.annotations.where((a) => a.type == 'doubt').toList();
+      expect(doubtAnns.length, 2); // column b lines (0.62 < 0.75)
 
-    // 3. Third run with --again re-transcribes both folios
-    final thirdEngine = _FakeHtrEngine((bytes, idx) async => _twoColumnPage('again-${utf8.decode(bytes)}'));
-    final exitAgain = await runCli(
-      [
-        'transcribe',
-        scans.path,
-        '--id=cod4135',
-        '--again',
-      ],
-      library: lib,
-      htrEngine: thirdEngine,
-    );
-    expect(exitAgain, 0);
-    expect(thirdEngine.calls, 2);
-  });
+      // 3. Third run with --again re-transcribes both folios
+      final thirdEngine = _FakeHtrEngine(
+        (bytes, idx) async => _twoColumnPage('again-${utf8.decode(bytes)}'),
+      );
+      final exitAgain = await runCli(
+        ['transcribe', scans.path, '--id=cod4135', '--again'],
+        library: lib,
+        htrEngine: thirdEngine,
+      );
+      expect(exitAgain, 0);
+      expect(thirdEngine.calls, 2);
+    },
+  );
 
   test('resolveFolioSources fetches and filters IIIF Presentation v2 manifest canvases', () async {
     final manifestJson = jsonEncode({

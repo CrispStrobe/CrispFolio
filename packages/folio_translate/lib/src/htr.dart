@@ -43,7 +43,9 @@ class HtrRegion {
     id: '${json['id'] ?? ''}',
     type: '${json['type'] ?? 'text'}',
     bbox: [for (final v in (json['bbox'] as List<Object?>? ?? const [])) (v as num).toDouble()],
-    polygon: [for (final p in (json['polygon'] as List<Object?>? ?? const [])) HtrPoint.fromJson(p)],
+    polygon: [
+      for (final p in (json['polygon'] as List<Object?>? ?? const [])) HtrPoint.fromJson(p),
+    ],
     score: (json['score'] as num?)?.toDouble() ?? 0.0,
   );
 }

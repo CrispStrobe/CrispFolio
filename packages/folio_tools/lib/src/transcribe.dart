@@ -18,11 +18,7 @@ const _imageExtensions = {'.png', '.jpg', '.jpeg', '.bmp', '.gif', '.ppm', '.pgm
 
 /// One input folio scheduled for HTR transcription.
 class FolioImageSource {
-  const FolioImageSource({
-    required this.folio,
-    required this.imageRef,
-    required this.loadBytes,
-  });
+  const FolioImageSource({required this.folio, required this.imageRef, required this.loadBytes});
 
   /// Folio label (e.g. `1r`, `12v`, `001`).
   final String folio;
@@ -128,12 +124,7 @@ ManuscriptPage htrPageToManuscriptPage(
           ? (x: minX, y: minY, width: maxX - minX, height: maxY - minY)
           : null;
       regions.add(
-        ManuscriptRegion(
-          id: 'col_$col',
-          type: colType ?? 'MainZone',
-          lines: msLines,
-          box: regBox,
-        ),
+        ManuscriptRegion(id: 'col_$col', type: colType ?? 'MainZone', lines: msLines, box: regBox),
       );
     }
   }
@@ -158,8 +149,10 @@ String folioLabelFromPath(String path, int fallbackIndex) {
   final base = slash < 0 ? path : path.substring(slash + 1);
   final dot = base.lastIndexOf('.');
   final stem = dot > 0 ? base.substring(0, dot) : base;
-  final rv = RegExp(r'(?:^|[^0-9])0*([1-9]\d*[rv])(?:$|[^a-zA-Z0-9])', caseSensitive: false)
-      .firstMatch(stem);
+  final rv = RegExp(
+    r'(?:^|[^0-9])0*([1-9]\d*[rv])(?:$|[^a-zA-Z0-9])',
+    caseSensitive: false,
+  ).firstMatch(stem);
   if (rv != null) return rv.group(1)!.toLowerCase();
   final trailingNum = RegExp(r'0*([1-9]\d*)$').firstMatch(stem);
   if (trailingNum != null) return trailingNum.group(1)!;
@@ -182,7 +175,8 @@ Future<({List<FolioImageSource> sources, IiifManifest? manifest})> resolveFolioS
   if (inputs.length == 1) {
     final single = inputs.single;
     final isUrl = single.startsWith('http://') || single.startsWith('https://');
-    final isJsonFile = !isUrl && single.toLowerCase().endsWith('.json') && File(single).existsSync();
+    final isJsonFile =
+        !isUrl && single.toLowerCase().endsWith('.json') && File(single).existsSync();
     if (isUrl || isJsonFile) {
       final ownClient = client == null;
       final httpClient = client ?? http.Client();
@@ -245,12 +239,11 @@ Future<({List<FolioImageSource> sources, IiifManifest? manifest})> resolveFolioS
       throw UserError('There is no file or folder "$raw"');
     }
     if (type == FileSystemEntityType.directory) {
-      final found = Directory(raw)
-          .listSync()
-          .whereType<File>()
-          .where((f) => _hasImageExtension(f.path))
-          .toList()
-        ..sort((a, b) => _naturalCompare(a.path, b.path));
+      final found =
+          Directory(
+              raw,
+            ).listSync().whereType<File>().where((f) => _hasImageExtension(f.path)).toList()
+            ..sort((a, b) => _naturalCompare(a.path, b.path));
       files.addAll(found);
     } else {
       files.add(File(raw));
@@ -265,11 +258,7 @@ Future<({List<FolioImageSource> sources, IiifManifest? manifest})> resolveFolioS
     final file = files[i];
     final folio = folioLabelFromPath(file.path, i + 1);
     sources.add(
-      FolioImageSource(
-        folio: folio,
-        imageRef: file.path,
-        loadBytes: () => file.readAsBytes(),
-      ),
+      FolioImageSource(folio: folio, imageRef: file.path, loadBytes: () => file.readAsBytes()),
     );
   }
   if (folioRange != null && folioRange.trim().isNotEmpty) {
@@ -306,12 +295,7 @@ List<FolioImageSource> _filterSourcesByRange(List<FolioImageSource> sources, Str
     title: 'local',
     canvases: [
       for (var i = 0; i < sources.length; i++)
-        IiifCanvas(
-          index: i + 1,
-          id: '$i',
-          label: sources[i].folio,
-          imageUrl: sources[i].imageRef,
-        ),
+        IiifCanvas(index: i + 1, id: '$i', label: sources[i].folio, imageUrl: sources[i].imageRef),
     ],
   );
   final chosen = selectIiifCanvases(manifest, range);
@@ -379,25 +363,23 @@ Future<TranscriptionSummary> transcribeManuscript(
         cropMode: cropMode,
       );
       final part = File('${cacheFile.path}.part');
-      await part.writeAsString('${const JsonEncoder.withIndent('  ').convert(pageResult.toJson())}\n');
+      await part.writeAsString(
+        '${const JsonEncoder.withIndent('  ').convert(pageResult.toJson())}\n',
+      );
       await part.rename(cacheFile.path);
       transcribed++;
     }
 
     if (pageResult.segmenter.isNotEmpty) segName ??= pageResult.segmenter;
     if (pageResult.recognizer.isNotEmpty) recName ??= pageResult.recognizer;
-    pages.add(
-      htrPageToManuscriptPage(pageResult, folio: source.folio, image: source.imageRef),
-    );
+    pages.add(htrPageToManuscriptPage(pageResult, folio: source.folio, image: source.imageRef));
     onProgress?.call(i + 1, sources.length, source.folio, fromCache);
   }
 
   final modelTag = [?recName, ?segName].join(' + ');
-  final edition = info.edition ?? (modelTag.isNotEmpty ? 'Diplomatic HTR ($modelTag)' : 'Diplomatic HTR');
-  final enrichedInfo = PackInfo.fromJson({
-    ...info.toJson(),
-    'edition': edition,
-  });
+  final edition =
+      info.edition ?? (modelTag.isNotEmpty ? 'Diplomatic HTR ($modelTag)' : 'Diplomatic HTR');
+  final enrichedInfo = PackInfo.fromJson({...info.toJson(), 'edition': edition});
 
   final imported = importManuscriptPages(pages, enrichedInfo, doubtThreshold: doubtThreshold);
   final packBytes = imported.pack.build();
