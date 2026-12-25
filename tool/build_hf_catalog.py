@@ -624,6 +624,10 @@ tables under `catalog/` are the same data split by level.
 
 Total: **{len(c.variants)} files**, **{total_bytes / 1e6:.1f} MB**.
 
+Besides these, `packs/` has works of Latin church fathers and Carolingian writers ready to open in
+CrispFolio (CC BY-SA 4.0, from Latin Wikisource). They are not in `manifest.jsonl`; see `packs/README.md`
+and `packs/index.jsonl`.
+
 ## Rights and attribution
 
 Every source record carries its licence and credit. Project Gutenberg e-texts are

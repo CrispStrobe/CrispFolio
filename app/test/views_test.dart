@@ -250,8 +250,8 @@ void main() {
       plain('symp', 'grc', 'Δοκῶ μοι περὶ ὧν πυνθάνεσθε.\n\nΚαὶ γὰρ ἐτύγχανον.'),
       plain('symp-loeb', 'en', 'In my belief I am well rehearsed.\n\nFor the other day.'),
       plain('symp-jowett', 'en', 'Concerning the things about which you ask.\n\nThe other day.'),
-      // Its only paragraph is a whole chapter, so that the numbers do not correspond.
-      plain('other', 'de', 'Ein einziger Absatz ohne Entsprechung. ' * 20),
+      // The same number stands for much more text.
+      plain('other', 'de', 'Ein einziger Absatz ohne Entsprechung. ' * 8),
     ]);
     final reader = ReaderController(shelf: shelf, pack: await shelf.open('symp'));
     addTearDown(reader.dispose);

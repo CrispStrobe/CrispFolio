@@ -543,6 +543,26 @@ final List<Collection> collections = [
     build: _migneLatin,
   ),
   Collection(
+    id: 'migne-carolingian',
+    title: 'Carolingian writers, after Migne',
+    about:
+        'Works of four scholars of the 9th century in Latin: John Scotus Eriugena with his Periphyseon, '
+        'Alcuin, Rabanus Maurus with his encyclopedia and commentaries on the Bible, Paschasius Radbertus',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
+        'Corpus Corporum, University of Zurich',
+    source: 'https://la.wikisource.org',
+    notes: const [
+      'The editions reprinted by J.-P. Migne (Paris 1851–1864): critical editions differ. '
+          'Introductions before the first chapter are by the editors.',
+      'Where Migne has no numbers below the chapter, the paragraphs are counted, and those of more '
+          'than 500 words divided.',
+    ],
+    closedToBrowsers: true,
+    build: _migneLatin,
+  ),
+  Collection(
     id: 'patrologia-latina-migne',
     title: 'Patrologia Latina (Migne), all volumes',
     about:
