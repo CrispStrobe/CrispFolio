@@ -173,7 +173,8 @@ for passages like one in such a text, no model is needed then; for words of one'
   A word that the reference has once in a million counts as a misprint there if the scan has it far more
   often (`hoe` for `hoc`). A digit between letters is misread, a number is not.
 - `folio_tools/tool/correction_benchmark.dart` compares a corrected scan with the same work as people have
-  typed it. The texts compared with, and others of their author, were not among the reference:
+  typed it. The texts compared with were not among the reference, nor were others of their author, except for
+  Augustine:
 
   | scan | words compared | right before | right after | corrections that are right |
   | --- | --- | --- | --- | --- |
