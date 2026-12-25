@@ -70,9 +70,29 @@ class PublishAssetsTest(unittest.TestCase):
         self.assertIn("Ä", merged)
 
     def test_only_the_three_folders_are_taken(self) -> None:
-        for path in ("models/m.zip.1", "other/x", "packs/p"):
+        (self.folder / "meaning").mkdir()
+        for path in (
+            "models/m.zip.1", "models/m.whl", "models/m.zip.part", "other/x",
+            "packs/p.folio.gz", "packs/p.folio.gz.part", "packs/index.jsonl",
+            "packs/.private.folio.gz", "models/.env", "meaning/nt.meaning", "meaning/log",
+        ):
             (self.folder / path).write_bytes(b"1")
-        self.assertEqual([p.name for p in publish.files_of(self.folder)], ["p", "m.zip.1"])
+        self.assertEqual(
+            [p.name for p in publish.files_of(self.folder)],
+            ["p.folio.gz", "m.whl", "m.zip.1", "nt.meaning"],
+        )
+
+    def test_links_cannot_publish_outside_the_staging_area(self) -> None:
+        secret = self.folder / "other" / "secret"
+        secret.write_bytes(b"private")
+        link = self.folder / "models" / "m.whl"
+        link.symlink_to(secret)
+        with self.assertRaisesRegex(ValueError, "symbolic link"):
+            publish.files_of(self.folder)
+        link.unlink()
+        (self.folder / "meaning").symlink_to(secret.parent, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "symbolic link"):
+            publish.files_of(self.folder)
 
 
 if __name__ == "__main__":

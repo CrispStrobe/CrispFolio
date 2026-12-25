@@ -31,6 +31,36 @@ Completed plan items and lanes, newest first.
   key to the abbreviations of grammar. The reader shows the words, their numbers and the
   transliteration. `OriginalWords` in `folio_core`. Also: columns in plain text keep the order of
   Hebrew and Arabic words, and name the verse.
+- **DID-05**. Improved Latin glide, diphthong and hiatus handling and ranked
+  readings using word endings and word breaks. Verified Latin and Greek in Dart.
+  [Independent benchmarks](HEXAMETER.md) include a new CC BY Latin test set of
+  3,820 distinct lines across four poets.
+- **DID-05**. Added annotated hexameters across four Latin works and three Greek
+  works. Tests cover metre, elision, two caesura types, synizesis, the spondaic
+  fifth foot and Greek annotation round trips. Latin now separates the vowels of
+  *deum* while preserving the diphthong in *seu*. The benchmark compares marked
+  and unmarked Latin, with a separate breakdown of Greek prediction errors.
+- **DID-01 and DID-02**. Reports carry edition metadata where available. Review
+  rejects inconsistent versions and labels. The word profiler records peak RSS.
+- **DID-01**. Added Acts, Romans and optional Augustine labels, passage-level lemma
+  coverage checks, and a per-mode summary with a review list of candidate references.
+- **DID-02**. Dictionary columns account for enlarged text. Added viewport tests
+  and a profiler for local word usage and same-language collection counts.
+- **DID-05**. Added separate Latin and Greek evaluation paths. Latin recognises
+  consonantal initial i before vowels, treats qu as one consonant, and normalises
+  combining marks for analysis. Automatic scans no longer assert a third-foot
+  caesura without evidence.
+- **DID-02 and DID-05**. Word usage separates suggested readings using model notes
+  and token flags. The Latin passage panel prefers a saved scan and can suggest a
+  pattern without writing to the text. Updating a scan preserves other lines.
+- **Asset publishing**. Stage only finished pack, model and direction files. Exclude
+  temporary files and reject linked staging directories or linked outputs.
+- **Word links corrected by hand**: a tap on a word shows in its details what it is linked to in
+  the text beside it, from either side. "Correct the link" offers the words of the passage there as
+  buttons for a finger, and "Back to the link of the program" takes a correction back. Corrections
+  stand in a layer of their own (`link:=<source>`), so they stay when the texts are linked again,
+  and every view and export that uses links follows them. A word that the reader adds gives up what
+  a program had linked it to. Tested at 360 × 640 and on a desktop in `translate_test.dart`.
 - **Finished files moved from the site to Hugging Face**: 127 packs, the copies of greCy and the
   directions for the search by meaning of nine Bibles (774 MB) are in `cstr/crispfolio-sources` now.
   All editions load them from there, at a fixed commit. The site of the web app had 860 MB and grew

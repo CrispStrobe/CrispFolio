@@ -1362,6 +1362,26 @@ class Shelf extends ChangeNotifier
     return open(id);
   }
 
+  /// Stores how a reader corrected the links between two texts, and gives the
+  /// one that holds them.
+  Future<Pack> correctLinks(LinkChange change) async {
+    final id = change.stored, cancel = CancellationToken();
+    await _inTurn(id, cancel, () async {
+      if (!has(id)) return;
+      await _change(
+        id,
+        cancel,
+        (text) async => _addTo((
+          add: build.Addition.links,
+          text: text,
+          sources: [await _bytes(change.source), linksToJson(change.links)],
+          read: null,
+        ), cancel: cancel),
+      );
+    });
+    return open(id);
+  }
+
   /// Adds what each word means at its place. Downloads the dictionary that
   /// knows it if it is not there yet.
   Future<void> addMeanings(String id) =>

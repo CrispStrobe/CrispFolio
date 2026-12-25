@@ -5,6 +5,50 @@ import 'package:test/test.dart';
 
 void main() {
   group('DID-05 Latin hexameter scansion layer', () {
+    test('separates hiatus from contracted pairs in unmarked epic', () {
+      for (final (word, count) in [
+        ('aer', 2),
+        ('aere', 3),
+        ('aetas', 2),
+        ('Danaum', 3),
+        ('aurum', 2),
+        ('coercuit', 4),
+        ('coeptis', 2),
+        ('Teucria', 3),
+        ('deinde', 2),
+        ('cui', 1),
+        ('huic', 1),
+        ('fuit', 2),
+      ]) {
+        expect(scanLatinHexameter(word).syllables, hasLength(count), reason: word);
+      }
+    });
+
+    test('glides do not consume marked short vowels or a following nucleus', () {
+      for (final (word, count) in [
+        ('sanguine', 3),
+        ('lingua', 2),
+        ('suadent', 2),
+        ('sua', 2),
+        ('persuādet', 3),
+        ('subiectis', 3),
+        ('coniugis', 3),
+        ('quia', 2),
+        ('abiete', 3),
+        ('abĭete', 4),
+      ]) {
+        expect(scanLatinHexameter(word).syllables, hasLength(count), reason: word);
+      }
+      expect(scanLatinHexameter('sanguine').syllables.first.byPosition, isTrue);
+      expect(scanLatinHexameter('subiectis').syllables.first.byPosition, isTrue);
+    });
+
+    test('ambiguous aere allows bronze if the air reading cannot fit', () {
+      final scan = scanLatinHexameter('aere cavo clipeum, magni gestamen Abantis');
+      expect(scan.resolved, isTrue);
+      expect(scan.syllables.first.text, 'ae');
+      expect(scan.caesuraFoot, isNull);
+    });
     test(
       'parses manually annotated Vergil Aeneid 1.1–3 with caesurae, elisions, and unresolved lines',
       () {
@@ -52,9 +96,31 @@ void main() {
       },
     );
 
+    test('eu distinguishes ordinary hiatus from particles and interjections', () {
+      for (final word in ['deum', 'meus', 'deus']) {
+        expect(scanLatinHexameter(word).syllables, hasLength(2), reason: word);
+      }
+      for (final word in ['ceu', 'heu', 'neu', 'seu', 'heus']) {
+        expect(scanLatinHexameter(word).syllables, hasLength(1), reason: word);
+      }
+    });
+
+    test('qu is one consonant and initial consonantal i prevents elision', () {
+      final aqua = scanLatinHexameter('ăqua');
+      expect(aqua.syllables.first.byPosition, isFalse);
+      expect(aqua.syllables.first.quantity, SyllableQuantity.short);
+      expect(scanLatinHexameter('alta iacent').elisions, isEmpty);
+      expect(scanLatinHexameter('alta īre').elisions, hasLength(1));
+      expect(scanLatinHexameter('alta hora').elisions, hasLength(1));
+      final decomposed = scanLatinHexameter('a\u0304');
+      expect(decomposed.syllables.single.quantity, SyllableQuantity.long);
+      expect(decomposed.sourceText, 'a\u0304');
+    });
+
     test('automatically scans Latin hexameters with elision and marks prose unresolved', () {
       final aen1 = scanLatinHexameter('Arma virumque canō, Trōiae quī prīmus ab ōrīs', ref: '1.1');
       expect(aen1.resolved, isTrue);
+      expect(aen1.caesuraFoot, isNull);
       expect(aen1.provenance, ScanProvenance.automatic);
       expect(aen1.feet, hasLength(6));
       expect(aen1.feet[4].kind, FootKind.dactyl);
@@ -72,7 +138,12 @@ void main() {
       expect(prose.resolved, isFalse);
       expect(prose.unresolvedReason, isNotEmpty);
 
-      // Greek must be refused until separately evaluated (DID-05).
+      expect(
+        () => scanLatinHexameter('An English sentence', language: 'en'),
+        throwsFormatException,
+      );
+
+      // The Latin entry point still rejects Greek.
       expect(
         () =>
             scanLatinHexameter('μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος', ref: 'Il.1.1', language: 'grc'),
@@ -100,7 +171,9 @@ void main() {
         ..token('quī', after: ' ')
         ..token('prīmus', after: ' ')
         ..token('ab', after: ' ')
-        ..token('ōrīs');
+        ..token('ōrīs')
+        ..passage('1.2')
+        ..token('Italiam');
       final original = Pack.open(builder.build());
 
       final scan = parseManualHexameter(
@@ -117,6 +190,13 @@ void main() {
       expect(loaded!.resolved, isTrue);
       expect(loaded.firstFourScheme, 'DDSS');
       expect(loaded.caesuraFoot, 3);
+
+      final second = scanLatinHexameter(original.passageText(1), ref: '1.2');
+      final edited = Pack.open(attachScansionLayer(withLayer, [second]));
+      final again = Pack.open(attachScansionLayer(edited, [second]));
+      expect(scansionOf(again, 0)!.provenance, ScanProvenance.manual);
+      expect(scansionOf(again, 1)!.resolved, isFalse);
+      expect(again.annotations.where((a) => a.type == scansionAnnotationType), hasLength(2));
     });
   });
 }

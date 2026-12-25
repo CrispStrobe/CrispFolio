@@ -1,0 +1,170 @@
+part of 'scansion.dart';
+
+class _Vowel {
+  _Vowel(this.text, this.word, this.natural);
+
+  final String text;
+  final int word;
+  final int natural; // 1 long, -1 short, 0 ambiguous
+  String following = '';
+  bool initialCluster = false;
+
+  bool get position => following.length >= 2;
+
+  bool get flexible =>
+      position && (initialCluster || RegExp(r'^[πβφτδθκγχ][λρμν]$').hasMatch(following));
+}
+
+final _pair = RegExp(r'^(αι|ει|οι|υι|αυ|ευ|ου|ηυ|ωυ)$');
+final _accent = RegExp(r'[\u0300\u0301\u0313\u0314\u0342\u0345]');
+final _longMark = RegExp(r'[ηω\u0304\u0342\u0345]');
+
+List<_Vowel> _nuclei(List<String> words, bool contract) {
+  final out = <_Vowel>[];
+  for (var w = 0; w < words.length; w++) {
+    final letters = <String>[];
+    for (final rune in decompose(words[w].toLowerCase())) {
+      final c = String.fromCharCode(rune);
+      if (rune >= 0x300 && rune <= 0x36f && letters.isNotEmpty) {
+        letters[letters.length - 1] += c;
+      } else if (RegExp(r'^[α-ωϝ]$').hasMatch(c)) {
+        letters.add(c);
+      } else {
+        throw const FormatException('Expected ancient Greek letters');
+      }
+    }
+    for (var i = 0; i < letters.length; i++) {
+      var text = letters[i];
+      final c = text[0];
+      if (!'αεηιουω'.contains(c)) {
+        if (out.isNotEmpty) {
+          final last = out.last;
+          if (last.following.isEmpty && last.word != w) last.initialCluster = true;
+          last.following += 'ζξψ'.contains(c) ? c + c : c;
+        }
+        continue;
+      }
+      var quantity = _longMark.hasMatch(text) ? 1 : 0;
+      if ('εο'.contains(c) || text.contains('\u0306')) quantity = -1;
+      if (i + 1 < letters.length) {
+        final next = letters[i + 1];
+        final pair = c + next[0];
+        if ((_pair.hasMatch(pair) || (contract && pair == 'εω')) &&
+            !_accent.hasMatch(text) &&
+            !next.contains('\u0308')) {
+          text += next;
+          quantity = 1;
+          i++;
+        }
+      }
+      out.add(_Vowel(compose(text), w, quantity));
+    }
+  }
+  return out;
+}
+
+// Enumerate only 32 layouts per reading. Penalise exceptional lengthening
+// more than correption and a missing third-foot break. Never shorten an
+// unambiguously closed syllable or an internal long vowel.
+int _cost(List<_Vowel> vowels, String pattern) {
+  var score = 0;
+  for (var i = 0; i < pattern.length - 1; i++) {
+    final v = vowels[i];
+    if (pattern[i] == 'u') {
+      if (v.position) {
+        if (!v.flexible || 'ζξψ'.contains(v.following[0])) return 100;
+        score += 2;
+      }
+      if (v.natural == 1) {
+        if (v.following.isNotEmpty || v.word == vowels[i + 1].word) return 100;
+        score++;
+      }
+    } else if (!v.position && v.natural == -1) {
+      score += 6;
+    }
+  }
+  return score;
+}
+
+/// Experimental epic hexameter. Written elisions are already truncated.
+/// Output links each NFC nucleus to its word, preserving the original line.
+HexameterLineScan scanGreekHexameter(String line, {String ref = ''}) {
+  var best = 15;
+  var layout = '';
+  var chosen = <_Vowel>[];
+  int? caesura;
+  if (line.length <= 300 && !line.contains(RegExp(r'[\r\n]'))) {
+    final input = line.replaceAll('ʼ', '’');
+    final words = [for (final m in _wordSplitRe.allMatches(input)) m[0]!];
+    for (final contract in [false, true]) {
+      final vowels = _nuclei(words, contract);
+      if (vowels.length < 12 || vowels.length > 17) continue;
+      for (var mask = 0; mask < 32; mask++) {
+        final feet = <String>[];
+        for (var f = 0; f < 5; f++) {
+          feet.add((mask & (1 << f)) == 0 ? '-uu' : '--');
+        }
+        feet.add('-x');
+        final pattern = feet.join();
+        if (pattern.length != vowels.length) continue;
+        final start = feet[0].length + feet[1].length;
+        var cut = false;
+        for (var j = start + 1; j < start + feet[2].length; j++) {
+          if (vowels[j - 1].word != vowels[j].word) cut = true;
+        }
+        var cost = _cost(vowels, pattern);
+        if (!cut) cost += 2;
+        if (contract) cost++;
+        if (feet[4] == '--') cost += 3;
+        if (cost < best) {
+          best = cost;
+          layout = feet.join('|');
+          chosen = vowels;
+          caesura = cut ? 3 : null;
+        }
+      }
+    }
+  }
+
+  final all = <SyllableScan>[];
+  final result = <MetricalFoot>[];
+  if (layout.isNotEmpty) {
+    for (final foot in layout.split('|')) {
+      final group = <SyllableScan>[];
+      for (final symbol in foot.split('')) {
+        final v = chosen[all.length];
+        final syllable = SyllableScan(
+          text: v.text,
+          wordIndex: v.word,
+          byPosition: symbol == '-' && v.position,
+          quantity: switch (symbol) {
+            '-' => SyllableQuantity.long,
+            'u' => SyllableQuantity.short,
+            _ => SyllableQuantity.anceps,
+          },
+        );
+        all.add(syllable);
+        group.add(syllable);
+      }
+      result.add(
+        MetricalFoot(
+          number: result.length + 1,
+          kind: foot.length == 3 ? FootKind.dactyl : FootKind.spondee,
+          syllables: List.unmodifiable(group),
+        ),
+      );
+    }
+  }
+  return HexameterLineScan(
+    ref: ref,
+    sourceText: line,
+    language: 'grc',
+    provenance: ScanProvenance.automatic,
+    syllables: List.unmodifiable(all),
+    feet: List.unmodifiable(result),
+    elisions: const [],
+    resolved: result.isNotEmpty,
+    caesuraFoot: caesura,
+    unresolvedReason: result.isEmpty ? 'No supported Greek hexameter reading' : '',
+  );
+}

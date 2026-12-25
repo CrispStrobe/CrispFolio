@@ -173,6 +173,8 @@ texts without being asked:
 The app links the words of a translation by itself as soon as it stands beside a text, unless
 both are very long, and with such a model if it is there. "Link words automatically" in the
 options turns that off. "Link the words better" offers the model.
+Where a link is wrong, tap the word and then "Correct the link"; it stays when the texts are linked
+again.
 
 ## Export
 
@@ -278,34 +280,109 @@ Use `exact` for printed tokens including case and accents, `spelling` for normal
 forms, or `lemma` to skip untagged texts and words. Repeated matches are paired in
 reading order. A match suggests a passage to check and does not establish borrowing.
 
+## Reading editions and witnesses
+
+- Copy a link to a cited range to reopen its edition, comparison and passage boundaries.
+  A missing edition is identified so the reader can install the intended text.
+- For EpiDoc, switch between the diplomatic text and the editor’s normalised reading.
+  For manuscript TEI, use the `tei-ms` export to retain facsimile references and page
+  and column breaks. See [medieval acquisition](docs/MEDIEVAL_ACQUISITION.md) for
+  witness inventories and permissions. A catalogue record alone grants no scan rights.
+- Open a single verse and choose **Latin hexameter** or **Experimental Greek
+  hexameter** (Ancient Greek, `grc`). A stored scan takes
+  precedence. Otherwise the reader tries a local suggestion without saving it.
+  The panel shows quantities, any recorded caesura and elisions. A possible pattern
+  cannot establish that the text is verse.
+- The [companion service](server/README.md) is optional. Its deployment and real-scan
+  OCR evaluation are still open. See [the plan](docs/PLAN.md) for the remaining work.
+
 ## Checking parallel search
 
 With `sblgnt`, `lxx-swete` and `vulgata` installed, run from the repository root:
 
 ```sh
 cd packages/folio_tools
-dart run tool/benchmark_parallels.dart tool/parallel_cases.tsv
+dart run tool/benchmark_parallels.dart tool/parallel_cases.tsv > results.jsonl
+python3 ../../tool/review_parallels.py < results.jsonl > review.json
 ```
 
 The optional second argument is a pack directory. Each tab-separated row gives a source
 pack, one reference, a target pack, comma-separated known targets and unrelated controls.
-The six starter cases compare Matthew 4 with Deuteronomy in Greek and Latin. The Latin
-search includes other Gospel accounts. The cases are paired across languages.
+The ten starter cases pair Matthew, Acts and Romans with Deuteronomy and Genesis
+in Greek and Latin. Nearby controls may share vocabulary. The optional
+`tool/parallel_augustine.tsv` adds Augustine’s reading of Romans in *Confessions*
+8.12.29–30. Use a copy with the ID and paragraph numbers of your installed Latin edition.
+No edition is downloaded by the benchmark.
 
 Each JSON line gives a mode and the first ten distinct target passages containing matched
 tokens, in hit order and then reading order. Precision divides known hits by ten even if
 fewer are returned. With one known target the maximum is 0.1. Use recall and reciprocal
 rank to see whether it surfaced and where. Other candidates need review. Control hits
-are flagged separately. Missing lemma coverage is reported as a skip.
+are flagged separately. Lemma mode skips a query without tags or with no tagged
+target in the expected passages. The review report lists partial coverage separately.
+It averages over evaluated cases and returns null for a mode with no observations.
+Its review list contains references, ranks and labels without exporting passage text.
+It preserves edition and revision when present and rejects conflicting labels or versions.
 
 ## Studying a word
 
 Open **Usage in this edition** for counts and examples. Token forms retain case and
-accents. The analyses come from annotations on occurrences of the same form. Neighbours
+accents. The panel separates program suggestions from other readings of the same form
+using the edition’s analysis notes and token-level guess flags. Neighbours
 are counted within passage boundaries. **Count in installed texts** checks local plain
 and Bible texts with the same primary language tag. It counts the lemma if present,
 skipping untagged works, or the token form otherwise. The denominator includes all
 eligible editions, including duplicates of a work. You can stop between texts.
+When collections are available, select one to narrow the count. **Frequency** ranks
+neighbours by count. **Distinctiveness** compares that count with the frequency
+expected from the entire text.
+
+## Profiling word usage
+
+From `packages/folio_tools`, run `dart run tool/profile_usage.dart wlc 0` or
+`dart run tool/profile_usage.dart sblgnt 0 lxx-swete`. Replace zero with the selected
+token's zero-based index. Append installed IDs of the same language to vary the corpus.
+The JSON includes first-call and seven warm timings in microseconds, neighbour counts,
+per-book lookup time, OS, Dart version, available edition metadata and process memory.
+Peak RSS covers the whole process, including startup. A null count means that the
+requested layer is absent.
+
+## Checking metre
+
+Run from `packages/folio_tools` with no downloaded packs:
+
+```sh
+dart test test/benchmark_metre_test.dart
+dart run tool/benchmark_metre.dart
+```
+
+The Latin fixtures cover 21 hexameters from Vergil (*Aeneid* and *Eclogues*),
+Ovid (*Metamorphoses*) and Lucretius (*De rerum natura*), plus six prose controls.
+The report compares the same lines with and without marked vowel quantities. It
+lists results by work, unresolved lines, elided word positions (zero-based) and
+prose accepted as verse. These are regression examples, not held-out accuracy data.
+
+The Greek fixtures contain 17 manually divided lines from the *Iliad*, *Odyssey*
+and *Homeric Hymn to Hermes*. Dots separate metrical positions, bars separate
+feet and a slash marks a selected caesura. The tests reconstruct six feet from
+these divisions and check them against the five-letter keys. The sixth foot is
+fixed. *Iliad* 1.1 includes synizesis and 23.221 has five spondees before the close.
+
+To evaluate Greek predictions separately, pass a JSON file to the same command.
+Map reference IDs such as `Il.1.1`, `Od.1.2` and `Hymn.4.1` to five letters each
+(`D` for dactyl, `S` for spondee). The report lists coverage, errors per foot,
+incorrect references and accuracy on submitted lines. No submissions means null
+accuracy.
+
+On independently annotated verse, the Dart scanners matched all five variable
+feet on **3,550 of 3,820 unmarked Latin lines (92.93%)** and **2,028 of 2,059
+Greek lines (98.49%)**. Unresolved lines count as misses. The
+[evaluation guide](docs/HEXAMETER.md) includes results by book, licences,
+limitations and commands to repeat the comparison.
+
+See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer),
+the [Dickinson metre handout](https://dcc.dickinson.edu/sites/default/files/The%20Dactylic%20Hexameter-%20Greek_0.pdf)
+and [Homer reading notes](https://jeffapierson.com/journal_tools/languages/78-classical-greek/21-readings.html).
 
 ## Assistants (MCP)
 
@@ -337,7 +414,7 @@ speed up the search by meaning and the models that add marks. `native/build.sh l
 
 Checks: `dart analyze .`, `dart test` in each package, `flutter test` in `app`, and
 `dart run tool/licence_check.dart`; `./tool/coverage.sh` prints line coverage.
-`.github/workflows/ci.yml` runs the checks on every push and pull request.
+CI checks pull requests and pushes to main except pushes limited to docs and top-level Markdown.
 `tool/deploy_web.sh` publishes the web app.
 
 ## State, builds, and licences
@@ -345,17 +422,21 @@ Checks: `dart analyze .`, `dart test` in each package, `flutter test` in `app`, 
 `.github/workflows/release.yml` builds the web app, the CLI for Linux, macOS and Windows, and the
 app for Android (APK and AAB), Linux, Windows, macOS and iOS (unsigned).
 
-**All builds and deployments offer everything with an open licence**, also texts, dictionaries and
-models under `CC BY-SA` and `CC BY-NC-SA`, such as Perseus, GLAUx, greCy, Sefaria and Hadith. Each
-names its licence.
+Full builds offer optional downloads under a range of terms, including `CC BY-SA`
+and `CC BY-NC-SA`. Check the licence shown for each resource.
 
-The only exception are the **builds for Apple's App Store** (iOS, and `…-appstore` for macOS), made
-with `--dart-define=FOLIO_STORE_BUILD=true`. They offer public domain, `CC0`, `CC BY`, `MIT`,
-`Apache-2.0` and `BSD` only.
+Apple App Store builds (iOS and the macOS `…-appstore` archive) use
+`--dart-define=FOLIO_STORE_BUILD=true`. The text catalogue excludes live-only,
+noncommercial, share-alike and no-derivatives entries through `Licence.storeSafe`.
 
-The web app, CLI/MCP server, and full Dart/Flutter test suites run on every push in
-`.github/workflows/ci.yml`. Real-device testing and store signing for phones, macOS, and Windows
+Real-device testing and store signing for phones, macOS, and Windows
 remain open; see [docs/PLAN.md](docs/PLAN.md).
+
+Prebuilt text packs, greCy files and nine sets of search vectors come from a pinned
+revision of the Hugging Face dataset `cstr/crispfolio-sources`. The app uses
+`CatalogueEntry.ourFiles`. Maintainers can check a staging folder without uploading
+anything with `python3 tool/publish_assets.py FOLDER`. Keep the generated pack index
+and release revision in sync. The Pages branch contains the deployed site.
 
 The code is under the MIT licence. Texts, dictionaries and models have their own, which every
 answer names; only public domain works come with the app. [docs/SOURCES.md](docs/SOURCES.md)

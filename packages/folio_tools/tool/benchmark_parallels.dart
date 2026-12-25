@@ -37,6 +37,13 @@ Set<int> _refs(Pack pack, String field) {
   return out;
 }
 
+bool _hasLemma(Layer layer, int start, int end) {
+  for (var t = start; t < end; t++) {
+    if (layer.value(t).isNotEmpty) return true;
+  }
+  return false;
+}
+
 Iterable<Map<String, Object>> evaluate(
   Pack source,
   String ref,
@@ -51,21 +58,34 @@ Iterable<Map<String, Object>> evaluate(
     throw const FormatException('Incompatible search languages');
   }
   final from = source.start(query.single), to = source.end(query.single);
+  if (expected.intersection(controls).isNotEmpty) {
+    throw FormatException('Overlapping controls for $ref');
+  }
   final lemma = source.layer('lemma~');
-  final tagged =
-      lemma != null &&
-      target.layerNames.contains('lemma~') &&
-      [for (var i = from; i < to; i++) lemma.value(i)].any((s) => s.isNotEmpty);
+  final other = target.layer('lemma~');
+  final queryTagged = lemma != null && _hasLemma(lemma, from, to);
+  final taggedTargets = [
+    for (final p in expected)
+      if (other != null && _hasLemma(other, target.start(p), target.end(p))) target.refs[p],
+  ];
   for (final mode in ParallelMode.values) {
     final meta = {
       'source': source.info.id,
+      'source_edition': ?source.info.edition,
+      'source_revision': ?source.info.revision,
       'query': ref,
       'target': target.info.id,
+      'target_edition': ?target.info.edition,
+      'target_revision': ?target.info.revision,
       'gold': gold,
       'controls': negative,
       'mode': mode.name,
+      'query_tagged': queryTagged,
+      'tagged_targets': taggedTargets,
+      'expected_refs': [for (final p in expected) target.refs[p]],
+      'control_refs': [for (final p in controls) target.refs[p]],
     };
-    if (mode == ParallelMode.lemma && !tagged) {
+    if (mode == ParallelMode.lemma && (!queryTagged || taggedTargets.isEmpty)) {
       yield {...meta, 'skipped': 'missing lemma coverage'};
       continue;
     }

@@ -4,6 +4,8 @@ class _WordDetails extends StatefulWidget {
   const _WordDetails(
     this.detail, {
     super.key,
+    required this.beside,
+    required this.onLinked,
     required this.onSearch,
     required this.onWord,
     required this.onVisit,
@@ -11,6 +13,8 @@ class _WordDetails extends StatefulWidget {
   });
 
   final Detail detail;
+  final Pack? Function(Pack pack)? beside;
+  final VoidCallback? onLinked;
   final void Function(String query) onSearch;
   final void Function(int token) onWord;
 
@@ -134,6 +138,15 @@ class _WordDetailsState extends State<_WordDetails> {
             ),
           ),
         ?_points(context, word.$2),
+        if (widget.beside?.call(_pack) case final other? when linked(_pack, other))
+          _Counterparts(
+            _pack,
+            word.$2,
+            word.$3,
+            other,
+            key: ValueKey((word.$2, other.info.id)),
+            onChanged: widget.onLinked,
+          ),
         for (final (i, part) in _parts.indexed)
           _part(context, part, word.$2 + i, alone: _parts.length == 1),
         _Sentence(_pack, word.$2, onWord: widget.onWord),
@@ -576,7 +589,8 @@ class _Usage extends StatefulWidget {
 class _UsageState extends State<_Usage> {
   bool _open = false;
   bool _distinctive = false;
-  late final _usage = WordUsage(widget.pack, widget.token);
+  late final _generated = isGuessed(widget.pack.info);
+  late final _usage = WordUsage(widget.pack, widget.token, generated: _generated);
   int _run = 0;
   bool _busy = false;
   String? _summary;
@@ -764,6 +778,10 @@ class _UsageState extends State<_Usage> {
           if (_usage.readings.isNotEmpty) ...[
             Text(tr('Analyses recorded for this form'), style: style),
             for (final r in _usage.readings) example(analysis(r.value), r.count, r.example),
+          ],
+          if (_usage.suggestions.isNotEmpty) ...[
+            Text(tr('Suggested analyses for this form'), style: style),
+            for (final r in _usage.suggestions) example(analysis(r.value), r.count, r.example),
           ],
           if (hasCollocations)
             Padding(

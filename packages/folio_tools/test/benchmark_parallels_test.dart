@@ -37,6 +37,17 @@ void main() {
     }
 
     final a = book('a'), b = book('b');
+    final tagged = PackBuilder(b.info);
+    tagged.passage('1');
+    tagged.token('mare');
+    tagged.passage('2');
+    tagged.token('et', layers: {'lemma': 'et'});
+    final incomplete = Pack.open(tagged.build());
+    final skipped = bench.evaluate(incomplete, '2', incomplete, '1', '2').last;
+    expect(skipped['mode'], 'lemma');
+    expect(skipped['query_tagged'], isTrue);
+    expect(skipped['tagged_targets'], isEmpty);
+    expect(skipped, contains('skipped'));
     final rows = bench.evaluate(a, '1', b, '1', '2').toList();
     expect(rows, hasLength(4));
     for (final row in rows) {

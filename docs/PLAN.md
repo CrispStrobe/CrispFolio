@@ -2,10 +2,6 @@
 
 Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
-**Taken** on 25 December 2026 by `claude/zen-faraday-sl211x`:
-
-- **Word links to correct on a phone**: go through linking, correcting and comparing with a finger only.
-
 1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
    so far only Latin, German, French and Greek were seen in use. The same for footnotes, which
    are read as the manual describes them.
@@ -147,35 +143,21 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 25. **Classical reading tools** from the [Didaskalia directory](https://didaskalia.app/tools/).
     Use these as design references. Keep processing local and check code, data and model
     licences independently before importing anything.
-    - **DID-01 · Tesserae / Diogenes**. Run the [benchmark](../packages/folio_tools/tool/parallel_cases.tsv)
-      against installed editions. Review unlabelled results, expand beyond Matthew with
-      independent Latin prose and harder controls, and report coverage by mode. Keep
-      possible echoes distinct from verified citations.
-    - **DID-02 · Logeion / Alpheios**. Named collection filter for installed-text counts
-      (`collectionsOf`) and background-frequency collocation scoring (`WordUsage.collocationsBefore`
-      / `collocationsAfter` with Frequency/Distinctiveness toggle) are done. Still open:
-      distinguish parser suggestions (item 21) from analyses already recorded in the edition, check
-      the dictionary columns on real tablets and profile large Hebrew and Greek libraries.
-    - **DID-03 · Sefaria / Scaife / Perseus** *(done — see [HISTORY.md](HISTORY.md))*. Cited-range
-      deep links round-trip `(edition, compared, start, end)` via `ReadRoute` / `readerRouteName` /
-      `parseFolioRoute`, highlight cited ranges alongside parallel translations and commentary
-      (`Detail.range`, `compare` and `notes` range recounting across mismatched verse numbering,
-      milestone ranges in `Pack.resolve`), preserve Hebrew RTL directionality, and report missing
-      or incompatible editions and missing references explicitly without silent substitution.
-    - **DID-04 · Papyri.info** *(done — see [HISTORY.md](HISTORY.md))*. Round-trips an openly
-      licensed EpiDoc fixture (`P.Oxy. I 119`, CC BY 3.0) through TEI import (`importEpidoc` /
-      `importTei(..., lines: true)`) and export (`exportText(..., 'tei')`), preserving line numbers
-      (including mid-word `break="no"`), gaps, full- and sub-word uncertain letters (`<unclear>`),
-      supplied text (`<supplied>` / `<ex>`), and `<choice>` regularisations/corrections/expansions;
-      populates `editionLayer` while keeping `text` diplomatic and renders Leiden signs in
-      diplomatic view so readers switch diplomatic and normalised views without losing the source.
-    - **DID-05 · Hypotactic / Pede Certo / Hexameter.co** *(core Latin scansion layer done — see
-      [HISTORY.md](HISTORY.md))*. `folio_core/src/scansion.dart` parses manually annotated Latin
-      hexameters (`parseManualHexameter`), provides a deterministic Latin hexameter solver
-      (`scanLatinHexameter` handling diphthongs, macrons, intervocalic `i`, *muta cum liquida*,
-      elision, and explicit `unresolved` reporting while refusing Greek), and attaches scans as a
-      separate non-destructive `scansion` annotation layer (`attachScansionLayer`, `scansionOf`).
-      Still open: reader UI toggle for the metrical overlay and separate evaluation for Greek.
+    - **DID-01 · Tesserae / Diogenes**. Run the [parallel benchmark](../README.md#checking-parallel-search)
+      on pinned Greek and Latin editions, including the separate Augustine cases. Review
+      the exported unjudged passages and control hits before changing the ranking.
+      Record edition IDs, annotation coverage and metrics by mode.
+    - **DID-02 · Logeion / Alpheios**. Check the two-column layout on physical tablets
+      with system text enlargement. Run [usage profiles](../README.md#profiling-word-usage)
+      on large Greek and Hebrew collections, recording device, peak memory and latency.
+    - **DID-05 · Metre**. The reader offers local experimental Ancient Greek hexameter
+      alongside Latin. Saved readings take precedence. The [evaluation guide](HEXAMETER.md)
+      records Dart verification on 3,820 held-out Latin lines (92.93% exact) and
+      2,059 Greek lines (98.49%). Review the 73 Latin regressions, especially problems
+      in Lucretius, and Greek synizesis. Add length-matched prose controls, evaluate
+      caesura and elision separately, and reserve fresh books for the next comparison.
+      Run the reader widget tests in Flutter.
+
 
 26. **Medieval primary-source digitisation, incunabula and unedited theology** — see
     [MEDIEVAL_SOURCES.md](MEDIEVAL_SOURCES.md) for the dated licence/data audit,
@@ -212,9 +194,12 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
         Wrocław I F 724 PDF (294,110,255 bytes) downloaded
         and checksum-verified locally; source registry, rights, catalog integration and reproducible
         HF publisher in Git. HF publication remains unverified until the dataset write job succeeds.
-      - **Still open:** expand bulk witness acquisition outside Git (`MED-05/06`), running `MED-11`
-        against held-out real manuscript/early-print ground truth pages, and correspondence with
-        GW/ISTC/CHeST/holders.
+      - **Still open:**
+        - **MED-05/06**: expand bulk rights-cleared witness acquisition outside Git from the
+          [acquisition inventory](MEDIEVAL_ACQUISITION.md), recording licence and stable address for
+          each scan, and confirm outstanding terms with GW, ISTC and CHeST.
+        - **MED-11**: run the existing CER/WER harness against held-out real manuscript/early-print
+          transcriptions and publish script-specific scores with model and rights provenance.
 
 27. **OCR Correction Mode, Contributions & Optional `crispstro.be` Companion Server**:
     - **Done (Phase 1 — client-side, on-device CrispEmbed/CrispASR & BYOK)**:
