@@ -275,6 +275,35 @@ Use `exact` for printed tokens including case and accents, `spelling` for normal
 forms, or `lemma` to skip untagged texts and words. Repeated matches are paired in
 reading order. A match suggests a passage to check and does not establish borrowing.
 
+## Checking parallel search
+
+With `sblgnt`, `lxx-swete` and `vulgata` installed, run from the repository root:
+
+```sh
+cd packages/folio_tools
+dart run tool/benchmark_parallels.dart tool/parallel_cases.tsv
+```
+
+The optional second argument is a pack directory. Each tab-separated row gives a source
+pack, one reference, a target pack, comma-separated known targets and unrelated controls.
+The six starter cases compare Matthew 4 with Deuteronomy in Greek and Latin. The Latin
+search includes other Gospel accounts. The cases are paired across languages.
+
+Each JSON line gives a mode and the first ten distinct target passages containing matched
+tokens, in hit order and then reading order. Precision divides known hits by ten even if
+fewer are returned. With one known target the maximum is 0.1. Use recall and reciprocal
+rank to see whether it surfaced and where. Other candidates need review. Control hits
+are flagged separately. Missing lemma coverage is reported as a skip.
+
+## Studying a word
+
+Open **Usage in this edition** for counts and examples. Token forms retain case and
+accents. The analyses come from annotations on occurrences of the same form. Neighbours
+are counted within passage boundaries. **Count in installed texts** checks local plain
+and Bible texts with the same primary language tag. It counts the lemma if present,
+skipping untagged works, or the token form otherwise. The denominator includes all
+eligible editions, including duplicates of a work. You can stop between texts.
+
 ## Assistants (MCP)
 
 ```json

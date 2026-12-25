@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Word usage (DID-02)**. Counts of forms and lemmas, recorded analyses of the same
+  form and frequent adjacent tokens with links to examples. Optional counts across
+  installed texts report coverage. Dictionary articles share two columns when space permits.
+- **Parallel search evaluation (DID-01)**. A local benchmark runs the four modes on
+  Greek and Latin references, scores distinct passages and reports control hits. See
+  [README](../README.md#checking-parallel-search) for scope and interpretation.
+
 - **Places in dictionaries open the text**: a tap on `Il. 1.1` in the complete Liddell-Scott-Jones or in Lewis
   and Short shows the line and a translation from the library, or offers the text for download. Of 700,000
   citations with an address in the files of Perseus, 9 of 10 belong to works that the collections have. The

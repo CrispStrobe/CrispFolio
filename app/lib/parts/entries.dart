@@ -19,14 +19,35 @@ class Entries extends StatelessWidget {
   final List<Json> entries;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [for (final e in entries) _Entry(e)],
-  );
+  Widget build(BuildContext context) {
+    final groups = <String, List<Json>>{};
+    for (final entry in entries) {
+      (groups[entry['dictionary'] as String] ??= []).add(entry);
+    }
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.hasBoundedWidth ? constraints.maxWidth : 640.0;
+        final paired = groups.length > 1 && width >= 660;
+        return Wrap(
+          spacing: 20,
+          children: [
+            for (final group in groups.values)
+              SizedBox(
+                width: paired ? (width - 20) / 2 : width,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [for (final e in group) _Entry(e, key: ObjectKey(e))],
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
 }
 
 class _Entry extends StatefulWidget {
-  const _Entry(this.entry);
+  const _Entry(this.entry, {super.key});
 
   final Json entry;
 
