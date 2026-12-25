@@ -320,9 +320,10 @@ catalog tree of [`cstr/crispfolio-sources`](https://huggingface.co/datasets/cstr
 `f6bef50`). The app exposes the Bonaventure and other
 cleared texts through the `bonaventure` (24 works) and `public-domain` (15 works) collections, plus
 the separate `scta` collection (210 works; three of its files hold no text). Their readers use `importOcr`, which removes the known
-Archive.org/Google digitisation boilerplate while preserving the printed OCR text and its warnings. A build with `--dart-define=FOLIO_STORE_BUILD=true`
-(only for Apple's App Store; all other builds have everything) omits every CC BY-NC or share-alike
-pack from the catalogue, collections and reading aids.
+Archive.org/Google digitisation boilerplate while preserving the printed OCR text and its warnings. The Latin
+Bonaventure volumes and the Cusanus of 1514 come instead as finished packs whose misread words a program has corrected
+(`tool/corrected_works.json`, made by `folio_tools/tool/corrected.dart`); the raw OCR stays in the mirror. A build with `--dart-define=FOLIO_STORE_BUILD=true`
+(only for Apple's App Store; all other builds have everything) omits every CC BY-NC or share-alike pack from the catalogue, collections and reading aids.
 
 Not cleared or not open: Open Greek Corpus (81.9M tokens, layer licences to check),
 MorphGNT (mixed), STEP Bible datasets (individual licences), Quranic Arabic Corpus (GPL),

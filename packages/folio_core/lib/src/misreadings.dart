@@ -13,7 +13,7 @@ i:r r:i r:t t:r r:n n:r b:h h:b k:h h:k b:l h:l r:v v:r v:y y:v w:v g:z z:g x:k 
 ıı:ü u:ti ü:ti u:ii n:ii uı:m av:w vv:w ni:m in:m nı:m ın:m rn:m iu:m ui:m nn:m im:un m:in m:ni m:rn
 lı:b li:b lc:k ic:k lı:k li:k lk:k cl:d d:cl fl:s fl:ß sl:st ft:st fi:si fc:sc lt:st gc:ge cn:en cr:er
 ıi:i iı:i ch:eh eh:ch cb:ch oh:ch uf:n tı:n rı:n rı:u il:n iı:u iı:n ıı:u ıı:n ıi:n li:n ln:in lu:in lm:im jn:in
-jm:im ij:y hi:lu tz:z ll:il hh:bh ﬁ:fi ﬂ:fl fch:sch lch:sch cli:ch clı:ch
+jm:im ij:y hi:lu tz:z ll:il hh:bh ﬁ:fi ﬂ:fl fch:sch lch:sch cli:ch clı:ch fl:fi s:l
 í:i ì:i î:i z:æ e:æ s:æ a:æ œ:æ æ:œ e:œ ſ:f ſ:s ſ:fi ſi:ffi ſl:ffi ſſ:ff ſf:ff fſ:ff ſſ:ss''';
 
 /// In Latin such a letter mostly stands for one with a stroke, as in `veritatē`, which is
@@ -47,6 +47,9 @@ class Misreadings {
     _reference.forEach((word, n) {
       for (final letter in word.codeUnits) {
         letters.update(letter, (c) => c + n, ifAbsent: () => n);
+      }
+      for (var end = 3; end <= word.length; end++) {
+        _threes.add(word.substring(end - 3, end));
       }
       most += word.length * n;
     });
@@ -112,6 +115,9 @@ class Misreadings {
 
   /// The letters that the reference texts have more than now and then.
   final _letters = <int>{};
+
+  /// Three letters that the reference texts have one after the other.
+  final _threes = <String>{};
 
   /// How often the text should have each word.
   final _expected = <String, double>{};
@@ -214,9 +220,20 @@ class Misreadings {
     return false;
   }
 
+  /// Whether [word] has three letters one after the other that no word of the reference
+  /// texts has, as `fln` in `flnis`. Then it is misread even if the text has it often.
+  bool _isUnheard(String word) {
+    for (var end = 3; end <= word.length; end++) {
+      if (!_threes.contains(word.substring(end - 3, end))) return true;
+    }
+    return false;
+  }
+
   /// How often the text should have the printed word misread as [word].
   double _least(String word) => _isStrange(word)
       ? .0002
+      : _isUnheard(word)
+      ? .01
       : word.length > 4
       ? .1
       : .5;

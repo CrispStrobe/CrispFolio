@@ -73,8 +73,15 @@ def ranges(numbers):
     return ' '.join(out + sorted(n for n in numbers if not n.isdigit()))
 
 
+# Works whose misread words are corrected are offered as finished packs.
+with open(HERE + '/tool/corrected_works.json', encoding='utf-8') as corrected:
+    CORRECTED = json.load(corrected)['works']
+
+
 def row(id, language, size, author, title, edition='', place='', licence='', credit='', refs='',
         book='', numbering='', group='', description=''):
+    if made := CORRECTED.get(id.lower()):
+        size, place = made['bytes'], 'pack:' + made['scan']
     cells = [id.lower(), language, max(1, round(size / 1000)), author, title, edition, place,
              licence, credit, refs, book, numbering, group, description]
     while cells[-1] == '' and len(cells) > 10:
