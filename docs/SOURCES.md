@@ -130,16 +130,16 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 
 Vetera Novis (veteranovis.org) had 346 works on 2026-12-25. We mirrored the 321 complete works whose
 components are only public domain, CC0 or CC BY 4.0 (241 works, collection `vetera-novis`) or also
-include CC BY-SA 4.0 (80 works, collection `vetera-novis-sa`). Thirteen works with permission-only
+include CC BY-SA 4.0 (80 works, collection `vetera-novis-sa`). Three of the 241, Augustine’s
+*City of God*, *Confessions* and *On the Trinity*, are there in English only; their Latin files hold
+nothing but headings, so the collection leaves them out. Thirteen works with permission-only
 components (display/redistribution permission; e.g. Suárez, Molina, some Cajetan and Báñez, Scotus)
 and 15 incomplete works are left out. The snapshot is `tool/vetera_novis_works.json`; the TEI
-files (204 MB) are mirrored under `vetera-novis/works/` in `cstr/crispfolio-sources` (commit
+files (204 MB) are mirrored under `vetera-novis/works/` in `cstr/crispfolio-sources` (first in commit
 `5406824`), with `vetera-novis/manifest.jsonl` and `README.md`. The app names this
-commit in its addresses, since the folders on `main` were moved later that day. Augustine’s
-*Confessions*, *City of God* and *On the Trinity* are mirrored but not offered: their files hold
-only headings. `tool/mirror_vetera_novis.py`
+commit in its addresses, since the folders on `main` were moved later that day. `tool/mirror_vetera_novis.py`
 refreshes the mirror. Could we integrate the API directly? `https://api.scholathomistica.com/api/works`
-exports TEI, JSON, Markdown, TXT, EPUB and PDF, and its TEI imports through `importTei`, but the
+exports TEI, JSON, Markdown, TXT, EPUB and PDF, and its TEI imports through `importVeteraNovis`, but the
 API has no CORS headers and its robots file disallows `/api`, so the app uses the HF mirror. The
 GitHub repository `julioalonzom/vetera-novis-diplomatic` (CC BY 4.0) has page-by-page diplomatic
 Latin for 24 works only; `julioalonzom` on Hugging Face has the CC BY 4.0 `lector-bench` OCR

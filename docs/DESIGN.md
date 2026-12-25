@@ -504,8 +504,8 @@ if it is on our list; anything else is reported, and the text is for the user's 
 - `revision` holds the SHA-256 of the file. That is how unchanged files are recognised.
 - `exportText` writes credits and licences into every format.
 - The files of Vetera Novis count what is beside a division, so question 2 of the Summa is `20`
-  there. `importTei(headed: true)` takes the numbers from the headings (`2.3`), and divides the
-  text at marks for sections and verses (`17a`, `1.2`).
+  there. `importVeteraNovis` takes the numbers from the headings, and divides the text by
+  paragraphs (`2.3.1`) or at marks for sections and verses (`17a`, `1.2`).
 - Lines of ALTO and PAGE files are counted through a column of the page, not through a region.
 
 ## Machine translation
@@ -583,7 +583,8 @@ has). Marks inside the text can be cited too: Plato `514a`.
 ### Citations
 
 `findCitations` finds references in running text: verses of the Bible, the two Summae, and works
-of a few authors who are named with them. It rather misses one than invents one.
+of a few authors who are named with them. Aristotle and Plato can be cited by the pages of Bekker
+and Stephanus. It rather misses one than invents one.
 
 - `canBeCited` knows from author and title alone whether citations can lead to a text. For most
   texts they cannot, and nothing is read to find out.

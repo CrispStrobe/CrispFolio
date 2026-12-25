@@ -58,7 +58,8 @@ class StatusBar extends StatelessWidget {
   /// Always visible, on the left.
   final List<Widget> controls;
 
-  /// On the right, where there is room. A message takes their place.
+  /// On the right, where there is room; they become smaller if there is too
+  /// little, unless one is [Flexible]. A message takes their place.
   final List<Widget> facts;
 
   /// Whether messages stand above the controls. By default, on narrow pages.
@@ -103,7 +104,14 @@ class StatusBar extends StatelessWidget {
                             Expanded(
                               child: notice != null
                                   ? _NoticeLine(notice, lines: 1)
-                                  : Row(mainAxisAlignment: MainAxisAlignment.end, children: facts),
+                                  : facts.any((f) => f is Flexible)
+                                  ? Row(mainAxisAlignment: MainAxisAlignment.end, children: facts)
+                                  : FittedBox(
+                                      // Long references and titles may need more room than there is.
+                                      fit: BoxFit.scaleDown,
+                                      alignment: Alignment.centerRight,
+                                      child: Row(children: facts),
+                                    ),
                             ),
                             if (notices.past.isNotEmpty) const _PastNotices(),
                             TextButton(

@@ -96,11 +96,27 @@ Future<Json> _read(Library library, Json a) async {
   };
 }
 
+/// The marks by which a text is cited, a line for each kind: `line · 402a1 – 402a20`.
+List<String> _milestones(List<Json> annotations) {
+  final units = <String, List<String>>{};
+  for (final a in annotations) {
+    if (a['type'] != 'milestone') continue;
+    final data = a['data'] as Map;
+    units.putIfAbsent('${data['unit'] ?? ''}', () => []).add('${data['n'] ?? ''}');
+  }
+  return [
+    for (final MapEntry(key: unit, value: at) in units.entries)
+      '    [milestone] $unit · ${at.length == 1 ? at.first : '${at.first} – ${at.last}'}',
+  ];
+}
+
 /// A passage as [_read] gives it, alone or with the text beside it.
 String _showPassage(Json p, {required bool columns}) {
   final notes = [
     for (final a in _list(p, 'annotations'))
-      '    [${a['type']}] ${a['on'] == null ? '' : '${a['on']}: '}${_remark(a['data'] as Map)}',
+      if (a['type'] != 'milestone')
+        '    [${a['type']}] ${a['on'] == null ? '' : '${a['on']}: '}${_remark(a['data'] as Map)}',
+    ..._milestones(_list(p, 'annotations')),
   ];
   final marked = p['marked'] as String?, doubtful = (p['doubtful'] as List?) ?? const [];
   if (doubtful.isNotEmpty) notes.insert(0, '    doubtful marks: ${doubtful.join(', ')}');
