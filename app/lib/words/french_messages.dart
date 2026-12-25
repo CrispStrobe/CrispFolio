@@ -293,6 +293,11 @@ const frenchMessages = {
       'Ce fichier est endommagé : impossible de le décompresser',
   'This is not a Word document': 'Ce n’est pas un document Word',
   '"{0}" was not made from this document': '« {0} » ne provient pas de ce document',
+  'Unsupported contribution licence "{0}". Choose one of: {1}.':
+      'Une contribution ne peut pas être sous la licence « {0} ». Au choix : {1}.',
+  'Author and work are required for a contribution.':
+      'Une contribution doit indiquer l’auteur et l’œuvre.',
+  'Contributor credit is required.': 'Il manque le nom du contributeur à mentionner.',
   'This is not an EPUB': 'Ce n’est pas un fichier EPUB',
   'Line {0} is not a JSON object': 'La ligne {0} n’est pas un objet JSON',
   'The first line must name the columns: ref, text, note, or languages such as la and de':
@@ -439,11 +444,6 @@ const frenchMessages = {
   'Aristotle row needs ref and text': 'La ligne d’Aristote a besoin d’une référence et d’un texte',
   'Philosophy in translation': 'La philosophie en traduction',
   'Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche': 'Traductions du domaine public de Platon en allemand par Schleiermacher, et d’Aristote, Épictète, Marc Aurèle, Sénèque, Lucrèce, Descartes, Spinoza, Kant, Hume et Nietzsche',
-  'Unsupported contribution licence "{0}". Choose one of: {1}.':
-      'La licence « {0} » ne convient pas aux contributions. Possibles : {1}.',
-  'Author and work are required for a contribution.':
-      'Une contribution demande un auteur et une œuvre.',
-  'Contributor credit is required.': 'Il manque la mention de l’auteur de la contribution.',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

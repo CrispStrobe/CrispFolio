@@ -310,9 +310,96 @@ class _ProofreadPageState extends State<ProofreadPage> {
       if (!mounted) return;
     }
     final shelf = ShelfScope.of(context);
+    // The fields are still there while the dialog closes, so they keep their own text.
+    var find = '', replaceWith = '', protectedTerms = '';
+    var wholeWord = false;
+    var caseSensitive = true;
+    var includeProofread = false;
+
+    BulkCorrectionPreview computePreview() => previewBulkCorrection(
+      _pack,
+      find: find,
+      replace: replaceWith,
+      wholeWord: wholeWord,
+      caseSensitive: caseSensitive,
+      includeProofread: includeProofread,
+      protectedTerms: protectedTerms.split(','),
+    );
+
     final confirmed = await showDialog<BulkCorrectionPreview>(
       context: context,
-      builder: (_) => _BulkReplaceDialog(_pack),
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) {
+          final preview = computePreview();
+          return AlertDialog(
+            title: Text(tr('Bulk find & replace')),
+            content: SizedBox(
+              width: 440,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TextField(
+                      decoration: InputDecoration(labelText: tr('Find')),
+                      onChanged: (v) => setDialogState(() => find = v),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      decoration: InputDecoration(labelText: tr('Replace with')),
+                      onChanged: (v) => setDialogState(() => replaceWith = v),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      decoration: InputDecoration(
+                        labelText: tr('Protected terms (comma-separated)'),
+                      ),
+                      onChanged: (v) => setDialogState(() => protectedTerms = v),
+                    ),
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      value: wholeWord,
+                      title: Text(tr('Whole words only')),
+                      onChanged: (v) => setDialogState(() => wholeWord = v ?? false),
+                    ),
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      value: caseSensitive,
+                      title: Text(tr('Case sensitive')),
+                      onChanged: (v) => setDialogState(() => caseSensitive = v ?? true),
+                    ),
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      value: includeProofread,
+                      title: Text(tr('Include already proofread passages')),
+                      onChanged: (v) => setDialogState(() => includeProofread = v ?? false),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      tr('{0} passages to update · {1} proofread skipped · {2} protected skipped', [
+                        preview.matchCount,
+                        preview.skippedProofread,
+                        preview.skippedProtected,
+                      ]),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+              FilledButton(
+                onPressed: preview.matchCount == 0 ? null : () => Navigator.pop(context, preview),
+                child: Text(tr('Apply ({0})', [preview.matchCount])),
+              ),
+            ],
+          );
+        },
+      ),
     );
     if (confirmed == null || !mounted) return;
 
@@ -784,114 +871,6 @@ class _ProofreadPageState extends State<ProofreadPage> {
                 ],
               ),
             ),
-    );
-  }
-}
-
-/// Puts one text in place of another in all passages, and says how many before.
-class _BulkReplaceDialog extends StatefulWidget {
-  const _BulkReplaceDialog(this.pack);
-
-  final Pack pack;
-
-  @override
-  State<_BulkReplaceDialog> createState() => _BulkReplaceDialogState();
-}
-
-class _BulkReplaceDialogState extends State<_BulkReplaceDialog> {
-  final _find = TextEditingController();
-  final _replace = TextEditingController();
-  final _protected = TextEditingController();
-  bool _wholeWord = false;
-  bool _caseSensitive = true;
-  bool _includeProofread = false;
-
-  @override
-  void dispose() {
-    _find.dispose();
-    _replace.dispose();
-    _protected.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final preview = previewBulkCorrection(
-      widget.pack,
-      find: _find.text,
-      replace: _replace.text,
-      wholeWord: _wholeWord,
-      caseSensitive: _caseSensitive,
-      includeProofread: _includeProofread,
-      protectedTerms: _protected.text.split(','),
-    );
-    return AlertDialog(
-      title: Text(tr('Bulk find & replace')),
-      content: SizedBox(
-        width: 440,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              TextField(
-                controller: _find,
-                decoration: InputDecoration(labelText: tr('Find')),
-                onChanged: (_) => setState(() {}),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: _replace,
-                decoration: InputDecoration(labelText: tr('Replace with')),
-                onChanged: (_) => setState(() {}),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: _protected,
-                decoration: InputDecoration(labelText: tr('Protected terms (comma-separated)')),
-                onChanged: (_) => setState(() {}),
-              ),
-              CheckboxListTile(
-                contentPadding: EdgeInsets.zero,
-                controlAffinity: ListTileControlAffinity.leading,
-                value: _wholeWord,
-                title: Text(tr('Whole words only')),
-                onChanged: (v) => setState(() => _wholeWord = v ?? false),
-              ),
-              CheckboxListTile(
-                contentPadding: EdgeInsets.zero,
-                controlAffinity: ListTileControlAffinity.leading,
-                value: _caseSensitive,
-                title: Text(tr('Case sensitive')),
-                onChanged: (v) => setState(() => _caseSensitive = v ?? true),
-              ),
-              CheckboxListTile(
-                contentPadding: EdgeInsets.zero,
-                controlAffinity: ListTileControlAffinity.leading,
-                value: _includeProofread,
-                title: Text(tr('Include already proofread passages')),
-                onChanged: (v) => setState(() => _includeProofread = v ?? false),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                tr('{0} passages to update · {1} proofread skipped · {2} protected skipped', [
-                  preview.matchCount,
-                  preview.skippedProofread,
-                  preview.skippedProtected,
-                ]),
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ],
-          ),
-        ),
-      ),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
-        FilledButton(
-          onPressed: preview.matchCount == 0 ? null : () => Navigator.pop(context, preview),
-          child: Text(tr('Apply ({0})', [preview.matchCount])),
-        ),
-      ],
     );
   }
 }

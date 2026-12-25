@@ -1,12 +1,14 @@
 /// Finds several works in a volume of translations, and divides each like its
 /// source, as `folio align` does for one.
 ///
-///     dart run packages/folio_tools/tool/match_volume.dart [--semantic=<model>] [--keep=<folder>] [--out=<folder> [--as=<name>]] <volume> <text> …
+///     dart run packages/folio_tools/tool/match_volume.dart [--semantic=<model>] [--keep=<folder>] [--without=<from>-<to>] [--out=<folder> [--as=<name>]] <volume> <text> …
 ///
 /// Prints for each work, in the order of the volume, which words of the volume it
 /// is, and how far that can be relied on. Works that claim the same words are
 /// named: at least one of them is not where it was found. What the model says of a
 /// sentence is kept in the folder `--keep`; the volume is then read only once.
+/// `--without` leaves out words of the volume, counted from 0, such as a page that was
+/// scanned twice; it prints how the text reads there.
 /// `--out` is for the finished texts. With `--as=schleiermacher-deu`, that beside
 /// `tlg0059.tlg012.plato-grc` is called `tlg0059.tlg012.schleiermacher-deu`, so
 /// that the two are known to be one work; if a collection has a text of that name,
@@ -35,7 +37,10 @@ Future<void> main(List<String> arguments) async {
   ];
   final library = FolderLibrary.standard(), out = option('out');
   if (out != null) Directory(out).createSync(recursive: true);
-  final volume = await library.open(ids.first);
+  var volume = await library.open(ids.first);
+  if (option('without')?.split('-') case [final from, final to]) {
+    volume = _without(volume, int.parse(from), int.parse(to));
+  }
   final model = option('semantic') == null ? null : meaningModel(option('semantic')!);
   final encoder = model == null ? null : KeptEncoder(await library.encoder(model), option('keep'));
 
@@ -87,3 +92,21 @@ Future<void> main(List<String> arguments) async {
 }
 
 String _ref(Pack pack, int token) => pack.refs[pack.passageOf(token)];
+
+/// [pack] without the words from [from] up to [to].
+Pack _without(Pack pack, int from, int to) {
+  final builder = PackBuilder(pack.info);
+  final text = pack.layer('text')!, after = pack.layer('after')!;
+  String words(int a, int b) => [for (var t = a; t < b; t++) text.value(t)].join(' ');
+  stdout
+    ..writeln('Left out ${to - from} words: ${words(from, from + 6)} … ${words(to - 6, to)}')
+    ..writeln('There it reads: ${words(from - 8, from)} | ${words(to, to + 8)}');
+  int? passage;
+  for (var t = 0; t < pack.tokenCount; t++) {
+    if (t >= from && t < to) continue;
+    final p = pack.passageOf(t);
+    if (p != passage) builder.passage(pack.refs[passage = p]);
+    builder.token(text.value(t), after: after.value(t));
+  }
+  return Pack.open(builder.build());
+}
