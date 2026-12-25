@@ -788,8 +788,7 @@ const french = {
   'Attach page scan': 'Joindre un scan de page',
   'Canonical catalog path': 'Chemin canonique du catalogue',
   'Changes against raw OCR': 'Modifications par rapport à l’OCR brute',
-  'Configure on-device CrispEmbed OCR, a BYOK Vision API, or an OCR server in Settings first.':
-      'Veuillez d’abord configurer CrispEmbed OCR sur l’appareil, une API Vision BYOK ou un serveur OCR dans les paramètres.',
+  'Configure on-device CrispEmbed OCR, a BYOK Vision API, or an OCR server in Settings first.': 'Veuillez d’abord configurer CrispEmbed OCR sur l’appareil, une API Vision BYOK ou un serveur OCR dans les paramètres.',
   'Confirm the licence and rights declaration first.':
       'Veuillez d’abord confirmer la licence et la déclaration de droits.',
   'Contribution & OCR server': 'Serveur de contributions et d’OCR',
