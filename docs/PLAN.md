@@ -149,14 +149,17 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 25. **Classical reading tools** from the [Didaskalia directory](https://didaskalia.app/tools/).
     Use these as design references. Keep processing local and check code, data and model
     licences independently before importing anything.
-    - **DID-01 · Tesserae / Diogenes**. Run the [benchmark](../packages/folio_tools/tool/parallel_cases.tsv)
-      against installed editions. Review unlabelled results, expand beyond Matthew with
-      independent Latin prose and harder controls, and report coverage by mode. Keep
-      possible echoes distinct from verified citations.
-    - **DID-02 · Logeion / Alpheios**. Check the dictionary columns on real tablets.
-      Profile large Hebrew and Greek libraries with collection counts and collocations enabled.
-    - **DID-05 · Metre**. Measure Latin scan accuracy on annotated lines, including elision
-      and prose controls. Evaluate Greek separately against annotated verse before enabling it.
+    - **DID-01 · Tesserae / Diogenes**. Run the [parallel benchmark](../README.md#checking-parallel-search)
+      on pinned Greek and Latin editions, including the separate Augustine cases. Review
+      the exported unjudged passages and control hits before changing the ranking.
+      Record edition IDs, annotation coverage and metrics by mode.
+    - **DID-02 · Logeion / Alpheios**. Check the two-column layout on physical tablets
+      with system text enlargement. Run [usage profiles](../README.md#profiling-word-usage)
+      on large Greek and Hebrew collections, recording device, peak memory and latency.
+    - **DID-05 · Metre**. Record [Latin benchmark](../README.md#checking-metre) results
+      and expand the sample beyond Vergil with independently annotated verse and prose.
+      Evaluate a Greek candidate on a larger held-out set before enabling suggestions.
+      The two Iliad references only check the evaluation path.
 
 26. **Medieval primary-source digitisation, incunabula and unedited theology** — see
     [MEDIEVAL_SOURCES.md](MEDIEVAL_SOURCES.md) for the dated licence/data audit,

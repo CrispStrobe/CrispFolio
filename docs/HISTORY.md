@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **DID-01**. Added Acts, Romans and optional Augustine labels, passage-level lemma
+  coverage checks, and a per-mode summary with a review list of candidate references.
+- **DID-02**. Dictionary columns account for enlarged text. Added viewport tests
+  and a profiler for local word usage and same-language collection counts.
+- **DID-05**. Added separate Latin and Greek evaluation paths. Latin recognises
+  consonantal initial i before vowels, treats qu as one consonant, and normalises
+  combining marks for analysis. Automatic scans no longer assert a third-foot
+  caesura without evidence.
+
 - **DID-02 and DID-05**. Word usage separates suggested readings using model notes
   and token flags. The Latin passage panel prefers a saved scan and can suggest a
   pattern without writing to the text. Updating a scan preserves other lines.

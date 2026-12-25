@@ -34,7 +34,9 @@ class Entries extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.hasBoundedWidth ? constraints.maxWidth : 640.0;
-        final paired = groups.length > 1 && width >= 660;
+        final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+        final minimum = scale > 1 ? 320 * scale : 320.0;
+        final paired = groups.length > 1 && width >= 2 * minimum + 20;
         return Wrap(
           spacing: 20,
           children: [

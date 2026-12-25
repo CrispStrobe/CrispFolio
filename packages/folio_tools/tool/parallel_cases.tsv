@@ -7,3 +7,8 @@ sblgnt	MAT.4.10	lxx-swete	DEU.6.13	GEN.10.2
 vulgata	MAT.4.4	vulgata	DEU.8.3	GEN.10.2
 vulgata	MAT.4.7	vulgata	DEU.6.16	GEN.10.2
 vulgata	MAT.4.10	vulgata	DEU.6.13	GEN.10.2
+# Additional passages with nearby narrative controls and a second lexical control.
+sblgnt	ACT.7.3	lxx-swete	GEN.12.1	GEN.12.4,GEN.11.31
+sblgnt	ROM.4.3	lxx-swete	GEN.15.6	GEN.15.5,GEN.15.7
+vulgata	ACT.7.3	vulgata	GEN.12.1	GEN.12.4,GEN.11.31
+vulgata	ROM.4.3	vulgata	GEN.15.6	GEN.15.5,GEN.15.7

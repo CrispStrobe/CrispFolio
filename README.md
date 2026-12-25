@@ -301,19 +301,26 @@ With `sblgnt`, `lxx-swete` and `vulgata` installed, run from the repository root
 
 ```sh
 cd packages/folio_tools
-dart run tool/benchmark_parallels.dart tool/parallel_cases.tsv
+dart run tool/benchmark_parallels.dart tool/parallel_cases.tsv > results.jsonl
+python3 ../../tool/review_parallels.py < results.jsonl > review.json
 ```
 
 The optional second argument is a pack directory. Each tab-separated row gives a source
 pack, one reference, a target pack, comma-separated known targets and unrelated controls.
-The six starter cases compare Matthew 4 with Deuteronomy in Greek and Latin. The Latin
-search includes other Gospel accounts. The cases are paired across languages.
+The ten starter cases pair Matthew, Acts and Romans with Deuteronomy and Genesis
+in Greek and Latin. Nearby controls may share vocabulary. The optional
+`tool/parallel_augustine.tsv` adds Augustine’s reading of Romans in *Confessions*
+8.12.29–30. Use a copy with the ID and paragraph numbers of your installed Latin edition.
+No edition is downloaded by the benchmark.
 
 Each JSON line gives a mode and the first ten distinct target passages containing matched
 tokens, in hit order and then reading order. Precision divides known hits by ten even if
 fewer are returned. With one known target the maximum is 0.1. Use recall and reciprocal
 rank to see whether it surfaced and where. Other candidates need review. Control hits
-are flagged separately. Missing lemma coverage is reported as a skip.
+are flagged separately. Lemma mode skips a query without tags or with no tagged
+target in the expected passages. The review report lists partial coverage separately.
+It averages over evaluated cases and returns null for a mode with no observations.
+Its review list contains references, ranks and labels without exporting passage text.
 
 ## Studying a word
 
@@ -327,6 +334,28 @@ eligible editions, including duplicates of a work. You can stop between texts.
 When collections are available, select one to narrow the count. **Frequency** ranks
 neighbours by count. **Distinctiveness** compares that count with the frequency
 expected from the entire text.
+
+## Profiling word usage
+
+From `packages/folio_tools`, run `dart run tool/profile_usage.dart wlc 0` or
+`dart run tool/profile_usage.dart sblgnt 0 lxx-swete`. Replace zero with the selected
+token's zero-based index. Append installed IDs of the same language to vary the corpus.
+The JSON includes first-call and seven warm timings in microseconds, neighbour counts,
+per-book lookup time, and process resident bytes before and after the run. Use a separate profiler to measure peak memory. A null count means that the requested layer is absent.
+
+## Checking metre
+
+From `packages/folio_tools`, run `dart run tool/benchmark_metre.dart`. The Latin sample
+covers five lines of *Aeneid* 1 and three prose controls. The report scores all five
+variable feet together, tracks elided word positions from zero and lists accepted
+prose by zero-based index. The sample includes regression cases and is too small
+for an estimate of accuracy on new authors.
+
+Greek has a separate evaluator. Optionally pass a JSON file mapping `Il.1.1` and
+`Il.1.2` to five letters each (`D` for dactyl, `S` for spondee). The final foot is
+fixed. Missing predictions lower coverage. With no predictions the score is null.
+The reader keeps automatic Greek scansion disabled. See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer)
+and [Homer reading notes](https://jeffapierson.com/journal_tools/languages/78-classical-greek/21-readings.html).
 
 ## Assistants (MCP)
 

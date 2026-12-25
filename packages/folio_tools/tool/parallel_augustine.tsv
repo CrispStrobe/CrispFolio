@@ -1,0 +1,4 @@
+# Optional Latin prose. Map the first column and local references to the imported Confessiones.
+# In 8.12.29 Augustine reads Romans. In 8.12.30 Alypius reads on.
+confessiones	8.12.29	vulgata	ROM.13.13,ROM.13.14	ROM.13.10,ROM.13.11
+confessiones	8.12.30	vulgata	ROM.14.1	ROM.14.3,ROM.14.4

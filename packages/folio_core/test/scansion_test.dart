@@ -52,9 +52,22 @@ void main() {
       },
     );
 
+    test('qu is one consonant and initial consonantal i prevents elision', () {
+      final aqua = scanLatinHexameter('ăqua');
+      expect(aqua.syllables.first.byPosition, isFalse);
+      expect(aqua.syllables.first.quantity, SyllableQuantity.short);
+      expect(scanLatinHexameter('alta iacent').elisions, isEmpty);
+      expect(scanLatinHexameter('alta īre').elisions, hasLength(1));
+      expect(scanLatinHexameter('alta hora').elisions, hasLength(1));
+      final decomposed = scanLatinHexameter('a\u0304');
+      expect(decomposed.syllables.single.quantity, SyllableQuantity.long);
+      expect(decomposed.sourceText, 'a\u0304');
+    });
+
     test('automatically scans Latin hexameters with elision and marks prose unresolved', () {
       final aen1 = scanLatinHexameter('Arma virumque canō, Trōiae quī prīmus ab ōrīs', ref: '1.1');
       expect(aen1.resolved, isTrue);
+      expect(aen1.caesuraFoot, isNull);
       expect(aen1.provenance, ScanProvenance.automatic);
       expect(aen1.feet, hasLength(6));
       expect(aen1.feet[4].kind, FootKind.dactyl);

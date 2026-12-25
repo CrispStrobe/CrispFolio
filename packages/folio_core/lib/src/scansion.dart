@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'pack.dart';
+import 'unicode.dart';
 
 /// Annotation type for non-destructive metrical scansion layers (`DID-05`).
 const scansionAnnotationType = 'scansion';
@@ -376,7 +377,7 @@ HexameterLineScan scanLatinHexameter(String line, {String ref = '', String langu
     );
   }
 
-  final words = [for (final m in _wordSplitRe.allMatches(line)) m[0]!];
+  final words = [for (final m in _wordSplitRe.allMatches(compose(line))) m[0]!];
   if (words.isEmpty) {
     return HexameterLineScan(
       ref: ref,
@@ -460,8 +461,10 @@ HexameterLineScan scanLatinHexameter(String line, {String ref = '', String langu
         lowerCurr.length >= 2 &&
         lowerCurr.endsWith('m') &&
         _isVowelChar(currWord[currWord.length - 2]);
+    final initialGlide =
+        lowerNext.startsWith('i') && nextWord.length > 1 && _isVowelChar(nextWord[1]);
     final nextStartsVowelOrH =
-        _isVowelChar(nextWord[0]) ||
+        (!initialGlide && _isVowelChar(nextWord[0])) ||
         (lowerNext.startsWith('h') && nextWord.length >= 2 && _isVowelChar(nextWord[1]));
     if ((endsVowel || endsVowelM) && nextStartsVowelOrH) {
       final lastSyl = raw[range.end - 1];
@@ -582,7 +585,7 @@ HexameterLineScan scanLatinHexameter(String line, {String ref = '', String langu
     feet: List.unmodifiable(finalFeet),
     elisions: List.unmodifiable(elisions),
     resolved: true,
-    caesuraFoot: 3,
+    // A metrical fit alone does not determine the principal caesura.
   );
 }
 
@@ -602,7 +605,7 @@ void _applyLengthByPosition(List<String> words, List<_RawSyllable> raw) {
         final curr = _stripMacron(ch);
         final next = i + 1 < chars.length ? _stripMacron(chars[i + 1]) : '';
         if (curr == 'u' && prev == 'q' && next.isNotEmpty && _isVowelChar(chars[i + 1])) {
-          stream.write('w');
+          // The q is already present. Latin qu counts as one consonant.
           i++;
           continue;
         }
