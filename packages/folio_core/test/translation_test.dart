@@ -358,6 +358,132 @@ void main() {
       });
       expect((TextMatcher(source, other)..run().forEach((_) {})).reliable, isFalse);
     });
+
+    /// The translation of [which], between so many other sentences. They share a
+    /// few words with it, as works of the same author do.
+    Pack volume(Iterable<int> which, int before, int after, {String Function(int)? number}) {
+      final other = Random(8);
+      String filler() =>
+          '${say('zo', List.generate(8, (_) => other.nextInt(5) == 0 ? other.nextInt(80) : 100 + other.nextInt(200)))}.';
+      final all = [
+        for (var i = 0; i < before; i++) filler(),
+        for (final j in which) '${number?.call(j) ?? ''}${say('zo', sentences[j].reversed)}.',
+        for (var i = 0; i < after; i++) filler(),
+      ];
+      return pack(info('t', 'de', references: 'plain'), {
+        for (var k = 0; k < all.length; k += 9) 'p${k ~/ 9}': all.skip(k).take(9).join(' '),
+      });
+    }
+
+    test('a work is found in a volume of several, and the others left out', () {
+      final names = pack(info('s', 'la', references: 'plain'), {
+        for (final (i, s) in sentences.indexed)
+          '1.${i + 1}': '${say('ba', s)}${i % 6 == 0 ? ' Name${'klmnp'[i ~/ 6 % 5] * 5}' : ''}.',
+      });
+      final all = volume(
+        [for (var i = 0; i < 150; i++) i],
+        200,
+        150,
+        number: (j) => j % 6 == 0 ? 'Name${'klmnp'[j ~/ 6 % 5] * 5} ' : '',
+      );
+      final matcher = TextMatcher(names, all)..run().forEach((_) {});
+      expect(matcher.reliable, isTrue);
+      expect(matcher.covered, greaterThan(0.95));
+      final part = matcher.part, made = Pack.open(matcher.build(id: 'new'));
+      expect(part.from, closeTo(200 * 8, 20));
+      expect(made.tokenCount, part.to - part.from);
+      expect(made.layer('text')!.value(0), all.layer('text')!.value(part.from));
+      expect(made.info.notes.last, contains('${part.from} words before'));
+      // The places of the volume are where they were.
+      final place = made.annotations.where((a) => a.data['n'] == 'p30').single;
+      expect(place.start, all.start(all.resolve('p30').single) - part.from);
+      expect(made.annotations.every((a) => a.start >= 0 && a.end <= made.tokenCount), isTrue);
+    });
+
+    test('a model that knows what sentences mean finds what is missing', () {
+      final which = [
+        for (var i = 0; i < 150; i++)
+          if (i % 10 != 4) i,
+      ];
+      final part = translation(which, 5);
+      int rightWith(double Function(int, int)? similarity) {
+        final matcher = TextMatcher(source, part, similarity: similarity);
+        expect(matcher.sourcePieces, hasLength(150));
+        expect(matcher.translationPieces.first, '${say('zo', sentences[0].reversed)}.');
+        matcher.run().forEach((_) {});
+        return right(Pack.open(matcher.build(id: 'new')));
+      }
+
+      final noise = Random(2);
+      final chance = [
+        for (var i = 0; i < 150; i++) [for (final _ in which) noise.nextDouble() * 0.3 - 0.15],
+      ];
+      final alone = rightWith(null);
+      final helped = rightWith((i, j) => chance[i][j] + (which[j] == i ? 0.4 : 0));
+      expect(helped, greaterThanOrEqualTo(alone));
+      expect(helped, greaterThan(130));
+    });
+
+    test('the weak part of a result is named', () {
+      // From the middle on, the translation is that of something else.
+      final half = pack(info('t', 'de', references: 'plain'), {
+        for (var i = 0; i < 150; i++)
+          'a$i': i < 75
+              ? '${say('zo', sentences[i].reversed)}.'
+              : '${say('zo', List.generate(sentences[i].length, (_) => 100 + random.nextInt(200)))}.',
+      });
+      final matcher = TextMatcher(source, half)..run().forEach((_) {});
+      expect(matcher.reliable, isFalse);
+      expect(source.passageOf(matcher.doubtful.first.from), greaterThan(40));
+    });
+
+    test('places that are known show the way', () {
+      // Without them, nothing tells where a text without names begins.
+      final all = volume([for (var i = 0; i < 150; i++) i], 200, 150);
+      ({int source, int translation, double weight}) at(int sentence) => (
+        source: source.start(sentence),
+        translation:
+            [
+              for (var t = 0; t < all.tokenCount; t++)
+                if (all.layer('text')!.value(t) == 'zo${sentences[sentence].last}') t,
+            ].firstWhere(
+              (t) =>
+                  [
+                    for (var k = 0; k < sentences[sentence].length; k++)
+                      all.layer('text')!.value(t + k),
+                  ].join(' ') ==
+                  say('zo', sentences[sentence].reversed),
+            ),
+        weight: 0,
+      );
+      final matcher = TextMatcher(source, all, anchors: [at(10), at(140)])..run().forEach((_) {});
+      expect(right(Pack.open(matcher.build(id: 'new'))), greaterThan(135));
+    });
+
+    test('numbers in the translation are suggested, but not those of its pages', () {
+      final stephanus = pack(info('s', 'la', references: 'plain'), {
+        for (final (i, s) in sentences.indexed)
+          '${20 + i ~/ 5}${'abcde'[i % 5]}': '${say('ba', s)}.',
+      });
+      final printed = volume(
+        [for (var i = 0; i < 150; i++) i],
+        0,
+        0,
+        // 49 is also the number of a page near the beginning.
+        number: (j) => j % 5 == 0 ? '${20 + j ~/ 5} ' : (j == 7 ? '49 ' : ''),
+      );
+      final found = suggestAnchors(stephanus, printed);
+      expect(found.length, greaterThan(25));
+      for (final a in found) {
+        final ref = stephanus.refs[stephanus.passageOf(a.source)];
+        expect(ref, '${printed.layer('text')!.value(a.translation)}a');
+      }
+      expect([
+        for (final a in found)
+          if (a.translation < 200) stephanus.refs[stephanus.passageOf(a.source)],
+      ], isNot(contains('49a')));
+      expect(suggestAnchors(source, printed), isEmpty);
+    });
   });
 
   group('parallel passages', () {

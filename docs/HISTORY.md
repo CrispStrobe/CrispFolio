@@ -38,6 +38,11 @@ Completed plan items and lanes, newest first.
   and bumped the CrispEmbed pin in `native/build.sh` and `native/build.bat` to `4757079d` (PR #352
   Medusa numpy fix, word-alignment registry entries, LightOnOCR-2 HF parity, and opt-in
   multi-threaded quantization).
+- **Translations find their place in a volume, and say how sure that is**: `folio align` finds a dialogue
+  in one of Schleiermacher's volumes, or the New Testament in a whole Bible, and leaves the rest out. A
+  model for the search by meaning helps where parts are missing (`--semantic`), known places too
+  (`--anchors`). `reliable` is now tried out on sentences that were not learnt from, and doubtful stretches
+  are named. Measured on Plato with hidden sections by `tool/alignment_benchmark.dart` (docs/DESIGN.md).
 - **Eriugena's Dionysius, his opponents, and Boethius' Aristotle**: 94 more works in Latin after Migne, 1.9 million
   words. `migne-carolingian` (now 142 works) has Eriugena's translation of Dionysius the Areopagite, Prudentius, Florus,
   Hincmar and Ratramnus on predestination, Agobard, Lupus and Gerbert; `migne-fathers` (now 171) Boethius'
