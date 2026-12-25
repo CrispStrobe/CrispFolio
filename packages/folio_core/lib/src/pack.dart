@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'fold.dart';
 import 'licence.dart';
+import 'quran.dart';
 import 'refs.dart';
 import 'unicode.dart';
 
@@ -338,12 +339,14 @@ class Pack {
 
   /// Passages for a reference as a reader writes it, ranges included:
   /// `Joh 1,1-5`, `Mk 1-2`, `§ 3-7`. Where the text does not have the letter of a
-  /// place, as in `PG 3, 585 B`, the number alone leads to it.
+  /// place, as in `PG 3, 585 B`, the number alone leads to it. In the Quran, the
+  /// names of chapters and `Juz 30` do, too.
   List<int> resolve(String ref) {
     final found = _resolve(ref);
     if (found.isNotEmpty || info.references == 'bible') return found;
     final numbers = ref.replaceAll(_quarter, '');
-    return numbers == ref ? found : _resolve(numbers);
+    final near = numbers == ref ? found : _resolve(numbers);
+    return near.isEmpty && isQuran(this) ? resolveQuran(this, ref) : near;
   }
 
   static final _quarter = RegExp(r'(?<=\d)\s?[A-Da-d]\b');

@@ -107,7 +107,11 @@ class _RowState extends State<_Row> {
   static List<String> _titles(Pack pack, int passage) => [
     for (final a in pack.annotationsOf(passage))
       if (a.type == 'head' && a.end == a.start) a.data['text'] ?? '',
+    // The Quran does not come with the names of its chapters.
+    if (isQuran(pack) && pack.refs[passage].endsWith('.1')) _named(suraOf(pack, passage)),
   ];
+
+  static String _named(Sura s) => '${s.number} ${s.name} · ${s.arabic}';
 
   Widget _title(BuildContext context, Pack pack, String title) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 10),

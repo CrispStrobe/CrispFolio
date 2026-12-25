@@ -1,6 +1,7 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../theme.dart';
 import '../words/words.dart';
 
 /// Asks for a place in the text and returns its passage.
@@ -27,11 +28,15 @@ class _GoTo extends StatefulWidget {
 
 class _GoToState extends State<_GoTo> {
   late Section? _open = () {
+    // Its chapters come in several orders to choose from.
+    if (_quran) return null;
     final outline = widget.pack.outline;
     final here = outline.where((s) => s.first <= widget.current).lastOrNull;
     return here == null || here.sections.isEmpty ? null : here;
   }();
   String? _error;
+  late final bool _quran = isQuran(widget.pack);
+  _Order _order = _Order.chapters;
 
   void _submit(String ref) {
     if (ref.trim().isEmpty) return;
@@ -79,31 +84,138 @@ class _GoToState extends State<_GoTo> {
               onSubmitted: _submit,
               decoration: InputDecoration(
                 labelText: tr('Go to'),
-                hintText: bible ? tr('Mk 1,1 or John 3:16') : widget.pack.refs[widget.current],
+                hintText: bible
+                    ? tr('Mk 1,1 or John 3:16')
+                    : _quran
+                    ? tr('2:255, Al-Baqara 255 or Juz 30')
+                    : widget.pack.refs[widget.current],
                 errorText: _error,
               ),
             ),
             const SizedBox(height: 16),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: [
-                    for (final s in sections)
-                      ActionChip(
-                        label: Text(open == null ? shownRef(s.name, info.references) : s.name),
-                        onPressed: () => s.sections.isEmpty
-                            ? Navigator.pop(context, (start: s.first, end: s.first))
-                            : setState(() => _open = s),
-                      ),
-                  ],
+            if (_quran && open == null)
+              Expanded(
+                child: _QuranContents(
+                  order: _order,
+                  onOrder: (o) => setState(() => _order = o),
+                  current: suraOf(widget.pack, widget.current).number,
+                  onSura: (s) => _submit('${s.number}'),
+                  onJuz: (n) => _submit('Juz $n'),
+                ),
+              )
+            else
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final s in sections)
+                        ActionChip(
+                          label: Text(open == null ? shownRef(s.name, info.references) : s.name),
+                          onPressed: () => s.sections.isEmpty
+                              ? Navigator.pop(context, (start: s.first, end: s.first))
+                              : setState(() => _open = s),
+                        ),
+                    ],
+                  ),
                 ),
               ),
-            ),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The ways in which the chapters of the Quran are listed.
+enum _Order { chapters, revelation, juz }
+
+class _QuranContents extends StatelessWidget {
+  const _QuranContents({
+    required this.order,
+    required this.onOrder,
+    required this.current,
+    required this.onSura,
+    required this.onJuz,
+  });
+
+  final _Order order;
+  final void Function(_Order) onOrder;
+
+  /// The number of the chapter that is open.
+  final int current;
+  final void Function(Sura) onSura;
+  final void Function(int number) onJuz;
+
+  @override
+  Widget build(BuildContext context) {
+    final listed = order == _Order.revelation ? surasByRevelation : suras;
+    Widget number(int n) => SizedBox(
+      width: 28,
+      child: Text('$n', textAlign: TextAlign.end, style: Theme.of(context).textTheme.bodyMedium),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final (o, name) in [
+              (_Order.chapters, tr('Suras')),
+              (_Order.revelation, tr('Revelation')),
+              (_Order.juz, tr('Juz')),
+            ])
+              ChoiceChip(
+                label: Text(name),
+                showCheckmark: false,
+                visualDensity: VisualDensity.compact,
+                selected: o == order,
+                onSelected: (_) => onOrder(o),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Expanded(
+          // A list for each order, so that each begins at its top.
+          child: ListView.builder(
+            key: ValueKey(order),
+            itemCount: order == _Order.juz ? juzStarts.length : listed.length,
+            itemBuilder: (context, i) {
+              if (order == _Order.juz) {
+                final (sura, verse) = juzStarts[i];
+                return ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: number(i + 1),
+                  title: Text(tr('Begins at {0}', ['${suras[sura - 1].name} $sura.$verse'])),
+                  onTap: () => onJuz(i + 1),
+                );
+              }
+              final s = listed[i];
+              return ListTile(
+                contentPadding: EdgeInsets.zero,
+                selected: s.number == current,
+                leading: number(i + 1),
+                title: Text(order == _Order.revelation ? '${s.name} (${s.number})' : s.name),
+                subtitle: Text(
+                  [
+                    s.meccan ? tr('Mecca') : tr('Medina'),
+                    tr('{0} verses', [s.verses]),
+                  ].join(' · '),
+                ),
+                trailing: Text(
+                  s.arabic,
+                  locale: const Locale('ar'),
+                  textDirection: TextDirection.rtl,
+                  style: readingStyle(context, 'ar', 20),
+                ),
+                onTap: () => onSura(s),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }

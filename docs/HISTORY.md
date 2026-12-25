@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **The Quran by sura, by revelation and by juz**: "Go to" lists the 114 suras with their Arabic
+  names, Mecca or Medina and the number of verses, in their order or in that of revelation, and the
+  thirty parts for reading. Names lead to places everywhere, also in the CLI: `Al-Baqara 255`,
+  `Ya-Sin`, `البقرة`, `Sure 2,255`, `Juz 30`. Each sura has its name above it. All this works for the
+  translations, too (`quran.dart` in `folio_core`; metadata of the Tanzil project, CC BY).
 - **Reverse interlinear**: a translation word by word has the Hebrew or Greek below, in the order of
   the translation. Each word of the original has its number in the verse (`אֱלֹהִים³`); where a second
   part of the translation renders the same word, only the number is repeated. In files
