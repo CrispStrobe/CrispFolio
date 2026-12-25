@@ -52,6 +52,9 @@ class _TranslatePageState extends State<TranslatePage> {
 
   /// What there is of the translation into [_target].
   TextTranslation? _state;
+
+  /// Chosen backend id (`'model:<id>'` or `'service'`), or null for default.
+  String? _backend;
   late final _glossary = TextEditingController(text: _shelf.glossary);
   late final _wishes = TextEditingController(text: _shelf.wishes);
 
@@ -206,6 +209,23 @@ class _TranslatePageState extends State<TranslatePage> {
     }
     final fitting = _modelsFor(_target);
     final machines = _shelf.machinesFor(_pack.info, _target);
+    final service = machines.whereType<TranslationService>().firstOrNull;
+    final installed = _shelf.installedModels;
+    final options = <(String id, String label, TranslationModel? model, Machine? ready)>[
+      for (final m in fitting)
+        if (installed.contains(m.id))
+          (
+            'model:${m.id}',
+            '${trMessage(m.title)} (${tr('Installed')})',
+            m,
+            LocalMachine(_shelf, m),
+          ),
+      if (service != null) ('service', '${service.host} (${tr('Service')})', null, service),
+      for (final m in fitting)
+        if (!installed.contains(m.id))
+          ('model:${m.id}', '${trMessage(m.title)} (${m.megabytes} MB)', m, null),
+    ];
+    final selected = options.where((o) => o.$1 == _backend).firstOrNull ?? options.firstOrNull;
     final running = _shelf.translating[_pack.info.id];
     return PageFrame(
       title: tr('Machine translation'),
@@ -240,6 +260,40 @@ class _TranslatePageState extends State<TranslatePage> {
               ),
           ],
         ),
+        if (options.isNotEmpty && selected != null) ...[
+          SectionTitle(tr('Backend')),
+          Row(
+            children: [
+              Expanded(
+                child: DropdownButtonFormField<String>(
+                  key: ValueKey('backend:$_target:${selected.$1}'),
+                  initialValue: selected.$1,
+                  isExpanded: true,
+                  items: [
+                    for (final o in options)
+                      DropdownMenuItem<String>(
+                        value: o.$1,
+                        child: Text(o.$2, overflow: TextOverflow.ellipsis),
+                      ),
+                  ],
+                  onChanged: running != null
+                      ? null
+                      : (v) {
+                          if (v != null) setState(() => _backend = v);
+                        },
+                ),
+              ),
+              if (selected.$3 case final model?) ...[
+                const SizedBox(width: 4),
+                IconButton(
+                  tooltip: tr('Technical metadata'),
+                  icon: const Icon(Icons.info_outline),
+                  onPressed: () => showModelAbout(context, model),
+                ),
+              ],
+            ],
+          ),
+        ],
         if (_state case final s? when s.done.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 10),
@@ -296,7 +350,7 @@ class _TranslatePageState extends State<TranslatePage> {
             title: Text(tr('Also the notes')),
             subtitle: Text(tr('They are taken to be in the language of the text')),
           ),
-        if (machines.any((m) => m is TranslationService && m.kind.listens))
+        if (selected?.$4 case final TranslationService s when s.kind.listens)
           ExpansionTile(
             tilePadding: EdgeInsets.zero,
             childrenPadding: const EdgeInsets.only(bottom: 12, top: 6),
@@ -349,37 +403,35 @@ class _TranslatePageState extends State<TranslatePage> {
               child: Text(tr('Stop')),
             ),
           ),
-        ] else ...[
-          for (final m in machines) ...[
+        ] else if (selected != null) ...[
+          if (selected.$4 case final ready?) ...[
             Align(
               alignment: Alignment.centerLeft,
-              child: m is TranslationService
+              child: ready is TranslationService
                   ? OutlinedButton(
-                      onPressed: () => _translate(m),
-                      child: Text(tr('Translate with {0}', [m.host])),
+                      onPressed: () => _translate(ready),
+                      child: Text(tr('Translate with {0}', [ready.host])),
                     )
                   : FilledButton(
-                      onPressed: () => _translate(m),
+                      onPressed: () => _translate(ready),
                       child: Text(tr('Translate on this device')),
                     ),
             ),
             Credit(
-              m is TranslationService
-                  ? tr('The passages are sent to {0}. {1}', [m.host, m.credit])
-                  : m.credit,
+              ready is TranslationService
+                  ? tr('The passages are sent to {0}. {1}', [ready.host, ready.credit])
+                  : ready.credit,
             ),
-          ],
-          if (!machines.any((m) => m is LocalMachine))
-            for (final m in fitting)
-              ValueListenableBuilder<double?>(
-                valueListenable: _shelf.progress.model(m.id),
-                builder: (_, done, _) => ModelOffer(
-                  m,
-                  done ?? _shelf.modelDownloads[m.id],
-                  () => _try(() => _shelf.getModel(m)),
-                  onCancel: () => _shelf.cancelModelDownload(m.id),
-                ),
+          ] else if (selected.$3 case final model?)
+            ValueListenableBuilder<double?>(
+              valueListenable: _shelf.progress.model(model.id),
+              builder: (_, done, _) => ModelOffer(
+                model,
+                done ?? _shelf.modelDownloads[model.id],
+                () => _try(() => _shelf.getModel(model)),
+                onCancel: () => _shelf.cancelModelDownload(model.id),
               ),
+            ),
         ],
       ],
     );

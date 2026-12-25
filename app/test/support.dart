@@ -187,7 +187,7 @@ class FakeModels implements ModelStore, Translator, Encoder {
   }
 
   @override
-  Stream<Rendering> translate(List<String> sentences, {String? target}) async* {
+  Stream<Rendering> translate(List<String> sentences, {String? source, String? target}) async* {
     for (final s in sentences) {
       final count = s.split(' ').length;
       yield (

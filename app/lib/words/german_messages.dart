@@ -64,8 +64,13 @@ const germanMessages = {
       'multilingual-e5-small (Q8_0, 384-d, ~100 Sprachen)',
   'MiqraBERT (AlephBERT Hebrew Bible embeddings)':
       'MiqraBERT (AlephBERT-Embeddings, Hebräische Bibel)',
+  'WMT21 dense-24-wide en→x (Q4_K, 7 languages, native)':
+      'WMT21 dense-24-wide en→x (Q4_K, 7 Sprachen, nativ)',
+  'WMT21 dense-24-wide x→en (Q4_K, 7 languages, native)':
+      'WMT21 dense-24-wide x→en (Q4_K, 7 Sprachen, nativ)',
   'MADLAD-400-3B-MT (Q4_K, ~400 languages, native)':
       'MADLAD-400-3B-MT (Q4_K, ~400 Sprachen, nativ)',
+  'M2M-100 418M (Q8_0, 100 languages, native)': 'M2M-100 418M (Q8_0, 100 Sprachen, nativ)',
   'OPUS-MT tc-bible-big (mul → de/en/nl)': 'OPUS-MT tc-bible-big (mul → de/en/nl)',
   'OPUS-MT ar→de (Q8_0)': 'OPUS-MT ar→de (Q8_0)',
   'OPUS-MT ar→en (Q8_0)': 'OPUS-MT ar→en (Q8_0)',

@@ -1,13 +1,23 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/notices.dart';
 import '../data/shelf.dart';
+import '../parts/common.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'search_page.dart';
 
 enum _ScreenTab { issues, variants, doubts }
+
+typedef _ExpandConfig = ({
+  bool longS,
+  bool ligatures,
+  bool capitalV,
+  List<AbbreviationRule> abbreviations,
+  List<SpellingRule> spelling,
+});
 
 /// Mechanical orthography QA ([screenPack]), intra-text spelling-variant
 /// discovery ([spellingCandidates]), and HTR/translation doubt inspection for
@@ -25,7 +35,8 @@ class ScreenPage extends StatefulWidget {
 }
 
 class _ScreenPageState extends State<ScreenPage> {
-  late final bool _hasEdition = widget.pack.layerNames.contains(editionLayer);
+  late Pack _pack = widget.pack;
+  bool get _hasEdition => _pack.layerNames.contains(editionLayer);
   late final List<({int passage, String ref, String reason, double? conf, String text})> _doubts = [
     for (final a in widget.pack.annotations)
       if (a.type == 'doubt' && a.start < widget.pack.tokenCount)
@@ -48,10 +59,10 @@ class _ScreenPageState extends State<ScreenPage> {
   final _variants = <String, List<SpellingCandidate>>{};
 
   ScreenReport _reportFor(String layer) =>
-      _reports.putIfAbsent(layer, () => screenPack(widget.pack, layer: layer));
+      _reports.putIfAbsent(layer, () => screenPack(_pack, layer: layer));
 
   List<SpellingCandidate> _variantsFor(String layer) =>
-      _variants.putIfAbsent(layer, () => spellingCandidates(widget.pack, layer: layer));
+      _variants.putIfAbsent(layer, () => spellingCandidates(_pack, layer: layer));
 
   String _kindLabel(ScreenKind kind) => switch (kind) {
     ScreenKind.abbrevMark => tr('Abbreviation marks'),
@@ -81,15 +92,148 @@ class _ScreenPageState extends State<ScreenPage> {
   void _searchForm(String form) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => SearchPage(pack: widget.pack, query: '"$form"'),
+        builder: (_) => SearchPage(pack: _pack, query: '"$form"'),
       ),
     );
+  }
+
+  Future<void> _expandEdition() async {
+    final shelf = ShelfScope.of(context);
+    var longS = true;
+    var ligatures = true;
+    var capitalV = false;
+    final abbrevCtrl = TextEditingController();
+    final spellingCtrl = TextEditingController();
+    String? parseError;
+
+    final config = await showDialog<_ExpandConfig>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialog) => AlertDialog(
+          title: Text(tr('Expand edition')),
+          content: SizedBox(
+            width: 520,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    tr(
+                      'Derives a separate edition layer deterministically while keeping the '
+                      'diplomatic text unchanged.',
+                    ),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 8),
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: longS,
+                    onChanged: (v) => setDialog(() => longS = v ?? true),
+                    title: Text('${tr('Long s')} (ſ → s)'),
+                  ),
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: ligatures,
+                    onChanged: (v) => setDialog(() => ligatures = v ?? true),
+                    title: Text('${tr('Ligatures')} (æ, œ, ﬁ, ﬂ)'),
+                  ),
+                  CheckboxListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: capitalV,
+                    onChanged: (v) => setDialog(() => capitalV = v ?? false),
+                    title: Text('${tr('Vocalic V')} (V → U)'),
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: abbrevCtrl,
+                    minLines: 2,
+                    maxLines: 5,
+                    decoration: InputDecoration(
+                      labelText: tr('Abbreviations (TSV)'),
+                      hintText: 'ꝑ\tper\tliteral\tbarred p',
+                      alignLabelWithHint: true,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: spellingCtrl,
+                    minLines: 2,
+                    maxLines: 5,
+                    decoration: InputDecoration(
+                      labelText: tr('Spelling map (TSV)'),
+                      hintText: 'coelum\tcaelum',
+                      alignLabelWithHint: true,
+                    ),
+                  ),
+                  if (parseError != null) ...[
+                    const SizedBox(height: 12),
+                    Message(parseError!, icon: Icons.error_outline),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+            FilledButton(
+              onPressed: () {
+                try {
+                  final abbrevs = abbrevCtrl.text.trim().isEmpty
+                      ? const <AbbreviationRule>[]
+                      : parseAbbreviationTable(abbrevCtrl.text);
+                  final spelling = spellingCtrl.text.trim().isEmpty
+                      ? const <SpellingRule>[]
+                      : parseSpellingMap(spellingCtrl.text);
+                  Navigator.pop(context, (
+                    longS: longS,
+                    ligatures: ligatures,
+                    capitalV: capitalV,
+                    abbreviations: abbrevs,
+                    spelling: spelling,
+                  ));
+                } on FormatException catch (e) {
+                  setDialog(() => parseError = e.message);
+                }
+              },
+              child: Text(tr('Expand')),
+            ),
+          ],
+        ),
+      ),
+    );
+    abbrevCtrl.dispose();
+    spellingCtrl.dispose();
+    if (config == null || !mounted) return;
+    try {
+      final result = expandDiplomatic(
+        _pack,
+        abbreviations: config.abbreviations,
+        spelling: config.spelling,
+        normaliseLongS: config.longS,
+        expandLigatures: config.ligatures,
+        normaliseCapitalV: config.capitalV,
+      );
+      await shelf.add(result.bytes);
+      final updated = await shelf.open(_pack.info.id);
+      if (!mounted) return;
+      setState(() {
+        _pack = updated;
+        _reports.clear();
+        _variants.clear();
+        _layer = editionLayer;
+        _kind = null;
+      });
+      shelf.notices.say(tr('{0} words expanded into edition layer', [result.changes.length]));
+    } catch (e) {
+      shelf.notices.say(explain(e), kind: NoticeKind.error);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
-    final info = widget.pack.info;
+    final info = _pack.info;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final report = _reportFor(_layer);
@@ -114,7 +258,17 @@ class _ScreenPageState extends State<ScreenPage> {
         1;
 
     return Scaffold(
-      appBar: AppBar(title: Text(tr('Check text'))),
+      appBar: AppBar(
+        title: Text(tr('Check text')),
+        actions: [
+          TextButton.icon(
+            onPressed: _expandEdition,
+            icon: const Icon(Icons.auto_fix_high_outlined, size: 18),
+            label: Text(tr('Expand edition')),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
       bottomNavigationBar: const StatusBar(),
       body: Align(
         alignment: Alignment.topCenter,

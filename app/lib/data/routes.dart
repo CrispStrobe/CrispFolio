@@ -13,11 +13,13 @@ final class HomeTabRoute extends FolioRoute {
   final String? query;
 }
 
-/// A passage or whole text in [ReaderPage].
+/// A passage or whole text in [ReaderPage], optionally compared side by side
+/// with [compared] editions (e.g. `/read/luther,vulgata,sblgnt/GEN.1.1`).
 final class ReadRoute extends FolioRoute {
-  const ReadRoute(this.id, {this.ref, this.query});
+  const ReadRoute(this.id, {this.compared = const [], this.ref, this.query});
 
   final String id;
+  final List<String> compared;
   final String? ref;
   final Query? query;
 }
@@ -38,13 +40,23 @@ String tabRouteName(int index, {String? query}) {
   return path;
 }
 
-/// Formats a canonical route URL for opening text [id] at optional [ref].
-String readerRouteName(String id, {String? ref, String? query}) {
-  final segments = ['read', id, if (ref != null && ref.isNotEmpty) ref];
-  return Uri(
-    path: '/${segments.map(Uri.encodeComponent).join('/')}',
-    queryParameters: query != null && query.trim().isNotEmpty ? {'q': query.trim()} : null,
-  ).toString();
+/// Formats a canonical route URL for opening text [id] (optionally alongside
+/// [compared] editions) at optional [ref].
+String readerRouteName(String id, {List<String> compared = const [], String? ref, String? query}) {
+  final ids = <String>[
+    id,
+    for (final other in compared)
+      if (other.isNotEmpty && other != id) other,
+  ];
+  final packPart = ids.map(Uri.encodeComponent).join(',');
+  final path = ref != null && ref.isNotEmpty
+      ? '/read/$packPart/${Uri.encodeComponent(ref)}'
+      : '/read/$packPart';
+  if (query != null && query.trim().isNotEmpty) {
+    final encoded = Uri(queryParameters: {'q': query.trim()}).query;
+    return '$path?$encoded';
+  }
+  return path;
 }
 
 /// Parses a route name or browser URL fragment into a [FolioRoute].
@@ -77,7 +89,17 @@ FolioRoute parseFolioRoute(String? raw) {
     case 'marks':
       return const MarksRoute();
     case 'read' when segments.length >= 2:
-      final id = segments[1];
+      final ids = [
+        for (final part in segments[1].split(','))
+          if (part.trim().isNotEmpty) part.trim(),
+      ];
+      if (ids.isEmpty) return const HomeTabRoute(0);
+      final id = ids.first;
+      final seen = <String>{id};
+      final compared = [
+        for (final other in ids.skip(1))
+          if (seen.add(other)) other,
+      ];
       final ref = segments.length >= 3 ? segments.sublist(2).join('/') : null;
       Query? parsedQuery;
       if (queryText != null && queryText.isNotEmpty) {
@@ -87,7 +109,7 @@ FolioRoute parseFolioRoute(String? raw) {
           parsedQuery = null;
         }
       }
-      return ReadRoute(id, ref: ref, query: parsedQuery);
+      return ReadRoute(id, compared: compared, ref: ref, query: parsedQuery);
     default:
       return const HomeTabRoute(0);
   }

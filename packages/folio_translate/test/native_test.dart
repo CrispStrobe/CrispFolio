@@ -40,11 +40,19 @@ void main() {
     final translator = NativeTranslator('/nonexistent/libfolio_crispasr.so', '/nonexistent/m.gguf');
     expect(await translator.translate(const []).toList(), isEmpty);
     await expectLater(
-      translator.translate(['hello']).toList(),
+      translator.translate(['hello'], source: 'en', target: 'de').toList(),
       throwsA(isA<FormatException>().having((e) => e.message, 'message', contains('Cannot load'))),
     );
     await translator.close();
     await translator.close();
+
+    final m2m = NativeTranslator(
+      '/nonexistent/libfolio_crispasr.so',
+      '/nonexistent/m2m.gguf',
+      kind: 'm2m100',
+    );
+    expect(await m2m.translate(const [], source: 'de', target: 'en').toList(), isEmpty);
+    await m2m.close();
   });
 
   test('NativeMatcher handles empty input, missing libraries, and close cleanly', () async {

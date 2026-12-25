@@ -312,7 +312,8 @@ class _DeskTranslator implements Translator {
   final String _id;
 
   @override
-  Stream<Rendering> translate(List<String> sentences, {String? target}) => _models._office
+  Stream<Rendering> translate(List<String> sentences, {String? source, String? target}) => _models
+      ._office
       .news('translate', [_id.toJS, target?.toJS, for (final s in sentences) s.toJS])
       .map((news) {
         final [text, ...links] = jsonDecode((news as JSString).toDart) as List;

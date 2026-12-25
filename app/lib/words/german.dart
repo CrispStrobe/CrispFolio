@@ -678,4 +678,17 @@ const german = {
   'Insert': 'Einfügen',
   'Beta Code to Greek': 'Beta-Code zu Griechisch',
   'Delete': 'Löschen',
+
+  // Translation backends, diplomatic edition expansion, and library quick-search
+  'Backend': 'Übersetzungs-Backend',
+  'Expand edition': 'Edition erweitern',
+  'Expand': 'Erweitern',
+  'Derives a separate edition layer deterministically while keeping the diplomatic text unchanged.':
+      'Leitet deterministisch eine eigene Editionsschicht ab und lässt den diplomatischen Text unverändert.',
+  'Abbreviations (TSV)': 'Abkürzungen (TSV)',
+  'Spelling map (TSV)': 'Schreibweisen-Zuordnung (TSV)',
+  '{0} words expanded into edition layer': '{0} Wörter in die Editionsschicht erweitert',
+  'Filter library or search sources': 'Bibliothek filtern oder Quellen suchen',
+  'Search inside all texts for "{0}"': 'In allen Texten nach „{0}“ suchen',
+  'Search collections for "{0}"': 'Sammlungen nach „{0}“ durchsuchen',
 };

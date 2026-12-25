@@ -1192,6 +1192,23 @@ void main() {
     expect(large.fits(plato, 'de'), isFalse);
     expect(large.fits(info('l', 'la-x-medieval', 'plain'), 'de'), isTrue);
     expect(models.singleWhere((m) => m.id == 'madlad').fits(plato, 'fr'), isTrue);
+
+    final german = info('kant', 'de', 'plain'), english = info('hume', 'en', 'plain');
+    expect(models.singleWhere((m) => m.id == 'wmt21-x-en').fits(german, 'en'), isTrue);
+    expect(models.singleWhere((m) => m.id == 'wmt21-x-en').fits(german, 'fr'), isFalse);
+    expect(models.singleWhere((m) => m.id == 'wmt21-en-x').fits(english, 'de'), isTrue);
+    expect(models.singleWhere((m) => m.id == 'wmt21-en-x').fits(german, 'en'), isFalse);
+    expect(models.singleWhere((m) => m.id == 'm2m100').fits(german, 'fr'), isTrue);
+    expect(models.singleWhere((m) => m.id == 'm2m100').fits(plato, 'de'), isFalse);
+  });
+
+  test('translatePassages forwards source and target language codes', () async {
+    final text = Pack.open(importPlain('Sapere aude.', info('kant', 'de', 'plain')).pack.build());
+    final shelf = _Shelf([]);
+    final wmt = models.singleWhere((m) => m.id == 'wmt21-x-en');
+    await translatePassages(shelf, wmt, text, [0], 'en').toList();
+    expect(shelf.lastSource, 'de');
+    expect(shelf.lastTarget, 'en');
   });
 
   test('a model that repeats itself is cut off', () async {
@@ -1653,6 +1670,7 @@ class _Shelf extends MemoryLibrary implements ModelLibrary, Translator {
 
   final Set<String> ready;
   final asked = <String>[];
+  String? lastSource, lastTarget;
 
   @override
   Set<String> get installedModels => ready;
@@ -1664,7 +1682,9 @@ class _Shelf extends MemoryLibrary implements ModelLibrary, Translator {
   Future<Uint8List> analyse(Uint8List text, AnalysisModel model) => throw UnimplementedError();
 
   @override
-  Stream<Rendering> translate(List<String> sentences, {String? target}) async* {
+  Stream<Rendering> translate(List<String> sentences, {String? source, String? target}) async* {
+    lastSource = source;
+    lastTarget = target;
     for (final s in sentences) {
       asked.add(s);
       final words = s.split(' ');

@@ -238,7 +238,8 @@ class NativeTranslator implements Translator, Closeable {
   /// After how long without work the model leaves the memory.
   final Duration idle;
 
-  /// What kind of model it is, in the terms of CrispASR: `marian`, `madlad`.
+  /// What kind of model it is, in the terms of CrispASR: `marian`, `madlad`,
+  /// `m2m100` (which also covers WMT21 dense-24-wide models).
   final String kind;
 
   late final _worker = _NativeWorker(_work, (library, model, kind, threads, idle));
@@ -248,14 +249,16 @@ class NativeTranslator implements Translator, Closeable {
   Future<void> close() => _worker.close();
 
   @override
-  Stream<Rendering> translate(List<String> sentences, {String? target}) async* {
+  Stream<Rendering> translate(List<String> sentences, {String? source, String? target}) async* {
     if (sentences.isEmpty) return;
-    // Marian models read the language from the text, others are told.
+    // Marian models read the target language from a prefix, MADLAD takes only
+    // target, and M2M-100 / WMT21 take both source and target ISO-639-1 codes.
     final marian = kind == 'marian';
     final prefix = target == null || !marian ? '' : '>>$target<< ';
-    final to = marian ? '' : target ?? 'en';
+    final from = kind == 'm2m100' ? (source ?? 'en').split('-').first : '';
+    final to = marian ? '' : (target ?? 'en').split('-').first;
     for (final s in sentences) {
-      final answer = await _worker.call(('$prefix$s', to));
+      final answer = await _worker.call(('$prefix$s', from, to));
       if (answer is! String) throw FormatException('${(answer as List).first}');
       yield (text: answer, links: const []);
     }
@@ -287,7 +290,7 @@ class NativeTranslator implements Translator, Closeable {
         .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
           'crispasr_session_close',
         );
-    await _serve<(String, String)>(
+    await _serve<(String, String, String)>(
       handshake,
       idle,
       model: model,
@@ -300,11 +303,11 @@ class NativeTranslator implements Translator, Closeable {
       ),
       close: closeSession,
       answer: (session, request) => using((arena) {
-        final (text, to) = request;
+        final (text, from, to) = request;
         final answer = translate(
           session,
           text.toNativeUtf8(allocator: arena),
-          ''.toNativeUtf8(allocator: arena),
+          from.toNativeUtf8(allocator: arena),
           to.toNativeUtf8(allocator: arena),
           400,
         );
@@ -330,7 +333,7 @@ class IsolateTranslator implements Translator {
   final int beams;
 
   @override
-  Stream<Rendering> translate(List<String> sentences, {String? target}) async* {
+  Stream<Rendering> translate(List<String> sentences, {String? source, String? target}) async* {
     if (sentences.isEmpty) return;
     final answers = ReceivePort();
     final worker = await Isolate.spawn(_work, (

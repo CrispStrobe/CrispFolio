@@ -102,10 +102,14 @@ Stream<MachinePassage> translatePassages(
 ) async* {
   final jobs = [for (final p in passages) (p, sentencesOf(pack, p))];
   final answers = StreamIterator(
-    engine.translate([
-      for (final (_, sentences) in jobs)
-        for (final s in sentences) s.text,
-    ], target: model.to[target]),
+    engine.translate(
+      [
+        for (final (_, sentences) in jobs)
+          for (final s in sentences) s.text,
+      ],
+      source: pack.info.language,
+      target: model.to[target],
+    ),
   );
   try {
     for (final (p, sentences) in jobs) {
