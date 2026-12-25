@@ -195,6 +195,7 @@ const languageNames = {
   'ar': 'Arabic',
   'fa': 'Persian',
   'ota': 'Ottoman Turkish',
+  'ur': 'Urdu',
   'tr': 'Turkish',
   'gmh': 'Middle High German',
   'goh': 'Old High German',

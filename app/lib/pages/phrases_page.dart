@@ -4,7 +4,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
-import '../parts/greek_keys.dart';
+import '../parts/script_keys.dart';
 import '../parts/hits.dart';
 import '../parts/status_bar.dart';
 import '../parts/typed.dart';
@@ -38,7 +38,7 @@ class _PhrasesPageState extends State<PhrasesPage> {
 
   /// Null until they are counted.
   PhraseStatistics? _statistics;
-  PhraseCorpus? _allCorpus;
+  PhraseStatistics? _allCorpus;
   List<PhraseCount> _shown = const [];
   var _asked = '';
 
@@ -80,7 +80,7 @@ class _PhrasesPageState extends State<PhrasesPage> {
           };
           final packs = <Pack>[for (final pid in ids) await shelf.open(pid)];
           if (!mounted || _scope != scope) return;
-          _allCorpus = PhraseCorpus(packs);
+          _allCorpus = PhraseStatistics.of(packs);
         }
         setState(_choose);
         return;
@@ -147,7 +147,7 @@ class _PhrasesPageState extends State<PhrasesPage> {
                   decoration: InputDecoration(
                     labelText: tr('Find a phrase'),
                     prefixIcon: const Icon(Icons.search),
-                    suffixIcon: GreekKeysButton.unlessForeign(_find, [info.language]),
+                    suffixIcon: ScriptKeysButton.forLanguages(_find, [info.language]),
                   ),
                 ),
               ),

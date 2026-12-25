@@ -1,6 +1,6 @@
 import 'package:crispfolio/pages/phrases_page.dart';
 import 'package:crispfolio/pages/search_page.dart';
-import 'package:crispfolio/parts/greek_keys.dart';
+import 'package:crispfolio/parts/script_keys.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
@@ -44,11 +44,9 @@ void main() {
     final field = TextEditingController();
     addTearDown(field.dispose);
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(body: GreekKeysButton(controller: field)),
-      ),
+      MaterialApp(home: Scaffold(body: ScriptKeysButton.forLanguages(field, ['grc']))),
     );
-    await tester.tap(find.byType(GreekKeysButton));
+    await tester.tap(find.byType(ScriptKeysButton));
     await tester.pumpAndSettle();
     Future<void> press(List<String> keys) async {
       for (final k in keys) {
@@ -64,10 +62,39 @@ void main() {
     expect(field.text, 'ἄν ᾤ');
   });
 
-  test('the keyboard is offered for Greek only', () {
+  testWidgets('the screen keyboard has the scripts of the texts', (tester) async {
     final field = TextEditingController();
-    expect(GreekKeysButton.unlessForeign(field, ['la', 'hbo']), isNull);
-    expect(GreekKeysButton.unlessForeign(field, ['la', 'grc']), isNotNull);
-    field.dispose();
+    addTearDown(field.dispose);
+    tester.view
+      ..physicalSize = phone
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const languages = ['la', 'hbo', 'arc', 'ar', 'fa', 'ur', 'ota', 'syc', 'cop', 'grc'];
+    await tester.pumpWidget(
+      MaterialApp(home: Scaffold(body: ScriptKeysButton.forLanguages(field, languages))),
+    );
+    await tester.tap(find.byType(ScriptKeysButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Hebrew'), findsOneWidget);
+    for (final (script, word) in [
+      ('Hebrew', 'שלום'),
+      ('Arabic', 'سلام'),
+      ('Persian', 'گچ'),
+      ('Urdu', 'ٹھ'),
+      ('Ottoman Turkish', 'ڭ'),
+      ('Syriac', 'ܫܠܡܐ'),
+      ('Coptic', 'ⲛⲟⲩⲧⲉ'),
+      ('Greek', 'λογος'),
+    ]) {
+      field.clear();
+      await tester.tap(find.text(script));
+      await tester.pumpAndSettle();
+      for (final letter in word.split('')) {
+        await tester.tap(find.text(letter));
+      }
+      expect(field.text, word);
+      expect(tester.takeException(), isNull, reason: script);
+    }
+    expect(ScriptKeysButton.forLanguages(field, ['la', 'de']), isNull);
   });
 }

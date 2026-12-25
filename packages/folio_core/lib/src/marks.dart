@@ -121,13 +121,18 @@ String withoutMarks(String text, String language) {
 
 /// One way to mark a word.
 class Reading {
-  Reading(this.text, this.share);
+  Reading(this.text, this.share, {this.weakest});
 
   final String text;
 
   /// How likely it is, from 0 to 1. What is missing from 1 over all readings
   /// is for one that was never seen: the rarer the word, the more.
   final double share;
+
+  /// The share of its least certain letter, if a model read it. This tells wrong
+  /// words better than the share of all letters together, but compares with none
+  /// of the texts.
+  final double? weakest;
 }
 
 enum Marking {

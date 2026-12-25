@@ -38,8 +38,13 @@ void main() {
         if (a.kind == kind) a.id,
     ];
     final latin = _info('la-x-medieval');
-    expect(ids(latin, AidKind.dictionary), ['wikt-la-de', 'whitaker-la', 'wikt-la']);
-    expect(ids(latin, AidKind.dictionary, ['en']), ['whitaker-la', 'wikt-la', 'wikt-la-de']);
+    expect(ids(latin, AidKind.dictionary), ['wikt-la-de', 'whitaker-la', 'lewis-short', 'wikt-la']);
+    expect(ids(latin, AidKind.dictionary, ['en']), [
+      'whitaker-la',
+      'lewis-short',
+      'wikt-la',
+      'wikt-la-de',
+    ]);
     expect(ids(latin, AidKind.words), isNotEmpty);
     expect(ids(latin, AidKind.meanings), isEmpty);
     expect(ids(latin, AidKind.translation), isEmpty);
@@ -54,6 +59,10 @@ void main() {
     );
     expect(ids(_info('grc'), AidKind.dictionary, ['fr', 'en']).first, 'ubs-greek-fr');
     expect(ids(_info('grc'), AidKind.dictionary), isNot(contains('ubs-greek-fr')));
+    // The Bible needs fewer words than Homer.
+    expect(ids(_info('grc'), AidKind.dictionary).take(3), ['wikt-grc-de', 'lsj-full', 'wikt-grc']);
+    expect(ids(_info('grc', 'bible'), AidKind.dictionary, ['en']).take(2), ['tbesg', 'lsj']);
+    expect(ids(_info('grc', 'bible'), AidKind.dictionary, ['en']).last, 'lsj-full');
     expect(ids(_info('de'), AidKind.dictionary), containsAll(['wikt-de', 'odenet']));
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
     expect(ids(_info('fa'), AidKind.dictionary), ['wikt-fa']);

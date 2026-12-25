@@ -54,6 +54,15 @@ class _EntryState extends State<_Entry> {
             style: readingStyle(context, info.language, shelf.textSize * 1.15),
           ),
           Text(info.shownTitle, style: Theme.of(context).textTheme.bodySmall),
+          // A long article begins with forms and places. This says first what the word means.
+          if (long && e['gloss'] != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: SelectableText(
+                e['gloss'] as String,
+                style: style.copyWith(fontWeight: FontWeight.w600),
+              ),
+            ),
           const SizedBox(height: 6),
           SelectableText(
             long && !_open ? '${text.substring(0, _cut(text, 380))} …' : text,

@@ -10,6 +10,7 @@ const frenchMessages = {
   'Syriac': 'Syriaque',
   'Coptic': 'Copte',
   'Ottoman Turkish': 'Turc ottoman',
+  'Urdu': 'Ourdou',
   'Middle High German': 'Moyen haut allemand',
   'Old High German': 'Vieux haut allemand',
   'Sicel': 'Sicule',

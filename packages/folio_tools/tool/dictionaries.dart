@@ -16,6 +16,8 @@ const _oewn = 'https://en-word.net/static/english-wordnet-2025.xml.gz';
 const _acai =
     'https://codeload.github.com/BibleAquifer/ACAI/tar.gz/d63ac077f8dcfaebc53ec26c483b85928341ea6c';
 
+const _perseus = 'https://codeload.github.com/PerseusDL/lexica/tar.gz/$perseusLexica';
+
 /// Where the entries of each dictionary come from, by its id.
 const sources = {
   'wikt-grc': '$_made/dictionary/Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl.gz',
@@ -42,13 +44,15 @@ const sources = {
   'acai-fr': _acai,
   'acai-es': _acai,
   'acai-pt': _acai,
+  'lsj-full': _perseus,
+  'lewis-short': _perseus,
   'odenet': _odenet,
   'oewn': _oewn,
 };
 
 /// Makes the dictionaries and texts whose sources are too large for phones and
 /// browsers, or closed to these, for the web app's site to offer. What the folder has already stays.
-/// Packs that are offered elsewhere (`Collection.madeAt`) are made only if they are named.
+/// Packs that are offered elsewhere (`madeAt`) are made only if they are named.
 ///
 ///     dart run tool/dictionaries.dart folder [id …]
 Future<void> main(List<String> arguments) async {
@@ -57,7 +61,8 @@ Future<void> main(List<String> arguments) async {
   final ids = arguments.length > 1
       ? arguments.skip(1).toList()
       : [
-          ...sources.keys,
+          for (final id in sources.keys)
+            if ((await findEntry(id))!.madeAt == CatalogueEntry.ourSite) id,
           for (final e in catalogue)
             if (e.alsoMade && e.canBuild) e.info().id,
           for (final c in collections)
@@ -135,6 +140,21 @@ Future<void> _make(String id, String folder) async {
         if (f.isFile && RegExp(r'^[^/]+/\w+/json/[^/]+\.json$').hasMatch(f.name))
           utf8.decode(f.readBytes()!),
     ], info);
+  } else if (sources[id] == _perseus) {
+    final path = RegExp(
+      id == 'lsj-full'
+          ? r'/lsj/grc\.lsj\.perseus-eng(\d+)\.xml$'
+          : r'/ls/lat\.ls\.perseus-eng(2)\.xml$',
+    );
+    final files = [
+      for (final f in TarDecoder().decodeBytes(gzip.decode(await file.readAsBytes())))
+        if (path.firstMatch(f.name) case final m? when f.isFile) (int.parse(m[1]!), f),
+    ]..sort((a, b) => a.$1.compareTo(b.$1));
+    final import = PerseusLexicon(info);
+    for (final (_, f) in files) {
+      import.add(utf8.decode(f.readBytes()!));
+    }
+    result = import.finish();
   } else {
     result = importWordnet(
       await _wordnet(id, folder),

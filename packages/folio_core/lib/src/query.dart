@@ -378,13 +378,14 @@ class _Matches {
       }
       final wild = pattern.indexOf(RegExp('[*?]'));
       if (wild < 0) {
-        final at = terms.lowerBound(pattern);
         if (pattern.isEmpty) continue;
-        if (at < terms.length && terms[at] == pattern) {
-          _ids.add(at);
-        } else if (exact) {
+        if (exact) {
+          // A text may write the same word in two encodings.
           _ids.addAll(_layer.equivalents(pattern));
+          continue;
         }
+        final at = terms.lowerBound(pattern);
+        if (at < terms.length && terms[at] == pattern) _ids.add(at);
         continue;
       }
       final prefix = pattern.substring(0, wild);

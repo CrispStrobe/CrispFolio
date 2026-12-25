@@ -665,7 +665,7 @@ const french = {
   'Frequency': 'Fréquence',
   'Alphabetical': 'Alphabétique',
   'No recurring phrase found.': 'Aucune expression récurrente trouvée.',
-  'Greek keyboard': 'Clavier grec',
+  'Screen keyboard': 'Clavier à l’écran',
   'Beta Code': 'Beta Code',
   'Insert': 'Insérer',
   'Beta Code to Greek': 'Beta Code vers le grec',
@@ -698,4 +698,12 @@ const french = {
   'Words by dictionary form across installed texts.':
       'Mots par forme de dictionnaire dans les textes installés.',
   'No dictionary forms yet. Add a text with analysis, such as GLAUx or MACULA.': 'Aucune forme de dictionnaire pour l’instant. Ajoutez un texte analysé, par exemple GLAUx ou MACULA.',
+  'Dictionary form or meaning': 'Forme de dictionnaire ou sens',
+  '1 word': '1 mot',
+  'from 1 text': 'dans 1 texte',
+  'from {0} texts': 'dans {0} textes',
+  '1 text has no dictionary forms': '1 texte sans formes de dictionnaire',
+  '{0} texts have no dictionary forms': '{0} textes sans formes de dictionnaire',
+  '1 text': '1 texte',
+  '{0} texts': '{0} textes',
 };

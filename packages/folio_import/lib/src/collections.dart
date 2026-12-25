@@ -9,6 +9,7 @@ import 'diorisis.dart';
 import 'epidoc.dart';
 import 'fragments.dart';
 import 'greek_edition.dart';
+import 'gutenberg.dart';
 import 'hadith.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
@@ -252,7 +253,9 @@ Future<ImportResult> _plato(PackInfo info, Work work, Loader fetch) async =>
     importPlato(await fetch(_catalog(work.place)), info);
 
 Future<ImportResult> _philosophy(PackInfo info, Work work, Loader fetch) async =>
-    importOcr(await fetch(_catalog(work.place)), info);
+    work.place.contains('/project-gutenberg/')
+    ? importGutenberg(await fetch(_catalog(work.place)), info)
+    : importOcr(await fetch(_catalog(work.place)), info);
 
 /// The place is the division of the work, a semicolon, and the versions of its
 /// pages as in [_pages].

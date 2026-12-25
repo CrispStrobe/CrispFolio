@@ -4,9 +4,42 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Arabic words read by a model are no longer all doubtful**: the share that the reader sees for
+  `marks-arabic` and `marks-hebrew` is now how often such words were right, measured on texts that
+  the models did not learn from. Before, 998 of 1,000 Arabic words were grey. The marks themselves do
+  not change. Texts that were marked before keep their old shares until marks are added again, which
+  the app offers for them (or `folio add-marks`). Greek and older Hebrew are as they were. Details in [DESIGN](DESIGN.md).
+- **Downloads that did not work**: the STEPBible lexicons `lsj` and `tbesg` could not be downloaded since
+  24 December, because their address was encoded twice; a test asks all addresses of the catalogue now.
+  94 of the new works after Migne had no packs, without which browsers cannot have them. They are at
+  Hugging Face now.
+- **The complete Liddell-Scott-Jones and Lewis and Short** (`lsj-full`, `lewis-short`): 116,000 Greek
+  and 51,000 Latin words with their places, from the files of the Perseus Digital Library (CC BY-SA 4.0,
+  not in store builds). Until now the app had full articles for the 5,624 Greek words of the Bible only,
+  and for Latin a list of words. Each meaning has its line, vowel lengths are kept, and other spellings
+  such as `adclamo` lead to their article. As long articles begin with forms and places, dictionaries now
+  show the first translation of each main meaning above them (`gloss` in the answer of `define`). `PerseusLexicon` reads the
+  files; `folio_tools/tool/dictionaries.dart` makes the packs, which are at Hugging Face.
+- **Books of Project Gutenberg with their chapters** (`importGutenberg`): the 21 philosophical works
+  had come in as paragraphs in a row, Kant's Critique of Pure Reason as 1,461 of them. Parts, books,
+  chapters and sections are now told by their headings, also where an introduction or appendix
+  stands between them, so that a paragraph has a reference such as `2.4.1` and headings stand above
+  the text. Lucretius has his verses line by line, printed page numbers are marks, and tables of
+  contents and the notes of those who made the files are left out. Checked on all 21 files: nothing
+  else is lost, and every passage is in its place. Hume no longer has a translator.
+- **Lexicon and phrases over many texts reviewed**: the lexicon of the app and of the command line
+  is now one (`Lexicon` in `folio_core`). It took words that differ only in their accents or points
+  for the same: εἰς and εἷς, עִם and עַם; 1,340 entries of the Hebrew Bible were such mixtures. They
+  are apart now, each leads to its own places, and the page can be searched by meaning too, with the
+  screen keyboard. It reads one text after the other and shows how far it is. Phrases over several
+  texts are counted by the same code as those of one (`PhraseStatistics.of`, which replaces
+  `PhraseCorpus`): the SBL New Testament, Herodotus and the Septuagint in 0.6 instead of 5.6 seconds,
+  the King James Bible with Clarke's commentary in 3.5 instead of 28.
+  A search for an exact form (`lemma=λαός`) also finds the words that a text encodes in another way.
+  It had left them out where the text has both: 11 of 8,984 times καί in the SBL New Testament.
 - **CLI/MCP `phrases` and `lexicon` commands, `Shelf.canHold` store-safety, and 14-column `Work` layout**:
   added `phrases` (MCP `find_phrases`, single-text, comparative `--against`, and multi-text
-  `PhraseCorpus`) and `lexicon` (MCP `corpus_lexicon`, cross-corpus lemma frequency, work coverage,
+  `PhraseStatistics.of`) and `lexicon` (MCP `corpus_lexicon`, cross-corpus lemma frequency, work coverage,
   POS, and diacritic-insensitive filtering) to `folio_tools`; separated `Work.group`/`description`
   (columns 12–13) from single-book Bible `book`/`numbering` (columns 10–11) so Plato shelves and
   single-book Bibles coexist cleanly; enforced `LocalModel.storeSafe` inside `Shelf.canHold`;
@@ -17,7 +50,7 @@ Completed plan items and lanes, newest first.
   Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche,
   plus six Schleiermacher German Plato OCR volumes from Internet Archive; 27 works, 14.8 MB,
   HF commit `8e8c398`). Added a corpus-wide lexicon page over installed analysed texts, corpus
-  scope for the recurrent phrase index (`PhraseCorpus`), and grouped Plato collection shelves
+  scope for the recurrent phrase index (`PhraseStatistics.of`), and grouped Plato collection shelves
   with blurbs and disputed-work labels. Corrected greCy model licences to CC-BY-NC-SA 4.0
   (code MIT; treebank-derived weights; non-store, store builds hide NC/SA model offers), and
   documented Morpheus (MPL-2.0 via perseids-tools/ikelos; PerseusDL CC BY-SA 3.0 US) and LSJ
@@ -349,6 +382,8 @@ Completed plan items and lanes, newest first.
   from Vetera Novis are cited like whole Bibles (`MAT.5.3`), so they are compared, searched and
   found like them. All 35,809 verses of the Vulgate match the Clementina; of the 39,768 Greek ones,
   39,696 are in Nestle 1904, and the others are differences of the editions.
+- **Screen keyboard for more scripts** (`app/lib/parts/script_keys.dart`): Hebrew, Arabic, Persian,
+  Urdu, Ottoman, Syriac and Coptic as well as Greek, with the layouts of crisp-diacritics.
 - **Phrases and the Greek keyboard reviewed**: phrases are counted once, in 0.6 seconds or less for a
   whole Bible, and then only sorted and searched, also by later words. In a comparison the search
   covers all of them, and shows how often the other text has them. Split words (King James, Hebrew)

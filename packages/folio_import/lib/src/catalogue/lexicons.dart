@@ -67,6 +67,23 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     'grc',
     'TFLSJ  0-5624 - Translators Formatted full LSJ Bible lexicon - STEPBible.org CC BY.txt',
   ),
+  _perseusLexicon(
+    26,
+    'lsj-full',
+    'Greek-English Lexicon (Liddell, Scott, Jones), complete',
+    'Ninth edition, 1940: 116,000 words with their places, from Homer to late antiquity',
+    'grc',
+    'Henry George Liddell and Robert Scott, A Greek-English Lexicon, revised by Sir Henry Stuart '
+        'Jones with the assistance of Roderick McKenzie, Oxford 1940',
+  ),
+  _perseusLexicon(
+    17,
+    'lewis-short',
+    'A Latin Dictionary (Lewis and Short)',
+    'Edition of 1879: 51,000 words with their places, from the beginnings to the Church Fathers',
+    'la',
+    'Charlton T. Lewis and Charles Short, A Latin Dictionary, Oxford 1879',
+  ),
   for (final language in ubsLanguages.keys) ...[
     _ubs(
       17,
@@ -301,11 +318,41 @@ CatalogueEntry _stepLexicon(
     source: 'https://github.com/STEPBible/STEPBible-Data',
     references: 'lexicon',
   ),
-  (info, fetch) async => importStepLexicon(
-    await fetch(raw('STEPBible/STEPBible-Data/master/Lexicons/${Uri.encodeComponent(file)}')),
-    info,
-  ),
+  (info, fetch) async =>
+      importStepLexicon(await fetch(raw('STEPBible/STEPBible-Data/master/Lexicons/$file')), info),
 );
+
+/// The commit of `PerseusDL/lexica` that the packs of its dictionaries are made of.
+const perseusLexica = '1c34cdf756c63cf37db61bd366d733431dbd7aa0';
+
+CatalogueEntry _perseusLexicon(
+  int megabytes,
+  String id,
+  String title,
+  String edition,
+  String language,
+  String book,
+) => CatalogueEntry.made(
+  megabytes,
+  () => PackInfo(
+    id: id,
+    title: title,
+    edition: edition,
+    language: language,
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        '$book. Text provided by Perseus Digital Library, http://www.perseus.tufts.edu, with '
+        'funding from The National Endowment for the Humanities, CC BY-SA 4.0. Converted for '
+        'CrispFolio: one line for each meaning, other spellings lead to their article',
+    source: 'https://github.com/PerseusDL/lexica',
+    references: 'lexicon',
+    notes: const ['Digitised from the printed book, with some errors in numbers and capitals.'],
+  ),
+  madeAt: _perseusPacks,
+);
+
+const _perseusPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cbc5dcab790416c183e3d07c29fd1677b983c168/packs';
 
 CatalogueEntry _wiktionary(
   int megabytes,

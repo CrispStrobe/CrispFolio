@@ -252,11 +252,12 @@ class DartMarker {
     return [
       for (final m in wordPattern.allMatches(out.toString()))
         () {
-          var share = 1.0;
+          var share = 1.0, weakest = 1.0;
           for (; place < places.length && places[place].$1 < m.end; place++) {
             share *= places[place].$2;
+            weakest = min(weakest, places[place].$2);
           }
-          return Reading(m[0]!, share);
+          return Reading(m[0]!, share, weakest: weakest);
         }(),
     ];
   }

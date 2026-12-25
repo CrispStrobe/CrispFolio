@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
@@ -225,10 +226,31 @@ class MarkModel extends LocalModel {
     required super.credit,
     required super.address,
     this.surer = false,
+    this.measured = const [],
     super.sha256,
   });
 
   final String language;
+
+  /// How many of the words were right, from 0 to 1, by the share that the model
+  /// gives their least certain letter, both rising. Measured on texts that it did
+  /// not learn from. Empty if the share of the whole word says enough, as it does
+  /// for the models that are compared with the texts.
+  final List<(double, double)> measured;
+
+  /// [reading] with the share of the words that were right where the model was
+  /// as sure as here.
+  Reading judged(Reading reading) {
+    final sure = reading.weakest;
+    if (measured.isEmpty || sure == null) return reading;
+    var (x, y) = measured.first;
+    var share = y;
+    for (final (nextX, nextY) in measured.skip(1)) {
+      if (sure > x) share = y + (nextY - y) * (min(sure, nextX) - x) / (nextX - x);
+      (x, y) = (nextX, nextY);
+    }
+    return Reading(reading.text, share, weakest: sure);
+  }
 
   /// Whether it decides a doubtful word only where it is surer than the texts.
   /// What is better depends on the model: measure it with tool/marks.dart.

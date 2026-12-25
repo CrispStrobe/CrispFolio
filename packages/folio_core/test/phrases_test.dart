@@ -94,26 +94,23 @@ void main() {
     expect(PhraseStatistics(packOf('en', ['1 2', ''])).phrases(), isEmpty);
   });
 
-  test('a corpus counts phrases across works and scores against all tokens', () {
+  test('several texts are counted as one', () {
     final a = packOf('en', ['the cat sat on the mat', 'the dog saw the cat']);
-    final b = packOf('en', ['the cat sat', 'the mat sat']);
-    final corpus = PhraseCorpus([a, b]);
-    expect(corpus.packCount, 2);
-    expect(corpus.tokenCount, greaterThan(10));
-    final phrases = corpus.phrases(length: 2, minCount: 2);
-    expect(phrases.first.phrase, 'the cat');
-    expect(phrases.first.count, 3);
-    expect(phrases.first.there, 0);
-    expect(phrases.first.score, greaterThan(0));
-
-    // Unified find and PhraseOrder filtering/sorting work on PhraseCorpus too.
-    expect(corpus.phrases(find: 'cat sat', length: 2).single.key, 'cat sat');
+    final b = packOf('en', ['the cat sat', 'the mat sat', 'a Dog, a Dog']);
+    final all = PhraseStatistics.of([a, b]);
+    final cat = all.phrases(length: 2).singleWhere((x) => x.key == 'the cat');
+    expect((cat.phrase, cat.count, cat.there), ('the cat', 3, 0));
+    // Among 21 words the comes 6 times and cat 3 times.
+    expect(cat.expected, closeTo(21 * 6 / 21 * 3 / 21, 1e-9));
+    expect(all.phrases(find: 'cat sat', length: 2).single.count, 2);
+    expect(all.phrases(find: 'a dog').single.phrase, 'a Dog');
+    expect(all.phrases(order: PhraseOrder.length).first.length, 3);
+    // It makes no difference which text comes first.
+    final back = PhraseStatistics.of([b, a]).phrases();
     expect(
-      corpus.phrases(find: 'sat', length: 2, order: PhraseOrder.alphabet).first.key,
-      'cat sat',
+      {for (final x in back) (x.key, x.count)},
+      {for (final x in all.phrases()) (x.key, x.count)},
     );
-    expect(corpus.phrases(order: PhraseOrder.length, minCount: 2).first.length, 3);
-    expect(corpus.phrases(order: PhraseOrder.frequency, length: 2).first.count, 3);
-    expect(PhraseCorpus(const []).phrases(), isEmpty);
+    expect(PhraseStatistics.of(const []).phrases(), isEmpty);
   });
 }

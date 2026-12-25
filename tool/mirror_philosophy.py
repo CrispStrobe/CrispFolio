@@ -112,6 +112,16 @@ SCHLEIERMACHER = [
 ]
 
 
+def edition_of(title, translator, dates):
+    """Hume wrote in English: his works have an editor at most."""
+    if not translator:
+        return title
+    years = f" ({dates})" if dates else ""
+    if translator.endswith(" (editor)"):
+        return f"{title}; ed. {translator.removesuffix(' (editor)')}{years}"
+    return f"{title}; tr. {translator}{years}"
+
+
 def sha256_bytes(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
@@ -143,7 +153,7 @@ def make_snapshot() -> dict:
             "source_id": "project-gutenberg",
             "variant_id": f"en-pg{pg}",
             "source_title": f"Project Gutenberg eBook #{pg}",
-            "edition_title": f"{title}; tr. {tr or 'anonymous/public-domain'}" + (f" ({dates})" if dates else ""),
+            "edition_title": edition_of(title, tr, dates),
             "translator": tr,
             "translator_dates": dates,
             "year": year,

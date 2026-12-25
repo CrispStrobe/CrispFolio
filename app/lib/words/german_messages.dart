@@ -10,6 +10,7 @@ const germanMessages = {
   'Syriac': 'Syrisch',
   'Coptic': 'Koptisch',
   'Ottoman Turkish': 'Osmanisches Türkisch',
+  'Urdu': 'Urdu',
   'Middle High German': 'Mittelhochdeutsch',
   'Old High German': 'Althochdeutsch',
   'Sicel': 'Sikulisch',

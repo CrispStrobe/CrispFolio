@@ -9,6 +9,12 @@ const germanTitles = {
       'Translators Brief lexicon of Extended Strongs for Greek, nach Abbott-Smith',
   'Hebrew and English Lexicon (Brown, Driver, Briggs)':
       'Hebräisch-englisches Wörterbuch (Brown, Driver, Briggs)',
+  'Greek-English Lexicon (Liddell, Scott, Jones), complete':
+      'Griechisch-englisches Wörterbuch (Liddell, Scott, Jones), vollständig',
+  'Ninth edition, 1940: 116,000 words with their places, from Homer to late antiquity':
+      'Neunte Auflage, 1940: 116.000 Wörter mit ihren Belegstellen, von Homer bis zur Spätantike',
+  'A Latin Dictionary (Lewis and Short)': 'Lateinisch-englisches Wörterbuch (Lewis und Short)',
+  'Edition of 1879: 51,000 words with their places, from the beginnings to the Church Fathers': 'Ausgabe von 1879: 51.000 Wörter mit ihren Belegstellen, von den Anfängen bis zu den Kirchenvätern',
   'Greek-English Lexicon (Liddell, Scott, Jones)':
       'Griechisch-englisches Wörterbuch (Liddell, Scott, Jones)',
   'Translators Formatted full LSJ Bible lexicon: the full articles for biblical words': 'Translators Formatted full LSJ Bible lexicon: die vollständigen Artikel zu biblischen Wörtern',
