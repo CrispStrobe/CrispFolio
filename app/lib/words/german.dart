@@ -487,6 +487,13 @@ const german = {
   'Gap in the source': 'Lücke in der Quelle',
   'Perhaps wrong': 'Vielleicht falsch',
   'Find similar passages': 'Ähnliche Stellen suchen',
+  'Dictionary form': 'Grundform',
+  'Automatic matching': 'Automatisch',
+  'Exact tokens': 'Exakter Wortlaut',
+  'Normalised spelling': 'Normalisierte Schreibung',
+  'Match lemmas': 'Nur Grundformen',
+  'Tap a highlighted word to see its match': 'Markiertes Wort für die Entsprechung antippen',
+  'Matching key': 'Vergleichsschlüssel',
   'Similar passages': 'Ähnliche Stellen',
   'No other place in your texts of this language shares its uncommon words.':
       'Keine andere Stelle in Ihren Texten dieser Sprache hat dieselben seltenen Wörter.',

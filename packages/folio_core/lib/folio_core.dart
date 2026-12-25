@@ -27,7 +27,7 @@ export 'src/quote.dart';
 export 'src/refs.dart';
 export 'src/same_words.dart';
 export 'src/senses.dart';
-export 'src/similar.dart' show similar, spellingKey;
+export 'src/similar.dart' show similar;
 export 'src/statistics.dart';
 export 'src/syntax.dart';
 export 'src/transliterate.dart';

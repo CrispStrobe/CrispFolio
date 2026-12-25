@@ -17,6 +17,94 @@ typedef Parallel = ({
   double score,
 });
 
+/// Auto uses dictionary forms when both texts have them. Exact compares
+/// printed tokens, including case and accents. Lemma skips untagged tokens.
+enum ParallelMode { auto, exact, spelling, lemma }
+
+typedef ParallelMatch = ({int token, int otherToken, String basis, String key});
+
+typedef _Key = (String, String);
+
+class _Keys {
+  _Keys(Pack pack, this.mode, bool tagged)
+    : length = pack.tokenCount,
+      language = pack.info.language,
+      forms = (mode == ParallelMode.exact ? null : pack.layer('word')) ?? pack.layer('form')!,
+      exact = mode == ParallelMode.exact ? pack.layer('text') : null,
+      lemmas = tagged ? pack.layer('lemma~') : null;
+
+  final int length;
+  final String language;
+  final ParallelMode mode;
+  final Layer forms;
+  final Layer? exact, lemmas;
+
+  _Key _key(String term, String basis) =>
+      (basis, basis == 'exact' ? term : spellingKey(term, language));
+
+  _Key at(int t) {
+    if (exact != null) return _key(exact!.value(t), 'exact');
+    final lemma = lemmas?.value(t) ?? '';
+    if (lemma.isNotEmpty) return _key(lemma, 'lemma');
+    return _key(forms.value(t), 'form');
+  }
+
+  // Normalise once per distinct term, not once per occurrence.
+  List<int> numbers(Map<_Key, int> ids) {
+    List<int> of(Layer layer, String basis) => [
+      for (var i = 0; i < layer.terms.length; i++)
+        layer.terms[i].isEmpty
+            ? -1
+            : ids.putIfAbsent(_key(layer.terms[i], basis), () => ids.length),
+    ];
+    final byForm = mode == ParallelMode.lemma
+        ? const <int>[]
+        : of(exact ?? forms, exact == null ? 'form' : 'exact');
+    final byLemma = lemmas == null ? const <int>[] : of(lemmas!, 'lemma');
+    return [
+      for (var t = 0; t < length; t++)
+        if (lemmas != null && lemmas!.value(t).isNotEmpty)
+          byLemma[lemmas!.id(t)]
+        else if (mode == ParallelMode.lemma || (exact != null && forms.value(t).isEmpty))
+          -1
+        else
+          byForm[(exact ?? forms).id(t)],
+    ];
+  }
+}
+
+bool _tagged(Pack a, Pack b, ParallelMode mode) =>
+    (mode == ParallelMode.auto || mode == ParallelMode.lemma) &&
+    a.layerNames.contains('lemma~') &&
+    b.layerNames.contains('lemma~');
+
+/// Pair repeated keys in reading order. Both lists in [p] are sorted
+/// independently, so zipping them would lose changes in word order.
+List<ParallelMatch> parallelMatches(
+  Pack pack,
+  Pack other,
+  Parallel p, {
+  ParallelMode mode = ParallelMode.auto,
+}) {
+  final tagged = _tagged(pack, other, mode);
+  final here = _Keys(pack, mode, tagged), there = _Keys(other, mode, tagged);
+  final positions = <_Key, List<int>>{};
+  for (final t in p.otherShared.reversed) {
+    (positions[there.at(t)] ??= []).add(t);
+  }
+  final matches = <ParallelMatch>[];
+  for (final t in p.shared) {
+    final k = here.at(t);
+    final tokens = positions[k];
+    if (tokens == null || tokens.isEmpty) {
+      throw ArgumentError('Use the same packs and matching mode as the parallel search');
+    }
+    final u = tokens.removeLast();
+    matches.add((token: t, otherToken: u, basis: k.$1, key: k.$2));
+  }
+  return matches;
+}
+
 /// Finds quotations that nobody marked, borrowed phrases and parallel accounts:
 /// places where several uncommon words of one text stand close together in
 /// another, in whatever form and order.
@@ -24,11 +112,12 @@ typedef Parallel = ({
 /// The idea of weighing rare words and their closeness is that of Tesserae
 /// (Coffee and others 2012).
 class ParallelFinder {
-  ParallelFinder(this.pack, this.other, {int? from, int? to})
+  ParallelFinder(this.pack, this.other, {int? from, int? to, this.mode = ParallelMode.auto})
     : from = from ?? 0,
       to = to ?? pack.tokenCount;
 
   final Pack pack, other;
+  final ParallelMode mode;
 
   /// The part of [pack] to compare.
   final int from, to;
@@ -48,36 +137,15 @@ class ParallelFinder {
   /// What all shared words must weigh, less the more others stand between.
   static const _leastScore = 18.0;
 
-  static List<int> _numbers(Pack pack, Map<String, int> numbers, {required bool lemmas}) {
-    final forms = pack.layer('word') ?? pack.layer('form')!;
-    final lemma = lemmas ? pack.layer('lemma~') : null, language = pack.info.language;
-    List<int> of(Layer layer, String mark) => [
-      for (var i = 0; i < layer.terms.length; i++)
-        layer.terms[i].isEmpty
-            ? -1
-            : numbers.putIfAbsent(
-                '$mark${spellingKey(layer.terms[i], language)}',
-                () => numbers.length,
-              ),
-    ];
-    final byForm = of(forms, ''), byLemma = lemma == null ? const <int>[] : of(lemma, '=');
-    return [
-      for (var t = 0; t < pack.tokenCount; t++)
-        if (lemma != null && lemma.value(t).isNotEmpty)
-          byLemma[lemma.id(t)]
-        else
-          byForm[forms.id(t)],
-    ];
-  }
-
   /// Does the work in small steps. Each gives the share that is done.
   Iterable<double> run() sync* {
     found = const [];
     if (familyOf(pack.info.language) != familyOf(other.info.language)) return;
-    final lemmas = [pack, other].every((p) => p.layerNames.contains('lemma~'));
-    final numbers = <String, int>{};
-    final here = _numbers(pack, numbers, lemmas: lemmas);
-    final there = _same ? here : _numbers(other, numbers, lemmas: lemmas);
+    final tagged = _tagged(pack, other, mode);
+    if (!tagged && mode == ParallelMode.lemma) return;
+    final numbers = <_Key, int>{};
+    final here = _Keys(pack, mode, tagged).numbers(numbers);
+    final there = _same ? here : _Keys(other, mode, tagged).numbers(numbers);
     yield 0.1;
 
     final places = List.generate(numbers.length, (_) => <int>[]);

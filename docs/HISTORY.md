@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Inspect parallel passages (DID-01)**. Tap a match in either excerpt to highlight
+  its partner. Both headings open the respective editions. The app, CLI and MCP share
+  automatic, exact token, normalised spelling and strict lemma modes. Strict lemma
+  matching skips texts without lemma layers and individual words without a lemma.
 - **Parallel passages (DID-01)**. The command line now shows paired words and reference
   ranges. Structured results include both source records, token positions and the spelling
   key used for each form or lemma. Repeated keys pair in reading order. Ranking is unchanged.

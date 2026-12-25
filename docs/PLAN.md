@@ -119,10 +119,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 25. **Classical reading tools** from the [Didaskalia directory](https://didaskalia.app/tools/).
     Use these as design references. Keep processing local and check code, data and model
     licences independently before importing anything.
-    - **DID-01 · Tesserae / Diogenes**. Show paired words in the app's parallel reader.
-      Selecting a word should highlight its partner, even in a different word order. Offer
-      exact form, normalised spelling and lemma comparisons. Benchmark precision at ten on
-      annotated NT/LXX quotations and Latin prose with unrelated passages as controls.
+    - **DID-01 · Tesserae / Diogenes**. Benchmark precision at ten for automatic,
+      exact, spelling and lemma searches on annotated NT/LXX quotations and Latin prose
+      with unrelated passages as controls.
       Keep possible echoes distinct from verified citations.
     - **DID-02 · Logeion / Alpheios**. From a selected word show alternative parses, entries
       from installed dictionaries side by side, frequency in this work and in the collection,

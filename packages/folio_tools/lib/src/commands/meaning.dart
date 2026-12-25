@@ -286,37 +286,6 @@ Future<Json> _meanings(Library library, Json a) async {
   };
 }
 
-// ParallelFinder sorts the two lists independently. Pair occurrences of each
-// key in reading order, even when the words change order between texts.
-List<Json> _parallelMatches(Pack pack, Pack other, Parallel p) {
-  final lemmas = pack.layer('lemma~') != null && other.layer('lemma~') != null;
-  (String, String) key(Pack book, int t) {
-    final lemma = lemmas ? book.layer('lemma~')!.value(t) : '';
-    final form = book.layer('word') ?? book.layer('form')!;
-    final term = lemma.isEmpty ? form.value(t) : lemma;
-    return (lemma.isEmpty ? 'form' : 'lemma', spellingKey(term, book.info.language));
-  }
-
-  final positions = <(String, String), List<int>>{};
-  for (final t in p.otherShared.reversed) {
-    (positions[key(other, t)] ??= []).add(t);
-  }
-  final matches = <Json>[];
-  for (final t in p.shared) {
-    final k = key(pack, t);
-    final u = positions[k]!.removeLast();
-    matches.add({
-      'token': t,
-      'other_token': u,
-      'word': pack.layer('text')!.value(t),
-      'other_word': other.layer('text')!.value(u),
-      'basis': k.$1,
-      'key': k.$2,
-    });
-  }
-  return matches;
-}
-
 Iterable<String> _parallelCredits(Json result) sync* {
   final places = _list(result, 'places');
   if (places.isEmpty) return;
@@ -348,9 +317,12 @@ Future<Json> _parallels(Library library, Json a) async {
   final pack = await library.open(a['text'] as String), limit = a['limit'] as int;
   final ref = a['ref'] as String?;
   final passages = ref == null ? null : _find(pack, ref);
+  final mode = ParallelMode.values.where((m) => m.name == a['mode']).firstOrNull;
+  if (mode == null) throw UserError('Choose auto, exact, spelling or lemma');
   final found = await similarPlaces(
     library,
     pack,
+    mode: mode,
     from: passages == null ? null : pack.start(passages.first),
     to: passages == null ? null : pack.end(passages.last),
     texts: (a['with'] as String?)?.split(',').map((t) => t.trim()).toList(),
@@ -370,7 +342,17 @@ Future<Json> _parallels(Library library, Json a) async {
           'other_ref': other.refs[other.passageOf(p.otherStart)],
           'other_text': text(other, p.otherStart, p.otherEnd),
           'shared': [for (final t in p.shared) pack.layer('text')!.value(t)],
-          'matches': _parallelMatches(pack, other, p),
+          'matches': [
+            for (final m in parallelMatches(pack, other, p, mode: mode))
+              {
+                'token': m.token,
+                'other_token': m.otherToken,
+                'word': pack.layer('text')!.value(m.token),
+                'other_word': other.layer('text')!.value(m.otherToken),
+                'basis': m.basis,
+                'key': m.key,
+              },
+          ],
           'score': p.score.round(),
         },
     ],

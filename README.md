@@ -73,6 +73,7 @@ installed, since keys for services are kept in the keyring.
 ./folio woerterbuch Vernunft                     # Grimm and others, through Wörterbuchnetz
 
 ./folio get lxx-swete && ./folio parallels sblgnt --with=lxx-swete     # unmarked quotations
+./folio parallels sblgnt --with=lxx-swete --mode=spelling
 ./folio words sblgnt --within=Heb                # what is characteristic of Hebrews
 ./folio get meaning && ./folio prepare sblgnt    # search by meaning, across languages
 ./folio meaning sblgnt 'Vertrauen auf das, was man nicht sieht'
@@ -262,6 +263,17 @@ Without any download, the app can show Arabic in two fonts by ieasybooks, chosen
 [Poetry Kitab](https://github.com/ieasybooks/poetry-kitab) names the metre of verses that have
 them. Neither changes the text. To search Arabic texts, type Arabic in Latin letters if you like:
 `mar7aba` or `marhaba` becomes مرحبا, and other spellings are offered.
+
+## Comparing parallel passages
+
+Select a passage and choose **Find similar passages**. Tap a highlighted word in either
+excerpt to see its partner and the key used to match them. Tap a heading to open that edition.
+
+The same choices are available through `folio parallels --mode=…` and the `mode` argument
+of `find_parallel_passages`. The default `auto` uses dictionary forms when available.
+Use `exact` for printed tokens including case and accents, `spelling` for normalised
+forms, or `lemma` to skip untagged texts and words. Repeated matches are paired in
+reading order. A match suggests a passage to check and does not establish borrowing.
 
 ## Assistants (MCP)
 

@@ -2,7 +2,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:test/test.dart';
 
-Pack _book(String id, {bool tagged = true}) {
+Pack _book(String id, {bool tagged = true, bool capital = false, bool extra = false}) {
   final info = PackInfo(
     id: id,
     title: id,
@@ -29,14 +29,44 @@ Pack _book(String id, {bool tagged = true}) {
     word('arma', 'arma');
   }
   b.passage('2');
-  word('terra', 'terra');
+  word(capital ? 'Terra' : 'terra', 'terra');
   word('mare', 'mare');
+  if (extra) {
+    word('sol', 'sol');
+    word('luna', 'luna');
+  }
   word('arma', 'arma');
   return Pack.open(b.build());
 }
 
 void main() {
   final command = commands.singleWhere((c) => c.name == 'parallels');
+  test('lemma mode never falls back to spelling', () async {
+    final library = MemoryLibrary([_book('a'), _book('b', tagged: false)]);
+    final result = await command.call(library, {'text': 'a', 'with': 'b', 'mode': 'lemma'});
+    expect(result['places'], isEmpty);
+    await expectLater(
+      command.call(library, {'text': 'a', 'mode': 'unknown'}),
+      throwsA(isA<UserError>()),
+    );
+  });
+
+  test('exact, spelling and lemma distinguish case and inflection', () async {
+    final library = MemoryLibrary([
+      _book('a', extra: true),
+      _book('b', capital: true, extra: true),
+    ]);
+    Future<List<Object?>> shared(String mode) async {
+      final result = await command.call(library, {'text': 'a', 'with': 'b', 'mode': mode});
+      final hit = (result['places'] as List<Object?>).single as Json;
+      return hit['shared'] as List<Object?>;
+    }
+
+    expect(await shared('lemma'), ['arma', 'cano', 'terra', 'mare', 'sol', 'luna', 'arma']);
+    expect(await shared('spelling'), ['arma', 'terra', 'mare', 'sol', 'luna', 'arma']);
+    expect(await shared('exact'), ['arma', 'mare', 'sol', 'luna', 'arma']);
+  });
+
   for (final tagged in [true, false]) {
     test('reordered and repeated words across passages, tagged = $tagged', () async {
       final library = MemoryLibrary([_book('a'), _book('b', tagged: tagged)]);
