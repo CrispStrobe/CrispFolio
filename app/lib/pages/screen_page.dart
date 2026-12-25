@@ -174,6 +174,9 @@ class _ScreenPageState extends State<ScreenPage> {
         if ((report.counts[k] ?? 0) > 0) k,
     ];
 
+    final hasLayers = _hasEdition && _tab != _ScreenTab.doubts;
+    final hasKinds = _tab == _ScreenTab.issues && activeKinds.length > 1;
+
     final itemCount =
         switch (_tab) {
           _ScreenTab.issues => shownFindings.length,
@@ -231,47 +234,37 @@ class _ScreenPageState extends State<ScreenPage> {
                             ),
                         ],
                       ),
-                      if (_hasEdition && _tab != _ScreenTab.doubts) ...[
+                      if (hasLayers || hasKinds) ...[
                         const SizedBox(height: 10),
                         Wrap(
                           spacing: 8,
                           runSpacing: 8,
                           children: [
-                            ChoiceChip(
-                              label: Text(tr('Diplomatic text')),
-                              selected: _layer == 'text',
-                              onSelected: (_) => setState(() {
-                                _layer = 'text';
-                                _kind = null;
-                              }),
-                            ),
-                            ChoiceChip(
-                              label: Text(tr('Edition text')),
-                              selected: _layer == editionLayer,
-                              onSelected: (_) => setState(() {
-                                _layer = editionLayer;
-                                _kind = null;
-                              }),
-                            ),
-                          ],
-                        ),
-                      ],
-                      if (_tab == _ScreenTab.issues && activeKinds.length > 1) ...[
-                        const SizedBox(height: 10),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: [
-                            ChoiceChip(
-                              label: Text(tr('All')),
-                              selected: activeKind == null,
-                              onSelected: (_) => setState(() => _kind = null),
-                            ),
-                            for (final k in activeKinds)
-                              ChoiceChip(
-                                label: Text('${_kindLabel(k)} (${report.counts[k]})'),
-                                selected: activeKind == k,
-                                onSelected: (_) => setState(() => _kind = k),
+                            if (hasLayers)
+                              ChoiceMenu<String>(
+                                label: tr('Layers'),
+                                icon: Icons.layers_outlined,
+                                value: _layer,
+                                onChanged: (layer) => setState(() {
+                                  _layer = layer;
+                                  _kind = null;
+                                }),
+                                options: [
+                                  ('text', tr('Diplomatic text')),
+                                  (editionLayer, tr('Edition text')),
+                                ],
+                              ),
+                            if (hasKinds)
+                              ChoiceMenu(
+                                label: tr('Kinds of findings'),
+                                icon: Icons.filter_list,
+                                value: activeKind,
+                                onChanged: (kind) => setState(() => _kind = kind),
+                                options: [
+                                  (null, tr('All')),
+                                  for (final k in activeKinds)
+                                    (k, '${_kindLabel(k)} (${report.counts[k]})'),
+                                ],
                               ),
                           ],
                         ),

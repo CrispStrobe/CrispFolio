@@ -1,8 +1,9 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../parts/script_keys.dart';
+import '../parts/common.dart';
 import '../parts/hits.dart';
+import '../parts/script_keys.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
@@ -168,7 +169,20 @@ class _SearchPageState extends State<SearchPage> {
                     child: Wrap(
                       spacing: 8,
                       runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
+                        if (parts.length > 1)
+                          ChoiceMenu<String?>(
+                            label: tr('Parts of the text'),
+                            icon: Icons.filter_list,
+                            value: _within,
+                            onChanged: (part) => setState(() => _within = part),
+                            options: [
+                              (null, tr('The whole text')),
+                              for (final MapEntry(key: part, value: n) in parts.entries)
+                                (part, '${shownRef(part, info.references)} ($n)'),
+                            ],
+                          ),
                         FilterChip(
                           label: Text(tr('Most telling first')),
                           selected: _byRelevance,
@@ -186,25 +200,6 @@ class _SearchPageState extends State<SearchPage> {
                         _field.text = wider;
                         _run();
                       },
-                    ),
-                  ),
-                if (parts.length > 1)
-                  SizedBox(
-                    height: 48,
-                    child: ListView(
-                      scrollDirection: Axis.horizontal,
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      children: [
-                        for (final MapEntry(key: part, value: n) in parts.entries)
-                          Padding(
-                            padding: const EdgeInsets.only(right: 6),
-                            child: FilterChip(
-                              label: Text('${shownRef(part, info.references)}  $n'),
-                              selected: _within == part,
-                              onSelected: (on) => setState(() => _within = on ? part : null),
-                            ),
-                          ),
-                      ],
                     ),
                   ),
                 Expanded(

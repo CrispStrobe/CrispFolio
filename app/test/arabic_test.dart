@@ -86,8 +86,16 @@ void main() {
     await tester.showKeyboard(find.byType(TextField));
     await type(tester, 'kitab ');
     expect(written(tester), 'kitab ');
+    // The switch is in the menu of the screen keyboard, not in a row of its own.
+    expect(find.text('Arabic in Latin letters'), findsNothing);
+    await tester.tap(find.byTooltip('Screen keyboard'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Choose a keyboard'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Arabic in Latin letters'));
     await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.keyboard), findsOneWidget);
+    await tester.showKeyboard(find.byType(TextField));
     await type(tester, 'kitab ');
     expect(written(tester), 'kitab كتاب ');
     expect((await shelf(const [], storage: storage)).typesArabic, isTrue);

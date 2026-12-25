@@ -113,8 +113,7 @@ void main() {
     expect(find.textContaining('+ semper'), findsOneWidget);
 
     // Filter to Omission only.
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Omission (1)'));
-    await tester.pumpAndSettle();
+    await choose(tester, 'Kinds of differences', 'Omission (1)');
     expect(find.textContaining('− bonum'), findsOneWidget);
     expect(find.textContaining('+ semper'), findsNothing);
 

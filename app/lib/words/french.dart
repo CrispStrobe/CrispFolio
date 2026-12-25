@@ -651,6 +651,18 @@ const french = {
   'Software and font licences': 'Licences des logiciels et polices',
   'Nothing on this device opens {0}': 'Aucune application sur cet appareil n’ouvre {0}',
 
+  // Menus that choose one of several
+  'Choose a keyboard': 'Choisir un clavier',
+  'Kinds of differences': 'Types de différences',
+  'Kinds of findings': 'Types de résultats',
+  'Kinds of citations': 'Types de citations',
+  'Kinds of names': 'Types de noms',
+  'Works': 'Œuvres',
+  'All works': 'Toutes les œuvres',
+  'Choose a manuscript': 'Choisir un manuscrit',
+  'Parts of the text': 'Parties du texte',
+  'Add a language': 'Ajouter une langue',
+
   // Phrases and Greek input
   'Phrases': 'Expressions',
   'Recurrent phrases': 'Expressions récurrentes',

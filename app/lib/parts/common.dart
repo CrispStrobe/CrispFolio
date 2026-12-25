@@ -108,3 +108,69 @@ class Later<T> extends StatelessWidget {
     },
   );
 }
+
+/// One of several, in little space: a button with the choice, which opens the
+/// list. For more than a few, or where a row of buttons would push the text away.
+class ChoiceMenu<T> extends StatelessWidget {
+  const ChoiceMenu({
+    super.key,
+    required this.label,
+    required this.options,
+    required this.value,
+    required this.onChanged,
+    this.icon,
+    this.hint,
+  });
+
+  /// What is chosen here, for the tooltip and screen readers.
+  final String label;
+  final List<(T, String)> options;
+  final T value;
+
+  /// Null while nothing can be chosen.
+  final ValueChanged<T>? onChanged;
+  final IconData? icon;
+
+  /// Stands on the button while [value] is none of the [options].
+  final String? hint;
+
+  @override
+  Widget build(BuildContext context) {
+    final chosen = options.where((o) => o.$1 == value).firstOrNull?.$2 ?? hint ?? label;
+    return MenuAnchor(
+      style: MenuStyle(
+        maximumSize: WidgetStatePropertyAll(Size(360, MediaQuery.sizeOf(context).height * 0.6)),
+      ),
+      menuChildren: [
+        for (final (option, name) in options)
+          MenuItemButton(
+            leadingIcon: Icon(
+              Icons.check,
+              size: 18,
+              color: option == value ? null : Colors.transparent,
+            ),
+            onPressed: onChanged == null ? null : () => onChanged!(option),
+            child: Text(name),
+          ),
+      ],
+      builder: (context, menu, _) => Tooltip(
+        message: label,
+        child: OutlinedButton(
+          style: OutlinedButton.styleFrom(
+            padding: const EdgeInsetsDirectional.only(start: 12, end: 6),
+            minimumSize: const Size(0, 40),
+          ),
+          onPressed: onChanged == null ? null : () => menu.isOpen ? menu.close() : menu.open(),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon case final icon?) ...[Icon(icon, size: 18), const SizedBox(width: 8)],
+              Flexible(child: Text(chosen, overflow: TextOverflow.ellipsis)),
+              const Icon(Icons.arrow_drop_down, size: 20),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -5,6 +5,7 @@ import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/entries.dart';
 import '../parts/hits.dart';
+import '../parts/script_keys.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'reader_page.dart';
@@ -55,7 +56,14 @@ class _QuotePageState extends State<QuotePage> {
               minLines: 3,
               maxLines: 8,
               style: readingStyle(context, 'grc', 19, typed: true),
-              decoration: InputDecoration(labelText: tr('Quotation'), alignLabelWithHint: true),
+              decoration: InputDecoration(
+                labelText: tr('Quotation'),
+                alignLabelWithHint: true,
+                suffixIcon: ScriptKeysButton.forLanguages(_field, [
+                  for (final p in shelf.packs)
+                    if (isText(p)) p.language,
+                ]),
+              ),
             ),
           ),
           const SizedBox(height: 12),

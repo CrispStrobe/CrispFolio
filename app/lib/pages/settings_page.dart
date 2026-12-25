@@ -11,6 +11,16 @@ import 'marks_page.dart';
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
+  /// The one chosen last comes last, so the order can be made.
+  static void _read(Shelf shelf, String language, bool on) {
+    shelf.readers = [
+      for (final reader in shelf.readers)
+        if (reader != language) reader,
+      if (on) language,
+    ];
+    shelf.saveSettings();
+  }
+
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
@@ -49,52 +59,68 @@ class SettingsPage extends StatelessWidget {
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final MapEntry(key: code, value: name) in readerLanguages.entries)
-              FilterChip(
-                label: Text(shelf.readers.firstOrNull == code ? tr('{0}, first', [name]) : name),
-                selected: shelf.readers.contains(code),
-                onSelected: (on) {
-                  // The one chosen last comes last, so the order can be made.
-                  final readers = [...shelf.readers]..remove(code);
-                  if (on) readers.add(code);
-                  if (readers.isEmpty) return;
-                  shelf.readers = readers;
-                  shelf.saveSettings();
-                },
+            for (final (i, code) in shelf.readers.indexed)
+              Chip(
+                label: Text(switch (readerLanguages[code] ?? trLanguage(code)) {
+                  final name when i == 0 && shelf.readers.length > 1 => tr('{0}, first', [name]),
+                  final name => name,
+                }),
+                deleteButtonTooltipMessage: tr('Remove'),
+                onDeleted: shelf.readers.length < 2 ? null : () => _read(shelf, code, false),
+              ),
+            if (readerLanguages.keys.any((code) => !shelf.readers.contains(code)))
+              MenuAnchor(
+                menuChildren: [
+                  for (final MapEntry(key: code, value: name) in readerLanguages.entries)
+                    if (!shelf.readers.contains(code))
+                      MenuItemButton(onPressed: () => _read(shelf, code, true), child: Text(name)),
+                ],
+                builder: (context, menu, _) => IconButton(
+                  tooltip: tr('Add a language'),
+                  icon: const Icon(Icons.add),
+                  onPressed: () => menu.isOpen ? menu.close() : menu.open(),
+                ),
               ),
           ],
         ),
         SectionTitle(tr('Translation service')),
         const ServiceSettings(),
         SectionTitle(tr('Language of the app')),
-        SegmentedButton<String>(
-          segments: [
-            ButtonSegment(value: '', label: Text(tr('As on this device'))),
-            for (final MapEntry(:key, :value) in appLanguages.entries)
-              ButtonSegment(value: key, label: Text(value)),
-          ],
-          selected: {shelf.language ?? ''},
-          showSelectedIcon: false,
-          onSelectionChanged: (s) {
-            shelf.language = s.single.isEmpty ? null : s.single;
-            shelf
-              ..speak()
-              ..saveSettings(quiet: true);
-          },
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: ChoiceMenu<String>(
+            label: tr('Language of the app'),
+            icon: Icons.language,
+            value: shelf.language ?? '',
+            onChanged: (language) {
+              shelf.language = language.isEmpty ? null : language;
+              shelf
+                ..speak()
+                ..saveSettings(quiet: true);
+            },
+            options: [
+              ('', tr('As on this device')),
+              for (final MapEntry(:key, :value) in appLanguages.entries) (key, value),
+            ],
+          ),
         ),
         SectionTitle(tr('Appearance')),
-        SegmentedButton<ThemeMode>(
-          segments: [
-            ButtonSegment(value: ThemeMode.system, label: Text(tr('As on this device'))),
-            ButtonSegment(value: ThemeMode.light, label: Text(tr('Light'))),
-            ButtonSegment(value: ThemeMode.dark, label: Text(tr('Dark'))),
-          ],
-          selected: {shelf.theme},
-          showSelectedIcon: false,
-          onSelectionChanged: (s) {
-            shelf.theme = s.single;
-            shelf.saveSettings();
-          },
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: ChoiceMenu<ThemeMode>(
+            label: tr('Appearance'),
+            icon: Icons.contrast,
+            value: shelf.theme,
+            onChanged: (theme) {
+              shelf.theme = theme;
+              shelf.saveSettings();
+            },
+            options: [
+              (ThemeMode.system, tr('As on this device')),
+              (ThemeMode.light, tr('Light')),
+              (ThemeMode.dark, tr('Dark')),
+            ],
+          ),
         ),
         SectionTitle(tr('Backup and restore')),
         ListTile(
