@@ -534,10 +534,13 @@ class NativeHtrEngine implements HtrEngine, Closeable {
   final int threads;
   final Duration idle;
 
-  late final _worker = _NativeWorker(
-    _work,
-    (library, segmenterModel, recognizerModel, threads, idle),
-  );
+  late final _worker = _NativeWorker(_work, (
+    library,
+    segmenterModel,
+    recognizerModel,
+    threads,
+    idle,
+  ));
 
   @override
   Future<void> close() => _worker.close();
@@ -564,7 +567,8 @@ class NativeHtrEngine implements HtrEngine, Closeable {
     for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
       final xi = poly[i].x, yi = poly[i].y;
       final xj = poly[j].x, yj = poly[j].y;
-      final intersect = ((yi > y) != (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) + 1e-12) + xi);
+      final intersect =
+          ((yi > y) != (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) + 1e-12) + xi);
       if (intersect) inside = !inside;
     }
     return inside;
@@ -602,19 +606,19 @@ class NativeHtrEngine implements HtrEngine, Closeable {
           Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, int, int, int, double, double)
         >('crispembed_blla_segment');
     final bllaLastError = code
-        .lookupFunction<Pointer<Utf8> Function(Pointer<Void>), Pointer<Utf8> Function(Pointer<Void>)>(
-          'crispembed_blla_last_error',
-        );
+        .lookupFunction<
+          Pointer<Utf8> Function(Pointer<Void>),
+          Pointer<Utf8> Function(Pointer<Void>)
+        >('crispembed_blla_last_error');
 
     final recInit = code
         .lookupFunction<
           Pointer<Void> Function(Pointer<Utf8>, Int),
           Pointer<Void> Function(Pointer<Utf8>, int)
         >('ppocrv6_ocr_init');
-    final recFree = code
-        .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
-          'ppocrv6_ocr_free',
-        );
+    final recFree = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+      'ppocrv6_ocr_free',
+    );
     final recRaw = code
         .lookupFunction<
           Pointer<Utf8> Function(
