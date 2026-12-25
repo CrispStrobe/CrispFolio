@@ -4,19 +4,26 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
-- **Hardened `crispstro.be` companion server, PR #18 medieval facsimile browser integration, IIIF proxy, and live OCR spellcheck chips**:
-  merged PR #18 (`medieval-facsimiles-med-01-06`: rights-gated medieval acquisition & facsimile
-  browser with 29 curated witnesses, 12 cleared, 1,620 canvases, `tool/medieval_acquire.py`, and
-  `MedievalSourcesPage`) with complete EN/DE/FR i18n and formatting cleanups; built zero-dependency
-  Python 3.12 companion server in `server/` (`app.py`, `Dockerfile`, `docker-compose.yml`,
-  `Caddyfile`, `README.md`, `test_server.py`, wired into CI) enforcing authenticated HMAC-SHA256
-  sessions, SSRF-hardened allow-listed `/api/iiif-proxy` (DNS/private-IP blocking, no redirects,
-  MIME/size caps, disk cache, IP rate limit), validated `POST /api/contributions` (zip-bomb, path
-  traversal, DTD/XXE, SHA-256, SPDX open-licence, per-user quotas), collaborative `GET/PUT`
-  proofreading locks (`ETag`/`If-Match`, two-scholar validation rule), and quota-limited CPU
-  Tesseract `POST /api/ocr`; wired `iiifProxyEndpoint` into `Shelf`, `SettingsPage`, and
-  `ProofreadPage`, and added live confusion-pair OCR correction chips (`suggestOcrCorrections`) in
-  `ProofreadPage`.
+- **Hardened `crispstro.be` companion server, IIIF proxy, and live OCR spellcheck chips**:
+  built zero-dependency Python 3.12 companion server in `server/` (`app.py`, `Dockerfile`,
+  `docker-compose.yml`, `Caddyfile`, `README.md`, `test_server.py`, wired into CI) enforcing
+  authenticated HMAC-SHA256 sessions, SSRF-hardened allow-listed `/api/iiif-proxy` (DNS/private-IP
+  blocking, no redirects, MIME/size caps, disk cache, IP rate limit), validated
+  `POST /api/contributions` (zip-bomb, path traversal, DTD/XXE, SHA-256, SPDX open-licence,
+  per-user quotas), collaborative `GET/PUT` proofreading locks (`ETag`/`If-Match`, two-scholar
+  validation rule), and quota-limited CPU Tesseract `POST /api/ocr`; wired `iiifProxyEndpoint` into
+  `Shelf`, `SettingsPage`, and `ProofreadPage`, and added live confusion-pair OCR correction chips
+  (`suggestOcrCorrections`) in `ProofreadPage`.
+- **Incunabula/early-print discovery & work/authority registry (MED-03, MED-04) and PR #18 integration**.
+  Added `incunabula.dart` (`BibliographicCatalogue`, link-out builders for GW/ISTC/VD16/VD17/VD18/BSB-Ink/USTC,
+  `EditionRecord`, `PhysicalCopyRecord`, and `EditionCrosswalk` keeping copies, missing leaves,
+  marginalia, and per-copy image rights distinct from shared edition IDs) and `authorities.dart`
+  (`PersonAuthority`, `WorkAuthority`, `AuthorityRegistry`, `parseAuthoritySnapshotJson` enforcing
+  fail-closed permissive rights on GND/Wikidata CC0, Biblissima Etalab 2.0, and Digital Scriptorium
+  CC BY 4.0 snapshots while preserving homonyms and rejecting ambiguous auto-merges); integrated
+  PR #18's rights-gated medieval facsimile browser (`medieval_sources_page.dart`,
+  `app/assets/medieval_sources.json`, `tool/medieval_acquire.py`) with German/French l10n and
+  analyzer fixes.
 - **On-device CrispEmbed OCR, multi-provider BYOK Vision OCR, and CrispSorter-style bulk proofreading**:
   wired native `CrispEmbed` `NativeHtrEngine` (`crispembed_blla` + `ppocrv6` / `trocr` / `qwen35_ocr`
   Medusa) through `ModelStore` (`build.dart`, `build_io.dart`, `build_web.dart`), `Shelf`,
