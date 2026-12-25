@@ -88,7 +88,7 @@ class _MeaningPageState extends State<MeaningPage> {
       if (index == null || index.done == 0) continue;
       final own = info.id == widget.pack?.info.id;
       final hits = index.nearest(
-        await what.direction(_shelf, index.model),
+        await what.directionIn(_shelf, index),
         limit: 5,
         where: own ? (p) => p != widget.passage : null,
       );

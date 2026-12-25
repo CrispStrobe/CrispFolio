@@ -3,7 +3,7 @@ import 'package:folio_import/folio_import.dart' show addPassage;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:test/test.dart';
 
-Pack _pack(String id, String language, Map<String, String> passages) {
+Pack _pack(String id, String language, Map<String, String> passages, {String? numbering}) {
   final builder = PackBuilder(
     PackInfo(
       id: id,
@@ -13,6 +13,7 @@ Pack _pack(String id, String language, Map<String, String> passages) {
       attribution: 'test',
       source: 'test',
       references: 'bible',
+      numbering: numbering,
     ),
   );
   for (final MapEntry(:key, :value) in passages.entries) {
@@ -111,5 +112,24 @@ void main() {
         expect((json['candidates'] as List), hasLength(2));
       },
     );
+
+    test('compares the same verses where Bibles count differently', () {
+      // Malachi 3:19 of the Hebrew is 4:1 in Luther's Bible.
+      final comparison = compareTranslations(
+        source: _pack('wlc', 'hbo', {'MAL.3.18': 'ושבתם וראיתם', 'MAL.3.19': 'כי הנה היום בא'}),
+        reference: _pack('luther', 'de', {
+          'MAL.3.18': 'Ihr sollt wiederum sehen',
+          'MAL.4.1': 'Denn siehe, es kommt ein Tag',
+        }, numbering: 'eng'),
+        candidates: {
+          'model': _pack('model', 'de', {
+            'MAL.3.18': 'Ihr sollt wiederum sehen',
+            'MAL.3.19': 'Denn siehe, es kommt ein Tag',
+          }),
+        },
+      );
+      expect(comparison.sharedPassages, 2);
+      expect(comparison.reports.single.meanChrf, closeTo(1, 1e-9));
+    });
   });
 }

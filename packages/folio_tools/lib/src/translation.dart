@@ -92,6 +92,14 @@ List<(PackInfo, PackInfo)> _worksWithTranslation(
 String _workOf(String id) =>
     id.split('-as-').last.replaceFirst(RegExp(r'\.(?:[\w-]+-[a-z]{3}\d*|[a-z]{2})$'), '');
 
+/// Whether the same references name the same places in both texts.
+bool sameWork(PackInfo a, PackInfo b) =>
+    a.references == b.references &&
+    (a.references == 'bible' || _isQuran(a) && _isQuran(b) || _workOf(a.id) == _workOf(b.id));
+
+bool _isQuran(PackInfo i) =>
+    i.references == 'plain' && (i.source.contains('quran') || i.source.contains('tanzil'));
+
 bool _sameLanguage(String a, String b) {
   String plain(String l) => const {'he': 'hbo', 'heb': 'hbo'}[l] ?? l.split('-').first;
   return plain(a) == plain(b);

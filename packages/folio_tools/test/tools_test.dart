@@ -1057,6 +1057,35 @@ void main() {
       expect(refs(await call('meaning', {'text': 'la', 'query': 'Licht'})), ['2', '1']);
     });
 
+    test('a word leads to the passages that have it, in other texts of the work too', () async {
+      // The model takes `Kerze` for night, but it stands where there is light.
+      String text(String dark, String light) =>
+          [for (var i = 1; i <= 24; i++) i == 7 || i == 8 ? light : dark].join('\n\n');
+      library = _Thoughts([
+        open(importPlain(text('nox est longa', 'fiat lux magna'), info('w.la', 'la', 'plain'))),
+        open(
+          importPlain(text('Dunkel ist es', 'Licht gibt die Kerze'), info('w.de', 'de', 'plain')),
+        ),
+        open(importPlain(text('umbra est longa', 'lux est clara'), info('o', 'la', 'plain'))),
+      ]);
+      for (final id in ['w.la', 'w.de', 'o']) {
+        await call('prepare', {'text': id});
+      }
+      Future<List<Object?>> first(String id, String query) async =>
+          refs(await call('meaning', {'text': id, 'query': query, 'limit': 2}));
+      expect(await first('w.la', 'Kerze'), unorderedEquals(['7', '8']));
+      expect(await first('w.de', 'Kerzen'), isNot(contains('7')), reason: 'nowhere so');
+      expect(await first('o', 'Kerze'), unorderedEquals(['7', '8']), reason: 'another work');
+      expect(await first('w.la', 'Dunkel'), isNot(contains('7')), reason: 'is nearly everywhere');
+
+      // Such words need no model.
+      final asked = library.asked;
+      library.installedModels.clear();
+      expect(await first('w.la', 'Kerze'), unorderedEquals(['7', '8']));
+      expect(library.asked, asked);
+      await expectLater(first('w.la', 'Mond'), throwsA(isA<UserError>()));
+    });
+
     test('directions made beforehand need no model, and must be for the same words', () async {
       Pack luther(String text) => open(importPlain(text, info('luther', 'de', 'plain')));
       const words = 'Licht ist überall\n\nDunkel ist es';

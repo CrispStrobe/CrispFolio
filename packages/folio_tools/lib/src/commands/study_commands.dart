@@ -48,7 +48,8 @@ final List<Command> _studyCommands = [
     'Finds passages that mean something similar, also in other languages: a German sentence finds '
         'its counterpart in a Latin, Greek or Arabic text. Works best with a whole sentence, or '
         'with a passage of a text as the example (from and ref). The results are a guess of a '
-        'model, not evidence. For words, use a search. The texts must have been prepared.',
+        'model, not evidence. One to three words also find passages by those that have them in an '
+        'installed translation. The texts must have been prepared.',
     const [
       Param('text', 'Ids of the texts to search in, with commas', required: true),
       Param('query', 'A sentence in any language'),

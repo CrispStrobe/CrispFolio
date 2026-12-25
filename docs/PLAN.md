@@ -12,12 +12,10 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 6. **Translations**: run `packages/folio_tools/tool/compare_translations.dart` to compare live
    services and models on texts with a printed translation, with the checks for doubts and chrF as
    measure.
-7. **Search by meaning** (claimed): better results for topics of one or two words; `withoutStyle` helped
-   them only a little (from 10 to 13 % right among the first ten). Finished directions for more Bibles
-   than the nine there are would take the site (some 800 MB) close to the 1 GB that GitHub Pages
-   allows, so they need another place.
-8. **Native engines in the app**: the first CrispEmbed after 0.17.21 in `native/build.sh`, which
-   links words over four times as fast; faster arithmetic on newer ARM processors.
+7. **Search by meaning**: finished directions for more Bibles than the nine there are would take
+   the site (some 800 MB) close to the 1 GB that GitHub Pages allows, so they need another place.
+8. **Native engines in the app**: build for iOS on a Mac (`native/build.sh ios`) and try it; Windows and
+   macOS too. Faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
 11. **Collections**: the columns of Migne for the Patrologia Graeca, which is cited by page and
    line of the scans.
@@ -76,7 +74,24 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     `HTR-03` `kraken-blla-base` Apache-2.0 baseline/region segmenter, `HTR-04`
     `ENC-PSL/Medusa0.2Line-4B` CC-BY-4.0 on Qwen3.5-4B; avoid `stanford-oval/churro-3B`, whose
     Qwen Research License is non-commercial). One lane at a time, each a branch of its own:
+    - **FH-3a, Deterministic diplomatic → edition expansion and orthography QA screens**: rule-based
+      abbreviation expansion (`abbreviations.tsv`), reviewed house spelling maps with `KEEP` rows
+      and change logs (`spelling-map.tsv`), mechanical orthography/transcription screens (`folio screen`:
+      unexpanded abbreviation marks, long-s, ligatures, stray scripts, hyphen seams), and intra-text
+      spelling-variant candidate discovery, writing a provenance-tagged edition layer without an LLM.
     - **FH-3, High-accuracy local models and optional expansion layer** (after CrispEmbed
       `HTR-02` + `HTR-04`): support `Medusa0.2Line-4B`, medieval TrOCR, and optional
       `--redo=doubtful` / `folio expand` (BYOK LLM/VLM or semi-diplomatic TrOCR) as a separate
       provenance-tagged layer linked to the diplomatic text.
+24. **Editorial QA, citations and collation** (inspired by Vetera Novis / Exscriptor; one lane at a
+    time, each a branch of its own):
+    - **CIT-1, Inline citation parser and "Who cites whom" backlinks** (claimed): parse explicit
+      biblical and canonical classical/scholastic citations (`Rom. 5, 12`, `I q. 14 a. 13`,
+      `Arist. Metaph. IV 2`, etc.) into verified cross-pack links (only resolving targets present in
+      the library and respecting attribution context), with outgoing citations and incoming backlinks
+      ("cited by") exposed via `folio citations` (CLI + MCP).
+    - **CIT-2, Citation links and explorer in the app** (after `CIT-1`): clickable inline citations
+      and "cited by" panel in the Flutter reader.
+    - **COL-1, General two-witness word collation**: anchor-based word collation (`folio collate`,
+      CLI + MCP) comparing any two transcriptions or editions of a work to flag omissions,
+      insertions, substitutions, and quotation-mark/bracket mismatches in an auditable JSON report.

@@ -14,6 +14,10 @@ Completed plan items and lanes, newest first.
   packs with per-line coordinates, confidence, doubt annotations, and model provenance. Verified
   with unit/resume/IIIF tests and a live FFI run against `libfolio_crispembed.so` +
   `kraken-blla-base` F16 + `kraken-ppocrv6-small` F16.
+- Comparing translations (`compareTranslations`) allows for the ways in which Bibles count verses.
+- **Native engines on iOS come as frameworks**: the App Store refuses apps with single `.dylib`
+  files. `native/build.sh ios` makes a `.framework`, which Xcode embeds and signs. Not yet tried on
+  a Mac.
 - **Translation evaluation harness (`evaluate_translation.dart`)**: added pure-Dart
   `compareTranslations`, `chrfScore` (chrF-4), and `wordF1Score` in
   `packages/folio_tools/lib/src/evaluate_translation.dart` evaluating translation packs against a
@@ -21,6 +25,9 @@ Completed plan items and lanes, newest first.
   per-doubt breakdown, and clean vs doubtful chrF calibration) plus Markdown and JSON output, a CLI
   runner (`packages/folio_tools/tool/compare_translations.dart`), and unit tests in
   `packages/folio_tools/test/evaluate_translation_test.dart`.
+- **Search by meaning finds topics of one to three words**: the passages that have the words, also
+  in other translations, show where to look (`Meaning.directionIn`). French topics in Luther's
+  Bible: 38 % of the first ten verses are right, before 9 %; English ones 32 %, before 12 %.
 - **FH-4, Folio image viewer in the app**: added `FolioScanView` and folio geometry parser
   (`app/lib/parts/folio_scan.dart`) reading `page`, `line`, `doubt`, and marginal `note`
   annotations from ALTO/PAGE XML (and future HTR) packs, with interactive zoom/pan, line-polygon

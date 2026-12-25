@@ -280,7 +280,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "dir=\"$SRCROOT/engines/$PLATFORM_NAME\"\n[ -d \"$dir\" ] || dir=\"$SRCROOT/engines\"\nif [ -d \"$dir\" ]; then\n  mkdir -p \"$BUILT_PRODUCTS_DIR/$FRAMEWORKS_FOLDER_PATH\"\n  for lib in \"$dir\"/*.dylib; do\n    [ -e \"$lib\" ] || continue\n    dest=\"$BUILT_PRODUCTS_DIR/$FRAMEWORKS_FOLDER_PATH/$(basename \"$lib\")\"\n    cp -f \"$lib\" \"$dest\"\n    if [ -n \"${EXPANDED_CODE_SIGN_IDENTITY:-}\" ] && [ \"${CODE_SIGNING_ALLOWED:-}\" != \"NO\" ]; then\n      codesign --force --sign \"$EXPANDED_CODE_SIGN_IDENTITY\" --timestamp=none \"$dest\"\n    fi\n  done\nfi\n";
+			shellScript = "dir=\"$SRCROOT/engines/$PLATFORM_NAME\"\n[ -d \"$dir\" ] || dir=\"$SRCROOT/engines\"\nif [ -d \"$dir\" ]; then\n  mkdir -p \"$BUILT_PRODUCTS_DIR/$FRAMEWORKS_FOLDER_PATH\"\n  for lib in \"$dir\"/*.framework; do\n    [ -e \"$lib\" ] || continue\n    dest=\"$BUILT_PRODUCTS_DIR/$FRAMEWORKS_FOLDER_PATH/$(basename \"$lib\")\"\n    rm -rf \"$dest\"\n    cp -R \"$lib\" \"$dest\"\n    if [ -n \"${EXPANDED_CODE_SIGN_IDENTITY:-}\" ] && [ \"${CODE_SIGNING_ALLOWED:-}\" != \"NO\" ]; then\n      codesign --force --sign \"$EXPANDED_CODE_SIGN_IDENTITY\" --timestamp=none \"$dest\"\n    fi\n  done\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

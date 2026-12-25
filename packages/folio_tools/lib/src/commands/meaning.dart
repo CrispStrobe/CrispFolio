@@ -62,7 +62,7 @@ Future<Json> _meaning(Library library, Json a) async {
     final (models, index) = await _meaningOf(library, pack, a);
     if (index.done == 0) throw UserError('First prepare this text: folio prepare ${pack.info.id}');
     final hits = index.nearest(
-      await what.direction(models, index.model),
+      await what.directionIn(models, index),
       limit: limit,
       where: identical(pack, own) ? (p) => !around.contains(p) : null,
     );

@@ -38,7 +38,7 @@ function(add_folio)
       crispembed_diacritizer_result_free crispembed_diacritizer_close
     )
   endif()
-  # Diplomatic HTR baseline segmentation and PP-OCRv6 recognition (FH-2).
+  # Reading manuscripts needs a CrispEmbed with the segmenter (FH-2).
   if(EXISTS ${CMAKE_SOURCE_DIR}/src/kraken_blla.cpp)
     list(APPEND functions
       crispembed_blla_init crispembed_blla_segment crispembed_blla_heatmap
