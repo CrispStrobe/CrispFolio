@@ -4,6 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Diplomatic manuscript TEI round-trip & OCR quality benchmarks (`MED-09`, `MED-11`)**: extended
+  `importTei` to parse `<facsimile>` surfaces/zones onto `page`/`line`/`note` annotations, preserve
+  `<cb>` columns, marginalia `place`/`hand`/`bbox`, and `<choice>` `resp`/`cert`; added
+  `exportManuscriptTei` and the `'tei-ms'` export format (with DE/FR translations) preserving
+  `<facsimile>`, `<pb>`/`<cb>`, marginalia, `<choice><abbr>/<expan>`, `<orig>/<reg>`, and
+  `<sic>/<corr>` proofread corrections; added `OcrQualityReport` (`ocr_quality.dart`) benchmarking
+  diplomatic vs expanded CER/WER per source and material category with fail-closed held-out and
+  model-licence checks.
 - **DID-04 · Papyri.info EpiDoc TEI round-trip and diplomatic/normalised reader views**:
   Added openly licensed `P.Oxy. I 119` EpiDoc XML fixture (CC BY 3.0) and upgraded TEI/EpiDoc
   import (`tokenSpans`, `importTei(..., lines: true)`, `importEpidoc`) and TEI export

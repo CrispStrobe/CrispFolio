@@ -66,6 +66,7 @@ const frenchMessages = {
   'Translation memory (TMX)': 'Mémoire de traduction (TMX)',
   'TEI XML, also dictionaries': 'TEI XML, y compris dictionnaires',
   'TEI XML (dictionaries: TEI Lex-0)': 'TEI XML (dictionnaires : TEI Lex-0)',
+  'TEI XML (diplomatic manuscript)': 'TEI XML (manuscrit diplomatique)',
   'ALTO XML (OCR/HTR)': 'ALTO XML (OCR/HTR)',
   'PAGE XML (HTR)': 'PAGE XML (HTR)',
   'Dictionary (StarDict)': 'Dictionnaire (StarDict)',

@@ -207,17 +207,18 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
         snapshot import and ambiguous auto-merge rejection (`authorities.dart`), plus PR #18's
         rights-gated remote facsimile browser (`medieval_sources_page.dart`, 29 curated records,
         12 cleared / 1,620 canvases) and bounded local downloader (`tool/medieval_acquire.py`).
-      - **MED-07/08, MED-10, MED-12** core modules & UI wiring are implemented: Eckhart & Cusanus
-        source-network citation graph with typed evidence edges, marginalia hand links, and edition
-        comparison notes (`folio_core/src/source_graph.dart`), edition-gap & digitisation coverage
-        dashboard separating works, witnesses, clearance states, and canvases
-        (`folio_core/src/edition_gap.dart`, wired into `MedievalSourcesPage`), and reproducible
-        permissive source-pack release manifest builder with fail-closed leak & storage-class guards
-        (`folio_core/src/source_pack.dart`); pinned `CrispEmbed` commit bumped to `c82798a5`
-        (including DIA-08 word certainty & alternatives).
-      - **Still open:** live bulk witness acquisition outside Git (`MED-05/06`), full TEI
-        side-by-side manuscript transcription workflow (`MED-09`), held-out early-print/manuscript
-        HTR CER/WER evaluation (`MED-11`), and correspondence with GW/ISTC/CHeST/holders.
+      - **MED-07/08, MED-09, MED-10, MED-11, MED-12** core modules & UI wiring are implemented:
+        Eckhart & Cusanus source-network citation graph (`folio_core/src/source_graph.dart`),
+        diplomatic manuscript TEI P5 `<facsimile>`/`<pb>`/`<cb>`/`<note>`/`<choice>` import &
+        `tei-ms` export (`folio_import/src/tei.dart`, `folio_tools/src/export/tei.dart`),
+        edition-gap & digitisation coverage dashboard (`folio_core/src/edition_gap.dart`, wired into
+        `MedievalSourcesPage`), early-print/manuscript held-out CER/WER benchmark harness with
+        model/rights provenance (`folio_core/src/ocr_quality.dart`), and reproducible permissive
+        source-pack release manifest builder (`folio_core/src/source_pack.dart`); pinned `CrispEmbed`
+        commit bumped to `c82798a5`.
+      - **Still open:** live bulk witness acquisition outside Git (`MED-05/06`), running `MED-11`
+        against held-out real manuscript/early-print ground truth pages, and correspondence with
+        GW/ISTC/CHeST/holders.
 
 27. **OCR Correction Mode, Contributions & Optional `crispstro.be` Companion Server**:
     - **Done (Phase 1 — client-side, on-device CrispEmbed/CrispASR & BYOK)**:

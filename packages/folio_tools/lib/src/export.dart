@@ -23,6 +23,7 @@ const exportFormats = {
   'jsonl': ('JSON lines', 'jsonl'),
   'tmx': ('Translation memory (TMX)', 'tmx'),
   'tei': ('TEI XML (dictionaries: TEI Lex-0)', 'xml'),
+  'tei-ms': ('TEI XML (diplomatic manuscript)', 'xml'),
 };
 
 /// A stretch of text, and the note that stands after it.
@@ -199,6 +200,7 @@ Uint8List exportText(
         edition: useEdition,
       ),
     ),
+    'tei-ms' => utf8.encode(exportManuscriptTei(pack, passages: passages)),
     _ => throw UserError('Unknown format "$format". There are ${exportFormats.keys.join(', ')}'),
   };
 }

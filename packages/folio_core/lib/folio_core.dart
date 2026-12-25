@@ -26,6 +26,7 @@ export 'src/misreadings.dart';
 export 'src/morphology.dart';
 export 'src/names.dart';
 export 'src/numbering.dart';
+export 'src/ocr_quality.dart';
 export 'src/pack.dart';
 export 'src/query.dart';
 export 'src/parallels.dart';

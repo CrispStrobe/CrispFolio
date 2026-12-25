@@ -154,6 +154,15 @@ LicenceClassification classifyLicenceUri(String raw) {
     );
   }
 
+  // Permissive open-source code and model-weight licences (MIT, Apache-2.0, BSD-2/3-Clause).
+  if (RegExp(
+    r'opensource\.org/licenses/mit\b|spdx\.org/licenses/mit\b|^mit(?:\s+licen[cs]e)?$|'
+    r'apache\.org/licenses/license-2\.0|spdx\.org/licenses/apache-2\.0|^apache[- ]2\.0$|'
+    r'opensource\.org/licenses/bsd-[23]-clause|spdx\.org/licenses/bsd-[23]-clause|^bsd-[23]-clause$',
+  ).hasMatch(lower)) {
+    return const LicenceClassification(status: RightsStatus.green, requiresAttribution: true);
+  }
+
   // Exact match against known CrispFolio licences.
   for (final l in Licence.known) {
     if (lower == l.id.toLowerCase() || lower == l.name.toLowerCase()) {
