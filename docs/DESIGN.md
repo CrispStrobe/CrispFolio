@@ -674,7 +674,8 @@ has is settled when a reader taps:
 If nothing fits, the app says so and does not show a place nearby. To see whether the places are right, we
 looked for the first letters of the headword there, on up to 500 random citations for each of 24 works. They
 stand in 70 to 93 % of the places in most works, against 1 to 18 % of places drawn at random; what is missing is
-mostly other stems (ὁράω, εἶδον). Editions without the pages of Bekker have no places for Aristotle.
+mostly other stems (ὁράω, εἶδον). For Aristotle the collection `aristotle` is offered first: it has Bekker's
+lines, and 96 to 100 % of the places of nearly every work are found there. Other editions without his pages have none.
 
 ### Witnesses
 

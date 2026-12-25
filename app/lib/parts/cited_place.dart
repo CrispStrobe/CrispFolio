@@ -80,7 +80,7 @@ class _CitedPlaceSheetState extends State<_CitedPlaceSheet> {
         }
         final found = findCitedPlace(pack, widget.work, widget.ref);
         if (found.isEmpty) continue;
-        hits.add((info: info, ref: pack.refs[found.first], text: _shown(pack, found)));
+        hits.add((info: info, ref: pack.refs[found.first], text: _shown(pack, found, widget.ref)));
         break;
       }
     }
@@ -97,11 +97,12 @@ class _CitedPlaceSheetState extends State<_CitedPlaceSheet> {
     );
   }
 
-  static String _shown(Pack pack, List<int> passages) {
+  static String _shown(Pack pack, List<int> passages, String ref) {
     const most = 700;
-    final out = StringBuffer();
+    final first = passages.first, start = startOfCitedPlace(pack, first, ref);
+    final out = StringBuffer(start > pack.start(first) ? '… ' : '');
     for (final p in passages) {
-      out.writeln(pack.passageText(p).trim());
+      out.writeln((p == first ? pack.text(start, pack.end(p)) : pack.passageText(p)).trim());
       if (out.length > most) break;
     }
     final text = '$out'.trim();

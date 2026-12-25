@@ -576,6 +576,8 @@ void main() {
     final iliad = await ids('tlg0012.tlg001');
     expect(iliad.first, 'tlg0012.tlg001.perseus-grc2');
     expect(iliad, contains('glaux.0012-001'));
+    // Aristotle is cited by lines, which this edition has.
+    expect((await ids('tlg0086.tlg025')).first, 'tlg0086.tlg025.reader-grc');
     // Translations come after all editions.
     final republic = await ids('tlg0059.tlg030');
     expect(republic.last, contains('eng'));

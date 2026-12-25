@@ -182,7 +182,7 @@ Future<List<CatalogueEntry>> editionsOf(String work, String language) async {
   }
   final ids = work.startsWith('phi')
       ? const ['perseus-latin']
-      : const ['perseus-greek', 'plato', 'first1k', 'glaux'];
+      : const ['aristotle', 'perseus-greek', 'plato', 'first1k', 'glaux'];
   final found = <(Work, Collection)>[
     for (final c in collections)
       if (ids.contains(c.id))

@@ -69,8 +69,14 @@ bool holdsWork(PackInfo info, String work) {
   return false;
 }
 
+/// On Youth and On Respiration, which are parts of one treatise in some editions.
+const _treatise = {'tlg0086.tlg018', 'tlg0086.tlg037'};
+
 /// Whether a text with this [id] is an edition or translation of [work].
 bool idHoldsWork(String id, String work) {
+  // This number is that of De Plantis elsewhere.
+  if (work == 'tlg0086.tlg039') return idHoldsWork(id, 'tlg0086.tlg040');
+  if (_treatise.contains(work) && idHoldsWork(id, 'tlg0086.tlg918')) return true;
   if (id.startsWith('$work.')) return true;
   final m = _number.firstMatch(work);
   if (m == null) return false;
@@ -116,6 +122,28 @@ List<int> findCitedPlace(Pack pack, String work, String ref) {
 }
 
 final _page = RegExp(r'^\d+[a-e]$');
+
+/// The word of [passage] where the place at [ref] begins, if the text marks it: a
+/// passage may be a whole column of Bekker's Aristotle. Otherwise its first word.
+int startOfCitedPlace(Pack pack, int passage, String ref) {
+  final from = pack.start(passage), to = pack.end(passage), parts = ref.split('.');
+  final line = parts.length > 1 && _page.hasMatch(parts[parts.length - 2])
+      ? '${parts[parts.length - 2]}${parts.last}'
+      : null;
+  final section = parts.last.startsWith('§') ? int.tryParse(parts.last.substring(1)) : null;
+  var at = from;
+  for (final a in pack.annotations) {
+    if (a.type != 'milestone' || a.start < from || a.start >= to) continue;
+    final n = a.data['n'];
+    if (n == null) continue;
+    if (n == line) return a.start;
+    if (section != null && a.data['unit'] == 'section') {
+      final number = int.tryParse(n);
+      if (number != null && number <= section && a.start > at) at = a.start;
+    }
+  }
+  return at;
+}
 
 /// Songs in tragedies count their lines below a number of their own, `1.107`.
 /// A line is found if there is only one with its number.

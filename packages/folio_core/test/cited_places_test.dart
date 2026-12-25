@@ -50,6 +50,10 @@ void main() {
     expect(holds('tlg0012.tlg001.perseus-grc2', 'tlg0012.tlg001'), isTrue);
     expect(holds('tlg0012.tlg0010.perseus-grc2', 'tlg0012.tlg001'), isFalse);
     expect(holds('glaux.0012-001', 'tlg0012.tlg001'), isTrue);
+    expect(holds('tlg0086.tlg040.reader-grc', 'tlg0086.tlg039'), isTrue);
+    expect(holds('tlg0086.tlg039.1st1k-grc1', 'tlg0086.tlg039'), isFalse);
+    expect(holds('tlg0086.tlg918.reader-grc', 'tlg0086.tlg037'), isTrue);
+    expect(holds('glaux.0086-037', 'tlg0086.tlg037'), isTrue);
     expect(holds('phi1348.abo011.perseus-lat2', 'phi1348.phi011'), isTrue);
     final bible = _info('gnt', language: 'grc', references: 'bible');
     expect(holdsWork(bible, 'tlg0031.tlg004'), isTrue);
@@ -85,6 +89,20 @@ void main() {
     expect(at(pliny, '10.§3'), ['10.1']);
     expect(at(pliny, '10.§8'), ['10.2']);
     expect(at(pliny, '12.§8'), isEmpty);
+
+    // A column has many lines.
+    final column = PackBuilder(_info('m'))..passage('1022b');
+    for (final (i, word) in ['a', 'b', 'c'].indexed) {
+      column.annotations.add(
+        Annotation('milestone', i, i, {'unit': 'line', 'n': '1022b${i + 31}'}),
+      );
+      column.token(word);
+    }
+    final lines = Pack.open(column.build());
+    expect(at(lines, '1022b.32'), ['1022b']);
+    expect(startOfCitedPlace(lines, 0, '5.1022b.32'), 1);
+    expect(startOfCitedPlace(lines, 0, '1022b'), 0);
+    expect(startOfCitedPlace(lines, 0, '1022b.99'), 0);
 
     final play = _pack([
       '2.2.speaker1',
