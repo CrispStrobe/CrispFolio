@@ -70,7 +70,10 @@ int _count(Layer layer, String value, int length) {
 Iterable<int> _positions(Layer layer, String value, int length) {
   final ids = layer.equivalents(value);
   if (!layer.indexed) {
-    return [for (var i = 0; i < length; i++) if (ids.contains(layer.id(i))) i];
+    return [
+      for (var i = 0; i < length; i++)
+        if (ids.contains(layer.id(i))) i,
+    ];
   }
   final out = Uint32List(_count(layer, value, length));
   var at = 0;
