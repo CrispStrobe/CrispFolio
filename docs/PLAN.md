@@ -78,6 +78,6 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       `HTR-02` + `HTR-04`): support `Medusa0.2Line-4B` and optional `--redo=doubtful` / `folio expand`
       (BYOK LLM/VLM or semi-diplomatic TrOCR) as a separate provenance-tagged layer linked to the
       diplomatic text.
-    - **FH-4, Folio image viewer in the app** (after `FH-1` and `FH-2`): side-by-side folio scan
+    - **FH-4, Folio image viewer in the app** (claimed): side-by-side folio scan
       and diplomatic/expanded text view in the Flutter reader with line-polygon highlighting and
       doubt inspection.
