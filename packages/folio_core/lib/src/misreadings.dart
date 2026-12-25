@@ -291,12 +291,30 @@ class Misreadings {
     // Of two letters one is only taken for misread if it often is.
     final short = sure || _mostly(best);
     return best.word.length >= (short ? 2 : 3) &&
-            best.lead >= (sure ? 3 : 8) &&
+            best.lead >=
+                (sure
+                    ? 3
+                    : _isUnheard(word)
+                    ? 5
+                    : 8) &&
             // Letters that are misread more often than not leave few of the words as printed.
-            (best.chance > .2 || best.expected >= _least(word) * math.max(1, _text[word] ?? 0))
+            (best.chance > .2 ||
+                best.expected * (_isPlain(word, best) ? 4 : 1) >=
+                    _least(word) * math.max(1, _text[word] ?? 0))
         ? best.word
         : null;
   }
+
+  /// Whether others do not have [word], nothing else comes near [best], and the same letters
+  /// are misread in many other words: 79 `vidc` are `vide`, even if 24 would be usual.
+  bool _isPlain(String word, _Best best) =>
+      _size >= 1000000 &&
+      !_reference.containsKey(word) &&
+      best.lead >= 50 &&
+      !_isDelicate(best) &&
+      best.changes.every(_isUsual);
+
+  bool _isUsual(_Change change) => (_words[change] ?? 0) >= 12;
 
   bool _isDelicate(_Best best) =>
       best.changes.any((c) => _delicate.contains('${c.read}:${c.printed}'));
@@ -320,7 +338,7 @@ class Misreadings {
         here <= usual &&
         here <= 8 * best.expected &&
         // The same letters have to be misread in many other words, too: `sieh` is no `sich`.
-        (_words[change] ?? 0) >= 12 &&
+        _isUsual(change) &&
         here + (_text[best.word] ?? 0) <= 2 * usual;
   }
 

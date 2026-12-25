@@ -165,7 +165,7 @@ for passages like one in such a text, no model is needed then; for words of one'
   are followed, so that a volume of 500,000 words takes seconds. The reference for Schleiermacher is the
   idealism edition (3.1 million words, Fichte to Hegel). Of 628,000 words of its own clean text, tried on
   authors or volumes left out, it changed 72, nearly all of them real misprints or words that a line had
-  broken; of 483,000 words of clean Latin and French, 17. It cannot see a wrong word that also exists, such as `hatte` for `hätte`.
+  broken; of 483,000 words of clean Latin and French, 19. It cannot see a wrong word that also exists, such as `hatte` for `hätte`.
   The reference is respelled as the print is: `æ`, `vnum` and `siue`, `eius`. A letter that the reference never
   has, such as `ı` or a Latin `í`, is misread in any case. So is a word with three letters that never stand
   together there: `flnis` occurs 89 times in one volume of Bonaventure and would else pass for an old spelling. Latin letters with a stroke that were read as `é`, `ü`
@@ -173,22 +173,24 @@ for passages like one in such a text, no model is needed then; for words of one'
   A word that the reference has once in a million counts as a misprint there if the scan has it far more
   often (`hoe` for `hoc`). A word that is frequent in the scan would pass for an old spelling, unless as many of
   a look-alike are missing and the same letters are misread in a dozen other words: so `sie`, 762 times in one volume,
-  is `sic`, and Schleiermacher's `sieh` stays. A digit between letters is misread, a number is not.
+  is `sic`, and Schleiermacher's `sieh` stays. It is enough that
+  the letters are misread so in a dozen words if no other text has the word and nothing else comes near: so 79 `vidc`
+  are `vide`. A digit between letters is misread, a number is not.
 - `folio_tools/tool/correction_benchmark.dart` compares a corrected scan with the same work as people have
   typed it. The texts compared with were not among the reference, nor were others of their author, except for
   Augustine:
 
   | scan | words compared | right before | right after | corrections that are right |
   | --- | --- | --- | --- | --- |
-  | Migne 122, Eriugena | 164,127 | 89.8 % | 96.1 % | 98.2 % |
-  | Migne 25, Jerome | 128,542 | 85.7 % | 94.0 % | 96.7 % |
-  | Migne 42, Augustine | 121,980 | 89.5 % | 96.0 % | 97.5 % |
-  | Migne 82, Isidore | 94,990 | 85.0 % | 93.6 % | 96.9 % |
-  | Migne 76, Gregory | 61,845 | 88.5 % | 94.7 % | 95.9 % |
-  | Migne 64, Boethius | 27,710 | 81.6 % | 93.1 % | 96.8 % |
-  | Quaracchi V, Bonaventure | 43,405 | 79.6 % | 93.4 % | 98.5 % |
+  | Migne 122, Eriugena | 164,596 | 89.7 % | 96.5 % | 98.2 % |
+  | Migne 25, Jerome | 129,226 | 85.5 % | 94.4 % | 96.5 % |
+  | Migne 42, Augustine | 122,084 | 89.5 % | 96.3 % | 97.4 % |
+  | Migne 82, Isidore | 95,799 | 84.6 % | 93.8 % | 96.9 % |
+  | Migne 76, Gregory | 62,093 | 88.3 % | 94.9 % | 95.7 % |
+  | Migne 64, Boethius | 27,764 | 81.5 % | 93.3 % | 96.7 % |
+  | Quaracchi V, Bonaventure | 44,032 | 79.1 % | 94.0 % | 98.4 % |
 
-  Of 642,000 words, 61 that had been read rightly were spoilt. The share before is lower the more can be
+  Of 645,000 words, 91 that had been read rightly were spoilt. The share before is lower the more can be
   compared, since a word that is put right joins two stretches. Stretches that are quite illegible cannot be
   compared, so whole volumes are worse than this.
 - `folio_tools/tool/corrected.dart` makes finished packs of scans corrected so, as `tool/corrected_works.json`
