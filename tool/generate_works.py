@@ -73,8 +73,10 @@ def ranges(numbers):
     return ' '.join(out + sorted(n for n in numbers if not n.isdigit()))
 
 
-def row(id, language, size, author, title, edition='', place='', licence='', credit='', refs=''):
-    cells = [id.lower(), language, max(1, round(size / 1000)), author, title, edition, place, licence, credit, refs]
+def row(id, language, size, author, title, edition='', place='', licence='', credit='', refs='', book='', numbering=''):
+    cells = [id.lower(), language, max(1, round(size / 1000)), author, title, edition, place, licence, credit, refs, book, numbering]
+    while cells[-1] == '' and len(cells) > 10:
+        cells.pop()
     return [re.sub(r'[\s\x00-\x1f\x7f-\x9f]+', ' ', str(c)).strip() for c in cells]
 
 
@@ -732,6 +734,32 @@ def patrologia_graeca_works():
                       f'PG {number}, {columns.replace("-", "–")}', f'{folder}/works/{name}.md')
 
 
+# The books of the New Testament and of the Vulgate, by the names that the sources give them. The
+# parts of a book of the Bible are its verses, so that it can stand beside any other Bible.
+GREEK_BOOKS = dict(zip(
+    'matthew mark luke john acts romans 1-corinthians 2-corinthians galatians ephesians philippians '
+    'colossians 1-thessalonians 2-thessalonians 1-timothy 2-timothy titus philemon hebrews james 1-peter '
+    '2-peter 1-john 2-john 3-john jude revelation'.split(),
+    'MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN '
+    '3JN JUD REV'.split(), strict=True))
+LATIN_BOOKS = dict(zip(
+    'genesis exodus leviticus numeri deuteronomium iosue iudices ruth regum-i regum-ii regum-iii regum-iv '
+    'paralipomenon-i paralipomenon-ii esdras nehemias tobias iudith esther iob psalmi proverbia '
+    'ecclesiastes canticum-canticorum sapientia ecclesiasticus isaias ieremias lamentationes baruch '
+    'ezechiel daniel osee ioel amos abdias ionas michaeas nahum habacuc sophonias aggaeus zacharias '
+    'malachias machabaeorum-i machabaeorum-ii matthaeus marcus lucas ioannes actus-apostolorum '
+    'epistula-ad-romanos epistula-i-ad-corinthios epistula-ii-ad-corinthios epistula-ad-galatas '
+    'epistula-ad-ephesios epistula-ad-philippenses epistula-ad-colossenses '
+    'epistula-i-ad-thessalonicenses epistula-ii-ad-thessalonicenses epistula-i-ad-timotheum '
+    'epistula-ii-ad-timotheum epistula-ad-titum epistula-ad-philemonem epistula-ad-hebraeos '
+    'epistula-catholica-iacobi epistula-i-petri epistula-ii-petri epistula-i-ioannis '
+    'epistula-ii-ioannis epistula-iii-ioannis epistula-iudae apocalypsis-ioannis'.split(),
+    'GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH TOB JDT EST JOB PSA PRO ECC SNG WIS '
+    'SIR ISA JER LAM BAR EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL 1MA 2MA MAT MRK LUK JHN '
+    'ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV'.split(),
+    strict=True))
+
+
 def vetera_novis(collection):
     data = json.loads(read(HERE + '/tool/vetera_novis_works.json'))
     for w in data['works']:
@@ -745,7 +773,8 @@ def vetera_novis(collection):
         yield row(prefix + '.' + w['slug'], w['language'], max(1, w.get('bytes') or 1),
                   w.get('author') or '', w['title'],
                   w.get('original_title') or 'Vetera Novis transcription',
-                  w['file'], w['licence'], credit)
+                  w['file'], w['licence'], credit,
+                  *(('bible', LATIN_BOOKS[w['slug']], 'vul') if w.get('author') == 'Sacred Scripture' else ()))
 
 
 def vetera_novis_safe():
@@ -776,7 +805,8 @@ def byztxt():
     data = json.loads(read(HERE + '/tool/byztxt_works.json'))
     for w in data['works']:
         yield row('byzantine-nt.' + w['work_id'], w['language'], w['bytes'], w['author'],
-                  w['title'], data.get('edition') or '', w['file'], w['licence'], w['credit'])
+                  w['title'], data.get('edition') or '', w['file'], w['licence'], w['credit'],
+                  'bible', GREEK_BOOKS[w['work_id']])
 
 
 def ben_yehuda():
@@ -798,7 +828,7 @@ def greek_nt_editions():
         ed = editions[w['edition_id']]
         yield row('greek-nt-editions.' + w['edition_id'] + '.' + w['work_id'], 'grc', w['bytes'],
                   w['author'], f"{w['title']} ({ed['title']})", ed['edition'], w['file'],
-                  w['licence'], w['credit'])
+                  w['licence'], w['credit'], 'bible', GREEK_BOOKS[w['work_id']])
 
 
 def sefaria_hebrew(collection):

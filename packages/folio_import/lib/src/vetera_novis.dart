@@ -17,8 +17,27 @@ ImportResult importVeteraNovis(String source, PackInfo info) => importTei(
   cited: true,
   paragraphs: true,
   starts: const {'verse', 'section'},
-  prepare: _number,
+  prepare: (text) {
+    _number(text);
+    _firstVerses(text);
+  },
 );
+
+/// What stands before the first verse of a chapter belongs to it, as in printed
+/// editions: the speaker in the Song of Songs, or the title of a prayer.
+void _firstVerses(XmlElement text) {
+  for (final part in text.descendantElements.where((e) => e.localName == 'div').toList()) {
+    final paragraphs = part.childElements.where((e) => e.localName == 'p');
+    final verse = paragraphs
+        .expand((p) => p.descendantElements)
+        .where((e) => e.localName == 'milestone' && e.getAttribute('unit') == 'verse')
+        .firstOrNull;
+    final first = paragraphs.firstOrNull;
+    if (verse == null || first == null || first.firstChild == verse) continue;
+    verse.remove();
+    first.children.insert(0, verse);
+  }
+}
 
 bool _isPart(XmlElement e) => e.localName == 'div' && e.getAttribute('type') != 'edition';
 
