@@ -309,9 +309,15 @@ final _notAristotleGuard = RegExp(
 
 typedef _ClassicalPattern = ({RegExp pattern, String author, String work, RegExp? guard});
 
-const _aristotle = r'(?:Arist(?:ot(?:eles|\.)?)?|Philosoph(?:us)?)';
-const _augustine = r'Aug(?:ust(?:inus)?)?';
+const _aristotle = r'(?:Arist(?:ot(?:eles|elis|le|\.)?)?|Philosoph(?:us)?)';
+const _augustine = r'Aug(?:ust(?:in(?:us|e)?)?)?';
 const _boethius = r'Boeth(?:ius)?';
+
+/// A page of Bekker, with or without the book and chapter before it.
+const _page =
+    r'(?:(?:lib(?:er|ro)?\.?\s*)?(?:\d{1,2}|[IVX]{1,6})(?![\p{L}\d])\s*[,.:]?\s*'
+    r'(?:(?:c(?:ap)?\.?\s*)?\d{1,3}(?![\p{L}\d])\s*[,.:]?\s*)?)?'
+    r'(?<page>\d{1,4}[ab])(?<line>\d{1,2})?(?![\p{L}\d])|';
 
 /// The pattern of a work: its author, its title and the place, `IV, 2`, `4.2`,
 /// `lib. IV, c. 2`. With [pages], also `1003a21`, a page of the edition that
@@ -328,7 +334,7 @@ _ClassicalPattern _classical(
 }) => (
   pattern: RegExp(
     '(?<![\\p{L}\\p{M}\\d])$name\\.?\\s*,?\\s*(?:in\\s+)?$title\\.?\\s*,?\\s*(?:'
-    '${pages ? r'(?<page>\d{1,4}[ab])(?<line>\d{1,2})?(?![\p{L}\d])|' : ''}'
+    '${pages ? _page : ''}'
     '${parts == null ? r'(?:c(?:ap)?\.?\s*)?' : r'(?:lib(?:er|ro)?\.?\s*)?'}'
     '(?<first>\\d{1,2}|[IVX]{1,6})(?![\\p{L}\\d])'
     '${parts == null ? '' : '\\s*[,.:]?\\s*(?:(?:$parts|§)\\.?\\s*)?(?<second>\\d{1,3})(?![\\p{L}\\d])'})',
@@ -343,16 +349,71 @@ _ClassicalPattern _classical(
 _ClassicalPattern _ofAristotle(String work, String title) =>
     _classical('aristotle', work, _aristotle, title, pages: true, guard: _notAristotleGuard);
 
+/// The dialogues of Plato, as Latin, English and shortened titles name them.
+final _dialogues = {
+  for (final MapEntry(key: work, value: names) in const {
+    'alcibiades-1': 'alcibiades i|alcibiades 1|alc i|alc 1',
+    'alcibiades-2': 'alcibiades ii|alcibiades 2|alc ii|alc 2',
+    'apologia': 'apologia|apology|apol|ap',
+    'charmides': 'charmides|charm|chrm',
+    'cratylus': 'cratylus|crat|cra',
+    'critias': 'critias|criti',
+    'crito': 'crito|criton|crit',
+    'euthydemus': 'euthydemus|euthyd|euthd',
+    'euthyphro': 'euthyphro|euthyphron|euthyphr|euthphr',
+    'gorgias': 'gorgias|gorg|grg',
+    'hippias-maior': 'hippias maior|hippias major|greater hippias|hipp mai|hipp maj|hp ma',
+    'hippias-minor': 'hippias minor|lesser hippias|hipp min|hp mi',
+    'ion': 'ion',
+    'laches': 'laches|lach|la',
+    'leges': 'leges|de legibus|laws|leg|lg',
+    'lysis': 'lysis|lys|ly',
+    'menexenus': 'menexenus|menex|mx',
+    'meno': 'meno|menon|men',
+    'parmenides': 'parmenides|parm|prm',
+    'phaedo': 'phaedo|phaedon|phaed|phd',
+    'phaedrus': 'phaedrus|phaedr|phdr',
+    'philebus': 'philebus|phileb|phil|phlb',
+    'politicus': 'politicus|statesman|polit|plt',
+    'protagoras': 'protagoras|protag|prot|prt',
+    'respublica': 'respublica|republic|de republica|de rep|resp|rep|r',
+    'sophista': 'sophista|sophistes|sophist|soph|sph',
+    'symposium': 'symposium|convivium|symp|conv|smp',
+    'theaetetus': 'theaetetus|theaet|tht',
+    'timaeus': 'timaeus|tim|ti',
+  }.entries)
+    for (final name in names.split('|')) name: work,
+};
+
+final _bookAfter = RegExp(r' (?:[ivx]+|\d)$');
+
+/// Plato is cited by the pages of Stephanus: `Rep. V, 473d`, `Tim. 27d-28a`.
+final _platoRe = RegExp(
+  r'(?<![\p{L}\p{M}\d])Plat(?:o(?:n(?:is)?)?)?(?:\.\s*|\s*,\s*|\s+)'
+  r'(\p{L}+\.?(?:\s+(?:[12](?!\d)|\p{L}+))?)\.?\s*,?\s*'
+  r'(?:(?:\d{1,2}|[IVX]{1,4})\s*[,.:]\s*)?(\d{1,3}[a-e])(?:\s*[-–]\s*(?:\d{1,3})?[a-e]|[a-e]|\d{1,2})?(?![\p{L}\d])',
+  caseSensitive: false,
+  unicode: true,
+);
+
 /// Titles that several have used, such as De Trinitate, count only with the author.
 final List<_ClassicalPattern> _classicalPatterns = [
-  _ofAristotle('metaphysica', r'Metaph(?:ysica)?'),
-  _ofAristotle('ethica-nicomachea', r'(?:Eth(?:ica)?\.?\s*Nic(?:omachea)?|EN)'),
-  _ofAristotle('de-anima', r'De\s+An(?:ima)?'),
-  _ofAristotle('physica', r'Phys(?:ica)?'),
-  _ofAristotle('politica', r'Pol(?:itica)?'),
+  _ofAristotle('metaphysica', r'Metaph(?:ysic(?:a|s|orum))?'),
+  _ofAristotle(
+    'ethica-nicomachea',
+    r'(?:Eth(?:ica)?\.?\s*Nic(?:omachea)?|Nic(?:omachean)?\.?\s*Eth(?:ics)?|EN|NE)',
+  ),
+  _ofAristotle('de-anima', r'(?:De\s+An(?:ima)?|On\s+the\s+Soul)'),
+  _ofAristotle('physica', r'Phys(?:ic(?:a|s|orum))?'),
+  _ofAristotle('politica', r'Pol(?:itic(?:a|s|orum))?'),
   _classical('augustine', 'de-trinitate', _augustine, r'De\s+Trin(?:itate)?'),
-  _classical('augustine', 'de-civitate-dei', _augustine, r'De\s+Civ(?:itate)?\.?\s*Dei'),
-  _classical('augustine', 'confessiones', _augustine, r'Conf(?:ess(?:iones|ionum)?)?'),
+  _classical(
+    'augustine',
+    'de-civitate-dei',
+    _augustine,
+    r'(?:De\s+Civ(?:itate)?\.?\s*Dei|City\s+of\s+God)',
+  ),
+  _classical('augustine', 'confessiones', _augustine, r'Conf(?:ess(?:ion(?:es|um|s)?)?)?'),
   _classical(
     'boethius',
     'consolatio-philosophiae',
@@ -456,6 +517,24 @@ List<InlineCitation> findCitations(String text) {
     }
   }
 
+  for (final m in _platoRe.allMatches(text)) {
+    final title = m[1]!.toLowerCase().replaceAll('.', '').replaceAll(RegExp(r'\s+'), ' ');
+    // What follows can be the number of the book: `Rep. II 368a`.
+    final work = _dialogues[title] ?? _dialogues[title.replaceFirst(_bookAfter, '')];
+    if (work == null) continue;
+    found.add(
+      InlineCitation(
+        start: m.start,
+        end: m.end,
+        display: m[0]!,
+        kind: CitationKind.classical,
+        targetRef: m[2]!.toLowerCase(),
+        authorHint: 'plato',
+        workHint: work,
+      ),
+    );
+  }
+
   // 4. Scripture.
   for (final m in _scriptureRe.allMatches(text)) {
     final name = m[2]!, hasDot = m[3] != null, compact = m[6]!.isEmpty;
@@ -532,6 +611,7 @@ const _authorAliases = {
   'boethius': ['boeth', 'boece'],
   'anselm': ['anselm'],
   'dionysius': ['dionys', 'pseudo dionys', 'areopag'],
+  'plato': ['plato', 'platon', 'πλατων'],
 };
 
 /// How titles of the works begin, in the languages of their editions.
@@ -561,6 +641,35 @@ const _workAliases = {
   'consolatio-philosophiae': ['consolation', 'consolatio', 'trost der philosophie'],
   'proslogion': ['proslogi'],
   'de-divinis-nominibus': ['de divinis nominibus', 'divine names', 'on the divine names'],
+  'alcibiades-1': ['alcibiades 1', 'first alcibiades'],
+  'alcibiades-2': ['alcibiades 2', 'second alcibiades'],
+  'apologia': ['apolog'],
+  'charmides': ['charmid'],
+  'cratylus': ['cratyl', 'kratyl'],
+  'critias': ['critias', 'kritias'],
+  'crito': ['crito', 'kriton'],
+  'euthydemus': ['euthydem'],
+  'euthyphro': ['euthyphr'],
+  'gorgias': ['gorgias'],
+  'hippias-maior': ['greater hippias', 'hippias maior', 'hippias major'],
+  'hippias-minor': ['lesser hippias', 'hippias minor'],
+  'ion': ['ion'],
+  'laches': ['laches'],
+  'leges': ['laws', 'leges', 'de legibus', 'gesetze', 'lois'],
+  'lysis': ['lysis'],
+  'menexenus': ['menexen'],
+  'meno': ['meno'],
+  'parmenides': ['parmenid'],
+  'phaedo': ['phaedo', 'phaidon'],
+  'phaedrus': ['phaedr', 'phaidros'],
+  'philebus': ['phileb'],
+  'politicus': ['statesman', 'politicus', 'politikos'],
+  'protagoras': ['protagoras'],
+  'respublica': ['republic', 'respublica', 'res publica', 'der staat', 'republique'],
+  'sophista': ['sophist'],
+  'symposium': ['symposi', 'convivium', 'gastmahl', 'banquet'],
+  'theaetetus': ['theaetet', 'theaitet'],
+  'timaeus': ['timae', 'timai'],
 };
 
 /// Short names of works that are ids of texts, or parts of one: `st`, `aquinas-st`.
@@ -588,6 +697,7 @@ final _works = {
   (author: 'thomas', work: 'summa-theologiae'),
   (author: 'thomas', work: 'summa-contra-gentiles'),
   for (final p in _classicalPatterns) (author: p.author, work: p.work),
+  for (final work in _dialogues.values) (author: 'plato', work: work),
 };
 
 /// Which of [_works] an installed text is, with the part it has of it.

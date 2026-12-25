@@ -1,6 +1,7 @@
 import 'package:folio_core/folio_core.dart';
 
 import 'report.dart';
+import 'tokenise.dart';
 import 'tustep.dart' show importPlain;
 
 /// Lines and blocks that Archive.org and Google put around digitised books.
@@ -36,20 +37,184 @@ final _stamp = RegExp(
 
 /// Imports an OCR transcription of an old book. Blank-line paragraphs become
 /// passages, as with [importPlain], after removing the boilerplate that
-/// digitisation projects put before and after the text. The printed OCR text
-/// itself is not corrected.
+/// digitisation projects put before and after the text, and joining the words
+/// that lines break off. The printed OCR text itself is not corrected.
 ImportResult importOcr(String source, PackInfo info) {
   final blocks = <String>[];
-  var text = source
+  final split = source
       .replaceAll('\uFEFF', '')
       .replaceAll(_stamp, '')
       .replaceAll(RegExp(r'^[ \t]*\$\d+=[^\r\n]*$', multiLine: true), '\n\n');
-  // Our files of the Bibliothek der Kirchenväter have a paragraph on each line.
-  if (text.startsWith('Source: Bibliothek der Kirchenväter')) text = text.replaceAll('\n', '\n\n');
-  for (final block in text.split(RegExp(r'(?:\r?\n[ \t]*){2,}'))) {
-    final written = block.replaceAll(RegExp(r'\s+'), ' ').trim();
-    if (written.isEmpty || _ocrNoise.any((re) => re.hasMatch(written))) continue;
-    blocks.add(written);
+  for (final block in joinLines(
+    split,
+    language: info.language,
+  ).split(RegExp(r'(?:\r?\n[ \t]*){2,}'))) {
+    final text = block.replaceAll(RegExp(r'\s+'), ' ').trim();
+    if (text.isEmpty || _ocrNoise.any((re) => re.hasMatch(text))) continue;
+    blocks.add(text);
   }
   return importPlain(blocks.join('\n\n'), info);
+}
+
+/// Joins the words that a printed line breaks off: `con-` and `sectetur`.
+///
+/// A hyphen stays if the text has the same word with it inside a line and never
+/// without it (`lui-même`), and between a French verb and its pronoun. German
+/// `Haupt- und` stays as it is. A line that goes on with a capital is left alone.
+String joinLines(String text, {String language = ''}) {
+  final breaks = _lineBreak.allMatches(text).toList();
+  if (breaks.isEmpty) return text;
+  // By hand, since a volume of Migne has four million letters.
+  final whole = <String>{}, hyphened = <String>{};
+  for (var i = 0; i < text.length; i++) {
+    if (!_isLetter(text.codeUnitAt(i))) continue;
+    var end = i, part = i;
+    for (; end < text.length; end++) {
+      final c = text.codeUnitAt(end);
+      if (_isLetter(c)) continue;
+      whole.add(text.substring(part, end).toLowerCase());
+      if (c != 0x2D || end + 1 >= text.length || !_isLetter(text.codeUnitAt(end + 1))) break;
+      part = end + 1;
+    }
+    if (part > i) hyphened.add(text.substring(i, end).toLowerCase());
+    if (end == text.length) whole.add(text.substring(part).toLowerCase());
+    i = end;
+  }
+
+  final out = StringBuffer();
+  var from = 0;
+  for (final m in breaks) {
+    var start = m.start, end = m.end;
+    while (start > 0 && _isLetter(text.codeUnitAt(start - 1))) {
+      start--;
+    }
+    while (end < text.length && _isLetter(text.codeUnitAt(end))) {
+      end++;
+    }
+    if (start == m.start) continue;
+    final first = text.substring(start, m.start).toLowerCase(), last = text.substring(m.end, end);
+    out.write(text.substring(from, m.start));
+    from = m.end;
+    if (language == 'de' && const {'und', 'oder', 'bis'}.contains(last)) {
+      out.write('- ');
+    } else if (!whole.contains('$first$last') &&
+        (hyphened.contains('$first-$last') ||
+            language == 'fr' &&
+                whole.contains(first) &&
+                (const {'très', 'non'}.contains(first) || _pronouns.contains(last)))) {
+      out.write('-');
+    }
+  }
+  out.write(text.substring(from));
+  return '$out';
+}
+
+/// Letters with their marks; the few signs among them do no harm here.
+bool _isLetter(int c) =>
+    c >= 0x61 && c <= 0x7A ||
+    c >= 0x41 && c <= 0x5A ||
+    c >= 0xC0 && c != 0xD7 && c != 0xF7 && (c < 0x2000 || c > 0x2BFF) && c != 0xFEFF;
+
+final _lineBreak = RegExp(r'[-¬][ \t]*\r?\n[ \t]*(?=\p{Ll})', unicode: true);
+const _pronouns = {
+  'même', 'mêmes', 'je', 'tu', 'il', 'elle', 'nous', 'vous', 'ils', 'elles', 'moi', 'toi', //
+  'lui', 'leur', 'là', 'ci',
+};
+
+/// Imports a text of the Bibliothek der Kirchenväter as its EPUB gives it: each
+/// line is a paragraph, page numbers stand in the text (`S. 241Lausche`), and
+/// the notes are at the end, their numbers right after a word (`Herzens2`).
+///
+/// Chapters are counted by their headings, since the numerals have misprints:
+/// `4.2` is the second paragraph of chapter IV. Before the first it is `0.2`;
+/// a text without such headings has its paragraphs numbered from 1.
+ImportResult importBkv(String source, PackInfo info) {
+  const end = '↩︎';
+  final lines = [
+    for (final line in source.replaceAll('\uFEFF', '').split('\n'))
+      if (line.trim().isNotEmpty && !_bkvHead.hasMatch(line)) line.trim(),
+  ];
+  var first = lines.indexWhere((l) => l.endsWith(end));
+  if (first < 0) first = lines.length;
+  final notes = [for (final line in lines.skip(first)) line.replaceAll(end, '').trim()];
+  var body = lines.take(first).toList();
+  final placed = _placeNotes(body.join('\n'), notes);
+  if (placed != null) {
+    body = placed.split('\n');
+  } else {
+    body.addAll(notes);
+  }
+
+  final result = ImportResult(PackBuilder(info)), pack = result.pack;
+  final chaptered = body.any(_bkvChapter.hasMatch);
+  var chapter = 0, paragraph = 0;
+  for (final line in body) {
+    final heading = _bkvChapter.hasMatch(line);
+    if (heading) {
+      chapter++;
+      paragraph = 0;
+    }
+    final text = StringBuffer();
+    final marks = <({int at, String type, Map<String, String> data})>[];
+    var from = 0;
+    for (final m in _bkvMarks.allMatches(line)) {
+      text.write(line.substring(from, m.start));
+      from = m.end;
+      final note = m[1], page = m[2];
+      marks.add((
+        at: text.length,
+        type: note == null ? 'page' : 'note',
+        data: note == null ? {'n': page!} : {'n': note, 'text': notes[int.parse(note) - 1]},
+      ));
+    }
+    text.write(line.substring(from));
+    final last = heading ? 'head1' : '${++paragraph}';
+    final at = addPassage(
+      pack,
+      chaptered ? '$chapter.$last' : last,
+      '$text'.trimRight(),
+      marks: [for (final m in marks) m.at],
+    );
+    for (final (i, m) in marks.indexed) {
+      pack.annotations.add(Annotation(m.type, at[i], at[i], m.data));
+    }
+  }
+  return result;
+}
+
+final _bkvHead = RegExp(
+  r'^(?:Source: Bibliothek der Kirchenväter|Text converted from the BKV EPUB|'
+  r'Titel Werk: |Titel Version: )',
+);
+final _bkvChapter = RegExp(r'^[IVXLC]+\.? KAPITEL\b');
+
+/// The place of a note, as [_placeNotes] writes it, and a page number before a word.
+final _bkvMarks = RegExp(
+  '\u0001(\\d+)\u0001(?: (?=[.,;:!?)”]))?|\\bS\\. ?(\\d+)(?=\\p{L}|[„»(\\[])',
+  unicode: true,
+);
+
+/// [body] with the numbers of the [notes] marked, if they count through the
+/// whole text; null if they start anew in each chapter, where a number could
+/// as well be part of the text.
+String? _placeNotes(String body, List<String> notes) {
+  final out = StringBuffer();
+  var from = 0, found = 0;
+  for (var n = 1; n <= notes.length; n++) {
+    final number = RegExp(
+      '(?:(?<=\\p{L}|[.,;:!?)“”»«\\]’‘])|^)$n(?!\\d)',
+      unicode: true,
+      multiLine: true,
+    ).allMatches(body, from).firstOrNull;
+    // A number far away is another; the note keeps the place of the one before.
+    if (number != null && number.start - from < 6000) {
+      out.write(body.substring(from, number.start));
+      from = number.end;
+      found++;
+    }
+    out.write('\u0001$n\u0001');
+  }
+  if (found * 10 < notes.length * 8) return null;
+  out.write(body.substring(from));
+  return '$out';
 }

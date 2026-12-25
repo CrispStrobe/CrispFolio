@@ -245,6 +245,8 @@ void main() {
   test('Vetera Novis collections mirror the licensed work sets', () async {
     final safe = await worksOf(named('vetera-novis'));
     expect(safe, hasLength(238));
+    // There in English only, so that the Latin has headings and no text.
+    expect(safe.any((w) => w.id == 'vetera-novis.confessions'), isFalse);
     expect(safe.any((w) => w.id == 'vetera-novis.abdias'), isTrue);
     expect(named('vetera-novis').entry(safe.first).info().licence.storeSafe, isTrue);
     final sa = await worksOf(named('vetera-novis-sa'));
@@ -275,12 +277,12 @@ void main() {
     expect(
       '$fetched',
       'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-          '5406824b1dffb1a2b69b2bc5eefecd4fa8c3f393/'
+          'ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/'
           'vetera-novis/works/bonaventure-breviloquium.tei.xml',
     );
     final pack = Pack.open(built.pack.build());
-    expect(pack.passageText(1).trim(), 'Flecto genua mea ad Patrem.');
-    expect(pack.refs[1], '1');
+    expect(pack.refs[0], 'prologus.1');
+    expect(pack.passageText(0).trim(), 'Flecto genua mea ad Patrem.');
     expect(brev.credit, contains('veteranovis.org'));
     expect(pack.annotations.where((a) => a.type == 'note'), hasLength(1));
   });

@@ -4,6 +4,23 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Vetera Novis divided as it is cited**: 235 of the 321 works had passages of more than 1,000
+  words, up to 42,387; all of Plato's *Apology* was one. `importVeteraNovis` makes a passage of each
+  verse and each page of Stephanus (`2.4`, `17a`) and otherwise of each paragraph, and finds places in
+  Aristotle by Bekker's lines (`402a5`): 305,000 passages instead of 50,000. Chapters have the
+  number in their heading; the one used before was the place in the file, so Acts 2 was cited as 1.
+  *City of God*, *Confessions* and *On the Trinity* are left out: their Latin files have no text.
+  Texts downloaded before keep the old division until they are downloaded again.
+- **Texts of the Bibliothek der Kirchenväter**: `importBkv` divides them by lines, which are their
+  paragraphs; the *Légende dorée* was four passages, one of 446,872 words. In Benedict the page
+  numbers and notes, which stuck to the words (`241Lausche`, `Herzens2`), are at their place again.
+- **Words broken at the end of a line** are joined in texts read by OCR (Migne, Bonaventure,
+  Cusanus): one word in thirty was in two pieces, so that neither search nor dictionaries knew it.
+  Hyphens that the text also has inside a line stay (`lui-même`).
+- **Our own mirror at a fixed commit**: the 360 works from `cstr/crispfolio-sources` could not be
+  downloaded any more after its folders were rearranged; `_mirrored` in `collections.dart` names the
+  commit. `generate_works.py` no longer deletes the lists of collections whose names begin alike.
+
 - **Medieval, Migne, Cusanus, SCTA, and Vetera Novis collections + HF `cstr/crispfolio-sources`
   mirror**: integrated seven new collections (`bonaventure`, `public-domain` including Nicholas of
   Cusa’s Paris 1514 *Opera*, `vetera-novis`, `vetera-novis-sa`, `scta`, `patrologia-latina-migne`

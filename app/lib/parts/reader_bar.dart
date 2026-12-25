@@ -185,7 +185,9 @@ class _ReaderBarState extends State<ReaderBar> {
               ),
           ],
           facts: [
-            if (width >= 1000 && last > 0)
+            // Beside all the buttons it needs a wide page.
+            if (width >= (widget.onCitations == null && widget.onCollate == null ? 1000 : 1300) &&
+                last > 0)
               Flexible(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 260),

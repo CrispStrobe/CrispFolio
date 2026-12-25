@@ -308,4 +308,28 @@ void main() {
       expect(vulgateGraph.incoming.map((e) => e.fromPack).toSet(), {'st', 'cajetan'});
     });
   });
+
+  test('Plato by pages of Stephanus, Aristotle by pages of Bekker', () {
+    String found(String text) => [
+      for (final c in findCitations(text)) '${c.workHint} ${c.targetRef} (${c.display})',
+    ].join('; ');
+    expect(found('ut Plat. Rep. V, 473d4 docet'), 'respublica 473d (Plat. Rep. V, 473d4)');
+    expect(found('Plato, Republic 473c-d'), 'respublica 473c (Plato, Republic 473c-d)');
+    expect(found('cf. Plat. Tim. 27d–28a.'), 'timaeus 27d (Plat. Tim. 27d–28a)');
+    expect(found('Plat. Rep. II 368a'), 'respublica 368a (Plat. Rep. II 368a)');
+    expect(found('Plato, Hippias Major 281a'), 'hippias-maior 281a (Plato, Hippias Major 281a)');
+    expect(found('Plato says in 473d that'), isEmpty);
+    expect(
+      found('Aristotle, De anima III, 5, 430a10'),
+      'de-anima 430a10 (Aristotle, De anima III, 5, 430a10)',
+    );
+    expect(
+      found('Aristotle, Nicomachean Ethics 2.1'),
+      'ethica-nicomachea 2.1 (Aristotle, Nicomachean Ethics 2.1)',
+    );
+    expect(
+      found('Augustine, Confessions X, 27'),
+      'confessiones 10.27 (Augustine, Confessions X, 27)',
+    );
+  });
 }
