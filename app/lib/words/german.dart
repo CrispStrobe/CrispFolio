@@ -895,6 +895,8 @@ const german = {
   'Search authors, works or shelfmarks': 'Autoren, Werke oder Signaturen suchen',
   'Only rights-cleared digitised witnesses': 'Nur rechtegeklärte Digitalisate',
   'Source records: {0}': 'Quelleneinträge: {0}',
+  '{0} works · {1} witnesses ({2} cleared, {3} pending, {4} restricted) · {5} canvases':
+      '{0} Werke · {1} Textzeugen ({2} geklärt, {3} offen, {4} beschränkt) · {5} Scans',
   'Edition status': 'Editionsstand',
   'Source relationship evidence': 'Quellenbeziehung (Nachweis)',
   'Image rights unverified': 'Bildrechte ungeklärt',

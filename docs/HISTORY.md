@@ -15,6 +15,16 @@ Completed plan items and lanes, newest first.
 - **FD-12, the native library gives other readings**: the pin of CrispEmbed moved to `c82798a5`. For
   Greek (4,279 words of two speeches of Antiphon, after 21 other texts), the right reading is among
   those shown for 99.09 % of the words, before for 98.92 %. The chosen marks are the same.
+- **Medieval source network, edition-gap dashboard, and permissive source-pack manifest (`MED-07/08`, `MED-10`, `MED-12`)**:
+  added `SourceNetworkGraph` (`source_graph.dart`) with typed evidence edges, fail-closed checks on
+  uncleared apparatus quotes and evidence-less verified links, hand-specific marginalia notes
+  (`AnnotatedHandNote`), and historical-edition OCR comparison records (`EditionComparisonNote`);
+  added `EditionGapDashboard` (`edition_gap.dart`) separating work counts, witness counts, clearance
+  states, and canvas counts, wired into `MedievalSourcesPage` with German and French translations;
+  added `SourcePackManifest` (`source_pack.dart`) with deterministic canonical JSON, per-layer
+  permissive rights validation, and `gitMetadata` vs `approvedOfflineStorage` enforcement; bumped
+  the pinned `CrispEmbed` commit in `native/build.{sh,bat}` to `c82798a5` (including DIA-08 word
+  certainty and alternative readings).
 - **Misread words of scanned books are put right**: "Correct misread words" in the menu of a scanned text, or
   `folio correct <text>` (assistants: `correct_misreadings`), compares it with well-proofread texts in its
   language and stores a corrected copy. It learns from the scan itself which letters are confused (`dafs` for
