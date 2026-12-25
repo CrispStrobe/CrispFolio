@@ -293,6 +293,11 @@ const frenchMessages = {
       'Ce fichier est endommagé : impossible de le décompresser',
   'This is not a Word document': 'Ce n’est pas un document Word',
   '"{0}" was not made from this document': '« {0} » ne provient pas de ce document',
+  'Unsupported contribution licence "{0}". Choose one of: {1}.':
+      'Une contribution ne peut pas être sous la licence « {0} ». Au choix : {1}.',
+  'Author and work are required for a contribution.':
+      'Une contribution doit indiquer l’auteur et l’œuvre.',
+  'Contributor credit is required.': 'Il manque le nom du contributeur à mentionner.',
   'This is not an EPUB': 'Ce n’est pas un fichier EPUB',
   'Line {0} is not a JSON object': 'La ligne {0} n’est pas un objet JSON',
   'The first line must name the columns: ref, text, note, or languages such as la and de':

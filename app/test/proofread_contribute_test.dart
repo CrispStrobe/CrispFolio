@@ -48,7 +48,22 @@ void main() {
     expect(find.text('Revert to raw OCR'), findsOneWidget);
 
     // Save & mark proofread -> advances to passage 1 and persists edits.
+    final pane = find.ancestor(of: find.text('Next doubtful'), matching: find.byType(Scrollable));
+    await tester.scrollUntilVisible(
+      find.text('Save & mark proofread'),
+      200,
+      scrollable: pane.first,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Save & mark proofread'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.textContaining('/ 2 proofread'),
+      -200,
+      scrollable: find
+          .ancestor(of: find.text('Save & mark proofread'), matching: find.byType(Scrollable))
+          .first,
+    );
     await tester.pumpAndSettle();
     expect(find.text('1 / 2 proofread · 0 validated · 0 problematic'), findsOneWidget);
 
