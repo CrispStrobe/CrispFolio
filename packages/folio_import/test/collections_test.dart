@@ -211,7 +211,8 @@ void main() {
       final life = bonaventure.where((w) => w.title.contains('Life of Christ')).single;
       expect(life.author, 'Pseudo-Bonaventure');
       final publicDomain = await worksOf(named('public-domain'));
-      expect(publicDomain, hasLength(14));
+      expect(publicDomain, hasLength(15));
+      expect(publicDomain.any((w) => w.id == 'public-domain.cusanus-opera-1514'), isTrue);
       final scta = await worksOf(named('scta'));
       expect(scta, hasLength(213));
       expect(scta.any((w) => w.place == 'summahalensis'), isFalse);
