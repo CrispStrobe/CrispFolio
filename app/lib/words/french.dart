@@ -761,4 +761,21 @@ const french = {
   'Co-occurrence alignment from the texts alone': 'Alignement par cooccurrence à partir des textes seuls',
   'Co-occurrence alignment with Arabic clitic stemming':
       'Alignement par cooccurrence avec segmentation des clitiques arabes',
+
+  // Crisp Diacritics fonts & expanded reader Display / Options menu
+  'Loading font: {0}': 'Chargement de la police : {0}',
+  'Crisp Diacritics fonts': 'Polices Crisp Diacritics',
+  'Niqqud by the font': 'Niqqud par la police',
+  'Vowels only (hide dagesh)': 'Voyelles seulement (sans daguesh)',
+  'Known lexicon words only': 'Mots du lexique connus uniquement',
+  'Leave YHWH bare': 'Laisser le Tétragramme sans points',
+  'Polytonic accents by the font': 'Accents polytoniques par la police',
+  'Breathings and iota only': 'Esprits et iota souscrit seulement',
+  'Acute instead of grave': 'Accent aigu à la place du grave',
+  'Reading aids & models…': 'Aides de lecture et modèles…',
+  'Check text & expand edition': 'Vérifier le texte et développer l’édition',
+  'Word & phrase statistics': 'Statistiques de mots et d’expressions',
+  'Collate with witness': 'Collationner avec un témoin',
+  'Inline citations': 'Citations internes',
+  'Save as a file…': 'Enregistrer dans un fichier…',
 };

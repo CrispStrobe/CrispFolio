@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'data/arabic_letters.dart';
+import 'data/diacritics_fonts.dart';
 import 'data/shelf.dart';
 
 const _fallback = [
@@ -88,9 +89,9 @@ ThemeData folioTheme(Brightness brightness) {
 /// The style for reading [language]. Scripts look equally large at different
 /// sizes, and pointed Hebrew and Arabic need more room between lines.
 ///
-/// Arabic is shown in the letters that the reader chose, but not in fields to
-/// write in, where what is [typed] should look as it is. The metre is shown for
-/// a [verse] only.
+/// Arabic, Hebrew, and Ancient Greek use the Crisp Diacritics font chosen by
+/// the reader, but not in fields to write in, where what is [typed] should look
+/// as it is. The Arabic metre is shown for a [verse] only.
 TextStyle readingStyle(
   BuildContext context,
   String language,
@@ -98,27 +99,48 @@ TextStyle readingStyle(
   bool typed = false,
   bool verse = false,
 }) {
-  final shelf = isArabic(language) && !typed ? ShelfScope.of(context) : null;
-  final letters = switch (shelf?.arabicLetters) {
+  final needsShelf =
+      !typed && (isArabic(language) || isHebrew(language) || isAncientGreek(language));
+  final shelf = needsShelf ? ShelfScope.maybeOf(context) : null;
+  final arabic = switch (shelf?.arabicLetters) {
     ArabicLetters.metre when !verse => ArabicLetters.plain,
     final chosen => chosen ?? ArabicLetters.plain,
   };
+  final hebrew = shelf?.hebrewLetters ?? HebrewLetters.plain;
+  final greek = shelf?.greekLetters ?? GreekLetters.plain;
   final (family, scale, height) = switch (language.split('-').first) {
-    'hbo' || 'he' || 'arc' || 'yi' => ('Noto Serif Hebrew', 1.1, 1.85),
-    'ar' => (letters.family, 1.3, 1.75),
+    'hbo' || 'he' || 'arc' => (hebrew.family, 1.1, 1.85),
+    'yi' => ('Noto Serif Hebrew', 1.1, 1.85),
+    'ar' => (arabic.family, 1.3, 1.75),
     'fa' || 'ota' || 'ur' => ('Scheherazade New', 1.3, 1.75),
     'syc' || 'syr' => ('Noto Sans Syriac', 1.15, 1.75),
     'cop' => ('Noto Sans Coptic', 1.0, 1.6),
+    'grc' => (greek.family, 1.0, 1.55),
     _ => ('Gentium Plus', 1.0, 1.55),
+  };
+  final features = switch (language.split('-').first) {
+    'ar' when arabic == ArabicLetters.vowels && shelf != null && !shelf.showCaseEndings => [
+      FontFeature.stylisticSet(1),
+    ],
+    'hbo' || 'he' || 'arc' when shelf != null => hebrewFontFeatures(
+      letters: hebrew,
+      noDagesh: shelf.hebrewNoDagesh,
+      knownOnly: shelf.hebrewKnownOnly,
+      bareYhwh: shelf.hebrewBareYhwh,
+    ),
+    'grc' when shelf != null => greekFontFeatures(
+      letters: greek,
+      breathingsOnly: shelf.greekBreathingsOnly,
+      acuteOnly: shelf.greekAcuteOnly,
+    ),
+    _ => const <FontFeature>[],
   };
   return TextStyle(
     fontFamily: family,
     fontFamilyFallback: _fallback,
     fontSize: size * scale,
     height: height,
-    fontFeatures: letters == ArabicLetters.vowels && !shelf!.showCaseEndings
-        ? [FontFeature.stylisticSet(1)]
-        : null,
+    fontFeatures: features.isEmpty ? null : features,
     letterSpacing: 0,
     color: Theme.of(context).colorScheme.onSurface,
   );
