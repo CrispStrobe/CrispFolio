@@ -152,6 +152,7 @@ class _ContributePageState extends State<ContributePage> {
 
   @override
   Widget build(BuildContext context) {
+    FolioWords.of(context);
     final shelf = ShelfScope.of(context);
     final theme = Theme.of(context);
     final summary = summarizeProofread(widget.pack);

@@ -308,6 +308,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
 
   @override
   Widget build(BuildContext context) {
+    FolioWords.of(context);
     final shelf = ShelfScope.of(context);
     final theme = Theme.of(context);
     final colors = theme.colorScheme;

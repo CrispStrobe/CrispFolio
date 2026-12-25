@@ -161,16 +161,19 @@ class MedievalSourcesTile extends StatelessWidget {
   const MedievalSourcesTile({super.key});
 
   @override
-  Widget build(BuildContext context) => ListTile(
-    contentPadding: EdgeInsets.zero,
-    leading: const Icon(Icons.auto_stories_outlined),
-    title: Text(tr('Medieval manuscripts and early prints')),
-    subtitle: Text(tr('Sentences commentaries, Eckhart, Cusanus and mystical theology')),
-    trailing: const Icon(Icons.chevron_right),
-    onTap: () =>
-        Navigator.of(context)
-            .push(MaterialPageRoute<void>(builder: (_) => const MedievalSourcesPage())),
-  );
+  Widget build(BuildContext context) {
+    FolioWords.of(context);
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.auto_stories_outlined),
+      title: Text(tr('Medieval manuscripts and early prints')),
+      subtitle: Text(tr('Sentences commentaries, Eckhart, Cusanus and mystical theology')),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => const MedievalSourcesPage())),
+    );
+  }
 }
 
 class MedievalSourcesPage extends StatefulWidget {
@@ -186,43 +189,45 @@ class _MedievalSourcesPageState extends State<MedievalSourcesPage> {
   bool _onlyCleared = true;
 
   @override
-  Widget build(BuildContext context) => PageFrame(
-    title: tr('Medieval manuscripts and early prints'),
-    children: [
-      TextField(
-        decoration: InputDecoration(labelText: tr('Search authors, works or shelfmarks')),
-        onChanged: (value) => setState(() => _query = value),
-      ),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: Text(tr('Only rights-cleared digitised witnesses')),
-        value: _onlyCleared,
-        onChanged: (value) => setState(() => _onlyCleared = value),
-      ),
-      Later(_entries, (entries) {
-        final shown = entries.where((e) => (!_onlyCleared || e.cleared) && e.matches(_query));
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(tr('Source records: {0}', ['${shown.length}'])),
-            for (final entry in shown)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text('${entry.author}: ${entry.title}'),
-                subtitle: Text(
-                  '${entry.shelfmark}\n${entry.cleared ? '${entry.count} canvases' : entry.status} '
-                  '· ${entry.value('group')}',
+  Widget build(BuildContext context) {
+    FolioWords.of(context);
+    return PageFrame(
+      title: tr('Medieval manuscripts and early prints'),
+      children: [
+        TextField(
+          decoration: InputDecoration(labelText: tr('Search authors, works or shelfmarks')),
+          onChanged: (value) => setState(() => _query = value),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(tr('Only rights-cleared digitised witnesses')),
+          value: _onlyCleared,
+          onChanged: (value) => setState(() => _onlyCleared = value),
+        ),
+        Later(_entries, (entries) {
+          final shown = entries.where((e) => (!_onlyCleared || e.cleared) && e.matches(_query));
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(tr('Source records: {0}', ['${shown.length}'])),
+              for (final entry in shown)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text('${entry.author}: ${entry.title}'),
+                  subtitle: Text(
+                    '${entry.shelfmark}\n${entry.cleared ? '${entry.count} canvases' : entry.status} '
+                    '· ${entry.value('group')}',
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context)
+                      .push(MaterialPageRoute<void>(builder: (_) => _WitnessPage(entry: entry))),
                 ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () =>
-                    Navigator.of(context)
-                        .push(MaterialPageRoute<void>(builder: (_) => _WitnessPage(entry: entry))),
-              ),
-          ],
-        );
-      }, explain: (error) => '$error'),
-    ],
-  );
+            ],
+          );
+        }, explain: (error) => '$error'),
+      ],
+    );
+  }
 }
 
 class _WitnessPage extends StatelessWidget {
@@ -231,44 +236,47 @@ class _WitnessPage extends StatelessWidget {
   final MedievalWitness entry;
 
   @override
-  Widget build(BuildContext context) => PageFrame(
-    title: entry.title,
-    children: [
-      Text(entry.author, style: Theme.of(context).textTheme.titleLarge),
-      SelectableText(entry.shelfmark),
-      Text(entry.value('note')),
-      Text('${tr('Edition status')}: ${entry.value('editorial_status')}'),
-      if (entry.data['relation'] case final Map<String, Object?> relation) ...[
-        Text('${relation['target']}: ${relation['note']}'),
-        if (relation['evidence'] case final String evidence)
-          TextButton(
-            onPressed: () => _openLink(context, evidence),
-            child: Text(tr('Source relationship evidence')),
-          ),
-      ],
-      Credit(entry.credit),
-      SelectableText(entry.rights.isEmpty ? tr('Image rights unverified') : entry.rights),
-      TextButton(
-        onPressed: () => _openLink(context, entry.source),
-        child: Text(tr('Open source record')),
-      ),
-      if (entry.value('rights_evidence').isNotEmpty)
+  Widget build(BuildContext context) {
+    FolioWords.of(context);
+    return PageFrame(
+      title: entry.title,
+      children: [
+        Text(entry.author, style: Theme.of(context).textTheme.titleLarge),
+        SelectableText(entry.shelfmark),
+        Text(entry.value('note')),
+        Text('${tr('Edition status')}: ${entry.value('editorial_status')}'),
+        if (entry.data['relation'] case final Map<String, Object?> relation) ...[
+          Text('${relation['target']}: ${relation['note']}'),
+          if (relation['evidence'] case final String evidence)
+            TextButton(
+              onPressed: () => _openLink(context, evidence),
+              child: Text(tr('Source relationship evidence')),
+            ),
+        ],
+        Credit(entry.credit),
+        SelectableText(entry.rights.isEmpty ? tr('Image rights unverified') : entry.rights),
         TextButton(
-          onPressed: () => _openLink(context, entry.value('rights_evidence')),
-          child: Text(tr('Rights evidence')),
+          onPressed: () => _openLink(context, entry.source),
+          child: Text(tr('Open source record')),
         ),
-      if (entry.cleared)
-        FilledButton.icon(
-          onPressed: () =>
-              Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => _FacsimilePage(entry: entry))),
-          icon: const Icon(Icons.auto_stories_outlined),
-          label: Text(tr('Open facsimile')),
-        )
-      else
-        Message(tr('Discovery only. Image download and redistribution are not cleared.')),
-    ],
-  );
+        if (entry.value('rights_evidence').isNotEmpty)
+          TextButton(
+            onPressed: () => _openLink(context, entry.value('rights_evidence')),
+            child: Text(tr('Rights evidence')),
+          ),
+        if (entry.cleared)
+          FilledButton.icon(
+            onPressed: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => _FacsimilePage(entry: entry))),
+            icon: const Icon(Icons.auto_stories_outlined),
+            label: Text(tr('Open facsimile')),
+          )
+        else
+          Message(tr('Discovery only. Image download and redistribution are not cleared.')),
+      ],
+    );
+  }
 }
 
 class _FacsimilePage extends StatefulWidget {
@@ -285,62 +293,65 @@ class _FacsimilePageState extends State<_FacsimilePage> {
   int _index = 0;
 
   @override
-  Widget build(BuildContext context) => PageFrame(
-    title: widget.entry.shelfmark,
-    children: [
-      Later(_manifest, (manifest) {
-        final canvas = manifest.canvases[_index];
-        return Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                IconButton(
-                  tooltip: tr('Previous page'),
-                  onPressed: _index == 0 ? null : () => setState(() => _index--),
-                  icon: const Icon(Icons.chevron_left),
-                ),
-                Flexible(
-                  child: Text('${canvas.label} · ${_index + 1}/${manifest.canvases.length}'),
-                ),
-                IconButton(
-                  tooltip: tr('Next page'),
-                  onPressed: _index + 1 == manifest.canvases.length
-                      ? null
-                      : () => setState(() => _index++),
-                  icon: const Icon(Icons.chevron_right),
-                ),
-              ],
-            ),
-            if (manifest.canvases.length > 1)
-              Slider(
-                value: _index.toDouble(),
-                max: (manifest.canvases.length - 1).toDouble(),
-                divisions: manifest.canvases.length - 1,
-                onChanged: (value) => setState(() => _index = value.round()),
+  Widget build(BuildContext context) {
+    FolioWords.of(context);
+    return PageFrame(
+      title: widget.entry.shelfmark,
+      children: [
+        Later(_manifest, (manifest) {
+          final canvas = manifest.canvases[_index];
+          return Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  IconButton(
+                    tooltip: tr('Previous page'),
+                    onPressed: _index == 0 ? null : () => setState(() => _index--),
+                    icon: const Icon(Icons.chevron_left),
+                  ),
+                  Flexible(
+                    child: Text('${canvas.label} · ${_index + 1}/${manifest.canvases.length}'),
+                  ),
+                  IconButton(
+                    tooltip: tr('Next page'),
+                    onPressed: _index + 1 == manifest.canvases.length
+                        ? null
+                        : () => setState(() => _index++),
+                    icon: const Icon(Icons.chevron_right),
+                  ),
+                ],
               ),
-            SizedBox(
-              height: 520,
-              child: InteractiveViewer(
-                key: ValueKey(canvas.id),
-                minScale: 1,
-                maxScale: 6,
-                child: Image.network(
-                  _imageAddress(widget.entry, canvas),
-                  fit: BoxFit.contain,
-                  errorBuilder: (context, error, stackTrace) => Message('$error'),
+              if (manifest.canvases.length > 1)
+                Slider(
+                  value: _index.toDouble(),
+                  max: (manifest.canvases.length - 1).toDouble(),
+                  divisions: manifest.canvases.length - 1,
+                  onChanged: (value) => setState(() => _index = value.round()),
+                ),
+              SizedBox(
+                height: 520,
+                child: InteractiveViewer(
+                  key: ValueKey(canvas.id),
+                  minScale: 1,
+                  maxScale: 6,
+                  child: Image.network(
+                    _imageAddress(widget.entry, canvas),
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) => Message('$error'),
+                  ),
                 ),
               ),
-            ),
-            SelectableText(canvas.id),
-            Credit('${widget.entry.credit}\n${manifest.rights}'),
-            TextButton(
-              onPressed: () => _openLink(context, widget.entry.source),
-              child: Text(tr('Open source record')),
-            ),
-          ],
-        );
-      }, explain: (error) => '${tr('Could not open facsimile')}: $error'),
-    ],
-  );
+              SelectableText(canvas.id),
+              Credit('${widget.entry.credit}\n${manifest.rights}'),
+              TextButton(
+                onPressed: () => _openLink(context, widget.entry.source),
+                child: Text(tr('Open source record')),
+              ),
+            ],
+          );
+        }, explain: (error) => '${tr('Could not open facsimile')}: $error'),
+      ],
+    );
+  }
 }
