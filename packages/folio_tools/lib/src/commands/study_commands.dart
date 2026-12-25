@@ -643,4 +643,39 @@ final List<Command> _studyCommands = [
       ].join('\n');
     },
   ),
+  Command(
+    'paradigm',
+    'word_paradigm',
+    'The forms of a word that really occur in an analysed text, arranged as in a grammar: a table '
+        'for each tense, voice and mood or for each gender, with cases or persons by number, how '
+        'often each form occurs and where first',
+    const [
+      _text,
+      Param(
+        'word',
+        'Dictionary form; with its accents it means only that word. Or a Strong’s number',
+        required: true,
+      ),
+    ],
+    _paradigm,
+    (r) {
+      final tables = _list(r, 'tables');
+      return [
+        if (tables.isEmpty) 'No inflected forms of ${r['word']} are described in this text.',
+        for (final t in tables) ...[
+          '${t['title']} (${t['count']})',
+          for (final row in _list(t, 'rows'))
+            '  ${[
+              if (row['name'] != '') '${row['name']}:',
+              for (final cell in _list(row, 'cells')) [
+                  if (cell['number'] != '') '${cell['number']}',
+                  [for (final f in _list(cell, 'forms')) '${f['form']} (${f['count']})'].join(', '),
+                ].join(' '),
+            ].join('  ')}',
+          '',
+        ],
+        _credit(r),
+      ].join('\n');
+    },
+  ),
 ];

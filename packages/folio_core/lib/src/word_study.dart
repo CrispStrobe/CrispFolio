@@ -52,13 +52,26 @@ class WordStudy {
 }
 
 final _strongPattern = RegExp(r'^[GH]\d+[a-z]?$', caseSensitive: false);
+final _strongParts = RegExp(r'[\s,;+/]+');
+final _zeros = RegExp(r'(?<=^[GH])0+(?=\d)');
+
+/// Whether [query] looks like a Strong’s number: `G3056`, `h7225`.
+bool isStrongNumber(String query) => _strongPattern.hasMatch(query);
+
+/// Whether one of the numbers in [value] is [number]. Some texts write `H0559`
+/// for `H559`.
+bool hasStrongNumber(String value, String number) {
+  String plain(String s) => s.toUpperCase().replaceFirst(_zeros, '');
+  final wanted = plain(number);
+  return value.split(_strongParts).any((s) => plain(s) == wanted);
+}
 
 /// Computes a Perseus / BibleWorks-style grammatical breakdown for [query] in
 /// [pack]. Automatically switches to the `strong` layer when [byStrong] is true
 /// or [query] looks like a Strong's number (`G3056`, `H7225`).
 WordStudy studyWord(Pack pack, String query, {bool? byStrong, int maxSamples = 10}) {
   final trimmed = query.trim();
-  final useStrong = byStrong ?? _strongPattern.hasMatch(trimmed);
+  final useStrong = byStrong ?? isStrongNumber(trimmed);
   final layerName = useStrong ? 'strong' : 'lemma';
   final keyLayer = pack.layer(layerName);
   if (keyLayer == null || trimmed.isEmpty) {
@@ -94,7 +107,7 @@ WordStudy studyWord(Pack pack, String query, {bool? byStrong, int maxSamples = 1
       final raw = keyLayer.value(t).trim();
       if (raw.isEmpty) continue;
       final matched = useStrong
-          ? raw.split(RegExp(r'[\s,;+/]+')).any((s) => s.toUpperCase() == wanted)
+          ? hasStrongNumber(raw, wanted)
           : fold(raw, pack.info.language) == wanted;
       if (!matched) continue;
 
