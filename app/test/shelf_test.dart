@@ -723,8 +723,8 @@ void main() {
   });
 
   test('store builds refuse non-store-safe models in Shelf.canHold', () {
-    final full = Shelf(MemoryStorage(), models: FakeModels(), forStore: false);
-    final store = Shelf(MemoryStorage(), models: FakeModels(), forStore: true);
+    final full = Shelf(MemoryStorage(), openModels: (_) => FakeModels(), forStore: false);
+    final store = Shelf(MemoryStorage(), openModels: (_) => FakeModels(), forStore: true);
     addTearDown(full.dispose);
     addTearDown(store.dispose);
 
