@@ -390,6 +390,219 @@ List<String> _diffTokens(String s) => [
   for (final m in RegExp(r'\S+|\s+').allMatches(s)) m.group(0)!,
 ];
 
+/// One matched occurrence in a CrispSorter-style bulk correction preview.
+class BulkCorrectionMatch {
+  const BulkCorrectionMatch({
+    required this.passage,
+    required this.ref,
+    required this.before,
+    required this.after,
+  });
+
+  final int passage;
+  final String ref;
+  final String before;
+  final String after;
+}
+
+/// Preview of a bulk find-and-replace operation before applying it to a [Pack].
+class BulkCorrectionPreview {
+  const BulkCorrectionPreview({
+    required this.find,
+    required this.replace,
+    required this.matches,
+    required this.skippedProofread,
+    required this.skippedProtected,
+  });
+
+  final String find;
+  final String replace;
+  final List<BulkCorrectionMatch> matches;
+
+  /// Number of `proofread` or `validated` passages left untouched.
+  final int skippedProofread;
+
+  /// Number of occurrences skipped because they overlapped a protected term.
+  final int skippedProtected;
+
+  int get matchCount => matches.length;
+}
+
+/// Previews a bulk find-and-replace across [pack] without mutating it.
+///
+/// Mirrors CrispSorter's proofreading safety guards:
+/// - skips `proofread` and `validated` passages unless [includeProofread] is true;
+/// - skips occurrences overlapping any entry in [protectedTerms].
+BulkCorrectionPreview previewBulkCorrection(
+  Pack pack, {
+  required String find,
+  required String replace,
+  bool caseSensitive = true,
+  bool wholeWord = false,
+  bool includeProofread = false,
+  Iterable<String> protectedTerms = const [],
+}) {
+  if (find.isEmpty) {
+    return BulkCorrectionPreview(
+      find: find,
+      replace: replace,
+      matches: const [],
+      skippedProofread: 0,
+      skippedProtected: 0,
+    );
+  }
+  final escaped = RegExp.escape(find);
+  final pattern = RegExp(
+    wholeWord ? '(?<![\\p{L}\\p{M}\\p{N}_])$escaped(?![\\p{L}\\p{M}\\p{N}_])' : escaped,
+    caseSensitive: caseSensitive,
+    unicode: true,
+  );
+  final protected = [
+    for (final term in protectedTerms)
+      if (term.trim().isNotEmpty)
+        RegExp(
+          '(?<![\\p{L}\\p{M}\\p{N}_])${RegExp.escape(term.trim())}(?![\\p{L}\\p{M}\\p{N}_])',
+          caseSensitive: caseSensitive,
+          unicode: true,
+        ),
+  ];
+
+  final matches = <BulkCorrectionMatch>[];
+  var skippedProofread = 0;
+  var skippedProtected = 0;
+
+  for (var p = 0; p < pack.passageCount; p++) {
+    final text = pack.passageText(p).trim();
+    if (!pattern.hasMatch(text)) continue;
+    final state = proofreadStateOf(pack, p);
+    if (!includeProofread &&
+        (state.status == ProofreadStatus.proofread || state.status == ProofreadStatus.validated)) {
+      skippedProofread++;
+      continue;
+    }
+    final protectedSpans = <(int, int)>[
+      for (final re in protected)
+        for (final m in re.allMatches(text)) (m.start, m.end),
+    ];
+    final buf = StringBuffer();
+    var cursor = 0;
+    var passageChanged = false;
+    for (final m in pattern.allMatches(text)) {
+      final hitsProtected = protectedSpans.any((s) => m.start < s.$2 && m.end > s.$1);
+      if (hitsProtected) {
+        skippedProtected++;
+        continue;
+      }
+      buf
+        ..write(text.substring(cursor, m.start))
+        ..write(replace);
+      cursor = m.end;
+      passageChanged = true;
+    }
+    if (!passageChanged) continue;
+    buf.write(text.substring(cursor));
+    matches.add(
+      BulkCorrectionMatch(passage: p, ref: pack.refs[p], before: text, after: buf.toString()),
+    );
+  }
+
+  return BulkCorrectionPreview(
+    find: find,
+    replace: replace,
+    matches: matches,
+    skippedProofread: skippedProofread,
+    skippedProtected: skippedProtected,
+  );
+}
+
+/// Applies every match in [preview] non-destructively to [pack], preserving
+/// raw OCR snapshots and folio line geometry on every touched passage.
+Uint8List applyBulkCorrection(Pack pack, BulkCorrectionPreview preview, {String reviewer = ''}) {
+  var current = pack;
+  Uint8List? latest;
+  for (final match in preview.matches) {
+    final result = editPassage(current, match.passage, match.after, reviewer: reviewer);
+    latest = result.bytes;
+    current = Pack.open(latest);
+  }
+  return latest ?? PackBuilder.from(pack).build();
+}
+
+/// One ranked OCR spelling suggestion derived from confusion pairs and edit distance.
+class OcrSuggestion {
+  const OcrSuggestion({required this.word, required this.distance, required this.confusionMatch});
+
+  final String word;
+  final int distance;
+  final bool confusionMatch;
+}
+
+String _ocrConfusionKey(String s) => s
+    .toLowerCase()
+    .replaceAll('ſ', 's')
+    .replaceAll('rn', 'm')
+    .replaceAll('cl', 'd')
+    .replaceAll('0', 'o')
+    .replaceAll('1', 'l')
+    .replaceAll('v', 'u')
+    .replaceAll('ν', 'v')
+    .replaceAll('ο', 'o');
+
+int _editDistanceBounded(String a, String b, {int maxDist = 2}) {
+  final la = a.runes.toList(), lb = b.runes.toList();
+  if ((la.length - lb.length).abs() > maxDist) return maxDist + 1;
+  var prev = List<int>.generate(lb.length + 1, (i) => i);
+  for (var i = 0; i < la.length; i++) {
+    final curr = List<int>.filled(lb.length + 1, 0);
+    curr[0] = i + 1;
+    var rowMin = curr[0];
+    for (var j = 0; j < lb.length; j++) {
+      final cost = la[i] == lb[j] ? 0 : 1;
+      final v = [prev[j + 1] + 1, curr[j] + 1, prev[j] + cost].reduce((x, y) => x < y ? x : y);
+      curr[j + 1] = v;
+      if (v < rowMin) rowMin = v;
+    }
+    if (rowMin > maxDist) return maxDist + 1;
+    prev = curr;
+  }
+  return prev.last;
+}
+
+/// Suggests OCR corrections for [word] from [vocabulary] using CrispSorter-style
+/// confusion-pair matching (`ſ↔s`, `rn↔m`, `cl↔d`, `0↔o`, `1↔l`, `v↔u`,
+/// Greek `ν↔v`, `ο↔o`) and bounded Levenshtein distance (≤ 2).
+List<OcrSuggestion> suggestOcrCorrections(
+  String word,
+  Iterable<String> vocabulary, {
+  int limit = 6,
+}) {
+  final target = word.trim();
+  if (target.isEmpty) return const [];
+  final targetLower = target.toLowerCase();
+  final targetConf = _ocrConfusionKey(target);
+  final seen = <String>{targetLower};
+  final out = <OcrSuggestion>[];
+
+  for (final raw in vocabulary) {
+    final cand = raw.trim();
+    if (cand.isEmpty) continue;
+    final lower = cand.toLowerCase();
+    if (!seen.add(lower)) continue;
+    final confHit = _ocrConfusionKey(cand) == targetConf;
+    final dist = _editDistanceBounded(targetLower, lower, maxDist: 2);
+    if (confHit || dist <= 2) {
+      out.add(OcrSuggestion(word: cand, distance: dist, confusionMatch: confHit));
+    }
+  }
+
+  out.sort((a, b) {
+    if (a.confusionMatch != b.confusionMatch) return a.confusionMatch ? -1 : 1;
+    final d = a.distance.compareTo(b.distance);
+    return d != 0 ? d : a.word.compareTo(b.word);
+  });
+  return out.length > limit ? out.sublist(0, limit) : out;
+}
+
 final _wordPattern = RegExp(r"[\p{L}\p{M}\p{N}]+(?:['’ʼ\-][\p{L}\p{M}\p{N}]+)*", unicode: true);
 
 ({String lead, List<({String word, String after})> tokens}) _tokenisePassage(String text) {
