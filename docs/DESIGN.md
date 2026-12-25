@@ -152,6 +152,11 @@ for passages like one in such a text, no model is needed then; for words of one'
 - Known places (`--anchors=227a=12,230b=15`) guide the matching. Numbers of passages that are
   printed in the translation are suggested by `suggestAnchors`; since page numbers look the same,
   they are only used if `proof` is better with them, and only tried if no model helps.
+- `tool/schleiermacher.sh` divides the scanned volumes of Schleiermacher's Plato so. In the first five
+  volumes all 30 works were found where they are, none on the words of another, and all are called
+  `reliable` (without a model five of the 26 that were tried were not, and the Parmenides was lost).
+  Of some 35 places that were read beside the Greek, one was a few sentences off. The Republic is
+  `doubtful` in 498d–502a: it is divided rightly there too, but the scan can hardly be read.
 - `folio_tools/tool/alignment_benchmark.dart` measures this. Words in the right Stephanus section,
   for six dialogues of Plato (Burnet's Greek, Loeb's English, cut into pages of 400 words):
 

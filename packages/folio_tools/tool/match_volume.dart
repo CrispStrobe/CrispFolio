@@ -1,0 +1,83 @@
+/// Finds several works in a volume of translations, and divides each like its
+/// source, as `folio align` does for one.
+///
+///     dart run packages/folio_tools/tool/match_volume.dart [--semantic=<model>] [--keep=<folder>] [--out=<folder> [--as=<name>]] <volume> <text>[=<title>] …
+///
+/// Prints for each work, in the order of the volume, which words of the volume it
+/// is, and how far that can be relied on. Works that claim the same words are
+/// named: at least one of them is not where it was found. What the model says of a
+/// sentence is kept in the folder `--keep`; the volume is then read only once.
+/// `--out` is for the finished texts. With `--as=schleiermacher-deu`, that beside
+/// `tlg0059.tlg012.plato-grc` is called `tlg0059.tlg012.schleiermacher-deu`, so
+/// that the two are known to be one work. The texts are in `$FOLIO_HOME`.
+library;
+
+import 'dart:io';
+
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_tools/io.dart';
+
+import 'src/kept_encoder.dart';
+
+typedef _Found = ({String id, int from, int to, String told});
+
+Future<void> main(List<String> arguments) async {
+  String? option(String name) => arguments
+      .where((a) => a.startsWith('--$name='))
+      .map((a) => a.substring(name.length + 3))
+      .firstOrNull;
+  final ids = [
+    for (final a in arguments)
+      if (!a.startsWith('--')) a,
+  ];
+  final library = FolderLibrary.standard(), out = option('out');
+  if (out != null) Directory(out).createSync(recursive: true);
+  final volume = await library.open(ids.first);
+  final model = option('semantic') == null ? null : meaningModel(option('semantic')!);
+  final encoder = model == null ? null : KeptEncoder(await library.encoder(model), option('keep'));
+
+  final found = <_Found>[];
+  for (final work in ids.skip(1)) {
+    final [id, ...title] = work.split('=');
+    final source = await library.open(id);
+    final links = TranslationLinks(source, volume), matcher = links.matcher!;
+    if (encoder != null) {
+      matcher.similarity = await alignmentSemantics(encoder, model!, matcher);
+    }
+    links.run().forEach((_) {});
+    final best = links.matcher!;
+    final (:from, :to) = best.part;
+    found.add((
+      id: id,
+      from: from,
+      to: to,
+      told:
+          '${best.trust.name.padRight(11)}  proof ${best.proof.toStringAsFixed(3)}  '
+          'found ${(best.covered * 100).round()} %  '
+          'length ${((to - from) / source.tokenCount).toStringAsFixed(2)}  '
+          '${[for (final d in best.doubtful) '${_ref(source, d.from)}–${_ref(source, d.to - 1)}'].join(', ')}',
+    ));
+    if (out != null) {
+      final made = Pack.open(links.pack), name = option('as');
+      final info = PackInfo.fromJson({
+        ...made.info.toJson(),
+        if (name != null) 'id': '${id.substring(0, id.lastIndexOf('.'))}.$name',
+        if (title.isNotEmpty) 'title': title.single,
+      });
+      File('$out/${info.id}.folio').writeAsBytesSync(PackBuilder.from(made, info: info).build());
+    }
+  }
+  found.sort((a, b) => a.from - b.from);
+  for (final (i, f) in found.indexed) {
+    stdout.writeln('${'${f.from}–${f.to}'.padLeft(15)}  ${f.id}  ${f.told}');
+    for (final other in found.take(i)) {
+      if (other.to > f.from) {
+        stdout.writeln('${' ' * 17}shares ${other.to - f.from} words with ${other.id}');
+      }
+    }
+  }
+  exit(0);
+}
+
+String _ref(Pack pack, int token) => pack.refs[pack.passageOf(token)];
