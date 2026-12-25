@@ -180,8 +180,9 @@ regular numbers. The collections `csel` and `patrologia-latina` have most of the
 
 ### Latin church fathers (Latin Wikisource)
 
-The same source and terms as Augustine: 38 works of Ambrose, 30 of Jerome, 27 of Bede, 16 each of
-Isidore of Seville and Boethius, 9 of Hilary of Poitiers, 6 of Gregory the Great and 3 of Leo the Great, only from
+The same source and terms as Augustine: 38 works of Ambrose, 30 of Jerome, 27 of Bede, 20 of Boethius, 16 of
+Isidore of Seville, 12 of Fulgentius of Ruspe, 10 of Marius Victorinus, 9 of Hilary of Poitiers, 6 of Gregory the
+Great and 3 of Leo the Great, only from
 pages that name Corpus Corporum as their source. `tool/migne_fathers.json` has pages, versions and
 divisions. The packs for browsers are in `cstr/crispfolio-sources` on Hugging Face, folder `packs/`, as our
 site has no room for them. **After a change of `importMigne`** make them again with
@@ -205,22 +206,29 @@ studiis*), his *De consolatione* and *Geometria* and the works not his; Gregory'
 Regum* and Hilary's *De Trinitate* (only tables of contents there; Hilary's is in `patrologia-latina`), and
 Gregory's liturgical books; the second book of Gregory's *Dialogi*, which Migne prints in another volume;
 Isidore's *Sententiae* (empty; in the collection of The Latin Library) and *Historia Gothorum* (no source named).
+Boethius' translations of Aristotle (*Topica*, both *Analytica*, *Elenchi sophistici*) are as Migne prints them;
+modern editors give parts of them to James of Venice and others. Three works under the name of Marius Victorinus
+are marked as doubtful. `~Mang.` are the pages of the Fulgentius of Paris 1684 (Mangeant).
+
 Migne prints Pope Zacharias's Greek translation beside the *Dialogi*: `!grc` in the division leaves it out.
 Hilary's Psalms have the number of the page, as some headings are misprinted. A second version of a letter of Leo, or its
 translation into Greek, has `/2` after its number.
 
 ### Carolingian writers (Latin Wikisource)
 
-The same source, terms and importer: 35 works of Rabanus Maurus, 23 of Alcuin, 10 of Paschasius Radbertus and
-6 of John Scotus Eriugena, in `tool/migne_carolingian.json`. *De divisione naturae* is cited by book, number and
+The same source, terms and importer: 35 works of Rabanus Maurus, 23 of Alcuin, 19 of Agobard, 18 of Hincmar of
+Reims, 10 of Paschasius Radbertus, 8 of Florus of Lyon, 7 each of John Scotus Eriugena and Gerbert (Pope Silvester
+II), 5 each of Ratramnus, Prudentius of Troyes and Lupus of Ferrières, in `tool/migne_carolingian.json`. Eriugena's
+translation of Dionysius has four parts: 1 *De caelesti hierarchia*, 2 *De ecclesiastica hierarchia*, 3 *De divinis
+nominibus*, 4 *De mystica theologia*, and after its last chapter the letters. *De divisione naturae* is cited by book, number and
 paragraph (`LIBER,#,¶`), and like all of them by the columns of Migne (`122.441`). The pages of Froben's Alcuin
-(1777) and Sirmond's Paschasius (1618) are marks. The packs for browsers are in our mirror too, and are made
+(1777), Sirmond's Paschasius (1618) and Hincmar (1645) and Baluze's Lupus (1664) are marks. The packs for browsers are in our mirror too, and are made
 again like those of the church fathers after a change of the importer.
 
 Left out, since an automatic correction has turned part of their Latin into Italian (*intellettualis*,
 *tradizionem*, *CAPITOLO*): Eriugena's *Expositiones super Ierarchiam caelestem*; Rabanus' *De ecclesiastica
 disciplina*, *De videndo Deum*, *De vitiis et virtutibus*, *Paenitentium liber* and the *Vita* of Mary Magdalene
-ascribed to him; and Cassiodorus, whose *Variae*, *De anima* and *Institutiones* have the same. Such words are
+ascribed to him; Agobard's *De correctione antiphonarii*; and Cassiodorus, whose *Variae*, *De anima* and *Institutiones* have the same. Such words are
 found by comparison: rare on all the pages after Migne, with a Latin form that is common there.
 
 ### Catalog and unvocalized texts

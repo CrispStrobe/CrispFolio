@@ -157,6 +157,9 @@ class FakeModels implements ModelStore, Translator, Encoder {
     for (final t in texts) [for (final _ in wordPattern.allMatches(t)) Reading('كَتَبَ', 0.95)],
   ];
 
+  @override
+  Future<SentencePieces?> pieces(LinkJob job) async => piecesNow(job);
+
   /// The first words belong together, and the last.
   @override
   Future<Uint8List> link(
@@ -177,12 +180,19 @@ class FakeModels implements ModelStore, Translator, Encoder {
     return links.pack;
   }
 
-  /// Light and its opposite, in two languages.
+  static const _numbers = ['unum|eins', 'duo|zwei', 'tres|drei', 'quattuor|vier', 'quinque|fünf'];
+
+  /// Light and its opposite, and numbers, in two languages.
   @override
   Stream<Float32List> encode(List<String> texts) async* {
     for (final t in texts) {
       final light = RegExp('lux|lumen|Licht').hasMatch(t);
-      yield Float32List.fromList([light ? 0.8 : 0, light ? 0 : 0.8, 0.6, 0]);
+      yield Float32List.fromList([
+        light ? 0.8 : 0,
+        light ? 0 : 0.8,
+        0.6,
+        for (final n in _numbers) RegExp(n).allMatches(t).length.toDouble(),
+      ]);
     }
   }
 

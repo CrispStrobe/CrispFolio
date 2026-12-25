@@ -27,7 +27,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    volumes of the Internet Archive (`patrologia-latina-migne` and the rest of
    `patrologia-graeca-migne`) have them only in the heads of their pages, where many are misread.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
-   now (docs/SOURCES.md): by size Haymo, Hincmar, Smaragdus, Remigius, Rufinus, Gregory of Tours, Ratramnus
+   now (docs/SOURCES.md): by size Haymo, Smaragdus, Remigius, Rufinus, Odo of Cluny, Gregory of Tours
    and others. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
@@ -117,5 +117,5 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     (MPL-2.0 routes above; currently GLAUx + STEPBible TFLSJ + greCy 3.7.5 models), one row per
     speaker turn (currently grouped by Stephanus section), and exact section alignment for
     Schleiermacher in the collection (now volume-level OCR; `folio align` divides a dialogue like the
-    Greek one, see "Translations" in docs/DESIGN.md; make such packs for all his dialogues, check the
-    ones called doubtful by hand, and let the app use a model for meaning as the CLI does).
+    Greek one, see "Translations" in docs/DESIGN.md; make such packs for all his dialogues and check
+    the ones called doubtful by hand).

@@ -54,6 +54,10 @@ String? likeKey(String word, String language) {
 /// A sentence, or part of one, as token positions, and how many letters it has.
 typedef _Piece = ({int from, int to, int letters});
 
+/// The beginning of the note in a text about places where the sentences may not
+/// belong to the passages that a [TextMatcher] put them in.
+const matchDoubt = 'The program was not sure of its division here: ';
+
 /// A word of the source and one of the translation that stand at the same
 /// place. [weight] tells how much that counts: 0 only shows where to look.
 typedef Anchor = ({int source, int translation, double weight});
@@ -801,6 +805,14 @@ class TextMatcher {
 
   /// The translation, divided like the source, once [run] has come to its end.
   /// Marks in the text keep the places it had before.
+  /// Where the match is [doubtful], or everywhere if nothing proves it.
+  String _doubtfulPlaces() => proof < 0.75 || doubtful.isEmpty
+      ? 'everywhere'
+      : [
+          for (final d in doubtful)
+            '${source.refs[source.passageOf(d.from)]}–${source.refs[source.passageOf(d.to - 1)]}',
+        ].join(', ');
+
   Uint8List build({required String id}) {
     // The passage of the source that each word belongs to.
     final place = Int32List(translation.tokenCount);
@@ -838,6 +850,7 @@ class TextMatcher {
           if (to - from < translation.tokenCount)
             'Left out was what does not belong to “${source.info.title}”: $from words before and '
                 '${translation.tokenCount - to} after it.',
+          if (!reliable) '$matchDoubt${_doubtfulPlaces()}.',
         ],
       ),
     );

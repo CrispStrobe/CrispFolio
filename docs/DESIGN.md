@@ -141,7 +141,8 @@ for passages like one in such a text, no model is needed then; for words of one'
   has it, and matches there. What stands before and after is left out of the copy, which says so.
 - A model for the search by meaning can say which sentences mean the same (`alignmentSemantics`,
   `folio align --semantic=meaning`; by itself if one is installed). Each sentence is read once. It
-  counts beside length, names and learnt words, not instead of them: of multilingual-e5-small's
+  counts beside length, names and learnt words, not instead of them (the app offers it with the
+  question whether to match): of multilingual-e5-small's
   nearest English sentences to Plato's Greek, only 12 to 22 % are in the right section.
 - Whether a result can be relied on is tried out: words learnt from every other pair of sentences
   must tell the remaining pairs from sentences nearby (`TextMatcher.proof`). Chance gives 0.5.

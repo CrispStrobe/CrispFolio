@@ -43,11 +43,19 @@ Completed plan items and lanes, newest first.
   and bumped the CrispEmbed pin in `native/build.sh` and `native/build.bat` to `4757079d` (PR #352
   Medusa numpy fix, word-alignment registry entries, LightOnOCR-2 HF parity, and opt-in
   multi-threaded quantization).
+- **The app matches sentences by their meaning too**: when a translation is divided differently, the app offers
+  the model with the question whether to match, uses one that is there, and says if the result is doubtful.
 - **Translations find their place in a volume, and say how sure that is**: `folio align` finds a dialogue
   in one of Schleiermacher's volumes, or the New Testament in a whole Bible, and leaves the rest out. A
   model for the search by meaning helps where parts are missing (`--semantic`), known places too
   (`--anchors`). `reliable` is now tried out on sentences that were not learnt from, and doubtful stretches
   are named. Measured on Plato with hidden sections by `tool/alignment_benchmark.dart` (docs/DESIGN.md).
+- **Eriugena's Dionysius, his opponents, and Boethius' Aristotle**: 94 more works in Latin after Migne, 1.9 million
+  words. `migne-carolingian` (now 142 works) has Eriugena's translation of Dionysius the Areopagite, Prudentius, Florus,
+  Hincmar and Ratramnus on predestination, Agobard, Lupus and Gerbert; `migne-fathers` (now 171) Boethius'
+  translations of Aristotle, Marius Victorinus and Fulgentius. `importMigne` reads verses without brackets
+  (`VERS. 3.--`), a Roman number after a missing one, and `CAPUT. VII`, by which *De civitate Dei* 12.7 and chapters
+  of three other works of Augustine were not found.
 - **Eriugena, Alcuin, Rabanus Maurus and Paschasius Radbertus in Latin, after Migne** (collection
   `migne-carolingian`): 74 works, 4 million words, with the columns of Migne and the pages of the editions of Froben
   and Sirmond. Packs for browsers in `cstr/crispfolio-sources`, with better ones of 17 works of the fathers. `importMigne` reads columns of
