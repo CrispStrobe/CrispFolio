@@ -308,21 +308,20 @@ class _ProofreadPageState extends State<ProofreadPage> {
       if (!mounted) return;
     }
     final shelf = ShelfScope.of(context);
-    final findCtrl = TextEditingController();
-    final replaceCtrl = TextEditingController();
-    final protectedCtrl = TextEditingController();
+    // The fields are still there while the dialog closes, so they keep their own text.
+    var find = '', replaceWith = '', protectedTerms = '';
     var wholeWord = false;
     var caseSensitive = true;
     var includeProofread = false;
 
     BulkCorrectionPreview computePreview() => previewBulkCorrection(
       _pack,
-      find: findCtrl.text,
-      replace: replaceCtrl.text,
+      find: find,
+      replace: replaceWith,
       wholeWord: wholeWord,
       caseSensitive: caseSensitive,
       includeProofread: includeProofread,
-      protectedTerms: protectedCtrl.text.split(','),
+      protectedTerms: protectedTerms.split(','),
     );
 
     final confirmed = await showDialog<BulkCorrectionPreview>(
@@ -340,23 +339,20 @@ class _ProofreadPageState extends State<ProofreadPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     TextField(
-                      controller: findCtrl,
                       decoration: InputDecoration(labelText: tr('Find')),
-                      onChanged: (_) => setDialogState(() {}),
+                      onChanged: (v) => setDialogState(() => find = v),
                     ),
                     const SizedBox(height: 8),
                     TextField(
-                      controller: replaceCtrl,
                       decoration: InputDecoration(labelText: tr('Replace with')),
-                      onChanged: (_) => setDialogState(() {}),
+                      onChanged: (v) => setDialogState(() => replaceWith = v),
                     ),
                     const SizedBox(height: 8),
                     TextField(
-                      controller: protectedCtrl,
                       decoration: InputDecoration(
                         labelText: tr('Protected terms (comma-separated)'),
                       ),
-                      onChanged: (_) => setDialogState(() {}),
+                      onChanged: (v) => setDialogState(() => protectedTerms = v),
                     ),
                     CheckboxListTile(
                       contentPadding: EdgeInsets.zero,
@@ -403,9 +399,6 @@ class _ProofreadPageState extends State<ProofreadPage> {
         },
       ),
     );
-    findCtrl.dispose();
-    replaceCtrl.dispose();
-    protectedCtrl.dispose();
     if (confirmed == null || !mounted) return;
 
     final bytes = applyBulkCorrection(_pack, confirmed, reviewer: _reviewer.text.trim());
