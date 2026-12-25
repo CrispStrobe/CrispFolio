@@ -6,15 +6,20 @@ import '../theme.dart';
 import '../words/words.dart';
 
 const _rows = ['ςερτυθιοπ', 'ασδφγηξκλ', 'ζχψωβνμ'];
-const _marks = [
-  ('\u0313', '\u1FBF'),
-  ('\u0314', '\u1FFE'),
-  ('\u0301', '\u1FFD'),
-  ('\u0300', '\u1FEF'),
-  ('\u0342', '\u1FC0'),
-  ('\u0308', '\u00A8'),
-  ('\u0345', '\u037A'),
+
+/// Each mark, how it looks alone, and its name for screen readers.
+List<(String, String, String)> get _marks => [
+  ('\u0313', '\u1FBF', tr('Smooth breathing')),
+  ('\u0314', '\u1FFE', tr('Rough breathing')),
+  ('\u0301', '\u1FFD', tr('Acute')),
+  ('\u0300', '\u1FEF', tr('Grave')),
+  ('\u0342', '\u1FC0', tr('Circumflex')),
+  ('\u0308', '\u00A8', tr('Diaeresis')),
+  ('\u0345', '\u037A', tr('Iota subscript')),
 ];
+
+/// Of each group a letter has only one. They are written in this order: a
+/// breathing before the accent, whichever was typed first.
 const _markGroups = [
   {'\u0313', '\u0314', '\u0308'},
   {'\u0301', '\u0300', '\u0342'},
@@ -23,8 +28,16 @@ const _markGroups = [
 
 bool _isMark(String ch) => RegExp(r'\p{M}', unicode: true).hasMatch(ch);
 
+int _place(String mark) => _markGroups.indexWhere((g) => g.contains(mark));
+
 class GreekKeysButton extends StatelessWidget {
   const GreekKeysButton({super.key, required this.controller});
+
+  /// The button, if one of [languages] is Greek.
+  static Widget? unlessForeign(TextEditingController controller, Iterable<String> languages) =>
+      languages.any((l) => const {'grc', 'el'}.contains(l.split('-').first))
+      ? GreekKeysButton(controller: controller)
+      : null;
 
   final TextEditingController controller;
 
@@ -105,12 +118,12 @@ class _GreekKeysSheetState extends State<_GreekKeysSheet> {
     final runes = decompose(segment);
     if (runes.isEmpty) return;
     final base = runes.first;
-    final group = _markGroups.where((g) => g.contains(mark)).firstOrNull;
-    final kept = [
+    final marks = [
       for (final rune in runes.skip(1))
-        if (group == null || !group.contains(String.fromCharCode(rune))) rune,
-    ];
-    final letter = compose(String.fromCharCodes([base, ...kept, mark.codeUnitAt(0)]));
+        if (_place(String.fromCharCode(rune)) != _place(mark)) String.fromCharCode(rune),
+      mark,
+    ]..sort((a, b) => _place(a).compareTo(_place(b)));
+    final letter = compose('${String.fromCharCode(base)}${marks.join()}');
     final next = text.replaceRange(baseStart, start, letter);
     widget.controller.value = value.copyWith(
       text: next,
@@ -147,7 +160,7 @@ class _GreekKeysSheetState extends State<_GreekKeysSheet> {
     );
   }
 
-  Widget _key(String label, VoidCallback onTap, {double size = 18}) => Expanded(
+  Widget _key(String label, VoidCallback onTap, {double size = 18, String? name}) => Expanded(
     child: Padding(
       padding: const EdgeInsets.all(2),
       child: OutlinedButton(
@@ -156,7 +169,11 @@ class _GreekKeysSheetState extends State<_GreekKeysSheet> {
           minimumSize: const Size(0, 44),
         ),
         onPressed: onTap,
-        child: Text(label, style: readingStyle(context, 'grc', size).copyWith(height: 1)),
+        child: Text(
+          label,
+          semanticsLabel: name,
+          style: readingStyle(context, 'grc', size).copyWith(height: 1),
+        ),
       ),
     ),
   );
@@ -208,13 +225,14 @@ class _GreekKeysSheetState extends State<_GreekKeysSheet> {
               const SizedBox(height: 4),
               Row(
                 children: [
-                  for (final (mark, face) in _marks) _key(face, () => _addMark(mark), size: 20),
+                  for (final (mark, face, name) in _marks)
+                    _key(face, () => _addMark(mark), size: 20, name: name),
                 ],
               ),
               const SizedBox(height: 4),
               Row(
                 children: [
-                  _key(' ', () => _insert(' ')),
+                  _key('␣', () => _insert(' '), name: tr('Space')),
                   Expanded(
                     flex: 2,
                     child: Padding(
