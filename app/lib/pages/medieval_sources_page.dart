@@ -190,43 +190,45 @@ class _MedievalSourcesPageState extends State<MedievalSourcesPage> {
   bool _onlyCleared = true;
 
   @override
-  Widget build(BuildContext context) => PageFrame(
-    title: tr('Medieval manuscripts and early prints'),
-    children: [
-      TextField(
-        decoration: InputDecoration(labelText: tr('Search authors, works or shelfmarks')),
-        onChanged: (value) => setState(() => _query = value),
-      ),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: Text(tr('Only rights-cleared digitised witnesses')),
-        value: _onlyCleared,
-        onChanged: (value) => setState(() => _onlyCleared = value),
-      ),
-      Later(_entries, (entries) {
-        final shown = entries.where((e) => (!_onlyCleared || e.cleared) && e.matches(_query));
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(tr('Source records: {0}', ['${shown.length}'])),
-            for (final entry in shown)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text('${entry.author}: ${entry.title}'),
-                subtitle: Text(
-                  '${entry.shelfmark}\n${entry.cleared ? '${entry.count} canvases' : entry.status} '
-                  '· ${entry.value('group')}',
+  Widget build(BuildContext context) {
+    FolioWords.of(context);
+    return PageFrame(
+      title: tr('Medieval manuscripts and early prints'),
+      children: [
+        TextField(
+          decoration: InputDecoration(labelText: tr('Search authors, works or shelfmarks')),
+          onChanged: (value) => setState(() => _query = value),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(tr('Only rights-cleared digitised witnesses')),
+          value: _onlyCleared,
+          onChanged: (value) => setState(() => _onlyCleared = value),
+        ),
+        Later(_entries, (entries) {
+          final shown = entries.where((e) => (!_onlyCleared || e.cleared) && e.matches(_query));
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(tr('Source records: {0}', ['${shown.length}'])),
+              for (final entry in shown)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text('${entry.author}: ${entry.title}'),
+                  subtitle: Text(
+                    '${entry.shelfmark}\n${entry.cleared ? '${entry.count} canvases' : entry.status} '
+                    '· ${entry.value('group')}',
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => Navigator.of(context)
+                      .push(MaterialPageRoute<void>(builder: (_) => _WitnessPage(entry: entry))),
                 ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () =>
-                    Navigator.of(context)
-                        .push(MaterialPageRoute<void>(builder: (_) => _WitnessPage(entry: entry))),
-              ),
-          ],
-        );
-      }, explain: (error) => '$error'),
-    ],
-  );
+            ],
+          );
+        }, explain: (error) => '$error'),
+      ],
+    );
+  }
 }
 
 class _WitnessPage extends StatelessWidget {
@@ -235,44 +237,47 @@ class _WitnessPage extends StatelessWidget {
   final MedievalWitness entry;
 
   @override
-  Widget build(BuildContext context) => PageFrame(
-    title: entry.title,
-    children: [
-      Text(entry.author, style: Theme.of(context).textTheme.titleLarge),
-      SelectableText(entry.shelfmark),
-      Text(entry.value('note')),
-      Text('${tr('Edition status')}: ${entry.value('editorial_status')}'),
-      if (entry.data['relation'] case final Map<String, Object?> relation) ...[
-        Text('${relation['target']}: ${relation['note']}'),
-        if (relation['evidence'] case final String evidence)
-          TextButton(
-            onPressed: () => _openLink(context, evidence),
-            child: Text(tr('Source relationship evidence')),
-          ),
-      ],
-      Credit(entry.credit),
-      SelectableText(entry.rights.isEmpty ? tr('Image rights unverified') : entry.rights),
-      TextButton(
-        onPressed: () => _openLink(context, entry.source),
-        child: Text(tr('Open source record')),
-      ),
-      if (entry.value('rights_evidence').isNotEmpty)
+  Widget build(BuildContext context) {
+    FolioWords.of(context);
+    return PageFrame(
+      title: entry.title,
+      children: [
+        Text(entry.author, style: Theme.of(context).textTheme.titleLarge),
+        SelectableText(entry.shelfmark),
+        Text(entry.value('note')),
+        Text('${tr('Edition status')}: ${entry.value('editorial_status')}'),
+        if (entry.data['relation'] case final Map<String, Object?> relation) ...[
+          Text('${relation['target']}: ${relation['note']}'),
+          if (relation['evidence'] case final String evidence)
+            TextButton(
+              onPressed: () => _openLink(context, evidence),
+              child: Text(tr('Source relationship evidence')),
+            ),
+        ],
+        Credit(entry.credit),
+        SelectableText(entry.rights.isEmpty ? tr('Image rights unverified') : entry.rights),
         TextButton(
-          onPressed: () => _openLink(context, entry.value('rights_evidence')),
-          child: Text(tr('Rights evidence')),
+          onPressed: () => _openLink(context, entry.source),
+          child: Text(tr('Open source record')),
         ),
-      if (entry.cleared)
-        FilledButton.icon(
-          onPressed: () =>
-              Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => _FacsimilePage(entry: entry))),
-          icon: const Icon(Icons.auto_stories_outlined),
-          label: Text(tr('Open facsimile')),
-        )
-      else
-        Message(tr('Discovery only. Image download and redistribution are not cleared.')),
-    ],
-  );
+        if (entry.value('rights_evidence').isNotEmpty)
+          TextButton(
+            onPressed: () => _openLink(context, entry.value('rights_evidence')),
+            child: Text(tr('Rights evidence')),
+          ),
+        if (entry.cleared)
+          FilledButton.icon(
+            onPressed: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => _FacsimilePage(entry: entry))),
+            icon: const Icon(Icons.auto_stories_outlined),
+            label: Text(tr('Open facsimile')),
+          )
+        else
+          Message(tr('Discovery only. Image download and redistribution are not cleared.')),
+      ],
+    );
+  }
 }
 
 class _FacsimilePage extends StatefulWidget {

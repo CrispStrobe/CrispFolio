@@ -445,14 +445,14 @@ final List<Collection> collections = [
     title: 'Plato: complete works',
     about:
         'The 36 works of the Thrasyllan Plato in Burnet’s Greek, with English Loeb translations '
-        'and Jowett’s alternate version for twelve works, and in German by Schleiermacher for thirty, '
+        'and Jowett’s alternate version for twelve works, and in German by Schleiermacher for 31, '
         'cited by Stephanus section',
     licence: 'CC-BY-SA-4.0',
     credit:
         'The Plato Reader, John H. Boyer (code MIT), https://github.com/johnhboyer-sys/plato-reader; '
         'Greek: John Burnet, Opera (OCT 1900–07), released CC0 1.0; English: public-domain Loeb '
         'translations via Perseus TEI (CC BY-SA 4.0); Jowett (3rd ed. 1892, public domain); '
-        'Schleiermacher (1804–1809, public domain)',
+        'Schleiermacher (1804–1809, the Republic from an edition of 1870; public domain)',
     source: 'https://plato.johnhboyer.com',
     notes: const [
       'Greek text: Burnet’s Oxford edition, released CC0 1.0 by The Plato Reader; rows follow the '
@@ -466,7 +466,7 @@ final List<Collection> collections = [
     ],
     build: _plato,
     packs: (
-      at: 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/d5820d6314b5d1d2c0459ae900c34d8aa5df6fa8/packs',
+      at: 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/57fe77dedc75820368d9286034fc282d1098f6b2/packs',
       notes: const [
         'Friedrich Schleiermacher’s translation as a computer read it from the printed volumes. It is '
             'not proofread: words are misread, and some headings and page numbers stand in the text.',

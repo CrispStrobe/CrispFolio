@@ -443,7 +443,7 @@ const germanMessages = {
 
   // Plato collection
   'Plato: complete works': 'Platon: Sämtliche Werke',
-  'The 36 works of the Thrasyllan Plato in Burnet’s Greek, with English Loeb translations and Jowett’s alternate version for twelve works, and in German by Schleiermacher for thirty, cited by Stephanus section': 'Die 36 Werke des thrasyllischen Platon auf Griechisch bei Burnet, mit englischen Loeb-Übersetzungen, Jowetts Alternativfassung für zwölf Werke und Schleiermachers deutscher Übersetzung für dreißig, zitiert nach Stephanus-Abschnitten',
+  'The 36 works of the Thrasyllan Plato in Burnet’s Greek, with English Loeb translations and Jowett’s alternate version for twelve works, and in German by Schleiermacher for 31, cited by Stephanus section': 'Die 36 Werke des thrasyllischen Platon auf Griechisch bei Burnet, mit englischen Loeb-Übersetzungen, Jowetts Alternativfassung für zwölf Werke und Schleiermachers deutscher Übersetzung für 31, zitiert nach Stephanus-Abschnitten',
   'Plato text is not a list': 'Platon-Text ist keine Liste',
   'Plato row is not an object': 'Platon-Zeile ist kein Objekt',
   'Plato row needs ref and text': 'Platon-Zeile braucht Abschnitt und Text',

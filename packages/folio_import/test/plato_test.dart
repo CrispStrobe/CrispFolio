@@ -42,7 +42,7 @@ void main() {
       for (final w in await worksOf(plato))
         if (w.place.startsWith('pack:')) w,
     ];
-    expect(works, hasLength(30));
+    expect(works, hasLength(31));
     final entry = plato.entry(works.firstWhere((w) => w.title == 'Menon'));
     expect(entry.canBuild, isFalse);
     expect(
@@ -66,7 +66,7 @@ void main() {
     () async {
       final plato = collections.singleWhere((c) => c.id == 'plato');
       final works = await worksOf(plato);
-      expect(works, hasLength(114));
+      expect(works, hasLength(115));
       final euthyphro = works.firstWhere((w) => w.id == 'tlg0059.tlg001.plato-grc');
       expect(euthyphro.book, isNull);
       expect(euthyphro.numbering, isNull);

@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Schleiermacher's Republic beside the Greek**, from the edition of 1870 (`tool/platos_staat.py` leaves out its
+  editor's notes); so all 31 works that he translated are there. The Meno no longer has two pages twice.
 - **Checking a scanned text without six rows of buttons**: in `ProofreadPage` the passage, the
   jumps, OCR and what reads the scan, and the corrections stand in one bar, and the state of the
   passage and saving stay in view below the text. On a phone a missing scan takes one line. Models of
