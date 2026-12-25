@@ -155,8 +155,28 @@ compared with the CSEL and Patrologia Latina files where these have the work.
 Left out: pages whose source is augustinus.it (no open licence); *De consensu evangelistarum* and
 *De vera religione*, which contain another work; *Enchiridion*, *Soliloquia*, *Sermones de scripturis*
 and *Ad Simplicianum*, which are incomplete; *De octo Dulcitii quaestionibus*, whose questions have no
-regular numbers. The collections `csel` and `patrologia-latina` have most of these. The same pages have
-some 3,900 more by other authors of the Patrologia Latina, such as Jerome, Ambrose and Bede.
+regular numbers. The collections `csel` and `patrologia-latina` have most of these.
+
+### Ambrose, Jerome and Bede in Latin (Latin Wikisource)
+
+The same source and terms as Augustine: 38 works of Ambrose, 30 of Jerome and 27 of Bede, only from
+pages that name Corpus Corporum as their source. `tool/migne_fathers.json` has pages, versions and
+divisions. The packs for browsers are in `cstr/crispfolio-sources` on Hugging Face, folder `packs/`, as our
+site has no room for them. **After a change of `importMigne`** make them again with
+`dart run tool/dictionaries.dart <folder> <ids>` (Wikisource answers 429 if asked for all at once), upload
+them, and put the new commit into `madeAt` of the collection.
+
+Commentaries of Jerome are cited by chapter and verse of the Bible (*In Matth.* 1.18), with the book of the
+commentary before it in the longer ones. In most of Bede, and in Ambrose's *De Iacob*, *Explanatio symboli* and
+Jerome's *In Ecclesiasten*, Migne has no numbers below the chapter: we count the paragraphs, and divide those
+of more than 500 words. The page numbers of Vallarsi and of the Maurists are marks, like the columns.
+
+Left out: Bede's *Homiliae* (garbled by an automatic translation), *Martyrologium* (two editions mixed), *De
+orthographia* (another source) and doubtful or spurious works; his *Historia ecclesiastica* is not Migne's text
+there; Plummer's edition of 1896 is in the collection of Perseus. Jerome's *Contra Pelagianos*, *De viris illustribus*, *Quaestiones in Genesim* and
+the lives of Paul, Malchus and Hilarion (no source named, or another one) and *In Titum* (its page has the text
+of *In Philemonem*). Ambrose's *Hexaemeron* (no source named) and his 21st sermon on Psalm 118, whose page
+repeats the 20th.
 
 ### Cleared-source aggregation
 

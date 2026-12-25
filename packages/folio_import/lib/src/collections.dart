@@ -67,6 +67,7 @@ class Collection {
     this.notes = const [],
     this.closedToBrowsers = false,
     this.alsoMade = false,
+    this.madeAt = CatalogueEntry.ourSite,
   });
 
   final String id;
@@ -84,6 +85,9 @@ class Collection {
 
   /// Whether there are packs of its texts made beforehand, see [CatalogueEntry.alsoMade].
   final bool alsoMade;
+
+  /// The folder of these packs, see [CatalogueEntry.madeAt].
+  final String madeAt;
   final Future<ImportResult> Function(PackInfo info, Work work, Loader fetch) _build;
 
   CatalogueEntry entry(Work work) => CatalogueEntry(
@@ -103,6 +107,7 @@ class Collection {
     (info, fetch) => _build(info, work, fetch),
     closedToBrowsers: closedToBrowsers,
     alsoMade: alsoMade,
+    madeAt: madeAt,
     ticket: '$id\t${work.row}',
   );
 }
@@ -406,6 +411,29 @@ final List<Collection> collections = [
     // The server does not let web pages read its answers.
     closedToBrowsers: true,
     alsoMade: true,
+    build: _migneLatin,
+  ),
+  Collection(
+    id: 'migne-fathers',
+    title: 'Ambrose, Jerome and Bede, after Migne',
+    about:
+        'Works of three church fathers in Latin: Ambrose on Luke, the Psalms and the duties of the '
+        'clergy, Jerome on the prophets, Matthew and in his letters, Bede on the Bible, time and nature',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
+        'Corpus Corporum, University of Zurich',
+    source: 'https://la.wikisource.org',
+    notes: const [
+      'The editions reprinted by J.-P. Migne (Paris 1844–1865): critical editions differ. '
+          'Introductions before the first chapter are by the editors.',
+      'Where Migne has no numbers below the chapter, the paragraphs are counted, and those of more '
+          'than 500 words divided.',
+    ],
+    closedToBrowsers: true,
+    alsoMade: true,
+    madeAt:
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/fd497a0a3f8b491fc0530cf56b5d859fe7ab464b/packs',
     build: _migneLatin,
   ),
   Collection(

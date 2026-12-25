@@ -48,6 +48,7 @@ const sources = {
 
 /// Makes the dictionaries and texts whose sources are too large for phones and
 /// browsers, or closed to these, for the web app's site to offer. What the folder has already stays.
+/// Packs that are offered elsewhere (`Collection.madeAt`) are made only if they are named.
 ///
 ///     dart run tool/dictionaries.dart folder [id …]
 Future<void> main(List<String> arguments) async {
@@ -60,7 +61,7 @@ Future<void> main(List<String> arguments) async {
           for (final e in catalogue)
             if (e.alsoMade && e.canBuild) e.info().id,
           for (final c in collections)
-            if (c.alsoMade)
+            if (c.alsoMade && c.madeAt == CatalogueEntry.ourSite)
               for (final w in await worksOf(c)) w.id,
         ];
   final missing = [

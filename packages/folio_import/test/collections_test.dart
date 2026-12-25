@@ -220,6 +220,23 @@ void main() {
     expect(pack.resolve('43.391'), [0, 1]);
   });
 
+  test('Ambrose, Jerome and Bede have their packs in our mirror', () async {
+    final collection = named('migne-fathers'), works = await worksOf(collection);
+    expect(works, hasLength(95));
+    expect(
+      {for (final w in works) w.author},
+      {'Ambrosius Mediolanensis', 'Hieronymus Stridonensis', 'Beda Venerabilis'},
+    );
+    final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('beda-de-templo')));
+    expect(
+      '${entry.made}',
+      matches(
+        r'^https://huggingface\.co/datasets/cstr/crispfolio-sources/resolve/[0-9a-f]{40}/packs/'
+        r'migne-fathers\.beda-de-templo\.folio\.gz$',
+      ),
+    );
+  });
+
   test('sizes are for people', () {
     expect(
       [

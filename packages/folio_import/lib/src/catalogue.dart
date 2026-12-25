@@ -29,20 +29,28 @@ class CatalogueEntry {
     this._build, {
     this.closedToBrowsers = false,
     this.alsoMade = false,
+    this.madeAt = ourSite,
     this._ticket,
   });
+
+  /// The packs that are published with the web app.
+  static const ourSite = 'https://crispstrobe.github.io/CrispFolio/packs';
 
   /// A pack made beforehand, because its sources are too large for phones and
   /// browsers. `folio_tools/tool/dictionaries.dart` makes them.
   CatalogueEntry.made(this.megabytes, this.info)
     : _build = null,
       _ticket = null,
+      madeAt = ourSite,
       alsoMade = true,
       closedToBrowsers = false;
 
   /// Whether there is a pack made beforehand. Where [canBuild], the sources
   /// still serve if it is not to be had.
   final bool alsoMade;
+
+  /// The folder of that pack: [ourSite], or elsewhere if there is no room on it.
+  final String madeAt;
 
   /// Whether [build] can make the pack here.
   bool get canBuild => _build != null;
@@ -73,9 +81,7 @@ class CatalogueEntry {
   final Future<ImportResult> Function(PackInfo info, Loader fetch)? _build;
 
   /// Where the finished pack is, if there is one.
-  Uri? get made => alsoMade
-      ? Uri.parse('https://crispstrobe.github.io/CrispFolio/packs/${info().id}.folio.gz')
-      : null;
+  Uri? get made => alsoMade ? Uri.parse('$madeAt/${info().id}.folio.gz') : null;
 
   Future<ImportResult> build(Fetch fetch) => _build!(info(), Loader(fetch));
 }
