@@ -528,11 +528,7 @@ Future<Json> _align(Library library, Json a) async {
   return {
     'text': source.info.id,
     'translation': stored.info.id,
-    'matched_sentences': ?switch (alignment.matchReliable) {
-      null => null,
-      true => 'reliable',
-      false => 'doubtful',
-    },
+    'matched_sentences': ?alignment.matcher?.trust.name,
     if (alignment.matcher case final m?) ...{
       'source_found': (m.covered * 100).round(),
       if (m.doubtful.isNotEmpty)
