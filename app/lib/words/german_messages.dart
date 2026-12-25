@@ -85,7 +85,8 @@ const germanMessages = {
   'UGARIT grc-ner-xlmr (Ancient Greek NER)': 'UGARIT grc-ner-xlmr (Altgriechisch NER)',
   'LatinCy la_core_web_sm (Latin)': 'LatinCy la_core_web_sm (Latein)',
   'LatinCy la_core_web_md (Latin, vectors)': 'LatinCy la_core_web_md (Latein, Vektoren)',
-  'LatinCy la_core_web_lg (Latin, large vectors)': 'LatinCy la_core_web_lg (Latein, große Vektoren)',
+  'LatinCy la_core_web_lg (Latin, large vectors)':
+      'LatinCy la_core_web_lg (Latein, große Vektoren)',
   'spaCy de_core_news_sm (German)': 'spaCy de_core_news_sm (Deutsch)',
   'spaCy en_core_web_sm (English)': 'spaCy en_core_web_sm (Englisch)',
   'spaCy fr_core_news_sm (French)': 'spaCy fr_core_news_sm (Französisch)',
