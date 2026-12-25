@@ -26,6 +26,7 @@ export 'src/mcp.dart';
 export 'src/alignment_semantics.dart';
 export 'src/meaning.dart';
 export 'src/models.dart';
+export 'src/ocr_service.dart';
 export 'src/parallels.dart';
 export 'src/services.dart';
 export 'src/text_translation.dart';

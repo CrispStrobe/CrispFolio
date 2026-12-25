@@ -788,8 +788,8 @@ const french = {
   'Attach page scan': 'Joindre un scan de page',
   'Canonical catalog path': 'Chemin canonique du catalogue',
   'Changes against raw OCR': 'Modifications par rapport à l’OCR brute',
-  'Configure an OCR server or Vision API in Settings first.':
-      'Veuillez d’abord configurer un serveur OCR ou une API Vision dans les paramètres.',
+  'Configure on-device CrispEmbed OCR, a BYOK Vision API, or an OCR server in Settings first.':
+      'Veuillez d’abord configurer CrispEmbed OCR sur l’appareil, une API Vision BYOK ou un serveur OCR dans les paramètres.',
   'Confirm the licence and rights declaration first.':
       'Veuillez d’abord confirmer la licence et la déclaration de droits.',
   'Contribution & OCR server': 'Serveur de contributions et d’OCR',
@@ -839,4 +839,27 @@ const french = {
   'Work': 'Œuvre',
   '{0} / {1} proofread · {2} validated · {3} problematic':
       '{0} / {1} relus · {2} validés · {3} problématiques',
+  'Apply ({0})': 'Appliquer ({0})',
+  'Automatic (GGUF)': 'Automatique (GGUF)',
+  'Bulk find & replace': 'Rechercher et remplacer en lot',
+  'Case sensitive': 'Respecter la casse',
+  'Choose file': 'Choisir un fichier',
+  'CrispEmbed OCR engine': 'Moteur OCR CrispEmbed',
+  'Find & replace': 'Rechercher et remplacer',
+  'Include already proofread passages': 'Inclure les passages déjà relus',
+  'OCR: Auto': 'OCR : Auto',
+  'OCR: BYOK Vision': 'OCR : Vision BYOK',
+  'OCR: CrispEmbed': 'OCR : CrispEmbed',
+  'OCR: Server': 'OCR : Serveur',
+  'On-device OCR (CrispEmbed GGUF)': 'OCR sur l’appareil (CrispEmbed GGUF)',
+  'Protected terms (comma-separated)': 'Termes protégés (séparés par des virgules)',
+  'Recognizer GGUF (ppocrv6, TrOCR, Qwen3.5 / Medusa)':
+      'GGUF de reconnaissance (ppocrv6, TrOCR, Qwen3.5 / Medusa)',
+  'Replace with': 'Remplacer par',
+  'Segmenter GGUF (Kraken BLLA, optional for line boxes)':
+      'GGUF de segmentation (Kraken BLLA, facultatif avec boîtes de lignes)',
+  'Whole words only': 'Mots entiers uniquement',
+  '{0} passages to update · {1} proofread skipped · {2} protected skipped':
+      '{0} passages à modifier · {1} relus ignorés · {2} protégés ignorés',
+  '{0} passages updated': '{0} passages mis à jour',
 };

@@ -4,6 +4,17 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **On-device CrispEmbed OCR, multi-provider BYOK Vision OCR, and CrispSorter-style bulk proofreading**:
+  wired native `CrispEmbed` `NativeHtrEngine` (`crispembed_blla` + `ppocrv6` / `trocr` / `qwen35_ocr`
+  Medusa) through `ModelStore` (`build.dart`, `build_io.dart`, `build_web.dart`), `Shelf`,
+  `SettingsPage` (GGUF file pickers & engine selector), and `ProofreadPage` (automatic per-line
+  `recognizeLines` when folio boxes exist or full-page `transcribeImage`); added pure-Dart
+  `ocr_service.dart` supporting BYOK Vision OCR across both OpenAI/Gemini/Ollama/Mistral
+  (`/chat/completions`) and Anthropic Claude (`/messages`) with automatic PNG/JPEG/WebP detection;
+  adopted CrispSorter's bulk Find & Replace with preview + protected-term / proofread-passage guards
+  (`previewBulkCorrection`, `applyBulkCorrection`) and confusion-pair fuzzy suggestions
+  (`suggestOcrCorrections`) in `proofread.dart` + `ProofreadPage`, with EN/DE/FR i18n and unit/widget
+  tests (`proofread_test.dart`, `ocr_service_test.dart`, `proofread_contribute_test.dart`).
 - **OCR Proofreading Mode (`ProofreadPage`) & Translation/OCR Contribution Uploads (`ContributePage`)**:
   added pure-Dart non-destructive proofreading engine (`packages/folio_core/lib/src/proofread.dart`)
   with Wikisource-compatible four-state verification (`unproofread` / `problematic` / `proofread` /

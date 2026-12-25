@@ -789,8 +789,8 @@ const german = {
   'Attach page scan': 'Seitenscan anhängen',
   'Canonical catalog path': 'Kanonischer Katalogpfad',
   'Changes against raw OCR': 'Änderungen gegenüber der Roh-OCR',
-  'Configure an OCR server or Vision API in Settings first.':
-      'Bitte zuerst einen OCR-Server oder eine Vision-API in den Einstellungen einrichten.',
+  'Configure on-device CrispEmbed OCR, a BYOK Vision API, or an OCR server in Settings first.':
+      'Bitte zuerst On-Device-CrispEmbed-OCR, eine BYOK-Vision-API oder einen OCR-Server in den Einstellungen einrichten.',
   'Confirm the licence and rights declaration first.':
       'Bitte zuerst Lizenz- und Rechteerklärung bestätigen.',
   'Contribution & OCR server': 'Beitrags- & OCR-Server',
@@ -841,4 +841,27 @@ const german = {
   'Work': 'Werk',
   '{0} / {1} proofread · {2} validated · {3} problematic':
       '{0} / {1} geprüft · {2} validiert · {3} problematisch',
+  'Apply ({0})': 'Anwenden ({0})',
+  'Automatic (GGUF)': 'Automatisch (GGUF)',
+  'Bulk find & replace': 'Suchen & Ersetzen (mehrere Stellen)',
+  'Case sensitive': 'Groß-/Kleinschreibung beachten',
+  'Choose file': 'Datei wählen',
+  'CrispEmbed OCR engine': 'CrispEmbed-OCR-Engine',
+  'Find & replace': 'Suchen & Ersetzen',
+  'Include already proofread passages': 'Bereits geprüfte Stellen einbeziehen',
+  'OCR: Auto': 'OCR: Automatisch',
+  'OCR: BYOK Vision': 'OCR: BYOK Vision',
+  'OCR: CrispEmbed': 'OCR: CrispEmbed',
+  'OCR: Server': 'OCR: Server',
+  'On-device OCR (CrispEmbed GGUF)': 'On-Device-OCR (CrispEmbed GGUF)',
+  'Protected terms (comma-separated)': 'Geschützte Begriffe (kommagetrennt)',
+  'Recognizer GGUF (ppocrv6, TrOCR, Qwen3.5 / Medusa)':
+      'Erkenner-GGUF (ppocrv6, TrOCR, Qwen3.5 / Medusa)',
+  'Replace with': 'Ersetzen durch',
+  'Segmenter GGUF (Kraken BLLA, optional for line boxes)':
+      'Segmentierer-GGUF (Kraken BLLA, optional bei Zeilenboxen)',
+  'Whole words only': 'Nur ganze Wörter',
+  '{0} passages to update · {1} proofread skipped · {2} protected skipped':
+      '{0} Stellen werden geändert · {1} geprüfte übersprungen · {2} geschützte übersprungen',
+  '{0} passages updated': '{0} Stellen aktualisiert',
 };
