@@ -41,6 +41,7 @@ class _PhrasesPageState extends State<PhrasesPage> {
   PhraseStatistics? _allCorpus;
   List<PhraseCount> _shown = const [];
   var _asked = '';
+  Timer? _timer;
 
   @override
   void initState() {
@@ -48,24 +49,31 @@ class _PhrasesPageState extends State<PhrasesPage> {
     _find.addListener(() {
       if (_find.text != _asked) setState(_choose);
     });
-    unawaited(_count());
+    _scheduleCount(reset: false);
   }
 
   @override
   void dispose() {
+    _timer?.cancel();
     _find.dispose();
     super.dispose();
   }
 
   /// Counting takes up to a second for a whole Bible, so the page comes first.
-  Future<void> _count() async {
+  void _scheduleCount({bool reset = true}) {
     final scope = _scope;
     final id = _other;
-    setState(() {
-      if (scope == 'text') _statistics = null;
-      _error = null;
-    });
-    await Future<void>.delayed(const Duration(milliseconds: 350));
+    _timer?.cancel();
+    if (reset) {
+      setState(() {
+        if (scope == 'text') _statistics = null;
+        _error = null;
+      });
+    }
+    _timer = Timer(const Duration(milliseconds: 350), () => unawaited(_runCount(scope, id)));
+  }
+
+  Future<void> _runCount(String scope, String? id) async {
     if (!mounted || _scope != scope || _other != id) return;
     try {
       final shelf = ShelfScope.of(context);
@@ -78,14 +86,14 @@ class _PhrasesPageState extends State<PhrasesPage> {
                   item.info.language.split('-').first == _pack.info.language.split('-').first)
                 item.info.id,
           };
-          final packs = <Pack>[for (final pid in ids) await shelf.open(pid)];
+          final packs = <Pack>[for (final pid in ids) await shelf.openTransient(pid)];
           if (!mounted || _scope != scope) return;
           _allCorpus = PhraseStatistics.of(packs);
         }
         setState(_choose);
         return;
       }
-      final other = id == null ? null : await shelf.open(id);
+      final other = id == null ? null : await shelf.openTransient(id);
       if (!mounted || _scope != scope || _other != id) return;
       setState(() {
         _statistics = PhraseStatistics(_pack, other: other);
@@ -143,6 +151,7 @@ class _PhrasesPageState extends State<PhrasesPage> {
                 (direction) => TextField(
                   controller: _find,
                   textDirection: direction,
+                  onSubmitted: (_) => ArabicTyping.finish(_find),
                   style: readingStyle(context, info.language, 19).copyWith(height: 1.3),
                   decoration: InputDecoration(
                     labelText: tr('Find a phrase'),
@@ -168,7 +177,7 @@ class _PhrasesPageState extends State<PhrasesPage> {
                     onSelected: (value) {
                       if (value == null || value == _scope) return;
                       _scope = value;
-                      unawaited(_count());
+                      _scheduleCount();
                     },
                   ),
                   DropdownMenu<int?>(
@@ -225,7 +234,7 @@ class _PhrasesPageState extends State<PhrasesPage> {
                       onSelected: (id) {
                         if (id == _other) return;
                         _other = id;
-                        unawaited(_count());
+                        _scheduleCount();
                       },
                     ),
                 ],

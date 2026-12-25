@@ -589,4 +589,25 @@ void main() {
     expect(await ids('tlg0031.tlg004', 'la'), ['vulgata']);
     expect(await ids('tlg4083.tlg001'), isEmpty);
   });
+
+  test('collectionsOf maps installed packs to their named collections', () async {
+    final platoWork = (await worksOf(named('plato'))).first;
+    final aristotleWork = (await worksOf(named('aristotle'))).first;
+    final platoInfo = named('plato').entry(platoWork).info();
+    final aristotleInfo = named('aristotle').entry(aristotleWork).info();
+    final standalone = PackInfo(
+      id: 'user-note',
+      title: 'User Note',
+      language: 'grc',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'user',
+      source: 'local',
+    );
+    final map = await collectionsOf([platoInfo, aristotleInfo, standalone]);
+    expect(map[platoInfo.id]?.id, 'plato');
+    expect(map[aristotleInfo.id]?.id, 'aristotle');
+    expect(map.containsKey('user-note'), isFalse);
+    expect((await collectionOf(platoInfo))?.id, 'plato');
+    expect(await collectionOf(standalone), isNull);
+  });
 }

@@ -188,6 +188,45 @@ Future<CatalogueEntry?> findEntry(String id) async {
   return null;
 }
 
+/// Maps each installed pack in [infos] to the named [Collection] it belongs to,
+/// omitting standalone catalogue or user-imported texts.
+Future<Map<String, Collection>> collectionsOf(Iterable<PackInfo> infos) async {
+  final bySource = <String, List<Collection>>{};
+  for (final c in collections) {
+    (bySource[c.source] ??= []).add(c);
+  }
+  final out = <String, Collection>{};
+  final unresolved = <PackInfo>[];
+  for (final info in infos) {
+    final sameSource = bySource[info.source];
+    if (sameSource != null && sameSource.length == 1) {
+      out[info.id] = sameSource.single;
+    } else {
+      unresolved.add(info);
+    }
+  }
+  if (unresolved.isEmpty) return out;
+  final wanted = {for (final info in unresolved) info.id};
+  final candidates = <Collection>[];
+  final seen = <String>{};
+  for (final info in unresolved) {
+    final list = bySource[info.source] ?? collections;
+    for (final c in list) {
+      if (seen.add(c.id)) candidates.add(c);
+    }
+  }
+  for (final c in candidates) {
+    if (wanted.isEmpty) break;
+    for (final w in await worksOf(c)) {
+      if (wanted.remove(w.id)) out[w.id] = c;
+    }
+  }
+  return out;
+}
+
+/// The named [Collection] that [info] belongs to, or null for standalone texts.
+Future<Collection?> collectionOf(PackInfo info) async => (await collectionsOf([info]))[info.id];
+
 /// What there is to download of a [work] that a dictionary for words of [language]
 /// cites, `tlg0012.tlg001`: editions in this language first, then translations.
 Future<List<CatalogueEntry>> editionsOf(String work, String language) async {

@@ -52,5 +52,39 @@ void main() {
     expect(usage.readings, isEmpty);
     expect(usage.before, isEmpty);
     expect(usage.after, isEmpty);
+    expect(usage.collocationsBefore, isEmpty);
+    expect(usage.collocationsAfter, isEmpty);
+  });
+
+  test('collocations rank distinctive neighbours ahead of ubiquitous filler words', () {
+    final b = _builder();
+    // "καί" appears almost everywhere (high background frequency), whereas
+    // "ἱερόν" appears exclusively right after "δῶρα".
+    for (var i = 0; i < 4; i++) {
+      b.passage('p$i');
+      b.token('δῶρα');
+      b.token('καί');
+    }
+    for (var i = 0; i < 3; i++) {
+      b.passage('q$i');
+      b.token('δῶρα');
+      b.token('ἱερόν');
+    }
+    for (var i = 0; i < 20; i++) {
+      b.passage('bg$i');
+      b.token('καί');
+      b.token('ἄλλος');
+      b.token('καί');
+    }
+    final pack = Pack.open(b.build());
+    final usage = WordUsage(pack, 0);
+    // By raw frequency "καί" (4) beats "ἱερόν" (3).
+    expect(usage.after.first.value, 'καί');
+    // Scored against background frequency, "ἱερόν" clearly outranks "καί".
+    expect(usage.collocationsAfter, isNotEmpty);
+    expect(usage.collocationsAfter.first.value, 'ἱερόν');
+    expect(usage.collocationsAfter.first.count, 3);
+    expect(usage.collocationsAfter.first.background, 3);
+    expect(usage.collocationsAfter.first.score, greaterThan(0));
   });
 }

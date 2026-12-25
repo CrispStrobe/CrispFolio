@@ -10,3 +10,6 @@ jniLibs/
 !/packages/folio_core/test/fixtures/*.folio
 # Coverage reports from `dart test --coverage`.
 coverage/
+# Python bytecode caches.
+__pycache__/
+*.py[cod]

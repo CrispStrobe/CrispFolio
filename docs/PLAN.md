@@ -156,10 +156,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       against installed editions. Review unlabelled results, expand beyond Matthew with
       independent Latin prose and harder controls, and report coverage by mode. Keep
       possible echoes distinct from verified citations.
-    - **DID-02 · Logeion / Alpheios**. Add a named collection filter to installed-text
-      counts, score collocations against background frequency and distinguish parser
-      suggestions (item 21) from analyses already recorded in the edition. Check the
-      dictionary columns on real tablets and profile large Hebrew and Greek libraries.
+    - **DID-02 · Logeion / Alpheios**. Named collection filter for installed-text counts
+      (`collectionsOf`) and background-frequency collocation scoring (`WordUsage.collocationsBefore`
+      / `collocationsAfter` with Frequency/Distinctiveness toggle) are done. Still open:
+      distinguish parser suggestions (item 21) from analyses already recorded in the edition, check
+      the dictionary columns on real tablets and profile large Hebrew and Greek libraries.
     - **DID-03 · Sefaria / Scaife / Perseus**. Open a cited range alongside commentary and
       translations. Round-trip edition, start and end through a shareable link. Exercise
       Hebrew RTL, mismatched verse numbering and missing editions without silent substitution.

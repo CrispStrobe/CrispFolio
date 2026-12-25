@@ -164,9 +164,7 @@ class _ReaderState extends State<_Reader> {
   void _syncRouteUrl() {
     final controller = _controller!;
     final ref = _pack.refs[controller.current.value];
-    final compared = _view == ReadingView.text
-        ? const <String>[]
-        : [for (final p in controller.compared) p.info.id];
+    final compared = [for (final p in controller.comparedIn(_view)) p.info.id];
     unawaited(
       SystemNavigator.routeInformationUpdated(
         uri: Uri.parse(readerRouteName(_info.id, compared: compared, ref: ref)),
@@ -585,10 +583,7 @@ class _ReaderState extends State<_Reader> {
     );
     final compared = controller.comparedIn(view);
     void openStatistics() => unawaited(
-      Navigator.push(
-        context,
-        MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack)),
-      ),
+      Navigator.push(context, MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
     );
     void openCitations() => unawaited(
       Navigator.push(
@@ -602,11 +597,8 @@ class _ReaderState extends State<_Reader> {
       Navigator.push(
         context,
         MaterialPageRoute<void>(
-          builder: (_) => CollationPage(
-            pack: _pack,
-            initialWitnessId: beside?.info.id,
-            onJump: _jump,
-          ),
+          builder: (_) =>
+              CollationPage(pack: _pack, initialWitnessId: beside?.info.id, onJump: _jump),
         ),
       ),
     );
