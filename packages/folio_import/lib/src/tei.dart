@@ -61,6 +61,7 @@ ImportResult importTei(
   PackInfo info, {
   Map<String, String> entities = const {},
   bool cited = false,
+  bool lines = false,
   bool paragraphs = false,
   Set<String> starts = const {},
   void Function(XmlElement text)? prepare,
@@ -78,6 +79,7 @@ ImportResult importTei(
       if (!t.ancestorElements.any((a) => a.localName == 'text')) t,
   ];
   if (outer.isEmpty) throw const FormatException('No <text> element: not a TEI document');
+  final (:surfaces, :zones) = _parseFacsimile(document);
   for (final text in outer) {
     prepare?.call(text);
     _joinWords(text, info.language);
@@ -85,11 +87,88 @@ ImportResult importTei(
       result,
       outer.length > 1 ? text.getAttribute('n') : null,
       cited: cited,
+      lines: lines,
       paragraphs: paragraphs,
       starts: starts,
+      surfaces: surfaces,
+      zones: zones,
     ).run(text);
   }
+  _attachEditionLayer(result.pack);
   return result;
+}
+
+/// Populates [editionLayer] from TEI `<choice>` regularisations, corrections,
+/// and expansions while keeping the primary `text` layer strictly diplomatic.
+void _attachEditionLayer(PackBuilder pack) {
+  final overrides = <int, String>{};
+  for (final a in pack.annotations) {
+    if (a.type != 'alternative' || a.end <= a.start) continue;
+    final kind = a.data['kind'];
+    if (!const {'reg', 'corr', 'expan'}.contains(kind)) continue;
+    final norm = (a.data['text'] ?? '').trim();
+    if (norm.isEmpty) continue;
+    final spanCount = a.end - a.start;
+    if (spanCount == 1) {
+      overrides[a.start] = norm;
+    } else {
+      final words = [for (final m in wordPattern.allMatches(norm)) m[0]!];
+      if (words.length == spanCount) {
+        for (var i = 0; i < spanCount; i++) {
+          overrides[a.start + i] = words[i];
+        }
+      }
+    }
+  }
+  if (overrides.isEmpty) return;
+  final diplomatic = pack.words;
+  pack.layer(editionLayer, [
+    for (var t = 0; t < pack.tokenCount; t++) overrides[t] ?? diplomatic[t],
+  ]);
+}
+
+typedef _TeiSurface = ({String id, String n, String image, String? width, String? height});
+typedef _TeiZone = ({String id, String surfaceId, String bbox});
+
+({Map<String, _TeiSurface> surfaces, Map<String, _TeiZone> zones}) _parseFacsimile(
+  XmlDocument document,
+) {
+  final surfaces = <String, _TeiSurface>{};
+  final zones = <String, _TeiZone>{};
+  for (final fac in document.descendantElements.where((e) => e.localName == 'facsimile')) {
+    for (final s in fac.descendantElements.where((e) => e.localName == 'surface')) {
+      final sid = (s.getAttribute('xml:id') ?? s.getAttribute('id') ?? '').trim();
+      final n = (s.getAttribute('n') ?? '').trim();
+      final graphic = s.childElements.where((c) => c.localName == 'graphic').firstOrNull;
+      final image = (graphic?.getAttribute('url') ?? '').trim();
+      final lrx = int.tryParse(s.getAttribute('lrx') ?? '');
+      final lry = int.tryParse(s.getAttribute('lry') ?? '');
+      final ulx = int.tryParse(s.getAttribute('ulx') ?? '') ?? 0;
+      final uly = int.tryParse(s.getAttribute('uly') ?? '') ?? 0;
+      final width = lrx != null && lrx > ulx ? '${lrx - ulx}' : null;
+      final height = lry != null && lry > uly ? '${lry - uly}' : null;
+      if (sid.isNotEmpty) {
+        surfaces[sid] = (id: sid, n: n, image: image, width: width, height: height);
+      }
+      for (final z in s.descendantElements.where((e) => e.localName == 'zone')) {
+        final zid = (z.getAttribute('xml:id') ?? z.getAttribute('id') ?? '').trim();
+        final zx1 = int.tryParse(z.getAttribute('ulx') ?? '');
+        final zy1 = int.tryParse(z.getAttribute('uly') ?? '');
+        final zx2 = int.tryParse(z.getAttribute('lrx') ?? '');
+        final zy2 = int.tryParse(z.getAttribute('lry') ?? '');
+        if (zid.isNotEmpty &&
+            zx1 != null &&
+            zy1 != null &&
+            zx2 != null &&
+            zy2 != null &&
+            zx2 > zx1 &&
+            zy2 > zy1) {
+          zones[zid] = (id: zid, surfaceId: sid, bbox: '$zx1,$zy1,${zx2 - zx1},${zy2 - zy1}');
+        }
+      }
+    }
+  }
+  return (surfaces: surfaces, zones: zones);
 }
 
 /// Joins the words that end in a hyphen before the end of a line, a column or a page.
@@ -191,13 +270,16 @@ ImportResult importEpidoc(Iterable<TeiDocument> documents, PackInfo info) {
         )
         .firstOrNull;
     final pack = result.pack, from = pack.tokenCount;
-    if (edition != null) _TeiWalker(result, d.ref, cited: true, lines: true).whole(edition);
+    if (edition != null) {
+      _TeiWalker(result, d.ref.isEmpty ? null : d.ref, cited: true, lines: true).whole(edition);
+    }
     if (pack.tokenCount == from) {
       result.warn('document without legible words');
     } else if (d.heading.isNotEmpty) {
       pack.annotations.add(Annotation('head', from, from, {'text': d.heading}));
     }
   }
+  _attachEditionLayer(result.pack);
   return result;
 }
 
@@ -239,6 +321,8 @@ class _TeiWalker {
     this.lines = false,
     this.paragraphs = false,
     this.starts = const {},
+    this.surfaces = const {},
+    this.zones = const {},
   }) : _path = [?root];
 
   /// The tables of contents so far, for each place that has some.
@@ -252,6 +336,10 @@ class _TeiWalker {
 
   /// The units of milestones that begin a passage.
   final Set<String> starts;
+
+  /// Parsed `<facsimile>` surfaces and zones keyed by `xml:id`.
+  final Map<String, _TeiSurface> surfaces;
+  final Map<String, _TeiZone> zones;
 
   /// The passages that milestones began.
   final _started = <String>{};
@@ -273,6 +361,13 @@ class _TeiWalker {
   /// The reference of the numbered part whose paragraphs are one passage.
   String? _part;
   bool _space = true, _join = false;
+
+  String? _facsId(String? facs) {
+    if (facs == null) return null;
+    final trimmed = facs.trim();
+    if (trimmed.isEmpty) return null;
+    return trimmed.startsWith('#') ? trimmed.substring(1) : trimmed;
+  }
 
   void run(XmlElement text) {
     _children(text);
@@ -327,7 +422,13 @@ class _TeiWalker {
       }
       _flush();
       _ref = _reference(name, n);
+      final unitStart = _text.length;
+      final unitFacs = e.getAttribute('facs');
+      final unitZone = zones[_facsId(unitFacs)];
       _children(e);
+      if (unitZone != null && _text.length > unitStart) {
+        _mark('line', unitStart, {'id': unitZone.id, 'facs': ?unitFacs, 'bbox': unitZone.bbox});
+      }
       // A passage that began at a mark goes on in the next paragraph.
       return _part == null ? _flush() : _write(' ');
     }
@@ -341,7 +442,20 @@ class _TeiWalker {
       case 'gap':
         _mark('gap', _text.length, _attributes(e));
       case 'pb':
-        _mark('page', _text.length, {'n': n ?? '', 'facs': ?e.getAttribute('facs')});
+        final facs = e.getAttribute('facs');
+        final surface = surfaces[_facsId(facs)];
+        final resolvedImage = surface != null && surface.image.isNotEmpty
+            ? surface.image
+            : (facs != null && (facs.startsWith('https://') || facs.startsWith('http://'))
+                  ? facs
+                  : null);
+        _mark('page', _text.length, {
+          'n': n ?? surface?.n ?? '',
+          'facs': ?facs,
+          'image': ?resolvedImage,
+          'width': ?surface?.width,
+          'height': ?surface?.height,
+        });
         _break(e);
       case 'lb' || 'cb' || 'gb' || 'milestone':
         final unit = e.getAttribute('unit');
@@ -349,14 +463,29 @@ class _TeiWalker {
         if (name == 'milestone') {
           _mark('milestone', _text.length, {'unit': unit ?? '', 'n': n ?? ''});
         }
+        if (name == 'cb') {
+          final facs = e.getAttribute('facs');
+          if (n != null || facs != null) {
+            _mark('column', _text.length, {'n': n ?? '', 'facs': ?facs});
+          }
+        }
+        if (name == 'lb') {
+          final facs = e.getAttribute('facs');
+          final zone = zones[_facsId(facs)];
+          if (zone != null) {
+            _mark('line', _text.length, {'id': zone.id, 'facs': ?facs, 'bbox': zone.bbox, 'n': ?n});
+          }
+        }
         if (lines && name == 'lb' && n != null) {
+          final prefix = _path.isNotEmpty ? _path : [?_ref];
           _mark('milestone', _text.length, {
             'unit': 'line',
-            'n': [..._path, n].join('.'),
+            'n': [...prefix, n].join('.'),
+            if (e.getAttribute('break') == 'no') 'break': 'no',
           });
         }
         _break(e);
-      case 'ex' when lines:
+      case 'ex':
         final start = _text.length;
         _children(e);
         _mark('supplied', start, const {'reason': 'abbreviation'});
@@ -429,7 +558,8 @@ class _TeiWalker {
     _flush();
     // A division named by a CTS address repeats the work, not a level.
     final named = n != null && !n.startsWith('urn:');
-    final numbered = named || (name.startsWith('div') && n == null && !cited);
+    final isEditionDiv = name == 'div' && e.getAttribute('type') == 'edition';
+    final numbered = named || (name.startsWith('div') && n == null && !cited && !isEditionDiv);
     if (cited && n == null && const {'toc', 'MSS'}.contains(e.getAttribute('subtype'))) {
       // Its chapters have the numbers of those in the text.
       final place = _path.join('.');
@@ -477,7 +607,18 @@ class _TeiWalker {
     final start = _text.length;
     switch (name) {
       case 'note':
-        _mark('note', start, {'n': ?n, 'text': _plain(e), 'by': ?e.getAttribute('resp')});
+        final facs = e.getAttribute('facs');
+        final zone = zones[_facsId(facs)];
+        _mark('note', start, {
+          'n': ?n,
+          'text': _plain(e),
+          'by': ?e.getAttribute('resp'),
+          'place': ?e.getAttribute('place'),
+          'hand': ?e.getAttribute('hand'),
+          'kind': ?e.getAttribute('type'),
+          'facs': ?facs,
+          'bbox': ?zone?.bbox,
+        });
       case 'del' || 'surplus':
         _mark('deleted', start, {'text': _plain(e), ..._attributes(e)});
       case 'app':
@@ -505,7 +646,12 @@ class _TeiWalker {
         _children(shown);
         for (final o in options) {
           if (!identical(o, shown)) {
-            _mark('alternative', start, {'kind': o.localName, 'text': _plain(o)});
+            _mark('alternative', start, {
+              'kind': o.localName,
+              'text': _plain(o),
+              'resp': ?o.getAttribute('resp'),
+              'cert': ?o.getAttribute('cert'),
+            });
           }
         }
     }
@@ -601,28 +747,61 @@ class _TeiWalker {
       _ref = null;
     }
     final ref = _ref;
-    // Page breaks between passages wait for the next one.
-    if (ref != null && (text.isNotEmpty || _marks.any((m) => m.type != 'page'))) {
+    // Page and column breaks between passages wait for the next one.
+    if (ref != null &&
+        (text.isNotEmpty || _marks.any((m) => m.type != 'page' && m.type != 'column'))) {
       final pack = _result.pack;
-      final at = addPassage(
-        pack,
-        ref,
-        text,
-        // A word can end in the space that trimming took away.
-        fixed: [
-          for (final f in _fixed)
-            if (f.start < text.length)
-              (start: f.start, end: f.end.clamp(0, text.length), layers: f.layers),
-        ],
-        marks: [
-          for (final m in _marks) ...[m.start, m.end],
-        ],
-      );
-      for (var i = 0; i < _marks.length; i++) {
-        final m = _marks[i];
-        final start = at[2 * i];
-        final end = at[2 * i + 1];
-        pack.annotations.add(Annotation(m.type, start, end < start ? start : end, m.data));
+      final fixed = [
+        for (final f in _fixed)
+          if (f.start < text.length)
+            (start: f.start, end: f.end.clamp(0, text.length), layers: f.layers),
+      ];
+      final first = pack.tokenCount;
+      final spans = tokenSpans(text, fixed: fixed);
+      addPassage(pack, ref, text, fixed: fixed);
+      for (final m in _marks) {
+        if (m.end > m.start) {
+          var firstIdx = -1, lastIdx = -1;
+          for (var i = 0; i < spans.length; i++) {
+            if (spans[i].end > m.start && spans[i].start < m.end) {
+              if (firstIdx < 0) firstIdx = i;
+              lastIdx = i;
+            }
+          }
+          if (firstIdx >= 0) {
+            final baseStart = spans[firstIdx].start;
+            final baseEnd = spans[lastIdx].end;
+            final relFrom = (m.start - baseStart).clamp(0, baseEnd - baseStart);
+            final relTo = (m.end - baseStart).clamp(relFrom, baseEnd - baseStart);
+            final data = relFrom > 0 || relTo < baseEnd - baseStart
+                ? {...m.data, 'from': '$relFrom', 'to': '$relTo'}
+                : m.data;
+            pack.annotations.add(Annotation(m.type, first + firstIdx, first + lastIdx + 1, data));
+          } else {
+            final pos = first + spans.where((s) => s.end <= m.start).length;
+            pack.annotations.add(Annotation(m.type, pos, pos, m.data));
+          }
+        } else {
+          int? insideIdx;
+          for (var i = 0; i < spans.length; i++) {
+            if (spans[i].start < m.start && m.start < spans[i].end) {
+              insideIdx = i;
+              break;
+            }
+          }
+          if (insideIdx != null) {
+            final rel = m.start - spans[insideIdx].start;
+            pack.annotations.add(
+              Annotation(m.type, first + insideIdx, first + insideIdx, {...m.data, 'at': '$rel'}),
+            );
+          } else {
+            final pos = first + spans.where((s) => s.end <= m.start).length;
+            final atStart =
+                m.type == 'gap' && spans.isNotEmpty && pos == first && m.start <= spans.first.start;
+            final data = atStart ? {...m.data, 'at': '0'} : m.data;
+            pack.annotations.add(Annotation(m.type, pos, pos, data));
+          }
+        }
       }
       _marks.clear();
     } else {

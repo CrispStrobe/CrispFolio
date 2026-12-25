@@ -4,6 +4,36 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **DID-05 · Latin hexameter scansion layer (`scansion.dart`)**: added `parseManualHexameter`,
+  `scanLatinHexameter`, `attachScansionLayer`, and `scansionOf` storing quantities, elisions,
+  feet, caesurae, and explicit unresolved diagnostics as a separate non-destructive `scansion`
+  layer (keeping base text untouched and explicitly refusing automatic Greek scansion until
+  evaluated separately). Verified against Vergil *Aeneid* 1.1 & 1.3 in `scansion_test.dart`.
+- **Diplomatic manuscript TEI round-trip & OCR quality benchmarks (`MED-09`, `MED-11`)**: extended
+  `importTei` to parse `<facsimile>` surfaces/zones onto `page`/`line`/`note` annotations, preserve
+  `<cb>` columns, marginalia `place`/`hand`/`bbox`, and `<choice>` `resp`/`cert`; added
+  `exportManuscriptTei` and the `'tei-ms'` export format (with DE/FR translations) preserving
+  `<facsimile>`, `<pb>`/`<cb>`, marginalia, `<choice><abbr>/<expan>`, `<orig>/<reg>`, and
+  `<sic>/<corr>` proofread corrections; added `OcrQualityReport` (`ocr_quality.dart`) benchmarking
+  diplomatic vs expanded CER/WER per source and material category with fail-closed held-out and
+  model-licence checks.
+- **DID-04 · Papyri.info EpiDoc TEI round-trip and diplomatic/normalised reader views**:
+  Added openly licensed `P.Oxy. I 119` EpiDoc XML fixture (CC BY 3.0) and upgraded TEI/EpiDoc
+  import (`tokenSpans`, `importTei(..., lines: true)`, `importEpidoc`) and TEI export
+  (`exportText(..., 'tei')`) to round-trip line numbers (`<lb n="..."/>`, including mid-word
+  `break="no"`), gaps (`<gap .../>`), full- and sub-word uncertain letters (`<unclear>`),
+  supplied text (`<supplied>` / `<ex>`), deletions, notes, and `<choice>` alternatives
+  byte-for-byte cleanly. `importTei` / `importEpidoc` now populate `editionLayer` from `<choice>`
+  regularisations/corrections/expansions while leaving `text` strictly diplomatic, and
+  `PassageText` + `_ViewBar` render Leiden signs (line numbers, `[...]`/`[…]` gaps, combining
+  underdots `\u0323`, `[...]` supplied brackets, `(...)` abbreviations) in diplomatic view so
+  readers can switch diplomatic and normalised views without losing the source. Verified in
+  `epidoc_roundtrip_test.dart` and `app/test/epidoc_view_test.dart`.
+- **Single-job GitHub Pages deployment (`pages.yml`, `release.yml`, `tool/deploy_web.sh`)**: replaced
+  GitHub's multi-job legacy `pages-build-deployment` (which cancelled in-flight deploys whenever
+  `gh-pages` received a new push while waiting in the shared runner queue) with a single-job
+  `.github/workflows/pages.yml` using `cancel-in-progress: false` and direct Pages deployment inside
+  `release.yml`.
 - **DID-03 · Cited ranges, shareable links, commentary, RTL, and missing-edition checks**:
   `ReadRoute`, `readerRouteName`, and `parseFolioRoute` round-trip `(edition, compared, start, end)`
   through shareable `/read/<ids>/<start>-<end>` links (with `?to=` fallback when refs contain hyphens).

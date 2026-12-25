@@ -66,6 +66,7 @@ const germanMessages = {
   'Translation memory (TMX)': 'Übersetzungsspeicher (TMX)',
   'TEI XML, also dictionaries': 'TEI-XML, auch Wörterbücher',
   'TEI XML (dictionaries: TEI Lex-0)': 'TEI-XML (Wörterbücher: TEI Lex-0)',
+  'TEI XML (diplomatic manuscript)': 'TEI-XML (diplomatische Handschrift)',
   'ALTO XML (OCR/HTR)': 'ALTO-XML (OCR/HTR)',
   'PAGE XML (HTR)': 'PAGE-XML (HTR)',
   'Dictionary (StarDict)': 'Wörterbuch (StarDict)',

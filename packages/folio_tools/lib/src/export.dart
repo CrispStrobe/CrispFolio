@@ -23,6 +23,7 @@ const exportFormats = {
   'jsonl': ('JSON lines', 'jsonl'),
   'tmx': ('Translation memory (TMX)', 'tmx'),
   'tei': ('TEI XML (dictionaries: TEI Lex-0)', 'xml'),
+  'tei-ms': ('TEI XML (diplomatic manuscript)', 'xml'),
 };
 
 /// A stretch of text, and the note that stands after it.
@@ -185,7 +186,21 @@ Uint8List exportText(
     'csv' => utf8.encode('\uFEFF${_csv(texts, rows)}'),
     'jsonl' => utf8.encode(_jsonl(texts, rows)),
     'tmx' => utf8.encode(_tmx(texts, rows, credits)),
-    'tei' => utf8.encode(_tei(texts, rows, credits)),
+    'tei' => utf8.encode(
+      _tei(
+        texts,
+        rows,
+        credits,
+        passages: [
+          for (final p in passages ?? Iterable<int>.generate(pack.passageCount))
+            if (pack.end(p) > pack.start(p) || pack.lead(p).trim().isNotEmpty) p,
+        ],
+        marks: marks,
+        caseEndings: caseEndings,
+        edition: useEdition,
+      ),
+    ),
+    'tei-ms' => utf8.encode(exportManuscriptTei(pack, passages: passages)),
     _ => throw UserError('Unknown format "$format". There are ${exportFormats.keys.join(', ')}'),
   };
 }

@@ -1,0 +1,755 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'pack.dart';
+
+/// Annotation type for non-destructive metrical scansion layers (`DID-05`).
+const scansionAnnotationType = 'scansion';
+
+/// Metrical quantity of a syllable.
+enum SyllableQuantity {
+  long('—'),
+  short('◡'),
+  anceps('×'),
+  elided('‿'),
+  unknown('?');
+
+  const SyllableQuantity(this.symbol);
+
+  final String symbol;
+}
+
+/// Classical dactylic hexameter foot classification.
+enum FootKind { dactyl, spondee, trochee, unresolved }
+
+/// Provenance of a scansion record (`DID-05`: keep manual annotations distinct
+/// from automatic suggestions).
+enum ScanProvenance { manual, automatic }
+
+/// One scanned syllable linked to its source word index.
+class SyllableScan {
+  const SyllableScan({
+    required this.text,
+    required this.wordIndex,
+    required this.quantity,
+    this.byPosition = false,
+    this.elided = false,
+  });
+
+  final String text;
+  final int wordIndex;
+  final SyllableQuantity quantity;
+  final bool byPosition;
+  final bool elided;
+
+  Map<String, Object?> toJson() => {
+    'text': text,
+    'wordIndex': wordIndex,
+    'quantity': quantity.name,
+    if (byPosition) 'byPosition': true,
+    if (elided) 'elided': true,
+  };
+
+  static SyllableScan fromJson(Map<String, Object?> j) {
+    final qName = j['quantity'] as String? ?? 'unknown';
+    return SyllableScan(
+      text: j['text'] as String? ?? '',
+      wordIndex: j['wordIndex'] as int? ?? 0,
+      quantity: SyllableQuantity.values.firstWhere(
+        (q) => q.name == qName,
+        orElse: () => SyllableQuantity.unknown,
+      ),
+      byPosition: j['byPosition'] as bool? ?? false,
+      elided: j['elided'] as bool? ?? false,
+    );
+  }
+}
+
+/// One elision (synaloepha) across two adjacent words in a verse line.
+class ElisionMark {
+  const ElisionMark({
+    required this.fromWord,
+    required this.toWord,
+    required this.elidedText,
+    required this.followingText,
+  });
+
+  final int fromWord;
+  final int toWord;
+  final String elidedText;
+  final String followingText;
+
+  Map<String, Object?> toJson() => {
+    'fromWord': fromWord,
+    'toWord': toWord,
+    'elidedText': elidedText,
+    'followingText': followingText,
+  };
+
+  static ElisionMark fromJson(Map<String, Object?> j) => ElisionMark(
+    fromWord: j['fromWord'] as int? ?? 0,
+    toWord: j['toWord'] as int? ?? 0,
+    elidedText: j['elidedText'] as String? ?? '',
+    followingText: j['followingText'] as String? ?? '',
+  );
+}
+
+/// One foot (1..6) of a hexameter line.
+class MetricalFoot {
+  const MetricalFoot({required this.number, required this.kind, required this.syllables});
+
+  final int number;
+  final FootKind kind;
+  final List<SyllableScan> syllables;
+
+  /// Compact quantity signature such as `—◡◡` or `——`.
+  String get pattern => [
+    for (final s in syllables)
+      if (!s.elided) s.quantity.symbol,
+  ].join();
+
+  Map<String, Object?> toJson() => {
+    'number': number,
+    'kind': kind.name,
+    'pattern': pattern,
+    'syllables': [for (final s in syllables) s.toJson()],
+  };
+
+  static MetricalFoot fromJson(Map<String, Object?> j) {
+    final kName = j['kind'] as String? ?? 'unresolved';
+    return MetricalFoot(
+      number: j['number'] as int? ?? 0,
+      kind: FootKind.values.firstWhere((k) => k.name == kName, orElse: () => FootKind.unresolved),
+      syllables: [
+        for (final item in j['syllables'] as List<Object?>? ?? const [])
+          if (item is Map<String, Object?>) SyllableScan.fromJson(item),
+      ],
+    );
+  }
+}
+
+/// Complete scansion of a single verse line (`DID-05`).
+///
+/// Unresolved lines are represented explicitly (`resolved == false`, non-empty
+/// [unresolvedReason]) rather than forcing an invalid foot division.
+class HexameterLineScan {
+  const HexameterLineScan({
+    required this.ref,
+    required this.sourceText,
+    required this.language,
+    required this.provenance,
+    required this.syllables,
+    required this.feet,
+    required this.elisions,
+    required this.resolved,
+    this.caesuraFoot,
+    this.unresolvedReason = '',
+  });
+
+  final String ref;
+  final String sourceText;
+  final String language;
+  final ScanProvenance provenance;
+  final List<SyllableScan> syllables;
+  final List<MetricalFoot> feet;
+  final List<ElisionMark> elisions;
+  final bool resolved;
+  final int? caesuraFoot;
+  final String unresolvedReason;
+
+  /// Foot-separated quantity string such as `—◡◡ | —◡◡ | —— | —— | —◡◡ | —×`.
+  String get formattedPattern => resolved
+      ? [for (final f in feet) f.pattern].join(' | ')
+      : [for (final s in syllables) s.quantity.symbol].join();
+
+  /// Compact 4-letter scheme of feet 1–4 (`D`/`S`, e.g. `DSDS`).
+  String get firstFourScheme => resolved && feet.length >= 4
+      ? [
+          for (var i = 0; i < 4; i++)
+            switch (feet[i].kind) {
+              FootKind.dactyl => 'D',
+              FootKind.spondee => 'S',
+              _ => '?',
+            },
+        ].join()
+      : '';
+
+  Map<String, Object?> toJson() => {
+    'ref': ref,
+    'sourceText': sourceText,
+    'language': language,
+    'provenance': provenance.name,
+    'resolved': resolved,
+    'pattern': formattedPattern,
+    if (firstFourScheme.isNotEmpty) 'scheme': firstFourScheme,
+    'caesuraFoot': ?caesuraFoot,
+    if (unresolvedReason.isNotEmpty) 'unresolvedReason': unresolvedReason,
+    'elisions': [for (final e in elisions) e.toJson()],
+    'feet': [for (final f in feet) f.toJson()],
+    'syllables': [for (final s in syllables) s.toJson()],
+  };
+
+  static HexameterLineScan fromJson(Map<String, Object?> j) {
+    final pName = j['provenance'] as String? ?? 'manual';
+    return HexameterLineScan(
+      ref: j['ref'] as String? ?? '',
+      sourceText: j['sourceText'] as String? ?? '',
+      language: j['language'] as String? ?? 'la',
+      provenance: ScanProvenance.values.firstWhere(
+        (p) => p.name == pName,
+        orElse: () => ScanProvenance.manual,
+      ),
+      resolved: j['resolved'] as bool? ?? false,
+      caesuraFoot: j['caesuraFoot'] as int?,
+      unresolvedReason: j['unresolvedReason'] as String? ?? '',
+      elisions: [
+        for (final item in j['elisions'] as List<Object?>? ?? const [])
+          if (item is Map<String, Object?>) ElisionMark.fromJson(item),
+      ],
+      feet: [
+        for (final item in j['feet'] as List<Object?>? ?? const [])
+          if (item is Map<String, Object?>) MetricalFoot.fromJson(item),
+      ],
+      syllables: [
+        for (final item in j['syllables'] as List<Object?>? ?? const [])
+          if (item is Map<String, Object?>) SyllableScan.fromJson(item),
+      ],
+    );
+  }
+}
+
+final _greekScriptRe = RegExp(r'[\u0370-\u03FF\u1F00-\u1FFF]');
+final _wordSplitRe = RegExp(r"[\p{L}\u0300-\u036F]+", unicode: true);
+
+/// Parses a manually annotated Latin hexameter line (`DID-05`).
+///
+/// Accepts compact quantity notation separated by `|` for feet and optional
+/// `//` or `‖` for the principal caesura:
+/// - `-`, `—`, `¯`: long syllable
+/// - `u`, `◡`, `˘`: short syllable
+/// - `x`, `×`: anceps (final syllable of foot 6)
+/// - `‿`: elided syllable (does not count toward foot length)
+HexameterLineScan parseManualHexameter({
+  required String ref,
+  required String sourceText,
+  required String annotation,
+  List<ElisionMark> elisions = const [],
+  String language = 'la',
+}) {
+  final rawFeet = annotation.split('|').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
+  final feet = <MetricalFoot>[];
+  final allSyllables = <SyllableScan>[];
+  int? caesuraFoot;
+  var valid = rawFeet.length == 6;
+  var reason = rawFeet.length == 6 ? '' : 'Expected 6 hexameter feet, found ${rawFeet.length}';
+
+  for (var i = 0; i < rawFeet.length; i++) {
+    final chunk = rawFeet[i];
+    if (chunk.contains('//') || chunk.contains('‖')) {
+      caesuraFoot ??= i + 1;
+    }
+    final cleaned = chunk.replaceAll('//', '').replaceAll('‖', '').replaceAll(RegExp(r'\s+'), '');
+    final footSyllables = <SyllableScan>[];
+    for (final rune in cleaned.runes) {
+      final ch = String.fromCharCode(rune);
+      final q = switch (ch) {
+        '-' || '—' || '¯' => SyllableQuantity.long,
+        'u' || '◡' || '˘' => SyllableQuantity.short,
+        'x' || '×' => SyllableQuantity.anceps,
+        '‿' => SyllableQuantity.elided,
+        _ => SyllableQuantity.unknown,
+      };
+      if (q == SyllableQuantity.unknown) {
+        valid = false;
+        reason = 'Unrecognised metrical symbol "$ch" in foot ${i + 1}';
+      }
+      final s = SyllableScan(
+        text: ch,
+        wordIndex: i,
+        quantity: q,
+        elided: q == SyllableQuantity.elided,
+      );
+      footSyllables.add(s);
+      allSyllables.add(s);
+    }
+    final nonElided = [
+      for (final s in footSyllables)
+        if (!s.elided) s.quantity,
+    ];
+    final kind = _classifyFoot(nonElided, footNumber: i + 1);
+    if (kind == FootKind.unresolved) {
+      valid = false;
+      if (reason.isEmpty) {
+        reason =
+            'Foot ${i + 1} has invalid hexameter quantities (${nonElided.map((q) => q.symbol).join()})';
+      }
+    }
+    feet.add(MetricalFoot(number: i + 1, kind: kind, syllables: List.unmodifiable(footSyllables)));
+  }
+
+  return HexameterLineScan(
+    ref: ref,
+    sourceText: sourceText,
+    language: language,
+    provenance: ScanProvenance.manual,
+    syllables: List.unmodifiable(allSyllables),
+    feet: List.unmodifiable(feet),
+    elisions: List.unmodifiable(elisions),
+    resolved: valid,
+    caesuraFoot: caesuraFoot,
+    unresolvedReason: valid ? '' : reason,
+  );
+}
+
+FootKind _classifyFoot(List<SyllableQuantity> qs, {required int footNumber}) {
+  if (footNumber < 6) {
+    if (qs.length == 3 &&
+        qs[0] == SyllableQuantity.long &&
+        qs[1] == SyllableQuantity.short &&
+        qs[2] == SyllableQuantity.short) {
+      return FootKind.dactyl;
+    }
+    if (qs.length == 2 && qs[0] == SyllableQuantity.long && qs[1] == SyllableQuantity.long) {
+      return FootKind.spondee;
+    }
+    return FootKind.unresolved;
+  }
+  // Foot 6: long + anceps/long/short.
+  if (qs.length == 2 && qs[0] == SyllableQuantity.long) {
+    return switch (qs[1]) {
+      SyllableQuantity.long => FootKind.spondee,
+      SyllableQuantity.short => FootKind.trochee,
+      SyllableQuantity.anceps => FootKind.spondee,
+      _ => FootKind.unresolved,
+    };
+  }
+  return FootKind.unresolved;
+}
+
+const _longVowels = {'ā', 'ē', 'ī', 'ō', 'ū', 'ȳ', 'Ā', 'Ē', 'Ī', 'Ō', 'Ū', 'Ȳ'};
+const _shortVowels = {'ă', 'ĕ', 'ĭ', 'ŏ', 'ŭ', 'Ă', 'Ĕ', 'Ĭ', 'Ŏ', 'Ŭ'};
+const _plainVowels = {'a', 'e', 'i', 'o', 'u', 'y', 'A', 'E', 'I', 'O', 'U', 'Y'};
+const _diphthongs = {'ae', 'oe', 'au', 'eu'};
+const _mutes = {'p', 't', 'c', 'b', 'd', 'g', 'f'};
+const _liquids = {'l', 'r'};
+
+bool _isVowelChar(String c) =>
+    _plainVowels.contains(c) || _longVowels.contains(c) || _shortVowels.contains(c);
+
+String _stripMacron(String c) => switch (c.toLowerCase()) {
+  'ā' || 'ă' => 'a',
+  'ē' || 'ĕ' => 'e',
+  'ī' || 'ĭ' => 'i',
+  'ō' || 'ŏ' => 'o',
+  'ū' || 'ŭ' => 'u',
+  'ȳ' => 'y',
+  final other => other,
+};
+
+class _RawSyllable {
+  _RawSyllable({
+    required this.text,
+    required this.wordIndex,
+    required this.fixedLong,
+    required this.fixedShort,
+  });
+
+  final String text;
+  final int wordIndex;
+  bool fixedLong;
+  bool fixedShort;
+  bool byPosition = false;
+  bool elided = false;
+}
+
+/// Automatically scans a Latin dactylic hexameter line (`DID-05`).
+///
+/// Respects explicit macrons (`ā ē ī ō ū`), diphthongs (`ae oe au eu`),
+/// length by position (with *muta cum liquida* left flexible), and vowel /
+/// `-m` elision before initial vowels or `h-`. Refuses Greek input explicitly
+/// (`DID-05`: Greek must be evaluated separately before automatic suggestions).
+HexameterLineScan scanLatinHexameter(String line, {String ref = '', String language = 'la'}) {
+  if (language.toLowerCase().startsWith('gr') ||
+      language.toLowerCase().startsWith('el') ||
+      _greekScriptRe.hasMatch(line)) {
+    throw FormatException(
+      'Automatic scansion is Latin-only (DID-05); evaluate Greek separately before enabling automatic suggestions',
+    );
+  }
+
+  final words = [for (final m in _wordSplitRe.allMatches(line)) m[0]!];
+  if (words.isEmpty) {
+    return HexameterLineScan(
+      ref: ref,
+      sourceText: line,
+      language: language,
+      provenance: ScanProvenance.automatic,
+      syllables: const [],
+      feet: const [],
+      elisions: const [],
+      resolved: false,
+      unresolvedReason: 'No Latin words in line',
+    );
+  }
+
+  final raw = <_RawSyllable>[];
+  final elisions = <ElisionMark>[];
+
+  // Segment each word into vowel nuclei and track trailing/leading consonants.
+  final wordSyllableRanges = <({int start, int end, String word})>[];
+  for (var wIdx = 0; wIdx < words.length; wIdx++) {
+    final w = words[wIdx];
+    final chars = w.split('');
+    final startIdx = raw.length;
+    var i = 0;
+    while (i < chars.length) {
+      final ch = chars[i];
+      // Treat consonantal 'u' after 'q' (and 'gu'/'su' before vowel) as consonant.
+      if (!_isVowelChar(ch)) {
+        i++;
+        continue;
+      }
+      final prev = i > 0 ? _stripMacron(chars[i - 1]) : '';
+      final curr = _stripMacron(ch);
+      final next = i + 1 < chars.length ? _stripMacron(chars[i + 1]) : '';
+      if (curr == 'u' && prev == 'q' && next.isNotEmpty && _isVowelChar(chars[i + 1])) {
+        i++;
+        continue;
+      }
+      // Word-initial or intervocalic consonantal i before vowel (e.g. iactatus, Troiae, maior).
+      final prevIsVowel = i > 0 && _isVowelChar(chars[i - 1]);
+      if (curr == 'i' &&
+          (i == 0 || prevIsVowel) &&
+          next.isNotEmpty &&
+          _isVowelChar(chars[i + 1]) &&
+          !_longVowels.contains(ch)) {
+        i++;
+        continue;
+      }
+      var nucleus = ch;
+      var fixedLong = _longVowels.contains(ch);
+      var fixedShort = _shortVowels.contains(ch);
+      var endPos = i + 1;
+      if (!fixedLong && !fixedShort && i + 1 < chars.length) {
+        final pair = '$curr$next';
+        if (_diphthongs.contains(pair) &&
+            !_longVowels.contains(chars[i + 1]) &&
+            !_shortVowels.contains(chars[i + 1])) {
+          nucleus = '${chars[i]}${chars[i + 1]}';
+          fixedLong = true;
+          endPos = i + 2;
+        }
+      }
+      raw.add(
+        _RawSyllable(text: nucleus, wordIndex: wIdx, fixedLong: fixedLong, fixedShort: fixedShort),
+      );
+      i = endPos;
+    }
+    wordSyllableRanges.add((start: startIdx, end: raw.length, word: w));
+  }
+
+  // Detect elision (final vowel or vowel + 'm' before vowel or 'h' + vowel).
+  for (var wIdx = 0; wIdx + 1 < words.length; wIdx++) {
+    final currWord = words[wIdx];
+    final nextWord = words[wIdx + 1];
+    final range = wordSyllableRanges[wIdx];
+    if (range.start == range.end) continue;
+    final lowerCurr = currWord.toLowerCase();
+    final lowerNext = nextWord.toLowerCase();
+    final endsVowel = _isVowelChar(currWord[currWord.length - 1]);
+    final endsVowelM =
+        lowerCurr.length >= 2 &&
+        lowerCurr.endsWith('m') &&
+        _isVowelChar(currWord[currWord.length - 2]);
+    final nextStartsVowelOrH =
+        _isVowelChar(nextWord[0]) ||
+        (lowerNext.startsWith('h') && nextWord.length >= 2 && _isVowelChar(nextWord[1]));
+    if ((endsVowel || endsVowelM) && nextStartsVowelOrH) {
+      final lastSyl = raw[range.end - 1];
+      lastSyl.elided = true;
+      elisions.add(
+        ElisionMark(
+          fromWord: wIdx,
+          toWord: wIdx + 1,
+          elidedText: currWord,
+          followingText: nextWord,
+        ),
+      );
+    }
+  }
+
+  // Compute length by position across the flattened letter stream of non-elided nuclei.
+  _applyLengthByPosition(words, raw);
+
+  final active = [
+    for (var i = 0; i < raw.length; i++)
+      if (!raw[i].elided) i,
+  ];
+  if (active.length < 12 || active.length > 17) {
+    return HexameterLineScan(
+      ref: ref,
+      sourceText: line,
+      language: language,
+      provenance: ScanProvenance.automatic,
+      syllables: [
+        for (final r in raw)
+          SyllableScan(
+            text: r.text,
+            wordIndex: r.wordIndex,
+            quantity: r.elided
+                ? SyllableQuantity.elided
+                : r.fixedLong
+                ? SyllableQuantity.long
+                : r.fixedShort
+                ? SyllableQuantity.short
+                : SyllableQuantity.unknown,
+            byPosition: r.byPosition,
+            elided: r.elided,
+          ),
+      ],
+      feet: const [],
+      elisions: List.unmodifiable(elisions),
+      resolved: false,
+      unresolvedReason:
+          'Active syllable count ${active.length} outside Latin hexameter range (12–17)',
+    );
+  }
+
+  // Backtracking solver for 6 feet over active syllable indices.
+  final solved = _solveHexameterFeet(raw, active);
+  if (solved == null) {
+    return HexameterLineScan(
+      ref: ref,
+      sourceText: line,
+      language: language,
+      provenance: ScanProvenance.automatic,
+      syllables: [
+        for (final r in raw)
+          SyllableScan(
+            text: r.text,
+            wordIndex: r.wordIndex,
+            quantity: r.elided
+                ? SyllableQuantity.elided
+                : r.fixedLong
+                ? SyllableQuantity.long
+                : r.fixedShort
+                ? SyllableQuantity.short
+                : SyllableQuantity.unknown,
+            byPosition: r.byPosition,
+            elided: r.elided,
+          ),
+      ],
+      feet: const [],
+      elisions: List.unmodifiable(elisions),
+      resolved: false,
+      unresolvedReason: 'No valid 6-foot dactylic hexameter scansion satisfies syllable quantities',
+    );
+  }
+
+  // Build final SyllableScan and MetricalFoot objects preserving elided syllables inline.
+  final assigned = <int, SyllableQuantity>{};
+  for (final foot in solved) {
+    for (final entry in foot.entries) {
+      assigned[entry.key] = entry.value;
+    }
+  }
+  final finalSyllables = [
+    for (var i = 0; i < raw.length; i++)
+      SyllableScan(
+        text: raw[i].text,
+        wordIndex: raw[i].wordIndex,
+        quantity: raw[i].elided
+            ? SyllableQuantity.elided
+            : (assigned[i] ?? SyllableQuantity.unknown),
+        byPosition: raw[i].byPosition,
+        elided: raw[i].elided,
+      ),
+  ];
+
+  final finalFeet = <MetricalFoot>[];
+  for (var f = 0; f < 6; f++) {
+    final indices = solved[f].keys.toList();
+    final footSyls = [for (final idx in indices) finalSyllables[idx]];
+    final kind = _classifyFoot([for (final s in footSyls) s.quantity], footNumber: f + 1);
+    finalFeet.add(MetricalFoot(number: f + 1, kind: kind, syllables: List.unmodifiable(footSyls)));
+  }
+
+  return HexameterLineScan(
+    ref: ref,
+    sourceText: line,
+    language: language,
+    provenance: ScanProvenance.automatic,
+    syllables: List.unmodifiable(finalSyllables),
+    feet: List.unmodifiable(finalFeet),
+    elisions: List.unmodifiable(elisions),
+    resolved: true,
+    caesuraFoot: 3,
+  );
+}
+
+void _applyLengthByPosition(List<String> words, List<_RawSyllable> raw) {
+  // Flatten words into a letter stream with syllable nucleus positions.
+  final stream = StringBuffer();
+  final nucleusEndOffsets = <int>[];
+  var sylIdx = 0;
+  for (var wIdx = 0; wIdx < words.length; wIdx++) {
+    final w = words[wIdx];
+    final chars = w.split('');
+    var i = 0;
+    while (i < chars.length) {
+      final ch = chars[i];
+      if (_isVowelChar(ch)) {
+        final prev = i > 0 ? _stripMacron(chars[i - 1]) : '';
+        final curr = _stripMacron(ch);
+        final next = i + 1 < chars.length ? _stripMacron(chars[i + 1]) : '';
+        if (curr == 'u' && prev == 'q' && next.isNotEmpty && _isVowelChar(chars[i + 1])) {
+          stream.write('w');
+          i++;
+          continue;
+        }
+        final prevIsVowel = i > 0 && _isVowelChar(chars[i - 1]);
+        if (curr == 'i' &&
+            (i == 0 || prevIsVowel) &&
+            next.isNotEmpty &&
+            _isVowelChar(chars[i + 1]) &&
+            !_longVowels.contains(ch)) {
+          stream.write(prevIsVowel ? 'jj' : 'j');
+          i++;
+          continue;
+        }
+        final syl = raw[sylIdx];
+        final step = syl.text.length;
+        stream.write('V');
+        nucleusEndOffsets.add(stream.length);
+        sylIdx++;
+        i += step;
+      } else {
+        final lc = ch.toLowerCase();
+        if (lc != 'h') stream.write(lc);
+        i++;
+      }
+    }
+  }
+
+  final flat = stream.toString();
+  for (var s = 0; s < raw.length; s++) {
+    if (raw[s].elided) continue;
+    final start = nucleusEndOffsets[s];
+    final nextStart = s + 1 < nucleusEndOffsets.length ? nucleusEndOffsets[s + 1] - 1 : flat.length;
+    if (start >= nextStart) continue;
+    final between = flat.substring(start, nextStart);
+    if (between.contains('x') || between.contains('z')) {
+      raw[s].fixedLong = true;
+      raw[s].byPosition = true;
+    } else if (between.length >= 2) {
+      // Muta cum liquida (e.g. 'tr', 'pl', 'cr') stays flexible unless already long by nature.
+      final isMutaLiquida =
+          between.length == 2 && _mutes.contains(between[0]) && _liquids.contains(between[1]);
+      if (!isMutaLiquida) {
+        raw[s].fixedLong = true;
+        raw[s].byPosition = true;
+      }
+    }
+  }
+}
+
+List<Map<int, SyllableQuantity>>? _solveHexameterFeet(List<_RawSyllable> raw, List<int> active) {
+  bool canBeLong(int idx) => !raw[idx].fixedShort || raw[idx].byPosition;
+  bool canBeShort(int idx) => !raw[idx].fixedLong;
+
+  List<Map<int, SyllableQuantity>>? best;
+  var bestScore = -1;
+
+  void backtrack(int foot, int pos, List<Map<int, SyllableQuantity>> acc, int score) {
+    final remainingFeet = 6 - foot;
+    final remainingSyls = active.length - pos;
+    if (remainingSyls < remainingFeet * 2 || remainingSyls > (remainingFeet - 1) * 3 + 2) {
+      return;
+    }
+    if (foot == 5) {
+      if (remainingSyls != 2) return;
+      final a = active[pos], b = active[pos + 1];
+      if (!canBeLong(a)) return;
+      final foot6 = {a: SyllableQuantity.long, b: SyllableQuantity.anceps};
+      final candidate = [...acc, foot6];
+      if (score > bestScore) {
+        bestScore = score;
+        best = candidate;
+      }
+      return;
+    }
+
+    // Prefer dactyl in foot 5 (standard heroic hexameter), allow spondee too.
+    final tryDactylFirst = foot == 4;
+    void tryDactyl() {
+      if (pos + 3 > active.length) return;
+      final a = active[pos], b = active[pos + 1], c = active[pos + 2];
+      if (canBeLong(a) && canBeShort(b) && canBeShort(c)) {
+        final bonus = (foot == 4 ? 10 : 1) + (raw[a].fixedLong ? 2 : 0);
+        backtrack(foot + 1, pos + 3, [
+          ...acc,
+          {a: SyllableQuantity.long, b: SyllableQuantity.short, c: SyllableQuantity.short},
+        ], score + bonus);
+      }
+    }
+
+    void trySpondee() {
+      if (pos + 2 > active.length) return;
+      final a = active[pos], b = active[pos + 1];
+      if (canBeLong(a) && canBeLong(b)) {
+        final bonus = (raw[a].fixedLong ? 2 : 0) + (raw[b].fixedLong ? 2 : 0);
+        backtrack(foot + 1, pos + 2, [
+          ...acc,
+          {a: SyllableQuantity.long, b: SyllableQuantity.long},
+        ], score + bonus);
+      }
+    }
+
+    if (tryDactylFirst) {
+      tryDactyl();
+      trySpondee();
+    } else {
+      trySpondee();
+      tryDactyl();
+    }
+  }
+
+  backtrack(0, 0, const [], 0);
+  return best;
+}
+
+/// Attaches [scans] to [pack] as non-destructive `scansion` annotations
+/// matched by passage `ref`, keeping the base text layer untouched (`DID-05`).
+Uint8List attachScansionLayer(Pack pack, Iterable<HexameterLineScan> scans) {
+  final byRef = {for (final s in scans) s.ref: s};
+  final builder = PackBuilder.from(pack);
+  builder.annotations.removeWhere((a) => a.type == scansionAnnotationType);
+  for (var p = 0; p < pack.passageCount; p++) {
+    final scan = byRef[pack.refs[p]];
+    if (scan == null) continue;
+    builder.annotations.add(
+      Annotation(scansionAnnotationType, pack.start(p), pack.end(p), {
+        'provenance': scan.provenance.name,
+        'resolved': '${scan.resolved}',
+        'pattern': scan.formattedPattern,
+        if (scan.firstFourScheme.isNotEmpty) 'scheme': scan.firstFourScheme,
+        if (scan.caesuraFoot != null) 'caesura': '${scan.caesuraFoot}',
+        if (scan.unresolvedReason.isNotEmpty) 'reason': scan.unresolvedReason,
+        'json': jsonEncode(scan.toJson()),
+      }),
+    );
+  }
+  return builder.build();
+}
+
+/// Reads the [HexameterLineScan] attached to [passage] in [pack], if any.
+HexameterLineScan? scansionOf(Pack pack, int passage) {
+  for (final a in pack.annotationsOf(passage)) {
+    if (a.type != scansionAnnotationType) continue;
+    final raw = a.data['json'];
+    if (raw == null) continue;
+    final decoded = jsonDecode(raw);
+    if (decoded is Map<String, Object?>) return HexameterLineScan.fromJson(decoded);
+  }
+  return null;
+}
