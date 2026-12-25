@@ -420,6 +420,11 @@ const germanMessages = {
   'Plato text is not a list': 'Platon-Text ist keine Liste',
   'Plato row is not an object': 'Platon-Zeile ist kein Objekt',
   'Plato row needs ref and text': 'Platon-Zeile braucht Abschnitt und Text',
+  'Aristotle: complete works': 'Aristoteles: Gesamtwerk',
+  'The Aristotelian corpus in Greek from The Aristotle Reader, with English translations facing it by Bekker column and German Project Gutenberg translations aligned to the same Bekker columns and lines, plus Porphyry’s Isagoge': 'Das aristotelische Gesamtwerk auf Griechisch aus The Aristotle Reader, mit englischen Übersetzungen nach Bekker-Spalten und deutschen Project-Gutenberg-Übersetzungen, die auf dieselben Bekker-Spalten und -Zeilen ausgerichtet sind, dazu Porphyrios’ Isagoge',
+  'Aristotle text is not a list': 'Aristoteles-Text ist keine Liste',
+  'Aristotle row is not an object': 'Aristoteles-Zeile ist kein Objekt',
+  'Aristotle row needs ref and text': 'Aristoteles-Zeile braucht Abschnitt und Text',
   'Philosophy in translation': 'Philosophie in Übersetzung',
   'Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche': 'Gemeinfreie Übersetzungen Platons ins Deutsche von Schleiermacher sowie von Aristoteles, Epiktet, Mark Aurel, Seneca, Lukrez, Descartes, Spinoza, Kant, Hume und Nietzsche',
 };
