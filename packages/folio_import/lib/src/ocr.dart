@@ -155,10 +155,11 @@ ImportResult importBkv(String source, PackInfo info) {
       paragraph = 0;
     }
     final text = StringBuffer();
+    void add(String s) => text.write(text.isEmpty ? s.trimLeft() : s);
     final marks = <({int at, String type, Map<String, String> data})>[];
     var from = 0;
     for (final m in _bkvMarks.allMatches(line)) {
-      text.write(line.substring(from, m.start));
+      add(line.substring(from, m.start));
       from = m.end;
       final note = m[1], page = m[2];
       marks.add((
@@ -167,7 +168,7 @@ ImportResult importBkv(String source, PackInfo info) {
         data: note == null ? {'n': page!} : {'n': note, 'text': notes[int.parse(note) - 1]},
       ));
     }
-    text.write(line.substring(from));
+    add(line.substring(from));
     final last = heading ? 'head1' : '${++paragraph}';
     final at = addPassage(
       pack,
@@ -198,16 +199,21 @@ final _bkvMarks = RegExp(
 /// whole text; null if they start anew in each chapter, where a number could
 /// as well be part of the text.
 String? _placeNotes(String body, List<String> notes) {
+  Match? next(int n, int from) => RegExp(
+    '(?:(?<=\\p{L}|[.,;:!?)“”»«\\]’‘])|^)$n(?!\\d)',
+    unicode: true,
+    multiLine: true,
+  ).allMatches(body, from).firstOrNull;
+
   final out = StringBuffer();
   var from = 0, found = 0;
   for (var n = 1; n <= notes.length; n++) {
-    final number = RegExp(
-      '(?:(?<=\\p{L}|[.,;:!?)“”»«\\]’‘])|^)$n(?!\\d)',
-      unicode: true,
-      multiLine: true,
-    ).allMatches(body, from).firstOrNull;
-    // A number far away is another; the note keeps the place of the one before.
-    if (number != null && number.start - from < 6000) {
+    final number = next(n, from), after = next(n + 1, from);
+    // A number far away, or behind the one that follows it, is another; the
+    // note keeps the place of the one before.
+    if (number != null &&
+        number.start - from < 6000 &&
+        (after == null || number.start < after.start)) {
       out.write(body.substring(from, number.start));
       from = number.end;
       found++;
