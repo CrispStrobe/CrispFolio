@@ -59,6 +59,21 @@ const markModels = [
     ],
   ),
   MarkModel(
+    id: 'marks-older-hebrew-rules',
+    title: 'Crisp Diacritics (rules for older Hebrew)',
+    megabytes: 3,
+    language: 'hbo',
+    licence: 'OFL-1.1',
+    credit:
+        'the rules of Crisp Diacritics by CrispStrobe, SIL Open Font License 1.1, learnt from the '
+        'Open Scriptures Hebrew Bible (CC BY 4.0), Project Ben-Yehuda and rabbinic texts',
+    address:
+        'https://raw.githubusercontent.com/CrispStrobe/crisp-diacritics/'
+        'd19409a8f9e0325ba2dcc65668b1d812cf904c49/dart/lib/assets/hebrew.cdr',
+    sha256: '6471536a1d8a7fbc2967e982f88529c56ebea9fcaff9cf32bed74e4c071b1f0f',
+    rules: true,
+  ),
+  MarkModel(
     id: 'marks-older-hebrew',
     title: 'older-hebrew-points (Biblical/Mishnaic niqqud, Q8_0)',
     megabytes: 12,
@@ -109,7 +124,8 @@ Future<List<List<Reading>>> readMarks(
   for (final words in await library.mark(model, texts)) [for (final r in words) model.judged(r)],
 ];
 
-/// The models for [language], the likeliest first. That for modern Hebrew is not
+/// The models for [language], the likeliest first. For older Hebrew, rules are
+/// right more often than the model, see docs/DESIGN.md. That for modern Hebrew is not
 /// used for the Bible, where it makes more mistakes than the texts alone. The
 /// texts in `he` that folio offers are rabbinic, so that for older Hebrew comes
 /// first for them.
@@ -134,7 +150,7 @@ MarkModel? markModelFor(Library library, String language) => library is! Marking
     : markModelsFor(language).where((m) => library.installedModels.contains(m.id)).firstOrNull;
 
 /// What a model reads in each passage of a text, word by word.
-typedef ModelReadings = ({String readBy, bool surer, List<List<Reading>> passages});
+typedef ModelReadings = ({String readBy, bool surer, bool rules, List<List<Reading>> passages});
 
 /// Asks [model] about every passage of [pack], in parts so that [onProgress]
 /// can tell how far it is. Stops between two parts if the work is cancelled.
@@ -157,7 +173,7 @@ Future<ModelReadings> readByModel(
     part.clear();
     letters = 0;
   }
-  return (readBy: _readBy(model), surer: model.surer, passages: passages);
+  return (readBy: _readBy(model), surer: model.surer, rules: model.rules, passages: passages);
 }
 
 final _markers = Expando<Map<String, (Marker, List<PackInfo>, int)>>();
@@ -322,6 +338,7 @@ Uint8List addMarks(Pack pack, List<Pack> sources, {ModelReadings? model}) {
     onQuoted: quoted.add,
     model: model?.passages,
     surer: model?.surer ?? false,
+    rules: model?.rules ?? false,
   );
   // What a reader has chosen stays.
   if (pack.layer(marksLayer) case final before?) {

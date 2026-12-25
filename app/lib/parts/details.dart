@@ -20,6 +20,7 @@ import 'common.dart';
 import 'entries.dart';
 import 'mark_note.dart';
 import 'offers.dart';
+import 'paradigm_view.dart';
 import 'passage_text.dart';
 import 'quick_translation.dart';
 import 'save_file.dart';

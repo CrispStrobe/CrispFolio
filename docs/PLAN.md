@@ -115,20 +115,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-    - **FD-17, rules for older Hebrew** (next): let the rules of Crisp Diacritics speak where the texts
-      are in doubt, in place of the model. Measured with the Leningrad Codex and the Mishnah to learn
-      from, on 6,033 words of Rashi and 6,007 of the Jerusalem Talmud (panels of CrispEmbed,
-      `docs/diacritics.md`), words right:
-
-      | | Rashi | Jerusalem Talmud |
-      |---|---:|---:|
-      | the texts | 75.0 % | 60.7 % |
-      | the texts and the model (now) | 77.7 % | 62.4 % |
-      | the texts and the rules, below 0.9 | 82.7 % | 68.2 % |
-      | the rules alone | 83.4 % | 68.4 % |
-
-      The Bible is no test, as the rules contain it. Open: how sure the rules are, how a reader sees
-      that they spoke, and the download of 2.7 MB under the SIL Open Font License 1.1.
+    - **FD-19, rules for Greek** (next): measure whether the rules of Crisp Diacritics help where the
+      texts are in doubt. Alone they are as good as the model (92.4 and 92.2 % on Euripides and
+      Xenophon, CrispEmbed), but the model says how sure it is.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
     - **Done**: canonical `Author → Work → Language → Source/Variant` hierarchy (`work_identity.dart`,
       author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, same-work
@@ -147,8 +136,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
         neural aligners (`awesome-align` Apache-2.0 / `multilingual-e5` SimAlign MIT) per language
         pair (`grc-en`, `grc-de`, `la-de`, `ar-de`, `ar-en`, `hbo-de`) against gold alignments.
       - **Permissive transformer morphology & paradigms**: convert `grc_odycy_joint_trf` (MIT,
-        store-safe) and `la_core_web_trf` (MIT, store-safe), plus Morpheus/greCy 3.8.2 lemmatisation
-        and declension/conjugation paradigm tables.
+        store-safe) and `la_core_web_trf` (MIT, store-safe), plus Morpheus/greCy 3.8.2 lemmatisation.
+        Paradigms show the forms that a text has; tables with all forms that a word could have
+        would need such an engine.
       - **Quran Workshop**: word-by-word Quranic root/lemma
         concordance, and permissive tafsir editions.
 24. **Aristotle in Greek, English and German**: the `aristotle` collection mirrors 47 Greek works from The Aristotle Reader (CC0), English facing translations for all 47 works (public domain, Perseus CC BY-SA 4.0, or the Reader's column-aligned public-domain secondaries Owen and Wallace), and three German Project Gutenberg translations (Rolfes, Gudemann), aligned per Bekker column with line-milestone annotations. Still open: more German translations (IA OCR and further PD editions), paragraph-level English/German projections inside columns, and citations for the remaining minor works.
@@ -165,9 +155,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **DID-05 · Metre**. The reader offers local experimental Ancient Greek hexameter
       alongside Latin. Saved readings take precedence. The [evaluation guide](HEXAMETER.md)
       compares conventional and contextual breaks and scores Latin elisions.
-      Review the nine extra elisions in the earlier Latin samples and the four
-      Caesar prose windows that still admit a scan. Seek independently adjudicated
-      pauses before changing the default and reserve new books for comparison.
+      The optional mixed-text filter accepted 2/90 new prose windows at a
+      cost of 145 correct scans on 4,004 verses. Check other lengths and
+      authors before offering automatic genre detection. Review the four
+      extra elisions on the last set. Seek independently adjudicated pauses
+      before changing the default ranking.
       Run the reader widget tests in Flutter.
 
 

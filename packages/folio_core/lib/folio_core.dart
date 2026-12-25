@@ -29,6 +29,7 @@ export 'src/numbering.dart';
 export 'src/ocr_quality.dart';
 export 'src/pack.dart';
 export 'src/query.dart';
+export 'src/paradigm.dart';
 export 'src/parallels.dart';
 export 'src/phrases.dart';
 export 'src/proofread.dart';

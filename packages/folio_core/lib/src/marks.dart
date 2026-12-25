@@ -351,6 +351,11 @@ class Marker {
   /// the one of [model], which has a reading for each word of [text] or none at
   /// all. With [surer] only if the model gives it a larger share. A Greek model
   /// need not know when an acute turns grave.
+  ///
+  /// With [rules], [model] has what rules say, which do not know how sure they
+  /// are. Where they agree with the texts, the word is that of the texts. Else
+  /// theirs gets [listedByRules] if the texts know it for this word, too, and
+  /// [newByRules] if not, and the readings of the texts share the rest.
   List<MarkedWord> restore(
     String text, {
     List<Quoted> quoted = const [],
@@ -358,6 +363,7 @@ class Marker {
     List<Reading> model = const [],
     double sure = 0.9,
     bool surer = false,
+    bool rules = false,
   }) {
     final printed = <int, (Quoted, List<_Letter>)>{
       for (final q in quoted)
@@ -422,14 +428,25 @@ class Marker {
           others: [for (final o in chosen.others) printed(o)],
         );
       }
+      // Without the sign for "no vowel", which editions leave out in places.
+      String plain(String word) => compose(word).replaceAll('\u0652', '');
+      var others = word.readings;
+      if (rules && chosen != null) {
+        final same = plain(chosen.text);
+        if (same == plain(word.text)) {
+          chosen = null;
+        } else {
+          final listed = others.any((r) => plain(r.text) == same);
+          chosen = Reading(chosen.text, listed ? listedByRules : newByRules);
+          others = [for (final r in others) Reading(r.text, r.share * (1 - chosen.share))];
+        }
+      }
       if (chosen != null && chosen.text != m[0] && (!surer || chosen.share > word.share)) {
-        // Without the sign for "no vowel", which editions leave out in places.
-        String plain(String word) => compose(word).replaceAll('\u0652', '');
         final seen = {plain(chosen.text)};
         out.add(
           MarkedWord(m[0]!, chosen.text, Marking.modelled, [
             chosen,
-            for (final r in word.readings)
+            for (final r in others)
               if (seen.add(plain(r.text))) r,
             if (chosen.share < sure)
               for (final o in chosen.others)
@@ -443,6 +460,11 @@ class Marker {
     if (at < text.length) out.add(_between(text.substring(at)));
     return out;
   }
+
+  /// How often rules were right where they contradicted the likeliest reading of
+  /// the texts, by whether the texts had theirs for the word. Measured on Rashi
+  /// and the Jerusalem Talmud, see docs/DESIGN.md.
+  static const listedByRules = 0.55, newByRules = 0.45;
 
   MarkedWord _between(String text) => MarkedWord(text, text, null, const []);
 

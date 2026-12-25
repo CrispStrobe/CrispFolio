@@ -4,6 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Attested forms in tables**: the word study arranges the forms of a word that a text really has as
+  a grammar does: a table for each tense, voice and mood, or for each gender, with cases or persons by
+  number and how often each form occurs. Works with the analyses of all our texts: Greek New
+  Testament, Septuagint, Hebrew Bible (verbs by stem, words with a pronoun at the end apart) and
+  Universal Dependencies, thus Latin. Accents and capitals that come only from the sentence do not
+  count. A form leads to its passages. Also `folio paradigm sblgnt λόγος` and the MCP tool
+  `word_paradigm` (`paradigm.dart` in `folio_core`).
+- **Fixed**: the word study finds `H559` in texts that write `H0559`, such as the Hebrew Bible.
+- **DID-05**. Improved Latin syllable grouping and added optional mixed-text
+  screening. [Break and prose tests](HEXAMETER.md) cover twelve additional
+  books of verse and five more prose authors.
+
 - **DID-05**. Added a comparison of proposed caesurae, separate Latin elision
   scoring and a stricter check on double spondees. The [new test sets](HEXAMETER.md)
   cover three more books and prose windows from Caesar.
@@ -165,6 +177,13 @@ Completed plan items and lanes, newest first.
 - **FD-15, choices kept apart**: the app also keeps the chosen readings beside the notes
   (`choices.json`). When a text is downloaded anew and marked again, they are put back.
 - **FD-16, choices in the backup**: the backup of notes and bookmarks has them, too.
+- **FD-17, rules for older Hebrew**: `folio get marks-older-hebrew-rules` and the app offer the rules of
+  Crisp Diacritics (2.7 MB). They decide where the texts are in doubt. Words right with `wlc` and
+  `mishnah`: Rashi 82.7 % (with the model 77.7 %), Jerusalem Talmud 68.2 % (62.4 %). On 26,125 words,
+  the marks were those of the package crisp_diacritics 0.2.0.
+- **FD-18, rules and model together**: tried and not kept. If the model decides between the texts and
+  the rules where they differ, Rashi loses 0.4 % and the Jerusalem Talmud 0.3 %, and only the Mishnah
+  gains (84.5 → 86.3 %), which is there with its points anyway. It would need both downloads.
 - **FD-12, the native library gives other readings**: the pin of CrispEmbed moved to `c82798a5`. For
   Greek (4,279 words of two speeches of Antiphon, after 21 other texts), the right reading is among
   those shown for 99.09 % of the words, before for 98.92 %. The chosen marks are the same.

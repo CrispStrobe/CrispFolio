@@ -13,6 +13,8 @@ class CaesuraTest(unittest.TestCase):
         row = "<div>" + word("-uu-uu-_") + word("u").replace(
             "ā", "ā,"
         ) + word("u-uu-uu--") + "</div>"
+        across_lines = "<div>" + word("-uu-uu-uu-uu-uu--_") + "</div>"
+        self.assertIsNone(reference(across_lines, "la"))
         data = reference(row, "la")
         self.assertEqual(data["elisions"], [0])
         self.assertNotIn("elisions", reference(row, "grc"))

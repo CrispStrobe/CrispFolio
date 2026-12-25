@@ -250,13 +250,14 @@ faster (see [below](#faster-with-native-libraries)):
 ```sh
 ./folio get marks-arabic         # Ichkil, for Arabic
 ./folio get marks-hebrew         # Nakdimon, for modern Hebrew
+./folio get marks-older-hebrew-rules   # Crisp Diacritics, for older Hebrew: rules, no model
 ./folio get marks-older-hebrew   # our own, for the Bible and the Mishnah
 ./folio get marks-greek          # our own, for Ancient Greek
 ```
 
-If both models for Hebrew are installed, that for older Hebrew is used. For a modern text, add
-`--model=marks-hebrew`. `./folio get mishnah` installs a pointed Mishnah, which helps with all
-rabbinic Hebrew.
+If several for Hebrew are installed, the rules come first, then the model for older Hebrew. For a
+modern text, add `--model=marks-hebrew`. `./folio get mishnah` installs a pointed Mishnah, which
+helps with all rabbinic Hebrew.
 
 The letters and the marks that are there stay as they are. A known quotation takes the marks of
 the edition, and the answer names the place. Doubtful words are listed with their
@@ -374,9 +375,11 @@ Map reference IDs such as `Il.1.1`, `Od.1.2` and `Hymn.4.1` to five letters each
 incorrect references and accuracy on submitted lines. No submissions means null
 accuracy.
 
-The Dart scanners matched all five variable feet on 1,457 of 1,585 new Latin
-lines and 518 of 523 new Greek lines. The Latin elision test matched all 597
-annotated word positions in this sample. The reader keeps the conventional
+On 4,004 held-out Latin lines the scanner matched 3,745 foot patterns and
+70 of 72 explicitly marked caesurae. Greek matched 518 of 523 patterns in
+the earlier evaluation. For uncertain genres, Dart callers can use
+`scanLatinHexameter(line, mixedText: true)`. It accepted 2 of 90 new prose
+windows instead of 9, at the cost of 145 correct verse scans. The reader keeps the conventional
 caesura choice. The [evaluation guide](docs/HEXAMETER.md) compares it with
 an experimental alternative, reports prose false positives and gives the
 source credits and commands to repeat the checks.

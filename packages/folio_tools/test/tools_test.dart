@@ -336,8 +336,8 @@ void main() {
     for (final m in markModels) {
       double judged(double weakest) => m.judged(Reading('x', 0.3, weakest: weakest)).share;
       // Those that are compared with the texts keep the share of the whole word.
-      expect(m.measured.isEmpty, m.surer, reason: m.id);
-      if (m.surer) {
+      expect(m.measured.isEmpty, m.surer || m.rules, reason: m.id);
+      if (m.measured.isEmpty) {
         expect(judged(0.95), 0.3, reason: m.id);
         continue;
       }
@@ -858,6 +858,7 @@ void main() {
       'phrases': {'text': 'gnt'},
       'lexicon': {'language': 'grc'},
       'study': {'text': 'gnt', 'word': 'λόγος'},
+      'paradigm': {'text': 'gnt', 'word': 'λόγος'},
     };
     final library = MemoryLibrary([
       for (final p in _library.packs) await _library.open(p.id),
@@ -1592,6 +1593,8 @@ void main() {
       'CC-BY-SA-4.0',
       'CC-BY-NC-SA-4.0',
       'LGPL-LR',
+      // Free also in apps that are sold, as for the fonts of the app.
+      'OFL-1.1',
     };
     final ids = <String>{};
     for (final m in allModels) {
@@ -1611,6 +1614,7 @@ void main() {
     expect(allModels.singleWhere((m) => m.id == 'm2m100').storeSafe, isTrue);
     expect(allModels.singleWhere((m) => m.id == 'words-grc').storeSafe, isTrue);
     expect(allModels.singleWhere((m) => m.id == 'names-grc').storeSafe, isTrue);
+    expect(allModels.singleWhere((m) => m.id == 'marks-older-hebrew-rules').storeSafe, isTrue);
     expect(allModels.singleWhere((m) => m.id == 'words-grc-classical').storeSafe, isFalse);
     expect(allModels.singleWhere((m) => m.id == 'words-grc-koine').storeSafe, isFalse);
     expect(allModels.singleWhere((m) => m.id == 'words-grc-nt').storeSafe, isFalse);
@@ -1693,6 +1697,28 @@ void main() {
     expect(((verbs['lemmas'] as List).single as Map)['lemma'], 'εἰμί');
     final filtered = await lexicon(lib, {'query': 'θεο'});
     expect(((filtered['lemmas'] as List).single as Map)['lemma'], 'θεός');
+  });
+
+  test('paradigm arranges the forms that occur', () async {
+    final b = PackBuilder(info('gnt-p', 'grc', 'bible'));
+    for (final (ref, form, morph) in const [
+      ('JHN.1.1', 'λόγος', 'N-NSM'),
+      ('JHN.1.14', 'λόγον', 'N-ASM'),
+      ('JHN.2.22', 'λόγον', 'N-ASM'),
+    ]) {
+      b
+        ..passage(ref)
+        ..token(form, layers: {'lemma': 'λόγος', 'morph': morph});
+    }
+    final library = MemoryLibrary([Pack.open(b.build())]);
+    final command = commands.singleWhere((c) => c.name == 'paradigm');
+    final result = await command(library, {'text': 'gnt-p', 'word': 'λόγος'});
+    final said = command.show(result);
+    expect(said, contains('noun, masculine (3)\n  nominative:  singular λόγος (1)\n'));
+    expect(said, contains('  accusative:  singular λόγον (2)'));
+    expect('${result['tables']}', contains('first: JHN.1.14'));
+    final none = await command(library, {'text': 'gnt-p', 'word': 'θεός'});
+    expect(command.show(none), contains('No inflected forms of θεός'));
   });
 
   test('study command returns Perseus-style grammatical breakdown for lemma and Strongs', () async {

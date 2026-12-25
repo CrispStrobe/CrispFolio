@@ -81,6 +81,7 @@ Future<Json> _marks(Library library, Json a) async {
             model: model == null ? const [] : read[i],
             sure: sureShare,
             surer: model?.surer ?? false,
+            rules: model?.rules ?? false,
           );
           final resolved = [
             for (final w in words)
@@ -811,6 +812,39 @@ Future<Json> _study(Library library, Json a) async {
     'sections': study.sections,
     'samples': [
       for (final s in study.samples) {'ref': s.ref, 'form': s.form, 'pos': s.pos, 'morph': s.morph},
+    ],
+  };
+}
+
+Future<Json> _paradigm(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String);
+  final word = a['word'] as String;
+  return {
+    'source': _source(pack.info),
+    'word': word,
+    'tables': [
+      for (final t in paradigmOf(pack, word))
+        {
+          'title': t.title,
+          'count': t.count,
+          'rows': [
+            for (final r in t.rows)
+              {
+                'name': r.name,
+                'cells': [
+                  for (final (i, forms) in r.cells.indexed)
+                    if (forms.isNotEmpty)
+                      {
+                        'number': t.columns[i],
+                        'forms': [
+                          for (final f in forms)
+                            {'form': f.form, 'count': f.count, 'first': pack.refs[f.first]},
+                        ],
+                      },
+                ],
+              },
+          ],
+        },
     ],
   };
 }

@@ -168,8 +168,16 @@ class Jobs {
         }
         return null;
       case 'mark':
-        final engine = _engines[text(0)] ??= DartMarker.ofFile(await _read(text(0)));
-        for (final step in (engine as DartMarker).steps(texts(1))) {
+        final engine = _engines[text(0)] ??= await () async {
+          final file = await _read(text(0));
+          return RuleMarker.isRules(file) ? RuleMarker.ofFile(file) : DartMarker.ofFile(file);
+        }();
+        final steps = engine is RuleMarker
+            ? [
+                [for (final t in texts(1)) engine.read(t)],
+              ]
+            : (engine as DartMarker).steps(texts(1));
+        for (final step in steps) {
           if (step == null) {
             await Future<void>.delayed(Duration.zero);
             continue;

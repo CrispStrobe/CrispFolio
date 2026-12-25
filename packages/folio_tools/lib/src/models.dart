@@ -226,6 +226,7 @@ class MarkModel extends LocalModel {
     required super.credit,
     required super.address,
     this.surer = false,
+    this.rules = false,
     this.measured = const [],
     super.sha256,
   });
@@ -255,6 +256,10 @@ class MarkModel extends LocalModel {
   /// Whether it decides a doubtful word only where it is surer than the texts.
   /// What is better depends on the model: measure it with tool/marks.dart.
   final bool surer;
+
+  /// Whether the file has rules that do not say how sure they are, see
+  /// [RuleMarker]. [Marker.restore] then goes by what the texts say.
+  final bool rules;
 }
 
 /// Models for the search by meaning, the best first.

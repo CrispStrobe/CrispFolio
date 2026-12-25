@@ -6,7 +6,7 @@
 // `wlc:RUT+JON`. What is tested on is never learnt from. The other texts also
 // give their marks where they have the same words. A model marks the words without a
 // reading that has at least the share `sure`, with `surer` only where it is surer
-// than the texts; it needs $CRISPEMBED_LIBRARY. If the file is one that folio
+// than the texts; it needs $CRISPEMBED_LIBRARY, which a file with rules does not. If the file is one that folio
 // offers, its shares are those that a reader sees. With $BINS, it also shows how
 // many words were right by the share that they had.
 import 'dart:io';
@@ -58,7 +58,11 @@ Future<void> main(List<String> args) async {
       modelled = 0,
       modelledRight = 0;
   final bins = <int, List<int>>{};
-  final model = args.length < 3 ? null : NativeMarker(nativeLibrary('crispembed')!, args[2]);
+  final file = args.length < 3 ? null : File(args[2]).readAsBytesSync();
+  final rules = file != null && RuleMarker.isRules(file) ? RuleMarker.ofFile(file) : null;
+  final model = file == null || rules != null
+      ? null
+      : NativeMarker(nativeLibrary('crispembed')!, args[2]);
   // Folio keeps a model under its id. Others have the shares that they give.
   final offered = markModels.where((m) => args.length > 2 && args[2].endsWith('${m.id}.gguf'));
   final trust = args.length < 4 ? 0.9 : double.parse(args[3]);
@@ -68,10 +72,12 @@ Future<void> main(List<String> args) async {
       for (var p = 0; p < pack.passageCount; p++)
         if (held(pack, p)) _onlyWordMarks(pack.text(pack.start(p), pack.end(p)), language),
     ];
+    final bare = [for (final t in texts) withoutMarks(t, language)];
     final read = [
       for (final words
-          in await model?.mark([for (final t in texts) withoutMarks(t, language)]) ??
-              const <List<Reading>>[])
+          in rules == null
+              ? await model?.mark(bare) ?? const <List<Reading>>[]
+              : bare.map(rules.read))
         [for (final r in words) offered.firstOrNull?.judged(r) ?? r],
     ];
     for (final (p, truth) in texts.indexed) {
@@ -82,6 +88,7 @@ Future<void> main(List<String> args) async {
         model: read.isEmpty ? const [] : read[p],
         sure: trust,
         surer: args.length == 5,
+        rules: rules != null,
       );
       if (withoutMarks([for (final w in done) w.text].join(), language) != bare) letters++;
       final expected = [for (final m in wordPattern.allMatches(truth)) compose(m[0]!)];

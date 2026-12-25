@@ -7,6 +7,7 @@ import 'package:crispfolio/pages/settings_page.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -29,6 +30,44 @@ void main() {
       await tester.tap(find.text('Find all forms in this text'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Found in 1 passage,'), findsOneWidget);
+    });
+  }
+
+  for (final size in [const Size(320, 640), phone, desktop]) {
+    testWidgets('a word study shows the forms in tables ($size)', (tester) async {
+      final builder = PackBuilder(info('forms', 'grc', 'bible'));
+      for (final (i, (form, morph)) in const [
+        ('ἐπίστευσεν', 'V-AAI-3S'),
+        ('ἐπίστευσαν', 'V-AAI-3P'),
+        ('πιστεύοντὰς', 'V-PAP-APM'),
+      ].indexed) {
+        builder
+          ..passage('JHN.1.${i + 1}')
+          ..token(
+            form,
+            after: ' ',
+            layers: {'lemma': 'πιστεύω', 'strong': 'G4100', 'morph': morph},
+          );
+      }
+      await show(tester, await shelfWith([ImportResult(builder)]), size);
+      await tester.tap(find.text('Title of forms'));
+      await tester.pumpAndSettle();
+      await tapWord(tester, 'ἐπίστευσεν');
+      await tester.ensureVisible(find.text('Word study'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Word study'));
+      await tester.pumpAndSettle();
+      expect(find.text('Word study: πιστεύω · G4100'), findsOneWidget);
+      expect(find.text('aorist active indicative (2)'), findsOneWidget);
+      expect(find.text('present active participle, masculine (1)'), findsOneWidget);
+      expect(find.text('3rd person'), findsOneWidget);
+      final form = find.textContaining('ἐπίστευσαν\u200E');
+      await tester.ensureVisible(form);
+      await tester.pumpAndSettle();
+      await tester.tap(form);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Found in 1 passage,'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   }
 

@@ -807,6 +807,9 @@ const german = {
   'Word study': 'Wortstudie',
   '{0} occurrences in this text': '{0} Vorkommen in diesem Text',
   'Forms': 'Formen',
+  'Attested forms': 'Belegte Formen',
+  'Only what occurs in this text, without the accents of the sentence':
+      'Nur was in diesem Text vorkommt, ohne die Akzente des Satzes',
   'Distribution': 'Verteilung',
   'Choose word aligner…': 'Wort-Aligner wählen…',
   'Choose word aligner': 'Wort-Aligner wählen',

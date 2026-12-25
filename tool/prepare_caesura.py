@@ -15,6 +15,24 @@ from pathlib import Path
 from prepare_latin_hexameter import existing, key, plain
 
 BOOKS = {
+    "latin_check": {
+        "aen12": "f6d3efb0d1c7d15a24e8f9f24d04226d4da31e24450dfbcb82e0efffd0166b3c",
+        "met11": "267d1baa0790e5e93a11048f22c5b30f8233a2c029fc61939d34636865ef698a",
+        "met12": "f4a14e87da1a0af87a0b77160208247e1387aab615822a07673ad3d8286c998c",
+        "lucan4": "444fda18fa89581b60dea9eafa14b32938f227aa0c361e6c9bb666daccff9db2",
+        "lucan5": "3048d4f5e9e38d1df0fb420d07c3b51eb73df6b5e0c8212a77ed1d5fe4552a2d",
+    },
+    "latin_final": {
+        "aen10": "78bfa38fb99a18bef14e41e280a53fe51d14347a2a179c0b0d02e53006d275bd",
+        "aen11": "84d8733da9a2e52139d3d195399c706375e4dff08b6bb63d431fb185334624ef",
+        "met10": "157c8240b87354fc656e460ff67bf4bccfbc90e66661d36fba180884552de6ec",
+        "lucan3": "96516de89dfffe51e56e915fa751f2bfae5828c9ab4b05d8411e7b46515901cb",
+    },
+    "latin_mixed": {
+        "aen9": "7504c90c146b46894fb2e917f94a4180d7f3c50401f71f9e425fe645a1c5729c",
+        "met9": "1c63b12c99551e71d815f6f00e55be81aee9870e81ce4075a09312499e0ce7d3",
+        "lucan2": "f25bf996669fd838addedfdc0641d1e9472eb9d71626dba534a91f4760a6be0a",
+    },
     "latin_next": {
         "aen8": "4e2c7ba759bda4ac9e17a882f7b92a3458ccc625d316e39c652b2585da1aa32e",
         "met7": "b9f2c90a2475dbe869342ac65f665df08399e47227f2848e32db5817216cd629",
@@ -76,6 +94,10 @@ def reference(line, language):
             elisions.append(len(words) - 1)
         if last:
             boundaries[len(weights)] = (len(words) - 1, any(c in surface for c in ",.;:!?··;"))
+    # A final elision depends on the next line (synapheia), outside
+    # the single-line task even when the remaining feet look complete.
+    if language == "la" and elisions and elisions[-1] == len(words) - 1:
+        return None
     if not re.fullmatch(r"(?:-uu|--){5}-[-u]", weights):
         return None
     feet = re.findall("-uu|--", weights[:-2])
@@ -106,7 +128,10 @@ def prepare(folder, split):
     for name in previous:
         for line in (folder / name).read_text(encoding="utf-8").splitlines():
             seen.add(key(line.split("\t")[2]))
-    prior = {"confirm": ("la",), "latin_next": ("la", "confirm"), "greek_next": ("grc",)}
+    prior = {"latin_check": ("la", "confirm", "latin_next", "latin_mixed", "latin_final"),
+             "latin_final": ("la", "confirm", "latin_next", "latin_mixed"),
+             "latin_mixed": ("la", "confirm", "latin_next"),
+             "confirm": ("la",), "latin_next": ("la", "confirm"), "greek_next": ("grc",)}
     for earlier in prior.get(split, ()):
         for line in (folder / (earlier + ".jsonl")).read_text(encoding="utf-8").splitlines():
             seen.add(key(json.loads(line)["text"]))
