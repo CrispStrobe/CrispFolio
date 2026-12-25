@@ -280,6 +280,17 @@ Use `exact` for printed tokens including case and accents, `spelling` for normal
 forms, or `lemma` to skip untagged texts and words. Repeated matches are paired in
 reading order. A match suggests a passage to check and does not establish borrowing.
 
+## Reading editions and witnesses
+
+- Copy a link to a cited range to reopen its edition, comparison and passage boundaries.
+  A missing edition is identified so the reader can install the intended text.
+- For EpiDoc, switch between the diplomatic text and the editor’s normalised reading.
+  For manuscript TEI, use the `tei-ms` export to retain facsimile references and page
+  and column breaks. See [medieval acquisition](docs/MEDIEVAL_ACQUISITION.md) for
+  witness inventories and permissions. A catalogue record alone grants no scan rights.
+- The [companion service](server/README.md) is optional. Its deployment and real-scan
+  OCR evaluation are still open. See [the plan](docs/PLAN.md) for the remaining work.
+
 ## Checking parallel search
 
 With `sblgnt`, `lxx-swete` and `vulgata` installed, run from the repository root:
@@ -308,6 +319,9 @@ are counted within passage boundaries. **Count in installed texts** checks local
 and Bible texts with the same primary language tag. It counts the lemma if present,
 skipping untagged works, or the token form otherwise. The denominator includes all
 eligible editions, including duplicates of a work. You can stop between texts.
+When collections are available, select one to narrow the count. **Frequency** ranks
+neighbours by count. **Distinctiveness** compares that count with the frequency
+expected from the entire text.
 
 ## Assistants (MCP)
 
@@ -339,7 +353,7 @@ speed up the search by meaning and the models that add marks. `native/build.sh l
 
 Checks: `dart analyze .`, `dart test` in each package, `flutter test` in `app`, and
 `dart run tool/licence_check.dart`; `./tool/coverage.sh` prints line coverage.
-`.github/workflows/ci.yml` runs the checks on every push and pull request.
+CI checks pull requests and pushes to main except pushes limited to docs and top-level Markdown.
 `tool/deploy_web.sh` publishes the web app.
 
 ## State, builds, and licences
@@ -347,17 +361,21 @@ Checks: `dart analyze .`, `dart test` in each package, `flutter test` in `app`, 
 `.github/workflows/release.yml` builds the web app, the CLI for Linux, macOS and Windows, and the
 app for Android (APK and AAB), Linux, Windows, macOS and iOS (unsigned).
 
-**All builds and deployments offer everything with an open licence**, also texts, dictionaries and
-models under `CC BY-SA` and `CC BY-NC-SA`, such as Perseus, GLAUx, greCy, Sefaria and Hadith. Each
-names its licence.
+Full builds offer optional downloads under a range of terms, including `CC BY-SA`
+and `CC BY-NC-SA`. Check the licence shown for each resource.
 
-The only exception are the **builds for Apple's App Store** (iOS, and `…-appstore` for macOS), made
-with `--dart-define=FOLIO_STORE_BUILD=true`. They offer public domain, `CC0`, `CC BY`, `MIT`,
-`Apache-2.0` and `BSD` only.
+Apple App Store builds (iOS and the macOS `…-appstore` archive) use
+`--dart-define=FOLIO_STORE_BUILD=true`. The text catalogue excludes live-only,
+noncommercial, share-alike and no-derivatives entries through `Licence.storeSafe`.
 
-The web app, CLI/MCP server, and full Dart/Flutter test suites run on every push in
-`.github/workflows/ci.yml`. Real-device testing and store signing for phones, macOS, and Windows
+Real-device testing and store signing for phones, macOS, and Windows
 remain open; see [docs/PLAN.md](docs/PLAN.md).
+
+Prebuilt text packs, greCy files and nine sets of search vectors come from a pinned
+revision of the Hugging Face dataset `cstr/crispfolio-sources`. The app uses
+`CatalogueEntry.ourFiles`. Maintainers can check a staging folder without uploading
+anything with `python3 tool/publish_assets.py FOLDER`. Keep the generated pack index
+and release revision in sync. The Pages branch contains the deployed site.
 
 The code is under the MIT licence. Texts, dictionaries and models have their own, which every
 answer names; only public domain works come with the app. [docs/SOURCES.md](docs/SOURCES.md)

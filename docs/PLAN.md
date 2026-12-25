@@ -153,31 +153,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       against installed editions. Review unlabelled results, expand beyond Matthew with
       independent Latin prose and harder controls, and report coverage by mode. Keep
       possible echoes distinct from verified citations.
-    - **DID-02 · Logeion / Alpheios**. Named collection filter for installed-text counts
-      (`collectionsOf`) and background-frequency collocation scoring (`WordUsage.collocationsBefore`
-      / `collocationsAfter` with Frequency/Distinctiveness toggle) are done. Still open:
-      distinguish parser suggestions (item 21) from analyses already recorded in the edition, check
-      the dictionary columns on real tablets and profile large Hebrew and Greek libraries.
-    - **DID-03 · Sefaria / Scaife / Perseus** *(done — see [HISTORY.md](HISTORY.md))*. Cited-range
-      deep links round-trip `(edition, compared, start, end)` via `ReadRoute` / `readerRouteName` /
-      `parseFolioRoute`, highlight cited ranges alongside parallel translations and commentary
-      (`Detail.range`, `compare` and `notes` range recounting across mismatched verse numbering,
-      milestone ranges in `Pack.resolve`), preserve Hebrew RTL directionality, and report missing
-      or incompatible editions and missing references explicitly without silent substitution.
-    - **DID-04 · Papyri.info** *(done — see [HISTORY.md](HISTORY.md))*. Round-trips an openly
-      licensed EpiDoc fixture (`P.Oxy. I 119`, CC BY 3.0) through TEI import (`importEpidoc` /
-      `importTei(..., lines: true)`) and export (`exportText(..., 'tei')`), preserving line numbers
-      (including mid-word `break="no"`), gaps, full- and sub-word uncertain letters (`<unclear>`),
-      supplied text (`<supplied>` / `<ex>`), and `<choice>` regularisations/corrections/expansions;
-      populates `editionLayer` while keeping `text` diplomatic and renders Leiden signs in
-      diplomatic view so readers switch diplomatic and normalised views without losing the source.
-    - **DID-05 · Hypotactic / Pede Certo / Hexameter.co** *(core Latin scansion layer done — see
-      [HISTORY.md](HISTORY.md))*. `folio_core/src/scansion.dart` parses manually annotated Latin
-      hexameters (`parseManualHexameter`), provides a deterministic Latin hexameter solver
-      (`scanLatinHexameter` handling diphthongs, macrons, intervocalic `i`, *muta cum liquida*,
-      elision, and explicit `unresolved` reporting while refusing Greek), and attaches scans as a
-      separate non-destructive `scansion` annotation layer (`attachScansionLayer`, `scansionOf`).
-      Still open: reader UI toggle for the metrical overlay and separate evaluation for Greek.
+    - **DID-02 · Logeion / Alpheios**. Separate machine suggestions from readings supplied
+      by the edition. Check the dictionary columns on real tablets and profile large Hebrew
+      and Greek libraries with collection counts and collocations enabled.
+    - **DID-05 · Metre**. Connect stored and suggested Latin scans to passage details.
+      Evaluate Greek separately against annotated verse before enabling it.
 
 26. **Medieval primary-source digitisation, incunabula and unedited theology** — see
     [MEDIEVAL_SOURCES.md](MEDIEVAL_SOURCES.md) for the dated licence/data audit,
@@ -190,27 +170,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     from inaccessible editions, and bibliographic record counts from digitised/transcribed
     witness counts. No bulk import of restricted or unverified catalogues or scans; preserve
     existing separately controlled optional-collection and store-build policies.
-    - **Implemented so far:** [MEDIEVAL_ACQUISITION.md](MEDIEVAL_ACQUISITION.md).
-      - **MED-01–04** core data models & adapters are implemented: fail-closed per-layer rights
-        registry (`folio_core/src/rights.dart`, hardened `Licence.storeSafe`), BSB/SBB/UB Frankfurt
-        IIIF v2/v3 adapters & conditional HTTP retrieval (`iiif.dart`, `medieval_providers.dart`,
-        `iiif_fetch.dart`), incunabula/early-print GW/ISTC/VD16/VD17/VD18/BSB-Ink/USTC link-outs
-        and multi-copy crosswalks (`incunabula.dart`), work/authority registry with fail-closed
-        snapshot import and ambiguous auto-merge rejection (`authorities.dart`), plus PR #18's
-        rights-gated remote facsimile browser (`medieval_sources_page.dart`, 29 curated records,
-        12 cleared / 1,620 canvases) and bounded local downloader (`tool/medieval_acquire.py`).
-      - **MED-07/08, MED-09, MED-10, MED-11, MED-12** core modules & UI wiring are implemented:
-        Eckhart & Cusanus source-network citation graph (`folio_core/src/source_graph.dart`),
-        diplomatic manuscript TEI P5 `<facsimile>`/`<pb>`/`<cb>`/`<note>`/`<choice>` import &
-        `tei-ms` export (`folio_import/src/tei.dart`, `folio_tools/src/export/tei.dart`),
-        edition-gap & digitisation coverage dashboard (`folio_core/src/edition_gap.dart`, wired into
-        `MedievalSourcesPage`), early-print/manuscript held-out CER/WER benchmark harness with
-        model/rights provenance (`folio_core/src/ocr_quality.dart`), and reproducible permissive
-        source-pack release manifest builder (`folio_core/src/source_pack.dart`); pinned `CrispEmbed`
-        commit bumped to `c82798a5`.
-      - **Still open:** live bulk witness acquisition outside Git (`MED-05/06`), running `MED-11`
-        against held-out real manuscript/early-print ground truth pages, and correspondence with
-        GW/ISTC/CHeST/holders.
+    - **MED-05/06**. Acquire rights-cleared witnesses outside Git. Start with the
+      [acquisition inventory](MEDIEVAL_ACQUISITION.md) and record the licence and
+      stable address for each scan. Confirm outstanding terms with GW, ISTC and CHeST.
+    - **MED-11**. Run the existing CER/WER harness against held-out transcriptions
+      and publish script-specific scores with the model and rights provenance.
 
 27. **OCR Correction Mode, Contributions & Optional `crispstro.be` Companion Server**:
     - **Done (Phase 1 — client-side, on-device CrispEmbed/CrispASR & BYOK)**:
