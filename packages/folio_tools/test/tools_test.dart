@@ -517,6 +517,7 @@ void main() {
       'citations': {'text': 'gnt'},
       'screen': {'text': 'gnt'},
       'expand': {'text': 'gnt'},
+      'collate': {'text': 'gnt', 'witness': 'gnt'},
       'interlinear': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'marks': {'words': 'εν αρχη'},
       'syntax': {'text': 'tree', 'ref': '1'},
@@ -1429,6 +1430,40 @@ void main() {
     expect(await runCli(['expand', 'ms', '--abbreviations=@$abbrevPath'], library: folder), 0);
     final saved = await folder.open('ms');
     expect(saved.layer(editionLayer)!.value(2), 'perfectio');
+  });
+
+  test('collate compares two witnesses and reports omissions, spelling, and brackets', () async {
+    final a = PackBuilder(info('wit-a', 'la', 'plain'))
+      ..passage('1', lead: '«')
+      ..token('In')
+      ..token('principio')
+      ..token('iustitia', after: ' [')
+      ..token('Dei', after: '] ')
+      ..token('erat', after: '»');
+    final b = PackBuilder(info('wit-b', 'la', 'plain'))
+      ..passage('1')
+      ..token('In')
+      ..token('iusticia', after: ' (')
+      ..token('Dei', after: ') ')
+      ..token('erat', after: '');
+    final lib = MemoryLibrary([Pack.open(a.build()), Pack.open(b.build())]);
+    final cmd = commands.singleWhere((c) => c.name == 'collate');
+
+    final res = await cmd(lib, {'text': 'wit-a', 'witness': 'wit-b'});
+    expect(res['base_words'], 5);
+    expect(res['witness_words'], 4);
+    expect(res['matched_words'], 3);
+    final counts = res['counts'] as Json;
+    expect(counts['omission'], 1);
+    expect(counts['spelling'], 1);
+    expect(counts['punctuation'], 2);
+    expect(cmd.show(res), contains('[omission]'));
+    expect(cmd.show(res), contains('square bracket'));
+
+    // With spelling=no, spelling-only differences are omitted.
+    final strict = await cmd(lib, {'text': 'wit-a', 'witness': 'wit-b', 'spelling': 'no'});
+    expect((strict['counts'] as Json)['spelling'], isNull);
+    expect(strict['total_flags'], 3);
   });
 }
 

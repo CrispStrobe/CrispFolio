@@ -79,7 +79,3 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     time, each a branch of its own):
     - **CIT-2, Citation links and explorer in the app** (claimed): clickable inline citations and
       "cited by" panel in the Flutter reader.
-    - **COL-1, General two-witness word collation** (claimed): anchor-based word collation
-      (`folio collate`, CLI + MCP) comparing any two transcriptions or editions of a work to flag
-      omissions, insertions, substitutions, and quotation-mark/bracket mismatches in an auditable
-      JSON report.

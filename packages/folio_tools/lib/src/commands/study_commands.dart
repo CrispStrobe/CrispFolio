@@ -396,6 +396,40 @@ final List<Command> _studyCommands = [
     stores: true,
   ),
   Command(
+    'collate',
+    'collate_witnesses',
+    'Anchor-based two-witness word collation comparing any two transcriptions or editions of a '
+        'work. Flags omissions, insertions, substantive substitutions, historical spelling '
+        'variants, and opening quotation-mark or editorial bracket ([ ] vs ( )) mismatches.',
+    const [
+      _text,
+      Param('witness', 'Id of the second witness or edition to compare against', required: true),
+      Param('ref', 'Only this passage or chapter in both texts; without it, the whole texts'),
+      Param('layer', 'Layer to collate: text or edition', fallback: 'text'),
+      Param('witness_layer', 'Layer of the witness if different from layer'),
+      Param('spelling', 'Include spelling-only differences: yes or no', fallback: 'yes'),
+      Param(
+        'punctuation',
+        'Flag opening-quote and square-bracket mismatches: yes or no',
+        fallback: 'yes',
+      ),
+      Param('limit', 'Most discrepancies to show', type: 'integer', fallback: 50),
+    ],
+    _collate,
+    (r) => [
+      '${r['matched_words']} of ${r['base_words']} base words matched '
+          '(${((r['agreement'] as num) * 100).toStringAsFixed(1)}% agreement, '
+          '${r['total_flags']} flag(s))',
+      for (final f in _list(r, 'flags'))
+        '  [${f['kind']}] ${f['base_ref']}  '
+            '${(f['base'] as String).isEmpty ? '(om.)' : f['base']} → '
+            '${(f['witness'] as String).isEmpty ? '(om.)' : f['witness']}'
+            '${f['detail'] == null ? '' : '  (${f['detail']})'}',
+      if (r['more'] case final n?) '… and $n more flags',
+      _credit(r),
+    ].join('\n'),
+  ),
+  Command(
     'manuscripts',
     'manuscript_readings',
     'Shows for a verse of the New Testament where the manuscripts differ, and which has what, '

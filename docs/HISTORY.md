@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **COL-1, General two-witness word collation**: added pure-Dart anchor-based two-witness word
+  collation (`collateWitnesses`, `CollationReport`, `CollationFlag`, `CollationKind`) in
+  `packages/folio_core/lib/src/collate.dart` using two-stage exact + historical `spellingKey`
+  alignment over `sameWords` (handling 1-to-2 and 2-to-1 word splits, separate `text`/`edition`
+  layers, and passage subsets) to report omissions, insertions, substantive substitutions, spelling
+  variants, and opening quotation-mark / square-bracket (`[ ]` vs `( )`) mismatches; exposed via
+  `folio collate` / MCP `collate_witnesses` in `packages/folio_tools`, with VM + Chrome unit tests.
 - **FD-7, fewer doubts without case endings**: added `readingsWithoutArabicCaseEndings` and
   `caseEndings` handling in `AddedMarks.of` (`packages/folio_core/lib/src/marks_layer.dart`) so
   hiding Arabic case endings merges readings that differ only in final *iʿrāb*, combines their

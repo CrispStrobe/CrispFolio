@@ -127,3 +127,71 @@ Future<Json> _expand(Library library, Json a) async {
     if (result.changes.length > limit) 'more': result.changes.length - limit,
   };
 }
+
+Future<Json> _collate(Library library, Json a) async {
+  final base = await library.open(a['text'] as String);
+  final witness = await library.open(a['witness'] as String);
+  final baseLayer = a['layer'] as String;
+  final witnessLayer = (a['witness_layer'] as String?) ?? baseLayer;
+  if (base.layer(baseLayer) == null) {
+    throw UserError('Text "${base.info.id}" has no "$baseLayer" layer');
+  }
+  if (witness.layer(witnessLayer) == null) {
+    throw UserError('Text "${witness.info.id}" has no "$witnessLayer" layer');
+  }
+  final includeSpelling = _yesNo(a['spelling'] as String, 'spelling');
+  final checkPunctuation = _yesNo(a['punctuation'] as String, 'punctuation');
+  final limit = a['limit'] as int;
+
+  final ref = a['ref'] as String?;
+  final basePassages = ref == null ? null : _find(base, ref);
+  final witnessPassages = ref == null ? null : _find(witness, ref);
+
+  final report = collateWitnesses(
+    base,
+    witness,
+    baseLayer: baseLayer,
+    witnessLayer: witnessLayer,
+    basePassages: basePassages,
+    witnessPassages: witnessPassages,
+    checkPunctuation: checkPunctuation,
+    classifySpelling: true,
+  );
+
+  final visible = includeSpelling
+      ? report.flags
+      : [
+          for (final f in report.flags)
+            if (f.kind != CollationKind.spelling) f,
+        ];
+  final counts = <String, int>{};
+  for (final f in visible) {
+    counts[f.kind.name] = (counts[f.kind.name] ?? 0) + 1;
+  }
+
+  return {
+    'source': _source(base.info),
+    'witness': _source(witness.info),
+    'base_layer': baseLayer,
+    'witness_layer': witnessLayer,
+    'base_words': report.baseWords,
+    'witness_words': report.witnessWords,
+    'matched_words': report.matchedBaseWords,
+    'agreement': (report.agreementRate * 10000).round() / 10000,
+    'total_flags': visible.length,
+    'counts': counts,
+    'flags': [
+      for (final f in visible.take(limit))
+        {
+          'kind': f.kind.name,
+          'base_ref': f.baseRef,
+          'witness_ref': f.witnessRef,
+          'base': f.baseText,
+          'witness': f.witnessText,
+          'context': f.context,
+          if (f.detail != null) 'detail': f.detail,
+        },
+    ],
+    if (visible.length > limit) 'more': visible.length - limit,
+  };
+}
