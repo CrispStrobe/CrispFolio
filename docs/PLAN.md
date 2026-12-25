@@ -62,16 +62,3 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       [cstr/ancient-greek-accents-GGUF](https://huggingface.co/cstr/ancient-greek-accents-GGUF).
       After that, their addresses in `markModels` name a commit instead of `main`. Not tried on a
       real phone yet.
-23. **Manuscript transcription (HTR)** for medieval codices such as `manuscripta.at` (Latin,
-    Middle High and Early New High German, plus Ancient Greek, Hebrew, Arabic, Syriac and Persian).
-    Default output is strictly diplomatic so the transcribed source is never normalised; abbreviation
-    expansion and post-correction live in an optional separate layer with provenance. Models and C++
-    ports belong in CrispEmbed (`HTR-01` `kraken-ppocrv6-{tiny,small,medium}` Apache-2.0, `HTR-02`
-    `LaMOP/TrOCR_Manicule_2026_Latin_Medieval` and `tridis_v2_HTR_historical_manuscripts` MIT,
-    `HTR-03` `kraken-blla-base` Apache-2.0 baseline/region segmenter, `HTR-04`
-    `ENC-PSL/Medusa0.2Line-4B` CC-BY-4.0 on Qwen3.5-4B; avoid `stanford-oval/churro-3B`, whose
-    Qwen Research License is non-commercial). One lane at a time, each a branch of its own:
-    - **FH-3, High-accuracy local models and optional expansion layer** (after CrispEmbed
-      `HTR-02` + `HTR-04`): support `Medusa0.2Line-4B`, medieval TrOCR, and optional
-      `--redo=doubtful` / LLM-backed expansion as a separate provenance-tagged layer linked to the
-      diplomatic text.

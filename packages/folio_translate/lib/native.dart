@@ -654,13 +654,16 @@ class NativeEncoder implements Encoder, Closeable {
 }
 
 /// Segments and diplomatically transcribes manuscript folio images using
-/// CrispEmbed's Kraken BLLA segmenter (`crispembed_blla_*`) and Kraken
-/// PP-OCRv6 recognizer (`ppocrv6_ocr_*`) inside one persistent worker isolate.
-class NativeHtrEngine implements HtrEngine, Closeable {
+/// CrispEmbed's Kraken BLLA segmenter (`crispembed_blla_*`) and a pluggable
+/// recognizer (`ppocrv6_ocr_*`, `math_ocr_*` for medieval TrOCR, or
+/// `qwen35_ocr_*` for `Medusa0.2Line-4B`) inside one persistent worker isolate.
+class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
   NativeHtrEngine(
     this.library, {
-    required this.segmenterModel,
+    this.segmenterModel = '',
     required this.recognizerModel,
+    this.recognizerKind = HtrRecognizerKind.auto,
+    this.recognizerPrompt = '',
     this.threads = 4,
     this.idle = _idle,
   });
@@ -677,22 +680,30 @@ class NativeHtrEngine implements HtrEngine, Closeable {
   /// Path to `libfolio_crispembed` / `libcrispembed`.
   final String library;
 
-  /// Path to the Kraken BLLA GGUF (`arch="kraken_blla"`).
+  /// Path to the Kraken BLLA GGUF (`arch="kraken_blla"`). May be empty when
+  /// only calling [recognizeLines].
   final String segmenterModel;
 
-  /// Path to the Kraken PP-OCRv6 GGUF (`arch="ppocrv6"`).
+  /// Path to the recognizer GGUF (`ppocrv6`, `trocr`, or `qwen35_ocr`).
   final String recognizerModel;
+
+  /// Recognizer architecture family, or [HtrRecognizerKind.auto] to detect
+  /// from the GGUF `general.architecture` metadata.
+  final HtrRecognizerKind recognizerKind;
+
+  /// Optional prompt passed to `qwen35_ocr` VLM recognizers.
+  final String recognizerPrompt;
 
   final int threads;
   final Duration idle;
 
-  late final _worker = _NativeWorker(_work, (
-    library,
-    segmenterModel,
-    recognizerModel,
-    threads,
-    idle,
-  ));
+  @override
+  String get recognizerName => _basename(recognizerModel);
+
+  late final _worker = _NativeWorker(
+    _work,
+    (library, segmenterModel, recognizerModel, recognizerKind.index, recognizerPrompt, threads, idle),
+  );
 
   @override
   Future<void> close() => _worker.close();
@@ -705,6 +716,7 @@ class NativeHtrEngine implements HtrEngine, Closeable {
     HtrCropMode cropMode = HtrCropMode.band,
   }) async {
     final answer = await _worker.call((
+      'page',
       TransferableTypedData.fromList([imageBytes]),
       baselineThreshold,
       regionThreshold,
@@ -712,6 +724,24 @@ class NativeHtrEngine implements HtrEngine, Closeable {
     ));
     if (answer is! String) throw FormatException('${(answer as List).first}');
     return HtrPageResult.fromJson(jsonDecode(answer) as Map<String, Object?>);
+  }
+
+  @override
+  Future<List<HtrLine>> recognizeLines(
+    Uint8List imageBytes,
+    List<HtrLine> lines, {
+    HtrCropMode cropMode = HtrCropMode.band,
+  }) async {
+    if (lines.isEmpty) return const [];
+    final answer = await _worker.call((
+      'lines',
+      TransferableTypedData.fromList([imageBytes]),
+      jsonEncode([for (final l in lines) l.toJson()]),
+      cropMode == HtrCropMode.polygonMask,
+    ));
+    if (answer is! String) throw FormatException('${(answer as List).first}');
+    final decoded = jsonDecode(answer) as List<Object?>;
+    return [for (final item in decoded) HtrLine.fromJson(item as Map<String, Object?>)];
   }
 
   static bool _pointInPolygon(double x, double y, List<HtrPoint> poly) {
@@ -731,10 +761,25 @@ class NativeHtrEngine implements HtrEngine, Closeable {
     return idx < 0 ? path : path.substring(idx + 1);
   }
 
+  static HtrRecognizerKind _resolveKind(HtrRecognizerKind requested, String modelPath) {
+    if (requested != HtrRecognizerKind.auto) return requested;
+    try {
+      final f = File(modelPath).openSync();
+      try {
+        final prefix = f.readSync(262144);
+        return detectHtrRecognizerKind(prefix);
+      } finally {
+        f.closeSync();
+      }
+    } on FileSystemException {
+      return HtrRecognizerKind.ppocrv6;
+    }
+  }
+
   static Future<void> _work((SendPort, Object) init) async {
     final (handshake, config) = init;
-    final (library, segModel, recModel, threads, idle) =
-        config as (String, String, String, int, Duration);
+    final (library, segModel, recModel, kindIdx, recPrompt, threads, idle) =
+        config as (String, String, String, int, String, int, Duration);
     final DynamicLibrary code;
     try {
       code = DynamicLibrary.open(library);
@@ -743,55 +788,178 @@ class NativeHtrEngine implements HtrEngine, Closeable {
       return;
     }
 
-    final bllaInit = code
-        .lookupFunction<
-          Pointer<Void> Function(Pointer<Utf8>, Int),
-          Pointer<Void> Function(Pointer<Utf8>, int)
-        >('crispembed_blla_init');
-    final bllaFree = code
-        .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
-          'crispembed_blla_free',
-        );
-    final bllaSegment = code
-        .lookupFunction<
-          Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, Int, Int, Int, Float, Float),
-          Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, int, int, int, double, double)
-        >('crispembed_blla_segment');
-    final bllaLastError = code
-        .lookupFunction<
-          Pointer<Utf8> Function(Pointer<Void>),
-          Pointer<Utf8> Function(Pointer<Void>)
-        >('crispembed_blla_last_error');
+    final resolvedKind = _resolveKind(HtrRecognizerKind.values[kindIdx], recModel);
 
-    final recInit = code
-        .lookupFunction<
-          Pointer<Void> Function(Pointer<Utf8>, Int),
-          Pointer<Void> Function(Pointer<Utf8>, int)
-        >('ppocrv6_ocr_init');
-    final recFree = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
-      'ppocrv6_ocr_free',
-    );
-    final recRaw = code
-        .lookupFunction<
-          Pointer<Utf8> Function(
-            Pointer<Void>,
-            Pointer<Uint8>,
-            Int,
-            Int,
-            Int,
-            Pointer<Int>,
-            Pointer<Float>,
-          ),
-          Pointer<Utf8> Function(
-            Pointer<Void>,
-            Pointer<Uint8>,
-            int,
-            int,
-            int,
-            Pointer<Int>,
-            Pointer<Float>,
-          )
-        >('ppocrv6_ocr_recognize_raw_with_confidence');
+    Pointer<Void> Function(Pointer<Utf8>, int)? bllaInit;
+    void Function(Pointer<Void>)? bllaFree;
+    Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, int, int, int, double, double)? bllaSegment;
+    Pointer<Utf8> Function(Pointer<Void>)? bllaLastError;
+    if (segModel.isNotEmpty) {
+      bllaInit = code
+          .lookupFunction<
+            Pointer<Void> Function(Pointer<Utf8>, Int),
+            Pointer<Void> Function(Pointer<Utf8>, int)
+          >('crispembed_blla_init');
+      bllaFree = code
+          .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+            'crispembed_blla_free',
+          );
+      bllaSegment = code
+          .lookupFunction<
+            Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, Int, Int, Int, Float, Float),
+            Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, int, int, int, double, double)
+          >('crispembed_blla_segment');
+      bllaLastError = code
+          .lookupFunction<Pointer<Utf8> Function(Pointer<Void>), Pointer<Utf8> Function(Pointer<Void>)>(
+            'crispembed_blla_last_error',
+          );
+    }
+
+    late final Pointer<Void> Function(Pointer<Utf8>, int) recInit;
+    late final void Function(Pointer<Void>) recFree;
+    late final (String, double) Function(
+      Arena arena,
+      Pointer<Void> rec,
+      Pointer<Uint8> cropPtr,
+      int cw,
+      int ch,
+    )
+    recognizeCrop;
+
+    try {
+      switch (resolvedKind) {
+        case HtrRecognizerKind.auto || HtrRecognizerKind.ppocrv6:
+          recInit = code
+              .lookupFunction<
+                Pointer<Void> Function(Pointer<Utf8>, Int),
+                Pointer<Void> Function(Pointer<Utf8>, int)
+              >('ppocrv6_ocr_init');
+          recFree = code
+              .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+                'ppocrv6_ocr_free',
+              );
+          final recRaw = code
+              .lookupFunction<
+                Pointer<Utf8> Function(
+                  Pointer<Void>,
+                  Pointer<Uint8>,
+                  Int,
+                  Int,
+                  Int,
+                  Pointer<Int>,
+                  Pointer<Float>,
+                ),
+                Pointer<Utf8> Function(
+                  Pointer<Void>,
+                  Pointer<Uint8>,
+                  int,
+                  int,
+                  int,
+                  Pointer<Int>,
+                  Pointer<Float>,
+                )
+              >('ppocrv6_ocr_recognize_raw_with_confidence');
+          recognizeCrop = (arena, rec, cropPtr, cw, ch) {
+            final outLen = arena<Int>()..value = 0;
+            final meanConf = arena<Float>()..value = -1.0;
+            final txtPtr = recRaw(rec, cropPtr, cw, ch, 3, outLen, meanConf);
+            final text = txtPtr == nullptr
+                ? ''
+                : utf8.decode(
+                    txtPtr.cast<Uint8>().asTypedList(max(0, outLen.value)),
+                    allowMalformed: true,
+                  );
+            return (text, meanConf.value);
+          };
+
+        case HtrRecognizerKind.trocr:
+          recInit = code
+              .lookupFunction<
+                Pointer<Void> Function(Pointer<Utf8>, Int),
+                Pointer<Void> Function(Pointer<Utf8>, int)
+              >('math_ocr_init');
+          recFree = code
+              .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+                'math_ocr_free',
+              );
+          final recRaw = code
+              .lookupFunction<
+                Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, Int, Int, Int, Pointer<Int>),
+                Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, int, int, int, Pointer<Int>)
+              >('math_ocr_recognize_raw');
+          final recMeanConf = code
+              .lookupFunction<Float Function(Pointer<Void>), double Function(Pointer<Void>)>(
+                'math_ocr_mean_confidence',
+              );
+          recognizeCrop = (arena, rec, cropPtr, cw, ch) {
+            final outLen = arena<Int>()..value = 0;
+            final txtPtr = recRaw(rec, cropPtr, cw, ch, 3, outLen);
+            final text = txtPtr == nullptr
+                ? ''
+                : utf8.decode(
+                    txtPtr.cast<Uint8>().asTypedList(max(0, outLen.value)),
+                    allowMalformed: true,
+                  );
+            final conf = txtPtr == nullptr ? -1.0 : recMeanConf(rec);
+            return (text, conf);
+          };
+
+        case HtrRecognizerKind.qwen35:
+          recInit = code
+              .lookupFunction<
+                Pointer<Void> Function(Pointer<Utf8>, Int),
+                Pointer<Void> Function(Pointer<Utf8>, int)
+              >('qwen35_ocr_init');
+          recFree = code
+              .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+                'qwen35_ocr_free',
+              );
+          final recRaw = code
+              .lookupFunction<
+                Pointer<Utf8> Function(
+                  Pointer<Void>,
+                  Pointer<Uint8>,
+                  Int,
+                  Int,
+                  Int,
+                  Pointer<Utf8>,
+                  Pointer<Int>,
+                ),
+                Pointer<Utf8> Function(
+                  Pointer<Void>,
+                  Pointer<Uint8>,
+                  int,
+                  int,
+                  int,
+                  Pointer<Utf8>,
+                  Pointer<Int>,
+                )
+              >('qwen35_ocr_recognize_raw');
+          final recMeanConf = code
+              .lookupFunction<Float Function(Pointer<Void>), double Function(Pointer<Void>)>(
+                'qwen35_ocr_mean_confidence',
+              );
+          final effectivePrompt = recPrompt.isNotEmpty
+              ? recPrompt
+              : 'Transcribe this medieval manuscript line diplomatically without normalizing spelling or expanding abbreviations.';
+          recognizeCrop = (arena, rec, cropPtr, cw, ch) {
+            final outLen = arena<Int>()..value = 0;
+            final promptPtr = effectivePrompt.toNativeUtf8(allocator: arena);
+            final txtPtr = recRaw(rec, cropPtr, cw, ch, 3, promptPtr, outLen);
+            final text = txtPtr == nullptr
+                ? ''
+                : utf8.decode(
+                    txtPtr.cast<Uint8>().asTypedList(max(0, outLen.value)),
+                    allowMalformed: true,
+                  );
+            final conf = txtPtr == nullptr ? -1.0 : recMeanConf(rec);
+            return (text, conf);
+          };
+      }
+    } on ArgumentError catch (e) {
+      handshake.send(['Library $library does not export ${resolvedKind.name} symbols: $e']);
+      return;
+    }
 
     final stbiLoad = code
         .lookupFunction<
@@ -819,33 +987,94 @@ class NativeHtrEngine implements HtrEngine, Closeable {
 
     Pointer<Void> blla = nullptr;
     Pointer<Void> rec = nullptr;
-    bool openBoth() {
+    bool openModels() {
       return using((arena) {
-        blla = bllaInit(segModel.toNativeUtf8(allocator: arena), threads);
-        if (blla == nullptr) return false;
+        if (bllaInit != null) {
+          blla = bllaInit(segModel.toNativeUtf8(allocator: arena), threads);
+          if (blla == nullptr) return false;
+        }
         rec = recInit(recModel.toNativeUtf8(allocator: arena), threads);
         if (rec == nullptr) {
-          bllaFree(blla);
-          blla = nullptr;
+          if (blla != nullptr && bllaFree != null) {
+            bllaFree(blla);
+            blla = nullptr;
+          }
           return false;
         }
         return true;
       });
     }
 
-    void closeBoth() {
+    void closeModels() {
       if (rec != nullptr) {
         recFree(rec);
         rec = nullptr;
       }
-      if (blla != nullptr) {
+      if (blla != nullptr && bllaFree != null) {
         bllaFree(blla);
         blla = nullptr;
       }
     }
 
+    List<HtrLine> recognizeLineList(
+      Arena arena,
+      Uint8List pagePixels,
+      int w,
+      int h,
+      List<HtrLine> targets,
+      bool polyMask,
+    ) {
+      final out = <HtrLine>[];
+      for (final parsed in targets) {
+        if (parsed.bbox.length < 4) {
+          out.add(parsed);
+          continue;
+        }
+        const pad = 4;
+        final x0 = max(0, parsed.bbox[0].floor() - pad);
+        final y0 = max(0, parsed.bbox[1].floor() - pad);
+        final x1 = min(w, parsed.bbox[2].ceil() + pad);
+        final y1 = min(h, parsed.bbox[3].ceil() + pad);
+        final cw = x1 - x0;
+        final ch = y1 - y0;
+        if (cw <= 1 || ch <= 1) {
+          out.add(parsed);
+          continue;
+        }
+
+        final cropPtr = arena<Uint8>(cw * ch * 3);
+        final cropView = cropPtr.asTypedList(cw * ch * 3);
+        final useMask = polyMask && parsed.boundary.length >= 3;
+        if (!useMask) {
+          for (var cy = 0; cy < ch; cy++) {
+            final srcRow = ((y0 + cy) * w + x0) * 3;
+            final dstRow = cy * cw * 3;
+            cropView.setRange(dstRow, dstRow + cw * 3, pagePixels, srcRow);
+          }
+        } else {
+          cropView.fillRange(0, cw * ch * 3, 255);
+          for (var cy = 0; cy < ch; cy++) {
+            final py = y0 + cy + 0.5;
+            for (var cx = 0; cx < cw; cx++) {
+              if (_pointInPolygon(x0 + cx + 0.5, py, parsed.boundary)) {
+                final si = ((y0 + cy) * w + (x0 + cx)) * 3;
+                final di = (cy * cw + cx) * 3;
+                cropView[di] = pagePixels[si];
+                cropView[di + 1] = pagePixels[si + 1];
+                cropView[di + 2] = pagePixels[si + 2];
+              }
+            }
+          }
+        }
+
+        final (text, conf) = recognizeCrop(arena, rec, cropPtr, cw, ch);
+        out.add(parsed.withReading(text: text, confidence: conf));
+      }
+      return out;
+    }
+
     final unreadable = 'The library cannot read the HTR models ($segModel, $recModel)';
-    if (!openBoth()) {
+    if (!openModels()) {
       handshake.send([unreadable]);
       return;
     }
@@ -867,134 +1096,115 @@ class NativeHtrEngine implements HtrEngine, Closeable {
         rest?.cancel();
         final (request, SendPort reply) = message as (Object, SendPort);
         try {
-          if (blla == nullptr || rec == nullptr) {
-            if (!openBoth()) {
+          if (rec == nullptr || (bllaInit != null && blla == nullptr)) {
+            if (!openModels()) {
               reply.send([unreadable]);
               continue;
             }
           }
-          final (TransferableTypedData tdata, double blThresh, double regThresh, bool polyMask) =
-              request as (TransferableTypedData, double, double, bool);
-          final encoded = tdata.materialize().asUint8List();
 
-          final result = using<Object>((arena) {
-            final inBuf = arena<Uint8>(encoded.length);
-            inBuf.asTypedList(encoded.length).setAll(0, encoded);
-            final pw = arena<Int>();
-            final ph = arena<Int>();
-            final pch = arena<Int>();
-            final rgb = stbiLoad(inBuf, encoded.length, pw, ph, pch, 3);
-            if (rgb == nullptr || pw.value <= 0 || ph.value <= 0) {
-              return ['Cannot decode folio image bytes'];
+          if (request case (
+            'page',
+            final TransferableTypedData tdata,
+            final double blThresh,
+            final double regThresh,
+            final bool polyMask,
+          )) {
+            if (blla == nullptr || bllaSegment == null) {
+              reply.send(['No segmenter model configured for full-page transcription']);
+              continue;
             }
-            try {
-              final w = pw.value;
-              final h = ph.value;
-              final segPtr = bllaSegment(blla, rgb, w, h, 3, blThresh, regThresh);
-              if (segPtr == nullptr) {
-                final errPtr = bllaLastError(blla);
-                final errMsg = errPtr == nullptr ? 'segmentation failed' : errPtr.toDartString();
-                return ['BLLA segmentation failed: $errMsg'];
+            final encoded = tdata.materialize().asUint8List();
+            final result = using<Object>((arena) {
+              final inBuf = arena<Uint8>(encoded.length);
+              inBuf.asTypedList(encoded.length).setAll(0, encoded);
+              final pw = arena<Int>();
+              final ph = arena<Int>();
+              final pch = arena<Int>();
+              final rgb = stbiLoad(inBuf, encoded.length, pw, ph, pch, 3);
+              if (rgb == nullptr || pw.value <= 0 || ph.value <= 0) {
+                return ['Cannot decode folio image bytes'];
               }
-              final segJson = jsonDecode(segPtr.toDartString()) as Map<String, Object?>;
-              final regions = [
-                for (final r in (segJson['regions'] as List<Object?>? ?? const []))
-                  HtrRegion.fromJson(r as Map<String, Object?>),
-              ];
-              final rawLines = (segJson['lines'] as List<Object?>? ?? const [])
-                  .cast<Map<String, Object?>>();
-
-              final pagePixels = rgb.asTypedList(w * h * 3);
-              final outLen = arena<Int>();
-              final meanConf = arena<Float>();
-              final lines = <HtrLine>[];
-
-              for (final rawLine in rawLines) {
-                final parsed = HtrLine.fromJson(rawLine);
-                if (parsed.bbox.length < 4) continue;
-                const pad = 4;
-                final x0 = max(0, parsed.bbox[0].floor() - pad);
-                final y0 = max(0, parsed.bbox[1].floor() - pad);
-                final x1 = min(w, parsed.bbox[2].ceil() + pad);
-                final y1 = min(h, parsed.bbox[3].ceil() + pad);
-                final cw = x1 - x0;
-                final ch = y1 - y0;
-                if (cw <= 1 || ch <= 1) continue;
-
-                final cropPtr = arena<Uint8>(cw * ch * 3);
-                final cropView = cropPtr.asTypedList(cw * ch * 3);
-                final useMask = polyMask && parsed.boundary.length >= 3;
-                if (!useMask) {
-                  for (var cy = 0; cy < ch; cy++) {
-                    final srcRow = ((y0 + cy) * w + x0) * 3;
-                    final dstRow = cy * cw * 3;
-                    cropView.setRange(dstRow, dstRow + cw * 3, pagePixels, srcRow);
-                  }
-                } else {
-                  cropView.fillRange(0, cw * ch * 3, 255);
-                  for (var cy = 0; cy < ch; cy++) {
-                    final py = y0 + cy + 0.5;
-                    for (var cx = 0; cx < cw; cx++) {
-                      if (_pointInPolygon(x0 + cx + 0.5, py, parsed.boundary)) {
-                        final si = ((y0 + cy) * w + (x0 + cx)) * 3;
-                        final di = (cy * cw + cx) * 3;
-                        cropView[di] = pagePixels[si];
-                        cropView[di + 1] = pagePixels[si + 1];
-                        cropView[di + 2] = pagePixels[si + 2];
-                      }
-                    }
-                  }
+              try {
+                final w = pw.value;
+                final h = ph.value;
+                final segPtr = bllaSegment!(blla, rgb, w, h, 3, blThresh, regThresh);
+                if (segPtr == nullptr) {
+                  final errPtr = bllaLastError!(blla);
+                  final errMsg = errPtr == nullptr ? 'segmentation failed' : errPtr.toDartString();
+                  return ['BLLA segmentation failed: $errMsg'];
                 }
-
-                outLen.value = 0;
-                meanConf.value = -1.0;
-                final txtPtr = recRaw(rec, cropPtr, cw, ch, 3, outLen, meanConf);
-                final text = txtPtr == nullptr
-                    ? ''
-                    : utf8.decode(
-                        txtPtr.cast<Uint8>().asTypedList(max(0, outLen.value)),
-                        allowMalformed: true,
-                      );
-                lines.add(
-                  HtrLine(
-                    id: parsed.id,
-                    type: parsed.type,
-                    regionId: parsed.regionId,
-                    column: parsed.column,
-                    baseline: parsed.baseline,
-                    boundary: parsed.boundary,
-                    bbox: parsed.bbox,
-                    score: parsed.score,
-                    text: text,
-                    confidence: meanConf.value,
-                  ),
+                final segJson = jsonDecode(segPtr.toDartString()) as Map<String, Object?>;
+                final regions = [
+                  for (final r in (segJson['regions'] as List<Object?>? ?? const []))
+                    HtrRegion.fromJson(r as Map<String, Object?>),
+                ];
+                final parsedLines = [
+                  for (final rawLine
+                      in (segJson['lines'] as List<Object?>? ?? const []).cast<Map<String, Object?>>())
+                    HtrLine.fromJson(rawLine),
+                ];
+                final pagePixels = rgb.asTypedList(w * h * 3);
+                final lines = recognizeLineList(arena, pagePixels, w, h, parsedLines, polyMask);
+                return jsonEncode(
+                  HtrPageResult(
+                    width: w,
+                    height: h,
+                    regions: regions,
+                    lines: lines,
+                    segmenter: segName,
+                    recognizer: recName,
+                  ).toJson(),
                 );
+              } finally {
+                stbiFree(rgb.cast<Void>());
               }
-
-              return jsonEncode(
-                HtrPageResult(
-                  width: w,
-                  height: h,
-                  regions: regions,
-                  lines: lines,
-                  segmenter: segName,
-                  recognizer: recName,
-                ).toJson(),
-              );
-            } finally {
-              stbiFree(rgb.cast<Void>());
-            }
-          });
-          reply.send(result);
+            });
+            reply.send(result);
+          } else if (request case (
+            'lines',
+            final TransferableTypedData tdata,
+            final String linesJson,
+            final bool polyMask,
+          )) {
+            final encoded = tdata.materialize().asUint8List();
+            final targets = [
+              for (final item in (jsonDecode(linesJson) as List<Object?>))
+                HtrLine.fromJson(item as Map<String, Object?>),
+            ];
+            final result = using<Object>((arena) {
+              final inBuf = arena<Uint8>(encoded.length);
+              inBuf.asTypedList(encoded.length).setAll(0, encoded);
+              final pw = arena<Int>();
+              final ph = arena<Int>();
+              final pch = arena<Int>();
+              final rgb = stbiLoad(inBuf, encoded.length, pw, ph, pch, 3);
+              if (rgb == nullptr || pw.value <= 0 || ph.value <= 0) {
+                return ['Cannot decode folio image bytes'];
+              }
+              try {
+                final w = pw.value;
+                final h = ph.value;
+                final pagePixels = rgb.asTypedList(w * h * 3);
+                final updated = recognizeLineList(arena, pagePixels, w, h, targets, polyMask);
+                return jsonEncode([for (final l in updated) l.toJson()]);
+              } finally {
+                stbiFree(rgb.cast<Void>());
+              }
+            });
+            reply.send(result);
+          } else {
+            reply.send(['Unknown HTR worker request']);
+          }
         } on Object catch (e) {
           reply.send(['$e']);
         }
-        rest = Timer(idle, closeBoth);
+        rest = Timer(idle, closeModels);
       }
     } finally {
       rest?.cancel();
       commands.close();
-      closeBoth();
+      closeModels();
       closeAck?.send(true);
     }
   }

@@ -4,6 +4,20 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **FH-3, High-accuracy local HTR models, `--redo=doubtful`, and LLM/semi-diplomatic `folio expand`**:
+  exported `math_ocr_*` (medieval TrOCR) and `qwen35_ocr_*` (`Medusa0.2Line-4B`) conditionally
+  alongside Kraken BLLA and PP-OCRv6 in `native/crispembed.cmake`; extended `NativeHtrEngine`
+  (`packages/folio_translate/lib/native.dart`, `src/htr.dart`) with GGUF `general.architecture`
+  auto-detection (`ppocrv6`, `trocr`, `qwen35`) and targeted `HtrLineRecognizer.recognizeLines`
+  without re-segmentation; added `--redo=doubtful`, `--engine`, and `--prompt` to `folio transcribe`
+  (`transcribe.dart`, `cli.dart`); added model-backed `folio expand` (`--model` / `--recognizer`)
+  and `expandManuscript` (`packages/folio_tools/lib/src/expand.dart`, `services.dart`) supporting
+  both BYOK LLM services (`ServiceExpansionBackend`) and local semi-diplomatic HTR
+  (`HtrExpansionBackend`, e.g. `tridis_v2`) to derive a separate, provenance-tagged linked pack
+  with preserved `page`/`line` coordinates while leaving the diplomatic base pack byte-for-byte
+  immutable (alongside FH-3a's deterministic rule-based `folio expand`). Verified with
+  `packages/folio_tools/test/expand_test.dart`, the full `folio_tools` suite, and
+  `dart run tool/licence_check.dart --require-app`.
 - **CIT-2, Citation links and explorer in the app**: added app-level citation resolution,
   `Expando`-cached whole-pack graph index, and preview snippets (`app/lib/parts/citations.dart`);
   rendered verified inline citations in `PassageText` with category-coloured underlines (Scripture,

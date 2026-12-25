@@ -19,6 +19,64 @@ List<String> _numbered(String answer, int count) {
 }
 
 extension _ServiceAdapters on TranslationService {
+  /// Sends a system + user prompt to a `chat` or `claude` LLM endpoint and
+  /// returns the raw text reply (with any `<think>...</think>` block stripped).
+  Future<String> _completeText(http.Client client, String system, String user) async {
+    if (kind == ServiceKind.chat) {
+      final j = await _send(
+        client,
+        'chat/completions',
+        headers: {if (key.isNotEmpty) 'Authorization': 'Bearer $key'},
+        body: {
+          'model': model,
+          'messages': [
+            {'role': 'system', 'content': system},
+            {'role': 'user', 'content': user},
+          ],
+        },
+      );
+      if (j case {'usage': {'prompt_tokens': final int sent, 'completion_tokens': final int got}}) {
+        tokensSent += sent;
+        tokensReceived += got;
+      }
+      return switch (j) {
+        {'choices': [{'finish_reason': 'length'}, ...]} => '',
+        {'choices': [{'message': {'content': final String s}}, ...]} =>
+          s.replaceAll(RegExp('<think>.*?</think>', dotAll: true), '').trim(),
+        _ => throw _none(j),
+      };
+    }
+    if (kind == ServiceKind.claude) {
+      final j = await _send(
+        client,
+        'messages',
+        headers: _claude,
+        body: {
+          'model': model,
+          'max_tokens': 16000,
+          'system': system,
+          'messages': [
+            {'role': 'user', 'content': user},
+          ],
+        },
+      );
+      if (j case {'usage': {'input_tokens': final int sent, 'output_tokens': final int got}}) {
+        tokensSent += sent;
+        tokensReceived += got;
+      }
+      return switch (j) {
+        {'stop_reason': 'refusal'} => throw ServiceError('$model declined to answer this'),
+        {'stop_reason': 'max_tokens'} => '',
+        {'content': final List<Object?> parts} => [
+          for (final p in parts)
+            if (p case {'type': 'text', 'text': final String s}) s,
+        ].join().replaceAll(RegExp('<think>.*?</think>', dotAll: true), '').trim(),
+        _ => throw _none(j),
+      };
+    }
+    throw ServiceError('$title does not support general prompts', lasting: true);
+  }
+
   /// The translations of [texts], which begin with [passage]. Not as many as
   /// were asked for if the service has mixed them up or stopped too early.
   Future<List<String>> _ask(

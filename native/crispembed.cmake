@@ -12,6 +12,8 @@ if(NOT MSVC)
     src/crispembed.cpp
     src/ppocrv6_ocr.cpp
     src/kraken_blla.cpp
+    src/math_ocr.cpp
+    src/qwen35_ocr.cpp
     src/image_preprocess.cpp
     PROPERTIES COMPILE_OPTIONS -fvisibility=default
   )
@@ -50,6 +52,18 @@ function(add_folio)
       ppocrv6_ocr_init ppocrv6_ocr_recognize_raw
       ppocrv6_ocr_recognize_raw_with_confidence ppocrv6_ocr_free
       stbi_load_from_memory stbi_image_free
+    )
+  endif()
+  # Medieval TrOCR (HTR-02) and Qwen3.5 OCR (HTR-04) recognizers (FH-3).
+  if(EXISTS ${CMAKE_SOURCE_DIR}/src/math_ocr.cpp)
+    list(APPEND functions
+      math_ocr_init math_ocr_recognize_raw math_ocr_mean_confidence math_ocr_free
+    )
+  endif()
+  if(EXISTS ${CMAKE_SOURCE_DIR}/src/qwen35_ocr.cpp)
+    list(APPEND functions
+      qwen35_ocr_init qwen35_ocr_recognize_raw qwen35_ocr_mean_confidence
+      qwen35_ocr_last_error qwen35_ocr_free
     )
   endif()
   folio_library(${functions})

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 /// A 2D point in original folio image pixel coordinates.
@@ -78,8 +79,21 @@ class HtrLine {
   final double score;
   final String text;
 
-  /// Mean CTC confidence in `[0, 1]`, or `-1` when unavailable.
+  /// Mean token/CTC confidence in `[0, 1]`, or `-1` when unavailable.
   final double confidence;
+
+  HtrLine withReading({required String text, required double confidence}) => HtrLine(
+    id: id,
+    type: type,
+    regionId: regionId,
+    column: column,
+    baseline: baseline,
+    boundary: boundary,
+    bbox: bbox,
+    score: score,
+    text: text,
+    confidence: confidence,
+  );
 
   Map<String, Object?> toJson() => {
     'id': id,
@@ -164,12 +178,132 @@ enum HtrCropMode {
   polygonMask,
 }
 
+/// Native CrispEmbed recognizer engine family.
+enum HtrRecognizerKind {
+  /// Inspect the GGUF `general.architecture` metadata automatically.
+  auto,
+
+  /// Kraken / Paddle PP-OCRv6 CTC recognizer (`arch="ppocrv6"`).
+  ppocrv6,
+
+  /// Medieval / handwriting TrOCR encoder-decoder (`arch="trocr"`, `math_ocr_*`).
+  trocr,
+
+  /// Qwen3.5-VL line OCR recognizer (`arch="qwen35_ocr"`, e.g. `Medusa0.2Line-4B`).
+  qwen35,
+}
+
+/// Reads `general.architecture` from the prefix of a GGUF v3 file without
+/// loading tensor data into memory. Returns `null` if not found or truncated.
+String? peekGgufArchitecture(Uint8List prefix) {
+  if (prefix.length < 24) return null;
+  if (prefix[0] != 0x47 || prefix[1] != 0x47 || prefix[2] != 0x55 || prefix[3] != 0x46) {
+    return null; // 'GGUF'
+  }
+  final data = ByteData.sublistView(prefix);
+  final version = data.getUint32(4, Endian.little);
+  if (version != 2 && version != 3) return null;
+  final kvCount = data.getUint32(16, Endian.little);
+  var at = 24;
+
+  bool need(int n) => n >= 0 && at + n <= prefix.length;
+  int? u32() {
+    if (!need(4)) return null;
+    final v = data.getUint32(at, Endian.little);
+    at += 4;
+    return v;
+  }
+
+  int? u64() {
+    if (!need(8)) return null;
+    final lo = data.getUint32(at, Endian.little);
+    final hi = data.getUint32(at + 4, Endian.little);
+    at += 8;
+    return hi * 0x100000000 + lo;
+  }
+
+  String? str() {
+    final len = u64();
+    if (len == null || !need(len)) return null;
+    final s = utf8.decode(Uint8List.sublistView(prefix, at, at + len), allowMalformed: true);
+    at += len;
+    return s;
+  }
+
+  bool skipValue(int type) {
+    switch (type) {
+      case 0 || 1 || 7: // u8, i8, bool
+        if (!need(1)) return false;
+        at += 1;
+        return true;
+      case 2 || 3: // u16, i16
+        if (!need(2)) return false;
+        at += 2;
+        return true;
+      case 4 || 5 || 6: // u32, i32, f32
+        if (!need(4)) return false;
+        at += 4;
+        return true;
+      case 8: // string
+        return str() != null;
+      case 9: // array
+        final elemType = u32();
+        final count = u64();
+        if (elemType == null || count == null) return false;
+        for (var i = 0; i < count; i++) {
+          if (!skipValue(elemType)) return false;
+        }
+        return true;
+      case 10 || 11 || 12: // u64, i64, f64
+        if (!need(8)) return false;
+        at += 8;
+        return true;
+      default:
+        return false;
+    }
+  }
+
+  for (var i = 0; i < kvCount; i++) {
+    final key = str();
+    final type = u32();
+    if (key == null || type == null) return null;
+    if (key == 'general.architecture' && type == 8) {
+      return str();
+    }
+    if (!skipValue(type)) return null;
+  }
+  return null;
+}
+
+/// Maps a GGUF header prefix to the matching [HtrRecognizerKind], defaulting to
+/// [HtrRecognizerKind.ppocrv6] when unrecognized.
+HtrRecognizerKind detectHtrRecognizerKind(Uint8List ggufPrefix) {
+  final arch = peekGgufArchitecture(ggufPrefix)?.toLowerCase() ?? '';
+  if (arch == 'trocr') return HtrRecognizerKind.trocr;
+  if (arch == 'qwen35_ocr' || arch.startsWith('qwen35')) return HtrRecognizerKind.qwen35;
+  return HtrRecognizerKind.ppocrv6;
+}
+
 /// Segments and diplomatically transcribes manuscript folio images.
 abstract interface class HtrEngine {
   Future<HtrPageResult> transcribeImage(
     Uint8List imageBytes, {
     double baselineThreshold = 0.30,
     double regionThreshold = 0.50,
+    HtrCropMode cropMode = HtrCropMode.band,
+  });
+}
+
+/// Optional capability for re-recognizing specific pre-segmented lines on a
+/// folio image without re-running layout segmentation (used by `--redo=doubtful`
+/// and local semi-diplomatic expansion).
+abstract interface class HtrLineRecognizer {
+  /// Recognizer label for provenance tagging.
+  String get recognizerName;
+
+  Future<List<HtrLine>> recognizeLines(
+    Uint8List imageBytes,
+    List<HtrLine> lines, {
     HtrCropMode cropMode = HtrCropMode.band,
   });
 }

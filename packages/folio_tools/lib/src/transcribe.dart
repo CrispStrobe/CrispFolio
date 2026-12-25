@@ -30,6 +30,18 @@ class FolioImageSource {
   final Future<Uint8List> Function() loadBytes;
 }
 
+/// What [transcribeManuscript] re-runs when cached folio state already exists.
+enum HtrRedoMode {
+  /// Reuse cached folios unchanged; transcribe only missing folios.
+  nothing,
+
+  /// Re-recognize only doubtful (low-confidence or empty) lines on cached folios.
+  doubtful,
+
+  /// Re-segment and re-transcribe every folio from scratch.
+  all,
+}
+
 /// Summary returned by [transcribeManuscript].
 class TranscriptionSummary {
   const TranscriptionSummary({
@@ -40,6 +52,7 @@ class TranscriptionSummary {
     required this.passages,
     required this.words,
     required this.doubtfulLines,
+    this.linesRedone = 0,
     required this.warnings,
     required this.stateDirectory,
   });
@@ -51,6 +64,7 @@ class TranscriptionSummary {
   final int passages;
   final int words;
   final int doubtfulLines;
+  final int linesRedone;
   final Map<String, int> warnings;
   final String stateDirectory;
 
@@ -62,6 +76,7 @@ class TranscriptionSummary {
     'passages': passages,
     'words': words,
     'doubtful_lines': doubtfulLines,
+    'lines_redone': linesRedone,
     'warnings': warnings,
     'state_directory': stateDirectory,
   };
@@ -314,6 +329,11 @@ String _safeFileKey(String folio, int index) {
 /// results atomically under `<library>/htr_state/<id>/`, assembles a strictly
 /// diplomatic `.folio` pack with `line` and `doubt` annotations, and saves it
 /// into [library].
+///
+/// With [redo] set to [HtrRedoMode.doubtful], cached folios keep their
+/// high-confidence lines untouched and re-recognize only doubtful
+/// (low-confidence or empty) lines using [engine] (via [HtrLineRecognizer]
+/// when supported, avoiding re-segmentation).
 Future<TranscriptionSummary> transcribeManuscript(
   FolderLibrary library, {
   required List<FolioImageSource> sources,
@@ -323,6 +343,7 @@ Future<TranscriptionSummary> transcribeManuscript(
   double regionThreshold = 0.50,
   double doubtThreshold = 0.75,
   HtrCropMode cropMode = HtrCropMode.band,
+  HtrRedoMode redo = HtrRedoMode.nothing,
   bool again = false,
   CancellationToken? cancel,
   void Function(int done, int total, String folio, bool cached)? onProgress,
@@ -330,6 +351,7 @@ Future<TranscriptionSummary> transcribeManuscript(
   if (sources.isEmpty) {
     throw UserError('No folios to transcribe');
   }
+  final effectiveRedo = again ? HtrRedoMode.all : redo;
 
   final stateDir = Directory('${library.folder.path}/htr_state/${info.id}');
   stateDir.createSync(recursive: true);
@@ -337,8 +359,12 @@ Future<TranscriptionSummary> transcribeManuscript(
   final pages = <ManuscriptPage>[];
   var transcribed = 0;
   var cached = 0;
+  var linesRedone = 0;
   String? segName;
   String? recName;
+
+  bool isDoubtful(HtrLine line) =>
+      line.text.trim().isEmpty || (line.confidence >= 0 && line.confidence < doubtThreshold);
 
   for (var i = 0; i < sources.length; i++) {
     cancel?.throwIfCancelled();
@@ -359,10 +385,85 @@ Future<TranscriptionSummary> transcribeManuscript(
         ? jsonDecode(await cacheFile.readAsString()) as Map<String, Object?>
         : null;
 
-    if (earlier != null && earlier['made'] == made) {
+    final canUseCache =
+        earlier != null &&
+        (effectiveRedo == HtrRedoMode.doubtful || earlier['made'] == made);
+
+    if (effectiveRedo != HtrRedoMode.all && canUseCache) {
       pageResult = HtrPageResult.fromJson(earlier);
-      cached++;
-      fromCache = true;
+      final doubtfulIdx = [
+        for (var li = 0; li < pageResult.lines.length; li++)
+          if (isDoubtful(pageResult.lines[li])) li,
+      ];
+      if (effectiveRedo == HtrRedoMode.doubtful && doubtfulIdx.isNotEmpty) {
+        final bytes = await source.loadBytes();
+        cancel?.throwIfCancelled();
+        if (engine is HtrLineRecognizer) {
+          final targets = [for (final idx in doubtfulIdx) pageResult.lines[idx]];
+          final updated = await (engine as HtrLineRecognizer).recognizeLines(
+            bytes,
+            targets,
+            cropMode: cropMode,
+          );
+          final mergedLines = List<HtrLine>.of(pageResult.lines);
+          var changed = false;
+          for (var k = 0; k < doubtfulIdx.length && k < updated.length; k++) {
+            final idx = doubtfulIdx[k];
+            final oldLine = mergedLines[idx];
+            final newLine = updated[k];
+            final newHasText = newLine.text.trim().isNotEmpty;
+            final improved =
+                newHasText &&
+                (oldLine.text.trim().isEmpty ||
+                    newLine.confidence > oldLine.confidence ||
+                    newLine.confidence < 0);
+            if (improved) {
+              mergedLines[idx] = newLine;
+              linesRedone++;
+              changed = true;
+            }
+          }
+          if (changed) {
+            final redoRec = (engine as HtrLineRecognizer).recognizerName;
+            final combinedRec = pageResult.recognizer.isEmpty
+                ? redoRec
+                : (redoRec.isEmpty || pageResult.recognizer.contains(redoRec)
+                    ? pageResult.recognizer
+                    : '${pageResult.recognizer} -> $redoRec');
+            pageResult = HtrPageResult(
+              width: pageResult.width,
+              height: pageResult.height,
+              regions: pageResult.regions,
+              lines: mergedLines,
+              segmenter: pageResult.segmenter,
+              recognizer: combinedRec,
+            );
+            final part = File('${cacheFile.path}.part');
+            await part.writeAsString(
+              '${const JsonEncoder.withIndent('  ').convert({'made': earlier['made'] ?? made, ...pageResult.toJson()})}\n',
+            );
+            await part.rename(cacheFile.path);
+          }
+          transcribed++;
+        } else {
+          pageResult = await engine.transcribeImage(
+            bytes,
+            baselineThreshold: baselineThreshold,
+            regionThreshold: regionThreshold,
+            cropMode: cropMode,
+          );
+          linesRedone += doubtfulIdx.length;
+          final part = File('${cacheFile.path}.part');
+          await part.writeAsString(
+            '${const JsonEncoder.withIndent('  ').convert({'made': made, ...pageResult.toJson()})}\n',
+          );
+          await part.rename(cacheFile.path);
+          transcribed++;
+        }
+      } else {
+        cached++;
+        fromCache = true;
+      }
     } else {
       final bytes = await source.loadBytes();
       cancel?.throwIfCancelled();
@@ -408,6 +509,7 @@ Future<TranscriptionSummary> transcribeManuscript(
     passages: built.passageCount,
     words: built.tokenCount,
     doubtfulLines: doubtCount,
+    linesRedone: linesRedone,
     warnings: imported.warnings,
     stateDirectory: stateDir.path,
   );
@@ -417,8 +519,10 @@ Future<TranscriptionSummary> transcribeManuscript(
 /// (`$CRISPEMBED_LIBRARY`, `$FOLIO_HTR_SEGMENTER`, `$FOLIO_HTR_RECOGNIZER`).
 NativeHtrEngine openNativeHtrEngine({
   String? libraryPath,
-  required String segmenterModel,
+  String segmenterModel = '',
   required String recognizerModel,
+  HtrRecognizerKind recognizerKind = HtrRecognizerKind.auto,
+  String recognizerPrompt = '',
   int threads = 4,
 }) {
   final lib = libraryPath ?? nativeLibrary('crispembed');
@@ -430,7 +534,7 @@ NativeHtrEngine openNativeHtrEngine({
   if (!NativeHtrEngine.isIn(lib)) {
     throw UserError('This CrispEmbed cannot read manuscripts yet. It needs a newer one: $lib');
   }
-  if (!File(segmenterModel).existsSync()) {
+  if (segmenterModel.isNotEmpty && !File(segmenterModel).existsSync()) {
     throw UserError('Segmenter model not found: $segmenterModel');
   }
   if (!File(recognizerModel).existsSync()) {
@@ -440,6 +544,8 @@ NativeHtrEngine openNativeHtrEngine({
     lib,
     segmenterModel: segmenterModel,
     recognizerModel: recognizerModel,
+    recognizerKind: recognizerKind,
+    recognizerPrompt: recognizerPrompt,
     threads: threads,
   );
 }

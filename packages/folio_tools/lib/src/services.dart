@@ -96,6 +96,26 @@ class TranslationService implements Machine {
   List<List<int>> batches(Pack pack, List<int> passages) =>
       batchesOf(pack, passages, characters: kind._sizes.$1, passages: 12);
 
+  /// Sends a general system + user prompt to an LLM service (`chat` or `claude`)
+  /// using this service's auth, retry/backoff, and token accounting.
+  Future<String> completePrompt(
+    String system,
+    String user, {
+    http.Client? client,
+  }) async {
+    if (!kind.listens) {
+      throw ServiceError('$title is a fixed translation engine and cannot run paleographic prompts', lasting: true);
+    }
+    if (missing case final reason?) throw ServiceError(reason, lasting: true);
+    final ownClient = client == null;
+    final httpClient = client ?? http.Client();
+    try {
+      return await _completeText(httpClient, system, user);
+    } finally {
+      if (ownClient) httpClient.close();
+    }
+  }
+
   @override
   Stream<MachinePassage> translate(
     Pack pack,

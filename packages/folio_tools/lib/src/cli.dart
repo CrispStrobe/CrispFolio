@@ -7,13 +7,15 @@ import 'dart:typed_data';
 import 'package:args/args.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
-import 'package:folio_translate/folio_translate.dart' show Closeable, HtrCropMode, HtrEngine;
+import 'package:folio_translate/folio_translate.dart'
+    show Closeable, HtrCropMode, HtrEngine, HtrRecognizerKind;
 import 'package:http/http.dart' as http;
 
 import 'cancel.dart';
 import 'commands.dart';
 import 'corpus.dart';
 import 'download.dart';
+import 'expand.dart';
 import 'export.dart';
 import 'folder.dart';
 import 'import_text.dart';
@@ -46,6 +48,7 @@ Future<int> runCli(
   CancellationToken? cancel,
   http.Client? client,
   HtrEngine? htrEngine,
+  ExpansionBackend? expansionBackend,
 }) async {
   final ownedLibrary = library == null;
   final shelf = library ?? FolderLibrary.standard();
@@ -84,6 +87,16 @@ Future<int> runCli(
             cancel: token,
             client: client,
             engineOverride: htrEngine,
+          );
+        case 'expand'
+            when expansionBackend != null ||
+                rest.any((a) => a.startsWith('--model') || a.startsWith('--recognizer')):
+          return await _expand(
+            shelf,
+            rest,
+            cancel: token,
+            client: client,
+            backendOverride: expansionBackend,
           );
         case 'export':
           return await _export(shelf, rest);
@@ -135,20 +148,24 @@ final _own = {
   ),
   'transcribe': (
     'Diplomatically transcribes manuscript scans or IIIF manifests with CrispEmbed HTR',
-    'folio transcribe <image, folder or iiif-manifest>… --id=<id> --segmenter=<blla.gguf> --recognizer=<ppocrv6.gguf>\n\n'
+    'folio transcribe <image, folder or iiif-manifest>… --id=<id> --segmenter=<blla.gguf> --recognizer=<model.gguf>\n\n'
         'Produces a strictly diplomatic pack (never normalises the transcribed text) with per-line\n'
         'coordinates, confidence and doubt annotations. Completed folios are cached so interrupted\n'
-        'runs resume where they stopped.\n\n'
+        'runs resume where they stopped. Recognizer engine (Kraken PP-OCRv6, medieval TrOCR, or\n'
+        'Qwen3.5 Medusa0.2Line) is detected automatically from GGUF metadata.\n\n'
         '  --id         pack id for the transcribed manuscript (required)\n'
         '  --segmenter  Kraken BLLA GGUF path (or \$FOLIO_HTR_SEGMENTER)\n'
-        '  --recognizer Kraken PP-OCRv6 GGUF path (or \$FOLIO_HTR_RECOGNIZER)\n'
+        '  --recognizer recognizer GGUF path: PP-OCRv6, medieval TrOCR, or Medusa0.2Line (or \$FOLIO_HTR_RECOGNIZER)\n'
+        '  --engine     auto (default), ppocrv6, trocr, or qwen35\n'
+        '  --prompt     custom prompt for qwen35 VLM recognizers\n'
         '  --library    CrispEmbed shared library path (or \$CRISPEMBED_LIBRARY)\n'
         '  --folios     folio range to select, e.g. 1r-10v or 3r,4v\n'
         '  --crop       band (default) or polygon-mask\n'
         '  --doubt      confidence threshold below which lines are marked doubtful (0.75)\n'
+        '  --redo       nothing (default), doubtful (re-recognize doubtful lines only), or all\n'
         '  --threads    CPU threads for native inference (4)\n'
         '  --title --author --edition --attribution --source --language --licence\n'
-        '  --again      re-transcribe folios already stored in the resume cache\n'
+        '  --again      alias for --redo=all\n'
         '  --json       machine-readable summary',
   ),
   'export': (
@@ -180,6 +197,18 @@ final _own = {
   ),
   'mcp': ('Serves the commands to an assistant over standard input and output', 'folio mcp'),
 };
+
+const _expandModelHelp =
+    'Model-backed expansion (separate provenance-tagged linked pack; leaves diplomatic base unchanged):\n'
+    'folio expand <id> --model=<service-or-provider/model> [--mode=expand|normalize] [--id=<out>]\n'
+    'folio expand <id> --recognizer=<tridis_v2.gguf> [--id=<out>]\n'
+    '  --model      BYOK service name or provider/model (e.g. openai/gpt-4o, ollama/qwen3)\n'
+    '  --recognizer local semi-diplomatic HTR GGUF (e.g. tridis_v2 TrOCR)\n'
+    '  --engine     auto (default), ppocrv6, trocr, or qwen35 (with --recognizer)\n'
+    '  --mode       expand (default) or normalize\n'
+    '  --id         output pack id (default <id>-expanded or <id>-normalized)\n'
+    '  --folios     optional folio prefix filter, e.g. 1r or 12v\n'
+    '  --redo       nothing (default), doubtful, or all';
 
 String _usage() {
   String line(String name, String about) => '  ${name.padRight(16)}$about';
@@ -214,6 +243,7 @@ String _help(String name) {
     for (final p in c.params)
       '  ${p.name.padRight(12)}${p.help}${p.table ? '; from a file: --${p.name}=@file' : ''}'
           '${p.fallback == null ? '' : ' (${p.fallback})'}',
+    if (name == 'expand') ...['', _expandModelHelp],
   ].join('\n');
 }
 
@@ -629,6 +659,14 @@ void _store(FolderLibrary library, Uint8List bytes, Map<String, int> warnings) {
   warnings.forEach((w, n) => stderr.writeln('  $n × $w'));
 }
 
+HtrRecognizerKind _parseRecognizerKind(String raw) => switch (raw.toLowerCase()) {
+  'auto' || '' => HtrRecognizerKind.auto,
+  'ppocrv6' || 'kraken' => HtrRecognizerKind.ppocrv6,
+  'trocr' || 'math_ocr' => HtrRecognizerKind.trocr,
+  'qwen35' || 'qwen35_ocr' || 'medusa' => HtrRecognizerKind.qwen35,
+  _ => throw UserError('Unknown --engine="$raw" (use auto, ppocrv6, trocr, or qwen35)'),
+};
+
 Future<int> _transcribe(
   FolderLibrary library,
   List<String> arguments, {
@@ -650,10 +688,13 @@ Future<int> _transcribe(
     'licence',
     'segmenter',
     'recognizer',
+    'engine',
+    'prompt',
     'library',
     'folios',
     'crop',
     'doubt',
+    'redo',
     'baseline-threshold',
     'region-threshold',
     'threads',
@@ -683,6 +724,15 @@ Future<int> _transcribe(
     'polygon-mask' || 'polygon' => HtrCropMode.polygonMask,
     _ => throw UserError('Unknown --crop="$cropArg" (use band or polygon-mask)'),
   };
+  final redoArg = (parsed.option('redo') ?? (parsed.flag('again') ? 'all' : 'nothing')).toLowerCase();
+  final redoMode = switch (redoArg) {
+    'nothing' => HtrRedoMode.nothing,
+    'doubtful' => HtrRedoMode.doubtful,
+    'all' => HtrRedoMode.all,
+    _ => throw UserError('Unknown --redo="$redoArg" (use nothing, doubtful, or all)'),
+  };
+  final recognizerKind = _parseRecognizerKind(parsed.option('engine') ?? 'auto');
+  final recognizerPrompt = parsed.option('prompt') ?? '';
 
   final resolved = await resolveFolioSources(
     parsed.rest,
@@ -722,16 +772,18 @@ Future<int> _transcribe(
   } else {
     final seg = parsed.option('segmenter') ?? Platform.environment['FOLIO_HTR_SEGMENTER'] ?? '';
     final rec = parsed.option('recognizer') ?? Platform.environment['FOLIO_HTR_RECOGNIZER'] ?? '';
-    if (seg.isEmpty) {
+    if (seg.isEmpty && redoMode != HtrRedoMode.doubtful) {
       throw UserError('Give --segmenter=<blla.gguf> or set FOLIO_HTR_SEGMENTER');
     }
     if (rec.isEmpty) {
-      throw UserError('Give --recognizer=<ppocrv6.gguf> or set FOLIO_HTR_RECOGNIZER');
+      throw UserError('Give --recognizer=<model.gguf> or set FOLIO_HTR_RECOGNIZER');
     }
     engine = openNativeHtrEngine(
       libraryPath: parsed.option('library'),
       segmenterModel: seg,
       recognizerModel: rec,
+      recognizerKind: recognizerKind,
+      recognizerPrompt: recognizerPrompt,
       threads: threads,
     );
     ownedEngine = true;
@@ -747,6 +799,7 @@ Future<int> _transcribe(
       regionThreshold: regionThreshold,
       doubtThreshold: doubt,
       cropMode: cropMode,
+      redo: redoMode,
       again: parsed.flag('again'),
       cancel: cancel,
       onProgress: (done, total, folio, cached) {
@@ -760,6 +813,7 @@ Future<int> _transcribe(
         '${summary.id}: ${summary.foliosTotal} folios '
         '(${summary.foliosTranscribed} new, ${summary.foliosCached} cached), '
         '${summary.passages} lines, ${summary.words} words'
+        '${summary.linesRedone > 0 ? ', ${summary.linesRedone} redone' : ''}'
         '${summary.doubtfulLines > 0 ? ', ${summary.doubtfulLines} doubtful' : ''}',
       );
     }
@@ -768,5 +822,115 @@ Future<int> _transcribe(
     if (ownedEngine && engine is Closeable) {
       await (engine as Closeable).close();
     }
+  }
+}
+
+Future<int> _expand(
+  FolderLibrary library,
+  List<String> arguments, {
+  required CancellationToken cancel,
+  http.Client? client,
+  ExpansionBackend? backendOverride,
+}) async {
+  final parser = ArgParser()..addFlag('json', negatable: false);
+  for (final o in [
+    'id',
+    'model',
+    'recognizer',
+    'engine',
+    'prompt',
+    'mode',
+    'folios',
+    'redo',
+    'crop',
+    'library',
+    'threads',
+  ]) {
+    parser.addOption(o);
+  }
+  final parsed = parser.parse(arguments);
+  if (parsed.rest.length != 1) throw UserError(_help('expand'));
+  final sourceId = parsed.rest.single;
+
+  final outId = parsed.option('id')?.trim();
+  if (outId != null && outId.isNotEmpty) {
+    if (!RegExp(r'^[a-z0-9][a-z0-9._-]*$').hasMatch(outId) || outId.contains('..')) {
+      throw UserError('"$outId" is not an id: use a-z, 0-9, "-", "_" and "."');
+    }
+  }
+
+  final modeArg = (parsed.option('mode') ?? 'expand').toLowerCase();
+  final mode = switch (modeArg) {
+    'expand' => ExpansionMode.expand,
+    'normalize' || 'normalise' => ExpansionMode.normalize,
+    _ => throw UserError('Unknown --mode="$modeArg" (use expand or normalize)'),
+  };
+  final redoArg = (parsed.option('redo') ?? 'nothing').toLowerCase();
+  final redo = switch (redoArg) {
+    'nothing' => ExpandRedoMode.nothing,
+    'doubtful' => ExpandRedoMode.doubtful,
+    'all' => ExpandRedoMode.all,
+    _ => throw UserError('Unknown --redo="$redoArg" (use nothing, doubtful, or all)'),
+  };
+  final cropArg = (parsed.option('crop') ?? 'band').toLowerCase();
+  final cropMode = switch (cropArg) {
+    'band' => HtrCropMode.band,
+    'polygon-mask' || 'polygon' => HtrCropMode.polygonMask,
+    _ => throw UserError('Unknown --crop="$cropArg" (use band or polygon-mask)'),
+  };
+  final threads = int.tryParse(parsed.option('threads') ?? '4') ?? 4;
+
+  final ExpansionBackend backend;
+  Closeable? ownedResource;
+  if (backendOverride != null) {
+    backend = backendOverride;
+  } else if (parsed.option('recognizer') case final rec? when rec.isNotEmpty) {
+    final engine = openNativeHtrEngine(
+      libraryPath: parsed.option('library'),
+      recognizerModel: rec,
+      recognizerKind: _parseRecognizerKind(parsed.option('engine') ?? 'auto'),
+      recognizerPrompt: parsed.option('prompt') ?? '',
+      threads: threads,
+    );
+    ownedResource = engine;
+    backend = HtrExpansionBackend(engine, cropMode: cropMode, httpClient: client);
+  } else if (parsed.option('model') case final modelName? when modelName.isNotEmpty) {
+    final service = library.serviceNamed(modelName);
+    if (service == null) {
+      throw UserError('Unknown service "$modelName". Try: folio services');
+    }
+    backend = ServiceExpansionBackend(service, client: client);
+  } else {
+    throw UserError('Give --model=<service-or-provider/model> or --recognizer=<model.gguf>');
+  }
+
+  try {
+    final summary = await expandManuscript(
+      library,
+      sourceId: sourceId,
+      backend: backend,
+      outputId: (outId != null && outId.isNotEmpty) ? outId : null,
+      mode: mode,
+      redo: redo,
+      folioFilter: parsed.option('folios'),
+      cancel: cancel,
+      onProgress: (done, total) {
+        stderr.writeln('[$done/$total] expanded');
+      },
+    );
+    if (parsed.flag('json')) {
+      stdout.writeln(const JsonEncoder.withIndent('  ').convert(summary.toJson()));
+    } else {
+      stdout.writeln(
+        '${summary.outputId} (from ${summary.sourceId}, ${summary.mode.name}): '
+        '${summary.passagesTotal} lines '
+        '(${summary.passagesExpanded} new, ${summary.passagesCached} cached), '
+        '${summary.words} words'
+        '${summary.doubtfulPassages > 0 ? ', ${summary.doubtfulPassages} doubtful' : ''}',
+      );
+    }
+    return 0;
+  } finally {
+    await ownedResource?.close();
   }
 }
