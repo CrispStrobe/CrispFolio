@@ -82,6 +82,18 @@ Secundus paragraphus.
     expect(p.annotationsOf(1).single.data, {'n': '2', 'text': 'Ps. 33.'});
     expect(p.page(p.start(1)), '241');
 
+    // The second has no number in the text, only a later "2" that is none.
+    final gap = Pack.open(
+      importBkv(
+        'Eins1 zwei.\n3 Drei vier4 fünf5.\nIm2 sechs.\na↩︎\nb↩︎\nc↩︎\nd↩︎\ne↩︎',
+        info(),
+      ).pack.build(),
+    );
+    expect(
+      [for (var i = 0; i < gap.passageCount; i++) gap.passageText(i)],
+      ['Eins zwei.', 'Drei vier fünf.', 'Im2 sechs.'],
+    );
+
     // Notes that start anew in each chapter stay at the end.
     final legend = Pack.open(
       importBkv('Le saint2.\nLe 1er mai1.\nLiv. IV.↩︎\nBède.↩︎\nSermon.↩︎', info()).pack.build(),
