@@ -724,7 +724,8 @@ Future<int> _transcribe(
     'polygon-mask' || 'polygon' => HtrCropMode.polygonMask,
     _ => throw UserError('Unknown --crop="$cropArg" (use band or polygon-mask)'),
   };
-  final redoArg = (parsed.option('redo') ?? (parsed.flag('again') ? 'all' : 'nothing')).toLowerCase();
+  final redoArg = (parsed.option('redo') ?? (parsed.flag('again') ? 'all' : 'nothing'))
+      .toLowerCase();
   final redoMode = switch (redoArg) {
     'nothing' => HtrRedoMode.nothing,
     'doubtful' => HtrRedoMode.doubtful,

@@ -700,10 +700,15 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
   @override
   String get recognizerName => _basename(recognizerModel);
 
-  late final _worker = _NativeWorker(
-    _work,
-    (library, segmenterModel, recognizerModel, recognizerKind.index, recognizerPrompt, threads, idle),
-  );
+  late final _worker = _NativeWorker(_work, (
+    library,
+    segmenterModel,
+    recognizerModel,
+    recognizerKind.index,
+    recognizerPrompt,
+    threads,
+    idle,
+  ));
 
   @override
   Future<void> close() => _worker.close();
@@ -792,7 +797,8 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
 
     Pointer<Void> Function(Pointer<Utf8>, int)? bllaInit;
     void Function(Pointer<Void>)? bllaFree;
-    Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, int, int, int, double, double)? bllaSegment;
+    Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, int, int, int, double, double)?
+    bllaSegment;
     Pointer<Utf8> Function(Pointer<Void>)? bllaLastError;
     if (segModel.isNotEmpty) {
       bllaInit = code
@@ -800,19 +806,19 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
             Pointer<Void> Function(Pointer<Utf8>, Int),
             Pointer<Void> Function(Pointer<Utf8>, int)
           >('crispembed_blla_init');
-      bllaFree = code
-          .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
-            'crispembed_blla_free',
-          );
+      bllaFree = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+        'crispembed_blla_free',
+      );
       bllaSegment = code
           .lookupFunction<
             Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, Int, Int, Int, Float, Float),
             Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, int, int, int, double, double)
           >('crispembed_blla_segment');
       bllaLastError = code
-          .lookupFunction<Pointer<Utf8> Function(Pointer<Void>), Pointer<Utf8> Function(Pointer<Void>)>(
-            'crispembed_blla_last_error',
-          );
+          .lookupFunction<
+            Pointer<Utf8> Function(Pointer<Void>),
+            Pointer<Utf8> Function(Pointer<Void>)
+          >('crispembed_blla_last_error');
     }
 
     late final Pointer<Void> Function(Pointer<Utf8>, int) recInit;
@@ -834,10 +840,9 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
                 Pointer<Void> Function(Pointer<Utf8>, Int),
                 Pointer<Void> Function(Pointer<Utf8>, int)
               >('ppocrv6_ocr_init');
-          recFree = code
-              .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
-                'ppocrv6_ocr_free',
-              );
+          recFree = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+            'ppocrv6_ocr_free',
+          );
           final recRaw = code
               .lookupFunction<
                 Pointer<Utf8> Function(
@@ -878,10 +883,9 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
                 Pointer<Void> Function(Pointer<Utf8>, Int),
                 Pointer<Void> Function(Pointer<Utf8>, int)
               >('math_ocr_init');
-          recFree = code
-              .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
-                'math_ocr_free',
-              );
+          recFree = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+            'math_ocr_free',
+          );
           final recRaw = code
               .lookupFunction<
                 Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, Int, Int, Int, Pointer<Int>),
@@ -910,10 +914,9 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
                 Pointer<Void> Function(Pointer<Utf8>, Int),
                 Pointer<Void> Function(Pointer<Utf8>, int)
               >('qwen35_ocr_init');
-          recFree = code
-              .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
-                'qwen35_ocr_free',
-              );
+          recFree = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+            'qwen35_ocr_free',
+          );
           final recRaw = code
               .lookupFunction<
                 Pointer<Utf8> Function(
@@ -1141,7 +1144,8 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
                 ];
                 final parsedLines = [
                   for (final rawLine
-                      in (segJson['lines'] as List<Object?>? ?? const []).cast<Map<String, Object?>>())
+                      in (segJson['lines'] as List<Object?>? ?? const [])
+                          .cast<Map<String, Object?>>())
                     HtrLine.fromJson(rawLine),
                 ];
                 final pagePixels = rgb.asTypedList(w * h * 3);

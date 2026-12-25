@@ -98,13 +98,12 @@ class TranslationService implements Machine {
 
   /// Sends a general system + user prompt to an LLM service (`chat` or `claude`)
   /// using this service's auth, retry/backoff, and token accounting.
-  Future<String> completePrompt(
-    String system,
-    String user, {
-    http.Client? client,
-  }) async {
+  Future<String> completePrompt(String system, String user, {http.Client? client}) async {
     if (!kind.listens) {
-      throw ServiceError('$title is a fixed translation engine and cannot run paleographic prompts', lasting: true);
+      throw ServiceError(
+        '$title is a fixed translation engine and cannot run paleographic prompts',
+        lasting: true,
+      );
     }
     if (missing case final reason?) throw ServiceError(reason, lasting: true);
     final ownClient = client == null;

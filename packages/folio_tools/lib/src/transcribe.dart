@@ -386,8 +386,7 @@ Future<TranscriptionSummary> transcribeManuscript(
         : null;
 
     final canUseCache =
-        earlier != null &&
-        (effectiveRedo == HtrRedoMode.doubtful || earlier['made'] == made);
+        earlier != null && (effectiveRedo == HtrRedoMode.doubtful || earlier['made'] == made);
 
     if (effectiveRedo != HtrRedoMode.all && canUseCache) {
       pageResult = HtrPageResult.fromJson(earlier);
@@ -428,8 +427,8 @@ Future<TranscriptionSummary> transcribeManuscript(
             final combinedRec = pageResult.recognizer.isEmpty
                 ? redoRec
                 : (redoRec.isEmpty || pageResult.recognizer.contains(redoRec)
-                    ? pageResult.recognizer
-                    : '${pageResult.recognizer} -> $redoRec');
+                      ? pageResult.recognizer
+                      : '${pageResult.recognizer} -> $redoRec');
             pageResult = HtrPageResult(
               width: pageResult.width,
               height: pageResult.height,

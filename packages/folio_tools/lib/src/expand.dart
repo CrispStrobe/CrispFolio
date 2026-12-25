@@ -106,11 +106,7 @@ List<String> _parseNumberedReply(String reply, int count) {
 /// BYOK LLM expansion backend backed by CrispFolio's [TranslationService]
 /// (OpenAI, Anthropic Claude, Gemini, Mistral, Ollama, etc.).
 class ServiceExpansionBackend implements ExpansionBackend {
-  ServiceExpansionBackend(
-    this.service, {
-    this.batchSize = 12,
-    this.client,
-  });
+  ServiceExpansionBackend(this.service, {this.batchSize = 12, this.client});
 
   final TranslationService service;
   final int batchSize;
@@ -191,11 +187,7 @@ class ServiceExpansionBackend implements ExpansionBackend {
 /// annotations using [recognizer] and writes them to a separate linked pack,
 /// leaving the diplomatic base pack untouched.
 class HtrExpansionBackend implements ExpansionBackend {
-  HtrExpansionBackend(
-    this.recognizer, {
-    this.cropMode = HtrCropMode.band,
-    this.httpClient,
-  });
+  HtrExpansionBackend(this.recognizer, {this.cropMode = HtrCropMode.band, this.httpClient});
 
   final HtrLineRecognizer recognizer;
   final HtrCropMode cropMode;
@@ -268,8 +260,10 @@ class HtrExpansionBackend implements ExpansionBackend {
     if (passages.isEmpty) return const [];
     // `page` annotations in manuscript packs are point markers (start == end)
     // placed at the first token of each folio.
-    final pageAnns = [for (final a in source.annotations) if (a.type == 'page') a]
-      ..sort((a, b) => a.start.compareTo(b.start));
+    final pageAnns = [
+      for (final a in source.annotations)
+        if (a.type == 'page') a,
+    ]..sort((a, b) => a.start.compareTo(b.start));
     String imageFor(int passage) {
       final start = source.start(passage);
       String found = '';
@@ -305,11 +299,9 @@ class HtrExpansionBackend implements ExpansionBackend {
 
     for (final MapEntry(key: imageRef, value: entries) in byImage.entries) {
       final bytes = await _loadImageBytes(imageRef);
-      final recognized = await recognizer.recognizeLines(
-        bytes,
-        [for (final e in entries) e.$3],
-        cropMode: cropMode,
-      );
+      final recognized = await recognizer.recognizeLines(bytes, [
+        for (final e in entries) e.$3,
+      ], cropMode: cropMode);
       for (var k = 0; k < entries.length && k < recognized.length; k++) {
         final text = recognized[k].text.trim();
         if (text.isNotEmpty) {
@@ -430,7 +422,9 @@ Future<ExpansionSummary> expandManuscript(
       final chunk = toRun.sublist(from, end);
       final results = await backend.expandPassages(source, chunk, mode);
       if (results.length != chunk.length) {
-        throw UserError('Expansion backend returned ${results.length} results for ${chunk.length} passages');
+        throw UserError(
+          'Expansion backend returned ${results.length} results for ${chunk.length} passages',
+        );
       }
       for (var i = 0; i < chunk.length; i++) {
         final p = chunk[i];
@@ -469,9 +463,7 @@ Future<ExpansionSummary> expandManuscript(
   }
 
   final srcInfo = source.info;
-  final modeLabel = mode == ExpansionMode.expand
-      ? 'Abbreviation expansion'
-      : 'Normalised reading';
+  final modeLabel = mode == ExpansionMode.expand ? 'Abbreviation expansion' : 'Normalised reading';
   final edition = '$modeLabel (derived from $sourceId, unverified)';
   final attribution = backend.credit.isEmpty
       ? srcInfo.attribution
@@ -491,10 +483,7 @@ Future<ExpansionSummary> expandManuscript(
     source: srcInfo.source,
     references: srcInfo.references,
     numbering: srcInfo.numbering,
-    notes: [
-      for (final n in srcInfo.notes) n,
-      note,
-    ],
+    notes: [for (final n in srcInfo.notes) n, note],
   );
 
   final builder = PackBuilder(derivedInfo);
@@ -502,8 +491,10 @@ Future<ExpansionSummary> expandManuscript(
   // Preserve point-marker `page` annotations and per-line coordinate
   // annotations from the source diplomatic pack so FolioScanView aligns with
   // the expanded pack too.
-  final srcPages = [for (final a in source.annotations) if (a.type == 'page') a]
-    ..sort((a, b) => a.start.compareTo(b.start));
+  final srcPages = [
+    for (final a in source.annotations)
+      if (a.type == 'page') a,
+  ]..sort((a, b) => a.start.compareTo(b.start));
   final emittedPages = <int>{};
 
   for (final p in selected) {
