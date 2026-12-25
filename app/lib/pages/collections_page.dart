@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
-import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
@@ -15,7 +14,7 @@ import '../words/words.dart';
 /// Collections whose files this platform can fetch.
 final List<Collection> collectionsHere = [
   for (final c in collections)
-    if (!kIsWeb || !c.closedToBrowsers) c,
+    if (!kIsWeb || c.inBrowsers) c,
 ];
 
 /// Shows full scholarly & technical provenance for a [Collection] behind `(i)`.
@@ -291,9 +290,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
     final catEntries = widget.collection != null
         ? const <CatalogueEntry>[]
         : [
+            // The website has copies of those whose servers refuse web pages.
             for (final e in catalogue)
-              if ((!kIsWeb || !e.closedToBrowsers) && (!storeBuild || e.info().licence.storeSafe))
-                e,
+              if (!storeBuild || e.info().licence.storeSafe) e,
           ];
 
     // Collect language counts across the current scope for the Language dropdown.
@@ -320,7 +319,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
         : tr('All sources');
     final langLabel = _language == null
         ? tr('All languages')
-        : '${languageName(_language!)} ($_language)';
+        : '${shownLanguage(_language!)} ($_language)';
 
     final filterBar = Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
@@ -359,7 +358,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
                 for (final e in languages)
                   PopupMenuItem(
                     value: e.key,
-                    child: Text('${languageName(e.key)} (${e.key}) · ${grouped(e.value)}'),
+                    child: Text('${shownLanguage(e.key)} (${e.key}) · ${grouped(e.value)}'),
                   ),
               ],
               child: _filterChip(context, label: langLabel, active: _language != null),

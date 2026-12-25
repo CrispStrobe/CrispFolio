@@ -79,7 +79,7 @@ class OfferTile extends StatelessWidget {
           if (describe(info).isNotEmpty) Text(describe(info)),
           Text(
             [
-              if (language) languageName(info.language),
+              if (language) shownLanguage(info.language),
               ?from,
               info.licence.name,
               decimal(entry.size),
@@ -194,7 +194,7 @@ Future<void> showAbout(
             mainAxisSize: MainAxisSize.min,
             children: [
               line(tr('Identifier'), info.id),
-              line(tr('Language'), '${languageName(info.language)} (${info.language})'),
+              line(tr('Language'), '${shownLanguage(info.language)} (${info.language})'),
               if (info.author case final a?) line(tr('Author'), a),
               if (info.shownEdition case final e?) line(tr('Edition'), e),
               line(tr('Reference scheme'), _places(info)),

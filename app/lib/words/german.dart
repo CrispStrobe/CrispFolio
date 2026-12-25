@@ -15,6 +15,18 @@ const german = {
   'Latin': 'Latein',
   'Ancient Greek': 'Altgriechisch',
   'Biblical Hebrew': 'Biblisches Hebräisch',
+  'Greek': 'Griechisch',
+  'Hebrew': 'Hebräisch',
+  'Aramaic': 'Aramäisch',
+  'Classical Syriac': 'Klassisches Syrisch',
+  'Syriac': 'Syrisch',
+  'Coptic': 'Koptisch',
+  'Ottoman Turkish': 'Osmanisches Türkisch',
+  'Middle High German': 'Mittelhochdeutsch',
+  'Old High German': 'Althochdeutsch',
+  'Sicel': 'Sikulisch',
+  'Punic': 'Punisch',
+  'Elymian': 'Elymisch',
 
   // The frame of the app
   'Texts': 'Texte',

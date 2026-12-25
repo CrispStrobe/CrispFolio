@@ -15,6 +15,18 @@ const french = {
   'Latin': 'Latin',
   'Ancient Greek': 'Grec ancien',
   'Biblical Hebrew': 'Hébreu biblique',
+  'Greek': 'Grec',
+  'Hebrew': 'Hébreu',
+  'Aramaic': 'Araméen',
+  'Classical Syriac': 'Syriaque classique',
+  'Syriac': 'Syriaque',
+  'Coptic': 'Copte',
+  'Ottoman Turkish': 'Turc ottoman',
+  'Middle High German': 'Moyen haut-allemand',
+  'Old High German': 'Vieux haut-allemand',
+  'Sicel': 'Sicule',
+  'Punic': 'Punique',
+  'Elymian': 'Élyme',
 
   // The frame of the app
   'Texts': 'Textes',

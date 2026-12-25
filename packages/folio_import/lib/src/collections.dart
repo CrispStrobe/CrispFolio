@@ -101,6 +101,9 @@ class Collection {
 
   /// The folder of these packs, see [CatalogueEntry.madeAt].
   final String madeAt;
+
+  /// Whether a web page can download its texts, from their server or as packs.
+  bool get inBrowsers => !closedToBrowsers || alsoMade;
   final Future<ImportResult> Function(PackInfo info, Work work, Loader fetch) _build;
 
   CatalogueEntry entry(Work work) => CatalogueEntry(

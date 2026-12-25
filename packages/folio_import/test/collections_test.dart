@@ -33,6 +33,14 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('web pages offer closed collections that have packs', () {
+    for (final id in ['migne-latin', 'migne-fathers']) {
+      expect(named(id).closedToBrowsers, isTrue);
+      expect(named(id).inBrowsers, isTrue);
+    }
+    expect(collections.where((c) => !c.inBrowsers), isNotEmpty);
+  });
+
   test('every work of the index can be described, and no two have the same id', () async {
     final ids = {for (final e in catalogue) e.info().id};
     expect(ids, hasLength(catalogue.length));
