@@ -242,6 +242,29 @@ void main() {
       'LicenseRef-Public-Domain',
     );
   });
+  test('the works of the Patrologia Graeca have authors and columns', () async {
+    final works = await worksOf(named('patrologia-graeca-works'));
+    expect(works, hasLength(1985));
+    Work work(String id) => works.firstWhere((w) => w.id == id);
+    final names = work('pg3.de-divinis-nominibus');
+    expect((names.author, names.title), ('Dionysius Areopagita', 'De divinis nominibus'));
+    expect(names.edition, 'PG 3, 585–998');
+    // Named by the volume only, and of another author in such a volume.
+    expect(work('pg26.vita-antonii').author, 'Athanasius Alexandrinus');
+    expect(work('pg47.palladii-dialogus').author, 'Palladius');
+    // By nobody known.
+    expect(work('pg92.chronicon-paschale').author, isNull);
+
+    Uri? fetched;
+    final entry = named('patrologia-graeca-works').entry(names);
+    expect(entry.info().licence.storeSafe, isTrue);
+    final made = await entry.build((address, {range}) async {
+      fetched = address;
+      return utf8.encode('# T\n\nMigne\n\n[col. 585] Ἀλλ´ ὅπως\n');
+    });
+    expect('$fetched', endsWith('/texts/PG003/works/de_divinis_nominibus.md'));
+    expect(Pack.open(made.pack.build()).passageText(0), 'Ἀλλ᾽ ὅπως');
+  });
   test('Vetera Novis collections mirror the licensed work sets', () async {
     final safe = await worksOf(named('vetera-novis'));
     expect(safe, hasLength(238));

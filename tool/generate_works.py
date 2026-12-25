@@ -680,6 +680,58 @@ def patrologia_graeca_migne():
         yield row(id, language, w['bytes'], 'Patres Ecclesiae Graecae', title, edition, place, licence, credit)
 
 
+# Volumes of the Patrologia Graeca that belong to one author, whom their titles do not name.
+MIGNE_AUTHORS = {
+    'Clemens Alexandrinus': [8, 9], 'Origenes': range(11, 18), 'Eusebius Caesariensis': range(20, 23),
+    'Athanasius Alexandrinus': range(25, 29), 'Basilius Caesariensis': range(29, 33),
+    'Gregorius Nazianzenus': range(35, 39), 'Gregorius Nyssenus': range(44, 47),
+    'Joannes Chrysostomus': range(47, 65), 'Cyrillus Alexandrinus': range(68, 77),
+    'Joannes Damascenus': range(94, 97),
+}
+# Others in these volumes.
+MIGNE_OTHERS = {
+    'Adamantius', 'Constantinus', 'Eunomius', 'Elias Cretensis', 'Nicetas Serronius', 'Nonnus abbas',
+    'Basilius Minimus', 'Cosmas Hierosolymitanus', 'Nicetas David', 'S. Caesarius (Pseudo-Caesarius)', 'Palladius',
+    'Joannes CP. patriarcha', 'Joannes Nicaenus', 'Joannes Euboeensis',
+}
+# What titles of the other volumes begin with that is no author.
+MIGNE_TITLES = re.compile(
+    r'Constitutiones|Clementina|Scriptores|Fragmenta|Appendix|Vita |Prolegomena|Spuria|Incerti|Acta |Chronologica|'
+    r'Opus ad|Excerpta|Miracula|Menologium|Sententiae|Responsa|Mandata|Liturgia|Ecclesiae|Presbyteri')
+MIGNE_NAMES = {
+    'S. Maximus': 'Maximus Confessor', 'S. Nilus': 'Nilus Ancyranus', 'S. Nilus (Evagrius)': 'Evagrius Ponticus',
+    'S. Cyrillus Alexandrinus': 'Cyrillus Alexandrinus', 'S. Isidorus Pelusiota': 'Isidorus Pelusiota',
+    'S. Cyrillus Alexandrinus (dubia)': 'Cyrillus Alexandrinus (dubia)', 'S. Cyrillus et alii': 'Cyrillus Alexandrinus et alii',
+    'S. Caesarius (Pseudo-Caesarius)': 'Pseudo-Caesarius', 'Cyrillus': 'Cyrillus Hierosolymitanus',
+    'Justinus': 'Justinus Martyr', 'Theodoretus': 'Theodoretus Cyrrhensis', 'Constantinus': 'Constantinus imperator',
+}
+
+
+def patrologia_graeca_works():
+    top = SRC + 'Patrologiae-Graecae-Patris-Migne/texts/'
+    for file in sorted(glob.glob(top + 'PG*/works.tsv')):
+        folder = file.split('/')[-2]
+        volume, _, part = folder[2:].lstrip('0').partition('_')
+        own = next((a for a, vs in MIGNE_AUTHORS.items() if int(volume) in vs), '')
+        for line in read(file).splitlines()[1:]:
+            name, title, _, columns, _, _ = line.split('\t')
+            text = f'{top}{folder}/works/{name}.md'
+            # Four that lie between the columns of others are there without text.
+            if '[col. ' not in read(text).split('\n\n', 2)[2]:
+                continue
+            m = re.match(r'([^,:;]{3,60})[,:] (.+)', title)
+            if m and (m[1] in MIGNE_OTHERS or not own and not MIGNE_TITLES.match(m[1])):
+                author, title = MIGNE_NAMES.get(m[1], m[1]), m[2]
+            else:
+                # What the editor added is by someone else.
+                author = '' if re.search(r'^(?:Prolegomena|Appendix|Testimonia selecta)|, auctore|\(auctore', title) else own
+            # What the files say about their making.
+            title = re.sub(r' \((?:the|later) starts [^()]*\)', '', title)
+            number = volume + (f'.{part}' if part else '')
+            yield row(f'pg{number.replace(".", "-")}.{slug(name)}', 'grc', os.path.getsize(text), author, title,
+                      f'PG {number}, {columns.replace("-", "–")}', f'{folder}/works/{name}.md')
+
+
 def vetera_novis(collection):
     data = json.loads(read(HERE + '/tool/vetera_novis_works.json'))
     for w in data['works']:
@@ -716,6 +768,7 @@ COLLECTIONS = {
         'OpenGreekAndLatin/patrologia_latina-dev/8c651f859f821f0868755596f1a513946ca25350', taken='csel-dev'),
     'patrologia-latina-migne': patrologia_latina_migne,
     'patrologia-graeca-migne': patrologia_graeca_migne,
+    'patrologia-graeca-works': patrologia_graeca_works,
     'vetera-novis': vetera_novis_safe,
     'vetera-novis-sa': vetera_novis_sa,
     'editions': editions,

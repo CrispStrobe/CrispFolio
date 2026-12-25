@@ -22,6 +22,7 @@ export 'src/islamicate.dart';
 export 'src/lexicon.dart';
 export 'src/loader.dart' show Fetch, fromMirror, mirrorName, toMirror, unpacked;
 export 'src/manuscripts.dart';
+export 'src/migne.dart';
 export 'src/ocr.dart';
 export 'src/report.dart';
 export 'src/scta.dart';

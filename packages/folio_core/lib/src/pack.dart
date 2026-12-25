@@ -337,8 +337,18 @@ class Pack {
   }
 
   /// Passages for a reference as a reader writes it, ranges included:
-  /// `Joh 1,1-5`, `Mk 1-2`, `§ 3-7`.
+  /// `Joh 1,1-5`, `Mk 1-2`, `§ 3-7`. Where the text does not have the letter of a
+  /// place, as in `PG 3, 585 B`, the number alone leads to it.
   List<int> resolve(String ref) {
+    final found = _resolve(ref);
+    if (found.isNotEmpty || info.references == 'bible') return found;
+    final numbers = ref.replaceAll(_quarter, '');
+    return numbers == ref ? found : _resolve(numbers);
+  }
+
+  static final _quarter = RegExp(r'(?<=\d)\s?[A-Da-d]\b');
+
+  List<int> _resolve(String ref) {
     final single = find(normaliseRef(ref, info.references));
     if (single.isNotEmpty) return single;
     final parts = ref.split(RegExp('[-–]'));
