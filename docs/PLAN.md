@@ -9,8 +9,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    devices; then store entries and signing.
 3. **Big downloads on phones**: try `wlc` on real phones. It comes as a finished pack of 17 MB now;
    a browser on a computer needs 3 seconds and 220 MB of memory for it.
-6. **Translations**: compare services and models on texts with a printed translation, with the
-   checks for doubts as measure.
+6. **Translations**: run `packages/folio_tools/tool/compare_translations.dart` to compare live
+   services and models on texts with a printed translation, with the checks for doubts and chrF as
+   measure.
 7. **Search by meaning** (claimed): better results for topics of one or two words; `withoutStyle` helped
    them only a little (from 10 to 13 % right among the first ten). Finished directions for more Bibles
    than the nine there are would take the site (some 800 MB) close to the 1 GB that GitHub Pages

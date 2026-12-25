@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Translation evaluation harness (`evaluate_translation.dart`)**: added pure-Dart
+  `compareTranslations`, `chrfScore` (chrF-4), and `wordF1Score` in
+  `packages/folio_tools/lib/src/evaluate_translation.dart` evaluating translation packs against a
+  source text and printed reference using CrispFolio's `Doubt` checks (with reference baseline,
+  per-doubt breakdown, and clean vs doubtful chrF calibration) plus Markdown and JSON output, a CLI
+  runner (`packages/folio_tools/tool/compare_translations.dart`), and unit tests in
+  `packages/folio_tools/test/evaluate_translation_test.dart`.
 - **FH-4, Folio image viewer in the app**: added `FolioScanView` and folio geometry parser
   (`app/lib/parts/folio_scan.dart`) reading `page`, `line`, `doubt`, and marginal `note`
   annotations from ALTO/PAGE XML (and future HTR) packs, with interactive zoom/pan, line-polygon
