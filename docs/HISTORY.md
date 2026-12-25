@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **DID-02 and DID-05**. Word usage separates suggested readings using model notes
+  and token flags. The Latin passage panel prefers a saved scan and can suggest a
+  pattern without writing to the text. Updating a scan preserves other lines.
+- **Asset publishing**. Stage only finished pack, model and direction files. Exclude
+  temporary files and reject linked staging directories or linked outputs.
+
 - **Word links corrected by hand**: a tap on a word shows in its details what it is linked to in
   the text beside it, from either side. "Correct the link" offers the words of the passage there as
   buttons for a finger, and "Back to the link of the program" takes a correction back. Corrections

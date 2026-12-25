@@ -4,7 +4,7 @@ import 'dart:typed_data';
 import 'pack.dart';
 import 'unicode.dart';
 
-/// A reading actually recorded in this edition, not a parser prediction.
+/// A grammatical reading stored for one or more occurrences of a form.
 typedef AttestedReading = ({String lemma, String pos, String morph});
 
 /// [example] is a token of the selected form in a passage with this reading
@@ -21,6 +21,7 @@ class WordUsage {
     this.count,
     this.lemmaCount,
     this.readings,
+    this.suggestions,
     this.before,
     this.after,
     this.collocationsBefore,
@@ -29,7 +30,7 @@ class WordUsage {
 
   final int count;
   final int? lemmaCount;
-  final List<UsageExample<AttestedReading>> readings;
+  final List<UsageExample<AttestedReading>> readings, suggestions;
   final List<UsageExample<String>> before, after;
   final List<Collocation> collocationsBefore, collocationsAfter;
 
@@ -42,11 +43,12 @@ class WordUsage {
 
   /// Keep accents and case while equating canonical Unicode spellings.
   /// The unit is a pack token, including individual parts of divided words.
-  factory WordUsage(Pack pack, int token) {
+  factory WordUsage(Pack pack, int token, {bool generated = false}) {
     final text = pack.layer('text')!, lemma = pack.layer('lemma');
     final pos = pack.layer('pos'), morph = pack.layer('morph');
     final head = lemma?.value(token) ?? '';
-    final analyses = _Counts<AttestedReading>();
+    final analyses = _Counts<AttestedReading>(), guesses = _Counts<AttestedReading>();
+    final guess = pack.layer('guess');
     final previous = _Counts<String>(), next = _Counts<String>();
     final positions = _positions(text, text.value(token), pack.tokenCount);
     for (final t in positions) {
@@ -56,7 +58,8 @@ class WordUsage {
         morph: morph?.value(t) ?? '',
       );
       if (reading.lemma.isNotEmpty || reading.pos.isNotEmpty || reading.morph.isNotEmpty) {
-        analyses.add(reading, t);
+        final predicted = generated || (guess?.value(t) ?? '').isNotEmpty;
+        (predicted ? guesses : analyses).add(reading, t);
       }
       final passage = pack.passageOf(t);
       if (t > pack.start(passage)) previous.add(compose(text.value(t - 1)), t);
@@ -68,6 +71,7 @@ class WordUsage {
       positions.length,
       occurrences(pack, head, byLemma: true),
       analyses.ranked(),
+      guesses.ranked(),
       before,
       after,
       _scoreCollocations(before, text, positions.length, pack.tokenCount),

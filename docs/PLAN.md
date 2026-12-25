@@ -153,11 +153,10 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       against installed editions. Review unlabelled results, expand beyond Matthew with
       independent Latin prose and harder controls, and report coverage by mode. Keep
       possible echoes distinct from verified citations.
-    - **DID-02 · Logeion / Alpheios**. Separate machine suggestions from readings supplied
-      by the edition. Check the dictionary columns on real tablets and profile large Hebrew
-      and Greek libraries with collection counts and collocations enabled.
-    - **DID-05 · Metre**. Connect stored and suggested Latin scans to passage details.
-      Evaluate Greek separately against annotated verse before enabling it.
+    - **DID-02 · Logeion / Alpheios**. Check the dictionary columns on real tablets.
+      Profile large Hebrew and Greek libraries with collection counts and collocations enabled.
+    - **DID-05 · Metre**. Measure Latin scan accuracy on annotated lines, including elision
+      and prose controls. Evaluate Greek separately against annotated verse before enabling it.
 
 26. **Medieval primary-source digitisation, incunabula and unedited theology** — see
     [MEDIEVAL_SOURCES.md](MEDIEVAL_SOURCES.md) for the dated licence/data audit,

@@ -34,6 +34,21 @@ void main() {
     expect(usage.after.single.example, 1);
   });
 
+  test('identical suggestions and supplied readings retain separate counts', () {
+    final b = _builder();
+    b.passage('1');
+    b.token('δῶρα', layers: {'lemma': 'δῶρον'});
+    b.token('δῶρα', layers: {'lemma': 'δῶρον', 'guess': 'yes'});
+    final pack = Pack.open(b.build());
+    final mixed = WordUsage(pack, 0);
+    expect(mixed.readings.single.count, 1);
+    expect(mixed.suggestions.single.example, 1);
+    final automatic = WordUsage(pack, 0, generated: true);
+    expect(automatic.readings, isEmpty);
+    expect(automatic.suggestions.single.count, 2);
+    expect(automatic.count, mixed.count);
+  });
+
   test('canonical equivalents count together, unaccented tokens stay separate', () {
     final b = _builder();
     b.passage('1');

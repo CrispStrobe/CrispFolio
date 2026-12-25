@@ -190,14 +190,14 @@ class HexameterLineScan {
   };
 
   static HexameterLineScan fromJson(Map<String, Object?> j) {
-    final pName = j['provenance'] as String? ?? 'manual';
+    final pName = j['provenance'];
     return HexameterLineScan(
       ref: j['ref'] as String? ?? '',
       sourceText: j['sourceText'] as String? ?? '',
       language: j['language'] as String? ?? 'la',
       provenance: ScanProvenance.values.firstWhere(
         (p) => p.name == pName,
-        orElse: () => ScanProvenance.manual,
+        orElse: () => throw const FormatException('Unknown scansion provenance'),
       ),
       resolved: j['resolved'] as bool? ?? false,
       caesuraFoot: j['caesuraFoot'] as int?,

@@ -288,6 +288,10 @@ reading order. A match suggests a passage to check and does not establish borrow
   For manuscript TEI, use the `tei-ms` export to retain facsimile references and page
   and column breaks. See [medieval acquisition](docs/MEDIEVAL_ACQUISITION.md) for
   witness inventories and permissions. A catalogue record alone grants no scan rights.
+- Open a single Latin verse and choose **Latin hexameter**. A stored scan takes
+  precedence. Otherwise the reader tries a local suggestion without saving it.
+  The panel shows quantities, any recorded caesura and elisions. A possible pattern
+  cannot establish that the text is verse.
 - The [companion service](server/README.md) is optional. Its deployment and real-scan
   OCR evaluation are still open. See [the plan](docs/PLAN.md) for the remaining work.
 
@@ -314,7 +318,8 @@ are flagged separately. Missing lemma coverage is reported as a skip.
 ## Studying a word
 
 Open **Usage in this edition** for counts and examples. Token forms retain case and
-accents. The analyses come from annotations on occurrences of the same form. Neighbours
+accents. The panel separates program suggestions from other readings of the same form
+using the edition’s analysis notes and token-level guess flags. Neighbours
 are counted within passage boundaries. **Count in installed texts** checks local plain
 and Bible texts with the same primary language tag. It counts the lemma if present,
 skipping untagged works, or the token form otherwise. The denominator includes all

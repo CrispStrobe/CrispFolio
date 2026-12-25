@@ -589,7 +589,8 @@ class _Usage extends StatefulWidget {
 class _UsageState extends State<_Usage> {
   bool _open = false;
   bool _distinctive = false;
-  late final _usage = WordUsage(widget.pack, widget.token);
+  late final _generated = isGuessed(widget.pack.info);
+  late final _usage = WordUsage(widget.pack, widget.token, generated: _generated);
   int _run = 0;
   bool _busy = false;
   String? _summary;
@@ -777,6 +778,10 @@ class _UsageState extends State<_Usage> {
           if (_usage.readings.isNotEmpty) ...[
             Text(tr('Analyses recorded for this form'), style: style),
             for (final r in _usage.readings) example(analysis(r.value), r.count, r.example),
+          ],
+          if (_usage.suggestions.isNotEmpty) ...[
+            Text(tr('Suggested analyses for this form'), style: style),
+            for (final r in _usage.suggestions) example(analysis(r.value), r.count, r.example),
           ],
           if (hasCollocations)
             Padding(
