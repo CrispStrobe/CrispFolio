@@ -237,7 +237,21 @@ class _PassageDetailsState extends State<_PassageDetails> {
       for (final d in a.data.entries)
         if (a.type == Doubt.mark && d.key == 'why')
           for (final doubt in Doubt.parse(d.value)) trMessage(doubt.reason)
-        else if (!const {'text', 'kind', 'shown', 'n', noteOf}.contains(d.key))
+        else if (a.type == Doubt.mark && d.key == 'reason')
+          trMessage(d.value)
+        else if (a.type == Doubt.mark && d.key == 'conf' && double.tryParse(d.value) != null)
+          '${(double.parse(d.value) * 100).round()} %'
+        else if (!const {
+          'text',
+          'kind',
+          'shown',
+          'n',
+          'bbox',
+          'folio',
+          'id',
+          'region',
+          noteOf,
+        }.contains(d.key))
           d.value,
     ].join(', ');
     return Padding(

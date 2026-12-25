@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
@@ -13,6 +14,7 @@ import '../data/routes.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/details.dart';
+import '../parts/folio_scan.dart';
 import '../parts/goto.dart';
 import '../parts/interlinear_text.dart';
 import '../parts/mark_note.dart';

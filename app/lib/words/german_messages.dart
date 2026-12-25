@@ -115,6 +115,7 @@ const germanMessages = {
   'it is in the wrong script': 'sie steht in der falschen Schrift',
   'a word of the glossary is missing': 'ein Wort des Glossars fehlt',
   'it seems to mean something else': 'sie scheint etwas anderes zu bedeuten',
+  'low recognition confidence': 'geringe Erkennungssicherheit',
 
   // Collections
   'Perseus: Greek': 'Perseus: Griechisch',

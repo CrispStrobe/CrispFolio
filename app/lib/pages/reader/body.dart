@@ -24,6 +24,9 @@ class _ReaderState extends State<_Reader> {
 
   ReaderController? _controller;
   Shelf? _shelf;
+  late List<FolioPage> _folios = folioPagesOf(widget.pack);
+  bool? _showScan;
+  final _folioImages = <String, Uint8List>{};
 
   /// Something was added to the words of the text. Places stay the same.
   @override
@@ -31,9 +34,27 @@ class _ReaderState extends State<_Reader> {
     super.didUpdateWidget(old);
     _controller?.updatePack(widget.pack);
     if (identical(old.pack, widget.pack)) return;
+    _folios = folioPagesOf(widget.pack);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _updates.value++;
     });
+  }
+
+  Future<void> _attachFolioImage(String folio) async {
+    final file = await openFile(
+      acceptedTypeGroups: const [
+        XTypeGroup(extensions: ['jpg', 'jpeg', 'png', 'webp', 'tif', 'tiff']),
+      ],
+    );
+    if (file == null) return;
+    final bytes = await file.readAsBytes();
+    if (!mounted) return;
+    setState(() => _folioImages[folio] = bytes);
+  }
+
+  void _selectFromScan(int passage) {
+    _jump(passage);
+    if (_wide) _show(Detail.passage(_pack, passage));
   }
 
   /// For the aids on phones, which are not part of this page.
@@ -480,6 +501,12 @@ class _ReaderState extends State<_Reader> {
               title: Text(_info.shownTitle, overflow: TextOverflow.ellipsis),
               titleSpacing: 0,
               actions: [
+                if (_folios.isNotEmpty)
+                  IconButton(
+                    tooltip: tr('Folio scan'),
+                    icon: Icon((_showScan ?? _wide) ? Icons.image : Icons.image_outlined),
+                    onPressed: () => setState(() => _showScan = !(_showScan ?? _wide)),
+                  ),
                 IconButton(
                   tooltip: tr('Search in {0}', [_info.shownTitle]),
                   icon: const Icon(Icons.search),
@@ -503,10 +530,31 @@ class _ReaderState extends State<_Reader> {
                   Navigator.of(context)
                       .push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
             ),
-            body: _wide
-                ? Row(
-                    children: [
-                      Expanded(child: page),
+            body: () {
+              final scanOpen = _folios.isNotEmpty && (_showScan ?? _wide);
+              final scan = scanOpen
+                  ? ValueListenableBuilder<int>(
+                      valueListenable: controller.current,
+                      builder: (_, current, _) => FolioScanView(
+                        pack: _pack,
+                        pages: _folios,
+                        currentPassage: current,
+                        selectedPassage: detail?.passage,
+                        localImages: _folioImages,
+                        onAttachImage: _attachFolioImage,
+                        onSelectPassage: _selectFromScan,
+                        onClose: () => setState(() => _showScan = false),
+                      ),
+                    )
+                  : null;
+              if (_wide) {
+                final showRight =
+                    !scanOpen || detail != null || MediaQuery.sizeOf(context).width >= 1200;
+                return Row(
+                  children: [
+                    if (scan != null) ...[Expanded(flex: 5, child: scan), const VerticalDivider()],
+                    Expanded(flex: 5, child: page),
+                    if (showRight) ...[
                       const VerticalDivider(),
                       SizedBox(
                         width: _aside,
@@ -520,8 +568,18 @@ class _ReaderState extends State<_Reader> {
                               ),
                       ),
                     ],
-                  )
-                : page,
+                  ],
+                );
+              }
+              if (scan == null) return page;
+              return Column(
+                children: [
+                  SizedBox(height: 260, child: scan),
+                  const Divider(height: 1),
+                  Expanded(child: page),
+                ],
+              );
+            }(),
           ),
         ),
       ),
