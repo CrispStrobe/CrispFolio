@@ -78,6 +78,10 @@ Completed plan items and lanes, newest first.
   and bumped the CrispEmbed pin in `native/build.sh` and `native/build.bat` to `4757079d` (PR #352
   Medusa numpy fix, word-alignment registry entries, LightOnOCR-2 HF parity, and opt-in
   multi-threaded quantization).
+- **Schleiermacher's Plato, divided like the Greek**: `tool/schleiermacher.sh` finds each dialogue in the scanned
+  volumes and gives it the sections of Stephanus, linked word by word (`tool/match_volume.dart` does so for any
+  volume, and tells if two works claim the same words). A translation keeps its first and last sentences if a
+  scan has broken them to pieces.
 - **The app matches sentences by their meaning too**: when a translation is divided differently, the app offers
   the model with the question whether to match, uses one that is there, and says if the result is doubtful. Between `reliable` and
   `doubtful` there is now `approximate`, for free translations whose places can be off by some sentences.

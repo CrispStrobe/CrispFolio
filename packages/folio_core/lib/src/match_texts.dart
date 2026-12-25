@@ -807,7 +807,26 @@ class TextMatcher {
   ({int from, int to}) get part {
     final found = _beads.where((b) => b.b > b.a && b.d > b.c);
     if (found.isEmpty) return (from: 0, to: translation.tokenCount);
-    final from = _to[found.first.c].from, to = _to[found.last.d - 1].to;
+    // The first sentences often find no partner, being short, or among headings.
+    // So as much stays before the first pair as the source has there, and after
+    // the last one.
+    final here = _letters(_from), there = _letters(_to);
+    var ls = 0, lt = 0;
+    for (final b in found) {
+      ls += here[b.b] - here[b.a];
+      lt += there[b.d] - there[b.c];
+    }
+    final ratio = lt / math.max(1, ls);
+    var first = found.first.c, last = found.last.d;
+    var lack = here[found.first.b] * ratio - (there[found.first.d] - there[first]);
+    while (first > 0 && lack > _to[first - 1].letters / 2) {
+      lack -= _to[--first].letters;
+    }
+    lack = (here.last - here[found.last.a]) * ratio - (there[last] - there[found.last.c]);
+    while (last < _to.length && lack > _to[last].letters / 2) {
+      lack -= _to[last++].letters;
+    }
+    final from = _to[first].from, to = _to[last - 1].to;
     return (
       from: from >= _preface ? from : 0,
       to: translation.tokenCount - to >= _preface ? to : translation.tokenCount,
@@ -816,8 +835,6 @@ class TextMatcher {
 
   static const _preface = 300;
 
-  /// The translation, divided like the source, once [run] has come to its end.
-  /// Marks in the text keep the places it had before.
   /// Where the match is [doubtful], or everywhere if nothing proves it.
   String _doubtfulPlaces() => proof < _fair
       ? 'everywhere'
@@ -826,6 +843,8 @@ class TextMatcher {
             '${source.refs[source.passageOf(d.from)]}–${source.refs[source.passageOf(d.to - 1)]}',
         ].join(', ');
 
+  /// The translation, divided like the source, once [run] has come to its end.
+  /// Marks in the text keep the places it had before.
   Uint8List build({required String id}) {
     // The passage of the source that each word belongs to.
     final place = Int32List(translation.tokenCount);

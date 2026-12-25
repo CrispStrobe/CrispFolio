@@ -110,6 +110,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     aids, exact Stephanus citation lookup, resume, offline packs and themes. Still open: Morpheus/greCy 3.8.2 lemmatisation in Dart
     (MPL-2.0 routes above; currently GLAUx + LSJ + greCy 3.7.5 models), one row per
     speaker turn (currently grouped by Stephanus section), and exact section alignment for
-    Schleiermacher in the collection (now volume-level OCR; `folio align` divides a dialogue like the
-    Greek one, see "Translations" in docs/DESIGN.md; make such packs for all his dialogues and check
-    the ones called doubtful by hand).
+    Schleiermacher in the collection: `tool/schleiermacher.sh` makes one pack for each work, divided like
+    the Greek (see "Translations" in docs/DESIGN.md). They wait for an upload to
+    `cstr/crispfolio-sources` and a place in the `plato` collection. The scan of volume 2-1 has two pages
+    twice (Meno 97e–99e), which stand in the text as they are.
+    The scan of volume 3-1 (Republic) is too badly read to be offered: find a better one.
