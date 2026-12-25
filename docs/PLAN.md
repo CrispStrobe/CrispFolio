@@ -2,6 +2,12 @@
 
 Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
+**Taken** on 25 December 2026 by `claude/inspiring-keller-2jkkp9`, in this order (please pick something else):
+
+- **Dictionaries as a commentary**: an article that is opened from a passage opens at the place that cites it.
+- **Treasury of Scripture Knowledge** (item 23): cross-references of a verse, from a source with a clear licence.
+- **Plato** (item 23): one row for each speaker's turn.
+
 1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
    so far only Latin, German, French and Greek were seen in use. The same for footnotes, which
    are read as the manual describes them.

@@ -266,9 +266,10 @@ class _ProofreadPageState extends State<ProofreadPage> {
       switch (chosen) {
         case OcrBackendChoice.crispEmbed:
           final result = await shelf.ocrImage(bytes, lines: _activeHtrLines());
-          extracted = [
-            for (final l in result.lines) l.text.trim(),
-          ].where((t) => t.isNotEmpty).join('\n').trim();
+          extracted = [for (final l in result.lines) l.text.trim()]
+              .where((t) => t.isNotEmpty)
+              .join('\n')
+              .trim();
         case OcrBackendChoice.byokVision:
           extracted = await ocrWithByokService(
             shelf.service!,
