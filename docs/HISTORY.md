@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-24
 
+- **Finished packs for the largest texts**: the Hebrew Bible is a download of 17 MB instead of 84,
+  Swete's Septuagint 9.5 instead of 58, the Berean Bible 9 instead of 86 and the Heidelberg
+  inscriptions 11.5 instead of 260. In a browser, the Hebrew Bible takes 3 seconds instead of 31, and
+  220 MB of memory. Where the site has no pack, the sources serve as before.
 - **Big texts need less memory**: the tables of `wlc` and `bsb` are read line by line from their
   bytes (`Loader.lines`), and the builder of packs keeps equal values once (`SharedStrings`). The
   Hebrew Bible needs at most 668 MB in a browser, before 1,639, and 347 MB on a computer, before

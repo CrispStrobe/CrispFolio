@@ -14,7 +14,8 @@ import 'persistently.dart';
 typedef Download = ({Uint8List bytes, Map<String, int> warnings});
 
 /// Loads the sources of [entry] and builds its pack, or loads the finished
-/// pack. [onBytes] hears how much has arrived in total. The pack records a
+/// pack. With [fresh], the sources serve even if there is a finished pack; they
+/// also do if the site has none. [onBytes] hears how much has arrived in total. The pack records a
 /// checksum of all sources.
 Future<Download> download(
   CatalogueEntry entry,
@@ -23,6 +24,7 @@ Future<Download> download(
   Duration timeout = const Duration(minutes: 2),
   Duration pause = const Duration(seconds: 1),
   String? expectedSha256,
+  bool fresh = false,
   CancellationToken? cancel,
 }) async {
   cancel?.throwIfCancelled();
@@ -47,8 +49,22 @@ Future<Download> download(
 
   final ImportResult result;
   try {
-    if (entry.made case final address?) {
-      final raw = await load(address);
+    if (entry.made case final address? when !(fresh && entry.canBuild)) {
+      final Uint8List raw;
+      try {
+        raw = await load(address);
+      } on UserError {
+        if (!entry.canBuild) rethrow;
+        return await download(
+          entry,
+          client,
+          onBytes: onBytes,
+          timeout: timeout,
+          pause: pause,
+          fresh: true,
+          cancel: cancel,
+        );
+      }
       cancel?.throwIfCancelled();
       if (expectedSha256 != null) {
         final actual = sha256.convert(raw).toString();

@@ -405,7 +405,9 @@ languages of the reader. The app shows it beside the text, `folio aids` prints i
 
 Dictionaries whose sources are too large for phones and browsers (German Wiktionary:
 3.4 GB) are made beforehand with `folio_tools/tool/dictionaries.dart` and lie on the site
-under `packs/`. `CatalogueEntry.made` names them.
+under `packs/`. `CatalogueEntry.made` names them. So do four texts with large sources (`alsoMade`:
+`wlc`, `lxx-swete`, `bsb`, `edh`). For them, `download` goes back to the sources where the site has
+no pack, or with `fresh`.
 
 ## Import
 
