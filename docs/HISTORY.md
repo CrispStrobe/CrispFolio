@@ -14,6 +14,9 @@ Completed plan items and lanes, newest first.
 - **Texts of the Bibliothek der Kirchenväter**: `importBkv` divides them by lines, which are their
   paragraphs; the *Légende dorée* was four passages, one of 446,872 words. In Benedict the page
   numbers and notes, which stuck to the words (`241Lausche`, `Herzens2`), are at their place again.
+- **Words broken at the end of a line** are joined in texts read by OCR (Migne, Bonaventure,
+  Cusanus): one word in thirty was in two pieces, so that neither search nor dictionaries knew it.
+  Hyphens that the text also has inside a line stay (`lui-même`).
 - **Our own mirror at a fixed commit**: the 360 works from `cstr/crispfolio-sources` could not be
   downloaded any more after its folders were rearranged; `_mirrored` in `collections.dart` names the
   commit. `generate_works.py` no longer deletes the lists of collections whose names begin alike.

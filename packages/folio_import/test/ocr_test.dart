@@ -47,6 +47,19 @@ Secundus paragraphus.
     );
   });
 
+  test('words that a line breaks off are joined', () {
+    expect(joinLines('conside-\nratio di¬\r\n vina'), 'consideratio divina');
+    expect(joinLines('διδασκα-\nλία'), 'διδασκαλία');
+    // Real hyphens stay.
+    expect(joinLines('lui-même, lui-\nmême'), 'lui-même, lui-même');
+    expect(joinLines('non-ens, op-\npositum', language: 'la'), 'non-ens, oppositum');
+    expect(joinLines('vinrent, vinrent-\nils', language: 'fr'), 'vinrent, vinrent-ils');
+    expect(joinLines('Haupt-\nund Nebensache', language: 'de'), 'Haupt- und Nebensache');
+    // So do names and new paragraphs.
+    expect(joinLines('Saint-\nPierre'), 'Saint-\nPierre');
+    expect(joinLines('Pars-\n\naltera'), 'Pars-\n\naltera');
+  });
+
   test('texts of the Bibliothek der Kirchenväter', () {
     const head =
         'Source: Bibliothek der Kirchenväter, https://bkv.unifr.ch\n\nTitel Werk: Regula\n';
