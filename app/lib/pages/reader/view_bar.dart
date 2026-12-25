@@ -197,7 +197,9 @@ class _ViewBar extends StatelessWidget {
     final better = fittingLinkModels.firstOrNull;
     final allOpen = [pack, ...activeCompared];
     final points = allOpen.any((p) => hasAddedMarks(p.info));
-    final edition = allOpen.any((p) => p.layerNames.contains(editionLayer));
+    final edition = allOpen.any(
+      (p) => p.layerNames.contains(editionLayer) || hasDiplomaticAnnotations(p),
+    );
     final caseEndings = allOpen.any(
       (p) =>
           hasCaseEndings(p.info.language) &&

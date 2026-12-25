@@ -3,15 +3,8 @@ import 'package:folio_core/folio_core.dart';
 /// A token fixed by the source, such as a TEI `<w>`, at character positions.
 typedef FixedToken = ({int start, int end, Map<String, String> layers});
 
-/// Adds [text] to the pack as one passage and returns, for each character
-/// position in [marks], the token it falls on.
-List<int> addPassage(
-  PackBuilder pack,
-  String ref,
-  String text, {
-  List<FixedToken> fixed = const [],
-  List<int> marks = const [],
-}) {
+/// Computes the token character spans of [text], respecting any [fixed] tokens.
+List<FixedToken> tokenSpans(String text, {List<FixedToken> fixed = const []}) {
   final spans = <FixedToken>[];
   var next = 0;
   for (final m in wordPattern.allMatches(text)) {
@@ -35,6 +28,19 @@ List<int> addPassage(
     }
   }
   spans.addAll(fixed.skip(next));
+  return spans;
+}
+
+/// Adds [text] to the pack as one passage and returns, for each character
+/// position in [marks], the token it falls on.
+List<int> addPassage(
+  PackBuilder pack,
+  String ref,
+  String text, {
+  List<FixedToken> fixed = const [],
+  List<int> marks = const [],
+}) {
+  final spans = tokenSpans(text, fixed: fixed);
 
   final first = pack.tokenCount;
   pack.passage(ref, lead: spans.isEmpty ? text : text.substring(0, spans.first.start));

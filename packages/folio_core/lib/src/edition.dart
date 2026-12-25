@@ -809,3 +809,103 @@ String? _hyphenSeam(String word, String after, {required bool isPassageEnd}) {
   }
   return null;
 }
+
+/// Whether [pack] carries EpiDoc/diplomatic editorial annotations (`supplied`,
+/// `unclear`, `gap`, `alternative`, or line milestones) that distinguish a
+/// diplomatic rendering from a normalised reading view.
+bool hasDiplomaticAnnotations(Pack pack) => pack.annotations.any(
+  (a) =>
+      a.type == 'supplied' ||
+      a.type == 'unclear' ||
+      a.type == 'gap' ||
+      a.type == 'alternative' ||
+      (a.type == 'milestone' && a.data['unit'] == 'line'),
+);
+
+/// Formats a TEI/EpiDoc `<gap>` annotation using standard Leiden signs.
+String formatLeidenGap(Map<String, String> data) {
+  final qty = int.tryParse(data['quantity'] ?? '');
+  final unit = data['unit'] ?? '';
+  if (qty != null && qty > 0) {
+    if (unit == 'character' && qty <= 6) return '[${'.' * qty}]';
+    return '[.$qty.]';
+  }
+  return '[…]';
+}
+
+/// Applies Leiden diplomatic notation to a single token [word] at index [token]
+/// in [passage]: combining underdots (`\u0323`) for `<unclear>`, square brackets
+/// `[...]` for `<supplied>`, parentheses `(...)` for `<ex>` abbreviations, and
+/// mid-word line-break markers for `<lb break="no"/>`.
+String formatLeidenToken(
+  Pack pack,
+  int passage,
+  int token,
+  String word,
+  List<Annotation> annotations,
+) {
+  if (word.isEmpty || annotations.isEmpty) return word;
+  final uncertain = List<bool>.filled(word.length, false);
+  final opens = <int, StringBuffer>{};
+  final closes = <int, StringBuffer>{};
+  final breaks = <int, StringBuffer>{};
+  final refPrefix = '${pack.refs[passage]}.';
+
+  for (final a in annotations) {
+    if (a.type == 'unclear' && a.start <= token && token < a.end) {
+      final single = a.start == token && a.end == token + 1;
+      final from = single ? (int.tryParse(a.data['from'] ?? '') ?? 0) : 0;
+      final to = single ? (int.tryParse(a.data['to'] ?? '') ?? word.length) : word.length;
+      final lo = from.clamp(0, word.length);
+      final hi = to.clamp(lo, word.length);
+      for (var i = lo; i < hi; i++) {
+        uncertain[i] = true;
+      }
+    } else if (a.type == 'supplied' && a.start <= token && token < a.end) {
+      final abbrev = a.data['reason'] == 'abbreviation';
+      final openMark = abbrev ? '(' : '[';
+      final closeMark = abbrev ? ')' : ']';
+      final single = a.start == token && a.end == token + 1;
+      if (single && a.data.containsKey('from') && a.data.containsKey('to')) {
+        final lo = (int.tryParse(a.data['from']!) ?? 0).clamp(0, word.length);
+        final hi = (int.tryParse(a.data['to']!) ?? word.length).clamp(lo, word.length);
+        if (hi > lo) {
+          (opens[lo] ??= StringBuffer()).write(openMark);
+          (closes[hi] ??= StringBuffer()).write(closeMark);
+        }
+      } else {
+        if (token == a.start) (opens[0] ??= StringBuffer()).write(openMark);
+        if (token == a.end - 1) (closes[word.length] ??= StringBuffer()).write(closeMark);
+      }
+    } else if (a.type == 'milestone' &&
+        a.data['unit'] == 'line' &&
+        a.start == token &&
+        a.end == token &&
+        a.data['at'] != null) {
+      final at = int.tryParse(a.data['at']!) ?? -1;
+      if (at > 0 && at < word.length) {
+        var n = a.data['n'] ?? '';
+        if (n.startsWith(refPrefix)) n = n.substring(refPrefix.length);
+        (breaks[at] ??= StringBuffer()).write(n.isEmpty ? '-\n' : '-\n$n ');
+      }
+    }
+  }
+
+  if (opens.isEmpty && closes.isEmpty && breaks.isEmpty && !uncertain.any((u) => u)) {
+    return word;
+  }
+  final out = StringBuffer();
+  for (var i = 0; i <= word.length; i++) {
+    if (closes[i] case final c?) out.write(c);
+    if (breaks[i] case final b?) out.write(b);
+    if (opens[i] case final o?) out.write(o);
+    if (i < word.length) {
+      final ch = word[i];
+      out.write(ch);
+      if (uncertain[i] && !isMark(word.codeUnitAt(i))) {
+        out.write('\u0323');
+      }
+    }
+  }
+  return '$out';
+}
