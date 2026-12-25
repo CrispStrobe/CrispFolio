@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Checking a scanned text without six rows of buttons**: in `ProofreadPage` the passage, the
+  jumps, OCR and what reads the scan, and the corrections stand in one bar, and the state of the
+  passage and saving stay in view below the text. On a phone a missing scan takes one line. Models of
+  several sizes that analyse the words of a language are one card with a menu (Latin had three), and
+  long entries of a `ChoiceMenu` wrap.
 - **What dictionaries say about a passage**: below a passage the app lists the articles that cite it, with the
   words before the citation: at *Aen.* 4.545 `revello`, "to tear away, remove", and `Sidon`. The command line has
   `folio attested`, assistants `find_articles_citing`. Finding the marks of a text is quicker for it, too: all
@@ -28,11 +33,6 @@ Completed plan items and lanes, newest first.
   PR #18's rights-gated medieval facsimile browser (`medieval_sources_page.dart`,
   `app/assets/medieval_sources.json`, `tool/medieval_acquire.py`) with German/French l10n and
   analyzer fixes.
-- **Checking a scanned text without six rows of buttons**: in `ProofreadPage` the passage, the
-  jumps, OCR and what reads the scan, and the corrections stand in one bar, and the state of the
-  passage and saving stay in view below the text. On a phone a missing scan takes one line. Models of
-  several sizes that analyse the words of a language are one card with a menu (Latin had three), and
-  long entries of a `ChoiceMenu` wrap.
 - **On-device CrispEmbed OCR, multi-provider BYOK Vision OCR, and CrispSorter-style bulk proofreading**:
   wired native `CrispEmbed` `NativeHtrEngine` (`crispembed_blla` + `ppocrv6` / `trocr` / `qwen35_ocr`
   Medusa) through `ModelStore` (`build.dart`, `build_io.dart`, `build_web.dart`), `Shelf`,
