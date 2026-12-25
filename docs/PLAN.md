@@ -126,13 +126,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-    - **FD-10, from doubt to doubt** (next): a button that goes to the next doubtful word, and how many are
-      left, so that a chapter can be checked in one go.
-    - **FD-11, choices outside the app**: `folio choose-marks` and a tool for assistants, on the same
-      function.
-    - **FD-12, the native library gives other readings**: move the pin of CrispEmbed to a commit with
-      `crispembed_diacritizer_read_words`, and measure Greek before and after. Waits for
-      [CrispEmbed 354](https://github.com/CrispStrobe/CrispEmbed/pull/354).
+    - **FD-13, chosen readings teach** (next): what a reader chose in one text counts when marks are
+      added to another; now only editions and the model do.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
     - **Done**: canonical `Author → Work → Language → Source/Variant` hierarchy (`work_identity.dart`,
       author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, same-work

@@ -352,8 +352,43 @@ bool _lacksMarks(Pack pack) {
 String _shownIn(Pack pack, (int, int) tokens) =>
     [for (var t = tokens.$1; t < tokens.$2; t++) shownWord(pack, t)].join();
 
+/// The first tokens of the words of [passage] to which marks were added.
+Iterable<int> wordStarts(Pack pack, int passage) sync* {
+  for (var t = pack.start(passage); t < pack.end(passage); t++) {
+    if (pack.layer(marksLayer)!.value(t).isNotEmpty && _wholeWord(pack, t).$1 == t) yield t;
+  }
+}
+
 /// The whole word that [token] belongs to, as it is shown.
 String shownWholeWord(Pack pack, int token) => _shownIn(pack, _wholeWord(pack, token));
+
+/// The next doubtful word after that of [token], from the start again after the
+/// last one, and how many others there are in the same chapter or section.
+({int? next, int near}) doubtsAfter(Pack pack, int token, {bool caseEndings = true}) {
+  final (from, to) = _wholeWord(pack, token);
+  final ref = pack.refs[pack.passageOf(token)];
+  bool doubtful(int t) =>
+      (AddedMarks.of(pack, t, caseEndings: caseEndings)?.doubtful ?? false) &&
+      _wholeWord(pack, t).$1 == t;
+  int? next;
+  for (var t = to; t < pack.tokenCount && next == null; t++) {
+    if (doubtful(t)) next = t;
+  }
+  for (var t = 0; t < from && next == null; t++) {
+    if (doubtful(t)) next = t;
+  }
+  final dot = ref.lastIndexOf('.');
+  final section = dot < 0
+      ? [for (var p = 0; p < pack.passageCount; p++) p]
+      : pack.find(ref.substring(0, dot));
+  var near = 0;
+  for (final p in section) {
+    for (var t = pack.start(p); t < pack.end(p); t++) {
+      if ((t < from || t >= to) && doubtful(t)) near++;
+    }
+  }
+  return (next: next, near: near);
+}
 
 /// Where else the word of [token] is shown as it was here before a reader chose
 /// another reading, with that reading among the others: where a program is not

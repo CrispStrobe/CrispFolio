@@ -642,6 +642,42 @@ void main() {
       expect(placesLikeChosen(back, 0).doubtful, [3], reason: 'read otherwise in doubt');
     });
 
+    test('the next doubt, and how many are left in the chapter', () {
+      final b = PackBuilder(
+        PackInfo(
+          id: 'he-d',
+          title: 'Hebrew',
+          language: 'he',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'x',
+          source: 'none',
+          references: 'bible',
+        ),
+      );
+      // The first word has two tokens.
+      const read = [
+        ('GEN.1.1', 'ו', '60', ''),
+        ('GEN.1.1', 'דבר', '60', ' '),
+        ('GEN.1.2', 'דבר', '95', ' '),
+        ('GEN.1.3', 'דבר', '*70', ' '),
+        ('GEN.2.1', 'דבר', '50', ' '),
+        ('GEN.2.2', 'דבר', '=wlc GEN.2.2', ' '),
+      ];
+      for (final (i, (ref, text, _, after)) in read.indexed) {
+        if (i != 1) b.passage(ref);
+        b.token(text, after: after);
+      }
+      b
+        ..layer(markedLayer, [for (final _ in read) ''])
+        ..layer(marksLayer, [for (final (_, _, origin, _) in read) origin]);
+      final pack = Pack.open(b.build());
+      expect(doubtsAfter(pack, 0), (next: 3, near: 1));
+      expect(doubtsAfter(pack, 1), (next: 3, near: 1));
+      expect(doubtsAfter(pack, 2), (next: 3, near: 2));
+      expect(doubtsAfter(pack, 3), (next: 4, near: 1));
+      expect(doubtsAfter(pack, 4), (next: 0, near: 0), reason: 'from the start again');
+    });
+
     test('AddedMarks.of merges case-ending alternatives and clears doubt when surer', () {
       final b =
           PackBuilder(

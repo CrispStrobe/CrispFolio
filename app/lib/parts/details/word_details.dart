@@ -6,12 +6,16 @@ class _WordDetails extends StatefulWidget {
     super.key,
     required this.onSearch,
     required this.onWord,
+    required this.onVisit,
     required this.onChanged,
   });
 
   final Detail detail;
   final void Function(String query) onSearch;
   final void Function(int token) onWord;
+
+  /// Explains another word and shows its place in the text.
+  final void Function(int token) onVisit;
 
   /// Called with the text after a reading was chosen.
   final void Function(Pack pack) onChanged;
@@ -198,6 +202,29 @@ class _WordDetailsState extends State<_WordDetails> {
     }
   }
 
+  /// Where the next doubtful word is, with and without case endings. In a whole
+  /// Bible with few doubts, finding it takes some time.
+  final _doubts = <bool, ({int? next, int near})>{};
+
+  Widget _nextDoubt(int token) {
+    final endings = _shelf.showCaseEndings;
+    final (:next, :near) = _doubts[endings] ??= doubtsAfter(_pack, token, caseEndings: endings);
+    if (next == null) return const SizedBox();
+    return TextButton.icon(
+      onPressed: _choosing ? null : () => widget.onVisit(next),
+      icon: const Icon(Icons.skip_next, size: 20),
+      label: Text(
+        near == 0
+            ? tr('Next doubtful word')
+            : trPlural(
+                near,
+                'Next doubtful word (one more in this section)',
+                'Next doubtful word ({0} more in this section)',
+              ),
+      ),
+    );
+  }
+
   /// Where the points or accents come from that this text does not have itself.
   Widget? _points(BuildContext context, int token) {
     final added = AddedMarks.of(_pack, token, caseEndings: _shelf.showCaseEndings);
@@ -270,6 +297,7 @@ class _WordDetailsState extends State<_WordDetails> {
                 ),
               ),
             ),
+          if (added.doubtful || added.chosen) _nextDoubt(token),
         ],
       ),
     );

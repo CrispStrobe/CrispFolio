@@ -144,6 +144,20 @@ class _ReaderState extends State<_Reader> {
     _syncRouteUrl();
   }
 
+  /// Shows [passage] near the top, by scrolling if it is not far.
+  void _reveal(int passage) {
+    if (_rows[passage] case final row? when row.mounted) {
+      Scrollable.ensureVisible(
+        row,
+        alignment: 0.1,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+      );
+    } else {
+      _jump(passage);
+    }
+  }
+
   void _goBack() {
     if (!_controller!.goBack()) return;
     if (_scroll.hasClients) _scroll.jumpTo(0);
@@ -502,7 +516,7 @@ class _ReaderState extends State<_Reader> {
         minChildSize: 0.25,
         maxChildSize: 0.92,
         builder: (_, controller) =>
-            DetailView(detail: detail, controller: controller, onSearch: _search),
+            DetailView(detail: detail, controller: controller, onSearch: _search, onVisit: _reveal),
       ),
     ).then((_) {
       if (mounted) _controller!.clearDetail();
@@ -825,6 +839,7 @@ class _ReaderState extends State<_Reader> {
                                 detail: detail,
                                 onSearch: _search,
                                 onWord: (token) => _show(Detail.word(_pack, token)),
+                                onVisit: _reveal,
                               ),
                       ),
                     ],

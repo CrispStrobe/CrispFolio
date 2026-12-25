@@ -234,10 +234,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(_shown(tester), [other, noun, noun]);
 
+    // On to the next doubt, and from the last one back to the first.
+    await tester.tap(find.text('Next doubtful word (2 more in this section)'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('doubtful (60 %)'), findsOneWidget);
+    await tester.tap(find.text('Next doubtful word (one more in this section)'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('doubtful (70 %)'), findsOneWidget);
+    await tester.tap(find.text('Next doubtful word (one more in this section)'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('doubtful (60 %)'), findsOneWidget);
+    await tester.tapOnText(
+      find.textRange.ofSubstring(
+        other,
+        descendentOf: find.descendant(
+          of: find.byType(PassageText).first,
+          matching: find.byType(RichText),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Read it like this at 2 more doubtful places'));
     await tester.pumpAndSettle();
     expect(_shown(tester), [other, other, other]);
     expect(find.textContaining('Read it like this'), findsNothing);
+
+    expect(find.textContaining('Next doubtful word'), findsNothing);
 
     // The way back.
     await tester.tap(find.text(noun));

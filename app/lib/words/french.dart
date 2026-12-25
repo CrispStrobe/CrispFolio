@@ -155,6 +155,11 @@ const french = {
       'Lire ainsi à l’autre endroit que vous avez modifié',
   'Read it like this at the {0} other places that you changed':
       'Lire ainsi aux {0} autres endroits que vous avez modifiés',
+  'Next doubtful word': 'Mot incertain suivant',
+  'Next doubtful word (one more in this section)':
+      'Mot incertain suivant (encore un dans cette section)',
+  'Next doubtful word ({0} more in this section)':
+      'Mot incertain suivant (encore {0} dans cette section)',
   'by the model': 'selon le modèle',
   'This word was never seen with points or accents':
       'Ce mot n’a jamais été rencontré avec voyelles ou accents',

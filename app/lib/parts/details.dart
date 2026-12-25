@@ -56,6 +56,7 @@ class DetailView extends StatefulWidget {
     required this.onSearch,
     this.controller,
     this.onWord,
+    this.onVisit,
   });
 
   final Detail detail;
@@ -64,6 +65,9 @@ class DetailView extends StatefulWidget {
 
   /// Called to explain another word. Without it, this view changes itself.
   final void Function(int token)? onWord;
+
+  /// Called to show a passage in the text, too.
+  final void Function(int passage)? onVisit;
 
   @override
   State<DetailView> createState() => _DetailViewState();
@@ -96,6 +100,10 @@ class _DetailViewState extends State<DetailView> {
           key: ObjectKey(_detail.pack),
           onSearch: widget.onSearch,
           onWord: _word,
+          onVisit: (token) {
+            widget.onVisit?.call(_detail.pack.passageOf(token));
+            _word(token);
+          },
           onChanged: (pack) => setState(() => _detail = Detail.word(pack, _detail.token!)),
         ),
     ],

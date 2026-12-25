@@ -209,6 +209,97 @@ Future<Json> _addMarks(Library library, Json a) async {
   };
 }
 
+/// Lists the words of a passage with other readings, or stores one of these.
+Future<Json> _chooseReading(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String), info = pack.info;
+  if (pack.layer(marksLayer) == null) {
+    throw UserError('No marks were added to this text. Try: folio add-marks ${info.id}');
+  }
+  final passages = _find(pack, a['ref'] as String);
+  final wanted = a['reading'] as String?;
+  if (wanted == null) {
+    Json said(int t, AddedMarks m) => {
+      'text': shownWholeWord(pack, t),
+      'share': ?m.share,
+      if (m.chosen) 'chosen': true,
+      'other': [
+        for (final (text, share) in m.others)
+          {'text': text, if (share > 0) 'share': share else if (!m.chosen) 'by': 'model'},
+      ],
+    };
+    return {
+      'text': info.id,
+      'passages': [
+        for (final p in passages)
+          if ([
+                for (final t in wordStarts(pack, p))
+                  if (AddedMarks.of(pack, t) case final m? when m.others.isNotEmpty) said(t, m),
+              ]
+              case final words when words.isNotEmpty)
+            {'ref': pack.refs[p], 'words': words},
+      ],
+    };
+  }
+  if (library is! WritableLibrary) throw UserError('This library cannot be changed');
+  final found = [
+    for (final p in passages)
+      for (final t in wordStarts(pack, p))
+        if (AddedMarks.of(pack, t) case final m?)
+          for (final (text, _) in m.others)
+            if (compose(text) == compose(wanted)) (t, text),
+  ];
+  if (found.isEmpty) {
+    throw UserError(
+      'No word there can be read $wanted. To list the readings: '
+      'folio choose-reading ${info.id} "${a['ref']}"',
+    );
+  }
+  final which = a['which'] as int?;
+  if (which == null && found.length > 1) {
+    throw UserError('${found.length} words there can be read so. Say which one: --which=1');
+  }
+  if (which != null && (which < 1 || which > found.length)) {
+    throw UserError('Only ${found.length} words there can be read so');
+  }
+  final (token, reading) = found[(which ?? 1) - 1];
+  var bytes = withReading(pack, [token], reading);
+  final alike = placesLikeChosen(Pack.open(bytes), token).doubtful;
+  final all = a['everywhere'] == 'yes';
+  if (all && alike.isNotEmpty) bytes = withReading(pack, [token, ...alike], reading);
+  currentCancellationToken()?.throwIfCancelled();
+  await library.store(bytes);
+  return {
+    'text': info.id,
+    'reading': reading,
+    'places': 1 + (all ? alike.length : 0),
+    if (!all && alike.isNotEmpty) 'alike': alike.length,
+  };
+}
+
+String _showChosen(Json r) {
+  String said(Json w) => [
+    w['text'],
+    if (w['share'] case final num s) '(${(s * 100).round()} %)',
+    if (w['by'] == 'model') '(by the model)',
+    if (w['chosen'] == true) '(chosen)',
+  ].join(' ');
+  if (r['reading'] == null) {
+    final lines = [
+      for (final p in _list(r, 'passages'))
+        for (final w in _list(p, 'words'))
+          '${p['ref']}  ${[w, ..._list(w, 'other')].map(said).join(', or ')}',
+    ];
+    return lines.isEmpty ? 'No word there has another reading' : lines.join('\n');
+  }
+  return [
+    '${r['reading']} is now shown at ${r['places']} ${r['places'] == 1 ? 'place' : 'places'} '
+        'of ${r['text']}.',
+    if (r['alike'] case final n?)
+      'The word was read the same way at $n more doubtful ${n == 1 ? 'place' : 'places'}; '
+          'to change ${n == 1 ? 'it' : 'them'}, too: --everywhere=yes',
+  ].join('\n');
+}
+
 String showMarks(Json r) {
   final out = <String>[];
   for (final p in _list(r, 'passages')) {

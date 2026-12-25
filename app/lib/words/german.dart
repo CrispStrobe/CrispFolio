@@ -155,6 +155,11 @@ const german = {
       'An der anderen Stelle, die Sie geändert haben, so lesen',
   'Read it like this at the {0} other places that you changed':
       'An den {0} anderen Stellen, die Sie geändert haben, so lesen',
+  'Next doubtful word': 'Nächstes zweifelhaftes Wort',
+  'Next doubtful word (one more in this section)':
+      'Nächstes zweifelhaftes Wort (noch eines in diesem Abschnitt)',
+  'Next doubtful word ({0} more in this section)':
+      'Nächstes zweifelhaftes Wort (noch {0} in diesem Abschnitt)',
   'by the model': 'laut Modell',
   'This word was never seen with points or accents':
       'Dieses Wort kam nirgends mit Vokalzeichen oder Akzenten vor',
