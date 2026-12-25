@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Books of Project Gutenberg with their chapters** (`importGutenberg`): the 21 philosophical works
+  had come in as paragraphs in a row, Kant's Critique of Pure Reason as 1,461 of them. Parts, books,
+  chapters and sections are now told by their headings, also where an introduction or appendix
+  stands between them, so that a paragraph has a reference such as `2.4.1` and headings stand above
+  the text. Lucretius has his verses line by line, printed page numbers are marks, and tables of
+  contents and the notes of those who made the files are left out. Checked on all 21 files: nothing
+  else is lost, and every passage is in its place. Hume no longer has a translator.
 - **Lexicon and phrases over many texts reviewed**: the lexicon of the app and of the command line
   is now one (`Lexicon` in `folio_core`). It took words that differ only in their accents or points
   for the same: εἰς and εἷς, עִם and עַם; 1,340 entries of the Hebrew Bible were such mixtures. They
