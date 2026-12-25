@@ -18,6 +18,8 @@ env:
   # release that satisfies its SDK constraint.
   FLUTTER_VERSION: '3.50.4'
 
+# Runners are shared by all repositories of the account and often have to be waited for. So one of
+# them checks everything, and goes on after a failure to show everything that is wrong.
 jobs:
   packages:
     name: Packages
@@ -32,10 +34,13 @@ jobs:
       - name: Resolve
         run: dart pub get
       - name: Format
+        if: ${{ !cancelled() }}
         run: dart format --output=none --set-exit-if-changed packages tool/licence_check.dart
       - name: Analyse
+        if: ${{ !cancelled() }}
         run: dart analyze packages tool/licence_check.dart
       - name: Test
+        if: ${{ !cancelled() }}
         run: |
           for package in packages/*/; do
             echo "::group::$package"
@@ -43,6 +48,7 @@ jobs:
             echo "::endgroup::"
           done
       - name: Browser tests
+        if: ${{ !cancelled() }}
         run: |
           for package in packages/folio_core packages/folio_translate; do
             echo "::group::$package (chrome)"
@@ -50,37 +56,49 @@ jobs:
             echo "::endgroup::"
           done
       - name: Licences
+        if: ${{ !cancelled() }}
         run: dart run tool/licence_check.dart
       - name: Tool unit tests
+        if: ${{ !cancelled() }}
         run: PYTHONPATH=tool python3 -B -m unittest discover -s tool -p 'test_*.py' -v
       - name: Companion server security tests
+        if: ${{ !cancelled() }}
         run: PYTHONPATH=server python3 -B -m unittest discover -s server -p 'test_*.py' -v
+      - name: App, resolve
+        if: ${{ !cancelled() }}
+        working-directory: app
+        run: flutter pub get
+      - name: App, licences
+        if: ${{ !cancelled() }}
+        run: dart tool/licence_check.dart --app
+      - name: App, format
+        if: ${{ !cancelled() }}
+        working-directory: app
+        run: dart format --output=none --set-exit-if-changed lib test
+      - name: App, analyse
+        if: ${{ !cancelled() }}
+        working-directory: app
+        run: flutter analyze
+      - name: App, test
+        if: ${{ !cancelled() }}
+        working-directory: app
+        run: flutter test
+      - name: App, web build (store-safe permissive edition)
+        if: ${{ !cancelled() }}
+        working-directory: app
+        run: FOLIO_STORE_BUILD=true ../tool/build_web.sh
+      - name: App, web build (full open-licence edition)
+        if: ${{ !cancelled() }}
+        working-directory: app
+        run: ../tool/build_web.sh
 
+  # Branch protection requires this name. The job above runs the checks of the app. A skipped job
+  # counts as passed and needs no runner.
   app:
     name: App
+    needs: packages
+    if: failure()
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: app
+    timeout-minutes: 2
     steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - name: Resolve
-        run: flutter pub get
-      - name: Licences
-        working-directory: .
-        run: dart tool/licence_check.dart --app
-      - name: Format
-        run: dart format --output=none --set-exit-if-changed lib test
-      - name: Analyse
-        run: flutter analyze
-      - name: Test
-        run: flutter test
-      - name: Web build (store-safe permissive edition)
-        run: FOLIO_STORE_BUILD=true ../tool/build_web.sh
-      - name: Web build (full open-licence edition)
-        run: ../tool/build_web.sh
+      - run: echo '::error::See the job Packages' && exit 1
