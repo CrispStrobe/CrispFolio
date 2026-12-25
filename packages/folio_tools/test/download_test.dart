@@ -12,7 +12,7 @@ import 'package:http/testing.dart';
 import 'package:test/test.dart';
 
 /// An entry of one passage, made of bytes 2 to 6 of a file.
-CatalogueEntry entry() => CatalogueEntry(
+CatalogueEntry entry({bool alsoMade = false}) => CatalogueEntry(
   1,
   () => PackInfo(
     id: 't',
@@ -29,6 +29,7 @@ CatalogueEntry entry() => CatalogueEntry(
     }
     return ImportResult(pack);
   },
+  alsoMade: alsoMade,
 );
 
 void main() {
@@ -49,6 +50,32 @@ void main() {
   test('a server that sends the whole file all the same does no harm', () async {
     final built = await download(entry(), MockClient((_) async => http.Response(file, 200)));
     expect(Pack.open(built.bytes).passageText(0), 'salve');
+  });
+
+  test('a finished pack comes first, and the sources serve where it is missing', () async {
+    final asked = <String>[];
+    final finished = (await download(
+      entry(),
+      MockClient((_) async => http.Response(file, 200)),
+    )).bytes;
+    MockClient site({required bool has}) => MockClient((request) async {
+      asked.add(request.url.host);
+      if (request.url.path.endsWith('/packs/t.folio.gz')) {
+        return has ? http.Response.bytes(gzip.encode(finished), 200) : http.Response('', 404);
+      }
+      return http.Response(file, 200);
+    });
+    var told = 0;
+    final made = await download(entry(alsoMade: true), site(has: true));
+    expect(asked, ['crispstrobe.github.io']);
+    expect(made.bytes, finished);
+    asked.clear();
+    final built = await download(entry(alsoMade: true), site(has: false), onBytes: (n) => told = n);
+    expect(asked, ['crispstrobe.github.io', 'example.org']);
+    expect((Pack.open(built.bytes).passageText(0), told), ('salve', file.length));
+    asked.clear();
+    await download(entry(alsoMade: true), site(has: true), fresh: true);
+    expect(asked, ['example.org']);
   });
 
   test('a busy server is asked again, a missing file is not', () async {

@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_import/src/loader.dart' show Loader, linesOf;
 import 'package:test/test.dart';
 
 PackInfo info(String language) => PackInfo(
@@ -23,6 +25,17 @@ String tei(String body) =>
     '<text><body>$body</body></text></TEI>';
 
 void main() {
+  test('lines come one by one as LineSplitter divides them', () async {
+    for (final text in ['', 'a', 'a\n', 'a\r\nb', 'a\rb\n\nc', '\n\r\r\n', 'ἀρχῇ\tב\r\nλόγος']) {
+      final bytes = utf8.encode(text);
+      expect(linesOf(bytes), const LineSplitter().convert(text), reason: jsonEncode(text));
+    }
+    expect(linesOf(Uint8List.fromList([0x61, 0xFF, 0x0A, 0x62])), ['a\uFFFD', 'b']);
+    final lines = await Loader((_, {range}) async => utf8.encode('x\ny')).lines(Uri());
+    // They can be gone through again.
+    expect([...lines, ...lines], ['x', 'y', 'x', 'y']);
+  });
+
   group('TEI', () {
     test('numbered divisions, lines and headings name the passages', () {
       final r = importTei(

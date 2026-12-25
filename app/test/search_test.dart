@@ -35,6 +35,23 @@ void main() {
     await search('"offen');
     expect(find.textContaining('Unclosed'), findsOneWidget);
   });
+  testWidgets('a field runs the way its words are written', (tester) async {
+    await show(tester, await shelfWith([greek()]), phone);
+    await tester.tap(find.text('Search'));
+    await tester.pumpAndSettle();
+    for (final (words, direction) in [
+      ('', TextDirection.ltr),
+      ('«نور» lux', TextDirection.rtl),
+      ('1 אור', TextDirection.rtl),
+      ('lux نور', TextDirection.ltr),
+      ('λόγος', TextDirection.ltr),
+    ]) {
+      await tester.enterText(find.byType(TextField), words);
+      await tester.pump();
+      expect(tester.widget<TextField>(find.byType(TextField)).textDirection, direction);
+      expect(find.text(words), findsWidgets);
+    }
+  });
   testWidgets('dictionary forms are found', (tester) async {
     final shelf = await shelfWith([importPlain('verba verbo', info('la', 'la', 'plain')), greek()]);
     await show(tester, shelf, desktop);

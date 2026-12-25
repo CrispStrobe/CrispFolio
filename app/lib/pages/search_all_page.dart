@@ -12,6 +12,7 @@ import '../theme.dart';
 import '../words/words.dart';
 import 'meaning_page.dart';
 import 'search_page.dart';
+import '../parts/typed.dart';
 
 /// What a search in all texts found.
 typedef _Found = ({List<(Pack, List<Hit>)> texts, List<String> nothing, List<String> skipped});
@@ -98,19 +99,23 @@ class _SearchAllPageState extends State<SearchAllPage> {
     return PageFrame(
       title: tr('Search'),
       children: [
-        TextField(
-          controller: _field,
-          textInputAction: TextInputAction.search,
-          onSubmitted: (_) => _run(),
-          style: readingStyle(context, 'grc', 19).copyWith(height: 1.3),
-          decoration: InputDecoration(
-            labelText: tr('Search in all your texts'),
-            errorText: _error,
-            errorMaxLines: 3,
-            suffixIcon: IconButton(
-              tooltip: tr('Search'),
-              icon: const Icon(Icons.search),
-              onPressed: _run,
+        Typed(
+          _field,
+          (direction) => TextField(
+            controller: _field,
+            textDirection: direction,
+            textInputAction: TextInputAction.search,
+            onSubmitted: (_) => _run(),
+            style: readingStyle(context, 'grc', 19).copyWith(height: 1.3),
+            decoration: InputDecoration(
+              labelText: tr('Search in all your texts'),
+              errorText: _error,
+              errorMaxLines: 3,
+              suffixIcon: IconButton(
+                tooltip: tr('Search'),
+                icon: const Icon(Icons.search),
+                onPressed: _run,
+              ),
             ),
           ),
         ),

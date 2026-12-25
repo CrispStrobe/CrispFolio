@@ -371,6 +371,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('1 · Title of two'), findsOneWidget);
   });
+  testWidgets('a Bible is offered for the search by meaning without a model', (tester) async {
+    final shelf = await shelfWith([
+      importPlain('Es werde Licht im Haus.', info('luther', 'de', 'plain')),
+      importPlain('Fiat lux et facta est.', info('la', 'la', 'plain')),
+    ]);
+    await show(tester, shelf, desktop);
+    Navigator.of(tester.element(find.byType(Scaffold).first))
+        .push(MaterialPageRoute<void>(builder: (_) => const MeaningPage()))
+        .ignore();
+    await tester.pumpAndSettle();
+    expect(find.text('Can be downloaded, 12 MB'), findsOneWidget);
+    expect(find.text('For other texts and words of your own'), findsOneWidget);
+    expect(find.text('Prepare'), findsOneWidget);
+  });
   testWidgets('passages are found by their meaning', (tester) async {
     final shelf = await shelfWith([
       importPlain('Nox erat in terra.\n\nFiat lux et facta est.', info('la', 'la', 'plain')),

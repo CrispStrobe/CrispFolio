@@ -14,19 +14,31 @@ import 'package:folio_core/folio_core.dart' show Sentence, SentencePair;
 
 import 'folio_translate.dart';
 
+/// Expected bundled location of the native library for [engine] on
+/// [operatingSystem], given the directory of the running executable.
+String? nativeLibraryPath(
+  String engine, {
+  required String operatingSystem,
+  required String executableDir,
+}) => switch (operatingSystem) {
+  'android' => 'libfolio_$engine.so',
+  'ios' => '$executableDir/Frameworks/libfolio_$engine.dylib',
+  'linux' => '$executableDir/lib/libfolio_$engine.so',
+  'macos' => '$executableDir/../Frameworks/libfolio_$engine.dylib',
+  'windows' => '$executableDir\\folio_$engine.dll',
+  _ => null,
+};
+
 /// Finds the native library of `crispasr` or `crispembed`: the one that a
 /// variable such as `CRISPASR_LIBRARY` names, or the one that came with this
 /// program (see `native/build.sh`). Null if there is none that works here.
 String? nativeLibrary(String engine) => _found.putIfAbsent(engine, () {
   if (Platform.environment['${engine.toUpperCase()}_LIBRARY'] case final given?) return given;
-  final home = File(Platform.resolvedExecutable).parent.path;
-  final path = switch (Platform.operatingSystem) {
-    'android' => 'libfolio_$engine.so',
-    'linux' => '$home/lib/libfolio_$engine.so',
-    'macos' => '$home/../Frameworks/libfolio_$engine.dylib',
-    'windows' => '$home\\folio_$engine.dll',
-    _ => null,
-  };
+  final path = nativeLibraryPath(
+    engine,
+    operatingSystem: Platform.operatingSystem,
+    executableDir: File(Platform.resolvedExecutable).parent.path,
+  );
   if (path == null) return null;
   try {
     DynamicLibrary.open(path);

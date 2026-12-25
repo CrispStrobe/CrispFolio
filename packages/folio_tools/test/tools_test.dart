@@ -7,6 +7,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_tools/io.dart';
+import 'package:folio_tools/src/meaning_styles.g.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:test/test.dart';
 
@@ -982,6 +983,65 @@ void main() {
       expect(refs(await call('meaning', {'text': 'la', 'query': 'Licht'})), ['2', '1']);
     });
 
+    test('directions made beforehand need no model, and must be for the same words', () async {
+      Pack luther(String text) => open(importPlain(text, info('luther', 'de', 'plain')));
+      const words = 'Licht ist überall\n\nDunkel ist es';
+      final maker = _Thoughts([luther(words)]);
+      final made = (await openMeaning(maker, await maker.open('luther')))!;
+      await prepareMeaning(maker, made).drain<void>();
+      final finished = await made.finished();
+      Future<_Thoughts> prepared(String text, Uint8List? finished) async {
+        library = _Thoughts([luther(text)])..finished = finished;
+        expect((await call('prepare', {'text': 'luther'}))['done'], 2);
+        expect(library.fetched.single, endsWith('/meaning/luther.meaning'));
+        expect(library.stored, hasLength(1));
+        return library;
+      }
+
+      expect((await prepared(words, finished)).asked, 0);
+      // Fetched once is enough.
+      await call('prepare', {'text': 'luther'});
+      expect(library.fetched, hasLength(1));
+      expect((await prepared('Licht war überall\n\nDunkel ist es', finished)).asked, 2);
+      expect((await prepared(words, made.bytes)).asked, 2, reason: 'no digest');
+      expect((await prepared(words, null)).asked, 2);
+    });
+
+    test('what a query says of its language and kind is taken away', () {
+      for (final MapEntry(:key, :value) in meaningStyles.entries) {
+        final bytes = base64.decode(value.data);
+        expect(bytes.length % value.size, 0);
+        for (var at = 0; at < bytes.length; at += value.size) {
+          final style = Float32List.fromList([
+            for (var i = 0; i < value.size; i++) bytes[at + i].toSigned(8) / 1,
+          ]);
+          toLength1(style);
+          // Half of it is style, the other half a direction that says something.
+          final said = withoutStyle(key, Float32List(value.size)..[at % 97] = 1);
+          final mixed = Float32List.fromList([
+            for (var i = 0; i < value.size; i++) said[i] + style[i],
+          ]);
+          final rest = withoutStyle(key, mixed);
+          var alike = 0.0;
+          for (var i = 0; i < value.size; i++) {
+            alike += rest[i] * said[i];
+          }
+          expect(alike, greaterThan(0.999));
+        }
+      }
+      // Of another size: not the model that was measured.
+      expect(
+        withoutStyle('meaning', Float32List.fromList([0.6, 0.8])).map((x) => x.toStringAsFixed(1)),
+        ['0.6', '0.8'],
+      );
+    });
+
+    test('typed Hebrew and Arabic is read without vowel signs, like the texts', () async {
+      await call('prepare', {'text': 'la'});
+      await call('meaning', {'text': 'la', 'query': 'יְהִי אוֹר, «لِيَكُنْ نُورٌ», été'});
+      expect(library.last, 'query: יהי אור, «ليكن نور», été');
+    });
+
     test('a prepared passage needs no model', () async {
       await call('prepare', {'text': 'la'});
       await call('prepare', {'text': 'de'});
@@ -1116,6 +1176,16 @@ class _Thoughts extends MemoryLibrary implements MeaningLibrary, Encoder {
   final stored = <String, Uint8List>{};
   var asked = 0;
   String? last;
+
+  /// What the site has, and what was asked for there.
+  Uint8List? finished;
+  final fetched = <String>[];
+
+  @override
+  Future<Uint8List?> finishedDirections(Uri address) async {
+    fetched.add('$address');
+    return finished;
+  }
 
   @override
   final installedModels = {'meaning'};
