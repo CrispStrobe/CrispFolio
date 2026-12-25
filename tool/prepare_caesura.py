@@ -15,6 +15,13 @@ from pathlib import Path
 from prepare_latin_hexameter import existing, key, plain
 
 BOOKS = {
+    "latin_next": {
+        "aen8": "4e2c7ba759bda4ac9e17a882f7b92a3458ccc625d316e39c652b2585da1aa32e",
+        "met7": "b9f2c90a2475dbe869342ac65f665df08399e47227f2848e32db5817216cd629",
+    },
+    "greek_next": {
+        "iliad8": "5232125ed2822cbbe32993e95a692696cc6985b7fe7615a7bd7338ab190b117e",
+    },
     "la": {
         "aen6": "930bdfd0c8060f7e686bd70dd6e019c97ef313c539f5a5dd534d233f5b826e58",
         "met5": "12ddc8b1612e6ab278f5f0e062e98595a20944eac567e7add10b00d1028f35f8",
@@ -44,6 +51,7 @@ def reference(line, language):
     weights = ""
     boundaries = {}
     marked = []
+    elisions = []
     for word in root.iter("span"):
         if "word" not in word.get("class", "").split():
             continue
@@ -64,6 +72,8 @@ def reference(line, language):
             weights += last
             if last and "caesura" in tags:
                 marked.append(f"{len(weights)}.{len(words) - 1}")
+        if last == "":
+            elisions.append(len(words) - 1)
         if last:
             boundaries[len(weights)] = (len(words) - 1, any(c in surface for c in ",.;:!?··;"))
     if not re.fullmatch(r"(?:-uu|--){5}-[-u]", weights):
@@ -80,12 +90,15 @@ def reference(line, language):
         cuts.append(label)
         if punct:
             punctuated.append(label)
-    return dict(text=" ".join(words), cuts=cuts, punctuated=punctuated, marked=marked,
+    result = dict(text=" ".join(words), cuts=cuts, punctuated=punctuated, marked=marked,
                 scheme="".join("D" if len(f) == 3 else "S" for f in feet))
+    if language == "la":
+        result["elisions"] = elisions
+    return result
 
 
 def prepare(folder, split):
-    language = "grc" if split == "grc" else "la"
+    language = "grc" if split in ("grc", "greek_next") else "la"
     previous = ("dev.tsv", "test.tsv") if language == "la" else ("greek.tsv",)
     seen = existing()
     fixtures = Path(__file__).resolve().parents[1] / "packages/folio_tools/tool/benchmark_metre.dart"
@@ -93,8 +106,9 @@ def prepare(folder, split):
     for name in previous:
         for line in (folder / name).read_text(encoding="utf-8").splitlines():
             seen.add(key(line.split("\t")[2]))
-    if split == "confirm":
-        for line in (folder / "la.jsonl").read_text(encoding="utf-8").splitlines():
+    prior = {"confirm": ("la",), "latin_next": ("la", "confirm"), "greek_next": ("grc",)}
+    for earlier in prior.get(split, ()):
+        for line in (folder / (earlier + ".jsonl")).read_text(encoding="utf-8").splitlines():
             seen.add(key(json.loads(line)["text"]))
     for book, digest in BOOKS[split].items():
         data = (folder / (book + ".html")).read_bytes()

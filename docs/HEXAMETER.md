@@ -11,7 +11,44 @@ spondees (S) in feet 1–5. The sixth foot is long plus anceps. Exact agreement
 requires all five feet. Abstentions count as misses. This metric does not test
 syllable alignment, word links, caesura choice or elision placement.
 
-## Regression review and prose controls
+## Follow-up after PR 21
+
+The scanner now exposes all central candidates in `caesuraCandidates`. The
+reader continues to use `suggestedCaesura`. The experimental
+`contextualCaesura` ranks the same boundaries using prepositions, connecting
+words and Greek postpositives. Manual readings do not acquire suggestions.
+The experiment used the earlier break sets for development and kept the
+following three books separate until the rules were fixed.
+
+| New sample | Lines | Exact feet | One possible break | Ambiguous with one punctuation mark, default | Contextual |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Aeneid 8 and Metamorphoses 7 | 1,585 | 1,457 | 629/653 | 221/309 | 219/309 |
+| Iliad 8 | 523 | 518 | 219/222 | 63/72 | 66/72 |
+
+The default matched 55/55 sparse Latin source marks. The alternative matched
+48/55. No explicit Greek marks occurred. Keep the alternative experimental.
+Five invalid Latin and six repeated Latin rows were omitted, as were 42
+repeated Greek rows. The new files use the same Hypotactic HTML licence and
+credit below. Punctuation is hidden for both predictors.
+
+For Latin, the converter records zero-based word indices of final syllables
+tagged as elided. The benchmark compares sets on every line, including
+unresolved lines. On the new Latin books all 597 predicted positions matched
+all 597 annotated positions. On the earlier Latin samples 1,109 positions
+matched and nine extra positions were suggested. Greek already spells out
+many elisions as contracted words, so absent Greek labels are left unscored.
+
+Unmarked Latin lines ending with two spondees need evidence for the heavy
+syllables. The filter abstained on three more of the new Latin lines without
+changing the total number of exact schemes. On the earlier two sets of
+project prose the number accepted fell from 3/30 to 0/30 and 5/24 to 2/24.
+Both sets influenced development. A new check on public-domain Caesar,
+*Bellum Gallicum* 1.1, accepted 4/24 windows before and after the change.
+The fixture takes consecutive non-overlapping groups of seven words after
+the familiar opening seven words, dropping the incomplete tail. These
+windows test accidental metrical fits across phrase boundaries.
+
+## Regression review and prose controls at PR 21
 
 Dart 3.14.5 on Linux ran both production scanners. The original five Latin
 books are now a regression set. The latest revision recovered all 73 lines
@@ -37,7 +74,7 @@ These project sentences are short prose examples of varying lengths.
 They do not estimate the error rate on running prose. The scanner still
 expects the reader to select verse.
 
-## Fresh caesura evaluation
+## Earlier caesura evaluation at PR 21
 
 The [Hypotactic description](https://hypotactic.com/latin/about.html) explains
 that many caesurae are generated dynamically. The converter uses the CC BY
@@ -162,7 +199,7 @@ With Python 3, curl, the project Dart SDK and resolved packages, run
 
 ```sh
 work=$(mktemp -d)
-for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12; do
+for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8; do
   curl -fsSL "https://hypotactic.com/latin/$book.html" -o "$work/$book.html" || exit 1
 done
 python3 tool/prepare_latin_hexameter.py "$work" dev > "$work/dev.tsv" || exit 1
@@ -173,13 +210,15 @@ for book in iliad4 iliad22 odyssey10 odyssey22; do
   curl -fsSL "$src/$book.txt" -o "$work/$book.txt" || exit 1
 done
 python3 tool/prepare_hexameter.py "$work" > "$work/greek.tsv" || exit 1
-for split in la grc confirm; do
+for split in la grc confirm latin_next greek_next; do
   python3 tool/prepare_caesura.py "$work" "$split" > "$work/$split.jsonl" || exit 1
 done
 cd packages/folio_tools
 dart run tool/evaluate_caesura.dart la "$work/la.jsonl"
 dart run tool/evaluate_caesura.dart la "$work/confirm.jsonl"
 dart run tool/evaluate_caesura.dart grc "$work/grc.jsonl"
+dart run tool/evaluate_caesura.dart la "$work/latin_next.jsonl"
+dart run tool/evaluate_caesura.dart grc "$work/greek_next.jsonl"
 dart test test/evaluate_caesura_test.dart
 dart run tool/evaluate_hexameter.dart la "$work/dev.tsv"
 dart run tool/evaluate_hexameter.dart la "$work/test.tsv"
