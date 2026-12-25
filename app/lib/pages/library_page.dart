@@ -16,6 +16,7 @@ import 'collections_page.dart';
 import 'export_page.dart';
 import 'import_page.dart';
 import 'marks_page.dart';
+import 'medieval_sources_page.dart';
 import 'reader_page.dart';
 import 'search_all_page.dart';
 
@@ -207,6 +208,7 @@ class _LibraryPageState extends State<LibraryPage> {
             },
           ),
           const CollectionsTile(),
+          const MedievalSourcesTile(),
         ],
         for (final (title, aids) in [
           (tr('Texts to download'), false),
