@@ -91,72 +91,72 @@
   "bonaventure.la-quaracchi-t1a": {
    "scan": "doctorisseraphic11bona",
    "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t01a-la-ocr.txt",
-   "bytes": 3687884
+   "bytes": 3682387
   },
   "bonaventure.la-quaracchi-t1b": {
    "scan": "doctorisseraphic12bona",
    "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t01b-la-ocr.txt",
-   "bytes": 3187007
+   "bytes": 3182985
   },
   "bonaventure.la-quaracchi-t02": {
    "scan": "doctorisseraphic02bona",
    "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t02-la-ocr.txt",
-   "bytes": 7993292
+   "bytes": 7974036
   },
   "bonaventure.la-quaracchi-t03": {
    "scan": "doctorisseraphic03bona",
    "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t03-la-ocr.txt",
-   "bytes": 7305804
+   "bytes": 7161805
   },
   "bonaventure.la-quaracchi-t04": {
    "scan": "doctorisseraphic04bona",
    "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t04-la-ocr.txt",
-   "bytes": 8263132
+   "bytes": 8104604
   },
   "bonaventure.la-quaracchi-t05": {
    "scan": "doctorisseraphic05bona",
    "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t05-la-ocr.txt",
-   "bytes": 6229899
+   "bytes": 6208505
   },
   "bonaventure.la-quaracchi-t06": {
    "scan": "doctorisseraphic06bona",
    "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t06-la-ocr.txt",
-   "bytes": 5262897
+   "bytes": 5260552
   },
   "bonaventure.la-quaracchi-t07": {
    "scan": "doctorisseraphic07bona",
    "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t07-la-ocr.txt",
-   "bytes": 8440070
+   "bytes": 8431837
   },
   "bonaventure.la-quaracchi-t08": {
    "scan": "doctorisseraphic08bona",
    "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t08-la-ocr.txt",
-   "bytes": 8292342
+   "bytes": 8279863
   },
   "bonaventure.la-quaracchi-t09": {
    "scan": "doctorisseraphic09bona",
    "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t09-la-ocr.txt",
-   "bytes": 6456081
+   "bytes": 6450078
   },
   "bonaventure.la-quaracchi-t10": {
    "scan": "doctorisseraphic10bona",
    "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t10-la-ocr.txt",
-   "bytes": 2773553
+   "bytes": 2772186
   },
   "bonaventure.la-tria-opuscula-1911": {
    "scan": "triaopusculaseraphici3ed",
    "from": "authors/bonaventure/works/tria-opuscula/quaracchi-1911/la-ocr.txt",
-   "bytes": 1038609
+   "bytes": 1039144
   },
   "bonaventure.la-opuscula-duo-1861": {
    "scan": "opusculaduopraestantissimabre",
    "from": "authors/bonaventure/works/opuscula-duo/hefele-1861/la-ocr.txt",
-   "bytes": 724504
+   "bytes": 724429
   },
   "public-domain.cusanus-opera-1514": {
    "scan": "McGillLibrary-rbsc_heac_accvrata-recognito_folioBX890N4851514_v1-3-21741",
    "from": "authors/nicholas-of-cusa/works/opera/badius-1514/la-ocr.txt",
-   "bytes": 4548240
+   "bytes": 4549364
   }
  }
 }
