@@ -50,7 +50,9 @@ Future<void> openReader(
   final shelf = context.getInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
   await Navigator.of(context).push(
     MaterialPageRoute<void>(
-      settings: RouteSettings(name: readerRouteName(id, compared: compared, ref: ref)),
+      settings: RouteSettings(
+        name: readerRouteName(id, compared: compared, ref: ref),
+      ),
       builder: (_) => ReaderPage(id: id, compared: compared, ref: ref, query: query),
     ),
   );
@@ -98,7 +100,7 @@ class _ReaderPageState extends State<ReaderPage> {
 }
 
 /// The entry of the menu that opens the page for translating.
-const _machine = ' ';
+const _machine = '\x00machine';
 
 /// The entry that offers what can be downloaded.
-const _more = '  ';
+const _more = '\x00more';

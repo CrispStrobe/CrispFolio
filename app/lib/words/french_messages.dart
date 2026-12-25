@@ -2,6 +2,37 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  // Languages of texts that the app does not speak itself
+  'Greek': 'Grec',
+  'Hebrew': 'Hébreu',
+  'Aramaic': 'Araméen',
+  'Classical Syriac': 'Syriaque classique',
+  'Syriac': 'Syriaque',
+  'Coptic': 'Copte',
+  'Ottoman Turkish': 'Turc ottoman',
+  'Middle High German': 'Moyen haut allemand',
+  'Old High German': 'Vieux haut allemand',
+  'Sicel': 'Sicule',
+  'Punic': 'Punique',
+  'Elymian': 'Élyme',
+  'Middle English': 'Moyen anglais',
+  'Old English': 'Vieil anglais',
+  'Gothic': 'Gotique',
+  'Old Church Slavonic': 'Vieux-slave',
+  'Sanskrit': 'Sanskrit',
+
+  // What the check of a text finds
+  'medieval abbreviation glyph': 'signe d’abréviation médiéval',
+  'enclitic q; abbreviation': 'q; pour l’enclitique -que',
+  'combining nasal/abbreviation bar': 'tilde de nasale ou d’abréviation',
+  'nasal/macron abbreviation vowel': 'voyelle à tilde de nasale ou d’abréviation',
+  'medieval Latin abbreviation glyph': 'signe d’abréviation latin médiéval',
+  'long s (ſ)': 's long (ſ)',
+  'typographic ligature': 'ligature typographique',
+  'mixed scripts ({0})': 'écritures mêlées ({0})',
+  'unjoined line/page-break hyphen': 'trait de coupure de ligne ou de page non résolu',
+  'vocalic V in capitals (→ {0})': 'V vocalique en capitales (→ {0})',
+
   // Kinds of aids
   'Dictionaries': 'Dictionnaires',
   'Analysis from another edition': 'Analyse d’une autre édition',

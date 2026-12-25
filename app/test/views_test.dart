@@ -3,8 +3,10 @@ import 'dart:convert';
 import 'package:crispfolio/data/reading_view.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
+import 'package:crispfolio/pages/reader/controller.dart';
 import 'package:crispfolio/parts/interlinear_text.dart';
 import 'package:crispfolio/parts/passage_text.dart';
+import 'package:crispfolio/words/words.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
@@ -172,5 +174,72 @@ void main() {
     expect(find.text('luther'), findsOneWidget);
     expect(find.text('Reference scheme'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  for (final language in ['en', 'de', 'fr']) {
+    testWidgets('a narrow phone shows every menu of the reader, also while linking ($language)', (
+      tester,
+    ) async {
+      final shelf = await open(tester, const Size(320, 700));
+      addTearDown(() => appLanguage = 'en');
+      shelf
+        ..language = language
+        ..speak();
+      shelf.beside['gr'] = 'de';
+      shelf.linking[('gr', 'de')] = 0.4;
+      Navigator.of(tester.element(find.byType(PassageText).first)).pop();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Title of gr'));
+      await tester.pumpAndSettle();
+      for (final menu in [
+        'Reading view',
+        'Show another text beside this one',
+        'Options',
+        'Cancel',
+      ]) {
+        final at = tester.getRect(find.byTooltip(tr(menu)));
+        expect(at.left, greaterThanOrEqualTo(0), reason: menu);
+        expect(at.right, lessThanOrEqualTo(320), reason: menu);
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  test('only columns show more than one edition, and none stands there twice', () async {
+    final shelf = await shelfWith([
+      verses('luther', 'de', {'1:1': 'Im Anfang war das Wort.'}),
+      verses('vulgata', 'la', {'1:1': 'In principio erat Verbum.'}),
+      verses('gnt', 'grc', {'1:1': 'Ἐν ἀρχῇ ἦν ὁ λόγος.'}),
+    ]);
+    final reader = ReaderController(shelf: shelf, pack: await shelf.open('luther'));
+    addTearDown(reader.dispose);
+    List<String> shown() => [
+      for (final p in reader.comparedIn(reader.viewFor(roomy: false))) p.info.id,
+    ];
+
+    // The first one stands line by line on a phone, as before.
+    await reader.toggleBibleColumn('vulgata', roomy: false);
+    expect(reader.viewFor(roomy: false), ReadingView.lines);
+    expect(shown(), ['vulgata']);
+
+    // The second one needs columns. Two quick taps add it once.
+    await Future.wait([
+      reader.toggleBibleColumn('gnt', roomy: false),
+      reader.toggleBibleColumn('gnt', roomy: false),
+    ]);
+    expect(reader.viewFor(roomy: false), ReadingView.columns);
+    expect(shown(), ['vulgata', 'gnt']);
+
+    // Line by line there is only the first. Choosing the other brings it back.
+    await reader.setView(ReadingView.lines);
+    expect(shown(), ['vulgata']);
+    await reader.toggleBibleColumn('gnt', roomy: false);
+    expect(shown(), ['vulgata', 'gnt']);
+
+    // In the text alone nothing is chosen, so a choice shows that one text.
+    await reader.setView(ReadingView.text);
+    expect(shown(), isEmpty);
+    await reader.toggleBibleColumn('vulgata', roomy: false);
+    expect(shown(), ['vulgata']);
   });
 }

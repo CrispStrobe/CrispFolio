@@ -322,7 +322,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
         : tr('All sources');
     final langLabel = _language == null
         ? tr('All languages')
-        : '${shownLanguage(_language!)} ($_language)';
+        : '${trLanguage(_language!)} ($_language)';
 
     final filterBar = Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
@@ -361,7 +361,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
                 for (final e in languages)
                   PopupMenuItem(
                     value: e.key,
-                    child: Text('${shownLanguage(e.key)} (${e.key}) · ${grouped(e.value)}'),
+                    child: Text('${trLanguage(e.key)} (${e.key}) · ${grouped(e.value)}'),
                   ),
               ],
               child: _filterChip(context, label: langLabel, active: _language != null),

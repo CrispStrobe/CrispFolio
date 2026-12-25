@@ -2,6 +2,37 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  // Languages of texts that the app does not speak itself
+  'Greek': 'Griechisch',
+  'Hebrew': 'Hebräisch',
+  'Aramaic': 'Aramäisch',
+  'Classical Syriac': 'Klassisches Syrisch',
+  'Syriac': 'Syrisch',
+  'Coptic': 'Koptisch',
+  'Ottoman Turkish': 'Osmanisches Türkisch',
+  'Middle High German': 'Mittelhochdeutsch',
+  'Old High German': 'Althochdeutsch',
+  'Sicel': 'Sikulisch',
+  'Punic': 'Punisch',
+  'Elymian': 'Elymisch',
+  'Middle English': 'Mittelenglisch',
+  'Old English': 'Altenglisch',
+  'Gothic': 'Gotisch',
+  'Old Church Slavonic': 'Altkirchenslawisch',
+  'Sanskrit': 'Sanskrit',
+
+  // What the check of a text finds
+  'medieval abbreviation glyph': 'mittelalterliches Kürzungszeichen',
+  'enclitic q; abbreviation': 'q; als Kürzung von -que',
+  'combining nasal/abbreviation bar': 'Nasal- oder Kürzungsstrich',
+  'nasal/macron abbreviation vowel': 'Vokal mit Nasal- oder Kürzungsstrich',
+  'medieval Latin abbreviation glyph': 'mittelalterliches lateinisches Kürzungszeichen',
+  'long s (ſ)': 'langes s (ſ)',
+  'typographic ligature': 'typografische Ligatur',
+  'mixed scripts ({0})': 'gemischte Schriften ({0})',
+  'unjoined line/page-break hyphen': 'Trennstrich am Zeilen- oder Seitenende, nicht zusammengefügt',
+  'vocalic V in capitals (→ {0})': 'vokalisches V in Großbuchstaben (→ {0})',
+
   // Kinds of aids
   'Dictionaries': 'Wörterbücher',
   'Analysis from another edition': 'Bestimmung aus einer anderen Ausgabe',

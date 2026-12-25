@@ -1261,35 +1261,6 @@ class ShelfScope extends InheritedNotifier<Shelf> {
       context.getInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
 }
 
-/// The name of the language with the [code] of a text, or the code if we have no name.
-String shownLanguage(String code) => switch (code.split('-').first) {
-  'la' => tr('Latin'),
-  'grc' => tr('Ancient Greek'),
-  'el' => tr('Greek'),
-  'hbo' => tr('Biblical Hebrew'),
-  'he' => tr('Hebrew'),
-  'arc' => tr('Aramaic'),
-  'syc' => tr('Classical Syriac'),
-  'syr' => tr('Syriac'),
-  'cop' => tr('Coptic'),
-  'ar' => tr('Arabic'),
-  'fa' => tr('Persian'),
-  'ota' => tr('Ottoman Turkish'),
-  'tr' => tr('Turkish'),
-  'gmh' => tr('Middle High German'),
-  'goh' => tr('Old High German'),
-  'de' => tr('German'),
-  'en' => tr('English'),
-  'fr' => tr('French'),
-  'es' => tr('Spanish'),
-  'it' => tr('Italian'),
-  'nl' => tr('Dutch'),
-  'scx' => tr('Sicel'),
-  'xpu' => tr('Punic'),
-  'xly' => tr('Elymian'),
-  _ => code,
-};
-
 /// What went wrong, in words for the reader.
 String explain(Object error) => switch (error) {
   UserError(:final message) => trMessage(message),

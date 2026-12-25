@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -55,6 +57,23 @@ class _ScreenPageState extends State<ScreenPage> {
   _ScreenTab _tab = _ScreenTab.issues;
   ScreenKind? _kind;
 
+  /// The checks of a whole Bible take a second or more, so the page comes first.
+  late bool _ready = widget.pack.tokenCount < 50000;
+  Timer? _opening;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_ready) return;
+    _opening = Timer(const Duration(milliseconds: 400), () => setState(() => _ready = true));
+  }
+
+  @override
+  void dispose() {
+    _opening?.cancel();
+    super.dispose();
+  }
+
   final _reports = <String, ScreenReport>{};
   final _variants = <String, List<SpellingCandidate>>{};
 
@@ -99,111 +118,10 @@ class _ScreenPageState extends State<ScreenPage> {
 
   Future<void> _expandEdition() async {
     final shelf = ShelfScope.of(context);
-    var longS = true;
-    var ligatures = true;
-    var capitalV = false;
-    final abbrevCtrl = TextEditingController();
-    final spellingCtrl = TextEditingController();
-    String? parseError;
-
     final config = await showDialog<_ExpandConfig>(
       context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setDialog) => AlertDialog(
-          title: Text(tr('Expand edition')),
-          content: SizedBox(
-            width: 520,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    tr(
-                      'Derives a separate edition layer deterministically while keeping the '
-                      'diplomatic text unchanged.',
-                    ),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  const SizedBox(height: 8),
-                  CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    value: longS,
-                    onChanged: (v) => setDialog(() => longS = v ?? true),
-                    title: Text('${tr('Long s')} (ſ → s)'),
-                  ),
-                  CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    value: ligatures,
-                    onChanged: (v) => setDialog(() => ligatures = v ?? true),
-                    title: Text('${tr('Ligatures')} (æ, œ, ﬁ, ﬂ)'),
-                  ),
-                  CheckboxListTile(
-                    contentPadding: EdgeInsets.zero,
-                    value: capitalV,
-                    onChanged: (v) => setDialog(() => capitalV = v ?? false),
-                    title: Text('${tr('Vocalic V')} (V → U)'),
-                  ),
-                  const SizedBox(height: 8),
-                  TextField(
-                    controller: abbrevCtrl,
-                    minLines: 2,
-                    maxLines: 5,
-                    decoration: InputDecoration(
-                      labelText: tr('Abbreviations (TSV)'),
-                      hintText: 'ꝑ\tper\tliteral\tbarred p',
-                      alignLabelWithHint: true,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  TextField(
-                    controller: spellingCtrl,
-                    minLines: 2,
-                    maxLines: 5,
-                    decoration: InputDecoration(
-                      labelText: tr('Spelling map (TSV)'),
-                      hintText: 'coelum\tcaelum',
-                      alignLabelWithHint: true,
-                    ),
-                  ),
-                  if (parseError != null) ...[
-                    const SizedBox(height: 12),
-                    Message(parseError!, icon: Icons.error_outline),
-                  ],
-                ],
-              ),
-            ),
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
-            FilledButton(
-              onPressed: () {
-                try {
-                  final abbrevs = abbrevCtrl.text.trim().isEmpty
-                      ? const <AbbreviationRule>[]
-                      : parseAbbreviationTable(abbrevCtrl.text);
-                  final spelling = spellingCtrl.text.trim().isEmpty
-                      ? const <SpellingRule>[]
-                      : parseSpellingMap(spellingCtrl.text);
-                  Navigator.pop(context, (
-                    longS: longS,
-                    ligatures: ligatures,
-                    capitalV: capitalV,
-                    abbreviations: abbrevs,
-                    spelling: spelling,
-                  ));
-                } on FormatException catch (e) {
-                  setDialog(() => parseError = e.message);
-                }
-              },
-              child: Text(tr('Expand')),
-            ),
-          ],
-        ),
-      ),
+      builder: (_) => const _ExpandDialog(),
     );
-    abbrevCtrl.dispose();
-    spellingCtrl.dispose();
     if (config == null || !mounted) return;
     try {
       final result = expandDiplomatic(
@@ -236,6 +154,13 @@ class _ScreenPageState extends State<ScreenPage> {
     final info = _pack.info;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    if (!_ready) {
+      return Scaffold(
+        appBar: AppBar(title: Text(tr('Check text'))),
+        bottomNavigationBar: const StatusBar(),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
     final report = _reportFor(_layer);
     final variants = _variantsFor(_layer);
 
@@ -395,7 +320,7 @@ class _ScreenPageState extends State<ScreenPage> {
                           textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
                           style: readingStyle(context, info.language, shelf.textSize * 0.94),
                         ),
-                        Text(f.detail, style: theme.textTheme.bodySmall),
+                        Text(trMessage(f.detail), style: theme.textTheme.bodySmall),
                       ],
                     ),
                   ),
@@ -465,4 +390,120 @@ class _ScreenPageState extends State<ScreenPage> {
       ),
     );
   }
+}
+
+/// Asks how the edition layer is to be made.
+class _ExpandDialog extends StatefulWidget {
+  const _ExpandDialog();
+
+  @override
+  State<_ExpandDialog> createState() => _ExpandDialogState();
+}
+
+class _ExpandDialogState extends State<_ExpandDialog> {
+  final _abbreviations = TextEditingController();
+  final _spelling = TextEditingController();
+  bool _longS = true, _ligatures = true, _capitalV = false;
+  String? _error;
+
+  // The fields are still painted while the dialog fades out.
+  @override
+  void dispose() {
+    _abbreviations.dispose();
+    _spelling.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text(tr('Expand edition')),
+    content: SizedBox(
+      width: 520,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              tr(
+                'Derives a separate edition layer deterministically while keeping the '
+                'diplomatic text unchanged.',
+              ),
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 8),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              value: _longS,
+              onChanged: (v) => setState(() => _longS = v ?? true),
+              title: Text('${tr('Long s')} (ſ → s)'),
+            ),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              value: _ligatures,
+              onChanged: (v) => setState(() => _ligatures = v ?? true),
+              title: Text('${tr('Ligatures')} (æ, œ, ﬁ, ﬂ)'),
+            ),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              value: _capitalV,
+              onChanged: (v) => setState(() => _capitalV = v ?? false),
+              title: Text('${tr('Vocalic V')} (V → U)'),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _abbreviations,
+              minLines: 2,
+              maxLines: 5,
+              decoration: InputDecoration(
+                labelText: tr('Abbreviations (TSV)'),
+                hintText: 'ꝑ\tper\tliteral\tbarred p',
+                alignLabelWithHint: true,
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _spelling,
+              minLines: 2,
+              maxLines: 5,
+              decoration: InputDecoration(
+                labelText: tr('Spelling map (TSV)'),
+                hintText: 'coelum\tcaelum',
+                alignLabelWithHint: true,
+              ),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 12),
+              Message(_error!, icon: Icons.error_outline),
+            ],
+          ],
+        ),
+      ),
+    ),
+    actions: [
+      TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+      FilledButton(
+        onPressed: () {
+          try {
+            final abbrevs = _abbreviations.text.trim().isEmpty
+                ? const <AbbreviationRule>[]
+                : parseAbbreviationTable(_abbreviations.text);
+            final spelling = _spelling.text.trim().isEmpty
+                ? const <SpellingRule>[]
+                : parseSpellingMap(_spelling.text);
+            Navigator.pop(context, (
+              longS: _longS,
+              ligatures: _ligatures,
+              capitalV: _capitalV,
+              abbreviations: abbrevs,
+              spelling: spelling,
+            ));
+          } on FormatException catch (e) {
+            setState(() => _error = e.message);
+          }
+        },
+        child: Text(tr('Expand')),
+      ),
+    ],
+  );
 }

@@ -109,7 +109,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Im Anfang', findRichText: true), findsWidgets);
     expect(find.textContaining('In principio', findRichText: true), findsWidgets);
-    expect(find.textContaining('λόγος', findRichText: true), findsWidgets);
+    expect(find.textContaining('ἀρχῇ', findRichText: true), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 }

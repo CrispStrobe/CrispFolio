@@ -98,7 +98,9 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
         builder: (_) => HomePage(initialTab: index, initialSearch: query),
       ),
       ReadRoute(:final id, :final compared, :final ref, :final query) => MaterialPageRoute<void>(
-        settings: RouteSettings(name: readerRouteName(id, compared: compared, ref: ref)),
+        settings: RouteSettings(
+          name: readerRouteName(id, compared: compared, ref: ref),
+        ),
         builder: (_) => ReaderPage(id: id, compared: compared, ref: ref, query: query),
       ),
       MarksRoute() => MaterialPageRoute<void>(

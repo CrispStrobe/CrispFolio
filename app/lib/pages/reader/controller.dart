@@ -71,8 +71,15 @@ class ReaderController extends ChangeNotifier {
   final _extraColumns = <Pack>[];
   List<Pack> get extraColumns => List.unmodifiable(_extraColumns);
 
-  /// All parallel editions currently shown beside [pack].
+  /// All texts chosen to stand beside [pack].
   List<Pack> get compared => [?_beside, ..._extraColumns];
+
+  /// Those of them that [view] has room for: only columns show more than one.
+  List<Pack> comparedIn(ReadingView view) => switch (view) {
+    ReadingView.text => const [],
+    ReadingView.columns => compared,
+    ReadingView.words || ReadingView.lines => [?_beside],
+  };
 
   final _earlier = <int>[];
   final _later = <int>[];
@@ -282,7 +289,18 @@ class ReaderController extends ChangeNotifier {
   /// Toggles [id] in or out of multi-column Bible comparison (like
   /// die-bibel.de parallel columns: e.g. Luther + Vulgate + Greek NT).
   Future<BesideOutcome> toggleBibleColumn(String id, {required bool roomy}) async {
-    if (_extraColumns.any((p) => p.info.id == id)) {
+    final view = viewFor(roomy: roomy);
+    // What is chosen but not to be seen counts as not chosen.
+    if (view == ReadingView.text) {
+      _extraColumns.clear();
+      return setBeside(id, roomy: roomy);
+    }
+    final extra = _extraColumns.where((p) => p.info.id == id).firstOrNull;
+    if (extra != null && view != ReadingView.columns) {
+      await setView(ReadingView.columns);
+      return BesideShown(extra, isMachine: Shelf.isMachine(id));
+    }
+    if (extra != null) {
       _extraColumns.removeWhere((p) => p.info.id == id);
       _anchor = current.value;
       notifyListeners();
@@ -291,7 +309,7 @@ class ReaderController extends ChangeNotifier {
           : BesideShown(_beside!, isMachine: Shelf.isMachine(_beside!.info.id));
     }
     if (_beside?.info.id == id) {
-      if (_extraColumns.isNotEmpty) {
+      if (_extraColumns.isNotEmpty && view == ReadingView.columns) {
         final next = _extraColumns.removeAt(0);
         shelf.beside[info.id] = next.info.id;
         await shelf.saveSettings(quiet: true);
@@ -302,17 +320,13 @@ class ReaderController extends ChangeNotifier {
       }
       return setBeside(null, roomy: roomy);
     }
-    if (_beside == null) {
-      final outcome = await setBeside(id, roomy: roomy);
-      if (outcome is BesideShown && viewFor(roomy: roomy) != ReadingView.columns) {
-        await setView(ReadingView.columns);
-      }
-      return outcome;
-    }
+    // One text can stand in any view. A phone has it line by line.
+    if (_beside == null) return setBeside(id, roomy: roomy);
     if (!shelf.has(id)) return const BesideCleared();
     final other = await shelf.open(id);
     if (!dividedAlike(_pack, other)) return BesideIncompatible(other.info);
-    _extraColumns.add(other);
+    // Somebody may have tapped twice while it was opened.
+    if (!compared.any((p) => p.info.id == id)) _extraColumns.add(other);
     shelf.views[info.id] = ReadingView.columns;
     _anchor = current.value;
     notifyListeners();

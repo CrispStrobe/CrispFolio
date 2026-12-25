@@ -15,18 +15,6 @@ const german = {
   'Latin': 'Latein',
   'Ancient Greek': 'Altgriechisch',
   'Biblical Hebrew': 'Biblisches Hebräisch',
-  'Greek': 'Griechisch',
-  'Hebrew': 'Hebräisch',
-  'Aramaic': 'Aramäisch',
-  'Classical Syriac': 'Klassisches Syrisch',
-  'Syriac': 'Syrisch',
-  'Coptic': 'Koptisch',
-  'Ottoman Turkish': 'Osmanisches Türkisch',
-  'Middle High German': 'Mittelhochdeutsch',
-  'Old High German': 'Althochdeutsch',
-  'Sicel': 'Sikulisch',
-  'Punic': 'Punisch',
-  'Elymian': 'Elymisch',
 
   // The frame of the app
   'Texts': 'Texte',
@@ -683,8 +671,7 @@ const german = {
   'Backend': 'Übersetzungs-Backend',
   'Expand edition': 'Edition erweitern',
   'Expand': 'Erweitern',
-  'Derives a separate edition layer deterministically while keeping the diplomatic text unchanged.':
-      'Leitet deterministisch eine eigene Editionsschicht ab und lässt den diplomatischen Text unverändert.',
+  'Derives a separate edition layer deterministically while keeping the diplomatic text unchanged.': 'Leitet deterministisch eine eigene Editionsschicht ab und lässt den diplomatischen Text unverändert.',
   'Abbreviations (TSV)': 'Abkürzungen (TSV)',
   'Spelling map (TSV)': 'Schreibweisen-Zuordnung (TSV)',
   '{0} words expanded into edition layer': '{0} Wörter in die Editionsschicht erweitert',

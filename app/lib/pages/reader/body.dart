@@ -490,7 +490,7 @@ class _ReaderState extends State<_Reader> {
         ),
       ),
     );
-    final compared = view == ReadingView.text ? const <Pack>[] : controller.compared;
+    final compared = controller.comparedIn(view);
     Widget viewBar(double? linkingProgress) => _ViewBar(
       pack: _pack,
       view: view,
