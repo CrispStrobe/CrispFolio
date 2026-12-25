@@ -550,3 +550,74 @@ class Meaning {
         );
       }();
 }
+
+/// Sentence similarities for a passage aligner, from an installed meaning
+/// model. A multilingual model makes length and cognates more robust for
+/// distant or noisy language pairs.
+class AlignmentSemantics {
+  const AlignmentSemantics(this.model, this.similarity);
+
+  final String model;
+  final double Function(int sourcePiece, int translationPiece) similarity;
+}
+
+/// Builds cosine similarities for [sourcePieces] and [translationPieces] using
+/// an installed meaning model. Returns null if no suitable model is installed,
+/// unless [model] was named, in which case a missing model is an error.
+Future<AlignmentSemantics?> alignmentSemantics(
+  Library library,
+  List<String> sourcePieces,
+  List<String> translationPieces, {
+  String? model,
+  String? sourceLanguage,
+  String? translationLanguage,
+}) async {
+  if (library is! MeaningLibrary) {
+    if (model != null) throw UserError('Sentence similarity is not available here');
+    return null;
+  }
+  final MeaningSearchModel? kind;
+  if (model != null) {
+    kind = meaningModel(model);
+    if (!library.installedModels.contains(model)) {
+      throw UserError(
+        'This needs a model. Try: folio get $model (${kind.megabytes} MB, ${kind.credit})',
+      );
+    }
+  } else {
+    kind = meaningModels
+        .where((m) => m.languages.isEmpty && library.installedModels.contains(m.id))
+        .firstOrNull;
+    if (kind == null) return null;
+  }
+  if (kind.languages.isNotEmpty &&
+      ((sourceLanguage != null && !kind.fits(sourceLanguage)) ||
+          (translationLanguage != null && !kind.fits(translationLanguage)))) {
+    throw UserError('"${kind.id}" does not know these languages');
+  }
+  final chosen = kind;
+  final encoder = await library.encoder(chosen);
+  Future<List<Float32List>> vectors(List<String> texts) async {
+    final out = <Float32List>[];
+    await for (final direction in encoder.encode([for (final t in texts) _forModel(chosen, t)])) {
+      out.add(withoutStyle(chosen.id, direction));
+    }
+    return out;
+  }
+
+  final source = await vectors(sourcePieces);
+  final target = await vectors(translationPieces);
+  if (source.length != sourcePieces.length || target.length != translationPieces.length) {
+    throw StateError('The model returned a wrong number of directions');
+  }
+  double similarity(int a, int b) {
+    final x = source[a], y = target[b];
+    var sum = 0.0;
+    for (var i = 0; i < x.length && i < y.length; i++) {
+      sum += x[i] * y[i];
+    }
+    return sum;
+  }
+
+  return AlignmentSemantics(chosen.id, similarity);
+}

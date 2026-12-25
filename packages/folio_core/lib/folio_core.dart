@@ -2,6 +2,7 @@
 library;
 
 export 'src/align.dart';
+export 'src/alignment_anchors.dart';
 export 'src/align_texts.dart';
 export 'src/aligned.dart';
 export 'src/citations.dart';

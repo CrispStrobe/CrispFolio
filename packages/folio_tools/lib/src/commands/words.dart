@@ -441,8 +441,29 @@ Future<Json> _align(Library library, Json a) async {
   final source = await library.open(a['text'] as String);
   final translation = await library.open(a['translation'] as String);
   final helpers = await alignmentHelpers(library, source, translation);
-  final alignment = TranslationLinks(source, translation, helpers: helpers)
-    ..learn().forEach((_) {});
+  final anchors = (a['anchors'] as String?) == 'auto'
+      ? suggestAnchors(source, translation)
+      : const <MatchAnchor>[];
+  final semantic = a['semantic'] as String?;
+  AlignmentSemantics? semantics;
+  if (semantic != null && semantic.trim().isNotEmpty) {
+    final probe = TextMatcher(source, translation, helpers: helpers);
+    semantics = await alignmentSemantics(
+      library,
+      probe.sourcePieces,
+      probe.translationPieces,
+      model: semantic.trim(),
+      sourceLanguage: source.info.language,
+      translationLanguage: translation.info.language,
+    );
+  }
+  final alignment = TranslationLinks(
+    source,
+    translation,
+    helpers: helpers,
+    anchors: anchors,
+    similarity: semantics?.similarity,
+  )..learn().forEach((_) {});
   final model = _linkModel(library, a['model'] as String?, source, translation);
   final pairs = model == null ? const <SentencePair>[] : alignment.sentences;
   alignment.finish(
@@ -469,6 +490,8 @@ Future<Json> _align(Library library, Json a) async {
       false => 'doubtful',
     },
     if (pairs.isNotEmpty) 'model': model!.credit,
+    if (semantics != null) 'semantic_model': semantics.model,
+    if (anchors.isNotEmpty) 'anchors': anchors.length,
     'words': translation.tokenCount,
     'linked': linkedWords,
     'doubtful': doubtful,

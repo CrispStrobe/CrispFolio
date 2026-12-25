@@ -113,6 +113,7 @@ class TranslationLinks {
     this._translation, {
     this._helpers = const [],
     this.anchors = const [],
+    this.similarity,
   });
 
   /// Takes files, so that it can be made in an isolate.
@@ -121,11 +122,13 @@ class TranslationLinks {
     Uint8List translation, {
     List<(Uint8List, Uint8List)> helpers = const [],
     List<MatchAnchor> anchors = const [],
+    double Function(int, int)? similarity,
   }) : this(
          Pack.open(source),
          Pack.open(translation),
          helpers: [for (final (s, t) in helpers) (source: Pack.open(s), translation: Pack.open(t))],
          anchors: anchors,
+         similarity: similarity,
        );
 
   final Pack _source;
@@ -134,6 +137,10 @@ class TranslationLinks {
 
   /// Known token pairs where the two texts meet, for long or noisy editions.
   final List<MatchAnchor> anchors;
+
+  /// Optional sentence similarity for the matcher, for example from
+  /// [AlignmentSemantics].
+  final double Function(int, int)? similarity;
 
   /// Whether the translation had to be matched, and how sure that is. Null if
   /// both texts are divided alike.

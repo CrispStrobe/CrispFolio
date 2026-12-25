@@ -18,6 +18,16 @@ final List<Command> _studyCommands = [
             'installed helps with texts of up to 50000 words, counted with the translation, '
             'or 200000 with the native library',
       ),
+      Param(
+        'semantic',
+        'Id of an installed meaning model, such as meaning, whose sentence embeddings help to '
+            'match differently divided or noisy translations. None uses no embeddings.',
+      ),
+      Param(
+        'anchors',
+        'Use "auto" to suggest numeric-reference and unique-name anchors for the matcher; '
+            'otherwise none. Review the result: anchors force the alignment.',
+      ),
     ],
     _align,
     (r) =>

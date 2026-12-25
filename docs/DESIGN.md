@@ -153,6 +153,13 @@ for passages like one in such a text, no model is needed then; for words of one'
     adds cosine similarity of multilingual sentence embeddings to the score, for pairs
     with little shared orthography or heavy OCR noise. The alignment remains monotonic and
     still reports `matched` and `reliable`; the callback is cached per piece pair.
+    `alignmentSemantics` builds one from an installed meaning model (such as MIT
+    `multilingual-e5-small`), and `folio align` accepts `--semantic=meaning`. Without a
+    model, the lexical and length evidence remains the fallback.
+  - **Suggested anchors**: `suggestAnchors` proposes standalone numerals matching numeric
+    source refs (e.g. `227` → `227a`) and unique shared names after transliteration.
+    `folio align --anchors=auto` uses these suggestions. They remain reviewable
+    suggestions, not automatic truth.
   - **Hierarchy**: the source pack decides the granularity. A pack with Stephanus sections
     yields section references; to project finer lines, build a source pack at line refs
     (e.g. Burnet line numbers) or run a word aligner inside aligned sections afterward.
@@ -160,7 +167,11 @@ for passages like one in such a text, no model is needed then; for words of one'
     the reference unit should be treated as an estimate.
   A batch procedure for hundreds of pairs is: normalize/import both sides; select or
   detect reliable anchors and the target reference unit; align; check `reliable`,
-  `matched`, and a sample of anchors; only then store the aligned copy. For Schleiermacher's
+  `matched`, and a sample of anchors; only then store the aligned copy.
+  `tool/alignment_benchmark.dart` is a synthetic regression benchmark that adds unequal
+  passage divisions, a different invented lexicon, reversed word order, missing and
+  extra passages, OCR-like typos, and optional anchors; it prints token accuracy,
+  boundary accuracy, coverage and reliability so changes to the scorer can be compared. For Schleiermacher's
   German Plato the raw volume-level OCR currently has neither dialogue splitting nor reliable
   section anchors, which is why it is stored unaligned; the generic improvement is dialogue
   splitting/anchor extraction plus this engine, not a separate Schleiermacher-specific aligner.
