@@ -81,6 +81,8 @@ Completed plan items and lanes, newest first.
   88.1 %, Ecclesiastes 75.7 → 76.8 %, Luke 90.91 → 90.95 %.
 - **FD-14, choices before a model**: tried and not kept. If a chosen reading is preferred to that of the
   model beside the same words, Proverbs loses 0.03 %, Ecclesiastes gains 0.14 % and Luke 0.07 %.
+- **FD-15, choices kept apart**: the app also keeps the chosen readings beside the notes
+  (`choices.json`). When a text is downloaded anew and marked again, they are put back.
 - **FD-12, the native library gives other readings**: the pin of CrispEmbed moved to `c82798a5`. For
   Greek (4,279 words of two speeches of Antiphon, after 21 other texts), the right reading is among
   those shown for 99.09 % of the words, before for 98.92 %. The chosen marks are the same.

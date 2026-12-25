@@ -1,3 +1,8 @@
+import 'dart:typed_data';
+
+import 'package:crispfolio/data/build.dart';
+import 'package:crispfolio/data/shelf.dart';
+import 'package:crispfolio/data/storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -25,5 +30,36 @@ void main() {
     expect(AddedMarks.of(pack, 1)!.share, 0.95);
     expect(isMarkedWithout(pack.info, markModels.first), isFalse);
     expect(shelf.adding, isEmpty);
+  });
+
+  test('a chosen reading is there again after the text was downloaded anew', () async {
+    final storage = MemoryStorage();
+    ImportResult source() => importVerseLines(
+      'كِتَابٌ جَدِيدٌ كُتَّابٌ كَثِيرٌ كِتَابٌ قَدِيمٌ',
+      'JHN 1:1',
+      info('source', 'ar', 'bible'),
+    );
+    Uint8List bare() =>
+        importVerseLines('هنا كتاب', 'JHN 1:1', info('bare', 'ar', 'bible')).pack.build();
+    var shelf = await shelfWith([source()], storage: storage);
+    await shelf.add(bare());
+    await shelf.addPoints('bare');
+    var pack = await shelf.open('bare');
+    final other = AddedMarks.of(pack, 1)!.others.first.$1;
+    expect(shownWord(pack, 1), isNot(other));
+    pack = await shelf.chooseReading('bare', [1], other);
+    expect(shownWord(pack, 1), other);
+
+    // Another start of the app, and the file as it is on the server.
+    shelf = Shelf(storage, addTo: (job, {cancel}) async => addNow(job));
+    addTearDown(shelf.dispose);
+    await shelf.load();
+    await shelf.remove('bare');
+    await shelf.add(bare());
+    expect((await shelf.open('bare')).layer(marksLayer), isNull);
+    await shelf.addPoints('bare');
+    pack = await shelf.open('bare');
+    expect(shownWord(pack, 1), other);
+    expect(AddedMarks.of(pack, 1)!.chosen, isTrue);
   });
 }

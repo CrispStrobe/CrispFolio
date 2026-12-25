@@ -290,6 +290,22 @@ Uint8List withChosenReading(Uint8List text, Uint8List choice) {
   return withReading(Pack.open(text), tokens.cast(), reading);
 }
 
+/// What a reader chose in a text, to keep it as JSON.
+List<Object?> choicesToJson(List<ChosenReading> chosen) => [
+  for (final c in chosen) [c.ref, c.word, c.nth, c.reading],
+];
+
+/// [text], to which marks were added anew, with what a reader chose before, as
+/// JSON of [choicesToJson].
+Uint8List withKeptChoices(Uint8List text, Uint8List choices) {
+  final kept = [
+    for (final c in jsonDecode(utf8.decode(choices)) as List)
+      if (c case [final String ref, final String word, final int nth, final String reading])
+        (ref: ref, word: word, nth: nth, reading: reading),
+  ];
+  return withChosenReadings(Pack.open(text), kept) ?? text;
+}
+
 /// [pack] with the marks that its writing leaves out, in layers of their own,
 /// learnt from [sources]. What stands there with the same words gives its marks.
 /// Words that the sources leave in doubt are read as [model] has them.

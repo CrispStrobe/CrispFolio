@@ -88,10 +88,11 @@ Future<Download> buildFromCatalogue(
 }
 
 /// What can be added to the words of a text.
-enum Addition { lemmas, meanings, analysis, points, reading, corrections }
+enum Addition { lemmas, meanings, analysis, points, reading, choices, corrections }
 
 /// A text, and the files to take the addition from. Points can also come from a
-/// model that has read the text. For a reading, the only file is the choice.
+/// model that has read the text. For a reading and
+/// for choices, the only file is JSON.
 typedef TextJob = ({Addition add, Uint8List text, List<Uint8List> sources, ModelReadings? read});
 
 Uint8List addNow(TextJob job) => switch (job.add) {
@@ -100,6 +101,7 @@ Uint8List addNow(TextJob job) => switch (job.add) {
   Addition.analysis => withAnalysisOf(job.text, job.sources.single).bytes,
   Addition.points => withMarks(job.text, job.sources, model: job.read),
   Addition.reading => withChosenReading(job.text, job.sources.single),
+  Addition.choices => withKeptChoices(job.text, job.sources.single),
   Addition.corrections => withCorrections(job.text, job.sources),
 };
 

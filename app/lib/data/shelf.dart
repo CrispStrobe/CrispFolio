@@ -484,6 +484,7 @@ class Shelf extends ChangeNotifier
       for (final m in ((await _json('marks.json'))?['marks'] as List? ?? const []))
         Mark.fromJson(m as Json),
     ];
+    _choices = {...?(await _json('choices.json'))?.cast()};
     final s = await _json('settings.json');
     if (s != null) {
       theme = ThemeMode.values.asNameMap()[s['theme']] ?? theme;
@@ -1330,15 +1331,25 @@ class Shelf extends ChangeNotifier
         ), cancel: cancel);
       }
 
+      Uint8List marked;
       try {
-        return await learn(text);
+        marked = await learn(text);
       } on UserError {
         // What is installed may be written without them, too.
         if (has(entry.info().id)) rethrow;
         await install(entry, cancel: cancel);
         // In browsers, the first attempt has given its bytes away.
-        return learn(await _bytes(id));
+        marked = await learn(await _bytes(id));
       }
+      // The text may have been downloaded anew since the reader chose.
+      final kept = _choices[id];
+      if (kept == null) return marked;
+      return _addTo((
+        add: build.Addition.choices,
+        text: marked,
+        sources: [utf8.encode(jsonEncode(kept))],
+        read: null,
+      ), cancel: cancel);
     });
   }
 
@@ -1359,8 +1370,14 @@ class Shelf extends ChangeNotifier
         ), cancel: cancel),
       );
     });
-    return open(id);
+    final pack = await open(id);
+    _choices[id] = choicesToJson(chosenReadings(pack));
+    await _save('choices.json', _choices);
+    return pack;
   }
+
+  /// The readings that the user chose, by text. As notes, they outlast its file.
+  Map<String, List<Object?>> _choices = {};
 
   /// Adds what each word means at its place. Downloads the dictionary that
   /// knows it if it is not there yet.

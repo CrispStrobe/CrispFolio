@@ -684,6 +684,52 @@ void main() {
       expect(shown('הנה דבר גדול'), compose(tav));
     });
 
+    test('choices are kept apart and put back', () {
+      const tav = 'דָּבָר', segol = 'דֶּבֶר', verb = 'דִּבֵּר';
+      Pack text(List<(String, String)> read) {
+        final b = PackBuilder(
+          PackInfo(
+            id: 'he-k',
+            title: 'Hebrew',
+            language: 'he',
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'x',
+            source: 'none',
+          ),
+        )..passage('1');
+        for (final _ in read) {
+          b
+            ..token('ו', after: '')
+            ..token('דבר');
+        }
+        b
+          ..layer(markedLayer, [
+            for (final (word, _) in read) ...['וְ', word],
+          ])
+          ..layer(marksLayer, [
+            for (final (_, origin) in read) ...[origin, origin],
+          ]);
+        return Pack.open(b.build());
+      }
+
+      final pack = text([(tav, '95 וְ$segol:5'), (tav, '60 וְ$segol:40'), (tav, '60 וְ$segol:40')]);
+      final chosen = chosenReadings(Pack.open(withReading(pack, [3], 'וְ$segol')));
+      expect(chosen, [(ref: '1', word: 'ודבר', nth: 1, reading: 'וְ$segol')]);
+
+      // The same text later, read otherwise: also a reading that no program names.
+      final later = text([(tav, '95'), (verb, '*50'), (tav, '60 וְ$segol:40')]);
+      final again = Pack.open(withChosenReadings(later, chosen)!);
+      expect(
+        [for (var t = 0; t < 6; t += 2) shownWholeWord(again, t)],
+        ['וְ$tav', 'וְ$segol', 'וְ$tav'],
+      );
+      expect(AddedMarks.of(again, 2)!.chosen, isTrue);
+      expect(AddedMarks.of(again, 2)!.others, [('וְ$verb', 0.0)]);
+      expect(withChosenReadings(again, chosen), isNull, reason: 'it is there');
+      final other = text([(tav, '95')]);
+      expect(withChosenReadings(other, chosen), isNull, reason: 'no such word');
+    });
+
     test('the next doubt, and how many are left in the chapter', () {
       final b = PackBuilder(
         PackInfo(

@@ -130,9 +130,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-    - **FD-15, choices kept apart** (next): what a reader chose is in the file of the text and is lost
-      when the text is downloaded anew. Keep it as the notes and bookmarks are kept, by place and word,
-      and put it back.
+    - **FD-16, choices in the backup** (next): the backup of notes and bookmarks also has the readings
+      that a reader chose, so that they reach another device.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
     - **Done**: canonical `Author → Work → Language → Source/Variant` hierarchy (`work_identity.dart`,
       author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, same-work
