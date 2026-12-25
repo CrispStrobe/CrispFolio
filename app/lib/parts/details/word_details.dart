@@ -281,6 +281,7 @@ class _WordDetailsState extends State<_WordDetails> {
             )
           else if (part['pos'] case final pos?)
             Text(trGrammar(explainWordClass(pos)), style: theme.textTheme.bodyMedium),
+          _Usage(key: ValueKey((_pack, token)), pack: _pack, token: token),
           ..._named(context, token),
           if (part[nameLayer] case final kind?) ...[
             Text(
@@ -330,3 +331,128 @@ Map<String, String> get _noteTitles => {
   'gap': tr('Gap in the source'),
   Doubt.mark: tr('Perhaps wrong'),
 };
+
+class _Usage extends StatefulWidget {
+  const _Usage({super.key, required this.pack, required this.token});
+
+  final Pack pack;
+  final int token;
+
+  @override
+  State<_Usage> createState() => _UsageState();
+}
+
+class _UsageState extends State<_Usage> {
+  bool _open = false;
+  late final _usage = WordUsage(widget.pack, widget.token);
+  int _run = 0;
+  bool _busy = false;
+  String? _summary;
+
+  void _stop() {
+    _run++;
+    _busy = false;
+    _summary = null;
+  }
+
+  Future<void> _countTexts() async {
+    final shelf = ShelfScope.of(context);
+    final pack = widget.pack;
+    final language = pack.info.language.split('-').first;
+    final byLemma = _usage.lemmaCount != null;
+    final value = pack.layer(byLemma ? 'lemma' : 'text')!.value(widget.token);
+    final ids = [
+      for (final p in shelf.packs)
+        if ((p.references == 'plain' || p.references == 'bible') &&
+            p.language.split('-').first == language)
+          p.id,
+    ];
+    final run = ++_run;
+    setState(() {
+      _busy = true;
+      _summary = null;
+    });
+    var total = 0, covered = 0;
+    try {
+      for (final id in ids) {
+        await Future<void>.delayed(Duration.zero);
+        if (!mounted || run != _run) return;
+        final book = id == pack.info.id ? pack : await shelf.openTransient(id);
+        if (!mounted || run != _run) return;
+        final n = WordUsage.occurrences(book, value, byLemma: byLemma);
+        if (n == null) continue;
+        total += n;
+        covered++;
+      }
+      if (!mounted || run != _run) return;
+      final label = byLemma ? tr('Dictionary form') : tr('This token form');
+      final scope = tr('Texts counted');
+      setState(() => _summary = '$label · $value × $total · $scope $covered/${ids.length}');
+    } catch (error) {
+      if (mounted && run == _run) setState(() => _summary = explain(error));
+    } finally {
+      if (mounted && run == _run) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pack = widget.pack;
+    final style = Theme.of(context).textTheme.bodySmall;
+    Widget example(String text, int count, int token) {
+      final ref = pack.refs[pack.passageOf(token)];
+      return TextButton(
+        onPressed: () => openReader(context, pack.info.id, ref: ref),
+        child: Text('$text × $count · ${shownRef(ref, pack.info.references)}'),
+      );
+    }
+
+    Widget neighbours(String title, List<UsageExample<String>> items) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: style),
+        Wrap(
+          children: [
+            for (final item in items.take(5)) example(item.value, item.count, item.example),
+          ],
+        ),
+      ],
+    );
+
+    String analysis(AttestedReading r) => [
+      if (r.lemma.isNotEmpty) r.lemma,
+      if (r.pos.isNotEmpty) trGrammar(explainWordClass(r.pos)),
+      if (r.morph.isNotEmpty) trGrammar(explainMorphology(r.morph, pack.info.language) ?? r.morph),
+    ].join(' · ');
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextButton.icon(
+          onPressed: () => setState(() {
+            _open = !_open;
+            if (!_open) _stop();
+          }),
+          icon: Icon(_open ? Icons.expand_less : Icons.expand_more),
+          label: Text(tr('Usage in this edition')),
+        ),
+        if (_open) ...[
+          Text('${tr('This token form')} × ${_usage.count}'),
+          if (_usage.lemmaCount case final count?) Text('${tr('Dictionary form')} × $count'),
+          TextButton(
+            onPressed: _busy ? () => setState(_stop) : _countTexts,
+            child: Text(_busy ? tr('Stop counting') : tr('Count in installed texts')),
+          ),
+          if (_busy) const LinearProgressIndicator(),
+          if (_summary case final summary?) Text(summary, style: style),
+          if (_usage.readings.isNotEmpty) ...[
+            Text(tr('Analyses recorded for this form'), style: style),
+            for (final r in _usage.readings) example(analysis(r.value), r.count, r.example),
+          ],
+          if (_usage.before.isNotEmpty) neighbours(tr('Most frequent before'), _usage.before),
+          if (_usage.after.isNotEmpty) neighbours(tr('Most frequent after'), _usage.after),
+        ],
+      ],
+    );
+  }
+}

@@ -117,14 +117,14 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 25. **Classical reading tools** from the [Didaskalia directory](https://didaskalia.app/tools/).
     Use these as design references. Keep processing local and check code, data and model
     licences independently before importing anything.
-    - **DID-01 · Tesserae / Diogenes**. Benchmark precision at ten for automatic,
-      exact, spelling and lemma searches on annotated NT/LXX quotations and Latin prose
-      with unrelated passages as controls.
-      Keep possible echoes distinct from verified citations.
-    - **DID-02 · Logeion / Alpheios**. From a selected word show alternative parses, entries
-      from installed dictionaries side by side, frequency in this work and in the collection,
-      and typical neighbours with clickable examples. Test ambiguous Greek forms and missing
-      lemma layers. Reuse the lexicon and phrase statistics. Link parser work to item 21.
+    - **DID-01 · Tesserae / Diogenes**. Run the [benchmark](../packages/folio_tools/tool/parallel_cases.tsv)
+      against installed editions. Review unlabelled results, expand beyond Matthew with
+      independent Latin prose and harder controls, and report coverage by mode. Keep
+      possible echoes distinct from verified citations.
+    - **DID-02 · Logeion / Alpheios**. Add a named collection filter to installed-text
+      counts, score collocations against background frequency and distinguish parser
+      suggestions (item 21) from analyses already recorded in the edition. Check the
+      dictionary columns on real tablets and profile large Hebrew and Greek libraries.
     - **DID-03 · Sefaria / Scaife / Perseus**. Open a cited range alongside commentary and
       translations. Round-trip edition, start and end through a shareable link. Exercise
       Hebrew RTL, mismatched verse numbering and missing editions without silent substitution.

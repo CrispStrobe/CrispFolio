@@ -34,4 +34,5 @@ export 'src/syntax.dart';
 export 'src/transliterate.dart';
 export 'src/unicode.dart';
 export 'src/universal.dart';
+export 'src/word_usage.dart';
 export 'src/words.dart';
