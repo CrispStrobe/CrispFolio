@@ -8,6 +8,7 @@ import '../parts/hits.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'reader_page.dart';
+import '../parts/typed.dart';
 
 /// Finds a quotation in the installed texts and shows where it departs.
 class QuotePage extends StatefulWidget {
@@ -42,12 +43,16 @@ class _QuotePageState extends State<QuotePage> {
         if (!any)
           Message(tr('No texts installed yet. Download the text you quote from under Texts.'))
         else ...[
-          TextField(
-            controller: _field,
-            minLines: 3,
-            maxLines: 8,
-            style: readingStyle(context, 'grc', 19),
-            decoration: InputDecoration(labelText: tr('Quotation'), alignLabelWithHint: true),
+          Typed(
+            _field,
+            (direction) => TextField(
+              controller: _field,
+              textDirection: direction,
+              minLines: 3,
+              maxLines: 8,
+              style: readingStyle(context, 'grc', 19),
+              decoration: InputDecoration(labelText: tr('Quotation'), alignLabelWithHint: true),
+            ),
           ),
           const SizedBox(height: 12),
           Align(

@@ -7,6 +7,7 @@ import '../theme.dart';
 import '../words/words.dart';
 import 'names_page.dart';
 import 'statistics_page.dart';
+import '../parts/typed.dart';
 
 /// Searches one text.
 class SearchPage extends StatefulWidget {
@@ -95,20 +96,24 @@ class _SearchPageState extends State<SearchPage> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
-                child: TextField(
-                  controller: _field,
-                  autofocus: widget.query == null,
-                  textInputAction: TextInputAction.search,
-                  onSubmitted: (_) => _run(),
-                  style: readingStyle(context, info.language, 19).copyWith(height: 1.3),
-                  decoration: InputDecoration(
-                    labelText: tr('Search'),
-                    errorText: _error,
-                    errorMaxLines: 3,
-                    suffixIcon: IconButton(
-                      tooltip: tr('Search'),
-                      icon: const Icon(Icons.search),
-                      onPressed: _run,
+                child: Typed(
+                  _field,
+                  (direction) => TextField(
+                    controller: _field,
+                    textDirection: direction,
+                    autofocus: widget.query == null,
+                    textInputAction: TextInputAction.search,
+                    onSubmitted: (_) => _run(),
+                    style: readingStyle(context, info.language, 19).copyWith(height: 1.3),
+                    decoration: InputDecoration(
+                      labelText: tr('Search'),
+                      errorText: _error,
+                      errorMaxLines: 3,
+                      suffixIcon: IconButton(
+                        tooltip: tr('Search'),
+                        icon: const Icon(Icons.search),
+                        onPressed: _run,
+                      ),
                     ),
                   ),
                 ),

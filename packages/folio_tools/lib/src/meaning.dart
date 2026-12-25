@@ -2,11 +2,13 @@ import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_translate/folio_translate.dart';
 
 import 'library.dart';
 import 'machine.dart' show plainForMachine;
+import 'meaning_styles.g.dart';
 import 'models.dart';
 
 /// A library that can search by meaning: it holds the models and, for each
@@ -16,7 +18,31 @@ abstract interface class MeaningLibrary implements Library {
   Future<Encoder> encoder(MeaningSearchModel model);
   Future<Uint8List?> readDirections(String text, String model);
   Future<void> writeDirections(String text, String model, Uint8List bytes);
+
+  /// The file at [address], or null if it is not to be had.
+  Future<Uint8List?> finishedDirections(Uri address);
 }
+
+/// The texts whose directions the site has, so that nobody needs to wait for
+/// them, with their size in MB. `tool/meanings.dart` made them, with the model
+/// [finishedModel].
+const finishedMeanings = {
+  'wlc': 9,
+  'lxx-swete': 11,
+  'sblgnt': 3,
+  'vulgata': 14,
+  'luther': 12,
+  'kjv': 14,
+  'segond': 12,
+  'reina-valera': 12,
+  'vandyck': 12,
+};
+const finishedModel = 'meaning';
+
+Uri? finishedMeaning(String text, [String? model]) =>
+    finishedMeanings.containsKey(text) && (model ?? finishedModel) == finishedModel
+    ? Uri.parse('https://crispstrobe.github.io/CrispFolio/meaning/$text.$finishedModel')
+    : null;
 
 /// A place that means something similar: tokens [start] to [end], and how
 /// close they are, at most 1.
@@ -57,6 +83,7 @@ class MeaningIndex {
       return index;
     }
     index._size = size;
+    if (info['digest'] case final String digest) index.stated = digest;
     for (var i = 0, at = 4 + head; i < done; i++, at += size) {
       index._rows.add(Int8List.sublistView(bytes, at, at + size));
     }
@@ -92,9 +119,33 @@ class MeaningIndex {
     _mean = null;
   }
 
-  Uint8List get bytes {
+  Uint8List get bytes => _bytes(const {});
+
+  /// The same for other devices, with the [digest].
+  Future<Uint8List> finished() async => _bytes({'digest': await digest()});
+
+  /// The [digest] of the text for which this was made, if it says so.
+  String? stated;
+
+  /// Tells whether another pack has the same words in the same pieces. A page
+  /// can stay responsive meanwhile.
+  Future<String> digest() async {
+    late final Digest digest;
+    final sink = sha256.startChunkedConversion(
+      ChunkedConversionSink.withCallback((all) => digest = all.single),
+    );
+    for (var i = 0; i < pieces.length; i++) {
+      sink.add(utf8.encode(i == 0 ? textOf(i) : '\n${textOf(i)}'));
+      if (i % 200 == 199) await Future<void>.delayed(Duration.zero);
+    }
+    sink.close();
+    return '$digest';
+  }
+
+  Uint8List _bytes(Map<String, String> more) {
     final head = utf8.encode(
       jsonEncode({
+        ...more,
         'model': model,
         'words': pack.tokenCount,
         'pieces': pieces.length,
@@ -111,31 +162,32 @@ class MeaningIndex {
     return out.takeBytes();
   }
 
-  Float32List _row(int i) {
-    final row = _rows[i], out = Float32List(_size);
-    for (var j = 0; j < _size; j++) {
-      out[j] = row[j].toDouble();
+  /// The length of row [i].
+  double _length(Int8List row) {
+    var sum = 0;
+    for (var j = 0; j < row.length; j++) {
+      sum += row[j] * row[j];
     }
-    return toLength1(out);
+    return sum == 0 ? 1 : sqrt(sum);
   }
 
   Float32List get mean => _mean ??= () {
-    final out = Float32List(_size);
-    for (var i = 0; i < done; i++) {
-      final row = _row(i);
+    final sum = Float64List(_size);
+    for (final row in _rows) {
+      final by = 1 / _length(row);
       for (var j = 0; j < _size; j++) {
-        out[j] += row[j] / done;
+        sum[j] += row[j] * by;
       }
     }
-    return out;
+    return Float32List.fromList([for (final x in sum) done == 0 ? 0 : x / done]);
   }();
 
   Float32List _centred(int i) {
-    final row = _row(i), mean = this.mean;
+    final row = _rows[i], by = 1 / _length(row), mean = this.mean, out = Float32List(_size);
     for (var j = 0; j < _size; j++) {
-      row[j] -= mean[j];
+      out[j] = row[j] * by - mean[j];
     }
-    return toLength1(row);
+    return toLength1(out);
   }
 
   /// The direction of the tokens [from] to [to], or null if that part has not
@@ -157,15 +209,27 @@ class MeaningIndex {
 
   /// The passages closest to [direction], each at most once.
   List<MeaningHit> nearest(Float32List direction, {int limit = 20, bool Function(int)? where}) {
-    final best = <int, MeaningHit>{};
+    final best = <int, MeaningHit>{}, mean = this.mean;
+    var ownMean = 0.0, ownDirection = 0.0;
+    for (var j = 0; j < _size; j++) {
+      ownMean += mean[j] * mean[j];
+      ownDirection += mean[j] * direction[j];
+    }
     for (var i = 0; i < done; i++) {
       final (:passage, :start, :end) = pieces[i];
       if (where != null && !where(passage)) continue;
-      final row = _centred(i);
-      var score = 0.0;
+      // The product of [_centred] and the direction, without making the former.
+      final row = _rows[i];
+      var square = 0, byMean = 0.0, byDirection = 0.0;
       for (var j = 0; j < _size; j++) {
-        score += row[j] * direction[j];
+        final x = row[j];
+        square += x * x;
+        byMean += x * mean[j];
+        byDirection += x * direction[j];
       }
+      final length = square == 0 ? 1.0 : sqrt(square);
+      final apart = (square == 0 ? 0 : 1) - 2 * byMean / length + ownMean;
+      final score = apart < 1e-9 ? 0.0 : (byDirection / length - ownDirection) / sqrt(apart);
       if (score > (best[passage]?.score ?? double.negativeInfinity)) {
         best[passage] = (passage: passage, start: start, end: end, score: score);
       }
@@ -210,6 +274,39 @@ String _plain(Pack pack, int from, int to) =>
 
 String _forModel(MeaningSearchModel model, String text) => '${model.prompt}${text.trim()}';
 
+final _styles = <(String, int), List<Float32List>>{};
+
+/// Takes from [direction] what it says of the language and the kind of text
+/// rather than of its meaning. The texts to search lose this with their
+/// average, but a single sentence or word has none. So it loses the directions
+/// that words, everyday sentences and verses of several languages have in
+/// common, as `tool/meaning_styles.dart` found them.
+Float32List withoutStyle(String model, Float32List direction) {
+  final size = direction.length;
+  final styles = _styles[(model, size)] ??= () {
+    final known = meaningStyles[model];
+    if (known == null || known.size != size) return const <Float32List>[];
+    final bytes = base64.decode(known.data);
+    return <Float32List>[
+      for (var at = 0; at < bytes.length; at += size)
+        toLength1(
+          Float32List.fromList([for (var i = 0; i < size; i++) bytes[at + i].toSigned(8) / 1]),
+        ),
+    ];
+  }();
+  final out = Float32List.fromList(direction);
+  for (final style in styles) {
+    var share = 0.0;
+    for (var i = 0; i < size; i++) {
+      share += out[i] * style[i];
+    }
+    for (var i = 0; i < size; i++) {
+      out[i] -= share * style[i];
+    }
+  }
+  return toLength1(out);
+}
+
 MeaningSearchModel meaningModel(String id) => meaningModels.firstWhere(
   (m) => m.id == id,
   orElse: () => throw UserError(
@@ -237,6 +334,20 @@ Future<MeaningIndex?> openMeaning(MeaningLibrary library, Pack text, {String? mo
   return best;
 }
 
+/// The state of [text] to go on from with [prepareMeaning]. If the site has its
+/// directions, they are fetched, which needs no model.
+Future<MeaningIndex?> beginMeaning(MeaningLibrary library, Pack text, {String? model}) async {
+  final own = await openMeaning(library, text, model: model);
+  if (own != null && (own.complete || own.model != finishedModel)) return own;
+  final address = finishedMeaning(text.info.id, model);
+  if (address == null) return own;
+  final bytes = await library.finishedDirections(address);
+  final finished = MeaningIndex.read(text, finishedModel, bytes);
+  if (!finished.complete || finished.stated != await finished.digest()) return own;
+  await library.writeDirections(text.info.id, finishedModel, finished.bytes);
+  return finished;
+}
+
 /// Prepares a text for the search by meaning, from where [index] stops. Gives
 /// the number of pieces done. The result is stored every now and then.
 Stream<int> prepareMeaning(MeaningLibrary library, MeaningIndex index) async* {
@@ -262,7 +373,11 @@ Stream<int> prepareMeaning(MeaningLibrary library, MeaningIndex index) async* {
 
 /// What to look for: words of the user, or a place in a text.
 class Meaning {
-  Meaning.words(String words) : _text = words, pack = null, from = 0, to = 0;
+  Meaning.words(String words)
+    : _text = words.replaceAllMapped(_pointed, (m) => plainForMachine(m[0]!, 'ar')),
+      pack = null,
+      from = 0,
+      to = 0;
 
   Meaning.place(Pack this.pack, this.from, this.to) : _text = _plain(pack, from, to);
 
@@ -271,6 +386,9 @@ class Meaning {
   final String _text;
   final _directions = <String, Float32List>{};
   static final _hebrew = RegExp('[\u05D0-\u05EA]');
+
+  /// Hebrew and Arabic, which the model reads without vowel signs.
+  static final _pointed = RegExp('[\u0590-\u06FF\u0750-\u077F\uFB1D-\uFDFF\uFE70-\uFEFC]+');
 
   /// The direction for [model]. A place in a prepared text needs no model.
   Future<Float32List> direction(MeaningLibrary library, String model) async =>
@@ -289,6 +407,9 @@ class Meaning {
             : !kind.fits(language)) {
           throw UserError('"$model" can only look for Hebrew');
         }
-        return (await library.encoder(kind)).encode([_forModel(kind, _text)]).first;
+        return withoutStyle(
+          model,
+          await (await library.encoder(kind)).encode([_forModel(kind, _text)]).first,
+        );
       }();
 }

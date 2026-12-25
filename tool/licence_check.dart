@@ -82,8 +82,7 @@ void main(List<String> arguments) {
 /// The licence of the package in [root]. Packages of the Flutter SDK share the
 /// one at its top.
 String? _licence(Uri root) {
-  final sdk = root.path.indexOf('/flutter/');
-  final folders = [if (sdk >= 0) root.replace(path: root.path.substring(0, sdk + 9)), root];
+  final folders = [?_flutter(root), root];
   for (final folder in folders) {
     for (final name in const ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'COPYING']) {
       final file = File.fromUri(folder.resolve(name));
@@ -95,6 +94,14 @@ String? _licence(Uri root) {
           .firstOrNull
           ?.key;
     }
+  }
+  return null;
+}
+
+/// The top of the Flutter SDK that [root] is in, whatever its folder is called.
+Uri? _flutter(Uri root) {
+  for (var at = root; at.path != '/' && at.pathSegments.length > 1; at = at.resolve('../')) {
+    if (File.fromUri(at.resolve('bin/flutter')).existsSync()) return at;
   }
   return null;
 }

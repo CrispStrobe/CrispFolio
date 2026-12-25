@@ -2,6 +2,30 @@
 
 Completed plan items and lanes, newest first.
 
+## 2026-12-25
+
+- **Native engines build and bundling for iOS, Windows, and macOS**: added `WIN32` (`.def` exports,
+  MSVC/MinGW flags, `PREFIX ""`) and Apple `@rpath` install-name support in `native/library.cmake`
+  and `native/crispembed.cmake`; added `ios` (`iphoneos`/`iphonesimulator`) and `windows` targets
+  to `native/build.sh` plus `native/build.bat` (auto-detecting MSVC via `vswhere`); wired optional
+  native engine bundling into `app/windows/CMakeLists.txt` and `Embed Native Engines` build phases
+  in `app/macos/Runner.xcodeproj/project.pbxproj` and `app/ios/Runner.xcodeproj/project.pbxproj`;
+  added iOS library lookup (`nativeLibraryPath`) and multi-platform path tests in `folio_translate`.
+- Fields for searches, quotations and notes run from right to left when Hebrew or Arabic is typed.
+- **Search by meaning finds typed sentences better**: what a query says of its language and kind is
+  taken away before it is compared (`withoutStyle`), and typed Hebrew and Arabic loses its vowel
+  signs, as the texts do. The right verse comes first for 83 to 89 % between Luther and the King
+  James Bible, before 59 to 80 %, and for 74 % between two Qur'an translations, before 53 %; the
+  table is in DESIGN. The search takes a third of the time.
+- **Search by meaning without the wait**: nine large Bibles (Hebrew Bible, Septuagint, Greek New
+  Testament, Vulgate, Luther, King James, Segond, Reina-Valera, Van Dyck) no longer need 15 to 40
+  minutes of preparation. Their directions are a download of 3 to 14 MB, and verses like one in
+  such a text are found without a model. They serve only for exactly the same words.
+- **Finished packs for the largest texts**: the Hebrew Bible is a download of 17 MB instead of 84,
+  Swete's Septuagint 9.5 instead of 58, the Berean Bible 9 instead of 86 and the Heidelberg
+  inscriptions 11.5 instead of 260. In a browser, the Hebrew Bible takes 3 seconds instead of 31, and
+  220 MB of memory. Where the site has no pack, the sources serve as before.
+
 ## 2026-12-24
 
 - **FD-3 and FD-6, Models for points and accents**: `folio get marks-arabic`, `marks-hebrew`,
@@ -10,6 +34,10 @@ Completed plan items and lanes, newest first.
   or in Dart, also in browsers. Of the words of the Bible, 76.2 % are right instead of 71.8 %; of
   works by four Greek authors that were not learnt from, 96.9 % instead of 84.8 %. `mishnah` is a pointed
   Mishnah to learn from. Results are in [DESIGN.md](DESIGN.md#points-and-accents).
+- **Big texts need less memory**: the tables of `wlc` and `bsb` are read line by line from their
+  bytes (`Loader.lines`), and the builder of packs keeps equal values once (`SharedStrings`). The
+  Hebrew Bible needs at most 668 MB in a browser, before 1,639, and 347 MB on a computer, before
+  754; the Berean Bible 290, before 675. The packs are the same to the byte.
 - **App languages, French (`fr`)**: added French (`Français`) as the third UI language across
   `app/lib/words/{french.dart,french_messages.dart,french_titles.dart}` (100 % parity for UI
   strings, package error/status messages, catalogue titles, and grammatical terminology),

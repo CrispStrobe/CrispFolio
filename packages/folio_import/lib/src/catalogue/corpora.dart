@@ -83,7 +83,7 @@ final CatalogueEntry _munqidh = CatalogueEntry(
 );
 
 final CatalogueEntry _edh = CatalogueEntry(
-  260,
+  11.5,
   () => PackInfo(
     id: 'edh',
     title: 'Epigraphic Database Heidelberg',
@@ -114,6 +114,7 @@ final CatalogueEntry _edh = CatalogueEntry(
     }
     return importInscriptions(all..sort((a, b) => a.ref.compareTo(b.ref)), info);
   },
+  alsoMade: true,
 );
 
 final CatalogueEntry _quranEntry = CatalogueEntry(

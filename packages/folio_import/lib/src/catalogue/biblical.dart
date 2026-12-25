@@ -128,7 +128,7 @@ final CatalogueEntry _nestle1904 = CatalogueEntry(
 );
 
 final CatalogueEntry _wlc = CatalogueEntry(
-  84,
+  17,
   () => PackInfo(
     id: 'wlc',
     title: 'Biblia Hebraica',
@@ -147,16 +147,15 @@ final CatalogueEntry _wlc = CatalogueEntry(
     ],
   ),
   (info, fetch) async => importMacula(
-    const LineSplitter().convert(
-      await fetch(
-        Uri.parse(
-          'https://media.githubusercontent.com/media/'
-          'Clear-Bible/macula-hebrew/main/WLC/tsv/macula-hebrew.tsv',
-        ),
+    await fetch.lines(
+      Uri.parse(
+        'https://media.githubusercontent.com/media/'
+        'Clear-Bible/macula-hebrew/main/WLC/tsv/macula-hebrew.tsv',
       ),
     ),
     info,
   ),
+  alsoMade: true,
 );
 
 final CatalogueEntry _mishnah = CatalogueEntry(
@@ -205,7 +204,7 @@ final CatalogueEntry _mishnah = CatalogueEntry(
 );
 
 final CatalogueEntry _lxxSwete = CatalogueEntry(
-  58,
+  9.5,
   () => PackInfo(
     id: 'lxx-swete',
     title: 'Septuaginta',
@@ -243,10 +242,11 @@ final CatalogueEntry _lxxSwete = CatalogueEntry(
         (name: _swete[n]!, text: files[i], analysis: files[names.length + i]),
     ], info);
   },
+  alsoMade: true,
 );
 
 final CatalogueEntry _bsb = CatalogueEntry(
-  86,
+  9,
   () => PackInfo(
     id: 'bsb',
     title: 'Berean Standard Bible',
@@ -266,11 +266,10 @@ final CatalogueEntry _bsb = CatalogueEntry(
           'counterpart in other editions.',
     ],
   ),
-  (info, fetch) async => importBerean(
-    const LineSplitter().convert(await fetch(Uri.parse('https://bereanbible.com/bsb_tables.tsv'))),
-    info,
-  ),
+  (info, fetch) async =>
+      importBerean(await fetch.lines(Uri.parse('https://bereanbible.com/bsb_tables.tsv')), info),
   closedToBrowsers: true,
+  alsoMade: true,
 );
 
 final List<CatalogueEntry> _bibles = [

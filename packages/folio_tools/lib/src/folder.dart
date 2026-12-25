@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 
 import 'analyse_io.dart';
 import 'cancel.dart';
+import 'download.dart';
 import 'library.dart';
 import 'link_models.dart';
 import 'marks.dart';
@@ -274,6 +275,16 @@ class FolderLibrary
     await target.parent.create(recursive: true);
     final part = await File('${target.path}.part').writeAsBytes(bytes, flush: true);
     await part.rename(target.path);
+  }
+
+  @override
+  Future<Uint8List?> finishedDirections(Uri address) async {
+    final client = http.Client();
+    try {
+      return await fetchFile(address, client);
+    } finally {
+      client.close();
+    }
   }
 
   /// Downloads [model] into this library.

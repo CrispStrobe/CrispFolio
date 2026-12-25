@@ -5,6 +5,37 @@ import 'package:folio_translate/native.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('nativeLibraryPath resolves bundled locations for all five platforms', () {
+    expect(
+      nativeLibraryPath('crispembed', operatingSystem: 'android', executableDir: '/app'),
+      'libfolio_crispembed.so',
+    );
+    expect(
+      nativeLibraryPath('crispembed', operatingSystem: 'ios', executableDir: '/Bundle/Runner.app'),
+      '/Bundle/Runner.app/Frameworks/libfolio_crispembed.dylib',
+    );
+    expect(
+      nativeLibraryPath('crispembed', operatingSystem: 'linux', executableDir: '/opt/folio'),
+      '/opt/folio/lib/libfolio_crispembed.so',
+    );
+    expect(
+      nativeLibraryPath(
+        'crispasr',
+        operatingSystem: 'macos',
+        executableDir: '/App.app/Contents/MacOS',
+      ),
+      '/App.app/Contents/MacOS/../Frameworks/libfolio_crispasr.dylib',
+    );
+    expect(
+      nativeLibraryPath('crispasr', operatingSystem: 'windows', executableDir: r'C:\Folio'),
+      r'C:\Folio\folio_crispasr.dll',
+    );
+    expect(
+      nativeLibraryPath('crispembed', operatingSystem: 'fuchsia', executableDir: '/bin'),
+      isNull,
+    );
+  });
+
   test('NativeTranslator handles empty input, missing libraries, and close cleanly', () async {
     final translator = NativeTranslator('/nonexistent/libfolio_crispasr.so', '/nonexistent/m.gguf');
     expect(await translator.translate(const []).toList(), isEmpty);

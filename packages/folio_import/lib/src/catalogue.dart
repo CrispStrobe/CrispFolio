@@ -28,6 +28,7 @@ class CatalogueEntry {
     this.info,
     this._build, {
     this.closedToBrowsers = false,
+    this.alsoMade = false,
     this._ticket,
   });
 
@@ -36,9 +37,17 @@ class CatalogueEntry {
   CatalogueEntry.made(this.megabytes, this.info)
     : _build = null,
       _ticket = null,
+      alsoMade = true,
       closedToBrowsers = false;
 
-  /// Rough size of the download.
+  /// Whether there is a pack made beforehand. Where [canBuild], the sources
+  /// still serve if it is not to be had.
+  final bool alsoMade;
+
+  /// Whether [build] can make the pack here.
+  bool get canBuild => _build != null;
+
+  /// Rough size of the download: of the finished pack, if there is one.
   final num megabytes;
 
   /// [megabytes] for people.
@@ -64,7 +73,7 @@ class CatalogueEntry {
   final Future<ImportResult> Function(PackInfo info, Loader fetch)? _build;
 
   /// Where the finished pack is, if there is one.
-  Uri? get made => _build == null
+  Uri? get made => alsoMade
       ? Uri.parse('https://crispstrobe.github.io/CrispFolio/packs/${info().id}.folio.gz')
       : null;
 

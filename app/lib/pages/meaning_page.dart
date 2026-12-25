@@ -10,6 +10,7 @@ import '../parts/passage_text.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'reader_page.dart';
+import '../parts/typed.dart';
 
 typedef _Found = List<({Pack pack, List<MeaningHit> hits})>;
 
@@ -118,6 +119,22 @@ class _MeaningPageState extends State<MeaningPage> {
     final special = here.where(
       (m) => m.languages.isNotEmpty && (pack == null || m.fits(pack.info.language)),
     );
+    // Some texts can be searched without a model.
+    final made = texts.any((i) => finishedMeaning(i.id, _model) != null);
+    final offer = [
+      if (texts.isNotEmpty && !ready)
+        for (final m in meaningModels.reversed)
+          if (_shelf.canHold(m) && (_model == null ? m.languages.isEmpty : m.id == _model))
+            ValueListenableBuilder<double?>(
+              valueListenable: _shelf.progress.model(m.id),
+              builder: (_, done, _) => ModelOffer(
+                m,
+                done ?? _shelf.modelDownloads[m.id],
+                () => _try(() => _shelf.getModel(m)),
+                onCancel: () => _shelf.cancelModelDownload(m.id),
+              ),
+            ),
+    ];
     return PageFrame(
       title: tr('Search by meaning'),
       children: [
@@ -135,18 +152,22 @@ class _MeaningPageState extends State<MeaningPage> {
             style: readingStyle(context, pack.info.language, _shelf.textSize),
           ),
         ] else
-          TextField(
-            controller: _field,
-            minLines: 1,
-            maxLines: 4,
-            textInputAction: TextInputAction.search,
-            onSubmitted: (_) => _search(),
-            decoration: InputDecoration(
-              labelText: tr('A thought, as a sentence in any language'),
-              suffixIcon: IconButton(
-                tooltip: tr('Search'),
-                icon: const Icon(Icons.search),
-                onPressed: _search,
+          Typed(
+            _field,
+            (direction) => TextField(
+              controller: _field,
+              textDirection: direction,
+              minLines: 1,
+              maxLines: 4,
+              textInputAction: TextInputAction.search,
+              onSubmitted: (_) => _search(),
+              decoration: InputDecoration(
+                labelText: tr('A thought, as a sentence in any language'),
+                suffixIcon: IconButton(
+                  tooltip: tr('Search'),
+                  icon: const Icon(Icons.search),
+                  onPressed: _search,
+                ),
               ),
             ),
           ),
@@ -195,28 +216,21 @@ class _MeaningPageState extends State<MeaningPage> {
           ),
         SectionTitle(tr('Texts to search')),
         if (texts.isEmpty) Message(tr('No texts installed yet. Download some under Texts.')),
-        if (texts.isNotEmpty && !ready)
-          for (final m in meaningModels.reversed)
-            if (_shelf.canHold(m) && (_model == null ? m.languages.isEmpty : m.id == _model))
-              ValueListenableBuilder<double?>(
-                valueListenable: _shelf.progress.model(m.id),
-                builder: (_, done, _) => ModelOffer(
-                  m,
-                  done ?? _shelf.modelDownloads[m.id],
-                  () => _try(() => _shelf.getModel(m)),
-                  onCancel: () => _shelf.cancelModelDownload(m.id),
-                ),
-              ),
+        if (!made) ...offer,
         for (final info in texts)
           if (Shelf.preparation(info.id, _model) case final key
-              when ready || _shelf.prepared.containsKey(key))
+              when ready ||
+                  finishedMeaning(info.id, _model) != null ||
+                  _shelf.prepared.containsKey(key))
             ValueListenableBuilder<(int, int)?>(
               valueListenable: _shelf.progress.preparing(key),
               builder: (_, live, _) => _TextTile(
                 info,
                 live == null ? _shelf.prepared[key] : (done: live.$1, of: live.$2),
                 working: _shelf.preparing == key,
-                onPrepare: ready && _shelf.preparing == null
+                finished: finishedMeaning(info.id, _model) != null,
+                onPrepare:
+                    (ready || finishedMeaning(info.id, _model) != null) && _shelf.preparing == null
                     ? () => _try(() async {
                         await _shelf.prepare(info.id, model: _model);
                         if (mounted) _search();
@@ -224,6 +238,10 @@ class _MeaningPageState extends State<MeaningPage> {
                     : null,
               ),
             ),
+        if (made && offer.isNotEmpty) ...[
+          SectionTitle(tr('For other texts and words of your own')),
+          ...offer,
+        ],
       ],
     );
   }
@@ -262,11 +280,20 @@ class _HitTile extends StatelessWidget {
 
 /// A text, and how much of it can be searched.
 class _TextTile extends StatelessWidget {
-  const _TextTile(this.info, this.state, {required this.working, required this.onPrepare});
+  const _TextTile(
+    this.info,
+    this.state, {
+    required this.working,
+    required this.finished,
+    required this.onPrepare,
+  });
 
   final PackInfo info;
   final Prepared? state;
   final bool working;
+
+  /// Whether what it needs can be downloaded instead of computed here.
+  final bool finished;
   final VoidCallback? onPrepare;
 
   @override
@@ -285,6 +312,8 @@ class _TextTile extends StatelessWidget {
                 : state == null || state.done == 0
                 ? working
                       ? tr('Starting')
+                      : finished
+                      ? tr('Can be downloaded, {0} MB', [finishedMeanings[info.id]])
                       : tr('Not prepared yet')
                 : tr('{0} of {1} parts ready', [state.done, state.of]),
           ),

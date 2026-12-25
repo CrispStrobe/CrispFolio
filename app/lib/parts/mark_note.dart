@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/mark.dart';
 import '../data/shelf.dart';
 import '../words/words.dart';
+import 'typed.dart';
 
 /// Lets the reader write the note of [mark].
 Future<void> editNote(BuildContext context, Mark mark) async {
@@ -64,13 +65,17 @@ class _NoteDialogState extends State<_NoteDialog> {
     title: Text(tr('Note on {0}', [widget.mark.place])),
     content: SizedBox(
       width: 420,
-      child: TextField(
-        controller: _text,
-        autofocus: true,
-        minLines: 3,
-        maxLines: 10,
-        textCapitalization: TextCapitalization.sentences,
-        decoration: InputDecoration(labelText: tr('Your note')),
+      child: Typed(
+        _text,
+        (direction) => TextField(
+          controller: _text,
+          textDirection: direction,
+          autofocus: true,
+          minLines: 3,
+          maxLines: 10,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: InputDecoration(labelText: tr('Your note')),
+        ),
       ),
     ),
     actions: [

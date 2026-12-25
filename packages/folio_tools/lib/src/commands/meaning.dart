@@ -12,9 +12,15 @@ const _meaningModel = Param(
   'A certain model, as list_reading_aids gives it: "meaning-hebrew" compares Hebrew texts only',
 );
 
-Future<(MeaningLibrary, MeaningIndex)> _meaningOf(Library library, Pack pack, Json a) async {
+Future<(MeaningLibrary, MeaningIndex)> _meaningOf(
+  Library library,
+  Pack pack,
+  Json a, {
+  bool begin = false,
+}) async {
   if (library is! MeaningLibrary) throw UserError('Search by meaning is not available here');
-  final model = a['model'] as String?, index = await openMeaning(library, pack, model: model);
+  final model = a['model'] as String?;
+  final index = await (begin ? beginMeaning : openMeaning)(library, pack, model: model);
   if (index != null) return (library, index);
   final small = meaningModel(model ?? 'meaning');
   throw UserError(
@@ -24,7 +30,7 @@ Future<(MeaningLibrary, MeaningIndex)> _meaningOf(Library library, Pack pack, Js
 
 Future<Json> _prepare(Library library, Json a) async {
   final pack = await library.open(a['text'] as String), minutes = a['minutes'] as int;
-  final (models, index) = await _meaningOf(library, pack, a);
+  final (models, index) = await _meaningOf(library, pack, a, begin: true);
   if (!index.complete && !models.installedModels.contains(index.model)) {
     throw UserError('This needs the model again. Try: folio get ${index.model}');
   }

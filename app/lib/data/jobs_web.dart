@@ -225,7 +225,7 @@ class Jobs {
   }) => buildFromCatalogue(
     ticket,
     onBytes,
-    client: entryOf(ticket).closedToBrowsers ? _Mirror() : null,
+    client: entryOf(ticket).closedToBrowsers ? _Mirror(entryOf(ticket).made) : null,
     cancel: cancel,
   );
 
@@ -265,12 +265,17 @@ class Jobs {
   }
 }
 
-/// Fetches sources from this site whose own servers refuse web pages.
+/// Fetches sources from this site whose own servers refuse web pages. The
+/// finished pack at [_made] is on this site under its own address.
 class _Mirror extends http.BaseClient {
+  _Mirror(this._made);
+
+  final Uri? _made;
   final _client = http.Client();
 
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    if (request.url == _made) return _client.send(request);
     final answer = await _client.get(Uri.base.resolve('sources/${mirrorName(request.url)}'));
     final ok = answer.statusCode == 200;
     final bytes = ok ? fromMirror(request.url, answer.bodyBytes) : answer.bodyBytes;

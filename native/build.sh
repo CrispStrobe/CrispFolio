@@ -3,15 +3,17 @@
 #   native/build.sh linux
 #   native/build.sh android [arm64-v8a armeabi-v7a x86_64]    needs $ANDROID_HOME
 #   native/build.sh macos
+#   native/build.sh ios [iphoneos iphonesimulator]            needs Xcode
+#   native/build.sh windows                                   needs MSVC or MinGW + Ninja
 # The app works without them, with its engines in Dart. The sources are taken from
 # $CRISPASR_SOURCE and $CRISPEMBED_SOURCE, or else downloaded.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 app=$here/../app
 work=${FOLIO_NATIVE_BUILD:-$here/build}
-platform=${1:?linux, android or macos}
+platform=${1:?linux, android, macos, ios or windows}
 shift
-jobs=${JOBS:-$(getconf _NPROCESSORS_ONLN)}
+jobs=${JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)}
 
 source_of() { # name, version or commit, given folder
   if [ -n "$3" ]; then echo "$3"; return; fi
@@ -41,8 +43,18 @@ build() { # engine, target name, folder for the result, options for CMake
     { tail -30 "$out.log"; exit 1; }
   ninja -C "$out" -j "$jobs" folio >> "$out.log" 2>&1 || { tail -30 "$out.log"; exit 1; }
   mkdir -p "$result"
-  cp "$out"/libfolio_"$engine".* "$result"/
-  ls -l "$result"/libfolio_"$engine".*
+  copied=0
+  for lib in "$out"/libfolio_"$engine".so "$out"/libfolio_"$engine".dylib "$out"/folio_"$engine".dll; do
+    if [ -f "$lib" ]; then
+      cp "$lib" "$result"/
+      ls -l "$result"/"$(basename "$lib")"
+      copied=1
+    fi
+  done
+  if [ "$copied" -eq 0 ]; then
+    echo "No built library found in $out for $engine" >&2
+    exit 1
+  fi
 }
 
 both() {
@@ -58,6 +70,24 @@ case $platform in
   macos)
     both macos "$app/macos/engines" -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
       -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0
+    ;;
+  ios)
+    [ $# -gt 0 ] || set -- iphoneos
+    for sdk in "$@"; do
+      case $sdk in
+        iphoneos|iphonesimulator) ;;
+        *) echo "Unknown iOS SDK $sdk (expected iphoneos or iphonesimulator)" >&2; exit 1 ;;
+      esac
+      # The models for CrispASR are too large for phones.
+      build crispembed "ios-$sdk" "$app/ios/engines/$sdk" \
+        -DCMAKE_SYSTEM_NAME=iOS \
+        -DCMAKE_OSX_SYSROOT="$sdk" \
+        -DCMAKE_OSX_ARCHITECTURES=arm64 \
+        -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0
+    done
+    ;;
+  windows)
+    both windows "$app/windows/engines"
     ;;
   android)
     ndk=${ANDROID_NDK_HOME:-$(ls -d "$ANDROID_HOME"/ndk/* | tail -1)}

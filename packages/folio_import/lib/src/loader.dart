@@ -16,6 +16,10 @@ class Loader {
   Future<String> call(Uri address) async =>
       utf8.decode(await _fetch(address), allowMalformed: true);
 
+  /// The lines of a large file, each made when it is asked for. A phone has no
+  /// room for the whole file as text, let alone for that and all its lines.
+  Future<Iterable<String>> lines(Uri address) async => linesOf(await _fetch(address));
+
   /// The file at [address] as it is, for compressed or binary sources.
   Future<Uint8List> bytes(Uri address) => _fetch(address);
 
@@ -83,3 +87,18 @@ Uint8List fromMirror(Uri address, Uint8List bytes) =>
 
 /// The contents of a pack that was compressed for its way through the net.
 Uint8List unpacked(Uint8List bytes) => GZipDecoder().decodeBytes(bytes);
+
+/// The lines of the UTF-8 text [bytes], as [LineSplitter] divides them.
+Iterable<String> linesOf(Uint8List bytes) sync* {
+  var start = 0;
+  for (var i = 0; i < bytes.length; i++) {
+    final sign = bytes[i];
+    if (sign != 0x0A && sign != 0x0D) continue;
+    yield utf8.decode(Uint8List.sublistView(bytes, start, i), allowMalformed: true);
+    if (sign == 0x0D && i + 1 < bytes.length && bytes[i + 1] == 0x0A) i++;
+    start = i + 1;
+  }
+  if (start < bytes.length) {
+    yield utf8.decode(Uint8List.sublistView(bytes, start), allowMalformed: true);
+  }
+}

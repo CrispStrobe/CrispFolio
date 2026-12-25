@@ -1,5 +1,18 @@
 part of 'pack.dart';
 
+/// Keeps equal strings only once. The words of a text have the same few values
+/// in most layers, and in browsers a piece cut out of a line keeps the line.
+class SharedStrings {
+  final _known = <String, String>{};
+
+  String operator [](String text) => text.isEmpty ? '' : _known[text] ?? _add(apart(text));
+
+  String _add(String text) => _known[text] = text;
+
+  /// A copy of [text] that keeps nothing it was cut from.
+  static String apart(String text) => String.fromCharCodes(text.codeUnits);
+}
+
 /// Collects a text passage by passage and writes a pack.
 ///
 /// Layers are named columns over the tokens. `text` is the printed form and
@@ -30,6 +43,7 @@ class PackBuilder {
   final _seen = <String, int>{};
   final _columns = <String, List<String>>{'text': [], 'after': []};
   final annotations = <Annotation>[];
+  final _shared = SharedStrings();
 
   int get tokenCount => _columns['text']!.length;
   int get passageCount => _refs.length;
@@ -57,13 +71,13 @@ class PackBuilder {
   void token(String text, {String after = ' ', Map<String, String> layers = const {}}) {
     if (_refs.isEmpty) throw StateError('token before the first passage');
     final at = tokenCount;
-    _columns['text']!.add(text);
-    _columns['after']!.add(after);
+    _columns['text']!.add(_shared[text]);
+    _columns['after']!.add(_shared[after]);
     for (final e in layers.entries) {
       if (e.value.isEmpty) continue;
       final column = _columns.putIfAbsent(e.key, () => []);
       _pad(column, at);
-      column.add(e.value);
+      column.add(_shared[e.value]);
     }
   }
 
@@ -100,7 +114,8 @@ class PackBuilder {
     _strings(sections, 'leads', _leads);
     sections['starts'] = _u32([..._starts, n]);
 
-    final folds = <String, String>{};
+    final folds = <String, String>{}, lemmaFolds = <String, String>{};
+    final englishFolds = <String, String>{};
     // Some dictionaries have a line for a token. Nobody looks for whole lines,
     // and folded copies would double their size.
     final lines = info.references == 'lexicon';
@@ -109,9 +124,10 @@ class PackBuilder {
       ..._columns,
       'form': [for (final t in _columns['text']!) folded(t)],
       if (_columns['lemma'] case final lemmas?)
-        'lemma~': [for (final l in lemmas) fold(l, info.language)],
+        'lemma~': [for (final l in lemmas) lemmaFolds[l] ??= fold(l, info.language)],
       for (final name in _english)
-        if (_columns[name] case final values?) '$name~': [for (final v in values) fold(v, 'en')],
+        if (_columns[name] case final values?)
+          '$name~': [for (final v in values) englishFolds[v] ??= fold(v, 'en')],
     };
     final words = _words(layers['form']!);
     if (words != null) layers['word'] = words;
@@ -150,7 +166,7 @@ class PackBuilder {
   List<String>? _words(List<String> forms) {
     final after = _columns['after']!;
     final last = {..._starts.map((s) => s - 1), tokenCount - 1};
-    final words = List.filled(forms.length, '');
+    final words = List.filled(forms.length, ''), shared = SharedStrings();
     var split = false;
     for (var i = 0; i < forms.length;) {
       var end = i;
@@ -158,7 +174,7 @@ class PackBuilder {
         end++;
       }
       split |= end > i;
-      words[i] = forms.sublist(i, end + 1).join();
+      words[i] = end > i ? shared[forms.sublist(i, end + 1).join()] : forms[i];
       i = end + 1;
     }
     return split ? words : null;
