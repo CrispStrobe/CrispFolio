@@ -211,18 +211,21 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       - **Licence-checked contributions (`contribution.dart` + `ContributePage`)**: canonical
         `authors/<author>/works/<work>/...` TEI + `.folio` + SHA-256 `manifest.json`
         `.crisp-contrib.zip` archives and direct `POST` upload to configurable `hubEndpoint`.
-    - **Next (Phase 2 — CrispSorter parity & thin CPU `crispstro.be` companion)**:
-      - **Client**: downloadable GGUF OCR model catalog entries (like CrispSorter's `modelGate`),
-        optional lazy `tesseract.js` WebWorker fallback on Web (matching CrispSorter's
-        `ocrDispatcher.ts`), 1:1 cropped active-line loupe strip, live lexicon fuzzy-spellcheck
-        chips wired to `suggestOcrCorrections`, and a frozen historical-scan CER qualification
-        panel (`latin`, `grc`, `fraktur`, `hbo`, `ar`).
-      - **Thin CPU-only `crispstro.be` companion API** (Docker Compose behind Caddy/Nginx, zero
-        24/7 GPU cost since on-device CrispEmbed + BYOK Vision handle OCR):
-        1. **IIIF CORS image proxy** (`/api/iiif-proxy`) so browsers can load/crop/OCR scans from
-           Gallica, MDZ, e-codices, and Vatican without CORS failures.
-        2. **Contribution intake → GitHub/Hugging Face PR bridge** (`POST /api/contributions`):
-           validates schema + SPDX licence + size limits and opens a reviewable PR against
-           `cstr/crispfolio-sources` under a bot account.
-        3. **Collaborative multi-scholar proofreading locks** (`GET/PUT /api/books/{id}/pages/{n}`)
-           enforcing independent 2nd-reviewer `Validated` status.
+    - **Done (Phase 2a — hardened `crispstro.be` companion server, PR #18 integration & client wiring)**:
+      - Merged PR #18 (`medieval-facsimiles-med-01-06`: rights-gated medieval acquisition & facsimile
+        browser) with complete DE/FR i18n and formatting cleanups.
+      - Scaffolded hardened CPU-only `server/` companion service for `crispstro.be` (`server/app.py`,
+        `Dockerfile`, `docker-compose.yml`, `Caddyfile`, `README.md`, `server/test_server.py`, wired
+        into `.github/workflows/ci.yml`): HMAC-SHA256 sessions (GitHub/ORCID OAuth + admin token),
+        SSRF-hardened allow-listed `/api/iiif-proxy` (DNS/private-IP blocklist, redirects blocked,
+        MIME/size caps, disk cache, IP rate limit), authenticated `POST /api/contributions` (zip-bomb,
+        path traversal, DTD/XXE, SHA-256, SPDX open-licence, daily & pending quotas), collaborative
+        `GET/PUT /api/books/<id>/pages/<n>` (`ETag`/`If-Match`, 30-min lock TTL, two-scholar
+        validation enforcement), and authenticated CPU Tesseract `POST /api/ocr`.
+      - Wired `iiifProxyEndpoint` in `Shelf`, `SettingsPage`, and `ProofreadPage` plus live
+        confusion-pair OCR spellcheck chips (`suggestOcrCorrections`) directly in `ProofreadPage`.
+    - **Still open (Phase 2b)**: deploy `server/` to `crispstro.be` with OAuth callback routes,
+      downloadable GGUF OCR model catalog entries (like CrispSorter's `modelGate`), optional lazy
+      `tesseract.js` WebWorker fallback on Web, 1:1 cropped active-line loupe strip in
+      `FolioScanView`, and a frozen historical-scan CER qualification panel (`latin`, `grc`,
+      `fraktur`, `hbo`, `ar`).

@@ -1,0 +1,43 @@
+services:
+  crispfolio-api:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid,nodev
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 1g
+    cpus: 2.0
+    environment:
+      CRISPFOLIO_SESSION_SECRET: ${CRISPFOLIO_SESSION_SECRET:?Set a 32+ char random secret}
+      CRISPFOLIO_ADMIN_TOKEN: ${CRISPFOLIO_ADMIN_TOKEN:-}
+      CRISPFOLIO_ALLOWED_ORIGINS: ${CRISPFOLIO_ALLOWED_ORIGINS:-https://crispstrobe.github.io,https://folio.crispstro.be,https://crispstro.be}
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      ORCID_CLIENT_ID: ${ORCID_CLIENT_ID:-}
+      ORCID_CLIENT_SECRET: ${ORCID_CLIENT_SECRET:-}
+    volumes:
+      - crispfolio_data:/data
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - crispfolio-api
+
+volumes:
+  crispfolio_data:
+  caddy_data:
+  caddy_config:

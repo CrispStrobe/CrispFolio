@@ -195,6 +195,9 @@ class _ServerEndpointSettings extends StatefulWidget {
 class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
   late final TextEditingController _hub = TextEditingController(text: widget.shelf.hubEndpoint);
   late final TextEditingController _ocr = TextEditingController(text: widget.shelf.ocrEndpoint);
+  late final TextEditingController _iiif = TextEditingController(
+    text: widget.shelf.iiifProxyEndpoint,
+  );
   late final TextEditingController _seg = TextEditingController(
     text: widget.shelf.htrSegmenterPath,
   );
@@ -207,6 +210,7 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
   void dispose() {
     _hub.dispose();
     _ocr.dispose();
+    _iiif.dispose();
     _seg.dispose();
     _rec.dispose();
     super.dispose();
@@ -216,6 +220,7 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
     widget.shelf
       ..hubEndpoint = _hub.text.trim()
       ..ocrEndpoint = _ocr.text.trim()
+      ..iiifProxyEndpoint = _iiif.text.trim()
       ..htrSegmenterPath = _seg.text.trim()
       ..htrRecognizerPath = _rec.text.trim()
       ..htrKind = _htrKind;
@@ -250,7 +255,16 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
         controller: _ocr,
         decoration: InputDecoration(
           labelText: tr('OCR server URL'),
-          hintText: 'https://crispstro.be/api/ocr',
+          hintText: 'https://folio.crispstro.be/api/ocr',
+        ),
+        onChanged: (_) => _save(),
+      ),
+      const SizedBox(height: 10),
+      TextField(
+        controller: _iiif,
+        decoration: InputDecoration(
+          labelText: tr('IIIF proxy URL'),
+          hintText: 'https://folio.crispstro.be/api/iiif-proxy',
         ),
         onChanged: (_) => _save(),
       ),

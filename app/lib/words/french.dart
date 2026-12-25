@@ -861,6 +861,7 @@ const french = {
   '{0} passages to update · {1} proofread skipped · {2} protected skipped':
       '{0} passages à modifier · {1} relus ignorés · {2} protégés ignorés',
   '{0} passages updated': '{0} passages mis à jour',
+  'IIIF proxy URL': 'URL du proxy IIIF',
 
   // Medieval manuscripts and early prints browser (MED)
   'Cannot open link': 'Impossible d’ouvrir le lien',
@@ -876,7 +877,8 @@ const french = {
   'Open source record': 'Ouvrir la notice source',
   'Rights evidence': 'Preuve de droits',
   'Open facsimile': 'Ouvrir le fac-similé',
-  'Discovery only. Image download and redistribution are not cleared.': 'Repérage uniquement. Le téléchargement et la redistribution des images ne sont pas autorisés.',
+  'Discovery only. Image download and redistribution are not cleared.':
+      'Repérage uniquement. Le téléchargement et la redistribution des images ne sont pas autorisés.',
   'Previous page': 'Page précédente',
   'Next page': 'Page suivante',
   'Could not open facsimile': 'Impossible d’ouvrir le fac-similé',

@@ -863,6 +863,7 @@ const german = {
   '{0} passages to update · {1} proofread skipped · {2} protected skipped':
       '{0} Stellen werden geändert · {1} geprüfte übersprungen · {2} geschützte übersprungen',
   '{0} passages updated': '{0} Stellen aktualisiert',
+  'IIIF proxy URL': 'IIIF-Proxy-URL',
 
   // Medieval manuscripts and early prints browser (MED)
   'Cannot open link': 'Link konnte nicht geöffnet werden',

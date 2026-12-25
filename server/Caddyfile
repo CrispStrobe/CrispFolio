@@ -1,0 +1,18 @@
+folio.crispstro.be {
+    encode zstd gzip
+
+    request_body {
+        max_size 40MB
+    }
+
+    handle /api/* {
+        reverse_proxy crispfolio-api:8080 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+
+    # Optional: serve the static Flutter web build here too, or proxy to GitHub Pages.
+    handle {
+        respond "CrispFolio Companion API — open https://crispstrobe.github.io/CrispFolio/" 200
+    }
+}
