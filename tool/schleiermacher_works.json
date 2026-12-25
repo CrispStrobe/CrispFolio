@@ -152,8 +152,7 @@
    "part": "Zweiter Theil, Erster Band",
    "year": 1805,
    "scan": "platonswerke21plat",
-   "bytes": 133539,
-   "note": "The scan has two pages twice, so 99e is longer than it should be."
+   "bytes": 133539
   },
   {
    "tlg": "021",
@@ -271,6 +270,15 @@
    "year": 1809,
    "scan": "platonswerke23plat",
    "bytes": 25518
+  },
+  {
+   "tlg": "030",
+   "title": "Der Staat",
+   "volume": "staat",
+   "edition": "Plato's Staat. Friedrich Schleiermacher, ed. J. H. v. Kirchmann (Berlin, 1870), without the editor's notes",
+   "scan": "platosstaat00plat",
+   "bytes": 1300000,
+   "note": "About 150 words are missing in 415c–d, where the scan cannot be read."
   }
  ]
 }

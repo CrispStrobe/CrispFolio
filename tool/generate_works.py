@@ -917,7 +917,7 @@ def plato():
                       group=shelf, description=note)
         if v := german.get(tlg):
             yield row(f'tlg0059.tlg{tlg}.schleiermacher-deu', 'de', v['bytes'], w['author'], v['title'],
-                      f"Platons Werke, {v['part']}. Friedrich Schleiermacher (Berlin, {v['year']})",
+                      v.get('edition') or f"Platons Werke, {v['part']}. Friedrich Schleiermacher (Berlin, {v['year']})",
                       f"pack:{v['scan']}", 'LicenseRef-Public-Domain',
                       'Friedrich Schleiermacher (1768–1834), Platons Werke, public domain; text recognition: '
                       f"Internet Archive, https://archive.org/details/{v['scan']}; divided by CrispFolio",

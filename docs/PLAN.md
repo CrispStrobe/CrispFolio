@@ -130,7 +130,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **Done**: canonical `Author → Work → Language → Source/Variant` hierarchy (`work_identity.dart`,
       author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, same-work
       parallel candidate filtering in `ReaderController`), multi-column comparison & `/read/a,b,c/REF`
-      deep links for all parallel works (Bibles, Plato Burnet + Loeb + Jowett + 30 Schleiermacher
+      deep links for all parallel works (Bibles, Plato Burnet + Loeb + Jowett + 31 Schleiermacher
       works, Aristotle, Quran, etc.), complete Perseus LSJ (`lsj-full`) and Lewis & Short
       (`lewis-short`) with clickable citations, Perseus/BibleWorks-style `WordStudy` & `WordUsage`
       (`studyWord`, `folio study` / MCP `word_study`, `DetailView`), multi-dictionary lookup +
@@ -149,8 +149,6 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       - **SWORD / Bible Workshop**: reverse-interlinear export.
       - **Quran Workshop**: Surah/Juz/revelation-order navigator, word-by-word Quranic root/lemma
         concordance, and permissive tafsir editions.
-      - **Plato Reader**: upload Schleiermacher's Republic (`tool/platos_staat.py`) to `cstr/crispfolio-sources`,
-        and a Meno without the two pages that were scanned twice (97e–99e).
 24. **Aristotle in Greek, English and German**: the `aristotle` collection mirrors 47 Greek works from The Aristotle Reader (CC0), English facing translations for all 47 works (public domain, Perseus CC BY-SA 4.0, or the Reader's column-aligned public-domain secondaries Owen and Wallace), and three German Project Gutenberg translations (Rolfes, Gudemann), aligned per Bekker column with line-milestone annotations. Still open: more German translations (IA OCR and further PD editions), paragraph-level English/German projections inside columns, and citations for the remaining minor works.
 25. **Classical reading tools** from the [Didaskalia directory](https://didaskalia.app/tools/).
     Use these as design references. Keep processing local and check code, data and model
