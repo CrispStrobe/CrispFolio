@@ -27,6 +27,7 @@ export 'src/islamicate.dart';
 export 'src/lexicon.dart';
 export 'src/loader.dart' show Fetch, fromMirror, mirrorName, toMirror, unpacked;
 export 'src/manuscripts.dart';
+export 'src/medieval_providers.dart';
 export 'src/migne.dart' show importMigne;
 export 'src/migne_greek.dart';
 export 'src/ocr.dart' hide brokenWords;
