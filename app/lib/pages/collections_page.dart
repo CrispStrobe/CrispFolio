@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/offers.dart';
 import '../parts/status_bar.dart';
@@ -74,9 +76,9 @@ class CollectionsTile extends StatelessWidget {
         ),
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => Navigator.of(
-        context,
-      ).push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage())),
+      onTap: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage())),
     );
   }
 }
@@ -428,9 +430,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
                   const Icon(Icons.chevron_right),
                 ],
               ),
-              onTap: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute<void>(builder: (_) => CollectionsPage(collection: c))),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => CollectionsPage(collection: c))),
             ),
         ],
       );

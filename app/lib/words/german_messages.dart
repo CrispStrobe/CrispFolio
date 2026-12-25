@@ -88,12 +88,10 @@ const germanMessages = {
 
   // Services of translation
   'With your own key from Anthropic': 'Mit eigenem Schlüssel von Anthropic',
-  'With your own key. Few old languages. Web pages cannot reach it, so not in the browser':
-      'Mit eigenem Schlüssel. Kaum alte Sprachen. Für Webseiten nicht erreichbar, also nicht im Browser',
+  'With your own key. Few old languages. Web pages cannot reach it, so not in the browser': 'Mit eigenem Schlüssel. Kaum alte Sprachen. Für Webseiten nicht erreichbar, also nicht im Browser',
   'Modern languages only. libretranslate.com needs a key, your own server does not':
       'Nur moderne Sprachen. libretranslate.com braucht einen Schlüssel, ein eigener Server nicht',
-  'Passes texts on to Google Translate, without a key. The address can be any server that runs Lingva, best your own':
-      'Reicht Texte an Google Translate weiter, ohne Schlüssel. Die Adresse kann jeder Server sein, auf dem Lingva läuft, am besten ein eigener',
+  'Passes texts on to Google Translate, without a key. The address can be any server that runs Lingva, best your own': 'Reicht Texte an Google Translate weiter, ohne Schlüssel. Die Adresse kann jeder Server sein, auf dem Lingva läuft, am besten ein eigener',
   'Free without a key, a few thousand characters a day. Little known for old texts':
       'Ohne Schlüssel kostenlos, einige Tausend Zeichen am Tag. Für alte Texte kaum erprobt',
   'Name the model to use': 'Nennen Sie das Modell, das verwendet werden soll',
@@ -132,8 +130,7 @@ const germanMessages = {
   'Perseus: Latin': 'Perseus: Latein',
   'Latin authors of the republic and the empire, many with an English translation':
       'Lateinische Autoren der Republik und der Kaiserzeit, viele mit englischer Übersetzung',
-  'Greek works to AD 1000 that Perseus does not have: medicine, philosophy, church fathers':
-      'Griechische Werke bis 1000 n. Chr., die bei Perseus fehlen: Medizin, Philosophie, Kirchenväter',
+  'Greek works to AD 1000 that Perseus does not have: medicine, philosophy, church fathers': 'Griechische Werke bis 1000 n. Chr., die bei Perseus fehlen: Medizin, Philosophie, Kirchenväter',
   'Greek texts from Homer to late antiquity with lemma, form and syntax of every word':
       'Griechische Texte von Homer bis zur Spätantike mit Grundform, Form und Syntax jedes Wortes',
   'Greek texts from Homer to the fifth century with lemmas and morphology':
@@ -146,17 +143,13 @@ const germanMessages = {
   'Machine-corrected selections from Migne’s Patrologia Latina, 1,278 works':
       'Maschinell korrigierte Auswahl aus Mignes Patrologia Latina, 1.278 Werke',
   'Patrologia Latina (Migne), all volumes': 'Patrologia Latina (Migne), alle Bände',
-  'All 221 volumes of J.-P. Migne’s Patrologia Latina (1844–1864), from public-domain scans, one volume at a time':
-      'Alle 221 Bände von J.-P. Mignes Patrologia Latina (1844–1864) aus gemeinfreien Scans, Band für Band',
+  'All 221 volumes of J.-P. Migne’s Patrologia Latina (1844–1864), from public-domain scans, one volume at a time': 'Alle 221 Bände von J.-P. Mignes Patrologia Latina (1844–1864) aus gemeinfreien Scans, Band für Band',
   'Patrologia Graeca (Migne), all volumes': 'Patrologia Graeca (Migne), alle Bände',
   'Patrologia Graeca (Migne), single works': 'Patrologia Graeca (Migne), einzelne Werke',
-  'Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, cited by the columns of Migne':
-      'Werke der griechischen Väter und byzantinischer Autoren aus 102 Bänden und Teilbänden, griechisch, zitiert nach den Spalten von Migne',
-  'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text':
-      'Alle 161 Bände von J.-P. Mignes Patrologia Graeca (1857–1866) aus gemeinfreier OCR und clement315s griechischem Text (CC BY 4.0)',
+  'Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, cited by the columns of Migne': 'Werke der griechischen Väter und byzantinischer Autoren aus 102 Bänden und Teilbänden, griechisch, zitiert nach den Spalten von Migne',
+  'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text': 'Alle 161 Bände von J.-P. Mignes Patrologia Graeca (1857–1866) aus gemeinfreier OCR und clement315s griechischem Text (CC BY 4.0)',
   'Further editions': 'Weitere Ausgaben',
-  'Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae':
-      'Kommentare zu Aristoteles, Fragmente von Dichtern und Philosophen, Philon, Libanios, Katenen',
+  'Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae': 'Kommentare zu Aristoteles, Fragmente von Dichtern und Philosophen, Philon, Libanios, Katenen',
   'Fragments of the Greek historians': 'Fragmente der griechischen Historiker',
   'Karl Müller’s collection of lost historians, with his Latin translation':
       'Karl Müllers Sammlung verlorener Historiker mit seiner lateinischen Übersetzung',
@@ -179,56 +172,43 @@ const germanMessages = {
   'Sahidic and Bohairic texts with lemma, class and syntax of every word':
       'Sahidische und bohairische Texte mit Grundform, Wortart und Syntax jedes Wortes',
   'Bonaventure in four languages': 'Bonaventura in vier Sprachen',
-  'Bonaventure in Latin, French, German and English, from audited public-domain editions':
-      'Bonaventura auf Latein, Französisch, Deutsch und Englisch, aus geprüften gemeinfreien Ausgaben',
+  'Bonaventure in Latin, French, German and English, from audited public-domain editions': 'Bonaventura auf Latein, Französisch, Deutsch und Englisch, aus geprüften gemeinfreien Ausgaben',
   'Public-domain theology and classics': 'Gemeinfreie Theologie und Klassiker',
-  'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions':
-      'Thomas von Aquin, Boethius, Bernhard von Clairvaux, Thomas von Kempen, Julian von Norwich, Benedikt, Jacobus de Voragine und Nikolaus von Kues in geprüften gemeinfreien Ausgaben',
+  'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions': 'Thomas von Aquin, Boethius, Bernhard von Clairvaux, Thomas von Kempen, Julian von Norwich, Benedikt, Jacobus de Voragine und Nikolaus von Kues in geprüften gemeinfreien Ausgaben',
   'Augustine, after Migne': 'Augustinus nach Migne',
-  'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more':
-      'Werke Augustins auf Latein nach Buch, Kapitel und Absatz: Bekenntnisse, Gottesstaat, Über die Dreieinigkeit, Predigten zu den Psalmen und zu Johannes, Briefe und rund neunzig weitere',
+  'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more': 'Werke Augustins auf Latein nach Buch, Kapitel und Absatz: Bekenntnisse, Gottesstaat, Über die Dreieinigkeit, Predigten zu den Psalmen und zu Johannes, Briefe und rund neunzig weitere',
   'Latin church fathers, after Migne': 'Lateinische Kirchenväter nach Migne',
   'Works of eight writers in Latin: Ambrose, Jerome, Hilary, Leo, Gregory the Great and Bede on the Bible and in sermons and letters, Boethius on logic, music and arithmetic, Isidore of Seville with his Etymologies': 'Werke von acht Autoren auf Latein: Ambrosius, Hieronymus, Hilarius, Leo, Gregor der Große und Beda zur Bibel sowie in Predigten und Briefen, Boethius zu Logik, Musik und Arithmetik, Isidor von Sevilla mit seinen Etymologien',
   'Vetera Novis: scholastic texts': 'Vetera Novis: scholastische Texte',
-  'Complete works from Vetera Novis (veteranovis.org) with public-domain, CC0 or CC BY 4.0 sources: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and more':
-      'Vollständige Werke von Vetera Novis (veteranovis.org) mit gemeinfreien, CC0- oder CC-BY-4.0-Quellen: Cajetan, Salmanticenses, Johannes a S. Thoma, Billuart, Alanus ab Insulis, Thomas von Aquin, Bonaventura und weitere',
+  'Complete works from Vetera Novis (veteranovis.org) with public-domain, CC0 or CC BY 4.0 sources: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and more': 'Vollständige Werke von Vetera Novis (veteranovis.org) mit gemeinfreien, CC0- oder CC-BY-4.0-Quellen: Cajetan, Salmanticenses, Johannes a S. Thoma, Billuart, Alanus ab Insulis, Thomas von Aquin, Bonaventura und weitere',
   'Vetera Novis: share-alike works': 'Vetera Novis: Share-Alike-Werke',
-  'CC BY-SA 4.0 works from Vetera Novis, mostly Greek philosophical texts; downloadable only and omitted from store builds':
-      'CC-BY-SA-4.0-Werke von Vetera Novis, überwiegend griechische philosophische Texte; nur zum Herunterladen und nicht in Store-Ausgaben',
+  'CC BY-SA 4.0 works from Vetera Novis, mostly Greek philosophical texts; downloadable only and omitted from store builds': 'CC-BY-SA-4.0-Werke von Vetera Novis, überwiegend griechische philosophische Texte; nur zum Herunterladen und nicht in Store-Ausgaben',
   'SCTA: scholastic commentaries': 'SCTA: scholastische Kommentare',
-  'Latin scholastic commentaries, questions and treatises from the Scholastic Commentaries and Texts Archive (SCTA)':
-      'Lateinische scholastische Kommentare, Quästionen und Traktate aus dem Scholastic Commentaries and Texts Archive (SCTA)',
+  'Latin scholastic commentaries, questions and treatises from the Scholastic Commentaries and Texts Archive (SCTA)': 'Lateinische scholastische Kommentare, Quästionen und Traktate aus dem Scholastic Commentaries and Texts Archive (SCTA)',
 
   // New collections (catalog and unvocalized texts)
   'Edition Deutscher Idealismus': 'Edition Deutscher Idealismus',
-  'Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller in the Edition Deutscher Idealismus: 305 German TEI volumes':
-      'Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe und Schiller in der Edition Deutscher Idealismus: 305 deutsche TEI-Bände',
+  'Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller in the Edition Deutscher Idealismus: 305 German TEI volumes': 'Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe und Schiller in der Edition Deutscher Idealismus: 305 deutsche TEI-Bände',
   'Byzantine Greek New Testament (unaccented)':
       'Byzantinisches griechisches Neues Testament (ohne Akzente)',
-  'The Robinson–Pierpont Byzantine Textform in unaccented, unaspirated Greek: all 27 books':
-      'Der byzantinische Text der Robinson-Pierpont-Ausgabe in unakzentuiertem, unbehauchtem Griechisch: alle 27 Bücher',
+  'The Robinson–Pierpont Byzantine Textform in unaccented, unaspirated Greek: all 27 books': 'Der byzantinische Text der Robinson-Pierpont-Ausgabe in unakzentuiertem, unbehauchtem Griechisch: alle 27 Bücher',
   'Project Ben-Yehuda: unpointed Hebrew': 'Projekt Ben-Yehuda: unpunktiertes Hebräisch',
   '715 public-domain Hebrew works from Project Ben-Yehuda, unpointed and without niqqud':
       '715 gemeinfreie hebräische Werke aus dem Projekt Ben-Yehuda, unpunktiert und ohne Niqqud',
   'Unaccented Greek New Testament editions': 'Griechische Neutestament-Ausgaben ohne Akzente',
-  'Five public-domain Greek New Testament editions, unaccented: Westcott–Hort, Elzevir, Stephanus, Scrivener and Antoniades (27 books each)':
-      'Fünf gemeinfreie Ausgaben des griechischen Neuen Testaments ohne Akzente: Westcott–Hort, Elzevir, Stephanus, Scrivener und Antoniades (je 27 Bücher)',
+  'Five public-domain Greek New Testament editions, unaccented: Westcott–Hort, Elzevir, Stephanus, Scrivener and Antoniades (27 books each)': 'Fünf gemeinfreie Ausgaben des griechischen Neuen Testaments ohne Akzente: Westcott–Hort, Elzevir, Stephanus, Scrivener und Antoniades (je 27 Bücher)',
   'Tosefta (Lieberman Edition)': 'Tosefta (Lieberman-Ausgabe)',
   '33 tractates of the Tosefta in unpointed Hebrew, Lieberman edition, via Sefaria':
       '33 Traktate der Tosefta in unpunktiertem Hebräisch, Lieberman-Ausgabe, über Sefaria',
   'Sefaria: Halakhah and Jewish Thought': 'Sefaria: Halacha und jüdisches Denken',
-  'Ten public-domain unpointed Hebrew classics: Shulchan Arukh, Guide for the Perplexed, Eight Chapters, Akeidat Yitzchak, The Wars of the Lord, HaEmunot veHaDeot and Ohr Hashem':
-      'Zehn gemeinfreie unpunktierte hebräische Klassiker: Schulchan Aruch, Führer der Unschlüssigen, Acht Kapitel, Akeidat Jitzchak, Die Kriege des Herrn, HaEmunot veHaDeot und Ohr Haschem',
+  'Ten public-domain unpointed Hebrew classics: Shulchan Arukh, Guide for the Perplexed, Eight Chapters, Akeidat Yitzchak, The Wars of the Lord, HaEmunot veHaDeot and Ohr Hashem': 'Zehn gemeinfreie unpunktierte hebräische Klassiker: Schulchan Aruch, Führer der Unschlüssigen, Acht Kapitel, Akeidat Jitzchak, Die Kriege des Herrn, HaEmunot veHaDeot und Ohr Haschem',
   'Midrash (Sefaria)': 'Midrasch (Sefaria)',
-  'Twenty-one unpointed midrashim, from Bereshit Rabbah and Midrash Tanchuma to Pesikta Rabbati, via Sefaria':
-      'Einundzwanzig unpunktierte Midraschim, von Bereschit Rabba und Midrasch Tanchuma bis Pesikta Rabbati, über Sefaria',
+  'Twenty-one unpointed midrashim, from Bereshit Rabbah and Midrash Tanchuma to Pesikta Rabbati, via Sefaria': 'Einundzwanzig unpunktierte Midraschim, von Bereschit Rabba und Midrasch Tanchuma bis Pesikta Rabbati, über Sefaria',
   'Talmud: Minor Tractates': 'Talmud: Kleine Traktate',
-  'Thirteen minor tractates of the Babylonian Talmud in unpointed Hebrew and Aramaic, Vilna 1883 edition, via Sefaria':
-      'Dreizehn kleine Traktate des Babylonischen Talmuds in unpunktiertem Hebräisch und Aramäisch, Wilnaer Ausgabe von 1883, über Sefaria',
+  'Thirteen minor tractates of the Babylonian Talmud in unpointed Hebrew and Aramaic, Vilna 1883 edition, via Sefaria': 'Dreizehn kleine Traktate des Babylonischen Talmuds in unpunktiertem Hebräisch und Aramäisch, Wilnaer Ausgabe von 1883, über Sefaria',
   'Hadith: the nine books (unvocalized Arabic)':
       'Hadith: die neun Bücher (arabisch ohne Vokalzeichen)',
-  'The Six Books plus Muwatta Malik, Musnad Ahmad ibn Hanbal and Sunan al-Darimi in unvocalized Arabic, from Open-Hadith-Data':
-      'Die Sechs Bücher sowie Muwatta Malik, Musnad Ahmad ibn Hanbal und Sunan al-Darimi in arabischem Text ohne Vokalzeichen, aus Open-Hadith-Data',
+  'The Six Books plus Muwatta Malik, Musnad Ahmad ibn Hanbal and Sunan al-Darimi in unvocalized Arabic, from Open-Hadith-Data': 'Die Sechs Bücher sowie Muwatta Malik, Musnad Ahmad ibn Hanbal und Sunan al-Darimi in arabischem Text ohne Vokalzeichen, aus Open-Hadith-Data',
   // Searches
   'Unclosed or misplaced quotation mark in query':
       'Ein Anführungszeichen in der Suche ist nicht geschlossen oder steht falsch',
@@ -330,8 +310,7 @@ const germanMessages = {
   'Münster cannot be reached: {0}': 'Münster ist nicht zu erreichen: {0}',
   'Münster answered {0}': 'Münster hat mit {0} geantwortet',
   'The answer from Münster cannot be read': 'Die Antwort aus Münster lässt sich nicht lesen',
-  'Name a manuscript such as "01", "03" or "P66", and a verse or chapter of the New Testament':
-      'Nennen Sie eine Handschrift wie „01“, „03“ oder „P66“ und einen Vers oder ein Kapitel des Neuen Testaments',
+  'Name a manuscript such as "01", "03" or "P66", and a verse or chapter of the New Testament': 'Nennen Sie eine Handschrift wie „01“, „03“ oder „P66“ und einen Vers oder ein Kapitel des Neuen Testaments',
   '"{0}" and "{1}" have no passages in common': '„{0}“ und „{1}“ haben keine Stellen gemeinsam',
   'This version of the app cannot offer texts under {0}':
       'Diese Fassung der App darf keine Texte unter {0} anbieten',

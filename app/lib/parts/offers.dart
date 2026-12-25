@@ -400,9 +400,9 @@ class _AidTile extends StatelessWidget {
       AidKind.names when pack.layerNames.contains(nameLayer) => (
         tr('The names in this text are marked'),
         tr('Show'),
-        () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => NamesPage(pack: pack))),
+        () =>
+            Navigator.of(context)
+                .push(MaterialPageRoute<void>(builder: (_) => NamesPage(pack: pack))),
       ),
       AidKind.names => (
         tr('Find the names of persons, places and peoples'),

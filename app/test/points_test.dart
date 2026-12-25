@@ -238,6 +238,8 @@ void main() {
     expect(find.text(compose('كُتُبٌ')), findsOneWidget);
 
     // Hide case endings: كِتَابٌ (55 %) + كِتَابٍ (40 %) merge to 95 %, no longer doubtful.
+    await tester.tap(find.byTooltip('Options'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Case endings'));
     await tester.pumpAndSettle();
     expect(_styled(tester, find.byType(PassageText).first, grey.onSurfaceVariant), isEmpty);

@@ -399,9 +399,9 @@ void main() {
       importPlain('Fiat lux et facta est.', info('la', 'la', 'plain')),
     ]);
     await show(tester, shelf, desktop);
-    Navigator.of(
-      tester.element(find.byType(Scaffold).first),
-    ).push(MaterialPageRoute<void>(builder: (_) => const MeaningPage())).ignore();
+    Navigator.of(tester.element(find.byType(Scaffold).first))
+        .push(MaterialPageRoute<void>(builder: (_) => const MeaningPage()))
+        .ignore();
     await tester.pumpAndSettle();
     expect(find.text('Can be downloaded, 12 MB'), findsOneWidget);
     expect(find.text('For other texts and words of your own'), findsOneWidget);
@@ -414,9 +414,9 @@ void main() {
       importPlain('Es werde Licht.', info('la-de-machine', 'de', 'plain')),
     ]);
     await show(tester, shelf, desktop);
-    Navigator.of(
-      tester.element(find.byType(Scaffold).first),
-    ).push(MaterialPageRoute<void>(builder: (_) => const MeaningPage())).ignore();
+    Navigator.of(tester.element(find.byType(Scaffold).first))
+        .push(MaterialPageRoute<void>(builder: (_) => const MeaningPage()))
+        .ignore();
     await tester.pumpAndSettle();
     await tester.tap(find.text('Download the model').first);
     await tester.pumpAndSettle();

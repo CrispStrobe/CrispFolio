@@ -64,7 +64,7 @@ class _ViewBar extends StatelessWidget {
   Widget _dropdownChip(
     BuildContext context, {
     required IconData icon,
-    required String label,
+    required String? label,
     bool active = false,
     double maxWidth = 220,
   }) {
@@ -86,17 +86,19 @@ class _ViewBar extends StatelessWidget {
             size: 16,
             color: active ? colors.onSecondaryContainer : colors.onSurfaceVariant,
           ),
-          const SizedBox(width: 6),
-          Flexible(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.labelLarge?.copyWith(
-                color: active ? colors.onSecondaryContainer : colors.onSurface,
+          if (label != null) ...[
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: active ? colors.onSecondaryContainer : colors.onSurface,
+                ),
               ),
             ),
-          ),
+          ],
           const SizedBox(width: 2),
           Icon(
             Icons.arrow_drop_down,
@@ -183,6 +185,12 @@ class _ViewBar extends StatelessWidget {
         ? nameOf(activeCompared.single.info)
         : '${activeCompared.first.info.shownTitle} +${activeCompared.length - 1}';
 
+    // On a phone the three buttons share the width, so that none is off the screen:
+    // the last one shows only its symbol, the first two shorten their names.
+    final width = MediaQuery.sizeOf(context).width;
+    final narrow = width < 600;
+    final share = narrow ? (width - 24 - 16 - 64) / 2 : double.infinity;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
@@ -210,7 +218,7 @@ class _ViewBar extends StatelessWidget {
                 context,
                 icon: _viewIcon(view),
                 label: _viewLabel(view),
-                maxWidth: 165,
+                maxWidth: math.min(165, share),
               ),
             ),
             const SizedBox(width: 8),
@@ -287,7 +295,7 @@ class _ViewBar extends StatelessWidget {
                 icon: isBible ? Icons.compare_arrows : Icons.translate,
                 label: compareLabel,
                 active: activeCompared.isNotEmpty,
-                maxWidth: 230,
+                maxWidth: math.min(230, share),
               ),
             ),
 
@@ -385,7 +393,7 @@ class _ViewBar extends StatelessWidget {
                 child: _dropdownChip(
                   context,
                   icon: Icons.tune,
-                  label: tr('Display'),
+                  label: narrow ? null : tr('Display'),
                   maxWidth: 130,
                 ),
               ),
@@ -410,8 +418,6 @@ class _ViewBar extends StatelessWidget {
   }
 }
 
-const _machine = '\x00machine';
-const _more = '\x00more';
 const _installPrefix = '\x00install:';
 
 /// Compact 1-line header above synchronized side-by-side columns (e.g.

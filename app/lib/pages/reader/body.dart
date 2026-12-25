@@ -571,9 +571,9 @@ class _ReaderState extends State<_Reader> {
               onForward: controller.canGoForward ? _goForward : null,
               onWarn: _warn,
               onAids: _wide && detail == null ? null : _showAids,
-              onStatistics: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
+              onStatistics: () =>
+                  Navigator.of(context)
+                      .push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
               onCitations: hasCitationPeers(shelf, _info)
                   ? () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
@@ -672,9 +672,8 @@ class _ReaderState extends State<_Reader> {
               Expanded(
                 child: Text(
                   tr('Select a word or reference'),
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
               ),
               IconButton(
