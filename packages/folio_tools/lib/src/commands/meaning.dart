@@ -286,13 +286,43 @@ Future<Json> _meanings(Library library, Json a) async {
   };
 }
 
+Iterable<String> _parallelCredits(Json result) sync* {
+  final places = _list(result, 'places');
+  if (places.isEmpty) return;
+  final seen = <String>{};
+  final source = result['source'] as Json;
+  for (final s in [source, for (final p in places) p['other_source'] as Json]) {
+    if (!seen.add(s['id'] as String)) continue;
+    final edition = s['edition'] ?? s['title'];
+    yield '${s['id']} · $edition [${s['licence']}] ${s['attribution']}';
+  }
+}
+
+String _showParallel(Json p) {
+  final pairs = [
+    for (final m in _list(p, 'matches'))
+      '${m['word']} ↔ ${m['other_word']} (${m['basis']} ${m['key']})',
+  ];
+  String range(String prefix) {
+    final start = p['${prefix}ref'], end = p['${prefix}end_ref'];
+    return start == end ? '$start' : '$start–$end';
+  }
+
+  return '${range('')}  ${p['text']}\n'
+      '  = ${p['in']} ${range('other_')}  ${p['other_text']}\n'
+      '    ${p['score']}: ${pairs.join(' · ')}\n';
+}
+
 Future<Json> _parallels(Library library, Json a) async {
   final pack = await library.open(a['text'] as String), limit = a['limit'] as int;
   final ref = a['ref'] as String?;
   final passages = ref == null ? null : _find(pack, ref);
+  final mode = ParallelMode.values.where((m) => m.name == a['mode']).firstOrNull;
+  if (mode == null) throw UserError('Choose auto, exact, spelling or lemma');
   final found = await similarPlaces(
     library,
     pack,
+    mode: mode,
     from: passages == null ? null : pack.start(passages.first),
     to: passages == null ? null : pack.end(passages.last),
     texts: (a['with'] as String?)?.split(',').map((t) => t.trim()).toList(),
@@ -305,10 +335,24 @@ Future<Json> _parallels(Library library, Json a) async {
         {
           'ref': pack.refs[pack.passageOf(p.start)],
           'text': text(pack, p.start, p.end),
+          'end_ref': pack.refs[pack.passageOf(p.end - 1)],
           'in': other.info.id,
+          'other_source': _source(other.info),
+          'other_end_ref': other.refs[other.passageOf(p.otherEnd - 1)],
           'other_ref': other.refs[other.passageOf(p.otherStart)],
           'other_text': text(other, p.otherStart, p.otherEnd),
           'shared': [for (final t in p.shared) pack.layer('text')!.value(t)],
+          'matches': [
+            for (final m in parallelMatches(pack, other, p, mode: mode))
+              {
+                'token': m.token,
+                'other_token': m.otherToken,
+                'word': pack.layer('text')!.value(m.token),
+                'other_word': other.layer('text')!.value(m.otherToken),
+                'basis': m.basis,
+                'key': m.key,
+              },
+          ],
           'score': p.score.round(),
         },
     ],

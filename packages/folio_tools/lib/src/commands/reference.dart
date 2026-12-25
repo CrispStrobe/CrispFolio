@@ -96,6 +96,7 @@ Future<Json> _define(Library library, Json a) async {
         'headword': pack.layer('lemma')!.value(pack.start(p)),
         'gloss': ?_firstMeanings(pack, p),
         'text': pack.text(pack.start(p) + 1, pack.end(p)),
+        if (a['places'] == 'yes') 'places': _placesOf(pack, p),
         'licence': info.licence.id,
         'attribution': info.attribution,
       });
@@ -108,6 +109,22 @@ Future<Json> _define(Library library, Json a) async {
 String? _firstMeanings(Pack pack, int article) {
   final gloss = pack.layer('gloss')?.value(pack.start(article)) ?? '';
   return gloss.isEmpty ? null : gloss;
+}
+
+/// The places that an article cites, with where they stand in its text. Its
+/// headword is not part of that.
+List<Json> _placesOf(Pack pack, int article) {
+  final layer = pack.layer(placesLayer), out = <Json>[];
+  if (layer == null) return out;
+  final text = pack.layer('text')!, after = pack.layer('after')!;
+  var at = 0;
+  for (var t = pack.start(article) + 1; t < pack.end(article); t++) {
+    for (final p in readPlaces(layer.value(t))) {
+      out.add({'start': at + p.start, 'end': at + p.end, 'work': p.work, 'ref': p.ref});
+    }
+    at += text.value(t).length + after.value(t).length;
+  }
+  return out;
 }
 
 /// How the reference in the arguments [a] counts its verses.

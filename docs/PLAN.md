@@ -114,3 +114,23 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     to `cstr/crispfolio-sources` beside his other thirty works. In volume 2-1 two pages were scanned twice
     (Meno 97e–99e): leave one out.
 24. **Aristotle in Greek, English and German**: the `aristotle` collection mirrors 47 Greek works from The Aristotle Reader (CC0), English facing translations for all 47 works (public domain, Perseus CC BY-SA 4.0, or the Reader's column-aligned public-domain secondaries Owen and Wallace), and three German Project Gutenberg translations (Rolfes, Gudemann), aligned per Bekker column with line-milestone annotations. Still open: more German translations (IA OCR and further PD editions), paragraph-level English/German projections inside columns, and citations for the remaining minor works.
+25. **Classical reading tools** from the [Didaskalia directory](https://didaskalia.app/tools/).
+    Use these as design references. Keep processing local and check code, data and model
+    licences independently before importing anything.
+    - **DID-01 · Tesserae / Diogenes**. Benchmark precision at ten for automatic,
+      exact, spelling and lemma searches on annotated NT/LXX quotations and Latin prose
+      with unrelated passages as controls.
+      Keep possible echoes distinct from verified citations.
+    - **DID-02 · Logeion / Alpheios**. From a selected word show alternative parses, entries
+      from installed dictionaries side by side, frequency in this work and in the collection,
+      and typical neighbours with clickable examples. Test ambiguous Greek forms and missing
+      lemma layers. Reuse the lexicon and phrase statistics. Link parser work to item 21.
+    - **DID-03 · Sefaria / Scaife / Perseus**. Open a cited range alongside commentary and
+      translations. Round-trip edition, start and end through a shareable link. Exercise
+      Hebrew RTL, mismatched verse numbering and missing editions without silent substitution.
+    - **DID-04 · Papyri.info**. Round-trip an openly licensed EpiDoc fixture through TEI
+      import and export. Preserve line numbers, gaps, uncertain letters and supplied text.
+      Let readers switch diplomatic and normalised views without losing the source.
+    - **DID-05 · Hypotactic / Pede Certo / Hexameter.co**. Start with a manually annotated
+      Latin hexameter. Show quantities, elision, feet and unresolved scans as a separate
+      layer. Evaluate Greek separately before adding automatic suggestions.

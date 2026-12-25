@@ -4,6 +4,21 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Places in dictionaries open the text**: a tap on `Il. 1.1` in the complete Liddell-Scott-Jones or in Lewis
+  and Short shows the line and a translation from the library, or offers the text for download. Of 700,000
+  citations with an address in the files of Perseus, 9 of 10 belong to works that the collections have. The
+  packs keep them in the layer `places`; `folio define --places yes` lists them. Dictionaries count differently
+  from texts in places (Cicero, Pliny, Plautus, songs in tragedies, single numbers after a full citation), which
+  `PerseusPlaces` and `findCitedPlace` settle. Tried on 24 works: 97 to 100 % of the places are found where
+  the edition is complete and has the numbers by which it is cited. Details in [DESIGN](DESIGN.md).
+- **Inspect parallel passages (DID-01)**. Tap a match in either excerpt to highlight
+  its partner. Both headings open the respective editions. The app, CLI and MCP share
+  automatic, exact token, normalised spelling and strict lemma modes. Strict lemma
+  matching skips texts without lemma layers and individual words without a lemma.
+- **Parallel passages (DID-01)**. The command line now shows paired words and reference
+  ranges. Structured results include both source records, token positions and the spelling
+  key used for each form or lemma. Repeated keys pair in reading order. Ranking is unchanged.
+
 - **Aristotle in Greek, English and German**: added the `aristotle` collection and
   `mirror_aristotle.py`: 47 works (including Porphyry's *Isagoge*) from The Aristotle Reader's
   CC0 line corpus; English facing translations for all 47 works (Reader primaries where
