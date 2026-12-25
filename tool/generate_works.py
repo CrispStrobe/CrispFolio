@@ -900,6 +900,7 @@ PLATO_SHELF_OF = {wid: shelf for shelf, ids in PLATO_SHELVES.items() for wid in 
 
 def plato():
     data = json.loads(read(HERE + '/tool/plato_works.json'))
+    german = {w['tlg']: w for w in json.loads(read(HERE + '/tool/schleiermacher_works.json'))['works']}
     for w in data['works']:
         tlg = w['tlg'].split('-')[-1]
         base = f'tlg0059.tlg{tlg}.plato'
@@ -914,6 +915,13 @@ def plato():
             yield row(f"{base}-{vid}", v['language'], v['bytes'], w['author'], w['title'],
                       v.get('edition') or '', v['file'], v['licence'], v['credit'],
                       group=shelf, description=note)
+        if v := german.get(tlg):
+            yield row(f'tlg0059.tlg{tlg}.schleiermacher-deu', 'de', v['bytes'], w['author'], v['title'],
+                      f"Platons Werke, {v['part']}. Friedrich Schleiermacher (Berlin, {v['year']})",
+                      f"pack:{v['scan']}", 'LicenseRef-Public-Domain',
+                      'Friedrich Schleiermacher (1768–1834), Platons Werke, public domain; text recognition: '
+                      f"Internet Archive, https://archive.org/details/{v['scan']}; divided by CrispFolio",
+                      group=shelf, description=f"{note} {v.get('note', '')}".strip())
 
 
 def philosophy_translations():

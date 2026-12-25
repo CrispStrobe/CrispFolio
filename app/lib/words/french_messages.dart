@@ -412,7 +412,7 @@ const frenchMessages = {
 
   // Plato collection
   'Plato: complete works': 'Platon : œuvres complètes',
-  'The 36 works of the Thrasyllan Plato in Burnet’s Greek, with English Loeb translations and Jowett’s alternate version for twelve works, cited by Stephanus section': 'Les 36 œuvres du canon thrasylléen de Platon en grec de Burnet, avec les traductions anglaises Loeb et la version parallèle de Jowett pour douze œuvres, citées par section de Stephanus',
+  'The 36 works of the Thrasyllan Plato in Burnet’s Greek, with English Loeb translations and Jowett’s alternate version for twelve works, and in German by Schleiermacher for thirty, cited by Stephanus section': 'Les 36 œuvres du canon thrasylléen de Platon en grec de Burnet, avec les traductions anglaises Loeb, la version parallèle de Jowett pour douze œuvres et la traduction allemande de Schleiermacher pour trente, citées par section de Stephanus',
   'Plato text is not a list': 'Le texte de Platon n’est pas une liste',
   'Plato row is not an object': 'La ligne de Platon n’est pas un objet',
   'Plato row needs ref and text': 'La ligne de Platon a besoin d’une référence et d’un texte',
