@@ -8,6 +8,7 @@ import 'conllu.dart';
 import 'diorisis.dart';
 import 'epidoc.dart';
 import 'fragments.dart';
+import 'greek_edition.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
 import 'ocr.dart';
@@ -181,6 +182,23 @@ Future<ImportResult> _idealismEdition(PackInfo info, Work work, Loader fetch) as
   ),
   info,
   cited: true,
+);
+
+Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async =>
+    importGreekEdition(
+      await fetch(
+        Uri.parse(
+          'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
+        ),
+      ),
+      info,
+    );
+
+Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async => importSefaria(
+  await fetch(
+    Uri.parse('https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}'),
+  ),
+  info,
 );
 
 Future<ImportResult> _byztxt(PackInfo info, Work work, Loader fetch) async => importTei(
@@ -746,6 +764,56 @@ final List<Collection> collections = [
       'No niqqud is present: read with the auto-diacritic font or add marks later.',
     ],
     build: _benYehuda,
+  ),
+  Collection(
+    id: 'greek-nt-editions',
+    title: 'Unaccented Greek New Testament editions',
+    about:
+        'Five public-domain Greek New Testament editions, unaccented: Westcott–Hort, Elzevir, '
+        'Stephanus, Scrivener and Antoniades (27 books each)',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Maurice A. Robinson transcriptions of Westcott–Hort, Elzevir, Stephanus, Scrivener '
+        'and Antoniades New Testament editions; public domain; https://github.com/byztxt',
+    source: 'https://github.com/byztxt',
+    notes: const [
+      'Converted from the public-domain byztxt textonly Beta Code files to Unicode Greek; no accents were added.',
+      'Antoniades retains its printed punctuation and bracketed readings; the other editions are unpunctuated.',
+      'These are text-only transcriptions; the Byzantine RP2018-2023 edition is in its own collection.',
+    ],
+    build: _greekEdition,
+  ),
+  Collection(
+    id: 'tosefta',
+    title: 'Tosefta (Lieberman Edition)',
+    about: '33 tractates of the Tosefta in unpointed Hebrew, Lieberman edition, via Sefaria',
+    licence: 'CC-BY-4.0',
+    credit:
+        'Saul Lieberman (ed.), The Tosefta according to Codex Vienna, Third Augmented Edition, '
+        'JTS 2001; via Sefaria, CC BY 4.0, https://www.sefaria.org',
+    source: 'https://www.sefaria.org',
+    notes: const [
+      'Unpointed Hebrew; Lieberman edition main text as exported by Sefaria.',
+      'CC BY 4.0: attribution to Saul Lieberman, JTS and Sefaria is required.',
+    ],
+    build: _sefariaWork,
+  ),
+  Collection(
+    id: 'sefaria-classics',
+    title: 'Sefaria: Halakhah and Jewish Thought',
+    about:
+        'Ten public-domain unpointed Hebrew classics: Shulchan Arukh, Guide for the Perplexed, '
+        'Eight Chapters, Akeidat Yitzchak, The Wars of the Lord, HaEmunot veHaDeot and Ohr Hashem',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Joseph Karo, Moses Maimonides (tr. Samuel ibn Tibbon), Isaac Arama, Levi ben Gerson, '
+        'Saadia Gaon and Hasdai Crescas; via Sefaria, public domain, https://www.sefaria.org',
+    source: 'https://www.sefaria.org',
+    notes: const [
+      'Unpointed Hebrew editions mirrored from Sefaria-Export; source editions and credits are in each work.',
+      'The Guide for the Perplexed is Samuel ibn Tibbon’s Hebrew translation; Eight Chapters is the Wikisource transcription.',
+    ],
+    build: _sefariaWork,
   ),
   Collection(
     id: 'scta',

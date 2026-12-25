@@ -272,4 +272,52 @@ void main() {
     expect(refsOf(pack), ['1', '2']);
     expect(pack.passageText(0), 'שלום עולם');
   });
+  test('additional Greek NT editions and Sefaria Hebrew collections', () async {
+    final greek = await worksOf(named('greek-nt-editions'));
+    expect(greek, hasLength(135));
+    expect(greek.every((w) => w.language == 'grc'), isTrue);
+    expect(greek.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    expect(greek.any((w) => w.id == 'greek-nt-editions.westcott-hort.matthew'), isTrue);
+    expect(named('greek-nt-editions').entry(greek.first).info().licence.storeSafe, isTrue);
+    final ge = importGreekEdition(
+      '1:1 [ΤΟ ΚΑΤΑ ΜΑΤΘΑΙΟΝ]\n\n βιβλος γενεσεως\n ιησου χριστου\n1:2 [ο ιησους] αβρααμ\n',
+      PackInfo(
+        id: 'gnt-test',
+        title: 'Test',
+        language: 'grc',
+        licence: Licence.parse('LicenseRef-Public-Domain'),
+        attribution: 'Test',
+        source: 'Test',
+      ),
+    );
+    final gp = Pack.open(ge.pack.build());
+    expect(refsOf(gp), ['1.1', '1.2']);
+    expect(gp.passageText(0), 'βιβλος γενεσεως ιησου χριστου');
+    expect(gp.passageText(1), '[ο ιησους] αβρααμ');
+
+    final tosefta = await worksOf(named('tosefta'));
+    expect(tosefta, hasLength(33));
+    expect(tosefta.every((w) => w.language == 'he'), isTrue);
+    expect(tosefta.every((w) => w.licence == 'CC-BY-4.0'), isTrue);
+    expect(named('tosefta').entry(tosefta.first).info().licence.storeSafe, isTrue);
+    final classics = await worksOf(named('sefaria-classics'));
+    expect(classics, hasLength(10));
+    expect(classics.every((w) => w.language == 'he'), isTrue);
+    expect(classics.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    expect(named('sefaria-classics').entry(classics.first).info().licence.storeSafe, isTrue);
+    final dict = importSefaria(
+      '{"text":{"Introduction":["פתיחה"],"Chapter":["דבר"]}}',
+      PackInfo(
+        id: 'sef-test',
+        title: 'Test',
+        language: 'he',
+        licence: Licence.parse('LicenseRef-Public-Domain'),
+        attribution: 'Test',
+        source: 'Test',
+      ),
+    );
+    final dp = Pack.open(dict.pack.build());
+    expect(refsOf(dp), ['Introduction.1', 'Chapter.1']);
+    expect(dp.passageText(0), 'פתיחה');
+  });
 }

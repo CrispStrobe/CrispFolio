@@ -11,6 +11,7 @@ import 'edcs.g.dart' deferred as edcs;
 import 'editions.g.dart' deferred as editions;
 import 'first1k.g.dart' deferred as first1k;
 import 'glaux.g.dart' deferred as glaux;
+import 'greek_nt_editions.g.dart' deferred as greek_nt_editions;
 import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
@@ -25,7 +26,9 @@ import 'perseus_latin.g.dart' deferred as perseus_latin;
 import 'public_domain.g.dart' deferred as public_domain;
 import 'scta.g.dart' deferred as scta;
 import 'sefaria.g.dart' deferred as sefaria;
+import 'sefaria_classics.g.dart' deferred as sefaria_classics;
 import 'syriac.g.dart' deferred as syriac;
+import 'tosefta.g.dart' deferred as tosefta;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
 
@@ -77,6 +80,15 @@ Future<String> rowsOf(String collection) async {
     case 'ben-yehuda':
       await ben_yehuda.loadLibrary();
       return ben_yehuda.rows;
+    case 'greek-nt-editions':
+      await greek_nt_editions.loadLibrary();
+      return greek_nt_editions.rows;
+    case 'tosefta':
+      await tosefta.loadLibrary();
+      return tosefta.rows;
+    case 'sefaria-classics':
+      await sefaria_classics.loadLibrary();
+      return sefaria_classics.rows;
     case 'editions':
       await editions.loadLibrary();
       return editions.rows;

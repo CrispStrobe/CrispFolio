@@ -70,6 +70,9 @@ are listed in `tool/works_without_text.txt` and left out.
 | `idealism-edition` | Edition Deutscher Idealismus, ten author sites (`idealismedition.com`), mirrored TEI from `cstr/crispfolio-sources/authors` | 305 volumes | CC BY 4.0 (transcription/markup/TEI); public-domain texts | Fichte (11), Schelling (14), Hegel (16), Jacobi (8), Reinhold (6), Maimon (7), Schulze (3), Herder (32), Goethe (143), Schiller (65). 305 DTABf TEI files, 306 MB; all downloadable individually from the edition sites. Attribution: Giuliano Infantino, respective edition and version, CC BY 4.0. Tools data not mirrored |
 | `byzantine-nt` | [`byztxt/byzantine-majority-text`](https://github.com/byztxt/byzantine-majority-text) at commit `ec71074459e13b7ef9c3831fcc804d5e364f2dfc`, `editions/rp2018-2023/tei/unaccented/` | 27 books | Public domain / CC0 1.0 | Robinson–Pierpont *The New Testament in the Original Greek: Byzantine Textform* (RP2018 with 2023 adjustments), unaccented and unaspirated Greek TEI; 3.7 MB. Mirrored under `authors/new-testament/works/<book>/byztxt-rp2018-2023/grc-unaccented-tei.xml`; snapshot `tool/byztxt_works.json`; mirror script `tool/mirror_byztxt.py` |
 | `ben-yehuda` | Project Ben-Yehuda `public_domain_dump` at commit `5e4277fead7b565f32cc4b352abd3565023a77d8`, with HeOCR/htext per-entry rights index at `dfd22d675b41a2f69730606c99980ed32d5d830b` | 715 works | Public domain | Unpointed (`txt_stripped`) Hebrew works public domain in Israel and the US: every author/translator has a recorded death year ≤1955, every source edition is dated 1856–1930, and PBY's dump licence is public domain. Mirrored under `authors/<author>/works/<pby-id>/project-ben-yehuda/he-plain.txt`; snapshot `tool/ben_yehuda_works.json`; mirror script `tool/mirror_ben_yehuda.py`. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
+| `greek-nt-editions` | [`byztxt`](https://github.com/byztxt): `greektext-westcott-hort`, `greektext-elzevir`, `greektext-stephens`, `greektext-scrivener`, `greektext-antoniades` at the commits in `tool/greek_editions_works.json` | 135 books (27 × 5) | Public domain | Five additional unaccented New Testament editions: Westcott–Hort (1881), Elzevir (1633), Stephanus (1550), Scrivener (1894), Antoniades (1904/1912). Textonly Beta Code converted to Unicode Greek; 8.3 MB; mirrored under `authors/new-testament/works/<book>/byztxt-<edition>/grc-unaccented-text.txt`; snapshot `tool/greek_editions_works.json`; mirror script `tool/mirror_greek_editions.py` |
+| `tosefta` | Sefaria, Lieberman Edition (JTS 2001), via `Sefaria-Export` (pinned in `tool/sefaria_hebrew_works.json`) | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text of the Tosefta from the Lieberman edition; mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`; mirror script `tool/mirror_sefaria_hebrew.py`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
+| `sefaria-classics` | Sefaria-Export (public-domain editions), per-version registry in `tool/sefaria_hebrew_works.json` | 10 works | Public domain | Unpointed Hebrew: Shulchan Arukh (Orach Chayim, Yoreh De'ah, Even HaEzer, Choshen Mishpat; Lemberg 1886–1898), Guide for the Perplexed (tr. Samuel ibn Tibbon), Eight Chapters, Akeidat Yitzchak (1849), The Wars of the Lord (1866), HaEmunot veHaDeot (1864), Ohr Hashem (1859); 26 MB; mirrored under `authors/<author>/works/<work>/<source>/he-json.json`. Seven files differed in SHA-256 from HeOCR's older registry (Sefaria regenerated the GCS/API JSON); the JSON licence fields were checked before writing |
 
 ## Word-aligned translations
 
@@ -147,14 +150,19 @@ benchmark and Lector/Interpres models, not a full Vetera Novis corpus dataset.
 
 ### Unvocalized Greek and Hebrew
 
-For testing live auto-diacritics, two unvocalized collections were added on 2026-12-25:
+For live auto-diacritics, unvocalized collections were added on 2026-12-25:
 `byzantine-nt` (27 unaccented, unaspirated Robinson–Pierpont Byzantine Greek NT books, CC0
-1.0/public domain, 3.7 MB) and `ben-yehuda` (715 unpointed Project Ben-Yehuda public-domain
-Hebrew works, 22.8 MB). Both are mirrored in `cstr/crispfolio-sources` under the catalog
-hierarchy and are store-safe. The PBY selection was audited per work from the HeOCR/htext
-rights index and its creator death-year table; see `tool/ben_yehuda_works.json` and
-`tool/byztxt_works.json`. Tests of the crisp-diacritics fonts on these corpora and the
-problems found are recorded in `CrispStrobe/crisp-diacritics/PLAN.md`.
+1.0/public domain, 3.7 MB), `greek-nt-editions` (135 books across five more unaccented Greek NT
+editions, public domain, 8.3 MB), `ben-yehuda` (715 unpointed Project Ben-Yehuda public-domain
+Hebrew works, 22.8 MB), `tosefta` (33 unpointed Tosefta tractates, Lieberman edition, CC BY 4.0,
+5.5 MB), and `sefaria-classics` (10 unpointed public-domain Hebrew works, 26.0 MB). All are
+mirrored in `cstr/crispfolio-sources` under the catalog hierarchy and are store-safe. The PBY
+selection was audited per work from the HeOCR/htext rights index and its creator death-year
+table; Sefaria works use its per-version registry and each JSON file's own `license` field.
+Snapshots: `tool/byztxt_works.json`, `tool/greek_editions_works.json`,
+`tool/ben_yehuda_works.json`, `tool/sefaria_hebrew_works.json`. Tests of the crisp-diacritics
+fonts on the first two corpora and the problems found are recorded in
+`CrispStrobe/crisp-diacritics/PLAN.md`.
 
 ### Catalog layout
 

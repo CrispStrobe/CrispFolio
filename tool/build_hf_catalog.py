@@ -322,6 +322,71 @@ def main() -> int:
             "source_url": source_url,
         })
 
+    # 6. Additional unaccented Greek NT editions (byztxt textonly, converted to Unicode).
+    ged = json.load(open(os.path.join(ROOT, "tool", "greek_editions_works.json"), encoding="utf-8"))
+    for w in ged["works"]:
+        aid, wid, sid, vid = w["author_id"], w["work_id"], w["source_id"], w["variant_id"]
+        path = w["file"]
+        size, sha = c.file_info(path)
+        ed = ged["editions"][w["edition_id"]]
+        c.add_author(aid, w["author"])
+        c.add_work(aid, wid, w["title"])
+        c.add_source(aid, wid, sid, {
+            "title": ed["title"],
+            "edition": ed["edition"],
+            "publisher": ed.get("repo"),
+            "year": ed.get("year"),
+            "editor": "Maurice A. Robinson (transcription)",
+            "licence": w["licence"],
+            "credit": w["credit"],
+            "url": w["source_url"],
+            "notes": "Unaccented, unaspirated Greek; converted from the repository's Beta Code textonly file.",
+            "source_path": w["source_path"],
+            "source_commit": w["source_commit"],
+            "source_beta_sha256": w.get("source_beta_sha256"),
+            "quality": "plain-transcription",
+        })
+        c.add_variant(aid, wid, sid, vid, {
+            "path": path, "language": w["language"], "format": "txt",
+            "licence": w["licence"], "credit": w["credit"],
+            "bytes": size, "sha256": sha, "quality": "plain-transcription",
+            "notes": "Unaccented Greek text converted from Beta Code (byztxt textonly); no accents added.",
+            "source_url": w["source_url"],
+            "source_beta_sha256": w.get("source_beta_sha256"),
+        })
+
+    # 7. Selected Sefaria Hebrew works (Tosefta CC BY; public-domain classics).
+    sef = json.load(open(os.path.join(ROOT, "tool", "sefaria_hebrew_works.json"), encoding="utf-8"))
+    for w in sef["works"]:
+        aid, wid, sid, vid = w["author_id"], w["work_id"], w["source_id"], w["variant_id"]
+        path = w["file"]
+        size, sha = c.file_info(path)
+        c.add_author(aid, w["author"])
+        c.add_work(aid, wid, w["title"])
+        c.add_source(aid, wid, sid, {
+            "title": w["source_title"],
+            "edition": w["edition_title"],
+            "publisher": w.get("publisher"),
+            "year": w.get("year"),
+            "editor": w.get("editor"),
+            "licence": w["licence"],
+            "credit": w["credit"],
+            "url": w["source_url"],
+            "notes": w.get("notes", ""),
+            "quality": "transcription",
+            "sefaria_export_commit": sef.get("sefaria_export_commit"),
+            "source_file": w.get("source_file"),
+            "rights": w.get("rights", {}),
+            "registry_sha256_matches": w.get("registry_sha256_matches"),
+        })
+        c.add_variant(aid, wid, sid, vid, {
+            "path": path, "language": w["language"], "format": "json",
+            "licence": w["licence"], "credit": w["credit"],
+            "bytes": size, "sha256": sha, "quality": "transcription",
+            "notes": w.get("notes", ""),
+            "source_url": w["source_url"],
+        })
+
     c.write()
 
     # Snapshot copies for auditability.
@@ -333,6 +398,8 @@ def main() -> int:
         (os.path.join(ROOT, "tool", "idealism_works.json"), "idealism_works.json"),
         (os.path.join(ROOT, "tool", "byztxt_works.json"), "byztxt_works.json"),
         (os.path.join(ROOT, "tool", "ben_yehuda_works.json"), "ben_yehuda_works.json"),
+        (os.path.join(ROOT, "tool", "greek_editions_works.json"), "greek_editions_works.json"),
+        (os.path.join(ROOT, "tool", "sefaria_hebrew_works.json"), "sefaria_hebrew_works.json"),
     ):
         shutil.copyfile(src, os.path.join(audit, name))
 
@@ -414,6 +481,15 @@ tables under `catalog/` are the same data split by level.
   `audit/ben_yehuda_works.json`: public domain in Israel and the US (all
   authors/translators died by 1955; source editions 1856–1930). Credit:
   Project Ben-Yehuda volunteers, https://benyehuda.org.
+- **Additional unaccented Greek NT editions:** {len(ged['works'])} books across
+  five public-domain byztxt editions (Westcott–Hort, Elzevir, Stephanus,
+  Scrivener, Antoniades), converted from Beta Code to Unicode; snapshot
+  `audit/greek_editions_works.json`.
+- **Sefaria Hebrew works:** {len(sef['works'])} unpointed Hebrew works: 33
+  Tosefta tractates (Lieberman edition, CC BY 4.0) and 10 public-domain
+  classics (Shulchan Arukh, Guide for the Perplexed, Eight Chapters, Akeidat
+  Yitzchak, The Wars of the Lord, HaEmunot veHaDeot, Ohr Hashem); snapshot
+  `audit/sefaria_hebrew_works.json`.
 
 Total: **{len(c.variants)} files**, **{total_bytes / 1e6:.1f} MB**.
 

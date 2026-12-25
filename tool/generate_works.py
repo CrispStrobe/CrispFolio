@@ -718,6 +718,26 @@ def ben_yehuda():
                   'LicenseRef-Public-Domain', data.get('credit') or 'Project Ben-Yehuda volunteers')
 
 
+def greek_nt_editions():
+    data = json.loads(read(HERE + '/tool/greek_editions_works.json'))
+    editions = data['editions']
+    for w in data['works']:
+        ed = editions[w['edition_id']]
+        yield row('greek-nt-editions.' + w['edition_id'] + '.' + w['work_id'], 'grc', w['bytes'],
+                  w['author'], f"{w['title']} ({ed['title']})", ed['edition'], w['file'],
+                  w['licence'], w['credit'])
+
+
+def sefaria_hebrew(collection):
+    data = json.loads(read(HERE + '/tool/sefaria_hebrew_works.json'))
+    for w in data['works']:
+        if w['collection'] != collection:
+            continue
+        edition = ' · '.join(x for x in (w.get('source_title'), w.get('edition_title')) if x)
+        yield row(collection + '.' + w['work_id'], w['language'], w['bytes'], w['author'],
+                  w['title'], edition, w['file'], w['licence'], w['credit'])
+
+
 COLLECTIONS = {
     'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
     'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
@@ -735,6 +755,9 @@ COLLECTIONS = {
     'idealism-edition': idealism_edition,
     'byzantine-nt': byztxt,
     'ben-yehuda': ben_yehuda,
+    'greek-nt-editions': greek_nt_editions,
+    'tosefta': lambda: sefaria_hebrew('tosefta'),
+    'sefaria-classics': lambda: sefaria_hebrew('sefaria-classics'),
     'editions': editions,
     'dfhg': dfhg,
     'lacus-curtius': lacus,
