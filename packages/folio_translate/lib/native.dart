@@ -981,12 +981,14 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
                 )
               >('qwen35_ocr_recognize_raw');
           if (code.providesSymbol('qwen35_ocr_lector_size')) {
-            lectorSize = code.lookupFunction<Int Function(Pointer<Void>), int Function(Pointer<Void>)>(
-              'qwen35_ocr_lector_size',
-            );
-            lastStop = code.lookupFunction<Int Function(Pointer<Void>), int Function(Pointer<Void>)>(
-              'qwen35_ocr_last_stop',
-            );
+            lectorSize = code
+                .lookupFunction<Int Function(Pointer<Void>), int Function(Pointer<Void>)>(
+                  'qwen35_ocr_lector_size',
+                );
+            lastStop = code
+                .lookupFunction<Int Function(Pointer<Void>), int Function(Pointer<Void>)>(
+                  'qwen35_ocr_last_stop',
+                );
           }
           final recMeanConf = code
               .lookupFunction<Float Function(Pointer<Void>), double Function(Pointer<Void>)>(
@@ -1231,10 +1233,12 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
       if (Platform.environment['CRISPEMBED_QWEN35_QUANT'] != '1')
         'CRISPEMBED_QWEN35_QUANT=1 (for Q4_K/Q8_0 weights)',
     ];
-    final gateHint = (resolvedKind == HtrRecognizerKind.qwen35 ||
-                resolvedKind == HtrRecognizerKind.lector2b ||
-                resolvedKind == HtrRecognizerKind.lighton4b) &&
-            missingGates.isNotEmpty
+    const gatedKinds = {
+      HtrRecognizerKind.qwen35,
+      HtrRecognizerKind.lector2b,
+      HtrRecognizerKind.lighton4b,
+    };
+    final gateHint = gatedKinds.contains(resolvedKind) && missingGates.isNotEmpty
         ? ' (check env gates: ${missingGates.join(', ')})'
         : '';
     final unreadable = 'The library cannot read the HTR models ($segModel, $recModel)$gateHint';
