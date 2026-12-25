@@ -507,9 +507,7 @@ class _ReaderState extends State<_Reader> {
           _BibleColumnsHeader(
             base: _info,
             compared: compared,
-            onRemove: (id) => _info.references == 'bible'
-                ? unawaited(_toggleBibleColumn(id))
-                : unawaited(_showBeside(null)),
+            onRemove: (id) => unawaited(_toggleBibleColumn(id)),
           ),
         Expanded(child: list),
       ],

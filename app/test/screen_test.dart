@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:crispfolio/pages/collections_page.dart';
 import 'package:crispfolio/pages/export_page.dart';
 import 'package:crispfolio/pages/screen_page.dart';
+import 'package:crispfolio/pages/search_all_page.dart';
 import 'package:crispfolio/pages/search_page.dart';
 import 'package:crispfolio/words/words.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -275,6 +277,35 @@ void main() {
     await tester.tap(find.text('Unsicher (1)'));
     await tester.pumpAndSettle();
     expect(find.textContaining('geringe Erkennungssicherheit'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('LibraryPage quick-search filters texts and jumps to full-text search', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      importPlain('In principio erat verbum.', info('vul', 'la', 'plain')),
+      importPlain('Ἐν ἀρχῇ ἦν ὁ λόγος.', info('gnt', 'grc', 'plain')),
+    ]);
+    await show(tester, shelf, desktop);
+    expect(find.text('Title of vul'), findsOneWidget);
+    expect(find.text('Title of gnt'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'verbum');
+    await tester.pumpAndSettle();
+    expect(find.text('Search inside all texts for "verbum"'), findsOneWidget);
+    expect(find.text('Search collections for "verbum"'), findsOneWidget);
+
+    await tester.tap(find.text('Search inside all texts for "verbum"'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SearchAllPage), findsOneWidget);
+    expect(find.textContaining('verbum', findRichText: true), findsWidgets);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Search collections for "verbum"'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CollectionsPage), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

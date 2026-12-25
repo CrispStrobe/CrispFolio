@@ -444,4 +444,54 @@ void main() {
     expect(shelf.prepared, isEmpty);
     expect(await shelf.readDirections('la', 'meaning'), isNull);
   });
+
+  testWidgets('TranslatePage backend picker switches between local model and service', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([greek()])
+      ..readers = ['de'];
+    await shelf.setService(
+      TranslationService(
+        ServiceKind.chat,
+        address: 'https://example.invalid',
+        key: 'k',
+        model: 'm',
+      ),
+    );
+    await show(tester, shelf, const Size(1000, 900));
+    await tester.tap(find.text('Title of gnt'));
+    await tester.pumpAndSettle();
+
+    // Open TranslatePage directly from the 1-tap AppBar translate icon.
+    await tester.tap(find.byTooltip('Machine translation'));
+    await tester.pumpAndSettle();
+
+    // Configured service is ready first; glossary/wishes are visible for chat services.
+    expect(find.text('Backend'), findsOneWidget);
+    expect(find.text('Translate with example.invalid'), findsOneWidget);
+    expect(find.text('Glossary and wishes'), findsOneWidget);
+
+    // Switch Backend dropdown to the downloadable on-device model.
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('OPUS-MT tc-bible-big').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Download the model'), findsOneWidget);
+    expect(find.text('Glossary and wishes'), findsNothing);
+
+    // Technical metadata dialog opens from the (i) button beside the model selector.
+    await tester.tap(find.byTooltip('Technical metadata').first);
+    await tester.pumpAndSettle();
+    expect(find.text('many-languages'), findsOneWidget);
+    expect(find.text('Apache-2.0'), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+
+    // Downloading turns the same selection into a ready on-device translator.
+    await tester.tap(find.text('Download the model'));
+    await tester.pumpAndSettle();
+    expect(find.text('Translate on this device'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

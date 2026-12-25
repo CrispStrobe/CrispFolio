@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Multi-column comparison for all parallel works & comprehensive unit/widget tests**: generalized
+  `ReaderController.toggleColumn` / `compareWith`, `_ViewBar`, and `_Reader` so simultaneous
+  three-or-more-column comparison and `/read/a,b,c/REF` deep links work for all parallel editions
+  (e.g. Plato Burnet + Loeb + Jowett, Augustine, Idealism, Quran), not only Bibles; extracted pure
+  `nativeTranslateRequest` in `folio_translate` with unit tests for Marian, MADLAD, and
+  M2M-100/WMT21 payloads; added `machinesFor` and `allModels` metadata integrity unit tests in
+  `folio_tools`; added widget tests for `TranslatePage`'s backend picker, `LibraryPage`'s
+  quick-search bar, and 3-column non-Bible deep links; and added Python unit tests in
+  `tool/test_mirror_assets_to_hf.py`.
 - **Localised library filter, translated doubt reasons, and CrispEmbed pin (`4757079d`):**
   updated `LibraryPage` quick-search (`app/lib/pages/library_page.dart`) to match localised titles,
   editions, and language names (`trLanguage`) alongside original metadata and ISO codes; translated

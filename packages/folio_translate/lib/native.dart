@@ -220,6 +220,25 @@ Future<void> _serve<T>(
 /// How long an engine keeps a model in memory that nobody uses.
 const _idle = Duration(minutes: 5);
 
+/// Builds the `(text, from, to)` tuple passed to `crispasr_session_translate_text`
+/// for a native translation [kind] (`marian`, `madlad`, or `m2m100`).
+///
+/// Marian models read the target language from a `>>target<< ` prefix; MADLAD
+/// takes only the target code; M2M-100 and WMT21 dense-24-wide models require
+/// both source and target ISO-639-1 codes.
+(String text, String from, String to) nativeTranslateRequest(
+  String kind,
+  String sentence, {
+  String? source,
+  String? target,
+}) {
+  final marian = kind == 'marian';
+  final prefix = target == null || !marian ? '' : '>>$target<< ';
+  final from = kind == 'm2m100' ? (source ?? 'en').split('-').first : '';
+  final to = marian ? '' : (target ?? 'en').split('-').first;
+  return ('$prefix$sentence', from, to);
+}
+
 /// Translates with `libcrispasr`. It is several times faster than the engine
 /// in Dart, but does not tell which words belong together.
 class NativeTranslator implements Translator, Closeable {
@@ -251,14 +270,9 @@ class NativeTranslator implements Translator, Closeable {
   @override
   Stream<Rendering> translate(List<String> sentences, {String? source, String? target}) async* {
     if (sentences.isEmpty) return;
-    // Marian models read the target language from a prefix, MADLAD takes only
-    // target, and M2M-100 / WMT21 take both source and target ISO-639-1 codes.
-    final marian = kind == 'marian';
-    final prefix = target == null || !marian ? '' : '>>$target<< ';
-    final from = kind == 'm2m100' ? (source ?? 'en').split('-').first : '';
-    final to = marian ? '' : (target ?? 'en').split('-').first;
     for (final s in sentences) {
-      final answer = await _worker.call(('$prefix$s', from, to));
+      final request = nativeTranslateRequest(kind, s, source: source, target: target);
+      final answer = await _worker.call(request);
       if (answer is! String) throw FormatException('${(answer as List).first}');
       yield (text: answer, links: const []);
     }

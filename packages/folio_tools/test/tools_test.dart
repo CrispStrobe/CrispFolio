@@ -1209,6 +1209,72 @@ void main() {
     await translatePassages(shelf, wmt, text, [0], 'en').toList();
     expect(shelf.lastSource, 'de');
     expect(shelf.lastTarget, 'en');
+
+    final m2m = models.singleWhere((m) => m.id == 'm2m100');
+    await translatePassages(shelf, m2m, text, [0], 'fr').toList();
+    expect(shelf.lastSource, 'de');
+    expect(shelf.lastTarget, 'fr');
+  });
+
+  test('machinesFor selects WMT21 and M2M-100 by name and validates pairs', () async {
+    final german = info('kant', 'de-DE', 'plain');
+    final english = info('hume', 'en', 'plain');
+    final greek = info('plato', 'grc', 'plain');
+    final shelf = _Shelf([], ready: {'wmt21-x-en', 'wmt21-en-x', 'm2m100'});
+
+    final wmtDeEn = await machinesFor(shelf, german, 'en', 'wmt21-x-en');
+    expect((wmtDeEn.single as LocalMachine).model.id, 'wmt21-x-en');
+
+    final wmtEnDe = await machinesFor(shelf, english, 'de', 'wmt21-en-x');
+    expect((wmtEnDe.single as LocalMachine).model.id, 'wmt21-en-x');
+
+    final m2mDeFr = await machinesFor(shelf, german, 'fr', 'm2m100');
+    expect((m2mDeFr.single as LocalMachine).model.id, 'm2m100');
+
+    // Default choice prefers the highest-priority installed fitting model.
+    final bestDeEn = await machinesFor(shelf, german, 'en', null);
+    expect((bestDeEn.single as LocalMachine).model.id, 'wmt21-x-en');
+
+    // Wrong direction or unsupported ancient language fails with UserError.
+    await expectLater(
+      () => machinesFor(shelf, german, 'en', 'wmt21-en-x'),
+      throwsA(isA<UserError>()),
+    );
+    await expectLater(() => machinesFor(shelf, greek, 'de', 'm2m100'), throwsA(isA<UserError>()));
+
+    // Uninstalled WMT21 reports a clear download hint.
+    final empty = _Shelf([], ready: const {});
+    await expectLater(
+      () => machinesFor(empty, german, 'en', 'wmt21-x-en'),
+      throwsA(
+        isA<UserError>().having((e) => e.message, 'message', contains('folio get wmt21-x-en')),
+      ),
+    );
+  });
+
+  test('allModels have unique ids, valid licences, URLs, and native backends', () {
+    const knownModelLicences = {
+      'MIT',
+      'Apache-2.0',
+      'CC0-1.0',
+      'CC-BY-4.0',
+      'CC-BY-SA-4.0',
+      'CC-BY-NC-SA-4.0',
+      'LGPL-LR',
+    };
+    final ids = <String>{};
+    for (final m in allModels) {
+      expect(ids.add(m.id), isTrue, reason: 'duplicate model id: ${m.id}');
+      expect(m.title.trim(), isNotEmpty, reason: m.id);
+      expect(m.credit.trim(), isNotEmpty, reason: m.id);
+      expect(m.megabytes, greaterThan(0), reason: m.id);
+      expect(Uri.parse(m.address).scheme, 'https', reason: m.id);
+      expect(knownModelLicences, contains(m.licence), reason: '${m.id}: ${m.licence}');
+      expect(const {null, 'madlad', 'm2m100'}, contains(m.native), reason: m.id);
+      if (m.sha256 case final sha?) {
+        expect(sha, matches(RegExp(r'^[0-9a-f]{64}$')), reason: m.id);
+      }
+    }
   });
 
   test('a model that repeats itself is cut off', () async {

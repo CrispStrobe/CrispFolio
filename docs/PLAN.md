@@ -104,7 +104,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     Morpheus/LSJ popup data (licence/data not copied; use GLAUx + the `lsj` dictionary), a
     corpus-wide lemma/lexicon page across all installed works (currently per-text statistics and
     `lemma:` search), corpus-wide phrase counts (now per text or one chosen comparison text),
-    the six-shelf/disputed-work work landing pages, and simultaneous three-column translation
-    comparison (pairwise side-by-side works now). The Jowett alignment is approximate and omits
+    the six-shelf/disputed-work work landing pages. Simultaneous multi-column translation
+    comparison now works for all parallel works (including Plato Burnet + Loeb + Jowett) via the
+    Compare dropdown and `/read/a,b,c/REF` deep links. The Jowett alignment is approximate and omits
     some sections where the source alignment has no turn; speaker rows are grouped by Stephanus
     section rather than one row per speaker turn.
