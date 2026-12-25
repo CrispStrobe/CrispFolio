@@ -5,6 +5,27 @@ import 'package:test/test.dart';
 
 void main() {
   group('DID-05 Latin hexameter scansion layer', () {
+    test('a weak double spondee does not establish a verse', () {
+      expect(scanLatinHexameter('Eodem die naves in portum venerunt').resolved, isFalse);
+      final marked = scanLatinHexameter(List.filled(12, 'mā').join(' '));
+      expect(marked.resolved, isTrue);
+      expect(marked.feet[4].kind, FootKind.spondee);
+    });
+
+    test('competing breaks are read-only and manual choices remain authoritative', () {
+      final scan = scanLatinHexameter('Arma virumque canō Trōiae quī prīmus ab ōrīs');
+      expect(scan.caesuraCandidates.map((c) => c.foot), [3, 4]);
+      expect(scan.caesuraCandidates, contains(scan.contextualCaesura));
+      expect(() => scan.caesuraCandidates.clear(), throwsUnsupportedError);
+      final manual = parseManualHexameter(
+        ref: 'a',
+        sourceText: scan.sourceText,
+        annotation: '-uu|-uu|--|-//-|-uu|-x',
+      );
+      expect(manual.caesuraFoot, 4);
+      expect(manual.contextualCaesura, isNull);
+    });
+
     test('possessive suas retains two vowels and lexical hints allow third-foot breaks', () {
       expect(scanLatinHexameter('suas').syllables, hasLength(2));
       expect(scanLatinHexameter('suadet').syllables, hasLength(2));

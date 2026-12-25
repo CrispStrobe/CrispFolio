@@ -164,11 +164,10 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       on large Greek and Hebrew collections, recording device, peak memory and latency.
     - **DID-05 · Metre**. The reader offers local experimental Ancient Greek hexameter
       alongside Latin. Saved readings take precedence. The [evaluation guide](HEXAMETER.md)
-      records recovery of 73 Latin regressions, prose controls and fresh Greek
-      and Latin caesura tests. Review ambiguous pauses, especially fourth-foot
-      alternatives, and the five false positives on 24 new prose controls. Seek
-      independently adjudicated principal breaks, measure elision separately
-      and reserve new books for further comparisons.
+      compares conventional and contextual breaks and scores Latin elisions.
+      Review the nine extra elisions in the earlier Latin samples and the four
+      Caesar prose windows that still admit a scan. Seek independently adjudicated
+      pauses before changing the default and reserve new books for comparison.
       Run the reader widget tests in Flutter.
 
 

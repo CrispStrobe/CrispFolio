@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **DID-05**. Added a comparison of proposed caesurae, separate Latin elision
+  scoring and a stricter check on double spondees. The [new test sets](HEXAMETER.md)
+  cover three more books and prose windows from Caesar.
+
 - **`lector-4b-v2` / `lector-2b-v1` Markdown importer, `Qari-OCR` (Arabic) & Tesseract Fraktur FFI, and OCR model catalog**:
   added `packages/folio_import/lib/src/lector.dart` (`importLector`, `unloopLectorOutput`,
   `isLectorMarkdown`, verbatim `lector4bV2Prompt` & `lector2bV1Prompt`, wired into `importText` and

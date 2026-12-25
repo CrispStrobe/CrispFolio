@@ -2,6 +2,16 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  // Iliad 6.85. Word divisions from David Chamberlain, Hypotactic,
+  // https://hypotactic.com/latin/iliad6.html (CC BY 4.0), punctuation removed.
+  test('the contextual break can follow περ without replacing the standard reading', () {
+    final scan = scanGreekHexameter('καὶ μάλα τειρόμενοί περ ἀναγκαίη γὰρ ἐπείγει');
+    expect(scan.suggestedCaesura?.after, 7);
+    expect(scan.contextualCaesura?.after, 8);
+    expect(scan.caesuraCandidates, hasLength(2));
+    expect(scan.suggestedCaesura?.wordIndex, 2);
+  });
+
   const opening = 'μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος';
 
   test('Iliad 1.1 preserves hiatus and reads final epsilon omega together', () {
