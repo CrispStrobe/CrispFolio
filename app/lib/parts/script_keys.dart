@@ -5,7 +5,43 @@ import 'package:material_ui/material_ui.dart';
 import '../theme.dart';
 import '../words/words.dart';
 
-const _rows = ['ςερτυθιοπ', 'ασδφγηξκλ', 'ζχψωβνμ'];
+/// The letters of a script, where they are on the usual keyboards. Those other
+/// than Greek are the layouts of crisp-diacritics. They have no marks, because
+/// the search ignores points and vowel signs.
+enum _Keys {
+  greek('grc', ['ςερτυθιοπ', 'ασδφγηξκλ', 'ζχψωβνμ']),
+  hebrew('hbo', ['קראטוןםפ', 'שדגכעיחלךף', 'זסבהנמצתץ']),
+  arabic('ar', ['ضصثقفغعهخحجد', 'شسيبلاتنمكط', 'ئءؤرىةوزظذ', 'أإآٱ']),
+  persian('fa', ['ضصثقفغعهخحجچ', 'شسیبلاتنمکگ', 'ظطژزرذدپوئ', 'آأؤةء']),
+  urdu('ur', ['قوعرتےءیہپ', 'اسدفگحجکل', 'زشچطبنمھئژ', 'ٹڈڑںآصضثخذغظ']),
+  ottoman('ota', ['قذهرتیصعطپغح', 'اسدفگژکلشض', 'زخجوبنمثچڭ', 'ظءأؤآةئ']),
+  syriac('syc', ['ܨܩܦܥܗܚܓܕܪܘܙ', 'ܫܣܝܒܠܐܬܢܡܟܛ']),
+  coptic('cop', ['ⲑⲱⲉⲣⲧⲯⲩⲓⲟⲡϣ', 'ⲁⲥⲇϥⲅϩϫⲕⲗϧ', 'ⲍⲝⲭⲫⲃⲛⲙϭϯⲏ']);
+
+  const _Keys(this.language, this.rows);
+
+  final String language;
+  final List<String> rows;
+
+  String get title => trLanguage(switch (this) {
+    greek => 'el',
+    hebrew => 'he',
+    syriac => 'syr',
+    _ => language,
+  });
+
+  static _Keys? of(String language) => switch (language.split('-').first) {
+    'grc' || 'el' => greek,
+    'hbo' || 'he' || 'arc' || 'yi' => hebrew,
+    'ar' => arabic,
+    'fa' => persian,
+    'ur' => urdu,
+    'ota' => ottoman,
+    'syc' || 'syr' => syriac,
+    'cop' => coptic,
+    _ => null,
+  };
+}
 
 /// Each mark, how it looks alone, and its name for screen readers.
 List<(String, String, String)> get _marks => [
@@ -30,44 +66,45 @@ bool _isMark(String ch) => RegExp(r'\p{M}', unicode: true).hasMatch(ch);
 
 int _place(String mark) => _markGroups.indexWhere((g) => g.contains(mark));
 
-class GreekKeysButton extends StatelessWidget {
-  const GreekKeysButton({super.key, required this.controller});
+/// Opens keys for scripts that the user's own keyboard may lack.
+class ScriptKeysButton extends StatelessWidget {
+  const ScriptKeysButton._(this.controller, this._scripts);
 
-  /// The button, if one of [languages] is Greek.
-  static Widget? unlessForeign(TextEditingController controller, Iterable<String> languages) =>
-      languages.any((l) => const {'grc', 'el'}.contains(l.split('-').first))
-      ? GreekKeysButton(controller: controller)
-      : null;
+  /// The button, if one of [languages] is written in such a script.
+  static Widget? forLanguages(TextEditingController controller, Iterable<String> languages) {
+    final scripts = {for (final l in languages) ?_Keys.of(l)};
+    return scripts.isEmpty ? null : ScriptKeysButton._(controller, scripts.toList());
+  }
 
   final TextEditingController controller;
+  final List<_Keys> _scripts;
 
   @override
   Widget build(BuildContext context) => IconButton(
-    tooltip: tr('Greek keyboard'),
+    tooltip: tr('Screen keyboard'),
     icon: const Icon(Icons.keyboard_outlined),
-    onPressed: () => showGreekKeys(context, controller),
-  );
-}
-
-Future<void> showGreekKeys(BuildContext context, TextEditingController controller) =>
-    showModalBottomSheet<void>(
+    onPressed: () => showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) => _GreekKeysSheet(controller: controller),
-    );
-
-class _GreekKeysSheet extends StatefulWidget {
-  const _GreekKeysSheet({required this.controller});
-
-  final TextEditingController controller;
-
-  @override
-  State<_GreekKeysSheet> createState() => _GreekKeysSheetState();
+      builder: (_) => _ScriptKeysSheet(controller: controller, scripts: _scripts),
+    ),
+  );
 }
 
-class _GreekKeysSheetState extends State<_GreekKeysSheet> {
+class _ScriptKeysSheet extends StatefulWidget {
+  const _ScriptKeysSheet({required this.controller, required this.scripts});
+
+  final TextEditingController controller;
+  final List<_Keys> scripts;
+
+  @override
+  State<_ScriptKeysSheet> createState() => _ScriptKeysSheetState();
+}
+
+class _ScriptKeysSheetState extends State<_ScriptKeysSheet> {
   final _beta = TextEditingController();
+  late _Keys _keys = widget.scripts.first;
   bool _betaMode = false;
   String _preview = '';
 
@@ -165,14 +202,14 @@ class _GreekKeysSheetState extends State<_GreekKeysSheet> {
       padding: const EdgeInsets.all(2),
       child: OutlinedButton(
         style: OutlinedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+          padding: const EdgeInsets.symmetric(vertical: 10),
           minimumSize: const Size(0, 44),
         ),
         onPressed: onTap,
         child: Text(
           label,
           semanticsLabel: name,
-          style: readingStyle(context, 'grc', size).copyWith(height: 1),
+          style: readingStyle(context, _keys.language, size, typed: true).copyWith(height: 1),
         ),
       ),
     ),
@@ -188,14 +225,29 @@ class _GreekKeysSheetState extends State<_GreekKeysSheet> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            SegmentedButton<bool>(
-              segments: [
-                ButtonSegment(value: false, label: Text(tr('Greek keyboard'))),
-                ButtonSegment(value: true, label: Text(tr('Beta Code'))),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final keys in widget.scripts) ...[
+                  ChoiceChip(
+                    label: Text(keys.title),
+                    selected: keys == _keys && !_betaMode,
+                    onSelected: (_) => setState(() {
+                      _keys = keys;
+                      _betaMode = false;
+                    }),
+                  ),
+                  if (keys == _Keys.greek)
+                    ChoiceChip(
+                      label: Text(tr('Beta Code')),
+                      selected: _betaMode,
+                      onSelected: (_) => setState(() {
+                        _keys = keys;
+                        _betaMode = true;
+                      }),
+                    ),
+                ],
               ],
-              selected: {_betaMode},
-              showSelectedIcon: false,
-              onSelectionChanged: (s) => setState(() => _betaMode = s.single),
             ),
             const SizedBox(height: 12),
             if (_betaMode) ...[
@@ -220,15 +272,21 @@ class _GreekKeysSheetState extends State<_GreekKeysSheet> {
                 style: readingStyle(context, 'grc', 22),
               ),
             ] else ...[
-              for (final row in _rows)
-                Row(children: [for (final ch in row.split('')) _key(ch, () => _insert(ch))]),
-              const SizedBox(height: 4),
-              Row(
-                children: [
-                  for (final (mark, face, name) in _marks)
-                    _key(face, () => _addMark(mark), size: 20, name: name),
-                ],
-              ),
+              for (final row in _keys.rows)
+                Row(
+                  // As on a real keyboard, also for scripts written from the right.
+                  textDirection: TextDirection.ltr,
+                  children: [for (final ch in row.split('')) _key(ch, () => _insert(ch))],
+                ),
+              if (_keys == _Keys.greek) ...[
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    for (final (mark, face, name) in _marks)
+                      _key(face, () => _addMark(mark), size: 20, name: name),
+                  ],
+                ),
+              ],
               const SizedBox(height: 4),
               Row(
                 children: [

@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/routes.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
-import '../parts/greek_keys.dart';
+import '../parts/script_keys.dart';
 import '../parts/hits.dart';
 import '../theme.dart';
 import '../words/words.dart';
@@ -118,7 +118,7 @@ class _SearchAllPageState extends State<SearchAllPage> {
               suffixIcon: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ?GreekKeysButton.unlessForeign(_field, [
+                  ?ScriptKeysButton.forLanguages(_field, [
                     for (final p in ShelfScope.of(context).packs.where(isText)) p.language,
                   ]),
                   IconButton(

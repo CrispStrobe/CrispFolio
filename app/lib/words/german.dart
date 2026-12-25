@@ -661,7 +661,7 @@ const german = {
   'Frequency': 'Häufigkeit',
   'Alphabetical': 'Alphabetisch',
   'No recurring phrase found.': 'Keine wiederkehrende Wortfolge gefunden.',
-  'Greek keyboard': 'Griechische Tastatur',
+  'Screen keyboard': 'Bildschirmtastatur',
   'Beta Code': 'Beta-Code',
   'Insert': 'Einfügen',
   'Beta Code to Greek': 'Beta-Code zu Griechisch',

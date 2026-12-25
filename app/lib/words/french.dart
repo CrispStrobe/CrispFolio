@@ -661,7 +661,7 @@ const french = {
   'Frequency': 'Fréquence',
   'Alphabetical': 'Alphabétique',
   'No recurring phrase found.': 'Aucune expression récurrente trouvée.',
-  'Greek keyboard': 'Clavier grec',
+  'Screen keyboard': 'Clavier à l’écran',
   'Beta Code': 'Beta Code',
   'Insert': 'Insérer',
   'Beta Code to Greek': 'Beta Code vers le grec',
