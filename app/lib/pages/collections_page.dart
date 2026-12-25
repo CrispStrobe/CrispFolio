@@ -35,9 +35,9 @@ class CollectionsTile extends StatelessWidget {
         ),
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => Navigator.of(
-        context,
-      ).push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage())),
+      onTap: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage())),
     );
   }
 }
@@ -157,9 +157,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
               title: Text(trMessage(c.title)),
               subtitle: Text(tr('{0}. {1} works', [trMessage(c.about), grouped(works.length)])),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute<void>(builder: (_) => CollectionsPage(collection: c))),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => CollectionsPage(collection: c))),
             ),
         ],
       );
