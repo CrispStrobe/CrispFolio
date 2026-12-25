@@ -27,6 +27,11 @@ const german = {
   'Impressum': 'Impressum',
   'Working': 'Läuft',
   'Close this message': 'Diese Meldung schließen',
+  'Go to the next one': 'Zur nächsten Stelle',
+  'What reads the scan': 'Womit der Scan gelesen wird',
+  'Corrections': 'Korrekturen',
+  'State of this passage': 'Stand dieser Stelle',
+  'Checked': 'Geprüft',
   'Earlier messages': 'Frühere Meldungen',
   'Close': 'Schließen',
   'Cancel': 'Abbrechen',
@@ -863,11 +868,7 @@ const german = {
   '{0} passages to update · {1} proofread skipped · {2} protected skipped':
       '{0} Stellen werden geändert · {1} geprüfte übersprungen · {2} geschützte übersprungen',
   '{0} passages updated': '{0} Stellen aktualisiert',
-  'Go to the next one': 'Zur nächsten Stelle',
-  'What reads the scan': 'Womit der Scan gelesen wird',
-  'Corrections': 'Korrekturen',
-  'State of this passage': 'Stand dieser Stelle',
-  'Checked': 'Geprüft',
+  'IIIF proxy URL': 'IIIF-Proxy-URL',
 
   // Medieval manuscripts and early prints browser (MED)
   'Cannot open link': 'Link konnte nicht geöffnet werden',

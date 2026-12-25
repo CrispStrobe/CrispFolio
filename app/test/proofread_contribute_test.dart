@@ -99,6 +99,23 @@ void main() {
     }
   });
 
+  testWidgets('a likely misreading is corrected as a word, not within another', (tester) async {
+    final shelf = await shelfWith([
+      importPlain('fides est fides.\n\ninficles et ficles.', info('ocr', 'la', 'plain')),
+    ]);
+    await show(tester, shelf, const Size(1100, 900));
+    final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
+    final pack = await shelf.open('ocr');
+    nav
+        .push(MaterialPageRoute<void>(builder: (_) => ProofreadPage(pack: pack, initialPassage: 1)))
+        .ignore();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ficles → fides'));
+    await tester.pumpAndSettle();
+    expect(find.text('inficles et fides.'), findsOneWidget);
+    expect(find.byIcon(Icons.spellcheck), findsNothing);
+  });
+
   testWidgets('ContributePage validates rights and uploads bundle to configured server', (
     tester,
   ) async {
@@ -161,12 +178,14 @@ void main() {
     shelf
       ..htrSegmenterPath = '/models/blla.gguf'
       ..htrRecognizerPath = '/models/medusa.gguf'
-      ..htrKind = HtrRecognizerKind.qwen35;
+      ..htrKind = HtrRecognizerKind.qwen35
+      ..iiifProxyEndpoint = 'https://folio.crispstro.be/api/iiif-proxy';
     await shelf.saveSettings();
     final reloaded = await shelfWith(const [], storage: storage);
     expect(reloaded.htrSegmenterPath, '/models/blla.gguf');
     expect(reloaded.htrRecognizerPath, '/models/medusa.gguf');
     expect(reloaded.htrKind, HtrRecognizerKind.qwen35);
+    expect(reloaded.iiifProxyEndpoint, 'https://folio.crispstro.be/api/iiif-proxy');
 
     final pack = await shelf.open('cusanus-ocr');
     await show(tester, shelf, const Size(1100, 900));

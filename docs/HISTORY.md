@@ -4,11 +4,26 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
-- **Checking a scanned text without six rows of buttons**: in `ProofreadPage` the passage, the
-  jumps, OCR and what reads the scan, and the corrections stand in one bar, and the state of the
-  passage and saving stay in view below the text. On a phone a missing scan takes one line. Models of
-  several sizes that analyse the words of a language are one card with a menu (Latin had three), and
-  long entries of a `ChoiceMenu` wrap.
+- **Hardened `crispstro.be` companion server, IIIF proxy, and live OCR spellcheck chips**:
+  built zero-dependency Python 3.12 companion server in `server/` (`app.py`, `Dockerfile`,
+  `docker-compose.yml`, `Caddyfile`, `README.md`, `test_server.py`, wired into CI) enforcing
+  authenticated HMAC-SHA256 sessions, SSRF-hardened allow-listed `/api/iiif-proxy` (DNS/private-IP
+  blocking, no redirects, MIME/size caps, disk cache, IP rate limit), validated
+  `POST /api/contributions` (zip-bomb, path traversal, DTD/XXE, SHA-256, SPDX open-licence,
+  per-user quotas), collaborative `GET/PUT` proofreading locks (`ETag`/`If-Match`, two-scholar
+  validation rule), and quota-limited CPU Tesseract `POST /api/ocr`; wired `iiifProxyEndpoint` into
+  `Shelf`, `SettingsPage`, and `ProofreadPage`, and added live confusion-pair OCR correction chips
+  (`suggestOcrCorrections`) in `ProofreadPage`.
+- **Incunabula/early-print discovery & work/authority registry (MED-03, MED-04) and PR #18 integration**.
+  Added `incunabula.dart` (`BibliographicCatalogue`, link-out builders for GW/ISTC/VD16/VD17/VD18/BSB-Ink/USTC,
+  `EditionRecord`, `PhysicalCopyRecord`, and `EditionCrosswalk` keeping copies, missing leaves,
+  marginalia, and per-copy image rights distinct from shared edition IDs) and `authorities.dart`
+  (`PersonAuthority`, `WorkAuthority`, `AuthorityRegistry`, `parseAuthoritySnapshotJson` enforcing
+  fail-closed permissive rights on GND/Wikidata CC0, Biblissima Etalab 2.0, and Digital Scriptorium
+  CC BY 4.0 snapshots while preserving homonyms and rejecting ambiguous auto-merges); integrated
+  PR #18's rights-gated medieval facsimile browser (`medieval_sources_page.dart`,
+  `app/assets/medieval_sources.json`, `tool/medieval_acquire.py`) with German/French l10n and
+  analyzer fixes.
 - **On-device CrispEmbed OCR, multi-provider BYOK Vision OCR, and CrispSorter-style bulk proofreading**:
   wired native `CrispEmbed` `NativeHtrEngine` (`crispembed_blla` + `ppocrv6` / `trocr` / `qwen35_ocr`
   Medusa) through `ModelStore` (`build.dart`, `build_io.dart`, `build_web.dart`), `Shelf`,
@@ -534,6 +549,13 @@ Completed plan items and lanes, newest first.
   again. Marked hyphens (93,100 in Jacobi, Maimon, Reinhold and Schulze) are no longer in the words,
   and running titles are no longer between them. Texts that are installed keep the old
   places until they are downloaded again.
+- **Checking a scanned text without six rows of buttons**: in `ProofreadPage` the passage, the
+  jumps, OCR and what reads the scan, and the corrections stand in one bar, and the state of the
+  passage and saving stay in view below the text. On a phone a missing scan takes one line. Models of
+  several sizes that analyse the words of a language are one card with a menu (Latin had three), and
+  long entries of a `ChoiceMenu` wrap. Suggestions for misread words no longer read the whole text
+  again at every key (`OcrConfusions`), and correct the word itself, not its letters within another
+  one. The server and OCR model settings are folded in.
 
 ## 2026-12-24
 

@@ -27,6 +27,11 @@ const french = {
   'Impressum': 'Mentions légales',
   'Working': 'En cours',
   'Close this message': 'Fermer ce message',
+  'Go to the next one': 'Aller au suivant',
+  'What reads the scan': 'Ce qui lit le scan',
+  'Corrections': 'Corrections',
+  'State of this passage': 'État de ce passage',
+  'Checked': 'Vérifié',
   'Earlier messages': 'Messages précédents',
   'Close': 'Fermer',
   'Cancel': 'Annuler',
@@ -861,11 +866,7 @@ const french = {
   '{0} passages to update · {1} proofread skipped · {2} protected skipped':
       '{0} passages à modifier · {1} relus ignorés · {2} protégés ignorés',
   '{0} passages updated': '{0} passages mis à jour',
-  'Go to the next one': 'Aller au suivant',
-  'What reads the scan': 'Ce qui lit le scan',
-  'Corrections': 'Corrections',
-  'State of this passage': 'État de ce passage',
-  'Checked': 'Vérifié',
+  'IIIF proxy URL': 'URL du proxy IIIF',
 
   // Medieval manuscripts and early prints browser (MED)
   'Cannot open link': 'Impossible d’ouvrir le lien',

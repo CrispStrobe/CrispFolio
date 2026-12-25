@@ -174,7 +174,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
     });
   }
 
-  Future<Uint8List?> _currentScanBytes(http.Client client) async {
+  Future<Uint8List?> _currentScanBytes(http.Client client, Shelf shelf) async {
     if (_folios.isNotEmpty) {
       final page = _folios.firstWhere(
         (p) => _passage >= p.firstPassage && _passage <= p.lastPassage,
@@ -182,7 +182,11 @@ class _ProofreadPageState extends State<ProofreadPage> {
       );
       if (_localImages[page.folio] case final bytes?) return bytes;
       if (page.imageUrl case final uri?) {
-        final response = await client.get(uri);
+        final proxy = shelf.iiifProxyEndpoint.trim();
+        final target = proxy.isNotEmpty
+            ? Uri.parse('$proxy?url=${Uri.encodeQueryComponent(uri.toString())}')
+            : uri;
+        final response = await client.get(target);
         if (response.statusCode == 200 && response.bodyBytes.isNotEmpty) {
           return response.bodyBytes;
         }
@@ -251,7 +255,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
     setState(() => _runningOcr = true);
     final client = widget.httpClient ?? http.Client();
     try {
-      final bytes = await _currentScanBytes(client);
+      final bytes = await _currentScanBytes(client, shelf);
       if (bytes == null) {
         if (mounted) {
           shelf.notices.say(tr('Attach a folio scan image first.'), kind: NoticeKind.warning);
@@ -425,6 +429,71 @@ class _ProofreadPageState extends State<ProofreadPage> {
       selection: TextSelection.collapsed(offset: start + symbol.length),
     );
     setState(() => _dirty = true);
+  }
+
+  (Pack, OcrConfusions)? _vocabulary;
+
+  static final _ocrWordRe = RegExp(r'[\p{L}\p{M}]{3,}', unicode: true);
+
+  /// Collects a lightweight offline reference vocabulary from the pack's
+  /// already-proofread passages and recurring forms (≥ 2 occurrences) so
+  /// confusion-pair OCR typos surface as 1-click chips without a server.
+  /// Kept for as long as the text is the same, for it reads all of it.
+  OcrConfusions _packVocabulary() {
+    if (_vocabulary case (final of, final words) when identical(of, _pack)) return words;
+    final words = OcrConfusions(_collectVocabulary());
+    _vocabulary = (_pack, words);
+    return words;
+  }
+
+  Set<String> _collectVocabulary() {
+    final counts = <String, int>{};
+    final trusted = <String>{};
+    final textLayer = _pack.layer('text');
+    if (textLayer == null) return const {};
+    for (var p = 0; p < _pack.passageCount; p++) {
+      final st = proofreadStateOf(_pack, p).status;
+      final isProof = st == ProofreadStatus.proofread || st == ProofreadStatus.validated;
+      final from = _pack.start(p), to = _pack.end(p);
+      for (var t = from; t < to; t++) {
+        final w = textLayer.value(t).trim();
+        if (w.length < 3 || w.contains('ſ')) continue;
+        counts[w] = (counts[w] ?? 0) + 1;
+        if (isProof) trusted.add(w);
+      }
+    }
+    return {
+      ...trusted,
+      for (final MapEntry(:key, :value) in counts.entries)
+        if (value >= 2) key,
+    };
+  }
+
+  /// Finds up to 5 high-signal confusion-pair OCR correction suggestions for
+  /// tokens currently in the editor.
+  List<({String from, String to})> _liveSuggestions() {
+    final vocabulary = _packVocabulary();
+    final seen = <String>{};
+    final out = <({String from, String to})>[];
+    for (final m in _ocrWordRe.allMatches(_editor.text)) {
+      final word = m[0]!;
+      if (!seen.add(word)) continue;
+      if (vocabulary.of(word) case final to?) out.add((from: word, to: to));
+      if (out.length >= 5) break;
+    }
+    return out;
+  }
+
+  void _applyWordSuggestion(String from, String to) {
+    // The word itself, not the same letters within another one.
+    final word = _ocrWordRe.allMatches(_editor.text).where((m) => m[0] == from).firstOrNull;
+    if (word == null) return;
+    final next = _editor.text.replaceRange(word.start, word.end, to);
+    if (next == _editor.text) return;
+    setState(() {
+      _editor.text = next;
+      _dirty = true;
+    });
   }
 
   void _applyQuickFix({bool longS = false, bool ligatures = false, bool brokenHyphens = false}) {
@@ -711,6 +780,22 @@ class _ProofreadPageState extends State<ProofreadPage> {
               ),
           ],
         ),
+        if (_liveSuggestions() case final suggestions when suggestions.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final s in suggestions)
+                ActionChip(
+                  avatar: const Icon(Icons.spellcheck, size: 16),
+                  label: Text('${s.from} → ${s.to}'),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () => _applyWordSuggestion(s.from, s.to),
+                ),
+            ],
+          ),
+        ],
         const SizedBox(height: 12),
 
         // Editable passage text
