@@ -646,4 +646,24 @@ const french = {
   'Source code': 'Code source',
   'Software and font licences': 'Licences des logiciels et polices',
   'Nothing on this device opens {0}': 'Aucune application sur cet appareil n’ouvre {0}',
+
+  // Phrases and Greek input
+  'Phrases': 'Expressions',
+  'Recurrent phrases': 'Expressions récurrentes',
+  'Frequent word sequences, ranked by distinctiveness.':
+      'Suites de mots fréquentes, classées par caractère distinctif.',
+  'Find a phrase': 'Chercher une expression',
+  'Length': 'Longueur',
+  'All lengths': 'Toutes longueurs',
+  'Minimum count': 'Occurrences minimales',
+  'Sort by': 'Trier par',
+  'Distinctiveness': 'Caractère distinctif',
+  'Frequency': 'Fréquence',
+  'Alphabetical': 'Alphabétique',
+  'No recurring phrase found.': 'Aucune expression récurrente trouvée.',
+  'Greek keyboard': 'Clavier grec',
+  'Beta Code': 'Beta Code',
+  'Insert': 'Insérer',
+  'Beta Code to Greek': 'Beta Code vers le grec',
+  'Delete': 'Effacer',
 };

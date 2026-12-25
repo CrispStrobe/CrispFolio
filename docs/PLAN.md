@@ -26,9 +26,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same. The
    volumes of the Internet Archive (`patrologia-latina-migne` and the rest of
    `patrologia-graeca-migne`) have them only in the heads of their pages, where many are misread.
-   Further fathers from Latin Wikisource by `importMigne`, as Augustine, Ambrose, Jerome and Bede are
-   now (docs/SOURCES.md): by size Rabanus Maurus, Haymo, Hincmar, Alcuin, Paschasius Radbertus, Leo,
-   Gregory the Great, Isidore, Cassiodorus and others. Each work needs a look at its division
+   Further fathers from Latin Wikisource by `importMigne`, as nine authors from Ambrose to Bede are
+   now (docs/SOURCES.md): by size Rabanus Maurus, Haymo, Hincmar, Alcuin, Paschasius Radbertus,
+   Cassiodorus and others. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_fathers.json`), and its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (noisy Archive.org OCR of the complete
@@ -95,3 +95,16 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
+23. **The Plato Reader parity**: the `plato` collection now mirrors the 36-work Greek (Burnet,
+    CC0), Loeb English and Jowett variants with Stephanus section refs and speaker labels; the
+    app has recurrent phrase pages (`PhraseStatistics`) and a Greek keyboard/Beta Code sheet.
+    Existing features already cover parallel side-by-side reading, clickable dictionary forms,
+    lemma/morph search when a GLAUx analysis aid is added, exact Stephanus citation lookup,
+    resume reading, offline packs and themes. Still unmatched: the reader's bundled
+    Morpheus/LSJ popup data (licence/data not copied; use GLAUx + the `lsj` dictionary), a
+    corpus-wide lemma/lexicon page across all installed works (currently per-text statistics and
+    `lemma:` search), corpus-wide phrase counts (now per text or one chosen comparison text),
+    the six-shelf/disputed-work work landing pages, and simultaneous three-column translation
+    comparison (pairwise side-by-side works now). The Jowett alignment is approximate and omits
+    some sections where the source alignment has no turn; speaker rows are grouped by Stephanus
+    section rather than one row per speaker turn.

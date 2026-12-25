@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/entries.dart';
+import '../parts/greek_keys.dart';
 import '../words/words.dart';
 import '../parts/typed.dart';
 
@@ -121,10 +122,16 @@ class _LookupPageState extends State<LookupPage> {
                     ? tr('Headword. Use * for any letters: vernunft*')
                     : tr('Headword or Strong number, with or without accents: λογος, G3056'),
                 helperMaxLines: 2,
-                suffixIcon: IconButton(
-                  tooltip: tr('Look up'),
-                  icon: const Icon(Icons.search),
-                  onPressed: _run,
+                suffixIcon: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (!_isOnline) GreekKeysButton(controller: _field),
+                    IconButton(
+                      tooltip: tr('Look up'),
+                      icon: const Icon(Icons.search),
+                      onPressed: _run,
+                    ),
+                  ],
                 ),
               ),
             ),

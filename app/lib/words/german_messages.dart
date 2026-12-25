@@ -208,8 +208,8 @@ const germanMessages = {
   'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions': 'Thomas von Aquin, Boethius, Bernhard von Clairvaux, Thomas von Kempen, Julian von Norwich, Benedikt, Jacobus de Voragine und Nikolaus von Kues in geprüften gemeinfreien Ausgaben',
   'Augustine, after Migne': 'Augustinus nach Migne',
   'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more': 'Werke Augustins auf Latein nach Buch, Kapitel und Absatz: Bekenntnisse, Gottesstaat, Über die Dreieinigkeit, Predigten zu den Psalmen und zu Johannes, Briefe und rund neunzig weitere',
-  'Ambrose, Jerome and Bede, after Migne': 'Ambrosius, Hieronymus und Beda nach Migne',
-  'Works of three church fathers in Latin: Ambrose on Luke, the Psalms and the duties of the clergy, Jerome on the prophets, Matthew and in his letters, Bede on the Bible, time and nature': 'Werke dreier Kirchenväter auf Latein: Ambrosius zu Lukas, den Psalmen und den Pflichten der Geistlichen, Hieronymus zu den Propheten und Matthäus und in seinen Briefen, Beda zu Bibel, Zeit und Natur',
+  'Latin church fathers, after Migne': 'Lateinische Kirchenväter nach Migne',
+  'Works of eight writers in Latin: Ambrose, Jerome, Hilary, Leo, Gregory the Great and Bede on the Bible and in sermons and letters, Boethius on logic, music and arithmetic, Isidore of Seville with his Etymologies': 'Werke von acht Autoren auf Latein: Ambrosius, Hieronymus, Hilarius, Leo, Gregor der Große und Beda zur Bibel sowie in Predigten und Briefen, Boethius zu Logik, Musik und Arithmetik, Isidor von Sevilla mit seinen Etymologien',
   'Vetera Novis: scholastic texts': 'Vetera Novis: scholastische Texte',
   'Complete works from Vetera Novis (veteranovis.org) with public-domain, CC0 or CC BY 4.0 sources: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and more': 'Vollständige Werke von Vetera Novis (veteranovis.org) mit gemeinfreien, CC0- oder CC-BY-4.0-Quellen: Cajetan, Salmanticenses, Johannes a S. Thoma, Billuart, Alanus ab Insulis, Thomas von Aquin, Bonaventura und weitere',
   'Vetera Novis: share-alike works': 'Vetera Novis: Share-Alike-Werke',
@@ -405,6 +405,13 @@ const germanMessages = {
   'Analysis worker exited unexpectedly': 'Die Analyse im Hintergrund ist unerwartet abgebrochen',
   'Background worker exited unexpectedly': 'Die Arbeit im Hintergrund ist unerwartet abgebrochen',
   'The model does not know names': 'Das Modell kennt keine Namen',
+
+  // Plato collection
+  'Plato: complete works': 'Platon: Sämtliche Werke',
+  'The 36 works of the Thrasyllan Plato in Burnet’s Greek, with English Loeb translations and Jowett’s alternate version for twelve works, cited by Stephanus section': 'Die 36 Werke des thrasyllischen Platon auf Griechisch bei Burnet, mit englischen Loeb-Übersetzungen und Jowetts Alternativfassung für zwölf Werke, zitiert nach Stephanus-Abschnitten',
+  'Plato text is not a list': 'Platon-Text ist keine Liste',
+  'Plato row is not an object': 'Platon-Zeile ist kein Objekt',
+  'Plato row needs ref and text': 'Platon-Zeile braucht Abschnitt und Text',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

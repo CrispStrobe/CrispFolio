@@ -208,8 +208,8 @@ const frenchMessages = {
   'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions': 'Thomas d’Aquin, Boèce, Bernard de Clairvaux, Thomas a Kempis, Julienne de Norwich, Benoît, Jacques de Voragine et Nicolas de Cues dans des éditions vérifiées du domaine public',
   'Augustine, after Migne': 'Augustin, d’après Migne',
   'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more': 'Œuvres d’Augustin en latin par livre, chapitre et paragraphe : Confessions, La Cité de Dieu, La Trinité, sermons sur les Psaumes et sur Jean, lettres et environ quatre-vingt-dix autres',
-  'Ambrose, Jerome and Bede, after Migne': 'Ambroise, Jérôme et Bède, d’après Migne',
-  'Works of three church fathers in Latin: Ambrose on Luke, the Psalms and the duties of the clergy, Jerome on the prophets, Matthew and in his letters, Bede on the Bible, time and nature': 'Œuvres de trois Pères de l’Église en latin : Ambroise sur Luc, les Psaumes et les devoirs du clergé, Jérôme sur les prophètes, Matthieu et dans ses lettres, Bède sur la Bible, le temps et la nature',
+  'Latin church fathers, after Migne': 'Pères de l’Église latins, d’après Migne',
+  'Works of eight writers in Latin: Ambrose, Jerome, Hilary, Leo, Gregory the Great and Bede on the Bible and in sermons and letters, Boethius on logic, music and arithmetic, Isidore of Seville with his Etymologies': 'Œuvres de huit auteurs en latin : Ambroise, Jérôme, Hilaire, Léon, Grégoire le Grand et Bède sur la Bible et dans leurs sermons et lettres, Boèce sur la logique, la musique et l’arithmétique, Isidore de Séville avec ses Étymologies',
   'Vetera Novis: scholastic texts': 'Vetera Novis : textes scolastiques',
   'Complete works from Vetera Novis (veteranovis.org) with public-domain, CC0 or CC BY 4.0 sources: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and more': 'Œuvres complètes de Vetera Novis (veteranovis.org) issues de sources du domaine public, CC0 ou CC BY 4.0 : Cajétan, Salmanticenses, Jean de Saint-Thomas, Billuart, Alain de Lille, Thomas d’Aquin, Bonaventure et autres',
   'Vetera Novis: share-alike works': 'Vetera Novis : œuvres sous partage à l’identique',
@@ -401,6 +401,13 @@ const frenchMessages = {
   'Background worker exited unexpectedly':
       'La tâche en arrière-plan s’est arrêtée de façon inattendue',
   'The model does not know names': 'Le modèle ne reconnaît pas les noms propres',
+
+  // Plato collection
+  'Plato: complete works': 'Platon : œuvres complètes',
+  'The 36 works of the Thrasyllan Plato in Burnet’s Greek, with English Loeb translations and Jowett’s alternate version for twelve works, cited by Stephanus section': 'Les 36 œuvres du canon thrasylléen de Platon en grec de Burnet, avec les traductions anglaises Loeb et la version parallèle de Jowett pour douze œuvres, citées par section de Stephanus',
+  'Plato text is not a list': 'Le texte de Platon n’est pas une liste',
+  'Plato row is not an object': 'La ligne de Platon n’est pas un objet',
+  'Plato row needs ref and text': 'La ligne de Platon a besoin d’une référence et d’un texte',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

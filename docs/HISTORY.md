@@ -4,6 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **The Plato Reader corpus and parity features**: mirrored 36 Burnet Greek works (CC0),
+  36 public-domain Loeb English translations (Perseus TEI, CC BY-SA 4.0) and Jowett's
+  edition for 12 works, 84 variants at 13.1 MB, with row-level Stephanus section citations
+  and printed speaker labels; catalog at HF commit `60ca162`. Added a recurrent phrase
+  index (2–5 words, distinctiveness scoring, filters, sort, compare with another text) and
+  an on-screen Greek keyboard with Beta Code input. Greek works are store-safe; translated
+  rows are download-only.
+- **Gregory the Great, Leo, Isidore, Boethius and Hilary in Latin, after Migne**: 50 more works, 1.7 million words,
+  in the collection `migne-fathers`, now "Latin church fathers, after Migne" with 145 works; packs in
+  `cstr/crispfolio-sources`, folder `packs/`. `importMigne` can leave out a Greek translation printed beside the
+  Latin (`!grc`), prefers the number given for a page to a misprinted heading, no longer takes *Luc. II, 1-14.*
+  for a paragraph and divides books printed as one paragraph. The 95 earlier packs stay byte for byte the same.
 - **Scholarly reader UX, multi-column Bible comparison, source search, and technical metadata**:
   replaced the multi-row reader `SegmentedButton` + `_OptionsBar` chips with a single compact
   horizontal dropdown row (`Reading view`, `Compare` / `Translation`, `Display`) in
