@@ -209,14 +209,18 @@ class _MeaningPageState extends State<MeaningPage> {
               ),
         for (final info in texts)
           if (Shelf.preparation(info.id, _model) case final key
-              when ready || _shelf.prepared.containsKey(key))
+              when ready ||
+                  finishedMeaning(info.id, _model) != null ||
+                  _shelf.prepared.containsKey(key))
             ValueListenableBuilder<(int, int)?>(
               valueListenable: _shelf.progress.preparing(key),
               builder: (_, live, _) => _TextTile(
                 info,
                 live == null ? _shelf.prepared[key] : (done: live.$1, of: live.$2),
                 working: _shelf.preparing == key,
-                onPrepare: ready && _shelf.preparing == null
+                finished: finishedMeaning(info.id, _model) != null,
+                onPrepare:
+                    (ready || finishedMeaning(info.id, _model) != null) && _shelf.preparing == null
                     ? () => _try(() async {
                         await _shelf.prepare(info.id, model: _model);
                         if (mounted) _search();
@@ -262,11 +266,20 @@ class _HitTile extends StatelessWidget {
 
 /// A text, and how much of it can be searched.
 class _TextTile extends StatelessWidget {
-  const _TextTile(this.info, this.state, {required this.working, required this.onPrepare});
+  const _TextTile(
+    this.info,
+    this.state, {
+    required this.working,
+    required this.finished,
+    required this.onPrepare,
+  });
 
   final PackInfo info;
   final Prepared? state;
   final bool working;
+
+  /// Whether what it needs can be downloaded instead of computed here.
+  final bool finished;
   final VoidCallback? onPrepare;
 
   @override
@@ -285,6 +298,8 @@ class _TextTile extends StatelessWidget {
                 : state == null || state.done == 0
                 ? working
                       ? tr('Starting')
+                      : finished
+                      ? tr('Can be downloaded, {0} MB', [finishedMeanings[info.id]])
                       : tr('Not prepared yet')
                 : tr('{0} of {1} parts ready', [state.done, state.of]),
           ),

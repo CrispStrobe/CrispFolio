@@ -97,6 +97,24 @@ Future<Download> download(
   return (bytes: result.pack.build(), warnings: result.warnings);
 }
 
+/// The file at [address], or null if it is not to be had.
+Future<Uint8List?> fetchFile(
+  Uri address,
+  http.Client client, {
+  Duration timeout = const Duration(minutes: 2),
+  Duration pause = const Duration(seconds: 1),
+}) async {
+  try {
+    return await _fetchBytes(client, http.Request('GET', address), timeout: timeout, pause: pause);
+  } on UserError {
+    return null;
+  } on http.ClientException {
+    return null;
+  } on TimeoutException {
+    return null;
+  }
+}
+
 /// Loads what [request] asks for, and again after a while if the server is too
 /// busy or the connection breaks. A text can consist of hundreds of files, and
 /// one refusal should not lose them. [onBytes] hears how much more has arrived;

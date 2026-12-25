@@ -11,9 +11,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    a browser on a computer needs 3 seconds and 220 MB of memory for it.
 6. **Translations**: compare services and models on texts with a printed translation, with the
    checks for doubts as measure.
-7. **Search by meaning** (finished directions: claimed): finished directions for the public domain Bibles as a download,
-   since a Bible takes 15 to 40 minutes on a computer. Better results for topics of one or
-   two words.
+7. **Search by meaning**: better results for topics of one or two words. Finished directions for
+   more Bibles than the nine there are would take the site (some 800 MB) close to the 1 GB that
+   GitHub Pages allows, so they need another place.
 8. **Native engines in the app**: `native/build.sh` for iOS and Windows, the libraries in the
    Xcode project for macOS, and faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.

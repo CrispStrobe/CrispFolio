@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_translate/folio_translate.dart';
 
@@ -16,7 +17,31 @@ abstract interface class MeaningLibrary implements Library {
   Future<Encoder> encoder(MeaningSearchModel model);
   Future<Uint8List?> readDirections(String text, String model);
   Future<void> writeDirections(String text, String model, Uint8List bytes);
+
+  /// The file at [address], or null if it is not to be had.
+  Future<Uint8List?> finishedDirections(Uri address);
 }
+
+/// The texts whose directions the site has, so that nobody needs to wait for
+/// them, with their size in MB. `tool/meanings.dart` made them, with the model
+/// [finishedModel].
+const finishedMeanings = {
+  'wlc': 9,
+  'lxx-swete': 11,
+  'sblgnt': 3,
+  'vulgata': 14,
+  'luther': 12,
+  'kjv': 14,
+  'segond': 12,
+  'reina-valera': 12,
+  'vandyck': 12,
+};
+const finishedModel = 'meaning';
+
+Uri? finishedMeaning(String text, [String? model]) =>
+    finishedMeanings.containsKey(text) && (model ?? finishedModel) == finishedModel
+    ? Uri.parse('https://crispstrobe.github.io/CrispFolio/meaning/$text.$finishedModel')
+    : null;
 
 /// A place that means something similar: tokens [start] to [end], and how
 /// close they are, at most 1.
@@ -57,6 +82,7 @@ class MeaningIndex {
       return index;
     }
     index._size = size;
+    if (info['digest'] case final String digest) index.stated = digest;
     for (var i = 0, at = 4 + head; i < done; i++, at += size) {
       index._rows.add(Int8List.sublistView(bytes, at, at + size));
     }
@@ -92,9 +118,33 @@ class MeaningIndex {
     _mean = null;
   }
 
-  Uint8List get bytes {
+  Uint8List get bytes => _bytes(const {});
+
+  /// The same for other devices, with the [digest].
+  Future<Uint8List> finished() async => _bytes({'digest': await digest()});
+
+  /// The [digest] of the text for which this was made, if it says so.
+  String? stated;
+
+  /// Tells whether another pack has the same words in the same pieces. A page
+  /// can stay responsive meanwhile.
+  Future<String> digest() async {
+    late final Digest digest;
+    final sink = sha256.startChunkedConversion(
+      ChunkedConversionSink.withCallback((all) => digest = all.single),
+    );
+    for (var i = 0; i < pieces.length; i++) {
+      sink.add(utf8.encode(i == 0 ? textOf(i) : '\n${textOf(i)}'));
+      if (i % 200 == 199) await Future<void>.delayed(Duration.zero);
+    }
+    sink.close();
+    return '$digest';
+  }
+
+  Uint8List _bytes(Map<String, String> more) {
     final head = utf8.encode(
       jsonEncode({
+        ...more,
         'model': model,
         'words': pack.tokenCount,
         'pieces': pieces.length,
@@ -235,6 +285,20 @@ Future<MeaningIndex?> openMeaning(MeaningLibrary library, Pack text, {String? mo
     if (best == null || index.done > best.done) best = index;
   }
   return best;
+}
+
+/// The state of [text] to go on from with [prepareMeaning]. If the site has its
+/// directions, they are fetched, which needs no model.
+Future<MeaningIndex?> beginMeaning(MeaningLibrary library, Pack text, {String? model}) async {
+  final own = await openMeaning(library, text, model: model);
+  if (own != null && (own.complete || own.model != finishedModel)) return own;
+  final address = finishedMeaning(text.info.id, model);
+  if (address == null) return own;
+  final bytes = await library.finishedDirections(address);
+  final finished = MeaningIndex.read(text, finishedModel, bytes);
+  if (!finished.complete || finished.stated != await finished.digest()) return own;
+  await library.writeDirections(text.info.id, finishedModel, finished.bytes);
+  return finished;
 }
 
 /// Prepares a text for the search by meaning, from where [index] stops. Gives

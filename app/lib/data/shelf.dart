@@ -6,6 +6,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
+import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 
 import '../words/words.dart';
@@ -458,6 +459,16 @@ class Shelf extends ChangeNotifier
   Future<void> writeDirections(String text, String model, Uint8List bytes) =>
       _storage.write('$text.$model.meaning', bytes);
 
+  @override
+  Future<Uint8List?> finishedDirections(Uri address) async {
+    final client = http.Client();
+    try {
+      return await fetchFile(address, client);
+    } finally {
+      client.close();
+    }
+  }
+
   /// How much of a text can be searched by meaning. See [preparation].
   Map<String, Prepared> prepared = {};
 
@@ -474,7 +485,7 @@ class Shelf extends ChangeNotifier
     _pause = false;
     notifyListeners();
     try {
-      final index = await openMeaning(this, await open(id), model: model);
+      final index = await beginMeaning(this, await open(id), model: model);
       if (index == null) throw UserError(tr('This needs a model'));
       final clock = Stopwatch()..start();
       await for (final done in prepareMeaning(this, index)) {

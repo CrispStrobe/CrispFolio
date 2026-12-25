@@ -982,6 +982,30 @@ void main() {
       expect(refs(await call('meaning', {'text': 'la', 'query': 'Licht'})), ['2', '1']);
     });
 
+    test('directions made beforehand need no model, and must be for the same words', () async {
+      Pack luther(String text) => open(importPlain(text, info('luther', 'de', 'plain')));
+      const words = 'Licht ist überall\n\nDunkel ist es';
+      final maker = _Thoughts([luther(words)]);
+      final made = (await openMeaning(maker, await maker.open('luther')))!;
+      await prepareMeaning(maker, made).drain<void>();
+      final finished = await made.finished();
+      Future<_Thoughts> prepared(String text, Uint8List? finished) async {
+        library = _Thoughts([luther(text)])..finished = finished;
+        expect((await call('prepare', {'text': 'luther'}))['done'], 2);
+        expect(library.fetched.single, endsWith('/meaning/luther.meaning'));
+        expect(library.stored, hasLength(1));
+        return library;
+      }
+
+      expect((await prepared(words, finished)).asked, 0);
+      // Fetched once is enough.
+      await call('prepare', {'text': 'luther'});
+      expect(library.fetched, hasLength(1));
+      expect((await prepared('Licht war überall\n\nDunkel ist es', finished)).asked, 2);
+      expect((await prepared(words, made.bytes)).asked, 2, reason: 'no digest');
+      expect((await prepared(words, null)).asked, 2);
+    });
+
     test('a prepared passage needs no model', () async {
       await call('prepare', {'text': 'la'});
       await call('prepare', {'text': 'de'});
@@ -1116,6 +1140,16 @@ class _Thoughts extends MemoryLibrary implements MeaningLibrary, Encoder {
   final stored = <String, Uint8List>{};
   var asked = 0;
   String? last;
+
+  /// What the site has, and what was asked for there.
+  Uint8List? finished;
+  final fetched = <String>[];
+
+  @override
+  Future<Uint8List?> finishedDirections(Uri address) async {
+    fetched.add('$address');
+    return finished;
+  }
 
   @override
   final installedModels = {'meaning'};

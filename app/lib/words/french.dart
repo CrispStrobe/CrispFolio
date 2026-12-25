@@ -233,6 +233,7 @@ const french = {
   'Ready': 'Prêt',
   'Starting': 'Démarrage',
   'Not prepared yet': 'Pas encore préparé',
+  'Can be downloaded, {0} MB': 'Peut être téléchargé, {0} Mo',
   '{0} of {1} parts ready': '{0} sur {1} parties prêtes',
   'Preparing {0}': 'Préparation de {0}',
   'Pause': 'Pause',

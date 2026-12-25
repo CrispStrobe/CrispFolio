@@ -42,6 +42,14 @@ if [ -z "$(ls "$models")" ] && git fetch -q origin gh-pages 2>/dev/null; then
 fi
 mkdir -p "$site/models"
 cp "$models"/* "$site/models/"
+# Directions for the search by meaning. tool/meanings.dart made them.
+meaning=$root/.dart_tool/meaning
+mkdir -p "$meaning"
+if [ -z "$(ls "$meaning")" ] && git fetch -q origin gh-pages 2>/dev/null; then
+  git archive FETCH_HEAD meaning 2>/dev/null | tar -x -C "$meaning" --strip-components=1 || true
+fi
+mkdir -p "$site/meaning"
+[ -z "$(ls "$meaning")" ] || cp "$meaning"/* "$site/meaning/"
 touch "$site/.nojekyll"   # serve the files as they are
 [ "${1:-}" = --build ] && exit
 

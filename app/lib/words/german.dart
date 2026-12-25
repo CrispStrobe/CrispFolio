@@ -231,6 +231,7 @@ const german = {
   'Ready': 'Bereit',
   'Starting': 'Beginnt',
   'Not prepared yet': 'Noch nicht vorbereitet',
+  'Can be downloaded, {0} MB': 'Kann heruntergeladen werden, {0} MB',
   '{0} of {1} parts ready': '{0} von {1} Teilen bereit',
   'Preparing {0}': '{0} wird vorbereitet',
   'Pause': 'Anhalten',

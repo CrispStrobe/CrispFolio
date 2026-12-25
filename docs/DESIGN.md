@@ -85,6 +85,10 @@ MiqraBERT, a model for the Hebrew Bible alone, can be chosen for Hebrew texts, w
 a known parallel (such as 2 Kings 18 and Isaiah 36) it put the right verse of the other book
 first for 95 %, the small model for 97 %, and where fewer than 40 % of the words are shared, 74 %
 against 82 %. It gives other hints, though, and knows no other language.
+For nine large Bibles (`finishedMeanings`) the site has the directions already, 3 to 14 MB each, made
+by `tool/meanings.dart`. `beginMeaning` fetches them. They name a digest of the words as the model
+reads them, and serve only for a text with the same one; otherwise the device computes them. To look
+for passages like one in such a text, no model is needed then; for words of one's own it is.
 
 ## Translations
 

@@ -2,12 +2,19 @@
 
 Completed plan items and lanes, newest first.
 
-## 2026-12-24
+## 2026-12-25
 
+- **Search by meaning without the wait**: nine large Bibles (Hebrew Bible, Septuagint, Greek New
+  Testament, Vulgate, Luther, King James, Segond, Reina-Valera, Van Dyck) no longer need 15 to 40
+  minutes of preparation. Their directions are a download of 3 to 14 MB, and verses like one in
+  such a text are found without a model. They serve only for exactly the same words.
 - **Finished packs for the largest texts**: the Hebrew Bible is a download of 17 MB instead of 84,
   Swete's Septuagint 9.5 instead of 58, the Berean Bible 9 instead of 86 and the Heidelberg
   inscriptions 11.5 instead of 260. In a browser, the Hebrew Bible takes 3 seconds instead of 31, and
   220 MB of memory. Where the site has no pack, the sources serve as before.
+
+## 2026-12-24
+
 - **Big texts need less memory**: the tables of `wlc` and `bsb` are read line by line from their
   bytes (`Loader.lines`), and the builder of packs keeps equal values once (`SharedStrings`). The
   Hebrew Bible needs at most 668 MB in a browser, before 1,639, and 347 MB on a computer, before
