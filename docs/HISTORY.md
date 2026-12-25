@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Manuscript doubt inspection in `ScreenPage` and `FolioScanView`:** Added a `Doubts (N)` tab to
+  `ScreenPage` (`app/lib/pages/screen_page.dart`) whenever a pack carries `doubt` annotations (e.g.
+  from `folio transcribe`, `folio expand`, or `folio translate`), listing passage ref, confidence,
+  reason, and diplomatic text with tap-to-jump; added a cross-folio `Next doubt` button to
+  `FolioScanView` (`app/lib/parts/folio_scan.dart`) that steps across folio boundaries directly to
+  the next doubtful line; added German/French translations and widget tests in `screen_test.dart`
+  and `folio_scan_test.dart`.
 - **Catalog layout, unvocalized Greek and Hebrew, and hadiths**: merged `origin/main` and open
   PR #11 (Migne Greek works, Augustine/Ambrose/Jerome/Bede, citations/ witnesses/ manuscript
   review) with the medieval-sources lane; brought in the unmerged `FD-7` measurement commit.

@@ -438,6 +438,7 @@ const german = {
   'Folio {0}': 'Folio {0}',
   'Lines': 'Zeilen',
   'Doubts ({0})': 'Unsicher ({0})',
+  'Next doubt': 'Nächste unsichere Stelle',
   'Choose scan image': 'Scan-Bild wählen',
   'Scan image: {0}': 'Scan-Bild: {0}',
   'Select a line on the folio to jump to it':

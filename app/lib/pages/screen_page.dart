@@ -7,10 +7,11 @@ import '../theme.dart';
 import '../words/words.dart';
 import 'search_page.dart';
 
-enum _ScreenTab { issues, variants }
+enum _ScreenTab { issues, variants, doubts }
 
-/// Mechanical orthography QA ([screenPack]) and intra-text spelling-variant
-/// discovery ([spellingCandidates]) for one text, offline in the app.
+/// Mechanical orthography QA ([screenPack]), intra-text spelling-variant
+/// discovery ([spellingCandidates]), and HTR/translation doubt inspection for
+/// one text, offline in the app.
 class ScreenPage extends StatefulWidget {
   const ScreenPage({super.key, required this.pack, this.onJump});
 
@@ -25,6 +26,20 @@ class ScreenPage extends StatefulWidget {
 
 class _ScreenPageState extends State<ScreenPage> {
   late final bool _hasEdition = widget.pack.layerNames.contains(editionLayer);
+  late final List<({int passage, String ref, String reason, double? conf, String text})> _doubts = [
+    for (final a in widget.pack.annotations)
+      if (a.type == 'doubt' && a.start < widget.pack.tokenCount)
+        () {
+          final p = widget.pack.passageOf(a.start);
+          return (
+            passage: p,
+            ref: widget.pack.refs[p],
+            reason: a.data['reason'] ?? a.data['text'] ?? '',
+            conf: double.tryParse(a.data['conf'] ?? ''),
+            text: widget.pack.passageText(p),
+          );
+        }(),
+  ]..sort((a, b) => a.passage.compareTo(b.passage));
   late String _layer = 'text';
   _ScreenTab _tab = _ScreenTab.issues;
   ScreenKind? _kind;
@@ -76,6 +91,7 @@ class _ScreenPageState extends State<ScreenPage> {
     final shelf = ShelfScope.of(context);
     final info = widget.pack.info;
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final report = _reportFor(_layer);
     final variants = _variantsFor(_layer);
 
@@ -89,7 +105,13 @@ class _ScreenPageState extends State<ScreenPage> {
         if ((report.counts[k] ?? 0) > 0) k,
     ];
 
-    final itemCount = (_tab == _ScreenTab.issues ? shownFindings.length : variants.length) + 1;
+    final itemCount =
+        switch (_tab) {
+          _ScreenTab.issues => shownFindings.length,
+          _ScreenTab.variants => variants.length,
+          _ScreenTab.doubts => _doubts.length,
+        } +
+        1;
 
     return Scaffold(
       appBar: AppBar(title: Text(tr('Check text'))),
@@ -123,9 +145,14 @@ class _ScreenPageState extends State<ScreenPage> {
                             value: _ScreenTab.variants,
                             label: Text('${tr('Spelling variants')} (${variants.length})'),
                           ),
+                          if (_doubts.isNotEmpty)
+                            ButtonSegment(
+                              value: _ScreenTab.doubts,
+                              label: Text(tr('Doubts ({0})', [_doubts.length])),
+                            ),
                         ],
                       ),
-                      if (_hasEdition) ...[
+                      if (_hasEdition && _tab != _ScreenTab.doubts) ...[
                         const SizedBox(height: 10),
                         Wrap(
                           spacing: 8,
@@ -215,6 +242,50 @@ class _ScreenPageState extends State<ScreenPage> {
                           style: readingStyle(context, info.language, shelf.textSize * 0.94),
                         ),
                         Text(f.detail, style: theme.textTheme.bodySmall),
+                      ],
+                    ),
+                  ),
+                );
+              }
+
+              if (_tab == _ScreenTab.doubts) {
+                final d = _doubts[i - 1];
+                final meta = [
+                  if (d.conf case final c?) '${(c * 100).round()} %',
+                  if (d.reason.isNotEmpty) d.reason,
+                ].join(' · ');
+                return InkWell(
+                  onTap: widget.onJump == null ? null : () => _jumpTo(d.passage),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            Text(
+                              shownRef(d.ref, info.references),
+                              style: theme.textTheme.bodySmall,
+                            ),
+                            if (meta.isNotEmpty) ...[
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  meta,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.labelSmall?.copyWith(color: colors.error),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          d.text,
+                          textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+                          style: readingStyle(context, info.language, shelf.textSize * 0.94),
+                        ),
                       ],
                     ),
                   ),

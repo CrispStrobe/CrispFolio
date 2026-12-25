@@ -440,6 +440,7 @@ const french = {
   'Folio {0}': 'Folio {0}',
   'Lines': 'Lignes',
   'Doubts ({0})': 'Incertains ({0})',
+  'Next doubt': 'Passage incertain suivant',
   'Choose scan image': 'Choisir l’image du folio',
   'Scan image: {0}': 'Image du folio : {0}',
   'Select a line on the folio to jump to it': 'Sélectionnez une ligne sur le folio pour y accéder',

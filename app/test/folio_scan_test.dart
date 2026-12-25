@@ -123,6 +123,15 @@ void main() {
     expect(find.text('Folio 12v'), findsOneWidget);
     expect(find.text('Doubts (1)'), findsNothing);
 
+    // Next doubt jumps across folio boundaries back to the doubtful line on 12r.
+    await tester.tap(find.byTooltip('Next doubt'));
+    await tester.pumpAndSettle();
+    expect(find.text('Folio 12r'), findsOneWidget);
+    expect(
+      find.descendant(of: find.byType(FolioScanView), matching: find.text('12r.2')),
+      findsOneWidget,
+    );
+
     // Toggle scan closed and open again via AppBar action.
     await tester.tap(find.byTooltip('Close'));
     await tester.pumpAndSettle();

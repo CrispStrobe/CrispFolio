@@ -129,4 +129,47 @@ void main() {
     expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, 'كتاب');
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('ScreenPage lists HTR doubt annotations and jumps to the doubtful line', (
+    tester,
+  ) async {
+    final page = ManuscriptPage(
+      folio: '1r',
+      image: '1r.jpg',
+      width: 1000,
+      height: 1400,
+      regions: [
+        ManuscriptRegion(
+          id: 'r1',
+          type: 'MainZone',
+          lines: [
+            ManuscriptLine(id: 'l1', text: 'In principio erat uerbum', confidence: 0.96),
+            ManuscriptLine(id: 'l2', text: 'et uerbum erat apud dnm', confidence: 0.58),
+          ],
+        ),
+      ],
+    );
+    final imported = importManuscriptPages([page], info('ms-doubt', 'la', 'plain'));
+    final shelf = await shelfWith([imported]);
+
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of ms-doubt'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Check text'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ScreenPage), findsOneWidget);
+    expect(find.text('Doubts (1)'), findsOneWidget);
+
+    await tester.tap(find.text('Doubts (1)'));
+    await tester.pumpAndSettle();
+    expect(find.text('et uerbum erat apud dnm'), findsOneWidget);
+    expect(find.textContaining('58 %'), findsOneWidget);
+
+    // Tapping the doubtful line closes ScreenPage and returns to the reader.
+    await tester.tap(find.text('et uerbum erat apud dnm'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ScreenPage), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 }

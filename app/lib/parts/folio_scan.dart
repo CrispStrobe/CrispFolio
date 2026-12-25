@@ -291,6 +291,28 @@ class _FolioScanViewState extends State<FolioScanView> {
     widget.onSelectPassage(widget.pages[next].firstPassage);
   }
 
+  List<({int pageIndex, FolioLine line})> get _allDoubts => [
+    for (var i = 0; i < widget.pages.length; i++)
+      for (final line in widget.pages[i].lines)
+        if (line.doubtful) (pageIndex: i, line: line),
+  ];
+
+  void _nextDoubt(int activePassage) {
+    final doubts = _allDoubts;
+    if (doubts.isEmpty) return;
+    final target = doubts.firstWhere(
+      (d) => d.line.passage > activePassage,
+      orElse: () => doubts.first,
+    );
+    if (target.pageIndex != _pageIndex) {
+      setState(() {
+        _pageIndex = target.pageIndex;
+        _transform.value = Matrix4.identity();
+      });
+    }
+    widget.onSelectPassage(target.line.passage);
+  }
+
   ImageProvider? _resolveImage(FolioPage page) {
     final local = widget.localImages[page.folio];
     if (widget.imageProviderBuilder != null) {
@@ -324,6 +346,7 @@ class _FolioScanViewState extends State<FolioScanView> {
     final page = _page;
     final activePassage = widget.selectedPassage ?? widget.currentPassage;
     final activeLine = page.lines.where((l) => l.passage == activePassage).firstOrNull;
+    final hasAnyDoubts = widget.pages.any((p) => p.doubtCount > 0);
     final image = _resolveImage(page);
 
     return ColoredBox(
@@ -373,6 +396,13 @@ class _FolioScanViewState extends State<FolioScanView> {
                     selected: _showDoubts,
                     visualDensity: VisualDensity.compact,
                     onSelected: (v) => setState(() => _showDoubts = v),
+                  ),
+                if (hasAnyDoubts)
+                  IconButton(
+                    icon: Icon(Icons.report_problem_outlined, size: 20, color: colors.error),
+                    tooltip: tr('Next doubt'),
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () => _nextDoubt(activePassage),
                   ),
                 if (widget.onAttachImage != null)
                   IconButton(
