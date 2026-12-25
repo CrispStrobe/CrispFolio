@@ -5,6 +5,28 @@ import 'package:test/test.dart';
 
 void main() {
   group('DID-05 Latin hexameter scansion layer', () {
+    test('Greek names and Latin quantities preserve the marked word break', () {
+      // Vergil, Aen. 6 and 7. Source marks credited in docs/HEXAMETER.md.
+      final theseus = scanLatinHexameter('infelix Theseus Phlegyasque miserrimus omnis');
+      expect(theseus.suggestedCaesura, (foot: 3, offset: 1, after: 5, wordIndex: 1));
+      final trojan = scanLatinHexameter('sanguine Troiano et Rutulo dotabere virgo');
+      expect(trojan.suggestedCaesura, (foot: 3, offset: 1, after: 6, wordIndex: 2));
+    });
+
+    test('mixed text screening allows regular verse and respects explicit lengths', () {
+      expect(
+        scanLatinHexameter(
+          'Arma virumque cano Troiae qui primus ab oris',
+          mixedText: true,
+        ).resolved,
+        isTrue,
+      );
+      expect(scanLatinHexameter(List.filled(12, 'mā').join(' '), mixedText: true).resolved, isTrue);
+      const prose = 'Hi omnes lingua institutis legibus inter se';
+      expect(scanLatinHexameter(prose).resolved, isTrue);
+      expect(scanLatinHexameter(prose, mixedText: true).resolved, isFalse);
+    });
+
     test('a weak double spondee does not establish a verse', () {
       expect(scanLatinHexameter('Eodem die naves in portum venerunt').resolved, isFalse);
       final marked = scanLatinHexameter(List.filled(12, 'mā').join(' '));

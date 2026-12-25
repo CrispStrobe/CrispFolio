@@ -432,7 +432,19 @@ bool _joinedEu(String word, int offset) {
   final lower = word.toLowerCase();
   if (offset == 0) return lower.length == 2 || !_isVowelChar(lower[2]);
   if (offset == 1 && lower.startsWith('teucr')) return true;
-  return const {'ceu', 'neu', 'seu', 'heu', 'heus', 'orpheus'}.contains(lower);
+  return const {
+    'ceu',
+    'neu',
+    'seu',
+    'heu',
+    'heus',
+    'orpheus',
+    'theseus',
+    'perseus',
+    'peleus',
+    'atreus',
+    'tydeus',
+  }.contains(lower);
 }
 
 const _mutes = {'p', 't', 'c', 'b', 'd', 'g', 'f'};
@@ -473,6 +485,10 @@ final _quantityHints = <String, String>{
   for (final form
       in '''
     mē tē sē dē ē quī quōs quā sī sīc ō nōbīs sēsē
+    trōiānus trōiāna trōiānō trōiānīs trōiānōs trōiānum
+    rŭtŭlō rŭtŭlī rŭtŭlōs crīnīta crīnītus lībāte lĭbĕt
+    pătĕrās prĕcĭbŭs grăvĭdī lăcĕssīta cedrō itălus
+    ĕquīs quattŭŏr stīpĭtĭs dīvĭtĭs fīnĭbŭs gĕrŭnt gĕrĭt prŏhĭbĕnt quŏquĕ mĕmŏrĭa tĕnĕō pĕtīvĭt
     sĭbi tĭbi ŭbi ĭbi tămĕn sŭpĕr măgĭs ĕnĭm ĭtĕm ĭtăquĕ
     sĕnātōrēs pūblĭca pūblĭcam dĭū pŭella pŭellam mĕrīdiem
     lĭbrum lĭbrōs mĕam amīcus amīcum dŏmum dŏmī fēcit
@@ -542,7 +558,15 @@ class _RawSyllable {
 /// length by position (with *muta cum liquida* left flexible), and vowel /
 /// `-m` elision before initial vowels or `h-`. Refuses Greek input explicitly.
 /// Use [scanGreekHexameter] for epic Greek.
-HexameterLineScan scanLatinHexameter(String line, {String ref = '', String language = 'la'}) {
+///
+/// Set [mixedText] for conservative screening when the input may be prose.
+/// This excludes uncommon cadences, including some genuine epic lines.
+HexameterLineScan scanLatinHexameter(
+  String line, {
+  String ref = '',
+  String language = 'la',
+  bool mixedText = false,
+}) {
   final code = language.toLowerCase().split('-').first;
   if ((code != 'la' && code != 'lat') || _greekScriptRe.hasMatch(line)) {
     throw const FormatException('scanLatinHexameter expects Latin input');
@@ -571,7 +595,15 @@ HexameterLineScan scanLatinHexameter(String line, {String ref = '', String langu
   int? fewest;
   for (final bronze in [false, if (ambiguousAir) true]) {
     for (final splitU in [false, if (ambiguousU) true]) {
-      final reading = _scanLatin(words, line, ref, language, bronze: bronze, splitU: splitU);
+      final reading = _scanLatin(
+        words,
+        line,
+        ref,
+        language,
+        bronze: bronze,
+        splitU: splitU,
+        mixedText: mixedText,
+      );
       best ??= reading.scan;
       if (!reading.scan.resolved) continue;
       if (fewest == null || reading.conflicts < fewest) {
@@ -591,6 +623,7 @@ HexameterLineScan scanLatinHexameter(String line, {String ref = '', String langu
   String language, {
   required bool bronze,
   required bool splitU,
+  required bool mixedText,
 }) {
   final raw = <_RawSyllable>[];
   final elisions = <ElisionMark>[];
@@ -811,6 +844,12 @@ HexameterLineScan scanLatinHexameter(String line, {String ref = '', String langu
               .length >=
           2;
   final marked = raw.any((v) => _longVowels.contains(v.text) || v.fixedShort);
+  final single = raw[active[active.length - 2]].wordIndex != tail;
+  if (mixedText &&
+      !marked &&
+      (noBreak || single || longEnding || spondaic || conflicts > 0 || doubtful >= 2)) {
+    return decline('Insufficient evidence for verse in mixed Latin text');
+  }
   if (!marked &&
       (weakClose ||
           conflicts >= 3 ||

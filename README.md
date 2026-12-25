@@ -374,9 +374,11 @@ Map reference IDs such as `Il.1.1`, `Od.1.2` and `Hymn.4.1` to five letters each
 incorrect references and accuracy on submitted lines. No submissions means null
 accuracy.
 
-The Dart scanners matched all five variable feet on 1,457 of 1,585 new Latin
-lines and 518 of 523 new Greek lines. The Latin elision test matched all 597
-annotated word positions in this sample. The reader keeps the conventional
+On 4,004 held-out Latin lines the scanner matched 3,745 foot patterns and
+70 of 72 explicitly marked caesurae. Greek matched 518 of 523 patterns in
+the earlier evaluation. For uncertain genres, Dart callers can use
+`scanLatinHexameter(line, mixedText: true)`. It accepted 2 of 90 new prose
+windows instead of 9, at the cost of 145 correct verse scans. The reader keeps the conventional
 caesura choice. The [evaluation guide](docs/HEXAMETER.md) compares it with
 an experimental alternative, reports prose false positives and gives the
 source credits and commands to repeat the checks.

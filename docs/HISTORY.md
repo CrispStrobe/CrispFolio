@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **DID-05**. Improved Latin syllable grouping and added optional mixed-text
+  screening. [Break and prose tests](HEXAMETER.md) cover twelve additional
+  books of verse and five more prose authors.
+
 - **DID-05**. Added a comparison of proposed caesurae, separate Latin elision
   scoring and a stricter check on double spondees. The [new test sets](HEXAMETER.md)
   cover three more books and prose windows from Caesar.

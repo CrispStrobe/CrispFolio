@@ -69,15 +69,28 @@ void main() {
     );
   });
 
-  for (final (name, count, ceiling) in [
-    ('latin_prose', 30, 0),
-    ('latin_prose_blind', 24, 2),
-    ('caesar_windows', 24, 4),
+  for (final (name, count, ceiling, mixedCeiling) in [
+    ('latin_prose', 30, 0, 0),
+    ('latin_prose_blind', 24, 1, 0),
+    ('caesar_windows', 24, 2, 0),
+    ('cicero_windows', 21, 3, 2),
+    ('sallust_windows', 17, 3, 0),
+    ('livy_windows', 19, 1, 0),
+    ('nepos_windows', 16, 1, 0),
+    ('tacitus_windows', 17, 1, 0),
   ]) {
     test('$name false positives', () {
       final path = 'test/data/$name.txt';
       final file = File(path).existsSync() ? File(path) : File('packages/folio_tools/$path');
       final rows = file.readAsLinesSync();
+      expect(rows, hasLength(count));
+      if (name.endsWith('_windows')) {
+        expect(rows.every((line) => line.split(' ').length == 7), isTrue);
+      }
+      expect(
+        rows.where((s) => scanLatinHexameter(s, mixedText: true).resolved).length,
+        lessThanOrEqualTo(mixedCeiling),
+      );
       expect(rows.toSet(), hasLength(count));
       expect(rows.where((s) => scanLatinHexameter(s).resolved).length, lessThanOrEqualTo(ceiling));
     });
