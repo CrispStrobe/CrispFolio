@@ -1,0 +1,115 @@
+import 'dart:convert';
+
+import 'package:crispfolio/data/storage.dart';
+import 'package:crispfolio/pages/contribute_page.dart';
+import 'package:crispfolio/pages/proofread_page.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+ImportResult _ocrText() => importPlain(
+  'In principio ſapientia.\n\nDoc- ta ﬁdes.',
+  PackInfo(
+    id: 'cusanus-ocr',
+    title: 'De docta ignorantia',
+    author: 'Nicolaus Cusanus',
+    language: 'la',
+    references: 'plain',
+    licence: Licence.parse('CC0-1.0'),
+    attribution: 'Paris 1514 scan',
+    source: 'https://example.org/cusanus',
+  ),
+);
+
+void main() {
+  testWidgets('ProofreadPage fixes OCR, shows word diff, saves, and updates status', (
+    tester,
+  ) async {
+    final storage = MemoryStorage();
+    final shelf = await shelfWith([_ocrText()], storage: storage);
+    final pack = await shelf.open('cusanus-ocr');
+
+    await show(tester, shelf, const Size(1100, 900));
+    final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
+    nav.push(MaterialPageRoute<void>(builder: (_) => ProofreadPage(pack: pack))).ignore();
+    await tester.pumpAndSettle();
+
+    expect(find.text('0 / 2 proofread · 0 validated · 0 problematic'), findsOneWidget);
+
+    // Apply 1-click long-s fix on passage 0 and check word diff appears.
+    await tester.tap(find.text('Fix long s & ligatures'));
+    await tester.pumpAndSettle();
+    expect(find.text('Changes against raw OCR'), findsOneWidget);
+    expect(find.text('Revert to raw OCR'), findsOneWidget);
+
+    // Save & mark proofread -> advances to passage 1 and persists edits.
+    await tester.tap(find.text('Save & mark proofread'));
+    await tester.pumpAndSettle();
+    expect(find.text('1 / 2 proofread · 0 validated · 0 problematic'), findsOneWidget);
+
+    final updated = await shelf.open('cusanus-ocr');
+    expect(updated.passageText(0).trim(), 'In principio sapientia.');
+    expect(proofreadStateOf(updated, 0).status, ProofreadStatus.proofread);
+    expect(proofreadStateOf(updated, 0).rawOcr, 'In principio ſapientia.');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('ContributePage validates rights and uploads bundle to configured server', (
+    tester,
+  ) async {
+    final storage = MemoryStorage();
+    final shelf = await shelfWith([_ocrText()], storage: storage);
+    shelf
+      ..hubEndpoint = 'https://crispstro.be/api/contributions'
+      ..ocrEndpoint = 'https://crispstro.be/api/ocr';
+    await shelf.saveSettings();
+    final reloaded = await shelfWith(const [], storage: storage);
+    expect(reloaded.hubEndpoint, 'https://crispstro.be/api/contributions');
+    expect(reloaded.ocrEndpoint, 'https://crispstro.be/api/ocr');
+
+    String? postedUrl;
+    Map<String, Object?>? postedBody;
+    final mockClient = MockClient((req) async {
+      postedUrl = req.url.toString();
+      postedBody = jsonDecode(req.body) as Map<String, Object?>;
+      return http.Response('{"ok": true}', 201);
+    });
+
+    final pack = await shelf.open('cusanus-ocr');
+    await show(tester, shelf, const Size(1000, 1200));
+    final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
+    nav
+        .push(
+          MaterialPageRoute<void>(
+            builder: (_) => ContributePage(pack: pack, httpClient: mockClient),
+          ),
+        )
+        .ignore();
+    await tester.pumpAndSettle();
+
+    expect(
+      find.textContaining('authors/nicolaus-cusanus/works/de-docta-ignorantia/'),
+      findsOneWidget,
+    );
+
+    // Enter contributor credit, confirm rights, and upload to server.
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Contributor credit'),
+      'Christian Strobele',
+    );
+    await tester.tap(find.byType(CheckboxListTile));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Upload to server'));
+    await tester.pumpAndSettle();
+
+    expect(postedUrl, 'https://crispstro.be/api/contributions');
+    expect(postedBody?['fileName'], 'de-docta-ignorantia-la-ocr-correction.crisp-contrib.zip');
+    expect((postedBody?['manifest'] as Map<String, Object?>)['licence'], 'CC-BY-4.0');
+    expect(tester.takeException(), isNull);
+  });
+}

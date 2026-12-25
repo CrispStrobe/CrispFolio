@@ -12,6 +12,7 @@ import 'package:http/http.dart' as http;
 
 import 'cancel.dart';
 import 'folder.dart';
+import 'iiif_fetch.dart';
 import 'library.dart';
 
 /// Image extensions accepted by `folio transcribe`.
@@ -199,6 +200,7 @@ resolveFolioSources(
   String? folioRange,
   int maxImageWidth = 2000,
   http.Client? client,
+  IiifHttpCache? manifestCache,
 }) async {
   if (inputs.isEmpty) {
     throw UserError('Give at least one image file, folder, or IIIF manifest');
@@ -214,18 +216,19 @@ resolveFolioSources(
       final ownClient = client == null;
       final httpClient = client ?? http.Client();
       try {
-        final String manifestJson;
+        final IiifManifest manifest;
         if (isUrl) {
-          final uri = Uri.parse(single);
-          final response = await httpClient.get(uri);
-          if (response.statusCode != 200) {
-            throw UserError('Cannot fetch IIIF manifest $single (HTTP ${response.statusCode})');
-          }
-          manifestJson = utf8.decode(response.bodyBytes);
+          final fetched = await fetchIiifManifestConditional(
+            Uri.parse(single),
+            client: httpClient,
+            cache: manifestCache,
+            maxHeight: maxImageWidth,
+          );
+          manifest = fetched.manifest;
         } else {
-          manifestJson = await File(single).readAsString();
+          final manifestJson = await File(single).readAsString();
+          manifest = parseIiifManifest(manifestJson, maxHeight: maxImageWidth);
         }
-        final manifest = parseIiifManifest(manifestJson, maxHeight: maxImageWidth);
         final canvases = _chosen(manifest, folioRange);
         final sources = <FolioImageSource>[], withoutImage = <String>[];
         for (var i = 0; i < canvases.length; i++) {

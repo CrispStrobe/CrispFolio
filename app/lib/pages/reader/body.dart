@@ -164,9 +164,7 @@ class _ReaderState extends State<_Reader> {
   void _syncRouteUrl() {
     final controller = _controller!;
     final ref = _pack.refs[controller.current.value];
-    final compared = _view == ReadingView.text
-        ? const <String>[]
-        : [for (final p in controller.compared) p.info.id];
+    final compared = [for (final p in controller.comparedIn(_view)) p.info.id];
     unawaited(
       SystemNavigator.routeInformationUpdated(
         uri: Uri.parse(readerRouteName(_info.id, compared: compared, ref: ref)),
@@ -585,10 +583,7 @@ class _ReaderState extends State<_Reader> {
     );
     final compared = controller.comparedIn(view);
     void openStatistics() => unawaited(
-      Navigator.push(
-        context,
-        MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack)),
-      ),
+      Navigator.push(context, MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
     );
     void openCitations() => unawaited(
       Navigator.push(
@@ -602,11 +597,8 @@ class _ReaderState extends State<_Reader> {
       Navigator.push(
         context,
         MaterialPageRoute<void>(
-          builder: (_) => CollationPage(
-            pack: _pack,
-            initialWitnessId: beside?.info.id,
-            onJump: _jump,
-          ),
+          builder: (_) =>
+              CollationPage(pack: _pack, initialWitnessId: beside?.info.id, onJump: _jump),
         ),
       ),
     );
@@ -620,6 +612,26 @@ class _ReaderState extends State<_Reader> {
     );
     void openExport() => unawaited(
       Navigator.push(context, MaterialPageRoute<void>(builder: (_) => ExportPage(_info))),
+    );
+    void openProofread() => unawaited(
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => ProofreadPage(
+            pack: _pack,
+            initialPassage: controller.current.value,
+            onJump: _jump,
+          ),
+        ),
+      ),
+    );
+    void openContribute() => unawaited(
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => ContributePage(pack: _pack, sourcePack: beside),
+        ),
+      ),
     );
     final canCite = hasCitationPeers(shelf, _info);
     final canCol = canCollate(shelf, _pack);
@@ -649,6 +661,8 @@ class _ReaderState extends State<_Reader> {
           ? null
           : () => setState(() => _showScan = !(_showScan ?? _wide)),
       scanOpen: scanOpen,
+      onProofread: openProofread,
+      onContribute: openContribute,
       onExport: openExport,
     );
     final page = Column(

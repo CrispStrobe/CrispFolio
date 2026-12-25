@@ -1,8 +1,11 @@
 import 'package:crispfolio/parts/details.dart';
 import 'package:crispfolio/parts/passage_text.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
 
 Pack _pack(String id, String text) {
   final info = PackInfo(
@@ -57,5 +60,59 @@ void main() {
     await tester.pump();
     expect(side(0).selected, isNull);
     expect(side(1).selected, isNull);
+  });
+
+  testWidgets('word usage scores collocations and filters installed counts by collection', (
+    tester,
+  ) async {
+    final plato = collections.firstWhere((c) => c.id == 'plato');
+    final aristotle = collections.firstWhere((c) => c.id == 'aristotle');
+    PackInfo sourced(String id, String source) => PackInfo(
+      id: id,
+      title: 'Title of $id',
+      language: 'grc',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'test',
+      source: source,
+    );
+    final plato1 = importPlain(
+      [
+        for (var i = 0; i < 4; i++) 'δῶρα καί',
+        for (var i = 0; i < 3; i++) 'δῶρα ἱερόν',
+        for (var i = 0; i < 20; i++) 'καί ἄλλος καί',
+      ].join('\n\n'),
+      sourced('plato-1', plato.source),
+    );
+    final aristotle1 = importPlain('δῶρα δῶρα', sourced('aristotle-1', aristotle.source));
+    final shelf = await shelfWith([plato1, aristotle1]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of plato-1'));
+    await tester.pumpAndSettle();
+
+    await tapWord(tester, 'δῶρα');
+    await tester.tap(find.text('Usage in this edition'));
+    await tester.pumpAndSettle();
+
+    // Default neighbour mode is Frequency; switching to Distinctiveness surfaces ἱερόν.
+    expect(find.text('Most frequent after'), findsOneWidget);
+    await tester.tap(find.text('Distinctiveness'));
+    await tester.pumpAndSettle();
+    expect(find.text('Most distinctive after'), findsOneWidget);
+    expect(find.textContaining('ἱερόν × 3'), findsOneWidget);
+
+    // Filter installed-text counts to Plato only (7 occurrences in 1 text vs 9 in 2 texts).
+    await tester.tap(find.text(plato.title));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Count in installed texts'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('δῶρα × 7 · ${plato.title} 1/1'), findsOneWidget);
+
+    // Switching back to All counts both Plato and Aristotle (9 occurrences in 2 texts).
+    await tester.tap(find.text('All'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Count in installed texts'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('δῶρα × 9 · Texts counted 2/2'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

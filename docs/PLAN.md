@@ -156,10 +156,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       against installed editions. Review unlabelled results, expand beyond Matthew with
       independent Latin prose and harder controls, and report coverage by mode. Keep
       possible echoes distinct from verified citations.
-    - **DID-02 · Logeion / Alpheios**. Add a named collection filter to installed-text
-      counts, score collocations against background frequency and distinguish parser
-      suggestions (item 21) from analyses already recorded in the edition. Check the
-      dictionary columns on real tablets and profile large Hebrew and Greek libraries.
+    - **DID-02 · Logeion / Alpheios**. Named collection filter for installed-text counts
+      (`collectionsOf`) and background-frequency collocation scoring (`WordUsage.collocationsBefore`
+      / `collocationsAfter` with Frequency/Distinctiveness toggle) are done. Still open:
+      distinguish parser suggestions (item 21) from analyses already recorded in the edition, check
+      the dictionary columns on real tablets and profile large Hebrew and Greek libraries.
     - **DID-03 · Sefaria / Scaife / Perseus**. Open a cited range alongside commentary and
       translations. Round-trip edition, start and end through a shareable link. Exercise
       Hebrew RTL, mismatched verse numbering and missing editions without silent substitution.
@@ -181,3 +182,33 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     from inaccessible editions, and bibliographic record counts from digitised/transcribed
     witness counts. No bulk import of restricted or unverified catalogues or scans; preserve
     existing separately controlled optional-collection and store-build policies.
+
+27. **OCR Correction Mode, Contributions & Optional `crispstro.be` Companion Server**:
+    - **Done (Phase 1 — client-side & pure Dart)**:
+      - Pure-Dart non-destructive proofreading engine (`proofread.dart`: `ProofreadStatus` 4-state
+        Wikisource workflow `unproofread` / `problematic` / `proofread` / `validated`, raw OCR
+        snapshot preservation in `ocr` annotations, line/page bbox remapping on passage edits,
+        word-level `proofreadDiff`, and 1-click mechanical fixes `applyQuickOcrFixes`).
+      - Side-by-side `ProofreadPage` (`FolioScanView` + standalone scan attach + 4-state status
+        badges + inline diff + optional Vision-LLM / OCR endpoint trigger) accessible from Reader
+        `Options` and `ScreenPage`.
+      - Licence-checked `ContributionArchive` (`contribution.dart`) & `ContributePage` packaging
+        canonical `authors/<author>/works/<work>/...` TEI + `.folio` + SHA-256 `manifest.json`
+        `.crisp-contrib.zip` archives and posting to a configurable `hubEndpoint` / `ocrEndpoint`
+        in `SettingsPage`.
+    - **Next (Phase 2 — lightweight `crispstro.be` companion server)**:
+      - Deploy a small CPU-only companion API on `crispstro.be` (Docker Compose behind Caddy/Nginx,
+        keeping the Flutter web app static):
+        1. **IIIF CORS image proxy** (`/api/iiif-proxy`) so browsers can crop/OCR scans from
+           libraries with restrictive CORS headers (Gallica, MDZ, e-codices, Vatican).
+        2. **Contribution intake → GitHub/Hugging Face PR bridge** (`POST /api/contributions`):
+           validates schema + SPDX licence + size limits and opens a reviewable PR against
+           `cstr/crispfolio-sources` under a bot account, so humanities scholars never need Git.
+        3. **CPU OCR + burst serverless GPU HTR** (`POST /api/ocr`): Tesseract 5 (`lat`, `grc`,
+           `deu_frak`, `heb`, `ara`) on CPU for printed books, plus optional on-demand serverless
+           GPU (Modal / RunPod / HF ZeroGPU) for neural HTR (`Kraken`, `Surya`, `olmOCR`,
+           `Lector`) on manuscripts/incunabula ($0 idle cost).
+        4. **Collaborative multi-scholar proofreading locks** (`GET/PUT /api/books/{id}/pages/{n}`)
+           enforcing independent 2nd-reviewer `Validated` status.
+      - Client enhancements: 1:1 cropped active-line loupe strip above the active editor input and
+        live dictionary fuzzy-spellcheck suggestions while proofreading.

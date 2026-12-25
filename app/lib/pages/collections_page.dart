@@ -333,92 +333,87 @@ class _CollectionsPageState extends State<CollectionsPage> {
 
     final filterBar = Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(
-          children: [
-            if (widget.collection == null) ...[
-              PopupMenuButton<bool>(
-                tooltip: tr('Group by'),
-                onSelected: (v) => setState(() => _byAuthor = v),
-                itemBuilder: (_) => [
-                  PopupMenuItem(value: true, child: Text(tr('By author'))),
-                  PopupMenuItem(value: false, child: Text(tr('By source'))),
-                ],
-                child: _filterChip(
-                  context,
-                  label: _byAuthor ? tr('By author') : tr('By source'),
-                  active: _byAuthor,
-                ),
-              ),
-              const SizedBox(width: 8),
-              PopupMenuButton<String>(
-                tooltip: tr('Source'),
-                onSelected: (v) => setState(() => _collectionId = v.isEmpty ? null : v),
-                itemBuilder: (_) => [
-                  PopupMenuItem(value: '', child: Text(tr('All sources'))),
-                  if (catEntries.isNotEmpty)
-                    PopupMenuItem(
-                      value: _catalogueFilterId,
-                      child: Text('${tr('Catalogue')} (${grouped(catEntries.length)})'),
-                    ),
-                  const PopupMenuDivider(),
-                  for (final (c, works) in all)
-                    PopupMenuItem(
-                      value: c.id,
-                      child: Text('${trMessage(c.title)} (${grouped(works.length)})'),
-                    ),
-                ],
-                child: _filterChip(context, label: colLabel, active: _collectionId != null),
-              ),
-              const SizedBox(width: 8),
-            ],
-            PopupMenuButton<String>(
-              tooltip: tr('Language'),
-              onSelected: (v) => setState(() => _language = v.isEmpty ? null : v),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          if (widget.collection == null) ...[
+            PopupMenuButton<bool>(
+              tooltip: tr('Group by'),
+              onSelected: (v) => setState(() => _byAuthor = v),
               itemBuilder: (_) => [
-                PopupMenuItem(value: '', child: Text(tr('All languages'))),
-                const PopupMenuDivider(),
-                for (final e in languages)
-                  PopupMenuItem(
-                    value: e.key,
-                    child: Text('${trLanguage(e.key)} (${e.key}) · ${grouped(e.value)}'),
-                  ),
-              ],
-              child: _filterChip(context, label: langLabel, active: _language != null),
-            ),
-            const SizedBox(width: 8),
-            PopupMenuButton<_LicenceFilter>(
-              tooltip: tr('Licence'),
-              onSelected: (v) => setState(() => _licence = v),
-              itemBuilder: (_) => [
-                for (final f in _LicenceFilter.values)
-                  PopupMenuItem(value: f, child: Text(_licenceLabel(f))),
+                PopupMenuItem(value: true, child: Text(tr('By author'))),
+                PopupMenuItem(value: false, child: Text(tr('By source'))),
               ],
               child: _filterChip(
                 context,
-                label: _licenceLabel(_licence),
-                active: _licence != _LicenceFilter.all,
+                label: _byAuthor ? tr('By author') : tr('By source'),
+                active: _byAuthor,
               ),
             ),
-            if (_hasFilters) ...[
-              const SizedBox(width: 8),
-              TextButton(
-                onPressed: () {
-                  _pause?.cancel();
-                  _field.clear();
-                  setState(() {
-                    _query = '';
-                    _collectionId = null;
-                    _language = null;
-                    _licence = _LicenceFilter.all;
-                  });
-                },
-                child: Text(tr('Reset')),
-              ),
-            ],
+            PopupMenuButton<String>(
+              tooltip: tr('Source'),
+              onSelected: (v) => setState(() => _collectionId = v.isEmpty ? null : v),
+              itemBuilder: (_) => [
+                PopupMenuItem(value: '', child: Text(tr('All sources'))),
+                if (catEntries.isNotEmpty)
+                  PopupMenuItem(
+                    value: _catalogueFilterId,
+                    child: Text('${tr('Catalogue')} (${grouped(catEntries.length)})'),
+                  ),
+                const PopupMenuDivider(),
+                for (final (c, works) in all)
+                  PopupMenuItem(
+                    value: c.id,
+                    child: Text('${trMessage(c.title)} (${grouped(works.length)})'),
+                  ),
+              ],
+              child: _filterChip(context, label: colLabel, active: _collectionId != null),
+            ),
           ],
-        ),
+          PopupMenuButton<String>(
+            tooltip: tr('Language'),
+            onSelected: (v) => setState(() => _language = v.isEmpty ? null : v),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: '', child: Text(tr('All languages'))),
+              const PopupMenuDivider(),
+              for (final e in languages)
+                PopupMenuItem(
+                  value: e.key,
+                  child: Text('${trLanguage(e.key)} (${e.key}) · ${grouped(e.value)}'),
+                ),
+            ],
+            child: _filterChip(context, label: langLabel, active: _language != null),
+          ),
+          PopupMenuButton<_LicenceFilter>(
+            tooltip: tr('Licence'),
+            onSelected: (v) => setState(() => _licence = v),
+            itemBuilder: (_) => [
+              for (final f in _LicenceFilter.values)
+                PopupMenuItem(value: f, child: Text(_licenceLabel(f))),
+            ],
+            child: _filterChip(
+              context,
+              label: _licenceLabel(_licence),
+              active: _licence != _LicenceFilter.all,
+            ),
+          ),
+          if (_hasFilters)
+            TextButton(
+              onPressed: () {
+                _pause?.cancel();
+                _field.clear();
+                setState(() {
+                  _query = '';
+                  _collectionId = null;
+                  _language = null;
+                  _licence = _LicenceFilter.all;
+                });
+              },
+              child: Text(tr('Reset')),
+            ),
+        ],
       ),
     );
 
