@@ -40,9 +40,7 @@ class PhraseStatistics {
     final there = other == null ? null : _Words([other], numbers, null);
     here.count(_least);
     for (var length = 2; length <= longest; length++) {
-      final found = _count(here, there, length);
-      if (found.isEmpty) break;
-      _found.addAll(found);
+      if (!_count(here, there, length)) break;
     }
     _found.sort((a, b) => b.score.compareTo(a.score));
     _sequence = here.words;
@@ -74,8 +72,9 @@ class PhraseStatistics {
 
   /// Counts phrases of [length] words. They are made of a phrase one word
   /// shorter and another word, and only if all shorter phrases in them are
-  /// frequent enough. So little has to be kept.
-  List<_Phrase> _count(_Words here, _Words? there, int length) {
+  /// frequent enough. Returns whether any phrase of [length] came at least
+  /// [_least] times so longer phrases may still be formed.
+  bool _count(_Words here, _Words? there, int length) {
     final ids = <int, int>{}, vocabulary = _terms.length;
     final counts = <int>[], first = <int>[];
     void each(_Words words, void Function(int at, int key) act) {
@@ -96,9 +95,16 @@ class PhraseStatistics {
       counts[id]++;
       next[at] = id;
     });
+    var any = false;
     for (var i = 0; i < next.length; i++) {
-      if (next[i] >= 0 && counts[next[i]] < _least) next[i] = -1;
+      if (next[i] < 0) continue;
+      if (counts[next[i]] < _least) {
+        next[i] = -1;
+      } else {
+        any = true;
+      }
     }
+    if (!any) return false;
 
     final elsewhere = Int32List(counts.length);
     if (there != null) {
@@ -112,7 +118,7 @@ class PhraseStatistics {
       there.phrases = other;
     }
 
-    final out = <_Phrase>[], byId = List<_Phrase?>.filled(counts.length, null);
+    final byId = List<_Phrase?>.filled(counts.length, null);
     for (var id = 0; id < counts.length; id++) {
       final count = counts[id], at = first[id];
       if (count < _least) continue;
@@ -134,7 +140,7 @@ class PhraseStatistics {
         if (score < _surprising || count <= expected) continue;
       }
       final found = _Phrase(at, length, count, elsewhere[id], expected, score);
-      out.add(byId[id] = found);
+      _found.add(byId[id] = found);
       for (final i in [at, at + 1]) {
         final shorter = length == 2 ? null : _shorter[here.phrases[i]];
         if (shorter != null && shorter.count == count) shorter.whole = false;
@@ -142,7 +148,7 @@ class PhraseStatistics {
     }
     _shorter = byId;
     here.phrases = next;
-    return out;
+    return true;
   }
 
   static const _apostrophes = '’ʼ᾽᾿\'';

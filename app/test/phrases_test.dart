@@ -122,4 +122,36 @@ void main() {
     await tester.tap(find.byTooltip('Delete'));
     expect(field.text, 'ܫ');
   });
+
+  testWidgets('leaving PhrasesPage before counting finishes leaves no pending timer', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      text('here', ['ἐν ἀρχῇ ἦν ὁ λόγος', 'ἐν ἀρχῇ ἦν ὁ λόγος']),
+    ]);
+    await show(tester, shelf, phone);
+    final pack = await shelf.open('here');
+    final nav = Navigator.of(tester.element(find.byType(Scaffold).first));
+    nav.push(MaterialPageRoute<void>(builder: (_) => PhrasesPage(pack: pack))).ignore();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    nav.pop();
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Beta Code inserts converted Greek when submitted with Enter', (tester) async {
+    final field = TextEditingController();
+    addTearDown(field.dispose);
+    await tester.pumpWidget(
+      MaterialApp(home: Scaffold(body: ScriptKeysButton.forLanguages(field, ['grc']))),
+    );
+    await tester.tap(find.byType(ScriptKeysButton));
+    await tester.pumpAndSettle();
+    await choose(tester, 'Choose a keyboard', 'Greek, Beta Code');
+    await tester.enterText(find.byType(TextField), 'a)/nqrwpos');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(field.text, 'ἄνθρωπος');
+  });
 }

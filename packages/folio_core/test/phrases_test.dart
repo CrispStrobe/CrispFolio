@@ -76,6 +76,19 @@ void main() {
     expect(found.last.score, greaterThan(6.6));
   });
 
+  test('longer characteristic phrases are found even when shorter ones match both texts', () {
+    final here = packOf('en', [for (var i = 0; i < 10; i++) 'in the garden']);
+    final there = packOf('en', [
+      for (var i = 0; i < 10; i++) 'in the house',
+      for (var i = 0; i < 10; i++) 'the garden gate',
+    ]);
+    final stats = PhraseStatistics(here, other: there);
+    expect(stats.phrases(length: 2), isEmpty);
+    final three = stats.phrases(length: 3);
+    expect([for (final x in three) x.phrase], contains('in the garden'));
+    expect(three.firstWhere((x) => x.phrase == 'in the garden').there, 0);
+  });
+
   test('an apostrophe belongs to the word before it', () {
     final b = PackBuilder(info('grc'))..passage('1');
     for (var i = 0; i < 2; i++) {

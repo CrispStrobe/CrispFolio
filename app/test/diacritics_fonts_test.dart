@@ -192,7 +192,7 @@ void main() {
     expect(find.text('Word & phrase statistics'), findsOneWidget);
     expect(
       find.descendant(
-        of: find.byWidgetPredicate((w) => w is PopupMenuEntry),
+        of: find.byType(PopupMenuItem<String>),
         matching: find.text('Machine translation'),
       ),
       findsOneWidget,

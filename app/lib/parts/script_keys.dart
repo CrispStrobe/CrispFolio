@@ -320,6 +320,7 @@ class _ScriptKeysSheetState extends State<_ScriptKeysSheet> {
                 controller: _beta,
                 autofocus: true,
                 onChanged: (text) => setState(() => _preview = betaCodeToGreek(text)),
+                onSubmitted: (_) => _insert(_preview),
                 style: readingStyle(context, 'grc', 19, typed: true),
                 decoration: InputDecoration(
                   labelText: tr('Beta Code'),

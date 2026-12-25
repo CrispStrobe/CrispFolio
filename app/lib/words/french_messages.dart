@@ -33,6 +33,7 @@ const frenchMessages = {
   'mixed scripts ({0})': 'écritures mêlées ({0})',
   'unjoined line/page-break hyphen': 'trait de coupure de ligne ou de page non résolu',
   'vocalic V in capitals (→ {0})': 'V vocalique en capitales (→ {0})',
+  'Failed to download font ({0}): HTTP {1}': 'Impossible de télécharger la police ({0}) : HTTP {1}',
 
   // Kinds of aids
   'Dictionaries': 'Dictionnaires',

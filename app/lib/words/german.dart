@@ -495,6 +495,8 @@ const german = {
   'Analyses recorded for this form': 'Belegte Analysen dieser Form',
   'Most frequent before': 'Am häufigsten davor',
   'Most frequent after': 'Am häufigsten danach',
+  'Most distinctive before': 'Am auffälligsten davor',
+  'Most distinctive after': 'Am auffälligsten danach',
   'Dictionary form': 'Grundform',
   'Automatic matching': 'Automatisch',
   'Exact tokens': 'Exakter Wortlaut',
