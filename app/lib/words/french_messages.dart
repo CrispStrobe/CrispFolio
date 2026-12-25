@@ -170,8 +170,8 @@ const frenchMessages = {
   'Latin church fathers in the Vienna editions':
       'Pères de l’Église latins dans les éditions de Vienne',
   'Patrologia Latina, corrected selections': 'Patrologia Latina, choix corrigé',
-  'Machine-corrected selections from Migne’s Patrologia Latina, 1,278 works':
-      'Sélection corrigée automatiquement de la Patrologia Latina de Migne, 1 278 œuvres',
+  'Machine-corrected selections from Migne’s Patrologia Latina':
+      'Sélection corrigée automatiquement de la Patrologia Latina de Migne',
   'Patrologia Latina (Migne), all volumes': 'Patrologia Latina (Migne), tous les volumes',
   'All 221 volumes of J.-P. Migne’s Patrologia Latina (1844–1864), from public-domain scans, one volume at a time': 'Les 221 volumes de la Patrologia Latina de J.-P. Migne (1844–1864), numérisations du domaine public, volume par volume',
   'Patrologia Graeca (Migne), all volumes': 'Patrologia Graeca (Migne), tous les volumes',
@@ -224,8 +224,8 @@ const frenchMessages = {
   'The Robinson–Pierpont Byzantine Textform in unaccented, unaspirated Greek: all 27 books':
       'Le texte byzantin de Robinson–Pierpont en grec sans accents ni esprits : les 27 livres',
   'Project Ben-Yehuda: unpointed Hebrew': 'Projet Ben-Yehuda : hébreu non ponctué',
-  '715 public-domain Hebrew works from Project Ben-Yehuda, unpointed and without niqqud':
-      '715 œuvres hébraïques du domaine public du projet Ben-Yehuda, sans points ni niqqud',
+  'Public-domain Hebrew works from Project Ben-Yehuda, unpointed and without niqqud':
+      'Œuvres hébraïques du domaine public du projet Ben-Yehuda, sans points ni niqqud',
   'Unaccented Greek New Testament editions': 'Éditions du Nouveau Testament grec sans accents',
   'Five public-domain Greek New Testament editions, unaccented: Westcott–Hort, Elzevir, Stephanus, Scrivener and Antoniades (27 books each)': 'Cinq éditions du Nouveau Testament grec du domaine public, sans accents : Westcott–Hort, Elzevir, Stephanus, Scrivener et Antoniades (27 livres chacune)',
   'Tosefta (Lieberman Edition)': 'Tosefta (édition Lieberman)',

@@ -30,6 +30,7 @@ export 'src/migne_greek.dart';
 export 'src/ocr.dart' hide brokenWords;
 export 'src/report.dart';
 export 'src/scta.dart';
+export 'src/paged_tei.dart';
 export 'src/sefaria.dart';
 export 'src/sword.dart';
 export 'src/tatoeba.dart';

@@ -262,6 +262,21 @@ Completed plan items and lanes, newest first.
   over the end of a line. Three SCTA files hold no text and are left out (210 works). Credits name
   the site a text comes from; the volumes of Migne's Patrologia Graeca from the Internet Archive are
   marked as Latin, since their text recognition knew no Greek.
+- **Reader on phones**: all menus of the bar above the text are in sight at 320 px, as symbols where
+  words have no room. A long text opens before it is checked. The menu of texts to compare with
+  offers the Greek New Testament (its name was wrong, so it never did), no Hebrew Bible beside a
+  Gospel, and a translation in the language of the app. The details of a text say in words how its
+  places are named.
+- **Single books of the Bible**: the 162 books of the Greek New Testament and the 73 of the Vulgate
+  from Vetera Novis are cited like whole Bibles (`MAT.5.3`), so they are compared, searched and
+  found like them. All 35,809 verses of the Vulgate match the Clementina; of the 39,768 Greek ones,
+  39,696 are in Nestle 1904, and the others are differences of the editions.
+- **Edition Deutscher Idealismus by pages**: the numbers of its divisions only say how deep they are,
+  so passages had places such as `1.head51` and up to 17,798 words. `importPaged` cites page and
+  paragraph instead (`91.2`). Words, paragraphs and footnotes that a page cuts in two are whole
+  again. Marked hyphens (93,100 in Jacobi, Maimon, Reinhold and Schulze) are no longer in the words,
+  and running titles are no longer between them. Texts that are installed keep the old
+  places until they are downloaded again.
 
 ## 2026-12-24
 

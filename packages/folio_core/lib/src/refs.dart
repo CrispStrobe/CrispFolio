@@ -426,6 +426,12 @@ const _frenchNames = {
   'REV': 'Apocalypse',
 };
 
+/// The books of the New Testament. They come last in the list above.
+final _newTestament = _books.keys.skipWhile((code) => code != 'MAT').toSet();
+
+/// Whether [code] is a book of the New Testament.
+bool inNewTestament(String code) => _newTestament.contains(code);
+
 /// The name of a biblical book in [language] (`en`, `de`, `fr`), or [code] itself.
 String bookName(String code, {String language = 'en'}) =>
     switch (language) {

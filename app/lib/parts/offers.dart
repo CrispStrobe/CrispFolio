@@ -184,9 +184,6 @@ Future<void> showAbout(
       for (final e in annCounts.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
         '${e.key} (${grouped(e.value)})',
     ].join(', ');
-    final refInfo = info.references == 'bible'
-        ? '${info.references} · ${info.numbering ?? 'MT / NA'}'
-        : info.references;
     return AlertDialog(
       title: Text(info.shownTitle),
       content: SizedBox(
@@ -200,7 +197,7 @@ Future<void> showAbout(
               line(tr('Language'), '${trLanguage(info.language)} (${info.language})'),
               if (info.author case final a?) line(tr('Author'), a),
               if (info.shownEdition case final e?) line(tr('Edition'), e),
-              line(tr('Reference scheme'), refInfo),
+              line(tr('Reference scheme'), _places(info)),
               if (pack != null)
                 line(
                   tr('Size'),
@@ -223,6 +220,24 @@ Future<void> showAbout(
     );
   },
 );
+
+/// How places in a text are named.
+String _places(PackInfo info) => switch (info.references) {
+  'bible' => [
+    tr('Book, chapter and verse'),
+    switch (info.numbering) {
+      null => tr('counted as in the Hebrew and Greek texts'),
+      'eng' => tr('counted as in English Bibles'),
+      'lxx' => tr('counted as in the Septuagint'),
+      'vul' => tr('counted as in the Vulgate'),
+      _ => tr('counted differently from book to book'),
+    },
+  ].join(', '),
+  'lexicon' => tr('One entry for each word'),
+  'commentary' => tr('The passages it explains'),
+  'forms' => tr('One entry for the forms of each word'),
+  _ => tr('The numbers of the edition'),
+};
 
 /// What helps with reading [pack], to download and to use.
 class ReadingAids extends StatefulWidget {

@@ -171,8 +171,8 @@ const germanMessages = {
       'Bände von Migne, die kein anderes Korpus hat, mit Grundform und Wortart jedes Wortes',
   'Latin church fathers in the Vienna editions': 'Lateinische Kirchenväter in den Wiener Ausgaben',
   'Patrologia Latina, corrected selections': 'Patrologia Latina, korrigierte Auswahl',
-  'Machine-corrected selections from Migne’s Patrologia Latina, 1,278 works':
-      'Maschinell korrigierte Auswahl aus Mignes Patrologia Latina, 1.278 Werke',
+  'Machine-corrected selections from Migne’s Patrologia Latina':
+      'Maschinell korrigierte Auswahl aus Mignes Patrologia Latina',
   'Patrologia Latina (Migne), all volumes': 'Patrologia Latina (Migne), alle Bände',
   'All 221 volumes of J.-P. Migne’s Patrologia Latina (1844–1864), from public-domain scans, one volume at a time': 'Alle 221 Bände von J.-P. Mignes Patrologia Latina (1844–1864) aus gemeinfreien Scans, Band für Band',
   'Patrologia Graeca (Migne), all volumes': 'Patrologia Graeca (Migne), alle Bände',
@@ -224,8 +224,8 @@ const germanMessages = {
       'Byzantinisches griechisches Neues Testament (ohne Akzente)',
   'The Robinson–Pierpont Byzantine Textform in unaccented, unaspirated Greek: all 27 books': 'Der byzantinische Text der Robinson-Pierpont-Ausgabe in unakzentuiertem, unbehauchtem Griechisch: alle 27 Bücher',
   'Project Ben-Yehuda: unpointed Hebrew': 'Projekt Ben-Yehuda: unpunktiertes Hebräisch',
-  '715 public-domain Hebrew works from Project Ben-Yehuda, unpointed and without niqqud':
-      '715 gemeinfreie hebräische Werke aus dem Projekt Ben-Yehuda, unpunktiert und ohne Niqqud',
+  'Public-domain Hebrew works from Project Ben-Yehuda, unpointed and without niqqud':
+      'Gemeinfreie hebräische Werke aus dem Projekt Ben-Yehuda, unpunktiert und ohne Niqqud',
   'Unaccented Greek New Testament editions': 'Griechische Neutestament-Ausgaben ohne Akzente',
   'Five public-domain Greek New Testament editions, unaccented: Westcott–Hort, Elzevir, Stephanus, Scrivener and Antoniades (27 books each)': 'Fünf gemeinfreie Ausgaben des griechischen Neuen Testaments ohne Akzente: Westcott–Hort, Elzevir, Stephanus, Scrivener und Antoniades (je 27 Bücher)',
   'Tosefta (Lieberman Edition)': 'Tosefta (Lieberman-Ausgabe)',
