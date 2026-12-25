@@ -9,9 +9,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 **Taken** on 25 December 2026 by `claude/zen-faraday-sl211x`:
 
-- **Every page on a small phone and with large letters**: open the pages one after the other at 360 × 640,
-  at twice the letter size and in the Arabic direction, and repair what is cut off, hidden or needs too many rows.
-- **One runner for the checks**: Packages and App in one job (runners often have to be waited for).
+- **Word links to correct on a phone**: go through linking, correcting and comparing with a finger only.
 
 1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
    so far only Latin, German, French and Greek were seen in use. The same for footnotes, which

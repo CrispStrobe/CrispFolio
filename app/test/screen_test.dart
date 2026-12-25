@@ -73,8 +73,7 @@ void main() {
     expect(find.text('No mechanical orthography issues found.'), findsOneWidget);
 
     // Spelling variants tab shows caelum (2) and coelum (2), tapping opens SearchPage.
-    await tester.tap(find.text('Spelling variants (1)'));
-    await tester.pumpAndSettle();
+    await choose(tester, 'What is shown', 'Spelling variants (1)');
     expect(find.widgetWithText(ActionChip, 'caelum (2)'), findsOneWidget);
     expect(find.widgetWithText(ActionChip, 'coelum (2)'), findsOneWidget);
 
@@ -161,10 +160,7 @@ void main() {
     await tester.tap(find.byTooltip('Check text'));
     await tester.pumpAndSettle();
     expect(find.byType(ScreenPage), findsOneWidget);
-    expect(find.text('Doubts (1)'), findsOneWidget);
-
-    await tester.tap(find.text('Doubts (1)'));
-    await tester.pumpAndSettle();
+    await choose(tester, 'What is shown', 'Doubts (1)');
     expect(find.text('et uerbum erat apud dnm'), findsOneWidget);
     expect(find.textContaining('58 %'), findsOneWidget);
 
@@ -272,8 +268,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Text prüfen'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Unsicher (1)'));
-    await tester.pumpAndSettle();
+    await choose(tester, 'Was gezeigt wird', 'Unsicher (1)');
     expect(find.textContaining('geringe Erkennungssicherheit'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

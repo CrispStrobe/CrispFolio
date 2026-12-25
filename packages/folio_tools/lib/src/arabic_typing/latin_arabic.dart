@@ -173,11 +173,10 @@ class LatinToArabic {
         ..write(text.substring(at, piece.start))
         ..write(arabic);
       at = end;
-      final joins =
-          joinsNext(arabic) &&
-          at + 1 < text.length &&
-          text[at] == ' ' &&
-          _latinLetter.hasMatch(text[at + 1]);
+      final next = at + 1 < text.length && text[at] == ' '
+          ? _pieces.matchAsPrefix(text, at + 1)
+          : null;
+      final joins = joinsNext(arabic) && next != null && isReadable(next[0]!);
       if (joins) at++;
       if (at < text.length) {
         final mark = arabicPunctuation[text[at]];
@@ -192,7 +191,7 @@ class LatinToArabic {
   }
 
   static final _pieces = RegExp(
-    r"(?<![\p{L}\p{M}])[A-Za-z0-9'’‘ʼ`]+(?:-[A-Za-z0-9'’‘ʼ`]+)*(?![\p{L}\p{M}])",
+    r"(?<![\p{L}\p{M}/@._])[A-Za-z0-9'’‘ʼ`]+(?:-[A-Za-z0-9'’‘ʼ`]+)*(?![\p{L}\p{M}/@_]|://|\.[A-Za-z0-9])",
     unicode: true,
   );
   static final _spaces = RegExp(r'[ \u00A0]+');

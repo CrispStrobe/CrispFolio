@@ -194,6 +194,10 @@ final Map<String, List<(String, double)>> _assimilated = {
         '$vowel$doubled': [for (final (arabic, cost) in _parse(readings)) ('ال$arabic', cost + .5)],
 };
 
+final Map<String, List<(String, double)>> _capitalReadings = {
+  for (final MapEntry(:key, :value) in _capitals.entries) key: _parse(value),
+};
+
 bool _isConsonant(String unit) => !RegExp('^[aeiou]|^2[aeiou]').hasMatch(unit);
 
 /// A word in Latin letters with what each of its units can mean.
@@ -213,11 +217,9 @@ class LatinInput {
       final end = at + length == text.length;
       // A capital at the start may only be that of a sentence or name.
       final capital = length == 1 && at > 0 && _word != _word.toUpperCase()
-          ? _capitals[_word[at]]
+          ? _capitalReadings[_word[at]]
           : null;
-      final readings = capital != null
-          ? _parse(capital)
-          : _table[unit]?[end && !first ? 2 : (first ? 0 : 1)];
+      final readings = capital ?? _table[unit]?[end && !first ? 2 : (first ? 0 : 1)];
       // A vowel that is typed twice is long.
       final halved =
           length == 1 && 'aeiou'.contains(unit) && at + 1 < text.length && text[at + 1] == unit;

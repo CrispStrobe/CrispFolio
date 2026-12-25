@@ -66,6 +66,29 @@ class _HomePageState extends State<HomePage> {
     SingleActivator(LogicalKeyboardKey.digit5, alt: true): _SelectTabIntent(4),
   };
 
+  /// The letters of the names in the bar below: closer together than usual, or
+  /// a phone would break the longer German and French ones.
+  static TextStyle? _barStyle(BuildContext context) =>
+      Theme.of(context).textTheme.labelMedium?.copyWith(fontSize: 11.5, letterSpacing: 0);
+
+  /// Whether the bar below has room for all [names]. Otherwise it shows only
+  /// that of the open page.
+  static bool _namesFit(BuildContext context, List<String> names) {
+    final room = MediaQuery.sizeOf(context).width / names.length;
+    // The bar itself lets its letters grow no further.
+    final scaler = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.3);
+    return names.every((name) {
+      final painter = TextPainter(
+        text: TextSpan(text: name, style: _barStyle(context)),
+        textDirection: Directionality.of(context),
+        textScaler: scaler,
+      )..layout();
+      final fits = painter.width <= room;
+      painter.dispose();
+      return fits;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = FolioWords.of(context);
@@ -138,6 +161,10 @@ class _HomePageState extends State<HomePage> {
                       NavigationBar(
                         selectedIndex: _page,
                         onDestinationSelected: _selectTab,
+                        labelTextStyle: WidgetStatePropertyAll(_barStyle(context)),
+                        labelBehavior: _namesFit(context, [for (final p in pages) p.$3])
+                            ? NavigationDestinationLabelBehavior.alwaysShow
+                            : NavigationDestinationLabelBehavior.onlyShowSelected,
                         destinations: [
                           for (final p in pages)
                             NavigationDestination(

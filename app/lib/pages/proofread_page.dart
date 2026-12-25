@@ -701,12 +701,12 @@ class _ProofreadPageState extends State<ProofreadPage> {
                 MenuItemButton(
                   onPressed: () =>
                       _jumpNextMatching((s) => s.status == ProofreadStatus.unproofread),
-                  child: Text(tr('Next unproofread')),
+                  child: MenuText(tr('Next unproofread')),
                 ),
                 MenuItemButton(
                   onPressed: () =>
                       _jumpNextMatching((s) => s.status == ProofreadStatus.problematic),
-                  child: Text(tr('Next doubtful')),
+                  child: MenuText(tr('Next doubtful')),
                 ),
               ]),
               const Spacer(),
@@ -736,21 +736,21 @@ class _ProofreadPageState extends State<ProofreadPage> {
                       color: backend == _ocrBackend ? null : Colors.transparent,
                     ),
                     onPressed: () => setState(() => _ocrBackend = backend),
-                    child: Text(name),
+                    child: MenuText(name),
                   ),
               ]),
               _menu(Icons.auto_fix_high_outlined, tr('Corrections'), [
                 MenuItemButton(
                   onPressed: () => _applyQuickFix(longS: true, ligatures: true),
-                  child: Text(tr('Fix long s & ligatures')),
+                  child: MenuText(tr('Fix long s & ligatures')),
                 ),
                 MenuItemButton(
                   onPressed: () => _applyQuickFix(brokenHyphens: true),
-                  child: Text(tr('Rejoin hyphens')),
+                  child: MenuText(tr('Rejoin hyphens')),
                 ),
                 MenuItemButton(
                   onPressed: () => unawaited(_openBulkReplace()),
-                  child: Text(tr('Find & replace')),
+                  child: MenuText(tr('Find & replace')),
                 ),
                 MenuItemButton(
                   onPressed: rawOcr == _editor.text.trim()
@@ -759,7 +759,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
                           _editor.text = rawOcr;
                           _dirty = true;
                         }),
-                  child: Text(tr('Revert to raw OCR')),
+                  child: MenuText(tr('Revert to raw OCR')),
                 ),
               ]),
             ],

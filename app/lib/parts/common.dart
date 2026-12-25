@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../words/words.dart';
@@ -150,11 +152,7 @@ class ChoiceMenu<T> extends StatelessWidget {
               color: option == value ? null : Colors.transparent,
             ),
             onPressed: onChanged == null ? null : () => onChanged!(option),
-            // Long names go on in the next line, and are not cut off by the menu.
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 290),
-              child: Text(name),
-            ),
+            child: MenuText(name),
           ),
       ],
       builder: (context, menu, _) => Tooltip(
@@ -179,17 +177,91 @@ class ChoiceMenu<T> extends StatelessWidget {
   }
 }
 
+/// A switch between two or three views of a page. Large letters on a phone would
+/// break its words, so that it is a menu there.
+class ViewSwitch<T extends Object> extends StatelessWidget {
+  const ViewSwitch({
+    super.key,
+    required this.label,
+    required this.options,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final String label;
+  final List<(T, String)> options;
+  final T value;
+  final ValueChanged<T> onChanged;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      // Every part is as wide as the widest one.
+      final style = Theme.of(context).textTheme.labelLarge;
+      var widest = 0.0;
+      for (final (_, name) in options) {
+        final painter = TextPainter(
+          text: TextSpan(text: name, style: style),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+        )..layout();
+        widest = max(widest, painter.width);
+        painter.dispose();
+      }
+      return Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: (widest + 26) * options.length > box.maxWidth
+            ? ChoiceMenu<T>(label: label, options: options, value: value, onChanged: onChanged)
+            : SegmentedButton<T>(
+                showSelectedIcon: false,
+                segments: [
+                  for (final (option, name) in options)
+                    ButtonSegment(value: option, label: Text(name)),
+                ],
+                selected: {value},
+                onSelectionChanged: (chosen) => onChanged(chosen.single),
+              ),
+      );
+    },
+  );
+}
+
+/// The name of an entry of a menu. A long one goes on in the next line, and is
+/// not cut off by the menu.
+class MenuText extends StatelessWidget {
+  const MenuText(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: min(290, MediaQuery.sizeOf(context).width - 90)),
+    child: Text(text),
+  );
+}
+
 /// A button in the bar of a page: with its name where there is room, and only
 /// its sign on a phone.
 class BarAction extends StatelessWidget {
-  const BarAction({super.key, required this.icon, required this.label, this.onPressed});
+  const BarAction({
+    super.key,
+    required this.icon,
+    required this.label,
+    this.onPressed,
+    this.room = 600,
+  });
 
   final IconData icon;
   final String label;
   final VoidCallback? onPressed;
 
+  /// The width of the window from which on the name is shown, in letters of the
+  /// usual size. Larger letters need more.
+  final double room;
+
   @override
-  Widget build(BuildContext context) => MediaQuery.sizeOf(context).width < 600
+  Widget build(BuildContext context) =>
+      MediaQuery.sizeOf(context).width < MediaQuery.textScalerOf(context).scale(room)
       ? IconButton(tooltip: label, icon: Icon(icon), onPressed: onPressed)
       : TextButton.icon(onPressed: onPressed, icon: Icon(icon, size: 18), label: Text(label));
 }

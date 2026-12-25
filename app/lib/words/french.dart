@@ -910,6 +910,7 @@ const french = {
   'Could not open facsimile': 'Impossible d’ouvrir le fac-similé',
   'Go to the next one': 'Aller au suivant',
   'What reads the scan': 'Ce qui lit le scan',
+  'What is shown': 'Ce qui est affiché',
   'Corrections': 'Corrections',
   'State of this passage': 'État de ce passage',
   'Checked': 'Vérifié',
