@@ -300,6 +300,28 @@ final List<Command> _studyCommands = [
     ].join('\n'),
   ),
   Command(
+    'crossrefs',
+    'find_cross_references',
+    'Lists other places of the Bible that belong to a verse, the best first, by the votes of '
+        'readers. Needs the pack cross-references.',
+    const [
+      _text,
+      _ref,
+      Param('votes', 'Only places with at least so many votes', type: 'integer', fallback: 1),
+      Param('limit', 'Most places to show', type: 'integer', fallback: 20),
+    ],
+    _crossReferences,
+    (r) => [
+      for (final p in _list(r, 'places')) ...[
+        '${p['from']}  ${displayRef('${p['ref']}', 'bible')}  (${p['votes']})',
+        if (p['text'] != '') '  ${p['text']}',
+      ],
+      if (_list(r, 'places').isEmpty) 'No cross-references',
+      if ((r['total'] as int) > _list(r, 'places').length) 'Places in all: ${r['total']}',
+      for (final a in {for (final p in _list(r, 'places')) '${p['attribution']}'}) a,
+    ].join('\n'),
+  ),
+  Command(
     'notes',
     'read_commentary',
     'Shows the study notes that cover a biblical verse.',

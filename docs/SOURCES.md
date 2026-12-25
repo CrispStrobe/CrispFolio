@@ -20,6 +20,7 @@ Checked in December 2026 against the publishers' own statements.
 | `ubs-things-greek`, `ubs-things-hebrew` | United Bible Societies, handbooks on animals, plants and human-made things | CC BY-SA 4.0 | 760 articles, each with the Greek or Hebrew words that it explains. Without the pictures, whose rights differ |
 | `hottp`, `hottp-fr` | United Bible Societies, Hebrew Old Testament Text Project | CC BY-SA 4.0 | 4,515 places where the Hebrew text is in doubt, with the judgement of the committee, in English or French |
 | `parallel-passages` | United Bible Societies, Parallel Passage Database | CC BY-SA 4.0 | Parallel accounts and quotations. Which words agree is not kept |
+| `cross-references` | OpenBible.info, `a.openbible.info/data/cross-references.zip` | CC BY | 341,506 places for 29,321 verses, most from the Treasury of Scripture Knowledge (public domain), with the votes of readers. The 3,293 that most readers found wrong, or that have no votes, are left out. A finished pack is on the site of the web app, since the server refuses web pages |
 | `wikt-…` | English and German Wiktionary, extracted by kaikki.org (Wiktextract) | CC BY-SA 4.0 | 14 dictionaries. Entries that only name a form are left out |
 | `lsj-full`, `lewis-short` | Perseus Digital Library, `PerseusDL/lexica` at `1c34cdf` | CC BY-SA 4.0 | The complete Liddell-Scott-Jones (1940) and Lewis and Short (1879), as packs made beforehand in `cstr/crispfolio-sources`. Not in store builds |
 | `odenet` | OdeNet 1.4 | CC BY-SA 4.0 | Partly made by machine: some meanings are mixed up |

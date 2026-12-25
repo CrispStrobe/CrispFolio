@@ -45,6 +45,36 @@ void main() {
     expect(hebrew.restore('חדש', model: [model.last], surer: true).single.text, 'חָדָשׁ');
   });
 
+  test('what else a model would read comes after the readings of the texts', () {
+    const others = ['דָּבָר', 'דֹּבֵר'];
+    List<Reading> read(double share) =>
+        hebrew.restore('דבר', model: [Reading('דְּבַר', share, others: others)]).single.readings;
+    final doubtful = read(0.6);
+    expect(
+      [for (final r in doubtful) compose(r.text)],
+      [
+        for (final w in const ['דְּבַר', 'דָּבָר', 'דֶּבֶר', 'דֹּבֵר']) compose(w),
+      ],
+      reason: 'each reading is named once',
+    );
+    expect(doubtful[1].share, greaterThan(0));
+    expect(doubtful.last.share, 0);
+    expect(read(0.95), hasLength(3), reason: 'there is no doubt');
+
+    // Greek models write an acute where it turns grave.
+    final greek = taught('grc', ['καὶ τότε', 'τὸν δὲ λόγον']);
+    final word = greek
+        .restore(
+          'αγαθον δε',
+          model: [
+            Reading('ἀγαθόν', 0.6, others: const ['ἀγάθον']),
+            Reading('δέ', 0.6),
+          ],
+        )
+        .first;
+    expect([for (final r in word.readings) compose(r.text)], ['ἀγαθὸν', 'ἀγάθον'].map(compose));
+  });
+
   test('the words before and after decide between readings', () {
     expect(join(hebrew.restore('דבר טוב')), compose('דָּבָר טוֹב'));
     expect(join(hebrew.restore('דבר כבד')), compose('דֶּבֶר כָּבֵד'));
@@ -545,7 +575,8 @@ void main() {
         ..layer(markedLayer, [compose('كِتَابٌ'), compose('كِتَابٌ')])
         ..layer(marksLayer, [
           '55 ${compose('كِتَابٍ')}:40 ${compose('كُتُبٌ')}:5',
-          '*80 ${compose('كِتَابٍ')}:60 ${compose('كُتُبٌ')}:25 ${compose('كُتُبٍ')}:15',
+          '*80 ${compose('كِتَابٍ')}:60 ${compose('كُتُبٌ')}:25 ${compose('كُتُبٍ')}:15 '
+              '${compose('كَتَّابٌ')}:0',
         ]);
       final pack = Pack.open(b.build());
 
@@ -564,9 +595,10 @@ void main() {
       expect(modelWithoutCase.byModel, isTrue);
       expect(modelWithoutCase.share, closeTo(0.80, 1e-9));
       expect(modelWithoutCase.doubtful, isTrue);
-      expect(modelWithoutCase.others.length, 1);
-      expect(modelWithoutCase.others.single.$1, compose('كُتُب'));
-      expect(modelWithoutCase.others.single.$2, closeTo(0.40, 1e-9));
+      expect(modelWithoutCase.others, hasLength(2));
+      expect(modelWithoutCase.others.first.$1, compose('كُتُب'));
+      expect(modelWithoutCase.others.first.$2, closeTo(0.40, 1e-9));
+      expect(modelWithoutCase.others.last, (compose('كَتَّاب'), 0.0));
     });
   });
 }

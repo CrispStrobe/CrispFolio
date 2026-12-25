@@ -29,6 +29,11 @@ jobs:
   web:
     name: Deploy Web App
     if: github.event_name == 'push' || inputs.deploy_web
+    # The newest state replaces one that still waits. A tag has a group of its own, as its
+    # release needs this job.
+    concurrency:
+      group: deploy-web-${{ github.ref }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

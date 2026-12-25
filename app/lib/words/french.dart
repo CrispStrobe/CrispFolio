@@ -143,6 +143,7 @@ const french = {
   'Type mar7aba or marhaba for مرحبا': 'Tapez mar7aba ou marhaba pour مرحبا',
   'Case endings': 'Désinences casuelles',
   'Points and accents as in {0}, {1}': 'Voyelles et accents comme dans {0}, {1}',
+  'by the model': 'selon le modèle',
   'This word was never seen with points or accents':
       'Ce mot n’a jamais été rencontré avec voyelles ou accents',
   'Points and accents added by a program, doubtful ({0})':
@@ -510,6 +511,7 @@ const french = {
   'Citations': 'Références',
   'Cites': 'Cite',
   'Cited by': 'Cité par',
+  'Cross-references': 'Références croisées',
   'Cited in dictionaries': 'Cité dans les dictionnaires',
   'Scripture': 'Écriture',
   'Classical': 'Classique',

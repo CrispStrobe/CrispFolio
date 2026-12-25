@@ -32,6 +32,7 @@ final _library = MemoryLibrary([
       'JHN 1:2!1\tοὗτος\t.\tοὗτος\t3778\tD-NSM\tHe',
     ], info('gnt', 'grc', 'bible')),
   ),
+  open(importCrossReferences(['John.1.1\tGen.1.1\t347'], info('cross', 'en', crossReferences))),
   open(
     importStepLexicon(
       'G0746\tG0746 =\tG0746\tἀρχή\tarchē\tG:N-F\tbeginning\t<b>ἀρχή</b>, ἡ, beginning',
@@ -95,6 +96,32 @@ void main() {
     expect([article['headword'], article['said']], ['μῆνις', 'of gods, Il. 1.1']);
     expect((await citing('1.2'))['total'], 0);
     expect((await citing('1'))['total'], 1);
+  });
+
+  test('cross-references are counted as in the text', () async {
+    PackInfo counted(PackInfo i, String numbering) =>
+        PackInfo.fromJson({...i.toJson(), 'numbering': numbering});
+    // Psalm 51:1 of English Bibles is 51:3 in Hebrew, and Malachi 4:5 is 3:23.
+    final index = importCrossReferences([
+      'Ps.51.1\tMal.4.5-Mal.4.6\t7',
+      'Ps.51.1\tMatt.11.14\t12',
+    ], counted(info('cross', 'en', crossReferences), 'eng'));
+    final hebrew = PackBuilder(info('wlc', 'hbo', 'bible'));
+    for (final (ref, word) in [('PSA.51.3', 'a'), ('MAL.3.23', 'b'), ('MAL.3.24', 'c')]) {
+      hebrew
+        ..passage(ref)
+        ..token(word);
+    }
+    final library = MemoryLibrary([open(index), Pack.open(hebrew.build())]);
+    final command = commands.firstWhere((c) => c.name == 'crossrefs');
+    final r = await command(library, {'text': 'wlc', 'ref': 'Ps 51:3'});
+    expect(
+      [for (final p in (r['places'] as List).cast<Json>()) (p['ref'], p['votes'], p['text'])],
+      [('MAT.11.14', 12, ''), ('MAL.3.23-MAL.3.24', 7, 'b c')],
+    );
+    expect(command.show(r), contains('Malachi 3:23–24  (7)'));
+    final few = await command(library, {'text': 'wlc', 'ref': 'Ps 51:3', 'votes': 10});
+    expect(few['total'], 1);
   });
 
   test('commands answer with edition and licence', () async {
@@ -276,6 +303,9 @@ void main() {
     expect(shownWord(pack, 4), 'وَلد');
     expect(AddedMarks.of(pack, 4)!.byModel, isTrue);
     expect(AddedMarks.of(pack, 4)!.share, 0.79);
+    expect(AddedMarks.of(pack, 4)!.others, [('وُلد', 0.0)]);
+    final shown = await call('marks', {'words': 'ولد'});
+    expect(showMarks(shown), contains('وَلد (79 %), or وُلد (by the model)'));
     expect(pack.searchLayers, allOf(contains('marked'), isNot(contains('marks'))));
   });
 
@@ -647,6 +677,7 @@ void main() {
       'compare': {'ref': 'JHN.1.1'},
       'notes': {'ref': 'JHN.1.1'},
       'attested': {'text': 'gnt', 'ref': 'JHN.1.1'},
+      'crossrefs': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'quote': {'quote': 'εν αρχη'},
       'citations': {'text': 'gnt'},
       'screen': {'text': 'gnt'},
@@ -2060,7 +2091,12 @@ class _LibraryWithMarks extends MemoryLibrary implements MarkingLibrary {
     for (final t in texts)
       [
         for (final m in wordPattern.allMatches(t))
-          Reading('${m[0]![0]}\u064E${m[0]!.substring(1)}', 0.3, weakest: 0.8),
+          Reading(
+            '${m[0]![0]}\u064E${m[0]!.substring(1)}',
+            0.3,
+            weakest: 0.8,
+            others: ['${m[0]![0]}\u064F${m[0]!.substring(1)}'],
+          ),
       ],
   ];
 }

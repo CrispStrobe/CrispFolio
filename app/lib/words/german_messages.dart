@@ -49,6 +49,7 @@ const germanMessages = {
       'older-hebrew-points (Bibel-/Mischna-Niqqud, Q8_0)',
   'ancient-greek-accents (polytonic diacritics, Q8_0)':
       'ancient-greek-accents (Altgriechische Akzente/Spiritus, Q8_0)',
+  'Cross-references': 'Querverweise',
   'Printed translations': 'Gedruckte Übersetzungen',
   'Machine translation': 'Maschinelle Übersetzung',
   'Search by meaning': 'Suche nach dem Sinn',

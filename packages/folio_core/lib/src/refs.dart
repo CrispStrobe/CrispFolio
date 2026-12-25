@@ -445,7 +445,7 @@ String bookName(String code, {String language = 'en'}) =>
 /// range, in German `Johannes 1,1–18`, in French `Jean 1,1–18`. Other systems
 /// keep their numbers; headings are named as such.
 String displayRef(String ref, String system, {String language = 'en'}) {
-  if (system != 'bible' && system != 'commentary') {
+  if (!const {'bible', 'commentary', 'crossrefs'}.contains(system)) {
     final heading = switch (language) {
       'de' => 'Überschrift',
       'fr' => 'titre',

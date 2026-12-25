@@ -91,6 +91,8 @@ const germanTitles = {
   'Hebrew Old Testament Text Project, in French': 'Hebrew Old Testament Text Project, französisch',
   'Preliminary and Interim Report: 4,515 places where the Hebrew text is in doubt':
       'Vorläufiger Bericht: 4.515 Stellen, an denen der hebräische Text unsicher ist',
+  'Cross-references of the Bible': 'Querverweise der Bibel',
+  '340,000 places that belong together, most from the Treasury of Scripture Knowledge, with the votes of readers': '340.000 Stellen, die zusammengehören, die meisten aus dem Treasury of Scripture Knowledge, mit den Stimmen von Lesern',
   'Parallel passages of the Bible': 'Parallelstellen der Bibel',
   'Parallel accounts and quotations in both Testaments, from Paratext':
       'Parallelberichte und Zitate in beiden Testamenten, aus Paratext',

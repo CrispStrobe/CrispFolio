@@ -2,6 +2,11 @@
 
 Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
+**Taken** on 25 December 2026 by `claude/inspiring-keller-2jkkp9` (please pick something else):
+
+- **Reverse interlinear** (item 23): a translation word by word with the Hebrew or Greek below, to export.
+- **Quran navigator** (item 23): by surah, by juz and in the order of revelation.
+
 1. **TUSTEP**: check Greek, Hebrew, Arabic, Coptic and Syriac against real files;
    so far only Latin, German, French and Greek were seen in use. The same for footnotes, which
    are read as the manual describes them.
@@ -141,11 +146,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       - **Permissive transformer morphology & paradigms**: convert `grc_odycy_joint_trf` (MIT,
         store-safe) and `la_core_web_trf` (MIT, store-safe), plus Morpheus/greCy 3.8.2 lemmatisation
         and declension/conjugation paradigm tables.
-      - **SWORD / Bible Workshop**: Treasury of Scripture Knowledge (TSK, public domain) verse-level
-        cross-reference panel and reverse-interlinear export.
+      - **SWORD / Bible Workshop**: reverse-interlinear export.
       - **Quran Workshop**: Surah/Juz/revelation-order navigator, word-by-word Quranic root/lemma
         concordance, and permissive tafsir editions.
-      - **Plato Reader**: one row per speaker turn (currently grouped by Stephanus section).
 24. **Aristotle in Greek, English and German**: the `aristotle` collection mirrors 47 Greek works from The Aristotle Reader (CC0), English facing translations for all 47 works (public domain, Perseus CC BY-SA 4.0, or the Reader's column-aligned public-domain secondaries Owen and Wallace), and three German Project Gutenberg translations (Rolfes, Gudemann), aligned per Bekker column with line-milestone annotations. Still open: more German translations (IA OCR and further PD editions), paragraph-level English/German projections inside columns, and citations for the remaining minor works.
 25. **Classical reading tools** from the [Didaskalia directory](https://didaskalia.app/tools/).
     Use these as design references. Keep processing local and check code, data and model

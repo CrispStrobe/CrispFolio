@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
 import '../words/words.dart';
+import 'entries.dart' show ArticlePlace;
 import 'slices.dart';
 
 /// Whole-text outgoing citations and incoming backlinks ("cited by") for one
@@ -59,6 +60,7 @@ Iterable<PackInfo> _peers(Shelf shelf, PackInfo pack) => shelf.packs.where(
       p.id != pack.id &&
       p.references != 'lexicon' &&
       p.references != 'forms' &&
+      p.references != crossReferences &&
       !Shelf.isMachine(p.id),
 );
 
@@ -179,8 +181,8 @@ Future<List<CitationEdge>> incomingCitationsForPassage(Shelf shelf, Pack pack, i
         if (b.passages.contains(passage)) b.edge,
     ];
 
-/// An article that cites a passage, and what it says there.
-typedef CitingArticle = ({PackInfo dictionary, String headword, String said});
+/// An article that cites a passage, what it says there, and where that is.
+typedef CitingArticle = ({PackInfo dictionary, String headword, String said, ArticlePlace place});
 
 /// The dictionary articles that cite [passage] of [pack]. All that cite the text are
 /// looked for once.
@@ -217,11 +219,78 @@ Future<List<CitingArticle>> articlesCiting(Shelf shelf, Pack pack, int passage) 
         dictionary: info,
         headword: dictionary.layer('lemma')!.value(dictionary.start(c.article)),
         said: beforeCitation(dictionary, c),
+        place: (
+          dictionary: info.id,
+          ref: dictionary.refs[c.article],
+          start: placeInArticle(dictionary, c),
+        ),
       ));
     }
   }
   return out;
 }
+
+/// A cross-reference of a verse: its name for readers, and where it can be read,
+/// [ref] in the text [info]. Both are null if no text of the library has it.
+typedef CrossReferencePlace = ({String name, PackInfo? info, String ref, String text});
+
+/// The cross-references of [passage] in [pack], the best first, read in [pack]
+/// or else in another Bible: a New Testament does not have what it quotes.
+Future<List<CrossReferencePlace>> crossReferencesOf(Shelf shelf, Pack pack, int passage) async {
+  if (pack.info.references != 'bible') return const [];
+  final places = <CrossReference>[];
+  for (final info in shelf.packs.where((p) => p.references == crossReferences).toList()) {
+    if (await _open(shelf, info.id) case final index?) {
+      places.addAll(crossReferencesFor(index, pack.refs[passage], pack.info));
+    }
+  }
+  final found = List<CrossReferencePlace?>.filled(places.length, null);
+  final others = [
+    for (final p in shelf.packs)
+      if (p.references == 'bible' && p.id != pack.info.id && !Shelf.isMachine(p.id)) p,
+  ];
+  // The language of the text first, then that of the reader.
+  int rank(PackInfo p) => p.language == pack.info.language
+      ? 0
+      : p.language == appLanguage
+      ? 1
+      : 2;
+  for (final info in [
+    pack.info,
+    for (var r = 0; r < 3; r++) ...others.where((p) => rank(p) == r),
+  ]) {
+    if (!found.contains(null)) break;
+    final text = identical(info, pack.info) ? pack : await _open(shelf, info.id);
+    if (text == null) continue;
+    for (final (i, c) in places.indexed) {
+      if (found[i] != null) continue;
+      final from = correspondingRefs(c.ref, pack.info, info);
+      final to = correspondingRefs(c.end, pack.info, info);
+      if (from.isEmpty || to.isEmpty) continue;
+      final passages = passagesOfCrossReference(text, (
+        ref: from.first,
+        end: to.last,
+        votes: c.votes,
+      ));
+      if (passages.isEmpty) continue;
+      found[i] = (
+        name: _nameOf(c),
+        info: info,
+        ref: text.refs[passages.first],
+        text: [for (final p in passages.take(4)) text.passageText(p)]
+            .join(' ')
+            .replaceAll(RegExp(r'\s+'), ' ')
+            .trim(),
+      );
+    }
+  }
+  return [
+    for (final (i, c) in places.indexed)
+      found[i] ?? (name: _nameOf(c), info: null, ref: c.ref, text: ''),
+  ];
+}
+
+String _nameOf(CrossReference c) => shownRef(c.ref == c.end ? c.ref : '${c.ref}-${c.end}', 'bible');
 
 /// Short excerpt of [ref] inside [packId] for citation previews.
 Future<({String text, PackInfo info})?> citationSnippet(
