@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **CIT-1, Inline citation parser and "Who cites whom" backlinks**: added pure-Dart citation
+  parsing and verified cross-pack link resolution (`findCitations`, `resolveCitations`,
+  `citationGraph`) in `packages/folio_core/lib/src/citations.dart` covering biblical (Latin/Vulgate,
+  English, German, French, Roman-numeral prefixes and chapters), scholastic (`Summa Theologiae`,
+  `Summa Contra Gentiles` with attribution guards against Cajetan/Scotus), and classical/patristic
+  (Aristotle with Averroes/Commentator guards, Augustine with explicit attribution for shared
+  titles, Boethius, Anselm, Pseudo-Dionysius) references; exposed outgoing links and incoming
+  "cited by" backlinks via `folio citations` / MCP `find_citations` in `packages/folio_tools`, with
+  VM + Chrome unit tests.
 - `folio transcribe` keeps earlier pages only if image, models and settings are the same, and says so
   if the installed CrispEmbed cannot read manuscripts. The apps ask for its functions only if the
   CrispEmbed they are built with has them.

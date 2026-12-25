@@ -291,6 +291,38 @@ final List<Command> _studyCommands = [
           ].join('\n'),
   ),
   Command(
+    'citations',
+    'find_citations',
+    'Finds explicit biblical, scholastic and classical citations inside a text and incoming '
+        'backlinks ("cited by") from other installed texts. Only resolves links whose target work '
+        'and passage exist in the library.',
+    const [
+      _text,
+      Param('ref', 'Only this passage or chapter; without it, the whole text'),
+      Param('direction', 'both, out (citations in this text), or in (cited by)', fallback: 'both'),
+      Param('with', 'Ids of texts to resolve against, with commas; without it, all installed'),
+      Param('limit', 'Most links to show per direction', type: 'integer', fallback: 50),
+    ],
+    _citations,
+    (r) => [
+      if (_list(r, 'outgoing').isNotEmpty) ...[
+        'Cites (${r['outgoing_total']}):',
+        for (final c in _list(r, 'outgoing'))
+          '  ${c['from_ref']}  "${c['display']}" → ${c['to']} ${c['to_ref']} (${c['kind']})',
+      ],
+      if (_list(r, 'incoming').isNotEmpty) ...[
+        'Cited by (${r['incoming_total']}):',
+        for (final c in _list(r, 'incoming'))
+          '  ${c['from']} ${c['from_ref']}  "${c['display']}" → ${c['to_ref']}',
+      ],
+      if (_list(r, 'outgoing').isEmpty && _list(r, 'incoming').isEmpty)
+        'No verified citations found',
+      if ((r['unresolved'] as int? ?? 0) > 0)
+        '${r['unresolved']} citation(s) point to works or passages not installed in the library.',
+      _credit(r),
+    ].join('\n'),
+  ),
+  Command(
     'manuscripts',
     'manuscript_readings',
     'Shows for a verse of the New Testament where the manuscripts differ, and which has what, '

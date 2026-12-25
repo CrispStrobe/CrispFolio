@@ -80,6 +80,31 @@ void main() {
     final quote = await run('quote', {'quote': 'εν αρχη'});
     expect([quote['ref'], quote['fidelity']], ['JHN.1.1', 'spelling']);
     expect(await run('quote', {'quote': 'arma virumque'}), containsPair('found', false));
+
+    // Verified inline citations and incoming backlinks.
+    final citer = Pack.open(
+      (PackBuilder(info('treatise', 'grc', 'plain'))
+            ..passage('1')
+            ..token('Cf.', after: ' ')
+            ..token('Joh', after: ' ')
+            ..token('1,1', after: ' ')
+            ..token('et', after: ' ')
+            ..token('Rom.', after: ' ')
+            ..token('5,12'))
+          .build(),
+    );
+    final citLib = MemoryLibrary([await _library.open('gnt'), citer]);
+    final citCmd = commands.singleWhere((c) => c.name == 'citations');
+    final out = await citCmd(citLib, {'text': 'treatise', 'direction': 'out'});
+    expect(out['outgoing_total'], 1);
+    expect(out['unresolved'], 1);
+    expect((out['outgoing'] as List).single, containsPair('to', 'gnt'));
+    expect(citCmd.show(out), contains('Cites (1):'));
+
+    final back = await citCmd(citLib, {'text': 'gnt', 'direction': 'in'});
+    expect(back['incoming_total'], 1);
+    expect(back['cited_by'], {'treatise': 1});
+    expect(citCmd.show(back), contains('Cited by (1):'));
   });
 
   test('marks are learnt from installed texts', () async {
@@ -414,6 +439,7 @@ void main() {
       'compare': {'ref': 'JHN.1.1'},
       'notes': {'ref': 'JHN.1.1'},
       'quote': {'quote': 'εν αρχη'},
+      'citations': {'text': 'gnt'},
       'interlinear': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'marks': {'words': 'εν αρχη'},
       'syntax': {'text': 'tree', 'ref': '1'},

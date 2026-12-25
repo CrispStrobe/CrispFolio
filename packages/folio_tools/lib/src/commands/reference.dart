@@ -347,3 +347,86 @@ String? decodeWoerterbuchText(Object? value) {
   }).trim();
   return text.isEmpty || text.contains('[?]') ? null : text;
 }
+
+Future<Json> _citations(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String);
+  final ref = a['ref'] as String?;
+  final passages = ref == null ? null : _find(pack, ref);
+  final direction = a['direction'] as String;
+  if (!const {'both', 'out', 'in'}.contains(direction)) {
+    throw UserError('Unknown direction "$direction": use both, out or in');
+  }
+  final limit = a['limit'] as int;
+  final ids = switch (a['with']) {
+    final String list => [for (final id in list.split(',')) id.trim()],
+    _ => [
+      for (final p in library.packs)
+        if (p.id != pack.info.id && p.references != 'lexicon' && p.references != 'forms') p.id,
+    ],
+  };
+  final others = <Pack>[];
+  for (final id in ids) {
+    if (id.isEmpty || id == pack.info.id) continue;
+    others.add(await openOnce(library, id));
+  }
+
+  final outResult = direction == 'in'
+      ? (resolved: const <ResolvedCitation>[], unresolved: const <(int, InlineCitation)>[])
+      : resolveCitations(pack, others, passages: passages);
+  final graph = direction == 'out'
+      ? (outgoing: const <CitationEdge>[], incoming: const <CitationEdge>[])
+      : citationGraph(pack, others, passages: passages);
+
+  final outgoingEdges = [
+    for (final r in outResult.resolved)
+      CitationEdge(
+        fromPack: pack.info.id,
+        fromRef: r.sourceRef,
+        toPack: r.targetPackId,
+        toRef: r.targetRef,
+        display: r.citation.display,
+        kind: r.citation.kind,
+      ),
+  ];
+
+  Map<String, int> countBy(Iterable<String> keys) {
+    final counts = <String, int>{};
+    for (final k in keys) {
+      counts[k] = (counts[k] ?? 0) + 1;
+    }
+    return counts;
+  }
+
+  return {
+    'source': _source(pack.info),
+    if (direction != 'in') ...{
+      'outgoing_total': outgoingEdges.length,
+      'cited_works': countBy(outgoingEdges.map((e) => e.toPack)),
+      'outgoing': [
+        for (final e in outgoingEdges.take(limit))
+          {
+            'from_ref': e.fromRef,
+            'display': e.display,
+            'to': e.toPack,
+            'to_ref': e.toRef,
+            'kind': e.kind.name,
+          },
+      ],
+      'unresolved': outResult.unresolved.length,
+    },
+    if (direction != 'out') ...{
+      'incoming_total': graph.incoming.length,
+      'cited_by': countBy(graph.incoming.map((e) => e.fromPack)),
+      'incoming': [
+        for (final e in graph.incoming.take(limit))
+          {
+            'from': e.fromPack,
+            'from_ref': e.fromRef,
+            'display': e.display,
+            'to_ref': e.toRef,
+            'kind': e.kind.name,
+          },
+      ],
+    },
+  };
+}
