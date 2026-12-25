@@ -425,15 +425,26 @@ class Pack {
     return out;
   }();
 
-  /// Passages from a milestone up to the next of its kind. Plato and Aristotle
-  /// are cited this way: `514a` is a mark inside the numbered text.
-  List<int> marked(String n) {
+  /// The milestones and pages, and which is the first with each number. A
+  /// dictionary may ask for thousands of them.
+  late final (List<Annotation>, Map<String, int>) _marks = () {
     final marks = [
       for (final a in annotations)
         if (a.type == 'milestone' || a.type == 'page') a,
     ];
-    final at = marks.indexWhere((a) => a.data['n'] == n);
-    if (at < 0) return const [];
+    final first = <String, int>{};
+    for (final (i, a) in marks.indexed) {
+      if (a.data['n'] case final n?) first.putIfAbsent(n, () => i);
+    }
+    return (marks, first);
+  }();
+
+  /// Passages from a milestone up to the next of its kind. Plato and Aristotle
+  /// are cited this way: `514a` is a mark inside the numbered text.
+  List<int> marked(String n) {
+    final (marks, first) = _marks;
+    final at = first[n];
+    if (at == null) return const [];
     final unit = marks[at].data['unit'], start = marks[at].start;
     final next = marks.skip(at + 1).where((a) => a.data['unit'] == unit && a.start > start);
     final end = next.isEmpty ? tokenCount : next.first.start;

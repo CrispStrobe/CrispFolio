@@ -20,9 +20,11 @@ class _Known {
   final found = <String, Future<List<_Found>>>{};
   final outgoing = <String, Future<List<CitationEdge>>>{};
   final incoming = <String, Future<List<_Backlink>>>{};
+  final inDictionaries = <String, Future<List<_InDictionary>>>{};
 }
 
 typedef _Found = ({int passage, String ref, InlineCitation citation});
+typedef _InDictionary = ({PackInfo info, Map<int, List<DictionaryCitation>> places});
 typedef _Backlink = ({CitationEdge edge, List<int> passages});
 
 final _known = Expando<_Known>();
@@ -176,6 +178,50 @@ Future<List<CitationEdge>> incomingCitationsForPassage(Shelf shelf, Pack pack, i
       for (final b in await _incoming(shelf, pack))
         if (b.passages.contains(passage)) b.edge,
     ];
+
+/// An article that cites a passage, and what it says there.
+typedef CitingArticle = ({PackInfo dictionary, String headword, String said});
+
+/// The dictionary articles that cite [passage] of [pack]. All that cite the text are
+/// looked for once.
+Future<List<CitingArticle>> articlesCiting(Shelf shelf, Pack pack, int passage) async {
+  if (!isCitedByDictionaries(pack.info)) return const [];
+  final dictionaries = [
+    for (final p in shelf.packs)
+      if (p.references == 'lexicon') p,
+  ];
+  final known = await _once(
+    (_known[shelf] ??= _Known()).inDictionaries,
+    pack,
+    [for (final d in dictionaries) d.id].join('\x00'),
+    () async {
+      final out = <_InDictionary>[], slices = Slices(every: 64);
+      for (final info in dictionaries) {
+        final dictionary = await _open(shelf, info.id);
+        if (dictionary == null) continue;
+        final places = await dictionaryCitations(dictionary, pack, pause: slices.next);
+        if (places.isNotEmpty) out.add((info: info, places: places));
+      }
+      return out;
+    },
+  );
+  final out = <CitingArticle>[];
+  for (final (:info, :places) in known) {
+    final here = places[passage];
+    final dictionary = here == null ? null : await _open(shelf, info.id);
+    if (dictionary == null) continue;
+    final seen = <int>{};
+    for (final c in here!) {
+      if (!seen.add(c.article)) continue;
+      out.add((
+        dictionary: info,
+        headword: dictionary.layer('lemma')!.value(dictionary.start(c.article)),
+        said: beforeCitation(dictionary, c),
+      ));
+    }
+  }
+  return out;
+}
 
 /// Short excerpt of [ref] inside [packId] for citation previews.
 Future<({String text, PackInfo info})?> citationSnippet(
