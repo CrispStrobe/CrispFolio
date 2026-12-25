@@ -53,6 +53,7 @@ void main() {
     expect(corrected('nicht unter- suchen und unter= suchen'), 'nicht untersuchen und untersuchen');
     expect(corrected('dieTugend, . ist'), 'die Tugend, ist');
     expect(corrected('Tugend- und'), 'Tugend- und');
+    expect(corrected('ich-sie und nicht- das'), 'ich-sie und nicht- das');
     expect(corrected('dieTu- gxnd'), startsWith('dieTu'), reason: 'no word ends there');
   });
 
@@ -62,6 +63,18 @@ void main() {
     );
     expect(pack.passageText(0).trim(), 'Er will untersuchen,');
     expect(pack.passageText(1).trim(), 'ob');
+  });
+
+  test('a Latin print with ligatures', () {
+    const said = 'Quae sunt aeterna, prae filio nec poenae vestrae.';
+    const printed = 'Quæ sunt æterna, præ filio nec pœnæ vestræ.';
+    final by = text('latin', [for (var i = 0; i < 40; i++) said]);
+    final scan = text('scan', [
+      for (var i = 0; i < 60; i++) printed,
+      for (var i = 0; i < 9; i++) 'Quz sunt zterna, pre ſilio nec pœnz vestre, vestrz.',
+    ]);
+    final pack = Pack.open(correctMisreadings(scan, [by]));
+    expect(pack.passageText(60), 'Quæ sunt æterna, præ filio nec pœnæ vestræ, vestræ.');
   });
 
   test('what was read is kept', () {
