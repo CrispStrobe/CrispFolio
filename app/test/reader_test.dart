@@ -121,7 +121,8 @@ void main() {
     await tester.tap(find.text('About CrispFolio and Impressum'));
     await tester.pumpAndSettle();
     expect(find.textContaining('70190 Stuttgart'), findsOneWidget);
-    expect(File('pubspec.yaml').readAsStringSync(), contains('version: $appVersion+'));
+    expect(find.textContaining('Version $appVersion+$appBuild (gh '), findsOneWidget);
+    expect(File('pubspec.yaml').readAsStringSync(), contains('version: $appVersion+$appBuild'));
   });
 
   testWidgets('another edition stands beside the text', (tester) async {

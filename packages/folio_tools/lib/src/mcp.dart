@@ -4,12 +4,13 @@ import 'dart:convert';
 import 'cancel.dart';
 import 'commands.dart';
 import 'library.dart';
+import 'version.dart';
 
 /// Revisions of the Model Context Protocol whose tool calls work as below.
 const _revisions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 
 /// Version announced in MCP `serverInfo`, matching the app release.
-const mcpServerVersion = '0.2.0';
+const mcpServerVersion = folioVersion;
 
 final _contextKey = Object();
 

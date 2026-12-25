@@ -74,6 +74,4 @@ jobs:
       - name: Test
         run: flutter test
       - name: Web build
-        run: |
-          flutter build web --no-web-resources-cdn
-          dart compile js -O2 --no-source-maps lib/worker.dart -o build/web/worker.js
+        run: ../tool/build_web.sh

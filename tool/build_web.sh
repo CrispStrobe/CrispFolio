@@ -1,0 +1,28 @@
+#!/bin/sh
+# Builds the web app and its worker with the release version and commit hash
+# embedded, ready for tool/deploy_web.sh or CI:
+#
+#   tool/build_web.sh
+set -eu
+cd "$(dirname "$0")/.."
+hash=${GIT_HASH:-$(git rev-parse --short HEAD)}
+full=${GIT_HASH_FULL:-$(git rev-parse HEAD)}
+version=$(sed -n 's/^version:[[:space:]]*//p' app/pubspec.yaml | head -1)
+[ -n "$version" ] || { echo 'No version in app/pubspec.yaml' >&2; exit 1; }
+
+(cd app && flutter build web --no-web-resources-cdn \
+  --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$full")
+site=app/build/web
+# The worker for long work beside the page.
+(cd app && dart compile js -O2 --no-source-maps \
+  -DGIT_HASH="$hash" -DGIT_HASH_FULL="$full" \
+  lib/worker.dart -o build/web/worker.js && rm -f build/web/worker.js.deps)
+# Addresses relative to the page, so that the site works in any folder.
+sed -i.bak 's|<base href="/">|<base href="./">|' "$site/index.html"
+rm "$site/index.html.bak"
+grep -q '<base href="./">' "$site/index.html"
+# Debug symbols, and engines that only builds with --wasm load.
+find "$site/canvaskit" \( -name '*.symbols' -o -name 'skwasm*' -o -name 'wimp*' \) -delete
+# Version and GitHub commit of this build, also available to static checks.
+printf '{\n  "name": "CrispFolio",\n  "version": "%s",\n  "gitHash": "%s",\n  "commit": "%s"\n}\n' \
+  "$version" "$hash" "$full" > "$site/version.json"

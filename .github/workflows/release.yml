@@ -76,7 +76,7 @@ jobs:
       - name: Resolve dependencies
         run: dart pub get
       - name: Compile folio binary
-        run: dart compile exe packages/folio_tools/bin/folio.dart -o "folio${{ matrix.ext }}"
+        run: dart compile exe packages/folio_tools/bin/folio.dart -o "folio${{ matrix.ext }}" -DGIT_HASH="$(git rev-parse --short HEAD)"
       - name: Package release archive (Unix)
         if: matrix.archive == 'tar.gz'
         run: |
