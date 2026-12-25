@@ -84,6 +84,9 @@ Completed plan items and lanes, newest first.
   alternatives, and clears doubt once the merged share reaches `sureShare`. Wired through
   `folio marks`, `folio read`, `PassageText`, `InterlinearText`, and `WordDetails`, with unit and
   widget tests in `marks_test.dart`, `tools_test.dart`, and `points_test.dart`.
+  Measured on words held out from learning: of the words with a reading, those with a share of at
+  least 90 % rise from 60.7 to 73.5 % in four suras (right without endings: 99.3 % before and
+  after), and from 54.6 to 63.6 % in Ruth, Jonah and Mark of Van Dyck (89.1 before, 90.0 % after).
 - **FH-3a, Deterministic diplomatic → edition expansion and orthography QA screens**: added
   pure-Dart editorial tools (`parseAbbreviationTable`, `parseSpellingMap`, `parseAllowList`,
   `expandDiplomatic`, `screenPack`, `spellingCandidates`) in `packages/folio_core/lib/src/edition.dart`
