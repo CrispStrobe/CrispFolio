@@ -119,7 +119,8 @@ const germanMessages = {
   'it is in the wrong script': 'sie steht in der falschen Schrift',
   'a word of the glossary is missing': 'ein Wort des Glossars fehlt',
   'the original has been changed since': 'das Original wurde seitdem geändert',
-  'nothing came back, so this is the original': 'es kam nichts zurück, daher steht hier das Original',
+  'nothing came back, so this is the original':
+      'es kam nichts zurück, daher steht hier das Original',
   'it seems to mean something else': 'sie scheint etwas anderes zu bedeuten',
   'low recognition confidence': 'geringe Erkennungssicherheit',
 
@@ -281,6 +282,7 @@ const germanMessages = {
   'The answer from Münster cannot be read': 'Die Antwort aus Münster lässt sich nicht lesen',
   'Name a manuscript such as "01", "03" or "P66", and a verse or chapter of the New Testament': 'Nennen Sie eine Handschrift wie „01“, „03“ oder „P66“ und einen Vers oder ein Kapitel des Neuen Testaments',
   '"{0}" and "{1}" have no passages in common': '„{0}“ und „{1}“ haben keine Stellen gemeinsam',
+  'No folio fits "{0}"': 'Kein Folio passt zu „{0}“',
   '"{0}" and "{1}" have nothing in common': '„{0}“ und „{1}“ haben nichts gemeinsam',
   'The words of "{0}" are not analysed': 'Die Wörter von „{0}“ sind nicht bestimmt',
   'Only {0} of {1} words of "{2}" stand in "{3}"':

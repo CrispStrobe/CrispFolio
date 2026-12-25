@@ -364,30 +364,32 @@ Future<Json> _citations(Library library, Json a) async {
         if (p.id != pack.info.id && p.references != 'lexicon' && p.references != 'forms') p.id,
     ],
   };
-  final others = <Pack>[];
+  final infos = {for (final p in library.packs) p.id: p};
+  final wanted = passages?.toSet();
+  final cited = <Pack>[], incoming = <CitationEdge>[], backwards = canBeCited(pack.info);
   for (final id in ids) {
     if (id.isEmpty || id == pack.info.id) continue;
-    others.add(await openOnce(library, id));
+    // Most texts of a library cannot be cited and need not be read; one that is unknown is an error.
+    final info = infos[id];
+    final target = direction != 'in' && (info == null || canBeCited(info));
+    final source = direction != 'out' && (info == null || backwards && info.references != 'bible');
+    if (!target && !source) continue;
+    final other = await openOnce(library, id);
+    if (target) cited.add(other);
+    if (!source) continue;
+    for (final r in resolveCitations(other, [pack]).resolved) {
+      if (wanted == null || r.targetPassages.any(wanted.contains)) {
+        incoming.add(CitationEdge.of(r, other.info));
+      }
+    }
   }
 
-  final outResult = direction == 'in'
-      ? (resolved: const <ResolvedCitation>[], unresolved: const <(int, InlineCitation)>[])
-      : resolveCitations(pack, others, passages: passages);
-  final graph = direction == 'out'
-      ? (outgoing: const <CitationEdge>[], incoming: const <CitationEdge>[])
-      : citationGraph(pack, others, passages: passages);
-
-  final outgoingEdges = [
-    for (final r in outResult.resolved)
-      CitationEdge(
-        fromPack: pack.info.id,
-        fromRef: r.sourceRef,
-        toPack: r.targetPackId,
-        toRef: r.targetRef,
-        display: r.citation.display,
-        kind: r.citation.kind,
-      ),
-  ];
+  final outResult = resolveCitations(
+    pack,
+    cited,
+    passages: direction == 'in' ? const [] : passages,
+  );
+  final outgoingEdges = [for (final r in outResult.resolved) CitationEdge.of(r, pack.info)];
 
   Map<String, int> countBy(Iterable<String> keys) {
     final counts = <String, int>{};
@@ -415,10 +417,10 @@ Future<Json> _citations(Library library, Json a) async {
       'unresolved': outResult.unresolved.length,
     },
     if (direction != 'out') ...{
-      'incoming_total': graph.incoming.length,
-      'cited_by': countBy(graph.incoming.map((e) => e.fromPack)),
+      'incoming_total': incoming.length,
+      'cited_by': countBy(incoming.map((e) => e.fromPack)),
       'incoming': [
-        for (final e in graph.incoming.take(limit))
+        for (final e in incoming.take(limit))
           {
             'from': e.fromPack,
             'from_ref': e.fromRef,
