@@ -66,6 +66,18 @@ if [ -n "$published" ]; then
     exit 0
   fi
 fi
+# Keep the single-job GitHub Pages workflow on gh-pages so pushes trigger it
+# directly. Inside GitHub Actions, GITHUB_TOKEN lacks workflows write scope, so
+# reuse the existing blob from gh-pages unchanged (release.yml deploys Pages
+# directly in the same job).
+if [ -n "${GITHUB_ACTIONS:-}" ]; then
+  if [ -n "$parent" ]; then
+    git archive "$parent" .github/workflows/pages.yml 2>/dev/null | tar -x -C "$site" || true
+  fi
+elif [ -f "$root/.github/workflows/pages.yml" ]; then
+  mkdir -p "$site/.github/workflows"
+  cp "$root/.github/workflows/pages.yml" "$site/.github/workflows/pages.yml"
+fi
 index=$(mktemp -u)
 trap 'rm -f "$index"' EXIT
 GIT_INDEX_FILE=$index git --work-tree="$site" add --all --force .

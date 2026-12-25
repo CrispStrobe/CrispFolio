@@ -29,11 +29,17 @@ jobs:
   web:
     name: Deploy Web App
     if: github.event_name == 'push' || inputs.deploy_web
-    # The newest state replaces one that still waits. A tag has a group of its own, as its
-    # release needs this job.
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # Finish an in-flight Pages deploy rather than cancelling it on busy days.
     concurrency:
-      group: deploy-web-${{ github.ref }}
-      cancel-in-progress: true
+      group: pages
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -53,7 +59,25 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Build and publish to gh-pages
-        run: ./tool/deploy_web.sh
+        id: publish
+        run: |
+          before=$(git ls-remote origin refs/heads/gh-pages | cut -f1)
+          ./tool/deploy_web.sh
+          after=$(git ls-remote origin refs/heads/gh-pages | cut -f1)
+          if [ "$before" != "$after" ]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload Pages artifact
+        if: steps.publish.outputs.published == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/build/web
+      - name: Deploy to GitHub Pages
+        id: deployment
+        if: steps.publish.outputs.published == 'true'
+        uses: actions/deploy-pages@v4
 
   cli:
     name: Build CLI (${{ matrix.target }})

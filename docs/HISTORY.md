@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Single-job GitHub Pages deployment (`pages.yml`, `release.yml`, `tool/deploy_web.sh`)**: replaced
+  GitHub's multi-job legacy `pages-build-deployment` (which cancelled in-flight deploys whenever
+  `gh-pages` received a new push while waiting in the shared runner queue) with a single-job
+  `.github/workflows/pages.yml` using `cancel-in-progress: false` and direct Pages deployment inside
+  `release.yml`.
 - **DID-03 · Cited ranges, shareable links, commentary, RTL, and missing-edition checks**:
   `ReadRoute`, `readerRouteName`, and `parseFolioRoute` round-trip `(edition, compared, start, end)`
   through shareable `/read/<ids>/<start>-<end>` links (with `?to=` fallback when refs contain hyphens).
