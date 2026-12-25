@@ -12,6 +12,7 @@ import 'glaux.g.dart' deferred as glaux;
 import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
+import 'migne_fathers.g.dart' deferred as migne_fathers;
 import 'migne_latin.g.dart' deferred as migne_latin;
 import 'papyri.g.dart' deferred as papyri;
 import 'patrologia_graeca.g.dart' deferred as patrologia_graeca;
@@ -58,6 +59,9 @@ Future<String> rowsOf(String collection) async {
     case 'migne-latin':
       await migne_latin.loadLibrary();
       return migne_latin.rows;
+    case 'migne-fathers':
+      await migne_fathers.loadLibrary();
+      return migne_fathers.rows;
     case 'patrologia-latina-migne':
       await patrologia_latina_migne.loadLibrary();
       return patrologia_latina_migne.rows;

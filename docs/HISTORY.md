@@ -35,6 +35,13 @@ Completed plan items and lanes, newest first.
   over the end of a line. Three SCTA files hold no text and are left out (210 works). Credits name
   the site a text comes from; the volumes of Migne's Patrologia Graeca from the Internet Archive are
   marked as Latin, since their text recognition knew no Greek.
+- **Ambrose, Jerome and Bede in Latin, after Migne** (collection `migne-fathers`): 95 works, 3.2 million words
+  in 22,800 passages. `importMigne` now also knows commentaries cited by chapter and verse of the Bible
+  (*In Matth.* 1.18), poems cited by line, letters whose first paragraph has no number, and texts without
+  numbers below the chapter, whose paragraphs it counts. It finds misprinted chapter numbers by their
+  neighbours, turns the page numbers of Vallarsi and the Maurists into marks, and keeps once what a page has
+  twice. Three more letters of Augustine have their paragraphs. Browsers get the packs from
+  `cstr/crispfolio-sources` (`Collection.madeAt`), at a fixed commit.
 - **Augustine in Latin, after Migne** (collection `migne-latin`): 97 works from fixed versions of the
   pages of Latin Wikisource, 4.2 million words in 18,600 passages, cited as usual: *Conf.* 1.1.1,
   *Trin.* 8.6.9, *en. Ps.* 32.2.1.1, *ep.* 105.3. New among them are the sermons on the Psalms,

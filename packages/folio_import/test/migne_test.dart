@@ -33,6 +33,9 @@ Pack open(List<TextPage> pages, String division, {String? volume}) => Pack.open(
 
 TextPage page(String text, [String? part]) => (part: part, text: text);
 
+/// More than a heading has.
+final words = '${List.filled(15, 'verba').join(' ')}.';
+
 void main() {
   test('books, chapters and paragraphs, also inside a line', () {
     const text =
@@ -134,5 +137,116 @@ void main() {
       ], '*,CAPUT,#').keys,
       ['1.1.1', '1.2.2', '2.1.1'],
     );
+  });
+
+  test('chapters and verses of the Bible in a commentary', () {
+    final text =
+        'Prologus.\n\nLIBER PRIMUS.\n\nDe libro.\n\n$words\n\n(CAP. I) (Cap. I.--Vers. 1.) Verba. (Vers. 3, 4.) Alia, ut '
+        'scriptum est (Vers. 16): Hi sunt, (Cap. VI) et (Vers. 2.) illud.\n\nCap. II\n(Cap. II.--Vers. 1 seqq.) Vae.\n\n'
+        'LIBER SECUNDUS.\n\nPraefatio.\n\n$words\n\n(Vers. 5.) Item.';
+    expect(read([page(text)], '-LIBER,CAP,@'), {
+      '0.1': 'Prologus.',
+      '0.2': '[LIBER PRIMUS. De libro.] $words',
+      '1.1': 'Verba.',
+      '1.3':
+          '(Vers. 3, 4.) Alia, ut scriptum est (Vers. 16): Hi sunt, (Cap. VI) et (Vers. 2.) illud.',
+      '2.1': '(Cap. II.--Vers. 1 seqq.) Vae.',
+      '0.3': '[LIBER SECUNDUS. Praefatio.] $words',
+      // The chapter goes on in the second book.
+      '2.5': 'Item.',
+    });
+    expect(read([page(text)], '-LIBER,CAP,@').keys, [
+      '0.1',
+      '0.2',
+      '1.1',
+      '1.3',
+      '2.1',
+      '0.3',
+      '2.5',
+    ]);
+    // The second time in another book of the commentary.
+    const twice =
+        'LIBER PRIMUS.\n\n(Cap. XIII.--Vers. 1.) Onus. (Cap. XIV.--Vers. 1.) Prope.\n\n'
+        'LIBER SECUNDUS.\n\n(Cap. XIII.--Vers. 1.) Iterum.';
+    expect(read([page(twice)], 'LIBER,CAP,@').keys, ['1.13.1', '1.14.1', '2.13.1']);
+  });
+
+  test('paragraphs and lines are counted where there are no numbers', () {
+    final long = [
+      for (var i = 0; i < 200; i++) 'Verbum bonum${String.fromCharCode(97 + i % 26)} dixit. ',
+    ].join();
+    const text = 'LIBER PRIMUS.\n(0307)\n(0307A)Sancta.\n\nCAPUT II. De re.\nUnum.\n\n(0307B)Duo.';
+    expect(read([page(text)], 'LIBER,CAPUT,¶'), {
+      '1.0.1': '[LIBER PRIMUS] Sancta.',
+      '1.2.1': '[CAPUT II. De re.] Unum.',
+      '1.2.2': 'Duo.',
+    });
+    final parts = read([page('CAPUT I.\n\n$long\n\nFinis.')], 'CAPUT,¶');
+    expect(parts.keys, ['1.1', '1.2', '1.3', '1.4']);
+    expect(parts['1.1']!.split(' ').length, inInclusiveRange(200, 260));
+    expect(read([page('==Hymnus I.==\n<poem>\nAeterne\nrerum\n\nconditor\n</poem>')], 'Hymnus,/'), {
+      '1.1': '[Hymnus I] Aeterne',
+      '1.2': 'rerum',
+      '1.3': 'conditor',
+    });
+  });
+
+  test('parts with only a heading of the wiki', () {
+    const text =
+        '==PROLOGUS.==\n\nSeptem.\n\n==IN I EPISTOLAM.==\n\nCAPUT PRIMUM.\nUnum.\n\n==IN II EPISTOLAM.==\n\nDuo.';
+    expect(read([page(text)], '=,CAPUT,¶'), {
+      '0.1': 'PROLOGUS.',
+      '0.2': 'Septem.',
+      '1.1.1': '[IN I EPISTOLAM.] [CAPUT PRIMUM] Unum.',
+      '2.0.1': '[IN II EPISTOLAM.] Duo.',
+    });
+  });
+
+  test('a misprinted heading has the number that its place gives', () {
+    const text = 'CAPUT VI.\nUnum.\n\nCAPUT XXVIII. [sic!]\nDuo.\n\nCAPUT VIII.\nTria.';
+    expect(read([page(text)], 'CAPUT,¶').keys, ['6.1', '7.1', '8.1']);
+  });
+
+  test('page numbers of an earlier edition become marks', () {
+    final pack = open([
+      page('CAPUT I. 1. Unum 306 duo (1 Cor. VII, 7). 307 Tria 12 dies, 308 et sex 309 Finis.'),
+    ], 'CAPUT,#,~Vall.');
+    expect(pack.passageText(0).trim(), 'Unum duo (1 Cor. VII, 7). Tria 12 dies, et sex Finis.');
+    expect(
+      [
+        for (final a in pack.annotations)
+          if (a.data['unit'] == 'Vall.') a.data['n'],
+      ],
+      ['306', '307', '308', '309'],
+    );
+  });
+
+  test('letters of which the first paragraph has no number', () {
+    final text =
+        'EPISTOLA I. De re.\n\n$words 2. Altera (1. Cor. 11).\n\nEPISTOLA II. Item.\n\n1. Tertia.';
+    expect(read([page(text)], 'EPISTOLA,#').keys, ['1', '1.2', '2.1']);
+  });
+
+  test('pages in another order than their numbers', () {
+    final pages = [
+      page('EPISTOLA I.\n\nUnum.\n\nEPISTOLA XXX.\n\nTria.\n\nEPISTOLA XXXI.\n\nItem.'),
+      page('EPISTOLA II.\n\nDuo.\n\nEPISTOLA III.\n\nTres.'),
+    ];
+    expect(read(pages, 'EPISTOLA,#').keys, ['1', '2', '3', '30', '31']);
+  });
+
+  test('what a page has twice counts once, and its page numbers twice', () {
+    String chapter(String n, String word, int from) => [
+      'CAPUT $n.\n1. Hic',
+      for (var i = 0; i < 20; i++) '$word bonum ${from + i} dixit multum',
+      'et finis.\n\n',
+    ].join(' ');
+    final first = chapter('PRIMUM', 'unum', 101) + chapter('II', 'duo', 121);
+    final found = read([
+      page('LIBER PRIMUS.\n\n$first', '1'),
+      page('${first}LIBER II.\n\n${chapter('III', 'tria', 141)}', '2'),
+    ], 'LIBER,CAPUT,#,~Vall.');
+    expect(found.keys, ['1.1.1', '1.2.1', '2.3.1']);
+    expect(found.values.join(), isNot(contains(RegExp(r'\d'))));
   });
 }

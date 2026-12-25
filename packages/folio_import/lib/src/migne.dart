@@ -16,6 +16,13 @@ import 'web_texts.dart' show TextPage;
 /// since sermons and letters are cited by paragraph alone, and one with a
 /// question mark (`?SERMO`) only is where there are such.
 ///
+/// Commentaries on the Bible name its verses, `(Cap. II.--Vers. 3, 4.)`: `CAP`
+/// are the chapters of the Bible and `@` the verses. Where Migne has nothing
+/// below the chapter, `¶` counts paragraphs, long ones in parts, and `/` the lines
+/// of a poem. `=` are parts with only a heading of the wiki, `==…==`.
+/// `~Vall.` are the page numbers of an earlier edition of this name within the
+/// text, which become marks.
+///
 /// The columns of Migne become marks, by which `42.819` is found. [volume] is
 /// their volume whatever the pages say, one of which is wrong. The part of a page
 /// is the number of the largest division it holds.
@@ -25,7 +32,16 @@ ImportResult importMigne(
   required String division,
   String? volume,
 }) {
-  final reader = _Migne(ImportResult(PackBuilder(info)), division.split(','), volume);
+  final levels = division.split(',');
+  final reader = _Migne(
+    ImportResult(PackBuilder(info)),
+    [
+      for (final l in levels)
+        if (!l.startsWith('~')) l,
+    ],
+    volume,
+    levels.where((l) => l.startsWith('~')).firstOrNull?.substring(1),
+  );
   for (final page in pages) {
     reader.read(page);
   }
@@ -35,7 +51,7 @@ ImportResult importMigne(
 typedef _Mark = ({int at, String type, Map<String, String> data});
 
 class _Migne {
-  _Migne(this.result, List<String> division, this._given)
+  _Migne(this.result, List<String> division, this._given, this._edition)
     : words = [for (final d in division) d.startsWith(RegExp('[-?]')) ? d.substring(1) : d],
       optional = [for (final d in division) d.startsWith('?')],
       cited = [for (final d in division) !d.startsWith('-')],
@@ -54,6 +70,9 @@ class _Migne {
   /// The volume that is given, or the last that a page named.
   final String? _given;
   String? _named;
+
+  /// The earlier edition whose page numbers are in the text.
+  final String? _edition;
   var _ref = '', _before = 0;
   final _text = StringBuffer();
 
@@ -66,15 +85,23 @@ class _Migne {
   late final _signs = RegExp(
     [
       for (final (i, w) in words.indexed)
-        if (w == '*')
+        if (w == '*' || w == '¶' || w == '/')
           // Matches nothing.
           '(?!)(?<n$i>)'
+        else if (w == '=')
+          '^\\x01(?<n$i>)'
+        else if (w == '@')
+          '\\((?:C(?:ap|AP)(?:ut|UT)?\\.? (?<c$i>[IVXLC]+)\\.?\\s*-*\\s*)?V(?:ers|ERS)\\.\\s+(?<n$i>\\d+)[^()]{0,40}\\.\\s?\\)'
+        else if (w == 'CAP' && !words.contains('@'))
+          '\\((?:CAP|Cap)(?:UT|ut)?\\.? (?<n$i>[IVXLC]+|\\p{L}{4,})(?<h$i>)\\.?\\)\\.?'
+        else if (w == 'CAP')
+          '\\((?:CAP|Cap)\\. (?<n$i>[IVXLC]+)\\.?\\)(?=\\s*(?:\\(Cap|\$))|^(?:CAP|Cap)(?:UT|ut)?\\.? (?<h$i>[IVXLC]+)\\.?[ \\t]*\$'
         else if (w == '#')
-          '(?<=^|[\\s:—«"()|\\]-])(?<n$i>\\d{1,3})\\.(?=\\s*\$|\\s*(?:\\(\\d{4}\\)|\\d\\d\\.\\d{4}\\||\\[|(?:\\d+a )?[«"“(—-]*\\s*\\p{Lu}))'
+          '(?<=^|[\\s:—«"()|\\]-])(?<n$i>\\d{1,3})\\.(?=\\s*\$|\\s*(?:\\(\\d{4}[A-D]?\\)|\\d\\d\\.\\d{4}[A-D]?\\||\\[|(?:\\d+a )?[«"“(—-]*\\s*(?!$_books)\\p{Lu}))'
         else if (w == '%')
           '(?:^|(?<=[.?!»)]\\s))(?:QUAEST(?:IO)?\\.? )?(?:[IVXLC]+-)?(?<n$i>[IVXLC]+)\\.(?=\\s)'
         else
-          '(?<!\\p{L})(?:$w)\\s+(?:ALTERUM\\s+)?:?(?<n$i>[IVXLC]+(?!\\p{L})|\\p{Lu}{4,}(?:\\s+(?:ET\\s+)?\\p{Lu}{4,})?(?!\\p{L}))',
+          '(?<!\\p{L})(?:$w)\\s+(?:ALTERUM\\s+)?:?(?<n$i>[IVXLC]+(?!\\p{L})|\\d+(?=\\.)|\\p{Lu}{4,}(?:\\s+(?:ET\\s+)?\\p{Lu}{4,})?(?!\\p{L}))',
     ].join('|'),
     unicode: true,
     multiLine: true,
@@ -84,20 +111,40 @@ class _Migne {
     // A page may begin with the end of the last once more.
     _flush();
     _ref = '';
-    final (text, begin) = _withoutContents(_plain(page.text));
+    final (text, begin) = _withoutContents(_plain(page.text, headings: words.contains('=')));
+    if (_edition != null) _pages = _pageNumbers(text);
     _named = _volumeOf.firstMatch(page.text)?[1] ?? _named;
-    if (page.part case final part?) _enter(0, int.parse(part));
+    if (page.part case final part?) {
+      numbers.fillRange(0, numbers.length, 0);
+      _enter(0, int.parse(part));
+    }
 
     var from = 0, level = -1;
     var heading = '';
-    for (final m in _signs.allMatches(text)) {
-      final next = _levelOf(m), n = _numberIn(m, next);
-      if (m.start < begin || !_accepts(next, n, m, text)) continue;
+    final signs = [
+      for (final m in _signs.allMatches(text))
+        if (m.start >= begin) (m, _levelOf(m), _numberIn(m, _levelOf(m))),
+    ];
+    for (final (i, (m, next, number)) in signs.indexed) {
+      final n = words[next] == '=' ? numbers[next] + 1 : number;
+      if (!_accepts(next, n, m, text, _isNumber(next) ? _sectionEnd(signs, i, text) : 0)) continue;
       _add(text.substring(from, m.start), heading, deeper: next > level);
       from = m.end;
-      _enter(next, n);
+      if (words[next] == '@') {
+        final chapter = m.namedGroup('c$next');
+        if (chapter != null && next > 0) _enter(next - 1, _roman(chapter));
+        _inPreface = false;
+        // `(Vers. 3, 4.)` stays, since the reference has only the first.
+        if (!RegExp(r'\.\s+\d+\.?\s*\)$').hasMatch(m[0]!)) from = m.start;
+      }
+      final after = _isNumber(next)
+          ? null
+          : signs.skip(i + 1).where((s) => s.$2 == next).firstOrNull;
+      _enter(next, n, after?.$3);
       level = next;
-      heading = _isNumber(next) ? '' : m[0]!.replaceAll(_space, ' ').replaceAll(':', '');
+      heading = _isNumber(next) || _isBible(next)
+          ? ''
+          : m[0]!.replaceAll(_space, ' ').replaceAll(':', '');
     }
     _add(text.substring(from), heading, deeper: false);
   }
@@ -118,18 +165,83 @@ class _Migne {
 
   bool _isNumber(int level) => level >= 0 && (words[level] == '#' || words[level] == '%');
 
-  int _levelOf(RegExpMatch m) =>
-      [for (var i = 0; i < words.length; i++) i].firstWhere((i) => m.namedGroup('n$i') != null);
+  /// Whether we are in the preface to a book, before its first verse.
+  bool _inPreface = false;
+
+  /// The wrong number of the last heading, which may be given a second time.
+  int? _misprint;
+
+  /// Chapters that divide a book of which the paragraphs are counted.
+  bool _isCaput(int level) => words[level].startsWith('CAPUT');
+
+  bool _isBible(int level) => words[level] == '@' || words[level] == 'CAP';
+
+  /// The page numbers among the numbers in [text]: the longest row that counts up, and other long
+  /// ones, as a page of the wiki may have a part twice.
+  Set<String> _pageNumbers(String text) {
+    final all = [for (final m in _page.allMatches(text)) (m[1]!, int.parse(m[1]!))];
+    final found = <String>{};
+    for (var least = 3; ; least = 15) {
+      final row = _longestRow(all);
+      if (row.length < least) return found;
+      for (final i in row) {
+        found.add(all.removeAt(i).$1);
+      }
+    }
+  }
+
+  /// The places of the numbers in the longest row that counts up, the last one first.
+  static List<int> _longestRow(List<(String, int)> all) {
+    final length = List.filled(all.length, 1), before = List.filled(all.length, -1);
+    final ends = <int, int>{};
+    var last = -1;
+    for (final (i, (_, n)) in all.indexed) {
+      for (var d = 1; d <= 4; d++) {
+        final j = ends[n - d];
+        if (j != null && length[j] >= length[i]) {
+          length[i] = length[j] + 1;
+          before[i] = j;
+        }
+      }
+      if (length[i] >= length[ends[n] ?? i]) ends[n] = i;
+      if (last < 0 || length[i] > length[last]) last = i;
+    }
+    return [for (; last >= 0; last = before[last]) last];
+  }
+
+  Set<String>? _pages;
+
+  String _withoutPages(String s) =>
+      _pages == null ? s : s.replaceAllMapped(_page, (m) => _pages!.contains(m[1]) ? '' : m[0]!);
+
+  /// The letters within a column (`0307A`, `0307B`) are not marked.
+  String? _lastColumn;
+
+  int _levelOf(RegExpMatch m) => [for (var i = 0; i < words.length; i++) i].firstWhere(
+    (i) => m.namedGroup('n$i') != null || words[i] == 'CAP' && m.namedGroup('h$i') != null,
+  );
 
   int? _numberIn(RegExpMatch m, int level) {
-    final s = m.namedGroup('n$level')!;
+    final s = m.namedGroup('n$level') ?? m.namedGroup('h$level')!;
     return int.tryParse(s) ?? _roman(s) ?? latinOrdinal(s);
+  }
+
+  /// Where the numbers after the sign [i] may begin again, at most 20,000 letters on.
+  int _sectionEnd(List<(RegExpMatch, int, int?)> signs, int i, String text) {
+    final far = (signs[i].$1.end + 20000).clamp(0, text.length);
+    for (final (m, level, _) in signs.skip(i + 1).takeWhile((s) => s.$1.start < far)) {
+      if (!_isNumber(level) && cited[level] && !_isCaput(level)) return m.start;
+    }
+    return far;
   }
 
   /// Whether a sign counts on, or is part of the text: a year, a verse, the
   /// sermon to the people (`SERMO AD POPULUM`).
-  bool _accepts(int level, int? n, RegExpMatch m, String text) {
+  bool _accepts(int level, int? n, RegExpMatch m, String text, int sectionEnd) {
     if (n == null) return false;
+    // A verse before the last is quoted from elsewhere.
+    if (words[level] == '@') return m.namedGroup('c$level') != null || n >= numbers[level];
+    if (words[level] == 'CAP') return n == numbers[level] + 1 || words.contains('@');
     if (!_isNumber(level)) return true;
     final last = numbers[level];
     if (n == last + 1 || n == 1 && _fresh && words[level] == '#') return true;
@@ -139,11 +251,12 @@ class _Migne {
     final due = RegExp('(?:^|[\\s:—-])${last + 1}\\.\\s', multiLine: true);
     final begins = m.start == 0 || text[m.start - 1] == '\n' || text[m.start - 1] == ':';
     if (words[level] == '%') return begins;
-    return (_fresh || begins || n <= last + 3) &&
-        !due.hasMatch(text.substring(m.end, (m.end + 20000).clamp(0, text.length)));
+    return (_fresh || begins || n <= last + 3) && !due.hasMatch(text.substring(m.end, sectionEnd));
   }
 
-  void _enter(int level, int? n) {
+  /// Goes to the division [n] of a [level], where the [next] such heading has a
+  /// number too.
+  void _enter(int level, int? n, [int? next]) {
     final last = numbers[level];
     if (_isNumber(level)) {
       if (words[level] == '%') {
@@ -159,17 +272,35 @@ class _Migne {
       }
       return;
     }
+    if (words[level] == '@') {
+      numbers[level] = n!;
+      return;
+    }
     _fresh = true;
     // The same again is a second heading, such as `IN PSALMUM ALTERUM IX`.
-    if (n == last && last > 0) return;
+    if (last > 0 && (n == last || n == _misprint)) return;
     final again = n == 1 && last > 1 && level > 0 && words[level - 1] == '*';
     if (again) numbers[level - 1]++;
-    final misprinted = !again && (n! < last || last > 0 && n > last + 20);
+    // The headings may be right to leave some out or to begin again, if they go on
+    // from there. `XXVIII` before `VIII` is not.
+    final early = !again && next != null && next < n! && next > last + 1;
+    // A book may begin with an earlier chapter of the Bible than the last ended with.
+    final starts = _inPreface && words[level] == 'CAP';
+    final misprinted =
+        !starts && (early || !again && next != n! + 1 && (n < last || last > 0 && n > last + 20));
+    _misprint = misprinted ? n : null;
     if (misprinted) result.warn('heading numbered by its place');
-    numbers[level] = misprinted ? last + 1 : n!;
+    numbers[level] = early
+        ? next - 1
+        : misprinted
+        ? last + 1
+        : n!;
+    _inPreface = words.contains('@') && !_isBible(level);
     for (var i = level + 1; i < numbers.length; i++) {
+      // A chapter of the Bible may go on in the next book of the commentary.
+      if (words[i] == 'CAP') continue;
       // Paragraphs count on from chapter to chapter, but not from book to book.
-      if (!_isNumber(i) || words[level] != 'CAPUT') numbers[i] = 0;
+      if (!_isNumber(i) || !_isCaput(level)) numbers[i] = 0;
     }
     if (cited[level]) _shown = false;
   }
@@ -177,7 +308,10 @@ class _Migne {
   String get _reference {
     final parts = <int>[
       for (var i = 0; i < words.length; i++)
-        if (cited[i] && (words[i] == '#' ? _shown : numbers[i] > 0 || !optional[i])) numbers[i],
+        if (cited[i] &&
+            !(_inPreface && _isBible(i)) &&
+            (words[i] == '#' ? _shown : numbers[i] > 0 || !optional[i]))
+          numbers[i],
     ];
     while (parts.isNotEmpty && parts.last == 0) {
       parts.removeLast();
@@ -190,16 +324,21 @@ class _Migne {
   void _add(String text, String heading, {required bool deeper}) {
     var body = text.replaceFirst(_dashes, ' ');
     if (heading.isNotEmpty) {
+      final counts = words.last == '¶' || words.last == '/';
       final trimmed = text.replaceFirst(RegExp(r'^[\s.,;:=—-]+'), '');
-      final end = trimmed.indexOf('\n');
+      // Lines and paragraphs that count begin after the heading's own line.
+      final end = counts && text.startsWith(RegExp(r'[ \t.,;:=—-]*\n')) ? 0 : trimmed.indexOf('\n');
       final line = end < 0 ? trimmed : trimmed.substring(0, end);
       final rest = end < 0 ? '' : trimmed.substring(end).trim();
       final short = line.split(_space).length <= 80;
       // All of it, if paragraphs follow: `ENARRATIO. SERMO AD PLEBEM.`
-      final all = deeper && short && rest.split(_space).length <= 12;
+      final all = !counts && deeper && short && rest.split(_space).length <= 12;
       final own =
           all ||
-          short && line.trim().isNotEmpty && rest.isNotEmpty && !text.trimLeft().startsWith('--');
+          short &&
+              line.trim().isNotEmpty &&
+              (rest.isNotEmpty || counts && deeper) &&
+              !text.trimLeft().startsWith('--');
       final title = all
           ? trimmed
           : own
@@ -216,8 +355,8 @@ class _Migne {
         type: 'head',
         data: {
           'text': [
-            heading,
-            title.replaceAll(_column, ''),
+            if (heading != '\x01') heading,
+            _withoutPages(title).replaceAll(_column, ''),
           ].join(title.isEmpty ? '' : '. ').replaceAll('==', '').replaceAll(_space, ' ').trim(),
         },
       ));
@@ -227,6 +366,22 @@ class _Migne {
       }
     }
     if (body.trim().isEmpty) return;
+    final counted = words.last == '¶'
+        ? RegExp(r'\n\s*\n')
+        : words.last == '/'
+        ? '\n'
+        : null;
+    if (counted != null && (words.length == 1 || numbers.any((n) => n > 0))) {
+      for (final p
+          in words.last == '¶' ? body.split(counted).expand(_inParts) : body.split(counted)) {
+        if (p.replaceAll(_column, '').contains(_letter)) {
+          numbers.last++;
+          _begin(_reference);
+        }
+        _write(p);
+      }
+      return;
+    }
     if (_reference != '0') {
       _begin(_reference);
       _write(body);
@@ -237,6 +392,25 @@ class _Migne {
       if (p.replaceAll(_column, '').trim().isNotEmpty) _begin('0.${++_before}');
       _write(p);
     }
+  }
+
+  /// A paragraph of more than 500 words, in parts of at least 200 whole sentences'
+  /// words, so that each can be read, found and cited.
+  Iterable<String> _inParts(String paragraph) sync* {
+    if (paragraph.split(_space).length <= 500) {
+      yield paragraph;
+      return;
+    }
+    var from = 0, words = 0, at = 0;
+    for (final m in _sentence.allMatches(paragraph)) {
+      words += paragraph.substring(at, m.end).trim().split(_space).length;
+      at = m.end;
+      if (words < 200 || paragraph.substring(at).split(_space).length < 100) continue;
+      yield paragraph.substring(from, at);
+      from = at;
+      words = 0;
+    }
+    yield paragraph.substring(from);
   }
 
   void _write(String s) {
@@ -250,6 +424,19 @@ class _Migne {
   }
 
   void _append(String s) {
+    final pages = _pages;
+    if (pages == null) return _put(s);
+    var from = 0;
+    for (final m in _page.allMatches(s)) {
+      if (!pages.contains(m[1])) continue;
+      _put(s.substring(from, m.start));
+      _marks.add((at: _text.length, type: 'milestone', data: {'unit': _edition!, 'n': m[1]!}));
+      from = m.end;
+    }
+    _put(s.substring(from));
+  }
+
+  void _put(String s) {
     final text = s.replaceAll(_space, ' ');
     final added = _open ? text.trimLeft() : text;
     if (added.isEmpty) return;
@@ -259,7 +446,8 @@ class _Migne {
 
   void _markColumn(RegExpMatch m) {
     final volume = _given ?? m[1] ?? _named, column = int.parse(m[2] ?? m[3]!);
-    if (volume == null) return;
+    if (volume == null || '$volume.$column' == _lastColumn) return;
+    _lastColumn = '$volume.$column';
     _marks.add((at: _text.length, type: 'milestone', data: {'unit': 'PL', 'n': '$volume.$column'}));
   }
 
@@ -291,7 +479,39 @@ class _Migne {
   ImportResult finish() {
     _flush();
     final pack = result.pack;
-    for (final MapEntry(key: ref, value: (:text, :marks)) in _passages.entries) {
+    // The pages of a work may follow another order than its numbers.
+    // One of them may begin with a part of another, whose passages may then not be divided.
+    final long = <String, String>{};
+    bool isNew(String text) {
+      if (text.length < 300) return true;
+      for (var rest = text; rest.isNotEmpty;) {
+        final known = rest.length < 100 ? null : long[rest.substring(0, 100)];
+        if (known == null || !rest.startsWith(known)) {
+          long[text.substring(0, 100)] = text;
+          return true;
+        }
+        rest = rest.substring(known.length).trimLeft();
+      }
+      return false;
+    }
+
+    final passages = [
+      for (final p in _passages.entries)
+        if (isNew(p.value.text)) p,
+    ];
+    for (var i = passages.length; i < _passages.length; i++) {
+      result.warn('passage given twice');
+    }
+    final leading = <int>[];
+    for (final p in passages) {
+      final n = int.parse(p.key.split(RegExp('[./]')).first);
+      // The preface to a later book stays before it.
+      leading.add(n == 0 && leading.isNotEmpty ? leading.last : n);
+    }
+    final order = [for (var i = 0; i < passages.length; i++) i]
+      ..sort((a, b) => leading[a] != leading[b] ? leading[a] - leading[b] : a - b);
+    for (final i in order) {
+      final MapEntry(key: ref, value: (:text, :marks)) = passages[i];
       final first = pack.tokenCount;
       final at = addPassage(
         pack,
@@ -315,11 +535,28 @@ final _space = RegExp(r'\s+');
 final _dashes = RegExp(r'^[\s—-]+');
 
 /// `42.0819|` or `(0819)`, where a column begins.
-final _column = RegExp(r'(\d\d)\.(\d{4})\|?|\((\d{4})\)');
+final _column = RegExp(r'(\d\d)\.(\d{4})[A-D]?\|?|[(\[](\d{4})[A-D]?[)\]]');
+
+/// The end of a sentence, not of an abbreviation as in `(Galat. II)`.
+final _sentence = RegExp(
+  r'\p{Ll}{4,}[.?!]\s+(?=(?:\(\d{4}[A-D]?\)\s*)?(?![IVXLC]+\b)\p{Lu})',
+  unicode: true,
+);
+final _letter = RegExp(r'\p{L}', unicode: true);
+
+/// A number by itself, which may be that of a page.
+final _page = RegExp(
+  r'(?<=^|\s)(?<!Vers\.\s|Cap\.\s)(\d{1,4})(?:-\d{1,4})?(?=\s+(?:[^\s\d]|\d{1,3}\.\s)|\s*$)',
+  multiLine: true,
+);
+
+/// Books of the Bible, before which a number is not that of a paragraph: `1. Cor.`
+const _books = r'(?:Cor|Tim|Thess?|Reg|Petr?|Joann?|Par|Paral|Mach|Esdr?|Sam)\b';
 final _volumeOf = RegExp(r'Patrologia Latina/(\d+)');
 
 /// The text of a page without the markup of the wiki and what it adds.
-String _plain(String source) {
+/// The [headings] of the wiki begin with a sign of their own if they are asked for.
+String _plain(String source, {bool headings = false}) {
   var text = source.replaceAll('\r', '').replaceAll(RegExp(r'<!--.*?-->', dotAll: true), '');
   for (var before = ''; before != text;) {
     before = text;
@@ -333,8 +570,15 @@ String _plain(String source) {
       .replaceAll('&nbsp;', ' ')
       .replaceAll(RegExp(r"''+"), '')
       .replaceAll(RegExp(r'^=+[ \t]*(?:\d+|[IVX]+|a)?[ \t]*=+[ \t]*$', multiLine: true), '')
-      .replaceAll(RegExp(r'^=+|=+[ \t]*$', multiLine: true), '')
-      .replaceAll(RegExp(r'^[ \t]*[:*]+', multiLine: true), '')
+      .replaceAllMapped(
+        RegExp(r'^=+[ \t]*((?:Liber|Caput) +\p{L}+)', multiLine: true, unicode: true),
+        (m) => m[1]!.toUpperCase(),
+      )
+      .replaceAllMapped(RegExp(r'^=+[ \t]*(\d+\. )', multiLine: true), (m) => 'CAPUT ${m[1]}')
+      .replaceAll(RegExp(r'^=+(?=[ \t]*(?:PROLOG|PRAEF))', multiLine: true), '')
+      .replaceAll(RegExp(r'^=+', multiLine: true), headings ? '\x01' : '')
+      .replaceAll(RegExp(r'=+[ \t]*$', multiLine: true), '')
+      .replaceAll(RegExp(r'^[ \t]*[:*#]+', multiLine: true), '')
       .replaceAll(RegExp(r'^QUAESTIO PRIMA\.', multiLine: true), 'I.')
       .replaceAll('\\', '');
 }
@@ -342,8 +586,8 @@ String _plain(String source) {
 /// Lines that are not Migne's: contents with links, titles, notes on the file.
 final _added = RegExp(
   r"^(?:'*\[\[Patrologia Latina/.*|\*+ *\[\[.*| ?- +[A-Z]{2,}.*|"
-  r"''[^\n]*Corpus Corporum project[^\n]*|cc_id:.*|(?:[A-Z]+ CLASSIS|CLASSIS [A-Z]+)\b.*(?:\n+Epistolae quas .*)?|.*\(Augustinus Hipponensis\), J\. P\. Migne|"
-  r"\d\d\.\d{4}|p\. \d{4}|'''[^'\n]*'''|\(no apparatus\)|\* ?ADMONITIO DE SEQUENTIBUS[^\n]*)[ \t]*$",
+  r"''[^\n]*Corpus Corporum project[^\n]*|cc_id:.*|(?:[A-Z]+ CLASSIS|CLASSIS [A-Z]+)\b.*(?:\n+(?:Epistolae quas|COMPLECTENS) .*)?|.*\([^()\n]*\), J\. P\. Migne|"
+  r"\d\d\.\d{4}[A-D]?|p\. \d{4}|'''[^'\n]*'''|\(no apparatus\)|\* ?ADMONITIO DE SEQUENTIBUS[^\n]*)[ \t]*$",
   multiLine: true,
 );
 
