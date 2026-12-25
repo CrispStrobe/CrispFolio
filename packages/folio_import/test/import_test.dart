@@ -55,6 +55,29 @@ void main() {
       expect(r.warnings, isEmpty);
     });
 
+    test('words broken at the end of a line are whole, and the marks stay in their places', () {
+      final r = importTei(
+        tei(
+          '<p n="1">uasta- <lb/>\n  tione Pas\u00AD\n<lb/>chasii et no<hi>men-</hi><pb n="7"/>\ntum con-\n sul. '
+          'pro\u00ADpheta fi- delis fidelis labor- contra</p>'
+          '<p n="2">transponunt- <lb/>RB twenty-two ait twenty-\n<lb/>two mori-<note>multi</note> turi</p>'
+          '<p n="3">finis-</p><p n="4">alius</p>',
+        ),
+        info('la'),
+      );
+      expect(texts(r), {
+        '1': 'uastatione Paschasii et nomentum consul. propheta fidelis fidelis labor- contra',
+        '2': 'transponunt- RB twenty-two ait twenty-two mori- turi',
+        '3': 'finis-',
+        '4': 'alius',
+      });
+      final pack = Pack.open(r.pack.build());
+      final page = pack.annotations.firstWhere((a) => a.type == 'page');
+      expect(pack.passageOf(page.start), 0);
+      final german = importTei(tei('<p>Haupt-\nund Neben-\nsache</p>'), info('de'));
+      expect(texts(german).values, ['Haupt- und Nebensache']);
+    });
+
     test('keeps the printed text and moves the editor to annotations', () {
       final r = importTei(
         tei(

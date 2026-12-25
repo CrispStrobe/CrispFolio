@@ -1,6 +1,7 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
+import 'ocr.dart' show brokenWords;
 import 'report.dart';
 import 'tokenise.dart';
 import 'vetera_novis.dart' show isOnlyNumber;
@@ -79,6 +80,7 @@ ImportResult importTei(
   if (outer.isEmpty) throw const FormatException('No <text> element: not a TEI document');
   for (final text in outer) {
     prepare?.call(text);
+    _joinWords(text, info.language);
     _TeiWalker(
       result,
       outer.length > 1 ? text.getAttribute('n') : null,
@@ -89,6 +91,64 @@ ImportResult importTei(
   }
   return result;
 }
+
+/// Joins the words that end in a hyphen before the end of a line, a column or a page.
+void _joinWords(XmlElement text, String language) {
+  // The text with a line break for each such place, and where its parts are.
+  final all = StringBuffer(), pieces = <({int start, XmlNode node})>[];
+  void read(XmlNode node) {
+    if (node is XmlText || node is XmlCDATA) {
+      pieces.add((start: all.length, node: node));
+      all.write(node.value);
+    } else if (node is XmlElement && _breaks.contains(node.localName)) {
+      pieces.add((start: all.length, node: node));
+      all.write('\n');
+    } else if (node is XmlElement) {
+      // A word does not go on in another paragraph or in a note.
+      final within = _inline.contains(node.localName);
+      if (!within) all.write('\u0000');
+      node.children.forEach(read);
+      if (!within) all.write('\u0000');
+    }
+  }
+
+  read(text);
+  final written = '$all';
+  final places = brokenWords(written, _wordBreak, language: language).toList();
+  var place = 0;
+  for (final (:start, :node) in pieces) {
+    final end = start + (node is XmlElement ? 1 : node.value!.length);
+    // A place may reach over several parts.
+    while (place > 0 && places[place - 1].end > start) {
+      place--;
+    }
+    final out = StringBuffer();
+    var from = start;
+    for (; place < places.length && places[place].start < end; place++) {
+      final p = places[place];
+      if (p.end <= start || p.between == '- ') continue;
+      if (node is XmlElement) {
+        node.setAttribute('break', 'no');
+        continue;
+      }
+      if (p.start >= from) out.write('${written.substring(from, p.start)}${p.between}');
+      from = p.end < end ? p.end : end;
+    }
+    if (node is XmlElement) continue;
+    out.write(written.substring(from, end));
+    final value = '$out'.replaceAll('\u00AD', '');
+    if (value == node.value) continue;
+    if (node is XmlText) node.value = value;
+    if (node is XmlCDATA) node.value = value;
+  }
+}
+
+const _breaks = {'lb', 'pb', 'cb', 'gb', 'milestone'};
+const _inline = {
+  'hi', 'foreign', 'q', 'quote', 'emph', 'title', 'name', 'persName', 'placeName', 'rs', 'seg', //
+  's', 'said',
+};
+final _wordBreak = RegExp(r'[-¬\u00AD]+\s+(?=\p{Ll})', unicode: true);
 
 XmlDocument _parse(String source, ImportResult result, [Map<String, String> entities = const {}]) {
   final doctype = RegExp(r'<!DOCTYPE[^\[>]*\[(.*?)\]\s*>', dotAll: true).firstMatch(source);
