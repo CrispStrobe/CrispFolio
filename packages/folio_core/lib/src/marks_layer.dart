@@ -39,7 +39,11 @@ class AddedMarks {
   bool get doubtful => share != null && share! < sureShare;
 
   /// What [pack] says of the word [token], or null if nothing was added to it.
-  static AddedMarks? of(Pack pack, int token) {
+  ///
+  /// When [caseEndings] is false on an Arabic text, readings that differ only
+  /// in final case and mood vowels are merged so alternatives are not repeated
+  /// and shares combine.
+  static AddedMarks? of(Pack pack, int token, {bool caseEndings = true}) {
     final value = pack.layer(marksLayer)?.value(token) ?? '';
     if (value.isEmpty) return null;
     if (value == '?') return const AddedMarks._();
@@ -48,16 +52,24 @@ class AddedMarks {
       return AddedMarks._(edition: value.substring(1, space), ref: value.substring(space + 1));
     }
     final byModel = value.startsWith('*');
-    final [share, ...others] = (byModel ? value.substring(1) : value).split(' ');
-    return AddedMarks._(
-      byModel: byModel,
-      share: int.parse(share) / 100,
-      others: [
-        for (final o in others)
-          if (o.lastIndexOf(':') case final at)
-            (o.substring(0, at), int.parse(o.substring(at + 1)) / 100),
-      ],
-    );
+    final [shareText, ...rawOthers] = (byModel ? value.substring(1) : value).split(' ');
+    var share = int.parse(shareText) / 100;
+    var others = <(String, double)>[
+      for (final o in rawOthers)
+        if (o.lastIndexOf(':') case final at)
+          (o.substring(0, at), int.parse(o.substring(at + 1)) / 100),
+    ];
+    if (!caseEndings && hasCaseEndings(pack.info.language)) {
+      final primary = shownWord(pack, token, marks: true, caseEndings: true);
+      final merged = readingsWithoutArabicCaseEndings(
+        [Reading(primary, share), for (final (text, s) in others) Reading(text, s)],
+        byModel: byModel,
+        keepPrimaryFirst: true,
+      );
+      share = merged.first.share;
+      others = [for (final r in merged.skip(1)) (r.text, r.share)];
+    }
+    return AddedMarks._(byModel: byModel, share: share, others: others);
   }
 
   static String _percent(double share) => '${(share * 100).round()}';
@@ -90,6 +102,67 @@ bool _isArabicLetter(int rune) =>
 String withoutArabicCaseEndings(String text) {
   if (text.isEmpty) return text;
   return text.replaceAllMapped(_arabicWordRun, (match) => _stripWordCaseEnding(match[0]!));
+}
+
+/// Strips Arabic case endings from [readings] and merges readings that become
+/// identical, summing their shares (capped at 1.0).
+///
+/// When [byModel] is true, the first reading's share comes from a model while
+/// the remaining readings come from reference texts (a separate distribution):
+/// the remaining readings are merged among themselves and any that match the
+/// chosen reading (ignoring sukūn) are omitted without summing across
+/// distributions. When [keepPrimaryFirst] is true, the merged entry of
+/// `readings.first` stays at index 0.
+List<Reading> readingsWithoutArabicCaseEndings(
+  List<Reading> readings, {
+  bool byModel = false,
+  bool keepPrimaryFirst = false,
+}) {
+  if (readings.isEmpty) return const [];
+  String keyOf(String text, {bool dropSukun = false}) {
+    final composed = compose(text);
+    return dropSukun ? composed.replaceAll('\u0652', '') : composed;
+  }
+
+  if (byModel) {
+    final chosenText = withoutArabicCaseEndings(readings.first.text);
+    final chosenKey = keyOf(chosenText, dropSukun: true);
+    final merged = <String, ({String text, double share})>{};
+    for (final r in readings.skip(1)) {
+      final stripped = withoutArabicCaseEndings(r.text);
+      final k = keyOf(stripped, dropSukun: true);
+      if (k == chosenKey) continue;
+      final prev = merged[k];
+      merged[k] = (
+        text: prev?.text ?? stripped,
+        share: ((prev?.share ?? 0) + r.share).clamp(0.0, 1.0),
+      );
+    }
+    final others = [for (final e in merged.values) Reading(e.text, e.share)]
+      ..sort((a, b) => b.share.compareTo(a.share));
+    return [Reading(chosenText, readings.first.share), ...others];
+  }
+
+  final merged = <String, ({String text, double share})>{};
+  String? primaryKey;
+  for (final r in readings) {
+    final stripped = withoutArabicCaseEndings(r.text);
+    final k = keyOf(stripped);
+    primaryKey ??= k;
+    final prev = merged[k];
+    merged[k] = (
+      text: prev?.text ?? stripped,
+      share: ((prev?.share ?? 0) + r.share).clamp(0.0, 1.0),
+    );
+  }
+  if (keepPrimaryFirst && primaryKey != null) {
+    final primary = merged.remove(primaryKey)!;
+    final rest = [for (final e in merged.values) Reading(e.text, e.share)]
+      ..sort((a, b) => b.share.compareTo(a.share));
+    return [Reading(primary.text, primary.share), ...rest];
+  }
+  return [for (final e in merged.values) Reading(e.text, e.share)]
+    ..sort((a, b) => b.share.compareTo(a.share));
 }
 
 String _stripWordCaseEnding(String word) {

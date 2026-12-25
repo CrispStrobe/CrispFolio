@@ -392,6 +392,81 @@ void main() {
       });
       expect(((restoredNoCase['passages'] as List).single as Json)['text'], 'الْحَمْد لِلّٰه');
 
+      // FD-7: readings that differ only in Arabic case endings merge when case_endings is no.
+      final caseEdBytes = PackBuilder(
+        PackInfo(
+          id: 'ar-cases',
+          title: 'Arabic cases',
+          language: 'ar',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'test',
+          source: 'test',
+        ),
+      );
+      for (var i = 1; i <= 5; i++) {
+        caseEdBytes
+          ..passage('$i')
+          ..token('قَالَ', after: ' ')
+          ..token('كِتَابٌ');
+        caseEdBytes
+          ..passage('${i + 5}')
+          ..token('قَالَ', after: ' ')
+          ..token('كِتَابٍ');
+      }
+      final caseBareBytes =
+          PackBuilder(
+              PackInfo(
+                id: 'ar-cases-bare',
+                title: 'Arabic cases bare',
+                language: 'ar',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'test',
+                source: 'test',
+              ),
+            )
+            ..passage('1')
+            ..token('كتاب');
+      final caseEdPack = Pack.open(caseEdBytes.build());
+      final caseLib = MemoryLibrary([
+        caseEdPack,
+        Pack.open(addMarks(Pack.open(caseBareBytes.build()), [caseEdPack])),
+      ]);
+      Future<Json> callCase(String name, Json a) =>
+          commands.firstWhere((c) => c.name == name)(caseLib, a);
+
+      final marksWithCase = await callCase('marks', {'words': 'كتاب', 'from': 'ar-cases'});
+      final wordWithCase =
+          (((marksWithCase['passages'] as List).single as Json)['words'] as List).single as Json;
+      expect(wordWithCase['doubtful'], isTrue);
+      expect((wordWithCase['other'] as List).length, 1);
+
+      final marksNoCase = await callCase('marks', {
+        'words': 'كتاب',
+        'from': 'ar-cases',
+        'case_endings': 'no',
+      });
+      final wordNoCase =
+          (((marksNoCase['passages'] as List).single as Json)['words'] as List).single as Json;
+      expect(wordNoCase['text'], 'كِتَاب');
+      expect(wordNoCase['share'] as num, greaterThanOrEqualTo(sureShare));
+      expect(wordNoCase['doubtful'], isNull);
+      expect(wordNoCase['other'], isNull);
+
+      final readCasesYes = await callCase('read', {
+        'text': 'ar-cases-bare',
+        'ref': '1',
+        'marks': 'yes',
+      });
+      expect(((readCasesYes['passages'] as List).single as Json)['doubtful'], isNotEmpty);
+
+      final readCasesNo = await callCase('read', {
+        'text': 'ar-cases-bare',
+        'ref': '1',
+        'marks': 'yes',
+        'case_endings': 'no',
+      });
+      expect(((readCasesNo['passages'] as List).single as Json)['doubtful'], isEmpty);
+
       // CLI export --marks=yes --case-endings=no
       final temp = Directory.systemTemp.createTempSync('folio_export_marks_');
       addTearDown(() => temp.deleteSync(recursive: true));

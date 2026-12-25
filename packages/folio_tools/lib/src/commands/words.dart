@@ -82,27 +82,37 @@ Future<Json> _marks(Library library, Json a) async {
             sure: sureShare,
             surer: model?.surer ?? false,
           );
+          final resolved = [
+            for (final w in words)
+              if (stripCase && w.readings.isNotEmpty)
+                () {
+                  final readings = readingsWithoutArabicCaseEndings(
+                    w.readings,
+                    byModel: w.marking == Marking.modelled,
+                  );
+                  return (word: w, text: readings.first.text, readings: readings);
+                }()
+              else
+                (word: w, text: formatWord(w.text), readings: w.readings),
+          ];
           return {
             'ref': ?(pack == null ? null : pack.refs[found[i]]),
-            'text': words.map((w) => formatWord(w.text)).join(),
+            'text': resolved.map((r) => r.text).join(),
             'words': [
-              for (final w in words)
-                if (w.marking case final marking?)
+              for (final r in resolved)
+                if (r.word.marking case final marking?)
                   {
-                    'text': formatWord(w.text),
+                    'text': r.text,
                     'marks': marking.name,
-                    if (w.quoted case final q?) 'edition': quoted.indexOf(q),
-                    if (w.readings.isNotEmpty) ...{
-                      'share': (w.share * 1000).round() / 1000,
-                      if (w.share < sureShare) 'doubtful': true,
-                      if (w.readings.length > 1 && w.readings[1].share >= 0.005)
+                    if (r.word.quoted case final q?) 'edition': quoted.indexOf(q),
+                    if (r.readings.isNotEmpty) ...{
+                      'share': (r.readings.first.share * 1000).round() / 1000,
+                      if (r.readings.first.share < sureShare) 'doubtful': true,
+                      if (r.readings.length > 1 && r.readings[1].share >= 0.005)
                         'other': [
-                          for (final r in w.readings.skip(1).take(4))
-                            if (r.share >= 0.005)
-                              {
-                                'text': formatWord(r.text),
-                                'share': (r.share * 1000).round() / 1000,
-                              },
+                          for (final alt in r.readings.skip(1).take(4))
+                            if (alt.share >= 0.005)
+                              {'text': alt.text, 'share': (alt.share * 1000).round() / 1000},
                         ],
                     },
                   },

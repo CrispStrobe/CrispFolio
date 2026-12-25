@@ -124,7 +124,7 @@ class _WordDetailsState extends State<_WordDetails> {
 
   /// Where the points or accents come from that this text does not have itself.
   Widget? _points(BuildContext context, int token) {
-    final added = AddedMarks.of(_pack, token);
+    final added = AddedMarks.of(_pack, token, caseEndings: _shelf.showCaseEndings);
     if (added == null) return null;
     final theme = Theme.of(context).textTheme, info = _pack.info;
     String percent(double share) => '${(share * 100).round()} %';

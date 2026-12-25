@@ -95,7 +95,8 @@ class _PassageTextState extends State<PassageText> {
     final run = StringBuffer(widget.lead);
     var length = widget.lead.length;
     final doubted = widget.points && pack.layerNames.contains(marksLayer);
-    bool isDoubtful(int token) => doubted && (AddedMarks.of(pack, token)?.doubtful ?? false);
+    bool isDoubtful(int token) =>
+        doubted && (AddedMarks.of(pack, token, caseEndings: widget.caseEndings)?.doubtful ?? false);
     Color? color;
     var doubtful = false;
     void flush(Color? next, {bool nextDoubtful = false}) {

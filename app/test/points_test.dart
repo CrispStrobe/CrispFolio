@@ -189,6 +189,63 @@ void main() {
     expect(find.text('Case endings'), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('hiding Arabic case endings merges case-only readings and clears doubt', (
+    tester,
+  ) async {
+    final b =
+        PackBuilder(
+            PackInfo(
+              id: 'ar-doubt',
+              title: 'Title of ar-doubt',
+              language: 'ar',
+              licence: Licence.parse('CC0-1.0'),
+              attribution: 'test',
+              source: 'test',
+              references: 'bible',
+              notes: const ['A program added the vowel points or accents: test'],
+            ),
+          )
+          ..passage('JHN 1:1')
+          ..token('كتاب');
+    b
+      ..layer(markedLayer, [compose('كِتَابٌ')])
+      ..layer(marksLayer, ['55 ${compose('كِتَابٍ')}:40 ${compose('كُتُبٌ')}:5']);
+    final shelf = await shelfWith([ImportResult(b)]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of ar-doubt'));
+    await tester.pumpAndSettle();
+
+    final grey = Theme.of(tester.element(find.byType(PassageText).first)).colorScheme;
+    // With case endings on, the word is doubtful (55 %) and grey.
+    expect(_styled(tester, find.byType(PassageText).first, grey.onSurfaceVariant), [
+      compose('كِتَابٌ'),
+    ]);
+
+    await tester.tapOnText(
+      find.textRange.ofSubstring(
+        compose('كِتَابٌ'),
+        descendentOf: find.descendant(
+          of: find.byType(PassageText).first,
+          matching: find.byType(RichText),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Points and accents added by a program, doubtful (55 %)'), findsOneWidget);
+    expect(find.text(compose('كِتَابٍ')), findsOneWidget);
+    expect(find.text(compose('كُتُبٌ')), findsOneWidget);
+
+    // Hide case endings: كِتَابٌ (55 %) + كِتَابٍ (40 %) merge to 95 %, no longer doubtful.
+    await tester.tap(find.text('Case endings'));
+    await tester.pumpAndSettle();
+    expect(_styled(tester, find.byType(PassageText).first, grey.onSurfaceVariant), isEmpty);
+    expect(find.text('Points and accents added by a program (95 %)'), findsOneWidget);
+    expect(find.text(compose('كِتَابٍ')), findsNothing);
+    expect(find.text(compose('كُتُب')), findsOneWidget);
+    expect(find.text('5 %'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }
 
 /// The words in [color].

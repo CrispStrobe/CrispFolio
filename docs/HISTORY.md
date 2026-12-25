@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **FD-7, fewer doubts without case endings**: added `readingsWithoutArabicCaseEndings` and
+  `caseEndings` handling in `AddedMarks.of` (`packages/folio_core/lib/src/marks_layer.dart`) so
+  hiding Arabic case endings merges readings that differ only in final *iʿrāb*, combines their
+  shares (without summing across separate model and text-lookup distributions), removes duplicate
+  alternatives, and clears doubt once the merged share reaches `sureShare`. Wired through
+  `folio marks`, `folio read`, `PassageText`, `InterlinearText`, and `WordDetails`, with unit and
+  widget tests in `marks_test.dart`, `tools_test.dart`, and `points_test.dart`.
 - **FH-3a, Deterministic diplomatic → edition expansion and orthography QA screens**: added
   pure-Dart editorial tools (`parseAbbreviationTable`, `parseSpellingMap`, `parseAllowList`,
   `expandDiplomatic`, `screenPack`, `spellingCandidates`) in `packages/folio_core/lib/src/edition.dart`

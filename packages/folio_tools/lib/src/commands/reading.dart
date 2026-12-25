@@ -55,7 +55,7 @@ Future<Json> _read(Library library, Json a) async {
                     .trim(),
             'doubtful': [
               for (var t = pack.start(p); t < pack.end(p); t++)
-                if (AddedMarks.of(pack, t)?.doubtful ?? false)
+                if (AddedMarks.of(pack, t, caseEndings: caseEndings)?.doubtful ?? false)
                   shownWord(pack, t, caseEndings: caseEndings),
             ],
           },

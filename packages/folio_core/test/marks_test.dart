@@ -422,4 +422,101 @@ void main() {
       expect(transliterate('هُدًى', 'ar', caseEndings: false), 'hudā');
     });
   });
+
+  group('fewer doubts without Arabic case endings (FD-7)', () {
+    test('readingsWithoutArabicCaseEndings merges case-ending variants and sums shares', () {
+      final merged = readingsWithoutArabicCaseEndings([
+        Reading('كِتَابٌ', 0.55),
+        Reading('كِتَابٍ', 0.40),
+        Reading('كُتُبٌ', 0.05),
+      ]);
+      expect([for (final r in merged) r.text], ['كِتَاب', 'كُتُب']);
+      expect(merged[0].share, closeTo(0.95, 1e-9));
+      expect(merged[1].share, closeTo(0.05, 1e-9));
+
+      // A secondary stem whose merged case endings beat the primary rises to the top
+      // unless keepPrimaryFirst is set.
+      final reordered = readingsWithoutArabicCaseEndings([
+        Reading('كَتَبَ', 0.40),
+        Reading('كُتُبٌ', 0.35),
+        Reading('كُتُبٍ', 0.25),
+      ]);
+      expect(reordered.first.text, 'كُتُب');
+      expect(reordered.first.share, closeTo(0.60, 1e-9));
+
+      final kept = readingsWithoutArabicCaseEndings([
+        Reading('كَتَبَ', 0.40),
+        Reading('كُتُبٌ', 0.35),
+        Reading('كُتُبٍ', 0.25),
+      ], keepPrimaryFirst: true);
+      expect(kept.first.text, 'كَتَب');
+      expect(kept.first.share, closeTo(0.40, 1e-9));
+      expect(kept[1].text, 'كُتُب');
+      expect(kept[1].share, closeTo(0.60, 1e-9));
+
+      // Combined share is capped at 1.0 even with rounded inputs.
+      final capped = readingsWithoutArabicCaseEndings([
+        Reading('كِتَابٌ', 0.51),
+        Reading('كِتَابٍ', 0.51),
+      ]);
+      expect(capped.single.share, 1.0);
+    });
+
+    test('readingsWithoutArabicCaseEndings keeps model and text distributions separate', () {
+      final merged = readingsWithoutArabicCaseEndings([
+        Reading('كِتَابٌ', 0.80),
+        Reading('كِتَابٍ', 0.60),
+        Reading('كُتُبٌ', 0.25),
+        Reading('كُتُبٍ', 0.15),
+      ], byModel: true);
+      expect(merged.first.text, 'كِتَاب');
+      expect(merged.first.share, closeTo(0.80, 1e-9));
+      expect(merged.length, 2);
+      expect(merged[1].text, 'كُتُب');
+      expect(merged[1].share, closeTo(0.40, 1e-9));
+    });
+
+    test('AddedMarks.of merges case-ending alternatives and clears doubt when surer', () {
+      final b =
+          PackBuilder(
+              PackInfo(
+                id: 'ar-m',
+                title: 'Arabic',
+                language: 'ar',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'x',
+                source: 'none',
+              ),
+            )
+            ..passage('1')
+            ..token('كتاب', after: ' ')
+            ..token('كتب');
+      b
+        ..layer(markedLayer, [compose('كِتَابٌ'), compose('كِتَابٌ')])
+        ..layer(marksLayer, [
+          '55 ${compose('كِتَابٍ')}:40 ${compose('كُتُبٌ')}:5',
+          '*80 ${compose('كِتَابٍ')}:60 ${compose('كُتُبٌ')}:25 ${compose('كُتُبٍ')}:15',
+        ]);
+      final pack = Pack.open(b.build());
+
+      final withCase = AddedMarks.of(pack, 0)!;
+      expect(withCase.share, closeTo(0.55, 1e-9));
+      expect(withCase.doubtful, isTrue);
+      expect(withCase.others.length, 2);
+
+      final withoutCase = AddedMarks.of(pack, 0, caseEndings: false)!;
+      expect(withoutCase.share, closeTo(0.95, 1e-9));
+      expect(withoutCase.doubtful, isFalse);
+      expect(withoutCase.others, [(compose('كُتُب'), 0.05)]);
+
+      // Model-chosen reading keeps its own share while merging and deduplicating text others.
+      final modelWithoutCase = AddedMarks.of(pack, 1, caseEndings: false)!;
+      expect(modelWithoutCase.byModel, isTrue);
+      expect(modelWithoutCase.share, closeTo(0.80, 1e-9));
+      expect(modelWithoutCase.doubtful, isTrue);
+      expect(modelWithoutCase.others.length, 1);
+      expect(modelWithoutCase.others.single.$1, compose('كُتُب'));
+      expect(modelWithoutCase.others.single.$2, closeTo(0.40, 1e-9));
+    });
+  });
 }
