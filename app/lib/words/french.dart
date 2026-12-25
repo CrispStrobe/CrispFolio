@@ -840,4 +840,21 @@ const french = {
   'Work': 'Œuvre',
   '{0} / {1} proofread · {2} validated · {3} problematic':
       '{0} / {1} relus · {2} validés · {3} problématiques',
+  'Cannot open link': 'Impossible d’ouvrir le lien',
+  'Medieval manuscripts and early prints': 'Manuscrits médiévaux et incunables',
+  'Sentences commentaries, Eckhart, Cusanus and mystical theology':
+      'Commentaires sur les Sentences, Eckhart, Cusanus et théologie mystique',
+  'Search authors, works or shelfmarks': 'Rechercher auteurs, œuvres ou cotes',
+  'Only rights-cleared digitised witnesses': 'Seuls les témoins numérisés aux droits vérifiés',
+  'Source records: {0}': 'Notices sources : {0}',
+  'Edition status': 'Statut de l’édition',
+  'Source relationship evidence': 'Preuve de relation de source',
+  'Image rights unverified': 'Droits d’image non vérifiés',
+  'Open source record': 'Ouvrir la notice source',
+  'Rights evidence': 'Preuve de droits',
+  'Open facsimile': 'Ouvrir le fac-similé',
+  'Discovery only. Image download and redistribution are not cleared.': 'Découverte uniquement. Le téléchargement et la redistribution des images ne sont pas autorisés.',
+  'Previous page': 'Page précédente',
+  'Next page': 'Page suivante',
+  'Could not open facsimile': 'Impossible d’ouvrir le fac-similé',
 };

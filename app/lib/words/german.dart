@@ -842,4 +842,22 @@ const german = {
   'Work': 'Werk',
   '{0} / {1} proofread · {2} validated · {3} problematic':
       '{0} / {1} geprüft · {2} validiert · {3} problematisch',
+  'Cannot open link': 'Link kann nicht geöffnet werden',
+  'Medieval manuscripts and early prints': 'Mittelalterliche Handschriften und Frühdrucke',
+  'Sentences commentaries, Eckhart, Cusanus and mystical theology':
+      'Sentenzenkommentare, Eckhart, Cusanus und mystische Theologie',
+  'Search authors, works or shelfmarks': 'Autoren, Werke oder Signaturen suchen',
+  'Only rights-cleared digitised witnesses': 'Nur rechtegeklärte digitalisierte Textzeugen',
+  'Source records: {0}': 'Quellnachweise: {0}',
+  'Edition status': 'Editionsstatus',
+  'Source relationship evidence': 'Nachweis zur Quellbeziehung',
+  'Image rights unverified': 'Bildrechte ungeprüft',
+  'Open source record': 'Quellnachweis öffnen',
+  'Rights evidence': 'Rechtenachweis',
+  'Open facsimile': 'Faksimile öffnen',
+  'Discovery only. Image download and redistribution are not cleared.':
+      'Nur zur Ermittlung. Bilddownload und Weiterverbreitung sind nicht geklärt.',
+  'Previous page': 'Vorherige Seite',
+  'Next page': 'Nächste Seite',
+  'Could not open facsimile': 'Faksimile konnte nicht geöffnet werden',
 };

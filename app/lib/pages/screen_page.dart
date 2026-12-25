@@ -186,27 +186,43 @@ class _ScreenPageState extends State<ScreenPage> {
         } +
         1;
 
+    final narrow = MediaQuery.sizeOf(context).width < 600;
+    void openProofread() => unawaited(
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => ProofreadPage(pack: _pack, onJump: widget.onJump),
+        ),
+      ),
+    );
     return Scaffold(
       appBar: AppBar(
         title: Text(tr('Check text')),
         actions: [
-          TextButton.icon(
-            onPressed: () => unawaited(
-              Navigator.push(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (_) => ProofreadPage(pack: _pack, onJump: widget.onJump),
-                ),
-              ),
+          if (narrow)
+            IconButton(
+              tooltip: tr('Proofread'),
+              icon: const Icon(Icons.edit_document, size: 18),
+              onPressed: openProofread,
+            )
+          else
+            TextButton.icon(
+              onPressed: openProofread,
+              icon: const Icon(Icons.edit_document, size: 18),
+              label: Text(tr('Proofread')),
             ),
-            icon: const Icon(Icons.edit_document, size: 18),
-            label: Text(tr('Proofread')),
-          ),
-          TextButton.icon(
-            onPressed: _expandEdition,
-            icon: const Icon(Icons.auto_fix_high_outlined, size: 18),
-            label: Text(tr('Expand edition')),
-          ),
+          if (narrow)
+            IconButton(
+              tooltip: tr('Expand edition'),
+              icon: const Icon(Icons.auto_fix_high_outlined, size: 18),
+              onPressed: _expandEdition,
+            )
+          else
+            TextButton.icon(
+              onPressed: _expandEdition,
+              icon: const Icon(Icons.auto_fix_high_outlined, size: 18),
+              label: Text(tr('Expand edition')),
+            ),
           const SizedBox(width: 8),
         ],
       ),
