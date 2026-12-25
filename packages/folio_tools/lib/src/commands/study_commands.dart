@@ -271,6 +271,28 @@ final List<Command> _studyCommands = [
     ].join('\n'),
   ),
   Command(
+    'attested',
+    'find_articles_citing',
+    'Shows which dictionary articles cite a passage, with what they say there. The complete '
+        'Liddell-Scott-Jones and Lewis and Short cite most lines of the classics.',
+    const [
+      _text,
+      _ref,
+      Param('dictionary', 'Only this dictionary'),
+      Param('limit', 'Most articles to show', type: 'integer', fallback: 50),
+    ],
+    _attested,
+    (r) => [
+      for (final a in _list(r, 'articles')) ...[
+        '${a['ref']}  ${a['headword']}  [${a['dictionary']}]',
+        '  ${a['said']}',
+      ],
+      if (_list(r, 'articles').isEmpty) 'No article cites this passage',
+      if ((r['total'] as int) > _list(r, 'articles').length) 'Articles in all: ${r['total']}',
+      for (final a in {for (final a in _list(r, 'articles')) '${a['attribution']}'}) a,
+    ].join('\n'),
+  ),
+  Command(
     'notes',
     'read_commentary',
     'Shows the study notes that cover a biblical verse.',

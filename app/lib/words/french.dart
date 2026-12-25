@@ -493,6 +493,7 @@ const french = {
   'Citations': 'Références',
   'Cites': 'Cite',
   'Cited by': 'Cité par',
+  'Cited in dictionaries': 'Cité dans les dictionnaires',
   'Scripture': 'Écriture',
   'Classical': 'Classique',
   'Scholastic': 'Scolastique',

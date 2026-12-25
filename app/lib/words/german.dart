@@ -493,6 +493,7 @@ const german = {
   'Citations': 'Verweise',
   'Cites': 'Zitiert',
   'Cited by': 'Zitiert von',
+  'Cited in dictionaries': 'In Wörterbüchern zitiert',
   'Scripture': 'Bibel',
   'Classical': 'Antike',
   'Scholastic': 'Scholastik',

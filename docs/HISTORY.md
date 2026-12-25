@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **What dictionaries say about a passage**: below a passage the app lists the articles that cite it, with the
+  words before the citation: at *Aen.* 4.545 `revello`, "to tear away, remove", and `Sidon`. The command line has
+  `folio attested`, assistants `find_articles_citing`. Finding the marks of a text is quicker for it, too: all
+  4,230 places in the *History of Animals* take 0.3 seconds instead of 4.5.
 - **Places in dictionaries open the text**: a tap on `Il. 1.1` in the complete Liddell-Scott-Jones or in Lewis
   and Short shows the line and a translation from the library, or offers the text for download. Of 700,000
   citations with an address in the files of Perseus, 9 of 10 belong to works that the collections have. The

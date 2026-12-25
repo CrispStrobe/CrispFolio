@@ -23,6 +23,7 @@ import 'quick_translation.dart';
 import 'save_file.dart';
 
 part 'details/citations.dart';
+part 'details/citing_articles.dart';
 part 'details/passage_details.dart';
 part 'details/sentence.dart';
 part 'details/similar.dart';
