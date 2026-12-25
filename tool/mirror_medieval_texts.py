@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Mirror pinned public-domain historical OCR and manuscript images; never put payloads in Git."""
 import argparse
+import time
+import urllib.error
+from functools import lru_cache
 import hashlib
 import json
 import os
@@ -18,6 +21,22 @@ def canonical_rights(s):
     return s.replace("http://", "https://", 1).rstrip("/")
 
 def fetch(url, host):
+    for attempt in range(4):
+        try:
+            return fetch_once(url, host)
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt == 3 or (isinstance(error, urllib.error.HTTPError)
+                                and error.code not in (408, 429, 500, 502, 503, 504)):
+                raise
+            time.sleep(3 * 2 ** attempt)
+
+
+@lru_cache(maxsize=32)
+def manifest_bytes(url):
+    return fetch(url, "fragmentarium.ms")
+
+
+def fetch_once(url, host):
     def allowed(u):
         p = urllib.parse.urlparse(u)
         return p.scheme == "https" and (p.hostname == host or p.hostname.endswith("." + host)) and not p.username and not p.password
@@ -29,7 +48,7 @@ def fetch(url, host):
     if not allowed(url):
         raise ValueError("unexpected source host")
     with urllib.request.build_opener(Redirect()).open(
-        urllib.request.Request(url, headers={"User-Agent": "CrispFolio historical text mirror/1.0"}), timeout=120
+        urllib.request.Request(url, headers={"User-Agent": "CrispFolio historical text mirror/1.0"}), timeout=300
     ) as response:
         return response.read()
 
@@ -41,11 +60,43 @@ def verify_bytes(row, data):
     if row["path"].endswith(".txt"):
         if len(data.decode("utf-8").strip()) < 1000:
             raise ValueError("empty OCR")
+    elif row["path"].endswith(".pdf"):
+        if not data.startswith(b"%PDF-") or b"%%EOF" not in data[-4096:]:
+            raise ValueError("invalid PDF")
     elif not data.startswith(b"\xff\xd8"):
         raise ValueError("not JPEG")
 
+PDF_PATH = "digitizations/wroclaw/if724/document.pdf"
+PDF_URL = "https://bibliotekacyfrowa.pl/Content/41059/PDF/document.pdf"
+PDF_RECORD = "https://bibliotekacyfrowa.pl/dlibra/publication/32901/"
+
+
+def check_pdf_record(html):
+    from html.parser import HTMLParser
+
+    class Fields(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            if tag == "meta":
+                a = dict(attrs)
+                fields.setdefault(a.get("name"), set()).add(a.get("content"))
+
+    fields = {}
+    Fields().feed(html)
+    if (fields.get("DC.source") != {"I F 724"} or
+            PDF_URL not in fields.get("DC.identifier", set()) or
+            fields.get("DC.rights") != {"Znak domeny publicznej 1.0",
+                                        PDM + "/deed.pl",
+                                        "Dostępne publicznie bez ograniczeń"}):
+        raise ValueError("Wrocław record changed, recheck rights and shelfmark")
+
+
 def validate_path(row):
     path = row["path"]
+    if path == PDF_PATH:
+        if (row["download_url"] != PDF_URL or row["rights_evidence"] != PDF_RECORD
+                or canonical_rights(row["rights_uri"]) != PDM):
+            raise ValueError("unexpected Wrocław PDF")
+        return
     if not re.fullmatch(r"[a-z0-9][a-z0-9/_-]*\.(txt|jpg)", path) or ".." in path:
         raise ValueError("invalid path")
     if canonical_rights(row["rights_uri"]) not in ({PDM} if row.get("identifier") else {PDM, CC_BY}):
@@ -59,7 +110,10 @@ def validate_path(row):
 
 def acquire(row, output):
     validate_path(row)
-    if row.get("identifier"):
+    if row["path"] == PDF_PATH:
+        host = "bibliotekacyfrowa.pl"
+        check_pdf_record(fetch(PDF_RECORD, host).decode("utf-8"))
+    elif row.get("identifier"):
         id = row["identifier"]
         if not re.fullmatch(r"[A-Za-z0-9_-]+", id):
             raise ValueError("invalid IA identifier")
@@ -72,7 +126,7 @@ def acquire(row, output):
             raise ValueError("source file changed")
         host = "archive.org"
     else:
-        manifest = fetch(row["rights_evidence"], "fragmentarium.ms")
+        manifest = manifest_bytes(row["rights_evidence"])
         if hashlib.sha256(manifest).hexdigest() != row["manifest_sha256"]:
             raise ValueError("manuscript manifest changed; re-audit")
         host = "fragmentarium.ms"
@@ -123,6 +177,10 @@ def load_jsonl(data):
 def jsonl(rows):
     return "".join(json.dumps(rows[k],ensure_ascii=False)+"\n" for k in sorted(rows)).encode()
 
+def payloads(registry):
+    return registry["texts"] + registry["images"] + registry.get("documents", [])
+
+
 def publish(registry, output):
     from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
     token = os.environ.get("HF_TOKEN")
@@ -141,7 +199,7 @@ def publish(registry, output):
             if not (path == "manifest.jsonl" or path.startswith("catalog/")):
                 raise ValueError("refusing to overwrite " + path)
         operations.append(CommitOperationAdd(path_in_repo=path, path_or_fileobj=data))
-    for row in registry["texts"] + registry["images"]:
+    for row in payloads(registry):
         add(row["path"], (output/row["path"]).read_bytes())
     tables = {t:load_jsonl(remote(f"catalog/{t}.jsonl")) for t in TABLES}
     manifest = load_jsonl(remote("manifest.jsonl"))
@@ -151,10 +209,14 @@ def publish(registry, output):
     add("manifest.jsonl", jsonl(manifest))
     add("audit/medieval_text_sources_2026-12-25.json", REGISTRY.read_bytes())
     if operations:
-        result=api.create_commit(REPO,operations=operations,commit_message="MED: historical OCR and manuscript fragment witnesses",repo_type="dataset",revision="main",parent_commit=revision)
+        result=api.create_commit(repo_id=REPO,operations=operations,commit_message="MED: historical OCR and manuscript fragment witnesses",repo_type="dataset",revision="main",parent_commit=revision)
         revision=result.oid
-    for row in registry["texts"]+registry["images"]:
+    for row in payloads(registry):
         verify_bytes(row,remote(row["path"],revision))
+    for name, rows in {**{f"catalog/{t}.jsonl": tables[t] for t in TABLES},
+                       "manifest.jsonl": manifest}.items():
+        if load_jsonl(remote(name, revision)) != rows:
+            raise ValueError("remote catalog mismatch: " + name)
     print("Verified HF revision:",revision)
 
 def main():
@@ -163,7 +225,7 @@ def main():
     parser.add_argument("--publish",action="store_true")
     args=parser.parse_args()
     registry=json.loads(REGISTRY.read_text())
-    rows=registry["texts"]+registry["images"]
+    rows=payloads(registry)
     if len({r["path"] for r in rows}) != len(rows):
         raise ValueError("duplicate paths")
     for row in rows:

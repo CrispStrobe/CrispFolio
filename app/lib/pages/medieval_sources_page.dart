@@ -280,7 +280,15 @@ class _WitnessPage extends StatelessWidget {
             onPressed: () => _openLink(context, entry.value('rights_evidence')),
             child: Text(tr('Rights evidence')),
           ),
-        if (entry.cleared)
+        if (entry.value('id') == 'wroclaw-if724' &&
+            _permissive.contains(_canonical(entry.rights)) &&
+            entry.value('pdf_url').isNotEmpty)
+          FilledButton.icon(
+            onPressed: () => _openLink(context, entry.value('pdf_url')),
+            icon: const Icon(Icons.auto_stories_outlined),
+            label: Text(tr('Open facsimile')),
+          )
+        else if (entry.cleared)
           FilledButton.icon(
             onPressed: () =>
                 Navigator.of(context)

@@ -38,3 +38,19 @@ class Tests(unittest.TestCase):
     def test_jsonl_duplicate(self):
         with self.assertRaises(ValueError):
             m.load_jsonl(b'{"id":"x"}\n{"id":"x"}\n')
+
+    def test_wroclaw(self):
+        doc, = self.registry["documents"]
+        m.validate_path(doc)
+        fields = {"DC.source": ["I F 724"], "DC.identifier": [m.PDF_URL],
+                  "DC.rights": ["Znak domeny publicznej 1.0", m.PDM + "/deed.pl",
+                                "Dostępne publicznie bez ograniczeń"]}
+        html = "".join(f'<meta name="{k}" content="{v}">' for k, values in fields.items() for v in values)
+        m.check_pdf_record(html)
+        for changed in [html.replace("I F 724", "I F 725"), html.replace(m.PDM, "restricted"),
+                        html + '<meta name="DC.rights" content="NC">']:
+            with self.assertRaises(ValueError):
+                m.check_pdf_record(changed)
+        with self.assertRaises(ValueError):
+            m.validate_path(dict(doc, download_url="https://example.com/other.pdf"))
+        self.assertIn(doc, m.payloads(self.registry))

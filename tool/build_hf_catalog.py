@@ -705,7 +705,7 @@ tables under `catalog/` are the same data split by level.
 
 - **Medieval historical witnesses:** {len(med["texts"])} public-domain raw OCR volumes;
   not proofread or critical editions. Corresponding audit records also identify
-  facsimile images of six Fragmentarium witnesses under `digitizations/`.
+  nine Fragmentarium records and Wrocław I F 724 under `digitizations/`.
 
 Total: **{len(c.variants)} files**, **{total_bytes / 1e6:.1f} MB**.
 

@@ -10,7 +10,7 @@ verified. Do not equate this GitHub registry with published HF holdings.
 
 ## Historical printed witnesses
 
-21 OCR files, 73,793,833 bytes, 14 author groupings. All item metadata explicitly
+28 OCR files, 88,931,583 bytes, 18 author groupings. All item metadata explicitly
 marks the source public domain (PDM 1.0; a status marker, not a contractual licence).
 The historical editions are independently out of copyright; no modern critical
 editions are included. The machine OCR is preserved verbatim, not converted into
@@ -39,8 +39,14 @@ not a verified mapping of every page; multiple editions remain separate witnesse
 | Denis the Carthusian | 1535 | [Commentary on the Sentences (edition volume)](https://archive.org/details/ARes13301) | 3,896,451 |
 | Peter Lombard | 1491 | [Sententiarum libri quattuor](https://archive.org/details/A336096) | 2,566,141 |
 | Meister Eckhart | 1857 | [Deutsche Mystiker II: Meister Eckhart (historical attributions)](https://archive.org/details/bub_gb_dgktAAAAYAAJ) | 2,121,352 |
-
 | Gregory of Rimini | 1503 | [Commentary on the Sentences, books I–II](https://archive.org/details/bub_gb_YKKRbthoHrAC) | 4,692,067 |
+| Nicholas of Cusa | 1862 | [Wichtigste Schriften (German translation)](https://archive.org/details/bub_gb_huttXihrSpcC) | 1,673,682 |
+| Henry Suso | 1861 | [Horologium sapientiae](https://archive.org/details/HorologiumSapientiaeStrange) | 645,412 |
+| Johannes Tauler | 1615 | [Collected sermons (Latin translation by Surius, historical attributions)](https://archive.org/details/bub_gb_52cgFkz-ZOoC) | 3,809,841 |
+| Jacobus de Voragine | 1544 | [Sermones de tempore](https://archive.org/details/bub_gb_OD3KDEt6WVIC) | 4,594,480 |
+| Jacobus de Voragine | 1582 | [Sermones quadragesimales](https://archive.org/details/bub_gb_O3KLJ6rfkL4C) | 1,239,082 |
+| Jacobus de Voragine | 1589 | [Sermones de sanctis](https://archive.org/details/bub_gb_7zOVEQcpHB8C) | 2,278,536 |
+| Jacobus de Voragine | 1590 | [Sermones aurei de Maria Virgine](https://archive.org/details/bub_gb_FrkNji2jb6EC) | 896,717 |
 
 By GW/ISTC policy, incunable identifications are copy-specific, not title-only;
 the five pre-1501 witnesses are Capreolus (1484), Palude (1493), Mayronis (1476),
@@ -78,6 +84,28 @@ commercial redistribution is permitted subject to attribution. No incomplete
 download is advertised as complete. F-ukx6 (Eckhart/uncertain mystical fragment)
 returned HTTP 503 twice; all eight canvases remain pending.
 
+### Further Sentences fragments
+
+All eight additional JPEGs carry the Public Domain Mark in their IIIF manifests.
+[John of Mirecourt](https://fragmentarium.ms/overview/F-fdre) contributes two images,
+[Peter of Tarentaise](https://fragmentarium.ms/overview/F-7odh) four, and
+[Thomas Aquinas](https://fragmentarium.ms/overview/F-r4bb) two.
+The cumulative inventory covers 26 images from nine Fragmentarium records.
+Reconstructions may overlap physical witnesses.
+
+### Aldobrandinus and Cusa — passage evidence
+
+The [library record](https://bibliotekacyfrowa.pl/dlibra/publication/32901/)
+identifies Wrocław I F 724 and marks the [203-page PDF](https://bibliotekacyfrowa.pl/Content/41059/PDF/document.pdf#page=166)
+PDM 1.0. See the [library reuse policy](https://www.bu.uni.wroc.pl/biblioteka-cyfrowa/regulamin).
+Page 166 shows folio 163r on the right. Column a has the red initial of
+*Caro enim concupiscit adversus spiritum*. [Koch, pp. 58–59](https://doi.org/10.11588/diglit.41989#0059)
+compares this sermon with Cusa’s *Spiritu ambulate* of 7 September 1455,
+Vat. lat. 1245, f. 116va. This supports textual dependence. The exemplar
+Cusa consulted remains unidentified. Keep the *Scala fidei* fragment separate.
+The PDF is staged at digitizations/wroclaw/if724/document.pdf and the app
+links directly to the library while its IIIF integration remains pending.
+
 ## Exclusions / source-network gaps
 
 - Two HAB Cusanus 1565 items (`drucke_413-theol-2f_01014-01031`,
@@ -102,8 +130,8 @@ returned HTTP 503 twice; all eight canvases remain pending.
   verified model rights and actual held-out page CER/WER.
 - Prioritise unedited Sentences commentaries, quaestiones, summae, tractatus
   and mystical sermons; seek witness-specific folio ranges and distinguish
-  original-language text from translator/editor contributions. The 21 OCR
-  witnesses here are historical prints, not 21 newly edited medieval works.
+  original-language text from translator/editor contributions. The 28 OCR
+  witnesses here are historical prints, not 28 newly edited medieval works.
 
 ## Reproduce / publish
 
