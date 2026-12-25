@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Schleiermacher's Republic beside the Greek**, from the edition of 1870 (`tool/platos_staat.py` leaves out its
+  editor's notes); so all 31 works that he translated are there. The Meno no longer has two pages twice.
 - **On-device CrispEmbed OCR, multi-provider BYOK Vision OCR, and CrispSorter-style bulk proofreading**:
   wired native `CrispEmbed` `NativeHtrEngine` (`crispembed_blla` + `ppocrv6` / `trocr` / `qwen35_ocr`
   Medusa) through `ModelStore` (`build.dart`, `build_io.dart`, `build_web.dart`), `Shelf`,
