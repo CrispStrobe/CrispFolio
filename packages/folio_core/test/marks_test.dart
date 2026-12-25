@@ -577,7 +577,7 @@ void main() {
         ..layer(markedLayer, ['وَ', 'كَتَبَ', 'كَتَبَ'])
         ..layer(marksLayer, [origin, origin, '95']);
       final pack = Pack.open(b.build());
-      final chosen = Pack.open(withReading(pack, 1, 'وَكُتُبٌ'));
+      final chosen = Pack.open(withReading(pack, [1], 'وَكُتُبٌ'));
       expect(markedText(chosen, 0, 3), 'وَكُتُبٌ كَتَبَ ');
       for (final t in [0, 1]) {
         final marks = AddedMarks.of(chosen, t)!;
@@ -590,14 +590,56 @@ void main() {
       expect(AddedMarks.of(chosen, 2)!.share, 0.95);
       expect(chosen.text(0, 3), pack.text(0, 3), reason: 'the text itself stays');
       // And back again.
-      final back = Pack.open(withReading(chosen, 0, 'وَكَتَبَ'));
+      final back = Pack.open(withReading(chosen, [0], 'وَكَتَبَ'));
       expect(markedText(back, 0, 3), markedText(pack, 0, 3));
       expect(AddedMarks.of(back, 0)!.others, contains(('وَكُتُبٌ', 0.0)));
       // As it is shown without case endings.
-      final short = Pack.open(withReading(pack, 1, 'وَكُتُب'));
+      final short = Pack.open(withReading(pack, [1], 'وَكُتُب'));
       expect(markedText(short, 0, 2), 'وَكُتُبٌ ');
-      expect(() => withReading(pack, 1, 'وَكِتَابٌ'), throwsArgumentError);
-      expect(() => withReading(pack, 2, 'كُتُبٌ'), throwsArgumentError);
+      expect(() => withReading(pack, [1], 'وَكِتَابٌ'), throwsArgumentError);
+      expect(() => withReading(pack, [2], 'كُتُبٌ'), throwsArgumentError);
+    });
+
+    test('a choice can be taken over where the word was read the same way', () {
+      final b = PackBuilder(
+        PackInfo(
+          id: 'he-c',
+          title: 'Hebrew',
+          language: 'he',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'x',
+          source: 'none',
+        ),
+      );
+      const tav = 'דָּבָר', segol = 'דֶּבֶר', verb = 'דִּבֵּר';
+      const read = [
+        (tav, '60 $segol:40'),
+        (tav, '*70 $segol:30 $verb:0'),
+        (tav, '95 $segol:5'), // no doubt
+        (segol, '60 $tav:40'), // read otherwise
+        (tav, '60 $verb:40'), // without that reading
+        (tav, '=wlc GEN.1.1'),
+      ];
+      for (final (i, _) in read.indexed) {
+        b
+          ..passage('$i')
+          ..token('דבר');
+      }
+      b
+        ..layer(markedLayer, [for (final (word, _) in read) word])
+        ..layer(marksLayer, [for (final (_, origin) in read) origin]);
+      final pack = Pack.open(b.build());
+      expect(placesLikeChosen(pack, 0).doubtful, isEmpty, reason: 'nobody chose');
+      final one = Pack.open(withReading(pack, [0], segol));
+      expect(placesLikeChosen(one, 0).doubtful, [1]);
+      expect(placesLikeChosen(one, 0).chosen, isEmpty);
+      final all = Pack.open(withReading(one, [1], segol));
+      expect([for (var t = 0; t < 6; t++) shownWord(all, t)], [segol, segol, tav, segol, tav, tav]);
+      expect(placesLikeChosen(all, 0).doubtful, isEmpty);
+      // The way back.
+      final back = Pack.open(withReading(all, [0], tav));
+      expect(placesLikeChosen(back, 0).chosen, [1]);
+      expect(placesLikeChosen(back, 0).doubtful, [3], reason: 'read otherwise in doubt');
     });
 
     test('AddedMarks.of merges case-ending alternatives and clears doubt when surer', () {

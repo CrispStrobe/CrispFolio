@@ -191,6 +191,63 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('one choice serves all doubtful places with the word', (tester) async {
+    final b =
+        PackBuilder(
+            PackInfo(
+              id: 'he-many',
+              title: 'Title of he-many',
+              language: 'he',
+              licence: Licence.parse('CC0-1.0'),
+              attribution: 'test',
+              source: 'test',
+              references: 'bible',
+              notes: const ['A program added the vowel points or accents: test'],
+            ),
+          )
+          ..passage('JHN 1:1')
+          ..token('דבר')
+          ..passage('JHN 1:2')
+          ..token('דבר')
+          ..passage('JHN 1:3')
+          ..token('דבר');
+    final noun = compose('דָּבָר'), other = compose('דֶּבֶר');
+    b
+      ..layer(markedLayer, [noun, noun, noun])
+      ..layer(marksLayer, ['55 $other:40', '60 $other:35', '70 $other:0']);
+    final shelf = await shelfWith([ImportResult(b)]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of he-many'));
+    await tester.pumpAndSettle();
+    await tester.tapOnText(
+      find.textRange.ofSubstring(
+        noun,
+        descendentOf: find.descendant(
+          of: find.byType(PassageText).first,
+          matching: find.byType(RichText),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Read it like this'), findsNothing);
+    await tester.tap(find.text(other));
+    await tester.pumpAndSettle();
+    expect(_shown(tester), [other, noun, noun]);
+
+    await tester.tap(find.text('Read it like this at 2 more doubtful places'));
+    await tester.pumpAndSettle();
+    expect(_shown(tester), [other, other, other]);
+    expect(find.textContaining('Read it like this'), findsNothing);
+
+    // The way back.
+    await tester.tap(find.text(noun));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Read it like this at the 2 other places that you changed'));
+    await tester.pumpAndSettle();
+    expect(_shown(tester), [noun, noun, noun]);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('hiding Arabic case endings merges case-only readings and clears doubt', (
     tester,
   ) async {

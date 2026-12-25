@@ -145,6 +145,12 @@ const german = {
   'Points and accents as in {0}, {1}': 'Vokalzeichen und Akzente wie in {0}, {1}',
   'You chose this reading': 'Sie haben diese Lesung gewählt',
   'Choose this reading': 'Diese Lesung wählen',
+  'Read it like this at one more doubtful place': 'An einer weiteren zweifelhaften Stelle so lesen',
+  'Read it like this at {0} more doubtful places': 'An {0} weiteren zweifelhaften Stellen so lesen',
+  'Read it like this at the other place that you changed':
+      'An der anderen Stelle, die Sie geändert haben, so lesen',
+  'Read it like this at the {0} other places that you changed':
+      'An den {0} anderen Stellen, die Sie geändert haben, so lesen',
   'by the model': 'laut Modell',
   'This word was never seen with points or accents':
       'Dieses Wort kam nirgends mit Vokalzeichen oder Akzenten vor',

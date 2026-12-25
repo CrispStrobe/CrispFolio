@@ -332,59 +332,94 @@ bool _lacksMarks(Pack pack) {
   return (marked: marked, marks: marks);
 }
 
-/// [pack] with [reading] for the word that [token] belongs to, which is one of
-/// the [AddedMarks.others] there, with or without its case ending. What was
-/// shown before becomes one of these.
-///
-/// The word can have several tokens: some texts have "and" as one of its own.
-Uint8List withReading(Pack pack, int token, String reading) {
-  final value = pack.layer(marksLayer)?.value(token) ?? '';
-  final before = AddedMarks.of(pack, token);
-  final others = [...?before?.others];
-  var chosen = others.indexWhere((o) => o.$1 == reading);
-  if (chosen < 0 && hasCaseEndings(pack.info.language)) {
-    chosen = others.indexWhere((o) => withoutArabicCaseEndings(o.$1) == reading);
-  }
-  if (before == null || chosen < 0) {
-    throw ArgumentError('${pack.layer('text')!.value(token)} has no reading $reading');
-  }
-  final words = pack.layer('text')!, after = pack.layer('after')!;
-  final letters = _letters(others.removeAt(chosen).$1);
-  String bare(List<String> letters) =>
-      [for (final l in letters) String.fromCharCode(l.runes.first)].join();
-  List<String> of(int t) => _letters(words.value(t));
-  // The tokens with the same origin that nothing separates.
-  final passage = pack.passageOf(token), origins = pack.layer(marksLayer)!;
+/// The tokens of the word that [token] belongs to. The word can have several:
+/// some texts have "and" as one of its own.
+(int, int) _wholeWord(Pack pack, int token) {
+  final after = pack.layer('after')!, origins = pack.layer(marksLayer)!;
+  final value = origins.value(token), passage = pack.passageOf(token);
+  bool joined(int t) => after.value(t).isEmpty && origins.value(t) == origins.value(t + 1);
   var from = token, to = token + 1;
-  while (from > pack.start(passage) &&
-      after.value(from - 1).isEmpty &&
-      origins.value(from - 1) == value) {
+  if (value.isEmpty) return (from, to);
+  while (from > pack.start(passage) && joined(from - 1)) {
     from--;
   }
-  while (to < pack.end(passage) && after.value(to - 1).isEmpty && origins.value(to) == value) {
+  while (to < pack.end(passage) && joined(to - 1)) {
     to++;
   }
-  final whole = [for (var t = from; t < to; t++) ...of(t)];
-  if (bare(whole) != bare(letters)) throw StateError('Marks changed the letters');
-  final shown = [for (var t = from; t < to; t++) shownWord(pack, t)].join();
-  final named = [
-    // A model's share does not compare with those of the texts.
-    '$shown:${before.byModel || before.chosen ? 0 : AddedMarks._percent(before.share!)}',
-    for (final (text, share) in others) '$text:${AddedMarks._percent(share)}',
-  ];
-  final marked = [for (var t = 0; t < pack.tokenCount; t++) pack.layer(markedLayer)!.value(t)];
-  final marks = [for (var t = 0; t < pack.tokenCount; t++) origins.value(t)];
-  var at = 0;
-  for (var t = from; t < to; t++) {
-    final next = at + of(t).length, word = letters.sublist(at, next).join();
-    marked[t] = word == words.value(t) ? '' : word;
-    marks[t] = '!0 ${named.join(' ')}';
-    at = next;
+  return (from, to);
+}
+
+String _shownIn(Pack pack, (int, int) tokens) =>
+    [for (var t = tokens.$1; t < tokens.$2; t++) shownWord(pack, t)].join();
+
+/// The whole word that [token] belongs to, as it is shown.
+String shownWholeWord(Pack pack, int token) => _shownIn(pack, _wholeWord(pack, token));
+
+/// Where else the word of [token] is shown as it was here before a reader chose
+/// another reading, with that reading among the others: where a program is not
+/// sure, and where a reader chose it. Empty if nobody chose here.
+({List<int> doubtful, List<int> chosen}) placesLikeChosen(Pack pack, int token) {
+  final found = (doubtful: <int>[], chosen: <int>[]);
+  final here = AddedMarks.of(pack, token);
+  if (here == null || !here.chosen || here.others.isEmpty) return found;
+  final words = pack.layer('text')!, word = words.value(token), own = _wholeWord(pack, token);
+  final chosen = _shownIn(pack, own), before = here.others.first.$1;
+  for (var t = 0; t < pack.tokenCount; t++) {
+    if (words.value(t) != word || t >= own.$1 && t < own.$2) continue;
+    final there = AddedMarks.of(pack, t);
+    if (there == null || !there.others.any((o) => o.$1 == chosen)) continue;
+    if (shownWholeWord(pack, t) != before) continue;
+    if (there.chosen) {
+      found.chosen.add(t);
+    } else if (there.doubtful) {
+      found.doubtful.add(t);
+    }
   }
-  final out = PackBuilder.from(pack)
-    ..layer(markedLayer, marked)
-    ..layer(marksLayer, marks);
-  return out.build();
+  return found;
+}
+
+/// [pack] with [reading] for the word that each of [tokens] belongs to. It is one
+/// of the [AddedMarks.others] there, with or without its case ending. What was
+/// shown before becomes the first of these.
+Uint8List withReading(Pack pack, List<int> tokens, String reading) {
+  final words = pack.layer('text')!, origins = pack.layer(marksLayer);
+  final shown = pack.layer(markedLayer);
+  final marked = [for (var t = 0; t < pack.tokenCount; t++) shown?.value(t) ?? ''];
+  final marks = [for (var t = 0; t < pack.tokenCount; t++) origins?.value(t) ?? ''];
+  for (final token in tokens) {
+    final before = AddedMarks.of(pack, token);
+    final others = [...?before?.others];
+    var chosen = others.indexWhere((o) => o.$1 == reading);
+    if (chosen < 0 && hasCaseEndings(pack.info.language)) {
+      chosen = others.indexWhere((o) => withoutArabicCaseEndings(o.$1) == reading);
+    }
+    if (before == null || chosen < 0) {
+      throw ArgumentError('${words.value(token)} has no reading $reading');
+    }
+    final letters = _letters(others.removeAt(chosen).$1);
+    final (from, to) = _wholeWord(pack, token);
+    final own = [for (var t = from; t < to; t++) ..._letters(words.value(t))];
+    String bare(List<String> letters) =>
+        [for (final l in letters) String.fromCharCode(l.runes.first)].join();
+    if (bare(own) != bare(letters)) throw StateError('Marks changed the letters');
+    // A model's share does not compare with those of the texts.
+    final share = before.byModel || before.chosen ? 0.0 : before.share!;
+    final named = [
+      for (final (text, share) in [(_shownIn(pack, (from, to)), share), ...others])
+        '$text:${AddedMarks._percent(share)}',
+    ].join(' ');
+    var at = 0;
+    for (var t = from; t < to; t++) {
+      final next = at + _letters(words.value(t)).length, word = letters.sublist(at, next).join();
+      marked[t] = word == words.value(t) ? '' : word;
+      marks[t] = '!0 $named';
+      at = next;
+    }
+  }
+  return (PackBuilder.from(pack)
+        ..layer(markedLayer, marked)
+        ..layer(marksLayer, marks))
+      .build();
 }
 
 /// The letters of [text], each with its marks.

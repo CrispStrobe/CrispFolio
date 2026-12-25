@@ -525,7 +525,7 @@ compared.
   share of the reading in per cent and then the other readings for one that a program chose, with
   a `*` before it if that was a model, whose own other readings have the share 0, `?` for a word that was never seen.
 - `!` in `marks` says that a reader chose the reading, with what was shown before among the others
-  (`withReading`). `addMarks` keeps these words. The whole file is written anew, which takes 0.6 to
+  (`withReading`). `placesLikeChosen` finds where else the word was read so. `addMarks` keeps these words. The whole file is written anew, which takes 0.6 to
   1.8 seconds for a Bible, so the app does it in the background.
 - If words were copied from an edition, the text gets its attribution, and its licence if that is
   the stricter one. What is only learnt from an edition does not change them.

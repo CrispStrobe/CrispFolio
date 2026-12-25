@@ -145,6 +145,12 @@ const french = {
   'Points and accents as in {0}, {1}': 'Voyelles et accents comme dans {0}, {1}',
   'You chose this reading': 'Vous avez choisi cette lecture',
   'Choose this reading': 'Choisir cette lecture',
+  'Read it like this at one more doubtful place': 'Lire ainsi à un autre endroit incertain',
+  'Read it like this at {0} more doubtful places': 'Lire ainsi à {0} autres endroits incertains',
+  'Read it like this at the other place that you changed':
+      'Lire ainsi à l’autre endroit que vous avez modifié',
+  'Read it like this at the {0} other places that you changed':
+      'Lire ainsi aux {0} autres endroits que vous avez modifiés',
   'by the model': 'selon le modèle',
   'This word was never seen with points or accents':
       'Ce mot n’a jamais été rencontré avec voyelles ou accents',

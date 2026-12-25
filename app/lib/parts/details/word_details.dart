@@ -183,10 +183,13 @@ class _WordDetailsState extends State<_WordDetails> {
 
   bool _choosing = false;
 
-  Future<void> _choose(int token, String reading) async {
+  /// Where else the word was read as it was here before a reader chose.
+  late final _alike = placesLikeChosen(_pack, widget.detail.word!.$2);
+
+  Future<void> _choose(List<int> tokens, String reading) async {
     setState(() => _choosing = true);
     try {
-      final pack = await _shelf.chooseReading(_pack.info.id, token, reading);
+      final pack = await _shelf.chooseReading(_pack.info.id, tokens, reading);
       if (mounted) widget.onChanged(pack);
     } on Exception catch (e) {
       _shelf.notices.say(explain(e), kind: NoticeKind.error);
@@ -219,12 +222,35 @@ class _WordDetailsState extends State<_WordDetails> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(told, style: theme.bodySmall),
+          for (final (places, label) in [
+            (
+              _alike.doubtful,
+              trPlural(
+                _alike.doubtful.length,
+                'Read it like this at one more doubtful place',
+                'Read it like this at {0} more doubtful places',
+              ),
+            ),
+            (
+              _alike.chosen,
+              trPlural(
+                _alike.chosen.length,
+                'Read it like this at the other place that you changed',
+                'Read it like this at the {0} other places that you changed',
+              ),
+            ),
+          ])
+            if (places.isNotEmpty)
+              TextButton(
+                onPressed: _choosing ? null : () => _choose(places, shownWholeWord(_pack, token)),
+                child: Text(label),
+              ),
           for (final (text, share) in added.others)
             Tooltip(
               message: tr('Choose this reading'),
               child: InkWell(
                 borderRadius: BorderRadius.circular(8),
-                onTap: _choosing ? null : () => _choose(token, text),
+                onTap: _choosing ? null : () => _choose([token], text),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 6),
                   // Two texts, so that a word from right to left does not turn the number.

@@ -126,10 +126,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-    - **FD-9, one choice for all places** (next): after a reader has chosen another reading of a word,
-      offer it for the other doubtful places where the same word was read the same way, with their
-      number, and as one step that can be undone. Needs `withReading` for many tokens at once.
-    - **FD-10, from doubt to doubt**: a button that goes to the next doubtful word, and how many are
+    - **FD-10, from doubt to doubt** (next): a button that goes to the next doubtful word, and how many are
       left, so that a chapter can be checked in one go.
     - **FD-11, choices outside the app**: `folio choose-marks` and a tool for assistants, on the same
       function.

@@ -7,6 +7,8 @@ Completed plan items and lanes, newest first.
 - **FD-8, choosing another reading**: a tap on one of the other readings of a word shows it from then
   on. It is no longer doubtful, the details say who chose it, and the reading before is one tap away.
   It is kept when the marks are added again.
+- **FD-9, one choice for all places**: the details of such a word offer the same reading for the other
+  doubtful places where the word was read the same way, and the way back for those that were changed.
 - **What else a word may be, by the model**: a doubtful word that a model marked also names its next
   two readings, in the app, `folio marks` and `add_marks` ("by the model"), and in the marks stored
   with a text. Results are in [DESIGN.md](DESIGN.md#points-and-accents).

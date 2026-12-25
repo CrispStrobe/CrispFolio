@@ -305,7 +305,7 @@ void main() {
     expect(AddedMarks.of(pack, 4)!.share, 0.79);
     expect(AddedMarks.of(pack, 4)!.others, [('وُلد', 0.0)]);
     // What a reader has chosen stays when the marks are added again.
-    await library.store(withReading(pack, 4, 'وُلد'));
+    await library.store(withReading(pack, [4], 'وُلد'));
     await call('add-marks', {'text': 'bare'});
     pack = await library.open('bare');
     expect(shownWord(pack, 4), 'وُلد');

@@ -1305,10 +1305,10 @@ class Shelf extends ChangeNotifier
     });
   }
 
-  /// Shows [reading] for the word [token] from now on, one of those that were
+  /// Shows [reading] for the words [tokens] from now on, one of those that were
   /// named beside the marks of a program.
-  Future<Pack> chooseReading(String id, int token, String reading) async {
-    final cancel = CancellationToken(), choice = utf8.encode(jsonEncode([token, reading]));
+  Future<Pack> chooseReading(String id, List<int> tokens, String reading) async {
+    final cancel = CancellationToken(), choice = utf8.encode(jsonEncode([tokens, reading]));
     await _inTurn(id, cancel, () async {
       if (!has(id)) return;
       await _change(

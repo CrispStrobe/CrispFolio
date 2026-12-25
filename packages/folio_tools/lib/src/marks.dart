@@ -277,11 +277,11 @@ CatalogueEntry? marksFor(PackInfo text) {
 Uint8List withMarks(Uint8List text, List<Uint8List> sources, {ModelReadings? model}) =>
     addMarks(Pack.open(text), sources.map(Pack.open).toList(), model: model);
 
-/// [text] with another reading of one word. [choice] is `[token, reading]` as
+/// [text] with another reading of some words. [choice] is `[tokens, reading]` as
 /// JSON, see [withReading].
 Uint8List withChosenReading(Uint8List text, Uint8List choice) {
-  final [token as int, reading as String] = jsonDecode(utf8.decode(choice)) as List;
-  return withReading(Pack.open(text), token, reading);
+  final [tokens as List, reading as String] = jsonDecode(utf8.decode(choice)) as List;
+  return withReading(Pack.open(text), tokens.cast(), reading);
 }
 
 /// [pack] with the marks that its writing leaves out, in layers of their own,
