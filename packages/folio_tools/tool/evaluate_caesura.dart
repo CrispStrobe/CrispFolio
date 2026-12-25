@@ -11,6 +11,14 @@ Map<String, int> scoreCuts(Iterable<String> rows, HexameterLineScan Function(Str
   final seen = <String>{};
   final totals = <String, int>{
     'lines': 0,
+    'elisionLines': 0,
+    'elisionExact': 0,
+    'goldElisions': 0,
+    'predictedElisions': 0,
+    'matchedElisions': 0,
+    'contextualMarkedExact': 0,
+    'contextualAmbiguousExact': 0,
+    'contextualPunctuatedExact': 0,
     'sourceMarked': 0,
     'sourceMarkedExact': 0,
     'resolved': 0,
@@ -43,13 +51,36 @@ Map<String, int> scoreCuts(Iterable<String> rows, HexameterLineScan Function(Str
         !punct.every(cuts.contains)) {
       throw FormatException('Invalid fixture $ref');
     }
+    final elisions = (data['elisions'] as List<Object?>?)?.cast<int>();
+    if (elisions != null &&
+        (elisions.toSet().length != elisions.length ||
+            elisions.any((i) => i < 0 || i >= text.split(' ').length - 1))) {
+      throw FormatException('Invalid elisions in $ref');
+    }
     final result = scan(text);
+    if (elisions != null) {
+      final expected = elisions.toSet();
+      final actual = result.elisions.map((e) => e.fromWord).toSet();
+      final matched = actual.intersection(expected).length;
+      count('elisionLines');
+      if (matched == actual.length && matched == expected.length) count('elisionExact');
+      totals['goldElisions'] = totals['goldElisions']! + expected.length;
+      totals['predictedElisions'] = totals['predictedElisions']! + actual.length;
+      totals['matchedElisions'] = totals['matchedElisions']! + matched;
+    }
     count('lines');
     if (result.resolved) count('resolved');
     if (scheme(result) == data['scheme']) count('schemeExact');
     final c = result.suggestedCaesura;
     final predicted = c == null ? null : '${c.foot}.${c.offset}.${c.after}.${c.wordIndex}';
+    final alternative = result.contextualCaesura;
+    final contextual = alternative == null
+        ? null
+        : '${alternative.foot}.${alternative.offset}.${alternative.after}.${alternative.wordIndex}';
     if (marked.length == 1) {
+      if (alternative != null && marked.single == '${alternative.after}.${alternative.wordIndex}') {
+        count('contextualMarkedExact');
+      }
       count('sourceMarked');
       if (c != null && marked.single == '${c.after}.${c.wordIndex}') count('sourceMarkedExact');
     }
@@ -63,9 +94,11 @@ Map<String, int> scoreCuts(Iterable<String> rows, HexameterLineScan Function(Str
     }
     if (punct.length == 1) {
       count('punctuated');
+      if (contextual == punct.single) count('contextualPunctuatedExact');
       if (predicted == punct.single) count('punctuatedExact');
       if (cuts.length > 1) {
         count('ambiguousWithPunctuation');
+        if (contextual == punct.single) count('contextualAmbiguousExact');
         if (predicted == punct.single) count('ambiguousExact');
       }
     }

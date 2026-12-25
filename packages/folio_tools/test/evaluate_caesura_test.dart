@@ -36,7 +36,44 @@ void main() {
     expect(cut, (foot: 3, offset: 2, after: 8, wordIndex: 3));
   });
 
-  for (final (name, count, ceiling) in [('latin_prose', 30, 3), ('latin_prose_blind', 24, 5)]) {
+  test('elision scoring uses the source word index even on an unresolved line', () {
+    String row(String ref, List<int> indices) => jsonEncode({
+      'ref': ref,
+      'text': 'alta hora',
+      'scheme': 'DDDDD',
+      'cuts': <String>[],
+      'punctuated': <String>[],
+      'elisions': indices,
+    });
+    final result = scoreCuts([
+      row('a', [0]),
+      row('b', []),
+    ], scanLatinHexameter);
+    expect(result['resolved'], 0);
+    expect(result['elisionLines'], 2);
+    expect(result['elisionExact'], 1);
+    expect(result['goldElisions'], 1);
+    expect(result['predictedElisions'], 2);
+    expect(result['matchedElisions'], 1);
+    expect(
+      () => scoreCuts([
+        row('a', [1]),
+      ], scanLatinHexameter),
+      throwsFormatException,
+    );
+    expect(
+      () => scoreCuts([
+        row('a', [0, 0]),
+      ], scanLatinHexameter),
+      throwsFormatException,
+    );
+  });
+
+  for (final (name, count, ceiling) in [
+    ('latin_prose', 30, 0),
+    ('latin_prose_blind', 24, 2),
+    ('caesar_windows', 24, 4),
+  ]) {
     test('$name false positives', () {
       final path = 'test/data/$name.txt';
       final file = File(path).existsSync() ? File(path) : File('packages/folio_tools/$path');
