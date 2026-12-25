@@ -81,6 +81,7 @@ Future<Json> _marks(Library library, Json a) async {
             model: model == null ? const [] : read[i],
             sure: sureShare,
             surer: model?.surer ?? false,
+            rules: model?.rules ?? false,
           );
           final resolved = [
             for (final w in words)

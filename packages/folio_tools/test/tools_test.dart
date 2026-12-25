@@ -336,8 +336,8 @@ void main() {
     for (final m in markModels) {
       double judged(double weakest) => m.judged(Reading('x', 0.3, weakest: weakest)).share;
       // Those that are compared with the texts keep the share of the whole word.
-      expect(m.measured.isEmpty, m.surer, reason: m.id);
-      if (m.surer) {
+      expect(m.measured.isEmpty, m.surer || m.rules, reason: m.id);
+      if (m.measured.isEmpty) {
         expect(judged(0.95), 0.3, reason: m.id);
         continue;
       }
@@ -1592,6 +1592,8 @@ void main() {
       'CC-BY-SA-4.0',
       'CC-BY-NC-SA-4.0',
       'LGPL-LR',
+      // Free also in apps that are sold, as for the fonts of the app.
+      'OFL-1.1',
     };
     final ids = <String>{};
     for (final m in allModels) {
@@ -1611,6 +1613,7 @@ void main() {
     expect(allModels.singleWhere((m) => m.id == 'm2m100').storeSafe, isTrue);
     expect(allModels.singleWhere((m) => m.id == 'words-grc').storeSafe, isTrue);
     expect(allModels.singleWhere((m) => m.id == 'names-grc').storeSafe, isTrue);
+    expect(allModels.singleWhere((m) => m.id == 'marks-older-hebrew-rules').storeSafe, isTrue);
     expect(allModels.singleWhere((m) => m.id == 'words-grc-classical').storeSafe, isFalse);
     expect(allModels.singleWhere((m) => m.id == 'words-grc-koine').storeSafe, isFalse);
     expect(allModels.singleWhere((m) => m.id == 'words-grc-nt').storeSafe, isFalse);

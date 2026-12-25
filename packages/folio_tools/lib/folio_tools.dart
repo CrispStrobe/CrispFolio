@@ -6,6 +6,7 @@ export 'src/aids.dart';
 export 'src/align_benchmark.dart';
 export 'src/analysis.dart';
 export 'src/arabic_typing/latin_arabic.dart';
+export 'src/font_rules/rule_marker.dart';
 export 'src/cancel.dart';
 export 'src/commands.dart';
 export 'src/contribution.dart';

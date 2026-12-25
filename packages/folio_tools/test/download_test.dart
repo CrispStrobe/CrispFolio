@@ -227,7 +227,7 @@ void main() {
 
   test('the models of our own are pinned to what was measured', () {
     for (final m in [...markModels, ...meaningModels]) {
-      expect(m.address, contains(RegExp('/resolve/[0-9a-f]{40}')), reason: m.id);
+      expect(m.address, contains(RegExp('/(resolve|crisp-diacritics)/[0-9a-f]{40}')), reason: m.id);
       if (!m.convert) expect(m.sha256, matches(RegExp(r'^[0-9a-f]{64}$')), reason: m.id);
     }
     final pinned = analysisModels.where((m) => m.sha256 != null);

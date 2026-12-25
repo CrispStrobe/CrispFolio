@@ -543,8 +543,24 @@ is right if all its marks are:
   library has them since `crispembed_diacritizer_read_words`, and without it there are none.
 - The Greek model writes a grave as an acute. `Marker` turns it by the words around it.
 - `marks-hebrew` is for modern Hebrew only: on the Bible it has 58 % of the words right, and the
-  texts more. For texts in modern Hebrew (`he`), `marks-older-hebrew` is still asked first, since the
-  texts with that code in the collections are rabbinic.
+  texts more. For texts in modern Hebrew (`he`), those for older Hebrew are still asked first, since
+  the texts with that code in the collections are rabbinic.
+- `marks-older-hebrew-rules` is no model but the substitution rules of the font Niqqud Noto, which
+  `RuleMarker` applies to the text (2.7 MB, 0.4 s to read, then 4,000 words in a second or more). Rules
+  do not say how sure they are, so `restore` compares them with the texts (`rules: true`). Where both
+  agree, the word is that of the texts. Learnt from `wlc` and `mishnah`, words right:
+
+| Tested on | Texts alone | With `marks-older-hebrew` | With the rules |
+|---|---|---|---|
+| Rashi on Genesis and Leviticus (6,033 words) | 75.0 % | 77.7 % | 82.7 % |
+| Jerusalem Talmud, Berakhot and Peah (6,007 words) | 60.7 % | 62.4 % | 68.2 % |
+| six tractates of the Mishnah, not learnt from (14,134 words) | 84.1 % | 86.5 % | 85.2 % |
+
+- The Mishnah is pointed after the Kaufmann manuscript, in its own way, which the model has learnt.
+  Other rabbinic texts are not, so the rules come first. The Bible is no test: the rules contain it.
+- Where the rules contradicted the likeliest reading of the texts, they were right for 62 and 47 % of
+  the words if the texts had theirs too, and for 50 and 34 % if not (Rashi, Talmud). They are shown
+  with 55 and 45 %, and all of these words count as doubtful.
 - The native library of CrispEmbed runs the model if it is there and new enough, some hundreds of
   words in a second in one thread. More threads wait busily for each other, and on a computer with
   other work they took up to fifty times as long.

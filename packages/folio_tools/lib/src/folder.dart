@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
@@ -11,6 +12,7 @@ import 'package:http/http.dart' as http;
 import 'analyse_io.dart';
 import 'cancel.dart';
 import 'download.dart';
+import 'font_rules/rule_marker.dart';
 import 'library.dart';
 import 'link_models.dart';
 import 'marks.dart';
@@ -267,11 +269,17 @@ class FolderLibrary
   @override
   Future<List<List<Reading>>> mark(MarkModel model, List<String> texts, {int? workers}) {
     final path = modelFile(model.id).path;
+    if (model.rules) return Isolate.run(() => _byRules(path, texts));
     if (nativeLibrary('crispembed') case final library? when NativeMarker.isIn(library)) {
       return NativeMarker(library, path).mark(texts);
     }
     final most = workers ?? Platform.numberOfProcessors - 1;
     return markTexts(path, texts, workers: most.clamp(1, 6));
+  }
+
+  static List<List<Reading>> _byRules(String path, List<String> texts) {
+    final marker = RuleMarker.ofFile(File(path).readAsBytesSync());
+    return [for (final t in texts) marker.read(t)];
   }
 
   File _directions(String text, String model) {
