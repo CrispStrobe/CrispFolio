@@ -72,6 +72,11 @@ void main() {
       expect(prose.resolved, isFalse);
       expect(prose.unresolvedReason, isNotEmpty);
 
+      expect(
+        () => scanLatinHexameter('An English sentence', language: 'en'),
+        throwsFormatException,
+      );
+
       // Greek must be refused until separately evaluated (DID-05).
       expect(
         () =>
@@ -100,7 +105,9 @@ void main() {
         ..token('quī', after: ' ')
         ..token('prīmus', after: ' ')
         ..token('ab', after: ' ')
-        ..token('ōrīs');
+        ..token('ōrīs')
+        ..passage('1.2')
+        ..token('Italiam');
       final original = Pack.open(builder.build());
 
       final scan = parseManualHexameter(
@@ -117,6 +124,13 @@ void main() {
       expect(loaded!.resolved, isTrue);
       expect(loaded.firstFourScheme, 'DDSS');
       expect(loaded.caesuraFoot, 3);
+
+      final second = scanLatinHexameter(original.passageText(1), ref: '1.2');
+      final edited = Pack.open(attachScansionLayer(withLayer, [second]));
+      final again = Pack.open(attachScansionLayer(edited, [second]));
+      expect(scansionOf(again, 0)!.provenance, ScanProvenance.manual);
+      expect(scansionOf(again, 1)!.resolved, isFalse);
+      expect(again.annotations.where((a) => a.type == scansionAnnotationType), hasLength(2));
     });
   });
 }

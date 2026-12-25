@@ -369,9 +369,8 @@ class _RawSyllable {
 /// `-m` elision before initial vowels or `h-`. Refuses Greek input explicitly
 /// (`DID-05`: Greek must be evaluated separately before automatic suggestions).
 HexameterLineScan scanLatinHexameter(String line, {String ref = '', String language = 'la'}) {
-  if (language.toLowerCase().startsWith('gr') ||
-      language.toLowerCase().startsWith('el') ||
-      _greekScriptRe.hasMatch(line)) {
+  final code = language.toLowerCase().split('-').first;
+  if ((code != 'la' && code != 'lat') || _greekScriptRe.hasMatch(line)) {
     throw FormatException(
       'Automatic scansion is Latin-only (DID-05); evaluate Greek separately before enabling automatic suggestions',
     );
@@ -723,7 +722,14 @@ List<Map<int, SyllableQuantity>>? _solveHexameterFeet(List<_RawSyllable> raw, Li
 Uint8List attachScansionLayer(Pack pack, Iterable<HexameterLineScan> scans) {
   final byRef = {for (final s in scans) s.ref: s};
   final builder = PackBuilder.from(pack);
-  builder.annotations.removeWhere((a) => a.type == scansionAnnotationType);
+  // Updating one line must leave manual work on all other lines intact.
+  final updated = <(int, int)>{
+    for (var p = 0; p < pack.passageCount; p++)
+      if (byRef.containsKey(pack.refs[p])) (pack.start(p), pack.end(p)),
+  };
+  builder.annotations.removeWhere(
+    (a) => a.type == scansionAnnotationType && updated.contains((a.start, a.end)),
+  );
   for (var p = 0; p < pack.passageCount; p++) {
     final scan = byRef[pack.refs[p]];
     if (scan == null) continue;

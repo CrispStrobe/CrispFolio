@@ -25,6 +25,7 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import struct
 from pathlib import Path
 
@@ -77,7 +78,25 @@ def merged_index(old: str, rows: list[dict[str, object]]) -> str:
 
 
 def files_of(folder: Path) -> list[Path]:
-    return [p for f in FOLDERS for p in sorted((folder / f).glob("*")) if p.is_file()]
+    """Only take outputs of the three builders. Never follow staging links."""
+    formats = {
+        "packs": r".+\.folio\.gz",
+        "models": r".+\.(?:whl|zip(?:\.[1-9][0-9]*)?)",
+        "meaning": r".+\.meaning",
+    }
+    files = []
+    for name in FOLDERS:
+        directory = folder / name
+        if directory.is_symlink():
+            raise ValueError(f"Staging folder is a symbolic link: {directory}")
+        for path in sorted(directory.glob("*")):
+            if path.name.startswith(".") or not re.fullmatch(formats[name], path.name):
+                continue
+            if path.is_symlink():
+                raise ValueError(f"Staged file is a symbolic link: {path}")
+            if path.is_file():
+                files.append(path)
+    return files
 
 
 def upload(folder: Path, files: list[Path], rows: list[dict[str, object]], repo: str) -> str:
@@ -95,8 +114,8 @@ def upload(folder: Path, files: list[Path], rows: list[dict[str, object]], repo:
         text = merged_index(old.read_text(encoding="utf-8"), rows)
         operations.append(CommitOperationAdd(INDEX, text.encode()))
     return api.create_commit(
-        repo,
-        operations,
+        repo_id=repo,
+        operations=operations,
         repo_type="dataset",
         commit_message=f"{len(files)} finished files for CrispFolio",
         # Somebody else may have changed the index in between.
@@ -114,7 +133,7 @@ def main() -> int:
     files = files_of(args.folder)
     if not files:
         parser.error(f"nothing in {', '.join(FOLDERS)} of {args.folder}")
-    rows = [index_row(p) for p in files if p.name.endswith(".folio.gz")]
+    rows = [index_row(p) for p in files if p.parent.name == "packs"]
     for name in FOLDERS:
         sizes = [p.stat().st_size for p in files if p.parent.name == name]
         print(f"{name:8} {len(sizes):4} files {sum(sizes) / 1e6:8.1f} MB")
