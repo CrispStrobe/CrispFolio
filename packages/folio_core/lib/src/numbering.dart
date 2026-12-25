@@ -120,7 +120,7 @@ List<int>? partsBeside(Pack pack, int passage, Pack other) {
 /// The references in [to] for [ref] in [from].
 List<String> correspondingRefs(String ref, PackInfo from, PackInfo to) {
   // A commentary counts verses as the edition does that it explains.
-  final biblical = const {'bible', 'commentary'}.contains(from.references);
+  final biblical = const {'bible', 'commentary', 'crossrefs'}.contains(from.references);
   if (!biblical || from.numbering == to.numbering) return [ref];
   final there = Numbering.named(to.numbering);
   final original = Numbering.named(from.numbering)?.toOriginal(ref) ?? [ref];

@@ -223,6 +223,35 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
       info,
     ),
   ),
+  // The server of the source does not give it to web pages.
+  CatalogueEntry(
+    4.4,
+    () => PackInfo(
+      id: 'cross-references',
+      title: 'Cross-references of the Bible',
+      edition:
+          '340,000 places that belong together, most from the Treasury of Scripture Knowledge, '
+          'with the votes of readers',
+      language: 'en',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution:
+          'OpenBible.info, CC BY, drawing on the Treasury of Scripture Knowledge. Places that most '
+          'readers found wrong are left out',
+      source: 'https://www.openbible.info/labs/cross-references/',
+      references: crossReferences,
+      numbering: 'eng',
+    ),
+    (info, fetch) async => importCrossReferences(
+      const LineSplitter().convert(
+        (await fetch.zip(
+          Uri.parse('https://a.openbible.info/data/cross-references.zip'),
+          '.txt',
+        )).single,
+      ),
+      info,
+    ),
+    alsoMade: true,
+  ),
 ];
 
 final List<CatalogueEntry> _formsAndInflections = [

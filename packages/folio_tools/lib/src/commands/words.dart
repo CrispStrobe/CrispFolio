@@ -109,12 +109,7 @@ Future<Json> _marks(Library library, Json a) async {
                     if (marking != Marking.kept && r.readings.isNotEmpty) ...{
                       'share': (r.readings.first.share * 1000).round() / 1000,
                       if (r.readings.first.share < sureShare) 'doubtful': true,
-                      if (r.readings.length > 1 && r.readings[1].share >= 0.005)
-                        'other': [
-                          for (final alt in r.readings.skip(1).take(4))
-                            if (alt.share >= 0.005)
-                              {'text': alt.text, 'share': (alt.share * 1000).round() / 1000},
-                        ],
+                      'other': ?_others(r.readings),
                     },
                   },
             ],
@@ -231,7 +226,7 @@ String showMarks(Json r) {
       for (final w in words)
         if (w['doubtful'] == true)
           '  ${w['text']} (${_percent(w)})'
-              '${w['other'] == null ? '' : ', or ${[for (final o in _list(w, 'other')) '${o['text']} (${_percent(o)})'].join(', ')}'}',
+              '${w['other'] == null ? '' : ', or ${[for (final o in _list(w, 'other')) '${o['text']} (${o['share'] == null ? 'by the model' : _percent(o)})'].join(', ')}'}',
     ];
     if (doubtful.isNotEmpty) out.addAll(['Doubtful:', ...doubtful]);
     final unknown = {
@@ -268,6 +263,18 @@ String showMarks(Json r) {
 }
 
 String _percent(Json reading) => '${((reading['share']! as num) * 100).round()} %';
+
+/// What else a word may be. Without a share if only a model thinks so.
+List<Json>? _others(List<Reading> readings) {
+  final out = [
+    for (final r in otherReadings(readings))
+      if (r.share == 0)
+        {'text': r.text, 'by_model': true}
+      else
+        {'text': r.text, 'share': (r.share * 1000).round() / 1000},
+  ];
+  return out.isEmpty ? null : out;
+}
 
 Json _analysis(Pack pack, int token) {
   final values = pack.token(token);

@@ -238,7 +238,7 @@ String _places(PackInfo info) => switch (info.references) {
     },
   ].join(', '),
   'lexicon' => tr('One entry for each word'),
-  'commentary' => tr('The passages it explains'),
+  'commentary' || crossReferences => tr('The passages it explains'),
   'forms' => tr('One entry for the forms of each word'),
   _ => tr('The numbers of the edition'),
 };

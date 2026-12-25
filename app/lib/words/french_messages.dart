@@ -49,6 +49,7 @@ const frenchMessages = {
       'older-hebrew-points (niqqud biblique/mishnaïque, Q8_0)',
   'ancient-greek-accents (polytonic diacritics, Q8_0)':
       'ancient-greek-accents (diacritiques polytoniques, Q8_0)',
+  'Cross-references': 'Références croisées',
   'Printed translations': 'Traductions imprimées',
   'Machine translation': 'Traduction automatique',
   'Search by meaning': 'Recherche par le sens',

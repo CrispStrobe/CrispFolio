@@ -177,7 +177,7 @@ class Jobs {
           return jsonEncode([
             for (final words in step)
               [
-                for (final w in words) [w.text, w.share, w.weakest ?? w.share],
+                for (final w in words) [w.text, w.share, w.weakest ?? w.share, w.others],
               ],
           ]).toJS;
         }

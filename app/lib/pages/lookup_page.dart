@@ -27,10 +27,13 @@ const _online = {
 };
 
 class LookupPage extends StatefulWidget {
-  const LookupPage({super.key, this.word, this.online = false});
+  const LookupPage({super.key, this.word, this.online = false, this.place});
 
   final String? word;
   final bool online;
+
+  /// The place in an article to begin at. Another word that is looked up has none.
+  final ArticlePlace? place;
 
   @override
   State<LookupPage> createState() => _LookupPageState();
@@ -153,7 +156,7 @@ class _LookupPageState extends State<LookupPage> {
                 ? Message(tr('Nothing found. Try the basic form of the word.'))
                 : _isOnline
                 ? Column(children: [for (final e in entries) _OnlineEntry(e)])
-                : Entries(entries),
+                : Entries(entries, place: widget.place),
           ),
         if (_isOnline)
           Credit(

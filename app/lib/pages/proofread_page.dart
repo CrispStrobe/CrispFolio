@@ -431,12 +431,22 @@ class _ProofreadPageState extends State<ProofreadPage> {
     setState(() => _dirty = true);
   }
 
+  (Pack, OcrConfusions)? _vocabulary;
+
   static final _ocrWordRe = RegExp(r'[\p{L}\p{M}]{3,}', unicode: true);
 
   /// Collects a lightweight offline reference vocabulary from the pack's
   /// already-proofread passages and recurring forms (≥ 2 occurrences) so
   /// confusion-pair OCR typos surface as 1-click chips without a server.
-  Set<String> _packVocabulary() {
+  /// Kept for as long as the text is the same, for it reads all of it.
+  OcrConfusions _packVocabulary() {
+    if (_vocabulary case (final of, final words) when identical(of, _pack)) return words;
+    final words = OcrConfusions(_collectVocabulary());
+    _vocabulary = (_pack, words);
+    return words;
+  }
+
+  Set<String> _collectVocabulary() {
     final counts = <String, int>{};
     final trusted = <String>{};
     final textLayer = _pack.layer('text');
@@ -462,25 +472,23 @@ class _ProofreadPageState extends State<ProofreadPage> {
   /// Finds up to 5 high-signal confusion-pair OCR correction suggestions for
   /// tokens currently in the editor.
   List<({String from, String to})> _liveSuggestions() {
-    final vocab = _packVocabulary();
-    if (vocab.isEmpty) return const [];
-    final lowerVocab = {for (final w in vocab) w.toLowerCase()};
+    final vocabulary = _packVocabulary();
     final seen = <String>{};
     final out = <({String from, String to})>[];
     for (final m in _ocrWordRe.allMatches(_editor.text)) {
-      final word = m.group(0)!;
-      if (lowerVocab.contains(word.toLowerCase()) || !seen.add(word)) continue;
-      final hits = suggestOcrCorrections(word, vocab, limit: 1);
-      if (hits.isNotEmpty && hits.first.confusionMatch) {
-        out.add((from: word, to: hits.first.word));
-        if (out.length >= 5) break;
-      }
+      final word = m[0]!;
+      if (!seen.add(word)) continue;
+      if (vocabulary.of(word) case final to?) out.add((from: word, to: to));
+      if (out.length >= 5) break;
     }
     return out;
   }
 
   void _applyWordSuggestion(String from, String to) {
-    final next = _editor.text.replaceFirst(from, to);
+    // The word itself, not the same letters within another one.
+    final word = _ocrWordRe.allMatches(_editor.text).where((m) => m[0] == from).firstOrNull;
+    if (word == null) return;
+    final next = _editor.text.replaceRange(word.start, word.end, to);
     if (next == _editor.text) return;
     setState(() {
       _editor.text = next;

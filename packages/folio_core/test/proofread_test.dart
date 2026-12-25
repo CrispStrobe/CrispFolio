@@ -173,4 +173,19 @@ void main() {
     expect(rnSuggestions.first.word, 'magna');
     expect(rnSuggestions.first.confusionMatch, isTrue);
   });
+
+  test('OcrConfusions finds what the search through all words finds', () {
+    const words = ['sapientia', 'scientia', 'magna', 'Magni', 'unum', 'fides'];
+    final confusions = OcrConfusions(words);
+    for (final read in ['ſapientia', 'rnagna', 'vnum', 'ficles', 'patientia', 'magna', 'MAGNI']) {
+      final first = suggestOcrCorrections(read, words, limit: 1).firstOrNull;
+      final known = words.any((w) => w.toLowerCase() == read.toLowerCase());
+      expect(
+        confusions.of(read),
+        !known && (first?.confusionMatch ?? false) ? first!.word : null,
+        reason: read,
+      );
+    }
+    expect(confusions.of('ficles'), 'fides');
+  });
 }

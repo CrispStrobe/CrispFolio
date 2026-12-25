@@ -213,6 +213,39 @@ Future<Json> _compare(Library library, Json a) async {
   return {'editions': editions};
 }
 
+Future<Json> _crossReferences(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String);
+  if (pack.info.references != 'bible') throw UserError('Only a Bible has cross-references');
+  final sources = library.packs.where((p) => p.references == crossReferences);
+  if (sources.isEmpty) {
+    throw UserError('No cross-references installed. Get them with: folio get cross-references');
+  }
+  final votes = a['votes'] as int, places = <Json>[];
+  for (final info in sources) {
+    final index = await library.open(info.id);
+    for (final p in _find(pack, a['ref'] as String)) {
+      for (final c in crossReferencesFor(index, pack.refs[p], pack.info)) {
+        if (c.votes < votes) continue;
+        places.add({
+          'from': pack.refs[p],
+          'ref': c.ref == c.end ? c.ref : '${c.ref}-${c.end}',
+          'votes': c.votes,
+          'text': [
+            for (final q in passagesOfCrossReference(pack, c)) pack.passageText(q),
+          ].join(' '),
+          'licence': info.licence.id,
+          'attribution': info.attribution,
+        });
+      }
+    }
+  }
+  return {
+    'total': places.length,
+    'places': places.take(a['limit'] as int).toList(),
+    'source': _source(pack.info),
+  };
+}
+
 Future<Json> _notes(Library library, Json a) async {
   final numbering = _numbering(a), ref = normaliseRef(a['ref'] as String, 'bible');
   if (verseCode(ref) == null) throw UserError('"${a['ref']}" is not a verse such as "John 1:1"');
@@ -419,7 +452,9 @@ Future<Json> _citations(Library library, Json a) async {
     final String list => [for (final id in list.split(',')) id.trim()],
     _ => [
       for (final p in library.packs)
-        if (p.id != pack.info.id && p.references != 'lexicon' && p.references != 'forms') p.id,
+        if (p.id != pack.info.id &&
+            !const {'lexicon', 'forms', crossReferences}.contains(p.references))
+          p.id,
     ],
   };
   final infos = {for (final p in library.packs) p.id: p};

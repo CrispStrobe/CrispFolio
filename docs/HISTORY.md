@@ -12,16 +12,34 @@ Completed plan items and lanes, newest first.
   In volume 158 of the Patrologia Latina 33,000 of 533,000 words were corrected, in 5 seconds.
 - **Schleiermacher's Plato with fewer mistakes**: all 31 works were made anew so, with some 26,000 words
   corrected, the names of the speakers put right, and without the numbers of pages and sheets.
+- **What else a word may be, by the model**: a doubtful word that a model marked also names its next
+  two readings, in the app, `folio marks` and `add_marks` ("by the model"), and in the marks stored
+  with a text. Results are in [DESIGN.md](DESIGN.md#points-and-accents).
 - **Schleiermacher's Republic beside the Greek**, from the edition of 1870 (`tool/platos_staat.py` leaves out its
   editor's notes); so all 31 works that he translated are there. The Meno no longer has two pages twice.
 - **Checking a scanned text without six rows of buttons**: in `ProofreadPage` the passage, the
   jumps, OCR and what reads the scan, and the corrections stand in one bar, and the state of the
   passage and saving stay in view below the text. On a phone a missing scan takes one line. Models of
   several sizes that analyse the words of a language are one card with a menu (Latin had three), and
-  long entries of a `ChoiceMenu` wrap.
+  long entries of a `ChoiceMenu` wrap. Suggestions for misread words no longer read the whole text
+  again at every key (`OcrConfusions`), and correct the word itself, not its letters within another
+  one. The server and OCR model settings are folded in.
+- **Speakers in Plato begin a line**, in Greek and in the translations, and in the dialogues of Perseus such as
+  Lucian's. The sections of Stephanus stay the passages, because Plato is cited by them and the translations
+  stand beside the Greek by them. The names are a fixed list, since `Yes.` and `Certainly.` look like speakers.
+  Checked against the Greek: all 63 sections of Jowett's *Euthyphro* and 241 of 249 of his *Sophist* have as many
+  turns, and works that Socrates tells, such as the *Republic*, have none. Quick exchanges in the *Gorgias* and
+  *Meno* stay as Burnet prints them, with dashes. Texts that are installed already keep their form until they are
+  downloaded again.
+- **Cross-references of the Bible**: below a verse the app lists the places that belong to it, the best first by
+  the votes of readers, with their text: from the edition itself, or from another Bible where a New Testament
+  does not have what it quotes. 340,000 places from OpenBible.info, most of them from the Treasury of Scripture
+  Knowledge. They follow the count of the edition, so that Hebrew Psalm 51:3 has those of the English 51:1. The
+  command line has `folio crossrefs`, assistants `find_cross_references`.
 - **What dictionaries say about a passage**: below a passage the app lists the articles that cite it, with the
   words before the citation: at *Aen.* 4.545 `revello`, "to tear away, remove", and `Sidon`. The command line has
-  `folio attested`, assistants `find_articles_citing`. Finding the marks of a text is quicker for it, too: all
+  `folio attested`, assistants `find_articles_citing`. A tap opens the article at the citation, which may be
+  many screens down. Finding the marks of a text is quicker for it, too: all
   4,230 places in the *History of Animals* take 0.3 seconds instead of 4.5.
 - **Hardened `crispstro.be` companion server, IIIF proxy, and live OCR spellcheck chips**:
   built zero-dependency Python 3.12 companion server in `server/` (`app.py`, `Dockerfile`,

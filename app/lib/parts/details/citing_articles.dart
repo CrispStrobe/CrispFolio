@@ -54,9 +54,11 @@ class _CitingArticlesState extends State<_CitingArticles> {
   );
 
   Widget _article(BuildContext context, CitingArticle a) => InkWell(
-    onTap: () =>
-        Navigator.of(context)
-            .push(MaterialPageRoute<void>(builder: (_) => LookupPage(word: a.headword))),
+    onTap: () => Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LookupPage(word: a.headword, place: a.place),
+      ),
+    ),
     child: Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Column(

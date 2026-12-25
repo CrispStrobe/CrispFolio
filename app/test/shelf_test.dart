@@ -555,7 +555,10 @@ void main() {
       readBy: 'By a model',
       surer: true,
       passages: [
-        [Reading('كَتَبَ', 0.95), Reading('وَلَدٌ', 1)],
+        [
+          Reading('كَتَبَ', 0.6, others: const ['كُتِبَ', 'كُتُبٌ']),
+          Reading('وَلَدٌ', 1),
+        ],
         <Reading>[],
       ],
     );
@@ -563,10 +566,10 @@ void main() {
     expect((got.readBy, got.surer), (read.readBy, read.surer));
     expect(
       [
-        for (final p in got.passages) [for (final r in p) (r.text, r.share)],
+        for (final p in got.passages) [for (final r in p) (r.text, r.share, r.others.join(' '))],
       ],
       [
-        [('كَتَبَ', 0.95), ('وَلَدٌ', 1.0)],
+        [('كَتَبَ', 0.6, 'كُتِبَ كُتُبٌ'), ('وَلَدٌ', 1.0, '')],
         isEmpty,
       ],
     );

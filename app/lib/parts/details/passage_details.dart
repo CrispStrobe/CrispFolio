@@ -166,6 +166,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
           ),
         ),
         if (_hasManuscripts) ..._variants(context),
+        _CrossReferences(_pack, passage),
         _PassageCitations(_pack, passage),
         _CitingArticles(_pack, passage),
         if (from < to) _Similar(_pack, passage),

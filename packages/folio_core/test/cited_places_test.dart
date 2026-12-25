@@ -60,6 +60,8 @@ void main() {
     expect(steps, greaterThan(1));
     expect(cited.keys, [1]);
     expect(beforeCitation(pack, cited[1]!.first), 'of gods, Il. 1.2');
+    final article = pack.text(pack.start(0) + 1, pack.end(0));
+    expect(article.substring(placeInArticle(pack, cited[1]!.last)), startsWith('Il. 1.2'));
     final said = beforeCitation(pack, cited[1]!.last);
     expect(said, allOf(startsWith('… word '), endsWith('word Il. 1.2')));
     expect(said.length, lessThan(125));
