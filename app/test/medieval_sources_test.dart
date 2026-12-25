@@ -22,14 +22,14 @@ const source = MedievalWitness({
 
 Map<String, Object?> manifest({String? rights = pd, String? pageRights, String? image}) => {
   '@id': '$base/manifest',
-  if (rights != null) 'license': rights,
+  'license': ?rights,
   'sequences': [
     {
       'canvases': [
         {
           '@id': '$base/canvas/1',
           'label': '1r',
-          if (pageRights != null) 'license': pageRights,
+          'license': ?pageRights,
           'images': [
             {
               'resource': {'@id': image ?? '$base/image.jpg'},
