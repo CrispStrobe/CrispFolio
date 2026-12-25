@@ -97,7 +97,7 @@ void main() {
     expect(parsed.places, {'gnt': 'JHN.1.1', 'other': '1.2'});
 
     final summary = await shelf.importMarksBackup(parsed);
-    expect(summary, (added: 1, updated: 1, places: 1));
+    expect(summary, (added: 1, updated: 1, places: 1, readings: 0));
     expect(shelf.marks.map((m) => m.ref).toList(), ['JHN.1.1', 'JHN.1.2']);
     expect(shelf.marks[0].note, 'First verse');
     expect(shelf.marks[1].note, 'Existing note\n\nImported note');
@@ -107,7 +107,7 @@ void main() {
 
     // Re-importing the same backup is idempotent.
     final repeat = await shelf.importMarksBackup(parsed);
-    expect(repeat, (added: 0, updated: 0, places: 0));
+    expect(repeat, (added: 0, updated: 0, places: 0, readings: 0));
 
     // Malformed backups are rejected clearly.
     expect(() => marksFromJson('not json'), throwsFormatException);
@@ -115,5 +115,6 @@ void main() {
     expect(() => marksFromJson('{"version":99}'), throwsFormatException);
     expect(() => marksFromJson('{"marks":[{"text":"a"}]}'), throwsFormatException);
     expect(() => marksFromJson('{"places":{"a":123}}'), throwsFormatException);
+    expect(() => marksFromJson('{"choices":{"a":[["1","b"]]}}'), throwsFormatException);
   });
 }

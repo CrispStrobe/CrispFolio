@@ -160,6 +160,8 @@ const french = {
       'Mot incertain suivant (encore un dans cette section)',
   'Next doubtful word ({0} more in this section)':
       'Mot incertain suivant (encore {0} dans cette section)',
+  'Restored {0} bookmarks, {1} reading places and {2} chosen readings':
+      '{0} signets, {1} repères de lecture et {2} lectures choisies restaurés',
   'by the model': 'selon le modèle',
   'This word was never seen with points or accents':
       'Ce mot n’a jamais été rencontré avec voyelles ou accents',

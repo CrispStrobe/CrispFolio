@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:crispfolio/data/build.dart';
+import 'package:crispfolio/data/mark.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -61,5 +62,15 @@ void main() {
     pack = await shelf.open('bare');
     expect(shownWord(pack, 1), other);
     expect(AddedMarks.of(pack, 1)!.chosen, isTrue);
+
+    // On another device, by the backup, where the text is marked already.
+    final backup = marksFromJson(marksAsJson(const [], choices: shelf.choices));
+    final there = await shelfWith([source()]);
+    await there.add(bare());
+    await there.addPoints('bare');
+    expect(shownWord(await there.open('bare'), 1), isNot(other));
+    expect((await there.importMarksBackup(backup)).readings, 1);
+    expect(shownWord(await there.open('bare'), 1), other);
+    expect((await there.importMarksBackup(backup)).readings, 0);
   });
 }
