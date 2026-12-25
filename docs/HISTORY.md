@@ -4,6 +4,7 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- Fields for searches, quotations and notes run from right to left when Hebrew or Arabic is typed.
 - **Search by meaning finds typed sentences better**: what a query says of its language and kind is
   taken away before it is compared (`withoutStyle`), and typed Hebrew and Arabic loses its vowel
   signs, as the texts do. The right verse comes first for 83 to 89 % between Luther and the King

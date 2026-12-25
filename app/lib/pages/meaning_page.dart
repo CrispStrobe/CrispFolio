@@ -10,6 +10,7 @@ import '../parts/passage_text.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'reader_page.dart';
+import '../parts/typed.dart';
 
 typedef _Found = List<({Pack pack, List<MeaningHit> hits})>;
 
@@ -151,18 +152,22 @@ class _MeaningPageState extends State<MeaningPage> {
             style: readingStyle(context, pack.info.language, _shelf.textSize),
           ),
         ] else
-          TextField(
-            controller: _field,
-            minLines: 1,
-            maxLines: 4,
-            textInputAction: TextInputAction.search,
-            onSubmitted: (_) => _search(),
-            decoration: InputDecoration(
-              labelText: tr('A thought, as a sentence in any language'),
-              suffixIcon: IconButton(
-                tooltip: tr('Search'),
-                icon: const Icon(Icons.search),
-                onPressed: _search,
+          Typed(
+            _field,
+            (direction) => TextField(
+              controller: _field,
+              textDirection: direction,
+              minLines: 1,
+              maxLines: 4,
+              textInputAction: TextInputAction.search,
+              onSubmitted: (_) => _search(),
+              decoration: InputDecoration(
+                labelText: tr('A thought, as a sentence in any language'),
+                suffixIcon: IconButton(
+                  tooltip: tr('Search'),
+                  icon: const Icon(Icons.search),
+                  onPressed: _search,
+                ),
               ),
             ),
           ),

@@ -6,6 +6,7 @@ import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/entries.dart';
 import '../words/words.dart';
+import '../parts/typed.dart';
 
 /// A selection from the 48 dictionaries of Wörterbuchnetz.
 const _online = {
@@ -105,20 +106,24 @@ class _LookupPageState extends State<LookupPage> {
           const SizedBox(height: 12),
         ],
         if (usable)
-          TextField(
-            controller: _field,
-            textInputAction: TextInputAction.search,
-            onSubmitted: (_) => _run(),
-            decoration: InputDecoration(
-              labelText: tr('Word'),
-              helperText: _isOnline
-                  ? tr('Headword. Use * for any letters: vernunft*')
-                  : tr('Headword or Strong number, with or without accents: λογος, G3056'),
-              helperMaxLines: 2,
-              suffixIcon: IconButton(
-                tooltip: tr('Look up'),
-                icon: const Icon(Icons.search),
-                onPressed: _run,
+          Typed(
+            _field,
+            (direction) => TextField(
+              controller: _field,
+              textDirection: direction,
+              textInputAction: TextInputAction.search,
+              onSubmitted: (_) => _run(),
+              decoration: InputDecoration(
+                labelText: tr('Word'),
+                helperText: _isOnline
+                    ? tr('Headword. Use * for any letters: vernunft*')
+                    : tr('Headword or Strong number, with or without accents: λογος, G3056'),
+                helperMaxLines: 2,
+                suffixIcon: IconButton(
+                  tooltip: tr('Look up'),
+                  icon: const Icon(Icons.search),
+                  onPressed: _run,
+                ),
               ),
             ),
           )
