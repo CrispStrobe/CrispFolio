@@ -69,6 +69,27 @@ class CollationReport {
   final List<CollationFlag> flags;
   final Map<CollationKind, int> counts;
 
+  /// The report on several parts of the same witnesses together.
+  factory CollationReport.of(Iterable<CollationReport> parts) {
+    final all = parts.toList(), counts = <CollationKind, int>{};
+    int sum(int Function(CollationReport r) of) => all.fold(0, (n, r) => n + of(r));
+    for (final r in all) {
+      r.counts.forEach((kind, n) => counts.update(kind, (v) => v + n, ifAbsent: () => n));
+    }
+    return CollationReport(
+      baseId: all.first.baseId,
+      witnessId: all.first.witnessId,
+      baseLayer: all.first.baseLayer,
+      witnessLayer: all.first.witnessLayer,
+      baseWords: sum((r) => r.baseWords),
+      witnessWords: sum((r) => r.witnessWords),
+      matchedBaseWords: sum((r) => r.matchedBaseWords),
+      matchedWitnessWords: sum((r) => r.matchedWitnessWords),
+      flags: [for (final r in all) ...r.flags],
+      counts: counts,
+    );
+  }
+
   /// Share of tokens matched across both witnesses, in `[0, 1]`.
   double get agreementRate {
     final total = baseWords + witnessWords;
@@ -93,6 +114,64 @@ class _WitnessToken {
   final String after;
 }
 
+/// Passages of two witnesses to be compared with each other.
+typedef CollationPart = ({List<int> base, List<int> witness});
+
+/// Divides two witnesses into the chapters that both have, so that nothing is
+/// compared with the text of another chapter, and a long work does not take
+/// the square of its length. Witnesses that are not cited alike are one part.
+List<CollationPart> collationParts(Pack base, Pack witness) {
+  final a = base.info, b = witness.info;
+  final biblical = a.references == 'bible' && b.references == 'bible';
+  // Verses that are counted differently can be in another chapter, not in another book.
+  final byBook = biblical && a.numbering != b.numbering;
+  Map<String, List<int>> chapters(Pack pack) {
+    final out = <String, List<int>>{};
+    for (var p = 0; p < pack.passageCount; p++) {
+      final ref = pack.refs[p].replaceFirst(RegExp(r'\.head\d*$'), '.0');
+      final dot = byBook ? ref.indexOf('.') : ref.lastIndexOf('.');
+      (out[dot < 0 ? '' : ref.substring(0, dot)] ??= []).add(p);
+    }
+    return out;
+  }
+
+  final mine = chapters(base), theirs = chapters(witness);
+  final shared = mine.keys.where(theirs.containsKey).length;
+  if (shared * 2 < mine.length || shared * 2 < theirs.length) {
+    return [
+      (
+        base: [for (var p = 0; p < base.passageCount; p++) p],
+        witness: [for (var p = 0; p < witness.passageCount; p++) p],
+      ),
+    ];
+  }
+  return [
+    for (final MapEntry(:key, :value) in mine.entries)
+      (base: value, witness: theirs.remove(key) ?? const []),
+    for (final rest in theirs.values) (base: const [], witness: rest),
+  ];
+}
+
+/// Whether two texts can be witnesses of one work: whether enough of the rows of
+/// four words in [witness] are in [base], too. Comparing two different long works
+/// word by word takes very long and tells nothing.
+bool sharesText(Pack base, Pack witness, {double share = 0.05}) {
+  String row(List<String> words, int at) => words.getRange(at, at + 4).join(' ');
+  final a = [for (final t in _extractTokens(base, 'text', null)) t.norm];
+  final b = [for (final t in _extractTokens(witness, 'text', null)) t.norm];
+  if (a.length < 4 || b.length < 4) return a.isNotEmpty && b.isNotEmpty;
+  // The rows of the shorter text, so that an excerpt counts as well.
+  final (short, long) = a.length < b.length ? (a, b) : (b, a);
+  final rows = {for (var i = 0; i + 4 <= long.length; i++) row(long, i)};
+  final step = short.length ~/ 2000 + 1;
+  var all = 0, known = 0;
+  for (var i = 0; i + 4 <= short.length; i += step) {
+    all++;
+    if (rows.contains(row(short, i))) known++;
+  }
+  return known >= all * share;
+}
+
 /// Collates two witnesses or editions of a work using anchor-based word
 /// alignment ([sameWords]).
 ///
@@ -100,6 +179,9 @@ class _WitnessToken {
 /// while preserving surface text and surrounding punctuation. Discrepancies are
 /// classified into omissions, insertions, substitutions, spelling variants, and
 /// opening-quote / editorial-bracket mismatches.
+///
+/// Without a choice of passages the whole witnesses are compared, in their
+/// [collationParts].
 CollationReport collateWitnesses(
   Pack base,
   Pack witness, {
@@ -110,6 +192,24 @@ CollationReport collateWitnesses(
   bool checkPunctuation = true,
   bool classifySpelling = true,
 }) {
+  if (basePassages == null && witnessPassages == null) {
+    final parts = collationParts(base, witness);
+    if (parts.length > 1) {
+      return CollationReport.of([
+        for (final part in parts)
+          collateWitnesses(
+            base,
+            witness,
+            baseLayer: baseLayer,
+            witnessLayer: witnessLayer,
+            basePassages: part.base,
+            witnessPassages: part.witness,
+            checkPunctuation: checkPunctuation,
+            classifySpelling: classifySpelling,
+          ),
+      ]);
+    }
+  }
   final a = _extractTokens(base, baseLayer, basePassages);
   final b = _extractTokens(witness, witnessLayer, witnessPassages);
   final lang = base.info.language;
@@ -144,8 +244,9 @@ CollationReport collateWitnesses(
 
   void emitRawGap(int aFrom, int aTo, int bFrom, int bTo) {
     if (aFrom == aTo && bFrom == bTo) return;
-    final baseRef = _refAt(a, aFrom);
-    final witnessRef = _refAt(b, bFrom);
+    // A chapter that only one of them has is at the same place in the other.
+    final baseRef = _refAt(a.isEmpty ? b : a, a.isEmpty ? bFrom : aFrom);
+    final witnessRef = _refAt(b.isEmpty ? a : b, b.isEmpty ? aFrom : bFrom);
     final baseText = [for (var k = aFrom; k < aTo; k++) a[k].surface].join(' ');
     final witnessText = [for (var k = bFrom; k < bTo; k++) b[k].surface].join(' ');
     final context = _contextAround(a, aFrom, aTo);
@@ -323,7 +424,10 @@ CollationReport collateWitnesses(
 // ---------------------------------------------------------------------------
 
 final _stripHyphensRe = RegExp(r'[\-\u00AD\u2010\u2011\u2E17]');
-final _openingQuoteRe = RegExp('["«“„‘‹]');
+final _openingQuoteRe = RegExp('["«»“„‚‘‹›]');
+
+/// French sets a space after an opening mark: `« Je suis`.
+final _spacedQuoteRe = RegExp(r'([«‹])[\s\u00A0\u202F]+$');
 
 List<_WitnessToken> _extractTokens(Pack pack, String layerName, Iterable<int>? passages) {
   final layer = pack.layer(layerName);
@@ -365,10 +469,11 @@ String _contextAround(List<_WitnessToken> tokens, int from, int to) {
 }
 
 bool _hasOpeningQuote(String before) {
-  // Look only at punctuation after the last whitespace, or the whole lead if no whitespace.
-  final lastSpace = before.lastIndexOf(RegExp(r'\s'));
-  final tail = lastSpace < 0 ? before : before.substring(lastSpace + 1);
-  return _openingQuoteRe.hasMatch(tail);
+  // What stands before the last space closes the words before it, as `»` does in
+  // French; right before a word it opens them, as in German.
+  final near = before.replaceFirstMapped(_spacedQuoteRe, (m) => m[1]!);
+  final lastSpace = near.lastIndexOf(RegExp(r'\s'));
+  return _openingQuoteRe.hasMatch(lastSpace < 0 ? near : near.substring(lastSpace + 1));
 }
 
 String _openBracketKind(String before) {

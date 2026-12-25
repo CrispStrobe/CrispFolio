@@ -26,7 +26,7 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 
 ./folio get                        # what can be downloaded, with licences
 ./folio get sblgnt lsj wlc bdb     # texts and dictionaries
-./folio works galen usu            # one of 11,000 works in the collections
+./folio works galen usu            # one of 14,000 works in the collections
 ./folio get tlg0059.tlg027.perseus-grc2
 ./folio read sblgnt Joh 1,1-5
 ./folio help                       # all commands
@@ -34,10 +34,11 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 ```
 
 `folio get` fetches single texts, dictionaries and models. `folio works` looks through the
-collections: Perseus, First1KGreek, GLAUx, Diorisis, the Latin and Greek church fathers
-(Ambrose, Jerome, Augustine and Bede by book, chapter and paragraph), the fragments of the Greek historians, papyri, inscriptions,
-LacusCurtius, The Latin Library, Syriac, Coptic, the Mishnah and both Talmuds. In the app: "Find a
-work in the collections".
+collections: Perseus, First1KGreek, GLAUx, Diorisis, the Latin and Greek church fathers (Ambrose,
+Jerome, Augustine and Bede by book, chapter and paragraph, 1,985 Greek works by the columns of
+Migne), the fragments of the Greek historians, papyri, inscriptions, LacusCurtius, The Latin
+Library, Syriac, Coptic, the Mishnah and both Talmuds. In the app: "Find a work in the
+collections".
 
 For most Greek works, GLAUx knows the dictionary form, form and syntax of each word. They can
 be taken over into the text of Perseus, which has the better print:

@@ -503,6 +503,10 @@ if it is on our list; anything else is reported, and the text is for the user's 
   stand beside each other at once.
 - `revision` holds the SHA-256 of the file. That is how unchanged files are recognised.
 - `exportText` writes credits and licences into every format.
+- The files of Vetera Novis count what is beside a division, so question 2 of the Summa is `20`
+  there. `importVeteraNovis` takes the numbers from the headings, and divides the text by
+  paragraphs (`2.3.1`) or at marks for sections and verses (`17a`, `1.2`).
+- Lines of ALTO and PAGE files are counted through a column of the page, not through a region.
 
 ## Machine translation
 
@@ -575,6 +579,33 @@ their own, so `library.cmake` hides all symbols but the few functions we call.
 `bible` (USFM codes; English and German names are understood), `lexicon`
 (entries), `commentary` (verse ranges), `plain` (whatever numbers the edition
 has). Marks inside the text can be cited too: Plato `514a`.
+
+### Citations
+
+`findCitations` finds references in running text: verses of the Bible, the two Summae, and works
+of a few authors who are named with them. Aristotle and Plato can be cited by the pages of Bekker
+and Stephanus, and everything in Migne by volume and column (`PG 3, 585 B`, `PL XXXII, 661`). It
+rather misses one than invents one.
+
+- `canBeCited` knows from author and title alone whether citations can lead to a text. For most
+  texts they cannot, and nothing is read to find out.
+- What part of Migne a text is, its edition says: `PG 3, 585–998`. Its passages are named by column
+  (`patrologia-graeca-works`), or the columns are marks with the volume (`migne-latin`).
+- A commentary names its subject in the title, so if the author of a text is known, only the
+  author decides whose work it is.
+- Verses are counted differently: Ps 50 of a Latin author is Ps 51 in an English Bible. A text
+  that does not say how it counts is taken to follow the Bible of its language.
+- Editions of one part of the Summa (`Prima Secundae`) have `90.4` for `I-II, q. 90, a. 4`.
+- The app works through a library in slices of a few milliseconds (`Slices`), opens one text
+  after the other, and keeps only what it found.
+
+### Witnesses
+
+`collateWitnesses` compares two witnesses chapter by chapter if both have the same chapters
+(`collationParts`), and book by book for Bibles that count verses differently. Texts that are not
+cited alike are compared as a whole; `sharesText` tells first whether they are the same work,
+since comparing two different works takes very long and tells nothing. The app only offers texts
+in the same language.
 
 ## App
 

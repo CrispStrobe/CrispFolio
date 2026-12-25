@@ -90,7 +90,12 @@ Future<Uint8List> addTo(TextJob job, {CancellationToken? cancel}) => _beside(
   (desk) async {
     final pack = await desk.run(
       'add',
-      [job.add.index.toJS, job.text.toJS, for (final s in job.sources) s.toJS],
+      [
+        job.add.index.toJS,
+        job.text.toJS,
+        readingsToJson(job.read)?.toJS,
+        for (final s in job.sources) s.toJS,
+      ],
       cancel: cancel,
       transfer: true,
     );

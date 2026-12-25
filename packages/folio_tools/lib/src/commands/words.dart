@@ -105,7 +105,8 @@ Future<Json> _marks(Library library, Json a) async {
                     'text': r.text,
                     'marks': marking.name,
                     if (r.word.quoted case final q?) 'edition': quoted.indexOf(q),
-                    if (r.readings.isNotEmpty) ...{
+                    // There is no doubt about what stands there already.
+                    if (marking != Marking.kept && r.readings.isNotEmpty) ...{
                       'share': (r.readings.first.share * 1000).round() / 1000,
                       if (r.readings.first.share < sureShare) 'doubtful': true,
                       if (r.readings.length > 1 && r.readings[1].share >= 0.005)
@@ -159,6 +160,7 @@ Future<Json> _addMarks(Library library, Json a) async {
   final bytes = addMarks(pack, [
     for (final s in sources) await library.open(s),
   ], model: model == null ? null : await readByModel(library as MarkingLibrary, model, pack));
+  currentCancellationToken()?.throwIfCancelled();
   await library.store(bytes);
   final marked = Pack.open(bytes);
   final all = [for (var t = 0; t < marked.tokenCount; t++) ?AddedMarks.of(marked, t)];
@@ -353,14 +355,15 @@ Json _wordByWord(
               'lemma': ?u.lemma(pack),
               'gloss': ?u.gloss(pack),
               if (translation != null) ...{
-                'translation': u.translationText(translation),
+                'translation': u.translationText(translation, caseEndings: caseEndings),
                 if (!u.sure) 'doubtful': true,
               },
             },
         ],
         if (translation != null)
           'translation': [
-            for (final s in partBeside(pack, p, translation)) stretchText(translation, s),
+            for (final s in partBeside(pack, p, translation))
+              stretchText(translation, s, caseEndings: caseEndings),
           ].join(' '),
       },
   ],
@@ -447,6 +450,7 @@ Future<Json> _align(Library library, Json a) async {
     pairs.isEmpty ? const [] : await (library as LinkingLibrary).judge(model!, pairs).toList(),
   );
   final bytes = alignment.pack;
+  currentCancellationToken()?.throwIfCancelled();
   await library.store(bytes);
   final stored = Pack.open(bytes), layer = stored.layer(linkLayer(source.info.id))!;
   var linkedWords = 0, doubtful = 0;

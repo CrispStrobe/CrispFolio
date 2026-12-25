@@ -3,32 +3,33 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
 import '../words/words.dart';
+import 'slices.dart';
 
 /// Whole-text outgoing citations and incoming backlinks ("cited by") for one
 /// pack against the other texts currently installed on a [Shelf].
 class CitationIndex {
-  const CitationIndex({
-    required this.outgoing,
-    required this.incoming,
-    required this.incomingByPassage,
-  });
+  const CitationIndex({required this.outgoing, required this.incoming});
 
   final List<CitationEdge> outgoing;
   final List<CitationEdge> incoming;
-  final Map<int, List<CitationEdge>> incomingByPassage;
 }
 
-final _indexCache = Expando<Map<String, Future<CitationIndex>>>();
+/// What is known about the texts of a shelf: the citations in each, found once,
+/// and the ones that lead from and to a text.
+class _Known {
+  final found = <String, Future<List<_Found>>>{};
+  final outgoing = <String, Future<List<CitationEdge>>>{};
+  final incoming = <String, Future<List<_Backlink>>>{};
+}
+
+typedef _Found = ({int passage, String ref, InlineCitation citation});
+typedef _Backlink = ({CitationEdge edge, List<int> passages});
+
+final _known = Expando<_Known>();
 
 /// Whether [shelf] has at least one other literary text that could be cited by
 /// or cite [pack].
-bool hasCitationPeers(Shelf shelf, PackInfo pack) => shelf.packs.any(
-  (p) =>
-      p.id != pack.id &&
-      p.references != 'lexicon' &&
-      p.references != 'forms' &&
-      !Shelf.isMachine(p.id),
-);
+bool hasCitationPeers(Shelf shelf, PackInfo pack) => _peers(shelf, pack).isNotEmpty;
 
 /// Colour used to mark a citation link by its scholarly category.
 Color citationColor(BuildContext context, CitationKind kind) {
@@ -47,119 +48,134 @@ String citationKindLabel(CitationKind kind) => switch (kind) {
   CitationKind.scholastic => tr('Scholastic'),
 };
 
-String _libraryKey(Shelf shelf) => [
-  for (final p in shelf.packs)
-    if (p.references != 'lexicon' && p.references != 'forms' && !Shelf.isMachine(p.id)) p.id,
-].join('\x00');
+String _libraryKey(Shelf shelf, PackInfo pack) =>
+    [for (final p in _peers(shelf, pack)) p.id].join('\x00');
 
-Future<List<Pack>> _openPeers(
-  Shelf shelf,
-  String excludeId, {
-  bool includeBibles = true,
-  bool includeNonBibles = true,
-}) async {
-  final out = <Pack>[];
-  for (final info in shelf.packs) {
-    if (info.id == excludeId ||
-        info.references == 'lexicon' ||
-        info.references == 'forms' ||
-        Shelf.isMachine(info.id)) {
-      continue;
-    }
-    final isBible = info.references == 'bible';
-    if (isBible && !includeBibles) continue;
-    if (!isBible && !includeNonBibles) continue;
-    try {
-      // Open peer packs transiently so scanning the library for citations does
-      // not evict the user's open books from Shelf's LRU cache.
-      out.add(await shelf.openTransient(info.id));
-    } catch (_) {
-      // Skip any unreadable pack so one broken file does not hide valid links.
-    }
+/// The texts that [pack] could cite or be cited by.
+Iterable<PackInfo> _peers(Shelf shelf, PackInfo pack) => shelf.packs.where(
+  (p) =>
+      p.id != pack.id &&
+      p.references != 'lexicon' &&
+      p.references != 'forms' &&
+      !Shelf.isMachine(p.id),
+);
+
+/// Opens a text without taking the place of an open book. Null if it cannot be
+/// read: one broken file does not hide the links of the others.
+Future<Pack?> _open(Shelf shelf, String id) async {
+  try {
+    return await shelf.openTransient(id);
+  } catch (_) {
+    return null;
   }
-  return out;
+}
+
+/// Keeps the result of [make] until [pack] or what [library] names is another.
+Future<T> _once<T>(
+  Map<String, Future<T>> kept,
+  Pack pack,
+  String library,
+  Future<T> Function() make,
+) {
+  final text = '${pack.info.id}\x00', key = '$text${pack.tokenCount}\x00$library';
+  if (kept[key] case final known?) return known;
+  kept.removeWhere((k, _) => k.startsWith(text));
+  return kept[key] = make();
+}
+
+Future<List<_Found>> _citationsOf(Shelf shelf, Pack pack) =>
+    _once((_known[shelf] ??= _Known()).found, pack, '', () async {
+      final out = <_Found>[], slices = Slices(every: 64);
+      for (var p = 0; p < pack.passageCount; p++) {
+        for (final c in findCitations(pack.passageText(p))) {
+          out.add((passage: p, ref: pack.refs[p], citation: c));
+        }
+        if (slices.next() case final pause?) await pause;
+      }
+      return out;
+    });
+
+/// Finds what [citations] of [source] mean. The texts are read one after the
+/// other, the likeliest first, and only as long as something is missing: often
+/// one Bible is enough.
+Future<List<ResolvedCitation>> _resolve(
+  Shelf shelf,
+  PackInfo source,
+  List<_Found> citations,
+) async {
+  final matcher = CitationMatcher(source), slices = Slices(every: 64);
+  final hits = List<ResolvedCitation?>.filled(citations.length, null);
+  var missing = [for (var i = 0; i < citations.length; i++) i];
+  for (final info in matcher.ranked(_peers(shelf, source))) {
+    if (!missing.any((i) => matcher.means(citations[i].citation, info))) continue;
+    final target = await _open(shelf, info.id);
+    if (target == null) continue;
+    final still = <int>[];
+    for (final i in missing) {
+      final (:passage, :ref, :citation) = citations[i];
+      hits[i] = matcher.match(passage, ref, citation, target);
+      if (hits[i] == null) still.add(i);
+      if (slices.next() case final pause?) await pause;
+    }
+    missing = still;
+  }
+  return hits.nonNulls.toList();
 }
 
 /// Resolves verified inline citations in a single [passage] of [pack] against
 /// the installed library on [shelf]. Returns immediately without opening any
 /// other pack when the passage contains no citation syntax.
 Future<List<ResolvedCitation>> resolvePassageCitations(Shelf shelf, Pack pack, int passage) async {
-  final raw = findCitations(pack.passageText(passage));
-  if (raw.isEmpty) return const [];
-  final needsBible = raw.any((c) => c.kind == CitationKind.scripture);
-  final needsOther = raw.any((c) => c.kind != CitationKind.scripture);
-  final peers = await _openPeers(
-    shelf,
-    pack.info.id,
-    includeBibles: needsBible,
-    includeNonBibles: needsOther,
-  );
-  if (peers.isEmpty) return const [];
-  return resolveCitations(pack, peers, passages: [passage]).resolved;
+  final found = [
+    for (final c in findCitations(pack.passageText(passage)))
+      (passage: passage, ref: pack.refs[passage], citation: c),
+  ];
+  return found.isEmpty ? const [] : _resolve(shelf, pack.info, found);
 }
+
+Future<List<CitationEdge>> _outgoing(Shelf shelf, Pack pack) => _once(
+  (_known[shelf] ??= _Known()).outgoing,
+  pack,
+  _libraryKey(shelf, pack.info),
+  () async {
+    final found = await _citationsOf(shelf, pack);
+    return [for (final r in await _resolve(shelf, pack.info, found)) CitationEdge.of(r, pack.info)];
+  },
+);
+
+Future<List<_Backlink>> _incoming(Shelf shelf, Pack pack) =>
+    _once((_known[shelf] ??= _Known()).incoming, pack, _libraryKey(shelf, pack.info), () async {
+      // Most texts are not among those that citations are understood of.
+      if (!canBeCited(pack.info)) return const [];
+      final out = <_Backlink>[], slices = Slices(every: 64);
+      for (final info in _peers(shelf, pack.info).toList()) {
+        if (info.references == 'bible') continue;
+        final other = await _open(shelf, info.id);
+        if (other == null) continue;
+        final matcher = CitationMatcher(info);
+        for (final (:passage, :ref, :citation) in await _citationsOf(shelf, other)) {
+          if (matcher.match(passage, ref, citation, pack) case final r?) {
+            out.add((edge: CitationEdge.of(r, info), passages: r.targetPassages));
+          }
+          if (slices.next() case final pause?) await pause;
+        }
+      }
+      return out;
+    });
 
 /// Loads (and caches per [Shelf] and library composition) all verified outgoing
 /// citations and incoming backlinks for [pack].
-Future<CitationIndex> loadCitationIndex(Shelf shelf, Pack pack) {
-  final cache = _indexCache[shelf] ??= {};
-  final prefix = '${pack.info.id}\x00';
-  final key = '$prefix${pack.tokenCount}\x00${_libraryKey(shelf)}';
-  final existing = cache[key];
-  if (existing != null) return existing;
-  // Drop stale entries for this pack after library or token-count changes.
-  cache.removeWhere((k, _) => k.startsWith(prefix));
-  return cache[key] = _buildCitationIndex(shelf, pack);
-}
-
-Future<CitationIndex> _buildCitationIndex(Shelf shelf, Pack pack) async {
-  final peers = await _openPeers(shelf, pack.info.id);
-  if (peers.isEmpty) {
-    return const CitationIndex(outgoing: [], incoming: [], incomingByPassage: {});
-  }
-  final outResolved = resolveCitations(pack, peers).resolved;
-  final outgoing = [
-    for (final r in outResolved)
-      CitationEdge(
-        fromPack: pack.info.id,
-        fromRef: r.sourceRef,
-        toPack: r.targetPackId,
-        toRef: r.targetRef,
-        display: r.citation.display,
-        kind: r.citation.kind,
-      ),
-  ];
-  final incoming = <CitationEdge>[];
-  final incomingByPassage = <int, List<CitationEdge>>{};
-  for (final other in peers) {
-    final back = resolveCitations(other, [pack]).resolved;
-    for (final r in back) {
-      final edge = CitationEdge(
-        fromPack: other.info.id,
-        fromRef: r.sourceRef,
-        toPack: pack.info.id,
-        toRef: r.targetRef,
-        display: r.citation.display,
-        kind: r.citation.kind,
-      );
-      incoming.add(edge);
-      for (final tp in r.targetPassages) {
-        (incomingByPassage[tp] ??= []).add(edge);
-      }
-    }
-  }
-  return CitationIndex(
-    outgoing: outgoing,
-    incoming: incoming,
-    incomingByPassage: incomingByPassage,
-  );
+Future<CitationIndex> loadCitationIndex(Shelf shelf, Pack pack) async {
+  final outgoing = await _outgoing(shelf, pack), incoming = await _incoming(shelf, pack);
+  return CitationIndex(outgoing: outgoing, incoming: [for (final b in incoming) b.edge]);
 }
 
 /// Incoming backlinks ("cited by") pointing to a single [passage] of [pack].
-Future<List<CitationEdge>> incomingCitationsForPassage(Shelf shelf, Pack pack, int passage) async {
-  if (!hasCitationPeers(shelf, pack.info)) return const [];
-  final index = await loadCitationIndex(shelf, pack);
-  return index.incomingByPassage[passage] ?? const [];
-}
+Future<List<CitationEdge>> incomingCitationsForPassage(Shelf shelf, Pack pack, int passage) async =>
+    [
+      for (final b in await _incoming(shelf, pack))
+        if (b.passages.contains(passage)) b.edge,
+    ];
 
 /// Short excerpt of [ref] inside [packId] for citation previews.
 Future<({String text, PackInfo info})?> citationSnippet(
@@ -169,7 +185,7 @@ Future<({String text, PackInfo info})?> citationSnippet(
   int maxChars = 150,
 }) async {
   try {
-    final pack = await shelf.open(packId);
+    final pack = await shelf.openTransient(packId);
     final found = pack.find(ref);
     final passage = found.isNotEmpty ? found.first : pack.resolve(ref).firstOrNull;
     if (passage == null) return null;

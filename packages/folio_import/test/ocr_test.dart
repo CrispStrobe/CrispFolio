@@ -47,6 +47,20 @@ Secundus paragraphus.
     );
   });
 
+  test('stamps on the pages and terms of use in French are removed', () {
+    final r = importOcr(
+      'Consignes d’utilisation\n\n+ Ne pas utiliser les fichiers à des fins commerciales\n\n'
+      'La vie est\nDigitized by LjOOQ le\nbrève.\n\nDigitised by\n\n'
+      'Digitized by hand, this sentence belongs to the book.',
+      info(),
+    );
+    final p = Pack.open(r.pack.build());
+    expect(
+      [for (var i = 0; i < p.passageCount; i++) p.passageText(i)],
+      ['La vie est brève.', 'Digitized by hand, this sentence belongs to the book.'],
+    );
+  });
+
   test('words that a line breaks off are joined', () {
     expect(joinLines('conside-\nratio di¬\r\n vina'), 'consideratio divina');
     expect(joinLines('διδασκα-\nλία'), 'διδασκαλία');

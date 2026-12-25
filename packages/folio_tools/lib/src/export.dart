@@ -83,14 +83,14 @@ Uint8List exportText(
             : u.text(pack).trim(),
         u.transliteration(pack, marks: marks, caseEndings: caseEndings) ?? '',
         (u.gloss(pack) ?? '').replaceAll('.', ' '),
-        if (linkedOne != null) u.translationText(linkedOne) else '',
+        if (linkedOne != null) u.translationText(linkedOne, caseEndings: caseEndings) else '',
       ],
   ];
   _Row besideOnly(int q) => (
     ref: one!.refs[q],
     head: false,
     pieces: const [],
-    others: [one.passageText(q).trim()],
+    others: [stretchText(one, (from: one.start(q), to: one.end(q)), caseEndings: caseEndings)],
     words: const [],
   );
   Iterable<_Row> rowsOf(int p) sync* {
@@ -128,7 +128,7 @@ Uint8List exportText(
               ? const []
               : _pieces(pack, p, s, marks: marks, caseEndings: caseEndings),
           others: [
-            [for (final o in l.other) stretchText(one, o)].join(' '),
+            [for (final o in l.other) stretchText(one, o, caseEndings: caseEndings)].join(' '),
           ],
           words: s == null ? const [] : wordsIn(unitsOf(units, s)),
         );
@@ -146,7 +146,11 @@ Uint8List exportText(
         ),
         others: [
           for (final other in beside)
-            partBeside(pack, p, other).map((s) => stretchText(other, s)).join(' ').trim(),
+            partBeside(
+              pack,
+              p,
+              other,
+            ).map((s) => stretchText(other, s, caseEndings: caseEndings)).join(' ').trim(),
         ],
         words: wordsIn(units),
       );

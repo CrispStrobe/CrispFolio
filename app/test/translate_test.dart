@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:crispfolio/pages/meaning_page.dart';
 import 'package:crispfolio/parts/passage_text.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -406,6 +408,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Ready'), findsOneWidget);
     expect(find.textContaining('Fiat lux', findRichText: true), findsOneWidget);
+    // A text whose directions are lost is not said to be ready.
+    final kept = (await shelf.readDirections('la', 'meaning'))!;
+    await shelf.writeDirections('la', 'meaning', Uint8List(0));
+    await tester.tap(find.byTooltip('Search'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ready'), findsNothing);
+    expect(find.text('Prepare'), findsNWidgets(2));
+    await shelf.writeDirections('la', 'meaning', kept);
+    await tester.tap(find.text('Prepare').first);
+    await tester.pumpAndSettle();
     // Removing a text also removes what was prepared.
     expect(shelf.prepared.keys, ['la']);
     await shelf.remove('la');

@@ -304,10 +304,11 @@ Pack _countedAs(Pack source, Pack pack) {
 }
 
 /// Character n-gram F-score (chrF, n = 1..[maxOrder], [beta] = 2.0) between
-/// [hypothesis] and [reference], ignoring whitespace runs, in `[0, 1]`.
+/// [hypothesis] and [reference], ignoring whitespace runs and the two ways to
+/// encode an accented letter, in `[0, 1]`.
 double chrfScore(String hypothesis, String reference, {int maxOrder = 4, double beta = 2.0}) {
-  final hyp = hypothesis.replaceAll(RegExp(r'\s+'), '');
-  final ref = reference.replaceAll(RegExp(r'\s+'), '');
+  final hyp = compose(hypothesis).replaceAll(RegExp(r'\s+'), '');
+  final ref = compose(reference).replaceAll(RegExp(r'\s+'), '');
   if (hyp.isEmpty && ref.isEmpty) return 1.0;
   if (hyp.isEmpty || ref.isEmpty) return 0.0;
   final hypChars = hyp.runes.toList(growable: false);

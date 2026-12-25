@@ -10,6 +10,7 @@ import 'fragments.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
 import 'migne.dart';
+import 'migne_greek.dart';
 import 'ocr.dart';
 import 'report.dart';
 import 'scta.dart';
@@ -468,10 +469,37 @@ final List<Collection> collections = [
     notes: const [
       'Volumes whose Greek text is available from clement315 use that edition under CC BY 4.0; '
           'the rest are public-domain Internet Archive OCR.',
+      'The program of the Internet Archive read the Greek letters as Latin ones: of those volumes '
+          'only the Latin columns are legible.',
       'Volumes 41–44 come from other public-domain Internet Archive copies of the same Migne volumes.',
       'OCR is not proofread; Greek OCR errors and page markers remain.',
+      'The same Greek texts are in patrologia-graeca-works, one by one and with the columns.',
     ],
     build: _migneVolume,
+  ),
+  Collection(
+    id: 'patrologia-graeca-works',
+    title: 'Patrologia Graeca (Migne), single works',
+    about:
+        'Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, '
+        'cited by the columns of Migne',
+    licence: 'CC-BY-4.0',
+    credit: 'clement315, Patrologiae Graecae Patris Migne, CC BY 4.0',
+    source: 'https://github.com/clement315/Patrologiae-Graecae-Patris-Migne',
+    notes: const [
+      'A program read the printed pages, with an error in every 100 to 200 letters, and more on bad '
+          'pages. Only volume 9 was corrected by hand. Lines that the program was unsure of are marked.',
+      'The Latin translation, the prefaces and the notes of Migne are left out.',
+    ],
+    build: (info, work, fetch) async => importMigneGreek(
+      await fetch(
+        raw(
+          'clement315/Patrologiae-Graecae-Patris-Migne/7f6462d77cbb67756fee7e4bb5bbf5ea41ce65c5/'
+          'texts/${work.place}',
+        ),
+      ),
+      info,
+    ),
   ),
   Collection(
     id: 'editions',

@@ -48,7 +48,6 @@ scta.faw3vv	la	8	Bartholomeus Brixiensis	Revised Glossa ordinaria Johannis Teuto
 scta.mastridisputationestheologicae	la	1	Bartolomeo Mastri	Disputationes theologicae	SCTA reading text	mastridisputationestheologicae
 scta.cy8th8	la	815	Bartolomé de las Casas	De thesauris	SCTA reading text	cy8th8
 scta.dc7aa7	la	637	Bartolomé de las Casas	Doce dudas	SCTA reading text	dc7aa7
-scta.guqs8x	la	1	Bartolomé de las Casas	De unico vocationis modo	SCTA reading text	guqs8x
 scta.la30px	la	46	Bartolomé de las Casas	Treinta proposiciones	SCTA reading text	la30px
 scta.lca8s8	la	1022	Bartolomé de las Casas	Apologia	SCTA reading text	lca8s8
 scta.ogytbr	es	228	Bartolomé de las Casas	Brevísima relación de la destrucción de las Indias	SCTA reading text	ogytbr
@@ -58,7 +57,6 @@ scta.hy7y6y	la	262	Boethius	Consolatio philosophiae	SCTA reading text	hy7y6y
 scta.bonaventurecommentary	la	18157	Bonaventure	Bonaventure Commentary	SCTA reading text	bonaventurecommentary
 scta.wef6td	la	864	Boniface VIII	Liber Sextus Decretalium	SCTA reading text	wef6td
 scta.kdhaws	la	359	Clement V	Constitutiones Clementinae	SCTA reading text	kdhaWs
-scta.ddbrugescommentary	la	3	Dionysius de Bruges	Dionysius de Bruges Commentary	SCTA reading text	ddbrugescommentary
 scta.oooo3o	la	3071	Dionysius de Montina	Commentarius in libros Sententiarum	SCTA reading text	oooo3o
 scta.dds8ng	la	1910	Domingo de Soto	De natura et gratia	SCTA reading text	dds8ng
 scta.dds99a	la	136	Domingo de Soto	Apologia ad Catharinum de certitudine gratiae	SCTA reading text	dds99a
@@ -195,7 +193,6 @@ scta.holcotwisdom	la	3752	Robert Holcot	Commentarius in librum sapientiae	SCTA r
 scta.vnssas	la	197	Robert Holcot	Moralitates	SCTA reading text	vnsSaS
 scta.mnh3nj	la	6	Robert of Cricklade	Speculum fidei	SCTA reading text	mnh3nj
 scta.ho8ccf	la	2422	Stanislaus Hosius	Confessio catholicae fidei christiana	SCTA reading text	ho8ccf
-scta.x53goz	la	1	Stefan Yavorskyi	Introductio ad logicam vulgo dialecticam	SCTA reading text	x53goz
 scta.y789tt	la	61	Stefan Yavorskyi	Metaphysica	SCTA reading text	y789tt
 scta.yth33t	la	504	Stefan Yavorskyi	Tractus theologicus augustissimo incarnationis mysterio traditus	SCTA reading text	yth33t
 scta.ru7y7y	la	8	Stephanus de Entzendorf	Quaestiones	SCTA reading text	ru7y7y

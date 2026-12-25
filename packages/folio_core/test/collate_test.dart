@@ -137,4 +137,49 @@ void main() {
     expect(r2.flags.single.baseText, 'altera');
     expect(r2.flags.single.witnessText, 'diversa');
   });
+
+  test('witnesses with the same chapters are compared chapter by chapter', () {
+    final a = _pack('a', 'la', [
+      ('1.1', '', _words('In principio erat verbum')),
+      ('2.1', '', _words('Et deus erat verbum')),
+      ('3.1', '', _words('Finis huius libri')),
+    ]);
+    final b = _pack('b', 'la', [
+      ('1.1', '', _words('Et deus erat verbum')),
+      ('2.1', '', _words('Et deus erat verbum')),
+      ('4.1', '', _words('Appendix')),
+    ]);
+    expect(collationParts(a, b), hasLength(4));
+    final report = collateWitnesses(a, b);
+    expect((report.baseWords, report.witnessWords), (11, 9));
+    // Chapter 2 is the same, although its words are in chapter 1 of the other, too.
+    expect(report.flags.where((f) => f.baseRef.startsWith('2')), isEmpty);
+    final lacking = report.flags.firstWhere((f) => f.baseRef == '3.1');
+    expect((lacking.kind, lacking.witnessRef), (CollationKind.omission, '3.1'));
+    final added = report.flags.last;
+    expect((added.kind, added.baseRef, added.witnessRef), (CollationKind.insertion, '4.1', '4.1'));
+    // Not cited alike: one part.
+    expect(collationParts(a, _pack('c', 'la', [('p1', '', _words('Et deus'))])), hasLength(1));
+  });
+
+  test('an excerpt shares its text with the work, another work does not', () {
+    final words = [for (var i = 0; i < 400; i++) 'w$i'];
+    final work = _pack('a', 'la', [('1', '', _words(words.join(' ')))]);
+    final excerpt = _pack('b', 'la', [('9', '', _words(words.sublist(300, 340).join(' ')))]);
+    final other = _pack('c', 'la', [('1', '', _words(words.reversed.join(' ')))]);
+    expect(sharesText(work, excerpt), isTrue);
+    expect(sharesText(work, other), isFalse);
+  });
+
+  test('quotation marks open as in German and in French', () {
+    int flags(String lead, String otherLead) => collateWitnesses(
+      _pack('a', 'de', [('1', lead, _words('Ich bin'))]),
+      _pack('b', 'de', [('1', otherLead, _words('Ich bin'))]),
+    ).flags.length;
+    expect(flags('»', '„'), 0);
+    expect(flags('« ', '„'), 0);
+    expect(flags('«\u00A0', ''), 1);
+    // This one closes what was before.
+    expect(flags('» ', ''), 0);
+  });
 }

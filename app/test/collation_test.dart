@@ -123,4 +123,34 @@ void main() {
     expect(find.text('Witness B'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  test('only texts in the same language are witnesses', () async {
+    ImportResult named(String id, String language, {String references = 'plain'}) {
+      final b = PackBuilder(
+        PackInfo(
+          id: id,
+          title: id,
+          language: language,
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'test',
+          source: 'test',
+          references: references,
+        ),
+      );
+      b
+        ..passage('1')
+        ..token('verbum');
+      return ImportResult(b);
+    }
+
+    final shelf = await shelfWith([
+      named('latin', 'la'),
+      named('english', 'en'),
+      named('notes', 'en', references: 'commentary'),
+    ]);
+    expect(canCollate(shelf, await shelf.open('latin')), isFalse);
+    expect(canCollate(shelf, await shelf.open('english')), isFalse);
+    await shelf.add(named('vulgar', 'la-VA').pack.build());
+    expect(canCollate(shelf, await shelf.open('latin')), isTrue);
+  });
 }

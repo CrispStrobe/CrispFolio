@@ -115,4 +115,28 @@ void main() {
       '(om.) → υυ θυ (C1)',
     );
   });
+
+  test('verses are found by either name that Münster gives them', () {
+    const xml = '''
+<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+  <ab n="Mark.1.1" xml:id="_Mark.1.1.P360.I1"><w>αρχη</w> <w>του</w></ab>
+  <ab n="1Cor.13.2"><w>καν</w></ab>
+  <ab n="Phlm.1.3"><w>χαρις</w></ab>
+  <ab n="B04K7V1"><w>μετα</w></ab>
+  <ab n="Gen.1.1"><w>εν</w></ab>
+</body></text></TEI>''';
+    expect(
+      [for (final v in manuscriptTranscripts(xml)) '${v.ref} ${v.text}'],
+      ['MRK.1.1 αρχη του', '1CO.13.2 καν', 'PHM.1.3 χαρις', 'JHN.7.1 μετα'],
+    );
+  });
+
+  test('words of a correction in the margin stay apart', () {
+    const xml = '''
+<TEI><ab n="B02K1V1"><app>
+  <rdg type="orig" hand="firsthand"><w>και</w></rdg>
+  <rdg type="corr" hand="corrector"><seg type="margin"><w>και</w> <w>ει<lb break="no"/>πεν</w></seg></rdg>
+</app></ab></TEI>''';
+    expect(manuscriptTranscripts(xml).single.corrections.single.corr, 'και ειπεν');
+  });
 }

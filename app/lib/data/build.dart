@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
@@ -81,6 +82,37 @@ Uint8List addNow(TextJob job) => switch (job.add) {
   Addition.analysis => withAnalysisOf(job.text, job.sources.single).bytes,
   Addition.points => withMarks(job.text, job.sources, model: job.read),
 };
+
+/// What a model has read, as text: only such simple things reach a worker of the
+/// browser.
+String? readingsToJson(ModelReadings? read) => read == null
+    ? null
+    : jsonEncode({
+        'credit': read.credit,
+        'surer': read.surer,
+        'passages': [
+          for (final p in read.passages)
+            [
+              for (final r in p) [r.text, r.share],
+            ],
+        ],
+      });
+
+ModelReadings? readingsFromJson(String? json) {
+  if (json == null) return null;
+  final read = jsonDecode(json) as Map<String, Object?>;
+  return (
+    credit: read['credit']! as String,
+    surer: read['surer']! as bool,
+    passages: [
+      for (final p in read['passages']! as List)
+        [
+          for (final [text, share] in (p as List).cast<List<dynamic>>())
+            Reading(text as String, (share as num).toDouble()),
+        ],
+    ],
+  );
+}
 
 /// The files of a translation and its source, and of texts to learn from.
 typedef LinkJob = ({Uint8List source, Uint8List translation, List<(Uint8List, Uint8List)> helpers});

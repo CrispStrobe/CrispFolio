@@ -307,6 +307,58 @@ void main() {
     expect((await library.open('bare')).info.attribution, pack.info.attribution);
   });
 
+  test('case endings are also left out of a text beside another', () async {
+    final greek = open(importVerseLines('ὁ λόγος', 'JHN 1:1', info('el', 'grc', 'bible')));
+    final arabic = Pack.open(
+      (PackBuilder.from(
+        open(importVerseLines('الْكَلِمَةُ هُوَ', 'JHN 1:1', info('ar', 'ar', 'bible'))),
+      )..layer(linkLayer('el'), ['1', ''])).build(),
+    );
+    final library = MemoryLibrary([greek, arabic]);
+    Future<Json> passage(String command) async {
+      final result = await commands.firstWhere((c) => c.name == command)(library, {
+        'text': 'el',
+        'ref': 'JHN.1.1',
+        'with': 'ar',
+        'case_endings': 'no',
+      });
+      return (result['passages'] as List).single as Json;
+    }
+
+    const wanted = 'الْكَلِمَة هُوَ';
+    expect(((await passage('read'))['aligned'] as List).single, containsPair('beside', wanted));
+    final inter = await passage('interlinear');
+    expect(inter['translation'], wanted);
+    expect([
+      for (final w in inter['words'] as List) (w as Json)['translation'],
+    ], contains('الْكَلِمَة'));
+    for (final layout in ExportLayout.values) {
+      final file = utf8.decode(
+        exportText(greek, 'text', beside: [arabic], layout: layout, caseEndings: false),
+      );
+      expect(file, contains('الْكَلِمَة'), reason: layout.name);
+      expect(file, isNot(contains('الْكَلِمَةُ')), reason: layout.name);
+    }
+  });
+
+  test('marks that a word has already are not in doubt', () async {
+    final library = MemoryLibrary([
+      open(
+        importPlain(
+          'بَيْتُ وَبَيْتُ قَلَمُ وَقَلَمُ كِلَابُ وَكِلَابُ كِتَابُ',
+          info('ed', 'ar', 'plain'),
+        ),
+      ),
+    ]);
+    Future<String> marks(String words) async {
+      final command = commands.firstWhere((c) => c.name == 'marks');
+      return command.show(await command(library, {'words': words, 'from': 'ed'}));
+    }
+
+    expect(await marks('وكتاب'), contains('Doubtful'));
+    expect(await marks('وَكِتَابُ'), isNot(contains('Doubtful')));
+  });
+
   test(
     'Arabic case endings can be omitted in read, interlinear, marks, and export (FD-5a)',
     () async {
@@ -472,20 +524,25 @@ void main() {
       addTearDown(() => temp.deleteSync(recursive: true));
       final folder = FolderLibrary(temp)
         ..save('ar-bare', addMarks(Pack.open(bareBytes), [Pack.open(edBytes)]));
-      final outPath = '${temp.path}/out.txt';
-      expect(
-        await runCli([
-          'export',
-          'ar-bare',
-          '--marks=yes',
-          '--case-endings=no',
-          '--out=$outPath',
-        ], library: folder),
-        0,
-      );
-      final exported = File(outPath).readAsStringSync();
-      expect(exported, contains('الْحَمْد لِلّٰه رَبّ الْعَالَمِين'));
-      expect(exported, isNot(contains('الْحَمْدُ')));
+      // Commands of both kinds take the option in either spelling.
+      for (final option in ['--case-endings', '--case_endings']) {
+        final outPath = '${temp.path}/$option.txt';
+        expect(
+          await runCli([
+            'export',
+            'ar-bare',
+            '--marks=yes',
+            '$option=no',
+            '--out=$outPath',
+          ], library: folder),
+          0,
+        );
+        final exported = File(outPath).readAsStringSync();
+        expect(exported, contains('الْحَمْد لِلّٰه رَبّ الْعَالَمِين'));
+        expect(exported, isNot(contains('الْحَمْدُ')));
+        expect(await runCli(['read', 'ar-bare', '1', '$option=no'], library: folder), 0);
+        expect(await runCli(['read', 'ar-bare', '1', '$option=perhaps'], library: folder), 2);
+      }
     },
   );
 
@@ -814,6 +871,27 @@ void main() {
     });
   });
 
+  test('a call that is cancelled in the last moment stores nothing', () async {
+    final bare = open(importPlain('ولد', info('bare', 'ar', 'plain')));
+    final gate = Completer<void>(), library = _SlowMarks([bare], gate);
+    final server = McpServer(library);
+    final reply = server.handle(
+      jsonEncode({
+        'id': 1,
+        'method': 'tools/call',
+        'params': {
+          'name': 'store_marks',
+          'arguments': {'text': 'bare'},
+        },
+      }),
+    );
+    await library.started.future;
+    await server.handle('{"method": "notifications/cancelled", "params": {"requestId": 1}}');
+    gate.complete();
+    expect(await reply, isNull);
+    expect((await library.open('bare')).layerNames, isNot(contains('marked')));
+  });
+
   test('a call does not undo what another one stores at the same time', () async {
     Pack plain(String id) => open(importPlain('Verba ne', info(id, 'la', 'plain')));
     final library = MemoryLibrary([
@@ -854,6 +932,16 @@ void main() {
     late Directory folder;
     setUp(() => folder = Directory.systemTemp.createTempSync('folio'));
     tearDown(() => folder.deleteSync(recursive: true));
+
+    test('a text that is replaced while the old one is read stays replaced', () async {
+      final shelf = FolderLibrary(folder);
+      List<int> text(String words) => importPlain(words, info('t', 'en', 'plain')).pack.build();
+      shelf.save('t', Uint8List.fromList(text('old')));
+      final old = shelf.open('t');
+      shelf.save('t', Uint8List.fromList(text('new')));
+      await old;
+      expect((await shelf.open('t')).passageText(0), 'new');
+    });
 
     test('import stores a pack that can be read again', () async {
       final shelf = FolderLibrary(Directory('${folder.path}/lib'));
@@ -1582,6 +1670,20 @@ class _LibraryWithMarks extends MemoryLibrary implements MarkingLibrary {
           Reading('${m[0]![0]}\u064E${m[0]!.substring(1)}', 0.8),
       ],
   ];
+}
+
+class _SlowMarks extends _LibraryWithMarks {
+  _SlowMarks(super.packs, this._gate);
+
+  final Completer<void> _gate;
+  final started = Completer<void>();
+
+  @override
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) async {
+    started.complete();
+    await _gate.future;
+    return super.mark(model, texts);
+  }
 }
 
 /// Has a model that links the first words with the last.

@@ -55,6 +55,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `diorisis` | The Diorisis Ancient Greek Corpus, figshare 6187256 | 820 | CC BY-SA 3.0 | 10.2 million words, converted from Beta Code. The page says CC BY 4.0, but every file says CC BY-SA 3.0 US, so that is what we name. Where the program could not decide, all analyses are kept. Figshare refuses web pages, so not in the web app |
 | `patrologia-graeca` | Calfa and GREgORI, Zenodo 19915273 | 28 | CC BY 4.0 | Recognised and analysed by a program. Cited by page and line of the scan, not by Migne's columns |
 | `patrologia-graeca-migne` | Internet Archive `pub_patrologia-graeca` (157 volumes), other public-domain Internet Archive copies for volumes 41–44, and clement315’s Greek text for 99 volumes (102 parts) at commit `7f6462d` | 164 works, covering all 161 volumes | Public domain; clement315 texts CC BY 4.0 | Complete Migne Series Graeca. clement315’s Greek-only text is used where available; the rest is raw Internet Archive OCR (microfilm and scans). Volumes 41–44 are from Google-digitised public-domain copies. OCR is not proofread |
+| `patrologia-graeca-works` | clement315/Patrologiae-Graecae-Patris-Migne at commit `7f6462d` | 1,985 works from 102 volumes and parts | CC BY 4.0 | 21.9 million words, Greek only. Recognised by a program; volume 9 is corrected. Cited by Migne's columns: `585.2` is the second paragraph in column 585. Authors that the titles do not name come from `tool/generate_works.py` |
 | `csel`, `patrologia-latina`, `editions` | OpenGreekAndLatin: csel-dev, patrologia_latina-dev, cag-dev, fragmentary-dev, catenae-dev, philo-dev, libanius-dev, athenaeus-dev, church_fathers-dev, Latin, DigitalMarmorParium | 271, 1,278 and 96 | CC BY-SA 4.0 | Recognised by a program, corrected in part. `patrologia-latina` holds 1,278 machine-corrected selections; `editions` also has the two editions of the Library of Digital Latin Texts |
 | `patrologia-latina-migne` | Internet Archive `pub_patrologia-latina` (218 volumes) and other public-domain copies for volumes 43, 76 and 86 | 221 volumes | Public domain | Complete Migne Series Latina (1844–1864), one volume per work. Raw OCR of microfilm and library scans; not proofread. The public-domain Migne volumes are also the source of the corrected selections in `patrologia-latina` |
 | `dfhg` | Digital Fragmenta Historicorum Graecorum | 972 | CC BY-SA 4.0 | Greek with Müller's notes, and his Latin translation as texts of their own |
@@ -135,8 +136,9 @@ include CC BY-SA 4.0 (80 works, collection `vetera-novis-sa`). Three of the 241,
 nothing but headings, so the collection leaves them out. Thirteen works with permission-only
 components (display/redistribution permission; e.g. Suárez, Molina, some Cajetan and Báñez, Scotus)
 and 15 incomplete works are left out. The snapshot is `tool/vetera_novis_works.json`; the TEI
-files (204 MB) are mirrored under `vetera-novis/works/` in `cstr/crispfolio-sources` (commit
-`5406824`), with `vetera-novis/manifest.jsonl` and `README.md`. `tool/mirror_vetera_novis.py`
+files (204 MB) are mirrored under `vetera-novis/works/` in `cstr/crispfolio-sources` (first in commit
+`5406824`), with `vetera-novis/manifest.jsonl` and `README.md`. The app names this
+commit in its addresses, since the folders on `main` were moved later that day. `tool/mirror_vetera_novis.py`
 refreshes the mirror. Could we integrate the API directly? `https://api.scholathomistica.com/api/works`
 exports TEI, JSON, Markdown, TXT, EPUB and PDF, and its TEI imports through `importVeteraNovis`, but the
 API has no CORS headers and its robots file disallows `/api`, so the app uses the HF mirror. The
@@ -185,7 +187,7 @@ Per-item dates, evidence links, verdicts and source hashes are in `tool/hf_clear
 [`cstr/crispfolio-sources`](https://huggingface.co/datasets/cstr/crispfolio-sources)
 (published 2026-12-24; updated 2026-12-25 to 38 mirrored files, about 80 MB). The app exposes the Bonaventure and other
 cleared texts through the `bonaventure` (24 works) and `public-domain` (15 works) collections, plus
-the separate `scta` collection (213 works). Their readers use `importOcr`, which removes the known
+the separate `scta` collection (210 works; three of its files hold no text). Their readers use `importOcr`, which removes the known
 Archive.org/Google digitisation boilerplate while preserving the printed OCR text and its warnings. A build with `--dart-define=FOLIO_STORE_BUILD=true`
 omits every CC BY-NC or share-alike pack from the catalogue, collections and reading aids.
 

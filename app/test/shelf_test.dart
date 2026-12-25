@@ -24,9 +24,11 @@ import 'support.dart';
 /// Hands out what it has read only when it is told to.
 class SlowStorage extends MemoryStorage {
   Completer<void>? gate;
+  final asked = <String>[];
 
   @override
   Future<Uint8List?> read(String name) async {
+    asked.add(name);
     final bytes = files[name];
     await gate?.future;
     return bytes;
@@ -278,6 +280,257 @@ void main() {
     expect((await shelf.open('vulgate')).layerNames, isNot(contains(linkLayer('gnt'))));
   });
 
+  group('what is added to one text at the same time', () {
+    late Shelf shelf;
+    late List<Completer<void>> gates;
+
+    /// Lets everything go on that waits for nothing else.
+    Future<void> settle() => Future<void>.delayed(const Duration(milliseconds: 5));
+
+    setUp(() async {
+      gates = [];
+      shelf = Shelf(
+        MemoryStorage(),
+        openModels: (_) => FakeModels(),
+        addTo: (job, {cancel}) async {
+          final gate = Completer<void>();
+          gates.add(gate);
+          await gate.future;
+          return addNow(job);
+        },
+        linker: (job, onProgress, {cancel}) async =>
+            (startLinking(job)..run().forEach(onProgress)).pack,
+      );
+      addTearDown(shelf.dispose);
+      await shelf.add(greek().pack.build());
+      final accents = importVerseLines('λόγος ἦν', 'JHN 1:1', info('marked', 'grc', 'bible'));
+      await shelf.add(accents.pack.build());
+      final bare = importVerseLines('λογος ην', 'JHN 1:1', info('bare', 'grc', 'bible'));
+      await shelf.add(bare.pack.build());
+    });
+
+    test('is all kept', () async {
+      final points = shelf.addPoints('bare');
+      final analysis = shelf.addAnalysis('bare', analysisModels.first);
+      expect(shelf.adding, hasLength(2));
+      await settle();
+      gates.single.complete();
+      await Future.wait([points, analysis]);
+      expect((await shelf.open('bare')).layerNames, containsAll(['marked', 'morph']));
+      expect(shelf.adding, isEmpty);
+    });
+
+    test('is kept beside new links', () async {
+      await shelf.add(
+        importVerseLines('verbum erat', 'JHN 1:1', info('la', 'la', 'bible')).pack.build(),
+      );
+      final points = shelf.addPoints('bare');
+      await settle();
+      final links = shelf.linkWords('la', 'bare');
+      await settle();
+      gates.single.complete();
+      await Future.wait([points, links]);
+      expect((await shelf.open('bare')).layerNames, containsAll(['marked', linkLayer('la')]));
+    });
+
+    test('is done again if the text was replaced', () async {
+      final points = shelf.addPoints('bare');
+      await settle();
+      final other = importVerseLines('ην λογος ην', 'JHN 1:1', info('bare', 'grc', 'bible'));
+      await shelf.add(other.pack.build());
+      gates.first.complete();
+      await settle();
+      gates.last.complete();
+      await points;
+      expect(markedText(await shelf.open('bare'), 0, 3), 'ἦν λόγος ἦν');
+    });
+
+    test('is not missed if the text is removed meanwhile', () async {
+      final points = shelf.addPoints('bare');
+      final meanings = shelf.addMeanings('bare');
+      await settle();
+      await shelf.remove('bare');
+      gates.single.complete();
+      await Future.wait([points, meanings]);
+      expect(shelf.has('bare'), isFalse);
+      expect(shelf.adding, isEmpty);
+    });
+
+    test('can be given up while it waits', () async {
+      final points = shelf.addPoints('bare');
+      final analysis = shelf.addAnalysis('bare', analysisModels.first);
+      await settle();
+      shelf.cancelAdding('bare', AidKind.analysis);
+      await expectLater(analysis, throwsA(isA<CancelledException>()));
+      expect(shelf.adding.keys, [('bare', AidKind.points)]);
+      // Whoever comes next still waits for the first.
+      final names = shelf.addAnalysis('bare', nameModels.first);
+      await settle();
+      gates.single.complete();
+      await Future.wait([points, names]);
+      expect((await shelf.open('bare')).layerNames, containsAll(['marked', nameLayer]));
+    });
+  });
+
+  test('whoever asks for a download that is under way waits for it, too', () async {
+    final gate = Completer<void>();
+    var asked = 0;
+    final shelf = Shelf(
+      MemoryStorage(),
+      openModels: (_) => _GatedModels(gate),
+      downloader: (ticket, onBytes, {cancel}) async {
+        asked++;
+        await gate.future;
+        return (bytes: greek().pack.build(), warnings: const {'odd': 1});
+      },
+    );
+    addTearDown(shelf.dispose);
+    final first = shelf.install(catalogue.first);
+    final second = shelf.install(catalogue.first).then((warnings) => (warnings, shelf.has('gnt')));
+    final model = shelf.getModel(meaningModels.first);
+    final again = shelf.getModel(meaningModels.first).then((_) => shelf.installedModels);
+    // To give up waiting does not end the download of the other one.
+    final token = CancellationToken();
+    final third = shelf.install(catalogue.first, cancel: token);
+    token.cancel();
+    await expectLater(third, throwsA(isA<CancelledException>()));
+    gate.complete();
+    expect(await first, {'odd': 1});
+    final (warnings, there) = await second;
+    expect(
+      [warnings, there],
+      [
+        {'odd': 1},
+        true,
+      ],
+    );
+    await model;
+    expect(await again, {meaningModels.first.id});
+    expect(asked, 1);
+  });
+
+  group('what was prepared for the search by meaning', () {
+    late MemoryStorage storage;
+    Uint8List text(String words) =>
+        importVerseLines(words, 'JHN 1:1', info('la', 'la', 'bible')).pack.build();
+
+    setUp(() async {
+      storage = MemoryStorage();
+      final shelf = await shelfWith([], storage: storage);
+      await shelf.add(text('lux et nox'));
+      await shelf.getModel(meaningModels.firstWhere((m) => m.id == 'meaning'));
+      await shelf.prepare('la');
+      expect(storage.files, contains('la.meaning.meaning'));
+    });
+
+    test('stays as long as the words do', () async {
+      final shelf = await shelfWith([], storage: storage);
+      final now = await shelf.open('la');
+      await shelf.add((PackBuilder.from(now)..layer('lemma', ['lux', 'et', 'nox'])).build());
+      await shelf.loadModels();
+      expect(shelf.prepared.keys, ['la']);
+      expect(storage.files, contains('la.meaning.meaning'));
+    });
+
+    test('goes with other words, also as many', () async {
+      final shelf = await shelfWith([], storage: storage);
+      await shelf.add(text('pax et vox'));
+      expect(storage.files, isNot(contains('la.meaning.meaning')));
+      await shelf.loadModels();
+      expect(shelf.prepared, isEmpty);
+    });
+
+    test('goes with the text, before anybody has looked at the models', () async {
+      await (await shelfWith([], storage: storage)).remove('la');
+      expect(storage.files, isNot(contains('la.meaning.meaning')));
+      expect(utf8.decode(storage.files['meaning.json']!), '{}');
+    });
+  });
+
+  test('a build for a store installs nothing that stores do not allow', () async {
+    final forms = catalogue.firstWhere((e) => e.info().id == 'latin-forms');
+    Future<Shelf> shelf({required bool forStore}) async {
+      final shelf = Shelf(
+        MemoryStorage(),
+        forStore: forStore,
+        openModels: (_) => FakeModels(),
+        addTo: (job, {cancel}) async => addNow(job),
+        downloader: (ticket, onBytes, {cancel}) async => (
+          bytes: importForms(entryOf(ticket).info(), const [
+            '1\tverba\tverbum\tNOUN\t_',
+          ]).pack.build(),
+          warnings: const <String, int>{},
+        ),
+      );
+      addTearDown(shelf.dispose);
+      final bare = importVerseLines('verba', 'JHN 1:1', info('bare', 'la', 'bible'));
+      await shelf.add(bare.pack.build());
+      return shelf;
+    }
+
+    final open = await shelf(forStore: false);
+    expect(open.canFindLemmas(open.items.single), isTrue);
+    await open.findLemmas('bare');
+    expect(open.has('latin-forms') && open.has('inflection-la'), isTrue);
+
+    final store = await shelf(forStore: true);
+    await expectLater(store.install(forms), throwsA(isA<UserError>()));
+    expect([store.has('latin-forms'), store.downloads], [false, isEmpty]);
+    expect(store.canFindLemmas(store.items.single), isFalse);
+    // A text that people have analysed is enough, without the tables.
+    await store.add(latin().pack.build());
+    expect(store.canFindLemmas(store.items.first), isTrue);
+    await store.findLemmas('bare');
+    expect(store.items.first.lemmas, isTrue);
+    expect(store.has('inflection-la'), isFalse);
+  });
+
+  test('texts that are only looked into are read once', () async {
+    final storage = SlowStorage();
+    await shelfWith([greek(), latin()], storage: storage);
+    // Room for one text only.
+    final shelf = Shelf(storage, cacheBytes: 1);
+    addTearDown(shelf.dispose);
+    await shelf.load();
+    storage.asked.clear();
+    final gate = storage.gate = Completer();
+    final reads = [for (var i = 0; i < 9; i++) shelf.openTransient('gnt')];
+    gate.complete();
+    final packs = await Future.wait(reads);
+    expect(packs.toSet(), hasLength(1));
+    await shelf.open('vulgate');
+    expect(await shelf.openTransient('gnt'), same(packs.first));
+    expect(storage.asked, ['gnt.folio', 'vulgate.folio']);
+
+    await shelf.add(importVerseLines('ἦν', 'JHN 1:1', info('gnt', 'grc', 'bible')).pack.build());
+    expect((await shelf.openTransient('gnt')).passageCount, 1);
+    await shelf.remove('gnt');
+    await expectLater(shelf.openTransient('gnt'), throwsA(isA<UserError>()));
+  });
+
+  test('what a model has read reaches a worker of the browser whole', () {
+    final read = (
+      credit: 'By a model',
+      surer: true,
+      passages: [
+        [Reading('كَتَبَ', 0.95), Reading('وَلَدٌ', 1)],
+        <Reading>[],
+      ],
+    );
+    final got = readingsFromJson(readingsToJson(read))!;
+    expect((got.credit, got.surer), (read.credit, read.surer));
+    expect(
+      [
+        for (final p in got.passages) [for (final r in p) (r.text, r.share)],
+      ],
+      [
+        [('كَتَبَ', 0.95), ('وَلَدٌ', 1.0)],
+        isEmpty,
+      ],
+    );
+    expect(readingsFromJson(readingsToJson(null)), isNull);
+  });
+
   test('appearance, library, and marks notifiers fire only for their own domains', () async {
     final shelf = await shelfWith([greek()]);
     addTearDown(shelf.dispose);
@@ -468,6 +721,22 @@ void main() {
     final raw = jsonDecode(utf8.decode(storage.files['service.json']!)) as Map<String, Object?>;
     expect(raw.containsKey('key'), isFalse);
   });
+}
+
+class _GatedModels extends FakeModels {
+  _GatedModels(this._gate);
+
+  final Completer<void> _gate;
+
+  @override
+  Future<void> get(
+    LocalModel model,
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  }) async {
+    await _gate.future;
+    await super.get(model, onProgress, cancel: cancel);
+  }
 }
 
 /// As on Linux without a keyring.

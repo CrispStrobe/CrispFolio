@@ -57,7 +57,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text from a library scan; not proofread. Volume dates follow the Quaracchi edition (vol. I 1882 ... vol. X 1902).",
       "mirror_path": "sources/bonaventure/la/quaracchi-opera-omnia-t1a.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 3124576
     },
     {
       "id": "bonaventure-la-quaracchi-t1b",
@@ -103,7 +104,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text from a library scan; not proofread. Volume dates follow the Quaracchi edition (vol. I 1882 ... vol. X 1902).",
       "mirror_path": "sources/bonaventure/la/quaracchi-opera-omnia-t1b.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 2739252
     },
     {
       "id": "bonaventure-la-quaracchi-t02",
@@ -149,7 +151,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text from a library scan; not proofread. Volume dates follow the Quaracchi edition (vol. I 1882 ... vol. X 1902).",
       "mirror_path": "sources/bonaventure/la/quaracchi-opera-omnia-t02.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 6785166
     },
     {
       "id": "bonaventure-la-quaracchi-t03",
@@ -195,7 +198,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text from a library scan; not proofread. Volume dates follow the Quaracchi edition (vol. I 1882 ... vol. X 1902).",
       "mirror_path": "sources/bonaventure/la/quaracchi-opera-omnia-t03.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 6059446
     },
     {
       "id": "bonaventure-la-quaracchi-t04",
@@ -241,7 +245,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text from a library scan; not proofread. Volume dates follow the Quaracchi edition (vol. I 1882 ... vol. X 1902).",
       "mirror_path": "sources/bonaventure/la/quaracchi-opera-omnia-t04.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 6643331
     },
     {
       "id": "bonaventure-la-quaracchi-t05",
@@ -287,7 +292,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text from a library scan; not proofread. Volume dates follow the Quaracchi edition (vol. I 1882 ... vol. X 1902).",
       "mirror_path": "sources/bonaventure/la/quaracchi-opera-omnia-t05.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 4455576
     },
     {
       "id": "bonaventure-la-quaracchi-t06",
@@ -333,7 +339,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text from a library scan; not proofread. Volume dates follow the Quaracchi edition (vol. I 1882 ... vol. X 1902).",
       "mirror_path": "sources/bonaventure/la/quaracchi-opera-omnia-t06.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 4411179
     },
     {
       "id": "bonaventure-la-quaracchi-t07",
@@ -379,7 +386,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text from a library scan; not proofread. Volume dates follow the Quaracchi edition (vol. I 1882 ... vol. X 1902).",
       "mirror_path": "sources/bonaventure/la/quaracchi-opera-omnia-t07.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 6705423
     },
     {
       "id": "bonaventure-la-quaracchi-t08",
@@ -425,7 +433,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text from a library scan; not proofread. Volume dates follow the Quaracchi edition (vol. I 1882 ... vol. X 1902).",
       "mirror_path": "sources/bonaventure/la/quaracchi-opera-omnia-t08.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 6206733
     },
     {
       "id": "bonaventure-la-quaracchi-t09",
@@ -471,7 +480,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text from a library scan; not proofread. Volume dates follow the Quaracchi edition (vol. I 1882 ... vol. X 1902).",
       "mirror_path": "sources/bonaventure/la/quaracchi-opera-omnia-t09.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 4918572
     },
     {
       "id": "bonaventure-la-quaracchi-t10",
@@ -517,7 +527,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text from a library scan; not proofread. Volume dates follow the Quaracchi edition (vol. I 1882 ... vol. X 1902).",
       "mirror_path": "sources/bonaventure/la/quaracchi-opera-omnia-t10.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 2011048
     },
     {
       "id": "bonaventure-la-tria-opuscula-1911",
@@ -564,7 +575,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text; title page confirms 1911 and Collegium S. Bonaventurae. Not proofread.",
       "mirror_path": "sources/bonaventure/la/tria-opuscula-1911.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 673514
     },
     {
       "id": "bonaventure-la-opuscula-duo-1861",
@@ -611,7 +623,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text; title page says editio tertia, 1861, edidit Carolus Josephus Hefele. Not proofread.",
       "mirror_path": "sources/bonaventure/la/opuscula-duo-1861.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 509169
     },
     {
       "id": "bonaventure-fr-berthaumier-v1",
@@ -658,7 +671,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text. Volume 4 was not found as a separate scan; archive item oeuvresspirituellesbonaventurebert4 is a misfiled duplicate of tome 1, and oeuvresspirituellesbonaventureberts1 is a 1868 reissue of tome 1; both were skipped. Volume 1 includes Méditations sur la vie de Jésus-Christ, a Pseudo-Bonaventuran work (Meditationes vitae Christi); treat attribution per treatise. OCR quality is imperfect.",
       "mirror_path": "sources/bonaventure/fr/berthaumier-oeuvres-spirituelles-v1.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 1015847
     },
     {
       "id": "bonaventure-fr-berthaumier-v2",
@@ -705,7 +719,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text. Volume 4 was not found as a separate scan; archive item oeuvresspirituellesbonaventurebert4 is a misfiled duplicate of tome 1, and oeuvresspirituellesbonaventureberts1 is a 1868 reissue of tome 1; both were skipped. Volume 1 includes Méditations sur la vie de Jésus-Christ, a Pseudo-Bonaventuran work (Meditationes vitae Christi); treat attribution per treatise. OCR quality is imperfect.",
       "mirror_path": "sources/bonaventure/fr/berthaumier-oeuvres-spirituelles-v2.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 983807
     },
     {
       "id": "bonaventure-fr-berthaumier-v3",
@@ -752,7 +767,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text. Volume 4 was not found as a separate scan; archive item oeuvresspirituellesbonaventurebert4 is a misfiled duplicate of tome 1, and oeuvresspirituellesbonaventureberts1 is a 1868 reissue of tome 1; both were skipped. Volume 1 includes Méditations sur la vie de Jésus-Christ, a Pseudo-Bonaventuran work (Meditationes vitae Christi); treat attribution per treatise. OCR quality is imperfect.",
       "mirror_path": "sources/bonaventure/fr/berthaumier-oeuvres-spirituelles-v3.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 942917
     },
     {
       "id": "bonaventure-fr-berthaumier-v5",
@@ -799,7 +815,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text. Volume 4 was not found as a separate scan; archive item oeuvresspirituellesbonaventurebert4 is a misfiled duplicate of tome 1, and oeuvresspirituellesbonaventureberts1 is a 1868 reissue of tome 1; both were skipped. Volume 1 includes Méditations sur la vie de Jésus-Christ, a Pseudo-Bonaventuran work (Meditationes vitae Christi); treat attribution per treatise. OCR quality is imperfect.",
       "mirror_path": "sources/bonaventure/fr/berthaumier-oeuvres-spirituelles-v5.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 909474
     },
     {
       "id": "bonaventure-fr-berthaumier-v6",
@@ -846,7 +863,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text. Volume 4 was not found as a separate scan; archive item oeuvresspirituellesbonaventurebert4 is a misfiled duplicate of tome 1, and oeuvresspirituellesbonaventureberts1 is a 1868 reissue of tome 1; both were skipped. Volume 1 includes Méditations sur la vie de Jésus-Christ, a Pseudo-Bonaventuran work (Meditationes vitae Christi); treat attribution per treatise. OCR quality is imperfect.",
       "mirror_path": "sources/bonaventure/fr/berthaumier-oeuvres-spirituelles-v6.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 927645
     },
     {
       "id": "bonaventure-de-lebensbaum-1888",
@@ -891,7 +909,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text; title page names Bonaventure and 1888 but no translator. Some blackletter OCR errors.",
       "mirror_path": "sources/bonaventure/de/lebensbaum-1888.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 121347
     },
     {
       "id": "bonaventure-de-geistesuebungen-1903",
@@ -937,7 +956,8 @@
       "quality": "ocr (heavy errors)",
       "notes": "OCR text from Google/University of Wisconsin scan; blackletter OCR errors are heavy. Title/creator metadata gives Villanova, P. Thomas; GND identifies Thomas Villanova Gerster (1869-1940).",
       "mirror_path": "sources/bonaventure/de/geistesuebungen-1903.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 237591
     },
     {
       "id": "bonaventure-de-betrachtungen-1896",
@@ -983,7 +1003,8 @@
       "quality": "ocr (heavy errors)",
       "notes": "Pseudo-Bonaventure: archive metadata identifies it as a translation of Meditationes vitae Christi. OCR from Fraktur is heavily corrupted; useful mainly as a source scan, not clean reading text.",
       "mirror_path": "sources/bonaventure/de/betrachtungen-1896.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 722469
     },
     {
       "id": "bonaventure-en-psalter-1852",
@@ -1029,7 +1050,8 @@
       "quality": "ocr (some errors)",
       "notes": "OCR text; traditional attribution to Bonaventure is retained in the metadata but treated as disputed in modern scholarship.",
       "mirror_path": "sources/bonaventure/en/psalter-1852.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 117430
     },
     {
       "id": "bonaventure-en-life-of-christ-1881",
@@ -1074,7 +1096,8 @@
       "quality": "ocr (some errors)",
       "notes": "Pseudo-Bonaventure (Meditationes vitae Christi). OCR text; not proofread.",
       "mirror_path": "sources/bonaventure/en/life-of-christ-1881.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 258332
     },
     {
       "id": "bonaventure-de-seraphische-theologie-1854",
@@ -1338,7 +1361,8 @@
       "quality": "digital transcription (BKV; not proofread)",
       "notes": "BKV EPUB converted to plain text. BKV asks users to name the source and contribute corrections.",
       "mirror_path": "sources/benedict/de/regula-bihlmeyer-1914.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 154223
     },
     {
       "id": "bkv-jacobus-fr-1902",
@@ -1385,7 +1409,8 @@
       "quality": "digital transcription (BKV; not proofread)",
       "notes": "BKV EPUB converted to plain text. BKV asks users to name the source and contribute corrections.",
       "mirror_path": "sources/jacobus/fr/legende-doree-roze-1902.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 2718254
     },
     {
       "id": "bkv-aquinas-de-1886-1892",
@@ -1604,7 +1629,8 @@
       "quality": "plain text (Project Gutenberg; transcription errors possible)",
       "notes": "Raw PG text kept verbatim (including PG header/footer and licence). The translation is public domain; PG's transcription/formatting is used under the PG License.",
       "mirror_path": "sources/aquinas/en/summa-theologica-p1-pg17611.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 2911941
     },
     {
       "id": "pg17897",
@@ -1649,7 +1675,8 @@
       "quality": "plain text (Project Gutenberg; transcription errors possible)",
       "notes": "Raw PG text kept verbatim.",
       "mirror_path": "sources/aquinas/en/summa-theologica-p1-p2-pg17897.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 2903048
     },
     {
       "id": "pg18755",
@@ -1694,7 +1721,8 @@
       "quality": "plain text (Project Gutenberg; transcription errors possible)",
       "notes": "Raw PG text kept verbatim.",
       "mirror_path": "sources/aquinas/en/summa-theologica-p2-p2-pg18755.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 4214843
     },
     {
       "id": "pg19950",
@@ -1739,7 +1767,8 @@
       "quality": "plain text (Project Gutenberg; transcription errors possible)",
       "notes": "Raw PG text kept verbatim.",
       "mirror_path": "sources/aquinas/en/summa-theologica-p3-pg19950.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 2757535
     },
     {
       "id": "pg13316",
@@ -1784,7 +1813,8 @@
       "quality": "plain text (Project Gutenberg; transcription errors possible)",
       "notes": "Raw PG text kept verbatim; the e-text alternates Latin and English sections.",
       "mirror_path": "sources/boethius/en/theological-tractates-consolation-1918-pg13316.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 665773
     },
     {
       "id": "pg14328",
@@ -1828,7 +1858,8 @@
       "quality": "plain text (Project Gutenberg; transcription errors possible)",
       "notes": "Raw PG text kept verbatim.",
       "mirror_path": "sources/boethius/en/consolation-1897-pg14328.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 275674
     },
     {
       "id": "pg42083",
@@ -1872,7 +1903,8 @@
       "quality": "plain text (Project Gutenberg; transcription errors possible)",
       "notes": "Raw PG text kept verbatim.",
       "mirror_path": "sources/boethius/enm/chaucer-consolation-1868-pg42083.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 1147136
     },
     {
       "id": "pg25761",
@@ -1916,7 +1948,8 @@
       "quality": "plain text (Project Gutenberg; transcription errors possible)",
       "notes": "Raw PG text kept verbatim.",
       "mirror_path": "sources/bernard/en/life-of-malachy-1920-pg25761.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 532556
     },
     {
       "id": "pg1653",
@@ -1962,7 +1995,8 @@
       "quality": "plain text (Project Gutenberg; transcription errors possible)",
       "notes": "Raw PG text kept verbatim. PG e-text does not carry the original title page; bibliographic date from Online Books Page.",
       "mirror_path": "sources/kempis/en/imitation-benham-pg1653.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 374959
     },
     {
       "id": "pg60377",
@@ -2008,7 +2042,8 @@
       "quality": "plain text (Project Gutenberg; transcription errors possible)",
       "notes": "Raw PG text kept verbatim; PG transcriber notes and modern biblical-name expansions are part of the PG e-text under its license.",
       "mirror_path": "sources/kempis/en/following-christ-challoner-pg60377.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 388481
     },
     {
       "id": "pg57824",
@@ -2053,7 +2088,8 @@
       "quality": "plain text (Project Gutenberg; transcription errors possible)",
       "notes": "Raw PG text kept verbatim; title page in text names 43e édition, Paris 1859.",
       "mirror_path": "sources/kempis/fr/imitation-lamennais-1859-pg57824.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 679950
     },
     {
       "id": "pg52958",
@@ -2097,7 +2133,8 @@
       "quality": "plain text (Project Gutenberg; transcription errors possible)",
       "notes": "Raw PG text kept verbatim.",
       "mirror_path": "sources/julian/en/revelations-warrack-1901-pg52958.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 476155
     },
     {
       "id": "scta-corpus-2026.10",
@@ -2186,7 +2223,8 @@
       "quality": "ocr (noisy microfilm/rare-book scan; 630 scans, 3 volumes in 2)",
       "notes": "Complete McGill copy (the Seville copy is missing a title page). OCR is noisy; the edition contains De docta ignorantia, Apologia, De coniecturis, De filiatione Dei, De genesi, Idiota, De visione Dei, De pace fidei, Cribratio Alchoran, De ludo globi, Compendium, Dialogus de possest, De beryllo, De dato patris luminum, De quaerendo Deum, De venatione sapientiae, De apice theoriae, mathematical works and De concordantia catholica. Not proofread.",
       "mirror_path": "sources/cusanus/la/opera-paris-1514.txt",
-      "mirror_reason": ""
+      "mirror_reason": "",
+      "mirror_bytes": 2318655
     }
   ]
 }

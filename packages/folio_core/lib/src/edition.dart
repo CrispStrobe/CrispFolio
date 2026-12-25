@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'fold.dart';
 import 'pack.dart';
 import 'similar.dart';
+import 'unicode.dart';
 
 /// Token layer holding a deterministically expanded/normalised reading while
 /// `text` stays strictly diplomatic.
@@ -32,23 +33,49 @@ class AbbreviationRule {
 
   String get reason => note.isNotEmpty ? 'abbrev: $note' : 'abbrev: $pattern→$expansion';
 
+  late final String _composed = compose(pattern);
+
+  /// Whether the pattern stands for marks apart from their letters, such as a
+  /// bare macron. These are only found where the marks are still apart.
+  late final bool _seesMarks = kind == AbbreviationKind.regex
+      ? pattern.runes.any(isMark) || _markEscape.hasMatch(pattern)
+      : pattern.runes.isNotEmpty && isMark(pattern.runes.first);
+
+  static final _markEscape = RegExp(
+    r'\\u\{?0*3[0-6]|\\p\{(M|Mn|Mark|gc=M|gc=Mn)\}',
+    caseSensitive: false,
+  );
+
   /// Applies this rule to [word], returning the updated word or [word] if unchanged.
-  String apply(String word) {
+  /// A letter with a mark is the same whether it is one character or two.
+  String apply(String word) => _apply(word, compose(word));
+
+  /// As [apply], for a word whose composed form is known.
+  String _apply(String word, String composed) {
+    for (final form in {
+      if (_seesMarks) word,
+      composed,
+      if (_seesMarks) String.fromCharCodes(decompose(word)),
+    }) {
+      final next = _replaceIn(form);
+      if (next != form) return form == word ? next : compose(next);
+    }
+    return word;
+  }
+
+  String _replaceIn(String word) {
     switch (kind) {
       case AbbreviationKind.literal:
-        if (!word.contains(pattern)) return word;
-        return word.replaceAll(pattern, expansion);
+        return word.replaceAll(_composed, expansion);
       case AbbreviationKind.token:
-        final caseSensitive = pattern != pattern.toLowerCase();
+        final caseSensitive = _composed != _composed.toLowerCase();
         if (caseSensitive) {
-          return word == pattern ? expansion : word;
+          return word == _composed ? expansion : word;
         }
-        if (word.toLowerCase() != pattern.toLowerCase()) return word;
+        if (word.toLowerCase() != _composed) return word;
         return _matchCase(word, expansion);
       case AbbreviationKind.regex:
-        final re = _regex!;
-        if (!re.hasMatch(word)) return word;
-        return word.replaceAllMapped(re, (m) => _interpolate(expansion, m));
+        return word.replaceAllMapped(_regex!, (m) => _interpolate(expansion, m));
     }
   }
 
@@ -111,7 +138,7 @@ List<AbbreviationRule> parseAbbreviationTable(String tsv) {
 class SpellingRule {
   SpellingRule({required this.form, required this.edition, this.reason = ''})
     : isWholeWord = form.endsWith(r'$'),
-      stem = form.endsWith(r'$') ? form.substring(0, form.length - 1) : form {
+      stem = compose(form.endsWith(r'$') ? form.substring(0, form.length - 1) : form) {
     if (stem.isEmpty) {
       throw const FormatException('Spelling rule form must not be empty');
     }
@@ -128,7 +155,9 @@ class SpellingRule {
 
   String get label => reason.isNotEmpty ? 'spelling: $reason' : 'spelling: $form→$edition';
 
+  /// A letter with a mark is the same whether it is one character or two.
   bool matches(String word) {
+    word = compose(word);
     if (isCaseSensitive) {
       return isWholeWord ? word == stem : word.startsWith(stem);
     }
@@ -139,6 +168,7 @@ class SpellingRule {
 
   String apply(String word) {
     if (isKeep) return word;
+    word = compose(word);
     final prefix = word.substring(0, stem.length);
     final rest = word.substring(stem.length);
     final replacement = isCaseSensitive ? edition : _matchCase(prefix, edition);
@@ -285,10 +315,12 @@ ExpansionResult expandDiplomatic(
         }
       }
 
+      var composed = abbreviations.isEmpty ? current : compose(current);
       for (final rule in abbreviations) {
-        final next = rule.apply(current);
+        final next = rule._apply(current, composed);
         if (next != current) {
           current = next;
+          composed = compose(next);
           reasons.add(rule.reason);
         }
       }

@@ -172,6 +172,37 @@ Completed plan items and lanes, newest first.
   Swete's Septuagint 9.5 instead of 58, the Berean Bible 9 instead of 86 and the Heidelberg
   inscriptions 11.5 instead of 260. In a browser, the Hebrew Bible takes 3 seconds instead of 31, and
   220 MB of memory. Where the site has no pack, the sources serve as before.
+- **Works of the Patrologia Graeca** (collection `patrologia-graeca-works`): 1,985 Greek works from 102
+  volumes and parts, 21.9 million words, each with its author and cited by the columns of Migne:
+  `585.2` is the second paragraph in column 585. "Go to" also takes `585 B`. Until now there were
+  only whole volumes, cut into paragraphs without the columns. Lines that the text recognition was
+  unsure of are marked as doubtful. Citations such as `PG 3, 585 B` and `PL 32, 661` in other texts
+  lead to the passage, in Augustine after Migne too.
+- **Citations and witnesses reviewed**: a tap on a passage opened every text of the library, up to 30
+  seconds on the thread that draws. Now `canBeCited` tells from author and title which texts can be
+  meant, they are opened one after the other, and the work is done in slices. Verses are mapped
+  between ways of counting (Ps 50 of a Latin author is Ps 51), parts of the Summa and of *Contra
+  Gentiles* are found, and Plato and Aristotle by the pages of Stephanus and Bekker. Witnesses are
+  compared chapter by chapter; the page offers texts in the same language, shows how far it is, and
+  says if two texts are not the same work. German quotation marks (`»…«`) are known.
+- **Manuscripts reviewed**: Münster names verses in two ways (`B02K1V1`, `Mark.1.1`); both are read.
+  ALTO and PAGE lines are counted per column, and PAGE tables and nested regions are kept. `folio
+  transcribe` finds finished pages by their image, not by their place in the selection. `folio
+  expand`: `--folios` takes ranges as `folio transcribe` does and keeps the other folios; another
+  model, mode or corrected source expands again, with the right credit; `--id` never overwrites
+  another text; rules also find letters whose marks are written apart.
+- **Shelf, marks and models reviewed**: additions to one text wait for each other, where the later one
+  undid the earlier. A resumed download must be of the same file, and models are checked by their
+  SHA-256. What was prepared for the search by meaning goes with the words it was made for. In
+  browsers the readings of a model for marks reach the worker. A store build never installs a text
+  whose licence stores do not allow. Arabic: *huwa* and *hiya* keep their last vowel, tanwin is
+  transliterated, and the text beside follows the choice of case endings. The files of
+  `marks-older-hebrew` and `marks-greek` are on Hugging Face now, and all models for marks are
+  taken from a fixed address.
+- **SCTA and credits**: words with variant readings keep the reading of the edition, and words go on
+  over the end of a line. Three SCTA files hold no text and are left out (210 works). Credits name
+  the site a text comes from; the volumes of Migne's Patrologia Graeca from the Internet Archive are
+  marked as Latin, since their text recognition knew no Greek.
 
 ## 2026-12-24
 

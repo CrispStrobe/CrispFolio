@@ -20,16 +20,19 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 8. **Native engines in the app**: build for iOS on a Mac (`native/build.sh ios`) and try it; Windows and
    macOS too. Faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
-11. **Collections**: the columns of Migne for the Patrologia Graeca, which is cited by page and
-   line of the scans. Further fathers from Latin Wikisource by `importMigne`, as
-   Augustine, Ambrose, Jerome and Bede are now (docs/SOURCES.md): by size Rabanus Maurus, Haymo,
-   Hincmar, Alcuin, Paschasius Radbertus, Leo, Gregory the Great, Isidore, Cassiodorus and others. Each work needs a look at its division
+11. **Collections**: the columns of Migne for `patrologia-graeca`, which is cited by page and line of
+   the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same. The
+   volumes of the Internet Archive (`patrologia-latina-migne` and the rest of
+   `patrologia-graeca-migne`) have them only in the heads of their pages, where many are misread.
+   Further fathers from Latin Wikisource by `importMigne`, as Augustine, Ambrose, Jerome and Bede are
+   now (docs/SOURCES.md): by size Rabanus Maurus, Haymo, Hincmar, Alcuin, Paschasius Radbertus, Leo,
+   Gregory the Great, Isidore, Cassiodorus and others. Each work needs a look at its division
    (`tool/migne_fathers.json`), and its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (noisy Archive.org OCR of the complete
    McGill copy); further Cusanus editions and Baumgarten and Drey need open transcriptions,
    and for Baumgarten and Drey we have found only scans. The `scta` collection now
-   offers 213 works marked download:true by the LombardPress Reader (Summa
+   offers the 210 works with text that the LombardPress Reader marks download:true (Summa
    Halensis held back pending its CC BY-NC-ND 3.0 notice). The `bonaventure`
    and `public-domain` collections use the audited files in
    `cstr/crispfolio-sources`; clearance is in `tool/hf_clearance.json`.
@@ -41,7 +44,13 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    `vetera-novis-sa` (80 CC BY-SA works, non-store); permission-only and
    incomplete works remain on the site only. Next: add held-back items once
    their rights are settled, extract BKV’s large Summa versions, and clean OCR
-   texts before prebuilt packs.
+   texts before prebuilt packs. To be decided: whether Vetera Novis texts that follow recent
+   critical editions (Dodds’ Proclus, Gauthier’s Aquinas, the Grottaferrata Lombard, Staats’ Great
+   Letter, d’Alverny’s sermon) may stay. The site calls them CC0 or CC BY, but by our own rule in
+   `tool/hf_clearance.json` (life + 70 years) they would not be cleared.
+   `tool/aggregate_hf.py` and `tool/mirror_vetera_novis.py` still write the folders that
+   `cstr/crispfolio-sources` had before 2026-12-25; adapt them before the next upload, then move
+   the app from the pinned commit to `catalog/variants.jsonl`.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
 18. **LOGION**: ask for the licence of the weights behind greCy's transformers.
 19. **Greek corpora** (sizes checked December 2026):
@@ -76,10 +85,4 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     letters that stay as they are, and each says where it comes from. Models and measurements are in
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
-    - **FD-3 and FD-6, with models**: done but for two files, which have to be uploaded:
-      `older-hebrew-points-q8_0.gguf` to
-      [cstr/older-hebrew-points-GGUF](https://huggingface.co/cstr/older-hebrew-points-GGUF) and
-      `ancient-greek-accents-q8_0.gguf` to
-      [cstr/ancient-greek-accents-GGUF](https://huggingface.co/cstr/ancient-greek-accents-GGUF).
-      After that, their addresses in `markModels` name a commit instead of `main`. Not tried on a
-      real phone yet.
+    - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.

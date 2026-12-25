@@ -225,6 +225,17 @@ void main() {
     expect(told, [3, 0, 5]);
   });
 
+  test('the models of our own are pinned to what was measured', () {
+    for (final m in [...markModels, ...meaningModels]) {
+      expect(m.address, contains(RegExp('/resolve/[0-9a-f]{40}')), reason: m.id);
+      if (!m.convert) expect(m.sha256, matches(RegExp(r'^[0-9a-f]{64}$')), reason: m.id);
+    }
+    final pinned = analysisModels.where((m) => m.sha256 != null);
+    for (final m in pinned) {
+      expect(m.forNames.sha256, m.sha256);
+    }
+  });
+
   group('a model', () {
     final payload = utf8.encode('0123456789abcdef');
     late FolderLibrary library;
@@ -273,6 +284,77 @@ void main() {
       expect(library.modelFile('m').readAsBytesSync(), payload);
       expect(shares, [...shares]..sort());
       expect(library.modelFile('m').parent.listSync(), hasLength(1));
+    });
+
+    group('that was replaced on the server', () {
+      final other = utf8.encode('ABCDEFGHIJKLMNOP');
+
+      /// Sends five bytes of the first file and breaks off. Then has only the second.
+      Future<List<int?>> replaced(Map<String, String> before, Map<String, String> after) async {
+        final asked = <int?>[];
+        final first = MockClient.streaming((request, _) async {
+          if (request.headers.containsKey('Range')) throw http.ClientException('reset');
+          return http.StreamedResponse(
+            () async* {
+              yield payload.sublist(0, 5);
+              throw http.ClientException('reset');
+            }(),
+            200,
+            headers: before,
+          );
+        });
+        await expectLater(
+          library.getModel(model('a'), first, pause: Duration.zero),
+          throwsA(isA<UserError>()),
+        );
+        final second = MockClient((request) async {
+          final range = request.headers['Range'];
+          final from = range == null ? 0 : int.parse(range.split(RegExp('[=-]'))[1]);
+          asked.add(range == null ? null : from);
+          return http.Response.bytes(
+            other.sublist(from),
+            range == null ? 200 : 206,
+            headers: {...after, if (range != null) 'content-range': 'bytes $from-15/16'},
+          );
+        });
+        await library.getModel(model('a'), second, pause: Duration.zero);
+        expect(library.modelFile('m').readAsBytesSync(), other);
+        expect(library.modelFile('m').parent.listSync(), hasLength(1));
+        return asked;
+      }
+
+      test('is not put together from both, by its mark', () async {
+        expect(await replaced({'etag': '"1"'}, {'etag': '"2"'}), [5, null]);
+      });
+
+      test('is not put together from both, by its size', () async {
+        expect(await replaced({'content-length': '20'}, {}), [5, null]);
+      });
+    });
+
+    test('that nobody knows the origin of is loaded anew, unless its digest is known', () async {
+      Future<List<int>> withPart(String? digest) async {
+        final wanted = MeaningSearchModel(
+          id: 'm',
+          title: 'M',
+          megabytes: 1,
+          licence: 'MIT',
+          credit: 'c',
+          address: 'https://example.org/a',
+          sha256: digest,
+        );
+        final address = sha256.convert(utf8.encode(wanted.address)).toString().substring(0, 12);
+        File('${library.modelFile('m').path}.$address.part')
+          ..createSync(recursive: true)
+          ..writeAsBytesSync(payload.sublist(0, 5));
+        final asked = <int>[];
+        await library.getModel(wanted, breaking(16, asked), pause: Duration.zero);
+        expect(library.modelFile('m').readAsBytesSync(), payload);
+        return asked;
+      }
+
+      expect(await withPart(null), [0]);
+      expect(await withPart(sha256.convert(payload).toString()), [5]);
     });
 
     test('gives up if no attempt gets further', () async {

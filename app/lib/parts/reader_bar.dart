@@ -69,9 +69,13 @@ class _ReaderBarState extends State<ReaderBar> {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    // Large letters and the warning need room.
-    final wide =
-        width >= (widget.machine ? 1080 : 1000) * MediaQuery.textScalerOf(context).scale(14) / 14;
+    // Large letters, the warning, and what not every text offers need room.
+    final needed =
+        1000 +
+        (widget.machine ? 80 : 0) +
+        (widget.onCitations == null ? 0 : 80) +
+        (widget.onCollate == null ? 0 : 110);
+    final wide = width >= needed * MediaQuery.textScalerOf(context).scale(14) / 14;
     return ValueListenableBuilder<int>(
       valueListenable: widget.current,
       builder: (context, passage, _) {
@@ -209,9 +213,15 @@ class _ReaderBarState extends State<ReaderBar> {
             if (widget.onAids case final aids?)
               TextButton(onPressed: aids, child: Text(tr('Aids'))),
             if (width >= 1000)
-              TextButton(
-                onPressed: widget.onStatistics,
-                child: Text(tr('{0} words', [grouped(widget.pack.tokenCount)])),
+              Flexible(
+                child: TextButton(
+                  onPressed: widget.onStatistics,
+                  child: Text(
+                    tr('{0} words', [grouped(widget.pack.tokenCount)]),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               )
             else
               TextButton(onPressed: widget.onStatistics, child: Text(tr('Statistics'))),

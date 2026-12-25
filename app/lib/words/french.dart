@@ -461,7 +461,7 @@ const french = {
   'Similar passages': 'Passages similaires',
   'No other place in your texts of this language shares its uncommon words.':
       'Aucun autre passage de vos textes dans cette langue ne partage ces mots rares.',
-  'Citations': 'Citations',
+  'Citations': 'Références',
   'Cites': 'Cite',
   'Cited by': 'Cité par',
   'Scripture': 'Écriture',
@@ -470,12 +470,13 @@ const french = {
   'All': 'Toutes',
   'Show in this text': 'Voir dans ce texte',
   'No citations found between this text and the other texts in your library.':
-      'Aucune citation trouvée entre ce texte et les autres textes de votre bibliothèque.',
+      'Aucune référence trouvée entre ce texte et les autres textes de votre bibliothèque.',
   'Edition text': 'Texte édité',
   'Diplomatic text: {0}': 'Texte diplomatique : {0}',
   'Edition text: {0}': 'Texte édité : {0}',
   'Diplomatic → Edition': 'Diplomatique → Édition',
   'Collate': 'Collationner',
+  'These texts do not seem to be the same work.': 'Ces textes ne semblent pas être la même œuvre.',
   'No other witness available to collate.': 'Aucun autre témoin disponible pour la collation.',
   'Witness': 'Témoin',
   '{0} % agreement · {1} differences': '{0} % de concordance · {1} différences',

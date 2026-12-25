@@ -82,10 +82,15 @@ class _MeaningPageState extends State<MeaningPage> {
     await Future<void>.delayed(const Duration(milliseconds: 50));
     final out = <({Pack pack, List<MeaningHit> hits})>[];
     for (final info in _shelf.packs) {
-      if (!_shelf.prepared.containsKey(Shelf.preparation(info.id, _model))) continue;
+      final key = Shelf.preparation(info.id, _model);
+      if (!_shelf.prepared.containsKey(key)) continue;
       final pack = await _shelf.open(info.id);
       final index = await openMeaning(_shelf, pack, model: _model);
-      if (index == null || index.done == 0) continue;
+      if (index == null || index.done == 0) {
+        // The page must not go on saying that this text is ready.
+        if (_shelf.preparing != key) await _shelf.forgetPrepared(key);
+        continue;
+      }
       final own = info.id == widget.pack?.info.id;
       final hits = index.nearest(
         await what.directionIn(_shelf, index),

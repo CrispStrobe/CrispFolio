@@ -23,6 +23,7 @@ export 'src/lexicon.dart';
 export 'src/loader.dart' show Fetch, fromMirror, mirrorName, toMirror, unpacked;
 export 'src/manuscripts.dart';
 export 'src/migne.dart' show importMigne;
+export 'src/migne_greek.dart';
 export 'src/ocr.dart' hide brokenWords;
 export 'src/report.dart';
 export 'src/scta.dart';

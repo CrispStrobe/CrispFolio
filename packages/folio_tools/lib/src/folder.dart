@@ -44,6 +44,9 @@ class FolderLibrary
   final Directory folder;
   final PackCache<Pack> _open;
 
+  /// How often each text was stored, so that what was read before is not kept.
+  final _stored = <String, int>{};
+
   /// Number of packs currently retained in memory.
   int get cachedCount => _open.length;
 
@@ -157,8 +160,9 @@ class FolderLibrary
   Future<Pack> open(String id) async {
     final cached = _open.get(id);
     if (cached != null) return cached;
+    final stored = _stored[id];
     final pack = await _readPack(id);
-    _open.put(id, pack, pack.byteLength);
+    if (_stored[id] == stored) _open.put(id, pack, pack.byteLength);
     return pack;
   }
 
@@ -174,6 +178,7 @@ class FolderLibrary
     folder.createSync(recursive: true);
     final part = File('${target.path}.part')..writeAsBytesSync(bytes, flush: true);
     part.renameSync(target.path);
+    _stored[id] = (_stored[id] ?? 0) + 1;
     _open.remove(id);
   }
 
@@ -316,7 +321,9 @@ class FolderLibrary
     final part = File('${target.path}${resumable ? '.$address' : ''}.part');
     for (final old in target.parent.listSync().whereType<File>()) {
       final name = old.uri.pathSegments.last;
-      if (name.startsWith('${model.id}.gguf.') && name.endsWith('.part') && old.path != part.path) {
+      if (name.startsWith('${model.id}.gguf.') &&
+          (name.endsWith('.part') || name.endsWith('.part.source')) &&
+          !old.path.startsWith(part.path)) {
         old.deleteSync();
       }
     }
@@ -354,14 +361,37 @@ class FileWorkshop implements ResumableWorkshop {
   final File _part;
   final RandomAccessFile _out;
   late final _weights = File('${_part.path}.weights');
+  late final _source = File('${_part.path}.source');
   RandomAccessFile? _in;
   bool _open = true;
 
   @override
   int get resumeOffset => _out.lengthSync();
 
+  /// Kept beside the partial file, since another run may go on with it.
+  @override
+  FileMark? get source {
+    if (!_source.existsSync()) return null;
+    try {
+      final known = jsonDecode(_source.readAsStringSync()) as Map<String, Object?>;
+      return (etag: known['etag'] as String?, size: known['size'] as int?);
+    } on FormatException {
+      return null;
+    }
+  }
+
+  @override
+  set source(FileMark? mark) => mark == null
+      ? _forgetSource()
+      : _source.writeAsStringSync(jsonEncode({'etag': mark.etag, 'size': mark.size}));
+
+  void _forgetSource() {
+    if (_source.existsSync()) _source.deleteSync();
+  }
+
   @override
   Future<void> reset() async {
+    _forgetSource();
     _out.truncateSync(0);
     _out.setPositionSync(0);
   }
@@ -391,6 +421,7 @@ class FileWorkshop implements ResumableWorkshop {
     _out.closeSync();
     _open = false;
     _part.renameSync(target.path);
+    _forgetSource();
   }
 
   /// Leaves nothing behind but the finished file (or the partial file when
@@ -398,7 +429,10 @@ class FileWorkshop implements ResumableWorkshop {
   void close({bool keepPart = false}) {
     if (_open) _out.closeSync();
     _in?.closeSync();
-    if (!keepPart && _part.existsSync()) _part.deleteSync();
+    if (!keepPart) {
+      if (_part.existsSync()) _part.deleteSync();
+      _forgetSource();
+    }
     if (_weights.existsSync()) _weights.deleteSync();
   }
 }

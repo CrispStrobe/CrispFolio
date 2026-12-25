@@ -163,7 +163,8 @@ def epub_to_text(path: str, header: str) -> str:
             parser.feed(z.read(name).decode("utf-8", "replace"))
             text = "".join(parser.parts)
             lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in text.splitlines()]
-            text = "\n".join(x for x in lines if x).strip()
+            # A blank line between paragraphs: only there does the app divide a text.
+            text = "\n\n".join(x for x in lines if x).strip()
             if text:
                 chunks.append(text)
         return "\n\n".join(chunks).rstrip() + "\n"

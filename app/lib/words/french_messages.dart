@@ -120,6 +120,8 @@ const frenchMessages = {
   'a number is missing': 'un nombre manque',
   'it is in the wrong script': 'elle n’est pas dans la bonne écriture',
   'a word of the glossary is missing': 'un mot du glossaire manque',
+  'the original has been changed since': 'l’original a été modifié depuis',
+  'nothing came back, so this is the original': 'rien n’a été renvoyé, voici donc l’original',
   'it seems to mean something else': 'elle semble signifier autre chose',
   'low recognition confidence': 'faible confiance de reconnaissance',
 
@@ -146,6 +148,8 @@ const frenchMessages = {
   'Patrologia Latina (Migne), all volumes': 'Patrologia Latina (Migne), tous les volumes',
   'All 221 volumes of J.-P. Migne’s Patrologia Latina (1844–1864), from public-domain scans, one volume at a time': 'Les 221 volumes de la Patrologia Latina de J.-P. Migne (1844–1864), numérisations du domaine public, volume par volume',
   'Patrologia Graeca (Migne), all volumes': 'Patrologia Graeca (Migne), tous les volumes',
+  'Patrologia Graeca (Migne), single works': 'Patrologia Graeca (Migne), œuvre par œuvre',
+  'Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, cited by the columns of Migne': 'Œuvres des Pères grecs et d’auteurs byzantins tirées de 102 volumes et parties, en grec, citées par les colonnes de Migne',
   'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text': 'Les 161 volumes de la Patrologia Graeca de J.-P. Migne (1857–1866), OCR du domaine public et texte grec CC BY 4.0 de clement315',
   'Further editions': 'Autres éditions',
   'Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae': 'Commentaires sur Aristote, fragments de poètes et de philosophes, Philon, Libanios, chaînes exégétiques',
@@ -286,6 +290,9 @@ const frenchMessages = {
   'The answer from Münster cannot be read': 'La réponse de Münster est illisible',
   'Name a manuscript such as "01", "03" or "P66", and a verse or chapter of the New Testament': 'Indiquez un manuscrit tel que « 01 », « 03 » ou « P66 », ainsi qu’un verset ou un chapitre du Nouveau Testament',
   '"{0}" and "{1}" have no passages in common': '« {0} » et « {1} » n’ont aucun passage en commun',
+  'This version of the app cannot offer texts under {0}':
+      'Cette version de l’application ne peut pas proposer de textes sous {0}',
+  'No folio fits "{0}"': 'Aucun folio ne correspond à « {0} »',
   '"{0}" and "{1}" have nothing in common': '« {0} » et « {1} » n’ont rien en commun',
   'The words of "{0}" are not analysed': 'Les mots de « {0} » ne sont pas analysés',
   'Only {0} of {1} words of "{2}" stand in "{3}"':
