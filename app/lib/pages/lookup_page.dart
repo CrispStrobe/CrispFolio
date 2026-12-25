@@ -5,7 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/entries.dart';
-import '../parts/greek_keys.dart';
+import '../parts/script_keys.dart';
 import '../words/words.dart';
 import '../parts/typed.dart';
 
@@ -126,7 +126,7 @@ class _LookupPageState extends State<LookupPage> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (!_isOnline)
-                      ?GreekKeysButton.unlessForeign(_field, installed.map((p) => p.language)),
+                      ?ScriptKeysButton.forLanguages(_field, installed.map((p) => p.language)),
                     IconButton(
                       tooltip: tr('Look up'),
                       icon: const Icon(Icons.search),

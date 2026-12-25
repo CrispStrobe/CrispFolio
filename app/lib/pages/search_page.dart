@@ -1,7 +1,7 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../parts/greek_keys.dart';
+import '../parts/script_keys.dart';
 import '../parts/hits.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
@@ -125,7 +125,7 @@ class _SearchPageState extends State<SearchPage> {
                       suffixIcon: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          ?GreekKeysButton.unlessForeign(_field, [info.language]),
+                          ?ScriptKeysButton.forLanguages(_field, [info.language]),
                           IconButton(
                             tooltip: tr('Search'),
                             icon: const Icon(Icons.search),

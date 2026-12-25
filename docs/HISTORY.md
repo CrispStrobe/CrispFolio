@@ -335,6 +335,8 @@ Completed plan items and lanes, newest first.
   from Vetera Novis are cited like whole Bibles (`MAT.5.3`), so they are compared, searched and
   found like them. All 35,809 verses of the Vulgate match the Clementina; of the 39,768 Greek ones,
   39,696 are in Nestle 1904, and the others are differences of the editions.
+- **Screen keyboard for more scripts** (`app/lib/parts/script_keys.dart`): Hebrew, Arabic, Persian,
+  Urdu, Ottoman, Syriac and Coptic as well as Greek, with the layouts of crisp-diacritics.
 - **Phrases and the Greek keyboard reviewed**: phrases are counted once, in 0.6 seconds or less for a
   whole Bible, and then only sorted and searched, also by later words. In a comparison the search
   covers all of them, and shows how often the other text has them. Split words (King James, Hebrew)
