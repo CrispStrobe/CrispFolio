@@ -87,6 +87,12 @@ if(PLUGIN_BUNDLED_LIBRARIES)
     COMPONENT Runtime)
 endif()
 
+# The engines for translation and search by meaning, if native/build.sh made them.
+file(GLOB ENGINES "${CMAKE_CURRENT_SOURCE_DIR}/engines/*.dll")
+if(ENGINES)
+  install(FILES ${ENGINES} DESTINATION "${INSTALL_BUNDLE_LIB_DIR}" COMPONENT Runtime)
+endif()
+
 # Copy the native assets provided by the hook/build.dart from all packages.
 set(NATIVE_ASSETS_DIR "${PROJECT_BUILD_DIR}native_assets/windows/")
 install(DIRECTORY "${NATIVE_ASSETS_DIR}"

@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Native engines build and bundling for iOS, Windows, and macOS**: added `WIN32` (`.def` exports,
+  MSVC/MinGW flags, `PREFIX ""`) and Apple `@rpath` install-name support in `native/library.cmake`
+  and `native/crispembed.cmake`; added `ios` (`iphoneos`/`iphonesimulator`) and `windows` targets
+  to `native/build.sh` plus `native/build.bat` (auto-detecting MSVC via `vswhere`); wired optional
+  native engine bundling into `app/windows/CMakeLists.txt` and `Embed Native Engines` build phases
+  in `app/macos/Runner.xcodeproj/project.pbxproj` and `app/ios/Runner.xcodeproj/project.pbxproj`;
+  added iOS library lookup (`nativeLibraryPath`) and multi-platform path tests in `folio_translate`.
 - Fields for searches, quotations and notes run from right to left when Hebrew or Arabic is typed.
 - **Search by meaning finds typed sentences better**: what a query says of its language and kind is
   taken away before it is compared (`withoutStyle`), and typed Hebrew and Arabic loses its vowel
