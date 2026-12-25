@@ -89206,7 +89206,7 @@ A.iK.prototype={
 Lv(){var s,r,q,p=this,o=new A.bM(new A.aA($.aD,t.hf),t.Qr)
 p.c=o
 s=o
-try{r=new v.G.Worker("worker.js?v=1011613")
+try{r=new v.G.Worker("worker.js?v=ad6d203")
 r.onmessage=A.h9(new A.azt(p,r,s))
 r.onerror=A.h9(new A.azu(p,s,r))
 p.b=r}catch(q){p.d=!0
@@ -91486,7 +91486,7 @@ $1(a){return B.a0e},
 $S:913}
 A.CN.prototype={
 L(a){var s,r,q,p,o,n,m,l,k,j,i=null,h=A.L(a).ok,g=new A.auU(h),f=new A.k($.i).u("About CrispFolio",B.f),e=A.ck7(i,i,new A.KC("assets/icon.png",i,i),!1),d=A.J("CrispFolio",i,i,i,i,h.r,i,i),c=t.p
-d=A.cj(A.a([new A.Ep(e,i,56,56,i,!0,i),B.bdo,A.d7(A.bh(A.a([d,A.k3("Version 0.2.0 (1011613)",h.Q,i),A.J(new A.k($.i).u("Read, search and compare classical texts",B.f),i,i,i,i,i,i,i)],c),B.ac,B.m,B.u),1)],c),B.I,B.m,B.u,0,i)
+d=A.cj(A.a([new A.Ep(e,i,56,56,i,!0,i),B.bdo,A.d7(A.bh(A.a([d,A.k3("Version 0.2.0 (ad6d203)",h.Q,i),A.J(new A.k($.i).u("Read, search and compare classical texts",B.f),i,i,i,i,i,i,i)],c),B.ac,B.m,B.u),1)],c),B.I,B.m,B.u,0,i)
 e=new A.k($.i).u("Impressum",B.f)
 s=g.$1("Anbieter / Provider")
 r=g.$1("Christian Str\xf6bele\nNikolausstr. 5\n70190 Stuttgart\nDeutschland / Germany")
