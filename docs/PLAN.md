@@ -156,11 +156,14 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **DID-02 · Logeion / Alpheios**. Check the two-column layout on physical tablets
       with system text enlargement. Run [usage profiles](../README.md#profiling-word-usage)
       on large Greek and Hebrew collections, recording device, peak memory and latency.
-    - **DID-05 · Metre**. Run the [marked and unmarked benchmarks](../README.md#checking-metre)
-      with Dart. Review the unresolved and false-positive cases. Reserve independent
-      lines for blind testing, including synizesis and Greek loans in Latin. The 21 Latin
-      and 17 Greek fixtures in the repository are for regression checks. Evaluate Greek
-      predictions on unseen lines before enabling automatic suggestions.
+    - **DID-05 · Metre**. The reader offers local experimental Ancient Greek hexameter
+      alongside Latin. Saved readings take precedence. The [evaluation guide](HEXAMETER.md)
+      covers 2,059 distinct independently annotated Greek lines and 100 additional Latin
+      fixtures. Verify the provisional results in Dart and run the widget tests. Review
+      Greek synizesis, unmarked Latin hiatus and false positives on length-matched prose.
+      Obtain independently reviewed permissive Latin annotations before reporting an
+      external Latin accuracy estimate. Reserve fresh books for the next evaluation.
+
 
 26. **Medieval primary-source digitisation, incunabula and unedited theology** — see
     [MEDIEVAL_SOURCES.md](MEDIEVAL_SOURCES.md) for the dated licence/data audit,

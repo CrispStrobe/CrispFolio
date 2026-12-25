@@ -164,8 +164,8 @@ class _PassageDetailsState extends State<_PassageDetails> {
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: SelectableText(mark.note, style: theme.textTheme.bodyLarge),
           ),
-        if (!_isRange && from < to && familyOf(info.language) == 'latin')
-          LatinMetre(key: ValueKey((_pack, passage)), pack: _pack, passage: passage),
+        if (!_isRange && from < to && _supportsMetre(info.language))
+          VerseMetre(key: ValueKey((_pack, passage)), pack: _pack, passage: passage),
         if (!_isRange) QuickTranslation(_pack, passage),
         for (final a in annotations) _annotation(context, a),
         Later<List<Json>>(
@@ -570,18 +570,22 @@ class _ManuscriptTranscription extends StatelessWidget {
   }
 }
 
+bool _supportsMetre(String language) => familyOf(language) == 'latin' || _epic(language);
+
+bool _epic(String language) => language.toLowerCase().split('-').first == 'grc';
+
 /// Read a stored annotation first. A suggested pattern is never written back.
-class LatinMetre extends StatefulWidget {
-  const LatinMetre({super.key, required this.pack, required this.passage});
+class VerseMetre extends StatefulWidget {
+  const VerseMetre({super.key, required this.pack, required this.passage});
 
   final Pack pack;
   final int passage;
 
   @override
-  State<LatinMetre> createState() => _LatinMetreState();
+  State<VerseMetre> createState() => _VerseMetreState();
 }
 
-class _LatinMetreState extends State<LatinMetre> {
+class _VerseMetreState extends State<VerseMetre> {
   bool _show = false;
 
   HexameterLineScan? _read() {
@@ -594,6 +598,7 @@ class _LatinMetreState extends State<LatinMetre> {
         return stored;
       }
       if (line.length > 300 || line.contains('\n')) return null;
+      if (_epic(pack.info.language)) return scanGreekHexameter(line, ref: pack.refs[p]);
       return scanLatinHexameter(line, ref: pack.refs[p], language: pack.info.language);
     } on FormatException {
       return null;
@@ -605,13 +610,16 @@ class _LatinMetreState extends State<LatinMetre> {
 
   @override
   Widget build(BuildContext context) {
+    final label = _epic(widget.pack.info.language)
+        ? tr('Experimental Greek hexameter')
+        : tr('Latin hexameter');
     final scan = _show ? _read() : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextButton(
           onPressed: () => setState(() => _show = !_show),
-          child: Text(_show ? tr('Hide scansion') : tr('Latin hexameter')),
+          child: Text(_show ? tr('Hide scansion') : label),
         ),
         if (_show)
           if (scan == null || !scan.resolved)

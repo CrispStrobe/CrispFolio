@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 
-Pack _line(String text) {
+Pack _line(String text, {String language = 'la'}) {
   final info = PackInfo(
     id: 'metre',
     title: 'Sample',
-    language: 'la',
+    language: language,
     licence: Licence.parse('CC0-1.0'),
     attribution: 'test',
     source: 'test',
@@ -21,11 +21,20 @@ Pack _line(String text) {
 }
 
 Widget _reader(Pack pack) {
-  final panel = LatinMetre(pack: pack, passage: 0);
+  final panel = VerseMetre(pack: pack, passage: 0);
   return MaterialApp(home: Scaffold(body: panel));
 }
 
 void main() {
+  testWidgets('epic Greek suggestions stay local', (tester) async {
+    final pack = _line('μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος', language: 'grc');
+    await tester.pumpWidget(_reader(pack));
+    await tester.tap(find.text('Experimental Greek hexameter'));
+    await tester.pump();
+    expect(find.text('Suggested scansion'), findsOneWidget);
+    expect(scansionOf(pack, 0), isNull);
+  });
+
   testWidgets('a stored reading takes precedence and can be hidden', (tester) async {
     final pack = _line('Arma virumque canō, Trōiae quī prīmus ab ōrīs');
     final manual = parseManualHexameter(

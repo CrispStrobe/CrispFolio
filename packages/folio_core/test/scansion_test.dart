@@ -99,7 +99,7 @@ void main() {
         throwsFormatException,
       );
 
-      // Greek must be refused until separately evaluated (DID-05).
+      // The Latin entry point still rejects Greek.
       expect(
         () =>
             scanLatinHexameter('μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος', ref: 'Il.1.1', language: 'grc'),

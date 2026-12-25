@@ -288,7 +288,8 @@ reading order. A match suggests a passage to check and does not establish borrow
   For manuscript TEI, use the `tei-ms` export to retain facsimile references and page
   and column breaks. See [medieval acquisition](docs/MEDIEVAL_ACQUISITION.md) for
   witness inventories and permissions. A catalogue record alone grants no scan rights.
-- Open a single Latin verse and choose **Latin hexameter**. A stored scan takes
+- Open a single verse and choose **Latin hexameter** or **Experimental Greek
+  hexameter** (Ancient Greek, `grc`). A stored scan takes
   precedence. Otherwise the reader tries a local suggestion without saving it.
   The panel shows quantities, any recorded caesura and elisions. A possible pattern
   cannot establish that the text is verse.
@@ -371,7 +372,12 @@ To evaluate Greek predictions separately, pass a JSON file to the same command.
 Map reference IDs such as `Il.1.1`, `Od.1.2` and `Hymn.4.1` to five letters each
 (`D` for dactyl, `S` for spondee). The report lists coverage, errors per foot,
 incorrect references and accuracy on submitted lines. No submissions means null
-accuracy. The reader keeps automatic Greek scansion disabled. See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer),
+accuracy. To run the automatic scanners on 100 additional unmarked Latin verses
+and four Homeric books with independent annotations, follow the
+[hexameter evaluation guide](docs/HEXAMETER.md). It documents licensing, data
+preparation, provisional results and limitations.
+
+See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer),
 the [Dickinson metre handout](https://dcc.dickinson.edu/sites/default/files/The%20Dactylic%20Hexameter-%20Greek_0.pdf)
 and [Homer reading notes](https://jeffapierson.com/journal_tools/languages/78-classical-greek/21-readings.html).
 

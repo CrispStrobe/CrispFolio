@@ -520,6 +520,7 @@ const german = {
   'Most distinctive after': 'Am auffälligsten danach',
   'Suggested analyses for this form': 'Vorgeschlagene Analysen dieser Form',
   'Hide scansion': 'Skansion ausblenden',
+  'Experimental Greek hexameter': 'Griechischer Hexameter (experimentell)',
   'Latin hexameter': 'Lateinischer Hexameter',
   'No reliable scansion for this line': 'Keine verlässliche Skansion für diesen Vers',
   'Manual scansion': 'Manuelle Skansion',

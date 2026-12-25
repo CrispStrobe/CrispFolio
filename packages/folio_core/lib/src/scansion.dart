@@ -4,6 +4,8 @@ import 'dart:typed_data';
 import 'pack.dart';
 import 'unicode.dart';
 
+part 'greek_scansion.dart';
+
 /// Annotation type for non-destructive metrical scansion layers (`DID-05`).
 const scansionAnnotationType = 'scansion';
 
@@ -376,14 +378,12 @@ class _RawSyllable {
 ///
 /// Respects explicit macrons (`ā ē ī ō ū`), diphthongs (`ae oe au eu`),
 /// length by position (with *muta cum liquida* left flexible), and vowel /
-/// `-m` elision before initial vowels or `h-`. Refuses Greek input explicitly
-/// (`DID-05`: Greek must be evaluated separately before automatic suggestions).
+/// `-m` elision before initial vowels or `h-`. Refuses Greek input explicitly.
+/// Use [scanGreekHexameter] for epic Greek.
 HexameterLineScan scanLatinHexameter(String line, {String ref = '', String language = 'la'}) {
   final code = language.toLowerCase().split('-').first;
   if ((code != 'la' && code != 'lat') || _greekScriptRe.hasMatch(line)) {
-    throw FormatException(
-      'Automatic scansion is Latin-only (DID-05); evaluate Greek separately before enabling automatic suggestions',
-    );
+    throw const FormatException('scanLatinHexameter expects Latin input');
   }
 
   final words = [for (final m in _wordSplitRe.allMatches(compose(line))) m[0]!];
