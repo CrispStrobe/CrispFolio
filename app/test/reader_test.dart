@@ -131,6 +131,9 @@ void main() {
     await tester.pumpAndSettle();
     // Only this text, the other edition, suggested core Bibles, machine translation, and more.
     expect(find.byType(PopupMenuItem<String>), findsAtLeastNWidgets(4));
+    // A Gospel is not in the Hebrew Bible or the Septuagint.
+    expect(find.textContaining('Novum Testamentum Graece ('), findsOneWidget);
+    expect(find.textContaining('Biblia Hebraica'), findsNothing);
     await tester.tap(
       find.byWidgetPredicate((w) => w is PopupMenuItem<String> && w.value == 'vulgate'),
     );

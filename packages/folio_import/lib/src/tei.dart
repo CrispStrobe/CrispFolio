@@ -523,7 +523,26 @@ class _TeiWalker {
         a.localName: a.value,
   };
 
-  static String _plain(XmlElement e) => e.innerText.replaceAll(RegExp(r'\s+'), ' ').trim();
+  /// The words of [e] in one line. Lines and paragraphs end words, unless the
+  /// source says that a word goes on.
+  static String _plain(XmlElement e) {
+    final out = StringBuffer();
+    void read(XmlNode node) {
+      if (node is XmlText || node is XmlCDATA) {
+        out.write(node.value);
+      } else if (node is XmlElement) {
+        final apart = _breaks.contains(node.localName)
+            ? node.getAttribute('break') != 'no'
+            : _units.contains(node.localName);
+        if (apart) out.write(' ');
+        node.children.forEach(read);
+        if (apart) out.write(' ');
+      }
+    }
+
+    e.children.forEach(read);
+    return out.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
+  }
 
   void _mark(String type, int start, Map<String, String> data) =>
       _marks.add((start: start, end: _text.length, type: type, data: data));

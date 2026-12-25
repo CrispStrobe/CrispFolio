@@ -506,6 +506,12 @@ if it is on our list; anything else is reported, and the text is for the user's 
 - The files of Vetera Novis count what is beside a division, so question 2 of the Summa is `20`
   there. `importVeteraNovis` takes the numbers from the headings, and divides the text by
   paragraphs (`2.3.1`) or at marks for sections and verses (`17a`, `1.2`).
+- In the base format of the Deutsches Textarchiv the number of a division says how deep it is, not
+  which it is. `importPaged` cites by pages, as readers of Fichte or Hegel do: `91.2` is the second
+  paragraph that begins on page 91. Some volumes end each paragraph with its page. They are the ones
+  that mark the hyphens of divided words, and there a paragraph goes on if it lacks a stop.
+- A single book of the Bible has its code in the places (`MAT.5.3`), so it stands beside whole
+  Bibles. The generator of a collection gives the code.
 - Lines of ALTO and PAGE files are counted through a column of the page, not through a region.
 
 ## Machine translation

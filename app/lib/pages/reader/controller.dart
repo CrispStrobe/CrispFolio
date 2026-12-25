@@ -7,6 +7,7 @@ import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue;
 import '../../data/reading_view.dart';
 import '../../data/shelf.dart';
 import '../../parts/details.dart';
+import '../../words/words.dart';
 
 /// Outcome of attempting to show another text beside the current one.
 sealed class BesideOutcome {
@@ -185,11 +186,20 @@ class ReaderController extends ChangeNotifier {
     return [...all.where(made), ...all.where((p) => !made(p))];
   }
 
-  /// Core Bible source editions from the catalogue that are not installed yet,
-  /// offered directly in the Bible compare menu.
+  /// The original texts and the great versions of the Bible that are not
+  /// installed yet, for the menu of texts to compare with. Only those that have
+  /// what is read: the Hebrew Bible has no Gospels.
   List<CatalogueEntry> get suggestedBibles {
     if (info.references != 'bible') return const [];
-    const core = ['gnt', 'wlc', 'lxx-swete', 'vulgata', 'luther', 'kjv'];
+    final (old, young) = _testaments;
+    final core = [
+      if (young) ...['sblgnt', 'nestle1904'],
+      if (old) ...['wlc', 'lxx-swete'],
+      'vulgata',
+      if (appLanguage == 'de') 'luther',
+      if (appLanguage == 'fr') 'segond',
+      'kjv',
+    ];
     return [
       for (final id in core)
         for (final e in catalogue)
@@ -198,6 +208,12 @@ class ReaderController extends ChangeNotifier {
               (!shelf.forStore || e.info().licence.storeSafe))
             e,
     ];
+  }
+
+  /// Whether the text has books of the Old and of the New Testament.
+  (bool, bool) get _testaments {
+    final books = {for (var i = 0; i < _pack.passageCount; i++) _pack.refs[i].split('.').first};
+    return (!books.every(inNewTestament), books.any(inNewTestament));
   }
 
   /// Words of the other text that correspond to the currently selected word.

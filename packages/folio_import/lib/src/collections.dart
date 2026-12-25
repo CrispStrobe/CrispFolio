@@ -17,6 +17,7 @@ import 'migne_greek.dart';
 import 'ocr.dart';
 import 'report.dart';
 import 'scta.dart';
+import 'paged_tei.dart';
 import 'sefaria.dart';
 import 'tei.dart';
 import 'treebanks.dart';
@@ -220,7 +221,7 @@ Uri _catalog(String place) => Uri.parse(
 );
 
 Future<ImportResult> _idealismEdition(PackInfo info, Work work, Loader fetch) async =>
-    importTei(await fetch(_catalog(work.place)), info, cited: true);
+    importPaged(await fetch(_catalog(work.place)), info);
 
 Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async =>
     importGreekEdition(await fetch(_catalog(work.place)), info);
@@ -427,7 +428,7 @@ final List<Collection> collections = [
   Collection(
     id: 'patrologia-latina',
     title: 'Patrologia Latina, corrected selections',
-    about: 'Machine-corrected selections from Migne’s Patrologia Latina, 1,278 works',
+    about: 'Machine-corrected selections from Migne’s Patrologia Latina',
     licence: 'CC-BY-SA-4.0',
     credit: _opened,
     source: 'https://github.com/OpenGreekAndLatin/patrologia_latina-dev',
@@ -822,6 +823,7 @@ final List<Collection> collections = [
     notes: const [
       'Public-domain texts; transcription, markup and TEI by Giuliano Infantino under CC BY 4.0.',
       'TEI in the DTA base format (DTABf), mirrored from the ten edition sites.',
+      'Cited by the pages of the printed edition: 91.2 is the second paragraph that begins on page 91.',
       'Only the TEI volumes are mirrored; the site’s analysis tools are not included.',
     ],
     build: _idealismEdition,
@@ -845,7 +847,7 @@ final List<Collection> collections = [
   Collection(
     id: 'ben-yehuda',
     title: 'Project Ben-Yehuda: unpointed Hebrew',
-    about: '715 public-domain Hebrew works from Project Ben-Yehuda, unpointed and without niqqud',
+    about: 'Public-domain Hebrew works from Project Ben-Yehuda, unpointed and without niqqud',
     licence: 'LicenseRef-Public-Domain',
     credit: 'Project Ben-Yehuda volunteers, https://benyehuda.org',
     source: 'https://github.com/projectbenyehuda/public_domain_dump',
