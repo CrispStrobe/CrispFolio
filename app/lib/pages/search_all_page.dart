@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/routes.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/greek_keys.dart';
 import '../parts/hits.dart';
 import '../theme.dart';
 import '../words/words.dart';
@@ -111,10 +112,16 @@ class _SearchAllPageState extends State<SearchAllPage> {
               labelText: tr('Search in all your texts'),
               errorText: _error,
               errorMaxLines: 3,
-              suffixIcon: IconButton(
-                tooltip: tr('Search'),
-                icon: const Icon(Icons.search),
-                onPressed: _run,
+              suffixIcon: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  GreekKeysButton(controller: _field),
+                  IconButton(
+                    tooltip: tr('Search'),
+                    icon: const Icon(Icons.search),
+                    onPressed: _run,
+                  ),
+                ],
               ),
             ),
           ),

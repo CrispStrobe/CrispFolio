@@ -6,6 +6,7 @@ import '../parts/hits.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'phrases_page.dart';
 import 'search_page.dart';
 
 /// Counts the words of a text, or what stands near the matches of [hits].
@@ -90,7 +91,18 @@ class _StatisticsPageState extends State<StatisticsPage> {
     ];
     final matches = hits?.fold<int>(0, (n, h) => n + h.spans.length);
     return Scaffold(
-      appBar: AppBar(title: Text(widget.query ?? info.shownTitle, overflow: TextOverflow.ellipsis)),
+      appBar: AppBar(
+        title: Text(widget.query ?? info.shownTitle, overflow: TextOverflow.ellipsis),
+        actions: [
+          IconButton(
+            tooltip: tr('Phrases'),
+            icon: const Icon(Icons.repeat),
+            onPressed: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => PhrasesPage(pack: _pack))),
+          ),
+        ],
+      ),
       bottomNavigationBar: const StatusBar(),
       body: Align(
         alignment: Alignment.topCenter,

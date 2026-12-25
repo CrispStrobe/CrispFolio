@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **The Plato Reader corpus and parity features**: mirrored 36 Burnet Greek works (CC0),
+  36 public-domain Loeb English translations (Perseus TEI, CC BY-SA 4.0) and Jowett's
+  edition for 12 works, 84 variants at 13.1 MB, with row-level Stephanus section citations
+  and printed speaker labels; catalog at HF commit `60ca162`. Added a recurrent phrase
+  index (2–5 words, distinctiveness scoring, filters, sort, compare with another text) and
+  an on-screen Greek keyboard with Beta Code input. Greek works are store-safe; translated
+  rows are download-only.
 - **Catalog layout, unvocalized Greek and Hebrew, and hadiths**: merged `origin/main` and open
   PR #11 (Migne Greek works, Augustine/Ambrose/Jerome/Bede, citations/ witnesses/ manuscript
   review) with the medieval-sources lane; brought in the unmerged `FD-7` measurement commit.

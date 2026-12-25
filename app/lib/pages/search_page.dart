@@ -1,11 +1,13 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../parts/greek_keys.dart';
 import '../parts/hits.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'names_page.dart';
+import 'phrases_page.dart';
 import 'statistics_page.dart';
 import '../parts/typed.dart';
 
@@ -109,10 +111,17 @@ class _SearchPageState extends State<SearchPage> {
                       labelText: tr('Search'),
                       errorText: _error,
                       errorMaxLines: 3,
-                      suffixIcon: IconButton(
-                        tooltip: tr('Search'),
-                        icon: const Icon(Icons.search),
-                        onPressed: _run,
+                      suffixIcon: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (const {'grc', 'el'}.contains(info.language.split('-').first))
+                            GreekKeysButton(controller: _field),
+                          IconButton(
+                            tooltip: tr('Search'),
+                            icon: const Icon(Icons.search),
+                            onPressed: _run,
+                          ),
+                        ],
                       ),
                     ),
                   ),
@@ -239,6 +248,15 @@ class _Help extends StatelessWidget {
           onTap: () =>
               Navigator.of(context)
                   .push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: pack))),
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.repeat),
+          title: Text(tr('Recurrent phrases')),
+          subtitle: Text(tr('Frequent word sequences, ranked by distinctiveness.')),
+          onTap: () =>
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => PhrasesPage(pack: pack))),
         ),
         if (layers.contains(nameLayer))
           ListTile(

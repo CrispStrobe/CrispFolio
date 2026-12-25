@@ -28,6 +28,7 @@ export 'src/manuscripts.dart';
 export 'src/migne.dart' show importMigne;
 export 'src/migne_greek.dart';
 export 'src/ocr.dart' hide brokenWords;
+export 'src/plato.dart';
 export 'src/report.dart';
 export 'src/scta.dart';
 export 'src/sefaria.dart';

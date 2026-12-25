@@ -29,6 +29,7 @@ import 'patrologia_latina.g.dart' deferred as patrologia_latina;
 import 'patrologia_latina_migne.g.dart' deferred as patrologia_latina_migne;
 import 'perseus_greek.g.dart' deferred as perseus_greek;
 import 'perseus_latin.g.dart' deferred as perseus_latin;
+import 'plato.g.dart' deferred as plato;
 import 'public_domain.g.dart' deferred as public_domain;
 import 'scta.g.dart' deferred as scta;
 import 'sefaria.g.dart' deferred as sefaria;
@@ -41,6 +42,9 @@ import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
   switch (collection) {
+    case 'plato':
+      await plato.loadLibrary();
+      return plato.rows;
     case 'perseus-greek':
       await perseus_greek.loadLibrary();
       return perseus_greek.rows;

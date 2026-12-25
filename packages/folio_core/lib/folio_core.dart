@@ -21,6 +21,7 @@ export 'src/numbering.dart';
 export 'src/pack.dart';
 export 'src/query.dart';
 export 'src/parallels.dart';
+export 'src/phrases.dart';
 export 'src/quote.dart';
 export 'src/refs.dart';
 export 'src/same_words.dart';

@@ -610,4 +610,24 @@ const german = {
   'Source code': 'Quelltext',
   'Software and font licences': 'Lizenzen von Software und Schriften',
   'Nothing on this device opens {0}': 'Nichts auf diesem Gerät öffnet {0}',
+
+  // Phrases and Greek input
+  'Phrases': 'Wortfolgen',
+  'Recurrent phrases': 'Wiederkehrende Wortfolgen',
+  'Frequent word sequences, ranked by distinctiveness.':
+      'Häufige Wortfolgen, nach Auffälligkeit geordnet.',
+  'Find a phrase': 'Wortfolge suchen',
+  'Length': 'Länge',
+  'All lengths': 'Alle Längen',
+  'Minimum count': 'Mindestanzahl',
+  'Sort by': 'Sortieren nach',
+  'Distinctiveness': 'Auffälligkeit',
+  'Frequency': 'Häufigkeit',
+  'Alphabetical': 'Alphabetisch',
+  'No recurring phrase found.': 'Keine wiederkehrende Wortfolge gefunden.',
+  'Greek keyboard': 'Griechische Tastatur',
+  'Beta Code': 'Beta-Code',
+  'Insert': 'Einfügen',
+  'Beta Code to Greek': 'Beta-Code zu Griechisch',
+  'Delete': 'Löschen',
 };
