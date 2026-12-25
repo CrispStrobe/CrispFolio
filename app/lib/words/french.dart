@@ -143,6 +143,8 @@ const french = {
   'Type mar7aba or marhaba for مرحبا': 'Tapez mar7aba ou marhaba pour مرحبا',
   'Case endings': 'Désinences casuelles',
   'Points and accents as in {0}, {1}': 'Voyelles et accents comme dans {0}, {1}',
+  'You chose this reading': 'Vous avez choisi cette lecture',
+  'Choose this reading': 'Choisir cette lecture',
   'by the model': 'selon le modèle',
   'This word was never seen with points or accents':
       'Ce mot n’a jamais été rencontré avec voyelles ou accents',

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'marks.dart';
 import 'pack.dart';
 import 'unicode.dart';
@@ -20,6 +22,7 @@ class AddedMarks {
     this.ref,
     this.others = const [],
     this.byModel = false,
+    this.chosen = false,
   });
 
   /// How likely the reading is that a program chose, from 0 to 1. Null if the
@@ -37,7 +40,10 @@ class AddedMarks {
   /// are then from the texts.
   final bool byModel;
 
-  bool get unknown => share == null && edition == null;
+  /// Whether a reader chose the reading among those that a program named.
+  final bool chosen;
+
+  bool get unknown => share == null && edition == null && !chosen;
   bool get doubtful => share != null && share! < sureShare;
 
   /// What [pack] says of the word [token], or null if nothing was added to it.
@@ -53,9 +59,9 @@ class AddedMarks {
       final space = value.indexOf(' ');
       return AddedMarks._(edition: value.substring(1, space), ref: value.substring(space + 1));
     }
-    final byModel = value.startsWith('*');
-    final [shareText, ...rawOthers] = (byModel ? value.substring(1) : value).split(' ');
-    var share = int.parse(shareText) / 100;
+    final byModel = value.startsWith('*'), chosen = value.startsWith('!');
+    final [shareText, ...rawOthers] = (byModel || chosen ? value.substring(1) : value).split(' ');
+    var share = chosen ? 1.0 : int.parse(shareText) / 100;
     var others = <(String, double)>[
       for (final o in rawOthers)
         if (o.lastIndexOf(':') case final at)
@@ -65,13 +71,18 @@ class AddedMarks {
       final primary = shownWord(pack, token, marks: true, caseEndings: true);
       final merged = readingsWithoutArabicCaseEndings(
         [Reading(primary, share), for (final (text, s) in others) Reading(text, s)],
-        byModel: byModel,
+        byModel: byModel || chosen,
         keepPrimaryFirst: true,
       );
       share = merged.first.share;
       others = [for (final r in merged.skip(1)) (r.text, r.share)];
     }
-    return AddedMarks._(byModel: byModel, share: share, others: others);
+    return AddedMarks._(
+      byModel: byModel,
+      share: chosen ? null : share,
+      others: others,
+      chosen: chosen,
+    );
   }
 
   static String _percent(double share) => '${(share * 100).round()}';
@@ -319,6 +330,61 @@ bool _lacksMarks(Pack pack) {
     }
   }
   return (marked: marked, marks: marks);
+}
+
+/// [pack] with [reading] for the word that [token] belongs to, which is one of
+/// the [AddedMarks.others] there, with or without its case ending. What was
+/// shown before becomes one of these.
+///
+/// The word can have several tokens: some texts have "and" as one of its own.
+Uint8List withReading(Pack pack, int token, String reading) {
+  final value = pack.layer(marksLayer)?.value(token) ?? '';
+  final before = AddedMarks.of(pack, token);
+  final others = [...?before?.others];
+  var chosen = others.indexWhere((o) => o.$1 == reading);
+  if (chosen < 0 && hasCaseEndings(pack.info.language)) {
+    chosen = others.indexWhere((o) => withoutArabicCaseEndings(o.$1) == reading);
+  }
+  if (before == null || chosen < 0) {
+    throw ArgumentError('${pack.layer('text')!.value(token)} has no reading $reading');
+  }
+  final words = pack.layer('text')!, after = pack.layer('after')!;
+  final letters = _letters(others.removeAt(chosen).$1);
+  String bare(List<String> letters) =>
+      [for (final l in letters) String.fromCharCode(l.runes.first)].join();
+  List<String> of(int t) => _letters(words.value(t));
+  // The tokens with the same origin that nothing separates.
+  final passage = pack.passageOf(token), origins = pack.layer(marksLayer)!;
+  var from = token, to = token + 1;
+  while (from > pack.start(passage) &&
+      after.value(from - 1).isEmpty &&
+      origins.value(from - 1) == value) {
+    from--;
+  }
+  while (to < pack.end(passage) && after.value(to - 1).isEmpty && origins.value(to) == value) {
+    to++;
+  }
+  final whole = [for (var t = from; t < to; t++) ...of(t)];
+  if (bare(whole) != bare(letters)) throw StateError('Marks changed the letters');
+  final shown = [for (var t = from; t < to; t++) shownWord(pack, t)].join();
+  final named = [
+    // A model's share does not compare with those of the texts.
+    '$shown:${before.byModel || before.chosen ? 0 : AddedMarks._percent(before.share!)}',
+    for (final (text, share) in others) '$text:${AddedMarks._percent(share)}',
+  ];
+  final marked = [for (var t = 0; t < pack.tokenCount; t++) pack.layer(markedLayer)!.value(t)];
+  final marks = [for (var t = 0; t < pack.tokenCount; t++) origins.value(t)];
+  var at = 0;
+  for (var t = from; t < to; t++) {
+    final next = at + of(t).length, word = letters.sublist(at, next).join();
+    marked[t] = word == words.value(t) ? '' : word;
+    marks[t] = '!0 ${named.join(' ')}';
+    at = next;
+  }
+  final out = PackBuilder.from(pack)
+    ..layer(markedLayer, marked)
+    ..layer(marksLayer, marks);
+  return out.build();
 }
 
 /// The letters of [text], each with its marks.

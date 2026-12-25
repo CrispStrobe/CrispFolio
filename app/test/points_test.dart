@@ -241,6 +241,19 @@ void main() {
     expect(find.text(compose('كَتَّابٌ')), findsOneWidget);
     expect(find.text('by the model'), findsOneWidget);
 
+    // Another reading is a tap away, and so is the way back.
+    await tester.tap(find.text(compose('كَتَّابٌ')));
+    await tester.pumpAndSettle();
+    expect(find.text('You chose this reading'), findsOneWidget);
+    expect(_shown(tester), [compose('كَتَّابٌ')]);
+    expect(_styled(tester, find.byType(PassageText).first, grey.onSurfaceVariant), isEmpty);
+    expect(AddedMarks.of(await shelf.open('ar-doubt'), 0)!.chosen, isTrue);
+    await tester.tap(find.text(compose('كِتَابٌ')));
+    await tester.pumpAndSettle();
+    expect(_shown(tester), [compose('كِتَابٌ')]);
+    await shelf.add(b.build());
+    await tester.pumpAndSettle();
+
     // Hide case endings: كِتَابٌ (55 %) + كِتَابٍ (40 %) merge to 95 %, no longer doubtful.
     await tester.tap(find.byTooltip('Options'));
     await tester.pumpAndSettle();

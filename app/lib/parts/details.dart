@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/arabic_letters.dart' show isArabic;
 import '../data/mark.dart';
+import '../data/notices.dart' show NoticeKind;
 import '../data/shelf.dart';
 import '../pages/lookup_page.dart';
 import '../pages/meaning_page.dart';
@@ -76,6 +77,12 @@ class _DetailViewState extends State<DetailView> {
       : setState(() => _detail = Detail.word(_detail.pack, token));
 
   @override
+  void didUpdateWidget(DetailView old) {
+    super.didUpdateWidget(old);
+    if (!identical(old.detail, widget.detail)) _detail = widget.detail;
+  }
+
+  @override
   Widget build(BuildContext context) => ListView(
     key: ValueKey((_detail.passage, _detail.token)),
     controller: widget.controller,
@@ -84,7 +91,13 @@ class _DetailViewState extends State<DetailView> {
       if (_detail.token == null)
         _PassageDetails(_detail, onWord: _word)
       else
-        _WordDetails(_detail, onSearch: widget.onSearch, onWord: _word),
+        _WordDetails(
+          _detail,
+          key: ObjectKey(_detail.pack),
+          onSearch: widget.onSearch,
+          onWord: _word,
+          onChanged: (pack) => setState(() => _detail = Detail.word(pack, _detail.token!)),
+        ),
     ],
   );
 }

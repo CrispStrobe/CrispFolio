@@ -556,6 +556,50 @@ void main() {
       expect(merged[1].share, closeTo(0.40, 1e-9));
     });
 
+    test('a reader chooses another reading, also of a word with several tokens', () {
+      final b =
+          PackBuilder(
+              PackInfo(
+                id: 'ar-c',
+                title: 'Arabic',
+                language: 'ar',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'x',
+                source: 'none',
+              ),
+            )
+            ..passage('1')
+            ..token('و', after: '')
+            ..token('كتب', after: ' ')
+            ..token('كتب');
+      const origin = '55 وَكُتُبٌ:40 وَكَتَّبَ:0';
+      b
+        ..layer(markedLayer, ['وَ', 'كَتَبَ', 'كَتَبَ'])
+        ..layer(marksLayer, [origin, origin, '95']);
+      final pack = Pack.open(b.build());
+      final chosen = Pack.open(withReading(pack, 1, 'وَكُتُبٌ'));
+      expect(markedText(chosen, 0, 3), 'وَكُتُبٌ كَتَبَ ');
+      for (final t in [0, 1]) {
+        final marks = AddedMarks.of(chosen, t)!;
+        expect(
+          (marks.chosen, marks.doubtful, marks.unknown, marks.share),
+          (true, false, false, null),
+        );
+        expect(marks.others, [('وَكَتَبَ', 0.55), ('وَكَتَّبَ', 0.0)]);
+      }
+      expect(AddedMarks.of(chosen, 2)!.share, 0.95);
+      expect(chosen.text(0, 3), pack.text(0, 3), reason: 'the text itself stays');
+      // And back again.
+      final back = Pack.open(withReading(chosen, 0, 'وَكَتَبَ'));
+      expect(markedText(back, 0, 3), markedText(pack, 0, 3));
+      expect(AddedMarks.of(back, 0)!.others, contains(('وَكُتُبٌ', 0.0)));
+      // As it is shown without case endings.
+      final short = Pack.open(withReading(pack, 1, 'وَكُتُب'));
+      expect(markedText(short, 0, 2), 'وَكُتُبٌ ');
+      expect(() => withReading(pack, 1, 'وَكِتَابٌ'), throwsArgumentError);
+      expect(() => withReading(pack, 2, 'كُتُبٌ'), throwsArgumentError);
+    });
+
     test('AddedMarks.of merges case-ending alternatives and clears doubt when surer', () {
       final b =
           PackBuilder(
