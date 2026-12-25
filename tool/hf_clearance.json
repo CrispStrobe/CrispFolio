@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "CrispFolio medieval and related source clearance registry",
-    "checked": "2026-12-24",
+    "checked": "2026-12-25",
     "scope": "Per-item publication-date and copyright audit for texts proposed for CrispFolio / Hugging Face aggregation.",
     "policy": {
       "cleared": "Worldwide-compatible public-domain status (US pre-1931 or earlier; EU/UK life+70 or anonymous/corporate 70 years from publication expired) AND source download terms permit redistribution (PG License retained verbatim for PG e-texts; BKV source statement respected; archive.org scans used only where underlying edition is PD).",
@@ -2140,6 +2140,53 @@
       "notes": "Excluded from the worldwide-public-domain HF repo. Keep as separate downloadable NC-SA collection or separate repo after per-work audit; never bundle in app binaries.",
       "mirror_path": null,
       "mirror_reason": "Not public domain; NC-SA licence requires separate channel and per-work audit."
+    },
+    {
+      "id": "cusanus-opera-1514",
+      "status": "cleared",
+      "mirror": true,
+      "author": "Nicholas of Cusa (Nicolaus Cusanus)",
+      "attribution": "authentic",
+      "title": "Haec accurata recognitio trium voluminum operum clarissimi P. Nicolai Cusae Cardinalis (Opera, Paris 1514)",
+      "language": "la",
+      "works": [
+        "Opera omnia (Paris 1514)"
+      ],
+      "edition": {
+        "translator": null,
+        "translator_dates": "",
+        "editor": "Jacques Lefèvre d'Étaples (Jacobus Faber Stapulensis)",
+        "editor_dates": "c. 1455-1536",
+        "publisher": "Josse Badius Ascensius (in aedibus Ascensianis)",
+        "place": "Paris",
+        "year": "1514",
+        "edition": "First collected edition, 3 volumes in 2 (Badius Ascensius)"
+      },
+      "source": {
+        "kind": "archive.org",
+        "id": "McGillLibrary-rbsc_heac_accvrata-recognito_folioBX890N4851514_v1-3-21741",
+        "page_url": "https://archive.org/details/McGillLibrary-rbsc_heac_accvrata-recognito_folioBX890N4851514_v1-3-21741",
+        "download_url": "https://archive.org/download/McGillLibrary-rbsc_heac_accvrata-recognito_folioBX890N4851514_v1-3-21741/rbsc_heac_accvrata-recognito_folioBX890N4851514_v1-3_djvu.txt",
+        "sha256": "0a5e1cedc8dc31e2060ac15556ff001bff5c452c5b7d578c04a1983994d5c7bd",
+        "bytes": 2318655
+      },
+      "rights": {
+        "us_public_domain": true,
+        "eu_uk_public_domain": true,
+        "license": "Public domain (worldwide)",
+        "basis": "Author Nicholas of Cusa died 1464; editor Jacques Lefèvre d’Étaples died c. 1536; printer Josse Badius Ascensius died 1535. Published Paris 1514. US: pre-1931, public domain. EU/UK: life+70 for author/editor long expired. Raw OCR from the McGill University Library scan.",
+        "checked": "2026-12-25",
+        "evidence": [
+          "https://archive.org/details/McGillLibrary-rbsc_heac_accvrata-recognito_folioBX890N4851514_v1-3-21741",
+          "https://archive.org/metadata/McGillLibrary-rbsc_heac_accvrata-recognito_folioBX890N4851514_v1-3-21741",
+          "https://catalog.hathitrust.org/Record/102974470",
+          "https://archive.org/details/ARes38417"
+        ]
+      },
+      "quality": "ocr (noisy microfilm/rare-book scan; 630 scans, 3 volumes in 2)",
+      "notes": "Complete McGill copy (the Seville copy is missing a title page). OCR is noisy; the edition contains De docta ignorantia, Apologia, De coniecturis, De filiatione Dei, De genesi, Idiota, De visione Dei, De pace fidei, Cribratio Alchoran, De ludo globi, Compendium, Dialogus de possest, De beryllo, De dato patris luminum, De quaerendo Deum, De venatione sapientiae, De apice theoriae, mathematical works and De concordantia catholica. Not proofread.",
+      "mirror_path": "sources/cusanus/la/opera-paris-1514.txt",
+      "mirror_reason": ""
     }
   ]
 }

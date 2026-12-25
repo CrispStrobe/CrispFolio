@@ -606,8 +606,8 @@ final List<Collection> collections = [
     id: 'public-domain',
     title: 'Public-domain theology and classics',
     about:
-        'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict '
-        'and Jacobus de Voragine in audited public-domain editions',
+        'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, '
+        'Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Audited public-domain editions: Archive.org scans, Bibliothek der Kirchenväter and '
@@ -618,6 +618,8 @@ final List<Collection> collections = [
           'underlying translations and editions are public domain.',
       'BKV texts are converted from the BKV EPUB; BKV asks users to cite the source.',
       'OCR transcriptions and older translations: quality varies and the text is not proofread.',
+      'The Paris 1514 Opera of Nicholas of Cusa is a noisy OCR of the 3-volume folio edition; '
+          'its contents index lists De docta ignorantia, De coniecturis, De visione Dei and other works.',
     ],
     build: (info, work, fetch) async => importOcr(
       await fetch(

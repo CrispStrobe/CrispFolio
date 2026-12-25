@@ -26,8 +26,10 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    line of the scans.
 12. **Variants**: the transcriptions of single manuscripts from Münster beside the text. Their
     readings are shown already (`folio manuscripts`), for the books that Münster has them for.
-15. **More authors**: Cusanus, Baumgarten and Drey. Needs open transcriptions;
-   for Baumgarten and Drey we have found only scans. The `scta` collection now
+15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
+   in `public-domain` and `cstr/crispfolio-sources` (noisy Archive.org OCR of the complete
+   McGill copy); further Cusanus editions and Baumgarten and Drey need open transcriptions,
+   and for Baumgarten and Drey we have found only scans. The `scta` collection now
    offers 213 works marked download:true by the LombardPress Reader (Summa
    Halensis held back pending its CC BY-NC-ND 3.0 notice). The `bonaventure`
    and `public-domain` collections use the audited files in
