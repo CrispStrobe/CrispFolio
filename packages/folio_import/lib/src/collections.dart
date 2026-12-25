@@ -306,6 +306,15 @@ const _papyri = 'papyri/idp.data/1697e2b850fbe1d5abf9a27efc38c1ef70d31348';
 
 /// A file of our own mirror, at a fixed commit: its folders have been rearranged since, and texts that
 /// were already offered must stay where they are.
+const _correctedNote =
+    'Printed text read by a program (OCR). Then a program corrected many of the misread words by '
+    'other Latin texts; others remain, above all in names, numbers and Greek. No person has '
+    'proofread it.';
+
+/// Finished packs of scans whose misread words `folio_tools/tool/corrected.dart` corrected.
+const _correctedPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a563c57e87a807e9791695bea9a597e97164c977/packs';
+
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
   'ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/$place',
@@ -963,6 +972,7 @@ final List<Collection> collections = [
       'French volume 4 is not digitised; titles in the mixed French volumes are attributed per treatise.',
       'The Sentences commentary comes from SCTA under CC BY-NC-SA 4.0 and is omitted in store builds.',
     ],
+    packs: (at: _correctedPacks, notes: const [_correctedNote]),
     build: (info, work, fetch) async {
       if (work.place == 'scta:bonaventurecommentary') {
         return importScta(
@@ -991,9 +1001,16 @@ final List<Collection> collections = [
           'underlying translations and editions are public domain.',
       'BKV texts are converted from the BKV EPUB; BKV asks users to cite the source.',
       'OCR transcriptions and older translations: quality varies and the text is not proofread.',
-      'The Paris 1514 Opera of Nicholas of Cusa is a noisy OCR of the 3-volume folio edition; '
-          'its contents index lists De docta ignorantia, De coniecturis, De visione Dei and other works.',
     ],
+    packs: (
+      at: _correctedPacks,
+      notes: const [
+        _correctedNote,
+        'The Paris 1514 Opera of Nicholas of Cusa, all three volumes, with De docta ignorantia, De '
+            'coniecturis, De visione Dei and the other works. Abbreviations are left as they are '
+            'printed; many of them are misread.',
+      ],
+    ),
     build: (info, work, fetch) async => (work.id.startsWith('public-domain.bkv-')
         ? importBkv
         : importOcr)(await fetch(_mirrored(work.place)), info),
