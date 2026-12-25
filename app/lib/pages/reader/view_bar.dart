@@ -19,6 +19,14 @@ class _ViewBar extends StatelessWidget {
     required this.onLink,
     required this.onChooseAligner,
     this.onCancelLink,
+    this.onAids,
+    this.onScreen,
+    this.onStatistics,
+    this.onCollate,
+    this.onCitations,
+    this.onToggleScan,
+    this.scanOpen = false,
+    this.onExport,
   });
 
   final Pack pack;
@@ -43,6 +51,14 @@ class _ViewBar extends StatelessWidget {
   final VoidCallback onTranslate, onMore, onChooseAligner;
   final void Function([WordLinkModel? model]) onLink;
   final VoidCallback? onCancelLink;
+  final VoidCallback? onAids;
+  final VoidCallback? onScreen;
+  final VoidCallback? onStatistics;
+  final VoidCallback? onCollate;
+  final VoidCallback? onCitations;
+  final VoidCallback? onToggleScan;
+  final bool scanOpen;
+  final VoidCallback? onExport;
 
   static String nameOf(PackInfo info) => Shelf.isMachine(info.id)
       ? tr('{0} (machine translation)', [info.shownTitle])
@@ -117,6 +133,7 @@ class _ViewBar extends StatelessWidget {
   PopupMenuItem<T> _checkItem<T>(T value, String label, bool selected, {String? badge}) =>
       PopupMenuItem<T>(
         value: value,
+        height: 40,
         child: Row(
           children: [
             SizedBox(
@@ -128,6 +145,18 @@ class _ViewBar extends StatelessWidget {
               const SizedBox(width: 8),
               Text(badge, style: const TextStyle(fontSize: 12)),
             ],
+          ],
+        ),
+      );
+
+  PopupMenuItem<String> _actionItem(String value, IconData icon, String label) =>
+      PopupMenuItem<String>(
+        value: value,
+        height: 40,
+        child: Row(
+          children: [
+            SizedBox(width: 28, child: Icon(icon, size: 18)),
+            Expanded(child: Text(label, overflow: TextOverflow.ellipsis)),
           ],
         ),
       );
@@ -166,6 +195,8 @@ class _ViewBar extends StatelessWidget {
               shelf.arabicLetters == ArabicLetters.vowels),
     );
     final arabic = allOpen.any((p) => isArabic(p.info.language));
+    final hebrew = allOpen.any((p) => isHebrew(p.info.language));
+    final greek = allOpen.any((p) => isAncientGreek(p.info.language));
     final needsLink = primary != null && !isLinked && progress == null;
     final canLinkBetter =
         primary != null &&
@@ -173,16 +204,28 @@ class _ViewBar extends StatelessWidget {
         progress == null &&
         better != null &&
         !isLinkedBy(better, pack.info, primary.info);
-    final hasDisplayOptions =
+    final hasTopOptions =
         latin ||
         glosses ||
         points ||
         edition ||
         caseEndings ||
         arabic ||
+        hebrew ||
+        greek ||
         primary != null ||
         needsLink ||
         canLinkBetter;
+    final hasTools =
+        onAids != null ||
+        onScreen != null ||
+        onStatistics != null ||
+        !Shelf.isMachine(pack.info.id) ||
+        onCollate != null ||
+        onCitations != null ||
+        onToggleScan != null ||
+        onExport != null;
+    final hasDisplayOptions = hasTopOptions || hasTools;
 
     final compareLabel = activeCompared.isEmpty
         ? (isBible ? tr('Compare') : tr('Translation'))
@@ -341,6 +384,37 @@ class _ViewBar extends StatelessWidget {
                                 : ArabicLetters.metre,
                           ),
                         );
+                      case 'niqqud':
+                        unawaited(
+                          shelf.showHebrewIn(
+                            shelf.hebrewLetters == HebrewLetters.niqqud
+                                ? HebrewLetters.plain
+                                : HebrewLetters.niqqud,
+                          ),
+                        );
+                      case 'heNoDagesh':
+                        shelf.hebrewNoDagesh = !shelf.hebrewNoDagesh;
+                        unawaited(shelf.saveSettings());
+                      case 'heKnownOnly':
+                        shelf.hebrewKnownOnly = !shelf.hebrewKnownOnly;
+                        unawaited(shelf.saveSettings());
+                      case 'heBareYhwh':
+                        shelf.hebrewBareYhwh = !shelf.hebrewBareYhwh;
+                        unawaited(shelf.saveSettings());
+                      case 'polytonic':
+                        unawaited(
+                          shelf.showGreekIn(
+                            shelf.greekLetters == GreekLetters.polytonic
+                                ? GreekLetters.plain
+                                : GreekLetters.polytonic,
+                          ),
+                        );
+                      case 'grcBreathingsOnly':
+                        shelf.greekBreathingsOnly = !shelf.greekBreathingsOnly;
+                        unawaited(shelf.saveSettings());
+                      case 'grcAcuteOnly':
+                        shelf.greekAcuteOnly = !shelf.greekAcuteOnly;
+                        unawaited(shelf.saveSettings());
                       case 'sentence':
                         shelf.bySentence = !shelf.bySentence;
                         unawaited(shelf.saveSettings());
@@ -353,6 +427,22 @@ class _ViewBar extends StatelessWidget {
                         if (better != null) onLink(better);
                       case 'chooseAligner':
                         onChooseAligner();
+                      case 'aids':
+                        onAids?.call();
+                      case 'screen':
+                        onScreen?.call();
+                      case 'statistics':
+                        onStatistics?.call();
+                      case 'translate':
+                        onTranslate();
+                      case 'collate':
+                        onCollate?.call();
+                      case 'citations':
+                        onCitations?.call();
+                      case 'scan':
+                        onToggleScan?.call();
+                      case 'export':
+                        onExport?.call();
                     }
                   },
                   itemBuilder: (_) => [
@@ -368,8 +458,64 @@ class _ViewBar extends StatelessWidget {
                         'vowels',
                         tr('Vowel signs by the font'),
                         shelf.arabicLetters == ArabicLetters.vowels,
+                        badge: 'Tashkeel Kitab',
                       ),
-                      _checkItem('metre', tr('Metre'), shelf.arabicLetters == ArabicLetters.metre),
+                      _checkItem(
+                        'metre',
+                        tr('Metre'),
+                        shelf.arabicLetters == ArabicLetters.metre,
+                        badge: 'Poetry Kitab',
+                      ),
+                    ],
+                    if (hebrew) ...[
+                      _checkItem(
+                        'niqqud',
+                        tr('Niqqud by the font'),
+                        shelf.hebrewLetters == HebrewLetters.niqqud,
+                        badge: 'Niqqud Noto',
+                      ),
+                      if (shelf.hebrewLetters == HebrewLetters.niqqud) ...[
+                        _checkItem(
+                          'heNoDagesh',
+                          tr('Vowels only (hide dagesh)'),
+                          shelf.hebrewNoDagesh,
+                          badge: 'ss01',
+                        ),
+                        _checkItem(
+                          'heKnownOnly',
+                          tr('Known lexicon words only'),
+                          shelf.hebrewKnownOnly,
+                          badge: 'ss03',
+                        ),
+                        _checkItem(
+                          'heBareYhwh',
+                          tr('Leave YHWH bare'),
+                          shelf.hebrewBareYhwh,
+                          badge: 'ss04',
+                        ),
+                      ],
+                    ],
+                    if (greek) ...[
+                      _checkItem(
+                        'polytonic',
+                        tr('Polytonic accents by the font'),
+                        shelf.greekLetters == GreekLetters.polytonic,
+                        badge: 'Polytonic Gentium',
+                      ),
+                      if (shelf.greekLetters == GreekLetters.polytonic) ...[
+                        _checkItem(
+                          'grcBreathingsOnly',
+                          tr('Breathings and iota only'),
+                          shelf.greekBreathingsOnly,
+                          badge: 'ss02',
+                        ),
+                        _checkItem(
+                          'grcAcuteOnly',
+                          tr('Acute instead of grave'),
+                          shelf.greekAcuteOnly,
+                          badge: 'ss06',
+                        ),
+                      ],
                     ],
                     if (primary != null) ...[
                       _checkItem('sentence', tr('Sentence by sentence'), shelf.bySentence),
@@ -377,36 +523,39 @@ class _ViewBar extends StatelessWidget {
                     ],
                     if (needsLink || canLinkBetter || primary != null && progress == null)
                       const PopupMenuDivider(),
-                    if (needsLink)
-                      PopupMenuItem<String>(
-                        value: 'link',
-                        child: Row(
-                          children: [
-                            const SizedBox(width: 28, child: Icon(Icons.link, size: 18)),
-                            Expanded(child: Text(tr('Link the words'))),
-                          ],
-                        ),
-                      ),
+                    if (needsLink) _actionItem('link', Icons.link, tr('Link the words')),
                     if (canLinkBetter)
-                      PopupMenuItem<String>(
-                        value: 'linkBetter',
-                        child: Row(
-                          children: [
-                            const SizedBox(width: 28, child: Icon(Icons.auto_awesome, size: 18)),
-                            Expanded(child: Text(tr('Link the words better'))),
-                          ],
-                        ),
-                      ),
+                      _actionItem('linkBetter', Icons.auto_awesome, tr('Link the words better')),
                     if (primary != null && progress == null)
-                      PopupMenuItem<String>(
-                        value: 'chooseAligner',
-                        child: Row(
-                          children: [
-                            const SizedBox(width: 28, child: Icon(Icons.tune, size: 18)),
-                            Expanded(child: Text(tr('Choose word aligner…'))),
-                          ],
-                        ),
+                      _actionItem('chooseAligner', Icons.tune, tr('Choose word aligner…')),
+                    if (hasTopOptions && hasTools) const PopupMenuDivider(),
+                    if (onAids != null)
+                      _actionItem(
+                        'aids',
+                        Icons.auto_fix_high_outlined,
+                        tr('Reading aids & models…'),
                       ),
+                    if (onScreen != null)
+                      _actionItem(
+                        'screen',
+                        Icons.fact_check_outlined,
+                        tr('Check text & expand edition'),
+                      ),
+                    if (onStatistics != null)
+                      _actionItem(
+                        'statistics',
+                        Icons.bar_chart_outlined,
+                        tr('Word & phrase statistics'),
+                      ),
+                    if (!Shelf.isMachine(pack.info.id))
+                      _actionItem('translate', Icons.translate, tr('Machine translation')),
+                    if (onCollate != null)
+                      _actionItem('collate', Icons.compare_outlined, tr('Collate with witness')),
+                    if (onCitations != null)
+                      _actionItem('citations', Icons.format_quote_outlined, tr('Inline citations')),
+                    if (onToggleScan != null) _checkItem('scan', tr('Folio scan'), scanOpen),
+                    if (onExport != null)
+                      _actionItem('export', Icons.save_alt, tr('Save as a file…')),
                   ],
                   child: _dropdownChip(
                     context,

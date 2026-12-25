@@ -34,6 +34,12 @@ Future<void> main() async {
       'Poetry Kitab',
     ], await rootBundle.loadString('assets/fonts/OFL-scheherazadenew.txt'));
     yield LicenseEntryWithLineBreaks([
+      'Niqqud Noto (Crisp Diacritics)',
+    ], await rootBundle.loadString('assets/fonts/OFL-notoserifhebrew.txt'));
+    yield LicenseEntryWithLineBreaks([
+      'Polytonic Gentium (Crisp Diacritics)',
+    ], await rootBundle.loadString('assets/fonts/OFL-gentiumplus.txt'));
+    yield LicenseEntryWithLineBreaks([
       'TUSTEP (character table)',
     ], await rootBundle.loadString('packages/folio_import/LICENSE-TUSTEP.txt'));
     yield LicenseEntryWithLineBreaks(const [
