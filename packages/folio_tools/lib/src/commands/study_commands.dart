@@ -523,7 +523,10 @@ final List<Command> _studyCommands = [
     const [
       Param('text', 'Id(s) of texts, comma-separated; omit for all installed texts'),
       Param('language', 'Filter to texts of this language code (e.g. grc, la, hbo)'),
-      Param('query', 'Filter lemmas containing these letters (diacritic-insensitive)'),
+      Param(
+        'query',
+        'Only lemmas with these letters, whatever their accents, or with this meaning',
+      ),
       Param('pos', 'Filter by part of speech (e.g. NOUN, VERB)'),
       Param('min_count', 'Minimum occurrences across texts', type: 'integer', fallback: 1),
       Param('limit', 'Most lemmas to show', type: 'integer', fallback: 50),

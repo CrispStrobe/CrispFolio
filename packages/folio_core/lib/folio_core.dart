@@ -10,6 +10,7 @@ export 'src/edition.dart';
 export 'src/fold.dart';
 export 'src/interlinear.dart';
 export 'src/lemmatizer.dart';
+export 'src/lexicon.dart';
 export 'src/licence.dart';
 export 'src/links.dart';
 export 'src/marks.dart';

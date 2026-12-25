@@ -4,9 +4,17 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Lexicon and phrases over many texts reviewed**: the lexicon of the app and of the command line
+  is now one (`Lexicon` in `folio_core`). It took words that differ only in their accents or points
+  for the same: εἰς and εἷς, עִם and עַם; 1,340 entries of the Hebrew Bible were such mixtures. They
+  are apart now, each leads to its own places, and the page can be searched by meaning too, with the
+  screen keyboard. It reads one text after the other and shows how far it is. Phrases over several
+  texts are counted by the same code as those of one (`PhraseStatistics.of`, which replaces
+  `PhraseCorpus`): the SBL New Testament, Herodotus and the Septuagint in 0.6 instead of 5.6 seconds,
+  the King James Bible with Clarke's commentary in 3.5 instead of 28.
 - **CLI/MCP `phrases` and `lexicon` commands, `Shelf.canHold` store-safety, and 14-column `Work` layout**:
   added `phrases` (MCP `find_phrases`, single-text, comparative `--against`, and multi-text
-  `PhraseCorpus`) and `lexicon` (MCP `corpus_lexicon`, cross-corpus lemma frequency, work coverage,
+  `PhraseStatistics.of`) and `lexicon` (MCP `corpus_lexicon`, cross-corpus lemma frequency, work coverage,
   POS, and diacritic-insensitive filtering) to `folio_tools`; separated `Work.group`/`description`
   (columns 12–13) from single-book Bible `book`/`numbering` (columns 10–11) so Plato shelves and
   single-book Bibles coexist cleanly; enforced `LocalModel.storeSafe` inside `Shelf.canHold`;
@@ -17,7 +25,7 @@ Completed plan items and lanes, newest first.
   Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche,
   plus six Schleiermacher German Plato OCR volumes from Internet Archive; 27 works, 14.8 MB,
   HF commit `8e8c398`). Added a corpus-wide lexicon page over installed analysed texts, corpus
-  scope for the recurrent phrase index (`PhraseCorpus`), and grouped Plato collection shelves
+  scope for the recurrent phrase index (`PhraseStatistics.of`), and grouped Plato collection shelves
   with blurbs and disputed-work labels. Corrected greCy model licences to CC-BY-NC-SA 4.0
   (code MIT; treebank-derived weights; non-store, store builds hide NC/SA model offers), and
   documented Morpheus (MPL-2.0 via perseids-tools/ikelos; PerseusDL CC BY-SA 3.0 US) and LSJ

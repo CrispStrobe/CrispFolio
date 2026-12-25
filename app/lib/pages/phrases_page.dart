@@ -38,7 +38,7 @@ class _PhrasesPageState extends State<PhrasesPage> {
 
   /// Null until they are counted.
   PhraseStatistics? _statistics;
-  PhraseCorpus? _allCorpus;
+  PhraseStatistics? _allCorpus;
   List<PhraseCount> _shown = const [];
   var _asked = '';
 
@@ -80,7 +80,7 @@ class _PhrasesPageState extends State<PhrasesPage> {
           };
           final packs = <Pack>[for (final pid in ids) await shelf.open(pid)];
           if (!mounted || _scope != scope) return;
-          _allCorpus = PhraseCorpus(packs);
+          _allCorpus = PhraseStatistics.of(packs);
         }
         setState(_choose);
         return;

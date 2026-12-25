@@ -695,4 +695,12 @@ const german = {
       'Wörter nach Grundform über die installierten Texte.',
   'No dictionary forms yet. Add a text with analysis, such as GLAUx or MACULA.':
       'Noch keine Grundformen. Fügen Sie einen Text mit Analyse hinzu, etwa GLAUx oder MACULA.',
+  'Dictionary form or meaning': 'Grundform oder Bedeutung',
+  '1 word': '1 Wort',
+  'from 1 text': 'aus 1 Text',
+  'from {0} texts': 'aus {0} Texten',
+  '1 text has no dictionary forms': '1 Text ohne Grundformen',
+  '{0} texts have no dictionary forms': '{0} Texte ohne Grundformen',
+  '1 text': '1 Text',
+  '{0} texts': '{0} Texte',
 };

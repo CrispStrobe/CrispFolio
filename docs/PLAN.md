@@ -106,8 +106,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 23. **The Plato Reader parity**: the `plato` collection mirrors the 36-work Greek (Burnet,
     CC0), Loeb English and Jowett variants with Stephanus section refs and speaker labels; added
     the six-shelf grouped collection view with blurbs and disputed-work labels, a recurrent
-    phrase page with per-text and all-installed-texts corpus scope (`PhraseStatistics` /
-    `PhraseCorpus`), a corpus-wide lemma lexicon page (`LexiconPage`), a Greek keyboard/Beta Code
+    phrase page with per-text and all-installed-texts corpus scope (`PhraseStatistics`), a corpus-wide lemma lexicon page (`LexiconPage`), a Greek keyboard/Beta Code
     sheet, simultaneous multi-column translation comparison for all parallel works (including
     Plato Burnet + Loeb + Jowett via the Compare dropdown and `/read/a,b,c/REF` deep links), and
     public-domain philosophy translations (Schleiermacher's German Plato OCR plus Project

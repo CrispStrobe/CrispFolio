@@ -514,7 +514,7 @@ Future<Json> _phrases(Library library, Json a) async {
       other: other,
     ).phrases(length: length, minCount: minCount, find: find, order: order, limit: limit);
   } else {
-    found = PhraseCorpus(
+    found = PhraseStatistics.of(
       packs,
     ).phrases(length: length, minCount: minCount, find: find, order: order, limit: limit);
   }
@@ -542,7 +542,7 @@ Future<Json> _phrases(Library library, Json a) async {
 Future<Json> _lexicon(Library library, Json a) async {
   final rawText = a['text'] as String?;
   final language = (a['language'] as String?)?.trim().split('-').first;
-  final posFilter = (a['pos'] as String?)?.trim().toUpperCase();
+  final posFilter = (a['pos'] as String?)?.trim();
   final minCount = a['min_count'] as int;
   final limit = a['limit'] as int;
 
@@ -555,78 +555,33 @@ Future<Json> _lexicon(Library library, Json a) async {
   } else {
     ids = [
       for (final p in library.packs)
-        if (p.references != 'lexicon' &&
-            p.references != 'forms' &&
+        if (const {'bible', 'plain'}.contains(p.references) &&
             (language == null || language.isEmpty || p.language.split('-').first == language))
           p.id,
     ];
   }
 
-  final entries = <String, ({String lemma, String gloss, String pos, int count, int works})>{};
-  var texts = 0, skipped = 0;
-  String? firstLang = language != null && language.isNotEmpty ? language : null;
+  final lexicon = Lexicon(const [], pos: posFilter == '' ? null : posFilter);
+  String? spoken;
   for (final id in ids) {
     final pack = await library.open(id);
-    if (language != null &&
-        language.isNotEmpty &&
-        pack.info.language.split('-').first != language) {
-      continue;
-    }
-    firstLang ??= pack.info.language;
-    final lemmas = pack.layer('lemma');
-    if (lemmas == null) {
-      skipped++;
-      continue;
-    }
-    texts++;
-    final glosses = pack.layer('gloss'), classes = pack.layer('pos');
-    final seen = <String>{};
-    for (var t = 0; t < pack.tokenCount; t++) {
-      final lemma = lemmas.value(t).trim();
-      if (lemma.isEmpty) continue;
-      final key = fold(lemma, pack.info.language);
-      if (key.isEmpty) continue;
-      final pos = classes?.value(t).trim() ?? '';
-      if (posFilter != null && posFilter.isNotEmpty && pos.toUpperCase() != posFilter) continue;
-      seen.add(key);
-      final old = entries[key];
-      final gloss = glosses?.value(t).trim() ?? '';
-      entries[key] = (
-        lemma: old?.lemma ?? lemma,
-        gloss: old != null && old.gloss.isNotEmpty ? old.gloss : gloss,
-        pos: old != null && old.pos.isNotEmpty ? old.pos : pos,
-        count: (old?.count ?? 0) + 1,
-        works: old?.works ?? 0,
-      );
-    }
-    for (final key in seen) {
-      final old = entries[key]!;
-      entries[key] = (
-        lemma: old.lemma,
-        gloss: old.gloss,
-        pos: old.pos,
-        count: old.count,
-        works: old.works + 1,
-      );
+    if (language == null || language.isEmpty || pack.info.language.split('-').first == language) {
+      lexicon.add(pack);
+      spoken ??= pack.info.language;
     }
   }
-
-  final rawQuery = (a['query'] as String?)?.trim() ?? '';
-  final queryFolded = rawQuery.isEmpty ? '' : fold(rawQuery, firstLang ?? 'en');
   final items = [
-    for (final e in entries.values)
-      if (e.count >= minCount &&
-          (queryFolded.isEmpty || fold(e.lemma, firstLang ?? 'en').contains(queryFolded)))
-        e,
-  ]..sort((a, b) => b.count != a.count ? b.count.compareTo(a.count) : a.lemma.compareTo(b.lemma));
+    for (final e in lexicon.find(a['query'] as String? ?? '', spoken ?? 'en'))
+      if (e.count >= minCount) e,
+  ];
 
   return {
-    'texts': texts,
-    'skipped': skipped,
+    'texts': lexicon.texts,
+    'skipped': lexicon.without,
     'total_lemmas': items.length,
     'lemmas': [
       for (final e in items.take(limit))
-        {'lemma': e.lemma, 'gloss': e.gloss, 'pos': e.pos, 'count': e.count, 'works': e.works},
+        {'lemma': e.lemma, 'gloss': e.gloss, 'pos': e.pos, 'count': e.count, 'works': e.texts},
     ],
   };
 }
