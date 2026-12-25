@@ -9,6 +9,7 @@ import 'edcs.g.dart' deferred as edcs;
 import 'editions.g.dart' deferred as editions;
 import 'first1k.g.dart' deferred as first1k;
 import 'glaux.g.dart' deferred as glaux;
+import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
@@ -65,6 +66,9 @@ Future<String> rowsOf(String collection) async {
     case 'vetera-novis-sa':
       await vetera_novis_sa.loadLibrary();
       return vetera_novis_sa.rows;
+    case 'idealism-edition':
+      await idealism_edition.loadLibrary();
+      return idealism_edition.rows;
     case 'editions':
       await editions.loadLibrary();
       return editions.rows;

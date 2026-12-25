@@ -232,4 +232,13 @@ void main() {
     expect(named('vetera-novis-sa').entry(sa.first).info().licence.id, 'CC-BY-SA-4.0');
     expect(named('vetera-novis-sa').entry(sa.first).info().licence.storeSafe, isFalse);
   });
+  test('Idealism Edition collection has 305 German TEI volumes', () async {
+    final works = await worksOf(named('idealism-edition'));
+    expect(works, hasLength(305));
+    expect(works.every((w) => w.language == 'de'), isTrue);
+    expect(works.every((w) => w.licence == 'CC-BY-4.0'), isTrue);
+    final entry = named('idealism-edition').entry(works.first).info();
+    expect(entry.licence.id, 'CC-BY-4.0');
+    expect(entry.licence.storeSafe, isTrue);
+  });
 }

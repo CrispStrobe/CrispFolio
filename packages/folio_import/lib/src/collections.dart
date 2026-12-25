@@ -174,6 +174,14 @@ const _perseus =
 const _opened = 'Open Greek and Latin Project, University of Leipzig, CC BY-SA 4.0';
 const _papyri = 'papyri/idp.data/1697e2b850fbe1d5abf9a27efc38c1ef70d31348';
 
+Future<ImportResult> _idealismEdition(PackInfo info, Work work, Loader fetch) async => importTei(
+  await fetch(
+    Uri.parse('https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}'),
+  ),
+  info,
+  cited: true,
+);
+
 Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async => importTei(
   await fetch(
     Uri.parse('https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}'),
@@ -675,6 +683,24 @@ final List<Collection> collections = [
       'Mirrored TEI exports in the original language; translations remain on veteranovis.org.',
     ],
     build: _veteraNovis,
+  ),
+  Collection(
+    id: 'idealism-edition',
+    title: 'Edition Deutscher Idealismus',
+    about:
+        'Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller '
+        'in the Edition Deutscher Idealismus: 305 German TEI volumes',
+    licence: 'CC-BY-4.0',
+    credit:
+        'Edition Deutscher Idealismus, Giuliano Infantino, https://www.idealismedition.com, CC BY 4.0; '
+        'each work names its edition and version',
+    source: 'https://www.idealismedition.com',
+    notes: const [
+      'Public-domain texts; transcription, markup and TEI by Giuliano Infantino under CC BY 4.0.',
+      'TEI in the DTA base format (DTABf), mirrored from the ten edition sites.',
+      'Only the TEI volumes are mirrored; the site’s analysis tools are not included.',
+    ],
+    build: _idealismEdition,
   ),
   Collection(
     id: 'scta',

@@ -691,6 +691,14 @@ def vetera_novis_sa():
     yield from vetera_novis('vetera-novis-sa')
 
 
+def idealism_edition():
+    data = json.loads(read(HERE + '/tool/idealism_works.json'))
+    for w in data['works']:
+        edition = w.get('original_title') or w.get('edition_title') or 'Edition Deutscher Idealismus'
+        yield row(f"idealism-edition.{w['author']}.{w['work_slug']}", 'de', w['bytes'],
+                  w['author_name'], w['title'], edition, w['file'], 'CC-BY-4.0', w['credit'])
+
+
 COLLECTIONS = {
     'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
     'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
@@ -705,6 +713,7 @@ COLLECTIONS = {
     'patrologia-graeca-migne': patrologia_graeca_migne,
     'vetera-novis': vetera_novis_safe,
     'vetera-novis-sa': vetera_novis_sa,
+    'idealism-edition': idealism_edition,
     'editions': editions,
     'dfhg': dfhg,
     'lacus-curtius': lacus,

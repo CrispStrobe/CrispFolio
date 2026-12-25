@@ -323,11 +323,8 @@ def build(registry_path: str, output: str, cache: str, repo_id: str | None,
     with open(os.path.join(audit_dir, "clearance.json"), "w", encoding="utf-8") as f:
         json.dump(registry, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    with open(os.path.join(output, "manifest.jsonl"), "w", encoding="utf-8") as f:
-        for rec in manifest:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-    with open(os.path.join(output, "README.md"), "w", encoding="utf-8") as f:
-        f.write(make_readme(registry, manifest, repo_id))
+    # Root manifest.jsonl, README.md and catalog/ are written by
+    # tool/build_hf_catalog.py, which combines all mirrored collections.
     if update_hashes:
         with open(registry_path, "w", encoding="utf-8") as f:
             json.dump(registry, f, ensure_ascii=False, indent=2)

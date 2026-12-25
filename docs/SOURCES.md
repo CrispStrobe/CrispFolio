@@ -67,6 +67,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `sefaria` | Sefaria-Export | 139 | Public domain, CC BY-SA, CC BY | Mishnah (Romm, Vilna 1913), Babylonian Talmud (Wikisource), Jerusalem Talmud (Guggenheimer). The server refuses web pages, so not in the web app |
 | `vetera-novis` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/vetera-novis/works`) | 241 | Public domain, CC0 1.0 or CC BY 4.0 per work | Complete works from [Vetera Novis](https://veteranovis.org) whose source and transcription components are only PD/CC0/CC BY: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and others. Original language only; translations stay on veteranovis.org. Per-work licence and attribution are in the TEI header and `manifest.jsonl`; mirrored 2026-12-25. API exports have no CORS, so the app reads the mirrored TEI |
 | `vetera-novis-sa` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/vetera-novis/works`) | 80 | CC BY-SA 4.0 | Complete works with CC BY-SA source/transcription components, mostly Greek (Plato, Aristotle, Plotinus and others). Downloadable only; omitted from store builds |
+| `idealism-edition` | Edition Deutscher Idealismus, ten author sites (`idealismedition.com`), mirrored TEI from `cstr/crispfolio-sources/authors` | 305 volumes | CC BY 4.0 (transcription/markup/TEI); public-domain texts | Fichte (11), Schelling (14), Hegel (16), Jacobi (8), Reinhold (6), Maimon (7), Schulze (3), Herder (32), Goethe (143), Schiller (65). 305 DTABf TEI files, 306 MB; all downloadable individually from the edition sites. Attribution: Giuliano Infantino, respective edition and version, CC BY 4.0. Tools data not mirrored |
 
 ## Word-aligned translations
 
@@ -132,8 +133,9 @@ components are only public domain, CC0 or CC BY 4.0 (241 works, collection `vete
 include CC BY-SA 4.0 (80 works, collection `vetera-novis-sa`). Thirteen works with permission-only
 components (display/redistribution permission; e.g. Suárez, Molina, some Cajetan and Báñez, Scotus)
 and 15 incomplete works are left out. The snapshot is `tool/vetera_novis_works.json`; the TEI
-files (204 MB) are mirrored under `vetera-novis/works/` in `cstr/crispfolio-sources` (commit
-`5406824`), with `vetera-novis/manifest.jsonl` and `README.md`. `tool/mirror_vetera_novis.py`
+files (204 MB) are mirrored under `authors/<author>/works/<work>/vetera-novis/<lang>-tei.xml`
+in `cstr/crispfolio-sources` (commit `5406824` before the catalog move), with per-work rows in
+`catalog/` and `manifest.jsonl`. `tool/mirror_vetera_novis.py`
 refreshes the mirror. Could we integrate the API directly? `https://api.scholathomistica.com/api/works`
 exports TEI, JSON, Markdown, TXT, EPUB and PDF, and its TEI imports through `importTei`, but the
 API has no CORS headers and its robots file disallows `/api`, so the app uses the HF mirror. The
@@ -141,10 +143,41 @@ GitHub repository `julioalonzom/vetera-novis-diplomatic` (CC BY 4.0) has page-by
 Latin for 24 works only; `julioalonzom` on Hugging Face has the CC BY 4.0 `lector-bench` OCR
 benchmark and Lector/Interpres models, not a full Vetera Novis corpus dataset.
 
+### Catalog layout
+
+The Hugging Face mirror is organized by **author → work → source → variant**:
+
+```text
+authors/<author>/works/<work>/<source>/<variant>.<ext>
+catalog/authors.jsonl
+catalog/works.jsonl
+catalog/sources.jsonl
+catalog/variants.jsonl
+manifest.jsonl
+```
+
+`tool/build_hf_catalog.py` checks every file and writes the catalog tables, the root
+`manifest.jsonl`, the dataset card and the audit snapshots. Multi-work editions are carried as
+volume/collection works (for example Bonaventure *Opera omnia*, Migne volumes and the Idealism
+Edition volumes) until they are split into individual works. The old source-first paths are no
+longer used.
+
+### Edition Deutscher Idealismus
+
+All **305 TEI volumes** (DTABf) of the Edition Deutscher Idealismus were mirrored on 2026-12-25:
+Fichte 11, Schelling 14, Hegel 16, Jacobi 8, Reinhold 6, Maimon 7, Schulze 3, Herder 32,
+Goethe 143, Schiller 65; about 306 MB. The underlying texts are public domain, while
+transcription, markup and TEI are CC BY 4.0 by Giuliano Infantino / the respective edition and
+version. Each volume is one work at its edition version, for example
+`authors/hegel/works/gw-1/idealism-edition/de-tei-1.13.xml`. Their analysis tools (five static
+JSON tools covering only the seven authors Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon
+and Schulze, about 22 MB) were **not** mirrored; we will build our own analyses. Snapshot:
+`tool/idealism_works.json`; mirror script: `tool/mirror_idealism.py`.
+
 ### Cleared-source aggregation
 
 Per-item dates, evidence links, verdicts and source hashes are in `tool/hf_clearance.json`.
-`tool/aggregate_hf.py` verifies the hashes and builds the Hugging Face dataset
+`tool/aggregate_hf.py` verifies the hashes; `tool/build_hf_catalog.py` builds the author/work/source/variant catalog and dataset card for the Hugging Face dataset
 [`cstr/crispfolio-sources`](https://huggingface.co/datasets/cstr/crispfolio-sources)
 (published 2026-12-24; updated 2026-12-25 to 38 mirrored files, about 80 MB). The app exposes the Bonaventure and other
 cleared texts through the `bonaventure` (24 works) and `public-domain` (15 works) collections, plus

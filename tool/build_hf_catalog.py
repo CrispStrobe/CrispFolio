@@ -1,0 +1,345 @@
+#!/usr/bin/env python3
+"""Write the author/work/source/variant catalog and dataset card.
+
+    python3 tool/build_hf_catalog.py --output build/hf-crispfolio-sources
+
+Reads the three source snapshots (tool/hf_clearance.json,
+tool/vetera_novis_works.json, tool/idealism_works.json), checks that every
+mirrored file exists, computes file hashes, and writes:
+
+  catalog/authors.jsonl, works.jsonl, sources.jsonl, variants.jsonl
+  manifest.jsonl
+  README.md
+  audit/*.json
+
+The mirrored files themselves live at
+authors/<author>/works/<work>/<source>/<variant>.<ext>.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+AUTHOR_NAMES = {
+    "bonaventure": "Bonaventure",
+    "pseudo-bonaventure": "Pseudo-Bonaventure",
+    "benedict-of-nursia": "Benedict of Nursia",
+    "jacobus-de-voragine": "Jacobus de Voragine",
+    "thomas-aquinas": "Thomas Aquinas",
+    "boethius": "Boethius",
+    "bernard-of-clairvaux": "Bernard of Clairvaux",
+    "thomas-a-kempis": "Thomas à Kempis",
+    "julian-of-norwich": "Julian of Norwich",
+    "nicholas-of-cusa": "Nicholas of Cusa",
+}
+WORK_TITLES = {
+    ("bonaventure", "opera-omnia"): "Opera omnia (Quaracchi)",
+    ("bonaventure", "tria-opuscula"): "Tria opuscula",
+    ("bonaventure", "opuscula-duo"): "Opuscula duo",
+    ("bonaventure", "oeuvres-spirituelles"): "Œuvres spirituelles",
+    ("bonaventure", "lignum-vitae"): "Lignum vitae",
+    ("bonaventure", "geistesuebungen"): "Geistesübungen",
+    ("pseudo-bonaventure", "meditationes-vitae-christi"): "Meditationes vitae Christi",
+    ("bonaventure", "psalterium-bmv"): "Psalterium Beatae Mariae Virginis",
+    ("benedict-of-nursia", "regula-benedicti"): "Regula Benedicti",
+    ("jacobus-de-voragine", "legenda-aurea"): "Legenda aurea",
+    ("thomas-aquinas", "summa-theologiae"): "Summa theologiae",
+    ("boethius", "theological-tractates-and-consolation"): "Theological Tractates and Consolation of Philosophy",
+    ("boethius", "consolatio-philosophiae"): "Consolatio philosophiae",
+    ("bernard-of-clairvaux", "vita-sancti-malachiae"): "Vita Sancti Malachiae",
+    ("thomas-a-kempis", "imitatio-christi"): "Imitatio Christi",
+    ("julian-of-norwich", "revelations-of-divine-love"): "Revelations of Divine Love",
+    ("nicholas-of-cusa", "opera"): "Opera (Paris 1514)",
+}
+
+
+def sha256_file(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def ext_of(path: str) -> str:
+    name = os.path.basename(path)
+    if name.endswith(".tei.xml") or name.endswith(".xml"):
+        return "xml"
+    if name.endswith(".txt"):
+        return "txt"
+    return name.rsplit(".", 1)[-1] if "." in name else ""
+
+
+class Catalog:
+    def __init__(self, out: str) -> None:
+        self.out = out
+        self.authors: dict[str, dict] = {}
+        self.works: dict[str, dict] = {}
+        self.sources: dict[str, dict] = {}
+        self.variants: dict[str, dict] = {}
+
+    def add_author(self, aid: str, name: str) -> None:
+        name = AUTHOR_NAMES.get(aid, name.strip() or aid)
+        self.authors.setdefault(aid, {"id": aid, "name": name, "works_path": f"authors/{aid}/works"})
+
+    def add_work(self, aid: str, wid: str, title: str) -> None:
+        key = f"{aid}/{wid}"
+        self.works.setdefault(key, {
+            "id": key, "author": aid, "work": wid,
+            "title": WORK_TITLES.get((aid, wid)) or title,
+            "directory": f"authors/{aid}/works/{wid}",
+        })
+
+    def add_source(self, aid: str, wid: str, sid: str, meta: dict) -> None:
+        key = f"{aid}/{wid}/{sid}"
+        self.sources.setdefault(key, {
+            "id": key, "author": aid, "work": wid, "source": sid, **meta,
+        })
+
+    def add_variant(self, aid: str, wid: str, sid: str, vid: str, meta: dict) -> None:
+        key = f"{aid}/{wid}/{sid}/{vid}"
+        self.variants[key] = {
+            "id": key, "author": aid, "work": wid, "source": sid, "variant": vid,
+            **meta,
+        }
+
+    def file_info(self, rel: str) -> tuple[int, str]:
+        path = os.path.join(self.out, rel)
+        if not os.path.exists(path):
+            raise FileNotFoundError(path)
+        return os.path.getsize(path), sha256_file(path)
+
+    def write(self) -> None:
+        os.makedirs(os.path.join(self.out, "catalog"), exist_ok=True)
+        for name, rows in (
+            ("authors", self.authors),
+            ("works", self.works),
+            ("sources", self.sources),
+            ("variants", self.variants),
+        ):
+            with open(os.path.join(self.out, "catalog", f"{name}.jsonl"), "w", encoding="utf-8") as f:
+                for key in sorted(rows):
+                    f.write(json.dumps(rows[key], ensure_ascii=False) + "\n")
+        with open(os.path.join(self.out, "manifest.jsonl"), "w", encoding="utf-8") as f:
+            for key in sorted(self.variants):
+                v = self.variants[key]
+                aid, wid, sid = v["author"], v["work"], v["source"]
+                rec = {
+                    "id": key,
+                    "author": self.authors[aid],
+                    "work": self.works[f"{aid}/{wid}"],
+                    "source": self.sources[f"{aid}/{wid}/{sid}"],
+                    "variant": {k: v[k] for k in v if k not in ("author", "work", "source")},
+                }
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--output", default=os.path.join(ROOT, "build", "hf-crispfolio-sources"))
+    args = ap.parse_args()
+    out = args.output
+    c = Catalog(out)
+
+    # 1. Cleared public-domain/BKV/PG/Cusa sources.
+    registry = json.load(open(os.path.join(ROOT, "tool", "hf_clearance.json"), encoding="utf-8"))
+    for item in registry["items"]:
+        if not item.get("mirror"):
+            continue
+        cat = item.get("catalog")
+        if not cat:
+            raise RuntimeError(f"no catalog mapping for {item['id']}")
+        aid, wid, sid, vid = cat["author"], cat["work"], cat["source"], cat["variant"]
+        path = item["mirror_path"]
+        size, sha = c.file_info(path)
+        c.add_author(aid, item["author"])
+        c.add_work(aid, wid, item["title"])
+        ed = item.get("edition", {})
+        source_meta = {
+            "title": ed.get("edition") or item["title"],
+            "publisher": ed.get("publisher"),
+            "place": ed.get("place"),
+            "year": ed.get("year"),
+            "editor": ed.get("editor"),
+            "translator": ed.get("translator"),
+            "licence": item["rights"].get("license"),
+            "credit": item.get("rights", {}).get("basis"),
+            "url": item["source"].get("page_url"),
+            "notes": item.get("notes", ""),
+            "quality": item.get("quality", ""),
+            "rights": item.get("rights", {}),
+            "clearance_id": item["id"],
+        }
+        c.add_source(aid, wid, sid, source_meta)
+        c.add_variant(aid, wid, sid, vid, {
+            "path": path, "language": item["language"], "format": ext_of(path),
+            "licence": item["rights"].get("license"), "credit": item.get("rights", {}).get("basis") or "",
+            "bytes": size, "sha256": sha, "quality": item.get("quality", ""),
+            "notes": item.get("notes", ""), "source_sha256": item["source"].get("sha256"),
+        })
+
+    # 2. Vetera Novis mirror.
+    vn = json.load(open(os.path.join(ROOT, "tool", "vetera_novis_works.json"), encoding="utf-8"))
+    for w in vn["works"]:
+        aid, wid, sid, vid = w["author_id"], w["work_id"], w["source_id"], w["variant_id"]
+        path = w["file"]
+        size, sha = c.file_info(path)
+        c.add_author(aid, w["author"])
+        c.add_work(aid, wid, w["title"])
+        c.add_source(aid, wid, sid, {
+            "title": f"Vetera Novis TEI transcription: {w['title']}",
+            "publisher": "Vetera Novis",
+            "year": None,
+            "licence": w["licence"],
+            "credit": w.get("credit", ""),
+            "url": w.get("work_url"),
+            "notes": "Original-language TEI export; translations remain on veteranovis.org.",
+            "available_languages": w.get("available_languages", []),
+            "license_codes": w.get("license_codes", []),
+            "source_rights_status": w.get("source_rights_status"),
+            "contribution_license": w.get("contribution_license"),
+            "quality": "tei",
+            "collection": w["collection"],
+        })
+        c.add_variant(aid, wid, sid, vid, {
+            "path": path, "language": w["language"], "format": "xml",
+            "licence": w["licence"], "credit": w.get("credit", ""),
+            "bytes": size, "sha256": sha, "quality": "tei",
+            "notes": "Original language; TEI header with source attribution.",
+            "source_url": w.get("work_url"),
+        })
+
+    # 3. Edition Deutscher Idealismus mirror.
+    ide = json.load(open(os.path.join(ROOT, "tool", "idealism_works.json"), encoding="utf-8"))
+    for w in ide["works"]:
+        aid, wid, sid, vid = w["author_id"], w["work_slug"], w["source_id"], w["variant_id"]
+        path = w["file"]
+        size, sha = c.file_info(path)
+        c.add_author(aid, w["author_name"])
+        c.add_work(aid, wid, w["title"])
+        c.add_source(aid, wid, sid, {
+            "title": w["edition_title"],
+            "publisher": "Edition Deutscher Idealismus",
+            "year": None,
+            "editor": "Giuliano Infantino",
+            "edition_version": w["edition_version"],
+            "licence": "CC-BY-4.0",
+            "credit": w["credit"],
+            "url": w["source_url"],
+            "notes": f"TEI in DTABf; siglum {w.get('siglum','')}; raw text public domain, transcription/markup/TEI CC BY 4.0.",
+            "quality": "tei",
+            "siglum": w.get("siglum", ""),
+            "series": w.get("series", ""),
+            "original_title": w.get("original_title", ""),
+        })
+        c.add_variant(aid, wid, sid, vid, {
+            "path": path, "language": "de", "format": "xml",
+            "licence": "CC-BY-4.0", "credit": w["credit"],
+            "bytes": size, "sha256": sha, "quality": "tei",
+            "notes": f"DTABf TEI, edition version {w['edition_version']}.",
+            "source_url": w["source_url"],
+        })
+
+    c.write()
+
+    # Snapshot copies for auditability.
+    audit = os.path.join(out, "audit")
+    os.makedirs(audit, exist_ok=True)
+    for src, name in (
+        (os.path.join(ROOT, "tool", "hf_clearance.json"), "clearance.json"),
+        (os.path.join(ROOT, "tool", "vetera_novis_works.json"), "vetera_novis_works.json"),
+        (os.path.join(ROOT, "tool", "idealism_works.json"), "idealism_works.json"),
+    ):
+        shutil.copyfile(src, os.path.join(audit, name))
+
+    total_bytes = sum(v["bytes"] for v in c.variants.values())
+    vn_safe = sum(1 for w in vn["works"] if w["collection"] == "vetera-novis")
+    vn_sa = sum(1 for w in vn["works"] if w["collection"] == "vetera-novis-sa")
+    readme = f"""---
+license: other
+pretty_name: CrispFolio source texts
+language:
+- la
+- grc
+- de
+- fr
+- en
+- enm
+- es
+tags:
+- medieval
+- scholasticism
+- classics
+- public-domain
+- cc-by-4.0
+---
+
+# CrispFolio source texts
+
+Open, audited source texts for CrispFolio, organized by **author → work → source → variant**.
+
+## Layout
+
+```text
+authors/<author>/works/<work>/<source>/<variant>.<ext>
+catalog/authors.jsonl
+catalog/works.jsonl
+catalog/sources.jsonl
+catalog/variants.jsonl
+manifest.jsonl
+audit/
+```
+
+- `author`: stable author id (`bonaventure`, `thomas-aquinas`, `hegel`, …)
+- `work`: abstract work or volume id (`summa-theologiae`, `gw-1`, …)
+- `source`: edition, collection, scan or upstream dataset
+- `variant`: language, format, version or transcription (`la-ocr`, `de-tei-1.13`, …)
+
+Every file has one row in `manifest.jsonl` with nested author/work/source/variant
+records, licence, credit/attribution, byte count and SHA-256. The normalised JSONL
+tables under `catalog/` are the same data split by level.
+
+## Contents
+
+- **Cleared public-domain texts and transcriptions:** {sum(1 for i in registry['items'] if i.get('mirror'))} files
+  (Bonaventure, Aquinas, Boethius, Bernard, à Kempis, Julian of Norwich, Benedict,
+  Jacobus de Voragine, Nicholas of Cusa's Paris 1514 *Opera*; BKV and Project
+  Gutenberg e-text terms retained where applicable). Full rights audit:
+  `audit/clearance.json`.
+- **Vetera Novis:** {vn_safe + vn_sa} original-language TEI works mirrored from
+  [veteranovis.org](https://veteranovis.org) — {vn_safe} works whose components are
+  public domain/CC0/CC BY 4.0, and {vn_sa} CC BY-SA 4.0 works (the latter are
+  download-only and omitted from store builds). Per-work attribution is in the
+  TEI header and the source record; snapshot: `audit/vetera_novis_works.json`.
+- **Edition Deutscher Idealismus:** {len(ide['works'])} German TEI volumes
+  (DTABf) from [idealismedition.com](https://www.idealismedition.com): Fichte,
+  Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and
+  Schiller. Public-domain texts; transcription, markup and TEI by Giuliano
+  Infantino under CC BY 4.0. Snapshot: `audit/idealism_works.json`. Their tools
+  data are deliberately not mirrored; we will build our own analyses.
+
+Total: **{len(c.variants)} files**, **{total_bytes / 1e6:.1f} MB**.
+
+## Rights and attribution
+
+Every source record carries its licence and credit. Project Gutenberg e-texts are
+kept verbatim with their Project Gutenberg licence; BKV texts retain their source
+note; Vetera Novis transcriptions are used under their per-work PD/CC0/CC BY/CC
+BY-SA terms; Edition Deutscher Idealismus TEI is CC BY 4.0 with attribution to
+Giuliano Infantino and the respective edition/version. This repository is a
+project clearance record, not legal advice.
+"""
+    with open(os.path.join(out, "README.md"), "w", encoding="utf-8") as f:
+        f.write(readme)
+    print(f"Catalog: {len(c.authors)} authors, {len(c.works)} works, {len(c.sources)} sources, {len(c.variants)} variants, {total_bytes/1e6:.1f} MB")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
