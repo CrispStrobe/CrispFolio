@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crispfolio/pages/about_page.dart';
-import 'package:crispfolio/pages/settings_page.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
+import 'package:crispfolio/pages/settings_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:http/http.dart' as http;
@@ -115,7 +115,6 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('About CrispFolio and Impressum'),
       200,
-      // The page itself: a text field in it can scroll, too.
       scrollable: find
           .descendant(of: find.byType(SettingsPage), matching: find.byType(Scrollable))
           .first,

@@ -7,6 +7,8 @@ Completed plan items and lanes, newest first.
 - **What else a word may be, by the model**: a doubtful word that a model marked also names its next
   two readings, in the app, `folio marks` and `add_marks` ("by the model"), and in the marks stored
   with a text. Results are in [DESIGN.md](DESIGN.md#points-and-accents).
+- **Schleiermacher's Republic beside the Greek**, from the edition of 1870 (`tool/platos_staat.py` leaves out its
+  editor's notes); so all 31 works that he translated are there. The Meno no longer has two pages twice.
 - **Checking a scanned text without six rows of buttons**: in `ProofreadPage` the passage, the
   jumps, OCR and what reads the scan, and the corrections stand in one bar, and the state of the
   passage and saving stay in view below the text. On a phone a missing scan takes one line. Models of
