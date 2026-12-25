@@ -309,6 +309,9 @@ class _TeiWalker {
     // What a papyrus calls its parts, such as "recto", is not on it.
     if (lines && name == 'head') return;
     if (_divisions.contains(name)) return _division(e, name, n);
+    // Perseus has the names of speakers in prose as labels.
+    final speaks = name == 'speaker' || name == 'label' && e.parentElement?.localName == 'said';
+    if (_part != null && speaks) _line();
     if (_part != null && name != 'head' && _units.contains(name)) {
       _write(' ');
       _children(e);
@@ -554,6 +557,17 @@ class _TeiWalker {
     } else {
       _write(' ');
     }
+  }
+
+  /// Begins a line inside a passage, for the turn of a speaker.
+  void _line() {
+    final text = _text.toString();
+    if (text.trim().isEmpty) return;
+    // The space that ends the text becomes the end of the line, so that what is
+    // known by its place stays there.
+    _text.clear();
+    _text.write('${_space ? text.substring(0, text.length - 1) : text}\n');
+    _space = true;
   }
 
   void _write(String s) {

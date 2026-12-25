@@ -9,6 +9,13 @@ Completed plan items and lanes, newest first.
   passage and saving stay in view below the text. On a phone a missing scan takes one line. Models of
   several sizes that analyse the words of a language are one card with a menu (Latin had three), and
   long entries of a `ChoiceMenu` wrap.
+- **Speakers in Plato begin a line**, in Greek and in the translations, and in the dialogues of Perseus such as
+  Lucian's. The sections of Stephanus stay the passages, because Plato is cited by them and the translations
+  stand beside the Greek by them. The names are a fixed list, since `Yes.` and `Certainly.` look like speakers.
+  Checked against the Greek: all 63 sections of Jowett's *Euthyphro* and 241 of 249 of his *Sophist* have as many
+  turns, and works that Socrates tells, such as the *Republic*, have none. Quick exchanges in the *Gorgias* and
+  *Meno* stay as Burnet prints them, with dashes. Texts that are installed already keep their form until they are
+  downloaded again.
 - **Cross-references of the Bible**: below a verse the app lists the places that belong to it, the best first by
   the votes of readers, with their text: from the edition itself, or from another Bible where a New Testament
   does not have what it quotes. 340,000 places from OpenBible.info, most of them from the Treasury of Scripture

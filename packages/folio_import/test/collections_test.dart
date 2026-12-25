@@ -97,6 +97,25 @@ void main() {
     expect(files.asked.single, startsWith('https://raw.githubusercontent.com/OpenGreekAndLatin/'));
   });
 
+  test('speakers in prose begin a line, and marks stay where they are', () async {
+    final files = Files({
+      'data/tlg0059/tlg001/tlg0059.tlg001.perseus-grc1.xml':
+          '<TEI><text><body><div type="edition" n="urn:cts:greekLit:x"><div type="textpart" n="2">'
+          '<p><said who="#a"><milestone n="2a" unit="section"/><label>ΕΥΘ.</label> τί νεώτερον;</said></p>'
+          '<p><said who="#b"><label>ΣΩ.</label> οὔτοι <note>δή</note>γε.</said></p>'
+          '<sp><speaker>ΕΥΘ.</speaker><p>τί <milestone n="2b" unit="section"/>φῄς;</p></sp>'
+          '</div></div></body></text></TEI>',
+    });
+    final work = Work('tlg0059.tlg001.perseus-grc1\tgrc\t5\tPlato\tEuthyphro');
+    final r = await named('perseus-greek').entry(work).build(files.call);
+    final pack = Pack.open(r.pack.build());
+    expect(pack.passageText(0), 'ΕΥΘ. τί νεώτερον;\nΣΩ. οὔτοι γε.\nΕΥΘ. τί φῄς;');
+    expect(
+      {for (final a in pack.annotations) a.data['n'] ?? a.type: pack.token(a.start)['text']},
+      {'2a': 'ΕΥΘ', 'note': 'γε', '2b': 'φῄς'},
+    );
+  });
+
   test('a table of contents does not take the numbers of the text', () {
     final r = importTei(
       '<TEI><text><body><div type="edition"><div type="textpart" n="1">'

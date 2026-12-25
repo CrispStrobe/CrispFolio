@@ -19,8 +19,38 @@ void main() {
     );
     final p = Pack.open(r.pack.build());
     expect([for (var i = 0; i < p.passageCount; i++) p.refs[i]], ['2a', '2b']);
-    expect(p.passageText(0), 'ΕΥΘ. Τί νεώτερον, ὦ Σώκρατες; ΣΩ. Οὔτοι δή.');
+    expect(p.passageText(0), 'ΕΥΘ. Τί νεώτερον, ὦ Σώκρατες;\nΣΩ. Οὔτοι δή.');
     expect(p.passageText(1), 'ΕΥΘ. Τί φῄς;');
+  });
+
+  test('each speaker of Plato begins a line', () {
+    String lines(String text) {
+      final info = PackInfo(
+        id: 'x',
+        title: 'x',
+        language: 'en',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'x',
+        source: 'x',
+      );
+      return Pack.open(
+        importPlato('[{"ref":"6d","text":"$text"}]', info).pack.build(),
+      ).passageText(0).replaceAll('\n', ' / ');
+    }
+
+    expect(
+      lines(
+        'Well, what I said was true, Socrates. Socrates. Perhaps. Euthyphro. Yes. So they are.',
+      ),
+      'Well, what I said was true, Socrates. / Socrates. Perhaps. / Euthyphro. Yes. So they are.',
+    );
+    expect(
+      lines('Is it so? Y. Soc. Certainly. Str. Good.'),
+      'Is it so? / Y. Soc. Certainly. / Str. Good.',
+    );
+    expect(lines('οὐκ ὄντα. ΝΕ. ΣΩ. Τί μήν; ΞΕ. Ταύτῃ'), 'οὐκ ὄντα. / ΝΕ. ΣΩ. Τί μήν; / ΞΕ. Ταύτῃ');
+    // Quick exchanges are printed so in some of the dialogues.
+    expect(lines('Ἔστι ταῦτα; —Ναί. —Καλῶς.'), 'Ἔστι ταῦτα; —Ναί. —Καλῶς.');
   });
 
   test('bad Plato rows are refused', () {
