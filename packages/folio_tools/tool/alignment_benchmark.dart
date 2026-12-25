@@ -26,16 +26,15 @@
 /// are used, if the words agree. The texts are in `$FOLIO_HOME`.
 library;
 
-import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_tools/io.dart';
-import 'package:folio_translate/folio_translate.dart';
+
+import 'src/kept_encoder.dart';
 
 const _trials = ['plain', 'scan', 'gaps', 'margin', 'volume', 'wrong'];
 
@@ -64,7 +63,7 @@ Future<void> main(List<String> arguments) async {
   };
   final encoder = model == null
       ? null
-      : _Kept(await FolderLibrary.standard().encoder(model), option('keep'));
+      : KeptEncoder(await FolderLibrary.standard().encoder(model), option('keep'));
   for (final trial in only.isEmpty ? _trials : only) {
     for (final (i, w) in works.indexed) {
       final before = works[(i + works.length - 1) % works.length].translation;
@@ -100,36 +99,6 @@ Future<void> main(List<String> arguments) async {
     }
   }
   exit(0);
-}
-
-/// Keeps what an encoder has found.
-class _Kept implements Encoder {
-  _Kept(this._encoder, this._folder);
-
-  final Encoder _encoder;
-  final String? _folder;
-  final _known = <String, Float32List>{};
-
-  File? _file(String text) => _folder == null
-      ? null
-      : File('$_folder/${sha1.convert(utf8.encode(text)).toString().substring(0, 20)}.f32');
-
-  @override
-  Stream<Float32List> encode(List<String> texts) async* {
-    for (final t in texts) {
-      final file = _file(t);
-      if (!_known.containsKey(t) && file != null && file.existsSync()) {
-        _known[t] = Float32List.sublistView(file.readAsBytesSync());
-      }
-    }
-    final rest = {...texts.where((t) => !_known.containsKey(t))}.toList();
-    var i = 0;
-    await for (final d in _encoder.encode(rest)) {
-      _known[rest[i]] = d;
-      _file(rest[i++])?.writeAsBytesSync(Uint8List.sublistView(d));
-    }
-    yield* Stream.fromIterable([for (final t in texts) _known[t]!]);
-  }
 }
 
 String _share(double v) => '${(100 * v).toStringAsFixed(1).padLeft(5)} %';
