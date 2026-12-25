@@ -146,11 +146,6 @@ class TranslationLinks {
   /// sentences mean the same.
   bool? tryNumbers;
 
-  /// Whether the translation had to be matched, and how sure that is. Null if
-  /// both texts are divided alike.
-  bool? get matchReliable => _reliable;
-  bool? _reliable;
-
   /// Does the work in small steps. Each gives the share that is done.
   Iterable<double> run() sync* {
     yield* learn();
@@ -163,7 +158,7 @@ class TranslationLinks {
   /// the sentences first if the texts are divided differently.
   Iterable<double> learn() sync* {
     yield* _matched();
-    yield* _aligner.learn().map((v) => _reliable == null ? v : (1 + v) / 2);
+    yield* _aligner.learn().map((v) => _matcher == null ? v : (1 + v) / 2);
   }
 
   /// The sentences for a [WordLinkModel], none if people have linked the texts.
@@ -204,7 +199,6 @@ class TranslationLinks {
           '"${_source.info.id}" and "${_translation.info.id}" have nothing in common',
         );
       }
-      _reliable = matcher.reliable;
       _translation = Pack.open(matcher.build(id: matchedId(_source.info.id, _translation.info.id)));
     }
     _aligner = TextAligner(_source, _translation, helpers: _helpers);

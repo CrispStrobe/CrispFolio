@@ -5,7 +5,8 @@
 ///
 /// The numbers of the translation are hidden: it becomes pieces of 400 words, as
 /// if they were pages. [TextMatcher] divides it anew, and each word is looked
-/// up: is it back in its own passage? The trials:
+/// up: is it back in its own passage? If the translation has no mark for some
+/// passages, their words belong to the last one marked before. The trials:
 ///
 /// - `plain`: nothing else is changed.
 /// - `scan`: one letter in 25 is misread, and each page has a heading with its
@@ -40,7 +41,7 @@ const _trials = ['plain', 'scan', 'gaps', 'margin', 'volume', 'wrong'];
 
 /// A translation without its numbers, and for each word the passage of the
 /// source it belongs to, or -1.
-typedef Hidden = ({Pack source, Pack translation, Int32List truth});
+typedef Hidden = ({Pack source, Pack translation, Int32List truth, Int32List ends});
 
 Future<void> main(List<String> arguments) async {
   final home = Platform.environment['FOLIO_HOME'] ?? '${Platform.environment['HOME']}/.crispfolio';
@@ -93,7 +94,7 @@ Future<void> main(List<String> arguments) async {
       stdout.writeln(
         '${trial.padRight(7)} ${judge(hidden, done, matcher.part)}  '
         'found ${_share(matcher.covered)}  proof ${matcher.proof.toStringAsFixed(3)}  '
-        '${matcher.doubtful.length} weak  ${matcher.reliable ? 'reliable' : 'doubtful'}  '
+        '${matcher.doubtful.length} weak  ${matcher.trust.name.padRight(11)}  '
         '${(watch.elapsedMilliseconds / 1000).toStringAsFixed(1).padLeft(5)} s  ${w.name}  $used',
       );
     }
@@ -144,8 +145,9 @@ String judge(Hidden hidden, Pack done, ({int from, int to}) part) {
     words++;
     if (t < part.from || t >= part.to) continue;
     final found = places[done.refs[done.passageOf(t - part.from)].split('~').first]!;
-    if (found == wanted) right++;
-    if ((found - wanted).abs() <= 1) near++;
+    final last = hidden.ends[wanted];
+    if (found >= wanted && found <= last) right++;
+    if (found >= wanted - 1 && found <= last + 1) near++;
   }
   if (words == 0) return 'no word belongs here       ';
   return 'right ${_share(right / words)}  near ${_share(near / words)}';
@@ -209,7 +211,23 @@ Hidden hide(
     add(translation, (p) => gaps && p % 10 == 2 ? _missing : places[translation.refs[p]] ?? -1);
   }
   if (trial == 'volume') add(after, (_) => -1);
-  return (source: from, translation: Pack.open(out.build()), truth: Int32List.fromList(truth));
+  return (
+    source: from,
+    translation: Pack.open(out.build()),
+    truth: Int32List.fromList(truth),
+    ends: _ends(from, translation),
+  );
+}
+
+/// The last passage of [source] that the words of each may belong to. Where
+/// [translation] has no mark for a passage, its words are under the one before.
+Int32List _ends(Pack source, Pack translation) {
+  final marked = _places(translation), out = Int32List(source.passageCount);
+  for (var p = out.length - 1, last = p; p >= 0; p--) {
+    out[p] = last;
+    if (marked.containsKey(source.refs[p])) last = p - 1;
+  }
+  return out;
 }
 
 Map<String, int> _places(Pack pack) => {

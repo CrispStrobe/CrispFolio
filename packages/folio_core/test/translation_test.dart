@@ -356,7 +356,7 @@ void main() {
         for (var i = 0; i < 90; i++)
           'a$i': '${say('xu', List.generate(8, (_) => random.nextInt(400)))}.',
       });
-      expect((TextMatcher(source, other)..run().forEach((_) {})).reliable, isFalse);
+      expect((TextMatcher(source, other)..run().forEach((_) {})).trust, MatchTrust.doubtful);
     });
 
     /// The translation of [which], between so many other sentences. They share a
