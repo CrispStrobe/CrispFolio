@@ -237,6 +237,7 @@ the installed texts that have them:
 ./folio marks --accents=yes 'בראשית ברא אלהים את השמים'   # with the accents of the Codex
 ./folio marks --case-endings=no 'ذهب الرجل إلى السوق'  # Arabic without the vowels at the ends of words
 ./folio export <text> --marks=yes --out=marked.docx       # into a file, after add-marks
+./folio correct <scan> --from=<text>,<text>              # words that a program misread, as in a new text
 ```
 
 A model marks words that the texts do not know for sure. The native library of CrispEmbed makes it

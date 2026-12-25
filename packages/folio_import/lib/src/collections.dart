@@ -468,8 +468,9 @@ final List<Collection> collections = [
     packs: (
       at: 'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/57fe77dedc75820368d9286034fc282d1098f6b2/packs',
       notes: const [
-        'Friedrich Schleiermacher’s translation as a computer read it from the printed volumes. It is '
-            'not proofread: words are misread, and some headings and page numbers stand in the text.',
+        'Friedrich Schleiermacher’s translation as a computer read it from the printed volumes. A '
+            'program corrected many misread words, and each keeps what had been read. No person has '
+            'proofread it: some words are still wrong, and some headings stand in the text.',
       ],
     ),
   ),

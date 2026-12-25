@@ -8,7 +8,8 @@
    "part": "Erster Theil, Erster Band",
    "year": 1804,
    "scan": "platonswerke11plat",
-   "bytes": 238782
+   "bytes": 238782,
+   "speakers": ["Sok", "Ph"]
   },
   {
    "tlg": "020",
@@ -35,7 +36,8 @@
    "part": "Erster Theil, Erster Band",
    "year": 1804,
    "scan": "platonswerke11plat",
-   "bytes": 110029
+   "bytes": 110029,
+   "speakers": ["Sok", "Nik", "Lach", "Lysim", "Meles"]
   },
   {
    "tlg": "018",
@@ -53,7 +55,8 @@
    "part": "Erster Theil, Zweiter Band",
    "year": 1805,
    "scan": "platonswerke12plat",
-   "bytes": 74956
+   "bytes": 74956,
+   "speakers": ["Sok", "Euth"]
   },
   {
    "tlg": "010",
@@ -80,7 +83,8 @@
    "part": "Erster Theil, Zweiter Band",
    "year": 1805,
    "scan": "platonswerke12plat",
-   "bytes": 65268
+   "bytes": 65268,
+   "speakers": ["Sok", "Krit"]
   },
   {
    "tlg": "027",
@@ -89,7 +93,8 @@
    "part": "Erster Theil, Zweiter Band",
    "year": 1805,
    "scan": "platonswerke12plat",
-   "bytes": 59453
+   "bytes": 59453,
+   "speakers": ["Sok", "Ion"]
   },
   {
    "tlg": "026",
@@ -98,7 +103,8 @@
    "part": "Erster Theil, Zweiter Band",
    "year": 1805,
    "scan": "platonswerke12plat",
-   "bytes": 63951
+   "bytes": 63951,
+   "speakers": ["Sok", "Hip", "Eud"]
   },
   {
    "tlg": "015",
@@ -107,7 +113,8 @@
    "part": "Erster Theil, Zweiter Band",
    "year": 1805,
    "scan": "platonswerke12plat",
-   "bytes": 37934
+   "bytes": 37934,
+   "speakers": ["Sok", "Hip"]
   },
   {
    "tlg": "033",
@@ -116,7 +123,8 @@
    "part": "Erster Theil, Zweiter Band",
    "year": 1805,
    "scan": "platonswerke12plat",
-   "bytes": 45639
+   "bytes": 45639,
+   "speakers": ["Sok", "Min"]
   },
   {
    "tlg": "014",
@@ -125,7 +133,8 @@
    "part": "Erster Theil, Zweiter Band",
    "year": 1805,
    "scan": "platonswerke12plat",
-   "bytes": 65238
+   "bytes": 65238,
+   "speakers": ["Sok", "Alk"]
   },
   {
    "tlg": "023",
@@ -134,7 +143,8 @@
    "part": "Zweiter Theil, Erster Band",
    "year": 1805,
    "scan": "platonswerke21plat",
-   "bytes": 329849
+   "bytes": 329849,
+   "speakers": ["Sok", "Pol", "Kall", "Gorg", "Chaer"]
   },
   {
    "tlg": "006",
@@ -143,7 +153,8 @@
    "part": "Zweiter Theil, Erster Band",
    "year": 1805,
    "scan": "platonswerke21plat",
-   "bytes": 307191
+   "bytes": 307191,
+   "speakers": ["Sok", "Th", "Theod", "Terps", "Eukl"]
   },
   {
    "tlg": "024",
@@ -152,7 +163,8 @@
    "part": "Zweiter Theil, Erster Band",
    "year": 1805,
    "scan": "platonswerke21plat",
-   "bytes": 133539
+   "bytes": 133539,
+   "speakers": ["Sok", "Men", "Kn", "An"]
   },
   {
    "tlg": "021",
@@ -161,7 +173,8 @@
    "part": "Zweiter Theil, Erster Band",
    "year": 1805,
    "scan": "platonswerke21plat",
-   "bytes": 158668
+   "bytes": 158668,
+   "speakers": ["Sok", "Krit"]
   },
   {
    "tlg": "005",
@@ -170,7 +183,8 @@
    "part": "Zweiter Theil, Zweiter Band",
    "year": 1807,
    "scan": "platonswerke22plat",
-   "bytes": 234615
+   "bytes": 234615,
+   "speakers": ["Sok", "Herm", "Krat"]
   },
   {
    "tlg": "007",
@@ -179,7 +193,8 @@
    "part": "Zweiter Theil, Zweiter Band",
    "year": 1807,
    "scan": "platonswerke22plat",
-   "bytes": 215206
+   "bytes": 215206,
+   "speakers": ["Fr", "Th", "Theod", "Sok"]
   },
   {
    "tlg": "008",
@@ -188,7 +203,8 @@
    "part": "Zweiter Theil, Zweiter Band",
    "year": 1807,
    "scan": "platonswerke22plat",
-   "bytes": 238607
+   "bytes": 238607,
+   "speakers": ["Fr", "Sok", "Theod"]
   },
   {
    "tlg": "009",
@@ -215,7 +231,8 @@
    "part": "Zweiter Theil, Dritter Band",
    "year": 1809,
    "scan": "platonswerke23plat",
-   "bytes": 232841
+   "bytes": 232841,
+   "speakers": ["Sok", "Prot", "Phil"]
   },
   {
    "tlg": "017",
@@ -224,7 +241,8 @@
    "part": "Zweiter Theil, Dritter Band",
    "year": 1809,
    "scan": "platonswerke23plat",
-   "bytes": 56418
+   "bytes": 56418,
+   "speakers": ["Sok", "Theag", "Demod"]
   },
   {
    "tlg": "016",
@@ -242,7 +260,8 @@
    "part": "Zweiter Theil, Dritter Band",
    "year": 1809,
    "scan": "platonswerke23plat",
-   "bytes": 145369
+   "bytes": 145369,
+   "speakers": ["Sok", "Alk"]
   },
   {
    "tlg": "028",
@@ -260,7 +279,8 @@
    "part": "Zweiter Theil, Dritter Band",
    "year": 1809,
    "scan": "platonswerke23plat",
-   "bytes": 112674
+   "bytes": 112674,
+   "speakers": ["Sok", "Hip"]
   },
   {
    "tlg": "029",

@@ -564,6 +564,8 @@ const german = {
   'from {0}': 'von {0}',
   'Meaning here: {0}': 'Bedeutung hier: {0}',
   'Other words for "{0}"': 'Andere Wörter für „{0}“',
+  'Corrected by a program; “{0}” had been read':
+      'Von einem Programm berichtigt; gelesen worden war „{0}“',
   'Found by a program, not checked': 'Von einem Programm bestimmt, nicht geprüft',
   'Lemma guessed, not analysed': 'Grundform geraten, nicht bestimmt',
   'Supplied by the editor, in whole or in part': 'Ganz oder teilweise vom Herausgeber ergänzt',

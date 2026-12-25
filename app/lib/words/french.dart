@@ -564,6 +564,8 @@ const french = {
   'from {0}': 'de {0}',
   'Meaning here: {0}': 'Sens ici : {0}',
   'Other words for "{0}"': 'Autres mots pour « {0} »',
+  'Corrected by a program; “{0}” had been read':
+      'Corrigé par un programme ; il avait été lu « {0} »',
   'Found by a program, not checked': 'Déterminé par un programme, non vérifié',
   'Lemma guessed, not analysed': 'Lemme supposé, non analysé',
   'Supplied by the editor, in whole or in part': 'Restitué par l’éditeur, en tout ou en partie',

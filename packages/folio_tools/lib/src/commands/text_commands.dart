@@ -172,6 +172,33 @@ final List<Command> _textCommands = [
     stores: true,
   ),
   Command(
+    'correct',
+    'correct_misreadings',
+    'Puts words right that a program misread in a scanned book, such as "dafs" for "daß" or '
+        '"spracli" for "sprach". It takes a word for misread if no other text has it and it looks '
+        'like one that they have; a word that is only rare or spelled in an old way stays. Learns '
+        'which letters are confused from the text itself. The corrected text is stored as a new '
+        'one, which says for each changed word what was read. It needs texts of the same time and '
+        'spelling, with some 100,000 words, and cannot see a wrong word that also exists.',
+    const [
+      _text,
+      Param(
+        'from',
+        'Ids of well-proofread texts in the same language and spelling, with commas; without it, '
+            'all that are installed',
+      ),
+      Param('id', 'Id of the corrected text; without it, that of the text with -corrected'),
+    ],
+    _correct,
+    (r) => [
+      '${r['corrected']} of ${r['words']} words corrected, by the words of '
+          '${(r['learnt_from'] as List).join(', ')}. Most often:',
+      for (final c in _list(r, 'most_often')) '  ${c['read']} → ${c['printed']}  ${c['times']}×',
+      'Stored as ${r['stored']}. Try: folio read ${r['stored']} <ref>',
+    ].join('\n'),
+    stores: true,
+  ),
+  Command(
     'syntax',
     'read_syntax',
     'Shows the sentences of a passage as trees: below each word stand the words that depend on '

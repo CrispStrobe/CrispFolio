@@ -226,6 +226,51 @@ void main() {
     expect(markModels.first.judged(Reading('x', 0.4, weakest: 0.9)).share, greaterThan(sureShare));
   });
 
+  test('what a program misread is corrected in a copy', () async {
+    Pack text(String id, String words, int times) {
+      final builder = PackBuilder(
+        PackInfo(
+          id: id,
+          title: 'Title of $id',
+          language: 'de',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'By $id',
+          source: 'none',
+          references: 'plain',
+        ),
+      )..passage('1');
+      for (var i = 0; i < times; i++) {
+        for (final w in words.split(' ')) {
+          builder.token(w, after: ' ');
+        }
+      }
+      return Pack.open(builder.build());
+    }
+
+    const said = 'daß die Tugend lehrbar ist sprach er weiß muß';
+    final library = MemoryLibrary([
+      text('known', said, 15000),
+      text('few', said, 10),
+      text('scan', '$said dafs er spracli weifs mufs', 60),
+    ]);
+    Future<Json> correct(Json a) =>
+        commands.firstWhere((c) => c.name == 'correct').call(library, {'text': 'scan', ...a});
+    await expectLater(
+      correct({'from': 'few'}),
+      throwsA(isA<UserError>().having((e) => e.message, 'message', contains('there are 90'))),
+    );
+    final done = await correct({});
+    expect(done['stored'], 'scan-corrected');
+    expect(done['corrected'], 240);
+    expect((done['most_often'] as List).first, containsPair('times', 60));
+    final made = await library.open('scan-corrected');
+    expect(made.passageText(0), contains('muß daß er sprach weiß muß'));
+    expect(made.token(9)[misreadLayer], 'dafs');
+    expect((await library.open('scan')).passageText(0), contains('dafs er spracli weifs'));
+    // What was corrected by a program teaches nothing, unless it is asked for.
+    expect((await correct({'id': 'again'}))['learnt_from'], ['known', 'few']);
+  });
+
   test('a model reads the doubtful words of a whole text', () async {
     PackInfo info(String id) => PackInfo(
       id: id,
@@ -685,6 +730,7 @@ void main() {
             'translate',
             'lemmas',
             'add-marks',
+            'correct',
             'analyse',
             'meanings',
             'prepare',

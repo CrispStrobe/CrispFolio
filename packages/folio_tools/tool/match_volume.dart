@@ -1,7 +1,7 @@
 /// Finds several works in a volume of translations, and divides each like its
 /// source, as `folio align` does for one.
 ///
-///     dart run packages/folio_tools/tool/match_volume.dart [--semantic=<model>] [--keep=<folder>] [--without=<from>-<to>] [--out=<folder> [--as=<name>]] <volume> <text> …
+///     dart run packages/folio_tools/tool/match_volume.dart [--semantic=<model>] [--keep=<folder>] [--without=<from>-<to>] [--no-page-numbers] [--correct=<text>,…] [--speakers=<file>] [--out=<folder> [--as=<name>]] <volume> <text> …
 ///
 /// Prints for each work, in the order of the volume, which words of the volume it
 /// is, and how far that can be relied on. Works that claim the same words are
@@ -9,12 +9,17 @@
 /// sentence is kept in the folder `--keep`; the volume is then read only once.
 /// `--without` leaves out words of the volume, counted from 0, such as a page that was
 /// scanned twice; it prints how the text reads there.
+/// `--no-page-numbers` leaves out the numbers of pages and sheets that were read as text.
+/// `--correct` puts right what a program misread in the volume, by the words of other
+/// texts in its language and spelling. `--speakers` does so with the names in front of
+/// what is said: the file is like tool/schleiermacher_works.json.
 /// `--out` is for the finished texts. With `--as=schleiermacher-deu`, that beside
 /// `tlg0059.tlg012.plato-grc` is called `tlg0059.tlg012.schleiermacher-deu`, so
 /// that the two are known to be one work; if a collection has a text of that name,
 /// its title, edition and source are taken from there. The texts are in `$FOLIO_HOME`.
 library;
 
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:folio_core/folio_core.dart';
@@ -23,6 +28,8 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_tools/io.dart';
 
 import 'src/kept_encoder.dart';
+import 'src/page_marks.dart';
+import 'src/speakers.dart';
 
 typedef _Found = ({String id, int from, int to, String told});
 
@@ -41,6 +48,23 @@ Future<void> main(List<String> arguments) async {
   if (option('without')?.split('-') case [final from, final to]) {
     volume = _without(volume, int.parse(from), int.parse(to));
   }
+  if (arguments.contains('--no-page-numbers')) volume = withoutPageMarks(volume);
+  if (option('correct')?.split(',') case final others?) {
+    volume = Pack.open(
+      correctMisreadings(volume, [for (final id in others) await library.open(id)]),
+    );
+    final read = volume.layer(misreadLayer)!;
+    final n = [
+      for (var t = 0; t < volume.tokenCount; t++)
+        if (read.value(t).isNotEmpty) t,
+    ].length;
+    stdout.writeln('Corrected $n of ${volume.tokenCount} words');
+  }
+  final speakers = <String, List<String>>{
+    if (option('speakers') case final file?)
+      for (final w in (jsonDecode(File(file).readAsStringSync()) as Map)['works'] as List)
+        if ((w as Map)['speakers'] case final List<Object?> names) '.tlg${w['tlg']}.': names.cast(),
+  };
   final model = option('semantic') == null ? null : meaningModel(option('semantic')!);
   final encoder = model == null ? null : KeptEncoder(await library.encoder(model), option('keep'));
 
@@ -65,7 +89,13 @@ Future<void> main(List<String> arguments) async {
           '${[for (final d in best.doubtful) '${_ref(source, d.from)}–${_ref(source, d.to - 1)}'].join(', ')}',
     ));
     if (out != null) {
-      final made = Pack.open(links.pack), name = option('as');
+      final names = [
+        for (final MapEntry(:key, :value) in speakers.entries)
+          if (id.contains(key)) ...value,
+      ];
+      var made = Pack.open(links.pack);
+      if (names.isNotEmpty) made = nameSpeakers(made, names);
+      final name = option('as');
       final as = name == null ? made.info.id : '${id.substring(0, id.lastIndexOf('.'))}.$name';
       final known = (await findEntry(as))?.info();
       final info = PackInfo.fromJson({

@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Misread words of scanned books are put right**: `folio correct <text>` (assistants: `correct_misreadings`)
+  compares a scan with well-proofread texts of its time, learns from the scan itself which letters are
+  confused (`dafs` for `daß`, `ıch` for `ich`, `spracli` for `sprach`), joins words that a line or page has broken
+  and parts those that ran together. What had been read is kept, and the app shows it with the word. All 31
+  works of Schleiermacher's Plato were made anew so, with the names of the speakers and without page numbers.
 - **Schleiermacher's Republic beside the Greek**, from the edition of 1870 (`tool/platos_staat.py` leaves out its
   editor's notes); so all 31 works that he translated are there. The Meno no longer has two pages twice.
 - **Checking a scanned text without six rows of buttons**: in `ProofreadPage` the passage, the

@@ -8,6 +8,7 @@ import 'package:crispfolio/parts/interlinear_text.dart';
 import 'package:crispfolio/parts/passage_text.dart';
 import 'package:crispfolio/words/words.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -123,6 +124,18 @@ void main() {
     await tester.pumpAndSettle();
     await tapWord(tester, 'φῶς');
     expect(find.text('φῶς'), findsWidgets);
+  });
+
+  testWidgets('a corrected word shows what had been read', (tester) async {
+    final scan = verses('scan', 'de', {'1:1': 'Er sprach.'});
+    scan.pack.layer(misreadLayer, ['', 'spracli']);
+    await show(tester, await shelfWith([scan]), desktop);
+    await tester.tap(find.text('Title of scan'));
+    await tester.pumpAndSettle();
+    await tapWord(tester, 'sprach');
+    expect(find.text('Corrected by a program; “spracli” had been read'), findsOneWidget);
+    await tapWord(tester, 'Er');
+    expect(find.textContaining('had been read'), findsNothing);
   });
 
   test('views are kept, and those of earlier versions too', () async {
