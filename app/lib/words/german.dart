@@ -70,6 +70,10 @@ const german = {
   'Texts to download': 'Texte zum Herunterladen',
   'Dictionaries and notes to download': 'Wörterbücher und Anmerkungen zum Herunterladen',
   'Continue at {0}': 'Weiter bei {0}',
+  'Correcting misread words in {0}': 'Falsch gelesene Wörter in {0} werden berichtigt',
+  '{0} words corrected. The corrected text stands beside the old one.':
+      '{0} Wörter berichtigt. Der berichtigte Text steht neben dem alten.',
+  'Correct misread words': 'Falsch gelesene Wörter berichtigen',
   'Finding the dictionary forms of {0}': 'Grundformen werden gesucht: {0}',
   '{0} can now be searched by dictionary form': '{0} lässt sich jetzt nach Grundformen durchsuchen',
   'More about {0}': 'Mehr zu {0}',

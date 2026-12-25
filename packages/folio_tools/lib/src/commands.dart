@@ -19,6 +19,7 @@ import 'alignment_semantics.dart';
 import 'aids.dart';
 import 'analysis.dart';
 import 'columns.dart';
+import 'corrections.dart';
 import 'lemmas.dart';
 import 'meanings.dart';
 import 'library.dart';

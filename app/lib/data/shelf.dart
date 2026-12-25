@@ -1260,6 +1260,43 @@ class Shelf extends ChangeNotifier
     );
   }
 
+  /// The texts that [correct] would compare [item] with, the longest ones first.
+  List<ShelfItem> _correctors(ShelfItem item) {
+    final ids = {for (final p in correctionSources(this, item.info)) p.id};
+    return [
+      for (final i in items)
+        if (ids.contains(i.info.id)) i,
+    ]..sort((a, b) => b.words - a.words);
+  }
+
+  /// Whether a program read [item] from pictures, and there are texts to correct it by.
+  bool canCorrect(ShelfItem item) =>
+      isScanned(item.info) &&
+      !item.info.notes.contains(misreadNote) &&
+      _correctors(item).fold(0, (n, i) => n + i.words) >= correctionWords;
+
+  /// Stores a copy of the text [id] with its misread words corrected, and tells how many
+  /// words that are.
+  Future<int> correct(String id) async {
+    final item = items.firstWhere((i) => i.info.id == id);
+    final sources = <Uint8List>[];
+    // More words than these make it slower, and hardly better.
+    var words = 0;
+    for (final i in _correctors(item)) {
+      if (words > 3000000) break;
+      words += i.words;
+      sources.add(await _bytes(i.info.id));
+    }
+    final bytes = await _addTo((
+      add: build.Addition.corrections,
+      text: await _bytes(id),
+      sources: sources,
+      read: null,
+    ));
+    await add(bytes);
+    return correctedWords(Pack.open(bytes));
+  }
+
   /// Adds the vowel points or accents that the writing of a text leaves out.
   /// Downloads a text that has them if there is none to learn from. A model that
   /// is installed reads the words that such texts leave in doubt.

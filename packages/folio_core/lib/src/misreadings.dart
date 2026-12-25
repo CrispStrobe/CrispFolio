@@ -218,6 +218,10 @@ class Misreadings {
   }
 }
 
+/// Stands in the notes of a text that [correctMisreadings] has changed.
+const misreadNote =
+    'A program corrected words that had been misread; what was read is kept beside them.';
+
 /// The layer that says what a program read where [correctMisreadings] changed a word.
 const misreadLayer = 'misread';
 
@@ -277,11 +281,11 @@ Uint8List correctMisreadings(Pack pack, Iterable<Pack> reference, {String? id}) 
   final out = PackBuilder(
     PackInfo.fromJson({
       ...pack.info.toJson(),
-      'id': id ?? pack.info.id,
-      'notes': [
-        ...pack.info.notes,
-        'A program corrected words that had been misread; what was read is kept beside them.',
-      ],
+      if (id != null) ...{
+        'id': id,
+        'edition': [?pack.info.edition, 'misread words corrected'].join('; '),
+      },
+      'notes': [...pack.info.notes, misreadNote],
     }),
   );
   final read = <String>[];

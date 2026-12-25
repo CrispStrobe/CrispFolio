@@ -185,7 +185,7 @@ final List<Command> _textCommands = [
       Param(
         'from',
         'Ids of well-proofread texts in the same language and spelling, with commas; without it, '
-            'all that are installed',
+            'all installed ones that no program read from pictures',
       ),
       Param('id', 'Id of the corrected text; without it, that of the text with -corrected'),
     ],

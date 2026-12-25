@@ -144,24 +144,13 @@ Future<Json> _marks(Library library, Json a) async {
 Future<Json> _correct(Library library, Json a) async {
   if (library is! WritableLibrary) throw UserError('This library cannot be changed');
   final pack = await library.open(a['text'] as String), info = pack.info;
-  final as = a['id'] as String? ?? '${info.id}-corrected';
+  final as = a['id'] as String? ?? correctedId(info);
   final from =
       (a['from'] as String?)?.split(',').map((s) => s.trim()).toList() ??
-      [
-        for (final p in library.packs)
-          if (p.language == info.language &&
-              p.references != 'lexicon' &&
-              p.id != info.id &&
-              p.id != as)
-            p.id,
-      ];
-  final others = <Pack>[];
-  for (final id in from) {
-    final other = await library.open(id);
-    if (other.layer(misreadLayer) == null || a['from'] != null) others.add(other);
-  }
+      [for (final p in correctionSources(library, info)) p.id];
+  final others = [for (final id in from) await library.open(id)];
   final known = others.fold(0, (n, p) => n + p.tokenCount);
-  if (known < 100000) {
+  if (known < correctionWords) {
     throw UserError(
       'To correct ${info.id}, texts in the same language with 100,000 words or more are needed; '
       'there are $known. Try: folio works --language=${info.language}',

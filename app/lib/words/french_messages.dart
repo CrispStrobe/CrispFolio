@@ -452,6 +452,8 @@ const frenchMessages = {
   'Aristotle row needs ref and text': 'La ligne d’Aristote a besoin d’une référence et d’un texte',
   'Philosophy in translation': 'La philosophie en traduction',
   'Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche': 'Traductions du domaine public de Platon en allemand par Schleiermacher, et d’Aristote, Épictète, Marc Aurèle, Sénèque, Lucrèce, Descartes, Spinoza, Kant, Hume et Nietzsche',
+  'A program corrected words that had been misread; what was read is kept beside them.':
+      'Un programme a corrigé des mots mal lus ; ce qui avait été lu est conservé à côté.',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

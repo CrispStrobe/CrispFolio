@@ -1,5 +1,6 @@
 import 'package:crispfolio/pages/search_page.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -68,6 +69,30 @@ void main() {
     expect(shelf.has('latin-forms'), isTrue);
     expect((await shelf.open('la')).layer('lemma')!.value(0), 'verbum');
     expect(shelf.items.firstWhere((i) => i.info.id == 'la').lemmas, isTrue);
+  });
+  testWidgets('misread words of a scan are corrected in a copy', (tester) async {
+    PackInfo of(String id, String attribution) =>
+        PackInfo.fromJson({...info(id, 'de', 'plain').toJson(), 'attribution': attribution});
+    const said = 'daß er sprach weiß muß ';
+    final shelf = await shelfWith([
+      importPlain(said * 21000, of('clean', 'Someone')),
+      importPlain('${said}dafs er spracli weifs mufs ' * 60, of('scan', 'OCR from somewhere')),
+    ]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.byTooltip('More about Title of clean'));
+    await tester.pumpAndSettle();
+    expect(find.text('Correct misread words'), findsNothing);
+    await tester.tapAt(Offset.zero);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('More about Title of scan'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Correct misread words'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('240 words corrected'), findsWidgets);
+    final made = await shelf.open('scan-corrected');
+    expect(made.passageText(0), contains('daß er sprach weiß muß daß er sprach'));
+    expect(shelf.canCorrect(shelf.items.last), isFalse);
+    expect((await shelf.open('scan')).passageText(0), contains('spracli'));
   });
   testWidgets('words are counted', (tester) async {
     final text = [

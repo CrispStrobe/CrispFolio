@@ -10,6 +10,7 @@ export 'src/cancel.dart';
 export 'src/commands.dart';
 export 'src/contribution.dart';
 export 'src/corpus.dart';
+export 'src/corrections.dart';
 export 'src/download.dart';
 export 'src/evaluate_translation.dart';
 export 'src/export.dart';

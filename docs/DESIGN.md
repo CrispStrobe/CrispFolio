@@ -161,10 +161,11 @@ for passages like one in such a text, no model is needed then; for words of one'
   read, all fit, not counting that the scan often reads 3 for 2.
 - Misread words are corrected first (`Misreadings` in folio_core). A word that no reference text has is
   replaced by a known one if changes of similar letters lead there and that is far more likely than a rare
-  word; how likely each change is, is learnt from the scan in four rounds. The reference for Schleiermacher
-  is the idealism edition (3.1 million words, Fichte to Hegel). In 276,000 words of clean text by authors
-  that were left out it changed 24, some 16 of them real misprints. It cannot see a wrong
-  word that also exists, such as `hatte` for `hätte`.
+  word; how likely each change is, is learnt from the scan in four rounds. Only beginnings of known words
+  are followed, so that a volume of 500,000 words takes seconds. The reference for Schleiermacher is the
+  idealism edition (3.1 million words, Fichte to Hegel). Of 628,000 words of its own clean text, tried on
+  authors or volumes left out, it changed 72, nearly all of them real misprints or words that a line had
+  broken. It cannot see a wrong word that also exists, such as `hatte` for `hätte`.
 - `folio_tools/tool/alignment_benchmark.dart` measures this. Words in the right Stephanus section,
   for six dialogues of Plato (Burnet's Greek, Loeb's English, cut into pages of 400 words):
 
