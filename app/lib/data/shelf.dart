@@ -1272,7 +1272,7 @@ class Shelf extends ChangeNotifier
   /// Whether a program read [item] from pictures, and there are texts to correct it by.
   bool canCorrect(ShelfItem item) =>
       isScanned(item.info) &&
-      !item.info.notes.contains(misreadNote) &&
+      !isCorrected(item.info) &&
       _correctors(item).fold(0, (n, i) => n + i.words) >= correctionWords;
 
   /// Stores a copy of the text [id] with its misread words corrected, and tells how many

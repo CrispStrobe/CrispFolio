@@ -12,6 +12,10 @@ bool isScanned(PackInfo info) =>
     info.notes.contains(misreadNote) ||
     '${info.edition} ${info.attribution}'.contains(RegExp(r'\bOCR\b|text recognition'));
 
+/// Whether misread words of a text have been corrected already.
+bool isCorrected(PackInfo info) =>
+    info.notes.any((n) => n.toLowerCase().contains('a program corrected'));
+
 /// The texts whose words tell which ones of [text] are misread: those in its language
 /// that are not themselves only read by a program.
 List<PackInfo> correctionSources(Library library, PackInfo text) => [
