@@ -14,7 +14,7 @@ import '../words/words.dart';
 /// Collections whose files this platform can fetch.
 final List<Collection> collectionsHere = [
   for (final c in collections)
-    if (!kIsWeb || !c.closedToBrowsers || c.alsoMade) c,
+    if (!kIsWeb || c.inBrowsers) c,
 ];
 
 /// Shows full scholarly & technical provenance for a [Collection] behind `(i)`.
@@ -290,6 +290,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
     final catEntries = widget.collection != null
         ? const <CatalogueEntry>[]
         : [
+            // The website has copies of those whose servers refuse web pages.
             for (final e in catalogue)
               if (!storeBuild || e.info().licence.storeSafe) e,
           ];
