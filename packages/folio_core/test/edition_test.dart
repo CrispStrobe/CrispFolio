@@ -41,6 +41,41 @@ dñs\tdominus\ttoken\tnomen sacrum
       expect(rules[2].apply('itaq;'), 'itaque');
     });
 
+    test('finds a letter with a mark as one character or as two', () {
+      const tsv = 'quā\tquam\ttoken\ndñs\tdominus\ttoken\nā\tam\n^(\\p{L}+)ū\$\t\$1um\tregex';
+      const words = ['quā', 'Dñs', 'terrā', 'uerbū'];
+      const expanded = ['quam', 'Dominus', 'terram', 'uerbum'];
+      String apart(String s) => String.fromCharCodes(decompose(s));
+      for (final table in [tsv, apart(tsv)]) {
+        for (final written in [words, words.map(apart).toList()]) {
+          final pack = _pack('ms', 'la', [
+            ('1', [for (final w in written) (w, ' ')]),
+          ]);
+          final res = expandDiplomatic(pack, abbreviations: parseAbbreviationTable(table));
+          expect([for (final c in res.changes) c.after], expanded);
+          // What the manuscript has is shown and reported as it was.
+          expect([for (final c in res.changes) c.before], written);
+          expect([for (var t = 0; t < 4; t++) res.pack.layer('text')!.value(t)], written);
+        }
+      }
+    });
+
+    test('a rule for a bare mark finds it on every letter, one for a letter not', () {
+      final bare = AbbreviationRule(pattern: '\u0304', expansion: 'm');
+      final regex = AbbreviationRule(
+        pattern: r'\u0304',
+        expansion: 'm',
+        kind: AbbreviationKind.regex,
+      );
+      final letter = AbbreviationRule(pattern: 'e', expansion: 'ae');
+      for (final word in ['quēñ', 'que\u0304n\u0303']) {
+        expect(compose(bare.apply(word)), 'quemñ');
+        expect(compose(regex.apply(word)), 'quemñ');
+        expect(letter.apply(word), word);
+      }
+      expect(bare.apply('quēñ'), 'quemñ');
+    });
+
     test('rejects bad kind or invalid regex', () {
       expect(() => parseAbbreviationTable('a\tb\tunknown'), throwsFormatException);
       expect(() => parseAbbreviationTable('[\tb\tregex'), throwsFormatException);
@@ -184,6 +219,16 @@ iusticia\$\tiustitia\tti before vowel
       expect(filtered.counts[ScreenKind.capitalV], isNull);
       expect(filtered.counts[ScreenKind.ligature], isNull);
     });
+  });
+
+  test('spelling rules find letters with marks however they are written', () {
+    for (final (rule, word) in [('coē', 'coe\u0304lum'), ('coe\u0304', 'coēlum')]) {
+      final spelling = SpellingRule(form: rule, edition: 'caē');
+      expect(spelling.matches(word), isTrue);
+      expect(spelling.apply(word), 'caēlum');
+    }
+    // A letter without the mark is another one.
+    expect(SpellingRule(form: 'coe', edition: 'cae').matches('coe\u0304lum'), isFalse);
   });
 
   group('spellingCandidates', () {

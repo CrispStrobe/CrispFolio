@@ -1202,8 +1202,9 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
           }
         } on Object catch (e) {
           reply.send(['$e']);
+        } finally {
+          rest = Timer(idle, closeModels);
         }
-        rest = Timer(idle, closeModels);
       }
     } finally {
       rest?.cancel();

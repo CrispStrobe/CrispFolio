@@ -3,8 +3,10 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show addPassage;
+import 'package:folio_import/folio_import.dart'
+    show IiifCanvas, IiifManifest, addPassage, selectIiifCanvases;
 import 'package:folio_translate/folio_translate.dart';
+import 'package:folio_translate/native.dart';
 import 'package:http/http.dart' as http;
 
 import 'cancel.dart';
@@ -26,10 +28,11 @@ enum ExpansionMode {
 
 /// What [expandManuscript] re-runs when cached expansion state already exists.
 enum ExpandRedoMode {
-  /// Reuse cached passages unchanged; expand only missing passages.
+  /// Reuse what the same backend and mode made of the same text; expand the rest.
   nothing,
 
   /// Re-run passages previously flagged as doubtful (plus missing passages).
+  /// Another backend may do so, and leaves the other passages as they are.
   doubtful,
 
   /// Re-expand all selected passages from scratch.
@@ -258,31 +261,14 @@ class HtrExpansionBackend implements ExpansionBackend {
   @override
   Future<List<String>> expandPassages(Pack source, List<int> passages, ExpansionMode mode) async {
     if (passages.isEmpty) return const [];
-    // `page` annotations in manuscript packs are point markers (start == end)
-    // placed at the first token of each folio.
-    final pageAnns = [
-      for (final a in source.annotations)
-        if (a.type == 'page') a,
-    ]..sort((a, b) => a.start.compareTo(b.start));
-    String imageFor(int passage) {
-      final start = source.start(passage);
-      String found = '';
-      for (final pa in pageAnns) {
-        if (pa.start <= start) {
-          found = pa.data['image'] ?? '';
-        } else {
-          break;
-        }
-      }
-      return found;
-    }
+    final pages = _pagesOf(source);
 
     final byImage = <String, List<(int outIdx, int passage, HtrLine line)>>{};
     final out = [for (final p in passages) source.passageText(p)];
 
     for (var i = 0; i < passages.length; i++) {
       final p = passages[i];
-      final img = imageFor(p);
+      final img = _pageAt(pages, source.start(p))?.data['image'] ?? '';
       if (img.isEmpty) continue;
       Annotation? lineAnn;
       for (final a in source.annotationsOf(p)) {
@@ -335,6 +321,132 @@ List<String> checkExpansionDoubts(String diplomatic, String expanded) {
   return reasons;
 }
 
+/// What a backend once made of a passage, as the state file keeps it.
+class _Expanded {
+  _Expanded({
+    required this.text,
+    required this.by,
+    required this.mode,
+    this.made,
+    this.source,
+    this.doubts = const [],
+  });
+
+  /// [credit] and [mode] stand for the whole file in states of older versions,
+  /// which do not say what each passage was made with, or from which text.
+  static _Expanded? fromJson(Object? json, {required String credit, required String mode}) {
+    if (json is! Map<String, Object?> || json['text'] is! String) return null;
+    return _Expanded(
+      text: json['text'] as String,
+      by: json['by'] as String? ?? credit,
+      mode: ExpansionMode.values.asNameMap()[json['mode'] ?? mode] ?? ExpansionMode.expand,
+      made: json['made'] as String?,
+      source: json['source'] as String?,
+      doubts: (json['doubts'] as List<Object?>?)?.cast<String>() ?? const [],
+    );
+  }
+
+  final String text, by;
+  final ExpansionMode mode;
+
+  /// The backend with its settings, and the text it had before it. Null if not known.
+  final String? made, source;
+  final List<String> doubts;
+
+  Map<String, Object?> toJson() => {
+    'text': text,
+    'by': by,
+    'mode': mode.name,
+    'made': ?made,
+    'source': ?source,
+    if (doubts.isNotEmpty) 'doubts': doubts,
+  };
+}
+
+/// All that a backend brings along that can change its text.
+String _settingsOf(ExpansionBackend backend) => [
+  backend.credit,
+  if (backend case HtrExpansionBackend(:final recognizer, :final cropMode)) ...[
+    cropMode.name,
+    if (recognizer case NativeHtrEngine(
+      :final recognizerModel,
+      :final recognizerKind,
+      :final recognizerPrompt,
+    )) ...[
+      recognizerModel,
+      recognizerKind.name,
+      recognizerPrompt,
+    ],
+  ],
+].join('\n');
+
+final _column = RegExp(r'(?<=\d[rv])[a-z]$');
+
+/// The folio of [passage]: the page the source marks, or else what its
+/// reference says, without the column (`12r` for `12ra.1`).
+String _folioOf(Pack source, int passage) {
+  if (source.page(source.start(passage)) case final page? when page.isNotEmpty) return page;
+  final ref = source.refs[passage], dot = ref.lastIndexOf('.');
+  return (dot < 0 ? ref : ref.substring(0, dot)).replaceFirst(_column, '');
+}
+
+/// Those of [passages] whose folio [folios] names, as `folio transcribe` reads it.
+List<int> _onFolios(Pack source, List<int> passages, String folios) {
+  final folioOf = {for (final p in passages) p: _folioOf(source, p)};
+  final labels = folioOf.values.toSet().toList();
+  final manifest = IiifManifest(
+    version: 2,
+    id: 'local',
+    title: 'local',
+    canvases: [
+      for (final (i, label) in labels.indexed)
+        IiifCanvas(index: i + 1, id: '$i', label: label, imageUrl: ''),
+    ],
+  );
+  try {
+    final chosen = {for (final c in selectIiifCanvases(manifest, folios)) c.label};
+    return [
+      for (final p in passages)
+        if (chosen.contains(folioOf[p])) p,
+    ];
+  } on FormatException catch (e) {
+    throw UserError(e.message);
+  }
+}
+
+List<Annotation> _pagesOf(Pack source) => [
+  for (final a in source.annotations)
+    if (a.type == 'page') a,
+]..sort((a, b) => a.start.compareTo(b.start));
+
+/// The page that [token] is on. A page is marked at its first token only.
+Annotation? _pageAt(List<Annotation> pages, int token) =>
+    pages.where((a) => a.start <= token).lastOrNull;
+
+Future<Map<String, _Expanded>> _readState(File file, String sourceId) async {
+  if (!file.existsSync()) return {};
+  try {
+    final json = jsonDecode(await file.readAsString()) as Map<String, Object?>;
+    // Left behind by a pack that is gone: other texts have the same references.
+    if (json['source_id'] != sourceId) return {};
+    final credit = json['credit'] as String? ?? '', mode = json['mode'] as String? ?? '';
+    return {
+      for (final MapEntry(:key, :value) in (json['passages'] as Map<String, Object?>).entries)
+        key: ?_Expanded.fromJson(value, credit: credit, mode: mode),
+    };
+  } on FormatException {
+    throw UserError('Damaged file ${file.path}. Delete it to expand "$sourceId" afresh');
+  }
+}
+
+String _labelOf(ExpansionMode mode) => switch (mode) {
+  ExpansionMode.expand => 'Abbreviation expansion',
+  ExpansionMode.normalize => 'Normalised reading',
+};
+
+/// The end of the edition name of every pack expanded from [sourceId].
+String _derivedFrom(String sourceId) => '(derived from $sourceId, unverified)';
+
 /// Derives an optional, provenance-tagged expansion or normalisation pack from
 /// an existing diplomatic pack [sourceId].
 ///
@@ -343,6 +455,9 @@ List<String> checkExpansionDoubts(String diplomatic, String expanded) {
 /// matching manuscript references (`12ra.1`, etc.) and preserved `page`/`line`
 /// coordinate annotations so readers and `folio export --with=` can display
 /// diplomatic and expanded text side by side.
+///
+/// [folioFilter] narrows down what is expanded now (`1r-5v, 12r`). The derived
+/// pack also keeps what earlier runs made of the other folios.
 Future<ExpansionSummary> expandManuscript(
   FolderLibrary library, {
   required String sourceId,
@@ -360,50 +475,56 @@ Future<ExpansionSummary> expandManuscript(
     throw UserError('Output id must differ from diplomatic source pack "$sourceId"');
   }
 
-  final stateDir = Directory('${library.folder.path}/expand_state');
-  stateDir.createSync(recursive: true);
-  final stateFile = File('${stateDir.path}/$outId.json');
-
-  final cachedText = <String, String>{};
-  final cachedDoubts = <String, List<String>>{};
-  if (redo != ExpandRedoMode.all && stateFile.existsSync()) {
-    final raw = jsonDecode(await stateFile.readAsString()) as Map<String, Object?>;
-    final entries = raw['passages'] as Map<String, Object?>? ?? const {};
-    for (final MapEntry(:key, :value) in entries.entries) {
-      if (value is Map<String, Object?>) {
-        final txt = value['text'] as String?;
-        if (txt != null) cachedText[key] = txt;
-        final d = (value['doubts'] as List<Object?>?)?.cast<String>() ?? const [];
-        if (d.isNotEmpty) cachedDoubts[key] = d;
-      }
+  if (File('${library.folder.path}/$outId.folio').existsSync()) {
+    final there = (await library.openTransient(outId)).info;
+    if (!(there.edition ?? '').endsWith(_derivedFrom(sourceId))) {
+      throw UserError(
+        '"$outId" is another text, not one expanded from "$sourceId". Choose another --id',
+      );
     }
   }
 
-  // Select passages (optionally narrowed by folio prefix such as `1r` or `12r`).
-  final selected = <int>[];
-  final filterPrefix = folioFilter?.trim();
-  for (var p = 0; p < source.passageCount; p++) {
-    if (source.end(p) <= source.start(p)) continue;
-    final ref = source.refs[p];
-    if (filterPrefix != null && filterPrefix.isNotEmpty) {
-      if (!ref.startsWith(filterPrefix)) continue;
-    }
-    selected.add(p);
-  }
+  final withText = [
+    for (var p = 0; p < source.passageCount; p++)
+      if (source.end(p) > source.start(p)) p,
+  ];
+  final selected = _onFolios(source, withText, folioFilter ?? '');
   if (selected.isEmpty) {
     throw UserError('No passages selected in "$sourceId"');
   }
 
+  final stateDir = Directory('${library.folder.path}/expand_state');
+  stateDir.createSync(recursive: true);
+  final stateFile = File('${stateDir.path}/$outId.json');
+  final cache = await _readState(stateFile, sourceId);
+
+  final settings = _settingsOf(backend), pages = _pagesOf(source);
+  // A recogniser reads the image, so the place of the line counts as well.
+  String madeOf(int p) => [
+    settings,
+    mode.name,
+    if (backend is HtrExpansionBackend) ...[
+      _pageAt(pages, source.start(p))?.data['image'] ?? '',
+      for (final a in source.annotationsOf(p))
+        if (a.type == 'line') a.data['bbox'] ?? '',
+    ],
+  ].join('\n');
+
   final toRun = <int>[];
   var reused = 0;
   for (final p in selected) {
-    final ref = source.refs[p];
-    final hasCached = cachedText.containsKey(ref);
-    final isDoubtful = (cachedDoubts[ref]?.isNotEmpty ?? false);
+    final earlier = cache[source.refs[p]];
+    final sameText =
+        earlier != null &&
+        earlier.mode == mode &&
+        (earlier.source == null || earlier.source == source.passageText(p));
+    final sameMaker =
+        earlier != null &&
+        (earlier.made == null ? earlier.by == backend.credit : earlier.made == madeOf(p));
     final needRun = switch (redo) {
       ExpandRedoMode.all => true,
-      ExpandRedoMode.nothing => !hasCached,
-      ExpandRedoMode.doubtful => !hasCached || isDoubtful,
+      ExpandRedoMode.nothing => !sameText || !sameMaker,
+      ExpandRedoMode.doubtful => !sameText || earlier.doubts.isNotEmpty,
     };
     if (needRun) {
       toRun.add(p);
@@ -429,14 +550,15 @@ Future<ExpansionSummary> expandManuscript(
       for (var i = 0; i < chunk.length; i++) {
         final p = chunk[i];
         final ref = source.refs[p];
-        final expanded = results[i].trim();
-        final doubts = checkExpansionDoubts(source.passageText(p), expanded);
-        cachedText[ref] = expanded.isEmpty ? source.passageText(p) : expanded;
-        if (doubts.isEmpty) {
-          cachedDoubts.remove(ref);
-        } else {
-          cachedDoubts[ref] = doubts;
-        }
+        final expanded = results[i].trim(), text = source.passageText(p);
+        cache[ref] = _Expanded(
+          text: expanded.isEmpty ? text : expanded,
+          by: backend.credit,
+          mode: mode,
+          made: madeOf(p),
+          source: text,
+          doubts: checkExpansionDoubts(text, expanded),
+        );
         expandedCount++;
       }
       // Atomic checkpoint after each chunk so interrupted runs resume cleanly.
@@ -446,13 +568,7 @@ Future<ExpansionSummary> expandManuscript(
         'output_id': outId,
         'mode': mode.name,
         'credit': backend.credit,
-        'passages': {
-          for (final MapEntry(:key, :value) in cachedText.entries)
-            key: {
-              'text': value,
-              if (cachedDoubts[key] case final d? when d.isNotEmpty) 'doubts': d,
-            },
-        },
+        'passages': cache,
       };
       await part.writeAsString('${const JsonEncoder.withIndent('  ').convert(payload)}\n');
       await part.rename(stateFile.path);
@@ -462,14 +578,25 @@ Future<ExpansionSummary> expandManuscript(
     onProgress?.call(reused, selected.length);
   }
 
+  // Earlier runs may have made some passages in another way.
+  final parts = [
+    for (final p in withText)
+      if (cache[source.refs[p]] case final part?) (p, part),
+  ];
   final srcInfo = source.info;
-  final modeLabel = mode == ExpansionMode.expand ? 'Abbreviation expansion' : 'Normalised reading';
-  final edition = '$modeLabel (derived from $sourceId, unverified)';
-  final attribution = backend.credit.isEmpty
-      ? srcInfo.attribution
-      : '${srcInfo.attribution}; ${mode.name}: ${backend.credit}';
+  final makers = {
+    for (final (_, part) in parts)
+      if (part.by.isNotEmpty) (part.mode, part.by),
+  };
+  final modeLabel = {for (final (_, part) in parts) _labelOf(part.mode)}.join(' / ');
+  final edition = '$modeLabel ${_derivedFrom(sourceId)}';
+  final attribution = [
+    srcInfo.attribution,
+    for (final (how, by) in makers) '${how.name}: $by',
+  ].join('; ');
   final note =
-      '$modeLabel derived from diplomatic pack "$sourceId" by ${backend.credit}. '
+      '$modeLabel derived from diplomatic pack "$sourceId" by '
+      '${{for (final (_, by) in makers) by}.join(', ')}. '
       'Unverified; compare against the immutable diplomatic base text.';
 
   final derivedInfo = PackInfo(
@@ -491,31 +618,16 @@ Future<ExpansionSummary> expandManuscript(
   // Preserve point-marker `page` annotations and per-line coordinate
   // annotations from the source diplomatic pack so FolioScanView aligns with
   // the expanded pack too.
-  final srcPages = [
-    for (final a in source.annotations)
-      if (a.type == 'page') a,
-  ]..sort((a, b) => a.start.compareTo(b.start));
-  final emittedPages = <int>{};
+  final emittedPages = <Annotation>{};
 
-  for (final p in selected) {
-    final ref = source.refs[p];
-    final text = cachedText[ref] ?? source.passageText(p);
+  for (final (p, part) in parts) {
     final tokStart = builder.tokenCount;
-
-    final srcTokStart = source.start(p);
-    var pageIdx = -1;
-    for (var pi = 0; pi < srcPages.length; pi++) {
-      if (srcPages[pi].start <= srcTokStart) {
-        pageIdx = pi;
-      } else {
-        break;
-      }
-    }
-    if (pageIdx >= 0 && emittedPages.add(pageIdx)) {
-      builder.annotations.add(Annotation('page', tokStart, tokStart, srcPages[pageIdx].data));
+    final page = _pageAt(pages, source.start(p));
+    if (page != null && emittedPages.add(page)) {
+      builder.annotations.add(Annotation('page', tokStart, tokStart, page.data));
     }
 
-    addPassage(builder, ref, text);
+    addPassage(builder, source.refs[p], part.text);
     final tokEnd = builder.tokenCount;
 
     if (tokEnd > tokStart) {
@@ -526,18 +638,26 @@ Future<ExpansionSummary> expandManuscript(
             Annotation('line', tokStart, tokEnd, {
               ...ann.data,
               'derived_from': sourceId,
-              'derivation': mode.name,
-              if (backend.credit.isNotEmpty) 'by': backend.credit,
+              'derivation': part.mode.name,
+              if (part.by.isNotEmpty) 'by': part.by,
             }),
           );
           break;
         }
       }
-      if (cachedDoubts[ref] case final doubts? when doubts.isNotEmpty) {
+      final doubts = [
+        ...part.doubts,
+        if (part.source != null && part.source != source.passageText(p)) 'outdated',
+      ];
+      if (doubts.isNotEmpty) {
         builder.annotations.add(
           Annotation('doubt', tokStart, tokEnd, {
             'why': doubts.join(' '),
-            'text': 'Check ${mode.name} against diplomatic "$sourceId": ${doubts.join(', ')}',
+            if (doubts.contains('outdated'))
+              'reason': 'the original has been changed since'
+            else if (doubts.contains('empty'))
+              'reason': 'nothing came back, so this is the original',
+            'text': 'Check ${part.mode.name} against diplomatic "$sourceId": ${doubts.join(', ')}',
           }),
         );
       }

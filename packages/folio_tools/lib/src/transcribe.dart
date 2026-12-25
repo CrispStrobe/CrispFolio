@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_translate/folio_translate.dart';
@@ -18,13 +19,22 @@ const _imageExtensions = {'.png', '.jpg', '.jpeg', '.bmp', '.gif', '.ppm', '.pgm
 
 /// One input folio scheduled for HTR transcription.
 class FolioImageSource {
-  const FolioImageSource({required this.folio, required this.imageRef, required this.loadBytes});
+  const FolioImageSource({
+    required this.folio,
+    required this.imageRef,
+    required this.loadBytes,
+    this.stamp = '',
+  });
 
   /// Folio label (e.g. `1r`, `12v`, `001`).
   final String folio;
 
   /// Local path or IIIF image URL recorded in the `page` annotation.
   final String imageRef;
+
+  /// Changes with the image if another one can take its place under the same
+  /// [imageRef], as files can.
+  final String stamp;
 
   /// Loads the encoded image bytes (PNG/JPEG/BMP/etc.) on demand.
   final Future<Uint8List> Function() loadBytes;
@@ -90,56 +100,62 @@ ManuscriptPage htrPageToManuscriptPage(
   String image = '',
 }) {
   // Group reading-ordered lines by detected column index so multi-column
-  // codices receive `12ra.1` / `12rb.1` refs automatically.
-  final byColumn = <int, List<HtrLine>>{};
-  for (final line in page.lines) {
-    byColumn.putIfAbsent(line.column, () => []).add(line);
-  }
+  // codices receive `12ra.1` / `12rb.1` refs automatically. What stands in the
+  // margin or above the text does not belong to it, even in the same column.
   final regionTypes = {for (final r in page.regions) r.id: r.type};
-  final sortedCols = byColumn.keys.toList()..sort();
+  bool isMarginal(String? type) =>
+      type != null && ManuscriptRegion(id: '', type: type, lines: const []).isMarginal;
+  final groups = <int, Map<String, List<HtrLine>>>{};
+  for (final line in page.lines) {
+    final type = regionTypes[line.regionId];
+    final column = groups.putIfAbsent(line.column, () => {'': []});
+    (column[isMarginal(type) ? type! : ''] ??= []).add(line);
+  }
   final regions = <ManuscriptRegion>[];
 
-  for (final col in sortedCols) {
-    final colLines = byColumn[col]!;
-    var minX = 1 << 30, minY = 1 << 30, maxX = 0, maxY = 0;
-    final msLines = <ManuscriptLine>[];
-    String? colType;
-
-    for (final l in colLines) {
-      colType ??= regionTypes[l.regionId];
-      final bl = [for (final p in l.baseline) (x: p.x.round(), y: p.y.round())];
-      final poly = [for (final p in l.boundary) (x: p.x.round(), y: p.y.round())];
-      Box? box;
-      if (l.bbox.length >= 4) {
-        final x0 = l.bbox[0].floor();
-        final y0 = l.bbox[1].floor();
-        final x1 = l.bbox[2].ceil();
-        final y1 = l.bbox[3].ceil();
-        if (x1 > x0 && y1 > y0) {
-          box = (x: x0, y: y0, width: x1 - x0, height: y1 - y0);
-          if (x0 < minX) minX = x0;
-          if (y0 < minY) minY = y0;
-          if (x1 > maxX) maxX = x1;
-          if (y1 > maxY) maxY = y1;
+  for (final col in groups.keys.toList()..sort()) {
+    for (final MapEntry(key: margin, value: lines) in groups[col]!.entries) {
+      if (lines.isEmpty) continue;
+      var minX = 1 << 30, minY = 1 << 30, maxX = 0, maxY = 0;
+      final msLines = <ManuscriptLine>[];
+      for (final l in lines) {
+        Box? box;
+        if (l.bbox.length >= 4) {
+          final x0 = l.bbox[0].floor();
+          final y0 = l.bbox[1].floor();
+          final x1 = l.bbox[2].ceil();
+          final y1 = l.bbox[3].ceil();
+          if (x1 > x0 && y1 > y0) {
+            box = (x: x0, y: y0, width: x1 - x0, height: y1 - y0);
+            if (x0 < minX) minX = x0;
+            if (y0 < minY) minY = y0;
+            if (x1 > maxX) maxX = x1;
+            if (y1 > maxY) maxY = y1;
+          }
         }
+        msLines.add(
+          ManuscriptLine(
+            id: l.id,
+            text: l.text,
+            baseline: [for (final p in l.baseline) (x: p.x.round(), y: p.y.round())],
+            polygon: [for (final p in l.boundary) (x: p.x.round(), y: p.y.round())],
+            box: box,
+            confidence: l.confidence >= 0 ? l.confidence : null,
+          ),
+        );
       }
-      msLines.add(
-        ManuscriptLine(
-          id: l.id,
-          text: l.text,
-          baseline: bl,
-          polygon: poly,
-          box: box,
-          confidence: l.confidence >= 0 ? l.confidence : null,
-        ),
-      );
-    }
-    if (msLines.isNotEmpty) {
-      final regBox = maxX > minX && maxY > minY
-          ? (x: minX, y: minY, width: maxX - minX, height: maxY - minY)
-          : null;
+      final type = margin.isNotEmpty
+          ? margin
+          : [for (final l in lines) ?regionTypes[l.regionId]].firstOrNull ?? 'MainZone';
       regions.add(
-        ManuscriptRegion(id: 'col_$col', type: colType ?? 'MainZone', lines: msLines, box: regBox),
+        ManuscriptRegion(
+          id: margin.isEmpty ? 'col_$col' : 'col_${col}_$margin',
+          type: type,
+          lines: msLines,
+          box: maxX > minX && maxY > minY
+              ? (x: minX, y: minY, width: maxX - minX, height: maxY - minY)
+              : null,
+        ),
       );
     }
   }
@@ -175,8 +191,10 @@ String folioLabelFromPath(String path, int fallbackIndex) {
 }
 
 /// Resolves image files, folders, or an IIIF Presentation v2/v3 manifest into
-/// an ordered list of [FolioImageSource]s.
-Future<({List<FolioImageSource> sources, IiifManifest? manifest})> resolveFolioSources(
+/// an ordered list of [FolioImageSource]s. `withoutImage` names the chosen
+/// folios for which a manifest has no image.
+Future<({List<FolioImageSource> sources, IiifManifest? manifest, List<String> withoutImage})>
+resolveFolioSources(
   List<String> inputs, {
   String? folioRange,
   int maxImageWidth = 2000,
@@ -208,18 +226,16 @@ Future<({List<FolioImageSource> sources, IiifManifest? manifest})> resolveFolioS
           manifestJson = await File(single).readAsString();
         }
         final manifest = parseIiifManifest(manifestJson, maxHeight: maxImageWidth);
-        final canvases = (folioRange == null || folioRange.trim().isEmpty)
-            ? manifest.canvases
-            : selectIiifCanvases(manifest, folioRange);
-        if (canvases.isEmpty) {
-          throw UserError('No canvases matched${folioRange == null ? '' : ' "$folioRange"'}');
-        }
-        final sources = <FolioImageSource>[];
+        final canvases = _chosen(manifest, folioRange);
+        final sources = <FolioImageSource>[], withoutImage = <String>[];
         for (var i = 0; i < canvases.length; i++) {
           final canvas = canvases[i];
           final imageUrl = canvas.imageUriForHeight(maxImageWidth).toString();
-          if (imageUrl.isEmpty) continue;
           final folio = canvas.label.isNotEmpty ? canvas.label : '${canvas.index}';
+          if (imageUrl.isEmpty) {
+            withoutImage.add(folio);
+            continue;
+          }
           sources.add(
             FolioImageSource(
               folio: folio,
@@ -239,7 +255,7 @@ Future<({List<FolioImageSource> sources, IiifManifest? manifest})> resolveFolioS
             ),
           );
         }
-        return (sources: sources, manifest: manifest);
+        return (sources: sources, manifest: manifest, withoutImage: withoutImage);
       } finally {
         if (ownClient) httpClient.close();
       }
@@ -272,15 +288,29 @@ Future<({List<FolioImageSource> sources, IiifManifest? manifest})> resolveFolioS
   for (var i = 0; i < files.length; i++) {
     final file = files[i];
     final folio = folioLabelFromPath(file.path, i + 1);
+    final now = file.statSync();
     sources.add(
-      FolioImageSource(folio: folio, imageRef: file.path, loadBytes: () => file.readAsBytes()),
+      FolioImageSource(
+        folio: folio,
+        imageRef: file.path,
+        loadBytes: () => file.readAsBytes(),
+        stamp: '${now.size} ${now.modified.microsecondsSinceEpoch}',
+      ),
     );
   }
   if (folioRange != null && folioRange.trim().isNotEmpty) {
     final selected = _filterSourcesByRange(sources, folioRange);
-    return (sources: selected, manifest: null);
+    return (sources: selected, manifest: null, withoutImage: const <String>[]);
   }
-  return (sources: sources, manifest: null);
+  return (sources: sources, manifest: null, withoutImage: const <String>[]);
+}
+
+List<IiifCanvas> _chosen(IiifManifest manifest, String? range) {
+  try {
+    return selectIiifCanvases(manifest, range ?? '');
+  } on FormatException catch (e) {
+    throw UserError(e.message);
+  }
 }
 
 bool _hasImageExtension(String path) {
@@ -313,14 +343,15 @@ List<FolioImageSource> _filterSourcesByRange(List<FolioImageSource> sources, Str
         IiifCanvas(index: i + 1, id: '$i', label: sources[i].folio, imageUrl: sources[i].imageRef),
     ],
   );
-  final chosen = selectIiifCanvases(manifest, range);
-  return [for (final c in chosen) sources[int.parse(c.id)]];
+  return [for (final c in _chosen(manifest, range)) sources[int.parse(c.id)]];
 }
 
-String _safeFileKey(String folio, int index) {
-  final clean = folio.replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_');
-  final pad = (index + 1).toString().padLeft(4, '0');
-  return '${pad}_$clean.json';
+/// The file for a finished folio. It depends on the image, not on the place
+/// among the folios, so that it is found again when others are chosen.
+String _fileNameFor(FolioImageSource source) {
+  final clean = source.folio.replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_');
+  final image = '${sha256.convert(utf8.encode(source.imageRef))}'.substring(0, 12);
+  return '${clean.length > 60 ? clean.substring(0, 60) : clean}_$image.json';
 }
 
 /// Resumable, cancellable diplomatic manuscript transcription.
@@ -369,13 +400,21 @@ Future<TranscriptionSummary> transcribeManuscript(
   for (var i = 0; i < sources.length; i++) {
     cancel?.throwIfCancelled();
     final source = sources[i];
-    final cacheFile = File('${stateDir.path}/${_safeFileKey(source.folio, i)}');
+    final cacheFile = File('${stateDir.path}/${_fileNameFor(source)}');
     // Another image, model or setting gives another text.
     final made = [
       source.imageRef,
-      if (engine case NativeHtrEngine(:final segmenterModel, :final recognizerModel)) ...[
+      source.stamp,
+      if (engine case NativeHtrEngine(
+        :final segmenterModel,
+        :final recognizerModel,
+        :final recognizerKind,
+        :final recognizerPrompt,
+      )) ...[
         segmenterModel,
         recognizerModel,
+        recognizerKind.name,
+        recognizerPrompt,
       ],
       '$baselineThreshold $regionThreshold ${cropMode.name}',
     ].join('\n');
@@ -385,8 +424,20 @@ Future<TranscriptionSummary> transcribeManuscript(
         ? jsonDecode(await cacheFile.readAsString()) as Map<String, Object?>
         : null;
 
+    // Another model may improve doubtful lines, but only in the same image: the
+    // places of the lines are counted in its pixels. No stamp says nothing.
     final canUseCache =
-        earlier != null && (effectiveRedo == HtrRedoMode.doubtful || earlier['made'] == made);
+        earlier != null &&
+        (effectiveRedo == HtrRedoMode.doubtful
+            ? [source.stamp, ''].contains(earlier['stamp']) || source.stamp.isEmpty
+            : earlier['made'] == made);
+
+    Future<void> store(HtrPageResult page, {Object? as}) async {
+      final part = File('${cacheFile.path}.part');
+      final json = {'made': as ?? made, 'stamp': source.stamp, ...page.toJson()};
+      await part.writeAsString('${const JsonEncoder.withIndent('  ').convert(json)}\n');
+      await part.rename(cacheFile.path);
+    }
 
     if (effectiveRedo != HtrRedoMode.all && canUseCache) {
       pageResult = HtrPageResult.fromJson(earlier);
@@ -437,11 +488,7 @@ Future<TranscriptionSummary> transcribeManuscript(
               segmenter: pageResult.segmenter,
               recognizer: combinedRec,
             );
-            final part = File('${cacheFile.path}.part');
-            await part.writeAsString(
-              '${const JsonEncoder.withIndent('  ').convert({'made': earlier['made'] ?? made, ...pageResult.toJson()})}\n',
-            );
-            await part.rename(cacheFile.path);
+            await store(pageResult, as: earlier['made']);
           }
           transcribed++;
         } else {
@@ -452,11 +499,7 @@ Future<TranscriptionSummary> transcribeManuscript(
             cropMode: cropMode,
           );
           linesRedone += doubtfulIdx.length;
-          final part = File('${cacheFile.path}.part');
-          await part.writeAsString(
-            '${const JsonEncoder.withIndent('  ').convert({'made': made, ...pageResult.toJson()})}\n',
-          );
-          await part.rename(cacheFile.path);
+          await store(pageResult);
           transcribed++;
         }
       } else {
@@ -472,11 +515,7 @@ Future<TranscriptionSummary> transcribeManuscript(
         regionThreshold: regionThreshold,
         cropMode: cropMode,
       );
-      final part = File('${cacheFile.path}.part');
-      await part.writeAsString(
-        '${const JsonEncoder.withIndent('  ').convert({'made': made, ...pageResult.toJson()})}\n',
-      );
-      await part.rename(cacheFile.path);
+      await store(pageResult);
       transcribed++;
     }
 
