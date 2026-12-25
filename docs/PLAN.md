@@ -48,15 +48,16 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    books), `greek-nt-editions` (135 books across Westcott–Hort, Elzevir,
    Stephanus, Scrivener and Antoniades), `ben-yehuda` (715 unpointed
    public-domain Hebrew works, audited per work), `tosefta` (33 unpointed
-   Lieberman Tosefta tractates, CC BY 4.0) and `sefaria-classics` (10 unpointed
-   public-domain Hebrew works). The crisp-diacritics fonts render the first two
-   collections, but tests found pitch, breathing and lexical errors on Byzantine
-   Greek (worse without punctuation), ~32% conflicting vocalizations on
-   modern/literary Hebrew, and acronym/loanword failures — see
-   `CrispStrobe/crisp-diacritics/PLAN.md`. Next: add held-back items once their
-   rights are settled, extract BKV’s large Summa versions, clean OCR texts before
-   prebuilt packs, and build our own vocabulary/definition/context/borrowing/
-   style tools rather than importing the Idealism tools data.
+   Lieberman Tosefta tractates, CC BY 4.0), `sefaria-classics` (10 unpointed
+   public-domain Hebrew works), `midrash` (21 unpointed midrashim) and
+   `minor-tractates` (13 unpointed Talmud minor tractates). The crisp-diacritics
+   fonts render the first two collections, but tests found pitch, breathing and
+   lexical errors on Byzantine Greek (worse without punctuation), ~32%
+   conflicting vocalizations on modern/literary Hebrew, and acronym/loanword
+   failures — see `CrispStrobe/crisp-diacritics/PLAN.md`. Next: add held-back
+   items once their rights are settled, extract BKV’s large Summa versions, clean
+   OCR texts before prebuilt packs, and build our own vocabulary/definition/
+   context/borrowing/style tools rather than importing the Idealism tools data.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
 18. **LOGION**: ask for the licence of the weights behind greCy's transformers.
 19. **Greek corpora** (sizes checked December 2026):

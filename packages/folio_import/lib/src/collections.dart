@@ -816,6 +816,36 @@ final List<Collection> collections = [
     build: _sefariaWork,
   ),
   Collection(
+    id: 'midrash',
+    title: 'Midrash (Sefaria)',
+    about:
+        'Twenty-one unpointed midrashim, from Bereshit Rabbah and Midrash Tanchuma to Pesikta Rabbati, via Sefaria',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Midrashim and editions via Sefaria, https://www.sefaria.org; individual editions and credits '
+        'are listed per work. Pesikta DeRav Kahana (Dov Mandelbaum ed.) is CC BY 4.0; the rest are public domain.',
+    source: 'https://www.sefaria.org',
+    notes: const [
+      'Unpointed Hebrew editions mirrored from Sefaria-Export; source editions are named on each work.',
+      'Most works are public domain; Pesikta DeRav Kahana (Mandelbaum edition) is CC BY 4.0.',
+    ],
+    build: _sefariaWork,
+  ),
+  Collection(
+    id: 'minor-tractates',
+    title: 'Talmud: Minor Tractates',
+    about:
+        'Thirteen minor tractates of the Babylonian Talmud in unpointed Hebrew and Aramaic, Vilna 1883 edition, via Sefaria',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Talmud Bavli, Vilna 1883 ed.; via Sefaria, public domain, https://www.sefaria.org',
+    source: 'https://www.sefaria.org',
+    notes: const [
+      'Unpointed Hebrew/Aramaic text of the thirteen minor tractates from the Vilna Talmud, via Sefaria.',
+      'Public domain; includes Avadim, Derekh Eretz, Gerim, Kallah, Kutim, Mezuzah, Sefer Torah, Semachot, Soferim, Tefillin and Tzitzit.',
+    ],
+    build: _sefariaWork,
+  ),
+  Collection(
     id: 'scta',
     title: 'SCTA: scholastic commentaries',
     about:

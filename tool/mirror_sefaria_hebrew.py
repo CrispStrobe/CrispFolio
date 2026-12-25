@@ -75,6 +75,32 @@ CLASSICS = [
 ]
 CLASSICS_BY_TITLE = {c[0]: c for c in CLASSICS}
 
+MIDRASH_TITLES = [
+    "Aggadat Bereshit",
+    "Bereshit Rabbah",
+    "Mekhilta DeRabbi Shimon Ben Yochai",
+    "Midrash Aggadah",
+    "Midrash Lekach Tov",
+    "Midrash Lekach Tov on Ecclesiastes",
+    "Midrash Lekach Tov on Esther",
+    "Midrash Lekach Tov on Lamentations",
+    "Midrash Lekach Tov on Ruth",
+    "Midrash Lekach Tov on Song of Songs",
+    "Midrash Sekhel Tov",
+    "Midrash Shmuel",
+    "Midrash Tanchuma Buber",
+    "Midrash Tehillim",
+    "Pesikta DeRav Kahana",
+    "Pesikta Rabbati",
+    "Seder Olam Zutta",
+    "Sefer HaYashar (midrash)",
+    "Sifrei Aggadah on Esther",
+    "Tanna DeBei Eliyahu Rabbah",
+    "Tanna DeBei Eliyahu Zuta",
+]
+
+MIDRASH_SET = set(MIDRASH_TITLES)
+
 
 def sha256_bytes(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
@@ -144,6 +170,87 @@ def make_snapshot() -> dict:
                 "sha256": "",
             })
             continue
+        if title in MIDRASH_SET and versions:
+            vs = [v for v in versions if v.get("role") == "main"
+                  and (v.get("pointing_ratio") or 0) < 0.05
+                  and v.get("lane") in ("cc0", "by")
+                  and (v.get("rights") or {}).get("pass") is True]
+            if len(vs) != 1:
+                raise RuntimeError(f"expected one unpointed permissive version for midrash {title!r}, got {len(vs)}")
+            v = vs[0]
+            lic = v.get("license") or ""
+            licence = "CC-BY-4.0" if lic == "CC-BY" else "LicenseRef-Public-Domain"
+            edition_title = v.get("versionTitle") or ""
+            m_year = re.search(r"\b(1[5-9]\d{2}|20\d{2})\b", edition_title)
+            fmt = "api" if "/api/v3/texts/" in (v.get("url") or "") else "gcs"
+            work_id = slugify(title)
+            works.append({
+                "collection": "midrash",
+                "author_id": "midrash",
+                "author": "Midrash",
+                "work_id": work_id,
+                "title": title,
+                "original_title": w.get("heTitle") or "",
+                "source_id": "sefaria-midrash",
+                "variant_id": "he-json",
+                "language": "he",
+                "licence": licence,
+                "credit": f"{title}, {edition_title}; via Sefaria, "
+                          f"{'CC BY 4.0' if licence == 'CC-BY-4.0' else 'public domain'}, https://www.sefaria.org",
+                "source_title": title,
+                "edition_title": edition_title,
+                "publisher": "",
+                "editor": "",
+                "year": m_year.group(1) if m_year else "",
+                "expected_json_licence": lic,
+                "format": fmt,
+                "notes": "Hebrew, unpointed; " + "; ".join(categories),
+                "source_url": v["url"],
+                "source_file": v.get("file") or "",
+                "registry_sha256": v.get("sha256") or "",
+                "rights": v.get("rights") or {},
+                "file": "",
+                "bytes": 0,
+                "sha256": "",
+            })
+            continue
+        if title.startswith("Tractate ") and "Minor Tractates" in categories and versions:
+            vs = [v for v in versions if v.get("role") == "main"
+                  and v.get("versionTitle") == "Talmud Bavli, Vilna 1883 ed."
+                  and v.get("license") == "Public Domain" and (v.get("rights") or {}).get("pass") is True]
+            if len(vs) != 1:
+                raise RuntimeError(f"expected one Vilna minor tractate version for {title!r}, got {len(vs)}")
+            v = vs[0]
+            work_id = slugify(title.removeprefix("Tractate "))
+            works.append({
+                "collection": "minor-tractates",
+                "author_id": "talmud",
+                "author": "Talmud",
+                "work_id": work_id,
+                "title": title,
+                "original_title": w.get("heTitle") or "",
+                "source_id": "sefaria-vilna-minor-tractates",
+                "variant_id": "he-json",
+                "language": "he",
+                "licence": "LicenseRef-Public-Domain",
+                "credit": "Talmud Bavli, Vilna 1883 ed.; via Sefaria, public domain, https://www.sefaria.org",
+                "source_title": title,
+                "edition_title": "Talmud Bavli, Vilna 1883 ed.",
+                "publisher": "Vilna",
+                "editor": "",
+                "year": "1883",
+                "expected_json_licence": "Public Domain",
+                "format": "gcs",
+                "notes": "Hebrew/Aramaic, unpointed minor tractate; " + "; ".join(categories),
+                "source_url": v["url"],
+                "source_file": v.get("file") or "",
+                "registry_sha256": v.get("sha256") or "",
+                "rights": v.get("rights") or {},
+                "file": "",
+                "bytes": 0,
+                "sha256": "",
+            })
+            continue
         if title in CLASSICS_BY_TITLE and versions:
             (_, aid, aname, wid, sid, source_title, edition_title, year, publisher, licence, note) = CLASSICS_BY_TITLE[title]
             vs = [v for v in versions if v.get("versionTitle") == edition_title]
@@ -181,8 +288,12 @@ def make_snapshot() -> dict:
                 "bytes": 0,
                 "sha256": "",
             })
-    if len(works) != 43:
-        raise RuntimeError(f"expected 33 Tosefta + 10 classics, got {len(works)}")
+    counts = {}
+    for x in works:
+        counts[x["collection"]] = counts.get(x["collection"], 0) + 1
+    expected = {"tosefta": 33, "sefaria-classics": 10, "midrash": len(MIDRASH_TITLES), "minor-tractates": 13}
+    if counts != expected:
+        raise RuntimeError(f"unexpected Sefaria selection counts: {counts} != {expected}")
     for w in works:
         w["file"] = f"authors/{w['author_id']}/works/{w['work_id']}/{w['source_id']}/{w['variant_id']}.json"
     works.sort(key=lambda w: (w["collection"], w["author_id"], w["work_id"]))
@@ -208,6 +319,16 @@ def make_snapshot() -> dict:
                 "title": "Sefaria: Halakhah and Jewish Thought",
                 "licence": "LicenseRef-Public-Domain",
                 "credit": "Joseph Karo, Moses Maimonides, Isaac Arama, Levi ben Gerson, Saadia Gaon and Hasdai Crescas; via Sefaria, public domain, https://www.sefaria.org",
+            },
+            "midrash": {
+                "title": "Midrash (Sefaria)",
+                "licence": "LicenseRef-Public-Domain",
+                "credit": "Midrashim and editions via Sefaria; individual editions and credits are listed per work; Pesikta DeRav Kahana is CC BY 4.0 (Dov Mandelbaum ed.).",
+            },
+            "minor-tractates": {
+                "title": "Talmud: Minor Tractates (Vilna 1883)",
+                "licence": "LicenseRef-Public-Domain",
+                "credit": "Talmud Bavli, Vilna 1883 ed.; via Sefaria, public domain, https://www.sefaria.org",
             },
         },
         "works": works,

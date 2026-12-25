@@ -16,6 +16,8 @@ import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
+import 'midrash.g.dart' deferred as midrash;
+import 'minor_tractates.g.dart' deferred as minor_tractates;
 import 'papyri.g.dart' deferred as papyri;
 import 'patrologia_graeca.g.dart' deferred as patrologia_graeca;
 import 'patrologia_graeca_migne.g.dart' deferred as patrologia_graeca_migne;
@@ -89,6 +91,12 @@ Future<String> rowsOf(String collection) async {
     case 'sefaria-classics':
       await sefaria_classics.loadLibrary();
       return sefaria_classics.rows;
+    case 'midrash':
+      await midrash.loadLibrary();
+      return midrash.rows;
+    case 'minor-tractates':
+      await minor_tractates.loadLibrary();
+      return minor_tractates.rows;
     case 'editions':
       await editions.loadLibrary();
       return editions.rows;

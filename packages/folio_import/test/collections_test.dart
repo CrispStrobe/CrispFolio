@@ -320,4 +320,19 @@ void main() {
     expect(refsOf(dp), ['Introduction.1', 'Chapter.1']);
     expect(dp.passageText(0), 'פתיחה');
   });
+  test('Midrash and minor tractates collections are complete and store-safe', () async {
+    final midrash = await worksOf(named('midrash'));
+    expect(midrash, hasLength(21));
+    expect(midrash.every((w) => w.language == 'he'), isTrue);
+    final pesikta = midrash.firstWhere((w) => w.id == 'midrash.pesikta-derav-kahana');
+    expect(named('midrash').entry(pesikta).info().licence.id, 'CC-BY-4.0');
+    expect(named('midrash').entry(pesikta).info().licence.storeSafe, isTrue);
+    final bereshit = midrash.firstWhere((w) => w.id == 'midrash.bereshit-rabbah');
+    expect(named('midrash').entry(bereshit).info().licence.id, 'LicenseRef-Public-Domain');
+    final minor = await worksOf(named('minor-tractates'));
+    expect(minor, hasLength(13));
+    expect(minor.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    expect(minor.any((w) => w.id == 'minor-tractates.soferim'), isTrue);
+    expect(named('minor-tractates').entry(minor.first).info().licence.storeSafe, isTrue);
+  });
 }

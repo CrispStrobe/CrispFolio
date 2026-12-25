@@ -758,6 +758,8 @@ COLLECTIONS = {
     'greek-nt-editions': greek_nt_editions,
     'tosefta': lambda: sefaria_hebrew('tosefta'),
     'sefaria-classics': lambda: sefaria_hebrew('sefaria-classics'),
+    'midrash': lambda: sefaria_hebrew('midrash'),
+    'minor-tractates': lambda: sefaria_hebrew('minor-tractates'),
     'editions': editions,
     'dfhg': dfhg,
     'lacus-curtius': lacus,

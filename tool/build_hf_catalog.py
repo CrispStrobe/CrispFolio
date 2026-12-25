@@ -485,10 +485,12 @@ tables under `catalog/` are the same data split by level.
   five public-domain byztxt editions (Westcott–Hort, Elzevir, Stephanus,
   Scrivener, Antoniades), converted from Beta Code to Unicode; snapshot
   `audit/greek_editions_works.json`.
-- **Sefaria Hebrew works:** {len(sef['works'])} unpointed Hebrew works: 33
-  Tosefta tractates (Lieberman edition, CC BY 4.0) and 10 public-domain
+- **Sefaria Hebrew works:** {len(sef['works'])} unpointed Hebrew works:
+  33 Tosefta tractates (Lieberman edition, CC BY 4.0), 10 public-domain
   classics (Shulchan Arukh, Guide for the Perplexed, Eight Chapters, Akeidat
-  Yitzchak, The Wars of the Lord, HaEmunot veHaDeot, Ohr Hashem); snapshot
+  Yitzchak, The Wars of the Lord, HaEmunot veHaDeot, Ohr Hashem), 21 midrashim
+  (Pesikta DeRav Kahana is CC BY 4.0; the others public domain) and 13 minor
+  tractates of the Vilna Talmud (public domain). Snapshot:
   `audit/sefaria_hebrew_works.json`.
 
 Total: **{len(c.variants)} files**, **{total_bytes / 1e6:.1f} MB**.
