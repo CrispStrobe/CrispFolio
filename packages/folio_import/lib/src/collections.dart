@@ -444,10 +444,11 @@ final List<Collection> collections = [
   ),
   Collection(
     id: 'migne-fathers',
-    title: 'Ambrose, Jerome and Bede, after Migne',
+    title: 'Latin church fathers, after Migne',
     about:
-        'Works of three church fathers in Latin: Ambrose on Luke, the Psalms and the duties of the '
-        'clergy, Jerome on the prophets, Matthew and in his letters, Bede on the Bible, time and nature',
+        'Works of eight writers in Latin: Ambrose, Jerome, Hilary, Leo, Gregory the Great and Bede '
+        'on the Bible and in sermons and letters, Boethius on logic, music and arithmetic, Isidore of '
+        'Seville with his Etymologies',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -462,7 +463,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/fd497a0a3f8b491fc0530cf56b5d859fe7ab464b/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/0aad139a2c0ada65f94a5235e69a7286e94628c6/packs',
     build: _migneLatin,
   ),
   Collection(

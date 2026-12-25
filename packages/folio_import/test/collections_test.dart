@@ -220,12 +220,21 @@ void main() {
     expect(pack.resolve('43.391'), [0, 1]);
   });
 
-  test('Ambrose, Jerome and Bede have their packs in our mirror', () async {
+  test('the Latin fathers have their packs in our mirror', () async {
     final collection = named('migne-fathers'), works = await worksOf(collection);
-    expect(works, hasLength(95));
+    expect(works, hasLength(145));
     expect(
       {for (final w in works) w.author},
-      {'Ambrosius Mediolanensis', 'Hieronymus Stridonensis', 'Beda Venerabilis'},
+      {
+        'Ambrosius Mediolanensis',
+        'Hieronymus Stridonensis',
+        'Beda Venerabilis',
+        'Gregorius Magnus',
+        'Leo Magnus',
+        'Isidorus Hispalensis',
+        'Boethius',
+        'Hilarius Pictaviensis',
+      },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('beda-de-templo')));
     expect(

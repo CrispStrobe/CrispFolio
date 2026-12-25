@@ -249,4 +249,35 @@ void main() {
     expect(found.keys, ['1.1.1', '1.2.1', '2.3.1']);
     expect(found.values.join(), isNot(contains(RegExp(r'\d'))));
   });
+
+  test('a page has the number that is given, not that of its heading', () {
+    expect(read([page('PSALMUS CXXXIII.\n\n1. Unum.\n2. Duo.', '123')], 'PSALMUS,#').keys, [
+      '123.1',
+      '123.2',
+    ]);
+  });
+
+  test('verses of the Bible are not paragraphs', () {
+    const text = 'HOMILIA VIII.\nLUC. II, 1-14. In illo tempore.\n\n1. Unum.\n\n2. Duo.';
+    expect(read([page(text)], 'HOMILIA,#').keys, ['8.1', '8.2']);
+  });
+
+  test('a translation into Greek is left out', () {
+    const text = 'CAPUT I.\n\nQuadam die λόγος dixit.\n\nΜίᾳ τῶν ἡμερῶν.\n\nPETR. Placet.';
+    expect(read([page(text)], 'CAPUT,¶,!grc').values, [
+      '[CAPUT I] Quadam die λόγος dixit.',
+      'PETR. Placet.',
+    ]);
+  });
+
+  test('the title before the text is not a paragraph', () {
+    const text =
+        '{{titulus2\n|OperaeTitulus=De divisione \n}}\nDe divisione\n\nQuam magnos.\n\nDivisio.';
+    expect(read([page(text)], '¶'), {'1': 'Quam magnos.', '2': 'Divisio.'});
+  });
+
+  test('a number before the first word of a page belongs to what follows', () {
+    final pages = [page('EPISTOLA I.\n\nUnum.'), page('642\n\nEPISTOLA II.\n\nDuo.')];
+    expect(read(pages, 'EPISTOLA,¶').keys, ['1.1', '2.1']);
+  });
 }

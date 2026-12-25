@@ -21,7 +21,8 @@ import 'web_texts.dart' show TextPage;
 /// below the chapter, `¶` counts paragraphs, long ones in parts, and `/` the lines
 /// of a poem. `=` are parts with only a heading of the wiki, `==…==`.
 /// `~Vall.` are the page numbers of an earlier edition of this name within the
-/// text, which become marks.
+/// text, which become marks. `!grc` leaves out the paragraphs of a translation into
+/// Greek.
 ///
 /// The columns of Migne become marks, by which `42.819` is found. [volume] is
 /// their volume whatever the pages say, one of which is wrong. The part of a page
@@ -37,10 +38,11 @@ ImportResult importMigne(
     ImportResult(PackBuilder(info)),
     [
       for (final l in levels)
-        if (!l.startsWith('~')) l,
+        if (!l.startsWith(RegExp('[~!]'))) l,
     ],
     volume,
     levels.where((l) => l.startsWith('~')).firstOrNull?.substring(1),
+    withoutGreek: levels.contains('!grc'),
   );
   for (final page in pages) {
     reader.read(page);
@@ -51,13 +53,21 @@ ImportResult importMigne(
 typedef _Mark = ({int at, String type, Map<String, String> data});
 
 class _Migne {
-  _Migne(this.result, List<String> division, this._given, this._edition)
-    : words = [for (final d in division) d.startsWith(RegExp('[-?]')) ? d.substring(1) : d],
-      optional = [for (final d in division) d.startsWith('?')],
-      cited = [for (final d in division) !d.startsWith('-')],
-      numbers = [for (final d in division) d == '*' ? 1 : 0];
+  _Migne(
+    this.result,
+    List<String> division,
+    this._given,
+    this._edition, {
+    required this.withoutGreek,
+  }) : words = [for (final d in division) d.startsWith(RegExp('[-?]')) ? d.substring(1) : d],
+       optional = [for (final d in division) d.startsWith('?')],
+       cited = [for (final d in division) !d.startsWith('-')],
+       numbers = [for (final d in division) d == '*' ? 1 : 0];
 
   final ImportResult result;
+
+  /// Whether the paragraphs in Greek are left out, which Migne prints beside the Latin.
+  final bool withoutGreek;
 
   /// The divisions, whether each is part of the reference, and where we are.
   final List<String> words;
@@ -75,6 +85,9 @@ class _Migne {
   final String? _edition;
   var _ref = '', _before = 0;
   final _text = StringBuffer();
+
+  /// Whether the text is only a number so far, which came before the first word of a page.
+  bool _stray = false;
 
   /// Whether the text ends with a space, or has not begun.
   var _open = true;
@@ -97,7 +110,7 @@ class _Migne {
         else if (w == 'CAP')
           '\\((?:CAP|Cap)\\. (?<n$i>[IVXLC]+)\\.?\\)(?=\\s*(?:\\(Cap|\$))|^(?:CAP|Cap)(?:UT|ut)?\\.? (?<h$i>[IVXLC]+)\\.?[ \\t]*\$'
         else if (w == '#')
-          '(?<=^|[\\s:—«"()|\\]-])(?<n$i>\\d{1,3})\\.(?=\\s*\$|\\s*(?:\\(\\d{4}[A-D]?\\)|\\d\\d\\.\\d{4}[A-D]?\\||\\[|(?:\\d+a )?[«"“(—-]*\\s*(?!$_books)\\p{Lu}))'
+          '(?<=^|[\\s:—«"()|\\]-])(?<!\\d-)(?<n$i>\\d{1,3})\\.(?=\\s*\$|\\s*(?:\\(\\d{4}[A-D]?\\)|\\d\\d\\.\\d{4}[A-D]?\\||\\[|(?:\\d+a )?[«"“(—-]*\\s*(?!$_books)\\p{Lu}))'
         else if (w == '%')
           '(?:^|(?<=[.?!»)]\\s))(?:QUAEST(?:IO)?\\.? )?(?:[IVXLC]+-)?(?<n$i>[IVXLC]+)\\.(?=\\s)'
         else
@@ -111,13 +124,20 @@ class _Migne {
     // A page may begin with the end of the last once more.
     _flush();
     _ref = '';
-    final (text, begin) = _withoutContents(_plain(page.text, headings: words.contains('=')));
+    final (text, begin) = _withoutContents(
+      _plain(
+        withoutGreek ? _latinOf(page.text) : page.text,
+        headings: words.contains('='),
+        titled: words.first != '¶',
+      ),
+    );
     if (_edition != null) _pages = _pageNumbers(text);
     _named = _volumeOf.firstMatch(page.text)?[1] ?? _named;
     if (page.part case final part?) {
       numbers.fillRange(0, numbers.length, 0);
       _enter(0, int.parse(part));
     }
+    var given = page.part != null;
 
     var from = 0, level = -1;
     var heading = '';
@@ -140,7 +160,9 @@ class _Migne {
       final after = _isNumber(next)
           ? null
           : signs.skip(i + 1).where((s) => s.$2 == next).firstOrNull;
-      _enter(next, n, after?.$3);
+      // The first heading has the number of the page, however it is printed.
+      _enter(next, next == 0 && given && n != null ? numbers[0] : n, after?.$3);
+      if (next == 0) given = false;
       level = next;
       heading = _isNumber(next) || _isBible(next)
           ? ''
@@ -389,8 +411,15 @@ class _Migne {
     }
     // Before the first division, one passage for each paragraph.
     for (final p in body.split(RegExp(r'\n\s*\n'))) {
-      if (p.replaceAll(_column, '').trim().isNotEmpty) _begin('0.${++_before}');
-      _write(p);
+      if (p.replaceAll(_column, '').trim().isEmpty) {
+        _write(p);
+        continue;
+      }
+      // A whole book may be printed as one.
+      for (final part in p.split(_space).length > 1500 ? _inParts(p) : [p]) {
+        _begin('0.${++_before}');
+        _write(part);
+      }
     }
   }
 
@@ -461,6 +490,12 @@ class _Migne {
     final text = '$_text'.trimRight();
     // Headings and columns without text of their own belong to what follows.
     if (text.isEmpty) return;
+    // Nor does a number before the first word of a page.
+    if ((_ref.isEmpty || _stray) && !text.contains(_letter)) {
+      _stray = true;
+      return;
+    }
+    _stray = false;
     var ref = _ref;
     // Pages may overlap, and then the later one has the whole passage.
     bool overlaps(String other) =>
@@ -552,15 +587,30 @@ final _page = RegExp(
 
 /// Books of the Bible, before which a number is not that of a paragraph: `1. Cor.`
 const _books = r'(?:Cor|Tim|Thess?|Reg|Petr?|Joann?|Par|Paral|Mach|Esdr?|Sam)\b';
+final _title = RegExp(r'\|\s*OperaeTitulus *=([^|\n}]*)');
 final _volumeOf = RegExp(r'Patrologia Latina/(\d+)');
+
+final _greek = RegExp(r'\p{Script=Greek}', unicode: true);
+
+/// The paragraphs that are not in Greek.
+String _latinOf(String text) => text
+    .split('\n')
+    .where((l) => _greek.allMatches(l).length * 2 <= _letter.allMatches(l).length)
+    .join('\n');
 
 /// The text of a page without the markup of the wiki and what it adds.
 /// The [headings] of the wiki begin with a sign of their own if they are asked for.
-String _plain(String source, {bool headings = false}) {
+/// A text not [titled] is without the title that stands once more before it, which would
+/// count as a paragraph.
+String _plain(String source, {bool headings = false, bool titled = true}) {
   var text = source.replaceAll('\r', '').replaceAll(RegExp(r'<!--.*?-->', dotAll: true), '');
+  final title = _title.firstMatch(text)?[1]!.trim() ?? '';
   for (var before = ''; before != text;) {
     before = text;
     text = text.replaceAll(RegExp(r'\{\{[^{}]*\}\}'), '');
+  }
+  if (!titled && title.isNotEmpty) {
+    text = text.replaceFirst(RegExp('^${RegExp.escape(title)}\\s*\\n', multiLine: true), '');
   }
   return text
       .replaceAll(RegExp(r'\[\[Categoria:[^\]]*\]\]', caseSensitive: false), '')
@@ -568,6 +618,7 @@ String _plain(String source, {bool headings = false}) {
       .replaceAllMapped(RegExp(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]'), (m) => m[1]!)
       .replaceAll(RegExp(r'</?[A-Za-z][^<>]*>'), '')
       .replaceAll('&nbsp;', ' ')
+      .replaceAll(RegExp('__[A-Z]+__'), '')
       .replaceAll(RegExp(r"''+"), '')
       .replaceAll(RegExp(r'^=+[ \t]*(?:\d+|[IVX]+|a)?[ \t]*=+[ \t]*$', multiLine: true), '')
       .replaceAllMapped(
@@ -586,7 +637,7 @@ String _plain(String source, {bool headings = false}) {
 /// Lines that are not Migne's: contents with links, titles, notes on the file.
 final _added = RegExp(
   r"^(?:'*\[\[Patrologia Latina/.*|\*+ *\[\[.*| ?- +[A-Z]{2,}.*|"
-  r"''[^\n]*Corpus Corporum project[^\n]*|cc_id:.*|(?:[A-Z]+ CLASSIS|CLASSIS [A-Z]+)\b.*(?:\n+(?:Epistolae quas|COMPLECTENS) .*)?|.*\([^()\n]*\), J\. P\. Migne|"
+  r"[^\n]*Corpus Corporum project[^\n]*|cc_id:.*|(?:[A-Z]+ CLASSIS|CLASSIS [A-Z]+)\b.*(?:\n+(?:Epistolae quas|COMPLECTENS) .*)?|.*\([^()\n]*\), J\. P\. Migne|"
   r"\d\d\.\d{4}[A-D]?|p\. \d{4}|'''[^'\n]*'''|\(no apparatus\)|\* ?ADMONITIO DE SEQUENTIBUS[^\n]*)[ \t]*$",
   multiLine: true,
 );

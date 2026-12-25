@@ -176,9 +176,10 @@ Left out: pages whose source is augustinus.it (no open licence); *De consensu ev
 and *Ad Simplicianum*, which are incomplete; *De octo Dulcitii quaestionibus*, whose questions have no
 regular numbers. The collections `csel` and `patrologia-latina` have most of these.
 
-### Ambrose, Jerome and Bede in Latin (Latin Wikisource)
+### Latin church fathers (Latin Wikisource)
 
-The same source and terms as Augustine: 38 works of Ambrose, 30 of Jerome and 27 of Bede, only from
+The same source and terms as Augustine: 38 works of Ambrose, 30 of Jerome, 27 of Bede, 16 each of
+Isidore of Seville and Boethius, 9 of Hilary of Poitiers, 6 of Gregory the Great and 3 of Leo the Great, only from
 pages that name Corpus Corporum as their source. `tool/migne_fathers.json` has pages, versions and
 divisions. The packs for browsers are in `cstr/crispfolio-sources` on Hugging Face, folder `packs/`, as our
 site has no room for them. **After a change of `importMigne`** make them again with
@@ -196,6 +197,15 @@ there; Plummer's edition of 1896 is in the collection of Perseus. Jerome's *Cont
 the lives of Paul, Malchus and Hilarion (no source named, or another one) and *In Titum* (its page has the text
 of *In Philemonem*). Ambrose's *Hexaemeron* (no source named) and his 21st sermon on Psalm 118, whose page
 repeats the 20th.
+
+Of the later five: Boethius' *In Categorias* (its Latin has been through an Italian translator: *nei suoi
+studiis*), his *De consolatione* and *Geometria* and the works not his; Gregory's *Moralia*, *Registrum* and *In I
+Regum* and Hilary's *De Trinitate* (only tables of contents there; Hilary's is in `patrologia-latina`), and
+Gregory's liturgical books; the second book of Gregory's *Dialogi*, which Migne prints in another volume;
+Isidore's *Sententiae* (empty; in the collection of The Latin Library) and *Historia Gothorum* (no source named).
+Migne prints Pope Zacharias's Greek translation beside the *Dialogi*: `!grc` in the division leaves it out.
+Hilary's Psalms have the number of the page, as some headings are misprinted. A second version of a letter of Leo, or its
+translation into Greek, has `/2` after its number.
 
 ### Catalog and unvocalized texts
 

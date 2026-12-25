@@ -187,9 +187,8 @@ const germanMessages = {
   'Augustine, after Migne': 'Augustinus nach Migne',
   'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more':
       'Werke Augustins auf Latein nach Buch, Kapitel und Absatz: Bekenntnisse, Gottesstaat, Über die Dreieinigkeit, Predigten zu den Psalmen und zu Johannes, Briefe und rund neunzig weitere',
-  'Ambrose, Jerome and Bede, after Migne': 'Ambrosius, Hieronymus und Beda nach Migne',
-  'Works of three church fathers in Latin: Ambrose on Luke, the Psalms and the duties of the clergy, Jerome on the prophets, Matthew and in his letters, Bede on the Bible, time and nature':
-      'Werke dreier Kirchenväter auf Latein: Ambrosius zu Lukas, den Psalmen und den Pflichten der Geistlichen, Hieronymus zu den Propheten und Matthäus und in seinen Briefen, Beda zu Bibel, Zeit und Natur',
+  'Latin church fathers, after Migne': 'Lateinische Kirchenväter nach Migne',
+  'Works of eight writers in Latin: Ambrose, Jerome, Hilary, Leo, Gregory the Great and Bede on the Bible and in sermons and letters, Boethius on logic, music and arithmetic, Isidore of Seville with his Etymologies': 'Werke von acht Autoren auf Latein: Ambrosius, Hieronymus, Hilarius, Leo, Gregor der Große und Beda zur Bibel sowie in Predigten und Briefen, Boethius zu Logik, Musik und Arithmetik, Isidor von Sevilla mit seinen Etymologien',
   'Vetera Novis: scholastic texts': 'Vetera Novis: scholastische Texte',
   'Complete works from Vetera Novis (veteranovis.org) with public-domain, CC0 or CC BY 4.0 sources: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and more':
       'Vollständige Werke von Vetera Novis (veteranovis.org) mit gemeinfreien, CC0- oder CC-BY-4.0-Quellen: Cajetan, Salmanticenses, Johannes a S. Thoma, Billuart, Alanus ab Insulis, Thomas von Aquin, Bonaventura und weitere',

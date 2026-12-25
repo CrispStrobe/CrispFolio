@@ -96,4 +96,54 @@ migne-fathers.beda-historia-abbatum	la	37	Beda Venerabilis	Historia abbatum	Mign
 migne-fathers.beda-vita-cuthberti-metrica	la	51	Beda Venerabilis	Vita Cuthberti metrica	Migne, Patrologia Latina 94	CAPUT|Caput,/;256384
 migne-fathers.beda-vita-cuthberti	la	127	Beda Venerabilis	Vita Cuthberti	Migne, Patrologia Latina 94	CAPUT|CAP\.,¶;227814
 migne-fathers.beda-de-nominibus-locorum	la	17	Beda Venerabilis	De nominibus locorum	Migne, Patrologia Latina 92	¶;225308
+migne-fathers.gregorius-in-ezechielem	la	760	Gregorius Magnus	Homiliae in Ezechielem	Migne, Patrologia Latina 76	LIBER,HOMILIA,#,~Maur.;230781
+migne-fathers.gregorius-in-evangelia	la	625	Gregorius Magnus	Homiliae in Evangelia	Migne, Patrologia Latina 76	-LIBER,HOMILIA,#,~Maur.;196510
+migne-fathers.gregorius-dialogi	la	1036	Gregorius Magnus	Dialogi	Migne, Patrologia Latina 77	LIBER,CAPUT,¶,!grc,~Maur.;164744=1|164743=3|164742=4
+migne-fathers.gregorius-in-psalmos-paenitentiales	la	315	Gregorius Magnus	Expositio in psalmos paenitentiales (auctor dubius)	Migne, Patrologia Latina 79	(?:EXPLANATIO|EXPOSITIO)(?: PSALMI)?,#,~Maur.;168366=1|168349=2|168350=3|168351=4|168352=5
+migne-fathers.gregorius-regula-pastoralis	la	299	Gregorius Magnus	Regula pastoralis	Migne, Patrologia Latina 77	*,CAPUT,¶,~Maur.;196486
+migne-fathers.gregorius-in-cantica	la	204	Gregorius Magnus	Expositio super Cantica canticorum (auctor dubius)	Migne, Patrologia Latina 79	CAPUT,#,~Maur.;230779
+migne-fathers.leo-sermones	la	707	Leo Magnus	Sermones	Migne, Patrologia Latina 54	SERMO,CAP\.,~Ball.;169924|169923|169925|169926|169927|169928|169930|169931|169932|169934
+migne-fathers.leo-epistulae	la	1359	Leo Magnus	Epistulae	Migne, Patrologia Latina 54	EPISTOLA,?CAP\.,¶,~Ball.;229995|229996|229997|229998|229999|230000|230001|230002|230003|230004|168216|168207|168208|168209|168210|168212|168213
+migne-fathers.leo-ad-demetriadem	la	48	Leo Magnus	Epistula ad Demetriadem (auctor dubius)	Migne, Patrologia Latina 55	CAP\.,~Ball.;256666
+migne-fathers.isidorus-etymologiae	la	1019	Isidorus Hispalensis	Etymologiae	Migne, Patrologia Latina 82	LIBER,CAPUT,#,~Arev.;227467
+migne-fathers.isidorus-quaestiones	la	492	Isidorus Hispalensis	Quaestiones in Vetus Testamentum	Migne, Patrologia Latina 83	*,CAPUT,#,~Arev.;253023
+migne-fathers.isidorus-de-fide-catholica	la	185	Isidorus Hispalensis	De fide catholica contra Iudaeos	Migne, Patrologia Latina 83	LIBER,CAPUT,#,~Arev.;177807
+migne-fathers.isidorus-differentiae	la	175	Isidorus Hispalensis	Differentiae	Migne, Patrologia Latina 83	LIBER,#,~Arev.;177775
+migne-fathers.isidorus-de-ecclesiasticis-officiis	la	162	Isidorus Hispalensis	De ecclesiasticis officiis	Migne, Patrologia Latina 83	LIBER,CAPUT,#,~Arev.;171026
+migne-fathers.isidorus-synonyma	la	94	Isidorus Hispalensis	Synonyma de lamentatione animae peccatricis	Migne, Patrologia Latina 83	LIBER,#,~Arev.;177806
+migne-fathers.isidorus-de-ordine-creaturarum	la	84	Isidorus Hispalensis	De ordine creaturarum (auctor dubius)	Migne, Patrologia Latina 83	CAPUT,#,~Arev.;171027
+migne-fathers.isidorus-de-natura-rerum	la	80	Isidorus Hispalensis	De natura rerum	Migne, Patrologia Latina 83	CAPUT,#,~Arev.;177803
+migne-fathers.isidorus-de-ortu-et-obitu-patrum	la	55	Isidorus Hispalensis	De ortu et obitu patrum	Migne, Patrologia Latina 83	#,~Arev.;177777
+migne-fathers.isidorus-allegoriae	la	50	Isidorus Hispalensis	Allegoriae sacrae Scripturae	Migne, Patrologia Latina 83	#,~Arev.;264069
+migne-fathers.isidorus-liber-numerorum	la	48	Isidorus Hispalensis	Liber numerorum qui in sanctis Scripturis occurrunt	Migne, Patrologia Latina 83	CAPUT,#,~Arev.;177779
+migne-fathers.isidorus-epistulae	la	46	Isidorus Hispalensis	Epistulae	Migne, Patrologia Latina 83	EPISTOLA,#,~Arev.;256295
+migne-fathers.isidorus-regula-monachorum	la	45	Isidorus Hispalensis	Regula monachorum	Migne, Patrologia Latina 83	CAPUT,#,~Arev.;264108
+migne-fathers.isidorus-chronicon	la	41	Isidorus Hispalensis	Chronicon	Migne, Patrologia Latina 83	#,~Arev.;228998
+migne-fathers.isidorus-prooemia	la	39	Isidorus Hispalensis	Prooemia in libros Veteris ac Novi Testamenti	Migne, Patrologia Latina 83	#,~Arev.;264827
+migne-fathers.isidorus-de-viris-illustribus	la	32	Isidorus Hispalensis	De viris illustribus	Migne, Patrologia Latina 83	CAPUT,#,~Arev.;171028
+migne-fathers.boethius-de-musica	la	246	Boethius	De institutione musica	Migne, Patrologia Latina 63	LIBER,CAPUT,¶;250596
+migne-fathers.boethius-de-arithmetica	la	209	Boethius	De institutione arithmetica	Migne, Patrologia Latina 63	LIBER,CAPUT,¶;258439
+migne-fathers.boethius-de-interpretatione-minor	la	292	Boethius	In librum De interpretatione, editio prima	Migne, Patrologia Latina 64	LIBER,¶;263985
+migne-fathers.boethius-de-interpretatione-maior	la	747	Boethius	In librum De interpretatione, editio secunda	Migne, Patrologia Latina 64	LIBER,¶;263984
+migne-fathers.boethius-in-topica-ciceronis	la	396	Boethius	In Topica Ciceronis	Migne, Patrologia Latina 64	LIBER,¶;263980
+migne-fathers.boethius-dialogi-in-porphyrium	la	181	Boethius	In Isagogen Porphyrii, editio prima	Migne, Patrologia Latina 64	DIALOGUS,¶;229835
+migne-fathers.boethius-in-porphyrium	la	259	Boethius	In Isagogen Porphyrii, editio secunda	Migne, Patrologia Latina 64	LIBER,¶;263979
+migne-fathers.boethius-de-syllogismo-categorico	la	188	Boethius	De syllogismo categorico	Migne, Patrologia Latina 64	LIBER,¶;225035
+migne-fathers.boethius-de-syllogismo-hypothetico	la	135	Boethius	De hypotheticis syllogismis	Migne, Patrologia Latina 64	LIBER,¶;171727
+migne-fathers.boethius-de-differentiis-topicis	la	123	Boethius	De topicis differentiis	Migne, Patrologia Latina 64	LIBER,¶;225037
+migne-fathers.boethius-de-divisione	la	44	Boethius	De divisione	Migne, Patrologia Latina 64	¶;229841
+migne-fathers.boethius-de-trinitate	la	20	Boethius	De Trinitate	Migne, Patrologia Latina 64	CAPUT,¶;229848
+migne-fathers.boethius-utrum-pater-et-filius	la	4	Boethius	Utrum Pater et Filius et Spiritus sanctus de divinitate substantialiter praedicentur	Migne, Patrologia Latina 64	¶;229849
+migne-fathers.boethius-quomodo-substantiae	la	9	Boethius	Quomodo substantiae bonae sint	Migne, Patrologia Latina 64	¶;229850
+migne-fathers.boethius-de-fide-catholica	la	15	Boethius	De fide catholica	Migne, Patrologia Latina 64	¶;229851
+migne-fathers.boethius-contra-eutychen	la	42	Boethius	De persona et duabus naturis contra Eutychen et Nestorium	Migne, Patrologia Latina 64	CAPUT,¶;229852
+migne-fathers.hilarius-in-psalmos	la	1490	Hilarius Pictaviensis	Tractatus super Psalmos	Migne, Patrologia Latina 9	PSALMUS,?LITTERA,#,~Maur.;229434=0|229435=1|229436=2|229437=9|229438=13|229439=14|229440=51|229441=52|229442=53|229443=54|229444=55|229445=56|229446=57|229447=58|229448=59|229449=60|229450=61|229451=62|229452=63|229460=64|229453=65|229454=66|229455=67|229456=68|229457=69|229458=91|229459=118|229461=119|229462=120|229491=121|229463=122|229464=123|229466=125|229467=126|229468=127|229469=128|229470=129|229471=130|229472=131|229473=132|229474=133|229475=134|229476=135|229477=136|229478=137|229479=138|229480=139|229481=140|229490=141|229482=142|229483=143|230375=144|229484=145|229485=146|229486=147|229487=148|229488=149|229489=150
+migne-fathers.hilarius-in-matthaeum	la	340	Hilarius Pictaviensis	Commentarius in Matthaeum	Migne, Patrologia Latina 9	CAPUT,#,~Maur.;263975
+migne-fathers.hilarius-fragmenta-historica	la	158	Hilarius Pictaviensis	Fragmenta ex opere historico	Migne, Patrologia Latina 10	FRAGMENTUM,#,~Maur.;229516
+migne-fathers.hilarius-de-synodis	la	112	Hilarius Pictaviensis	De synodis seu de fide orientalium	Migne, Patrologia Latina 10	#,~Maur.;229509
+migne-fathers.hilarius-ad-constantium-1	la	10	Hilarius Pictaviensis	Ad Constantium Augustum liber primus	Migne, Patrologia Latina 10	#,~Maur.;229514
+migne-fathers.hilarius-ad-constantium-2	la	13	Hilarius Pictaviensis	Ad Constantium Augustum liber secundus	Migne, Patrologia Latina 10	#,~Maur.;170605
+migne-fathers.hilarius-contra-constantium	la	41	Hilarius Pictaviensis	Contra Constantium imperatorem	Migne, Patrologia Latina 10	#,~Maur.;213348
+migne-fathers.hilarius-contra-auxentium	la	18	Hilarius Pictaviensis	Contra Arianos vel Auxentium Mediolanensem	Migne, Patrologia Latina 10	#,~Maur.;229515
+migne-fathers.hilarius-ad-abram	la	8	Hilarius Pictaviensis	Epistula ad Abram filiam	Migne, Patrologia Latina 10	#,~Maur.;256626
 ''';

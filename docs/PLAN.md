@@ -26,9 +26,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same. The
    volumes of the Internet Archive (`patrologia-latina-migne` and the rest of
    `patrologia-graeca-migne`) have them only in the heads of their pages, where many are misread.
-   Further fathers from Latin Wikisource by `importMigne`, as Augustine, Ambrose, Jerome and Bede are
-   now (docs/SOURCES.md): by size Rabanus Maurus, Haymo, Hincmar, Alcuin, Paschasius Radbertus, Leo,
-   Gregory the Great, Isidore, Cassiodorus and others. Each work needs a look at its division
+   Further fathers from Latin Wikisource by `importMigne`, as nine authors from Ambrose to Bede are
+   now (docs/SOURCES.md): by size Rabanus Maurus, Haymo, Hincmar, Alcuin, Paschasius Radbertus,
+   Cassiodorus and others. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_fathers.json`), and its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (noisy Archive.org OCR of the complete

@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Gregory the Great, Leo, Isidore, Boethius and Hilary in Latin, after Migne**: 50 more works, 1.7 million words,
+  in the collection `migne-fathers`, now "Latin church fathers, after Migne" with 145 works; packs in
+  `cstr/crispfolio-sources`, folder `packs/`. `importMigne` can leave out a Greek translation printed beside the
+  Latin (`!grc`), prefers the number given for a page to a misprinted heading, no longer takes *Luc. II, 1-14.*
+  for a paragraph and divides books printed as one paragraph. The 95 earlier packs stay byte for byte the same.
 - **Scholarly reader UX, multi-column Bible comparison, source search, and technical metadata**:
   replaced the multi-row reader `SegmentedButton` + `_OptionsBar` chips with a single compact
   horizontal dropdown row (`Reading view`, `Compare` / `Translation`, `Display`) in
