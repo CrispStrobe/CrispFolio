@@ -80,13 +80,11 @@ class DetailView extends StatefulWidget {
   /// Called to explain another word. Without it, this view changes itself.
   final void Function(int token)? onWord;
 
-<<<<<<< HEAD
   /// Copies a shareable link for the currently selected passage or cited range.
   final VoidCallback? onCopyLink;
-=======
+
   /// Called to show a passage in the text, too.
   final void Function(int passage)? onVisit;
->>>>>>> origin/claude/amazing-darwin-j4gmep
 
   @override
   State<DetailView> createState() => _DetailViewState();
