@@ -64,12 +64,16 @@ void main() {
     await tester.pump();
     expect(written(tester), 'كتاب ');
 
+    // The article joins the word.
+    await type(tester, 'el walad ');
+    expect(written(tester), 'كتاب الولد ');
+
     // Operators stay, and the last word needs no space.
     await type(tester, 'OR madrasa');
-    expect(written(tester), 'كتاب OR madrasa');
+    expect(written(tester), 'كتاب الولد OR madrasa');
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
-    expect(written(tester), 'كتاب OR مدرسة');
+    expect(written(tester), 'كتاب الولد OR مدرسة');
     expect(tester.takeException(), isNull);
   });
 

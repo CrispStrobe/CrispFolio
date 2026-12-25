@@ -135,6 +135,15 @@ class _ArabicTypingState extends State<ArabicTyping> {
     if (text.length == before.text.length + 1 && caret > 0 && text[caret - 1] == ' ') {
       final word = _latinAt(text, caret - 1);
       if (word != null && before.text == text.replaceRange(caret - 1, caret, '')) {
+        // The article and "and" wait for the word that they belong to.
+        if (LatinToArabic.joinsNext(word.spellings.first)) {
+          _writing = true;
+          widget.controller.value = _before = TextEditingValue(
+            text: text.replaceRange(caret - 1, caret, ''),
+            selection: TextSelection.collapsed(offset: caret - 1),
+          );
+          _writing = false;
+        }
         _write(word, word.spellings.first);
         return;
       }
@@ -170,6 +179,7 @@ class _ArabicTypingState extends State<ArabicTyping> {
         offset: caret >= end ? caret + longer : word.start + spelling.length,
       ),
     );
+    _before = widget.controller.value;
     _writing = false;
     setState(
       () =>

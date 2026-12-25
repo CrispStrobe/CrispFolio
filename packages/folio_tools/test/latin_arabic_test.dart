@@ -15,6 +15,7 @@ void main() {
       ('bismillah al-rahman al-raheem', 'بسم الله الرحمن الرحيم'),
       ('assalamu alaikum, ya akhi!', 'السلام عليكم، يا أخي!'),
       ('ana w enta', 'أنا وأنت'),
+      ('el walad raa7 3al madrasa', 'الولد راح عالمدرسة'),
       ('shu ra2yak?', 'شو رأيك؟'),
       ('مرحبا salam 123', 'مرحبا سلام 123'),
     ]) {
@@ -87,6 +88,7 @@ void main() {
       ('lemma:kitab', 'kitab'),
       ('qala in sha allah', 'in sha allah'),
       ('al-kitab', 'al-kitab'),
+      ('الkitab', 'kitab'),
       ('mar7aba ', null),
       ('a OR', null),
       ('kitab NEAR/5', null),
