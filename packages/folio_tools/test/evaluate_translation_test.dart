@@ -36,6 +36,10 @@ void main() {
       expect(wordF1Score('Haus Baum', 'Vogel Stein', 'de'), 0.0);
     });
 
+    test('a letter counts the same whether its accent is a character of its own', () {
+      expect(chrfScore('Go\u0308tter', 'G\u00F6tter'), closeTo(1.0, 1e-9));
+    });
+
     test('ranks closer morphological variant higher than distant translation', () {
       const ref = 'Im Anfang war das Wort, und das Wort war bei Gott.';
       const close = 'Am Anfang war das Wort, und das Wort war bei Gott.';

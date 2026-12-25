@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show listEquals;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
@@ -102,6 +101,7 @@ class Shelf extends ChangeNotifier
     Linker? linker,
     build.OpenModels? openModels,
     int cacheBytes = 96 * 1024 * 1024,
+    this.forStore = storeBuild,
   }) : _download = downloader ?? build.downloadPack,
        _link = linker ?? build.linkWords,
        _addTo = addTo ?? build.addTo,
@@ -109,6 +109,9 @@ class Shelf extends ChangeNotifier
        _open = PackCache<Future<Pack>>(maxBytes: cacheBytes);
 
   static const _serviceKeySlot = 'service.api_key';
+
+  /// Whether nothing may be installed that app stores do not allow.
+  final bool forStore;
 
   final Storage _storage;
   final SecretStore? _secrets;
@@ -119,6 +122,10 @@ class Shelf extends ChangeNotifier
   late final _models = _openModels(_storage);
   final PackCache<Future<Pack>> _open;
   final _opening = <String, Future<Pack>>{};
+
+  /// Reads under way for [openTransient], and packs that something still uses.
+  final _reading = <String, Future<Pack>>{};
+  final _lately = <String, WeakReference<Pack>>{};
   Future<void> _serviceWrite = Future<void>.value();
 
   /// Whether service API keys are stored in platform secure storage instead of
@@ -328,6 +335,7 @@ class Shelf extends ChangeNotifier
   Future<void> load() async {
     final index = await _json('index.json');
     items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
+    await _loadPrepared();
     service = await _loadService();
     marks = [
       for (final m in ((await _json('marks.json'))?['marks'] as List? ?? const []))
@@ -397,13 +405,17 @@ class Shelf extends ChangeNotifier
   /// somebody wants to translate.
   Future<void> loadModels() async {
     installedModels = await _models.installed();
+    await _loadPrepared();
+    library.notify();
+    notifyListeners();
+  }
+
+  Future<void> _loadPrepared() async {
     final list = await _json('meaning.json');
     prepared = {
       for (final MapEntry(:key, :value) in (list ?? const {}).entries)
         if (has(key.split(' ').first)) key: (done: (value as List)[0] as int, of: value[1] as int),
     };
-    library.notify();
-    notifyListeners();
   }
 
   bool canHold(LocalModel model) => _models.canHold(model);
@@ -425,8 +437,40 @@ class Shelf extends ChangeNotifier
 
   void cancelAdding(String id, AidKind kind) => _addCancels[(id, kind)]?.cancel();
 
-  Future<void> getModel(LocalModel model, {CancellationToken? cancel}) async {
-    if (modelDownloads.containsKey(model.id)) return;
+  final _modelsComing = <String, Future<void>>{};
+
+  /// Downloads [model]. If that is under way, waits for it.
+  Future<void> getModel(LocalModel model, {CancellationToken? cancel}) =>
+      _once(_modelsComing, model.id, () => _getModel(model, cancel), cancel);
+
+  /// Does [work], unless it is among those [underWay] already. Then waits for
+  /// that, and [cancel] ends only the waiting.
+  static Future<T> _once<T>(
+    Map<String, Future<T>> underWay,
+    String id,
+    Future<T> Function() work,
+    CancellationToken? cancel,
+  ) {
+    if (underWay[id] case final running?) return _orCancelled(running, cancel);
+    final own = underWay[id] = work();
+    return own.whenComplete(() {
+      underWay.remove(id)?.ignore();
+    });
+  }
+
+  /// What [work] brings, or a [CancelledException] as soon as [cancel] says so.
+  static Future<T> _orCancelled<T>(Future<T> work, CancellationToken? cancel) async {
+    if (cancel == null) return work;
+    final stopped = Completer<T>();
+    final remove = cancel.onCancel(() => stopped.completeError(const CancelledException()));
+    try {
+      return await Future.any([stopped.future, work]);
+    } finally {
+      remove();
+    }
+  }
+
+  Future<void> _getModel(LocalModel model, CancellationToken? cancel) async {
     final token = _modelCancels[model.id] = cancel ?? CancellationToken();
     modelDownloads[model.id] = 0;
     progress.setModel(model.id, 0);
@@ -522,6 +566,49 @@ class Shelf extends ChangeNotifier
   }
 
   void stopPreparing() => _pause = true;
+
+  /// Takes back that the text of [key] can be searched by meaning.
+  Future<void> forgetPrepared(String key) async {
+    if (prepared.remove(key) == null) return;
+    await _savePrepared();
+    notifyListeners();
+  }
+
+  /// Deletes what was prepared of the text [id], which is gone or has other words.
+  Future<void> _dropPrepared(String id) async {
+    if (preparing?.split(' ').first == id) _pause = true;
+    for (final m in meaningModels) {
+      await _storage.delete('$id.${m.id}.meaning');
+    }
+    prepared.removeWhere((key, _) => key.split(' ').first == id);
+    await _savePrepared();
+  }
+
+  /// Whether something was prepared of the text that [pack] is to replace, and
+  /// the words are no longer the same.
+  Future<bool> _outdates(Pack pack) async {
+    final id = pack.info.id;
+    if (!has(id) || !prepared.keys.any((key) => key.split(' ').first == id)) return false;
+    final Pack before;
+    try {
+      before = await open(id);
+    } on Exception {
+      return true; // A damaged file is to be replaced.
+    }
+    if (before.tokenCount != pack.tokenCount || before.passageCount != pack.passageCount) {
+      return true;
+    }
+    for (var p = 0; p < pack.passageCount; p++) {
+      if (before.end(p) != pack.end(p)) return true;
+    }
+    for (final name in const ['text', 'after']) {
+      final old = before.layer(name)!, now = pack.layer(name)!;
+      for (var t = 0; t < pack.tokenCount; t++) {
+        if (old.value(t) != now.value(t)) return true;
+      }
+    }
+    return false;
+  }
 
   Future<void> _savePrepared() => _save('meaning.json', {
     for (final MapEntry(:key, :value) in prepared.entries) key: [value.done, value.of],
@@ -710,7 +797,7 @@ class Shelf extends ChangeNotifier
     own = () async {
       try {
         final pack = await _readPack(id);
-        if (current()) _open.put(id, Future.value(pack), pack.byteLength);
+        if (current()) _keep(id, pack, pack.byteLength);
         return pack;
       } finally {
         if (current()) _opening.remove(id)?.ignore();
@@ -719,13 +806,59 @@ class Shelf extends ChangeNotifier
     return _opening[id] = own;
   }
 
-  @override
-  Future<Pack> openTransient(String id) => _open.get(id) ?? _opening[id] ?? _readPack(id);
+  void _keep(String id, Pack pack, int bytes) {
+    _open.put(id, Future.value(pack), bytes);
+    _lately[id] = WeakReference(pack);
+  }
 
-  /// Downloads a text of the catalogue or a collection. Does nothing if that is under way.
+  /// Makes sure that nobody gets the text [id] as it was.
+  void _forget(String id) {
+    _opening.remove(id)?.ignore();
+    _reading.remove(id)?.ignore();
+    _open.remove(id)?.ignore();
+    _lately.remove(id);
+  }
+
+  /// Many places of a page ask for the same texts at once. They share one copy,
+  /// which goes as soon as nobody uses it.
+  @override
+  Future<Pack> openTransient(String id) {
+    if (_open.get(id) ?? _opening[id] case final known?) return known;
+    if (_lately[id]?.target case final pack?) return Future.value(pack);
+    if (_reading[id] case final reading?) return reading;
+    late final Future<Pack> own;
+    bool current() => identical(_reading[id], own);
+    own = () async {
+      try {
+        final pack = await _readPack(id);
+        if (current()) _lately[id] = WeakReference(pack);
+        return pack;
+      } finally {
+        if (current()) _reading.remove(id)?.ignore();
+      }
+    }();
+    return _reading[id] = own;
+  }
+
+  final _coming = <String, Future<Map<String, int>>>{};
+
+  bool _allowed(CatalogueEntry entry) => !forStore || entry.info().licence.storeSafe;
+
+  /// Downloads a text of the catalogue or a collection. If that is under way,
+  /// waits for it.
   Future<Map<String, int>> install(CatalogueEntry entry, {CancellationToken? cancel}) async {
-    final id = entry.info().id;
-    if (downloads.containsKey(id)) return const {};
+    final info = entry.info();
+    if (!_allowed(entry)) {
+      throw UserError('This version of the app cannot offer texts under ${info.licence.name}');
+    }
+    return _once(_coming, info.id, () => _install(entry, info.id, cancel), cancel);
+  }
+
+  Future<Map<String, int>> _install(
+    CatalogueEntry entry,
+    String id,
+    CancellationToken? cancel,
+  ) async {
     final token = _downloadCancels[id] = cancel ?? CancellationToken();
     downloads[id] = 0;
     progress.setDownload(id, 0);
@@ -760,6 +893,7 @@ class Shelf extends ChangeNotifier
     try {
       final helpers = await alignmentHelpers(this, await open(source), await open(translation));
       token.throwIfCancelled();
+      final version = _versions[translation];
       final job = (
         source: await _bytes(source),
         translation: await _bytes(translation),
@@ -779,13 +913,14 @@ class Shelf extends ChangeNotifier
           : _models.link(job, model, tell, cancel: token));
       token.throwIfCancelled();
       final id = PackInfo.peek(bytes)!.id;
-      // It may have been removed meanwhile, or something was added to it.
-      if (!has(translation)) return id;
-      final now = id == translation ? await _bytes(translation) : null;
-      final done = now == null || listEquals(now, job.translation)
-          ? bytes
-          : withLinksOf(now, bytes, source);
-      if (done != null) await add(done);
+      await _inTurn(translation, token, () async {
+        // It may have been removed meanwhile, or something was added to it.
+        if (!has(translation)) return;
+        final done = id != translation || _versions[id] == version
+            ? bytes
+            : withLinksOf(await _bytes(id), bytes, source);
+        if (done != null) await add(done);
+      });
       return id;
     } finally {
       _linkCancels.remove(key);
@@ -796,7 +931,21 @@ class Shelf extends ChangeNotifier
   }
 
   /// Whether [findLemmas] has something to do for a text and could do it.
-  bool canFindLemmas(ShelfItem item) => !item.lemmas && formsFor(item.info) != null;
+  bool canFindLemmas(ShelfItem item) {
+    if (item.lemmas) return false;
+    final forms = formsFor(item.info);
+    return forms != null && (_allowed(forms) || _knowsLemmas(item.info));
+  }
+
+  /// Whether there is a text to learn the dictionary forms for [text] from, as
+  /// far as the list of texts tells. See [lemmaSources].
+  bool _knowsLemmas(PackInfo text) => items.any(
+    (i) =>
+        i.info.id != text.id &&
+        i.info.language.split('-').first == text.language.split('-').first &&
+        (Lemmatizer.isFormList(i.info) ||
+            i.lemmas && const {'bible', 'plain'}.contains(i.info.references) && !isGuessed(i.info)),
+  );
 
   /// Finds the dictionary forms of a text. Downloads a list of word forms for
   /// its language first if there is nothing to learn them from.
@@ -815,7 +964,10 @@ class Shelf extends ChangeNotifier
     progress.setAdding(key, null);
     notifyListeners();
     try {
-      await work(token);
+      await _inTurn(id, token, () async {
+        // It may have been removed while this waited.
+        if (has(id)) await work(token);
+      });
     } finally {
       _addCancels.remove(key);
       adding.remove(key);
@@ -824,11 +976,51 @@ class Shelf extends ChangeNotifier
     }
   }
 
+  final _turns = <String, Future<void>>{};
+
+  /// Does [work] on the text [id] once all earlier work on it is done. Each reads
+  /// the whole text and stores it again, so two at a time would undo each other.
+  Future<void> _inTurn(String id, CancellationToken cancel, Future<void> Function() work) async {
+    final before = _turns[id] ?? Future<void>.value(), done = Completer<void>();
+    // Who comes next also waits for what this one waits for, if it gives up.
+    late final Future<void> own;
+    own = _turns[id] = Future.wait([before, done.future]).whenComplete(() {
+      if (identical(_turns[id], own)) _turns.remove(id)?.ignore();
+    });
+    try {
+      await _orCancelled(before, cancel);
+      cancel.throwIfCancelled();
+      await work();
+    } finally {
+      done.complete();
+    }
+  }
+
+  /// How often each text was stored.
+  final _versions = <String, int>{};
+
+  /// Stores what [work] makes of the text [id], and does the work again if
+  /// another text took its place meanwhile.
+  Future<void> _change(
+    String id,
+    CancellationToken cancel,
+    Future<Uint8List> Function(Uint8List text) work,
+  ) async {
+    while (true) {
+      cancel.throwIfCancelled();
+      final version = _versions[id];
+      final bytes = await work(await _bytes(id));
+      cancel.throwIfCancelled();
+      if (!has(id)) return;
+      if (_versions[id] == version) return add(bytes);
+    }
+  }
+
   Future<void> _findLemmas(String id, CancellationToken cancel) async {
     final info = packs.firstWhere((p) => p.id == id);
     if ((await lemmaSources(this, info)).isEmpty) await install(formsFor(info)!, cancel: cancel);
     cancel.throwIfCancelled();
-    if (inflectionFor(info) case final tables? when !has(tables.info().id)) {
+    if (inflectionFor(info) case final tables? when _allowed(tables) && !has(tables.info().id)) {
       try {
         await install(tables, cancel: cancel);
       } on CancelledException {
@@ -837,15 +1029,16 @@ class Shelf extends ChangeNotifier
         // They make it better, but it works without them.
       }
     }
-    cancel.throwIfCancelled();
-    final bytes = await _addTo((
-      add: build.Addition.lemmas,
-      text: await _bytes(id),
-      sources: [for (final s in await lemmaSources(this, info)) await _bytes(s)],
-      read: null,
-    ), cancel: cancel);
-    cancel.throwIfCancelled();
-    if (has(id)) await add(bytes);
+    await _change(
+      id,
+      cancel,
+      (text) async => _addTo((
+        add: build.Addition.lemmas,
+        text: text,
+        sources: [for (final s in await lemmaSources(this, info)) await _bytes(s)],
+        read: null,
+      ), cancel: cancel),
+    );
   }
 
   /// Adds the vowel points or accents that the writing of a text leaves out.
@@ -858,39 +1051,39 @@ class Shelf extends ChangeNotifier
     final info = packs.firstWhere((p) => p.id == id), entry = marksFor(info)!;
     if (markSources(this, info.language, but: id).isEmpty) await install(entry, cancel: cancel);
     final model = markModelFor(this, info.language);
-    final read = model == null
-        ? null
-        : await readByModel(
-            this,
-            model,
-            await open(id),
-            onProgress: (done) {
-              cancel.throwIfCancelled();
-              adding[(id, AidKind.points)] = done;
-              progress.setAdding((id, AidKind.points), done);
-            },
-          );
-    Future<Uint8List> learn() async {
-      cancel.throwIfCancelled();
-      return _addTo((
-        add: build.Addition.points,
-        text: await _bytes(id),
-        sources: [for (final s in markSources(this, info.language, but: id)) await _bytes(s)],
-        read: read,
-      ), cancel: cancel);
-    }
+    await _change(id, cancel, (text) async {
+      final read = model == null
+          ? null
+          : await readByModel(
+              this,
+              model,
+              Pack.open(text),
+              onProgress: (done) {
+                cancel.throwIfCancelled();
+                adding[(id, AidKind.points)] = done;
+                progress.setAdding((id, AidKind.points), done);
+              },
+            );
+      Future<Uint8List> learn(Uint8List text) async {
+        cancel.throwIfCancelled();
+        return _addTo((
+          add: build.Addition.points,
+          text: text,
+          sources: [for (final s in markSources(this, info.language, but: id)) await _bytes(s)],
+          read: read,
+        ), cancel: cancel);
+      }
 
-    Uint8List bytes;
-    try {
-      bytes = await learn();
-    } on UserError {
-      // What is installed may be written without them, too.
-      if (has(entry.info().id)) rethrow;
-      await install(entry, cancel: cancel);
-      bytes = await learn();
-    }
-    cancel.throwIfCancelled();
-    if (has(id)) await add(bytes);
+      try {
+        return await learn(text);
+      } on UserError {
+        // What is installed may be written without them, too.
+        if (has(entry.info().id)) rethrow;
+        await install(entry, cancel: cancel);
+        // In browsers, the first attempt has given its bytes away.
+        return learn(await _bytes(id));
+      }
+    });
   }
 
   /// Adds what each word means at its place. Downloads the dictionary that
@@ -902,15 +1095,16 @@ class Shelf extends ChangeNotifier
     final text = packs.firstWhere((p) => p.id == id);
     final entry = meaningsFor(text, readers: readers)!, dictionary = entry.info().id;
     if (!has(dictionary)) await install(entry, cancel: cancel);
-    cancel.throwIfCancelled();
-    final bytes = await _addTo((
-      add: build.Addition.meanings,
-      text: await _bytes(id),
-      sources: [await _bytes(dictionary)],
-      read: null,
-    ), cancel: cancel);
-    cancel.throwIfCancelled();
-    if (has(id)) await add(bytes);
+    await _change(
+      id,
+      cancel,
+      (text) async => _addTo((
+        add: build.Addition.meanings,
+        text: text,
+        sources: [await _bytes(dictionary)],
+        read: null,
+      ), cancel: cancel),
+    );
   }
 
   /// Takes over the analysis of another [edition] of the same work, which is
@@ -919,15 +1113,16 @@ class Shelf extends ChangeNotifier
       _adding(id, AidKind.edition, (cancel) async {
         final other = edition.info().id;
         if (!has(other)) await install(edition, cancel: cancel);
-        cancel.throwIfCancelled();
-        final bytes = await _addTo((
-          add: build.Addition.analysis,
-          text: await _bytes(id),
-          sources: [await _bytes(other)],
-          read: null,
-        ), cancel: cancel);
-        cancel.throwIfCancelled();
-        if (has(id)) await add(bytes);
+        await _change(
+          id,
+          cancel,
+          (text) async => _addTo((
+            add: build.Addition.analysis,
+            text: text,
+            sources: [await _bytes(other)],
+            read: null,
+          ), cancel: cancel),
+        );
       });
 
   /// Finds class, form and syntax of each word, or the names, as the [model]
@@ -936,15 +1131,14 @@ class Shelf extends ChangeNotifier
     final kind = model.names ? AidKind.names : AidKind.analysis;
     return _adding(id, kind, (cancel) async {
       if (!installedModels.contains(model.id)) await getModel(model, cancel: cancel);
-      cancel.throwIfCancelled();
-      var told = 0.0;
-      final bytes = await _models.analyse(await _bytes(id), model, (done) {
-        if (done - told < 0.01) return;
-        adding[(id, kind)] = told = done;
-        progress.setAdding((id, kind), told);
-      }, cancel: cancel);
-      cancel.throwIfCancelled();
-      if (has(id)) await add(bytes);
+      await _change(id, cancel, (text) {
+        var told = 0.0;
+        return _models.analyse(text, model, (done) {
+          if (done - told < 0.01) return;
+          adding[(id, kind)] = told = done;
+          progress.setAdding((id, kind), told);
+        }, cancel: cancel);
+      });
     });
   }
 
@@ -966,9 +1160,14 @@ class Shelf extends ChangeNotifier
   Future<void> add(Uint8List bytes) async {
     final pack = Pack.open(bytes);
     final id = pack.info.id;
+    if (await _outdates(pack)) await _dropPrepared(id);
+    // Whoever reads the text while it is written cannot know which one it gets.
+    void count() => _versions[id] = (_versions[id] ?? 0) + 1;
+    count();
     await _storage.write('$id.folio', bytes);
-    _opening.remove(id)?.ignore();
-    _open.put(id, Future.value(pack), bytes.length);
+    count();
+    _forget(id);
+    _keep(id, pack, bytes.length);
     final item = ShelfItem.of(pack);
     items = has(id) ? [for (final i in items) i.info.id == id ? item : i] : [...items, item];
     await _saveIndex();
@@ -981,18 +1180,12 @@ class Shelf extends ChangeNotifier
       for (final i in items)
         if (i.info.id != id) i,
     ];
-    _opening.remove(id)?.ignore();
-    _open.remove(id)?.ignore();
+    _forget(id);
     views.remove(id);
     beside.removeWhere((a, b) => a == id || b == id);
     await _saveIndex();
     await _storage.delete('$id.folio');
-    for (final m in meaningModels) {
-      await _storage.delete('$id.${m.id}.meaning');
-    }
-    final before = prepared.length;
-    prepared.removeWhere((key, _) => key.split(' ').first == id);
-    if (prepared.length < before) await _savePrepared();
+    await _dropPrepared(id);
     library.notify();
     notifyListeners();
   }

@@ -176,6 +176,7 @@ class AnalysisModel extends LocalModel {
     script: script,
     parts: parts,
     names: true,
+    sha256: this.sha256,
   );
 
   /// How many workers may analyse at the same time, out of [most]. Each holds
@@ -219,9 +220,14 @@ class MarkModel extends LocalModel {
     required super.credit,
     required super.address,
     this.surer = false,
+    this.published = true,
+    super.sha256,
   });
 
   final String language;
+
+  /// Whether its file is on the server. Only then is it offered for a text.
+  final bool published;
 
   /// Whether it decides a doubtful word only where it is surer than the texts.
   /// What is better depends on the model: measure it with tool/marks.dart.
@@ -237,8 +243,9 @@ const meaningModels = [
     licence: 'MIT',
     credit: 'multilingual-e5-base by Microsoft, MIT, converted by cstr',
     address:
-        'https://huggingface.co/cstr/multilingual-e5-base-GGUF/resolve/main/'
-        'multilingual-e5-base-q8_0.gguf',
+        'https://huggingface.co/cstr/multilingual-e5-base-GGUF/resolve/'
+        'da4250447f282af221d862c22984cfdcab15c637/multilingual-e5-base-q8_0.gguf',
+    sha256: '30d86626b15209ccabd0ff286153b32cfa3e7509e787a8e7d85d031275722abf',
   ),
   MeaningSearchModel(
     id: 'meaning',
@@ -247,8 +254,9 @@ const meaningModels = [
     licence: 'MIT',
     credit: 'multilingual-e5-small by Microsoft, MIT, converted by cstr',
     address:
-        'https://huggingface.co/cstr/multilingual-e5-small-GGUF/resolve/main/'
-        'multilingual-e5-small-q8_0.gguf',
+        'https://huggingface.co/cstr/multilingual-e5-small-GGUF/resolve/'
+        '178420da727e544c2689e89b6648b205ad176eda/multilingual-e5-small-q8_0.gguf',
+    sha256: '0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8',
   ),
   MeaningSearchModel(
     id: 'meaning-hebrew',
@@ -256,7 +264,9 @@ const meaningModels = [
     megabytes: 504,
     licence: 'Apache-2.0',
     credit: 'MiqraBERT by David M. Smiley, Apache 2.0, based on AlephBERT',
-    address: 'https://huggingface.co/davidmsmiley/MiqraBERT/resolve/main',
+    address:
+        'https://huggingface.co/davidmsmiley/MiqraBERT/resolve/'
+        '1ab168a2306a28652bd86afa47f77a04c51781f8',
     convert: true,
     languages: {'hbo', 'he', 'arc'},
     prompt: '',
@@ -358,6 +368,10 @@ abstract interface class ResumableWorkshop implements ModelWorkshop {
   /// Bytes already written to the partial file.
   int get resumeOffset;
 
+  /// What the server said of the file that the partial data is from, or null if
+  /// that is not known.
+  FileMark? source;
+
   /// Discards any partial data and starts writing from byte 0 again.
   Future<void> reset();
 
@@ -403,7 +417,7 @@ Future<void> downloadModel(
         var most = workshop.resumeOffset;
         await persistently(
           pause,
-          () => _goOn(model.address, client, workshop, timeout, (data) => counted(data, 1), (n) {
+          () => _goOn(model, client, workshop, timeout, (data) => counted(data, 1), (n) {
             arrived = n;
           }, cancel: cancel),
           furtherOn: () {
@@ -496,10 +510,10 @@ Future<void> downloadModel(
   }
 }
 
-/// Loads the file at [address] from where [workshop] has got to. [from] hears
+/// Loads the file of [model] from where [workshop] has got to. [from] hears
 /// where that is.
 Future<void> _goOn(
-  String address,
+  LocalModel model,
   http.Client client,
   ResumableWorkshop workshop,
   Duration timeout,
@@ -508,9 +522,13 @@ Future<void> _goOn(
   CancellationToken? cancel,
 }) async {
   cancel?.throwIfCancelled();
-  final offset = workshop.resumeOffset;
+  // With a digest it comes out in the end if the beginning is of another file.
+  if (workshop.resumeOffset > 0 && workshop.source == null && model.sha256 == null) {
+    await workshop.reset();
+  }
+  final offset = workshop.resumeOffset, address = Uri.parse(model.address);
   from(offset);
-  final request = http.Request('GET', Uri.parse(address));
+  final request = http.Request('GET', address);
   if (offset > 0) request.headers['Range'] = 'bytes=$offset-';
   var response = await answerTo(
     client,
@@ -522,21 +540,17 @@ Future<void> _goOn(
     },
     cancel: cancel,
   );
-  if (offset > 0 && !_continues(response, offset)) {
+  if (offset > 0 && !_continues(response, offset, workshop.source)) {
     await workshop.reset();
     from(0);
     // A server that ignores the range sends the whole file.
     if (response.statusCode != 200) {
       await (cancel?.bind(response.stream.timeout(timeout)) ?? response.stream.timeout(timeout))
           .drain<void>();
-      response = await answerTo(
-        client,
-        http.Request('GET', Uri.parse(address)),
-        timeout,
-        cancel: cancel,
-      );
+      response = await answerTo(client, http.Request('GET', address), timeout, cancel: cancel);
     }
   }
+  if (workshop.resumeOffset == 0) workshop.source = _markOf(response);
   final stream = cancel?.bind(response.stream.timeout(timeout)) ?? response.stream.timeout(timeout);
   await for (final part in counted(stream)) {
     cancel?.throwIfCancelled();
@@ -544,12 +558,27 @@ Future<void> _goOn(
   }
 }
 
-/// Whether [response] is the rest of a file from [offset] on.
-bool _continues(http.StreamedResponse response, int offset) {
+/// Whether [response] is the rest of the file [source] from [offset] on.
+bool _continues(http.StreamedResponse response, int offset, FileMark? source) {
   if (response.statusCode != 206) return false;
   final range = response.headers['content-range'];
-  return range == null || range.startsWith('bytes $offset-');
+  if (range != null && !range.startsWith('bytes $offset-')) return false;
+  final now = _markOf(response);
+  bool same(Object? a, Object? b) => a == null || b == null || a == b;
+  return source == null || same(source.etag, now.etag) && same(source.size, now.size);
 }
+
+/// What tells a file on a server from a later one at the same address.
+typedef FileMark = ({String? etag, int? size});
+
+FileMark _markOf(http.StreamedResponse response) => (
+  etag: response.headers['etag'],
+  size: int.tryParse(
+    response.statusCode == 206
+        ? response.headers['content-range']?.split('/').last ?? ''
+        : response.headers['content-length'] ?? '',
+  ),
+);
 
 class _DigestSink implements Sink<Digest> {
   late Digest value;

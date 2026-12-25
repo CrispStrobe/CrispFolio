@@ -60,7 +60,7 @@ class InterlinearText extends StatelessWidget {
           ? u.transliteration(pack, marks: points, caseEndings: caseEndings)
           : null;
       final gloss = glosses ? u.gloss(pack)?.replaceAll('.', ' ') : null;
-      final rendered = other == null ? '' : u.translationText(other);
+      final rendered = other == null ? '' : u.translationText(other, caseEndings: caseEndings);
       bool within((int, int) range) => u.from < range.$2 && u.to > range.$1;
       final chosen =
           (selected != null && within(selected!)) ||

@@ -66,6 +66,16 @@ void main() {
     expect((whole.text, whole.marking), (compose('בָּרָא'), Marking.kept));
   });
 
+  test('a word that is fully marked is not said to be marked by a program', () {
+    final arabic = taught('ar', [
+      for (final word in ['بَيْتُ', 'قَلَمُ', 'كِلَابُ']) '$word وَ$word',
+      'كِتَابُ',
+    ]);
+    final kept = arabic.restore('وَكِتَابُ').single;
+    expect([kept.text, kept.marking], ['وَكِتَابُ', Marking.kept]);
+    expect(arabic.restore('وكِتاب').single.marking, Marking.added);
+  });
+
   test('unknown words stay bare and are named', () {
     final words = hebrew.restore('מחשב ברא');
     expect(words.first.text, 'מחשב');
@@ -392,6 +402,26 @@ void main() {
       },
     );
 
+    test('the pronouns for he and she end in no case ending', () {
+      for (final word in [
+        'هُوَ',
+        'هِيَ',
+        'وَهُوَ',
+        'فَهِيَ',
+        'لَهُوَ',
+        'أَهِيَ',
+        'كَهُوَ',
+        'وَهْوَ',
+      ]) {
+        expect(withoutArabicCaseEndings(word), word);
+      }
+      expect(transliterate('هُوَ', 'ar', caseEndings: false), 'huwa');
+      expect(transliterate('وَهِيَ', 'ar', caseEndings: false), 'wahiya');
+      // "Play" has the same letters, and the verb has a mood vowel.
+      expect(withoutArabicCaseEndings('لَهْوَ'), 'لَهْو');
+      expect(withoutArabicCaseEndings('يَدْعُوَ'), 'يَدْعُو');
+    });
+
     test('the final i that links Persian words is no case ending', () {
       final pack = Pack.open(
         (PackBuilder(
@@ -411,6 +441,26 @@ void main() {
       );
       expect(shownWord(pack, 0, caseEndings: false), pack.layer('text')!.value(0));
       expect(transliterate('کِتابِ', 'fa', caseEndings: false), transliterate('کِتابِ', 'fa'));
+    });
+
+    test('the indefinite accusative is written on either of the last two letters', () {
+      for (final (word, latin) in [
+        ('شُكْراً', 'šukran'),
+        ('شُكْرًا', 'šukran'),
+        ('كِتَاباً', 'kitāban'),
+        ('كِتَابًا', 'kitāban'),
+        ('هُدًى', 'hudan'),
+        ('هُدىً', 'hudan'),
+        ('هُدَىً', 'hudan'),
+        ('فَتًى', 'fatan'),
+        ('عَصَاً', 'ʿaṣan'),
+        ('عَلَى', 'ʿalā'),
+        // An older way to write a final ya.
+        ('فِى', 'fī'),
+        ('أَوِىَ', 'ʾawiya'),
+      ]) {
+        expect(transliterate(word, 'ar'), latin, reason: word);
+      }
     });
 
     test('transliterate supports caseEndings: false for Arabic', () {

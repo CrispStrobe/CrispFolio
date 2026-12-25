@@ -84,5 +84,6 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       [cstr/older-hebrew-points-GGUF](https://huggingface.co/cstr/older-hebrew-points-GGUF) and
       `ancient-greek-accents-q8_0.gguf` to
       [cstr/ancient-greek-accents-GGUF](https://huggingface.co/cstr/ancient-greek-accents-GGUF).
-      After that, their addresses in `markModels` name a commit instead of `main`. Not tried on a
+      Until then the app does not offer them (`published: false` in `markModels`). After that,
+      their addresses name a commit instead of `main`. Not tried on a
       real phone yet.

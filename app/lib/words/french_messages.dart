@@ -284,6 +284,8 @@ const frenchMessages = {
   'The answer from Münster cannot be read': 'La réponse de Münster est illisible',
   'Name a manuscript such as "01", "03" or "P66", and a verse or chapter of the New Testament': 'Indiquez un manuscrit tel que « 01 », « 03 » ou « P66 », ainsi qu’un verset ou un chapitre du Nouveau Testament',
   '"{0}" and "{1}" have no passages in common': '« {0} » et « {1} » n’ont aucun passage en commun',
+  'This version of the app cannot offer texts under {0}':
+      'Cette version de l’application ne peut pas proposer de textes sous {0}',
   'No folio fits "{0}"': 'Aucun folio ne correspond à « {0} »',
   '"{0}" and "{1}" have nothing in common': '« {0} » et « {1} » n’ont rien en commun',
   'The words of "{0}" are not analysed': 'Les mots de « {0} » ne sont pas analysés',

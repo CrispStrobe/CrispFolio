@@ -165,7 +165,14 @@ List<Reading> readingsWithoutArabicCaseEndings(
     ..sort((a, b) => b.share.compareTo(a.share));
 }
 
+/// "He" and "she", also behind a particle. Their last vowel belongs to the word.
+/// The vowel of the first letter tells them from the noun *lahw*, "play".
+final _heOrShe = RegExp(
+  '^([وفلكأ]\u064E)?ه(\u064Fو|\u0650ي)\u064E\$|^[وف]\u064Eه\u0652[وي]\u064E\$',
+);
+
 String _stripWordCaseEnding(String word) {
+  if (_heOrShe.hasMatch(word)) return word;
   final clusters = <(int, List<int>)>[];
   for (final rune in word.runes) {
     if (isMark(rune) && clusters.isNotEmpty) {

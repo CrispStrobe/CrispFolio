@@ -420,7 +420,7 @@ class Marker {
     if (readings == null) {
       final inferred = switch (_family) {
         'hebrew' => _restoreByPrefix(original, word, marked),
-        'arabic' => _derive(original, word),
+        'arabic' => _derive(original, word, marked),
         _ => null,
       };
       return inferred ??
@@ -465,7 +465,7 @@ class Marker {
   }
 
   /// A word that was seen only with other prefixes, or only without one.
-  MarkedWord? _derive(String original, List<_Letter> word) {
+  MarkedWord? _derive(String original, List<_Letter> word, bool marked) {
     final letters = _prefixLetters[_family];
     if (letters == null) return null;
     final scores = (_learntPrefixes ??= _LearntPrefixes(
@@ -488,7 +488,13 @@ class Marker {
           _trust * e.value / (sum < 1 ? 1 : sum),
         ),
     ];
-    return MarkedWord(original, found.first.text, Marking.added, found);
+    final text = found.first.text;
+    return MarkedWord(
+      original,
+      text,
+      marked && text == original ? Marking.kept : Marking.added,
+      found,
+    );
   }
 
   /// Such readings are right a little less often than the numbers say. This

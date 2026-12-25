@@ -58,15 +58,16 @@ class InterlinearUnit {
   }
 
   /// The words of [translation], with `…` where others stand between them.
-  String translationText(Pack translation) {
+  /// [caseEndings] is as for [transliteration].
+  String translationText(Pack translation, {bool caseEndings = true}) {
     final out = StringBuffer();
-    final layer = translation.layer('text')!, after = translation.layer('after')!;
+    final after = translation.layer('after')!;
     for (final (i, w) in words.indexed) {
       if (i > 0) {
         final joined = words[i - 1] + 1 == w;
         out.write(joined ? (after.value(w - 1).isEmpty ? '' : ' ') : ' … ');
       }
-      out.write(layer.value(w));
+      out.write(shownWord(translation, w, marks: false, caseEndings: caseEndings));
     }
     return out.toString();
   }

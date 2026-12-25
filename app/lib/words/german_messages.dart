@@ -282,6 +282,8 @@ const germanMessages = {
   'The answer from Münster cannot be read': 'Die Antwort aus Münster lässt sich nicht lesen',
   'Name a manuscript such as "01", "03" or "P66", and a verse or chapter of the New Testament': 'Nennen Sie eine Handschrift wie „01“, „03“ oder „P66“ und einen Vers oder ein Kapitel des Neuen Testaments',
   '"{0}" and "{1}" have no passages in common': '„{0}“ und „{1}“ haben keine Stellen gemeinsam',
+  'This version of the app cannot offer texts under {0}':
+      'Diese Fassung der App darf keine Texte unter {0} anbieten',
   'No folio fits "{0}"': 'Kein Folio passt zu „{0}“',
   '"{0}" and "{1}" have nothing in common': '„{0}“ und „{1}“ haben nichts gemeinsam',
   'The words of "{0}" are not analysed': 'Die Wörter von „{0}“ sind nicht bestimmt',

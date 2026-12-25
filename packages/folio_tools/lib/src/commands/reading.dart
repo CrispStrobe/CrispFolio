@@ -11,6 +11,13 @@ List<int> _find(Pack pack, String ref) {
   return found;
 }
 
+/// A passage as printed, or without Arabic case endings.
+String _passageText(Pack pack, int p, {required bool caseEndings}) {
+  if (caseEndings || !hasCaseEndings(pack.info.language)) return pack.passageText(p);
+  final words = markedText(pack, pack.start(p), pack.end(p), marks: false, caseEndings: false);
+  return '${pack.lead(p)}$words'.trim();
+}
+
 Future<Json> _read(Library library, Json a) async {
   final pack = await library.open(a['text'] as String);
   final found = _find(pack, a['ref'] as String);
@@ -31,7 +38,8 @@ Future<Json> _read(Library library, Json a) async {
     );
   }
   List<Json> only(List<int> passages) => [
-    for (final q in passages) {'ref': other!.refs[q], 'text': other.passageText(q)},
+    for (final q in passages)
+      {'ref': other!.refs[q], 'text': _passageText(other, q, caseEndings: caseEndings)},
   ];
   return {
     'source': _source(pack.info),
@@ -45,10 +53,7 @@ Future<Json> _read(Library library, Json a) async {
         {
           'ref': pack.refs[p],
           'page': ?_page(pack, p),
-          'text': !caseEndings && hasCaseEndings(pack.info.language)
-              ? '${pack.lead(p)}${markedText(pack, pack.start(p), pack.end(p), marks: false, caseEndings: false)}'
-                    .trim()
-              : pack.passageText(p),
+          'text': _passageText(pack, p, caseEndings: caseEndings),
           if (marks) ...{
             'marked':
                 '${pack.lead(p)}${markedText(pack, pack.start(p), pack.end(p), caseEndings: caseEndings)}'
@@ -66,7 +71,9 @@ Future<Json> _read(Library library, Json a) async {
                   if (l.source case final s?)
                     'text': stretchText(pack, s, marks: marks, caseEndings: caseEndings),
                   if (l.other.isNotEmpty)
-                    'beside': [for (final s in l.other) stretchText(other, s)].join(' '),
+                    'beside': [
+                      for (final s in l.other) stretchText(other, s, caseEndings: caseEndings),
+                    ].join(' '),
                 },
             ],
             for (final (name, passages) in [

@@ -101,8 +101,8 @@ class Jobs {
           addNow((
             add: Addition.values[number(0)],
             text: bytes(1),
-            sources: [for (var i = 2; i < given.length; i++) bytes(i)],
-            read: null,
+            read: readingsFromJson((given[2] as JSString?)?.toDart),
+            sources: [for (var i = 3; i < given.length; i++) bytes(i)],
           )),
         );
       case 'divide':

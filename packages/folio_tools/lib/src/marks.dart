@@ -5,6 +5,7 @@ import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue;
 
 import 'analysis.dart';
 import 'library.dart';
+import 'mcp.dart' show currentCancellationToken;
 import 'models.dart';
 
 /// The most words to learn from. More hardly helps, and takes time and memory.
@@ -21,6 +22,7 @@ const markModels = [
     credit: 'Ichkil 0.3.0 by Maaouia BenHamed, MIT, converted by cstr',
     address:
         'https://huggingface.co/cstr/ichkil-GGUF/resolve/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf',
+    sha256: '58512cdcb82777174786fee001cf03a6c81e527369ae2a4328e32a01070f19fd',
   ),
   MarkModel(
     id: 'marks-hebrew',
@@ -31,6 +33,7 @@ const markModels = [
     credit: 'Nakdimon 2.0.0 by Elazar Gershuni and Yuval Pinter, MIT, converted by cstr',
     address:
         'https://huggingface.co/cstr/nakdimon-GGUF/resolve/0d2ec27da3e5bf3d6d089677f47b925c7dcab85e/nakdimon-f16.gguf',
+    sha256: '1a0e012a1fa14826426d8df488f4b3e418024cbfe5eebc9e7952e3ffbad6f5ef',
   ),
   MarkModel(
     id: 'marks-older-hebrew',
@@ -44,7 +47,9 @@ const markModels = [
     address:
         'https://huggingface.co/cstr/older-hebrew-points-GGUF/resolve/main/'
         'older-hebrew-points-q8_0.gguf',
+    sha256: 'd97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b',
     surer: true,
+    published: false,
   ),
   MarkModel(
     id: 'marks-greek',
@@ -58,7 +63,9 @@ const markModels = [
     address:
         'https://huggingface.co/cstr/ancient-greek-accents-GGUF/resolve/main/'
         'ancient-greek-accents-q8_0.gguf',
+    sha256: '35bdd39f328874639b13eab1ed8fab58f7e0f84fa2789946c035f1b7092ee5ad',
     surer: true,
+    published: false,
   ),
 ];
 
@@ -98,7 +105,7 @@ MarkModel? markModelFor(Library library, String language) => library is! Marking
 typedef ModelReadings = ({String credit, bool surer, List<List<Reading>> passages});
 
 /// Asks [model] about every passage of [pack], in parts so that [onProgress]
-/// can tell how far it is.
+/// can tell how far it is. Stops between two parts if the work is cancelled.
 Future<ModelReadings> readByModel(
   MarkingLibrary library,
   MarkModel model,
@@ -113,6 +120,7 @@ Future<ModelReadings> readByModel(
     letters += part.last.length;
     if (letters < 10000 && p + 1 < pack.passageCount) continue;
     passages.addAll(await library.mark(model, part));
+    currentCancellationToken()?.throwIfCancelled();
     onProgress?.call(passages.length / pack.passageCount);
     part.clear();
     letters = 0;
