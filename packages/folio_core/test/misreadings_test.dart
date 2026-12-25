@@ -108,6 +108,51 @@ void main() {
     expect(pack.passageText(990), 'amnem');
   });
 
+  test('a frequent word is misread if just as many of another are missing', () {
+    const others = [
+      ...['nec', 'dictum', 'factum', 'lectum', 'tectum', 'rectum', 'pactum', 'tactum'],
+      ...['luctum', 'fructum', 'lacum', 'locum', 'secum', 'tecum', 'decem', 'dulcem'],
+    ];
+    // Of 80 `nunc` that others would have, the scan has 40, and 40 `nune`, which stands
+    // in some of the others, too.
+    String? read({int misread = 16, int nunc = 40, int nune = 5}) => Misreadings(
+      language: 'la',
+      reference: {
+        'nunc': 100000,
+        if (nune > 0) 'nune': nune,
+        for (final word in others) word: 60000,
+        'sine': 20000,
+        'munera': 20000,
+      },
+      text: {
+        'nunc': nunc,
+        'nune': 40,
+        for (final word in others) word: 48,
+        'sine': 16,
+        'munera': 16,
+        for (final word in others.take(misread)) word.replaceFirst('c', 'e'): 24 ~/ misread,
+      },
+    ).printed('nune');
+    expect(read(), 'nunc');
+    expect(read(misread: 3), isNull, reason: 'few words show that c is read as e');
+    expect(read(nunc: 200), isNull, reason: 'no nunc is missing');
+    expect(read(nunc: 200, nune: 0), 'nunc', reason: 'no other text has nune');
+    expect(read(misread: 3, nune: 0), isNull, reason: 'few words show it');
+  });
+
+  test('a program that does not know æ', () {
+    final by = text('latin', [
+      for (var i = 0; i < 60; i++) 'Quae res haec est, suae vitae et animae hoc.',
+    ], 'la');
+    final scan = text('scan', [
+      for (var i = 0; i < 60; i++) 'Quz res hzc est, suz vitz et animz hoc.',
+    ], 'la');
+    expect(
+      Pack.open(correctMisreadings(scan, [by])).passageText(5),
+      'Quæ res hæc est, suæ vitæ et animæ hoc.',
+    );
+  });
+
   test('of two words that would fit none is taken', () {
     // In Gothic type L and S look alike as well as h and b.
     final by = text('german', [

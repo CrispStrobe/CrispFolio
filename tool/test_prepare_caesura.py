@@ -14,6 +14,8 @@ class CaesuraTest(unittest.TestCase):
             "ā", "ā,"
         ) + word("u-uu-uu--") + "</div>"
         data = reference(row, "la")
+        self.assertEqual(data["elisions"], [0])
+        self.assertNotIn("elisions", reference(row, "grc"))
         self.assertEqual(data["scheme"], "DDDDD")
         self.assertEqual(data["cuts"], ["3.2.8.1"])
         self.assertEqual(data["punctuated"], data["cuts"])
