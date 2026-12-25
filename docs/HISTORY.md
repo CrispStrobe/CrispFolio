@@ -17,6 +17,13 @@ Completed plan items and lanes, newest first.
   expand`: `--folios` takes ranges as `folio transcribe` does and keeps the other folios; another
   model, mode or corrected source expands again, with the right credit; `--id` never overwrites
   another text; rules also find letters whose marks are written apart.
+- **Shelf, marks and models reviewed**: additions to one text wait for each other, where the later one
+  undid the earlier. A resumed download must be of the same file, and models are checked by their
+  SHA-256. What was prepared for the search by meaning goes with the words it was made for. In
+  browsers the readings of a model for marks reach the worker. A store build never installs a text
+  whose licence stores do not allow. Arabic: *huwa* and *hiya* keep their last vowel, tanwin is
+  transliterated, and the text beside follows the choice of case endings. `marks-older-hebrew` and
+  `marks-greek` are not offered until their files are on the server.
 - **SCTA and credits**: words with variant readings keep the reading of the edition, and words go on
   over the end of a line. Three SCTA files hold no text and are left out (210 works). Credits name
   the site a text comes from; the volumes of Migne's Patrologia Graeca from the Internet Archive are
