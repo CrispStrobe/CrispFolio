@@ -30,6 +30,10 @@ Completed plan items and lanes, newest first.
   `1290a78b` and wired `CRISPEMBED_DIACRITIZER_GREEK_SPELLING` in `NativeMarker`
   for Ancient Greek (`grc`) models with fallback on older native libraries. Fixed
   `translate_test.dart` LatinCy widget selectors for the `sm`/`md`/`lg` model lineup.
+- **What dictionaries say about a passage**: below a passage the app lists the articles that cite it, with the
+  words before the citation: at *Aen.* 4.545 `revello`, "to tear away, remove", and `Sidon`. The command line has
+  `folio attested`, assistants `find_articles_citing`. Finding the marks of a text is quicker for it, too: all
+  4,230 places in the *History of Animals* take 0.3 seconds instead of 4.5.
 - **DID-02 collocations, named collection filter, and phrase/UI audit fixes**: added
   background-frequency collocation scoring (`WordUsage.collocationsBefore` / `collocationsAfter`
   with `Frequency` / `Distinctiveness` toggle in `WordDetails`) and named collection filtering
@@ -81,7 +85,6 @@ Completed plan items and lanes, newest first.
 - **Parallel search evaluation (DID-01)**. A local benchmark runs the four modes on
   Greek and Latin references, scores distinct passages and reports control hits. See
   [README](../README.md#checking-parallel-search) for scope and interpretation.
-
 - **Places in dictionaries open the text**: a tap on `Il. 1.1` in the complete Liddell-Scott-Jones or in Lewis
   and Short shows the line and a translation from the library, or offers the text for download. Of 700,000
   citations with an address in the files of Perseus, 9 of 10 belong to works that the collections have. The

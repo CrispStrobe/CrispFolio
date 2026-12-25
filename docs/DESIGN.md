@@ -679,6 +679,13 @@ stand in 70 to 93 % of the places in most works, against 1 to 18 % of places dra
 mostly other stems (ὁράω, εἶδον). For Aristotle the collection `aristotle` is offered first: it has Bekker's
 lines, and 96 to 100 % of the places of nearly every work are found there. Other editions without his pages have none.
 
+The other way round, `dictionaryCitations` lists for each passage of a text the articles that cite it, and
+`beforeCitation` what they say there. The app shows this below a passage, `folio attested <text> <ref>` on the
+command line. Liddell-Scott-Jones cites 11,500 of the 15,687 lines of the Iliad and every column of the History
+of Animals, Lewis and Short 5,615 of the 9,897 lines of the Aeneid. All places of a text are looked for at once,
+in 0.2 to 0.4 seconds on a computer, and kept while the app runs. Places that cover more than eight passages are
+left out: a citation of a whole book says nothing about its lines.
+
 ### Witnesses
 
 `collateWitnesses` compares two witnesses chapter by chapter if both have the same chapters

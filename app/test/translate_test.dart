@@ -249,6 +249,7 @@ void main() {
     await show(tester, shelf, desktop);
     await tester.tap(find.text('Title of aen'));
     await tester.pumpAndSettle();
+    // The first is the smallest of the models for Latin.
     await tester.tap(find.text('Analyse').first);
     await tester.pumpAndSettle();
     expect(shelf.installedModels, {'words-la'});
