@@ -16,6 +16,7 @@ Future<List<SimilarPlace>> similarPlaces(
   int? from,
   int? to,
   List<String>? texts,
+  ParallelMode mode = ParallelMode.auto,
 }) async {
   final out = <SimilarPlace>[];
   final candidates = [
@@ -34,7 +35,7 @@ Future<List<SimilarPlace>> similarPlaces(
         dividedAlike(pack, other)) {
       continue;
     }
-    final finder = ParallelFinder(pack, other, from: from, to: to);
+    final finder = ParallelFinder(pack, other, from: from, to: to, mode: mode);
     final clock = Stopwatch()..start();
     for (final _ in finder.run()) {
       if (clock.elapsedMilliseconds < 12) continue;

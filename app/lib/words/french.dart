@@ -487,6 +487,13 @@ const french = {
   'Gap in the source': 'Lacune dans la source',
   'Perhaps wrong': 'Peut-être erroné',
   'Find similar passages': 'Chercher des passages similaires',
+  'Dictionary form': 'Forme de dictionnaire',
+  'Automatic matching': 'Automatique',
+  'Exact tokens': 'Formes exactes',
+  'Normalised spelling': 'Orthographe normalisée',
+  'Match lemmas': 'Lemmes seuls',
+  'Tap a highlighted word to see its match': 'Touchez un mot surligné pour voir sa correspondance',
+  'Matching key': 'Clé de comparaison',
   'Similar passages': 'Passages similaires',
   'No other place in your texts of this language shares its uncommon words.':
       'Aucun autre passage de vos textes dans cette langue ne partage ces mots rares.',
