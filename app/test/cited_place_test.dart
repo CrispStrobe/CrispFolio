@@ -23,6 +23,21 @@ ImportResult _text(String line, PackInfo info) => ImportResult(
     ..token(line),
 );
 
+/// Shows what there is to say about the first passage of [pack].
+Future<void> _details(WidgetTester tester, Pack pack) async {
+  tester
+      .state<NavigatorState>(find.byType(Navigator).first)
+      .push(
+        MaterialPageRoute<void>(
+          builder: (_) => Material(
+            child: DetailView(detail: Detail.passage(pack, 0), onSearch: (_) {}),
+          ),
+        ),
+      )
+      .ignore();
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('a passage names the articles that cite it', (tester) async {
     final shelf = await shelfWith([
@@ -31,17 +46,7 @@ void main() {
     ]);
     await show(tester, shelf, phone);
     final pack = await shelf.open('tlg0012.tlg001.perseus-grc2');
-    tester
-        .state<NavigatorState>(find.byType(Navigator).first)
-        .push(
-          MaterialPageRoute<void>(
-            builder: (_) => Material(
-              child: DetailView(detail: Detail.passage(pack, 0), onSearch: (_) {}),
-            ),
-          ),
-        )
-        .ignore();
-    await tester.pumpAndSettle();
+    await _details(tester, pack);
     expect(find.text('Cited in dictionaries'), findsOneWidget);
     expect(find.textContaining('wrath, Il. 1.1'), findsOneWidget);
     await tester.ensureVisible(find.text('μῆνις'));
@@ -49,6 +54,39 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(LookupPage), findsOneWidget);
     expect(find.textContaining('Hdt. 7.134'), findsWidgets);
+  });
+
+  testWidgets('a long article opens where it cites the passage', (tester) async {
+    final filler = List.filled(900, 'goddess').join(' ');
+    final long =
+        (PerseusLexicon(info('lsj', 'grc', 'lexicon'))..add(
+              '<entryFree key="qea/"><orth lang="greek">qea/</orth>, '
+              '<sense n="A" level="1"><tr>$filler</tr></sense>'
+              '<sense n="II" level="2"><tr>a Muse</tr>, '
+              '<bibl n="urn:cts:greekLit:tlg0012.tlg001:1:1">Il. 1.1</bibl></sense>'
+              '<sense n="B" level="1"><tr>$filler</tr></sense></entryFree>',
+            ))
+            .finish();
+    final shelf = await shelfWith([
+      long,
+      _text('μῆνιν ἄειδε θεά', info('tlg0012.tlg001.perseus-grc2', 'grc', 'plain')),
+    ]);
+    await show(tester, shelf, phone);
+    final pack = await shelf.open('tlg0012.tlg001.perseus-grc2');
+    await _details(tester, pack);
+    await tester.ensureVisible(find.text('θεά'));
+    await tester.tap(find.text('θεά'));
+    await tester.pumpAndSettle();
+    final field = tester
+        .stateList<EditableTextState>(find.byType(EditableText))
+        .firstWhere((e) => e.textEditingValue.text.contains('Il. 1.1'));
+    final at = field.textEditingValue.text.indexOf('Il. 1.1');
+    final shown = field.renderEditable.localToGlobal(
+      field.renderEditable.getLocalRectForCaret(TextPosition(offset: at)).center,
+    );
+    expect((Offset.zero & phone).contains(shown), isTrue, reason: '$shown');
+    // Something before it is in view, too.
+    expect(shown.dy, greaterThan(100));
   });
 
   for (final size in [phone, desktop]) {

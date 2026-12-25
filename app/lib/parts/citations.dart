@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
 import '../words/words.dart';
+import 'entries.dart' show ArticlePlace;
 import 'slices.dart';
 
 /// Whole-text outgoing citations and incoming backlinks ("cited by") for one
@@ -179,8 +180,8 @@ Future<List<CitationEdge>> incomingCitationsForPassage(Shelf shelf, Pack pack, i
         if (b.passages.contains(passage)) b.edge,
     ];
 
-/// An article that cites a passage, and what it says there.
-typedef CitingArticle = ({PackInfo dictionary, String headword, String said});
+/// An article that cites a passage, what it says there, and where that is.
+typedef CitingArticle = ({PackInfo dictionary, String headword, String said, ArticlePlace place});
 
 /// The dictionary articles that cite [passage] of [pack]. All that cite the text are
 /// looked for once.
@@ -217,6 +218,11 @@ Future<List<CitingArticle>> articlesCiting(Shelf shelf, Pack pack, int passage) 
         dictionary: info,
         headword: dictionary.layer('lemma')!.value(dictionary.start(c.article)),
         said: beforeCitation(dictionary, c),
+        place: (
+          dictionary: info.id,
+          ref: dictionary.refs[c.article],
+          start: placeInArticle(dictionary, c),
+        ),
       ));
     }
   }

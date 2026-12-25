@@ -11,7 +11,8 @@ Completed plan items and lanes, newest first.
   long entries of a `ChoiceMenu` wrap.
 - **What dictionaries say about a passage**: below a passage the app lists the articles that cite it, with the
   words before the citation: at *Aen.* 4.545 `revello`, "to tear away, remove", and `Sidon`. The command line has
-  `folio attested`, assistants `find_articles_citing`. Finding the marks of a text is quicker for it, too: all
+  `folio attested`, assistants `find_articles_citing`. A tap opens the article at the citation, which may be
+  many screens down. Finding the marks of a text is quicker for it, too: all
   4,230 places in the *History of Animals* take 0.3 seconds instead of 4.5.
 - **Hardened `crispstro.be` companion server, IIIF proxy, and live OCR spellcheck chips**:
   built zero-dependency Python 3.12 companion server in `server/` (`app.py`, `Dockerfile`,

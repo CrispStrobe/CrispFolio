@@ -12,11 +12,18 @@ import 'common.dart';
 Future<Json> runCommand(Shelf shelf, String name, Json arguments) =>
     commands.firstWhere((c) => c.name == name)(shelf, arguments);
 
+/// A place in the text of an article: the id of the dictionary, the article, and
+/// where the citation begins.
+typedef ArticlePlace = ({String dictionary, String ref, int start});
+
 /// Dictionary articles; long ones open on request.
 class Entries extends StatelessWidget {
-  const Entries(this.entries, {super.key});
+  const Entries(this.entries, {super.key, this.place});
 
   final List<Json> entries;
+
+  /// The citation to begin at. Its article is shown as a whole.
+  final ArticlePlace? place;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +43,16 @@ class Entries extends StatelessWidget {
                 width: paired ? (width - 20) / 2 : width,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [for (final e in group) _Entry(e, key: ObjectKey(e))],
+                  children: [
+                    for (final e in group)
+                      _Entry(
+                        e,
+                        key: ObjectKey(e),
+                        at: e['dictionary'] == place?.dictionary && e['ref'] == place?.ref
+                            ? place?.start
+                            : null,
+                      ),
+                  ],
                 ),
               ),
           ],
@@ -47,16 +63,44 @@ class Entries extends StatelessWidget {
 }
 
 class _Entry extends StatefulWidget {
-  const _Entry(this.entry, {super.key});
+  const _Entry(this.entry, {super.key, this.at});
 
   final Json entry;
+
+  /// Where the citation begins that this article was opened for.
+  final int? at;
 
   @override
   State<_Entry> createState() => _EntryState();
 }
 
 class _EntryState extends State<_Entry> {
-  bool _open = false;
+  late bool _open = widget.at != null;
+  final _article = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.at case final at?) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _scrollTo(at));
+    }
+  }
+
+  /// An article may be longer than many screens. Its text is drawn like a field,
+  /// which knows where each letter stands.
+  void _scrollTo(int at) {
+    void look(Element e) {
+      if (e case StatefulElement(state: final EditableTextState field)) {
+        final line = field.renderEditable.getLocalRectForCaret(TextPosition(offset: at));
+        // The lines before it say what the citation is for.
+        field.renderEditable.showOnScreen(rect: line.inflate(line.height * 4));
+      } else {
+        e.visitChildren(look);
+      }
+    }
+
+    _article.currentContext?.visitChildElements(look);
+  }
 
   /// One for each place that the article cites.
   late final _taps = [
@@ -97,7 +141,12 @@ class _EntryState extends State<_Entry> {
         ..add(
           TextSpan(
             text: _text.substring(from, to),
-            style: TextStyle(color: color),
+            style: TextStyle(
+              color: color,
+              backgroundColor: from == widget.at
+                  ? Theme.of(context).colorScheme.secondaryContainer
+                  : null,
+            ),
             recognizer: _taps[i],
           ),
         );
@@ -136,7 +185,10 @@ class _EntryState extends State<_Entry> {
               ),
             ),
           const SizedBox(height: 6),
-          SelectableText.rich(_linked(long && !_open ? _cut(text, 380) : text.length, style)),
+          SelectableText.rich(
+            key: _article,
+            _linked(long && !_open ? _cut(text, 380) : text.length, style),
+          ),
           if (long)
             TextButton(
               onPressed: () => setState(() => _open = !_open),
