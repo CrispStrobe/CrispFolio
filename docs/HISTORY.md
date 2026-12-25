@@ -4,6 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **DID-03 · Cited ranges, shareable links, commentary, RTL, and missing-edition checks**:
+  `ReadRoute`, `readerRouteName`, and `parseFolioRoute` round-trip `(edition, compared, start, end)`
+  through shareable `/read/<ids>/<start>-<end>` links (with `?to=` fallback when refs contain hyphens).
+  `ReaderPage` highlights cited ranges with a directional accent bar, a cited-range bar with
+  `Copy link`, and `Detail.range` showing parallel translations and study notes (including commentaries
+  named in the link) alongside the range; `Go to` also accepts cited ranges. `Pack.resolve` now
+  resolves milestone ranges (such as Stephanus `514a-514b`), and `compare` / `notes` recount verse
+  ranges across mismatched verse numberings (e.g. Hebrew Psalm 51:3–5 ↔ English Psalm 51:1–3 and
+  Malachi 3:19–20 ↔ 4:1–2). Missing primary or compared editions, incompatible editions, and unknown
+  references are reported explicitly without silent substitution. Verified with Hebrew RTL,
+  mismatched verse-numbering, and missing-edition tests in `core_test.dart`, `tools_test.dart`, and
+  `routes_test.dart` plus EN/DE/FR i18n parity.
 - **Medieval source network, edition-gap dashboard, and permissive source-pack manifest (`MED-07/08`, `MED-10`, `MED-12`)**:
   added `SourceNetworkGraph` (`source_graph.dart`) with typed evidence edges, fail-closed checks on
   uncleared apparatus quotes and evidence-less verified links, hand-specific marginalia notes

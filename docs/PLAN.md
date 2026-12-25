@@ -162,9 +162,12 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       / `collocationsAfter` with Frequency/Distinctiveness toggle) are done. Still open:
       distinguish parser suggestions (item 21) from analyses already recorded in the edition, check
       the dictionary columns on real tablets and profile large Hebrew and Greek libraries.
-    - **DID-03 · Sefaria / Scaife / Perseus**. Open a cited range alongside commentary and
-      translations. Round-trip edition, start and end through a shareable link. Exercise
-      Hebrew RTL, mismatched verse numbering and missing editions without silent substitution.
+    - **DID-03 · Sefaria / Scaife / Perseus** *(done — see [HISTORY.md](HISTORY.md))*. Cited-range
+      deep links round-trip `(edition, compared, start, end)` via `ReadRoute` / `readerRouteName` /
+      `parseFolioRoute`, highlight cited ranges alongside parallel translations and commentary
+      (`Detail.range`, `compare` and `notes` range recounting across mismatched verse numbering,
+      milestone ranges in `Pack.resolve`), preserve Hebrew RTL directionality, and report missing
+      or incompatible editions and missing references explicitly without silent substitution.
     - **DID-04 · Papyri.info**. Round-trip an openly licensed EpiDoc fixture through TEI
       import and export. Preserve line numbers, gaps, uncertain letters and supplied text.
       Let readers switch diplomatic and normalised views without losing the source.

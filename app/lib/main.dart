@@ -103,12 +103,14 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
         settings: RouteSettings(name: tabRouteName(index, query: query)),
         builder: (_) => HomePage(initialTab: index, initialSearch: query),
       ),
-      ReadRoute(:final id, :final compared, :final ref, :final query) => MaterialPageRoute<void>(
-        settings: RouteSettings(
-          name: readerRouteName(id, compared: compared, ref: ref),
+      ReadRoute(:final id, :final compared, :final ref, :final endRef, :final query) =>
+        MaterialPageRoute<void>(
+          settings: RouteSettings(
+            name: readerRouteName(id, compared: compared, ref: ref, endRef: endRef),
+          ),
+          builder: (_) =>
+              ReaderPage(id: id, compared: compared, ref: ref, endRef: endRef, query: query),
         ),
-        builder: (_) => ReaderPage(id: id, compared: compared, ref: ref, query: query),
-      ),
       MarksRoute() => MaterialPageRoute<void>(
         settings: const RouteSettings(name: '/marks'),
         builder: (_) => const MarksPage(),

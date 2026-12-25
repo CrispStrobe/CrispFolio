@@ -179,6 +179,110 @@ void main() {
     expect(citCmd.show(back), contains('Cited by (1):'));
   });
 
+  test('compare and notes recount cited ranges across mismatched verse numbering', () async {
+    Pack makePack(PackInfo meta, Map<String, String> verses) {
+      final b = PackBuilder(meta);
+      for (final MapEntry(:key, :value) in verses.entries) {
+        b.passage(key);
+        final words = value.split(' ');
+        for (var i = 0; i < words.length; i++) {
+          b.token(words[i], after: i + 1 < words.length ? ' ' : '');
+        }
+      }
+      return Pack.open(b.build());
+    }
+
+    final wlc = makePack(
+      PackInfo(
+        id: 'wlc',
+        title: 'Hebrew Bible',
+        language: 'hbo',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'WLC',
+        source: 'none',
+        references: 'bible',
+      ),
+      {
+        'PSA.51.1': 'לַמְנַצֵּחַ מִזְמוֹר לְדָוִד',
+        'PSA.51.2': 'בְּבוֹא אֵלָיו נָתָן הַנָּבִיא',
+        'PSA.51.3': 'חָנֵּנִי אֱלֹהִים כְּחַסְדֶּךָ',
+        'PSA.51.4': 'הֶרֶב כַּבְּסֵנִי מֵעֲוֺנִי',
+        'PSA.51.5': 'כִּי פְשָׁעַי אֲנִי אֵדָע',
+        'MAL.3.19': 'כִּי הִנֵּה הַיּוֹם בָּא',
+        'MAL.3.20': 'וְזָרְחָה לָכֶם שֶׁמֶשׁ צְדָקָה',
+      },
+    );
+    final eng = makePack(
+      PackInfo(
+        id: 'eng',
+        title: 'English Bible',
+        language: 'en',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'ENG',
+        source: 'none',
+        references: 'bible',
+        numbering: 'eng',
+      ),
+      {
+        'PSA.51.1': 'Have mercy on me O God',
+        'PSA.51.2': 'Wash me thoroughly from my iniquity',
+        'PSA.51.3': 'For I know my transgressions',
+        'PSA.51.4': 'Against you only have I sinned',
+        'PSA.51.5': 'Behold I was brought forth in iniquity',
+        'MAL.4.1': 'For behold the day is coming',
+        'MAL.4.2': 'But for you the sun of righteousness shall rise',
+      },
+    );
+    final comm = makePack(
+      PackInfo(
+        id: 'comm',
+        title: 'Psalms Commentary',
+        language: 'en',
+        licence: Licence.parse('CC-BY-4.0'),
+        attribution: 'Comm',
+        source: 'none',
+        references: 'commentary',
+        numbering: 'eng',
+      ),
+      {
+        'PSA.51.1-PSA.51.2': 'Opening plea for mercy and cleansing',
+        'PSA.51.3': 'Confession of transgression',
+        'PSA.51.5': 'Later verse outside the Hebrew 51:3-5 range',
+        'MAL.4.1-MAL.4.2': 'Eschatological day and sun of righteousness',
+      },
+    );
+
+    final lib = MemoryLibrary([wlc, eng, comm]);
+    final compareCmd = commands.singleWhere((c) => c.name == 'compare');
+    final notesCmd = commands.singleWhere((c) => c.name == 'notes');
+
+    // Hebrew Ps 51:3-5 maps to English Ps 51:1-3 (NOT English 51:3-5).
+    final cmpPs = await compareCmd(lib, {'ref': 'PSA.51.3-PSA.51.5', 'numbering': 'original'});
+    final engPs = (cmpPs['editions'] as List).cast<Json>().singleWhere((e) => e['id'] == 'eng');
+    expect(engPs['refs'], ['PSA.51.1', 'PSA.51.2', 'PSA.51.3']);
+    expect(engPs['text'], contains('Have mercy on me'));
+    expect(engPs['text'], isNot(contains('brought forth')));
+
+    // Commentary in English numbering overlaps English 51:1-3, excluding 51:5.
+    final notesPs = await notesCmd(lib, {'ref': 'PSA.51.3-PSA.51.5', 'numbering': 'original'});
+    final psNotes = (notesPs['notes'] as List).cast<Json>();
+    expect([for (final n in psNotes) n['ref']], ['PSA.51.1-PSA.51.2', 'PSA.51.3']);
+    expect(psNotes.first['id'], 'comm');
+    expect(psNotes.first['title'], 'Psalms Commentary');
+
+    // Hebrew Mal 3:19-20 maps across chapter boundary to English Mal 4:1-2.
+    final cmpMal = await compareCmd(lib, {'ref': 'MAL.3.19-MAL.3.20', 'numbering': 'original'});
+    final engMal = (cmpMal['editions'] as List).cast<Json>().singleWhere((e) => e['id'] == 'eng');
+    expect(engMal['refs'], ['MAL.4.1', 'MAL.4.2']);
+    expect(engMal['text'], contains('sun of righteousness'));
+
+    final notesMal = await notesCmd(lib, {'ref': 'MAL.3.19-MAL.3.20', 'numbering': 'original'});
+    expect(
+      [for (final n in (notesMal['notes'] as List).cast<Json>()) n['ref']],
+      ['MAL.4.1-MAL.4.2'],
+    );
+  });
+
   test('marks are learnt from installed texts', () async {
     final marked = await run('marks', {'words': 'ουτος ην εν αρχη.'});
     final passage = (marked['passages'] as List).single as Json;

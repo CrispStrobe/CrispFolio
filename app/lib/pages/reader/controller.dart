@@ -34,14 +34,74 @@ final class BesideIncompatible extends BesideOutcome {
   final PackInfo other;
 }
 
-/// Manages reading position, jump history, parallel text selection, detail
-/// selection, and word-link highlights for a single open [Pack].
+/// Outcome of opening editions requested by a shareable link alongside the
+/// base text, without silently substituting missing or incompatible editions.
+class CompareResult {
+  const CompareResult({
+    this.opened = const [],
+    this.commentaries = const [],
+    this.missing = const [],
+    this.incompatible = const [],
+  });
+
+  final List<Pack> opened;
+  final List<PackInfo> commentaries;
+  final List<String> missing;
+  final List<PackInfo> incompatible;
+}
+
+/// Manages reading position, jump history, parallel text selection, cited
+/// ranges, detail selection, and word-link highlights for a single open [Pack].
 class ReaderController extends ChangeNotifier {
-  ReaderController({required Pack pack, required this.shelf, String? ref, Query? query})
-    : _pack = pack,
-      marked = {for (final h in query?.run(pack) ?? const <Hit>[]) h.passage: h.spans} {
-    final target = ref ?? shelf.places[pack.info.id];
-    _anchor = target == null ? 0 : pack.find(target).firstOrNull ?? 0;
+  ReaderController({
+    required Pack pack,
+    required this.shelf,
+    String? ref,
+    String? endRef,
+    Query? query,
+  }) : _pack = pack,
+       marked = {for (final h in query?.run(pack) ?? const <Hit>[]) h.passage: h.spans} {
+    final trimmedRef = ref?.trim();
+    final trimmedEnd = endRef?.trim();
+    if (trimmedRef != null && trimmedRef.isNotEmpty) {
+      if (trimmedEnd != null && trimmedEnd.isNotEmpty && trimmedEnd != trimmedRef) {
+        final combined = '$trimmedRef-$trimmedEnd';
+        var found = pack.find(combined);
+        if (found.isEmpty) found = pack.resolve(combined);
+        if (found.isNotEmpty) {
+          _anchor = found.first;
+          _citedRange = (start: found.first, end: found.last);
+        } else {
+          final startFound = pack.resolve(trimmedRef);
+          final endFound = pack.resolve(trimmedEnd);
+          if (startFound.isNotEmpty && endFound.isNotEmpty && startFound.first <= endFound.last) {
+            _anchor = startFound.first;
+            _citedRange = (start: startFound.first, end: endFound.last);
+          } else if (startFound.isNotEmpty) {
+            _anchor = startFound.first;
+            _missingRef = trimmedEnd;
+          } else {
+            _anchor = 0;
+            _missingRef = combined;
+          }
+        }
+      } else {
+        var found = pack.find(trimmedRef);
+        if (found.isEmpty) found = pack.resolve(trimmedRef);
+        if (found.isNotEmpty) {
+          _anchor = found.first;
+          if (found.length > 1) {
+            _citedRange = (start: found.first, end: found.last);
+          }
+        } else {
+          _anchor = 0;
+          _missingRef = trimmedRef;
+        }
+      }
+    } else {
+      final target = shelf.places[pack.info.id];
+      _anchor = target == null ? 0 : pack.find(target).firstOrNull ?? 0;
+    }
     current = ValueNotifier<int>(_anchor);
   }
 
@@ -59,6 +119,63 @@ class ReaderController extends ChangeNotifier {
 
   /// Passage currently at the top of the viewport.
   late final ValueNotifier<int> current;
+
+  /// Inclusive passage indices of a cited range opened by link or Go To.
+  ({int start, int end})? _citedRange;
+  ({int start, int end})? get citedRange => _citedRange;
+
+  /// Reference that could not be found in [pack] when opened by link.
+  String? _missingRef;
+  String? get missingRef => _missingRef;
+
+  /// Commentaries explicitly requested in the opening link.
+  List<PackInfo> _requestedCommentaries = const [];
+  List<PackInfo> get requestedCommentaries => _requestedCommentaries;
+
+  /// Edition IDs requested in the opening link that are not installed.
+  List<String> _missingCompared = const [];
+  List<String> get missingCompared => _missingCompared;
+
+  /// Editions requested in the opening link that share no passages with [pack].
+  List<PackInfo> _incompatibleCompared = const [];
+  List<PackInfo> get incompatibleCompared => _incompatibleCompared;
+
+  bool get hasLinkNotices =>
+      _missingCompared.isNotEmpty || _incompatibleCompared.isNotEmpty || _missingRef != null;
+
+  bool isInCitedRange(int passage) {
+    final range = _citedRange;
+    return range != null && passage >= range.start && passage <= range.end;
+  }
+
+  String? get citedRangeStartRef => _citedRange == null ? null : _pack.refs[_citedRange!.start];
+
+  String? get citedRangeEndRef => _citedRange == null || _citedRange!.start == _citedRange!.end
+      ? null
+      : _pack.refs[_citedRange!.end];
+
+  void setCitedRange(int start, int end) {
+    final lo = start <= end ? start : end;
+    final hi = start <= end ? end : start;
+    if (lo < 0 || hi >= _pack.passageCount) return;
+    _citedRange = (start: lo, end: hi);
+    _missingRef = null;
+    notifyListeners();
+  }
+
+  void clearCitedRange() {
+    if (_citedRange == null) return;
+    _citedRange = null;
+    notifyListeners();
+  }
+
+  void dismissLinkNotices() {
+    if (!hasLinkNotices) return;
+    _missingCompared = const [];
+    _incompatibleCompared = const [];
+    _missingRef = null;
+    notifyListeners();
+  }
 
   Detail? _detail;
   Detail? get detail => _detail;
@@ -282,27 +399,51 @@ class ReaderController extends ChangeNotifier {
 
   /// Puts the texts with [ids] beside this one, as a link asks for: one in any
   /// view that shows two, and several compatible editions (Bibles, Plato
-  /// Burnet + Loeb + Jowett, etc.) side by side in columns. Those that are not
-  /// installed or have none of the passages are left out.
-  Future<void> compareWith(Iterable<String> ids, {required bool roomy}) async {
+  /// Burnet + Loeb + Jowett, etc.) side by side in columns. Commentaries are
+  /// tracked for the study-notes pane, and missing or incompatible editions are
+  /// recorded explicitly without silently substituting another edition.
+  Future<CompareResult> compareWith(Iterable<String> ids, {required bool roomy}) async {
     final others = <Pack>[];
+    final commentaries = <PackInfo>[];
+    final missing = <String>[];
+    final incompatible = <PackInfo>[];
     for (final id in ids) {
-      if (id == info.id || !shelf.has(id)) continue;
+      if (id == info.id) continue;
+      if (!shelf.has(id)) {
+        missing.add(id);
+        continue;
+      }
       final other = await shelf.open(id);
-      if (dividedAlike(_pack, other)) others.add(other);
+      if (other.info.references == 'commentary' && info.references == 'bible') {
+        commentaries.add(other.info);
+      } else if (dividedAlike(_pack, other)) {
+        others.add(other);
+      } else {
+        incompatible.add(other.info);
+      }
     }
-    if (others.isEmpty) return;
-    if (others.length > 1) {
-      shelf.views[info.id] = ReadingView.columns;
-    } else if (viewFor(roomy: roomy) == ReadingView.text) {
-      shelf.views.remove(info.id);
+    _requestedCommentaries = commentaries;
+    _missingCompared = missing;
+    _incompatibleCompared = incompatible;
+    if (others.isNotEmpty) {
+      if (others.length > 1) {
+        shelf.views[info.id] = ReadingView.columns;
+      } else if (viewFor(roomy: roomy) == ReadingView.text) {
+        shelf.views.remove(info.id);
+      }
+      _anchor = current.value;
+      _beside = others.first;
+      _extraColumns
+        ..clear()
+        ..addAll(others.skip(1));
     }
-    _anchor = current.value;
-    _beside = others.first;
-    _extraColumns
-      ..clear()
-      ..addAll(others.skip(1));
     notifyListeners();
+    return CompareResult(
+      opened: others,
+      commentaries: commentaries,
+      missing: missing,
+      incompatible: incompatible,
+    );
   }
 
   /// Toggles [id] in or out of multi-column parallel comparison (for Bibles as

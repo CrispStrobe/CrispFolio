@@ -1,11 +1,12 @@
 part of '../reader_page.dart';
 
 class _Reader extends StatefulWidget {
-  const _Reader({required this.pack, this.compared = const [], this.ref, this.query});
+  const _Reader({required this.pack, this.compared = const [], this.ref, this.endRef, this.query});
 
   final Pack pack;
   final List<String> compared;
   final String? ref;
+  final String? endRef;
   final Query? query;
 
   @override
@@ -81,22 +82,65 @@ class _ReaderState extends State<_Reader> {
       pack: widget.pack,
       shelf: shelf,
       ref: widget.ref,
+      endRef: widget.endRef,
       query: widget.query,
     )..addListener(_onControllerChanged);
     if (controller.isMachine) _warn();
+    if (controller.missingRef case final badRef?) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        shelf.notices.say(tr('"{0}" is not in this text', [badRef]), kind: NoticeKind.warning);
+      });
+    }
     if (widget.compared.isNotEmpty) {
       unawaited(_openCompared(widget.compared));
-    } else if (shelf.beside[controller.info.id] case final id?) {
-      unawaited(_showBeside(id, save: false));
+    } else {
+      if (shelf.beside[controller.info.id] case final id?) {
+        unawaited(_showBeside(id, save: false));
+      }
+      _maybeOpenInitialDetail();
+    }
+  }
+
+  void _maybeOpenInitialDetail() {
+    final controller = _controller!;
+    if (!_wide || controller.detail != null) return;
+    final commentaries = [for (final c in controller.requestedCommentaries) c.id];
+    if (controller.citedRange case final range?) {
+      controller.selectDetail(
+        Detail.range(
+          _pack,
+          range.start,
+          range.end,
+          commentaryIds: commentaries.isEmpty ? null : commentaries,
+        ),
+      );
+    } else if (commentaries.isNotEmpty) {
+      controller.selectDetail(
+        Detail.passage(_pack, controller.current.value, commentaryIds: commentaries),
+      );
     }
   }
 
   Future<void> _openCompared(List<String> ids) async {
-    await _controller!.compareWith(ids, roomy: _roomy);
+    final result = await _controller!.compareWith(ids, roomy: _roomy);
     if (!mounted) return;
     if (_controller!.beside case final other?) {
       await _handleBesideOutcome(BesideShown(other, isMachine: Shelf.isMachine(other.info.id)));
     }
+    for (final missing in result.missing) {
+      _shelf!.notices.say(
+        tr('The text "{0}" is not installed', [missing]),
+        kind: NoticeKind.warning,
+      );
+    }
+    for (final other in result.incompatible) {
+      _shelf!.notices.say(
+        tr('{0} contains none of these passages', [other.shownTitle]),
+        kind: NoticeKind.warning,
+      );
+    }
+    _maybeOpenInitialDetail();
   }
 
   void _onControllerChanged() {
@@ -161,15 +205,41 @@ class _ReaderState extends State<_Reader> {
     _syncRouteUrl();
   }
 
-  void _syncRouteUrl() {
+  List<String> _routeComparedIds() {
     final controller = _controller!;
-    final ref = _pack.refs[controller.current.value];
-    final compared = [for (final p in controller.comparedIn(_view)) p.info.id];
+    return [
+      for (final p in controller.comparedIn(_view)) p.info.id,
+      for (final c in controller.requestedCommentaries) c.id,
+    ];
+  }
+
+  String _shareableRoute({int? passage, int? endPassage}) {
+    final controller = _controller!;
+    final String ref;
+    final String? endRef;
+    if (passage != null) {
+      ref = _pack.refs[passage];
+      endRef = endPassage != null && endPassage > passage ? _pack.refs[endPassage] : null;
+    } else if (controller.citedRange case final range?
+        when controller.isInCitedRange(controller.current.value)) {
+      ref = _pack.refs[range.start];
+      endRef = range.end > range.start ? _pack.refs[range.end] : null;
+    } else {
+      ref = _pack.refs[controller.current.value];
+      endRef = null;
+    }
+    return readerRouteName(_info.id, compared: _routeComparedIds(), ref: ref, endRef: endRef);
+  }
+
+  Future<void> _copyShareLink({int? passage, int? endPassage}) async {
+    final route = _shareableRoute(passage: passage, endPassage: endPassage);
+    await Clipboard.setData(ClipboardData(text: route));
+    _shelf!.notices.say(tr('Link copied'));
+  }
+
+  void _syncRouteUrl() {
     unawaited(
-      SystemNavigator.routeInformationUpdated(
-        uri: Uri.parse(readerRouteName(_info.id, compared: compared, ref: ref)),
-        replace: true,
-      ),
+      SystemNavigator.routeInformationUpdated(uri: Uri.parse(_shareableRoute()), replace: true),
     );
   }
 
@@ -501,8 +571,13 @@ class _ReaderState extends State<_Reader> {
         initialChildSize: 0.45,
         minChildSize: 0.25,
         maxChildSize: 0.92,
-        builder: (_, controller) =>
-            DetailView(detail: detail, controller: controller, onSearch: _search),
+        builder: (_, controller) => DetailView(
+          detail: detail,
+          controller: controller,
+          onSearch: _search,
+          onCopyLink: () =>
+              unawaited(_copyShareLink(passage: detail.passage, endPassage: detail.endPassage)),
+        ),
       ),
     ).then((_) {
       if (mounted) _controller!.clearDetail();
@@ -516,8 +591,31 @@ class _ReaderState extends State<_Reader> {
   );
 
   Future<void> _goTo() async {
-    final passage = await showGoTo(context, _pack, _controller!.current.value);
-    if (passage != null && mounted) _jump(passage);
+    final target = await showGoToRange(context, _pack, _controller!.current.value);
+    if (target == null || !mounted) return;
+    final controller = _controller!;
+    if (target.end > target.start) {
+      controller.setCitedRange(target.start, target.end);
+      if (target.start != controller.current.value) {
+        _jump(target.start);
+      } else {
+        _syncRouteUrl();
+      }
+      if (_wide) {
+        final commentaries = [for (final c in controller.requestedCommentaries) c.id];
+        _show(
+          Detail.range(
+            _pack,
+            target.start,
+            target.end,
+            commentaryIds: commentaries.isEmpty ? null : commentaries,
+          ),
+        );
+      }
+    } else {
+      controller.clearCitedRange();
+      _jump(target.start);
+    }
   }
 
   Future<void> _toggleBookmark() async {
@@ -677,6 +775,8 @@ class _ReaderState extends State<_Reader> {
             compared: compared,
             onRemove: (id) => unawaited(_toggleBibleColumn(id)),
           ),
+        if (controller.hasLinkNotices) _linkNoticesBanner(controller),
+        if (controller.citedRange case final range?) _citedRangeBar(range),
         Expanded(child: list),
       ],
     );
@@ -821,10 +921,16 @@ class _ReaderState extends State<_Reader> {
                         child: detail == null
                             ? _aids()
                             : DetailView(
-                                key: ValueKey((detail.passage, detail.token)),
+                                key: ValueKey((detail.passage, detail.endPassage, detail.token)),
                                 detail: detail,
                                 onSearch: _search,
                                 onWord: (token) => _show(Detail.word(_pack, token)),
+                                onCopyLink: () => unawaited(
+                                  _copyShareLink(
+                                    passage: detail.passage,
+                                    endPassage: detail.endPassage,
+                                  ),
+                                ),
                               ),
                       ),
                     ],
@@ -940,6 +1046,117 @@ class _ReaderState extends State<_Reader> {
     return const [];
   }
 
+  String _formatRange(int start, int end) {
+    final system = _info.references;
+    final from = _pack.refs[start];
+    if (end <= start) return shownRef(from, system);
+    final to = _pack.refs[end];
+    if (const {'bible', 'commentary', 'crossrefs'}.contains(system)) {
+      return shownRef('$from-$to', system);
+    }
+    return '${shownRef(from, system)}–${shownRef(to, system)}';
+  }
+
+  Widget _linkNoticesBanner(ReaderController controller) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final messages = <String>[
+      for (final id in controller.missingCompared) tr('The text "{0}" is not installed', [id]),
+      for (final other in controller.incompatibleCompared)
+        tr('{0} contains none of these passages', [other.shownTitle]),
+      if (controller.missingRef case final bad?) tr('"{0}" is not in this text', [bad]),
+    ];
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: colors.errorContainer.withValues(alpha: 0.45),
+        border: Border(bottom: BorderSide(color: theme.dividerTheme.color!)),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.warning_amber_outlined, size: 18, color: colors.error),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              messages.join(' · '),
+              style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurface),
+            ),
+          ),
+          IconButton(
+            tooltip: tr('Close'),
+            icon: const Icon(Icons.close, size: 18),
+            visualDensity: VisualDensity.compact,
+            onPressed: controller.dismissLinkNotices,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _citedRangeBar(({int start, int end}) range) {
+    final controller = _controller!;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final label = _formatRange(range.start, range.end);
+    final commentaries = [for (final c in controller.requestedCommentaries) c.id];
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+      decoration: BoxDecoration(
+        color: colors.primaryContainer.withValues(alpha: 0.35),
+        border: Border(bottom: BorderSide(color: theme.dividerTheme.color!)),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.format_quote_outlined, size: 18, color: colors.primary),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              '${tr('Cited range')}: $label',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.labelLarge?.copyWith(color: colors.onSurface),
+            ),
+          ),
+          TextButton.icon(
+            style: TextButton.styleFrom(
+              visualDensity: VisualDensity.compact,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+            ),
+            icon: const Icon(Icons.link, size: 16),
+            label: Text(tr('Copy link')),
+            onPressed: () => unawaited(_copyShareLink(passage: range.start, endPassage: range.end)),
+          ),
+          if (!_wide)
+            IconButton(
+              tooltip: tr('Study notes'),
+              icon: const Icon(Icons.comment_outlined, size: 18),
+              visualDensity: VisualDensity.compact,
+              onPressed: () => _show(
+                Detail.range(
+                  _pack,
+                  range.start,
+                  range.end,
+                  commentaryIds: commentaries.isEmpty ? null : commentaries,
+                ),
+              ),
+            ),
+          IconButton(
+            tooltip: tr('Close'),
+            icon: const Icon(Icons.close, size: 18),
+            visualDensity: VisualDensity.compact,
+            onPressed: () {
+              controller.clearCitedRange();
+              if (controller.detail?.isRange ?? false) controller.clearDetail();
+              _syncRouteUrl();
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _row(int passage, ReadingView view, (Pack, Set<int>)? counterparts) {
     final controller = _controller!;
     final detail = controller.detail;
@@ -954,7 +1171,12 @@ class _ReaderState extends State<_Reader> {
       marked: controller.marked[passage] ?? const [],
       selected: detail?.word,
       counterparts: counterparts,
-      active: detail?.passage == passage && detail?.word == null,
+      active:
+          detail != null &&
+          detail.word == null &&
+          passage >= detail.passage &&
+          passage <= detail.lastPassage,
+      inRange: controller.isInCitedRange(passage),
       citations: _citationsFor(passage),
       onCitation: (c) => unawaited(openReader(context, c.targetPackId, ref: c.targetRef)),
       onWord: (pack, token) => _show(Detail.word(pack, token)),

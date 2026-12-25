@@ -1,10 +1,11 @@
 part of '../details.dart';
 
 class _PassageDetails extends StatefulWidget {
-  const _PassageDetails(this.detail, {required this.onWord});
+  const _PassageDetails(this.detail, {required this.onWord, this.onCopyLink});
 
   final Detail detail;
   final void Function(int token) onWord;
+  final VoidCallback? onCopyLink;
 
   @override
   State<_PassageDetails> createState() => _PassageDetailsState();
@@ -13,13 +14,17 @@ class _PassageDetails extends StatefulWidget {
 class _PassageDetailsState extends State<_PassageDetails> {
   late final Shelf _shelf = ShelfScope.of(context);
   late final Pack _pack = widget.detail.pack;
+  late final bool _isRange = widget.detail.isRange;
   late final String _ref = _pack.refs[widget.detail.passage];
+  late final String _endRef = _pack.refs[widget.detail.lastPassage];
+  late final String _rangeRef = _isRange ? '$_ref-$_endRef' : _ref;
   bool _words = false;
 
   /// Asked for only when the reader wants them, since it goes to the internet.
   Future<Json>? _manuscripts;
 
   late final bool _hasManuscripts =
+      !_isRange &&
       _bible &&
       _pack.info.language == 'grc' &&
       manuscriptBooks.containsKey(_ref.split('.').first) &&
@@ -33,14 +38,21 @@ class _PassageDetailsState extends State<_PassageDetails> {
   late final Future<List<Json>> _notes = () async {
     if (!_bible || verseCode(_ref) == null) return const <Json>[];
     if (!_shelf.packs.any((p) => p.references == 'commentary')) return const <Json>[];
-    return ((await runCommand(_shelf, 'notes', {'ref': _ref, ..._counted}))['notes'] as List)
-        .cast<Json>();
+    final all =
+        ((await runCommand(_shelf, 'notes', {'ref': _rangeRef, ..._counted}))['notes'] as List)
+            .cast<Json>();
+    final only = widget.detail.commentaryIds;
+    if (only == null || only.isEmpty) return all;
+    return [
+      for (final n in all)
+        if (only.contains(n['id'])) n,
+    ];
   }();
 
   late final Future<List<Json>> _editions = () async {
     if (!_bible) return const <Json>[];
     final all =
-        ((await runCommand(_shelf, 'compare', {'ref': _ref, ..._counted}))['editions'] as List)
+        ((await runCommand(_shelf, 'compare', {'ref': _rangeRef, ..._counted}))['editions'] as List)
             .cast<Json>();
     return [
       for (final e in all)
@@ -51,6 +63,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
 
   /// What machines have made of the notes of this passage, by their number.
   late final Future<Map<int, List<String>>> _translated = () async {
+    if (_isRange) return const <int, List<String>>{};
     final out = <int, List<String>>{}, id = _pack.info.id;
     for (final p in _shelf.packs) {
       if (p.id != machineId(id, p.language)) continue;
@@ -65,9 +78,21 @@ class _PassageDetailsState extends State<_PassageDetails> {
     return out;
   }();
 
-  String get _quotation =>
-      '${_pack.passageText(widget.detail.passage)}\n'
-      '(${shownRef(_ref, _pack.info.references)}, ${_pack.info.shownEdition ?? _pack.info.shownTitle})';
+  String get _shownRange {
+    final system = _pack.info.references;
+    if (!_isRange) return shownRef(_ref, system);
+    if (const {'bible', 'commentary', 'crossrefs'}.contains(system)) {
+      return shownRef(_rangeRef, system);
+    }
+    return '${shownRef(_ref, system)}–${shownRef(_endRef, system)}';
+  }
+
+  String get _quotation {
+    final text = [
+      for (var p = widget.detail.passage; p <= widget.detail.lastPassage; p++) _pack.passageText(p),
+    ].join('\n');
+    return '$text\n($_shownRange, ${_pack.info.shownEdition ?? _pack.info.shownTitle})';
+  }
 
   Future<void> _copy() async {
     final notices = ShelfScope.of(context).notices;
@@ -80,33 +105,41 @@ class _PassageDetailsState extends State<_PassageDetails> {
     final theme = Theme.of(context);
     final info = _pack.info;
     final passage = widget.detail.passage;
+    final lastPassage = widget.detail.lastPassage;
     final from = _pack.start(passage), to = _pack.end(passage);
-    final page = from < to ? _pack.page(from) : null;
-    final mark = ShelfScope.of(context).markAt(info.id, _ref);
+    final page = !_isRange && from < to ? _pack.page(from) : null;
+    final mark = _isRange ? null : ShelfScope.of(context).markAt(info.id, _ref);
     final annotations = [
-      for (final a in _pack.annotationsOf(passage))
-        if (_noteTitles.containsKey(a.type)) a,
+      for (var p = passage; p <= lastPassage; p++)
+        for (final a in _pack.annotationsOf(p))
+          if (_noteTitles.containsKey(a.type)) a,
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Row(
           children: [
-            Expanded(
-              child: Text(shownRef(_ref, info.references), style: theme.textTheme.titleLarge),
-            ),
-            IconButton(
-              tooltip: mark == null ? tr('Mark this place') : tr('Remove the bookmark'),
-              icon: Icon(mark == null ? Icons.bookmark_add_outlined : Icons.bookmark),
-              onPressed: () => mark == null
-                  ? _shelf.setMark(Mark.at(_pack, passage))
-                  : removeMark(context, mark),
-            ),
-            IconButton(
-              tooltip: mark?.note.isEmpty ?? true ? tr('Write a note') : tr('Change the note'),
-              icon: const Icon(Icons.edit_note),
-              onPressed: () => editNote(context, mark ?? Mark.at(_pack, passage)),
-            ),
+            Expanded(child: Text(_shownRange, style: theme.textTheme.titleLarge)),
+            if (!_isRange) ...[
+              IconButton(
+                tooltip: mark == null ? tr('Mark this place') : tr('Remove the bookmark'),
+                icon: Icon(mark == null ? Icons.bookmark_add_outlined : Icons.bookmark),
+                onPressed: () => mark == null
+                    ? _shelf.setMark(Mark.at(_pack, passage))
+                    : removeMark(context, mark),
+              ),
+              IconButton(
+                tooltip: mark?.note.isEmpty ?? true ? tr('Write a note') : tr('Change the note'),
+                icon: const Icon(Icons.edit_note),
+                onPressed: () => editNote(context, mark ?? Mark.at(_pack, passage)),
+              ),
+            ],
+            if (widget.onCopyLink != null)
+              IconButton(
+                tooltip: tr('Copy link'),
+                icon: const Icon(Icons.link),
+                onPressed: widget.onCopyLink,
+              ),
             if (canShareText)
               Builder(
                 builder: (context) => IconButton(
@@ -131,7 +164,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: SelectableText(mark.note, style: theme.textTheme.bodyLarge),
           ),
-        QuickTranslation(_pack, passage),
+        if (!_isRange) QuickTranslation(_pack, passage),
         for (final a in annotations) _annotation(context, a),
         Later<List<Json>>(
           _editions,
@@ -154,6 +187,17 @@ class _PassageDetailsState extends State<_PassageDetails> {
             children: [
               if (notes.isNotEmpty) SectionTitle(tr('Study notes')),
               for (final n in notes) ...[
+                if (_isRange || notes.length > 1)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Text(
+                      [
+                        if (n['title'] case final String t when t.isNotEmpty) t,
+                        shownRef((n['ref'] as String).split('~').first, 'commentary'),
+                      ].join(' · '),
+                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.tertiary),
+                    ),
+                  ),
                 SelectableText(
                   n['text'] as String,
                   style: readingStyle(context, 'en', _shelf.textSize * 0.88),
@@ -166,21 +210,23 @@ class _PassageDetailsState extends State<_PassageDetails> {
           ),
         ),
         if (_hasManuscripts) ..._variants(context),
-        _CrossReferences(_pack, passage),
-        _PassageCitations(_pack, passage),
-        _CitingArticles(_pack, passage),
-        if (from < to) _Similar(_pack, passage),
-        const SizedBox(height: 16),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: TextButton(
-            style: TextButton.styleFrom(padding: EdgeInsets.zero),
-            onPressed: () => setState(() => _words = !_words),
-            child: Text(_words ? tr('Hide the words') : tr('Word by word')),
+        if (!_isRange) ...[
+          _CrossReferences(_pack, passage),
+          _PassageCitations(_pack, passage),
+          _CitingArticles(_pack, passage),
+          if (from < to) _Similar(_pack, passage),
+          const SizedBox(height: 16),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              style: TextButton.styleFrom(padding: EdgeInsets.zero),
+              onPressed: () => setState(() => _words = !_words),
+              child: Text(_words ? tr('Hide the words') : tr('Word by word')),
+            ),
           ),
-        ),
-        if (_words)
-          for (var t = from; t < to; t = _pack.writtenWord(t).$2) _word(context, t),
+          if (_words)
+            for (var t = from; t < to; t = _pack.writtenWord(t).$2) _word(context, t),
+        ],
       ],
     );
   }
@@ -211,9 +257,24 @@ class _PassageDetailsState extends State<_PassageDetails> {
 
   Widget _edition(BuildContext context, Json e) {
     final info = _shelf.packs.firstWhere((p) => p.id == e['id']);
+    final refs = (e['refs'] as List?)?.cast<String>() ?? const <String>[];
+    final otherRef = refs.isEmpty
+        ? null
+        : refs.length == 1
+        ? refs.single
+        : '${refs.first}-${refs.last}';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (otherRef != null && otherRef != _rangeRef)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text(
+              shownRef(otherRef, info.references),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: Theme.of(context).colorScheme.tertiary),
+            ),
+          ),
         SelectableText(
           e['text'] as String,
           textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,

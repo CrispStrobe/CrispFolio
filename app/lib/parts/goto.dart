@@ -4,10 +4,16 @@ import 'package:material_ui/material_ui.dart';
 import '../words/words.dart';
 
 /// Asks for a place in the text and returns its passage.
-Future<int?> showGoTo(BuildContext context, Pack pack, int current) => showDialog<int>(
-  context: context,
-  builder: (_) => _GoTo(pack: pack, current: current),
-);
+Future<int?> showGoTo(BuildContext context, Pack pack, int current) async =>
+    (await showGoToRange(context, pack, current))?.start;
+
+/// Asks for a place or range (e.g. `Ps 51:3-5`) in the text and returns its
+/// inclusive `(start, end)` passage indices.
+Future<({int start, int end})?> showGoToRange(BuildContext context, Pack pack, int current) =>
+    showDialog<({int start, int end})>(
+      context: context,
+      builder: (_) => _GoTo(pack: pack, current: current),
+    );
 
 class _GoTo extends StatefulWidget {
   const _GoTo({required this.pack, required this.current});
@@ -33,7 +39,11 @@ class _GoToState extends State<_GoTo> {
     if (found.isEmpty) {
       setState(() => _error = tr('"{0}" is not in this text', [ref]));
     } else {
-      Navigator.pop(context, found.first);
+      final explicitRange = ref.contains('-') || ref.contains('–');
+      Navigator.pop(context, (
+        start: found.first,
+        end: explicitRange && found.length > 1 ? found.last : found.first,
+      ));
     }
   }
 
@@ -84,7 +94,7 @@ class _GoToState extends State<_GoTo> {
                       ActionChip(
                         label: Text(open == null ? shownRef(s.name, info.references) : s.name),
                         onPressed: () => s.sections.isEmpty
-                            ? Navigator.pop(context, s.first)
+                            ? Navigator.pop(context, (start: s.first, end: s.first))
                             : setState(() => _open = s),
                       ),
                   ],

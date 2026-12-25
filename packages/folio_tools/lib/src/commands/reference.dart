@@ -172,14 +172,51 @@ String _numbering(Json a) {
   return numbering;
 }
 
+/// Normalised `(start, end)` biblical verse refs for a single verse or range,
+/// or null if [raw] is not a verse or verse range.
+(String, String)? _bibleRangeEnds(String raw) {
+  final single = normaliseRef(raw, 'bible');
+  if (verseCode(single) != null) return (single, single);
+  final parts = raw.split(RegExp('[-–]'));
+  if (parts.length != 2) return null;
+  final from = normaliseRef(parts[0], 'bible');
+  if (verseCode(from) == null) return null;
+  final toParts = normaliseRef(parts[1], 'bible').split('.');
+  final levels = from.split('.');
+  for (var kept = levels.length - toParts.length; kept >= 0; kept--) {
+    final end = [...levels.take(kept), ...toParts].join('.');
+    if (verseCode(end) != null) return (from, end);
+  }
+  return null;
+}
+
+/// Inclusive `(minCode, maxCode)` verse codes in [to]'s numbering for the
+/// single verse or range `(start, end)` counted in [numbering], or null.
+(int, int)? _recountedRangeCodes(String start, String end, String? numbering, PackInfo to) {
+  final startCodes = [for (final r in _recount(start, numbering, to)) ?verseCode(r)];
+  final endCodes = [for (final r in _recount(end, numbering, to)) ?verseCode(r)];
+  if (startCodes.isEmpty || endCodes.isEmpty) return null;
+  final minCode = startCodes.reduce(math.min);
+  final maxCode = endCodes.reduce(math.max);
+  return minCode <= maxCode ? (minCode, maxCode) : null;
+}
+
 /// The passages of [pack] for a biblical reference counted as in [numbering].
 List<int> _corresponding(Pack pack, String ref, String? numbering) {
-  if (pack.info.numbering == numbering) return pack.resolve(ref);
-  final whole = normaliseRef(ref, 'bible');
-  if (whole.split('.').length == 3) {
-    return {for (final r in _recount(whole, numbering, pack.info)) ...pack.find(r)}.toList();
+  if ((pack.info.numbering ?? 'original') == (numbering ?? 'original')) return pack.resolve(ref);
+  final ends = _bibleRangeEnds(ref);
+  if (ends == null) return pack.resolve(ref);
+  final (start, end) = ends;
+  if (start == end) {
+    return {for (final r in _recount(start, numbering, pack.info)) ...pack.find(r)}.toList();
   }
-  return pack.resolve(ref);
+  final bounds = _recountedRangeCodes(start, end, numbering, pack.info);
+  if (bounds == null) return const [];
+  final (minCode, maxCode) = bounds;
+  return [
+    for (var i = 0; i < pack.passageCount; i++)
+      if (verseCode(pack.refs[i]) case final code? when code >= minCode && code <= maxCode) i,
+  ];
 }
 
 List<String> _recount(String ref, String? numbering, PackInfo to) => correspondingRefs(
@@ -206,6 +243,7 @@ Future<Json> _compare(Library library, Json a) async {
     if (found.isEmpty) continue;
     editions.add({
       ..._source(info),
+      'refs': [for (final p in found) pack.refs[p]],
       'text': [for (final p in found) pack.passageText(p)].join('\n'),
     });
   }
@@ -247,19 +285,25 @@ Future<Json> _crossReferences(Library library, Json a) async {
 }
 
 Future<Json> _notes(Library library, Json a) async {
-  final numbering = _numbering(a), ref = normaliseRef(a['ref'] as String, 'bible');
-  if (verseCode(ref) == null) throw UserError('"${a['ref']}" is not a verse such as "John 1:1"');
+  final numbering = _numbering(a);
+  final ends = _bibleRangeEnds(a['ref'] as String);
+  if (ends == null) throw UserError('"${a['ref']}" is not a verse such as "John 1:1"');
+  final (start, end) = ends;
   final commentaries = library.packs.where((p) => p.references == 'commentary');
   if (commentaries.isEmpty) throw UserError('No commentary installed');
   final notes = <Json>[];
   for (final info in commentaries) {
     final pack = await library.open(info.id);
-    final code = verseCode(_recount(ref, numbering, info).first)!;
+    final bounds = _recountedRangeCodes(start, end, numbering, info);
+    if (bounds == null) continue;
+    final (minCode, maxCode) = bounds;
     for (var i = 0; i < pack.passageCount; i++) {
       final range = pack.refs[i].split('~').first.split('-');
       final from = verseCode(range.first), to = verseCode(range.last);
-      if (from == null || to == null || code < from || code > to) continue;
+      if (from == null || to == null || from > maxCode || to < minCode) continue;
       notes.add({
+        'id': info.id,
+        'title': info.title,
         'ref': pack.refs[i],
         'text': pack.passageText(i),
         'licence': info.licence.id,

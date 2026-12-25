@@ -13,15 +13,22 @@ final class HomeTabRoute extends FolioRoute {
   final String? query;
 }
 
-/// A passage or whole text in [ReaderPage], optionally compared side by side
-/// with [compared] editions (e.g. `/read/luther,vulgata,sblgnt/GEN.1.1`).
+/// A passage, cited range, or whole text in [ReaderPage], optionally compared
+/// side by side with [compared] editions (e.g.
+/// `/read/luther,vulgata,sblgnt/GEN.1.1-GEN.1.3`).
 final class ReadRoute extends FolioRoute {
-  const ReadRoute(this.id, {this.compared = const [], this.ref, this.query});
+  const ReadRoute(this.id, {this.compared = const [], this.ref, this.endRef, this.query});
 
   final String id;
   final List<String> compared;
   final String? ref;
+  final String? endRef;
   final Query? query;
+
+  /// Canonical range string (`ref-endRef`) when [endRef] is set, otherwise [ref].
+  String? get rangeRef => ref == null
+      ? null
+      : (endRef != null && endRef!.isNotEmpty && endRef != ref ? '$ref-$endRef' : ref);
 }
 
 /// The bookmarks and notes page.
@@ -41,19 +48,44 @@ String tabRouteName(int index, {String? query}) {
 }
 
 /// Formats a canonical route URL for opening text [id] (optionally alongside
-/// [compared] editions) at optional [ref].
-String readerRouteName(String id, {List<String> compared = const [], String? ref, String? query}) {
+/// [compared] editions) at optional [ref] or cited range `[ref]..[endRef]`.
+String readerRouteName(
+  String id, {
+  List<String> compared = const [],
+  String? ref,
+  String? endRef,
+  String? query,
+}) {
+  final seen = <String>{id};
   final ids = <String>[
     id,
     for (final other in compared)
-      if (other.isNotEmpty && other != id) other,
+      if (other.isNotEmpty && seen.add(other)) other,
   ];
   final packPart = ids.map(Uri.encodeComponent).join(',');
-  final path = ref != null && ref.isNotEmpty
-      ? '/read/$packPart/${Uri.encodeComponent(ref)}'
-      : '/read/$packPart';
+  final start = ref?.trim();
+  final end = endRef?.trim();
+  final hasStart = start != null && start.isNotEmpty;
+  final hasEnd = hasStart && end != null && end.isNotEmpty && end != start;
+  final params = <String, String>{};
+  String path;
+  if (!hasStart) {
+    path = '/read/$packPart';
+  } else if (hasEnd &&
+      !start.contains('-') &&
+      !start.contains('–') &&
+      !end.contains('-') &&
+      !end.contains('–')) {
+    path = '/read/$packPart/${Uri.encodeComponent(start)}-${Uri.encodeComponent(end)}';
+  } else {
+    path = '/read/$packPart/${Uri.encodeComponent(start)}';
+    if (hasEnd) params['to'] = end;
+  }
   if (query != null && query.trim().isNotEmpty) {
-    final encoded = Uri(queryParameters: {'q': query.trim()}).query;
+    params['q'] = query.trim();
+  }
+  if (params.isNotEmpty) {
+    final encoded = Uri(queryParameters: params).query;
     return '$path?$encoded';
   }
   return path;
@@ -67,9 +99,11 @@ FolioRoute parseFolioRoute(String? raw) {
   if (uri == null) return const HomeTabRoute(0);
   final List<String> segments;
   final String? queryText;
+  final String? toParam;
   try {
     segments = uri.pathSegments.where((s) => s.isNotEmpty).toList();
     queryText = uri.queryParameters['q']?.trim();
+    toParam = uri.queryParameters['to']?.trim();
   } on FormatException {
     // Characters that were cut off or damaged on the way.
     return const HomeTabRoute(0);
@@ -100,7 +134,24 @@ FolioRoute parseFolioRoute(String? raw) {
         for (final other in ids.skip(1))
           if (seen.add(other)) other,
       ];
-      final ref = segments.length >= 3 ? segments.sublist(2).join('/') : null;
+      final rawRef = segments.length >= 3 ? segments.sublist(2).join('/') : null;
+      String? ref;
+      String? endRef;
+      if (rawRef != null && rawRef.isNotEmpty) {
+        if (toParam != null && toParam.isNotEmpty) {
+          ref = rawRef;
+          endRef = toParam == rawRef ? null : toParam;
+        } else {
+          final parts = rawRef.split(RegExp('[-–]'));
+          if (parts.length == 2 && parts[0].trim().isNotEmpty && parts[1].trim().isNotEmpty) {
+            ref = parts[0].trim();
+            final end = parts[1].trim();
+            endRef = end == ref ? null : end;
+          } else {
+            ref = rawRef;
+          }
+        }
+      }
       Query? parsedQuery;
       if (queryText != null && queryText.isNotEmpty) {
         try {
@@ -109,7 +160,7 @@ FolioRoute parseFolioRoute(String? raw) {
           parsedQuery = null;
         }
       }
-      return ReadRoute(id, compared: compared, ref: ref, query: parsedQuery);
+      return ReadRoute(id, compared: compared, ref: ref, endRef: endRef, query: parsedQuery);
     default:
       return const HomeTabRoute(0);
   }

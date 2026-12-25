@@ -434,6 +434,24 @@ void main() {
     expect(at('Mk 3,1-Lk 1,1'), ['MRK.3.1', 'LUK.1.1']);
     expect(at('Mk 1,1-9'), isEmpty);
     expect(at('Mk 9'), isEmpty);
+
+    // Milestone ranges (e.g. Stephanus pagination).
+    final plato = PackBuilder(info('grc'))
+      ..passage('1')
+      ..token('Μετὰ', after: ' ')
+      ..passage('2')
+      ..token('ταῦτα', after: ' ')
+      ..passage('3')
+      ..token('εἶπον');
+    plato.annotations.addAll([
+      Annotation('milestone', 0, 0, const {'n': '514a'}),
+      Annotation('milestone', 1, 1, const {'n': '514b'}),
+      Annotation('milestone', 2, 2, const {'n': '514c'}),
+    ]);
+    final mp = Pack.open(plato.build());
+    expect([for (final i in mp.resolve('514a-514b')) mp.refs[i]], ['1', '2']);
+    expect([for (final i in mp.resolve('514a–514c')) mp.refs[i]], ['1', '2', '3']);
+    expect(mp.resolve('514c-514a'), isEmpty);
   });
 
   test('Persian verbs are one word however they are written', () {

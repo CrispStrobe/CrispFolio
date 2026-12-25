@@ -358,14 +358,25 @@ class Pack {
     }
     final from = normaliseRef(parts[0], info.references);
     final to = normaliseRef(parts[1], info.references).split('.');
-    final first = find(from);
+    var first = find(from);
+    if (first.isEmpty) {
+      first = marked(parts[0].trim());
+      if (first.isEmpty) first = marked(from);
+    }
+    if (first.isEmpty) return const [];
     // `1,1-5` leaves out what both ends share.
     final levels = from.split('.');
-    for (var kept = levels.length - to.length; first.isNotEmpty && kept >= 0; kept--) {
+    for (var kept = levels.length - to.length; kept >= 0; kept--) {
       final last = find([...levels.take(kept), ...to].join('.'));
       if (last.isNotEmpty) {
         return [for (var i = first.first; i <= last.last; i++) i];
       }
+    }
+    final endRaw = parts[1].trim();
+    var last = marked(endRaw);
+    if (last.isEmpty) last = marked(normaliseRef(endRaw, info.references));
+    if (last.isNotEmpty) {
+      return [for (var i = first.first; i <= last.last; i++) i];
     }
     return const [];
   }

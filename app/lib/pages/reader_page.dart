@@ -43,22 +43,25 @@ part 'reader/body.dart';
 part 'reader/row.dart';
 part 'reader/view_bar.dart';
 
-/// Opens a text at [ref], or where the reader left it. [compared] opens
-/// parallel editions alongside it; [query] marks its matches in the text.
+/// Opens a text at [ref] (or cited range `[ref]..[endRef]`), or where the
+/// reader left it. [compared] opens parallel editions alongside it; [query]
+/// marks its matches in the text.
 Future<void> openReader(
   BuildContext context,
   String id, {
   List<String> compared = const [],
   String? ref,
+  String? endRef,
   Query? query,
 }) async {
   final shelf = context.getInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
   await Navigator.of(context).push(
     MaterialPageRoute<void>(
       settings: RouteSettings(
-        name: readerRouteName(id, compared: compared, ref: ref),
+        name: readerRouteName(id, compared: compared, ref: ref, endRef: endRef),
       ),
-      builder: (_) => ReaderPage(id: id, compared: compared, ref: ref, query: query),
+      builder: (_) =>
+          ReaderPage(id: id, compared: compared, ref: ref, endRef: endRef, query: query),
     ),
   );
   // The library shows the place that was reached.
@@ -66,11 +69,19 @@ Future<void> openReader(
 }
 
 class ReaderPage extends StatefulWidget {
-  const ReaderPage({super.key, required this.id, this.compared = const [], this.ref, this.query});
+  const ReaderPage({
+    super.key,
+    required this.id,
+    this.compared = const [],
+    this.ref,
+    this.endRef,
+    this.query,
+  });
 
   final String id;
   final List<String> compared;
   final String? ref;
+  final String? endRef;
   final Query? query;
 
   @override
@@ -91,7 +102,13 @@ class _ReaderPageState extends State<ReaderPage> {
   Widget build(BuildContext context) => FutureBuilder<Pack>(
     future: _pack,
     builder: (context, s) => s.hasData
-        ? _Reader(pack: s.data!, compared: widget.compared, ref: widget.ref, query: widget.query)
+        ? _Reader(
+            pack: s.data!,
+            compared: widget.compared,
+            ref: widget.ref,
+            endRef: widget.endRef,
+            query: widget.query,
+          )
         : Scaffold(
             appBar: AppBar(),
             body: s.hasError

@@ -31,14 +31,27 @@ part 'details/sentence.dart';
 part 'details/similar.dart';
 part 'details/word_details.dart';
 
-/// What the reader selected: a word or a whole passage.
+/// What the reader selected: a word, a single passage, or a cited range.
 class Detail {
-  Detail.word(this.pack, int this.token) : passage = pack.passageOf(token);
-  Detail.passage(this.pack, this.passage) : token = null;
+  Detail.word(this.pack, int this.token)
+    : passage = pack.passageOf(token),
+      endPassage = null,
+      commentaryIds = null;
+  Detail.passage(this.pack, this.passage, {this.commentaryIds}) : token = null, endPassage = null;
+  Detail.range(this.pack, this.passage, int end, {this.commentaryIds})
+    : token = null,
+      endPassage = end > passage ? end : null;
 
   final Pack pack;
   final int passage;
+  final int? endPassage;
   final int? token;
+
+  /// Specific commentary pack IDs requested by a shareable link, if any.
+  final List<String>? commentaryIds;
+
+  bool get isRange => token == null && endPassage != null && endPassage! > passage;
+  int get lastPassage => endPassage ?? passage;
 
   /// The written word with its text, if a word was selected.
   late final (Pack, int, int)? word = () {
@@ -55,6 +68,7 @@ class DetailView extends StatefulWidget {
     required this.onSearch,
     this.controller,
     this.onWord,
+    this.onCopyLink,
   });
 
   final Detail detail;
@@ -63,6 +77,9 @@ class DetailView extends StatefulWidget {
 
   /// Called to explain another word. Without it, this view changes itself.
   final void Function(int token)? onWord;
+
+  /// Copies a shareable link for the currently selected passage or cited range.
+  final VoidCallback? onCopyLink;
 
   @override
   State<DetailView> createState() => _DetailViewState();
@@ -77,12 +94,12 @@ class _DetailViewState extends State<DetailView> {
 
   @override
   Widget build(BuildContext context) => ListView(
-    key: ValueKey((_detail.passage, _detail.token)),
+    key: ValueKey((_detail.passage, _detail.endPassage, _detail.token)),
     controller: widget.controller,
     padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
     children: [
       if (_detail.token == null)
-        _PassageDetails(_detail, onWord: _word)
+        _PassageDetails(_detail, onWord: _word, onCopyLink: widget.onCopyLink)
       else
         _WordDetails(_detail, onSearch: widget.onSearch, onWord: _word),
     ],

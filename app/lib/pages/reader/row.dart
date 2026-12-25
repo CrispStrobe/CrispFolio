@@ -14,6 +14,7 @@ class _Row extends StatefulWidget {
     required this.selected,
     required this.counterparts,
     required this.active,
+    this.inRange = false,
     required this.onWord,
     required this.onPassage,
     this.citations = const [],
@@ -30,6 +31,7 @@ class _Row extends StatefulWidget {
   final (Pack, int, int)? selected;
   final (Pack, Set<int>)? counterparts;
   final bool active;
+  final bool inRange;
   final void Function(Pack pack, int token) onWord;
   final VoidCallback onPassage;
   final List<ResolvedCitation> citations;
@@ -384,59 +386,75 @@ class _RowState extends State<_Row> {
                       [for (final t in otherTitles) _title(context, beside!, t)],
                     ),
                   ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    number,
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: columns && widget.extraColumns.isNotEmpty
-                          ? Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                                    children: [
-                                      _text(context, (
-                                        from: pack.start(widget.passage),
-                                        to: pack.end(widget.passage),
-                                      ), size),
-                                      ?_doubt(context, pack, widget.passage),
-                                    ],
-                                  ),
-                                ),
-                                for (final otherPack in [?beside, ...widget.extraColumns]) ...[
-                                  SizedBox(width: narrow ? 12 : 24),
+                Container(
+                  decoration: widget.inRange
+                      ? BoxDecoration(
+                          color: theme.colorScheme.primaryContainer.withValues(alpha: 0.22),
+                          border: BorderDirectional(
+                            start: BorderSide(color: theme.colorScheme.primary, width: 3),
+                          ),
+                          borderRadius: BorderRadius.circular(4),
+                        )
+                      : null,
+                  padding: widget.inRange ? const EdgeInsets.symmetric(vertical: 4) : null,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      number,
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: columns && widget.extraColumns.isNotEmpty
+                            ? Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
                                   Expanded(
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.stretch,
                                       children: [
-                                        for (final s in partBeside(pack, widget.passage, otherPack))
-                                          _otherOf(context, otherPack, s, small),
+                                        _text(context, (
+                                          from: pack.start(widget.passage),
+                                          to: pack.end(widget.passage),
+                                        ), size),
+                                        ?_doubt(context, pack, widget.passage),
                                       ],
                                     ),
                                   ),
-                                ],
-                              ],
-                            )
-                          : Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                for (final l in _lines)
-                                  Padding(
-                                    padding: EdgeInsets.only(bottom: gap),
-                                    child: pair(
-                                      l.source == null ? null : _text(context, l.source!, size),
-                                      [for (final s in l.other) _other(context, s, small)],
+                                  for (final otherPack in [?beside, ...widget.extraColumns]) ...[
+                                    SizedBox(width: narrow ? 12 : 24),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                                        children: [
+                                          for (final s in partBeside(
+                                            pack,
+                                            widget.passage,
+                                            otherPack,
+                                          ))
+                                            _otherOf(context, otherPack, s, small),
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                ?_doubt(context, pack, widget.passage),
-                              ],
-                            ),
-                    ),
-                    SizedBox(width: narrow ? 10 : 0),
-                  ],
+                                  ],
+                                ],
+                              )
+                            : Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  for (final l in _lines)
+                                    Padding(
+                                      padding: EdgeInsets.only(bottom: gap),
+                                      child: pair(
+                                        l.source == null ? null : _text(context, l.source!, size),
+                                        [for (final s in l.other) _other(context, s, small)],
+                                      ),
+                                    ),
+                                  ?_doubt(context, pack, widget.passage),
+                                ],
+                              ),
+                      ),
+                      SizedBox(width: narrow ? 10 : 0),
+                    ],
+                  ),
                 ),
                 for (final q in _only.after) inset(only(q)),
               ],
