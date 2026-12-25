@@ -338,6 +338,7 @@ void main() {
         .ignore();
     await tester.pumpAndSettle();
     expect(find.text('Can be downloaded, 12 MB'), findsOneWidget);
+    expect(find.text('For other texts and words of your own'), findsOneWidget);
     expect(find.text('Prepare'), findsOneWidget);
   });
   testWidgets('passages are found by their meaning', (tester) async {

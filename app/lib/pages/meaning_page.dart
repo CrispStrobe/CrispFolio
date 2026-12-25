@@ -118,6 +118,22 @@ class _MeaningPageState extends State<MeaningPage> {
     final special = here.where(
       (m) => m.languages.isNotEmpty && (pack == null || m.fits(pack.info.language)),
     );
+    // Some texts can be searched without a model.
+    final made = texts.any((i) => finishedMeaning(i.id, _model) != null);
+    final offer = [
+      if (texts.isNotEmpty && !ready)
+        for (final m in meaningModels.reversed)
+          if (_shelf.canHold(m) && (_model == null ? m.languages.isEmpty : m.id == _model))
+            ValueListenableBuilder<double?>(
+              valueListenable: _shelf.progress.model(m.id),
+              builder: (_, done, _) => ModelOffer(
+                m,
+                done ?? _shelf.modelDownloads[m.id],
+                () => _try(() => _shelf.getModel(m)),
+                onCancel: () => _shelf.cancelModelDownload(m.id),
+              ),
+            ),
+    ];
     return PageFrame(
       title: tr('Search by meaning'),
       children: [
@@ -195,18 +211,7 @@ class _MeaningPageState extends State<MeaningPage> {
           ),
         SectionTitle(tr('Texts to search')),
         if (texts.isEmpty) Message(tr('No texts installed yet. Download some under Texts.')),
-        if (texts.isNotEmpty && !ready)
-          for (final m in meaningModels.reversed)
-            if (_shelf.canHold(m) && (_model == null ? m.languages.isEmpty : m.id == _model))
-              ValueListenableBuilder<double?>(
-                valueListenable: _shelf.progress.model(m.id),
-                builder: (_, done, _) => ModelOffer(
-                  m,
-                  done ?? _shelf.modelDownloads[m.id],
-                  () => _try(() => _shelf.getModel(m)),
-                  onCancel: () => _shelf.cancelModelDownload(m.id),
-                ),
-              ),
+        if (!made) ...offer,
         for (final info in texts)
           if (Shelf.preparation(info.id, _model) case final key
               when ready ||
@@ -228,6 +233,10 @@ class _MeaningPageState extends State<MeaningPage> {
                     : null,
               ),
             ),
+        if (made && offer.isNotEmpty) ...[
+          SectionTitle(tr('For other texts and words of your own')),
+          ...offer,
+        ],
       ],
     );
   }

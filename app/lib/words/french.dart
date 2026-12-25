@@ -228,6 +228,7 @@ const french = {
   'Compare with': 'Comparer avec',
   'The model for all languages': 'Le modèle pour toutes les langues',
   'Texts to search': 'Textes à interroger',
+  'For other texts and words of your own': 'Pour d’autres textes et vos propres mots',
   'No texts installed yet. Download some under Texts.':
       'Aucun texte installé pour l’instant. Téléchargez-en sous « Textes ».',
   'Ready': 'Prêt',

@@ -226,6 +226,7 @@ const german = {
   'Compare with': 'Vergleichen mit',
   'The model for all languages': 'Das Modell für alle Sprachen',
   'Texts to search': 'Zu durchsuchende Texte',
+  'For other texts and words of your own': 'Für andere Texte und eigene Worte',
   'No texts installed yet. Download some under Texts.':
       'Noch keine Texte installiert. Unter „Texte“ lassen sich welche herunterladen.',
   'Ready': 'Bereit',
