@@ -16,6 +16,7 @@ export 'src/collections.dart';
 export 'src/conllu.dart';
 export 'src/diorisis.dart';
 export 'src/forms.dart';
+export 'src/hadith.dart';
 export 'src/greek_edition.dart';
 export 'src/fragments.dart';
 export 'src/iiif.dart';

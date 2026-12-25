@@ -387,6 +387,37 @@ def main() -> int:
             "source_url": w["source_url"],
         })
 
+    # 8. Open-Hadith-Data: nine canonical hadith collections in unvocalized Arabic.
+    had = json.load(open(os.path.join(ROOT, "tool", "hadith_works.json"), encoding="utf-8"))
+    for w in had["works"]:
+        aid, wid, sid, vid = w["author_id"], w["work_id"], w["source_id"], w["variant_id"]
+        path = w["file"]
+        size, sha = c.file_info(path)
+        c.add_author(aid, w["author"])
+        c.add_work(aid, wid, w["title"])
+        c.add_source(aid, wid, sid, {
+            "title": w["source_title"],
+            "edition": w["edition_title"],
+            "publisher": w.get("publisher"),
+            "year": w.get("year"),
+            "editor": "",
+            "licence": w["licence"],
+            "credit": w["credit"],
+            "url": w["source_url"],
+            "notes": had.get("note", ""),
+            "quality": "plain-transcription",
+            "original_title": w.get("original_title", ""),
+            "source_repo": had["source"],
+            "source_commit": had.get("commit"),
+        })
+        c.add_variant(aid, wid, sid, vid, {
+            "path": path, "language": w["language"], "format": "csv",
+            "licence": w["licence"], "credit": w["credit"],
+            "bytes": size, "sha256": sha, "quality": "plain-transcription",
+            "notes": "Unvocalized Arabic hadith CSV; one row per hadith.",
+            "source_url": w["source_url"],
+        })
+
     c.write()
 
     # Snapshot copies for auditability.
@@ -400,6 +431,7 @@ def main() -> int:
         (os.path.join(ROOT, "tool", "ben_yehuda_works.json"), "ben_yehuda_works.json"),
         (os.path.join(ROOT, "tool", "greek_editions_works.json"), "greek_editions_works.json"),
         (os.path.join(ROOT, "tool", "sefaria_hebrew_works.json"), "sefaria_hebrew_works.json"),
+        (os.path.join(ROOT, "tool", "hadith_works.json"), "hadith_works.json"),
     ):
         shutil.copyfile(src, os.path.join(audit, name))
 
@@ -418,6 +450,7 @@ language:
 - enm
 - es
 - he
+- ar
 tags:
 - medieval
 - scholasticism
@@ -492,6 +525,13 @@ tables under `catalog/` are the same data split by level.
   (Pesikta DeRav Kahana is CC BY 4.0; the others public domain) and 13 minor
   tractates of the Vilna Talmud (public domain). Snapshot:
   `audit/sefaria_hebrew_works.json`.
+
+- **Open-Hadith-Data (unvocalized Arabic):** {len(had['works'])} canonical hadith
+  collections (Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' at-Tirmidhi,
+  Sunan al-Nasa'i, Sunan Ibn Majah, Muwatta Malik, Musnad Ahmad ibn Hanbal,
+  Sunan al-Darimi). Database under ODbL 1.0 / DbCL 1.0 (download-only,
+  share-alike; omitted from store builds); Arabic hadith texts public domain.
+  Snapshot: `audit/hadith_works.json`.
 
 Total: **{len(c.variants)} files**, **{total_bytes / 1e6:.1f} MB**.
 

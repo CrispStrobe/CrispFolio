@@ -12,6 +12,7 @@ import 'editions.g.dart' deferred as editions;
 import 'first1k.g.dart' deferred as first1k;
 import 'glaux.g.dart' deferred as glaux;
 import 'greek_nt_editions.g.dart' deferred as greek_nt_editions;
+import 'hadith.g.dart' deferred as hadith;
 import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
@@ -109,6 +110,9 @@ Future<String> rowsOf(String collection) async {
     case 'minor-tractates':
       await minor_tractates.loadLibrary();
       return minor_tractates.rows;
+    case 'hadith':
+      await hadith.loadLibrary();
+      return hadith.rows;
     case 'editions':
       await editions.loadLibrary();
       return editions.rows;

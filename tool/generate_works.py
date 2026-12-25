@@ -811,6 +811,13 @@ def sefaria_hebrew(collection):
                   w['title'], edition, w['file'], w['licence'], w['credit'])
 
 
+def hadith():
+    data = json.loads(read(HERE + '/tool/hadith_works.json'))
+    for w in data['works']:
+        yield row('hadith.' + w['author_id'] + '.' + w['work_id'], w['language'], w['bytes'],
+                  w['author'], w['title'], w['edition_title'], w['file'], w['licence'], w['credit'])
+
+
 COLLECTIONS = {
     'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
     'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
@@ -836,6 +843,7 @@ COLLECTIONS = {
     'sefaria-classics': lambda: sefaria_hebrew('sefaria-classics'),
     'midrash': lambda: sefaria_hebrew('midrash'),
     'minor-tractates': lambda: sefaria_hebrew('minor-tractates'),
+    'hadith': hadith,
     'editions': editions,
     'dfhg': dfhg,
     'lacus-curtius': lacus,

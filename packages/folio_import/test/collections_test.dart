@@ -455,4 +455,26 @@ void main() {
     expect(minor.any((w) => w.id == 'minor-tractates.soferim'), isTrue);
     expect(named('minor-tractates').entry(minor.first).info().licence.storeSafe, isTrue);
   });
+  test('Hadith collection mirrors nine unvocalized Arabic books under ODbL', () async {
+    final hadith = await worksOf(named('hadith'));
+    expect(hadith, hasLength(9));
+    expect(hadith.every((w) => w.language == 'ar'), isTrue);
+    expect(hadith.every((w) => w.licence == 'LicenseRef-ODbL-1.0'), isTrue);
+    expect(hadith.any((w) => w.id == 'hadith.bukhari.sahih'), isTrue);
+    expect(named('hadith').entry(hadith.first).info().licence.storeSafe, isFalse);
+    final r = importHadith(
+      '"1"," حدثنا الحميدي قال حدثنا سفيان "\n"2","قال رسول الله إنما الأعمال بالنيات"\n',
+      PackInfo(
+        id: 'hadith-test',
+        title: 'Test',
+        language: 'ar',
+        licence: Licence.parse('LicenseRef-ODbL-1.0'),
+        attribution: 'Test',
+        source: 'Test',
+      ),
+    );
+    final pack = Pack.open(r.pack.build());
+    expect(refsOf(pack), ['1', '2']);
+    expect(pack.passageText(0), 'حدثنا الحميدي قال حدثنا سفيان');
+  });
 }

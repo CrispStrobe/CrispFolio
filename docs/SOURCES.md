@@ -67,8 +67,17 @@ are listed in `tool/works_without_text.txt` and left out.
 | `syriac` | Digital Syriac Corpus, srophe/syriac-corpus | 632 | CC BY 4.0 | |
 | `coptic` | Coptic Scriptorium, corpora | 74 | CC BY 4.0 | Lemma, class and syntax. The Sahidic New Testament (sahidica) has terms of its own and is left out |
 | `sefaria` | Sefaria-Export | 139 | Public domain, CC BY-SA, CC BY | Mishnah (Romm, Vilna 1913), Babylonian Talmud (Wikisource), Jerusalem Talmud (Guggenheimer). The server refuses web pages, so not in the web app |
-| `vetera-novis` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/vetera-novis/works`) | 238 | Public domain, CC0 1.0 or CC BY 4.0 per work | Complete works from [Vetera Novis](https://veteranovis.org) whose source and transcription components are only PD/CC0/CC BY: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and others. Original language only; translations stay on veteranovis.org. Per-work licence and attribution are in the TEI header and `manifest.jsonl`; mirrored 2026-12-25. API exports have no CORS, so the app reads the mirrored TEI |
-| `vetera-novis-sa` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/vetera-novis/works`) | 80 | CC BY-SA 4.0 | Complete works with CC BY-SA source/transcription components, mostly Greek (Plato, Aristotle, Plotinus and others). Downloadable only; omitted from store builds |
+| `vetera-novis` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/authors/.../vetera-novis`) | 238 | Public domain, CC0 1.0 or CC BY 4.0 per work | Complete works from [Vetera Novis](https://veteranovis.org) whose source and transcription components are only PD/CC0/CC BY: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and others. Original language only; translations stay on veteranovis.org. Per-work licence and attribution are in the TEI header and `manifest.jsonl`; mirrored 2026-12-25. API exports have no CORS, so the app reads the mirrored TEI |
+| `vetera-novis-sa` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/authors/.../vetera-novis`) | 80 | CC BY-SA 4.0 | Complete works with CC BY-SA source/transcription components, mostly Greek (Plato, Aristotle, Plotinus and others). Downloadable only; omitted from store builds |
+| `idealism-edition` | Edition Deutscher Idealismus, ten author sites (`idealismedition.com`), mirrored TEI from `cstr/crispfolio-sources/authors` | 305 volumes | CC BY 4.0 (transcription/markup/TEI); public-domain texts | Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller. 305 DTABf TEI files, 306 MB. Attribution: Giuliano Infantino and the respective edition/version. Tools data are not mirrored |
+| `byzantine-nt` | `byztxt/byzantine-majority-text` at `ec71074459e13b7ef9c3831fcc804d5e364f2dfc`, `editions/rp2018-2023/tei/unaccented/` | 27 books | Public domain / CC0 1.0 | Robinson–Pierpont Byzantine Textform (RP2018 with 2023 adjustments), unaccented, unaspirated Greek TEI; mirrored under `authors/new-testament/works/<book>/byztxt-rp2018-2023/grc-unaccented-tei.xml`; snapshot `tool/byztxt_works.json` |
+| `greek-nt-editions` | `byztxt` repositories `greektext-westcott-hort`, `-elzevir`, `-stephens`, `-scrivener`, `-antoniades` at the pins in `tool/greek_editions_works.json` | 135 books (27 × 5) | Public domain | Five unaccented New Testament editions (Westcott–Hort 1881, Elzevir 1633, Stephanus 1550, Scrivener 1894, Antoniades 1904/1912); textonly Beta Code converted to Unicode yet unaccented; mirrored under `authors/new-testament/works/<book>/byztxt-<edition>/grc-unaccented-text.txt`; snapshot `tool/greek_editions_works.json` |
+| `ben-yehuda` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8`, per-entry rights audited via `HeOCR/htext@dfd22d6` | 715 works | Public domain | Unpointed (`txt_stripped`) Hebrew works public domain in Israel and the US: every author/translator died by 1955 and every source edition is 1856–1930. Mirrored under `authors/<author>/works/<pby-id>/project-ben-yehuda/he-plain.txt`; snapshot `tool/ben_yehuda_works.json`. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
+| `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
+| `sefaria-classics` | Sefaria-Export public-domain editions | 10 works | Public domain | Unpointed Hebrew: Shulchan Arukh (Lemberg 1886–1898), Guide for the Perplexed (tr. Samuel ibn Tibbon), Eight Chapters, Akeidat Yitzchak (1849), The Wars of the Lord (1866), HaEmunot veHaDeot (1864), Ohr Hashem (1859); mirrored under `authors/<author>/works/<work>/<source>/he-json.json` |
+| `midrash` | Sefaria-Export per-version registry | 21 works | Public domain, except Pesikta DeRav Kahana CC BY 4.0 | Unpointed midrashim: Aggadat Bereshit, Bereshit Rabbah, Mekhilta DeRabbi Shimon Ben Yochai, Midrash Aggadah, six Midrash Lekach Tov books, Midrash Sekhel Tov, Midrash Shmuel, Midrash Tanchuma Buber, Midrash Tehillim, Pesikta DeRav Kahana (Mandelbaum ed.), Pesikta Rabbati, Seder Olam Zutta, Sefer HaYashar, Sifrei Aggadah on Esther, Tanna DeBei Eliyahu Rabbah/Zuta; mirrored under `authors/midrash/works/<work>/sefaria-midrash/he-json.json` |
+| `minor-tractates` | Sefaria-Export, Talmud Bavli Vilna 1883 edition | 13 works | Public domain | Unpointed Hebrew/Aramaic minor tractates: Avadim, Derekh Eretz Rabbah/Zuta, Gerim, Kallah, Kallah Rabbati, Kutim, Mezuzah, Sefer Torah, Semachot, Soferim, Tefillin, Tzitzit; mirrored under `authors/talmud/works/<tractate>/sefaria-vilna-minor-tractates/he-json.json` |
+| `hadith` | Open-Hadith-Data (`mhashim6/Open-Hadith-Data` at `1515f6cba21efed20d8916bf55acef1dffa0d2d5`) | 9 works | ODbL 1.0 / DbCL 1.0 | Unvocalized Arabic CSVs of Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' at-Tirmidhi, Sunan al-Nasa'i, Sunan Ibn Majah, Muwatta Malik, Musnad Ahmad ibn Hanbal and Sunan al-Darimi (62,169 hadiths); mirrored under `authors/<compiler>/works/<book>/open-hadith-data/ar-plain.csv`; snapshot `tool/hadith_works.json`. Share-alike database licence, download-only, omitted from store builds; Arabic texts public domain; original CSV from IslamWare via `ceefour/hadith-islamware`; vocalized versions with commentary upstream are not mirrored |
 
 ## Word-aligned translations
 
@@ -114,6 +123,14 @@ None is used unless the user sets it up. Their terms apply to what is sent.
   proprietary databases, and argues against claims by an institution with subscribers.
 - **Swete's Septuagint of Open Greek and Latin** (`septuagint-dev`): `lxx-swete` has the same
   edition, corrected and analysed.
+- **ghazali.org**: no text hosted there has a real permissive licence. Its Acceptable Use Policy
+  says all material is offered for academic study only, forbids publishing or redistribution without
+  express written permission, and claims copyright even where no copyright symbol is displayed; the
+  Copyright Information page claims all text, compilations, selections and arrangements as the
+  property of ghazali.org or its licensors. Individual underlying works by al-Ghazālī are old, but
+  the site's digital editions, translations, introductions and PDFs are claimed as copyrighted; no
+  CC, public-domain or other redistribution grant was found. Nothing is mirrored from ghazali.org.
+  The existing catalogue text `munqidh` comes from OpenITI (`CC BY-NC-SA 4.0`), not from this site.
 
 ## Worth adding
 
@@ -180,12 +197,52 @@ the lives of Paul, Malchus and Hilarion (no source named, or another one) and *I
 of *In Philemonem*). Ambrose's *Hexaemeron* (no source named) and his 21st sermon on Psalm 118, whose page
 repeats the 20th.
 
+### Catalog and unvocalized texts
+
+[`cstr/crispfolio-sources`](https://huggingface.co/datasets/cstr/crispfolio-sources) now uses
+an author/work/source/variant catalog:
+
+```text
+authors/<author>/works/<work>/<source>/<variant>.<ext>
+catalog/authors.jsonl, works.jsonl, sources.jsonl, variants.jsonl
+manifest.jsonl
+audit/
+```
+
+At HF commit `d531800` it holds 1,627 files (716.1 MB, 151 authors, 1,470 works, 1,611 sources,
+1,627 variants). `tool/build_hf_catalog.py` checks every file and writes the catalog, manifest,
+dataset card and audit snapshots; the old source-first paths were removed. Existing app
+collections still name the fixed commit `ddcb489`; new catalog collections name `d531800`.
+`tool/mirror_vetera_novis.py` and `tool/aggregate_hf.py` now follow the catalog paths and leave
+the root catalog files to `build_hf_catalog.py`.
+
+Unvocalized test collections (all store-safe): `byzantine-nt` (27 CC0/public-domain Byzantine
+Greek NT books, 3.7 MB), `greek-nt-editions` (135 books across five public-domain unaccented
+Greek NT editions, 8.3 MB), `ben-yehuda` (715 unpointed Project Ben-Yehuda Hebrew works, 22.8 MB),
+`tosefta` (33 unpointed Lieberman tractates, CC BY 4.0, 5.5 MB), `sefaria-classics` (10
+public-domain Hebrew works, 26.0 MB), `midrash` (21 works, 18.7 MB) and `minor-tractates` (13
+works, 0.7 MB). The PBY selection was audited per work from the HeOCR/htext rights index and
+creator death-year table; Sefaria works use its per-version registry and each JSON file's own
+`license` field (17 registry hashes differed because Sefaria regenerated JSON; licences checked).
+Tests of the crisp-diacritics fonts on these corpora and the problems found are recorded in
+`CrispStrobe/crisp-diacritics/PLAN.md`.
+
+### Hadith (unvocalized Arabic)
+
+`hadith` contains the nine Open-Hadith-Data collections (62,169 hadiths, 36.9 MB) in clean
+unvocalized Arabic CSV, one passage per hadith. The database is under ODbL 1.0 and its contents
+under DbCL 1.0; it is therefore download-only and omitted from store builds. The underlying
+Arabic hadith texts are public domain; the CSV was originally prepared by IslamWare
+(`ceefour/hadith-islamware`). The upstream repository's vocalized files with commentary were not
+mirrored. The new `LicenseRef-ODbL-1.0` entry in `folio_core` carries the share-alike flag.
+
 ### Cleared-source aggregation
 
 Per-item dates, evidence links, verdicts and source hashes are in `tool/hf_clearance.json`.
-`tool/aggregate_hf.py` verifies the hashes and builds the Hugging Face dataset
-[`cstr/crispfolio-sources`](https://huggingface.co/datasets/cstr/crispfolio-sources)
-(published 2026-12-24; updated 2026-12-25 to 38 mirrored files, about 80 MB). The app exposes the Bonaventure and other
+`tool/aggregate_hf.py` verifies the hashes of the cleared sources and writes them into the
+catalog tree of [`cstr/crispfolio-sources`](https://huggingface.co/datasets/cstr/crispfolio-sources);
+`tool/build_hf_catalog.py` combines them with all other mirrored collections (1,627 files at
+`d531800`). The app exposes the Bonaventure and other
 cleared texts through the `bonaventure` (24 works) and `public-domain` (15 works) collections, plus
 the separate `scta` collection (210 works; three of its files hold no text). Their readers use `importOcr`, which removes the known
 Archive.org/Google digitisation boilerplate while preserving the printed OCR text and its warnings. A build with `--dart-define=FOLIO_STORE_BUILD=true`

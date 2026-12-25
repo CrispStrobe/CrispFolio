@@ -9,6 +9,7 @@ import 'diorisis.dart';
 import 'epidoc.dart';
 import 'fragments.dart';
 import 'greek_edition.dart';
+import 'hadith.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
 import 'migne.dart';
@@ -201,7 +202,7 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.
-const _catalogCommit = '06e225d8108b9e8789c2101e4ebd012bc97f8efd';
+const _catalogCommit = 'd531800b13b0452e2203c1e33abf5530ab36548e';
 Uri _catalog(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_catalogCommit/$place',
 );
@@ -220,6 +221,9 @@ Future<ImportResult> _byztxt(PackInfo info, Work work, Loader fetch) async =>
 
 Future<ImportResult> _benYehuda(PackInfo info, Work work, Loader fetch) async =>
     importBenYehuda(await fetch(_catalog(work.place)), info);
+
+Future<ImportResult> _hadith(PackInfo info, Work work, Loader fetch) async =>
+    importHadith(await fetch(_catalog(work.place)), info);
 
 /// The place is the division of the work, a semicolon, and the versions of its
 /// pages as in [_pages].
@@ -918,6 +922,25 @@ final List<Collection> collections = [
       'Public domain; includes Avadim, Derekh Eretz, Gerim, Kallah, Kutim, Mezuzah, Sefer Torah, Semachot, Soferim, Tefillin and Tzitzit.',
     ],
     build: _sefariaWork,
+  ),
+  Collection(
+    id: 'hadith',
+    title: 'Hadith: the nine books (unvocalized Arabic)',
+    about:
+        'The Six Books plus Muwatta Malik, Musnad Ahmad ibn Hanbal and Sunan al-Darimi in '
+        'unvocalized Arabic, from Open-Hadith-Data',
+    licence: 'LicenseRef-ODbL-1.0',
+    credit:
+        'Open-Hadith-Data Project (mhashim6), https://github.com/mhashim6/Open-Hadith-Data, '
+        'ODbL 1.0 / DbCL 1.0; original CSV from IslamWare via ceefour/hadith-islamware; '
+        'Arabic hadith texts are public domain',
+    source: 'https://github.com/mhashim6/Open-Hadith-Data',
+    notes: const [
+      'Database licence ODbL 1.0 with DbCL 1.0 contents: download-only and share-alike; omitted from store builds.',
+      'Arabic hadith texts are public domain; these are the clean unvocalized CSVs, one passage per hadith.',
+      'The same upstream project also has vocalized texts with commentary; those are not mirrored here.',
+    ],
+    build: _hadith,
   ),
   Collection(
     id: 'scta',
