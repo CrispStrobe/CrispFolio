@@ -1,3 +1,4 @@
+import 'arabic_morph.dart';
 import 'fold.dart';
 import 'pack.dart';
 
@@ -54,10 +55,13 @@ Map<String, String> lemmasByForm(Pack pack) {
   };
 }
 
-/// Without lemmas, the beginning of a word stands for all its forms. The Arabic
-/// article is dropped.
+/// Without lemmas, the beginning of a word stands for all its forms. Arabic
+/// tokens are segmented with [analyzeArabicWord] so proclitics (`و، ف، ب، ك، ل، ال`)
+/// and enclitics (`هم، ها، ون، ين، ات، ة`) do not split one word across many types.
 String wordStem(String form, String language) {
   if (familyOf(language) == 'arabic') {
+    final morph = analyzeArabicWord(form);
+    if (morph != null && morph.stem.length >= 2) return morph.stem;
     final m = RegExp(r'^[وف]?(?:ال|لل)(?=.{2})').firstMatch(form);
     return m == null ? form : form.substring(m.end);
   }

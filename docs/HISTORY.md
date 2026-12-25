@@ -4,6 +4,24 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Multi-platform dual-flavour releases, Author→Work hierarchy, permissive morphology, WordStudy, and aligner benchmarks**:
+  expanded `.github/workflows/release.yml` to build all supported platforms (Web, CLI for
+  Linux/macOS/Windows, Android APK/AAB, Linux, Windows, macOS, and unsigned iOS IPA) in both
+  **full open-licence** and **store-safe permissive** (`FOLIO_STORE_BUILD=true`) flavours, and
+  added store-safe web build & Python tool unit test checks to `.github/workflows/ci.yml`;
+  added canonical `Author → Work → Language → Source/Variant` grouping (`work_identity.dart`),
+  author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, and
+  same-work parallel filtering in `ReaderController` (never offering unrelated authored works for
+  alignment); registered permissive `LatinCy la_core_web_md` (70 MB, MIT), `LatinCy la_core_web_lg`
+  (283 MB, MIT), and `DictaBERT-joint` (710 MB, CC BY 4.0); added pure-Dart MIT Classical/Quranic
+  Arabic morphological segmenter & root extractor (`arabic_morph.dart`), wired into `DetailView`,
+  dictionary stem/root fallback, and Arabic statistical word alignment (`wordStem`); fixed
+  `_WordDetails` so morphological analysis aids and additional dictionaries are always available
+  even when Wiktionary is installed; added Perseus/BibleWorks-style `WordStudy` (`word_study.dart`,
+  `folio study` / MCP `word_study`, and `DetailView` dialog); added selectable word aligners
+  (`Choose word aligner…`) and per-language Precision/Recall/F1/AER benchmark harness
+  (`align_benchmark.dart`, `tool/benchmark_aligners.dart`); updated `PLAN.md`, `README.md`,
+  EN/DE/FR i18n, and unit tests.
 - **Word usage (DID-02)**. Counts of forms and lemmas, recorded analyses of the same
   form and frequent adjacent tokens with links to examples. Optional counts across
   installed texts report coverage. Dictionary articles share two columns when space permits.

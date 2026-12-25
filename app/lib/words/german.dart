@@ -741,4 +741,26 @@ const german = {
   'This work is not among the texts that CrispFolio offers.':
       'Dieses Werk gehört nicht zu den Texten, die CrispFolio anbietet.',
   'This work is not in your library yet.': 'Dieses Werk ist noch nicht in Ihrer Bibliothek.',
+
+  // Author/work browsing, word study, Arabic morphology, and selectable word aligners
+  'Browse': 'Stöbern',
+  'Browse by author and work': 'Nach Autor und Werk stöbern',
+  'Editions and translations grouped by author, work, and language':
+      'Ausgaben und Übersetzungen nach Autor, Werk und Sprache geordnet',
+  'Group by': 'Gruppieren nach',
+  'By author': 'Nach Autor',
+  'By source': 'Nach Quelle',
+  'More dictionaries': 'Weitere Wörterbücher',
+  'Root': 'Wurzel',
+  'Search root {0}': 'Wurzel {0} suchen',
+  'Word study': 'Wortstudie',
+  '{0} occurrences in this text': '{0} Vorkommen in diesem Text',
+  'Forms': 'Formen',
+  'Distribution': 'Verteilung',
+  'Choose word aligner…': 'Wort-Aligner wählen…',
+  'Choose word aligner': 'Wort-Aligner wählen',
+  'Statistical (built-in, offline)': 'Statistisch (eingebaut, offline)',
+  'Co-occurrence alignment from the texts alone': 'Kookkurrenz-Ausrichtung allein aus den Texten',
+  'Co-occurrence alignment with Arabic clitic stemming':
+      'Kookkurrenz-Ausrichtung mit arabischer Klitika-Abtrennung',
 };

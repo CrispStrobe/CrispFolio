@@ -84,10 +84,14 @@ const germanMessages = {
   'greCy grc_proiel_sm (PROIEL, NT/Herodotus)': 'greCy grc_proiel_sm (PROIEL, NT/Herodot)',
   'UGARIT grc-ner-xlmr (Ancient Greek NER)': 'UGARIT grc-ner-xlmr (Altgriechisch NER)',
   'LatinCy la_core_web_sm (Latin)': 'LatinCy la_core_web_sm (Latein)',
+  'LatinCy la_core_web_md (Latin, vectors)': 'LatinCy la_core_web_md (Latein, Vektoren)',
+  'LatinCy la_core_web_lg (Latin, large vectors)': 'LatinCy la_core_web_lg (Latein, große Vektoren)',
   'spaCy de_core_news_sm (German)': 'spaCy de_core_news_sm (Deutsch)',
   'spaCy en_core_web_sm (English)': 'spaCy en_core_web_sm (Englisch)',
   'spaCy fr_core_news_sm (French)': 'spaCy fr_core_news_sm (Französisch)',
   'DictaBERT-tiny-joint (Modern Hebrew)': 'DictaBERT-tiny-joint (Modernes Hebräisch)',
+  'DictaBERT-joint (Modern Hebrew, 12-layer BERT)':
+      'DictaBERT-joint (Modernes Hebräisch, 12-Schichten-BERT)',
   'PhilBerta-WordAlignment (grc/la ↔ en/la)': 'PhilBerta-WordAlignment (grc/la ↔ en/la)',
   'UGARIT grc-alignment (XLM-R multilingual)': 'UGARIT grc-alignment (XLM-R mehrsprachig)',
   'multilingual-e5-base (Q8_0, 768-d, ~100 languages)':

@@ -372,6 +372,66 @@ class _ReaderState extends State<_Reader> {
     }
   }
 
+  Future<void> _chooseAligner() async {
+    final beside = _controller!.beside;
+    if (beside == null) return;
+    final shelf = _shelf!;
+    final fitting = linkModelsFor(_pack, beside).where(shelf.canHold).toList();
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(tr('Choose word aligner')),
+        content: SizedBox(
+          width: 480,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.link),
+                  title: Text(tr('Statistical (built-in, offline)')),
+                  subtitle: Text(
+                    isArabic(_info.language)
+                        ? tr('Co-occurrence alignment with Arabic clitic stemming')
+                        : tr('Co-occurrence alignment from the texts alone'),
+                  ),
+                  onTap: () => Navigator.pop(context, 'statistical'),
+                ),
+                for (final m in fitting)
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.auto_awesome),
+                    title: Text(trMessage(m.title)),
+                    subtitle: Text(
+                      shelf.installedModels.contains(m.id)
+                          ? '${tr('Installed')} · ${m.licence}'
+                          : '${m.megabytes} MB · ${m.licence}',
+                    ),
+                    trailing: IconButton(
+                      tooltip: tr('Technical metadata'),
+                      icon: const Icon(Icons.info_outline, size: 18),
+                      onPressed: () => showModelAbout(context, m),
+                    ),
+                    onTap: () => Navigator.pop(context, m.id),
+                  ),
+              ],
+            ),
+          ),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel')))],
+      ),
+    );
+    if (choice == null || !mounted) return;
+    if (choice == 'statistical') {
+      await _linkWords();
+    } else {
+      final model = fitting.where((m) => m.id == choice).firstOrNull;
+      if (model != null) await _linkWords(model);
+    }
+  }
+
   /// Links the words of the translation beside, better with a [model].
   Future<void> _linkWords([WordLinkModel? model]) async {
     final shelf = _shelf!, other = _controller!.beside!.info;
@@ -538,6 +598,7 @@ class _ReaderState extends State<_Reader> {
       onTranslate: _translate,
       onMore: _chooseBeside,
       onLink: _linkWords,
+      onChooseAligner: _chooseAligner,
       onCancelLink: beside == null ? null : () => shelf.cancelLinking(_info.id, beside.info.id),
     );
     final page = Column(

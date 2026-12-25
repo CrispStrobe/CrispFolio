@@ -21,6 +21,7 @@ import '../parts/folio_scan.dart';
 import '../parts/goto.dart';
 import '../parts/interlinear_text.dart';
 import '../parts/mark_note.dart';
+import '../parts/model_offer.dart';
 import '../parts/offers.dart';
 import '../parts/passage_text.dart';
 import '../parts/reader_bar.dart';

@@ -183,11 +183,31 @@ class _LibraryPageState extends State<LibraryPage> {
               ],
             ),
           ),
-        for (final i in texts) _TextTile(i),
+        for (final group in groupByAuthorAndWork(texts, (i) => i.info)) ...[
+          if (group.author.isNotEmpty) SectionTitle(group.author),
+          for (final work in group.works)
+            for (final item in work.variants) _TextTile(item),
+        ],
         if (q.isEmpty && shelf.marks.isNotEmpty) const MarksTile(),
         if (aids.isNotEmpty) SectionTitle(tr('Dictionaries and notes')),
         for (final i in aids) _AidTile(i.info),
-        if (q.isEmpty) ...[SectionTitle(tr('Collections')), const CollectionsTile()],
+        if (q.isEmpty) ...[
+          SectionTitle(tr('Browse')),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.person_search_outlined),
+            title: Text(tr('Browse by author and work')),
+            subtitle: Text(tr('Editions and translations grouped by author, work, and language')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () {
+              final route = MaterialPageRoute<void>(
+                builder: (_) => const CollectionsPage(byAuthor: true),
+              );
+              unawaited(Navigator.of(context).push(route));
+            },
+          ),
+          const CollectionsTile(),
+        ],
         for (final (title, aids) in [
           (tr('Texts to download'), false),
           (tr('Dictionaries and notes to download'), true),

@@ -165,25 +165,19 @@ class ReaderController extends ChangeNotifier {
     return chosen ?? (roomy ? ReadingView.columns : ReadingView.lines);
   }
 
-  /// Texts with the same reference scheme; derived texts come first.
-  /// For Bibles, original-language editions (`grc`, `hbo`, `la`) come first so
-  /// scholars can directly compare a translation with its Greek/Hebrew/Latin source.
+  /// Texts of the same work (or Bibles for a Bible); derived texts come first.
+  /// Unrelated authored works (e.g. Augustine vs Kant) are never offered as
+  /// alignment candidates. For Bibles, original-language editions (`grc`, `hbo`,
+  /// `la`) come first so scholars can directly compare a translation with its
+  /// source.
   List<PackInfo> get others {
     final all = [
       for (final p in shelf.packs)
-        if (p.id != info.id && p.references == info.references) p,
+        if (isParallelCandidate(info, p)) p,
     ];
     if (info.references == 'bible') {
-      int rank(PackInfo p) {
-        final lang = p.language.split('-').first;
-        if (lang == 'grc') return 0;
-        if (lang == 'hbo' || lang == 'he') return 1;
-        if (lang == 'la') return 2;
-        return 3;
-      }
-
       all.sort((a, b) {
-        final byRank = rank(a).compareTo(rank(b));
+        final byRank = variantLanguageRank(a.language).compareTo(variantLanguageRank(b.language));
         if (byRank != 0) return byRank;
         return a.title.compareTo(b.title);
       });

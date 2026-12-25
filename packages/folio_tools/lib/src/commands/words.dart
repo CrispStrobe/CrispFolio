@@ -658,3 +658,23 @@ Future<Json> _lexicon(Library library, Json a) async {
     ],
   };
 }
+
+Future<Json> _study(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String);
+  final query = a['word'] as String;
+  final maxSamples = a['samples'] as int;
+  final study = studyWord(pack, query, maxSamples: maxSamples);
+  return {
+    'source': _source(pack.info),
+    'target': study.target,
+    'by_strong': study.byStrong,
+    'total': study.total,
+    'forms': study.forms,
+    'pos': study.pos,
+    'features': study.features,
+    'sections': study.sections,
+    'samples': [
+      for (final s in study.samples) {'ref': s.ref, 'form': s.form, 'pos': s.pos, 'morph': s.morph},
+    ],
+  };
+}

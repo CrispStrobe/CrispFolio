@@ -17,6 +17,7 @@ class _ViewBar extends StatelessWidget {
     required this.onTranslate,
     required this.onMore,
     required this.onLink,
+    required this.onChooseAligner,
     this.onCancelLink,
   });
 
@@ -39,7 +40,7 @@ class _ViewBar extends StatelessWidget {
   final ValueChanged<String?> onBeside;
   final ValueChanged<String> onToggleBible;
   final ValueChanged<CatalogueEntry> onInstallBible;
-  final VoidCallback onTranslate, onMore;
+  final VoidCallback onTranslate, onMore, onChooseAligner;
   final void Function([WordLinkModel? model]) onLink;
   final VoidCallback? onCancelLink;
 
@@ -150,9 +151,10 @@ class _ViewBar extends StatelessWidget {
                 transliterate(pack.layer('text')!.value(first), pack.info.language) != null));
     final glosses = byWord && pack.layerNames.contains('gloss');
     final isLinked = primary != null && linked(pack, primary);
-    final better = primary == null
-        ? null
-        : linkModelsFor(pack, primary).where(shelf.canHold).firstOrNull;
+    final fittingLinkModels = primary == null
+        ? const <WordLinkModel>[]
+        : linkModelsFor(pack, primary).where(shelf.canHold).toList();
+    final better = fittingLinkModels.firstOrNull;
     final allOpen = [pack, ...activeCompared];
     final points = allOpen.any((p) => hasAddedMarks(p.info));
     final edition = allOpen.any((p) => p.layerNames.contains(editionLayer));
@@ -349,6 +351,8 @@ class _ViewBar extends StatelessWidget {
                         onLink();
                       case 'linkBetter':
                         if (better != null) onLink(better);
+                      case 'chooseAligner':
+                        onChooseAligner();
                     }
                   },
                   itemBuilder: (_) => [
@@ -371,7 +375,8 @@ class _ViewBar extends StatelessWidget {
                       _checkItem('sentence', tr('Sentence by sentence'), shelf.bySentence),
                       _checkItem('linkAlone', tr('Link words automatically'), shelf.linkAlone),
                     ],
-                    if (needsLink || canLinkBetter) const PopupMenuDivider(),
+                    if (needsLink || canLinkBetter || primary != null && progress == null)
+                      const PopupMenuDivider(),
                     if (needsLink)
                       PopupMenuItem<String>(
                         value: 'link',
@@ -389,6 +394,16 @@ class _ViewBar extends StatelessWidget {
                           children: [
                             const SizedBox(width: 28, child: Icon(Icons.auto_awesome, size: 18)),
                             Expanded(child: Text(tr('Link the words better'))),
+                          ],
+                        ),
+                      ),
+                    if (primary != null && progress == null)
+                      PopupMenuItem<String>(
+                        value: 'chooseAligner',
+                        child: Row(
+                          children: [
+                            const SizedBox(width: 28, child: Icon(Icons.tune, size: 18)),
+                            Expanded(child: Text(tr('Choose word aligner…'))),
                           ],
                         ),
                       ),
