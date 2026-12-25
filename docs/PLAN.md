@@ -41,8 +41,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    and others. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
-   in `public-domain` and `cstr/crispfolio-sources` (noisy Archive.org OCR of the complete
-   McGill copy); further Cusanus editions and Baumgarten and Drey need open transcriptions,
+   in `public-domain` and `cstr/crispfolio-sources` (OCR of the complete
+   McGill copy, misread words corrected by a program, abbreviations not written out); further Cusanus editions and Baumgarten and Drey need open transcriptions,
    and for Baumgarten and Drey we have found only scans. The `scta` collection now
    offers the 210 works with text that the LombardPress Reader marks download:true (Summa
    Halensis held back pending its CC BY-NC-ND 3.0 notice). The `bonaventure`

@@ -57,6 +57,27 @@ void main() {
     expect(corrected('dieTu- gxnd'), startsWith('dieTu'), reason: 'no word ends there');
   });
 
+  test('letters that never stand together are misread, however often', () {
+    final by = text('latin', [
+      for (var i = 0; i < 60; i++) 'Finis fidei est infinitum bonum, flamma fluit.',
+    ], 'la');
+    final scan = text('scan', [
+      for (var i = 0; i < 20; i++) 'Finis fidei est infinitum bonum, flamma fluit.',
+      for (var i = 0; i < 30; i++) 'Flnis fldei est inflnitum bonum, flamma fluit.',
+    ], 'la');
+    final pack = Pack.open(correctMisreadings(scan, [by]));
+    expect(pack.passageText(49), 'Finis fidei est infinitum bonum, flamma fluit.');
+  });
+
+  test('of two words that would fit none is taken', () {
+    // In Gothic type L and S look alike as well as h and b.
+    final by = text('german', [
+      for (var i = 0; i < 40; i++) 'Die Liebe ist da, siehe die Liebe, siehe das Land.',
+    ]);
+    final scan = text('scan', [for (var i = 0; i < 40; i++) 'Die Siebe ist da, das Land.']);
+    expect(Pack.open(correctMisreadings(scan, [by])).passageText(0), contains('Siebe'));
+  });
+
   test('a word goes on in the next passage', () {
     final pack = Pack.open(
       correctMisreadings(text('scan', ['Er will unter- ', 'suchen, ob']), [known]),
