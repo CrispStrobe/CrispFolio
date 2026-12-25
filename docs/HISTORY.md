@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Localised library filter, translated doubt reasons, and CrispEmbed pin (`4757079d`):**
+  updated `LibraryPage` quick-search (`app/lib/pages/library_page.dart`) to match localised titles,
+  editions, and language names (`trLanguage`) alongside original metadata and ISO codes; translated
+  HTR/translation doubt reasons in `ScreenPage` (`app/lib/pages/screen_page.dart`) via `trMessage`;
+  and bumped the CrispEmbed pin in `native/build.sh` and `native/build.bat` to `4757079d` (PR #352
+  Medusa numpy fix, word-alignment registry entries, LightOnOCR-2 HF parity, and opt-in
+  multi-threaded quantization).
 - **On-device WMT21 & M2M-100 translation, backend picker, multi-column Bible URLs, in-app edition expander, and library quick-search**:
   wired optional `source` language forwarding through `Translator.translate` (`folio_translate`,
   `NativeTranslator` `m2m100` backend, and `translatePassages` in `folio_tools`) and registered

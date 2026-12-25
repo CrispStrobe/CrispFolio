@@ -46,7 +46,9 @@ class _LibraryPageState extends State<LibraryPage> {
         if (w.isNotEmpty) ' $w',
     ];
     final hay = plain(
-      '${info.author ?? ''} ${info.title} ${info.edition ?? ''} ${info.id} ${info.language}',
+      '${info.author ?? ''} ${info.title} ${info.shownTitle} '
+      '${info.edition ?? ''} ${info.shownEdition ?? ''} '
+      '${info.id} ${info.language} ${trLanguage(info.language)}',
     );
     return words.every(hay.contains);
   }
