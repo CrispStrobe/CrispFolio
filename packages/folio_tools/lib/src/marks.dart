@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
@@ -276,6 +277,13 @@ CatalogueEntry? marksFor(PackInfo text) {
 Uint8List withMarks(Uint8List text, List<Uint8List> sources, {ModelReadings? model}) =>
     addMarks(Pack.open(text), sources.map(Pack.open).toList(), model: model);
 
+/// [text] with another reading of some words. [choice] is `[tokens, reading]` as
+/// JSON, see [withReading].
+Uint8List withChosenReading(Uint8List text, Uint8List choice) {
+  final [tokens as List, reading as String] = jsonDecode(utf8.decode(choice)) as List;
+  return withReading(Pack.open(text), tokens.cast(), reading);
+}
+
 /// [pack] with the marks that its writing leaves out, in layers of their own,
 /// learnt from [sources]. What stands there with the same words gives its marks.
 /// Words that the sources leave in doubt are read as [model] has them.
@@ -291,6 +299,15 @@ Uint8List addMarks(Pack pack, List<Pack> sources, {ModelReadings? model}) {
     model: model?.passages,
     surer: model?.surer ?? false,
   );
+  // What a reader has chosen stays.
+  if (pack.layer(marksLayer) case final before?) {
+    final shown = pack.layer(markedLayer)!;
+    for (var t = 0; t < pack.tokenCount; t++) {
+      if (!before.value(t).startsWith('!')) continue;
+      found.marks[t] = before.value(t);
+      found.marked[t] = shown.value(t);
+    }
+  }
   // To learn how words are marked copies nothing. To take whole stretches does.
   var licence = info.licence, attribution = info.attribution;
   for (final q in quoted) {

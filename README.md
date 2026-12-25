@@ -234,6 +234,8 @@ the installed texts that have them:
 ./folio marks --text=<text> --ref=1                       # a passage of a text
 ./folio add-marks <text>                                  # the whole text, stored beside it
 ./folio read <text> 1 --marks=yes                         # and shown; also with interlinear, export
+./folio choose-reading <text> 1                           # its words with several readings
+./folio choose-reading <text> 1 --reading=<word>          # another one from now on
 ./folio marks --accents=yes 'בראשית ברא אלהים את השמים'   # with the accents of the Codex
 ./folio marks --case-endings=no 'ذهب الرجل إلى السوق'  # Arabic without the vowels at the ends of words
 ./folio export <text> --marks=yes --out=marked.docx       # into a file, after add-marks

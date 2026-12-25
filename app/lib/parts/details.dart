@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/arabic_letters.dart' show isArabic;
 import '../data/mark.dart';
+import '../data/notices.dart' show NoticeKind;
 import '../data/shelf.dart';
 import '../pages/lookup_page.dart';
 import '../pages/meaning_page.dart';
@@ -69,6 +70,7 @@ class DetailView extends StatefulWidget {
     this.controller,
     this.onWord,
     this.onCopyLink,
+    this.onVisit,
   });
 
   final Detail detail;
@@ -78,8 +80,13 @@ class DetailView extends StatefulWidget {
   /// Called to explain another word. Without it, this view changes itself.
   final void Function(int token)? onWord;
 
+<<<<<<< HEAD
   /// Copies a shareable link for the currently selected passage or cited range.
   final VoidCallback? onCopyLink;
+=======
+  /// Called to show a passage in the text, too.
+  final void Function(int passage)? onVisit;
+>>>>>>> origin/claude/amazing-darwin-j4gmep
 
   @override
   State<DetailView> createState() => _DetailViewState();
@@ -93,6 +100,12 @@ class _DetailViewState extends State<DetailView> {
       : setState(() => _detail = Detail.word(_detail.pack, token));
 
   @override
+  void didUpdateWidget(DetailView old) {
+    super.didUpdateWidget(old);
+    if (!identical(old.detail, widget.detail)) _detail = widget.detail;
+  }
+
+  @override
   Widget build(BuildContext context) => ListView(
     key: ValueKey((_detail.passage, _detail.endPassage, _detail.token)),
     controller: widget.controller,
@@ -101,7 +114,17 @@ class _DetailViewState extends State<DetailView> {
       if (_detail.token == null)
         _PassageDetails(_detail, onWord: _word, onCopyLink: widget.onCopyLink)
       else
-        _WordDetails(_detail, onSearch: widget.onSearch, onWord: _word),
+        _WordDetails(
+          _detail,
+          key: ObjectKey(_detail.pack),
+          onSearch: widget.onSearch,
+          onWord: _word,
+          onVisit: (token) {
+            widget.onVisit?.call(_detail.pack.passageOf(token));
+            _word(token);
+          },
+          onChanged: (pack) => setState(() => _detail = Detail.word(pack, _detail.token!)),
+        ),
     ],
   );
 }

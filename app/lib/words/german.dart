@@ -147,6 +147,19 @@ const german = {
   'Type mar7aba or marhaba for مرحبا': 'Mit mar7aba oder marhaba schreiben Sie مرحبا',
   'Case endings': 'Kasusendungen',
   'Points and accents as in {0}, {1}': 'Vokalzeichen und Akzente wie in {0}, {1}',
+  'You chose this reading': 'Sie haben diese Lesung gewählt',
+  'Choose this reading': 'Diese Lesung wählen',
+  'Read it like this at one more doubtful place': 'An einer weiteren zweifelhaften Stelle so lesen',
+  'Read it like this at {0} more doubtful places': 'An {0} weiteren zweifelhaften Stellen so lesen',
+  'Read it like this at the other place that you changed':
+      'An der anderen Stelle, die Sie geändert haben, so lesen',
+  'Read it like this at the {0} other places that you changed':
+      'An den {0} anderen Stellen, die Sie geändert haben, so lesen',
+  'Next doubtful word': 'Nächstes zweifelhaftes Wort',
+  'Next doubtful word (one more in this section)':
+      'Nächstes zweifelhaftes Wort (noch eines in diesem Abschnitt)',
+  'Next doubtful word ({0} more in this section)':
+      'Nächstes zweifelhaftes Wort (noch {0} in diesem Abschnitt)',
   'by the model': 'laut Modell',
   'This word was never seen with points or accents':
       'Dieses Wort kam nirgends mit Vokalzeichen oder Akzenten vor',

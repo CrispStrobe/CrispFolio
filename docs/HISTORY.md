@@ -16,6 +16,17 @@ Completed plan items and lanes, newest first.
   references are reported explicitly without silent substitution. Verified with Hebrew RTL,
   mismatched verse-numbering, and missing-edition tests in `core_test.dart`, `tools_test.dart`, and
   `routes_test.dart` plus EN/DE/FR i18n parity.
+- **FD-8, choosing another reading**: a tap on one of the other readings of a word shows it from then
+  on. It is no longer doubtful, the details say who chose it, and the reading before is one tap away.
+  It is kept when the marks are added again.
+- **FD-9, one choice for all places**: the details of such a word offer the same reading for the other
+  doubtful places where the word was read the same way, and the way back for those that were changed.
+- **FD-10, from doubt to doubt**: such details lead to the next doubtful word and say how many are
+  left in the chapter.
+- **FD-11, choices outside the app**: `folio choose-reading` and the tool `choose_reading`.
+- **FD-12, the native library gives other readings**: the pin of CrispEmbed moved to `c82798a5`. For
+  Greek (4,279 words of two speeches of Antiphon, after 21 other texts), the right reading is among
+  those shown for 99.09 % of the words, before for 98.92 %. The chosen marks are the same.
 - **Medieval source network, edition-gap dashboard, and permissive source-pack manifest (`MED-07/08`, `MED-10`, `MED-12`)**:
   added `SourceNetworkGraph` (`source_graph.dart`) with typed evidence edges, fail-closed checks on
   uncleared apparatus quotes and evidence-less verified links, hand-specific marginalia notes

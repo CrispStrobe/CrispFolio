@@ -1,11 +1,24 @@
 part of '../details.dart';
 
 class _WordDetails extends StatefulWidget {
-  const _WordDetails(this.detail, {required this.onSearch, required this.onWord});
+  const _WordDetails(
+    this.detail, {
+    super.key,
+    required this.onSearch,
+    required this.onWord,
+    required this.onVisit,
+    required this.onChanged,
+  });
 
   final Detail detail;
   final void Function(String query) onSearch;
   final void Function(int token) onWord;
+
+  /// Explains another word and shows its place in the text.
+  final void Function(int token) onVisit;
+
+  /// Called with the text after a reading was chosen.
+  final void Function(Pack pack) onChanged;
 
   @override
   State<_WordDetails> createState() => _WordDetailsState();
@@ -172,6 +185,46 @@ class _WordDetailsState extends State<_WordDetails> {
     );
   }
 
+  bool _choosing = false;
+
+  /// Where else the word was read as it was here before a reader chose.
+  late final _alike = placesLikeChosen(_pack, widget.detail.word!.$2);
+
+  Future<void> _choose(List<int> tokens, String reading) async {
+    setState(() => _choosing = true);
+    try {
+      final pack = await _shelf.chooseReading(_pack.info.id, tokens, reading);
+      if (mounted) widget.onChanged(pack);
+    } on Exception catch (e) {
+      _shelf.notices.say(explain(e), kind: NoticeKind.error);
+    } finally {
+      if (mounted) setState(() => _choosing = false);
+    }
+  }
+
+  /// Where the next doubtful word is, with and without case endings. In a whole
+  /// Bible with few doubts, finding it takes some time.
+  final _doubts = <bool, ({int? next, int near})>{};
+
+  Widget _nextDoubt(int token) {
+    final endings = _shelf.showCaseEndings;
+    final (:next, :near) = _doubts[endings] ??= doubtsAfter(_pack, token, caseEndings: endings);
+    if (next == null) return const SizedBox();
+    return TextButton.icon(
+      onPressed: _choosing ? null : () => widget.onVisit(next),
+      icon: const Icon(Icons.skip_next, size: 20),
+      label: Text(
+        near == 0
+            ? tr('Next doubtful word')
+            : trPlural(
+                near,
+                'Next doubtful word (one more in this section)',
+                'Next doubtful word ({0} more in this section)',
+              ),
+      ),
+    );
+  }
+
   /// Where the points or accents come from that this text does not have itself.
   Widget? _points(BuildContext context, int token) {
     final added = AddedMarks.of(_pack, token, caseEndings: _shelf.showCaseEndings);
@@ -183,6 +236,7 @@ class _WordDetailsState extends State<_WordDetails> {
         _shelf.packs.where((p) => p.id == id).firstOrNull?.shownTitle ?? id,
         [for (final r in ref.split('-')) shownRef(r, info.references)].join('–'),
       ]),
+      AddedMarks(chosen: true) => tr('You chose this reading'),
       AddedMarks(unknown: true) => tr('This word was never seen with points or accents'),
       AddedMarks(:final share!) =>
         added.doubtful
@@ -195,16 +249,55 @@ class _WordDetailsState extends State<_WordDetails> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(told, style: theme.bodySmall),
-          for (final (text, share) in added.others)
-            // Two texts, so that a word from right to left does not turn the number.
-            Wrap(
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 8,
-              children: [
-                Text(text, style: readingStyle(context, info.language, 20)),
-                Text(share == 0 ? tr('by the model') : percent(share), style: theme.bodySmall),
-              ],
+          for (final (places, label) in [
+            (
+              _alike.doubtful,
+              trPlural(
+                _alike.doubtful.length,
+                'Read it like this at one more doubtful place',
+                'Read it like this at {0} more doubtful places',
+              ),
             ),
+            (
+              _alike.chosen,
+              trPlural(
+                _alike.chosen.length,
+                'Read it like this at the other place that you changed',
+                'Read it like this at the {0} other places that you changed',
+              ),
+            ),
+          ])
+            if (places.isNotEmpty)
+              TextButton(
+                onPressed: _choosing ? null : () => _choose(places, shownWholeWord(_pack, token)),
+                child: Text(label),
+              ),
+          for (final (text, share) in added.others)
+            Tooltip(
+              message: tr('Choose this reading'),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(8),
+                onTap: _choosing ? null : () => _choose([token], text),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  // Two texts, so that a word from right to left does not turn the number.
+                  child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 8,
+                    children: [
+                      Text(text, style: readingStyle(context, info.language, 20)),
+                      // Once a reader has chosen, the figures say nothing any more.
+                      if (!added.chosen)
+                        Text(
+                          share == 0 ? tr('by the model') : percent(share),
+                          style: theme.bodySmall,
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          if (added.doubtful || added.chosen) _nextDoubt(token),
         ],
       ),
     );

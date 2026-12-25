@@ -534,11 +534,14 @@ compared.
 - `marks` says where they come from: `=<id> <ref>` for an edition that has the same words, the
   share of the reading in per cent and then the other readings for one that a program chose, with
   a `*` before it if that was a model, whose own other readings have the share 0, `?` for a word that was never seen.
+- `!` in `marks` says that a reader chose the reading, with what was shown before among the others
+  (`withReading`). `placesLikeChosen` finds where else the word was read so. `addMarks` keeps these words. The whole file is written anew, which takes 0.6 to
+  1.8 seconds for a Bible, so the app does it in the background.
 - If words were copied from an edition, the text gets its attribution, and its licence if that is
   the stricter one. What is only learnt from an edition does not change them.
 - The app shows such words in the place of the bare ones, doubtful ones in grey: a line
   below would run through the points. A tap
-  tells the origin and the other readings. A switch goes back to the text as printed.
+  tells the origin and the other readings, and a tap on one of these chooses it. A switch goes back to the text as printed.
 - Files are written with or without them. With them, the credits say that a program added them. The
   transliteration uses them where they are shown.
 - It is offered only for texts that `lacksMarks` calls bare: fewer than 30 % of the words have a

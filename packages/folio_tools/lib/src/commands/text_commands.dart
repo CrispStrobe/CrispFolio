@@ -172,6 +172,32 @@ final List<Command> _textCommands = [
     stores: true,
   ),
   Command(
+    'choose-reading',
+    'choose_reading',
+    'Corrects the points or accents that add-marks stored with a text, where the program chose '
+        'the wrong one of several readings. Without a reading, lists the words of the passage that '
+        'have others, and stores nothing. With one, that reading is shown from then on, and stays '
+        'when marks are added again. Choose only what the user asked for or an edition confirms.',
+    const [
+      _text,
+      _ref,
+      Param('reading', 'One of the other readings that were listed, with its points or accents'),
+      Param(
+        'which',
+        'Which word it is, if several in the passage can be read so: 1 for the first',
+        type: 'integer',
+      ),
+      Param(
+        'everywhere',
+        'yes: also at the other doubtful places of the text where the word was read the same way',
+        fallback: 'no',
+      ),
+    ],
+    _chooseReading,
+    _showChosen,
+    stores: true,
+  ),
+  Command(
     'correct',
     'correct_misreadings',
     'Puts words right that a program misread in a scanned book, such as "dafs" for "daß" or '

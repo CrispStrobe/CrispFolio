@@ -453,6 +453,21 @@ void main() {
     expect(AddedMarks.of(pack, 4)!.byModel, isTrue);
     expect(AddedMarks.of(pack, 4)!.share, 0.79);
     expect(AddedMarks.of(pack, 4)!.others, [('وُلد', 0.0)]);
+    // What a reader has chosen stays when the marks are added again.
+    await library.store(withReading(pack, [4], 'وُلد'));
+    await call('add-marks', {'text': 'bare'});
+    pack = await library.open('bare');
+    expect(shownWord(pack, 4), 'وُلد');
+    expect(AddedMarks.of(pack, 4)!.chosen, isTrue);
+    // So a reader does it here.
+    final choose = commands.firstWhere((c) => c.name == 'choose-reading');
+    Future<String> chosen(Json a) async =>
+        choose.show(await call('choose-reading', {'text': 'bare', 'ref': '1', ...a}));
+    expect(await chosen({}), contains('1  وُلد (chosen), or وَلد'));
+    expect(await chosen({'reading': 'وَلد'}), 'وَلد is now shown at 1 place of bare.');
+    expect(shownWord(await library.open('bare'), 4), 'وَلد');
+    await expectLater(chosen({'reading': 'وِلد'}), throwsA(isA<UserError>()));
+    await expectLater(chosen({'reading': 'وُلد', 'which': 2}), throwsA(isA<UserError>()));
     final shown = await call('marks', {'words': 'ولد'});
     expect(showMarks(shown), contains('وَلد (79 %), or وُلد (by the model)'));
     expect(pack.searchLayers, allOf(contains('marked'), isNot(contains('marks'))));
@@ -865,6 +880,7 @@ void main() {
             'translate',
             'lemmas',
             'add-marks',
+            'choose-reading',
             'correct',
             'analyse',
             'meanings',

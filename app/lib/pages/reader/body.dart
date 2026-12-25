@@ -188,6 +188,20 @@ class _ReaderState extends State<_Reader> {
     _syncRouteUrl();
   }
 
+  /// Shows [passage] near the top, by scrolling if it is not far.
+  void _reveal(int passage) {
+    if (_rows[passage] case final row? when row.mounted) {
+      Scrollable.ensureVisible(
+        row,
+        alignment: 0.1,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+      );
+    } else {
+      _jump(passage);
+    }
+  }
+
   void _goBack() {
     if (!_controller!.goBack()) return;
     if (_scroll.hasClients) _scroll.jumpTo(0);
@@ -577,6 +591,7 @@ class _ReaderState extends State<_Reader> {
           onSearch: _search,
           onCopyLink: () =>
               unawaited(_copyShareLink(passage: detail.passage, endPassage: detail.endPassage)),
+          onVisit: _reveal,
         ),
       ),
     ).then((_) {
@@ -931,6 +946,7 @@ class _ReaderState extends State<_Reader> {
                                     endPassage: detail.endPassage,
                                   ),
                                 ),
+                                onVisit: _reveal,
                               ),
                       ),
                     ],
