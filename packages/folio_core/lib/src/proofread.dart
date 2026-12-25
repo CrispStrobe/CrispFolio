@@ -568,6 +568,29 @@ int _editDistanceBounded(String a, String b, {int maxDist = 2}) {
   return prev.last;
 }
 
+/// A vocabulary by what OCR mistakes for each other, to look up many words
+/// without going through all of it for each.
+class OcrConfusions {
+  OcrConfusions(Iterable<String> vocabulary) {
+    for (final word in vocabulary) {
+      _lower.add(word.toLowerCase());
+      (_byKey[_ocrConfusionKey(word)] ??= []).add(word);
+    }
+  }
+
+  final _lower = <String>{};
+  final _byKey = <String, List<String>>{};
+
+  /// The word that [word] may be a misreading of; null if it is a word itself
+  /// or like none.
+  String? of(String word) {
+    if (_lower.contains(word.toLowerCase())) return null;
+    final alike = _byKey[_ocrConfusionKey(word)];
+    if (alike == null) return null;
+    return suggestOcrCorrections(word, alike, limit: 1).firstOrNull?.word;
+  }
+}
+
 /// Suggests OCR corrections for [word] from [vocabulary] using CrispSorter-style
 /// confusion-pair matching (`ſ↔s`, `rn↔m`, `cl↔d`, `0↔o`, `1↔l`, `v↔u`,
 /// Greek `ν↔v`, `ο↔o`) and bounded Levenshtein distance (≤ 2).

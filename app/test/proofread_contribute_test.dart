@@ -99,6 +99,23 @@ void main() {
     }
   });
 
+  testWidgets('a likely misreading is corrected as a word, not within another', (tester) async {
+    final shelf = await shelfWith([
+      importPlain('fides est fides.\n\ninficles et ficles.', info('ocr', 'la', 'plain')),
+    ]);
+    await show(tester, shelf, const Size(1100, 900));
+    final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
+    final pack = await shelf.open('ocr');
+    nav
+        .push(MaterialPageRoute<void>(builder: (_) => ProofreadPage(pack: pack, initialPassage: 1)))
+        .ignore();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ficles → fides'));
+    await tester.pumpAndSettle();
+    expect(find.text('inficles et fides.'), findsOneWidget);
+    expect(find.byIcon(Icons.spellcheck), findsNothing);
+  });
+
   testWidgets('ContributePage validates rights and uploads bundle to configured server', (
     tester,
   ) async {

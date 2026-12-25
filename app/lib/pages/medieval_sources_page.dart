@@ -162,6 +162,7 @@ class MedievalSourcesTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // It is const, and speaks another language when the app does.
     FolioWords.of(context);
     return ListTile(
       contentPadding: EdgeInsets.zero,

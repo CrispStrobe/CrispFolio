@@ -116,8 +116,14 @@ class SettingsPage extends StatelessWidget {
         ),
         SectionTitle(tr('Translation service')),
         const ServiceSettings(),
-        SectionTitle(tr('Contribution & OCR server')),
-        _ServerEndpointSettings(shelf: shelf),
+        // Few need it, so it takes one line until it is opened.
+        ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          childrenPadding: const EdgeInsets.symmetric(vertical: 8),
+          shape: const Border(),
+          title: Text(tr('Contribution & OCR server')),
+          children: [_ServerEndpointSettings(shelf: shelf)],
+        ),
         SectionTitle(tr('Language of the app')),
         Align(
           alignment: AlignmentDirectional.centerStart,

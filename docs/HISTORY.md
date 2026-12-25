@@ -13,7 +13,9 @@ Completed plan items and lanes, newest first.
   jumps, OCR and what reads the scan, and the corrections stand in one bar, and the state of the
   passage and saving stay in view below the text. On a phone a missing scan takes one line. Models of
   several sizes that analyse the words of a language are one card with a menu (Latin had three), and
-  long entries of a `ChoiceMenu` wrap.
+  long entries of a `ChoiceMenu` wrap. Suggestions for misread words no longer read the whole text
+  again at every key (`OcrConfusions`), and correct the word itself, not its letters within another
+  one. The server and OCR model settings are folded in.
 - **Speakers in Plato begin a line**, in Greek and in the translations, and in the dialogues of Perseus such as
   Lucian's. The sections of Stephanus stay the passages, because Plato is cited by them and the translations
   stand beside the Greek by them. The names are a fixed list, since `Yes.` and `Certainly.` look like speakers.
