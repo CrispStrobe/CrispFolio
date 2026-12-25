@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:folio_core/folio_core.dart';
 
 import 'guide.dart';
+import 'machine.dart';
 import 'text_translation.dart';
 
 /// Per-passage evaluation of one translation against a printed reference.
@@ -185,6 +186,8 @@ TranslationComparison compareTranslations({
   Guide guide = const Guide(),
   Iterable<int>? passages,
 }) {
+  reference = _countedAs(source, reference);
+  candidates = candidates.map((name, pack) => MapEntry(name, _countedAs(source, pack)));
   final targetLanguage = reference.info.language;
   final sourceIndices = passages?.toList() ?? [for (var i = 0; i < source.passageCount; i++) i];
 
@@ -282,6 +285,21 @@ TranslationComparison compareTranslations({
     sharedPassages: shared.length,
     referenceReport: refReport,
     reports: reports,
+  );
+}
+
+/// [pack] with the references of [source], for Bibles count their verses in
+/// different ways.
+Pack _countedAs(Pack source, Pack pack) {
+  if (source.info.references != 'bible' || pack.info.numbering == source.info.numbering) {
+    return pack;
+  }
+  return Pack.open(
+    machinePack(source, '', pack.info.language, id: pack.info.id, [
+      for (var p = 0; p < source.passageCount; p++)
+        if (alongside(source, p, pack) case final there when there.isNotEmpty)
+          (passage: p, text: there.map(pack.passageText).join(' '), links: const []),
+    ]),
   );
 }
 

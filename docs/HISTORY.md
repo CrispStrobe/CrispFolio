@@ -14,6 +14,7 @@ Completed plan items and lanes, newest first.
   packs with per-line coordinates, confidence, doubt annotations, and model provenance. Verified
   with unit/resume/IIIF tests and a live FFI run against `libfolio_crispembed.so` +
   `kraken-blla-base` F16 + `kraken-ppocrv6-small` F16.
+- Comparing translations (`compareTranslations`) allows for the ways in which Bibles count verses.
 - **Native engines on iOS come as frameworks**: the App Store refuses apps with single `.dylib`
   files. `native/build.sh ios` makes a `.framework`, which Xcode embeds and signs. Not yet tried on
   a Mac.
