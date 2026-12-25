@@ -36,6 +36,7 @@ export 'src/quote.dart';
 export 'src/refs.dart';
 export 'src/rights.dart';
 export 'src/same_words.dart';
+export 'src/scansion.dart';
 export 'src/senses.dart';
 export 'src/similar.dart' show similar;
 export 'src/source_graph.dart';

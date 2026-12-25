@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **DID-05 · Latin hexameter scansion layer (`scansion.dart`)**: added `parseManualHexameter`,
+  `scanLatinHexameter`, `attachScansionLayer`, and `scansionOf` storing quantities, elisions,
+  feet, caesurae, and explicit unresolved diagnostics as a separate non-destructive `scansion`
+  layer (keeping base text untouched and explicitly refusing automatic Greek scansion until
+  evaluated separately). Verified against Vergil *Aeneid* 1.1 & 1.3 in `scansion_test.dart`.
 - **Diplomatic manuscript TEI round-trip & OCR quality benchmarks (`MED-09`, `MED-11`)**: extended
   `importTei` to parse `<facsimile>` surfaces/zones onto `page`/`line`/`note` annotations, preserve
   `<cb>` columns, marginalia `place`/`hand`/`bbox`, and `<choice>` `resp`/`cert`; added

@@ -1,0 +1,122 @@
+import 'dart:convert';
+
+import 'package:folio_core/folio_core.dart';
+import 'package:test/test.dart';
+
+void main() {
+  group('DID-05 Latin hexameter scansion layer', () {
+    test(
+      'parses manually annotated Vergil Aeneid 1.1–3 with caesurae, elisions, and unresolved lines',
+      () {
+        final line1 = parseManualHexameter(
+          ref: '1.1',
+          sourceText: 'Arma virumque canō, Trōiae quī prīmus ab ōrīs',
+          annotation: '- u u | - u u | - // - | - - | - u u | - x',
+        );
+        expect(line1.resolved, isTrue);
+        expect(line1.provenance, ScanProvenance.manual);
+        expect(line1.feet, hasLength(6));
+        expect(line1.firstFourScheme, 'DDSS');
+        expect(line1.caesuraFoot, 3);
+        expect(line1.formattedPattern, '—◡◡ | —◡◡ | —— | —— | —◡◡ | —×');
+
+        // Aeneid 1.3 has two elisions: multum ille et -> mult' ill' et.
+        final line3 = parseManualHexameter(
+          ref: '1.3',
+          sourceText: 'lītora, multum ille et terrīs iactātus et altō',
+          annotation: '- u u | - ‿ - ‿ | - // - | - - | - u u | - x',
+          elisions: const [
+            ElisionMark(fromWord: 1, toWord: 2, elidedText: 'multum', followingText: 'ille'),
+            ElisionMark(fromWord: 2, toWord: 3, elidedText: 'ille', followingText: 'et'),
+          ],
+        );
+        expect(line3.resolved, isTrue);
+        expect(line3.elisions, hasLength(2));
+        expect(line3.firstFourScheme, 'DSSS');
+
+        // Malformed / incomplete annotation must be marked unresolved explicitly.
+        final bad = parseManualHexameter(
+          ref: '1.bad',
+          sourceText: 'Arma virumque cano',
+          annotation: '- u u | - u u',
+        );
+        expect(bad.resolved, isFalse);
+        expect(bad.unresolvedReason, contains('Expected 6 hexameter feet'));
+
+        // JSON round-trip preserves all fields.
+        final decoded = HexameterLineScan.fromJson(
+          jsonDecode(jsonEncode(line3.toJson())) as Map<String, Object?>,
+        );
+        expect(decoded.formattedPattern, line3.formattedPattern);
+        expect(decoded.elisions, hasLength(2));
+      },
+    );
+
+    test('automatically scans Latin hexameters with elision and marks prose unresolved', () {
+      final aen1 = scanLatinHexameter('Arma virumque canō, Trōiae quī prīmus ab ōrīs', ref: '1.1');
+      expect(aen1.resolved, isTrue);
+      expect(aen1.provenance, ScanProvenance.automatic);
+      expect(aen1.feet, hasLength(6));
+      expect(aen1.feet[4].kind, FootKind.dactyl);
+      expect(aen1.firstFourScheme, 'DDSS');
+
+      final aen3 = scanLatinHexameter('lītora, multum ille et terrīs iactātus et altō', ref: '1.3');
+      expect(aen3.resolved, isTrue);
+      expect(aen3.elisions, hasLength(2));
+      expect(aen3.elisions.first.elidedText, 'multum');
+      expect(aen3.elisions[1].elidedText, 'ille');
+      expect(aen3.firstFourScheme, 'DSSS');
+
+      // Short prose fragment must return resolved == false, never fabricate feet.
+      final prose = scanLatinHexameter('Gallia est omnis divisa in partes tres', ref: 'prose.1');
+      expect(prose.resolved, isFalse);
+      expect(prose.unresolvedReason, isNotEmpty);
+
+      // Greek must be refused until separately evaluated (DID-05).
+      expect(
+        () =>
+            scanLatinHexameter('μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος', ref: 'Il.1.1', language: 'grc'),
+        throwsFormatException,
+      );
+    });
+
+    test('attaches scansion as a separate Pack annotation layer without mutating source text', () {
+      final info = PackInfo(
+        id: 'aeneid-sample',
+        title: 'Aeneis',
+        author: 'Vergilius',
+        language: 'la',
+        licence: Licence.known.firstWhere((l) => l.id == 'CC0-1.0'),
+        attribution: 'Public Domain',
+        source: 'https://example.org/aeneid',
+      );
+      final builder = PackBuilder(info);
+      builder
+        ..passage('1.1')
+        ..token('Arma', after: ' ')
+        ..token('virumque', after: ' ')
+        ..token('canō,', after: ' ')
+        ..token('Trōiae', after: ' ')
+        ..token('quī', after: ' ')
+        ..token('prīmus', after: ' ')
+        ..token('ab', after: ' ')
+        ..token('ōrīs');
+      final original = Pack.open(builder.build());
+
+      final scan = parseManualHexameter(
+        ref: '1.1',
+        sourceText: original.passageText(0),
+        annotation: '- u u | - u u | - // - | - - | - u u | - x',
+      );
+      final withLayer = Pack.open(attachScansionLayer(original, [scan]));
+
+      // Source text is strictly unchanged.
+      expect(withLayer.passageText(0), original.passageText(0));
+      final loaded = scansionOf(withLayer, 0);
+      expect(loaded, isNotNull);
+      expect(loaded!.resolved, isTrue);
+      expect(loaded.firstFourScheme, 'DDSS');
+      expect(loaded.caesuraFoot, 3);
+    });
+  });
+}

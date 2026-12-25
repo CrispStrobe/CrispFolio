@@ -183,9 +183,13 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       supplied text (`<supplied>` / `<ex>`), and `<choice>` regularisations/corrections/expansions;
       populates `editionLayer` while keeping `text` diplomatic and renders Leiden signs in
       diplomatic view so readers switch diplomatic and normalised views without losing the source.
-    - **DID-05 · Hypotactic / Pede Certo / Hexameter.co**. Start with a manually annotated
-      Latin hexameter. Show quantities, elision, feet and unresolved scans as a separate
-      layer. Evaluate Greek separately before adding automatic suggestions.
+    - **DID-05 · Hypotactic / Pede Certo / Hexameter.co** *(core Latin scansion layer done — see
+      [HISTORY.md](HISTORY.md))*. `folio_core/src/scansion.dart` parses manually annotated Latin
+      hexameters (`parseManualHexameter`), provides a deterministic Latin hexameter solver
+      (`scanLatinHexameter` handling diphthongs, macrons, intervocalic `i`, *muta cum liquida*,
+      elision, and explicit `unresolved` reporting while refusing Greek), and attaches scans as a
+      separate non-destructive `scansion` annotation layer (`attachScansionLayer`, `scansionOf`).
+      Still open: reader UI toggle for the metrical overlay and separate evaluation for Greek.
 
 26. **Medieval primary-source digitisation, incunabula and unedited theology** — see
     [MEDIEVAL_SOURCES.md](MEDIEVAL_SOURCES.md) for the dated licence/data audit,
