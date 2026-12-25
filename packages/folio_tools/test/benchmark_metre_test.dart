@@ -16,7 +16,12 @@ void main() {
         final active = 12 + 'D'.allMatches(gold).length;
         expect(scan.syllables.where((s) => !s.elided), hasLength(active));
         expect(scan.feet.last.syllables.last.quantity, SyllableQuantity.anceps);
-        expect(scan.caesuraFoot, isNull);
+        final cut = scan.suggestedCaesura;
+        if (cut != null) {
+          expect(cut.foot, anyOf(3, 4));
+          expect(elisions, isNot(contains(cut.wordIndex)));
+          expect(scan.feet[cut.foot - 1].syllables.length, greaterThan(cut.offset));
+        }
         final plain = bench.unmarked(text);
         final other = scanLatinHexameter(plain, ref: ref);
         expect(other.sourceText, plain);

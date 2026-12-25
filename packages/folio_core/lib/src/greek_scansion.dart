@@ -92,7 +92,6 @@ HexameterLineScan scanGreekHexameter(String line, {String ref = ''}) {
   var best = 15;
   var layout = '';
   var chosen = <_Vowel>[];
-  int? caesura;
   if (line.length <= 300 && !line.contains(RegExp(r'[\r\n]'))) {
     final input = line.replaceAll('ʼ', '’');
     final words = [for (final m in _wordSplitRe.allMatches(input)) m[0]!];
@@ -120,7 +119,6 @@ HexameterLineScan scanGreekHexameter(String line, {String ref = ''}) {
           best = cost;
           layout = feet.join('|');
           chosen = vowels;
-          caesura = cut ? 3 : null;
         }
       }
     }
@@ -164,7 +162,6 @@ HexameterLineScan scanGreekHexameter(String line, {String ref = ''}) {
     feet: List.unmodifiable(result),
     elisions: const [],
     resolved: result.isNotEmpty,
-    caesuraFoot: caesura,
     unresolvedReason: result.isEmpty ? 'No supported Greek hexameter reading' : '',
   );
 }

@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **DID-05**. Recovered all 73 previously lost Latin schemes and reduced
+  prose false positives. Greek and Latin now suggest an exact internal word
+  break. The [evaluation](HEXAMETER.md) distinguishes unambiguous positions,
+  hidden editorial punctuation and explicit source marks.
+
 - **DID-05**. Improved Latin glide, diphthong and hiatus handling and ranked
   readings using word endings and word breaks. Verified Latin and Greek in Dart.
   [Independent benchmarks](HEXAMETER.md) include a new CC BY Latin test set of
