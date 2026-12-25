@@ -187,6 +187,7 @@ class _ViewBar extends StatelessWidget {
     final latin =
         byWord &&
         (pack.layerNames.contains('translit') ||
+            primary != null && rendersWordsOf(pack, primary) ||
             (pack.tokenCount > 0 &&
                 transliterate(pack.layer('text')!.value(first), pack.info.language) != null));
     final glosses = byWord && pack.layerNames.contains('gloss');

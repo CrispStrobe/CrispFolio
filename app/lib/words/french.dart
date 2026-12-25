@@ -424,6 +424,7 @@ const french = {
   'Reading pane': 'Volet de lecture',
   'Select a word for morphology, glosses and lexicons. Select a reference for notes, variants, citations and parallel editions.': 'Sélectionnez un mot pour la morphologie, les gloses et les lexiques, ou une référence pour les notes, variantes, citations et éditions parallèles.',
   'Transliteration': 'Translittération',
+  'Below each word of the original': 'Sous chaque mot de l’original',
   'Glosses': 'Gloses',
   'Link the words': 'Relier les mots',
   'Link words automatically': 'Relier les mots automatiquement',

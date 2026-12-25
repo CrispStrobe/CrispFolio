@@ -107,6 +107,31 @@ void main() {
     });
   }
 
+  testWidgets('a translation read word by word has the original below', (tester) async {
+    ImportResult text(String id, String language, List<String> words) {
+      final builder = PackBuilder(info(id, language, 'bible'))..passage('JHN.1.1');
+      for (final (i, w) in words.indexed) {
+        builder.token(w, layers: {if (id == 'de') 'link:gr': '${words.length - i}'});
+      }
+      return ImportResult(builder);
+    }
+
+    final shelf = await shelfWith([
+      text('de', 'de', ['Anfang', 'im']),
+      text('gr', 'grc', ['ἐν', 'ἀρχῇ']),
+    ]);
+    shelf.beside = {'de': 'gr'};
+    shelf.views = {'de': ReadingView.words};
+    await show(tester, shelf, phone);
+    await tester.tap(find.text('Title of de'));
+    await tester.pumpAndSettle();
+    expect(find.text('ἀρχῇ²'), findsOneWidget);
+    expect(find.text('archē'), findsOneWidget);
+    await toggleOption(tester, 'Transliteration');
+    expect(find.text('ἀρχῇ²'), findsOneWidget);
+    expect(find.text('archē'), findsNothing);
+  });
+
   testWidgets('closing the choice changes nothing', (tester) async {
     final shelf = await open(tester, phone);
     await choose(tester, 'Line by line');

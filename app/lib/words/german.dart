@@ -422,6 +422,7 @@ const german = {
   'Reading pane': 'Leseansicht',
   'Select a word for morphology, glosses and lexicons. Select a reference for notes, variants, citations and parallel editions.': 'Wählen Sie ein Wort für Morphologie, Glossen und Wörterbücher oder eine Stellenangabe für Anmerkungen, Varianten, Zitate und Parallelausgaben.',
   'Transliteration': 'Umschrift',
+  'Below each word of the original': 'Unter jedem Wort des Originals',
   'Glosses': 'Glossen',
   'Link the words': 'Wörter verknüpfen',
   'Link words automatically': 'Wörter automatisch verknüpfen',

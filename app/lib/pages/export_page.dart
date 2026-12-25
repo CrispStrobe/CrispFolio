@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart';
@@ -39,6 +40,12 @@ class _ExportPageState extends State<ExportPage> {
   late bool _caseEndings = _shelf.showCaseEndings;
   late bool _edition = _shelf.showEdition;
   bool _hasEdition = false;
+
+  /// What stands below the words of the original in a reverse interlinear text.
+  final _below = {...OriginalLine.values};
+
+  /// Whether this is a translation of the text beside it, by that one's id.
+  final _renders = <String, bool>{};
   bool _checkedEdition = false;
   String? _error;
   bool _working = false;
@@ -49,6 +56,7 @@ class _ExportPageState extends State<ExportPage> {
     super.didChangeDependencies();
     if (_checkedEdition) return;
     _checkedEdition = true;
+    unawaited(_look());
     if (widget.info.notes.any((n) => n.startsWith('Edition layer expanded'))) {
       _hasEdition = true;
     } else {
@@ -57,6 +65,23 @@ class _ExportPageState extends State<ExportPage> {
           setState(() => _hasEdition = true);
         }
       }, onError: (_) {});
+    }
+  }
+
+  bool get _reverse =>
+      _layout == ExportLayout.words && _beside.length == 1 && (_renders[_beside.single] ?? false);
+
+  /// Looks whether the words of the text are linked to those of the one beside it.
+  Future<void> _look() async {
+    if (_layout != ExportLayout.words || _beside.length != 1) return;
+    final id = _beside.single;
+    if (_renders.containsKey(id)) return;
+    try {
+      final pack = await _shelf.openTransient(widget.info.id);
+      final renders = rendersWordsOf(pack, await _shelf.openTransient(id));
+      if (mounted) setState(() => _renders[id] = renders);
+    } catch (_) {
+      // Saving says what is wrong.
     }
   }
 
@@ -112,6 +137,7 @@ class _ExportPageState extends State<ExportPage> {
             marks: _points && hasAddedMarks(pack.info),
             caseEndings: _caseEndings,
             edition: _edition && pack.layerNames.contains(editionLayer),
+            original: _below,
           );
       final left = into == null ? 0 : into.missing.length + into.changed.length;
       if (!mounted) return;
@@ -162,7 +188,10 @@ class _ExportPageState extends State<ExportPage> {
             Shelf.isMachine(p.id) ? tr('{0} (machine translation)', [p.shownTitle]) : p.shownTitle,
           ),
           subtitle: Text(p.licence.name),
-          onChanged: (on) => setState(() => on! ? _beside.add(p.id) : _beside.remove(p.id)),
+          onChanged: (on) {
+            setState(() => on! ? _beside.add(p.id) : _beside.remove(p.id));
+            unawaited(_look());
+          },
         ),
       if (_canKeepLayout)
         ListTile(
@@ -203,8 +232,28 @@ class _ExportPageState extends State<ExportPage> {
             for (final l in ExportLayout.values)
               DropdownMenuItem(value: l, child: Text(trMessage(l.title))),
           ],
-          onChanged: (v) => setState(() => _layout = v!),
+          onChanged: (v) {
+            setState(() => _layout = v!);
+            unawaited(_look());
+          },
         ),
+        if (_reverse) ...[
+          const SizedBox(height: 12),
+          Text(tr('Below each word of the original')),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              for (final l in OriginalLine.values)
+                FilterChip(
+                  label: Text(trMessage(l.title)),
+                  selected: _below.contains(l),
+                  onSelected: (on) => setState(() => on ? _below.add(l) : _below.remove(l)),
+                ),
+            ],
+          ),
+        ],
       ],
       if (_beside.length == 1 && _format != 'tei' && !_keepsLayout)
         SwitchListTile(

@@ -4,6 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Reverse interlinear**: a translation word by word has the Hebrew or Greek below, in the order of
+  the translation. Each word of the original has its number in the verse (`אֱלֹהִים³`); where a second
+  part of the translation renders the same word, only the number is repeated. In files
+  (`folio export bsb --with=wlc --view=words`, or "Word by word" when saving in the app) the
+  transliteration, dictionary form, grammar and Strong's number follow, as chosen (`--below`), with a
+  key to the abbreviations of grammar. The reader shows the words, their numbers and the
+  transliteration. `OriginalWords` in `folio_core`. Also: columns in plain text keep the order of
+  Hebrew and Arabic words, and name the verse.
 - **Finished files moved from the site to Hugging Face**: 127 packs, the copies of greCy and the
   directions for the search by meaning of nine Bibles (774 MB) are in `cstr/crispfolio-sources` now.
   All editions load them from there, at a fixed commit. The site of the web app had 860 MB and grew

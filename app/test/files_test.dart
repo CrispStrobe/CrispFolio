@@ -97,6 +97,43 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a translation can have its original below each word', (tester) async {
+    ImportResult text(String id, String language, List<String> words) {
+      final builder = PackBuilder(info(id, language, 'bible'))..passage('JHN.1.1');
+      for (final (i, w) in words.indexed) {
+        builder.token(w, after: ' ', layers: {if (id == 'de') 'link:gr': '${i + 1}'});
+      }
+      return ImportResult(builder);
+    }
+
+    final shelf = await shelfWith([
+      text('de', 'de', ['Im', 'Anfang']),
+      text('gr', 'grc', ['ἐν', 'ἀρχῇ']),
+    ]);
+    await show(tester, shelf, const Size(420, 1400));
+    await open(tester, ExportPage(shelf.packs.first));
+    await tap(tester, 'Side by side');
+    await tap(tester, 'Word by word');
+    expect(find.byType(FilterChip), findsNothing);
+    await tap(tester, 'Title of gr');
+    expect(find.byType(FilterChip), findsNWidgets(OriginalLine.values.length));
+    await tap(tester, 'Grammar');
+    expect(tester.widgetList<FilterChip>(find.byType(FilterChip)).map((c) => c.selected), [
+      true,
+      true,
+      false,
+      true,
+    ]);
+    // The original itself has no use for them.
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await open(tester, ExportPage(shelf.packs.last));
+    await tap(tester, 'Side by side');
+    await tap(tester, 'Word by word');
+    await tap(tester, 'Title of de');
+    expect(find.byType(FilterChip), findsNothing);
+  });
+
   testWidgets('a text is saved with its translation', (tester) async {
     final folder = Directory.systemTemp.createTempSync('folio');
     addTearDown(() => folder.deleteSync(recursive: true));

@@ -1,13 +1,15 @@
 import 'aligned.dart';
 import 'links.dart';
 import 'marks_layer.dart';
+import 'morphology.dart';
+import 'numbering.dart';
 import 'pack.dart';
 import 'transliterate.dart';
 
 /// One column of an interlinear text: a word of the source, or a few that are
 /// rendered together, with everything that stands below it.
 class InterlinearUnit {
-  InterlinearUnit._(this.from, this.to, this.words, this.sure);
+  InterlinearUnit._(this.from, this.to, this.words, this.again, this.sure);
 
   /// Tokens of the source; [to] is exclusive.
   final int from, to;
@@ -15,6 +17,10 @@ class InterlinearUnit {
   /// Tokens of the translation that render it, in their order. Empty if the
   /// translation leaves it out.
   final List<int> words;
+
+  /// Tokens of the translation that render it, too, but stand below an earlier
+  /// column already. Empty where [words] is not.
+  final List<int> again;
 
   /// False if a program linked them and was in doubt.
   final bool sure;
@@ -31,31 +37,10 @@ class InterlinearUnit {
   /// rule sees the vowel signs or accents that were added. When [caseEndings]
   /// is false for Arabic, final case and mood vowels are left out.
   String? transliteration(Pack source, {bool marks = false, bool caseEndings = true}) {
-    final given = _join(source, 'translit', '');
-    if (given != null) return given;
-    final after = source.layer('after')!;
-    final out = StringBuffer();
-    for (var t = from; t < to; t++) {
-      out
-        ..write(shownWord(source, t, marks: marks, caseEndings: caseEndings))
-        ..write(after.value(t).isEmpty || t + 1 == to ? '' : ' ');
-    }
-    return transliterate(out.toString(), source.info.language, caseEndings: caseEndings);
+    return _transliteration(source, from, to, marks: marks, caseEndings: caseEndings);
   }
 
-  String? _join(Pack source, String name, String within) {
-    final layer = source.layer(name);
-    if (layer == null) return null;
-    final after = source.layer('after')!;
-    final out = StringBuffer();
-    for (var t = from; t < to; t++) {
-      final value = layer.value(t);
-      if (value.isEmpty) continue;
-      if (out.isNotEmpty) out.write(after.value(t - 1).isEmpty ? within : ' ');
-      out.write(value);
-    }
-    return out.isEmpty ? null : out.toString();
-  }
+  String? _join(Pack source, String name, String within) => _joined(source, from, to, name, within);
 
   /// The words of [translation], with `…` where others stand between them.
   /// [caseEndings] is as for [transliteration].
@@ -72,6 +57,148 @@ class InterlinearUnit {
     return out.toString();
   }
 }
+
+/// What [name] says of tokens [from] to [to], with [within] between the parts
+/// of a written word.
+String? _joined(Pack source, int from, int to, String name, String within) {
+  final layer = source.layer(name);
+  if (layer == null) return null;
+  final after = source.layer('after')!;
+  final out = StringBuffer();
+  for (var t = from; t < to; t++) {
+    final value = layer.value(t);
+    if (value.isEmpty) continue;
+    if (out.isNotEmpty) out.write(after.value(t - 1).isEmpty ? within : ' ');
+    out.write(value);
+  }
+  return out.isEmpty ? null : out.toString();
+}
+
+String? _transliteration(
+  Pack source,
+  int from,
+  int to, {
+  required bool marks,
+  required bool caseEndings,
+}) {
+  final given = _joined(source, from, to, 'translit', '');
+  // An edition may write the signs between verses and words, too.
+  if (given != null) return given.replaceFirst(RegExp(r'[-:]+$'), '');
+  final after = source.layer('after')!;
+  final out = StringBuffer();
+  for (var t = from; t < to; t++) {
+    out
+      ..write(shownWord(source, t, marks: marks, caseEndings: caseEndings))
+      ..write(after.value(t).isEmpty || t + 1 == to ? '' : ' ');
+  }
+  return transliterate(out.toString(), source.info.language, caseEndings: caseEndings);
+}
+
+/// Whether [text] is a translation whose words are linked to those of
+/// [original], and not the other way round. Then its interlinear text is a
+/// reverse one: in the order of the translation.
+bool rendersWordsOf(Pack text, Pack original) => switch (linkLayerBetween(original, text)) {
+  null => false,
+  // Both have the numbers. The original is the one that explains its words.
+  'strong' => original.layerNames.contains('lemma') && !text.layerNames.contains('lemma'),
+  _ => true,
+};
+
+/// What can stand below a word of a translation about the original.
+enum OriginalLine {
+  transliteration('Transliteration'),
+  lemma('Dictionary form'),
+  grammar('Grammar'),
+  strong('Strong’s number');
+
+  const OriginalLine(this.title);
+
+  final String title;
+}
+
+/// The words of [original] below those of a translation of it. Each has its
+/// number in the verse, because they stand in the order of the translation.
+class OriginalWords {
+  OriginalWords(Pack translation, int passage, this.original) {
+    var number = 0;
+    for (final p in alongside(translation, passage, original)) {
+      for (var t = original.start(p); t < original.end(p);) {
+        final to = original.writtenWord(t).$2;
+        number++;
+        for (; t < to; t++) {
+          _numbers[t] = number;
+        }
+      }
+    }
+  }
+
+  final Pack original;
+
+  /// For each token the number of its written word.
+  final _numbers = <int, int>{};
+
+  /// [tokens] that follow each other within a written word.
+  Iterable<Stretch> _parts(List<int> tokens) sync* {
+    for (var i = 0; i < tokens.length;) {
+      final from = i++;
+      while (i < tokens.length &&
+          tokens[i] == tokens[i - 1] + 1 &&
+          _numbers[tokens[i]] == _numbers[tokens[from]]) {
+        i++;
+      }
+      yield (from: tokens[from], to: tokens[i - 1] + 1);
+    }
+  }
+
+  /// The words that [unit] renders: `θεὸν⁵`. If they stand below an earlier
+  /// word of the translation, only the number.
+  String text(InterlinearUnit unit, {bool caseEndings = true}) => unit.words.isEmpty
+      ? {for (final t in unit.again) _raised(_numbers[t])}.join(' ')
+      : [
+          for (final s in _parts(unit.words))
+            [
+              for (var t = s.from; t < s.to; t++)
+                shownWord(original, t, marks: false, caseEndings: caseEndings),
+              _raised(_numbers[s.from]),
+            ].join(),
+        ].join(' ');
+
+  /// What the edition says of these words, or an empty text.
+  String line(InterlinearUnit unit, OriginalLine line, {bool caseEndings = true}) => [
+    for (final (:from, :to) in _parts(unit.words))
+      switch (line) {
+            OriginalLine.transliteration => _transliteration(
+              original,
+              from,
+              to,
+              marks: false,
+              caseEndings: caseEndings,
+            ),
+            OriginalLine.lemma => _joined(original, from, to, 'lemma', ' + '),
+            OriginalLine.grammar => [
+              for (var t = from; t < to; t++)
+                if (_code(t).isNotEmpty) shortMorphology(_code(t)),
+            ].join('/'),
+            OriginalLine.strong => _joined(original, from, to, 'strong', '/'),
+          } ??
+          '',
+  ].where((s) => s.isNotEmpty).join(line == OriginalLine.transliteration ? ' ' : ' · ');
+
+  String _code(int token) => original.layer('morph')?.value(token) ?? '';
+
+  /// The abbreviations that [OriginalLine.grammar] has for this verse, and what
+  /// they mean.
+  Map<String, String> get grammar => {
+    for (final t in _numbers.keys)
+      if (_code(t).isNotEmpty)
+        shortMorphology(_code(t)): ?explainMorphology(_code(t), original.info.language),
+  };
+}
+
+String _raised(int? number) => [
+  for (final d in '${number ?? ''}'.split(''))
+    if (d.isNotEmpty) '⁰¹²³⁴⁵⁶⁷⁸⁹'[int.parse(d)],
+].join();
 
 /// Divides [passage] of [source] into columns. With a [translation] whose
 /// words are linked to the source, words that are rendered together share one.
@@ -97,7 +224,8 @@ List<InterlinearUnit> interlinear(Pack source, int passage, [Pack? translation])
     }
     // A word that renders several words of the source stands below the first.
     final mine = words.where(shown.add).toList()..sort();
-    units.add(InterlinearUnit._(t, to, mine, !mine.any(doubtful.contains)));
+    final again = mine.isEmpty ? (words.toList()..sort()) : const <int>[];
+    units.add(InterlinearUnit._(t, to, mine, again, !mine.any(doubtful.contains)));
     t = to;
   }
   return units;

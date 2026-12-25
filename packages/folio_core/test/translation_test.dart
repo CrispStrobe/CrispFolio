@@ -126,6 +126,52 @@ void main() {
       );
     });
 
+    test('a reverse interlinear has the original below the translation', () {
+      final s = pack(
+        info('s', 'hbo'),
+        {'GEN.1.1': 'בראשית ברא אלהים והארץ'},
+        layers: {
+          0: {'lemma': 'ראשית', 'strong': 'H7225', 'morph': 'Ncfsa', 'translit': 'bᵉrēʾšîṯ'},
+          1: {'lemma': 'ברא', 'strong': 'H1254', 'morph': 'Vqp3ms', 'translit': 'bārāʾ-'},
+        },
+      );
+      final t = pack(
+        info('t', 'de'),
+        {'GEN.1.1': 'Am Anfang hat Gott geschaffen und die Erde'},
+        layers: {
+          0: {'link:s': '1'},
+          1: {'link:s': '1'},
+          2: {'link:s': '2'},
+          3: {'link:s': '3'},
+          4: {'link:s': '2'},
+        },
+      );
+      expect([rendersWordsOf(t, s), rendersWordsOf(s, t)], [true, false]);
+      final words = OriginalWords(t, 0, s), units = interlinear(t, 0, s);
+      expect(
+        [for (final u in units) (u.text(t).trim(), words.text(u))],
+        [
+          ('Am Anfang', 'בראשית¹'),
+          ('hat', 'ברא²'),
+          ('Gott', 'אלהים³'),
+          // Its word stands below another one already.
+          ('geschaffen', '²'),
+          ('und', ''),
+          ('die', ''),
+          ('Erde', ''),
+        ],
+      );
+      expect(
+        [for (final l in OriginalLine.values) words.line(units[1], l)],
+        ['bārāʾ', 'ברא', 'Vqp3ms', 'H1254'],
+      );
+      expect(words.grammar, {
+        'Ncfsa': 'noun, feminine singular absolute',
+        'Vqp3ms': 'verb, Qal perfect, 3rd person masculine singular',
+      });
+      expect(shortMorphology('Case=Nom|Number=Sing'), 'Nom.Sing');
+    });
+
     test('by word, in an edition that adds and respells words', () {
       final s = pack(info('any', 'grc'), {'JHN.1.1': 'καὶ ἐν ἀρχῆι ἦν λόγος'});
       final t = pack(
