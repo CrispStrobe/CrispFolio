@@ -603,8 +603,9 @@ class AuthorityRegistry {
     final label = (item['label'] as String? ?? '').trim();
     if (id.isEmpty || label.isEmpty) continue;
     final ext = <AuthorityScheme, String>{scheme: id};
-    if (item['gnd'] case final String g when g.trim().isNotEmpty)
+    if (item['gnd'] case final String g when g.trim().isNotEmpty) {
       ext[AuthorityScheme.gnd] = g.trim();
+    }
     if (item['wikidata'] case final String q when q.trim().isNotEmpty) {
       ext[AuthorityScheme.wikidata] = q.trim();
     }
@@ -637,8 +638,9 @@ class AuthorityRegistry {
     final title = (item['title'] as String? ?? '').trim();
     if (id.isEmpty || title.isEmpty) continue;
     final ext = <AuthorityScheme, String>{scheme: id};
-    if (item['gnd'] case final String g when g.trim().isNotEmpty)
+    if (item['gnd'] case final String g when g.trim().isNotEmpty) {
       ext[AuthorityScheme.gnd] = g.trim();
+    }
     if (item['wikidata'] case final String q when q.trim().isNotEmpty) {
       ext[AuthorityScheme.wikidata] = q.trim();
     }

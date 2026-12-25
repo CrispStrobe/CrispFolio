@@ -150,7 +150,11 @@ class ChoiceMenu<T> extends StatelessWidget {
               color: option == value ? null : Colors.transparent,
             ),
             onPressed: onChanged == null ? null : () => onChanged!(option),
-            child: Text(name),
+            // Long names go on in the next line, and are not cut off by the menu.
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 290),
+              child: Text(name),
+            ),
           ),
       ],
       builder: (context, menu, _) => Tooltip(
@@ -173,4 +177,19 @@ class ChoiceMenu<T> extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A button in the bar of a page: with its name where there is room, and only
+/// its sign on a phone.
+class BarAction extends StatelessWidget {
+  const BarAction({super.key, required this.icon, required this.label, this.onPressed});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.sizeOf(context).width < 600
+      ? IconButton(tooltip: label, icon: Icon(icon), onPressed: onPressed)
+      : TextButton.icon(onPressed: onPressed, icon: Icon(icon, size: 18), label: Text(label));
 }

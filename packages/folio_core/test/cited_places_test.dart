@@ -32,6 +32,39 @@ Pack _pack(List<String> refs, {PackInfo? info, Map<String, String> sections = co
 }
 
 void main() {
+  test('the passages that a dictionary cites, and what it says there', () async {
+    final text = PackBuilder(_info('tlg0012.tlg001.x'));
+    for (var line = 1; line < 12; line++) {
+      text
+        ..passage('1.$line')
+        ..token('a');
+    }
+    final long = '${'word ' * 40}Il. 1.2', at = long.length - 7;
+    final dictionary = PackBuilder(_info('d'))..passage('x');
+    void line(String said, List<CitedPlace> places) =>
+        dictionary.token(said, after: '\n', layers: {placesLayer: writePlaces(places)});
+    line('of gods, Il. 1.2, 1', const [
+      (start: 9, end: 16, work: 'tlg0012.tlg001', ref: '1.2'),
+      (start: 18, end: 19, work: 'tlg0012.tlg002', ref: '1.1'),
+    ]);
+    line(long, [(start: at, end: long.length, work: 'tlg0012.tlg001', ref: '1.2')]);
+    // A whole book says nothing about its lines.
+    line('Il. 1', const [(start: 0, end: 5, work: 'tlg0012.tlg001', ref: '1')]);
+    final pack = Pack.open(dictionary.build());
+    var steps = 0;
+    final cited = await dictionaryCitations(
+      pack,
+      Pack.open(text.build()),
+      pause: () => ++steps == 1 ? Future.value() : null,
+    );
+    expect(steps, greaterThan(1));
+    expect(cited.keys, [1]);
+    expect(beforeCitation(pack, cited[1]!.first), 'of gods, Il. 1.2');
+    final said = beforeCitation(pack, cited[1]!.last);
+    expect(said, allOf(startsWith('… word '), endsWith('word Il. 1.2')));
+    expect(said.length, lessThan(125));
+  });
+
   test('places are written shortly and read again', () {
     const places = [
       (start: 3, end: 12, work: 'tlg0012.tlg001', ref: '24.80'),
