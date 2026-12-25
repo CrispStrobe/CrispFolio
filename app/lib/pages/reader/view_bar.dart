@@ -189,9 +189,11 @@ class _ViewBar extends StatelessWidget {
     // the last one shows only its symbol, the first two shorten their names.
     final width = MediaQuery.sizeOf(context).width;
     final narrow = width < 600;
-    final share = narrow ? (width - 24 - 16 - 64) / 2 : double.infinity;
+    final share = narrow ? (width - 32 - (hasDisplayOptions ? 72 : 0)) / 2 : double.infinity;
 
     return Container(
+      width: double.infinity,
+      alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: theme.dividerTheme.color!)),
