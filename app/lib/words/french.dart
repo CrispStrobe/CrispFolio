@@ -496,6 +496,17 @@ const french = {
   'No differences found between these two texts.':
       'Aucune différence trouvée entre ces deux textes.',
   'Open witness': 'Ouvrir le témoin',
+  'Check text': 'Vérifier le texte',
+  'Orthography checks': 'Contrôles orthographiques',
+  'Diplomatic text': 'Texte diplomatique',
+  'Abbreviation marks': 'Signes d’abréviation',
+  'Long s': 'S long',
+  'Ligatures': 'Ligatures',
+  'Mixed scripts': 'Écritures mêlées',
+  'Broken hyphens': 'Traits d’union cassés',
+  'Vocalic V': 'V vocalique',
+  'No mechanical orthography issues found.': 'Aucun problème orthographique mécanique trouvé.',
+  'No recurring spelling variants found.': 'Aucune variante orthographique récurrente trouvée.',
 
   // A word
   'Hide the sentence': 'Masquer la phrase',

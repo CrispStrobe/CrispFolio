@@ -581,6 +581,11 @@ class _ReaderState extends State<_Reader> {
                       ),
                     )
                   : null,
+              onScreen: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => ScreenPage(pack: _pack, onJump: _jump),
+                ),
+              ),
             ),
             body: () {
               final scanOpen = _folios.isNotEmpty && (_showScan ?? _wide);

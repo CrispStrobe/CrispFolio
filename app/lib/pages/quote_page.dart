@@ -45,12 +45,16 @@ class _QuotePageState extends State<QuotePage> {
         else ...[
           Typed(
             _field,
+            languages: [
+              for (final p in shelf.packs)
+                if (isText(p)) p.language,
+            ],
             (direction) => TextField(
               controller: _field,
               textDirection: direction,
               minLines: 3,
               maxLines: 8,
-              style: readingStyle(context, 'grc', 19),
+              style: readingStyle(context, 'grc', 19, typed: true),
               decoration: InputDecoration(labelText: tr('Quotation'), alignLabelWithHint: true),
             ),
           ),
@@ -59,6 +63,7 @@ class _QuotePageState extends State<QuotePage> {
             alignment: Alignment.centerLeft,
             child: FilledButton(
               onPressed: () {
+                ArabicTyping.finish(_field);
                 if (_field.text.trim().isEmpty) return;
                 final result = runCommand(shelf, 'quote', {'quote': _field.text});
                 setState(() {

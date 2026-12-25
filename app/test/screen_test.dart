@@ -1,0 +1,132 @@
+import 'dart:io';
+
+import 'package:crispfolio/pages/export_page.dart';
+import 'package:crispfolio/pages/screen_page.dart';
+import 'package:crispfolio/pages/search_page.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+Pack _latinDoc(String id, String title, List<(String ref, List<String> words)> passages) {
+  final b = PackBuilder(
+    PackInfo(
+      id: id,
+      title: title,
+      language: 'la',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'test',
+      source: 'test',
+      references: 'plain',
+    ),
+  );
+  for (final (ref, words) in passages) {
+    b.passage(ref);
+    for (var i = 0; i < words.length; i++) {
+      b.token(words[i], after: i + 1 == words.length ? '.' : ' ');
+    }
+  }
+  return Pack.open(b.build());
+}
+
+void main() {
+  testWidgets('ScreenPage inspects orthography issues, switches layers, and lists variants', (
+    tester,
+  ) async {
+    final diplomatic = _latinDoc('ms-qa', 'Codex QA', const [
+      ('f1r.1', ['ſcientia', 'quæſtio', 'ꝑfectio', 'caelum', 'coelum']),
+      ('f1r.2', ['caelum', 'coelum', 'est']),
+    ]);
+    final expanded = expandDiplomatic(
+      diplomatic,
+      abbreviations: [AbbreviationRule(pattern: 'ꝑ', expansion: 'per', note: 'barred p')],
+    );
+    final shelf = await shelfWith([]);
+    await shelf.add(expanded.bytes);
+
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Codex QA'));
+    await tester.pumpAndSettle();
+
+    // Open ScreenPage from ReaderBar.
+    await tester.tap(find.byTooltip('Check text'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ScreenPage), findsOneWidget);
+    expect(find.text('ſcientia'), findsOneWidget);
+    expect(find.text('quæſtio'), findsAtLeastNWidgets(1));
+    expect(find.text('ꝑfectio'), findsOneWidget);
+
+    // Filter to Abbreviation marks only.
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Abbreviation marks (1)'));
+    await tester.pumpAndSettle();
+    expect(find.text('ꝑfectio'), findsOneWidget);
+    expect(find.text('ſcientia'), findsNothing);
+
+    // Switch to Edition text layer — all mechanical issues are resolved.
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Edition text'));
+    await tester.pumpAndSettle();
+    expect(find.text('No mechanical orthography issues found.'), findsOneWidget);
+
+    // Spelling variants tab shows caelum (2) and coelum (2), tapping opens SearchPage.
+    await tester.tap(find.text('Spelling variants (1)'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ActionChip, 'caelum (2)'), findsOneWidget);
+    expect(find.widgetWithText(ActionChip, 'coelum (2)'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(ActionChip, 'coelum (2)'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SearchPage), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('ExportPage shows Edition text toggle only for packs with an edition layer', (
+    tester,
+  ) async {
+    final diplomatic = _latinDoc('ms-ed', 'Codex Ed', const [
+      ('1', ['ſcientia']),
+    ]);
+    final expanded = expandDiplomatic(diplomatic);
+    final shelf = await shelfWith([greek()]);
+    await shelf.add(expanded.bytes);
+
+    await show(tester, shelf, desktop);
+    final nav = tester.state<NavigatorState>(find.byType(Navigator));
+
+    nav.push(MaterialPageRoute<void>(builder: (_) => ExportPage(shelf.packs[1])));
+    await tester.pumpAndSettle();
+    expect(find.text('Edition text'), findsOneWidget);
+
+    nav.pop();
+    await tester.pumpAndSettle();
+
+    nav.push(MaterialPageRoute<void>(builder: (_) => ExportPage(shelf.packs[0])));
+    await tester.pumpAndSettle();
+    expect(find.text('Edition text'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('QuotePage converts Latin-typed Arabic before checking quotation', (tester) async {
+    final list = File('../packages/folio_tools/lib/arabic_words.xz').readAsBytesSync();
+    final reader = LatinToArabic.read(list);
+    final arabic = importPlain('ذهب الولد إلى المدرسة', info('ar-q', 'ar', 'plain'));
+    final shelf = await shelfWith([arabic], arabicReader: () async => reader);
+
+    await show(tester, shelf, phone);
+    await tester.tap(find.text('Quotations'));
+    await tester.pumpAndSettle();
+    await tester.showKeyboard(find.byType(TextField));
+    tester.testTextInput.updateEditingValue(
+      const TextEditingValue(text: 'kitab', selection: TextSelection.collapsed(offset: 5)),
+    );
+    await tester.pump();
+    expect(find.widgetWithText(ActionChip, 'كتاب'), findsOneWidget);
+
+    await tester.tap(find.text('Check the quotation'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, 'كتاب');
+    expect(tester.takeException(), isNull);
+  });
+}

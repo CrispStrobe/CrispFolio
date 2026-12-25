@@ -37,9 +37,28 @@ class _ExportPageState extends State<ExportPage> {
   late bool _sentences = _shelf.bySentence;
   late bool _points = _shelf.showPoints;
   late bool _caseEndings = _shelf.showCaseEndings;
+  late bool _edition = _shelf.showEdition;
+  bool _hasEdition = false;
+  bool _checkedEdition = false;
   String? _error;
   bool _working = false;
   final _button = GlobalKey();
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_checkedEdition) return;
+    _checkedEdition = true;
+    if (widget.info.notes.any((n) => n.startsWith('Edition layer expanded'))) {
+      _hasEdition = true;
+    } else {
+      _shelf.openTransient(widget.info.id).then((pack) {
+        if (mounted && pack.layerNames.contains(editionLayer)) {
+          setState(() => _hasEdition = true);
+        }
+      }, onError: (_) {});
+    }
+  }
 
   /// The Word document the text comes from, if its layout is to stay.
   (String, Uint8List)? _original;
@@ -92,6 +111,7 @@ class _ExportPageState extends State<ExportPage> {
             sentences: _sentences,
             marks: _points && hasAddedMarks(pack.info),
             caseEndings: _caseEndings,
+            edition: _edition && pack.layerNames.contains(editionLayer),
           );
       final left = into == null ? 0 : into.missing.length + into.changed.length;
       if (!mounted) return;
@@ -199,6 +219,13 @@ class _ExportPageState extends State<ExportPage> {
           value: _points,
           title: Text(tr('Added points and accents')),
           onChanged: (v) => setState(() => _points = v),
+        ),
+      if (_hasEdition && !_keepsLayout)
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: _edition,
+          title: Text(tr('Edition text')),
+          onChanged: (v) => setState(() => _edition = v),
         ),
       if (hasCaseEndings(widget.info.language) && !_keepsLayout)
         SwitchListTile(

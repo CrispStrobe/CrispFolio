@@ -4,6 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Orthography QA screen, edition-layer export, and QuotePage Arabic typing**: added `ScreenPage`
+  (`app/lib/pages/screen_page.dart`) reachable from `ReaderBar` (`Check text`) to run `screenPack`
+  and `spellingCandidates` (`FH-3a`) offline in the Flutter app with Diplomatic/Edition layer
+  switching, per-category filters, jump-to-passage, and variant search; added `edition` layer
+  support with provenance credits to `exportText`, `folio export --edition=yes`, and `ExportPage`;
+  enabled Latin-to-Arabic typing on `QuotePage` when Arabic texts are installed; added German and
+  French translations and tests in `tools_test.dart` and `screen_test.dart`.
+- **Audit fixes after merging recent branches**: fixed `CitationMatcher._places` `FormatException`
+  when a Latin `PL` edition specifies a column range (`ref.split('.').last`), fixed `RangeError` in
+  `ArabicTyping` when clearing or shortening text past the active word start, made Arabic font and
+  wordlist loading retryable after transient errors in `ArabicLetters` and `Shelf`, and preserved
+  Arabic case endings when Poetry Kitab (`Metre`) is scanning a vocalised verse.
 - **Arabic in Latin letters, vowel signs and metre**: search fields and the dictionary turn
   `mar7aba` into مرحبا and offer other spellings; the reader can show Arabic in Tashkeel Kitab
   (vowel signs by the rules of the font) or Poetry Kitab (metre of vocalised verses). See

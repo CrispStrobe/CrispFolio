@@ -496,6 +496,7 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
     ..addOption('view', allowed: ExportLayout.values.map((l) => l.name), defaultsTo: 'columns')
     ..addOption('by', allowed: const ['passages', 'sentences'])
     ..addOption('marks', allowed: const ['yes', 'no'], defaultsTo: 'no')
+    ..addOption('edition', allowed: const ['yes', 'no'], defaultsTo: 'no')
     ..addOption(
       'case-endings',
       aliases: const ['case_endings'],
@@ -514,6 +515,10 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
   if (marks && !hasAddedMarks(pack.info)) {
     throw UserError('No marks were added to this text. Try: folio add-marks ${pack.info.id}');
   }
+  final edition = parsed.option('edition') == 'yes';
+  if (edition && !pack.layerNames.contains(editionLayer)) {
+    throw UserError('No edition layer in this text. Try: folio expand ${pack.info.id}');
+  }
   // The name of the file may say the format.
   final ending = out?.split('.').last.toLowerCase();
   final format =
@@ -530,6 +535,7 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
     layout: layout,
     marks: marks,
     caseEndings: parsed.option('case-endings') == 'yes',
+    edition: edition,
     sentences: switch (parsed.option('by')) {
       null => layout == ExportLayout.lines,
       final by => by == 'sentences',

@@ -28,6 +28,7 @@ import '../words/words.dart';
 import 'citations_page.dart';
 import 'collation_page.dart';
 import 'reader/controller.dart';
+import 'screen_page.dart';
 import 'search_page.dart';
 import 'statistics_page.dart';
 import 'translate_page.dart';

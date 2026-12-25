@@ -21,6 +21,7 @@ class ReaderBar extends StatefulWidget {
     required this.onAids,
     this.onCitations,
     this.onCollate,
+    this.onScreen,
   });
 
   final Pack pack;
@@ -29,7 +30,7 @@ class ReaderBar extends StatefulWidget {
   /// Whether a machine translation is on the page.
   final bool machine;
   final VoidCallback onGoTo, onWarn, onStatistics;
-  final VoidCallback? onCitations, onCollate;
+  final VoidCallback? onCitations, onCollate, onScreen;
   final void Function(int passage) onJump;
 
   /// Null if the aids for the text are on the page already.
@@ -147,6 +148,8 @@ class _ReaderBarState extends State<ReaderBar> {
                     PopupMenuItem(value: citations, child: Text(tr('Citations'))),
                   if (widget.onCollate case final collate?)
                     PopupMenuItem(value: collate, child: Text(tr('Collate'))),
+                  if (widget.onScreen case final screen?)
+                    PopupMenuItem(value: screen, child: Text(tr('Check text'))),
                   if (widget.onAids case final aids?)
                     PopupMenuItem(value: aids, child: Text(tr('Dictionaries and other aids'))),
                   PopupMenuItem(
@@ -210,6 +213,12 @@ class _ReaderBarState extends State<ReaderBar> {
               TextButton(onPressed: citations, child: Text(tr('Citations'))),
             if (widget.onCollate case final collate?)
               TextButton(onPressed: collate, child: Text(tr('Collate'))),
+            if (widget.onScreen case final screen?)
+              IconButton(
+                tooltip: tr('Check text'),
+                icon: const Icon(Icons.fact_check_outlined, size: 18),
+                onPressed: screen,
+              ),
             if (widget.onAids case final aids?)
               TextButton(onPressed: aids, child: Text(tr('Aids'))),
             if (width >= 1000)

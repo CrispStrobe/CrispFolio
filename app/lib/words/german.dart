@@ -495,6 +495,17 @@ const german = {
   'No differences found between these two texts.':
       'Zwischen diesen beiden Texten wurden keine Abweichungen gefunden.',
   'Open witness': 'Textzeugen öffnen',
+  'Check text': 'Text prüfen',
+  'Orthography checks': 'Schreibprüfungen',
+  'Diplomatic text': 'Diplomatischer Text',
+  'Abbreviation marks': 'Kürzungszeichen',
+  'Long s': 'Langes s',
+  'Ligatures': 'Ligaturen',
+  'Mixed scripts': 'Gemischte Schriften',
+  'Broken hyphens': 'Gebrochene Bindestriche',
+  'Vocalic V': 'Vokalisches V',
+  'No mechanical orthography issues found.': 'Keine mechanischen Schreibfehler gefunden.',
+  'No recurring spelling variants found.': 'Keine wiederkehrenden Schreibvarianten gefunden.',
 
   // A word
   'Hide the sentence': 'Satz ausblenden',

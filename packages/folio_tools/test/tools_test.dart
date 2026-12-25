@@ -1553,6 +1553,55 @@ void main() {
     expect((strict['counts'] as Json)['spelling'], isNull);
     expect(strict['total_flags'], 3);
   });
+
+  test('exportText and folio export support the edition layer with provenance', () async {
+    final diplomaticBytes =
+        (PackBuilder(info('ms-ed', 'la', 'plain'))
+              ..passage('f1r.1')
+              ..token('ſcientia', after: ' ')
+              ..token('quæſtio', after: ' ')
+              ..token('ꝑfectio', after: '.'))
+            .build();
+    final diplomatic = Pack.open(diplomaticBytes);
+    final expanded = expandDiplomatic(
+      diplomatic,
+      abbreviations: [AbbreviationRule(pattern: 'ꝑ', expansion: 'per', note: 'barred p')],
+    );
+    final pack = expanded.pack;
+
+    final plainDip = utf8.decode(exportText(pack, 'text'));
+    expect(plainDip, contains('ſcientia quæſtio ꝑfectio.'));
+    expect(plainDip, isNot(contains('Edition layer expanded')));
+
+    final plainEd = utf8.decode(exportText(pack, 'text', edition: true));
+    expect(plainEd, contains('scientia quaestio perfectio.'));
+    expect(plainEd, contains('Edition layer expanded'));
+
+    final teiEd = utf8.decode(exportText(pack, 'tei', edition: true));
+    expect(teiEd, contains('scientia quaestio perfectio.'));
+
+    final temp = Directory.systemTemp.createTempSync('folio_export_edition_');
+    addTearDown(() => temp.deleteSync(recursive: true));
+    final folder = FolderLibrary(temp)
+      ..save('ms-ed', expanded.bytes)
+      ..save('ms-plain', diplomaticBytes);
+    final outPath = '${temp.path}/ed.txt';
+    expect(
+      await runCli(['export', 'ms-ed', '--edition=yes', '--out=$outPath'], library: folder),
+      0,
+    );
+    expect(File(outPath).readAsStringSync(), contains('scientia quaestio perfectio.'));
+    // Rejects --edition=yes when pack has no edition layer.
+    expect(
+      await runCli([
+        'export',
+        'ms-plain',
+        '--edition=yes',
+        '--out=${temp.path}/fail.txt',
+      ], library: folder),
+      isNonZero,
+    );
+  });
 }
 
 /// Has a model that says the words backwards.

@@ -67,6 +67,7 @@ Uint8List exportText(
   bool sentences = false,
   bool marks = false,
   bool caseEndings = true,
+  bool edition = false,
 }) {
   final document = const {'docx', 'html', 'markdown', 'text'}.contains(format);
   final byWord = document && layout == ExportLayout.words;
@@ -74,11 +75,18 @@ Uint8List exportText(
   // TEI says where a passage is, not where a sentence is.
   final divided = sentences && one != null && format != 'tei';
   final linkedOne = one != null && linked(pack, one) ? one : null;
+  final useEdition = edition && pack.layerNames.contains(editionLayer);
 
   List<List<String>> wordsIn(List<InterlinearUnit> units) => [
     for (final u in units)
       [
-        marks || (!caseEndings && hasCaseEndings(pack.info.language))
+        useEdition
+            ? [
+                for (var t = u.from; t < u.to; t++)
+                  '${_exportWord(pack, t, marks: marks, caseEndings: caseEndings, edition: true)}'
+                      '${pack.layer('after')!.value(t)}',
+              ].join().trim()
+            : marks || (!caseEndings && hasCaseEndings(pack.info.language))
             ? markedText(pack, u.from, u.to, marks: marks, caseEndings: caseEndings).trim()
             : u.text(pack).trim(),
         u.transliteration(pack, marks: marks, caseEndings: caseEndings) ?? '',
@@ -126,7 +134,7 @@ Uint8List exportText(
           head: head,
           pieces: s == null
               ? const []
-              : _pieces(pack, p, s, marks: marks, caseEndings: caseEndings),
+              : _pieces(pack, p, s, marks: marks, caseEndings: caseEndings, edition: useEdition),
           others: [
             [for (final o in l.other) stretchText(one, o, caseEndings: caseEndings)].join(' '),
           ],
@@ -143,6 +151,7 @@ Uint8List exportText(
           (from: pack.start(p), to: pack.end(p)),
           marks: marks,
           caseEndings: caseEndings,
+          edition: useEdition,
         ),
         others: [
           for (final other in beside)
@@ -163,7 +172,7 @@ Uint8List exportText(
       if (pack.end(p) > pack.start(p) || pack.lead(p).trim().isNotEmpty) ...rowsOf(p),
   ];
   final texts = [pack, ...beside];
-  final credits = _credits(texts, marks: marks);
+  final credits = _credits(texts, marks: marks, edition: useEdition);
   if (format == 'tei' && pack.info.references == 'lexicon') {
     return utf8.encode(_lex0(pack, passages ?? Iterable<int>.generate(pack.passageCount)));
   }
@@ -192,6 +201,22 @@ String _title(Pack pack, int passage) => [
     if (a.type == 'head' && a.end == a.start) a.data['text'] ?? '',
 ].join(' ');
 
+String _exportWord(
+  Pack pack,
+  int token, {
+  required bool marks,
+  required bool caseEndings,
+  required bool edition,
+}) {
+  if (edition) {
+    final ed = pack.layer(editionLayer)?.value(token);
+    if (ed != null && ed.isNotEmpty) {
+      return !caseEndings && hasCaseEndings(pack.info.language) ? withoutArabicCaseEndings(ed) : ed;
+    }
+  }
+  return shownWord(pack, token, marks: marks, caseEndings: caseEndings);
+}
+
 /// The words of [part] of a passage, divided at its notes.
 List<_Piece> _pieces(
   Pack pack,
@@ -199,6 +224,7 @@ List<_Piece> _pieces(
   Stretch part, {
   required bool marks,
   required bool caseEndings,
+  required bool edition,
 }) {
   final start = pack.start(passage), end = pack.end(passage);
   final notes = [
@@ -211,7 +237,7 @@ List<_Piece> _pieces(
     part.from == start ? pack.lead(passage) : leadBefore(pack, part.from),
   );
   for (var t = part.from; t < part.to; t++) {
-    buffer.write(shownWord(pack, t, marks: marks, caseEndings: caseEndings));
+    buffer.write(_exportWord(pack, t, marks: marks, caseEndings: caseEndings, edition: edition));
     final here = [
       for (final n in notes)
         if ((n.end > n.start ? n.end : n.start.clamp(start + 1, end)) == t + 1) n.data['text']!,
@@ -237,8 +263,9 @@ List<_Piece> _pieces(
 String _text(_Row r) => r.pieces.map((p) => p.text).join().trim();
 
 /// Titles, editions, licences and credits.
-/// With [marks], also who added the marks of the first text.
-List<String> _credits(List<Pack> texts, {bool marks = false}) => [
+/// With [marks], also who added the marks of the first text. With [edition],
+/// also how the edition layer was derived.
+List<String> _credits(List<Pack> texts, {bool marks = false, bool edition = false}) => [
   for (final (i, t) in texts.indexed) ...[
     [
       '${t.info.title}${t.info.author == null ? '' : ', ${t.info.author}'}',
@@ -246,7 +273,12 @@ List<String> _credits(List<Pack> texts, {bool marks = false}) => [
       t.info.attribution,
       if (t.info.licence.id != 'LicenseRef-Unknown') 'Licence: ${t.info.licence.name}',
     ].join('. '),
-    if (i > 0) ...t.info.notes else if (marks) ...marksNotes(t.info),
+    if (i > 0)
+      ...t.info.notes
+    else ...[
+      if (marks) ...marksNotes(t.info),
+      if (edition) ...t.info.notes.where((n) => n.startsWith('Edition layer expanded')),
+    ],
   ],
 ];
 
