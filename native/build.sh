@@ -59,6 +59,35 @@ both() {
 mkdir -p "$work"
 asr=$(source_of CrispASR v0.8.61 "${CRISPASR_SOURCE:-}")
 embed=$(source_of CrispEmbed v0.17.21 "${CRISPEMBED_SOURCE:-}")
+# The App Store takes libraries only as frameworks, not as single files.
+framework() { # engine, SDK, folder of the library
+  name=folio_$1
+  bundle=$3/$name.framework
+  case $2 in iphoneos) system=iPhoneOS ;; *) system=iPhoneSimulator ;; esac
+  rm -rf "$bundle"
+  mkdir -p "$bundle"
+  mv "$3/lib$name.dylib" "$bundle/$name"
+  cat > "$bundle/Info.plist" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleExecutable</key><string>$name</string>
+  <key>CFBundleIdentifier</key><string>folio.engine.$1</string>
+  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+  <key>CFBundleName</key><string>$name</string>
+  <key>CFBundlePackageType</key><string>FMWK</string>
+  <key>CFBundleShortVersionString</key><string>1.0</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleSupportedPlatforms</key><array><string>$system</string></array>
+  <key>MinimumOSVersion</key><string>$ios</string>
+</dict>
+</plist>
+EOF
+}
+ios=15.0
+
 case $platform in
   linux) both linux "$app/linux/engines" ;;
   macos)
@@ -77,7 +106,8 @@ case $platform in
         -DCMAKE_SYSTEM_NAME=iOS \
         -DCMAKE_OSX_SYSROOT="$sdk" \
         -DCMAKE_OSX_ARCHITECTURES=arm64 \
-        -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0
+        -DCMAKE_OSX_DEPLOYMENT_TARGET=$ios
+      framework crispembed "$sdk" "$app/ios/engines/$sdk"
     done
     ;;
   windows)

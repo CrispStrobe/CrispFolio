@@ -12,7 +12,7 @@ void main() {
     );
     expect(
       nativeLibraryPath('crispembed', operatingSystem: 'ios', executableDir: '/Bundle/Runner.app'),
-      '/Bundle/Runner.app/Frameworks/libfolio_crispembed.dylib',
+      '/Bundle/Runner.app/Frameworks/folio_crispembed.framework/folio_crispembed',
     );
     expect(
       nativeLibraryPath('crispembed', operatingSystem: 'linux', executableDir: '/opt/folio'),

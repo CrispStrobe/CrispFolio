@@ -14,6 +14,9 @@ Completed plan items and lanes, newest first.
   packs with per-line coordinates, confidence, doubt annotations, and model provenance. Verified
   with unit/resume/IIIF tests and a live FFI run against `libfolio_crispembed.so` +
   `kraken-blla-base` F16 + `kraken-ppocrv6-small` F16.
+- **Native engines on iOS come as frameworks**: the App Store refuses apps with single `.dylib`
+  files. `native/build.sh ios` makes a `.framework`, which Xcode embeds and signs. Not yet tried on
+  a Mac.
 - **Translation evaluation harness (`evaluate_translation.dart`)**: added pure-Dart
   `compareTranslations`, `chrfScore` (chrF-4), and `wordF1Score` in
   `packages/folio_tools/lib/src/evaluate_translation.dart` evaluating translation packs against a

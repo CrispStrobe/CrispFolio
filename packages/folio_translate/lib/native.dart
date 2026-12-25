@@ -23,7 +23,7 @@ String? nativeLibraryPath(
   required String executableDir,
 }) => switch (operatingSystem) {
   'android' => 'libfolio_$engine.so',
-  'ios' => '$executableDir/Frameworks/libfolio_$engine.dylib',
+  'ios' => '$executableDir/Frameworks/folio_$engine.framework/folio_$engine',
   'linux' => '$executableDir/lib/libfolio_$engine.so',
   'macos' => '$executableDir/../Frameworks/libfolio_$engine.dylib',
   'windows' => '$executableDir\\folio_$engine.dll',
