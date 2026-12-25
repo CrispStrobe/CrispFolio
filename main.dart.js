@@ -93034,7 +93034,7 @@ A.j_.prototype={
 ME(){var s,r,q,p=this,o=new A.bO(new A.aD($.aE,t.hf),t.Qr)
 p.c=o
 s=o
-try{r=new v.G.Worker("worker.js?v=ded3707")
+try{r=new v.G.Worker("worker.js?v=01fadc0")
 r.onmessage=A.hl(new A.aBW(p,r,s))
 r.onerror=A.hl(new A.aBX(p,s,r))
 p.b=r}catch(q){p.d=!0
@@ -95545,7 +95545,7 @@ A.bRa.prototype={
 $1(a){return B.a1C},
 $S:885}
 A.DM.prototype={
-L(a){var s,r,q=null,p=A.L(a).ok,o=new A.axa(p),n=new A.i($.h).p("About CrispFolio",B.e),m=t.p,l=A.c9(A.a([new A.w9(A.bXo(q,q,new A.LD("assets/icon.png",q,q),!1),q,56,56,q,!0,q),B.bhE,A.cH(A.b3(A.a([A.G("CrispFolio",q,q,q,q,p.r,q,q),A.G("Version 0.2.0+2 (gh ded3707)",q,q,q,q,p.Q,q,q),A.G(new A.i($.h).p("Read, search and compare classical texts",B.e),q,q,q,q,q,q,q)],m),B.ah,B.k,B.p),1)],m),B.D,B.k,B.p,0,q),k=new A.i($.h).p("Impressum",B.e),j=o.$1("Anbieter / Provider"),i=o.$1("Christian Str\xf6bele\nNikolausstr. 5\n70190 Stuttgart\nDeutschland / Germany"),h=o.$1("Kontakt / Contact"),g=new A.i($.h).p("Impressum on the web",B.e),f=new A.i($.h).p("Privacy",B.e),e=o.$1(new A.i($.h).p(u.nF,B.e)),d=new A.i($.h).p("Privacy policy",B.e),c=new A.i($.h).p("Licence",B.e)
+L(a){var s,r,q=null,p=A.L(a).ok,o=new A.axa(p),n=new A.i($.h).p("About CrispFolio",B.e),m=t.p,l=A.c9(A.a([new A.w9(A.bXo(q,q,new A.LD("assets/icon.png",q,q),!1),q,56,56,q,!0,q),B.bhE,A.cH(A.b3(A.a([A.G("CrispFolio",q,q,q,q,p.r,q,q),A.G("Version 0.2.0+2 (gh 01fadc0)",q,q,q,q,p.Q,q,q),A.G(new A.i($.h).p("Read, search and compare classical texts",B.e),q,q,q,q,q,q,q)],m),B.ah,B.k,B.p),1)],m),B.D,B.k,B.p,0,q),k=new A.i($.h).p("Impressum",B.e),j=o.$1("Anbieter / Provider"),i=o.$1("Christian Str\xf6bele\nNikolausstr. 5\n70190 Stuttgart\nDeutschland / Germany"),h=o.$1("Kontakt / Contact"),g=new A.i($.h).p("Impressum on the web",B.e),f=new A.i($.h).p("Privacy",B.e),e=o.$1(new A.i($.h).p(u.nF,B.e)),d=new A.i($.h).p("Privacy policy",B.e),c=new A.i($.h).p("Licence",B.e)
 o=o.$1(new A.i($.h).p(u.mA,B.e))
 s=new A.i($.h).p("Source code",B.e)
 r=A.hB(q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,B.A,q,q,q,q,q,q,q,q)
