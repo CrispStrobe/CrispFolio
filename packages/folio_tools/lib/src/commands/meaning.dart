@@ -286,6 +286,52 @@ Future<Json> _meanings(Library library, Json a) async {
   };
 }
 
+// ParallelFinder sorts the two lists independently. Pair occurrences of each
+// key in reading order, even when the words change order between texts.
+List<Json> _parallelMatches(Pack pack, Pack other, Parallel p) {
+  final lemmas = pack.layer('lemma~') != null && other.layer('lemma~') != null;
+  (String, String) key(Pack book, int t) {
+    final lemma = lemmas ? book.layer('lemma~')!.value(t) : '';
+    final form = book.layer('word') ?? book.layer('form')!;
+    final term = lemma.isEmpty ? form.value(t) : lemma;
+    return (lemma.isEmpty ? 'form' : 'lemma', spellingKey(term, book.info.language));
+  }
+
+  final positions = <(String, String), List<int>>{};
+  for (final t in p.otherShared.reversed) {
+    (positions[key(other, t)] ??= []).add(t);
+  }
+  final matches = <Json>[];
+  for (final t in p.shared) {
+    final k = key(pack, t);
+    final u = positions[k]!.removeLast();
+    matches.add({
+      'token': t,
+      'other_token': u,
+      'word': pack.layer('text')!.value(t),
+      'other_word': other.layer('text')!.value(u),
+      'basis': k.$1,
+      'key': k.$2,
+    });
+  }
+  return matches;
+}
+
+String _showParallel(Json p) {
+  final pairs = [
+    for (final m in _list(p, 'matches'))
+      '${m['word']} ↔ ${m['other_word']} (${m['basis']} ${m['key']})',
+  ];
+  String range(String prefix) {
+    final start = p['${prefix}ref'], end = p['${prefix}end_ref'];
+    return start == end ? '$start' : '$start–$end';
+  }
+
+  return '${range('')}  ${p['text']}\n'
+      '  = ${p['in']} ${range('other_')}  ${p['other_text']}\n'
+      '    ${p['score']}: ${pairs.join(' · ')}\n';
+}
+
 Future<Json> _parallels(Library library, Json a) async {
   final pack = await library.open(a['text'] as String), limit = a['limit'] as int;
   final ref = a['ref'] as String?;
@@ -305,10 +351,14 @@ Future<Json> _parallels(Library library, Json a) async {
         {
           'ref': pack.refs[pack.passageOf(p.start)],
           'text': text(pack, p.start, p.end),
+          'end_ref': pack.refs[pack.passageOf(p.end - 1)],
           'in': other.info.id,
+          'other_source': _source(other.info),
+          'other_end_ref': other.refs[other.passageOf(p.otherEnd - 1)],
           'other_ref': other.refs[other.passageOf(p.otherStart)],
           'other_text': text(other, p.otherStart, p.otherEnd),
           'shared': [for (final t in p.shared) pack.layer('text')!.value(t)],
+          'matches': _parallelMatches(pack, other, p),
           'score': p.score.round(),
         },
     ],

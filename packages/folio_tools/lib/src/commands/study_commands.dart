@@ -206,7 +206,8 @@ final List<Command> _studyCommands = [
     'Finds unmarked quotations, borrowed phrases and parallel accounts: places that share uncommon '
         'words close together, in any form and order. Compares a passage, a chapter or a whole text '
         'with itself and the other installed texts of its language. A shared phrase may also be '
-        'chance or common usage: judge each place in its context.',
+        'chance or common usage: judge each place in its context. Matches give the folded key, '
+        'lemma or form, and zero-based token positions in each text.',
     const [
       _text,
       Param('ref', 'Only this passage or chapter; without it, the whole text'),
@@ -215,8 +216,7 @@ final List<Command> _studyCommands = [
     ],
     _parallels,
     (r) => [
-      for (final p in _list(r, 'places'))
-        '${p['ref']}  ${p['text']}\n  = ${p['in']} ${p['other_ref']}  ${p['other_text']}\n    ${p['score']}: ${(p['shared'] as List).join(' ')}\n',
+      for (final p in _list(r, 'places')) _showParallel(p),
       if (_list(r, 'places').isEmpty) 'Nothing found',
       if (r['more'] case final n?) '… and $n more',
     ].join('\n').trimRight(),

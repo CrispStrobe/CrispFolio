@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Parallel passages (DID-01)**. The command line now shows paired words and reference
+  ranges. Structured results include both source records, token positions and the spelling
+  key used for each form or lemma. Repeated keys pair in reading order. Ranking is unchanged.
+
 - **Aristotle in Greek, English and German**: added the `aristotle` collection and
   `mirror_aristotle.py`: 47 works (including Porphyry's *Isagoge*) from The Aristotle Reader's
   CC0 line corpus; English facing translations for all 47 works (Reader primaries where
