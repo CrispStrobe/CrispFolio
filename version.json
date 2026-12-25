@@ -1,1 +1,6 @@
-{"app_name":"crispfolio","version":"0.2.0","build_number":"2","package_name":"crispfolio"}
+{
+  "name": "CrispFolio",
+  "version": "0.2.0+2",
+  "gitHash": "47c9dbf",
+  "commit": "47c9dbf3bcf598b3d86b29fccc8204399323a647"
+}
