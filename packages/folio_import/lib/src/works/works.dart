@@ -29,6 +29,7 @@ import 'patrologia_latina.g.dart' deferred as patrologia_latina;
 import 'patrologia_latina_migne.g.dart' deferred as patrologia_latina_migne;
 import 'perseus_greek.g.dart' deferred as perseus_greek;
 import 'perseus_latin.g.dart' deferred as perseus_latin;
+import 'philosophy_translations.g.dart' deferred as philosophy_translations;
 import 'plato.g.dart' deferred as plato;
 import 'public_domain.g.dart' deferred as public_domain;
 import 'scta.g.dart' deferred as scta;
@@ -45,6 +46,9 @@ Future<String> rowsOf(String collection) async {
     case 'plato':
       await plato.loadLibrary();
       return plato.rows;
+    case 'philosophy-translations':
+      await philosophy_translations.loadLibrary();
+      return philosophy_translations.rows;
     case 'perseus-greek':
       await perseus_greek.loadLibrary();
       return perseus_greek.rows;

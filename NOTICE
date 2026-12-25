@@ -49,9 +49,10 @@ by Frederick Riemenschneider and Anette Frank ("Exploring Large Language Models 
 Classical Philology", ACL 2023); and the Ancient Greek alignment model by Ugarit (Tariq
 Yousef, Chiara Palladino, Farnoosh Shamsian and others, CC BY 4.0), based on XLM-RoBERTa.
 Both are changed on the device: only the first eight layers are kept, with eight bits.
-The same goes for spaCy pipelines: odyCy and greCy for Greek and LatinCy for Latin
-(MIT), and those of Explosion for German and English (MIT) and French (LGPL-LR); and to
-DictaBERT-tiny-joint by Dicta for Hebrew (CC BY 4.0, converted on the device).
+The same goes for spaCy pipelines: odyCy (MIT), LatinCy (MIT), greCy (code MIT; the treebank-trained
+models are CC BY-NC-SA 4.0 — download-only and omitted from store builds), and those of Explosion
+for German and English (MIT) and French (LGPL-LR); and to DictaBERT-tiny-joint by Dicta for Hebrew
+(CC BY 4.0, converted on the device).
 
 The app includes these fonts, unmodified, under the SIL Open Font License 1.1.
 Their licences are beside them in app/assets/fonts:

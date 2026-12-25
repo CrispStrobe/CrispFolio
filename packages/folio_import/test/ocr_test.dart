@@ -38,6 +38,22 @@ Secundus paragraphus.
     );
   });
 
+  test('Project Gutenberg headers and licence footer are kept out of the reading text', () {
+    final r = importOcr(
+      'The Project Gutenberg eBook of Test\r\n\r\n'
+      '*** START OF THE PROJECT GUTENBERG EBOOK TEST ***\r\n\r\n'
+      'First paragraph.\r\n\r\nSecond paragraph.\r\n\r\n'
+      '*** END OF THE PROJECT GUTENBERG EBOOK TEST ***\r\n\r\n'
+      'Project Gutenberg License text.',
+      info(),
+    );
+    final p = Pack.open(r.pack.build());
+    expect(
+      [for (var i = 0; i < p.passageCount; i++) p.passageText(i)],
+      ['First paragraph.', 'Second paragraph.'],
+    );
+  });
+
   test('page markers of the clement315 transcription are removed', () {
     final r = importOcr('Θεμελιώσαντες οὖν\n\$0=1 \$8=14 \$9=1\nτὴν Ἐκκλησίαν.', info());
     final p = Pack.open(r.pack.build());

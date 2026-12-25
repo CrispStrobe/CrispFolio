@@ -50,4 +50,15 @@ void main() {
     expect(found.first.count, 10);
     expect(found.first.score, greaterThan(6.6));
   });
+
+  test('a corpus counts phrases across works and scores against all tokens', () {
+    final a = packOf('en', ['the cat sat on the mat', 'the dog saw the cat']);
+    final b = packOf('en', ['the cat sat']);
+    final corpus = PhraseCorpus([a, b]);
+    expect(corpus.packCount, 2);
+    final phrases = corpus.phrases(length: 2, minCount: 2);
+    expect(phrases.first.phrase, 'the cat');
+    expect(phrases.first.count, 3);
+    expect(phrases.first.score, greaterThan(0));
+  });
 }

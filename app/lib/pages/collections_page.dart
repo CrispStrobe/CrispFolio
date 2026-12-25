@@ -167,6 +167,42 @@ class _CollectionsPageState extends State<CollectionsPage> {
       for (final (c, works) in all)
         for (final w in worksWith(works, _query)) (c, w),
     ];
+    if (widget.collection != null &&
+        _query.trim().isEmpty &&
+        found.any((item) => item.$2.group != null)) {
+      final groups = <String, List<(Collection, Work)>>{};
+      for (final item in found) {
+        groups.putIfAbsent(item.$2.group ?? '', () => []).add(item);
+      }
+      final theme = Theme.of(context).textTheme;
+      final words = FolioWords.of(context);
+      final c = widget.collection!;
+      return ListView(
+        padding: sides,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              [
+                words.plural(found.length, '1 work', '{0} works'),
+                words.message(c.about),
+                c.credit,
+              ].join(' · '),
+              style: theme.bodySmall,
+            ),
+          ),
+          for (final MapEntry(key: group, value: works) in groups.entries) ...[
+            if (group.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 16, bottom: 2),
+                child: Text(group, style: theme.titleMedium),
+              ),
+            for (final (c, w) in works)
+              OfferTile(c.entry(w), key: ValueKey(w.id), language: true, note: w.description),
+          ],
+        ],
+      );
+    }
     return ListView.builder(
       padding: sides,
       itemCount: found.length + 1,
@@ -177,6 +213,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
             c.entry(w),
             key: ValueKey(w.id),
             language: true,
+            note: w.description,
             from: widget.collection == null ? trMessage(c.title) : null,
           );
         }

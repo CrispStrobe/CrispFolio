@@ -26,7 +26,9 @@ class _PhrasesPageState extends State<PhrasesPage> {
   int? _length;
   int _minCount = 2;
   String _sort = 'score';
+  String _scope = 'text';
   String? _otherId;
+  PhraseCorpus? _allCorpus;
   String? _error;
   Future<List<PhraseCount>>? _future;
   var _started = false;
@@ -50,6 +52,29 @@ class _PhrasesPageState extends State<PhrasesPage> {
     final lengths = _length == null ? const {2, 3, 4, 5} : {_length!};
     final prefix = _find.text.trim().isEmpty ? null : fold(_find.text.trim(), _pack.info.language);
     List<PhraseCount> found;
+    if (_scope == 'all') {
+      if (_allCorpus == null) {
+        final ids = <String>{
+          _pack.info.id,
+          for (final item in shelf.items)
+            if (isText(item.info) &&
+                item.info.language.split('-').first == _pack.info.language.split('-').first)
+              item.info.id,
+        };
+        final packs = <Pack>[];
+        for (final id in ids) {
+          packs.add(await shelf.open(id));
+        }
+        _allCorpus = PhraseCorpus(packs);
+      }
+      return _allCorpus!.phrases(
+        length: _length,
+        minCount: _minCount,
+        prefix: _find.text,
+        sort: _sort,
+        limit: 300,
+      );
+    }
     if (_otherId == null) {
       found = _index.phrases(
         length: _length,
@@ -130,6 +155,20 @@ class _PhrasesPageState extends State<PhrasesPage> {
                 runSpacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
+                  DropdownMenu<String>(
+                    label: Text(tr('Phrases from')),
+                    initialSelection: _scope,
+                    requestFocusOnTap: false,
+                    dropdownMenuEntries: [
+                      DropdownMenuEntry(value: 'text', label: tr('This text')),
+                      DropdownMenuEntry(value: 'all', label: tr('All installed texts')),
+                    ],
+                    onSelected: (value) {
+                      if (value == null) return;
+                      _scope = value;
+                      _run();
+                    },
+                  ),
                   DropdownMenu<int?>(
                     label: Text(tr('Length')),
                     initialSelection: _length,
@@ -173,7 +212,7 @@ class _PhrasesPageState extends State<PhrasesPage> {
                       _run();
                     },
                   ),
-                  if (others.isNotEmpty)
+                  if (_scope == 'text' && others.isNotEmpty)
                     DropdownMenu<String?>(
                       label: Text(tr('Compare with')),
                       initialSelection: _otherId,
@@ -188,9 +227,9 @@ class _PhrasesPageState extends State<PhrasesPage> {
               ),
               const SizedBox(height: 16),
               Text(
-                _otherId == null
-                    ? tr('Recurrent phrases')
-                    : tr('More frequent here than in the other text.'),
+                _scope == 'text' && _otherId != null
+                    ? tr('More frequent here than in the other text.')
+                    : tr('Recurrent phrases'),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               if (_error != null)

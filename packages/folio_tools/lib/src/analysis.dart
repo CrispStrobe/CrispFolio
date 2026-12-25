@@ -30,10 +30,10 @@ const analysisModels = [
     title: 'greCy, most precise for classical prose and poetry; slow',
     megabytes: 168,
     language: 'grc',
-    licence: 'MIT',
+    licence: 'CC-BY-NC-SA-4.0',
     credit:
-        'greCy (grc_perseus_trf) by Jacobo Myerston, MIT, from the Perseus treebank and the '
-        'model LOGION',
+        'greCy (grc_perseus_trf) by Jacobo Myerston: code MIT, model CC BY-NC-SA 4.0, trained '
+        'on the Perseus treebank (CC BY-NC-SA 2.5) and LOGION',
     address: '$_own/grc_perseus_trf-0.0.0.zip',
     parts: 2,
   ),
@@ -42,10 +42,10 @@ const analysisModels = [
     title: 'greCy, most precise for the New Testament and Herodotus; slow',
     megabytes: 168,
     language: 'grc',
-    licence: 'MIT',
+    licence: 'CC-BY-NC-SA-4.0',
     credit:
-        'greCy (grc_proiel_trf) by Jacobo Myerston, MIT, from the PROIEL treebank and the '
-        'model LOGION',
+        'greCy (grc_proiel_trf) by Jacobo Myerston: code MIT, model CC BY-NC-SA 4.0, trained '
+        'on the PROIEL treebank (CC BY-NC-SA 3.0) and LOGION',
     address: '$_own/grc_proiel_trf-3.7.5.zip',
     parts: 2,
   ),
@@ -54,8 +54,10 @@ const analysisModels = [
     title: 'greCy, small, for the New Testament and Herodotus',
     megabytes: 66,
     language: 'grc',
-    licence: 'MIT',
-    credit: 'greCy (grc_proiel_sm) by Jacobo Myerston, MIT, from the PROIEL treebank',
+    licence: 'CC-BY-NC-SA-4.0',
+    credit:
+        'greCy (grc_proiel_sm) by Jacobo Myerston: code MIT, model CC BY-NC-SA 4.0, trained '
+        'on the PROIEL treebank (CC BY-NC-SA 3.0)',
     address: '$_own/grc_proiel_sm-0.0.0.whl',
   ),
   AnalysisModel(

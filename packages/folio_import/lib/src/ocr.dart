@@ -41,6 +41,17 @@ final _stamp = RegExp(
 /// that lines break off. The printed OCR text itself is not corrected.
 ImportResult importOcr(String source, PackInfo info) {
   final blocks = <String>[];
+  final start = RegExp(
+    r'\*\*\*\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK[^\r\n]*\*\*\*',
+    caseSensitive: false,
+  ).firstMatch(source);
+  if (start != null) {
+    final end = RegExp(
+      r'\*\*\*\s*END OF (?:THE|THIS) PROJECT GUTENBERG EBOOK[^\r\n]*\*\*\*',
+      caseSensitive: false,
+    ).firstMatch(source.substring(start.end));
+    source = source.substring(start.end, end == null ? source.length : start.end + end.start);
+  }
   final split = source
       .replaceAll('\uFEFF', '')
       .replaceAll(_stamp, '')

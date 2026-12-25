@@ -4,6 +4,16 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Philosophy translations, lexicon, corpus phrases and licence audit**: added
+  `philosophy-translations` (21 Project Gutenberg public-domain translations of Aristotle,
+  Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche,
+  plus six Schleiermacher German Plato OCR volumes from Internet Archive; 27 works, 14.8 MB,
+  HF commit `8e8c398`). Added a corpus-wide lexicon page over installed analysed texts, corpus
+  scope for the recurrent phrase index (`PhraseCorpus`), and grouped Plato collection shelves
+  with blurbs and disputed-work labels. Corrected greCy model licences to CC-BY-NC-SA 4.0
+  (code MIT; treebank-derived weights; non-store, store builds hide NC/SA model offers), and
+  documented Morpheus (MPL-2.0 via perseids-tools/ikelos; PerseusDL CC BY-SA 3.0 US) and LSJ
+  (Perseus CC BY-SA 4.0 full; STEPBible TFLSJ CC BY 4.0 subset).
 - **The Plato Reader corpus and parity features**: mirrored 36 Burnet Greek works (CC0),
   36 public-domain Loeb English translations (Perseus TEI, CC BY-SA 4.0) and Jowett's
   edition for 12 works, 84 variants at 13.1 MB, with row-level Stephanus section citations

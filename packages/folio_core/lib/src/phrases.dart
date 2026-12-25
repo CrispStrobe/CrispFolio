@@ -18,10 +18,9 @@ typedef PhraseCount = ({
 });
 
 class _Sequence {
-  _Sequence(Pack pack) : forms = [], shown = {} {
+  _Sequence(Pack pack) : forms = [], shown = {}, written = {} {
     final formLayer = pack.layer('form');
     final textLayer = pack.layer('text');
-    final written = <String, Map<String, int>>{};
     for (var t = 0; t < pack.tokenCount; t++) {
       final text = textLayer?.value(t) ?? '';
       final form = formLayer?.value(t) ?? fold(text, pack.info.language);
@@ -45,8 +44,31 @@ class _Sequence {
 
   final List<String> forms;
   final Map<String, String> shown;
+  final Map<String, Map<String, int>> written;
 
   String display(String key) => key.split(' ').map((part) => shown[part] ?? part).join(' ');
+}
+
+Map<String, int> _phraseCounts(Pack pack, int length) {
+  final counts = <String, int>{};
+  final formLayer = pack.layer('form'), textLayer = pack.layer('text');
+  // Bound each passage so phrases do not run across verses or turns.
+  for (var p = 0; p < pack.passageCount; p++) {
+    final from = pack.start(p), to = pack.end(p);
+    if (from >= to) continue;
+    final words = <String>[];
+    for (var t = from; t < to; t++) {
+      final text = textLayer?.value(t) ?? '';
+      final form = formLayer?.value(t) ?? fold(text, pack.info.language);
+      if (form.isEmpty || !RegExp(r'\p{L}', unicode: true).hasMatch(form)) continue;
+      words.add(form);
+    }
+    for (var i = 0; i + length <= words.length; i++) {
+      final key = words.sublist(i, i + length).join(' ');
+      counts.update(key, (n) => n + 1, ifAbsent: () => 1);
+    }
+  }
+  return counts;
 }
 
 /// Counts the recurrent phrases (2 to 5 words) of one text.
@@ -72,29 +94,7 @@ class PhraseStatistics {
 
   int get tokenCount => _sequence.forms.length;
 
-  Map<String, int> _countOfLength(int length) {
-    final cached = _counts[length];
-    if (cached != null) return cached;
-    final counts = <String, int>{};
-    final formLayer = pack.layer('form'), textLayer = pack.layer('text');
-    // Bound each passage so phrases do not run across verses or turns.
-    for (var p = 0; p < pack.passageCount; p++) {
-      final from = pack.start(p), to = pack.end(p);
-      if (from >= to) continue;
-      final words = <String>[];
-      for (var t = from; t < to; t++) {
-        final text = textLayer?.value(t) ?? '';
-        final form = formLayer?.value(t) ?? fold(text, pack.info.language);
-        if (form.isEmpty || !RegExp(r'\p{L}', unicode: true).hasMatch(form)) continue;
-        words.add(form);
-      }
-      for (var i = 0; i + length <= words.length; i++) {
-        final key = words.sublist(i, i + length).join(' ');
-        counts.update(key, (n) => n + 1, ifAbsent: () => 1);
-      }
-    }
-    return _counts[length] = counts;
-  }
+  Map<String, int> _countOfLength(int length) => _counts[length] ??= _phraseCounts(pack, length);
 
   List<({String key, int count, double expected, double score})> _scoredOfLength(int length) {
     final cached = _scored[length];
@@ -201,6 +201,129 @@ class PhraseStatistics {
       }
     }
     out.sort((a, b) => b.score.compareTo(a.score));
+    return out.take(limit).toList();
+  }
+}
+
+/// Counts recurrent phrases across several texts, as one corpus. Phrases are
+/// counted inside each passage and scored against all tokens of all texts.
+class PhraseCorpus {
+  PhraseCorpus(Iterable<Pack> packs, {this.lengths = const {2, 3, 4, 5}}) {
+    for (final pack in packs) {
+      this.packs.add(pack);
+      final sequence = _Sequence(pack);
+      _tokens += sequence.forms.length;
+      for (final form in sequence.forms) {
+        _unigrams.update(form, (n) => n + 1, ifAbsent: () => 1);
+      }
+      for (final MapEntry(key: form, value: counts) in sequence.written.entries) {
+        final all = _written.putIfAbsent(form, () => {});
+        for (final MapEntry(key: text, value: n) in counts.entries) {
+          all.update(text, (v) => v + n, ifAbsent: () => n);
+        }
+      }
+      for (final form in sequence.written.keys) {
+        if (!_shown.containsKey(form)) _shown[form] = sequence.shown[form] ?? form;
+      }
+    }
+    for (final MapEntry(key: form, value: counts) in _written.entries) {
+      var best = form, n = 0;
+      for (final MapEntry(key: text, value: count) in counts.entries) {
+        if (count > n) {
+          best = text;
+          n = count;
+        }
+      }
+      _shown[form] = best;
+    }
+  }
+
+  final Set<int> lengths;
+  final List<Pack> packs = [];
+  final Map<String, int> _unigrams = {};
+  final Map<String, Map<String, int>> _written = {};
+  final Map<String, String> _shown = {};
+  final Map<int, Map<String, int>> _counts = {};
+  final Map<int, List<({String key, int count, double expected, double score})>> _scored = {};
+  int _tokens = 0;
+
+  int get tokenCount => _tokens;
+  int get packCount => packs.length;
+
+  String _display(String key) => key.split(' ').map((part) => _shown[part] ?? part).join(' ');
+
+  Map<String, int> _countOfLength(int length) {
+    final cached = _counts[length];
+    if (cached != null) return cached;
+    final counts = <String, int>{};
+    for (final pack in packs) {
+      for (final MapEntry(key: key, value: n) in _phraseCounts(pack, length).entries) {
+        counts.update(key, (v) => v + n, ifAbsent: () => n);
+      }
+    }
+    return _counts[length] = counts;
+  }
+
+  List<({String key, int count, double expected, double score})> _scoredOfLength(int length) {
+    final cached = _scored[length];
+    if (cached != null) return cached;
+    final total = _tokens;
+    final out = <({String key, int count, double expected, double score})>[];
+    if (total == 0) return _scored[length] = out;
+    for (final MapEntry(key: key, value: count) in _countOfLength(length).entries) {
+      if (count < 2) continue;
+      var expected = total.toDouble();
+      for (final word in key.split(' ')) {
+        expected *= (_unigrams[word] ?? 0) / total;
+      }
+      final score = expected > 0 ? count * math.log(count / expected) / math.ln2 : 0.0;
+      out.add((key: key, count: count, expected: expected, score: score));
+    }
+    out.sort((a, b) => b.score.compareTo(a.score));
+    return _scored[length] = out;
+  }
+
+  List<PhraseCount> phrases({
+    int? length,
+    int minCount = 2,
+    String? prefix,
+    String sort = 'score',
+    int limit = 300,
+  }) {
+    final wanted = length == null ? lengths : {length};
+    final prefixKey = prefix == null || prefix.trim().isEmpty
+        ? null
+        : fold(prefix.trim(), packs.isEmpty ? 'en' : packs.first.info.language);
+    final out = <PhraseCount>[];
+    for (final n in wanted) {
+      for (final item in _scoredOfLength(n)) {
+        if (item.count < minCount) continue;
+        if (prefixKey != null && !item.key.startsWith(prefixKey)) continue;
+        out.add((
+          phrase: _display(item.key),
+          key: item.key,
+          count: item.count,
+          length: n,
+          expected: item.expected,
+          score: item.score,
+        ));
+      }
+    }
+    switch (sort) {
+      case 'frequency':
+        out.sort(
+          (a, b) => b.count == a.count ? b.score.compareTo(a.score) : b.count.compareTo(a.count),
+        );
+      case 'length':
+        out.sort(
+          (a, b) =>
+              a.length == b.length ? b.score.compareTo(a.score) : a.length.compareTo(b.length),
+        );
+      case 'alphabetical':
+        out.sort((a, b) => a.phrase.toLowerCase().compareTo(b.phrase.toLowerCase()));
+      default:
+        out.sort((a, b) => b.score.compareTo(a.score));
+    }
     return out.take(limit).toList();
   }
 }

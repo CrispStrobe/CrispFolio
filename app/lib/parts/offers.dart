@@ -54,7 +54,7 @@ String describe(PackInfo i) => [?i.author, ?i.shownEdition].join(' · ');
 
 /// A text to download, with its size and terms.
 class OfferTile extends StatelessWidget {
-  const OfferTile(this.entry, {super.key, this.language = false, this.from});
+  const OfferTile(this.entry, {super.key, this.language = false, this.from, this.note});
 
   final CatalogueEntry entry;
 
@@ -63,6 +63,9 @@ class OfferTile extends StatelessWidget {
 
   /// The collection it belongs to, among works of many.
   final String? from;
+
+  /// A short description of the work, for a curated shelf.
+  final String? note;
 
   @override
   Widget build(BuildContext context) {
@@ -76,6 +79,7 @@ class OfferTile extends StatelessWidget {
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (note case final n? when n.isNotEmpty) Text(n),
           if (describe(info).isNotEmpty) Text(describe(info)),
           Text(
             [
@@ -231,7 +235,8 @@ class _ReadingAidsState extends State<ReadingAids> {
         edition: _edition,
       ))
         if ((widget.kinds?.contains(a.kind) ?? true) &&
-            (!shelf.forStore || (a.entry?.info().licence.storeSafe ?? true)) &&
+            (!shelf.forStore ||
+                (a.entry?.info().licence.storeSafe ?? a.model?.storeSafe ?? true)) &&
             !(widget.missing && shelf.has(a.id)) &&
             isOffered(a, widget.pack))
           a,
