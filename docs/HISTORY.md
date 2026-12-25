@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Words broken at the end of a line in TEI texts** are joined, as in texts read by OCR, also across marks of
+  lines, columns and pages: in the Patrologia Latina selections one word in 25 was in two pieces (`Grego- rius`),
+  so that neither search nor dictionaries knew it. Counted in 200 files of the five collections of CTS texts:
+  29,000 words joined in the Patrologia Latina, 1,200 in First1KGreek, 600 in the Latin texts of Perseus.
+  Hyphens that belong to a word stay (`twenty-two`). Texts downloaded before keep the old form until they are
+  downloaded again.
 - **Ambrose, Jerome and Bede in Latin, after Migne** (collection `migne-fathers`): 95 works, 3.2 million words
   in 22,800 passages. `importMigne` now also knows commentaries cited by chapter and verse of the Bible
   (*In Matth.* 1.18), poems cited by line, letters whose first paragraph has no number, and texts without

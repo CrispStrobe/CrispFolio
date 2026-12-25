@@ -49,8 +49,27 @@ ImportResult importOcr(String source, PackInfo info) {
 /// without it (`lui-même`), and between a French verb and its pronoun. German
 /// `Haupt- und` stays as it is. A line that goes on with a capital is left alone.
 String joinLines(String text, {String language = ''}) {
-  final breaks = _lineBreak.allMatches(text).toList();
-  if (breaks.isEmpty) return text;
+  final out = StringBuffer();
+  var from = 0;
+  for (final b in brokenWords(text, _lineBreak, language: language)) {
+    out
+      ..write(text.substring(from, b.start))
+      ..write(b.between);
+    from = b.end;
+  }
+  out.write(text.substring(from));
+  return '$out';
+}
+
+/// The places that match [pattern], a hyphen and the end of a line or a space, inside a word, and what belongs
+/// [between] its two parts: nothing, a hyphen, or a hyphen and a space.
+Iterable<({int start, int end, String between})> brokenWords(
+  String text,
+  RegExp pattern, {
+  String language = '',
+}) sync* {
+  final breaks = pattern.allMatches(text).toList();
+  if (breaks.isEmpty) return;
   // By hand, since a volume of Migne has four million letters.
   final whole = <String>{}, hyphened = <String>{};
   for (var i = 0; i < text.length; i++) {
@@ -68,8 +87,6 @@ String joinLines(String text, {String language = ''}) {
     i = end;
   }
 
-  final out = StringBuffer();
-  var from = 0;
   for (final m in breaks) {
     var start = m.start, end = m.end;
     while (start > 0 && _isLetter(text.codeUnitAt(start - 1))) {
@@ -80,20 +97,19 @@ String joinLines(String text, {String language = ''}) {
     }
     if (start == m.start) continue;
     final first = text.substring(start, m.start).toLowerCase(), last = text.substring(m.end, end);
-    out.write(text.substring(from, m.start));
-    from = m.end;
-    if (language == 'de' && const {'und', 'oder', 'bis'}.contains(last)) {
-      out.write('- ');
-    } else if (!whole.contains('$first$last') &&
-        (hyphened.contains('$first-$last') ||
-            language == 'fr' &&
-                whole.contains(first) &&
-                (const {'très', 'non'}.contains(first) || _pronouns.contains(last)))) {
-      out.write('-');
-    }
+    // Without the end of a line it may be a dash, unless the text has the word elsewhere.
+    if (!m[0]!.contains('\n') && !whole.contains('$first$last')) continue;
+    final between = language == 'de' && const {'und', 'oder', 'bis'}.contains(last)
+        ? '- '
+        : !whole.contains('$first$last') &&
+              (hyphened.contains('$first-$last') ||
+                  language == 'fr' &&
+                      whole.contains(first) &&
+                      (const {'très', 'non'}.contains(first) || _pronouns.contains(last)))
+        ? '-'
+        : '';
+    yield (start: m.start, end: m.end, between: between);
   }
-  out.write(text.substring(from));
-  return '$out';
 }
 
 /// Letters with their marks; the few signs among them do no harm here.
