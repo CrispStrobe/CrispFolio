@@ -913,6 +913,7 @@ const german = {
   'Could not open facsimile': 'Faksimile konnte nicht geöffnet werden',
   'Go to the next one': 'Zur nächsten Stelle',
   'What reads the scan': 'Womit der Scan gelesen wird',
+  'What is shown': 'Was gezeigt wird',
   'Corrections': 'Korrekturen',
   'State of this passage': 'Stand dieser Stelle',
   'Checked': 'Geprüft',

@@ -122,6 +122,7 @@ class _LexiconPageState extends State<LexiconPage> {
                   children: [
                     if (languages.length > 1) ...[
                       DropdownButtonFormField<String>(
+                        isExpanded: true,
                         initialValue: _language,
                         decoration: InputDecoration(labelText: tr('Language')),
                         items: [

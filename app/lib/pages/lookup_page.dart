@@ -78,15 +78,12 @@ class _LookupPageState extends State<LookupPage> {
     return PageFrame(
       title: tr('Dictionaries'),
       children: [
-        SegmentedButton<bool>(
-          segments: [
-            ButtonSegment(value: false, label: Text(tr('On this device'))),
-            ButtonSegment(value: true, label: Text(tr('German, online'))),
-          ],
-          selected: {_isOnline},
-          showSelectedIcon: false,
-          onSelectionChanged: (s) => setState(() {
-            _isOnline = s.single;
+        ViewSwitch<bool>(
+          label: tr('Dictionaries'),
+          options: [(false, tr('On this device')), (true, tr('German, online'))],
+          value: _isOnline,
+          onChanged: (online) => setState(() {
+            _isOnline = online;
             _result = null;
           }),
         ),

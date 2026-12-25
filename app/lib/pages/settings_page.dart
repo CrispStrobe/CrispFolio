@@ -104,7 +104,10 @@ class SettingsPage extends StatelessWidget {
                 menuChildren: [
                   for (final MapEntry(key: code, value: name) in readerLanguages.entries)
                     if (!shelf.readers.contains(code))
-                      MenuItemButton(onPressed: () => _read(shelf, code, true), child: Text(name)),
+                      MenuItemButton(
+                        onPressed: () => _read(shelf, code, true),
+                        child: MenuText(name),
+                      ),
                 ],
                 builder: (context, menu, _) => IconButton(
                   tooltip: tr('Add a language'),

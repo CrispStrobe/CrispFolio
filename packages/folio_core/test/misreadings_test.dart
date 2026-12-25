@@ -57,6 +57,66 @@ void main() {
     expect(corrected('dieTu- gxnd'), startsWith('dieTu'), reason: 'no word ends there');
   });
 
+  test('letters that never stand together are misread, however often', () {
+    final by = text('latin', [
+      for (var i = 0; i < 60; i++) 'Finis fidei est infinitum bonum, flamma fluit.',
+    ], 'la');
+    final scan = text('scan', [
+      for (var i = 0; i < 20; i++) 'Finis fidei est infinitum bonum, flamma fluit.',
+      for (var i = 0; i < 30; i++) 'Flnis fldei est inflnitum bonum, flamma fluit.',
+    ], 'la');
+    final pack = Pack.open(correctMisreadings(scan, [by]));
+    expect(pack.passageText(49), 'Finis fidei est infinitum bonum, flamma fluit.');
+  });
+
+  test('d and b, w and m in Gothic type', () {
+    const printed = 'Die Zeit und der Ort, wie es dem Volke dann wird, bis er kommt.';
+    final by = text('german', [for (var i = 0; i < 40; i++) printed]);
+    final scan = text('scan', [
+      for (var i = 0; i < 40; i++)
+        'Die Zeit und ber Ort, mie es bem Volke bann mirb, bis er kommt.',
+    ]);
+    expect(Pack.open(correctMisreadings(scan, [by])).passageText(3), printed);
+  });
+
+  test('a digit in a word is a misread letter, but numbers stay', () {
+    const printed = 'Sic scientia et sensus eius sunt.';
+    final by = text('latin', [for (var i = 0; i < 60; i++) printed], 'la');
+    final scan = text('scan', [
+      for (var i = 0; i < 40; i++) printed,
+      for (var i = 0; i < 9; i++) 'Sic 8cientia et 8en8us eius sunt. 80 8o 11',
+    ], 'la');
+    expect(
+      Pack.open(correctMisreadings(scan, [by])).passageText(44),
+      'Sic scientia et sensus eius sunt. 80 8o 11',
+    );
+  });
+
+  test('a misprint in the reference texts is no word', () {
+    final by = text('latin', [
+      for (var i = 0; i < 300000; i++) 'hoc est verbum et',
+      'hoe amnem',
+    ], 'la');
+    final scan = text('scan', [
+      for (var i = 0; i < 900; i++) 'hoc est verbum et',
+      for (var i = 0; i < 90; i++) 'hoe est verbum et',
+      'amnem',
+    ], 'la');
+    final pack = Pack.open(correctMisreadings(scan, [by]));
+    expect(pack.passageText(950), 'hoc est verbum et');
+    // This word is rare, but nothing speaks against it.
+    expect(pack.passageText(990), 'amnem');
+  });
+
+  test('of two words that would fit none is taken', () {
+    // In Gothic type L and S look alike as well as h and b.
+    final by = text('german', [
+      for (var i = 0; i < 40; i++) 'Die Liebe ist da, siehe die Liebe, siehe das Land.',
+    ]);
+    final scan = text('scan', [for (var i = 0; i < 40; i++) 'Die Siebe ist da, das Land.']);
+    expect(Pack.open(correctMisreadings(scan, [by])).passageText(0), contains('Siebe'));
+  });
+
   test('a word goes on in the next passage', () {
     final pack = Pack.open(
       correctMisreadings(text('scan', ['Er will unter- ', 'suchen, ob']), [known]),

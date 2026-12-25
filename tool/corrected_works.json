@@ -1,0 +1,162 @@
+{
+ "about": "Works whose misread words packages/folio_tools/tool/corrected.dart has corrected. They are offered as finished packs. It corrects them by the words of the texts in `reference` and writes the size of each pack here.",
+ "reference": {
+  "la": [
+   "latin-library.aquinas-expositio",
+   "latin-library.aquinas-q",
+   "migne-carolingian.alcuinus-contra-felicem",
+   "migne-carolingian.alcuinus-epistulae",
+   "migne-carolingian.eriugena-de-divisione-naturae",
+   "migne-carolingian.eriugena-versio-dionysii",
+   "migne-carolingian.hincmarus-de-divortio-lotharii",
+   "migne-carolingian.hincmarus-de-praedestinatione",
+   "migne-carolingian.hincmarus-de-una-et-non-trina-deitate",
+   "migne-carolingian.hincmarus-epistulae",
+   "migne-carolingian.hincmarus-in-causa-hincmari-laudunensis",
+   "migne-carolingian.paschasius-de-fide-spe-et-caritate",
+   "migne-carolingian.paschasius-epitaphium-arsenii",
+   "migne-carolingian.paschasius-in-lamentationes",
+   "migne-carolingian.paschasius-in-matthaeum",
+   "migne-carolingian.rabanus-de-universo",
+   "migne-carolingian.rabanus-homiliae",
+   "migne-carolingian.rabanus-in-ecclesiasticum",
+   "migne-carolingian.rabanus-in-ezechielem",
+   "migne-carolingian.rabanus-in-ieremiam",
+   "migne-carolingian.rabanus-in-matthaeum",
+   "migne-carolingian.ratramnus-contra-graecorum-opposita",
+   "migne-fathers.ambrosius-de-fide",
+   "migne-fathers.ambrosius-de-officiis",
+   "migne-fathers.ambrosius-de-spiritu-sancto",
+   "migne-fathers.beda-de-temporum-ratione",
+   "migne-fathers.beda-in-cantica",
+   "migne-fathers.beda-in-genesin",
+   "migne-fathers.beda-in-lucam",
+   "migne-fathers.beda-in-marcum",
+   "migne-fathers.beda-in-samuelem",
+   "migne-fathers.boethius-de-interpretatione-maior",
+   "migne-fathers.boethius-de-interpretatione-minor",
+   "migne-fathers.boethius-in-porphyrium",
+   "migne-fathers.boethius-in-topica-ciceronis",
+   "migne-fathers.boethius-topica-aristotelis",
+   "migne-fathers.fulgentius-contra-fabianum",
+   "migne-fathers.fulgentius-epistulae",
+   "migne-fathers.gregorius-dialogi",
+   "migne-fathers.gregorius-in-evangelia",
+   "migne-fathers.gregorius-in-ezechielem",
+   "migne-fathers.gregorius-in-psalmos-paenitentiales",
+   "migne-fathers.gregorius-regula-pastoralis",
+   "migne-fathers.hieronymus-epistulae",
+   "migne-fathers.hieronymus-in-ezechielem",
+   "migne-fathers.hieronymus-in-ieremiam",
+   "migne-fathers.hieronymus-in-isaiam",
+   "migne-fathers.hieronymus-in-matthaeum",
+   "migne-fathers.hieronymus-in-osee",
+   "migne-fathers.hilarius-in-matthaeum",
+   "migne-fathers.hilarius-in-psalmos",
+   "migne-fathers.isidorus-etymologiae",
+   "migne-fathers.isidorus-quaestiones",
+   "migne-fathers.leo-epistulae",
+   "migne-fathers.leo-sermones",
+   "migne-latin.augustinus-confessiones",
+   "migne-latin.augustinus-contra-cresconium-grammaticum-donatistam",
+   "migne-latin.augustinus-contra-faustum-manichaeum",
+   "migne-latin.augustinus-contra-iulianum",
+   "migne-latin.augustinus-contra-iulianum-opus-imperfectum",
+   "migne-latin.augustinus-contra-litteras-petiliani",
+   "vetera-novis.abdias",
+   "vetera-novis.actus-apostolorum",
+   "vetera-novis.ad-monimum",
+   "vetera-novis.aggaeus",
+   "vetera-novis.amos",
+   "vetera-novis.apocalypsis-ioannis",
+   "vetera-novis.athenaeum-minoriticum-novum-et-vetus",
+   "vetera-novis.baruch",
+   "vetera-novis.boethius-contra-eutychen-et-nestorium",
+   "vetera-novis.bonaventure-breviloquium",
+   "vetera-novis.canticum-canticorum",
+   "vetera-novis.commentaria-prima-partem-summae",
+   "vetera-novis.commentariorum-in-hierarchiam-coelestem-s-dionysii-areopagitae",
+   "vetera-novis.commonitorium",
+   "vetera-novis.compendiosum-principium-in-libros-sententiarum",
+   "vetera-novis.compendium-theologiae-dogmaticae-tomus-i",
+   "vetera-novis.felder-apologeticae-i",
+   "vetera-novis.felder-apologeticae-ii",
+   "vetera-novis.ferrariensis-commentaria-in-contra-gentiles-liber-primus",
+   "vetera-novis.ferrariensis-commentaria-in-contra-gentiles-liber-quartus",
+   "vetera-novis.ferrariensis-commentaria-in-contra-gentiles-liber-secundus",
+   "vetera-novis.ferrariensis-commentaria-in-contra-gentiles-liber-tertius"
+  ]
+ },
+ "works": {
+  "bonaventure.la-quaracchi-t1a": {
+   "scan": "doctorisseraphic11bona",
+   "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t01a-la-ocr.txt",
+   "bytes": 3682387
+  },
+  "bonaventure.la-quaracchi-t1b": {
+   "scan": "doctorisseraphic12bona",
+   "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t01b-la-ocr.txt",
+   "bytes": 3182985
+  },
+  "bonaventure.la-quaracchi-t02": {
+   "scan": "doctorisseraphic02bona",
+   "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t02-la-ocr.txt",
+   "bytes": 7974036
+  },
+  "bonaventure.la-quaracchi-t03": {
+   "scan": "doctorisseraphic03bona",
+   "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t03-la-ocr.txt",
+   "bytes": 7161805
+  },
+  "bonaventure.la-quaracchi-t04": {
+   "scan": "doctorisseraphic04bona",
+   "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t04-la-ocr.txt",
+   "bytes": 8104604
+  },
+  "bonaventure.la-quaracchi-t05": {
+   "scan": "doctorisseraphic05bona",
+   "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t05-la-ocr.txt",
+   "bytes": 6208505
+  },
+  "bonaventure.la-quaracchi-t06": {
+   "scan": "doctorisseraphic06bona",
+   "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t06-la-ocr.txt",
+   "bytes": 5260552
+  },
+  "bonaventure.la-quaracchi-t07": {
+   "scan": "doctorisseraphic07bona",
+   "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t07-la-ocr.txt",
+   "bytes": 8431837
+  },
+  "bonaventure.la-quaracchi-t08": {
+   "scan": "doctorisseraphic08bona",
+   "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t08-la-ocr.txt",
+   "bytes": 8279863
+  },
+  "bonaventure.la-quaracchi-t09": {
+   "scan": "doctorisseraphic09bona",
+   "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t09-la-ocr.txt",
+   "bytes": 6450078
+  },
+  "bonaventure.la-quaracchi-t10": {
+   "scan": "doctorisseraphic10bona",
+   "from": "authors/bonaventure/works/opera-omnia/quaracchi-1882-1902/t10-la-ocr.txt",
+   "bytes": 2772186
+  },
+  "bonaventure.la-tria-opuscula-1911": {
+   "scan": "triaopusculaseraphici3ed",
+   "from": "authors/bonaventure/works/tria-opuscula/quaracchi-1911/la-ocr.txt",
+   "bytes": 1039144
+  },
+  "bonaventure.la-opuscula-duo-1861": {
+   "scan": "opusculaduopraestantissimabre",
+   "from": "authors/bonaventure/works/opuscula-duo/hefele-1861/la-ocr.txt",
+   "bytes": 724429
+  },
+  "public-domain.cusanus-opera-1514": {
+   "scan": "McGillLibrary-rbsc_heac_accvrata-recognito_folioBX890N4851514_v1-3-21741",
+   "from": "authors/nicholas-of-cusa/works/opera/badius-1514/la-ocr.txt",
+   "bytes": 4549364
+  }
+ }
+}

@@ -100,23 +100,17 @@ class _CitationsPageState extends State<CitationsPage> {
                       children: [
                         Text(info.shownTitle, style: theme.textTheme.titleMedium),
                         const SizedBox(height: 12),
-                        SegmentedButton<_Direction>(
-                          showSelectedIcon: false,
-                          selected: {direction},
-                          onSelectionChanged: (v) => setState(() {
-                            _direction = v.single;
+                        ViewSwitch<_Direction>(
+                          label: tr('What is shown'),
+                          value: direction,
+                          onChanged: (chosen) => setState(() {
+                            _direction = chosen;
                             _kind = null;
                             _work = null;
                           }),
-                          segments: [
-                            ButtonSegment(
-                              value: _Direction.outgoing,
-                              label: Text('${tr('Cites')} (${index.outgoing.length})'),
-                            ),
-                            ButtonSegment(
-                              value: _Direction.incoming,
-                              label: Text('${tr('Cited by')} (${index.incoming.length})'),
-                            ),
+                          options: [
+                            (_Direction.outgoing, '${tr('Cites')} (${index.outgoing.length})'),
+                            (_Direction.incoming, '${tr('Cited by')} (${index.incoming.length})'),
                           ],
                         ),
                         if (kinds.length > 1 || works.length > 1) ...[

@@ -165,10 +165,31 @@ for passages like one in such a text, no model is needed then; for words of one'
   are followed, so that a volume of 500,000 words takes seconds. The reference for Schleiermacher is the
   idealism edition (3.1 million words, Fichte to Hegel). Of 628,000 words of its own clean text, tried on
   authors or volumes left out, it changed 72, nearly all of them real misprints or words that a line had
-  broken. It cannot see a wrong word that also exists, such as `hatte` for `hätte`.
+  broken; of 483,000 words of clean Latin and French, 8. It cannot see a wrong word that also exists, such as `hatte` for `hätte`.
   The reference is respelled as the print is: `æ`, `vnum` and `siue`, `eius`. A letter that the reference never
-  has, such as `ı` or a Latin `í`, is misread in any case. Latin letters with a stroke that were read as `é`, `ü`
+  has, such as `ı` or a Latin `í`, is misread in any case. So is a word with three letters that never stand
+  together there: `flnis` occurs 89 times in one volume of Bonaventure and would else pass for an old spelling. Latin letters with a stroke that were read as `é`, `ü`
   or `ã` stay, since they are short for `em`, `um`, `an`: that is for `folio expand`.
+  A word that the reference has once in a million counts as a misprint there if the scan has it far more
+  often (`hoe` for `hoc`). A digit between letters is misread, a number is not.
+- `folio_tools/tool/correction_benchmark.dart` compares a corrected scan with the same work as people have
+  typed it. The texts compared with were not among the reference, nor were others of their author, except for
+  Augustine:
+
+  | scan | words compared | right before | right after | corrections that are right |
+  | --- | --- | --- | --- | --- |
+  | Migne 122, Eriugena | 163,770 | 89.9 % | 95.7 % | 98.5 % |
+  | Migne 25, Jerome | 127,845 | 85.9 % | 93.5 % | 97.2 % |
+  | Migne 42, Augustine | 121,743 | 89.6 % | 95.5 % | 97.7 % |
+  | Migne 82, Isidore | 94,464 | 85.2 % | 93.2 % | 97.3 % |
+  | Migne 76, Gregory | 61,327 | 88.9 % | 94.2 % | 96.2 % |
+  | Migne 64, Boethius | 26,458 | 82.8 % | 89.7 % | 90.5 % |
+  | Quaracchi V, Bonaventure | 43,094 | 80.0 % | 92.8 % | 98.7 % |
+
+  Of 640,000 words, 56 that had been read rightly were spoilt. Stretches that are quite illegible cannot be
+  compared, so whole volumes are worse than this.
+- `folio_tools/tool/corrected.dart` makes finished packs of scans corrected so, as `tool/corrected_works.json`
+  lists them with the texts whose words it goes by; `generate_works.py` then offers them in place of the raw scan.
 - `folio_tools/tool/alignment_benchmark.dart` measures this. Words in the right Stephanus section,
   for six dialogues of Plato (Burnet's Greek, Loeb's English, cut into pages of 400 words):
 

@@ -327,6 +327,25 @@ void main() {
       );
     },
   );
+  test('scans whose misread words are corrected are finished packs', () async {
+    final corrected = {
+      for (final name in ['bonaventure', 'public-domain'])
+        for (final w in await worksOf(named(name)))
+          if (w.place.startsWith('pack:')) w.id: named(name).entry(w),
+    };
+    expect(corrected, hasLength(14));
+    for (final MapEntry(key: id, value: entry) in corrected.entries) {
+      expect(entry.canBuild, isFalse);
+      expect('${entry.made}', matches(RegExp('/resolve/[0-9a-f]{40}/packs/$id.folio.gz\$')));
+      expect(entry.megabytes, greaterThan(.5));
+      final info = entry.info();
+      expect(info.language, 'la');
+      expect(info.source, startsWith('https://archive.org/details/'));
+      expect(info.notes.first, contains('No person has proofread it'));
+    }
+    final cusanus = corrected['public-domain.cusanus-opera-1514']!.info();
+    expect(cusanus.notes, hasLength(2));
+  });
   test('full Migne Patrologia Latina and Graeca cover every volume', () async {
     final latin = await worksOf(named('patrologia-latina-migne'));
     expect(latin, hasLength(221));

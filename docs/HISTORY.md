@@ -18,6 +18,19 @@ Completed plan items and lanes, newest first.
   documented exact verified Hugging Face SHA-256 provenance pins for CrispEmbed in
   `docs/LECTOR_CRISPEMBED.md`; added unit tests (`lector_test.dart`, `htr_catalog_test.dart`) and
   DE/FR message strings.
+- **Bonaventure and Cusanus with misread words corrected**: the eleven parts of the Quaracchi *Opera omnia*,
+  two smaller Latin editions and the *Opera* of Nicholas of Cusa (Paris 1514) are now finished packs (74 MB
+  in `cstr/crispfolio-sources`). A program corrected 531,839 of 7,334,411 words by those of 83 Latin texts
+  (7.3 %; in the print of 1514 it is 23 %), and keeps what was read. No person has proofread them. The French
+  and English volumes had few mistakes and the German ones are in Gothic type that was read too badly, so these
+  stay as they were. The correction itself (`Misreadings`) now also finds frequent mistakes with letters that
+  never stand together (`flnis`, `inflnitum`), and no longer makes `Siehe` of a misread `Liebe`.
+  `folio_tools/tool/corrected.dart` makes such packs.
+- **Correction of misread words, measured and improved**: `correction_benchmark.dart` compares corrected scans
+  with proofread texts of the same works. In seven volumes 80 to 90 % of the words were right before and
+  90 to 96 % are now; of the corrections 97 to 99 % are right (Boethius: 90 %). The comparison showed which
+  letters were still missing, such as `8` for `s`, `c` for `g` and `ii` for `n`, and for Gothic type `b` for `d`
+  and `m` for `w`: in a German volume of 1896, 25,400 of 102,900 words are corrected now, 8,000 before.
 - **DID-05 · Latin hexameter scansion layer (`scansion.dart`)**: added `parseManualHexameter`,
   `scanLatinHexameter`, `attachScansionLayer`, and `scansionOf` storing quantities, elisions,
   feet, caesurae, and explicit unresolved diagnostics as a separate non-destructive `scansion`
@@ -48,6 +61,15 @@ Completed plan items and lanes, newest first.
   `gh-pages` received a new push while waiting in the shared runner queue) with a single-job
   `.github/workflows/pages.yml` using `cancel-in-progress: false` and direct Pages deployment inside
   `release.yml`.
+- **Every page on a small phone and with large letters**: `app/test/narrow_test.dart` opens all 26 pages
+  at 360 × 640 in large letters, from left to right and from right to left, and looks for what is cut
+  off and for titles without room. Repaired: the bars of the library and of the bookmarks, the marks
+  in the options of the reader, the language of the lexicon, and switches whose words were broken in
+  the middle, which are a menu now where they have no room. On the search page the count, the filters
+  and the statistics scroll away with the passages, which had no room left on a small phone. Menus show
+  long names in full, in several lines, where different editions looked the same before; the main bar
+  has room for its German and French names on a phone, and names only the chosen page in large letters.
+- **One runner for the checks**: Packages and App are one job, as every runner has to be waited for.
 - **DID-03 · Cited ranges, shareable links, commentary, RTL, and missing-edition checks**:
   `ReadRoute`, `readerRouteName`, and `parseFolioRoute` round-trip `(edition, compared, start, end)`
   through shareable `/read/<ids>/<start>-<end>` links (with `?to=` fallback when refs contain hyphens).

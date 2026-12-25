@@ -104,10 +104,10 @@ class MarksPage extends StatelessWidget {
       body: PageFrame(
         title: tr('Bookmarks and notes'),
         actions: [
-          TextButton.icon(
+          BarAction(
+            label: tr('Restore backup'),
+            icon: Icons.restore,
             onPressed: () => _restoreBackup(context),
-            icon: const Icon(Icons.restore),
-            label: Text(tr('Restore backup')),
           ),
           if (byText.isNotEmpty || shelf.places.isNotEmpty)
             Builder(

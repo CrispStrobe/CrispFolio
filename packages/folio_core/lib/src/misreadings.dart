@@ -13,15 +13,23 @@ i:r r:i r:t t:r r:n n:r b:h h:b k:h h:k b:l h:l r:v v:r v:y y:v w:v g:z z:g x:k 
 ıı:ü u:ti ü:ti u:ii n:ii uı:m av:w vv:w ni:m in:m nı:m ın:m rn:m iu:m ui:m nn:m im:un m:in m:ni m:rn
 lı:b li:b lc:k ic:k lı:k li:k lk:k cl:d d:cl fl:s fl:ß sl:st ft:st fi:si fc:sc lt:st gc:ge cn:en cr:er
 ıi:i iı:i ch:eh eh:ch cb:ch oh:ch uf:n tı:n rı:n rı:u il:n iı:u iı:n ıı:u ıı:n ıi:n li:n ln:in lu:in lm:im jn:in
-jm:im ij:y hi:lu tz:z ll:il hh:bh ﬁ:fi ﬂ:fl fch:sch lch:sch cli:ch clı:ch
+jm:im ij:y hi:lu tz:z ll:il hh:bh ﬁ:fi ﬂ:fl fch:sch lch:sch cli:ch clı:ch fl:fi s:l
+8:s 5:s 0:o 1:i 1:l 1:t 2:æ x:æ z:s z:x x:s g:s s:g c:g g:c o:c c:o o:q w:tu w:ti w:m ll:tt in:tu a:n
+n:a s:a a:s d:t t:s a:o o:a o:u u:o y:u ſ:i g:a e:s s:e b:d d:b m:w j:z ro:w fd:sch h:ch
+ii:u ii:n iii:m u:ll mn:um it:n tt:n ti:n li:u
 í:i ì:i î:i z:æ e:æ s:æ a:æ œ:æ æ:œ e:œ ſ:f ſ:s ſ:fi ſi:ffi ſl:ffi ſſ:ff ſf:ff fſ:ff ſſ:ss''';
 
 /// In Latin such a letter mostly stands for one with a stroke, as in `veritatē`, which is
 /// short for `veritatem` and not `veritate`.
 final _strokes = RegExp('^[éëèàäöü]:.\$');
 
+final _digit = RegExp('[0-9]');
+
 /// Changes that also make another good word of one, as `druckt` and `drückt` are both.
-const _delicate = {'a:ä', 'o:ö', 'u:ü', 'r:n', 'n:r', 'e:o', 'z:g', 'g:z', 'm:n', 'e:æ', 'a:æ'};
+const _delicate = {
+  'a:ä', 'o:ö', 'u:ü', 'r:n', 'n:r', 'e:o', 'z:g', 'g:z', 'm:n', 'e:æ', 'a:æ', //
+  'a:o', 'o:a', 'o:u', 'u:o', 's:e', 'e:s', 'd:t', 't:s', 'a:s', 's:a', 'n:a', 'a:n', //
+};
 
 typedef _Change = ({String read, String printed});
 typedef _Best = ({String word, double expected, double chance, double lead, List<_Change> changes});
@@ -48,13 +56,22 @@ class Misreadings {
       for (final letter in word.codeUnits) {
         letters.update(letter, (c) => c + n, ifAbsent: () => n);
       }
+      for (var end = 3; end <= word.length; end++) {
+        _threes.add(word.substring(end - 3, end));
+      }
       most += word.length * n;
     });
     letters.forEach((letter, n) {
       if (n * 100000 >= most) _letters.add(letter);
     });
     int sum(Map<String, int> counts) => counts.values.fold(0, (a, b) => a + b);
-    final share = sum(_text) / math.max(1, sum(_reference));
+    final size = sum(_reference), share = sum(_text) / math.max(1, size);
+    // Such a word can be a misprint there, too, as `hoe` for `hoc`, if the text has it
+    // time and again.
+    _reference.forEach((word, n) {
+      final here = _text[word] ?? 0;
+      if (n * 1000000 <= size && here >= 5 && here > 20 * n * share) _doubtful.add(word);
+    });
     // A word that the text has fifty times as often as others is another one there:
     // `weils` is a word, but hardly one that a dialogue has at every turn.
     _reference.removeWhere((word, n) => (_text[word] ?? 0) > 50 * math.max(1, n * share));
@@ -62,7 +79,7 @@ class Misreadings {
       if (n >= 3) _expected[word] = n * share;
     });
     _text.forEach((word, n) {
-      if (_reference.containsKey(word) || n >= 4 && !_isStrange(word)) {
+      if (_isKnown(word) || n >= 4 && !_isStrange(word)) {
         _expected.update(word, (e) => e + n, ifAbsent: () => n.toDouble());
       }
       for (var i = 0; i < word.length; i++) {
@@ -84,7 +101,7 @@ class Misreadings {
     }
     final odd = [
       for (final word in _text.keys)
-        if (!_reference.containsKey(word)) word,
+        if (!_isKnown(word)) word,
     ]..sort((a, b) => _text[b]! - _text[a]!);
     // To learn, the most frequent ones and some of the others are enough.
     const all = 1500;
@@ -110,8 +127,16 @@ class Misreadings {
 
   final Map<String, int> _reference, _text;
 
+  /// Words that the reference texts have, but perhaps by mistake.
+  final _doubtful = <String>{};
+
+  bool _isKnown(String word) => _reference.containsKey(word) && !_doubtful.contains(word);
+
   /// The letters that the reference texts have more than now and then.
   final _letters = <int>{};
+
+  /// Three letters that the reference texts have one after the other.
+  final _threes = <String>{};
 
   /// How often the text should have each word.
   final _expected = <String, double>{};
@@ -149,7 +174,9 @@ class Misreadings {
   }
 
   _Best? _best(String word) {
-    if (word.length < 2 || _reference.containsKey(word)) return null;
+    if (word.length < 2 || _isKnown(word)) return null;
+    // `8ic` is `sic`, but `14` and `8o` are numbers.
+    if (_digit.hasMatch(word) && word.replaceAll(_digit, '').length < 2) return null;
     // What is less likely cannot be frequent enough even for the most frequent word.
     final least = _least(word) / _most;
     final found = <String, ({double chance, List<_Change> changes})>{};
@@ -211,18 +238,32 @@ class Misreadings {
     for (var i = 0; i < word.length; i++) {
       if (!_letters.contains(word.codeUnitAt(i))) return true;
     }
+    return _digit.hasMatch(word);
+  }
+
+  /// Whether [word] has three letters one after the other that no word of the reference
+  /// texts has, as `fln` in `flnis`. Then it is misread even if the text has it often.
+  bool _isUnheard(String word) {
+    for (var end = 3; end <= word.length; end++) {
+      if (!_threes.contains(word.substring(end - 3, end))) return true;
+    }
     return false;
   }
 
   /// How often the text should have the printed word misread as [word].
   double _least(String word) => _isStrange(word)
       ? .0002
+      : _isUnheard(word)
+      ? .01
       : word.length > 4
       ? .1
       : .5;
 
   String? _accepted(String word, _Best? best) {
     if (best == null) return null;
+    if (_reference[word] case final n?) {
+      if (best.expected < 1 || (_reference[best.word] ?? 0) < 500 * n) return null;
+    }
     final sure = _isStrange(word);
     // Two words that only the text has can both be misread ones of a third.
     if (!sure && !_reference.containsKey(best.word) && _text[best.word]! < 4 * (_text[word] ?? 0)) {
