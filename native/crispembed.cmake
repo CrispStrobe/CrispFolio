@@ -24,14 +24,17 @@ function(add_folio)
   set_target_properties(folio PROPERTIES
     LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
-  folio_library(
-    crispembed_init crispembed_encode_batch crispembed_free
-    crispembed_blla_init crispembed_blla_segment crispembed_blla_heatmap
-    crispembed_blla_last_error crispembed_blla_free
-    ppocrv6_ocr_init ppocrv6_ocr_recognize_raw
-    ppocrv6_ocr_recognize_raw_with_confidence ppocrv6_ocr_free
-    stbi_load_from_memory stbi_image_free
-  )
+  set(functions crispembed_init crispembed_encode_batch crispembed_free)
+  # Reading manuscripts needs a CrispEmbed with the segmenter, which no release has yet.
+  if(EXISTS ${CMAKE_SOURCE_DIR}/src/kraken_blla.cpp)
+    list(APPEND functions
+      crispembed_blla_init crispembed_blla_segment crispembed_blla_heatmap
+      crispembed_blla_last_error crispembed_blla_free
+      ppocrv6_ocr_init ppocrv6_ocr_recognize_raw
+      ppocrv6_ocr_recognize_raw_with_confidence ppocrv6_ocr_free
+      stbi_load_from_memory stbi_image_free)
+  endif()
+  folio_library(${functions})
 endfunction()
 # When the engine has described all its parts.
 cmake_language(DEFER CALL add_folio)
