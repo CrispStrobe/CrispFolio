@@ -130,8 +130,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-    - **FD-13, chosen readings teach** (next): what a reader chose in one text counts when marks are
-      added to another; now only editions and the model do.
+    - **FD-14, choices and a model** (next): a model replaces a doubtful reading also where a reader
+      chose it in the same place elsewhere. Measure whether the choice should come first.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
     - **Done**: canonical `Author → Work → Language → Source/Variant` hierarchy (`work_identity.dart`,
       author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, same-work

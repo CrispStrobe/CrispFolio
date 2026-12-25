@@ -642,6 +642,48 @@ void main() {
       expect(placesLikeChosen(back, 0).doubtful, [3], reason: 'read otherwise in doubt');
     });
 
+    test('a chosen reading teaches where the word stands between the same ones', () {
+      Pack text(String id, List<String> passages) {
+        final b = PackBuilder(
+          PackInfo(
+            id: id,
+            title: id,
+            language: 'he',
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'x',
+            source: 'none',
+          ),
+        );
+        for (final (i, passage) in passages.indexed) {
+          b.passage('$i');
+          for (final word in passage.split(' ')) {
+            b.token(word, after: ' ');
+          }
+        }
+        return Pack.open(b.build());
+      }
+
+      const tav = 'דָּבָר', segol = 'דֶּבֶר';
+      final bare = text('bare', ['אמר דבר טוב']);
+      final read = Pack.open(
+        (PackBuilder.from(bare)
+              ..layer(markedLayer, ['', tav, ''])
+              ..layer(marksLayer, ['', '60 $segol:40', '']))
+            .build(),
+      );
+      final marker = Marker('he');
+      for (var i = 0; i < 4; i++) {
+        marker.learn('הִנֵּה $tav גָּדוֹל');
+      }
+      marker.learn('הִנֵּה $segol גָּדוֹל');
+      String shown(String words) => marker.restore(words)[2].text;
+      expect(teachChosen(marker, read), 0, reason: 'nobody chose');
+      expect(shown('אמר דבר טוב'), compose(tav));
+      expect(teachChosen(marker, Pack.open(withReading(read, [1], segol))), 1);
+      expect(shown('אמר דבר טוב'), compose(segol));
+      expect(shown('הנה דבר גדול'), compose(tav));
+    });
+
     test('the next doubt, and how many are left in the chapter', () {
       final b = PackBuilder(
         PackInfo(

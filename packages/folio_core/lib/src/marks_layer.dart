@@ -390,6 +390,40 @@ String shownWholeWord(Pack pack, int token) => _shownIn(pack, _wholeWord(pack, t
   return (next: next, near: near);
 }
 
+/// Teaches [marker] the readings that a reader chose in [pack], with the words
+/// around them. Returns how many.
+int teachChosen(Marker marker, Pack pack) {
+  final origins = pack.layer(marksLayer);
+  if (origins == null) return 0;
+  final words = pack.layer('text')!, after = pack.layer('after')!;
+  var taught = 0;
+  for (var p = 0; p < pack.passageCount; p++) {
+    final chosen = [
+      for (var t = pack.start(p); t < pack.end(p); t++)
+        if (origins.value(t).startsWith('!') && _wholeWord(pack, t).$1 == t) t,
+    ];
+    if (chosen.isEmpty) continue;
+    final text = StringBuffer(), places = <int, int>{};
+    for (var t = pack.start(p); t < pack.end(p); t++) {
+      places[text.length] = t;
+      text.write('${words.value(t)}${after.value(t)}');
+    }
+    final found = wordPattern.allMatches('$text').toList();
+    for (final (i, m) in found.indexed) {
+      if (!chosen.contains(places[m.start])) continue;
+      final word = shownWholeWord(pack, places[m.start]!);
+      if (withoutMarks(word, marker.language) != withoutMarks(m[0]!, marker.language)) continue;
+      marker.teach(
+        word,
+        before: i == 0 ? null : found[i - 1][0],
+        after: i + 1 == found.length ? null : found[i + 1][0],
+      );
+      taught++;
+    }
+  }
+  return taught;
+}
+
 /// Where else the word of [token] is shown as it was here before a reader chose
 /// another reading, with that reading among the others: where a program is not
 /// sure, and where a reader chose it. Empty if nobody chose here.

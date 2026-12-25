@@ -63,6 +63,12 @@ Completed plan items and lanes, newest first.
 - **FD-10, from doubt to doubt**: such details lead to the next doubtful word and say how many are
   left in the chapter.
 - **FD-11, choices outside the app**: `folio choose-reading` and the tool `choose_reading`.
+- **FD-13, chosen readings teach**: what a reader chose counts like three places in an edition when
+  marks are added again or to another text. Tried without a model: the doubtful words of the first half
+  of a book were put right where the right reading was offered, then the second half was marked. Right
+  words there: Proverbs 65.2 → 66.7 % (388 words put right), Ecclesiastes 71.1 → 72.6 % (137), Luke in
+  Arabic 82.9 → 83.2 % (576); Ruth, Jonah and Malachi together stay at 80.0 % (132). The other books of
+  the same Bible were the texts to learn from.
 - **FD-12, the native library gives other readings**: the pin of CrispEmbed moved to `c82798a5`. For
   Greek (4,279 words of two speeches of Antiphon, after 21 other texts), the right reading is among
   those shown for 99.09 % of the words, before for 98.92 %. The chosen marks are the same.
