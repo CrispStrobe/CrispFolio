@@ -4,6 +4,20 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **`lector-4b-v2` / `lector-2b-v1` Markdown importer, `Qari-OCR` (Arabic) & Tesseract Fraktur FFI, and OCR model catalog**:
+  added `packages/folio_import/lib/src/lector.dart` (`importLector`, `unloopLectorOutput`,
+  `isLectorMarkdown`, verbatim `lector4bV2Prompt` & `lector2bV1Prompt`, wired into `importText` and
+  `guessFormat`) mapping `^[footnotes]`, `^[⟦M⟧ marginalia]`, `^[⟦M⟧⟦R⟧ summaries]`,
+  `⟦CONTINUED-NOTE⟧`, `**headings**`, `*italic*`/`**bold**` styles, and page markers into `Pack`
+  annotations while preserving long `ſ` and diplomatic spelling; extended `HtrRecognizerKind`
+  (`qwen2vl`, `tesseract`, `lighton4b`, `lector2b`), `detectHtrRecognizerKind`, and
+  `knownOcrModels` catalog (`folio_translate/lib/src/htr.dart`); exported `qwen2vl_ocr_*`
+  (`Qari-OCR` Arabic with diacritics) and `tesseract_lstm_*` (`frk` / `GT4HistOCR` Fraktur, `ara`,
+  `grc`, `heb`) in `native/crispembed.cmake` and `NativeHtrEngine` (supporting full-page VLM OCR
+  without a Kraken BLLA segmenter); added `frk` Fraktur to `server/app.py` & `server/Dockerfile`;
+  documented exact verified Hugging Face SHA-256 provenance pins for CrispEmbed in
+  `docs/LECTOR_CRISPEMBED.md`; added unit tests (`lector_test.dart`, `htr_catalog_test.dart`) and
+  DE/FR message strings.
 - **DID-05 · Latin hexameter scansion layer (`scansion.dart`)**: added `parseManualHexameter`,
   `scanLatinHexameter`, `attachScansionLayer`, and `scansionOf` storing quantities, elisions,
   feet, caesurae, and explicit unresolved diagnostics as a separate non-destructive `scansion`

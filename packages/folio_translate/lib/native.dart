@@ -702,7 +702,11 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
       final recSym = switch (recognizer) {
         HtrRecognizerKind.auto || HtrRecognizerKind.ppocrv6 => 'ppocrv6_ocr_init',
         HtrRecognizerKind.trocr => 'math_ocr_init',
-        HtrRecognizerKind.qwen35 => 'qwen35_ocr_init',
+        HtrRecognizerKind.qwen35 ||
+        HtrRecognizerKind.lighton4b ||
+        HtrRecognizerKind.lector2b => 'qwen35_ocr_init',
+        HtrRecognizerKind.qwen2vl => 'qwen2vl_ocr_init',
+        HtrRecognizerKind.tesseract => 'tesseract_lstm_init',
       };
       return code.providesSymbol(recSym);
     } on ArgumentError {
@@ -943,7 +947,7 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
             return (text, conf);
           };
 
-        case HtrRecognizerKind.qwen35:
+        case HtrRecognizerKind.qwen35 || HtrRecognizerKind.lighton4b || HtrRecognizerKind.lector2b:
           recInit = code
               .lookupFunction<
                 Pointer<Void> Function(Pointer<Utf8>, Int),
@@ -980,12 +984,93 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
           recognizeCrop = (arena, rec, cropPtr, cw, ch) {
             final outLen = arena<Int>()..value = 0;
             // Passing nullptr lets each qwen35_ocr profile (e.g. Medusa0.2Line-4B,
-            // OvisOCR2/3) use its exact trained default prompt; only override when
-            // the caller explicitly passed a prompt.
+            // LightOnOCR-3-4B, Lector-4B-v2, Lector-2B-v1) use its trained default
+            // prompt; only override when the caller explicitly passed a prompt.
             final promptPtr = recPrompt.isNotEmpty
                 ? recPrompt.toNativeUtf8(allocator: arena)
                 : Pointer<Utf8>.fromAddress(0);
             final txtPtr = recRaw(rec, cropPtr, cw, ch, 3, promptPtr, outLen);
+            final text = txtPtr == nullptr
+                ? ''
+                : utf8.decode(
+                    txtPtr.cast<Uint8>().asTypedList(max(0, outLen.value)),
+                    allowMalformed: true,
+                  );
+            final conf = txtPtr == nullptr ? -1.0 : recMeanConf(rec);
+            return (text, conf);
+          };
+
+        case HtrRecognizerKind.qwen2vl:
+          recInit = code
+              .lookupFunction<
+                Pointer<Void> Function(Pointer<Utf8>, Int),
+                Pointer<Void> Function(Pointer<Utf8>, int)
+              >('qwen2vl_ocr_init');
+          recFree = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+            'qwen2vl_ocr_free',
+          );
+          final setPrompt = code.providesSymbol('qwen2vl_ocr_set_prompt')
+              ? code.lookupFunction<
+                  Int Function(Pointer<Void>, Pointer<Utf8>),
+                  int Function(Pointer<Void>, Pointer<Utf8>)
+                >('qwen2vl_ocr_set_prompt')
+              : null;
+          final recRaw = code
+              .lookupFunction<
+                Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, Int, Int, Int, Pointer<Int>),
+                Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, int, int, int, Pointer<Int>)
+              >('qwen2vl_ocr_recognize_raw');
+          final recMeanConf = code
+              .lookupFunction<Float Function(Pointer<Void>), double Function(Pointer<Void>)>(
+                'qwen2vl_ocr_mean_confidence',
+              );
+          recognizeCrop = (arena, rec, cropPtr, cw, ch) {
+            if (recPrompt.isNotEmpty && setPrompt != null) {
+              setPrompt(rec, recPrompt.toNativeUtf8(allocator: arena));
+            }
+            final outLen = arena<Int>()..value = 0;
+            final txtPtr = recRaw(rec, cropPtr, cw, ch, 3, outLen);
+            final text = txtPtr == nullptr
+                ? ''
+                : utf8.decode(
+                    txtPtr.cast<Uint8>().asTypedList(max(0, outLen.value)),
+                    allowMalformed: true,
+                  );
+            final conf = txtPtr == nullptr ? -1.0 : recMeanConf(rec);
+            return (text, conf);
+          };
+
+        case HtrRecognizerKind.tesseract:
+          recInit = code
+              .lookupFunction<
+                Pointer<Void> Function(Pointer<Utf8>, Int),
+                Pointer<Void> Function(Pointer<Utf8>, int)
+              >('tesseract_lstm_init');
+          recFree = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+            'tesseract_lstm_free',
+          );
+          final recGray = code
+              .lookupFunction<
+                Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, Int, Int, Pointer<Int>),
+                Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, int, int, Pointer<Int>)
+              >('tesseract_lstm_recognize');
+          final recMeanConf = code
+              .lookupFunction<Float Function(Pointer<Void>), double Function(Pointer<Void>)>(
+                'tesseract_lstm_mean_confidence',
+              );
+          recognizeCrop = (arena, rec, cropPtr, cw, ch) {
+            final nPix = cw * ch;
+            final rgbView = cropPtr.asTypedList(nPix * 3);
+            final grayPtr = arena<Uint8>(nPix);
+            final grayView = grayPtr.asTypedList(nPix);
+            for (var i = 0; i < nPix; i++) {
+              final r = rgbView[i * 3];
+              final g = rgbView[i * 3 + 1];
+              final b = rgbView[i * 3 + 2];
+              grayView[i] = (r * 77 + g * 150 + b * 29) >> 8;
+            }
+            final outLen = arena<Int>()..value = 0;
+            final txtPtr = recGray(rec, grayPtr, cw, ch, outLen);
             final text = txtPtr == nullptr
                 ? ''
                 : utf8.decode(
@@ -1160,7 +1245,9 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
             final double regThresh,
             final bool polyMask,
           )) {
-            if (blla == nullptr || bllaSegment == null) {
+            final fullPageVlm =
+                (blla == nullptr || bllaSegment == null) && resolvedKind.isFullPageVlm;
+            if (!fullPageVlm && (blla == nullptr || bllaSegment == null)) {
               reply.send(['No segmenter model configured for full-page transcription']);
               continue;
             }
@@ -1178,6 +1265,32 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
               try {
                 final w = pw.value;
                 final h = ph.value;
+                if (fullPageVlm) {
+                  final (text, conf) = recognizeCrop(arena, rec, rgb, w, h);
+                  return jsonEncode(
+                    HtrPageResult(
+                      width: w,
+                      height: h,
+                      regions: const [],
+                      lines: [
+                        HtrLine(
+                          id: 'page',
+                          type: 'page',
+                          regionId: 'page',
+                          column: 0,
+                          baseline: const [],
+                          boundary: const [],
+                          bbox: [0, 0, w.toDouble(), h.toDouble()],
+                          score: 1.0,
+                          text: text,
+                          confidence: conf,
+                        ),
+                      ],
+                      segmenter: '',
+                      recognizer: recName,
+                    ).toJson(),
+                  );
+                }
                 final segPtr = bllaSegment!(blla, rgb, w, h, 3, blThresh, regThresh);
                 if (segPtr == nullptr) {
                   final errPtr = bllaLastError!(blla);

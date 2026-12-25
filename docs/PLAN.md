@@ -260,8 +260,19 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
         validation enforcement), and authenticated CPU Tesseract `POST /api/ocr`.
       - Wired `iiifProxyEndpoint` in `Shelf`, `SettingsPage`, and `ProofreadPage` plus live
         confusion-pair OCR spellcheck chips (`suggestOcrCorrections`) directly in `ProofreadPage`.
-    - **Still open (Phase 2b)**: deploy `server/` to `crispstro.be` with OAuth callback routes,
-      downloadable GGUF OCR model catalog entries (like CrispSorter's `modelGate`), optional lazy
-      `tesseract.js` WebWorker fallback on Web, 1:1 cropped active-line loupe strip in
-      `FolioScanView`, and a frozen historical-scan CER qualification panel (`latin`, `grc`,
-      `fraktur`, `hbo`, `ar`).
+      - **Curated permissive OCR/HTR model integration (`lector-4b-v2`, `lector-2b-v1`, `Qari-OCR`,
+        Tesseract `frk`/`GT4HistOCR` Fraktur)** — see [LECTOR_CRISPEMBED.md](LECTOR_CRISPEMBED.md):
+        added `importLector` + `unloopLectorOutput` (`folio_import/lib/src/lector.dart`, wired into
+        `importText`/`guessFormat`), extended `HtrRecognizerKind` (`qwen2vl`, `tesseract`,
+        `lighton4b`, `lector2b`) + `knownOcrModels` catalog with pinned HF revisions & SHA-256
+        metadata (`htr.dart`), exported `qwen2vl_ocr_*` and `tesseract_lstm_*` in
+        `native/crispembed.cmake`, added full-page VLM support (zero segmenter required) + verbatim
+        Lector prompts in `NativeHtrEngine` / `build_io.dart` / `ProofreadPage` / `SettingsPage`,
+        and added `frk` Fraktur to `server/app.py` & `server/Dockerfile`.
+    - **Still open (Phase 2b)**: add the pinned `lector-4b-v2` (identical 723-tensor LightOnOCR-3-4B
+      geometry) and `lector-2b-v1` (24-layer Qwen3.5-2B) profiles in `CrispStrobe/CrispEmbed` and
+      publish Q4_K_M/Q6_K GGUFs to `cstr/crispfolio-assets`, deploy `server/` to `crispstro.be` with
+      OAuth callback routes, add downloadable GGUF OCR model catalog entries (like CrispSorter's
+      `modelGate`), optional lazy `tesseract.js` WebWorker fallback on Web, 1:1 cropped active-line
+      loupe strip in `FolioScanView`, and a frozen historical-scan CER qualification panel (`latin`,
+      `grc`, `fraktur`, `hbo`, `ar`).

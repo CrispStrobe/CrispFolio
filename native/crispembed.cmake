@@ -14,6 +14,8 @@ if(NOT MSVC)
     src/kraken_blla.cpp
     src/math_ocr.cpp
     src/qwen35_ocr.cpp
+    src/qwen2vl_ocr.cpp
+    src/tesseract_lstm.cpp
     src/image_preprocess.cpp
     PROPERTIES COMPILE_OPTIONS -fvisibility=default
   )
@@ -69,6 +71,20 @@ function(add_folio)
     if(found_medusa)
       list(APPEND functions qwen35_ocr_is_medusa02)
     endif()
+  endif()
+  # Qari-OCR (Arabic with diacritics) / Qwen2-VL & Qwen2.5-VL OCR.
+  if(EXISTS ${CMAKE_SOURCE_DIR}/src/qwen2vl_ocr.cpp)
+    list(APPEND functions
+      qwen2vl_ocr_init qwen2vl_ocr_set_prompt qwen2vl_ocr_recognize_raw
+      qwen2vl_ocr_mean_confidence qwen2vl_ocr_set_max_tokens qwen2vl_ocr_free
+    )
+  endif()
+  # Tesseract 5 LSTM GGUF (Fraktur frk/GT4HistOCR, Arabic ara, Greek grc, Hebrew heb).
+  if(EXISTS ${CMAKE_SOURCE_DIR}/src/tesseract_lstm.cpp)
+    list(APPEND functions
+      tesseract_lstm_init tesseract_lstm_recognize tesseract_lstm_mean_confidence
+      tesseract_lstm_free
+    )
   endif()
   folio_library(${functions})
 endfunction()

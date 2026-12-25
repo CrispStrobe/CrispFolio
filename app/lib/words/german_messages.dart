@@ -69,6 +69,7 @@ const germanMessages = {
   'TEI XML (diplomatic manuscript)': 'TEI-XML (diplomatische Handschrift)',
   'ALTO XML (OCR/HTR)': 'ALTO-XML (OCR/HTR)',
   'PAGE XML (HTR)': 'PAGE-XML (HTR)',
+  'Lector Markdown (OCR/HTR)': 'Lector-Markdown (OCR/HTR)',
   'Dictionary (StarDict)': 'Wörterbuch (StarDict)',
   'SWORD module': 'SWORD-Modul',
   'TUSTEP': 'TUSTEP',

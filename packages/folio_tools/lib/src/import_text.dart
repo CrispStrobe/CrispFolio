@@ -17,6 +17,7 @@ const importFormats = {
   'tei': 'TEI XML, also dictionaries',
   'alto': 'ALTO XML (OCR/HTR)',
   'page': 'PAGE XML (HTR)',
+  'lector': 'Lector Markdown (OCR/HTR)',
   'stardict': 'Dictionary (StarDict)',
   'sword': 'SWORD module',
   'tustep': 'TUSTEP',
@@ -55,6 +56,7 @@ ImportResult importText(
     'tei' => importTei(source, info, entities: characters),
     'alto' => importAlto(source, info),
     'page' => importPageXml(source, info),
+    'lector' => importLector(source, info),
     'tustep' => importTustep(
       source,
       info,
@@ -81,6 +83,7 @@ String guessFormat(String source) {
   if (source.contains(RegExp(r'<tmx[\s>]'))) return 'tmx';
   if (isAltoXml(source)) return 'alto';
   if (isPageXml(source)) return 'page';
+  if (isLectorMarkdown(source)) return 'lector';
   if (source.startsWith('^TUSTEP[X]:')) return 'tustep';
   final tustep = RegExp(
     r'%[/\\:<>()?]+[A-Za-z]|#[A-Za-z/]\+[^#]*#[A-Za-z/]-|&!?[xX]{1,2}\d|@F\+[^@]*@F-|%0%0\{',

@@ -682,7 +682,13 @@ HtrRecognizerKind _parseRecognizerKind(String raw) => switch (raw.toLowerCase())
   'ppocrv6' || 'kraken' => HtrRecognizerKind.ppocrv6,
   'trocr' || 'math_ocr' => HtrRecognizerKind.trocr,
   'qwen35' || 'qwen35_ocr' || 'medusa' => HtrRecognizerKind.qwen35,
-  _ => throw UserError('Unknown --engine="$raw" (use auto, ppocrv6, trocr, or qwen35)'),
+  'qwen2vl' || 'qari' || 'qari-ocr' => HtrRecognizerKind.qwen2vl,
+  'tesseract' || 'fraktur' || 'frk' => HtrRecognizerKind.tesseract,
+  'lighton4b' || 'lector4b' || 'lector-4b-v2' => HtrRecognizerKind.lighton4b,
+  'lector2b' || 'lector-2b-v1' => HtrRecognizerKind.lector2b,
+  _ => throw UserError(
+    'Unknown --engine="$raw" (use auto, ppocrv6, trocr, qwen35, qwen2vl, tesseract, lighton4b, or lector2b)',
+  ),
 };
 
 Future<int> _transcribe(

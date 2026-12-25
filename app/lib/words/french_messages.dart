@@ -69,6 +69,7 @@ const frenchMessages = {
   'TEI XML (diplomatic manuscript)': 'TEI XML (manuscrit diplomatique)',
   'ALTO XML (OCR/HTR)': 'ALTO XML (OCR/HTR)',
   'PAGE XML (HTR)': 'PAGE XML (HTR)',
+  'Lector Markdown (OCR/HTR)': 'Markdown Lector (OCR/HTR)',
   'Dictionary (StarDict)': 'Dictionnaire (StarDict)',
   'SWORD module': 'Module SWORD',
   'TUSTEP': 'TUSTEP',

@@ -180,7 +180,7 @@ enum HtrCropMode {
 
 /// Native CrispEmbed recognizer engine family.
 enum HtrRecognizerKind {
-  /// Inspect the GGUF `general.architecture` metadata automatically.
+  /// Inspect the GGUF `general.architecture` and profile metadata automatically.
   auto,
 
   /// Kraken / Paddle PP-OCRv6 CTC recognizer (`arch="ppocrv6"`).
@@ -189,13 +189,147 @@ enum HtrRecognizerKind {
   /// Medieval / handwriting TrOCR encoder-decoder (`arch="trocr"`, `math_ocr_*`).
   trocr,
 
-  /// Qwen3.5-VL line OCR recognizer (`arch="qwen35_ocr"`, e.g. `Medusa0.2Line-4B`).
+  /// Qwen3.5-VL line OCR recognizer (`arch="qwen35_ocr"`, e.g. `Medusa0.2Line-4B`,
+  /// `LightOnOCR-3-0.8B`).
   qwen35,
+
+  /// Qwen2-VL / Qwen2.5-VL / Qwen3-VL OCR (`arch="qwen2vl"`, e.g. `Qari-OCR`
+  /// Arabic with diacritics). Supports full-page OCR without a segmenter.
+  qwen2vl,
+
+  /// Tesseract 5 LSTM GGUF (`arch="tesseract_lstm"`, e.g. `frk` / `GT4HistOCR`
+  /// Fraktur, `ara`, `grc`, `heb`, `lat`).
+  tesseract,
+
+  /// LightOnOCR-3-4B / `julioalonzom/lector-4b-v2` (Qwen3.5 4B 32-layer VLM,
+  /// Apache-2.0, full-page diplomatic Latin print with long `ſ`, footnotes &
+  /// marginalia). Supports full-page OCR without a segmenter.
+  lighton4b,
+
+  /// `julioalonzom/lector-2b-v1` (Qwen3.5 2B 24-layer VLM, Apache-2.0, compact
+  /// page-level Latin print). Supports full-page OCR without a segmenter.
+  lector2b;
+
+  /// Whether this recognizer natively transcribes a full page image without
+  /// needing a separate Kraken BLLA line segmenter.
+  bool get isFullPageVlm =>
+      this == HtrRecognizerKind.qwen2vl ||
+      this == HtrRecognizerKind.lighton4b ||
+      this == HtrRecognizerKind.lector2b;
 }
 
-/// Reads `general.architecture` from the prefix of a GGUF v3 file without
-/// loading tensor data into memory. Returns `null` if not found or truncated.
-String? peekGgufArchitecture(Uint8List prefix) {
+/// Curated specification of a permissive / store-safe OCR or HTR model that
+/// runs natively via CrispEmbed or BYOK Vision APIs.
+class OcrModelSpec {
+  const OcrModelSpec({
+    required this.id,
+    required this.name,
+    required this.repository,
+    required this.revision,
+    required this.licence,
+    required this.scripts,
+    required this.kind,
+    required this.maxSide,
+    this.storeSafe = true,
+    this.notes = '',
+  });
+
+  final String id;
+  final String name;
+  final String repository;
+  final String revision;
+  final String licence;
+  final List<String> scripts;
+  final HtrRecognizerKind kind;
+  final int maxSide;
+  final bool storeSafe;
+  final String notes;
+}
+
+/// Curated store-safe permissive OCR/HTR models recommended for CrispFolio.
+const List<OcrModelSpec> knownOcrModels = [
+  OcrModelSpec(
+    id: 'lector-4b-v2',
+    name: 'Lector 4B v2 (Historical Latin Print)',
+    repository: 'julioalonzom/lector-4b-v2',
+    revision: 'bb88fba590026c62d2c3e1f601b7028f633361bc',
+    licence: 'Apache-2.0',
+    scripts: ['la'],
+    kind: HtrRecognizerKind.lighton4b,
+    maxSide: 1600,
+    notes: '1.4% CER on 249 held-out Latin print pages; long s F1 0.996; footnotes & marginalia.',
+  ),
+  OcrModelSpec(
+    id: 'lector-2b-v1',
+    name: 'Lector 2B v1 (Compact Latin Print)',
+    repository: 'julioalonzom/lector-2b-v1',
+    revision: 'b9cae26117e5c0571820f8d9251735d1ad6cd35e',
+    licence: 'Apache-2.0',
+    scripts: ['la'],
+    kind: HtrRecognizerKind.lector2b,
+    maxSide: 1280,
+    notes: 'Compact Qwen3.5-2B fine-tune for modern/19th-20th c. Latin print.',
+  ),
+  OcrModelSpec(
+    id: 'lightonocr-3-4b',
+    name: 'LightOnOCR-3 4B (Multilingual Print & Layout)',
+    repository: 'lightonai/LightOnOCR-3-4B',
+    revision: 'b71010f095dc3735de7ee6b9969bff8f8f50b39a',
+    licence: 'Apache-2.0',
+    scripts: ['la', 'de', 'en', 'fr', 'grc', 'ar', 'he'],
+    kind: HtrRecognizerKind.lighton4b,
+    maxSide: 1600,
+    notes: 'General-purpose multilingual page OCR + grounding; base model of lector-4b-v2.',
+  ),
+  OcrModelSpec(
+    id: 'qari-ocr-2b',
+    name: 'Qari-OCR 2B (Arabic with Diacritics)',
+    repository: 'NAMAA-Space/Qari-OCR-0.2.2.1-VL-2B-Instruct',
+    revision: 'main',
+    licence: 'Apache-2.0',
+    scripts: ['ar'],
+    kind: HtrRecognizerKind.qwen2vl,
+    maxSide: 1400,
+    notes: 'Qwen2-VL-2B Arabic OCR preserving vocalization/tashkeel and classical typography.',
+  ),
+  OcrModelSpec(
+    id: 'tesseract-gt4histocr',
+    name: 'GT4HistOCR Fraktur (Tesseract LSTM)',
+    repository: 'tesseract-ocr/tessdata_best',
+    revision: 'main',
+    licence: 'CC-BY-4.0',
+    scripts: ['de', 'deu_frak', 'la'],
+    kind: HtrRecognizerKind.tesseract,
+    maxSide: 2048,
+    notes: '2-4 MB GGUF for 15th-19th c. German Fraktur & Early Modern print; preserves long s.',
+  ),
+  OcrModelSpec(
+    id: 'tesseract-frk',
+    name: 'Tesseract Fraktur (frk LSTM)',
+    repository: 'tesseract-ocr/tessdata_best',
+    revision: 'main',
+    licence: 'Apache-2.0',
+    scripts: ['de', 'frk'],
+    kind: HtrRecognizerKind.tesseract,
+    maxSide: 2048,
+    notes: 'Ultra-lightweight 3 MB LSTM GGUF for 19th-20th c. German Fraktur.',
+  ),
+  OcrModelSpec(
+    id: 'tesseract-ara',
+    name: 'Tesseract Arabic (ara LSTM)',
+    repository: 'tesseract-ocr/tessdata_best',
+    revision: 'main',
+    licence: 'Apache-2.0',
+    scripts: ['ar'],
+    kind: HtrRecognizerKind.tesseract,
+    maxSide: 2048,
+    notes: 'Lightweight CPU Arabic line OCR GGUF.',
+  ),
+];
+
+/// Reads a single string metadata entry [targetKey] from the prefix of a GGUF
+/// v2/v3 file without loading tensor data into memory.
+String? peekGgufString(Uint8List prefix, String targetKey) {
   if (prefix.length < 24) return null;
   if (prefix[0] != 0x47 || prefix[1] != 0x47 || prefix[2] != 0x55 || prefix[3] != 0x46) {
     return null; // 'GGUF'
@@ -267,7 +401,7 @@ String? peekGgufArchitecture(Uint8List prefix) {
     final key = str();
     final type = u32();
     if (key == null || type == null) return null;
-    if (key == 'general.architecture' && type == 8) {
+    if (key == targetKey && type == 8) {
       return str();
     }
     if (!skipValue(type)) return null;
@@ -275,11 +409,31 @@ String? peekGgufArchitecture(Uint8List prefix) {
   return null;
 }
 
+/// Reads `general.architecture` from the prefix of a GGUF v2/v3 file without
+/// loading tensor data into memory. Returns `null` if not found or truncated.
+String? peekGgufArchitecture(Uint8List prefix) => peekGgufString(prefix, 'general.architecture');
+
 /// Maps a GGUF header prefix to the matching [HtrRecognizerKind], defaulting to
 /// [HtrRecognizerKind.ppocrv6] when unrecognized.
 HtrRecognizerKind detectHtrRecognizerKind(Uint8List ggufPrefix) {
   final arch = peekGgufArchitecture(ggufPrefix)?.toLowerCase() ?? '';
+  final profile = (peekGgufString(ggufPrefix, 'qwen35_ocr.profile') ?? '').toLowerCase();
+  final repo = (peekGgufString(ggufPrefix, 'general.source.huggingface.repository') ?? '')
+      .toLowerCase();
   if (arch == 'trocr') return HtrRecognizerKind.trocr;
+  if (arch == 'tesseract_lstm' || arch == 'tesseract') return HtrRecognizerKind.tesseract;
+  if (arch == 'qwen2vl' || arch == 'qwen2_vl' || arch == 'qwen2_5_vl' || arch == 'qwen3vl') {
+    return HtrRecognizerKind.qwen2vl;
+  }
+  if (profile == 'lector-2b-v1' || repo.contains('lector-2b')) {
+    return HtrRecognizerKind.lector2b;
+  }
+  if (profile == 'lightonocr3-4b' ||
+      profile == 'lector-4b-v2' ||
+      repo.contains('lector-4b') ||
+      repo.contains('lightonocr-3-4b')) {
+    return HtrRecognizerKind.lighton4b;
+  }
   if (arch == 'qwen35_ocr' || arch.startsWith('qwen35')) return HtrRecognizerKind.qwen35;
   return HtrRecognizerKind.ppocrv6;
 }
