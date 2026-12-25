@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Works of the Patrologia Graeca** (collection `patrologia-graeca-works`): 1,985 Greek works from 102
+  volumes and parts, 21.9 million words, each with its author and cited by the columns of Migne:
+  `585.2` is the second paragraph in column 585. "Go to" also takes `585 B`. Until now there were
+  only whole volumes, cut into paragraphs without the columns. Lines that the text recognition was
+  unsure of are marked as doubtful.
 - **Citations and witnesses reviewed**: a tap on a passage opened every text of the library, up to 30
   seconds on the thread that draws. Now `canBeCited` tells from author and title which texts can be
   meant, they are opened one after the other, and the work is done in slices. Verses are mapped
@@ -29,6 +34,15 @@ Completed plan items and lanes, newest first.
   over the end of a line. Three SCTA files hold no text and are left out (210 works). Credits name
   the site a text comes from; the volumes of Migne's Patrologia Graeca from the Internet Archive are
   marked as Latin, since their text recognition knew no Greek.
+- **Augustine in Latin, after Migne** (collection `migne-latin`): 97 works from fixed versions of the
+  pages of Latin Wikisource, 4.2 million words in 18,600 passages, cited as usual: *Conf.* 1.1.1,
+  *Trin.* 8.6.9, *en. Ps.* 32.2.1.1, *ep.* 105.3. New among them are the sermons on the Psalms,
+  *De Trinitate* by book and chapter, *Contra Iulianum* and the late writings on grace. `importMigne`
+  finds books, chapters and paragraphs by the words that Migne printed, as the pages have no
+  markup for them; the columns, which fifteen of the works have, are
+  marks (`32.661`). Phones and computers build a work from
+  Wikisource if our site has no pack; browsers may not read that server, so `tool/dictionaries.dart`
+  makes packs of all of them for the website (`Collection.alsoMade`).
 - **Vetera Novis divided as it is cited**: 235 of the 321 works had passages of more than 1,000
   words, up to 42,387; all of Plato's *Apology* was one. `importVeteraNovis` makes a passage of each
   verse and each page of Stephanus (`2.4`, `17a`) and otherwise of each paragraph, and finds places in

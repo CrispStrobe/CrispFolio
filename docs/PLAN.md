@@ -20,8 +20,12 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 8. **Native engines in the app**: build for iOS on a Mac (`native/build.sh ios`) and try it; Windows and
    macOS too. Faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
-11. **Collections**: the columns of Migne for the Patrologia Graeca, which is cited by page and
-   line of the scans.
+11. **Collections**: the columns of Migne for `patrologia-graeca`, which is cited by page and line of
+   the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same. The
+   volumes of the Internet Archive (`patrologia-latina-migne` and the rest of
+   `patrologia-graeca-migne`) have them only in the heads of their pages, where many are misread. Further fathers from Latin Wikisource by `importMigne`, as Augustine is now:
+   Jerome, Ambrose, Bede and others have some 3,900 pages in the same form. Each work needs a look at
+   its division (`tool/migne_works.json`), and their packs a place other than our site.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (noisy Archive.org OCR of the complete
    McGill copy); further Cusanus editions and Baumgarten and Drey need open transcriptions,

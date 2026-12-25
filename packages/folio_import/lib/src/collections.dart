@@ -10,6 +10,7 @@ import 'fragments.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
 import 'migne.dart';
+import 'migne_greek.dart';
 import 'ocr.dart';
 import 'report.dart';
 import 'scta.dart';
@@ -66,6 +67,7 @@ class Collection {
     required this._build,
     this.notes = const [],
     this.closedToBrowsers = false,
+    this.alsoMade = false,
   });
 
   final String id;
@@ -80,6 +82,9 @@ class Collection {
   final String source;
   final List<String> notes;
   final bool closedToBrowsers;
+
+  /// Whether there are packs of its texts made beforehand, see [CatalogueEntry.alsoMade].
+  final bool alsoMade;
   final Future<ImportResult> Function(PackInfo info, Work work, Loader fetch) _build;
 
   CatalogueEntry entry(Work work) => CatalogueEntry(
@@ -98,6 +103,7 @@ class Collection {
     ),
     (info, fetch) => _build(info, work, fetch),
     closedToBrowsers: closedToBrowsers,
+    alsoMade: alsoMade,
     ticket: '$id\t${work.row}',
   );
 }
@@ -185,6 +191,24 @@ Uri _mirrored(String place) => Uri.parse(
 
 Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async =>
     importVeteraNovis(await fetch(_mirrored(work.place)), info);
+
+/// The place is the division of the work, a semicolon, and the versions of its
+/// pages as in [_pages].
+Future<ImportResult> _migneLatin(PackInfo info, Work work, Loader fetch) async {
+  final [division, versions] = work.place.split(';');
+  final pages = [for (final v in versions.split('|')) v.split('=')];
+  final texts = await fetch.all([
+    for (final p in pages)
+      Uri.https('la.wikisource.org', '/w/index.php', {'oldid': p.first, 'action': 'raw'}),
+  ]);
+  return importMigne(
+    [for (final (i, p) in pages.indexed) (part: p.elementAtOrNull(1), text: texts[i])],
+    info,
+    division: division,
+    // The edition may be in two volumes: `Migne, Patrologia Latina 36–37`.
+    volume: RegExp(r' (\d+)$').firstMatch(work.edition!)?[1],
+  );
+}
 
 Future<ImportResult> _migneVolume(PackInfo info, Work work, Loader fetch) async {
   final place = work.place;
@@ -366,6 +390,26 @@ final List<Collection> collections = [
     build: _cts('OpenGreekAndLatin/patrologia_latina-dev/8c651f859f821f0868755596f1a513946ca25350'),
   ),
   Collection(
+    id: 'migne-latin',
+    title: 'Augustine, after Migne',
+    about:
+        'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, '
+        'On the Trinity, sermons on the Psalms and on John, letters and about ninety more',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
+        'Corpus Corporum, University of Zurich',
+    source: 'https://la.wikisource.org',
+    notes: const [
+      'The edition of J.-P. Migne (Paris 1841), a reprint of that of the Maurists: critical '
+          'editions differ. Introductions before the first chapter are by the editors.',
+    ],
+    // The server does not let web pages read its answers.
+    closedToBrowsers: true,
+    alsoMade: true,
+    build: _migneLatin,
+  ),
+  Collection(
     id: 'patrologia-latina-migne',
     title: 'Patrologia Latina (Migne), all volumes',
     about:
@@ -419,7 +463,7 @@ final List<Collection> collections = [
           'pages. Only volume 9 was corrected by hand. Lines that the program was unsure of are marked.',
       'The Latin translation, the prefaces and the notes of Migne are left out.',
     ],
-    build: (info, work, fetch) async => importMigneWork(
+    build: (info, work, fetch) async => importMigneGreek(
       await fetch(
         raw(
           'clement315/Patrologiae-Graecae-Patris-Migne/7f6462d77cbb67756fee7e4bb5bbf5ea41ce65c5/'
