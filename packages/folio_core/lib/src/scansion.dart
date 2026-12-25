@@ -131,6 +131,46 @@ class MetricalFoot {
   }
 }
 
+/// Position inside a foot, after an active syllable and a zero-based source word.
+typedef CaesuraPosition = ({int foot, int offset, int after, int wordIndex});
+
+final _greekProclitics = 'εν εις εκ ες προς προ περι υπο επι παρα κατα απο δια συν και ου μη'
+    .split(' ')
+    .toSet();
+final _greekPostpositives = 'τε γε περ ρα γαρ μεν δε δη κε κ αν μοι τοι μιν σοι με σε νυ'
+    .split(' ')
+    .toSet();
+final _latinProclitics = 'in ab sub de ad cum pro per ex sine inter post et sed aut nec si ut'
+    .split(' ')
+    .toSet();
+final _latinConnectives =
+    'et sed aut nec at atque dum nam quae qui quam quod cum si ut iam tum nunc non'
+        .split(' ')
+        .toSet();
+
+String _foldBreakWord(String word) =>
+    String.fromCharCodes(decompose(word.toLowerCase()).where((c) => c < 0x300 || c > 0x36f));
+
+int _breakPreference(CaesuraPosition cut, List<String> words, bool greek) {
+  final i = cut.wordIndex;
+  if (i < 0 || i + 1 >= words.length) return 0;
+  final left = _foldBreakWord(words[i]);
+  final right = _foldBreakWord(words[i + 1]);
+  // Keep a preposition with its complement and a postpositive with its host.
+  if (greek) {
+    var score = cut.foot == 4 ? 0 : (cut.offset == 1 ? 3 : 2);
+    if (_greekPostpositives.contains(right)) score -= 4;
+    if (_greekProclitics.contains(left)) score -= 4;
+    return score;
+  }
+  var score = cut.foot == 4 ? 2 : (cut.offset == 1 ? 3 : 1);
+  if (_latinProclitics.contains(left)) score -= 5;
+  if (_latinConnectives.contains(right)) score += 3;
+  if (const {'est', 'sunt', 'erat', 'esse', 'fuit'}.contains(right)) score -= 3;
+  if (left.length < 3) score -= 2;
+  return score;
+}
+
 /// Complete scansion of a single verse line (`DID-05`).
 ///
 /// Unresolved lines are represented explicitly (`resolved == false`, non-empty
@@ -164,8 +204,34 @@ class HexameterLineScan {
   /// Internal word break, counted in active syllables from the start of
   /// the line. An elision across a boundary precludes a pause there.
   /// A manual reading never gains an inferred break.
-  ({int foot, int offset, int after, int wordIndex})? get suggestedCaesura {
-    if (!resolved || provenance != ScanProvenance.automatic || feet.length != 6) return null;
+  CaesuraPosition? get suggestedCaesura => caesuraCandidates.firstOrNull;
+
+  /// Experimental alternative. Lexical cues can favour an editorial pause
+  /// over the conventional metrical break. Never override a stored reading.
+  CaesuraPosition? get contextualCaesura {
+    final cuts = caesuraCandidates;
+    if (cuts.isEmpty) return null;
+    if (cuts.length == 1) return cuts.first;
+    final greek = language.toLowerCase().split('-').first == 'grc';
+    final input = greek ? sourceText.replaceAll('ʼ', '’') : compose(sourceText);
+    final words = [for (final m in _wordSplitRe.allMatches(input)) m[0]!];
+    // Ties preserve the traditional order. Punctuation never supplies a label.
+    var best = cuts.first;
+    var high = _breakPreference(best, words, greek);
+    for (final cut in cuts.skip(1)) {
+      final score = _breakPreference(cut, words, greek);
+      if (score > high) {
+        best = cut;
+        high = score;
+      }
+    }
+    return best;
+  }
+
+  /// Legal central breaks before contextual ranking.
+  List<CaesuraPosition> get caesuraCandidates {
+    if (!resolved || provenance != ScanProvenance.automatic || feet.length != 6) return const [];
+    final cuts = <CaesuraPosition>[];
     final elided = {for (final e in elisions) e.fromWord};
     final greek = language.toLowerCase().split('-').first == 'grc';
     final order = greek ? [(3, 1), (3, 2), (4, 1)] : [(3, 1), (4, 1), (3, 2)];
@@ -179,9 +245,9 @@ class HexameterLineScan {
       for (var i = 0; i < foot - 1; i++) {
         after += feet[i].syllables.length;
       }
-      return (foot: foot, offset: offset, after: after, wordIndex: left);
+      cuts.add((foot: foot, offset: offset, after: after, wordIndex: left));
     }
-    return null;
+    return List.unmodifiable(cuts);
   }
 
   final String unresolvedReason;
@@ -434,6 +500,8 @@ final _quantityHints = <String, String>{
 // Soft preferences apply only to ambiguous nuclei. They never override
 // explicit lengths or length by position.
 int _longPreference(String word, int start, int end) {
+  // The initial vowel of the dative/ablative plural ending -ibus.
+  if (word.endsWith('ibus') && start == word.length - 4) return -5;
   if (word.endsWith('ai') && start == word.length - 2 && word.length > 3) return 4;
   if (end < word.length && _isVowelChar(word[end])) return -5;
   if (word == 'et' || word == 'ad' || word == 'in' || word == 'ut') return -5;
@@ -730,10 +798,22 @@ HexameterLineScan scanLatinHexameter(String line, {String ref = '', String langu
     resolved: true,
   );
   final spondaic = finalFeet[4].kind == FootKind.spondee;
-  final noBreak = scan.suggestedCaesura == null;
+  final noBreak = scan.caesuraCandidates.isEmpty;
+  // A spondaic fifth usually follows a dactyl. Keep exceptional double
+  // spondees when the heavy positions are supported independently.
+  final weakClose =
+      spondaic &&
+      finalFeet[3].kind == FootKind.spondee &&
+      active
+              .skip(active.length - 6)
+              .take(5)
+              .where((i) => !raw[i].fixedLong && raw[i].preference <= 0)
+              .length >=
+          2;
   final marked = raw.any((v) => _longVowels.contains(v.text) || v.fixedShort);
   if (!marked &&
-      (conflicts >= 3 ||
+      (weakClose ||
+          conflicts >= 3 ||
           (longEnding && conflicts > 0) ||
           (spondaic && (conflicts > 0 || doubtful >= 2 || (noBreak && !longEnding))) ||
           (!spondaic && ((longEnding && noBreak) || (doubtful >= 3 && conflicts > 0))))) {
