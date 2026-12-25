@@ -65,8 +65,9 @@ Alegreya Sans, Gentium Plus, Noto Serif Hebrew, Noto Sans Syriac, Noto Sans Copt
 Scheherazade New, and Tashkeel Kitab and Poetry Kitab by ieasybooks, which derive from
 Scheherazade New.
 
-packages/folio_tools/lib/src/arabic_typing comes from crisp-diacritics, by the owner of this
-project. Its list of words, packages/folio_tools/lib/arabic_words.xz, holds words and how
+packages/folio_tools/lib/src/font_rules and arabic_typing come from crisp-diacritics (MIT), by the
+owner of this project. The rules for Hebrew themselves are downloaded, as models are; their file is
+under the SIL Open Font License 1.1. The list of words of arabic_typing, packages/folio_tools/lib/arabic_words.xz, holds words and how
 frequent they are, counted from Wikipedia in Arabic and Moroccan Arabic (CC BY-SA 4.0), from
 "arabic_tweets_dialects" by amgadhasan (MIT) and from the Arabic Dialects Dataset by Mahmoud
 El-Haj, Paul Rayson and Mariam Aboelezz (CC BY 4.0).

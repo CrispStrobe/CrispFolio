@@ -336,8 +336,8 @@ void main() {
     for (final m in markModels) {
       double judged(double weakest) => m.judged(Reading('x', 0.3, weakest: weakest)).share;
       // Those that are compared with the texts keep the share of the whole word.
-      expect(m.measured.isEmpty, m.surer, reason: m.id);
-      if (m.surer) {
+      expect(m.measured.isEmpty, m.surer || m.rules, reason: m.id);
+      if (m.measured.isEmpty) {
         expect(judged(0.95), 0.3, reason: m.id);
         continue;
       }

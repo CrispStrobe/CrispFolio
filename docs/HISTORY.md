@@ -159,6 +159,10 @@ Completed plan items and lanes, newest first.
 - **FD-15, choices kept apart**: the app also keeps the chosen readings beside the notes
   (`choices.json`). When a text is downloaded anew and marked again, they are put back.
 - **FD-16, choices in the backup**: the backup of notes and bookmarks has them, too.
+- **FD-17, rules for older Hebrew**: `folio get marks-older-hebrew-rules` and the app offer the rules of
+  Crisp Diacritics (2.7 MB). They decide where the texts are in doubt. Words right with `wlc` and
+  `mishnah`: Rashi 82.7 % (with the model 77.7 %), Jerusalem Talmud 68.2 % (62.4 %). On 26,125 words,
+  the marks were those of the package crisp_diacritics 0.2.0.
 - **FD-12, the native library gives other readings**: the pin of CrispEmbed moved to `c82798a5`. For
   Greek (4,279 words of two speeches of Antiphon, after 21 other texts), the right reading is among
   those shown for 99.09 % of the words, before for 98.92 %. The chosen marks are the same.

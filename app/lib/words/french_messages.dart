@@ -49,6 +49,7 @@ const frenchMessages = {
   'Meanings at each place': 'Sens en contexte',
   'Ichkil 0.3.0 (Arabic diacritization, Q8_0)': 'Ichkil 0.3.0 (voyelles arabes, Q8_0)',
   'Nakdimon 2.0.0 (Modern Hebrew niqqud, F16)': 'Nakdimon 2.0.0 (niqqud hébreu moderne, F16)',
+  'Crisp Diacritics (rules for older Hebrew)': 'Crisp Diacritics (règles pour l’hébreu ancien)',
   'older-hebrew-points (Biblical/Mishnaic niqqud, Q8_0)':
       'older-hebrew-points (niqqud biblique/mishnaïque, Q8_0)',
   'ancient-greek-accents (polytonic diacritics, Q8_0)':
@@ -435,6 +436,7 @@ const frenchMessages = {
   'Backup "choices" must be an object': 'Sauvegarde endommagée : « choices » doit être un objet',
   'Each chosen reading needs its place, word, number and marks':
       'Sauvegarde endommagée : des champs manquent à une lecture choisie',
+  'This is no file with rules for Hebrew': 'Ce fichier ne contient pas de règles pour l’hébreu',
   'Each reading place must be a string':
       'Sauvegarde endommagée : chaque repère de lecture doit être un texte',
 

@@ -1,0 +1,127 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:archive/archive.dart';
+import 'package:folio_core/folio_core.dart' show Reading, compose, decompose, isMark, wordPattern;
+
+import 'gsub.dart';
+
+/// Points Hebrew by the substitution rules of the font Niqqud Noto, so that a
+/// text says what the font would show. The letters stay as they are, and so do
+/// marks that are there.
+///
+/// After `Diacritizer` of the package crisp_diacritics 0.2.0 (MIT License,
+/// Copyright (c) 2026 CrispStrobe). Its rules file `hebrew.cdr` is under the SIL
+/// Open Font License 1.1.
+class RuleMarker {
+  RuleMarker._(this._table, this._glyphs, this._marks, this._blank);
+
+  factory RuleMarker.ofFile(Uint8List file) {
+    if (!isRules(file)) throw _wrong;
+    final Uint8List data;
+    try {
+      data = XZDecoder().decodeBytes(file);
+    } catch (_) {
+      throw _wrong;
+    }
+    if (data.length < 8 || ascii.decode(data.sublist(0, 4), allowInvalid: true) != 'CDR1') {
+      throw _wrong;
+    }
+    final end = 8 + ByteData.sublistView(data).getUint32(4);
+    if (end > data.length) throw _wrong;
+    final header = jsonDecode(utf8.decode(data.sublist(8, end))) as Map<String, Object?>;
+    if (header['script'] != 'hebr') throw _wrong;
+    Map<int, T> table<T>(String key) => {
+      for (final MapEntry(:key, :value) in (header[key]! as Map<String, Object?>).entries)
+        int.parse(key): value as T,
+    };
+    final glyphs = table<int>('characters');
+    return RuleMarker._(
+      GsubTable(
+        Uint8List.sublistView(data, end),
+        glyphCount: header['glyphs']! as int,
+        marks: (header['marks']! as List).cast(),
+        lookups: (header['lookups']! as List).cast(),
+      ),
+      glyphs,
+      {
+        for (final MapEntry(key: rune, value: glyph) in glyphs.entries)
+          if (isMark(rune)) glyph: [rune],
+        for (final MapEntry(:key, :value) in table<String>('markers').entries)
+          key: value.runes.toList(),
+      },
+      header['blank']! as int,
+    );
+  }
+
+  /// Whether [file] can be one, and no model. It is compressed with XZ.
+  static bool isRules(Uint8List file) =>
+      file.length > 5 && String.fromCharCodes(file.sublist(1, 5)) == '7zXZ';
+
+  static const _wrong = FormatException('This is no file with rules for Hebrew');
+
+  final GsubTable _table;
+  final Map<int, int> _glyphs;
+
+  /// The marks that a glyph stands for.
+  final Map<int, List<int>> _marks;
+  final int _blank;
+
+  /// The reading of each word of [text]. Its share is 0, as rules do not say how
+  /// sure they are. Abbreviations and single letters stay bare.
+  List<Reading> read(String text) {
+    // Each letter with the marks behind it: where it starts, and its runes.
+    final letters = <(int, List<int>)>[];
+    var at = 0;
+    for (final rune in text.runes) {
+      if (letters.isNotEmpty && isMark(rune)) {
+        letters.last.$2.add(rune);
+      } else {
+        letters.add((at, [rune]));
+      }
+      at += rune > 0xFFFF ? 2 : 1;
+    }
+    final run = GlyphRun(
+      [
+        for (final (_, runes) in letters)
+          for (final r in runes) _glyphs[r] ?? (isMark(r) ? _blank : 0),
+      ],
+      [
+        for (final (i, (_, runes)) in letters.indexed)
+          for (final _ in runes) i,
+      ],
+    );
+    _table.apply(run);
+    final added = [for (final _ in letters) <int>[]];
+    for (final (i, glyph) in run.glyphs.indexed) {
+      added[run.sources[i]].addAll(_marks[glyph] ?? const []);
+    }
+    var next = 0;
+    return [
+      for (final word in wordPattern.allMatches(text))
+        () {
+          final marked = StringBuffer();
+          while (next < letters.length && letters[next].$1 < word.end) {
+            final (start, runes) = letters[next];
+            if (start >= word.start) {
+              marked.write(String.fromCharCodes(_withMarks(runes, added[next])));
+            }
+            next++;
+          }
+          final read = compose('$marked');
+          return Reading(read == compose(word[0]!) ? word[0]! : read, 0);
+        }(),
+    ];
+  }
+
+  static List<int> _withMarks(List<int> letter, List<int> added) {
+    final there = decompose(String.fromCharCodes(letter));
+    // A shin has one dot: that which was printed.
+    final dotted = there.contains(0x5C1) || there.contains(0x5C2);
+    return [
+      ...letter,
+      for (final mark in added.toSet())
+        if (!there.contains(mark) && !(dotted && (mark == 0x5C1 || mark == 0x5C2))) mark,
+    ];
+  }
+}

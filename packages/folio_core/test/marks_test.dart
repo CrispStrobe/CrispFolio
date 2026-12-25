@@ -45,6 +45,29 @@ void main() {
     expect(hebrew.restore('חדש', model: [model.last], surer: true).single.text, 'חָדָשׁ');
   });
 
+  test('rules are compared with the texts, as they do not say how sure they are', () {
+    final hebrew = Marker('he')..learn('דָּבָר דָּבָר דָּבָר דֶּבֶר דֶּבֶר בָּרָא');
+    MarkedWord read(String word, String rule) =>
+        hebrew.restore(word, model: [Reading(rule, 0)], rules: true).single;
+    final alone = hebrew.restore('דבר').single;
+    expect((alone.text, alone.share < 0.9), ('דָּבָר', true));
+
+    final same = read('דבר', 'דָּבָר');
+    expect((same.marking, same.share), (Marking.added, alone.share));
+
+    final listed = read('דבר', 'דֶּבֶר');
+    expect((listed.marking, listed.text), (Marking.modelled, 'דֶּבֶר'));
+    expect(listed.share, Marker.listedByRules);
+    expect(listed.readings, hasLength(2), reason: 'each reading is named once');
+    expect(listed.readings.last.share, closeTo(0.45 * alone.share, 1e-9));
+
+    expect(read('דבר', 'דִּבֵּר').share, Marker.newByRules);
+    expect(read('חדש', 'חָדָשׁ').share, Marker.newByRules);
+    // An abbreviation, to which the rules add nothing.
+    expect(read('חדש', 'חדש').marking, Marking.unknown);
+    expect(read('דבר', 'דבר').text, 'דָּבָר');
+  });
+
   test('what else a model would read comes after the readings of the texts', () {
     const others = ['דָּבָר', 'דֹּבֵר'];
     List<Reading> read(double share) =>
