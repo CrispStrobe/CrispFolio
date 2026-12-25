@@ -848,7 +848,21 @@ def hadith():
                   w['author'], w['title'], w['edition_title'], w['file'], w['licence'], w['credit'])
 
 
+def plato():
+    data = json.loads(read(HERE + '/tool/plato_works.json'))
+    for w in data['works']:
+        tlg = w['tlg'].split('-')[-1]
+        base = f'tlg0059.tlg{tlg}.plato'
+        for vid in ('grc', 'eng', 'jowett'):
+            v = w['variants'].get(vid)
+            if not v:
+                continue
+            yield row(f"{base}-{vid}", v['language'], v['bytes'], w['author'], w['title'],
+                      v.get('edition') or '', v['file'], v['licence'], v['credit'])
+
+
 COLLECTIONS = {
+    'plato': plato,
     'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
     'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
     'first1k': lambda: cts('OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173'),

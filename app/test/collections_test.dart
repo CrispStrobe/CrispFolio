@@ -20,7 +20,7 @@ void main() {
       expect(heading('Collections'), findsOneWidget);
       expect(find.byType(OfferTile), findsNothing);
 
-      await tester.enterText(find.byType(TextField), 'plato ion burnet');
+      await tester.enterText(find.byType(TextField), 'plato ion burnet perseus');
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pumpAndSettle();
       expect(find.text('1 work'), findsOneWidget);

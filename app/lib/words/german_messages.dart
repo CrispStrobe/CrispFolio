@@ -374,6 +374,14 @@ const germanMessages = {
   'Analysis worker exited unexpectedly': 'Die Analyse im Hintergrund ist unerwartet abgebrochen',
   'Background worker exited unexpectedly': 'Die Arbeit im Hintergrund ist unerwartet abgebrochen',
   'The model does not know names': 'Das Modell kennt keine Namen',
+
+  // Plato collection
+  'Plato: complete works': 'Platon: Sämtliche Werke',
+  'The 36 works of the Thrasyllan Plato in Burnet’s Greek, with English Loeb translations and Jowett’s alternate version for twelve works, cited by Stephanus section':
+      'Die 36 Werke des thrasyllischen Platon auf Griechisch bei Burnet, mit englischen Loeb-Übersetzungen und Jowetts Alternativfassung für zwölf Werke, zitiert nach Stephanus-Abschnitten',
+  'Plato text is not a list': 'Platon-Text ist keine Liste',
+  'Plato row is not an object': 'Platon-Zeile ist kein Objekt',
+  'Plato row needs ref and text': 'Platon-Zeile braucht Abschnitt und Text',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

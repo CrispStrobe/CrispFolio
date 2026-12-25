@@ -15,6 +15,7 @@ import 'loader.dart';
 import 'migne.dart';
 import 'migne_greek.dart';
 import 'ocr.dart';
+import 'plato.dart';
 import 'report.dart';
 import 'scta.dart';
 import 'paged_tei.dart';
@@ -215,7 +216,7 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.
-const _catalogCommit = 'd531800b13b0452e2203c1e33abf5530ab36548e';
+const _catalogCommit = '60ca1628fbbacfbccfbf37dc1e20f275927c47a7';
 Uri _catalog(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_catalogCommit/$place',
 );
@@ -237,6 +238,9 @@ Future<ImportResult> _benYehuda(PackInfo info, Work work, Loader fetch) async =>
 
 Future<ImportResult> _hadith(PackInfo info, Work work, Loader fetch) async =>
     importHadith(await fetch(_catalog(work.place)), info);
+
+Future<ImportResult> _plato(PackInfo info, Work work, Loader fetch) async =>
+    importPlato(await fetch(_catalog(work.place)), info);
 
 /// The place is the division of the work, a semicolon, and the versions of its
 /// pages as in [_pages].
@@ -328,6 +332,30 @@ Future<List<TextPage>> _pages(String base, Work work, Loader fetch) async {
 
 /// The collections, whose terms have been reviewed for each of their texts.
 final List<Collection> collections = [
+  Collection(
+    id: 'plato',
+    title: 'Plato: complete works',
+    about:
+        'The 36 works of the Thrasyllan Plato in Burnet’s Greek, with English Loeb translations '
+        'and Jowett’s alternate version for twelve works, cited by Stephanus section',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'The Plato Reader, John H. Boyer (code MIT), https://github.com/johnhboyer-sys/plato-reader; '
+        'Greek: John Burnet, Opera (OCT 1900–07), released CC0 1.0; English: public-domain Loeb '
+        'translations via Perseus TEI (CC BY-SA 4.0); Jowett (3rd ed. 1892, public domain)',
+    source: 'https://plato.johnhboyer.com',
+    notes: const [
+      'Greek text: Burnet’s Oxford edition, released CC0 1.0 by The Plato Reader; rows follow the '
+          'Stephanus sections (for example 17a) and carry the printed Greek speaker sigla.',
+      'English translations: Fowler, Lamb, Bury and Shorey (Loeb Classical Library, public domain), '
+          'with Perseus TEI encoding CC BY-SA 4.0. These rows are download-only and omitted from '
+          'store builds.',
+      'Jowett’s public-domain third edition (1892) is offered for twelve works; the aligned rows '
+          'are CC BY-SA 4.0 and download-only. The reader’s morphology and LSJ data are not included.',
+      'For word-by-word analysis, add the GLAUx edition of the same work as an aid to the Greek text.',
+    ],
+    build: _plato,
+  ),
   Collection(
     id: 'perseus-greek',
     title: 'Perseus: Greek',

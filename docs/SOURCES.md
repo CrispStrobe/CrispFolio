@@ -52,6 +52,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `perseus-greek`, `perseus-latin` | PerseusDL/canonical-greekLit and canonical-latinLit | 1,612 and 520 | CC BY-SA 4.0 | Editions and English translations |
 | `first1k` | OpenGreekAndLatin/First1KGreek | 1,203 | CC BY-SA 4.0 | Without the Coptic Mark, which has terms of its own |
 | `glaux` | GLAUx, alekkeersmaekers/glaux | 1,241 | CC BY-SA 4.0; some CC BY-NC-SA 4.0 | Lemma, form and syntax, mostly by a program. The Septuagint is part of it. Each text also has the terms of its source: those with ND or GPL terms, and those taken from the NA text or OpenEdition, are left out |
+| `plato` | The Plato Reader, `johnhboyer-sys/plato-reader` at `2042e5abe12b1db32bdecd5747a51032e20e5dd3` | 36 Greek, 36 primary English and 12 Jowett variants (84) | Greek CC0 1.0; English and aligned Jowett rows CC BY-SA 4.0 | Burnet’s Greek from the team’s CC0 release, with public-domain Loeb translations (Fowler, Lamb, Bury, Shorey) via Perseus TEI and Jowett 1892 for twelve works. Rows follow Stephanus sections (`17a`) and carry the printed speaker sigla; only text rows are mirrored, not the reader’s web app, morphology or LSJ data. Greek works are store-safe; the translations are download-only and omitted from store builds. For word analysis, add the matching GLAUx work as an aid |
 | `diorisis` | The Diorisis Ancient Greek Corpus, figshare 6187256 | 820 | CC BY-SA 3.0 | 10.2 million words, converted from Beta Code. The page says CC BY 4.0, but every file says CC BY-SA 3.0 US, so that is what we name. Where the program could not decide, all analyses are kept. Figshare refuses web pages, so not in the web app |
 | `patrologia-graeca` | Calfa and GREgORI, Zenodo 19915273 | 28 | CC BY 4.0 | Recognised and analysed by a program. Cited by page and line of the scan, not by Migne's columns |
 | `patrologia-graeca-migne` | Internet Archive `pub_patrologia-graeca` (157 volumes), other public-domain Internet Archive copies for volumes 41–44, and clement315’s Greek text for 99 volumes (102 parts) at commit `7f6462d` | 164 works, covering all 161 volumes | Public domain; clement315 texts CC BY 4.0 | Complete Migne Series Graeca. clement315’s Greek-only text is used where available; the rest is raw Internet Archive OCR (microfilm and scans). Volumes 41–44 are from Google-digitised public-domain copies. OCR is not proofread |
@@ -219,12 +220,13 @@ manifest.jsonl
 audit/
 ```
 
-At HF commit `d531800` it holds 1,627 files (716.1 MB, 151 authors, 1,470 works, 1,611 sources,
-1,627 variants). `tool/build_hf_catalog.py` checks every file and writes the catalog, manifest,
-dataset card and audit snapshots; the old source-first paths were removed. Existing app
-collections still name the fixed commit `ddcb489`; new catalog collections name `d531800`.
-`tool/mirror_vetera_novis.py` and `tool/aggregate_hf.py` now follow the catalog paths and leave
-the root catalog files to `build_hf_catalog.py`.
+At HF commit `60ca1628fbbacfbccfbf37dc1e20f275927c47a7` it holds 1,711 files (729.2 MB, 151 authors,
+1,506 works, 1,647 sources, 1,711 variants). `tool/build_hf_catalog.py` checks every file and writes
+the catalog, manifest, dataset card and audit snapshots; the old source-first paths were removed.
+Existing app collections still name the fixed commit `ddcb489`; new catalog collections name
+`60ca1628fbbacfbccfbf37dc1e20f275927c47a7`. `tool/mirror_vetera_novis.py` and
+`tool/aggregate_hf.py` now follow the catalog paths and leave the root catalog files to
+`build_hf_catalog.py`.
 
 Unvocalized test collections (all store-safe): `byzantine-nt` (27 CC0/public-domain Byzantine
 Greek NT books, 3.7 MB), `greek-nt-editions` (135 books across five public-domain unaccented
@@ -246,13 +248,30 @@ Arabic hadith texts are public domain; the CSV was originally prepared by IslamW
 (`ceefour/hadith-islamware`). The upstream repository's vocalized files with commentary were not
 mirrored. The new `LicenseRef-ODbL-1.0` entry in `folio_core` carries the share-alike flag.
 
+### The Plato Reader
+
+The `plato` collection follows [The Plato Reader](https://plato.johnhboyer.com) by John H. Boyer
+(code MIT, `johnhboyer-sys/plato-reader`, commit `2042e5abe12b1db32bdecd5747a51032e20e5dd3`).
+It carries the 36-work Thrasyllan canon in Burnet's Oxford text (released CC0 1.0 in the project's
+`corpus/greek`), the facing public-domain Loeb translations by Fowler, Lamb, Bury and Shorey
+(taken through Perseus TEI encoding, CC BY-SA 4.0), and Jowett's third edition (1892, public
+domain) for twelve works with aligned rows distributed under CC BY-SA 4.0. Rows are Stephanus
+sections (`2a`, `17a`, …) with the printed Greek sigla and English speaker lead-ins; one JSON row
+list per work and variant lives under
+`authors/plato/works/<work>/plato-reader/{grc,eng,jowett}.json`. Snapshot and per-book source hashes:
+`tool/plato_works.json`. Only text rows are mirrored: the reader's Morpheus/LSJ morphology is not,
+and the texts have no lemma or morphology layers themselves. Add the GLAUx edition of the same work
+as a reading aid for word analysis (the Greek work IDs are `tlg0059.tlgNNN.plato-grc`, so the app
+finds `glaux.0059-NNN` automatically). The Greek texts are store-safe; the English and Jowett
+variants are download-only and omitted from store builds.
+
 ### Cleared-source aggregation
 
 Per-item dates, evidence links, verdicts and source hashes are in `tool/hf_clearance.json`.
 `tool/aggregate_hf.py` verifies the hashes of the cleared sources and writes them into the
 catalog tree of [`cstr/crispfolio-sources`](https://huggingface.co/datasets/cstr/crispfolio-sources);
-`tool/build_hf_catalog.py` combines them with all other mirrored collections (1,627 files at
-`d531800`). The app exposes the Bonaventure and other
+`tool/build_hf_catalog.py` combines them with all other mirrored collections (1,711 files at
+`60ca162`). The app exposes the Bonaventure and other
 cleared texts through the `bonaventure` (24 works) and `public-domain` (15 works) collections, plus
 the separate `scta` collection (210 works; three of its files hold no text). Their readers use `importOcr`, which removes the known
 Archive.org/Google digitisation boilerplate while preserving the printed OCR text and its warnings. A build with `--dart-define=FOLIO_STORE_BUILD=true`

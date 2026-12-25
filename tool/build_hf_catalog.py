@@ -418,6 +418,46 @@ def main() -> int:
             "source_url": w["source_url"],
         })
 
+    # 9. The Plato Reader: Burnet Greek (CC0) and public-domain translations.
+    plat = json.load(open(os.path.join(ROOT, "tool", "plato_works.json"), encoding="utf-8"))
+    for w in plat["works"]:
+        aid, wid, sid = "plato", w["slug"], "plato-reader"
+        c.add_author(aid, w["author"])
+        c.add_work(aid, wid, w["title"])
+        c.add_source(aid, wid, sid, {
+            "title": "The Plato Reader (Greek and facing English, Stephanus sections)",
+            "publisher": "The Plato Reader / John H. Boyer",
+            "year": "2026",
+            "editor": "John Burnet (Greek); translators per variant",
+            "licence": "Mixed: Greek CC0 1.0; English CC BY-SA 4.0",
+            "credit": plat.get("note", ""),
+            "url": plat["source"],
+            "site": plat.get("site"),
+            "source_commit": plat.get("commit"),
+            "works_ts_url": plat.get("works_ts_url"),
+            "notes": "Derived from the deployed data of The Plato Reader; only the text rows are "
+                     "mirrored, not the web app, morphology or LSJ data.",
+            "original_title": w.get("greek_title"),
+            "abbreviation": w.get("abbr"),
+            "period": w.get("period"),
+            "authenticity": w.get("authenticity"),
+            "narrator": w.get("narrator"),
+            "books": w.get("books"),
+            "checked": plat.get("checked"),
+        })
+        for vid, v in w["variants"].items():
+            path = v["file"]
+            size, sha = c.file_info(path)
+            c.add_variant(aid, wid, sid, vid, {
+                "path": path, "language": v["language"], "format": "json",
+                "licence": v["licence"], "credit": v["credit"],
+                "bytes": size, "sha256": sha, "quality": "aligned-transcription",
+                "edition": v.get("edition", ""),
+                "translator": v.get("translator"),
+                "notes": f"{v.get('rows', 0)} Stephanus section rows; text only, with speaker labels.",
+                "source_books": v.get("source_books", []),
+            })
+
     c.write()
 
     # Snapshot copies for auditability.
@@ -432,6 +472,7 @@ def main() -> int:
         (os.path.join(ROOT, "tool", "greek_editions_works.json"), "greek_editions_works.json"),
         (os.path.join(ROOT, "tool", "sefaria_hebrew_works.json"), "sefaria_hebrew_works.json"),
         (os.path.join(ROOT, "tool", "hadith_works.json"), "hadith_works.json"),
+        (os.path.join(ROOT, "tool", "plato_works.json"), "plato_works.json"),
     ):
         shutil.copyfile(src, os.path.join(audit, name))
 
@@ -532,6 +573,13 @@ tables under `catalog/` are the same data split by level.
   Sunan al-Darimi). Database under ODbL 1.0 / DbCL 1.0 (download-only,
   share-alike; omitted from store builds); Arabic hadith texts public domain.
   Snapshot: `audit/hadith_works.json`.
+
+- **The Plato Reader:** {len(plat['works'])} works in {sum(len(w['variants']) for w in plat['works'])}
+  variants — Burnet's Greek (CC0 1.0, 36 files), public-domain Loeb translations
+  via Perseus TEI encoding (CC BY-SA 4.0, 36 files), and Jowett's 3rd edition
+  (CC BY-SA 4.0 aligned rows, {sum(1 for w in plat['works'] if 'jowett' in w['variants'])} files).
+  Rows follow Stephanus sections with speaker sigla; only text rows are mirrored,
+  not the reader's morphology/LSJ data. Snapshot: `audit/plato_works.json`.
 
 Total: **{len(c.variants)} files**, **{total_bytes / 1e6:.1f} MB**.
 
