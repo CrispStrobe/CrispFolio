@@ -27,7 +27,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    volumes of the Internet Archive (`patrologia-latina-migne` and the rest of
    `patrologia-graeca-migne`) have them only in the heads of their pages, where many are misread.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
-   now (docs/SOURCES.md): by size Haymo, Hincmar, Smaragdus, Remigius, Rufinus, Gregory of Tours, Ratramnus
+   now (docs/SOURCES.md): by size Haymo, Smaragdus, Remigius, Rufinus, Odo of Cluny, Gregory of Tours
    and others. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now

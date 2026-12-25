@@ -115,6 +115,9 @@ class _Migne {
           '^\\x01(?<n$i>)'
         else if (w == '@')
           '\\((?:C(?:ap|AP)(?:ut|UT)?\\.? (?<c$i>[IVXLC]+)\\.?\\s*-*\\s*)?V(?:ers|ERS)\\.\\s+(?<n$i>\\d+)[^()]{0,40}\\.\\s?\\)'
+              // `CAP. II.--VERS. 1, 2.` as a line, `VERS. 3:--` within one.
+              '|(?:^(?:CAP\\. ?(?<d$i>[IVXLC]+)\\.\\s*--\\s*)?(?=VERS)|(?=VERS\\.\\s*\\d[^()\\n]{0,15}--))'
+              'VERS\\.\\s*(?<h$i>\\d+)\\.?(?:(?:,| et|-)\\s?\\d+)*[.:]?(?:\\s?--|(?=\\s))'
         else if (w == 'CAP' && !words.contains('@'))
           '\\((?:CAP|Cap)(?:UT|ut)?\\.? (?<n$i>[IVXLC]+|\\p{L}{4,})(?<h$i>)\\.?\\)\\.?'
         else if (w == 'CAP')
@@ -124,7 +127,7 @@ class _Migne {
         else if (w == '%')
           '(?:^:?|(?<=[.?!»)]\\s))(?:QUAEST(?:IO)?\\.? )?(?:[IVXLC]+-)?(?<n$i>[IVXLC]+)\\.(?=\\s)'
         else
-          '(?<!\\p{L})(?:$w)\\s+(?:ALTERUM\\s+)?:?(?<n$i>[IVXLC]+(?!\\p{L})|\\d+(?=\\.)|\\p{Lu}{4,}(?:\\s+(?:ET\\s+)?\\p{Lu}{4,})?(?!\\p{L}))',
+          '(?<!\\p{L})(?:$w)${w.startsWith('CAPUT') ? '\\.?' : ''}\\s+(?:ALTERUM\\s+)?:?(?<n$i>[IVXLC]+(?!\\p{L})|\\d+(?=\\.)|\\p{Lu}{4,}(?:\\s+(?:ET\\s+)?\\p{Lu}{4,})?(?!\\p{L}))',
     ].join('|'),
     unicode: true,
     multiLine: true,
@@ -162,11 +165,11 @@ class _Migne {
       _add(text.substring(from, m.start), heading, deeper: next > level);
       from = m.end;
       if (words[next] == '@') {
-        final chapter = m.namedGroup('c$next');
+        final chapter = m.namedGroup('c$next') ?? m.namedGroup('d$next');
         if (chapter != null && next > 0) _enter(next - 1, _roman(chapter));
         _inPreface = false;
         // `(Vers. 3, 4.)` stays, since the reference has only the first.
-        if (!RegExp(r'\.\s+\d+\.?\s*\)$').hasMatch(m[0]!)) from = m.start;
+        if (!RegExp(r'\.\s*\d+[.:]?\s*(?:\)|--)?$').hasMatch(m[0]!)) from = m.start;
       }
       final after = _isNumber(next)
           ? null
@@ -260,9 +263,9 @@ class _Migne {
   /// The letters within a column (`0307A`, `0307B`) are not marked.
   String? _lastColumn;
 
-  int _levelOf(RegExpMatch m) => [for (var i = 0; i < words.length; i++) i].firstWhere(
-    (i) => m.namedGroup('n$i') != null || words[i] == 'CAP' && m.namedGroup('h$i') != null,
-  );
+  int _levelOf(RegExpMatch m) => [
+    for (var i = 0; i < words.length; i++) i,
+  ].firstWhere((i) => m.namedGroup('n$i') != null || _isBible(i) && m.namedGroup('h$i') != null);
 
   int? _numberIn(RegExpMatch m, int level) {
     final s = m.namedGroup('n$level') ?? m.namedGroup('h$level')!;
@@ -283,7 +286,11 @@ class _Migne {
   bool _accepts(int level, int? n, RegExpMatch m, String text, int sectionEnd) {
     if (n == null) return false;
     // A verse before the last is quoted from elsewhere.
-    if (words[level] == '@') return m.namedGroup('c$level') != null || n >= numbers[level];
+    if (words[level] == '@') {
+      return m.namedGroup('c$level') != null ||
+          m.namedGroup('d$level') != null ||
+          n >= numbers[level];
+    }
     if (words[level] == 'CAP') return n == numbers[level] + 1 || words.contains('@');
     if (!_isNumber(level)) return true;
     final last = numbers[level];
@@ -293,9 +300,22 @@ class _Migne {
     // this is another number.
     final due = RegExp('(?:^|[\\s:—-])${last + 1}\\.\\s', multiLine: true);
     final begins = m.start == 0 || text[m.start - 1] == '\n' || text[m.start - 1] == ':';
-    if (words[level] == '%') return begins;
+    if (words[level] == '%')
+      return begins ||
+          n == last + 2 && _afterWord(m, text) && !_comes(last + 1, text.substring(m.end));
     return (_fresh || begins || n <= last + 3) && !due.hasMatch(text.substring(m.end, sectionEnd));
   }
+
+  /// Whether a sentence ends before the number: `plena. XL.`, not `Psal. XL.`
+  static bool _afterWord(RegExpMatch m, String text) => RegExp(
+    r'\p{Ll}{5,}[.?!»)]+\s$',
+    unicode: true,
+  ).hasMatch(text.substring(max(0, m.start - 20), m.start));
+
+  static bool _comes(int n, String text) => RegExp(
+    r'(?:^:?|[.?!»)]\s)([IVXLC]+)\.\s',
+    multiLine: true,
+  ).allMatches(text).any((m) => _roman(m[1]!) == n);
 
   /// Goes to the division [n] of a [level], where the [next] such heading has a
   /// number too.
@@ -648,6 +668,14 @@ String _plain(String source, {bool headings = false, bool titled = true}) {
   if (!titled && title.isNotEmpty) {
     text = text.replaceFirst(RegExp('^${RegExp.escape(title)}\\s*\\n', multiLine: true), '');
   }
+  // The title once more, before and after a line that names the edition.
+  text = text.replaceFirstMapped(
+    RegExp(
+      r"^([^\n:]{5,80})\n+\1 \([^\n]*, J\. P\. Migne\n(?:\d{2,3}\.\d{4}[A-D]?\n)?\s*(?=\1\n)",
+      multiLine: true,
+    ),
+    (_) => '',
+  );
   // So many asterisks refer to notes that the page does not have. A few may be those of Origen.
   final stars = RegExp(r'(?<=[\p{L},]) \*(?= \p{L})', unicode: true);
   if (stars.allMatches(text).length > 100) text = text.replaceAll(stars, '');
@@ -683,7 +711,7 @@ String _plain(String source, {bool headings = false, bool titled = true}) {
 /// Lines that are not Migne's: contents with links, titles, notes on the file.
 final _added = RegExp(
   r"^(?:'*\[\[Patrologia Latina/.*|\*+ *\[\[.*| ?- +[A-Z]{2,}.*|"
-  r"[^\n]*Corpus Corporum project[^\n]*|cc_id:.*|(?:[A-Z]+ CLASSIS|CLASSIS [A-Z]+)\b.*(?:\n+(?:Epistolae quas|COMPLECTENS) .*)?|.*\([^()\n]*\), J\. P\. Migne|"
+  r"[^\n]*Corpus Corporum project[^\n]*|cc_id:.*|(?:[A-Z]+ CLASSIS|CLASSIS [A-Z]+)\b.*(?:\n+(?:Epistolae quas|COMPLECTENS) .*)?|.*\((?:[^()\n]|\([^()\n]*\))*\), J\. P\. Migne|J\. P\. Migne|'''[^'\n]*'*,'*|"
   r"\d{2,3}\.\d{4}[A-D]?|p\. \d{4}[A-D]?|Quotation analysis|[1c¶]|'''[^'\n]*'''|\(no apparatus\)|\* ?ADMONITIO DE SEQUENTIBUS[^\n]*)[ \t]*$",
   multiLine: true,
 );

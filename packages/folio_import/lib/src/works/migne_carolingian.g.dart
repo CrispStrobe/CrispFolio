@@ -7,6 +7,7 @@ migne-carolingian.eriugena-homilia-in-prologum	la	77	Iohannes Scotus Eriugena	Ho
 migne-carolingian.eriugena-in-ioannem	la	142	Iohannes Scotus Eriugena	Commentarius in Evangelium secundum Ioannem	Migne, Patrologia Latina 122	FRAGMENTUM,¶;263970
 migne-carolingian.eriugena-in-mysticam-theologiam	la	36	Iohannes Scotus Eriugena	Expositiones in Mysticam theologiam S. Dionysii (auctor dubius)	Migne, Patrologia Latina 122	CAPITULUM,¶;206431
 migne-carolingian.eriugena-versus	la	42	Iohannes Scotus Eriugena	Versus	Migne, Patrologia Latina 122	=,/;257785
+migne-carolingian.eriugena-versio-dionysii	la	428	Iohannes Scotus Eriugena	Versio operum sancti Dionysii Areopagitae	Migne, Patrologia Latina 122	*,CAPITULUM,¶;264832
 migne-carolingian.alcuinus-adversus-haeresin-felicis	la	93	Alcuinus	Adversus haeresin Felicis	Migne, Patrologia Latina 101	%,~Frob.;264984
 migne-carolingian.alcuinus-contra-elipandum	la	113	Alcuinus	Contra epistulam sibi ab Elipando directam	Migne, Patrologia Latina 101	LIBER,%,~Frob.;228142
 migne-carolingian.alcuinus-contra-felicem	la	318	Alcuinus	Contra Felicem Urgellitanum	Migne, Patrologia Latina 101	LIBER,%,~Frob.;228141
@@ -75,4 +76,71 @@ migne-carolingian.paschasius-in-lamentationes	la	575	Paschasius Radbertus	In Lam
 migne-carolingian.paschasius-in-matthaeum	la	3369	Paschasius Radbertus	Expositio in Matthaeum	Migne, Patrologia Latina 120	LIBER,¶,~Sirm.;206080=1|206081=2|206082=3|206085=4|206083=5|206084=6|206099=7|206098=8|206100=9|206106=10|206107=11|206108=12
 migne-carolingian.paschasius-in-psalmum-44	la	53	Paschasius Radbertus	Expositio in Psalmum XLIV	Migne, Patrologia Latina 120	LIBER,¶,~Sirm.;264021
 migne-carolingian.paschasius-vita-adalhardi	la	128	Paschasius Radbertus	Vita sancti Adalhardi	Migne, Patrologia Latina 120	#;264852
+migne-carolingian.ratramnus-contra-graecorum-opposita	la	689	Ratramnus Corbeiensis	Contra Graecorum opposita	Migne, Patrologia Latina 121	LIBER,CAPUT,¶;206168
+migne-carolingian.ratramnus-de-corpore-et-sanguine-domini	la	62	Ratramnus Corbeiensis	De corpore et sanguine Domini	Migne, Patrologia Latina 121	%;206380
+migne-carolingian.ratramnus-de-cynocephalis	la	9	Ratramnus Corbeiensis	Epistula de Cynocephalis	Migne, Patrologia Latina 121	¶;206381
+migne-carolingian.ratramnus-de-nativitate-christi	la	60	Ratramnus Corbeiensis	De nativitate Christi	Migne, Patrologia Latina 121	CAPUT,¶;206156
+migne-carolingian.ratramnus-de-praedestinatione	la	203	Ratramnus Corbeiensis	De praedestinatione Dei	Migne, Patrologia Latina 121	LIBER,¶;206128
+migne-carolingian.prudentius-ad-hincmarum-et-pardulum	la	106	Prudentius Trecensis	Epistula ad Hincmarum et Pardulum	Migne, Patrologia Latina 115	CAPUT,¶;256880
+migne-carolingian.prudentius-annales	la	88	Prudentius Trecensis	Annales Bertiniani (835–861)	Migne, Patrologia Latina 115	¶;228967
+migne-carolingian.prudentius-de-praedestinatione	la	1038	Prudentius Trecensis	De praedestinatione contra Iohannem Scotum	Migne, Patrologia Latina 115	CAPUT,¶;210313
+migne-carolingian.prudentius-de-vita-et-morte-maurae	la	19	Prudentius Trecensis	Sermo de vita et morte gloriosae virginis Maurae	Migne, Patrologia Latina 115	¶;257837
+migne-carolingian.prudentius-florilegium	la	51	Prudentius Trecensis	Florilegium ex sacra Scriptura	Migne, Patrologia Latina 115	¶;210309
+migne-carolingian.florus-adversus-amalarium	la	70	Florus Lugdunensis	Opuscula adversus Amalarium	Migne, Patrologia Latina 119	%,#;206001
+migne-carolingian.florus-adversus-iohannem-scotum	la	418	Florus Lugdunensis	Liber adversus Iohannem Scotum	Migne, Patrologia Latina 119	CAPUT,¶;206023
+migne-carolingian.florus-carmina-religiosa	la	50	Florus Lugdunensis	Carmina religiosa	Migne, Patrologia Latina 119	=,/;257053
+migne-carolingian.florus-carmina-varia	la	22	Florus Lugdunensis	Carmina varia	Migne, Patrologia Latina 119	=,/;256939
+migne-carolingian.florus-de-electionibus-episcoporum	la	8	Florus Lugdunensis	Liber de electionibus episcoporum	Migne, Patrologia Latina 119	%;205992
+migne-carolingian.florus-de-expositione-missae	la	169	Florus Lugdunensis	De expositione missae	Migne, Patrologia Latina 119	#;206000
+migne-carolingian.florus-in-epistulas-pauli	la	374	Florus Lugdunensis	Expositio in epistulas beati Pauli	Migne, Patrologia Latina 119	*,CAPUT,¶;264016
+migne-carolingian.florus-sermo-de-praedestinatione	la	12	Florus Lugdunensis	Sermo de praedestinatione	Migne, Patrologia Latina 119	¶;206002
+migne-carolingian.hincmarus-ad-episcopos-regni	la	27	Hincmarus Remensis	Ad episcopos regni	Migne, Patrologia Latina 125	CAP\.,¶;228378
+migne-carolingian.hincmarus-ad-ludovicum-balbum	la	16	Hincmarus Remensis	Instructio ad Ludovicum Balbum	Migne, Patrologia Latina 125	CAP\.,¶;228373
+migne-carolingian.hincmarus-annales	la	215	Hincmarus Remensis	Annales Bertiniani (861–882)	Migne, Patrologia Latina 125	¶;228966
+migne-carolingian.hincmarus-de-cavendis-vitiis	la	220	Hincmarus Remensis	De cavendis vitiis et virtutibus exercendis	Migne, Patrologia Latina 125	CAPUT,¶;228357
+migne-carolingian.hincmarus-de-diversa-animae-ratione	la	63	Hincmarus Remensis	De diversa et multiplici animae ratione	Migne, Patrologia Latina 125	CAPUT,¶;228370
+migne-carolingian.hincmarus-de-divortio-lotharii	la	923	Hincmarus Remensis	De divortio Lotharii et Tetbergae	Migne, Patrologia Latina 125	^INTERROGATIO,¶,~Sirm.;228340
+migne-carolingian.hincmarus-de-fide-carolo-regi-servanda	la	66	Hincmarus Remensis	De fide Carolo regi servanda	Migne, Patrologia Latina 125	CAP\.,¶;228372
+migne-carolingian.hincmarus-de-ordine-palatii	la	42	Hincmarus Remensis	Ad proceres regni (De ordine palatii)	Migne, Patrologia Latina 125	CAP\.,¶;228375
+migne-carolingian.hincmarus-de-praedestinatione	la	1229	Hincmarus Remensis	De praedestinatione Dei et libero arbitrio	Migne, Patrologia Latina 125	*,CAPUT,¶,~Sirm.;228353
+migne-carolingian.hincmarus-de-presbyteris-criminosis	la	52	Hincmarus Remensis	De presbyteris criminosis	Migne, Patrologia Latina 125	CAP\.,¶;228365
+migne-carolingian.hincmarus-de-regis-persona	la	67	Hincmarus Remensis	De regis persona et regio ministerio	Migne, Patrologia Latina 125	CAP\.,¶;228355
+migne-carolingian.hincmarus-de-una-et-non-trina-deitate	la	433	Hincmarus Remensis	De una et non trina deitate	Migne, Patrologia Latina 125	%,¶,~Sirm.;228339
+migne-carolingian.hincmarus-de-verbis-psalmi	la	15	Hincmarus Remensis	De verbis Psalmi: Herodii domus dux est eorum	Migne, Patrologia Latina 125	¶;257000
+migne-carolingian.hincmarus-epistulae	la	795	Hincmarus Remensis	Epistulae	Migne, Patrologia Latina 126	EPISTOLA,¶;256289
+migne-carolingian.hincmarus-expositiones-ad-carolum	la	99	Hincmarus Remensis	Expositiones ad Carolum regem	Migne, Patrologia Latina 125	¶;228379
+migne-carolingian.hincmarus-in-causa-hincmari-laudunensis	la	1103	Hincmarus Remensis	Opuscula in causa Hincmari Laudunensis	Migne, Patrologia Latina 126	¶;228385
+migne-carolingian.hincmarus-in-ferculum-salomonis	la	47	Hincmarus Remensis	Explanatio in ferculum Salomonis	Migne, Patrologia Latina 125	¶,~Sirm.;264038
+migne-carolingian.hincmarus-vita-remigii	la	171	Hincmarus Remensis	Vita sancti Remigii	Migne, Patrologia Latina 125	%;230881
+migne-carolingian.gerbertus-aliae-epistulae	la	57	Gerbertus Aureliacensis (Silvester II)	Aliae epistulae	Migne, Patrologia Latina 139	^EPISTOLA,¶;274058
+migne-carolingian.gerbertus-de-corpore-et-sanguine-domini	la	30	Gerbertus Aureliacensis (Silvester II)	De corpore et sanguine Domini	Migne, Patrologia Latina 139	%;229244
+migne-carolingian.gerbertus-de-geometria	la	120	Gerbertus Aureliacensis (Silvester II)	De geometria	Migne, Patrologia Latina 139	CAPUT,¶;261587
+migne-carolingian.gerbertus-de-informatione-episcoporum	la	23	Gerbertus Aureliacensis (Silvester II)	Sermo de informatione episcoporum	Migne, Patrologia Latina 139	¶;229243
+migne-carolingian.gerbertus-de-numerorum-divisione	la	13	Gerbertus Aureliacensis (Silvester II)	De numerorum divisione	Migne, Patrologia Latina 139	CAP\.,¶;261588
+migne-carolingian.gerbertus-de-rationali-et-ratione-uti	la	27	Gerbertus Aureliacensis (Silvester II)	De rationali et ratione uti	Migne, Patrologia Latina 139	%;229242
+migne-carolingian.gerbertus-epistulae	la	112	Gerbertus Aureliacensis (Silvester II)	Epistulae ante summum pontificatum scriptae	Migne, Patrologia Latina 139	EPISTOLA,¶;256284
+migne-carolingian.lupus-collectaneum	la	48	Lupus Ferrariensis	Collectaneum de tribus quaestionibus	Migne, Patrologia Latina 119	¶,~Bal.;206026
+migne-carolingian.lupus-de-tribus-quaestionibus	la	65	Lupus Ferrariensis	Liber de tribus quaestionibus	Migne, Patrologia Latina 119	¶,~Bal.;206025
+migne-carolingian.lupus-epistulae	la	276	Lupus Ferrariensis	Epistulae	Migne, Patrologia Latina 119	EPISTOLA,¶,~Bal.;256302
+migne-carolingian.lupus-vita-maximini	la	24	Lupus Ferrariensis	Vita sancti Maximini	Migne, Patrologia Latina 119	CAPUT,¶,~Bal.;256432
+migne-carolingian.lupus-vita-wigberti	la	24	Lupus Ferrariensis	Vita sancti Wigberti	Migne, Patrologia Latina 119	CAPIT\.|CAPITULUM,¶,~Bal.;256427
+migne-carolingian.agobardus-ad-bartholomeum	la	15	Agobardus Lugdunensis	Epistula ad Bartholomeum	Migne, Patrologia Latina 104	%;256632
+migne-carolingian.agobardus-adversum-dogma-felicis-urgellensis	la	93	Agobardus Lugdunensis	Liber adversum dogma Felicis Urgellensis	Migne, Patrologia Latina 104	%;228310
+migne-carolingian.agobardus-adversus-legem-gundobadi	la	23	Agobardus Lugdunensis	Liber adversus legem Gundobadi	Migne, Patrologia Latina 104	%;228254
+migne-carolingian.agobardus-apologeticus-pro-filiis-ludovici-pii	la	18	Agobardus Lugdunensis	Liber apologeticus pro filiis Ludovici Pii	Migne, Patrologia Latina 104	%;178154
+migne-carolingian.agobardus-contra-amalarium	la	29	Agobardus Lugdunensis	Liber contra Amalarium	Migne, Patrologia Latina 104	%;178160
+migne-carolingian.agobardus-contra-iudicium-dei	la	41	Agobardus Lugdunensis	Liber contra iudicium Dei	Migne, Patrologia Latina 104	%,¶;228320
+migne-carolingian.agobardus-contra-objectiones-fredigisi-abbatis	la	42	Agobardus Lugdunensis	Contra objectiones Fredigisi abbatis	Migne, Patrologia Latina 104	%;228312
+migne-carolingian.agobardus-contra-praeceptum-impium-de-baptismo-iudaicorum-mancipiorum	la	9	Agobardus Lugdunensis	Contra praeceptum impium de baptismo Iudaicorum mancipiorum	Migne, Patrologia Latina 104	¶;228313
+migne-carolingian.agobardus-de-cavendo-convictu-et-societate-iudaica	la	8	Agobardus Lugdunensis	De cavendo convictu et societate Iudaica	Migne, Patrologia Latina 104	¶;228253
+migne-carolingian.agobardus-de-comparatione-regiminis-ecclesiastici-et-politici	la	8	Agobardus Lugdunensis	De comparatione regiminis ecclesiastici et politici	Migne, Patrologia Latina 104	%;228311
+migne-carolingian.agobardus-de-dispensatione-ecclesiasticarum-rerum	la	50	Agobardus Lugdunensis	Liber de dispensatione ecclesiasticarum rerum	Migne, Patrologia Latina 104	%;228319
+migne-carolingian.agobardus-de-fidei-veritate	la	58	Agobardus Lugdunensis	Sermo de fidei veritate	Migne, Patrologia Latina 104	%;228321
+migne-carolingian.agobardus-de-grandine-et-tonitruis	la	31	Agobardus Lugdunensis	Liber de grandine et tonitruis	Migne, Patrologia Latina 104	%;228256
+migne-carolingian.agobardus-de-imaginibus-sanctorum	la	74	Agobardus Lugdunensis	Liber de imaginibus sanctorum	Migne, Patrologia Latina 104	%;228317
+migne-carolingian.agobardus-de-insolentia-iudaeorum	la	11	Agobardus Lugdunensis	De insolentia Iudaeorum	Migne, Patrologia Latina 104	%;228250
+migne-carolingian.agobardus-de-iudaicis-superstitionibus	la	52	Agobardus Lugdunensis	Epistula de Iudaicis superstitionibus	Migne, Patrologia Latina 104	%;228251
+migne-carolingian.agobardus-de-modo-regiminis-ecclesiastici	la	16	Agobardus Lugdunensis	De modo regiminis ecclesiastici	Migne, Patrologia Latina 104	%;228316
+migne-carolingian.agobardus-de-privilegio-et-jure-sacerdotii	la	37	Agobardus Lugdunensis	De privilegio et jure sacerdotii	Migne, Patrologia Latina 104	%;228255
+migne-carolingian.agobardus-flebilis-epistola-de-divisione-imperii	la	8	Agobardus Lugdunensis	Flebilis epistola de divisione imperii	Migne, Patrologia Latina 104	%;228323
 ''';
