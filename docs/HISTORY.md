@@ -4,6 +4,16 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Incunabula/early-print discovery & work/authority registry (MED-03, MED-04) and PR #18 integration**.
+  Added `incunabula.dart` (`BibliographicCatalogue`, link-out builders for GW/ISTC/VD16/VD17/VD18/BSB-Ink/USTC,
+  `EditionRecord`, `PhysicalCopyRecord`, and `EditionCrosswalk` keeping copies, missing leaves,
+  marginalia, and per-copy image rights distinct from shared edition IDs) and `authorities.dart`
+  (`PersonAuthority`, `WorkAuthority`, `AuthorityRegistry`, `parseAuthoritySnapshotJson` enforcing
+  fail-closed permissive rights on GND/Wikidata CC0, Biblissima Etalab 2.0, and Digital Scriptorium
+  CC BY 4.0 snapshots while preserving homonyms and rejecting ambiguous auto-merges); integrated
+  PR #18's rights-gated medieval facsimile browser (`medieval_sources_page.dart`,
+  `app/assets/medieval_sources.json`, `tool/medieval_acquire.py`) with German/French l10n and
+  analyzer fixes.
 - **On-device CrispEmbed OCR, multi-provider BYOK Vision OCR, and CrispSorter-style bulk proofreading**:
   wired native `CrispEmbed` `NativeHtrEngine` (`crispembed_blla` + `ppocrv6` / `trocr` / `qwen35_ocr`
   Medusa) through `ModelStore` (`build.dart`, `build_io.dart`, `build_web.dart`), `Shelf`,
