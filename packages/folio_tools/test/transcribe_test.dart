@@ -195,6 +195,28 @@ void main() {
       );
       expect(exitOther, 0);
       expect(fourthEngine.calls, 2);
+
+      // 5. --redo=all bypasses cache reads even if a cached state file is corrupt
+      final stateDir = Directory('${lib.folder.path}/htr_state/cod4135');
+      for (final file in stateDir.listSync().whereType<File>()) {
+        file.writeAsStringSync('{not valid json');
+      }
+      final fifthEngine = _FakeHtrEngine((bytes, idx) async => _twoColumnPage('fresh'));
+      final exitRedoAll = await runCli(
+        ['transcribe', scans.path, '--id=cod4135', '--redo=all'],
+        library: lib,
+        htrEngine: fifthEngine,
+      );
+      expect(exitRedoAll, 0);
+      expect(fifthEngine.calls, 2);
+      expect(
+        NativeHtrEngine.supports(
+          '${tmp.path}/nonexistent.so',
+          recognizer: HtrRecognizerKind.qwen35,
+          needSegmenter: false,
+        ),
+        isFalse,
+      );
     },
   );
 

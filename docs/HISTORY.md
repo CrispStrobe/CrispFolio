@@ -4,6 +4,16 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Native HTR, CrispEmbed pin (`429a63d2`), and CI fixes:** Updated `native/build.sh` and
+  `native/build.bat` to CrispEmbed `429a63d2` (including `HTR-04` `ENC-PSL/Medusa0.2Line-4B`,
+  diacritics/license-gate fixes, direct sentence-matching word alignment, and MSVC fixes); exported
+  `qwen35_ocr_set_max_tokens` and `qwen35_ocr_is_medusa02` in `native/crispembed.cmake`; fixed
+  `NativeHtrEngine` to pass `nullptr` when `--prompt` is empty (preserving `Medusa0.2Line-4B` and
+  `OvisOCR2/3` trained default prompts), check exact recognizer/segmenter symbols upfront via
+  `NativeHtrEngine.supports`, and list unset Qwen3.5/Medusa env gates on `qwen35_ocr_init` failure;
+  skipped cache reads under `transcribeManuscript(..., redo: HtrRedoMode.all)`; and fixed
+  `packages/folio_tools/test/latin_arabic_test.dart` package-relative fixture paths when run from
+  the repository root in CI.
 - **Orthography QA screen, edition-layer export, and QuotePage Arabic typing**: added `ScreenPage`
   (`app/lib/pages/screen_page.dart`) reachable from `ReaderBar` (`Check text`) to run `screenPack`
   and `spellingCandidates` (`FH-3a`) offline in the Flutter app with Diplomatic/Edition layer

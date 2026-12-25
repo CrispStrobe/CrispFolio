@@ -4,8 +4,11 @@ import 'dart:io';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:test/test.dart';
 
+File _packageFile(String path) =>
+    File(path).existsSync() ? File(path) : File('packages/folio_tools/$path');
+
 void main() {
-  final reader = LatinToArabic.read(File('lib/arabic_words.xz').readAsBytesSync());
+  final reader = LatinToArabic.read(_packageFile('lib/arabic_words.xz').readAsBytesSync());
   String? first(String word) => reader.suggest(word).firstOrNull?.text;
 
   test('sentences', () {
@@ -51,7 +54,7 @@ void main() {
 
   test('the list of words that the rules were tuned with', () {
     final pairs = [
-      for (final line in File('test/latin_arabic.tsv').readAsLinesSync())
+      for (final line in _packageFile('test/latin_arabic.tsv').readAsLinesSync())
         if (line.isNotEmpty) line.split('\t'),
     ];
     var first = 0, third = 0;
@@ -147,6 +150,9 @@ void main() {
   });
 
   test('refuses other files', () {
-    expect(() => LatinToArabic.read(File('pubspec.yaml').readAsBytesSync()), throwsFormatException);
+    expect(
+      () => LatinToArabic.read(_packageFile('pubspec.yaml').readAsBytesSync()),
+      throwsFormatException,
+    );
   });
 }

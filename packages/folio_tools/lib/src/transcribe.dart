@@ -420,7 +420,7 @@ Future<TranscriptionSummary> transcribeManuscript(
     ].join('\n');
     HtrPageResult pageResult;
     var fromCache = false;
-    final earlier = !again && cacheFile.existsSync()
+    final earlier = effectiveRedo != HtrRedoMode.all && cacheFile.existsSync()
         ? jsonDecode(await cacheFile.readAsString()) as Map<String, Object?>
         : null;
 
@@ -569,20 +569,25 @@ NativeHtrEngine openNativeHtrEngine({
       'Native CrispEmbed library not found. Build it with native/build.sh or set CRISPEMBED_LIBRARY.',
     );
   }
-  if (!NativeHtrEngine.isIn(lib)) {
-    throw UserError('This CrispEmbed cannot read manuscripts yet. It needs a newer one: $lib');
-  }
   if (segmenterModel.isNotEmpty && !File(segmenterModel).existsSync()) {
     throw UserError('Segmenter model not found: $segmenterModel');
   }
   if (!File(recognizerModel).existsSync()) {
     throw UserError('Recognizer model not found: $recognizerModel');
   }
+  final resolved = NativeHtrEngine.resolveKind(recognizerKind, recognizerModel);
+  final needSeg = segmenterModel.isNotEmpty;
+  if (!NativeHtrEngine.supports(lib, recognizer: resolved, needSegmenter: needSeg)) {
+    throw UserError(
+      'This CrispEmbed does not export ${resolved.name}'
+      '${needSeg ? ' + Kraken BLLA' : ''} HTR symbols yet. Rebuild with native/build.sh: $lib',
+    );
+  }
   return NativeHtrEngine(
     lib,
     segmenterModel: segmenterModel,
     recognizerModel: recognizerModel,
-    recognizerKind: recognizerKind,
+    recognizerKind: resolved,
     recognizerPrompt: recognizerPrompt,
     threads: threads,
   );

@@ -668,10 +668,25 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
     this.idle = _idle,
   });
 
-  /// Whether [library] can read manuscripts. Older ones cannot.
-  static bool isIn(String library) {
+  /// Whether [library] can read manuscripts (Kraken BLLA + PP-OCRv6). Older ones cannot.
+  static bool isIn(String library) => supports(library);
+
+  /// Whether [library] exports the symbols needed for [recognizer] and, if
+  /// [needSegmenter] is true, Kraken BLLA line/region segmentation.
+  static bool supports(
+    String library, {
+    HtrRecognizerKind recognizer = HtrRecognizerKind.ppocrv6,
+    bool needSegmenter = true,
+  }) {
     try {
-      return DynamicLibrary.open(library).providesSymbol('crispembed_blla_init');
+      final code = DynamicLibrary.open(library);
+      if (needSegmenter && !code.providesSymbol('crispembed_blla_init')) return false;
+      final recSym = switch (recognizer) {
+        HtrRecognizerKind.auto || HtrRecognizerKind.ppocrv6 => 'ppocrv6_ocr_init',
+        HtrRecognizerKind.trocr => 'math_ocr_init',
+        HtrRecognizerKind.qwen35 => 'qwen35_ocr_init',
+      };
+      return code.providesSymbol(recSym);
     } on ArgumentError {
       return false;
     }
@@ -766,7 +781,9 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
     return idx < 0 ? path : path.substring(idx + 1);
   }
 
-  static HtrRecognizerKind _resolveKind(HtrRecognizerKind requested, String modelPath) {
+  /// Resolves [requested] to a concrete recognizer family, peeking at the GGUF
+  /// header of [modelPath] when [requested] is [HtrRecognizerKind.auto].
+  static HtrRecognizerKind resolveKind(HtrRecognizerKind requested, String modelPath) {
     if (requested != HtrRecognizerKind.auto) return requested;
     try {
       final f = File(modelPath).openSync();
@@ -793,7 +810,7 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
       return;
     }
 
-    final resolvedKind = _resolveKind(HtrRecognizerKind.values[kindIdx], recModel);
+    final resolvedKind = resolveKind(HtrRecognizerKind.values[kindIdx], recModel);
 
     Pointer<Void> Function(Pointer<Utf8>, int)? bllaInit;
     void Function(Pointer<Void>)? bllaFree;
@@ -942,12 +959,14 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
               .lookupFunction<Float Function(Pointer<Void>), double Function(Pointer<Void>)>(
                 'qwen35_ocr_mean_confidence',
               );
-          final effectivePrompt = recPrompt.isNotEmpty
-              ? recPrompt
-              : 'Transcribe this medieval manuscript line diplomatically without normalizing spelling or expanding abbreviations.';
           recognizeCrop = (arena, rec, cropPtr, cw, ch) {
             final outLen = arena<Int>()..value = 0;
-            final promptPtr = effectivePrompt.toNativeUtf8(allocator: arena);
+            // Passing nullptr lets each qwen35_ocr profile (e.g. Medusa0.2Line-4B,
+            // OvisOCR2/3) use its exact trained default prompt; only override when
+            // the caller explicitly passed a prompt.
+            final promptPtr = recPrompt.isNotEmpty
+                ? recPrompt.toNativeUtf8(allocator: arena)
+                : Pointer<Utf8>.fromAddress(0);
             final txtPtr = recRaw(rec, cropPtr, cw, ch, 3, promptPtr, outLen);
             final text = txtPtr == nullptr
                 ? ''
@@ -1076,7 +1095,17 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
       return out;
     }
 
-    final unreadable = 'The library cannot read the HTR models ($segModel, $recModel)';
+    final missingGates = <String>[
+      if (Platform.environment['CRISPEMBED_QWEN35_OCR'] != '1') 'CRISPEMBED_QWEN35_OCR=1',
+      if (Platform.environment['CRISPEMBED_MEDUSA_HTR'] != '1')
+        'CRISPEMBED_MEDUSA_HTR=1 (for Medusa0.2Line-4B)',
+      if (Platform.environment['CRISPEMBED_QWEN35_QUANT'] != '1')
+        'CRISPEMBED_QWEN35_QUANT=1 (for Q4_K/Q8_0 weights)',
+    ];
+    final gateHint = resolvedKind == HtrRecognizerKind.qwen35 && missingGates.isNotEmpty
+        ? ' (check env gates: ${missingGates.join(', ')})'
+        : '';
+    final unreadable = 'The library cannot read the HTR models ($segModel, $recModel)$gateHint';
     if (!openModels()) {
       handshake.send([unreadable]);
       return;

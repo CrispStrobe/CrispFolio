@@ -63,8 +63,12 @@ function(add_folio)
   if(EXISTS ${CMAKE_SOURCE_DIR}/src/qwen35_ocr.cpp)
     list(APPEND functions
       qwen35_ocr_init qwen35_ocr_recognize_raw qwen35_ocr_mean_confidence
-      qwen35_ocr_last_error qwen35_ocr_free
+      qwen35_ocr_set_max_tokens qwen35_ocr_last_error qwen35_ocr_free
     )
+    file(STRINGS ${CMAKE_SOURCE_DIR}/src/qwen35_ocr.h found_medusa REGEX "qwen35_ocr_is_medusa02\\(")
+    if(found_medusa)
+      list(APPEND functions qwen35_ocr_is_medusa02)
+    endif()
   endif()
   folio_library(${functions})
 endfunction()
