@@ -9,6 +9,7 @@ import '../parts/common.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'proofread_page.dart';
 import 'search_page.dart';
 
 enum _ScreenTab { issues, variants, doubts }
@@ -189,6 +190,18 @@ class _ScreenPageState extends State<ScreenPage> {
       appBar: AppBar(
         title: Text(tr('Check text')),
         actions: [
+          TextButton.icon(
+            onPressed: () => unawaited(
+              Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => ProofreadPage(pack: _pack, onJump: widget.onJump),
+                ),
+              ),
+            ),
+            icon: const Icon(Icons.edit_document, size: 18),
+            label: Text(tr('Proofread')),
+          ),
           TextButton.icon(
             onPressed: _expandEdition,
             icon: const Icon(Icons.auto_fix_high_outlined, size: 18),

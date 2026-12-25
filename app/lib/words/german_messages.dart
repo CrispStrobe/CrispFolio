@@ -389,6 +389,15 @@ const germanMessages = {
   'IIIF v2 sequence has no canvases': 'Die IIIF-v2-Sequenz enthält keine Seiten',
   'Not an IIIF Presentation v2 or v3 manifest':
       'Das ist kein IIIF-Presentation-Manifest (v2 oder v3)',
+  'Invalid BSB/MDZ identifier "{0}" (expected e.g. bsb00038569)':
+      'Ungültige BSB/MDZ-Kennung „{0}“ (erwartet z. B. bsb00038569)',
+  'Invalid SBB Berlin PPN "{0}" (expected e.g. PPN749031527)':
+      'Ungültige SBB-Berlin-PPN „{0}“ (erwartet z. B. PPN749031527)',
+  'Invalid UB Frankfurt object identifier "{0}"': 'Ungültige Objektkennung der UB Frankfurt „{0}“',
+  'Refusing to pack uncleared witness "{0}": {1}':
+      'Ungeklärter Textzeuge „{0}“ wird nicht gepackt: {1}',
+  'No resolved licence for witness "{0}"': 'Keine geklärte Lizenz für den Textzeugen „{0}“',
+  'Invalid cached IIIF response JSON': 'Ungültiges JSON in der zwischengespeicherten IIIF-Antwort',
   'Empty table': 'Die Tabelle ist leer',
   'The table has no column "{0}"': 'Die Tabelle hat keine Spalte „{0}“',
   'Not a MACULA table': 'Das ist keine Tabelle von MACULA',

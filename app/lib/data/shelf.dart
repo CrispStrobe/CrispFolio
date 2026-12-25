@@ -438,6 +438,14 @@ class Shelf extends ChangeNotifier
   /// as "deus = Gott", and wishes.
   String glossary = '', wishes = '';
 
+  /// Optional CrispFolio server endpoints (e.g. `https://crispstro.be/api/contributions`
+  /// and `https://crispstro.be/api/ocr`) for uploading translations/OCR and running
+  /// server-side OCR. Empty means local/BYOK mode.
+  String hubEndpoint = '', ocrEndpoint = '';
+
+  /// Reads raw `.folio` pack bytes for export or contribution packaging.
+  Future<Uint8List?> readPackBytes(String id) => _storage.read('$id.folio');
+
   /// Machine translations under way, by text: passages done and wanted.
   final translating = <String, (int, int)>{};
   final _stopped = <String>{};
@@ -493,6 +501,8 @@ class Shelf extends ChangeNotifier
       showSentence = s['sentence'] as bool? ?? false;
       glossary = s['glossary'] as String? ?? '';
       wishes = s['wishes'] as String? ?? '';
+      hubEndpoint = s['hubEndpoint'] as String? ?? '';
+      ocrEndpoint = s['ocrEndpoint'] as String? ?? '';
       language = s['language'] as String?;
       readers = [...?(s['readers'] as List?)?.cast()];
       if (readers.isEmpty) {
@@ -933,6 +943,8 @@ class Shelf extends ChangeNotifier
       'sentence': showSentence,
       'glossary': glossary,
       'wishes': wishes,
+      'hubEndpoint': hubEndpoint,
+      'ocrEndpoint': ocrEndpoint,
       'readers': readers,
       'language': ?language,
     });

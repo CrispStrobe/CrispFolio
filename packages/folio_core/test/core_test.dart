@@ -61,8 +61,14 @@ void main() {
     expect(Licence.parse('LicenseRef-Public-Domain').distribution, Distribution.bundle);
   });
 
-  test('store builds leave out non-commercial and share-alike packs', () {
-    for (final id in ['LicenseRef-Public-Domain', 'CC0-1.0', 'CC-BY-4.0', 'LicenseRef-QuranEnc']) {
+  test('store builds leave out non-commercial, share-alike, and unknown packs', () {
+    for (final id in [
+      'LicenseRef-Public-Domain',
+      'CC0-1.0',
+      'CC-BY-4.0',
+      'LicenseRef-Etalab-2.0',
+      'LicenseRef-QuranEnc',
+    ]) {
       expect(Licence.parse(id).storeSafe, isTrue, reason: id);
     }
     for (final id in [
@@ -71,6 +77,7 @@ void main() {
       'CC-BY-NC-4.0',
       'CC-BY-NC-SA-3.0',
       'CC-BY-NC-SA-4.0',
+      'LicenseRef-Unknown',
     ]) {
       expect(Licence.parse(id).storeSafe, isFalse, reason: id);
     }

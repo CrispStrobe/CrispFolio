@@ -47,6 +47,9 @@ Licence? licenceIn(String text) {
   if (RegExp(r'publicdomain/mark|^\s*(in the )?public domain\W*$|^\s*gemeinfrei\W*$').hasMatch(t)) {
     return known('LicenseRef-Public-Domain');
   }
+  if (RegExp(r'etalab\.gouv\.fr/licence-ouverte|licence-ouverte|\betalab\s*2\.0\b').hasMatch(t)) {
+    return known('LicenseRef-Etalab-2.0');
+  }
   final m =
       RegExp(r'creativecommons\.org/licenses/([a-z-]+)/(\d\.\d)').firstMatch(t) ??
       RegExp(r'\bcc[ -](by(?:[ -](?:nc|sa|nd))*)[ -](\d\.\d)').firstMatch(t);
