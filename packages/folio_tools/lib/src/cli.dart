@@ -159,7 +159,8 @@ final _own = {
         '  --engine     auto (default), ppocrv6, trocr, or qwen35\n'
         '  --prompt     custom prompt for qwen35 VLM recognizers\n'
         '  --library    CrispEmbed shared library path (or \$CRISPEMBED_LIBRARY)\n'
-        '  --folios     folio range to select, e.g. 1r-10v or 3r,4v\n'
+        '  --folios     folio range to select, e.g. 1r-10v,12r; a number is a position\n'
+        '               if no folio has it as its name\n'
         '  --crop       band (default) or polygon-mask\n'
         '  --doubt      confidence threshold below which lines are marked doubtful (0.75)\n'
         '  --redo       nothing (default), doubtful (re-recognize doubtful lines only), or all\n'
@@ -207,7 +208,7 @@ const _expandModelHelp =
     '  --engine     auto (default), ppocrv6, trocr, or qwen35 (with --recognizer)\n'
     '  --mode       expand (default) or normalize\n'
     '  --id         output pack id (default <id>-expanded or <id>-normalized)\n'
-    '  --folios     optional folio prefix filter, e.g. 1r or 12v\n'
+    '  --folios     folios to expand now, e.g. 1r-5v,12r; the others stay as they are\n'
     '  --redo       nothing (default), doubtful, or all';
 
 String _usage() {
@@ -250,7 +251,8 @@ String _help(String name) {
 Future<int> _run(Library library, Command command, List<String> arguments) async {
   final parser = ArgParser()..addFlag('json', negatable: false);
   for (final p in command.params) {
-    parser.addOption(p.name);
+    // As in `folio export`, whose options have hyphens.
+    parser.addOption(p.name, aliases: [if (p.name.contains('_')) p.name.replaceAll('_', '-')]);
   }
   // A query may start with a minus sign. After `--` nothing is an option.
   final parsed = parser.parse(arguments);
@@ -494,7 +496,12 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
     ..addOption('view', allowed: ExportLayout.values.map((l) => l.name), defaultsTo: 'columns')
     ..addOption('by', allowed: const ['passages', 'sentences'])
     ..addOption('marks', allowed: const ['yes', 'no'], defaultsTo: 'no')
-    ..addOption('case-endings', allowed: const ['yes', 'no'], defaultsTo: 'yes')
+    ..addOption(
+      'case-endings',
+      aliases: const ['case_endings'],
+      allowed: const ['yes', 'no'],
+      defaultsTo: 'yes',
+    )
     ..addOption('ref')
     ..addOption('into')
     ..addOption('out');
@@ -742,6 +749,9 @@ Future<int> _transcribe(
     client: client,
   );
   final manifest = resolved.manifest;
+  if (resolved.withoutImage.isNotEmpty) {
+    stderr.writeln('Left out, without an image: ${resolved.withoutImage.join(', ')}');
+  }
 
   final licence = parsed.option('licence') != null
       ? Licence.parse(parsed.option('licence')!)

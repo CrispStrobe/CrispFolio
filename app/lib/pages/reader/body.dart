@@ -48,7 +48,7 @@ class _ReaderState extends State<_Reader> {
   Future<void> _attachFolioImage(String folio) async {
     final file = await openFile(
       acceptedTypeGroups: const [
-        XTypeGroup(extensions: ['jpg', 'jpeg', 'png', 'webp', 'tif', 'tiff']),
+        XTypeGroup(extensions: ['jpg', 'jpeg', 'png', 'webp']),
       ],
     );
     if (file == null) return;
