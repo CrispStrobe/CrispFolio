@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import '../words/words.dart';
 import 'arabic_letters.dart';
 import 'build.dart' as build;
+import 'diacritics_fonts.dart';
 import 'mark.dart';
 import 'notices.dart';
 import 'reading_view.dart';
@@ -326,6 +327,88 @@ class Shelf extends ChangeNotifier
     }
   }
 
+  /// The letters in which Hebrew and Aramaic texts are shown.
+  HebrewLetters hebrewLetters = HebrewLetters.plain;
+
+  /// OpenType stylistic-set options for `Niqqud Noto`:
+  /// - [hebrewNoDagesh] (`ss01`): vowels & shin/sin dots only
+  /// - [hebrewKnownOnly] (`ss03`): known lexicon words only
+  /// - [hebrewBareYhwh] (`ss04`): leave the Tetragrammaton bare
+  bool hebrewNoDagesh = false, hebrewKnownOnly = false, hebrewBareYhwh = false;
+
+  /// Chooses the font for Hebrew texts and loads it on demand (cached locally).
+  Future<void> showHebrewIn(
+    HebrewLetters letters, {
+    Future<Uint8List> Function(String url)? fetch,
+    Future<void> Function(String family, Uint8List bytes)? register,
+  }) async {
+    final previous = hebrewLetters;
+    hebrewLetters = letters;
+    await saveSettings();
+    if (letters.fileName == null || letters.downloadUrl == null) return;
+    try {
+      await notices.during(
+        tr('Loading font: {0}', [letters.family]),
+        DiacriticsFontLoader.ensureLoaded(
+          family: letters.family,
+          fileName: letters.fileName!,
+          downloadUrl: letters.downloadUrl!,
+          storage: _storage,
+          fetch: fetch,
+          register: register,
+        ),
+      );
+      notifyListeners();
+    } catch (error) {
+      notices.say(explain(error), kind: NoticeKind.error);
+      if (hebrewLetters == letters) {
+        hebrewLetters = previous;
+        await saveSettings();
+      }
+    }
+  }
+
+  /// The letters in which Ancient Greek texts are shown.
+  GreekLetters greekLetters = GreekLetters.plain;
+
+  /// OpenType stylistic-set options for `Polytonic Gentium`:
+  /// - [greekBreathingsOnly] (`ss02`): breathings & iota subscript only
+  /// - [greekAcuteOnly] (`ss06`): acute in place of every grave
+  bool greekBreathingsOnly = false, greekAcuteOnly = false;
+
+  /// Chooses the font for Ancient Greek texts and loads it on demand (cached
+  /// locally).
+  Future<void> showGreekIn(
+    GreekLetters letters, {
+    Future<Uint8List> Function(String url)? fetch,
+    Future<void> Function(String family, Uint8List bytes)? register,
+  }) async {
+    final previous = greekLetters;
+    greekLetters = letters;
+    await saveSettings();
+    if (letters.fileName == null || letters.downloadUrl == null) return;
+    try {
+      await notices.during(
+        tr('Loading font: {0}', [letters.family]),
+        DiacriticsFontLoader.ensureLoaded(
+          family: letters.family,
+          fileName: letters.fileName!,
+          downloadUrl: letters.downloadUrl!,
+          storage: _storage,
+          fetch: fetch,
+          register: register,
+        ),
+      );
+      notifyListeners();
+    } catch (error) {
+      notices.say(explain(error), kind: NoticeKind.error);
+      if (greekLetters == letters) {
+        greekLetters = previous;
+        await saveSettings();
+      }
+    }
+  }
+
   /// Whether Latin letters become Arabic in fields for words of any language.
   bool typesArabic = false;
 
@@ -398,6 +481,13 @@ class Shelf extends ChangeNotifier
       showPoints = s['points'] as bool? ?? true;
       showCaseEndings = s['caseEndings'] as bool? ?? true;
       arabicLetters = ArabicLetters.values.asNameMap()[s['arabicLetters']] ?? arabicLetters;
+      hebrewLetters = HebrewLetters.values.asNameMap()[s['hebrewLetters']] ?? hebrewLetters;
+      hebrewNoDagesh = s['hebrewNoDagesh'] as bool? ?? false;
+      hebrewKnownOnly = s['hebrewKnownOnly'] as bool? ?? false;
+      hebrewBareYhwh = s['hebrewBareYhwh'] as bool? ?? false;
+      greekLetters = GreekLetters.values.asNameMap()[s['greekLetters']] ?? greekLetters;
+      greekBreathingsOnly = s['greekBreathingsOnly'] as bool? ?? false;
+      greekAcuteOnly = s['greekAcuteOnly'] as bool? ?? false;
       typesArabic = s['typesArabic'] as bool? ?? false;
       showEdition = s['edition'] as bool? ?? true;
       showSentence = s['sentence'] as bool? ?? false;
@@ -410,6 +500,26 @@ class Shelf extends ChangeNotifier
       }
     }
     unawaited(arabicLetters.load().catchError((Object _) {}));
+    if (hebrewLetters.fileName != null && hebrewLetters.downloadUrl != null) {
+      unawaited(
+        DiacriticsFontLoader.ensureLoaded(
+          family: hebrewLetters.family,
+          fileName: hebrewLetters.fileName!,
+          downloadUrl: hebrewLetters.downloadUrl!,
+          storage: _storage,
+        ).catchError((Object _) {}),
+      );
+    }
+    if (greekLetters.fileName != null && greekLetters.downloadUrl != null) {
+      unawaited(
+        DiacriticsFontLoader.ensureLoaded(
+          family: greekLetters.family,
+          fileName: greekLetters.fileName!,
+          downloadUrl: greekLetters.downloadUrl!,
+          storage: _storage,
+        ).catchError((Object _) {}),
+      );
+    }
     speak();
   }
 
@@ -811,6 +921,13 @@ class Shelf extends ChangeNotifier
       'points': showPoints,
       'caseEndings': showCaseEndings,
       'arabicLetters': arabicLetters.name,
+      'hebrewLetters': hebrewLetters.name,
+      'hebrewNoDagesh': hebrewNoDagesh,
+      'hebrewKnownOnly': hebrewKnownOnly,
+      'hebrewBareYhwh': hebrewBareYhwh,
+      'greekLetters': greekLetters.name,
+      'greekBreathingsOnly': greekBreathingsOnly,
+      'greekAcuteOnly': greekAcuteOnly,
       'typesArabic': typesArabic,
       'edition': showEdition,
       'sentence': showSentence,
@@ -1280,6 +1397,10 @@ class ShelfScope extends InheritedNotifier<Shelf> {
 
   static Shelf of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
+
+  /// Returns the [Shelf] if a [ShelfScope] is present above [context].
+  static Shelf? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<ShelfScope>()?.notifier;
 
   /// Reads the [Shelf] without subscribing [context] to rebuilds.
   static Shelf read(BuildContext context) =>

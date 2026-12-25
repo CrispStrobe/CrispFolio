@@ -1,0 +1,294 @@
+import 'dart:typed_data';
+
+import 'package:crispfolio/data/diacritics_fonts.dart';
+import 'package:crispfolio/data/storage.dart';
+import 'package:crispfolio/pages/settings_page.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+ImportResult _hebrew() => importMacula([
+  head,
+  'GEN 1:1!1\tבראשית\t \tבראשית\t\t\tin the beginning',
+  'GEN 1:1!2\tברא\t \tברא\t\t\tcreated',
+  'GEN 1:1!3\tאלהים\t\tאלהים\t\t\tGod',
+], info('wlc-bare', 'hbo', 'bible'));
+
+ImportResult _greek() => importMacula([
+  head,
+  'JHN 1:1!1\tεν\t \tεν\t\t\tin',
+  'JHN 1:1!2\tαρχη\t \tαρχη\t\t\tbeginning',
+  'JHN 1:1!3\tην\t \tειμι\t\t\twas',
+  'JHN 1:1!4\tλογος\t\tλογος\t\t\tword',
+], info('gnt-bare', 'grc', 'bible'));
+
+ImportResult _arabic() => importMacula([
+  head,
+  'QUR 1:1!1\tبسم\t \tاسم\t\t\tin the name',
+  'QUR 1:1!2\tالله\t\tالله\t\t\tGod',
+], info('ar-bare', 'ar', 'plain'));
+
+void main() {
+  setUp(DiacriticsFontLoader.resetForTest);
+
+  test('language detection and OpenType stylistic sets', () {
+    expect(isHebrew('hbo'), isTrue);
+    expect(isHebrew('he-IL'), isTrue);
+    expect(isHebrew('arc'), isTrue);
+    expect(isHebrew('yi'), isFalse);
+    expect(isHebrew('grc'), isFalse);
+
+    expect(isAncientGreek('grc'), isTrue);
+    expect(isAncientGreek('grc-Grek'), isTrue);
+    expect(isAncientGreek('el'), isFalse);
+
+    expect(
+      hebrewFontFeatures(letters: HebrewLetters.plain, noDagesh: true, bareYhwh: true),
+      isEmpty,
+    );
+    expect(
+      hebrewFontFeatures(
+        letters: HebrewLetters.niqqud,
+        noDagesh: true,
+        knownOnly: true,
+        bareYhwh: true,
+      ),
+      [FontFeature.stylisticSet(1), FontFeature.stylisticSet(3), FontFeature.stylisticSet(4)],
+    );
+
+    expect(
+      greekFontFeatures(letters: GreekLetters.plain, breathingsOnly: true, acuteOnly: true),
+      isEmpty,
+    );
+    expect(
+      greekFontFeatures(letters: GreekLetters.polytonic, breathingsOnly: true, acuteOnly: true),
+      [FontFeature.stylisticSet(2), FontFeature.stylisticSet(6)],
+    );
+  });
+
+  test('DiacriticsFontLoader downloads once, caches in storage, and recovers on error', () async {
+    final storage = MemoryStorage();
+    var fetches = 0;
+    var registrations = 0;
+    final fakeFont = Uint8List.fromList([0, 1, 0, 0, 1, 2, 3, 4]);
+
+    // First attempt fails -> cache stays empty and retry succeeds.
+    await expectLater(
+      DiacriticsFontLoader.ensureLoaded(
+        family: HebrewLetters.niqqud.family,
+        fileName: HebrewLetters.niqqud.fileName!,
+        downloadUrl: HebrewLetters.niqqud.downloadUrl!,
+        storage: storage,
+        fetch: (_) async => throw Exception('offline'),
+        register: (_, _) async => registrations++,
+      ),
+      throwsException,
+    );
+    expect(storage.files.containsKey('fonts/NiqqudNoto.ttf'), isFalse);
+
+    await DiacriticsFontLoader.ensureLoaded(
+      family: HebrewLetters.niqqud.family,
+      fileName: HebrewLetters.niqqud.fileName!,
+      downloadUrl: HebrewLetters.niqqud.downloadUrl!,
+      storage: storage,
+      fetch: (_) async {
+        fetches++;
+        return fakeFont;
+      },
+      register: (_, _) async => registrations++,
+    );
+    expect(fetches, 1);
+    expect(registrations, 1);
+    expect(storage.files['fonts/NiqqudNoto.ttf'], fakeFont);
+
+    // Subsequent session (cold in-memory map) reads straight from storage cache.
+    DiacriticsFontLoader.resetForTest();
+    await DiacriticsFontLoader.ensureLoaded(
+      family: HebrewLetters.niqqud.family,
+      fileName: HebrewLetters.niqqud.fileName!,
+      downloadUrl: HebrewLetters.niqqud.downloadUrl!,
+      storage: storage,
+      fetch: (_) async {
+        fetches++;
+        return fakeFont;
+      },
+      register: (_, _) async => registrations++,
+    );
+    expect(fetches, 1);
+    expect(registrations, 2);
+  });
+
+  test(
+    'Shelf persists Hebrew and Greek Crisp Diacritics choices and rolls back on error',
+    () async {
+      final storage = MemoryStorage();
+      final shelf = await shelfWith([_hebrew(), _greek()], storage: storage);
+      final fakeFont = Uint8List.fromList([0, 1, 0, 0]);
+
+      // Failed download rolls back to plain.
+      await shelf.showHebrewIn(
+        HebrewLetters.niqqud,
+        fetch: (_) async => throw Exception('network down'),
+        register: (_, _) async {},
+      );
+      expect(shelf.hebrewLetters, HebrewLetters.plain);
+
+      // Successful load persists settings + stylistic sets.
+      await shelf.showHebrewIn(
+        HebrewLetters.niqqud,
+        fetch: (_) async => fakeFont,
+        register: (_, _) async {},
+      );
+      await shelf.showGreekIn(
+        GreekLetters.polytonic,
+        fetch: (_) async => fakeFont,
+        register: (_, _) async {},
+      );
+      shelf
+        ..hebrewNoDagesh = true
+        ..hebrewBareYhwh = true
+        ..greekBreathingsOnly = true
+        ..greekAcuteOnly = true;
+      await shelf.saveSettings();
+
+      final reloaded = await shelfWith(const [], storage: storage);
+      expect(reloaded.hebrewLetters, HebrewLetters.niqqud);
+      expect(reloaded.hebrewNoDagesh, isTrue);
+      expect(reloaded.hebrewKnownOnly, isFalse);
+      expect(reloaded.hebrewBareYhwh, isTrue);
+      expect(reloaded.greekLetters, GreekLetters.polytonic);
+      expect(reloaded.greekBreathingsOnly, isTrue);
+      expect(reloaded.greekAcuteOnly, isTrue);
+    },
+  );
+
+  testWidgets('Hebrew reader Options exposes Niqqud Noto, stylistic sets, and text tools', (
+    tester,
+  ) async {
+    final storage = MemoryStorage();
+    final s = await shelfWith([_hebrew()], storage: storage);
+    await show(tester, s, desktop);
+    await tester.tap(find.text('Title of wlc-bare'));
+    await tester.pumpAndSettle();
+
+    TextStyle? styleOf(String word) {
+      for (final rt in tester.widgetList<RichText>(find.byType(RichText))) {
+        if (rt.text.toPlainText().contains(word)) return rt.text.style;
+      }
+      return null;
+    }
+
+    expect(styleOf('בראשית')?.fontFamily, 'Noto Serif Hebrew');
+
+    // Open Display / Options menu and verify font option + full text capabilities.
+    await tester.tap(find.byTooltip('Options'));
+    await tester.pumpAndSettle();
+    expect(find.text('Niqqud by the font'), findsOneWidget);
+    expect(find.text('Niqqud Noto'), findsOneWidget);
+    expect(find.text('Reading aids & models…'), findsOneWidget);
+    expect(find.text('Check text & expand edition'), findsOneWidget);
+    expect(find.text('Word & phrase statistics'), findsOneWidget);
+    expect(find.text('Machine translation'), findsOneWidget);
+    expect(find.text('Save as a file…'), findsOneWidget);
+    // Stylistic sets only appear once Niqqud Noto is active.
+    expect(find.text('Vowels only (hide dagesh)'), findsNothing);
+
+    // Dismiss menu and activate Niqqud Noto with mocked font load.
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+    await s.showHebrewIn(
+      HebrewLetters.niqqud,
+      fetch: (_) async => Uint8List.fromList([0, 1, 0, 0]),
+      register: (_, _) async {},
+    );
+    await tester.pumpAndSettle();
+    expect(styleOf('בראשית')?.fontFamily, 'Niqqud Noto');
+
+    // Now stylistic-set toggles appear in Options and apply ss01/ss04 features.
+    await tester.tap(find.byTooltip('Options'));
+    await tester.pumpAndSettle();
+    expect(find.text('Vowels only (hide dagesh)'), findsOneWidget);
+    expect(find.text('Known lexicon words only'), findsOneWidget);
+    expect(find.text('Leave YHWH bare'), findsOneWidget);
+    await tester.tap(find.text('Vowels only (hide dagesh)').last);
+    await tester.pumpAndSettle();
+    expect(styleOf('בראשית')?.fontFeatures, [FontFeature.stylisticSet(1)]);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Greek reader Options exposes Polytonic Gentium, stylistic sets, and text tools', (
+    tester,
+  ) async {
+    final storage = MemoryStorage();
+    final s = await shelfWith([_greek()], storage: storage);
+    await show(tester, s, desktop);
+    await tester.tap(find.text('Title of gnt-bare'));
+    await tester.pumpAndSettle();
+
+    TextStyle? styleOf(String word) {
+      for (final rt in tester.widgetList<RichText>(find.byType(RichText))) {
+        if (rt.text.toPlainText().contains(word)) return rt.text.style;
+      }
+      return null;
+    }
+
+    expect(styleOf('λογος')?.fontFamily, 'Gentium Plus');
+
+    await tester.tap(find.byTooltip('Options'));
+    await tester.pumpAndSettle();
+    expect(find.text('Polytonic accents by the font'), findsOneWidget);
+    expect(find.text('Polytonic Gentium'), findsOneWidget);
+    expect(find.text('Check text & expand edition'), findsOneWidget);
+    expect(find.text('Word & phrase statistics'), findsOneWidget);
+    expect(find.text('Save as a file…'), findsOneWidget);
+    expect(find.text('Breathings and iota only'), findsNothing);
+
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+    await s.showGreekIn(
+      GreekLetters.polytonic,
+      fetch: (_) async => Uint8List.fromList([0, 1, 0, 0]),
+      register: (_, _) async {},
+    );
+    await tester.pumpAndSettle();
+    expect(styleOf('λογος')?.fontFamily, 'Polytonic Gentium');
+
+    await tester.tap(find.byTooltip('Options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Breathings and iota only').last);
+    await tester.pumpAndSettle();
+    expect(styleOf('λογος')?.fontFeatures, [FontFeature.stylisticSet(2)]);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Arabic reader Options shows Tashkeel Kitab and Poetry Kitab', (tester) async {
+    final s = await shelfWith([_arabic()]);
+    await show(tester, s, desktop);
+    await tester.tap(find.text('Title of ar-bare'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Options'));
+    await tester.pumpAndSettle();
+    expect(find.text('Vowel signs by the font'), findsOneWidget);
+    expect(find.text('Tashkeel Kitab'), findsOneWidget);
+    expect(find.text('Metre'), findsOneWidget);
+    expect(find.text('Poetry Kitab'), findsOneWidget);
+    expect(find.text('Save as a file…'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('SettingsPage exposes all Crisp Diacritics font toggles', (tester) async {
+    final s = await shelfWith([_arabic()]);
+    await show(tester, s, const Size(1000, 1400));
+    final nav = tester.state<NavigatorState>(find.byType(Navigator).first);
+    nav.push(MaterialPageRoute<void>(builder: (_) => const SettingsPage())).ignore();
+    await tester.pumpAndSettle();
+    expect(find.text('Crisp Diacritics fonts'), findsOneWidget);
+    expect(find.textContaining('Tashkeel Kitab'), findsOneWidget);
+    expect(find.textContaining('Niqqud Noto'), findsOneWidget);
+    expect(find.textContaining('Polytonic Gentium'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+}

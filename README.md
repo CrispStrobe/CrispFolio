@@ -10,7 +10,7 @@ the same code, in pure Dart. Texts stay on your device. Free software (MIT).
 
 | | |
 |---|---|
-| **Read** | Author → Work → Language/Edition hierarchy; simultaneous multi-column parallel reading (e.g. `Lutherbibel \| Vulgata \| SBLGNT` or Plato Burnet + Loeb + Jowett) with deep links (`/read/a,b,c/REF`), line-by-line or word-by-word interlinear, sentence trees, folio scans, bookmarks and notes |
+| **Read** | Author → Work → Language/Edition hierarchy; simultaneous multi-column parallel reading (e.g. `Lutherbibel \| Vulgata \| SBLGNT` or Plato Burnet + Loeb + Jowett) with deep links (`/read/a,b,c/REF`), line-by-line or word-by-word interlinear, sentence trees, folio scans, bookmarks and notes, plus `Crisp Diacritics` OpenType shaping fonts (`Tashkeel Kitab`, `Poetry Kitab`, `Niqqud Noto`, `Polytonic Gentium`) with stylistic sets |
 | **Search** | Spellings, dictionary forms, grammar, Strong’s numbers, distances, OCR errors, recurrent phrases (`PhraseStatistics`/`PhraseCorpus`), corpus lexicon, semantic search |
 | **Compare** | Multi-edition comparison, two-witness collation, inline citation resolver, quotations, unmarked parallels, Perseus/BibleWorks-style word-study breakdown (`folio study`) |
 | **Analyse** | Permissive-licence morphology & syntax: `odyCy` (MIT, Greek), `LatinCy sm/md/lg` (MIT, Latin), `DictaBERT-tiny-joint` & `DictaBERT-joint` (CC BY 4.0, Hebrew), built-in offline Arabic clitic/root analyser (MIT), `spaCy` (MIT, German/English), plus `greCy` (`CC-BY-NC-SA-4.0`) in the full open edition |
