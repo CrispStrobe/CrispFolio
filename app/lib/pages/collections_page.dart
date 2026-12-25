@@ -14,7 +14,7 @@ import '../words/words.dart';
 /// The collections whose servers this app can reach.
 final List<Collection> collectionsHere = [
   for (final c in collections)
-    if (!kIsWeb || !c.closedToBrowsers) c,
+    if (!kIsWeb || !c.closedToBrowsers || c.alsoMade) c,
 ];
 
 /// Leads to the works of all collections.

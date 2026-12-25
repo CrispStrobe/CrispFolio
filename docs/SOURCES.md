@@ -144,6 +144,20 @@ GitHub repository `julioalonzom/vetera-novis-diplomatic` (CC BY 4.0) has page-by
 Latin for 24 works only; `julioalonzom` on Hugging Face has the CC BY 4.0 `lector-bench` OCR
 benchmark and Lector/Interpres models, not a full Vetera Novis corpus dataset.
 
+### Augustine in Latin (Latin Wikisource)
+
+The pages marked "(ed. Migne)" have the edition of J.-P. Migne (Paris 1841, public domain), encoded by
+Corpus Corporum of the University of Zurich. Wikisource offers them under CC BY-SA 4.0, and so do
+we; the terms of Corpus Corporum itself could not be read on 2026-12-25, as its server did not
+answer. `tool/migne_works.json` names page, version and division of each of the 97 works. All were
+compared with the CSEL and Patrologia Latina files where these have the work.
+
+Left out: pages whose source is augustinus.it (no open licence); *De consensu evangelistarum* and
+*De vera religione*, which contain another work; *Enchiridion*, *Soliloquia*, *Sermones de scripturis*
+and *Ad Simplicianum*, which are incomplete; *De octo Dulcitii quaestionibus*, whose questions have no
+regular numbers. The collections `csel` and `patrologia-latina` have most of these. The same pages have
+some 3,900 more by other authors of the Patrologia Latina, such as Jerome, Ambrose and Bede.
+
 ### Cleared-source aggregation
 
 Per-item dates, evidence links, verdicts and source hashes are in `tool/hf_clearance.json`.

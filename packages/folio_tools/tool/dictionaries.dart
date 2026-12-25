@@ -47,7 +47,7 @@ const sources = {
 };
 
 /// Makes the dictionaries and texts whose sources are too large for phones and
-/// browsers, for the web app's site to offer. What the folder has already stays.
+/// browsers, or closed to these, for the web app's site to offer. What the folder has already stays.
 ///
 ///     dart run tool/dictionaries.dart folder [id …]
 Future<void> main(List<String> arguments) async {
@@ -59,6 +59,9 @@ Future<void> main(List<String> arguments) async {
           ...sources.keys,
           for (final e in catalogue)
             if (e.alsoMade && e.canBuild) e.info().id,
+          for (final c in collections)
+            if (c.alsoMade)
+              for (final w in await worksOf(c)) w.id,
         ];
   final missing = [
     for (final id in ids)
@@ -96,7 +99,7 @@ Future<Wordnet> _wordnet(String id, String folder) async =>
     Wordnet(await utf8.decodeStream(_read(await _source(id, folder))));
 
 Future<void> _make(String id, String folder) async {
-  final entry = catalogue.firstWhere((e) => e.info().id == id), info = entry.info();
+  final entry = (await findEntry(id))!, info = entry.info();
   if (entry.canBuild) {
     final client = http.Client();
     try {

@@ -175,6 +175,8 @@ const frenchMessages = {
       'Bonaventure en latin, français, allemand et anglais, d’éditions vérifiées du domaine public',
   'Public-domain theology and classics': 'Théologie et classiques du domaine public',
   'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions': 'Thomas d’Aquin, Boèce, Bernard de Clairvaux, Thomas a Kempis, Julienne de Norwich, Benoît, Jacques de Voragine et Nicolas de Cues dans des éditions vérifiées du domaine public',
+  'Augustine, after Migne': 'Augustin, d’après Migne',
+  'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more': 'Œuvres d’Augustin en latin par livre, chapitre et paragraphe : Confessions, La Cité de Dieu, La Trinité, sermons sur les Psaumes et sur Jean, lettres et environ quatre-vingt-dix autres',
   'Vetera Novis: scholastic texts': 'Vetera Novis : textes scolastiques',
   'Complete works from Vetera Novis (veteranovis.org) with public-domain, CC0 or CC BY 4.0 sources: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and more': 'Œuvres complètes de Vetera Novis (veteranovis.org) issues de sources du domaine public, CC0 ou CC BY 4.0 : Cajétan, Salmanticenses, Jean de Saint-Thomas, Billuart, Alain de Lille, Thomas d’Aquin, Bonaventure et autres',
   'Vetera Novis: share-alike works': 'Vetera Novis : œuvres sous partage à l’identique',

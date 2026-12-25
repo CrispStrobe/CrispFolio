@@ -194,6 +194,32 @@ void main() {
     expect(names, contains('mishnah-taanit.json.gz'));
   });
 
+  test('Augustine comes from fixed pages of Wikisource, and as a pack for browsers', () async {
+    final collection = named('migne-latin'), works = await worksOf(collection);
+    expect(works, hasLength(97));
+    final books = works.firstWhere((w) => w.id.endsWith('de-civitate-dei'));
+    expect(books.place, startsWith('LIBER,CAPUT,#;'));
+    expect(books.place.split('|'), hasLength(22));
+
+    final entry = collection.entry(
+      Work(
+        'migne-latin.x\tla\t5\tAugustinus\tDe re\tMigne, Patrologia Latina 43\tLIBER,CAPUT,#;7=1|8=2',
+      ),
+    );
+    expect(entry.closedToBrowsers, isTrue);
+    expect('${entry.made}', endsWith('/packs/migne-latin.x.folio.gz'));
+    expect(entry.info().licence.id, 'CC-BY-SA-4.0');
+    final files = Files({
+      'oldid=7&action=raw': 'CAPUT I. 1. (0391)Unum.',
+      'oldid=8&action=raw': 'CAPUT I. 1. Duo.',
+    });
+    final pack = Pack.open((await entry.build(files.call)).pack.build());
+    expect(files.asked.first, startsWith('https://la.wikisource.org/w/index.php?'));
+    expect(refsOf(pack), ['1.1.1', '2.1.1']);
+    // The column goes on to the end.
+    expect(pack.resolve('43.391'), [0, 1]);
+  });
+
   test('sizes are for people', () {
     expect(
       [

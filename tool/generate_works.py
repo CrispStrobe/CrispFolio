@@ -692,6 +692,14 @@ def vetera_novis_sa():
     yield from vetera_novis('vetera-novis-sa')
 
 
+def migne_latin():
+    # Versions of the pages of Latin Wikisource. A division is explained in lib/src/migne.dart.
+    for w in json.loads(read(HERE + '/tool/migne_works.json')):
+        pages = '|'.join(f"{p['revision']}={p['part']}" if 'part' in p else str(p['revision']) for p in w['pages'])
+        yield row('migne-latin.augustinus-' + w['id'], 'la', w['kilobytes'] * 1000, w.get('author', 'Augustinus Hipponensis'),
+                  w['title'], 'Migne, Patrologia Latina ' + '–'.join(w['volumes']), w['division'] + ';' + pages)
+
+
 COLLECTIONS = {
     'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
     'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
@@ -702,6 +710,7 @@ COLLECTIONS = {
     'csel': lambda: cts('OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4'),
     'patrologia-latina': lambda: cts(
         'OpenGreekAndLatin/patrologia_latina-dev/8c651f859f821f0868755596f1a513946ca25350', taken='csel-dev'),
+    'migne-latin': migne_latin,
     'patrologia-latina-migne': patrologia_latina_migne,
     'patrologia-graeca-migne': patrologia_graeca_migne,
     'vetera-novis': vetera_novis_safe,
