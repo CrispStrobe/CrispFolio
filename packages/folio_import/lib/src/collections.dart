@@ -15,6 +15,7 @@ import 'scta.dart';
 import 'sefaria.dart';
 import 'tei.dart';
 import 'treebanks.dart';
+import 'vetera_novis.dart';
 import 'web_texts.dart';
 import 'works/works.dart' as index;
 
@@ -174,13 +175,15 @@ const _perseus =
 const _opened = 'Open Greek and Latin Project, University of Leipzig, CC BY-SA 4.0';
 const _papyri = 'papyri/idp.data/1697e2b850fbe1d5abf9a27efc38c1ef70d31348';
 
-Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async => importTei(
-  await fetch(
-    Uri.parse('https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}'),
-  ),
-  info,
-  cited: true,
+/// A file of our own mirror, at a fixed commit: its folders have been rearranged since, and texts that
+/// were already offered must stay where they are.
+Uri _mirrored(String place) => Uri.parse(
+  'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+  'ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/$place',
 );
+
+Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async =>
+    importVeteraNovis(await fetch(_mirrored(work.place)), info);
 
 Future<ImportResult> _migneVolume(PackInfo info, Work work, Loader fetch) async {
   final place = work.place;
@@ -600,14 +603,7 @@ final List<Collection> collections = [
           info,
         );
       }
-      return importOcr(
-        await fetch(
-          Uri.parse(
-            'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
-          ),
-        ),
-        info,
-      );
+      return importOcr(await fetch(_mirrored(work.place)), info);
     },
   ),
   Collection(
@@ -629,14 +625,7 @@ final List<Collection> collections = [
       'The Paris 1514 Opera of Nicholas of Cusa is a noisy OCR of the 3-volume folio edition; '
           'its contents index lists De docta ignorantia, De coniecturis, De visione Dei and other works.',
     ],
-    build: (info, work, fetch) async => importOcr(
-      await fetch(
-        Uri.parse(
-          'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
-        ),
-      ),
-      info,
-    ),
+    build: (info, work, fetch) async => importOcr(await fetch(_mirrored(work.place)), info),
   ),
   Collection(
     id: 'vetera-novis',

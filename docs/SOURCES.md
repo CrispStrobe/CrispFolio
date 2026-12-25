@@ -66,7 +66,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `syriac` | Digital Syriac Corpus, srophe/syriac-corpus | 632 | CC BY 4.0 | |
 | `coptic` | Coptic Scriptorium, corpora | 74 | CC BY 4.0 | Lemma, class and syntax. The Sahidic New Testament (sahidica) has terms of its own and is left out |
 | `sefaria` | Sefaria-Export | 139 | Public domain, CC BY-SA, CC BY | Mishnah (Romm, Vilna 1913), Babylonian Talmud (Wikisource), Jerusalem Talmud (Guggenheimer). The server refuses web pages, so not in the web app |
-| `vetera-novis` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/vetera-novis/works`) | 241 | Public domain, CC0 1.0 or CC BY 4.0 per work | Complete works from [Vetera Novis](https://veteranovis.org) whose source and transcription components are only PD/CC0/CC BY: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and others. Original language only; translations stay on veteranovis.org. Per-work licence and attribution are in the TEI header and `manifest.jsonl`; mirrored 2026-12-25. API exports have no CORS, so the app reads the mirrored TEI |
+| `vetera-novis` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/vetera-novis/works`) | 238 | Public domain, CC0 1.0 or CC BY 4.0 per work | Complete works from [Vetera Novis](https://veteranovis.org) whose source and transcription components are only PD/CC0/CC BY: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and others. Original language only; translations stay on veteranovis.org. Per-work licence and attribution are in the TEI header and `manifest.jsonl`; mirrored 2026-12-25. API exports have no CORS, so the app reads the mirrored TEI |
 | `vetera-novis-sa` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/vetera-novis/works`) | 80 | CC BY-SA 4.0 | Complete works with CC BY-SA source/transcription components, mostly Greek (Plato, Aristotle, Plotinus and others). Downloadable only; omitted from store builds |
 
 ## Word-aligned translations
@@ -130,13 +130,15 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 
 Vetera Novis (veteranovis.org) had 346 works on 2026-12-25. We mirrored the 321 complete works whose
 components are only public domain, CC0 or CC BY 4.0 (241 works, collection `vetera-novis`) or also
-include CC BY-SA 4.0 (80 works, collection `vetera-novis-sa`). Thirteen works with permission-only
+include CC BY-SA 4.0 (80 works, collection `vetera-novis-sa`). Three of the 241, Augustine’s
+*City of God*, *Confessions* and *On the Trinity*, are there in English only; their Latin files hold
+nothing but headings, so the collection leaves them out. Thirteen works with permission-only
 components (display/redistribution permission; e.g. Suárez, Molina, some Cajetan and Báñez, Scotus)
 and 15 incomplete works are left out. The snapshot is `tool/vetera_novis_works.json`; the TEI
 files (204 MB) are mirrored under `vetera-novis/works/` in `cstr/crispfolio-sources` (commit
 `5406824`), with `vetera-novis/manifest.jsonl` and `README.md`. `tool/mirror_vetera_novis.py`
 refreshes the mirror. Could we integrate the API directly? `https://api.scholathomistica.com/api/works`
-exports TEI, JSON, Markdown, TXT, EPUB and PDF, and its TEI imports through `importTei`, but the
+exports TEI, JSON, Markdown, TXT, EPUB and PDF, and its TEI imports through `importVeteraNovis`, but the
 API has no CORS headers and its robots file disallows `/api`, so the app uses the HF mirror. The
 GitHub repository `julioalonzom/vetera-novis-diplomatic` (CC BY 4.0) has page-by-page diplomatic
 Latin for 24 works only; `julioalonzom` on Hugging Face has the CC BY 4.0 `lector-bench` OCR

@@ -34,7 +34,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    (all 221 volumes, public-domain Internet Archive OCR) and
    `patrologia-graeca-migne` (all 161 volumes, clement315 CC BY 4.0 Greek
    where available and public-domain OCR for the rest). Vetera Novis adds
-   `vetera-novis` (241 complete PD/CC0/CC-BY works, mirrored to HF) and
+   `vetera-novis` (238 complete PD/CC0/CC-BY works, mirrored to HF) and
    `vetera-novis-sa` (80 CC BY-SA works, non-store); permission-only and
    incomplete works remain on the site only. Next: add held-back items once
    their rights are settled, extract BKV’s large Summa versions, and clean OCR

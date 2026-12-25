@@ -674,7 +674,8 @@ def patrologia_graeca_migne():
 def vetera_novis(collection):
     data = json.loads(read(HERE + '/tool/vetera_novis_works.json'))
     for w in data['works']:
-        if w['collection'] != collection:
+        # Some are there in translation only: their files have headings and no text.
+        if w['collection'] != collection or w['language'] not in w['available_languages']:
             continue
         prefix = 'vetera-novis-sa' if collection == 'vetera-novis-sa' else 'vetera-novis'
         yield row(prefix + '.' + w['slug'], w['language'], max(1, w.get('bytes') or 1),
@@ -723,8 +724,11 @@ COLLECTIONS = {
 
 def write(name, rows):
     """Splits the rows of a collection into files of a size that Git shows."""
-    for old in glob.glob(f'{OUT}{name.replace("-", "_")}*.g.dart'):
-        os.remove(old)
+    stem = name.replace('-', '_')
+    for old in glob.glob(f'{OUT}{stem}*.g.dart'):
+        # Not those of a collection whose name only begins the same.
+        if re.fullmatch(rf'{stem}(_\d)?\.g\.dart', os.path.basename(old)):
+            os.remove(old)
     files, size = [[]], 0
     for r in rows:
         line = '\t'.join(r).rstrip('\t')
