@@ -85,7 +85,8 @@ const germanMessages = {
   'UGARIT grc-ner-xlmr (Ancient Greek NER)': 'UGARIT grc-ner-xlmr (Altgriechisch NER)',
   'LatinCy la_core_web_sm (Latin)': 'LatinCy la_core_web_sm (Latein)',
   'LatinCy la_core_web_md (Latin, vectors)': 'LatinCy la_core_web_md (Latein, Vektoren)',
-  'LatinCy la_core_web_lg (Latin, large vectors)': 'LatinCy la_core_web_lg (Latein, große Vektoren)',
+  'LatinCy la_core_web_lg (Latin, large vectors)':
+      'LatinCy la_core_web_lg (Latein, große Vektoren)',
   'spaCy de_core_news_sm (German)': 'spaCy de_core_news_sm (Deutsch)',
   'spaCy en_core_web_sm (English)': 'spaCy en_core_web_sm (Englisch)',
   'spaCy fr_core_news_sm (French)': 'spaCy fr_core_news_sm (Französisch)',
@@ -431,6 +432,7 @@ const germanMessages = {
   'Aristotle row needs ref and text': 'Aristoteles-Zeile braucht Abschnitt und Text',
   'Philosophy in translation': 'Philosophie in Übersetzung',
   'Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche': 'Gemeinfreie Übersetzungen Platons ins Deutsche von Schleiermacher sowie von Aristoteles, Epiktet, Mark Aurel, Seneca, Lukrez, Descartes, Spinoza, Kant, Hume und Nietzsche',
+  'Failed to download font ({0}): HTTP {1}': 'Schrift konnte nicht geladen werden ({0}): HTTP {1}',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

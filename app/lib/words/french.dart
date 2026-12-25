@@ -758,7 +758,8 @@ const french = {
   'Choose word aligner…': 'Choisir l’aligneur de mots…',
   'Choose word aligner': 'Choisir l’aligneur de mots',
   'Statistical (built-in, offline)': 'Statistique (intégré, hors ligne)',
-  'Co-occurrence alignment from the texts alone': 'Alignement par cooccurrence à partir des textes seuls',
+  'Co-occurrence alignment from the texts alone':
+      'Alignement par cooccurrence à partir des textes seuls',
   'Co-occurrence alignment with Arabic clitic stemming':
       'Alignement par cooccurrence avec segmentation des clitiques arabes',
 
@@ -777,5 +778,4 @@ const french = {
   'Word & phrase statistics': 'Statistiques de mots et d’expressions',
   'Collate with witness': 'Collationner avec un témoin',
   'Inline citations': 'Citations internes',
-  'Save as a file…': 'Enregistrer dans un fichier…',
 };

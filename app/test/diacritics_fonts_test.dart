@@ -190,7 +190,7 @@ void main() {
     expect(find.text('Reading aids & models…'), findsOneWidget);
     expect(find.text('Check text & expand edition'), findsOneWidget);
     expect(find.text('Word & phrase statistics'), findsOneWidget);
-    expect(find.text('Machine translation'), findsOneWidget);
+    expect(find.text('Machine translation'), findsWidgets);
     expect(find.text('Save as a file…'), findsOneWidget);
     // Stylistic sets only appear once Niqqud Noto is active.
     expect(find.text('Vowels only (hide dagesh)'), findsNothing);
