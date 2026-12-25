@@ -461,3 +461,12 @@ abstract interface class HtrLineRecognizer {
     HtrCropMode cropMode = HtrCropMode.band,
   });
 }
+
+/// Native size zero includes LightOnOCR, which shares the 4B page route.
+/// Lector always requires the trained prompt, including after an idle reload.
+bool acceptsLectorProfile(HtrRecognizerKind kind, int size, String prompt) => switch (size) {
+  0 => kind != HtrRecognizerKind.lector2b,
+  2 => kind == HtrRecognizerKind.lector2b && prompt.isEmpty,
+  4 => kind == HtrRecognizerKind.lighton4b && prompt.isEmpty,
+  _ => false,
+};

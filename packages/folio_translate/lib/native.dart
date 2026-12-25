@@ -870,6 +870,9 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
       int ch,
     )
     recognizeCrop;
+    int Function(Pointer<Void>)? lectorSize;
+    int Function(Pointer<Void>)? lastStop;
+    var lector = 0;
 
     try {
       switch (resolvedKind) {
@@ -977,6 +980,14 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
                   Pointer<Int>,
                 )
               >('qwen35_ocr_recognize_raw');
+          if (code.providesSymbol('qwen35_ocr_lector_size')) {
+            lectorSize = code.lookupFunction<Int Function(Pointer<Void>), int Function(Pointer<Void>)>(
+              'qwen35_ocr_lector_size',
+            );
+            lastStop = code.lookupFunction<Int Function(Pointer<Void>), int Function(Pointer<Void>)>(
+              'qwen35_ocr_last_stop',
+            );
+          }
           final recMeanConf = code
               .lookupFunction<Float Function(Pointer<Void>), double Function(Pointer<Void>)>(
                 'qwen35_ocr_mean_confidence',
@@ -990,6 +1001,12 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
                 ? recPrompt.toNativeUtf8(allocator: arena)
                 : Pointer<Utf8>.fromAddress(0);
             final txtPtr = recRaw(rec, cropPtr, cw, ch, 3, promptPtr, outLen);
+            if (lector != 0) {
+              final stop = lastStop!(rec);
+              if (txtPtr == nullptr || stop != 1) {
+                throw StateError('Incomplete Lector page (stop $stop). Try a smaller region.');
+              }
+            }
             final text = txtPtr == nullptr
                 ? ''
                 : utf8.decode(
@@ -1119,6 +1136,13 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
           if (blla == nullptr) return false;
         }
         rec = recInit(recModel.toNativeUtf8(allocator: arena), threads);
+        if (rec != nullptr) {
+          lector = lectorSize?.call(rec) ?? 0;
+          if (!acceptsLectorProfile(resolvedKind, lector, recPrompt)) {
+            recFree(rec);
+            rec = nullptr;
+          }
+        }
         if (rec == nullptr) {
           if (blla != nullptr && bllaFree != null) {
             bllaFree(blla);
@@ -1200,12 +1224,17 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
 
     final missingGates = <String>[
       if (Platform.environment['CRISPEMBED_QWEN35_OCR'] != '1') 'CRISPEMBED_QWEN35_OCR=1',
-      if (Platform.environment['CRISPEMBED_MEDUSA_HTR'] != '1')
+      if (resolvedKind.isFullPageVlm && Platform.environment['CRISPEMBED_LECTOR_OCR'] != '1')
+        'CRISPEMBED_LECTOR_OCR=1 (for Lector)',
+      if (!resolvedKind.isFullPageVlm && Platform.environment['CRISPEMBED_MEDUSA_HTR'] != '1')
         'CRISPEMBED_MEDUSA_HTR=1 (for Medusa0.2Line-4B)',
       if (Platform.environment['CRISPEMBED_QWEN35_QUANT'] != '1')
         'CRISPEMBED_QWEN35_QUANT=1 (for Q4_K/Q8_0 weights)',
     ];
-    final gateHint = resolvedKind == HtrRecognizerKind.qwen35 && missingGates.isNotEmpty
+    final gateHint = (resolvedKind == HtrRecognizerKind.qwen35 ||
+                resolvedKind == HtrRecognizerKind.lector2b ||
+                resolvedKind == HtrRecognizerKind.lighton4b) &&
+            missingGates.isNotEmpty
         ? ' (check env gates: ${missingGates.join(', ')})'
         : '';
     final unreadable = 'The library cannot read the HTR models ($segModel, $recModel)$gateHint';
