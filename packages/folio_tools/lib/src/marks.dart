@@ -45,11 +45,10 @@ const markModels = [
         'Older Hebrew points by CrispStrobe, MIT, trained on the Leningrad Codex and the '
         'Mishnah after the Kaufmann manuscript',
     address:
-        'https://huggingface.co/cstr/older-hebrew-points-GGUF/resolve/main/'
-        'older-hebrew-points-q8_0.gguf',
+        'https://huggingface.co/cstr/older-hebrew-points-GGUF/resolve/'
+        'f44e8a5d7c8bd292678ea368f148bf9b946cb379/older-hebrew-points-q8_0.gguf',
     sha256: 'd97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b',
     surer: true,
-    published: false,
   ),
   MarkModel(
     id: 'marks-greek',
@@ -61,11 +60,10 @@ const markModels = [
         'Ancient Greek accents by CrispStrobe, CC BY-SA 4.0, trained on the Greek works of the '
         'Perseus Digital Library',
     address:
-        'https://huggingface.co/cstr/ancient-greek-accents-GGUF/resolve/main/'
-        'ancient-greek-accents-q8_0.gguf',
+        'https://huggingface.co/cstr/ancient-greek-accents-GGUF/resolve/'
+        '9a29d948430c5230a50f5dfeb956c0ff7f11bdea/ancient-greek-accents-q8_0.gguf',
     sha256: '35bdd39f328874639b13eab1ed8fab58f7e0f84fa2789946c035f1b7092ee5ad',
     surer: true,
-    published: false,
   ),
 ];
 

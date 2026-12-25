@@ -227,10 +227,7 @@ void main() {
 
   test('the models of our own are pinned to what was measured', () {
     for (final m in [...markModels, ...meaningModels]) {
-      // The address of a file that is not on the server yet cannot name a commit.
-      if (m is! MarkModel || m.published) {
-        expect(m.address, contains(RegExp('/resolve/[0-9a-f]{40}')), reason: m.id);
-      }
+      expect(m.address, contains(RegExp('/resolve/[0-9a-f]{40}')), reason: m.id);
       if (!m.convert) expect(m.sha256, matches(RegExp(r'^[0-9a-f]{64}$')), reason: m.id);
     }
     final pinned = analysisModels.where((m) => m.sha256 != null);

@@ -79,11 +79,4 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     letters that stay as they are, and each says where it comes from. Models and measurements are in
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
-    - **FD-3 and FD-6, with models**: done but for two files, which have to be uploaded:
-      `older-hebrew-points-q8_0.gguf` to
-      [cstr/older-hebrew-points-GGUF](https://huggingface.co/cstr/older-hebrew-points-GGUF) and
-      `ancient-greek-accents-q8_0.gguf` to
-      [cstr/ancient-greek-accents-GGUF](https://huggingface.co/cstr/ancient-greek-accents-GGUF).
-      Until then the app does not offer them (`published: false` in `markModels`). After that,
-      their addresses name a commit instead of `main`. Not tried on a
-      real phone yet.
+    - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.

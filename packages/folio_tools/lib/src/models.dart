@@ -220,14 +220,10 @@ class MarkModel extends LocalModel {
     required super.credit,
     required super.address,
     this.surer = false,
-    this.published = true,
     super.sha256,
   });
 
   final String language;
-
-  /// Whether its file is on the server. Only then is it offered for a text.
-  final bool published;
 
   /// Whether it decides a doubtful word only where it is surer than the texts.
   /// What is better depends on the model: measure it with tool/marks.dart.

@@ -114,7 +114,7 @@ List<Aid> aidsFor(
     if (marksFor(text) case final entry? when entry.info().id != text.id)
       Aid._(AidKind.points, entry: entry),
     for (final m in markModelsFor(text.language))
-      if (m.published && fitsHere(m)) Aid._(AidKind.points, model: m),
+      if (fitsHere(m)) Aid._(AidKind.points, model: m),
     for (final d in dictionaries) Aid._(AidKind.dictionary, entry: d.entry),
     if (edition != null) Aid._(AidKind.edition, entry: edition),
     for (final m in analysisFor(text))

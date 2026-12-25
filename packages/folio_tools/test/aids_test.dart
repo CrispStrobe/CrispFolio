@@ -59,18 +59,9 @@ void main() {
     expect(ids(_info('fa'), AidKind.dictionary), ['wikt-fa']);
     expect(ids(_info('ar'), AidKind.points), ['vandyck', 'marks-arabic']);
     // The model for modern Hebrew makes the Bible worse.
-    expect([for (final m in markModelsFor('hbo')) m.id], ['marks-older-hebrew']);
-    expect([for (final m in markModelsFor('he')) m.id], ['marks-older-hebrew', 'marks-hebrew']);
-    expect([for (final m in markModelsFor('grc')) m.id], ['marks-greek']);
-    // Only models whose files can be downloaded are offered.
-    List<String> offered(String language, String text) => [
-      text,
-      for (final m in markModelsFor(language))
-        if (m.published) m.id,
-    ];
-    for (final (language, text) in [('hbo', 'wlc'), ('he', 'mishnah'), ('grc', 'sblgnt')]) {
-      expect(ids(_info(language), AidKind.points), offered(language, text));
-    }
+    expect(ids(_info('hbo'), AidKind.points), ['wlc', 'marks-older-hebrew']);
+    expect(ids(_info('he'), AidKind.points), ['mishnah', 'marks-older-hebrew', 'marks-hebrew']);
+    expect(ids(_info('grc'), AidKind.points), ['sblgnt', 'marks-greek']);
     expect(ids(_info('la'), AidKind.points), isEmpty);
     expect(servesLanguage('grc', 'la'), isFalse);
   });

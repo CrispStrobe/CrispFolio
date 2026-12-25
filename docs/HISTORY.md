@@ -22,8 +22,9 @@ Completed plan items and lanes, newest first.
   SHA-256. What was prepared for the search by meaning goes with the words it was made for. In
   browsers the readings of a model for marks reach the worker. A store build never installs a text
   whose licence stores do not allow. Arabic: *huwa* and *hiya* keep their last vowel, tanwin is
-  transliterated, and the text beside follows the choice of case endings. `marks-older-hebrew` and
-  `marks-greek` are not offered until their files are on the server.
+  transliterated, and the text beside follows the choice of case endings. The files of
+  `marks-older-hebrew` and `marks-greek` are on Hugging Face now, and all models for marks are
+  taken from a fixed address.
 - **SCTA and credits**: words with variant readings keep the reading of the edition, and words go on
   over the end of a line. Three SCTA files hold no text and are left out (210 works). Credits name
   the site a text comes from; the volumes of Migne's Patrologia Graeca from the Internet Archive are
