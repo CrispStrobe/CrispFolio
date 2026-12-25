@@ -489,6 +489,8 @@ void main() {
     await tester.pumpAndSettle();
 
     // Downloading turns the same selection into a ready on-device translator.
+    await tester.ensureVisible(find.text('Download the model'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Download the model'));
     await tester.pumpAndSettle();
     expect(find.text('Translate on this device'), findsOneWidget);
