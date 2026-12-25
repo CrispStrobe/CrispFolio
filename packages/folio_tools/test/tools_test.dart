@@ -440,6 +440,8 @@ void main() {
       'notes': {'ref': 'JHN.1.1'},
       'quote': {'quote': 'εν αρχη'},
       'citations': {'text': 'gnt'},
+      'screen': {'text': 'gnt'},
+      'expand': {'text': 'gnt'},
       'interlinear': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'marks': {'words': 'εν αρχη'},
       'syntax': {'text': 'tree', 'ref': '1'},
@@ -1293,6 +1295,65 @@ void main() {
     // Opening `c` permanently evicts the oldest (`a`) to stay within budget.
     await lib.open('c');
     expect(lib.cachedCount, 2);
+  });
+
+  test('screen and expand check and derive a provenance-tagged edition layer', () async {
+    final b = PackBuilder(info('ms', 'la', 'plain'))
+      ..passage('f1r.1')
+      ..token('ſcientia')
+      ..token('quæſtio')
+      ..token('ꝑfectio')
+      ..token('coeteris')
+      ..token('coeternus')
+      ..token('PROBATVR')
+      ..token('iusticia')
+      ..token('iusticia')
+      ..token('iustitia')
+      ..token('iustitia', after: '');
+    final pack = Pack.open(b.build());
+    final lib = MemoryLibrary([pack]);
+
+    final screenCmd = commands.singleWhere((c) => c.name == 'screen');
+    final expandCmd = commands.singleWhere((c) => c.name == 'expand');
+
+    final before = await screenCmd(lib, {'text': 'ms'});
+    expect(before['total_findings'], 5); // 2 long-s, 1 ligature, 1 abbrev_mark, 1 capital_v
+    expect(before['variants_total'], 1);
+    expect(screenCmd.show(before), contains('iusticia (2) / iustitia (2)'));
+
+    final expanded = await expandCmd(lib, {
+      'text': 'ms',
+      'abbreviations': 'pattern\texpansion\tkind\tnote\nꝑ\tper\tliteral\tbarred p\n',
+      'spelling': 'form\tedition\treason\ncoeter\tceter\toe→e\ncoetern\tKEEP\tkeep coeternus\n',
+      'capital_v': 'yes',
+    });
+    expect(expanded['changed'], 5);
+    expect(expandCmd.show(expanded), contains('diplomatic text unchanged'));
+
+    final updated = await lib.open('ms');
+    // Diplomatic layer untouched.
+    expect(updated.layer('text')!.value(0), 'ſcientia');
+    // Edition layer expanded and indexed.
+    expect(updated.layer(editionLayer)!.value(0), 'scientia');
+    expect(updated.layer(editionLayer)!.value(1), 'quaestio');
+    expect(updated.layer(editionLayer)!.value(2), 'perfectio');
+    expect(updated.layer(editionLayer)!.value(3), 'ceteris');
+    expect(updated.layer(editionLayer)!.value(4), 'coeternus');
+    expect(updated.layer(editionLayer)!.value(5), 'PROBATUR');
+
+    // Screening the edition layer reports 0 mechanical findings.
+    final after = await screenCmd(lib, {'text': 'ms', 'layer': 'edition'});
+    expect(after['total_findings'], 0);
+
+    // CLI supports --abbreviations=@file and --spelling=@file.
+    final temp = Directory.systemTemp.createTempSync('folio_expand_cli_');
+    addTearDown(() => temp.deleteSync(recursive: true));
+    final folder = FolderLibrary(temp)..save('ms', b.build());
+    final abbrevPath = '${temp.path}/abbreviations.tsv';
+    File(abbrevPath).writeAsStringSync('ꝑ\tper\tliteral\tbarred p\n');
+    expect(await runCli(['expand', 'ms', '--abbreviations=@$abbrevPath'], library: folder), 0);
+    final saved = await folder.open('ms');
+    expect(saved.layer(editionLayer)!.value(2), 'perfectio');
   });
 }
 

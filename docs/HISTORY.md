@@ -4,6 +4,16 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **FH-3a, Deterministic diplomatic → edition expansion and orthography QA screens**: added
+  pure-Dart editorial tools (`parseAbbreviationTable`, `parseSpellingMap`, `parseAllowList`,
+  `expandDiplomatic`, `screenPack`, `spellingCandidates`) in `packages/folio_core/lib/src/edition.dart`
+  supporting literal/token/regex abbreviation tables, longest-match house spelling maps with `KEEP`
+  shielding and proper-name allowlists, provenance-tagged `edition` layer generation (keeping `text`
+  strictly diplomatic), mechanical QA checks (abbreviation marks, long s, typographic ligatures,
+  mixed scripts, hyphen seams, vocalic `V` in all-caps Latin), and intra-text spelling-variant
+  candidate discovery; exposed via `folio screen` / MCP `screen_text` and `folio expand` / MCP
+  `expand_diplomatic` (including `--abbreviations=@file`, `--spelling=@file`, `--allow=@file`) with
+  VM + Chrome unit tests.
 - **CIT-1, Inline citation parser and "Who cites whom" backlinks**: added pure-Dart citation
   parsing and verified cross-pack link resolution (`findCitations`, `resolveCitations`,
   `citationGraph`) in `packages/folio_core/lib/src/citations.dart` covering biblical (Latin/Vulgate,

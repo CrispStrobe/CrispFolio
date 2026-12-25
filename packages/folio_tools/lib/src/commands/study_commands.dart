@@ -323,6 +323,79 @@ final List<Command> _studyCommands = [
     ].join('\n'),
   ),
   Command(
+    'screen',
+    'screen_text',
+    'Runs mechanical orthography and transcription QA checks on a text (or its edition layer): '
+        'unexpanded abbreviation marks, long s (ſ), typographic ligatures, mixed scripts inside a '
+        'word, unjoined line/page-break hyphens, vocalic V in all-caps Latin words, and intra-text '
+        'spelling variants for house-map review.',
+    const [
+      _text,
+      Param('layer', 'Layer to check: text or edition', fallback: 'text'),
+      Param(
+        'kind',
+        'Only these kinds, with commas: abbrev_mark, long_s, ligature, stray_script, '
+            'hyphen_seam, capital_v',
+      ),
+      Param('allow', 'Allowed words or proper names, one per line', table: true),
+      Param(
+        'variants',
+        'List intra-text spelling variants occurring at least this many times (0 to skip)',
+        type: 'integer',
+        fallback: 2,
+      ),
+      Param('limit', 'Most findings and variant groups to show', type: 'integer', fallback: 50),
+    ],
+    _screen,
+    (r) => [
+      '${r['total_findings']} finding(s) in ${r['layer']} (${r['words']} words)',
+      for (final f in _list(r, 'findings'))
+        '  ${f['ref']}  ${f['word']}  [${f['kind']}]  ${f['detail']}',
+      if (r['more_findings'] case final n?) '… and $n more findings',
+      if (_list(r, 'variants').isNotEmpty) ...[
+        '',
+        'Spelling variants (${r['variants_total']}):',
+        for (final v in _list(r, 'variants'))
+          '  ${[for (final f in (v['forms'] as List).cast<Json>()) '${f['form']} (${f['count']})'].join(' / ')}',
+        if (r['more_variants'] case final n?) '… and $n more variant groups',
+      ],
+      _credit(r),
+    ].join('\n'),
+  ),
+  Command(
+    'expand',
+    'expand_diplomatic',
+    'Deterministically derives a separate provenance-tagged "edition" layer from a diplomatic '
+        'text, leaving the diplomatic text layer untouched. Applies optional long-s and ligature '
+        'normalisation, an abbreviation table (pattern, expansion, kind, note), vocalic V in '
+        'all-caps Latin words, and a reviewed house spelling map (form, edition, reason) with '
+        'KEEP rows and a proper-name allowlist.',
+    const [
+      _text,
+      Param(
+        'abbreviations',
+        'TSV abbreviation table: pattern, expansion, kind (literal|token|regex), note',
+        table: true,
+      ),
+      Param('spelling', 'TSV house spelling map: form, edition (or KEEP), reason', table: true),
+      Param('allow', 'Protected proper names, one per line or comma-separated', table: true),
+      Param('long_s', 'Normalise long s (ſ → s): yes or no', fallback: 'yes'),
+      Param('ligatures', 'Expand typographic ligatures (æ, œ, ﬁ, ﬂ): yes or no', fallback: 'yes'),
+      Param('capital_v', 'Normalise vocalic V in all-caps Latin words: yes or no', fallback: 'no'),
+      Param('limit', 'Most sample changes to show', type: 'integer', fallback: 50),
+    ],
+    _expand,
+    (r) => [
+      '${r['changed']} of ${r['words']} words of ${r['text']} expanded into layer "${r['layer']}" '
+          '(diplomatic text unchanged)',
+      for (final c in _list(r, 'changes'))
+        '  ${c['ref']}  ${c['before']} → ${c['after']}  (${c['reason']})',
+      if (r['more'] case final n?) '… and $n more changes',
+      _credit(r),
+    ].join('\n'),
+    stores: true,
+  ),
+  Command(
     'manuscripts',
     'manuscript_readings',
     'Shows for a verse of the New Testament where the manuscripts differ, and which has what, '

@@ -74,20 +74,15 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     `HTR-03` `kraken-blla-base` Apache-2.0 baseline/region segmenter, `HTR-04`
     `ENC-PSL/Medusa0.2Line-4B` CC-BY-4.0 on Qwen3.5-4B; avoid `stanford-oval/churro-3B`, whose
     Qwen Research License is non-commercial). One lane at a time, each a branch of its own:
-    - **FH-3a, Deterministic diplomatic → edition expansion and orthography QA screens** (claimed):
-      rule-based abbreviation expansion (`abbreviations.tsv`), reviewed house spelling maps with
-      `KEEP` rows and change logs (`spelling-map.tsv`), mechanical orthography/transcription screens
-      (`folio screen`: unexpanded abbreviation marks, long-s, ligatures, stray scripts, hyphen
-      seams), and intra-text spelling-variant candidate discovery, writing a provenance-tagged
-      edition layer without an LLM.
     - **FH-3, High-accuracy local models and optional expansion layer** (after CrispEmbed
       `HTR-02` + `HTR-04`): support `Medusa0.2Line-4B`, medieval TrOCR, and optional
-      `--redo=doubtful` / `folio expand` (BYOK LLM/VLM or semi-diplomatic TrOCR) as a separate
-      provenance-tagged layer linked to the diplomatic text.
+      `--redo=doubtful` / LLM-backed expansion as a separate provenance-tagged layer linked to the
+      diplomatic text.
 24. **Editorial QA, citations and collation** (inspired by Vetera Novis / Exscriptor; one lane at a
     time, each a branch of its own):
     - **CIT-2, Citation links and explorer in the app**: clickable inline citations and "cited by"
       panel in the Flutter reader.
-    - **COL-1, General two-witness word collation**: anchor-based word collation (`folio collate`,
-      CLI + MCP) comparing any two transcriptions or editions of a work to flag omissions,
-      insertions, substitutions, and quotation-mark/bracket mismatches in an auditable JSON report.
+    - **COL-1, General two-witness word collation** (claimed): anchor-based word collation
+      (`folio collate`, CLI + MCP) comparing any two transcriptions or editions of a work to flag
+      omissions, insertions, substitutions, and quotation-mark/bracket mismatches in an auditable
+      JSON report.
