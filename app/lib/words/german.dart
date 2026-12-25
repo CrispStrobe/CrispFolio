@@ -865,23 +865,23 @@ const german = {
   '{0} passages updated': '{0} Stellen aktualisiert',
   'IIIF proxy URL': 'IIIF-Proxy-URL',
 
-  // Medieval manuscripts & early prints (PR #18)
+  // Medieval manuscripts and early prints browser (MED)
   'Cannot open link': 'Link konnte nicht geöffnet werden',
-  'Could not open facsimile': 'Faksimile konnte nicht geöffnet werden',
-  'Discovery only. Image download and redistribution are not cleared.':
-      'Nur Nachweis. Bilddownload und Weitergabe sind nicht freigegeben.',
-  'Edition status': 'Editionsstatus',
-  'Image rights unverified': 'Bildrechte ungeprüft',
   'Medieval manuscripts and early prints': 'Mittelalterliche Handschriften und Frühdrucke',
-  'Next page': 'Nächste Seite',
-  'Only rights-cleared digitised witnesses': 'Nur rechtegeklärte digitalisierte Textzeugen',
-  'Open facsimile': 'Faksimile öffnen',
-  'Open source record': 'Quellennachweis öffnen',
-  'Previous page': 'Vorherige Seite',
-  'Rights evidence': 'Rechtenachweis',
-  'Search authors, works or shelfmarks': 'Autoren, Werke oder Signaturen suchen',
   'Sentences commentaries, Eckhart, Cusanus and mystical theology':
       'Sentenzenkommentare, Eckhart, Cusanus und mystische Theologie',
-  'Source records: {0}': 'Quellennachweise: {0}',
-  'Source relationship evidence': 'Belege zu Quellenbeziehungen',
+  'Search authors, works or shelfmarks': 'Autoren, Werke oder Signaturen suchen',
+  'Only rights-cleared digitised witnesses': 'Nur rechtegeklärte Digitalisate',
+  'Source records: {0}': 'Quelleneinträge: {0}',
+  'Edition status': 'Editionsstand',
+  'Source relationship evidence': 'Quellenbeziehung (Nachweis)',
+  'Image rights unverified': 'Bildrechte ungeklärt',
+  'Open source record': 'Quelleneintrag öffnen',
+  'Rights evidence': 'Rechtenachweis',
+  'Open facsimile': 'Faksimile öffnen',
+  'Discovery only. Image download and redistribution are not cleared.':
+      'Nur Nachweis. Bilddownload und Weiterverbreitung sind nicht freigegeben.',
+  'Previous page': 'Vorherige Seite',
+  'Next page': 'Nächste Seite',
+  'Could not open facsimile': 'Faksimile konnte nicht geöffnet werden',
 };
