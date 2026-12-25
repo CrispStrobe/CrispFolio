@@ -438,15 +438,14 @@ class _CollectionsPageState extends State<CollectionsPage> {
         ],
       );
     }
-
-    final found = <(CatalogueEntry entry, String? from)>[];
+    final found = <(CatalogueEntry entry, String? from, String? note, String? group)>[];
     if (_collectionId == null || _collectionId == _catalogueFilterId) {
       for (final e in catEntries) {
         final info = e.info();
         if (_language != null && info.language.split('-').first != _language) continue;
         if (!_matchesLicence(info.licence, _licence)) continue;
         if (!_matchesQueryInfo(info, _query)) continue;
-        found.add((e, tr('Catalogue')));
+        found.add((e, tr('Catalogue'), null, null));
       }
     }
     if (_collectionId != _catalogueFilterId) {
@@ -456,9 +455,49 @@ class _CollectionsPageState extends State<CollectionsPage> {
           if (_language != null && w.language.split('-').first != _language) continue;
           final lic = Licence.parse(w.licence ?? c.licence);
           if (!_matchesLicence(lic, _licence)) continue;
-          found.add((c.entry(w), widget.collection == null ? trMessage(c.title) : null));
+          found.add((
+            c.entry(w),
+            widget.collection == null ? trMessage(c.title) : null,
+            w.description,
+            w.group,
+          ));
         }
       }
+    }
+
+    if (widget.collection != null && !_hasFilters && found.any((item) => item.$4 != null)) {
+      final groups = <String, List<(CatalogueEntry, String?)>>{};
+      for (final (entry, _, note, group) in found) {
+        groups.putIfAbsent(group ?? '', () => []).add((entry, note));
+      }
+      final theme = Theme.of(context).textTheme;
+      final words = FolioWords.of(context);
+      final c = widget.collection!;
+      return ListView(
+        padding: sides,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              [
+                words.plural(found.length, '1 work', '{0} works'),
+                words.message(c.about),
+                c.credit,
+              ].join(' · '),
+              style: theme.bodySmall,
+            ),
+          ),
+          for (final MapEntry(key: group, value: items) in groups.entries) ...[
+            if (group.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 16, bottom: 2),
+                child: Text(group, style: theme.titleMedium),
+              ),
+            for (final (entry, note) in items)
+              OfferTile(entry, key: ValueKey(entry.info().id), language: true, note: note),
+          ],
+        ],
+      );
     }
 
     return ListView.builder(
@@ -466,8 +505,14 @@ class _CollectionsPageState extends State<CollectionsPage> {
       itemCount: found.length + 1,
       itemBuilder: (context, i) {
         if (i > 0) {
-          final (entry, from) = found[i - 1];
-          return OfferTile(entry, key: ValueKey(entry.info().id), language: true, from: from);
+          final (entry, from, note, _) = found[i - 1];
+          return OfferTile(
+            entry,
+            key: ValueKey(entry.info().id),
+            language: true,
+            note: note,
+            from: from,
+          );
         }
         if (found.isEmpty) return Message(tr('Nothing found'), icon: Icons.search_off);
         final words = FolioWords.of(context);

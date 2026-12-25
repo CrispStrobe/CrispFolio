@@ -30,6 +30,7 @@ class _PhrasesPageState extends State<PhrasesPage> {
   int? _length;
   var _least = 2;
   var _order = PhraseOrder.score;
+  var _scope = 'text';
 
   /// The id of a text to compare with.
   String? _other;
@@ -37,6 +38,7 @@ class _PhrasesPageState extends State<PhrasesPage> {
 
   /// Null until they are counted.
   PhraseStatistics? _statistics;
+  PhraseCorpus? _allCorpus;
   List<PhraseCount> _shown = const [];
   var _asked = '';
 
@@ -57,36 +59,62 @@ class _PhrasesPageState extends State<PhrasesPage> {
 
   /// Counting takes up to a second for a whole Bible, so the page comes first.
   Future<void> _count() async {
+    final scope = _scope;
     final id = _other;
     setState(() {
-      _statistics = null;
+      if (scope == 'text') _statistics = null;
       _error = null;
     });
     await Future<void>.delayed(const Duration(milliseconds: 350));
-    if (!mounted || _other != id) return;
+    if (!mounted || _scope != scope || _other != id) return;
     try {
-      final other = id == null ? null : await ShelfScope.of(context).open(id);
-      if (!mounted || _other != id) return;
+      final shelf = ShelfScope.of(context);
+      if (scope == 'all') {
+        if (_allCorpus == null) {
+          final ids = <String>{
+            _pack.info.id,
+            for (final item in shelf.items)
+              if (isText(item.info) &&
+                  item.info.language.split('-').first == _pack.info.language.split('-').first)
+                item.info.id,
+          };
+          final packs = <Pack>[for (final pid in ids) await shelf.open(pid)];
+          if (!mounted || _scope != scope) return;
+          _allCorpus = PhraseCorpus(packs);
+        }
+        setState(_choose);
+        return;
+      }
+      final other = id == null ? null : await shelf.open(id);
+      if (!mounted || _scope != scope || _other != id) return;
       setState(() {
         _statistics = PhraseStatistics(_pack, other: other);
         _choose();
       });
     } catch (e) {
-      if (mounted && _other == id) setState(() => _error = e);
+      if (mounted && _scope == scope && _other == id) setState(() => _error = e);
     }
   }
 
   void _choose() {
     _asked = _find.text;
-    _shown =
-        _statistics?.phrases(
-          length: _length,
-          minCount: _least,
-          find: _asked,
-          order: _order,
-          limit: 300,
-        ) ??
-        const [];
+    _shown = _scope == 'all'
+        ? _allCorpus?.phrases(
+                length: _length,
+                minCount: _least,
+                find: _asked,
+                order: _order,
+                limit: 300,
+              ) ??
+              const []
+        : _statistics?.phrases(
+                length: _length,
+                minCount: _least,
+                find: _asked,
+                order: _order,
+                limit: 300,
+              ) ??
+              const [];
   }
 
   @override
@@ -129,6 +157,20 @@ class _PhrasesPageState extends State<PhrasesPage> {
                 runSpacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
+                  DropdownMenu<String>(
+                    label: Text(tr('Phrases from')),
+                    initialSelection: _scope,
+                    requestFocusOnTap: false,
+                    dropdownMenuEntries: [
+                      DropdownMenuEntry(value: 'text', label: tr('This text')),
+                      DropdownMenuEntry(value: 'all', label: tr('All installed texts')),
+                    ],
+                    onSelected: (value) {
+                      if (value == null || value == _scope) return;
+                      _scope = value;
+                      unawaited(_count());
+                    },
+                  ),
                   DropdownMenu<int?>(
                     label: Text(tr('Length')),
                     initialSelection: _length,
@@ -171,7 +213,7 @@ class _PhrasesPageState extends State<PhrasesPage> {
                       _choose();
                     }),
                   ),
-                  if (others.isNotEmpty)
+                  if (_scope == 'text' && others.isNotEmpty)
                     DropdownMenu<String?>(
                       label: Text(tr('Compare with')),
                       initialSelection: _other,
@@ -190,15 +232,15 @@ class _PhrasesPageState extends State<PhrasesPage> {
               ),
               const SizedBox(height: 16),
               Text(
-                _other == null
-                    ? tr('Recurrent phrases')
-                    : tr('More frequent here than in the other text.'),
+                _scope == 'text' && _other != null
+                    ? tr('More frequent here than in the other text.')
+                    : tr('Recurrent phrases'),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 8),
               if (_error case final error?)
                 Text(explain(error))
-              else if (_statistics == null)
+              else if (_scope == 'all' ? _allCorpus == null : _statistics == null)
                 const Padding(
                   padding: EdgeInsets.only(top: 20),
                   child: Center(child: CircularProgressIndicator()),
@@ -206,7 +248,8 @@ class _PhrasesPageState extends State<PhrasesPage> {
               else if (_shown.isEmpty)
                 Text(tr('No recurring phrase found.'))
               else
-                for (final item in _shown) _PhraseRow(_pack, item, compared: _other != null),
+                for (final item in _shown)
+                  _PhraseRow(_pack, item, compared: _scope == 'text' && _other != null),
             ],
           ),
         ),

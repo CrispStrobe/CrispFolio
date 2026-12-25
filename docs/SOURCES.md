@@ -52,6 +52,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `perseus-greek`, `perseus-latin` | PerseusDL/canonical-greekLit and canonical-latinLit | 1,612 and 520 | CC BY-SA 4.0 | Editions and English translations |
 | `first1k` | OpenGreekAndLatin/First1KGreek | 1,203 | CC BY-SA 4.0 | Without the Coptic Mark, which has terms of its own |
 | `glaux` | GLAUx, alekkeersmaekers/glaux | 1,241 | CC BY-SA 4.0; some CC BY-NC-SA 4.0 | Lemma, form and syntax, mostly by a program. The Septuagint is part of it. Each text also has the terms of its source: those with ND or GPL terms, and those taken from the NA text or OpenEdition, are left out |
+| `philosophy-translations` | Project Gutenberg and Internet Archive OCR | 27 works | Public domain | 21 PG e-texts (Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume, Nietzsche; PG License retained verbatim) plus Schleiermacher’s six-volume German Plato from public-domain Internet Archive OCR (not proofread, volume-level works without Stephanus alignment); snapshot `tool/philosophy_works.json`, mirrored under `authors/<author>/works/<work>/<source>/` |
 | `plato` | The Plato Reader, `johnhboyer-sys/plato-reader` at `2042e5abe12b1db32bdecd5747a51032e20e5dd3` | 36 Greek, 36 primary English and 12 Jowett variants (84) | Greek CC0 1.0; English and aligned Jowett rows CC BY-SA 4.0 | Burnet’s Greek from the team’s CC0 release, with public-domain Loeb translations (Fowler, Lamb, Bury, Shorey) via Perseus TEI and Jowett 1892 for twelve works. Rows follow Stephanus sections (`17a`) and carry the printed speaker sigla; only text rows are mirrored, not the reader’s web app, morphology or LSJ data. Greek works are store-safe; the translations are download-only and omitted from store builds. For word analysis, add the matching GLAUx work as an aid |
 | `diorisis` | The Diorisis Ancient Greek Corpus, figshare 6187256 | 820 | CC BY-SA 3.0 | 10.2 million words, converted from Beta Code. The page says CC BY 4.0, but every file says CC BY-SA 3.0 US, so that is what we name. Where the program could not decide, all analyses are kept. Figshare refuses web pages, so not in the web app |
 | `patrologia-graeca` | Calfa and GREgORI, Zenodo 19915273 | 28 | CC BY 4.0 | Recognised and analysed by a program. Cited by page and line of the scan, not by Migne's columns |
@@ -220,11 +221,11 @@ manifest.jsonl
 audit/
 ```
 
-At HF commit `60ca1628fbbacfbccfbf37dc1e20f275927c47a7` it holds 1,711 files (729.2 MB, 151 authors,
-1,506 works, 1,647 sources, 1,711 variants). `tool/build_hf_catalog.py` checks every file and writes
+At HF commit `8e8c39816eb9d2313b17e2af9f448aaf472d17e8` it holds 1,738 files (744.0 MB, 160 authors,
+1,533 works, 1,674 sources, 1,738 variants). `tool/build_hf_catalog.py` checks every file and writes
 the catalog, manifest, dataset card and audit snapshots; the old source-first paths were removed.
 Existing app collections still name the fixed commit `ddcb489`; new catalog collections name
-`60ca1628fbbacfbccfbf37dc1e20f275927c47a7`. `tool/mirror_vetera_novis.py` and
+`8e8c39816eb9d2313b17e2af9f448aaf472d17e8`. `tool/mirror_vetera_novis.py` and
 `tool/aggregate_hf.py` now follow the catalog paths and leave the root catalog files to
 `build_hf_catalog.py`.
 
@@ -270,8 +271,8 @@ variants are download-only and omitted from store builds.
 Per-item dates, evidence links, verdicts and source hashes are in `tool/hf_clearance.json`.
 `tool/aggregate_hf.py` verifies the hashes of the cleared sources and writes them into the
 catalog tree of [`cstr/crispfolio-sources`](https://huggingface.co/datasets/cstr/crispfolio-sources);
-`tool/build_hf_catalog.py` combines them with all other mirrored collections (1,711 files at
-`60ca162`). The app exposes the Bonaventure and other
+`tool/build_hf_catalog.py` combines them with all other mirrored collections (1,738 files at
+`8e8c398`). The app exposes the Bonaventure and other
 cleared texts through the `bonaventure` (24 works) and `public-domain` (15 works) collections, plus
 the separate `scta` collection (210 works; three of its files hold no text). Their readers use `importOcr`, which removes the known
 Archive.org/Google digitisation boilerplate while preserving the printed OCR text and its warnings. A build with `--dart-define=FOLIO_STORE_BUILD=true`
@@ -308,9 +309,33 @@ from its own page when a reader wants it and converted on the device; we keep no
 Names in Latin, German, English and French come from the pipelines that analyse the words
 (LatinCy and spaCy).
 
-## greCy
+## greCy, Morpheus and LSJ
 
-The pipelines (Jacobo Myerston) are under the MIT licence, and so are our copies on the site,
-in 8 bits. The transformers in `grc_proiel_trf` and `grc_perseus_trf` are based on LOGION
-(Princeton), whose page names no licence for the weights. We rely on what greCy states; this
-should be asked.
+- **greCy** (`jmyerston/greCy`, forked at `CrispStrobe/greCy`): the code is MIT, but the models are
+  not. The upstream `LICENSE` (since 3.8.2) states that `grc_proiel_*` and `grc_perseus_*` models
+  are **CC BY-NC-SA 4.0** because they were trained on the UD Ancient Greek PROIEL (CC BY-NC-SA
+  3.0) and Perseus (CC BY-NC-SA 2.5) treebanks; `grc_ner_trf` is CC BY-SA 4.0. The earlier 3.7.5
+  release we converted (CrispStrobe's `v1.0-models`) had only the MIT code licence in its repository,
+  but the same treebank-derived weights, so we now label those copies CC BY-NC-SA 4.0 too. They are
+  download-only and omitted from store builds. The LOGION pre-training weights have no separate
+  licence statement.
+- **What CrispFolio already uses:** odyCy (`grc_odycy_joint_sm`, MIT) for fast Greek analysis, and
+  three converted greCy pipelines: `grc_perseus_trf` (classical), `grc_proiel_trf` (Koine/NT) and
+  `grc_proiel_sm` (small). They supply tokenisation, POS tagging, UD morphology, lemmas and
+  dependency parsing; the `names-grc` model is Ugarit's `grc-ner-xlmr` (MIT). The newer Morpheus
+  lemmatizer (`morpheus_lemmatizer`/`propn_lemmatizer` in greCy 3.8.2), the `_lg` vector models,
+  `grc_perseus_sm` and greCy's own NER model are not ported yet.
+- **Morpheus:** `perseids-tools/morpheus` (C) and `jmyerston/ikelos` (pure-Python) are MPL-2.0,
+  including the Greek stem library bundled by ikelos; the older `PerseusDL/morpheus` is under
+  CC BY-SA 3.0 US; `defense-humanites/libmorpheus` mixes MPL-2.0 with AGPL-3.0-or-later and is not
+  used. The old Diogenes copy is GPLv3. MPL-2.0 is allowed for unmodified files, but no Morpheus
+  engine is bundled yet; it would need a Dart port or an ikelos-style service. Automatically
+  derived analyses from a licensed Morpheus engine are not copied from The Plato Reader, whose
+  attribution simply says "Open".
+- **LSJ:** Perseus's complete Liddell–Scott–Jones (`PerseusDL/lexica`, 27 TEI P4 files) is
+  **CC BY-SA 4.0**, attribution to the Perseus Digital Library required; it is a download-only,
+  non-store candidate for a future `lsj-full` pack. The existing `lsj` catalogue entry is
+  STEPBible's *TFLSJ* selection of full articles for biblical headwords, **CC BY 4.0**, and is
+  store-safe. Perseids' `lsj-js` code is MIT, but its vendored LSJ JSON comes from an Archive.org
+  upload whose own rights statement is not enough to treat the text as cleared; use Perseus's
+  `lexica` terms for any full LSJ distribution.

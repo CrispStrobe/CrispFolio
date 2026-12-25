@@ -687,4 +687,12 @@ const german = {
   'Iota subscript': 'Iota subscriptum',
   'Space': 'Leerzeichen',
   '{0} in the other': '{0} im anderen',
+  'Phrases from': 'Wortfolgen aus',
+  'This text': 'Diesem Text',
+  'All installed texts': 'Allen installierten Texten',
+  'Lexicon': 'Wortregister',
+  'Words by dictionary form across installed texts.':
+      'Wörter nach Grundform über die installierten Texte.',
+  'No dictionary forms yet. Add a text with analysis, such as GLAUx or MACULA.':
+      'Noch keine Grundformen. Fügen Sie einen Text mit Analyse hinzu, etwa GLAUx oder MACULA.',
 };

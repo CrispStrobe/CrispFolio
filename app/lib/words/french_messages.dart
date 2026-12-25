@@ -413,6 +413,9 @@ const frenchMessages = {
   'Plato text is not a list': 'Le texte de Platon n’est pas une liste',
   'Plato row is not an object': 'La ligne de Platon n’est pas un objet',
   'Plato row needs ref and text': 'La ligne de Platon a besoin d’une référence et d’un texte',
+  'Philosophy in translation': 'La philosophie en traduction',
+  'Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche':
+      'Traductions du domaine public de Platon en allemand par Schleiermacher, et d’Aristote, Épictète, Marc Aurèle, Sénèque, Lucrèce, Descartes, Spinoza, Kant, Hume et Nietzsche',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.
