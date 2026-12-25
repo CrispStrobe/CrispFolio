@@ -449,6 +449,15 @@ is right if all its marks are:
 - `marks-older-hebrew` and `marks-greek` decide a doubtful word only where they are surer than the
   texts (`MarkModel.surer`). On the books for tuning, that gave 81.1 % of the Hebrew words right,
   and 78.6 % if the model always decided. For Ichkil it is the other way round.
+- What a model says of itself is not how often it is right. Ichkil never gives a letter more than
+  about 0.9, so that the product over a word fell below 90 % for 998 of 1,000 words, and all of them
+  were grey. For `marks-arabic` and `marks-hebrew` the share is now that of the least certain
+  letter, turned into the share of the words that were right there (`MarkModel.measured`, on WikiNews
+  and on the test texts of Nakdimon). In Arabic news 27 % of the words are then doubtful, and 80 % of
+  the wrong ones are among them. In Luke, learnt from the rest of `vandyck`, 80 % of all words are
+  sure instead of 59 %, and 97.2 % of them right instead of 98.2 %. Which words are chosen is the same.
+- The two models that are compared with the texts keep the share of the whole word. With the other
+  one, Greek lost 0.2 % of its words, since the texts are too sure of themselves as well.
 - The Greek model writes a grave as an acute. `Marker` turns it by the words around it.
 - `marks-hebrew` is for modern Hebrew only: on the Bible it has 58 % of the words right, and the
   texts more. For texts in modern Hebrew (`he`), `marks-older-hebrew` is still asked first, since the

@@ -6,12 +6,14 @@
 // `wlc:RUT+JON`. What is tested on is never learnt from. The other texts also
 // give their marks where they have the same words. A model marks the words without a
 // reading that has at least the share `sure`, with `surer` only where it is surer
-// than the texts; it needs $CRISPEMBED_LIBRARY. With $BINS, it also shows how many
-// words were right by the share that they had.
+// than the texts; it needs $CRISPEMBED_LIBRARY. If the file is one that folio
+// offers, its shares are those that a reader sees. With $BINS, it also shows how
+// many words were right by the share that they had.
 import 'dart:io';
 
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/io.dart';
+import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/native.dart';
 
 Future<void> main(List<String> args) async {
@@ -57,6 +59,8 @@ Future<void> main(List<String> args) async {
       modelledRight = 0;
   final bins = <int, List<int>>{};
   final model = args.length < 3 ? null : NativeMarker(nativeLibrary('crispembed')!, args[2]);
+  // Folio keeps a model under its id. Others have the shares that they give.
+  final offered = markModels.where((m) => args.length > 2 && args[2].endsWith('${m.id}.gguf'));
   final trust = args.length < 4 ? 0.9 : double.parse(args[3]);
   for (final id in test.keys) {
     final pack = await library.open(id), language = pack.info.language;
@@ -64,13 +68,18 @@ Future<void> main(List<String> args) async {
       for (var p = 0; p < pack.passageCount; p++)
         if (held(pack, p)) _onlyWordMarks(pack.text(pack.start(p), pack.end(p)), language),
     ];
-    final read = await model?.mark([for (final t in texts) withoutMarks(t, language)]);
+    final read = [
+      for (final words
+          in await model?.mark([for (final t in texts) withoutMarks(t, language)]) ??
+              const <List<Reading>>[])
+        [for (final r in words) offered.firstOrNull?.judged(r) ?? r],
+    ];
     for (final (p, truth) in texts.indexed) {
       final bare = withoutMarks(truth, language);
       final done = marker!.restore(
         bare,
         quoted: quotedIn(editions, bare),
-        model: read?[p] ?? const [],
+        model: read.isEmpty ? const [] : read[p],
         sure: trust,
         surer: args.length == 5,
       );
@@ -99,7 +108,8 @@ Future<void> main(List<String> args) async {
           modelled++;
           if (ok) modelledRight++;
         }
-        if (Platform.environment['BINS'] != null && w.marking == Marking.added) {
+        if (Platform.environment['BINS'] != null &&
+            const {Marking.added, Marking.modelled}.contains(w.marking)) {
           final b = bins[(w.share * 10).floor().clamp(0, 9)] ??= [0, 0];
           b[0]++;
           if (ok) b[1]++;

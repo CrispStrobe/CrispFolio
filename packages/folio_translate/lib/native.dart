@@ -1373,13 +1373,14 @@ class NativeMarker {
         () {
           bytes += utf8.encode(text.substring(at, m.end)).length;
           at = m.end;
-          var share = 1.0;
+          var share = 1.0, weakest = 1.0;
           for (; letter < result.count; letter++) {
             final l = (result.letters + letter).ref;
             if (l.outputOffset >= bytes) break;
             share *= l.probability;
+            weakest = min(weakest, l.probability);
           }
-          return Reading(m[0]!, share);
+          return Reading(m[0]!, share, weakest: weakest);
         }(),
     ];
   }

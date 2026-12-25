@@ -182,9 +182,13 @@ class _BrowserModels implements ModelStore {
       return [
         for (var t = 0; t < texts.length; t++)
           [
-            for (final [text, share]
+            for (final [text, share, weakest]
                 in parts[t % desks.length][t ~/ desks.length].cast<List<dynamic>>())
-              Reading(text as String, (share as num).toDouble()),
+              Reading(
+                text as String,
+                (share as num).toDouble(),
+                weakest: (weakest as num).toDouble(),
+              ),
           ],
       ];
     } finally {

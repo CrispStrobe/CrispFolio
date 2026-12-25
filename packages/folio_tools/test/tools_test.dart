@@ -139,7 +139,7 @@ void main() {
       [for (final w in passage['words'] as List) (w as Json)['marks']],
       ['modelled', 'modelled'],
     );
-    expect(showMarks(marked), allOf(contains('By Ichkil 0.3.0'), contains('كَتب (80 %)')));
+    expect(showMarks(marked), allOf(contains('By Ichkil 0.3.0'), contains('كَتب (79 %)')));
     expect(showMarks(marked), isNot(contains('Learnt from')));
     // Only for the language it was made for, and only if it is wanted.
     await expectLater(marks({'words': 'كتب', 'model': 'no'}), throwsA(isA<UserError>()));
@@ -154,6 +154,31 @@ void main() {
       marks({'words': 'ברא', 'model': 'marks-arabic'}),
       throwsA(isA<UserError>().having((e) => '$e', 'text', contains('marks-older-hebrew'))),
     );
+  });
+
+  test('what a model says of its letters becomes how often it is right', () {
+    for (final m in markModels) {
+      double judged(double weakest) => m.judged(Reading('x', 0.3, weakest: weakest)).share;
+      // Those that are compared with the texts keep the share of the whole word.
+      expect(m.measured.isEmpty, m.surer, reason: m.id);
+      if (m.surer) {
+        expect(judged(0.95), 0.3, reason: m.id);
+        continue;
+      }
+      var before = 0.0;
+      for (var i = 0; i <= 100; i++) {
+        final share = judged(i / 100);
+        expect(share, inInclusiveRange(before, 0.99), reason: m.id);
+        before = share;
+      }
+      expect(before, greaterThan(sureShare), reason: m.id);
+      for (final (said, right) in m.measured) {
+        expect(judged(said), closeTo(right, 1e-9), reason: m.id);
+      }
+      expect(m.judged(Reading('x', 0.3)).share, 0.3);
+    }
+    // Ichkil was made to give no letter more than about 0.9.
+    expect(markModels.first.judged(Reading('x', 0.4, weakest: 0.9)).share, greaterThan(sureShare));
   });
 
   test('a model reads the doubtful words of a whole text', () async {
@@ -197,9 +222,15 @@ void main() {
     expect(done['by_model'], greaterThan(0));
     pack = await library.open('bare');
     expect(isMarkedWithout(pack.info, markModels.first), isFalse);
+    // Before, all that the model read was doubtful. Such a text can be done again.
+    final before = PackInfo.fromJson({
+      ...pack.info.toJson(),
+      'notes': [for (final n in pack.info.notes) n.replaceFirst(', with measured certainty', '')],
+    });
+    expect(isMarkedWithout(before, markModels.first), isTrue);
     expect(shownWord(pack, 4), 'وَلد');
     expect(AddedMarks.of(pack, 4)!.byModel, isTrue);
-    expect(AddedMarks.of(pack, 4)!.share, 0.8);
+    expect(AddedMarks.of(pack, 4)!.share, 0.79);
     expect(pack.searchLayers, allOf(contains('marked'), isNot(contains('marks'))));
   });
 
@@ -1891,7 +1922,7 @@ class _LibraryWithMarks extends MemoryLibrary implements MarkingLibrary {
     for (final t in texts)
       [
         for (final m in wordPattern.allMatches(t))
-          Reading('${m[0]![0]}\u064E${m[0]!.substring(1)}', 0.8),
+          Reading('${m[0]![0]}\u064E${m[0]!.substring(1)}', 0.3, weakest: 0.8),
       ],
   ];
 }

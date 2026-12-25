@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **Arabic words read by a model are no longer all doubtful**: the share that the reader sees for
+  `marks-arabic` and `marks-hebrew` is now how often such words were right, measured on texts that
+  the models did not learn from. Before, 998 of 1,000 Arabic words were grey. The marks themselves do
+  not change. Texts that were marked before keep their old shares until marks are added again, which
+  the app offers for them (or `folio add-marks`). Greek and older Hebrew are as they were. Details in [DESIGN](DESIGN.md).
 - **Books of Project Gutenberg with their chapters** (`importGutenberg`): the 21 philosophical works
   had come in as paragraphs in a row, Kant's Critique of Pure Reason as 1,461 of them. Parts, books,
   chapters and sections are now told by their headings, also where an introduction or appendix

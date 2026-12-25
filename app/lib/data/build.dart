@@ -88,7 +88,7 @@ Uint8List addNow(TextJob job) => switch (job.add) {
 String? readingsToJson(ModelReadings? read) => read == null
     ? null
     : jsonEncode({
-        'credit': read.credit,
+        'read_by': read.readBy,
         'surer': read.surer,
         'passages': [
           for (final p in read.passages)
@@ -102,7 +102,7 @@ ModelReadings? readingsFromJson(String? json) {
   if (json == null) return null;
   final read = jsonDecode(json) as Map<String, Object?>;
   return (
-    credit: read['credit']! as String,
+    readBy: read['read_by']! as String,
     surer: read['surer']! as bool,
     passages: [
       for (final p in read['passages']! as List)
