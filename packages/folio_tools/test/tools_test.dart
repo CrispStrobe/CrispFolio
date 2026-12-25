@@ -80,6 +80,21 @@ void main() {
       define.show(await define(library, {'word': 'μηνις', 'places': 'yes'})),
       contains('Places: tlg0012.tlg001:1.1'),
     );
+
+    // And the other way round.
+    final text = PackBuilder(info('tlg0012.tlg001.x', 'grc', 'plain'))
+      ..passage('1.1')
+      ..token('μῆνιν')
+      ..passage('1.2')
+      ..token('οὐλομένην');
+    final both = MemoryLibrary([Pack.open(dictionary.build()), Pack.open(text.build())]);
+    final attested = commands.firstWhere((c) => c.name == 'attested');
+    Future<Json> citing(String ref) async =>
+        attested(both, {'text': 'tlg0012.tlg001.x', 'ref': ref});
+    final article = ((await citing('1.1'))['articles'] as List).single as Json;
+    expect([article['headword'], article['said']], ['μῆνις', 'of gods, Il. 1.1']);
+    expect((await citing('1.2'))['total'], 0);
+    expect((await citing('1'))['total'], 1);
   });
 
   test('commands answer with edition and licence', () async {
@@ -634,6 +649,7 @@ void main() {
       'define': {'word': 'ἀρχή'},
       'compare': {'ref': 'JHN.1.1'},
       'notes': {'ref': 'JHN.1.1'},
+      'attested': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'quote': {'quote': 'εν αρχη'},
       'citations': {'text': 'gnt'},
       'screen': {'text': 'gnt'},

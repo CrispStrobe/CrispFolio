@@ -50,6 +50,8 @@ jobs:
         run: dart run tool/licence_check.dart
       - name: Tool unit tests
         run: PYTHONPATH=tool python3 -B -m unittest discover -s tool -p 'test_*.py' -v
+      - name: Companion server security tests
+        run: PYTHONPATH=server python3 -B -m unittest discover -s server -p 'test_*.py' -v
 
   app:
     name: App

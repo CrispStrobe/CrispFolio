@@ -438,10 +438,11 @@ class Shelf extends ChangeNotifier
   /// as "deus = Gott", and wishes.
   String glossary = '', wishes = '';
 
-  /// Optional CrispFolio server endpoints (e.g. `https://crispstro.be/api/contributions`
-  /// and `https://crispstro.be/api/ocr`) for uploading translations/OCR and running
-  /// server-side OCR. Empty means local/BYOK mode.
-  String hubEndpoint = '', ocrEndpoint = '';
+  /// Optional CrispFolio server endpoints (e.g. `https://folio.crispstro.be/api/contributions`,
+  /// `https://folio.crispstro.be/api/ocr`, and `https://folio.crispstro.be/api/iiif-proxy`)
+  /// for uploading translations/OCR, server-side OCR, and CORS-safe IIIF scans.
+  /// Empty means local/BYOK mode.
+  String hubEndpoint = '', ocrEndpoint = '', iiifProxyEndpoint = '';
 
   /// Local CrispEmbed GGUF paths for on-device OCR/HTR (desktop & mobile).
   String htrSegmenterPath = '', htrRecognizerPath = '';
@@ -519,6 +520,7 @@ class Shelf extends ChangeNotifier
       wishes = s['wishes'] as String? ?? '';
       hubEndpoint = s['hubEndpoint'] as String? ?? '';
       ocrEndpoint = s['ocrEndpoint'] as String? ?? '';
+      iiifProxyEndpoint = s['iiifProxyEndpoint'] as String? ?? '';
       htrSegmenterPath = s['htrSegmenterPath'] as String? ?? '';
       htrRecognizerPath = s['htrRecognizerPath'] as String? ?? '';
       htrKind = HtrRecognizerKind.values.asNameMap()[s['htrKind']] ?? HtrRecognizerKind.auto;
@@ -964,6 +966,7 @@ class Shelf extends ChangeNotifier
       'wishes': wishes,
       'hubEndpoint': hubEndpoint,
       'ocrEndpoint': ocrEndpoint,
+      'iiifProxyEndpoint': iiifProxyEndpoint,
       'htrSegmenterPath': htrSegmenterPath,
       'htrRecognizerPath': htrRecognizerPath,
       'htrKind': htrKind.name,

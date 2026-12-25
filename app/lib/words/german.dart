@@ -511,6 +511,7 @@ const german = {
   'Citations': 'Verweise',
   'Cites': 'Zitiert',
   'Cited by': 'Zitiert von',
+  'Cited in dictionaries': 'In Wörterbüchern zitiert',
   'Scripture': 'Bibel',
   'Classical': 'Antike',
   'Scholastic': 'Scholastik',
@@ -864,6 +865,7 @@ const german = {
   '{0} passages to update · {1} proofread skipped · {2} protected skipped':
       '{0} Stellen werden geändert · {1} geprüfte übersprungen · {2} geschützte übersprungen',
   '{0} passages updated': '{0} Stellen aktualisiert',
+  'IIIF proxy URL': 'IIIF-Proxy-URL',
 
   // Medieval manuscripts and early prints browser (MED)
   'Cannot open link': 'Link konnte nicht geöffnet werden',
@@ -884,4 +886,9 @@ const german = {
   'Previous page': 'Vorherige Seite',
   'Next page': 'Nächste Seite',
   'Could not open facsimile': 'Faksimile konnte nicht geöffnet werden',
+  'Go to the next one': 'Zur nächsten Stelle',
+  'What reads the scan': 'Womit der Scan gelesen wird',
+  'Corrections': 'Korrekturen',
+  'State of this passage': 'Stand dieser Stelle',
+  'Checked': 'Geprüft',
 };
