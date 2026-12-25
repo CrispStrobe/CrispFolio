@@ -1,8 +1,10 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
+import 'ocr.dart' show brokenWords;
 import 'report.dart';
 import 'tokenise.dart';
+import 'vetera_novis.dart' show isOnlyNumber;
 
 /// Reads entity declarations such as `<!ENTITY alpha "&#x3B1;">`.
 ///
@@ -14,7 +16,11 @@ Map<String, String> parseEntities(String source, {bool hexWithoutX = false}) {
   for (final m in RegExp(r'<!ENTITY\s+(\S+)\s+"([^"]*)"').allMatches(source)) {
     out[m[1]!] = m[2]!.replaceAllMapped(RegExp(r'&#(x?)([0-9A-Fa-f]+);'), (r) {
       final hex = r[1]!.isNotEmpty || hexWithoutX;
-      return String.fromCharCode(int.parse(r[2]!, radix: hex ? 16 : 10));
+      final code = int.tryParse(r[2]!, radix: hex ? 16 : 10);
+      if (code == null || code < 0 || code > 0x10FFFF || (code >= 0xD800 && code <= 0xDFFF)) {
+        return r[0]!;
+      }
+      return String.fromCharCode(code);
     });
   }
   return out;
@@ -45,14 +51,27 @@ class _Entities extends XmlDefaultEntityMapping {
 /// With [cited], the smallest numbered parts of the text are the passages, as in
 /// editions with CTS addresses: chapter 1.2 is `1.2`, however many paragraphs
 /// it has.
+///
+/// With [paragraphs], each paragraph is a passage, counted in its numbered
+/// part: `1.2.3`. Marks of a unit in [starts] that have a number divide the text
+/// instead, wherever there are any: `17a`. [prepare] can change the text first,
+/// for sources that number their parts in a way of their own.
 ImportResult importTei(
   String source,
   PackInfo info, {
   Map<String, String> entities = const {},
   bool cited = false,
+  bool paragraphs = false,
+  Set<String> starts = const {},
+  void Function(XmlElement text)? prepare,
 }) {
   final result = ImportResult(PackBuilder(info));
-  final document = _parse(source, result, entities);
+  final XmlDocument document;
+  try {
+    document = _parse(source, result, entities);
+  } on XmlException catch (e) {
+    throw FormatException('Malformed TEI XML: ${e.message}');
+  }
   final texts = document.descendantElements.where((e) => e.localName == 'text');
   final outer = [
     for (final t in texts)
@@ -60,10 +79,76 @@ ImportResult importTei(
   ];
   if (outer.isEmpty) throw const FormatException('No <text> element: not a TEI document');
   for (final text in outer) {
-    _TeiWalker(result, outer.length > 1 ? text.getAttribute('n') : null, cited: cited).run(text);
+    prepare?.call(text);
+    _joinWords(text, info.language);
+    _TeiWalker(
+      result,
+      outer.length > 1 ? text.getAttribute('n') : null,
+      cited: cited,
+      paragraphs: paragraphs,
+      starts: starts,
+    ).run(text);
   }
   return result;
 }
+
+/// Joins the words that end in a hyphen before the end of a line, a column or a page.
+void _joinWords(XmlElement text, String language) {
+  // The text with a line break for each such place, and where its parts are.
+  final all = StringBuffer(), pieces = <({int start, XmlNode node})>[];
+  void read(XmlNode node) {
+    if (node is XmlText || node is XmlCDATA) {
+      pieces.add((start: all.length, node: node));
+      all.write(node.value);
+    } else if (node is XmlElement && _breaks.contains(node.localName)) {
+      pieces.add((start: all.length, node: node));
+      all.write('\n');
+    } else if (node is XmlElement) {
+      // A word does not go on in another paragraph or in a note.
+      final within = _inline.contains(node.localName);
+      if (!within) all.write('\u0000');
+      node.children.forEach(read);
+      if (!within) all.write('\u0000');
+    }
+  }
+
+  read(text);
+  final written = '$all';
+  final places = brokenWords(written, _wordBreak, language: language).toList();
+  var place = 0;
+  for (final (:start, :node) in pieces) {
+    final end = start + (node is XmlElement ? 1 : node.value!.length);
+    // A place may reach over several parts.
+    while (place > 0 && places[place - 1].end > start) {
+      place--;
+    }
+    final out = StringBuffer();
+    var from = start;
+    for (; place < places.length && places[place].start < end; place++) {
+      final p = places[place];
+      if (p.end <= start || p.between == '- ') continue;
+      if (node is XmlElement) {
+        node.setAttribute('break', 'no');
+        continue;
+      }
+      if (p.start >= from) out.write('${written.substring(from, p.start)}${p.between}');
+      from = p.end < end ? p.end : end;
+    }
+    if (node is XmlElement) continue;
+    out.write(written.substring(from, end));
+    final value = '$out'.replaceAll('\u00AD', '');
+    if (value == node.value) continue;
+    if (node is XmlText) node.value = value;
+    if (node is XmlCDATA) node.value = value;
+  }
+}
+
+const _breaks = {'lb', 'pb', 'cb', 'gb', 'milestone'};
+const _inline = {
+  'hi', 'foreign', 'q', 'quote', 'emph', 'title', 'name', 'persName', 'placeName', 'rs', 'seg', //
+  's', 'said',
+};
+final _wordBreak = RegExp(r'[-¬\u00AD]+\s+(?=\p{Ll})', unicode: true);
 
 XmlDocument _parse(String source, ImportResult result, [Map<String, String> entities = const {}]) {
   final doctype = RegExp(r'<!DOCTYPE[^\[>]*\[(.*?)\]\s*>', dotAll: true).firstMatch(source);
@@ -147,14 +232,32 @@ const _divisions = {
 const _skipped = {'teiHeader', 'fw', 'figure', 'facsimile', 'standOff', 'index'};
 
 class _TeiWalker {
-  _TeiWalker(this._result, String? root, {this.cited = false, this.lines = false})
-    : _path = [?root];
+  _TeiWalker(
+    this._result,
+    String? root, {
+    this.cited = false,
+    this.lines = false,
+    this.paragraphs = false,
+    this.starts = const {},
+  }) : _path = [?root];
 
   /// The tables of contents so far, for each place that has some.
   final _lists = <String, int>{};
 
   /// Whether the smallest numbered parts are the passages.
   final bool cited;
+
+  /// Whether each paragraph is a passage, named by its place in its part.
+  final bool paragraphs;
+
+  /// The units of milestones that begin a passage.
+  final Set<String> starts;
+
+  /// The passages that milestones began.
+  final _started = <String>{};
+
+  /// Whether the part being read has parts itself, with the same numbers as its paragraphs.
+  bool _divided = false;
 
   /// Whether to keep the numbers of lines.
   final bool lines;
@@ -211,6 +314,7 @@ class _TeiWalker {
       _children(e);
       return _write(' ');
     }
+    if (paragraphs && name == 'head') return _heading(e);
     if (_units.contains(name)) {
       // A verse or list inside a paragraph belongs to the paragraph.
       if (_insideUnit(e)) {
@@ -221,7 +325,8 @@ class _TeiWalker {
       _flush();
       _ref = _reference(name, n);
       _children(e);
-      return _flush();
+      // A passage that began at a mark goes on in the next paragraph.
+      return _part == null ? _flush() : _write(' ');
     }
     switch (name) {
       case 'note' || 'app' || 'choice' || 'del' || 'surplus':
@@ -236,8 +341,10 @@ class _TeiWalker {
         _mark('page', _text.length, {'n': n ?? '', 'facs': ?e.getAttribute('facs')});
         _break(e);
       case 'lb' || 'cb' || 'gb' || 'milestone':
+        final unit = e.getAttribute('unit');
+        if (name == 'milestone' && n != null && starts.contains(unit)) return _start(n);
         if (name == 'milestone') {
-          _mark('milestone', _text.length, {'unit': e.getAttribute('unit') ?? '', 'n': n ?? ''});
+          _mark('milestone', _text.length, {'unit': unit ?? '', 'n': n ?? ''});
         }
         if (lines && name == 'lb' && n != null) {
           _mark('milestone', _text.length, {
@@ -274,6 +381,44 @@ class _TeiWalker {
     }
   }
 
+  /// Begins a passage at a mark such as `17a` or `2:4`.
+  void _start(String n) {
+    if (_text.toString().trim().isEmpty) _ref = null;
+    _flush();
+    final named = n.replaceAll(':', '.');
+    var ref = named;
+    // Letters of Plato end and begin on the same page.
+    if (!_started.add(ref)) ref = [..._path, named].join('.');
+    for (var again = 2; ref != named && !_started.add(ref); again++) {
+      ref = '${[..._path, named].join('.')}-$again';
+    }
+    _part = ref;
+  }
+
+  /// A heading that only says which part this is stands above the text. Others,
+  /// such as the question of an article, are text.
+  void _heading(XmlElement e) {
+    _flush();
+    final text = _plain(e);
+    if (text.isEmpty) return;
+    final part = e.parentElement!;
+    // Such as "Prologus".
+    final kind = text.toLowerCase() == part.getAttribute('type');
+    if (kind || isOnlyNumber(text) || _startsBelow(part)) {
+      return _mark('head', 0, {'text': text});
+    }
+    _ref = _reference('head', null);
+    _children(e);
+    _flush();
+  }
+
+  bool _startsBelow(XmlElement e) => e.descendantElements.any(
+    (d) =>
+        d.localName == 'milestone' &&
+        d.getAttribute('n') != null &&
+        starts.contains(d.getAttribute('unit')),
+  );
+
   static bool _insideUnit(XmlElement e) =>
       e.ancestorElements.any((a) => _units.contains(a.localName));
 
@@ -295,11 +440,17 @@ class _TeiWalker {
     if (numbered) {
       _path.add(n?.replaceAll(RegExp(r'\s+'), '_') ?? '${_next('div')}');
     }
-    final part = cited && named && _part == null && !_hasParts(e);
+    final part = cited && !paragraphs && named && _part == null && !_hasParts(e);
+    final divided = _divided;
+    if (paragraphs) {
+      _part = null;
+      if (named) _divided = _hasParts(e);
+    }
     if (part) _part = _path.join('.');
     _children(e);
     _flush();
-    if (part) _part = null;
+    if (part || paragraphs) _part = null;
+    _divided = divided;
     if (numbered) _path.removeLast();
   }
 
@@ -314,6 +465,7 @@ class _TeiWalker {
       _counts.update('${_path.join('.')}/$kind', (v) => v + 1, ifAbsent: () => 1);
 
   String _reference(String name, String? n) {
+    if (paragraphs && name != 'head' && !_divided) return [..._path, '${_next('p')}'].join('.');
     final last = n ?? '$name${_next(name)}';
     return [..._path, last].join('.');
   }
@@ -405,8 +557,17 @@ class _TeiWalker {
   }
 
   void _flush() {
-    final ref = _ref;
     final text = _text.toString().trimRight();
+    if (paragraphs && text.isEmpty && _result.pack.tokenCount > 0) {
+      // A paragraph that has only a footnote: it belongs to the one before.
+      final at = _result.pack.tokenCount;
+      for (final m in _marks) {
+        if (m.type == 'note') _result.pack.annotations.add(Annotation('note', at, at, m.data));
+      }
+      _marks.removeWhere((m) => m.type == 'note');
+      _ref = null;
+    }
+    final ref = _ref;
     // Page breaks between passages wait for the next one.
     if (ref != null && (text.isNotEmpty || _marks.any((m) => m.type != 'page'))) {
       final pack = _result.pack;

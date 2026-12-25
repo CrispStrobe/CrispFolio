@@ -1,56 +1,125 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:args/args.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_translate/folio_translate.dart'
+    show Closeable, HtrCropMode, HtrEngine, HtrRecognizerKind;
 import 'package:http/http.dart' as http;
 
+import 'cancel.dart';
 import 'commands.dart';
 import 'corpus.dart';
 import 'download.dart';
+import 'expand.dart';
 import 'export.dart';
 import 'folder.dart';
 import 'import_text.dart';
 import 'library.dart';
+import 'marks.dart';
 import 'mcp.dart';
 import 'models.dart';
 import 'services.dart';
+import 'transcribe.dart';
 
 final _formats = importFormats.keys;
 
+/// Ends the program a second after Ctrl+C, or at the second one, if it has not
+/// stopped by itself. A computation keeps its own isolate from hearing of the
+/// signal, and a server waits for its client. Files are stored whole or not at
+/// all, so nothing is left half done.
+void _guard(void _) {
+  var pressed = false;
+  ProcessSignal.sigint.watch().listen((_) {
+    if (pressed) exit(130);
+    pressed = true;
+    Timer(const Duration(seconds: 1), () => exit(130));
+  });
+}
+
 /// Runs the command line and returns the exit code.
-Future<int> runCli(List<String> arguments, {FolderLibrary? library}) async {
+Future<int> runCli(
+  List<String> arguments, {
+  FolderLibrary? library,
+  CancellationToken? cancel,
+  http.Client? client,
+  HtrEngine? htrEngine,
+  ExpansionBackend? expansionBackend,
+}) async {
+  final ownedLibrary = library == null;
   final shelf = library ?? FolderLibrary.standard();
   final name = arguments.firstOrNull;
   final rest = arguments.skip(1).toList();
   shelf.byUser = name != 'mcp';
-  try {
-    switch (name) {
-      case null || 'help' || '--help' || '-h':
-        stdout.writeln(rest.isEmpty ? _usage() : _help(rest.first));
-        return 0;
-      case 'mcp':
-        return await _serve(shelf);
-      case 'get':
-        return await _get(shelf, rest);
-      case 'import':
-        return await _import(shelf, rest);
-      case 'export':
-        return await _export(shelf, rest);
-      case 'services':
-        return await _setUpServices(shelf, rest);
+
+  final token = cancel ?? CancellationToken();
+  StreamSubscription<ProcessSignal>? sigint;
+  Isolate? guard;
+  if (cancel == null) {
+    try {
+      sigint = ProcessSignal.sigint.watch().listen((_) => token.cancel());
+      guard = await Isolate.spawn(_guard, null);
+    } on SignalException {
+      // Signal watching is unavailable on some platforms or test runners.
     }
-    final command = commands.where((c) => c.name == name).firstOrNull;
-    if (command == null) throw UserError('Unknown command "$name". Try: folio help');
-    return await _run(shelf, command, rest);
+  }
+
+  try {
+    return await runWithCancellation(token, () async {
+      switch (name) {
+        case null || 'help' || '--help' || '-h':
+          stdout.writeln(rest.isEmpty ? _usage() : _help(rest.first));
+          return 0;
+        case 'mcp':
+          return await _serve(shelf);
+        case 'get':
+          return await _get(shelf, rest, cancel: token, client: client);
+        case 'import':
+          return await _import(shelf, rest, cancel: token);
+        case 'transcribe':
+          return await _transcribe(
+            shelf,
+            rest,
+            cancel: token,
+            client: client,
+            engineOverride: htrEngine,
+          );
+        case 'expand'
+            when expansionBackend != null ||
+                rest.any((a) => a.startsWith('--model') || a.startsWith('--recognizer')):
+          return await _expand(
+            shelf,
+            rest,
+            cancel: token,
+            client: client,
+            backendOverride: expansionBackend,
+          );
+        case 'export':
+          return await _export(shelf, rest);
+        case 'services':
+          return await _setUpServices(shelf, rest);
+      }
+      final command = commands.where((c) => c.name == name).firstOrNull;
+      if (command == null) throw UserError('Unknown command "$name". Try: folio help');
+      return await _run(shelf, command, rest);
+    });
+  } on CancelledException {
+    stderr.writeln('Cancelled');
+    return 130;
   } on UserError catch (e) {
     stderr.writeln(e.message);
     return 2;
   } on FormatException catch (e) {
     stderr.writeln(e.message);
     return 2;
+  } finally {
+    await sigint?.cancel();
+    guard?.kill(priority: Isolate.immediate);
+    if (ownedLibrary) await shelf.close();
   }
 }
 
@@ -77,15 +146,40 @@ final _own = {
         '  --footnotes  the file with the footnotes of a TUSTEP text\n\n'
         'A file that fails does not stop the others.',
   ),
+  'transcribe': (
+    'Diplomatically transcribes manuscript scans or IIIF manifests with CrispEmbed HTR',
+    'folio transcribe <image, folder or iiif-manifest>… --id=<id> --segmenter=<blla.gguf> --recognizer=<model.gguf>\n\n'
+        'Produces a strictly diplomatic pack (never normalises the transcribed text) with per-line\n'
+        'coordinates, confidence and doubt annotations. Completed folios are cached so interrupted\n'
+        'runs resume where they stopped. Recognizer engine (Kraken PP-OCRv6, medieval TrOCR, or\n'
+        'Qwen3.5 Medusa0.2Line) is detected automatically from GGUF metadata.\n\n'
+        '  --id         pack id for the transcribed manuscript (required)\n'
+        '  --segmenter  Kraken BLLA GGUF path (or \$FOLIO_HTR_SEGMENTER)\n'
+        '  --recognizer recognizer GGUF path: PP-OCRv6, medieval TrOCR, or Medusa0.2Line (or \$FOLIO_HTR_RECOGNIZER)\n'
+        '  --engine     auto (default), ppocrv6, trocr, or qwen35\n'
+        '  --prompt     custom prompt for qwen35 VLM recognizers\n'
+        '  --library    CrispEmbed shared library path (or \$CRISPEMBED_LIBRARY)\n'
+        '  --folios     folio range to select, e.g. 1r-10v,12r; a number is a position\n'
+        '               if no folio has it as its name\n'
+        '  --crop       band (default) or polygon-mask\n'
+        '  --doubt      confidence threshold below which lines are marked doubtful (0.75)\n'
+        '  --redo       nothing (default), doubtful (re-recognize doubtful lines only), or all\n'
+        '  --threads    CPU threads for native inference (4)\n'
+        '  --title --author --edition --attribution --source --language --licence\n'
+        '  --again      alias for --redo=all\n'
+        '  --json       machine-readable summary',
+  ),
   'export': (
     'Writes a text into a file, also with translations beside it',
-    'folio export <text> [--format=…] [--with=…] [--view=…] [--by=…] [--ref=…] [--out=…]\n'
+    'folio export <text> [--format=…] [--with=…] [--view=…] [--by=…] [--marks=yes] [--case-endings=no] [--ref=…] [--out=…]\n'
         'folio export <text> --with=<translation> --into=<document.docx> --out=<new.docx>\n\n'
         'Formats: ${exportFormats.entries.map((e) => '${e.key} (${e.value.$1})').join(', ')}.\n'
         '  --with   ids of the texts beside it, with commas, such as a translation\n'
         '  --view   columns: side by side; lines: line by line; words: word by word\n'
         '  --by     passages, or sentences that belong together. Lines are sentences unless you\n'
         '           say otherwise. This works with one text beside it.\n'
+        '  --marks  yes: with the vowel points or accents that add-marks stored\n'
+        '  --case-endings  no: leave out Arabic case and mood endings\n'
         '  --ref    only this place\n'
         '  --into   the Word document the text was imported from: the translation takes the place\n'
         '           of its text, and the layout stays\n'
@@ -104,6 +198,18 @@ final _own = {
   ),
   'mcp': ('Serves the commands to an assistant over standard input and output', 'folio mcp'),
 };
+
+const _expandModelHelp =
+    'Model-backed expansion (separate provenance-tagged linked pack; leaves diplomatic base unchanged):\n'
+    'folio expand <id> --model=<service-or-provider/model> [--mode=expand|normalize] [--id=<out>]\n'
+    'folio expand <id> --recognizer=<tridis_v2.gguf> [--id=<out>]\n'
+    '  --model      BYOK service name or provider/model (e.g. openai/gpt-4o, ollama/qwen3)\n'
+    '  --recognizer local semi-diplomatic HTR GGUF (e.g. tridis_v2 TrOCR)\n'
+    '  --engine     auto (default), ppocrv6, trocr, or qwen35 (with --recognizer)\n'
+    '  --mode       expand (default) or normalize\n'
+    '  --id         output pack id (default <id>-expanded or <id>-normalized)\n'
+    '  --folios     folios to expand now, e.g. 1r-5v,12r; the others stay as they are\n'
+    '  --redo       nothing (default), doubtful, or all';
 
 String _usage() {
   String line(String name, String about) => '  ${name.padRight(16)}$about';
@@ -138,13 +244,15 @@ String _help(String name) {
     for (final p in c.params)
       '  ${p.name.padRight(12)}${p.help}${p.table ? '; from a file: --${p.name}=@file' : ''}'
           '${p.fallback == null ? '' : ' (${p.fallback})'}',
+    if (name == 'expand') ...['', _expandModelHelp],
   ].join('\n');
 }
 
 Future<int> _run(Library library, Command command, List<String> arguments) async {
   final parser = ArgParser()..addFlag('json', negatable: false);
   for (final p in command.params) {
-    parser.addOption(p.name);
+    // As in `folio export`, whose options have hyphens.
+    parser.addOption(p.name, aliases: [if (p.name.contains('_')) p.name.replaceAll('_', '-')]);
   }
   // A query may start with a minus sign. After `--` nothing is an option.
   final parsed = parser.parse(arguments);
@@ -181,17 +289,30 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
 }
 
 Future<int> _serve(Library library) async {
-  final server = McpServer(library);
+  final server = McpServer(library, notify: stdout.writeln);
+  final active = <Future<void>>{};
   await for (final line in stdin.transform(utf8.decoder).transform(const LineSplitter())) {
     if (line.trim().isEmpty) continue;
-    final answer = await server.handle(line);
-    if (answer != null) stdout.writeln(answer);
+    late final Future<void> task;
+    task = server
+        .handle(line)
+        .then((answer) {
+          if (answer != null) stdout.writeln(answer);
+        })
+        .whenComplete(() => active.remove(task));
+    active.add(task);
   }
+  await Future.wait(active);
   await stdout.flush();
   return 0;
 }
 
-Future<int> _get(FolderLibrary library, List<String> ids) async {
+Future<int> _get(
+  FolderLibrary library,
+  List<String> ids, {
+  required CancellationToken cancel,
+  http.Client? client,
+}) async {
   if (ids.isEmpty) {
     for (final e in catalogue) {
       final i = e.info();
@@ -207,23 +328,27 @@ Future<int> _get(FolderLibrary library, List<String> ids) async {
     }
     return 0;
   }
+  cancel.throwIfCancelled();
   final entries = [
     for (final id in ids)
       if (!allModels.any((m) => m.id == id))
         await findEntry(id) ??
             (throw UserError('Nothing called "$id" to download. Try: folio get, folio works $id')),
   ];
-  final client = http.Client();
+  final ownedClient = client == null;
+  final httpClient = client ?? http.Client();
+  final stopClient = ownedClient ? cancel.onCancel(httpClient.close) : null;
   try {
     for (final entry in entries) {
-      final (:bytes, :warnings) = await download(entry, client);
+      final (:bytes, :warnings) = await download(entry, httpClient, cancel: cancel);
       _store(library, bytes, warnings);
     }
     for (final model in allModels.where((m) => ids.contains(m.id))) {
       var told = -1;
       await library.getModel(
         model,
-        client,
+        httpClient,
+        cancel: cancel,
         onProgress: (done) {
           final tenth = (done * 10).floor();
           if (tenth > told) stderr.writeln('${model.id}: ${(told = tenth) * 10} %');
@@ -232,12 +357,18 @@ Future<int> _get(FolderLibrary library, List<String> ids) async {
       stdout.writeln('${model.id}: ready');
     }
   } finally {
-    client.close();
+    stopClient?.call();
+    if (ownedClient) httpClient.close();
   }
   return 0;
 }
 
-Future<int> _import(FolderLibrary library, List<String> arguments) async {
+Future<int> _import(
+  FolderLibrary library,
+  List<String> arguments, {
+  required CancellationToken cancel,
+}) async {
+  cancel.throwIfCancelled();
   final parser = ArgParser()..addFlag('again', negatable: false);
   for (final o in [...textFacts, 'manifest', 'prefix', 'entities', 'codes', 'footnotes']) {
     parser.addOption(o);
@@ -300,6 +431,7 @@ Future<int> _import(FolderLibrary library, List<String> arguments) async {
   var texts = 0, same = 0, failed = 0;
   // One after the other, since a corpus may be larger than memory.
   for (final (path, name) in paths) {
+    cancel.throwIfCancelled();
     final Iterable<UserFile> files;
     try {
       final own = together[path];
@@ -363,6 +495,13 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
     ..addOption('with')
     ..addOption('view', allowed: ExportLayout.values.map((l) => l.name), defaultsTo: 'columns')
     ..addOption('by', allowed: const ['passages', 'sentences'])
+    ..addOption('marks', allowed: const ['yes', 'no'], defaultsTo: 'no')
+    ..addOption(
+      'case-endings',
+      aliases: const ['case_endings'],
+      allowed: const ['yes', 'no'],
+      defaultsTo: 'yes',
+    )
     ..addOption('ref')
     ..addOption('into')
     ..addOption('out');
@@ -371,6 +510,10 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
   if (parsed.option('into') != null) return _exportInto(library, parsed);
   final layout = ExportLayout.values.byName(parsed.option('view')!);
   final pack = await library.open(parsed.rest.single), out = parsed.option('out');
+  final marks = parsed.option('marks') == 'yes';
+  if (marks && !hasAddedMarks(pack.info)) {
+    throw UserError('No marks were added to this text. Try: folio add-marks ${pack.info.id}');
+  }
   // The name of the file may say the format.
   final ending = out?.split('.').last.toLowerCase();
   final format =
@@ -385,6 +528,8 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
         await library.open(id.trim()),
     ],
     layout: layout,
+    marks: marks,
+    caseEndings: parsed.option('case-endings') == 'yes',
     sentences: switch (parsed.option('by')) {
       null => layout == ExportLayout.lines,
       final by => by == 'sentences',
@@ -410,7 +555,7 @@ Future<int> _export(FolderLibrary library, List<String> arguments) async {
 Future<int> _exportInto(FolderLibrary library, ArgResults parsed) async {
   final into = File(parsed.option('into')!), out = parsed.option('out');
   final other = parsed.option('with');
-  final more = ['format', 'view', 'by', 'ref'].where(parsed.wasParsed);
+  final more = ['format', 'view', 'by', 'ref', 'marks', 'case-endings'].where(parsed.wasParsed);
   if (other == null || other.contains(',') || out == null || more.isNotEmpty) {
     throw UserError(
       'This needs one translation and a new file, and nothing else: '
@@ -519,4 +664,284 @@ void _store(FolderLibrary library, Uint8List bytes, Map<String, int> warnings) {
   library.save(pack.info.id, bytes);
   stdout.writeln('${pack.info.id}: ${pack.passageCount} passages, ${pack.tokenCount} words');
   warnings.forEach((w, n) => stderr.writeln('  $n × $w'));
+}
+
+HtrRecognizerKind _parseRecognizerKind(String raw) => switch (raw.toLowerCase()) {
+  'auto' || '' => HtrRecognizerKind.auto,
+  'ppocrv6' || 'kraken' => HtrRecognizerKind.ppocrv6,
+  'trocr' || 'math_ocr' => HtrRecognizerKind.trocr,
+  'qwen35' || 'qwen35_ocr' || 'medusa' => HtrRecognizerKind.qwen35,
+  _ => throw UserError('Unknown --engine="$raw" (use auto, ppocrv6, trocr, or qwen35)'),
+};
+
+Future<int> _transcribe(
+  FolderLibrary library,
+  List<String> arguments, {
+  required CancellationToken cancel,
+  http.Client? client,
+  HtrEngine? engineOverride,
+}) async {
+  final parser = ArgParser()
+    ..addFlag('again', negatable: false)
+    ..addFlag('json', negatable: false);
+  for (final o in [
+    'id',
+    'title',
+    'author',
+    'edition',
+    'attribution',
+    'source',
+    'language',
+    'licence',
+    'segmenter',
+    'recognizer',
+    'engine',
+    'prompt',
+    'library',
+    'folios',
+    'crop',
+    'doubt',
+    'redo',
+    'baseline-threshold',
+    'region-threshold',
+    'threads',
+    'max-width',
+  ]) {
+    parser.addOption(o);
+  }
+  final parsed = parser.parse(arguments);
+  if (parsed.rest.isEmpty) throw UserError(_help('transcribe'));
+
+  final id = parsed.option('id')?.trim() ?? '';
+  if (id.isEmpty) {
+    throw UserError('Give --id=<id> for the transcribed manuscript pack');
+  }
+  if (!RegExp(r'^[a-z0-9][a-z0-9._-]*$').hasMatch(id) || id.contains('..')) {
+    throw UserError('"$id" is not an id: use a-z, 0-9, "-", "_" and "."');
+  }
+
+  final doubt = double.tryParse(parsed.option('doubt') ?? '0.75') ?? 0.75;
+  final baselineThreshold = double.tryParse(parsed.option('baseline-threshold') ?? '0.30') ?? 0.30;
+  final regionThreshold = double.tryParse(parsed.option('region-threshold') ?? '0.50') ?? 0.50;
+  final threads = int.tryParse(parsed.option('threads') ?? '4') ?? 4;
+  final maxWidth = int.tryParse(parsed.option('max-width') ?? '2000') ?? 2000;
+  final cropArg = (parsed.option('crop') ?? 'band').toLowerCase();
+  final cropMode = switch (cropArg) {
+    'band' => HtrCropMode.band,
+    'polygon-mask' || 'polygon' => HtrCropMode.polygonMask,
+    _ => throw UserError('Unknown --crop="$cropArg" (use band or polygon-mask)'),
+  };
+  final redoArg = (parsed.option('redo') ?? (parsed.flag('again') ? 'all' : 'nothing'))
+      .toLowerCase();
+  final redoMode = switch (redoArg) {
+    'nothing' => HtrRedoMode.nothing,
+    'doubtful' => HtrRedoMode.doubtful,
+    'all' => HtrRedoMode.all,
+    _ => throw UserError('Unknown --redo="$redoArg" (use nothing, doubtful, or all)'),
+  };
+  final recognizerKind = _parseRecognizerKind(parsed.option('engine') ?? 'auto');
+  final recognizerPrompt = parsed.option('prompt') ?? '';
+
+  final resolved = await resolveFolioSources(
+    parsed.rest,
+    folioRange: parsed.option('folios'),
+    maxImageWidth: maxWidth,
+    client: client,
+  );
+  final manifest = resolved.manifest;
+  if (resolved.withoutImage.isNotEmpty) {
+    stderr.writeln('Left out, without an image: ${resolved.withoutImage.join(', ')}');
+  }
+
+  final licence = parsed.option('licence') != null
+      ? Licence.parse(parsed.option('licence')!)
+      : (manifest?.licence ?? Licence.parse('LicenseRef-Unknown'));
+  final info = PackInfo(
+    id: id,
+    title:
+        parsed.option('title') ??
+        (manifest != null && manifest.title.isNotEmpty ? manifest.title : id),
+    author: parsed.option('author'),
+    edition: parsed.option('edition'),
+    language: parsed.option('language') ?? 'la',
+    references: 'numbered',
+    licence: licence,
+    attribution:
+        parsed.option('attribution') ??
+        (manifest != null && manifest.attribution.isNotEmpty
+            ? manifest.attribution
+            : 'Diplomatic HTR'),
+    source:
+        parsed.option('source') ?? (manifest != null && manifest.id.isNotEmpty ? manifest.id : ''),
+  );
+
+  final HtrEngine engine;
+  final bool ownedEngine;
+  if (engineOverride != null) {
+    engine = engineOverride;
+    ownedEngine = false;
+  } else {
+    final seg = parsed.option('segmenter') ?? Platform.environment['FOLIO_HTR_SEGMENTER'] ?? '';
+    final rec = parsed.option('recognizer') ?? Platform.environment['FOLIO_HTR_RECOGNIZER'] ?? '';
+    if (seg.isEmpty && redoMode != HtrRedoMode.doubtful) {
+      throw UserError('Give --segmenter=<blla.gguf> or set FOLIO_HTR_SEGMENTER');
+    }
+    if (rec.isEmpty) {
+      throw UserError('Give --recognizer=<model.gguf> or set FOLIO_HTR_RECOGNIZER');
+    }
+    engine = openNativeHtrEngine(
+      libraryPath: parsed.option('library'),
+      segmenterModel: seg,
+      recognizerModel: rec,
+      recognizerKind: recognizerKind,
+      recognizerPrompt: recognizerPrompt,
+      threads: threads,
+    );
+    ownedEngine = true;
+  }
+
+  try {
+    final summary = await transcribeManuscript(
+      library,
+      sources: resolved.sources,
+      engine: engine,
+      info: info,
+      baselineThreshold: baselineThreshold,
+      regionThreshold: regionThreshold,
+      doubtThreshold: doubt,
+      cropMode: cropMode,
+      redo: redoMode,
+      again: parsed.flag('again'),
+      cancel: cancel,
+      onProgress: (done, total, folio, cached) {
+        stderr.writeln('[$done/$total] $folio${cached ? ' (cached)' : ''}');
+      },
+    );
+    if (parsed.flag('json')) {
+      stdout.writeln(const JsonEncoder.withIndent('  ').convert(summary.toJson()));
+    } else {
+      stdout.writeln(
+        '${summary.id}: ${summary.foliosTotal} folios '
+        '(${summary.foliosTranscribed} new, ${summary.foliosCached} cached), '
+        '${summary.passages} lines, ${summary.words} words'
+        '${summary.linesRedone > 0 ? ', ${summary.linesRedone} redone' : ''}'
+        '${summary.doubtfulLines > 0 ? ', ${summary.doubtfulLines} doubtful' : ''}',
+      );
+    }
+    return 0;
+  } finally {
+    if (ownedEngine && engine is Closeable) {
+      await (engine as Closeable).close();
+    }
+  }
+}
+
+Future<int> _expand(
+  FolderLibrary library,
+  List<String> arguments, {
+  required CancellationToken cancel,
+  http.Client? client,
+  ExpansionBackend? backendOverride,
+}) async {
+  final parser = ArgParser()..addFlag('json', negatable: false);
+  for (final o in [
+    'id',
+    'model',
+    'recognizer',
+    'engine',
+    'prompt',
+    'mode',
+    'folios',
+    'redo',
+    'crop',
+    'library',
+    'threads',
+  ]) {
+    parser.addOption(o);
+  }
+  final parsed = parser.parse(arguments);
+  if (parsed.rest.length != 1) throw UserError(_help('expand'));
+  final sourceId = parsed.rest.single;
+
+  final outId = parsed.option('id')?.trim();
+  if (outId != null && outId.isNotEmpty) {
+    if (!RegExp(r'^[a-z0-9][a-z0-9._-]*$').hasMatch(outId) || outId.contains('..')) {
+      throw UserError('"$outId" is not an id: use a-z, 0-9, "-", "_" and "."');
+    }
+  }
+
+  final modeArg = (parsed.option('mode') ?? 'expand').toLowerCase();
+  final mode = switch (modeArg) {
+    'expand' => ExpansionMode.expand,
+    'normalize' || 'normalise' => ExpansionMode.normalize,
+    _ => throw UserError('Unknown --mode="$modeArg" (use expand or normalize)'),
+  };
+  final redoArg = (parsed.option('redo') ?? 'nothing').toLowerCase();
+  final redo = switch (redoArg) {
+    'nothing' => ExpandRedoMode.nothing,
+    'doubtful' => ExpandRedoMode.doubtful,
+    'all' => ExpandRedoMode.all,
+    _ => throw UserError('Unknown --redo="$redoArg" (use nothing, doubtful, or all)'),
+  };
+  final cropArg = (parsed.option('crop') ?? 'band').toLowerCase();
+  final cropMode = switch (cropArg) {
+    'band' => HtrCropMode.band,
+    'polygon-mask' || 'polygon' => HtrCropMode.polygonMask,
+    _ => throw UserError('Unknown --crop="$cropArg" (use band or polygon-mask)'),
+  };
+  final threads = int.tryParse(parsed.option('threads') ?? '4') ?? 4;
+
+  final ExpansionBackend backend;
+  Closeable? ownedResource;
+  if (backendOverride != null) {
+    backend = backendOverride;
+  } else if (parsed.option('recognizer') case final rec? when rec.isNotEmpty) {
+    final engine = openNativeHtrEngine(
+      libraryPath: parsed.option('library'),
+      recognizerModel: rec,
+      recognizerKind: _parseRecognizerKind(parsed.option('engine') ?? 'auto'),
+      recognizerPrompt: parsed.option('prompt') ?? '',
+      threads: threads,
+    );
+    ownedResource = engine;
+    backend = HtrExpansionBackend(engine, cropMode: cropMode, httpClient: client);
+  } else if (parsed.option('model') case final modelName? when modelName.isNotEmpty) {
+    final service = library.serviceNamed(modelName);
+    if (service == null) {
+      throw UserError('Unknown service "$modelName". Try: folio services');
+    }
+    backend = ServiceExpansionBackend(service, client: client);
+  } else {
+    throw UserError('Give --model=<service-or-provider/model> or --recognizer=<model.gguf>');
+  }
+
+  try {
+    final summary = await expandManuscript(
+      library,
+      sourceId: sourceId,
+      backend: backend,
+      outputId: (outId != null && outId.isNotEmpty) ? outId : null,
+      mode: mode,
+      redo: redo,
+      folioFilter: parsed.option('folios'),
+      cancel: cancel,
+      onProgress: (done, total) {
+        stderr.writeln('[$done/$total] expanded');
+      },
+    );
+    if (parsed.flag('json')) {
+      stdout.writeln(const JsonEncoder.withIndent('  ').convert(summary.toJson()));
+    } else {
+      stdout.writeln(
+        '${summary.outputId} (from ${summary.sourceId}, ${summary.mode.name}): '
+        '${summary.passagesTotal} lines '
+        '(${summary.passagesExpanded} new, ${summary.passagesCached} cached), '
+        '${summary.words} words'
+        '${summary.doubtfulPassages > 0 ? ', ${summary.doubtfulPassages} doubtful' : ''}',
+      );
+    }
+    return 0;
+  } finally {
+    await ownedResource?.close();
+  }
 }

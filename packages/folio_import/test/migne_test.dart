@@ -1,0 +1,252 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:test/test.dart';
+
+/// The text of each passage by its reference, its headings before it in brackets.
+Map<String, String> read(List<TextPage> pages, String division, {String? volume}) {
+  final pack = open(pages, division, volume: volume);
+  return {
+    for (var i = 0; i < pack.passageCount; i++)
+      pack.refs[i]: [
+        for (final a in pack.annotations)
+          if (a.type == 'head' && pack.passageOf(a.start) == i) '[${a.data['text']}] ',
+        pack.passageText(i).trim(),
+      ].join(),
+  };
+}
+
+Pack open(List<TextPage> pages, String division, {String? volume}) => Pack.open(
+  importMigne(
+    pages,
+    PackInfo(
+      id: 'migne',
+      title: 'Migne',
+      language: 'la',
+      licence: Licence.parse('CC-BY-SA-4.0'),
+      attribution: 'Test',
+      source: 'Test',
+    ),
+    division: division,
+    volume: volume,
+  ).pack.build(),
+);
+
+TextPage page(String text, [String? part]) => (part: part, text: text);
+
+/// More than a heading has.
+final words = '${List.filled(15, 'verba').join(' ')}.';
+
+void main() {
+  test('books, chapters and paragraphs, also inside a line', () {
+    const text =
+        "{{titulus2\n|Editio=Migne {{x}}\n}}\n'''[[Patrologia Latina/32|Migne]]'''\n\n"
+        "'''Liber de rebus'''\n\nDe rebus (Augustinus Hipponensis), J. P. Migne\n32.0650\n\n"
+        '- CAPUT PRIMUM.\n\n- CAPUT II.\n\n'
+        'LIBER PRIMUS.\n\nDe rebus magnis.\n\nCAPUT PRIMUM.--Quid sit\nres (0661)magna.\n\n'
+        '1. Res magna est. 2. Vidit tres. Anno 14. venit. CAPUT II.\nQuid parva.\n\n'
+        '3. Res [[parva|minor]] est.\n\nCAPUT III.--Vide\n5. Finis alius rei. 4. Non finis.\n\n'
+        'LIBER SECUNDUS.\n\nCAPUT PRIMUM.\n\n:1.\nIterum.\n[[Categoria:Libri]]';
+    expect(read([page(text)], 'LIBER,CAPUT,#'), {
+      '1.1.1':
+          '[LIBER PRIMUS. De rebus magnis.] [CAPUT PRIMUM. Quid sit res magna.] '
+          'Res magna est.',
+      '1.1.2': 'Vidit tres. Anno 14. venit.',
+      '1.2.3': '[CAPUT II. Quid parva.] Res minor est.',
+      // The fifth cannot be before the fourth.
+      '1.3.4': '[CAPUT III. Vide 5. Finis alius rei.] Non finis.',
+      '2.1.1': '[LIBER SECUNDUS] [CAPUT PRIMUM] Iterum.',
+    });
+  });
+
+  test('columns are found by their number', () {
+    final pack = open([
+      page(
+        "'''[[Patrologia Latina/42|Migne]]'''\nCAPUT I. 1. Unum (0819)duo. 2. Tria 42.0820| sex.",
+      ),
+    ], 'CAPUT,#');
+    expect(pack.resolve('42.819'), [0, 1]);
+    expect(pack.resolve('42.820'), [1]);
+    expect(pack.passageText(1).trim(), 'Tria sex.');
+    final other = open([page('CAPUT I. 1. Unum 31.0659| duo.')], 'CAPUT,#', volume: '32');
+    expect(other.resolve('32.659'), [0]);
+  });
+
+  test('a page may be a book, and its heading then does not count again', () {
+    final found = read([
+      page('LIBER VIGESIMUS.\n\nCAPUT PRIMUM.\n\nUnum.', '20'),
+      page('Sine titulo. CAPUT PRIMUM.\n\nDuo.', '21'),
+    ], 'LIBER,CAPUT,#');
+    expect(found.keys, ['20.1', '21', '21.1']);
+  });
+
+  test('chapters of letters are headings only', () {
+    expect(
+      read([
+        page(
+          'EPISTOLA PRIMA.\n\nDe re.\n\nCAPUT PRIMUM. 1. Unum.\n\nCAPUT II. 2. Duo.\nEPISTOLA II.\n\nTria et multa alia de rebus magnis. SALUTEM.',
+        ),
+        // The next page begins with the end of the last once more.
+        page(
+          'EPISTOLA II.\n\nTria et multa alia de rebus magnis. Vale.\n\nSECUNDA CLASSIS. Aliae.\n\nEPISTOLA III.\n\nQuattuor.',
+        ),
+      ], 'EPISTOLA,-CAPUT,#'),
+      {
+        '1.1': '[EPISTOLA PRIMA. De re.] [CAPUT PRIMUM] Unum.',
+        '1.2': '[CAPUT II] Duo.',
+        '2': '[EPISTOLA II] Tria et multa alia de rebus magnis. Vale.',
+        '3': '[EPISTOLA III] Quattuor.',
+      },
+    );
+  });
+
+  test('sermons on a psalm, where there are several', () {
+    const text =
+        '- IN PSALMUM IX. ENARRATIO.\n\nIN PSALMUM IX ENARRATIO. SERMO AD PLEBEM. 1. [vers. 1.] Unum.\n\n'
+        'IN PSALMUM ALTERUM IX. 2. Duo. IN PSALMUM X\n\nENARRATIO I.\n\n1. Tria.\n\n'
+        'ENARRATIO II.\n\nSERMO I.\n\n1. Quattuor.\n\nSERMO II. 1. Quinque.';
+    expect(read([page(text)], '(?:IN )?PSALM(?:UM|I),?ENARRATIO,?SERMO,#').keys, [
+      '9.1',
+      '9.2',
+      '10.1.1',
+      '10.2.1.1',
+      '10.2.2.1',
+    ]);
+  });
+
+  test('Roman numbers, but not those of the contents', () {
+    const questions =
+        'Prologus.\n\nI. De uno.\nII. De duobus.\nLIBER PRIMUS.\n\n'
+        'I. [Ib. 2.] Unum. II. Duo.\n\nQUAEST. III. De tribus. 1. Tria. 2. Item.\n\nIV. Quattuor.';
+    expect(read([page(questions)], 'LIBER,%,#'), {
+      '0.1': 'Prologus.',
+      '1.1': '[LIBER PRIMUS] [Ib. 2.] Unum.',
+      '1.2': 'Duo.',
+      '1.3': 'De tribus.',
+      '1.3.1': 'Tria.',
+      '1.3.2': 'Item.',
+      '1.4': 'Quattuor.',
+    });
+    const preface = 'Hi sunt: I. Primi. II. Alteri.\n\nI. PRIMI docent.\n\nII. ALTERI negant.';
+    expect(read([page(preface)], '%').keys, ['0.1', '1', '2']);
+  });
+
+  test('parts without a sign, in each of which the chapters begin again', () {
+    expect(
+      read([
+        page('CAPUT PRIMUM.--1. Unum.\n\nCAPUT II.--2. Duo.\n\nCAPUT PRIMUM.--1. Tria.'),
+      ], '*,CAPUT,#').keys,
+      ['1.1.1', '1.2.2', '2.1.1'],
+    );
+  });
+
+  test('chapters and verses of the Bible in a commentary', () {
+    final text =
+        'Prologus.\n\nLIBER PRIMUS.\n\nDe libro.\n\n$words\n\n(CAP. I) (Cap. I.--Vers. 1.) Verba. (Vers. 3, 4.) Alia, ut '
+        'scriptum est (Vers. 16): Hi sunt, (Cap. VI) et (Vers. 2.) illud.\n\nCap. II\n(Cap. II.--Vers. 1 seqq.) Vae.\n\n'
+        'LIBER SECUNDUS.\n\nPraefatio.\n\n$words\n\n(Vers. 5.) Item.';
+    expect(read([page(text)], '-LIBER,CAP,@'), {
+      '0.1': 'Prologus.',
+      '0.2': '[LIBER PRIMUS. De libro.] $words',
+      '1.1': 'Verba.',
+      '1.3':
+          '(Vers. 3, 4.) Alia, ut scriptum est (Vers. 16): Hi sunt, (Cap. VI) et (Vers. 2.) illud.',
+      '2.1': '(Cap. II.--Vers. 1 seqq.) Vae.',
+      '0.3': '[LIBER SECUNDUS. Praefatio.] $words',
+      // The chapter goes on in the second book.
+      '2.5': 'Item.',
+    });
+    expect(read([page(text)], '-LIBER,CAP,@').keys, [
+      '0.1',
+      '0.2',
+      '1.1',
+      '1.3',
+      '2.1',
+      '0.3',
+      '2.5',
+    ]);
+    // The second time in another book of the commentary.
+    const twice =
+        'LIBER PRIMUS.\n\n(Cap. XIII.--Vers. 1.) Onus. (Cap. XIV.--Vers. 1.) Prope.\n\n'
+        'LIBER SECUNDUS.\n\n(Cap. XIII.--Vers. 1.) Iterum.';
+    expect(read([page(twice)], 'LIBER,CAP,@').keys, ['1.13.1', '1.14.1', '2.13.1']);
+  });
+
+  test('paragraphs and lines are counted where there are no numbers', () {
+    final long = [
+      for (var i = 0; i < 200; i++) 'Verbum bonum${String.fromCharCode(97 + i % 26)} dixit. ',
+    ].join();
+    const text = 'LIBER PRIMUS.\n(0307)\n(0307A)Sancta.\n\nCAPUT II. De re.\nUnum.\n\n(0307B)Duo.';
+    expect(read([page(text)], 'LIBER,CAPUT,¶'), {
+      '1.0.1': '[LIBER PRIMUS] Sancta.',
+      '1.2.1': '[CAPUT II. De re.] Unum.',
+      '1.2.2': 'Duo.',
+    });
+    final parts = read([page('CAPUT I.\n\n$long\n\nFinis.')], 'CAPUT,¶');
+    expect(parts.keys, ['1.1', '1.2', '1.3', '1.4']);
+    expect(parts['1.1']!.split(' ').length, inInclusiveRange(200, 260));
+    expect(read([page('==Hymnus I.==\n<poem>\nAeterne\nrerum\n\nconditor\n</poem>')], 'Hymnus,/'), {
+      '1.1': '[Hymnus I] Aeterne',
+      '1.2': 'rerum',
+      '1.3': 'conditor',
+    });
+  });
+
+  test('parts with only a heading of the wiki', () {
+    const text =
+        '==PROLOGUS.==\n\nSeptem.\n\n==IN I EPISTOLAM.==\n\nCAPUT PRIMUM.\nUnum.\n\n==IN II EPISTOLAM.==\n\nDuo.';
+    expect(read([page(text)], '=,CAPUT,¶'), {
+      '0.1': 'PROLOGUS.',
+      '0.2': 'Septem.',
+      '1.1.1': '[IN I EPISTOLAM.] [CAPUT PRIMUM] Unum.',
+      '2.0.1': '[IN II EPISTOLAM.] Duo.',
+    });
+  });
+
+  test('a misprinted heading has the number that its place gives', () {
+    const text = 'CAPUT VI.\nUnum.\n\nCAPUT XXVIII. [sic!]\nDuo.\n\nCAPUT VIII.\nTria.';
+    expect(read([page(text)], 'CAPUT,¶').keys, ['6.1', '7.1', '8.1']);
+  });
+
+  test('page numbers of an earlier edition become marks', () {
+    final pack = open([
+      page('CAPUT I. 1. Unum 306 duo (1 Cor. VII, 7). 307 Tria 12 dies, 308 et sex 309 Finis.'),
+    ], 'CAPUT,#,~Vall.');
+    expect(pack.passageText(0).trim(), 'Unum duo (1 Cor. VII, 7). Tria 12 dies, et sex Finis.');
+    expect(
+      [
+        for (final a in pack.annotations)
+          if (a.data['unit'] == 'Vall.') a.data['n'],
+      ],
+      ['306', '307', '308', '309'],
+    );
+  });
+
+  test('letters of which the first paragraph has no number', () {
+    final text =
+        'EPISTOLA I. De re.\n\n$words 2. Altera (1. Cor. 11).\n\nEPISTOLA II. Item.\n\n1. Tertia.';
+    expect(read([page(text)], 'EPISTOLA,#').keys, ['1', '1.2', '2.1']);
+  });
+
+  test('pages in another order than their numbers', () {
+    final pages = [
+      page('EPISTOLA I.\n\nUnum.\n\nEPISTOLA XXX.\n\nTria.\n\nEPISTOLA XXXI.\n\nItem.'),
+      page('EPISTOLA II.\n\nDuo.\n\nEPISTOLA III.\n\nTres.'),
+    ];
+    expect(read(pages, 'EPISTOLA,#').keys, ['1', '2', '3', '30', '31']);
+  });
+
+  test('what a page has twice counts once, and its page numbers twice', () {
+    String chapter(String n, String word, int from) => [
+      'CAPUT $n.\n1. Hic',
+      for (var i = 0; i < 20; i++) '$word bonum ${from + i} dixit multum',
+      'et finis.\n\n',
+    ].join(' ');
+    final first = chapter('PRIMUM', 'unum', 101) + chapter('II', 'duo', 121);
+    final found = read([
+      page('LIBER PRIMUS.\n\n$first', '1'),
+      page('${first}LIBER II.\n\n${chapter('III', 'tria', 141)}', '2'),
+    ], 'LIBER,CAPUT,#,~Vall.');
+    expect(found.keys, ['1.1.1', '1.2.1', '2.3.1']);
+    expect(found.values.join(), isNot(contains(RegExp(r'\d'))));
+  });
+}

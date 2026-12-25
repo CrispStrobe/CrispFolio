@@ -2,9 +2,12 @@ import 'dart:typed_data';
 
 import 'fold.dart';
 import 'pack.dart';
+import 'similar.dart';
 import 'unicode.dart';
 import 'words.dart';
 
+part 'marks_learnt_prefixes.dart';
+part 'marks_prefixes.dart';
 part 'marks_quoted.dart';
 
 /// The marks that a script can leave out and a reader would add: vowel points
@@ -134,6 +137,9 @@ enum Marking {
   /// The likeliest reading.
   added,
 
+  /// The marks that a model chose, for want of a sure reading.
+  modelled,
+
   /// The marks that were there are all that the word gets.
   kept,
 
@@ -150,7 +156,8 @@ class MarkedWord {
   /// Null between words.
   final Marking? marking;
 
-  /// The likeliest first. Empty unless [marking] is [Marking.added].
+  /// The likeliest first. Empty unless [marking] is [Marking.added] or
+  /// [Marking.modelled].
   final List<Reading> readings;
 
   /// Where the marks come from, if [marking] is [Marking.quoted].
@@ -218,6 +225,8 @@ class Marker {
   bool learn(String passage) {
     final matches = wordPattern.allMatches(passage).toList();
     final words = [for (final m in matches) _form(m[0]!)];
+    _prefixes = null;
+    _learntPrefixes = null;
     var letters = 0, marked = 0, wordsMarked = 0;
     for (final word in words) {
       letters += word.letters;
@@ -254,6 +263,37 @@ class Marker {
 
   static void _increase(Map<int, int> map, int key) => map[key] = (map[key] ?? 0) + 1;
 
+  /// For Hebrew, made when it is first needed after something was learnt.
+  _Prefixes? _prefixes;
+
+  /// The same for Arabic.
+  _LearntPrefixes? _learntPrefixes;
+
+  /// A Hebrew word that was seen only without the letter for "and", "the" or
+  /// the like before it, or only with one.
+  MarkedWord? _restoreByPrefix(String original, List<_Letter> word, bool marked) {
+    final scores = {
+      for (final e in (_prefixes ??= _Prefixes(_ids, _readings)).readings(_keyOf(word)).entries)
+        if (_agrees(word, e.key.split(','))) e.key: e.value,
+    };
+    if (scores.isEmpty) return null;
+    final sorted = scores.entries.toList()
+      ..sort((a, b) {
+        final byScore = b.value.compareTo(a.value);
+        return byScore != 0 ? byScore : a.key.compareTo(b.key);
+      });
+    final found = [
+      for (final e in sorted) Reading(_write(word, e.key.split(','), grave: false), e.value),
+    ];
+    final text = found.first.text;
+    return MarkedWord(
+      original,
+      text,
+      marked && text == original ? Marking.kept : Marking.added,
+      found,
+    );
+  }
+
   static bool _noPause(String text, Match word, Match next) =>
       text.substring(word.end, next.start).trim().isEmpty;
 
@@ -276,8 +316,18 @@ class Marker {
   ///
   /// Words in [quoted], which [quotedIn] finds for the same text, take the
   /// marks of their edition, with [accents] also its Hebrew accents or signs of
-  /// recitation.
-  List<MarkedWord> restore(String text, {List<Quoted> quoted = const [], bool accents = false}) {
+  /// recitation. A word whose likeliest reading has a share below [sure] gets
+  /// the one of [model], which has a reading for each word of [text] or none at
+  /// all. With [surer] only if the model gives it a larger share. A Greek model
+  /// need not know when an acute turns grave.
+  List<MarkedWord> restore(
+    String text, {
+    List<Quoted> quoted = const [],
+    bool accents = false,
+    List<Reading> model = const [],
+    double sure = 0.9,
+    bool surer = false,
+  }) {
     final printed = <int, (Quoted, List<_Letter>)>{
       for (final q in quoted)
         for (final (i, word) in q._words.indexed)
@@ -286,6 +336,9 @@ class Marker {
     final out = <MarkedWord>[];
     final matches = wordPattern.allMatches(text).toList();
     final words = [for (final m in matches) _letters(m[0]!, _family)];
+    if (model.isNotEmpty && model.length != words.length) {
+      throw ArgumentError('${words.length} words, but ${model.length} readings of the model');
+    }
     const unseen = -2;
     final ids = [for (final w in words) _ids[_keyOf(w)] ?? unseen];
     var at = 0;
@@ -317,16 +370,36 @@ class Marker {
           continue;
         }
       }
-      out.add(
-        _restore(
-          m[0]!,
-          words[i],
-          ids[i],
-          i == 0 ? _none : ids[i - 1],
-          next == null ? _none : ids[i + 1],
-          noPause: noPause,
-        ),
+      final word = _restore(
+        m[0]!,
+        words[i],
+        ids[i],
+        i == 0 ? _none : ids[i - 1],
+        next == null ? _none : ids[i + 1],
+        noPause: noPause,
       );
+      final open = word.marking == Marking.unknown || word.marking == Marking.added;
+      var chosen = open && word.share < sure && model.isNotEmpty ? model[i] : null;
+      if (chosen != null && _family == 'greek') {
+        // Models write each acute as such, also where it turns grave.
+        final grave = _turnsGrave(ids[i], next == null ? _none : ids[i + 1], noPause: noPause);
+        final marks = _reading(_letters(chosen.text, _family)).split(',');
+        chosen = Reading(_write(words[i], marks, grave: grave), chosen.share);
+      }
+      if (chosen != null && chosen.text != m[0] && (!surer || chosen.share > word.share)) {
+        // Without the sign for "no vowel", which editions leave out in places.
+        String plain(String word) => compose(word).replaceAll('\u0652', '');
+        final same = plain(chosen.text);
+        out.add(
+          MarkedWord(m[0]!, chosen.text, Marking.modelled, [
+            chosen,
+            for (final r in word.readings)
+              if (plain(r.text) != same) r,
+          ]),
+        );
+      } else {
+        out.add(word);
+      }
     }
     if (at < text.length) out.add(_between(text.substring(at)));
     return out;
@@ -345,7 +418,13 @@ class Marker {
     final marked = word.any((l) => l.marks.isNotEmpty);
     final readings = _readings[id];
     if (readings == null) {
-      return MarkedWord(original, original, marked ? Marking.kept : Marking.unknown, const []);
+      final inferred = switch (_family) {
+        'hebrew' => _restoreByPrefix(original, word, marked),
+        'arabic' => _derive(original, word, marked),
+        _ => null,
+      };
+      return inferred ??
+          MarkedWord(original, original, marked ? Marking.kept : Marking.unknown, const []);
     }
     int total(Iterable<int?> counts) => counts.fold(0, (sum, n) => sum + (n ?? 0));
     final all = total(readings.values.map((r) => r.times));
@@ -384,6 +463,43 @@ class Marker {
       found,
     );
   }
+
+  /// A word that was seen only with other prefixes, or only without one.
+  MarkedWord? _derive(String original, List<_Letter> word, bool marked) {
+    final letters = _prefixLetters[_family];
+    if (letters == null) return null;
+    final scores = (_learntPrefixes ??= _LearntPrefixes(
+      letters,
+      _ids,
+      _readings,
+    )).readings(_keyOf(word))..removeWhere((reading, _) => !_agrees(word, reading.split(',')));
+    if (scores.isEmpty) return null;
+    if (_family == 'arabic') _joinSukuns(scores);
+    final sorted = scores.entries.toList()
+      ..sort((a, b) {
+        final byScore = b.value.compareTo(a.value);
+        return byScore != 0 ? byScore : a.key.compareTo(b.key);
+      });
+    final sum = scores.values.reduce((a, b) => a + b);
+    final found = [
+      for (final e in sorted.take(5))
+        Reading(
+          _write(word, e.key.split(','), grave: false),
+          _trust * e.value / (sum < 1 ? 1 : sum),
+        ),
+    ];
+    final text = found.first.text;
+    return MarkedWord(
+      original,
+      text,
+      marked && text == original ? Marking.kept : Marking.added,
+      found,
+    );
+  }
+
+  /// Such readings are right a little less often than the numbers say. This
+  /// also keeps them out of the sure ones. Measured with tool/marks.dart.
+  static const _trust = 0.8;
 
   /// Some Arabic editions leave out the sign for "no vowel" in places. That is
   /// no other reading: the one with the most signs stands for all of them.

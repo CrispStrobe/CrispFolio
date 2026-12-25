@@ -1,7 +1,9 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_import/src/loader.dart' show Loader, linesOf;
 import 'package:test/test.dart';
 
 PackInfo info(String language) => PackInfo(
@@ -23,6 +25,17 @@ String tei(String body) =>
     '<text><body>$body</body></text></TEI>';
 
 void main() {
+  test('lines come one by one as LineSplitter divides them', () async {
+    for (final text in ['', 'a', 'a\n', 'a\r\nb', 'a\rb\n\nc', '\n\r\r\n', 'ἀρχῇ\tב\r\nλόγος']) {
+      final bytes = utf8.encode(text);
+      expect(linesOf(bytes), const LineSplitter().convert(text), reason: jsonEncode(text));
+    }
+    expect(linesOf(Uint8List.fromList([0x61, 0xFF, 0x0A, 0x62])), ['a\uFFFD', 'b']);
+    final lines = await Loader((_, {range}) async => utf8.encode('x\ny')).lines(Uri());
+    // They can be gone through again.
+    expect([...lines, ...lines], ['x', 'y', 'x', 'y']);
+  });
+
   group('TEI', () {
     test('numbered divisions, lines and headings name the passages', () {
       final r = importTei(
@@ -40,6 +53,29 @@ void main() {
         '2.2': 'virum',
       });
       expect(r.warnings, isEmpty);
+    });
+
+    test('words broken at the end of a line are whole, and the marks stay in their places', () {
+      final r = importTei(
+        tei(
+          '<p n="1">uasta- <lb/>\n  tione Pas\u00AD\n<lb/>chasii et no<hi>men-</hi><pb n="7"/>\ntum con-\n sul. '
+          'pro\u00ADpheta fi- delis fidelis labor- contra</p>'
+          '<p n="2">transponunt- <lb/>RB twenty-two ait twenty-\n<lb/>two mori-<note>multi</note> turi</p>'
+          '<p n="3">finis-</p><p n="4">alius</p>',
+        ),
+        info('la'),
+      );
+      expect(texts(r), {
+        '1': 'uastatione Paschasii et nomentum consul. propheta fidelis fidelis labor- contra',
+        '2': 'transponunt- RB twenty-two ait twenty-two mori- turi',
+        '3': 'finis-',
+        '4': 'alius',
+      });
+      final pack = Pack.open(r.pack.build());
+      final page = pack.annotations.firstWhere((a) => a.type == 'page');
+      expect(pack.passageOf(page.start), 0);
+      final german = importTei(tei('<p>Haupt-\nund Neben-\nsache</p>'), info('de'));
+      expect(texts(german).values, ['Haupt- und Nebensache']);
     });
 
     test('keeps the printed text and moves the editor to annotations', () {

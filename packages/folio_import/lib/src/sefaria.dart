@@ -11,6 +11,18 @@ import 'tokenise.dart';
 /// parts, `1.1.3`.
 ImportResult importSefaria(String source, PackInfo info) {
   final result = ImportResult(PackBuilder(info));
+  _import(source, result, const []);
+  return result;
+}
+
+/// The Mishnah in one text, `Berakhot.1.4`, from a JSON file for each tractate.
+ImportResult importMishnah(Map<String, String> tractates, PackInfo info) {
+  final result = ImportResult(PackBuilder(info));
+  tractates.forEach((name, source) => _import(source, result, [name.replaceAll(' ', '-')]));
+  return result;
+}
+
+void _import(String source, ImportResult result, List<String> above) {
   final json = jsonDecode(source) as Map<String, Object?>;
   final leaves = (json['sectionNames'] as List<Object?>?)?.firstOrNull == 'Daf';
   void walk(Object? node, List<String> place) {
@@ -34,7 +46,7 @@ ImportResult importSefaria(String source, PackInfo info) {
           if (plain.isNotEmpty) result.warn('part without words left out');
           return;
         }
-        addPassage(result.pack, place.join('.'), plain);
+        addPassage(result.pack, [...above, ...place].join('.'), plain);
       case null || false:
         break;
       default:
@@ -43,12 +55,13 @@ ImportResult importSefaria(String source, PackInfo info) {
   }
 
   walk(json['text'], const []);
-  return result;
 }
 
-/// The text without its marks. Footnotes and the pages of other prints go too.
+/// The text without its marks. Footnotes, the pages of other prints and the
+/// small letters that count the sentences go too.
 String _plain(String text) => text
     .replaceAll(RegExp(r'<sup\b[^>]*>.*?</sup>|<i class="footnote">.*?</i>', dotAll: true), '')
+    .replaceAll(RegExp(r'<small>[\u05d0-\u05ea]{1,3}</small>'), ' ')
     .replaceAll(RegExp(r'<br\s*/?>'), ' ')
     .replaceAll(RegExp(r'<[^>]*>'), '')
     .replaceAll(RegExp(r'&nbsp;|&thinsp;'), ' ')

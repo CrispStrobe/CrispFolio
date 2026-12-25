@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show manuscriptBooks, manuscriptsAddress, noteOf;
+import 'package:folio_import/folio_import.dart'
+    show manuscriptBooks, manuscriptDocId, manuscriptsAddress, noteOf;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,6 +13,7 @@ import '../pages/names_page.dart';
 import '../pages/reader_page.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'citations.dart';
 import 'common.dart';
 import 'entries.dart';
 import 'mark_note.dart';
@@ -20,6 +22,7 @@ import 'passage_text.dart';
 import 'quick_translation.dart';
 import 'save_file.dart';
 
+part 'details/citations.dart';
 part 'details/passage_details.dart';
 part 'details/sentence.dart';
 part 'details/similar.dart';

@@ -191,6 +191,7 @@ class _OptionsBar extends StatelessWidget {
     required this.beside,
     required this.progress,
     required this.onLink,
+    this.onCancel,
   });
 
   final ReadingView view;
@@ -203,6 +204,7 @@ class _OptionsBar extends StatelessWidget {
   /// Share of the linking that is done, while it runs.
   final double? progress;
   final void Function([WordLinkModel? model]) onLink;
+  final VoidCallback? onCancel;
 
   @override
   Widget build(BuildContext context) {
@@ -221,6 +223,13 @@ class _OptionsBar extends StatelessWidget {
     final better = other == null
         ? null
         : linkModelsFor(pack, other).where(shelf.canHold).firstOrNull;
+    final points = [pack, ?other].any((p) => hasAddedMarks(p.info));
+    final edition = [pack, ?other].any((p) => p.layerNames.contains(editionLayer));
+    final caseEndings = [pack, ?other].any(
+      (p) =>
+          hasCaseEndings(p.info.language) &&
+          (!lacksMarks(p) || (hasAddedMarks(p.info) && shelf.showPoints)),
+    );
     final hint = switch (other) {
       null when byWord && !glosses => tr(
         'This text has no glosses. Choose a translation beside it to see it below the words.',
@@ -235,7 +244,8 @@ class _OptionsBar extends StatelessWidget {
       ]),
       _ => null,
     };
-    if (hint == null && !(open && (latin || glosses || other != null))) {
+    if (hint == null &&
+        !(open && (latin || glosses || points || edition || caseEndings || other != null))) {
       return const SizedBox.shrink();
     }
     return Container(
@@ -267,6 +277,33 @@ class _OptionsBar extends StatelessWidget {
                 shelf.saveSettings();
               },
             ),
+          if (open && points)
+            FilterChip(
+              label: Text(tr('Added points and accents')),
+              selected: shelf.showPoints,
+              onSelected: (v) {
+                shelf.showPoints = v;
+                shelf.saveSettings();
+              },
+            ),
+          if (open && edition)
+            FilterChip(
+              label: Text(tr('Edition text')),
+              selected: shelf.showEdition,
+              onSelected: (v) {
+                shelf.showEdition = v;
+                shelf.saveSettings();
+              },
+            ),
+          if (open && caseEndings)
+            FilterChip(
+              label: Text(tr('Case endings')),
+              selected: shelf.showCaseEndings,
+              onSelected: (v) {
+                shelf.showCaseEndings = v;
+                shelf.saveSettings();
+              },
+            ),
           if (open && other != null)
             FilterChip(
               label: Text(tr('Sentence by sentence')),
@@ -277,13 +314,44 @@ class _OptionsBar extends StatelessWidget {
                 shelf.saveSettings();
               },
             ),
+          if (open && other != null)
+            FilterChip(
+              label: Text(tr('Link words automatically')),
+              tooltip: tr(
+                'The app finds out which words belong together as soon as a translation stands '
+                'beside a text, unless both are very long',
+              ),
+              selected: shelf.linkAlone,
+              onSelected: (v) {
+                shelf.linkAlone = v;
+                shelf.saveSettings();
+              },
+            ),
           if (hint != null) Text(hint, style: theme.textTheme.bodyMedium),
           if (other != null && !isLinked)
             progress == null
                 ? FilledButton.tonal(onPressed: onLink, child: Text(tr('Link the words')))
-                : SizedBox(width: 160, child: LinearProgressIndicator(value: progress))
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(width: 160, child: LinearProgressIndicator(value: progress)),
+                      if (onCancel != null) ...[
+                        const SizedBox(width: 6),
+                        TextButton(onPressed: onCancel, child: Text(tr('Cancel'))),
+                      ],
+                    ],
+                  )
           else if (progress != null)
-            SizedBox(width: 160, child: LinearProgressIndicator(value: progress))
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox(width: 160, child: LinearProgressIndicator(value: progress)),
+                if (onCancel != null) ...[
+                  const SizedBox(width: 6),
+                  TextButton(onPressed: onCancel, child: Text(tr('Cancel'))),
+                ],
+              ],
+            )
           else if (open && better != null && !isLinkedBy(better, pack.info, other!.info))
             TextButton(onPressed: () => onLink(better), child: Text(tr('Link the words better'))),
         ],

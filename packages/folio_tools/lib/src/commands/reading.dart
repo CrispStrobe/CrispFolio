@@ -11,6 +11,13 @@ List<int> _find(Pack pack, String ref) {
   return found;
 }
 
+/// A passage as printed, or without Arabic case endings.
+String _passageText(Pack pack, int p, {required bool caseEndings}) {
+  if (caseEndings || !hasCaseEndings(pack.info.language)) return pack.passageText(p);
+  final words = markedText(pack, pack.start(p), pack.end(p), marks: false, caseEndings: false);
+  return '${pack.lead(p)}$words'.trim();
+}
+
 Future<Json> _read(Library library, Json a) async {
   final pack = await library.open(a['text'] as String);
   final found = _find(pack, a['ref'] as String);
@@ -18,6 +25,8 @@ Future<Json> _read(Library library, Json a) async {
   if (!const {'columns', 'lines'}.contains(view)) {
     throw UserError('Unknown view "$view": use columns or lines');
   }
+  final marks = _wantsMarks(pack, a);
+  final caseEndings = _wantsCaseEndings(a);
   final other = switch (a['with']) {
     final String id => await library.open(id),
     _ => null,
@@ -29,7 +38,8 @@ Future<Json> _read(Library library, Json a) async {
     );
   }
   List<Json> only(List<int> passages) => [
-    for (final q in passages) {'ref': other!.refs[q], 'text': other.passageText(q)},
+    for (final q in passages)
+      {'ref': other!.refs[q], 'text': _passageText(other, q, caseEndings: caseEndings)},
   ];
   return {
     'source': _source(pack.info),
@@ -43,14 +53,27 @@ Future<Json> _read(Library library, Json a) async {
         {
           'ref': pack.refs[p],
           'page': ?_page(pack, p),
-          'text': pack.passageText(p),
+          'text': _passageText(pack, p, caseEndings: caseEndings),
+          if (marks) ...{
+            'marked':
+                '${pack.lead(p)}${markedText(pack, pack.start(p), pack.end(p), caseEndings: caseEndings)}'
+                    .trim(),
+            'doubtful': [
+              for (var t = pack.start(p); t < pack.end(p); t++)
+                if (AddedMarks.of(pack, t, caseEndings: caseEndings)?.doubtful ?? false)
+                  shownWord(pack, t, caseEndings: caseEndings),
+            ],
+          },
           if (other != null) ...{
             'aligned': [
               for (final l in alignedLines(pack, p, other))
                 {
-                  if (l.source case final s?) 'text': stretchText(pack, s),
+                  if (l.source case final s?)
+                    'text': stretchText(pack, s, marks: marks, caseEndings: caseEndings),
                   if (l.other.isNotEmpty)
-                    'beside': [for (final s in l.other) stretchText(other, s)].join(' '),
+                    'beside': [
+                      for (final s in l.other) stretchText(other, s, caseEndings: caseEndings),
+                    ].join(' '),
                 },
             ],
             for (final (name, passages) in [
@@ -73,13 +96,33 @@ Future<Json> _read(Library library, Json a) async {
   };
 }
 
+/// The marks by which a text is cited, a line for each kind: `line · 402a1 – 402a20`.
+List<String> _milestones(List<Json> annotations) {
+  final units = <String, List<String>>{};
+  for (final a in annotations) {
+    if (a['type'] != 'milestone') continue;
+    final data = a['data'] as Map;
+    units.putIfAbsent('${data['unit'] ?? ''}', () => []).add('${data['n'] ?? ''}');
+  }
+  return [
+    for (final MapEntry(key: unit, value: at) in units.entries)
+      '    [milestone] $unit · ${at.length == 1 ? at.first : '${at.first} – ${at.last}'}',
+  ];
+}
+
 /// A passage as [_read] gives it, alone or with the text beside it.
 String _showPassage(Json p, {required bool columns}) {
   final notes = [
     for (final a in _list(p, 'annotations'))
-      '    [${a['type']}] ${a['on'] == null ? '' : '${a['on']}: '}${_remark(a['data'] as Map)}',
+      if (a['type'] != 'milestone')
+        '    [${a['type']}] ${a['on'] == null ? '' : '${a['on']}: '}${_remark(a['data'] as Map)}',
+    ..._milestones(_list(p, 'annotations')),
   ];
-  if (p['aligned'] == null) return ['${p['ref']}  ${p['text']}', ...notes].join('\n');
+  final marked = p['marked'] as String?, doubtful = (p['doubtful'] as List?) ?? const [];
+  if (doubtful.isNotEmpty) notes.insert(0, '    doubtful marks: ${doubtful.join(', ')}');
+  if (p['aligned'] == null) {
+    return ['${p['ref']}  ${marked ?? p['text']}', ...notes].join('\n');
+  }
   List<String> pairs(List<(String, String)> of) => columns
       ? textColumns(of)
       : [
@@ -104,6 +147,26 @@ String _showPassage(Json p, {required bool columns}) {
           '',
         ],
   ].join('\n');
+}
+
+/// Whether the marks that were added to [pack] are to be shown.
+bool _wantsMarks(Pack pack, Json a) {
+  final marks = a['marks'] as String;
+  if (!const {'yes', 'no'}.contains(marks)) {
+    throw UserError('Unknown value "$marks" for marks: use yes or no');
+  }
+  if (marks == 'yes' && !hasAddedMarks(pack.info)) {
+    throw UserError('No marks were added to this text. Try: folio add-marks ${pack.info.id}');
+  }
+  return marks == 'yes';
+}
+
+bool _wantsCaseEndings(Json a) {
+  final value = a['case_endings'] as String;
+  if (!const {'yes', 'no'}.contains(value)) {
+    throw UserError('Unknown value "$value" for case_endings: use yes or no');
+  }
+  return value == 'yes';
 }
 
 String? _page(Pack pack, int passage) =>

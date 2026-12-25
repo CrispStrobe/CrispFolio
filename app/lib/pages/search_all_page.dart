@@ -1,6 +1,10 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/routes.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/hits.dart';
@@ -8,23 +12,35 @@ import '../theme.dart';
 import '../words/words.dart';
 import 'meaning_page.dart';
 import 'search_page.dart';
+import '../parts/typed.dart';
 
 /// What a search in all texts found.
 typedef _Found = ({List<(Pack, List<Hit>)> texts, List<String> nothing, List<String> skipped});
 
 /// Searches every text at once.
 class SearchAllPage extends StatefulWidget {
-  const SearchAllPage({super.key});
+  const SearchAllPage({super.key, this.initialQuery});
+
+  final String? initialQuery;
 
   @override
   State<SearchAllPage> createState() => _SearchAllPageState();
 }
 
 class _SearchAllPageState extends State<SearchAllPage> {
-  final _field = TextEditingController();
+  late final _field = TextEditingController(text: widget.initialQuery ?? '');
   Query? _query;
   String? _error;
   Future<_Found>? _found;
+  var _ranInitial = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_ranInitial) return;
+    _ranInitial = true;
+    if (_field.text.trim().isNotEmpty) _run(updateUrl: false);
+  }
 
   @override
   void dispose() {
@@ -32,12 +48,21 @@ class _SearchAllPageState extends State<SearchAllPage> {
     super.dispose();
   }
 
-  void _run() {
+  void _run({bool updateUrl = true}) {
     final shelf = ShelfScope.of(context);
+    final trimmed = _field.text.trim();
+    if (updateUrl) {
+      unawaited(
+        SystemNavigator.routeInformationUpdated(
+          uri: Uri.parse(tabRouteName(1, query: trimmed)),
+          replace: true,
+        ),
+      );
+    }
     setState(() {
       _error = null;
       _found = null;
-      if (_field.text.trim().isEmpty) return;
+      if (trimmed.isEmpty) return;
       try {
         final query = _query = Query.parse(_field.text);
         _found = _search(shelf, query);
@@ -74,19 +99,23 @@ class _SearchAllPageState extends State<SearchAllPage> {
     return PageFrame(
       title: tr('Search'),
       children: [
-        TextField(
-          controller: _field,
-          textInputAction: TextInputAction.search,
-          onSubmitted: (_) => _run(),
-          style: readingStyle(context, 'grc', 19).copyWith(height: 1.3),
-          decoration: InputDecoration(
-            labelText: tr('Search in all your texts'),
-            errorText: _error,
-            errorMaxLines: 3,
-            suffixIcon: IconButton(
-              tooltip: tr('Search'),
-              icon: const Icon(Icons.search),
-              onPressed: _run,
+        Typed(
+          _field,
+          (direction) => TextField(
+            controller: _field,
+            textDirection: direction,
+            textInputAction: TextInputAction.search,
+            onSubmitted: (_) => _run(),
+            style: readingStyle(context, 'grc', 19).copyWith(height: 1.3),
+            decoration: InputDecoration(
+              labelText: tr('Search in all your texts'),
+              errorText: _error,
+              errorMaxLines: 3,
+              suffixIcon: IconButton(
+                tooltip: tr('Search'),
+                icon: const Icon(Icons.search),
+                onPressed: _run,
+              ),
             ),
           ),
         ),

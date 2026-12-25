@@ -1,0 +1,309 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+/// A 2D point in original folio image pixel coordinates.
+class HtrPoint {
+  const HtrPoint(this.x, this.y);
+
+  final double x;
+  final double y;
+
+  List<double> toJson() => [x, y];
+
+  static HtrPoint fromJson(Object? raw) {
+    final list = raw as List<Object?>;
+    return HtrPoint((list[0] as num).toDouble(), (list[1] as num).toDouble());
+  }
+}
+
+/// One detected layout region on a manuscript folio.
+class HtrRegion {
+  const HtrRegion({
+    required this.id,
+    required this.type,
+    required this.bbox,
+    required this.polygon,
+    required this.score,
+  });
+
+  final String id;
+  final String type;
+  final List<double> bbox; // [x0, y0, x1, y1]
+  final List<HtrPoint> polygon;
+  final double score;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'type': type,
+    'bbox': bbox,
+    'polygon': [for (final p in polygon) p.toJson()],
+    'score': score,
+  };
+
+  static HtrRegion fromJson(Map<String, Object?> json) => HtrRegion(
+    id: '${json['id'] ?? ''}',
+    type: '${json['type'] ?? 'text'}',
+    bbox: [for (final v in (json['bbox'] as List<Object?>? ?? const [])) (v as num).toDouble()],
+    polygon: [
+      for (final p in (json['polygon'] as List<Object?>? ?? const [])) HtrPoint.fromJson(p),
+    ],
+    score: (json['score'] as num?)?.toDouble() ?? 0.0,
+  );
+}
+
+/// One transcribed line on a manuscript folio in reading order.
+///
+/// [text] is strictly diplomatic as emitted by the recognizer and is never
+/// silently normalised.
+class HtrLine {
+  const HtrLine({
+    required this.id,
+    required this.type,
+    required this.regionId,
+    required this.column,
+    required this.baseline,
+    required this.boundary,
+    required this.bbox,
+    required this.score,
+    required this.text,
+    required this.confidence,
+  });
+
+  final String id;
+  final String type;
+  final String regionId;
+  final int column;
+  final List<HtrPoint> baseline;
+  final List<HtrPoint> boundary;
+  final List<double> bbox; // [x0, y0, x1, y1]
+  final double score;
+  final String text;
+
+  /// Mean token/CTC confidence in `[0, 1]`, or `-1` when unavailable.
+  final double confidence;
+
+  HtrLine withReading({required String text, required double confidence}) => HtrLine(
+    id: id,
+    type: type,
+    regionId: regionId,
+    column: column,
+    baseline: baseline,
+    boundary: boundary,
+    bbox: bbox,
+    score: score,
+    text: text,
+    confidence: confidence,
+  );
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'type': type,
+    'region_id': regionId,
+    'column': column,
+    'baseline': [for (final p in baseline) p.toJson()],
+    'boundary': [for (final p in boundary) p.toJson()],
+    'bbox': bbox,
+    'score': score,
+    'text': text,
+    'confidence': confidence,
+  };
+
+  static HtrLine fromJson(Map<String, Object?> json) => HtrLine(
+    id: '${json['id'] ?? ''}',
+    type: '${json['type'] ?? 'default'}',
+    regionId: '${json['region_id'] ?? ''}',
+    column: (json['column'] as num?)?.toInt() ?? 0,
+    baseline: [
+      for (final p in (json['baseline'] as List<Object?>? ?? const [])) HtrPoint.fromJson(p),
+    ],
+    boundary: [
+      for (final p in (json['boundary'] as List<Object?>? ?? const [])) HtrPoint.fromJson(p),
+    ],
+    bbox: [for (final v in (json['bbox'] as List<Object?>? ?? const [])) (v as num).toDouble()],
+    score: (json['score'] as num?)?.toDouble() ?? 0.0,
+    text: '${json['text'] ?? ''}',
+    confidence: (json['confidence'] as num?)?.toDouble() ?? -1.0,
+  );
+}
+
+/// Complete diplomatic transcription result for one folio image.
+class HtrPageResult {
+  const HtrPageResult({
+    required this.width,
+    required this.height,
+    required this.regions,
+    required this.lines,
+    this.segmenter = '',
+    this.recognizer = '',
+  });
+
+  final int width;
+  final int height;
+  final List<HtrRegion> regions;
+  final List<HtrLine> lines;
+  final String segmenter;
+  final String recognizer;
+
+  Map<String, Object?> toJson() => {
+    'width': width,
+    'height': height,
+    'segmenter': segmenter,
+    'recognizer': recognizer,
+    'regions': [for (final r in regions) r.toJson()],
+    'lines': [for (final l in lines) l.toJson()],
+  };
+
+  static HtrPageResult fromJson(Map<String, Object?> json) => HtrPageResult(
+    width: (json['width'] as num?)?.toInt() ?? 0,
+    height: (json['height'] as num?)?.toInt() ?? 0,
+    segmenter: '${json['segmenter'] ?? ''}',
+    recognizer: '${json['recognizer'] ?? ''}',
+    regions: [
+      for (final r in (json['regions'] as List<Object?>? ?? const []))
+        HtrRegion.fromJson(r as Map<String, Object?>),
+    ],
+    lines: [
+      for (final l in (json['lines'] as List<Object?>? ?? const []))
+        HtrLine.fromJson(l as Map<String, Object?>),
+    ],
+  );
+}
+
+/// How line crops are cut from a folio image before recognition.
+enum HtrCropMode {
+  /// Axis-aligned bounding band of the line's boundary polygon.
+  band,
+
+  /// Bounding band with pixels outside the line's boundary polygon painted white.
+  polygonMask,
+}
+
+/// Native CrispEmbed recognizer engine family.
+enum HtrRecognizerKind {
+  /// Inspect the GGUF `general.architecture` metadata automatically.
+  auto,
+
+  /// Kraken / Paddle PP-OCRv6 CTC recognizer (`arch="ppocrv6"`).
+  ppocrv6,
+
+  /// Medieval / handwriting TrOCR encoder-decoder (`arch="trocr"`, `math_ocr_*`).
+  trocr,
+
+  /// Qwen3.5-VL line OCR recognizer (`arch="qwen35_ocr"`, e.g. `Medusa0.2Line-4B`).
+  qwen35,
+}
+
+/// Reads `general.architecture` from the prefix of a GGUF v3 file without
+/// loading tensor data into memory. Returns `null` if not found or truncated.
+String? peekGgufArchitecture(Uint8List prefix) {
+  if (prefix.length < 24) return null;
+  if (prefix[0] != 0x47 || prefix[1] != 0x47 || prefix[2] != 0x55 || prefix[3] != 0x46) {
+    return null; // 'GGUF'
+  }
+  final data = ByteData.sublistView(prefix);
+  final version = data.getUint32(4, Endian.little);
+  if (version != 2 && version != 3) return null;
+  final kvCount = data.getUint32(16, Endian.little);
+  var at = 24;
+
+  bool need(int n) => n >= 0 && at + n <= prefix.length;
+  int? u32() {
+    if (!need(4)) return null;
+    final v = data.getUint32(at, Endian.little);
+    at += 4;
+    return v;
+  }
+
+  int? u64() {
+    if (!need(8)) return null;
+    final lo = data.getUint32(at, Endian.little);
+    final hi = data.getUint32(at + 4, Endian.little);
+    at += 8;
+    return hi * 0x100000000 + lo;
+  }
+
+  String? str() {
+    final len = u64();
+    if (len == null || !need(len)) return null;
+    final s = utf8.decode(Uint8List.sublistView(prefix, at, at + len), allowMalformed: true);
+    at += len;
+    return s;
+  }
+
+  bool skipValue(int type) {
+    switch (type) {
+      case 0 || 1 || 7: // u8, i8, bool
+        if (!need(1)) return false;
+        at += 1;
+        return true;
+      case 2 || 3: // u16, i16
+        if (!need(2)) return false;
+        at += 2;
+        return true;
+      case 4 || 5 || 6: // u32, i32, f32
+        if (!need(4)) return false;
+        at += 4;
+        return true;
+      case 8: // string
+        return str() != null;
+      case 9: // array
+        final elemType = u32();
+        final count = u64();
+        if (elemType == null || count == null) return false;
+        for (var i = 0; i < count; i++) {
+          if (!skipValue(elemType)) return false;
+        }
+        return true;
+      case 10 || 11 || 12: // u64, i64, f64
+        if (!need(8)) return false;
+        at += 8;
+        return true;
+      default:
+        return false;
+    }
+  }
+
+  for (var i = 0; i < kvCount; i++) {
+    final key = str();
+    final type = u32();
+    if (key == null || type == null) return null;
+    if (key == 'general.architecture' && type == 8) {
+      return str();
+    }
+    if (!skipValue(type)) return null;
+  }
+  return null;
+}
+
+/// Maps a GGUF header prefix to the matching [HtrRecognizerKind], defaulting to
+/// [HtrRecognizerKind.ppocrv6] when unrecognized.
+HtrRecognizerKind detectHtrRecognizerKind(Uint8List ggufPrefix) {
+  final arch = peekGgufArchitecture(ggufPrefix)?.toLowerCase() ?? '';
+  if (arch == 'trocr') return HtrRecognizerKind.trocr;
+  if (arch == 'qwen35_ocr' || arch.startsWith('qwen35')) return HtrRecognizerKind.qwen35;
+  return HtrRecognizerKind.ppocrv6;
+}
+
+/// Segments and diplomatically transcribes manuscript folio images.
+abstract interface class HtrEngine {
+  Future<HtrPageResult> transcribeImage(
+    Uint8List imageBytes, {
+    double baselineThreshold = 0.30,
+    double regionThreshold = 0.50,
+    HtrCropMode cropMode = HtrCropMode.band,
+  });
+}
+
+/// Optional capability for re-recognizing specific pre-segmented lines on a
+/// folio image without re-running layout segmentation (used by `--redo=doubtful`
+/// and local semi-diplomatic expansion).
+abstract interface class HtrLineRecognizer {
+  /// Recognizer label for provenance tagging.
+  String get recognizerName;
+
+  Future<List<HtrLine>> recognizeLines(
+    Uint8List imageBytes,
+    List<HtrLine> lines, {
+    HtrCropMode cropMode = HtrCropMode.band,
+  });
+}

@@ -7,14 +7,66 @@ include(${CMAKE_CURRENT_LIST_DIR}/library.cmake)
 set(CRISPEMBED_NATIVE OFF CACHE BOOL "" FORCE)
 set(CRISPEMBED_BUILD_SHARED OFF CACHE BOOL "" FORCE)
 # This engine does not mark its public functions.
-set_source_files_properties(src/crispembed.cpp PROPERTIES COMPILE_OPTIONS -fvisibility=default)
+if(NOT MSVC)
+  set_source_files_properties(
+    src/crispembed.cpp
+    src/ppocrv6_ocr.cpp
+    src/kraken_blla.cpp
+    src/math_ocr.cpp
+    src/qwen35_ocr.cpp
+    src/image_preprocess.cpp
+    PROPERTIES COMPILE_OPTIONS -fvisibility=default
+  )
+endif()
 
 function(add_folio)
   file(WRITE ${CMAKE_BINARY_DIR}/empty.cpp "")
   add_library(folio SHARED ${CMAKE_BINARY_DIR}/empty.cpp)
   target_link_libraries(folio PRIVATE crispembed)
-  set_target_properties(folio PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
-  folio_library(crispembed_init crispembed_encode_batch crispembed_free)
+  set_target_properties(folio PROPERTIES
+    LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}
+    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
+  set(functions crispembed_init crispembed_encode_batch crispembed_free)
+  # To link words, in versions newer than 0.17.21.
+  file(STRINGS ${CMAKE_SOURCE_DIR}/src/crispembed.h found REGEX "crispembed_encode_words\\(")
+  if(found)
+    list(APPEND functions crispembed_encode_words crispembed_word_align_error)
+  endif()
+  # Diacritics restoration (FD-3 / FD-6).
+  file(STRINGS ${CMAKE_SOURCE_DIR}/src/crispembed.h found_diac REGEX "crispembed_diacritizer_open\\(")
+  if(found_diac OR EXISTS ${CMAKE_SOURCE_DIR}/src/diacritizer.h)
+    list(APPEND functions
+      crispembed_diacritizer_open crispembed_diacritizer_restore
+      crispembed_diacritizer_result_free crispembed_diacritizer_close
+    )
+  endif()
+  # Reading manuscripts needs a CrispEmbed with the segmenter (FH-2).
+  if(EXISTS ${CMAKE_SOURCE_DIR}/src/kraken_blla.cpp)
+    list(APPEND functions
+      crispembed_blla_init crispembed_blla_segment crispembed_blla_heatmap
+      crispembed_blla_last_error crispembed_blla_free
+    )
+  endif()
+  if(EXISTS ${CMAKE_SOURCE_DIR}/src/ppocrv6_ocr.cpp)
+    list(APPEND functions
+      ppocrv6_ocr_init ppocrv6_ocr_recognize_raw
+      ppocrv6_ocr_recognize_raw_with_confidence ppocrv6_ocr_free
+      stbi_load_from_memory stbi_image_free
+    )
+  endif()
+  # Medieval TrOCR (HTR-02) and Qwen3.5 OCR (HTR-04) recognizers (FH-3).
+  if(EXISTS ${CMAKE_SOURCE_DIR}/src/math_ocr.cpp)
+    list(APPEND functions
+      math_ocr_init math_ocr_recognize_raw math_ocr_mean_confidence math_ocr_free
+    )
+  endif()
+  if(EXISTS ${CMAKE_SOURCE_DIR}/src/qwen35_ocr.cpp)
+    list(APPEND functions
+      qwen35_ocr_init qwen35_ocr_recognize_raw qwen35_ocr_mean_confidence
+      qwen35_ocr_last_error qwen35_ocr_free
+    )
+  endif()
+  folio_library(${functions})
 endfunction()
 # When the engine has described all its parts.
 cmake_language(DEFER CALL add_folio)

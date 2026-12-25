@@ -2,8 +2,414 @@
 
 Completed plan items and lanes, newest first.
 
+## 2026-12-25
+
+- **Words broken at the end of a line in TEI texts** are joined, as in texts read by OCR, also across marks of
+  lines, columns and pages: in the Patrologia Latina selections one word in 25 was in two pieces (`Grego- rius`),
+  so that neither search nor dictionaries knew it. Counted in 200 files of the five collections of CTS texts:
+  29,000 words joined in the Patrologia Latina, 1,200 in First1KGreek, 600 in the Latin texts of Perseus.
+  Hyphens that belong to a word stay (`twenty-two`). Texts downloaded before keep the old form until they are
+  downloaded again.
+- **Ambrose, Jerome and Bede in Latin, after Migne** (collection `migne-fathers`): 95 works, 3.2 million words
+  in 22,800 passages. `importMigne` now also knows commentaries cited by chapter and verse of the Bible
+  (*In Matth.* 1.18), poems cited by line, letters whose first paragraph has no number, and texts without
+  numbers below the chapter, whose paragraphs it counts. It finds misprinted chapter numbers by their
+  neighbours, turns the page numbers of Vallarsi and the Maurists into marks, and keeps once what a page has
+  twice. Three more letters of Augustine have their paragraphs. Browsers get the packs from
+  `cstr/crispfolio-sources` (`Collection.madeAt`), at a fixed commit.
+- **Augustine in Latin, after Migne** (collection `migne-latin`): 97 works from fixed versions of the
+  pages of Latin Wikisource, 4.2 million words in 18,600 passages, cited as usual: *Conf.* 1.1.1,
+  *Trin.* 8.6.9, *en. Ps.* 32.2.1.1, *ep.* 105.3. New among them are the sermons on the Psalms,
+  *De Trinitate* by book and chapter, *Contra Iulianum* and the late writings on grace. `importMigne`
+  finds books, chapters and paragraphs by the words that Migne printed, as the pages have no
+  markup for them; the columns, which fifteen of the works have, are
+  marks (`32.661`). Phones and computers build a work from
+  Wikisource if our site has no pack; browsers may not read that server, so `tool/dictionaries.dart`
+  makes packs of all of them for the website (`Collection.alsoMade`).
+- **Vetera Novis divided as it is cited**: 235 of the 321 works had passages of more than 1,000
+  words, up to 42,387; all of Plato's *Apology* was one. `importVeteraNovis` makes a passage of each
+  verse and each page of Stephanus (`2.4`, `17a`) and otherwise of each paragraph, and finds places in
+  Aristotle by Bekker's lines (`402a5`): 305,000 passages instead of 50,000. Chapters have the
+  number in their heading; the one used before was the place in the file, so Acts 2 was cited as 1.
+  *City of God*, *Confessions* and *On the Trinity* are left out: their Latin files have no text.
+  Texts downloaded before keep the old division until they are downloaded again.
+- **Texts of the Bibliothek der Kirchenväter**: `importBkv` divides them by lines, which are their
+  paragraphs; the *Légende dorée* was four passages, one of 446,872 words. In Benedict the page
+  numbers and notes, which stuck to the words (`241Lausche`, `Herzens2`), are at their place again.
+- **Words broken at the end of a line** are joined in texts read by OCR (Migne, Bonaventure,
+  Cusanus): one word in thirty was in two pieces, so that neither search nor dictionaries knew it.
+  Hyphens that the text also has inside a line stay (`lui-même`).
+- **Our own mirror at a fixed commit**: the 360 works from `cstr/crispfolio-sources` could not be
+  downloaded any more after its folders were rearranged; `_mirrored` in `collections.dart` names the
+  commit. `generate_works.py` no longer deletes the lists of collections whose names begin alike.
+
+- **Medieval, Migne, Cusanus, SCTA, and Vetera Novis collections + HF `cstr/crispfolio-sources`
+  mirror**: integrated seven new collections (`bonaventure`, `public-domain` including Nicholas of
+  Cusa’s Paris 1514 *Opera*, `vetera-novis`, `vetera-novis-sa`, `scta`, `patrologia-latina-migne`
+  covering all 221 volumes, `patrologia-graeca-migne` covering all 161 volumes), SCTA TEI and OCR
+  boilerplate importers (`scta.dart`, `ocr.dart`), `FOLIO_STORE_BUILD` store-safe licence filtering
+  across catalogue, collections, and reading aids (preserving parallel `Future.wait` loading),
+  German/French translations for all new collections, and transient peer-pack loading plus stale
+  cache eviction in `app/lib/parts/citations.dart`.
+- **Diplomatic/edition reader toggle and witness collation UI in the app**: added persistent
+  `Shelf.showEdition` and an `Edition text` toggle in the reader options bar whenever a pack carries
+  a deterministic `edition` layer (`FH-3a`), wired through `PassageText` and `WordDetails` (showing
+  the diplomatic or edition counterpart beneath the headline whenever they differ); added
+  `CollationPage` (`app/lib/pages/collation_page.dart`) reachable from `ReaderBar` (`Collate`) to
+  run `collateWitnesses` (`COL-1`) offline between any two installed witnesses or between a pack's
+  diplomatic `text` and `edition` layers, with agreement stats, spelling/punctuation toggles,
+  per-kind filters, jump-to-passage, and witness opening; added German and French translations and
+  widget tests in `app/test/collation_test.dart`.
+- **FH-3, High-accuracy local HTR models, `--redo=doubtful`, and LLM/semi-diplomatic `folio expand`**:
+  exported `math_ocr_*` (medieval TrOCR) and `qwen35_ocr_*` (`Medusa0.2Line-4B`) conditionally
+  alongside Kraken BLLA and PP-OCRv6 in `native/crispembed.cmake`; extended `NativeHtrEngine`
+  (`packages/folio_translate/lib/native.dart`, `src/htr.dart`) with GGUF `general.architecture`
+  auto-detection (`ppocrv6`, `trocr`, `qwen35`) and targeted `HtrLineRecognizer.recognizeLines`
+  without re-segmentation; added `--redo=doubtful`, `--engine`, and `--prompt` to `folio transcribe`
+  (`transcribe.dart`, `cli.dart`); added model-backed `folio expand` (`--model` / `--recognizer`)
+  and `expandManuscript` (`packages/folio_tools/lib/src/expand.dart`, `services.dart`) supporting
+  both BYOK LLM services (`ServiceExpansionBackend`) and local semi-diplomatic HTR
+  (`HtrExpansionBackend`, e.g. `tridis_v2`) to derive a separate, provenance-tagged linked pack
+  with preserved `page`/`line` coordinates while leaving the diplomatic base pack byte-for-byte
+  immutable (alongside FH-3a's deterministic rule-based `folio expand`). Verified with
+  `packages/folio_tools/test/expand_test.dart`, the full `folio_tools` suite, and
+  `dart run tool/licence_check.dart --require-app`.
+- **CIT-2, Citation links and explorer in the app**: added app-level citation resolution,
+  `Expando`-cached whole-pack graph index, and preview snippets (`app/lib/parts/citations.dart`);
+  rendered verified inline citations in `PassageText` with category-coloured underlines (Scripture,
+  Classical, Scholastic) and direct tap-to-open navigation to the cited passage while keeping word
+  taps and text selection intact; added passage-level **Citations** and **Cited by** backlink
+  sections with excerpts in `PassageDetails` (`app/lib/parts/details/citations.dart`); added the
+  whole-text `CitationsPage` explorer (`app/lib/pages/citations_page.dart`) reachable from
+  `ReaderBar` with Cites/Cited-by toggle, category and work filters, and jump-to-passage actions;
+  added German and French translations and widget tests in `app/test/citations_test.dart`.
+- **COL-1, General two-witness word collation**: added pure-Dart anchor-based two-witness word
+  collation (`collateWitnesses`, `CollationReport`, `CollationFlag`, `CollationKind`) in
+  `packages/folio_core/lib/src/collate.dart` using two-stage exact + historical `spellingKey`
+  alignment over `sameWords` (handling 1-to-2 and 2-to-1 word splits, separate `text`/`edition`
+  layers, and passage subsets) to report omissions, insertions, substantive substitutions, spelling
+  variants, and opening quotation-mark / square-bracket (`[ ]` vs `( )`) mismatches; exposed via
+  `folio collate` / MCP `collate_witnesses` in `packages/folio_tools`, with VM + Chrome unit tests.
+- **FD-7, fewer doubts without case endings**: added `readingsWithoutArabicCaseEndings` and
+  `caseEndings` handling in `AddedMarks.of` (`packages/folio_core/lib/src/marks_layer.dart`) so
+  hiding Arabic case endings merges readings that differ only in final *iʿrāb*, combines their
+  shares (without summing across separate model and text-lookup distributions), removes duplicate
+  alternatives, and clears doubt once the merged share reaches `sureShare`. Wired through
+  `folio marks`, `folio read`, `PassageText`, `InterlinearText`, and `WordDetails`, with unit and
+  widget tests in `marks_test.dart`, `tools_test.dart`, and `points_test.dart`.
+- **FH-3a, Deterministic diplomatic → edition expansion and orthography QA screens**: added
+  pure-Dart editorial tools (`parseAbbreviationTable`, `parseSpellingMap`, `parseAllowList`,
+  `expandDiplomatic`, `screenPack`, `spellingCandidates`) in `packages/folio_core/lib/src/edition.dart`
+  supporting literal/token/regex abbreviation tables, longest-match house spelling maps with `KEEP`
+  shielding and proper-name allowlists, provenance-tagged `edition` layer generation (keeping `text`
+  strictly diplomatic), mechanical QA checks (abbreviation marks, long s, typographic ligatures,
+  mixed scripts, hyphen seams, vocalic `V` in all-caps Latin), and intra-text spelling-variant
+  candidate discovery; exposed via `folio screen` / MCP `screen_text` and `folio expand` / MCP
+  `expand_diplomatic` (including `--abbreviations=@file`, `--spelling=@file`, `--allow=@file`) with
+  VM + Chrome unit tests.
+- **CIT-1, Inline citation parser and "Who cites whom" backlinks**: added pure-Dart citation
+  parsing and verified cross-pack link resolution (`findCitations`, `resolveCitations`,
+  `citationGraph`) in `packages/folio_core/lib/src/citations.dart` covering biblical (Latin/Vulgate,
+  English, German, French, Roman-numeral prefixes and chapters), scholastic (`Summa Theologiae`,
+  `Summa Contra Gentiles` with attribution guards against Cajetan/Scotus), and classical/patristic
+  (Aristotle with Averroes/Commentator guards, Augustine with explicit attribution for shared
+  titles, Boethius, Anselm, Pseudo-Dionysius) references; exposed outgoing links and incoming
+  "cited by" backlinks via `folio citations` / MCP `find_citations` in `packages/folio_tools`, with
+  VM + Chrome unit tests.
+- `folio transcribe` keeps earlier pages only if image, models and settings are the same, and says so
+  if the installed CrispEmbed cannot read manuscripts. The apps ask for its functions only if the
+  CrispEmbed they are built with has them.
+- **FH-2, Native CrispEmbed HTR bridge and `folio transcribe`**: exported `crispembed_blla_*`,
+  `ppocrv6_ocr_*`, and `stbi_load_from_memory`/`stbi_image_free` in `native/crispembed.cmake`;
+  added pure-Dart HTR models (`packages/folio_translate/lib/src/htr.dart`) and persistent
+  cancellable `NativeHtrEngine` worker isolate (`packages/folio_translate/lib/native.dart`)
+  supporting `band` and `polygon-mask` line crops; added resumable, cancellable
+  `transcribeManuscript` and `folio transcribe` (`packages/folio_tools/lib/src/transcribe.dart`,
+  `cli.dart`) handling local images/folders and IIIF manifests and emitting strictly diplomatic
+  packs with per-line coordinates, confidence, doubt annotations, and model provenance. Verified
+  with unit/resume/IIIF tests and a live FFI run against `libfolio_crispembed.so` +
+  `kraken-blla-base` F16 + `kraken-ppocrv6-small` F16.
+- Comparing translations (`compareTranslations`) allows for the ways in which Bibles count verses.
+- **Native engines on iOS come as frameworks**: the App Store refuses apps with single `.dylib`
+  files. `native/build.sh ios` makes a `.framework`, which Xcode embeds and signs. Not yet tried on
+  a Mac.
+- **Translation evaluation harness (`evaluate_translation.dart`)**: added pure-Dart
+  `compareTranslations`, `chrfScore` (chrF-4), and `wordF1Score` in
+  `packages/folio_tools/lib/src/evaluate_translation.dart` evaluating translation packs against a
+  source text and printed reference using CrispFolio's `Doubt` checks (with reference baseline,
+  per-doubt breakdown, and clean vs doubtful chrF calibration) plus Markdown and JSON output, a CLI
+  runner (`packages/folio_tools/tool/compare_translations.dart`), and unit tests in
+  `packages/folio_tools/test/evaluate_translation_test.dart`.
+- **Search by meaning finds topics of one to three words**: the passages that have the words, also
+  in other translations, show where to look (`Meaning.directionIn`). French topics in Luther's
+  Bible: 38 % of the first ten verses are right, before 9 %; English ones 32 %, before 12 %.
+- **FH-4, Folio image viewer in the app**: added `FolioScanView` and folio geometry parser
+  (`app/lib/parts/folio_scan.dart`) reading `page`, `line`, `doubt`, and marginal `note`
+  annotations from ALTO/PAGE XML (and future HTR) packs, with interactive zoom/pan, line-polygon
+  and baseline overlays, low-confidence doubt highlighting, IIIF/HTTP and local scan image loading,
+  and bidirectional line sync; integrated side-by-side (desktop) and top-split (phone) into
+  `ReaderPage`, rendered recognition-confidence doubts in `row.dart` and `passage_details.dart`,
+  excluded line geometry from `†` marks, added German and French translations, and added unit and
+  widget tests in `app/test/folio_scan_test.dart`.
+- **Native engines build and bundling for iOS, Windows, and macOS**: added `WIN32` (`.def` exports,
+  MSVC/MinGW flags, `PREFIX ""`) and Apple `@rpath` install-name support in `native/library.cmake`
+  and `native/crispembed.cmake`; added `ios` (`iphoneos`/`iphonesimulator`) and `windows` targets
+  to `native/build.sh` plus `native/build.bat` (auto-detecting MSVC via `vswhere`); wired optional
+  native engine bundling into `app/windows/CMakeLists.txt` and `Embed Native Engines` build phases
+  in `app/macos/Runner.xcodeproj/project.pbxproj` and `app/ios/Runner.xcodeproj/project.pbxproj`;
+  added iOS library lookup (`nativeLibraryPath`) and multi-platform path tests in `folio_translate`.
+- Fields for searches, quotations and notes run from right to left when Hebrew or Arabic is typed.
+- **Search by meaning finds typed sentences better**: what a query says of its language and kind is
+  taken away before it is compared (`withoutStyle`), and typed Hebrew and Arabic loses its vowel
+  signs, as the texts do. The right verse comes first for 83 to 89 % between Luther and the King
+  James Bible, before 59 to 80 %, and for 74 % between two Qur'an translations, before 53 %; the
+  table is in DESIGN. The search takes a third of the time.
+- **Search by meaning without the wait**: nine large Bibles (Hebrew Bible, Septuagint, Greek New
+  Testament, Vulgate, Luther, King James, Segond, Reina-Valera, Van Dyck) no longer need 15 to 40
+  minutes of preparation. Their directions are a download of 3 to 14 MB, and verses like one in
+  such a text are found without a model. They serve only for exactly the same words.
+- **Finished packs for the largest texts**: the Hebrew Bible is a download of 17 MB instead of 84,
+  Swete's Septuagint 9.5 instead of 58, the Berean Bible 9 instead of 86 and the Heidelberg
+  inscriptions 11.5 instead of 260. In a browser, the Hebrew Bible takes 3 seconds instead of 31, and
+  220 MB of memory. Where the site has no pack, the sources serve as before.
+- **Works of the Patrologia Graeca** (collection `patrologia-graeca-works`): 1,985 Greek works from 102
+  volumes and parts, 21.9 million words, each with its author and cited by the columns of Migne:
+  `585.2` is the second paragraph in column 585. "Go to" also takes `585 B`. Until now there were
+  only whole volumes, cut into paragraphs without the columns. Lines that the text recognition was
+  unsure of are marked as doubtful. Citations such as `PG 3, 585 B` and `PL 32, 661` in other texts
+  lead to the passage, in Augustine after Migne too.
+- **Citations and witnesses reviewed**: a tap on a passage opened every text of the library, up to 30
+  seconds on the thread that draws. Now `canBeCited` tells from author and title which texts can be
+  meant, they are opened one after the other, and the work is done in slices. Verses are mapped
+  between ways of counting (Ps 50 of a Latin author is Ps 51), parts of the Summa and of *Contra
+  Gentiles* are found, and Plato and Aristotle by the pages of Stephanus and Bekker. Witnesses are
+  compared chapter by chapter; the page offers texts in the same language, shows how far it is, and
+  says if two texts are not the same work. German quotation marks (`»…«`) are known.
+- **Manuscripts reviewed**: Münster names verses in two ways (`B02K1V1`, `Mark.1.1`); both are read.
+  ALTO and PAGE lines are counted per column, and PAGE tables and nested regions are kept. `folio
+  transcribe` finds finished pages by their image, not by their place in the selection. `folio
+  expand`: `--folios` takes ranges as `folio transcribe` does and keeps the other folios; another
+  model, mode or corrected source expands again, with the right credit; `--id` never overwrites
+  another text; rules also find letters whose marks are written apart.
+- **Shelf, marks and models reviewed**: additions to one text wait for each other, where the later one
+  undid the earlier. A resumed download must be of the same file, and models are checked by their
+  SHA-256. What was prepared for the search by meaning goes with the words it was made for. In
+  browsers the readings of a model for marks reach the worker. A store build never installs a text
+  whose licence stores do not allow. Arabic: *huwa* and *hiya* keep their last vowel, tanwin is
+  transliterated, and the text beside follows the choice of case endings. The files of
+  `marks-older-hebrew` and `marks-greek` are on Hugging Face now, and all models for marks are
+  taken from a fixed address.
+- **SCTA and credits**: words with variant readings keep the reading of the edition, and words go on
+  over the end of a line. Three SCTA files hold no text and are left out (210 works). Credits name
+  the site a text comes from; the volumes of Migne's Patrologia Graeca from the Internet Archive are
+  marked as Latin, since their text recognition knew no Greek.
+
 ## 2026-12-24
 
+- **Words linked automatically**: a translation that is put beside a text gets its words linked
+  without a tap, by the model for Greek and Latin if it is there; the models are finished files of
+  116 and 272 MB, no longer downloads of 543 and 1,116 MB that are converted on the device; CrispEmbed
+  does the work where its library knows single words (newer than 0.17.21), over four times as fast.
+- **FD-3 and FD-6, Models for points and accents**: `folio get marks-arabic`, `marks-hebrew`,
+  `marks-older-hebrew` and `marks-greek`, the last two trained by us in CrispEmbed. They read the
+  words that the texts leave in doubt, in `marks`, `add-marks` and the app, with the native library
+  or in Dart, also in browsers. Of the words of the Bible, 76.2 % are right instead of 71.8 %; of
+  works by four Greek authors that were not learnt from, 96.9 % instead of 84.8 %. `mishnah` is a pointed
+  Mishnah to learn from. Results are in [DESIGN.md](DESIGN.md#points-and-accents).
+- **Big texts need less memory**: the tables of `wlc` and `bsb` are read line by line from their
+  bytes (`Loader.lines`), and the builder of packs keeps equal values once (`SharedStrings`). The
+  Hebrew Bible needs at most 668 MB in a browser, before 1,639, and 347 MB on a computer, before
+  754; the Berean Bible 290, before 675. The packs are the same to the byte.
+- **App languages, French (`fr`)**: added French (`Français`) as the third UI language across
+  `app/lib/words/{french.dart,french_messages.dart,french_titles.dart}` (100 % parity for UI
+  strings, package error/status messages, catalogue titles, and grammatical terminology),
+  generalised `app/lib/words/words.dart` to table-driven language dispatch with French number
+  formatting (`\u202F` thousands separator, comma decimal), added French biblical book names,
+  reference formatting (`Jean 1,1–18`), and input aliases in `packages/folio_core/lib/src/refs.dart`,
+  included `shelf.activeLanguage` in offered catalogue dictionaries on `LibraryPage`, and extended
+  `words_test.dart`, `language_test.dart`, and `core_test.dart` to verify full German and French
+  parity.
+- **FD-5b, Arabic case endings in the app**: added persistent `Shelf.showCaseEndings` setting
+  (`settings.json`), `Case endings` (`Kasusendungen`) `FilterChip` in the reader options bar for
+  vocalised Arabic texts (leaving Persian/Urdu/Ottoman untouched via `hasCaseEndings`), wired
+  `caseEndings` through `PassageText`, `InterlinearText` (Arabic text + transliteration), and
+  `WordDetails`, added `Case endings` switch on `ExportPage`, and added phone/desktop widget tests
+  in `app/test/points_test.dart`.
+- **FH-1, ALTO/PAGE XML and IIIF importers**: added diplomatic ALTO v2–v4 and PAGE XML (`PcGts`)
+  importers (`packages/folio_import/lib/src/alto.dart`) preserving folio/column/line references
+  (`12ra.1`), line coordinates/polygons, low-confidence doubt annotations, and marginalia as
+  anchored notes; added IIIF Presentation v2/v3 manifest parser (`iiif.dart`) with
+  `manuscripta.at` helper and folio-range selection; wired `alto` and `page` auto-detection into
+  `import_text.dart`, `CorpusImport`, and German UI messages.
+- **Variants, Single-manuscript transcriptions from Münster**: added Gregory-Aland witness
+  mapping (`manuscriptDocId`), NTVMR TEI transcription URLs (`manuscriptTranscriptAddress`),
+  `teiraw` XML parser (`manuscriptTranscripts`) handling split verses, supplied text, and scribal
+  corrections, and `importManuscriptTranscript` in `packages/folio_import/lib/src/manuscripts.dart`;
+  added `--witness` to `folio manuscripts` / `manuscript_readings`, interactive witness chips and
+  diplomatic transcription viewer beside the text in `app/lib/parts/details/passage_details.dart`,
+  German translations, and unit/widget tests.
+- **Correction to FD-5a**: the switch for case endings also took the final *i* that links Persian
+  words. It is for Arabic only now (`hasCaseEndings`).
+- **FD-5a, Arabic case endings (core, CLI)**: added `withoutArabicCaseEndings` in `marks_layer.dart`
+  (stripping final Arabic case and mood vowels *iʿrāb*, including accusative tanwīn before bare alif
+  and alif maqṣūra, while keeping shadda, sukūn, and single-letter particles), wired `caseEndings`
+  through `shownWord`, `markedText`, `stretchText`, `transliterate`, `InterlinearUnit.transliteration`,
+  `exportText`, `folio export --case-endings=no`, and `read`/`interlinear`/`marks` (`case_endings: no`),
+  with VM and Chrome unit tests.
+- **TUSTEP non-Latin scripts and footnotes**: fixed two-character combined marks after `%` in
+  Arabic and Greek (such as shadda + kasra `%>//` and `%>""`, Greek `%)/..`), isolated script state
+  inside inline footnotes, apparatus, and margin notes (`TustepDecoder.decodeIsolated`) so notes
+  inside `#G+`/`#H+`/`#A+`/`#T+`/`#Y+` neither inherit nor leak script switches, fixed even-caret
+  escaping (`^^@F+`) and hyphenation after combining marks, and added Greek, Hebrew, Arabic,
+  Coptic, Syriac, and multi-line footnote tests in `packages/folio_import/test/tustep_test.dart`.
+- **FH-0, Medieval HTR benchmark harness**: added `tool/htr_benchmark.py` with stdlib ALTO v4 /
+  PAGE XML ground-truth extraction, IIIF Presentation v2/v3 folio fetcher (`manuscripta.at`
+  support), leakage-aware Split A (ÖNB Cod. 4135 & 4680, Zenodo `14524944`) vs held-out Split B
+  scoring (strict NFD/NFC/folded CER & WER, hallucination-loop rate), lazy runners for
+  `kraken-ppocrv6`, `TrOCR_Manicule_2026`, `tridis_v2`, `Medusa0.2Line-4B` and optional BYOK
+  expansion, plus offline unit tests (`self-test`).
+- **Correction to IMP-07**: the page with all collections asked for its 16 lists one after another,
+  3.5 s with 150 ms for each answer. They come side by side now.
+- **FD-5, Added marks in files and Latin letters**: `folio export --marks=yes` and a switch in the
+  app write a text with the points or accents that were added, and say who added them. The
+  transliteration uses them, too: *al-ḥamdi* instead of *alḥmd*. `read --marks=yes` shows them on
+  the command line, which it did not, and lists the doubtful words.
+- **Correction to IMP-12**: a tile on the start page, the collections and the import page stayed in
+  the old language after a switch. A test now opens every page at once and compares.
+- **Corrections to IMP-09 and IMP-24**: a key that the secure storage refuses stays in
+  `service.json`, where it was lost at the next start; on macOS the app uses the keychain that
+  needs no entitlement, since the other refused every key. Ctrl+C ends the command line within a
+  second again, also `folio mcp` and long computations, which had stopped to hear it.
+- **IMP-25, Modularise `commands.dart` and `catalogue.dart`**: split `packages/folio_tools/lib/src/commands.dart`
+  into core types/helpers (`commands.dart`), text/translation specs (`commands/text_commands.dart`),
+  and study/reference specs (`commands/study_commands.dart`), and split `packages/folio_import/lib/src/catalogue.dart`
+  into `CatalogueEntry`/assembly (`catalogue.dart`), biblical texts (`catalogue/biblical.dart`),
+  lexicons/commentaries/forms (`catalogue/lexicons.dart`), and literary/epigraphic/Islamicate
+  corpora (`catalogue/corpora.dart`), preserving exact command and catalogue ordering.
+- **IMP-09, Secure API key storage and debounced settings**: added `SecretStore`
+  (`app/lib/data/secrets.dart`, `secrets_io.dart`, `secrets_web.dart`) backed by
+  `flutter_secure_storage` (BSD) on iOS, Android, macOS, Windows, and Linux; kept `service.json`
+  keyless with one-time legacy plaintext key migration and serialised writes in `Shelf`; added
+  `Shelf.previewService` and 400 ms debounced persistence (flushing on submit, provider change,
+  and dispose) in `ServiceSettings` with German helper text and tests in `app/test/shelf_test.dart`.
+- **IMP-24, CLI `SIGINT` cancellation and engine cleanup**: added `CancellationToken.current` /
+  `runWithCancellation` zone binding in `cancel.dart` (shared with `McpServer`), wired
+  `ProcessSignal.sigint` to cooperative cancellation in `cli.dart` (cancelling `folio get` HTTP
+  transfers, batch `folio import`, and zone-aware commands with exit code `130`), and implemented
+  `Closeable` (`FolderLibrary.close()`) in `folder.dart` to release cached native engines on exit,
+  with unit tests in `packages/folio_tools/test/cancel_test.dart`.
+- **IMP-23, Harden binary model and weight parsers**: added bounds checks, recursion/size caps,
+  4-byte alignment checks, protobuf wire-type validation (VM and JS/Chrome-safe), pickle bounds/
+  step limits, and safetensors header/offset validation across `msgpack.dart`, `model.dart`,
+  `sentencepiece.dart`, `torch_file.dart`, `byte_input.dart`, `convert.dart`, and
+  `convert_bert.dart`, with corrupt-input and fuzz tests in `folio_analysis` and `folio_translate`.
+- **IMP-10b, Cancellable background jobs in the app**: wired `CancellationToken` and clean
+  isolate/worker teardown through `build.dart`, `build_io.dart` (cooperative cancel for pack/model
+  downloads and model-backed word linking; immediate isolate kill for CPU-only linking/additions;
+  forwarded `cancel` to `analyseText`), `build_web.dart`/`office_web.dart`/`jobs_web.dart`/`worker.dart`,
+  `Shelf` (`cancelDownload`, `cancelModelDownload`, `cancelLinking`, `cancelAdding`, and cleanup on
+  `dispose`), and cancel controls in `StatusBar`, `OfferTile`, `ReadingAids`, `ModelOffer`, and
+  reader `_OptionsBar`, ignoring `CancelledException` without error notices, with unit and widget
+  tests in `app/test/shelf_test.dart`.
+- **FD-4, Points and accents in the app**: "Add the vowel points that this text leaves out" among
+  the aids of a Hebrew, Arabic or Greek text, `folio add-marks` and `store_marks` in the tools,
+  and `read --marks=yes`. They are kept in two layers beside the text, with the edition and place
+  they were copied from, or how likely each is. Doubtful words are grey, a tap shows the
+  other readings, and a switch hides it all.
+- **IMP-08, Decompose `Shelf` and stop rebuild storms**: added scoped `AppearanceNotifier`,
+  `LibraryNotifier`, `MarksNotifier`, and per-task `TaskProgressNotifier` `ValueNotifier`s in
+  `app/lib/data/shelf_notifiers.dart`; scoped `MaterialApp` in `app/lib/main.dart` to
+  `Shelf.appearance`, routed intermediate download/model/linking/addition/translation/preparation
+  progress ticks exclusively through `Shelf.progress` (`status_bar.dart`, `offers.dart`,
+  `reader/body.dart`, `meaning_page.dart`, `translate_page.dart`), and added rebuild-isolation
+  tests in `app/test/shelf_test.dart`.
+- **IMP-12, Scoped localisation and pluralisation**: added `FolioWords` with
+  `LocalizationsDelegate` (`FolioWords.delegate`, `FolioWords.of(context)`) and `plural`/`trPlural`
+  helpers in `app/lib/words/words.dart`; removed the full-Element-tree rebuild walk in
+  `app/lib/main.dart` and wired `Shelf.activeLanguage` into `MaterialApp.locale`; updated plural
+  call sites (`home.dart`, `marks_page.dart`, `collections_page.dart`, `import_page.dart`),
+  `PageFrame`, and `words_test.dart`.
+- **IMP-10a follow-up**: a request that is stopped while the server prepares its answer ends at once
+  and its connection too. Before, the whole file was still downloaded unseen (200 of 200 MB in the
+  trial, now 4 MB).
+- **IMP-10a, Cooperative cancellation in `folio_tools`**: added `CancellationToken` and
+  `CancelledException` (`packages/folio_tools/lib/src/cancel.dart`) with `delay()` and stream
+  `bind()` cancellation; wired cooperative cancellation through `persistently`/`answerTo`,
+  `download` (rolling back reported bytes on abort), `downloadModel` and `FolderLibrary.getModel`
+  (preserving resumable `.part` files), `analyseText` (killing spawned worker isolates immediately
+  on cancel), and `McpServer`, with unit tests in `packages/folio_tools/test/cancel_test.dart`.
+- **IMP-11b, Extract `ReaderController`**: extracted `ReaderController` (`app/lib/pages/reader/controller.dart`)
+  from `app/lib/pages/reader/body.dart` covering anchor/current passage tracking, jump history,
+  parallel text loading/compatibility, view mode resolution, word-link counterparts, and pack
+  reload updates, with direct unit tests in `app/test/reader_controller_test.dart`.
+- **IMP-11a, Modularise `services.dart` and `export.dart`**: split `packages/folio_tools/lib/src/services.dart`
+  into core client (`services.dart`), provider registry (`services/providers.dart`), and protocol
+  adapters (`services/adapters.dart`), and split `packages/folio_tools/lib/src/export.dart` into
+  dispatcher/shared helpers (`export.dart`), plain-text/HTML/Markdown/CSV/JSONL formatters
+  (`export/text_formats.dart`), TEI XML (`export/tei.dart`), and DOCX (`export/docx.dart`).
+- **IMP-19, Web deep linking and URL routing**: added `FolioRoute` parsing and formatting in
+  `app/lib/data/routes.dart`, wired `onGenerateInitialRoutes`/`onGenerateRoute` into `FolioApp`,
+  synced tab, search (`#/search?q=...`), marks (`#/marks`), and reader (`#/read/<id>/<ref>`) URLs
+  via `RouteSettings` and `SystemNavigator.routeInformationUpdated`, with unit and widget tests in
+  `app/test/routes_test.dart`.
+- **IMP-21, Importer and query hardening with corrupt-input tests**: added checksum verification
+  (`verify: true`) and `FormatException` wrapping for decompression/XML errors plus binary bounds
+  and Unicode scalar checks across `dictionary.dart`, `sword.dart`, `docx.dart`, `documents.dart`,
+  `tei.dart`, and `tustep_file.dart`, along with `corrupt_input_test.dart` and randomized
+  `Query.parse` fuzz tests.
+- **IMP-18, Desktop and web keyboard shortcuts**: added `Shortcuts`/`Actions` bindings in
+  `HomePage` (`Ctrl/Cmd+K` for Search, `Alt+1`–`5` for tabs) and `ReaderPage` (`Ctrl/Cmd+K` for
+  Go-to, `Ctrl/Cmd+F` for in-text search, `Ctrl/Cmd+B` to toggle bookmark, `Alt+Left`/`Alt+Right`
+  for jump history, `Esc` to close the detail pane), with widget tests in `reader_test.dart`.
+- **IMP-19 and IMP-17 follow-ups**: an address with damaged characters (`#/read/x/%E0%A4%A`) opens
+  the list of texts instead of an empty page. What goes wrong with files, backups, downloads and
+  services is said in German; a test finds messages without it.
+- **IMP-22, Hebrew prefixes by rule**: vowels of the prefixes follow the rules of grammar
+  (`marks_prefixes.dart`) instead of words that begin with the same letter. On the test books 50 %
+  of the words marked this way are right instead of 26 %, 71.8 % of all words instead of 70.7 % (68.8 %
+  without them); the share shown is measured on the texts learnt from, and a guess that would mostly
+  be wrong is not made.
+- **IMP-17, Bookmarks and notes JSON backup and restore**: added versioned JSON export/import
+  (`marksAsJson`, `marksFromJson`) in `app/lib/data/mark.dart`, merge-safe `Shelf.importMarksBackup`
+  preserving existing notes and active reading places, backup/restore controls on `MarksPage` and
+  `SettingsPage`, German translations, and round-trip/validation tests.
+- **FD-1 & FD-2 follow-ups**: added Hebrew inseparable-prefix vocalisation fallback (learning
+  prefix pointing and stripped stems in both directions, handling begadkefat dagesh lene and
+  dagesh forte) in `marks.dart`, and spelling-variant quotation matching and mark transfer
+  (Hebrew plene/defective `ו`/`י` and Arabic hamza variants) in `marks_quoted.dart`.
+- **IMP-15, Web worker memory, streaming model storage, and crash recovery**: streamed 100 MB model
+  chunks directly into IndexedDB via `ChunkedStorage`/`_ChunkedWorkshop` (`storage_web.dart`,
+  `jobs_web.dart`) instead of buffering ~3x RAM; guarded missing chunks and wired `onerror` in
+  `_DatabaseStorage`; cleared `Jobs._links` after `finish` and bounded `Jobs._engines` LRU;
+  respawned crashed workers lazily in `Desk` (`office_web.dart`); transferred owned `ArrayBuffer`s
+  zero-copy in `worker.dart`, `office_web.dart`, and `build_web.dart`.
+- **IMP-14, Storage write serialisation, URL/entity safety, and export escaping**: serialised
+  per-key writes/deletes with unique temp files in `_FolderStorage` (`storage_io.dart`) and
+  persisted text size on `onChangeEnd` via `Shelf.previewTextSize`; encoded individual path
+  segments in `woerterbuchAddress` and guarded Unicode scalar range in `decodeWoerterbuchText`
+  (`commands/reference.dart`); quoted unsafe YAML frontmatter scalars in Markdown export and
+  expanded CSV formula-injection guarding (`[-=+@\t\r]`) in `export.dart`.
+- **Correction to IMP-16**: calls of an assistant that store something are done one after another
+  again; an analysis taken over from another edition had been overwritten by a second call that ran
+  at the same time. Calls that only read still run side by side.
+- **IMP-16, MCP server hardening and progress/cancellation**: caught `Object` in `McpServer.handle`
+  so Dart `Error`s return JSON-RPC `-32603`; marked `translate` (`machine_translate`) `online: true`
+  and aligned `serverInfo.version` to `0.2.0`; added concurrent line dispatch in `folio mcp` with
+  MCP `notifications/cancelled` and `notifications/progress` (`_meta.progressToken`) support for
+  long-running commands (`prepare_meaning_search`, `translate_whole_texts`).
+- **IMP-20, Corrections to IMP-03, IMP-05 and IMP-06**: `FolderLibrary` keeps one encoder for each
+  model (each search by meaning had left a session of 170 MB behind); native sessions are given back
+  after five minutes without work and opened again when needed, and closed before a model is removed
+  (`Closeable`); one row of four attempts for a download (`persistently`), where attempts within
+  attempts had made 128 requests and taken 35 s without a network; bytes of a broken attempt are not
+  counted; a half-loaded model goes on only from the same address and as long as each attempt gets
+  further; a text replaced while the old one is read no longer comes back from the cache.
+- **IMP-13, Repo metadata, app CI formatting, and stricter app lints**: switched GitHub default
+  branch to `main` and populated repo description, homepage, and topics; added `app/` formatting
+  check to `.github/workflows/ci.yml`; enabled `strict-inference`, `cancel_subscriptions`,
+  `close_sinks`, and `unawaited_futures` in `app/analysis_options.yaml` (fixing `shelf.dart`);
+  added `.github/workflows/release.yml` for `gh-pages` web deployment and cross-platform CLI
+  release binaries.
 - **IMP-07, Per-collection deferred work indices**: converted `folio_import/lib/src/works/works.dart`
   (and `tool/generate_works.py`) to per-collection `deferred` imports so each collection's work
   index loads on demand instead of pulling the entire ~1.7 MB catalogue as one chunk.

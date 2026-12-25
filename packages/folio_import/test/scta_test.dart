@@ -40,6 +40,18 @@ void main() {
     expect(p.annotationsOf(0).any((a) => a.type == 'head'), isTrue);
   });
 
+  test('SCTA words go on after a line, and the chosen reading is in the text', () {
+    final r = importScta(
+      '''
+<TEI><text><body><p>Utrum di<lb ed="#V"/>stingueretur er <lb break="no"/>
+ go de <app><lem>Deo</lem><rdg wit="#U">eo</rdg></app> <lb/>ut
+ <app><rdg>subiecto</rdg><rdg>obiecto</rdg></app>.<app type="om"><rdg/></app></p></body></text></TEI>''',
+      info(),
+    );
+    final p = Pack.open(r.pack.build());
+    expect(p.passageText(0), 'Utrum distingueretur ergo de Deo ut subiecto.');
+  });
+
   test('the SCTA collection fetches the reading XML and cites paragraph ids', () async {
     final collection = collections.firstWhere((c) => c.id == 'scta');
     final work = Work('scta.test\tla\t1\t\tTest\t\tAgCMfu');

@@ -10,27 +10,29 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    (`--dart-define=FOLIO_STORE_BUILD=true`) that omits NC/share-alike
    downloadable packs, and a full build that offers all of them. No CC
    BY-NC/BY-SA text may ship in either app binary.
-3. **Big downloads on phones**: measure memory and time for `wlc` (84 MB
-   source; a browser on a computer takes 20 seconds). If it is too much, publish finished
-   packs for download.
-4. **App languages**: a third language needs files like those in `app/lib/words`.
-6. **Translations**: compare services and models on texts with a printed translation, with the
-   checks for doubts as measure.
-7. **Search by meaning**: finished directions for the public domain Bibles as a download,
-   since a Bible takes 15 to 40 minutes on a computer. Better results for topics of one or
-   two words.
-8. **Native engines in the app**: `native/build.sh` for iOS and Windows, the libraries in the
-   Xcode project for macOS, and faster arithmetic on newer ARM processors.
+3. **Big downloads on phones**: try `wlc` on real phones. It comes as a finished pack of 17 MB now;
+   a browser on a computer needs 3 seconds and 220 MB of memory for it.
+6. **Translations**: run `packages/folio_tools/tool/compare_translations.dart` to compare live
+   services and models on texts with a printed translation, with the checks for doubts and chrF as
+   measure.
+7. **Search by meaning**: finished directions for more Bibles than the nine there are would take
+   the site (some 800 MB) close to the 1 GB that GitHub Pages allows, so they need another place.
+8. **Native engines in the app**: build for iOS on a Mac (`native/build.sh ios`) and try it; Windows and
+   macOS too. Faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
-11. **Collections**: the columns of Migne for the Patrologia Graeca, which is cited by page and
-   line of the scans.
-12. **Variants**: the transcriptions of single manuscripts from Münster beside the text. Their
-    readings are shown already (`folio manuscripts`), for the books that Münster has them for.
+11. **Collections**: the columns of Migne for `patrologia-graeca`, which is cited by page and line of
+   the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same. The
+   volumes of the Internet Archive (`patrologia-latina-migne` and the rest of
+   `patrologia-graeca-migne`) have them only in the heads of their pages, where many are misread.
+   Further fathers from Latin Wikisource by `importMigne`, as Augustine, Ambrose, Jerome and Bede are
+   now (docs/SOURCES.md): by size Rabanus Maurus, Haymo, Hincmar, Alcuin, Paschasius Radbertus, Leo,
+   Gregory the Great, Isidore, Cassiodorus and others. Each work needs a look at its division
+   (`tool/migne_fathers.json`), and its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (noisy Archive.org OCR of the complete
    McGill copy); further Cusanus editions and Baumgarten and Drey need open transcriptions,
    and for Baumgarten and Drey we have found only scans. The `scta` collection now
-   offers 213 works marked download:true by the LombardPress Reader (Summa
+   offers the 210 works with text that the LombardPress Reader marks download:true (Summa
    Halensis held back pending its CC BY-NC-ND 3.0 notice). The `bonaventure`
    and `public-domain` collections use the audited files in
    `cstr/crispfolio-sources`; clearance is in `tool/hf_clearance.json`.
@@ -38,26 +40,17 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    (all 221 volumes, public-domain Internet Archive OCR) and
    `patrologia-graeca-migne` (all 161 volumes, clement315 CC BY 4.0 Greek
    where available and public-domain OCR for the rest). Vetera Novis adds
-   `vetera-novis` (241 complete PD/CC0/CC-BY works, mirrored to HF) and
+   `vetera-novis` (238 complete PD/CC0/CC-BY works, mirrored to HF) and
    `vetera-novis-sa` (80 CC BY-SA works, non-store); permission-only and
-   incomplete works remain on the site only. Edition Deutscher Idealismus adds
-   `idealism-edition` (305 CC BY 4.0 TEI volumes, 306 MB). The HF dataset now
-   uses the author/work/source/variant layout under `authors/` with `catalog/`
-   tables; source-first paths were removed. For diacritics testing, added
-   `byzantine-nt` (27 unaccented CC0/PD Robinson–Pierpont Byzantine Greek NT
-   books), `greek-nt-editions` (135 books across Westcott–Hort, Elzevir,
-   Stephanus, Scrivener and Antoniades), `ben-yehuda` (715 unpointed
-   public-domain Hebrew works, audited per work), `tosefta` (33 unpointed
-   Lieberman Tosefta tractates, CC BY 4.0), `sefaria-classics` (10 unpointed
-   public-domain Hebrew works), `midrash` (21 unpointed midrashim) and
-   `minor-tractates` (13 unpointed Talmud minor tractates). The crisp-diacritics
-   fonts render the first two collections, but tests found pitch, breathing and
-   lexical errors on Byzantine Greek (worse without punctuation), ~32%
-   conflicting vocalizations on modern/literary Hebrew, and acronym/loanword
-   failures — see `CrispStrobe/crisp-diacritics/PLAN.md`. Next: add held-back
-   items once their rights are settled, extract BKV’s large Summa versions, clean
-   OCR texts before prebuilt packs, and build our own vocabulary/definition/
-   context/borrowing/style tools rather than importing the Idealism tools data.
+   incomplete works remain on the site only. Next: add held-back items once
+   their rights are settled, extract BKV’s large Summa versions, and clean OCR
+   texts before prebuilt packs. To be decided: whether Vetera Novis texts that follow recent
+   critical editions (Dodds’ Proclus, Gauthier’s Aquinas, the Grottaferrata Lombard, Staats’ Great
+   Letter, d’Alverny’s sermon) may stay. The site calls them CC0 or CC BY, but by our own rule in
+   `tool/hf_clearance.json` (life + 70 years) they would not be cleared.
+   `tool/aggregate_hf.py` and `tool/mirror_vetera_novis.py` still write the folders that
+   `cstr/crispfolio-sources` had before 2026-12-25; adapt them before the next upload, then move
+   the app from the pinned commit to `catalog/variants.jsonl`.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
 18. **LOGION**: ask for the licence of the weights behind greCy's transformers.
 19. **Greek corpora** (sizes checked December 2026):
@@ -92,32 +85,4 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     letters that stay as they are, and each says where it comes from. Models and measurements are in
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
-    - **FD-1 follow-up**: Hebrew words behind a prefix such as "and" or "the" that were seen only
-      without it, or the other way round.
-    - **FD-2 follow-up**: quotations in another spelling.
-    - **FD-3, with models** (after `DIA-02` and `DIA-03`): Ichkil for Arabic and Nakdimon for modern
-      Hebrew, through CrispEmbed on computers and Android. The same GGUF files in Dart for browsers,
-      with the same results. Words that FD-1 knows for certain stay as they are.
-    - **FD-4, in the app** (after FD-1): show a text with marks beside or in place of the bare one,
-      doubtful words marked, a tap for other readings, a switch for Arabic case endings. The printed
-      text is not changed: the marks are a layer of their own.
-    - **FD-5, whole texts** (after FD-4): store the layer with its origin, export it, and use it for
-      `transliterate`, which gives only consonants for Arabic without vowel signs.
-    - **FD-6, our own models** (after `DIA-04` to `DIA-06`): Biblical and rabbinic Hebrew and Greek.
-      The models that exist fail on the Bible: 58 % of the words right, where the texts we
-      have give 66 %.
-23. **Codebase improvements** (one lane at a time, each a branch of its own, merged to `main`):
-    - **IMP-08, Decompose `Shelf` and stop rebuild storms**: split `app/lib/data/shelf.dart` into
-      focused notifiers (library, settings, marks, per-task progress `ValueNotifier`s) so
-      background progress ticks do not rebuild `MaterialApp` and every page.
-    - **IMP-09, Secure API key storage and debounced settings**: keep service API keys in platform
-      secure storage on iOS, Android, macOS, Windows and Linux (keeping `service.json` keyless),
-      and debounce keystroke writes in `ServiceSettings`.
-    - **IMP-10, Cancellable background jobs**: add cooperative cancellation for pack downloads,
-      model downloads, word linking and analysis in `build_io.dart`, `build_web.dart` and the app UI.
-    - **IMP-11, Modularise `services`, `export` and `ReaderController`**: split provider adapters
-      in `services.dart` and formatters in `export.dart` into cohesive modules; extract
-      `ReaderController` from `app/lib/pages/reader/body.dart` for direct unit testing.
-    - **IMP-12, Scoped localisation and pluralisation**: replace global mutable `appLanguage` and
-      the full-Element-tree rebuild walk in `app/lib/main.dart` with an `InheritedWidget` /
-      `LocalizationsDelegate` and proper pluralisation helpers.
+    - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.

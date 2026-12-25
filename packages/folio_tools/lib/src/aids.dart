@@ -3,11 +3,13 @@ import 'package:folio_import/folio_import.dart';
 
 import 'analysis.dart';
 import 'lemmas.dart';
+import 'marks.dart';
 import 'meanings.dart';
 import 'models.dart';
 
 /// What helps with reading a text, in the order in which it is offered.
 enum AidKind {
+  points('Points and accents'),
   dictionary('Dictionaries'),
   edition('Analysis from another edition'),
   analysis('Word classes, forms and syntax'),
@@ -109,6 +111,10 @@ List<Aid> aidsFor(
           (m, targets),
   ];
   return [
+    if (marksFor(text) case final entry? when entry.info().id != text.id)
+      Aid._(AidKind.points, entry: entry),
+    for (final m in markModelsFor(text.language))
+      if (fitsHere(m)) Aid._(AidKind.points, model: m),
     for (final d in dictionaries) Aid._(AidKind.dictionary, entry: d.entry),
     if (edition != null) Aid._(AidKind.edition, entry: edition),
     for (final m in analysisFor(text))
@@ -143,6 +149,7 @@ bool isOffered(Aid aid, Pack text) => switch (aid.kind) {
   // everything else.
   AidKind.names =>
     nameModels.contains(aid.model) || text.layerNames.any((l) => l == 'morph' || l == nameLayer),
+  AidKind.points => lacksMarks(text),
   _ => true,
 };
 

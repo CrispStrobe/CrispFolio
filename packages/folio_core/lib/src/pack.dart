@@ -300,7 +300,8 @@ class Pack {
   /// Layers a query can name.
   List<String> get searchLayers => [
     for (final n in layerNames)
-      if (n != 'after' && n != 'word' && !n.endsWith('~') && !n.startsWith('link:')) n,
+      if (n != 'after' && n != 'word' && n != 'marks' && !n.endsWith('~') && !n.startsWith('link:'))
+        n,
   ];
 
   int start(int passage) => _starts[passage];
@@ -336,14 +337,24 @@ class Pack {
   }
 
   /// Passages for a reference as a reader writes it, ranges included:
-  /// `Joh 1,1-5`, `Mk 1-2`, `§ 3-7`.
+  /// `Joh 1,1-5`, `Mk 1-2`, `§ 3-7`. Where the text does not have the letter of a
+  /// place, as in `PG 3, 585 B`, the number alone leads to it.
   List<int> resolve(String ref) {
+    final found = _resolve(ref);
+    if (found.isNotEmpty || info.references == 'bible') return found;
+    final numbers = ref.replaceAll(_quarter, '');
+    return numbers == ref ? found : _resolve(numbers);
+  }
+
+  static final _quarter = RegExp(r'(?<=\d)\s?[A-Da-d]\b');
+
+  List<int> _resolve(String ref) {
     final single = find(normaliseRef(ref, info.references));
     if (single.isNotEmpty) return single;
     final parts = ref.split(RegExp('[-–]'));
     if (parts.length != 2) {
-      final marked = _milestone(ref.trim());
-      return marked.isNotEmpty ? marked : _milestone(normaliseRef(ref, info.references));
+      final found = marked(ref.trim());
+      return found.isNotEmpty ? found : marked(normaliseRef(ref, info.references));
     }
     final from = normaliseRef(parts[0], info.references);
     final to = normaliseRef(parts[1], info.references).split('.');
@@ -416,7 +427,7 @@ class Pack {
 
   /// Passages from a milestone up to the next of its kind. Plato and Aristotle
   /// are cited this way: `514a` is a mark inside the numbered text.
-  List<int> _milestone(String n) {
+  List<int> marked(String n) {
     final marks = [
       for (final a in annotations)
         if (a.type == 'milestone' || a.type == 'page') a,

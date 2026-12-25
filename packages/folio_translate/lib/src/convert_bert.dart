@@ -19,6 +19,8 @@ import 'torch_file.dart';
 /// XLM-RoBERTa knows a hundred languages, and their pieces are two thirds of its
 /// size. Text in this script is read as before.
 ///
+/// [notes] are written into the file as they are: texts and whole numbers.
+///
 /// Names and settings are those of CrispEmbed's `convert-bert-to-gguf.py`. The
 /// parts of a model for word analysis (see `HebrewModel`) or names (see
 /// `NameTagger`) keep their own names.
@@ -31,6 +33,7 @@ Future<void> convertBert({
   String name = 'bert',
   int? layers,
   String? script,
+  Map<String, Object> notes = const {},
   void Function(double done)? onProgress,
 }) async {
   final settings = jsonDecode(config) as Map<String, Object?>;
@@ -61,6 +64,9 @@ Future<void> convertBert({
     ..whole('bert.context_length', number('max_position_embeddings') - unused)
     ..whole('bert.pooling_type', 1)
     ..yes('bert.normalize_embeddings', true);
+  for (final MapEntry(:key, :value) in notes.entries) {
+    value is int ? out.whole(key, value) : out.text(key, value as String);
+  }
   final labels = settings['id2label'];
   if ('${settings['architectures']}'.contains('ForTokenClassification') && labels is Map) {
     out
@@ -179,19 +185,26 @@ Future<_Contents> _contents(ByteInput input) async {
       open: (int i) => file.open(all[i]),
     );
   }
-  await input.skip(4);
+  final high = ByteData.sublistView(await input.take(4)).getUint32(0, Endian.little);
   final size = ByteData.sublistView(first).getUint32(0, Endian.little);
+  if (high != 0 || size == 0 || size > (64 << 20)) {
+    throw const FormatException('Invalid safetensors header size');
+  }
   final header = jsonDecode(utf8.decode(await input.take(size))) as Map<String, Object?>;
   final all = <({String name, List<int> shape, int from})>[];
   for (final MapEntry(key: name, :value) in header.entries) {
     if (name == '__metadata__' || _nameOf(name) == null) continue;
     final entry = value as Map<String, Object?>;
     if (entry['dtype'] != 'F32') throw FormatException('Unsupported numbers: ${entry['dtype']}');
-    all.add((
-      name: name,
-      shape: (entry['shape'] as List).cast(),
-      from: 8 + size + ((entry['data_offsets'] as List).first as int),
-    ));
+    final shape = (entry['shape'] as List).cast<int>();
+    if (shape.isEmpty || shape.any((d) => d <= 0)) {
+      throw FormatException('Invalid shape for matrix "$name"');
+    }
+    final [from, to] = (entry['data_offsets'] as List).cast<int>();
+    if (from < 0 || to < from) {
+      throw FormatException('Invalid byte range for matrix "$name"');
+    }
+    all.add((name: name, shape: shape, from: 8 + size + from));
   }
   all.sort((a, b) => a.from.compareTo(b.from));
   return (
@@ -285,6 +298,9 @@ void _tokenizer(GgufWriter out, Map<String, Object?> json) {
 }
 
 void _vocabulary(GgufWriter out, Map<String, int> vocabulary, Map<String, String> marks) {
+  if (vocabulary.isEmpty || vocabulary.values.any((id) => id < 0)) {
+    throw const FormatException('Invalid model vocabulary');
+  }
   final tokens = List.filled(vocabulary.values.reduce(max) + 1, '');
   vocabulary.forEach((t, id) => tokens[id] = t);
   out.list('tokenizer.ggml.tokens', 8, tokens, out.string);

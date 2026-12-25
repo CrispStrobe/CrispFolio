@@ -1,18 +1,22 @@
 // Measures how well folio adds accents and vowel points to words:
 //
-//   dart run packages/folio_tools/tool/marks.dart <learn from> <test on>
+//   dart run packages/folio_tools/tool/marks.dart <learn from> <test on> [model.gguf [sure [surer]]]
 //
 // Both are ids of installed texts, with commas. A part of a text is written
 // `wlc:RUT+JON`. What is tested on is never learnt from. The other texts also
-// give their marks where they have the same words.
+// give their marks where they have the same words. A model marks the words without a
+// reading that has at least the share `sure`, with `surer` only where it is surer
+// than the texts; it needs $CRISPEMBED_LIBRARY. With $BINS, it also shows how many
+// words were right by the share that they had.
 import 'dart:io';
 
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/io.dart';
+import 'package:folio_translate/native.dart';
 
 Future<void> main(List<String> args) async {
-  if (args.length != 2) {
-    stderr.writeln('Usage: marks.dart <learn from> <test on>');
+  if (args.length < 2 || args.length > 5) {
+    stderr.writeln('Usage: marks.dart <learn from> <test on> [model.gguf [sure [surer]]]');
     exit(64);
   }
   final library = FolderLibrary.standard();
@@ -48,14 +52,28 @@ Future<void> main(List<String> args) async {
       listed = 0,
       letters = 0,
       quoted = 0,
-      quotedRight = 0;
+      quotedRight = 0,
+      modelled = 0,
+      modelledRight = 0;
+  final bins = <int, List<int>>{};
+  final model = args.length < 3 ? null : NativeMarker(nativeLibrary('crispembed')!, args[2]);
+  final trust = args.length < 4 ? 0.9 : double.parse(args[3]);
   for (final id in test.keys) {
     final pack = await library.open(id), language = pack.info.language;
-    for (var p = 0; p < pack.passageCount; p++) {
-      if (!held(pack, p)) continue;
-      final truth = _onlyWordMarks(pack.text(pack.start(p), pack.end(p)), language);
+    final texts = [
+      for (var p = 0; p < pack.passageCount; p++)
+        if (held(pack, p)) _onlyWordMarks(pack.text(pack.start(p), pack.end(p)), language),
+    ];
+    final read = await model?.mark([for (final t in texts) withoutMarks(t, language)]);
+    for (final (p, truth) in texts.indexed) {
       final bare = withoutMarks(truth, language);
-      final done = marker!.restore(bare, quoted: quotedIn(editions, bare));
+      final done = marker!.restore(
+        bare,
+        quoted: quotedIn(editions, bare),
+        model: read?[p] ?? const [],
+        sure: trust,
+        surer: args.length == 5,
+      );
       if (withoutMarks([for (final w in done) w.text].join(), language) != bare) letters++;
       final expected = [for (final m in wordPattern.allMatches(truth)) compose(m[0]!)];
       final found = [
@@ -63,6 +81,12 @@ Future<void> main(List<String> args) async {
           if (w.marking != null) w,
       ];
       for (final (i, w) in found.indexed) {
+        // An edition that points its words but not this one does not say how it is read.
+        if (familyOf(language) != 'greek' &&
+            expected[i].length > 1 &&
+            withoutMarks(expected[i], language) == expected[i]) {
+          continue;
+        }
         final ok = compose(w.text) == expected[i];
         words++;
         if (ok) right++;
@@ -70,6 +94,15 @@ Future<void> main(List<String> args) async {
         if (w.marking == Marking.quoted) {
           quoted++;
           if (ok) quotedRight++;
+        }
+        if (w.marking == Marking.modelled) {
+          modelled++;
+          if (ok) modelledRight++;
+        }
+        if (Platform.environment['BINS'] != null && w.marking == Marking.added) {
+          final b = bins[(w.share * 10).floor().clamp(0, 9)] ??= [0, 0];
+          b[0]++;
+          if (ok) b[1]++;
         }
         if (w.share >= 0.9) {
           sure++;
@@ -83,12 +116,21 @@ Future<void> main(List<String> args) async {
   print(
     'learnt     ${marker!.words} words, ${marker.differentWords} different, $learning ms, $skipped passages without marks',
   );
+  if (bins.isNotEmpty) {
+    final by = bins.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
+    print(
+      'by share   ${[for (final b in by) '0.${b.key}: ${share(b.value[1], b.value[0])} of ${b.value[0]}'].join(', ')}',
+    );
+  }
   print('tested     $words words, ${watch.elapsedMilliseconds} ms');
   print('right      ${share(right, words)}');
   print('unknown    ${share(unknown, words)}');
   print('sure       ${share(sure, words)}, right ${share(sureRight, sure)}');
   if (quoted > 0) {
     print('edition    ${share(quoted, words)}, right ${share(quotedRight, quoted)}');
+  }
+  if (modelled > 0) {
+    print('model      ${share(modelled, words)}, right ${share(modelledRight, modelled)}');
   }
   print('listed     ${share(listed, words)} have the right reading among those shown');
   print('passages whose letters changed: $letters; memory ${ProcessInfo.currentRss >> 20} MB');

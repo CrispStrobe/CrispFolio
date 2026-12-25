@@ -3,6 +3,7 @@
 library;
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:isolate';
@@ -10,23 +11,35 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
-import 'package:folio_core/folio_core.dart' show SentencePair;
+import 'package:folio_core/folio_core.dart' show Reading, Sentence, SentencePair, wordPattern;
 
 import 'folio_translate.dart';
+
+/// Expected bundled location of the native library for [engine] on
+/// [operatingSystem], given the directory of the running executable.
+String? nativeLibraryPath(
+  String engine, {
+  required String operatingSystem,
+  required String executableDir,
+}) => switch (operatingSystem) {
+  'android' => 'libfolio_$engine.so',
+  'ios' => '$executableDir/Frameworks/folio_$engine.framework/folio_$engine',
+  'linux' => '$executableDir/lib/libfolio_$engine.so',
+  'macos' => '$executableDir/../Frameworks/libfolio_$engine.dylib',
+  'windows' => '$executableDir\\folio_$engine.dll',
+  _ => null,
+};
 
 /// Finds the native library of `crispasr` or `crispembed`: the one that a
 /// variable such as `CRISPASR_LIBRARY` names, or the one that came with this
 /// program (see `native/build.sh`). Null if there is none that works here.
 String? nativeLibrary(String engine) => _found.putIfAbsent(engine, () {
   if (Platform.environment['${engine.toUpperCase()}_LIBRARY'] case final given?) return given;
-  final home = File(Platform.resolvedExecutable).parent.path;
-  final path = switch (Platform.operatingSystem) {
-    'android' => 'libfolio_$engine.so',
-    'linux' => '$home/lib/libfolio_$engine.so',
-    'macos' => '$home/../Frameworks/libfolio_$engine.dylib',
-    'windows' => '$home\\folio_$engine.dll',
-    _ => null,
-  };
+  final path = nativeLibraryPath(
+    engine,
+    operatingSystem: Platform.operatingSystem,
+    executableDir: File(Platform.resolvedExecutable).parent.path,
+  );
   if (path == null) return null;
   try {
     DynamicLibrary.open(path);
@@ -153,21 +166,85 @@ class _NativeWorker {
   }
 }
 
+/// Answers what a [_NativeWorker] asks. The model takes much memory, so its
+/// session is given back when nobody has asked for [idle], and opened again
+/// for the next request.
+Future<void> _serve<T>(
+  SendPort handshake,
+  Duration idle, {
+  required String model,
+  required Pointer<Void> Function() open,
+  required void Function(Pointer<Void>) close,
+  required Object Function(Pointer<Void> session, T request) answer,
+}) async {
+  final unreadable = 'The library cannot read the model $model';
+  var session = open();
+  if (session == nullptr) {
+    handshake.send([unreadable]);
+    return;
+  }
+  Timer? rest;
+  void free() {
+    if (session != nullptr) close(session);
+    session = nullptr;
+  }
+
+  final commands = ReceivePort();
+  handshake.send(commands.sendPort);
+  SendPort? closeAck;
+  try {
+    await for (final message in commands) {
+      if (message == null) break;
+      if (message is SendPort) {
+        closeAck = message;
+        break;
+      }
+      rest?.cancel();
+      final (T request, SendPort reply) = message as (T, SendPort);
+      try {
+        if (session == nullptr) session = open();
+        reply.send(session == nullptr ? [unreadable] : answer(session, request));
+      } on Object catch (e) {
+        reply.send(['$e']);
+      }
+      rest = Timer(idle, free);
+    }
+  } finally {
+    rest?.cancel();
+    commands.close();
+    free();
+    closeAck?.send(true);
+  }
+}
+
+/// How long an engine keeps a model in memory that nobody uses.
+const _idle = Duration(minutes: 5);
+
 /// Translates with `libcrispasr`. It is several times faster than the engine
 /// in Dart, but does not tell which words belong together.
-class NativeTranslator implements Translator {
-  NativeTranslator(this.library, this.model, {this.kind = 'marian', this.threads = 4});
+class NativeTranslator implements Translator, Closeable {
+  NativeTranslator(
+    this.library,
+    this.model, {
+    this.kind = 'marian',
+    this.threads = 4,
+    this.idle = _idle,
+  });
 
   /// Path of the library and of the model file.
   final String library, model;
   final int threads;
 
+  /// After how long without work the model leaves the memory.
+  final Duration idle;
+
   /// What kind of model it is, in the terms of CrispASR: `marian`, `madlad`.
   final String kind;
 
-  late final _worker = _NativeWorker(_work, (library, model, kind, threads));
+  late final _worker = _NativeWorker(_work, (library, model, kind, threads, idle));
 
   /// Frees the native session and shuts down the worker isolate.
+  @override
   Future<void> close() => _worker.close();
 
   @override
@@ -186,7 +263,7 @@ class NativeTranslator implements Translator {
 
   static Future<void> _work((SendPort, Object) init) async {
     final (handshake, config) = init;
-    final (library, model, kind, threads) = config as (String, String, String, int);
+    final (library, model, kind, threads, idle) = config as (String, String, String, int, Duration);
     final DynamicLibrary code;
     try {
       code = DynamicLibrary.open(library);
@@ -210,53 +287,35 @@ class NativeTranslator implements Translator {
         .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
           'crispasr_session_close',
         );
-    final session = using(
-      (arena) =>
-          open(model.toNativeUtf8(allocator: arena), kind.toNativeUtf8(allocator: arena), threads),
-    );
-    if (session == nullptr) {
-      handshake.send(['The library cannot read the model $model']);
-      return;
-    }
-    final commands = ReceivePort();
-    handshake.send(commands.sendPort);
-    SendPort? closeAck;
-    try {
-      await for (final message in commands) {
-        if (message == null) break;
-        if (message is SendPort) {
-          closeAck = message;
-          break;
-        }
-        final ((String text, String to), SendPort reply) = message as ((String, String), SendPort);
+    await _serve<(String, String)>(
+      handshake,
+      idle,
+      model: model,
+      open: () => using(
+        (arena) => open(
+          model.toNativeUtf8(allocator: arena),
+          kind.toNativeUtf8(allocator: arena),
+          threads,
+        ),
+      ),
+      close: closeSession,
+      answer: (session, request) => using((arena) {
+        final (text, to) = request;
+        final answer = translate(
+          session,
+          text.toNativeUtf8(allocator: arena),
+          ''.toNativeUtf8(allocator: arena),
+          to.toNativeUtf8(allocator: arena),
+          400,
+        );
+        if (answer == nullptr) return ['The library could not translate this passage'];
         try {
-          using((arena) {
-            final answer = translate(
-              session,
-              text.toNativeUtf8(allocator: arena),
-              ''.toNativeUtf8(allocator: arena),
-              to.toNativeUtf8(allocator: arena),
-              400,
-            );
-            if (answer == nullptr) {
-              reply.send(['The library could not translate this passage']);
-              return;
-            }
-            try {
-              reply.send(answer.toDartString());
-            } finally {
-              free(answer);
-            }
-          });
-        } on Object catch (e) {
-          reply.send(['$e']);
+          return answer.toDartString();
+        } finally {
+          free(answer);
         }
-      }
-    } finally {
-      commands.close();
-      closeSession(session);
-      closeAck?.send(true);
-    }
+      }),
+    );
   }
 }
 
@@ -324,7 +383,7 @@ class IsolateEncoder implements Encoder {
 
 /// Tells how surely the words of each of the [pairs] belong together, with
 /// several isolates that each read the model from [path].
-/// See [WordMatcher.judge].
+/// See [WordMatcher.judge], and [NativeMatcher] for a faster way.
 Stream<Float32List> matchWords(String path, List<SentencePair> pairs, {int workers = 2}) =>
     _share(pairs, min(workers, (pairs.length / 16).ceil()), path, _match);
 
@@ -336,9 +395,152 @@ void _match((SendPort, String, List<SentencePair>) job) {
   }
 }
 
+/// The library of `crispembed` for a [NativeMatcher]: see [nativeLibrary]. Null
+/// if there is none, or one up to 0.17.21, which does not know single words.
+final String? matchingLibrary = () {
+  final library = nativeLibrary('crispembed');
+  if (library == null) return null;
+  try {
+    return DynamicLibrary.open(library).providesSymbol('crispembed_encode_words') ? library : null;
+  } on ArgumentError {
+    return null;
+  }
+}();
+
+/// Does the work of [matchWords] with `libcrispembed`, several times faster.
+class NativeMatcher implements Closeable {
+  NativeMatcher(this.library, this.model, {this.threads = 4, this.idle = _idle});
+
+  /// Path of the library and of the model file.
+  final String library, model;
+  final int threads;
+
+  /// After how long without work the model leaves the memory.
+  final Duration idle;
+
+  late final _worker = _NativeWorker(_work, (library, model, threads, idle));
+
+  /// Frees the native session and shuts down the worker isolate.
+  @override
+  Future<void> close() => _worker.close();
+
+  /// See [WordMatcher.judge].
+  Stream<Float32List> judge(List<SentencePair> pairs) async* {
+    for (final pair in pairs) {
+      final answer = await _worker.call(pair);
+      if (answer is! Float32List) throw FormatException('${(answer as List).first}');
+      yield answer;
+    }
+  }
+
+  static Future<void> _work((SendPort, Object) init) async {
+    final (handshake, config) = init;
+    final (library, model, threads, idle) = config as (String, String, int, Duration);
+    final DynamicLibrary code;
+    try {
+      code = DynamicLibrary.open(library);
+    } on ArgumentError {
+      handshake.send(['Cannot load the library $library']);
+      return;
+    }
+    if (!code.providesSymbol('crispembed_encode_words')) {
+      handshake.send(['The library $library is too old to link words']);
+      return;
+    }
+    final open = code
+        .lookupFunction<
+          Pointer<Void> Function(Pointer<Utf8>, Int),
+          Pointer<Void> Function(Pointer<Utf8>, int)
+        >('crispembed_init');
+    final encode = code
+        .lookupFunction<
+          Pointer<Float> Function(
+            Pointer<Void>,
+            Pointer<Pointer<Utf8>>,
+            Int,
+            Int,
+            Pointer<Pointer<Int32>>,
+            Pointer<Int>,
+            Pointer<Int>,
+          ),
+          Pointer<Float> Function(
+            Pointer<Void>,
+            Pointer<Pointer<Utf8>>,
+            int,
+            int,
+            Pointer<Pointer<Int32>>,
+            Pointer<Int>,
+            Pointer<Int>,
+          )
+        >('crispembed_encode_words');
+    final closeSession = code
+        .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+          'crispembed_free',
+        );
+    final error = code
+        .lookupFunction<
+          Pointer<Utf8> Function(Pointer<Void>),
+          Pointer<Utf8> Function(Pointer<Void>)
+        >('crispembed_word_align_error');
+
+    ReadSentence read(Pointer<Void> session, Sentence sentence) => using((arena) {
+      final all = WordMatcher.wordsAndMarks(sentence), count = sentence.words.length;
+      final nothing = (vectors: Float32List(0), words: const <int>[], done: count, count: count);
+      if (all.isEmpty) return nothing;
+      final texts = arena<Pointer<Utf8>>(all.length);
+      for (final (i, (text, _)) in all.indexed) {
+        texts[i] = text.toNativeUtf8(allocator: arena);
+      }
+      final places = arena<Pointer<Int32>>(), rows = arena<Int>(), size = arena<Int>();
+      final vectors = encode(session, texts, all.length, -1, places, rows, size);
+      if (vectors == nullptr) {
+        final why = error(session).toDartString();
+        // Words of signs that the model does not know at all.
+        if (why.contains('no tokens')) return nothing;
+        throw FormatException('The library could not read a sentence: $why');
+      }
+      final of = places.value.asTypedList(rows.value);
+      // What did not fit is left out at the end, perhaps within a word.
+      final left = all.indexed.skip(of.last + 1).where((w) => w.$2.$1.trim().isNotEmpty);
+      final done = left.isEmpty
+          ? count
+          : all.take(of.last + 1).where((w) => w.$2 >= 0).length - (all[of.last].$2 < 0 ? 0 : 1);
+      return (
+        vectors: Float32List.fromList(vectors.asTypedList(rows.value * size.value)),
+        words: [for (final w in of) all[w].$2],
+        done: done,
+        count: count,
+      );
+    });
+
+    await _serve<SentencePair>(
+      handshake,
+      idle,
+      model: model,
+      open: () => using((arena) => open(model.toNativeUtf8(allocator: arena), threads)),
+      close: closeSession,
+      answer: (session, pair) =>
+          WordMatcher.compareWords(read(session, pair.source), read(session, pair.target)),
+    );
+  }
+}
+
+/// Adds marks to [texts] with several isolates that each read the model from
+/// [path]. See [DartMarker].
+Future<List<List<Reading>>> markTexts(String path, List<String> texts, {int workers = 2}) {
+  final letters = texts.fold(0, (n, t) => n + t.length);
+  final most = min(workers, min(texts.length, (letters / 1000).ceil()));
+  return _share<String, List<Reading>>(texts, max(most, 1), path, _markWords).toList();
+}
+
+void _markWords((SendPort, String, List<String>) job) {
+  final (answers, path, texts) = job;
+  DartMarker.ofFile(File(path).readAsBytesSync()).steps(texts).last!.forEach(answers.send);
+}
+
 /// Lets [count] isolates do [work] for the [jobs] in turn, and gives the results
 /// in the order of the jobs.
-Stream<Float32List> _share<T>(
+Stream<R> _share<T, R>(
   List<T> jobs,
   int count,
   String model,
@@ -356,7 +558,7 @@ Stream<Float32List> _share<T>(
     for (var t = 0; t < jobs.length; t++) {
       final answer = answers[t % count];
       await answer.moveNext();
-      if (answer.current case final Float32List result) {
+      if (answer.current case final R result) {
         yield result;
       } else {
         throw FormatException('${(answer.current as List).first}');
@@ -374,16 +576,20 @@ Stream<Float32List> _share<T>(
 
 /// Finds the direction of texts with `libcrispembed`, about twice as fast as
 /// the engine in Dart on the same processor.
-class NativeEncoder implements Encoder {
-  NativeEncoder(this.library, this.model, {this.threads = 4});
+class NativeEncoder implements Encoder, Closeable {
+  NativeEncoder(this.library, this.model, {this.threads = 4, this.idle = _idle});
 
   /// Path of the library and of the model file.
   final String library, model;
   final int threads;
 
-  late final _worker = _NativeWorker(_work, (library, model, threads));
+  /// After how long without work the model leaves the memory.
+  final Duration idle;
+
+  late final _worker = _NativeWorker(_work, (library, model, threads, idle));
 
   /// Frees the native session and shuts down the worker isolate.
+  @override
   Future<void> close() => _worker.close();
 
   @override
@@ -402,7 +608,7 @@ class NativeEncoder implements Encoder {
 
   static Future<void> _work((SendPort, Object) init) async {
     final (handshake, config) = init;
-    final (library, model, threads) = config as (String, String, int);
+    final (library, model, threads, idle) = config as (String, String, int, Duration);
     final DynamicLibrary code;
     try {
       code = DynamicLibrary.open(library);
@@ -424,14 +630,465 @@ class NativeEncoder implements Encoder {
         .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
           'crispembed_free',
         );
-    final session = using((arena) => open(model.toNativeUtf8(allocator: arena), threads));
-    if (session == nullptr) {
-      handshake.send(['The library cannot read the model $model']);
+    await _serve<List<String>>(
+      handshake,
+      idle,
+      model: model,
+      open: () => using((arena) => open(model.toNativeUtf8(allocator: arena), threads)),
+      close: closeSession,
+      answer: (session, texts) => using((arena) {
+        final size = arena<Int>();
+        final batch = arena<Pointer<Utf8>>(texts.length);
+        for (var i = 0; i < texts.length; i++) {
+          batch[i] = texts[i].toNativeUtf8(allocator: arena);
+        }
+        final answer = encode(session, batch, texts.length, size);
+        if (answer == nullptr) return ['The library could not read this passage'];
+        return [
+          for (var i = 0; i < texts.length; i++)
+            toLength1(Float32List.fromList((answer + i * size.value).asTypedList(size.value))),
+        ];
+      }),
+    );
+  }
+}
+
+/// Segments and diplomatically transcribes manuscript folio images using
+/// CrispEmbed's Kraken BLLA segmenter (`crispembed_blla_*`) and a pluggable
+/// recognizer (`ppocrv6_ocr_*`, `math_ocr_*` for medieval TrOCR, or
+/// `qwen35_ocr_*` for `Medusa0.2Line-4B`) inside one persistent worker isolate.
+class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
+  NativeHtrEngine(
+    this.library, {
+    this.segmenterModel = '',
+    required this.recognizerModel,
+    this.recognizerKind = HtrRecognizerKind.auto,
+    this.recognizerPrompt = '',
+    this.threads = 4,
+    this.idle = _idle,
+  });
+
+  /// Whether [library] can read manuscripts. Older ones cannot.
+  static bool isIn(String library) {
+    try {
+      return DynamicLibrary.open(library).providesSymbol('crispembed_blla_init');
+    } on ArgumentError {
+      return false;
+    }
+  }
+
+  /// Path to `libfolio_crispembed` / `libcrispembed`.
+  final String library;
+
+  /// Path to the Kraken BLLA GGUF (`arch="kraken_blla"`). May be empty when
+  /// only calling [recognizeLines].
+  final String segmenterModel;
+
+  /// Path to the recognizer GGUF (`ppocrv6`, `trocr`, or `qwen35_ocr`).
+  final String recognizerModel;
+
+  /// Recognizer architecture family, or [HtrRecognizerKind.auto] to detect
+  /// from the GGUF `general.architecture` metadata.
+  final HtrRecognizerKind recognizerKind;
+
+  /// Optional prompt passed to `qwen35_ocr` VLM recognizers.
+  final String recognizerPrompt;
+
+  final int threads;
+  final Duration idle;
+
+  @override
+  String get recognizerName => _basename(recognizerModel);
+
+  late final _worker = _NativeWorker(_work, (
+    library,
+    segmenterModel,
+    recognizerModel,
+    recognizerKind.index,
+    recognizerPrompt,
+    threads,
+    idle,
+  ));
+
+  @override
+  Future<void> close() => _worker.close();
+
+  @override
+  Future<HtrPageResult> transcribeImage(
+    Uint8List imageBytes, {
+    double baselineThreshold = 0.30,
+    double regionThreshold = 0.50,
+    HtrCropMode cropMode = HtrCropMode.band,
+  }) async {
+    final answer = await _worker.call((
+      'page',
+      TransferableTypedData.fromList([imageBytes]),
+      baselineThreshold,
+      regionThreshold,
+      cropMode == HtrCropMode.polygonMask,
+    ));
+    if (answer is! String) throw FormatException('${(answer as List).first}');
+    return HtrPageResult.fromJson(jsonDecode(answer) as Map<String, Object?>);
+  }
+
+  @override
+  Future<List<HtrLine>> recognizeLines(
+    Uint8List imageBytes,
+    List<HtrLine> lines, {
+    HtrCropMode cropMode = HtrCropMode.band,
+  }) async {
+    if (lines.isEmpty) return const [];
+    final answer = await _worker.call((
+      'lines',
+      TransferableTypedData.fromList([imageBytes]),
+      jsonEncode([for (final l in lines) l.toJson()]),
+      cropMode == HtrCropMode.polygonMask,
+    ));
+    if (answer is! String) throw FormatException('${(answer as List).first}');
+    final decoded = jsonDecode(answer) as List<Object?>;
+    return [for (final item in decoded) HtrLine.fromJson(item as Map<String, Object?>)];
+  }
+
+  static bool _pointInPolygon(double x, double y, List<HtrPoint> poly) {
+    var inside = false;
+    for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      final xi = poly[i].x, yi = poly[i].y;
+      final xj = poly[j].x, yj = poly[j].y;
+      final intersect =
+          ((yi > y) != (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) + 1e-12) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  static String _basename(String path) {
+    final idx = max(path.lastIndexOf('/'), path.lastIndexOf('\\'));
+    return idx < 0 ? path : path.substring(idx + 1);
+  }
+
+  static HtrRecognizerKind _resolveKind(HtrRecognizerKind requested, String modelPath) {
+    if (requested != HtrRecognizerKind.auto) return requested;
+    try {
+      final f = File(modelPath).openSync();
+      try {
+        final prefix = f.readSync(262144);
+        return detectHtrRecognizerKind(prefix);
+      } finally {
+        f.closeSync();
+      }
+    } on FileSystemException {
+      return HtrRecognizerKind.ppocrv6;
+    }
+  }
+
+  static Future<void> _work((SendPort, Object) init) async {
+    final (handshake, config) = init;
+    final (library, segModel, recModel, kindIdx, recPrompt, threads, idle) =
+        config as (String, String, String, int, String, int, Duration);
+    final DynamicLibrary code;
+    try {
+      code = DynamicLibrary.open(library);
+    } on ArgumentError {
+      handshake.send(['Cannot load the library $library']);
       return;
     }
+
+    final resolvedKind = _resolveKind(HtrRecognizerKind.values[kindIdx], recModel);
+
+    Pointer<Void> Function(Pointer<Utf8>, int)? bllaInit;
+    void Function(Pointer<Void>)? bllaFree;
+    Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, int, int, int, double, double)?
+    bllaSegment;
+    Pointer<Utf8> Function(Pointer<Void>)? bllaLastError;
+    if (segModel.isNotEmpty) {
+      bllaInit = code
+          .lookupFunction<
+            Pointer<Void> Function(Pointer<Utf8>, Int),
+            Pointer<Void> Function(Pointer<Utf8>, int)
+          >('crispembed_blla_init');
+      bllaFree = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+        'crispembed_blla_free',
+      );
+      bllaSegment = code
+          .lookupFunction<
+            Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, Int, Int, Int, Float, Float),
+            Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, int, int, int, double, double)
+          >('crispembed_blla_segment');
+      bllaLastError = code
+          .lookupFunction<
+            Pointer<Utf8> Function(Pointer<Void>),
+            Pointer<Utf8> Function(Pointer<Void>)
+          >('crispembed_blla_last_error');
+    }
+
+    late final Pointer<Void> Function(Pointer<Utf8>, int) recInit;
+    late final void Function(Pointer<Void>) recFree;
+    late final (String, double) Function(
+      Arena arena,
+      Pointer<Void> rec,
+      Pointer<Uint8> cropPtr,
+      int cw,
+      int ch,
+    )
+    recognizeCrop;
+
+    try {
+      switch (resolvedKind) {
+        case HtrRecognizerKind.auto || HtrRecognizerKind.ppocrv6:
+          recInit = code
+              .lookupFunction<
+                Pointer<Void> Function(Pointer<Utf8>, Int),
+                Pointer<Void> Function(Pointer<Utf8>, int)
+              >('ppocrv6_ocr_init');
+          recFree = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+            'ppocrv6_ocr_free',
+          );
+          final recRaw = code
+              .lookupFunction<
+                Pointer<Utf8> Function(
+                  Pointer<Void>,
+                  Pointer<Uint8>,
+                  Int,
+                  Int,
+                  Int,
+                  Pointer<Int>,
+                  Pointer<Float>,
+                ),
+                Pointer<Utf8> Function(
+                  Pointer<Void>,
+                  Pointer<Uint8>,
+                  int,
+                  int,
+                  int,
+                  Pointer<Int>,
+                  Pointer<Float>,
+                )
+              >('ppocrv6_ocr_recognize_raw_with_confidence');
+          recognizeCrop = (arena, rec, cropPtr, cw, ch) {
+            final outLen = arena<Int>()..value = 0;
+            final meanConf = arena<Float>()..value = -1.0;
+            final txtPtr = recRaw(rec, cropPtr, cw, ch, 3, outLen, meanConf);
+            final text = txtPtr == nullptr
+                ? ''
+                : utf8.decode(
+                    txtPtr.cast<Uint8>().asTypedList(max(0, outLen.value)),
+                    allowMalformed: true,
+                  );
+            return (text, meanConf.value);
+          };
+
+        case HtrRecognizerKind.trocr:
+          recInit = code
+              .lookupFunction<
+                Pointer<Void> Function(Pointer<Utf8>, Int),
+                Pointer<Void> Function(Pointer<Utf8>, int)
+              >('math_ocr_init');
+          recFree = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+            'math_ocr_free',
+          );
+          final recRaw = code
+              .lookupFunction<
+                Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, Int, Int, Int, Pointer<Int>),
+                Pointer<Utf8> Function(Pointer<Void>, Pointer<Uint8>, int, int, int, Pointer<Int>)
+              >('math_ocr_recognize_raw');
+          final recMeanConf = code
+              .lookupFunction<Float Function(Pointer<Void>), double Function(Pointer<Void>)>(
+                'math_ocr_mean_confidence',
+              );
+          recognizeCrop = (arena, rec, cropPtr, cw, ch) {
+            final outLen = arena<Int>()..value = 0;
+            final txtPtr = recRaw(rec, cropPtr, cw, ch, 3, outLen);
+            final text = txtPtr == nullptr
+                ? ''
+                : utf8.decode(
+                    txtPtr.cast<Uint8>().asTypedList(max(0, outLen.value)),
+                    allowMalformed: true,
+                  );
+            final conf = txtPtr == nullptr ? -1.0 : recMeanConf(rec);
+            return (text, conf);
+          };
+
+        case HtrRecognizerKind.qwen35:
+          recInit = code
+              .lookupFunction<
+                Pointer<Void> Function(Pointer<Utf8>, Int),
+                Pointer<Void> Function(Pointer<Utf8>, int)
+              >('qwen35_ocr_init');
+          recFree = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+            'qwen35_ocr_free',
+          );
+          final recRaw = code
+              .lookupFunction<
+                Pointer<Utf8> Function(
+                  Pointer<Void>,
+                  Pointer<Uint8>,
+                  Int,
+                  Int,
+                  Int,
+                  Pointer<Utf8>,
+                  Pointer<Int>,
+                ),
+                Pointer<Utf8> Function(
+                  Pointer<Void>,
+                  Pointer<Uint8>,
+                  int,
+                  int,
+                  int,
+                  Pointer<Utf8>,
+                  Pointer<Int>,
+                )
+              >('qwen35_ocr_recognize_raw');
+          final recMeanConf = code
+              .lookupFunction<Float Function(Pointer<Void>), double Function(Pointer<Void>)>(
+                'qwen35_ocr_mean_confidence',
+              );
+          final effectivePrompt = recPrompt.isNotEmpty
+              ? recPrompt
+              : 'Transcribe this medieval manuscript line diplomatically without normalizing spelling or expanding abbreviations.';
+          recognizeCrop = (arena, rec, cropPtr, cw, ch) {
+            final outLen = arena<Int>()..value = 0;
+            final promptPtr = effectivePrompt.toNativeUtf8(allocator: arena);
+            final txtPtr = recRaw(rec, cropPtr, cw, ch, 3, promptPtr, outLen);
+            final text = txtPtr == nullptr
+                ? ''
+                : utf8.decode(
+                    txtPtr.cast<Uint8>().asTypedList(max(0, outLen.value)),
+                    allowMalformed: true,
+                  );
+            final conf = txtPtr == nullptr ? -1.0 : recMeanConf(rec);
+            return (text, conf);
+          };
+      }
+    } on ArgumentError catch (e) {
+      handshake.send(['Library $library does not export ${resolvedKind.name} symbols: $e']);
+      return;
+    }
+
+    final stbiLoad = code
+        .lookupFunction<
+          Pointer<Uint8> Function(
+            Pointer<Uint8>,
+            Int,
+            Pointer<Int>,
+            Pointer<Int>,
+            Pointer<Int>,
+            Int,
+          ),
+          Pointer<Uint8> Function(
+            Pointer<Uint8>,
+            int,
+            Pointer<Int>,
+            Pointer<Int>,
+            Pointer<Int>,
+            int,
+          )
+        >('stbi_load_from_memory');
+    final stbiFree = code
+        .lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+          'stbi_image_free',
+        );
+
+    Pointer<Void> blla = nullptr;
+    Pointer<Void> rec = nullptr;
+    bool openModels() {
+      return using((arena) {
+        if (bllaInit != null) {
+          blla = bllaInit(segModel.toNativeUtf8(allocator: arena), threads);
+          if (blla == nullptr) return false;
+        }
+        rec = recInit(recModel.toNativeUtf8(allocator: arena), threads);
+        if (rec == nullptr) {
+          if (blla != nullptr && bllaFree != null) {
+            bllaFree(blla);
+            blla = nullptr;
+          }
+          return false;
+        }
+        return true;
+      });
+    }
+
+    void closeModels() {
+      if (rec != nullptr) {
+        recFree(rec);
+        rec = nullptr;
+      }
+      if (blla != nullptr && bllaFree != null) {
+        bllaFree(blla);
+        blla = nullptr;
+      }
+    }
+
+    List<HtrLine> recognizeLineList(
+      Arena arena,
+      Uint8List pagePixels,
+      int w,
+      int h,
+      List<HtrLine> targets,
+      bool polyMask,
+    ) {
+      final out = <HtrLine>[];
+      for (final parsed in targets) {
+        if (parsed.bbox.length < 4) {
+          out.add(parsed);
+          continue;
+        }
+        const pad = 4;
+        final x0 = max(0, parsed.bbox[0].floor() - pad);
+        final y0 = max(0, parsed.bbox[1].floor() - pad);
+        final x1 = min(w, parsed.bbox[2].ceil() + pad);
+        final y1 = min(h, parsed.bbox[3].ceil() + pad);
+        final cw = x1 - x0;
+        final ch = y1 - y0;
+        if (cw <= 1 || ch <= 1) {
+          out.add(parsed);
+          continue;
+        }
+
+        final cropPtr = arena<Uint8>(cw * ch * 3);
+        final cropView = cropPtr.asTypedList(cw * ch * 3);
+        final useMask = polyMask && parsed.boundary.length >= 3;
+        if (!useMask) {
+          for (var cy = 0; cy < ch; cy++) {
+            final srcRow = ((y0 + cy) * w + x0) * 3;
+            final dstRow = cy * cw * 3;
+            cropView.setRange(dstRow, dstRow + cw * 3, pagePixels, srcRow);
+          }
+        } else {
+          cropView.fillRange(0, cw * ch * 3, 255);
+          for (var cy = 0; cy < ch; cy++) {
+            final py = y0 + cy + 0.5;
+            for (var cx = 0; cx < cw; cx++) {
+              if (_pointInPolygon(x0 + cx + 0.5, py, parsed.boundary)) {
+                final si = ((y0 + cy) * w + (x0 + cx)) * 3;
+                final di = (cy * cw + cx) * 3;
+                cropView[di] = pagePixels[si];
+                cropView[di + 1] = pagePixels[si + 1];
+                cropView[di + 2] = pagePixels[si + 2];
+              }
+            }
+          }
+        }
+
+        final (text, conf) = recognizeCrop(arena, rec, cropPtr, cw, ch);
+        out.add(parsed.withReading(text: text, confidence: conf));
+      }
+      return out;
+    }
+
+    final unreadable = 'The library cannot read the HTR models ($segModel, $recModel)';
+    if (!openModels()) {
+      handshake.send([unreadable]);
+      return;
+    }
+
+    Timer? rest;
     final commands = ReceivePort();
     handshake.send(commands.sendPort);
     SendPort? closeAck;
+    final segName = _basename(segModel);
+    final recName = _basename(recModel);
+
     try {
       await for (final message in commands) {
         if (message == null) break;
@@ -439,32 +1096,245 @@ class NativeEncoder implements Encoder {
           closeAck = message;
           break;
         }
-        final (List<String> texts, SendPort reply) = message as (List<String>, SendPort);
+        rest?.cancel();
+        final (request, SendPort reply) = message as (Object, SendPort);
         try {
-          using((arena) {
-            final size = arena<Int>();
-            final batch = arena<Pointer<Utf8>>(texts.length);
-            for (var i = 0; i < texts.length; i++) {
-              batch[i] = texts[i].toNativeUtf8(allocator: arena);
+          if (rec == nullptr || (bllaInit != null && blla == nullptr)) {
+            if (!openModels()) {
+              reply.send([unreadable]);
+              continue;
             }
-            final answer = encode(session, batch, texts.length, size);
-            if (answer == nullptr) {
-              reply.send(['The library could not read this passage']);
-              return;
+          }
+
+          if (request case (
+            'page',
+            final TransferableTypedData tdata,
+            final double blThresh,
+            final double regThresh,
+            final bool polyMask,
+          )) {
+            if (blla == nullptr || bllaSegment == null) {
+              reply.send(['No segmenter model configured for full-page transcription']);
+              continue;
             }
-            reply.send([
-              for (var i = 0; i < texts.length; i++)
-                toLength1(Float32List.fromList((answer + i * size.value).asTypedList(size.value))),
-            ]);
-          });
+            final encoded = tdata.materialize().asUint8List();
+            final result = using<Object>((arena) {
+              final inBuf = arena<Uint8>(encoded.length);
+              inBuf.asTypedList(encoded.length).setAll(0, encoded);
+              final pw = arena<Int>();
+              final ph = arena<Int>();
+              final pch = arena<Int>();
+              final rgb = stbiLoad(inBuf, encoded.length, pw, ph, pch, 3);
+              if (rgb == nullptr || pw.value <= 0 || ph.value <= 0) {
+                return ['Cannot decode folio image bytes'];
+              }
+              try {
+                final w = pw.value;
+                final h = ph.value;
+                final segPtr = bllaSegment!(blla, rgb, w, h, 3, blThresh, regThresh);
+                if (segPtr == nullptr) {
+                  final errPtr = bllaLastError!(blla);
+                  final errMsg = errPtr == nullptr ? 'segmentation failed' : errPtr.toDartString();
+                  return ['BLLA segmentation failed: $errMsg'];
+                }
+                final segJson = jsonDecode(segPtr.toDartString()) as Map<String, Object?>;
+                final regions = [
+                  for (final r in (segJson['regions'] as List<Object?>? ?? const []))
+                    HtrRegion.fromJson(r as Map<String, Object?>),
+                ];
+                final parsedLines = [
+                  for (final rawLine
+                      in (segJson['lines'] as List<Object?>? ?? const [])
+                          .cast<Map<String, Object?>>())
+                    HtrLine.fromJson(rawLine),
+                ];
+                final pagePixels = rgb.asTypedList(w * h * 3);
+                final lines = recognizeLineList(arena, pagePixels, w, h, parsedLines, polyMask);
+                return jsonEncode(
+                  HtrPageResult(
+                    width: w,
+                    height: h,
+                    regions: regions,
+                    lines: lines,
+                    segmenter: segName,
+                    recognizer: recName,
+                  ).toJson(),
+                );
+              } finally {
+                stbiFree(rgb.cast<Void>());
+              }
+            });
+            reply.send(result);
+          } else if (request case (
+            'lines',
+            final TransferableTypedData tdata,
+            final String linesJson,
+            final bool polyMask,
+          )) {
+            final encoded = tdata.materialize().asUint8List();
+            final targets = [
+              for (final item in (jsonDecode(linesJson) as List<Object?>))
+                HtrLine.fromJson(item as Map<String, Object?>),
+            ];
+            final result = using<Object>((arena) {
+              final inBuf = arena<Uint8>(encoded.length);
+              inBuf.asTypedList(encoded.length).setAll(0, encoded);
+              final pw = arena<Int>();
+              final ph = arena<Int>();
+              final pch = arena<Int>();
+              final rgb = stbiLoad(inBuf, encoded.length, pw, ph, pch, 3);
+              if (rgb == nullptr || pw.value <= 0 || ph.value <= 0) {
+                return ['Cannot decode folio image bytes'];
+              }
+              try {
+                final w = pw.value;
+                final h = ph.value;
+                final pagePixels = rgb.asTypedList(w * h * 3);
+                final updated = recognizeLineList(arena, pagePixels, w, h, targets, polyMask);
+                return jsonEncode([for (final l in updated) l.toJson()]);
+              } finally {
+                stbiFree(rgb.cast<Void>());
+              }
+            });
+            reply.send(result);
+          } else {
+            reply.send(['Unknown HTR worker request']);
+          }
         } on Object catch (e) {
           reply.send(['$e']);
+        } finally {
+          rest = Timer(idle, closeModels);
         }
       }
     } finally {
+      rest?.cancel();
       commands.close();
-      closeSession(session);
+      closeModels();
       closeAck?.send(true);
     }
+  }
+}
+
+final class _Letter extends Struct {
+  @Uint32()
+  external int inputOffset, inputLength, outputOffset, outputLength;
+  @Float()
+  external double probability;
+  @Uint32()
+  external int added;
+}
+
+final class _Marked extends Struct {
+  external Pointer<Utf8> text;
+  @Size()
+  external int length;
+  external Pointer<_Letter> letters;
+  @Size()
+  external int count;
+}
+
+/// Adds vowel points to Hebrew or vowel signs to Arabic with `libcrispembed`,
+/// which leaves the letters and the marks that are there as they are.
+class NativeMarker {
+  NativeMarker(this.library, this.model, {this.threads = 1});
+
+  /// Whether [library] is new enough. Otherwise [markTexts] does the same.
+  static bool isIn(String library) {
+    try {
+      return DynamicLibrary.open(library).providesSymbol('crispembed_diacritizer_open');
+    } on ArgumentError {
+      return false;
+    }
+  }
+
+  /// Path of the library and of the model file.
+  final String library, model;
+
+  /// More than one is hardly faster, and dozens of times slower while the
+  /// computer is busy with something else.
+  final int threads;
+
+  /// For each text the reading of each of its words. Its share is that of all
+  /// its letters together, as the model sees it.
+  Future<List<List<Reading>>> mark(List<String> texts) {
+    final (library, model, threads) = (this.library, this.model, this.threads);
+    return Isolate.run(() => _mark(library, model, threads, texts));
+  }
+
+  static List<List<Reading>> _mark(
+    String library,
+    String model,
+    int threads,
+    List<String> texts,
+  ) => using((arena) {
+    final DynamicLibrary code;
+    try {
+      code = DynamicLibrary.open(library);
+    } on ArgumentError {
+      throw FormatException('Cannot load the library $library');
+    }
+    if (!code.providesSymbol('crispembed_diacritizer_open')) {
+      throw FormatException('The library $library is too old to add marks');
+    }
+    final open = code
+        .lookupFunction<
+          Pointer<Void> Function(Pointer<Utf8>, Int, Pointer<Utf8>, Size),
+          Pointer<Void> Function(Pointer<Utf8>, int, Pointer<Utf8>, int)
+        >('crispembed_diacritizer_open');
+    final restore = code
+        .lookupFunction<
+          Int Function(Pointer<Void>, Pointer<Utf8>, Size, Uint32, Pointer<_Marked>),
+          int Function(Pointer<Void>, Pointer<Utf8>, int, int, Pointer<_Marked>)
+        >('crispembed_diacritizer_restore');
+    final free = code
+        .lookupFunction<Void Function(Pointer<_Marked>), void Function(Pointer<_Marked>)>(
+          'crispembed_diacritizer_result_free',
+        );
+    final close = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
+      'crispembed_diacritizer_close',
+    );
+    const room = 512;
+    final reason = arena<Uint8>(room);
+    final session = open(model.toNativeUtf8(allocator: arena), threads, reason.cast(), room);
+    if (session == nullptr) {
+      throw FormatException('Cannot read the model $model: ${reason.cast<Utf8>().toDartString()}');
+    }
+    try {
+      return [
+        for (final text in texts)
+          using((arena) {
+            final given = text.toNativeUtf8(allocator: arena), result = arena<_Marked>();
+            try {
+              if (restore(session, given, given.length, 0, result) != 0) {
+                throw const FormatException('The library could not mark this passage');
+              }
+              return _readings(result.ref);
+            } finally {
+              free(result);
+            }
+          }),
+      ];
+    } finally {
+      close(session);
+    }
+  });
+
+  static List<Reading> _readings(_Marked result) {
+    final text = result.text.toDartString(length: result.length);
+    var letter = 0, bytes = 0, at = 0;
+    return [
+      for (final m in wordPattern.allMatches(text))
+        () {
+          bytes += utf8.encode(text.substring(at, m.end)).length;
+          at = m.end;
+          var share = 1.0;
+          for (; letter < result.count; letter++) {
+            final l = (result.letters + letter).ref;
+            if (l.outputOffset >= bytes) break;
+            share *= l.probability;
+          }
+          return Reading(m[0]!, share);
+        }(),
+    ];
   }
 }

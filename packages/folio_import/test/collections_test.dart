@@ -171,6 +171,70 @@ void main() {
       info(),
     );
     expect(refsOf(Pack.open(mishnah.pack.build())), ['1.1', '2.1', '2.2']);
+    final whole = Pack.open(
+      importMishnah({
+        'Berakhot': '{"text":[["<small>א</small>\\nמֵאֵמָּתַי קוֹרִין"]]}',
+        'Moed Katan': '{"text":[["מַשְׁקִין"]]}',
+      }, info()).pack.build(),
+    );
+    expect(refsOf(whole), ['Berakhot.1.1', 'Moed-Katan.1.1']);
+    expect(whole.passageText(0), 'מֵאֵמָּתַי קוֹרִין');
+  });
+
+  test('sources with the same name have different copies', () async {
+    final names = <String>{};
+    await expectLater(
+      catalogue.firstWhere((e) => e.info().id == 'mishnah').build((address, {range}) async {
+        names.add(mirrorName(address));
+        return utf8.encode('{"text":[["מַשְׁקִין"]]}');
+      }),
+      completes,
+    );
+    expect(names, hasLength(63));
+    expect(names, contains('mishnah-taanit.json.gz'));
+  });
+
+  test('Augustine comes from fixed pages of Wikisource, and as a pack for browsers', () async {
+    final collection = named('migne-latin'), works = await worksOf(collection);
+    expect(works, hasLength(97));
+    final books = works.firstWhere((w) => w.id.endsWith('de-civitate-dei'));
+    expect(books.place, startsWith('LIBER,CAPUT,#;'));
+    expect(books.place.split('|'), hasLength(22));
+
+    final entry = collection.entry(
+      Work(
+        'migne-latin.x\tla\t5\tAugustinus\tDe re\tMigne, Patrologia Latina 43\tLIBER,CAPUT,#;7=1|8=2',
+      ),
+    );
+    expect(entry.closedToBrowsers, isTrue);
+    expect('${entry.made}', endsWith('/packs/migne-latin.x.folio.gz'));
+    expect(entry.info().licence.id, 'CC-BY-SA-4.0');
+    final files = Files({
+      'oldid=7&action=raw': 'CAPUT I. 1. (0391)Unum.',
+      'oldid=8&action=raw': 'CAPUT I. 1. Duo.',
+    });
+    final pack = Pack.open((await entry.build(files.call)).pack.build());
+    expect(files.asked.first, startsWith('https://la.wikisource.org/w/index.php?'));
+    expect(refsOf(pack), ['1.1.1', '2.1.1']);
+    // The column goes on to the end.
+    expect(pack.resolve('43.391'), [0, 1]);
+  });
+
+  test('Ambrose, Jerome and Bede have their packs in our mirror', () async {
+    final collection = named('migne-fathers'), works = await worksOf(collection);
+    expect(works, hasLength(95));
+    expect(
+      {for (final w in works) w.author},
+      {'Ambrosius Mediolanensis', 'Hieronymus Stridonensis', 'Beda Venerabilis'},
+    );
+    final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('beda-de-templo')));
+    expect(
+      '${entry.made}',
+      matches(
+        r'^https://huggingface\.co/datasets/cstr/crispfolio-sources/resolve/[0-9a-f]{40}/packs/'
+        r'migne-fathers\.beda-de-templo\.folio\.gz$',
+      ),
+    );
   });
 
   test('sizes are for people', () {
@@ -193,7 +257,7 @@ void main() {
       expect(publicDomain, hasLength(15));
       expect(publicDomain.any((w) => w.id == 'public-domain.cusanus-opera-1514'), isTrue);
       final scta = await worksOf(named('scta'));
-      expect(scta, hasLength(213));
+      expect(scta, hasLength(210));
       expect(scta.any((w) => w.place == 'summahalensis'), isFalse);
       expect(named('scta').entry(scta.first).info().licence.id, 'CC-BY-NC-SA-4.0');
       expect(
@@ -221,9 +285,34 @@ void main() {
       'LicenseRef-Public-Domain',
     );
   });
+  test('the works of the Patrologia Graeca have authors and columns', () async {
+    final works = await worksOf(named('patrologia-graeca-works'));
+    expect(works, hasLength(1985));
+    Work work(String id) => works.firstWhere((w) => w.id == id);
+    final names = work('pg3.de-divinis-nominibus');
+    expect((names.author, names.title), ('Dionysius Areopagita', 'De divinis nominibus'));
+    expect(names.edition, 'PG 3, 585–998');
+    // Named by the volume only, and of another author in such a volume.
+    expect(work('pg26.vita-antonii').author, 'Athanasius Alexandrinus');
+    expect(work('pg47.palladii-dialogus').author, 'Palladius');
+    // By nobody known.
+    expect(work('pg92.chronicon-paschale').author, isNull);
+
+    Uri? fetched;
+    final entry = named('patrologia-graeca-works').entry(names);
+    expect(entry.info().licence.storeSafe, isTrue);
+    final made = await entry.build((address, {range}) async {
+      fetched = address;
+      return utf8.encode('# T\n\nMigne\n\n[col. 585] Ἀλλ´ ὅπως\n');
+    });
+    expect('$fetched', endsWith('/texts/PG003/works/de_divinis_nominibus.md'));
+    expect(Pack.open(made.pack.build()).passageText(0), 'Ἀλλ᾽ ὅπως');
+  });
   test('Vetera Novis collections mirror the licensed work sets', () async {
     final safe = await worksOf(named('vetera-novis'));
-    expect(safe, hasLength(241));
+    expect(safe, hasLength(238));
+    // There in English only, so that the Latin has headings and no text.
+    expect(safe.any((w) => w.id == 'vetera-novis.confessions'), isFalse);
     expect(safe.any((w) => w.id == 'vetera-novis.abdias'), isTrue);
     expect(named('vetera-novis').entry(safe.first).info().licence.storeSafe, isTrue);
     final sa = await worksOf(named('vetera-novis-sa'));
@@ -231,6 +320,37 @@ void main() {
     expect(sa.any((w) => w.id == 'vetera-novis-sa.plato-apology'), isTrue);
     expect(named('vetera-novis-sa').entry(sa.first).info().licence.id, 'CC-BY-SA-4.0');
     expect(named('vetera-novis-sa').entry(sa.first).info().licence.storeSafe, isFalse);
+
+    // Building a Vetera Novis work fetches from cstr/crispfolio-sources and
+    // imports TEI body text with footnotes and citations intact.
+    final brev = safe.firstWhere((w) => w.id == 'vetera-novis.bonaventure-breviloquium');
+    Uri? fetched;
+    const tei = '''
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="la">
+  <text><body>
+    <div type="prologus" n="1">
+      <head>Prologus</head>
+      <div type="edition" xml:lang="la">
+        <p>Flecto genua mea ad Patrem.<note place="foot" n="1">Ephes. 3, 14.</note></p>
+      </div>
+    </div>
+  </body></text>
+</TEI>''';
+    final built = await named('vetera-novis').entry(brev).build((uri, {range}) async {
+      fetched = uri;
+      return utf8.encode(tei);
+    });
+    expect(
+      '$fetched',
+      'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+          'ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/'
+          'authors/bonaventure/works/bonaventure-breviloquium/vetera-novis/la-tei.xml',
+    );
+    final pack = Pack.open(built.pack.build());
+    expect(pack.refs[0], 'prologus.1');
+    expect(pack.passageText(0).trim(), 'Flecto genua mea ad Patrem.');
+    expect(brev.credit, contains('veteranovis.org'));
+    expect(pack.annotations.where((a) => a.type == 'note'), hasLength(1));
   });
   test('Idealism Edition collection has 305 German TEI volumes', () async {
     final works = await worksOf(named('idealism-edition'));

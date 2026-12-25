@@ -5,8 +5,8 @@
 
 Reads tool/vetera_novis_works.json, downloads the original-language TEI export
 for each selected work from api.scholathomistica.com, writes
-author/work/source/variant paths from the snapshot, updates credits/checksums/sizes in the
-snapshot, and writes audit/vetera_novis_manifest.jsonl and audit/vetera_novis.md.
+vetera-novis/works/<slug>.tei.xml, updates credits/checksums/sizes in the
+snapshot, and writes vetera-novis/manifest.jsonl and vetera-novis/README.md.
 Existing files are reused when their snapshot sha256 still matches.
 """
 from __future__ import annotations
@@ -96,9 +96,9 @@ def fetch_work(work: dict, out_root: str) -> dict:
 
 
 def write_docs(snapshot: dict, out_root: str) -> None:
-    folder = os.path.join(out_root, "audit")
+    folder = os.path.join(out_root, "vetera-novis")
     os.makedirs(folder, exist_ok=True)
-    manifest_path = os.path.join(folder, "vetera_novis_manifest.jsonl")
+    manifest_path = os.path.join(folder, "manifest.jsonl")
     with open(manifest_path, "w", encoding="utf-8") as f:
         for w in snapshot["works"]:
             rec = {
@@ -139,7 +139,7 @@ the licences recorded per work.
 
 Snapshot date: {snapshot.get('checked', '')}.
 """
-    with open(os.path.join(folder, "vetera_novis.md"), "w", encoding="utf-8") as f:
+    with open(os.path.join(folder, "README.md"), "w", encoding="utf-8") as f:
         f.write(readme)
 
 

@@ -15,6 +15,8 @@ class _Row extends StatefulWidget {
     required this.active,
     required this.onWord,
     required this.onPassage,
+    this.citations = const [],
+    this.onCitation,
   });
 
   final Map<int, BuildContext> rows;
@@ -28,6 +30,8 @@ class _Row extends StatefulWidget {
   final bool active;
   final void Function(Pack pack, int token) onWord;
   final VoidCallback onPassage;
+  final List<ResolvedCitation> citations;
+  final void Function(ResolvedCitation citation)? onCitation;
 
   @override
   State<_Row> createState() => _RowState();
@@ -123,6 +127,8 @@ class _RowState extends State<_Row> {
           translation: beside != null && linked(pack, beside) ? beside : null,
           transliteration: shelf.showTransliteration,
           glosses: shelf.showGlosses,
+          points: shelf.showPoints,
+          caseEndings: shelf.showCaseEndings,
           marked: widget.marked,
           selected: _selected(pack),
           counterparts: _counterparts(pack),
@@ -145,6 +151,7 @@ class _RowState extends State<_Row> {
         ? widget.passage
         : pack.passageOf(part.from);
     final style = readingStyle(context, pack.info.language, size).copyWith(color: color);
+    final shelf = ShelfScope.of(context);
     return PassageText(
       pack: pack,
       from: part.from,
@@ -154,7 +161,12 @@ class _RowState extends State<_Row> {
       marked: marked,
       selected: _selected(pack),
       counterparts: _counterparts(pack),
+      points: shelf.showPoints,
+      caseEndings: shelf.showCaseEndings,
+      edition: shelf.showEdition && pack.layerNames.contains(editionLayer),
+      citations: identical(pack, widget.pack) ? widget.citations : const [],
       onWord: (token) => widget.onWord(pack, token),
+      onCitation: identical(pack, widget.pack) ? widget.onCitation : null,
     );
   }
 
@@ -188,15 +200,19 @@ class _RowState extends State<_Row> {
     );
   }
 
-  /// Why a machine translation may be wrong here.
-  static Widget? _doubt(BuildContext context, Pack beside, int passage) {
-    final why = beside.annotationsOf(passage).where((a) => a.type == Doubt.mark).firstOrNull;
+  /// Why a machine translation or diplomatic transcription may be wrong here.
+  static Widget? _doubt(BuildContext context, Pack pack, int passage) {
+    final why = pack.annotationsOf(passage).where((a) => a.type == Doubt.mark).firstOrNull;
     if (why == null) return null;
-    final reasons = [for (final d in Doubt.parse(why.data['why'] ?? '')) trMessage(d.reason)]
-        .join(', ');
+    final parts = <String>[
+      for (final d in Doubt.parse(why.data['why'] ?? '')) trMessage(d.reason),
+      if (why.data['reason'] case final reason? when reason.isNotEmpty) trMessage(reason),
+      if (double.tryParse(why.data['conf'] ?? '') case final conf?) '${(conf * 100).round()} %',
+    ];
+    if (parts.isEmpty) return null;
     final theme = Theme.of(context);
     return Text(
-      tr('Perhaps wrong: {0}', [reasons]),
+      tr('Perhaps wrong: {0}', [parts.join(', ')]),
       style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error),
     );
   }
@@ -210,7 +226,7 @@ class _RowState extends State<_Row> {
     final startsSection =
         parent != null && (widget.passage == 0 || _parent(pack.refs[widget.passage - 1]) != parent);
     final notes = pack.annotationsOf(widget.passage);
-    final marks = notes.any((a) => a.type != 'head' && a.type != 'milestone');
+    final marks = notes.any((a) => a.type != 'head' && a.type != 'milestone' && a.type != 'line');
     final shelf = ShelfScope.of(context);
     _arrange(shelf.bySentence);
     final columns = widget.view == ReadingView.columns;
@@ -364,6 +380,7 @@ class _RowState extends State<_Row> {
                                 [for (final s in l.other) _other(context, s, small)],
                               ),
                             ),
+                          ?_doubt(context, pack, widget.passage),
                         ],
                       ),
                     ),

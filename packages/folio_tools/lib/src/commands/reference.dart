@@ -221,18 +221,13 @@ Future<Json> _quote(Library library, Json a) async {
   };
 }
 
-Future<Json> _manuscripts(Library _, Json a) async {
-  final ref = normaliseRef(a['ref'] as String, 'bible'), address = manuscriptsAddress(ref);
-  if (address == null) {
-    throw UserError('Name one verse of the New Testament, such as "Mk 1,1"');
-  }
-  String? body;
+Future<String> _fetchMuenster(Uri address) async {
   // The server drops connections now and then.
-  for (var left = 4; body == null; left--) {
+  for (var left = 4; ; left--) {
     try {
       final response = await http.get(address).timeout(const Duration(seconds: 20));
       if (response.statusCode != 200) throw UserError('Münster answered ${response.statusCode}');
-      body = utf8.decode(response.bodyBytes, allowMalformed: true);
+      return utf8.decode(response.bodyBytes, allowMalformed: true);
     } on Exception catch (e) {
       if (e is UserError || left == 1) {
         throw e is UserError ? e : UserError('Münster cannot be reached: $e');
@@ -240,6 +235,42 @@ Future<Json> _manuscripts(Library _, Json a) async {
       await Future<void>.delayed(const Duration(seconds: 1));
     }
   }
+}
+
+Future<Json> _manuscripts(Library _, Json a) async {
+  final ref = normaliseRef(a['ref'] as String, 'bible');
+  final witness = (a['witness'] as String?)?.trim() ?? '';
+  if (witness.isNotEmpty) {
+    final address = manuscriptTranscriptAddress(witness, ref);
+    if (address == null) {
+      throw UserError(
+        'Name a manuscript such as "01", "03" or "P66", and a verse or chapter of the New Testament',
+      );
+    }
+    final body = await _fetchMuenster(address);
+    final verses = manuscriptTranscripts(body);
+    return {
+      'source': manuscriptCredit,
+      'ref': ref,
+      'witness': witness,
+      'verses': [
+        for (final v in verses)
+          {
+            'ref': v.ref,
+            'text': v.text,
+            if (v.corrections.isNotEmpty)
+              'corrections': [
+                for (final c in v.corrections) {'orig': c.orig, 'corr': c.corr, 'hand': ?c.hand},
+              ],
+          },
+      ],
+    };
+  }
+  final address = manuscriptsAddress(ref);
+  if (address == null) {
+    throw UserError('Name one verse of the New Testament, such as "Mk 1,1"');
+  }
+  final body = await _fetchMuenster(address);
   final most = a['witnesses'] as int;
   return {
     'source': manuscriptCredit,
@@ -264,17 +295,15 @@ Future<Json> _manuscripts(Library _, Json a) async {
   };
 }
 
+/// Builds the Wörterbuchnetz API URL with each path segment encoded individually.
+Uri woerterbuchAddress(String dictionary, String word) => Uri(
+  scheme: 'https',
+  host: 'api.woerterbuchnetz.de',
+  pathSegments: ['open-api', 'dictionaries', dictionary, 'lemmata', word],
+);
+
 Future<Json> _woerterbuch(Library _, Json a) async {
-  final address = Uri.https(
-    'api.woerterbuchnetz.de',
-    [
-      'open-api',
-      'dictionaries',
-      a['dictionary'] as String,
-      'lemmata',
-      a['word'] as String,
-    ].join('/'),
-  );
+  final address = woerterbuchAddress(a['dictionary'] as String, a['word'] as String);
   final http.Response response;
   try {
     response = await http.get(address).timeout(const Duration(seconds: 20));
@@ -297,10 +326,10 @@ Future<Json> _woerterbuch(Library _, Json a) async {
       if (entries is List<Object?>)
         for (final e in entries.whereType<Json>().take(100))
           {
-            'headword': _plain(e['lemma']),
+            'headword': decodeWoerterbuchText(e['lemma']),
             'dictionary': e['sigle'],
-            'grammar': ?_plain(e['gram']),
-            'place': ?_plain(e['bookref']),
+            'grammar': ?decodeWoerterbuchText(e['gram']),
+            'place': ?decodeWoerterbuchText(e['bookref']),
             'link': e['wbnetzlink'],
           },
     ],
@@ -309,13 +338,97 @@ Future<Json> _woerterbuch(Library _, Json a) async {
 
 /// Wörterbuchnetz leaves character references in its JSON and writes unknown
 /// parts of a page number as `[?]`.
-String? _plain(Object? value) {
+String? decodeWoerterbuchText(Object? value) {
   if (value is! String) return null;
-  final text = value
-      .replaceAllMapped(
-        RegExp(r'&#x([0-9a-fA-F]{1,6});'),
-        (m) => String.fromCharCode(int.parse(m[1]!, radix: 16)),
-      )
-      .trim();
+  final text = value.replaceAllMapped(RegExp(r'&#x([0-9a-fA-F]{1,6});'), (m) {
+    final code = int.parse(m[1]!, radix: 16);
+    if (code > 0x10FFFF || (code >= 0xD800 && code <= 0xDFFF)) return m[0]!;
+    return String.fromCharCode(code);
+  }).trim();
   return text.isEmpty || text.contains('[?]') ? null : text;
+}
+
+Future<Json> _citations(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String);
+  final ref = a['ref'] as String?;
+  final passages = ref == null ? null : _find(pack, ref);
+  final direction = a['direction'] as String;
+  if (!const {'both', 'out', 'in'}.contains(direction)) {
+    throw UserError('Unknown direction "$direction": use both, out or in');
+  }
+  final limit = a['limit'] as int;
+  final ids = switch (a['with']) {
+    final String list => [for (final id in list.split(',')) id.trim()],
+    _ => [
+      for (final p in library.packs)
+        if (p.id != pack.info.id && p.references != 'lexicon' && p.references != 'forms') p.id,
+    ],
+  };
+  final infos = {for (final p in library.packs) p.id: p};
+  final wanted = passages?.toSet();
+  final cited = <Pack>[], incoming = <CitationEdge>[], backwards = canBeCited(pack.info);
+  for (final id in ids) {
+    if (id.isEmpty || id == pack.info.id) continue;
+    // Most texts of a library cannot be cited and need not be read; one that is unknown is an error.
+    final info = infos[id];
+    final target = direction != 'in' && (info == null || canBeCited(info));
+    final source = direction != 'out' && (info == null || backwards && info.references != 'bible');
+    if (!target && !source) continue;
+    final other = await openOnce(library, id);
+    if (target) cited.add(other);
+    if (!source) continue;
+    for (final r in resolveCitations(other, [pack]).resolved) {
+      if (wanted == null || r.targetPassages.any(wanted.contains)) {
+        incoming.add(CitationEdge.of(r, other.info));
+      }
+    }
+  }
+
+  final outResult = resolveCitations(
+    pack,
+    cited,
+    passages: direction == 'in' ? const [] : passages,
+  );
+  final outgoingEdges = [for (final r in outResult.resolved) CitationEdge.of(r, pack.info)];
+
+  Map<String, int> countBy(Iterable<String> keys) {
+    final counts = <String, int>{};
+    for (final k in keys) {
+      counts[k] = (counts[k] ?? 0) + 1;
+    }
+    return counts;
+  }
+
+  return {
+    'source': _source(pack.info),
+    if (direction != 'in') ...{
+      'outgoing_total': outgoingEdges.length,
+      'cited_works': countBy(outgoingEdges.map((e) => e.toPack)),
+      'outgoing': [
+        for (final e in outgoingEdges.take(limit))
+          {
+            'from_ref': e.fromRef,
+            'display': e.display,
+            'to': e.toPack,
+            'to_ref': e.toRef,
+            'kind': e.kind.name,
+          },
+      ],
+      'unresolved': outResult.unresolved.length,
+    },
+    if (direction != 'out') ...{
+      'incoming_total': incoming.length,
+      'cited_by': countBy(incoming.map((e) => e.fromPack)),
+      'incoming': [
+        for (final e in incoming.take(limit))
+          {
+            'from': e.fromPack,
+            'from_ref': e.fromRef,
+            'display': e.display,
+            'to_ref': e.toRef,
+            'kind': e.kind.name,
+          },
+      ],
+    },
+  };
 }

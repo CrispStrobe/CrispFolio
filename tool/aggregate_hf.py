@@ -163,7 +163,8 @@ def epub_to_text(path: str, header: str) -> str:
             parser.feed(z.read(name).decode("utf-8", "replace"))
             text = "".join(parser.parts)
             lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in text.splitlines()]
-            text = "\n".join(x for x in lines if x).strip()
+            # A blank line between paragraphs: only there does the app divide a text.
+            text = "\n\n".join(x for x in lines if x).strip()
             if text:
                 chunks.append(text)
         return "\n\n".join(chunks).rstrip() + "\n"
@@ -323,8 +324,11 @@ def build(registry_path: str, output: str, cache: str, repo_id: str | None,
     with open(os.path.join(audit_dir, "clearance.json"), "w", encoding="utf-8") as f:
         json.dump(registry, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    # Root manifest.jsonl, README.md and catalog/ are written by
-    # tool/build_hf_catalog.py, which combines all mirrored collections.
+    with open(os.path.join(output, "manifest.jsonl"), "w", encoding="utf-8") as f:
+        for rec in manifest:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    with open(os.path.join(output, "README.md"), "w", encoding="utf-8") as f:
+        f.write(make_readme(registry, manifest, repo_id))
     if update_hashes:
         with open(registry_path, "w", encoding="utf-8") as f:
             json.dump(registry, f, ensure_ascii=False, indent=2)

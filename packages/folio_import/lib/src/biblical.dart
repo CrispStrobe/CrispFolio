@@ -34,6 +34,7 @@ ImportResult importMacula(Iterable<String> lines, PackInfo info) {
   }..removeWhere((_, i) => i < 0 || id < 0);
   final numbers = <String, int>{};
   final named = {for (final name in naming.keys) name: <String>[]};
+  final shared = SharedStrings();
   String? current;
   while (rows.moveNext()) {
     if (rows.current.isEmpty) continue;
@@ -50,8 +51,8 @@ ImportResult importMacula(Iterable<String> lines, PackInfo info) {
     }
     final verse = cells[ref].split('!').first.replaceAll(RegExp('[ :]'), '.');
     if (verse != current) result.pack.passage(current = verse);
-    if (id >= 0) numbers[cells[id]] = result.pack.tokenCount;
-    naming.forEach((name, i) => named[name]!.add(cells[i]));
+    if (naming.isNotEmpty) numbers[SharedStrings.apart(cells[id])] = result.pack.tokenCount;
+    naming.forEach((name, i) => named[name]!.add(shared[cells[i]]));
     result.pack.token(
       cells[text],
       // The tables give punctuation without the space behind it.

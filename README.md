@@ -26,7 +26,7 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 
 ./folio get                        # what can be downloaded, with licences
 ./folio get sblgnt lsj wlc bdb     # texts and dictionaries
-./folio works galen usu            # one of 11,000 works in the collections
+./folio works galen usu            # one of 14,000 works in the collections
 ./folio get tlg0059.tlg027.perseus-grc2
 ./folio read sblgnt Joh 1,1-5
 ./folio help                       # all commands
@@ -34,9 +34,11 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 ```
 
 `folio get` fetches single texts, dictionaries and models. `folio works` looks through the
-collections: Perseus, First1KGreek, GLAUx, Diorisis, the Latin and Greek church fathers, the
-fragments of the Greek historians, papyri, inscriptions, LacusCurtius, The Latin Library, Syriac,
-Coptic, the Mishnah and both Talmuds. In the app: "Find a work in the collections".
+collections: Perseus, First1KGreek, GLAUx, Diorisis, the Latin and Greek church fathers (Ambrose,
+Jerome, Augustine and Bede by book, chapter and paragraph, 1,985 Greek works by the columns of
+Migne), the fragments of the Greek historians, papyri, inscriptions, LacusCurtius, The Latin
+Library, Syriac, Coptic, the Mishnah and both Talmuds. In the app: "Find a work in the
+collections".
 
 For most Greek works, GLAUx knows the dictionary form, form and syntax of each word. They can
 be taken over into the text of Perseus, which has the better print:
@@ -53,7 +55,8 @@ and dictionaries of meanings, people, places, animals, plants and things. `folio
 lists what fits a text.
 
 The app speaks English and German, as the device does or as chosen in the settings. It needs
-Flutter 3.50 or later: `cd app && flutter run`.
+Flutter 3.50 or later: `cd app && flutter run`. On Linux the package `libsecret-1-dev` must be
+installed, since keys for services are kept in the keyring.
 
 ## Search and compare
 
@@ -156,16 +159,18 @@ Your own translation of a single book of the Bible learns from another Bible in 
 if one is installed. Best is one with Strong's numbers, such as `kjv` or `luther`, or `bsb`.
 
 For Greek and Latin, a language model finds far more of the right words. It takes about a
-minute for 10,000 words, and helps with shorter texts without being asked:
+minute for 10,000 words, or some ten seconds with the native library, and helps with shorter
+texts without being asked:
 
 ```sh
-./folio get links                  # for English and Latin translations (PhilBerta, 543 MB)
-./folio get links-ugarit           # for many other languages (Ugarit, 1.1 GB)
+./folio get links                  # for English and Latin translations (PhilBerta, 116 MB)
+./folio get links-ugarit           # for many other languages (Ugarit, 272 MB)
 ./folio align tlg0059.tlg003.perseus-grc2 tlg0059.tlg003.perseus-eng2 --model=links  # Plato's Crito
 ```
 
-In the app, "Link the words better" stands beside a translation. Models are kept at a quarter
-of their size.
+The app links the words of a translation by itself as soon as it stands beside a text, unless
+both are very long, and with such a model if it is there. "Link words automatically" in the
+options turns that off. "Link the words better" offers the model.
 
 ## Export
 
@@ -225,8 +230,26 @@ the installed texts that have them:
 ./folio get wlc && ./folio marks 'בראשית ברא אלהים'       # בְּרֵאשִׁית בָּרָא אֱלֹהִים
 ./folio get sblgnt && ./folio marks 'εν αρχη ην ο λογος'  # ἐν ἀρχῇ ἦν ὁ λόγος
 ./folio marks --text=<text> --ref=1                       # a passage of a text
+./folio add-marks <text>                                  # the whole text, stored beside it
+./folio read <text> 1 --marks=yes                         # and shown; also with interlinear, export
 ./folio marks --accents=yes 'בראשית ברא אלהים את השמים'   # with the accents of the Codex
+./folio marks --case-endings=no 'ذهب الرجل إلى السوق'  # Arabic without the vowels at the ends of words
+./folio export <text> --marks=yes --out=marked.docx       # into a file, after add-marks
 ```
+
+A model marks words that the texts do not know for sure. The native library of CrispEmbed makes it
+faster (see [below](#faster-with-native-libraries)):
+
+```sh
+./folio get marks-arabic         # Ichkil, for Arabic
+./folio get marks-hebrew         # Nakdimon, for modern Hebrew
+./folio get marks-older-hebrew   # our own, for the Bible and the Mishnah
+./folio get marks-greek          # our own, for Ancient Greek
+```
+
+If both models for Hebrew are installed, that for older Hebrew is used. For a modern text, add
+`--model=marks-hebrew`. `./folio get mishnah` installs a pointed Mishnah, which helps with all
+rabbinic Hebrew.
 
 The letters and the marks that are there stay as they are. A known quotation takes the marks of
 the edition, and the answer names the place. Doubtful words are listed with their
@@ -247,8 +270,8 @@ others or see your keys.
 `$CRISPASR_LIBRARY` and `$CRISPEMBED_LIBRARY` may name the libraries of
 [CrispASR](https://github.com/CrispStrobe/CrispASR) and
 [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed). They are needed only for MADLAD, and
-speed up the search by meaning. `native/build.sh linux`, `macos` or `android` builds them into
-the app, before `flutter build`. In browsers a small WebAssembly module does the arithmetic.
+speed up the search by meaning and the models that add marks. `native/build.sh linux`, `macos` or
+`android` builds them into the app, before `flutter build`. In browsers a small WebAssembly module does the arithmetic.
 
 ## Packages
 
@@ -256,7 +279,7 @@ the app, before `flutter build`. In browsers a small WebAssembly module does the
 |---|---|
 | `folio_core` | Packs, references, folding, search, quotation check, linking of translations, parallels, statistics. No dependencies, no `dart:io`. |
 | `folio_import` | Importers, the catalogue of sources, and the index of the collections. |
-| `folio_translate` | Engines for translation, for the search by meaning and for the analysis of Hebrew. |
+| `folio_translate` | Engines for translation, for the search by meaning, for the analysis of Hebrew and for adding marks. |
 | `folio_analysis` | Lemmas, word classes, forms and syntax with spaCy pipelines, transformers included. |
 | `folio_tools` | One registry of commands for the command line, MCP and the app; services, corpora, export. |
 | `app` | The Flutter app. Outside the pub workspace, so that the packages need no Flutter. |

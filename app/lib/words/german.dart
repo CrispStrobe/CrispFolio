@@ -99,6 +99,26 @@ const german = {
   'Finding the names in {0}': 'Namen werden gesucht: {0}',
   '{0}: the names are marked now': '{0}: die Namen sind jetzt bezeichnet',
   'The names in this text are marked': 'Die Namen in diesem Text sind bezeichnet',
+  'Points and accents were added to this text by a program':
+      'Ein Programm hat diesem Text Vokalzeichen oder Akzente hinzugefügt',
+  'Add the vowel points that this text leaves out':
+      'Die Vokalzeichen ergänzen, die dieser Text weglässt',
+  'Add the vowel signs that this text leaves out':
+      'Die Vokalzeichen ergänzen, die dieser Text weglässt',
+  'Add the accents and breathings that this text leaves out':
+      'Die Akzente und Spiritus ergänzen, die dieser Text weglässt',
+  'Adding points and accents to {0}': 'Vokalzeichen und Akzente werden ergänzt: {0}',
+  '{0} is shown with points and accents now. Doubtful words are grey.':
+      '{0} wird jetzt mit Vokalzeichen und Akzenten gezeigt. Zweifelhafte Wörter sind grau.',
+  'Added points and accents': 'Ergänzte Vokalzeichen und Akzente',
+  'Case endings': 'Kasusendungen',
+  'Points and accents as in {0}, {1}': 'Vokalzeichen und Akzente wie in {0}, {1}',
+  'This word was never seen with points or accents':
+      'Dieses Wort kam nirgends mit Vokalzeichen oder Akzenten vor',
+  'Points and accents added by a program, doubtful ({0})':
+      'Vokalzeichen und Akzente von einem Programm ergänzt, zweifelhaft ({0})',
+  'Points and accents added by a program ({0})':
+      'Vokalzeichen und Akzente von einem Programm ergänzt ({0})',
   'Every word has its meaning at its place': 'Jedes Wort hat seine Bedeutung an der Stelle',
   'What each word means at its place, with its semantic domain. {0}':
       'Was jedes Wort an seiner Stelle bedeutet, mit seinem Wortfeld. {0}',
@@ -188,6 +208,14 @@ const german = {
   'Mark this place': 'Diese Stelle merken',
   'Remove the note on {0}?': 'Notiz zu {0} entfernen?',
   'Note on {0}': 'Notiz zu {0}',
+  'Save backup': 'Sicherung speichern',
+  'Restore backup': 'Sicherung einspielen',
+  'Save as Markdown': 'Als Markdown speichern',
+  'Backup and restore': 'Sicherung und Wiederherstellung',
+  'Save or restore bookmarks, notes and reading places':
+      'Lesezeichen, Notizen und Lesestellen sichern oder wiederherstellen',
+  'Restored {0} bookmarks and {1} reading places': '{0} Lesezeichen und {1} Lesestellen übernommen',
+  'Nothing new in this backup': 'Nichts Neues in dieser Sicherung',
   'Your note': 'Ihre Notiz',
   'Note': 'Anmerkung',
 
@@ -198,11 +226,13 @@ const german = {
   'Compare with': 'Vergleichen mit',
   'The model for all languages': 'Das Modell für alle Sprachen',
   'Texts to search': 'Zu durchsuchende Texte',
+  'For other texts and words of your own': 'Für andere Texte und eigene Worte',
   'No texts installed yet. Download some under Texts.':
       'Noch keine Texte installiert. Unter „Texte“ lassen sich welche herunterladen.',
   'Ready': 'Bereit',
   'Starting': 'Beginnt',
   'Not prepared yet': 'Noch nicht vorbereitet',
+  'Can be downloaded, {0} MB': 'Kann heruntergeladen werden, {0} MB',
   '{0} of {1} parts ready': '{0} von {1} Teilen bereit',
   'Preparing {0}': '{0} wird vorbereitet',
   'Pause': 'Anhalten',
@@ -343,6 +373,11 @@ const german = {
   'Transliteration': 'Umschrift',
   'Glosses': 'Glossen',
   'Link the words': 'Wörter verknüpfen',
+  'Link words automatically': 'Wörter automatisch verknüpfen',
+  'The app finds out which words belong together as soon as a translation stands '
+          'beside a text, unless both are very long':
+      'Die App findet heraus, welche Wörter zusammengehören, sobald eine Übersetzung neben einem '
+      'Text steht, außer wenn beide sehr lang sind',
   'Link the words better': 'Wörter besser verknüpfen',
   'Link': 'Verknüpfen',
   'A language model compares each sentence with its translation and finds far more of the '
@@ -386,6 +421,21 @@ const german = {
   'Ask Münster for the readings of the manuscripts':
       'In Münster nach den Lesarten der Handschriften fragen',
   'Münster has no readings for this verse yet': 'Münster hat zu diesem Vers noch keine Lesarten',
+  'Transcription of a manuscript': 'Abschrift einer Handschrift',
+  'Manuscript {0}': 'Handschrift {0}',
+  'Münster has no transcription of {0} for this verse':
+      'Münster hat zu diesem Vers noch keine Abschrift von {0}',
+  'Correction: {0}': 'Berichtigung: {0}',
+  'Folio scan': 'Folio-Scan',
+  'Previous folio': 'Voriges Folio',
+  'Next folio': 'Nächstes Folio',
+  'Folio {0}': 'Folio {0}',
+  'Lines': 'Zeilen',
+  'Doubts ({0})': 'Unsicher ({0})',
+  'Choose scan image': 'Scan-Bild wählen',
+  'Scan image: {0}': 'Scan-Bild: {0}',
+  'Select a line on the folio to jump to it':
+      'Wählen Sie eine Zeile auf dem Folio, um dorthin zu springen',
   'At the beginning': 'Am Anfang',
   'After "{0}"': 'Nach „{0}“',
   'not preserved': 'nicht erhalten',
@@ -410,6 +460,35 @@ const german = {
   'Similar passages': 'Ähnliche Stellen',
   'No other place in your texts of this language shares its uncommon words.':
       'Keine andere Stelle in Ihren Texten dieser Sprache hat dieselben seltenen Wörter.',
+  'Citations': 'Verweise',
+  'Cites': 'Zitiert',
+  'Cited by': 'Zitiert von',
+  'Scripture': 'Bibel',
+  'Classical': 'Antike',
+  'Scholastic': 'Scholastik',
+  'All': 'Alle',
+  'Show in this text': 'In diesem Text zeigen',
+  'No citations found between this text and the other texts in your library.': 'Zwischen diesem Text und den anderen Texten in Ihrer Bibliothek wurden keine Verweise gefunden.',
+  'Edition text': 'Editionstext',
+  'Diplomatic text: {0}': 'Diplomatischer Text: {0}',
+  'Edition text: {0}': 'Editionstext: {0}',
+  'Diplomatic → Edition': 'Diplomatisch → Edition',
+  'Collate': 'Kollationieren',
+  'These texts do not seem to be the same work.':
+      'Diese Texte scheinen nicht dasselbe Werk zu sein.',
+  'No other witness available to collate.': 'Kein weiterer Textzeuge zum Kollationieren vorhanden.',
+  'Witness': 'Textzeuge',
+  '{0} % agreement · {1} differences': '{0} % Übereinstimmung · {1} Abweichungen',
+  'Spelling variants': 'Schreibvarianten',
+  'Quotation marks and brackets': 'Anführungszeichen und Klammern',
+  'Omission': 'Auslassung',
+  'Insertion': 'Zusatz',
+  'Substitution': 'Ersetzung',
+  'Spelling': 'Schreibung',
+  'Punctuation': 'Zeichensetzung',
+  'No differences found between these two texts.':
+      'Zwischen diesen beiden Texten wurden keine Abweichungen gefunden.',
+  'Open witness': 'Textzeugen öffnen',
 
   // A word
   'Hide the sentence': 'Satz ausblenden',
@@ -508,6 +587,8 @@ const german = {
   'Address': 'Adresse',
   'Such as https://example.org/v1': 'Etwa https://example.org/v1',
   'Key': 'Schlüssel',
+  'Kept in the secure key store of this device':
+      'Wird im geschützten Schlüsselspeicher dieses Geräts abgelegt',
   'Kept on this device, readable for others who use it':
       'Bleibt auf diesem Gerät, lesbar für andere, die es benutzen',
   'Model': 'Modell',

@@ -7,7 +7,8 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # On main, a run is finished even if the next push has come: else nothing is checked on busy days.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # The app needs Flutter 3.50 or later (Dart 3.14). 3.50.4 is the oldest
@@ -66,6 +67,8 @@ jobs:
       - name: Licences
         working-directory: .
         run: dart tool/licence_check.dart --app
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed lib test
       - name: Analyse
         run: flutter analyze
       - name: Test

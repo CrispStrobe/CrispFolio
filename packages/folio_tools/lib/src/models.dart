@@ -8,9 +8,12 @@ import 'package:folio_translate/folio_translate.dart';
 import 'package:http/http.dart' as http;
 
 import 'analysis.dart';
+import 'cancel.dart';
 import 'library.dart';
+import 'persistently.dart';
 import 'link_models.dart';
 import 'machine.dart';
+import 'marks.dart';
 import 'opus.dart';
 
 /// A model that can be downloaded and works on this device.
@@ -173,6 +176,7 @@ class AnalysisModel extends LocalModel {
     script: script,
     parts: parts,
     names: true,
+    sha256: this.sha256,
   );
 
   /// How many workers may analyse at the same time, out of [most]. Each holds
@@ -193,21 +197,37 @@ class WordLinkModel extends LocalModel {
     required super.licence,
     required super.credit,
     required super.address,
-    super.weights,
-    super.pieces,
     super.sha256,
-  }) : super(convert: true);
+  });
 
   /// The languages of the texts and of their translations.
   final Set<String> from, to;
-
-  /// These models tell most in the middle, as awesome-align found for BERT.
-  static const layers = 8;
 
   bool fits(PackInfo text, PackInfo translation) {
     final a = text.language.split('-').first, b = translation.language.split('-').first;
     return a != b && from.contains(a) && to.contains(b);
   }
+}
+
+/// A model that adds the marks that are often left out.
+class MarkModel extends LocalModel {
+  const MarkModel({
+    required super.id,
+    required super.title,
+    required super.megabytes,
+    required this.language,
+    required super.licence,
+    required super.credit,
+    required super.address,
+    this.surer = false,
+    super.sha256,
+  });
+
+  final String language;
+
+  /// Whether it decides a doubtful word only where it is surer than the texts.
+  /// What is better depends on the model: measure it with tool/marks.dart.
+  final bool surer;
 }
 
 /// Models for the search by meaning, the best first.
@@ -219,8 +239,9 @@ const meaningModels = [
     licence: 'MIT',
     credit: 'multilingual-e5-base by Microsoft, MIT, converted by cstr',
     address:
-        'https://huggingface.co/cstr/multilingual-e5-base-GGUF/resolve/main/'
-        'multilingual-e5-base-q8_0.gguf',
+        'https://huggingface.co/cstr/multilingual-e5-base-GGUF/resolve/'
+        'da4250447f282af221d862c22984cfdcab15c637/multilingual-e5-base-q8_0.gguf',
+    sha256: '30d86626b15209ccabd0ff286153b32cfa3e7509e787a8e7d85d031275722abf',
   ),
   MeaningSearchModel(
     id: 'meaning',
@@ -229,8 +250,9 @@ const meaningModels = [
     licence: 'MIT',
     credit: 'multilingual-e5-small by Microsoft, MIT, converted by cstr',
     address:
-        'https://huggingface.co/cstr/multilingual-e5-small-GGUF/resolve/main/'
-        'multilingual-e5-small-q8_0.gguf',
+        'https://huggingface.co/cstr/multilingual-e5-small-GGUF/resolve/'
+        '178420da727e544c2689e89b6648b205ad176eda/multilingual-e5-small-q8_0.gguf',
+    sha256: '0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8',
   ),
   MeaningSearchModel(
     id: 'meaning-hebrew',
@@ -238,7 +260,9 @@ const meaningModels = [
     megabytes: 504,
     licence: 'Apache-2.0',
     credit: 'MiqraBERT by David M. Smiley, Apache 2.0, based on AlephBERT',
-    address: 'https://huggingface.co/davidmsmiley/MiqraBERT/resolve/main',
+    address:
+        'https://huggingface.co/davidmsmiley/MiqraBERT/resolve/'
+        '1ab168a2306a28652bd86afa47f77a04c51781f8',
     convert: true,
     languages: {'hbo', 'he', 'arc'},
     prompt: '',
@@ -251,6 +275,7 @@ const List<LocalModel> allModels = [
   ...analysisModels,
   ...nameModels,
   ...linkModels,
+  ...markModels,
 ];
 
 /// Models for translation, the better ones for a pair of languages first.
@@ -339,6 +364,10 @@ abstract interface class ResumableWorkshop implements ModelWorkshop {
   /// Bytes already written to the partial file.
   int get resumeOffset;
 
+  /// What the server said of the file that the partial data is from, or null if
+  /// that is not known.
+  FileMark? source;
+
   /// Discards any partial data and starts writing from byte 0 again.
   Future<void> reset();
 
@@ -355,45 +384,24 @@ Future<void> downloadModel(
   void Function(double done)? onProgress,
   Duration timeout = const Duration(minutes: 2),
   Duration pause = const Duration(seconds: 1),
+  CancellationToken? cancel,
 }) async {
-  Future<http.StreamedResponse> openResponse(String address, {int offset = 0}) async {
-    for (var turn = 1; ; turn++) {
-      final request = http.Request('GET', Uri.parse(address));
-      if (offset > 0) request.headers['Range'] = 'bytes=$offset-';
-      final http.StreamedResponse response;
-      try {
-        response = await client.send(request).timeout(timeout);
-      } on http.ClientException {
-        if (turn == 4) rethrow;
-        await Future<void>.delayed(pause * (1 << (turn - 1)));
-        continue;
-      } on TimeoutException {
-        if (turn == 4) rethrow;
-        await Future<void>.delayed(pause * (1 << (turn - 1)));
-        continue;
-      }
-      final status = response.statusCode;
-      if (status == 200 || status == 206 && offset > 0 || status == 416 && offset > 0) {
-        return response;
-      }
-      await response.stream.drain<void>();
-      if (!const {429, 500, 502, 503, 504}.contains(status) || turn == 4) {
-        throw UserError('$address answered $status');
-      }
-      final wait = int.tryParse(response.headers['retry-after'] ?? '') ?? 0;
-      final backoff = pause.inMilliseconds == 0
-          ? Duration.zero
-          : Duration(seconds: wait.clamp(1 << (turn - 1), 60));
-      await Future<void>.delayed(backoff);
-    }
-  }
-
-  Future<Stream<List<int>>> open(String address) async =>
-      (await openResponse(address)).stream.timeout(timeout);
+  cancel?.throwIfCancelled();
+  Future<Stream<List<int>>> open(String address) => persistently(pause, () async {
+    final request = http.Request('GET', Uri.parse(address));
+    final stream = (await answerTo(
+      client,
+      request,
+      timeout,
+      cancel: cancel,
+    )).stream.timeout(timeout);
+    return cancel?.bind(stream) ?? stream;
+  }, cancel: cancel);
 
   var arrived = 0;
   const share = 0.85;
   Stream<List<int>> counted(Stream<List<int>> data, double share) => data.map((part) {
+    cancel?.throwIfCancelled();
     arrived += part.length;
     onProgress?.call((arrived / (model.megabytes * 1e6)).clamp(0, 1) * share);
     return part;
@@ -402,33 +410,20 @@ Future<void> downloadModel(
   try {
     if (!model.convert) {
       if (model.parts == 1 && workshop is ResumableWorkshop) {
-        for (var turn = 1; ; turn++) {
-          final offset = workshop.resumeOffset;
-          arrived = offset;
-          try {
-            var response = await openResponse(model.address, offset: offset);
-            if (response.statusCode == 416) {
-              await response.stream.drain<void>();
-              await workshop.reset();
-              arrived = 0;
-              response = await openResponse(model.address);
-            } else if (offset > 0 && response.statusCode == 200) {
-              // Server ignored Range and sent the full file.
-              await workshop.reset();
-              arrived = 0;
-            }
-            await for (final part in counted(response.stream.timeout(timeout), 1)) {
-              await workshop.write(Uint8List.fromList(part));
-            }
-            break;
-          } on http.ClientException {
-            if (turn == 4) rethrow;
-            await Future<void>.delayed(pause * (1 << (turn - 1)));
-          } on TimeoutException {
-            if (turn == 4) rethrow;
-            await Future<void>.delayed(pause * (1 << (turn - 1)));
-          }
-        }
+        var most = workshop.resumeOffset;
+        await persistently(
+          pause,
+          () => _goOn(model, client, workshop, timeout, (data) => counted(data, 1), (n) {
+            arrived = n;
+          }, cancel: cancel),
+          furtherOn: () {
+            final further = workshop.resumeOffset > most;
+            if (further) most = workshop.resumeOffset;
+            return further;
+          },
+          cancel: cancel,
+        );
+        cancel?.throwIfCancelled();
         if (model.sha256 case final expected?) {
           final actual = await workshop.digestSha256();
           if (actual != expected.toLowerCase()) {
@@ -441,13 +436,16 @@ Future<void> downloadModel(
       final digest = _DigestSink();
       final hasher = model.sha256 == null ? null : sha256.startChunkedConversion(digest);
       for (var i = 1; i <= model.parts; i++) {
+        cancel?.throwIfCancelled();
         final address = model.parts == 1 ? model.address : '${model.address}.$i';
         await for (final part in counted(await open(address), 1)) {
+          cancel?.throwIfCancelled();
           final chunk = Uint8List.fromList(part);
           hasher?.add(chunk);
           await workshop.write(chunk);
         }
       }
+      cancel?.throwIfCancelled();
       if (hasher != null) {
         hasher.close();
         if (digest.value.toString() != model.sha256!.toLowerCase()) {
@@ -458,7 +456,10 @@ Future<void> downloadModel(
     }
     Future<Uint8List> file(String name) async {
       final out = BytesBuilder(copy: false);
-      await (await open('${model.address}/$name')).forEach(out.add);
+      await for (final chunk in await open('${model.address}/$name')) {
+        cancel?.throwIfCancelled();
+        out.add(chunk);
+      }
       return out.takeBytes();
     }
 
@@ -470,9 +471,11 @@ Future<void> downloadModel(
         tokenizer: pieces == null ? utf8.decode(await file('tokenizer.json')) : null,
         pieces: pieces == null ? null : await file(pieces),
         weights: counted(await open('${model.address}/${model.weights}'), 1),
-        layers: model is WordLinkModel ? WordLinkModel.layers : null,
         script: model.script,
-        write: workshop.write,
+        write: (part) async {
+          cancel?.throwIfCancelled();
+          await workshop.write(part);
+        },
       );
     }
     await convertMarian(
@@ -483,15 +486,95 @@ Future<void> downloadModel(
       sourcePieces: await file('source.spm'),
       targetPieces: await file('target.spm'),
       weights: await workshop.keep(counted(await open('${model.address}/${model.weights}'), share)),
-      write: workshop.write,
-      onProgress: (done) => onProgress?.call(share + done * (1 - share)),
+      write: (part) async {
+        cancel?.throwIfCancelled();
+        await workshop.write(part);
+      },
+      onProgress: (done) {
+        cancel?.throwIfCancelled();
+        onProgress?.call(share + done * (1 - share));
+      },
     );
+  } on CancelledException {
+    rethrow;
   } on http.ClientException catch (e) {
+    if (cancel?.isCancelled ?? false) throw const CancelledException();
     throw UserError('Download failed: ${e.message}');
   } on TimeoutException {
+    if (cancel?.isCancelled ?? false) throw const CancelledException();
     throw UserError('Download timed out');
   }
 }
+
+/// Loads the file of [model] from where [workshop] has got to. [from] hears
+/// where that is.
+Future<void> _goOn(
+  LocalModel model,
+  http.Client client,
+  ResumableWorkshop workshop,
+  Duration timeout,
+  Stream<List<int>> Function(Stream<List<int>>) counted,
+  void Function(int offset) from, {
+  CancellationToken? cancel,
+}) async {
+  cancel?.throwIfCancelled();
+  // With a digest it comes out in the end if the beginning is of another file.
+  if (workshop.resumeOffset > 0 && workshop.source == null && model.sha256 == null) {
+    await workshop.reset();
+  }
+  final offset = workshop.resumeOffset, address = Uri.parse(model.address);
+  from(offset);
+  final request = http.Request('GET', address);
+  if (offset > 0) request.headers['Range'] = 'bytes=$offset-';
+  var response = await answerTo(
+    client,
+    request,
+    timeout,
+    good: {
+      200,
+      if (offset > 0) ...{206, 416},
+    },
+    cancel: cancel,
+  );
+  if (offset > 0 && !_continues(response, offset, workshop.source)) {
+    await workshop.reset();
+    from(0);
+    // A server that ignores the range sends the whole file.
+    if (response.statusCode != 200) {
+      await (cancel?.bind(response.stream.timeout(timeout)) ?? response.stream.timeout(timeout))
+          .drain<void>();
+      response = await answerTo(client, http.Request('GET', address), timeout, cancel: cancel);
+    }
+  }
+  if (workshop.resumeOffset == 0) workshop.source = _markOf(response);
+  final stream = cancel?.bind(response.stream.timeout(timeout)) ?? response.stream.timeout(timeout);
+  await for (final part in counted(stream)) {
+    cancel?.throwIfCancelled();
+    await workshop.write(Uint8List.fromList(part));
+  }
+}
+
+/// Whether [response] is the rest of the file [source] from [offset] on.
+bool _continues(http.StreamedResponse response, int offset, FileMark? source) {
+  if (response.statusCode != 206) return false;
+  final range = response.headers['content-range'];
+  if (range != null && !range.startsWith('bytes $offset-')) return false;
+  final now = _markOf(response);
+  bool same(Object? a, Object? b) => a == null || b == null || a == b;
+  return source == null || same(source.etag, now.etag) && same(source.size, now.size);
+}
+
+/// What tells a file on a server from a later one at the same address.
+typedef FileMark = ({String? etag, int? size});
+
+FileMark _markOf(http.StreamedResponse response) => (
+  etag: response.headers['etag'],
+  size: int.tryParse(
+    response.statusCode == 206
+        ? response.headers['content-range']?.split('/').last ?? ''
+        : response.headers['content-length'] ?? '',
+  ),
+);
 
 class _DigestSink implements Sink<Digest> {
   late Digest value;

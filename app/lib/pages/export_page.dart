@@ -35,6 +35,8 @@ class _ExportPageState extends State<ExportPage> {
     _ => ExportLayout.columns,
   };
   late bool _sentences = _shelf.bySentence;
+  late bool _points = _shelf.showPoints;
+  late bool _caseEndings = _shelf.showCaseEndings;
   String? _error;
   bool _working = false;
   final _button = GlobalKey();
@@ -82,7 +84,15 @@ class _ExportPageState extends State<ExportPage> {
       final into = _keepsLayout ? exportInto(_original!.$2, pack, beside.single) : null;
       final bytes =
           into?.file ??
-          exportText(pack, _format, beside: beside, layout: _layout, sentences: _sentences);
+          exportText(
+            pack,
+            _format,
+            beside: beside,
+            layout: _layout,
+            sentences: _sentences,
+            marks: _points && hasAddedMarks(pack.info),
+            caseEndings: _caseEndings,
+          );
       final left = into == null ? 0 : into.missing.length + into.changed.length;
       if (!mounted) return;
       final box = _button.currentContext?.findRenderObject() as RenderBox?;
@@ -182,6 +192,20 @@ class _ExportPageState extends State<ExportPage> {
           value: _sentences,
           title: Text(tr('Sentence by sentence')),
           onChanged: (v) => setState(() => _sentences = v),
+        ),
+      if (hasAddedMarks(widget.info) && !_keepsLayout)
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: _points,
+          title: Text(tr('Added points and accents')),
+          onChanged: (v) => setState(() => _points = v),
+        ),
+      if (hasCaseEndings(widget.info.language) && !_keepsLayout)
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          value: _caseEndings,
+          title: Text(tr('Case endings')),
+          onChanged: (v) => setState(() => _caseEndings = v),
         ),
       Message(
         tr(

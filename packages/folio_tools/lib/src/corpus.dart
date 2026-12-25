@@ -321,6 +321,7 @@ class CorpusImport {
       default:
         final source = readText(file.name, file.bytes);
         if (kind == 'tei') about = describeTei(source);
+        if (kind == 'alto' || kind == 'page') about = describeManuscriptXml(source);
         if (kind == 'tei' && isTeiDictionary(source)) {
           dictionary = true;
           about = {...about}..remove('language');

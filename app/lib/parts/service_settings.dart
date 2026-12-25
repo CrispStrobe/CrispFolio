@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +9,7 @@ import '../words/words.dart';
 import 'common.dart';
 
 const _none = '', _other = 'other';
+const _saveDelay = Duration(milliseconds: 400);
 
 /// Chooses a translation service. None is used otherwise.
 class ServiceSettings extends StatefulWidget {
@@ -22,6 +25,8 @@ class _ServiceSettingsState extends State<ServiceSettings> {
   late final _address = TextEditingController(text: _shelf.service?.address);
   late final _key = TextEditingController(text: _shelf.service?.key);
   late final _model = TextEditingController(text: _shelf.service?.model);
+  Timer? _saveTimer;
+  bool _dirty = false;
   bool _looking = false;
   String? _error;
 
@@ -38,15 +43,7 @@ class _ServiceSettingsState extends State<ServiceSettings> {
   Provider? get _provider => providers.where((p) => p.id == _choice).firstOrNull;
   ServiceKind? get _kind => _choice == _none ? null : (_provider?.kind ?? ServiceKind.chat);
 
-  @override
-  void dispose() {
-    for (final c in [_address, _key, _model]) {
-      c.dispose();
-    }
-    super.dispose();
-  }
-
-  void _save() => _shelf.setService(switch (_kind) {
+  TranslationService? get _current => switch (_kind) {
     null => null,
     final kind => TranslationService(
       kind,
@@ -54,9 +51,37 @@ class _ServiceSettingsState extends State<ServiceSettings> {
       key: _key.text.trim(),
       model: kind.listens ? _model.text.trim() : '',
     ),
-  });
+  };
+
+  @override
+  void dispose() {
+    _saveTimer?.cancel();
+    if (_dirty) {
+      _dirty = false;
+      unawaited(_shelf.setService(_current));
+    }
+    for (final c in [_address, _key, _model]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  void _saveNow() {
+    _saveTimer?.cancel();
+    _saveTimer = null;
+    _dirty = false;
+    unawaited(_shelf.setService(_current));
+  }
+
+  void _scheduleSave() {
+    _dirty = true;
+    _shelf.previewService(_current);
+    _saveTimer?.cancel();
+    _saveTimer = Timer(_saveDelay, _saveNow);
+  }
 
   Future<void> _listModels() async {
+    if (_dirty) _saveNow();
     final service = _shelf.service!;
     setState(() {
       _looking = true;
@@ -77,7 +102,7 @@ class _ServiceSettingsState extends State<ServiceSettings> {
       );
       if (chosen == null) return;
       _model.text = chosen;
-      _save();
+      _saveNow();
     } catch (e) {
       if (mounted) setState(() => _error = explain(e));
     } finally {
@@ -102,7 +127,8 @@ class _ServiceSettingsState extends State<ServiceSettings> {
         enableSuggestions: false,
         keyboardType: key ? null : TextInputType.url,
         decoration: InputDecoration(labelText: label, helperText: help, helperMaxLines: 3),
-        onChanged: (_) => _save(),
+        onChanged: (_) => _scheduleSave(),
+        onSubmitted: (_) => _saveNow(),
       ),
     );
     final local = _choice == 'ollama';
@@ -134,7 +160,7 @@ class _ServiceSettingsState extends State<ServiceSettings> {
             _key.clear();
             _model.clear();
             _address.text = _provider?.address ?? '';
-            _save();
+            _saveNow();
           }),
         ),
         if (kind != null) ...[
@@ -160,7 +186,9 @@ class _ServiceSettingsState extends State<ServiceSettings> {
             field(
               _key,
               tr('Key'),
-              help: tr('Kept on this device, readable for others who use it'),
+              help: _shelf.usesSecureKeyStorage
+                  ? tr('Kept in the secure key store of this device')
+                  : tr('Kept on this device, readable for others who use it'),
               key: true,
             ),
           if (kind.listens) ...[

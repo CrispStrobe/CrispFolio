@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:crispfolio/pages/about_page.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:http/http.dart' as http;
@@ -208,9 +209,31 @@ void main() {
         expect(asked, isEmpty);
         await tester.tap(find.text('Ask Münster for the readings of the manuscripts'));
         await tester.pumpAndSettle();
+        expect(find.text('υιου θεου'), findsOneWidget);
+        expect(find.text('left out'), findsOneWidget);
+        expect(find.textContaining('1020'), findsNothing);
+        await tester.tap(find.text('8 more'));
+        await tester.pumpAndSettle();
+        expect(find.textContaining('1020'), findsOneWidget);
+
+        // Selecting witness 01 fetches its single-manuscript transcription beside the text.
+        await tester.ensureVisible(find.widgetWithText(ChoiceChip, '01'));
+        await tester.tap(find.widgetWithText(ChoiceChip, '01'));
+        await tester.pumpAndSettle();
       },
       () => MockClient((request) async {
         asked.add(request.url);
+        if (request.url.path.contains('/transcript/get/')) {
+          return http.Response.bytes(
+            utf8.encode(
+              '<TEI><text><body><ab n="B02K1V1">'
+              '<w>αρχη</w><w>του</w><w>ευαγγελιου</w><w>ιυ</w><w>χυ</w>'
+              '<app><rdg type="orig"></rdg><rdg type="corr" hand="C1"><w>υυ</w><w>θυ</w></rdg></app>'
+              '</ab></body></text></TEI>',
+            ),
+            200,
+          );
+        }
         final many = [for (var i = 1; i <= 20; i++) '10$i'].join(' ');
         return http.Response.bytes(
           utf8.encode(
@@ -223,12 +246,62 @@ void main() {
         );
       }),
     );
-    expect(asked.single.queryParameters['indexContent'], 'Mark.1.1');
-    expect(find.text('υιου θεου'), findsOneWidget);
-    expect(find.text('left out'), findsOneWidget);
-    expect(find.textContaining('1020'), findsNothing);
-    await tester.tap(find.text('8 more'));
+    expect(asked, hasLength(2));
+    expect(asked.first.queryParameters['indexContent'], 'Mark.1.1');
+    expect(asked.last.queryParameters['docID'], '20001');
+    expect(asked.last.queryParameters['format'], 'teiraw');
+    expect(find.text('Manuscript 01'), findsOneWidget);
+    expect(find.text('αρχη του ευαγγελιου ιυ χυ'), findsOneWidget);
+    expect(find.text('Correction: left out → υυ θυ (C1)'), findsOneWidget);
+  });
+
+  testWidgets('keyboard shortcuts switch tabs, bookmark, jump history and close details', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([greek()]);
+    await show(tester, shelf, desktop);
+
+    Future<void> chord(LogicalKeyboardKey modifier, LogicalKeyboardKey key) async {
+      await tester.sendKeyDownEvent(modifier);
+      await tester.sendKeyEvent(key);
+      await tester.sendKeyUpEvent(modifier);
+      await tester.pumpAndSettle();
+    }
+
+    // Ctrl+K switches to Search tab; Alt+1 returns to Texts.
+    await chord(LogicalKeyboardKey.controlLeft, LogicalKeyboardKey.keyK);
+    expect(tester.widget<NavigationRail>(find.byType(NavigationRail)).selectedIndex, 1);
+    await chord(LogicalKeyboardKey.altLeft, LogicalKeyboardKey.digit1);
+    expect(tester.widget<NavigationRail>(find.byType(NavigationRail)).selectedIndex, 0);
+
+    // Open reader on desktop.
+    await tester.tap(find.text('Title of gnt'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('1020'), findsOneWidget);
+
+    // Ctrl+B toggles bookmark on current passage.
+    await chord(LogicalKeyboardKey.controlLeft, LogicalKeyboardKey.keyB);
+    expect(shelf.marks.map((m) => m.ref).toList(), ['JHN.1.1']);
+    await chord(LogicalKeyboardKey.controlLeft, LogicalKeyboardKey.keyB);
+    expect(shelf.marks, isEmpty);
+
+    // Open detail pane for a passage, then close it with Escape.
+    await tester.tap(find.bySemanticsLabel('Details of John 1:2').first);
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Mark this place'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Mark this place'), findsNothing);
+
+    // Ctrl+K opens Go-to dialog; jump to John 2:1, then Alt+Left / Alt+Right navigate history.
+    await chord(LogicalKeyboardKey.controlLeft, LogicalKeyboardKey.keyK);
+    await tester.enterText(find.byType(TextField).last, 'John 2:1');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(shelf.places['gnt'], 'JHN.2.1');
+
+    await chord(LogicalKeyboardKey.altLeft, LogicalKeyboardKey.arrowLeft);
+    expect(shelf.places['gnt'], 'JHN.1.1');
+    await chord(LogicalKeyboardKey.altLeft, LogicalKeyboardKey.arrowRight);
+    expect(shelf.places['gnt'], 'JHN.2.1');
   });
 }

@@ -1,13 +1,21 @@
 import 'fold.dart';
+import 'marks_layer.dart';
 import 'unicode.dart';
 
 /// Latin letters for [text], or null for languages without a rule. Greek
 /// follows the scholarly convention (Library of Congress), Arabic and Persian
 /// that of the Deutsche Morgenländische Gesellschaft. Arabic without vowel
-/// signs gives only its consonants and long vowels.
-String? transliterate(String text, String language) => switch (familyOf(language)) {
+/// signs gives only its consonants and long vowels. When [caseEndings] is false
+/// for Arabic, final case and mood vowels are left out.
+String? transliterate(String text, String language, {bool caseEndings = true}) => switch (familyOf(
+  language,
+)) {
   'greek' when language != 'cop' => _greek(text),
-  'arabic' => _arabic(text, persian: const {'fa', 'fas', 'per'}.contains(language)),
+  'arabic' => () {
+    final persian = const {'fa', 'fas', 'per'}.contains(language);
+    final input = !caseEndings && hasCaseEndings(language) ? withoutArabicCaseEndings(text) : text;
+    return _arabic(input, persian: persian);
+  }(),
   _ => null,
 };
 
@@ -128,6 +136,9 @@ String _arabicWord(String word, {required bool persian}) {
       // Alif lengthens the vowel before it, or carries one at the start.
       if (i == 0) {
         out.write(short.isNotEmpty ? short : 'a');
+      } else if (short.isNotEmpty) {
+        // Many editions write the ending of šukran on the alif itself.
+        out.write(vowel == 'a' && short == 'an' ? 'n' : short);
       } else if (vowel == 'a' || !vocalised) {
         final said = out.toString();
         out.clear();
@@ -143,8 +154,17 @@ String _arabicWord(String word, {required bool persian}) {
     }
     if (letter == 0x649) {
       final said = out.toString();
+      final before = vowel.isEmpty ? said : said.substring(0, said.length - vowel.length);
       out.clear();
-      out.write(vowel == 'a' ? '${said.substring(0, said.length - 1)}ā' : '$said\u0101');
+      out.write(switch ((vowel, short)) {
+        // Older print also writes a final ya like this.
+        ('i', '') => '$beforeī',
+        ('i', _) => '${said}y$short',
+        // The ending of hudan stands before this letter or on it.
+        ('an', _) || (_, 'an') => '${before}an',
+        ('a', _) => '$beforeā',
+        _ => '$said\u0101',
+      });
       vowel = '';
       continue;
     }

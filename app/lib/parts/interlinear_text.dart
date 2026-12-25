@@ -16,6 +16,8 @@ class InterlinearText extends StatelessWidget {
     this.translation,
     this.transliteration = true,
     this.glosses = true,
+    this.points = false,
+    this.caseEndings = true,
     this.marked = const [],
     this.selected,
     this.counterparts = const {},
@@ -30,6 +32,12 @@ class InterlinearText extends StatelessWidget {
   final Pack? translation;
   final double size;
   final bool transliteration, glosses;
+
+  /// Whether words stand with the points or accents that a program added.
+  final bool points;
+
+  /// Whether Arabic words keep their final case and mood vowels.
+  final bool caseEndings;
   final List<Span> marked;
   final (int, int)? selected;
   final Set<int> counterparts;
@@ -48,9 +56,11 @@ class InterlinearText extends StatelessWidget {
     final direction = pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr;
 
     Widget unit(InterlinearUnit u) {
-      final latin = transliteration ? u.transliteration(pack) : null;
+      final latin = transliteration
+          ? u.transliteration(pack, marks: points, caseEndings: caseEndings)
+          : null;
       final gloss = glosses ? u.gloss(pack)?.replaceAll('.', ' ') : null;
-      final rendered = other == null ? '' : u.translationText(other);
+      final rendered = other == null ? '' : u.translationText(other, caseEndings: caseEndings);
       bool within((int, int) range) => u.from < range.$2 && u.to > range.$1;
       final chosen =
           (selected != null && within(selected!)) ||
@@ -75,7 +85,26 @@ class InterlinearText extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(u.text(pack).trim(), style: source, textDirection: direction),
+                Text(
+                  points || !caseEndings
+                      ? markedText(
+                          pack,
+                          u.from,
+                          u.to,
+                          marks: points,
+                          caseEndings: caseEndings,
+                        ).trim()
+                      : u.text(pack).trim(),
+                  style:
+                      points &&
+                          [
+                            for (var t = u.from; t < u.to; t++)
+                              AddedMarks.of(pack, t, caseEndings: caseEndings),
+                          ].any((m) => m?.doubtful ?? false)
+                      ? source.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)
+                      : source,
+                  textDirection: direction,
+                ),
                 if (latin != null) Text(latin, style: small, textDirection: TextDirection.ltr),
                 if (gloss != null) Text(gloss, style: small, textDirection: TextDirection.ltr),
                 if (other != null)

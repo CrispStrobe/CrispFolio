@@ -3,8 +3,10 @@ import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme.dart';
+import 'citations.dart';
 
-/// Tokens [from] up to [to] of a text, with marked words. Words can be tapped.
+/// Tokens [from] up to [to] of a text, with marked words. Words and verified
+/// inline citations can be tapped.
 class PassageText extends StatefulWidget {
   const PassageText({
     super.key,
@@ -16,7 +18,12 @@ class PassageText extends StatefulWidget {
     this.marked = const [],
     this.selected,
     this.counterparts = const {},
+    this.points = false,
+    this.caseEndings = true,
+    this.edition = false,
+    this.citations = const [],
     this.onWord,
+    this.onCitation,
   });
 
   final Pack pack;
@@ -34,7 +41,21 @@ class PassageText extends StatefulWidget {
 
   /// Words that render the selected word of the text beside this one.
   final Set<int> counterparts;
+
+  /// Whether words stand with the points or accents that a program added, the
+  /// doubtful ones in grey.
+  final bool points;
+
+  /// Whether Arabic words keep their final case and mood vowels.
+  final bool caseEndings;
+
+  /// Whether to show the `edition` layer instead of the diplomatic `text`.
+  final bool edition;
+
+  /// Verified inline citations in this passage that link to installed texts.
+  final List<ResolvedCitation> citations;
   final void Function(int token)? onWord;
+  final void Function(ResolvedCitation citation)? onCitation;
 
   @override
   State<PassageText> createState() => _PassageTextState();
@@ -46,11 +67,35 @@ class _PassageTextState extends State<PassageText> {
   /// Where each token starts in the shown text, and where the last one ends.
   final _offsets = <int>[];
 
+  /// Rendered character ranges of verified inline citations in this paragraph.
+  final _citationRanges = <({int start, int end, ResolvedCitation citation})>[];
+
+  String _word(int token) {
+    if (widget.edition) {
+      final ed = widget.pack.layer(editionLayer)?.value(token);
+      if (ed != null && ed.isNotEmpty) return ed;
+    }
+    return shownWord(widget.pack, token, marks: widget.points, caseEndings: widget.caseEndings);
+  }
+
   void _tap(TapUpDetails details) {
     final box = _key.currentContext!.findRenderObject()! as RenderParagraph;
     final offset = box.getPositionForOffset(details.localPosition).offset;
+    if (widget.onCitation != null) {
+      for (final range in _citationRanges) {
+        if (offset < range.start || offset > range.end) continue;
+        final boxes = box.getBoxesForSelection(
+          TextSelection(baseOffset: range.start, extentOffset: range.end),
+        );
+        if (boxes.any((b) => b.toRect().inflate(4).contains(details.localPosition))) {
+          widget.onCitation!(range.citation);
+          return;
+        }
+      }
+    }
+    if (widget.onWord == null) return;
     for (var i = 0; i < _offsets.length; i++) {
-      final end = _offsets[i] + widget.pack.layer('text')!.value(widget.from + i).length;
+      final end = _offsets[i] + _word(widget.from + i).length;
       if (offset < _offsets[i] || offset > end) continue;
       // The end of a line answers for all the empty space behind it.
       final boxes = box.getBoxesForSelection(
@@ -66,7 +111,8 @@ class _PassageTextState extends State<PassageText> {
   @override
   Widget build(BuildContext context) {
     final pack = widget.pack;
-    final text = pack.layer('text')!, after = pack.layer('after')!;
+    final rawText = pack.layer('text')!;
+    final after = pack.layer('after')!;
     final colors = Theme.of(context).colorScheme;
     final markedColor = markColor(context);
     Color? colorOf(int token) {
@@ -77,43 +123,118 @@ class _PassageTextState extends State<PassageText> {
       return widget.marked.any((m) => token >= m.start && token < m.end) ? markedColor : null;
     }
 
+    final passage = widget.from < widget.to ? pack.passageOf(widget.from) : null;
     final end = widget.from < widget.to ? pack.end(pack.passageOf(widget.to - 1)) : widget.to;
     _offsets.clear();
+    _citationRanges.clear();
+    final hasCitations = widget.citations.isNotEmpty && passage != null;
+    var rawPos = 0;
+    if (hasCitations) {
+      final passageStart = pack.start(passage);
+      rawPos = widget.from == passageStart
+          ? 0
+          : pack.lead(passage).length +
+                // Not the length of [Pack.text], which leaves out the last space.
+                [
+                  for (var i = passageStart; i < widget.from; i++)
+                    rawText.value(i).length + after.value(i).length,
+                ].fold<int>(0, (a, b) => a + b) -
+                widget.lead.length;
+    }
+    final citationStarts = <ResolvedCitation, int>{};
+    final citationEnds = <ResolvedCitation, int>{};
+
     final spans = <TextSpan>[];
-    final run = StringBuffer(widget.lead);
-    var length = widget.lead.length;
+    final run = StringBuffer();
+    var length = 0;
+    final doubted = widget.points && pack.layerNames.contains(marksLayer);
+    bool isDoubtful(int token) =>
+        doubted && (AddedMarks.of(pack, token, caseEndings: widget.caseEndings)?.doubtful ?? false);
     Color? color;
-    void flush(Color? next) {
+    var doubtful = false;
+    ResolvedCitation? activeCitation;
+    void flush(Color? next, {bool nextDoubtful = false, ResolvedCitation? nextCitation}) {
       if (run.isNotEmpty) {
+        final linkColor = activeCitation == null
+            ? null
+            : citationColor(context, activeCitation!.citation.kind);
         spans.add(
           TextSpan(
             text: run.toString(),
-            style: color == null ? null : TextStyle(backgroundColor: color),
+            style: color == null && !doubtful && linkColor == null
+                ? null
+                : TextStyle(
+                    backgroundColor: color,
+                    color: linkColor ?? (doubtful ? colors.onSurfaceVariant : null),
+                    decoration: linkColor == null ? null : TextDecoration.underline,
+                    decorationColor: linkColor?.withValues(alpha: 0.7),
+                  ),
           ),
         );
         run.clear();
       }
       color = next;
+      doubtful = nextDoubtful;
+      activeCitation = nextCitation;
     }
 
-    void write(String s) {
+    void writePlain(String s, Color? bg, bool doubt, ResolvedCitation? citation) {
+      if (s.isEmpty) return;
+      if (bg != color || doubt != doubtful || !identical(citation, activeCitation)) {
+        flush(bg, nextDoubtful: doubt, nextCitation: citation);
+      }
+      if (citation != null) {
+        citationStarts.putIfAbsent(citation, () => length);
+        citationEnds[citation] = length + s.length;
+      }
       run.write(s);
       length += s.length;
     }
 
+    void writePiece(String shown, int rawLen, Color? bg, bool doubt) {
+      if (!hasCitations || shown.isEmpty) {
+        writePlain(shown, bg, doubt, null);
+        rawPos += rawLen;
+        return;
+      }
+      final pieceRawStart = rawPos;
+      final pieceRawEnd = rawPos + rawLen;
+      var cursor = 0;
+      for (final r in widget.citations) {
+        final c = r.citation;
+        if (c.end <= pieceRawStart || c.start >= pieceRawEnd) continue;
+        final s = (c.start - pieceRawStart).clamp(0, shown.length);
+        final e = (c.end - pieceRawStart).clamp(0, shown.length);
+        if (e <= s) continue;
+        if (s > cursor) writePlain(shown.substring(cursor, s), bg, doubt, null);
+        writePlain(shown.substring(s, e), bg, doubt, r);
+        cursor = e;
+      }
+      if (cursor < shown.length) writePlain(shown.substring(cursor), bg, doubt, null);
+      rawPos = pieceRawEnd;
+    }
+
+    writePiece(widget.lead, widget.lead.length, null, false);
+
     for (var t = widget.from; t < widget.to; t++) {
-      final next = colorOf(t);
-      if (next != color) flush(next);
+      final next = colorOf(t), doubt = isDoubtful(t);
       _offsets.add(length);
-      write(text.value(t));
-      // Do not mark the space behind the last marked word.
-      if (color != null && (t + 1 == widget.to || colorOf(t + 1) != color)) flush(null);
-      var gap = after.value(t);
+      writePiece(_word(t), rawText.value(t).length, next, doubt);
+      final gapColor = next != null && t + 1 < widget.to && colorOf(t + 1) == next ? next : null;
+      final rawGap = after.value(t);
+      var gap = rawGap;
       if (t + 1 == widget.to) gap = t + 1 == end ? gap.trimRight() : closing(gap);
       // Hemistichs are joined by a stroke in the text and stand on lines here.
-      write(gap == ' / ' ? '\n' : gap);
+      writePiece(gap == ' / ' ? '\n' : gap, rawGap.length, gapColor, false);
     }
     flush(null);
+
+    for (final r in widget.citations) {
+      final s = citationStarts[r], e = citationEnds[r];
+      if (s != null && e != null && e > s) {
+        _citationRanges.add((start: s, end: e, citation: r));
+      }
+    }
 
     final registrar = SelectionContainer.maybeOf(context);
     final paragraph = RichText(
@@ -127,7 +248,7 @@ class _PassageTextState extends State<PassageText> {
           : DefaultSelectionStyle.of(context).selectionColor ??
                 colors.primary.withValues(alpha: 0.3),
     );
-    if (widget.onWord == null) return paragraph;
+    if (widget.onWord == null && widget.onCitation == null) return paragraph;
     return MouseRegion(
       cursor: SystemMouseCursors.click,
       child: GestureDetector(

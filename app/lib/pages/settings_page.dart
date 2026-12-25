@@ -6,6 +6,7 @@ import '../parts/service_settings.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'about_page.dart';
+import 'marks_page.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -24,7 +25,8 @@ class SettingsPage extends StatelessWidget {
           divisions: 20,
           label: '${shelf.textSize.round()}',
           semanticFormatterCallback: (v) => tr('Text size {0}', [v.round()]),
-          onChanged: (v) {
+          onChanged: shelf.previewTextSize,
+          onChangeEnd: (v) {
             shelf.textSize = v;
             shelf.saveSettings();
           },
@@ -93,6 +95,20 @@ class SettingsPage extends StatelessWidget {
             shelf.theme = s.single;
             shelf.saveSettings();
           },
+        ),
+        SectionTitle(tr('Backup and restore')),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.bookmarks_outlined),
+          title: Text(tr('Bookmarks and notes')),
+          subtitle: Text(tr('Save or restore bookmarks, notes and reading places')),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              settings: const RouteSettings(name: '/marks'),
+              builder: (_) => const MarksPage(),
+            ),
+          ),
         ),
         SectionTitle(tr('About')),
         ListTile(

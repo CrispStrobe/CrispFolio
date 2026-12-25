@@ -1,0 +1,94 @@
+import 'package:folio_core/folio_core.dart';
+
+/// A parsed deep-link route in the app.
+sealed class FolioRoute {
+  const FolioRoute();
+}
+
+/// One of the top-level tabs of [HomePage].
+final class HomeTabRoute extends FolioRoute {
+  const HomeTabRoute(this.index, {this.query});
+
+  final int index;
+  final String? query;
+}
+
+/// A passage or whole text in [ReaderPage].
+final class ReadRoute extends FolioRoute {
+  const ReadRoute(this.id, {this.ref, this.query});
+
+  final String id;
+  final String? ref;
+  final Query? query;
+}
+
+/// The bookmarks and notes page.
+final class MarksRoute extends FolioRoute {
+  const MarksRoute();
+}
+
+const _tabPaths = ['/', '/search', '/dictionaries', '/quotations', '/settings'];
+
+/// Formats a canonical route URL for top-level tab [index].
+String tabRouteName(int index, {String? query}) {
+  final path = index >= 0 && index < _tabPaths.length ? _tabPaths[index] : '/';
+  if (index == 1 && query != null && query.trim().isNotEmpty) {
+    return Uri(path: path, queryParameters: {'q': query.trim()}).toString();
+  }
+  return path;
+}
+
+/// Formats a canonical route URL for opening text [id] at optional [ref].
+String readerRouteName(String id, {String? ref, String? query}) {
+  final segments = ['read', id, if (ref != null && ref.isNotEmpty) ref];
+  return Uri(
+    path: '/${segments.map(Uri.encodeComponent).join('/')}',
+    queryParameters: query != null && query.trim().isNotEmpty ? {'q': query.trim()} : null,
+  ).toString();
+}
+
+/// Parses a route name or browser URL fragment into a [FolioRoute].
+FolioRoute parseFolioRoute(String? raw) {
+  if (raw == null || raw.isEmpty) return const HomeTabRoute(0);
+  final trimmed = raw.startsWith('#') ? raw.substring(1) : raw;
+  final uri = Uri.tryParse(trimmed.startsWith('/') ? trimmed : '/$trimmed');
+  if (uri == null) return const HomeTabRoute(0);
+  final List<String> segments;
+  final String? queryText;
+  try {
+    segments = uri.pathSegments.where((s) => s.isNotEmpty).toList();
+    queryText = uri.queryParameters['q']?.trim();
+  } on FormatException {
+    // Characters that were cut off or damaged on the way.
+    return const HomeTabRoute(0);
+  }
+  if (segments.isEmpty) return const HomeTabRoute(0);
+  switch (segments.first) {
+    case 'texts':
+      return const HomeTabRoute(0);
+    case 'search':
+      return HomeTabRoute(1, query: queryText != null && queryText.isNotEmpty ? queryText : null);
+    case 'dictionaries':
+      return const HomeTabRoute(2);
+    case 'quotations':
+      return const HomeTabRoute(3);
+    case 'settings':
+      return const HomeTabRoute(4);
+    case 'marks':
+      return const MarksRoute();
+    case 'read' when segments.length >= 2:
+      final id = segments[1];
+      final ref = segments.length >= 3 ? segments.sublist(2).join('/') : null;
+      Query? parsedQuery;
+      if (queryText != null && queryText.isNotEmpty) {
+        try {
+          parsedQuery = Query.parse(queryText);
+        } on FormatException {
+          parsedQuery = null;
+        }
+      }
+      return ReadRoute(id, ref: ref, query: parsedQuery);
+    default:
+      return const HomeTabRoute(0);
+  }
+}

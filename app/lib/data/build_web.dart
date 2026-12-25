@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:js_interop';
+import 'dart:math' show min;
 import 'dart:typed_data';
 
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
 
@@ -11,48 +13,97 @@ import 'office_web.dart';
 import 'storage.dart';
 
 /// Does [work] with a worker of its own, which ends with it.
-Future<T> _beside<T>(Future<T> Function(Desk desk) work, [Storage? storage]) async {
+Future<T> _beside<T>(
+  Future<T> Function(Desk desk) work, {
+  Storage? storage,
+  CancellationToken? cancel,
+  bool terminateOnCancel = false,
+}) async {
+  cancel?.throwIfCancelled();
   final desk = Desk(storage ?? MemoryStorage());
+  Timer? killTimer;
+  final detach = cancel?.onCancel(() {
+    if (terminateOnCancel) {
+      desk.close();
+    } else {
+      killTimer ??= Timer(const Duration(seconds: 2), desk.close);
+    }
+  });
   try {
     return await work(desk);
+  } on Object {
+    if (cancel?.isCancelled ?? false) throw const CancelledException();
+    rethrow;
   } finally {
+    detach?.call();
+    killTimer?.cancel();
     desk.close();
   }
 }
 
-Future<Download> downloadPack(String id, void Function(int bytes) onBytes) => _beside((desk) async {
-  final done = await desk.run('pack', [
-    id.toJS,
-  ], tell: (bytes) => onBytes((bytes as JSNumber).toDartInt));
+Future<Download> downloadPack(
+  String id,
+  void Function(int bytes) onBytes, {
+  CancellationToken? cancel,
+}) => _beside((desk) async {
+  final done = await desk.run(
+    'pack',
+    [id.toJS],
+    tell: (bytes) => onBytes((bytes as JSNumber).toDartInt),
+    cancel: cancel,
+  );
   final [bytes, warnings] = (done as JSArray<JSAny?>).toDart;
   return (
     bytes: (bytes as JSUint8Array).toDart,
     warnings: (jsonDecode((warnings as JSString).toDart) as Map).cast<String, int>(),
   );
-});
+}, cancel: cancel);
 
 void Function(JSAny?) _share(void Function(double) onProgress) =>
     (done) => onProgress((done as JSNumber).toDartDouble);
 
 /// Links the words of a translation to its source and gives the new pack.
-Future<Uint8List> linkWords(LinkJob job, void Function(double done) onProgress) =>
-    _beside((desk) async {
-      final pack = await desk.run('link', [
+Future<Uint8List> linkWords(
+  LinkJob job,
+  void Function(double done) onProgress, {
+  CancellationToken? cancel,
+}) => _beside(
+  (desk) async {
+    final pack = await desk.run(
+      'link',
+      [
         job.source.toJS,
         job.translation.toJS,
         for (final (a, b) in job.helpers) ...[a.toJS, b.toJS],
-      ], tell: _share(onProgress));
-      return (pack as JSUint8Array).toDart;
-    });
+      ],
+      tell: _share(onProgress),
+      cancel: cancel,
+      transfer: true,
+    );
+    return (pack as JSUint8Array).toDart;
+  },
+  cancel: cancel,
+  terminateOnCancel: true,
+);
 
-Future<Uint8List> addTo(TextJob job) => _beside((desk) async {
-  final pack = await desk.run('add', [
-    job.add.index.toJS,
-    job.text.toJS,
-    for (final s in job.sources) s.toJS,
-  ]);
-  return (pack as JSUint8Array).toDart;
-});
+Future<Uint8List> addTo(TextJob job, {CancellationToken? cancel}) => _beside(
+  (desk) async {
+    final pack = await desk.run(
+      'add',
+      [
+        job.add.index.toJS,
+        job.text.toJS,
+        readingsToJson(job.read)?.toJS,
+        for (final s in job.sources) s.toJS,
+      ],
+      cancel: cancel,
+      transfer: true,
+    );
+    return (pack as JSUint8Array).toDart;
+  },
+  cancel: cancel,
+  terminateOnCancel: true,
+);
 
 ModelStore openModels(Storage storage) => _BrowserModels(storage);
 
@@ -81,8 +132,17 @@ class _BrowserModels implements ModelStore {
       _storage.write('models.json', utf8.encode(jsonEncode([...ids])));
 
   @override
-  Future<void> get(LocalModel model, void Function(double done) onProgress) async {
-    await _beside((desk) => desk.run('model', [model.id.toJS], tell: _share(onProgress)), _storage);
+  Future<void> get(
+    LocalModel model,
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  }) async {
+    await _beside(
+      (desk) => desk.run('model', [model.id.toJS], tell: _share(onProgress), cancel: cancel),
+      storage: _storage,
+      cancel: cancel,
+    );
+    cancel?.throwIfCancelled();
     await _save({...await installed(), model.id});
   }
 
@@ -102,68 +162,147 @@ class _BrowserModels implements ModelStore {
   Future<Encoder> openEncoder(String id) async => _DeskEncoder(this, id);
 
   @override
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) async {
+    // Reading the model takes as long as some hundred letters.
+    final letters = texts.fold(0, (n, t) => n + t.length);
+    final count = min(min((letters / 1000).ceil(), texts.length), spareWorkers);
+    final helpers = [for (var i = 1; i < count; i++) Desk(_storage)];
+    final desks = [_office, ...helpers];
+    try {
+      final answers = await Future.wait([
+        for (final (i, desk) in desks.indexed)
+          desk.run('mark', [
+            model.id.toJS,
+            for (var t = i; t < texts.length; t += desks.length) texts[t].toJS,
+          ]),
+      ]);
+      final parts = [
+        for (final a in answers) (jsonDecode((a as JSString).toDart) as List).cast<List<dynamic>>(),
+      ];
+      return [
+        for (var t = 0; t < texts.length; t++)
+          [
+            for (final [text, share]
+                in parts[t % desks.length][t ~/ desks.length].cast<List<dynamic>>())
+              Reading(text as String, (share as num).toDouble()),
+          ],
+      ];
+    } finally {
+      for (final h in helpers) {
+        h.close();
+      }
+    }
+  }
+
+  @override
   Future<Uint8List> analyse(
     Uint8List text,
     AnalysisModel model,
-    void Function(double done) onProgress,
-  ) => _beside((desk) async {
-    final cuts = await desk.run('divide', [text.toJS, model.workers(spareWorkers).toJS]);
-    final places = [for (final c in (cuts as JSArray<JSAny?>).toDart) c as JSNumber];
-    final shares = List.filled(places.length ~/ 2, 0.0);
-    final parts = await Future.wait([
-      for (var i = 0; i < shares.length; i++)
-        _beside(
-          (helper) => helper.run(
-            'analyse',
-            [
-              text.toJS,
-              model.id.toJS,
-              places[2 * i],
-              places[2 * i + 1],
-              (model.names ? 1 : 0).toJS,
-            ],
-            tell: _share((done) {
-              shares[i] = done;
-              onProgress(shares.reduce((a, b) => a + b) / shares.length);
-            }),
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  }) => _beside(
+    (desk) async {
+      final cuts = await desk.run('divide', [
+        text.toJS,
+        model.workers(spareWorkers).toJS,
+      ], cancel: cancel);
+      final places = [for (final c in (cuts as JSArray<JSAny?>).toDart) c as JSNumber];
+      final shares = List.filled(places.length ~/ 2, 0.0);
+      final parts = await Future.wait([
+        for (var i = 0; i < shares.length; i++)
+          _beside(
+            (helper) => helper.run(
+              'analyse',
+              [
+                text.toJS,
+                model.id.toJS,
+                places[2 * i],
+                places[2 * i + 1],
+                (model.names ? 1 : 0).toJS,
+              ],
+              tell: _share((done) {
+                shares[i] = done;
+                onProgress(shares.reduce((a, b) => a + b) / shares.length);
+              }),
+              cancel: cancel,
+            ),
+            storage: _storage,
+            cancel: cancel,
+            terminateOnCancel: true,
           ),
-          _storage,
-        ),
-    ]);
-    final pack = await desk.run('assemble', [text.toJS, model.credit.toJS, ...parts]);
-    return (pack as JSUint8Array).toDart;
-  }, _storage);
+      ]);
+      cancel?.throwIfCancelled();
+      final pack = await desk.run('assemble', [
+        text.toJS,
+        model.credit.toJS,
+        ...parts,
+      ], cancel: cancel);
+      return (pack as JSUint8Array).toDart;
+    },
+    storage: _storage,
+    cancel: cancel,
+    terminateOnCancel: true,
+  );
 
   @override
-  Future<Uint8List> link(LinkJob job, WordLinkModel model, void Function(double done) onProgress) =>
-      _beside((desk) async {
-        final pairs = await desk.run('learn', [
+  bool get linksFast => false;
+
+  @override
+  Future<Uint8List> link(
+    LinkJob job,
+    WordLinkModel model,
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  }) => _beside(
+    (desk) async {
+      final pairs = await desk.run(
+        'learn',
+        [
           job.source.toJS,
           job.translation.toJS,
           for (final (a, b) in job.helpers) ...[a.toJS, b.toJS],
-        ], tell: _share((done) => onProgress(done * learningShare)));
-        final all = [for (final p in (pairs as JSArray<JSAny?>).toDart) p as JSString];
-        // Reading the model takes as long as some dozen sentences.
-        final most = (all.length / 50).ceil(), count = most < spareWorkers ? most : spareWorkers;
-        final judged = List<JSAny?>.filled(all.length, null);
-        var done = 0;
-        await Future.wait([
-          for (var i = 0; i < count; i++)
-            _beside((helper) async {
+        ],
+        tell: _share((done) => onProgress(done * learningShare)),
+        cancel: cancel,
+        transfer: true,
+      );
+      final all = [for (final p in (pairs as JSArray<JSAny?>).toDart) p as JSString];
+      // Reading the model takes as long as some dozen sentences.
+      final most = (all.length / 50).ceil(), count = most < spareWorkers ? most : spareWorkers;
+      final judged = List<JSAny?>.filled(all.length, null);
+      var done = 0;
+      await Future.wait([
+        for (var i = 0; i < count; i++)
+          _beside(
+            (helper) async {
               var at = i;
               await for (final j in helper.news('judge', [
                 model.id.toJS,
                 for (var p = i; p < all.length; p += count) all[p],
-              ])) {
+              ], cancel: cancel)) {
                 judged[at] = j;
                 at += count;
                 onProgress(learningShare + (1 - learningShare) * ++done / all.length);
               }
-            }, _storage),
-        ]);
-        final pack = await desk.run('finish', [model.id.toJS, ...judged]);
-        return (pack as JSUint8Array).toDart;
-      }, _storage);
+            },
+            storage: _storage,
+            cancel: cancel,
+            terminateOnCancel: true,
+          ),
+      ]);
+      cancel?.throwIfCancelled();
+      final pack = await desk.run(
+        'finish',
+        [model.id.toJS, ...judged],
+        cancel: cancel,
+        transfer: true,
+      );
+      return (pack as JSUint8Array).toDart;
+    },
+    storage: _storage,
+    cancel: cancel,
+    terminateOnCancel: true,
+  );
 }
 
 class _DeskTranslator implements Translator {

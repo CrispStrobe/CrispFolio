@@ -599,6 +599,12 @@ def sefaria():
                   re.sub(r'^The Jerusalem Talmud, ', '', edition), b['json_url'].split('/json/')[1], licence, credit)
 
 
+def digitised_by(source):
+    name = {'archive.org': 'Internet Archive', 'bkv_epub': 'Bibliothek der Kirchenväter',
+            'project_gutenberg': 'Project Gutenberg'}[source['kind']]
+    return f"{name}, {source['page_url']}"
+
+
 def bonaventure():
     data = json.loads(read(HERE + '/tool/hf_clearance.json'))
     for item in data['items']:
@@ -608,10 +614,10 @@ def bonaventure():
         parts = [ed.get('edition') or '', ed.get('translator') or ed.get('editor') or '',
                  ed.get('publisher') or '', ed.get('year') or '']
         edition = ' · '.join(p for p in parts if p)
-        size = item['source'].get('bytes') or 1
+        size = item['mirror_bytes']
         yield row('bonaventure.' + item['id'].removeprefix('bonaventure-'), item['language'], size,
                   item['author'], item['title'], edition, item['mirror_path'],
-                  'LicenseRef-Public-Domain', 'Audited public-domain edition; see tool/hf_clearance.json')
+                  'LicenseRef-Public-Domain', digitised_by(item['source']))
     yield row('bonaventure.sentences-scta', 'la', 19_000_000, 'Bonaventure',
               'Commentaria in quatuor libros Sententiarum',
               'Quaracchi 1882–1889, SCTA transcription', 'scta:bonaventurecommentary',
@@ -627,10 +633,10 @@ def public_domain():
         parts = [ed.get('edition') or '', ed.get('translator') or ed.get('editor') or '',
                  ed.get('publisher') or '', ed.get('year') or '']
         edition = ' · '.join(p for p in parts if p)
-        size = item['source'].get('bytes') or 1
+        size = item['mirror_bytes']
         yield row('public-domain.' + item['id'], item['language'], size,
                   item['author'], item['title'], edition, item['mirror_path'],
-                  'LicenseRef-Public-Domain', 'Audited public-domain edition; see tool/hf_clearance.json')
+                  'LicenseRef-Public-Domain', digitised_by(item['source']))
 
 
 def scta():
@@ -660,6 +666,8 @@ def patrologia_graeca_migne():
         title = f'Patrologia Graeca, vol. {n}' + (f', pars {part}' if part else '')
         id = f'migne-graeca.{n}' + (f'.{part}' if part else '')
         edition = 'J.-P. Migne, Patrologiae cursus completus, Series Graeca (1857–1866)'
+        # The text recognition of the Internet Archive knew no Greek: only the Latin columns are legible.
+        language = 'grc'
         if w['origin'] == 'clement315':
             place = f"gh:{commit}:{w['path']}"
             licence = 'CC-BY-4.0'
@@ -668,19 +676,76 @@ def patrologia_graeca_migne():
             place = f"ia:{w['identifier']}"
             licence = 'LicenseRef-Public-Domain'
             credit = 'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); OCR Internet Archive'
-        yield row(id, 'grc', w['bytes'], 'Patres Ecclesiae Graecae', title, edition, place, licence, credit)
+            language = 'la'
+        yield row(id, language, w['bytes'], 'Patres Ecclesiae Graecae', title, edition, place, licence, credit)
+
+
+# Volumes of the Patrologia Graeca that belong to one author, whom their titles do not name.
+MIGNE_AUTHORS = {
+    'Clemens Alexandrinus': [8, 9], 'Origenes': range(11, 18), 'Eusebius Caesariensis': range(20, 23),
+    'Athanasius Alexandrinus': range(25, 29), 'Basilius Caesariensis': range(29, 33),
+    'Gregorius Nazianzenus': range(35, 39), 'Gregorius Nyssenus': range(44, 47),
+    'Joannes Chrysostomus': range(47, 65), 'Cyrillus Alexandrinus': range(68, 77),
+    'Joannes Damascenus': range(94, 97),
+}
+# Others in these volumes.
+MIGNE_OTHERS = {
+    'Adamantius', 'Constantinus', 'Eunomius', 'Elias Cretensis', 'Nicetas Serronius', 'Nonnus abbas',
+    'Basilius Minimus', 'Cosmas Hierosolymitanus', 'Nicetas David', 'S. Caesarius (Pseudo-Caesarius)', 'Palladius',
+    'Joannes CP. patriarcha', 'Joannes Nicaenus', 'Joannes Euboeensis',
+}
+# What titles of the other volumes begin with that is no author.
+MIGNE_TITLES = re.compile(
+    r'Constitutiones|Clementina|Scriptores|Fragmenta|Appendix|Vita |Prolegomena|Spuria|Incerti|Acta |Chronologica|'
+    r'Opus ad|Excerpta|Miracula|Menologium|Sententiae|Responsa|Mandata|Liturgia|Ecclesiae|Presbyteri')
+MIGNE_NAMES = {
+    'S. Maximus': 'Maximus Confessor', 'S. Nilus': 'Nilus Ancyranus', 'S. Nilus (Evagrius)': 'Evagrius Ponticus',
+    'S. Cyrillus Alexandrinus': 'Cyrillus Alexandrinus', 'S. Isidorus Pelusiota': 'Isidorus Pelusiota',
+    'S. Cyrillus Alexandrinus (dubia)': 'Cyrillus Alexandrinus (dubia)', 'S. Cyrillus et alii': 'Cyrillus Alexandrinus et alii',
+    'S. Caesarius (Pseudo-Caesarius)': 'Pseudo-Caesarius', 'Cyrillus': 'Cyrillus Hierosolymitanus',
+    'Justinus': 'Justinus Martyr', 'Theodoretus': 'Theodoretus Cyrrhensis', 'Constantinus': 'Constantinus imperator',
+}
+
+
+def patrologia_graeca_works():
+    top = SRC + 'Patrologiae-Graecae-Patris-Migne/texts/'
+    for file in sorted(glob.glob(top + 'PG*/works.tsv')):
+        folder = file.split('/')[-2]
+        volume, _, part = folder[2:].lstrip('0').partition('_')
+        own = next((a for a, vs in MIGNE_AUTHORS.items() if int(volume) in vs), '')
+        for line in read(file).splitlines()[1:]:
+            name, title, _, columns, _, _ = line.split('\t')
+            text = f'{top}{folder}/works/{name}.md'
+            # Four that lie between the columns of others are there without text.
+            if '[col. ' not in read(text).split('\n\n', 2)[2]:
+                continue
+            m = re.match(r'([^,:;]{3,60})[,:] (.+)', title)
+            if m and (m[1] in MIGNE_OTHERS or not own and not MIGNE_TITLES.match(m[1])):
+                author, title = MIGNE_NAMES.get(m[1], m[1]), m[2]
+            else:
+                # What the editor added is by someone else.
+                author = '' if re.search(r'^(?:Prolegomena|Appendix|Testimonia selecta)|, auctore|\(auctore', title) else own
+            # What the files say about their making.
+            title = re.sub(r' \((?:the|later) starts [^()]*\)', '', title)
+            number = volume + (f'.{part}' if part else '')
+            yield row(f'pg{number.replace(".", "-")}.{slug(name)}', 'grc', os.path.getsize(text), author, title,
+                      f'PG {number}, {columns.replace("-", "–")}', f'{folder}/works/{name}.md')
 
 
 def vetera_novis(collection):
     data = json.loads(read(HERE + '/tool/vetera_novis_works.json'))
     for w in data['works']:
-        if w['collection'] != collection:
+        # Some are there in translation only: their files have headings and no text.
+        if w['collection'] != collection or w['language'] not in w['available_languages']:
             continue
+        credit = w.get('credit') or ''
+        if credit in ('', 'Vetera Novis (veteranovis.org)'):
+            credit = f"Vetera Novis, {w['work_url']}"
         prefix = 'vetera-novis-sa' if collection == 'vetera-novis-sa' else 'vetera-novis'
         yield row(prefix + '.' + w['slug'], w['language'], max(1, w.get('bytes') or 1),
                   w.get('author') or '', w['title'],
                   w.get('original_title') or 'Vetera Novis transcription',
-                  w['file'], w['licence'], w.get('credit') or 'Vetera Novis (veteranovis.org)')
+                  w['file'], w['licence'], credit)
 
 
 def vetera_novis_safe():
@@ -689,6 +754,14 @@ def vetera_novis_safe():
 
 def vetera_novis_sa():
     yield from vetera_novis('vetera-novis-sa')
+
+
+def migne(file, prefix):
+    # Versions of the pages of Latin Wikisource. A division is explained in lib/src/migne.dart.
+    for w in json.loads(read(f'{HERE}/tool/{file}.json')):
+        pages = '|'.join(f"{p['revision']}={p['part']}" if 'part' in p else str(p['revision']) for p in w['pages'])
+        yield row(prefix + w['id'], 'la', w['kilobytes'] * 1000, w.get('author', 'Augustinus Hipponensis'),
+                  w['title'], 'Migne, Patrologia Latina ' + '–'.join(w['volumes']), w['division'] + ';' + pages)
 
 
 def idealism_edition():
@@ -748,8 +821,11 @@ COLLECTIONS = {
     'csel': lambda: cts('OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4'),
     'patrologia-latina': lambda: cts(
         'OpenGreekAndLatin/patrologia_latina-dev/8c651f859f821f0868755596f1a513946ca25350', taken='csel-dev'),
+    'migne-latin': lambda: migne('migne_works', 'migne-latin.augustinus-'),
+    'migne-fathers': lambda: migne('migne_fathers', 'migne-fathers.'),
     'patrologia-latina-migne': patrologia_latina_migne,
     'patrologia-graeca-migne': patrologia_graeca_migne,
+    'patrologia-graeca-works': patrologia_graeca_works,
     'vetera-novis': vetera_novis_safe,
     'vetera-novis-sa': vetera_novis_sa,
     'idealism-edition': idealism_edition,
@@ -778,8 +854,11 @@ COLLECTIONS = {
 
 def write(name, rows):
     """Splits the rows of a collection into files of a size that Git shows."""
-    for old in glob.glob(f'{OUT}{name.replace("-", "_")}*.g.dart'):
-        os.remove(old)
+    stem = name.replace('-', '_')
+    for old in glob.glob(f'{OUT}{stem}*.g.dart'):
+        # Not those of a collection whose name only begins the same.
+        if re.fullmatch(rf'{stem}(_\d)?\.g\.dart', os.path.basename(old)):
+            os.remove(old)
     files, size = [[]], 0
     for r in rows:
         line = '\t'.join(r).rstrip('\t')

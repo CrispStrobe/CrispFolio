@@ -8,7 +8,12 @@ const germanMessages = {
   'Word classes, forms and syntax': 'Wortarten, Formen und Syntax',
   'Dictionary forms': 'Grundformen',
   'Persons, places and peoples': 'Personen, Orte und Völker',
+  'Points and accents': 'Vokalzeichen und Akzente',
   'Meanings at each place': 'Bedeutungen an jeder Stelle',
+  'Vowel signs for Arabic': 'Vokalzeichen für Arabisch',
+  'Vowel points for modern Hebrew': 'Vokalpunkte für modernes Hebräisch',
+  'Vowel points for the Bible and the Mishnah': 'Vokalpunkte für Bibel und Mischna',
+  'Accents and breathings for Ancient Greek': 'Akzente und Spiritus für Altgriechisch',
   'Printed translations': 'Gedruckte Übersetzungen',
   'Machine translation': 'Maschinelle Übersetzung',
   'Search by meaning': 'Suche nach dem Sinn',
@@ -25,6 +30,8 @@ const germanMessages = {
   'Translation memory (TMX)': 'Übersetzungsspeicher (TMX)',
   'TEI XML, also dictionaries': 'TEI-XML, auch Wörterbücher',
   'TEI XML (dictionaries: TEI Lex-0)': 'TEI-XML (Wörterbücher: TEI Lex-0)',
+  'ALTO XML (OCR/HTR)': 'ALTO-XML (OCR/HTR)',
+  'PAGE XML (HTR)': 'PAGE-XML (HTR)',
   'Dictionary (StarDict)': 'Wörterbuch (StarDict)',
   'SWORD module': 'SWORD-Modul',
   'TUSTEP': 'TUSTEP',
@@ -111,7 +118,11 @@ const germanMessages = {
   'a number is missing': 'eine Zahl fehlt',
   'it is in the wrong script': 'sie steht in der falschen Schrift',
   'a word of the glossary is missing': 'ein Wort des Glossars fehlt',
+  'the original has been changed since': 'das Original wurde seitdem geändert',
+  'nothing came back, so this is the original':
+      'es kam nichts zurück, daher steht hier das Original',
   'it seems to mean something else': 'sie scheint etwas anderes zu bedeuten',
+  'low recognition confidence': 'geringe Erkennungssicherheit',
 
   // Collections
   'Perseus: Greek': 'Perseus: Griechisch',
@@ -129,8 +140,15 @@ const germanMessages = {
   'Volumes of Migne that no other corpus has, with lemma and class of every word':
       'Bände von Migne, die kein anderes Korpus hat, mit Grundform und Wortart jedes Wortes',
   'Latin church fathers in the Vienna editions': 'Lateinische Kirchenväter in den Wiener Ausgaben',
-  'Latin church writers in the editions of Migne':
-      'Lateinische Kirchenschriftsteller in den Ausgaben von Migne',
+  'Patrologia Latina, corrected selections': 'Patrologia Latina, korrigierte Auswahl',
+  'Machine-corrected selections from Migne’s Patrologia Latina, 1,278 works':
+      'Maschinell korrigierte Auswahl aus Mignes Patrologia Latina, 1.278 Werke',
+  'Patrologia Latina (Migne), all volumes': 'Patrologia Latina (Migne), alle Bände',
+  'All 221 volumes of J.-P. Migne’s Patrologia Latina (1844–1864), from public-domain scans, one volume at a time': 'Alle 221 Bände von J.-P. Mignes Patrologia Latina (1844–1864) aus gemeinfreien Scans, Band für Band',
+  'Patrologia Graeca (Migne), all volumes': 'Patrologia Graeca (Migne), alle Bände',
+  'Patrologia Graeca (Migne), single works': 'Patrologia Graeca (Migne), einzelne Werke',
+  'Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, cited by the columns of Migne': 'Werke der griechischen Väter und byzantinischer Autoren aus 102 Bänden und Teilbänden, griechisch, zitiert nach den Spalten von Migne',
+  'All 161 volumes of J.-P. Migne’s Patrologia Graeca (1857–1866), from public-domain OCR and clement315’s CC BY 4.0 Greek text': 'Alle 161 Bände von J.-P. Mignes Patrologia Graeca (1857–1866) aus gemeinfreier OCR und clement315s griechischem Text (CC BY 4.0)',
   'Further editions': 'Weitere Ausgaben',
   'Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae': 'Kommentare zu Aristoteles, Fragmente von Dichtern und Philosophen, Philon, Libanios, Katenen',
   'Fragments of the Greek historians': 'Fragmente der griechischen Historiker',
@@ -154,6 +172,20 @@ const germanMessages = {
       'Syrische Werke von den Oden Salomos bis ins Mittelalter und die Evangelien der Peschitta',
   'Sahidic and Bohairic texts with lemma, class and syntax of every word':
       'Sahidische und bohairische Texte mit Grundform, Wortart und Syntax jedes Wortes',
+  'Bonaventure in four languages': 'Bonaventura in vier Sprachen',
+  'Bonaventure in Latin, French, German and English, from audited public-domain editions': 'Bonaventura auf Latein, Französisch, Deutsch und Englisch, aus geprüften gemeinfreien Ausgaben',
+  'Public-domain theology and classics': 'Gemeinfreie Theologie und Klassiker',
+  'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions': 'Thomas von Aquin, Boethius, Bernhard von Clairvaux, Thomas von Kempen, Julian von Norwich, Benedikt, Jacobus de Voragine und Nikolaus von Kues in geprüften gemeinfreien Ausgaben',
+  'Augustine, after Migne': 'Augustinus nach Migne',
+  'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more': 'Werke Augustins auf Latein nach Buch, Kapitel und Absatz: Bekenntnisse, Gottesstaat, Über die Dreieinigkeit, Predigten zu den Psalmen und zu Johannes, Briefe und rund neunzig weitere',
+  'Ambrose, Jerome and Bede, after Migne': 'Ambrosius, Hieronymus und Beda nach Migne',
+  'Works of three church fathers in Latin: Ambrose on Luke, the Psalms and the duties of the clergy, Jerome on the prophets, Matthew and in his letters, Bede on the Bible, time and nature': 'Werke dreier Kirchenväter auf Latein: Ambrosius zu Lukas, den Psalmen und den Pflichten der Geistlichen, Hieronymus zu den Propheten und Matthäus und in seinen Briefen, Beda zu Bibel, Zeit und Natur',
+  'Vetera Novis: scholastic texts': 'Vetera Novis: scholastische Texte',
+  'Complete works from Vetera Novis (veteranovis.org) with public-domain, CC0 or CC BY 4.0 sources: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and more': 'Vollständige Werke von Vetera Novis (veteranovis.org) mit gemeinfreien, CC0- oder CC-BY-4.0-Quellen: Cajetan, Salmanticenses, Johannes a S. Thoma, Billuart, Alanus ab Insulis, Thomas von Aquin, Bonaventura und weitere',
+  'Vetera Novis: share-alike works': 'Vetera Novis: Share-Alike-Werke',
+  'CC BY-SA 4.0 works from Vetera Novis, mostly Greek philosophical texts; downloadable only and omitted from store builds': 'CC-BY-SA-4.0-Werke von Vetera Novis, überwiegend griechische philosophische Texte; nur zum Herunterladen und nicht in Store-Ausgaben',
+  'SCTA: scholastic commentaries': 'SCTA: scholastische Kommentare',
+  'Latin scholastic commentaries, questions and treatises from the Scholastic Commentaries and Texts Archive (SCTA)': 'Lateinische scholastische Kommentare, Quästionen und Traktate aus dem Scholastic Commentaries and Texts Archive (SCTA)',
 
   // Searches
   'Unclosed or misplaced quotation mark in query':
@@ -243,6 +275,8 @@ const germanMessages = {
   'verse position {0}': 'Versstelle {0}',
   'page without a text left out': 'Seite ohne Text weggelassen',
   'empty page left out': 'leere Seite weggelassen',
+  'empty text line left out': 'leere Textzeile weggelassen',
+  'line without legible tokens': 'Zeile ohne lesbare Wörter',
 
   // Dictionaries, manuscripts and models
   'Wörterbuchnetz cannot be reached: {0}': 'Das Wörterbuchnetz ist nicht zu erreichen: {0}',
@@ -252,7 +286,11 @@ const germanMessages = {
   'Münster cannot be reached: {0}': 'Münster ist nicht zu erreichen: {0}',
   'Münster answered {0}': 'Münster hat mit {0} geantwortet',
   'The answer from Münster cannot be read': 'Die Antwort aus Münster lässt sich nicht lesen',
+  'Name a manuscript such as "01", "03" or "P66", and a verse or chapter of the New Testament': 'Nennen Sie eine Handschrift wie „01“, „03“ oder „P66“ und einen Vers oder ein Kapitel des Neuen Testaments',
   '"{0}" and "{1}" have no passages in common': '„{0}“ und „{1}“ haben keine Stellen gemeinsam',
+  'This version of the app cannot offer texts under {0}':
+      'Diese Fassung der App darf keine Texte unter {0} anbieten',
+  'No folio fits "{0}"': 'Kein Folio passt zu „{0}“',
   '"{0}" and "{1}" have nothing in common': '„{0}“ und „{1}“ haben nichts gemeinsam',
   'The words of "{0}" are not analysed': 'Die Wörter von „{0}“ sind nicht bestimmt',
   'Only {0} of {1} words of "{2}" stand in "{3}"':
@@ -267,6 +305,51 @@ const germanMessages = {
   'Bad state: The browser has stopped this work': 'Der Browser hat diese Arbeit abgebrochen',
   'The model is not on this device': 'Das Modell ist nicht auf diesem Gerät',
   'The model file is incomplete': 'Die Datei des Modells ist unvollständig',
+
+  // Files that cannot be read
+  'Malformed TEI XML: {0}': 'Das ist kein gültiges TEI-XML: {0}',
+  'Malformed {0}: {1}': 'Das ist kein gültiges {0}: {1}',
+  'Expected <alto> root, found <{0}>': 'Erwartet wurde <alto>, gefunden wurde <{0}>',
+  'No <Page> element in ALTO XML': 'Kein Element <Page> im ALTO-XML',
+  'Expected <PcGts> root, found <{0}>': 'Erwartet wurde <PcGts>, gefunden wurde <{0}>',
+  'No <Page> element in PAGE XML': 'Kein Element <Page> im PAGE-XML',
+  'Both library code and shelfmark are required':
+      'Bibliothekssigel und Signatur müssen beide angegeben werden',
+  'Malformed IIIF manifest JSON: {0}': 'Das IIIF-Manifest ist kein gültiges JSON: {0}',
+  'IIIF manifest root must be a JSON object': 'Das IIIF-Manifest muss ein JSON-Objekt sein',
+  'IIIF v2 sequence has no canvases': 'Die IIIF-v2-Sequenz enthält keine Seiten',
+  'Not an IIIF Presentation v2 or v3 manifest':
+      'Das ist kein IIIF-Presentation-Manifest (v2 oder v3)',
+  'Empty table': 'Die Tabelle ist leer',
+  'The table has no column "{0}"': 'Die Tabelle hat keine Spalte „{0}“',
+  'Not a MACULA table': 'Das ist keine Tabelle von MACULA',
+  'More lines than verses': 'Es sind mehr Zeilen als Verse',
+  'No OpenITI magic value in the first line':
+      'In der ersten Zeile fehlt das Kennzeichen von OpenITI',
+  'The file with the footnotes has none: each must start a line with its number, such as %1%2':
+      'Die Datei mit den Fußnoten enthält keine: Jede muss eine Zeile mit ihrer Nummer beginnen, '
+      'zum Beispiel %1%2',
+  'Backup is not valid JSON: {0}': 'Die Sicherung ist kein gültiges JSON: {0}',
+  'Backup must be a JSON object': 'Das ist keine Sicherung: Es muss ein JSON-Objekt sein',
+  'Unsupported backup version: {0}': 'Diese Version der Sicherung wird nicht unterstützt: {0}',
+  'Backup "marks" must be a list': 'Die Sicherung ist beschädigt: „marks“ muss eine Liste sein',
+  'Backup "places" must be an object':
+      'Die Sicherung ist beschädigt: „places“ muss ein Objekt sein',
+  'Each bookmark must be a JSON object':
+      'Die Sicherung ist beschädigt: Jedes Lesezeichen muss ein JSON-Objekt sein',
+  'Bookmark is missing required text fields':
+      'Die Sicherung ist beschädigt: Einem Lesezeichen fehlen Angaben',
+  'Each reading place must be a string':
+      'Die Sicherung ist beschädigt: Jede Lesestelle muss ein Text sein',
+
+  // Work in the background
+  'The browser has stopped this work': 'Der Browser hat diese Arbeit abgebrochen',
+  'The browser worker has been closed': 'Der Browser hat diese Arbeit beendet',
+  'Stopped': 'Abgebrochen',
+  'Unexpected worker message': 'Die Arbeit im Hintergrund hat eine unerwartete Antwort gegeben',
+  'Analysis worker exited unexpectedly': 'Die Analyse im Hintergrund ist unerwartet abgebrochen',
+  'Background worker exited unexpectedly': 'Die Arbeit im Hintergrund ist unerwartet abgebrochen',
+  'The model does not know names': 'Das Modell kennt keine Namen',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'package:archive/archive.dart' show TarDecoder;
 import 'package:crypto/crypto.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart' show download;
 import 'package:http/http.dart' as http;
 
 const _made = 'https://kaikki.org';
@@ -45,14 +46,24 @@ const sources = {
   'oewn': _oewn,
 };
 
-/// Makes the dictionaries whose sources are too large for phones and browsers,
-/// for the web app's site to offer. What the folder has already stays.
+/// Makes the dictionaries and texts whose sources are too large for phones and
+/// browsers, or closed to these, for the web app's site to offer. What the folder has already stays.
+/// Packs that are offered elsewhere (`Collection.madeAt`) are made only if they are named.
 ///
 ///     dart run tool/dictionaries.dart folder [id …]
 Future<void> main(List<String> arguments) async {
   final folder = arguments.first;
   Directory('$folder/src').createSync(recursive: true);
-  final ids = arguments.length > 1 ? arguments.skip(1).toList() : sources.keys.toList();
+  final ids = arguments.length > 1
+      ? arguments.skip(1).toList()
+      : [
+          ...sources.keys,
+          for (final e in catalogue)
+            if (e.alsoMade && e.canBuild) e.info().id,
+          for (final c in collections)
+            if (c.alsoMade && c.madeAt == CatalogueEntry.ourSite)
+              for (final w in await worksOf(c)) w.id,
+        ];
   final missing = [
     for (final id in ids)
       if (!File('$folder/$id.folio.gz').existsSync()) id,
@@ -89,7 +100,21 @@ Future<Wordnet> _wordnet(String id, String folder) async =>
     Wordnet(await utf8.decodeStream(_read(await _source(id, folder))));
 
 Future<void> _make(String id, String folder) async {
-  final info = catalogue.firstWhere((e) => e.info().id == id).info();
+  final entry = (await findEntry(id))!, info = entry.info();
+  if (entry.canBuild) {
+    final client = http.Client();
+    try {
+      final built = await download(entry, client, fresh: true);
+      final packed = GZipCodec(level: 9).encode(built.bytes);
+      File('$folder/$id.folio.gz').writeAsBytesSync(packed);
+      stdout.writeln(
+        '$id: ${_mb(built.bytes.length)} MB, ${_mb(packed.length)} MB packed ${built.warnings}',
+      );
+    } finally {
+      client.close();
+    }
+    return;
+  }
   final file = await _source(id, folder);
   final ImportResult result;
   if (id.startsWith('wikt-')) {

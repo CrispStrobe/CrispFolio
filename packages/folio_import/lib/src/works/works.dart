@@ -17,10 +17,13 @@ import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
 import 'midrash.g.dart' deferred as midrash;
+import 'migne_fathers.g.dart' deferred as migne_fathers;
+import 'migne_latin.g.dart' deferred as migne_latin;
 import 'minor_tractates.g.dart' deferred as minor_tractates;
 import 'papyri.g.dart' deferred as papyri;
 import 'patrologia_graeca.g.dart' deferred as patrologia_graeca;
 import 'patrologia_graeca_migne.g.dart' deferred as patrologia_graeca_migne;
+import 'patrologia_graeca_works.g.dart' deferred as patrologia_graeca_works;
 import 'patrologia_latina.g.dart' deferred as patrologia_latina;
 import 'patrologia_latina_migne.g.dart' deferred as patrologia_latina_migne;
 import 'perseus_greek.g.dart' deferred as perseus_greek;
@@ -61,12 +64,21 @@ Future<String> rowsOf(String collection) async {
     case 'patrologia-latina':
       await patrologia_latina.loadLibrary();
       return patrologia_latina.rows;
+    case 'migne-latin':
+      await migne_latin.loadLibrary();
+      return migne_latin.rows;
+    case 'migne-fathers':
+      await migne_fathers.loadLibrary();
+      return migne_fathers.rows;
     case 'patrologia-latina-migne':
       await patrologia_latina_migne.loadLibrary();
       return patrologia_latina_migne.rows;
     case 'patrologia-graeca-migne':
       await patrologia_graeca_migne.loadLibrary();
       return patrologia_graeca_migne.rows;
+    case 'patrologia-graeca-works':
+      await patrologia_graeca_works.loadLibrary();
+      return patrologia_graeca_works.rows;
     case 'vetera-novis':
       await vetera_novis.loadLibrary();
       return vetera_novis.rows;

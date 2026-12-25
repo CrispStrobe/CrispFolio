@@ -4,6 +4,7 @@ import 'interlinear.dart';
 import 'links.dart';
 import 'match_texts.dart';
 import 'numbering.dart';
+import 'marks_layer.dart';
 import 'pack.dart';
 
 /// A stretch of tokens; [to] is exclusive.
@@ -205,15 +206,16 @@ List<InterlinearUnit> unitsOf(List<InterlinearUnit> units, Stretch line) => [
 ];
 
 /// The text of [s] as it stands alone: with the marks that open its first word
-/// and without those that open the next.
-String stretchText(Pack pack, Stretch s) {
+/// and without those that open the next. With [marks], its words have the
+/// points or accents that were added.
+String stretchText(Pack pack, Stretch s, {bool marks = false, bool caseEndings = true}) {
   if (s.from >= s.to) return '';
-  final text = pack.layer('text')!, after = pack.layer('after')!;
+  final after = pack.layer('after')!;
   final end = pack.end(pack.passageOf(s.to - 1));
   final out = StringBuffer(leadBefore(pack, s.from));
   for (var t = s.from; t < s.to; t++) {
     out
-      ..write(text.value(t))
+      ..write(shownWord(pack, t, marks: marks, caseEndings: caseEndings))
       ..write(t + 1 < s.to || t + 1 == end ? after.value(t) : closing(after.value(t)));
   }
   return out.toString().trim();

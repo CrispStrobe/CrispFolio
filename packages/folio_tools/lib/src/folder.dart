@@ -9,8 +9,11 @@ import 'package:folio_translate/native.dart';
 import 'package:http/http.dart' as http;
 
 import 'analyse_io.dart';
+import 'cancel.dart';
+import 'download.dart';
 import 'library.dart';
 import 'link_models.dart';
+import 'marks.dart';
 import 'meaning.dart';
 import 'models.dart';
 import 'services.dart';
@@ -24,8 +27,10 @@ class FolderLibrary
         ModelLibrary,
         MeaningLibrary,
         LinkingLibrary,
+        MarkingLibrary,
         ServiceLibrary,
-        Listener {
+        Listener,
+        Closeable {
   FolderLibrary(this.folder, {int cacheBytes = 256 * 1024 * 1024})
     : _open = PackCache<Pack>(maxBytes: cacheBytes);
 
@@ -38,6 +43,9 @@ class FolderLibrary
 
   final Directory folder;
   final PackCache<Pack> _open;
+
+  /// How often each text was stored, so that what was read before is not kept.
+  final _stored = <String, int>{};
 
   /// Number of packs currently retained in memory.
   int get cachedCount => _open.length;
@@ -152,8 +160,9 @@ class FolderLibrary
   Future<Pack> open(String id) async {
     final cached = _open.get(id);
     if (cached != null) return cached;
+    final stored = _stored[id];
     final pack = await _readPack(id);
-    _open.put(id, pack, pack.byteLength);
+    if (_stored[id] == stored) _open.put(id, pack, pack.byteLength);
     return pack;
   }
 
@@ -169,6 +178,7 @@ class FolderLibrary
     folder.createSync(recursive: true);
     final part = File('${target.path}.part')..writeAsBytesSync(bytes, flush: true);
     part.renameSync(target.path);
+    _stored[id] = (_stored[id] ?? 0) + 1;
     _open.remove(id);
   }
 
@@ -181,20 +191,38 @@ class FolderLibrary
   @override
   Set<String> get installedModels => {
     for (final m in allModels)
-      if (modelFile(m.id).existsSync() && (m.native == null || nativeLibrary('crispasr') != null))
-        m.id,
+      if (modelFile(m.id).existsSync() && canRun(m)) m.id,
   };
 
+  /// Whether the native library that [model] needs, if any, is here.
+  static bool canRun(LocalModel model) => model.native == null || nativeLibrary('crispasr') != null;
+
   @override
-  Future<Uint8List> analyse(Uint8List text, AnalysisModel model) => analyseText(
-    text,
-    modelFile(model.id).path,
-    model.credit,
-    workers: model.workers(Platform.numberOfProcessors.clamp(1, 8)),
-    onlyNames: model.names,
-  );
+  Future<Uint8List> analyse(Uint8List text, AnalysisModel model, {CancellationToken? cancel}) =>
+      analyseText(
+        text,
+        modelFile(model.id).path,
+        model.credit,
+        workers: model.workers(Platform.numberOfProcessors.clamp(1, 8)),
+        onlyNames: model.names,
+        cancel: cancel ?? CancellationToken.current,
+      );
 
   final _engines = <String, Translator>{};
+  final _encoders = <String, Encoder>{};
+  final _matchers = <String, NativeMatcher>{};
+
+  /// Releases all cached translation and embedding engines held by this library.
+  @override
+  Future<void> close() async {
+    final active = <Object>[..._engines.values, ..._encoders.values, ..._matchers.values];
+    _engines.clear();
+    _encoders.clear();
+    _matchers.clear();
+    for (final engine in active) {
+      if (engine is Closeable) await engine.close();
+    }
+  }
 
   /// `$CRISPASR_LIBRARY` may name the native library of CrispASR, which is
   /// faster. Without it, the engine in Dart does the work where it can, since it
@@ -212,19 +240,39 @@ class FolderLibrary
   /// The native library of CrispEmbed, if there is one, is
   /// about twice as fast as the engine in Dart, or more with a graphics card.
   @override
-  Future<Encoder> encoder(MeaningSearchModel model) async {
+  Future<Encoder> encoder(MeaningSearchModel model) async => _encoders[model.id] ??= () {
     final path = modelFile(model.id).path;
     final threads = Platform.numberOfProcessors;
     if (nativeLibrary('crispembed') case final library?) {
-      return NativeEncoder(library, path, threads: threads.clamp(1, 8));
+      return NativeEncoder(library, path, threads: _nativeThreads);
     }
     return IsolateEncoder(path, workers: (threads - 1).clamp(1, 6));
+  }();
+
+  @override
+  bool get judgesFast => matchingLibrary != null;
+
+  /// Without the native library of CrispEmbed, each worker holds the model in
+  /// memory, unpacked to twice its size.
+  @override
+  Stream<Float32List> judge(WordLinkModel model, List<SentencePair> pairs) {
+    final path = modelFile(model.id).path, processors = Platform.numberOfProcessors;
+    if (matchingLibrary case final library?) {
+      final matcher = _matchers[model.id] ??= NativeMatcher(library, path, threads: _nativeThreads);
+      return matcher.judge(pairs);
+    }
+    return matchWords(path, pairs, workers: processors.clamp(1, 4));
   }
 
-  /// Each worker holds the model in memory, unpacked to twice its size.
   @override
-  Stream<Float32List> judge(WordLinkModel model, List<SentencePair> pairs) =>
-      matchWords(modelFile(model.id).path, pairs, workers: Platform.numberOfProcessors.clamp(1, 4));
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts, {int? workers}) {
+    final path = modelFile(model.id).path;
+    if (nativeLibrary('crispembed') case final library? when NativeMarker.isIn(library)) {
+      return NativeMarker(library, path).mark(texts);
+    }
+    final most = workers ?? Platform.numberOfProcessors - 1;
+    return markTexts(path, texts, workers: most.clamp(1, 6));
+  }
 
   File _directions(String text, String model) {
     _checkId(text);
@@ -246,19 +294,57 @@ class FolderLibrary
     await part.rename(target.path);
   }
 
+  @override
+  Future<Uint8List?> finishedDirections(Uri address) async {
+    final client = http.Client();
+    try {
+      return await fetchFile(address, client);
+    } finally {
+      client.close();
+    }
+  }
+
   /// Downloads [model] into this library.
   Future<void> getModel(
     LocalModel model,
     http.Client client, {
     void Function(double done)? onProgress,
+    Duration pause = const Duration(seconds: 1),
+    CancellationToken? cancel,
   }) async {
+    cancel?.throwIfCancelled();
     final target = modelFile(model.id);
     target.parent.createSync(recursive: true);
     final resumable = !model.convert && model.parts == 1;
-    final workshop = FileWorkshop(File('${target.path}.part'), resume: resumable);
+    // Only what came from the same address can be continued.
+    final address = sha256.convert(utf8.encode(model.address)).toString().substring(0, 12);
+    final part = File('${target.path}${resumable ? '.$address' : ''}.part');
+    for (final old in target.parent.listSync().whereType<File>()) {
+      final name = old.uri.pathSegments.last;
+      if (name.startsWith('${model.id}.gguf.') &&
+          (name.endsWith('.part') || name.endsWith('.part.source')) &&
+          !old.path.startsWith(part.path)) {
+        old.deleteSync();
+      }
+    }
+    final workshop = FileWorkshop(part, resume: resumable);
     var finished = false;
     try {
-      await downloadModel(model, client, workshop, onProgress: onProgress);
+      await downloadModel(
+        model,
+        client,
+        workshop,
+        onProgress: onProgress,
+        pause: pause,
+        cancel: cancel,
+      );
+      for (final Object? engine in [
+        _engines.remove(model.id),
+        _encoders.remove(model.id),
+        _matchers.remove(model.id),
+      ]) {
+        if (engine is Closeable) await engine.close();
+      }
       workshop.finish(target);
       finished = true;
     } finally {
@@ -275,14 +361,37 @@ class FileWorkshop implements ResumableWorkshop {
   final File _part;
   final RandomAccessFile _out;
   late final _weights = File('${_part.path}.weights');
+  late final _source = File('${_part.path}.source');
   RandomAccessFile? _in;
   bool _open = true;
 
   @override
   int get resumeOffset => _out.lengthSync();
 
+  /// Kept beside the partial file, since another run may go on with it.
+  @override
+  FileMark? get source {
+    if (!_source.existsSync()) return null;
+    try {
+      final known = jsonDecode(_source.readAsStringSync()) as Map<String, Object?>;
+      return (etag: known['etag'] as String?, size: known['size'] as int?);
+    } on FormatException {
+      return null;
+    }
+  }
+
+  @override
+  set source(FileMark? mark) => mark == null
+      ? _forgetSource()
+      : _source.writeAsStringSync(jsonEncode({'etag': mark.etag, 'size': mark.size}));
+
+  void _forgetSource() {
+    if (_source.existsSync()) _source.deleteSync();
+  }
+
   @override
   Future<void> reset() async {
+    _forgetSource();
     _out.truncateSync(0);
     _out.setPositionSync(0);
   }
@@ -312,6 +421,7 @@ class FileWorkshop implements ResumableWorkshop {
     _out.closeSync();
     _open = false;
     _part.renameSync(target.path);
+    _forgetSource();
   }
 
   /// Leaves nothing behind but the finished file (or the partial file when
@@ -319,7 +429,14 @@ class FileWorkshop implements ResumableWorkshop {
   void close({bool keepPart = false}) {
     if (_open) _out.closeSync();
     _in?.closeSync();
-    if (!keepPart && _part.existsSync()) _part.deleteSync();
+    if (!keepPart) {
+      if (_part.existsSync()) _part.deleteSync();
+      _forgetSource();
+    }
     if (_weights.existsSync()) _weights.deleteSync();
   }
 }
+
+/// The threads of the native library wait for each other all the time. With one
+/// for each processor, a single other busy program makes it 30 times slower.
+final int _nativeThreads = (Platform.numberOfProcessors ~/ 2).clamp(1, 8);

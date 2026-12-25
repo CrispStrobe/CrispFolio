@@ -3,22 +3,30 @@
 #   native/build.sh linux
 #   native/build.sh android [arm64-v8a armeabi-v7a x86_64]    needs $ANDROID_HOME
 #   native/build.sh macos
+#   native/build.sh ios [iphoneos iphonesimulator]            needs Xcode
+#   native/build.sh windows                                   needs MSVC or MinGW + Ninja
 # The app works without them, with its engines in Dart. The sources are taken from
 # $CRISPASR_SOURCE and $CRISPEMBED_SOURCE, or else downloaded.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 app=$here/../app
 work=${FOLIO_NATIVE_BUILD:-$here/build}
-platform=${1:?linux, android or macos}
+platform=${1:?linux, android, macos, ios or windows}
 shift
-jobs=${JOBS:-$(getconf _NPROCESSORS_ONLN)}
+jobs=${JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)}
 
-source_of() { # name, version, given folder
+source_of() { # name, version or commit, given folder
   if [ -n "$3" ]; then echo "$3"; return; fi
   folder=$work/source/$1-$2
   if [ ! -d "$folder" ]; then
-    git clone -q --depth 1 --branch "$2" --recurse-submodules --shallow-submodules \
-      "https://github.com/CrispStrobe/$1.git" "$folder.part" >&2
+    rm -rf "$folder.part"
+    git init -q "$folder.part"
+    ( # A version or a commit
+      cd "$folder.part"
+      git fetch -q --depth 1 "https://github.com/CrispStrobe/$1.git" "$2"
+      git checkout -q FETCH_HEAD
+      git submodule -q update --init --recursive --depth 1
+    ) >&2
     mv "$folder.part" "$folder"
   fi
   echo "$folder"
@@ -35,8 +43,18 @@ build() { # engine, target name, folder for the result, options for CMake
     { tail -30 "$out.log"; exit 1; }
   ninja -C "$out" -j "$jobs" folio >> "$out.log" 2>&1 || { tail -30 "$out.log"; exit 1; }
   mkdir -p "$result"
-  cp "$out"/libfolio_"$engine".* "$result"/
-  ls -l "$result"/libfolio_"$engine".*
+  copied=0
+  for lib in "$out"/libfolio_"$engine".so "$out"/libfolio_"$engine".dylib "$out"/folio_"$engine".dll; do
+    if [ -f "$lib" ]; then
+      cp "$lib" "$result"/
+      ls -l "$result"/"$(basename "$lib")"
+      copied=1
+    fi
+  done
+  if [ "$copied" -eq 0 ]; then
+    echo "No built library found in $out for $engine" >&2
+    exit 1
+  fi
 }
 
 both() {
@@ -46,12 +64,59 @@ both() {
 
 mkdir -p "$work"
 asr=$(source_of CrispASR v0.8.61 "${CRISPASR_SOURCE:-}")
-embed=$(source_of CrispEmbed v0.17.21 "${CRISPEMBED_SOURCE:-}")
+embed=$(source_of CrispEmbed 196fd68d36e80e3e313050764138c650e4721371 "${CRISPEMBED_SOURCE:-}")
+# The App Store takes libraries only as frameworks, not as single files.
+framework() { # engine, SDK, folder of the library
+  name=folio_$1
+  bundle=$3/$name.framework
+  case $2 in iphoneos) system=iPhoneOS ;; *) system=iPhoneSimulator ;; esac
+  rm -rf "$bundle"
+  mkdir -p "$bundle"
+  mv "$3/lib$name.dylib" "$bundle/$name"
+  cat > "$bundle/Info.plist" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleExecutable</key><string>$name</string>
+  <key>CFBundleIdentifier</key><string>folio.engine.$1</string>
+  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+  <key>CFBundleName</key><string>$name</string>
+  <key>CFBundlePackageType</key><string>FMWK</string>
+  <key>CFBundleShortVersionString</key><string>1.0</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleSupportedPlatforms</key><array><string>$system</string></array>
+  <key>MinimumOSVersion</key><string>$ios</string>
+</dict>
+</plist>
+EOF
+}
+ios=15.0
 case $platform in
   linux) both linux "$app/linux/engines" ;;
   macos)
     both macos "$app/macos/engines" -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" \
       -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0
+    ;;
+  ios)
+    [ $# -gt 0 ] || set -- iphoneos
+    for sdk in "$@"; do
+      case $sdk in
+        iphoneos|iphonesimulator) ;;
+        *) echo "Unknown iOS SDK $sdk (expected iphoneos or iphonesimulator)" >&2; exit 1 ;;
+      esac
+      # The models for CrispASR are too large for phones.
+      build crispembed "ios-$sdk" "$app/ios/engines/$sdk" \
+        -DCMAKE_SYSTEM_NAME=iOS \
+        -DCMAKE_OSX_SYSROOT="$sdk" \
+        -DCMAKE_OSX_ARCHITECTURES=arm64 \
+        -DCMAKE_OSX_DEPLOYMENT_TARGET=$ios
+      framework crispembed "$sdk" "$app/ios/engines/$sdk"
+    done
+    ;;
+  windows)
+    both windows "$app/windows/engines"
     ;;
   android)
     ndk=${ANDROID_NDK_HOME:-$(ls -d "$ANDROID_HOME"/ndk/* | tail -1)}

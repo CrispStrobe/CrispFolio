@@ -8,6 +8,7 @@ Checked in December 2026 against the publishers' own statements.
 |---|---|---|---|
 | `sblgnt` | SBLGNT with MACULA Greek | CC BY 4.0 | Its copy of the UBS semantic domains is left out ("used with permission"); `ubs-greek` gives them under an open licence. Roles, subjects and references of pronouns are kept. The apparatus comes from Faithlife/SBLGNT, CC BY 4.0: 6,934 places where Westcott-Hort, Tregelles, Nestle-Aland 28 or Robinson-Pierpont differ |
 | `wlc` | Leningrad Codex with MACULA Hebrew | CC BY 4.0 | Includes Open Scriptures morphology; UBS dictionary columns left out, see `ubs-hebrew` |
+| `mishnah` | Mishnah after the Kaufmann manuscript, ed. Dan Be'eri, from Sefaria-Export | Public domain | Pointed throughout, 63 tractates. The letters that count the sentences are left out, the references to the Bible in brackets are kept |
 | `lxx-swete` | Swete, text from nathans/lxx-swete, analysis from QuantForgeSoftware/lxx | CC BY-SA 4.0 | The analysed text alone lacks 24,000 of 588,000 words, so only its analysis is used. Automatic (Morpheus), not checked by hand. Ecclesiastes is missing in both |
 | `bdb` | Open Scriptures Hebrew Lexicon | CC BY 4.0 | More than half of the articles are outlines |
 | `tbesg`, `lsj` | STEPBible | CC BY 4.0 | |
@@ -54,6 +55,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `diorisis` | The Diorisis Ancient Greek Corpus, figshare 6187256 | 820 | CC BY-SA 3.0 | 10.2 million words, converted from Beta Code. The page says CC BY 4.0, but every file says CC BY-SA 3.0 US, so that is what we name. Where the program could not decide, all analyses are kept. Figshare refuses web pages, so not in the web app |
 | `patrologia-graeca` | Calfa and GREgORI, Zenodo 19915273 | 28 | CC BY 4.0 | Recognised and analysed by a program. Cited by page and line of the scan, not by Migne's columns |
 | `patrologia-graeca-migne` | Internet Archive `pub_patrologia-graeca` (157 volumes), other public-domain Internet Archive copies for volumes 41–44, and clement315’s Greek text for 99 volumes (102 parts) at commit `7f6462d` | 164 works, covering all 161 volumes | Public domain; clement315 texts CC BY 4.0 | Complete Migne Series Graeca. clement315’s Greek-only text is used where available; the rest is raw Internet Archive OCR (microfilm and scans). Volumes 41–44 are from Google-digitised public-domain copies. OCR is not proofread |
+| `patrologia-graeca-works` | clement315/Patrologiae-Graecae-Patris-Migne at commit `7f6462d` | 1,985 works from 102 volumes and parts | CC BY 4.0 | 21.9 million words, Greek only. Recognised by a program; volume 9 is corrected. Cited by Migne's columns: `585.2` is the second paragraph in column 585. Authors that the titles do not name come from `tool/generate_works.py` |
 | `csel`, `patrologia-latina`, `editions` | OpenGreekAndLatin: csel-dev, patrologia_latina-dev, cag-dev, fragmentary-dev, catenae-dev, philo-dev, libanius-dev, athenaeus-dev, church_fathers-dev, Latin, DigitalMarmorParium | 271, 1,278 and 96 | CC BY-SA 4.0 | Recognised by a program, corrected in part. `patrologia-latina` holds 1,278 machine-corrected selections; `editions` also has the two editions of the Library of Digital Latin Texts |
 | `patrologia-latina-migne` | Internet Archive `pub_patrologia-latina` (218 volumes) and other public-domain copies for volumes 43, 76 and 86 | 221 volumes | Public domain | Complete Migne Series Latina (1844–1864), one volume per work. Raw OCR of microfilm and library scans; not proofread. The public-domain Migne volumes are also the source of the corrected selections in `patrologia-latina` |
 | `dfhg` | Digital Fragmenta Historicorum Graecorum | 972 | CC BY-SA 4.0 | Greek with Müller's notes, and his Latin translation as texts of their own |
@@ -65,16 +67,8 @@ are listed in `tool/works_without_text.txt` and left out.
 | `syriac` | Digital Syriac Corpus, srophe/syriac-corpus | 632 | CC BY 4.0 | |
 | `coptic` | Coptic Scriptorium, corpora | 74 | CC BY 4.0 | Lemma, class and syntax. The Sahidic New Testament (sahidica) has terms of its own and is left out |
 | `sefaria` | Sefaria-Export | 139 | Public domain, CC BY-SA, CC BY | Mishnah (Romm, Vilna 1913), Babylonian Talmud (Wikisource), Jerusalem Talmud (Guggenheimer). The server refuses web pages, so not in the web app |
-| `vetera-novis` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/vetera-novis/works`) | 241 | Public domain, CC0 1.0 or CC BY 4.0 per work | Complete works from [Vetera Novis](https://veteranovis.org) whose source and transcription components are only PD/CC0/CC BY: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and others. Original language only; translations stay on veteranovis.org. Per-work licence and attribution are in the TEI header and `manifest.jsonl`; mirrored 2026-12-25. API exports have no CORS, so the app reads the mirrored TEI |
+| `vetera-novis` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/vetera-novis/works`) | 238 | Public domain, CC0 1.0 or CC BY 4.0 per work | Complete works from [Vetera Novis](https://veteranovis.org) whose source and transcription components are only PD/CC0/CC BY: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and others. Original language only; translations stay on veteranovis.org. Per-work licence and attribution are in the TEI header and `manifest.jsonl`; mirrored 2026-12-25. API exports have no CORS, so the app reads the mirrored TEI |
 | `vetera-novis-sa` | Vetera Novis, mirrored TEI exports (`cstr/crispfolio-sources/vetera-novis/works`) | 80 | CC BY-SA 4.0 | Complete works with CC BY-SA source/transcription components, mostly Greek (Plato, Aristotle, Plotinus and others). Downloadable only; omitted from store builds |
-| `idealism-edition` | Edition Deutscher Idealismus, ten author sites (`idealismedition.com`), mirrored TEI from `cstr/crispfolio-sources/authors` | 305 volumes | CC BY 4.0 (transcription/markup/TEI); public-domain texts | Fichte (11), Schelling (14), Hegel (16), Jacobi (8), Reinhold (6), Maimon (7), Schulze (3), Herder (32), Goethe (143), Schiller (65). 305 DTABf TEI files, 306 MB; all downloadable individually from the edition sites. Attribution: Giuliano Infantino, respective edition and version, CC BY 4.0. Tools data not mirrored |
-| `byzantine-nt` | [`byztxt/byzantine-majority-text`](https://github.com/byztxt/byzantine-majority-text) at commit `ec71074459e13b7ef9c3831fcc804d5e364f2dfc`, `editions/rp2018-2023/tei/unaccented/` | 27 books | Public domain / CC0 1.0 | Robinson–Pierpont *The New Testament in the Original Greek: Byzantine Textform* (RP2018 with 2023 adjustments), unaccented and unaspirated Greek TEI; 3.7 MB. Mirrored under `authors/new-testament/works/<book>/byztxt-rp2018-2023/grc-unaccented-tei.xml`; snapshot `tool/byztxt_works.json`; mirror script `tool/mirror_byztxt.py` |
-| `ben-yehuda` | Project Ben-Yehuda `public_domain_dump` at commit `5e4277fead7b565f32cc4b352abd3565023a77d8`, with HeOCR/htext per-entry rights index at `dfd22d675b41a2f69730606c99980ed32d5d830b` | 715 works | Public domain | Unpointed (`txt_stripped`) Hebrew works public domain in Israel and the US: every author/translator has a recorded death year ≤1955, every source edition is dated 1856–1930, and PBY's dump licence is public domain. Mirrored under `authors/<author>/works/<pby-id>/project-ben-yehuda/he-plain.txt`; snapshot `tool/ben_yehuda_works.json`; mirror script `tool/mirror_ben_yehuda.py`. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
-| `greek-nt-editions` | [`byztxt`](https://github.com/byztxt): `greektext-westcott-hort`, `greektext-elzevir`, `greektext-stephens`, `greektext-scrivener`, `greektext-antoniades` at the commits in `tool/greek_editions_works.json` | 135 books (27 × 5) | Public domain | Five additional unaccented New Testament editions: Westcott–Hort (1881), Elzevir (1633), Stephanus (1550), Scrivener (1894), Antoniades (1904/1912). Textonly Beta Code converted to Unicode Greek; 8.3 MB; mirrored under `authors/new-testament/works/<book>/byztxt-<edition>/grc-unaccented-text.txt`; snapshot `tool/greek_editions_works.json`; mirror script `tool/mirror_greek_editions.py` |
-| `tosefta` | Sefaria, Lieberman Edition (JTS 2001), via `Sefaria-Export` (pinned in `tool/sefaria_hebrew_works.json`) | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text of the Tosefta from the Lieberman edition; mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`; mirror script `tool/mirror_sefaria_hebrew.py`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
-| `sefaria-classics` | Sefaria-Export (public-domain editions), per-version registry in `tool/sefaria_hebrew_works.json` | 10 works | Public domain | Unpointed Hebrew: Shulchan Arukh (Orach Chayim, Yoreh De'ah, Even HaEzer, Choshen Mishpat; Lemberg 1886–1898), Guide for the Perplexed (tr. Samuel ibn Tibbon), Eight Chapters, Akeidat Yitzchak (1849), The Wars of the Lord (1866), HaEmunot veHaDeot (1864), Ohr Hashem (1859); 26 MB; mirrored under `authors/<author>/works/<work>/<source>/he-json.json`. Seven files differed in SHA-256 from HeOCR's older registry (Sefaria regenerated the GCS/API JSON); the JSON licence fields were checked before writing |
-| `midrash` | Sefaria-Export per-version registry (`data/sefaria/v3/sources.v3.json`, pinned in `tool/sefaria_hebrew_works.json`) | 21 works | Public domain, except Pesikta DeRav Kahana CC BY 4.0 | Unpointed Hebrew midrashim: Aggadat Bereshit, Bereshit Rabbah, Mekhilta DeRabbi Shimon Ben Yochai, Midrash Aggadah, six Midrash Lekach Tov books, Midrash Sekhel Tov, Midrash Shmuel, Midrash Tanchuma Buber, Midrash Tehillim, Pesikta DeRav Kahana (Mandelbaum ed.), Pesikta Rabbati, Seder Olam Zutta, Sefer HaYashar, Sifrei Aggadah on Esther, Tanna DeBei Eliyahu Rabbah/Zuta; 18.9 MB. Mirrored under `authors/midrash/works/<work>/sefaria-midrash/he-json.json` |
-| `minor-tractates` | Sefaria-Export, Talmud Bavli Vilna 1883 edition | 13 works | Public domain | Unpointed Hebrew/Aramaic minor tractates: Avadim, Derekh Eretz Rabbah/Zuta, Gerim, Kallah, Kallah Rabbati, Kutim, Mezuzah, Sefer Torah, Semachot, Soferim, Tefillin, Tzitzit; 0.5 MB. Mirrored under `authors/talmud/works/<tractate>/sefaria-vilna-minor-tractates/he-json.json` |
 
 ## Word-aligned translations
 
@@ -137,75 +131,63 @@ Checked in December 2026; the cleared rows are now in the catalogue and on Huggi
 
 Vetera Novis (veteranovis.org) had 346 works on 2026-12-25. We mirrored the 321 complete works whose
 components are only public domain, CC0 or CC BY 4.0 (241 works, collection `vetera-novis`) or also
-include CC BY-SA 4.0 (80 works, collection `vetera-novis-sa`). Thirteen works with permission-only
+include CC BY-SA 4.0 (80 works, collection `vetera-novis-sa`). Three of the 241, Augustine’s
+*City of God*, *Confessions* and *On the Trinity*, are there in English only; their Latin files hold
+nothing but headings, so the collection leaves them out. Thirteen works with permission-only
 components (display/redistribution permission; e.g. Suárez, Molina, some Cajetan and Báñez, Scotus)
 and 15 incomplete works are left out. The snapshot is `tool/vetera_novis_works.json`; the TEI
-files (204 MB) are mirrored under `authors/<author>/works/<work>/vetera-novis/<lang>-tei.xml`
-in `cstr/crispfolio-sources` (commit `5406824` before the catalog move), with per-work rows in
-`catalog/` and `manifest.jsonl`. `tool/mirror_vetera_novis.py`
+files (204 MB) are mirrored under `vetera-novis/works/` in `cstr/crispfolio-sources` (first in commit
+`5406824`), with `vetera-novis/manifest.jsonl` and `README.md`. The app names this
+commit in its addresses, since the folders on `main` were moved later that day. `tool/mirror_vetera_novis.py`
 refreshes the mirror. Could we integrate the API directly? `https://api.scholathomistica.com/api/works`
-exports TEI, JSON, Markdown, TXT, EPUB and PDF, and its TEI imports through `importTei`, but the
+exports TEI, JSON, Markdown, TXT, EPUB and PDF, and its TEI imports through `importVeteraNovis`, but the
 API has no CORS headers and its robots file disallows `/api`, so the app uses the HF mirror. The
 GitHub repository `julioalonzom/vetera-novis-diplomatic` (CC BY 4.0) has page-by-page diplomatic
 Latin for 24 works only; `julioalonzom` on Hugging Face has the CC BY 4.0 `lector-bench` OCR
 benchmark and Lector/Interpres models, not a full Vetera Novis corpus dataset.
 
-### Unvocalized Greek and Hebrew
+### Augustine in Latin (Latin Wikisource)
 
-For live auto-diacritics, unvocalized collections were added on 2026-12-25:
-`byzantine-nt` (27 unaccented, unaspirated Robinson–Pierpont Byzantine Greek NT books, CC0
-1.0/public domain, 3.7 MB), `greek-nt-editions` (135 books across five more unaccented Greek NT
-editions, public domain, 8.3 MB), `ben-yehuda` (715 unpointed Project Ben-Yehuda public-domain
-Hebrew works, 22.8 MB), `tosefta` (33 unpointed Tosefta tractates, Lieberman edition, CC BY 4.0,
-5.5 MB), `sefaria-classics` (10 unpointed public-domain Hebrew works, 26.0 MB), `midrash`
-(21 unpointed midrashim, 18.9 MB) and `minor-tractates` (13 unpointed minor tractates, 0.5 MB).
-All are mirrored in `cstr/crispfolio-sources` under the catalog hierarchy and are store-safe. The PBY
-selection was audited per work from the HeOCR/htext rights index and its creator death-year
-table; Sefaria works use its per-version registry and each JSON file's own `license` field.
-Snapshots: `tool/byztxt_works.json`, `tool/greek_editions_works.json`,
-`tool/ben_yehuda_works.json`, `tool/sefaria_hebrew_works.json`. Tests of the crisp-diacritics
-fonts on the first two corpora and the problems found are recorded in
-`CrispStrobe/crisp-diacritics/PLAN.md`.
+The pages marked "(ed. Migne)" have the edition of J.-P. Migne (Paris 1841, public domain), encoded by
+Corpus Corporum of the University of Zurich. Wikisource offers them under CC BY-SA 4.0, and so do
+we; the terms of Corpus Corporum itself could not be read on 2026-12-25, as its server did not
+answer. `tool/migne_works.json` names page, version and division of each of the 97 works. All were
+compared with the CSEL and Patrologia Latina files where these have the work.
 
-### Catalog layout
+Left out: pages whose source is augustinus.it (no open licence); *De consensu evangelistarum* and
+*De vera religione*, which contain another work; *Enchiridion*, *Soliloquia*, *Sermones de scripturis*
+and *Ad Simplicianum*, which are incomplete; *De octo Dulcitii quaestionibus*, whose questions have no
+regular numbers. The collections `csel` and `patrologia-latina` have most of these.
 
-The Hugging Face mirror is organized by **author → work → source → variant**:
+### Ambrose, Jerome and Bede in Latin (Latin Wikisource)
 
-```text
-authors/<author>/works/<work>/<source>/<variant>.<ext>
-catalog/authors.jsonl
-catalog/works.jsonl
-catalog/sources.jsonl
-catalog/variants.jsonl
-manifest.jsonl
-```
+The same source and terms as Augustine: 38 works of Ambrose, 30 of Jerome and 27 of Bede, only from
+pages that name Corpus Corporum as their source. `tool/migne_fathers.json` has pages, versions and
+divisions. The packs for browsers are in `cstr/crispfolio-sources` on Hugging Face, folder `packs/`, as our
+site has no room for them. **After a change of `importMigne`** make them again with
+`dart run tool/dictionaries.dart <folder> <ids>` (Wikisource answers 429 if asked for all at once), upload
+them, and put the new commit into `madeAt` of the collection.
 
-`tool/build_hf_catalog.py` checks every file and writes the catalog tables, the root
-`manifest.jsonl`, the dataset card and the audit snapshots. Multi-work editions are carried as
-volume/collection works (for example Bonaventure *Opera omnia*, Migne volumes and the Idealism
-Edition volumes) until they are split into individual works. The old source-first paths are no
-longer used.
+Commentaries of Jerome are cited by chapter and verse of the Bible (*In Matth.* 1.18), with the book of the
+commentary before it in the longer ones. In most of Bede, and in Ambrose's *De Iacob*, *Explanatio symboli* and
+Jerome's *In Ecclesiasten*, Migne has no numbers below the chapter: we count the paragraphs, and divide those
+of more than 500 words. The page numbers of Vallarsi and of the Maurists are marks, like the columns.
 
-### Edition Deutscher Idealismus
-
-All **305 TEI volumes** (DTABf) of the Edition Deutscher Idealismus were mirrored on 2026-12-25:
-Fichte 11, Schelling 14, Hegel 16, Jacobi 8, Reinhold 6, Maimon 7, Schulze 3, Herder 32,
-Goethe 143, Schiller 65; about 306 MB. The underlying texts are public domain, while
-transcription, markup and TEI are CC BY 4.0 by Giuliano Infantino / the respective edition and
-version. Each volume is one work at its edition version, for example
-`authors/hegel/works/gw-1/idealism-edition/de-tei-1.13.xml`. Their analysis tools (five static
-JSON tools covering only the seven authors Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon
-and Schulze, about 22 MB) were **not** mirrored; we will build our own analyses. Snapshot:
-`tool/idealism_works.json`; mirror script: `tool/mirror_idealism.py`.
+Left out: Bede's *Homiliae* (garbled by an automatic translation), *Martyrologium* (two editions mixed), *De
+orthographia* (another source) and doubtful or spurious works; his *Historia ecclesiastica* is not Migne's text
+there; Plummer's edition of 1896 is in the collection of Perseus. Jerome's *Contra Pelagianos*, *De viris illustribus*, *Quaestiones in Genesim* and
+the lives of Paul, Malchus and Hilarion (no source named, or another one) and *In Titum* (its page has the text
+of *In Philemonem*). Ambrose's *Hexaemeron* (no source named) and his 21st sermon on Psalm 118, whose page
+repeats the 20th.
 
 ### Cleared-source aggregation
 
 Per-item dates, evidence links, verdicts and source hashes are in `tool/hf_clearance.json`.
-`tool/aggregate_hf.py` verifies the hashes; `tool/build_hf_catalog.py` builds the author/work/source/variant catalog and dataset card for the Hugging Face dataset
+`tool/aggregate_hf.py` verifies the hashes and builds the Hugging Face dataset
 [`cstr/crispfolio-sources`](https://huggingface.co/datasets/cstr/crispfolio-sources)
 (published 2026-12-24; updated 2026-12-25 to 38 mirrored files, about 80 MB). The app exposes the Bonaventure and other
 cleared texts through the `bonaventure` (24 works) and `public-domain` (15 works) collections, plus
-the separate `scta` collection (213 works). Their readers use `importOcr`, which removes the known
+the separate `scta` collection (210 works; three of its files hold no text). Their readers use `importOcr`, which removes the known
 Archive.org/Google digitisation boilerplate while preserving the printed OCR text and its warnings. A build with `--dart-define=FOLIO_STORE_BUILD=true`
 omits every CC BY-NC or share-alike pack from the catalogue, collections and reading aids.
 

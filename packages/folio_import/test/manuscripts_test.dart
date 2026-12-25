@@ -1,3 +1,4 @@
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:test/test.dart';
 
@@ -37,5 +38,105 @@ void main() {
 
   test('an answer that is no XML is refused', () {
     expect(() => manuscriptReadings('Service unavailable'), throwsFormatException);
+    expect(() => manuscriptTranscripts('Service unavailable'), throwsFormatException);
+  });
+
+  test('Gregory-Aland witness sigla map to NTVMR docIDs and transcript URLs', () {
+    expect(manuscriptDocId('01'), 20001);
+    expect(manuscriptDocId('01*'), 20001);
+    expect(manuscriptDocId('03C1'), 20003);
+    expect(manuscriptDocId('P45'), 10045);
+    expect(manuscriptDocId('p66'), 10066);
+    expect(manuscriptDocId('33'), 30033);
+    expect(manuscriptDocId('1739'), 31739);
+    expect(manuscriptDocId('L844'), 40844);
+    expect(manuscriptDocId('..'), isNull);
+    expect(manuscriptDocId('L:V>'), isNull);
+    expect(
+      '${manuscriptTranscriptAddress('01*', 'MRK.1.1')}',
+      'https://ntvmr.uni-muenster.de/community/vmr/api/transcript/get/'
+          '?docID=20001&indexContent=Mark.1.1&format=teiraw',
+    );
+    expect(
+      '${manuscriptTranscriptAddress('P66', 'JHN.1')}',
+      'https://ntvmr.uni-muenster.de/community/vmr/api/transcript/get/'
+          '?docID=10066&indexContent=John.1&format=teiraw',
+    );
+    expect(manuscriptTranscriptAddress('01', 'GEN.1.1'), isNull);
+  });
+
+  test('TEI manuscript transcriptions merge split verses, supplied text, and corrections', () {
+    const xml = '''
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <text><body>
+    <div type="book" n="B02">
+      <div type="chapter" n="B02K1">
+        <ab n="B02K1V1" part="I">
+          <w>αρχη</w>
+          <w>του</w>
+          <w><unclear>ευ</unclear><lb break="no"/>αγγε<supplied>λιου</supplied></w>
+        </ab>
+        <ab n="B02K1V1" part="F">
+          <w><abbr type="nomSac"><hi rend="overline">ιυ</hi></abbr></w>
+          <w><abbr type="nomSac"><hi rend="overline">χυ</hi></abbr></w>
+          <app>
+            <rdg type="orig"></rdg>
+            <rdg type="corr" hand="C1"><w>υυ</w><w>θυ</w></rdg>
+          </app>
+        </ab>
+      </div>
+    </div>
+  </body></text>
+</TEI>
+''';
+    final verses = manuscriptTranscripts(xml);
+    expect(verses, hasLength(1));
+    expect(verses.single.ref, 'MRK.1.1');
+    expect(verses.single.text, 'αρχη του ευαγγε[λιου] ιυ χυ');
+    expect(verses.single.corrections, [(orig: '', corr: 'υυ θυ', hand: 'C1')]);
+
+    final imported = importManuscriptTranscript(
+      xml,
+      PackInfo(
+        id: 'ga-01',
+        title: 'Codex Sinaiticus (01)',
+        language: 'grc',
+        licence: Licence.parse('CC-BY-4.0'),
+        attribution: manuscriptCredit,
+        source: 'https://ntvmr.uni-muenster.de',
+      ),
+    );
+    final pack = Pack.open(imported.pack.build());
+    expect(pack.passageCount, 1);
+    expect(pack.refs[0], 'MRK.1.1');
+    expect(pack.passageText(0), 'αρχη του ευαγγε[λιου] ιυ χυ');
+    expect(
+      pack.annotations.where((a) => a.type == 'note').single.data['text'],
+      '(om.) → υυ θυ (C1)',
+    );
+  });
+
+  test('verses are found by either name that Münster gives them', () {
+    const xml = '''
+<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+  <ab n="Mark.1.1" xml:id="_Mark.1.1.P360.I1"><w>αρχη</w> <w>του</w></ab>
+  <ab n="1Cor.13.2"><w>καν</w></ab>
+  <ab n="Phlm.1.3"><w>χαρις</w></ab>
+  <ab n="B04K7V1"><w>μετα</w></ab>
+  <ab n="Gen.1.1"><w>εν</w></ab>
+</body></text></TEI>''';
+    expect(
+      [for (final v in manuscriptTranscripts(xml)) '${v.ref} ${v.text}'],
+      ['MRK.1.1 αρχη του', '1CO.13.2 καν', 'PHM.1.3 χαρις', 'JHN.7.1 μετα'],
+    );
+  });
+
+  test('words of a correction in the margin stay apart', () {
+    const xml = '''
+<TEI><ab n="B02K1V1"><app>
+  <rdg type="orig" hand="firsthand"><w>και</w></rdg>
+  <rdg type="corr" hand="corrector"><seg type="margin"><w>και</w> <w>ει<lb break="no"/>πεν</w></seg></rdg>
+</app></ab></TEI>''';
+    expect(manuscriptTranscripts(xml).single.corrections.single.corr, 'και ειπεν');
   });
 }

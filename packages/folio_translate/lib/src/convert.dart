@@ -40,10 +40,25 @@ Future<void> convertMarian({
     throw const FormatException('Models with two vocabularies are not supported');
   }
   final size = number('d_model'), vocabularySize = number('vocab_size');
+  if (size <= 0 || vocabularySize <= 0) {
+    throw const FormatException('Invalid model dimensions');
+  }
   final tokens = List.filled(vocabularySize, '');
-  (jsonDecode(vocabulary) as Map<String, Object?>).forEach((t, id) => tokens[id as int] = t);
+  (jsonDecode(vocabulary) as Map<String, Object?>).forEach((t, id) {
+    if (id is! int || id < 0 || id >= vocabularySize) {
+      throw FormatException('Invalid token id "$id" in vocabulary');
+    }
+    tokens[id] = t;
+  });
 
-  final headerSize = ByteData.sublistView(await weights(0, 8)).getUint32(0, Endian.little);
+  final headerLenBytes = await weights(0, 8);
+  if (headerLenBytes.length < 8) throw const FormatException('Truncated safetensors header');
+  final headerData = ByteData.sublistView(headerLenBytes);
+  final headerSize = headerData.getUint32(0, Endian.little);
+  final headerHigh = headerData.getUint32(4, Endian.little);
+  if (headerHigh != 0 || headerSize == 0 || headerSize > (64 << 20)) {
+    throw const FormatException('Invalid safetensors header size');
+  }
   final header = jsonDecode(utf8.decode(await weights(8, 8 + headerSize))) as Map<String, Object?>;
 
   // Which matrices there are.
@@ -56,8 +71,15 @@ Future<void> convertMarian({
     final entry = value as Map<String, Object?>;
     if (entry['dtype'] != 'F32') throw FormatException('Unsupported numbers: ${entry['dtype']}');
     var shape = (entry['shape'] as List).cast<int>();
+    if (shape.isEmpty || shape.any((d) => d <= 0)) {
+      throw FormatException('Invalid shape for matrix "$key"');
+    }
     if (name == 'final_logits_bias') shape = [shape.last];
     final [from, to] = (entry['data_offsets'] as List).cast<int>();
+    final expectedBytes = shape.fold(4, (a, b) => a * b);
+    if (from < 0 || to < from || to - from != expectedBytes) {
+      throw FormatException('Invalid byte range for matrix "$key"');
+    }
     final plain = shape.length == 1 || shape.last % 32 != 0;
     matrices.add((
       name: name,

@@ -79,12 +79,53 @@ passages of a language point much the same way, so the average of the text is su
 That matters: of 200 verses of the Qur'an, the small model put the right one of 200
 German verses first for 15 % without it and for 73 % with it; Vulgate to Luther 83 %,
 Hebrew 72 %, Greek New Testament 73 %, Septuagint 62 %. `multilingual-e5-base` reaches
-86 to 92 %. Topics of one or two words give far weaker results than sentences.
+86 to 92 %.
+What the user types has no text whose average could be subtracted. `withoutStyle` therefore takes
+away what words, everyday sentences and verses in several languages have in common; 18 directions
+at right angles to each other (`tool/meaning_styles.dart`) hold that. With it, the small model puts
+the right verse first, of all verses of the other text:
+
+| Typed verse, searched in | Before | Now |
+|---|---|---|
+| Luther in the King James Bible, and back | 80, 59 % | 89, 83 % |
+| Vulgate in Luther | 32 % | 57 % |
+| Van Dyck (Arabic) in Luther, and back | 6, 41 % | 56, 59 % |
+| Hebrew Bible in Luther, and back | 0, 22 % | 24, 26 % |
+| Qur'an: English (Pickthall) in German, and back | 53, 60 % | 74, 75 % |
+| Qur'an: Arabic in German | 6 % | 35 % |
+
+The larger model gains as much: 71 to 86 % from Pickthall and 5 to 61 % from Arabic, both in the
+German Qur'an. Arabic and Hebrew gained also because the vowel signs are now left out of what is typed, as they are
+from the texts. Neither Luther, the King James Bible nor the Qur'an took part in the 18 directions;
+the Vulgate and Van Dyck did.
+
+One to three words tell the model little. `Meaning.directionIn` therefore looks for passages that
+have them, in the text itself and in other texts of the same work, two for each language, and adds the
+average direction of the same passages in the text to search. In other works, it takes the average of the passages found.
+The language whose passages fit the model's idea of the words best counts, for `Gift` is poison
+in German. Of the first ten verses, so many were right for things and ideas whose verses ACAI
+lists (every eighth of its topics, 47 in English and 51 in French, fewer for the Hebrew Bible):
+
+| Topic typed in | English, before | now | French, before | now |
+|---|---|---|---|---|
+| King James Bible | 32 % | 36 % | 17 % | 44 % |
+| Luther | 12 % | 32 % | 9 % | 38 % |
+| Segond | 23 % | 38 % | 40 % | 54 % |
+| Vulgate | 13 % | 26 % | 15 % | 41 % |
+| Hebrew Bible | 4 % | 36 % | 6 % | 47 % |
+| Van Dyck | 6 % | 24 % | 4 % | 34 % |
+
+This works as far as a translation with the word is installed. ACAI starts from the words of the
+original texts, so verses that have the word are often right by definition.
 MiqraBERT, a model for the Hebrew Bible alone, can be chosen for Hebrew texts, with
 `--model=meaning-hebrew`. It is not the default: for 724 verses with
 a known parallel (such as 2 Kings 18 and Isaiah 36) it put the right verse of the other book
 first for 95 %, the small model for 97 %, and where fewer than 40 % of the words are shared, 74 %
 against 82 %. It gives other hints, though, and knows no other language.
+For nine large Bibles (`finishedMeanings`) the site has the directions already, 3 to 14 MB each, made
+by `tool/meanings.dart`. `beginMeaning` fetches them. They name a digest of the words as the model
+reads them, and serve only for a text with the same one; otherwise the device computes them. To look
+for passages like one in such a text, no model is needed then; for words of one's own it is.
 
 ## Translations
 
@@ -128,6 +169,18 @@ against 82 %. It gives other hints, though, and knows no other language.
   numbers leave out most small words, so the true rates are probably lower, as for Hebrew below.
   Latin with English was only judged by eye. The whole Iliad takes 15 minutes on four cores, a
   dialogue half a minute; a worker in a browser does about 180 words of both texts in a second.
+  With CrispEmbed (`NativeMatcher`) it is over four times as fast: the 9,900 words of the Crito
+  and its translation take 6 s and not 26 s on four cores, with two threads. It must not get a
+  thread for each core: with four, one other busy program makes it 30 times slower, because
+  the threads wait for each other. The error rate is the same (21.8 % without other texts
+  to learn from).
+- Both models come as finished files, made by `folio_tools/tool/convert_links.dart` from what the
+  authors have published. CrispEmbed reads the same files.
+- The app links the words without asking (`_linkAlone` in `reader/body.dart`) when a translation
+  is put beside a text and `isSoonLinked` says yes: up to 200,000 words of both, or 50,000 if a
+  model has to do it with the engine in Dart. It takes the model that is there and never
+  downloads one. Translations by a machine are left out, since more may be added to them at any
+  time. If something else was added to the translation meanwhile, `withLinksOf` keeps both.
 - For Hebrew, `folio_tools/tool/bible_links.dart` compares the links with those people made for
   all of Young's Literal Translation (github.com/Clear-Bible/Alignments, CC BY 4.0). The Hebrew
   there has the same words as `wlc`, prefixes apart. Written words are judged, without the English
@@ -352,25 +405,80 @@ often each stands after and before which word. From that it chooses.
 - A Greek acute on the last syllable turns grave before another word. Whether it does not, as
   before enclitics, is learnt too.
 - Arabic readings that differ only in signs for "no vowel" are one.
+- A Hebrew word that was seen only without the letter for "and", "the", "in", "as", "to", "from" or
+  "that" before it, or only with one, is marked by the rules of grammar for that letter and the one
+  after it (`marks_prefixes.dart`). What was learnt decides only between "in a" and "in the", or
+  "and" and "then". How often that is right is tried on rare words that are known, for each prefix
+  alone; that is the share the reader sees. Below 25 % the word stays bare. On the books in the
+  table, 50 % of these words are right as a whole, and none is called sure.
+- In Arabic the same is learnt from the words that were seen both ways (`marks_learnt_prefixes.dart`).
 
 Measured with `folio_tools/tool/marks.dart` on works or books that were not learnt from. A word
 is right if all its marks are:
 
 | Learnt from | Tested on | Right | Never seen | Sure | of these right |
 |---|---|---|---|---|---|
-| `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 68.8 % | 14.4 % | 43 % | 96.6 % |
-| `vandyck` without Luke | Luke (14,827 words) | 81.8 % | 6.5 % | 59 % | 98.2 % |
+| `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 71.8 % | 8.6 % | 43 % | 96.6 % |
+| `vandyck` without Luke | Luke (14,827 words) | 83.2 % | 3.7 % | 59 % | 98.2 % |
 | 17 works, 970,000 words | Plato, Gorgias (27,371 words) | 92.2 % | 5.8 % | 79 % | 98.4 % |
 | the same | Lysias 1 and 12, an author not among them (7,258 words) | 92.4 % | 5.4 % | 82 % | 99.1 % |
 
 - The Arabic figure is for a Bible translation learnt from itself. Other prose will be worse. With
-  `vandyck` alone, only 44 % of the words of the Qur'an come out right, and 74 % of those called
+  `vandyck` alone, only 46 % of the words of the Qur'an come out right, and 74 % of those called
   sure, partly because it is spelled and marked in another way. So "sure" holds for texts like
   those that were learnt from.
 - Learning a million words takes 5 seconds, and the program then takes 600 MB. One that stays open
   learns only once. It stops at three million words and says how many texts were not used.
-- A model for words that were never seen, and for the choice between readings, is the next step:
-  [docs/PLAN.md](PLAN.md), task 22.
+- A model (`folio get marks-arabic`, `marks-hebrew`, `marks-older-hebrew` or `marks-greek`) marks
+  the words whose likeliest reading has a share below 90 %, and those that were never seen:
+
+| Learnt from | Tested on | Texts alone | With the model |
+|---|---|---|---|
+| `vandyck` without the books tested | Ruth, Jonah, Mark, Ephesians (12,593 words) | 84.4 % | 90.6 % |
+| `vandyck` | seven surahs of the Qur'an (7,145 words) | 47.2 % | 75.7 % |
+| `wlc` without the books tested | Ruth, Jonah, Malachi, Ecclesiastes, Isaiah (22,950 words) | 71.8 % | 76.2 % |
+| `wlc` | six tractates of the Mishnah (14,134 words) | 56.5 % | 79.4 % |
+| `wlc` and the rest of `mishnah` | four other tractates (6,350 words) | 86.6 % | 88.9 % |
+| 16 Greek works, 710,000 words | Antiphon 1 and 2 (4,279 words) | 88.0 % | 97.3 % |
+| the same | Xenophon, Anabasis (56,525 words) | 88.4 % | 98.0 % |
+| the same | Philostratus, `tlg0638.tlg001` (83,864 words) | 83.9 % | 96.9 % |
+| the same | Euripides, Medea (8,229 words) | 68.6 % | 89.3 % |
+
+- On the Qur'an the model alone is better (77.2 %). The Greek authors are not among those that the
+  model learnt from. Words that an edition itself leaves without points are not counted.
+- `marks-older-hebrew` and `marks-greek` decide a doubtful word only where they are surer than the
+  texts (`MarkModel.surer`). On the books for tuning, that gave 81.1 % of the Hebrew words right,
+  and 78.6 % if the model always decided. For Ichkil it is the other way round.
+- The Greek model writes a grave as an acute. `Marker` turns it by the words around it.
+- `marks-hebrew` is for modern Hebrew only: on the Bible it has 58 % of the words right, and the
+  texts more. For texts in modern Hebrew (`he`), `marks-older-hebrew` is still asked first, since the
+  texts with that code in the collections are rabbinic.
+- The native library of CrispEmbed runs the model if it is there and new enough, some hundreds of
+  words in a second in one thread. More threads wait busily for each other, and on a computer with
+  other work they took up to fifty times as long.
+- Otherwise `DartMarker` does it, also in browsers: 80 to 190 words in a second for each isolate or
+  worker. On 5,900 words of Hebrew and Arabic its marks were those of the native library, with
+  models of 16 or 32 bits. With 8 bits, 5 words differed, since it rounds only the weights.
+
+The marks of a whole text are stored with it in two layers (`marks_layer.dart`), made once, in
+the background. The words themselves stay as printed: they are what is searched, copied and
+compared.
+
+- `marked` has each word with its marks, and nothing where that is how it stands in the text.
+- `marks` says where they come from: `=<id> <ref>` for an edition that has the same words, the
+  share of the reading in per cent and then the other readings for one that a program chose, with
+  a `*` before it if that was a model, `?` for a word that was never seen.
+- If words were copied from an edition, the text gets its attribution, and its licence if that is
+  the stricter one. What is only learnt from an edition does not change them.
+- The app shows such words in the place of the bare ones, doubtful ones in grey: a line
+  below would run through the points. A tap
+  tells the origin and the other readings. A switch goes back to the text as printed.
+- Files are written with or without them. With them, the credits say that a program added them. The
+  transliteration uses them where they are shown.
+- It is offered only for texts that `lacksMarks` calls bare: fewer than 30 % of the words have a
+  mark.
+- Measured on Isaiah, Jonah and Ruth without their points (28,374 tokens), learnt from the rest of
+  `wlc`: 7 to 13 seconds, 600 MB.
 
 ## Aids for a text
 
@@ -379,7 +487,9 @@ languages of the reader. The app shows it beside the text, `folio aids` prints i
 
 Dictionaries whose sources are too large for phones and browsers (German Wiktionary:
 3.4 GB) are made beforehand with `folio_tools/tool/dictionaries.dart` and lie on the site
-under `packs/`. `CatalogueEntry.made` names them.
+under `packs/`. `CatalogueEntry.made` names them. So do four texts with large sources (`alsoMade`:
+`wlc`, `lxx-swete`, `bsb`, `edh`). For them, `download` goes back to the sources where the site has
+no pack, or with `fresh`.
 
 ## Import
 
@@ -393,6 +503,10 @@ if it is on our list; anything else is reported, and the text is for the user's 
   stand beside each other at once.
 - `revision` holds the SHA-256 of the file. That is how unchanged files are recognised.
 - `exportText` writes credits and licences into every format.
+- The files of Vetera Novis count what is beside a division, so question 2 of the Summa is `20`
+  there. `importVeteraNovis` takes the numbers from the headings, and divides the text by
+  paragraphs (`2.3.1`) or at marks for sections and verses (`17a`, `1.2`).
+- Lines of ALTO and PAGE files are counted through a column of the page, not through a region.
 
 ## Machine translation
 
@@ -423,7 +537,8 @@ up there, so they cannot send texts elsewhere.
 their own, so `library.cmake` hides all symbols but the few functions we call.
 `nativeLibrary` finds what came with the program. Without them everything but MADLAD works.
 
-- CrispEmbed is used wherever it is there. It is also in the app for Android.
+- CrispEmbed is used wherever it is there. It is also in the app for Android. It links words
+  in versions newer than 0.17.21; with an older one, the engine in Dart does that (`matchingLibrary`).
 - Of CrispASR only the two translators are built (`native/crispasr`), without its speech part.
   It only runs models that the engine in Dart cannot (MADLAD, 1.7 GB, so not on phones).
   Marian models stay with the engine in Dart, since it also links the words.
@@ -464,6 +579,33 @@ their own, so `library.cmake` hides all symbols but the few functions we call.
 `bible` (USFM codes; English and German names are understood), `lexicon`
 (entries), `commentary` (verse ranges), `plain` (whatever numbers the edition
 has). Marks inside the text can be cited too: Plato `514a`.
+
+### Citations
+
+`findCitations` finds references in running text: verses of the Bible, the two Summae, and works
+of a few authors who are named with them. Aristotle and Plato can be cited by the pages of Bekker
+and Stephanus, and everything in Migne by volume and column (`PG 3, 585 B`, `PL XXXII, 661`). It
+rather misses one than invents one.
+
+- `canBeCited` knows from author and title alone whether citations can lead to a text. For most
+  texts they cannot, and nothing is read to find out.
+- What part of Migne a text is, its edition says: `PG 3, 585–998`. Its passages are named by column
+  (`patrologia-graeca-works`), or the columns are marks with the volume (`migne-latin`).
+- A commentary names its subject in the title, so if the author of a text is known, only the
+  author decides whose work it is.
+- Verses are counted differently: Ps 50 of a Latin author is Ps 51 in an English Bible. A text
+  that does not say how it counts is taken to follow the Bible of its language.
+- Editions of one part of the Summa (`Prima Secundae`) have `90.4` for `I-II, q. 90, a. 4`.
+- The app works through a library in slices of a few milliseconds (`Slices`), opens one text
+  after the other, and keeps only what it found.
+
+### Witnesses
+
+`collateWitnesses` compares two witnesses chapter by chapter if both have the same chapters
+(`collationParts`), and book by book for Bibles that count verses differently. Texts that are not
+cited alike are compared as a whole; `sharesText` tells first whether they are the same work,
+since comparing two different works takes very long and tells nothing. The app only offers texts
+in the same language.
 
 ## App
 

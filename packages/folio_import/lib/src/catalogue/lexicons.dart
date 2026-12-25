@@ -1,0 +1,481 @@
+part of '../catalogue.dart';
+
+String _two(int n) => '$n'.padLeft(2, '0');
+
+const _step =
+    'Data created by www.STEPBible.org based on work at Tyndale House Cambridge, CC BY 4.0';
+
+final CatalogueEntry _whitakerLa = CatalogueEntry(
+  15,
+  () => PackInfo(
+    id: 'whitaker-la',
+    title: 'Latin dictionary',
+    edition: "Whitaker's WORDS, dictionary of Latin",
+    language: 'la',
+    licence: Licence.parse('LicenseRef-WORDS'),
+    attribution: "Whitaker's WORDS by William A. Whitaker, under its permissive notice",
+    source: 'https://github.com/mk270/whitakers-words',
+    references: 'lexicon',
+    notes: const ['Headwords are made from the stems and inflection numbers of the source.'],
+  ),
+  (info, fetch) async =>
+      importWordsLexicon(await fetch(raw('mk270/whitakers-words/master/DICTLINE.GEN')), info),
+);
+
+final List<CatalogueEntry> _lexiconsAndCommentaries = [
+  _stepLexicon(
+    5,
+    'tbesg',
+    'Brief lexicon of biblical Greek',
+    'Translators Brief lexicon of Extended Strongs for Greek, based on Abbott-Smith',
+    'grc',
+    'TBESG - Translators Brief lexicon of Extended Strongs for Greek - STEPBible.org CC BY.txt',
+  ),
+  // STEPBible's brief Hebrew lexicon (TBESH) is left out on purpose: its
+  // definitions come from Online Bible, whose permission it says is needed.
+  CatalogueEntry(
+    5,
+    () => PackInfo(
+      id: 'bdb',
+      title: 'Hebrew and English Lexicon (Brown, Driver, Briggs)',
+      edition: 'Open Scriptures Hebrew Lexicon',
+      language: 'hbo',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution: 'Open Scriptures Hebrew Bible Project, CC BY 4.0. Text in the public domain',
+      source: 'https://github.com/openscriptures/HebrewLexicon',
+      references: 'lexicon',
+      notes: const [
+        'Work in progress: some articles are only outlines, and words in Arabic, Syriac and '
+            'other scripts are often missing.',
+      ],
+    ),
+    (info, fetch) async {
+      const base = 'openscriptures/HebrewLexicon/master';
+      return importBdb(
+        await fetch(raw('$base/BrownDriverBriggs.xml')),
+        await fetch(raw('$base/LexicalIndex.xml')),
+        await fetch(raw('$base/AugIndex.xml')),
+        info,
+      );
+    },
+  ),
+  _stepLexicon(
+    24,
+    'lsj',
+    'Greek-English Lexicon (Liddell, Scott, Jones)',
+    'Translators Formatted full LSJ Bible lexicon: the full articles for biblical words',
+    'grc',
+    'TFLSJ  0-5624 - Translators Formatted full LSJ Bible lexicon - STEPBible.org CC BY.txt',
+  ),
+  for (final language in ubsLanguages.keys) ...[
+    _ubs(
+      17,
+      'ubs-greek',
+      'UBS Dictionary of the Greek New Testament',
+      'Meanings and semantic domains after Louw and Nida, with every place',
+      'grc',
+      'UBS Dictionary of New Testament Greek, © United Bible Societies, 2023. Adapted from Semantic '
+          'Dictionary of Biblical Greek, © United Bible Societies 2018-2023, which is adapted from '
+          'Greek-English Lexicon of the New Testament: Based on Semantic Domains, eds. J. P. Louw, '
+          'Eugene Albert Nida, © United Bible Societies 1988, 1989. CC BY-SA 4.0',
+      'greek/JSON/UBSGreekNTDic-v1.1',
+      'greek/JSON/UBSGreekNTDicLexicalDomains-v1.1',
+      language,
+    ),
+    _ubs(
+      26,
+      'ubs-hebrew',
+      'UBS Dictionary of Biblical Hebrew',
+      'Meanings and semantic domains, with every place',
+      'hbo',
+      'UBS Dictionary of Biblical Hebrew © United Bible Societies, 2026. Adapted from Semantic '
+          'Dictionary of Biblical Hebrew © 2000-2026 United Bible Societies. CC BY-SA 4.0',
+      'hebrew/JSON/UBSHebrewDic-v0.9.4',
+      'hebrew/JSON/UBSHebrewDicLexicalDomains-v0.9.4',
+      language,
+    ),
+  ],
+  _handbooks('ubs-things-greek', 'grc', 'Greek'),
+  _handbooks('ubs-things-hebrew', 'hbo', 'Hebrew'),
+  _wiktionary(5, 'wikt-grc', 'grc', 'Ancient Greek'),
+  _wiktionary(1, 'wikt-grc-de', 'grc', 'Ancient Greek', german: true),
+  _wiktionary(9, 'wikt-la', 'la', 'Latin'),
+  _wiktionary(3, 'wikt-la-de', 'la', 'Latin', german: true),
+  _wiktionary(3, 'wikt-he', 'he', 'Hebrew'),
+  _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic'),
+  _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac'),
+  _wiktionary(5, 'wikt-ar', 'ar', 'Arabic'),
+  _wiktionary(3, 'wikt-fa', 'fa', 'Persian'),
+  _wiktionary(2, 'wikt-ota', 'ota', 'Ottoman Turkish'),
+  _wiktionary(1, 'wikt-cop', 'cop', 'Coptic'),
+  _wiktionary(1, 'wikt-gmh', 'gmh', 'Middle High German'),
+  _wiktionary(1, 'wikt-goh', 'goh', 'Old High German'),
+  _wiktionary(34, 'wikt-de', 'de', 'German', german: true),
+  CatalogueEntry.made(
+    16,
+    () => PackInfo(
+      id: 'odenet',
+      title: 'OdeNet, Offenes Deutsches Wordnet',
+      edition: 'Synonyms, wider and narrower terms, and English words with the same meaning',
+      language: 'de',
+      licence: Licence.parse('CC-BY-SA-4.0'),
+      attribution:
+          'Melanie Siegel and Francis Bond, OdeNet 1.4, Hochschule Darmstadt, CC BY-SA 4.0. '
+          'English words from the Open English WordNet 2025, CC BY 4.0',
+      source: 'https://github.com/hdaSprachtechnologie/odenet',
+      references: 'lexicon',
+      notes: const ['Many definitions were translated by a machine.'],
+    ),
+  ),
+  CatalogueEntry.made(
+    19,
+    () => PackInfo(
+      id: 'oewn',
+      title: 'Open English WordNet',
+      edition:
+          'Meanings, synonyms, wider and narrower terms, and German words with the same meaning',
+      language: 'en',
+      licence: Licence.parse('CC-BY-SA-4.0'),
+      attribution:
+          'Open English WordNet 2025, English WordNet Community, CC BY 4.0, derived from Princeton '
+          'WordNet. German words from OdeNet 1.4, CC BY-SA 4.0',
+      source: 'https://en-word.net',
+      references: 'lexicon',
+    ),
+  ),
+  for (final (language, dictionary, notes) in const [
+    ('en', 26, null),
+    ('fr', 24, null),
+    // Some books have no notes in Spanish yet.
+    ('es', 27, _spanishNotes),
+    ('pt', 27, null),
+  ]) ...[
+    _aquifer(
+      language == 'en' ? 22 : 18,
+      language,
+      'aquifer-dictionary',
+      'Aquifer Open Bible Dictionary',
+      'Tyndale Open Bible Dictionary',
+      'lexicon',
+      [for (var i = 1; i <= dictionary; i++) '$i'.padLeft(3, '0')],
+    ),
+    _aquifer(
+      language == 'es' ? 24 : 28,
+      language,
+      'aquifer-notes',
+      'Aquifer Open Study Notes',
+      'Tyndale Open Study Notes',
+      'commentary',
+      [
+        for (var i = 1; i <= 66; i++)
+          if (notes?.contains(i) ?? true) _two(i),
+      ],
+    ),
+    CatalogueEntry.made(
+      3,
+      () => PackInfo(
+        id: language == 'en' ? 'acai' : 'acai-$language',
+        title:
+            'People, places and things of the Bible (ACAI)'
+            '${language == 'en' ? '' : ', in ${ubsLanguages[language]}'}',
+        edition: 'Who and what is named in each verse, with a short description',
+        language: language,
+        licence: Licence.parse('CC-BY-SA-4.0'),
+        attribution: 'ACAI © 2025 Mission Mutual, 2024 BiblioNexus, CC BY-SA 4.0',
+        source: 'https://github.com/BibleAquifer/ACAI',
+        references: 'commentary',
+      ),
+    ),
+  ],
+  _hottp('en'),
+  _hottp('fr'),
+  CatalogueEntry(
+    1,
+    () => PackInfo(
+      id: 'parallel-passages',
+      title: 'Parallel passages of the Bible',
+      edition: 'Parallel accounts and quotations in both Testaments, from Paratext',
+      language: 'en',
+      licence: Licence.parse('CC-BY-SA-4.0'),
+      attribution: 'UBS Parallel Passage Database © 2023 United Bible Societies. CC BY-SA 4.0',
+      source: 'https://github.com/ubsicap/ubs-open-license',
+      references: 'commentary',
+    ),
+    (info, fetch) async => importParallels(
+      await fetch(raw('$_ubsFiles/parallel passages/ParallelPassages.xml')),
+      info,
+    ),
+  ),
+];
+
+final List<CatalogueEntry> _formsAndInflections = [
+  _forms('latin-forms', 'Latin word forms', 'la', 58, 'CC-BY-NC-SA-3.0', {
+    'Latin-ITTB': 'la_ittb',
+    'Latin-PROIEL': 'la_proiel',
+  }),
+  _forms('greek-forms', 'Greek word forms', 'grc', 36, 'CC-BY-NC-SA-3.0', {
+    'Ancient_Greek-PROIEL': 'grc_proiel',
+    'Ancient_Greek-Perseus': 'grc_perseus',
+  }),
+  _forms('arabic-forms', 'Arabic word forms', 'ar', 41, 'CC-BY-NC-SA-3.0', {
+    'Arabic-PADT': 'ar_padt',
+  }),
+  _forms('persian-forms', 'Persian word forms', 'fa', 13, 'CC-BY-SA-4.0', {
+    'Persian-Seraji': 'fa_seraji',
+  }),
+  _forms('german-forms', 'German word forms', 'de', 20, 'CC-BY-SA-4.0', {'German-GSD': 'de_gsd'}),
+  _inflection(24, 'grc', 'Ancient Greek'),
+  _inflection(21, 'la', 'Latin'),
+  _inflection(21, 'ar', 'Arabic'),
+  _inflection(0.8, 'fa', 'Persian'),
+  _inflection(12, 'de', 'German'),
+];
+
+/// Word forms from treebanks of Universal Dependencies, of a fixed version.
+CatalogueEntry _forms(
+  String id,
+  String title,
+  String language,
+  int megabytes,
+  String licence,
+  Map<String, String> treebanks,
+) => CatalogueEntry(
+  megabytes,
+  () => PackInfo(
+    id: id,
+    title: title,
+    edition: 'For finding dictionary forms',
+    language: language,
+    licence: Licence.parse(licence),
+    attribution:
+        'Universal Dependencies 2.16: ${treebanks.keys.map((t) => 'UD_$t').join(', ')}, '
+        '${licence.replaceAll('-', ' ').replaceFirst('CC BY NC SA', 'CC BY-NC-SA').replaceFirst('CC BY SA', 'CC BY-SA')}',
+    source: 'https://universaldependencies.org/',
+    references: 'forms',
+  ),
+  (info, fetch) async => importForms(info, [
+    for (final MapEntry(key: name, value: file) in treebanks.entries)
+      await fetch(
+        Uri.parse(
+          'https://raw.githubusercontent.com/UniversalDependencies/UD_$name/r2.16/'
+          '$file-ud-train.conllu',
+        ),
+      ),
+  ]),
+);
+
+/// The inflection tables of Wiktionary, to know more forms than the treebanks
+/// have.
+CatalogueEntry _inflection(num megabytes, String language, String name) => CatalogueEntry.made(
+  megabytes,
+  () => PackInfo(
+    id: 'inflection-$language',
+    title: '$name inflection',
+    edition: 'More word forms for finding dictionary forms, as of December 2026',
+    language: language,
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Contributors of the English Wiktionary, CC BY-SA 4.0. Read out by Wiktextract '
+        '(Tatu Ylonen, LREC 2022), kaikki.org',
+    source: 'https://en.wiktionary.org',
+    references: 'forms',
+  ),
+);
+
+CatalogueEntry _stepLexicon(
+  int megabytes,
+  String id,
+  String title,
+  String edition,
+  String language,
+  String file,
+) => CatalogueEntry(
+  megabytes,
+  () => PackInfo(
+    id: id,
+    title: title,
+    edition: edition,
+    language: language,
+    licence: Licence.parse('CC-BY-4.0'),
+    attribution: _step,
+    source: 'https://github.com/STEPBible/STEPBible-Data',
+    references: 'lexicon',
+  ),
+  (info, fetch) async => importStepLexicon(
+    await fetch(raw('STEPBible/STEPBible-Data/master/Lexicons/${Uri.encodeComponent(file)}')),
+    info,
+  ),
+);
+
+CatalogueEntry _wiktionary(
+  int megabytes,
+  String id,
+  String language,
+  String name, {
+  bool german = false,
+}) => CatalogueEntry.made(
+  megabytes,
+  () => PackInfo(
+    id: id,
+    title: german
+        ? 'Wiktionary: $name, with German definitions'
+        : 'Wiktionary: $name, with English definitions',
+    edition: 'Meanings, etymology and related words, as of December 2026',
+    language: language,
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Contributors of the ${german ? 'German' : 'English'} Wiktionary, CC BY-SA 4.0. Read out by '
+        'Wiktextract (Tatu Ylonen, LREC 2022), kaikki.org',
+    source: 'https://${german ? 'de' : 'en'}.wiktionary.org',
+    references: 'lexicon',
+  ),
+);
+
+/// The books that have Aquifer Open Study Notes in Spanish.
+const _spanishNotes = {
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  18,
+  19,
+  20,
+  23,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49, //
+  50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66,
+};
+
+const _ubsFiles = 'ubsicap/ubs-open-license/cead258c2b143966d9890bbe8e38d375b5fff6a7';
+
+CatalogueEntry _handbooks(String id, String language, String name) => CatalogueEntry(
+  5,
+  () => PackInfo(
+    id: id,
+    title: 'Animals, plants and things of the Bible, by their $name words',
+    edition: 'UBS handbooks on fauna, flora and realia: 760 articles with advice for translators',
+    language: language,
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Animals in the Bible; Plants and Trees in the Bible; Human-made Things in the Bible © '
+        'United Bible Societies, 2025. Adapted from books by Edward R. Hope © 2005, Robert Koops '
+        '© 2012 and Ray Pritz © 2009 United Bible Societies. CC BY-SA 4.0',
+    source: 'https://github.com/ubsicap/ubs-open-license',
+    references: 'lexicon',
+    notes: const ['The pictures of the handbooks are left out.'],
+  ),
+  (info, fetch) async => importHandbooks(
+    await fetch.all([
+      for (final f in ['FAUNA', 'FLORA', 'REALIA'])
+        raw('$_ubsFiles/flora-fauna-realia/XML/${f}_1.1_en.xml'),
+    ]),
+    info,
+  ),
+);
+
+CatalogueEntry _hottp(String language) => CatalogueEntry(
+  9,
+  () => PackInfo(
+    id: language == 'en' ? 'hottp' : 'hottp-$language',
+    title: language == 'en'
+        ? 'Hebrew Old Testament Text Project'
+        : 'Hebrew Old Testament Text Project, in French',
+    edition: 'Preliminary and Interim Report: 4,515 places where the Hebrew text is in doubt',
+    language: language,
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Preliminary and Interim Report on the Hebrew Old Testament Text Project © United Bible '
+        'Societies 1973-1980, 2003-2023. CC BY-SA 4.0',
+    source: 'https://github.com/ubsicap/ubs-open-license',
+    references: 'commentary',
+    notes: const [
+      'The letters say how likely the committee thought its reading: A very high probability, '
+          'B some doubt, C considerable doubt, D highly uncertain.',
+      'Square brackets: no Hebrew witness has this reading, it was inferred.',
+    ],
+  ),
+  (info, fetch) async => importHottp(await fetch(raw('$_ubsFiles/HOTTP/HOTTP.XML')), info),
+);
+
+CatalogueEntry _ubs(
+  int megabytes,
+  String id,
+  String title,
+  String edition,
+  String language,
+  String attribution,
+  String entries,
+  String domains,
+  String explainedIn,
+) => CatalogueEntry(
+  megabytes,
+  () => PackInfo(
+    id: explainedIn == 'en' ? id : '$id-$explainedIn',
+    title: explainedIn == 'en' ? title : '$title, in ${ubsLanguages[explainedIn]}',
+    edition: edition,
+    language: language,
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution: attribution,
+    source: 'https://github.com/ubsicap/ubs-open-license',
+    references: 'lexicon',
+  ),
+  (info, fetch) async {
+    const base = '$_ubsFiles/dictionaries';
+    return importUbs(
+      await fetch(raw('$base/$entries-$explainedIn.JSON')),
+      await fetch(raw('$base/$domains-$explainedIn.JSON')),
+      info,
+    );
+  },
+);
+
+/// A work of the Bible Aquifer, whose [files] are in one folder for each
+/// language.
+CatalogueEntry _aquifer(
+  num megabytes,
+  String language,
+  String id,
+  String title,
+  String original,
+  String references,
+  List<String> files,
+) => CatalogueEntry(
+  megabytes,
+  () => PackInfo(
+    id: language == 'en' ? id : '$id-$language',
+    title: language == 'en' ? title : '$title, in ${ubsLanguages[language]}',
+    language: language,
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Mission Mutual, adapted from $original © 2023 Tyndale House Publishers, CC BY-SA 4.0',
+    source: 'https://github.com/BibleAquifer/${title.replaceAll(' ', '')}',
+    references: references,
+    numbering: references == 'commentary' ? 'eng' : null,
+  ),
+  (info, fetch) async {
+    const folders = {'en': 'eng', 'fr': 'fra', 'es': 'spa', 'pt': 'por'};
+    final base = 'BibleAquifer/${title.replaceAll(' ', '')}/main/${folders[language]}/json';
+    final result = ImportResult(PackBuilder(info));
+    for (final c in await fetch.all([for (final f in files) raw('$base/$f.content.json')])) {
+      importAquifer(jsonDecode(c) as List<Object?>, result);
+    }
+    return result;
+  },
+);

@@ -26,6 +26,25 @@ void main() {
     expect(withoutMarks(marked, 'hbo'), bare);
   });
 
+  test('a model marks only the words without a sure reading', () {
+    final model = [Reading('בָּרָא', 0.5), Reading('דְּבַר', 0.95), Reading('חָדָשׁ', 0.8)];
+    final words = hebrew.restore('ברא דבר חדש', model: model).where((w) => w.marking != null);
+    expect([for (final w in words) w.marking], [Marking.added, Marking.modelled, Marking.modelled]);
+    expect(words.elementAt(1).text, 'דְּבַר');
+    expect([for (final r in words.elementAt(1).readings) r.text], contains(compose('דָּבָר')));
+    expect(words.last.share, 0.8);
+    final same = hebrew.restore('דבר', model: [Reading('דָּבָר', 0.6)]).single;
+    expect(same.readings, hasLength(2), reason: 'each reading is named once');
+    expect(() => hebrew.restore('ברא', model: model), throwsArgumentError);
+    final arabic = Marker('ar')..learn('الْرَّجُلُ الْرَّجُلِ');
+    final read = arabic.restore('الرجل', model: [Reading('الرَّجُلُ', 0.6)]).single;
+    expect([for (final r in read.readings) r.text], ['الرَّجُلُ', 'الْرَّجُلِ']);
+    final less = [Reading('דְּבַר', 0.3)];
+    expect(hebrew.restore('דבר', model: less).single.text, 'דְּבַר');
+    expect(hebrew.restore('דבר', model: less, surer: true).single.marking, Marking.added);
+    expect(hebrew.restore('חדש', model: [model.last], surer: true).single.text, 'חָדָשׁ');
+  });
+
   test('the words before and after decide between readings', () {
     expect(join(hebrew.restore('דבר טוב')), compose('דָּבָר טוֹב'));
     expect(join(hebrew.restore('דבר כבד')), compose('דֶּבֶר כָּבֵד'));
@@ -47,6 +66,16 @@ void main() {
     expect((whole.text, whole.marking), (compose('בָּרָא'), Marking.kept));
   });
 
+  test('a word that is fully marked is not said to be marked by a program', () {
+    final arabic = taught('ar', [
+      for (final word in ['بَيْتُ', 'قَلَمُ', 'كِلَابُ']) '$word وَ$word',
+      'كِتَابُ',
+    ]);
+    final kept = arabic.restore('وَكِتَابُ').single;
+    expect([kept.text, kept.marking], ['وَكِتَابُ', Marking.kept]);
+    expect(arabic.restore('وكِتاب').single.marking, Marking.added);
+  });
+
   test('unknown words stay bare and are named', () {
     final words = hebrew.restore('מחשב ברא');
     expect(words.first.text, 'מחשב');
@@ -55,6 +84,75 @@ void main() {
     // A word seen once is not certain.
     expect(hebrew.restore('כבד').single.share, lessThan(0.9));
     expect(hebrew.restore('ברא').single.share, greaterThan(0.9));
+  });
+
+  test('Hebrew words behind a prefix and bare stems seen behind a prefix are pointed', () {
+    // Seen bare (`דָּבָר`, `הָאָרֶץ`), now behind a prefix (`ו` / `ל`).
+    final prefixed = hebrew.restore('ודבר והארץ');
+    expect(prefixed.first.marking, Marking.added);
+    expect(prefixed.first.text, compose('וְדָבָר'));
+    expect(prefixed.first.share, lessThan(0.9));
+    expect(prefixed.last.text, compose('וְהָאָרֶץ'));
+    expect(withoutMarks(join(prefixed), 'hbo'), 'ודבר והארץ');
+
+    // Seen only behind `ה` (`הַשָּׁמַיִם`), now bare (`שמים`) — dagesh forte removed.
+    final bare = hebrew.restore('שמים').single;
+    expect(bare.marking, Marking.added);
+    expect(bare.text, compose('שָׁמַיִם'));
+    expect(bare.share, lessThan(0.9));
+    expect(withoutMarks(bare.text, 'hbo'), 'שמים');
+  });
+
+  test('Hebrew prefixes follow the rules of grammar', () {
+    final marker = taught('hbo', [
+      'דָּבָר מֶלֶךְ אִישׁ שְׁמוּאֵל אֲנִי יְהוּדָה שָׁלוֹם',
+      'הַגָּמָל לַנָּבִיא',
+    ]);
+    List<String> readings(String word) => [
+      for (final r in marker.restore(word).single.readings) r.text,
+    ];
+    for (final (bare, marked) in [
+      ('ומלך', 'וּמֶלֶךְ'),
+      ('ושמואל', 'וּשְׁמוּאֵל'),
+      ('ודבר', 'וְדָבָר'),
+      ('מדבר', 'מִדָּבָר'),
+      ('מאיש', 'מֵאִישׁ'),
+      ('שדבר', 'שֶׁדָּבָר'),
+      ('הדבר', 'הַדָּבָר'),
+      ('האיש', 'הָאִישׁ'),
+      // From one prefix to another, or to none.
+      ('גמל', 'גָּמָל'),
+      ('הנביא', 'הַנָּבִיא'),
+    ]) {
+      expect(readings(bare), [compose(marked)], reason: bare);
+    }
+    // With and without the article, "and" and "then".
+    for (final (bare, both) in [
+      ('בדבר', ['בְּדָבָר', 'בַּדָּבָר']),
+      ('לשמואל', ['לִשְׁמוּאֵל', 'לַשְּׁמוּאֵל']),
+      ('ויהודה', ['וִיהוּדָה', 'וַיְהוּדָה']),
+      ('ואני', ['וַאֲנִי', 'וָאֲנִי']),
+    ]) {
+      expect(readings(bare), unorderedEquals(both.map(compose)), reason: bare);
+    }
+    // The vowel after the first letter shows that it is no prefix.
+    expect(marker.restore('לום').single.marking, Marking.unknown);
+  });
+
+  test('an Arabic word that was seen only with or without a prefix gets its marks', () {
+    final marker = taught('ar', [
+      'بَيْتُ وَبَيْتُ',
+      'قَلَمُ وَقَلَمُ',
+      'كِلَابُ وَكِلَابُ',
+      'كِتَابُ',
+      'وَرَجُلُ',
+    ]);
+    final book = marker.restore('وكتاب').single;
+    expect(book.text, 'وَكِتَابُ');
+    expect(book.marking, Marking.added);
+    expect(book.share, lessThan(0.9), reason: 'always doubtful');
+    expect(marker.restore('رجل').single.text, 'رَجُلُ');
+    expect(marker.restore('وشمس').single.marking, Marking.unknown);
   });
 
   test('texts without marks teach nothing', () {
@@ -102,6 +200,13 @@ void main() {
     // Not before an enclitic, and not in a question word.
     expect(join(greek.restore('θεον τις')).split(' ').first, 'θεόν');
     expect(join(greek.restore('τι λεγει')), 'τί λέγει');
+    // So are those that a model writes.
+    List<String> read(String text, List<String> words) => [
+      for (final w in greek.restore(text, model: [for (final m in words) Reading(m, 0.8)]))
+        if (w.marking != null) w.text,
+    ];
+    expect(read('σοφος ανηρ', ['σοφός', 'ἀνήρ']), ['σοφὸς', 'ἀνήρ']);
+    expect(read('σοφος, ανηρ', ['σοφός', 'ἀνήρ']), ['σοφός', 'ἀνήρ']);
   });
 
   test('whatever the text, only marks are added', () {
@@ -218,6 +323,28 @@ void main() {
       expect(mark('ην προς τον θεον.'), 'ἦν πρὸς τὸν θεόν.');
       expect(mark('ην προς τον θεον και'), 'ἦν πρὸς τὸν θεὸν καὶ'.replaceFirst('καὶ', 'καί'));
     });
+
+    test('quotations in another spelling keep the reader’s letters and transfer marks', () {
+      // Hebrew plene `אלוהים` quoting defective `אֱלֹהִים`.
+      const plene = 'בראשית ברא אלוהים את השמים ואת הארץ';
+      final quoted = quotedIn([bible], plene);
+      expect(quoted, hasLength(1));
+      expect((quoted.single.first, quoted.single.count), (0, 7));
+      final restored = hebrew.restore(plene, quoted: quoted);
+      expect(join(restored), compose('בְּרֵאשִׁית בָּרָא אֱלוֹהִים אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ'));
+      expect(withoutMarks(join(restored), 'hbo'), plene);
+      expect(restored.where((w) => w.marking == Marking.quoted), hasLength(7));
+
+      // Arabic without hamza (`الاول` quoting `الْأَوَّلُ`).
+      final arEdition = edition('ar', 'ar', ['أَنَا الْأَوَّلُ وَالْآخِرُ عِنْدَ اللَّهِ']);
+      final arMarker = taught('ar', ['أَنَا الْأَوَّلُ وَالْآخِرُ عِنْدَ اللَّهِ']);
+      const noHamza = 'انا الاول والاخر عند الله';
+      final arQuoted = quotedIn([arEdition], noHamza);
+      expect(arQuoted, hasLength(1));
+      final arRestored = arMarker.restore(noHamza, quoted: arQuoted);
+      expect(withoutMarks(join(arRestored), 'ar'), noHamza);
+      expect(arRestored.where((w) => w.marking == Marking.quoted), hasLength(5));
+    });
   });
 
   test('only for scripts that leave marks out', () {
@@ -227,5 +354,219 @@ void main() {
     expect(hasOptionalMarks('cop'), isFalse);
     expect(hasOptionalMarks('la'), isFalse);
     expect(() => Marker('la'), throwsArgumentError);
+  });
+
+  test('the marks that were added are used for Latin letters', () {
+    final builder = PackBuilder(
+      PackInfo(
+        id: 'a',
+        title: 'a',
+        language: 'ar',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'x',
+        source: 'none',
+      ),
+    )..passage('1');
+    for (final w in ['قال', 'الله']) {
+      builder.token(w);
+    }
+    builder
+      ..layer(markedLayer, [compose('قَالَ'), compose('اللَّهُ')])
+      ..layer(marksLayer, ['95', '80']);
+    final pack = Pack.open(builder.build()), units = interlinear(pack, 0, null);
+    expect([for (final u in units) u.transliteration(pack)], ['qāl', 'allh']);
+    expect([for (final u in units) u.transliteration(pack, marks: true)], ['qāla', 'allāhu']);
+    expect(
+      [for (final u in units) u.transliteration(pack, marks: true, caseEndings: false)],
+      ['qāl', 'allāh'],
+    );
+  });
+
+  group('Arabic case endings switch (FD-5a)', () {
+    test(
+      'withoutArabicCaseEndings strips final iʿrāb while keeping shadda, sukūn, and clitics',
+      () {
+        expect(
+          withoutArabicCaseEndings('الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ'),
+          'الْحَمْد لِلّٰه رَبّ الْعَالَمِين',
+        );
+        expect(withoutArabicCaseEndings('مَدِينَةٌ،'), 'مَدِينَة،');
+        expect(withoutArabicCaseEndings('كِتَابًا'), 'كِتَابا');
+        expect(withoutArabicCaseEndings('كِتَاباً'), 'كِتَابا');
+        expect(withoutArabicCaseEndings('هُدًى'), 'هُدى');
+        expect(withoutArabicCaseEndings('مِنْ'), 'مِنْ');
+        // Single-letter particle keeps its vowel.
+        expect(withoutArabicCaseEndings('وَ'), 'وَ');
+        // Non-Arabic text stays untouched.
+        expect(withoutArabicCaseEndings('λόγος'), 'λόγος');
+      },
+    );
+
+    test('the pronouns for he and she end in no case ending', () {
+      for (final word in [
+        'هُوَ',
+        'هِيَ',
+        'وَهُوَ',
+        'فَهِيَ',
+        'لَهُوَ',
+        'أَهِيَ',
+        'كَهُوَ',
+        'وَهْوَ',
+      ]) {
+        expect(withoutArabicCaseEndings(word), word);
+      }
+      expect(transliterate('هُوَ', 'ar', caseEndings: false), 'huwa');
+      expect(transliterate('وَهِيَ', 'ar', caseEndings: false), 'wahiya');
+      // "Play" has the same letters, and the verb has a mood vowel.
+      expect(withoutArabicCaseEndings('لَهْوَ'), 'لَهْو');
+      expect(withoutArabicCaseEndings('يَدْعُوَ'), 'يَدْعُو');
+    });
+
+    test('the final i that links Persian words is no case ending', () {
+      final pack = Pack.open(
+        (PackBuilder(
+                PackInfo(
+                  id: 'p',
+                  title: 'p',
+                  language: 'fa',
+                  licence: Licence.parse('CC0-1.0'),
+                  attribution: 'x',
+                  source: 'none',
+                ),
+              )
+              ..passage('1')
+              ..token('کِتابِ', after: ' ')
+              ..token('مَن'))
+            .build(),
+      );
+      expect(shownWord(pack, 0, caseEndings: false), pack.layer('text')!.value(0));
+      expect(transliterate('کِتابِ', 'fa', caseEndings: false), transliterate('کِتابِ', 'fa'));
+    });
+
+    test('the indefinite accusative is written on either of the last two letters', () {
+      for (final (word, latin) in [
+        ('شُكْراً', 'šukran'),
+        ('شُكْرًا', 'šukran'),
+        ('كِتَاباً', 'kitāban'),
+        ('كِتَابًا', 'kitāban'),
+        ('هُدًى', 'hudan'),
+        ('هُدىً', 'hudan'),
+        ('هُدَىً', 'hudan'),
+        ('فَتًى', 'fatan'),
+        ('عَصَاً', 'ʿaṣan'),
+        ('عَلَى', 'ʿalā'),
+        // An older way to write a final ya.
+        ('فِى', 'fī'),
+        ('أَوِىَ', 'ʾawiya'),
+      ]) {
+        expect(transliterate(word, 'ar'), latin, reason: word);
+      }
+    });
+
+    test('transliterate supports caseEndings: false for Arabic', () {
+      expect(transliterate('الْحَمْدُ', 'ar'), 'al-ḥamdu');
+      expect(transliterate('الْحَمْدُ', 'ar', caseEndings: false), 'al-ḥamd');
+      expect(transliterate('مَدِينَةٌ', 'ar'), 'madīnatun');
+      expect(transliterate('مَدِينَةٌ', 'ar', caseEndings: false), 'madīnah');
+      expect(transliterate('كِتَابًا', 'ar', caseEndings: false), 'kitāb');
+      expect(transliterate('هُدًى', 'ar', caseEndings: false), 'hudā');
+    });
+  });
+
+  group('fewer doubts without Arabic case endings (FD-7)', () {
+    test('readingsWithoutArabicCaseEndings merges case-ending variants and sums shares', () {
+      final merged = readingsWithoutArabicCaseEndings([
+        Reading('كِتَابٌ', 0.55),
+        Reading('كِتَابٍ', 0.40),
+        Reading('كُتُبٌ', 0.05),
+      ]);
+      expect([for (final r in merged) r.text], ['كِتَاب', 'كُتُب']);
+      expect(merged[0].share, closeTo(0.95, 1e-9));
+      expect(merged[1].share, closeTo(0.05, 1e-9));
+
+      // A secondary stem whose merged case endings beat the primary rises to the top
+      // unless keepPrimaryFirst is set.
+      final reordered = readingsWithoutArabicCaseEndings([
+        Reading('كَتَبَ', 0.40),
+        Reading('كُتُبٌ', 0.35),
+        Reading('كُتُبٍ', 0.25),
+      ]);
+      expect(reordered.first.text, 'كُتُب');
+      expect(reordered.first.share, closeTo(0.60, 1e-9));
+
+      final kept = readingsWithoutArabicCaseEndings([
+        Reading('كَتَبَ', 0.40),
+        Reading('كُتُبٌ', 0.35),
+        Reading('كُتُبٍ', 0.25),
+      ], keepPrimaryFirst: true);
+      expect(kept.first.text, 'كَتَب');
+      expect(kept.first.share, closeTo(0.40, 1e-9));
+      expect(kept[1].text, 'كُتُب');
+      expect(kept[1].share, closeTo(0.60, 1e-9));
+
+      // Combined share is capped at 1.0 even with rounded inputs.
+      final capped = readingsWithoutArabicCaseEndings([
+        Reading('كِتَابٌ', 0.51),
+        Reading('كِتَابٍ', 0.51),
+      ]);
+      expect(capped.single.share, 1.0);
+    });
+
+    test('readingsWithoutArabicCaseEndings keeps model and text distributions separate', () {
+      final merged = readingsWithoutArabicCaseEndings([
+        Reading('كِتَابٌ', 0.80),
+        Reading('كِتَابٍ', 0.60),
+        Reading('كُتُبٌ', 0.25),
+        Reading('كُتُبٍ', 0.15),
+      ], byModel: true);
+      expect(merged.first.text, 'كِتَاب');
+      expect(merged.first.share, closeTo(0.80, 1e-9));
+      expect(merged.length, 2);
+      expect(merged[1].text, 'كُتُب');
+      expect(merged[1].share, closeTo(0.40, 1e-9));
+    });
+
+    test('AddedMarks.of merges case-ending alternatives and clears doubt when surer', () {
+      final b =
+          PackBuilder(
+              PackInfo(
+                id: 'ar-m',
+                title: 'Arabic',
+                language: 'ar',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'x',
+                source: 'none',
+              ),
+            )
+            ..passage('1')
+            ..token('كتاب', after: ' ')
+            ..token('كتب');
+      b
+        ..layer(markedLayer, [compose('كِتَابٌ'), compose('كِتَابٌ')])
+        ..layer(marksLayer, [
+          '55 ${compose('كِتَابٍ')}:40 ${compose('كُتُبٌ')}:5',
+          '*80 ${compose('كِتَابٍ')}:60 ${compose('كُتُبٌ')}:25 ${compose('كُتُبٍ')}:15',
+        ]);
+      final pack = Pack.open(b.build());
+
+      final withCase = AddedMarks.of(pack, 0)!;
+      expect(withCase.share, closeTo(0.55, 1e-9));
+      expect(withCase.doubtful, isTrue);
+      expect(withCase.others.length, 2);
+
+      final withoutCase = AddedMarks.of(pack, 0, caseEndings: false)!;
+      expect(withoutCase.share, closeTo(0.95, 1e-9));
+      expect(withoutCase.doubtful, isFalse);
+      expect(withoutCase.others, [(compose('كُتُب'), 0.05)]);
+
+      // Model-chosen reading keeps its own share while merging and deduplicating text others.
+      final modelWithoutCase = AddedMarks.of(pack, 1, caseEndings: false)!;
+      expect(modelWithoutCase.byModel, isTrue);
+      expect(modelWithoutCase.share, closeTo(0.80, 1e-9));
+      expect(modelWithoutCase.doubtful, isTrue);
+      expect(modelWithoutCase.others.length, 1);
+      expect(modelWithoutCase.others.single.$1, compose('كُتُب'));
+      expect(modelWithoutCase.others.single.$2, closeTo(0.40, 1e-9));
+    });
   });
 }

@@ -58,7 +58,8 @@ class StatusBar extends StatelessWidget {
   /// Always visible, on the left.
   final List<Widget> controls;
 
-  /// On the right, where there is room. A message takes their place.
+  /// On the right, where there is room; they become smaller if there is too
+  /// little, unless one is [Flexible]. A message takes their place.
   final List<Widget> facts;
 
   /// Whether messages stand above the controls. By default, on narrow pages.
@@ -66,7 +67,7 @@ class StatusBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final notices = ShelfScope.of(context).notices;
+    final notices = ShelfScope.read(context).notices;
     return ListenableBuilder(
       listenable: notices,
       builder: (context, _) {
@@ -103,7 +104,14 @@ class StatusBar extends StatelessWidget {
                             Expanded(
                               child: notice != null
                                   ? _NoticeLine(notice, lines: 1)
-                                  : Row(mainAxisAlignment: MainAxisAlignment.end, children: facts),
+                                  : facts.any((f) => f is Flexible)
+                                  ? Row(mainAxisAlignment: MainAxisAlignment.end, children: facts)
+                                  : FittedBox(
+                                      // Long references and titles may need more room than there is.
+                                      fit: BoxFit.scaleDown,
+                                      alignment: Alignment.centerRight,
+                                      child: Row(children: facts),
+                                    ),
                             ),
                             if (notices.past.isNotEmpty) const _PastNotices(),
                             TextButton(
@@ -134,7 +142,7 @@ class _NoticeLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context), shelf = ShelfScope.of(context);
+    final theme = Theme.of(context), shelf = ShelfScope.read(context);
     final (icon, color) = _look(theme, notice.kind);
     return Semantics(
       liveRegion: true,
@@ -143,10 +151,13 @@ class _NoticeLine extends StatelessWidget {
           if (notice.running)
             SizedBox.square(
               dimension: 18,
-              child: CircularProgressIndicator(
-                strokeWidth: 2.5,
-                value: notice.progress!(),
-                semanticsLabel: tr('Working'),
+              child: ListenableBuilder(
+                listenable: shelf.progress,
+                builder: (_, _) => CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  value: notice.progress!(),
+                  semanticsLabel: tr('Working'),
+                ),
               ),
             )
           else
@@ -164,7 +175,13 @@ class _NoticeLine extends StatelessWidget {
               ),
             ),
           ),
-          if (!notice.running)
+          if (notice.running && notice.onCancel != null)
+            IconButton(
+              tooltip: tr('Cancel'),
+              icon: const Icon(Icons.close, size: 18),
+              onPressed: notice.onCancel,
+            )
+          else if (!notice.running)
             IconButton(
               tooltip: tr('Close this message'),
               icon: const Icon(Icons.close, size: 18),

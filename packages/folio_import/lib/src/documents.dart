@@ -110,6 +110,15 @@ String? partOf(Archive archive, String name) {
   return file == null ? null : utf8.decode(file.content as List<int>, allowMalformed: true);
 }
 
+/// Parses [source] as XML, turning XML syntax errors into [FormatException].
+XmlDocument parseXml(String source, String error) {
+  try {
+    return XmlDocument.parse(source);
+  } on XmlException {
+    throw FormatException(error);
+  }
+}
+
 /// The attribute [name] of [e], whatever its namespace.
 String? attributeOf(XmlElement e, String name) =>
     e.attributes.where((a) => a.localName == name).firstOrNull?.value;
@@ -237,19 +246,28 @@ List<Block> _blocks(dom.Element? body) {
   final container = partOf(archive, 'META-INF/container.xml') ?? damaged();
   final path =
       elementsNamed(
-        XmlDocument.parse(container),
+        parseXml(container, 'This is not an EPUB'),
         'rootfile',
       ).firstOrNull?.getAttribute('full-path') ??
       damaged();
-  final book = XmlDocument.parse(partOf(archive, path) ?? damaged());
+  final book = parseXml(partOf(archive, path) ?? damaged(), 'This is not an EPUB');
   final items = {for (final i in elementsNamed(book, 'item')) i.getAttribute('id'): i};
   final blocks = <Block>[];
   for (final i in elementsNamed(book, 'itemref')) {
     final item = items[i.getAttribute('idref')];
     final href = item?.getAttribute('href');
     if (href == null || (item!.getAttribute('properties') ?? '').contains('nav')) continue;
-    final name = Uri.parse(path).resolve(href).path;
-    final page = partOf(archive, Uri.decodeComponent(name)) ?? partOf(archive, name);
+    final base = Uri.tryParse(path);
+    final resolved = base == null ? null : Uri.tryParse(href);
+    if (base == null || resolved == null) continue;
+    final name = base.resolveUri(resolved).path;
+    String? decoded;
+    try {
+      decoded = Uri.decodeComponent(name);
+    } on ArgumentError {
+      decoded = null;
+    }
+    final page = (decoded == null ? null : partOf(archive, decoded)) ?? partOf(archive, name);
     if (page != null) blocks.addAll(_blocks(html.parse(page).body));
   }
   String? about(String name) {

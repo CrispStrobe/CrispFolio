@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
@@ -17,21 +19,37 @@ abstract interface class ModelStore {
   bool canHold(LocalModel model);
 
   Future<Set<String>> installed();
-  Future<void> get(LocalModel model, void Function(double done) onProgress);
+  Future<void> get(
+    LocalModel model,
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  });
   Future<void> remove(String id);
   Future<Translator> open(String id);
   Future<Encoder> openEncoder(String id);
 
+  /// Whether [link] has the native library, and not only the engine in Dart.
+  bool get linksFast;
+
   /// Links the words of a translation with the help of [model], as [linkWords]
   /// does without.
-  Future<Uint8List> link(LinkJob job, WordLinkModel model, void Function(double done) onProgress);
+  Future<Uint8List> link(
+    LinkJob job,
+    WordLinkModel model,
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  });
 
   /// Gives [text] with what [model] finds out about its words.
   Future<Uint8List> analyse(
     Uint8List text,
     AnalysisModel model,
-    void Function(double done) onProgress,
-  );
+    void Function(double done) onProgress, {
+    CancellationToken? cancel,
+  });
+
+  /// See [MarkingLibrary.mark].
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts);
 }
 
 typedef OpenModels = ModelStore Function(Storage storage);
@@ -41,26 +59,60 @@ Future<Download> buildFromCatalogue(
   String ticket,
   void Function(int bytes) onBytes, {
   http.Client? client,
+  CancellationToken? cancel,
 }) async {
   client ??= http.Client();
   try {
-    return await download(entryOf(ticket), client, onBytes: onBytes);
+    return await download(entryOf(ticket), client, onBytes: onBytes, cancel: cancel);
   } finally {
     client.close();
   }
 }
 
 /// What can be added to the words of a text.
-enum Addition { lemmas, meanings, analysis }
+enum Addition { lemmas, meanings, analysis, points }
 
-/// A text, and the files to take the addition from.
-typedef TextJob = ({Addition add, Uint8List text, List<Uint8List> sources});
+/// A text, and the files to take the addition from. Points can also come from a
+/// model that has read the text.
+typedef TextJob = ({Addition add, Uint8List text, List<Uint8List> sources, ModelReadings? read});
 
 Uint8List addNow(TextJob job) => switch (job.add) {
   Addition.lemmas => withLemmas(job.text, job.sources),
   Addition.meanings => withMeanings(job.text, job.sources.single),
   Addition.analysis => withAnalysisOf(job.text, job.sources.single).bytes,
+  Addition.points => withMarks(job.text, job.sources, model: job.read),
 };
+
+/// What a model has read, as text: only such simple things reach a worker of the
+/// browser.
+String? readingsToJson(ModelReadings? read) => read == null
+    ? null
+    : jsonEncode({
+        'credit': read.credit,
+        'surer': read.surer,
+        'passages': [
+          for (final p in read.passages)
+            [
+              for (final r in p) [r.text, r.share],
+            ],
+        ],
+      });
+
+ModelReadings? readingsFromJson(String? json) {
+  if (json == null) return null;
+  final read = jsonDecode(json) as Map<String, Object?>;
+  return (
+    credit: read['credit']! as String,
+    surer: read['surer']! as bool,
+    passages: [
+      for (final p in read['passages']! as List)
+        [
+          for (final [text, share] in (p as List).cast<List<dynamic>>())
+            Reading(text as String, (share as num).toDouble()),
+        ],
+    ],
+  );
+}
 
 /// The files of a translation and its source, and of texts to learn from.
 typedef LinkJob = ({Uint8List source, Uint8List translation, List<(Uint8List, Uint8List)> helpers});

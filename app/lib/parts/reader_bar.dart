@@ -19,6 +19,8 @@ class ReaderBar extends StatefulWidget {
     required this.onWarn,
     required this.onStatistics,
     required this.onAids,
+    this.onCitations,
+    this.onCollate,
   });
 
   final Pack pack;
@@ -27,6 +29,7 @@ class ReaderBar extends StatefulWidget {
   /// Whether a machine translation is on the page.
   final bool machine;
   final VoidCallback onGoTo, onWarn, onStatistics;
+  final VoidCallback? onCitations, onCollate;
   final void Function(int passage) onJump;
 
   /// Null if the aids for the text are on the page already.
@@ -66,9 +69,13 @@ class _ReaderBarState extends State<ReaderBar> {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
-    // Large letters and the warning need room.
-    final wide =
-        width >= (widget.machine ? 1080 : 1000) * MediaQuery.textScalerOf(context).scale(14) / 14;
+    // Large letters, the warning, and what not every text offers need room.
+    final needed =
+        1000 +
+        (widget.machine ? 80 : 0) +
+        (widget.onCitations == null ? 0 : 80) +
+        (widget.onCollate == null ? 0 : 110);
+    final wide = width >= needed * MediaQuery.textScalerOf(context).scale(14) / 14;
     return ValueListenableBuilder<int>(
       valueListenable: widget.current,
       builder: (context, passage, _) {
@@ -136,6 +143,10 @@ class _ReaderBarState extends State<ReaderBar> {
                   if (widget.onForward case final forward?)
                     PopupMenuItem(value: forward, child: Text(tr('Forward again'))),
                   PopupMenuItem(value: widget.onStatistics, child: Text(tr('Statistics'))),
+                  if (widget.onCitations case final citations?)
+                    PopupMenuItem(value: citations, child: Text(tr('Citations'))),
+                  if (widget.onCollate case final collate?)
+                    PopupMenuItem(value: collate, child: Text(tr('Collate'))),
                   if (widget.onAids case final aids?)
                     PopupMenuItem(value: aids, child: Text(tr('Dictionaries and other aids'))),
                   PopupMenuItem(
@@ -174,7 +185,9 @@ class _ReaderBarState extends State<ReaderBar> {
               ),
           ],
           facts: [
-            if (width >= 1000 && last > 0)
+            // Beside all the buttons it needs a wide page.
+            if (width >= (widget.onCitations == null && widget.onCollate == null ? 1000 : 1300) &&
+                last > 0)
               Flexible(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 260),
@@ -193,12 +206,22 @@ class _ReaderBarState extends State<ReaderBar> {
                 ),
               ),
             Text('$share %', style: theme.textTheme.bodySmall),
+            if (widget.onCitations case final citations?)
+              TextButton(onPressed: citations, child: Text(tr('Citations'))),
+            if (widget.onCollate case final collate?)
+              TextButton(onPressed: collate, child: Text(tr('Collate'))),
             if (widget.onAids case final aids?)
               TextButton(onPressed: aids, child: Text(tr('Aids'))),
             if (width >= 1000)
-              TextButton(
-                onPressed: widget.onStatistics,
-                child: Text(tr('{0} words', [grouped(widget.pack.tokenCount)])),
+              Flexible(
+                child: TextButton(
+                  onPressed: widget.onStatistics,
+                  child: Text(
+                    tr('{0} words', [grouped(widget.pack.tokenCount)]),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
               )
             else
               TextButton(onPressed: widget.onStatistics, child: Text(tr('Statistics'))),

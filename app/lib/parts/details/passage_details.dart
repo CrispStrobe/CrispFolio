@@ -166,6 +166,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
           ),
         ),
         if (_hasManuscripts) ..._variants(context),
+        _PassageCitations(_pack, passage),
         if (from < to) _Similar(_pack, passage),
         const SizedBox(height: 16),
         Align(
@@ -185,7 +186,11 @@ class _PassageDetailsState extends State<_PassageDetails> {
   List<Widget> _variants(BuildContext context) => [
     if (_manuscripts case final asked?) ...[
       SectionTitle(tr('Readings of the manuscripts')),
-      Later<Json>(asked, explain: explain, (found) => _Manuscripts(found, _shelf.textSize)),
+      Later<Json>(
+        asked,
+        explain: explain,
+        (found) => _Manuscripts(found, _shelf, _ref, _shelf.textSize),
+      ),
     ] else
       Padding(
         padding: const EdgeInsets.only(top: 12),
@@ -233,7 +238,21 @@ class _PassageDetailsState extends State<_PassageDetails> {
       for (final d in a.data.entries)
         if (a.type == Doubt.mark && d.key == 'why')
           for (final doubt in Doubt.parse(d.value)) trMessage(doubt.reason)
-        else if (!const {'text', 'kind', 'shown', 'n', noteOf}.contains(d.key))
+        else if (a.type == Doubt.mark && d.key == 'reason')
+          trMessage(d.value)
+        else if (a.type == Doubt.mark && d.key == 'conf' && double.tryParse(d.value) != null)
+          '${(double.parse(d.value) * 100).round()} %'
+        else if (!const {
+          'text',
+          'kind',
+          'shown',
+          'n',
+          'bbox',
+          'folio',
+          'id',
+          'region',
+          noteOf,
+        }.contains(d.key))
           d.value,
     ].join(', ');
     return Padding(
@@ -294,10 +313,12 @@ class _PassageDetailsState extends State<_PassageDetails> {
 
 /// Where the manuscripts differ in a verse, and which has what.
 class _Manuscripts extends StatefulWidget {
-  const _Manuscripts(this.found, this.textSize);
+  const _Manuscripts(this.found, this.shelf, this.ref, this.textSize);
 
   /// What the command `manuscripts` gives.
   final Json found;
+  final Shelf shelf;
+  final String ref;
   final double textSize;
 
   @override
@@ -307,11 +328,58 @@ class _Manuscripts extends StatefulWidget {
 class _ManuscriptsState extends State<_Manuscripts> {
   /// The readings of which all witnesses are shown.
   final _open = <Json>{};
+  String? _selectedWitness;
+  Future<Json>? _transcript;
+
+  static String _baseWitness(String raw) => raw.replaceFirst(RegExp(r'[*CcVvSs]\w*$'), '');
+
+  /// Lists visible Gregory-Aland witnesses for on-demand transcription,
+  /// putting papyri and majuscules before minuscules.
+  List<String> _selectableWitnesses(List<Json> places) {
+    const most = 12;
+    final seen = <String>{};
+    final early = <String>[];
+    final later = <String>[];
+    for (final place in places) {
+      for (final r in (place['readings'] as List).cast<Json>()) {
+        final all = (r['witnesses'] as List).cast<String>();
+        final shown = _open.contains(r) || all.length <= most ? all : all.take(most);
+        for (final raw in shown) {
+          final docId = manuscriptDocId(raw);
+          if (docId == null) continue;
+          final base = _baseWitness(raw);
+          if (!seen.add(base)) continue;
+          if (docId < 30000) {
+            early.add(base);
+          } else {
+            later.add(base);
+          }
+        }
+      }
+    }
+    return [...early, ...later].take(10).toList();
+  }
+
+  void _openWitness(String witness) {
+    setState(() {
+      if (_selectedWitness == witness) {
+        _selectedWitness = null;
+        _transcript = null;
+      } else {
+        _selectedWitness = witness;
+        _transcript = runCommand(widget.shelf, 'manuscripts', {
+          'ref': widget.ref,
+          'witness': witness,
+        });
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final small = Theme.of(context).textTheme.bodySmall;
     final places = (widget.found['places'] as List).cast<Json>();
+    final witnesses = _selectableWitnesses(places);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -323,6 +391,31 @@ class _ManuscriptsState extends State<_Manuscripts> {
             final word => tr('After "{0}"', [word]),
           }, style: small),
           for (final r in (place['readings'] as List).cast<Json>()) _reading(context, r),
+        ],
+        if (witnesses.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text(tr('Transcription of a manuscript'), style: small),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final w in witnesses)
+                ChoiceChip(
+                  label: Text(w),
+                  selected: _selectedWitness == w,
+                  onSelected: (_) => _openWitness(w),
+                ),
+            ],
+          ),
+          if (_transcript case final loading? when _selectedWitness != null) ...[
+            const SizedBox(height: 10),
+            Later<Json>(
+              loading,
+              explain: explain,
+              (found) => _ManuscriptTranscription(_selectedWitness!, found, widget.textSize),
+            ),
+          ],
         ],
         Credit(widget.found['source'] as String),
       ],
@@ -363,6 +456,52 @@ class _ManuscriptsState extends State<_Manuscripts> {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Shows one single manuscript's diplomatic transcription for a verse.
+class _ManuscriptTranscription extends StatelessWidget {
+  const _ManuscriptTranscription(this.witness, this.found, this.textSize);
+
+  final String witness;
+  final Json found;
+  final double textSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
+    final verses = (found['verses'] as List).cast<Json>();
+    if (verses.isEmpty) {
+      return Text(
+        tr('Münster has no transcription of {0} for this verse', [witness]),
+        style: theme.bodySmall,
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(tr('Manuscript {0}', [witness]), style: theme.bodySmall),
+        const SizedBox(height: 4),
+        for (final v in verses) ...[
+          SelectableText(v['text'] as String, style: readingStyle(context, 'grc', textSize * 0.95)),
+          for (final c in ((v['corrections'] as List?) ?? const []).cast<Json>())
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                tr('Correction: {0}', [
+                  [
+                    if ((c['orig'] as String).isEmpty) tr('left out') else c['orig'] as String,
+                    '→',
+                    if ((c['corr'] as String).isEmpty) tr('left out') else c['corr'] as String,
+                    if (c['hand'] case final String h when h.isNotEmpty) '($h)',
+                  ].join(' '),
+                ]),
+                style: theme.bodySmall,
+              ),
+            ),
+        ],
+      ],
     );
   }
 }
