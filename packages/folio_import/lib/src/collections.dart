@@ -65,6 +65,12 @@ class Work {
 
   /// How its verses are counted, see [PackInfo.numbering].
   String? get numbering => _cell(11);
+
+  /// A shelf or group in the collection, if the collection has them.
+  String? get group => _cell(12);
+
+  /// A short description of the work, if the collection has one.
+  String? get description => _cell(13);
 }
 
 /// A corpus of many texts, each to be downloaded alone.
@@ -219,7 +225,7 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.
-const _catalogCommit = '60ca1628fbbacfbccfbf37dc1e20f275927c47a7';
+const _catalogCommit = '8e8c39816eb9d2313b17e2af9f448aaf472d17e8';
 Uri _catalog(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_catalogCommit/$place',
 );
@@ -244,6 +250,9 @@ Future<ImportResult> _hadith(PackInfo info, Work work, Loader fetch) async =>
 
 Future<ImportResult> _plato(PackInfo info, Work work, Loader fetch) async =>
     importPlato(await fetch(_catalog(work.place)), info);
+
+Future<ImportResult> _philosophy(PackInfo info, Work work, Loader fetch) async =>
+    importOcr(await fetch(_catalog(work.place)), info);
 
 /// The place is the division of the work, a semicolon, and the versions of its
 /// pages as in [_pages].
@@ -358,6 +367,29 @@ final List<Collection> collections = [
       'For word-by-word analysis, add the GLAUx edition of the same work as an aid to the Greek text.',
     ],
     build: _plato,
+  ),
+  Collection(
+    id: 'philosophy-translations',
+    title: 'Philosophy in translation',
+    about:
+        'Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, '
+        'Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Public-domain translations from Project Gutenberg (PG License retained verbatim) and '
+        'Internet Archive OCR of Schleiermacher’s Platons Werke; provenance and clearance per work',
+    source: 'https://www.gutenberg.org',
+    notes: const [
+      'Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the '
+          'underlying translations are public domain. Their paragraph references are editorial, '
+          'not aligned to the Greek or Latin.',
+      'Plato in German is Friedrich Schleiermacher’s translation (1804–1828) from Internet '
+          'Archive OCR: six volume-level works, not proofread, without Stephanus alignment. '
+          'OCR errors and page headers remain.',
+      'All translations here are public domain in the US and EU/UK; see '
+          'cstr/crispfolio-sources/audit/philosophy_works.json.',
+    ],
+    build: _philosophy,
   ),
   Collection(
     id: 'perseus-greek',
@@ -508,6 +540,26 @@ final List<Collection> collections = [
     alsoMade: true,
     madeAt:
         'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/0aad139a2c0ada65f94a5235e69a7286e94628c6/packs',
+    build: _migneLatin,
+  ),
+  Collection(
+    id: 'migne-carolingian',
+    title: 'Carolingian writers, after Migne',
+    about:
+        'Works of four scholars of the 9th century in Latin: John Scotus Eriugena with his Periphyseon, '
+        'Alcuin, Rabanus Maurus with his encyclopedia and commentaries on the Bible, Paschasius Radbertus',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
+        'Corpus Corporum, University of Zurich',
+    source: 'https://la.wikisource.org',
+    notes: const [
+      'The editions reprinted by J.-P. Migne (Paris 1851–1864): critical editions differ. '
+          'Introductions before the first chapter are by the editors.',
+      'Where Migne has no numbers below the chapter, the paragraphs are counted, and those of more '
+          'than 500 words divided.',
+    ],
+    closedToBrowsers: true,
     build: _migneLatin,
   ),
   Collection(

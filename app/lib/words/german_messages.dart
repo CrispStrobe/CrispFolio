@@ -215,6 +215,8 @@ const germanMessages = {
   'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more': 'Werke Augustins auf Latein nach Buch, Kapitel und Absatz: Bekenntnisse, Gottesstaat, Über die Dreieinigkeit, Predigten zu den Psalmen und zu Johannes, Briefe und rund neunzig weitere',
   'Latin church fathers, after Migne': 'Lateinische Kirchenväter nach Migne',
   'Works of eight writers in Latin: Ambrose, Jerome, Hilary, Leo, Gregory the Great and Bede on the Bible and in sermons and letters, Boethius on logic, music and arithmetic, Isidore of Seville with his Etymologies': 'Werke von acht Autoren auf Latein: Ambrosius, Hieronymus, Hilarius, Leo, Gregor der Große und Beda zur Bibel sowie in Predigten und Briefen, Boethius zu Logik, Musik und Arithmetik, Isidor von Sevilla mit seinen Etymologien',
+  'Carolingian writers, after Migne': 'Karolingische Autoren nach Migne',
+  'Works of four scholars of the 9th century in Latin: John Scotus Eriugena with his Periphyseon, Alcuin, Rabanus Maurus with his encyclopedia and commentaries on the Bible, Paschasius Radbertus': 'Werke von vier Gelehrten des 9. Jahrhunderts auf Latein: Johannes Scotus Eriugena mit seinem Periphyseon, Alkuin, Rabanus Maurus mit seiner Enzyklopädie und Kommentaren zur Bibel, Paschasius Radbertus',
   'Vetera Novis: scholastic texts': 'Vetera Novis: scholastische Texte',
   'Complete works from Vetera Novis (veteranovis.org) with public-domain, CC0 or CC BY 4.0 sources: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and more': 'Vollständige Werke von Vetera Novis (veteranovis.org) mit gemeinfreien, CC0- oder CC-BY-4.0-Quellen: Cajetan, Salmanticenses, Johannes a S. Thoma, Billuart, Alanus ab Insulis, Thomas von Aquin, Bonaventura und weitere',
   'Vetera Novis: share-alike works': 'Vetera Novis: Share-Alike-Werke',
@@ -417,6 +419,8 @@ const germanMessages = {
   'Plato text is not a list': 'Platon-Text ist keine Liste',
   'Plato row is not an object': 'Platon-Zeile ist kein Objekt',
   'Plato row needs ref and text': 'Platon-Zeile braucht Abschnitt und Text',
+  'Philosophy in translation': 'Philosophie in Übersetzung',
+  'Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche': 'Gemeinfreie Übersetzungen Platons ins Deutsche von Schleiermacher sowie von Aristoteles, Epiktet, Mark Aurel, Seneca, Lukrez, Descartes, Spinoza, Kant, Hume und Nietzsche',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

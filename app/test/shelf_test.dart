@@ -721,6 +721,25 @@ void main() {
     final raw = jsonDecode(utf8.decode(storage.files['service.json']!)) as Map<String, Object?>;
     expect(raw.containsKey('key'), isFalse);
   });
+
+  test('store builds refuse non-store-safe models in Shelf.canHold', () {
+    final full = Shelf(MemoryStorage(), openModels: (_) => FakeModels(), forStore: false);
+    final store = Shelf(MemoryStorage(), openModels: (_) => FakeModels(), forStore: true);
+    addTearDown(full.dispose);
+    addTearDown(store.dispose);
+
+    final odycy = allModels.singleWhere((m) => m.id == 'words-grc');
+    final grecy = allModels.singleWhere((m) => m.id == 'words-grc-classical');
+    final french = allModels.singleWhere((m) => m.id == 'words-fr');
+
+    expect(full.canHold(odycy), isTrue);
+    expect(full.canHold(grecy), isTrue);
+    expect(full.canHold(french), isTrue);
+
+    expect(store.canHold(odycy), isTrue);
+    expect(store.canHold(grecy), isFalse);
+    expect(store.canHold(french), isFalse);
+  });
 }
 
 class _GatedModels extends FakeModels {

@@ -458,6 +458,40 @@ def main() -> int:
                 "source_books": v.get("source_books", []),
             })
 
+    # 10. Public-domain philosophy translations (Project Gutenberg and Schleiermacher OCR).
+    phil = json.load(open(os.path.join(ROOT, "tool", "philosophy_works.json"), encoding="utf-8"))
+    for w in phil["works"]:
+        aid, wid, sid, vid = w["author_id"], w["work_id"], w["source_id"], w["variant_id"]
+        path = w["mirror_path"]
+        size, sha = c.file_info(path)
+        c.add_author(aid, w["author"])
+        c.add_work(aid, wid, w["title"])
+        c.add_source(aid, wid, sid, {
+            "title": w["source_title"],
+            "edition": w.get("edition_title"),
+            "publisher": "Project Gutenberg" if w["source_kind"] == "project_gutenberg" else "Internet Archive scan",
+            "year": w.get("year"),
+            "translator": w.get("translator") or None,
+            "translator_dates": w.get("translator_dates") or None,
+            "licence": w["licence"],
+            "credit": w["credit"],
+            "url": w["source_page"],
+            "download_url": w["source_url"],
+            "notes": w.get("notes", ""),
+            "rights": {"basis": w.get("rights_basis", ""), "checked": phil.get("checked")},
+            "quality": w.get("quality", ""),
+            "source_kind": w.get("source_kind"),
+            "contents": w.get("contents"),
+        })
+        c.add_variant(aid, wid, sid, vid, {
+            "path": path, "language": w["language"], "format": "txt",
+            "licence": w["licence"], "credit": w["credit"],
+            "bytes": size, "sha256": sha, "quality": w.get("quality", ""),
+            "notes": w.get("notes", ""),
+            "source_url": w["source_url"],
+            "rights_basis": w.get("rights_basis", ""),
+        })
+
     c.write()
 
     # Snapshot copies for auditability.
@@ -473,6 +507,7 @@ def main() -> int:
         (os.path.join(ROOT, "tool", "sefaria_hebrew_works.json"), "sefaria_hebrew_works.json"),
         (os.path.join(ROOT, "tool", "hadith_works.json"), "hadith_works.json"),
         (os.path.join(ROOT, "tool", "plato_works.json"), "plato_works.json"),
+        (os.path.join(ROOT, "tool", "philosophy_works.json"), "philosophy_works.json"),
     ):
         shutil.copyfile(src, os.path.join(audit, name))
 
@@ -581,7 +616,17 @@ tables under `catalog/` are the same data split by level.
   Rows follow Stephanus sections with speaker sigla; only text rows are mirrored,
   not the reader's morphology/LSJ data. Snapshot: `audit/plato_works.json`.
 
+- **Philosophy in translation:** {len(phil['works'])} public-domain translations — Project Gutenberg
+  e-texts of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant,
+  Hume and Nietzsche, plus Schleiermacher's German Plato (six OCR volumes from Internet Archive).
+  The Project Gutenberg files retain the PG License verbatim; Schleiermacher's volumes are raw OCR,
+  not proofread and without Stephanus alignment. Snapshot: `audit/philosophy_works.json`.
+
 Total: **{len(c.variants)} files**, **{total_bytes / 1e6:.1f} MB**.
+
+Besides these, `packs/` has works of Latin church fathers and Carolingian writers ready to open in
+CrispFolio (CC BY-SA 4.0, from Latin Wikisource). They are not in `manifest.jsonl`; see `packs/README.md`
+and `packs/index.jsonl`.
 
 ## Rights and attribution
 

@@ -73,8 +73,10 @@ def ranges(numbers):
     return ' '.join(out + sorted(n for n in numbers if not n.isdigit()))
 
 
-def row(id, language, size, author, title, edition='', place='', licence='', credit='', refs='', book='', numbering=''):
-    cells = [id.lower(), language, max(1, round(size / 1000)), author, title, edition, place, licence, credit, refs, book, numbering]
+def row(id, language, size, author, title, edition='', place='', licence='', credit='', refs='',
+        book='', numbering='', group='', description=''):
+    cells = [id.lower(), language, max(1, round(size / 1000)), author, title, edition, place,
+             licence, credit, refs, book, numbering, group, description]
     while cells[-1] == '' and len(cells) > 10:
         cells.pop()
     return [re.sub(r'[\s\x00-\x1f\x7f-\x9f]+', ' ', str(c)).strip() for c in cells]
@@ -848,21 +850,54 @@ def hadith():
                   w['author'], w['title'], w['edition_title'], w['file'], w['licence'], w['credit'])
 
 
+PLATO_SHELVES = {
+    'Α · The Trial and Death of Socrates': [
+        'Euthyphro', 'Apology', 'Crito', 'Phaedo'],
+    'Β · Searching for Definitions': [
+        'Charmides', 'Laches', 'Lysis', 'Euthydemus', 'Meno', 'HippiasMajor', 'HippiasMinor', 'Ion'],
+    'Γ · Love, Rhetoric, and the Sophists': [
+        'Cratylus', 'Symposium', 'Phaedrus', 'Protagoras', 'Gorgias', 'Menexenus'],
+    'Δ · The Republic and Politics': [
+        'Statesman', 'Clitophon', 'Republic', 'Critias', 'Minos', 'Laws'],
+    'Ε · Knowledge and Being': [
+        'Theaetetus', 'Sophist', 'Parmenides', 'Philebus', 'Timaeus'],
+    'Ϛ · Letters and Disputed Works': [
+        'Alcibiades1', 'Alcibiades2', 'Hipparchus', 'Lovers', 'Theages', 'Epinomis', 'Letters'],
+}
+PLATO_SHELF_OF = {wid: shelf for shelf, ids in PLATO_SHELVES.items() for wid in ids}
+
+
 def plato():
     data = json.loads(read(HERE + '/tool/plato_works.json'))
     for w in data['works']:
         tlg = w['tlg'].split('-')[-1]
         base = f'tlg0059.tlg{tlg}.plato'
+        shelf = PLATO_SHELF_OF.get(w['id'], '')
+        note = w.get('blurb') or ''
+        if w.get('authenticity'):
+            note = f"{w['authenticity'].capitalize()}. {note}".strip()
         for vid in ('grc', 'eng', 'jowett'):
             v = w['variants'].get(vid)
             if not v:
                 continue
             yield row(f"{base}-{vid}", v['language'], v['bytes'], w['author'], w['title'],
-                      v.get('edition') or '', v['file'], v['licence'], v['credit'])
+                      v.get('edition') or '', v['file'], v['licence'], v['credit'],
+                      group=shelf, description=note)
+
+
+def philosophy_translations():
+    data = json.loads(read(HERE + '/tool/philosophy_works.json'))
+    for w in data['works']:
+        edition = w.get('edition_title') or ''
+        if w.get('contents'):
+            edition = f"{edition}; {w['contents']}"
+        yield row('philosophy-translations.' + w['id'], w['language'], w['bytes'], w['author'],
+                  w['title'], edition, w['mirror_path'], w['licence'], w['credit'])
 
 
 COLLECTIONS = {
     'plato': plato,
+    'philosophy-translations': philosophy_translations,
     'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
     'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
     'first1k': lambda: cts('OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173'),
@@ -874,6 +909,7 @@ COLLECTIONS = {
         'OpenGreekAndLatin/patrologia_latina-dev/8c651f859f821f0868755596f1a513946ca25350', taken='csel-dev'),
     'migne-latin': lambda: migne('migne_works', 'migne-latin.augustinus-'),
     'migne-fathers': lambda: migne('migne_fathers', 'migne-fathers.'),
+    'migne-carolingian': lambda: migne('migne_carolingian', 'migne-carolingian.'),
     'patrologia-latina-migne': patrologia_latina_migne,
     'patrologia-graeca-migne': patrologia_graeca_migne,
     'patrologia-graeca-works': patrologia_graeca_works,

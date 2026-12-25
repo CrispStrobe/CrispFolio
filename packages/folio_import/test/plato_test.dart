@@ -35,4 +35,25 @@ void main() {
     expect(() => importPlato('{}', info), throwsFormatException);
     expect(() => importPlato('[{"ref":"1a"}]', info), throwsFormatException);
   });
+
+  test(
+    'Plato works populate group and description without colliding with Bible book columns',
+    () async {
+      final plato = collections.singleWhere((c) => c.id == 'plato');
+      final works = await worksOf(plato);
+      expect(works, hasLength(84));
+      final euthyphro = works.firstWhere((w) => w.id == 'tlg0059.tlg001.plato-grc');
+      expect(euthyphro.book, isNull);
+      expect(euthyphro.numbering, isNull);
+      expect(euthyphro.group, contains('Trial and Death of Socrates'));
+      expect(euthyphro.description, contains('piety'));
+
+      // Single-book Bible collections still populate book (col 10) and leave group/description null.
+      final byz = collections.singleWhere((c) => c.id == 'byzantine-nt');
+      final byzWorks = await worksOf(byz);
+      expect(byzWorks.first.book, isNotNull);
+      expect(byzWorks.first.group, isNull);
+      expect(byzWorks.first.description, isNull);
+    },
+  );
 }

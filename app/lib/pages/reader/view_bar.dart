@@ -242,21 +242,14 @@ class _ViewBar extends StatelessWidget {
                       if (entry != null) onInstallBible(entry);
                     } else if (id.isEmpty) {
                       onBeside(null);
-                    } else if (isBible) {
-                      onToggleBible(id);
                     } else {
-                      onBeside(id);
+                      onToggleBible(id);
                     }
                   },
                   itemBuilder: (_) => [
                     _checkItem('', tr('Only this text'), activeIds.isEmpty),
                     for (final o in others)
-                      _checkItem(
-                        o.id,
-                        nameOf(o),
-                        activeIds.contains(o.id),
-                        badge: isBible ? o.language : null,
-                      ),
+                      _checkItem(o.id, nameOf(o), activeIds.contains(o.id), badge: o.language),
                     if (isBible && suggestedBibles.isNotEmpty) ...[
                       const PopupMenuDivider(),
                       for (final e in suggestedBibles)

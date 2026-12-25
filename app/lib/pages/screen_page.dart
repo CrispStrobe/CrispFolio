@@ -331,7 +331,7 @@ class _ScreenPageState extends State<ScreenPage> {
                 final d = _doubts[i - 1];
                 final meta = [
                   if (d.conf case final c?) '${(c * 100).round()} %',
-                  if (d.reason.isNotEmpty) d.reason,
+                  if (d.reason.isNotEmpty) trMessage(d.reason),
                 ].join(' · ');
                 return InkWell(
                   onTap: widget.onJump == null ? null : () => _jumpTo(d.passage),

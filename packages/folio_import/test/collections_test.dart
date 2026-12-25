@@ -254,6 +254,16 @@ void main() {
     );
   });
 
+  test('the Carolingian writers are for apps and the command line', () async {
+    final collection = named('migne-carolingian'), works = await worksOf(collection);
+    expect(works, hasLength(74));
+    expect(
+      {for (final w in works) w.author},
+      {'Iohannes Scotus Eriugena', 'Alcuinus', 'Rabanus Maurus', 'Paschasius Radbertus'},
+    );
+    expect(collection.closedToBrowsers, isTrue);
+  });
+
   test('sizes are for people', () {
     expect(
       [

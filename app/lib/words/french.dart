@@ -687,4 +687,11 @@ const french = {
   'Iota subscript': 'Iota souscrit',
   'Space': 'Espace',
   '{0} in the other': '{0} dans l’autre',
+  'Phrases from': 'Expressions de',
+  'This text': 'Ce texte',
+  'All installed texts': 'Tous les textes installés',
+  'Lexicon': 'Lexique',
+  'Words by dictionary form across installed texts.':
+      'Mots par forme de dictionnaire dans les textes installés.',
+  'No dictionary forms yet. Add a text with analysis, such as GLAUx or MACULA.': 'Aucune forme de dictionnaire pour l’instant. Ajoutez un texte analysé, par exemple GLAUx ou MACULA.',
 };

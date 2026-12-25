@@ -64,6 +64,19 @@ if [ -n "$(git status --porcelain)" ]; then
 fi
 parent=
 if git fetch -q origin gh-pages 2>/dev/null; then parent=$(git rev-parse FETCH_HEAD); fi
+# A build that waited long must not replace the site of a newer commit.
+published=
+[ -z "$parent" ] || published=$(git log -1 --format=%s "$parent" | sed -n 's/^Web app from //p')
+if [ -n "$published" ]; then
+  if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+    git fetch -q --unshallow --filter=tree:0 origin main || true
+  fi
+  if newer=$(git rev-parse -q --verify "$published^{commit}") &&
+    [ "$newer" != "$(git rev-parse HEAD)" ] && git merge-base --is-ancestor HEAD "$newer"; then
+    echo "The site is already from $published, which is newer."
+    exit 0
+  fi
+fi
 index=$(mktemp -u)
 trap 'rm -f "$index"' EXIT
 GIT_INDEX_FILE=$index git --work-tree="$site" add --all --force .

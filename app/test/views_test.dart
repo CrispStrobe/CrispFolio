@@ -242,4 +242,33 @@ void main() {
     await reader.toggleBibleColumn('vulgata', roomy: false);
     expect(shown(), ['vulgata']);
   });
+
+  test('non-Bible parallel texts also support three-column comparison and deep links', () async {
+    ImportResult plain(String id, String language, String text) =>
+        importPlain(text, info(id, language, 'plain'));
+    final shelf = await shelfWith([
+      plain('symp', 'grc', 'Δοκῶ μοι περὶ ὧν πυνθάνεσθε.\n\nΚαὶ γὰρ ἐτύγχανον.'),
+      plain('symp-loeb', 'en', 'In my belief I am well rehearsed.\n\nFor the other day.'),
+      plain('symp-jowett', 'en', 'Concerning the things about which you ask.\n\nThe other day.'),
+      // The same number stands for much more text.
+      plain('other', 'de', 'Ein einziger Absatz ohne Entsprechung. ' * 8),
+    ]);
+    final reader = ReaderController(shelf: shelf, pack: await shelf.open('symp'));
+    addTearDown(reader.dispose);
+
+    // Three-column comparison via compareWith (e.g. URL deep link).
+    await reader.compareWith(const ['symp-loeb', 'symp-jowett'], roomy: true);
+    expect(reader.viewFor(roomy: true), ReadingView.columns);
+    expect([for (final p in reader.compared) p.info.id], ['symp-loeb', 'symp-jowett']);
+
+    // Removing the primary column promotes the remaining extra column.
+    await reader.toggleColumn('symp-loeb', roomy: true);
+    expect([for (final p in reader.compared) p.info.id], ['symp-jowett']);
+
+    // Adding back a compatible edition works; an incompatible plain text asks for matching.
+    await reader.toggleColumn('symp-loeb', roomy: true);
+    expect([for (final p in reader.compared) p.info.id], ['symp-jowett', 'symp-loeb']);
+    final mismatch = await reader.toggleColumn('other', roomy: true);
+    expect(mismatch, isA<BesideNeedsMatching>());
+  });
 }

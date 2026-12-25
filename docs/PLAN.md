@@ -26,10 +26,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same. The
    volumes of the Internet Archive (`patrologia-latina-migne` and the rest of
    `patrologia-graeca-migne`) have them only in the heads of their pages, where many are misread.
-   Further fathers from Latin Wikisource by `importMigne`, as nine authors from Ambrose to Bede are
-   now (docs/SOURCES.md): by size Rabanus Maurus, Haymo, Hincmar, Alcuin, Paschasius Radbertus,
-   Cassiodorus and others. Each work needs a look at its division and at whether its Latin is sound
-   (`tool/migne_fathers.json`), and its pack goes to `cstr/crispfolio-sources`.
+   Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
+   now (docs/SOURCES.md): by size Haymo, Hincmar, Smaragdus, Remigius, Rufinus, Gregory of Tours, Ratramnus
+   and others. Each work needs a look at its division and at whether its Latin is sound
+   (`tool/migne_carolingian.json`). The packs of `migne-carolingian`, and those of `migne-fathers` that the
+   importer now makes better, are to go to `cstr/crispfolio-sources`, and their commit into `madeAt`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (noisy Archive.org OCR of the complete
    McGill copy); further Cusanus editions and Baumgarten and Drey need open transcriptions,
@@ -61,7 +62,10 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    a separate openly licensed source. Next: add vocalized hadith or OpenITI alternatives if a
    store-safe licence is found, and more Sefaria texts as needed.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
-18. **LOGION**: ask for the licence of the weights behind greCy's transformers.
+18. **LOGION / greCy model licence**: resolved in December 2026 for our use: greCy code is MIT but the
+    treebank-trained models are CC BY-NC-SA 4.0 (NER CC BY-SA 4.0), so we label and filter them as
+    non-store downloads. The LOGION pre-training weights still have no separate licence statement;
+    only relevant if we later want a permissively licensed Greek transformer (retrain or ask).
 19. **Greek corpora** (sizes checked December 2026):
     - Open Greek Corpus (81.9M tokens): the licences of the layers are not cleared, so it waits.
 20. **Models for Greek and Latin** (each needs converting to our engine and
@@ -77,34 +81,40 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **Links for Hebrew**: Ugarit's model, given the text without points, could fill gaps
       (Ruth: 8.8 to 7.3 %). A model trained on the links of github.com/Clear-Bible/Alignments
       would have to beat 8 to 9 %, for whole books that it has not seen.
-21. **Greek morphology engines** (checked December 2026). MPL-2.0 is allowed, so
-    we need not write Ancient Greek analysis from scratch:
-    - perseids-tools/morpheus (C) and ikelos, used by greCy (Python), both
-      MPL-2.0 with a bundled stem library: the preferred routes, after checking
-      where the stem library came from in the exact version.
-    - alpheios-project/morpheus: an updated Greek stem library, file-level grant
-      to check.
+21. **Greek morphology engines** (licences checked December 2026). MPL-2.0 is allowed, so
+    we can port Morpheus later without writing Ancient Greek analysis from scratch:
+    - perseids-tools/morpheus (C) and jmyerston/ikelos (pure Python, with the Greek stem
+      library) are MPL-2.0: the preferred routes for a Dart port of `cruncher` and ikelos.
+    - PerseusDL/morpheus is CC BY-SA 3.0 US (non-store); defense-humanites/libmorpheus
+      mixes MPL-2.0 with AGPL-3.0-or-later parts and is avoided; Diogenes is GPLv3;
+      Eulexis is CC BY-NC 4.0.
     - greek-accentuation, greek-inflection and greek-inflexion-eee (MIT): accent,
       syllable and paradigm work, useful beside a parser.
-    - Avoid: PerseusDL/morpheus (CC BY-SA 3.0 US), defense-humanites/libmorpheus
-      (AGPL parts), Diogenes (GPLv3), Eulexis (CC BY-NC 4.0).
+    - LSJ: the full Perseus lexicon (`PerseusDL/lexica`, 27 TEI files) is CC BY-SA 4.0
+      (download-only, non-store); STEPBible's TFLSJ (currently `lsj`, CC BY 4.0) has full
+      articles for 5,624 biblical headwords only. Perseids' `lsj-js` data is not used as a
+      rights source; a full LSJ pack would come from Perseus's own files.
     The greCy way is worth copying: predict the grammatical features, then choose
-    the Morpheus analysis that fits them.
+    the Morpheus analysis that fits them. CrispFolio already runs greCy's converted
+    taggers, morphologizers, parsers and lookup lemmatizers (CC BY-NC-SA 4.0, non-store);
+    greCy 3.8.2's Morpheus lemmatizer, large `_lg` models and `grc_perseus_sm` are not ported.
 22. **Diacritics** for Hebrew, Arabic and Greek texts written without them. The marks are added to
     letters that stay as they are, and each says where it comes from. Models and measurements are in
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-23. **The Plato Reader parity**: the `plato` collection now mirrors the 36-work Greek (Burnet,
-    CC0), Loeb English and Jowett variants with Stephanus section refs and speaker labels; the
-    app has recurrent phrase pages (`PhraseStatistics`) and a Greek keyboard/Beta Code sheet.
-    Existing features already cover parallel side-by-side reading, clickable dictionary forms,
-    lemma/morph search when a GLAUx analysis aid is added, exact Stephanus citation lookup,
-    resume reading, offline packs and themes. Still unmatched: the reader's bundled
-    Morpheus/LSJ popup data (licence/data not copied; use GLAUx + the `lsj` dictionary), a
-    corpus-wide lemma/lexicon page across all installed works (currently per-text statistics and
-    `lemma:` search), corpus-wide phrase counts (now per text or one chosen comparison text),
-    the six-shelf/disputed-work work landing pages, and simultaneous three-column translation
-    comparison (pairwise side-by-side works now). The Jowett alignment is approximate and omits
-    some sections where the source alignment has no turn; speaker rows are grouped by Stephanus
-    section rather than one row per speaker turn.
+23. **The Plato Reader parity**: the `plato` collection mirrors the 36-work Greek (Burnet,
+    CC0), Loeb English and Jowett variants with Stephanus section refs and speaker labels; added
+    the six-shelf grouped collection view with blurbs and disputed-work labels, a recurrent
+    phrase page with per-text and all-installed-texts corpus scope (`PhraseStatistics` /
+    `PhraseCorpus`), a corpus-wide lemma lexicon page (`LexiconPage`), a Greek keyboard/Beta Code
+    sheet, simultaneous multi-column translation comparison for all parallel works (including
+    Plato Burnet + Loeb + Jowett via the Compare dropdown and `/read/a,b,c/REF` deep links), and
+    public-domain philosophy translations (Schleiermacher's German Plato OCR plus Project
+    Gutenberg translations of Aristotle through Nietzsche). Existing features cover parallel
+    side-by-side reading, clickable dictionary forms, lemma/morph search with GLAUx or greCy
+    aids, exact Stephanus citation lookup, resume, offline packs and themes. Still open: full
+    Perseus LSJ pack (CC BY-SA 4.0, non-store) and Morpheus/greCy 3.8.2 lemmatisation in Dart
+    (MPL-2.0 routes above; currently GLAUx + STEPBible TFLSJ + greCy 3.7.5 models), one row per
+    speaker turn (currently grouped by Stephanus section), and exact section alignment for
+    Schleiermacher (currently volume-level OCR without Stephanus alignment).

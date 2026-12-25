@@ -4,6 +4,46 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-25
 
+- **CLI/MCP `phrases` and `lexicon` commands, `Shelf.canHold` store-safety, and 14-column `Work` layout**:
+  added `phrases` (MCP `find_phrases`, single-text, comparative `--against`, and multi-text
+  `PhraseCorpus`) and `lexicon` (MCP `corpus_lexicon`, cross-corpus lemma frequency, work coverage,
+  POS, and diacritic-insensitive filtering) to `folio_tools`; separated `Work.group`/`description`
+  (columns 12–13) from single-book Bible `book`/`numbering` (columns 10–11) so Plato shelves and
+  single-book Bibles coexist cleanly; enforced `LocalModel.storeSafe` inside `Shelf.canHold`;
+  localised `LexiconPage` language dropdown via `trLanguage`; and added unit tests across
+  `folio_core`, `folio_import`, `folio_tools`, and `app`.
+- **Philosophy translations, lexicon, corpus phrases and licence audit**: added
+  `philosophy-translations` (21 Project Gutenberg public-domain translations of Aristotle,
+  Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche,
+  plus six Schleiermacher German Plato OCR volumes from Internet Archive; 27 works, 14.8 MB,
+  HF commit `8e8c398`). Added a corpus-wide lexicon page over installed analysed texts, corpus
+  scope for the recurrent phrase index (`PhraseCorpus`), and grouped Plato collection shelves
+  with blurbs and disputed-work labels. Corrected greCy model licences to CC-BY-NC-SA 4.0
+  (code MIT; treebank-derived weights; non-store, store builds hide NC/SA model offers), and
+  documented Morpheus (MPL-2.0 via perseids-tools/ikelos; PerseusDL CC BY-SA 3.0 US) and LSJ
+  (Perseus CC BY-SA 4.0 full; STEPBible TFLSJ CC BY 4.0 subset).
+- **Multi-column comparison for all parallel works & comprehensive unit/widget tests**: generalized
+  `ReaderController.toggleColumn` / `compareWith`, `_ViewBar`, and `_Reader` so simultaneous
+  three-or-more-column comparison and `/read/a,b,c/REF` deep links work for all parallel editions
+  (e.g. Plato Burnet + Loeb + Jowett, Augustine, Idealism, Quran), not only Bibles; extracted pure
+  `nativeTranslateRequest` in `folio_translate` with unit tests for Marian, MADLAD, and
+  M2M-100/WMT21 payloads; added `machinesFor` and `allModels` metadata integrity unit tests in
+  `folio_tools`; added widget tests for `TranslatePage`'s backend picker, `LibraryPage`'s
+  quick-search bar, and 3-column non-Bible deep links; and added Python unit tests in
+  `tool/test_mirror_assets_to_hf.py`.
+- **Localised library filter, translated doubt reasons, and CrispEmbed pin (`4757079d`):**
+  updated `LibraryPage` quick-search (`app/lib/pages/library_page.dart`) to match localised titles,
+  editions, and language names (`trLanguage`) alongside original metadata and ISO codes; translated
+  HTR/translation doubt reasons in `ScreenPage` (`app/lib/pages/screen_page.dart`) via `trMessage`;
+  and bumped the CrispEmbed pin in `native/build.sh` and `native/build.bat` to `4757079d` (PR #352
+  Medusa numpy fix, word-alignment registry entries, LightOnOCR-2 HF parity, and opt-in
+  multi-threaded quantization).
+- **Eriugena, Alcuin, Rabanus Maurus and Paschasius Radbertus in Latin, after Migne** (collection
+  `migne-carolingian`): 74 works, 4 million words, with the columns of Migne and the pages of the editions of Froben
+  and Sirmond. For apps, CLI and MCP; the website follows when the packs are uploaded. `importMigne` reads columns of
+  volumes with three digits, counts paragraphs below numbers with long texts, keeps both versions of a letter that
+  begin alike (Leo's 12th had lost a part of the first), and no longer takes a verse as in *Psal. XXXVIII, 2 et
+  seq.* for the page of an older edition (125 verses were missing in Ambrose's *De officiis*).
 - **On-device WMT21 & M2M-100 translation, backend picker, multi-column Bible URLs, in-app edition expander, and library quick-search**:
   wired optional `source` language forwarding through `Translator.translate` (`folio_translate`,
   `NativeTranslator` `m2m100` backend, and `translatePassages` in `folio_tools`) and registered

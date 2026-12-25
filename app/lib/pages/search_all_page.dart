@@ -11,6 +11,7 @@ import '../parts/greek_keys.dart';
 import '../parts/hits.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'lexicon_page.dart';
 import 'meaning_page.dart';
 import 'search_page.dart';
 import '../parts/typed.dart';
@@ -184,6 +185,15 @@ class _SearchAllPageState extends State<SearchAllPage> {
             onTap: () =>
                 Navigator.of(context)
                     .push(MaterialPageRoute<void>(builder: (_) => const MeaningPage())),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.menu_book_outlined),
+            title: Text(tr('Lexicon')),
+            subtitle: Text(tr('Words by dictionary form across installed texts.')),
+            onTap: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => const LexiconPage())),
           ),
         ],
       ],

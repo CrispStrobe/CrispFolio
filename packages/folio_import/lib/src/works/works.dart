@@ -18,6 +18,7 @@ import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
 import 'midrash.g.dart' deferred as midrash;
+import 'migne_carolingian.g.dart' deferred as migne_carolingian;
 import 'migne_fathers.g.dart' deferred as migne_fathers;
 import 'migne_latin.g.dart' deferred as migne_latin;
 import 'minor_tractates.g.dart' deferred as minor_tractates;
@@ -29,6 +30,7 @@ import 'patrologia_latina.g.dart' deferred as patrologia_latina;
 import 'patrologia_latina_migne.g.dart' deferred as patrologia_latina_migne;
 import 'perseus_greek.g.dart' deferred as perseus_greek;
 import 'perseus_latin.g.dart' deferred as perseus_latin;
+import 'philosophy_translations.g.dart' deferred as philosophy_translations;
 import 'plato.g.dart' deferred as plato;
 import 'public_domain.g.dart' deferred as public_domain;
 import 'scta.g.dart' deferred as scta;
@@ -45,6 +47,9 @@ Future<String> rowsOf(String collection) async {
     case 'plato':
       await plato.loadLibrary();
       return plato.rows;
+    case 'philosophy-translations':
+      await philosophy_translations.loadLibrary();
+      return philosophy_translations.rows;
     case 'perseus-greek':
       await perseus_greek.loadLibrary();
       return perseus_greek.rows;
@@ -75,6 +80,9 @@ Future<String> rowsOf(String collection) async {
     case 'migne-fathers':
       await migne_fathers.loadLibrary();
       return migne_fathers.rows;
+    case 'migne-carolingian':
+      await migne_carolingian.loadLibrary();
+      return migne_carolingian.rows;
     case 'patrologia-latina-migne':
       await patrologia_latina_migne.loadLibrary();
       return patrologia_latina_migne.rows;

@@ -69,6 +69,11 @@ sealed class LocalModel {
       ? megabytes ~/ 4
       : megabytes ~/ 11;
 
+  /// Whether a store build may offer this model: public domain, attribution
+  /// or permissive licences only, never non-commercial or share-alike terms.
+  bool get storeSafe =>
+      !RegExp(r'(^|-)NC(-|$)|(^|-)SA(-|$)').hasMatch(licence) && licence != 'LGPL-LR';
+
   /// The kind of model for the native library, if only that can run it.
   final String? native;
 }
