@@ -5,6 +5,7 @@ import 'package:folio_import/folio_import.dart'
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/arabic_letters.dart';
 import '../data/mark.dart';
 import '../data/shelf.dart';
 import '../pages/lookup_page.dart';

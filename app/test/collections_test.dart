@@ -88,6 +88,8 @@ void main() {
     await tester.tap(find.textContaining('(grc)').first);
     await tester.pumpAndSettle();
     expect(find.text('Reset'), findsOneWidget);
+    await tester.ensureVisible(find.text('Reset'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Reset'));
     await tester.pumpAndSettle();
     expect(find.text('Reset'), findsNothing);
