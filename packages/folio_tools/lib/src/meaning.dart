@@ -261,7 +261,7 @@ class MeaningIndex {
 
   /// What the model reads for a piece.
   String textOf(int piece) =>
-      _forModel(meaningModel(model), _plain(pack, pieces[piece].start, pieces[piece].end));
+      forModel(meaningModel(model), _plain(pack, pieces[piece].start, pieces[piece].end));
 
   static final _stop = RegExp(r'[.;:!?…·؟؛۔׃]');
 
@@ -293,7 +293,8 @@ class MeaningIndex {
 String _plain(Pack pack, int from, int to) =>
     plainForMachine(pack.text(from, to), pack.info.language);
 
-String _forModel(MeaningSearchModel model, String text) => '${model.prompt}${text.trim()}';
+/// What [model] is to read for [text].
+String forModel(MeaningSearchModel model, String text) => '${model.prompt}${text.trim()}';
 
 final _styles = <(String, int), List<Float32List>>{};
 
@@ -546,7 +547,7 @@ class Meaning {
         }
         return withoutStyle(
           model,
-          await (await library.encoder(kind)).encode([_forModel(kind, _text)]).first,
+          await (await library.encoder(kind)).encode([forModel(kind, _text)]).first,
         );
       }();
 }

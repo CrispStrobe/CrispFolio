@@ -166,6 +166,7 @@ texts without being asked:
 ./folio get links                  # for English and Latin translations (PhilBerta, 116 MB)
 ./folio get links-ugarit           # for many other languages (Ugarit, 272 MB)
 ./folio align tlg0059.tlg003.perseus-grc2 tlg0059.tlg003.perseus-eng2 --model=links  # Plato's Crito
+./folio align tlg0059.tlg012.plato-grc philosophy-translations.schleiermacher-1-1   # finds the Phaedrus in the volume
 ```
 
 The app links the words of a translation by itself as soon as it stands beside a text, unless

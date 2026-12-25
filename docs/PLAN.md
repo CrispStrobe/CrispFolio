@@ -110,4 +110,6 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     aids, exact Stephanus citation lookup, resume, offline packs and themes. Still open: Morpheus/greCy 3.8.2 lemmatisation in Dart
     (MPL-2.0 routes above; currently GLAUx + LSJ + greCy 3.7.5 models), one row per
     speaker turn (currently grouped by Stephanus section), and exact section alignment for
-    Schleiermacher (currently volume-level OCR without Stephanus alignment).
+    Schleiermacher in the collection (now volume-level OCR; `folio align` divides a dialogue like the
+    Greek one, see "Translations" in docs/DESIGN.md; make such packs for all his dialogues, check the
+    ones called doubtful by hand, and let the app use a model for meaning as the CLI does).
