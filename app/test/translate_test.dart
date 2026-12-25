@@ -249,8 +249,7 @@ void main() {
     await show(tester, shelf, desktop);
     await tester.tap(find.text('Title of aen'));
     await tester.pumpAndSettle();
-    // The first is the smallest of the models for Latin.
-    await tester.tap(find.text('Analyse').first);
+    await tester.tap(find.text('Analyse'));
     await tester.pumpAndSettle();
     expect(shelf.installedModels, {'words-la'});
     expect(find.textContaining('Analysed by a program: LatinCy'), findsOneWidget);
@@ -261,15 +260,33 @@ void main() {
     expect(find.text('Found by a program, not checked'), findsOneWidget);
   });
 
+  testWidgets('programs of several sizes stand in one menu', (tester) async {
+    final shelf = await shelfWith([importPlain('Arma virumque cano.', info('aen', 'la', 'plain'))]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Title of aen'));
+    await tester.pumpAndSettle();
+    expect(find.text('Analyse'), findsOneWidget);
+    await choose(tester, 'Model', 'LatinCy la_core_web_md (Latin, vectors) · 70 MB');
+    await tester.ensureVisible(find.text('Analyse'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Analyse'));
+    await tester.pumpAndSettle();
+    expect(shelf.installedModels, {'words-la-md'});
+    expect(find.textContaining('Analysed by a program: LatinCy la_core_web_md'), findsOneWidget);
+    // Another one can still do it again.
+    await choose(tester, 'Model', 'LatinCy la_core_web_sm (Latin) · 19 MB');
+    expect(find.text('Analyse'), findsOneWidget);
+  });
+
   testWidgets('one model finds the names with everything else', (tester) async {
     final shelf = await shelfWith([importPlain('Arma virumque cano.', info('aen', 'la', 'plain'))]);
     await show(tester, shelf, desktop);
     await tester.tap(find.text('Title of aen'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('what it depends on, and names'), findsWidgets);
+    expect(find.textContaining('what it depends on, and names'), findsOneWidget);
     const names = 'Find the names of persons, places and peoples';
     expect(find.text(names), findsNothing);
-    await tester.tap(find.text('Analyse').first);
+    await tester.tap(find.text('Analyse'));
     await tester.pumpAndSettle();
     // This one found none, as those did that were used before.
     expect(find.text(names), findsOneWidget);
