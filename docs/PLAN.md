@@ -113,3 +113,4 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     Schleiermacher in the collection (now volume-level OCR; `folio align` divides a dialogue like the
     Greek one, see "Translations" in docs/DESIGN.md; make such packs for all his dialogues and check
     the ones called doubtful by hand).
+24. **Aristotle in Greek, English and German**: the `aristotle` collection mirrors 47 Greek works from The Aristotle Reader (CC0), English facing translations for all 47 works (public domain, Perseus CC BY-SA 4.0, or the Reader's column-aligned public-domain secondaries Owen and Wallace), and three German Project Gutenberg translations (Rolfes, Gudemann), aligned per Bekker column with line-milestone annotations. Still open: more German translations (IA OCR and further PD editions), paragraph-level English/German projections inside columns, and citations for the remaining minor works.

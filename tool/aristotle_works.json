@@ -1,0 +1,3671 @@
+{
+  "source": "https://github.com/johnhboyer-sys/aristotle-reader",
+  "site": "https://aristotle.johnhboyer.com",
+  "commit": "82e392f93282ac0c16764129d475db1fe89d284c",
+  "works_ts_url": "https://raw.githubusercontent.com/johnhboyer-sys/aristotle-reader/82e392f93282ac0c16764129d475db1fe89d284c/shared/lib/works.ts",
+  "checked": "2026-12-25",
+  "note": "Aristotle (and Porphyry's Isagoge) from The Aristotle Reader's deployed corpus, with Greek released CC0 1.0. English translations are the Reader's primary facing translations where worldwide public-domain clearance was verified, or Perseus TEI translations under CC BY-SA 4.0 (Meta, Pol and works whose primary may not be used). Where a primary translation was not cleared worldwide (Cat, Int, APo, DA), the Reader's column-aligned public-domain secondary translations are used instead: Owen for Cat, Int and APo, Wallace for DA. German Project Gutenberg translations (Rolfes, Gudemann) are public domain and split at their printed Bekker marginalia. Rows are per Bekker column; line milestones give canonical Bekker line starts. Only text rows are mirrored, not the Reader's morphology, LSJ, or web app.",
+  "works": [
+    {
+      "id": "Cat",
+      "slug": "cat",
+      "tlg_author": "0086",
+      "tlg_work": "006",
+      "base_id": "tlg0086.tlg006",
+      "title": "Categories",
+      "greek_title": "Κατηγορίαι",
+      "abbr": "Cat.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "Minio-Paluello, Aristotelis Categoriae (OCT, 1949)",
+      "blurb": "Aristotle on the ten kinds of predication — the opening work of the Organon.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "edghill",
+        "name": "E. M. Edghill (Oxford, 1928)",
+        "short": "Edghill",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Minio-Paluello, Aristotelis Categoriae (OCT, 1949)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/cat/aristotle-reader/grc.json",
+          "rows": 30,
+          "bytes": 146797,
+          "sha256": "4a389875999391722f9526bf4c149b5bc5f825586f8b0ccf9189421894a107e1",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Cat/book-01.json",
+              "sha256": "7f499183a772b5892c019c19c5c58ea6707f7f6d1db4996991886e150f7357e7",
+              "segments": 30
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Octavius Freire Owen (1816–1873) translation, public domain; column rows from The Aristotle Reader, John H. Boyer",
+          "edition": "E. M. Edghill (Oxford, 1928)",
+          "translator": "Octavius Freire Owen",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/cat/aristotle-reader/eng.json",
+          "rows": 30,
+          "bytes": 75692,
+          "sha256": "c2ab546bfb1a5255d63aa974c0398962b404eb57cce34691ebbf3cece2b5c5ee",
+          "rights_basis": "Octavius Freire Owen died 1873; translation published 1853 (Bohn). Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Int",
+      "slug": "int",
+      "tlg_author": "0086",
+      "tlg_work": "017",
+      "base_id": "tlg0086.tlg017",
+      "title": "De Interpretatione",
+      "greek_title": "Περὶ ἑρμηνείας",
+      "abbr": "Int.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "Minio-Paluello, Aristotelis De Interpretatione (OCT, 1949)",
+      "blurb": "Aristotle on statements, truth, negation, and future contingents — the second work of the Organon.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "edghill",
+        "name": "E. M. Edghill (Oxford, 1928)",
+        "short": "Edghill",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Minio-Paluello, Aristotelis De Interpretatione (OCT, 1949)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/int/aristotle-reader/grc.json",
+          "rows": 18,
+          "bytes": 85533,
+          "sha256": "6fb4a0e0ec6f9cc9acfa40f9b386091c00b11648aa11bc52cd05b2ee0edc5e24",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Int/book-01.json",
+              "sha256": "d741164895337a43cc63466235d0f53f1dee61034c3a87fe571501259e5e63a5",
+              "segments": 18
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Octavius Freire Owen (1816–1873) translation, public domain; column rows from The Aristotle Reader, John H. Boyer",
+          "edition": "E. M. Edghill (Oxford, 1928)",
+          "translator": "Octavius Freire Owen",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/int/aristotle-reader/eng.json",
+          "rows": 18,
+          "bytes": 47897,
+          "sha256": "6d3d0c6471b720aa2efbeaa1e88b917bd770b58a7b441ba8f216af32f7425d29",
+          "rights_basis": "Octavius Freire Owen died 1873; translation published 1853 (Bohn). Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Isa",
+      "slug": "isa",
+      "tlg_author": "2034",
+      "tlg_work": "006",
+      "base_id": "tlg2034.tlg006",
+      "title": "Isagoge",
+      "greek_title": "Εἰσαγωγή",
+      "abbr": "Isag.",
+      "author": "Porphyry",
+      "author_id": "porphyry",
+      "books": 1,
+      "greek_edition": "Busse, Porphyrii Isagoge (CAG IV.1, 1887)",
+      "blurb": "Porphyry’s introduction to the five predicables — the standard late-antique gateway to the Categories and the whole Organon.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "owen",
+        "name": "O. F. Owen (Bohn, 1853)",
+        "short": "Owen",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Busse, Porphyrii Isagoge (CAG IV.1, 1887)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/porphyry/works/isa/aristotle-reader/grc.json",
+          "rows": 22,
+          "bytes": 76716,
+          "sha256": "bb82eb66b59566890148a3fe59c3ac058b4a5a1a2e19361a1a1598d3d0e01489",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Isa/book-01.json",
+              "sha256": "37054d70749b3d8311e3735c40067ca129effddf4d9c6016f282b681f0d01404",
+              "segments": 22
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Octavius Freire Owen (1816–1873) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "O. F. Owen (Bohn, 1853)",
+          "translator": "Octavius Freire Owen",
+          "source": "The Aristotle Reader",
+          "file": "authors/porphyry/works/isa/aristotle-reader/eng.json",
+          "rows": 22,
+          "bytes": 44588,
+          "sha256": "a41c49755bf27cd24230074a2652b8a5a63f7aa025552aa349b87c1f9277b54d",
+          "rights_basis": "Octavius Freire Owen died 1873; translation published 1853. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Phys",
+      "slug": "phys",
+      "tlg_author": "0086",
+      "tlg_work": "031",
+      "base_id": "tlg0086.tlg031",
+      "title": "Physics",
+      "greek_title": "Φυσικὴ ἀκρόασις",
+      "abbr": "Phys.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 8,
+      "greek_edition": "Ross, Aristotelis Physica (OCT, 1950)",
+      "blurb": "Aristotle on nature, change, place, time, and the prime mover.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "hardie",
+        "name": "R. P. Hardie and R. K. Gaye (Oxford, 1930)",
+        "short": "Hardie & Gaye",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotelis Physica (OCT, 1950)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/phys/aristotle-reader/grc.json",
+          "rows": 168,
+          "bytes": 760943,
+          "sha256": "418cd8006955ba65543a1addf23154cb7207d1327f7b19cefcb00467927b1ae6",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Phys/book-01.json",
+              "sha256": "28fb9bb4b821f9b67c1a40cf00cfcd8ca356b14c2f959e4795bc5104bebc928b",
+              "segments": 18
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/Phys/book-02.json",
+              "sha256": "21e62c6ad4e94598a2d56bbe7dff22542eb7e50fe350bb16edc706cc0a5323ec",
+              "segments": 17
+            },
+            {
+              "book": 3,
+              "url": "https://aristotle.johnhboyer.com/data/Phys/book-03.json",
+              "sha256": "62de437a03bd6ae4478732a6fac7710f614936073dddc3f8e754ad0d84b29379",
+              "segments": 16
+            },
+            {
+              "book": 4,
+              "url": "https://aristotle.johnhboyer.com/data/Phys/book-04.json",
+              "sha256": "e336ff036cfb2693b92caf67a38ccaa61b050a0731f325aa7c4a963e9ab49a66",
+              "segments": 33
+            },
+            {
+              "book": 5,
+              "url": "https://aristotle.johnhboyer.com/data/Phys/book-05.json",
+              "sha256": "d140f8e3715fa189f2e4eb317e84975d2580a41cbde9d46edd0db2401b84569a",
+              "segments": 15
+            },
+            {
+              "book": 6,
+              "url": "https://aristotle.johnhboyer.com/data/Phys/book-06.json",
+              "sha256": "7cefed4d1b6a9165f9b56bafce4172b0296c7f3de93f861c0181459c902a32c3",
+              "segments": 22
+            },
+            {
+              "book": 7,
+              "url": "https://aristotle.johnhboyer.com/data/Phys/book-07.json",
+              "sha256": "06db5d2617bed87fd815d4ca37f8741af726a536e8f4e0e3f725253f23b239bb",
+              "segments": 19
+            },
+            {
+              "book": 8,
+              "url": "https://aristotle.johnhboyer.com/data/Phys/book-08.json",
+              "sha256": "90137f142242448ac9047c0ef5686fa39e2e10bc17208282a1908abb27aef57b",
+              "segments": 35
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "R. P. Hardie and R. K. Gaye (1864–1942; 1875–1939) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "R. P. Hardie and R. K. Gaye (Oxford, 1930)",
+          "translator": "R. P. Hardie and R. K. Gaye",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/phys/aristotle-reader/eng.json",
+          "rows": 168,
+          "bytes": 504706,
+          "sha256": "c0a2629507b43a46b531e5f49c1bcd2a0db66bc6832d396b71d3248237a39816",
+          "rights_basis": "Both translators died more than 70 years ago; translation published 1930. Public domain in the US (pre-1931) and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Cael",
+      "slug": "cael",
+      "tlg_author": "0086",
+      "tlg_work": "005",
+      "base_id": "tlg0086.tlg005",
+      "title": "On the Heavens",
+      "greek_title": "Περὶ οὐρανοῦ",
+      "abbr": "Cael.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 4,
+      "greek_edition": "Moraux, Aristote: Du ciel (Budé, 1965)",
+      "blurb": "Aristotle on the cosmos, the elements, and the eternity of the heavens.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "stocks",
+        "name": "J. L. Stocks (Oxford, 1922)",
+        "short": "Stocks",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Moraux, Aristote: Du ciel (Budé, 1965)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/cael/aristotle-reader/grc.json",
+          "rows": 92,
+          "bytes": 420454,
+          "sha256": "d99bc0b89118b7ed7cda542b56419c1d7e5101a89083ab1c3e68b163cf2cd0aa",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Cael/book-01.json",
+              "sha256": "bf157cff5645fb8f779d2a64b5cd994c563c38620098093c97db9c41ca91f300",
+              "segments": 32
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/Cael/book-02.json",
+              "sha256": "2dd37e10a402dd90f1df254beb7efb4703bd0ceabfb99e735540cf1cc65affc9",
+              "segments": 30
+            },
+            {
+              "book": 3,
+              "url": "https://aristotle.johnhboyer.com/data/Cael/book-03.json",
+              "sha256": "3f596ed452551f403503a1b2d83d40e66af0e8972354590c5252d0cdde5fb9a9",
+              "segments": 20
+            },
+            {
+              "book": 4,
+              "url": "https://aristotle.johnhboyer.com/data/Cael/book-04.json",
+              "sha256": "3ecd337f75ca5511c31cf5566f67618e7ac6196f7d3f5c63f5da41766852d8d2",
+              "segments": 13
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "J. L. Stocks (1882–1937) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "J. L. Stocks (Oxford, 1922)",
+          "translator": "J. L. Stocks",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/cael/aristotle-reader/eng.json",
+          "rows": 92,
+          "bytes": 248066,
+          "sha256": "d7eadf5f4feadb97b8bbb8725a42280fb84074cc046bb7b28d4184b6ca3d1a90",
+          "rights_basis": "J. L. Stocks died 1937; translation published 1922. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "GC",
+      "slug": "gc",
+      "tlg_author": "0086",
+      "tlg_work": "013",
+      "base_id": "tlg0086.tlg013",
+      "title": "On Generation and Corruption",
+      "greek_title": "Περὶ γενέσεως καὶ φθορᾶς",
+      "abbr": "GC",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 2,
+      "greek_edition": "Mugler, Aristote. De la génération et de la corruption (Les Belles Lettres, 1966)",
+      "blurb": "Aristotle on coming-to-be, passing-away, mixture, and the elements.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "joachim",
+        "name": "H. H. Joachim (Oxford, 1922)",
+        "short": "Joachim",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Mugler, Aristote. De la génération et de la corruption (Les Belles Lettres, 1966)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/gc/aristotle-reader/grc.json",
+          "rows": 50,
+          "bytes": 231940,
+          "sha256": "8392d656029838b58c01f7720a947e07dc383f7622abf385f8b8b0912a285b90",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/GC/book-01.json",
+              "sha256": "3a732c5ee283b7838a2f5c251d4b07c6aaeed27b6d5db889327d7691c0310e46",
+              "segments": 30
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/GC/book-02.json",
+              "sha256": "db493cf741ba9c8fcea44573cd4b0778061a941f7aae55d4dcf2774cc12136ad",
+              "segments": 21
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "H. H. Joachim (1868–1938) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "H. H. Joachim (Oxford, 1922)",
+          "translator": "H. H. Joachim",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/gc/aristotle-reader/eng.json",
+          "rows": 50,
+          "bytes": 167509,
+          "sha256": "69aafd52a6586b3eec5ad0a357c452289ddf8c6e33971f220eca8649e1a17d89",
+          "rights_basis": "H. H. Joachim died 1938; translations published 1908–1922. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Mete",
+      "slug": "mete",
+      "tlg_author": "0086",
+      "tlg_work": "026",
+      "base_id": "tlg0086.tlg026",
+      "title": "Meteorology",
+      "greek_title": "Μετεωρολογικά",
+      "abbr": "Mete.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 4,
+      "greek_edition": "Fobes, Aristotelis Meteorologicorum libri quattuor (1919)",
+      "blurb": "Aristotle on the phenomena of the upper air and the earth — weather, comets, rivers, and the sea.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "webster",
+        "name": "E. W. Webster (Oxford, 1923)",
+        "short": "Webster",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Fobes, Aristotelis Meteorologicorum libri quattuor (1919)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/mete/aristotle-reader/grc.json",
+          "rows": 106,
+          "bytes": 487924,
+          "sha256": "07766c1c1b08df732562f1d94d7c6e7ee0e7ebe06ae780f5ad27dd180ee0932b",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Mete/book-01.json",
+              "sha256": "48b35b4588ad699dcd6227532e03a1ed2fc002ba5e4ab5a6ef6c7537576f7f76",
+              "segments": 31
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/Mete/book-02.json",
+              "sha256": "5a6857e1eef13ec37e615a456c05b31bc3f1460ad77e4d7b04fc2477fa90e125",
+              "segments": 35
+            },
+            {
+              "book": 3,
+              "url": "https://aristotle.johnhboyer.com/data/Mete/book-03.json",
+              "sha256": "912a5dc57c4f27504e3b89fd8cfedaa8fcd954d5ac5c73588560ee3dea980744",
+              "segments": 17
+            },
+            {
+              "book": 4,
+              "url": "https://aristotle.johnhboyer.com/data/Mete/book-04.json",
+              "sha256": "885bed50dc4401a9c986f4f4bf876b0ef374f09ab58040094a8ddd1e93e12737",
+              "segments": 25
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "E. W. Webster (1860–1931) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "E. W. Webster (Oxford, 1923)",
+          "translator": "E. W. Webster",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/mete/aristotle-reader/eng.json",
+          "rows": 106,
+          "bytes": 260522,
+          "sha256": "3eb9e87f28244ec55a3d7206735a35ebcd5158ad0b9dad0454165e503d9cebb9",
+          "rights_basis": "E. W. Webster died 1931; translation published 1923. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "DA",
+      "slug": "da",
+      "tlg_author": "0086",
+      "tlg_work": "002",
+      "base_id": "tlg0086.tlg002",
+      "title": "De Anima",
+      "greek_title": "Περὶ ψυχῆς",
+      "abbr": "DA",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 3,
+      "greek_edition": "Ross, Aristotle: De Anima (Oxford, 1961)",
+      "blurb": "Aristotle on the soul, perception, and intellect.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "smith",
+        "name": "J. A. Smith (Oxford, 1931)",
+        "short": "Smith",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotle: De Anima (Oxford, 1961)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/da/aristotle-reader/grc.json",
+          "rows": 68,
+          "bytes": 293443,
+          "sha256": "7f3ab620613f75b65c9551017edb57bc5181d8347563ebcd2b9faf7543f47bb5",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/DA/book-01.json",
+              "sha256": "61e8d6d5399a295d7f03c754692e14f6e22970e7db7a7c6d407029495a78d99b",
+              "segments": 20
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/DA/book-02.json",
+              "sha256": "86c33001653810ec22521f2a21aa2cd304b9a5b3d95b0c1bde445152fcf90686",
+              "segments": 26
+            },
+            {
+              "book": 3,
+              "url": "https://aristotle.johnhboyer.com/data/DA/book-03.json",
+              "sha256": "ff735d348441189788703c80da710371d8b90227f89e9caa4d0a41237f00aeef",
+              "segments": 23
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Edwin Wallace (1848–1884) translation, public domain; column rows from The Aristotle Reader, John H. Boyer",
+          "edition": "J. A. Smith (Oxford, 1931)",
+          "translator": "Edwin Wallace",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/da/aristotle-reader/eng.json",
+          "rows": 68,
+          "bytes": 210726,
+          "sha256": "7e0d4e4d7cf18b62a866cbfed8f8e2baaa390e8a5dfbf4a555a520b7b82990af",
+          "rights_basis": "Edwin Wallace died 1884; translation published 1882 (Cambridge). Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Sens",
+      "slug": "sens",
+      "tlg_author": "0086",
+      "tlg_work": "041",
+      "base_id": "tlg0086.tlg041",
+      "title": "Sense and Sensibilia",
+      "greek_title": "Περὶ αἰσθήσεως καὶ αἰσθητῶν",
+      "abbr": "Sens.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "Ross, Aristotle: Parva Naturalia (Oxford, 1955)",
+      "blurb": "Aristotle on perception and its objects — colour, sound, flavour, and smell.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "beare",
+        "name": "J. I. Beare (Oxford, 1908)",
+        "short": "Beare",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotle: Parva Naturalia (Oxford, 1955)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/sens/aristotle-reader/grc.json",
+          "rows": 28,
+          "bytes": 112334,
+          "sha256": "80ce8f428f614e5e03ea212e8bf52c96361b6845eb039f10e7c318ed2b99c4ba",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Sens/book-01.json",
+              "sha256": "e21e3e12c3feadce2da065ced690644b5d64136192569cc4b1b4667cfd3a588f",
+              "segments": 28
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "J. I. Beare (1855–1922) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "J. I. Beare (Oxford, 1908)",
+          "translator": "J. I. Beare",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/sens/aristotle-reader/eng.json",
+          "rows": 28,
+          "bytes": 83010,
+          "sha256": "1e3e9c41cd1c80cafc39c6e1ded8ae952025b07bd13dbfa610a789025222d824",
+          "rights_basis": "J. I. Beare died 1922; translations published 1908. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Mem",
+      "slug": "mem",
+      "tlg_author": "0086",
+      "tlg_work": "024",
+      "base_id": "tlg0086.tlg024",
+      "title": "On Memory",
+      "greek_title": "Περὶ μνήμης καὶ ἀναμνήσεως",
+      "abbr": "Mem.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "Ross, Aristotle: Parva Naturalia (Oxford, 1955)",
+      "blurb": "Aristotle on memory and recollection.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "beare",
+        "name": "J. I. Beare (Oxford, 1908)",
+        "short": "Beare",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotle: Parva Naturalia (Oxford, 1955)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/mem/aristotle-reader/grc.json",
+          "rows": 9,
+          "bytes": 35447,
+          "sha256": "3c5614d91f44f3bd0224456e35b6876bb04ffcb8df6d8d969a7f4ddef9a49ab1",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Mem/book-01.json",
+              "sha256": "3710a8d3a9c270e823c05aa912a7c94752afce7e2e74cfaf72c6a1eb32b31574",
+              "segments": 9
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "J. I. Beare (1855–1922) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "J. I. Beare (Oxford, 1908)",
+          "translator": "J. I. Beare",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/mem/aristotle-reader/eng.json",
+          "rows": 9,
+          "bytes": 29798,
+          "sha256": "3e5f9b3c38bbf541820c67a79b41d4b7d85d7a821dd1589a7d01e6b95a3526de",
+          "rights_basis": "J. I. Beare died 1922; translations published 1908. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Somn",
+      "slug": "somn",
+      "tlg_author": "0086",
+      "tlg_work": "042",
+      "base_id": "tlg0086.tlg042",
+      "title": "On Sleep",
+      "greek_title": "Περὶ ὕπνου καὶ ἐγρηγόρσεως",
+      "abbr": "Somn.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "Ross, Aristotle: Parva Naturalia (Oxford, 1955)",
+      "blurb": "Aristotle on sleep and waking.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "beare",
+        "name": "J. I. Beare (Oxford, 1908)",
+        "short": "Beare",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotle: Parva Naturalia (Oxford, 1955)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/somn/aristotle-reader/grc.json",
+          "rows": 10,
+          "bytes": 44377,
+          "sha256": "0390deb05027059d17d9c25f326f55d49179901115466800f506c6bd9ff70abe",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Somn/book-01.json",
+              "sha256": "bcbc19bf1d5c2a0337f19391cd72ba9fd10f9fc16db325518cd6fc71bd126f7a",
+              "segments": 10
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "J. I. Beare (1855–1922) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "J. I. Beare (Oxford, 1908)",
+          "translator": "J. I. Beare",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/somn/aristotle-reader/eng.json",
+          "rows": 10,
+          "bytes": 29318,
+          "sha256": "0693b758fb7e7c303e0e7d3a072bf3e8cbf32c0acb333e1227471942d3da9724",
+          "rights_basis": "J. I. Beare died 1922; translations published 1908. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Insomn",
+      "slug": "insomn",
+      "tlg_author": "0086",
+      "tlg_work": "016",
+      "base_id": "tlg0086.tlg016",
+      "title": "On Dreams",
+      "greek_title": "Περὶ ἐνυπνίων",
+      "abbr": "Insom.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "Ross, Aristotle: Parva Naturalia (Oxford, 1955)",
+      "blurb": "Aristotle on dreams and their causes.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "beare",
+        "name": "J. I. Beare (Oxford, 1908)",
+        "short": "Beare",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotle: Parva Naturalia (Oxford, 1955)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/insomn/aristotle-reader/grc.json",
+          "rows": 10,
+          "bytes": 36312,
+          "sha256": "f2a3f856611a3a7a2f65605793e9327ffb270800325822f9a23a8061cbcbe61d",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Insomn/book-01.json",
+              "sha256": "4dcb9f08c7a520fa0c5c17a023a46d729084ae912d96598313d2407bc3edf2cf",
+              "segments": 10
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "J. I. Beare (1855–1922) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "J. I. Beare (Oxford, 1908)",
+          "translator": "J. I. Beare",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/insomn/aristotle-reader/eng.json",
+          "rows": 10,
+          "bytes": 25366,
+          "sha256": "a5b117e10048688928427070bddde6d8b20bb0fb4ee4348fd53eb3d3b273cdb6",
+          "rights_basis": "J. I. Beare died 1922; translations published 1908. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "DivSomn",
+      "slug": "div-somn",
+      "tlg_author": "0086",
+      "tlg_work": "008",
+      "base_id": "tlg0086.tlg008",
+      "title": "On Divination in Sleep",
+      "greek_title": "Περὶ τῆς καθ᾽ ὕπνον μαντικῆς",
+      "abbr": "Div. Somn.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "Ross, Aristotle: Parva Naturalia (Oxford, 1955)",
+      "blurb": "Aristotle on prophecy and divination through dreams.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "beare",
+        "name": "J. I. Beare (Oxford, 1908)",
+        "short": "Beare",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotle: Parva Naturalia (Oxford, 1955)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/div-somn/aristotle-reader/grc.json",
+          "rows": 5,
+          "bytes": 18554,
+          "sha256": "dd3f68ce7947a5e08af30426d57064da4987c89fa3fe9396c28ee9b6196ac476",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/DivSomn/book-01.json",
+              "sha256": "dba7953aeeac9f01efec2ba431f5a0c34b4b9fe6ff7db3e9b55913d774aebc41",
+              "segments": 5
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "J. I. Beare (1855–1922) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "J. I. Beare (Oxford, 1908)",
+          "translator": "J. I. Beare",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/div-somn/aristotle-reader/eng.json",
+          "rows": 5,
+          "bytes": 12858,
+          "sha256": "5dbb986eedd66f80edfdc28d36a1d793c8546f79ff512e63b4b496a50663491b",
+          "rights_basis": "J. I. Beare died 1922; translations published 1908. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Long",
+      "slug": "long",
+      "tlg_author": "0086",
+      "tlg_work": "020",
+      "base_id": "tlg0086.tlg020",
+      "title": "On Length and Shortness of Life",
+      "greek_title": "Περὶ μακροβιότητος καὶ βραχυβιότητος",
+      "abbr": "Long.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "Ross, Aristotle: Parva Naturalia (Oxford, 1955)",
+      "blurb": "Aristotle on why some living things are long-lived and others short-lived.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "ross",
+        "name": "G. R. T. Ross (Oxford, 1908)",
+        "short": "Ross",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotle: Parva Naturalia (Oxford, 1955)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/long/aristotle-reader/grc.json",
+          "rows": 7,
+          "bytes": 25341,
+          "sha256": "1e73760236c79491ac2106df2b9ffb076399f1656ee5d31fff19dd0893bf9533",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Long/book-01.json",
+              "sha256": "905a10e450093e12e1fba421b17e79d3fe13bc8019f3c1c9c4b2787cc73b8727",
+              "segments": 7
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "G. R. T. Ross (1878–1946) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "G. R. T. Ross (Oxford, 1908)",
+          "translator": "G. R. T. Ross",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/long/aristotle-reader/eng.json",
+          "rows": 7,
+          "bytes": 15755,
+          "sha256": "0ed528f3631055c3339f3ee25de453f12b49617083c7304a0e4972b52431bd2b",
+          "rights_basis": "G. R. T. Ross died 1946; Parva Naturalia translations published 1908. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Juv",
+      "slug": "juv",
+      "tlg_author": "0086",
+      "tlg_work": "918",
+      "base_id": "tlg0086.tlg918",
+      "title": "On Youth, Old Age, Life and Death, and Respiration",
+      "greek_title": "Περὶ νεότητος καὶ γήρως καὶ ζωῆς καὶ θανάτου καὶ περὶ ἀναπνοῆς",
+      "abbr": "Juv.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "Ross, Aristotle: Parva Naturalia (Oxford, 1955)",
+      "blurb": "Aristotle on youth and old age, life and death, and the role of respiration.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "ross",
+        "name": "G. R. T. Ross (Oxford, 1908)",
+        "short": "Ross",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotle: Parva Naturalia (Oxford, 1955)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/juv/aristotle-reader/grc.json",
+          "rows": 27,
+          "bytes": 116139,
+          "sha256": "7c7cc25578b1fda1f98afec10fc758a5df6eed5e9f5ddddb4a69a2cb12bb3c33",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Juv/book-01.json",
+              "sha256": "37812cf621f49a2ea7613f0fa8b241d5bd1d8ae9d90e9f7cb3ddcb27a3679989",
+              "segments": 27
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "G. R. T. Ross (1878–1946) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "G. R. T. Ross (Oxford, 1908)",
+          "translator": "G. R. T. Ross",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/juv/aristotle-reader/eng.json",
+          "rows": 27,
+          "bytes": 66326,
+          "sha256": "5c1dd4bead708529c7c0a42353284179331f453e9037f70204a2a8f7fbc1ec89",
+          "rights_basis": "G. R. T. Ross died 1946; Parva Naturalia translations published 1908. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "HA",
+      "slug": "ha",
+      "tlg_author": "0086",
+      "tlg_work": "014",
+      "base_id": "tlg0086.tlg014",
+      "title": "History of Animals",
+      "greek_title": "Περὶ τὰ ζῷα ἱστορίαι",
+      "abbr": "HA",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 9,
+      "greek_edition": "Louis, Aristote: Histoire des animaux (Budé, 1964–69)",
+      "blurb": "Aristotle’s great survey of animal life — anatomy, reproduction, habits, and behaviour.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "thompson",
+        "name": "D’Arcy Wentworth Thompson (Oxford, 1910)",
+        "short": "Thompson",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Louis, Aristote: Histoire des animaux (Budé, 1964–69)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/ha/aristotle-reader/grc.json",
+          "rows": 296,
+          "bytes": 1318126,
+          "sha256": "802f2cc6454e9f1a8be631ea82be73a323a2b178bc9a32a8b16458c7567b45a6",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/HA/book-01.json",
+              "sha256": "db80506d53fd5bc6497be613309f4bd7ec21ea9bfb2670e7c3f878dfa3b0b4f6",
+              "segments": 24
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/HA/book-02.json",
+              "sha256": "669434c4e95c6fa4a29e033c7ef462785c396436a4fd66c76428c7df5bb348b8",
+              "segments": 24
+            },
+            {
+              "book": 3,
+              "url": "https://aristotle.johnhboyer.com/data/HA/book-03.json",
+              "sha256": "ed46f3393a5d3ba14a8dd3d4d04c8f8ea57a0b2b539458315894b7ec866c442c",
+              "segments": 29
+            },
+            {
+              "book": 4,
+              "url": "https://aristotle.johnhboyer.com/data/HA/book-04.json",
+              "sha256": "36a5ea40777774e6d3e3456746953a939a7067c1de9bb881bf9705c3e3661f02",
+              "segments": 32
+            },
+            {
+              "book": 5,
+              "url": "https://aristotle.johnhboyer.com/data/HA/book-05.json",
+              "sha256": "01ceadfb18b0fba7153af8cca92c6686f4c102497428b8d5bb1380541a8900a4",
+              "segments": 41
+            },
+            {
+              "book": 6,
+              "url": "https://aristotle.johnhboyer.com/data/HA/book-06.json",
+              "sha256": "e3321ddf22ab2a371be0a3d8c6ab5a038e07d9aca870ef90d77d036d0bf6a653",
+              "segments": 46
+            },
+            {
+              "book": 7,
+              "url": "https://aristotle.johnhboyer.com/data/HA/book-07.json",
+              "sha256": "0bc2335feee516ecc36f67e59560a89b9cd2087f635dbaebd474a841d810448a",
+              "segments": 15
+            },
+            {
+              "book": 8,
+              "url": "https://aristotle.johnhboyer.com/data/HA/book-08.json",
+              "sha256": "79a4efa64aeb7839c2b5be276e54c890b27db2472bd343c575814031f116ba2b",
+              "segments": 41
+            },
+            {
+              "book": 9,
+              "url": "https://aristotle.johnhboyer.com/data/HA/book-09.json",
+              "sha256": "25587889da848614580abe304fac7fb462c7db4d08beccf4719c3c360e7c0a98",
+              "segments": 52
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "D’Arcy Wentworth Thompson (1860–1948) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "D’Arcy Wentworth Thompson (Oxford, 1910)",
+          "translator": "D’Arcy Wentworth Thompson",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/ha/aristotle-reader/eng.json",
+          "rows": 296,
+          "bytes": 784637,
+          "sha256": "3a37c3b08cd7f841a2c9c5a1fc5e7ae866538c8a59cbeb9790883665f1f1d98d",
+          "rights_basis": "D’Arcy Wentworth Thompson died 1948; translation published 1910. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "PA",
+      "slug": "pa",
+      "tlg_author": "0086",
+      "tlg_work": "030",
+      "base_id": "tlg0086.tlg030",
+      "title": "Parts of Animals",
+      "greek_title": "Περὶ ζῴων μορίων",
+      "abbr": "PA",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 4,
+      "greek_edition": "Louis, Aristote: Les parties des animaux (Budé, 1956)",
+      "blurb": "Aristotle’s study of the causes and functions of animal parts — the foundational work of his biology.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "ogle",
+        "name": "William Ogle (Oxford, 1912)",
+        "short": "Ogle",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Louis, Aristote: Les parties des animaux (Budé, 1956)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/pa/aristotle-reader/grc.json",
+          "rows": 118,
+          "bytes": 558680,
+          "sha256": "7026a9ce46c96644a78d5077647938fcb02585508ee40003f371eb721252ee47",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/PA/book-01.json",
+              "sha256": "d7c5192bf5c1101228a9208b2558f51615d569a3bbf4497db8ee3949fa79969b",
+              "segments": 15
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/PA/book-02.json",
+              "sha256": "869833783923aff0a10448bd47f0dec3ebb967b37c24171a843432e551173eb0",
+              "segments": 31
+            },
+            {
+              "book": 3,
+              "url": "https://aristotle.johnhboyer.com/data/PA/book-03.json",
+              "sha256": "c50bc9d019d912be7b7e4316791f3326adcda399a39c838dd4f35307dfdc2dea",
+              "segments": 31
+            },
+            {
+              "book": 4,
+              "url": "https://aristotle.johnhboyer.com/data/PA/book-04.json",
+              "sha256": "b39067c30ab069587e2c94a5cd5924508cc2f57468a27131c3cf723c5f691be6",
+              "segments": 44
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "William Ogle (1827–1912) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "William Ogle (Oxford, 1912)",
+          "translator": "William Ogle",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/pa/aristotle-reader/eng.json",
+          "rows": 118,
+          "bytes": 366840,
+          "sha256": "d8c0a8cb8067cd146ccb74f56491d3a9c542a46228f9f072be4d0fe858bf6543",
+          "rights_basis": "William Ogle died 1912; translation published 1912. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "MA",
+      "slug": "ma",
+      "tlg_author": "0086",
+      "tlg_work": "021",
+      "base_id": "tlg0086.tlg021",
+      "title": "Movement of Animals",
+      "greek_title": "Περὶ ζῴων κινήσεως",
+      "abbr": "MA",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "Jaeger, Aristotelis De animalium motione (Teubner, 1913)",
+      "blurb": "Aristotle on the common cause of all animal locomotion — what moves the moving animal.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "farquharson",
+        "name": "A. S. L. Farquharson (Oxford, 1912)",
+        "short": "Farquharson",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Jaeger, Aristotelis De animalium motione (Teubner, 1913)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/ma/aristotle-reader/grc.json",
+          "rows": 14,
+          "bytes": 58134,
+          "sha256": "04e4e68d65ab3b3113a672f0d8d6ca8fdb0870a52ffc29d17e07b657b78644eb",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/MA/book-01.json",
+              "sha256": "65938ff5bd3ba70c30963f083b383e2369aceda35fa7713c1c422c770da42f43",
+              "segments": 14
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "A. S. L. Farquharson (1871–1942) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "A. S. L. Farquharson (Oxford, 1912)",
+          "translator": "A. S. L. Farquharson",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/ma/aristotle-reader/eng.json",
+          "rows": 14,
+          "bytes": 34691,
+          "sha256": "6bba8e3dc39e5174dc57b5375381a668d283e62e0d73bfdeb04de50dbdc65975",
+          "rights_basis": "A. S. L. Farquharson died 1942; translations published 1912. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "IA",
+      "slug": "ia",
+      "tlg_author": "0086",
+      "tlg_work": "015",
+      "base_id": "tlg0086.tlg015",
+      "title": "Progression of Animals",
+      "greek_title": "Περὶ πορείας ζῴων",
+      "abbr": "IA",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "Jaeger, Aristotelis De animalium incessu (Teubner, 1913)",
+      "blurb": "Aristotle on the parts animals use to move — why they have the number and kind of limbs they do.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "farquharson",
+        "name": "A. S. L. Farquharson (Oxford, 1912)",
+        "short": "Farquharson",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Jaeger, Aristotelis De animalium incessu (Teubner, 1913)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/ia/aristotle-reader/grc.json",
+          "rows": 22,
+          "bytes": 91579,
+          "sha256": "64274a503cf6ef974ed35ed81aa4c34144f19ec97113b82746959326742f2f9f",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/IA/book-01.json",
+              "sha256": "58794f363a24b77d28d6d2f34be49f7d9c953967e40fbdc6f5373b86a8500631",
+              "segments": 22
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "A. S. L. Farquharson (1871–1942) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "A. S. L. Farquharson (Oxford, 1912)",
+          "translator": "A. S. L. Farquharson",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/ia/aristotle-reader/eng.json",
+          "rows": 22,
+          "bytes": 48746,
+          "sha256": "967648335f137f9a4152c4d548f6446d1fc6ae12d69f4b59397db54eeaf185e5",
+          "rights_basis": "A. S. L. Farquharson died 1942; translations published 1912. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "GA",
+      "slug": "ga",
+      "tlg_author": "0086",
+      "tlg_work": "012",
+      "base_id": "tlg0086.tlg012",
+      "title": "Generation of Animals",
+      "greek_title": "Περὶ ζῴων γενέσεως",
+      "abbr": "GA",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 5,
+      "greek_edition": "Drossaart Lulofs, Aristotelis De Generatione Animalium (OCT, 1965)",
+      "blurb": "Aristotle on animal reproduction — the sexes, semen, heredity, and the formation of the embryo.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "platt",
+        "name": "Arthur Platt (Oxford, 1910)",
+        "short": "Platt",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Drossaart Lulofs, Aristotelis De Generatione Animalium (OCT, 1965)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/ga/aristotle-reader/grc.json",
+          "rows": 150,
+          "bytes": 729413,
+          "sha256": "e2352ea21d7e1c724224b7feaaca0fbfb35589e5130a785d6e32e8118970ceb5",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/GA/book-01.json",
+              "sha256": "45f8b25638b43920b598637a9ecc36ec6c59121c07da2bdef9ae38f518d86f37",
+              "segments": 34
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/GA/book-02.json",
+              "sha256": "b2f37cb5df4ff3b970b3e2a4d4b4a6ff94b5ae82c1fa67a17f55511d3cce4cc7",
+              "segments": 36
+            },
+            {
+              "book": 3,
+              "url": "https://aristotle.johnhboyer.com/data/GA/book-03.json",
+              "sha256": "76586b15e9e6e84d9fd0d51857e30fa6e08d2a12e4bc3f9d173dd439305674ff",
+              "segments": 30
+            },
+            {
+              "book": 4,
+              "url": "https://aristotle.johnhboyer.com/data/GA/book-04.json",
+              "sha256": "91e4131fb13b8c2372f48dc551654c5fabbfc6e909e5a2fd31f9e68989b8d828",
+              "segments": 30
+            },
+            {
+              "book": 5,
+              "url": "https://aristotle.johnhboyer.com/data/GA/book-05.json",
+              "sha256": "d339d6871ff86ccabcfa4152bf95a459c235b9dd9f978da7dc6f0c34161e4b1f",
+              "segments": 24
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Arthur Platt (1860–1925) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "Arthur Platt (Oxford, 1910)",
+          "translator": "Arthur Platt",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/ga/aristotle-reader/eng.json",
+          "rows": 150,
+          "bytes": 412785,
+          "sha256": "a30a87d2762aca25b33492147d274a6dfd5dd9b144db8d7bd6bc62c0b2021bb2",
+          "rights_basis": "Arthur Platt died 1925; translation published 1910. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Meta",
+      "slug": "meta",
+      "tlg_author": "0086",
+      "tlg_work": "025",
+      "base_id": "tlg0086.tlg025",
+      "title": "Metaphysics",
+      "greek_title": "Τὰ μετὰ τὰ φυσικά",
+      "abbr": "Met.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 14,
+      "greek_edition": "Ross, Aristotle’s Metaphysics (Oxford, 1953)",
+      "blurb": "Aristotle’s inquiry into being, substance, and the unmoved mover.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "ross",
+        "name": "W. D. Ross (Oxford, 1928)",
+        "short": "Ross",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotle’s Metaphysics (Oxford, 1953)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/meta/aristotle-reader/grc.json",
+          "rows": 228,
+          "bytes": 1097361,
+          "sha256": "41fe77070ae3734b2d4d91b23ad7812392872caa83e78d736b317932acddca4f",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Meta/book-01.json",
+              "sha256": "7d782076b018e450f96c8fe8c2ecc5cea5dc4ca3d51899d58e809c1b30861ea1",
+              "segments": 27
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/Meta/book-02.json",
+              "sha256": "21955c02985af53f72718f9bc3453e6f28785d80c02966ce0d46d1db2ef51694",
+              "segments": 5
+            },
+            {
+              "book": 3,
+              "url": "https://aristotle.johnhboyer.com/data/Meta/book-03.json",
+              "sha256": "d4a8c4375ad837d05e84039677d604b3a70382134e247b0f301d21a9eb8994bd",
+              "segments": 17
+            },
+            {
+              "book": 4,
+              "url": "https://aristotle.johnhboyer.com/data/Meta/book-04.json",
+              "sha256": "9eadcd0ec8f03bde1c504e39792dd08f9abbc6d2540207fb2aff99a001e983f7",
+              "segments": 20
+            },
+            {
+              "book": 5,
+              "url": "https://aristotle.johnhboyer.com/data/Meta/book-05.json",
+              "sha256": "5f16fc19321bcd64a6bf1c7b71144d82940556bd76e56e039272e5838fb904b8",
+              "segments": 26
+            },
+            {
+              "book": 6,
+              "url": "https://aristotle.johnhboyer.com/data/Meta/book-06.json",
+              "sha256": "6fad0636a53017946cfdbeb889e77652d041d3ad73f3d5b71434f20d7f65ae7d",
+              "segments": 6
+            },
+            {
+              "book": 7,
+              "url": "https://aristotle.johnhboyer.com/data/Meta/book-07.json",
+              "sha256": "9d883e47d6db8db39df6710720ac023f720a491386957cf12a91b03a94f99fda",
+              "segments": 28
+            },
+            {
+              "book": 8,
+              "url": "https://aristotle.johnhboyer.com/data/Meta/book-08.json",
+              "sha256": "f739ab1247415f632b56ebb45fd6575b1ed5bd99de87bc2d94ec2ae84427e314",
+              "segments": 8
+            },
+            {
+              "book": 9,
+              "url": "https://aristotle.johnhboyer.com/data/Meta/book-09.json",
+              "sha256": "6f278722821d192f4391e010ca4321cd541696e0ab9b424a66b23ce3585667b7",
+              "segments": 14
+            },
+            {
+              "book": 10,
+              "url": "https://aristotle.johnhboyer.com/data/Meta/book-10.json",
+              "sha256": "742927080eaac963597f523e9be87f8b35ba9eb4036b8b9d7bb494929edc0b33",
+              "segments": 15
+            },
+            {
+              "book": 11,
+              "url": "https://aristotle.johnhboyer.com/data/Meta/book-11.json",
+              "sha256": "9791d11e2dd8596c686b094bbc2ed115c75aefbc52717ef7fe48317dcbc55fa4",
+              "segments": 21
+            },
+            {
+              "book": 12,
+              "url": "https://aristotle.johnhboyer.com/data/Meta/book-12.json",
+              "sha256": "216b0b1d2dd0325a978f3f17ee6e291268127a87973e6d0f45b2a24f7e5d6606",
+              "segments": 15
+            },
+            {
+              "book": 13,
+              "url": "https://aristotle.johnhboyer.com/data/Meta/book-13.json",
+              "sha256": "7e8d2e29ec9244f240559832f8642eab73cdbb1b147069ad43045ce1755d3eaf",
+              "segments": 23
+            },
+            {
+              "book": 14,
+              "url": "https://aristotle.johnhboyer.com/data/Meta/book-14.json",
+              "sha256": "edcd75591ba00d34ac78661f3d3f8d0e6b5f9c32d050efef38cacf8496a7b8eb",
+              "segments": 14
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "CC-BY-SA-4.0",
+          "credit": "English translation from the Perseus Digital Library TEI edition, CC BY-SA 4.0 (https://github.com/PerseusDL/canonical-greekLit); translation as named in the edition field",
+          "edition": "Hugh Tredennick (1933); Perseus Digital Library",
+          "translator": "Hugh Tredennick",
+          "source": "The Aristotle Reader / Perseus",
+          "file": "authors/aristotle/works/meta/aristotle-reader/eng.json",
+          "rows": 228,
+          "bytes": 326960,
+          "sha256": "410a10c248117669bd09f4609040746253d6573b78fdbdc6f4e650d5f9543df2",
+          "rights_basis": "English translation reproduced from the Perseus TEI edition; Perseus TEI encoding is CC BY-SA 4.0."
+        }
+      }
+    },
+    {
+      "id": "APr",
+      "slug": "apr",
+      "tlg_author": "0086",
+      "tlg_work": "001",
+      "base_id": "tlg0086.tlg001.apr",
+      "title": "Prior Analytics",
+      "greek_title": "Ἀναλυτικὰ πρότερα",
+      "abbr": "APr.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 2,
+      "greek_edition": "Ross, Aristotelis Analytica Priora et Posteriora (OCT, 1964)",
+      "blurb": "Aristotle’s theory of the syllogism and deductive inference.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "jenkinson",
+        "name": "A. J. Jenkinson (Oxford, 1928)",
+        "short": "Jenkinson",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotelis Analytica Priora et Posteriora (OCT, 1964)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/apr/aristotle-reader/grc.json",
+          "rows": 94,
+          "bytes": 496914,
+          "sha256": "3835814528b5bcb4ef7360868d06e77d1db81bc4987677e2457e1059d9126b67",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/APr/book-01.json",
+              "sha256": "656c8f5cb89b7aa315a801840b1334aa0e64b745f56f2ac5c51dd325d491e1a9",
+              "segments": 58
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/APr/book-02.json",
+              "sha256": "30695338e6f1c71fb7a89900a6e68b725f3b7278513079bc5aa980efee5aa8d8",
+              "segments": 37
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "A. J. Jenkinson (1874–1941) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "A. J. Jenkinson (Oxford, 1928)",
+          "translator": "A. J. Jenkinson",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/apr/aristotle-reader/eng.json",
+          "rows": 94,
+          "bytes": 286242,
+          "sha256": "3bbc1e857a9a59b87a9322c509181330b20b90935ca031d876aecc2ab6006489",
+          "rights_basis": "A. J. Jenkinson died 1941; translation published 1928. Public domain in the US (pre-1931) and EU/UK."
+        },
+        "deu": {
+          "variant_id": "deu",
+          "pack_suffix": "gutenberg-deu",
+          "language": "de",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Project Gutenberg eBook #78423; Eugen Rolfes (1852–1932), public domain; split by Bekker marginalia",
+          "edition": "Lehre vom Schluss (Erste Analytik); tr. Eugen Rolfes (1852–1932), 1921",
+          "translator": "Eugen Rolfes",
+          "source": "Project Gutenberg",
+          "file": "authors/aristotle/works/apr/project-gutenberg/de-pg78423.json",
+          "raw_file": "authors/aristotle/works/apr/project-gutenberg/de-pg78423.txt",
+          "rows": 94,
+          "bytes": 280504,
+          "sha256": "531f6e80ba44e79ddf40ab0b44f861e2d1f4e09e50eef9a0f035b72f0bbe7bb5",
+          "raw_bytes": 501528,
+          "raw_sha256": "054d430d5a8d6276bb743eb04bfd1ec71ecf34234928f86be27d193b2984ada2",
+          "source_url": "https://www.gutenberg.org/ebooks/78423",
+          "rights_basis": "Eugen Rolfes died 1932; translation published 1921. Public domain in the US (pre-1931) and EU/UK (life+70 expired 2002)."
+        }
+      }
+    },
+    {
+      "id": "APo",
+      "slug": "apo",
+      "tlg_author": "0086",
+      "tlg_work": "001",
+      "base_id": "tlg0086.tlg001.apo",
+      "title": "Posterior Analytics",
+      "greek_title": "Ἀναλυτικὰ ὕστερα",
+      "abbr": "APo.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 2,
+      "greek_edition": "Ross, Aristotelis Analytica Priora et Posteriora (OCT, 1964)",
+      "blurb": "Aristotle on demonstration, scientific knowledge, and first principles.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "mure",
+        "name": "G. R. G. Mure (Oxford, 1928)",
+        "short": "Mure",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotelis Analytica Priora et Posteriora (OCT, 1964)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/apo/aristotle-reader/grc.json",
+          "rows": 60,
+          "bytes": 306975,
+          "sha256": "1b8e0e2561f0d4e698ad3cee355cd6d4d65c2a1628b9d374b7114f90c7c98b57",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/APo/book-01.json",
+              "sha256": "e4233fd20bccd5f87288598e362fcbc2049f1b29c603c52cebd919ade94b1938",
+              "segments": 38
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/APo/book-02.json",
+              "sha256": "9cf3de259af3921adc137a7f760766aa1eadeab19b6c31bd3688cf8c5c131f06",
+              "segments": 23
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Octavius Freire Owen (1816–1873) translation, public domain; column rows from The Aristotle Reader, John H. Boyer",
+          "edition": "G. R. G. Mure (Oxford, 1928)",
+          "translator": "Octavius Freire Owen",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/apo/aristotle-reader/eng.json",
+          "rows": 60,
+          "bytes": 172147,
+          "sha256": "ca075d33dd28067480d7874704e439f3676da71d5e5486968fe3da82214ecedb",
+          "rights_basis": "Octavius Freire Owen died 1873; translation published 1853 (Bohn). Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Top",
+      "slug": "top",
+      "tlg_author": "0086",
+      "tlg_work": "044",
+      "base_id": "tlg0086.tlg044",
+      "title": "Topics",
+      "greek_title": "Τοπικά",
+      "abbr": "Top.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 8,
+      "greek_edition": "Ross, Aristotelis Topica et Sophistici Elenchi (OCT, 1958)",
+      "blurb": "Aristotle’s manual of dialectical argument and the topoi.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "pickard",
+        "name": "W. A. Pickard-Cambridge (Oxford, 1928)",
+        "short": "Pickard-Cambridge",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotelis Topica et Sophistici Elenchi (OCT, 1958)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/top/aristotle-reader/grc.json",
+          "rows": 130,
+          "bytes": 646887,
+          "sha256": "962d2c161563a51674e51b11218816a3715af1c18feb9352c6c28980de8b9cd0",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Top/book-01.json",
+              "sha256": "5522b290d60d3d59eb89b5549cdeb81ee2c9ce0319e6af1b49bf39aee4eb9587",
+              "segments": 18
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/Top/book-02.json",
+              "sha256": "5d0b4c16e0efac474b62dc28c12e2df2be0ef32e1e9b3bf48550b837c9c13c78",
+              "segments": 15
+            },
+            {
+              "book": 3,
+              "url": "https://aristotle.johnhboyer.com/data/Top/book-03.json",
+              "sha256": "5411f05ed511d0bfd4efaf04b4863959e4f5773029cd37023cd3e87dca632cca",
+              "segments": 10
+            },
+            {
+              "book": 4,
+              "url": "https://aristotle.johnhboyer.com/data/Top/book-04.json",
+              "sha256": "30c89088bfb77b341b73c08efdac06673c5352aa325458e15c2c68b024df183d",
+              "segments": 17
+            },
+            {
+              "book": 5,
+              "url": "https://aristotle.johnhboyer.com/data/Top/book-05.json",
+              "sha256": "441222ac0da8304c281429abbcb434ef7c329089aa50cdaf5a4b371e1af72c01",
+              "segments": 22
+            },
+            {
+              "book": 6,
+              "url": "https://aristotle.johnhboyer.com/data/Top/book-06.json",
+              "sha256": "e2315cfe69b92c07f042a4f22bc2e74a5db1e76e25563be58a68a6ef3eb13b69",
+              "segments": 26
+            },
+            {
+              "book": 7,
+              "url": "https://aristotle.johnhboyer.com/data/Top/book-07.json",
+              "sha256": "e39f9d2313b8b51d53b3f1fb7faeda367716ac544778114f9103dfae46aac414",
+              "segments": 8
+            },
+            {
+              "book": 8,
+              "url": "https://aristotle.johnhboyer.com/data/Top/book-08.json",
+              "sha256": "26b16d83ffb9f6584f92efbc677d673f23bd29e679be00810d716602e17c4dde",
+              "segments": 19
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "W. A. Pickard-Cambridge (1873–1952) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "W. A. Pickard-Cambridge (Oxford, 1928)",
+          "translator": "W. A. Pickard-Cambridge",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/top/aristotle-reader/eng.json",
+          "rows": 130,
+          "bytes": 425554,
+          "sha256": "304981e3f8dcc63d651e4460b06e5096bf50aca3c76e58c482d02203fa123a71",
+          "rights_basis": "W. A. Pickard-Cambridge died 1952; translation published 1928. Public domain in the US (pre-1931) and EU/UK."
+        },
+        "deu": {
+          "variant_id": "deu",
+          "pack_suffix": "gutenberg-deu",
+          "language": "de",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Project Gutenberg eBook #78739; Eugen Rolfes (1852–1932), public domain; split by Bekker marginalia",
+          "edition": "Topik; tr. Eugen Rolfes (1852–1932), 1922",
+          "translator": "Eugen Rolfes",
+          "source": "Project Gutenberg",
+          "file": "authors/aristotle/works/top/project-gutenberg/de-pg78739.json",
+          "raw_file": "authors/aristotle/works/top/project-gutenberg/de-pg78739.txt",
+          "rows": 130,
+          "bytes": 385710,
+          "sha256": "cceec06aeb84c92ead5a804a9952c54be303f03325c9d3b29881e2cad57acd71",
+          "raw_bytes": 505614,
+          "raw_sha256": "4bff6627c45c000b1d40df2574bd68954001207a759ce93581a2d704ebf35124",
+          "source_url": "https://www.gutenberg.org/ebooks/78739",
+          "rights_basis": "Eugen Rolfes died 1932; translation published 1922 (1st ed. 1919). Public domain in the US (pre-1931) and EU/UK (life+70 expired 2002)."
+        }
+      }
+    },
+    {
+      "id": "SE",
+      "slug": "se",
+      "tlg_author": "0086",
+      "tlg_work": "040",
+      "base_id": "tlg0086.tlg040",
+      "title": "Sophistical Refutations",
+      "greek_title": "Περὶ σοφιστικῶν ἐλέγχων",
+      "abbr": "SE",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "Ross, Aristotelis Topica et Sophistici Elenchi (OCT, 1958)",
+      "blurb": "Aristotle on fallacies and sophistical argument — the closing work of the Organon, in thirty-four chapters.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "pickard",
+        "name": "W. A. Pickard-Cambridge (Oxford, 1928)",
+        "short": "Pickard-Cambridge",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotelis Topica et Sophistici Elenchi (OCT, 1958)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/se/aristotle-reader/grc.json",
+          "rows": 42,
+          "bytes": 205892,
+          "sha256": "0c0841ad881145ae3c86c204c93977dd7045097c82fd2ebb26acb1561b7500a0",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/SE/book-01.json",
+              "sha256": "e5fc520221fbcad78fa9fcfa86cf2e0a2e9c404ef2fadc695e5a6a35d523e50a",
+              "segments": 42
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "W. A. Pickard-Cambridge (1873–1952) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "W. A. Pickard-Cambridge (Oxford, 1928)",
+          "translator": "W. A. Pickard-Cambridge",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/se/aristotle-reader/eng.json",
+          "rows": 42,
+          "bytes": 139865,
+          "sha256": "aa07e822cfd4ba9ef4efa5b2294aecdc50fca5e1a03729a303df3b91aca331c6",
+          "rights_basis": "W. A. Pickard-Cambridge died 1952; translation published 1928. Public domain in the US (pre-1931) and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "EN",
+      "slug": "en",
+      "tlg_author": "0086",
+      "tlg_work": "010",
+      "base_id": "tlg0086.tlg010",
+      "title": "Nicomachean Ethics",
+      "greek_title": "Ἠθικὰ Νικομάχεια",
+      "abbr": "EN",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 10,
+      "greek_edition": "Bywater, Aristotelis Ethica Nicomachea (OCT, 1894)",
+      "blurb": "Aristotle’s central work of moral philosophy.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "rackham",
+        "name": "H. Rackham (Loeb, 1926)",
+        "short": "Rackham",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Bywater, Aristotelis Ethica Nicomachea (OCT, 1894)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/en/aristotle-reader/grc.json",
+          "rows": 176,
+          "bytes": 828752,
+          "sha256": "c2a26d5c998c23a6c36395fa39956d68da8d4d6de6302effa3e92b4fa39c45ce",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/EN/book-01.json",
+              "sha256": "01affc44b988bc5d751099f4cf47fe1bb63da96800690b5ec95386312e26fb85",
+              "segments": 19
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/EN/book-02.json",
+              "sha256": "ad3f62971aba39da8a336e0dccda1c968f4b9f0d6694da43c139bb465e53acc5",
+              "segments": 14
+            },
+            {
+              "book": 3,
+              "url": "https://aristotle.johnhboyer.com/data/EN/book-03.json",
+              "sha256": "92147dda8079046131c03b845a2264ca6d99a003925e505c989c7dca63c382a0",
+              "segments": 21
+            },
+            {
+              "book": 4,
+              "url": "https://aristotle.johnhboyer.com/data/EN/book-04.json",
+              "sha256": "0ff31a3d099a00b4966282072e9eaf90724c490d61c39604275cddbf15210567",
+              "segments": 19
+            },
+            {
+              "book": 5,
+              "url": "https://aristotle.johnhboyer.com/data/EN/book-05.json",
+              "sha256": "db919ca50785907c098e8a76c5a5345c602b3000f443eadb9859a153aef2f8e2",
+              "segments": 20
+            },
+            {
+              "book": 6,
+              "url": "https://aristotle.johnhboyer.com/data/EN/book-06.json",
+              "sha256": "c31df30bcbbe5c31e62efb77b886d4ab20dd3fc1e261089f037273af5079e943",
+              "segments": 14
+            },
+            {
+              "book": 7,
+              "url": "https://aristotle.johnhboyer.com/data/EN/book-07.json",
+              "sha256": "8aa46e24ac1d526c8e28510814930cd27084af3be939b102e003c5e5a85560ad",
+              "segments": 20
+            },
+            {
+              "book": 8,
+              "url": "https://aristotle.johnhboyer.com/data/EN/book-08.json",
+              "sha256": "5ce0b644aae5c649cf5372b6c81965b247771c9346ef640682baba8aea39d0a3",
+              "segments": 18
+            },
+            {
+              "book": 9,
+              "url": "https://aristotle.johnhboyer.com/data/EN/book-09.json",
+              "sha256": "2ad5862fcd9284cbea9ea0be1641c6bf4c674a1871cef27e02cfa97bf8a5b487",
+              "segments": 18
+            },
+            {
+              "book": 10,
+              "url": "https://aristotle.johnhboyer.com/data/EN/book-10.json",
+              "sha256": "ac912831fabbe05c6752bd3c938406af50c583b00109d2b7de450984625264ee",
+              "segments": 20
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "CC-BY-SA-4.0",
+          "credit": "English translation from the Perseus Digital Library TEI edition, CC BY-SA 4.0 (https://github.com/PerseusDL/canonical-greekLit); translation as named in the edition field",
+          "edition": "Harris Rackham (1926); Perseus Digital Library",
+          "translator": "Harris Rackham",
+          "source": "The Aristotle Reader / Perseus",
+          "file": "authors/aristotle/works/en/aristotle-reader/eng.json",
+          "rows": 176,
+          "bytes": 547646,
+          "sha256": "0cbefcd4d26e934fb6ded1f81b82206b47018a9a20144d1c1f1d134227e73d4e",
+          "rights_basis": "Translation and Perseus TEI source are CC BY-SA 4.0; rows and line gutter from The Aristotle Reader."
+        }
+      }
+    },
+    {
+      "id": "EE",
+      "slug": "ee",
+      "tlg_author": "0086",
+      "tlg_work": "009",
+      "base_id": "tlg0086.tlg009",
+      "title": "Eudemian Ethics",
+      "greek_title": "Ἠθικὰ Εὐδήμεια",
+      "abbr": "EE",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 5,
+      "greek_edition": "Susemihl, Aristotelis Ethica Eudemia (Teubner, 1884)",
+      "blurb": "Aristotle’s other ethical treatise, closely related to the Nicomachean Ethics.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "solomon",
+        "name": "J. Solomon (Oxford, 1915)",
+        "short": "Solomon",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Susemihl, Aristotelis Ethica Eudemia (Teubner, 1884)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/ee/aristotle-reader/grc.json",
+          "rows": 72,
+          "bytes": 379777,
+          "sha256": "926f23dfad665180b489702be8c8ec949f275990677508315943d1e4dfdcf8f8",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/EE/book-01.json",
+              "sha256": "d64a37db94a3d67a195b521176285c5a553dd64d098b7b587fa54179dd38617e",
+              "segments": 10
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/EE/book-02.json",
+              "sha256": "c2ab5b004db9baef44dd99df8b622787b0495d8c33b6125ba161672c50566d60",
+              "segments": 20
+            },
+            {
+              "book": 3,
+              "url": "https://aristotle.johnhboyer.com/data/EE/book-03.json",
+              "sha256": "9ce7f40631784631278a86b5d08c7d387a63c9982e629d1b590ed5ee5dfc42f8",
+              "segments": 14
+            },
+            {
+              "book": 4,
+              "url": "https://aristotle.johnhboyer.com/data/EE/book-04.json",
+              "sha256": "d90259cf5ffea8861d91fec175d85e1b4f079431cff78af7ab445a0df0b2296b",
+              "segments": 24
+            },
+            {
+              "book": 5,
+              "url": "https://aristotle.johnhboyer.com/data/EE/book-05.json",
+              "sha256": "a9924121a10ec31d7ebe6377c0a44cc45e4381b08643c8edbabc7e628b7cd2d4",
+              "segments": 8
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "J. Solomon (1878–1953) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "J. Solomon (Oxford, 1915)",
+          "translator": "J. Solomon",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/ee/aristotle-reader/eng.json",
+          "rows": 72,
+          "bytes": 218778,
+          "sha256": "e9dd16c5b676b1a8934976cd945900efddfdefd4461ecd7d4130dadd60d378bb",
+          "rights_basis": "J. Solomon died 1953; translations published 1915. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Pol",
+      "slug": "pol",
+      "tlg_author": "0086",
+      "tlg_work": "035",
+      "base_id": "tlg0086.tlg035",
+      "title": "Politics",
+      "greek_title": "Πολιτικά",
+      "abbr": "Pol.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 8,
+      "greek_edition": "Ross, Aristotelis Politica (OCT, 1957)",
+      "blurb": "Aristotle on the city, citizenship, constitutions, and the best life.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "jowett",
+        "name": "Benjamin Jowett, rev. W. D. Ross (Oxford, 1921)",
+        "short": "Jowett",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotelis Politica (OCT, 1957)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/pol/aristotle-reader/grc.json",
+          "rows": 182,
+          "bytes": 1007517,
+          "sha256": "e5cc6b228ce186ba2b7e6af79620532252797b355e14a43cd9ead57f4a5483c6",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Pol/book-01.json",
+              "sha256": "c9a509d19f464106b2111618d46e4a03b7a77d5ecba3590d9cc30e199b9fe3f1",
+              "segments": 18
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/Pol/book-02.json",
+              "sha256": "a52a0c1741eecd6fd549b517c0503282d5a28d119a4c90ede54fe24cfb5d3178",
+              "segments": 29
+            },
+            {
+              "book": 3,
+              "url": "https://aristotle.johnhboyer.com/data/Pol/book-03.json",
+              "sha256": "495fded1102cf674cd5b82167357a297275490490d42adef8152a6769c035aa6",
+              "segments": 29
+            },
+            {
+              "book": 4,
+              "url": "https://aristotle.johnhboyer.com/data/Pol/book-04.json",
+              "sha256": "2473ad4b05bad2759639961af6ed1413b6672a07813863e1a639613157e3abac",
+              "segments": 26
+            },
+            {
+              "book": 5,
+              "url": "https://aristotle.johnhboyer.com/data/Pol/book-05.json",
+              "sha256": "b0698f22dde3d108bbd7a7031702520caf377fa690a0d91cec2729d5ac76fb93",
+              "segments": 32
+            },
+            {
+              "book": 6,
+              "url": "https://aristotle.johnhboyer.com/data/Pol/book-06.json",
+              "sha256": "88c5737a59a8f9dd2c37720272f5e7e77b269e06839913a36a1375ddc0acadfc",
+              "segments": 14
+            },
+            {
+              "book": 7,
+              "url": "https://aristotle.johnhboyer.com/data/Pol/book-07.json",
+              "sha256": "3277f24bce2a76036ad89cf38f937b881bc648275e53acedbcf55ea6cdbff40d",
+              "segments": 29
+            },
+            {
+              "book": 8,
+              "url": "https://aristotle.johnhboyer.com/data/Pol/book-08.json",
+              "sha256": "09a86c85a0c148f968f4094d0e843762800dd2f6e29b936a9a9e4d35715fdd33",
+              "segments": 12
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "CC-BY-SA-4.0",
+          "credit": "English translation from the Perseus Digital Library TEI edition, CC BY-SA 4.0 (https://github.com/PerseusDL/canonical-greekLit); translation as named in the edition field",
+          "edition": "Harris Rackham (1932); Perseus Digital Library",
+          "translator": "Harris Rackham",
+          "source": "The Aristotle Reader / Perseus",
+          "file": "authors/aristotle/works/pol/aristotle-reader/eng.json",
+          "rows": 182,
+          "bytes": 553726,
+          "sha256": "3d2dd9eab9fdd445020f29a16dc9af1a27d77800b9a1aab8982f3310f7903918",
+          "rights_basis": "English translation reproduced from the Perseus TEI edition; Perseus TEI encoding is CC BY-SA 4.0."
+        }
+      }
+    },
+    {
+      "id": "Oec",
+      "slug": "oec",
+      "tlg_author": "0086",
+      "tlg_work": "029",
+      "base_id": "tlg0086.tlg029",
+      "title": "Oeconomica",
+      "greek_title": "Οἰκονομικά",
+      "abbr": "Oec.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 2,
+      "greek_edition": "van Groningen and Wartelle, Aristote. Économique (Les Belles Lettres, 1968)",
+      "blurb": "A short treatise on household and civic economy — transmitted with Aristotle but not by him.",
+      "authenticity": "dubious",
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "forster",
+        "name": "E. S. Forster (Oxford, 1920)",
+        "short": "Forster",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "van Groningen and Wartelle, Aristote. Économique (Les Belles Lettres, 1968)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/oec/aristotle-reader/grc.json",
+          "rows": 22,
+          "bytes": 101221,
+          "sha256": "fba3a26fff76356599c8939721fa1d8602469fee1c631be79b0d51eb109a8e6f",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Oec/book-01.json",
+              "sha256": "5205333380d9671253e9e0364135a1c681e6c0ba30b91ce3b20f4b8ac9456905",
+              "segments": 6
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/Oec/book-02.json",
+              "sha256": "e22237fe51e25f8409c80f8e133cff2dfc939a79a7e82cfb0782d4e96802549a",
+              "segments": 17
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "E. S. Forster (1879–1950) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "E. S. Forster (Oxford, 1920)",
+          "translator": "E. S. Forster",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/oec/aristotle-reader/eng.json",
+          "rows": 22,
+          "bytes": 59350,
+          "sha256": "5e75c579329e029645e289407b390436547eb438e5644a44a52e78db7f240a92",
+          "rights_basis": "E. S. Forster died 1950; translations published 1913–1927. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "MM",
+      "slug": "mm",
+      "tlg_author": "0086",
+      "tlg_work": "022",
+      "base_id": "tlg0086.tlg022",
+      "title": "Magna Moralia",
+      "greek_title": "Ἠθικὰ μεγάλα",
+      "abbr": "MM",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 2,
+      "greek_edition": "F. Susemihl, Aristotelis quae feruntur Magna moralia (Teubner, 1883)",
+      "blurb": "An ethics over the ground of the Nicomachean and Eudemian Ethics; whether Aristotle wrote it is disputed.",
+      "authenticity": "dubious",
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "stock",
+        "name": "St. G. Stock (Oxford, 1915)",
+        "short": "Stock",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "F. Susemihl, Aristotelis quae feruntur Magna moralia (Teubner, 1883)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/mm/aristotle-reader/grc.json",
+          "rows": 66,
+          "bytes": 339877,
+          "sha256": "0335544e83ec0c1765cf7011569b8c6b9831461be28087e07e3b1e042a5af745",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/MM/book-01.json",
+              "sha256": "27e75da7b7bc81fab859f082227f072b2f1148e3ef99246377ad9df8ce41b792",
+              "segments": 36
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/MM/book-02.json",
+              "sha256": "92be4b954f4c84b9fb99dd553141e7aad620245317f01cf94339edb588e63f00",
+              "segments": 31
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "St. George Stock (1850–1922) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "St. G. Stock (Oxford, 1915)",
+          "translator": "St. George Stock",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/mm/aristotle-reader/eng.json",
+          "rows": 66,
+          "bytes": 192426,
+          "sha256": "c67c3ee95b8f09c32f825136ff091cd1d5b9d78bbaeee93a3e66f264bd687a79",
+          "rights_basis": "St. George Stock died 1922; translation published 1915. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "VV",
+      "slug": "vv",
+      "tlg_author": "0086",
+      "tlg_work": "045",
+      "base_id": "tlg0086.tlg045",
+      "title": "De Virtutibus et Vitiis",
+      "greek_title": "Περὶ ἀρετῶν καὶ κακιῶν",
+      "abbr": "VV",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+      "blurb": "A short ethical treatise transmitted with Aristotle but not by him.",
+      "authenticity": "spurious",
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "solomon",
+        "name": "J. Solomon (Oxford, 1915)",
+        "short": "Solomon",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/vv/aristotle-reader/grc.json",
+          "rows": 6,
+          "bytes": 23878,
+          "sha256": "5f166a675c6bb6f73cd5513cd9549ce00754eb4b25b693c4c4089d1634403b1a",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/VV/book-01.json",
+              "sha256": "79b682607dbb37c96c3b8e04416abbdde3a0d8f0d4ac243694956d9cceb474f2",
+              "segments": 6
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "J. Solomon (1878–1953) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "J. Solomon (Oxford, 1915)",
+          "translator": "J. Solomon",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/vv/aristotle-reader/eng.json",
+          "rows": 6,
+          "bytes": 12171,
+          "sha256": "336f90f263f46242797d0597d6a3b7e714cb63cb8e47b57da264eaa43f8c0237",
+          "rights_basis": "J. Solomon died 1953; translations published 1915. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "DM",
+      "slug": "dm",
+      "tlg_author": "0086",
+      "tlg_work": "028",
+      "base_id": "tlg0086.tlg028",
+      "title": "De Mundo",
+      "greek_title": "Περὶ κόσμου",
+      "abbr": "Mund.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "Lorimer, Aristotelis qui fertur libellus De mundo (Les Belles Lettres, 1933)",
+      "blurb": "A spurious cosmological treatise addressed to Alexander.",
+      "authenticity": "spurious",
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "forster",
+        "name": "E. S. Forster (Oxford, 1914)",
+        "short": "Forster",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Lorimer, Aristotelis qui fertur libellus De mundo (Les Belles Lettres, 1933)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/dm/aristotle-reader/grc.json",
+          "rows": 22,
+          "bytes": 99123,
+          "sha256": "cf8a96302910f8a8e14aa5cffcc0078330ecf24591bca1be5f1bb541fe97f38a",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/DM/book-01.json",
+              "sha256": "0094febda00dc48073a6e96268dff5ffaf6093fc10aaeddd6dff8008449be567",
+              "segments": 22
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "E. S. Forster (1879–1950) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "E. S. Forster (Oxford, 1914)",
+          "translator": "E. S. Forster",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/dm/aristotle-reader/eng.json",
+          "rows": 22,
+          "bytes": 55138,
+          "sha256": "a20ee26b928dbed57613029e921433267d96e861138dd26de9ebb24d11b0110d",
+          "rights_basis": "E. S. Forster died 1950; translations published 1913–1927. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Mech",
+      "slug": "mech",
+      "tlg_author": "0086",
+      "tlg_work": "023",
+      "base_id": "tlg0086.tlg023",
+      "title": "Mechanica",
+      "greek_title": "Μηχανικά",
+      "abbr": "Mech.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+      "blurb": "The earliest surviving treatise on mechanics — a preface and thirty-five problems — is spurious.",
+      "authenticity": "spurious",
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "forster",
+        "name": "E. S. Forster (Oxford, 1913)",
+        "short": "Forster",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/mech/aristotle-reader/grc.json",
+          "rows": 24,
+          "bytes": 116025,
+          "sha256": "8518633e4f3763e5c81f6228a35d87c578314feca90d5f93de642ee15301c3ea",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Mech/book-01.json",
+              "sha256": "2d47eaa729f018b63ece97f2508807243dac196a5bdeeb179c7ae7fd6e88fa2b",
+              "segments": 24
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "E. S. Forster (1879–1950) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "E. S. Forster (Oxford, 1913)",
+          "translator": "E. S. Forster",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/mech/aristotle-reader/eng.json",
+          "rows": 24,
+          "bytes": 69465,
+          "sha256": "3ebab5070425855fde9260e3353fef2c4fcc950fdd3c902197381ab035942d56",
+          "rights_basis": "E. S. Forster died 1950; translations published 1913–1927. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Prob",
+      "slug": "prob",
+      "tlg_author": "0086",
+      "tlg_work": "036",
+      "base_id": "tlg0086.tlg036",
+      "title": "Problemata",
+      "greek_title": "Προβλήματα",
+      "abbr": "Prob.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 38,
+      "greek_edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+      "blurb": "Nearly nine hundred questions of natural science, each asked as “Why…?” and answered with a conjecture.",
+      "authenticity": "dubious",
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "forster",
+        "name": "E. S. Forster (Oxford, 1927)",
+        "short": "Forster",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/prob/aristotle-reader/grc.json",
+          "rows": 218,
+          "bytes": 1087962,
+          "sha256": "788c2314919d5755ece65471c71f87d644c8bffa62cfd8de240fcfb1545b03c6",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-01.json",
+              "sha256": "1a8fbca4fd6347ef9a357fe8bc53f8b0e862c0e182305c20c19dd8f2eafdd91a",
+              "segments": 16
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-02.json",
+              "sha256": "db097d0df4c7901b1dd5a51107db70ab07aedb73a28d3f43f01bad9d70980abd",
+              "segments": 9
+            },
+            {
+              "book": 3,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-03.json",
+              "sha256": "85958d7bd775418e1a1f4e9fe2974f16a83757dd7b893be1c938cf9438b15c9d",
+              "segments": 11
+            },
+            {
+              "book": 4,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-04.json",
+              "sha256": "115caea4e8980bcb8a9454af3ca10a4399a7d098de0e968fe6cd3a60ebca53a9",
+              "segments": 10
+            },
+            {
+              "book": 5,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-05.json",
+              "sha256": "03c9ba49c372135d2fa97dea651a6dee2ddc623727cebafd1c0f3cf98f93ab54",
+              "segments": 11
+            },
+            {
+              "book": 6,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-06.json",
+              "sha256": "87d0d1fb045770db1d67566461da14a578b52300da327394aff744c17bdeea2e",
+              "segments": 2
+            },
+            {
+              "book": 7,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-07.json",
+              "sha256": "11deecb42af80fe2433df68c2fef9b93a060af5b9769aac5717042756ee18264",
+              "segments": 4
+            },
+            {
+              "book": 8,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-08.json",
+              "sha256": "3259e7e16d2a099916d5c46f6dc1a77878fac97f5a6498eb7fd77ac299bbd277",
+              "segments": 5
+            },
+            {
+              "book": 9,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-09.json",
+              "sha256": "9cf42df18af72ab47ca6566f31bdc5ff7e5f81d8e545a19e4a43758bb25245fe",
+              "segments": 4
+            },
+            {
+              "book": 10,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-10.json",
+              "sha256": "5c050ac7672603120b827d872d473ff757b236c23a85a68a15d5f3c8cf295f7a",
+              "segments": 16
+            },
+            {
+              "book": 11,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-11.json",
+              "sha256": "ae6bd08d31f3a3b928c1b053febf7278ef986d8852aff6b6b14a60ef3291972f",
+              "segments": 16
+            },
+            {
+              "book": 12,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-12.json",
+              "sha256": "8db6b30bc1901d9c6e9fe8973b90cac54c99be443d1b0e55816eaf532ce2b5f3",
+              "segments": 4
+            },
+            {
+              "book": 13,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-13.json",
+              "sha256": "b4e669268c307e2c512a72064752deabde37ce51f6162ef670697df1c4b77b4b",
+              "segments": 4
+            },
+            {
+              "book": 14,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-14.json",
+              "sha256": "94343a1c4ed7a264a716ae6d47f3f55489ba7300fd57d4b56101a8cdd7cc7084",
+              "segments": 4
+            },
+            {
+              "book": 15,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-15.json",
+              "sha256": "bd9aa8d415d757338b22c96e99bd0975257e6f882ae5b933ea6a8593388b8a5d",
+              "segments": 6
+            },
+            {
+              "book": 16,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-16.json",
+              "sha256": "3ed5f3c6e65bef93ab3dd062c9d6dca6daf4aff42abf094751bbb1d5c4d5c320",
+              "segments": 6
+            },
+            {
+              "book": 17,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-17.json",
+              "sha256": "56dfbf0c874f9b6e57a1ebdccd21f208c58c6bd66a562f3c3f049106248e29ba",
+              "segments": 2
+            },
+            {
+              "book": 18,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-18.json",
+              "sha256": "499518e1c1ae7a31ebcd8cd465fe55c73f60fad64af48ed072bfe742fe5525f3",
+              "segments": 3
+            },
+            {
+              "book": 19,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-19.json",
+              "sha256": "186cd6443e9f3829913846f085e88d3067a05e7b41bd059ebb0ecbc8c09dcd2e",
+              "segments": 12
+            },
+            {
+              "book": 20,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-20.json",
+              "sha256": "61ffc2c2b52868db8efb7b59a3399d9fd33d9d639c318321e168e7f9cf7b86f6",
+              "segments": 9
+            },
+            {
+              "book": 21,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-21.json",
+              "sha256": "1b7a3fa250b5b5fca2119cf4800949f588759fc24ee08774c9c2995d4bc05493",
+              "segments": 7
+            },
+            {
+              "book": 22,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-22.json",
+              "sha256": "d2dd0f99b3421e55bfcab2e6a8ade406a06abcabc77db874a6d464684987a70e",
+              "segments": 3
+            },
+            {
+              "book": 23,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-23.json",
+              "sha256": "0fb27252b13be7597d7cf88da2f53d6061decdd3610451f041d80cc37035a70e",
+              "segments": 11
+            },
+            {
+              "book": 24,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-24.json",
+              "sha256": "8a9f750f345b6798325a753c6331f7b159fec80eba0d92ecee7879c0557ce183",
+              "segments": 4
+            },
+            {
+              "book": 25,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-25.json",
+              "sha256": "1196c2f93285052dab9bae6d9818633ee271a88e66296e3a3822ff5a749a8381",
+              "segments": 6
+            },
+            {
+              "book": 26,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-26.json",
+              "sha256": "1fbe90b124d0bf8eca802487595afe57b5b8f6e0b5295139c694abafea5b3421",
+              "segments": 16
+            },
+            {
+              "book": 27,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-27.json",
+              "sha256": "0ada8850c71f2022d9a367ec0adc30f6d8e9a509a6818d2c5d65c1ce817edec8",
+              "segments": 4
+            },
+            {
+              "book": 28,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-28.json",
+              "sha256": "dd8569ae0aeccf6c52c92a7c51befcac91250292714a6fd27b882558afaea569",
+              "segments": 3
+            },
+            {
+              "book": 29,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-29.json",
+              "sha256": "e97422ab9c22c5c20607c30d2988225fb22fa1255b77979d910033c24c0ebdb8",
+              "segments": 7
+            },
+            {
+              "book": 30,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-30.json",
+              "sha256": "4771d4e9abd26923bfd41ab6c8316b53f2e256d0eeedb0dad9a1801bc9a3ec4d",
+              "segments": 9
+            },
+            {
+              "book": 31,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-31.json",
+              "sha256": "8e60117042c114593c565b219ca244357b7720bc5d70a33207a1943b29e28680",
+              "segments": 7
+            },
+            {
+              "book": 32,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-32.json",
+              "sha256": "af04f956e20ed36c9692c4c43b8024a25027c913851d211d83c85655bd3dee71",
+              "segments": 4
+            },
+            {
+              "book": 33,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-33.json",
+              "sha256": "ed90d36572f378e7e3e994432eafd8458f2bb233ac4e4b6a99ff27ddca5bcb14",
+              "segments": 5
+            },
+            {
+              "book": 34,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-34.json",
+              "sha256": "8e2a98123d0e1f1bb9f6a7901be31e5af3e57610fdf344a256627b32324eaaa3",
+              "segments": 3
+            },
+            {
+              "book": 35,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-35.json",
+              "sha256": "7066e75e0d7f279589a1dc450255cd0698e9b5cc8d99ad1efc239f7645a66826",
+              "segments": 2
+            },
+            {
+              "book": 36,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-36.json",
+              "sha256": "ddacc4ebf263bd793c92cccb14673566ef265ffaf5a726556ee60a32eb92bb4b",
+              "segments": 1
+            },
+            {
+              "book": 37,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-37.json",
+              "sha256": "d18ae7fadc54a43ea647bb80952ae51b39324cdb1fb1e027dcd3322ace903dd6",
+              "segments": 3
+            },
+            {
+              "book": 38,
+              "url": "https://aristotle.johnhboyer.com/data/Prob/book-38.json",
+              "sha256": "a602bf05fb312c1d3e64065fbe323536b33d8aea41fbe62f661380cccca8f8e3",
+              "segments": 3
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "E. S. Forster (1879–1950) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "E. S. Forster (Oxford, 1927)",
+          "translator": "E. S. Forster",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/prob/aristotle-reader/eng.json",
+          "rows": 218,
+          "bytes": 656391,
+          "sha256": "a5d353bbabb2d6fdbaff856ca1749c8d7a70da664c6c2f1756714df23dc9604c",
+          "rights_basis": "E. S. Forster died 1950; translations published 1913–1927. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Col",
+      "slug": "col",
+      "tlg_author": "0086",
+      "tlg_work": "007",
+      "base_id": "tlg0086.tlg007",
+      "title": "De Coloribus",
+      "greek_title": "Περὶ χρωμάτων",
+      "abbr": "Col.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+      "blurb": "A short spurious work on colours and their causes.",
+      "authenticity": "spurious",
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "loveday_forster",
+        "name": "T. Loveday and E. S. Forster (Oxford, 1913)",
+        "short": "Loveday & Forster",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/col/aristotle-reader/grc.json",
+          "rows": 18,
+          "bytes": 75307,
+          "sha256": "39e0d21096547d45399bee275920ebf050a3b140454061921a3b49a87c8d1e27",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Col/book-01.json",
+              "sha256": "be32edc2bafa73cb018a75d568e6a2611fee38832e94ace4eefffa0d45c11cb4",
+              "segments": 18
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "T. Loveday and E. S. Forster (1873–1952; 1879–1950) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "T. Loveday and E. S. Forster (Oxford, 1913)",
+          "translator": "T. Loveday and E. S. Forster",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/col/aristotle-reader/eng.json",
+          "rows": 18,
+          "bytes": 38205,
+          "sha256": "d281a8c1985a5f8177762e707ceeba6e220a2b8e46782f7800ef23c89c4e0f8b",
+          "rights_basis": "Both translators died more than 70 years ago; translations published 1913. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Phgn",
+      "slug": "phgn",
+      "tlg_author": "0086",
+      "tlg_work": "032",
+      "base_id": "tlg0086.tlg032",
+      "title": "Physiognomonica",
+      "greek_title": "Φυσιογνωμονικά",
+      "abbr": "Phgn.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+      "blurb": "A short spurious work on inferring character from the body.",
+      "authenticity": "spurious",
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "loveday_forster",
+        "name": "T. Loveday and E. S. Forster (Oxford, 1913)",
+        "short": "Loveday & Forster",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/phgn/aristotle-reader/grc.json",
+          "rows": 20,
+          "bytes": 91471,
+          "sha256": "9a43ede129500be84f8af80cd27d4d80b284aac80a5b22032265f4088bafc735",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Phgn/book-01.json",
+              "sha256": "821486ae6b0b1a008ba22acdb8efb9d96f840eb0582de15fcf3ab6f9678d158b",
+              "segments": 20
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "T. Loveday and E. S. Forster (1873–1952; 1879–1950) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "T. Loveday and E. S. Forster (Oxford, 1913)",
+          "translator": "T. Loveday and E. S. Forster",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/phgn/aristotle-reader/eng.json",
+          "rows": 20,
+          "bytes": 46950,
+          "sha256": "004c0699de745e6294042486b1b7c1632a4c15051bea32976313cc46915f3533",
+          "rights_basis": "Both translators died more than 70 years ago; translations published 1913. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Plant",
+      "slug": "plant",
+      "tlg_author": "0086",
+      "tlg_work": "039",
+      "base_id": "tlg0086.tlg039",
+      "title": "De Plantis",
+      "greek_title": "Περὶ φυτῶν",
+      "abbr": "Plant.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 2,
+      "greek_edition": "I. Bekker, Aristotelis Opera (Oxford, 1837), on the lines of Bekker (Berlin, 1831)",
+      "blurb": "A short spurious work on plants, their parts and their growth.",
+      "authenticity": "spurious",
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "forster",
+        "name": "E. S. Forster (Oxford, 1913)",
+        "short": "Forster",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "I. Bekker, Aristotelis Opera (Oxford, 1837), on the lines of Bekker (Berlin, 1831)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/plant/aristotle-reader/grc.json",
+          "rows": 32,
+          "bytes": 163788,
+          "sha256": "36bff96b21ed5134d3f9638f3eb38a05f55b85021cce0b7a62f8580d9d49dbab",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Plant/book-01.json",
+              "sha256": "872115c1d44e64f9da805e0588916beda6e733ca7aca7471de27bc019581c935",
+              "segments": 15
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/Plant/book-02.json",
+              "sha256": "3b064c688da01321b0d850e20a72444b663e97f3b6c287912b07f493aa544b40",
+              "segments": 18
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "E. S. Forster (1879–1950) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "E. S. Forster (Oxford, 1913)",
+          "translator": "E. S. Forster",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/plant/aristotle-reader/eng.json",
+          "rows": 32,
+          "bytes": 80400,
+          "sha256": "21a6dfcd660c931e7f7d74edec8274654b66e498280d91955b6ec2b533255770",
+          "rights_basis": "E. S. Forster died 1950; translations published 1913–1927. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "MXG",
+      "slug": "mxg",
+      "tlg_author": "0086",
+      "tlg_work": "047",
+      "base_id": "tlg0086.tlg047",
+      "title": "De Melisso Xenophane Gorgia",
+      "greek_title": "Περὶ Μελίσσου Ξενοφάνους Γοργίου",
+      "abbr": "MXG",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+      "blurb": "A short spurious work on the Eleatic philosophers Melissus and Xenophanes, and Gorgias.",
+      "authenticity": "spurious",
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "loveday_forster",
+        "name": "T. Loveday and E. S. Forster (Oxford, 1913)",
+        "short": "Loveday & Forster",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/mxg/aristotle-reader/grc.json",
+          "rows": 14,
+          "bytes": 66085,
+          "sha256": "51c6104afd2b70a4fc9a0356b9ef56a1c8ae37bb1ac4acf62de45fa4bf62b9f6",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/MXG/book-01.json",
+              "sha256": "f4875dfd7adba9984e4426538c56304d08142124f47ddbaa2844da6170f0615e",
+              "segments": 14
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "T. Loveday and E. S. Forster (1873–1952; 1879–1950) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "T. Loveday and E. S. Forster (Oxford, 1913)",
+          "translator": "T. Loveday and E. S. Forster",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/mxg/aristotle-reader/eng.json",
+          "rows": 14,
+          "bytes": 41785,
+          "sha256": "6f35f9a5fd6e24454417f34489d120400e1e48a6c09b5af54a2f5afc7e16b3ab",
+          "rights_basis": "Both translators died more than 70 years ago; translations published 1913. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Aud",
+      "slug": "aud",
+      "tlg_author": "0086",
+      "tlg_work": "004",
+      "base_id": "tlg0086.tlg004",
+      "title": "De Audibilibus",
+      "greek_title": "Περὶ ἀκουστῶν",
+      "abbr": "Aud.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+      "blurb": "A short spurious work on sound and hearing.",
+      "authenticity": "spurious",
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "loveday_forster",
+        "name": "T. Loveday and E. S. Forster (Oxford, 1913)",
+        "short": "Loveday & Forster",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/aud/aristotle-reader/grc.json",
+          "rows": 10,
+          "bytes": 53491,
+          "sha256": "74986441d72306ccf99c988cdd43dec7de5b8d543747f303f7bb0544aede8034",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Aud/book-01.json",
+              "sha256": "b527b6a0b2b7bc5e8317992db9074ae07e22bd29b80d8d3df58a6f392186ad1a",
+              "segments": 10
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "T. Loveday and E. S. Forster (1873–1952; 1879–1950) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "T. Loveday and E. S. Forster (Oxford, 1913)",
+          "translator": "T. Loveday and E. S. Forster",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/aud/aristotle-reader/eng.json",
+          "rows": 10,
+          "bytes": 28686,
+          "sha256": "054b67f8ce2524d4ebc0864140b2550510a0239cf69f8c9cdbba46b1c3d6c5a9",
+          "rights_basis": "Both translators died more than 70 years ago; translations published 1913. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Lin",
+      "slug": "lin",
+      "tlg_author": "0086",
+      "tlg_work": "019",
+      "base_id": "tlg0086.tlg019",
+      "title": "De Lineis Insecabilibus",
+      "greek_title": "Περὶ ἀτόμων γραμμῶν",
+      "abbr": "Lin.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+      "blurb": "A short spurious work arguing about indivisible lines.",
+      "authenticity": "spurious",
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "joachim",
+        "name": "H. H. Joachim (Oxford, 1908)",
+        "short": "Joachim",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/lin/aristotle-reader/grc.json",
+          "rows": 10,
+          "bytes": 42111,
+          "sha256": "9088b78d0616ae7283d982c23e992dc14adca0f697bab565990fb88cd5dea588",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Lin/book-01.json",
+              "sha256": "bc716f3b2b8c97e8201f0f63a2ef49f830b9642a1800351841d554ec4ac9ade5",
+              "segments": 10
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "H. H. Joachim (1868–1938) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "H. H. Joachim (Oxford, 1908)",
+          "translator": "H. H. Joachim",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/lin/aristotle-reader/eng.json",
+          "rows": 10,
+          "bytes": 34192,
+          "sha256": "1b87cc7deab413433af7898765ced377d585b86416e838976cbb474810294674",
+          "rights_basis": "H. H. Joachim died 1938; translations published 1908–1922. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Spir",
+      "slug": "spir",
+      "tlg_author": "0086",
+      "tlg_work": "043",
+      "base_id": "tlg0086.tlg043",
+      "title": "De Spiritu",
+      "greek_title": "Περὶ πνεύματος",
+      "abbr": "Spir.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "W. Jaeger, Ps.-Aristotelis De spiritu libellus (Leipzig, 1913)",
+      "blurb": "A short spurious treatise on the inborn breath — how it grows, is fed, and moves the body.",
+      "authenticity": "spurious",
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "dobson",
+        "name": "J. F. Dobson (Oxford, 1914)",
+        "short": "Dobson",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "W. Jaeger, Ps.-Aristotelis De spiritu libellus (Leipzig, 1913)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/spir/aristotle-reader/grc.json",
+          "rows": 12,
+          "bytes": 48196,
+          "sha256": "6812d72c7344bf156f14993947790d8fc34581de5e26edbdbfbb1e77d177b6f6",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Spir/book-01.json",
+              "sha256": "70506f4e6895140e2783169f9b00eb8f579f941770b4403b3bbae6bf131ea22a",
+              "segments": 12
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "J. F. Dobson (1879–1945) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "J. F. Dobson (Oxford, 1914)",
+          "translator": "J. F. Dobson",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/spir/aristotle-reader/eng.json",
+          "rows": 12,
+          "bytes": 32528,
+          "sha256": "519a1287817227dc447229425a6281702e7da761413d3a9980d8d4d54537cd70",
+          "rights_basis": "J. F. Dobson died 1945; translation published 1914. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Vent",
+      "slug": "vent",
+      "tlg_author": "0086",
+      "tlg_work": "046",
+      "base_id": "tlg0086.tlg046",
+      "title": "Ventorum Situs",
+      "greek_title": "Ἀνέμων θέσεις καὶ προσηγορίαι",
+      "abbr": "Vent.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+      "blurb": "A short spurious work on the names and positions of the winds.",
+      "authenticity": "spurious",
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "forster",
+        "name": "E. S. Forster (Oxford, 1913)",
+        "short": "Forster",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/vent/aristotle-reader/grc.json",
+          "rows": 2,
+          "bytes": 6471,
+          "sha256": "31e3f3806fe0b4faa5d3cc7e0dfa923e2b58f69365b7346da4f67092dc9295df",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Vent/book-01.json",
+              "sha256": "cbe0e1e8d438bda7cc28e1e11da887be1a0a8d1c51bca2a1a4a3520fa908661c",
+              "segments": 2
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "E. S. Forster (1879–1950) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "E. S. Forster (Oxford, 1913)",
+          "translator": "E. S. Forster",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/vent/aristotle-reader/eng.json",
+          "rows": 2,
+          "bytes": 3807,
+          "sha256": "fcdab6a6d1ee0c8fe28b18b18ed9f2cf0e74d3f9df006472de33394c79eee5c8",
+          "rights_basis": "E. S. Forster died 1950; translations published 1913–1927. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Mirab",
+      "slug": "mirab",
+      "tlg_author": "0086",
+      "tlg_work": "027",
+      "base_id": "tlg0086.tlg027",
+      "title": "De Mirabilibus Auscultationibus",
+      "greek_title": "Περὶ θαυμασίων ἀκουσμάτων",
+      "abbr": "Mir.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+      "blurb": "A short spurious collection of 178 reported marvels.",
+      "authenticity": "spurious",
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "dowdall",
+        "name": "L. D. Dowdall (Oxford, 1909)",
+        "short": "Dowdall",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/mirab/aristotle-reader/grc.json",
+          "rows": 36,
+          "bytes": 147474,
+          "sha256": "4a3ef4b2feb06ed72fb01c8d57bacdb42b6b1e741a067269547bbacfea590518",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Mirab/book-01.json",
+              "sha256": "2af968dba316ff8a55756c86e7909964049835a2dc04735c34f9265c5613c796",
+              "segments": 36
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "L. D. Dowdall (1878–1935) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "L. D. Dowdall (Oxford, 1909)",
+          "translator": "L. D. Dowdall",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/mirab/aristotle-reader/eng.json",
+          "rows": 36,
+          "bytes": 81832,
+          "sha256": "556f1260c5bf6707bd2171ec5fc2477c5159501e0c75a762accaa0cb0350afe6",
+          "rights_basis": "L. D. Dowdall died 1935; translation published 1909. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Rhet",
+      "slug": "rhet",
+      "tlg_author": "0086",
+      "tlg_work": "038",
+      "base_id": "tlg0086.tlg038",
+      "title": "Rhetoric",
+      "greek_title": "Τέχνη ῥητορική",
+      "abbr": "Rhet.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 3,
+      "greek_edition": "Ross, Aristotelis Ars Rhetorica (OCT, 1959)",
+      "blurb": "Aristotle on persuasion — ēthos, pathos, logos, and the art of the orator.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "freese",
+        "name": "J. H. Freese (Loeb, 1926)",
+        "short": "Freese",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotelis Ars Rhetorica (OCT, 1959)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/rhet/aristotle-reader/grc.json",
+          "rows": 133,
+          "bytes": 650763,
+          "sha256": "93b2e226eb44dd1fc34437db6f901adfafac7f5dd2d76a8f7d6ad83941e0735d",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Rhet/book-01.json",
+              "sha256": "59f8a0f76bd506475ab5af93340b73eda3b97fee90b8a3ace0963bcd488d39d5",
+              "segments": 48
+            },
+            {
+              "book": 2,
+              "url": "https://aristotle.johnhboyer.com/data/Rhet/book-02.json",
+              "sha256": "b424cb76932a410a4dc31525daa377f7b0f1ab6e3c1bcab01a60595ad2d2aedd",
+              "segments": 53
+            },
+            {
+              "book": 3,
+              "url": "https://aristotle.johnhboyer.com/data/Rhet/book-03.json",
+              "sha256": "57711b15b71b80c6949ca98b5d102aa0019898ae0b80ea013997015e2ad25f13",
+              "segments": 34
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "CC-BY-SA-4.0",
+          "credit": "English translation from the Perseus Digital Library TEI edition, CC BY-SA 4.0 (https://github.com/PerseusDL/canonical-greekLit); translation as named in the edition field",
+          "edition": "John Henry Freese (1926); Perseus Digital Library",
+          "translator": "John Henry Freese",
+          "source": "The Aristotle Reader / Perseus",
+          "file": "authors/aristotle/works/rhet/aristotle-reader/eng.json",
+          "rows": 133,
+          "bytes": 395320,
+          "sha256": "c25c2c3e4896ca7e6bc3bf5b9ade6156fac922c04e6e4c7a180c3ed5e3458f7a",
+          "rights_basis": "Translation and Perseus TEI source are CC BY-SA 4.0; rows and line gutter from The Aristotle Reader."
+        }
+      }
+    },
+    {
+      "id": "RhetAl",
+      "slug": "rhet-al",
+      "tlg_author": "0547",
+      "tlg_work": "001",
+      "base_id": "tlg0547.tlg001",
+      "title": "Rhetorica ad Alexandrum",
+      "greek_title": "Ῥητορικὴ πρὸς Ἀλέξανδρον",
+      "abbr": "Rh. Al.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "Fuhrmann, Anaximenis Ars Rhetorica (Teubner, 1966), on Bekker’s lines",
+      "blurb": "A handbook of rhetoric in thirty-eight chapters, prefaced by a letter to Alexander; usually given to Anaximenes.",
+      "authenticity": "spurious",
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "forster",
+        "name": "E. S. Forster (Oxford, 1924)",
+        "short": "Forster",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Fuhrmann, Anaximenis Ars Rhetorica (Teubner, 1966), on Bekker’s lines",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/rhet-al/aristotle-reader/grc.json",
+          "rows": 56,
+          "bytes": 292938,
+          "sha256": "19e92d0c0a47780eeb41c87a6848cd893b25c5ae748b5dfcda71cd378cdfb28b",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/RhetAl/book-01.json",
+              "sha256": "1c0e0ba5d3186b745c4f2fa04493156010e721c381e34d4033dda94c477f7727",
+              "segments": 56
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "E. S. Forster (1879–1950) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "E. S. Forster (Oxford, 1924)",
+          "translator": "E. S. Forster",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/rhet-al/aristotle-reader/eng.json",
+          "rows": 56,
+          "bytes": 166584,
+          "sha256": "a5d7cf4902d2e51fb27f5c3203aa1fde43664f42b69a3795e7e4a721e20bad14",
+          "rights_basis": "E. S. Forster died 1950; translations published 1913–1927. Public domain in the US and EU/UK."
+        }
+      }
+    },
+    {
+      "id": "Poet",
+      "slug": "poet",
+      "tlg_author": "0086",
+      "tlg_work": "034",
+      "base_id": "tlg0086.tlg034",
+      "title": "Poetics",
+      "greek_title": "Περὶ ποιητικῆς",
+      "abbr": "Poet.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "Kassel, Aristotelis De Arte Poetica (OCT, 1966)",
+      "blurb": "Aristotle on poetry and tragedy — the founding work of literary theory.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "fyfe",
+        "name": "W. H. Fyfe (Loeb, 1932)",
+        "short": "Fyfe",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Kassel, Aristotelis De Arte Poetica (OCT, 1966)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/poet/aristotle-reader/grc.json",
+          "rows": 32,
+          "bytes": 151770,
+          "sha256": "ba5566550ed4c9a1ce6a2d56f06c42f32648c6f8f45ece009bbc3b5c80298d6c",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/Poet/book-01.json",
+              "sha256": "12539ce5e27e576ce9ee448cef4d18f8241f8ed8d6b3e5507f0a6b14fd6efb9e",
+              "segments": 32
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "CC-BY-SA-4.0",
+          "credit": "English translation from the Perseus Digital Library TEI edition, CC BY-SA 4.0 (https://github.com/PerseusDL/canonical-greekLit); translation as named in the edition field",
+          "edition": "W. H. Fyfe (1932); Perseus Digital Library",
+          "translator": "W. H. Fyfe",
+          "source": "The Aristotle Reader / Perseus",
+          "file": "authors/aristotle/works/poet/aristotle-reader/eng.json",
+          "rows": 32,
+          "bytes": 85198,
+          "sha256": "eb9d0b0055ff547629b6571e6611db1864bee1f8081f0d3c8b0cefdbaceca7e1",
+          "rights_basis": "Translation and Perseus TEI source are CC BY-SA 4.0; rows and line gutter from The Aristotle Reader."
+        },
+        "deu": {
+          "variant_id": "deu",
+          "pack_suffix": "gutenberg-deu",
+          "language": "de",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Project Gutenberg eBook #16880; Alfred Gudemann (1862–1942), public domain; split by Bekker marginalia",
+          "edition": "Über die Dichtkunst; tr. Alfred Gudemann (1862–1942), 1921",
+          "translator": "Alfred Gudemann",
+          "source": "Project Gutenberg",
+          "file": "authors/aristotle/works/poet/project-gutenberg/de-pg16880.json",
+          "raw_file": "authors/aristotle/works/poet/project-gutenberg/de-pg16880.txt",
+          "rows": 32,
+          "bytes": 103650,
+          "sha256": "2c76ff6a59866ac6c448767b31a930541c28f61cd3150f2ea1826fb1e42ff820",
+          "raw_bytes": 230256,
+          "raw_sha256": "82739655493b5622d36e2661e4a733daedff37d21c84c80bd850fe8d8d9eebf9",
+          "source_url": "https://www.gutenberg.org/ebooks/16880",
+          "rights_basis": "Alfred Gudemann died 1942; translation published 1921. Public domain in the US (pre-1931) and EU/UK (life+70 expired 2012)."
+        }
+      }
+    },
+    {
+      "id": "AthPol",
+      "slug": "ath-pol",
+      "tlg_author": "0086",
+      "tlg_work": "003",
+      "base_id": "tlg0086.tlg003",
+      "title": "Athenian Constitution",
+      "greek_title": "Ἀθηναίων πολιτεία",
+      "abbr": "Ath. Pol.",
+      "author": "Aristotle",
+      "author_id": "aristotle",
+      "books": 1,
+      "greek_edition": "Oppermann, Aristotelis Ἀθηναίων πολιτεία (Teubner, 1928)",
+      "blurb": "The constitutional history of Athens, and how its offices and courts worked in the 320s BC.",
+      "authenticity": null,
+      "source_id": "aristotle-reader",
+      "primary_translation": {
+        "id": "kenyon",
+        "name": "F. G. Kenyon (Oxford, 1921)",
+        "short": "Kenyon",
+        "slot": "english"
+      },
+      "variants": {
+        "grc": {
+          "variant_id": "grc",
+          "pack_suffix": "reader-grc",
+          "language": "grc",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Oppermann, Aristotelis Ἀθηναίων πολιτεία (Teubner, 1928)",
+          "translator": null,
+          "source": "The Aristotle Reader (line corpus)",
+          "file": "authors/aristotle/works/ath-pol/aristotle-reader/grc.json",
+          "rows": 69,
+          "bytes": 213653,
+          "sha256": "7d6316195542cf222a8eb8cdf3a07edb019a25276a20aa553e6fbc0ebe355338",
+          "source_books": [
+            {
+              "book": 1,
+              "url": "https://aristotle.johnhboyer.com/data/AthPol/book-01.json",
+              "sha256": "89f9225900d4db1805f48b4e0dedb4638f5db11d534ba0344603322931cd409f",
+              "segments": 69
+            }
+          ]
+        },
+        "eng": {
+          "variant_id": "eng",
+          "pack_suffix": "reader-eng",
+          "language": "en",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "Frederic G. Kenyon (1863–1952) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "F. G. Kenyon (Oxford, 1921)",
+          "translator": "Frederic G. Kenyon",
+          "source": "The Aristotle Reader",
+          "file": "authors/aristotle/works/ath-pol/aristotle-reader/eng.json",
+          "rows": 69,
+          "bytes": 152133,
+          "sha256": "ce0a35d1c7baa5c8f74f59a8f6610659bd314ddf5b8615984930acbccc361142",
+          "rights_basis": "Frederic G. Kenyon died 1952; translation published 1921. Public domain in the US and EU/UK."
+        }
+      }
+    }
+  ]
+}
