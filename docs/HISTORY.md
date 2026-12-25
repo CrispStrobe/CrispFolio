@@ -86,6 +86,8 @@ Completed plan items and lanes, newest first.
   and bumped the CrispEmbed pin in `native/build.sh` and `native/build.bat` to `4757079d` (PR #352
   Medusa numpy fix, word-alignment registry entries, LightOnOCR-2 HF parity, and opt-in
   multi-threaded quantization).
+- **Matching no longer fails at a long passage of its own**: a translation with more than some 160 sentences in
+  one place that the source does not have, such as pages scanned twice, ended in an error.
 - **Schleiermacher's Plato beside the Greek**: thirty works of the `plato` collection in German, as finished
   packs from `cstr/crispfolio-sources`, all but the Republic, whose scan can hardly be read.
 - **Schleiermacher's Plato, divided like the Greek**: `tool/schleiermacher.sh` finds each dialogue in the scanned
