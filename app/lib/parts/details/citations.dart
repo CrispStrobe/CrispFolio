@@ -13,71 +13,69 @@ class _PassageCitations extends StatefulWidget {
 }
 
 class _PassageCitationsState extends State<_PassageCitations> {
-  Future<({List<ResolvedCitation> outgoing, List<CitationEdge> incoming})>? _loaded;
+  /// Those that lead elsewhere are there at once; those that lead here wait for
+  /// the other texts of the library to be read once.
+  Future<List<ResolvedCitation>>? _outgoing;
+  Future<List<CitationEdge>>? _incoming;
   bool _showAllIncoming = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_loaded != null) return;
+    if (_outgoing != null) return;
     final shelf = ShelfScope.of(context);
-    _loaded = () async {
-      final results = await Future.wait<Object>([
-        resolvePassageCitations(shelf, widget.pack, widget.passage),
-        incomingCitationsForPassage(shelf, widget.pack, widget.passage),
-      ]);
-      return (
-        outgoing: results[0] as List<ResolvedCitation>,
-        incoming: results[1] as List<CitationEdge>,
-      );
-    }();
+    _outgoing = resolvePassageCitations(shelf, widget.pack, widget.passage);
+    _incoming = incomingCitationsForPassage(shelf, widget.pack, widget.passage);
   }
 
   @override
   Widget build(BuildContext context) {
-    final shelf = ShelfScope.of(context);
-    if (!hasCitationPeers(shelf, widget.pack.info)) return const SizedBox.shrink();
-    return FutureBuilder(
-      future: _loaded,
-      builder: (context, snapshot) {
-        final data = snapshot.data;
-        if (data == null || (data.outgoing.isEmpty && data.incoming.isEmpty)) {
-          return const SizedBox.shrink();
-        }
-        const limit = 10;
-        final shownIncoming = _showAllIncoming ? data.incoming : data.incoming.take(limit).toList();
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (data.outgoing.isNotEmpty) ...[
-              SectionTitle(tr('Citations')),
-              for (final r in data.outgoing)
-                _CitationTile(
-                  packId: r.targetPackId,
-                  ref: r.targetRef,
-                  display: r.citation.display,
-                  kind: r.citation.kind,
-                ),
-            ],
-            if (data.incoming.isNotEmpty) ...[
-              SectionTitle(tr('Cited by')),
-              for (final e in shownIncoming)
+    if (!hasCitationPeers(ShelfScope.of(context), widget.pack.info)) return const SizedBox.shrink();
+    const limit = 10;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FutureBuilder(
+          future: _outgoing,
+          builder: (context, snapshot) => _section(tr('Citations'), [
+            for (final r in snapshot.data ?? const <ResolvedCitation>[])
+              _CitationTile(
+                packId: r.targetPackId,
+                ref: r.targetRef,
+                display: r.citation.display,
+                kind: r.citation.kind,
+              ),
+          ]),
+        ),
+        FutureBuilder(
+          future: _incoming,
+          builder: (context, snapshot) {
+            final all = snapshot.data ?? const <CitationEdge>[];
+            return _section(tr('Cited by'), [
+              for (final e in _showAllIncoming ? all : all.take(limit))
                 _CitationTile(packId: e.fromPack, ref: e.fromRef, display: e.display, kind: e.kind),
-              if (!_showAllIncoming && data.incoming.length > limit)
+              if (!_showAllIncoming && all.length > limit)
                 Align(
                   alignment: Alignment.centerLeft,
                   child: TextButton(
                     style: TextButton.styleFrom(padding: EdgeInsets.zero),
                     onPressed: () => setState(() => _showAllIncoming = true),
-                    child: Text(tr('{0} more', [data.incoming.length - limit])),
+                    child: Text(tr('{0} more', [all.length - limit])),
                   ),
                 ),
-            ],
-          ],
-        );
-      },
+            ]);
+          },
+        ),
+      ],
     );
   }
+
+  static Widget _section(String title, List<Widget> tiles) => tiles.isEmpty
+      ? const SizedBox.shrink()
+      : Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [SectionTitle(title), ...tiles],
+        );
 }
 
 class _CitationTile extends StatefulWidget {

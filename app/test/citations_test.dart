@@ -1,4 +1,6 @@
+import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/pages/citations_page.dart';
+import 'package:crispfolio/parts/citations.dart';
 import 'package:crispfolio/parts/passage_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -190,4 +192,81 @@ void main() {
     expect(find.text('1.1.1 · Summa Theologiae'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('a citation is marked at its place in a later part of a passage', (tester) async {
+    final shelf = await shelfWith(_citationLibrary());
+    final pack = await shelf.open('aquinas-st');
+    final citations = await resolvePassageCitations(shelf, pack, 0);
+    // Beside a translation a passage is shown in pieces. This one begins at "Rom."
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: PassageText(
+            pack: pack,
+            from: 3,
+            to: pack.end(0),
+            style: const TextStyle(),
+            citations: citations,
+          ),
+        ),
+      ),
+    );
+    final underlined = <String>[];
+    tester.widget<RichText>(find.byType(RichText)).text.visitChildren((span) {
+      if (span is TextSpan && span.style?.decoration == TextDecoration.underline) {
+        underlined.add(span.text!);
+      }
+      return true;
+    });
+    expect(underlined, ['Rom. 5, 12', 'Arist. Metaph. IV 2']);
+  });
+
+  test('only the texts that a citation can mean are read', () async {
+    final shelf = await shelfWith([
+      ..._citationLibrary(),
+      _packFromPassages(
+        id: 'kjv',
+        title: 'King James Version',
+        language: 'en',
+        references: 'bible',
+        passages: const [('ROM.5.12', 'Wherefore, as by one man sin entered into the world.')],
+      ),
+    ]);
+    final opened = <String>[];
+    final counting = _Counting(shelf, opened);
+    final summa = await shelf.open('aquinas-st');
+    final found = await resolvePassageCitations(counting, summa, 0);
+    expect([for (final r in found) r.targetPackId], ['vulgate', 'aristotle-metaph']);
+    // Genesis 99 is missing in the Latin Bible, so the English one is read as well.
+    expect(opened, ['vulgate', 'kjv', 'aristotle-metaph']);
+
+    opened.clear();
+    final vulgate = await shelf.open('vulgate');
+    final index = await loadCitationIndex(counting, vulgate);
+    expect([for (final e in index.incoming) (e.fromPack, e.toRef)], [('aquinas-st', 'ROM.5.12')]);
+    expect(opened, isNot(contains('kjv')));
+    final again = await incomingCitationsForPassage(counting, vulgate, 0);
+    expect(again.single.fromRef, '1.1.1');
+    expect(await incomingCitationsForPassage(counting, vulgate, 1), isEmpty);
+  });
+}
+
+class _Counting implements Shelf {
+  _Counting(this._shelf, this._opened);
+
+  final Shelf _shelf;
+  final List<String> _opened;
+
+  @override
+  List<PackInfo> get packs => _shelf.packs;
+
+  @override
+  Future<Pack> openTransient(String id) {
+    _opened.add(id);
+    return _shelf.openTransient(id);
+  }
+
+  @override
+  Object? noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart' show UserError;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/slices.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
@@ -12,17 +16,32 @@ import 'reader_page.dart';
 /// its own `edition` layer.
 const _selfEditionChoice = ':edition';
 
+/// The texts on [shelf] that can be another witness of the work in [pack]: those
+/// in its language. A translation has other words everywhere.
+List<PackInfo> _witnesses(Shelf shelf, PackInfo pack) {
+  String language(PackInfo p) => p.language.split('-').first;
+  // The likeliest first, since the first is compared at once.
+  int distance(PackInfo p) =>
+      (p.author == pack.author ? 0 : 2) + (p.references == pack.references ? 0 : 1);
+  return [
+    for (final p in shelf.packs)
+      if (p.id != pack.id &&
+          p.references != 'lexicon' &&
+          p.references != 'forms' &&
+          (p.references == 'commentary') == (pack.references == 'commentary') &&
+          language(p) == language(pack) &&
+          !Shelf.isMachine(p.id))
+        p,
+  ]..sort((a, b) {
+    final d = distance(a) - distance(b);
+    return d != 0 ? d : a.shownTitle.compareTo(b.shownTitle);
+  });
+}
+
 /// Whether [pack] can be collated either against its own `edition` layer or
 /// against another installed literary text on [shelf].
 bool canCollate(Shelf shelf, Pack pack) =>
-    pack.layerNames.contains(editionLayer) ||
-    shelf.packs.any(
-      (p) =>
-          p.id != pack.info.id &&
-          p.references != 'lexicon' &&
-          p.references != 'forms' &&
-          !Shelf.isMachine(p.id),
-    );
+    pack.layerNames.contains(editionLayer) || _witnesses(shelf, pack.info).isNotEmpty;
 
 /// Compares two witnesses or editions of a work (or a pack's diplomatic text
 /// against its `edition` layer) word by word using [collateWitnesses].
@@ -47,30 +66,22 @@ class _CollationPageState extends State<CollationPage> {
   CollationKind? _kind;
   bool _checkPunctuation = true;
   bool _showSpelling = true;
-  Future<({CollationReport report, PackInfo witnessInfo})>? _report;
 
-  List<({String id, String label})> _choices(Shelf shelf) {
-    final baseLang = widget.pack.info.language.split('-').first;
-    final peers =
-        [
-          for (final p in shelf.packs)
-            if (p.id != widget.pack.info.id &&
-                p.references != 'lexicon' &&
-                p.references != 'forms' &&
-                !Shelf.isMachine(p.id))
-              p,
-        ]..sort((a, b) {
-          final aSame = a.language.split('-').first == baseLang;
-          final bSame = b.language.split('-').first == baseLang;
-          if (aSame != bSame) return aSame ? -1 : 1;
-          return a.shownTitle.compareTo(b.shownTitle);
-        });
-    return [
-      if (widget.pack.layerNames.contains(editionLayer))
-        (id: _selfEditionChoice, label: tr('Diplomatic → Edition')),
-      for (final p in peers) (id: p.id, label: p.shownTitle),
-    ];
-  }
+  /// The result, once there is one, or why there is none.
+  ({CollationReport report, PackInfo witnessInfo})? _result;
+  Object? _error;
+
+  /// How much of the comparison is done.
+  double _done = 0;
+
+  /// Counts the comparisons, so that one that was left stops.
+  int _turn = 0;
+
+  List<({String id, String label})> _choices(Shelf shelf) => [
+    if (widget.pack.layerNames.contains(editionLayer))
+      (id: _selfEditionChoice, label: tr('Diplomatic → Edition')),
+    for (final p in _witnesses(shelf, widget.pack.info)) (id: p.id, label: p.shownTitle),
+  ];
 
   @override
   void didChangeDependencies() {
@@ -86,30 +97,59 @@ class _CollationPageState extends State<CollationPage> {
     _select(shelf, chosen);
   }
 
+  @override
+  void dispose() {
+    _turn++;
+    super.dispose();
+  }
+
   void _select(Shelf shelf, String choice) {
     _choice = choice;
     _kind = null;
-    _report = _run(shelf, choice);
+    unawaited(_run(shelf, choice));
   }
 
-  Future<({CollationReport report, PackInfo witnessInfo})> _run(Shelf shelf, String choice) async {
-    if (choice == _selfEditionChoice) {
-      return (
-        report: collateWitnesses(
-          widget.pack,
-          widget.pack,
-          baseLayer: 'text',
-          witnessLayer: editionLayer,
-          checkPunctuation: _checkPunctuation,
-        ),
-        witnessInfo: widget.pack.info,
-      );
+  /// Compares chapter by chapter, and lets the app draw in between.
+  Future<void> _run(Shelf shelf, String choice) async {
+    final turn = ++_turn, base = widget.pack, self = choice == _selfEditionChoice;
+    final punctuation = _checkPunctuation;
+    _result = _error = null;
+    _done = 0;
+    // Not before the page has been built.
+    await null;
+    try {
+      final witness = self ? base : await shelf.open(choice);
+      if (turn != _turn) return;
+      final parts = collationParts(base, witness);
+      if (parts.length == 1 &&
+          base.tokenCount + witness.tokenCount > 50000 &&
+          !sharesText(base, witness)) {
+        throw UserError(tr('These texts do not seem to be the same work.'));
+      }
+      final reports = <CollationReport>[], slices = Slices();
+      for (final part in parts) {
+        reports.add(
+          collateWitnesses(
+            base,
+            witness,
+            witnessLayer: self ? editionLayer : 'text',
+            basePassages: part.base,
+            witnessPassages: part.witness,
+            checkPunctuation: punctuation,
+          ),
+        );
+        if (slices.next() case final pause?) {
+          await pause;
+          if (turn != _turn) return;
+          setState(() => _done = reports.length / parts.length);
+        }
+      }
+      if (turn != _turn) return;
+      final result = (report: CollationReport.of(reports), witnessInfo: witness.info);
+      setState(() => _result = result);
+    } catch (e) {
+      if (turn == _turn) setState(() => _error = e);
     }
-    final witness = await shelf.open(choice);
-    return (
-      report: collateWitnesses(widget.pack, witness, checkPunctuation: _checkPunctuation),
-      witnessInfo: witness.info,
-    );
   }
 
   String _kindLabel(CollationKind kind) => switch (kind) {
@@ -119,6 +159,14 @@ class _CollationPageState extends State<CollationPage> {
     CollationKind.spelling => tr('Spelling'),
     CollationKind.punctuation => tr('Punctuation'),
   };
+
+  /// The beginning of a long difference, such as a chapter that one lacks.
+  static String _short(String text) {
+    const most = 400;
+    if (text.length <= most) return text;
+    final end = text.lastIndexOf(' ', most);
+    return '${text.substring(0, end < 1 ? most : end)} …';
+  }
 
   Color _kindColor(BuildContext context, CollationKind kind) {
     final colors = Theme.of(context).colorScheme;
@@ -155,30 +203,27 @@ class _CollationPageState extends State<CollationPage> {
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 760),
-          child: options.isEmpty || _report == null
+          child: options.isEmpty
               ? Padding(
                   padding: const EdgeInsets.all(20),
                   child: Message(tr('No other witness available to collate.')),
                 )
-              : Later<({CollationReport report, PackInfo witnessInfo})>(
-                  _report!,
-                  explain: explain,
-                  (data) {
-                    final report = data.report;
+              : Builder(
+                  builder: (context) {
+                    final data = _result, report = data?.report;
                     final isSelf = _choice == _selfEditionChoice;
                     final visible = [
-                      for (final f in report.flags)
+                      for (final f in report?.flags ?? const <CollationFlag>[])
                         if ((_showSpelling || f.kind != CollationKind.spelling) &&
                             (_kind == null || f.kind == _kind))
                           f,
                     ];
                     final activeKinds = [
                       for (final k in CollationKind.values)
-                        if ((report.counts[k] ?? 0) > 0 &&
+                        if ((report?.counts[k] ?? 0) > 0 &&
                             (_showSpelling || k != CollationKind.spelling))
                           k,
                     ];
-                    final agreement = (report.agreementRate * 100).toStringAsFixed(1);
 
                     return ListView.builder(
                       padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
@@ -210,13 +255,18 @@ class _CollationPageState extends State<CollationPage> {
                                 else
                                   Text(options.single.label, style: theme.textTheme.bodyMedium),
                                 const SizedBox(height: 12),
-                                Text(
-                                  tr('{0} % agreement · {1} differences', [
-                                    agreement,
-                                    visible.length,
-                                  ]),
-                                  style: theme.textTheme.bodySmall,
-                                ),
+                                if (_error case final e?)
+                                  Message(explain(e), icon: Icons.error_outline)
+                                else if (report == null)
+                                  LinearProgressIndicator(value: _done == 0 ? null : _done)
+                                else
+                                  Text(
+                                    tr('{0} % agreement · {1} differences', [
+                                      (report.agreementRate * 100).toStringAsFixed(1),
+                                      visible.length,
+                                    ]),
+                                    style: theme.textTheme.bodySmall,
+                                  ),
                                 const SizedBox(height: 10),
                                 Wrap(
                                   spacing: 8,
@@ -235,7 +285,7 @@ class _CollationPageState extends State<CollationPage> {
                                       selected: _checkPunctuation,
                                       onSelected: (v) => setState(() {
                                         _checkPunctuation = v;
-                                        _report = _run(shelf, _choice!);
+                                        unawaited(_run(shelf, _choice!));
                                       }),
                                     ),
                                   ],
@@ -253,14 +303,14 @@ class _CollationPageState extends State<CollationPage> {
                                       ),
                                       for (final k in activeKinds)
                                         ChoiceChip(
-                                          label: Text('${_kindLabel(k)} (${report.counts[k]})'),
+                                          label: Text('${_kindLabel(k)} (${report!.counts[k]})'),
                                           selected: _kind == k,
                                           onSelected: (_) => setState(() => _kind = k),
                                         ),
                                     ],
                                   ),
                                 ],
-                                if (visible.isEmpty)
+                                if (report != null && visible.isEmpty)
                                   Padding(
                                     padding: const EdgeInsets.only(top: 24),
                                     child: Text(
@@ -277,20 +327,20 @@ class _CollationPageState extends State<CollationPage> {
                         final baseRefLabel = shownRef(flag.baseRef, info.references);
                         final witnessRefLabel = shownRef(
                           flag.witnessRef,
-                          data.witnessInfo.references,
+                          data!.witnessInfo.references,
                         );
                         final refHeader = baseRefLabel == witnessRefLabel
                             ? baseRefLabel
                             : '$baseRefLabel · $witnessRefLabel';
                         final diffText = switch (flag.kind) {
-                          CollationKind.omission => '− ${flag.baseText}',
-                          CollationKind.insertion => '+ ${flag.witnessText}',
+                          CollationKind.omission => '− ${_short(flag.baseText)}',
+                          CollationKind.insertion => '+ ${_short(flag.witnessText)}',
                           CollationKind.punctuation =>
                             flag.detail != null && flag.detail!.isNotEmpty
                                 ? '${flag.baseText} (${flag.detail})'
                                 : '${flag.baseText} → ${flag.witnessText}',
-                          CollationKind.substitution ||
-                          CollationKind.spelling => '${flag.baseText} → ${flag.witnessText}',
+                          CollationKind.substitution || CollationKind.spelling =>
+                            '${_short(flag.baseText)} → ${_short(flag.witnessText)}',
                         };
 
                         return InkWell(

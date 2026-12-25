@@ -7,6 +7,7 @@ Pack _makePack({
   String? author,
   String language = 'la',
   String references = 'plain',
+  String? numbering,
   required Map<String, String> passages,
 }) {
   final builder = PackBuilder(
@@ -19,6 +20,7 @@ Pack _makePack({
       attribution: 'test',
       source: 'test',
       references: references,
+      numbering: numbering,
     ),
   );
   for (final MapEntry(:key, :value) in passages.entries) {
@@ -93,6 +95,105 @@ void main() {
     });
   });
 
+  List<(String, String?)> refs(String text) => [
+    for (final c in findCitations(text)) (c.targetRef, c.targetEndRef),
+  ];
+
+  test('all ways to write a part of the Summa', () {
+    expect(
+      [
+        for (final part in [
+          'I', 'Ia', '1a', 'ST 1,', 'I-II', 'Ia-IIae', '1a2ae', '1-2', '1. 2.', 'Ia IIae', //
+          'II-II', 'IIa-IIae', '2a2ae', '2-2', 'III', '3. p.', 'Suppl.',
+        ])
+          refs('Cf. $part q. 2, a. 3.').single.$1,
+      ],
+      [
+        for (final part in [1, 1, 1, 1, '1-2', '1-2', '1-2', '1-2', '1-2', '1-2']) '$part.2.3', //
+        for (final part in ['2-2', '2-2', '2-2', '2-2', 3, 3, 'suppl']) '$part.2.3',
+      ],
+    );
+    expect(refs('Quodl. III, q. 2, a. 3'), isEmpty);
+    expect(refs('De Verit. I, q. 2, a. 3'), isEmpty);
+    expect(refs('Vide 2 q. 3 a. 1'), isEmpty);
+  });
+
+  test('numbers are not cut in two', () {
+    expect(refs('Aug. De civ. Dei 19.4'), [('19.4', null)]);
+    expect(refs('Aug. Conf. 10.27'), [('10.27', null)]);
+    expect(refs('Arist. Metaph. 1003a21'), [('1003a21', null)]);
+    expect(refs('Arist. Metaph. 1003'), isEmpty);
+    expect(refs('CG 25'), isEmpty);
+    expect(refs('CG 2.25'), [('2.25', null)]);
+    expect(refs('Boeth. Cons. Phil. III, pr. 9'), [('3.9', null)]);
+    expect(refs('Ps 11, 1234'), isEmpty);
+  });
+
+  test('ranges of verses, also into the next chapter', () {
+    expect(refs('Gen 1,1-2,4'), [('GEN.1.1', 'GEN.2.4')]);
+    expect(refs('Gen 1:1–2:4a'), [('GEN.1.1', 'GEN.2.4')]);
+    expect(refs('Mt 5,3-12'), [('MAT.5.3', 'MAT.5.12')]);
+    expect(refs('Mt 5,3-12,17'), [('MAT.5.3', 'MAT.5.12')]);
+    expect(refs('Mt 5,3f. und Mt 6,1ff.'), [('MAT.5.3', 'MAT.5.4'), ('MAT.6.1', null)]);
+    expect(findCitations('Mt 6,1ff. sagt').single.display, 'Mt 6,1ff.');
+    expect(findCitations('Mt 6,1 fragt').single.display, 'Mt 6,1');
+    expect(findCitations('Mt 6,12-3').single.display, 'Mt 6,12');
+  });
+
+  test('biblical books as old and new editions write them', () {
+    expect(
+      [
+        for (final written in [
+          '1. Rom. 5, 12', 'Matth. xvi. 18', 'Ps. CXVIII, 105', 'Ephes. 3, 14', 'Isai. 7, 14', //
+          'Cantique des cantiques 1, 2', 'Song of Songs 1:2', 'Ex 3,14', 'Esaïe 7,14',
+          'Rom.5,12', 'I Cor. 13, 4', 'Mal 3,5',
+        ])
+          refs(written).single.$1,
+      ],
+      [
+        'ROM.5.12', 'MAT.16.18', 'PSA.118.105', 'EPH.3.14', 'ISA.7.14', //
+        'SNG.1.2', 'SNG.1.2', 'EXO.3.14', 'ISA.7.14',
+        'ROM.5.12', '1CO.13.4', 'MAL.3.5',
+      ],
+    );
+    expect(findCitations('1. Rom. 5, 12').single.start, 3);
+    expect(findCitations('10 Mal 3,5 Millionen'), isEmpty);
+    expect(findCitations('Mark mi, 4'), isEmpty);
+  });
+
+  test('names of books are known without accents', () {
+    for (final (name, code) in [
+      ('Esaïe', 'ISA'), ('Ezéchiel', 'EZK'), ('Ephésiens', 'EPH'), ('Romer', 'ROM'), //
+      ('Gene\u0300se', 'GEN'), ('Cantique des cantiques', 'SNG'), ('Song of Songs', 'SNG'),
+    ]) {
+      expect(normaliseRef('$name 1,2', 'bible'), '$code.1.2', reason: name);
+    }
+    expect(normaliseRef('1 Kön 2', 'bible'), '1KI.2');
+  });
+
+  test('works are known by their titles, and commentaries on them are not', () {
+    bool cited(String title, {String? author, String language = 'la', String id = 'x'}) =>
+        canBeCited(
+          PackInfo(
+            id: id,
+            title: title,
+            author: author,
+            language: language,
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'test',
+            source: 'test',
+          ),
+        );
+    expect(cited('De Civitate Dei', author: 'Augustinus'), isTrue);
+    expect(cited('City of God', author: 'Augustine', language: 'en'), isTrue);
+    expect(cited('Physica', author: 'Aristoteles'), isTrue);
+    expect(cited('Μετὰ τὰ φυσικά', author: 'Ἀριστοτέλης', language: 'grc'), isTrue);
+    expect(cited('Summa', author: 'Thomas Aquinas', id: 'aquinas-st'), isTrue);
+    expect(cited('Aristotelis Physica', author: 'Simplicius'), isFalse);
+    expect(cited('Augsburg Confession', author: 'Philipp Melanchthon', language: 'en'), isFalse);
+    expect(cited('Poetics', author: 'Aristotle', id: 'aristotle-poetics', language: 'en'), isFalse);
+  });
+
   group('resolveCitations & citationGraph', () {
     final vulgate = _makePack(
       id: 'vulgata',
@@ -138,6 +239,61 @@ void main() {
         expect(res.unresolved.single.$2.targetRef, 'EXO.3.14');
       },
     );
+
+    test('verses are counted as the source counts them', () {
+      const psalm = {'PSA.50.1': 'fifty', 'PSA.51.1': 'title', 'PSA.51.3': 'fifty-one'};
+      final hebrew = _makePack(
+        id: 'heb',
+        title: 'Hebrew',
+        language: 'hbo',
+        references: 'bible',
+        passages: psalm,
+      );
+      final latin = _makePack(id: 'l', title: 'L', passages: {'1': 'Miserere. Ps. 50, 3.'});
+      final german = _makePack(
+        id: 'g',
+        title: 'G',
+        language: 'de',
+        passages: {'1': 'Vgl. Ps 51,3.'},
+      );
+      for (final source in [latin, german]) {
+        expect(resolveCitations(source, [hebrew]).resolved.single.targetRef, 'PSA.51.3');
+      }
+      // A Bible in Latin that counts as the Vulgate does has it at its own place.
+      final vulgate = _makePack(
+        id: 'vul',
+        title: 'Vulgate',
+        references: 'bible',
+        numbering: 'vul',
+        passages: {'PSA.50.3': 'Miserere mei'},
+      );
+      final hit = resolveCitations(latin, [hebrew, vulgate]).resolved.single;
+      expect((hit.targetPackId, hit.targetRef), ('vul', 'PSA.50.3'));
+    });
+
+    test('a range leads to its first verse if the last is missing', () {
+      final source = _makePack(id: 's', title: 'S', passages: {'1': 'Rom. 5, 12-14'});
+      final hit = resolveCitations(source, [vulgate]).resolved.single;
+      expect(hit.targetRef, 'ROM.5.12');
+      expect(hit.targetPassages, [0]);
+    });
+
+    test('an edition of one part of a work is cited without the number of the part', () {
+      final part = _makePack(
+        id: 'vetera-novis.summa-theologiae-prima-secundae',
+        title: 'Summa Theologiae, Prima Secundae',
+        author: 'Thomas Aquinas',
+        passages: {'90.4': 'Utrum promulgatio', '2.3': 'Utrum beatitudo'},
+      );
+      final source = _makePack(
+        id: 's',
+        title: 'S',
+        passages: {'1': 'I-II, q. 90, a. 4; I, q. 2, a. 3.'},
+      );
+      final result = resolveCitations(source, [part]);
+      expect(result.resolved.single.targetRef, '90.4');
+      expect(result.unresolved.single.$2.targetRef, '1.2.3');
+    });
 
     test('computes both outgoing citations and incoming backlinks across library', () {
       final all = [vulgate, kjv, summa, cajetan];

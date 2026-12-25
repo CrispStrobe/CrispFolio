@@ -1,3 +1,5 @@
+import 'unicode.dart';
+
 /// Biblical books: USFM code, then other names in English, German and French
 /// usage and the abbreviations of Latin editions, including the Septuagint.
 const _books = {
@@ -22,7 +24,9 @@ const _books = {
   'PSA': 'Ps Pss Psalm Psalms Psalmen Psaumes',
   'PRO': 'Prov Spr Proverbs Sprüche Proverbes Prv',
   'ECC': 'Eccl Koh Qoh Ecclesiastes Kohelet Ecclésiaste Prediger Ecl',
-  'SNG': 'Song Hld Cant Cantique Hoheslied Ct',
+  'SNG':
+      'Song Hld Cant Cantique Hoheslied Ct SongofSongs SongofSolomon '
+      'Cantiquedescantiques Canticumcanticorum',
   'ISA': 'Isa Jes Isaiah Jesaja Ésaïe Isaïe Is Es',
   'JER': 'Jer Jeremiah Jeremia Jérémie Jr Ier',
   'LAM': 'Lam Klgl Lamentations Klagelieder',
@@ -91,11 +95,23 @@ final _codes = {
   },
 };
 
+/// The names without accents, as many write them: `Esaie`, `Ezechiel`, `Romer`.
+final _plainCodes = () {
+  final out = <String, String>{};
+  _codes.forEach((name, code) => out.putIfAbsent(_withoutMarks(name), () => code));
+  return out;
+}();
+
+String _withoutMarks(String s) => String.fromCharCodes(decompose(s).where((r) => !isMark(r)));
+
 /// The USFM code of a biblical book under any known name, or null.
-String? bookCode(String name) => _codes[name.replaceAll(RegExp(r'[\s.]'), '').toLowerCase()];
+String? bookCode(String name) {
+  final key = compose(name.replaceAll(RegExp(r'[\s.]'), '').toLowerCase());
+  return _codes[key] ?? _plainCodes[_withoutMarks(key)];
+}
 
 final _biblical = RegExp(
-  r'^\s*((?:[1-5]\s*\.?\s*)?\p{L}[\p{L}\d]*|[1-4][A-Z]{2})\.?\s*(?:(\d+)(?:\s*[,.:]\s*(\d+\p{Ll}?))?)?\s*$',
+  r'^\s*((?:[1-5]\s*\.?\s*)?\p{L}[\p{L}\p{M}\d]*(?:\s+\p{L}[\p{L}\p{M}]*){0,2}|[1-4][A-Z]{2})\.?\s*(?:(\d+)(?:\s*[,.:]\s*(\d+\p{Ll}?))?)?\s*$',
   unicode: true,
 );
 

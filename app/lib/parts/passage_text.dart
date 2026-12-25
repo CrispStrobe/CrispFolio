@@ -134,7 +134,11 @@ class _PassageTextState extends State<PassageText> {
       rawPos = widget.from == passageStart
           ? 0
           : pack.lead(passage).length +
-                pack.text(passageStart, widget.from).length -
+                // Not the length of [Pack.text], which leaves out the last space.
+                [
+                  for (var i = passageStart; i < widget.from; i++)
+                    rawText.value(i).length + after.value(i).length,
+                ].fold<int>(0, (a, b) => a + b) -
                 widget.lead.length;
     }
     final citationStarts = <ResolvedCitation, int>{};
