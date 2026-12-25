@@ -29,10 +29,12 @@ class AddedMarks {
   /// The text that has the same words, and the place in it.
   final String? edition, ref;
 
-  /// What else the word may be, the likeliest first.
+  /// What else the word may be, the likeliest first. A share of 0 says that a
+  /// model would read this next.
   final List<(String, double)> others;
 
-  /// Whether a model chose the reading. The [others] are then those of the texts.
+  /// Whether a model chose the reading. Those of the [others] that have a share
+  /// are then from the texts.
   final bool byModel;
 
   bool get unknown => share == null && edition == null;
@@ -79,12 +81,19 @@ class AddedMarks {
     Marking.quoted => '=${word.quoted!.pack.info.id} ${word.quoted!.ref}',
     Marking.added || Marking.modelled => [
       '${word.marking == Marking.modelled ? '*' : ''}${_percent(word.share)}',
-      for (final r in word.readings.skip(1).take(4))
-        if (r.share >= 0.005) '${r.text}:${_percent(r.share)}',
+      for (final r in otherReadings(word.readings)) '${r.text}:${_percent(r.share)}',
     ].join(' '),
     _ => '',
   };
 }
+
+/// Those of [readings] to name beside the first: four from texts that are not
+/// quite unlikely, and all that only a model gives, which have a share of 0.
+Iterable<Reading> otherReadings(List<Reading> readings) => readings
+    .skip(1)
+    .where((r) => r.share >= 0.005)
+    .take(4)
+    .followedBy(readings.skip(1).where((r) => r.share == 0));
 
 /// Whether words of [language] end in vowels for case and mood. Persian, Urdu and
 /// Ottoman do not: a final *i* there links a word to the next.

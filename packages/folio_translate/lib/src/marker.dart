@@ -1,7 +1,8 @@
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:folio_core/folio_core.dart' show Reading, combiningClass, compose, wordPattern;
+import 'package:folio_core/folio_core.dart'
+    show Reading, combiningClass, compose, sureShare, wordPattern;
 
 import 'gguf.dart';
 import 'kernel.dart';
@@ -26,6 +27,7 @@ class DartMarker {
     _skip = list('char.skip').toSet();
     _spaces = list('char.spaces').toSet();
     _ids = Map.fromIterables(list('char.codepoints'), list('char.ids'));
+    _greek = '${file.values['diacritizer.language']}'.startsWith('grc');
     _net = _Net(file, lstm: value('rnn.kind') == 'lstm', sum: value('rnn.merge') == 'sum');
     var at = 0;
     for (final name in (value('heads') as List).cast<String>()) {
@@ -46,6 +48,7 @@ class DartMarker {
   late final Set<int> _skip, _spaces, _known;
   late final Map<int, int> _ids;
   late final _Net _net;
+  late final bool _greek;
   final _heads = <_Head>[];
 
   /// How many letters are computed at once. More at a time is faster, up to a point.
@@ -185,7 +188,7 @@ class DartMarker {
         };
 
   List<Reading> _readings(_Work w) {
-    final text = w.text, out = StringBuffer(), places = <(int, double)>[];
+    final text = w.text, out = StringBuffer(), places = <_Letter>[];
     var copied = 0;
     void copy(int to) {
       out.write(String.fromCharCodes(text, copied, to));
@@ -228,39 +231,157 @@ class DartMarker {
           }
         }
         copy(token.first);
-        places.add((out.length, probability));
-        copy(token.first + 1);
-        // Canonical order, without moving the marks that are there.
-        final sorted = [for (final (i, m) in added.indexed) (combiningClass(m), i, m)]
-          ..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
-        var next = 0;
-        for (var i = token.first + 1; i < token.last; i++) {
-          final order = combiningClass(text[i]);
-          if (order == 0) break;
-          while (next < sorted.length && sorted[next].$1 < order) {
-            out.writeCharCode(sorted[next++].$3);
-          }
-          copy(i + 1);
-        }
-        for (; next < sorted.length; next++) {
-          out.writeCharCode(sorted[next].$3);
-        }
+        final start = out.length;
+        final (:cluster, :last) = _cluster(text, token, added);
+        out.write(cluster);
+        copied = last;
+        places.add(_Letter(token, part, t, added, probability, start, out.length));
       }
     }
     copy(text.length);
+    final marked = '$out';
     var place = 0;
     return [
-      for (final m in wordPattern.allMatches(out.toString()))
+      for (final m in wordPattern.allMatches(marked))
         () {
           var share = 1.0, weakest = 1.0;
-          for (; place < places.length && places[place].$1 < m.end; place++) {
-            share *= places[place].$2;
-            weakest = min(weakest, places[place].$2);
+          final from = place;
+          for (; place < places.length && places[place].start < m.end; place++) {
+            share *= places[place].share;
+            weakest = min(weakest, places[place].share);
           }
-          return Reading(m[0]!, share, weakest: weakest);
+          return Reading(
+            m[0]!,
+            share,
+            weakest: weakest,
+            others: share < sureShare ? _others(w, m, places.sublist(from, place)) : const [],
+          );
         }(),
     ];
   }
+
+  /// The letter of [token] with the marks that it has and those [added], as far
+  /// as [last] in the text.
+  static ({String cluster, int last}) _cluster(List<int> text, _Token token, List<int> added) {
+    // Canonical order, without moving the marks that are there.
+    final sorted = [for (final (i, m) in added.indexed) (combiningClass(m), i, m)]
+      ..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
+    final cluster = [text[token.first]];
+    var next = 0, last = token.first + 1;
+    for (; last < token.last; last++) {
+      final order = combiningClass(text[last]);
+      if (order == 0) break;
+      while (next < sorted.length && sorted[next].$1 < order) {
+        cluster.add(sorted[next++].$3);
+      }
+      cluster.add(text[last]);
+    }
+    for (; next < sorted.length; next++) {
+      cluster.add(sorted[next].$3);
+    }
+    return (cluster: String.fromCharCodes(cluster), last: last);
+  }
+
+  static bool _isTone(int mark) => const {0x300, 0x301, 0x342}.contains(mark);
+
+  /// The two likeliest readings after that of the [word] with these [letters],
+  /// as `crispembed_diacritizer_read_words` has them: one letter has other marks,
+  /// or a Greek accent stands elsewhere.
+  List<String> _others(_Work w, Match word, List<_Letter> letters) {
+    final some = <(double, Map<_Letter, List<int>>)>[];
+    final gains = <(_Letter, double, List<int>)>[], losses = <(_Letter, double, List<int>)>[];
+    final hasTone = _greek && letters.any((l) => l.added.any(_isTone));
+    for (final letter in letters) {
+      final options = _options(w, letter), has = letter.added.any(_isTone);
+      if (!_greek) {
+        some.addAll([
+          for (final (loss, marks) in options.take(3)) (loss, {letter: marks}),
+        ]);
+        continue;
+      }
+      for (final tone in [false, true]) {
+        final those = options.where((o) => o.$2.any(_isTone) == tone).take(3);
+        // An accent only moves, unless the word has none or loses it.
+        if (tone == has || !tone || !hasTone) {
+          some.addAll([
+            for (final (loss, marks) in those) (loss, {letter: marks}),
+          ]);
+        }
+        if (tone == has || those.isEmpty) continue;
+        (tone ? gains : losses).add((letter, those.first.$1, those.first.$2));
+      }
+    }
+    // More than one letter has lost its accent only where there were two.
+    if (losses case [final from]) {
+      for (final to in gains) {
+        some.add((from.$2 + to.$2, {from.$1: from.$3, to.$1: to.$3}));
+      }
+    }
+    some.sort((a, b) => a.$1.compareTo(b.$1));
+    final chosen = word[0]!, out = <String>[];
+    for (final (_, marks) in some) {
+      final reading = StringBuffer();
+      var at = 0;
+      for (final letter in letters) {
+        final other = marks[letter];
+        if (other == null) continue;
+        reading
+          ..write(chosen.substring(at, letter.start - word.start))
+          ..write(_cluster(w.text, letter.token, other).cluster);
+        at = letter.end - word.start;
+      }
+      reading.write(chosen.substring(at));
+      final text = '$reading';
+      if (text == chosen || out.contains(text)) continue;
+      out.add(text);
+      if (out.length == 2) break;
+    }
+    return out;
+  }
+
+  /// Other marks for a letter, where one head has another choice, the best first
+  /// with how much worse their score is.
+  List<(double, List<int>)> _options(_Work w, _Letter letter) {
+    final token = letter.token, part = letter.part;
+    final present = [for (var i = token.first + 1; i < token.last; i++) _readAs(w.text[i])];
+    final noDagesh = present.contains(0x5BF) && !present.contains(0x5BC);
+    final choices = [
+      for (final h in _heads)
+        if (h.letters.contains(token.letter))
+          if ((letter.place - part.start) * _net.labels + h.offset case final at)
+            [
+              for (final (l, marks) in h.labels.indexed)
+                if (!(noDagesh && marks.contains(0x5BC)) &&
+                    present.every((m) => !h.ownMarks.contains(m) || marks.contains(m)))
+                  (-part.scores[at + l], marks),
+            ]..sort((a, b) => a.$1.compareTo(b.$1)),
+    ]..removeWhere((c) => c.isEmpty);
+    return [
+      for (final (i, choice) in choices.indexed)
+        for (final (score, marks) in choice.skip(1))
+          (
+            score - choice.first.$1,
+            {
+              for (final (j, c) in choices.indexed) ...(i == j ? marks : c.first.$2),
+            }.difference(present.toSet()).toList(),
+          ),
+    ]..sort((a, b) => a.$1.compareTo(b.$1));
+  }
+}
+
+/// A letter that the model has read: what it [added], and where the letter is in
+/// the marked text.
+class _Letter {
+  _Letter(this.token, this.part, this.place, this.added, this.share, this.start, this.end);
+
+  final _Token token;
+  final _Part part;
+
+  /// Of the token in the text.
+  final int place;
+  final List<int> added;
+  final double share;
+  final int start, end;
 }
 
 /// A text to mark.

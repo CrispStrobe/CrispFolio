@@ -143,6 +143,7 @@ const german = {
   'Type mar7aba or marhaba for مرحبا': 'Mit mar7aba oder marhaba schreiben Sie مرحبا',
   'Case endings': 'Kasusendungen',
   'Points and accents as in {0}, {1}': 'Vokalzeichen und Akzente wie in {0}, {1}',
+  'by the model': 'laut Modell',
   'This word was never seen with points or accents':
       'Dieses Wort kam nirgends mit Vokalzeichen oder Akzenten vor',
   'Points and accents added by a program, doubtful ({0})':

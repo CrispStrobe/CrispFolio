@@ -202,7 +202,7 @@ class _WordDetailsState extends State<_WordDetails> {
               spacing: 8,
               children: [
                 Text(text, style: readingStyle(context, info.language, 20)),
-                Text(percent(share), style: theme.bodySmall),
+                Text(share == 0 ? tr('by the model') : percent(share), style: theme.bodySmall),
               ],
             ),
         ],
