@@ -214,7 +214,7 @@ void main() {
       expect(publicDomain, hasLength(15));
       expect(publicDomain.any((w) => w.id == 'public-domain.cusanus-opera-1514'), isTrue);
       final scta = await worksOf(named('scta'));
-      expect(scta, hasLength(213));
+      expect(scta, hasLength(210));
       expect(scta.any((w) => w.place == 'summahalensis'), isFalse);
       expect(named('scta').entry(scta.first).info().licence.id, 'CC-BY-NC-SA-4.0');
       expect(
@@ -244,7 +244,7 @@ void main() {
   });
   test('Vetera Novis collections mirror the licensed work sets', () async {
     final safe = await worksOf(named('vetera-novis'));
-    expect(safe, hasLength(241));
+    expect(safe, hasLength(238));
     expect(safe.any((w) => w.id == 'vetera-novis.abdias'), isTrue);
     expect(named('vetera-novis').entry(safe.first).info().licence.storeSafe, isTrue);
     final sa = await worksOf(named('vetera-novis-sa'));
@@ -274,11 +274,14 @@ void main() {
     });
     expect(
       '$fetched',
-      'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/'
+      'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+          '5406824b1dffb1a2b69b2bc5eefecd4fa8c3f393/'
           'vetera-novis/works/bonaventure-breviloquium.tei.xml',
     );
     final pack = Pack.open(built.pack.build());
     expect(pack.passageText(1).trim(), 'Flecto genua mea ad Patrem.');
+    expect(pack.refs[1], '1');
+    expect(brev.credit, contains('veteranovis.org'));
     expect(pack.annotations.where((a) => a.type == 'note'), hasLength(1));
   });
 }

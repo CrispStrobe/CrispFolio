@@ -174,13 +174,15 @@ const _perseus =
 const _opened = 'Open Greek and Latin Project, University of Leipzig, CC BY-SA 4.0';
 const _papyri = 'papyri/idp.data/1697e2b850fbe1d5abf9a27efc38c1ef70d31348';
 
-Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async => importTei(
-  await fetch(
-    Uri.parse('https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}'),
-  ),
-  info,
-  cited: true,
+/// A file of our mirror. The commit is named, since the folders on `main` have
+/// been moved once, and all addresses in released apps pointed to nothing.
+Uri _mirrored(String place) => Uri.parse(
+  'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+  '5406824b1dffb1a2b69b2bc5eefecd4fa8c3f393/$place',
 );
+
+Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async =>
+    importTei(await fetch(_mirrored(work.place)), info, cited: true, headed: true);
 
 Future<ImportResult> _migneVolume(PackInfo info, Work work, Loader fetch) async {
   final place = work.place;
@@ -393,6 +395,8 @@ final List<Collection> collections = [
     notes: const [
       'Volumes whose Greek text is available from clement315 use that edition under CC BY 4.0; '
           'the rest are public-domain Internet Archive OCR.',
+      'The program of the Internet Archive read the Greek letters as Latin ones: of those volumes '
+          'only the Latin columns are legible.',
       'Volumes 41–44 come from other public-domain Internet Archive copies of the same Migne volumes.',
       'OCR is not proofread; Greek OCR errors and page markers remain.',
     ],
@@ -600,14 +604,7 @@ final List<Collection> collections = [
           info,
         );
       }
-      return importOcr(
-        await fetch(
-          Uri.parse(
-            'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
-          ),
-        ),
-        info,
-      );
+      return importOcr(await fetch(_mirrored(work.place)), info);
     },
   ),
   Collection(
@@ -629,14 +626,7 @@ final List<Collection> collections = [
       'The Paris 1514 Opera of Nicholas of Cusa is a noisy OCR of the 3-volume folio edition; '
           'its contents index lists De docta ignorantia, De coniecturis, De visione Dei and other works.',
     ],
-    build: (info, work, fetch) async => importOcr(
-      await fetch(
-        Uri.parse(
-          'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
-        ),
-      ),
-      info,
-    ),
+    build: (info, work, fetch) async => importOcr(await fetch(_mirrored(work.place)), info),
   ),
   Collection(
     id: 'vetera-novis',

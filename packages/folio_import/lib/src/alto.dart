@@ -56,6 +56,7 @@ class ManuscriptRegion {
         t.contains('numbering') ||
         t.contains('page-number') ||
         t.contains('catch') ||
+        t.contains('quire') ||
         t.contains('signature') ||
         t.contains('footnote') ||
         t.contains('stamp') ||
@@ -121,6 +122,9 @@ Map<String, String> describeManuscriptXml(String source) {
   return const {};
 }
 
+/// Where ALTO puts what stands around the text.
+const _margins = {'TopMargin', 'LeftMargin', 'RightMargin', 'BottomMargin'};
+
 /// Parses an ALTO v2/v3/v4 XML document into one or more [ManuscriptPage]s.
 List<ManuscriptPage> parseAltoPages(String source, {String? folio}) {
   final doc = _parseXml(source, 'ALTO XML');
@@ -154,16 +158,22 @@ List<ManuscriptPage> parseAltoPages(String source, {String? folio}) {
     throw const FormatException('No <Page> element in ALTO XML');
   }
 
-  final pages = <ManuscriptPage>[];
+  final pages = <ManuscriptPage>[], folios = <String>{};
+  // The name of a file with several pages is that of the book.
+  final named = pageElements.length == 1 ? _folioFromFilename(fileName) : null;
   for (var idx = 0; idx < pageElements.length; idx++) {
     final page = pageElements[idx];
     final printed = page.getAttribute('PRINTED_IMG_NR')?.trim();
     final physical = page.getAttribute('PHYSICAL_IMG_NR')?.trim();
-    final pageFolio =
+    final wanted =
         folio ??
         (printed != null && printed.isNotEmpty ? printed : null) ??
-        _folioFromFilename(fileName) ??
+        named ??
         (physical != null && physical.isNotEmpty ? physical : '${idx + 1}');
+    var pageFolio = wanted;
+    for (var n = 2; !folios.add(pageFolio); n++) {
+      pageFolio = '$wanted-$n';
+    }
 
     final regions = <ManuscriptRegion>[];
     var regionIndex = 0;
@@ -172,7 +182,10 @@ List<ManuscriptPage> parseAltoPages(String source, {String? folio}) {
       regionIndex++;
       final regionId = block.getAttribute('ID') ?? 'b$regionIndex';
       final tagRefs = (block.getAttribute('TAGREFS') ?? '').split(RegExp(r'\s+'));
-      final regionType = tagRefs.map((t) => tags[t]).whereType<String>().firstOrNull ?? 'MainZone';
+      final regionType =
+          tagRefs.map((t) => tags[t]).whereType<String>().firstOrNull ??
+          block.ancestorElements.map((e) => e.localName).where(_margins.contains).firstOrNull ??
+          'MainZone';
       final lines = <ManuscriptLine>[];
       var lineIndex = 0;
       for (final child in block.childElements) {
@@ -181,11 +194,13 @@ List<ManuscriptPage> parseAltoPages(String source, {String? folio}) {
         final buf = StringBuffer();
         var polygon = const <Point>[];
         final confs = <double>[];
+        // Some programs leave out the spaces, and then in the whole line.
+        final spaced = child.childElements.any((e) => e.localName == 'SP');
         for (final sub in child.childElements) {
           switch (sub.localName) {
             case 'String':
-              final content = sub.getAttribute('CONTENT') ?? '';
-              if (content.isNotEmpty) buf.write(content);
+              if (!spaced && buf.isNotEmpty) buf.write(' ');
+              buf.write(sub.getAttribute('CONTENT') ?? '');
               final wc = double.tryParse(sub.getAttribute('WC') ?? '');
               if (wc != null && wc >= 0 && wc <= 1) confs.add(wc);
             case 'SP':
@@ -250,90 +265,45 @@ ManuscriptPage parsePageXml(String source, {String? folio}) {
   final creator = _firstText(root, 'Creator');
   final meta = <String, String>{'creator': ?creator, if (fileName.isNotEmpty) 'image': fileName};
 
-  final readingOrder = <String, int>{};
-  for (final e in page.descendantElements) {
-    if (e.localName == 'RegionRefIndexed') {
-      final ref = e.getAttribute('regionRef');
-      final idx = int.tryParse(e.getAttribute('index') ?? '');
-      if (ref != null && idx != null) readingOrder[ref] = idx;
-    }
-  }
-
+  final order = _readingOrder(page);
+  int? place(XmlElement e) =>
+      order[e.getAttribute('id')] ??
+      e.ancestorElements.map((a) => order[a.getAttribute('id')]).nonNulls.firstOrNull;
   final rawRegions = [
-    for (final child in page.childElements)
-      if (child.localName == 'TextRegion') child,
-  ];
-  if (readingOrder.isNotEmpty) {
-    rawRegions.sort((a, b) {
-      final ia = readingOrder[a.getAttribute('id') ?? ''] ?? 1 << 30;
-      final ib = readingOrder[b.getAttribute('id') ?? ''] ?? 1 << 30;
-      return ia.compareTo(ib);
-    });
-  }
+    for (final e in page.descendantElements)
+      if ((e.localName == 'TextRegion' || e.localName == 'TableRegion') &&
+          !e.ancestorElements.any((a) => a.localName == 'TableRegion'))
+        e,
+  ].indexed.toList();
+  rawRegions.sort((a, b) {
+    // Regions that the order leaves out come last, as they stand in the file.
+    final byOrder = (place(a.$2) ?? 1 << 30).compareTo(place(b.$2) ?? 1 << 30);
+    return byOrder != 0 ? byOrder : a.$1.compareTo(b.$1);
+  });
 
   final regions = <ManuscriptRegion>[];
-  for (var rIdx = 0; rIdx < rawRegions.length; rIdx++) {
-    final r = rawRegions[rIdx];
+  for (final (rIdx, (_, r)) in rawRegions.indexed) {
     final regionId = r.getAttribute('id') ?? 'r${rIdx + 1}';
     var regionType = r.getAttribute('type')?.trim() ?? '';
     if (regionType.isEmpty) {
       final custom = r.getAttribute('custom') ?? '';
-      regionType = RegExp(r'structure\s*\{\s*type:([^;}\s]+)').firstMatch(custom)?[1] ?? 'MainZone';
+      regionType =
+          RegExp(r'structure\s*\{(?:[^}]*[;\s])?type:\s*([^;}\s]+)').firstMatch(custom)?[1] ??
+          'MainZone';
     }
     final regionCoords = r.childElements.where((e) => e.localName == 'Coords').firstOrNull;
-    final regionBox = regionCoords == null
-        ? null
-        : _boxFromPoints(_parsePoints(regionCoords.getAttribute('points')));
-
-    final lines = <ManuscriptLine>[];
-    var lIdx = 0;
-    for (final child in r.childElements) {
-      if (child.localName != 'TextLine') continue;
-      lIdx++;
-      var polygon = const <Point>[];
-      var baseline = const <Point>[];
-      String? lineText;
-      double? conf;
-      final words = <String>[];
-      for (final sub in child.childElements) {
-        switch (sub.localName) {
-          case 'Coords':
-            polygon = _parsePoints(sub.getAttribute('points'));
-          case 'Baseline':
-            baseline = _parsePoints(sub.getAttribute('points'));
-          case 'TextEquiv':
-            final uni = sub.childElements.where((e) => e.localName == 'Unicode').firstOrNull;
-            if (uni != null) {
-              lineText = uni.innerText.trim();
-              final c = double.tryParse(sub.getAttribute('conf') ?? '');
-              if (c != null && c >= 0 && c <= 1) conf = c;
-            }
-          case 'Word':
-            final uni = sub.descendantElements.where((e) => e.localName == 'Unicode').firstOrNull;
-            if (uni != null && uni.innerText.trim().isNotEmpty) {
-              words.add(uni.innerText.trim());
-            }
-        }
-      }
-      final text = (lineText ?? words.join(' ')).trim();
-      lines.add(
-        ManuscriptLine(
-          id: child.getAttribute('id') ?? '${regionId}_l$lIdx',
-          text: text,
-          baseline: baseline,
-          polygon: polygon,
-          box: _boxFromPoints(polygon.isNotEmpty ? polygon : baseline),
-          confidence: conf,
-        ),
-      );
-    }
+    final lines = r.localName == 'TableRegion'
+        ? [for (final (i, cell) in _cells(r).indexed) ..._pageLines(cell, '${regionId}_c${i + 1}')]
+        : _pageLines(r, regionId);
     if (lines.isNotEmpty) {
       regions.add(
         ManuscriptRegion(
           id: regionId,
           type: regionType,
           lines: lines,
-          box: regionBox ?? _boxFromLines(lines),
+          box:
+              _boxFromPoints(_parsePoints(regionCoords?.getAttribute('points'))) ??
+              _boxFromLines(lines),
         ),
       );
     }
@@ -347,6 +317,104 @@ ManuscriptPage parsePageXml(String source, {String? folio}) {
     regions: regions,
     metadata: meta,
   );
+}
+
+bool _isRegion(XmlElement e) => e.localName == 'TextRegion' || e.localName == 'TableCell';
+
+/// The place of each region in the reading order. Groups may stand in groups
+/// and count from 0 again. Regions in a group without order share a place.
+Map<String, int> _readingOrder(XmlElement page) {
+  final places = <String, int>{};
+  void read(XmlElement group) {
+    int? index(XmlElement e) => int.tryParse(e.getAttribute('index') ?? '');
+    final parts = group.childElements.indexed.toList()
+      ..sort((a, b) {
+        final byIndex = (index(a.$2) ?? 0).compareTo(index(b.$2) ?? 0);
+        return byIndex != 0 ? byIndex : a.$1.compareTo(b.$1);
+      });
+    final place = places.length;
+    for (final (_, part) in parts) {
+      if (part.getAttribute('regionRef') case final ref?) {
+        places.putIfAbsent(ref, () => index(part) == null ? place : places.length);
+      }
+      read(part);
+    }
+  }
+
+  page.childElements.where((e) => e.localName == 'ReadingOrder').forEach(read);
+  return places;
+}
+
+/// The cells of a table row by row, or as they stand in the file if it does
+/// not count them.
+List<XmlElement> _cells(XmlElement table) {
+  int at(XmlElement cell, String name) => int.tryParse(cell.getAttribute(name) ?? '') ?? 0;
+  final cells = table.descendantElements.where(_isRegion).indexed.toList()
+    ..sort((a, b) {
+      for (final name in const ['row', 'col']) {
+        final order = at(a.$2, name).compareTo(at(b.$2, name));
+        if (order != 0) return order;
+      }
+      return a.$1.compareTo(b.$1);
+    });
+  return [for (final (_, cell) in cells) cell];
+}
+
+/// The lines that stand directly in [region]. If it has only a text of its own,
+/// these are the lines of that text, without a place on the page.
+List<ManuscriptLine> _pageLines(XmlElement region, String regionId) {
+  final lines = <ManuscriptLine>[];
+  for (final child in region.childElements) {
+    if (child.localName != 'TextLine') continue;
+    var polygon = const <Point>[], baseline = const <Point>[];
+    final words = <String>[];
+    for (final sub in child.childElements) {
+      switch (sub.localName) {
+        case 'Coords':
+          polygon = _parsePoints(sub.getAttribute('points'));
+        case 'Baseline':
+          baseline = _parsePoints(sub.getAttribute('points'));
+        case 'Word':
+          if (_bestReading(sub) case (final text, _)) words.add(text);
+      }
+    }
+    final (text, confidence) = _bestReading(child) ?? (words.join(' '), null);
+    lines.add(
+      ManuscriptLine(
+        id: child.getAttribute('id') ?? '${regionId}_l${lines.length + 1}',
+        text: text,
+        baseline: baseline,
+        polygon: polygon,
+        box: _boxFromPoints(polygon.isNotEmpty ? polygon : baseline),
+        confidence: confidence,
+      ),
+    );
+  }
+  if (lines.any((l) => l.text.isNotEmpty) || region.descendantElements.any(_isRegion)) return lines;
+  final (text, confidence) = _bestReading(region) ?? ('', null);
+  if (text.isEmpty) return lines;
+  return [
+    for (final (i, line) in text.split(RegExp(r'\s*\n\s*')).indexed)
+      ManuscriptLine(id: '${regionId}_t${i + 1}', text: line, confidence: confidence),
+  ];
+}
+
+/// What [element] itself reads. A file can give several readings, the best one
+/// with the lowest index.
+(String, double?)? _bestReading(XmlElement element) {
+  (String, double?)? best;
+  var bestIndex = 0;
+  for (final e in element.childElements) {
+    if (e.localName != 'TextEquiv') continue;
+    final text = e.childElements.where((c) => c.localName == 'Unicode').firstOrNull;
+    final reading = text?.innerText.trim() ?? '';
+    final index = int.tryParse(e.getAttribute('index') ?? '') ?? 0;
+    if (reading.isEmpty || best != null && index >= bestIndex) continue;
+    final conf = double.tryParse(e.getAttribute('conf') ?? '');
+    best = (reading, conf != null && conf >= 0 && conf <= 1 ? conf : null);
+    bestIndex = index;
+  }
+  return best;
 }
 
 /// Imports an ALTO XML transcription into a diplomatic CrispFolio pack.
@@ -377,7 +445,7 @@ ImportResult importPageXml(
 ///
 /// Main-text lines become passages numbered `<folio>.<line>` on single-column
 /// pages (`12r.1`) and `<folio><col>.<line>` on multi-column pages (`12ra.1`,
-/// `12rb.1`). Marginalia, running titles and glosses are preserved as `note`
+/// `12rb.1`), counted through all regions of a column. Marginalia, running titles and glosses are preserved as `note`
 /// annotations anchored to the nearest main-text line so reading order stays
 /// intact and nothing is dropped silently. Line coordinates are kept as `line`
 /// annotations, and lines below [doubtThreshold] receive `doubt` annotations.
@@ -406,7 +474,8 @@ ImportResult importManuscriptPages(
       marginRegions.clear();
     }
 
-    final multiColumn = _isMultiColumn(mainRegions);
+    final columns = _columnsOf(mainRegions), lineNumbers = <int, int>{};
+    final multiColumn = columns.toSet().length > 1;
     final pageStart = pack.tokenCount;
     final lineAnchors = <({int token, int y})>[];
     var emittedPageMark = false;
@@ -424,16 +493,15 @@ ImportResult importManuscriptPages(
       );
     }
 
-    for (var col = 0; col < mainRegions.length; col++) {
-      final region = mainRegions[col];
+    for (final (i, region) in mainRegions.indexed) {
+      final col = columns[i];
       final colLabel = multiColumn ? _columnLetters(col) : '';
-      var lineNo = 0;
       for (final line in region.lines) {
         if (line.text.isEmpty) {
           result.warn('empty text line left out');
           continue;
         }
-        lineNo++;
+        final lineNo = lineNumbers[col] = (lineNumbers[col] ?? 0) + 1;
         ensurePageMark();
         final ref = '${page.folio}$colLabel.$lineNo';
         final from = pack.tokenCount;
@@ -488,22 +556,79 @@ ImportResult importManuscriptPages(
   return result;
 }
 
-bool _isMultiColumn(List<ManuscriptRegion> regions) {
-  if (regions.length < 2) return false;
-  if (regions.any((r) => RegExp(r'col(?:umn)?\s*#?\d+', caseSensitive: false).hasMatch(r.type))) {
-    return true;
+/// Which column each of [regions] belongs to. A column can have many regions,
+/// such as paragraphs. What goes over several columns belongs to the first.
+List<int> _columnsOf(List<ManuscriptRegion> regions) {
+  final named = RegExp(r'col(?:umn)?\s*#?0*([1-9]\d?)(?!\d)', caseSensitive: false);
+  final columns = [
+    for (final r in regions)
+      if (named.firstMatch(r.type) case final m?) int.parse(m[1]!) - 1 else null,
+  ];
+  // The widest region of each column.
+  final spans = <int, Box>{};
+  void widen(int column, Box box) {
+    if (box.width > (spans[column]?.width ?? -1)) spans[column] = box;
   }
-  // Treat regions as multi-column when at least two have disjoint horizontal spans.
-  final boxes = [for (final r in regions) ?r.box];
-  for (var i = 0; i < boxes.length; i++) {
-    for (var j = i + 1; j < boxes.length; j++) {
-      final a = boxes[i], b = boxes[j];
-      final overlap = math.min(a.x + a.width, b.x + b.width) - math.max(a.x, b.x);
-      final minW = math.min(a.width, b.width);
-      if (minW > 0 && overlap < minW * 0.2) return true;
+
+  for (final (i, r) in regions.indexed) {
+    if ((columns[i], r.box) case (final column?, final box?)) widen(column, box);
+  }
+
+  if (columns.every((c) => c == null)) {
+    final boxes = [
+      for (final (i, r) in regions.indexed)
+        if (r.box case final b?) (i, b),
+    ];
+    bool goesOverSeveral(Box box) {
+      // An initial or a number beside the lines is not a column.
+      final under = [
+        for (final (_, b) in boxes)
+          if (b.width >= box.width * 0.15 && !_beside(box, b)) b,
+      ];
+      if (under.isEmpty) return false;
+      final left = under.reduce((a, b) => b.x + b.width < a.x + a.width ? b : a);
+      final right = under.reduce((a, b) => b.x > a.x ? b : a);
+      return _beside(left, right);
     }
+
+    final widest = [
+      for (final (i, b) in boxes)
+        if (!goesOverSeveral(b)) (i, b),
+    ]..sort((a, b) => a.$2.width != b.$2.width ? b.$2.width - a.$2.width : a.$1 - b.$1);
+    for (final (i, box) in widest) {
+      final column = _nearestColumn(spans, box) ?? spans.length;
+      columns[i] = column;
+      widen(column, box);
+    }
+    // The column that is read first is the first one, also from right to left.
+    final order = {...columns.nonNulls}.toList();
+    for (final (i, column) in columns.indexed) {
+      if (column != null) columns[i] = order.indexOf(column);
+    }
+    return [for (final c in columns) c ?? 0];
   }
-  return false;
+  return [
+    for (final (i, r) in regions.indexed)
+      columns[i] ?? (r.box == null ? null : _nearestColumn(spans, r.box!)) ?? 0,
+  ];
+}
+
+/// Whether [a] and [b] hardly share any of the width of the page.
+bool _beside(Box a, Box b) {
+  final narrower = math.min(a.width, b.width);
+  return narrower > 0 && _shared(a, b) < narrower * 0.2;
+}
+
+int _shared(Box a, Box b) => math.min(a.x + a.width, b.x + b.width) - math.max(a.x, b.x);
+
+/// The column of [spans] that [box] stands in, or null if it stands beside all.
+int? _nearestColumn(Map<int, Box> spans, Box box) {
+  int? best;
+  for (final MapEntry(key: column, value: span) in spans.entries) {
+    if (_beside(span, box)) continue;
+    if (best == null || _shared(span, box) > _shared(spans[best]!, box)) best = column;
+  }
+  return best;
 }
 
 String _columnLetters(int index) {

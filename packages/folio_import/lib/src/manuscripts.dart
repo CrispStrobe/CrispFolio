@@ -150,13 +150,16 @@ ImportResult importManuscriptTranscript(String xml, PackInfo info) {
   return ImportResult(pack);
 }
 
+final _booksByName = {for (final MapEntry(:key, :value) in _books.entries) value: key};
+
+/// The place that `B02K1V1` or `Mark.1.1` names. Münster uses both, depending
+/// on the manuscript.
 String? _bkvRef(String? n) {
   if (n == null) return null;
-  final m = RegExp(r'^B(\d{2})K(\d+)V(\d+)$').firstMatch(n.trim());
+  final m = RegExp(r'^(?:B(\d{2})K|(\w+)\.)(\d+)[V.](\d+)$').firstMatch(n.trim());
   if (m == null) return null;
-  final book = int.parse(m[1]!);
-  if (book < 1 || book > _bkvBooks.length) return null;
-  return '${_bkvBooks[book - 1]}.${int.parse(m[2]!)}.${int.parse(m[3]!)}';
+  final book = m[1] == null ? _booksByName[m[2]] : _bkvBooks.asMap()[int.parse(m[1]!) - 1];
+  return book == null ? null : '$book.${int.parse(m[3]!)}.${int.parse(m[4]!)}';
 }
 
 void _collectAb(XmlElement ab, List<String> words, List<ManuscriptCorrection> corrections) {
@@ -205,24 +208,27 @@ void _collectAb(XmlElement ab, List<String> words, List<ManuscriptCorrection> co
 
 String _rdgText(XmlElement rdg) {
   final parts = <String>[];
-  for (final child in rdg.children) {
-    if (child is XmlElement) {
-      if (child.localName == 'w') {
-        final w = _wordText(child);
-        if (w.isNotEmpty) parts.add(w);
-      } else if (child.localName == 'gap') {
-        parts.add('[…]');
-      } else {
-        final nested = _wordText(child);
-        if (nested.isNotEmpty) parts.add(nested);
+  void collect(XmlElement e) {
+    for (final child in e.children) {
+      if (child is XmlText) {
+        parts.add(child.value);
+      } else if (child is XmlElement) {
+        if (child.localName == 'gap') {
+          parts.add('[…]');
+        } else if (child.localName != 'w' && child.descendantElements.any(_isWord)) {
+          collect(child);
+        } else {
+          parts.add(_wordText(child));
+        }
       }
-    } else if (child is XmlText) {
-      final t = child.value.trim();
-      if (t.isNotEmpty) parts.add(t);
     }
   }
+
+  collect(rdg);
   return parts.join(' ').replaceAll(RegExp(r'\s+'), ' ').trim();
 }
+
+bool _isWord(XmlElement e) => e.localName == 'w';
 
 String _wordText(XmlElement element) {
   final out = StringBuffer();

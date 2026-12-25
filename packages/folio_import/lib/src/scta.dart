@@ -4,6 +4,9 @@ import 'package:xml/xml.dart';
 import 'report.dart';
 import 'tokenise.dart';
 
+/// Stands where a word goes on after the end of a line.
+const _joined = '\u0000';
+
 /// Imports the TEI of a work from the Scholastic Commentaries and Texts
 /// Archive (SCTA). Each paragraph becomes a passage named by the `xml:id` of
 /// its `<p>`, which is the identifier SCTA uses for citations. Headings are
@@ -42,19 +45,21 @@ ImportResult importScta(String source, PackInfo info) {
         out.write(node.value ?? '');
       } else if (node is XmlElement) {
         final name = node.localName;
-        if (const {
-          'note',
-          'app',
-          'figure',
-          'table',
-          'teiHeader',
-          'del',
-          'surplus',
-        }.contains(name)) {
+        if (const {'note', 'figure', 'table', 'teiHeader', 'del', 'surplus'}.contains(name)) {
           return;
         }
-        if (const {'lb', 'pb', 'milestone'}.contains(name)) {
-          out.write(' ');
+        // Where a line or page ends between words, the source has a space, too.
+        if (const {'lb', 'pb', 'cb', 'milestone'}.contains(name)) {
+          if (node.getAttribute('break') == 'no') out.write(_joined);
+          return;
+        }
+        // The text the editors chose, or the first reading if they chose none.
+        if (name == 'app') {
+          final readings = node.childElements;
+          final shown =
+              readings.where((c) => c.localName == 'lem').firstOrNull ??
+              readings.where((c) => c.localName == 'rdg').firstOrNull;
+          if (shown != null) walk(shown);
           return;
         }
         if (name == 'choice') {
@@ -73,7 +78,11 @@ ImportResult importScta(String source, PackInfo info) {
     }
 
     walk(e);
-    return out.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
+    return out
+        .toString()
+        .replaceAll(RegExp('\\s*$_joined\\s*'), '')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
   }
 
   for (final text in texts) {

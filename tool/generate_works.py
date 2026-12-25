@@ -599,6 +599,12 @@ def sefaria():
                   re.sub(r'^The Jerusalem Talmud, ', '', edition), b['json_url'].split('/json/')[1], licence, credit)
 
 
+def digitised_by(source):
+    name = {'archive.org': 'Internet Archive', 'bkv_epub': 'Bibliothek der Kirchenväter',
+            'project_gutenberg': 'Project Gutenberg'}[source['kind']]
+    return f"{name}, {source['page_url']}"
+
+
 def bonaventure():
     data = json.loads(read(HERE + '/tool/hf_clearance.json'))
     for item in data['items']:
@@ -608,10 +614,10 @@ def bonaventure():
         parts = [ed.get('edition') or '', ed.get('translator') or ed.get('editor') or '',
                  ed.get('publisher') or '', ed.get('year') or '']
         edition = ' · '.join(p for p in parts if p)
-        size = item['source'].get('bytes') or 1
+        size = item['mirror_bytes']
         yield row('bonaventure.' + item['id'].removeprefix('bonaventure-'), item['language'], size,
                   item['author'], item['title'], edition, item['mirror_path'],
-                  'LicenseRef-Public-Domain', 'Audited public-domain edition; see tool/hf_clearance.json')
+                  'LicenseRef-Public-Domain', digitised_by(item['source']))
     yield row('bonaventure.sentences-scta', 'la', 19_000_000, 'Bonaventure',
               'Commentaria in quatuor libros Sententiarum',
               'Quaracchi 1882–1889, SCTA transcription', 'scta:bonaventurecommentary',
@@ -627,10 +633,10 @@ def public_domain():
         parts = [ed.get('edition') or '', ed.get('translator') or ed.get('editor') or '',
                  ed.get('publisher') or '', ed.get('year') or '']
         edition = ' · '.join(p for p in parts if p)
-        size = item['source'].get('bytes') or 1
+        size = item['mirror_bytes']
         yield row('public-domain.' + item['id'], item['language'], size,
                   item['author'], item['title'], edition, item['mirror_path'],
-                  'LicenseRef-Public-Domain', 'Audited public-domain edition; see tool/hf_clearance.json')
+                  'LicenseRef-Public-Domain', digitised_by(item['source']))
 
 
 def scta():
@@ -660,6 +666,8 @@ def patrologia_graeca_migne():
         title = f'Patrologia Graeca, vol. {n}' + (f', pars {part}' if part else '')
         id = f'migne-graeca.{n}' + (f'.{part}' if part else '')
         edition = 'J.-P. Migne, Patrologiae cursus completus, Series Graeca (1857–1866)'
+        # The text recognition of the Internet Archive knew no Greek: only the Latin columns are legible.
+        language = 'grc'
         if w['origin'] == 'clement315':
             place = f"gh:{commit}:{w['path']}"
             licence = 'CC-BY-4.0'
@@ -668,7 +676,8 @@ def patrologia_graeca_migne():
             place = f"ia:{w['identifier']}"
             licence = 'LicenseRef-Public-Domain'
             credit = 'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); OCR Internet Archive'
-        yield row(id, 'grc', w['bytes'], 'Patres Ecclesiae Graecae', title, edition, place, licence, credit)
+            language = 'la'
+        yield row(id, language, w['bytes'], 'Patres Ecclesiae Graecae', title, edition, place, licence, credit)
 
 
 def vetera_novis(collection):
@@ -676,11 +685,14 @@ def vetera_novis(collection):
     for w in data['works']:
         if w['collection'] != collection:
             continue
+        credit = w.get('credit') or ''
+        if credit in ('', 'Vetera Novis (veteranovis.org)'):
+            credit = f"Vetera Novis, {w['work_url']}"
         prefix = 'vetera-novis-sa' if collection == 'vetera-novis-sa' else 'vetera-novis'
         yield row(prefix + '.' + w['slug'], w['language'], max(1, w.get('bytes') or 1),
                   w.get('author') or '', w['title'],
                   w.get('original_title') or 'Vetera Novis transcription',
-                  w['file'], w['licence'], w.get('credit') or 'Vetera Novis (veteranovis.org)')
+                  w['file'], w['licence'], credit)
 
 
 def vetera_novis_safe():

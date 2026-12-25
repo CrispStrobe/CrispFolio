@@ -26,7 +26,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    in `public-domain` and `cstr/crispfolio-sources` (noisy Archive.org OCR of the complete
    McGill copy); further Cusanus editions and Baumgarten and Drey need open transcriptions,
    and for Baumgarten and Drey we have found only scans. The `scta` collection now
-   offers 213 works marked download:true by the LombardPress Reader (Summa
+   offers the 210 works with text that the LombardPress Reader marks download:true (Summa
    Halensis held back pending its CC BY-NC-ND 3.0 notice). The `bonaventure`
    and `public-domain` collections use the audited files in
    `cstr/crispfolio-sources`; clearance is in `tool/hf_clearance.json`.
@@ -34,11 +34,17 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    (all 221 volumes, public-domain Internet Archive OCR) and
    `patrologia-graeca-migne` (all 161 volumes, clement315 CC BY 4.0 Greek
    where available and public-domain OCR for the rest). Vetera Novis adds
-   `vetera-novis` (241 complete PD/CC0/CC-BY works, mirrored to HF) and
+   `vetera-novis` (238 complete PD/CC0/CC-BY works, mirrored to HF) and
    `vetera-novis-sa` (80 CC BY-SA works, non-store); permission-only and
    incomplete works remain on the site only. Next: add held-back items once
    their rights are settled, extract BKV’s large Summa versions, and clean OCR
-   texts before prebuilt packs.
+   texts before prebuilt packs. To be decided: whether Vetera Novis texts that follow recent
+   critical editions (Dodds’ Proclus, Gauthier’s Aquinas, the Grottaferrata Lombard, Staats’ Great
+   Letter, d’Alverny’s sermon) may stay. The site calls them CC0 or CC BY, but by our own rule in
+   `tool/hf_clearance.json` (life + 70 years) they would not be cleared.
+   `tool/aggregate_hf.py` and `tool/mirror_vetera_novis.py` still write the folders that
+   `cstr/crispfolio-sources` had before 2026-12-25; adapt them before the next upload, then move
+   the app from the pinned commit to `catalog/variants.jsonl`.
 17. **Word analysis**: Persian, Syriac and Coptic. For Arabic, a model with a free licence.
 18. **LOGION**: ask for the licence of the weights behind greCy's transformers.
 19. **Greek corpora** (sizes checked December 2026):

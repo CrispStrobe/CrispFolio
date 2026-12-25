@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:folio_core/folio_core.dart';
 
@@ -14,6 +15,7 @@ class IiifCanvas {
     this.serviceId = '',
     this.width,
     this.height,
+    this.image,
   });
 
   /// 1-based position in the manifest.
@@ -28,12 +30,83 @@ class IiifCanvas {
   final String serviceId;
   final int? width, height;
 
-  /// Builds an IIIF Image API URL scaled to [maxHeight] pixels when [serviceId]
-  /// is available, otherwise returns [imageUrl].
+  /// The image as the manifest describes it.
+  final IiifImage? image;
+
+  /// Address of the image, at most [maxHeight] pixels high if there is a
+  /// service that can scale it, otherwise [imageUrl].
   Uri imageUriForHeight(int maxHeight) {
     if (serviceId.isEmpty) return Uri.parse(imageUrl);
-    final base = serviceId.replaceFirst(RegExp(r'/+$'), '');
-    return Uri.parse('$base/full/,$maxHeight/0/default.jpg');
+    return Uri.parse((image ?? IiifImage(service: serviceId)).address(maxHeight));
+  }
+}
+
+/// An image of a manifest, and what its service can do.
+class IiifImage {
+  const IiifImage({
+    this.url = '',
+    this.service = '',
+    this.height,
+    this.fixedSizes = false,
+    this.quality = 'default',
+  });
+
+  /// Reads the image [resource] of a canvas that is [canvasHeight] high.
+  factory IiifImage.of(Map<Object?, Object?> resource, int? canvasHeight) {
+    // Some canvases offer several images, such as one in ultraviolet light.
+    final Object? first = switch (resource) {
+      {'default': final Map<Object?, Object?> image} => image,
+      {'type': 'Choice', 'items': [final Map<Object?, Object?> image, ...]} => image,
+      {'type': 'SpecificResource', 'source': final Map<Object?, Object?> image} => image,
+      _ => null,
+    };
+    if (first is Map<Object?, Object?>) return IiifImage.of(first, canvasHeight);
+
+    final url = _stringOf(resource['id'] ?? resource['@id']);
+    final services = resource['service'];
+    final service = services is List ? services.firstOrNull : services;
+    if (service is! Map) return IiifImage(url: url);
+    final about = '${service['profile']} ${service['@context']}';
+    final own = _intOf(resource['height']);
+    return IiifImage(
+      url: url,
+      service: _stringOf(service['id'] ?? service['@id']),
+      // The manifest may show a small copy of the image.
+      height:
+          _intOf(service['height']) ??
+          (_wholeSize.hasMatch(url) ? own : null) ??
+          (canvasHeight == null || own != null && own > canvasHeight ? own : canvasHeight),
+      fixedSizes: about.contains(RegExp(r'level-?0')),
+      quality: about.contains(RegExp(r'image(?:-api)?/1\b')) ? 'native' : 'default',
+    );
+  }
+
+  final String url;
+
+  /// Address of the IIIF Image API service, or empty.
+  final String service;
+
+  /// Height of the image in pixels, if the manifest tells it.
+  final int? height;
+
+  /// Whether the service cannot scale the image as one likes.
+  final bool fixedSizes;
+
+  /// What the service calls the normal look of the image.
+  final String quality;
+
+  static final _wholeSize = RegExp(r'/full/(?:full|max)/0/\w+\.\w+$');
+  static final _finished = RegExp(r'/full/[^/]+/0/(?:default|native)\.(?:jpg|png|tif)$');
+
+  /// Address of the image at [maxHeight] pixels, or as large as it is: many
+  /// services refuse to enlarge.
+  String address(int maxHeight) {
+    final base = service.replaceFirst(RegExp(r'/+$'), '');
+    if (base.isEmpty) return url;
+    if (_finished.hasMatch(base)) return base;
+    final small = height != null && height! <= maxHeight;
+    if (url.isNotEmpty && (fixedSizes || small && _wholeSize.hasMatch(url))) return url;
+    return '$base/full/,${small ? height : maxHeight}/0/$quality.jpg';
   }
 }
 
@@ -126,36 +199,47 @@ IiifManifest parseIiifManifest(String jsonSource, {int maxHeight = 2200}) {
   throw const FormatException('Not an IIIF Presentation v2 or v3 manifest');
 }
 
-/// Selects canvases matching a folio range (`1r-5v`), comma list (`1r,2v,12r`),
-/// or 1-based numeric range (`1-10`). Returns all canvases when [spec] is empty.
+/// Selects canvases by folios and ranges with commas between them, such as
+/// `1r-5v,12r`. A number is the position of a canvas if none has it as its
+/// label. Returns all canvases when [spec] is empty, and throws a
+/// [FormatException] for a part that fits nothing, so that no folio is missing
+/// unnoticed.
 List<IiifCanvas> selectIiifCanvases(IiifManifest manifest, String spec) {
-  final trimmed = spec.trim();
-  if (trimmed.isEmpty) return List.of(manifest.canvases);
+  final all = manifest.canvases;
+  final labels = [for (final c in all) c.label.trim().toLowerCase()];
+  final whole = spec.trim().toLowerCase();
+  if (whole.isEmpty) return List.of(all);
 
-  if (trimmed.contains('-') && !trimmed.contains(',')) {
-    final parts = trimmed.split('-').map((s) => s.trim().toLowerCase()).toList();
-    if (parts.length == 2) {
-      final lo = manifest.canvases.indexWhere((c) => c.label.trim().toLowerCase() == parts[0]);
-      final hi = manifest.canvases.indexWhere((c) => c.label.trim().toLowerCase() == parts[1]);
-      if (lo >= 0 && hi >= lo) return manifest.canvases.sublist(lo, hi + 1);
-
-      final nLo = int.tryParse(parts[0]), nHi = int.tryParse(parts[1]);
-      if (nLo != null && nHi != null && nLo >= 1 && nHi >= nLo) {
-        return [
-          for (final c in manifest.canvases)
-            if (c.index >= nLo && c.index <= nHi) c,
-        ];
-      }
+  Iterable<int> places(String part) {
+    final same = [
+      for (final (i, l) in labels.indexed)
+        if (l == part) i,
+    ];
+    if (same.isNotEmpty) return same;
+    final ends = [for (final end in part.split(RegExp('[-–]'))) end.trim()];
+    if (ends.length > 2) return const [];
+    var from = labels.indexOf(ends.first), to = labels.indexOf(ends.last);
+    if (from < 0 && to < 0) {
+      from = (int.tryParse(ends.first) ?? 0) - 1;
+      to = math.min((int.tryParse(ends.last) ?? 0) - 1, all.length - 1);
     }
+    return [
+      if (from >= 0)
+        for (var i = from; i <= to; i++) i,
+    ];
   }
 
-  final wanted = {
-    for (final part in trimmed.split(','))
-      if (part.trim().isNotEmpty) part.trim().toLowerCase(),
-  };
+  final chosen = <int>{};
+  // A label can have a comma itself.
+  for (final part in labels.contains(whole) ? [whole] : whole.split(',')) {
+    if (part.trim().isEmpty) continue;
+    final found = places(part.trim());
+    if (found.isEmpty) throw FormatException('No folio fits "${part.trim()}"');
+    chosen.addAll(found);
+  }
   return [
-    for (final c in manifest.canvases)
-      if (wanted.contains(c.label.trim().toLowerCase()) || wanted.contains('${c.index}')) c,
+    for (final (i, c) in all.indexed)
+      if (chosen.contains(i)) c,
   ];
 }
 
@@ -165,7 +249,8 @@ List<IiifCanvas> _parseV3Canvases(List<Object?> items, {required int maxHeight})
     final canvas = items[i];
     if (canvas is! Map<String, Object?>) continue;
     final label = _textOf(canvas['label']);
-    var serviceId = '', imageUrl = '';
+    final height = _intOf(canvas['height']);
+    var image = const IiifImage();
     final pages = canvas['items'];
     if (pages is List) {
       outer:
@@ -176,22 +261,21 @@ List<IiifCanvas> _parseV3Canvases(List<Object?> items, {required int maxHeight})
           var body = anno['body'];
           if (body is List && body.isNotEmpty) body = body.first;
           if (body is! Map) continue;
-          serviceId = _serviceId(body['service']);
-          imageUrl = _stringOf(body['id'] ?? body['@id']);
-          if (serviceId.isNotEmpty || imageUrl.isNotEmpty) break outer;
+          image = IiifImage.of(body, height);
+          if (image.address(maxHeight).isNotEmpty) break outer;
         }
       }
     }
-    final resolved = serviceId.isNotEmpty ? _scaledUrl(serviceId, maxHeight) : imageUrl;
     out.add(
       IiifCanvas(
         index: i + 1,
         label: label.isEmpty ? '${i + 1}' : label,
         id: _stringOf(canvas['id'] ?? canvas['@id']),
-        imageUrl: resolved,
-        serviceId: serviceId,
+        imageUrl: image.address(maxHeight),
+        serviceId: image.service,
         width: _intOf(canvas['width']),
-        height: _intOf(canvas['height']),
+        height: height,
+        image: image,
       ),
     );
   }
@@ -204,47 +288,32 @@ List<IiifCanvas> _parseV2Canvases(List<Object?> items, {required int maxHeight})
     final canvas = items[i];
     if (canvas is! Map<String, Object?>) continue;
     final label = _textOf(canvas['label']);
-    var serviceId = '', imageUrl = '';
+    final height = _intOf(canvas['height']);
+    var image = const IiifImage();
     final images = canvas['images'];
     if (images is List) {
       for (final img in images) {
         if (img is! Map) continue;
         final res = img['resource'];
         if (res is! Map) continue;
-        serviceId = _serviceId(res['service']);
-        imageUrl = _stringOf(res['@id'] ?? res['id']);
-        if (serviceId.isNotEmpty || imageUrl.isNotEmpty) break;
+        image = IiifImage.of(res, height);
+        if (image.address(maxHeight).isNotEmpty) break;
       }
     }
-    final resolved = serviceId.isNotEmpty ? _scaledUrl(serviceId, maxHeight) : imageUrl;
     out.add(
       IiifCanvas(
         index: i + 1,
         label: label.isEmpty ? '${i + 1}' : label,
         id: _stringOf(canvas['@id'] ?? canvas['id']),
-        imageUrl: resolved,
-        serviceId: serviceId,
+        imageUrl: image.address(maxHeight),
+        serviceId: image.service,
         width: _intOf(canvas['width']),
-        height: _intOf(canvas['height']),
+        height: height,
+        image: image,
       ),
     );
   }
   return out;
-}
-
-String _serviceId(Object? service) {
-  if (service is Map) return _stringOf(service['id'] ?? service['@id']);
-  if (service is List && service.isNotEmpty && service.first is Map) {
-    final first = service.first as Map;
-    return _stringOf(first['id'] ?? first['@id']);
-  }
-  return '';
-}
-
-String _scaledUrl(String serviceId, int maxHeight) {
-  final base = serviceId.replaceFirst(RegExp(r'/+$'), '');
-  if (RegExp(r'/full/[^/]+/0/default\.(jpg|png|tif)$').hasMatch(base)) return base;
-  return '$base/full/,$maxHeight/0/default.jpg';
 }
 
 Map<String, String> _parseMetadata(Object? raw) {
@@ -284,6 +353,7 @@ String _textOf(Object? value) {
       final s = _textOf(v);
       if (s.isNotEmpty) return s;
     }
+    return '';
   }
   return '$value'.trim();
 }

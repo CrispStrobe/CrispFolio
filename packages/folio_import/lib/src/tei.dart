@@ -49,11 +49,17 @@ class _Entities extends XmlDefaultEntityMapping {
 /// With [cited], the smallest numbered parts of the text are the passages, as in
 /// editions with CTS addresses: chapter 1.2 is `1.2`, however many paragraphs
 /// it has.
+///
+/// With [headed], as in the files of Vetera Novis, the `n` of a division only
+/// counts what is beside it, so that question 2 of the Summa is `20`. The
+/// divisions are then numbered as their headings say, see [_numberByHeading],
+/// and a text that has marks for sections or verses is divided at them.
 ImportResult importTei(
   String source,
   PackInfo info, {
   Map<String, String> entities = const {},
   bool cited = false,
+  bool headed = false,
 }) {
   final result = ImportResult(PackBuilder(info));
   final XmlDocument document;
@@ -69,9 +75,142 @@ ImportResult importTei(
   ];
   if (outer.isEmpty) throw const FormatException('No <text> element: not a TEI document');
   for (final text in outer) {
-    _TeiWalker(result, outer.length > 1 ? text.getAttribute('n') : null, cited: cited).run(text);
+    if (headed) [text, ...text.descendantElements].forEach(_numberByHeading);
+    _TeiWalker(
+      result,
+      outer.length > 1 ? text.getAttribute('n') : null,
+      cited: cited,
+      marked: headed,
+    ).run(text);
   }
   return result;
+}
+
+/// "Caput XII: De fide", "Subsection 2.1", "Fr. 3" or only "IV."
+final _headingNumber = RegExp(r'^(?:\S+ ){0,2}([IVXLCDM]+|\d+(?:\.\d+)*)(?=[\s.:,]|$)');
+
+/// "Liber primus", "Lectio secunda. De modo"
+final _headingOrdinal = RegExp(r'^\S+ (\p{L}+?)(?:us|a|um)(?=[\s.:,]|$)', unicode: true);
+const _ordinals = {
+  'prim': 1,
+  'secund': 2,
+  'terti': 3,
+  'quart': 4,
+  'quint': 5,
+  'sext': 6,
+  'septim': 7,
+  'octav': 8,
+  'non': 9,
+  'decim': 10,
+  'undecim': 11,
+  'duodecim': 12,
+};
+
+/// The number in a heading: `12`, `2.1`, or none.
+String? _numberIn(XmlElement? heading) {
+  final text = heading?.innerText.replaceAll(RegExp(r'\s+'), ' ').trim() ?? '';
+  return _headingNumber.firstMatch(text)?[1] ??
+      _ordinals[_headingOrdinal.firstMatch(text)?[1]?.toLowerCase()]?.toString();
+}
+
+/// Gives the divisions in [parent] the numbers that their headings have.
+///
+/// The kind that most of them are gets the number alone: `3` for "Caput III"
+/// between a `prologus` and an `epilogus`. If there are about as many of
+/// another kind, both are named: `meter1`, `prose1`. If the chapters begin
+/// anew with each book beside them, they get its number as well: `2.1`.
+/// Without such numbers, or if they do not tell the divisions apart, they are
+/// counted from one where the source counts from zero or gives several the same
+/// number.
+void _numberByHeading(XmlElement parent) {
+  final parts = [
+    for (final e in parent.childElements)
+      if (e.localName == 'div' && e.getAttribute('n') != null) e,
+  ];
+  if (parts.isEmpty) return;
+  final types = [for (final e in parts) e.getAttribute('type') ?? 'div'];
+  final written = [
+    for (final e in parts)
+      _numberIn(e.childElements.where((c) => c.localName == 'head').firstOrNull),
+  ];
+
+  /// The numbers of a kind, for its places in [parts], if all its parts have one.
+  Map<int, String>? numbers(String type) {
+    final all = {
+      for (var i = 0; i < parts.length; i++)
+        if (types[i] == type) i: written[i],
+    };
+    if (all.values.any((n) => n == null)) return null;
+    final last = {
+      for (final MapEntry(:key, :value) in all.entries)
+        key: '${romanNumber(value!) ?? value.split('.').last}',
+    };
+    return last.values.toSet().length < last.length &&
+            all.values.toSet().length == all.length &&
+            all.values.every((n) => n!.contains('.'))
+        ? {for (final MapEntry(:key, :value) in all.entries) key: value!}
+        : last;
+  }
+
+  final kinds = {for (final t in types) t: ?numbers(t)};
+  final order = kinds.keys.toList()..sort((a, b) => kinds[b]!.length.compareTo(kinds[a]!.length));
+  final names = <int, String>{};
+  if (order.isNotEmpty) {
+    final most = kinds[order.first]!;
+    bool distinct(Iterable<String> all) => all.toSet().length == all.length;
+    if (distinct(most.values)) {
+      if (order.length < 2 || most.length >= 2 * kinds[order[1]]!.length) names.addAll(most);
+    } else {
+      for (final above in order.skip(1).map((k) => kinds[k]!)) {
+        if (!distinct(above.values) || above.keys.first > most.keys.first) continue;
+        final inside = {
+          for (final MapEntry(:key, :value) in most.entries)
+            key: '${above[above.keys.lastWhere((k) => k < key)]}.$value',
+        };
+        if (!distinct(inside.values)) continue;
+        names
+          ..addAll(above)
+          ..addAll(inside);
+        break;
+      }
+      if (names.isEmpty) return _countFromOne(parts);
+    }
+  } else {
+    return _countFromOne(parts);
+  }
+  final used = names.values.toSet();
+  for (var i = 0; i < parts.length; i++) {
+    var name = names[i];
+    if (name == null) {
+      final named = '${types[i]}${kinds[types[i]]?[i] ?? ''}'.replaceAll(RegExp(r'\s+'), '_');
+      name = named;
+      for (var n = 2; !used.add(name!); n++) {
+        name = '$named-$n';
+      }
+    }
+    parts[i].setAttribute('n', name);
+  }
+}
+
+void _countFromOne(List<XmlElement> parts) {
+  final given = [for (final e in parts) e.getAttribute('n')!];
+  if (given.first != '0' && given.toSet().length == given.length) return;
+  for (var i = 0; i < parts.length; i++) {
+    parts[i].setAttribute('n', '${i + 1}');
+  }
+}
+
+/// The value of a Roman number in capitals.
+int? romanNumber(String s) {
+  const values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000};
+  var sum = 0, last = 0;
+  for (final c in s.split('').reversed) {
+    final v = values[c];
+    if (v == null) return null;
+    sum += v < last ? -v : v;
+    if (v > last) last = v;
+  }
+  return sum == 0 ? null : sum;
 }
 
 XmlDocument _parse(String source, ImportResult result, [Map<String, String> entities = const {}]) {
@@ -156,8 +295,13 @@ const _divisions = {
 const _skipped = {'teiHeader', 'fw', 'figure', 'facsimile', 'standOff', 'index'};
 
 class _TeiWalker {
-  _TeiWalker(this._result, String? root, {this.cited = false, this.lines = false})
-    : _path = [?root];
+  _TeiWalker(
+    this._result,
+    String? root, {
+    this.cited = false,
+    this.lines = false,
+    this.marked = false,
+  }) : _path = [?root];
 
   /// The tables of contents so far, for each place that has some.
   final _lists = <String, int>{};
@@ -167,6 +311,10 @@ class _TeiWalker {
 
   /// Whether to keep the numbers of lines.
   final bool lines;
+
+  /// Whether marks for sections and verses, such as `17a` or `1:2`, begin
+  /// passages of their own.
+  final bool marked;
 
   final ImportResult _result;
   final List<String> _path;
@@ -246,6 +394,10 @@ class _TeiWalker {
         _break(e);
       case 'lb' || 'cb' || 'gb' || 'milestone':
         if (name == 'milestone') {
+          if (marked && n != null && _part != null && _dividing(e)) {
+            _flush();
+            _part = n.replaceAll(':', '.');
+          }
           _mark('milestone', _text.length, {'unit': e.getAttribute('unit') ?? '', 'n': n ?? ''});
         }
         if (lines && name == 'lb' && n != null) {
@@ -283,6 +435,17 @@ class _TeiWalker {
     }
   }
 
+  /// Whether a mark can end a passage. Inside a note or an addition it cannot.
+  static bool _dividing(XmlElement mark) =>
+      const {'section', 'verse'}.contains(mark.getAttribute('unit')) &&
+      mark.ancestorElements
+          .takeWhile((a) => !_divisions.contains(a.localName))
+          .every(
+            (a) =>
+                _units.contains(a.localName) ||
+                const {'quote', 'said', 'q', 'lg'}.contains(a.localName),
+          );
+
   static bool _insideUnit(XmlElement e) =>
       e.ancestorElements.any((a) => _units.contains(a.localName));
 
@@ -304,13 +467,20 @@ class _TeiWalker {
     if (numbered) {
       _path.add(n?.replaceAll(RegExp(r'\s+'), '_') ?? '${_next('div')}');
     }
-    final part = cited && named && _part == null && !_hasParts(e);
+    final part = cited && named && _part == null && !_hasParts(e) && !(marked && _tooLong(e));
     if (part) _part = _path.join('.');
     _children(e);
     _flush();
     if (part) _part = null;
     if (numbered) _path.removeLast();
   }
+
+  /// Whether [e] is a chapter of some fifty printed pages, as scholastics write
+  /// them. Its paragraphs are passages then: `2.3.p14`.
+  static bool _tooLong(XmlElement e) =>
+      e.descendantElements.where((d) => d.localName == 'p').length > 1 &&
+      !e.descendantElements.any((d) => d.localName == 'milestone' && _dividing(d)) &&
+      e.innerText.length > 40000;
 
   /// Whether something in [e] has a number of its own.
   static bool _hasParts(XmlElement e) => e.descendantElements.any(
