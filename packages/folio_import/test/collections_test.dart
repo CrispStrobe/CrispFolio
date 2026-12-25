@@ -221,4 +221,15 @@ void main() {
       'LicenseRef-Public-Domain',
     );
   });
+  test('Vetera Novis collections mirror the licensed work sets', () async {
+    final safe = await worksOf(named('vetera-novis'));
+    expect(safe, hasLength(241));
+    expect(safe.any((w) => w.id == 'vetera-novis.abdias'), isTrue);
+    expect(named('vetera-novis').entry(safe.first).info().licence.storeSafe, isTrue);
+    final sa = await worksOf(named('vetera-novis-sa'));
+    expect(sa, hasLength(80));
+    expect(sa.any((w) => w.id == 'vetera-novis-sa.plato-apology'), isTrue);
+    expect(named('vetera-novis-sa').entry(sa.first).info().licence.id, 'CC-BY-SA-4.0');
+    expect(named('vetera-novis-sa').entry(sa.first).info().licence.storeSafe, isFalse);
+  });
 }

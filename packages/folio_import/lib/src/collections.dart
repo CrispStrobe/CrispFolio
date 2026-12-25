@@ -174,6 +174,14 @@ const _perseus =
 const _opened = 'Open Greek and Latin Project, University of Leipzig, CC BY-SA 4.0';
 const _papyri = 'papyri/idp.data/1697e2b850fbe1d5abf9a27efc38c1ef70d31348';
 
+Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async => importTei(
+  await fetch(
+    Uri.parse('https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/main/${work.place}'),
+  ),
+  info,
+  cited: true,
+);
+
 Future<ImportResult> _migneVolume(PackInfo info, Work work, Loader fetch) async {
   final place = work.place;
   if (place.startsWith('gh:')) {
@@ -629,6 +637,44 @@ final List<Collection> collections = [
       ),
       info,
     ),
+  ),
+  Collection(
+    id: 'vetera-novis',
+    title: 'Vetera Novis: scholastic texts',
+    about:
+        'Complete works from Vetera Novis (veteranovis.org) with public-domain, CC0 or CC BY 4.0 '
+        'sources: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, '
+        'Bonaventure and more',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Vetera Novis (veteranovis.org); transcriptions under CC BY 4.0, CC0 or public-domain '
+        'terms; full source attribution in each work credit and TEI header',
+    source: 'https://veteranovis.org',
+    notes: const [
+      'Mirrored TEI exports in the original language; translations remain on veteranovis.org.',
+      'Only complete works whose source and transcription components are public domain, CC0 or '
+          'CC BY 4.0 are included.',
+      'Each work carries its own licence and attribution from its TEI header.',
+    ],
+    build: _veteraNovis,
+  ),
+  Collection(
+    id: 'vetera-novis-sa',
+    title: 'Vetera Novis: share-alike works',
+    about:
+        'CC BY-SA 4.0 works from Vetera Novis, mostly Greek philosophical texts; downloadable '
+        'only and omitted from store builds',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Vetera Novis (veteranovis.org), CC BY-SA 4.0; full source attribution in each work '
+        'credit and TEI header',
+    source: 'https://veteranovis.org',
+    notes: const [
+      'These works include CC BY-SA 4.0 source or transcription components and are omitted from '
+          'store builds.',
+      'Mirrored TEI exports in the original language; translations remain on veteranovis.org.',
+    ],
+    build: _veteraNovis,
   ),
   Collection(
     id: 'scta',
