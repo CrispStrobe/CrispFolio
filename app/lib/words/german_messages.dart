@@ -118,6 +118,8 @@ const germanMessages = {
   'a number is missing': 'eine Zahl fehlt',
   'it is in the wrong script': 'sie steht in der falschen Schrift',
   'a word of the glossary is missing': 'ein Wort des Glossars fehlt',
+  'the original has been changed since': 'das Original wurde seitdem geändert',
+  'nothing came back, so this is the original': 'es kam nichts zurück, daher steht hier das Original',
   'it seems to mean something else': 'sie scheint etwas anderes zu bedeuten',
   'low recognition confidence': 'geringe Erkennungssicherheit',
 

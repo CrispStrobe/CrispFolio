@@ -653,6 +653,10 @@ Future<ExpansionSummary> expandManuscript(
         builder.annotations.add(
           Annotation('doubt', tokStart, tokEnd, {
             'why': doubts.join(' '),
+            if (doubts.contains('outdated'))
+              'reason': 'the original has been changed since'
+            else if (doubts.contains('empty'))
+              'reason': 'nothing came back, so this is the original',
             'text': 'Check ${part.mode.name} against diplomatic "$sourceId": ${doubts.join(', ')}',
           }),
         );

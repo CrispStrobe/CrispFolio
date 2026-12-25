@@ -198,6 +198,7 @@ void main() {
     final doubt = pack.annotations.singleWhere((a) => a.type == 'doubt');
     expect(pack.refs[pack.passageOf(doubt.start)], '2r.1');
     expect(doubt.data['why'], 'outdated');
+    expect(doubt.data['reason'], 'the original has been changed since');
   });
 
   test('another model redoes doubtful passages only', () async {

@@ -221,6 +221,16 @@ iusticia\$\tiustitia\tti before vowel
     });
   });
 
+  test('spelling rules find letters with marks however they are written', () {
+    for (final (rule, word) in [('coē', 'coe\u0304lum'), ('coe\u0304', 'coēlum')]) {
+      final spelling = SpellingRule(form: rule, edition: 'caē');
+      expect(spelling.matches(word), isTrue);
+      expect(spelling.apply(word), 'caēlum');
+    }
+    // A letter without the mark is another one.
+    expect(SpellingRule(form: 'coe', edition: 'cae').matches('coe\u0304lum'), isFalse);
+  });
+
   group('spellingCandidates', () {
     test('groups intra-text spelling variants using historical spellingKey', () {
       final pack = _pack('var', 'la', [

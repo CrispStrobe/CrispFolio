@@ -138,7 +138,7 @@ List<AbbreviationRule> parseAbbreviationTable(String tsv) {
 class SpellingRule {
   SpellingRule({required this.form, required this.edition, this.reason = ''})
     : isWholeWord = form.endsWith(r'$'),
-      stem = form.endsWith(r'$') ? form.substring(0, form.length - 1) : form {
+      stem = compose(form.endsWith(r'$') ? form.substring(0, form.length - 1) : form) {
     if (stem.isEmpty) {
       throw const FormatException('Spelling rule form must not be empty');
     }
@@ -155,7 +155,9 @@ class SpellingRule {
 
   String get label => reason.isNotEmpty ? 'spelling: $reason' : 'spelling: $form→$edition';
 
+  /// A letter with a mark is the same whether it is one character or two.
   bool matches(String word) {
+    word = compose(word);
     if (isCaseSensitive) {
       return isWholeWord ? word == stem : word.startsWith(stem);
     }
@@ -166,6 +168,7 @@ class SpellingRule {
 
   String apply(String word) {
     if (isKeep) return word;
+    word = compose(word);
     final prefix = word.substring(0, stem.length);
     final rest = word.substring(stem.length);
     final replacement = isCaseSensitive ? edition : _matchCase(prefix, edition);
