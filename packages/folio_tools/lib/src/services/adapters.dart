@@ -111,7 +111,7 @@ extension _ServiceAdapters on TranslationService {
         'model': model,
         'messages': [
           {'role': 'system', 'content': guide.system(pack.info, target, texts)},
-          {'role': 'user', 'content': guide.request(pack, passage, texts)},
+          {'role': 'user', 'content': guide.request(pack, passage, texts, target: target)},
         ],
       },
     );
@@ -143,7 +143,7 @@ extension _ServiceAdapters on TranslationService {
         'max_tokens': 16000,
         'system': guide.system(pack.info, target, texts),
         'messages': [
-          {'role': 'user', 'content': guide.request(pack, passage, texts)},
+          {'role': 'user', 'content': guide.request(pack, passage, texts, target: target)},
         ],
       },
     );

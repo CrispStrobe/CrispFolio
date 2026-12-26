@@ -60,7 +60,7 @@ final CatalogueEntry _masnavi1 = CatalogueEntry(
 );
 
 final CatalogueEntry _munqidh = CatalogueEntry(
-  1,
+  1.22,
   () => PackInfo(
     id: 'munqidh',
     title: 'al-Munqidh min al-ḍalāl',
@@ -80,6 +80,8 @@ final CatalogueEntry _munqidh = CatalogueEntry(
     ),
     info,
   ),
+  alsoMade: true,
+  madeAt: CatalogueEntry.arabicPacks,
 );
 
 final CatalogueEntry _edh = CatalogueEntry(

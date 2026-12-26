@@ -99,6 +99,14 @@ class _ReaderPageState extends State<ReaderPage> {
   late Future<Pack> _pack;
 
   @override
+  void didUpdateWidget(ReaderPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.id != oldWidget.id) {
+      _pack = ShelfScope.of(context).open(widget.id);
+    }
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     // The shelf holds another pack once something was added to the text.

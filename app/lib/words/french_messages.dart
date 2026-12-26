@@ -2,6 +2,14 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'No Lane headwords': 'Aucune entrée trouvée dans Lane',
+  'No OpenITI root articles': 'Aucun article de racine trouvé dans OpenITI',
+  'Empty Arabic ChainBank': 'La base Arabic ChainBank est vide',
+  'Unknown Arabic ChainBank columns': 'Colonnes inconnues dans Arabic ChainBank',
+  'No Arabic WordNet lemmas': 'Aucun lemme dans le WordNet arabe',
+  'No Arabic verb patterns': 'Aucun schème verbal arabe trouvé',
+  'The Arabic readings could not be downloaded': 'Impossible de télécharger les lectures arabes',
+  'The readings belong to a different edition': 'Les lectures correspondent à une autre édition',
   'Unexpected OCR layout for Albert (1651)': 'Structure OCR inattendue chez Albert (1651)',
   'Medieval historical prints': 'Imprimés historiques de textes médiévaux',
   'OCR of early editions, sermons and Sentences commentaries':

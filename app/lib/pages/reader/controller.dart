@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue;
+import 'package:folio_tools/folio_tools.dart' show TextTranslation, machineId;
 
 import '../../data/reading_view.dart';
 import '../../data/shelf.dart';
@@ -393,11 +394,25 @@ class ReaderController extends ChangeNotifier {
     final incompatible = <PackInfo>[];
     for (final id in ids) {
       if (id == info.id) continue;
-      if (!shelf.has(id)) {
-        missing.add(id);
-        continue;
+      final Pack other;
+      if (shelf.has(id)) {
+        other = await shelf.open(id);
+      } else {
+        // A shared reader link may refer to a machine translation that was
+        // made on another device. Only use aligned material from this edition.
+        final language = _pack.annotations
+            .where((a) => a.type == 'machineTranslation')
+            .map((a) => a.data['language'])
+            .whereType<String>()
+            .where((code) => machineId(info.id, code) == id)
+            .firstOrNull;
+        final supplied = language == null ? null : TextTranslation(_pack, language);
+        if (supplied == null || supplied.done.isEmpty) {
+          missing.add(id);
+          continue;
+        }
+        other = Pack.open(supplied.build(id));
       }
-      final other = await shelf.open(id);
       if (other.info.references == 'commentary' && info.references == 'bible') {
         commentaries.add(other.info);
       } else if (dividedAlike(_pack, other)) {

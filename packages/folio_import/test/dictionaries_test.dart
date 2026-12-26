@@ -15,6 +15,73 @@ PackInfo _info(String language, [String references = 'lexicon']) => PackInfo(
 );
 
 void main() {
+  test('Arabic lexical imports retain root, sense and verb-pattern evidence', () {
+    final chain = importArabicChainBank(
+      'PAR_LEMMA_AR,PAR_POS,ROOT,LEMMA_Ar,POS,GLOSS\n'
+      'ن.ب.و,root,n.b.w,نُبُوَّة,noun,prophethood\n'
+      'ن.ب.أ,root,n.b.>,نُبُوءَة,noun,"prophecy, prediction"\n',
+      _info('ar'),
+    );
+    final chainPack = Pack.open(chain.pack.build());
+    final first = chainPack.text(chainPack.start(0), chainPack.end(0));
+    final second = chainPack.text(chainPack.start(1), chainPack.end(1));
+    expect(first, contains('Root: ن ب و'));
+    expect(second, contains('Root: ن ب أ'));
+    expect(second, contains('prophecy, prediction'));
+    expect(chainPack.layer('root')?.value(chainPack.start(0)), 'نبو');
+    expect(chainPack.layer('root')?.value(chainPack.start(1)), 'نبأ');
+
+    final wordnet = importArabicWordNet(
+      '00000000-n\tarb:lemma\tنَبَأ\n00000000-n\tarb:lemma\tخَبَر\n',
+      _info('ar'),
+    );
+    final synonymPack = Pack.open(wordnet.pack.build());
+    expect(synonymPack.text(0, synonymPack.end(0)), contains('Synonyms: خَبَر'));
+    expect(synonymPack.layer('synonyms')?.value(0), 'خَبَر');
+
+    final verbs = importArabicVerbTables([
+      '[{"الجذر":"كتب","فعَل يفعُل":"م","الحرف الأول للجذر":"ك"}]',
+    ], _info('ar'));
+    final verbPack = Pack.open(verbs.pack.build());
+    expect(verbPack.text(0, verbPack.end(0)), contains('فعَل يفعُل · transitive'));
+  });
+
+  test('Lane preserves vocalized headwords, root headings, and sense divisions', () async {
+    final result = await importLane(
+      Stream.fromIterable([
+        '<TEI.2><div2 type="root"><head><foreign lang="ar">نبأ</foreign></head>'
+            '<entryFree><form><orth lang="ar">نُبُوْءَةٌ</orth></form>'
+            'He said <hi rend="ital">prophecy</hi>.'
+            '<milestone unit="sense" n="2"/>For another use see <foreign lang="ar">نَبَأٌ</foreign>.'
+            '</entryFree></div2></TEI.2>',
+      ]),
+      _info('ar'),
+    );
+    final pack = Pack.open(result.pack.build());
+    expect(pack.passageCount, 1);
+    expect(pack.layer('lemma')?.value(0), 'نُبُوْءَةٌ');
+    expect(pack.layer('root')?.value(0), 'نبأ');
+    expect(pack.text(1, pack.end(0)), 'He said prophecy.\nFor another use see نَبَأٌ.');
+  });
+
+  test('Lisān al-ʿArab records only marked roots and cleans OpenITI layout', () {
+    final result = importLisanOpenIti([
+      '######OpenITI#',
+      '# المقدمة',
+      '### || فصل الهمزة',
+      '### \$ نبأ: النبأ: الخبر',
+      '~~والجمع ms00189 أنباء. PageV01P023',
+      '# والنبيء: المخبر',
+      '### || فصل الباء',
+      '### \$ كتب: كتب الكتاب',
+    ], _info('ar'));
+    final pack = Pack.open(result.pack.build());
+    expect([pack.refs[0], pack.refs[1]], ['نبأ', 'كتب']);
+    expect(pack.layer('root')?.value(pack.start(0)), 'نبأ');
+    expect(pack.text(1, pack.end(0)), 'النبأ: الخبر والجمع أنباء.\nوالنبيء: المخبر');
+    expect(pack.text(pack.start(1) + 1, pack.end(1)), 'كتب الكتاب');
+  });
+
   test('people and places are listed at each verse that names them', () {
     String record(
       String id,

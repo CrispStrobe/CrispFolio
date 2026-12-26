@@ -10,6 +10,29 @@ import 'support.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test('shared machine link opens the supplied translation for its own language', () async {
+    final text = PackBuilder(info('book', 'ar', 'plain'))
+      ..passage('1.1')
+      ..token('النبوة', after: '.');
+    text.annotations.add(
+      Annotation('machineTranslation', 0, 1, {
+        'language': 'en',
+        'text': 'Prophethood.',
+        'links': '["1"]',
+      }),
+    );
+    final shelf = await shelfWith([ImportResult(text)]);
+    final controller = ReaderController(pack: await shelf.open('book'), shelf: shelf);
+    addTearDown(controller.dispose);
+    final result = await controller.compareWith([
+      'book-en-machine',
+      'book-fr-machine',
+    ], roomy: true);
+    expect(result.missing, ['book-fr-machine']);
+    expect(controller.beside!.passageText(0), 'Prophethood.');
+    expect(controller.beside!.layer(linkLayer('book'))!.value(0), '1');
+  });
+
   test('ReaderController resolves initial ref, jump history, and place persistence', () async {
     final shelf = await shelfWith([greek()]);
     final pack = await shelf.open('gnt');
