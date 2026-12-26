@@ -235,6 +235,8 @@ class HistoricalOcrBook {
   final String id, title, language, source, licence, author;
   final List<HistoricalOcrRecord> pages;
 
+  String get readingText => historicalReading(pages.map((p) => p.result.page));
+
   Map<String, Object?> manifest() => {
     'schema_version': 1,
     'id': id,

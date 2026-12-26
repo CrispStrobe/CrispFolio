@@ -33,6 +33,35 @@ Map<String, Object?> capture({String number = '100', String line = 'Die ſchöne
 };
 
 void main() {
+  test('continuous reading respects gaps, notes, elisions and punctuation', () {
+    HistoricalOcrPage page(String n, List<String> lines, [String type = 'paragraph']) =>
+        HistoricalOcrPage(
+          printedPage: n,
+          blocks: [HistoricalOcrBlock(type: type, lines: lines)],
+        );
+    final first = page('1', ['Vor-', 'und Nachteil. -', 'Particular=', 'Concilien. Ge⸗']);
+    final second = page('2', ['ſchichte']);
+    expect(
+      historicalReading([first, second]),
+      'Vor- und Nachteil. - Particular-Concilien. Geschichte',
+    );
+    expect(
+      historicalReading([
+        first,
+        page('3', ['ſchichte']),
+      ]),
+      endsWith('Ge⸗\n\nschichte'),
+    );
+    expect(
+      historicalReading([
+        first,
+        page('2', ['text'], 'footnote'),
+      ]),
+      endsWith('Ge⸗\n\ntext'),
+    );
+    expect(first.diplomaticText, endsWith('Concilien. Ge⸗'));
+  });
+
   test('a signature captured as both marker and sole line is printed once', () {
     const block = HistoricalOcrBlock(type: 'other', lines: ['13*'], marker: '13*');
     expect(block.fullLines, ['13*']);
@@ -136,6 +165,10 @@ void main() {
         client: MockClient((_) => fail('Offline replay sent a request')),
       );
       expect(exit, 0);
+      expect(
+        await File('$dest/reading/drey-50.txt').readAsString(),
+        'Die schöne Geschichte & "Welt".\n\n* Eine Note.',
+      );
       final xml = XmlDocument.parse(await File('$dest/tei/drey-50.tei.xml').readAsString());
       expect(xml.findAllElements('pb'), hasLength(2));
       expect(
