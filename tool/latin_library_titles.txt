@@ -1,0 +1,267 @@
+# Author and title of texts of The Latin Library whose files begin with the name of
+# their author alone, with an English heading, or with none, so that generate_works.py
+# cannot read them there. Each was looked at. `id | author | title`; no author means
+# that none is known. The rest of the texts are named by their first line.
+
+# Classical and late antique
+12tables | | Leges Duodecim Tabularum
+appvergcomp | Appendix Vergiliana | Appendix Vergiliana
+appverg-aetna | Appendix Vergiliana | Aetna
+asconius | Asconius Pedianus | In Ciceronis orationes commentarii
+augustine-catechizandis | Augustine | De Catechizandis Rudibus
+augustine-epistula | Augustine | Epistula ad Firmum
+augustine-iulianus | Augustine | Contra Iulianum opus imperfectum
+augustine-serm | Augustine | Sermo contra Manichaeos
+ave-phoen | Lactantius | De ave phoenice
+avienus-periegesis | Avienus | Descriptio orbis terrarum
+balbus | Balbus | Expositio et ratio omnium formarum
+caeciliusbalbus | Pseudo-Caecilius Balbus | Sententiae
+caesar-alex | Pseudo-Caesar | De Bello Alexandrino
+caesar-bellafr | Pseudo-Caesar | De Bello Africo
+caesar-hisp | Pseudo-Caesar | De Bello Hispaniensi
+caesar-bc | Caesar | De bello civili
+caesar-gall | Caesar | De bello Gallico
+calpurniussiculus | Calpurnius Siculus | Bucolica
+catullus | Catullus | Carmina
+cinna | Helvius Cinna | Fragmenta
+claud-inscr | Claudius Caesar | Oratio de iure honorum Gallis dando
+claudian-claudian-cons6 | Claudian | Panegyricus de Sexto Consulatu Honorii Augusti
+commodianus-commodianus3 | Commodianus | De saeculi istius fine
+dares | Dares Phrygius | De excidio Troiae historia
+egeria | Egeria | Itinerarium
+enn | Ennius | Fragmenta
+eutropius-eutropius | Eutropius | Breviarium historiae romanae
+gellius-gellius | Gellius | Noctes Atticae
+gellius-gelliuscapitula | Gellius | Noctes Atticae, Capitula
+gellius-gelliuspraef | Gellius | Noctes Atticae, Praefatio
+iordanes1 | Iordanes | De origine actibusque Getarum
+jerome-epistulae | Jerome | Epistulae I-X
+junillus | Junillus | Instituta regularia divinae legis
+justin-praefatio | Justin | Epitome of Pompeius Trogus, Praefatio
+justin-prologi | Justin | Epitome of Pompeius Trogus, Prologi
+livy-liv | Livy | Ab urbe condita
+lucan-lucan | Lucan | Pharsalia
+manilius1 | Manilius | Astronomica, Liber I
+manilius2 | Manilius | Astronomica, Liber II
+manilius3 | Manilius | Astronomica, Liber III
+manilius4 | Manilius | Astronomica, Liber IV
+manilius5 | Manilius | Astronomica, Liber V
+marcellinus | Marcellinus Comes | Chronicum
+martial-mart | Martial | Epigrammata
+macarius | Macarius of Alexandria | Regula ad monachos
+naevius | Naevius | Fragmenta
+nemesianus | Nemesianus | Eclogae
+novatian | Novatianus | De Trinitate
+obsequens | Julius Obsequens | Liber prodigiorum
+orosius-orosius | Orosius | Historiae Adversum Paganos
+ovid-ovid-tristia | Ovid | Tristia
+persius | Persius | Saturae
+petroniusfrag | Petronius | Fragments
+phaedr | Phaedrus | Fabulae
+phaedrapp | Phaedrus | Fabulae, Appendix
+pliny-ep | Pliny the Younger | Epistulae
+pliny-nh2 | Pliny the Elder | Natural History, Book II
+pomponius | Pomponius Mela | De chorographia
+propertius1 | Propertius | Elegiae, Liber I
+prop2 | Propertius | Elegiae, Liber II
+prop3 | Propertius | Elegiae, Liber III
+prop4 | Propertius | Elegiae, Liber IV
+prudentius-prud | Prudentius | Liber Peristephanon
+sall-frag | Sallust | Historiae
+seneca-contr | Seneca the Elder | Controversiae
+silius-silius | Silius Italicus | Punica
+sidonius | Sidonius | Epistulae
+solinus | Solinus | Collectanea rerum memorabilium
+solinus1a | Solinus | Collectanea rerum memorabilium, Pars I
+solinus2a | Solinus | Collectanea rerum memorabilium, Pars II
+solinus3a | Solinus | Collectanea rerum memorabilium, Pars III
+solinus4a | Solinus | Collectanea rerum memorabilium, Pars IV
+sulpicia | Sulpicia | Elegiae
+syrus | Publilius Syrus | Sententiae
+tertullian-tertullian-idololatria | Tertullian | De idololatria
+tertullian-tertullian-oratione | Tertullian | De Oratione
+tertullian-tertullian-propheta | Tertullian | Carmen de Iona propheta
+tertullian-tertullian-pudicitia | Tertullian | De Pudicitia
+tibullus | Tibullus | Elegiae
+valeriusflaccus | Valerius Flaccus | Argonautica
+valmax | Valerius Maximus | Facta et Dicta Memorabilia
+vegetius | Vegetius | Epitoma rei militaris
+vell | Velleius Paterculus | Historia Romana
+vergil-aen | Vergil | Aeneis
+vergil-ec | Vergil | Eclogae
+vergil-geo | Vergil | Georgica
+victor-caes | Aurelius Victor | De Caesaribus
+victor-caes2 | Pseudo-Aurelius Victor | Epitome de Caesaribus
+victor-ill | Pseudo-Aurelius Victor | De viris illustribus
+victor-origio | Pseudo-Aurelius Victor | Origo gentis Romanae
+vitruvius | Vitruvius | De architectura
+
+# Dialogues of Plato and those under Plato's name, in Latin
+axio | Pseudo-Plato | Axiochus
+ficino | Plato | Theages
+hipp | Pseudo-Plato | Hipparchus
+psplato-amatores | Pseudo-Plato | Amatores
+psplato-eryxias | Pseudo-Plato | Eryxias
+psplato-halcyon | Pseudo-Lucian | Halcyon
+psplato-iusto | Pseudo-Plato | De iusto
+psplato-sisyphus | Pseudo-Plato | Sisyphus
+psplato-virtu | Pseudo-Plato | De virtute
+
+# Medieval
+abbofloracensis | Abbo of Fleury | Passio sancti Eadmundi
+adso | Adso of Montier-en-Der | De ortu et tempore Antichristi
+agnes | | Legenda beatae Agnetis de Bohemia
+alanus-alanus1 | Alan of Lille | De planctu naturae
+alanus-alanus2 | Alan of Lille | Anticlaudianus
+albertanus-albertanus | Albertano of Brescia | De amore et dilectione Dei et proximi et aliarum rerum et de forma vitae
+albertanus-albertanus-arsloquendi | Albertano of Brescia | De arte loquendi et tacendi
+albertanus-albertanus-liberconsol | Albertano of Brescia | Liber consolationis et consilii
+albertanus-albertanus-sermo | Albertano of Brescia | Sermones
+andreasbergoma | Andreas of Bergamo | Historia
+angilbert | Angilbert | Versus de bella quae fuit acta Fontaneto
+annalesregnifrancorum | | Annales Regni Francorum
+anon-deramis | | De ramis cadunt folia
+anon-martyrio | | Carmen de martyrio Maccabaeorum
+anon-nev | Anonymus Neveleti | Fabulae
+anselmepistula | Anselm of Canterbury | Epistula ad Urbanum papam
+anselmproslogion | Anselm of Canterbury | Proslogion
+aquinas-ente | Thomas Aquinas | De Ente et Essentia
+archpoet | Archpoeta | Carmina
+bede-bede | Bede | Historia ecclesiastica gentis Anglorum
+bede-bedecontinuatio | Bede | Historia ecclesiastica gentis Anglorum, Continuatio
+bede-bedepraef | Bede | Historia ecclesiastica gentis Anglorum, Praefatio
+bede-bedeproverbs | Bede | Proverbiorum liber
+benedict | Benedict of Nursia | Regula
+blesensis | Peter of Blois | De duodecim utilitatibus tribulationis
+boethiusdacia-deaeternitate | Boethius de Dacia | De aeternitate mundi
+boethiusdacia-desummobono | Boethius de Dacia | De summo bono
+bonaventura-itinerarium | Bonaventure | Itinerarium mentis in Deum
+colman | Colman | Versus in Colmanum
+columba | Adamnan | Vita sancti Columbae
+comes | | O comes amoris dolor
+dumestas | | Dum estas inchoatur
+debury | Richard de Bury | Philobiblon
+erchempert | Erchempert | Historia Langobardorum Beneventanorum
+eugenius | Eugenius Vulgarius | O tristia secla priora
+exivi | Clement V | Exivi de paradiso
+fabe | Guido Faba | Summa de vitiis et virtutibus
+falcandus | Hugo Falcandus | Liber de regno Siciliae
+falcone | Falco of Benevento | Chronicon Beneventanum
+fortunat | Venantius Fortunatus | Vexilla regis prodeunt
+fulbert | Fulbert of Chartres | Cum telluris vere novo
+garland | John of Garland | Integumenta Ovidii
+greg | Gregory the Great | Epistola ad Constantinam Augustam
+gregorytours-gregorytours | Gregory of Tours | Historiae Ecclesiasticae Francorum Libri Decem
+hrabanus | Rabanus Maurus | Carmina
+hugo-hugo | Hugh of Saint-Victor | Didascalicon
+hugo-hugo-solo | Hugh of Saint-Victor | Soliloquium de arrha animae
+isidore-sententiae | Isidore of Seville | Sententiae
+johannes | Johannes de Plano Carpini | Historia Mongalorum
+leothegreat-quadragesima | Leo the Great | Sermones de Quadragesima
+levis | | Levis exsurgit Zephyrus
+macarius1 | Macarius of Egypt | Apophthegmata
+maidstone | Clement Maidstone | Martyrium Ricardi Archiepiscopi
+martinbraga-ira | Martin of Braga | De ira
+martinbraga-trina | Martin of Braga | De trina mersione
+nithardus | Nithard | Historiae
+oresmius | Nicole Oresme | De moneta
+ottofreising | Otto of Freising | Gesta Friderici I imperatoris
+paulinus-ausonium | Paulinus of Nola | Ad Ausonium
+perp | | Passio sanctarum Perpetuae et Felicitatis
+petrarch-ep1 | Petrarch | Epistula M. Tullio Ciceroni
+petrarchmedicus | Petrarch | Contra medicum quendam
+planctus | | Planctus destructionis regni Hungariae
+protospatarius | Lupus Protospatarius | Breve chronicon
+quum | John XXII | Cum inter nonnullos
+regula | | Regula sanctorum Serapionis, Macarii, Paphnutii et alterius Macarii ad monachos
+richerus | Richer of Reims | Historiae
+rumor | | Rumor letalis
+scottus | Sedulius Scottus | Ad Hartgarium
+sigebert-script | Sigebert of Gembloux | De scriptoribus ecclesiasticis
+sigebert-virgin | Sigebert of Gembloux | Hinc virginalis sancta frequentia
+sigebert-vitabrevior | Sigebert of Gembloux | Vita Sigeberti regis, brevior
+solet | Honorius III | Solet annuere
+tevigilans | | Te vigilans oculis
+theodolus | Theodulus | Ecloga
+thomasedessa | Thomas of Edessa | De nativitate Domini
+venantius | Venantius Fortunatus | Carmina selecta
+vitacaroli | Charles IV | Vita Caroli Quarti
+walter | Walter of Châtillon | Carmina IV-XII
+walter-walter | Walter of Châtillon | Carmina I-III
+williamtyre | William of Tyre | Historia rerum in partibus transmarinis gestarum
+williamtyre-prologus | William of Tyre | Historia rerum in partibus transmarinis gestarum, Prologus
+wmconchesdogma | William of Conches | Moralium dogma philosophorum
+wmconchesphil | William of Conches | De philosophia mundi
+xanten | | Annales Xantenses
+
+# Neo-Latin
+addison-hannes | Joseph Addison | Ad D. D. Hannes
+addison-machinae | Joseph Addison | Machinae gesticulantes
+addison-praelium | Joseph Addison | Praelium inter Pygmaeos et Grues commissum
+addison-resurr | Joseph Addison | Resurrectio delineata
+bacon-bacon-distributio | Francis Bacon | Instauratio Magna, Distributio operis
+bacon-bacon-epistola | Francis Bacon | Instauratio Magna, Epistola dedicatoria
+bacon-bacon-intro | Francis Bacon | Instauratio Magna, Prooemium
+bacon-bacon-liber | Francis Bacon | Novum Organum
+bacon-bacon-praefatio | Francis Bacon | Novum Organum, Praefatio
+bacon-bacon-titlepage | Francis Bacon | Instauratio Magna, Title Page
+boskovic | Bartolomej Boskovic | Eclogae
+columbus | Christopher Columbus | De insulis in mari Indico nuper inventis
+descartes-des-ep | Descartes | Meditationes de prima philosophia, Epistula dedicatoria
+descartes-des-med | Descartes | Meditationes de prima philosophia
+descartes-des-pr | Descartes | Meditationes de prima philosophia, Praefatio
+descartes-des-syn | Descartes | Meditationes de prima philosophia, Synopsis
+erasmus-inst | Erasmus | Institutio principis Christiani
+cotta | Giovanni Cotta | Carmina
+ferraria | Nicolaus Borbonius | Ferraria
+fletcher | Phineas Fletcher | Locustae
+forsett | Edward Forsett | Pedantius
+galileo-galileo-sid | Galileo Galilei | Sidereus Nuncius
+garcilaso | Garcilaso de la Vega | Carmina
+gravissimas | Gregory XIII | Inter gravissimas
+gwinne1 | Matthew Gwinne | Nero, Actus I
+gwinne2 | Matthew Gwinne | Nero, Actus II
+gwinne3 | Matthew Gwinne | Nero, Actus III
+gwinne4 | Matthew Gwinne | Nero, Actus IV
+gwinne5-1 | Matthew Gwinne | Nero, Actus V, Pars 1
+gwinne5-2 | Matthew Gwinne | Nero, Actus V, Pars 2
+gwinne5-3 | Matthew Gwinne | Nero, Actus V, Pars 3
+gwinne5-4 | Matthew Gwinne | Nero, Actus V, Pars 4
+halley | Edmond Halley | In Newtoni Principia
+holberg | Ludvig Holberg | Epigrammata
+janus | Janus Secundus | Basia
+landor1795 | Walter Savage Landor | Poematum Latinorum libellus
+landor1806 | Walter Savage Landor | Simonidea, 1806
+landor1810 | Walter Savage Landor | Ad Gustavum Regem, 1810
+landor-1858 | Walter Savage Landor | Dry Sticks Fagoted, 1858
+luther-praef | Luther | Praefatio operum Latinorum
+marullo | Michele Marullo | Epigrammata selecta
+marx | Karl Marx | Examinatio Maturitatis, 1835
+may-may | Thomas May | Supplementum Lucani
+may-maytitle | Thomas May | Supplementum Lucani, Title Page
+more | Thomas More | Utopia
+navagero | Andrea Navagero | Lusus
+owen | John Owen | Epigrammata selecta
+pascoli-catull | Giovanni Pascoli | Catullocalvos
+pascoli-iug | Giovanni Pascoli | Iugurtha
+pascoli-laur | Giovanni Pascoli | Laureolus
+pascoli-sen | Giovanni Pascoli | Senex Corycius
+pascoli-veianius | Giovanni Pascoli | Veianius
+passerat | Jean Passerat | De nihilo
+piccolomini-carmen | Piccolomini | Carmina
+poggio | Poggio Bracciolini | Facetiae
+pontano | Giovanni Pontano | Carmina selecta
+rimbaud | Arthur Rimbaud | Ver erat
+ruaeus | Carolus Ruaeus | Aeneidos argumenta
+sabinus | Angelus Sabinus | Epistulae
+scaliger | Scaliger | Si quem dura manet sententia
+tunger | Augustin Tünger | Facetiae
+waardenburg | Henricus Waardenburg | Carmina
+withof | Johann Hildebrand Withof | Index carminum
+withof1 | Johann Hildebrand Withof | Nullum fastum simulata modestia intolerabiliorem esse
+withof2 | Johann Hildebrand Withof | Magnis molestiis homini constare perniciem
+withof3 | Johann Hildebrand Withof | Superbia et voluptas, omnium miseriarum origo
+withof4 | Johann Hildebrand Withof | Desiderium pacis
+withof5 | Johann Hildebrand Withof | Carmen seculare
+withof6 | Johann Hildebrand Withof | De optimo infantes ad virtutem et felicitatem educandi modo
+withof7 | Johann Philipp Lorenz Withof | De scientiarum damnosa efficacia

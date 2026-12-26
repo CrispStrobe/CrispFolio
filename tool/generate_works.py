@@ -172,7 +172,7 @@ def editions():
               '', 'Marmor Parium', 'IG XII 5, 444, after F. Hiller von Gaertringen',
               'OpenGreekAndLatin/DigitalMarmorParium/52a595ec650a86c4b89cdaf2f6ada2e045cb065e/'
               'EpiDoc_versions/dmp_ig_12_5_444.xml', '', 'Digital Marmor Parium, Monica Berti, CC BY-SA 4.0')
-    yield row('ldlt.bellum-alexandrinum', 'la', os.path.getsize(SRC + 'caesar-balex/ldlt-balex.xml'), '',
+    yield row('ldlt.bellum-alexandrinum', 'la', os.path.getsize(SRC + 'caesar-balex/ldlt-balex.xml'), 'Pseudo-Caesar',
               'Bellum Alexandrinum', 'ed. Cynthia Damon and others, Library of Digital Latin Texts, 2022',
               'DigitalLatin/caesar-balex/f4ae56bfb28ff462434cf67ec5f60ceac6c86dd6/ldlt-balex.xml', '',
               'Library of Digital Latin Texts, Cynthia Damon and others, CC BY-SA 4.0')
@@ -304,6 +304,15 @@ def spaced(s):
     return re.sub(r'\s+', ' ', re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', s.replace('_', ' '))).strip()
 
 
+# Folders that have the name of the author alone, or a wrong one.
+LACUS_WORKS = {
+    'Aetna': ('Appendix Vergiliana', 'Aetna'), 'Excerpta_Valesiana': ('Anonymus Valesianus', 'Excerpta Valesiana'),
+    'Rutilius_Namatianus': ('Rutilius Namatianus', 'De reditu suo'),
+    'Aeneas-Tacitus': ('Aeneas Tacticus', 'Poliorcetica'), 'Aeneas-Tacitus/Fragments': ('Aeneas Tacticus', 'Fragments'),
+    'Diodorus-Siculus': ('Diodorus Siculus', 'Historical Library'),
+}
+
+
 def lacus():
     for repo, language in (('latin_text_lacus_curtius', 'la'), ('greek_text_lacus_curtius', 'grc')):
         base = f'{SRC}{repo}/html/'
@@ -332,8 +341,10 @@ def lacus():
             author, title = spaced(author.replace('-', '_').replace('Maentho', 'Manetho')), title.replace('-', ' ')
             if author == 'Historia_Augusta':
                 author, title = '', 'Historia Augusta' + (f': {title}' if rest else '')
+            author, title = LACUS_WORKS.get(
+                whole, ('' if not rest and whole not in LACUS else spaced(author), title))
             yield row(f'lacus-curtius.{slug(whole)}', language, sum(os.path.getsize(base + p) for p, _ in files),
-                      '' if not rest and whole not in LACUS else spaced(author), title, 'LacusCurtius', place)
+                      author, title, 'LacusCurtius', place)
 
 
 ROMAN = r'(?:M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3}))'
@@ -360,7 +371,18 @@ MODERN = r'^(ency\.|smarius|1644|index|README|readme|classics|neo|christian|medi
          r'readme|cred|licinius|nuntii|harrius|caesar/index|kremer|vaticana|paulvi|johnpaul|ratzinger|creditur|walton|bill\.rights|declaratio|iabervocius|indices)'
 
 
+def library_titles():
+    """Author and title of the texts that do not say them where `latin_library` looks."""
+    titles = {}
+    for line in read(HERE + '/tool/latin_library_titles.txt').splitlines():
+        if line and not line.startswith('#'):
+            id, author, title = (part.strip() for part in line.split('|'))
+            titles['latin-library.' + id] = author, title
+    return titles
+
+
 def latin_library():
+    titles = library_titles()
     base = SRC + 'lat_text_latin_library/'
     works = collections.defaultdict(list)
     for f in sorted(glob.glob(base + '**/*.txt', recursive=True), key=natural):
@@ -406,6 +428,7 @@ def latin_library():
             # Its file has the heading of the one before.
             own = {'livy/liv.per17.txt': 'Periocha XVII'}.get(some[0], own)
             id = 'latin-library.' + slug(re.sub(r'\.txt$', '', some[0]) if len(groups) > 1 or len(some) == 1 else stem)
+            author, own = titles.get(id, (author, own))
             parts = [re.search(r'(\d+(?:[.-]\d+)*)\.txt$', p) for p in some]
             place = '|'.join(p + (f'={m[1].replace(".", "_") if m else 0}' if len(some) > 1 else '')
                              for p, m in zip(some, parts))

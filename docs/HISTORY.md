@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Texts whose title was only a name.** 262 texts of The Latin Library and LacusCurtius had their author as the title and
+  no author ("Hrabanus Maurus", "Phaedrus"), a file name ("Arsloquendi", "Prud") or the author of another text (Holberg's
+  epigrams stood under Augustin Tünger, a poem of Paulinus under "O Comes"). Each was looked at;
+  `tool/latin_library_titles.txt` has their authors and titles, and `generate_works.py` reads it. So they stand with their
+  other editions: the five books of Manilius, four of Propertius, Persius, Tibullus, Vitruvius, the *Regula* of Benedict,
+  the *Getica* of Iordanes beside his other work. The *Appendix Vergiliana* stands under each poem, the *Passio
+  Perpetuae* and Adso's book on the Antichrist beside their editions under other names, and the wars after Caesar's with Caesar.
 - **Places as they are cited: recto and verso, columns a and b, the letters A to D of Migne.** `PL 199, 823 B`,
   `fol. 12 recto b`, `f. XIIv` and `vol. II, fol. 3v` find their place, alone and as a range (`PL 199, 823 B–D`). The
   reader shows where each column or leaf begins within the text (`823 B`, `12rb`; “Columns and leaves” in the options

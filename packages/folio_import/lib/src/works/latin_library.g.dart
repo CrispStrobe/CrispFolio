@@ -1,29 +1,29 @@
 // Made by tool/generate_works.py. Do not change by hand.
 
 const rows = r'''
-latin-library.12tables	la	5		Duodecim Tabularum Leges	The Latin Library	12tables.txt
-latin-library.abbofloracensis	la	35		Abbo Floriacensis	The Latin Library	abbofloracensis.txt
+latin-library.12tables	la	5		Leges Duodecim Tabularum	The Latin Library	12tables.txt
+latin-library.abbofloracensis	la	35	Abbo of Fleury	Passio sancti Eadmundi	The Latin Library	abbofloracensis.txt
 latin-library.abelard-dialogus	la	194	Petrus Abaelardus	Dialogus Inter Philosophum, Iudaeum Et Christianum	The Latin Library	abelard/dialogus.txt
 latin-library.abelard-epistola	la	16	Petrus Abaelardus	Heloysae Epistola Ad Abelardum	The Latin Library	abelard/epistola.txt
 latin-library.abelard-historia	la	86	Petrus Abaelardus	Ad Amicum Suum Consolatoria	The Latin Library	abelard/historia.txt
 latin-library.addison-barometri	la	3	Josephus Addison	Barometri Descriptio	The Latin Library	addison/barometri.txt
 latin-library.addison-burnett	la	2	Josephus Addison	Ad Insignissimum Virum	The Latin Library	addison/burnett.txt
-latin-library.addison-hannes	la	2		Joseph Addison	The Latin Library	addison/hannes.txt
-latin-library.addison-machinae	la	4	Joseph Addison	Machinae	The Latin Library	addison/machinae.txt
+latin-library.addison-hannes	la	2	Joseph Addison	Ad D. D. Hannes	The Latin Library	addison/hannes.txt
+latin-library.addison-machinae	la	4	Joseph Addison	Machinae gesticulantes	The Latin Library	addison/machinae.txt
 latin-library.addison-pax	la	9	Joseph Addison	Pax Gulielmi	The Latin Library	addison/pax.txt
-latin-library.addison-praelium	la	8	Joseph Addison	Praelium	The Latin Library	addison/praelium.txt
+latin-library.addison-praelium	la	8	Joseph Addison	Praelium inter Pygmaeos et Grues commissum	The Latin Library	addison/praelium.txt
 latin-library.addison-preface	la	3	Addison	Preface and Dedication	The Latin Library	addison/preface.txt
-latin-library.addison-resurr	la	6	Joseph Addison	Resurr	The Latin Library	addison/resurr.txt
+latin-library.addison-resurr	la	6	Joseph Addison	Resurrectio delineata	The Latin Library	addison/resurr.txt
 latin-library.addison-sphaer	la	3	Joseph Addison	Sphaeristerium	The Latin Library	addison/sphaer.txt
-latin-library.adso	la	14		Adso Deruensis	The Latin Library	adso.txt
+latin-library.adso	la	14	Adso of Montier-en-Der	De ortu et tempore Antichristi	The Latin Library	adso.txt
 latin-library.aelredus	la	119	Aelredus Rievallensis	de Amicitia	The Latin Library	aelredus.txt
-latin-library.agnes	la	75		Blessed Agnes of Bohemia	The Latin Library	agnes.txt
-latin-library.alanus-alanus1	la	138	Alanus de Insulis	Liber de plantcu naturae	The Latin Library	alanus/alanus1.txt
-latin-library.alanus-alanus2	la	201	Alanus de Insulis	Anticlaudianus	The Latin Library	alanus/alanus2.txt
-latin-library.albertanus-albertanus	la	266	Albertano of Brescia	Albertanus	The Latin Library	albertanus/albertanus1.txt=1|albertanus/albertanus2.txt=2|albertanus/albertanus3.txt=3|albertanus/albertanus4.txt=4
-latin-library.albertanus-albertanus-arsloquendi	la	41	Albertano of Brescia	Arsloquendi	The Latin Library	albertanus/albertanus.arsloquendi.txt
-latin-library.albertanus-albertanus-liberconsol	la	138	Albertano of Brescia	Liberconsol	The Latin Library	albertanus/albertanus.liberconsol.txt
-latin-library.albertanus-albertanus-sermo	la	95	Albertano of Brescia	Sermo	The Latin Library	albertanus/albertanus.sermo1.txt=1|albertanus/albertanus.sermo2.txt=2|albertanus/albertanus.sermo3.txt=3|albertanus/albertanus.sermo4.txt=4|albertanus/albertanus.sermo.txt=0
+latin-library.agnes	la	75		Legenda beatae Agnetis de Bohemia	The Latin Library	agnes.txt
+latin-library.alanus-alanus1	la	138	Alan of Lille	De planctu naturae	The Latin Library	alanus/alanus1.txt
+latin-library.alanus-alanus2	la	201	Alan of Lille	Anticlaudianus	The Latin Library	alanus/alanus2.txt
+latin-library.albertanus-albertanus	la	266	Albertano of Brescia	De amore et dilectione Dei et proximi et aliarum rerum et de forma vitae	The Latin Library	albertanus/albertanus1.txt=1|albertanus/albertanus2.txt=2|albertanus/albertanus3.txt=3|albertanus/albertanus4.txt=4
+latin-library.albertanus-albertanus-arsloquendi	la	41	Albertano of Brescia	De arte loquendi et tacendi	The Latin Library	albertanus/albertanus.arsloquendi.txt
+latin-library.albertanus-albertanus-liberconsol	la	138	Albertano of Brescia	Liber consolationis et consilii	The Latin Library	albertanus/albertanus.liberconsol.txt
+latin-library.albertanus-albertanus-sermo	la	95	Albertano of Brescia	Sermones	The Latin Library	albertanus/albertanus.sermo1.txt=1|albertanus/albertanus.sermo2.txt=2|albertanus/albertanus.sermo3.txt=3|albertanus/albertanus.sermo4.txt=4|albertanus/albertanus.sermo.txt=0
 latin-library.albertofaix-hist	la	945	Albert of Aix	Historia Hierosolymitanae expeditionis	The Latin Library	albertofaix/hist1.txt=1|albertofaix/hist2.txt=2|albertofaix/hist3.txt=3|albertofaix/hist4.txt=4|albertofaix/hist5.txt=5|albertofaix/hist6.txt=6|albertofaix/hist7.txt=7|albertofaix/hist8.txt=8|albertofaix/hist9.txt=9|albertofaix/hist10.txt=10|albertofaix/hist11.txt=11|albertofaix/hist12.txt=12
 latin-library.alcuin-cella	la	2	Alcuin	Cella Alcuini	The Latin Library	alcuin/cella.txt
 latin-library.alcuin-conflictus	la	3	Alcuin	Conflictus Veris et Hiemis	The Latin Library	alcuin/conflictus.txt
@@ -42,21 +42,21 @@ latin-library.ambrose-mysteriis	la	35	Ambrose	de Mysteriis	The Latin Library	amb
 latin-library.ammianus	la	965	Ammianus Marcellinus	Ammianus	The Latin Library	ammianus/14.txt=14|ammianus/15.txt=15|ammianus/16.txt=16|ammianus/17.txt=17|ammianus/18.txt=18|ammianus/19.txt=19|ammianus/20.txt=20|ammianus/21.txt=21|ammianus/22.txt=22|ammianus/23.txt=23|ammianus/24.txt=24|ammianus/25.txt=25|ammianus/26.txt=26|ammianus/27.txt=27|ammianus/28.txt=28|ammianus/29.txt=29|ammianus/30.txt=30|ammianus/31.txt=31
 latin-library.ampelius	la	54	Ampelius	Liber Memorialis	The Latin Library	ampelius.txt
 latin-library.andecavis	la	1		Andecavis Abbas	The Latin Library	andecavis.txt
-latin-library.andreasbergoma	la	29		Andreas of Bergoma	The Latin Library	andreasbergoma.txt
+latin-library.andreasbergoma	la	29	Andreas of Bergamo	Historia	The Latin Library	andreasbergoma.txt
 latin-library.andronicus	la	3	Livius Andronicus	Odussia	The Latin Library	andronicus.txt
-latin-library.angilbert	la	2		Angilbert	The Latin Library	angilbert.txt
-latin-library.annalesregnifrancorum	la	158		Annesl Regni Francorum	The Latin Library	annalesregnifrancorum.txt
+latin-library.angilbert	la	2	Angilbert	Versus de bella quae fuit acta Fontaneto	The Latin Library	angilbert.txt
+latin-library.annalesregnifrancorum	la	158		Annales Regni Francorum	The Latin Library	annalesregnifrancorum.txt
 latin-library.annalesvedastini	la	55		Annales Vedastini	The Latin Library	annalesvedastini.txt
-latin-library.anon-deramis	la	1	Carmen de Martyrio Maccabaeorum	Deramis	The Latin Library	anon.deramis.txt
-latin-library.anon-martyrio	la	19	Carmen de Martyrio Maccabaeorum	Martyrio	The Latin Library	anon.martyrio.txt
-latin-library.anon-nev	la	45		Anonymus Neveleti	The Latin Library	anon.nev.txt
-latin-library.anselmepistula	la	5		Anslem	The Latin Library	anselmepistula.txt
-latin-library.anselmproslogion	la	40		Anselm	The Latin Library	anselmproslogion.txt
+latin-library.anon-deramis	la	1		De ramis cadunt folia	The Latin Library	anon.deramis.txt
+latin-library.anon-martyrio	la	19		Carmen de martyrio Maccabaeorum	The Latin Library	anon.martyrio.txt
+latin-library.anon-nev	la	45	Anonymus Neveleti	Fabulae	The Latin Library	anon.nev.txt
+latin-library.anselmepistula	la	5	Anselm of Canterbury	Epistula ad Urbanum papam	The Latin Library	anselmepistula.txt
+latin-library.anselmproslogion	la	40	Anselm of Canterbury	Proslogion	The Latin Library	anselmproslogion.txt
 latin-library.apicius-apicius	la	57	Apicius	de Re Coquinaria	The Latin Library	apicius/apicius1.txt=1|apicius/apicius2.txt=2|apicius/apicius3.txt=3|apicius/apicius4.txt=4|apicius/apicius5.txt=5
 latin-library.appverg-aetna	la	31	Appendix Vergiliana	Aetna	The Latin Library	appverg.aetna.txt
 latin-library.appverg-catalepton	la	9	Appendix Vergiliana	Catalepton	The Latin Library	appverg.catalepton.txt
 latin-library.appverg-ciris	la	26	Appendix Vergiliana	Ciris	The Latin Library	appverg.ciris.txt
-latin-library.appvergcomp	la	114		Appendix Vergiliana	The Latin Library	appvergcomp.txt
+latin-library.appvergcomp	la	114	Appendix Vergiliana	Appendix Vergiliana	The Latin Library	appvergcomp.txt
 latin-library.appvergculex	la	19	Appendix Vergiliana	Culex	The Latin Library	appvergculex.txt
 latin-library.apuleius-apuleius	la	402	Apuleius	Metamorphoses	The Latin Library	apuleius/apuleius1.txt=1|apuleius/apuleius2.txt=2|apuleius/apuleius3.txt=3|apuleius/apuleius4.txt=4|apuleius/apuleius5.txt=5|apuleius/apuleius6.txt=6|apuleius/apuleius7.txt=7|apuleius/apuleius8.txt=8|apuleius/apuleius9.txt=9|apuleius/apuleius10.txt=10|apuleius/apuleius11.txt=11
 latin-library.apuleius-apuleius-apol	la	164	Apuleius	Apology	The Latin Library	apuleius/apuleius.apol.txt
@@ -65,7 +65,7 @@ latin-library.apuleius-apuleius-deosocratis	la	33	Apuleius	de Deo Socratis	The L
 latin-library.apuleius-apuleius-dog	la	65	Apuleius	de Dogmate Platonis	The Latin Library	apuleius/apuleius.dog1.txt=1|apuleius/apuleius.dog2.txt=2
 latin-library.apuleius-apuleius-florida	la	57	Apuleius	Florida	The Latin Library	apuleius/apuleius.florida.txt
 latin-library.apuleius-apuleius-mundo	la	48	Apuleius	de Mundo	The Latin Library	apuleius/apuleius.mundo.txt
-latin-library.aquinas-ente	la	50	Thomas Aquinas	St. Thomas Aquinas De Ente et Essentia	The Latin Library	aquinas/ente.txt
+latin-library.aquinas-ente	la	50	Thomas Aquinas	De Ente et Essentia	The Latin Library	aquinas/ente.txt
 latin-library.aquinas-epist	la	1	Thomas Aquinas	Epistola de Modo Studendi	The Latin Library	aquinas/epist.txt
 latin-library.aquinas-expositio	la	44	Thomas Aquinas	Expositio in Orationem Dominicam	The Latin Library	aquinas/expositio.txt
 latin-library.aquinas-p1	la	5	Thomas Aquinas	Summa Theologica, Prima Pars	The Latin Library	aquinas/p1.txt
@@ -73,66 +73,66 @@ latin-library.aquinas-princ	la	11	Thomas Aquinas	De Principio Individuationis	Th
 latin-library.aquinas-prologus	la	1	Thomas Aquinas	Summa Theologica, Prologus	The Latin Library	aquinas/prologus.txt
 latin-library.aquinas-q	la	1688	Thomas Aquinas	Summa Theologica, Prima Pars Quaestio	The Latin Library	aquinas/q1.1.txt=1_1|aquinas/q1.2.txt=1_2|aquinas/q1.3.txt=1_3|aquinas/q1.4.txt=1_4|aquinas/q1.5.txt=1_5|aquinas/q1.6.txt=1_6|aquinas/q1.7.txt=1_7|aquinas/q1.8.txt=1_8|aquinas/q1.9.txt=1_9|aquinas/q1.10.txt=1_10|aquinas/q1.11.txt=1_11|aquinas/q1.12.txt=1_12|aquinas/q1.13.txt=1_13|aquinas/q1.14.txt=1_14|aquinas/q1.15.txt=1_15|aquinas/q1.16.txt=1_16|aquinas/q1.17.txt=1_17|aquinas/q1.18.txt=1_18|aquinas/q1.19.txt=1_19|aquinas/q1.20.txt=1_20|aquinas/q1.21.txt=1_21|aquinas/q1.22.txt=1_22|aquinas/q1.23.txt=1_23|aquinas/q1.24.txt=1_24|aquinas/q1.25.txt=1_25|aquinas/q1.26.txt=1_26|aquinas/q1.27.txt=1_27|aquinas/q1.28.txt=1_28|aquinas/q1.29.txt=1_29|aquinas/q1.30.txt=1_30|aquinas/q1.31.txt=1_31|aquinas/q1.32.txt=1_32|aquinas/q1.33.txt=1_33|aquinas/q1.34.txt=1_34|aquinas/q1.35.txt=1_35|aquinas/q1.36.txt=1_36|aquinas/q1.37.txt=1_37|aquinas/q1.38.txt=1_38|aquinas/q1.39.txt=1_39|aquinas/q1.40.txt=1_40|aquinas/q1.41.txt=1_41|aquinas/q1.42.txt=1_42|aquinas/q1.43.txt=1_43|aquinas/q1.44.txt=1_44|aquinas/q1.45.txt=1_45|aquinas/q1.46.txt=1_46|aquinas/q1.47.txt=1_47|aquinas/q1.48.txt=1_48|aquinas/q1.49.txt=1_49|aquinas/q1.50.txt=1_50|aquinas/q1.51.txt=1_51|aquinas/q1.52.txt=1_52|aquinas/q1.53.txt=1_53|aquinas/q1.54.txt=1_54|aquinas/q1.55.txt=1_55|aquinas/q1.56.txt=1_56|aquinas/q1.57.txt=1_57|aquinas/q1.58.txt=1_58|aquinas/q1.59.txt=1_59|aquinas/q1.60.txt=1_60|aquinas/q1.61.txt=1_61|aquinas/q1.62.txt=1_62|aquinas/q1.63.txt=1_63|aquinas/q1.64.txt=1_64|aquinas/q1.65.txt=1_65|aquinas/q1.66.txt=1_66|aquinas/q1.67.txt=1_67|aquinas/q1.68.txt=1_68|aquinas/q1.69.txt=1_69|aquinas/q1.70.txt=1_70|aquinas/q1.71.txt=1_71|aquinas/q1.72.txt=1_72|aquinas/q1.73.txt=1_73|aquinas/q1.74.txt=1_74|aquinas/q1.80.txt=1_80|aquinas/q1.81.txt=1_81|aquinas/q1.82.txt=1_82|aquinas/q1.83.txt=1_83|aquinas/q1.86.txt=1_86|aquinas/q1.87.txt=1_87
 latin-library.arbroath	la	8		Declaration of Arbroath	The Latin Library	arbroath.txt
-latin-library.archpoet	la	31		Archpoeta	The Latin Library	archpoet.txt
+latin-library.archpoet	la	31	Archpoeta	Carmina	The Latin Library	archpoet.txt
 latin-library.arnobius-arnobius	la	484	Arnobius	Adversus Nationes	The Latin Library	arnobius/arnobius1.txt=1|arnobius/arnobius2.txt=2|arnobius/arnobius3.txt=3|arnobius/arnobius4.txt=4|arnobius/arnobius5.txt=5|arnobius/arnobius6.txt=6|arnobius/arnobius7.txt=7
 latin-library.arnulf	la	2	Arnulf of Lisieux	De Nativitate Domini	The Latin Library	arnulf.txt
-latin-library.asconius	la	115		Asconius	The Latin Library	asconius.txt
+latin-library.asconius	la	115	Asconius Pedianus	In Ciceronis orationes commentarii	The Latin Library	asconius.txt
 latin-library.asserius	la	90	Asserius	Life of Alfred	The Latin Library	asserius.txt
-latin-library.augustine-catechizandis	la	102	Augustine	Augustinus, de Catechizandis Rudibus	The Latin Library	augustine/catechizandis.txt
+latin-library.augustine-catechizandis	la	102	Augustine	De Catechizandis Rudibus	The Latin Library	augustine/catechizandis.txt
 latin-library.augustine-civ	la	1898	Augustine	De Civitate Dei	The Latin Library	augustine/civ1.txt=1|augustine/civ2.txt=2|augustine/civ3.txt=3|augustine/civ4.txt=4|augustine/civ5.txt=5|augustine/civ6.txt=6|augustine/civ7.txt=7|augustine/civ8.txt=8|augustine/civ9.txt=9|augustine/civ10.txt=10|augustine/civ11.txt=11|augustine/civ12.txt=12|augustine/civ13.txt=13|augustine/civ14.txt=14|augustine/civ15.txt=15|augustine/civ16.txt=16|augustine/civ17.txt=17|augustine/civ18.txt=18|augustine/civ19.txt=19|augustine/civ20.txt=20|augustine/civ21.txt=21|augustine/civ22.txt=22
 latin-library.augustine-conf	la	529	Augustine	Confessions	The Latin Library	augustine/conf1.txt=1|augustine/conf2.txt=2|augustine/conf3.txt=3|augustine/conf4.txt=4|augustine/conf5.txt=5|augustine/conf6.txt=6|augustine/conf7.txt=7|augustine/conf8.txt=8|augustine/conf9.txt=9|augustine/conf10.txt=10|augustine/conf11.txt=11|augustine/conf12.txt=12|augustine/conf13.txt=13
 latin-library.augustine-dia	la	39	Augustine	de Dialectica	The Latin Library	augustine/dia.txt
-latin-library.augustine-epistula	la	3	Augustine	Epistula	The Latin Library	augustine/epistula.txt
+latin-library.augustine-epistula	la	3	Augustine	Epistula ad Firmum	The Latin Library	augustine/epistula.txt
 latin-library.augustine-fide	la	39	Augustine	de Fide et Symbolo	The Latin Library	augustine/fide.txt
-latin-library.augustine-iulianus	la	197	Augustine	St. Augustine	The Latin Library	augustine/iulianus1.txt=1|augustine/iulianus2.txt=2
+latin-library.augustine-iulianus	la	197	Augustine	Contra Iulianum opus imperfectum	The Latin Library	augustine/iulianus1.txt=1|augustine/iulianus2.txt=2
 latin-library.augustine-reg	la	16	Augustine	Rule of St. Augustine	The Latin Library	augustine/reg.txt
-latin-library.augustine-serm	la	644	Augustine	Sermon	The Latin Library	augustine/serm1.txt=1|augustine/serm2.txt=2|augustine/serm4.txt=4|augustine/serm5.txt=5|augustine/serm6.txt=6|augustine/serm7.txt=7|augustine/serm8.txt=8|augustine/serm9.txt=9|augustine/serm10.txt=10|augustine/serm11.txt=11|augustine/serm12.txt=12|augustine/serm13.txt=13|augustine/serm14.txt=14|augustine/serm15.txt=15|augustine/serm16.txt=16|augustine/serm17.txt=17|augustine/serm18.txt=18|augustine/serm19.txt=19|augustine/serm20.txt=20|augustine/serm71.txt=71|augustine/serm72.txt=72|augustine/serm73.txt=73|augustine/serm74.txt=74|augustine/serm75.txt=75|augustine/serm76.txt=76|augustine/serm77.txt=77|augustine/serm78.txt=78|augustine/serm79.txt=79|augustine/serm80.txt=80|augustine/serm81.txt=81|augustine/serm82.txt=82|augustine/serm83.txt=83|augustine/serm87.txt=87|augustine/serm88.txt=88|augustine/serm90.txt=90|augustine/serm92.txt=92|augustine/serm95.txt=95|augustine/serm99.txt=99
+latin-library.augustine-serm	la	644	Augustine	Sermo contra Manichaeos	The Latin Library	augustine/serm1.txt=1|augustine/serm2.txt=2|augustine/serm4.txt=4|augustine/serm5.txt=5|augustine/serm6.txt=6|augustine/serm7.txt=7|augustine/serm8.txt=8|augustine/serm9.txt=9|augustine/serm10.txt=10|augustine/serm11.txt=11|augustine/serm12.txt=12|augustine/serm13.txt=13|augustine/serm14.txt=14|augustine/serm15.txt=15|augustine/serm16.txt=16|augustine/serm17.txt=17|augustine/serm18.txt=18|augustine/serm19.txt=19|augustine/serm20.txt=20|augustine/serm71.txt=71|augustine/serm72.txt=72|augustine/serm73.txt=73|augustine/serm74.txt=74|augustine/serm75.txt=75|augustine/serm76.txt=76|augustine/serm77.txt=77|augustine/serm78.txt=78|augustine/serm79.txt=79|augustine/serm80.txt=80|augustine/serm81.txt=81|augustine/serm82.txt=82|augustine/serm83.txt=83|augustine/serm87.txt=87|augustine/serm88.txt=88|augustine/serm90.txt=90|augustine/serm92.txt=92|augustine/serm95.txt=95|augustine/serm99.txt=99
 latin-library.augustine-trin	la	761	Augustine	de Trinitate	The Latin Library	augustine/trin1.txt=1|augustine/trin2.txt=2|augustine/trin3.txt=3|augustine/trin4.txt=4|augustine/trin5.txt=5|augustine/trin6.txt=6|augustine/trin7.txt=7|augustine/trin8.txt=8|augustine/trin9.txt=9|augustine/trin10.txt=10|augustine/trin11.txt=11|augustine/trin12.txt=12|augustine/trin13.txt=13|augustine/trin14.txt=14|augustine/trin15.txt=15
 latin-library.aus-mos	la	22	Ausonius	Mosella	The Latin Library	aus.mos.txt
 latin-library.aus-sept-sent	la	2	Ausonius	Septem Sapientum Sententiae	The Latin Library	aus.sept.sent.txt
-latin-library.ave-phoen	la	7		Phoenix	The Latin Library	ave.phoen.txt
+latin-library.ave-phoen	la	7	Lactantius	De ave phoenice	The Latin Library	ave.phoen.txt
 latin-library.avianus	la	32	Avianus	Fabulae	The Latin Library	avianus.txt
 latin-library.avienus-ora	la	29	Avienus	Ora Maritima	The Latin Library	avienus.ora.txt
-latin-library.avienus-periegesis	la	65	Avienus	Periegesis	The Latin Library	avienus.periegesis.txt
-latin-library.axio	la	17	Pseudo-Plato	Axio	The Latin Library	axio.txt
-latin-library.bacon-bacon-distributio	la	24	Francis Bacon	Distributio	The Latin Library	bacon/bacon.distributio.txt
-latin-library.bacon-bacon-epistola	la	3	Francis Bacon	Epistola	The Latin Library	bacon/bacon.epistola.txt
+latin-library.avienus-periegesis	la	65	Avienus	Descriptio orbis terrarum	The Latin Library	avienus.periegesis.txt
+latin-library.axio	la	17	Pseudo-Plato	Axiochus	The Latin Library	axio.txt
+latin-library.bacon-bacon-distributio	la	24	Francis Bacon	Instauratio Magna, Distributio operis	The Latin Library	bacon/bacon.distributio.txt
+latin-library.bacon-bacon-epistola	la	3	Francis Bacon	Instauratio Magna, Epistola dedicatoria	The Latin Library	bacon/bacon.epistola.txt
 latin-library.bacon-bacon-hist	la	425	Francis Bacon	History of the Reign of Henry	The Latin Library	bacon/bacon.hist1.txt=1|bacon/bacon.hist2.txt=2|bacon/bacon.hist3.txt=3|bacon/bacon.hist4.txt=4|bacon/bacon.hist5.txt=5|bacon/bacon.hist6.txt=6|bacon/bacon.hist7.txt=7|bacon/bacon.hist8.txt=8|bacon/bacon.hist9.txt=9|bacon/bacon.hist10.txt=10|bacon/bacon.hist11.txt=11
-latin-library.bacon-bacon-intro	la	3	Francis Bacon	Introduction	The Latin Library	bacon/bacon.intro.txt
-latin-library.bacon-bacon-liber	la	419	Francis Bacon	Bacon	The Latin Library	bacon/bacon.liber1.txt=1|bacon/bacon.liber2.txt=2
-latin-library.bacon-bacon-praefatio	la	27	Francis Bacon	Praefatio	The Latin Library	bacon/bacon.praefatio2.txt=2|bacon/bacon.praefatio.txt=0
+latin-library.bacon-bacon-intro	la	3	Francis Bacon	Instauratio Magna, Prooemium	The Latin Library	bacon/bacon.intro.txt
+latin-library.bacon-bacon-liber	la	419	Francis Bacon	Novum Organum	The Latin Library	bacon/bacon.liber1.txt=1|bacon/bacon.liber2.txt=2
+latin-library.bacon-bacon-praefatio	la	27	Francis Bacon	Novum Organum, Praefatio	The Latin Library	bacon/bacon.praefatio2.txt=2|bacon/bacon.praefatio.txt=0
 latin-library.bacon-bacon-sermones	la	304	Francis Bacon	Sermones Fideles sive Interiora Rerum	The Latin Library	bacon/bacon.sermones.txt
-latin-library.bacon-bacon-titlepage	la	1	Francis Bacon	Title Page	The Latin Library	bacon/bacon.titlepage.txt
-latin-library.balbus	la	16		Balbus	The Latin Library	balbus.txt
+latin-library.bacon-bacon-titlepage	la	1	Francis Bacon	Instauratio Magna, Title Page	The Latin Library	bacon/bacon.titlepage.txt
+latin-library.balbus	la	16	Balbus	Expositio et ratio omnium formarum	The Latin Library	balbus.txt
 latin-library.balde1	la	1	Balde	Melancholia	The Latin Library	balde1.txt
 latin-library.balde2	la	1	Balde	Ad Iulium Orstenam de more unguendorum cadaverum	The Latin Library	balde2.txt
 latin-library.baldo	la	61	Baldo	Novus Aesopus	The Latin Library	baldo.txt
 latin-library.bebel	la	134	Bebel	Liber Facetiarum	The Latin Library	bebel.txt
-latin-library.bede-bede	la	559	Bede	Bede	The Latin Library	bede/bede1.txt=1|bede/bede2.txt=2|bede/bede3.txt=3|bede/bede4.txt=4|bede/bede5.txt=5
-latin-library.bede-bedecontinuatio	la	4	Bede	Continuatio]	The Latin Library	bede/bedecontinuatio.txt
-latin-library.bede-bedepraef	la	6	Bede	Praefatio	The Latin Library	bede/bedepraef.txt
-latin-library.bede-bedeproverbs	la	64	Bede	Proverbs	The Latin Library	bede/bedeproverbs.txt
-latin-library.benedict	la	94		Rule of St. Benedict	The Latin Library	benedict.txt
+latin-library.bede-bede	la	559	Bede	Historia ecclesiastica gentis Anglorum	The Latin Library	bede/bede1.txt=1|bede/bede2.txt=2|bede/bede3.txt=3|bede/bede4.txt=4|bede/bede5.txt=5
+latin-library.bede-bedecontinuatio	la	4	Bede	Historia ecclesiastica gentis Anglorum, Continuatio	The Latin Library	bede/bedecontinuatio.txt
+latin-library.bede-bedepraef	la	6	Bede	Historia ecclesiastica gentis Anglorum, Praefatio	The Latin Library	bede/bedepraef.txt
+latin-library.bede-bedeproverbs	la	64	Bede	Proverbiorum liber	The Latin Library	bede/bedeproverbs.txt
+latin-library.benedict	la	94	Benedict of Nursia	Regula	The Latin Library	benedict.txt
 latin-library.berengar	la	38	Berengar	Apologeticus	The Latin Library	berengar.txt
 latin-library.bernardcluny	la	113	Bernard of Cluny	De contemptu mundi	The Latin Library	bernardcluny1.txt=1|bernardcluny2.txt=2
 latin-library.biggs	la	45	Bigges	Expeditio Francisci Draki Equitis Angli	The Latin Library	biggs.txt
-latin-library.blesensis	la	51		Petrus Blesensis	The Latin Library	blesensis.txt
-latin-library.boethiusdacia-deaeternitate	la	52	Boethius de Dacia	Deaeternitate	The Latin Library	boethiusdacia/deaeternitate.txt
-latin-library.boethiusdacia-desummobono	la	15	Boethius de Dacia	Desummobono	The Latin Library	boethiusdacia/desummobono.txt
-latin-library.bonaventura-itinerarium	la	73		St. Bonaventure	The Latin Library	bonaventura.itinerarium.txt
-latin-library.boskovic	la	23		Bartolomej Boskovic	The Latin Library	boskovic.txt
+latin-library.blesensis	la	51	Peter of Blois	De duodecim utilitatibus tribulationis	The Latin Library	blesensis.txt
+latin-library.boethiusdacia-deaeternitate	la	52	Boethius de Dacia	De aeternitate mundi	The Latin Library	boethiusdacia/deaeternitate.txt
+latin-library.boethiusdacia-desummobono	la	15	Boethius de Dacia	De summo bono	The Latin Library	boethiusdacia/desummobono.txt
+latin-library.bonaventura-itinerarium	la	73	Bonaventure	Itinerarium mentis in Deum	The Latin Library	bonaventura.itinerarium.txt
+latin-library.boskovic	la	23	Bartolomej Boskovic	Eclogae	The Latin Library	boskovic.txt
 latin-library.brevechronicon	la	8		Breve Chronicon Northmannicum	The Latin Library	brevechronicon.txt
 latin-library.buchanan	la	36	Buchanan	de Maria Scotorum Regina	The Latin Library	buchanan.txt
 latin-library.bultelius-bultelius1	la	3	Bultelius	Ad Noctem	The Latin Library	bultelius/bultelius1.txt
 latin-library.bultelius-bultelius2	la	30	Bultelius	Somnium	The Latin Library	bultelius/bultelius2.txt
-latin-library.caeciliusbalbus	la	46		Pseudo-Caecilius Balbus	The Latin Library	caeciliusbalbus.txt
-latin-library.caesar-alex	la	79	Caesar	Incerti Avctoris De Bello Alexandrino Liber	The Latin Library	caesar/alex.txt
-latin-library.caesar-bc	la	244	Caesar	C. Ivli Caesaris Commentariorvm De Bello Civili	The Latin Library	caesar/bc1.txt=1|caesar/bc2.txt=2|caesar/bc3.txt=3
-latin-library.caesar-bellafr	la	96	Caesar	Incerti Avctoris De Bello Africo Liber	The Latin Library	caesar/bellafr.txt
-latin-library.caesar-gall	la	385	Caesar	C. Ivli Caesaris Commentariorvm De Bello Gallico Liber Primus	The Latin Library	caesar/gall1.txt=1|caesar/gall2.txt=2|caesar/gall3.txt=3|caesar/gall4.txt=4|caesar/gall5.txt=5|caesar/gall6.txt=6|caesar/gall7.txt=7|caesar/gall8.txt=8
-latin-library.caesar-hisp	la	45	Caesar	Incerti Avctoris De Bello Hispaniensi Liber	The Latin Library	caesar/hisp.txt
+latin-library.caeciliusbalbus	la	46	Pseudo-Caecilius Balbus	Sententiae	The Latin Library	caeciliusbalbus.txt
+latin-library.caesar-alex	la	79	Pseudo-Caesar	De Bello Alexandrino	The Latin Library	caesar/alex.txt
+latin-library.caesar-bc	la	244	Caesar	De bello civili	The Latin Library	caesar/bc1.txt=1|caesar/bc2.txt=2|caesar/bc3.txt=3
+latin-library.caesar-bellafr	la	96	Pseudo-Caesar	De Bello Africo	The Latin Library	caesar/bellafr.txt
+latin-library.caesar-gall	la	385	Caesar	De bello Gallico	The Latin Library	caesar/gall1.txt=1|caesar/gall2.txt=2|caesar/gall3.txt=3|caesar/gall4.txt=4|caesar/gall5.txt=5|caesar/gall6.txt=6|caesar/gall7.txt=7|caesar/gall8.txt=8
+latin-library.caesar-hisp	la	45	Pseudo-Caesar	De Bello Hispaniensi	The Latin Library	caesar/hisp.txt
 latin-library.calpurniusflaccus	la	49	Calpurnius Flaccus	Declamationes	The Latin Library	calpurniusflaccus.txt
-latin-library.calpurniussiculus	la	35		T. Calpunius Siculus	The Latin Library	calpurniussiculus.txt
+latin-library.calpurniussiculus	la	35	Calpurnius Siculus	Bucolica	The Latin Library	calpurniussiculus.txt
 latin-library.campion-campion-elegies	la	28	Thomas Campion	Elegies	The Latin Library	campion/campion.elegies.txt
 latin-library.campion-campion-epigr	la	120	Thomas Campion	Epigrams	The Latin Library	campion/campion.epigr1.txt=1|campion/campion.epigr2.txt=2
 latin-library.campion-campion-misc	la	7	Thomas Campion	Miscellaneous Poetry	The Latin Library	campion/campion.misc.txt
@@ -154,7 +154,7 @@ latin-library.catalogueliberien	la	7		Catalogue Libérien	The Latin Library	cata
 latin-library.cato-dis	la	15		Disticha Catonis	The Latin Library	cato.dis.txt
 latin-library.cato-cato-agri	la	106	Cato	De Agri Cvltvra	The Latin Library	cato/cato.agri.txt
 latin-library.cato-cato-frag	la	9	Cato	Orationvm M. Porci Catonis Fragmenta	The Latin Library	cato/cato.frag.txt
-latin-library.catullus	la	90		Catullus	The Latin Library	catullus.txt
+latin-library.catullus	la	90	Catullus	Carmina	The Latin Library	catullus.txt
 latin-library.celtis-odes	la	3	Conrad Celtis	Odes	The Latin Library	celtis.odes.txt
 latin-library.celtis-oratio	la	29	Conrad Celtis	Oratio in Gymnasio	The Latin Library	celtis.oratio.txt
 latin-library.censorinus	la	72	Censorinus	de Die Natali Liber	The Latin Library	censorinus.txt
@@ -218,38 +218,38 @@ latin-library.cicero-tusc	la	331	Cicero	Tusculan Disputations	The Latin Library	
 latin-library.cicero-vatin	la	31	Cicero	In Vatinium	The Latin Library	cicero/vatin.txt
 latin-library.cicero-ver1	la	33	Cicero	In Verrem I	The Latin Library	cicero/ver1.txt
 latin-library.cicero-verres	la	674	Cicero	In Verrem II	The Latin Library	cicero/verres.2.1.txt=2_1|cicero/verres.2.2.txt=2_2|cicero/verres.2.3.txt=2_3|cicero/verres.2.4.txt=2_4|cicero/verres.2.5.txt=2_5
-latin-library.cinna	la	1		Helvius Cinna	The Latin Library	cinna.txt
-latin-library.claud-inscr	la	5		Speech of Claudius	The Latin Library	claud.inscr.txt
-latin-library.claudian-claudian-cons6	la	32	Claudian	Cons	The Latin Library	claudian/claudian.cons6.txt
+latin-library.cinna	la	1	Helvius Cinna	Fragmenta	The Latin Library	cinna.txt
+latin-library.claud-inscr	la	5	Claudius Caesar	Oratio de iure honorum Gallis dando	The Latin Library	claud.inscr.txt
+latin-library.claudian-claudian-cons6	la	32	Claudian	Panegyricus de Sexto Consulatu Honorii Augusti	The Latin Library	claudian/claudian.cons6.txt
 latin-library.claudian-claudian-olyb	la	13	Claudian	Panegyricus Dictus Olybrio et Probino Consulibus	The Latin Library	claudian/claudian.olyb.txt
 latin-library.claudian-claudian-proserp	la	54	Claudian	De Raptu Proserpinae	The Latin Library	claudian/claudian.proserp1.txt=1|claudian/claudian.proserp2.txt=2|claudian/claudian.proserp3.txt=3
 latin-library.claudian-claudian-ruf1	la	18	Claudian	In Rufinum I	The Latin Library	claudian/claudian.ruf1.txt
 latin-library.clitophon	la	10	Pseudo-Plato	Clitophon	The Latin Library	clitophon.txt
-latin-library.colman	la	2		Coleman the Irishman	The Latin Library	colman.txt
-latin-library.columba	la	107		Life of St. Columba	The Latin Library	columba1.txt=1|columba2.txt=2
-latin-library.columbus	la	16		Christopher Columbus	The Latin Library	columbus.txt
+latin-library.colman	la	2	Colman	Versus in Colmanum	The Latin Library	colman.txt
+latin-library.columba	la	107	Adamnan	Vita sancti Columbae	The Latin Library	columba1.txt=1|columba2.txt=2
+latin-library.columbus	la	16	Christopher Columbus	De insulis in mari Indico nuper inventis	The Latin Library	columbus.txt
 latin-library.columella-columella-arbor	la	45	Columella	de Arboribus	The Latin Library	columella/columella.arbor.txt
 latin-library.columella-columella-rr	la	782	Columella	de Re Rustica	The Latin Library	columella/columella.rr1.txt=1|columella/columella.rr2.txt=2|columella/columella.rr3.txt=3|columella/columella.rr4.txt=4|columella/columella.rr5.txt=5|columella/columella.rr6.txt=6|columella/columella.rr7.txt=7|columella/columella.rr8.txt=8|columella/columella.rr9.txt=9|columella/columella.rr10.txt=10|columella/columella.rr11.txt=11|columella/columella.rr12.txt=12
-latin-library.comes	la	1	O Comes	Comes	The Latin Library	comes.txt
+latin-library.comes	la	1		O comes amoris dolor	The Latin Library	comes.txt
 latin-library.commodianus-commodianus1	la	49	Commodianus	Carmen de Duobus Populis	The Latin Library	commodianus/commodianus1.txt
 latin-library.commodianus-commodianus2	la	54	Commodianus	Instructiones	The Latin Library	commodianus/commodianus2.txt
-latin-library.commodianus-commodianus3	la	1		Commodian, De Saeculi Istius Fine	The Latin Library	commodianus/commodianus3.txt
+latin-library.commodianus-commodianus3	la	1	Commodianus	De saeculi istius fine	The Latin Library	commodianus/commodianus3.txt
 latin-library.corvinus1	la	3	Laurentius Corvinus	ad Famam	The Latin Library	corvinus1.txt
 latin-library.corvinus2	la	5	Laurentius Corvinus	Epithalamium	The Latin Library	corvinus2.txt
-latin-library.cotta	la	13		Poems of Giovanni Cotta (1480-1510)	The Latin Library	cotta.txt
+latin-library.cotta	la	13	Giovanni Cotta	Carmina	The Latin Library	cotta.txt
 latin-library.creeds	la	6		Early Christian Creeds	The Latin Library	creeds.txt
 latin-library.curtius-curtius	la	517	Curtius Rufus	Historiae Alexandri Magni	The Latin Library	curtius/curtius3.txt=3|curtius/curtius4.txt=4|curtius/curtius5.txt=5|curtius/curtius6.txt=6|curtius/curtius7.txt=7|curtius/curtius8.txt=8|curtius/curtius9.txt=9|curtius/curtius10.txt=10
 latin-library.dante-ec1	la	3	Dante	Ecloga I	The Latin Library	dante/ec1.txt
 latin-library.dante-ep	la	71	Dante	Epistolae	The Latin Library	dante/ep.txt
 latin-library.dante-mon	la	134	Dante	Monarchia	The Latin Library	dante/mon1.txt=1|dante/mon2.txt=2|dante/mon3.txt=3
 latin-library.dante-vulgar	la	84	Dante	De Vulgari Eloquentia	The Latin Library	dante/vulgar2.txt=2|dante/vulgar.txt=0
-latin-library.dares	la	113		Dares the Phrygian, De Excidio Trojae Historia	The Latin Library	dares1.txt=1|dares.txt=0
-latin-library.debury	la	118	de Bury	Philobiblon	The Latin Library	debury.txt
+latin-library.dares	la	113	Dares Phrygius	De excidio Troiae historia	The Latin Library	dares1.txt=1|dares.txt=0
+latin-library.debury	la	118	Richard de Bury	Philobiblon	The Latin Library	debury.txt
 latin-library.decretum	la	17		Decretum Gelasianum	The Latin Library	decretum.txt
-latin-library.descartes-des-ep	la	8	Descartes	Epistula	The Latin Library	descartes/des.ep.txt
-latin-library.descartes-des-med	la	110	Descartes	Meditatio	The Latin Library	descartes/des.med1.txt=1|descartes/des.med2.txt=2|descartes/des.med3.txt=3|descartes/des.med4.txt=4|descartes/des.med5.txt=5|descartes/des.med6.txt=6
-latin-library.descartes-des-pr	la	5	Descartes	Praefatio	The Latin Library	descartes/des.pr.txt
-latin-library.descartes-des-syn	la	7	Descartes	Synopsis	The Latin Library	descartes/des.syn.txt
+latin-library.descartes-des-ep	la	8	Descartes	Meditationes de prima philosophia, Epistula dedicatoria	The Latin Library	descartes/des.ep.txt
+latin-library.descartes-des-med	la	110	Descartes	Meditationes de prima philosophia	The Latin Library	descartes/des.med1.txt=1|descartes/des.med2.txt=2|descartes/des.med3.txt=3|descartes/des.med4.txt=4|descartes/des.med5.txt=5|descartes/des.med6.txt=6
+latin-library.descartes-des-pr	la	5	Descartes	Meditationes de prima philosophia, Praefatio	The Latin Library	descartes/des.pr.txt
+latin-library.descartes-des-syn	la	7	Descartes	Meditationes de prima philosophia, Synopsis	The Latin Library	descartes/des.syn.txt
 latin-library.dicchristi	la	1		Dic Christi Veritas	The Latin Library	dicchristi.txt
 latin-library.dicquid	la	1		Dic quid agis	The Latin Library	dicquid.txt
 latin-library.diesirae	la	2		Dies Irae	The Latin Library	diesirae.txt
@@ -259,11 +259,11 @@ latin-library.donation	la	20		Donation of Constantine	The Latin Library	donation
 latin-library.dulcesolum	la	1		Dulce Solum	The Latin Library	dulcesolum.txt
 latin-library.dumdiane	la	2	Anonymous	Dum Diane vitrea	The Latin Library	dumdiane.txt
 latin-library.dumdomus	la	1		Dum domus lapidea	The Latin Library	dumdomus.txt
-latin-library.dumestas	la	1		Medieval Latin	The Latin Library	dumestas.txt
+latin-library.dumestas	la	1		Dum estas inchoatur	The Latin Library	dumestas.txt
 latin-library.ebulo	la	76	Petrus de Ebulo	Liber ad honorem Augusti sive de rebus Siculis	The Latin Library	ebulo.txt
-latin-library.egeria	la	115	Egeria	Itinerarium Pars	The Latin Library	egeria1.txt=1|egeria2.txt=2
+latin-library.egeria	la	115	Egeria	Itinerarium	The Latin Library	egeria1.txt=1|egeria2.txt=2
 latin-library.ein	la	56	Einhard	Life of Charlemagne	The Latin Library	ein.txt
-latin-library.enn	la	9		Fragments of Ennius	The Latin Library	enn.txt
+latin-library.enn	la	9	Ennius	Fragmenta	The Latin Library	enn.txt
 latin-library.ennodius	la	36	Ennodius	Panegyricus Regi Theoderico	The Latin Library	ennodius.txt
 latin-library.ep-priapismo	la	19		Epistolae de Priapismo Cleopatrae eiusque Remediis	The Latin Library	ep.priapismo.txt
 latin-library.epistaustras	la	35		Epistolae Austrasicae	The Latin Library	epistaustras.txt
@@ -273,27 +273,27 @@ latin-library.epitomefeliciana	la	45		Epitome Feliciana	The Latin Library	epitom
 latin-library.erasmus-antibarb	la	225	Erasmus	Libri Antibarbarorum	The Latin Library	erasmus/antibarb.txt
 latin-library.erasmus-coll	la	4	Erasmus	Colloquia	The Latin Library	erasmus/coll.txt
 latin-library.erasmus-ep	la	180	Erasmus	Selected Writings	The Latin Library	erasmus/ep.txt
-latin-library.erasmus-inst	la	196	Erasmus	Institutio	The Latin Library	erasmus/inst.txt
+latin-library.erasmus-inst	la	196	Erasmus	Institutio principis Christiani	The Latin Library	erasmus/inst.txt
 latin-library.erasmus-laude	la	33	Erasmus	de Laude Matrimonii	The Latin Library	erasmus/laude.txt
 latin-library.erasmus-moriae	la	178	Erasmus	The Praise of Folly	The Latin Library	erasmus/moriae.txt
 latin-library.erasmus-querela	la	70	Erasmus	Querela Pacis	The Latin Library	erasmus/querela.txt
-latin-library.erchempert	la	90		Erchempert, Historia Langabardorum Beneventarnorum	The Latin Library	erchempert.txt
+latin-library.erchempert	la	90	Erchempert	Historia Langobardorum Beneventanorum	The Latin Library	erchempert.txt
 latin-library.estas	la	1		Estas non apparuit	The Latin Library	estas.txt
 latin-library.eucherius	la	28	Eucherius	De laude eremi	The Latin Library	eucherius.txt
-latin-library.eugenius	la	1	Medieval Latin	Eugenius	The Latin Library	eugenius.txt
+latin-library.eugenius	la	1	Eugenius Vulgarius	O tristia secla priora	The Latin Library	eugenius.txt
 latin-library.eugippius	la	89	Eugippius	Life of Saint Severinus	The Latin Library	eugippius.txt
-latin-library.eutropius-eutropius	la	138	Eutropius	Eutropius	The Latin Library	eutropius/eutropius1.txt=1|eutropius/eutropius2.txt=2|eutropius/eutropius3.txt=3|eutropius/eutropius4.txt=4|eutropius/eutropius5.txt=5|eutropius/eutropius6.txt=6|eutropius/eutropius7.txt=7|eutropius/eutropius8.txt=8|eutropius/eutropius9.txt=9|eutropius/eutropius10.txt=10
-latin-library.exivi	la	31		Exivi de paradiso	The Latin Library	exivi.txt
-latin-library.fabe	la	33		Guido Fabe	The Latin Library	fabe.txt
-latin-library.falcandus	la	264		Hugo Falcandus	The Latin Library	falcandus.txt
-latin-library.falcone	la	275		Chronicon Beneventanum	The Latin Library	falcone.txt
-latin-library.ferraria	la	19		Nicolai Borbonii	The Latin Library	ferraria.txt
-latin-library.ficino	la	21	Marsilio Ficino	Theages	The Latin Library	ficino.txt
-latin-library.fletcher	la	43		Locustae	The Latin Library	fletcher.txt
+latin-library.eutropius-eutropius	la	138	Eutropius	Breviarium historiae romanae	The Latin Library	eutropius/eutropius1.txt=1|eutropius/eutropius2.txt=2|eutropius/eutropius3.txt=3|eutropius/eutropius4.txt=4|eutropius/eutropius5.txt=5|eutropius/eutropius6.txt=6|eutropius/eutropius7.txt=7|eutropius/eutropius8.txt=8|eutropius/eutropius9.txt=9|eutropius/eutropius10.txt=10
+latin-library.exivi	la	31	Clement V	Exivi de paradiso	The Latin Library	exivi.txt
+latin-library.fabe	la	33	Guido Faba	Summa de vitiis et virtutibus	The Latin Library	fabe.txt
+latin-library.falcandus	la	264	Hugo Falcandus	Liber de regno Siciliae	The Latin Library	falcandus.txt
+latin-library.falcone	la	275	Falco of Benevento	Chronicon Beneventanum	The Latin Library	falcone.txt
+latin-library.ferraria	la	19	Nicolaus Borbonius	Ferraria	The Latin Library	ferraria.txt
+latin-library.ficino	la	21	Plato	Theages	The Latin Library	ficino.txt
+latin-library.fletcher	la	43	Phineas Fletcher	Locustae	The Latin Library	fletcher.txt
 latin-library.florus	la	193	Florus	Epitome of Roman Wars	The Latin Library	florus1.txt=1|florus2.txt=2
 latin-library.foedusaeternum	la	4		Eternal Bond of Brothers	The Latin Library	foedusaeternum.txt
-latin-library.forsett	la	59	Pedantius	Act	The Latin Library	forsett1.txt=1|forsett2.txt=2
-latin-library.fortunat	la	1		Venance Fortunat	The Latin Library	fortunat.txt
+latin-library.forsett	la	59	Edward Forsett	Pedantius	The Latin Library	forsett1.txt=1|forsett2.txt=2
+latin-library.fortunat	la	1	Venantius Fortunatus	Vexilla regis prodeunt	The Latin Library	fortunat.txt
 latin-library.fragmentumlaurentianum	la	6		Fragmentum Laurentianum	The Latin Library	fragmentumlaurentianum.txt
 latin-library.fredegarius	la	169	Fredegarius	Chronicon	The Latin Library	fredegarius.txt
 latin-library.frodebertus	la	7		Frodebertus & Importunus	The Latin Library	frodebertus.txt
@@ -304,21 +304,21 @@ latin-library.frontinus-mensoria	la	5	Frontinus	De Arte Mensoria	The Latin Libra
 latin-library.frontinus-qualitate	la	3	Frontinus	De Agrorum Qualitate	The Latin Library	frontinus/qualitate.txt
 latin-library.frontinus-strat	la	185	Frontinus	Strategemata	The Latin Library	frontinus/strat1.txt=1|frontinus/strat2.txt=2|frontinus/strat3.txt=3|frontinus/strat4.txt=4
 latin-library.fronto	la	372	M. Cornelius Fronto	Epistulae	The Latin Library	fronto.txt
-latin-library.fulbert	la	1		St. Fulbert of Chartres	The Latin Library	fulbert.txt
+latin-library.fulbert	la	1	Fulbert of Chartres	Cum telluris vere novo	The Latin Library	fulbert.txt
 latin-library.fulgentius-fulgentius1	la	38	Fulgentius	Mitologiarum Liber I	The Latin Library	fulgentius/fulgentius1.txt
 latin-library.fulgentius-fulgentius2	la	30	Fulgentius	Mitologiarum Liber II	The Latin Library	fulgentius/fulgentius2.txt
 latin-library.fulgentius-fulgentius3	la	28	Fulgentius	Mitologiarum Liber III	The Latin Library	fulgentius/fulgentius3.txt
 latin-library.fulgentius-fulgentius4	la	15	Fulgentius	Expositio Sermonum Antiquorum	The Latin Library	fulgentius/fulgentius4.txt
 latin-library.fulgentius-fulgentius5	la	29	Fulgentius	Expositio Virgilianae	The Latin Library	fulgentius/fulgentius5.txt
 latin-library.gaius	la	309	Gaius	Commentary	The Latin Library	gaius1.txt=1|gaius2.txt=2|gaius3.txt=3|gaius4.txt=4
-latin-library.galileo-galileo-sid	la	74		Galileo Galilei, Sidereus Nuncius	The Latin Library	galileo/galileo.sid.txt
-latin-library.garcilaso	la	7		Garcilaso de la Vega	The Latin Library	garcilaso.txt
-latin-library.garland	la	22		John of Garland	The Latin Library	garland.txt
+latin-library.galileo-galileo-sid	la	74	Galileo Galilei	Sidereus Nuncius	The Latin Library	galileo/galileo.sid.txt
+latin-library.garcilaso	la	7	Garcilaso de la Vega	Carmina	The Latin Library	garcilaso.txt
+latin-library.garland	la	22	John of Garland	Integumenta Ovidii	The Latin Library	garland.txt
 latin-library.gaud	la	1		Gaudeamus Igitur	The Latin Library	gaud.txt
 latin-library.gauss	la	68	Gauss	Demonstratio Nova	The Latin Library	gauss.txt
-latin-library.gellius-gellius	la	556	Gellius	Auli Gellii Noctes Atticae	The Latin Library	gellius/gellius1.txt=1|gellius/gellius2.txt=2|gellius/gellius3.txt=3|gellius/gellius4.txt=4|gellius/gellius5.txt=5|gellius/gellius6.txt=6|gellius/gellius7.txt=7|gellius/gellius8.txt=8|gellius/gellius9.txt=9|gellius/gellius10.txt=10|gellius/gellius11.txt=11|gellius/gellius13.txt=13|gellius/gellius20.txt=20
-latin-library.gellius-gelliuscapitula	la	51	Gellius	Capitula	The Latin Library	gellius/gelliuscapitula.txt
-latin-library.gellius-gelliuspraef	la	8	Gellius	Praefatio	The Latin Library	gellius/gelliuspraef.txt
+latin-library.gellius-gellius	la	556	Gellius	Noctes Atticae	The Latin Library	gellius/gellius1.txt=1|gellius/gellius2.txt=2|gellius/gellius3.txt=3|gellius/gellius4.txt=4|gellius/gellius5.txt=5|gellius/gellius6.txt=6|gellius/gellius7.txt=7|gellius/gellius8.txt=8|gellius/gellius9.txt=9|gellius/gellius10.txt=10|gellius/gellius11.txt=11|gellius/gellius13.txt=13|gellius/gellius20.txt=20
+latin-library.gellius-gelliuscapitula	la	51	Gellius	Noctes Atticae, Capitula	The Latin Library	gellius/gelliuscapitula.txt
+latin-library.gellius-gelliuspraef	la	8	Gellius	Noctes Atticae, Praefatio	The Latin Library	gellius/gelliuspraef.txt
 latin-library.germanicus	la	34	Germanicus	Aratea	The Latin Library	germanicus.txt
 latin-library.gestafrancorum-gestafrancorum1	la	12		Gesta Francorum I	The Latin Library	gestafrancorum/gestafrancorum1.txt
 latin-library.gestafrancorum-gestafrancorum2	la	11		Gesta Francorum II	The Latin Library	gestafrancorum/gestafrancorum2.txt
@@ -335,36 +335,36 @@ latin-library.gioacchino	la	137	Gioacchino da Fiore	Adversus Iudeos	The Latin Li
 latin-library.godfrey-epigrammata	la	52	Godfrey of Winchester	Epigrammata	The Latin Library	godfrey.epigrammata.txt
 latin-library.godfrey-epigrammatahist	la	10	Godfrey of Winchester	Epigrammata Historica	The Latin Library	godfrey.epigrammatahist.txt
 latin-library.grattius	la	25	Grattius	Cynegetica	The Latin Library	grattius.txt
-latin-library.gravissimas	la	13		Inter Gravissimas	The Latin Library	gravissimas.txt
-latin-library.greg	la	6		Letter of Gregory the Great	The Latin Library	greg.txt
+latin-library.gravissimas	la	13	Gregory XIII	Inter gravissimas	The Latin Library	gravissimas.txt
+latin-library.greg	la	6	Gregory the Great	Epistola ad Constantinam Augustam	The Latin Library	greg.txt
 latin-library.gregdecretals	la	2692	Gregory IX	Decretals	The Latin Library	gregdecretals1.txt=1|gregdecretals2.txt=2|gregdecretals3.txt=3|gregdecretals4.txt=4|gregdecretals5.txt=5
 latin-library.gregory7	la	123	Gregory VII	Epistolae Vagantes	The Latin Library	gregory7.txt
-latin-library.gregorytours-gregorytours	la	880	Gregory of Tours	Gregorytours	The Latin Library	gregorytours/gregorytours1.txt=1|gregorytours/gregorytours2.txt=2|gregorytours/gregorytours3.txt=3|gregorytours/gregorytours4.txt=4|gregorytours/gregorytours5.txt=5|gregorytours/gregorytours6.txt=6|gregorytours/gregorytours7.txt=7|gregorytours/gregorytours8.txt=8|gregorytours/gregorytours9.txt=9|gregorytours/gregorytours10.txt=10
-latin-library.gwinne1	la	44	Nero	Act I	The Latin Library	gwinne1.txt
-latin-library.gwinne2	la	29	Nero	Act II	The Latin Library	gwinne2.txt
-latin-library.gwinne3	la	43	Nero	Act III	The Latin Library	gwinne3.txt
-latin-library.gwinne4	la	42	Nero	Act IV	The Latin Library	gwinne4.txt
-latin-library.gwinne5-1	la	25	Nero	Act V.1	The Latin Library	gwinne5.1.txt
-latin-library.gwinne5-2	la	27	Nero	Act V.2	The Latin Library	gwinne5.2.txt
-latin-library.gwinne5-3	la	16	Nero	Act V.3	The Latin Library	gwinne5.3.txt
-latin-library.gwinne5-4	la	25	Nero	Act V.4	The Latin Library	gwinne5.4.txt
-latin-library.halley	la	2		Edmond Halley (1656–1742)	The Latin Library	halley.txt
+latin-library.gregorytours-gregorytours	la	880	Gregory of Tours	Historiae Ecclesiasticae Francorum Libri Decem	The Latin Library	gregorytours/gregorytours1.txt=1|gregorytours/gregorytours2.txt=2|gregorytours/gregorytours3.txt=3|gregorytours/gregorytours4.txt=4|gregorytours/gregorytours5.txt=5|gregorytours/gregorytours6.txt=6|gregorytours/gregorytours7.txt=7|gregorytours/gregorytours8.txt=8|gregorytours/gregorytours9.txt=9|gregorytours/gregorytours10.txt=10
+latin-library.gwinne1	la	44	Matthew Gwinne	Nero, Actus I	The Latin Library	gwinne1.txt
+latin-library.gwinne2	la	29	Matthew Gwinne	Nero, Actus II	The Latin Library	gwinne2.txt
+latin-library.gwinne3	la	43	Matthew Gwinne	Nero, Actus III	The Latin Library	gwinne3.txt
+latin-library.gwinne4	la	42	Matthew Gwinne	Nero, Actus IV	The Latin Library	gwinne4.txt
+latin-library.gwinne5-1	la	25	Matthew Gwinne	Nero, Actus V, Pars 1	The Latin Library	gwinne5.1.txt
+latin-library.gwinne5-2	la	27	Matthew Gwinne	Nero, Actus V, Pars 2	The Latin Library	gwinne5.2.txt
+latin-library.gwinne5-3	la	16	Matthew Gwinne	Nero, Actus V, Pars 3	The Latin Library	gwinne5.3.txt
+latin-library.gwinne5-4	la	25	Matthew Gwinne	Nero, Actus V, Pars 4	The Latin Library	gwinne5.4.txt
+latin-library.halley	la	2	Edmond Halley	In Newtoni Principia	The Latin Library	halley.txt
 latin-library.hebet	la	1		Hebet Sidus Leti Visus	The Latin Library	hebet.txt
 latin-library.henry	la	39		Correspondence of Henry	The Latin Library	henry1.txt=1|henry2.txt=2|henry3.txt=3
 latin-library.henrysettimello	la	44	Henry of Settimello	Elegia	The Latin Library	henrysettimello.txt
-latin-library.hipp	la	14	Pseudo-Plato	Hipp	The Latin Library	hipp.txt
+latin-library.hipp	la	14	Pseudo-Plato	Hipparchus	The Latin Library	hipp.txt
 latin-library.histapoll	la	81		Historia Apollonii regis Tyri	The Latin Library	histapoll.txt
 latin-library.histbrit	la	67		Historia Brittonum	The Latin Library	histbrit.txt
-latin-library.holberg	la	211	Augustin Tünger	Holberg	The Latin Library	holberg.txt
+latin-library.holberg	la	211	Ludvig Holberg	Epigrammata	The Latin Library	holberg.txt
 latin-library.horace-arspoet	la	23	Horace	Ars Poetica	The Latin Library	horace/arspoet.txt
 latin-library.horace-carm	la	109	Horace	Odes	The Latin Library	horace/carm1.txt=1|horace/carm2.txt=2|horace/carm3.txt=3|horace/carm4.txt=4
 latin-library.horace-carmsaec	la	3	Horace	Carmen Saeculare	The Latin Library	horace/carmsaec.txt
 latin-library.horace-ep	la	22	Horace	Epodes	The Latin Library	horace/ep.txt
 latin-library.horace-epist	la	70	Horace	Epistulae	The Latin Library	horace/epist1.txt=1|horace/epist2.txt=2
 latin-library.horace-serm	la	101	Horace	Sermonum	The Latin Library	horace/serm1.txt=1|horace/serm2.txt=2
-latin-library.hrabanus	la	1		Hrabanus Maurus	The Latin Library	hrabanus.txt
-latin-library.hugo-hugo	la	199	Hugo of St. Victor	Didascalicon	The Latin Library	hugo/hugo1.txt=1|hugo/hugo2.txt=2|hugo/hugo3.txt=3|hugo/hugo4.txt=4|hugo/hugo5.txt=5|hugo/hugo6.txt=6
-latin-library.hugo-hugo-solo	la	54		Hugo of Saint Victor	The Latin Library	hugo/hugo.solo.txt
+latin-library.hrabanus	la	1	Rabanus Maurus	Carmina	The Latin Library	hrabanus.txt
+latin-library.hugo-hugo	la	199	Hugh of Saint-Victor	Didascalicon	The Latin Library	hugo/hugo1.txt=1|hugo/hugo2.txt=2|hugo/hugo3.txt=3|hugo/hugo4.txt=4|hugo/hugo5.txt=5|hugo/hugo6.txt=6
+latin-library.hugo-hugo-solo	la	54	Hugh of Saint-Victor	Soliloquium de arrha animae	The Latin Library	hugo/hugo.solo.txt
 latin-library.hydatiuschronicon	la	42	Hydatius	Chronicon	The Latin Library	hydatiuschronicon.txt
 latin-library.hydatiusfasti	la	47	Hydatius	Fasti	The Latin Library	hydatiusfasti.txt
 latin-library.hyginus-hyginus	la	251	Hyginus	de Astronomia	The Latin Library	hyginus/hyginus1.txt=1|hyginus/hyginus2.txt=2|hyginus/hyginus3.txt=3|hyginus/hyginus4.txt=4|hyginus/hyginus5.txt=5|hyginus/hyginus6.txt=6
@@ -375,22 +375,22 @@ latin-library.innocent1	la	103	Lotario dei Segni	De Miseria Condicionis Humane	T
 latin-library.innocent2	la	27	Lotario dei Segni	Dialogus inter Deum et Peccatorem	The Latin Library	innocent2.txt
 latin-library.inquisitio	la	29		Inquisitio	The Latin Library	inquisitio.txt
 latin-library.inscriptions	la	6		Inscriptiones	The Latin Library	inscriptions.txt
-latin-library.iordanes1	la	148		Iordanis de Origine Actibusque Getarum	The Latin Library	iordanes1.txt
+latin-library.iordanes1	la	148	Iordanes	De origine actibusque Getarum	The Latin Library	iordanes1.txt
 latin-library.iordanes2	la	133	Iordanes	De summa temporum vel origine actibusque gentis Romanorum	The Latin Library	iordanes2.txt
 latin-library.ipsavivere	la	1	Anonymous	Ipsa vivere mihi reddidit!	The Latin Library	ipsavivere.txt
 latin-library.isidore	la	1222	Isidore of Seville	Etymologiae	The Latin Library	isidore/1.txt=1|isidore/2.txt=2|isidore/3.txt=3|isidore/4.txt=4|isidore/5.txt=5|isidore/6.txt=6|isidore/7.txt=7|isidore/8.txt=8|isidore/9.txt=9|isidore/10.txt=10|isidore/11.txt=11|isidore/12.txt=12|isidore/13.txt=13|isidore/14.txt=14|isidore/15.txt=15|isidore/16.txt=16|isidore/17.txt=17|isidore/18.txt=18|isidore/19.txt=19|isidore/20.txt=20
 latin-library.isidore-historia	la	52	Isidore of Seville	Historia de regibus Gothorum, Vandalorum et Suevorum	The Latin Library	isidore/historia.txt
-latin-library.isidore-sententiae	la	336	Isidore of Seville	Sentientiae	The Latin Library	isidore/sententiae1.txt=1|isidore/sententiae2.txt=2|isidore/sententiae3.txt=3
-latin-library.janus	la	27		Janus	The Latin Library	janus1.txt=1|janus2.txt=2
+latin-library.isidore-sententiae	la	336	Isidore of Seville	Sententiae	The Latin Library	isidore/sententiae1.txt=1|isidore/sententiae2.txt=2|isidore/sententiae3.txt=3
+latin-library.janus	la	27	Janus Secundus	Basia	The Latin Library	janus1.txt=1|janus2.txt=2
 latin-library.jerome-contraioannem	la	93	St. Jerome	Contra Ioannem	The Latin Library	jerome/contraioannem.txt
-latin-library.jerome-epistulae	la	38		Sancti Hieronymi Epistulae, 1-10	The Latin Library	jerome/epistulae.txt
+latin-library.jerome-epistulae	la	38	Jerome	Epistulae I-X	The Latin Library	jerome/epistulae.txt
 latin-library.jerome-vitamalchus	la	15	Jerome	Life of Malchus	The Latin Library	jerome/vitamalchus.txt
 latin-library.jerome-vitapauli	la	18	Jerome	Life of Paul	The Latin Library	jerome/vitapauli.txt
-latin-library.johannes	la	83		Johannes de Plano Carpini	The Latin Library	johannes.txt
-latin-library.junillus	la	73		Junillus	The Latin Library	junillus.txt
+latin-library.johannes	la	83	Johannes de Plano Carpini	Historia Mongalorum	The Latin Library	johannes.txt
+latin-library.junillus	la	73	Junillus	Instituta regularia divinae legis	The Latin Library	junillus.txt
 latin-library.justin	la	460	Justin	Epitome of Pompeius Trogus	The Latin Library	justin/1.txt=1|justin/2.txt=2|justin/3.txt=3|justin/4.txt=4|justin/5.txt=5|justin/6.txt=6|justin/7.txt=7|justin/8.txt=8|justin/9.txt=9|justin/10.txt=10|justin/11.txt=11|justin/12.txt=12|justin/13.txt=13|justin/14.txt=14|justin/15.txt=15|justin/16.txt=16|justin/17.txt=17|justin/18.txt=18|justin/19.txt=19|justin/20.txt=20|justin/21.txt=21|justin/22.txt=22|justin/23.txt=23|justin/24.txt=24|justin/25.txt=25|justin/26.txt=26|justin/27.txt=27|justin/28.txt=28|justin/29.txt=29|justin/30.txt=30|justin/31.txt=31|justin/32.txt=32|justin/33.txt=33|justin/34.txt=34|justin/35.txt=35|justin/36.txt=36|justin/37.txt=37|justin/38.txt=38|justin/39.txt=39|justin/40.txt=40|justin/41.txt=41|justin/42.txt=42|justin/43.txt=43|justin/44.txt=44
-latin-library.justin-praefatio	la	2	Justin	Praefatio	The Latin Library	justin/praefatio.txt
-latin-library.justin-prologi	la	22	Justin	Prologues	The Latin Library	justin/prologi.txt
+latin-library.justin-praefatio	la	2	Justin	Epitome of Pompeius Trogus, Praefatio	The Latin Library	justin/praefatio.txt
+latin-library.justin-prologi	la	22	Justin	Epitome of Pompeius Trogus, Prologi	The Latin Library	justin/prologi.txt
 latin-library.justinian-codex	la	3105	Justinian	Codex of Justinian	The Latin Library	justinian/codex1.txt=1|justinian/codex2.txt=2|justinian/codex3.txt=3|justinian/codex4.txt=4|justinian/codex5.txt=5|justinian/codex6.txt=6|justinian/codex7.txt=7|justinian/codex8.txt=8|justinian/codex9.txt=9|justinian/codex10.txt=10|justinian/codex11.txt=11|justinian/codex12.txt=12
 latin-library.justinian-digest	la	7011	Justinian	Digest of Justinian	The Latin Library	justinian/digest1.txt=1|justinian/digest2.txt=2|justinian/digest3.txt=3|justinian/digest4.txt=4|justinian/digest5.txt=5|justinian/digest6.txt=6|justinian/digest7.txt=7|justinian/digest8.txt=8|justinian/digest9.txt=9|justinian/digest10.txt=10|justinian/digest11.txt=11|justinian/digest12.txt=12|justinian/digest13.txt=13|justinian/digest14.txt=14|justinian/digest15.txt=15|justinian/digest16.txt=16|justinian/digest17.txt=17|justinian/digest18.txt=18|justinian/digest19.txt=19|justinian/digest20.txt=20|justinian/digest21.txt=21|justinian/digest22.txt=22|justinian/digest23.txt=23|justinian/digest24.txt=24|justinian/digest25.txt=25|justinian/digest26.txt=26|justinian/digest27.txt=27|justinian/digest28.txt=28|justinian/digest29.txt=29|justinian/digest30.txt=30|justinian/digest31.txt=31|justinian/digest32.txt=32|justinian/digest33.txt=33|justinian/digest34.txt=34|justinian/digest35.txt=35|justinian/digest36.txt=36|justinian/digest37.txt=37|justinian/digest38.txt=38|justinian/digest39.txt=39|justinian/digest40.txt=40|justinian/digest41.txt=41|justinian/digest42.txt=42|justinian/digest43.txt=43|justinian/digest44.txt=44|justinian/digest45.txt=45|justinian/digest46.txt=46|justinian/digest47.txt=47|justinian/digest48.txt=48|justinian/digest49.txt=49|justinian/digest50.txt=50
 latin-library.justinian-institutes	la	374	Justinian	The Institutes of Justinian	The Latin Library	justinian/institutes1.txt=1|justinian/institutes2.txt=2|justinian/institutes3.txt=3|justinian/institutes4.txt=4
@@ -401,19 +401,19 @@ latin-library.kempis-kempis	la	281	Thomas à Kempis	De Imitatione Christi Liber 
 latin-library.kepler-strena	la	46	Joannis Kepleri	Strena Seu De Nive Sexangula	The Latin Library	kepler/strena.txt
 latin-library.lactantius-demort	la	80	Lactantius	de Mortibus Persecutorum	The Latin Library	lactantius/demort.txt
 latin-library.lactantius-divinst1	la	123	Lactantius	Divinarum Institutionum Liber I	The Latin Library	lactantius/divinst1.txt
-latin-library.landor1795	la	19	The Poems of W. S. Landor, 1795	Poematum Latinorum Libellus	The Latin Library	landor1795.txt
-latin-library.landor1806	la	23		Simonidea, 1806	The Latin Library	landor1806.txt
-latin-library.landor1810	la	4	Landor	Simonidea, 1806	The Latin Library	landor1810.txt
-latin-library.landor-1858	la	22		Dry Sticks Fagoted, 1858	The Latin Library	landor.1858.txt
+latin-library.landor1795	la	19	Walter Savage Landor	Poematum Latinorum libellus	The Latin Library	landor1795.txt
+latin-library.landor1806	la	23	Walter Savage Landor	Simonidea, 1806	The Latin Library	landor1806.txt
+latin-library.landor1810	la	4	Walter Savage Landor	Ad Gustavum Regem, 1810	The Latin Library	landor1810.txt
+latin-library.landor-1858	la	22	Walter Savage Landor	Dry Sticks Fagoted, 1858	The Latin Library	landor.1858.txt
 latin-library.legenda-stephani	la	26		Legenda Maior Sancti Regis Stephani	The Latin Library	legenda.stephani.txt
 latin-library.leo	la	124	Leo of Naples	Historia de preliis Alexandri Magni	The Latin Library	leo1.txt=1|leo2.txt=2|leo3.txt=3
-latin-library.leothegreat-quadragesima	la	16	Leo the Great	Quadragesima	The Latin Library	leothegreat/quadragesima1.txt=1|leothegreat/quadragesima2.txt=2
+latin-library.leothegreat-quadragesima	la	16	Leo the Great	Sermones de Quadragesima	The Latin Library	leothegreat/quadragesima1.txt=1|leothegreat/quadragesima2.txt=2
 latin-library.letabundus	la	1	Anonymous	Letabundus rediit	The Latin Library	letabundus.txt
-latin-library.levis	la	1	Medieval Latin	Levis	The Latin Library	levis.txt
+latin-library.levis	la	1		Levis exsurgit Zephyrus	The Latin Library	levis.txt
 latin-library.lhomond-historiae	la	37	Lhomond	Epitome historiae sacrae	The Latin Library	lhomond.historiae.txt
 latin-library.lhomond-viris	la	204	Lhomond	de viris illustribus	The Latin Library	lhomond.viris.txt
 latin-library.liberpontificalis1	la	110		Liber Pontificalis	The Latin Library	liberpontificalis1.txt
-latin-library.livy-liv	la	3612	Livy	Liv	The Latin Library	livy/liv.1.txt=1|livy/liv.2.txt=2|livy/liv.3.txt=3|livy/liv.4.txt=4|livy/liv.5.txt=5|livy/liv.6.txt=6|livy/liv.7.txt=7|livy/liv.8.txt=8|livy/liv.9.txt=9|livy/liv.10.txt=10|livy/liv.21.txt=21|livy/liv.22.txt=22|livy/liv.23.txt=23|livy/liv.24.txt=24|livy/liv.25.txt=25|livy/liv.26.txt=26|livy/liv.27.txt=27|livy/liv.28.txt=28|livy/liv.29.txt=29|livy/liv.30.txt=30|livy/liv.31.txt=31|livy/liv.32.txt=32|livy/liv.33.txt=33|livy/liv.34.txt=34|livy/liv.35.txt=35|livy/liv.36.txt=36|livy/liv.37.txt=37|livy/liv.38.txt=38|livy/liv.39.txt=39|livy/liv.40.txt=40|livy/liv.41.txt=41|livy/liv.42.txt=42|livy/liv.43.txt=43|livy/liv.44.txt=44|livy/liv.45.txt=45
+latin-library.livy-liv	la	3612	Livy	Ab urbe condita	The Latin Library	livy/liv.1.txt=1|livy/liv.2.txt=2|livy/liv.3.txt=3|livy/liv.4.txt=4|livy/liv.5.txt=5|livy/liv.6.txt=6|livy/liv.7.txt=7|livy/liv.8.txt=8|livy/liv.9.txt=9|livy/liv.10.txt=10|livy/liv.21.txt=21|livy/liv.22.txt=22|livy/liv.23.txt=23|livy/liv.24.txt=24|livy/liv.25.txt=25|livy/liv.26.txt=26|livy/liv.27.txt=27|livy/liv.28.txt=28|livy/liv.29.txt=29|livy/liv.30.txt=30|livy/liv.31.txt=31|livy/liv.32.txt=32|livy/liv.33.txt=33|livy/liv.34.txt=34|livy/liv.35.txt=35|livy/liv.36.txt=36|livy/liv.37.txt=37|livy/liv.38.txt=38|livy/liv.39.txt=39|livy/liv.40.txt=40|livy/liv.41.txt=41|livy/liv.42.txt=42|livy/liv.43.txt=43|livy/liv.44.txt=44|livy/liv.45.txt=45
 latin-library.livy-liv-per1	la	3	Livy	Periocha I	The Latin Library	livy/liv.per1.txt
 latin-library.livy-liv-per2	la	3	Livy	Periocha II	The Latin Library	livy/liv.per2.txt
 latin-library.livy-liv-per3	la	2	Livy	Periocha III	The Latin Library	livy/liv.per3.txt
@@ -480,7 +480,7 @@ latin-library.livy-liv-per63	la	1	Livy	Periocha LXIII	The Latin Library	livy/liv
 latin-library.livy-liv-per64	la	1	Livy	Periocha LXIV	The Latin Library	livy/liv.per64.txt
 latin-library.livy-liv-per65	la	1	Livy	Periocha LXV	The Latin Library	livy/liv.per65.txt
 latin-library.livy-liv-per66	la	1	Livy	Periocha LXVI	The Latin Library	livy/liv.per66.txt
-latin-library.livy-liv-per67	la	1	Livy	>Periocha LXVII	The Latin Library	livy/liv.per67.txt
+latin-library.livy-liv-per67	la	1	Livy	Periocha LXVII	The Latin Library	livy/liv.per67.txt
 latin-library.livy-liv-per68	la	1	Livy	Periocha LXVIII	The Latin Library	livy/liv.per68.txt
 latin-library.livy-liv-per69	la	1	Livy	Periocha LXIX	The Latin Library	livy/liv.per69.txt
 latin-library.livy-liv-per70	la	1	Livy	Periocha LXX	The Latin Library	livy/liv.per70.txt
@@ -556,45 +556,45 @@ latin-library.livy-liv-per141	la	1	Livy	Periocha CXLI	The Latin Library	livy/liv
 latin-library.livy-liv-per142	la	1	Livy	Periocha CXLII	The Latin Library	livy/liv.per142.txt
 latin-library.livy-liv-pr	la	3	Livy	Preface	The Latin Library	livy/liv.pr.txt
 latin-library.lotichius	la	1	Lotichius	De puella infelici	The Latin Library	lotichius.txt
-latin-library.lucan-lucan	la	391	Lucan	Lucan	The Latin Library	lucan/lucan1.txt=1|lucan/lucan2.txt=2|lucan/lucan3.txt=3|lucan/lucan4.txt=4|lucan/lucan5.txt=5|lucan/lucan6.txt=6|lucan/lucan7.txt=7|lucan/lucan8.txt=8|lucan/lucan9.txt=9|lucan/lucan10.txt=10
+latin-library.lucan-lucan	la	391	Lucan	Pharsalia	The Latin Library	lucan/lucan1.txt=1|lucan/lucan2.txt=2|lucan/lucan3.txt=3|lucan/lucan4.txt=4|lucan/lucan5.txt=5|lucan/lucan6.txt=6|lucan/lucan7.txt=7|lucan/lucan8.txt=8|lucan/lucan9.txt=9|lucan/lucan10.txt=10
 latin-library.lucernarium	la	1		Ad Lucernarium	The Latin Library	lucernarium.txt
 latin-library.lucretius-lucretius	la	345	Lucretius	De Rerum Natura	The Latin Library	lucretius/lucretius1.txt=1|lucretius/lucretius2.txt=2|lucretius/lucretius3.txt=3|lucretius/lucretius4.txt=4|lucretius/lucretius5.txt=5|lucretius/lucretius6.txt=6
 latin-library.luther-95	la	12	Luther	95 Theses	The Latin Library	luther.95.txt
 latin-library.luther-lteramus	la	6	Luther	Letter to Erasmus	The Latin Library	luther.lteramus.txt
-latin-library.luther-praef	la	17	Luther	Praefatio	The Latin Library	luther.praef.txt
-latin-library.macarius1	la	34	Marcarius the Great	Apophthegmata	The Latin Library	macarius1.txt
-latin-library.macarius	la	11		Macarius of Alexandria	The Latin Library	macarius.txt
+latin-library.luther-praef	la	17	Luther	Praefatio operum Latinorum	The Latin Library	luther.praef.txt
+latin-library.macarius1	la	34	Macarius of Egypt	Apophthegmata	The Latin Library	macarius1.txt
+latin-library.macarius	la	11	Macarius of Alexandria	Regula ad monachos	The Latin Library	macarius.txt
 latin-library.magnacarta	la	26		Magna Carta	The Latin Library	magnacarta.txt
-latin-library.maidstone	la	13		Martyrium Ricardi Archiepiscopi	The Latin Library	maidstone.txt
+latin-library.maidstone	la	13	Clement Maidstone	Martyrium Ricardi Archiepiscopi	The Latin Library	maidstone.txt
 latin-library.malaterra	la	288	Gaufredo Malaterra	De rebus gestis Rogerii Calabriae et Siciliae Comitis et Roberti…	The Latin Library	malaterra1.txt=1|malaterra2.txt=2|malaterra3.txt=3|malaterra4.txt=4
-latin-library.manilius1	la	42		Manilius, Liber I	The Latin Library	manilius1.txt
-latin-library.manilius2	la	46		Manilius, Liber II	The Latin Library	manilius2.txt
-latin-library.manilius3	la	33		Manilius, Liber IIi	The Latin Library	manilius3.txt
-latin-library.manilius4	la	45		Manilius, Liber IV	The Latin Library	manilius4.txt
-latin-library.manilius5	la	35		Manilius, Liber V	The Latin Library	manilius5.txt
+latin-library.manilius1	la	42	Manilius	Astronomica, Liber I	The Latin Library	manilius1.txt
+latin-library.manilius2	la	46	Manilius	Astronomica, Liber II	The Latin Library	manilius2.txt
+latin-library.manilius3	la	33	Manilius	Astronomica, Liber III	The Latin Library	manilius3.txt
+latin-library.manilius4	la	45	Manilius	Astronomica, Liber IV	The Latin Library	manilius4.txt
+latin-library.manilius5	la	35	Manilius	Astronomica, Liber V	The Latin Library	manilius5.txt
 latin-library.mapps1	la	11	Walter Mapps	de Mauro et Zoilo	The Latin Library	mapps1.txt
 latin-library.mapps2	la	13	Walter Mapps	de Phillide et Flora	The Latin Library	mapps2.txt
 latin-library.marbodus	la	12	Marbodus	Libellus de ornamentis verborum	The Latin Library	marbodus.txt
-latin-library.marcellinus	la	158		Marcellinus Comes	The Latin Library	marcellinus1.txt=1|marcellinus2.txt=2
-latin-library.martial-mart	la	432	Martial	Mart	The Latin Library	martial/mart1.txt=1|martial/mart2.txt=2|martial/mart3.txt=3|martial/mart4.txt=4|martial/mart5.txt=5|martial/mart6.txt=6|martial/mart7.txt=7|martial/mart8.txt=8|martial/mart9.txt=9|martial/mart10.txt=10|martial/mart11.txt=11|martial/mart12.txt=12|martial/mart13.txt=13|martial/mart14.txt=14
+latin-library.marcellinus	la	158	Marcellinus Comes	Chronicum	The Latin Library	marcellinus1.txt=1|marcellinus2.txt=2
+latin-library.martial-mart	la	432	Martial	Epigrammata	The Latin Library	martial/mart1.txt=1|martial/mart2.txt=2|martial/mart3.txt=3|martial/mart4.txt=4|martial/mart5.txt=5|martial/mart6.txt=6|martial/mart7.txt=7|martial/mart8.txt=8|martial/mart9.txt=9|martial/mart10.txt=10|martial/mart11.txt=11|martial/mart12.txt=12|martial/mart13.txt=13|martial/mart14.txt=14
 latin-library.martial-mart-spec	la	11	Martial	Liber de Spectaculis	The Latin Library	martial/mart.spec.txt
 latin-library.martinbraga-capitula	la	32	Martin of Braga	Capitula ex orientalium patrum synodis	The Latin Library	martinbraga/capitula.txt
 latin-library.martinbraga-concilium	la	32	Martin of Braga	Concilium Bracarense	The Latin Library	martinbraga/concilium1.txt=1|martinbraga/concilium2.txt=2
 latin-library.martinbraga-exhortatio	la	10	Martin of Braga	Exhortatio Humilitatis	The Latin Library	martinbraga/exhortatio.txt
 latin-library.martinbraga-formula	la	16	Martin of Braga	Formula Vitae Honestae	The Latin Library	martinbraga/formula.txt
-latin-library.martinbraga-ira	la	16	Martin of Braga	Ira	The Latin Library	martinbraga/ira.txt
+latin-library.martinbraga-ira	la	16	Martin of Braga	De ira	The Latin Library	martinbraga/ira.txt
 latin-library.martinbraga-pascha	la	9	Martin of Braga	de Pascha	The Latin Library	martinbraga/pascha.txt
 latin-library.martinbraga-poems	la	2	Martin of Braga	Versus	The Latin Library	martinbraga/poems.txt
 latin-library.martinbraga-repellenda	la	8	Martin of Braga	pro Repellenda Iactantia	The Latin Library	martinbraga/repellenda.txt
 latin-library.martinbraga-rusticus	la	22	Martin of Braga	de Correctione Rusticorum	The Latin Library	martinbraga/rusticus.txt
 latin-library.martinbraga-sententiae	la	31	Martin of Braga	Sententiae Patrum Aegyptiorum	The Latin Library	martinbraga/sententiae.txt
 latin-library.martinbraga-superbia	la	9	Martin of Braga	Item de Superbia	The Latin Library	martinbraga/superbia.txt
-latin-library.martinbraga-trina	la	5	Martin of Braga	Trina	The Latin Library	martinbraga/trina.txt
-latin-library.marullo	la	3		Michele Marullo	The Latin Library	marullo.txt
-latin-library.marx	la	6		Karl Marx	The Latin Library	marx.txt
+latin-library.martinbraga-trina	la	5	Martin of Braga	De trina mersione	The Latin Library	martinbraga/trina.txt
+latin-library.marullo	la	3	Michele Marullo	Epigrammata selecta	The Latin Library	marullo.txt
+latin-library.marx	la	6	Karl Marx	Examinatio Maturitatis, 1835	The Latin Library	marx.txt
 latin-library.maximianus	la	31	Maximianus	Elegies	The Latin Library	maximianus.txt
-latin-library.may-may	la	127	Thomas May	May	The Latin Library	may/may1.txt=1|may/may2.txt=2|may/may3.txt=3|may/may4.txt=4|may/may5.txt=5|may/may6.txt=6|may/may7.txt=7
-latin-library.may-maytitle	la	1	Thomas May	Title Page	The Latin Library	may/maytitle.txt
+latin-library.may-may	la	127	Thomas May	Supplementum Lucani	The Latin Library	may/may1.txt=1|may/may2.txt=2|may/may3.txt=3|may/may4.txt=4|may/may5.txt=5|may/may6.txt=6|may/may7.txt=7
+latin-library.may-maytitle	la	1	Thomas May	Supplementum Lucani, Title Page	The Latin Library	may/maytitle.txt
 latin-library.melanchthon-conf	la	77	Melanchthon	The Augsburg Confession	The Latin Library	melanchthon/conf.txt
 latin-library.melanchthon-hist	la	76	Melanchthon	Life of Luther	The Latin Library	melanchthon/hist.txt
 latin-library.melanchthon-laude	la	13	Melanchthon	De Laude Vitae Scholasticae Oratio	The Latin Library	melanchthon/laude.txt
@@ -606,11 +606,11 @@ latin-library.mirabilia	la	33		Mirabilia Urbis Romae	The Latin Library	mirabilia
 latin-library.mirandola-mir	la	22	Pico della Mirandola	Carmina Ioannis Pici Mirandulae	The Latin Library	mirandola/mir1.txt=1|mirandola/mir2.txt=2|mirandola/mir3.txt=3|mirandola/mir4.txt=4|mirandola/mir5.txt=5|mirandola/mir6.txt=6|mirandola/mir7.txt=7|mirandola/mir8.txt=8|mirandola/mir9.txt=9
 latin-library.mirandola-oratio	la	58	Pico della Mirandola	Oratio de hominis dignitate	The Latin Library	mirandola/oratio.txt
 latin-library.montanus	la	6	Fabricius Montanus	De Wilhelmo Thellio elegia	The Latin Library	montanus.txt
-latin-library.more	la	195		Thomas More	The Latin Library	more.txt
+latin-library.more	la	195	Thomas More	Utopia	The Latin Library	more.txt
 latin-library.musavenit	la	1		Musa venit carmine	The Latin Library	musavenit.txt
-latin-library.naevius	la	6		Naevius	The Latin Library	naevius.txt
-latin-library.navagero	la	48		Naugerius	The Latin Library	navagero.txt
-latin-library.nemesianus	la	15	Nemesianus	Ecloga	The Latin Library	nemesianus1.txt=1|nemesianus2.txt=2|nemesianus3.txt=3|nemesianus4.txt=4
+latin-library.naevius	la	6	Naevius	Fragmenta	The Latin Library	naevius.txt
+latin-library.navagero	la	48	Andrea Navagero	Lusus	The Latin Library	navagero.txt
+latin-library.nemesianus	la	15	Nemesianus	Eclogae	The Latin Library	nemesianus1.txt=1|nemesianus2.txt=2|nemesianus3.txt=3|nemesianus4.txt=4
 latin-library.nepos-nepos-age	la	10	Nepos	Life of Agesilaus	The Latin Library	nepos/nepos.age.txt
 latin-library.nepos-nepos-alc	la	15	Nepos	Life of Alcibiades	The Latin Library	nepos/nepos.alc.txt
 latin-library.nepos-nepos-aris	la	3	Nepos	Life of Aristides	The Latin Library	nepos/nepos.aris.txt
@@ -642,18 +642,18 @@ latin-library.newton-capita	la	3	Newton	Index Capitum from the Principia	The Lat
 latin-library.newton-leges	la	1	Newton	Leges Motus from the Principia	The Latin Library	newton.leges.txt
 latin-library.newton-regulae	la	4	Newton	Regulae Philosophandi from the Principia	The Latin Library	newton.regulae.txt
 latin-library.newton-scholium	la	10	Newton	Scholium Generale from the Principia	The Latin Library	newton.scholium.txt
-latin-library.nithardus	la	88		Nithardus, Historiae	The Latin Library	nithardus1.txt=1|nithardus2.txt=2|nithardus3.txt=3|nithardus4.txt=4
+latin-library.nithardus	la	88	Nithard	Historiae	The Latin Library	nithardus1.txt=1|nithardus2.txt=2|nithardus3.txt=3|nithardus4.txt=4
 latin-library.nivis	la	2		Nivis Natus	The Latin Library	nivis.txt
 latin-library.nobilis	la	1		Nobilis, me	The Latin Library	nobilis.txt
 latin-library.notitia	la	97		Notitia Dignitatum	The Latin Library	notitia1.txt=1|notitia2.txt=2
-latin-library.novatian	la	135		Novatian	The Latin Library	novatian.txt
-latin-library.obsequens	la	40		Julius Obsequens	The Latin Library	obsequens.txt
+latin-library.novatian	la	135	Novatianus	De Trinitate	The Latin Library	novatian.txt
+latin-library.obsequens	la	40	Julius Obsequens	Liber prodigiorum	The Latin Library	obsequens.txt
 latin-library.omnegenus	la	1		Omne genus demoniorum	The Latin Library	omnegenus.txt
 latin-library.oratio-stephani	la	7		Oratio Stephani de Varda	The Latin Library	oratio.stephani.txt
-latin-library.oresmius	la	69		Oresimius	The Latin Library	oresmius.txt
+latin-library.oresmius	la	69	Nicole Oresme	De moneta	The Latin Library	oresmius.txt
 latin-library.origo	la	7		Origo gentis Langobardorum	The Latin Library	origo.txt
-latin-library.orosius-orosius	la	565	Orosius	Orosius	The Latin Library	orosius/orosius1.txt=1|orosius/orosius2.txt=2|orosius/orosius3.txt=3|orosius/orosius4.txt=4|orosius/orosius5.txt=5|orosius/orosius6.txt=6|orosius/orosius7.txt=7
-latin-library.ottofreising	la	607		Otto of Freising	The Latin Library	ottofreising/1.txt=1|ottofreising/2.txt=2|ottofreising/3.txt=3|ottofreising/4.txt=4
+latin-library.orosius-orosius	la	565	Orosius	Historiae Adversum Paganos	The Latin Library	orosius/orosius1.txt=1|orosius/orosius2.txt=2|orosius/orosius3.txt=3|orosius/orosius4.txt=4|orosius/orosius5.txt=5|orosius/orosius6.txt=6|orosius/orosius7.txt=7
+latin-library.ottofreising	la	607	Otto of Freising	Gesta Friderici I imperatoris	The Latin Library	ottofreising/1.txt=1|ottofreising/2.txt=2|ottofreising/3.txt=3|ottofreising/4.txt=4
 latin-library.ottofreising-epistola	la	7	Otto of Freising	Epistola	The Latin Library	ottofreising/epistola.txt
 latin-library.ovid-ovid-amor	la	109	Ovid	Amores	The Latin Library	ovid/ovid.amor1.txt=1|ovid/ovid.amor2.txt=2|ovid/ovid.amor3.txt=3
 latin-library.ovid-ovid-artis	la	107	Ovid	Ars Amatoria	The Latin Library	ovid/ovid.artis1.txt=1|ovid/ovid.artis2.txt=2|ovid/ovid.artis3.txt=3
@@ -663,34 +663,34 @@ latin-library.ovid-ovid-ibis	la	28	Ovid	Ibis	The Latin Library	ovid/ovid.ibis.tx
 latin-library.ovid-ovid-met	la	587	Ovid	Metamorphoses	The Latin Library	ovid/ovid.met1.txt=1|ovid/ovid.met2.txt=2|ovid/ovid.met3.txt=3|ovid/ovid.met4.txt=4|ovid/ovid.met5.txt=5|ovid/ovid.met6.txt=6|ovid/ovid.met7.txt=7|ovid/ovid.met8.txt=8|ovid/ovid.met9.txt=9|ovid/ovid.met10.txt=10|ovid/ovid.met11.txt=11|ovid/ovid.met12.txt=12|ovid/ovid.met13.txt=13|ovid/ovid.met14.txt=14|ovid/ovid.met15.txt=15
 latin-library.ovid-ovid-ponto	la	147	Ovid	Ex Ponto	The Latin Library	ovid/ovid.ponto1.txt=1|ovid/ovid.ponto2.txt=2|ovid/ovid.ponto3.txt=3|ovid/ovid.ponto4.txt=4
 latin-library.ovid-ovid-rem	la	36	Ovid	Remedia Amoris	The Latin Library	ovid/ovid.rem.txt
-latin-library.ovid-ovid-tristia	la	159	Ovid	Ovid: Tristia	The Latin Library	ovid/ovid.tristia1.txt=1|ovid/ovid.tristia2.txt=2|ovid/ovid.tristia3.txt=3|ovid/ovid.tristia4.txt=4|ovid/ovid.tristia5.txt=5
-latin-library.owen	la	3		John Owen	The Latin Library	owen.txt
+latin-library.ovid-ovid-tristia	la	159	Ovid	Tristia	The Latin Library	ovid/ovid.tristia1.txt=1|ovid/ovid.tristia2.txt=2|ovid/ovid.tristia3.txt=3|ovid/ovid.tristia4.txt=4|ovid/ovid.tristia5.txt=5
+latin-library.owen	la	3	John Owen	Epigrammata selecta	The Latin Library	owen.txt
 latin-library.paris	la	5	Julius Paris	de Nominibus Epitome	The Latin Library	paris.txt
-latin-library.pascoli-catull	la	14		Catullocalvos-Satura	The Latin Library	pascoli.catull.txt
-latin-library.pascoli-iug	la	7		Iugurtha	The Latin Library	pascoli.iug.txt
-latin-library.pascoli-laur	la	6		Laureolo	The Latin Library	pascoli.laur.txt
-latin-library.pascoli-sen	la	9		Senex Corycius	The Latin Library	pascoli.sen.txt
-latin-library.pascoli-veianius	la	5		Veianius	The Latin Library	pascoli.veianius.txt
-latin-library.passerat	la	4		Jean Passerat	The Latin Library	passerat.txt
+latin-library.pascoli-catull	la	14	Giovanni Pascoli	Catullocalvos	The Latin Library	pascoli.catull.txt
+latin-library.pascoli-iug	la	7	Giovanni Pascoli	Iugurtha	The Latin Library	pascoli.iug.txt
+latin-library.pascoli-laur	la	6	Giovanni Pascoli	Laureolus	The Latin Library	pascoli.laur.txt
+latin-library.pascoli-sen	la	9	Giovanni Pascoli	Senex Corycius	The Latin Library	pascoli.sen.txt
+latin-library.pascoli-veianius	la	5	Giovanni Pascoli	Veianius	The Latin Library	pascoli.veianius.txt
+latin-library.passerat	la	4	Jean Passerat	De nihilo	The Latin Library	passerat.txt
 latin-library.patricius	la	42	Franciscus Patricius	Panaugiae	The Latin Library	patricius1.txt=1|patricius2.txt=2
 latin-library.pauldeacon-carmina	la	7	Paul the Deacon	Carmina	The Latin Library	pauldeacon/carmina.txt
 latin-library.pauldeacon-fabulae	la	4	Paul the Deacon	Fabulae	The Latin Library	pauldeacon/fabulae.txt
 latin-library.pauldeacon-hist	la	253	Paul the Deacon	Historia Langobardorum	The Latin Library	pauldeacon/hist1.txt=1|pauldeacon/hist2.txt=2|pauldeacon/hist3.txt=3|pauldeacon/hist4.txt=4|pauldeacon/hist5.txt=5|pauldeacon/hist6.txt=6
 latin-library.pauldeacon-histrom	la	269	Paul the Deacon	Historia Romana	The Latin Library	pauldeacon/histrom1.txt=1|pauldeacon/histrom2.txt=2|pauldeacon/histrom3.txt=3|pauldeacon/histrom4.txt=4|pauldeacon/histrom5.txt=5|pauldeacon/histrom6.txt=6|pauldeacon/histrom7.txt=7|pauldeacon/histrom8.txt=8|pauldeacon/histrom9.txt=9|pauldeacon/histrom10.txt=10|pauldeacon/histrom11.txt=11|pauldeacon/histrom12.txt=12|pauldeacon/histrom13.txt=13|pauldeacon/histrom14.txt=14|pauldeacon/histrom15.txt=15|pauldeacon/histrom16.txt=16
-latin-library.paulinus-ausonium	la	1	O Comes	Ausonium	The Latin Library	paulinus.ausonium.txt
+latin-library.paulinus-ausonium	la	1	Paulinus of Nola	Ad Ausonium	The Latin Library	paulinus.ausonium.txt
 latin-library.paulinus-poemata	la	178	Paulinus of Nola	Poems	The Latin Library	paulinus.poemata.txt
-latin-library.perp	la	24		Perpetua et Felicitatis	The Latin Library	perp.txt
-latin-library.persius	la	32		Persius	The Latin Library	persius.txt
+latin-library.perp	la	24		Passio sanctarum Perpetuae et Felicitatis	The Latin Library	perp.txt
+latin-library.persius	la	32	Persius	Saturae	The Latin Library	persius.txt
 latin-library.pervig	la	5		Pervigilium Veneris	The Latin Library	pervig.txt
-latin-library.petrarch-ep1	la	6		Epistula M. Tullio Ciceroni	The Latin Library	petrarch.ep1.txt
+latin-library.petrarch-ep1	la	6	Petrarch	Epistula M. Tullio Ciceroni	The Latin Library	petrarch.ep1.txt
 latin-library.petrarch-numa	la	6	Petrarch	Numa Pompilius	The Latin Library	petrarch.numa.txt
 latin-library.petrarch-rom	la	14	Petrarch	Romulus	The Latin Library	petrarch.rom.txt
-latin-library.petrarchmedicus	la	153	Petrarca	Contra Medicum Quendam	The Latin Library	petrarchmedicus.txt
+latin-library.petrarchmedicus	la	153	Petrarch	Contra medicum quendam	The Latin Library	petrarchmedicus.txt
 latin-library.petronius1	la	220	Petronius	Satiricon	The Latin Library	petronius1.txt
-latin-library.petroniusfrag	la	9		Fragmenta Petroniana	The Latin Library	petroniusfrag.txt
-latin-library.phaedr	la	68		Phaedrus	The Latin Library	phaedr1.txt=1|phaedr2.txt=2|phaedr3.txt=3|phaedr4.txt=4|phaedr5.txt=5
-latin-library.phaedrapp	la	19		Phaedrus Appendix	The Latin Library	phaedrapp.txt
-latin-library.piccolomini-carmen	la	3		Enea Silvio Piccolomini (1405-1464, Pope Pius II from 1458)	The Latin Library	piccolomini.carmen.txt
+latin-library.petroniusfrag	la	9	Petronius	Fragments	The Latin Library	petroniusfrag.txt
+latin-library.phaedr	la	68	Phaedrus	Fabulae	The Latin Library	phaedr1.txt=1|phaedr2.txt=2|phaedr3.txt=3|phaedr4.txt=4|phaedr5.txt=5
+latin-library.phaedrapp	la	19	Phaedrus	Fabulae, Appendix	The Latin Library	phaedrapp.txt
+latin-library.piccolomini-carmen	la	3	Piccolomini	Carmina	The Latin Library	piccolomini.carmen.txt
 latin-library.piccolomini-ep1	la	4	Piccolomini	Letter to Johann Lauterbach	The Latin Library	piccolomini.ep1.txt
 latin-library.piccolomini-ep2	la	7	Piccolomini	Letter to His Father	The Latin Library	piccolomini.ep2.txt
 latin-library.piccolomini-ep3	la	11	Piccolomini	Letter to Wilhelm von Stein	The Latin Library	piccolomini.ep3.txt
@@ -698,7 +698,7 @@ latin-library.piccolomini-ep4	la	23	Piccolomini	Letter to Procop van Rabenstein	
 latin-library.piccolomini-ep5	la	44	Piccolomini	Letter to Prince Sigismund	The Latin Library	piccolomini.ep5.txt
 latin-library.piccolomini-ep6	la	4	Piccolomini	Letter to Caspar Schlick	The Latin Library	piccolomini.ep6.txt
 latin-library.piccolomini-turcos	la	12	Piccolomini	Oratio contra Turcos	The Latin Library	piccolomini.turcos.txt
-latin-library.planctus	la	3		Anonymous	The Latin Library	planctus.txt
+latin-library.planctus	la	3		Planctus destructionis regni Hungariae	The Latin Library	planctus.txt
 latin-library.plautus-amphitruo	la	67	Plautus	Amphitruo	The Latin Library	plautus/amphitruo.txt
 latin-library.plautus-asinaria	la	55	Plautus	Asinaria	The Latin Library	plautus/asinaria.txt
 latin-library.plautus-aulularia	la	47	Plautus	Aulularia	The Latin Library	plautus/aulularia.txt
@@ -720,17 +720,17 @@ latin-library.plautus-stichus	la	44	Plautus	Stichus	The Latin Library	plautus/st
 latin-library.plautus-trinummus	la	67	Plautus	Trinummus	The Latin Library	plautus/trinummus.txt
 latin-library.plautus-truculentus	la	56	Plautus	Truculentus	The Latin Library	plautus/truculentus.txt
 latin-library.plautus-vidularia	la	6	Plautus	Vidularia	The Latin Library	plautus/vidularia.txt
-latin-library.pliny-ep	la	483	Pliny the Younger	Ep	The Latin Library	pliny.ep1.txt=1|pliny.ep2.txt=2|pliny.ep3.txt=3|pliny.ep4.txt=4|pliny.ep5.txt=5|pliny.ep6.txt=6|pliny.ep7.txt=7|pliny.ep8.txt=8|pliny.ep9.txt=9|pliny.ep10.txt=10
+latin-library.pliny-ep	la	483	Pliny the Younger	Epistulae	The Latin Library	pliny.ep1.txt=1|pliny.ep2.txt=2|pliny.ep3.txt=3|pliny.ep4.txt=4|pliny.ep5.txt=5|pliny.ep6.txt=6|pliny.ep7.txt=7|pliny.ep8.txt=8|pliny.ep9.txt=9|pliny.ep10.txt=10
 latin-library.pliny-nh1	la	122	Pliny the Elder	Natural History, Book I	The Latin Library	pliny.nh1.txt
-latin-library.pliny-nh2	la	125		Pliny the Elder	The Latin Library	pliny.nh2.txt
+latin-library.pliny-nh2	la	125	Pliny the Elder	Natural History, Book II	The Latin Library	pliny.nh2.txt
 latin-library.pliny-nh3	la	71	Pliny the Elder	Natural History, Book III	The Latin Library	pliny.nh3.txt
 latin-library.pliny-nh4	la	59	Pliny the Elder	Natural History, Book IV	The Latin Library	pliny.nh4.txt
 latin-library.pliny-nh5	la	69	Pliny the Elder	Natural History, Book V	The Latin Library	pliny.nh5.txt
 latin-library.pliny-nhpr	la	11	Pliny the Elder	Natural History, Preface	The Latin Library	pliny.nhpr.txt
 latin-library.pliny-panegyricus	la	139	Pliny the Younger	Panegyricus	The Latin Library	pliny.panegyricus.txt
-latin-library.poggio	la	102		Poggii Facetiae (1-120)	The Latin Library	poggio.txt
-latin-library.pomponius	la	118		Pomponius Mela, de Chorographia	The Latin Library	pomponius1.txt=1|pomponius2.txt=2|pomponius3.txt=3
-latin-library.pontano	la	6		Giovanni Pontano (1429-1503)	The Latin Library	pontano.txt
+latin-library.poggio	la	102	Poggio Bracciolini	Facetiae	The Latin Library	poggio.txt
+latin-library.pomponius	la	118	Pomponius Mela	De chorographia	The Latin Library	pomponius1.txt=1|pomponius2.txt=2|pomponius3.txt=3
+latin-library.pontano	la	6	Giovanni Pontano	Carmina selecta	The Latin Library	pontano.txt
 latin-library.poree	la	59	Charles Poree	Caecus Amor	The Latin Library	poree.txt
 latin-library.porphyrius	la	36	Porphyrius	Carmina	The Latin Library	porphyrius.txt
 latin-library.potatores	la	1		Potatores exquisiti	The Latin Library	potatores.txt
@@ -739,45 +739,45 @@ latin-library.prec-terr	la	2		Precatio Terrae	The Latin Library	prec.terr.txt
 latin-library.precatio	la	1		Precatio Omnium Herbarum	The Latin Library	precatio.txt
 latin-library.priapea	la	25		Priapea	The Latin Library	priapea.txt
 latin-library.professio	la	9		Professio contra Sectam Priscilliani	The Latin Library	professio.txt
-latin-library.prop2	la	60		Propertius Book II	The Latin Library	prop2.txt
-latin-library.prop3	la	43		Propertius Book III	The Latin Library	prop3.txt
-latin-library.prop4	la	42		Sexti Properti Elegiarvm Liber Qvartvs	The Latin Library	prop4.txt
-latin-library.propertius1	la	33		Sexti Properti Elegiarvm Liber Primvs	The Latin Library	propertius1.txt
+latin-library.prop2	la	60	Propertius	Elegiae, Liber II	The Latin Library	prop2.txt
+latin-library.prop3	la	43	Propertius	Elegiae, Liber III	The Latin Library	prop3.txt
+latin-library.prop4	la	42	Propertius	Elegiae, Liber IV	The Latin Library	prop4.txt
+latin-library.propertius1	la	33	Propertius	Elegiae, Liber I	The Latin Library	propertius1.txt
 latin-library.prosperus-epistola	la	16	St. Prosperus of Aquitaine	Epistola ad Augustinum	The Latin Library	prosperus.epistola.txt
 latin-library.prosperus-rufinum	la	29	St. Prosperus of Aquitaine	Epistola ad Rufinum	The Latin Library	prosperus.rufinum.txt
 latin-library.prosperus-sententiae	la	102	St. Prosperus of Aquitaine	Liber Sententiarum	The Latin Library	prosperus.sententiae.txt
-latin-library.protospatarius	la	31	Protospatariu	Breve Chronicon	The Latin Library	protospatarius.txt
-latin-library.prudentius-prud	la	133	Prudentius	Prud	The Latin Library	prudentius/prud1.txt=1|prudentius/prud2.txt=2|prudentius/prud3.txt=3|prudentius/prud4.txt=4|prudentius/prud5.txt=5|prudentius/prud6.txt=6|prudentius/prud7.txt=7|prudentius/prud8.txt=8|prudentius/prud9.txt=9|prudentius/prud10.txt=10|prudentius/prud11.txt=11|prudentius/prud12.txt=12|prudentius/prud13.txt=13|prudentius/prud14.txt=14
+latin-library.protospatarius	la	31	Lupus Protospatarius	Breve chronicon	The Latin Library	protospatarius.txt
+latin-library.prudentius-prud	la	133	Prudentius	Liber Peristephanon	The Latin Library	prudentius/prud1.txt=1|prudentius/prud2.txt=2|prudentius/prud3.txt=3|prudentius/prud4.txt=4|prudentius/prud5.txt=5|prudentius/prud6.txt=6|prudentius/prud7.txt=7|prudentius/prud8.txt=8|prudentius/prud9.txt=9|prudentius/prud10.txt=10|prudentius/prud11.txt=11|prudentius/prud12.txt=12|prudentius/prud13.txt=13|prudentius/prud14.txt=14
 latin-library.prudentius-prud-psycho	la	44	Prudentius	Psychomachia	The Latin Library	prudentius/prud.psycho.txt
-latin-library.psplato-amatores	la	17	Pseudo-Plato - De Virtute	Amatores	The Latin Library	psplato.amatores.txt
+latin-library.psplato-amatores	la	17	Pseudo-Plato	Amatores	The Latin Library	psplato.amatores.txt
 latin-library.psplato-demodocus	la	16	Pseudo-Plato	Demodocus	The Latin Library	psplato.demodocus.txt
-latin-library.psplato-eryxias	la	34		Pseudo-Plato - Eryxias	The Latin Library	psplato.eryxias.txt
-latin-library.psplato-halcyon	la	9	Pseudo-Plato/Pseudo-Lucian	Halcyon	The Latin Library	psplato.halcyon.txt
-latin-library.psplato-iusto	la	9		Pseudo-Plato - De Iusto	The Latin Library	psplato.iusto.txt
+latin-library.psplato-eryxias	la	34	Pseudo-Plato	Eryxias	The Latin Library	psplato.eryxias.txt
+latin-library.psplato-halcyon	la	9	Pseudo-Lucian	Halcyon	The Latin Library	psplato.halcyon.txt
+latin-library.psplato-iusto	la	9	Pseudo-Plato	De iusto	The Latin Library	psplato.iusto.txt
 latin-library.psplato-minos	la	18	Pseudo-Plato	Minos	The Latin Library	psplato.minos.txt
-latin-library.psplato-sisyphus	la	11		Pseudo-Plato - Sisyphus	The Latin Library	psplato.sisyphus.txt
-latin-library.psplato-virtu	la	9	Pseudo-Plato - De Virtute	Virtu	The Latin Library	psplato.virtu.txt
+latin-library.psplato-sisyphus	la	11	Pseudo-Plato	Sisyphus	The Latin Library	psplato.sisyphus.txt
+latin-library.psplato-virtu	la	9	Pseudo-Plato	De virtute	The Latin Library	psplato.virtu.txt
 latin-library.pulchracomis	la	1		Pulchra comis	The Latin Library	pulchracomis.txt
 latin-library.quintilian-quintilian-decl-mai	la	482	Quintilian	Declamatio Maior	The Latin Library	quintilian/quintilian.decl.mai1.txt=1|quintilian/quintilian.decl.mai2.txt=2|quintilian/quintilian.decl.mai4.txt=4|quintilian/quintilian.decl.mai5.txt=5|quintilian/quintilian.decl.mai6.txt=6|quintilian/quintilian.decl.mai7.txt=7|quintilian/quintilian.decl.mai8.txt=8|quintilian/quintilian.decl.mai9.txt=9|quintilian/quintilian.decl.mai10.txt=10|quintilian/quintilian.decl.mai11.txt=11|quintilian/quintilian.decl.mai12.txt=12|quintilian/quintilian.decl.mai13.txt=13|quintilian/quintilian.decl.mai14.txt=14|quintilian/quintilian.decl.mai15.txt=15|quintilian/quintilian.decl.mai16.txt=16|quintilian/quintilian.decl.mai17.txt=17|quintilian/quintilian.decl.mai18.txt=18|quintilian/quintilian.decl.mai19.txt=19
 latin-library.quintilian-quintilian-institutio	la	1155	Quintilian	Institutio Oratoria	The Latin Library	quintilian/quintilian.institutio1.txt=1|quintilian/quintilian.institutio2.txt=2|quintilian/quintilian.institutio3.txt=3|quintilian/quintilian.institutio4.txt=4|quintilian/quintilian.institutio5.txt=5|quintilian/quintilian.institutio6.txt=6|quintilian/quintilian.institutio7.txt=7|quintilian/quintilian.institutio8.txt=8|quintilian/quintilian.institutio9.txt=9|quintilian/quintilian.institutio10.txt=10|quintilian/quintilian.institutio11.txt=11|quintilian/quintilian.institutio12.txt=12
-latin-library.quum	la	2		Quum inter nonnullos	The Latin Library	quum.txt
+latin-library.quum	la	2	John XXII	Cum inter nonnullos	The Latin Library	quum.txt
 latin-library.raoul	la	270	Raoul of Caen	Gesta Tancredi in expeditione Hierosolymitana	The Latin Library	raoul.txt
-latin-library.regula	la	41		Regula ad Monachos	The Latin Library	regula.txt
+latin-library.regula	la	41		Regula sanctorum Serapionis, Macarii, Paphnutii et alterius Macarii ad monachos	The Latin Library	regula.txt
 latin-library.reposianus	la	9	Reposianus	De concubitu Martis et Veneris	The Latin Library	reposianus.txt
 latin-library.resgestae	la	39	Augustus	Res Gestae	The Latin Library	resgestae1.txt=1|resgestae.txt=0
 latin-library.rhetores	la	1		Edictum Adversus Latinos Rhetores	The Latin Library	rhetores.txt
-latin-library.richerus	la	367		Richerus	The Latin Library	richerus1.txt=1|richerus2.txt=2|richerus3.txt=3|richerus4.txt=4
-latin-library.rimbaud	la	3		Arthur Rimbaud	The Latin Library	rimbaud.txt
-latin-library.ruaeus	la	18		Ruaeus' Prose Summary of Virgil's Aeneid	The Latin Library	ruaeus.txt
-latin-library.rumor	la	1	Medieval Latin	Rumor	The Latin Library	rumor.txt
+latin-library.richerus	la	367	Richer of Reims	Historiae	The Latin Library	richerus1.txt=1|richerus2.txt=2|richerus3.txt=3|richerus4.txt=4
+latin-library.rimbaud	la	3	Arthur Rimbaud	Ver erat	The Latin Library	rimbaud.txt
+latin-library.ruaeus	la	18	Carolus Ruaeus	Aeneidos argumenta	The Latin Library	ruaeus.txt
+latin-library.rumor	la	1		Rumor letalis	The Latin Library	rumor.txt
 latin-library.rutilius	la	31	Rutilius Namatianus	De Reditu Suo	The Latin Library	rutilius.txt
 latin-library.rutiliuslupus	la	32	P. Rutilius Lupus	de Figuris Sententiarum et Elocutionis	The Latin Library	rutiliuslupus.txt
-latin-library.sabinus	la	15		Sabinus	The Latin Library	sabinus1.txt=1|sabinus2.txt=2|sabinus3.txt=3
+latin-library.sabinus	la	15	Angelus Sabinus	Epistulae	The Latin Library	sabinus1.txt=1|sabinus2.txt=2|sabinus3.txt=3
 latin-library.sall-1	la	77	Sallust	Bellum Catilinae	The Latin Library	sall.1.txt
 latin-library.sall-2	la	152	Sallust	Bellum Iugurthinum	The Latin Library	sall.2.txt
 latin-library.sall-cotta	la	3	Sallust	Speech of Cotta	The Latin Library	sall.cotta.txt
 latin-library.sall-ep	la	28	Sallust	Letter to Caesar	The Latin Library	sall.ep1.txt=1|sall.ep2.txt=2
-latin-library.sall-frag	la	78	Sallust	Fragmenta	The Latin Library	sall.frag.txt
+latin-library.sall-frag	la	78	Sallust	Historiae	The Latin Library	sall.frag.txt
 latin-library.sall-invectiva	la	5	Sallust	Invective Against Cicero	The Latin Library	sall.invectiva.txt
 latin-library.sall-lep	la	6	Sallust	Speech of Lepidus	The Latin Library	sall.lep.txt
 latin-library.sall-macer	la	6	Sallust	Speech of Macer	The Latin Library	sall.macer.txt
@@ -786,9 +786,9 @@ latin-library.sall-phil	la	7	Sallust	Speech of Philippus	The Latin Library	sall.
 latin-library.sall-pomp	la	3	Sallust	Speech of Pompey	The Latin Library	sall.pomp.txt
 latin-library.sannazaro1	la	67	Sannazaro	de Partu Virginis	The Latin Library	sannazaro1.txt
 latin-library.sannazaro2	la	6	Sannazaro	Lamentatio de morte Christi	The Latin Library	sannazaro2.txt
-latin-library.scaliger	la	1		Scaliger	The Latin Library	scaliger.txt
+latin-library.scaliger	la	1	Scaliger	Si quem dura manet sententia	The Latin Library	scaliger.txt
 latin-library.scbaccanalibus	la	5		Senatus Consultum De Bacchanalibus	The Latin Library	scbaccanalibus.txt
-latin-library.scottus	la	2		Sedulius Scottus	The Latin Library	scottus.txt
+latin-library.scottus	la	2	Sedulius Scottus	Ad Hartgarium	The Latin Library	scottus.txt
 latin-library.sedulius	la	84	Sedulius	Carmen Paschale	The Latin Library	sedulius1.txt=1|sedulius2.txt=2|sedulius3.txt=3|sedulius4.txt=4|sedulius5.txt=5
 latin-library.sedulius-solis	la	3	Sedulius	A solis ortus cardine	The Latin Library	sedulius.solis.txt
 latin-library.sen-ben	la	117	Seneca	On Benefits	The Latin Library	sen/ben1.txt=1|sen/ben2.txt=2|sen/ben3.txt=3
@@ -813,7 +813,7 @@ latin-library.sen-sen-thyestes	la	45	Seneca	Thyestes	The Latin Library	sen/sen.t
 latin-library.sen-sen-tranq	la	53	Seneca	On Tranquility of the Mind	The Latin Library	sen/sen.tranq.txt
 latin-library.sen-sen-vita	la	50	Seneca	On the Good Life	The Latin Library	sen/sen.vita.txt
 latin-library.sen-seneca-ep	la	826	Seneca	Epistulae Morales	The Latin Library	sen/seneca.ep1.txt=1|sen/seneca.ep2.txt=2|sen/seneca.ep3.txt=3|sen/seneca.ep4.txt=4|sen/seneca.ep5.txt=5|sen/seneca.ep6.txt=6|sen/seneca.ep7.txt=7|sen/seneca.ep8.txt=8|sen/seneca.ep9.txt=9|sen/seneca.ep10.txt=10|sen/seneca.ep11-13.txt=11-13|sen/seneca.ep14-15.txt=14-15|sen/seneca.ep16.txt=16|sen/seneca.ep17-18.txt=17-18|sen/seneca.ep19.txt=19|sen/seneca.ep20.txt=20|sen/seneca.ep22.txt=22
-latin-library.seneca-contr	la	629	Seneca the Elder	Contr	The Latin Library	seneca.contr1.txt=1|seneca.contr2.txt=2|seneca.contr3.txt=3|seneca.contr4.txt=4|seneca.contr5.txt=5|seneca.contr6.txt=6|seneca.contr7.txt=7|seneca.contr8.txt=8|seneca.contr9.txt=9|seneca.contr10.txt=10
+latin-library.seneca-contr	la	629	Seneca the Elder	Controversiae	The Latin Library	seneca.contr1.txt=1|seneca.contr2.txt=2|seneca.contr3.txt=3|seneca.contr4.txt=4|seneca.contr5.txt=5|seneca.contr6.txt=6|seneca.contr7.txt=7|seneca.contr8.txt=8|seneca.contr9.txt=9|seneca.contr10.txt=10
 latin-library.seneca-fragmenta	la	3	Seneca the Elder	Fragmenta	The Latin Library	seneca.fragmenta.txt
 latin-library.seneca-suasoriae	la	74	Seneca the Elder	Suasoriae	The Latin Library	seneca.suasoriae.txt
 latin-library.septsap	la	50		The Story of the Seven Wise Men	The Latin Library	septsap.txt
@@ -848,18 +848,18 @@ latin-library.sha-tacitus	la	23	Historia Augusta	Tacitus	The Latin Library	sha/t
 latin-library.sha-val	la	7	Historia Augusta	The Two Valerians	The Latin Library	sha/val.txt
 latin-library.sha-verus	la	15	Historia Augusta	L. Verus	The Latin Library	sha/verus.txt
 latin-library.sicmeafata	la	1		Sic mea fata canendo solor	The Latin Library	sicmeafata.txt
-latin-library.sidonius	la	376	Sidonius	Epistularum	The Latin Library	sidonius1.txt=1|sidonius2.txt=2|sidonius3.txt=3|sidonius4.txt=4|sidonius5.txt=5|sidonius6.txt=6|sidonius7.txt=7|sidonius8.txt=8|sidonius9.txt=9
-latin-library.sigebert-script	la	66	Sigebert of Gembloux	Script	The Latin Library	sigebert.script.txt
-latin-library.sigebert-virgin	la	1	Sigebert of Gembloux	Virgin	The Latin Library	sigebert.virgin.txt
-latin-library.sigebert-vitabrevior	la	11	Sigebert of Gembloux	Vitabrevior	The Latin Library	sigebert.vitabrevior.txt
-latin-library.silius-silius	la	572	Silius Italicus	Silius	The Latin Library	silius/silius1.txt=1|silius/silius2.txt=2|silius/silius3.txt=3|silius/silius4.txt=4|silius/silius5.txt=5|silius/silius6.txt=6|silius/silius7.txt=7|silius/silius8.txt=8|silius/silius9.txt=9|silius/silius10.txt=10|silius/silius11.txt=11|silius/silius12.txt=12|silius/silius13.txt=13|silius/silius14.txt=14|silius/silius15.txt=15|silius/silius16.txt=16|silius/silius17.txt=17
+latin-library.sidonius	la	376	Sidonius	Epistulae	The Latin Library	sidonius1.txt=1|sidonius2.txt=2|sidonius3.txt=3|sidonius4.txt=4|sidonius5.txt=5|sidonius6.txt=6|sidonius7.txt=7|sidonius8.txt=8|sidonius9.txt=9
+latin-library.sigebert-script	la	66	Sigebert of Gembloux	De scriptoribus ecclesiasticis	The Latin Library	sigebert.script.txt
+latin-library.sigebert-virgin	la	1	Sigebert of Gembloux	Hinc virginalis sancta frequentia	The Latin Library	sigebert.virgin.txt
+latin-library.sigebert-vitabrevior	la	11	Sigebert of Gembloux	Vita Sigeberti regis, brevior	The Latin Library	sigebert.vitabrevior.txt
+latin-library.silius-silius	la	572	Silius Italicus	Punica	The Latin Library	silius/silius1.txt=1|silius/silius2.txt=2|silius/silius3.txt=3|silius/silius4.txt=4|silius/silius5.txt=5|silius/silius6.txt=6|silius/silius7.txt=7|silius/silius8.txt=8|silius/silius9.txt=9|silius/silius10.txt=10|silius/silius11.txt=11|silius/silius12.txt=12|silius/silius13.txt=13|silius/silius14.txt=14|silius/silius15.txt=15|silius/silius16.txt=16|silius/silius17.txt=17
 latin-library.simedignetur	la	1		Si me dignetur quam desidero	The Latin Library	simedignetur.txt
-latin-library.solet	la	12		Solet annuere	The Latin Library	solet.txt
-latin-library.solinus	la	494	Solinus	Solinus	The Latin Library	solinus1.txt=1|solinus2.txt=2|solinus3.txt=3|solinus4.txt=4|solinus5.txt=5
-latin-library.solinus1a	la	72	Solinus	Solinus1A	The Latin Library	solinus1a.txt
-latin-library.solinus2a	la	48	Solinus	Solinus2A	The Latin Library	solinus2a.txt
-latin-library.solinus3a	la	60	Solinus	Solinus3A	The Latin Library	solinus3a.txt
-latin-library.solinus4a	la	62	Solinus	Solinus4A	The Latin Library	solinus4a.txt
+latin-library.solet	la	12	Honorius III	Solet annuere	The Latin Library	solet.txt
+latin-library.solinus	la	494	Solinus	Collectanea rerum memorabilium	The Latin Library	solinus1.txt=1|solinus2.txt=2|solinus3.txt=3|solinus4.txt=4|solinus5.txt=5
+latin-library.solinus1a	la	72	Solinus	Collectanea rerum memorabilium, Pars I	The Latin Library	solinus1a.txt
+latin-library.solinus2a	la	48	Solinus	Collectanea rerum memorabilium, Pars II	The Latin Library	solinus2a.txt
+latin-library.solinus3a	la	60	Solinus	Collectanea rerum memorabilium, Pars III	The Latin Library	solinus3a.txt
+latin-library.solinus4a	la	62	Solinus	Collectanea rerum memorabilium, Pars IV	The Latin Library	solinus4a.txt
 latin-library.spinoza-ethica	la	459	Spinoza	Ethica	The Latin Library	spinoza.ethica1.txt=1|spinoza.ethica2.txt=2|spinoza.ethica3.txt=3|spinoza.ethica4.txt=4|spinoza.ethica5.txt=5
 latin-library.statius-achilleid	la	54	Statius	Achilleid	The Latin Library	statius/achilleid1.txt=1|statius/achilleid2.txt=2
 latin-library.statius-silvae	la	183	Statius	Silvae	The Latin Library	statius/silvae1.txt=1|statius/silvae2.txt=2|statius/silvae3.txt=3|statius/silvae4.txt=4|statius/silvae5.txt=5
@@ -886,11 +886,11 @@ latin-library.suetonius-suet-titus	la	11	Suetonius	Life of Titus	The Latin Libra
 latin-library.suetonius-suet-vesp	la	25	Suetonius	Life of Vespasian	The Latin Library	suetonius/suet.vesp.txt
 latin-library.suetonius-suet-virgil	la	11	Suetonius	Life of Vergil	The Latin Library	suetonius/suet.virgil.txt
 latin-library.suetonius-suet-vit	la	18	Suetonius	Life of Vitellius	The Latin Library	suetonius/suet.vit.txt
-latin-library.sulpicia	la	2		Sulpicia	The Latin Library	sulpicia.txt
+latin-library.sulpicia	la	2	Sulpicia	Elegiae	The Latin Library	sulpicia.txt
 latin-library.sulpiciusseveruschron	la	183	Sulpicius Severus	Chronicles	The Latin Library	sulpiciusseveruschron1.txt=1|sulpiciusseveruschron2.txt=2
 latin-library.sulpiciusseverusmartin	la	49	Sulpicius Severus	Life of St. Martin	The Latin Library	sulpiciusseverusmartin.txt
 latin-library.suscipeflos	la	1		Suscipe Flos	The Latin Library	suscipeflos.txt
-latin-library.syrus	la	58		Publilius Syrus	The Latin Library	syrus.txt
+latin-library.syrus	la	58	Publilius Syrus	Sententiae	The Latin Library	syrus.txt
 latin-library.tacitus-tac-agri	la	51	Tacitus	Agricola	The Latin Library	tacitus/tac.agri.txt
 latin-library.tacitus-tac-ann	la	679	Tacitus	Annales	The Latin Library	tacitus/tac.ann1.txt=1|tacitus/tac.ann2.txt=2|tacitus/tac.ann3.txt=3|tacitus/tac.ann4.txt=4|tacitus/tac.ann5.txt=5|tacitus/tac.ann6.txt=6|tacitus/tac.ann11.txt=11|tacitus/tac.ann12.txt=12|tacitus/tac.ann13.txt=13|tacitus/tac.ann14.txt=14|tacitus/tac.ann15.txt=15|tacitus/tac.ann16.txt=16
 latin-library.tacitus-tac-dialogus	la	66	Tacitus	Dialogus de Oratoribus	The Latin Library	tacitus/tac.dialogus.txt
@@ -918,21 +918,21 @@ latin-library.tertullian-tertullian-genesis	la	8	Tertullian	Carmen Genesis	The L
 latin-library.tertullian-tertullian-gentium	la	5	Tertullian	De Execrandis Gentium Diis	The Latin Library	tertullian/tertullian.gentium.txt
 latin-library.tertullian-tertullian-haereses	la	18	Tertullian	Adversus Omnes Haereses	The Latin Library	tertullian/tertullian.haereses.txt
 latin-library.tertullian-tertullian-herm	la	75	Tertullian	Liber adversus Hermogenem	The Latin Library	tertullian/tertullian.herm.txt
-latin-library.tertullian-tertullian-idololatria	la	49	Tertullian	tertullian.idololatria	The Latin Library	tertullian/tertullian.idololatria.txt
+latin-library.tertullian-tertullian-idololatria	la	49	Tertullian	De idololatria	The Latin Library	tertullian/tertullian.idololatria.txt
 latin-library.tertullian-tertullian-ieiunio	la	43	Tertullian	de Ieiunio	The Latin Library	tertullian/tertullian.ieiunio.txt
 latin-library.tertullian-tertullian-iudaeos	la	79	Tertullian	Adversus Iudaeos	The Latin Library	tertullian/tertullian.iudaeos.txt
 latin-library.tertullian-tertullian-marcionem	la	580	Tertullian	Adversus Marcionem	The Latin Library	tertullian/tertullian.marcionem1.txt=1|tertullian/tertullian.marcionem2.txt=2|tertullian/tertullian.marcionem3.txt=3|tertullian/tertullian.marcionem4.txt=4|tertullian/tertullian.marcionem5.txt=5
 latin-library.tertullian-tertullian-martyres	la	11	Tertullian	Ad Martyres	The Latin Library	tertullian/tertullian.martyres.txt
 latin-library.tertullian-tertullian-monog	la	50	Tertullian	Liber de Monogamia	The Latin Library	tertullian/tertullian.monog.txt
 latin-library.tertullian-tertullian-nationes	la	111	Tertullian	ad Nationes	The Latin Library	tertullian/tertullian.nationes1.txt=1|tertullian/tertullian.nationes2.txt=2
-latin-library.tertullian-tertullian-oratione	la	32	Tertullian	Oratione	The Latin Library	tertullian/tertullian.oratione.txt
+latin-library.tertullian-tertullian-oratione	la	32	Tertullian	De Oratione	The Latin Library	tertullian/tertullian.oratione.txt
 latin-library.tertullian-tertullian-paen	la	31	Tertullian	De Paenitentia	The Latin Library	tertullian/tertullian.paen.txt
 latin-library.tertullian-tertullian-pallio	la	25	Tertullian	de Pallio	The Latin Library	tertullian/tertullian.pallio.txt
 latin-library.tertullian-tertullian-patientia	la	34	Tertullian	De Patientia	The Latin Library	tertullian/tertullian.patientia.txt
 latin-library.tertullian-tertullian-praescrip	la	61	Tertullian	De Praescriptione Haereticorum	The Latin Library	tertullian/tertullian.praescrip.txt
 latin-library.tertullian-tertullian-praxean	la	93	Tertullian	Adversus Praexean	The Latin Library	tertullian/tertullian.praxean.txt
-latin-library.tertullian-tertullian-propheta	la	5	Tertullian	] Carmen de Iona propheta	The Latin Library	tertullian/tertullian.propheta.txt
-latin-library.tertullian-tertullian-pudicitia	la	98	Tertullian	Pudicitia	The Latin Library	tertullian/tertullian.pudicitia.txt
+latin-library.tertullian-tertullian-propheta	la	5	Tertullian	Carmen de Iona propheta	The Latin Library	tertullian/tertullian.propheta.txt
+latin-library.tertullian-tertullian-pudicitia	la	98	Tertullian	De Pudicitia	The Latin Library	tertullian/tertullian.pudicitia.txt
 latin-library.tertullian-tertullian-resurrectione	la	162	Tertullian	De Resurrectione Carnis	The Latin Library	tertullian/tertullian.resurrectione.txt
 latin-library.tertullian-tertullian-scapulam	la	11	Tertullian	ad Scapulam	The Latin Library	tertullian/tertullian.scapulam.txt
 latin-library.tertullian-tertullian-scorpiace	la	56	Tertullian	Scorpiace	The Latin Library	tertullian/tertullian.scorpiace.txt
@@ -942,19 +942,19 @@ latin-library.tertullian-tertullian-uxor	la	31	Tertullian	ad Uxorem	The Latin Li
 latin-library.tertullian-tertullian-valentinianos	la	47	Tertullian	Adversus Valentinianos	The Latin Library	tertullian/tertullian.valentinianos.txt
 latin-library.tertullian-tertullian-virginibus	la	40	Tertullian	de Virginibus Velandis	The Latin Library	tertullian/tertullian.virginibus.txt
 latin-library.testamentum	la	2		Testamentum Porcelli	The Latin Library	testamentum.txt
-latin-library.tevigilans	la	1	Medieval Latin	Tevigilans	The Latin Library	tevigilans.txt
+latin-library.tevigilans	la	1		Te vigilans oculis	The Latin Library	tevigilans.txt
 latin-library.theganus	la	46	Theganus	Vita Hludowici Imperatoris	The Latin Library	theganus.txt
-latin-library.theodolus	la	17		Theodulus	The Latin Library	theodolus.txt
+latin-library.theodolus	la	17	Theodulus	Ecloga	The Latin Library	theodolus.txt
 latin-library.theodosius-theod	la	1837	Theodosius	Theodosiani Codex	The Latin Library	theodosius/theod01.txt=01|theodosius/theod02.txt=02|theodosius/theod03.txt=03|theodosius/theod04.txt=04|theodosius/theod05.txt=05|theodosius/theod06.txt=06|theodosius/theod07.txt=07|theodosius/theod08.txt=08|theodosius/theod09.txt=09|theodosius/theod10.txt=10|theodosius/theod11.txt=11|theodosius/theod12.txt=12|theodosius/theod13.txt=13|theodosius/theod14.txt=14|theodosius/theod15.txt=15|theodosius/theod16.txt=16
 latin-library.theophanes	la	2	Theophanes Prokopovic	Epigrammata	The Latin Library	theophanes.txt
 latin-library.thesauro	la	13	Johannes de Alta Silva	de Thesauro et Fure Astuto	The Latin Library	thesauro.txt
-latin-library.thomasedessa	la	74		Thomas of Edessa (Carr)	The Latin Library	thomasedessa.txt
-latin-library.tibullus	la	88		Tibullus	The Latin Library	tibullus1.txt=1|tibullus2.txt=2|tibullus3.txt=3
-latin-library.tunger	la	90	Augustin Tünger	Tunger	The Latin Library	tunger.txt
-latin-library.valeriusflaccus	la	272		Valerius Flaccus	The Latin Library	valeriusflaccus1.txt=1|valeriusflaccus2.txt=2|valeriusflaccus3.txt=3|valeriusflaccus4.txt=4|valeriusflaccus5.txt=5|valeriusflaccus6.txt=6|valeriusflaccus7.txt=7|valeriusflaccus8.txt=8
+latin-library.thomasedessa	la	74	Thomas of Edessa	De nativitate Domini	The Latin Library	thomasedessa.txt
+latin-library.tibullus	la	88	Tibullus	Elegiae	The Latin Library	tibullus1.txt=1|tibullus2.txt=2|tibullus3.txt=3
+latin-library.tunger	la	90	Augustin Tünger	Facetiae	The Latin Library	tunger.txt
+latin-library.valeriusflaccus	la	272	Valerius Flaccus	Argonautica	The Latin Library	valeriusflaccus1.txt=1|valeriusflaccus2.txt=2|valeriusflaccus3.txt=3|valeriusflaccus4.txt=4|valeriusflaccus5.txt=5|valeriusflaccus6.txt=6|valeriusflaccus7.txt=7|valeriusflaccus8.txt=8
 latin-library.valesianus1	la	12	Anonymus Valesianus	Origo Constantini Imperatoris	The Latin Library	valesianus1.txt
 latin-library.valesianus2	la	21	Anonymus Valesianus	Chronica Theodericiana	The Latin Library	valesianus2.txt
-latin-library.valmax	la	603		Valerius Maximus	The Latin Library	valmax1.txt=1|valmax2.txt=2|valmax3.txt=3|valmax4.txt=4|valmax5.txt=5|valmax6.txt=6|valmax7.txt=7|valmax8.txt=8|valmax9.txt=9
+latin-library.valmax	la	603	Valerius Maximus	Facta et Dicta Memorabilia	The Latin Library	valmax1.txt=1|valmax2.txt=2|valmax3.txt=3|valmax4.txt=4|valmax5.txt=5|valmax6.txt=6|valmax7.txt=7|valmax8.txt=8|valmax9.txt=9
 latin-library.varro-frag	la	12	Varro	Lingua Latina, Fragmenta	The Latin Library	varro.frag.txt
 latin-library.varro-ll5	la	73	Varro	Lingua Latina V	The Latin Library	varro.ll5.txt
 latin-library.varro-ll6	la	42	Varro	Lingua Latina VI	The Latin Library	varro.ll6.txt
@@ -963,23 +963,23 @@ latin-library.varro-ll8	la	34	Varro	Lingua Latina VIII	The Latin Library	varro.l
 latin-library.varro-ll9	la	50	Varro	Lingua Latina VIIII	The Latin Library	varro.ll9.txt
 latin-library.varro-ll10	la	34	Varro	Lingua Latina X	The Latin Library	varro.ll10.txt
 latin-library.varro-rr	la	236	Varro	De Agri Cultura	The Latin Library	varro.rr1.txt=1|varro.rr2.txt=2|varro.rr3.txt=3
-latin-library.vegetius	la	183		Vegetius	The Latin Library	vegetius1.txt=1|vegetius2.txt=2|vegetius3.txt=3|vegetius4.txt=4
+latin-library.vegetius	la	183	Vegetius	Epitoma rei militaris	The Latin Library	vegetius1.txt=1|vegetius2.txt=2|vegetius3.txt=3|vegetius4.txt=4
 latin-library.vegius	la	31	Vegius	Aeneidos Supplementum	The Latin Library	vegius.txt
-latin-library.vell	la	195		Velleius Paterculus	The Latin Library	vell1.txt=1|vell2.txt=2
-latin-library.venantius	la	5		Venantius Fortunatus	The Latin Library	venantius.txt
-latin-library.vergil-aen	la	470	Vergil	P. Vergili Maronis Aeneidos	The Latin Library	vergil/aen1.txt=1|vergil/aen2.txt=2|vergil/aen3.txt=3|vergil/aen4.txt=4|vergil/aen5.txt=5|vergil/aen6.txt=6|vergil/aen7.txt=7|vergil/aen8.txt=8|vergil/aen9.txt=9|vergil/aen10.txt=10|vergil/aen11.txt=11|vergil/aen12.txt=12
-latin-library.vergil-ec	la	44	Vergil	P. Vergili Maronis Ecloga Prima	The Latin Library	vergil/ec1.txt=1|vergil/ec2.txt=2|vergil/ec3.txt=3|vergil/ec4.txt=4|vergil/ec5.txt=5|vergil/ec6.txt=6|vergil/ec7.txt=7|vergil/ec8.txt=8|vergil/ec9.txt=9|vergil/ec10.txt=10
-latin-library.vergil-geo	la	106	Vergil	P. Vergili Maronis Georgicon	The Latin Library	vergil/geo1.txt=1|vergil/geo2.txt=2|vergil/geo3.txt=3|vergil/geo4.txt=4
+latin-library.vell	la	195	Velleius Paterculus	Historia Romana	The Latin Library	vell1.txt=1|vell2.txt=2
+latin-library.venantius	la	5	Venantius Fortunatus	Carmina selecta	The Latin Library	venantius.txt
+latin-library.vergil-aen	la	470	Vergil	Aeneis	The Latin Library	vergil/aen1.txt=1|vergil/aen2.txt=2|vergil/aen3.txt=3|vergil/aen4.txt=4|vergil/aen5.txt=5|vergil/aen6.txt=6|vergil/aen7.txt=7|vergil/aen8.txt=8|vergil/aen9.txt=9|vergil/aen10.txt=10|vergil/aen11.txt=11|vergil/aen12.txt=12
+latin-library.vergil-ec	la	44	Vergil	Eclogae	The Latin Library	vergil/ec1.txt=1|vergil/ec2.txt=2|vergil/ec3.txt=3|vergil/ec4.txt=4|vergil/ec5.txt=5|vergil/ec6.txt=6|vergil/ec7.txt=7|vergil/ec8.txt=8|vergil/ec9.txt=9|vergil/ec10.txt=10
+latin-library.vergil-geo	la	106	Vergil	Georgica	The Latin Library	vergil/geo1.txt=1|vergil/geo2.txt=2|vergil/geo3.txt=3|vergil/geo4.txt=4
 latin-library.vestiunt	la	1		Vestiunt silve tenera merorem	The Latin Library	vestiunt.txt
 latin-library.vicentius	la	123	Vicentius Lerinensis	Commonitorium	The Latin Library	vicentius.txt
 latin-library.vico-orat6	la	22	Vico	Oratio VI	The Latin Library	vico.orat6.txt
-latin-library.victor-caes2	la	70	Epitome De Caesaribus	Caes	The Latin Library	victor.caes2.txt
-latin-library.victor-caes	la	82	Liber De Caesaribus	Caes	The Latin Library	victor.caes.txt
-latin-library.victor-ill	la	70		De Viris Illvstribvs	The Latin Library	victor.ill.txt
-latin-library.victor-origio	la	32	Epitome De Caesaribus	Origio	The Latin Library	victor.origio.txt
+latin-library.victor-caes2	la	70	Pseudo-Aurelius Victor	Epitome de Caesaribus	The Latin Library	victor.caes2.txt
+latin-library.victor-caes	la	82	Aurelius Victor	De Caesaribus	The Latin Library	victor.caes.txt
+latin-library.victor-ill	la	70	Pseudo-Aurelius Victor	De viris illustribus	The Latin Library	victor.ill.txt
+latin-library.victor-origio	la	32	Pseudo-Aurelius Victor	Origo gentis Romanae	The Latin Library	victor.origio.txt
 latin-library.vida	la	31	Vida	Scacchia, Ludus	The Latin Library	vida.txt
-latin-library.vitacaroli	la	105		Vita Caroli IV	The Latin Library	vitacaroli.txt
-latin-library.vitruvius	la	435		De Architectura	The Latin Library	vitruvius1.txt=1|vitruvius2.txt=2|vitruvius3.txt=3|vitruvius4.txt=4|vitruvius5.txt=5|vitruvius6.txt=6|vitruvius7.txt=7|vitruvius8.txt=8|vitruvius9.txt=9|vitruvius10.txt=10
+latin-library.vitacaroli	la	105	Charles IV	Vita Caroli Quarti	The Latin Library	vitacaroli.txt
+latin-library.vitruvius	la	435	Vitruvius	De architectura	The Latin Library	vitruvius1.txt=1|vitruvius2.txt=2|vitruvius3.txt=3|vitruvius4.txt=4|vitruvius5.txt=5|vitruvius6.txt=6|vitruvius7.txt=7|vitruvius8.txt=8|vitruvius9.txt=9|vitruvius10.txt=10
 latin-library.volovirum	la	1		Volo virum vivere viriliter	The Latin Library	volovirum.txt
 latin-library.voragine-alexio	la	9	Jacobus de Voragine	de Sancto Alexio	The Latin Library	voragine/alexio.txt
 latin-library.voragine-ambro	la	4	Jacobus de Voragine	Historia de Sancto Ambrosio	The Latin Library	voragine/ambro.txt
@@ -1005,25 +1005,25 @@ latin-library.voragine-silv	la	10	Jacobus de Voragine	Historia de Sancto Silvest
 latin-library.voragine-thom	la	11	Jacobus de Voragine	Historia de Sancto Thoma apostolo	The Latin Library	voragine/thom.txt
 latin-library.voragine-vin	la	8	Jacobus de Voragine	Historia de Sancto Vincentio	The Latin Library	voragine/vin.txt
 latin-library.voragine-vir	la	7	Jacobus de Voragine	Historia de Virgine Quadam Antiochena	The Latin Library	voragine/vir.txt
-latin-library.waardenburg	la	4		Carmina Henrici Waardenburg	The Latin Library	waardenburg.txt
+latin-library.waardenburg	la	4	Henricus Waardenburg	Carmina	The Latin Library	waardenburg.txt
 latin-library.waltarius	la	70		Waltharius	The Latin Library	waltarius1.txt=1|waltarius2.txt=2|waltarius3.txt=3
-latin-library.walter	la	36		Walter of Châtillon	The Latin Library	walter4.txt=4|walter5.txt=5|walter6.txt=6|walter7.txt=7|walter8.txt=8|walter9.txt=9|walter10.txt=10|walter11.txt=11|walter12.txt=12
+latin-library.walter	la	36	Walter of Châtillon	Carmina IV-XII	The Latin Library	walter4.txt=4|walter5.txt=5|walter6.txt=6|walter7.txt=7|walter8.txt=8|walter9.txt=9|walter10.txt=10|walter11.txt=11|walter12.txt=12
 latin-library.walter-pastourelles	la	3	Walter of Châtillon	Pastourelles	The Latin Library	walter/pastourelles.txt
-latin-library.walter-walter	la	24	Walter of Châtillon	Walter	The Latin Library	walter/walter1.txt=1|walter/walter2.txt=2|walter/walter3.txt=3
+latin-library.walter-walter	la	24	Walter of Châtillon	Carmina I-III	The Latin Library	walter/walter1.txt=1|walter/walter2.txt=2|walter/walter3.txt=3
 latin-library.williamapulia	la	127	William of Apulia	Gesta Roberti Wiscardi	The Latin Library	williamapulia.txt
-latin-library.williamtyre	la	1915	William of Tyre	Williamtyre	The Latin Library	williamtyre/1.txt=1|williamtyre/2.txt=2|williamtyre/3.txt=3|williamtyre/4.txt=4|williamtyre/5.txt=5|williamtyre/6.txt=6|williamtyre/7.txt=7|williamtyre/8.txt=8|williamtyre/9.txt=9|williamtyre/10.txt=10|williamtyre/11.txt=11|williamtyre/12.txt=12|williamtyre/13.txt=13|williamtyre/14.txt=14|williamtyre/15.txt=15|williamtyre/16.txt=16|williamtyre/17.txt=17|williamtyre/18.txt=18|williamtyre/19.txt=19|williamtyre/20.txt=20|williamtyre/21.txt=21|williamtyre/22.txt=22|williamtyre/23.txt=23
-latin-library.williamtyre-prologus	la	10	William of Tyre	Prologus	The Latin Library	williamtyre/prologus.txt
-latin-library.withof1	la	2		Johann Hildebrand Withof	The Latin Library	withof1.txt
-latin-library.withof2	la	2		Johann Hildebrand Withof	The Latin Library	withof2.txt
-latin-library.withof3	la	1		Johann Hildebrand Withof	The Latin Library	withof3.txt
-latin-library.withof4	la	1		Johann Hildebrand Withof	The Latin Library	withof4.txt
-latin-library.withof5	la	8		Johann Hildebrand Withof	The Latin Library	withof5.txt
-latin-library.withof6	la	25		Johann Hildebrand Withof	The Latin Library	withof6.txt
-latin-library.withof7	la	31		Johann Philipp Lorenz Withof	The Latin Library	withof7.txt
-latin-library.withof	la	1		Johann Hildebrand Withof	The Latin Library	withof.txt
-latin-library.wmconchesdogma	la	94	[William of Conches]	Moralium dogma philosophorum	The Latin Library	wmconchesdogma.txt
-latin-library.wmconchesphil	la	40		William of Conches	The Latin Library	wmconchesphil.txt
-latin-library.xanten	la	51		Annales qui dicuntur Xantenses	The Latin Library	xanten.txt
+latin-library.williamtyre	la	1915	William of Tyre	Historia rerum in partibus transmarinis gestarum	The Latin Library	williamtyre/1.txt=1|williamtyre/2.txt=2|williamtyre/3.txt=3|williamtyre/4.txt=4|williamtyre/5.txt=5|williamtyre/6.txt=6|williamtyre/7.txt=7|williamtyre/8.txt=8|williamtyre/9.txt=9|williamtyre/10.txt=10|williamtyre/11.txt=11|williamtyre/12.txt=12|williamtyre/13.txt=13|williamtyre/14.txt=14|williamtyre/15.txt=15|williamtyre/16.txt=16|williamtyre/17.txt=17|williamtyre/18.txt=18|williamtyre/19.txt=19|williamtyre/20.txt=20|williamtyre/21.txt=21|williamtyre/22.txt=22|williamtyre/23.txt=23
+latin-library.williamtyre-prologus	la	10	William of Tyre	Historia rerum in partibus transmarinis gestarum, Prologus	The Latin Library	williamtyre/prologus.txt
+latin-library.withof1	la	2	Johann Hildebrand Withof	Nullum fastum simulata modestia intolerabiliorem esse	The Latin Library	withof1.txt
+latin-library.withof2	la	2	Johann Hildebrand Withof	Magnis molestiis homini constare perniciem	The Latin Library	withof2.txt
+latin-library.withof3	la	1	Johann Hildebrand Withof	Superbia et voluptas, omnium miseriarum origo	The Latin Library	withof3.txt
+latin-library.withof4	la	1	Johann Hildebrand Withof	Desiderium pacis	The Latin Library	withof4.txt
+latin-library.withof5	la	8	Johann Hildebrand Withof	Carmen seculare	The Latin Library	withof5.txt
+latin-library.withof6	la	25	Johann Hildebrand Withof	De optimo infantes ad virtutem et felicitatem educandi modo	The Latin Library	withof6.txt
+latin-library.withof7	la	31	Johann Philipp Lorenz Withof	De scientiarum damnosa efficacia	The Latin Library	withof7.txt
+latin-library.withof	la	1	Johann Hildebrand Withof	Index carminum	The Latin Library	withof.txt
+latin-library.wmconchesdogma	la	94	William of Conches	Moralium dogma philosophorum	The Latin Library	wmconchesdogma.txt
+latin-library.wmconchesphil	la	40	William of Conches	De philosophia mundi	The Latin Library	wmconchesphil.txt
+latin-library.xanten	la	51		Annales Xantenses	The Latin Library	xanten.txt
 latin-library.xylander-caesar	la	107	Xylander	Vita Caesaris	The Latin Library	xylander/caesar.txt
 latin-library.zonaras	la	77	Zonaras	Excerpta	The Latin Library	zonaras.txt
 ''';
