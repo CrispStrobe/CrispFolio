@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'aristotle.dart';
@@ -338,6 +339,25 @@ Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async
 
 Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async =>
     importSefaria(await fetch(_catalog(work.place)), info);
+
+// Pin this small collection independently of the older catalogue. Before a mirror
+// is published the native reader can use the same verified Sefaria exports.
+const _sefariaVocalizedCommit = '';
+
+Future<ImportResult> _sefariaVocalized(PackInfo info, Work work, Loader fetch) async {
+  final [path, digest, export] = work.place.split('|');
+  final uri = _sefariaVocalizedCommit.isEmpty
+      ? Uri.parse('https://storage.googleapis.com/sefaria-export/json/$export')
+      : Uri.parse(
+          'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+          '$_sefariaVocalizedCommit/$path',
+        );
+  final bytes = await fetch.bytes(uri);
+  if (sha256.convert(bytes).toString() != digest) {
+    throw FormatException('Sefaria edition differs from the verified copy of ${work.title}');
+  }
+  return importSefaria(utf8.decode(bytes), info);
+}
 
 Future<ImportResult> _byztxt(PackInfo info, Work work, Loader fetch) async =>
     importByzantine(await fetch(_catalog(work.place)), info);
@@ -1151,6 +1171,22 @@ final List<Collection> collections = [
       'The Guide for the Perplexed is Samuel ibn Tibbon’s Hebrew translation; Eight Chapters is the Wikisource transcription.',
     ],
     build: _sefariaWork,
+  ),
+  Collection(
+    id: 'sefaria-vocalized',
+    title: 'Pointed Hebrew from Sefaria',
+    about:
+        'Six works with vowel points, including Duties of the Heart in Judah ibn Tibbon’s '
+        'translation, Sefer HaChinukh and two midrashim',
+    licence: 'CC0-1.0',
+    credit: 'Sefaria and the individual contributors named in each record.',
+    source: 'https://www.sefaria.org',
+    notes: const [
+      'The points belong to the supplied edition. Their accuracy may vary.',
+      'Sefaria marks Pirkei DeRabbi Eliezer as public domain and the other five editions as CC0.',
+    ],
+    closedToBrowsers: _sefariaVocalizedCommit.isEmpty,
+    build: _sefariaVocalized,
   ),
   Collection(
     id: 'midrash',

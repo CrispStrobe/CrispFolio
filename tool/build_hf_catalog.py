@@ -140,6 +140,41 @@ class Catalog:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
+def add_sefaria(c: Catalog, sef: dict) -> None:
+    for w in sef["works"]:
+        aid, wid, sid, vid = w["author_id"], w["work_id"], w["source_id"], w["variant_id"]
+        path = w["file"]
+        size, sha = c.file_info(path)
+        if w["collection"] == "sefaria-vocalized":
+            from mirror_sefaria_vocalized import verified
+            with open(os.path.join(c.out, path), "rb") as f:
+                verified(w, f.read())
+        c.add_author(aid, w["author"])
+        c.add_work(aid, wid, w["title"])
+        c.add_source(aid, wid, sid, {
+            "title": w["source_title"],
+            "edition": w["edition_title"],
+            "publisher": w.get("publisher"),
+            "year": w.get("year"),
+            "editor": w.get("editor"),
+            "licence": w["licence"],
+            "credit": w["credit"],
+            "url": w["source_url"],
+            "notes": w.get("notes", ""),
+            "quality": "transcription",
+            "sefaria_export_commit": sef.get("sefaria_export_commit"),
+            "source_file": w.get("source_file"),
+            "rights": w.get("rights", {}),
+            "registry_sha256_matches": w.get("registry_sha256_matches"),
+        })
+        c.add_variant(aid, wid, sid, vid, {
+            "path": path, "language": w["language"], "format": "json",
+            "licence": w["licence"], "credit": w["credit"],
+            "bytes": size, "sha256": sha, "quality": "transcription",
+            "notes": w.get("notes", ""),
+            "source_url": w["source_url"],
+        })
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--output", default=os.path.join(ROOT, "build", "hf-crispfolio-sources"))
@@ -357,35 +392,9 @@ def main() -> int:
 
     # 7. Selected Sefaria Hebrew works (Tosefta CC BY; public-domain classics).
     sef = json.load(open(os.path.join(ROOT, "tool", "sefaria_hebrew_works.json"), encoding="utf-8"))
-    for w in sef["works"]:
-        aid, wid, sid, vid = w["author_id"], w["work_id"], w["source_id"], w["variant_id"]
-        path = w["file"]
-        size, sha = c.file_info(path)
-        c.add_author(aid, w["author"])
-        c.add_work(aid, wid, w["title"])
-        c.add_source(aid, wid, sid, {
-            "title": w["source_title"],
-            "edition": w["edition_title"],
-            "publisher": w.get("publisher"),
-            "year": w.get("year"),
-            "editor": w.get("editor"),
-            "licence": w["licence"],
-            "credit": w["credit"],
-            "url": w["source_url"],
-            "notes": w.get("notes", ""),
-            "quality": "transcription",
-            "sefaria_export_commit": sef.get("sefaria_export_commit"),
-            "source_file": w.get("source_file"),
-            "rights": w.get("rights", {}),
-            "registry_sha256_matches": w.get("registry_sha256_matches"),
-        })
-        c.add_variant(aid, wid, sid, vid, {
-            "path": path, "language": w["language"], "format": "json",
-            "licence": w["licence"], "credit": w["credit"],
-            "bytes": size, "sha256": sha, "quality": "transcription",
-            "notes": w.get("notes", ""),
-            "source_url": w["source_url"],
-        })
+    pointed = json.load(open(os.path.join(ROOT, "tool", "sefaria_vocalized_works.json"), encoding="utf-8"))
+    add_sefaria(c, sef)
+    add_sefaria(c, pointed)
 
     # 8. Open-Hadith-Data: nine canonical hadith collections in unvocalized Arabic.
     had = json.load(open(os.path.join(ROOT, "tool", "hadith_works.json"), encoding="utf-8"))
@@ -579,6 +588,7 @@ def main() -> int:
         (os.path.join(ROOT, "tool", "ben_yehuda_works.json"), "ben_yehuda_works.json"),
         (os.path.join(ROOT, "tool", "greek_editions_works.json"), "greek_editions_works.json"),
         (os.path.join(ROOT, "tool", "sefaria_hebrew_works.json"), "sefaria_hebrew_works.json"),
+        (os.path.join(ROOT, "tool", "sefaria_vocalized_works.json"), "sefaria_vocalized_works.json"),
         (os.path.join(ROOT, "tool", "hadith_works.json"), "hadith_works.json"),
         (os.path.join(ROOT, "tool", "plato_works.json"), "plato_works.json"),
         (os.path.join(ROOT, "tool", "philosophy_works.json"), "philosophy_works.json"),
@@ -679,6 +689,11 @@ tables under `catalog/` are the same data split by level.
   (Pesikta DeRav Kahana is CC BY 4.0; the others public domain) and 13 minor
   tractates of the Vilna Talmud (public domain). Snapshot:
   `audit/sefaria_hebrew_works.json`.
+
+- **Pointed Hebrew from Sefaria** includes Duties of the Heart in Judah ibn
+  Tibbon’s translation, Sefer HaChinukh, Sha’arei Teshuvah, Mesillat Yesharim
+  and Sifrei Devarim (CC0), plus Pirkei DeRabbi Eliezer (public domain).
+  See `audit/sefaria_vocalized_works.json` for the edition, rights and checksum of each file.
 
 - **Open-Hadith-Data (unvocalized Arabic):** {len(had['works'])} canonical hadith
   collections (Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' at-Tirmidhi,

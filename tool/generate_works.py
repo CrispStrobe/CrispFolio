@@ -850,6 +850,24 @@ def sefaria_hebrew(collection):
                   w['title'], edition, w['file'], w['licence'], w['credit'])
 
 
+def sefaria_vocalized():
+    data = json.loads(read(HERE + '/tool/sefaria_vocalized_works.json'))
+    prefix = 'https://storage.googleapis.com/sefaria-export/json/'
+    for w in data['works']:
+        if (w['collection'] != 'sefaria-vocalized' or w['language'] != 'he'
+                or w['licence'] not in ('LicenseRef-Public-Domain', 'CC0-1.0')
+                or not w['rights']['pass'] or not w['source_url'].startswith(prefix)
+                or not re.fullmatch('[0-9a-f]{64}', w['sha256'])):
+            raise ValueError(f"Unexpected Sefaria edition: {w['title']}")
+        # Carry both paths and their common digest in the ticket, even in an offline build.
+        place = '|'.join((w['file'], w['sha256'], w['source_url'][len(prefix):]))
+        edition = [w['original_title'], w['edition_title']]
+        if w['work_id'] == 'duties-of-the-heart':
+            edition.append('Hebrew translation by Judah ibn Tibbon')
+        yield row('sefaria-vocalized.' + w['work_id'], 'he', w['bytes'], w['author'],
+                  w['title'], ' · '.join(edition), place, w['licence'], w['credit'])
+
+
 def hadith():
     data = json.loads(read(HERE + '/tool/hadith_works.json'))
     for w in data['works']:
@@ -968,6 +986,7 @@ COLLECTIONS = {
     'greek-nt-editions': greek_nt_editions,
     'tosefta': lambda: sefaria_hebrew('tosefta'),
     'sefaria-classics': lambda: sefaria_hebrew('sefaria-classics'),
+    'sefaria-vocalized': sefaria_vocalized,
     'midrash': lambda: sefaria_hebrew('midrash'),
     'minor-tractates': lambda: sefaria_hebrew('minor-tractates'),
     'hadith': hadith,
