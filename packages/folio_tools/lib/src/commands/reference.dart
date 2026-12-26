@@ -720,14 +720,7 @@ Future<Json> _variants(Library library, Json a) async {
       });
     }
   }
-  return {
-    'source': {
-      ..._source(pack.info),
-      'url': pack.info.source,
-      'revision': ?pack.info.revision,
-    },
-    'total': total,
-    'counts': counts,
-    'readings': hits,
-  };
+  final info = pack.info;
+  final source = {..._source(info), 'url': info.source, 'revision': ?info.revision};
+  return {'source': source, 'total': total, 'counts': counts, 'readings': hits};
 }
