@@ -27,6 +27,20 @@ class Supplement(unittest.TestCase):
         with self.assertRaises(ValueError):
             mirror.unpack_search_text(row, data[:-1])
 
+    def test_clm26897_resume(self):
+        rows = json.loads(codices.iiif.REGISTRY.read_bytes())["witnesses"]
+        entry, = [row for row in rows if row["id"] == "bsb00126898"]
+        self.assertIn(entry["id"], codices.REVIEWED)
+        pins = json.loads(codices.PINS.read_bytes())[entry["id"]]
+        self.assertIn("00004.jpg", pins)
+        self.assertEqual(entry["opening_scan"], 4)
+        self.assertEqual(entry["editorial_status"], "unknown")
+        paths = {f"digitizations/mdz/bsb00126898/{i:05d}.jpg" for i in range(1, 295)}
+        self.assertEqual(list(codices.missing_batches(entry, paths)), [])
+        paths.remove("digitizations/mdz/bsb00126898/00050.jpg")
+        paths.remove("digitizations/mdz/bsb00126898/00294.jpg")
+        self.assertEqual(list(codices.missing_batches(entry, paths)), [(1, 50), (251, 294)])
+
     def test_batch(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
