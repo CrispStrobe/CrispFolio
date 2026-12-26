@@ -1,0 +1,37 @@
+name: Publish pinned Sefaria witnesses
+on:
+  push:
+    branches: [sources/publish-hebrew-2878298]
+    paths: [.github/workflows/stage-hebrew.yml]
+permissions:
+  contents: read
+concurrency: crispfolio-hf-medieval-publish
+jobs:
+  publish:
+    if: github.repository == 'CrispStrobe/CrispFolio' && github.ref == 'refs/heads/sources/publish-hebrew-2878298'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tool/mirror_sefaria_vocalized.py
+            /tool/sefaria_vocalized_works.json
+            /tool/build_hf_catalog.py
+            /publish.py
+            /checksums.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -I tool/mirror_sefaria_vocalized.py --download
+      - run: python -I publish.py stage
+      - run: python -m pip install 'huggingface_hub==0.36.0'
+      - name: Publish only if all 15 files match the reviewed checksums
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DISABLE_XET: '1'
+        run: |
+          test -n "$HF_TOKEN"
+          python -I publish.py publish

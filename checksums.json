@@ -1,0 +1,17 @@
+{
+  "README.md": "053ca4d93e911929a9778941bc46b8d2a73a7a0f6477f1273e7c4a168acc8fe3",
+  "audit/sefaria_vocalized_works.json": "d5e10bfb2a37d0a1493c33a9406fdc2176c61e44be05735ec3c3ad7f139de417",
+  "authors/david-kimhi/works/radak-on-genesis/sefaria-vocalized/he-json.json": "79c5b96210075c459459e4941bfe15cdc8f3b1d9e109d6de7a0b3fd18e6a5d6b",
+  "authors/hayyim-ibn-attar/works/or-hachaim-on-leviticus/sefaria-vocalized/he-json.json": "9eb26ea26e84e618c34a7b94ce99f10ce0be021d93b61b2383e2afc996982576",
+  "authors/nahmanides/works/ramban-on-genesis/sefaria-vocalized/he-json.json": "fd17ecc30b789bb491f8bcdba769010aca2386b97901672e2b01444199b10aec",
+  "authors/obadiah-sforno/works/sforno-on-deuteronomy/sefaria-vocalized/he-json.json": "0eef9f5d83d0dcd1b070d2599942d0adff5a3c1a77fb6251965b42fa766b8599",
+  "authors/rashi/works/rashi-on-amos/sefaria-vocalized/he-json.json": "59b45385983ff4823344ed34ef193a39b10c4cbc6228b0dca6933db2bd24eae5",
+  "authors/rashi/works/rashi-on-job/sefaria-vocalized/he-json.json": "d346b252e908154df0fd94c8d29c8502769ca4b31f3810e9eda79405d4af7c60",
+  "authors/rashi/works/rashi-on-jonah/sefaria-vocalized/he-json.json": "5e9f7f8018a8fe8f7807e54dd9ead240134b599dfd5034388af458975bb76c77",
+  "authors/solomon-ephraim-luntschitz/works/kli-yakar-on-exodus/sefaria-vocalized/he-json.json": "3f0ab138a1c07e9b372b01a3685cdc137c0c1f048fb9d0d4b16d04c21caa1b46",
+  "catalog/authors.jsonl": "19537e21d152127a94d42b9a54c921a57c6cf324b390d6431e50b2bf019d74b8",
+  "catalog/sources.jsonl": "a4ebbcdb17c99dad5f0c32ad84d08fffdfb905d72780bb2d4709b26d19453535",
+  "catalog/variants.jsonl": "48b22eb0c802de6520602c5ab41ed2a53aba286bfa514c44b10842bb519aee0f",
+  "catalog/works.jsonl": "8966be51944e283c61d85383fa683837bd1f30336cec516fccd323d10bfc1f4a",
+  "manifest.jsonl": "89bbb0732a481c10455dc23f14102041613b16fec101bb5cf5a039814998d974"
+}
