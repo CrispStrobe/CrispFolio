@@ -635,6 +635,21 @@ is right if all its marks are:
   the best of six pointed editions of Sefaria on every sixth passage of Rashi on Genesis. On half of Leviticus
   (10,787 words) it gains 81.6 → 84.7 % with the rules, and 83.4 → 85.4 % with rules and model. The
   Jerusalem Talmud gains nothing (79.4 and 79.3 %). Nobody says who pointed it, so nothing is measured against it.
+- The app and `folio aids` say what each of these gains beside what is installed (`marksGain`). For
+  `he` on half of Rashi on Leviticus (10,785 words), after `wlc` and `mishnah`; for `arc` on parts of
+  Berakhot and Peah of the Jerusalem Talmud (11,897 words), after Shabbat as well. Words right:
+
+| | Texts | and rules | and model | and both |
+|---|---|---|---|---|
+| `he` | 76.7 % | 81.7 % | 82.0 % | 83.4 % |
+| `he`, with Sefer HaChinukh | 82.8 % | 84.7 % | 85.2 % | 85.4 % |
+| `arc` | 74.5 % | 75.9 % | 81.1 % | 80.8 % |
+
+  The figures for the Bible, Arabic and Greek are those of the table above: five books of `wlc`, four of
+  `vandyck`, and the Anabasis.
+- Sifrei Devarim is pointed, too (Sefaria, CC0), but only its punctuation is ascribed to someone, Dan
+  Be'eri. As with the other "Vocalized Editions", nobody says who or what pointed it, so no model is
+  trained on it.
 - What the texts found likeliest without being sure, and rules and model both read, is right for 91.5 %
   of the words, and for 95.7 % if the model gives its least certain letter 0.95 or more (90.8 and 95.7 % on
   the texts on which this was chosen). Such words now have the shares 0.91 and 0.95
@@ -657,7 +672,11 @@ is right if all its marks are:
   edition to measure with. The Bible gains, too: 72.2 → 73.2 % of five books, by the texts alone.
 - The native library of CrispEmbed runs the model if it is there and new enough, some hundreds of
   words in a second in one thread. More threads wait busily for each other, and on a computer with
-  other work they took up to fifty times as long.
+  other work they took up to fifty times as long. So several isolates each open the model and share the
+  passages: 13,138 words took 28.3 s with one and 10.4 s with three, with the same result.
+- `quotedIn` keeps what it worked out of an edition's words for the next passage. A third of the passages
+  of Rashi on Leviticus and of two tractates took 5 instead of 59 seconds against `wlc` and `mishnah`,
+  with the same quotations.
 - Otherwise `DartMarker` does it, also in browsers: 80 to 190 words in a second for each isolate or
   worker. On 5,900 words of Hebrew and Arabic its marks were those of the native library, with
   models of 16 or 32 bits. With 8 bits, 5 words differed, since it rounds only the weights.

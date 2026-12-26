@@ -106,6 +106,30 @@ void main() {
     expect(isMarkedBefore(marked('Mishnah and 3 more'), source), isFalse, reason: 'who knows');
   });
 
+  test('what a model or text gains is told by what is there already', () {
+    const rules = 'marks-older-hebrew-rules', model = 'marks-rabbinic-hebrew';
+    final prose = moreMarksFor(_info('he'))!.info().id;
+    (int, int)? gain(String language, String id, [Set<String> here = const {}]) {
+      final g = marksGain(_info(language), id, here.contains);
+      return g == null ? null : (g.without, g.withIt);
+    }
+
+    expect(gain('he', rules), (77, 82));
+    expect(gain('he', model, {rules}), (82, 83));
+    expect(gain('he', model, {rules, prose}), isNull, reason: 'no difference');
+    expect(gain('he', prose, {rules, model, 'wlc', 'mishnah'}), (83, 85));
+    expect(gain('arc', model, {rules, prose}), (76, 81));
+    expect(gain('arc', prose), isNull);
+    // What is installed does not count for itself.
+    expect(gain('grc', 'marks-greek', {'marks-greek'}), (88, 98));
+    expect(gain('he', 'marks-hebrew'), isNull, reason: 'not measured');
+    expect(gain('la', rules), isNull);
+    // Each language that has a model has a figure for one that is offered.
+    for (final language in ['he', 'arc', 'hbo', 'ar', 'grc']) {
+      expect(markModelsFor(language).map((m) => gain(language, m.id)).nonNulls, isNotEmpty);
+    }
+  });
+
   test('the text offered for Aramaic is that of the collection', () async {
     final entry = marksFor(_info('arc'))!;
     expect(entry.ticket, (await findEntry('sefaria.yerushalmi.shabbat'))!.ticket);

@@ -5,7 +5,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
-import 'package:folio_core/folio_core.dart' show wordPattern;
+import 'package:folio_core/folio_core.dart' show Reading, wordPattern;
 import 'package:folio_translate/folio_translate.dart';
 import 'package:folio_translate/native.dart';
 import 'package:test/test.dart';
@@ -93,6 +93,30 @@ Future<void> main() async {
       expect(read.first.others, everyElement(contains('\u0301')));
     });
   }
+
+  final library = Platform.environment['CRISPEMBED_LIBRARY'];
+  test('the native library reads the same, however many isolates share the work', () async {
+    final path = '$_folder/marker-lstm.gguf';
+    final text = (expected['lstm'] as Map)['text'] as String;
+    final texts = [for (var i = 0; i < 60; i++) i % 7 == 3 ? '' : '$text ${text * (i % 5)}'];
+    List<List<(String, double)>> plain(List<List<Reading>> read) => [
+      for (final t in read) [for (final r in t) (r.text, r.share)],
+    ];
+    final marker = NativeMarker(library!, path);
+    final alone = plain(await marker.mark(texts));
+    expect(alone[3], isEmpty);
+    expect(plain(await marker.mark(texts, workers: 3)), alone);
+    expect(await marker.mark(const [], workers: 3), isEmpty);
+    final own = await markTexts(path, texts);
+    expect(
+      [
+        for (final t in alone) [for (final w in t) w.$1],
+      ],
+      [
+        for (final t in own) [for (final r in t) r.text],
+      ],
+    );
+  }, skip: library == null ? 'needs CRISPEMBED_LIBRARY' : false);
 
   test('other files are refused', () async {
     expect(

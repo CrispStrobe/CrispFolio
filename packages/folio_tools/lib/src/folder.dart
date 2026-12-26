@@ -270,11 +270,11 @@ class FolderLibrary
   Future<List<List<Reading>>> mark(MarkModel model, List<String> texts, {int? workers}) {
     final path = modelFile(model.id).path;
     if (model.rules) return Isolate.run(() => _byRules(path, texts, model.mishnah));
+    final most = (workers ?? Platform.numberOfProcessors - 1).clamp(1, 6);
     if (nativeLibrary('crispembed') case final library? when NativeMarker.isIn(library)) {
-      return NativeMarker(library, path).mark(texts);
+      return NativeMarker(library, path).mark(texts, workers: most);
     }
-    final most = workers ?? Platform.numberOfProcessors - 1;
-    return markTexts(path, texts, workers: most.clamp(1, 6));
+    return markTexts(path, texts, workers: most);
   }
 
   static List<List<Reading>> _byRules(String path, List<String> texts, bool mishnah) {
