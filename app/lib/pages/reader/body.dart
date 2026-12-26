@@ -86,13 +86,16 @@ class _ReaderState extends State<_Reader> {
 
   Future<void> _findFacsimiles() async {
     final shelf = ShelfScope.of(context);
+    final readings = await medievalReadings();
+    // Closing a reader disposes its widget while the registry may still be loading.
+    if (!mounted) return;
     final found = [
-      for (final r in await medievalReadings())
+      for (final r in readings)
         if (isSameWork(widget.pack.info, r.info) &&
             (!(storeBuild || shelf.forStore) || r.info.licence.storeSafe))
           r,
     ];
-    if (mounted && found.isNotEmpty) setState(() => _facsimiles = found);
+    if (found.isNotEmpty) setState(() => _facsimiles = found);
   }
 
   @override
