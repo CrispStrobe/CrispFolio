@@ -6,6 +6,7 @@ on:
     paths:
       - tool/medieval_priority_acquisition.json
       - tool/mirror_medieval_priority.py
+      - tool/mirror_reichenau.py
       - .github/workflows/medieval-priority-publish.yml
 permissions:
   contents: read
@@ -30,4 +31,7 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_HUB_DOWNLOAD_TIMEOUT: '120'
-        run: python tool/mirror_medieval_priority.py --output "$RUNNER_TEMP/priority" --include-hus --include-editions --publish
+        run: python tool/mirror_reichenau.py
+      - name: Independently recheck 50 pinned TEI payloads
+        if: ${{ !cancelled() }}
+        run: PYTHONPATH=tool python -c "from mirror_reichenau import verify_prior; verify_prior()"

@@ -29,6 +29,24 @@ class PriorityTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             checked_tei(data.replace(b'</availability>', f'<licence target="{NCSA}"/></availability>'.encode()), NC)
 
+    def test_reichenau_pair(self):
+        import json
+        from mirror_reichenau import validate, REGISTRY
+        batch = json.loads(REGISTRY.read_text())["reichenau"]
+        self.assertEqual(len({m["source"] for m in batch}), 20)
+        meta = dict(batch[0])
+        ident = meta["source"][4:]
+        plain = b"principium " * 800
+        alto = (f'<alto><fileIdentifier>{ident}</fileIdentifier><Page>' +
+                '<String CONTENT="principium"/>' * 800 + '</Page></alto>').encode()
+        meta.update(plain_estimate=len(plain), alto_estimate=len(alto))
+        self.assertEqual(validate(meta, plain, alto), 1)
+        for m,p,a in [(dict(meta, rights_uri="unknown"),plain,alto),
+                      (meta,plain,alto.replace(ident.encode(),b"1234")),
+                      (meta,b"different " * 800,alto)]:
+            with self.assertRaises(ValueError):
+                validate(m,p,a)
+
     def test_blb_record(self):
         html = b'<a rel="license" href="https://creativecommons.org/publicdomain/mark/1.0/deed.de">PDM</a> urn:nbn:de:bsz:31-311669 Commentarius in primum librum Sententiarum Petri Lombardi Bonaventura <a href="/blbtra/download/ftpack/plain/7621173">OCR</a><a href="/blbtra/download/ftpack/alto/7621173">ALTO</a>'
         check_blb_record(html)

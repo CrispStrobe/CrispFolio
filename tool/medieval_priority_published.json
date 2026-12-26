@@ -1,0 +1,256 @@
+{
+  "revision": "e68d8c753a50a6882c79d26522cb3b8cf94a6ed3",
+  "receipt": "audit/medieval_4f98896c4e67ccdeb86e14f584d77528655e6298146889631517ec2b7ce550da.json",
+  "files": [
+    {
+      "path": "authors/jan-hus/works/proice-omnia-ista/muni-zenodo-18331542/la-tei.xml",
+      "bytes": 61334,
+      "sha256": "96c2df54cab21682052382bb199c3aed10679ed1eee8128b8cd3a9b6346ffb6d"
+    },
+    {
+      "path": "authors/albert-the-great/works/politicorum-libri-viii/lta-50521-ma-politi-a/la-tei.xml",
+      "bytes": 5529110,
+      "sha256": "ab5474eb99825aa06a9a9e984160dcef6242495d2ba66090437f3b1ea2f3ee59"
+    },
+    {
+      "path": "authors/albert-the-great/works/politicorum-libri-viii/lta-53939-ma-politi-b/la-tei.xml",
+      "bytes": 5726476,
+      "sha256": "980a09af5e916784972379c9a8ac1004d55cfc3459d0e750e48f486ad70c2192"
+    },
+    {
+      "path": "authors/albert-the-great/works/politicorum-libri-viii/lta-5900-ma-politi-c/la-tei.xml",
+      "bytes": 21463095,
+      "sha256": "2fd8897917979d8c97655d3935c359f87e00d40f51159cc3e541d9abce6679f9"
+    },
+    {
+      "path": "authors/peter-abelard/works/apologia/lta-70158-178-4027/la-tei.xml",
+      "bytes": 110218,
+      "sha256": "a479b1548ba490f73a72db6dee78fa7517cdfd307a3af57613c4a272fe3e6abd"
+    },
+    {
+      "path": "authors/peter-abelard/works/ethica/lta-70166-178-4035/la-tei.xml",
+      "bytes": 1618431,
+      "sha256": "d9f6c79db6006a3c4e80b2b4e281ffc46d0cf2a6fe42b01ad325e65927fa6ebd"
+    },
+    {
+      "path": "authors/peter-abelard/works/expositio-in-hexaemeron/lta-70168-178-4037/la-tei.xml",
+      "bytes": 2002243,
+      "sha256": "6524c52822de9811a657c10c13bc78f4f6bbde0c3a606a0acf4fbbcc7b96481f"
+    },
+    {
+      "path": "authors/peter-abelard/works/expositio-in-epistolam-pauli-ad-romanos/lta-70169-178-4038/la-tei.xml",
+      "bytes": 7648056,
+      "sha256": "906824f7906aba1f7c40d5197e39e369b35f18bb7647bda3ca41eb456fffb7b7"
+    },
+    {
+      "path": "authors/peter-abelard/works/theologica-christiana/lta-70171-178-4040/la-tei.xml",
+      "bytes": 8288770,
+      "sha256": "5c9d08706f0b9909efe547e3971859243aafde12e4266d7167aa0c182ef5d898"
+    },
+    {
+      "path": "authors/peter-abelard/works/sic-et-non/lta-70172-178-4041/la-tei.xml",
+      "bytes": 10589707,
+      "sha256": "9b0f30332fc63edc81770d88731cfe7333aba06b939a4f425651927b88b14734"
+    },
+    {
+      "path": "authors/peter-abelard/works/dialogus-inter-philosophum-judaeum-et-christianum/lta-70173-178-4042/la-tei.xml",
+      "bytes": 2853445,
+      "sha256": "f4dbff83abfcfd99d8cc55a6d8e5c7f42b994f40c087c5f41731f914031e6241"
+    },
+    {
+      "path": "authors/bernard-of-clairvaux/works/apologia-ad-guillelmum/lta-70316-182-4222/la-tei.xml",
+      "bytes": 931696,
+      "sha256": "46e0d79597f66e8844323e904a8f9c13c66c8924ff2f9e5b5598261afe977e43"
+    },
+    {
+      "path": "authors/peter-lombard/works/commentaria-in-psalmos/lta-70692-191-4640/la-tei.xml",
+      "bytes": 50665411,
+      "sha256": "a7e56564bbd70a435cbc73e2a3af8e68721357bc6f58935f964810c74a167f1a"
+    },
+    {
+      "path": "authors/peter-lombard/works/collectanea-in-epistolas-pauli/lta-70693-191-4641/la-tei.xml",
+      "bytes": 15990809,
+      "sha256": "105791cccf6755d42712b8f3519fa5ae579bed95c5cdc2b3c57becf37ed3410c"
+    },
+    {
+      "path": "authors/peter-lombard/works/collectanea-in-epistolas-pauli/lta-70694-192-4642/la-tei.xml",
+      "bytes": 20334256,
+      "sha256": "ba10fd264456fc4a8a109e29389280ea4d3ad3d8d0017b88b655e14e374011c1"
+    },
+    {
+      "path": "authors/peter-lombard/works/sententiae/lta-70695-192-4643/la-tei.xml",
+      "bytes": 23777595,
+      "sha256": "7a6dbde99eee74914761afc082a047c3f2c799304ebdb33acb81ab920f968c50"
+    },
+    {
+      "path": "authors/nicholas-of-cusa/works/de-concordantia-catholica/lta-50505-nicolaus-cusanus-de-concordantia-catholica/la-tei.xml",
+      "bytes": 7419655,
+      "sha256": "257271a30d0caff1e65d6516ab4d72dccfd6c7ca1234005d703272ebecba2c8f"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-1/ldlt-diplomatic/la-tei.xml",
+      "bytes": 43787,
+      "sha256": "dbf2fa5e9321da1a11d9c5961fc1cbb769d251fcffbc5de342c1c407a13dc03f"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-10/ldlt-diplomatic/la-tei.xml",
+      "bytes": 38683,
+      "sha256": "4ace4ae5f042d3e79fc0e667fe0ba5c61e7613385dd5d4e781b8c54700de565d"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-11/ldlt-diplomatic/la-tei.xml",
+      "bytes": 52180,
+      "sha256": "42c7f82435c4ef56974ff99ee9910af15bfa599845281b7e5c31307c1060bbfe"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-12/ldlt-diplomatic/la-tei.xml",
+      "bytes": 41443,
+      "sha256": "3e80395ebe8dced3bdf59a293b87cff753f29bdeb4135dd3ac9607d9097b04d6"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-13/ldlt-diplomatic/la-tei.xml",
+      "bytes": 35217,
+      "sha256": "34fbcc486c330d0adfccc3b93577256a28fff04b23a3c527c16efb18c7ac7125"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-14/ldlt-diplomatic/la-tei.xml",
+      "bytes": 34682,
+      "sha256": "0882f1a1df10459c24b2f80e3d923c1e1d429d41f2f1fa6fd25b47433efaa7c0"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-15/ldlt-diplomatic/la-tei.xml",
+      "bytes": 34228,
+      "sha256": "33e0ba83b6c80d245dcaebd64d7ad9d78d614d565eb8f4d7e632ca8cfd324833"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-16/ldlt-diplomatic/la-tei.xml",
+      "bytes": 35927,
+      "sha256": "b3b89c76c8d0dfab1dc5fea1f66b01cd6f08820c23cff3226ac21206dd827810"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-17/ldlt-diplomatic/la-tei.xml",
+      "bytes": 38399,
+      "sha256": "b5b1c92f9ac4348d1589b30d8aeaa23db8019d342248cd4435790641db757755"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-18/ldlt-diplomatic/la-tei.xml",
+      "bytes": 28980,
+      "sha256": "dd92643e0fb85ab93a0d023f25c6afb0640a2886fd82f383368369eb5eeae478"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-19/ldlt-diplomatic/la-tei.xml",
+      "bytes": 46388,
+      "sha256": "3392df155a5f9ec62802ec474cc35a1f1f4dccf312635796d5a907308ea87906"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-20/ldlt-diplomatic/la-tei.xml",
+      "bytes": 33712,
+      "sha256": "dc90d8e85942fe8dc10b7afbec884544f13e741e3edda963851cf70327c9db0a"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-9/ldlt-diplomatic/la-tei.xml",
+      "bytes": 42899,
+      "sha256": "baa940f9e24275b92867c471517f9693ac511d5fc323055f4fb5406eba529fbf"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-1/ldlt-critical/la-tei.xml",
+      "bytes": 67543,
+      "sha256": "1db9209ea7b033c850722ea300a2264a2b3ddf29e0ce3dd19ab55845ee526cb9"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-10/ldlt-critical/la-tei.xml",
+      "bytes": 73797,
+      "sha256": "b4dc78828e4b11de2b9ec4a45d12a9dd93e5046087091ca686dd06a8c6cadb62"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-11/ldlt-critical/la-tei.xml",
+      "bytes": 102847,
+      "sha256": "4cb13f68579ddbbd8e51294f81512e9b28327a59595d410a6338009a8de597a9"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-12/ldlt-critical/la-tei.xml",
+      "bytes": 79289,
+      "sha256": "bae67b2d2980f1c2bca9316da54d989dc6e76221a2caee49bfa6b3663dbe5aab"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-13/ldlt-critical/la-tei.xml",
+      "bytes": 63726,
+      "sha256": "55f96903312457ab810cfbcca6de55ae0007c098993d1d7525c1f2e0372844ac"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-14/ldlt-critical/la-tei.xml",
+      "bytes": 67669,
+      "sha256": "32767bb37d1ec0401763fe24374ffd132d7f5ac31e038edb62a3164dcf8676b1"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-15/ldlt-critical/la-tei.xml",
+      "bytes": 53991,
+      "sha256": "178d3fd8e1e73f0299304d12acdcd8fee89676cada442be745e3a4f96fdcf69a"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-16/ldlt-critical/la-tei.xml",
+      "bytes": 74417,
+      "sha256": "41db822cbef2554c915f30c88f65695509bd25e07c297ba0405584422230aecf"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-17/ldlt-critical/la-tei.xml",
+      "bytes": 74385,
+      "sha256": "f07153f9a5dcc0f521f2d22f8f137399cd1cf73a546ce4899f7bdb3df179e9cf"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-18/ldlt-critical/la-tei.xml",
+      "bytes": 47666,
+      "sha256": "f66d924657f0829cba48c07ea738a0535779f20b8ecf3734b4260b9f720020d6"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-19/ldlt-critical/la-tei.xml",
+      "bytes": 73137,
+      "sha256": "9809acf0740b9adbf8059282815b75ad1cb6cfac0a30e7e606567f206550401a"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-2/ldlt-critical/la-tei.xml",
+      "bytes": 72310,
+      "sha256": "ff96dafacf5e47b2b07d3c485b76eb73682dfb7373a3dd6c28e26f49dcc8919f"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-20/ldlt-critical/la-tei.xml",
+      "bytes": 52340,
+      "sha256": "a42228913080b7051a2a69a225683c9a00ca5436031dbd04671d2263cbaa89f9"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-3/ldlt-critical/la-tei.xml",
+      "bytes": 79963,
+      "sha256": "9dc2caf0bca7faaacc77a310c3ca6be028060c5660fa8416a25b8a61f22bd8a7"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-4/ldlt-critical/la-tei.xml",
+      "bytes": 74897,
+      "sha256": "8b89f57e670dd3086d9bc3696b03c488ac05e38c2cf3e270b73d1ce8d86d016b"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-5/ldlt-critical/la-tei.xml",
+      "bytes": 45021,
+      "sha256": "9995e04902d282bf38cc38977a81394c8e94a9cba574cfdc25ce0ca6f79aa303"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-6/ldlt-critical/la-tei.xml",
+      "bytes": 61475,
+      "sha256": "b031945a02fdfae88d0d4739dab2341328164693d280a4994596d30cb332dd23"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-7/ldlt-critical/la-tei.xml",
+      "bytes": 52439,
+      "sha256": "f97d379f6119647c0044e3b8c48cc7e3c6a9a2fd9ed6d9f0959b9e430e959386"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-8/ldlt-critical/la-tei.xml",
+      "bytes": 71365,
+      "sha256": "d999fe5a618fe2a9962685116ca3fe6a677997faf04554141948ab54add91553"
+    },
+    {
+      "path": "authors/peter-gracilis/works/sentences-i-lectio-9/ldlt-critical/la-tei.xml",
+      "bytes": 70594,
+      "sha256": "22031abea3f493fc3423fadded66c398e62f1b03bf123822d46527ab950a6e0f"
+    }
+  ]
+}
