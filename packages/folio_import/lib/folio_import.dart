@@ -34,6 +34,7 @@ export 'src/loader.dart' show Fetch, fromMirror, mirrorName, toMirror, unpacked;
 export 'src/manuscripts.dart';
 export 'src/matched_pages.dart';
 export 'src/medieval_providers.dart';
+export 'src/mgh.dart' show importMgh;
 export 'src/migne.dart' show importMigne;
 export 'src/scanned_columns.dart'
     show
