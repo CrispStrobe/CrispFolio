@@ -120,6 +120,8 @@ class SettingsPage extends StatelessWidget {
         ),
         SectionTitle(tr('Translation service')),
         const ServiceSettings(),
+        SectionTitle(tr('Two-pass LLM OCR')),
+        const LlmOcrSettings(),
         // Few need it, so it takes one line until it is opened.
         ExpansionTile(
           tilePadding: EdgeInsets.zero,

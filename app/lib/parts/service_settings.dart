@@ -11,6 +11,85 @@ import 'common.dart';
 const _none = '', _other = 'other';
 const _saveDelay = Duration(milliseconds: 400);
 
+/// Configures the two model names for two-pass LLM OCR. The service configured
+/// above provides the OpenAI-compatible address and API key.
+class LlmOcrSettings extends StatefulWidget {
+  const LlmOcrSettings({super.key});
+
+  @override
+  State<LlmOcrSettings> createState() => _LlmOcrSettingsState();
+}
+
+class _LlmOcrSettingsState extends State<LlmOcrSettings> {
+  late final Shelf _shelf = ShelfScope.of(context);
+  late final _ocr = TextEditingController(text: _shelf.llmOcrModel);
+  late final _review = TextEditingController(text: _shelf.llmReviewModel);
+
+  @override
+  void dispose() {
+    _save();
+    _ocr.dispose();
+    _review.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    _shelf
+      ..llmOcrModel = _ocr.text.trim().isEmpty ? defaultLlmOcrModel : _ocr.text.trim()
+      ..llmReviewModel = _review.text.trim().isEmpty ? defaultLlmReviewModel : _review.text.trim();
+    unawaited(_shelf.saveSettings(quiet: true));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ready = _shelf.service?.supportsLlmOcr ?? false;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: _ocr,
+          autocorrect: false,
+          enableSuggestions: false,
+          decoration: InputDecoration(
+            labelText: tr('OCR model'),
+            helperText: defaultLlmOcrModel,
+            helperMaxLines: 2,
+          ),
+          onChanged: (_) => _save(),
+          onSubmitted: (_) => _save(),
+        ),
+        const SizedBox(height: 10),
+        TextField(
+          controller: _review,
+          autocorrect: false,
+          enableSuggestions: false,
+          decoration: InputDecoration(
+            labelText: tr('Review model'),
+            helperText: defaultLlmReviewModel,
+            helperMaxLines: 2,
+          ),
+          onChanged: (_) => _save(),
+          onSubmitted: (_) => _save(),
+        ),
+        const SizedBox(height: 8),
+        Message(
+          tr(
+            'Uses the configured OpenAI-compatible service address and key. Qwen reads each page; DeepSeek reviews it against the page image.',
+          ),
+          icon: ready ? Icons.auto_awesome_outlined : Icons.edit_outlined,
+        ),
+        if (!ready)
+          Message(
+            tr(
+              'Choose an OpenAI-compatible service such as OpenRouter above to use two-pass LLM OCR.',
+            ),
+            icon: Icons.warning_amber_outlined,
+          ),
+      ],
+    );
+  }
+}
+
 /// Chooses a translation service. None is used otherwise.
 class ServiceSettings extends StatefulWidget {
   const ServiceSettings({super.key});
