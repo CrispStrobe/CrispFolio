@@ -1118,6 +1118,7 @@ void main() {
       'search': {'text': 'gnt', 'query': 'εν'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
+      'variants': {'text': 'gnt', 'within': 'JHN.1.1'},
       'compare': {'ref': 'JHN.1.1'},
       'notes': {'ref': 'JHN.1.1'},
       'attested': {'text': 'gnt', 'ref': 'JHN.1.1'},
