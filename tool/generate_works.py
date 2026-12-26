@@ -1156,6 +1156,7 @@ def hq_editions(name):
 COLLECTIONS = {
     'arabic-vocalized': arabic_vocalized,
     'hq-arabic': lambda: hq_editions('hq-arabic'),
+    'alcorpus': lambda: runpy.run_path(HERE + '/tool/alcorpus_index.py')['rows'](),
     'hq-hebrew': lambda: hq_editions('hq-hebrew'),
     'aristotle': aristotle,
     'plato': plato,
