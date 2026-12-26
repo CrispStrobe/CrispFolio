@@ -124,6 +124,28 @@ class MedievalWitness {
       credit.isNotEmpty &&
       _trusted(value('manifest'), hosts);
 
+  /// Only complete, verified mirrors. The reader counts from zero, HF from one.
+  String? archivedScan(int index) {
+    const root =
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+        '66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579/digitizations';
+    if (clearedPdf && index == 0) return '$root/wroclaw/if724/document.pdf#page=166';
+    const totals = {'bsb00140532': 400, 'bsb00106067': 433, 'bsb00083909': 217};
+    final id = value('id');
+    if (!clearedIiif ||
+        value('provider') != 'mdz' ||
+        rights != 'https://creativecommons.org/publicdomain/mark/1.0/' ||
+        totals[id] != count ||
+        index < 0 ||
+        index >= count ||
+        value('manifest') !=
+            'https://api.digitale-sammlungen.de/iiif/presentation/v2/$id/manifest') {
+      return null;
+    }
+    final scan = (index + 1).toString().padLeft(5, '0');
+    return '$root/mdz/$id/$scan.jpg';
+  }
+
   bool matches(String query) {
     final text =
         '$author $title $shelfmark ${value('group')} ${value('note')} '
@@ -218,8 +240,13 @@ Future<List<MedievalReading>> medievalReadings() async => [
   for (final witness in await _readRegistry()) ...MedievalReading.fromWitness(witness),
 ];
 
+// Reuse the resolved JSON across page openings without retaining an async
+// operation or sharing mutable witness maps between readers.
+String? _registryText;
+
 Future<List<MedievalWitness>> _readRegistry() async {
-  final decoded = jsonDecode(await rootBundle.loadString(_asset)) as Map<String, Object?>;
+  final raw = _registryText ??= await rootBundle.loadString(_asset, cache: false);
+  final decoded = jsonDecode(raw) as Map<String, Object?>;
   if (decoded['version'] != 1) throw const FormatException('Unknown registry version');
   return [
     for (final row in decoded['witnesses'] as List<Object?>)
@@ -398,6 +425,15 @@ class _WitnessPage extends StatelessWidget {
           )
         else
           Message(tr('Discovery only. Image download and redistribution are not cleared.')),
+        if (entry.archivedScan(entry.openingIndex) case final url?)
+          TextButton(
+            onPressed: () => _openLink(context, url),
+            child: Text(
+              entry.clearedPdf
+                  ? 'Hugging Face · PDF · 294 MB'
+                  : 'Hugging Face · JPEG · ${entry.openingIndex + 1}',
+            ),
+          ),
       ],
     );
   }
@@ -520,6 +556,11 @@ class _FacsimilePageState extends State<_FacsimilePage> {
                 onChanged: (value) => setState(() => _boost = value),
               ),
               SelectableText(canvas.id),
+              if (widget.entry.archivedScan(_index) case final url?)
+                TextButton(
+                  onPressed: () => _openLink(context, url),
+                  child: Text('Hugging Face · JPEG · ${_index + 1}'),
+                ),
               Credit('${widget.entry.credit}\n${manifest.rights}'),
               TextButton(
                 onPressed: () => _openLink(context, widget.entry.source),

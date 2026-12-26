@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'aristotle.dart';
@@ -350,6 +351,22 @@ Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async
 
 Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async =>
     importSefaria(await fetch(_catalog(work.place)), info);
+
+// Pin these editions separately from the older catalogue.
+const _sefariaVocalizedCommit = 'b3ffc6b231f8e45ffa76aad355eb4eca93e728fe';
+
+Future<ImportResult> _sefariaVocalized(PackInfo info, Work work, Loader fetch) async {
+  final [path, digest, _] = work.place.split('|');
+  final uri = Uri.parse(
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+    '$_sefariaVocalizedCommit/$path',
+  );
+  final bytes = await fetch.bytes(uri);
+  if (sha256.convert(bytes).toString() != digest) {
+    throw FormatException('Sefaria edition differs from the verified copy of ${work.title}');
+  }
+  return importSefaria(utf8.decode(bytes), info);
+}
 
 Future<ImportResult> _byztxt(PackInfo info, Work work, Loader fetch) async =>
     importByzantine(await fetch(_catalog(work.place)), info);
@@ -1042,9 +1059,7 @@ final List<Collection> collections = [
       await fetch(
         Uri.https(
           'huggingface.co',
-          work.id == 'medieval-ocr.ia-bub-gb-wfzc3bro0agc'
-              ? '/datasets/cstr/crispfolio-sources/resolve/main/${work.place}'
-              : '/datasets/cstr/crispfolio-sources/resolve/4c501792dc9a6e490cbaadece3b3f7f933774e95/${work.place}',
+          '/datasets/cstr/crispfolio-sources/resolve/66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579/${work.place}',
         ),
       ),
       info,
@@ -1186,6 +1201,21 @@ final List<Collection> collections = [
       'The Guide for the Perplexed is Samuel ibn Tibbon’s Hebrew translation; Eight Chapters is the Wikisource transcription.',
     ],
     build: _sefariaWork,
+  ),
+  Collection(
+    id: 'sefaria-vocalized',
+    title: 'Pointed Hebrew from Sefaria',
+    about:
+        'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, '
+        'two midrashim, liturgical poetry and the Wisdom of Solomon',
+    licence: 'CC0-1.0',
+    credit: 'Sefaria and the individual contributors named in each record.',
+    source: 'https://www.sefaria.org',
+    notes: const [
+      'The points belong to the supplied edition. Their accuracy may vary.',
+      'Sefaria identifies each edition as CC0 or public domain. See the individual credits.',
+    ],
+    build: _sefariaVocalized,
   ),
   Collection(
     id: 'midrash',

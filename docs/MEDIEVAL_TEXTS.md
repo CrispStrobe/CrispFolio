@@ -127,6 +127,20 @@ returned HTTP 500. A storage host listed by IA served the same 843,697-byte
 DjVuTXT derivative with the advertised SHA-1. The registry also pins SHA-256.
 Storage fallback is limited to the public file after item-level rights checks.
 
+### Read-back on 26 December
+
+At [the pinned dataset revision](https://huggingface.co/datasets/cstr/crispfolio-sources/commit/66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579)
+all 60 historical OCR paths resolve in the file inventory. The 1530 Scotus
+download matches SHA-256 `a79f95bf0159d506d29f60ada3b0086d4007e44d49ba0b136e04d8110dd8018a`.
+The two additional Albert readings reuse OCR files. All three Latin Dionysian
+TEI files also match their registered hashes.
+
+The reader links to individual archived JPEGs for Clm 13501 (400),
+Ansbach Ms. lat. 62 (433) and Clm 8717 (217, 194,760,306 bytes).
+All 1,050 paths were present. These counts describe scans, not folios or
+edited texts. Wrocław I F 724 has a separate 294 MB PDF link at page 166.
+Archive links require an explicit tap and do not prefetch the documents.
+
 Use `python tool/mirror_scholastic.py --missing-only --output /tmp/med --publish`
 with the repository token in the publication job. It compares catalogue records
 and file presence, then verifies all new payloads by read-back. The full audit
@@ -221,7 +235,7 @@ cover the original samples (Munich scans 23–46 and Ansbach 7–14).
 The [Munich commentary checksums](../tool/medieval_clm13501.json) cover
 all 131 locally decoded originals in the working range. Each scan number is
 one-based and corresponds to its five-digit JPEG filename on HF.
-The main workflow requests all 400 and 433
+The manually dispatched workflow requests all 400 and 433
 canvases in sequence, checks the pinned manifests, verifies existing sample
 hashes and records newly observed SHA-256 values for the rest. Reproduce with
 `python tool/mirror_medieval_codices.py bsb00140532 --output /tmp/med` and
