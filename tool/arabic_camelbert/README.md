@@ -185,10 +185,26 @@ has advanced to a new release, use the ZIP with SHA-256
 The report groups imported and context-reviewed scores under separate fields.
 The same 46 *al-Munqidh* readings fit each trainable ranker.
 
-The existing CrispEmbed ordering gives **293/913** exact first readings and
-**790/913** candidate coverage on the four newly reviewed sets. The corresponding
-top-one counts are 103/293 for al-Māwardī, 82/248 for al-Bukhārī, 58/199 for
-Mālik and 50/173 for Imruʾ al-Qays.
+### Expanded results
+
+These are exact first-reading counts from the full-list native CLI and
+the frozen CAMeLBERT-CA checkpoint documented above.
+
+| Reviewed set | Targets | Candidate coverage | CrispEmbed | Linear | Linear + CAMeLBERT-CA | Linear + native | Linear + native + CAMeLBERT-CA |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Al-Māwardī | 293 | 253 | 103 | 142 | 142 | 140 | 144 |
+| Al-Bukhārī | 248 | 214 | 82 | 108 | 112 | 108 | 112 |
+| Mālik | 199 | 173 | 58 | 75 | 77 | 79 | 83 |
+| Imruʾ al-Qays | 173 | 150 | 50 | 71 | 68 | 69 | 76 |
+| Expanded sets | 913 | 790 | 293 | 396 | 399 | 396 | 415 |
+| Including both pilot test sets | 1,002 | 874 | 316 | 435 | 439 | 432 | 455 |
+
+On the 913 reviewed expansion targets, CAMeLBERT-CA added three exact first
+readings to the plain linear ranker and 19 when combined with the native
+analyzer features. The plain contextual ranker regressed on the poetry slice.
+All trainable rankers learned from the same small *al-Munqidh* pilot. The
+comparison measures exact vocalized forms, including inflectional endings.
+Root identification and dictionary senses require separate evaluation.
 
 ## Portable classical reading order
 
