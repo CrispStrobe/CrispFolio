@@ -1,0 +1,179 @@
+{
+  "work": {
+    "author_id": "ibn-ajurrum",
+    "author": "Ibn Āǧurrūm",
+    "work_id": "al-ajurrumiyya",
+    "title": "Al-Āǧurrūmiyya (1324 AH print)"
+  },
+  "source": "Arabic Wikisource",
+  "source_title": "الآجرومية في قواعد علم العربية",
+  "index_title": "فهرس:الآجرومية في علم العربية.pdf",
+  "index_revid": 600832,
+  "source_page_prefix": "صفحة:الآجرومية في علم العربية.pdf/",
+  "edition_date": "1324 AH (1906 CE)",
+  "licence": "CC-BY-SA-4.0",
+  "pages": [
+    {
+      "page": 2,
+      "revid": 604420,
+      "rendered_words": 56,
+      "rendered_marked_words": 54,
+      "rendered_tokens_sha256": "71c696539a5520aef6aa570b0e838279cb90d634054ddc4451e1c5dbbb4ccb89",
+      "quality": 4
+    },
+    {
+      "page": 3,
+      "revid": 604421,
+      "rendered_words": 91,
+      "rendered_marked_words": 79,
+      "rendered_tokens_sha256": "a6a1d6f099157f7aa9b6cfc811cddf195ee6f50e591c79a12b29d654b7b9d964",
+      "quality": 4
+    },
+    {
+      "page": 4,
+      "revid": 600831,
+      "rendered_words": 117,
+      "rendered_marked_words": 104,
+      "rendered_tokens_sha256": "19dbe98222d91fd8f2852706f1554effe3a5722e939b82db38c4aa4aa0d3996a",
+      "quality": 1
+    },
+    {
+      "page": 5,
+      "revid": 393162,
+      "rendered_words": 91,
+      "rendered_marked_words": 78,
+      "rendered_tokens_sha256": "909849010aa5de36ff30d47b26618fd9205f6029b9b8c26f9b7d3e75c880c2af",
+      "quality": 3
+    },
+    {
+      "page": 6,
+      "revid": 393163,
+      "rendered_words": 90,
+      "rendered_marked_words": 88,
+      "rendered_tokens_sha256": "f481558191b652f8fa32a7523acb041c0fb820e83aba383bfd925bc5457fd687",
+      "quality": 3
+    },
+    {
+      "page": 7,
+      "revid": 432944,
+      "rendered_words": 85,
+      "rendered_marked_words": 66,
+      "rendered_tokens_sha256": "f51265a08625641b8a178846cdd84e42b6d5332e49d9ddf522dd322a4967c044",
+      "quality": 3
+    },
+    {
+      "page": 8,
+      "revid": 393165,
+      "rendered_words": 81,
+      "rendered_marked_words": 56,
+      "rendered_tokens_sha256": "4adee741b16f7e434866e3b16ffb16c69c580a9aa098bf3b503c62c38dd41563",
+      "quality": 3
+    },
+    {
+      "page": 9,
+      "revid": 433071,
+      "rendered_words": 91,
+      "rendered_marked_words": 62,
+      "rendered_tokens_sha256": "be456acb76e93647095c682ed95e757542466a233b123fd1c3fc7b5e2b37d162",
+      "quality": 3
+    },
+    {
+      "page": 10,
+      "revid": 433072,
+      "rendered_words": 93,
+      "rendered_marked_words": 68,
+      "rendered_tokens_sha256": "0207bb06efedef2bd659c0d92007c20d24dcbc0b5e31db61d0e14807ee325f00",
+      "quality": 3
+    },
+    {
+      "page": 11,
+      "revid": 393152,
+      "rendered_words": 113,
+      "rendered_marked_words": 96,
+      "rendered_tokens_sha256": "4a58e03ea5bdc82f6360d317266d94843381fee8f4f1eee39ca36f8573ae277e",
+      "quality": 3
+    },
+    {
+      "page": 12,
+      "revid": 393153,
+      "rendered_words": 97,
+      "rendered_marked_words": 88,
+      "rendered_tokens_sha256": "b8dc45629616e7d27b09a182f412699287fcac217c9ecc2fbdf3265e46d082c7",
+      "quality": 3
+    },
+    {
+      "page": 13,
+      "revid": 393171,
+      "rendered_words": 87,
+      "rendered_marked_words": 58,
+      "rendered_tokens_sha256": "894b979bf6c4c68d1a53844005e599c444185d63f8ee764d3d6ccaa7aa18a056",
+      "quality": 3
+    },
+    {
+      "page": 14,
+      "revid": 393170,
+      "rendered_words": 92,
+      "rendered_marked_words": 66,
+      "rendered_tokens_sha256": "681d81fbedad734134db4bf2511bd4a9824015dc3147bd7badc291e35dd611dc",
+      "quality": 3
+    },
+    {
+      "page": 15,
+      "revid": 393154,
+      "rendered_words": 79,
+      "rendered_marked_words": 72,
+      "rendered_tokens_sha256": "9106b6df32f4b0dedc99068d0f2f8b10a4ca4e921bf1ceefbe34671ad0193445",
+      "quality": 3
+    },
+    {
+      "page": 16,
+      "revid": 393169,
+      "rendered_words": 92,
+      "rendered_marked_words": 71,
+      "rendered_tokens_sha256": "aa05e1e37810bfdc42071469706aa4a4cba74e72ae9d379485e12f92d7dfd06a",
+      "quality": 3
+    },
+    {
+      "page": 17,
+      "revid": 393155,
+      "rendered_words": 85,
+      "rendered_marked_words": 69,
+      "rendered_tokens_sha256": "a7ad3254a66caa564533f10481ecf0e7d1ddb131dacd8bd130a40a3eb065b374",
+      "quality": 3
+    },
+    {
+      "page": 18,
+      "revid": 393151,
+      "rendered_words": 110,
+      "rendered_marked_words": 91,
+      "rendered_tokens_sha256": "a432bb7a8c7c48054cb848722fbb37364ad1a6fefaf4488f4029bdb328f82ec6",
+      "quality": 3
+    },
+    {
+      "page": 19,
+      "revid": 393168,
+      "rendered_words": 82,
+      "rendered_marked_words": 61,
+      "rendered_tokens_sha256": "ba9616b61adea99f041a76f4fa5836053b9cb30c614fbd8f97f111557cd6d173",
+      "quality": 3
+    },
+    {
+      "page": 20,
+      "revid": 393167,
+      "rendered_words": 75,
+      "rendered_marked_words": 59,
+      "rendered_tokens_sha256": "c233f8290ec8feeb598892fac29856b75f91b72a1b91077a6a4edf12186ddab6",
+      "quality": 3
+    },
+    {
+      "page": 21,
+      "revid": 600833,
+      "rendered_words": 44,
+      "rendered_marked_words": 39,
+      "rendered_tokens_sha256": "2845436ab45729afaf6192731704bfadac10ff9475863ea8f06bd12cc084cbee",
+      "quality": 3
+    }
+  ],
+  "scope": "Printed text, scan pages 2–21 inclusive. Title page 1 and publisher advertisements 22–24 excluded. Colophon preserved in original wikitext but not in reader text. Page 4 awaits correction on Wikisource. Source diacritics sometimes differ from print. No editorial corrections applied.",
+  "rights_evidence": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use"
+}
