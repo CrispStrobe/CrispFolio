@@ -685,7 +685,18 @@ Future<Json> _variants(Library library, Json a) async {
   final hits = <Json>[], counts = <String, int>{};
   var total = 0;
   for (final p in places) {
-    for (final note in pack.annotationsOf(p)) {
+    final notes = pack.annotationsOf(p);
+    if (notes.isEmpty) continue;
+    // Several insertions can share a token anchor. Only the exact STEP row
+    // identifies a counterpart. Never infer a base word from proximity.
+    final bases = <String, Map<String, String>>{};
+    for (final note in notes) {
+      final row = note.data['position'];
+      if (note.type == 'reading' && note.data['kind'] == 'base' && row != null) {
+        bases[row] = note.data;
+      }
+    }
+    for (final note in notes) {
       if (note.type != 'reading') continue;
       final d = note.data;
       final type = d['kind'] ?? (d.containsKey('shown') ? 'base' : 'alternative');
@@ -705,8 +716,18 @@ Future<Json> _variants(Library library, Json a) async {
         'from': note.start - pack.start(p),
         'to': note.end - pack.start(p),
         'data': d,
+        if (type != 'base' && bases[d['position']] != null) 'base': bases[d['position']],
       });
     }
   }
-  return {'source': _source(pack.info), 'total': total, 'counts': counts, 'readings': hits};
+  return {
+    'source': {
+      ..._source(pack.info),
+      'url': pack.info.source,
+      'revision': ?pack.info.revision,
+    },
+    'total': total,
+    'counts': counts,
+    'readings': hits,
+  };
 }
