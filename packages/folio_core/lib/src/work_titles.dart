@@ -349,7 +349,7 @@ const workTitles = <String, Map<String, List<String>>>{
   'Egeria': {
     'S. Silviae Peregrinatio': ['Itinerarium'],
   },
-  'Ennodius, Magnus Felix': {
+  'Ennodius': {
     'Panegyricus Theodorico Regi Dictus': ['Panegyricus Regi Theoderico'],
   },
   'Eucherius of Lyon': {

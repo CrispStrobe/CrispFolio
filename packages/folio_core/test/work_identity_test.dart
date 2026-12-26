@@ -203,11 +203,13 @@ void main() {
       ('Cyprianus Carthaginensis', 'Cyprian Saint, Bishop of Carthage'),
       ('Joannes Cassianus', 'Cassian, John'),
       ('Prosper Tiro Aquitanus', 'St. Prosperus of Aquitaine'),
+      ('Optatus Milevitanus', 'Optatus, Saint, Bishop of Mileve'),
+      ('Paulus Vinfridus', 'Paul the Deacon'),
     ]) {
       expect(knownAuthor(one), knownAuthor(other));
     }
     // Other people.
-    expect(knownAuthor('Arnobius Iunior'), 'Arnobius Iunior');
+    expect(knownAuthor('Arnobius Iunior'), 'Arnobius the Younger');
     expect(knownAuthor('Paulinus Mediolanensis'), 'Paulinus Mediolanensis');
     expect(knownAuthor('Remigius Lugdunensis'), 'Remigius Lugdunensis');
     expect(knownAuthor('Hilarius Arelatensis Episcopus'), 'Hilarius Arelatensis Episcopus');

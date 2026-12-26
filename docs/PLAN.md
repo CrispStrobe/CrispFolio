@@ -48,9 +48,8 @@ Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
-- Item 11: further Latin authors from Wikisource after Migne: next Tertullian (from the pages of his chapters), Ambrosiaster,
-  Primasius, Eugippius, Julian of Toledo, Ildefonsus, Walafrid, Sedulius Scotus, Atto and Smaragdus. They are found in the
-  dump of Wikisource (docs/SOURCES.md).
+- Item 11: further Latin authors from Wikisource after Migne: next Tertullian, whose
+  pages on Wikisource only point to the pages of the scan; then writers of the 11th and 12th centuries that no other collection has. They are found in the dump of Wikisource (docs/SOURCES.md).
 
 ### Backlog
 
@@ -79,12 +78,10 @@ Branch `claude/inspiring-keller-2jkkp9`:
    the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same.
    Taken by `claude/sweet-newton-v8q165`: the Greek of 59 volumes of the Patrologia Graeca, which needs a program
    that reads Greek and the pictures of the pages.
-   Open: the finished packs of `migne-fathers` and `migne-carolingian` made again, so that they have the letters A to D
-   that about half of these texts have in Wikisource.
    Taken next, in this order:
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
-   now (docs/SOURCES.md): some 3,100 pages are not here yet. Each work needs a look at its division and at whether its Latin is sound
+   now (docs/SOURCES.md): some 3,000 pages are not here yet. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (OCR of the
