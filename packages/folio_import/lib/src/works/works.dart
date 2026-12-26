@@ -26,6 +26,7 @@ import 'migne_carolingian.g.dart' deferred as migne_carolingian;
 import 'migne_fathers.g.dart' deferred as migne_fathers;
 import 'migne_latin.g.dart' deferred as migne_latin;
 import 'minor_tractates.g.dart' deferred as minor_tractates;
+import 'openmgh.g.dart' deferred as openmgh;
 import 'papyri.g.dart' deferred as papyri;
 import 'patrologia_graeca.g.dart' deferred as patrologia_graeca;
 import 'patrologia_graeca_migne.g.dart' deferred as patrologia_graeca_migne;
@@ -37,6 +38,7 @@ import 'perseus_latin.g.dart' deferred as perseus_latin;
 import 'philosophy_translations.g.dart' deferred as philosophy_translations;
 import 'plato.g.dart' deferred as plato;
 import 'public_domain.g.dart' deferred as public_domain;
+import 'salamanca.g.dart' deferred as salamanca;
 import 'scta.g.dart' deferred as scta;
 import 'sefaria.g.dart' deferred as sefaria;
 import 'sefaria_classics.g.dart' deferred as sefaria_classics;
@@ -105,6 +107,12 @@ Future<String> rowsOf(String collection) async {
     case 'medieval-ocr':
       await medieval_ocr.loadLibrary();
       return medieval_ocr.rows;
+    case 'openmgh':
+      await openmgh.loadLibrary();
+      return openmgh.rows;
+    case 'salamanca':
+      await salamanca.loadLibrary();
+      return salamanca.rows;
     case 'vetera-novis':
       await vetera_novis.loadLibrary();
       return vetera_novis.rows;
