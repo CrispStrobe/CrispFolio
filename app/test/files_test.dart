@@ -17,7 +17,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'support.dart' show greek, info, shelfWith, show;
+import 'support.dart' show choose, greek, info, shelfWith, show;
 
 class _Files extends FileSelectorPlatform {
   List<XFile> picked = const [];
@@ -91,6 +91,10 @@ void main() {
       ];
       await tap(tester, 'Attach page scan');
       await tester.tap(find.text('Run OCR'));
+      await tester.pumpAndSettle();
+      expect(sent, isFalse);
+      await choose(tester, 'What reads the scan', 'OCR: Server');
+      await tester.tap(find.text('Run OCR'));
       await tester.pump();
       expect(sent, isTrue);
       if (change == 'edit') {
@@ -109,7 +113,18 @@ void main() {
         }),
         findsWidgets,
       );
-      if (change != 'none') expect(find.text('Recognized'), findsNothing);
+      if (change != 'none') {
+        expect(find.text('Recognized'), findsNothing);
+      } else {
+        await tester.tap(find.text('Save & mark proofread'));
+        await tester.pumpAndSettle();
+        final saved = await shelf.open('draft');
+        final data = saved.annotationsOf(0).singleWhere((a) => a.type == 'ocr-run').data;
+        expect(data['backend'], 'server');
+        expect(data['text'], 'Recognized');
+        expect(proofreadStateOf(saved, 0).rawOcr, 'Prima.');
+        expect(data.toString(), isNot(contains('example.org')));
+      }
     });
   }
 

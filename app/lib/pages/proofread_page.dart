@@ -63,6 +63,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
   bool _saving = false;
   bool _runningOcr = false;
   int _ocrRevision = 0;
+  final _pendingRuns = <Map<String, String>>[];
   bool _dirty = false;
 
   @override
@@ -82,6 +83,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
   void _loadPassage(int index) {
     if (_pack.passageCount == 0) return;
     _ocrRevision++;
+    _pendingRuns.clear();
     _passage = index.clamp(0, _pack.passageCount - 1);
     final state = proofreadStateOf(_pack, _passage);
     _editor.text = _pack.passageText(_passage).trim();
@@ -117,11 +119,13 @@ class _ProofreadPageState extends State<ProofreadPage> {
         status: targetStatus,
         reviewer: _reviewer.text.trim(),
         note: _note.text.trim(),
+        ocrRuns: _pendingRuns,
       );
       await shelf.add(result.bytes);
       final updated = await shelf.open(_pack.info.id);
       if (!mounted) return;
       setState(() {
+        _pendingRuns.clear();
         _pack = updated;
         _folios = folioPagesOf(updated);
         // A save can finish after the reader has continued typing.
@@ -233,24 +237,13 @@ class _ProofreadPageState extends State<ProofreadPage> {
     final canLlm = shelf.service?.supportsLlmOcr ?? false;
     final canByok = shelf.service != null && shelf.service!.kind.listens;
     final canServer = shelf.ocrEndpoint.trim().isNotEmpty;
-    final openRouter = shelf.service?.host == 'openrouter.ai';
     return switch (_ocrBackend) {
       OcrBackendChoice.crispEmbed => canLocal ? OcrBackendChoice.crispEmbed : null,
       OcrBackendChoice.llm => canLlm ? OcrBackendChoice.llm : null,
       OcrBackendChoice.byokVision => canByok ? OcrBackendChoice.byokVision : null,
       OcrBackendChoice.server => canServer ? OcrBackendChoice.server : null,
-      OcrBackendChoice.auto =>
-        canLocal
-            ? OcrBackendChoice.crispEmbed
-            : canLlm && openRouter
-            ? OcrBackendChoice.llm
-            : canByok
-            ? OcrBackendChoice.byokVision
-            : canServer
-            ? OcrBackendChoice.server
-            : canLlm
-            ? OcrBackendChoice.llm
-            : null,
+      // A translation key is not consent to send a manuscript page.
+      OcrBackendChoice.auto => canLocal ? OcrBackendChoice.crispEmbed : null,
     };
   }
 
@@ -260,13 +253,19 @@ class _ProofreadPageState extends State<ProofreadPage> {
     final chosen = _resolveOcrBackend(shelf);
     if (chosen == null) {
       shelf.notices.say(
-        tr(
-          'Configure on-device CrispEmbed OCR, a BYOK Vision API, or an OCR server in Settings first.',
-        ),
+        _ocrBackend == OcrBackendChoice.auto
+            ? tr(
+                'Choose an OCR service from the arrow menu to send this scan, or configure on-device OCR.',
+              )
+            : tr(
+                'Configure on-device CrispEmbed OCR, a BYOK Vision API, or an OCR server in Settings first.',
+              ),
         kind: NoticeKind.warning,
       );
       return;
     }
+    final service = shelf.service;
+    final endpoint = shelf.ocrEndpoint.trim();
     final revision = _ocrRevision;
     final original = _editor.text;
     final pack = _pack;
@@ -284,8 +283,13 @@ class _ProofreadPageState extends State<ProofreadPage> {
         return;
       }
       final String extracted;
+      final run = <String, String>{
+        'backend': chosen.name,
+        'utc': DateTime.now().toUtc().toIso8601String(),
+      };
       switch (chosen) {
         case OcrBackendChoice.crispEmbed:
+          run['model'] = shelf.htrKind.name;
           final result = await shelf.ocrImage(bytes, lines: _activeHtrLines());
           final rawText = [for (final l in result.lines) l.text.trim()]
               .where((t) => t.isNotEmpty)
@@ -298,7 +302,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
               : rawText;
         case OcrBackendChoice.llm:
           final result = await ocrWithLlmPipeline(
-            shelf.service!,
+            service!,
             bytes,
             language: _pack.info.language,
             title: _pack.info.shownTitle,
@@ -307,10 +311,18 @@ class _ProofreadPageState extends State<ProofreadPage> {
             reviewModel: shelf.llmReviewModel,
             client: client,
           );
+          run.addAll({
+            'model': result.ocrModel,
+            'reviewModel': result.reviewModel,
+            'passes': result.passesUsed.toString(),
+            'draft': result.draft?.diplomaticText ?? result.diplomaticText,
+            'diplomatic': result.diplomaticText,
+          });
           extracted = result.page.bodyText;
         case OcrBackendChoice.byokVision:
+          run['model'] = service!.model;
           extracted = await ocrWithByokService(
-            shelf.service!,
+            service,
             bytes,
             language: _pack.info.language,
             title: _pack.info.shownTitle,
@@ -319,7 +331,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
           );
         case OcrBackendChoice.server:
           extracted = await ocrWithServer(
-            shelf.ocrEndpoint.trim(),
+            endpoint,
             bytes,
             language: _pack.info.language,
             ref: _pack.refs[_passage],
@@ -333,6 +345,8 @@ class _ProofreadPageState extends State<ProofreadPage> {
         shelf.notices.say(tr('OCR returned no text.'), kind: NoticeKind.warning);
       } else {
         setState(() {
+          _pendingRuns.add({...run, 'text': extracted});
+          _status = ProofreadStatus.unproofread;
           _editor.text = extracted;
           _dirty = true;
         });
@@ -763,7 +777,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
                 ),
               _menu(Icons.arrow_drop_down, tr('What reads the scan'), [
                 for (final (backend, name) in [
-                  (OcrBackendChoice.auto, tr('OCR: Auto')),
+                  (OcrBackendChoice.auto, tr('OCR: On device only')),
                   if (shelf.supportsLocalOcr) (OcrBackendChoice.crispEmbed, tr('OCR: CrispEmbed')),
                   (OcrBackendChoice.llm, tr('OCR: Qwen + DeepSeek')),
                   (OcrBackendChoice.byokVision, tr('OCR: BYOK Vision')),
@@ -775,7 +789,10 @@ class _ProofreadPageState extends State<ProofreadPage> {
                       size: 18,
                       color: backend == _ocrBackend ? null : Colors.transparent,
                     ),
-                    onPressed: () => setState(() => _ocrBackend = backend),
+                    onPressed: () => setState(() {
+                      _ocrRevision++;
+                      _ocrBackend = backend;
+                    }),
                     child: MenuText(name),
                   ),
               ]),

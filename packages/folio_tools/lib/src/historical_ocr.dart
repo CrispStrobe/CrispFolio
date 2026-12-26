@@ -118,6 +118,7 @@ class HistoricalOcrReview {
 /// Complete result of the two-pass LLM OCR pipeline for one page scan.
 class HistoricalOcrResult {
   const HistoricalOcrResult({
+    this.draft,
     required this.page,
     required this.review,
     required this.ocrModel,
@@ -125,6 +126,7 @@ class HistoricalOcrResult {
     required this.passesUsed,
   });
 
+  final HistoricalOcrPage? draft;
   final HistoricalOcrPage page;
   final HistoricalOcrReview review;
   final String ocrModel, reviewModel;
@@ -138,6 +140,7 @@ class HistoricalOcrResult {
 
   Map<String, Object?> toJson() => {
     'schema_version': 1,
+    if (draft != null) 'draft': draft!.toJson(),
     'page': page.toJson(),
     'review': review.toJson(),
     'ocr_model': ocrModel,
@@ -632,6 +635,7 @@ Future<HistoricalOcrResult> ocrWithLlmPipeline(
     throw UserError('Two-pass LLM OCR validation failed: ${errors.join('; ')}');
   }
   return HistoricalOcrResult(
+    draft: draftPage,
     page: finalPage,
     review: review,
     ocrModel: ocrModel,
