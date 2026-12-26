@@ -401,6 +401,13 @@ Completed plan items and lanes, newest first.
   points a text again that was pointed before it came. Rashi on Leviticus gains 83.4 → 85.4 %.
 - **Models for points can be downloaded again** from the list of what helps with reading. It showed those that
   were missing as installed.
+- **FD-27, what a model or text gains**: beside each model and text that helps with points, the app and
+  `folio aids` say how many of 100 words were right in a test with it and without, given what is installed.
+- **Adding points is faster**: quotations are found in about a tenth of the time, and the native library
+  is asked by several isolates at once, which took 10 instead of 28 seconds for 13,000 words. The results
+  are the same.
+- **FD-26, Sifrei Devarim, not done**: Sefaria ascribes its punctuation to Dan Be'eri, not its points, so
+  the model for rabbinic Hebrew is not trained on it.
 - **FD-24, fewer grey words**: a word on which texts, rules and model agree is no longer called doubtful.
   In Rashi on Leviticus 57.6 instead of 41.7 % of the words are sure, and still 95.5 % of these right.
 - **FD-20, Rashi on the Pentateuch** (`folio get rashi`, 2.8 MB, public domain): a commentary with a

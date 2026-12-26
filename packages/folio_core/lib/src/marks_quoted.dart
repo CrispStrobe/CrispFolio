@@ -52,6 +52,22 @@ List<Quoted> quotedIn(Iterable<Pack> packs, String text, {int least = 4}) {
   return out..sort((a, b) => a.first - b.first);
 }
 
+/// A written word of an edition.
+class _Printed {
+  _Printed(String text, String language, String family) : letters = _letters(text, family) {
+    key = _keyOf(letters);
+    variant = spellingKey(fold(key, language), language);
+  }
+
+  /// Several texts share them, so they stay as they are.
+  final List<_Letter> letters;
+  late final String key, variant;
+}
+
+/// What was worked out of an edition's words, by the id of their text, or by the
+/// text itself where a word has several tokens.
+final _printed = Expando<Map<Object, _Printed>>();
+
 class _Stretches {
   _Stretches(this.pack, List<String> written, this.least)
     : _family = familyOf(pack.info.language),
@@ -77,7 +93,7 @@ class _Stretches {
   final _keys = <String>[];
   final List<String> _variants;
   final _ids = <int>[];
-  final _printed = <int, List<_Letter>>{};
+  late final Map<Object, _Printed> _known = _printed[pack] ??= {};
   late final Layer _text = pack.layer('text')!;
 
   /// Tokens inside a written word have no value of their own.
@@ -97,16 +113,22 @@ class _Stretches {
     return token;
   }
 
-  List<_Letter> _lettersAt(int token) => _printed[token] ??= _letters(
-    [for (var t = token, end = _next(token); t < end; t++) _text.value(t)].join(),
-    _family,
-  );
+  _Printed _printedAt(int token) {
+    final end = _next(token), id = _text.id(token);
+    if (end == token + 1) {
+      return _known[id] ??= _Printed(_text.terms[id], pack.info.language, _family);
+    }
+    final text = [for (var t = token; t < end; t++) _text.value(t)].join();
+    return _known[text] ??= _Printed(text, pack.info.language, _family);
+  }
+
+  List<_Letter> _lettersAt(int token) => _printedAt(token).letters;
 
   bool _exact(int word, int token) =>
       token >= 0 &&
       token < pack.tokenCount &&
       _layer.id(token) == _ids[word] &&
-      _keyOf(_lettersAt(token)) == _keys[word];
+      _printedAt(token).key == _keys[word];
 
   /// Whether [word] matches [token] either with identical letters or as a
   /// known spelling variant whose existing marks do not conflict.
@@ -115,10 +137,8 @@ class _Stretches {
     if (_exact(word, token)) return true;
     final variant = _variants[word];
     if (variant.length < 2) return false;
-    final edition = _lettersAt(token);
-    if (spellingKey(fold(_keyOf(edition), pack.info.language), pack.info.language) != variant) {
-      return false;
-    }
+    final printed = _printedAt(token), edition = printed.letters;
+    if (printed.variant != variant) return false;
     // If the input already carries marks, they must agree with the edition.
     final mapped = _mapVariant(_words[word], edition, _family);
     if (mapped != null) return Marker._agrees(_words[word], Marker._reading(mapped).split(','));

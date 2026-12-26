@@ -187,6 +187,8 @@ const french = {
   'Kaufmann Mishnah readings': 'Lectures de la Michna selon Kaufmann',
   'Learn the points from this text, too: {0}':
       'Apprendre les points-voyelles aussi de ce texte : {0}',
+  'In a test, {0} of 100 words were right with it, {1} without':
+      'Lors d’un test, {0} mots sur 100 étaient justes avec, {1} sans',
   'Add the vowel points that this text leaves out':
       'Ajouter les points-voyelles omis dans ce texte',
   'Add the vowel signs that this text leaves out':
