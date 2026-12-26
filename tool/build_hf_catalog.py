@@ -666,6 +666,9 @@ def main() -> int:
     ar_voc_count = add_arabic_vocalized(c)
     add_hq_editions(c)
     tei_count = add_medieval_editions(c)
+    from pathlib import Path
+    from mirror_alcorpus import restore as restore_alcorpus
+    restore_alcorpus(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     c.write()
 
     # Snapshot copies for auditability.
