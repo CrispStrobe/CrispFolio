@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **The MGH beside the other editions.** 33 volumes of openMGH now stand under each of the 155 works that they hold, too, 136 of them with the
+  page where it begins: Paul the Deacon's *Historia Langobardorum* and Erchempert in the *Scriptores rerum Langobardicarum*, the lives by
+  Alcuin and Walahfrid in the *Passiones*, all of Claudian, Ausonius and Ennodius. Found by comparing the words of all volumes with those of 3,700
+  Latin texts, not by their titles. 20 volumes with one main work are editions of it, such as Einhard's *Vita Caroli Magni*, and eleven authors who stood there
+  under two names, `Hincmarus Remensis` and `Hincmar of Reims`, have one.
 - **The volumes of the MGH can be cited.** All 153 of openMGH were divided only by their books, so that Thietmar's chronicle was one
   passage of 140,000 words. Now each page is one, as everybody cites them: `55`, and `55.2` where a second part begins on it, with
   the works in a volume as headings. The 13 volumes of charters go by the numbers of these, `5` or `Lo_II.5`, with the date in the

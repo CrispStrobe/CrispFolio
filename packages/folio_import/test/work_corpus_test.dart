@@ -54,7 +54,13 @@ void main() {
     expect(work('latin-library.sen-sen-hercules').title, 'Hercules Oetaeus');
     // By Ambrosiaster, though they stand among the works of Ambrose.
     for (final id in textAuthors.keys) {
-      expect(work(id).author, textAuthors[id], reason: id);
+      // A volume stands under each work in it, all by the same author.
+      final authors = {
+        for (final a in corpus.authors)
+          for (final w in a.works)
+            if (w.variants.any((t) => t.id == id)) w.author,
+      };
+      expect(authors, {textAuthors[id]}, reason: id);
     }
     expect(work('stoa0022.stoa055a.opp-lat1'), same(work('migne-fathers.ambrosiaster-ad-romanos')));
     expect(work('tmp1272.tmp1272.opp-lat1').variants, hasLength(2));
@@ -124,6 +130,39 @@ void main() {
     expect(
       having('public-domain.pg18755'),
       having('vetera-novis.summa-theologiae-secunda-secundae'),
+    );
+  });
+
+  test('the volumes of the MGH stand with the other editions of what is in them', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    WorkGroup<CorpusText> work(String author, String title) => corpus.authors
+        .singleWhere((a) => a.author == author)
+        .works
+        .singleWhere((w) => w.title == title);
+    List<String> ids(String author, String title) => [
+      for (final t in work(author, title).variants) t.id,
+    ];
+    expect(
+      ids('Einhard', 'Vita Caroli Magni'),
+      containsAll(['openmgh.bsb00000728', 'latin-library.ein']),
+    );
+    expect(
+      ids('Victor of Vita', 'Historia persecutionis Africanae provinciae'),
+      containsAll(['openmgh.bsb00000788', 'stoa0292d.stoa001.opp-lat1']),
+    );
+    // The *Scriptores rerum Langobardicarum* have it, from page 47.
+    final langobards = work('Paul the Deacon', 'Historia Langobardorum');
+    expect(langobards.placeIn('openmgh.bsb00000858'), '47.2');
+    expect(langobards.holdsMore('openmgh.bsb00000858'), isTrue);
+    // Two lives of one emperor, by two authors.
+    expect(ids('Thegan', 'Vita Hludowici Imperatoris'), contains('openmgh.bsb00000712'));
+    expect(ids('The Astronomer', 'Vita Ludovici Pii'), contains('openmgh.bsb00000712'));
+    expect(
+      corpus.authors.map((a) => a.author).toSet().intersection({
+        'Hincmarus Remensis', 'Liudprand of Cremona', 'Ruotger', 'Salvian of Marseille', //
+        'Theganus', 'Victor Vitensis',
+      }),
+      isEmpty,
     );
   });
 
