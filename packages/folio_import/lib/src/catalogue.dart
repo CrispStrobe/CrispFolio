@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:archive/archive.dart';
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'biblical.dart';
@@ -22,6 +23,7 @@ import 'words_lexicon.dart';
 part 'catalogue/biblical.dart';
 part 'catalogue/lexicons.dart';
 part 'catalogue/corpora.dart';
+part 'catalogue/openiti.dart';
 
 /// A text the tools can download and turn into a pack.
 class CatalogueEntry {
@@ -122,6 +124,7 @@ final List<CatalogueEntry> catalogue = [
   ..._lexiconsAndCommentaries,
   _masnavi1,
   _munqidh,
+  ..._openItiReadings,
   _edh,
   _bsb,
   ..._bibles,
