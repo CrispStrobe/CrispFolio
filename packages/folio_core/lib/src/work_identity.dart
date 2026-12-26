@@ -4,6 +4,7 @@
 library;
 
 import 'authors.dart';
+import 'authors_within.dart';
 import 'cited_places.dart';
 import 'pack.dart';
 import 'refs.dart';
@@ -59,11 +60,18 @@ class WorkGroup<T> {
   /// Where to go on reading the work in a [volume]: at the [last] place if that is in this
   /// work, else where it begins. Null if nothing is known of the volume.
   String? readingPlaceIn(Pack volume, {String? last}) {
+    final id = basePackId(volume.info.id);
     int? passageAt(String? ref) => ref == null ? null : volume.find(ref).firstOrNull;
-    final place = placeIn(volume.info.id), begin = passageAt(place), at = passageAt(last);
+    var place = placeIn(id);
+    // A volume from before its long parts were divided has only these.
+    while (place != null && passageAt(place) == null) {
+      final above = place.lastIndexOf('.');
+      place = above < 0 ? null : place.substring(0, above);
+    }
+    final begin = passageAt(place), at = passageAt(last);
     if (begin == null) return null;
     if (at == null || at < begin) return place;
-    for (final other in placesWithin[basePackId(volume.info.id)]!.values) {
+    for (final other in [...?placesWithin[id]?.values, ...?authorsWithin[id]?.values]) {
       if (passageAt(other) case final next? when next > begin && next <= at) return place;
     }
     return last;
@@ -178,6 +186,21 @@ class Corpus<T> {
         }),
     };
     final (:volumes, :own) = _placeVolumes(found, once: once);
+    if (!once) {
+      String known(String name) {
+        final author = names.of((
+          id: '',
+          author: name,
+          title: '',
+          language: '',
+          references: '',
+          book: null,
+        ));
+        return spelt[plainName(author)] ??= author;
+      }
+
+      _placeAuthors(all, found, titled, volumes, known);
+    }
 
     final byId = <String, WorkGroup<T>>{}, works = <String, WorkGroup<T>>{};
     final authors = [
@@ -289,6 +312,33 @@ class Corpus<T> {
     }
     return (volumes: volumes, own: own);
   }
+
+  /// Puts the collections of fragments under each author in them who has no work of a number
+  /// there: under the fragments that others have of the same author, if there are any.
+  static void _placeAuthors<T>(
+    List<({T item, WorkFacts facts})> all,
+    Map<String, Map<String, List<({T item, WorkFacts facts})>>> found,
+    Map<String, Map<String, String>> titled,
+    Map<(String, String), String?> volumes,
+    String Function(String) known,
+  ) {
+    for (final text in all) {
+      final id = basePackId(text.facts.id);
+      for (final MapEntry(key: name, value: place) in (authorsWithin[id] ?? const {}).entries) {
+        final author = known(name), titles = titled[author] ??= {};
+        final key =
+            titles.entries.where((t) => _fragments.hasMatch(t.value)).firstOrNull?.key ??
+            _titled(author, 'Fragmenta');
+        titles[key] ??= 'Fragmenta';
+        final texts = (found[author] ??= {})[key] ??= [];
+        if (texts.any((t) => t.facts.id == text.facts.id)) continue;
+        texts.add(text);
+        volumes[(key, id)] = place;
+      }
+    }
+  }
+
+  static final _fragments = RegExp('^(?:Testimonia et )?Fragment');
 
   /// The texts by language, and after them the [volumes] that hold more than the work.
   static List<LanguageGroup<T>> _languages<T>(
@@ -675,7 +725,16 @@ String _title(String key, Iterable<WorkFacts> texts, String author, _WorkTitles 
     titles.update(title, (n) => n + 1, ifAbsent: () => 1);
   }
   final title = _most(titles, orElse: titles.keys.first);
-  return numbered.isEmpty ? knownTitle(author, title) : title;
+  if (numbered.isEmpty) return knownTitle(author, title);
+  // GLAUx says no more than that of the speeches of Gorgias. Others name them.
+  if (const {'Testimonium', 'Testimonia'}.contains(title)) {
+    return [
+          for (final f in texts)
+            if (_numberedKey(f.id) == null) _titleOf(f),
+        ].firstOrNull ??
+        title;
+  }
+  return title;
 }
 
 final _bookOrder = bookCodes.toList();

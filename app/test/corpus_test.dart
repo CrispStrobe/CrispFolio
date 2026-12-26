@@ -195,6 +195,32 @@ void main() {
     expect(await read(), begin);
   });
 
+  testWidgets('a work that only a volume has still says so, among several of the author', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([]);
+    final corpus = await tester.runAsync(() => corpusFor(shelf));
+    final fragments = corpus!.authors
+        .singleWhere((a) => a.author == 'Aristophanes')
+        .works
+        .singleWhere((w) => w.title == 'Fragmenta');
+    final only = fragments.variants.single.id;
+    expect(only, 'ogl.comicorumatticorum-1');
+    await show(tester, shelf, desktop);
+    unawaited(
+      Navigator.of(tester.element(find.byType(Scaffold).first)).push(
+        MaterialPageRoute<void>(
+          builder: (_) => Scaffold(body: ListView(children: [WorkTile(fragments)])),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Fragmenta'));
+    await tester.pumpAndSettle();
+    expect(find.byType(WorkPage), findsOneWidget);
+    expect(find.byKey(ValueKey(only)), findsOneWidget);
+  });
+
   testWidgets('the menu of translations offers what is not here, and shows it at once', (
     tester,
   ) async {

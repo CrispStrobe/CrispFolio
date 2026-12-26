@@ -4,6 +4,19 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Poets, philosophers and historians who are only in collections.** Nobody found Cratinus, Eupolis, Alcman or Leucippus by
+  name, since Kock, Meineke, Bergk, Nauck, Kinkel, Diels, Peter and von Arnim stood under their own names alone. `authorsWithin` has
+  455 authors in 16 volumes and where each begins; they were taken from the headings, and
+  each place was looked at. 386 of them are new in the list, which has 2,354 now, each with "Fragmenta" and the volumes, which open at the author. The
+  fragments in Müller stand with them: Ion of Chios as historian, poet and philosopher. Namesakes stay apart: `Crates Comicus`.
+  Not in it: whom these editions only name and quote nothing of, and Kock's comic poets after Callias, whom the file of
+  his first volume does not have.
+- **Parts of up to 230,000 words are divided.** 135 editions number nothing below a book, a poet or a whole treatise, and
+  that was one passage, called after its heading: all of Simplicius on the *Categories*, 489,000 letters from Antiphanes to
+  Epicrates in Kock. The reader showed it as one block, and nobody could cite or find a place in it. A numbered part of
+  more than 5,000 words now has its paragraphs and lines as passages. Of 613 such passages 18 are left, which are one
+  paragraph in the source. All 126,829 references from before lead to the same word, and no letter is missing. Texts
+  that are here already stay as they are until they are fetched again.
 - **The collections of fragments under their authors.** The volumes of von Arnim, Diels, Bergk, Nauck, Kinkel, Meineke (the
   last), Pearson and Schroeder stood under their editors alone. Now they stand under 63 works that are in them, too,
   and open there: von Arnim's third under three works of Chrysippus, Diels's first at "12. HERAKLEITOS" for Heraclitus. The

@@ -24,8 +24,8 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, source and edition:
 
-- **Poets who are only in collections.** Nobody finds Cratinus, Eupolis, Alcman or Ion of Chios under their names, though
-  Kock, Bergk, Nauck and Diels have them, each under a heading. The headings could lead there from the list of authors.
+- **Who else is only in collections**: the lyric and tragic poets whom Bergk and Nauck have among the fragments without a name, the Church
+  Fathers in the *catenae*, and the authors in the *Anthologia Graeca*.
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 

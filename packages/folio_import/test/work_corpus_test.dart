@@ -79,8 +79,14 @@ void main() {
           reason: '$id under $work',
         );
       }
-      // Its own work comes to these, unless it is one of them.
-      final own = under.length - held.length;
+      // Its own work comes to these, unless it is one of them, and authors without a numbered one.
+      final places = authorsWithin[id]?.values.toSet() ?? const {};
+      final others = under.where(
+        (w) =>
+            places.contains(w.placeIn(id)) &&
+            !held.any((h) => w.key == 'cts:$h' || w.variants.any((t) => t.id == h)),
+      );
+      final own = under.length - held.length - others.length;
       expect(own, underWorksAlone.contains(id) ? 0 : inInclusiveRange(0, 1), reason: id);
     }
     expect({...worksWithin.keys, ...alsoWorks.keys}, containsAll(underWorksAlone));
@@ -122,10 +128,32 @@ void main() {
       expect(worksWithin[id], containsAll(places.keys), reason: id);
       expect(
         {for (final w in works) ?w.placeIn(id)},
-        places.values.toSet(),
+        {...places.values, ...?authorsWithin[id]?.values},
         reason: '$id: each work knows its place',
       );
     });
+  });
+
+  test('authors who are only in collections stand under their names, each once', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    final authors = {for (final a in corpus.authors) a.author: a};
+    authorsWithin.forEach((id, places) {
+      places.forEach((name, place) {
+        final author = authors[knownAuthor(name)];
+        expect(author, isNotNull, reason: '$name stands under another name');
+        expect(
+          // The epigrams of Xenophanes have a number of their own, and begin there, too.
+          author!.works.where((w) => w.placeIn(id) == place && w.title.contains('Fragment')),
+          hasLength(1),
+          reason: '$name in $id',
+        );
+      });
+    });
+    final cratinus = authors['Cratinus']!.works.single;
+    expect(cratinus.title, 'Fragmenta');
+    expect(cratinus.variants.map((t) => t.id), ['ogl.comicorumatticorum-1', 'ogl.meineke-fcg2']);
+    // As historian, poet and philosopher.
+    expect(authors['Ion Chius']!.works.single.variants, hasLength(5));
   });
 
   test('every title of the list leads texts to their work', () async {
