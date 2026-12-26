@@ -130,6 +130,24 @@ class _ReaderState extends State<_Reader> {
     }
   }
 
+  /// Fetches the texts that a link wants beside this one, and shows them all.
+  Future<void> _downloadCompared(List<String> ids) async {
+    final shelf = _shelf!;
+    for (final id in ids) {
+      final (_, text) = await knownText(shelf, id) ?? (null, null);
+      if (text != null) {
+        await getEntry(shelf, text.entry);
+      } else {
+        shelf.notices.say(
+          tr('Nobody offers the text "{0}" for download.', [id]),
+          kind: NoticeKind.warning,
+        );
+      }
+      if (!mounted) return;
+    }
+    if (ids.any(shelf.has)) await _openCompared(widget.compared);
+  }
+
   Future<void> _openCompared(List<String> ids) async {
     final result = await _controller!.compareWith(ids, roomy: _roomy);
     if (!mounted) return;
@@ -284,6 +302,15 @@ class _ReaderState extends State<_Reader> {
     await _toggleBibleColumn(entry.info().id);
   }
 
+  /// Fetches another text of the same work and shows it beside this one.
+  Future<void> _downloadBeside(String id) async {
+    final shelf = _shelf!;
+    final (_, text) = await knownText(shelf, id) ?? (null, null);
+    if (text == null || !mounted) return;
+    await getEntry(shelf, text.entry);
+    if (mounted && shelf.has(id)) await _showBeside(id);
+  }
+
   Future<void> _handleBesideOutcome(BesideOutcome outcome) async {
     switch (outcome) {
       case BesideCleared():
@@ -306,7 +333,11 @@ class _ReaderState extends State<_Reader> {
 
   Future<void> _showAs(ReadingView view) async {
     if (view.needsAnother && _controller!.beside == null) {
-      await _chooseBeside();
+      if (await _translationHere() case final id?) {
+        await _showBeside(id);
+      } else if (mounted) {
+        await _chooseBeside();
+      }
       if (!mounted || _controller!.beside == null) return;
     }
     await _controller!.setView(view);
@@ -314,6 +345,22 @@ class _ReaderState extends State<_Reader> {
       if (_scroll.hasClients) _scroll.jumpTo(0);
       _syncRouteUrl();
     }
+  }
+
+  /// A translation that is installed and divided like this text, in the first
+  /// language of the reader that has one. Nobody has to be asked for it then.
+  Future<String?> _translationHere() async {
+    final shelf = _shelf!, reads = [...shelf.readers, shelf.activeLanguage];
+    String of(PackInfo p) => p.language.split('-').first;
+    final fitting = [
+      for (final language in reads)
+        for (final p in _others)
+          if (of(p) == language && of(_info) != language) p,
+    ];
+    for (final p in fitting) {
+      if (dividedAlike(_pack, await shelf.open(p.id))) return p.id;
+    }
+    return null;
   }
 
   List<PackInfo> get _others => _controller!.others;
@@ -333,7 +380,11 @@ class _ReaderState extends State<_Reader> {
       ),
     );
     if (id == null || !mounted) return;
-    await (id == _machine ? _translate() : _showBeside(id));
+    await (id == _machine
+        ? _translate()
+        : id.startsWith(_downloadPrefix)
+        ? _downloadBeside(id.substring(_downloadPrefix.length))
+        : _showBeside(id));
   }
 
   /// Two editions of one work can be divided in different ways.
@@ -580,6 +631,15 @@ class _ReaderState extends State<_Reader> {
 
   bool get _wide => MediaQuery.sizeOf(context).width >= 1000;
 
+  /// Whether the window has [room] for letters of the usual size. Larger ones
+  /// need more.
+  bool _wideFor(double room) =>
+      MediaQuery.sizeOf(context).width >= MediaQuery.textScalerOf(context).scale(14) / 14 * room;
+
+  /// Whether the choice of view and translation stands beside the title.
+  /// Otherwise it has a row of its own.
+  bool get _viewsInTitle => _wideFor(1000);
+
   void _show(Detail detail) {
     _controller!.selectDetail(detail);
     if (_wide) return;
@@ -766,54 +826,78 @@ class _ReaderState extends State<_Reader> {
     final canCite = hasCitationPeers(shelf, _info);
     final canCol = canCollate(shelf, _pack);
     final scanOpen = _folios.isNotEmpty && (_showScan ?? _wide);
-    Widget viewBar(bool compact) => _ViewBar(
+    Widget viewBar(double? linkingProgress) => _ViewBar(
       pack: _pack,
       view: view,
       compared: compared,
       others: _others,
       suggestedBibles: controller.suggestedBibles,
-      compact: compact,
+      progress: linkingProgress,
       onView: _showAs,
       onBeside: _showBeside,
       onToggleBible: _toggleBibleColumn,
-      onInstallBible: _installAndCompareBible,
+      onInstall: _installAndCompareBible,
+      onDownload: (id) => unawaited(_downloadBeside(id)),
       onTranslate: _translate,
       onMore: _chooseBeside,
       onLink: _linkWords,
       onChooseAligner: _chooseAligner,
-      onAids: _showAids,
-      onScreen: openScreen,
-      onStatistics: openStatistics,
-      onCollate: canCol ? openCollate : null,
-      onCitations: canCite ? openCitations : null,
-      onToggleScan: _folios.isEmpty
-          ? null
-          : () => setState(() => _showScan = !(_showScan ?? _wide)),
-      scanOpen: scanOpen,
-      onProofread: openProofread,
-      onContribute: openContribute,
-      onExport: openExport,
+      onCancelLink: beside == null ? null : () => shelf.cancelLinking(_info.id, beside.info.id),
+      inTitle: _viewsInTitle,
     );
+    final views = beside == null || view == ReadingView.text
+        ? viewBar(null)
+        : ValueListenableBuilder<double?>(
+            valueListenable: shelf.progress.linking(_info.id, beside.info.id),
+            builder: (_, linkingProgress, _) =>
+                viewBar(linkingProgress ?? shelf.linking[(_info.id, beside.info.id)]),
+          );
+    final asideShown = _wide && (!scanOpen || MediaQuery.sizeOf(context).width >= 1200);
+    void toggleScan() => setState(() => _showScan = !(_showScan ?? _wide));
+    final languageInBar = _wideFor(600);
+    final menu = _ReaderMenu([
+      [
+        if (!Shelf.isMachine(_info.id))
+          (Icons.translate, tr('Machine translation'), () => unawaited(_translate())),
+        // Beside the text they are there already, unless something hides them.
+        if (!asideShown || detail != null)
+          (
+            Icons.auto_fix_high_outlined,
+            tr('Reading aids & models…'),
+            asideShown ? controller.clearDetail : _showAids,
+          ),
+        (
+          Icons.library_books_outlined,
+          tr('Translations and other editions'),
+          () => unawaited(openWork(context, _info)),
+        ),
+      ],
+      [
+        (Icons.bar_chart_outlined, tr('Word & phrase statistics'), openStatistics),
+        (Icons.fact_check_outlined, tr('Check text & expand edition'), openScreen),
+        if (canCol) (Icons.compare_outlined, tr('Collate with witness'), openCollate),
+        if (canCite) (Icons.format_quote_outlined, tr('Inline citations'), openCitations),
+      ],
+      [
+        (Icons.edit_document, tr('Proofread & OCR correction…'), openProofread),
+        (Icons.cloud_upload_outlined, tr('Upload translation or OCR…'), openContribute),
+        (Icons.save_alt, tr('Save as a file…'), openExport),
+      ],
+      [
+        if (!languageInBar)
+          (Icons.language, tr('Language of the app'), () => unawaited(chooseLanguage(context))),
+        (
+          Icons.settings_outlined,
+          tr('Settings'),
+          () => unawaited(
+            Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const SettingsPage())),
+          ),
+        ),
+      ],
+    ]);
     final page = Column(
       children: [
-        if (beside != null && view != ReadingView.text)
-          ValueListenableBuilder<double?>(
-            valueListenable: shelf.progress.linking(_info.id, beside.info.id),
-            builder: (_, progress, _) {
-              final active = progress ?? shelf.linking[(_info.id, beside.info.id)];
-              if (active == null) return const SizedBox.shrink();
-              return Row(
-                children: [
-                  Expanded(child: LinearProgressIndicator(value: active)),
-                  IconButton(
-                    tooltip: tr('Cancel'),
-                    icon: const Icon(Icons.close),
-                    onPressed: () => shelf.cancelLinking(_info.id, beside.info.id),
-                  ),
-                ],
-              );
-            },
-          ),
+        if (!_viewsInTitle) views,
         if (view == ReadingView.columns && compared.isNotEmpty)
           _BibleColumnsHeader(
             base: _info,
@@ -869,58 +953,51 @@ class _ReaderState extends State<_Reader> {
           skipTraversal: true,
           child: Scaffold(
             appBar: AppBar(
-              title: LayoutBuilder(
-                builder: (context, room) {
-                  final compact =
-                      room.maxWidth < 710 * MediaQuery.textScalerOf(context).scale(14) / 14;
-                  return Row(
-                    children: [
-                      Expanded(child: Text(_info.shownTitle, overflow: TextOverflow.ellipsis)),
-                      viewBar(compact),
-                    ],
-                  );
-                },
+              title: Row(
+                children: [
+                  Flexible(
+                    flex: 2,
+                    child: Tooltip(
+                      message: _info.shownTitle,
+                      excludeFromSemantics: true,
+                      child: Text(_info.shownTitle, overflow: TextOverflow.ellipsis),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: tr('Technical metadata'),
+                    icon: const Icon(Icons.info_outline, size: 20),
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () => showAbout(context, _info, pack: _pack),
+                  ),
+                  if (_viewsInTitle) ...[
+                    const SizedBox(width: 12),
+                    Expanded(
+                      flex: 5,
+                      // The controls keep their size, whatever the title has.
+                      child: DefaultTextStyle.merge(
+                        style: Theme.of(context).textTheme.bodyMedium,
+                        child: views,
+                      ),
+                    ),
+                  ],
+                ],
               ),
               titleSpacing: 0,
               actions: [
                 if (_folios.isNotEmpty)
                   IconButton(
                     tooltip: tr('Folio scan'),
-                    icon: Icon((_showScan ?? _wide) ? Icons.image : Icons.image_outlined),
-                    onPressed: () => setState(() => _showScan = !(_showScan ?? _wide)),
+                    icon: Icon(scanOpen ? Icons.image : Icons.image_outlined),
+                    onPressed: toggleScan,
                   ),
-                if (MediaQuery.sizeOf(context).width < 560)
-                  PopupMenuButton<VoidCallback>(
-                    itemBuilder: (_) => [
-                      if (!Shelf.isMachine(_info.id))
-                        PopupMenuItem(value: _translate, child: Text(tr('Machine translation'))),
-                      PopupMenuItem(value: _search, child: Text(tr('Search'))),
-                      PopupMenuItem(
-                        value: () => showAbout(context, _info, pack: _pack),
-                        child: Text(tr('Technical metadata')),
-                      ),
-                    ],
-                    onSelected: (action) => action(),
-                  )
-                else ...[
-                  if (!Shelf.isMachine(_info.id))
-                    IconButton(
-                      tooltip: tr('Machine translation'),
-                      icon: const Icon(Icons.translate),
-                      onPressed: _translate,
-                    ),
-                  IconButton(
-                    tooltip: tr('Technical metadata'),
-                    icon: const Icon(Icons.info_outline),
-                    onPressed: () => showAbout(context, _info, pack: _pack),
-                  ),
-                  IconButton(
-                    tooltip: tr('Search in {0}', [_info.shownTitle]),
-                    icon: const Icon(Icons.search),
-                    onPressed: _search,
-                  ),
-                  const SizedBox(width: 8),
-                ],
+                IconButton(
+                  tooltip: tr('Search in {0}', [_info.shownTitle]),
+                  icon: const Icon(Icons.search),
+                  onPressed: _search,
+                ),
+                if (languageInBar) const LanguageMenu(),
+                menu,
+                const SizedBox(width: 4),
               ],
             ),
             bottomNavigationBar: ReaderBar(
@@ -933,36 +1010,9 @@ class _ReaderState extends State<_Reader> {
               onBack: controller.canGoBack ? _goBack : null,
               onForward: controller.canGoForward ? _goForward : null,
               onWarn: _warn,
-              onAids: _wide && detail == null ? null : _showAids,
-              onStatistics: () =>
-                  Navigator.of(context)
-                      .push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
-              onCitations: hasCitationPeers(shelf, _info)
-                  ? () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => CitationsPage(pack: _pack, onJump: _jump),
-                      ),
-                    )
-                  : null,
-              onCollate: canCollate(shelf, _pack)
-                  ? () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => CollationPage(
-                          pack: _pack,
-                          initialWitnessId: beside?.info.id,
-                          onJump: _jump,
-                        ),
-                      ),
-                    )
-                  : null,
-              onScreen: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => ScreenPage(pack: _pack, onJump: _jump),
-                ),
-              ),
+              onStatistics: openStatistics,
             ),
             body: () {
-              final scanOpen = _folios.isNotEmpty && (_showScan ?? _wide);
               final scan = scanOpen
                   ? ValueListenableBuilder<int>(
                       valueListenable: controller.current,
@@ -1157,6 +1207,11 @@ class _ReaderState extends State<_Reader> {
               style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurface),
             ),
           ),
+          if (controller.missingCompared.isNotEmpty)
+            TextButton(
+              onPressed: () => unawaited(_downloadCompared(controller.missingCompared)),
+              child: Text(tr('Download')),
+            ),
           IconButton(
             tooltip: tr('Close'),
             icon: const Icon(Icons.close, size: 18),

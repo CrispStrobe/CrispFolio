@@ -82,6 +82,14 @@ Future<Shelf> shelfWith(
   return shelf;
 }
 
+/// Chooses [entry] in the menu of the reader.
+Future<void> chooseInMenu(WidgetTester tester, String entry) async {
+  await tester.tap(find.byTooltip('Menu'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(entry).last);
+  await tester.pumpAndSettle();
+}
+
 /// A model that says "Wort" for every word.
 class FakeModels implements ModelStore, Translator, Encoder {
   final _here = <String>{};
@@ -225,12 +233,12 @@ class FakeModels implements ModelStore, Translator, Encoder {
   }
 }
 
-Future<void> show(WidgetTester tester, Shelf shelf, Size size) async {
+Future<void> show(WidgetTester tester, Shelf shelf, Size size, {String? route}) async {
   tester.view
     ..physicalSize = size
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(FolioApp(shelf: shelf));
+  await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: route));
   await tester.pumpAndSettle();
 }
 

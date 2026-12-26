@@ -14,6 +14,27 @@ Completed plan items and lanes, newest first.
   detection across books. [Fresh checks](HEXAMETER.md#fresh-evaluation-after-pr-32)
   cover 4,020 Homeric lines and 84,015 narrative windows.
 
+- **One corpus: author, work, language, source, edition** (`work_identity.dart`, `authors.dart`,
+  `work_corpus.dart`). All 16,000 texts of the catalogue and the collections stand in one order,
+  whatever collection they come from. The numbers in their ids teach which spellings are one author,
+  and titles join texts without numbers to numbered works, so Plato's Euthyphro has its Greek, German
+  and English texts from five collections together. Books of the Bible are works of their own.
+  - **All authors** searches downloadable texts across collections by name or initial.
+    **Browse by author and work** retains the separate source and variant steps.
+  - The reader's menu of translations offers what can be downloaded of the same work, with the
+    reader's languages first, and shows it at once. "Line by line" takes a translation that is here.
+  - A link to a text that is not installed offers it, opens it at the place, and lists its translations.
+    A link that wants more texts beside it offers to fetch them.
+- **Reader**: one bar with title, (i), view, translation and display where there is room, the language
+  of the app, and one menu for machine translation, tools, files and settings.
+- **Shorter credits**: dictionaries, study notes and cross-references show name and licence; © opens the
+  full credit.
+- **Fixed**: the notes of the Vulgate say that they are the Glossa ordinaria (ed. Migne), also in the
+  command line and for assistants. The Plato Reader's numbers of Symposium, Parmenides and Philebus
+  are exchanged, which put one dialogue beside another; the corpus corrects them. Verses of the Bible
+  no longer offer a Latin hexameter.
+
+
 - **DID-05**. Added an optional prose filter to the reader for both
   languages and measured [Greek screening](HEXAMETER.md#greek-mixed-text-screening)
   on four more Homeric books and three more narrative books.

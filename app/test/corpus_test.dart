@@ -1,0 +1,229 @@
+import 'package:crispfolio/data/corpus.dart';
+import 'package:crispfolio/pages/authors_page.dart';
+import 'package:crispfolio/pages/reader_page.dart';
+import 'package:crispfolio/pages/settings_page.dart';
+import 'package:crispfolio/parts/offers.dart';
+import 'package:crispfolio/parts/passage_text.dart';
+import 'package:crispfolio/words/words.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+const _euthyphro = 'tlg0059.tlg001';
+
+ImportResult _plato(String variant, String language, String text) => importPlain(
+  text,
+  PackInfo(
+    id: '$_euthyphro.$variant',
+    title: 'Euthyphro',
+    author: 'Plato',
+    edition: 'Edition $variant',
+    language: language,
+    licence: Licence.parse('CC-BY-4.0'),
+    attribution: 'A long credit for $variant, with all that its licence asks for',
+    source: 'none',
+  ),
+);
+
+Finder _shown(String text) =>
+    find.byWidgetPredicate((w) => w is PassageText && w.pack.text(w.from, w.to).startsWith(text));
+
+void main() {
+  test('a work has the languages of all collections', () async {
+    final work = await workWith(await shelfWith([]), _plato('plato-grc', 'grc', 'τί').pack.info);
+    expect(work!.languages.map((l) => l.language), containsAll(['grc', 'de', 'en']));
+    expect(
+      {for (final t in work.variants) t.collection?.id}.length,
+      greaterThan(3),
+      reason: 'whatever number or name a collection gives it',
+    );
+  });
+
+  for (final size in [phone, desktop]) {
+    testWidgets('from the author to the work, its languages and texts ($size)', (tester) async {
+      final shelf = await shelfWith([]);
+      await show(tester, shelf, size);
+      await tester.scrollUntilVisible(
+        find.text('All authors'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.text('All authors'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AuthorTile), findsWidgets);
+      expect(find.widgetWithText(AuthorTile, 'Bible'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextField), 'plato');
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(AuthorTile, 'Plato').first);
+      await tester.pumpAndSettle();
+      expect(find.byType(AuthorPage), findsOneWidget);
+      expect(find.byType(OfferTile), findsNothing, reason: 'an author has works, not files');
+
+      await tester.enterText(find.byType(TextField), 'euthyphro');
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(WorkTile, 'Euthyphro'));
+      await tester.pumpAndSettle();
+      expect(find.byType(WorkPage), findsOneWidget);
+      expect(find.text(trLanguage('grc')), findsOneWidget);
+      for (final language in ['German', 'English']) {
+        await tester.scrollUntilVisible(
+          find.text(language),
+          200,
+          scrollable: find.byType(Scrollable).last,
+        );
+      }
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a link to a text that is not here offers it, and other languages ($size)', (
+      tester,
+    ) async {
+      final shelf = await shelfWith([]);
+      await show(tester, shelf, size, route: '/read/$_euthyphro.plato-grc/2a');
+      expect(find.text('Euthyphro'), findsWidgets);
+      expect(find.text('Download and read'), findsOneWidget);
+      expect(find.textContaining('opens at 2a'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('English'),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('the menu of translations offers what is not here, and shows it at once', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([_plato('plato-grc', 'grc', 'τί νεώτερον')]);
+    shelf.readers = ['de', 'en'];
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Euthyphro'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show another text beside this one'));
+    await tester.pumpAndSettle();
+    final german = tester.getTopLeft(find.text('German')), english = find.text('English');
+    expect(german.dy, lessThan(tester.getTopLeft(english).dy), reason: 'the first language first');
+    expect(find.textContaining('Schleiermacher'), findsOneWidget);
+    await tester.tap(find.textContaining('Schleiermacher'));
+    await tester.pumpAndSettle();
+    expect(shelf.has('$_euthyphro.schleiermacher-deu'), isTrue);
+  });
+
+  testWidgets('line by line takes the translation that is here', (tester) async {
+    final shelf = await shelfWith([
+      _plato('plato-grc', 'grc', 'τί νεώτερον'),
+      _plato('plato-eng', 'en', 'What strange thing'),
+    ]);
+    await show(tester, shelf, desktop);
+    // The work stands once above its texts.
+    expect(find.text('${trLanguage('grc')}, English'), findsOneWidget);
+    await tester.tap(find.textContaining('Edition plato-grc'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Reading view'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Line by line'));
+    await tester.pumpAndSettle();
+    expect(_shown('What strange'), findsOneWidget);
+    expect(find.text('Which text shall stand beside it?'), findsNothing);
+  });
+
+  testWidgets('one bar with title, views, language and menu, if there is room', (tester) async {
+    final shelf = await shelfWith([_plato('plato-grc', 'grc', 'τί νεώτερον')]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Euthyphro'));
+    await tester.pumpAndSettle();
+    final bar = find.byType(AppBar);
+    Finder inBar(Finder what) => find.descendant(of: bar, matching: what);
+    for (final name in [
+      'Technical metadata',
+      'Reading view',
+      'Show another text beside this one',
+      'Language of the app',
+      'Menu',
+    ]) {
+      expect(inBar(find.byTooltip(name)), findsOneWidget, reason: name);
+    }
+    final title = tester.getRect(inBar(find.text('Euthyphro')));
+    final about = tester.getRect(inBar(find.byTooltip('Technical metadata')));
+    expect(about.left - title.right, lessThan(16));
+
+    await tester.tap(find.byTooltip('Language of the app'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Deutsch'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Menü'), findsOneWidget);
+    expect(shelf.language, 'de');
+    shelf
+      ..language = 'en'
+      ..speak();
+    await tester.pumpAndSettle();
+    await chooseInMenu(tester, 'Settings');
+    expect(find.byType(SettingsPage), findsOneWidget);
+
+    tester.view.physicalSize = phone;
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(ReaderPage), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    addTearDown(() => appLanguage = 'en');
+  });
+
+  for (final language in appLanguages.keys) {
+    testWidgets('the bar has room for everything in every width ($language)', (tester) async {
+      addTearDown(() => appLanguage = 'en');
+      final shelf = await shelfWith([
+        _plato('plato-grc', 'grc', 'τί νεώτερον'),
+        _plato('plato-eng', 'en', 'What strange thing'),
+      ]);
+      shelf
+        ..language = language
+        ..beside['$_euthyphro.plato-grc'] = '$_euthyphro.plato-eng';
+      await show(tester, shelf, desktop, route: '/read/$_euthyphro.plato-grc');
+      expect(_shown('What strange'), findsOneWidget);
+      for (final scale in [1.0, 1.6]) {
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        for (final width in [320.0, 599.0, 600.0, 760.0, 999.0, 1000.0, 1100.0, 1600.0, 1700.0]) {
+          tester.view.physicalSize = Size(width, 900);
+          await tester.pumpAndSettle();
+          expect(tester.takeException(), isNull, reason: '$width at $scale');
+        }
+      }
+    });
+  }
+
+  testWidgets('the notes of the Vulgate say whose they are', (tester) async {
+    final text = importPlain(
+      'In principio creavit',
+      PackInfo(
+        id: 'vulgata',
+        title: 'Biblia Sacra Vulgata',
+        language: 'la',
+        licence: Licence.parse('LicenseRef-Public-Domain'),
+        attribution: 'eBible.org',
+        source: 'none',
+      ),
+    );
+    text.pack.annotations.add(Annotation('note', 0, 1, {'text': 'Non dicit: ${'dixit ' * 200}'}));
+    final shelf = await shelfWith([text]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Biblia Sacra Vulgata'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel(RegExp('^Details of 1')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Glossa ordinaria, ed. J.-P. Migne (1880)'), findsOneWidget);
+    expect(find.text('Show the whole note'), findsOneWidget);
+    final credit = find.byTooltip('Credit and licence').first;
+    await tester.ensureVisible(credit);
+    await tester.pumpAndSettle();
+    await tester.tap(credit);
+    await tester.pumpAndSettle();
+    expect(find.text('Notes in the text'), findsOneWidget);
+  });
+}

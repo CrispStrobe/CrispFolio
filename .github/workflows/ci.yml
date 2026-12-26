@@ -52,12 +52,8 @@ jobs:
         run: dart test packages/*/test
       - name: Browser tests
         if: ${{ !cancelled() }}
-        run: |
-          for package in packages/folio_core packages/folio_translate; do
-            echo "::group::$package (chrome)"
-            (cd "$package" && dart test -p chrome)
-            echo "::endgroup::"
-          done
+        # Batch synchronous suites to reduce repeated dart2js work.
+        run: python3 tool/browser_tests.py
       - name: Licences
         if: ${{ !cancelled() }}
         run: dart run tool/licence_check.dart

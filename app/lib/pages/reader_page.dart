@@ -4,10 +4,11 @@ import 'dart:math' as math;
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show CatalogueEntry, findEntry;
+import 'package:folio_import/folio_import.dart' show CatalogueEntry, CorpusText;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/corpus.dart';
 import '../data/mark.dart';
 import '../data/notices.dart';
 import '../data/reading_view.dart';
@@ -21,13 +22,16 @@ import '../parts/details.dart';
 import '../parts/folio_scan.dart';
 import '../parts/goto.dart';
 import '../parts/interlinear_text.dart';
+import '../parts/language_menu.dart';
 import '../parts/mark_note.dart';
 import '../parts/model_offer.dart';
 import '../parts/offers.dart';
 import '../parts/passage_text.dart';
 import '../parts/reader_bar.dart';
+import '../parts/work_texts.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'authors_page.dart';
 import 'citations_page.dart';
 import 'collation_page.dart';
 import 'contribute_page.dart';
@@ -36,10 +40,13 @@ import 'proofread_page.dart';
 import 'reader/controller.dart';
 import 'screen_page.dart';
 import 'search_page.dart';
+import 'settings_page.dart';
 import 'statistics_page.dart';
 import 'translate_page.dart';
 
 part 'reader/body.dart';
+part 'reader/menu.dart';
+part 'reader/missing.dart';
 part 'reader/row.dart';
 part 'reader/view_bar.dart';
 
@@ -90,15 +97,11 @@ class ReaderPage extends StatefulWidget {
 
 class _ReaderPageState extends State<ReaderPage> {
   late Future<Pack> _pack;
-  Future<CatalogueEntry?>? _offer;
 
   @override
   void didUpdateWidget(ReaderPage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.id != oldWidget.id) {
-      _offer = null;
-      _pack = ShelfScope.of(context).open(widget.id);
-    }
+    if (widget.id != oldWidget.id) _pack = ShelfScope.of(context).open(widget.id);
   }
 
   @override
@@ -110,6 +113,7 @@ class _ReaderPageState extends State<ReaderPage> {
 
   @override
   Widget build(BuildContext context) => FutureBuilder<Pack>(
+    key: ValueKey(widget.id),
     future: _pack,
     builder: (context, s) => s.hasData
         ? _Reader(
@@ -119,32 +123,18 @@ class _ReaderPageState extends State<ReaderPage> {
             endRef: widget.endRef,
             query: widget.query,
           )
+        : !ShelfScope.of(context).has(widget.id)
+        ? _MissingText(widget.id, ref: widget.ref)
         : Scaffold(
             appBar: AppBar(),
             body: s.hasError
-                ? _unavailable(context, s.error!)
+                ? Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Message(explain(s.error!), icon: Icons.error_outline),
+                  )
                 : const Center(child: CircularProgressIndicator()),
           ),
   );
-  Widget _unavailable(BuildContext context, Object error) {
-    final shelf = ShelfScope.of(context);
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        Message(explain(error), icon: Icons.error_outline),
-        if (!shelf.has(widget.id))
-          FutureBuilder<CatalogueEntry?>(
-            future: _offer ??= findEntry(widget.id),
-            builder: (_, result) {
-              final entry = result.data;
-              return entry != null && (!shelf.forStore || entry.info().licence.storeSafe)
-                  ? OfferTile(entry)
-                  : const SizedBox.shrink();
-            },
-          ),
-      ],
-    );
-  }
 }
 
 /// The entry of the menu that opens the page for translating.
