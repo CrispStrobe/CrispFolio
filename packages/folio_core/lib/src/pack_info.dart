@@ -59,6 +59,7 @@ class PackInfo {
     'hbo',
     'he',
     'heb',
+    'jrb',
     'arc',
     'syc',
     'syr',

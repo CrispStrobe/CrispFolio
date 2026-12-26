@@ -26,6 +26,7 @@ part 'catalogue/critical.dart';
 part 'catalogue/lexicons.dart';
 part 'catalogue/corpora.dart';
 part 'catalogue/openiti.dart';
+part 'catalogue/transmission.dart';
 
 /// A text the tools can download and turn into a pack.
 class CatalogueEntry {
@@ -133,6 +134,7 @@ final List<CatalogueEntry> catalogue = [
   _masnavi1,
   _munqidh,
   ..._openItiReadings,
+  ..._transmission,
   _edh,
   _bsb,
   ..._bibles,
