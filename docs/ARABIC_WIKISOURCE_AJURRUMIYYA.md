@@ -7,3 +7,5 @@ CC BY-SA 4.0 (Wikimedia contributor attribution); Tier B only. Exact raw wikitex
 The original wikitext SHA-256 values come from the MediaWiki API acquisition in run 52018533829. Only the reviewed heading, layout and basmala templates are handled. The raw page retains all markup.
 
 The combined Wikisource rendering (oldid 490040) matches the first 1,726 NFC word tokens of the page sequence. The last 25 tokens of the 1,751-word transcription are present in [page 21](https://ar.wikisource.org/w/index.php?oldid=600833) and its scan before the colophon. Use the individual page revisions to retain this ending.
+
+Published at HF revision a1c0d1b07a741a954696c12e4e4fea43816fd4d8 in 62 passages. The audit is `audit/arabic-vocalized-6e7a57948608b3c3.json` and the classification snapshot is `audit/licence-tiers-48818d3ac8efe448.jsonl`. Reproduce the reader table with `python3 -I tool/generate_works.py . arabic-vocalized`.
