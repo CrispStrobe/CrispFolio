@@ -4,6 +4,16 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- Documentary TEI imports retain folio and line references, both pages of a
+  spread and the source canvas. The [terminology pilot](alcorpus-terms.md)
+  links twelve Arabic–Latin heading pairs to 24 passages.
+- [Historical OCR checks](HISTORICAL_OCR_BATCH.md) flag pagination gaps,
+  compare draft and reviewed stages and verify long s on Fraktur pages.
+  A nested review is accepted only when the root review field is absent.
+- The [Arabic grammar witness](ARABIC_WIKISOURCE_AJURRUMIYYA.md) has
+  per-page token digests and an explicit flag for the uncorrected page.
+  The chapter audit retains partial results and reports incomplete coverage.
+
 - Integrated the reader with the catalogue, import, OCR and language tools.
   Publication and screening jobs added in this integration run manually.
 - **Study across editions.** Words offers matching editions with supplied

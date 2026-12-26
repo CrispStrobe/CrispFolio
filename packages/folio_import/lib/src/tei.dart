@@ -119,57 +119,62 @@ void _readSourceDoc(XmlDocument document, ImportResult result) {
   var pageIndex = 0;
   for (final doc in document.descendantElements.where((e) => e.localName == 'sourceDoc')) {
     for (final surface in doc.childElements.where((e) => e.localName == 'surface')) {
-      pageIndex++;
-      final zones = surface.childElements.where((e) => e.getAttribute('type') == 'page');
-      final page = zones.firstOrNull ?? surface;
-      final id = page.attributes.where((a) => a.localName == 'id').firstOrNull?.value ?? '';
-      final leaf = RegExp(r'(?:^|_)0*([0-9]+[rv])$').firstMatch(id)?[1];
-      final label = leaf ?? surface.getAttribute('n') ?? 'surface$pageIndex';
-      final canvas = surface.getAttribute('source');
-      final first = result.pack.tokenCount;
-      var lineIndex = 0;
-      for (final line in page.descendantElements.where((e) => e.localName == 'line')) {
-        if (line.ancestorElements.any(_outsideText)) continue;
-        lineIndex++;
-        final buffer = StringBuffer();
-        void walk(XmlElement element) {
-          if (_outsideText(element)) return;
-          if (element.localName == 'w' && buffer.isNotEmpty) buffer.write(' ');
-          for (final child in element.children) {
-            if (child is XmlElement) {
-              walk(child);
-            } else if (child is XmlText || child is XmlCDATA) {
-              buffer.write((child.value ?? '').trim());
+      final zones = surface.childElements
+          .where((e) => e.localName == 'zone' && e.getAttribute('type') == 'page')
+          .toList();
+      // A single canvas can contain both leaves of a spread.
+      for (final page in zones.isEmpty ? [surface] : zones) {
+        pageIndex++;
+        final id = page.attributes.where((a) => a.localName == 'id').firstOrNull?.value ?? '';
+        final leaf = RegExp(r'(?:^|_)0*([0-9]+[rv])$').firstMatch(id)?[1];
+        final label =
+            leaf ?? page.getAttribute('n') ?? surface.getAttribute('n') ?? 'surface$pageIndex';
+        final canvas = surface.getAttribute('source');
+        final first = result.pack.tokenCount;
+        var lineIndex = 0;
+        for (final line in page.descendantElements.where((e) => e.localName == 'line')) {
+          if (line.ancestorElements.any(_outsideText)) continue;
+          lineIndex++;
+          final buffer = StringBuffer();
+          void walk(XmlElement element) {
+            if (_outsideText(element)) return;
+            if (element.localName == 'w' && buffer.isNotEmpty) buffer.write(' ');
+            for (final child in element.children) {
+              if (child is XmlElement) {
+                walk(child);
+              } else if (child is XmlText || child is XmlCDATA) {
+                buffer.write(child.value);
+              }
             }
           }
-        }
 
-        walk(line);
-        final value = buffer.toString().trim();
-        if (!wordPattern.hasMatch(value)) {
-          result.warn('Empty or nonverbal transcription line');
+          walk(line);
+          final value = buffer.toString().replaceAll(RegExp(r'\s+'), ' ').trim();
+          if (!wordPattern.hasMatch(value)) {
+            result.warn('Empty or nonverbal transcription line');
+            continue;
+          }
+          final number = line.getAttribute('n') ?? '$lineIndex';
+          final base = '$label.$number';
+          var ref = base;
+          for (var n = 2; !used.add(ref); n++) {
+            ref = '$base-$n';
+          }
+          addPassage(result.pack, ref, value);
+        }
+        if (result.pack.tokenCount == first) {
+          result.warn('Surface without transcribed lines');
           continue;
         }
-        final number = line.getAttribute('n') ?? '$lineIndex';
-        final base = '$label.$number';
-        var ref = base;
-        for (var n = 2; !used.add(ref); n++) {
-          ref = '$base-$n';
-        }
-        addPassage(result.pack, ref, value);
+        result.pack.annotations.add(
+          Annotation('milestone', first, first, {
+            'unit': leaf == null ? 'surface' : leafUnit,
+            'n': label,
+            'canvas': ?canvas,
+            if (id.isNotEmpty) 'zone': id,
+          }),
+        );
       }
-      if (result.pack.tokenCount == first) {
-        result.warn('Surface without transcribed lines');
-        continue;
-      }
-      result.pack.annotations.add(
-        Annotation('milestone', first, first, {
-          'unit': leaf == null ? 'surface' : leafUnit,
-          'n': label,
-          if (canvas != null) 'canvas': canvas,
-          if (id.isNotEmpty) 'zone': id,
-        }),
-      );
     }
   }
   if (result.pack.tokenCount == 0) {

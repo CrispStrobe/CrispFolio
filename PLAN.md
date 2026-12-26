@@ -49,8 +49,8 @@ Preserve [edition IDs, translator credits and Tier B restrictions](docs/ALCORPUS
 | --- | --- | --- |
 | P0 | ALC-01 · SCH-04 | Check the work groupings in the installed library with partial downloads. Keep narrow excerpts distinct and review the two unmatched Arabic works against new Latin witnesses. |
 | P1 | ALC-03 · DIA-01 | Extend the marks audit to the remaining 32 Arabic editions. Report prose, verse and paratext separately with explicit denominators. |
-| P1 | ALC-04 · SCH-10 | Pilot chapter correspondence in Ibn Sīnā’s metaphysics and al-Fārābī’s enumeration of sciences. Cite edition IDs, printed pages and passage spans on both sides. Test gaps, reordered sections and one-to-many mappings before offering synchronized navigation. |
-| P2 | ALC-05 · SCH-03 | Build a reviewed bilingual terminology index from those anchors. Include Arabic-script, transliterated and Latin forms, source contexts and attribution. Measure precision on held-out chapters before expanding. |
+| P1 | ALC-04 · SCH-10 | Verify [chapter correspondences](docs/alcorpus-chapters.md) against the cited passages. Record ambiguous boundaries and missing sections before enabling navigation. |
+| P2 | ALC-05 · SCH-03 | Review the [twelve heading pairs](docs/alcorpus-terms.md) in both cited passages. Flag omissions, paraphrases and shifts of meaning before offering terminology matches. |
 
 ## Medieval Latin editions and manuscript witnesses (MED-24–33)
 

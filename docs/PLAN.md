@@ -24,11 +24,17 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 **DREY-02 — Complete and publish the Drey transcription (1819, PD)**
 
-- Extend the 50-page map to all available canvases (IA item has 265 canvases; Drey 1819 has front matter and printed pp. 1–255). Verify the leaf↔printed-page mapping for front matter and every quire instead of assuming `+9` outside pp. 100–149.
-- Use full-resolution page images (not `norm/`), one reusable manifest with `id`, `image`, `printed_page`, `leaf`; keep the 50 existing pages and the old 3-page directory intact. Bulk images/output stay on `/Volumes/PortableSSD/CrispFolio/`; do not commit them to Git.
-- Add an automatic Fraktur long-s guard to the Dart pipeline (e.g. require/expect long-s for German Fraktur pages or flag `long_s == 0` and retry/repair) and a CLI concurrency/worker option so 265 pages finish in bounded time. Save raw pass metadata per page for audit; keep validation for complete/valid review JSON and page numbers.
-- Run all remaining pages, inspect statistical outliers (chars/lines/`ſ` density/review confidence/diff size), manually sample pages across quires, and regenerate TEI/ALTO/`.folio` + manifest. The existing 50-page run costs about minutes with 6 Python workers; budget/runtime for 265 pages should be measured before starting.
-- After quality review, package Drey as a PD CrispFolio corpus pack/collection entry (with source, licence and provenance metadata) and add it to the catalogue/publication workflow only if the rights audit permits. Keep the LLM output documented as machine transcription with no human review; do not claim perfection.
+- Verify front matter, printed pages 1–255 and every quire against the
+  265 available canvases. Run the [pagination preflight](HISTORICAL_OCR_BATCH.md)
+  before extending the manifest. Record any gaps explicitly.
+- Preserve the existing samples. Keep full-resolution scans, pass captures
+  and generated packs outside Git. Record image, leaf and printed page for
+  every scan.
+- Estimate cost and runtime before completing the batch. Use the Fraktur
+  checks, inspect outliers and sample the draft and reviewed text against
+  the page images. Regenerate TEI, ALTO, the pack and its manifest.
+- If the rights review permits inclusion, add the edition to the catalogue
+  with attribution, model provenance and the extent of human review.
 
 **OCR-LLM-02 — Verify the transcription pipeline**
 

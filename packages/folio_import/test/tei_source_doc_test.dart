@@ -36,6 +36,25 @@ void main() {
     expect(pack.annotations.last.data['n'], '150r');
   });
 
+  test('a two-page canvas retains both leaves and inline word boundaries', () {
+    const source = '''
+<TEI><sourceDoc><surface source="canvas-7">
+  <zone type="page" xml:id="folio_003v">
+    <line n="1">In <hi>principio</hi> erat</line>
+  </zone>
+  <zone type="page" xml:id="folio_004r">
+    <line n="1"><w>uerbum</w> <w>eſt</w><pc>.</pc></line>
+  </zone>
+</surface></sourceDoc></TEI>''';
+    final pack = Pack.open(importTei(source, info).pack.build());
+    expect(pack.passageCount, 2);
+    expect(pack.refs[0], '3v.1');
+    expect(pack.refs[1], '4r.1');
+    expect(pack.passageText(0), 'In principio erat');
+    expect(pack.passageText(1), 'uerbum eſt.');
+    expect(pack.annotations.map((a) => a.data['canvas']), ['canvas-7', 'canvas-7']);
+  });
+
   test('empty sourceDoc fails and regular text takes precedence', () {
     const empty = '<sourceDoc><surface/></sourceDoc>';
     expect(() => importTei('<TEI>$empty</TEI>', info), throwsFormatException);
