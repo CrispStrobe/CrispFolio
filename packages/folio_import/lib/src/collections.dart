@@ -73,6 +73,7 @@ class Work {
 
   /// A short description of the work, if the collection has one.
   String? get description => _cell(13);
+  String? get sourceUrl => _cell(14);
 }
 
 /// A corpus of many texts, each to be downloaded alone.
@@ -149,7 +150,11 @@ class Collection {
 
   CatalogueEntry _entry(Work work) => CatalogueEntry(
     work.kilobytes / 1000,
-    () => _info(work, source: source, notes: notes),
+    () => _info(
+      work,
+      source: work.sourceUrl ?? source,
+      notes: id == 'medieval-ocr' ? [...notes, ?work.description] : notes,
+    ),
     (info, fetch) async {
       final result = await _build(info, work, fetch);
       if (work.book case final book?) result.pack.rename((ref) => '$book.$ref');
@@ -318,7 +323,17 @@ Uri _mirrored(String place) => Uri.parse(
 );
 
 Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async =>
-    importVeteraNovis(await fetch(_mirrored(work.place)), info);
+    importVeteraNovis(
+      await fetch(
+        work.id.endsWith('.la')
+            ? Uri.https(
+                'huggingface.co',
+                '/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
+              )
+            : _mirrored(work.place),
+      ),
+      info,
+    );
 
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.
@@ -1017,6 +1032,23 @@ final List<Collection> collections = [
         : importOcr)(await fetch(_mirrored(work.place)), info),
   ),
   Collection(
+    id: 'medieval-ocr',
+    title: 'Medieval historical prints',
+    about: 'OCR of early editions, sermons and Sentences commentaries',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Internet Archive and contributing libraries',
+    source: 'https://archive.org',
+    build: (info, work, fetch) async => importOcr(
+      await fetch(
+        Uri.https(
+          'huggingface.co',
+          '/datasets/cstr/crispfolio-sources/resolve/4c501792dc9a6e490cbaadece3b3f7f933774e95/${work.place}',
+        ),
+      ),
+      info,
+    ),
+  ),
+  Collection(
     id: 'vetera-novis',
     title: 'Vetera Novis: scholastic texts',
     about:
@@ -1029,7 +1061,7 @@ final List<Collection> collections = [
         'terms; full source attribution in each work credit and TEI header',
     source: 'https://veteranovis.org',
     notes: const [
-      'Mirrored TEI exports in the original language; translations remain on veteranovis.org.',
+      'Original-language TEI and selected public-domain Latin translations.',
       'Only complete works whose source and transcription components are public domain, CC0 or '
           'CC BY 4.0 are included.',
       'Each work carries its own licence and attribution from its TEI header.',

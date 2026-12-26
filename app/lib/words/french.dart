@@ -1,5 +1,6 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Other': 'Sans auteur',
   // Languages
   'German': 'Allemand',
   'English': 'Anglais',

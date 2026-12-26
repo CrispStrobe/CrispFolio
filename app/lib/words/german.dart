@@ -1,5 +1,6 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Other': 'Ohne Verfasser',
   // Languages
   'German': 'Deutsch',
   'English': 'Englisch',

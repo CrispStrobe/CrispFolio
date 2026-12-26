@@ -18,6 +18,7 @@ import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
+import 'medieval_ocr.g.dart' deferred as medieval_ocr;
 import 'midrash.g.dart' deferred as midrash;
 import 'migne_carolingian.g.dart' deferred as migne_carolingian;
 import 'migne_fathers.g.dart' deferred as migne_fathers;
@@ -96,6 +97,9 @@ Future<String> rowsOf(String collection) async {
     case 'patrologia-graeca-works':
       await patrologia_graeca_works.loadLibrary();
       return patrologia_graeca_works.rows;
+    case 'medieval-ocr':
+      await medieval_ocr.loadLibrary();
+      return medieval_ocr.rows;
     case 'vetera-novis':
       await vetera_novis.loadLibrary();
       return vetera_novis.rows;
