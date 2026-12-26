@@ -326,20 +326,24 @@ class CompiledApp {
       bC: (x0,x1) => x0.objectStore(x1),
       bD: (a, i) => a.push(i),
       c: (wasmFunction,f) => finalizeWrapper(f, function(x0) { return wasmFunction(f,arguments.length,x0) }),
-      cB: (x0,x1,x2,x3,x4,x5,x6) => x0.multiply(x1,x2,x3,x4,x5,x6),
+      cB: (o, offsetInBytes, lengthInBytes) => {
+        var dst = new ArrayBuffer(lengthInBytes);
+        new Uint8Array(dst).set(new Uint8Array(o, offsetInBytes, lengthInBytes));
+        return new DataView(dst);
+      },
       cC: (wasmFunction,f) => finalizeWrapper(f, function(x0) { return wasmFunction(f,arguments.length,x0) }),
       cD: x0 => new Int8Array(x0),
       d: (x0,x1) => x0.postMessage(x1),
-      dB: (x0,x1,x2,x3) => x0.pack(x1,x2,x3),
+      dB: (x0,x1,x2,x3,x4,x5,x6) => x0.multiply(x1,x2,x3,x4,x5,x6),
       dC: (wasmFunction,f) => finalizeWrapper(f, function(x0) { return wasmFunction(f,arguments.length,x0) }),
       dD: x0 => new Uint8ClampedArray(x0),
       e: (c) =>
       queueMicrotask(() => dartInstance.exports.$invokeCallback(c)),
-      eB: Function.prototype.call.bind(DataView.prototype.getFloat64),
+      eB: (x0,x1,x2,x3) => x0.pack(x1,x2,x3),
       eC: (wasmFunction,f) => finalizeWrapper(f, function(x0) { return wasmFunction(f,arguments.length,x0) }),
       eD: x0 => new Int16Array(x0),
       f: x0 => new Array(x0),
-      fB: Function.prototype.call.bind(DataView.prototype.getInt32),
+      fB: Function.prototype.call.bind(DataView.prototype.getFloat64),
       fC: (x0,x1) => { x0.onerror = x1 },
       fD: (jsArray, jsArrayOffset, wasmArray, wasmArrayOffset, length) => {
         const getValue = dartInstance.exports.$wasmI16ArrayGet;
@@ -348,15 +352,15 @@ class CompiledApp {
         }
       },
       g: o => [o],
-      gB: Function.prototype.call.bind(DataView.prototype.getInt16),
+      gB: Function.prototype.call.bind(DataView.prototype.getInt32),
       gC: (x0,x1) => { x0.onabort = x1 },
       gD: x0 => new Uint16Array(x0),
       h: (o0, o1) => [o0, o1],
-      hB: (decoder, codeUnits) => decoder.decode(codeUnits),
+      hB: Function.prototype.call.bind(DataView.prototype.getInt16),
       hC: (x0,x1) => { x0.oncomplete = x1 },
       hD: x0 => new Int32Array(x0),
       i: (o0, o1, o2) => [o0, o1, o2],
-      iB: () => new TextDecoder("utf-8", {fatal: true}),
+      iB: (decoder, codeUnits) => decoder.decode(codeUnits),
       iC: x0 => x0.error,
       iD: (jsArray, jsArrayOffset, wasmArray, wasmArrayOffset, length) => {
         const getValue = dartInstance.exports.$wasmI32ArrayGet;
@@ -365,19 +369,15 @@ class CompiledApp {
         }
       },
       j: (o0, o1, o2, o3) => [o0, o1, o2, o3],
-      jB: () => new TextDecoder("utf-8", {fatal: false}),
+      jB: () => new TextDecoder("utf-8", {fatal: true}),
       jC: (x0,x1,x2) => x0.put(x1,x2),
       jD: x0 => new Uint32Array(x0),
       k: (x0,x1,x2) => { x0[x1] = x2 },
-      kB: Function.prototype.call.bind(DataView.prototype.getUint32),
+      kB: () => new TextDecoder("utf-8", {fatal: false}),
       kC: (x0,x1) => x0.delete(x1),
       kD: x0 => new Float64Array(x0),
       l: (x0,x1) => { x0.onmessage = x1 },
-      lB: (o, offsetInBytes, lengthInBytes) => {
-        var dst = new ArrayBuffer(lengthInBytes);
-        new Uint8Array(dst).set(new Uint8Array(o, offsetInBytes, lengthInBytes));
-        return new DataView(dst);
-      },
+      lB: Function.prototype.call.bind(DataView.prototype.getUint32),
       lC: b => !!b,
       lD: (jsArray, jsArrayOffset, wasmArray, wasmArrayOffset, length) => {
         const getValue = dartInstance.exports.$wasmF64ArrayGet;
