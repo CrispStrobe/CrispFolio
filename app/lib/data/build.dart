@@ -191,8 +191,7 @@ Uint8List _withArabicReadings(Uint8List original, Uint8List download) {
     throw UserError('The readings belong to a different edition');
   }
   final info = pack.info.withNotes({...pack.info.notes, ...analyzed.info.notes}.toList());
-  final builder = PackBuilder.from(pack, info: info)
-    ..layer('camelCandidates', List.generate(pack.tokenCount, layer.value));
+  final builder = PackBuilder.from(pack, info: info)..copyArabicReadings(analyzed);
   if (!pack.annotations.any((a) => a.type == 'machineTranslation')) {
     builder.annotations.addAll(analyzed.annotations.where((a) => a.type == 'machineTranslation'));
   }
