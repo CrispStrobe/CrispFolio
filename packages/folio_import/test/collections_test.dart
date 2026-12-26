@@ -435,7 +435,7 @@ void main() {
 
   test('the Latin fathers have their packs in our mirror', () async {
     final collection = named('migne-fathers'), works = await worksOf(collection);
-    expect(works, hasLength(344));
+    expect(works, hasLength(371));
     expect(
       {for (final w in works) w.author},
       {
@@ -536,6 +536,19 @@ void main() {
         'Willibaldus',
         'Pirminius',
         'Cogitosus',
+        'Egbertus Eboracensis',
+        'Chrodegangus Metensis',
+        'Cummianus Hibernus',
+        'Ambrosius Autpertus',
+        'Isidorus Pacensis',
+        'Elipandus Toletanus',
+        'Lullus Moguntinus',
+        'Wicbodus',
+        'Crisconius Africanus',
+        'Fructuosus Bracarensis',
+        'Desiderius Cadurcensis',
+        'Petrus archidiaconus',
+        'Orsiesius',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('beda-de-templo')));
@@ -550,7 +563,7 @@ void main() {
 
   test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
-    expect(works, hasLength(302));
+    expect(works, hasLength(393));
     expect(
       {for (final w in works) w.author},
       {
@@ -631,6 +644,47 @@ void main() {
         'Iohannes Sancti Arnulfi',
         'Iohannes Venetus',
         'Heregerius Lobiensis',
+        'Ludgerus Mimigardefordensis',
+        'Altfridus Monasteriensis',
+        'Leidradus Lugdunensis',
+        'Ethelwolfus',
+        'Benedictus diaconus',
+        'Frotharius Tullensis',
+        'Adalhardus Corbeiensis',
+        'Josephus sacerdos',
+        'Aimoinus Sangermanensis',
+        'Wandalbertus Prumiensis',
+        'Iso Sangallensis',
+        'Carolus II Calvus',
+        'Hincmarus Laudunensis',
+        'Isaacus Lingonensis',
+        'Anastasius Bibliothecarius',
+        'Wolfhardus Hasenrietanus',
+        'Hebernus Turonensis',
+        'Sebastianus Salmanticensis',
+        'Odilo Suessionensis',
+        'Salomon Constantiensis',
+        'Stephanus Leodiensis',
+        'Auctor incertus',
+        'Nalgodus Cluniacensis',
+        'Osbernus Cantuariensis',
+        'Fridegodus',
+        'Adalgerus episcopus',
+        'Gumpoldus Mantuanus',
+        'Helpericus Sangallensis',
+        'Bernerus Humolariensis',
+        'Wolstanus Wintoniensis',
+        'Adalbero Remensis',
+        'Letaldus Miciacensis',
+        'Agius presbyter',
+        'Adso Dervensis',
+        'Purchardus Augiensis',
+        'Benedictus Sancti Andreae',
+        'Rorico Moissiacensis',
+        'Constantinus Sancti Symphoriani',
+        'Notgerus Leodiensis',
+        'Bridfertus Ramesiensis',
+        'Gerardus S. Medardi',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('eriugena-versus')));
