@@ -24,8 +24,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, source and edition:
 
-- **Who else is only in collections**: the lyric and tragic poets whom Bergk and Nauck have among the fragments without a name, the Church
-  Fathers in the *catenae*, and the authors in the *Anthologia Graeca*.
+- **Who speaks in a catena.** The 30 *catenae* on the New Testament name each Father within the text, before his words
+  (`Ὠριγένους.`), hundreds of times in one. One place for each author, as in the collections of fragments, does not fit:
+  mark the names as speakers, so that the search can be limited to one Father and the reader says whose words these are.
+- **Who else is only in collections**: the lyric and tragic poets whom Bergk and Nauck have in passing, and the
+  authors in the *Anthologia Graeca*.
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
