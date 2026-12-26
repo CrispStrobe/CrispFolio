@@ -215,6 +215,13 @@ def main() -> int:
             "source_url": w.get("work_url"),
         })
 
+    from mirror_medieval_latin import REGISTRY as latin_registry, variant as latin_variant
+    for w in json.loads(latin_registry.read_bytes()):
+        meta = latin_variant(w)
+        if c.file_info(meta["path"]) != (meta["bytes"], meta["sha256"]):
+            raise RuntimeError("Latin TEI checksum mismatch: " + meta["path"])
+        c.add_variant(w["author_id"], w["work_id"], w["source_id"], w["variant_id"], meta)
+
     # 3. Edition Deutscher Idealismus mirror.
     ide = json.load(open(os.path.join(ROOT, "tool", "idealism_works.json"), encoding="utf-8"))
     for w in ide["works"]:
@@ -586,6 +593,7 @@ def main() -> int:
         (str(med_registry), "medieval_text_sources_2026-12-25.json"),
         (str(SUPPLEMENT), snapshot(SUPPLEMENT.read_bytes())),
         (str(scholastic), snapshot(scholastic.read_bytes())),
+        (str(latin_registry), snapshot(latin_registry.read_bytes())),
     ):
         shutil.copyfile(src, os.path.join(audit, name))
 

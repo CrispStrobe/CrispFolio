@@ -2,6 +2,10 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  'Unexpected OCR layout for Albert (1651)': 'Unerwartete OCR-Struktur bei Albert (1651)',
+  'Medieval historical prints': 'Historische Drucke mittelalterlicher Werke',
+  'OCR of early editions, sermons and Sentences commentaries':
+      'OCR früher Ausgaben, Predigten und Sentenzenkommentare',
   // Languages of texts that the app does not speak itself
   'Greek': 'Griechisch',
   'Hebrew': 'Hebräisch',

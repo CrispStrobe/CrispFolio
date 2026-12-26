@@ -10,6 +10,30 @@ Finder heading(String title) =>
     find.descendant(of: find.byType(AppBar), matching: find.text(title));
 
 void main() {
+  testWidgets('author search drills into a work, language, source and variant', (tester) async {
+    await show(tester, await shelfWith([]), desktop);
+    await tester.tap(find.text('Browse by author and work'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'De mystica theologia');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    for (final title in [
+      'Pseudo-Dionysius',
+      'De mystica theologia',
+      'Latin (la)',
+      'Vetera Novis: scholastic texts',
+    ]) {
+      await tester.tap(find.text(title).last);
+      await tester.pumpAndSettle();
+    }
+    expect(find.byType(OfferTile), findsOneWidget);
+    expect(
+      tester.widget<OfferTile>(find.byType(OfferTile)).entry.info().id,
+      'vetera-novis.mystical-theology.la',
+    );
+    expect(tester.takeException(), isNull);
+  });
+
   for (final size in [phone, desktop]) {
     testWidgets('find a work in all collections, download it and open it ($size)', (tester) async {
       final shelf = await shelfWith([greek()]);

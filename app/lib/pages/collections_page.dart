@@ -70,15 +70,17 @@ class CollectionsTile extends StatelessWidget {
       leading: const Icon(Icons.search),
       title: Text(tr('Find a work in the collections')),
       subtitle: Text(
-        tr(
-          'Perseus, GLAUx, church fathers, papyri, inscriptions and more: '
-          'thousands of works, each to be downloaded alone',
-        ),
+        [
+          tr('By source'),
+          tr(
+            'Perseus, GLAUx, church fathers, papyri, inscriptions and more: '
+            'thousands of works, each to be downloaded alone',
+          ),
+        ].join(' · '),
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () =>
-          Navigator.of(context)
-              .push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage())),
+      onTap: () => Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage(byAuthor: false))),
     );
   }
 }
@@ -88,10 +90,10 @@ enum _LicenceFilter { all, permissive, ccBy, shareAlike, nonCommercial }
 const _catalogueFilterId = ':catalogue';
 
 /// Scholarly source browser and search across the catalogue and all collections,
-/// supporting both the canonical `Author → Work → Language / Source / Variant`
+/// supporting both the canonical `Author → Work → Language → Source → Variant`
 /// hierarchy and technical corpus/collection browsing, with 1-row dropdown filters.
 class CollectionsPage extends StatefulWidget {
-  const CollectionsPage({super.key, this.collection, this.initialQuery, this.byAuthor = false});
+  const CollectionsPage({super.key, this.collection, this.initialQuery, this.byAuthor = true});
 
   /// Null for all sources (catalogue + collections).
   final Collection? collection;
@@ -99,7 +101,7 @@ class CollectionsPage extends StatefulWidget {
   /// Optional search query pre-filled from the library quick-search bar.
   final String? initialQuery;
 
-  /// Whether to start in `Author → Work → Variant` grouping instead of the
+  /// Whether to start in `Author → Work → Language → Source → Variant` grouping instead of the
   /// technical per-collection list.
   final bool byAuthor;
 
@@ -107,6 +109,7 @@ class CollectionsPage extends StatefulWidget {
   State<CollectionsPage> createState() => _CollectionsPageState();
 }
 
+typedef _Offer = (CatalogueEntry, String?, String?, String?);
 typedef _Listed = List<(Collection, List<Work>)>;
 
 class _CollectionsPageState extends State<CollectionsPage> {
@@ -179,17 +182,22 @@ class _CollectionsPageState extends State<CollectionsPage> {
     _LicenceFilter.nonCommercial => 'CC BY-NC',
   };
 
-  static bool _matchesQueryInfo(PackInfo info, String query) {
+  static bool Function(PackInfo) _matcher(String query) {
     final q = query.trim();
-    if (q.isEmpty) return true;
+    if (q.isEmpty) return (_) => true;
     final sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
     String plain(String s) => ' ${fold(s, 'la').replaceAll(sign, ' ')}';
     final words = [
       for (final w in plain(q).split(' '))
         if (w.isNotEmpty) ' $w',
     ];
-    final hay = plain('${info.author ?? ''} ${info.title} ${info.edition ?? ''} ${info.id}');
-    return words.every(hay.contains);
+    return (info) {
+      final hay = plain(
+        '${info.author ?? ''} ${info.title} ${info.edition ?? ''} ${info.id} '
+        '${authorGroupOf(info)} ${workTitleOf(info)}',
+      );
+      return words.every(hay.contains);
+    };
   }
 
   Widget _filterChip(BuildContext context, {required String label, bool active = false}) {
@@ -426,54 +434,95 @@ class _CollectionsPageState extends State<CollectionsPage> {
     );
   }
 
+  // Construct deeper groups only for the selected author. Never turn a
+  // selection into a text query: e.g. Albert must not match his commentators.
+  Widget _authors(List<_Offer> found) {
+    final byName = <String, List<_Offer>>{};
+    for (final item in found) {
+      final name = authorGroupOf(item.$1.info());
+      byName.putIfAbsent(name, () => []).add(item);
+    }
+    final names = byName.keys.toList()
+      ..sort((a, b) {
+        int rank(String name) => switch (name) {
+          'Bible' => 0,
+          "Qur'an" => 1,
+          '' => 3,
+          _ => 2,
+        };
+        final order = rank(a).compareTo(rank(b));
+        return order != 0 ? order : a.toLowerCase().compareTo(b.toLowerCase());
+      });
+    return ListView.builder(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      itemCount: names.length,
+      itemBuilder: (context, index) {
+        final author = names[index];
+        final items = byName[author]!;
+        final label = author.isEmpty ? tr('Other') : author;
+        return _branch(label, grouped(items.length), () {
+          final works = groupByAuthorAndWork(items, (item) => item.$1.info()).single.works;
+          return [
+            for (final work in works)
+              _branch(
+                work.title,
+                label,
+                () => [
+                  for (final language in work.languages((item) => item.$1.info()))
+                    _branch(
+                      '${trLanguage(language.language)} (${language.language})',
+                      work.title,
+                      () => [
+                        for (final source in language.sources)
+                          _branch(
+                            source.source.startsWith('https://archive.org/details/')
+                                ? source.variants.first.$1.info().edition ?? source.source
+                                : source.variants.first.$2 ?? tr('Source'),
+                            source.source,
+                            () => [
+                              for (final (entry, _, note, _) in source.variants)
+                                OfferTile(
+                                  entry,
+                                  key: ValueKey(entry.info().id),
+                                  language: true,
+                                  note: note,
+                                ),
+                            ],
+                            heading: work.title,
+                          ),
+                      ],
+                      heading: work.title,
+                    ),
+                ],
+              ),
+          ];
+        });
+      },
+    );
+  }
+
+  Widget _branch(
+    String title,
+    String subtitle,
+    List<Widget> Function() children, {
+    String? heading,
+  }) => Builder(
+    builder: (context) => ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(title),
+      subtitle: Text(subtitle),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => PageFrame(title: heading ?? title, children: children()),
+        ),
+      ),
+    ),
+  );
+
   Widget _list(BuildContext context, _Listed all, List<CatalogueEntry> catEntries) {
     const sides = EdgeInsets.symmetric(horizontal: 20);
-    if (widget.collection == null && !_hasFilters && _byAuthor) {
-      final counts = <String, ({int variants, Set<String> languages})>{};
-      void tally(PackInfo info) {
-        final author = authorGroupOf(info);
-        if (author.isEmpty) return;
-        final cur = counts.putIfAbsent(author, () => (variants: 0, languages: <String>{}));
-        cur.languages.add(info.language.split('-').first);
-        counts[author] = (variants: cur.variants + 1, languages: cur.languages);
-      }
-
-      for (final e in catEntries) {
-        if (isText(e.info())) tally(e.info());
-      }
-      for (final (c, works) in all) {
-        for (final w in works) {
-          tally(c.entry(w).info());
-        }
-      }
-      final authors = counts.entries.toList()
-        ..sort((a, b) {
-          if (a.key == 'Bible') return -1;
-          if (b.key == 'Bible') return 1;
-          if (a.key == "Qur'an") return -1;
-          if (b.key == "Qur'an") return 1;
-          return b.value.variants.compareTo(a.value.variants);
-        });
-      return ListView.builder(
-        padding: sides,
-        itemCount: authors.length,
-        itemBuilder: (context, i) {
-          final e = authors[i];
-          final langs = (e.value.languages.toList()..sort()).take(5).join(', ');
-          return ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(e.key),
-            subtitle: Text('${grouped(e.value.variants)} · $langs'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () {
-              _field.text = e.key;
-              setState(() => _query = e.key);
-            },
-          );
-        },
-      );
-    }
-    if (widget.collection == null && !_hasFilters) {
+    if (widget.collection == null && !_hasFilters && !_byAuthor) {
       return ListView(
         padding: sides,
         children: [
@@ -499,25 +548,29 @@ class _CollectionsPageState extends State<CollectionsPage> {
         ],
       );
     }
-    final found = <(CatalogueEntry entry, String? from, String? note, String? group)>[];
+    final found = <_Offer>[];
+    final matches = _matcher(_query);
     if (_collectionId == null || _collectionId == _catalogueFilterId) {
       for (final e in catEntries) {
         final info = e.info();
         if (_language != null && info.language.split('-').first != _language) continue;
         if (!_matchesLicence(info.licence, _licence)) continue;
-        if (!_matchesQueryInfo(info, _query)) continue;
+        if (_byAuthor && !_hasFilters && !isText(info)) continue;
+        if (!matches(info)) continue;
         found.add((e, tr('Catalogue'), null, null));
       }
     }
     if (_collectionId != _catalogueFilterId) {
       for (final (c, works) in all) {
         if (_collectionId != null && c.id != _collectionId) continue;
-        for (final w in worksWith(works, _query)) {
+        for (final w in works) {
+          final entry = c.entry(w);
+          if (_query.trim().isNotEmpty && !matches(entry.info())) continue;
           if (_language != null && w.language.split('-').first != _language) continue;
           final lic = Licence.parse(w.licence ?? c.licence);
           if (!_matchesLicence(lic, _licence)) continue;
           found.add((
-            c.entry(w),
+            entry,
             widget.collection == null ? trMessage(c.title) : null,
             w.description,
             w.group,
@@ -526,6 +579,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
       }
     }
 
+    if (widget.collection == null && _byAuthor && found.isNotEmpty) {
+      return _authors(found);
+    }
     if (widget.collection != null && !_hasFilters && found.any((item) => item.$4 != null)) {
       final groups = <String, List<(CatalogueEntry, String?)>>{};
       for (final (entry, _, note, group) in found) {
