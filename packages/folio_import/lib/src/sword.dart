@@ -29,7 +29,10 @@ Map<String, List<String>> swordFacts(List<int> conf) {
 /// Reads a module of the SWORD Project: a Bible, a commentary, a dictionary or
 /// another book.
 /// [files] are its `.conf` and the files with its data, by their names.
-(ImportResult Function(PackInfo), About) readSword(Map<String, Uint8List> files) {
+(ImportResult Function(PackInfo), About) readSword(
+  Map<String, Uint8List> files, {
+  Set<String>? commentaryBooks,
+}) {
   Uint8List? named(bool Function(String name) fits) =>
       files.entries.where((f) => fits(f.key.split('/').last.toLowerCase())).firstOrNull?.value;
   final conf = swordFacts(named((n) => n.endsWith('.conf')) ?? Uint8List(0));
@@ -79,7 +82,7 @@ Map<String, List<String>> swordFacts(List<int> conf) {
   final books = [for (final line in _booksOf(canon)) _Book.read(line)];
   return (
     (info) => driver.contains('com')
-        ? _commentary(data, books, info)
+        ? _commentary(data, books, info, commentaryBooks)
         : _bible(data, books, info, gbf: fact('SourceType')?.toUpperCase() == 'GBF'),
     about,
   );
@@ -578,7 +581,7 @@ List<String> _lines(String source) {
   ];
 }
 
-ImportResult _commentary(_Data data, List<_Book> books, PackInfo info) {
+ImportResult _commentary(_Data data, List<_Book> books, PackInfo info, Set<String>? selected) {
   final psalms = books.where((b) => b.code == 'PSA').firstOrNull?.chapters;
   final numbering = psalms == null
       ? 'eng'
@@ -590,7 +593,13 @@ ImportResult _commentary(_Data data, List<_Book> books, PackInfo info) {
   );
   final pack = result.pack;
   void note(String from, String to, String source) {
-    final lines = _lines(source);
+    // The SermonIndex Geneva module separates emphasis with standalone
+    // backslashes. They are formatting, not words in the quotation.
+    final lines = _lines(
+      info.id == 'geneva-notes' && info.source.endsWith('/sigeneva.zip')
+          ? source.replaceAll(RegExp(r'(?<=\s)\\(?=\s)'), '')
+          : source,
+    );
     if (lines.isEmpty) return;
     pack.passage(from == to ? from : '$from-$to');
     pack.token(info.title, after: '\n', layers: {'lemma': info.title});
@@ -613,6 +622,8 @@ ImportResult _commentary(_Data data, List<_Book> books, PackInfo info) {
   }
 
   for (final (book, c, v, place) in _walk(data, books)) {
+    // Always advance the canon index, but decompress only selected books.
+    if (selected != null && !selected.contains(book.code)) continue;
     if (place == null) {
       if (v > 0) flush();
       continue;

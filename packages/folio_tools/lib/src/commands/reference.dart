@@ -301,11 +301,24 @@ Future<Json> _compare(Library library, Json a) async {
   final numbering = _numbering(a);
   final editions = <Json>[];
   for (final info in library.packs.where((p) => p.references == 'bible')) {
-    final pack = await library.open(info.id);
+    final pack = await openOnce(library, info.id);
     final found = _corresponding(pack, a['ref'] as String, numbering);
     if (found.isEmpty) continue;
+    final apparatus = [
+      for (final p in found)
+        for (final a in pack.annotationsOf(p))
+          if (a.type == 'reading' || a.type == 'note')
+            {
+              'ref': pack.refs[p],
+              'kind': a.type,
+              'from': a.start - pack.start(p),
+              'to': a.end - pack.start(p),
+              'data': a.data,
+            },
+    ];
     editions.add({
       ..._source(info),
+      if (apparatus.isNotEmpty) 'apparatus': apparatus,
       'refs': [for (final p in found) pack.refs[p]],
       'text': [for (final p in found) pack.passageText(p)].join('\n'),
     });
@@ -356,10 +369,21 @@ Future<Json> _notes(Library library, Json a) async {
   if (commentaries.isEmpty) throw UserError('No commentary installed');
   final notes = <Json>[];
   for (final info in commentaries) {
-    final pack = await library.open(info.id);
     final bounds = _recountedRangeCodes(start, end, numbering, info);
     if (bounds == null) continue;
     final (minCode, maxCode) = bounds;
+    // Volume labels encode inclusive book bounds. Avoid opening millions
+    // of unrelated words when several volumes are installed.
+    final span = RegExp(r'^([A-Z0-9]{3})–([A-Z0-9]{3})$').firstMatch(info.edition ?? '');
+    if (span != null) {
+      final lo = verseCode('${span[1]}.1.1'), hi = verseCode('${span[2]}.1.1');
+      if (lo != null &&
+          hi != null &&
+          (maxCode ~/ 1000000 < lo ~/ 1000000 || minCode ~/ 1000000 > hi ~/ 1000000)) {
+        continue;
+      }
+    }
+    final pack = await openOnce(library, info.id);
     for (var i = 0; i < pack.passageCount; i++) {
       final range = pack.refs[i].split('~').first.split('-');
       final from = verseCode(range.first), to = verseCode(range.last);

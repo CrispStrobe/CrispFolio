@@ -2,6 +2,7 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'Commentaries and apparatus': 'Commentaires et apparat critique',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'Mettez à jour marks-older-hebrew-rules pour utiliser les leçons de la Mishna d’après Kaufmann.',
   'Install marks-older-hebrew-rules for Kaufmann readings.':
       'Installez marks-older-hebrew-rules pour utiliser les leçons d’après Kaufmann.',
@@ -293,6 +294,9 @@ const frenchMessages = {
   'Invalid edition path or checksum': 'Chemin ou somme de contrôle de l’édition incorrects',
   'Edition language does not match the file format':
       'La langue de l’édition ne correspond pas au format du fichier',
+  'Arabic and Latin Corpus': 'Corpus arabe et latin',
+  '53 Arabic and 156 Latin scholarly TEI editions of historical texts':
+      '53 éditions savantes arabes et 156 latines de textes historiques en TEI',
   'Edited Arabic e-texts': 'Textes arabes édités',
   'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates': 'Philosophie, histoire, poésie et prose de Hindawi, avec le commentaire arabe de Galien sur Hippocrate',
   'Medieval Hebrew and Aramaic e-texts': 'Textes médiévaux hébreux et araméens',

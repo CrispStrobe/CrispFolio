@@ -440,3 +440,98 @@ String _apparatusForm(String word) =>
   }
   return (start, end);
 }
+
+/// STEP's amalgamated table contains mutually exclusive words. Its N/n rows
+/// form the reading text. Other rows belong to the apparatus, never to the
+/// running word counts. Retain the original sigla and disambiguated numbers.
+ImportResult importTagnt(Iterable<String> lines, PackInfo info, {bool apparatus = false}) {
+  final pack = PackBuilder(info), result = ImportResult(pack);
+  final address = RegExp(
+    r'^([1-3A-Za-z]{3}\.\d+\.\d+)(?:\[\d+\.\d+\]|\(\d+\.\d+\)|\{\d+\.\d+\})*#\d+=(.+)$',
+  );
+  final simple = RegExp(r'^G\d+');
+  final suffix = RegExp(r'[^\p{L}\p{M}]+$', unicode: true);
+  String? ref;
+  var rows = <List<String>>[];
+  void flush() {
+    if (rows.isEmpty) return;
+    bool base(List<String> r) => r.first.split('=').last.toUpperCase().startsWith('N');
+    if (apparatus) {
+      // Preserve the words of whole verses absent from the N text as well.
+      final variants = [
+        for (final r in rows)
+          if (!base(r) || r[6].isNotEmpty || r[7].isNotEmpty)
+            [r.first, r[1], r[3], r[5], r[6], r[7]].where((s) => s.isNotEmpty).join(' · '),
+      ];
+      if (variants.isNotEmpty) addPassage(pack, ref!, variants.join('\n'));
+      return;
+    }
+    if (!rows.any(base)) {
+      result.warn('verse found only in the alternative traditions');
+      return;
+    }
+    pack.passage(ref!);
+    final first = pack.tokenCount;
+    for (final r in rows) {
+      final surface = r[1].split(' (').first;
+      final sigla = r[5];
+      if (!base(r)) {
+        // Anchor an insertion to the preceding word (or first word at verse start).
+        final at = max(first, pack.tokenCount - 1);
+        pack.annotations.add(
+          Annotation('reading', at, at + 1, {'text': surface, 'wit': sigla, 'position': r.first}),
+        );
+        continue;
+      }
+      final start = pack.tokenCount;
+      final parts = r[3].split('=');
+      final number = simple.firstMatch(r[11])?[0] ?? simple.firstMatch(parts.first)?[0];
+      final word = surface.replaceFirst(suffix, '');
+      pack.token(
+        word.isEmpty ? surface : word,
+        after: word.isEmpty ? ' ' : '${surface.substring(word.length)} ',
+        layers: {
+          'lemma': r[4].split('=').first,
+          'strong': ?number,
+          'dstrong': parts.first,
+          if (parts.length > 1) 'morph': parts[1],
+          'gloss': r[2],
+          'editions': sigla,
+          'step': r.first,
+        },
+      );
+      if (r[6].isNotEmpty) {
+        pack.annotations.add(
+          Annotation('reading', start, start + 1, {'shown': 'yes', 'text': surface, 'wit': sigla}),
+        );
+        for (final alt in r[6].split(' // ')) {
+          final split = alt.lastIndexOf(' in: ');
+          pack.annotations.add(
+            Annotation('reading', start, start + 1, {
+              'text': split < 0 ? alt : alt.substring(0, split),
+              if (split >= 0) 'wit': alt.substring(split + 5),
+            }),
+          );
+        }
+      }
+    }
+  }
+
+  for (final line in lines) {
+    final cells = line.split('\t');
+    final match = address.firstMatch(cells.first);
+    if (match == null && !cells.first.contains(RegExp(r'#\d+='))) continue;
+    if (match == null || cells.length < 12) {
+      throw FormatException('The text differs from the verified copy of ${info.title}');
+    }
+    final next = match[1]!.toUpperCase();
+    if (next != ref) {
+      flush();
+      ref = next;
+      rows = [];
+    }
+    rows.add(cells);
+  }
+  flush();
+  return result;
+}
