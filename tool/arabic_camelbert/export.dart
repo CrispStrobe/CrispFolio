@@ -17,16 +17,18 @@ void main(List<String> args) {
     return;
   }
   final pack = Pack.open(File(positional.first).readAsBytesSync());
+  stdout.writeln(exportJson(pack, positional.skip(1).toList(), wordsOnly: wordsOnly));
+}
+
+String exportJson(Pack pack, List<String> refs, {bool wordsOnly = false}) {
   final words = pack.layer('text')!, after = pack.layer('after')!;
   final candidates = pack.layer('camelCandidates');
   if (!wordsOnly && candidates == null) {
     throw const FormatException('Expected a pack with CAMeL Morph candidates');
   }
-  final all = positional.length == 2 && positional.last == '--all';
-  final requested = all
-      ? {for (var p = 0; p < pack.passageCount; p++) pack.refs[p]}
-      : positional.skip(1).toSet();
-  if (!all && requested.length != positional.length - 1) {
+  final all = refs.length == 1 && refs.last == '--all';
+  final requested = all ? {for (var p = 0; p < pack.passageCount; p++) pack.refs[p]} : refs.toSet();
+  if (!all && requested.length != refs.length) {
     throw const FormatException('Passage references must be unique');
   }
   final passages = [
@@ -50,5 +52,5 @@ void main(List<String> args) {
       !requested.containsAll(passages.map((passage) => passage['ref']))) {
     throw const FormatException('At least one requested passage is missing from this edition');
   }
-  stdout.writeln(jsonEncode(passages));
+  return jsonEncode(passages);
 }

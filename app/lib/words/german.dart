@@ -12,6 +12,8 @@ const german = {
   'Anonymous': 'Anonym',
   'Various authors': 'Verschiedene Verfasser',
   'Download CAMeL Morph readings': 'Lesarten von CAMeL Morph herunterladen',
+  'CAMeLBERT-CA suggestion (experimental)': 'CAMeLBERT-CA-Vorschlag (experimentell)',
+  'Possible lemma (CAMeL Morph)': 'Mögliches Lemma (CAMeL Morph)',
   'CAMeL Morph readings': 'Lesarten von CAMeL Morph',
   'Classical spelling and case cues with modern context scores':
       'Klassische Schreibung und Kasushinweise mit Kontextbewertung für modernes Arabisch',
