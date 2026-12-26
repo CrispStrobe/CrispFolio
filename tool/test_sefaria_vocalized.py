@@ -28,11 +28,11 @@ class PointedTextsTest(unittest.TestCase):
         self.row["bytes"] = len(raw)
         return raw
 
-    def test_six_unique_editions_and_rights(self):
+    def test_unique_editions_and_rights(self):
         works = self.registry["works"]
-        self.assertEqual(len(works), 6)
+        self.assertEqual(len(works), 13)
         self.assertEqual(len({w["file"] for w in works}), len(works))
-        self.assertEqual(sum(w["licence"] == "CC0-1.0" for w in works), 5)
+        self.assertEqual(sum(w["licence"] == "CC0-1.0" for w in works), 7)
         for w in works:
             self.assertEqual(w["expected_json_licence"], w["rights"]["license"])
             self.assertEqual(w["edition_title"], w["rights"]["versionTitle"])
