@@ -98,6 +98,7 @@ enum Addition {
   choices,
   links,
   corrections,
+  abbreviations,
 }
 
 /// A text, and the files to take the addition from. Points can also come from a
@@ -115,6 +116,7 @@ Uint8List addNow(TextJob job) => switch (job.add) {
   Addition.choices => withKeptChoices(job.text, job.sources.single),
   Addition.links => withCorrectedLinks(job.sources.first, job.text, job.sources.last),
   Addition.corrections => withCorrections(job.text, job.sources),
+  Addition.abbreviations => writeOutAbbreviations(Pack.open(job.text), job.sources.map(Pack.open)),
 };
 
 /// What a model has read, as text: only such simple things reach a worker of the

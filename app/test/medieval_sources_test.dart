@@ -70,8 +70,8 @@ void main() {
     final rows = (doc['witnesses']! as List<Object?>).cast<Map<String, Object?>>();
     final mirrors = rows
         .map(MedievalWitness.new)
-        .where((w) => w.clearedIiif && w.archivedScan(0) != null);
-    expect(mirrors.map((w) => w.count), unorderedEquals([400, 433, 217]));
+        .where((w) => w.value('provider') == 'mdz' && w.archivedScan(0) != null);
+    expect(mirrors.map((w) => w.count), unorderedEquals([400, 433, 217, 294]));
     for (final w in mirrors) {
       expect(w.archivedScan(-1), isNull);
       expect(w.archivedScan(w.count), isNull);
@@ -82,11 +82,61 @@ void main() {
         {'image_rights': nc},
         {'manifest': '$base/other'},
         {'canvases': 42},
+        {'manifest_sha256': 'changed'},
         {'id': 'other'},
       ]) {
         expect(MedievalWitness({...w.data, ...change}).archivedScan(0), isNull);
       }
     }
+  });
+
+  test('the Regensburg question and citation remain under the anonymous commentary', () {
+    final doc =
+        jsonDecode(File('assets/medieval_sources.json').readAsStringSync()) as Map<String, Object?>;
+    final rows = (doc['witnesses']! as List<Object?>).cast<Map<String, Object?>>();
+    final w = MedievalWitness(rows.singleWhere((r) => r['id'] == 'bsb00126898'));
+    expect(w.matches('Berthold 42va'), isTrue);
+    expect(w.landmarks[91], contains('42rb'));
+    expect(w.landmarks[92], contains('Expositio 8D'));
+    expect(w.archivedScan(92), endsWith('/bsb00126898/00093.jpg'));
+    final reading = MedievalReading.fromWitness(w).single;
+    expect(reading.info.author, 'Anonymous');
+    expect(reading.witness.openingIndex, 3);
+  });
+
+  test('fragment mirrors require the reviewed source, rights and attribution', () {
+    final doc =
+        jsonDecode(File('assets/medieval_sources.json').readAsStringSync()) as Map<String, Object?>;
+    final rows = (doc['witnesses']! as List<Object?>).cast<Map<String, Object?>>();
+    final fragments = rows
+        .map(MedievalWitness.new)
+        .where((w) => w.value('provider').startsWith('fragmentarium'));
+    final links = <String>{};
+    for (final w in fragments) {
+      expect(w.archivedScan(-1), isNull);
+      expect(w.archivedScan(w.count), isNull);
+      if (!w.cleared || w.value('id') == 'f-ukx6') {
+        expect(w.archivedScan(0), isNull);
+        continue;
+      }
+      for (var i = 0; i < w.count; i++) {
+        final link = w.archivedScan(i)!;
+        expect(
+          link,
+          contains(
+            '/fragmentarium/${w.value('manifest').split('/').reversed.elementAt(1).toLowerCase()}/',
+          ),
+        );
+        links.add(link);
+      }
+      for (final key in ['source', 'manifest', 'image_rights', 'credit', 'manifest_sha256']) {
+        expect(MedievalWitness({...w.data, key: ''}).archivedScan(0), isNull);
+      }
+    }
+    expect(links, hasLength(26));
+    final torun = rows.singleWhere((r) => r['id'] == 'f-boxn');
+    expect(MedievalWitness({...torun, 'image_rights': pd}).archivedScan(0), isNull);
+    expect(MedievalWitness({...torun, 'credit': 'unknown'}).archivedScan(0), isNull);
   });
 
   test('PDF clearance is bound to the exact source and cannot authorise IIIF', () {

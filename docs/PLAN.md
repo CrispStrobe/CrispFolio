@@ -30,6 +30,12 @@ Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, 
 - **Search in a whole work**: where the books are texts of their own, the search takes each by its id.
   It should take the work.
 
+Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
+
+- **FD-26**: the model for rabbinic Hebrew trained on Sifrei Devarim as well, whose points
+  Sefaria ascribes to Dan Be'eri and gives under CC0. Compare on Rashi and the Jerusalem Talmud.
+- **FD-27**: say in the app how much a further text or model gains, instead of its size alone.
+
 Branch `claude/inspiring-keller-2jkkp9`:
 
 - Item 11: further Latin authors from Wikisource after Migne: Cassiodorus (1.5 MB with the *Variae*) and others, and the
@@ -66,21 +72,13 @@ Branch `claude/inspiring-keller-2jkkp9`:
    volumes of the Internet Archive in the rest of `patrologia-graeca-migne` have them only in the heads
    of their pages, where many are misread; `importColumns` reads them for the Patrologia Latina.
    Taken next, in this order:
-   - **LAT-1 · New packs of the Patrologia Latina**: `importColumns` reads the scans column by column and
-     finds “PL 199, 823” (docs/DESIGN.md, Latin scans). The packs that readers download are still those
-     read across the columns. Upload the new ones once the owner agrees, then point `_correctedPacks` for this
-     collection to them, drop the note on page headers and columns, and write the sizes into the catalogue.
-   - **LAT-2 · New pack of Cusanus 1514** with the abbreviations written out (`writeOutAbbreviations`): once the
-     owner agrees, change its note on abbreviations (`tool/hf_clearance.json`), make it with
-     `corrected.dart`, upload it and write its size into the catalogue. Then join words that a line
-     cut without a hyphen (`reperíun tur`), and offer the step in the app beside “Correct misread words”.
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
    now (docs/SOURCES.md): Cassiodorus and others. A search for titles with Gregory of Tours or Paul the Deacon found nothing. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (OCR of the complete
-   McGill copy, misread words corrected by a program, abbreviations not written out); further Cusanus editions and Baumgarten and Drey need open transcriptions,
+   McGill copy, misread words corrected and clear abbreviations written out by a program); further Cusanus editions and Baumgarten and Drey need open transcriptions,
    and for Baumgarten and Drey we have found only scans. The `scta` collection now
    offers the 210 works with text that the LombardPress Reader marks download:true (Summa
    Halensis held back pending its CC BY-NC-ND 3.0 notice). The `bonaventure`
@@ -178,14 +176,6 @@ Branch `claude/inspiring-keller-2jkkp9`:
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-    - **FD-23, medieval prose to learn from** (next): the pointed editions of Sefaria are in the
-      collections now. With six of them, Rashi on Genesis and Leviticus would gain 85.3 → 86.3 %. Offer
-      one of them for rabbinic prose, as Shabbat is offered for the Talmud. Nobody says who pointed
-      them, so they are no test.
-    - **FD-25, sure texts against rules and model**: before Shabbat is installed, 4 % of the words of the
-      Jerusalem Talmud are called sure by the texts where the model is sure of another reading, and nearly
-      all of those are wrong. In the Mishnah the texts are right there. Find a sign that tells
-      which of the two a text is, such as the share of such words.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
     - **Done**: canonical `Author → Work → Language → Source → Variant` hierarchy (`work_identity.dart`,
       one model for library, catalogue, collections and facsimiles, `Corpus.of`), same-work
@@ -256,17 +246,20 @@ Branch `claude/inspiring-keller-2jkkp9`:
         commit bumped to `c82798a5`.
       - **MED-05/06 acquisition** — [witness and publication log](MEDIEVAL_TEXTS.md).
         [Munich manuscript audit](MED_MUNICH.md) records the inspected openings, scan
-        landmarks and gaps in identification. Check the post-merge Clm 8717 publication
-        against the 217 expected paths. The reader opens Clm 13501 at scan 28 and Ansbach
+        landmarks and gaps in identification. All four codices (1,344 scans) and 26 fragment
+        JPEGs have a [pinned inventory](../tool/medieval_hf_inventory.json). Clm 26897
+        has verified anchors for the question and Berthold citation on scans 92–93.
+        Next, compare Berthold 8D with the Regensburg discussion and the evidence
+        for Cusa’s knowledge of the work. Keep the two transmission paths distinct.
+        The reader opens Clm 13501 at scan 28 and Ansbach
         Ms. lat. 62 at scan 7. Collate the anonymous incipit and explicit, identify the
         questions and check modern edition coverage before claiming an unedited work.
         Compare Cod. Cus. 96 f. 105rb against Albert's Dionysian tradition.
       - **MED-13/14**: Author browsing and library search keep languages above sources.
-        The source shortcut remains available. The historical prints collection uses 59 OCR
-        files at HF revision `4c501792dc9a6e490cbaadece3b3f7f933774e95`. Three reviewed Latin
+        The source shortcut remains available. The historical prints collection uses 60 OCR
+        files at HF revision `66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579`. Three reviewed Latin
         Dionysius TEI variants share the Greek works. Run `python tool/mirror_medieval_latin.py
-        --output <dataset>` before rebuilding the HF catalogue. The publication workflow
-        verifies provenance and hashes and adds the Latin files after merge.
+        --output <dataset>` before rebuilding the HF catalogue. All three Latin files passed HF read-back.
       - **MED-15/16** in progress. [Albert XIII and XIV](MED_ALBERT.md) have separate readings with
         63 outline entries and 17 reversible heading corrections. Book I of the Sentences
         has 46 checked openings and two entries after gaps. Verify the other

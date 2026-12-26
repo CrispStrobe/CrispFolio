@@ -29,7 +29,7 @@ enum AidKind {
 /// Something to download or to use for a certain text: an [entry] of the
 /// catalogue or a [model].
 class Aid {
-  Aid._(this.kind, {this.entry, this.model, this.targets = const []});
+  Aid._(this.kind, {this.entry, this.model, this.targets = const [], this.more = false});
 
   final AidKind kind;
   final CatalogueEntry? entry;
@@ -37,6 +37,9 @@ class Aid {
 
   /// The languages of the reader that a machine translates into.
   final List<String> targets;
+
+  /// Whether the text only makes better what another adds.
+  final bool more;
 
   late final PackInfo? _info = entry?.info();
 
@@ -120,6 +123,7 @@ List<Aid> aidsFor(
   return [
     if (marksFor(text) case final entry? when entry.info().id != text.id)
       Aid._(AidKind.points, entry: entry),
+    if (moreMarksFor(text) case final entry?) Aid._(AidKind.points, entry: entry, more: true),
     for (final m in markModelsFor(text.language))
       if (fitsHere(m)) Aid._(AidKind.points, model: m),
     for (final d in dictionaries) Aid._(AidKind.dictionary, entry: d.entry),
