@@ -99,17 +99,12 @@ class CompiledApp {
       BE: (x0,x1,x2) => x0.postMessage(x1,x2),
       C: Function.prototype.call.bind(Number.prototype.toString),
       CB: Function.prototype.call.bind(Object.getOwnPropertyDescriptor(DataView.prototype, 'byteLength').get),
-      CC: s => s.trimRight(),
+      CC: (map, o, v) => map.set(o, v),
       CD: x0 => x0.value,
       CE: (o) => Array.isArray(o) || o instanceof Array,
       D: Function.prototype.call.bind(BigInt.prototype.toString),
       DB: Function.prototype.call.bind(DataView.prototype.setUint8),
-      DC: s => {
-        if (!/^\s*[+-]?(?:Infinity|NaN|(?:\.\d+|\d+(?:\.\d*)?)(?:[eE][+-]?\d+)?)\s*$/.test(s)) {
-          return NaN;
-        }
-        return parseFloat(s);
-      },
+      DC: (map, o) => map.get(o),
       DD: x0 => x0.done,
       DE: (o) => {
         return o instanceof Object.getPrototypeOf(Int8Array);
@@ -124,17 +119,22 @@ class CompiledApp {
         return frames.slice(drop).join('\n');
       },
       EB: o => o.byteOffset,
-      EC: (map, o, v) => map.set(o, v),
+      EC: () => new WeakMap(),
       ED: x0 => x0.cancel(),
       EE: a => a.length,
       F: () => new Error().stack,
       FB: o => o.buffer,
-      FC: (map, o) => map.get(o),
+      FC: s => s.trimRight(),
       FD: x0 => x0.body,
       FE: o => o instanceof Array,
       G: s => JSON.stringify(s),
       GB: (b, o) => new DataView(b, o),
-      GC: () => new WeakMap(),
+      GC: s => {
+        if (!/^\s*[+-]?(?:Infinity|NaN|(?:\.\d+|\d+(?:\.\d*)?)(?:[eE][+-]?\d+)?)\s*$/.test(s)) {
+          return NaN;
+        }
+        return parseFloat(s);
+      },
       GD: o => typeof o === 'function' && o[jsWrappedDartFunctionSymbol] === true,
       GE: a => a.pop(),
       H: Function.prototype.call.bind(Number.prototype.toString),
