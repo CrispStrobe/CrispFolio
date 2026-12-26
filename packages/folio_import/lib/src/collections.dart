@@ -796,7 +796,7 @@ final List<Collection> collections = [
     id: 'migne-fathers',
     title: 'Latin church fathers, after Migne',
     about:
-        'Works of 96 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
+        'Works of 109 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
         'Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on '
         'doctrine and in sermons and letters, John Cassian on the monks, Prosper and '
         'Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of '
@@ -817,20 +817,21 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/eec1375a12be8591c5e87e5792c87ec03137724e/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/7413552d3bfec3a2a940a20c8076929b42942eaf/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-carolingian',
     title: 'Carolingian writers, after Migne',
     about:
-        'Works of 76 writers from the 8th to the early 11th century in Latin: John Scotus '
+        'Works of 116 writers from the 8th to the early 11th century in Latin: John Scotus '
         'Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his '
         'opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, '
         'Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and '
         'Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, '
         'Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, '
-        'the Libri Carolini, Dhuoda, and Eulogius and Alvarus of Córdoba',
+        'the Libri Carolini, Dhuoda, Eulogius and Alvarus of Córdoba, the councils of Nicaea (787) '
+        'and Constantinople (869) in the Latin of Anastasius, and many lives of saints',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -845,7 +846,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/eec1375a12be8591c5e87e5792c87ec03137724e/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/7413552d3bfec3a2a940a20c8076929b42942eaf/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -1472,6 +1473,20 @@ final List<Collection> collections = [
         'Hindawi Foundation, Andreas Hallberg and the University of Manchester. See each edition.',
     source: 'https://doi.org/10.5878/7rbh-gy93',
     notes: const ['Vowel marks vary by edition. Some books include modern introductions.'],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'alcorpus',
+    title: 'Arabic and Latin Corpus',
+    about: '53 Arabic and 156 Latin scholarly TEI editions of historical texts',
+    licence: 'CC-BY-SA-4.0',
+    credit: 'Arabic and Latin Corpus v0.4.0, University of Würzburg; CC BY-SA 4.0',
+    source: 'https://doi.org/10.5281/zenodo.21065898',
+    notes: const [
+      'Optional Tier B downloads; not offered in store builds.',
+      'Original scholarly TEI with edition-specific credits. Arabic vowel marks are partial.',
+      'Philosophy, medicine, mathematics and other historical texts.',
+    ],
     build: _hqEdition,
   ),
   Collection(

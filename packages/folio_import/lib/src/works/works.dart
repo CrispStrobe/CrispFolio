@@ -1,5 +1,6 @@
 // Made by tool/generate_works.py. Do not change by hand.
 
+import 'alcorpus.g.dart' deferred as alcorpus;
 import 'arabic_vocalized.g.dart' deferred as arabic_vocalized;
 import 'aristotle.g.dart' deferred as aristotle;
 import 'ben_yehuda.g.dart' deferred as ben_yehuda;
@@ -63,6 +64,9 @@ Future<String> rowsOf(String collection) async {
     case 'hq-arabic':
       await hq_arabic.loadLibrary();
       return hq_arabic.rows;
+    case 'alcorpus':
+      await alcorpus.loadLibrary();
+      return alcorpus.rows;
     case 'hq-hebrew':
       await hq_hebrew.loadLibrary();
       return hq_hebrew.rows;

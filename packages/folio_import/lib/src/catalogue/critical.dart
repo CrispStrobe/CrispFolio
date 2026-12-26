@@ -431,6 +431,7 @@ CatalogueEntry _edition(
   num size,
   String digest,
 ) {
+  final url = Uri.parse('https://ebible.org/Scriptures/${file}_usfm.zip');
   final (licence, credit) = switch (id) {
     'tcent' => ('CC-BY-4.0', '© 2022 Robert Adam Boyd'),
     'fbv' => ('CC-BY-SA-4.0', '© 2018 Dr. Jonathan Gallagher'),
@@ -450,8 +451,11 @@ CatalogueEntry _edition(
       numbering: numbering,
     ),
     (info, fetch) async {
-      final data = await fetch.bytes(Uri.parse('https://ebible.org/Scriptures/${file}_usfm.zip'));
+      final data = await fetch.bytes(url);
       final archive = ZipDecoder().decodeBytes(data);
+      if (archive.files.fold<int>(0, (n, f) => n + f.size) > 128 * 1024 * 1024) {
+        throw FormatException('The text differs from the verified copy of ${info.title}');
+      }
       final books = archive.files.where((f) => f.isFile && f.name.endsWith('.usfm')).toList()
         ..sort((a, b) => a.name.compareTo(b.name));
       final hash = sha256
@@ -470,6 +474,7 @@ CatalogueEntry _edition(
         lemmas: language == 'grc',
       );
     },
+    verifiedArchive: url,
     closedToBrowsers: licence == 'LicenseRef-Public-Domain',
   );
 }
@@ -548,6 +553,7 @@ CatalogueEntry _commentaryModule(
       }, commentaryBooks: books);
       return build(info);
     },
+    verifiedArchive: Uri.parse(url),
     closedToBrowsers: !sermon,
   );
 }
