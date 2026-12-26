@@ -19,11 +19,12 @@ import '../parts/typed.dart';
 /// What a search in all texts found.
 typedef _Found = ({List<(Pack, List<Hit>)> texts, List<String> nothing, List<String> skipped});
 
-/// Searches every text at once.
+/// Searches every text at once, or the [books] of one work.
 class SearchAllPage extends StatefulWidget {
-  const SearchAllPage({super.key, this.initialQuery});
+  const SearchAllPage({super.key, this.initialQuery, this.books});
 
   final String? initialQuery;
+  final ({String title, List<String> ids})? books;
 
   @override
   State<SearchAllPage> createState() => _SearchAllPageState();
@@ -54,7 +55,8 @@ class _SearchAllPageState extends State<SearchAllPage> {
     ArabicTyping.finish(_field);
     final shelf = ShelfScope.of(context);
     final trimmed = _field.text.trim();
-    if (updateUrl) {
+    // The address of the search is that of all texts.
+    if (updateUrl && widget.books == null) {
       unawaited(
         SystemNavigator.routeInformationUpdated(
           uri: Uri.parse(tabRouteName(1, query: trimmed)),
@@ -68,16 +70,21 @@ class _SearchAllPageState extends State<SearchAllPage> {
       if (trimmed.isEmpty) return;
       try {
         final query = _query = Query.parse(_field.text);
-        _found = _search(shelf, query);
+        _found = _search(shelf, query, _texts(shelf));
       } on FormatException catch (e) {
         _error = e.message;
       }
     });
   }
 
-  static Future<_Found> _search(Shelf shelf, Query query) async {
+  List<PackInfo> _texts(Shelf shelf) => switch (widget.books) {
+    null => shelf.packs.where(isText).toList(),
+    final books => [for (final id in books.ids) ...shelf.packs.where((p) => p.id == id)],
+  };
+
+  static Future<_Found> _search(Shelf shelf, Query query, List<PackInfo> from) async {
     final texts = <(Pack, List<Hit>)>[], nothing = <String>[], skipped = <String>[];
-    for (final info in shelf.packs.where(isText)) {
+    for (final info in from) {
       final pack = await shelf.open(info.id);
       if (query.layers.any((l) => !pack.queryLayers.contains(l))) {
         skipped.add(info.shownTitle);
@@ -99,12 +106,13 @@ class _SearchAllPageState extends State<SearchAllPage> {
       );
     }
     final wider = _found == null ? null : withOtherSpellings(_field.text);
+    final languages = [for (final p in _texts(ShelfScope.of(context))) p.language];
     return PageFrame(
-      title: tr('Search'),
+      title: widget.books?.title ?? tr('Search'),
       children: [
         Typed(
           _field,
-          languages: [for (final p in ShelfScope.of(context).packs.where(isText)) p.language],
+          languages: languages,
           (direction) => TextField(
             controller: _field,
             textDirection: direction,
@@ -112,15 +120,13 @@ class _SearchAllPageState extends State<SearchAllPage> {
             onSubmitted: (_) => _run(),
             style: readingStyle(context, 'grc', 19).copyWith(height: 1.3),
             decoration: InputDecoration(
-              labelText: tr('Search in all your texts'),
+              labelText: widget.books == null ? tr('Search in all your texts') : tr('Search'),
               errorText: _error,
               errorMaxLines: 3,
               suffixIcon: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ?ScriptKeysButton.forLanguages(_field, [
-                    for (final p in ShelfScope.of(context).packs.where(isText)) p.language,
-                  ]),
+                  ?ScriptKeysButton.forLanguages(_field, languages),
                   IconButton(
                     tooltip: tr('Search'),
                     icon: const Icon(Icons.search),

@@ -27,8 +27,6 @@ Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, 
 - **Migne beside the critical editions**: "Homiliae in Exodum" and "Selecta in Exodum" of Origen, the
   volumes of Augustine and Jerome that the Patrologia names differently in two of our sources. Each
   title needs a look into both texts, so `work_titles.dart` has only the certain ones.
-- **Search in a whole work**: where the books are texts of their own, the search takes each by its id.
-  It should take the work.
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 

@@ -1037,6 +1037,39 @@ void main() {
     expect(showCorpus(none), contains('only in: '));
   });
 
+  test('a search takes all installed books of a work', () async {
+    Pack book(String id, String title, String words) => Pack.open(
+      (PackBuilder(
+              PackInfo.fromJson({
+                'id': id,
+                'title': title,
+                'author': 'Varro',
+                'language': 'la',
+                'licence': 'CC0-1.0',
+                'attribution': 'A',
+                'source': 'none',
+                'references': 'plain',
+              }),
+            )
+            ..passage('1')
+            ..token(words))
+          .build(),
+    );
+    final library = MemoryLibrary([
+      book('latin-library.varro-ll10', 'Lingua Latina X', 'verbum'),
+      book('latin-library.varro-ll9', 'Lingua Latina VIIII', 'verbum'),
+      book('own.varro', 'Res rusticae', 'verbum'),
+    ]);
+    Future<Json> search(String text) =>
+        commands.singleWhere((c) => c.name == 'search')(library, {'text': text, 'query': 'verbum'});
+    List<Object?> found(Json r) => [for (final t in r['texts'] as List) (t as Json)['heading']];
+    expect(found(await search('varro lingua latina')), ['Lingua Latina VIIII', 'Lingua Latina X']);
+    expect(found(await search('varro')), hasLength(3));
+    expect((await search('own.varro'))['passages'], 1);
+    // There are such works, but none is here.
+    expect(() => search('plato republic'), throwsA(isA<UserError>()));
+  });
+
   test('every result can be shown and sent as JSON', () async {
     const arguments = {
       'texts': <String, Object?>{},

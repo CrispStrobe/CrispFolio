@@ -1,6 +1,8 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/corpus.dart';
+import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/hits.dart';
 import '../parts/script_keys.dart';
@@ -9,6 +11,7 @@ import '../theme.dart';
 import '../words/words.dart';
 import 'names_page.dart';
 import 'phrases_page.dart';
+import 'search_all_page.dart';
 import 'statistics_page.dart';
 import '../parts/typed.dart';
 
@@ -40,6 +43,15 @@ class _SearchPageState extends State<SearchPage> {
   void initState() {
     super.initState();
     if (widget.query != null) _run();
+  }
+
+  /// The other books of the work, if there are any here.
+  ({String title, List<String> ids})? _books;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _books = booksHere(ShelfScope.of(context), widget.pack.info);
   }
 
   @override
@@ -138,6 +150,22 @@ class _SearchPageState extends State<SearchPage> {
                   ),
                 ),
               ),
+              if (_books case final books?)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: TextButton.icon(
+                      icon: const Icon(Icons.library_books_outlined, size: 18),
+                      label: Text(tr('Search in all books of {0}', [books.title])),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => SearchAllPage(initialQuery: _field.text, books: books),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               if (hits == null)
                 Expanded(
                   child: _Help(widget.pack, (q) {
