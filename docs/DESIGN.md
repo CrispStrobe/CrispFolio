@@ -631,6 +631,15 @@ is right if all its marks are:
 | `wlc`, 57 tractates of `mishnah` | the other six tractates (14,085 words) | 87.3 % | 86.0 % |
 
   The last row hardly happens in practice: a Mishnah is recognized as a quotation of `mishnah`, which has all tractates.
+- Without the rules it does so as well (`MarkModel.overrules`). Words right on samples, after `wlc` and
+  `mishnah` or, for the Mishnah, `wlc` and `rashi`; in brackets with Sefer HaChinukh as well:
+
+| Tested on | Before | With it |
+|---|---|---|
+| Jerusalem Talmud, Berakhot | 76.4 (77.5) % | 82.1 (81.6) % |
+| Rashi on Leviticus | 81.5 (84.8) % | 82.0 (84.6) % |
+| Mishnah | 80.6 (81.7) % | 80.9 (81.9) % |
+
 - For `he`, Sefer HaChinukh (`moreMarksFor`, CC0, 4 MB) is offered to learn from beside the Mishnah. It was
   the best of six pointed editions of Sefaria on every sixth passage of Rashi on Genesis. On half of Leviticus
   (10,787 words) it gains 81.6 → 84.7 % with the rules, and 83.4 → 85.4 % with rules and model. The

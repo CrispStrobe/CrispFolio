@@ -230,7 +230,13 @@ MarkModel? markModelFor(Library library, String language) => library is! Marking
     : markModelsFor(language).where((m) => library.installedModels.contains(m.id)).firstOrNull;
 
 /// What a model reads in each passage of a text, word by word.
-typedef ModelReadings = ({String readBy, bool surer, bool rules, List<List<Reading>> passages});
+typedef ModelReadings = ({
+  String readBy,
+  bool surer,
+  bool rules,
+  bool overrules,
+  List<List<Reading>> passages,
+});
 
 /// Asks [model] about every passage of [pack], in parts so that [onProgress]
 /// can tell how far it is. Stops between two parts if the work is cancelled.
@@ -243,11 +249,13 @@ Future<ModelReadings> readByModel(
 }) async {
   final passages = <List<Reading>>[];
   final part = <String>[];
+  // Rules take longer to open than to read this much, a model does not.
+  final most = model.rules && helper == null ? 60000 : 10000;
   var letters = 0;
   for (var p = 0; p < pack.passageCount; p++) {
     part.add(pack.text(pack.start(p), pack.end(p)));
     letters += part.last.length;
-    if (letters < 10000 && p + 1 < pack.passageCount) continue;
+    if (letters < most && p + 1 < pack.passageCount) continue;
     passages.addAll(await readMarks(library, model, part, helper: helper));
     currentCancellationToken()?.throwIfCancelled();
     onProgress?.call(passages.length / pack.passageCount);
@@ -258,6 +266,7 @@ Future<ModelReadings> readByModel(
     readBy: _readBy(model, helper),
     surer: model.surer,
     rules: model.rules,
+    overrules: model.overrules,
     passages: passages,
   );
 }
@@ -526,6 +535,7 @@ Uint8List addMarks(Pack pack, List<Pack> sources, {ModelReadings? model}) {
     model: model?.passages,
     surer: model?.surer ?? false,
     rules: model?.rules ?? false,
+    overrules: model?.overrules ?? false,
   );
   // What a reader has chosen stays.
   if (pack.layer(marksLayer) case final before?) {

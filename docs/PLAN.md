@@ -30,9 +30,8 @@ Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, 
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
-- **FD-28**: where the model for rabbinic Hebrew is there without the rules, let it decide more. A
-  limit of 95 instead of 90 % gained 0.1 to 1.6 points on six samples of Rashi and the Jerusalem Talmud.
-- **FD-29**: open the model once for a whole text, not for each 10,000 letters.
+- **FD-30**: the model for rabbinic Hebrew, trained on prose from Project Ben-Yehuda as well (DIA-06 of
+  CrispEmbed), if it is better. Then measure anew what `marksGain` says, and whether the rules still help beside it.
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
