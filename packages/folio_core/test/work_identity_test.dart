@@ -43,6 +43,69 @@ void main() {
     expect(isParallelCandidate(items[1], items.last), isFalse);
   });
 
+  test('a text without a number finds its work under another title', () {
+    final items = [
+      _info('phi0893.phi001.perseus-lat2', 'Carmina', author: 'Horace', language: 'la'),
+      _info('phi0893.phi003.perseus-lat2', 'Epodi', author: 'Horace', language: 'la'),
+      _info('latin-library.odes', 'Odes', author: 'Horace', language: 'la'),
+      // The same title of somebody else says nothing.
+      _info('odes', 'Odes', author: 'Pindar'),
+    ];
+    final corpus = Corpus.of(items, factsOf);
+    expect(corpus.workOf(factsOf(items[2]))!.key, 'cts:phi0893.phi001');
+    expect(corpus.workOf(factsOf(items[2]))!.title, 'Carmina');
+    expect(corpus.workOf(factsOf(items[3]))!.title, 'Odes');
+    expect(isSameWork(items[0], items[2]), isTrue);
+    expect(isSameWork(items[2], items[0]), isTrue);
+    expect(isSameWork(items[1], items[2]), isFalse);
+  });
+
+  test('books of the Bible belong to it, whoever is named as their author', () {
+    final corpus = Corpus.of([
+      _info('gnt', 'Greek New Testament', references: 'bible'),
+      _info('syriac.100', 'Gospel of Matthew', author: 'Matthew the Evangelist', language: 'syc'),
+      _info('syriac.122', 'Acts of the Apostles', author: 'Luke the Evangelist', language: 'syc'),
+      _info('syriac.137', 'Hebrews (Peshitta Version)', language: 'syc'),
+      _info('coptic.bohairic-ot', 'Old Testament, Bohairic', language: 'cop'),
+      // Not these, though.
+      _info('coptic.thomas-gospel', 'Gospel of Thomas', language: 'cop'),
+      _info('acts', 'Acts of Judas Thomas', author: 'Thomas', language: 'syc'),
+    ], factsOf);
+    expect(
+      {for (final w in corpus.authors.first.works) w.book: w.variants.length},
+      {null: 2, 'MAT': 1, 'ACT': 1, 'HEB': 1},
+    );
+    expect(corpus.authors.map((a) => a.author), ['Bible', 'Thomas', '']);
+  });
+
+  test('of two works with one title, the one with nothing in parentheses is the work', () {
+    final items = [
+      _info('tlg0086.tlg002.1st1k-grc1', 'De anima', author: 'Aristotle'),
+      _info('tlg0086.tlg052.1st1k-grc1', 'De anima (codicis E fragmenta)', author: 'Aristotle'),
+      _info('glaux.0086-052', 'De anima', author: 'Aristotle'),
+      _info('scta.aristotledeanima', 'De Anima', author: 'Aristotle', language: 'la'),
+      _info('stoa0114a.stoa001.opp-lat1', 'Benedictio Cerei (I)', author: 'Ennodius'),
+      _info('stoa0114a.stoa002.opp-lat1', 'Benedictio Cerei (II)', author: 'Ennodius'),
+      _info('other', 'Benedictio Cerei', author: 'Ennodius', language: 'la'),
+    ];
+    final corpus = Corpus.of(items, factsOf);
+    expect(corpus.workOf(factsOf(items[3]))!.key, 'cts:tlg0086.tlg002');
+    expect(corpus.workOf(factsOf(items.last))!.key, 'id:other');
+    expect(
+      [
+        for (final a in corpus.authors)
+          for (final w in a.works) w.title,
+      ],
+      [
+        'De anima',
+        'De anima (codicis E fragmenta)',
+        'Benedictio Cerei',
+        'Benedictio Cerei (I)',
+        'Benedictio Cerei (II)',
+      ],
+    );
+  });
+
   test('one author under many names, and people who only look alike', () {
     for (final (names, one) in [
       (['AA VV', 'AA VV (Auctores Varii)', 'Auctores Varii'], 'Various authors'),
