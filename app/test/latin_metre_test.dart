@@ -50,6 +50,27 @@ void main() {
     expect(scansionOf(pack, 0), isNull);
   });
 
+  testWidgets('replacing the edition clears both cached readings and the filter', (tester) async {
+    final greek = _line('ἄνθρωπος τῷ ἀνθρώπῳ πρὸς αὐτοὺς εἶπεν', language: 'grc');
+    await tester.pumpWidget(_reader(greek));
+    await tester.tap(find.text('Experimental Greek hexameter'));
+    await tester.pump();
+    await tester.tap(find.text('Stricter prose filter'));
+    await tester.pumpAndSettle();
+    expect(find.text('No reliable scansion for this line'), findsOneWidget);
+
+    await tester.pumpWidget(_reader(_line('Gallia est')));
+    expect(find.text('Latin hexameter'), findsOneWidget);
+    await tester.tap(find.text('Latin hexameter'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilterChip>(find.byType(FilterChip)).selected, isFalse);
+    expect(find.text('No reliable scansion for this line'), findsOneWidget);
+    await tester.pumpWidget(_reader(greek));
+    await tester.tap(find.text('Experimental Greek hexameter'));
+    await tester.pumpAndSettle();
+    expect(find.text('Suggested scansion'), findsOneWidget);
+  });
+
   testWidgets('a stored reading takes precedence and can be hidden', (tester) async {
     final pack = _line('Arma virumque canō, Trōiae quī prīmus ab ōrīs');
     final manual = parseManualHexameter(
