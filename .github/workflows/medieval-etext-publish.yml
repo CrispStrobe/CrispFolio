@@ -2,7 +2,7 @@ name: Publish medieval e-texts to HF
 on:
   workflow_dispatch:
   push:
-    branches: [med-etexts-20261226]
+    branches: [med-etexts-20261226, med-etexts-completion-20261226]
     paths:
       - tool/medieval_etexts.json
       - tool/mirror_medieval_etexts.py
@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.ref == 'refs/heads/med-etexts-20261226' || github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/med-etexts-20261226' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/med-etexts-completion-20261226'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -30,4 +30,9 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_HUB_DOWNLOAD_TIMEOUT: '120'
-        run: python tool/mirror_medieval_etexts.py --output "$RUNNER_TEMP/etexts" --publish
+        run: |
+          if [ "$GITHUB_REF" = refs/heads/med-etexts-completion-20261226 ]; then
+            python tool/mirror_medieval_etexts.py --output "$RUNNER_TEMP/etexts" --publish --only bsb00066349 bsb00002026 bsb00002027 W0004
+          else
+            python tool/mirror_medieval_etexts.py --output "$RUNNER_TEMP/etexts" --publish
+          fi
