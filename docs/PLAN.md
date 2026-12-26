@@ -54,10 +54,13 @@ Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
-- Item 11: further Latin authors from Wikisource after Migne: what is left on Wikisource (in the dump, docs/SOURCES.md) has
-  first to be compared with what other collections have: Bede's homilies, Primasius on Paul, Paterius, Alulfus, Agnellus, the Mozarabic books, Smaragdus'
-  *Summarium*, letters of popes and councils. Tertullian is complete in three other editions. The pages stop at about volume 139, so the writers of the 11th and 12th centuries
-  (Peter Damian, Rupert of Deutz, Honorius, Hildegard, John of Salisbury, William of Saint-Thierry) need another source, whose terms must be looked at first.
+- Item 11: further Latin from Wikisource after Migne. Next: compare the *Glossa ordinaria* there (volumes 113 and 114, under the name of Anselm of Laon,
+  5.7 MB) with the notes of our Vulgate, which are the same work, and take it as a text of its own if it has more. Then the letters of the popes from Zacharias to Clement III (volumes 89 to 204; Nicholas I,
+  John VIII, Gregory VII, Urban II, Paschal II, Eugene III, Adrian IV), Innocent III (*De contemptu mundi*, *De missarum mysteriis*, *De quadripartita
+  specie nuptiarum*, on the penitential psalms, the register on the empire), Eckbert of Schönau against the Cathars, Bernard of Cluny and Simon Aurea Capra. Most
+  are later than the collection of Carolingian writers says, so they need one of their own. Then the councils of Spain and the *Missale mixtum*.
+  Up to volume 80 or so, Open Greek and Latin (`opp-lat1`) has Migne already. Most writers of the 11th and 12th centuries
+  (Peter Damian, Rupert of Deutz, Honorius, Hildegard, John of Salisbury, William of Saint-Thierry) are not on Wikisource and need another source, whose terms must be looked at first.
 
 ### Backlog
 

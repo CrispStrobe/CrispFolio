@@ -349,6 +349,11 @@ Completed plan items and lanes, newest first.
   Turin, Eulogius and Alvarus of Córdoba, Alcuin's poems and Usuard's martyrology.
 - **Fixed**: in seven works of the fathers after Migne, `(PL 74 0059)` stood in the text, sometimes as a paragraph of its own, so that the numbers after it were too high
   (Lactantius *De opificio Dei*). Such places are columns now. A cut-off note, `(no app`, no longer ends four others.
+- **118 more works after Migne**, 1.5 million words, by 53 writers not here before: the acts of the councils of Nicaea (787) and Constantinople (869) in the
+  Latin of Anastasius the Librarian, the capitularies of Charlemagne and of Benedict the Levite, the martyrologies of Ado, Wandalbert and Notker, Egbert's penitential, Chrodegang's
+  Rule, the Mozarabic Chronicle, Gerbert's synod of Reims, and some fifty lives and miracles of saints. The two collections have 764 works now. Bede's homilies, Rabanus'
+  letters and Hilduin are left out: the correction that made Latin Italian has spoiled them.
+- Links to other versions (`cf. hanc versionem`) and the last remains of cut-off notes no longer stand in six older works after Migne.
 
 ## 2026-12-25
 

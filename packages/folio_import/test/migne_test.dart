@@ -434,6 +434,28 @@ void main() {
     });
   });
 
+  test('neither the title nor a column before what is cut off stays', () {
+    const text = 'De rebus (Haymo), J. P. Migne\n\nCAPUT PRIMUM.\n\nUnum.\n\n';
+    expect(read([page('${text}De rebus\n$text')], 'CAPUT,¶,!from De rebus (H'), {
+      '1.1': '[CAPUT PRIMUM] Unum.',
+    });
+    const note = '139.0569| Cetera desiderantur in codice.';
+    expect(read([page('$text$note')], 'CAPUT,¶,!from Cetera desiderantur'), {
+      '1.1': '[CAPUT PRIMUM] Unum.',
+    });
+  });
+
+  test('numbers that are right may have a list within a part', () {
+    const text =
+        'I.\n\nUnum.\n\nII.\n\nDuo.\n\nIII.\n\nHaec sunt nomina:\n\nI. Petrus.\n\nII. Paulus.\n\nIV.\n\nQuattuor.';
+    expect(read([page(text)], '^%,¶').keys, ['1.1', '2.1', '3.1', '3.2', '3.3', '4.1']);
+  });
+
+  test('a link to another version is not part of the text', () {
+    const text = "''(cf. et [[Vita sancti Ursmari|hanc versionem]])''\n\nCAPUT PRIMUM.\n\nUnum.";
+    expect(read([page(text)], 'CAPUT,¶').keys, ['1.1']);
+  });
+
   test('letters of which some have only a number before their title', () {
     const text =
         'LIBER PRIMUS.\n\nEPISTOLA PRIMA. FAUSTO.\n\nUnum. Vide\n\nII. Quod dixi.\n\n'
@@ -540,7 +562,7 @@ void main() {
   });
 
   test('a note that is cut off at the end of a page is not part of the text', () {
-    for (final note in ['(no app', '(no apparatu', '(no apparatus)']) {
+    for (final note in ['(n', '(no', '(no app', '(no apparatu', '(no apparatus)']) {
       final all = read([page('CAPUT PRIMUM.\n\nUnum. Amen.\n\n$note\n')], 'CAPUT,¶');
       expect(all.values.single, endsWith('Unum. Amen.'), reason: note);
     }
