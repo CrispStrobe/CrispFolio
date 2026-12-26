@@ -34,6 +34,11 @@ Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
 - **FD-30**: the model for rabbinic Hebrew is now as good as `marks-older-hebrew` for the Bible, too (77.0 against
   76.7 % of five books, after the rest of `wlc` and `mishnah`). Decide whether one of them is enough.
+- **FD-31**: the pointed commentaries help Hebrew marks more than Sefer HaChinukh does. Check on a commentary that they do
+  not quote, then decide whether the app offers them (`moreMarksFor`).
+- **More Hebrew from Sefaria**: unpointed, but free are Rashi and the Tosafists on the Talmud, Mishneh Torah and Midrash Rabbah.
+  `sefaria-vocalized` has eight single books of commentaries that are now in `bible-commentaries` as a whole; its owner may
+  want to drop them.
 
 Branch `claude/inspiring-keller-2jkkp9`:
 

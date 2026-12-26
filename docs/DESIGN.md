@@ -660,6 +660,27 @@ is right if all its marks are:
   beside it, so it reads that without them (`markModelsFor`). On a quarter of Rashi on Genesis
   they still gain 83.5 → 84.6 %, and lose 85.0 → 84.7 % with Sefer HaChinukh, so Hebrew keeps them.
 
+  *Sefer HaAggadah* (`ben-yehuda-pointed`, public domain, its editors are known) is about as good to learn from. On
+  an eighth of Rashi on Leviticus and of Berakhot (6,874 words), words right:
+
+| | Texts | and rules | and model | and both |
+|---|---|---|---|---|
+| `wlc` and `mishnah` | 66.9 % | 73.7 % | 81.1 % | 81.3 % |
+| with Sefer HaChinukh | 71.0 % | 74.9 % | 81.8 % | 82.0 % |
+| with Sefer HaAggadah | 71.5 % | 74.6 % | 82.0 % | 81.5 % |
+| with both | 73.1 % | 75.2 % | 82.4 % | 81.8 % |
+| with Rashi on the Prophets and Writings | 72.0 % | 74.9 % | 81.7 % | 81.7 % |
+| with that, Ramban, Sforno, Kli Yakar, Or HaChaim and Bahya | 75.4 % | 76.6 % | 82.6 % | 82.4 % |
+| with Onkelos and Jonathan | 67.9 % | 73.9 % | 81.1 % | 81.4 % |
+
+  The model has learnt from Sefer HaAggadah itself, so its gain there is small. The six commentaries
+  (`bible-commentaries`) help Rashi most: 76.5 → 87.8 % from the texts, 83.5 → 88.3 % with the model. Some of that is because
+  they quote him on the same verses; for Berakhot, texts alone gain 62.2 → 69.3 %. With so much to learn from, the rules add
+  nothing. The Targums add little for the Talmud, whose Aramaic is another.
+- The Babylonian Talmud has no free pointed edition, but Ein Yaakov (`sefaria-pointed`) has its narrative parts. On an
+  eighth of those from Berakhot and a twelfth of those from Sanhedrin (6,142 words), after `wlc` and `mishnah`, 70.9 % come out
+  right from the texts, 80.5 % with the rules, 79.9 % with the model and 81.6 % with both. Nobody says who pointed it.
+
   The figures for the Bible, Arabic and Greek are those of the table above: five books of `wlc`, four of
   `vandyck`, and the Anabasis.
 - Sifrei Devarim is pointed, too (Sefaria, CC0), but only its punctuation is ascribed to someone, Dan
