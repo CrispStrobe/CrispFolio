@@ -105,3 +105,26 @@ share OCR errors. Report comparisons after corrections as in-sample agreement.
 The audit pools Levenshtein edits over reference lengths, with whitespace tokens
 for WER. It normalizes NFC, whitespace and line-end division glyphs. The separate
 folded CER also treats long s as s. Flags are suggestions for inspection only.
+
+### Check the map before running a batch
+
+```sh
+python3 tool/historical_audit.py run/pages.json --map
+python3 tool/historical_audit.py run/pages --refs refs --drafts run/raw > comparison.json
+```
+
+The first command flags repeated leaf IDs, image hashes, page numbers and jumps
+in numeric pagination. Compare visible page numbers with the inventory. Different
+scans of one page can have different hashes. Keep an explicit gap where a leaf
+is missing. Never infer that all following printed numbers share the same offset.
+
+The second command pairs Python first-pass captures with reviewed pages by ID
+even if a model misread a printed number. It lists sample pages where character
+or token errors increased in review. Inspect draft page-number disagreements
+even if a later pass changed the label to the expected number. Check raw scans
+before changing the map. A reference score does not test unsampled pages.
+
+Some providers return a valid review inside `page.review`. Both parsers accept
+this only when the root review is absent. An explicit invalid root review still
+fails validation. Offline Python replay rebuilds the reading layer from the
+diplomatic blocks in memory, leaving saved page captures untouched.
