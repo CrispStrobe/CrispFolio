@@ -273,7 +273,7 @@ const frenchMessages = {
   'Sefaria: Halakhah and Jewish Thought': 'Sefaria : Halakha et pensée juive',
   'Ten public-domain unpointed Hebrew classics: Shulchan Arukh, Guide for the Perplexed, Eight Chapters, Akeidat Yitzchak, The Wars of the Lord, HaEmunot veHaDeot and Ohr Hashem': 'Dix classiques hébraïques non ponctués du domaine public : Choulkhan Aroukh, Guide des égarés, Huit chapitres, Akeidat Yitzhak, Les Guerres du Seigneur, HaEmunot veHaDeot et Ohr Hashem',
   'Pointed Hebrew from Sefaria': 'Textes hébreux vocalisés de Sefaria',
-  'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Œuvres en hébreu vocalisé, dont Les Devoirs des cœurs dans la traduction de Juda ibn Tibbon, deux midrashim, des poèmes liturgiques et la Sagesse de Salomon',
+  'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Œuvres en hébreu vocalisé, dont Les Devoirs des cœurs dans la traduction de Juda ibn Tibbon, huit commentaires bibliques, deux midrashim, des poèmes liturgiques et la Sagesse de Salomon',
   'Sefaria edition differs from the verified copy of {0}':
       'L’édition de Sefaria de « {0} » diffère de la version vérifiée.',
   'The points belong to the supplied edition. Their accuracy may vary.':
