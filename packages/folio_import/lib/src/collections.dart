@@ -322,6 +322,10 @@ const _correctedPacks =
 const _latinPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ba8ef4a4e80b312c6815dcbf43c238b0275213f8/packs';
 
+/// The legible columns of the volumes of the Patrologia Graeca that `clement315` does not have.
+const _graecaPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/43678d3e2b16089668aef92bcb26f4020948960c/packs';
+
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
   'ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/$place',
@@ -784,15 +788,18 @@ final List<Collection> collections = [
         'OCR from Internet Archive',
     source: 'https://archive.org/details/pub_patrologia-graeca',
     notes: const [
-      'Volumes whose Greek text is available from clement315 use that edition under CC BY 4.0; '
-          'the rest are public-domain Internet Archive OCR.',
-      'The program of the Internet Archive read the Greek letters as Latin ones: of those volumes '
-          'only the Latin columns are legible.',
-      'Volumes 41–43 come from other public-domain Internet Archive copies of the same Migne volumes. '
-          'They were read as Greek throughout: only the Greek columns are legible.',
-      'OCR is not proofread; Greek OCR errors and page markers remain.',
+      'The Greek text as clement315 offers it under CC BY 4.0, read by a program and not proofread; '
+          'page markers remain.',
       'The same Greek texts are in patrologia-graeca-works, one by one and with the columns.',
     ],
+    packs: (
+      at: _graecaPacks,
+      notes: const [
+        'Printed text read by a program (OCR). Then a program corrected many of the misread words by other texts in the same language; others remain, above all in names and numbers. No person has proofread it.',
+        'The program that read the scan knew the letters of only one language: the Latin ones, or in volumes 41 to 43 the Greek ones. The columns in the other language were illegible and are left out; its words within the legible columns are wrong.',
+        'A program read the columns of each page one after the other. Their numbers are marks, so that “PG 160, 346” can be found; the number of a column that is left out leads to the one beside it.',
+      ],
+    ),
     build: _migneVolume,
   ),
   Collection(
