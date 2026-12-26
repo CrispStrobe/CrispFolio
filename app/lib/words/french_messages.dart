@@ -438,6 +438,7 @@ const frenchMessages = {
   'Multiple sequences require review': 'Plusieurs séquences nécessitent une vérification',
   'Manifest canvases or image origins changed':
       'Les pages ou les origines d’images du manifeste ont changé',
+  'Archive canvas identity or order changed': 'Les pages archivées ou leur ordre ont changé',
   'Unknown registry version': 'Version inconnue du registre',
   'HTTP {0}': 'Erreur HTTP {0}',
   'Manifest too large': 'Le manifeste est trop volumineux',

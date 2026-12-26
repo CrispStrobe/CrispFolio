@@ -361,17 +361,14 @@ Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async 
     importSefaria(await fetch(_catalog(work.place)), info);
 
 // Pin these editions separately from the older catalogue.
-const _sefariaVocalizedCommit = 'b3ffc6b231f8e45ffa76aad355eb4eca93e728fe';
+const _sefariaVocalizedCommit = '2e6d641fd030eb4ae9c2b1310571420bce3fb36f';
 
 Future<ImportResult> _sefariaVocalized(PackInfo info, Work work, Loader fetch) async {
-  final [path, digest, source] = work.place.split('|');
-  // The Tanakh commentaries postdate the pinned mirror.
-  final uri = source.startsWith('Tanakh/')
-      ? Uri.parse('https://storage.googleapis.com/sefaria-export/json/$source')
-      : Uri.parse(
-          'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-          '$_sefariaVocalizedCommit/$path',
-        );
+  final [path, digest, _] = work.place.split('|');
+  final uri = Uri.parse(
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+    '$_sefariaVocalizedCommit/$path',
+  );
   final bytes = await fetch.bytes(uri);
   if (sha256.convert(bytes).toString() != digest) {
     throw FormatException('Sefaria edition differs from the verified copy of ${work.title}');

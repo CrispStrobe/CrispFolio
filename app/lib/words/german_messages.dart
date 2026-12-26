@@ -440,6 +440,8 @@ const germanMessages = {
   'Multiple sequences require review': 'Mehrere Sequenzen müssen zuerst geprüft werden',
   'Manifest canvases or image origins changed':
       'Seiten oder Bildquellen des Manifests haben sich geändert',
+  'Archive canvas identity or order changed':
+      'Die archivierten Seiten oder ihre Reihenfolge haben sich geändert',
   'Unknown registry version': 'Unbekannte Version des Quellenverzeichnisses',
   'HTTP {0}': 'HTTP-Fehler {0}',
   'Manifest too large': 'Das Manifest ist zu groß',

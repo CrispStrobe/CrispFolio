@@ -516,7 +516,7 @@ With Python 3, curl, the project Dart SDK and resolved packages, run
 
 ```sh
 work=$(mktemp -d)
-for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16 iliad17 iliad21 odyssey13 odyssey20 iliad3 iliad11 iliad19 iliad24 odyssey5 odyssey8 odyssey18 odyssey23 lucan10 lucretius3 lucretius4; do
+for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16 iliad17 iliad21 odyssey13 odyssey20 iliad3 iliad11 iliad19 iliad24 odyssey5 odyssey8 odyssey18 odyssey23 lucan10 lucretius3 lucretius4 aen2 geo1 met8 lucretius5 iliad7 odyssey7 lucretius1 lucretius6; do
   curl -fsSL "https://hypotactic.com/latin/$book.html" -o "$work/$book.html" || exit 1
 done
 python3 tool/prepare_latin_hexameter.py "$work" dev > "$work/dev.tsv" || exit 1
@@ -527,7 +527,7 @@ for book in iliad4 iliad22 odyssey10 odyssey22; do
   curl -fsSL "$src/$book.txt" -o "$work/$book.txt" || exit 1
 done
 python3 tool/prepare_hexameter.py "$work" > "$work/greek.tsv" || exit 1
-for split in la grc confirm latin_next greek_next greek_recall greek_mixed greek_boundary latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary; do
+for split in la grc confirm latin_next greek_next greek_recall greek_mixed greek_boundary greek_offset latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary latin_offset latin_hiatus; do
   python3 tool/prepare_caesura.py "$work" "$split" > "$work/$split.jsonl" || exit 1
 done
 cd packages/folio_tools
@@ -536,11 +536,11 @@ dart run tool/evaluate_caesura.dart la "$work/confirm.jsonl"
 dart run tool/evaluate_caesura.dart grc "$work/grc.jsonl"
 dart run tool/evaluate_caesura.dart la "$work/latin_next.jsonl"
 dart run tool/evaluate_caesura.dart grc "$work/greek_next.jsonl"
-for split in greek_recall greek_mixed greek_boundary; do
+for split in greek_recall greek_mixed greek_boundary greek_offset; do
   dart run tool/evaluate_caesura.dart grc "$work/$split.jsonl"
   dart run tool/evaluate_caesura.dart grc-mixed "$work/$split.jsonl"
 done
-for split in latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary; do
+for split in latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary latin_offset latin_hiatus; do
   dart run tool/evaluate_caesura.dart la "$work/$split.jsonl"
   dart run tool/evaluate_caesura.dart la-mixed "$work/$split.jsonl"
 done
@@ -556,6 +556,142 @@ Each five-foot report includes totals by book, correct counts per foot, incorrec
 reference keys and unresolved IDs. To evaluate another collection supply a
 UTF-8 TSV with no header, one unique reference, five-letter key and plain
 verse per row. Keep the keys out of the input text.
+
+## Ligatures and short function words
+
+Latin *æ* and *œ*, including their capitals, now count as single long
+nuclei. The scanner preserves the original letters in source text,
+displayed pauses and elision records. A ligature alone does not disable
+the mixed-text filter. The vowel in *et*, *ad*, *in* and *ut* now has
+a short quantity hint, still subject to length by position and explicit
+vowel marks.
+
+Comparison against PR #54 (`f250032`) with identical inputs and mixed
+mode off and on. The 22 new mixed acceptances from that revision all
+contained *eum*. Five now abstain. The other 17 remain possible metrical
+fits. The controls include quotations and the windows overlap across
+widths, so this measures acceptance on prose rather than a labelled
+false-positive rate.
+
+| Sample | Ordinary before | Ordinary now | Mixed before | Mixed now |
+| --- | ---: | ---: | ---: | ---: |
+| Accepted / 65,780 previous windows | 6,209 | 5,687 | 1,721 | 1,527 |
+| Accepted / 32,466 additional windows | 3,003 | 2,773 | 787 | 702 |
+| Exact feet / 30,547 earlier lines | 29,045 | 29,049 | 28,696 | 28,697 |
+| Exact feet / 2,280 Lucretius lines | 2,197 | 2,198 | 2,154 | 2,155 |
+
+On the earlier prose set mixed mode dropped 320 windows and added 126.
+On the additional set it dropped 144 and added 59. No previously correct
+foot pattern was lost in either verse set or mode. The original Lucretius
+downloads were recovered, pinned by SHA-256 in `prepare_caesura.py` and
+verified to regenerate the identical 2,280 JSONL rows.
+
+Use the verse commands below. For prose, keep the first seven books
+as the duplicate filter seed and sum the last five separately. From
+`packages/folio_tools` with the same Clementina pack, run
+
+```sh
+dart run tool/evaluate_prose.dart "$FOLIO_HOME" --unique \
+  vulgata:ACT vulgata:LUK vulgata:JHN vulgata:MAT vulgata:MRK vulgata:GEN vulgata:EXO \
+  vulgata:JOS vulgata:JDG vulgata:RUT vulgata:1SA vulgata:2SA
+```
+
+## Latin hiatus and initial i
+
+PR #54 treats *eum* and *eundem* as beginning with two vowels,
+including when an enclitic follows. The initial *i* of *iit* counts as a
+vowel for both syllabification and elision. For *Troia* the scanner tries
+a separate *i* when the ordinary glide reading fails, lacks a central
+break or has a spondaic fifth foot. A tie keeps the glide. The earlier
+[boundary audit](#exact-pause-positions) used the scanner at `6535a8f`.
+The revision fixes Aeneid 1.376 and 5.239 in both modes and recovers
+2.763 in mixed mode. At 1.249 the unmarked form still permits two
+readings. An explicit short final vowel (*Trōiă*) gives the source scan.
+Forcing that quantity everywhere lost five correct mixed scans in a
+development trial.
+
+The regression set pools all Latin JSONL splits through `latin_offset`.
+The separate `latin_hiatus` test uses David Chamberlain’s
+[Hypotactic](https://hypotactic.com/latin/about.html) annotations for
+Lucretius 1 and 6 (CC BY 4.0), excluding 23 invalid and 97 duplicate
+lines. These two books have no explicit primary marks. No previously
+correct foot pattern was lost in either set or mode.
+
+| Metric | Ordinary before | Ordinary now | Mixed before | Mixed now |
+| --- | ---: | ---: | ---: | ---: |
+| Exact feet / 30,547 earlier lines | 29,013 | 29,045 | 28,664 | 28,696 |
+| Full primary mark / 602 earlier marks | 587 | 589 | 580 | 583 |
+| Exact feet / 2,280 new lines | 2,194 | 2,197 | 2,151 | 2,154 |
+| Sole possible cut / 1,070 new lines | 1,040 | 1,041 | 1,015 | 1,016 |
+| Prose accepted / 65,780 windows | 6,373 | 6,209 | 1,784 | 1,721 |
+
+The prose comparison uses the [Clementina pack](READING_BENCHMARKS.md).
+Ordinary mode dropped 269 windows and added 105. Mixed mode dropped
+85 and added 22. These are acceptance counts on narrative controls.
+Widths overlap and some passages contain verse. To reproduce, run the
+same commands with `scansion.dart` at `6535a8f` and `f250032`, keeping
+the current evaluation tools and the order of books fixed. From
+`packages/folio_tools` after preparing the fixtures above, run
+
+```sh
+for split in la confirm latin_next latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary latin_offset; do
+  cat "$work/$split.jsonl"
+done > "$work/earlier-la.jsonl"
+for mode in la la-mixed; do
+  dart run tool/evaluate_caesura.dart "$mode" "$work/earlier-la.jsonl"
+  dart run tool/evaluate_caesura.dart "$mode" "$work/latin_hiatus.jsonl"
+done
+dart run tool/evaluate_prose.dart "$FOLIO_HOME" --unique \
+  vulgata:ACT vulgata:LUK vulgata:JHN vulgata:MAT vulgata:MRK vulgata:GEN vulgata:EXO
+```
+
+## Exact pause positions
+
+The following results predate the Latin hiatus revision. The Latin set covers
+Aeneid 2, Georgics 1, Metamorphoses 8 and Lucretius 5. Preparation excludes
+87 invalid lines and 102 overlaps. Iliad 7 and Odyssey 7 lose 115 overlaps.
+Both modes include abstentions in the denominator. The last column tests
+a single possible central cut derived from the source quantities and word
+ends. It cannot establish which pause an editor would choose.
+
+| Sample | Resolved | Exact feet | Sole possible cut matched |
+| --- | ---: | ---: | ---: |
+| Latin | 3,391/3,454 | 3,285/3,454 | 1,451/1,501 |
+| Latin mixed | 3,346/3,454 | 3,253/3,454 | 1,433/1,501 |
+| Greek | 702/713 | 699/713 | 340/345 |
+| Greek mixed | 698/713 | 695/713 | 339/345 |
+
+Only Aeneid 2 has explicit marks in these samples. Of 81 marked lines,
+69 failed the existing validity checks and three more were duplicates.
+The standard ranking matched all nine remaining marks in ordinary mode
+and eight in mixed mode (miss at 2.763). This small, selected sample
+cannot support a general accuracy estimate. Neither Greek book supplies
+explicit marks.
+
+For each single mark the evaluator walks the reference feet to recover
+the foot and offset. A foot end is a diaeresis and is excluded from
+`sourceMarkedInternal`. The historical `sourceMarkedExact` compares
+cumulative active syllables and word only. `sourceMarkedFull` requires
+all four coordinates. The two intermediate scores check the foot alone
+and then the foot with its offset. All 593 earlier single marks were
+internal. Sum the counts for `la`, `confirm`, `latin_next`, `latin_mixed`,
+`latin_final`, `latin_check` and `latin_marks` to reproduce this audit,
+using the same mode for every file.
+
+| Earlier Latin marks | Foot | Foot + offset | Full | Contextual full | Any candidate full |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ordinary | 581 | 581 | 578 | 524 | 580 |
+| Mixed | 575 | 575 | 572 | 518 | 574 |
+
+The historical score equalled the full score in both modes here.
+Both modes found the correct word and third-foot offset on Aeneid
+1.249, 1.376 and 5.239 but counted one syllable too few. Each substituted
+a spondee for an earlier dactyl (first foot, second foot and first foot
+respectively). Changing the pause ranking alone cannot fix these scans.
+Append `--boundary-misses` to an evaluator command to write one JSON
+record per such mismatch to stderr. The report includes the reference,
+both positions and both schemes, without the verse text. Totals stay
+on stdout.
 
 ## Plato and printed pauses
 
@@ -599,6 +735,14 @@ These examples test interpretation of marks, not generalisation to unseen verse.
 Both scanner modes gave these counts. Both rankings missed the pause
 after *graviora* in Bennett c. The contextual ranking also missed
 Bennett a. The reader keeps the standard ranking and shows alternatives.
+
+Four further public-domain examples test the same ranking.
+[Monro, §367](https://dcc.dickinson.edu/grammar/monro/hexameter)
+(1891) gives two strong fourth-foot breaks. We supply the elision sign
+on τ in the second line. The 1911 [Britannica article on caesura](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Caesura)
+identifies a Greek third-foot trochaic break and a Latin fourth-foot
+break. Both rankings placed all four first in both modes. Keep these
+printed examples separate from the deduplicated samples above.
 
 Run from the repository root. Downloads are for local evaluation only.
 
