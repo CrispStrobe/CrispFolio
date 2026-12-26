@@ -21,7 +21,7 @@ migne-fathers.ambrosius-de-fuga-saeculi	la	64	Ambrosius Mediolanensis	De fuga sa
 migne-fathers.ambrosius-de-incarnatione	la	66	Ambrosius Mediolanensis	De incarnationis dominicae sacramento	Migne, Patrologia Latina 16	CAPUT,#,~Maur.;170547
 migne-fathers.ambrosius-de-institutione-virginis	la	64	Ambrosius Mediolanensis	De institutione virginis	Migne, Patrologia Latina 16	CAPUT,#,~Maur.;170546
 migne-fathers.ambrosius-de-interpellatione-iob	la	136	Ambrosius Mediolanensis	De interpellatione Iob et David	Migne, Patrologia Latina 14	LIBER,CAPUT,#,~Maur.;267627
-migne-fathers.ambrosius-de-mysteriis	la	35	Ambrosius Mediolanensis	De mysteriis	Migne, Patrologia Latina 16	CAPUT,#,~Maur.;211102
+migne-fathers.ambrosius-de-mysteriis	la	35	Ambrosius Mediolanensis	De mysteriis	Migne, Patrologia Latina 16	CAPUT,#,~Maur.,+CAPUT V:Confirmatur adesse Christum in baptismate;211102
 migne-fathers.ambrosius-de-obitu-theodosii	la	39	Ambrosius Mediolanensis	De obitu Theodosii oratio	Migne, Patrologia Latina 16	#,~Maur.;170537
 migne-fathers.ambrosius-de-obitu-valentiniani	la	51	Ambrosius Mediolanensis	De obitu Valentiniani consolatio	Migne, Patrologia Latina 16	#,~Maur.;170540
 migne-fathers.ambrosius-de-officiis	la	334	Ambrosius Mediolanensis	De officiis ministrorum	Migne, Patrologia Latina 16	LIBER,CAPUT,#,~Maur.;230903
@@ -72,7 +72,7 @@ migne-fathers.hieronymus-epistulae	la	2601	Hieronymus Stridonensis	Epistulae	Mig
 migne-fathers.beda-in-cantica	la	504	Beda Venerabilis	In Cantica canticorum	Migne, Patrologia Latina 91	LIBER,CAPUT,¶;257984
 migne-fathers.beda-in-habacuc	la	49	Beda Venerabilis	In Canticum Habacuc	Migne, Patrologia Latina 91	¶;230928
 migne-fathers.beda-in-esdram	la	342	Beda Venerabilis	In Esdram et Nehemiam	Migne, Patrologia Latina 91	LIBER,CAPUT,¶;230929
-migne-fathers.beda-in-proverbia	la	311	Beda Venerabilis	In Parabolas Salomonis	Migne, Patrologia Latina 91	LIBER,CAPUT,¶;230930
+migne-fathers.beda-in-proverbia	la	311	Beda Venerabilis	In Parabolas Salomonis	Migne, Patrologia Latina 91	LIBER,CAPUT,¶,+CAPUT V:Fili mi attende sapientiam meam;230930
 migne-fathers.beda-in-samuelem	la	631	Beda Venerabilis	In Samuelem prophetam	Migne, Patrologia Latina 91	LIBER,CAPUT,¶;230931
 migne-fathers.beda-in-tobiam	la	38	Beda Venerabilis	In librum Tobiae	Migne, Patrologia Latina 91	¶;230932
 migne-fathers.beda-de-arte-metrica	la	70	Beda Venerabilis	De arte metrica	Migne, Patrologia Latina 90	CAPUT,¶;267525
@@ -83,14 +83,14 @@ migne-fathers.beda-de-tabernaculo	la	308	Beda Venerabilis	De tabernaculo et vasi
 migne-fathers.beda-de-templo	la	212	Beda Venerabilis	De templo Salomonis	Migne, Patrologia Latina 91	CAPUT,¶;174426
 migne-fathers.beda-de-temporibus	la	26	Beda Venerabilis	De temporibus	Migne, Patrologia Latina 90	CAPUT,¶;267511
 migne-fathers.beda-epistulae	la	156	Beda Venerabilis	Epistulae	Migne, Patrologia Latina 94	EPISTOLA,¶;256250
-migne-fathers.beda-in-apocalypsin	la	213	Beda Venerabilis	Explanatio Apocalypsis	Migne, Patrologia Latina 93	LIBER,CAPUT,¶;264037
-migne-fathers.beda-in-acta	la	162	Beda Venerabilis	Expositio super Acta apostolorum	Migne, Patrologia Latina 92	CAPUT,¶;264033
+migne-fathers.beda-in-apocalypsin	la	213	Beda Venerabilis	Explanatio Apocalypsis	Migne, Patrologia Latina 93	LIBER,CAPUT,¶,+CAPUT V:Et vidi in dextera sedentis super thronum;264037
+migne-fathers.beda-in-acta	la	162	Beda Venerabilis	Expositio super Acta apostolorum	Migne, Patrologia Latina 92	CAPUT,¶,+CAPUT V:Anania;264033
 migne-fathers.beda-in-genesin	la	488	Beda Venerabilis	Hexaemeron sive in principium Genesis	Migne, Patrologia Latina 91	(?:INCIPIT )?LIBER,¶;267515
-migne-fathers.beda-in-lucam	la	973	Beda Venerabilis	In Evangelium Lucae	Migne, Patrologia Latina 92	LIBER,CAPUT,¶;263991
-migne-fathers.beda-in-marcum	la	498	Beda Venerabilis	In Evangelium Marci	Migne, Patrologia Latina 92	LIBER,CAPUT,¶;263992
+migne-fathers.beda-in-lucam	la	973	Beda Venerabilis	In Evangelium Lucae	Migne, Patrologia Latina 92	LIBER,CAPUT,¶,+CAPUT V:Factum est autem cum turbae irruerent;263991
+migne-fathers.beda-in-marcum	la	498	Beda Venerabilis	In Evangelium Marci	Migne, Patrologia Latina 92	LIBER,CAPUT,¶,+CAPUT V:Et venerunt trans fretum maris in regionem Gerasenorum;263992
 migne-fathers.beda-in-libros-regum	la	63	Beda Venerabilis	Triginta quaestiones in libros Regum	Migne, Patrologia Latina 91	#;174427
-migne-fathers.beda-retractatio-in-acta	la	107	Beda Venerabilis	Retractatio in Acta apostolorum	Migne, Patrologia Latina 92	CAPUT,¶;174510
-migne-fathers.beda-in-epistulas-catholicas	la	351	Beda Venerabilis	Super epistulas catholicas	Migne, Patrologia Latina 93	=,CAPUT,¶;263913
+migne-fathers.beda-retractatio-in-acta	la	107	Beda Venerabilis	Retractatio in Acta apostolorum	Migne, Patrologia Latina 92	CAPUT,¶,+CAPUT V:Exsurgens autem princeps sacerdotum;174510
+migne-fathers.beda-in-epistulas-catholicas	la	351	Beda Venerabilis	Super epistulas catholicas	Migne, Patrologia Latina 93	=,CAPUT,¶,+CAPUT V:Agite nunc,+CAPUT V:Seniores ergo qui in vobis sunt obsecro,+CAPUT V:Omnis qui credit quoniam Jesus est Christus;263913
 migne-fathers.beda-vita-felicis	la	23	Beda Venerabilis	Vita sancti Felicis	Migne, Patrologia Latina 94	¶;227813
 migne-fathers.beda-historia-abbatum	la	37	Beda Venerabilis	Historia abbatum	Migne, Patrologia Latina 94	LIBER,¶;227815
 migne-fathers.beda-vita-cuthberti-metrica	la	51	Beda Venerabilis	Vita Cuthberti metrica	Migne, Patrologia Latina 94	CAPUT|Caput,/;256384
@@ -106,7 +106,7 @@ migne-fathers.leo-sermones	la	707	Leo Magnus	Sermones	Migne, Patrologia Latina 5
 migne-fathers.leo-epistulae	la	1359	Leo Magnus	Epistulae	Migne, Patrologia Latina 54	EPISTOLA,?CAP\.,¶,~Ball.;229995|229996|229997|229998|229999|230000|230001|230002|230003|230004|168216|168207|168208|168209|168210|168212|168213
 migne-fathers.leo-ad-demetriadem	la	48	Leo Magnus	Epistula ad Demetriadem (auctor dubius)	Migne, Patrologia Latina 55	CAP\.,~Ball.;256666
 migne-fathers.isidorus-etymologiae	la	1019	Isidorus Hispalensis	Etymologiae	Migne, Patrologia Latina 82	LIBER,CAPUT,#,~Arev.;227467
-migne-fathers.isidorus-quaestiones	la	492	Isidorus Hispalensis	Quaestiones in Vetus Testamentum	Migne, Patrologia Latina 83	*,CAPUT,#,~Arev.;253023
+migne-fathers.isidorus-quaestiones	la	492	Isidorus Hispalensis	Quaestiones in Vetus Testamentum	Migne, Patrologia Latina 83	*,CAPUT,#,~Arev.,+CAPUT V:1. Quinta mansio est Marah;253023
 migne-fathers.isidorus-de-fide-catholica	la	185	Isidorus Hispalensis	De fide catholica contra Iudaeos	Migne, Patrologia Latina 83	LIBER,CAPUT,#,~Arev.;177807
 migne-fathers.isidorus-differentiae	la	175	Isidorus Hispalensis	Differentiae	Migne, Patrologia Latina 83	LIBER,#,~Arev.;177775
 migne-fathers.isidorus-de-ecclesiasticis-officiis	la	162	Isidorus Hispalensis	De ecclesiasticis officiis	Migne, Patrologia Latina 83	LIBER,CAPUT,#,~Arev.;171026

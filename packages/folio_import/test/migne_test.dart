@@ -395,4 +395,38 @@ void main() {
     const text = 'CAPUT PRIMUM.\n\nUnum.\n\nVITAE COMPENDIUM. (Apud Mabill.)\n\nAliud.';
     expect(read([page(text)], 'CAPUT,¶,!from VITAE COMPENDIUM').keys, ['1.1']);
   });
+
+  test('a heading that the page has lost is put back before the words it stood before', () {
+    final text =
+        'LIBER PRIMUS.\n\nCAPUT IV.\n\n:7.\n\nQuae sit doctrina. Omnes ${words * 6}\n\n:8.\n\n42.0824| Difficultates de '
+        'Trinitate.\n\nCAPUT VI.\n\n:9.\n\nQui dixerunt.';
+    const lost = 'LIBER,^CAPUT,#,+CAPUT V:Difficultates de Trinitate';
+    expect(read([page(text)], 'LIBER,^CAPUT,#').keys, ['1.4.7', '1.4.8', '1.6.9']);
+    expect(read([page(text)], lost).keys, ['1.4.7', '1.5.8', '1.6.9']);
+    // Within a paragraph, whose number then stands in both chapters.
+    expect(read([page(text)], 'LIBER,^CAPUT,#,+CAPUT V:Omnes').keys, [
+      '1.4.7',
+      '1.5.7',
+      '1.5.8',
+      '1.6.9',
+    ]);
+  });
+
+  test('a chapter that begins without a number has that of the paragraph it begins in', () {
+    String text(int next) =>
+        'CAPUT PRIMUM.\n\n1. Unum.\n\nCAPUT II.\n\nMedium ${words * 6}\n\n$next. Tum.';
+    expect(read([page(text(2))], 'CAPUT,#').keys, ['1.1', '2.1', '2.2']);
+    // The number of the beginning is missing.
+    expect(read([page(text(3))], 'CAPUT,#').keys, ['1.1', '2.2', '2.3']);
+    // The numbers begin again, or the editor has written it.
+    expect(read([page(text(1))], 'CAPUT,#').keys, ['1.1', '2', '2.1']);
+    expect(read([page(text(2))], 'CAPUT,#,~Maur.').keys, ['1.1', '2', '2.2']);
+  });
+
+  test('a text that a page has twice is read once', () {
+    const text = 'De rebus (Haymo), J. P. Migne\n\nCAPUT PRIMUM.\n\nUnum.\n\n';
+    expect(read([page('$text${text}Nota.')], 'CAPUT,¶,!from De rebus'), {
+      '1.1': '[CAPUT PRIMUM] Unum.',
+    });
+  });
 }

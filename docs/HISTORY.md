@@ -90,11 +90,16 @@ Completed plan items and lanes, newest first.
   are now compiled in groups (`tool/browser_tests.py`), tests use all processors, and the two workers of the web app compile side by side. When a pull request is
   merged and `main` has not moved since its check, `main` has exactly the files that were checked, so
   only a web build that is still missing is made (`tool/ci_checked.py`).
-- **24 more Latin works after Migne**, 870,000 words: nine of Rufinus of Aquileia, six each of
-  Remigius of Auxerre and Odo of Cluny, three of Remigius of Lyon. Commentaries that print `Vers. 3.`
+- **34 more Latin works after Migne**, 1.8 million words: ten of Haymo, nine of Rufinus of Aquileia, six
+  each of Remigius of Auxerre and Odo of Cluny, three of Remigius of Lyon. Commentaries that print `Vers. 3.`
   at the beginning of a line are cited by chapter and verse of the Bible (`^@` in the division).
 - **Fixed**: where Migne prints the number of a chapter twice and then goes on with the right one,
   the second is the next chapter. Rabanus' *De universo* has a chapter 8.3 now.
+- **Fixed**: chapter 5 of all 15 books of Augustine's *De Trinitate*, and of 19 other works, among them
+  Bede on Acts, Mark and Luke and Florus on Paul. Our source has lost those headings, so that the
+  chapter was the end of chapter 4. [How they are found](SOURCES.md).
+- **Fixed**: chapters of Augustine that begin within a numbered paragraph have its number too: *lib.
+  arb.* 2.19.50 was only 2.19. It concerns 43 works.
 - Hilary, Fulgentius of Ruspe, Marius Victorinus, Prudentius, Rufinus and Remigius of Auxerre stand once
   in the list of authors, whatever a collection calls them.
 
