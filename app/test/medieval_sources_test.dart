@@ -90,6 +90,27 @@ void main() {
     }
   });
 
+  test('Ansbach question openings belong to one Marsilius reading', () {
+    final doc =
+        jsonDecode(File('assets/medieval_sources.json').readAsStringSync()) as Map<String, Object?>;
+    final rows = (doc['witnesses']! as List<Object?>).cast<Map<String, Object?>>();
+    final w = MedievalWitness(rows.singleWhere((r) => r['id'] == 'bsb00106067'));
+    expect(w.matches('Marsilius firmamentum'), isTrue);
+    expect(w.matches('Ansbach ymagine'), isTrue);
+    expect(w.landmarks[6], contains('II q. 10'));
+    expect(w.landmarks[15], contains('II q. 11'));
+    expect(w.matches('Marsilius anima animalis'), isTrue);
+    expect(w.landmarks[26], contains('II q. 12'));
+    expect(w.landmarks[36], contains('II q. 13'));
+    for (final scan in [7, 16, 27, 37]) {
+      final file = scan.toString().padLeft(5, '0');
+      expect(w.archivedScan(scan - 1), endsWith('/bsb00106067/$file.jpg'));
+    }
+    final reading = MedievalReading.fromWitness(w).single;
+    expect(reading.info.author, 'Marsilius of Inghen');
+    expect(reading.witness.openingIndex, 6);
+  });
+
   test('the Regensburg question and citation remain under the anonymous commentary', () {
     final doc =
         jsonDecode(File('assets/medieval_sources.json').readAsStringSync()) as Map<String, Object?>;

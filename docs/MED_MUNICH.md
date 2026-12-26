@@ -7,6 +7,28 @@ and loads the image on release. **Darken faint ink** changes the display only.
 Check readings against the original because increasing contrast can also emphasize
 bleed-through and clip darker strokes.
 
+## Marsilius of Inghen · Ansbach Ms. lat. 62
+
+The [catalogue](https://www.digitale-sammlungen.de/de/details/bsb00106067)
+lists Books II–III. The [IIIF table of contents](https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00106067/manifest)
+marks scan 7 as the start of the text. The ordinal there is *Decimo*, so
+opening the witness at that scan lands partway through Book II.
+
+| Scan | Search term | Where to read |
+|---|---|---|
+| [7](https://www.digitale-sammlungen.de/de/view/bsb00106067?page=7) | firmamentum | II q. 10, top of column a. The red D opens a question on the motion of the firmament as a cause of generation below. |
+| [16](https://www.digitale-sammlungen.de/de/view/bsb00106067?page=16) | ymagine | II q. 11, just below the midpoint of column a. The introduction mentions the divine image. A few lines below, the question concerns the animal soul and the likeness of its parts. |
+| [27](https://www.digitale-sammlungen.de/de/view/bsb00106067?page=27) | paradise | II q. 12, column a, below the midpoint. A long red initial marks the question on whether a place on earth could sustain perpetual human life. |
+| [37](https://www.digitale-sammlungen.de/de/view/bsb00106067?page=37) | innocence | II q. 13, lower half of column b. Look for the round red initial. The question concerns the perfection of children at birth in the state of innocence. |
+
+For a transcription sample of q. 10 include the upper part of scan 16 and
+stop before the initial. The [edition contents](https://www.peterlang.com/document/1420974)
+and [editorial introduction](https://brill.com/display/book/9789004536555/BP000001.xml?language=en)
+identify q. 10 as edited. Exclude it from an unedited-only queue. The contents also list later
+questions. An index entry alone does not establish that the full text has
+been edited. Check qq. 11–13 individually. All four landmarks refer to the
+public-domain scans. No modern edition text is distributed.
+
 ## Commentary attributed to Bernardus Lombardi · BSB Clm 13501
 
 The [BSB catalogue](https://www.digitale-sammlungen.de/de/details/bsb00140532)

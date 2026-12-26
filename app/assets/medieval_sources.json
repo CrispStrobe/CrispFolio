@@ -12,10 +12,10 @@
       "provider": "mdz",
       "manifest": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00106067/manifest",
       "credit": "Staatliche Bibliothek Ansbach; Bayerische Staatsbibliothek",
-      "note": "15th century; works II–III, text begins on scan 7. Modern edition coverage requires review.",
-      "editorial_status": "unknown",
+      "note": "15th century. The surviving text begins within Book II at question 10. Its opening is on scan 7. Questions 11–13 begin on scans 16, 27 and 37.",
+      "editorial_status": "Book II q. 10 edited · qq. 11–13 and remaining coverage unverified",
       "status": "cleared",
-      "checked": "2026-12-25",
+      "checked": "2026-12-26",
       "rights_evidence": "https://www.digitale-sammlungen.de/de/details/bsb00106067",
       "image_rights": "https://creativecommons.org/publicdomain/mark/1.0/",
       "canvases": 433,
@@ -24,6 +24,12 @@
       "metadata_rights_evidence": "https://www.digitale-sammlungen.de/de/details/bsb00106067",
       "manifest_evidence": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00106067/manifest",
       "opening_scan": 7,
+      "landmarks": {
+        "7": "II q. 10 · firmamentum · motion and generation · col. a",
+        "16": "II q. 11 · de ymagine · anima animalis · animal soul · col. a",
+        "27": "II q. 12 · paradise and perpetual life · col. a",
+        "37": "II q. 13 · children in the state of innocence · col. b"
+      },
       "readings": [
         {
           "title": "Quaestiones super quattuor libros Sententiarum",
