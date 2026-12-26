@@ -192,8 +192,11 @@ String? _zipFormat(Archive archive) {
   return names.contains('META-INF/container.xml') ? 'epub' : null;
 }
 
+bool _isFolioFile(UserFile file) => file.name.toLowerCase().endsWith('.folio');
+
 /// The format of a file, by its content and its name.
 String formatOf(UserFile f) {
+  if (_isFolioFile(f)) return 'folio';
   if (_isZip(f.bytes)) {
     return _zipFormat(ZipDecoder().decodeBytes(f.bytes)) ??
         (throw UserError('${f.name} is an archive of a kind we do not know'));
@@ -253,6 +256,13 @@ class CorpusImport {
 
   /// The text that [file] would replace.
   PackInfo? earlier(UserFile file) {
+    if (_isPack(file)) {
+      try {
+        return _ids[Pack.open(file.bytes).info.id];
+      } on FormatException {
+        return null;
+      }
+    }
     final own = manifest[_path(file.name)] ?? const {};
     final there = _ids[_base(_path(file.name), own)];
     return there?.source == (own['source'] ?? facts['source'] ?? _path(file.name)) ? there : null;
@@ -278,7 +288,25 @@ class CorpusImport {
     }
   }
 
+  bool _isPack(UserFile file) => format == 'folio' || (format == 'auto' && _isFolioFile(file));
+
   Imported _add(UserFile file) {
+    if (_isPack(file)) {
+      final pack = Pack.open(file.bytes);
+      final base = pack.info.id;
+      if (!RegExp(r'^[a-z0-9][a-z0-9._-]*$').hasMatch(base)) {
+        throw UserError('"$base" is not a valid pack id');
+      }
+      final id = _free(base, fixed: replace);
+      final bytes = id == pack.info.id
+          ? file.bytes
+          : PackBuilder.from(
+              pack,
+              info: PackInfo.fromJson({...pack.info.toJson(), 'id': id}),
+            ).build();
+      _taken.add(id);
+      return Imported(file.name, packs: [bytes]);
+    }
     final name = _path(file.name), short = name.split('/').last;
     final own = manifest[name] ?? manifest[short] ?? const {};
     final base = _base(name, own);

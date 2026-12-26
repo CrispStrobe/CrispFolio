@@ -121,6 +121,88 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(3, 'wikt-he', 'he', 'Hebrew'),
   _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic'),
   _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac'),
+  CatalogueEntry(
+    5.1,
+    () => PackInfo(
+      id: 'arabic-chainbank',
+      title: 'Arabic ChainBank',
+      edition: 'Version 1.3, derivational word families',
+      language: 'ar',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution:
+          'Reham Marzouk, Sondos Krouna and Nizar Habash, Arabic ChainBank, CC BY 4.0. '
+          'Grouped by headword and formatted as dictionary articles by CrispFolio.',
+      source: 'https://github.com/CAMeL-Lab/ArabicChainBank',
+      references: 'lexicon',
+    ),
+    (info, fetch) async => importArabicChainBank(
+      await fetch(
+        raw(
+          'CAMeL-Lab/ArabicChainBank/d41ab8a7bbb7b9573c3000c7aee7ecc177c6a5a5/'
+          'chainbank/chainbank_v1.3.csv',
+        ),
+      ),
+      info,
+    ),
+    alsoMade: true,
+  ),
+  CatalogueEntry(
+    2,
+    () => PackInfo(
+      id: 'arabic-wordnet',
+      title: 'Arabic WordNet',
+      edition: 'Arabic synonym groups from Open Multilingual WordNet',
+      language: 'ar',
+      licence: Licence.parse('CC-BY-SA-3.0'),
+      attribution:
+          'Abouenour Lahsen, Karim Bouzoubaa and Paolo Rosso © 2015. '
+          'Musa Alkhalifa and Sabri Elkateb © 2007. CC BY-SA 3.0. '
+          'Open Multilingual WordNet data grouped into articles by CrispFolio.',
+      source: 'https://omwn.org/omw1.html',
+      references: 'lexicon',
+    ),
+    (info, fetch) async => importArabicWordNet(
+      await fetch(
+        raw(
+          'omwn/omw-data/406bf83b3c507a3d1f26e88252d5d66893fd36bf/'
+          'wns/arb/wn-data-arb.tab',
+        ),
+      ),
+      info,
+    ),
+    alsoMade: true,
+  ),
+  CatalogueEntry(
+    4,
+    () => PackInfo(
+      id: 'arabic-verb-tables',
+      title: 'Arabic Verb Tables',
+      edition: 'Attested verb patterns and transitivity by root',
+      language: 'ar',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution:
+          'Marwan Bawwab and Yahya Mir Alam, tables prepared for publication by Michel '
+          'Bakni and Wael Tellat, CC BY 4.0. Grouped by root with English labels by CrispFolio.',
+      source: 'https://github.com/M-Bakni/arabic-morphology',
+      references: 'lexicon',
+    ),
+    (info, fetch) async => importArabicVerbTables(
+      await fetch.all([
+        for (final form in const [
+          'الثلاثية المجردة',
+          'الثلاثية المزيدة',
+          'الرباعية المجردة',
+          'الرباعية المزيدة',
+        ])
+          raw(
+            'M-Bakni/arabic-morphology/1ec1d8e2bb36e7c1c850d733d784587b61859071/'
+            'data/json/جدول الأفعال $form.json',
+          ),
+      ]),
+      info,
+    ),
+    alsoMade: true,
+  ),
   _wiktionary(5, 'wikt-ar', 'ar', 'Arabic'),
   _wiktionary(3, 'wikt-fa', 'fa', 'Persian'),
   _wiktionary(2, 'wikt-ota', 'ota', 'Ottoman Turkish'),

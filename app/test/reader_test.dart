@@ -71,6 +71,70 @@ void main() {
     });
   }
 
+  testWidgets('Arabic details use an attested headword over a stored guess', (tester) async {
+    final pack = PackBuilder(info('prophecy', 'ar', 'plain'))
+      ..passage('1.1')
+      ..token(
+        'النبوة',
+        after: ' ',
+        layers: {
+          'lemma': 'النب',
+          'guess': 'yes',
+          'camelCandidates': jsonEncode([
+            {'lex': 'نُبُوَّة', 'diac': 'النُّبُوَّةُ', 'root': 'ن.ب.و', 'pos': 'noun'},
+            for (var i = 1; i < 6; i++) {'lex': 'Reading $i'},
+            {'diac': 'النُّبُوَّةِ', 'cas': 'g'},
+          ]),
+        },
+      )
+      ..token('حق', after: '.')
+      ..passage('2.1')
+      ..token('النب', after: '.', layers: {'lemma': 'النب'});
+    await show(tester, await shelfWith([ImportResult(pack)]), desktop);
+    await tester.tap(find.text('Title of prophecy'));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: find.byType(AppBar), matching: find.byTooltip('Options')),
+      findsOneWidget,
+    );
+    await tester.tap(find.byTooltip('Reading view'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Word by word'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('النبوة'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('نُبُوَّة'), findsOneWidget);
+    expect(find.text('ن ب أ'), findsOneWidget);
+    expect(find.textContaining('Prophecy or prophethood'), findsOneWidget);
+    expect(find.text('from النب', findRichText: true), findsNothing);
+
+    final candidates = find.text('CAMeL Morph readings');
+    await tester.ensureVisible(candidates);
+    await tester.tap(candidates);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('ن.ب.و'), findsOneWidget);
+    expect(find.text('النُّبُوَّةِ'), findsNothing);
+    final more = find.text('More readings');
+    await tester.ensureVisible(more);
+    await tester.pumpAndSettle();
+    await tester.tap(more);
+    await tester.pumpAndSettle();
+    expect(find.text('النُّبُوَّةِ'), findsOneWidget);
+    expect(find.text('genitive'), findsOneWidget);
+    await tester.ensureVisible(candidates);
+    await tester.pumpAndSettle();
+    await tester.tap(candidates);
+    await tester.pumpAndSettle();
+
+    final study = find.text('Word study');
+    await tester.ensureVisible(study);
+    await tester.tap(study);
+    await tester.pumpAndSettle();
+    expect(find.text('1 occurrences in this text'), findsOneWidget);
+    expect(find.textContaining('النبوة حق'), findsWidgets);
+  });
+
   testWidgets('go to a place, and continue there next time', (tester) async {
     final shelf = await shelfWith([greek()]);
     await show(tester, shelf, desktop);

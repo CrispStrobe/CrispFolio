@@ -513,16 +513,21 @@ class Shelf extends ChangeNotifier
   bool has(String id) => items.any((i) => i.info.id == id);
 
   Future<void> load() async {
-    final index = await _json('index.json');
+    final (index, meaning, storedService, storedMarks, storedChoices, s) = await (
+      _json('index.json'),
+      _json('meaning.json'),
+      _loadService(),
+      _json('marks.json'),
+      _json('choices.json'),
+      _json('settings.json'),
+    ).wait;
     items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
-    await _loadPrepared();
-    service = await _loadService();
+    _setPrepared(meaning);
+    service = storedService;
     marks = [
-      for (final m in ((await _json('marks.json'))?['marks'] as List? ?? const []))
-        Mark.fromJson(m as Json),
+      for (final m in (storedMarks?['marks'] as List? ?? const [])) Mark.fromJson(m as Json),
     ];
-    choices = {...?(await _json('choices.json'))?.cast()};
-    final s = await _json('settings.json');
+    choices = {...?storedChoices?.cast()};
     if (s != null) {
       theme = ThemeMode.values.asNameMap()[s['theme']] ?? theme;
       textSize = (s['textSize'] as num?)?.toDouble() ?? textSize;
@@ -627,8 +632,9 @@ class Shelf extends ChangeNotifier
     notifyListeners();
   }
 
-  Future<void> _loadPrepared() async {
-    final list = await _json('meaning.json');
+  Future<void> _loadPrepared() async => _setPrepared(await _json('meaning.json'));
+
+  void _setPrepared(Json? list) {
     prepared = {
       for (final MapEntry(:key, :value) in (list ?? const {}).entries)
         if (has(key.split(' ').first)) key: (done: (value as List)[0] as int, of: value[1] as int),

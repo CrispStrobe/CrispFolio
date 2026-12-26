@@ -4,7 +4,7 @@ import 'dart:math' as math;
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show CatalogueEntry;
+import 'package:folio_import/folio_import.dart' show CatalogueEntry, findEntry;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -90,6 +90,16 @@ class ReaderPage extends StatefulWidget {
 
 class _ReaderPageState extends State<ReaderPage> {
   late Future<Pack> _pack;
+  Future<CatalogueEntry?>? _offer;
+
+  @override
+  void didUpdateWidget(ReaderPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.id != oldWidget.id) {
+      _offer = null;
+      _pack = ShelfScope.of(context).open(widget.id);
+    }
+  }
 
   @override
   void didChangeDependencies() {
@@ -112,13 +122,29 @@ class _ReaderPageState extends State<ReaderPage> {
         : Scaffold(
             appBar: AppBar(),
             body: s.hasError
-                ? Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Message(explain(s.error!), icon: Icons.error_outline),
-                  )
+                ? _unavailable(context, s.error!)
                 : const Center(child: CircularProgressIndicator()),
           ),
   );
+  Widget _unavailable(BuildContext context, Object error) {
+    final shelf = ShelfScope.of(context);
+    return ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        Message(explain(error), icon: Icons.error_outline),
+        if (!shelf.has(widget.id))
+          FutureBuilder<CatalogueEntry?>(
+            future: _offer ??= findEntry(widget.id),
+            builder: (_, result) {
+              final entry = result.data;
+              return entry != null && (!shelf.forStore || entry.info().licence.storeSafe)
+                  ? OfferTile(entry)
+                  : const SizedBox.shrink();
+            },
+          ),
+      ],
+    );
+  }
 }
 
 /// The entry of the menu that opens the page for translating.

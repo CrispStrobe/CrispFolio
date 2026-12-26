@@ -270,6 +270,33 @@ Without any download, the app can show Arabic in two fonts by ieasybooks, chosen
 them. Neither changes the text. To search Arabic texts, type Arabic in Latin letters if you like:
 `mar7aba` or `marhaba` becomes مرحبا, and other spellings are offered.
 
+## Arabic morphology and dictionaries
+
+Arabic readers can install **Arabic ChainBank**, **Arabic WordNet**, and **Arabic
+Verb Tables** under **More dictionaries**. ChainBank shows derivational families,
+WordNet groups synonyms by sense, and Verb Tables lists attested patterns and
+transitivity under a root.
+
+To prepare sentence-ranked morphology offline, use the same local Camel Morph
+database and context model as CrispOffice. Build the `crispembed-ar-morph` CLI
+from CrispEmbed's `tools/arabic_morph` CMake target. CrispOffice's
+`packages/quds_arabic_morph/tool/fetch_bundles.dart` downloads and verifies both
+bundles. Pass the CLI and the two verified manifest paths from the CrispFolio
+workspace:
+
+```sh
+dart run packages/folio_tools/tool/arabic_camel.dart \
+  /path/to/crispembed-ar-morph /path/to/database/manifest.json \
+  /path/to/model/manifest.json munqidh.folio munqidh-with-candidates.folio
+```
+
+Open the output as a library pack. **CAMeL Morph readings** in the word pane
+shows the first six candidates and expands to the full list under **More readings**.
+The tool preserves existing editorial fields. The browser reads the candidates
+from the imported pack without loading a model. The database and ranker were
+built for modern Arabic, so check ranked readings against the edition and a
+lexicon when reading classical prose.
+
 ## Comparing parallel passages
 
 Select a passage and choose **Find similar passages**. Tap a highlighted word in either

@@ -7,6 +7,7 @@ import 'package:html/dom.dart' as dom;
 import 'package:html/parser.dart' as html;
 import 'package:xml/xml.dart';
 
+import 'csv_row.dart';
 import 'documents.dart' show About;
 import 'report.dart';
 
@@ -33,6 +34,96 @@ class _Articles {
 }
 
 String _line(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
+
+/// Converts ChainBank's derivational edges into articles keyed by headword.
+ImportResult importArabicChainBank(String source, PackInfo info) {
+  final out = _Articles(info);
+  final lines = const LineSplitter().convert(source);
+  if (lines.isEmpty) throw const FormatException('Empty Arabic ChainBank');
+  final header = csvRow(lines.first.replaceFirst('\uFEFF', ''));
+  final fields = ['PAR_LEMMA_AR', 'PAR_POS', 'ROOT', 'LEMMA_Ar', 'POS', 'GLOSS'];
+  final indices = fields.map(header.indexOf).toList();
+  if (indices.contains(-1)) throw const FormatException('Unknown Arabic ChainBank columns');
+
+  final roots = <String, String>{};
+  final edges =
+      <(String parent, String parentPos, String root, String word, String pos, String gloss)>[];
+  for (final line in lines.skip(1)) {
+    if (line.trim().isEmpty) continue;
+    final row = csvRow(line);
+    if (indices.any((i) => i >= row.length)) {
+      out.result.warn('Incomplete Arabic ChainBank row');
+      continue;
+    }
+    final [parent, parentPos, root, word, pos, gloss] = [for (final i in indices) row[i].trim()];
+    if (word.isEmpty || root.isEmpty) continue;
+    if (parentPos == 'root' && parent.isNotEmpty) roots[root] = parent.replaceAll('.', ' ');
+    edges.add((parent, parentPos, root, word, pos, gloss));
+  }
+
+  final byWord = <(String word, String root, String pos), Set<String>>{};
+  for (final (parent, parentPos, root, word, pos, gloss) in edges) {
+    final definition = gloss.replaceAll('_', ' ').replaceAll(';', '; ');
+    final article = byWord.putIfAbsent((word, root, pos), () => {});
+    if (definition.isNotEmpty) article.add(pos.isEmpty ? definition : '$pos · $definition');
+    if (roots[root] case final letters?) article.add('Root: $letters');
+    if (parentPos != 'root' && parent.isNotEmpty && parent != word) {
+      article.add('Derived from: $parent');
+      byWord.putIfAbsent((parent, root, parentPos), () => {}).add('Derivative: $word');
+    }
+  }
+  for (final MapEntry(key: (word, _, _), value: article) in byWord.entries) {
+    if (article.isNotEmpty) out.add(word, article);
+  }
+  return out.result;
+}
+
+/// Keeps Arabic WordNet's senses distinct and links words within each synset.
+ImportResult importArabicWordNet(String source, PackInfo info) {
+  final out = _Articles(info);
+  final senses = <String, Set<String>>{};
+  for (final line in const LineSplitter().convert(source)) {
+    if (line.isEmpty || line.startsWith('#')) continue;
+    final row = line.split('\t');
+    if (row.length >= 3 && row[1] == 'arb:lemma' && row[2].isNotEmpty) {
+      senses.putIfAbsent(row[0], () => {}).add(row[2]);
+    }
+  }
+  if (senses.isEmpty) throw const FormatException('No Arabic WordNet lemmas');
+  for (final MapEntry(key: sense, value: words) in senses.entries) {
+    for (final word in words) {
+      out.add(word, [
+        if (words.length > 1) 'Synonyms: ${words.where((w) => w != word).join('، ')}',
+        'Princeton WordNet 3.0 synset: $sense',
+      ]);
+    }
+  }
+  return out.result;
+}
+
+/// Imports attested verb patterns and transitivity by consonantal root.
+ImportResult importArabicVerbTables(Iterable<String> tables, PackInfo info) {
+  final out = _Articles(info);
+  final entries = <String, Set<String>>{};
+  const transitivity = {'ل': 'intransitive', 'م': 'transitive', 'ك': 'transitive or intransitive'};
+  for (final table in tables) {
+    for (final row in (jsonDecode(table) as List).cast<Map<String, Object?>>()) {
+      final root = row['الجذر'] as String?;
+      if (root == null || root.isEmpty) continue;
+      for (final MapEntry(key: pattern, value: code) in row.entries) {
+        if (pattern == 'الجذر' || pattern.startsWith('الحرف ')) continue;
+        if (transitivity[code] case final meaning?) {
+          entries.putIfAbsent(root, () => {}).add('$pattern · $meaning');
+        }
+      }
+    }
+  }
+  if (entries.isEmpty) throw const FormatException('No Arabic verb patterns');
+  for (final MapEntry(key: root, value: patterns) in entries.entries) {
+    out.add(root, patterns);
+  }
+  return out.result;
+}
 
 /// Reads a dictionary in the format of StarDict from [files], which are the
 /// `.ifo`, `.idx`, `.dict` and perhaps `.syn` of one dictionary by their names.

@@ -5,6 +5,7 @@ import 'package:folio_core/folio_core.dart';
 
 import 'biblical.dart';
 import 'cross_references.dart';
+import 'dictionary.dart';
 import 'forms.dart';
 import 'inscriptions.dart';
 import 'islamicate.dart';

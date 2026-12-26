@@ -34,6 +34,10 @@ Checked in December 2026 against the publishers' own statements.
 | `latin-forms` | Universal Dependencies: ITTB, PROIEL | CC BY-NC-SA 3.0 | Only word forms with their counts |
 | `inflection-la`, `-grc`, `-ar`, `-fa`, `-de` | Inflection tables of the English Wiktionary, read out by Wiktextract | CC BY-SA 4.0 | Word forms for finding dictionary forms. Made beforehand, in `cstr/crispfolio-sources` |
 | `greek-forms` | Universal Dependencies: PROIEL, Perseus | CC BY-NC-SA 3.0, 2.5 | |
+| `arabic-chainbank` | [CAMeL Lab Arabic ChainBank 1.3](https://github.com/CAMeL-Lab/ArabicChainBank) | CC BY 4.0 | Derivational edges grouped by headword into dictionary articles. |
+| `arabic-wordnet` | [Arabic WordNet v2 in Open Multilingual WordNet](https://omwn.org/omw1.html) | CC BY-SA 3.0 | Vocalized lemmas grouped by source synset into dictionary articles. |
+| `arabic-verb-tables` | [Arabic Verbs Statistics Tables](https://github.com/M-Bakni/arabic-morphology) | CC BY 4.0 | Trilateral and quadriliteral verb patterns and transitivity grouped by root. |
+| CAMeL readings | [CrispOffice's pinned Camel Morph database and context model](https://huggingface.co/cstr/camel-morph-msa-v1.0/tree/d5364e04af7a40b0c9044ed127606e585be15272/proofing-bin) | CC BY 4.0 database, CC BY-SA 4.0 context model | Local preparation with `packages/folio_tools/tool/arabic_camel.dart`. Readings are stored separately from editorial annotations. |
 | `arabic-forms` | Universal Dependencies: PADT | CC BY-NC-SA 3.0 | |
 | `persian-forms`, `german-forms` | Universal Dependencies: Seraji, GSD | CC BY-SA 4.0 | |
 | `tatoeba-en-de` | Tatoeba, per-language sentence and link files | CC BY 2.0 FR | The first 20,000 linked pairs; the translations follow their sentence: `123.en`, `123.de` |

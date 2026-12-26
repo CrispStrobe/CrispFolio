@@ -83,10 +83,18 @@ Future<Json> _define(Library library, Json a) async {
       final folded = fold(word, info.language);
       final at = lemma.terms.lowerBound(folded);
       if (folded.isNotEmpty && at < lemma.terms.length && lemma.terms[at] == folded) {
-        found.addAll([
-          for (var i = 0; i < pack.passageCount; i++)
-            if (lemma.id(pack.start(i)) == at) i,
-        ]);
+        if (lemma.indexed) {
+          final positions = Uint32List(lemma.count(at));
+          lemma.positions(at, positions, 0);
+          for (final token in positions) {
+            final passage = pack.passageOf(token);
+            if (pack.start(passage) == token) found.add(passage);
+          }
+        } else {
+          for (var p = 0; p < pack.passageCount; p++) {
+            if (lemma.id(pack.start(p)) == at) found.add(p);
+          }
+        }
       }
     }
     for (final p in found) {
