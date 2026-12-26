@@ -85,6 +85,10 @@ are listed in `tool/works_without_text.txt` and left out.
 | `byzantine-nt` | `byztxt/byzantine-majority-text` at `ec71074459e13b7ef9c3831fcc804d5e364f2dfc`, `editions/rp2018-2023/tei/unaccented/` | 27 books | Public domain / CC0 1.0 | Robinson–Pierpont Byzantine Textform (RP2018 with 2023 adjustments), unaccented, unaspirated Greek TEI; mirrored under `authors/new-testament/works/<book>/byztxt-rp2018-2023/grc-unaccented-tei.xml`; snapshot `tool/byztxt_works.json` |
 | `greek-nt-editions` | `byztxt` repositories `greektext-westcott-hort`, `-elzevir`, `-stephens`, `-scrivener`, `-antoniades` at the pins in `tool/greek_editions_works.json` | 135 books (27 × 5) | Public domain | Five unaccented New Testament editions (Westcott–Hort 1881, Elzevir 1633, Stephanus 1550, Scrivener 1894, Antoniades 1904/1912); textonly Beta Code converted to Unicode yet unaccented; mirrored under `authors/new-testament/works/<book>/byztxt-<edition>/grc-unaccented-text.txt`; snapshot `tool/greek_editions_works.json` |
 | `ben-yehuda` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8`, per-entry rights audited via `HeOCR/htext@dfd22d6` | 715 works | Public domain | Unpointed (`txt_stripped`) Hebrew works public domain in Israel and the US: every author/translator died by 1955 and every source edition is 1856–1930. Mirrored under `authors/<author>/works/<pby-id>/project-ben-yehuda/he-plain.txt`; snapshot `tool/ben_yehuda_works.json`. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
+| `targums` | Sefaria-Export | 4 works | Public domain; Onkelos CC BY-SA 4.0 | Pointed Aramaic, 353,000 words. [Files and versions](../tool/sefaria_bible_works.json), see below |
+| `bible-commentaries` | Sefaria-Export | 33 works | 27 public domain, five CC0, Rashi CC BY 4.0 | Hebrew commentaries with a passage for each verse, 11 million words, six of them with vowel points. Same list, see below |
+| `sefaria-pointed` | Sefaria-Export | 10 works | Public domain, CC BY 4.0 and CC BY-SA 4.0 | Further pointed works. Same list, see below |
+| `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
 | `sefaria-classics` | Sefaria-Export public-domain editions | 10 works | Public domain | Unpointed Hebrew: Shulchan Arukh (Lemberg 1886–1898), Guide for the Perplexed (tr. Samuel ibn Tibbon), Eight Chapters, Akeidat Yitzchak (1849), The Wars of the Lord (1866), HaEmunot veHaDeot (1864), Ohr Hashem (1859); mirrored under `authors/<author>/works/<work>/<source>/he-json.json` |
 | `sefaria-vocalized` | [Sefaria editions on Hugging Face](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/2e6d641fd030eb4ae9c2b1310571420bce3fb36f) | 21 works | Fifteen CC0 and six public-domain editions | Hebrew with niqqud. [Source files, editions, credits and digests](../tool/sefaria_vocalized_works.json) |
@@ -347,6 +351,48 @@ snapshot without network access, run the command without flags. The files are st
 under `build/hf-crispfolio-sources`. This step does not publish them. Changes to source
 bytes or rights require a new review. Regenerate the app index with
 `python3 -I tool/generate_works.py . sefaria-vocalized` after updating the snapshot.
+
+### Targums, commentaries on the Bible and further pointed works from Sefaria
+
+On 26 December 2026, we read the start of all 7,278 Hebrew files of the export, with their licences and points.
+`python3 tool/sefaria_bible_works.py` chooses from them and writes `tool/sefaria_bible_works.json`; then run
+`python3 tool/generate_works.py . targums bible-commentaries sefaria-pointed`.
+
+- **`targums`**: Onkelos after the Yemenite Taj, Jonathan on the Prophets, the fragments of the Yerushalmi, and the
+  Targums on the Writings. They have the references of the Bible, and stand beside it. The Targum on the Torah that is
+  ascribed to Jonathan is left out, see Torat Emet below.
+- **`bible-commentaries`**: each commentary is one text, `GEN.1.1`, put together from its books; `rashi` has the Torah
+  already. All but 15 of 122,101 places exist in the Hebrew Bible; the others are errors of the files. Introductions are chapter 0.
+  Footnotes stand at their words: *Torah Temimah* consists mostly of them. Malbim lacks Leviticus, where he comments on the
+  Sifra. For Radak, only Genesis (in `sefaria-vocalized`) and Psalms are free.
+- **`sefaria-pointed`**: Ein Yaakov, Ben Sira, the Kuzari, Bechinat Olam, Orchot Tzadikim, Kav HaYashar,
+  Sefer HaHiggayon, tales of Nachman of Breslov, laments and a prayer book.
+
+Taken are files that Sefaria gives as public domain, CC0, CC BY or CC BY-SA; a work has the licence of its most bound
+part. Files from Torat Emet are left out: Sefaria gives most of them as CC BY-NC, and some as public domain, without a
+reason for the difference. Nobody says who pointed the files called “Sefaria Vocalized Edition”.
+
+### Pointed Hebrew from Project Ben-Yehuda
+
+The **ben-yehuda-pointed** collection has 392 works with the points of their printed editions, as the volunteers
+typed them: *Sefer HaAggadah* by Bialik and Ravnitzky in six parts (368,000 pointed words), legends by Levner, the
+fables of Berechiah ha-Nakdan after Mantua 1557, poetry by Wessely and Abraham Dov Ber Lebensohn, and Hebrew
+translations of Byron, Schiller, Heine and the Grimms.
+
+All authors and translators died by 1955, and the project says that the works are in the public domain in Israel.
+For the United States, each work has one of these reasons in its entry:
+
+- All authors and translators died by 1925 (684,000 words). Israel protects works for 70 years after death, so these were
+  free there on 1 January 1996, and the United States restored no copyright in them.
+- The edition is of 1930 or earlier (60,000 words), or of 1557 (19,000 words).
+- *Sefer HaAggadah* first came out in Odessa in 1908–1911.
+
+Left out are works whose edition the dump does not name, and editions by scholars and publishers of our time, such as
+those of the poems of Ibn Gabirol and Judah Halevi: their points can be an editor's own work.
+
+The import takes each file from the pinned commit of the dump and checks its SHA-256 digest. Notes at the end of a
+file go to the word that has their number; all 25,429 have found theirs. To choose the works anew, run
+`python3 tool/pointed_ben_yehuda.py`, then `python3 tool/generate_works.py . ben-yehuda-pointed`.
 
 ### Hadith (unvocalized Arabic)
 

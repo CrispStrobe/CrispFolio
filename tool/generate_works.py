@@ -928,6 +928,18 @@ def ben_yehuda():
                   'LicenseRef-Public-Domain', data.get('credit') or 'Project Ben-Yehuda volunteers')
 
 
+def ben_yehuda_pointed():
+    data = json.loads(read(HERE + '/tool/ben_yehuda_pointed_works.json'))
+    for w in data['works']:
+        if not re.fullmatch('[0-9a-f]{64}', w['sha256']) or max(w['deaths']) > 1955:
+            raise ValueError(f"Unexpected work: {w['title']}")
+        edition = w['edition']
+        if w['translators']:
+            edition = f"Hebrew by {', '.join(w['translators'])} · {edition}"
+        yield row(f"ben-yehuda-pointed.pby-{w['pby_id']}", 'he', w['bytes'], ', '.join(w['authors']),
+                  w['title'], edition, f"{w['path']}|{w['sha256']}")
+
+
 def greek_nt_editions():
     data = json.loads(read(HERE + '/tool/greek_editions_works.json'))
     editions = data['editions']
@@ -964,6 +976,22 @@ def sefaria_vocalized():
             edition.append('Hebrew translation by Judah ibn Tibbon')
         yield row('sefaria-vocalized.' + w['work_id'], 'he', w['bytes'], w['author'],
                   w['title'], ' · '.join(edition), place, w['licence'], w['credit'])
+
+
+def sefaria_bible(collection):
+    data = json.loads(read(HERE + '/tool/sefaria_bible_works.json'))
+    for w in data['works']:
+        if w['collection'] != collection:
+            continue
+        files = w['files']
+        versions = list(dict.fromkeys(re.sub(r' (?:on|to) .*? ?-- ?', ', ', f['version']) for f in files.values()))
+        few = versions if len(versions) < 5 else versions[:3] + [f'and {len(versions) - 3} more']
+        yield row(f"{collection}.{w['id']}", 'arc' if collection == 'targums' else 'he',
+                  sum(f['bytes'] for f in files.values()), w['author'], w['title'], 'Sefaria: ' + '; '.join(few),
+                  '|'.join(f"{code}={f['path']}" for code, f in files.items()), w['licence'],
+                  'Sefaria, https://www.sefaria.org' + (', after Metsudah Publications and others'
+                                                        if any('Metsudah' in v for v in versions) else ''),
+                  {'targums': 'bible', 'bible-commentaries': 'commentary'}.get(collection, ''))
 
 
 def hadith():
@@ -1082,12 +1110,16 @@ COLLECTIONS = {
     'idealism-edition': idealism_edition,
     'byzantine-nt': byztxt,
     'ben-yehuda': ben_yehuda,
+    'ben-yehuda-pointed': ben_yehuda_pointed,
     'greek-nt-editions': greek_nt_editions,
     'tosefta': lambda: sefaria_hebrew('tosefta'),
     'sefaria-classics': lambda: sefaria_hebrew('sefaria-classics'),
     'sefaria-vocalized': sefaria_vocalized,
     'midrash': lambda: sefaria_hebrew('midrash'),
     'minor-tractates': lambda: sefaria_hebrew('minor-tractates'),
+    'targums': lambda: sefaria_bible('targums'),
+    'bible-commentaries': lambda: sefaria_bible('bible-commentaries'),
+    'sefaria-pointed': lambda: sefaria_bible('sefaria-pointed'),
     'hadith': hadith,
     'editions': editions,
     'dfhg': dfhg,

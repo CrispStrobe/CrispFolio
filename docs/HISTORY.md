@@ -45,7 +45,15 @@ Completed plan items and lanes, newest first.
   other editions: the five books of Manilius, four of Propertius, Persius, Tibullus, Vitruvius, the *Regula* of Benedict,
   the *Getica* of Iordanes beside his other work. The *Appendix Vergiliana* stands under each poem, the *Passio
   Perpetuae* and Adso's book on the Antichrist beside their editions under other names, and the wars after Caesar's with Caesar.
-
+- **Targums and Hebrew commentaries on the Bible.** The collections `targums` (4 works, pointed), `bible-commentaries` (33,
+  from Rashi to Malbim, 11 million words) and `sefaria-pointed` (10, such as Ein Yaakov and the Kuzari).
+  [Which, and what was left out](SOURCES.md#targums-commentaries-on-the-bible-and-further-pointed-works-from-sefaria).
+  With the six pointed commentaries to learn from, 88.3 instead of 83.5 % of the words of Rashi on Leviticus get the right
+  points, see [DESIGN](DESIGN.md).
+- **Pointed Hebrew works of Project Ben-Yehuda.** The collection `ben-yehuda-pointed` has 392 works with 1.13 million
+  pointed words, among them *Sefer HaAggadah*. [Which, and why they are free](SOURCES.md#pointed-hebrew-from-project-ben-yehuda).
+  The import of both Ben-Yehuda collections now puts the notes at their words (25,429 of 25,429, and 2,398 of 2,403 in the
+  unpointed one), where numbers stood inside the text before, and leaves out the credit line at the end of each file.
 - **DID-05**. [Latin quantity hints and prose reporting](HEXAMETER.md#reading-the-latin-benchmarks)
   recovered seven verse patterns in each mode. The prose evaluator now
   offers pooled acceptance counts and percentages with `--summary`.
