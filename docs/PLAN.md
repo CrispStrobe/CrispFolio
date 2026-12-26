@@ -40,7 +40,7 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    and `public-domain` collections use the audited files in
    `cstr/crispfolio-sources`; clearance is in `tool/hf_clearance.json`.
    Full Migne coverage is now in the catalogue: `patrologia-latina-migne`
-   (all 221 volumes, public-domain Internet Archive OCR) and
+   (all 221 volumes, public-domain Internet Archive OCR with misread words corrected) and
    `patrologia-graeca-migne` (all 161 volumes, clement315 CC BY 4.0 Greek
    where available and public-domain OCR for the rest). Vetera Novis adds
    `vetera-novis` (238 complete PD/CC0/CC-BY works, mirrored to HF) and

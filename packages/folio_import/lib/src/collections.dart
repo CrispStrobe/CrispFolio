@@ -313,7 +313,7 @@ const _correctedNote =
 
 /// Finished packs of scans whose misread words `folio_tools/tool/corrected.dart` corrected.
 const _correctedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/de6724fb9730d24dc134b2718cf179d67b0671bd/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5548ba48f4e478774f2b653d4da217c8554c94e6/packs';
 
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
@@ -726,11 +726,15 @@ final List<Collection> collections = [
         'J.-P. Migne, Patrologiae cursus completus, Series Latina (public domain); '
         'OCR from Internet Archive',
     source: 'https://archive.org/details/pub_patrologia-latina',
-    notes: const [
-      'Raw OCR of microfilm and library scans: not proofread; page headers and OCR errors remain.',
-      'Volumes 43, 76 and 86 come from other public-domain Internet Archive copies of the same '
-          'Migne volumes.',
-    ],
+    packs: (
+      at: _correctedPacks,
+      notes: const [
+        _correctedNote,
+        'Page headers stand in the text, and the columns of a page may run into each other.',
+        'Volumes 43, 76 and 86 come from other public-domain Internet Archive copies of the same '
+            'Migne volumes.',
+      ],
+    ),
     build: _migneVolume,
   ),
   Collection(
