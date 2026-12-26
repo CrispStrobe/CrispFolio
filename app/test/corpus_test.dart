@@ -62,10 +62,14 @@ void main() {
       await tester.tap(find.widgetWithText(AuthorTile, 'Plato').first);
       await tester.pumpAndSettle();
       expect(find.byType(AuthorPage), findsOneWidget);
-      expect(find.byType(OfferTile), findsNothing, reason: 'an author has works, not files');
-
       await tester.enterText(find.byType(TextField), 'euthyphro');
       await tester.pumpAndSettle();
+      expect(find.widgetWithText(WorkTile, 'Euthyphro'), findsOneWidget);
+      expect(
+        find.widgetWithText(OfferTile, 'Euthyphro'),
+        findsNothing,
+        reason: 'an author has works, not files; only a single text stands there itself',
+      );
       await tester.tap(find.widgetWithText(WorkTile, 'Euthyphro'));
       await tester.pumpAndSettle();
       expect(find.byType(WorkPage), findsOneWidget);

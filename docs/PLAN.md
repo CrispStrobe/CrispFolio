@@ -59,6 +59,14 @@ Branch `claude/inspiring-keller-2jkkp9`:
    the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same. The
    volumes of the Internet Archive (`patrologia-latina-migne` and the rest of
    `patrologia-graeca-migne`) have them only in the heads of their pages, where many are misread.
+   Taken next, in this order:
+   - **LAT-1 · Columns of the Patrologia Latina**: read the column numbers in the heads of the 221
+     volumes, correct misread ones by their sequence, take the heads out of the text, and open
+     “PL 199, 823” at its column. To be measured on volumes whose columns are known from
+     Wikisource. New packs for the readers need the owner's consent first.
+   - **LAT-2 · Abbreviations of Cusanus 1514**: write out strokes and signs (`cōsequēs`) as a layer beside
+     what is printed, and measure it against the proofread Latin that we have.
+   - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
    now (docs/SOURCES.md): by size Haymo, Smaragdus, Remigius, Rufinus, Odo of Cluny, Gregory of Tours
    and others. Each work needs a look at its division and at whether its Latin is sound

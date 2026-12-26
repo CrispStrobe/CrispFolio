@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Searches in the collections reach a text at once**: where an author or a work has only one text, it
+  stands in the list itself, not behind pages for work, language and source. A search for “Patrologia
+  Latina, vol. 199” took five taps to its download and now takes none. The same for facsimiles.
 - **One corpus: author, work, language, source, edition** (`work_identity.dart`, `authors.dart`,
   `work_corpus.dart`). All 16,000 texts of the catalogue and the collections stand in one order,
   whatever collection they come from. The numbers in their ids teach which spellings are one author,

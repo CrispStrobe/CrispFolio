@@ -17,12 +17,26 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Wrocław 724');
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
-    for (final title in ['Opus sermonum de tempore', 'Open facsimile']) {
-      await tester.tap(find.text(title).last);
-      await tester.pumpAndSettle();
-    }
+    // The only text of its work stands there without the levels between.
+    expect(find.textContaining('Aldobrandinus de Tuscanella'), findsOneWidget);
+    await tester.tap(find.text('Opus sermonum de tempore'));
+    await tester.pumpAndSettle();
     expect(find.textContaining('163ra'), findsWidgets);
     expect(find.byType(OfferTile), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a search for a single volume offers it at once', (tester) async {
+    await show(tester, await shelfWith([]), desktop);
+    await tester.enterText(find.byType(TextField), 'Patrologia Latina, vol. 199');
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Search collections for'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Download Patrologia Latina, vol. 199'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Patrologia Latina, vol. 19');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Download Patrologia Latina, vol. 19'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

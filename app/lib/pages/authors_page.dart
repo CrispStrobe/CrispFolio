@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/corpus.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/offers.dart';
 import '../parts/status_bar.dart';
 import '../parts/work_texts.dart';
 import '../words/words.dart';
@@ -62,7 +63,8 @@ String _named(List<String> languages) => [
   if (languages.length > 4) '+${languages.length - 4}',
 ].join(', ');
 
-/// A work in a list, with the languages it can be read in.
+/// A work in a list, with the languages it can be read in. If it has one text only, that
+/// stands there itself: a page for it would be a step for nothing.
 class WorkTile extends StatelessWidget {
   const WorkTile(this.work, {super.key, this.author = false});
 
@@ -73,6 +75,11 @@ class WorkTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (work.variants case [final only]) {
+      return only.isScan
+          ? only.facsimile?.tile(alone: true) ?? const SizedBox.shrink()
+          : OfferTile(only.entry, language: true, from: only.shownSource);
+    }
     final words = FolioWords.of(context);
     return ListTile(
       contentPadding: EdgeInsets.zero,
