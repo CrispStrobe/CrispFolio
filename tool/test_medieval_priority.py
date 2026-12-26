@@ -8,6 +8,15 @@ class PriorityTests(unittest.TestCase):
     def test_blb_record(self):
         html = b'<a rel="license" href="https://creativecommons.org/publicdomain/mark/1.0/deed.de">PDM</a> urn:nbn:de:bsz:31-311669 Commentarius in primum librum Sententiarum Petri Lombardi Bonaventura <a href="/blbtra/download/ftpack/plain/7621173">OCR</a><a href="/blbtra/download/ftpack/alto/7621173">ALTO</a>'
         check_blb_record(html)
+        check_blb_record(html.replace(b"/deed.de", b"/deed.en"))
+        check_blb_record(html.replace(b"/deed.de", b"/"))
+        for invalid in (
+            html.replace(b"/deed.de", b"/deed.en/other"),
+            html.replace(b"creativecommons.org", b"creativecommons.org.example.com"),
+            html + b'<a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">NC</a>',
+        ):
+            with self.assertRaises(ValueError):
+                check_blb_record(invalid)
         for old,new in ((b'publicdomain/mark/1.0',b'licenses/by-nc/4.0'),
                         (b'31-311669',b'31-311670'),(b'/alto/7621173',b'/alto/123')):
             with self.assertRaises(ValueError):

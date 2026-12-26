@@ -45,7 +45,11 @@ def check_blb_record(raw):
     page = Record()
     page.feed(raw.decode("utf-8"))
     text = " ".join(page.words)
-    if (page.rights != [PDM + "/deed.de"]
+    # BLB localizes the Creative Commons deed link (e.g. deed.de or deed.en).
+    # All accepted URLs identify the same Public Domain Mark, not a licence
+    # with different conditions. Keep the single-rights-link requirement.
+    allowed_rights = {PDM, PDM + "/", PDM + "/deed.de", PDM + "/deed.en"}
+    if (len(page.rights) != 1 or page.rights[0] not in allowed_rights
             or "urn:nbn:de:bsz:31-311669" not in text
             or "Commentarius in primum librum Sententiarum Petri Lombardi" not in text
             or "Bonaventura" not in text
