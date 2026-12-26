@@ -292,6 +292,68 @@ void main() {
     expect(utf8.decode(await resolved.sources.first.loadBytes()), contains('/iiif/1v/'));
   });
 
+  test('folio transcribe --engine=llm uses Qwen OCR and DeepSeek review into a pack', () async {
+    final tmp = Directory.systemTemp.createTempSync('folio_llm_transcribe_');
+    addTearDown(() => tmp.deleteSync(recursive: true));
+    final scan = File('${tmp.path}/drey_p111.jpg')..writeAsBytesSync([0xFF, 0xD8, 0xFF, 0xE0]);
+    final lib = FolderLibrary(Directory('${tmp.path}/shelf'));
+    lib.services = {
+      'local': {'provider': 'ollama', 'model': 'translation-placeholder'},
+    };
+    final page = {
+      'printed_page': '111',
+      'running_header': null,
+      'blocks': [
+        {
+          'type': 'paragraph',
+          'lines': ['von den erſten Bekennern des Chriſtentums der jüdiſche'],
+        },
+      ],
+    };
+    final client = MockClient((req) async {
+      final body = jsonDecode(req.body) as Map<String, Object?>;
+      final content = body['model'] == defaultLlmOcrModel
+          ? {'schema_version': 1, 'page': page}
+          : {
+              'schema_version': 1,
+              'page': page,
+              'review': {'confidence': 'high', 'changes': <Object?>[], 'notes': <Object?>[]},
+            };
+      return http.Response.bytes(
+        utf8.encode(
+          jsonEncode({
+            'choices': [
+              {
+                'message': {'content': jsonEncode(content)},
+              },
+            ],
+          }),
+        ),
+        200,
+        headers: const {'content-type': 'application/json; charset=utf-8'},
+      );
+    });
+
+    final code = await runCli(
+      [
+        'transcribe',
+        scan.path,
+        '--id=drey-llm',
+        '--title=Kurze Einleitung',
+        '--language=de',
+        '--engine=llm',
+        '--service=local',
+      ],
+      library: lib,
+      client: client,
+    );
+    expect(code, 0);
+    final pack = await lib.open('drey-llm');
+    expect(pack.passageCount, 1);
+    expect(pack.passageText(0).trim(), 'von den erſten Bekennern des Chriſtentums der jüdiſche');
+    expect(pack.info.edition, contains('Qwen3-VL'));
+  });
+
   test('live NativeHtrEngine smoke test (runs when FOLIO_TEST_HTR_* env vars are set)', () async {
     final libPath = Platform.environment['FOLIO_TEST_HTR_LIB'];
     final segPath = Platform.environment['FOLIO_TEST_HTR_SEG'];

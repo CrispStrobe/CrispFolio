@@ -16,6 +16,7 @@ export 'src/download.dart';
 export 'src/evaluate_translation.dart';
 export 'src/export.dart';
 export 'src/guide.dart';
+export 'src/historical_ocr.dart';
 export 'src/iiif_fetch.dart';
 export 'src/import_text.dart';
 export 'src/lemmas.dart';

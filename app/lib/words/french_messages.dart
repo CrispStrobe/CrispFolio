@@ -324,6 +324,13 @@ const frenchMessages = {
   'Not a CrispFolio pack': 'Ce n’est pas un fichier CrispFolio',
   'Truncated pack': 'Fichier incomplet',
   'No text found in this file': 'Aucun texte trouvé dans ce fichier',
+  'block.lines must be a list of strings': 'block.lines doit être une liste de chaînes',
+  'page payload must be a JSON object': 'les données de page doivent être un objet JSON',
+  'page.blocks must be a list': 'page.blocks doit être une liste',
+  'each block must be an object': 'chaque bloc doit être un objet',
+  'empty model response': 'réponse vide du modèle',
+  'no valid JSON object found in model response':
+      'aucun objet JSON valide trouvé dans la réponse du modèle',
   '{0} is not UTF-8. Save or export it as UTF-8.':
       '{0} n’est pas en UTF-8. Enregistrez-le ou exportez-le en UTF-8.',
   '{0} is an archive of a kind we do not know': '{0} est une archive d’un format inconnu',

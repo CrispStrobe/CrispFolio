@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
 import 'package:http/http.dart' as http;
@@ -110,6 +111,103 @@ class TranslationService implements Machine {
     final httpClient = client ?? http.Client();
     try {
       return await _completeText(httpClient, system, user);
+    } finally {
+      if (ownClient) httpClient.close();
+    }
+  }
+
+  /// Whether this OpenAI-compatible service can run the two-pass LLM OCR
+  /// pipeline (Qwen3-VL page OCR followed by a DeepSeek page-grounded review).
+  bool get supportsLlmOcr => kind == ServiceKind.chat && _unreachable == null;
+
+  /// Sends one prompt and image to an OpenAI-compatible vision model and
+  /// returns its text reply. Used by the two-pass historical OCR pipeline.
+  Future<String> completeVisionPrompt({
+    required String model,
+    required String prompt,
+    required Uint8List imageBytes,
+    String mediaType = 'image/jpeg',
+    String? reasoningEffort,
+    int maxTokens = 8192,
+    bool jsonMode = true,
+    http.Client? client,
+  }) async {
+    if (kind != ServiceKind.chat) {
+      throw ServiceError(
+        '$title cannot run the two-pass image OCR pipeline; choose an OpenAI-compatible service such as OpenRouter',
+        lasting: true,
+      );
+    }
+    if (_unreachable case final reason?) throw ServiceError(reason, lasting: true);
+    if (model.trim().isEmpty) throw ServiceError('Name the model to use', lasting: true);
+    final ownClient = client == null;
+    final httpClient = client ?? http.Client();
+    final b64 = base64Encode(imageBytes);
+    Map<String, Object?> body({required bool json}) => {
+      'model': model,
+      'max_tokens': maxTokens,
+      'temperature': 0,
+      'messages': [
+        {
+          'role': 'user',
+          'content': [
+            {'type': 'text', 'text': prompt},
+            {
+              'type': 'image_url',
+              'image_url': {'url': 'data:$mediaType;base64,$b64'},
+            },
+          ],
+        },
+      ],
+      'reasoning_effort': ?reasoningEffort,
+      if (json) 'response_format': {'type': 'json_object'},
+    };
+    try {
+      Object? answer;
+      try {
+        answer = await _send(
+          httpClient,
+          'chat/completions',
+          headers: {if (key.isNotEmpty) 'Authorization': 'Bearer $key'},
+          body: body(json: jsonMode),
+        );
+      } on ServiceError catch (e) {
+        if (!jsonMode ||
+            !(e.message.contains('error 400') ||
+                e.message.toLowerCase().contains('response_format'))) {
+          rethrow;
+        }
+        // Some OpenAI-compatible servers reject response_format; the strict
+        // prompt still requires one JSON object, so retry without it.
+        answer = await _send(
+          httpClient,
+          'chat/completions',
+          headers: {if (key.isNotEmpty) 'Authorization': 'Bearer $key'},
+          body: body(json: false),
+        );
+      }
+      if (answer case {
+        'usage': {'prompt_tokens': final int sent, 'completion_tokens': final int got},
+      }) {
+        tokensSent += sent;
+        tokensReceived += got;
+      }
+      final choice = switch (answer) {
+        {'choices': final List<Object?> list} when list.isNotEmpty => list.first,
+        _ => null,
+      };
+      final message = choice is Map<String, Object?> ? choice['message'] : null;
+      final content = message is Map<String, Object?> ? message['content'] : null;
+      final text = switch (content) {
+        final String s => s.trim(),
+        final List<Object?> parts => [
+          for (final p in parts)
+            if (p case {'text': final String s}) s,
+        ].join().trim(),
+        _ => '',
+      };
+      if (text.isNotEmpty) return text;
+      throw _none(answer);
     } finally {
       if (ownClient) httpClient.close();
     }

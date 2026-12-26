@@ -326,6 +326,13 @@ const germanMessages = {
   'Not a CrispFolio pack': 'Das ist kein Text von CrispFolio',
   'Truncated pack': 'Der Text ist unvollständig',
   'No text found in this file': 'In dieser Datei wurde kein Text gefunden',
+  'block.lines must be a list of strings': 'block.lines muss eine Liste von Zeichenketten sein',
+  'page payload must be a JSON object': 'Seitendaten müssen ein JSON-Objekt sein',
+  'page.blocks must be a list': 'page.blocks muss eine Liste sein',
+  'each block must be an object': 'jeder Block muss ein Objekt sein',
+  'empty model response': 'leere Antwort des Modells',
+  'no valid JSON object found in model response':
+      'in der Modellantwort wurde kein gültiges JSON-Objekt gefunden',
   '{0} is not UTF-8. Save or export it as UTF-8.':
       '{0} ist nicht UTF-8. Speichern oder exportieren Sie die Datei als UTF-8.',
   '{0} is an archive of a kind we do not know': '{0} ist ein Archiv unbekannter Art',
