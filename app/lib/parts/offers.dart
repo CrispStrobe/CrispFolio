@@ -419,8 +419,10 @@ class _AidTile extends StatelessWidget {
   /// Chooses another program for the same; it names the one chosen.
   final Widget? choice;
 
-  /// Whether a model came after the points were added.
-  bool _modelCouldHelp(Shelf shelf) {
+  /// Whether a model or a further text came after the points were added.
+  bool _couldBeBetter(Shelf shelf) {
+    final more = moreMarksFor(pack.info)?.info();
+    if (more != null && shelf.has(more.id) && isMarkedBefore(pack.info, more)) return true;
     final model = markModelFor(shelf, pack.info.language);
     return model != null &&
         isMarkedWithout(pack.info, model, helper: helperOf(shelf, model, pack.info.language));
@@ -515,7 +517,12 @@ class _AidTile extends StatelessWidget {
         ),
       ),
       AidKind.points when model != null => (name, null, null),
-      AidKind.points when hasAddedMarks(pack.info) && !_modelCouldHelp(shelf) => (
+      AidKind.points when aid.more => (
+        tr('Learn the points from this text, too: {0}', [trTitle(aid.title)]),
+        null,
+        null,
+      ),
+      AidKind.points when hasAddedMarks(pack.info) && !_couldBeBetter(shelf) => (
         tr('Points and accents were added to this text by a program'),
         null,
         null,
@@ -566,7 +573,9 @@ class _AidTile extends StatelessWidget {
       ),
       _ => (name, null, null),
     };
-    final done = action == null && (here || act == null && _isAddition);
+    // Models and further texts for the points add nothing by themselves.
+    final helps = aid.kind == AidKind.points && (model != null || aid.more);
+    final done = action == null && (here || act == null && _isAddition && !helps);
     final marked = aid.kind == AidKind.names && pack.layerNames.contains(nameLayer);
     void get() => entry != null
         ? getEntry(shelf, entry)

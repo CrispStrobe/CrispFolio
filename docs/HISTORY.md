@@ -357,6 +357,12 @@ Completed plan items and lanes, newest first.
   trained on the Bible, the Mishnah, Rashi and the Jerusalem Talmud. Beside the rules it reads the words
   that it is sure of. Two tractates of the Jerusalem Talmud (60,504 words) gain 75.8 → 79.3 % of the words,
   Rashi 82.9 → 84.0 %, six tractates of the Mishnah 86.4 → 86.9 %. A text that was marked by the rules alone can be marked again.
+- **FD-25, texts of another tradition**: a model that is sure enough overrules texts that are sure only
+  because they spell like the Mishnah of Kaufmann. The two tractates gain 79.3 → 80.3 %, Rashi on Leviticus 82.9 → 83.8 %.
+- **FD-23, prose to learn from**: the app offers Sefer HaChinukh beside the Mishnah for later Hebrew, and
+  points a text again that was pointed before it came. Rashi on Leviticus gains 83.4 → 85.4 %.
+- **Models for points can be downloaded again** from the list of what helps with reading. It showed those that
+  were missing as installed.
 - **FD-24, fewer grey words**: a word on which texts, rules and model agree is no longer called doubtful.
   In Rashi on Leviticus 57.6 instead of 41.7 % of the words are sure, and still 95.5 % of these right.
 - **FD-20, Rashi on the Pentateuch** (`folio get rashi`, 2.8 MB, public domain): a commentary with a

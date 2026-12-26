@@ -77,13 +77,33 @@ void main() {
     // The model for modern Hebrew makes the Bible worse.
     const older = ['marks-older-hebrew-rules', 'marks-older-hebrew'];
     expect(ids(_info('hbo'), AidKind.points), ['wlc', ...older]);
+    const prose = 'sefaria-vocalized.sefer-hachinukh';
     // The Bible is not what the model for rabbinic Hebrew is for.
     final rabbinic = [...older]..insert(1, 'marks-rabbinic-hebrew');
-    expect(ids(_info('he'), AidKind.points), ['mishnah', ...rabbinic, 'marks-hebrew']);
+    expect(ids(_info('he'), AidKind.points), ['mishnah', prose, ...rabbinic, 'marks-hebrew']);
     expect(ids(_info('arc'), AidKind.points), ['sefaria.yerushalmi.shabbat', ...rabbinic]);
     expect(ids(_info('grc'), AidKind.points), ['sblgnt', 'marks-greek']);
     expect(ids(_info('la'), AidKind.points), isEmpty);
     expect(servesLanguage('grc', 'la'), isFalse);
+  });
+
+  test('a further text for rabbinic Hebrew is that of the collection', () async {
+    final entry = moreMarksFor(_info('he'))!, source = entry.info();
+    expect(entry.ticket, (await findEntry('sefaria-vocalized.sefer-hachinukh'))!.ticket);
+    expect(source.licence.id, 'CC0-1.0');
+    expect(entry.closedToBrowsers, isFalse);
+    for (final other in ['hbo', 'arc', 'ar', 'grc', 'la']) {
+      expect(moreMarksFor(_info(other)), isNull);
+    }
+    expect(moreMarksFor(source), isNull);
+    PackInfo marked(String by) => PackInfo.fromJson({
+      ..._info('he').toJson(),
+      'notes': ['A program added the vowel points or accents: learnt from $by. Expect errors.'],
+    });
+    expect(isMarkedBefore(_info('he'), source), isFalse, reason: 'it has no marks');
+    expect(isMarkedBefore(marked('Mishnah'), source), isTrue);
+    expect(isMarkedBefore(marked('Mishnah; ${source.title}, an edition'), source), isFalse);
+    expect(isMarkedBefore(marked('Mishnah and 3 more'), source), isFalse, reason: 'who knows');
   });
 
   test('the text offered for Aramaic is that of the collection', () async {
