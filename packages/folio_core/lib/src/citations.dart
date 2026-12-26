@@ -403,7 +403,7 @@ final _migneRe = RegExp(
   r'(?<![\p{L}\p{M}\d])M?P\.?\s?([GL])\.?\s*,?\s*(?:(?:tom|vol|[Bb]d|t)\.\s*)?'
   r'(\d{1,3}|[IVXLC]{1,9})(?:\s?[./]\s?[1-3](?=\s*[,:]|\s+col)|[¹²³])?'
   r'(?:\s*[,.:]\s*(?:(?:col{1,2}|cc?|Sp)\.\s*)?|\s+col{1,2}\.\s*)'
-  r'(\d{1,4})(?!\d)(?:\s?[A-D](?!\p{L}))?(?:\s?[-–]\s?(?:(\d{1,4})(?!\d)(?:\s?[A-D](?!\p{L}))?|[A-D](?!\p{L}))|\s?(?:sqq?|ff?|ss?)(?!\p{L})\.?)?(?![\p{L}\d])',
+  r'(\d{1,4})(?!\d)(?:\s?(?<letter>[A-D])(?!\p{L}))?(?:\s?[-–]\s?(?:(\d{1,4})(?!\d)(?:\s?[A-D](?!\p{L}))?|[A-D](?!\p{L}))|\s?(?:sqq?|ff?|ss?)(?!\p{L})\.?)?(?![\p{L}\d])',
   unicode: true,
 );
 
@@ -604,7 +604,8 @@ List<InlineCitation> findCitations(String text) {
   for (final m in _migneRe.allMatches(text)) {
     final volume = _parseNumber(m[2]!);
     if (volume == null || volume > (m[1] == 'G' ? 161 : 221)) continue;
-    final column = int.parse(m[3]!), last = int.tryParse(m[4] ?? '') ?? 0;
+    final column = int.parse(m[3]!), last = int.tryParse(m[5] ?? '') ?? 0;
+    final letter = m.namedGroup('letter') ?? '';
     // The works of Augustine have marks with the volume, as they can go over two.
     final greek = m[1] == 'G';
     found.add(
@@ -613,7 +614,7 @@ List<InlineCitation> findCitations(String text) {
         end: m.end,
         display: m[0]!,
         kind: CitationKind.classical,
-        targetRef: greek ? '$column' : '$volume.$column',
+        targetRef: greek ? '$column$letter' : '$volume.$column$letter',
         targetEndRef: greek && last > column ? '$last' : null,
         authorHint: 'migne',
         workHint: 'p${m[1]!.toLowerCase()}$volume',
@@ -933,7 +934,7 @@ class CitationMatcher {
         // Many works share a volume; only one or two have the column.
         final at = _inMigne.firstMatch(target.edition!)!, end = citation.targetEndRef;
         if (at[4] != null) {
-          final column = int.parse(ref.split('.').last);
+          final column = int.parse(RegExp(r'\d+(?=[A-D]?$)').stringMatch(ref)!);
           if (column < int.parse(at[4]!) || column > int.parse(at[5]!)) return const [];
         }
         // In the scan of a volume the columns are marks with the volume before them.

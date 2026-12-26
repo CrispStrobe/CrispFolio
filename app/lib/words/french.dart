@@ -626,6 +626,7 @@ const french = {
   'No citations found between this text and the other texts in your library.':
       'Aucune référence trouvée entre ce texte et les autres textes de votre bibliothèque.',
   'Edition text': 'Texte édité',
+  'Columns and leaves': 'Colonnes et feuillets',
   'Diplomatic text: {0}': 'Texte diplomatique : {0}',
   'Edition text: {0}': 'Texte édité : {0}',
   'Diplomatic → Edition': 'Diplomatique → Édition',

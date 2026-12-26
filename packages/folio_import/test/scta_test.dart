@@ -52,6 +52,29 @@ void main() {
     expect(p.passageText(0), 'Utrum distingueretur ergo de Deo ut subiecto.');
   });
 
+  test('leaves, sides and columns of SCTA can be cited', () {
+    final r = importScta(
+      '''
+<TEI><teiHeader><witness xml:id="S">Speyer,
+ 1487</witness><witness xml:id="V">Vat.</witness><witness xml:id="X">Not cited</witness></teiHeader>
+<text><body><pb ed="#S" n="12-r"/><cb ed="#S" n="a"/><p xml:id="p1">Verbum est <pb ed="#V" n="3v"/>
+bonum. <cb ed="#S" n="b"/>Et alia ver<pb ed="#S" n="12-v" break="no"/>
+ba <cb ed="#V" n="b"/> sunt.</p><pb ed="#S" n="plate"/><cb ed="#S" n="a"/><p xml:id="p2">Finis.</p></body></text></TEI>''',
+      info(),
+    );
+    final p = Pack.open(r.pack.build());
+    expect(p.passageText(0), 'Verbum est bonum. Et alia verba sunt.');
+    expect(
+      [
+        for (final a in p.annotations)
+          '${a.data['witness']} ${a.data['n']} ${p.layer('text')!.value(a.start)}',
+      ],
+      ['S 12ra Verbum', 'V 3v bonum', 'S 12rb Et', 'S 12v verba', 'V 3vb sunt'],
+    );
+    expect(p.info.notes, ['Pages and leaves are those of Speyer, 1487 (S), Vat. (V).']);
+    expect([for (final i in p.resolve('fol. 12v')) p.refs[i]], ['p1', 'p2']);
+  });
+
   test('the SCTA collection fetches the reading XML and cites paragraph ids', () async {
     final collection = collections.firstWhere((c) => c.id == 'scta');
     final work = Work('scta.test\tla\t1\t\tTest\t\tAgCMfu');

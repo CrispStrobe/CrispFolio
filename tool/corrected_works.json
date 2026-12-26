@@ -270,7 +270,24 @@
    "scan": "McGillLibrary-rbsc_heac_accvrata-recognito_folioBX890N4851514_v1-3-21741",
    "from": "authors/nicholas-of-cusa/works/opera/badius-1514/la-ocr.txt",
    "abbreviations": true,
-   "bytes": 6693033
+   "bytes": 6693033,
+   "leaves": {
+    "from": "https://archive.org/download/McGillLibrary-rbsc_heac_accvrata-recognito_folioBX890N4851514_v1-3-21741/rbsc_heac_accvrata-recognito_folioBX890N4851514_v1-3_djvu.xml",
+    "runs": [
+     {
+      "first": 16,
+      "last": 457,
+      "volume": "1",
+      "leaf": 1
+     },
+     {
+      "first": 462,
+      "last": 613,
+      "volume": "3",
+      "leaf": 1
+     }
+    ]
+   }
   },
   "migne-latina.1": {
    "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1844_1",
