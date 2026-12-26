@@ -344,17 +344,24 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
       info,
     );
 
-// Content-addressed edition paths are verified at publication. The source
-// dataset preserves the original TEI and each readable volume separately.
-Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async =>
-    importTei(
-      await fetch(Uri.https(
-        'huggingface.co',
-        '/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
-      )),
-      info,
-      paragraphs: true,
-    );
+// Edition payloads are hash-verified at publication. The source dataset
+// preserves the original TEI and each readable volume separately.
+Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
+  var document = 0;
+  return importTei(
+    await fetch(
+      Uri.https('huggingface.co', '/datasets/cstr/crispfolio-sources/resolve/main/${work.place}'),
+    ),
+    info,
+    paragraphs: true,
+    // Charter corpora may omit numbering on sibling TEI texts. Use unique
+    // document-order references without altering the mirrored source.
+    prepare: (text) {
+      document++;
+      if (text.getAttribute('n') == null) text.setAttribute('n', '$document');
+    },
+  );
+}
 
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.

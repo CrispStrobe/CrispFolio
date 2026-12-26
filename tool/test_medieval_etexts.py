@@ -37,6 +37,24 @@ class MirrorTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 edition('salamanca','W0001',raw)
 
+    def test_mgh_corpus(self):
+        raw = b'''<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">
+          <teiHeader><fileDesc><publicationStmt><idno type="BSB">bsb00000001</idno>
+          <idno type="MGH">DD test</idno><availability><licence target="http://creativecommons.org/licenses/by/4.0/"/></availability>
+          </publicationStmt><sourceDesc><bibl><titleStmt><title>Charters</title></titleStmt></bibl></sourceDesc></fileDesc></teiHeader>
+          <TEI><text><body><p>Prima.</p></body></text></TEI>
+          <TEI><text><body><p>Secunda.</p></body></text></TEI></teiCorpus>'''
+        meta,root,parts=edition('openmgh','bsb00000001',raw)
+        meta.update(author='Various authors',author_id='various-authors',language='mul')
+        files=variants(meta,root,parts,raw)
+        self.assertEqual(len(files),1)
+        self.assertEqual(files[0][1],raw)
+        with self.assertRaises(ValueError):
+            edition('openmgh','bsb00000001',raw.replace(
+                b'<TEI><text>', b'<TEI><teiHeader><licence target="https://creativecommons.org/licenses/by-nc/4.0"/></teiHeader><text>',1))
+        with self.assertRaises(ValueError):
+            edition('openmgh','bsb00000002',raw)
+
     def test_pin(self):
         with self.assertRaises(ValueError):
             verify(self.meta,self.raw.replace(b'Prima pars.',b'Altera pars.'))

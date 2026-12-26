@@ -473,9 +473,11 @@ void main() {
       Uri? fetched;
       final built = await entry.build((uri, {range}) async {
         fetched = uri;
-        return utf8.encode('<TEI><text><body><div n="1">'
-            '<ab><pb n="4"/>De fide et spe.</ab>'
-            '</div></body></text></TEI>');
+        return utf8.encode(
+          '<TEI><text><body><div n="1">'
+          '<ab><pb n="4"/>De fide et spe.</ab>'
+          '</div></body></text></TEI>',
+        );
       });
       expect(fetched?.host, 'huggingface.co');
       expect(fetched?.path, endsWith(w.place));

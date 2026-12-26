@@ -11,14 +11,17 @@ modern restricted apparatus or third-party PDF files are copied.
 
 * **openMGH**: [official rights and access](https://www.mgh.de/en/digital-mgh/openmgh),
   [available volumes](https://www.mgh.de/mgh-digital/openmgh/verfuegbare-baende).
-  153 edition-download leads inventoried; 39 original TEI volumes selected
-  and individually inspected. All 39 explicitly licence the TEI CC BY 4.0.
+  All 153 advertised edition downloads individually inspected. 150 passed
+  the licence and identity checks, including ten charter corpora. Three
+  corpus headers lack matching bibliographic identifiers and remain blocked.
+  Each admitted edition explicitly licences its TEI annotations CC BY 4.0.
   They include all three *Libelli de lite*, the available *Quellen zur
   Geistesgeschichte* and *Staatsschriften* volumes, and selected patristic
   and historical editions (Salvian, Avitus, Cassiodorus, Aldhelm, Otto of
-  Freising and others). These are **volumes**, not 39 distinct primary works.
+  Freising and others). These are **volumes**, not 150 distinct primary works.
   Some collections contain other languages; German and known mixed-language
-  volumes are labelled accordingly. Refine individual work and language
+  volumes are labelled accordingly. Charter corpora use document-order
+  reader references where source numbering is absent. Refine individual work and language
   boundaries in a subsequent pass.
 * **School of Salamanca**: [works and authoritative TEI archive](https://www.salamanca.school/works.html).
   64 TEI documents in the actual download; 63 passed explicit CC BY 4.0,
@@ -48,7 +51,7 @@ change requires review and re-pinning.
 ## SIEPM and AHDLMA: high-value discovery, not blanket reuse
 
 [SIEPM Virtual Library](https://siepm-digitalresources.bc.edu/books/) is
-mostly historical PDF/facsimile editions. A historical edition being PD
+mostly historical PDF/facsimile editions. The [SIEPM electronic editions directory](https://siepm-digitalresources.bc.edu/web-resources/editions/) offers additional leads, but each transcription requires its own permission check. A historical edition being PD
 does not establish the terms of a specific PDF or third-party transcription.
 Prioritise locating a high-quality electronic edition rather than importing
 PDF OCR as a scholarly e-text. Initial edition targets (bibliographic facts,
@@ -74,7 +77,7 @@ with sufficient edition-level evidence yet for these SIEPM/AHDLMA targets.
 
 | Task | Next action |
 |---|---|
-| MED-17 | Finish and verify openMGH publication; review remaining 114 download leads, identify individual works and languages. |
+| MED-17 | Finish and verify openMGH publication; resolve three incomplete edition identifiers; refine individual work and language metadata. |
 | MED-18 | Complete Salamanca publication, validate app reading of real large volumes and resolve W0004. |
 | MED-19 | SIEPM edition crosswalk; secure HQ e-texts or rights-cleared witnesses; no raw OCR in HQ collection. |
 | MED-20 | AHDLMA per-article rights ledger, primary-text extraction where authorised, contributor/edition checks. |

@@ -3402,6 +3402,3114 @@
           "sha256": "1e3263eae10baf9a16b2bb080a30b536c31d8fa348dfc23bf7cdce14efa85dcb"
         }
       ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000786",
+      "title": "Eugippii Vita sancti Severini",
+      "author": "Eugippius",
+      "language": "la",
+      "edition": "MGH Auct. ant. 1,2",
+      "year": "1877",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000786.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 178412,
+      "original_sha256": "4f0c64ef154134c5e90d3b631114ba39cf153edeb3421d4febbf668a6e532472",
+      "author_id": "eugippius",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/eugippius/works/openmgh-bsb00000786/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 178412,
+          "sha256": "4f0c64ef154134c5e90d3b631114ba39cf153edeb3421d4febbf668a6e532472"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000788",
+      "title": "Victoris Vitensis Historia persecutionis Africanae provinciae sub Geiserico et Hunirico regibus Wandalorum",
+      "author": "Victor of Vita",
+      "language": "la",
+      "edition": "MGH Auct. ant. 3,1",
+      "year": "1879",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000788.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 336983,
+      "original_sha256": "76c6e4a10e882fb1837c61008261c3e80fa4d572aaca9c680290a8e4cd9696a7",
+      "author_id": "victor-of-vita",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/victor-of-vita/works/openmgh-bsb00000788/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 336983,
+          "sha256": "76c6e4a10e882fb1837c61008261c3e80fa4d572aaca9c680290a8e4cd9696a7"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000789",
+      "title": "Corippi Africani grammatici Libri qui supersunt",
+      "author": "Corippus",
+      "language": "la",
+      "edition": "MGH Auct. ant. 3,2",
+      "year": "1879",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000789.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 584894,
+      "original_sha256": "025f4910d37cc39c271b5a79857943483297f5dac395a143bde3f3943d3c55a8",
+      "author_id": "corippus",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/corippus/works/openmgh-bsb00000789/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 584894,
+          "sha256": "025f4910d37cc39c271b5a79857943483297f5dac395a143bde3f3943d3c55a8"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000790",
+      "title": "Venanti Honori Clementiani Fortunati presbyteri Italici Opera poetica",
+      "author": "Venantius Fortunatus",
+      "language": "la",
+      "edition": "MGH Auct. ant. 4,1",
+      "year": "1881",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000790.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1116026,
+      "original_sha256": "67a1d46d8edf5159df82b08754e9eb4761a193287ed152dae69eb3faa232969f",
+      "author_id": "venantius-fortunatus",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/venantius-fortunatus/works/openmgh-bsb00000790/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1116026,
+          "sha256": "67a1d46d8edf5159df82b08754e9eb4761a193287ed152dae69eb3faa232969f"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000792",
+      "title": "Iordanis Romana et Getica",
+      "author": "Jordanes",
+      "language": "la",
+      "edition": "MGH Auct. ant. 5,1",
+      "year": "1882",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000792.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 541488,
+      "original_sha256": "0e4089c4ee0bc5aeafce681b02ad9db21fd4dffb56abe29ae3ebfe95f3b49b54",
+      "author_id": "jordanes",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/jordanes/works/openmgh-bsb00000792/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 541488,
+          "sha256": "0e4089c4ee0bc5aeafce681b02ad9db21fd4dffb56abe29ae3ebfe95f3b49b54"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000793",
+      "title": "D. Magni Ausonii Opuscula",
+      "author": "Ausonius",
+      "language": "la",
+      "edition": "MGH Auct. ant. 5,2",
+      "year": "1883",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000793.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 709827,
+      "original_sha256": "ba715a4503beebba9292e85e7eefbaa2e4238d1a9c68cadf49b51069ea6521e0",
+      "author_id": "ausonius",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/ausonius/works/openmgh-bsb00000793/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 709827,
+          "sha256": "ba715a4503beebba9292e85e7eefbaa2e4238d1a9c68cadf49b51069ea6521e0"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000794",
+      "title": "Q. Aurelii Symmachi quae supersunt",
+      "author": "Symmachus",
+      "language": "la",
+      "edition": "MGH Auct. ant. 6,1",
+      "year": "1883",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000794.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1496112,
+      "original_sha256": "20f5b8b40569875555ca8f7264e1868e1d89004199e25d7e775836babab352f0",
+      "author_id": "symmachus",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/symmachus/works/openmgh-bsb00000794/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1496112,
+          "sha256": "20f5b8b40569875555ca8f7264e1868e1d89004199e25d7e775836babab352f0"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000797",
+      "title": "Gai Solii Apollinaris Sidonii Epistulae et carmina [Anhang: Fausti aliorumque epistulae ad Ruricium aliosque Ruricii epistulae]",
+      "author": "Sidonius Apollinaris",
+      "language": "la",
+      "edition": "MGH Auct. ant. 8",
+      "year": "1887",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000797.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1380891,
+      "original_sha256": "c564d4bb19b922def70a7fe2b4e0591f6bd73552e317ae960c062e8010409b10",
+      "author_id": "sidonius-apollinaris",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/sidonius-apollinaris/works/openmgh-bsb00000797/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1380891,
+          "sha256": "c564d4bb19b922def70a7fe2b4e0591f6bd73552e317ae960c062e8010409b10"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000799",
+      "title": "Claudii Claudiani Carmina",
+      "author": "Claudian",
+      "language": "la",
+      "edition": "MGH Auct. ant. 10",
+      "year": "1892",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000799.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 925547,
+      "original_sha256": "1aa9dd3399e051f8953f6b4c8e9ec07620135bcc0c46eebf29e0e42f14ce946a",
+      "author_id": "claudian",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/claudian/works/openmgh-bsb00000799/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 925547,
+          "sha256": "1aa9dd3399e051f8953f6b4c8e9ec07620135bcc0c46eebf29e0e42f14ce946a"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000826",
+      "title": "Fl. Merobaudis reliquiae. Blossii Aemilii Dracontii Carmina. Eugenii Toletani episcopi Carmina et epistulae",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH Auct. ant. 14",
+      "year": "1905",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000826.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 827665,
+      "original_sha256": "daf25401389086eb34e3614776fd4838ef881a4c28921e1faf40488b38bf7ac1",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000826/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 827665,
+          "sha256": "daf25401389086eb34e3614776fd4838ef881a4c28921e1faf40488b38bf7ac1"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000747",
+      "title": "Gregorii Turonensis Opera. Teil 1: Libri historiarum X",
+      "author": "Gregory of Tours",
+      "language": "la",
+      "edition": "MGH SS rer. Merov. 1,1",
+      "year": "1951",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000747.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1689369,
+      "original_sha256": "75036def8d9e57260daf2bbc7b1d51b73e2f5d20d3a580db402eb39a090086f0",
+      "author_id": "gregory-of-tours",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/gregory-of-tours/works/openmgh-bsb00000747/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1689369,
+          "sha256": "75036def8d9e57260daf2bbc7b1d51b73e2f5d20d3a580db402eb39a090086f0"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00050862",
+      "title": "Gregorii Turonensis Opera. Teil 2: Miracula et opera minora",
+      "author": "Gregory of Tours",
+      "language": "la",
+      "edition": "MGH SS rer. Merov. 1,2",
+      "year": "1969",
+      "source_url": "https://data.mgh.de/openmgh/bsb00050862.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1705294,
+      "original_sha256": "a90f8488f180daa0f02732a3b767e4092c05bbbcdd317bb302225d148d32143f",
+      "author_id": "gregory-of-tours",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/gregory-of-tours/works/openmgh-bsb00050862/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1705294,
+          "sha256": "a90f8488f180daa0f02732a3b767e4092c05bbbcdd317bb302225d148d32143f"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000749",
+      "title": "Fredegarii et aliorum Chronica. Vitae sanctorum",
+      "author": "Fredegar and others",
+      "language": "la",
+      "edition": "MGH SS rer. Merov. 2",
+      "year": "1888",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000749.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1947255,
+      "original_sha256": "bb670a65c5c5571ed80ab30d1390b5b9f5814c5bb30fa26be22cce32cb179b54",
+      "author_id": "fredegar-and-others",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/fredegar-and-others/works/openmgh-bsb00000749/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1947255,
+          "sha256": "bb670a65c5c5571ed80ab30d1390b5b9f5814c5bb30fa26be22cce32cb179b54"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000750",
+      "title": "Passiones vitaeque sanctorum aevi Merovingici et antiquiorum aliquot (I)",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Merov. 3",
+      "year": "1896",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000750.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 2318037,
+      "original_sha256": "a88f93a090b6fd452a05b3cbc39a50f7bd7059cd94547f3cd712a4937243f0fc",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000750/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 2318037,
+          "sha256": "a88f93a090b6fd452a05b3cbc39a50f7bd7059cd94547f3cd712a4937243f0fc"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000751",
+      "title": "Passiones vitaeque sanctorum aevi Merovingici (II)",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Merov. 4",
+      "year": "1902",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000751.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 2421328,
+      "original_sha256": "a33fd966810db4657f4e03ceb94431615e8d24c2a3bbd183d9a9dc287cd88d8b",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000751/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 2421328,
+          "sha256": "a33fd966810db4657f4e03ceb94431615e8d24c2a3bbd183d9a9dc287cd88d8b"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000752",
+      "title": "Passiones vitaeque sanctorum aevi Merovingici (III)",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Merov. 5",
+      "year": "1910",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000752.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1910769,
+      "original_sha256": "620b80ade431a814ebf41296cdf88476d9a39741cdba1925c0cd75fb9772c98a",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000752/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1910769,
+          "sha256": "620b80ade431a814ebf41296cdf88476d9a39741cdba1925c0cd75fb9772c98a"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000753",
+      "title": "Passiones vitaeque sanctorum aevi Merovingici (IV)",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Merov. 6",
+      "year": "1913",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000753.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1395469,
+      "original_sha256": "550c090dad42988c5a8c95adc3328a3b5ef93dcfeaa8f91354fe6a03995f9b27",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000753/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1395469,
+          "sha256": "550c090dad42988c5a8c95adc3328a3b5ef93dcfeaa8f91354fe6a03995f9b27"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000754",
+      "title": "Passiones vitaeque sanctorum aevi Merovingici (V)",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Merov. 7",
+      "year": "1920",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000754.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 883489,
+      "original_sha256": "3349fbef5e7e957e964433d097e94a4a35d84addcbd6a314a88819e6a53039ff",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000754/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 883489,
+          "sha256": "3349fbef5e7e957e964433d097e94a4a35d84addcbd6a314a88819e6a53039ff"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000858",
+      "title": "Scriptores rerum Langobardicarum et Italicarum saec. VI-IX",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Lang. 1",
+      "year": "1878",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000858.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 2635531,
+      "original_sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000858/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 2635531,
+          "sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000682",
+      "title": "Die Chronik Heinrichs Taube von Selbach",
+      "author": "Heinrich Taube von Selbach",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. N. S. 1",
+      "year": "1922",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000682.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 320515,
+      "original_sha256": "0eac17d710fc0d262c07c8733ba00e8fe1532c81b4896d75d0bf276140b3007e",
+      "author_id": "heinrich-taube-von-selbach",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/heinrich-taube-von-selbach/works/openmgh-bsb00000682/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 320515,
+          "sha256": "0eac17d710fc0d262c07c8733ba00e8fe1532c81b4896d75d0bf276140b3007e"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000683",
+      "title": "Die Chronik der Böhmen des Cosmas von Prag",
+      "author": "Cosmas of Prague",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. N. S. 2",
+      "year": "1923",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000683.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 858820,
+      "original_sha256": "62ea9200964f4958d3d33666992b558c61258cb58c9a78212e86223c24eabc21",
+      "author_id": "cosmas-of-prague",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/cosmas-of-prague/works/openmgh-bsb00000683/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 858820,
+          "sha256": "62ea9200964f4958d3d33666992b558c61258cb58c9a78212e86223c24eabc21"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000684",
+      "title": "Die Chronik Johanns von Winterthur",
+      "author": "John of Winterthur",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. N. S. 3",
+      "year": "1924",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000684.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1270437,
+      "original_sha256": "75542b0a7a32c9f02355258f09edc14747a69b3f85bfd55e7208c456791f7f33",
+      "author_id": "john-of-winterthur",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/john-of-winterthur/works/openmgh-bsb00000684/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1270437,
+          "sha256": "75542b0a7a32c9f02355258f09edc14747a69b3f85bfd55e7208c456791f7f33"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000944",
+      "title": "Die Chronik des Mathias von Neuenburg",
+      "author": "Matthias of Neuenburg",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. N. S. 4",
+      "year": "1924-1940",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000944.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1422549,
+      "original_sha256": "9a81771dd99bdc7d56b883a296269515b46155e77171fea452a0b24bce8415e9",
+      "author_id": "matthias-of-neuenburg",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/matthias-of-neuenburg/works/openmgh-bsb00000944/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1422549,
+          "sha256": "9a81771dd99bdc7d56b883a296269515b46155e77171fea452a0b24bce8415e9"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000686",
+      "title": "Die Chronik der Grafen von der Mark von Levold von Northof",
+      "author": "Levold of Northof",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. N. S. 6",
+      "year": "1929",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000686.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 362123,
+      "original_sha256": "028f769c344b214e85da61d2d1c7738fc540b3886f28fb04d866114bbbf817d1",
+      "author_id": "levold-of-northof",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/levold-of-northof/works/openmgh-bsb00000686/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 362123,
+          "sha256": "028f769c344b214e85da61d2d1c7738fc540b3886f28fb04d866114bbbf817d1"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000687",
+      "title": "Das Geschichtswerk des Otto Morena und seiner Fortsetzer über die Taten Friedrichs I. in der Lombardei",
+      "author": "Otto Morena and continuators",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. N. S. 7",
+      "year": "1930",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000687.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 992799,
+      "original_sha256": "7ed79581bbd154bd04c3392d215641176edddc8ead2f30ca9c5e8e4b01ec5863",
+      "author_id": "otto-morena-and-continuators",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/otto-morena-and-continuators/works/openmgh-bsb00000687/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 992799,
+          "sha256": "7ed79581bbd154bd04c3392d215641176edddc8ead2f30ca9c5e8e4b01ec5863"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000689",
+      "title": "Die Chronik des Bischofs Thietmar von Merseburg und ihre Korveier Überarbeitung",
+      "author": "Thietmar of Merseburg",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. N. S. 9",
+      "year": "1935",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000689.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 2282191,
+      "original_sha256": "b6982a5df70e6bc10bf0bb0be1f9c8355ce521251b160a53733bc92bfcf91731",
+      "author_id": "thietmar-of-merseburg",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/thietmar-of-merseburg/works/openmgh-bsb00000689/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 2282191,
+          "sha256": "b6982a5df70e6bc10bf0bb0be1f9c8355ce521251b160a53733bc92bfcf91731"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000690",
+      "title": "Ruotgers Lebensbeschreibung des Erzbischofs Bruno von Köln",
+      "author": "Ruotger",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. N. S. 10",
+      "year": "1951",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000690.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 210480,
+      "original_sha256": "46fa882d4f09d5ef11b952bc5c2f94d7b97df6859d89210e990bc5a9fed30ce4",
+      "author_id": "ruotger",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/ruotger/works/openmgh-bsb00000690/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 210480,
+          "sha256": "46fa882d4f09d5ef11b952bc5c2f94d7b97df6859d89210e990bc5a9fed30ce4"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000691",
+      "title": "Jakob Unrest, Österreichische Chronik",
+      "author": "Jakob Unrest",
+      "language": "de",
+      "edition": "MGH SS rer. Germ. N. S. 11",
+      "year": "1957",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000691.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1039557,
+      "original_sha256": "399a406a8f9f3b6acda09744abc896719efa03010fe50af1f90c48135005c546",
+      "author_id": "jakob-unrest",
+      "variants": [
+        {
+          "variant": "de-tei",
+          "path": "authors/jakob-unrest/works/openmgh-bsb00000691/openmgh/de-tei.xml",
+          "language": "de",
+          "readable": true,
+          "volume": "",
+          "bytes": 1039557,
+          "sha256": "399a406a8f9f3b6acda09744abc896719efa03010fe50af1f90c48135005c546"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000692",
+      "title": "Notker der Stammler, Taten Kaiser Karls des Großen",
+      "author": "Notker the Stammerer",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. N. S. 12",
+      "year": "1959",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000692.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 273880,
+      "original_sha256": "87eb9b28b3bab089c26639bde192765052585b615eb42a40158415b4338b7212",
+      "author_id": "notker-the-stammerer",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/notker-the-stammerer/works/openmgh-bsb00000692/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 273880,
+          "sha256": "87eb9b28b3bab089c26639bde192765052585b615eb42a40158415b4338b7212"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000693",
+      "title": "Thomas Ebendorfer, Chronica Austriae",
+      "author": "Thomas Ebendorfer",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. N. S. 13",
+      "year": "1967",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000693.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 2051109,
+      "original_sha256": "ec0da6c61b9ed0c48055ca9aae6b54f98748f2f094768e33a3a8f7645470e9a9",
+      "author_id": "thomas-ebendorfer",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/thomas-ebendorfer/works/openmgh-bsb00000693/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 2051109,
+          "sha256": "ec0da6c61b9ed0c48055ca9aae6b54f98748f2f094768e33a3a8f7645470e9a9"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000695",
+      "title": "Die Kölner Weltchronik 1273/88-1376",
+      "author": "Various authors",
+      "language": "mul",
+      "edition": "MGH SS rer. Germ. N. S. 15",
+      "year": "1991",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000695.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 312715,
+      "original_sha256": "5517c8f62a443a06094780c2d46d77e2d14ecc5ba05801df07cb64170077d029",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000695/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 312715,
+          "sha256": "5517c8f62a443a06094780c2d46d77e2d14ecc5ba05801df07cb64170077d029"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000696",
+      "title": "Thomas Ebendorfer, Chronica pontificum Romanorum",
+      "author": "Thomas Ebendorfer",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. N. S. 16",
+      "year": "1994",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000696.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1995628,
+      "original_sha256": "5cfc965b2bb950b6a596f37430f222a94b3e9e5649fbc2dbd75978f5af8478e2",
+      "author_id": "thomas-ebendorfer",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/thomas-ebendorfer/works/openmgh-bsb00000696/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1995628,
+          "sha256": "5cfc965b2bb950b6a596f37430f222a94b3e9e5649fbc2dbd75978f5af8478e2"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000697",
+      "title": "Die Weltchronik des Mönchs Albert 1273/77-1454/56",
+      "author": "Albert the Monk",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. N. S. 17",
+      "year": "1994",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000697.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 874998,
+      "original_sha256": "a4e6aac822ed7dc23553736e51046052753b634376ddd0f730c26f66cd243ef7",
+      "author_id": "albert-the-monk",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/albert-the-monk/works/openmgh-bsb00000697/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 874998,
+          "sha256": "a4e6aac822ed7dc23553736e51046052753b634376ddd0f730c26f66cd243ef7"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000756",
+      "title": "Adam von Bremen, Hamburgische Kirchengeschichte",
+      "author": "Adam of Bremen",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 2",
+      "year": "1917",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000756.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 729764,
+      "original_sha256": "9df69d6e11b6bc60c5959273b045b7c79f4a253a747471fce32621a3ee282409",
+      "author_id": "adam-of-bremen",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/adam-of-bremen/works/openmgh-bsb00000756/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 729764,
+          "sha256": "9df69d6e11b6bc60c5959273b045b7c79f4a253a747471fce32621a3ee282409"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000757",
+      "title": "Alberti de Bezanis abbatis S. Laurentii Cremonensis Cronica pontificum et imperatorum",
+      "author": "Alberto of Bezanis",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 3",
+      "year": "1908",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000757.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 508614,
+      "original_sha256": "83489a581d34c606d818398e1916f7f68c0026718bd6453921f5332984c942b2",
+      "author_id": "alberto-of-bezanis",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/alberto-of-bezanis/works/openmgh-bsb00000757/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 508614,
+          "sha256": "83489a581d34c606d818398e1916f7f68c0026718bd6453921f5332984c942b2"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000880",
+      "title": "Annales Altahenses maiores",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 4",
+      "year": "1891",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000880.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 389281,
+      "original_sha256": "2a808d20befdc3e969d93e6f6a8ac38d79de0fb39c7477f1f3ffb98c6ddaf8b4",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000880/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 389281,
+          "sha256": "2a808d20befdc3e969d93e6f6a8ac38d79de0fb39c7477f1f3ffb98c6ddaf8b4"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000758",
+      "title": "Annales Bertiniani",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 5",
+      "year": "1883",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000758.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 790438,
+      "original_sha256": "64d1b38497ef35f6f63b89abdf1fc3a5349bd8a49ce56ca0410ba6a56ea134e9",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000758/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 790438,
+          "sha256": "64d1b38497ef35f6f63b89abdf1fc3a5349bd8a49ce56ca0410ba6a56ea134e9"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000759",
+      "title": "Annales regni Francorum inde a. 741 usque ad 829, qui dicuntur Annales Laurissenses maiores et Einhardi",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 6",
+      "year": "1895",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000759.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 584221,
+      "original_sha256": "6b3ecf70172627fd9ed7be73a5bbc75a6e1f263fea0b74a2f06ebf474afd9b5a",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000759/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 584221,
+          "sha256": "6b3ecf70172627fd9ed7be73a5bbc75a6e1f263fea0b74a2f06ebf474afd9b5a"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000760",
+      "title": "Annales Fuldenses sive Annales regni Francorum orientalis",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 7",
+      "year": "1891",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000760.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 589760,
+      "original_sha256": "e9856468d7c0aefb55d3db10cf8d9cc5f5f71fe724167bb81b744ae9f8890484",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000760/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 589760,
+          "sha256": "e9856468d7c0aefb55d3db10cf8d9cc5f5f71fe724167bb81b744ae9f8890484"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000761",
+      "title": "Annales Hildesheimenses",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 8",
+      "year": "1878",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000761.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 358149,
+      "original_sha256": "22d4951a0b0fc66fbebf4c32dbdee8d74191fd4291506b76f3cec84e4d6b3b63",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000761/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 358149,
+          "sha256": "22d4951a0b0fc66fbebf4c32dbdee8d74191fd4291506b76f3cec84e4d6b3b63"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000762",
+      "title": "Annales Marbacenses qui dicuntur [Anhang: Annales Alsatici breviores]",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 9",
+      "year": "1907",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000762.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 467624,
+      "original_sha256": "0ae4dbb6a39920093f5655994c84a452cfc0927a77726def31e3545eec4cfe7c",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000762/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 467624,
+          "sha256": "0ae4dbb6a39920093f5655994c84a452cfc0927a77726def31e3545eec4cfe7c"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000763",
+      "title": "Annales Mettenses priores",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 10",
+      "year": "1905",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000763.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 317493,
+      "original_sha256": "af8f7994ae92110ca76c76014966dbf4a571a921096fdbfb648ca30eadde2e5d",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000763/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 317493,
+          "sha256": "af8f7994ae92110ca76c76014966dbf4a571a921096fdbfb648ca30eadde2e5d"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000764",
+      "title": "Annales Xantenses et Annales Vedastini",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 12",
+      "year": "1909",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000764.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 263104,
+      "original_sha256": "ca9a0305af7f195898f1fe8a00599ad22cabfc8fe8074bedcb7b82813da8801c",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000764/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 263104,
+          "sha256": "ca9a0305af7f195898f1fe8a00599ad22cabfc8fe8074bedcb7b82813da8801c"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000765",
+      "title": "Arbeonis episcopi Frisingensis Vitae sanctorum Haimhrammi et Corbiniani",
+      "author": "Arbeo of Freising",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 13",
+      "year": "1920",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000765.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 583855,
+      "original_sha256": "7ff9dcaff57ea1d2e4b2390d761707a9b79f48c4f936841eb2c8cc73867143c9",
+      "author_id": "arbeo-of-freising",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/arbeo-of-freising/works/openmgh-bsb00000765/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 583855,
+          "sha256": "7ff9dcaff57ea1d2e4b2390d761707a9b79f48c4f936841eb2c8cc73867143c9"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000767",
+      "title": "Die Chronik des Propstes Burchard von Ursberg",
+      "author": "Burchard of Ursberg",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 16",
+      "year": "1916",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000767.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 505625,
+      "original_sha256": "2dd85846f19997d8f483f1e6413f928f615f6513a1473ba7510dbdd412a4be71",
+      "author_id": "burchard-of-ursberg",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/burchard-of-ursberg/works/openmgh-bsb00000767/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 505625,
+          "sha256": "2dd85846f19997d8f483f1e6413f928f615f6513a1473ba7510dbdd412a4be71"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000722",
+      "title": "Carmen de bello Saxonico [Anhang: Conquestio Heinrici IV. imperatoris]",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 17",
+      "year": "1889",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000722.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 81321,
+      "original_sha256": "56cf86e16bcf9c3983b7bf423b0888a3ee7c032936770d4f357b8d4693598dc2",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000722/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 81321,
+          "sha256": "56cf86e16bcf9c3983b7bf423b0888a3ee7c032936770d4f357b8d4693598dc2"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000768",
+      "title": "Chronica regia Coloniensis",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 18",
+      "year": "1880",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000768.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1804751,
+      "original_sha256": "3a797cb0ce39cf86ba0801f5e8f6a4a79309b36cc32eadfa81274380ea61328f",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000768/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1804751,
+          "sha256": "3a797cb0ce39cf86ba0801f5e8f6a4a79309b36cc32eadfa81274380ea61328f"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000723",
+      "title": "Bayerische Chroniken des 14. Jahrhunderts",
+      "author": "Various authors",
+      "language": "mul",
+      "edition": "MGH SS rer. Germ. 19",
+      "year": "1918",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000723.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 471702,
+      "original_sha256": "51e9e524ed495d80dae0d5f0744ad99fe00a8af5618d30a1fd5920f6c197f6fd",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000723/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 471702,
+          "sha256": "51e9e524ed495d80dae0d5f0744ad99fe00a8af5618d30a1fd5920f6c197f6fd"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000724",
+      "title": "Chronicon Moguntinum",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 20",
+      "year": "1885",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000724.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 361146,
+      "original_sha256": "8a310ccc3b5f1dee5c99af609e6eae24786996ba5a94352715ed17a64c1e057b",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000724/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 361146,
+          "sha256": "8a310ccc3b5f1dee5c99af609e6eae24786996ba5a94352715ed17a64c1e057b"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000726",
+      "title": "Iohannis Codagnelli Annales Placentini",
+      "author": "Johannes Codagnellus",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 23",
+      "year": "1901",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000726.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 455594,
+      "original_sha256": "fe46118820649c8b2d8a8447c910a604f21e842c38e6b1aea41838398d037cca",
+      "author_id": "johannes-codagnellus",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/johannes-codagnellus/works/openmgh-bsb00000726/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 455594,
+          "sha256": "fe46118820649c8b2d8a8447c910a604f21e842c38e6b1aea41838398d037cca"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000727",
+      "title": "Ecbasis cuiusdam captivi per tropologiam",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 24",
+      "year": "1935",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000727.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 110219,
+      "original_sha256": "9d13918e7661359f9f18993951a0a7f0bcdab49e71f1be96c8ebe2964d4bc9fe",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000727/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 110219,
+          "sha256": "9d13918e7661359f9f18993951a0a7f0bcdab49e71f1be96c8ebe2964d4bc9fe"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000728",
+      "title": "Einhardi Vita Karoli Magni",
+      "author": "Einhard",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 25",
+      "year": "1911",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000728.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 168883,
+      "original_sha256": "f1dadb03cb7bc6f53059583501eb2e098b1e6e6ae4f2e5d1f1314ad9812cba2d",
+      "author_id": "einhard",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/einhard/works/openmgh-bsb00000728/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 168883,
+          "sha256": "f1dadb03cb7bc6f53059583501eb2e098b1e6e6ae4f2e5d1f1314ad9812cba2d"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000729",
+      "title": "Eugippii Vita Severini",
+      "author": "Eugippius",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 26",
+      "year": "1898",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000729.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 211249,
+      "original_sha256": "f8fc58bb4b94bc8efc449cbced1b810d288a74ed8ce96fc936ee22e15d7d3fd3",
+      "author_id": "eugippius",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/eugippius/works/openmgh-bsb00000729/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 211249,
+          "sha256": "f8fc58bb4b94bc8efc449cbced1b810d288a74ed8ce96fc936ee22e15d7d3fd3"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000730",
+      "title": "Gesta Federici I. imperatoris in Lombardia auctore cive Mediolanensi [Anhang: Gesta Federici I. in expeditione sacra]",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 27",
+      "year": "1892",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000730.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 321093,
+      "original_sha256": "6446505bd469dceacb8d54ad10b8ddb096cbcb6f0d207bac9b91ca430d75b9d8",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000730/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 321093,
+          "sha256": "6446505bd469dceacb8d54ad10b8ddb096cbcb6f0d207bac9b91ca430d75b9d8"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000731",
+      "title": "Gesta abbatum Fontanellensium",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 28",
+      "year": "1886",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000731.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 238342,
+      "original_sha256": "2938e24af845b5ab0d59ba2076eb2b7a6ae64ad49807f281629f01134cc584fc",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000731/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 238342,
+          "sha256": "2938e24af845b5ab0d59ba2076eb2b7a6ae64ad49807f281629f01134cc584fc"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000734",
+      "title": "Heinrichs Livländische Chronik",
+      "author": "Henry of Livonia",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 31",
+      "year": "1955",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000734.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 777433,
+      "original_sha256": "527c4bb38991c25d5ee1437142f64f8f1e7610d5344a928b0ad518d26f2dfe0a",
+      "author_id": "henry-of-livonia",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/henry-of-livonia/works/openmgh-bsb00000734/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 777433,
+          "sha256": "527c4bb38991c25d5ee1437142f64f8f1e7610d5344a928b0ad518d26f2dfe0a"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000735",
+      "title": "Helmolds Slavenchronik",
+      "author": "Helmold of Bosau",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 32",
+      "year": "1937",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000735.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 970634,
+      "original_sha256": "c5c94474c22c7156e640779c76317ca1f28e90bdd23b3e53938098df268651ee",
+      "author_id": "helmold-of-bosau",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/helmold-of-bosau/works/openmgh-bsb00000735/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 970634,
+          "sha256": "c5c94474c22c7156e640779c76317ca1f28e90bdd23b3e53938098df268651ee"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000736",
+      "title": "Hrotsvithae Opera",
+      "author": "Hrotsvith of Gandersheim",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 34",
+      "year": "1902",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000736.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 797382,
+      "original_sha256": "ee398f8d53787e92f0521f4b67376faf7d91bb447b92b389215a9ca32f0bd5d2",
+      "author_id": "hrotsvith-of-gandersheim",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/hrotsvith-of-gandersheim/works/openmgh-bsb00000736/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 797382,
+          "sha256": "ee398f8d53787e92f0521f4b67376faf7d91bb447b92b389215a9ca32f0bd5d2"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000737",
+      "title": "Iohannis Porta de Annoniaco Liber de coronatione Karoli IV. imperatoris",
+      "author": "John Porta of Annoniaco",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 35",
+      "year": "1913",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000737.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 666048,
+      "original_sha256": "b6fda03d0ff864eea40fafea8e5d7487e6083a467ed6def3e5d0bce7bd030a11",
+      "author_id": "john-porta-of-annoniaco",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/john-porta-of-annoniaco/works/openmgh-bsb00000737/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 666048,
+          "sha256": "b6fda03d0ff864eea40fafea8e5d7487e6083a467ed6def3e5d0bce7bd030a11"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000738",
+      "title": "Iohannis abbatis Victoriensis Liber certarum historiarum. Teil 1",
+      "author": "John of Viktring",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 36,1",
+      "year": "1909",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000738.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1683922,
+      "original_sha256": "c1b627b6a9ee3e65924d9de208283a55587d5fa86632de91503af126a897de35",
+      "author_id": "john-of-viktring",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/john-of-viktring/works/openmgh-bsb00000738/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1683922,
+          "sha256": "c1b627b6a9ee3e65924d9de208283a55587d5fa86632de91503af126a897de35"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000739",
+      "title": "Iohannis abbatis Victoriensis Liber certarum historiarum. Teil 2",
+      "author": "John of Viktring",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 36,2",
+      "year": "1910",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000739.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 912525,
+      "original_sha256": "09ad39d30b34e58f27fa81ff026460dfcc55886526d3b1ace815c2805c8f6f80",
+      "author_id": "john-of-viktring",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/john-of-viktring/works/openmgh-bsb00000739/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 912525,
+          "sha256": "09ad39d30b34e58f27fa81ff026460dfcc55886526d3b1ace815c2805c8f6f80"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000740",
+      "title": "Ionae Vitae sanctorum Columbani, Vedastis, Iohannis",
+      "author": "Jonas of Bobbio",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 37",
+      "year": "1905",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000740.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 554786,
+      "original_sha256": "dbadcae188154fb1defdffdfc8227ea8e5ed3a73653d1c81aa8076541def1bb8",
+      "author_id": "jonas-of-bobbio",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/jonas-of-bobbio/works/openmgh-bsb00000740/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 554786,
+          "sha256": "dbadcae188154fb1defdffdfc8227ea8e5ed3a73653d1c81aa8076541def1bb8"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000741",
+      "title": "Lamperti monachi Hersfeldensis Opera [Anhang: Annales Weissenburgenses",
+      "author": "Lampert of Hersfeld",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 38",
+      "year": "1894",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000741.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1482659,
+      "original_sha256": "8eff3da190010a07edaf6c2af8908b93f7118476d6e25aa896884be1bee7840e",
+      "author_id": "lampert-of-hersfeld",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/lampert-of-hersfeld/works/openmgh-bsb00000741/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1482659,
+          "sha256": "8eff3da190010a07edaf6c2af8908b93f7118476d6e25aa896884be1bee7840e"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000743",
+      "title": "Die Werke Liudprands von Cremona",
+      "author": "Liudprand of Cremona",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 41",
+      "year": "1915",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000743.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 829262,
+      "original_sha256": "d698418a2bae76340052820ea085a2005b5ca42d6a54a80c3e7d3ee048d3e39e",
+      "author_id": "liudprand-of-cremona",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/liudprand-of-cremona/works/openmgh-bsb00000743/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 829262,
+          "sha256": "d698418a2bae76340052820ea085a2005b5ca42d6a54a80c3e7d3ee048d3e39e"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000744",
+      "title": "Monumenta Erphesfurtensia saec. XII. XIII. XIV.",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 42",
+      "year": "1899",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000744.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 2788524,
+      "original_sha256": "800d36fd87ee967076da909f11cdb47a5cac0c1f3ddf10b10ea0e209acd44732",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000744/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 2788524,
+          "sha256": "800d36fd87ee967076da909f11cdb47a5cac0c1f3ddf10b10ea0e209acd44732"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000945",
+      "title": "Nithardi Historiarum libri IIII [Anhang: Angelberti rhythmus de pugna Fontanetica",
+      "author": "Nithard",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 44",
+      "year": "1907",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000945.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 209339,
+      "original_sha256": "0ab63e4f7f0cbe8e82398e800b9ad37896d3823220622fde61ac4ba1c14e84c4",
+      "author_id": "nithard",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/nithard/works/openmgh-bsb00000945/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 209339,
+          "sha256": "0ab63e4f7f0cbe8e82398e800b9ad37896d3823220622fde61ac4ba1c14e84c4"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000701",
+      "title": "Ottonis et Rahewini Gesta Friderici I. imperatoris",
+      "author": "Otto of Freising and Rahewin",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 46",
+      "year": "1912",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000701.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1570132,
+      "original_sha256": "67d2b2fd9a8b5727d26fa489b8b5ee8e36970a4258f493fee847c7eb6d89121a",
+      "author_id": "otto-of-freising-and-rahewin",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/otto-of-freising-and-rahewin/works/openmgh-bsb00000701/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1570132,
+          "sha256": "67d2b2fd9a8b5727d26fa489b8b5ee8e36970a4258f493fee847c7eb6d89121a"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000702",
+      "title": "Ottonis de Sancto Blasio Chronica",
+      "author": "Otto of St. Blasien",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 47",
+      "year": "1912",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000702.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 400096,
+      "original_sha256": "20ef59f39fc289d800b27993975732b835c01133a51569fb3f8353baf5e9e52f",
+      "author_id": "otto-of-st-blasien",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/otto-of-st-blasien/works/openmgh-bsb00000702/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 400096,
+          "sha256": "20ef59f39fc289d800b27993975732b835c01133a51569fb3f8353baf5e9e52f"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000771",
+      "title": "Pauli Historia Romana",
+      "author": "Paul the Deacon",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 49",
+      "year": "1879",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000771.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 707986,
+      "original_sha256": "43d72b9a4f533fd9e02e4337f265b5f4841f513351eaa0baebd9297b2022430c",
+      "author_id": "paul-the-deacon",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/paul-the-deacon/works/openmgh-bsb00000771/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 707986,
+          "sha256": "43d72b9a4f533fd9e02e4337f265b5f4841f513351eaa0baebd9297b2022430c"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000772",
+      "title": "Reginonis abbatis Prumiensis Chronicon cum continuatione Treverensi",
+      "author": "Regino of Prüm",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 50",
+      "year": "1890",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000772.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 814200,
+      "original_sha256": "660a53064274a51dc469ba3d6bb29157bd60b832980d219c6f354ced32ce417e",
+      "author_id": "regino-of-prum",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/regino-of-prum/works/openmgh-bsb00000772/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 814200,
+          "sha256": "660a53064274a51dc469ba3d6bb29157bd60b832980d219c6f354ced32ce417e"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000703",
+      "title": "Vita Anskarii auctore Rimberto [Anhang: Vita Rimberti]",
+      "author": "Rimbert and others",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 55",
+      "year": "1884",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000703.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 461915,
+      "original_sha256": "44517a090c08145812fb06f6bfc9d693363acaefa667e9c4857380bdb4b08f7c",
+      "author_id": "rimbert-and-others",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/rimbert-and-others/works/openmgh-bsb00000703/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 461915,
+          "sha256": "44517a090c08145812fb06f6bfc9d693363acaefa667e9c4857380bdb4b08f7c"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000704",
+      "title": "Vita Bennonis II. episcopi Osnabrugensis auctore Nortberto abbate Iburgensi",
+      "author": "Norbert of Iburg",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 56",
+      "year": "1902",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000704.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 187779,
+      "original_sha256": "31efc2221a34322b3ac901ae95d910322255c45e84675bd85d7c5584f028a138",
+      "author_id": "norbert-of-iburg",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/norbert-of-iburg/works/openmgh-bsb00000704/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 187779,
+          "sha256": "31efc2221a34322b3ac901ae95d910322255c45e84675bd85d7c5584f028a138"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000705",
+      "title": "Vitae sancti Bonifatii archiepiscopi Moguntini",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 57",
+      "year": "1905",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000705.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 883829,
+      "original_sha256": "766ee6769a111f0b2de5c4edfc0ef3709e88b73dd66d89984027fb90225f47dd",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000705/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 883829,
+          "sha256": "766ee6769a111f0b2de5c4edfc0ef3709e88b73dd66d89984027fb90225f47dd"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000706",
+      "title": "Vita Heinrici IV. imperatoris",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 58",
+      "year": "1899",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000706.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 145602,
+      "original_sha256": "0fbacf44a47028c8cec13da68e0b5088a0c601e3d95848b63ae15455ad510648",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000706/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 145602,
+          "sha256": "0fbacf44a47028c8cec13da68e0b5088a0c601e3d95848b63ae15455ad510648"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000707",
+      "title": "Das Leben des Bischofs Meinwerk von Paderborn",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 59",
+      "year": "1921",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000707.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 561800,
+      "original_sha256": "1ef194e9c586c2b0dcd54f490ec3ff5bee4368ea752905cd685a1824babb5c79",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000707/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 561800,
+          "sha256": "1ef194e9c586c2b0dcd54f490ec3ff5bee4368ea752905cd685a1824babb5c79"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000708",
+      "title": "Die Sachsengeschichte des Widukind von Korvei [Anhang: Die Schrift über die Herkunft der Schwaben]",
+      "author": "Widukind of Corvey",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 60",
+      "year": "1935",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000708.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 385586,
+      "original_sha256": "a0c88508d43fe5442294428de32896a4680ab7fdfebae05f06b9c6935f9c2330",
+      "author_id": "widukind-of-corvey",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/widukind-of-corvey/works/openmgh-bsb00000708/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 385586,
+          "sha256": "a0c88508d43fe5442294428de32896a4680ab7fdfebae05f06b9c6935f9c2330"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000709",
+      "title": "Die Werke Wipos",
+      "author": "Wipo",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 61",
+      "year": "1915",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000709.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 328220,
+      "original_sha256": "d245f755ac62e47c1947d16942bd426a6b79f177b40745dce80fe10f9f81ccca",
+      "author_id": "wipo",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/wipo/works/openmgh-bsb00000709/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 328220,
+          "sha256": "d245f755ac62e47c1947d16942bd426a6b79f177b40745dce80fe10f9f81ccca"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000710",
+      "title": "Carmen de gestis Frederici I. imperatoris in Lombardia",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 62",
+      "year": "1965",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000710.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 292995,
+      "original_sha256": "270c4e4e01945231e5b776c37981a9953b56449e75bdf46e88bbca79e968a614",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000710/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 292995,
+          "sha256": "270c4e4e01945231e5b776c37981a9953b56449e75bdf46e88bbca79e968a614"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000711",
+      "title": "Gunther der Dichter, Ligurinus",
+      "author": "Gunther of Pairis",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 63",
+      "year": "1987",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000711.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 595414,
+      "original_sha256": "7440340327ed9ed98153e21e4dde6a20f082a618f81651bd0a29bf728903f771",
+      "author_id": "gunther-of-pairis",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/gunther-of-pairis/works/openmgh-bsb00000711/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 595414,
+          "sha256": "7440340327ed9ed98153e21e4dde6a20f082a618f81651bd0a29bf728903f771"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000712",
+      "title": "Thegan, Die Taten Kaiser Ludwigs. Astronomus, Das Leben Kaiser Ludwigs",
+      "author": "Thegan and the Astronomer",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 64",
+      "year": "1995",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000712.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 551632,
+      "original_sha256": "1d9176824506d51fcd7f0f6ee52159486a115a776c1dfa1ac6a70fc11b7213cb",
+      "author_id": "thegan-and-the-astronomer",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/thegan-and-the-astronomer/works/openmgh-bsb00000712/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 551632,
+          "sha256": "1d9176824506d51fcd7f0f6ee52159486a115a776c1dfa1ac6a70fc11b7213cb"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000713",
+      "title": "Benzo von Alba, Sieben Bücher an Kaiser Heinrich IV.",
+      "author": "Benzo of Alba",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 65",
+      "year": "1996",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000713.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 646220,
+      "original_sha256": "4c7b6815fd5703ecdb99b315f50f22eccbd26e9d3561c93863b94c9bcf7a45ad",
+      "author_id": "benzo-of-alba",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/benzo-of-alba/works/openmgh-bsb00000713/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 646220,
+          "sha256": "4c7b6815fd5703ecdb99b315f50f22eccbd26e9d3561c93863b94c9bcf7a45ad"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000714",
+      "title": "Die Lebensbeschreibungen der Königin Mathilde",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 66",
+      "year": "1994",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000714.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 266211,
+      "original_sha256": "0cfc51740ab0ecd10620fe1aa1d03ca253b9cafee9129ab5b391fea18e322ceb",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000714/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 266211,
+          "sha256": "0cfc51740ab0ecd10620fe1aa1d03ca253b9cafee9129ab5b391fea18e322ceb"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000715",
+      "title": "Arnulf von Mailand, Liber gestorum recentium",
+      "author": "Arnulf of Milan",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 67",
+      "year": "1994",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000715.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 244776,
+      "original_sha256": "70e679ec1b994f4c465729e58d1ea6da715b5fb1d33b2a6b6d57d86ba9b62bea",
+      "author_id": "arnulf-of-milan",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/arnulf-of-milan/works/openmgh-bsb00000715/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 244776,
+          "sha256": "70e679ec1b994f4c465729e58d1ea6da715b5fb1d33b2a6b6d57d86ba9b62bea"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000716",
+      "title": "Iotsald von Saint-Claude, Vita des Abtes Odilo von Cluny",
+      "author": "Jotsald of Saint-Claude",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 68",
+      "year": "1999",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000716.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 321764,
+      "original_sha256": "1eb0a79db9fad8596ae01117abf05bff61285d90b3cbf46dd65583aafe53faf2",
+      "author_id": "jotsald-of-saint-claude",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/jotsald-of-saint-claude/works/openmgh-bsb00000716/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 321764,
+          "sha256": "1eb0a79db9fad8596ae01117abf05bff61285d90b3cbf46dd65583aafe53faf2"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000717",
+      "title": "Die Vita sancti Heinrici regis et confessoris und ihre Bearbeitung durch den Bamberger Diakon Adelbert",
+      "author": "Adalbert of Bamberg and others",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 69",
+      "year": "1999",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000717.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 259247,
+      "original_sha256": "2ac5ec2ad89d73bb36620ac4664c2fafd2ca1dc3871a92ff2791a468259ee60f",
+      "author_id": "adalbert-of-bamberg-and-others",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/adalbert-of-bamberg-and-others/works/openmgh-bsb00000717/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 259247,
+          "sha256": "2ac5ec2ad89d73bb36620ac4664c2fafd2ca1dc3871a92ff2791a468259ee60f"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000718",
+      "title": "Die Prüfeninger Vita Bischof Ottos I. von Bamberg nach der Fassung des Großen Österreichischen Legendars",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 71",
+      "year": "1999",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000718.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 195627,
+      "original_sha256": "9a731605492cbb25f95a014bb08dc7a4b12d8c3b266cbfd9c5382cf2d2d6229c",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000718/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 195627,
+          "sha256": "9a731605492cbb25f95a014bb08dc7a4b12d8c3b266cbfd9c5382cf2d2d6229c"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000719",
+      "title": "Die Annales Quedlinburgenses",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 72",
+      "year": "2004",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000719.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 333007,
+      "original_sha256": "b3410382cc766752b9eca14c5ada282b7d6a722374d1b60d6c3d6b24fcee289f",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000719/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 333007,
+          "sha256": "b3410382cc766752b9eca14c5ada282b7d6a722374d1b60d6c3d6b24fcee289f"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000720",
+      "title": "Lantbert von Deutz, Vita Heribert. Miracula Heriberti. Gedichte. Liturgische Texte",
+      "author": "Lantbert of Deutz",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 73",
+      "year": "2001",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000720.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 405383,
+      "original_sha256": "2a096d80ae17e4f701fdce91585d77afb5d69e385167a46f45173e887dc38ce5",
+      "author_id": "lantbert-of-deutz",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/lantbert-of-deutz/works/openmgh-bsb00000720/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 405383,
+          "sha256": "2a096d80ae17e4f701fdce91585d77afb5d69e385167a46f45173e887dc38ce5"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000721",
+      "title": "Ratpert, St. Galler Klostergeschichten",
+      "author": "Ratpert of St. Gall",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 75",
+      "year": "2002",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000721.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 133954,
+      "original_sha256": "d0719bbf0505fdf2a5189890ac6f53de7c161d346899e71e881be708aa9c6fab",
+      "author_id": "ratpert-of-st-gall",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/ratpert-of-st-gall/works/openmgh-bsb00000721/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 133954,
+          "sha256": "d0719bbf0505fdf2a5189890ac6f53de7c161d346899e71e881be708aa9c6fab"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000775",
+      "title": "Deutsche Kaiserchronik",
+      "author": "Various authors",
+      "language": "de",
+      "edition": "MGH Dt. Chron. 1,1",
+      "year": "1892",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000775.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1425871,
+      "original_sha256": "3bbd6313c5abb68a07f167e7501ebfa904452f17c824606121f5a5dfb5894056",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "de-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000775/openmgh/de-tei.xml",
+          "language": "de",
+          "readable": true,
+          "volume": "",
+          "bytes": 1425871,
+          "sha256": "3bbd6313c5abb68a07f167e7501ebfa904452f17c824606121f5a5dfb5894056"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000776",
+      "title": "Der Trierer Silvester",
+      "author": "Various authors",
+      "language": "de",
+      "edition": "MGH Dt. Chron. 1,2",
+      "year": "1895",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000776.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 149624,
+      "original_sha256": "061aa0698939a621bde37d5bdaa61da0358f9c3ebd5d3d99fe81587a1712f8e5",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "de-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000776/openmgh/de-tei.xml",
+          "language": "de",
+          "readable": true,
+          "volume": "",
+          "bytes": 149624,
+          "sha256": "061aa0698939a621bde37d5bdaa61da0358f9c3ebd5d3d99fe81587a1712f8e5"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000773",
+      "title": "[Sächsische Weltchronik. Eberhards Reimchronik von Gandersheim. Braunschweigische Reimchronik. Chronik des Stiftes S. Simon und Judas zu Goslar. Holsteinische Reimchronik]",
+      "author": "Various authors",
+      "language": "de",
+      "edition": "MGH Dt. Chron. 2",
+      "year": "1877",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000773.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 2683030,
+      "original_sha256": "f5b7e0b8299cf4716498e82214b68c08b0337908de6fdfcb2c3896d7c892fdb1",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "de-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000773/openmgh/de-tei.xml",
+          "language": "de",
+          "readable": true,
+          "volume": "",
+          "bytes": 2683030,
+          "sha256": "f5b7e0b8299cf4716498e82214b68c08b0337908de6fdfcb2c3896d7c892fdb1"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000774",
+      "title": "Jansen Enikels Werke. Weltchronik. Fürstenbuch",
+      "author": "Jans Enikel",
+      "language": "de",
+      "edition": "MGH Dt. Chron. 3",
+      "year": "1900",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000774.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 2730562,
+      "original_sha256": "37070a2deeec646c7e264fa8563f92f99d107fbdee0675a87fcecceb09e6ffa4",
+      "author_id": "jans-enikel",
+      "variants": [
+        {
+          "variant": "de-tei",
+          "path": "authors/jans-enikel/works/openmgh-bsb00000774/openmgh/de-tei.xml",
+          "language": "de",
+          "readable": true,
+          "volume": "",
+          "bytes": 2730562,
+          "sha256": "37070a2deeec646c7e264fa8563f92f99d107fbdee0675a87fcecceb09e6ffa4"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000777",
+      "title": "Die Limburger Chronik des Tilemann Elhen von Wolfhagen",
+      "author": "Tilemann Elhen von Wolfhagen",
+      "language": "de",
+      "edition": "MGH Dt. Chron. 4,1",
+      "year": "1883",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000777.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 602643,
+      "original_sha256": "13e0c431925100e148361fcfb6a964ef430da50030d14213888a1dd4bc586103",
+      "author_id": "tilemann-elhen-von-wolfhagen",
+      "variants": [
+        {
+          "variant": "de-tei",
+          "path": "authors/tilemann-elhen-von-wolfhagen/works/openmgh-bsb00000777/openmgh/de-tei.xml",
+          "language": "de",
+          "readable": true,
+          "volume": "",
+          "bytes": 602643,
+          "sha256": "13e0c431925100e148361fcfb6a964ef430da50030d14213888a1dd4bc586103"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000778",
+      "title": "Die Kreuzfahrt des Landgrafen Ludwigs des Frommen von Thüringen",
+      "author": "Various authors",
+      "language": "de",
+      "edition": "MGH Dt. Chron. 4,2",
+      "year": "1923",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000778.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 607465,
+      "original_sha256": "b1a3a21da8c59505489eec7c5287541cdac46f71e2272b0ab3c7270ef5190294",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "de-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000778/openmgh/de-tei.xml",
+          "language": "de",
+          "readable": true,
+          "volume": "",
+          "bytes": 607465,
+          "sha256": "b1a3a21da8c59505489eec7c5287541cdac46f71e2272b0ab3c7270ef5190294"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000779",
+      "title": "Ottokars Österreichische Reimchronik. Teil 1",
+      "author": "Ottokar of Styria",
+      "language": "de",
+      "edition": "MGH Dt. Chron. 5,1",
+      "year": "1890",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000779.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 3812518,
+      "original_sha256": "05a179586a72bd48d722181f7d8e9cc44e4e05fcf92e6bc953501d179ec26888",
+      "author_id": "ottokar-of-styria",
+      "variants": [
+        {
+          "variant": "de-tei",
+          "path": "authors/ottokar-of-styria/works/openmgh-bsb00000779/openmgh/de-tei.xml",
+          "language": "de",
+          "readable": true,
+          "volume": "",
+          "bytes": 3812518,
+          "sha256": "05a179586a72bd48d722181f7d8e9cc44e4e05fcf92e6bc953501d179ec26888"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000780",
+      "title": "Ottokars Österreichische Reimchronik. Teil 2",
+      "author": "Ottokar of Styria",
+      "language": "de",
+      "edition": "MGH Dt. Chron. 5,2",
+      "year": "1893",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000780.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 3112706,
+      "original_sha256": "a5e3f57945e4e8f83f8e0b0174947453bb23a3c93a6c4f83b6f0fa2a285ce66d",
+      "author_id": "ottokar-of-styria",
+      "variants": [
+        {
+          "variant": "de-tei",
+          "path": "authors/ottokar-of-styria/works/openmgh-bsb00000780/openmgh/de-tei.xml",
+          "language": "de",
+          "readable": true,
+          "volume": "",
+          "bytes": 3112706,
+          "sha256": "a5e3f57945e4e8f83f8e0b0174947453bb23a3c93a6c4f83b6f0fa2a285ce66d"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000781",
+      "title": "Österreichische Chronik von den 95 Herrschaften",
+      "author": "Various authors",
+      "language": "de",
+      "edition": "MGH Dt. Chron. 6",
+      "year": "1909",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000781.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 956163,
+      "original_sha256": "b0c1ecdb0680c81cf529fb6a4197a986e90a6f3b8de591ab8aae09f3c66f7584",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "de-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000781/openmgh/de-tei.xml",
+          "language": "de",
+          "readable": true,
+          "volume": "",
+          "bytes": 956163,
+          "sha256": "b0c1ecdb0680c81cf529fb6a4197a986e90a6f3b8de591ab8aae09f3c66f7584"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000615",
+      "title": "Brunos Buch vom Sachsenkrieg",
+      "author": "Bruno of Merseburg",
+      "language": "la",
+      "edition": "MGH Dt. MA 2",
+      "year": "1937",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000615.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 482246,
+      "original_sha256": "119f488c4b0f0e6015984d2e7a2626576a778d3e36de84f718d3dec79e7dde5c",
+      "author_id": "bruno-of-merseburg",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/bruno-of-merseburg/works/openmgh-bsb00000615/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 482246,
+          "sha256": "119f488c4b0f0e6015984d2e7a2626576a778d3e36de84f718d3dec79e7dde5c"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000616",
+      "title": "Das Leben der Liutbirg",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH Dt. MA 3",
+      "year": "1937",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000616.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 127130,
+      "original_sha256": "80cf3009462b00e6b870ffff74a23c600254c2ec5a18f0f0cbd61b2638ecb657",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000616/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 127130,
+          "sha256": "80cf3009462b00e6b870ffff74a23c600254c2ec5a18f0f0cbd61b2638ecb657"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000617",
+      "title": "Die Schriften des Alexander von Roes",
+      "author": "Alexander of Roes",
+      "language": "mul",
+      "edition": "MGH Dt. MA 4",
+      "year": "1949",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000617.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 200748,
+      "original_sha256": "34ac7389747351b685c253c641afdb80804c8017138c63dbf747c61ce86baf38",
+      "author_id": "alexander-of-roes",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/alexander-of-roes/works/openmgh-bsb00000617/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 200748,
+          "sha256": "34ac7389747351b685c253c641afdb80804c8017138c63dbf747c61ce86baf38"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000356",
+      "title": "Die Urkunden der Merowinger Teil 1",
+      "author": "Various authors",
+      "language": "mul",
+      "edition": "MGH DD Merov. 1",
+      "year": "2001",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000356.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1043790,
+      "original_sha256": "3f29533f0b8d6754e1a2f4adee176b063291e701af81410a94183eadd94b8916",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000356/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 1043790,
+          "sha256": "3f29533f0b8d6754e1a2f4adee176b063291e701af81410a94183eadd94b8916"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000359",
+      "title": "Die Urkunden Lothars I. und Lothars II.",
+      "author": "Various authors",
+      "language": "mul",
+      "edition": "MGH DD Lo I. / DD Lo II.",
+      "year": "1966",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000359.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1139347,
+      "original_sha256": "07643058b36ff17b453cc23fd63afa50e0bc885491d7e9174b3bb262f8535968",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000359/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 1139347,
+          "sha256": "07643058b36ff17b453cc23fd63afa50e0bc885491d7e9174b3bb262f8535968"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000361",
+      "title": "Die Urkunden der burgundischen Rudolfinger",
+      "author": "Various authors",
+      "language": "mul",
+      "edition": "MGH DD Rudolf.",
+      "year": "1977",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000361.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 609500,
+      "original_sha256": "ee092d96a73287755238d7b984f234b36edfcfa1ce495a178346bdd59040e07b",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000361/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 609500,
+          "sha256": "ee092d96a73287755238d7b984f234b36edfcfa1ce495a178346bdd59040e07b"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000435",
+      "title": "Die Urkunden Arnolfs",
+      "author": "Various authors",
+      "language": "mul",
+      "edition": "MGH DD Arn",
+      "year": "1940",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000435.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1113842,
+      "original_sha256": "a54a0ddee96cf3ea7c4c153790ff974447849133feb493bf2d63f9a941aae2ac",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000435/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 1113842,
+          "sha256": "a54a0ddee96cf3ea7c4c153790ff974447849133feb493bf2d63f9a941aae2ac"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000457",
+      "title": "Die Urkunden Friedrichs I. Teil 2: Die Urkunden Friedrichs I. 1158-1167",
+      "author": "Various authors",
+      "language": "mul",
+      "edition": "MGH DD F I. 2",
+      "year": "1979",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000457.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 2280687,
+      "original_sha256": "6cd6bf2f090926ef756df9d53cff09620d593c41b0538921a0193217d8c07356",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000457/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 2280687,
+          "sha256": "6cd6bf2f090926ef756df9d53cff09620d593c41b0538921a0193217d8c07356"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000458",
+      "title": "Die Urkunden Friedrichs I. Teil 3: Die Urkunden Friedrichs I. 1168-1180",
+      "author": "Various authors",
+      "language": "mul",
+      "edition": "MGH DD F I. 3",
+      "year": "1985",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000458.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1563537,
+      "original_sha256": "172a2fb0b4b38a777173b22541f85be19ad346285e82937394c88810a4e47c10",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000458/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 1563537,
+          "sha256": "172a2fb0b4b38a777173b22541f85be19ad346285e82937394c88810a4e47c10"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000459",
+      "title": "Die Urkunden Friedrichs I. Teil 4: Die Urkunden Friedrichs I. 1181-1190",
+      "author": "Various authors",
+      "language": "mul",
+      "edition": "MGH DD F I. 4",
+      "year": "1990",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000459.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 2003313,
+      "original_sha256": "4f498d2552868b855c2f9f9dd7446ddc29c35c814701763fc55106b3e041e3bd",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000459/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 2003313,
+          "sha256": "4f498d2552868b855c2f9f9dd7446ddc29c35c814701763fc55106b3e041e3bd"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000461",
+      "title": "Die Urkunden der Kaiserin Konstanze",
+      "author": "Various authors",
+      "language": "mul",
+      "edition": "MGH DD H VI.",
+      "year": "1990",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000461.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 524134,
+      "original_sha256": "f8b5133958504f1dba253fa2b715251456c2f6a2d71dfd8530ff06b6d56b1ef8",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000461/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 524134,
+          "sha256": "f8b5133958504f1dba253fa2b715251456c2f6a2d71dfd8530ff06b6d56b1ef8"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000463",
+      "title": "Die Urkunden Friedrichs II. Teil 1: Die Urkunden Friedrichs II. 1198-1212",
+      "author": "Various authors",
+      "language": "mul",
+      "edition": "MGH DD F II. 1",
+      "year": "2002",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000463.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 778454,
+      "original_sha256": "61945606017d1bb3869527f04de985961a0edc2f7f2e42fb8a3d4e0ff57e20f4",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000463/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 778454,
+          "sha256": "61945606017d1bb3869527f04de985961a0edc2f7f2e42fb8a3d4e0ff57e20f4"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000464",
+      "title": "Die Urkunden Heinrich Raspes und Wilhelms von Holland 1: 1246–1252",
+      "author": "Various authors",
+      "language": "mul",
+      "edition": "MGH DD HRas / DD Wilh 1",
+      "year": "1989",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000464.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 996155,
+      "original_sha256": "ebd893c92a03d93fd175e2a819efc83d188464b9461ba3a8baa46aadfa4021ab",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000464/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 996155,
+          "sha256": "ebd893c92a03d93fd175e2a819efc83d188464b9461ba3a8baa46aadfa4021ab"
+        }
+      ]
     }
   ],
   "blocked": [
@@ -3409,6 +6517,21 @@
       "provider": "salamanca",
       "id": "W0004",
       "reason": "missing or non-CC-BY edition licence"
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00066349",
+      "reason": "not TEI P5"
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00002026",
+      "reason": "not TEI P5"
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00002027",
+      "reason": "not TEI P5"
     }
   ],
   "openmgh_inventory": [

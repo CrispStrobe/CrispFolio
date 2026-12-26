@@ -35,18 +35,26 @@ def clean(element):
     return norm(''.join(element.itertext())) if element is not None else ''
 
 
-def parse(raw):
+def parse(raw, provider):
     if re.search(rb'<!\s*(?:DOCTYPE|ENTITY)\b', raw, re.I):
         raise ValueError('DTD/entities not admitted')
     root = ET.fromstring(raw)
-    if root.tag != '{' + NS + '}TEI':
+    if root.tag != '{' + NS + '}TEI' and not (
+        provider == 'openmgh' and root.tag == '{' + NS + '}teiCorpus'
+    ):
         raise ValueError('not TEI P5')
     header = root.find('{*}teiHeader')
     if header is None:
         raise ValueError('missing TEI header')
     licenses = header.findall('.//{*}licence')
-    if not licenses or any((e.get('target') or '').replace('http://', 'https://', 1).rstrip('/') != BY
-                           for e in licenses):
+    def permitted(e):
+        target = (e.get('target') or '').replace('http://', 'https://', 1).rstrip('/')
+        if target:
+            return target == BY
+        # Some official MGH corpus headers state the exact grant in prose.
+        return provider == 'openmgh' and clean(e).startswith(
+            'Distributed under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.')
+    if not licenses or any(not permitted(e) for e in root.findall('.//{*}teiHeader//{*}licence')):
         raise ValueError('missing or non-CC-BY edition licence')
     return root, header
 
@@ -61,10 +69,10 @@ def archive_member(z, name):
 
 
 def edition(provider, id, raw):
-    root, h = parse(raw)
+    root, h = parse(raw, provider)
     pub = h.find('.//{*}publicationStmt')
     text = root.find('{*}text')
-    if text is None or not root.findall('.//{*}body'):
+    if (text is None and root.tag != '{' + NS + '}teiCorpus') or not root.findall('.//{*}body'):
         raise ValueError('no text body')
     if provider == 'salamanca':
         if root.get(XML+'id') != id:
@@ -101,7 +109,7 @@ def edition(provider, id, raw):
         url = f'https://data.mgh.de/openmgh/{id}.zip'
         year = clean(h.find('.//{*}sourceDesc//{*}publicationStmt/{*}date'))
         name = id
-        parts = [text]
+        parts = [text if text is not None else root]
     else:
         raise ValueError('unknown provider')
     if not title or not ed:
