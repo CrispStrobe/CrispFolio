@@ -241,6 +241,17 @@ void main() {
     expect(whole.passageText(0), 'מֵאֵמָּתַי קוֹרִין');
   });
 
+  test('a commentary has a passage for each verse, and a line for each comment', () {
+    final pack = Pack.open(
+      importVerseCommentary({
+        'EXO': '{"text":[[["<b>ואלה</b> כֵּן (שם):","<b>שמות.</b> לֹא"],[],["אוֹר"]],[]]}',
+        'LEV': '{"text":[[[" "]],[["וְכֵן"]]]}',
+      }, named('sefaria').entry(at('', language: 'he')).info()).pack.build(),
+    );
+    expect(refsOf(pack), ['EXO.1.1', 'EXO.1.3', 'LEV.2.1']);
+    expect(pack.passageText(0), 'ואלה כֵּן (שם):\nשמות. לֹא');
+  });
+
   test('sources with the same name have different copies', () async {
     final names = <String>{};
     await expectLater(

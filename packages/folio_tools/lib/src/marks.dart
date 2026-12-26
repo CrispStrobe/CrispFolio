@@ -215,7 +215,7 @@ List<String> markSources(Library library, String language, {List<String>? from, 
     for (final p in library.packs)
       if (p.id != but &&
           // What a reader chose counts anywhere.
-          (const {'bible', 'plain'}.contains(p.references) || hasAddedMarks(p)) &&
+          (const {'bible', 'plain', 'commentary'}.contains(p.references) || hasAddedMarks(p)) &&
           _group(p.language) == _group(language))
         p.id,
 ]..sort();

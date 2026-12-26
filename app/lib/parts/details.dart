@@ -36,6 +36,7 @@ import 'paradigm_view.dart';
 import 'passage_text.dart';
 import 'quick_translation.dart';
 import 'save_file.dart';
+import 'typed.dart' show directionOf;
 
 part 'details/citations.dart';
 part 'details/citing_articles.dart';

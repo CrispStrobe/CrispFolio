@@ -117,6 +117,7 @@ final List<CatalogueEntry> catalogue = [
   _wlc,
   _mishnah,
   _iahltKnesset,
+  _rashi,
   _tatoebaEnDe,
   _whitakerLa,
   _lxxSwete,

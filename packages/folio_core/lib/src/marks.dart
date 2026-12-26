@@ -77,7 +77,9 @@ List<_Letter> _letters(String word, String family) {
         final bare = <int>[];
         for (final (i, rune) in decompose(written).indexed) {
           if (addable.contains(rune)) {
-            marks.add(_same[rune] ?? rune);
+            final mark = _same[rune] ?? rune;
+            // Some editions have the same one twice by mistake.
+            if (!marks.contains(mark)) marks.add(mark);
           } else if (i == 0 || _spelling.contains(rune)) {
             bare.add(rune == 0x671 ? 0x627 : rune);
           } else {
