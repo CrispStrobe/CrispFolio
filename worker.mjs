@@ -136,7 +136,7 @@ class CompiledApp {
         return parseFloat(s);
       },
       GD: o => typeof o === 'function' && o[jsWrappedDartFunctionSymbol] === true,
-      GE: a => a.pop(),
+      GE: (a, i) => a.splice(i, 1)[0],
       H: Function.prototype.call.bind(Number.prototype.toString),
       HB: (b, o, l) => new DataView(b, o, l),
       HC: o => {
@@ -145,23 +145,23 @@ class CompiledApp {
         return 2;
       },
       HD: f => f.dartFunction,
-      HE: (a, i) => a.splice(i, 1),
+      HE: a => a.pop(),
       I: Function.prototype.call.bind(String.prototype.indexOf),
       IB: (o, start, length) => new Float32Array(o.buffer, o.byteOffset + start, length),
       IC: () => Date.now(),
       ID: (wasmFunction,f) => finalizeWrapper(f, function(x0) { return wasmFunction(f,arguments.length,x0) }),
-      IE: (a, i, v) => a[i] = v,
+      IE: (a, i) => a.splice(i, 1),
       J: (s, p, i) => s.lastIndexOf(p, i),
       JB: Function.prototype.call.bind(DataView.prototype.getFloat32),
       JC: (ms, c) =>
       setTimeout(() => dartInstance.exports.$invokeCallback(c),ms),
       JD: (wasmFunction,f) => finalizeWrapper(f, function(x0,x1) { return wasmFunction(f,arguments.length,x0,x1) }),
-      JE: (a, l) => a.length = l,
+      JE: (a, i, v) => a[i] = v,
       K: o => o,
       KB: Function.prototype.call.bind(DataView.prototype.getUint8),
       KC: () => typeof dartUseDateNowForTicks !== "undefined",
       KD: (p, s, f) => p.then(s, (e) => f(e, e === undefined)),
-      KE: (a, s) => a.join(s),
+      KE: (a, l) => a.length = l,
       L: o => {
         if (o === undefined || o === null) return 0;
         if (typeof o === 'number') return 1;
@@ -174,12 +174,12 @@ class CompiledApp {
       },
       LC: () => 1000 * performance.now(),
       LD: Function.prototype.call.bind(DataView.prototype.setFloat64),
-      LE: (a, s, e) => a.slice(s, e),
+      LE: (a, s) => a.join(s),
       M: x0 => x0.index,
       MB: (o, start, length) => new Uint8Array(o.buffer, o.byteOffset + start, length),
       MC: x0 => new Float32Array(x0),
       MD: (o, start, length) => new Float64Array(o.buffer, o.byteOffset + start, length),
-      ME: x0 => x0.data,
+      ME: (a, s, e) => a.slice(s, e),
       N: o => String(o),
       NB: Function.prototype.call.bind(DataView.prototype.setFloat32),
       NC: (jsArray, jsArrayOffset, wasmArray, wasmArrayOffset, length) => {
@@ -189,7 +189,7 @@ class CompiledApp {
         }
       },
       ND: Function.prototype.call.bind(DataView.prototype.setInt32),
-      NE: (x0,x1,x2) => x0.open(x1,x2),
+      NE: x0 => x0.data,
       O: o => o === undefined,
       OB: (jsArray, jsArrayOffset, wasmArray, wasmArrayOffset, length) => {
         const setValue = dartInstance.exports.$wasmI8ArraySet;
@@ -199,7 +199,7 @@ class CompiledApp {
       },
       OC: (s) => +s,
       OD: (o, start, length) => new Int32Array(o.buffer, o.byteOffset + start, length),
-      OE: (wasmFunction,f) => finalizeWrapper(f, function(x0) { return wasmFunction(f,arguments.length,x0) }),
+      OE: (x0,x1,x2) => x0.open(x1,x2),
       P: (x0,x1) => x0.exec(x1),
       PB: (jsArray, jsArrayOffset, wasmArray, wasmArrayOffset, length) => {
         const setValue = dartInstance.exports.$wasmI32ArraySet;
@@ -209,12 +209,12 @@ class CompiledApp {
       },
       PC: (x0,x1) => x0.get(x1),
       PD: Function.prototype.call.bind(DataView.prototype.setInt16),
-      PE: x0 => x0.persist(),
+      PE: (wasmFunction,f) => finalizeWrapper(f, function(x0) { return wasmFunction(f,arguments.length,x0) }),
       Q: (x0,x1) => { x0.lastIndex = x1 },
       QB: (x0,x1,x2,x3,x4,x5,x6,x7,x8) => x0.multiply8(x1,x2,x3,x4,x5,x6,x7,x8),
       QC: (o, c) => o instanceof c,
       QD: (o, start, length) => new Int16Array(o.buffer, o.byteOffset + start, length),
-      QE: x0 => x0.storage,
+      QE: x0 => x0.persist(),
       R: o => o,
       RB: (jsArray, jsArrayOffset, wasmArray, wasmArrayOffset, length) => {
         const setValue = dartInstance.exports.$wasmF32ArraySet;
@@ -224,7 +224,7 @@ class CompiledApp {
       },
       RC: (o, p) => o[p],
       RD: (o, start, length) => new Uint8ClampedArray(o.buffer, o.byteOffset + start, length),
-      RE: x0 => x0.navigator,
+      RE: x0 => x0.storage,
       S: (s, m) => {
         try {
           return new RegExp(s, m);
@@ -235,12 +235,12 @@ class CompiledApp {
       SB: o => o.byteLength,
       SC: (o, t) => typeof o === t,
       SD: (o, i) => o[i],
-      SE: () => globalThis.window,
+      SE: x0 => x0.navigator,
       T: o => o instanceof RegExp,
       TB: (x0,x1) => x0.grow(x1),
       TC: (wasmFunction,f) => finalizeWrapper(f, function(x0) { return wasmFunction(f,arguments.length,x0) }),
       TD: o => o.length,
-      TE: (o, p) => p in o,
+      TE: () => globalThis.window,
       U: (string, times) => string.repeat(times),
       UB: o => {
         if (o === null || o === undefined) return 0;
@@ -280,7 +280,7 @@ class CompiledApp {
         if (o instanceof Promise) return 18;
         return 19;
       },
-      UE: (x0,x1) => { x0.onupgradeneeded = x1 },
+      UE: (o, p) => p in o,
       V: o => o,
       VB: x0 => x0.buffer,
       VC: (x0,x1) => { x0.onerror = x1 },
@@ -289,7 +289,7 @@ class CompiledApp {
         if (typeof(o) === 'string') return 1;
         return 2;
       },
-      VE: (x0,x1) => x0.createObjectStore(x1),
+      VE: (x0,x1) => { x0.onupgradeneeded = x1 },
       W: o => {
         if (o === undefined || o === null) return 0;
         if (typeof o === 'boolean') return 1;
@@ -298,11 +298,12 @@ class CompiledApp {
       WB: x0 => x0.memory,
       WC: x0 => x0.message,
       WD: x0 => x0.headers,
-      WE: () => globalThis,
+      WE: (x0,x1) => x0.createObjectStore(x1),
       X: x0 => x0.dotAll,
       XB: (x0,x1,x2,x3,x4,x5,x6,x7,x8) => x0.attend(x1,x2,x3,x4,x5,x6,x7,x8),
       XC: x0 => x0.error,
       XD: x0 => x0.signal,
+      XE: () => globalThis,
       Y: x0 => x0.unicode,
       YB: Function.prototype.call.bind(DataView.prototype.getInt8),
       YC: (x0,x1) => { x0.onsuccess = x1 },
