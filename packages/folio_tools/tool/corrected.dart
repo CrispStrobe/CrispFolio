@@ -13,6 +13,9 @@ import 'package:http/http.dart' as http;
 ///
 ///     dart run tool/corrected.dart folder [beginning of the ids …]
 ///
+/// A work with `columns` there is read column by column from the DjVu XML of its scan. The
+/// `columns` are the volumes that the scan has, whose column numbers become marks.
+///
 /// Run it in `packages/folio_tools`. The texts named under `reference` there have to be in
 /// `$FOLIO_HOME` (`folio get …`), since it takes from them which words there are.
 /// `$SOURCES`, if set, is a folder with sources that need not be loaded again, each as
@@ -40,13 +43,14 @@ Future<void> main(List<String> arguments) async {
       () async {
         while (next < chosen.length) {
           final id = chosen[next++], work = works[id]!, from = '${work['from']}';
+          final columns = (work['columns'] as List?)?.cast<String>();
           final language = (await findEntry(id))!.info().language;
           final by = reference[language]!.cast<String>();
           // What an earlier run has made stays.
           final made = File('${folder.path}/$id.folio.gz');
           work['bytes'] = made.existsSync()
               ? made.lengthSync()
-              : await Isolate.run(() => _make(id, from, by, made));
+              : await Isolate.run(() => _make(id, from, columns, by, made));
         }
       }(),
   ]);
@@ -71,8 +75,11 @@ const _copies =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
     'ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/';
 
-Future<int> _make(String id, String from, List<String> by, File file) async {
-  final scan = importOcr(utf8.decode(await _source(id, from)), (await findEntry(id))!.info());
+Future<int> _make(String id, String from, List<String>? columns, List<String> by, File file) async {
+  final source = utf8.decode(await _source(id, from)), info = (await findEntry(id))!.info();
+  final scan = columns == null
+      ? importOcr(source, info)
+      : importColumns(source, info, volumes: columns);
   final made = correctMisreadings(
     Pack.open(scan.pack.build()),
     by.map((id) => Pack.open(_stored(id).readAsBytesSync())),

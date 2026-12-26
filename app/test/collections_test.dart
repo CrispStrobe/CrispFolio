@@ -1,4 +1,4 @@
-import 'package:crispfolio/pages/collections_page.dart';
+import 'package:crispfolio/data/corpus.dart';
 import 'package:crispfolio/parts/offers.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_import/folio_import.dart';
@@ -17,7 +17,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Wrocław 724');
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
-    // The only text of its author stands there without the levels between.
+    // The only text of its work stands there without the levels between.
     expect(find.textContaining('Aldobrandinus de Tuscanella'), findsOneWidget);
     await tester.tap(find.text('Opus sermonum de tempore'));
     await tester.pumpAndSettle();
@@ -33,37 +33,37 @@ void main() {
     await tester.tap(find.textContaining('Search collections for'));
     await tester.pumpAndSettle();
     expect(find.byTooltip('Download Patrologia Latina, vol. 199'), findsOneWidget);
-    // All volumes stand under one author, each with a single text.
     await tester.enterText(find.byType(TextField), 'Patrologia Latina, vol. 19');
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.pumpAndSettle();
-    expect(find.byType(OfferTile), findsNothing);
-    await tester.tap(find.text('Patres Ecclesiae Latinae'));
     await tester.pumpAndSettle();
     expect(find.byTooltip('Download Patrologia Latina, vol. 19'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('author search drills into a work, language, source and variant', (tester) async {
+  testWidgets('author search leads to a work with its languages, sources and variants', (
+    tester,
+  ) async {
     await show(tester, await shelfWith([]), desktop);
     await tester.tap(find.text('Browse by author and work'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'De mystica theologia');
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
-    for (final title in [
-      'Pseudo-Dionysius',
-      'De mystica theologia',
-      'Latin (la)',
-      'Vetera Novis: scholastic texts',
-    ]) {
-      await tester.tap(find.text(title).last);
-      await tester.pumpAndSettle();
+    await tester.tap(
+      find.ancestor(
+        of: find.textContaining('Pseudo-Dionysius'),
+        matching: find.widgetWithText(ListTile, 'De mystica theologia'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    for (final heading in ['Ancient Greek', 'Latin', 'Vetera Novis: scholastic texts']) {
+      expect(find.text(heading, skipOffstage: false), findsWidgets);
     }
-    expect(find.byType(OfferTile), findsOneWidget);
     expect(
-      tester.widget<OfferTile>(find.byType(OfferTile)).entry.info().id,
-      'vetera-novis.mystical-theology.la',
+      tester
+          .widgetList<OfferTile>(find.byType(OfferTile, skipOffstage: false))
+          .map((t) => t.entry.info().id),
+      contains('vetera-novis.mystical-theology.la'),
     );
     expect(tester.takeException(), isNull);
   });

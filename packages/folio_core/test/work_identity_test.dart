@@ -32,16 +32,36 @@ void main() {
       entry('gr-c', 'Dionysius the Areopagite', 'On the Divine Names', 'grc', 'VN'),
       entry('other', 'Denis the Carthusian', 'On the Divine Names', 'la', 'VN'),
     ];
-    final authors = groupByAuthorAndWork(items, (i) => i);
+    final authors = Corpus.of(items, factsOf).authors;
     expect(authors, hasLength(2));
     final work = authors.singleWhere((a) => a.author == 'Pseudo-Dionysius').works.single;
-    final languages = work.languages((i) => i);
-    expect(languages.map((l) => l.language), ['grc', 'la']);
-    expect(languages.first.sources.map((s) => s.source), ['PG', 'VN']);
-    expect(languages.first.sources.first.variants.map((v) => v.id), ['gr-a', 'gr-b']);
-    expect(languages.last.sources.single.variants.single.id, 'latin');
+    expect(work.title, 'De divinis nominibus');
+    expect(work.languages.map((l) => l.language), ['grc', 'la']);
+    expect(work.languages.first.variants.map((v) => v.id), ['gr-a', 'gr-b', 'gr-c']);
+    expect(work.languages.last.variants.single.id, 'latin');
     expect(isParallelCandidate(items[0], items[1]), isTrue);
     expect(isParallelCandidate(items[1], items.last), isFalse);
+  });
+
+  test('one author under many names, and people who only look alike', () {
+    for (final (names, one) in [
+      (['AA VV', 'AA VV (Auctores Varii)', 'Auctores Varii'], 'Various authors'),
+      (['Severus, Sulpicius', 'Sulpicius Severus'], 'Sulpicius Severus'),
+      (['Fulgentius Ruspensis Episcopus', 'Fulgentius of Ruspe'], 'Fulgentius of Ruspe'),
+      (['Anonymus', 'Auctor Incertus'], 'Anonymous'),
+      (['Theodorus Bergk.'], 'Theodor Bergk'),
+    ]) {
+      expect({for (final n in names) knownAuthor(n)}, {one});
+    }
+    for (final (a, b) in [
+      ('Simplicius', 'SS Simplicius'),
+      ('Eutropius', 'Eutropius Episcopus'),
+      ('Gorgias', 'Gorgias Atheniensis'),
+      ('Pseudo-Dionysius', 'SS Dionysius'),
+      ('Augustine', 'Pseudo-Augustinus'),
+    ]) {
+      expect(knownAuthor(a), isNot(knownAuthor(b)));
+    }
   });
 
   test('authorGroupOf normalises classical authors, Bible, and Quran', () {
@@ -54,6 +74,21 @@ void main() {
     expect(authorGroupOf(_info('p2', 'Symposium', author: 'Plato')), 'Plato');
     expect(authorGroupOf(_info('a1', 'Confessiones', author: 'Aurelius Augustinus')), 'Augustine');
     expect(authorGroupOf(_info('g1', 'al-Munqidh', author: 'al-Ghazali')), 'Al-Ghazali');
+  });
+
+  test('Latin writers have one name in the lists, whatever a collection calls them', () {
+    for (final (one, other) in [
+      ('Rufinus Aquileiensis', 'Rufinus, of Aquileia'),
+      ('Remigius Antissiodorensis', 'Remigius, of Auxerre'),
+      ('Hilarius Pictaviensis', 'Hilary, Saint, Bishop of Poitiers'),
+      ('Fulgentius Ruspensis Episcopus', 'Fulgentius of Ruspe'),
+    ]) {
+      expect(knownAuthor(one), knownAuthor(other));
+    }
+    // Three other people.
+    expect(knownAuthor('Remigius Lugdunensis'), 'Remigius Lugdunensis');
+    expect(knownAuthor('Hilarius Arelatensis Episcopus'), 'Hilarius Arelatensis Episcopus');
+    expect(knownAuthor('Fulgentius'), 'Fulgentius');
   });
 
   test(

@@ -1,5 +1,8 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Facsimiles': 'Fac-similés',
+  'Anonymous': 'Anonyme',
+  'Various authors': 'Auteurs divers',
   'Download CAMeL Morph readings': 'Télécharger les lectures de CAMeL Morph',
   'CAMeL Morph readings': 'Lectures de CAMeL Morph',
   'Classical spelling and case cues with modern context scores':
@@ -21,7 +24,6 @@ const french = {
   'Synonyms · {0}': 'Synonymes · {0}',
   'Dictionary articles': 'Articles de dictionnaire',
   'Possible match · {0}': 'Correspondance possible · {0}',
-  'Other': 'Sans auteur',
   // Languages
   'German': 'Allemand',
   'English': 'Anglais',
@@ -869,6 +871,7 @@ const french = {
   'Vowels only (hide dagesh)': 'Voyelles seulement (sans daguesh)',
   'Known lexicon words only': 'Mots du lexique connus uniquement',
   'Leave YHWH bare': 'Laisser le Tétragramme sans points',
+  'Mishnah as in the Kaufmann manuscript': 'Michna selon le manuscrit Kaufmann',
   'Polytonic accents by the font': 'Accents polytoniques par la police',
   'Breathings and iota only': 'Esprits et iota souscrit seulement',
   'Acute instead of grave': 'Accent aigu à la place du grave',

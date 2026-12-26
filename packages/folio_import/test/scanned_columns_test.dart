@@ -1,0 +1,227 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:test/test.dart';
+
+PackInfo info() => PackInfo(
+  id: 'scan',
+  title: 'Scan',
+  language: 'la',
+  licence: Licence.parse('CC0-1.0'),
+  attribution: 'nobody',
+  source: 'test',
+);
+
+/// A line of print from [left] at the height [y], each letter 20 wide and 40 high.
+String line(int left, int y, String text, {String tag = '<LINE>'}) {
+  final out = StringBuffer(tag);
+  var x = left;
+  for (final w in text.split(' ')) {
+    final right = x + w.length * 20;
+    out.write('<WORD coords="$x,${y + 40},$right,$y" x-confidence="90">$w</WORD>');
+    x = right + 20;
+  }
+  return '$out</LINE>';
+}
+
+String page(List<String> lines) =>
+    '<OBJECT data="x" width="2000" height="3000">${lines.join()}</OBJECT>';
+
+/// Sixteen lines of a column that fill it, in which the first word names the place.
+List<String> column(int left, String name, {int from = 0, int to = 16}) => [
+  for (var i = from; i < to; i++)
+    line(left, 300 + i * 60, '$name$i verba quae sunt in hoc loco posita'),
+];
+
+List<String> texts(Pack pack) => [for (var i = 0; i < pack.passageCount; i++) pack.passageText(i)];
+
+void main() {
+  test('columns are read one after another, with their numbers as marks', () {
+    final xml = [
+      page([
+        line(150, 100, '821'),
+        line(700, 100, 'JOANNIS SARESBERIENSIS', tag: '<LINE x-struct="header">'),
+        line(1700, 100, '822'),
+        ...column(150, 'a'),
+        // The letter between the columns, and a sliver of the next page.
+        line(985, 540, 'B'),
+        line(1970, 600, 'x'),
+        ...column(1050, 'b'),
+      ]),
+      page([
+        // Misread, as the pages around tell.
+        line(150, 100, '323 METALOGICUS. 8Z4'),
+        ...column(150, 'c'),
+        ...column(1050, 'd'),
+      ]),
+      page([line(150, 100, '825 METALOGICUS. 826'), ...column(150, 'e'), ...column(1050, 'f')]),
+      page([line(150, 100, '827 METALOGICUS. 828'), ...column(150, 'g'), ...column(1050, 'h')]),
+    ].join();
+    final pack = Pack.open(importColumns(xml, info(), volumes: ['199']).pack.build());
+    final words = texts(pack).join(' ').split(' ');
+    expect(
+      [
+        for (final w in words)
+          if (RegExp(r'^[a-z]\d+$').hasMatch(w)) w,
+      ],
+      [
+        for (final c in 'abcdefgh'.split(''))
+          for (var i = 0; i < 16; i++) '$c$i',
+      ],
+    );
+    expect(words, isNot(contains('METALOGICUS.')));
+    expect(words, isNot(contains('B')));
+    expect(words, isNot(contains('x')));
+    final marks = {
+      for (final a in pack.annotations)
+        if (a.type == 'milestone') a.data['n']: pack.layer('text')!.value(a.start),
+    };
+    expect(marks, {
+      '199.821': 'a0',
+      '199.822': 'b0',
+      '199.823': 'c0',
+      '199.824': 'd0',
+      '199.825': 'e0',
+      '199.826': 'f0',
+      '199.827': 'g0',
+      '199.828': 'h0',
+    });
+    expect(pack.marked('199.823'), isNotEmpty);
+  });
+
+  test('a heading across both columns divides the page', () {
+    final xml = [
+      for (var p = 0; p < 4; p++)
+        page([
+          line(150, 100, '${2 * p + 1} CONTRA FAUSTUM. ${2 * p + 2}'),
+          ...column(150, 'a$p.', to: 7),
+          ...column(1050, 'b$p.', to: 7),
+          line(700, 740, 'LIBER VIGESIMUSNONUS SECUNDUS'),
+          ...column(150, 'c$p.', from: 9),
+          ...column(1050, 'd$p.', from: 9),
+        ]),
+    ].join();
+    final pack = Pack.open(importColumns(xml, info(), volumes: ['42']).pack.build());
+    final all = texts(pack).join(' ');
+    final order = [
+      for (final s in ['a0.6', 'b0.0', 'b0.6', 'LIBER', 'c0.9', 'c0.15', 'd0.9', 'd0.15', 'a1.0'])
+        all.indexOf(s),
+    ];
+    expect(order, everyElement(greaterThanOrEqualTo(0)));
+    expect(order, [...order]..sort());
+    expect(texts(pack), contains('LIBER VIGESIMUSNONUS SECUNDUS'));
+  });
+
+  test('notes below both columns wait for the end of the paragraph', () {
+    String notes(int p) => [
+      for (var i = 0; i < 4; i++)
+        line(
+          150,
+          1300 + 60 * i,
+          'nota$p.$i ${'a' * (2 * i + 1)} ${List.filled(13, 'lectio').join(' ')}',
+        ),
+    ].join();
+    final xml = [
+      for (var p = 0; p < 4; p++)
+        page([
+          line(150, 100, '${2 * p + 1} DE NATURA. ${2 * p + 2}'),
+          ...column(150, 'a$p.'),
+          ...column(1050, 'b$p.'),
+          notes(p),
+        ]),
+    ].join();
+    final found = texts(Pack.open(importColumns(xml, info(), volumes: ['122']).pack.build()));
+    expect(found.first, allOf(startsWith('a0.0'), contains('b0.15 '), contains(' a1.0 ')));
+    expect(found.first, isNot(contains('nota')));
+    expect(found.where((t) => t.startsWith('nota')), hasLength(4));
+  });
+
+  test('a word broken at the end of a column is whole, and the mark comes after it', () {
+    final xml = [
+      for (var p = 0; p < 4; p++)
+        page([
+          line(150, 100, '${2 * p + 1} DE NATURA. ${2 * p + 2}'),
+          ...column(150, 'a$p.', to: 15),
+          line(150, 1200, 'finis huius columnae est in verbo divi-'),
+          line(1050, 300, 'sione${p}x naturae quod sequitur in columna altera'),
+          ...column(1050, 'b$p.', from: 1),
+        ]),
+    ].join().replaceAll(RegExp(r'sione\dx'), 'sione');
+    final pack = Pack.open(importColumns(xml, info(), volumes: ['122']).pack.build());
+    expect(texts(pack).join(' '), contains('verbo divisione naturae'));
+    final mark = pack.annotations.firstWhere((a) => a.data['n'] == '122.2');
+    expect(pack.layer('text')!.value(mark.start), 'naturae');
+  });
+
+  test('a page without columns stays as it is', () {
+    final xml = page([
+      for (var i = 0; i < 20; i++)
+        line(150, 300 + 60 * i, 'p$i ${List.filled(12, 'praefatio').join(' ')}'),
+    ]);
+    final pack = Pack.open(importColumns(xml, info(), volumes: ['1']).pack.build());
+    expect(texts(pack).single, allOf(startsWith('p0 '), contains(' p19 ')));
+    expect(pack.annotations.where((a) => a.type == 'milestone'), isEmpty);
+  });
+
+  group('column numbers', () {
+    test('come from the pages around where they are misread or missing', () {
+      expect(
+        columnNumbers([
+          [],
+          [101, 102],
+          [103, 184],
+          [],
+          [7],
+          [109, 110],
+          [411, 112],
+          [],
+        ]),
+        [null, 101, 103, 105, 107, 109, 111, null],
+      );
+    });
+
+    test('go on from another where the book leaves some out', () {
+      expect(
+        columnNumbers([
+          for (var i = 0; i < 8; i++) [2 * i + 1, 2 * i + 2],
+          for (var i = 0; i < 8; i++) [2 * i + 101, 2 * i + 102],
+        ]),
+        [for (var i = 0; i < 8; i++) 2 * i + 1, for (var i = 0; i < 8; i++) 2 * i + 101],
+      );
+    });
+
+    test('are none where there are too few', () {
+      expect(
+        columnNumbers([
+          [3],
+          [],
+          [9],
+        ]),
+        [null, null, null],
+      );
+      expect(columnNumbers([]), isEmpty);
+    });
+  });
+
+  test('a scan of two volumes counts each from its beginning', () {
+    String part(String name, int pages) => [
+      for (var p = 0; p < pages; p++)
+        page([
+          line(150, 100, '${2 * p + 1} OPERA. ${2 * p + 2}'),
+          ...column(150, '$name$p.a'),
+          ...column(1050, '$name$p.b'),
+        ]),
+    ].join();
+    Set<String?> marks(List<String> volumes) => {
+      for (final a in Pack.open(
+        importColumns('${part('k', 60)}${part('l', 55)}', info(), volumes: volumes).pack.build(),
+      ).annotations)
+        if (a.type == 'milestone') a.data['n'],
+    };
+    expect(marks(['42', '43']), {
+      for (var i = 1; i <= 120; i++) '42.$i',
+      for (var i = 1; i <= 110; i++) '43.$i',
+    });
+    // The shorter part has none, so that no number means two places.
+    expect(marks(['42']), {for (var i = 1; i <= 120; i++) '42.$i'});
+  });
+}

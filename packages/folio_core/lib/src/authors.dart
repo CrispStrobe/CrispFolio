@@ -18,24 +18,23 @@ final _sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
 /// Names under which our sources have the same author. Collections write them in
 /// Latin or English, with or without a title. Where the ids of the texts have a
 /// number for the author, `Corpus` finds other names by itself.
+///
+/// Each was looked at. Names that look alike are often two people: Simplicius the
+/// pope, Gorgias of Athens, Eutropius the bishop. So nothing is joined by likeness.
 const _names = <String, List<String>>{
-  'Albert the Great': ['Albertus Magnus', 'Albert der Große', 'Albert der Grosse'],
-  'Nicholas of Cusa': [
-    'Nicholas of Cusa (Nicolaus Cusanus)',
-    'Nicolaus Cusanus',
-    'Nikolaus von Kues',
-  ],
-  'Pseudo-Dionysius': [
-    'Dionysius Areopagita',
-    'Dionysius the Areopagite',
-    'Pseudo-Dionysius Areopagita',
-  ],
-  'Alcuin': ['Alcuinus'],
+  'Aesop': ['Aesopus et Aesopica'],
   'Al-Ghazali': ['Ghazali', 'Abu Hamid al-Ghazali'],
+  'Albert the Great': ['Albertus Magnus', 'Albert der Große', 'Albert der Grosse'],
+  'Alcuin': ['Alcuinus'],
+  'Alexander of Aphrodisias': ['Alexander Aphrodisiensis'],
   'Ambrose': ['Ambrosius', 'Sanctus Ambrosius', 'Ambrosius Mediolanensis', 'Ambrose of Milan'],
   'Ammianus Marcellinus': ['Ammian'],
+  'Anonymous': ['Anonymus', 'Anonymi', 'Auctor Incertus', 'Incertus'],
   'Aristotle': ['Aristoteles', 'Aristoteles et Corpus Aristotelicum'],
+  'Aristoxenus': ['Aristoxenus Tarentinus'],
+  'Arrian': ['Arrianus Nicomedensis'],
   'Athanasius of Alexandria': ['Athanasius', 'Athanasius Alexandrinus'],
+  'Athenaeus of Naucratis': ['Athenaeus Naucratita'],
   'Augustine': [
     'Augustinus',
     'Aurelius Augustinus',
@@ -50,42 +49,120 @@ const _names = <String, List<String>>{
     'Basil the Great',
   ],
   'Bede': ['Beda', 'Beda Venerabilis', 'Bede the Venerable'],
+  'Benedict of Nursia': ['Benedictus Nursinus'],
+  'Benedictus de Spinoza': ['Spinoza'],
   'Boethius': ['Boethius. Severinus', 'Anicius Manlius Severinus Boethius'],
   'Caesar': ['Julius Caesar', 'Gaius Julius Caesar'],
-  'Cicero': ['Marcus Tullius Cicero', 'Cicero, Marcus Tullius', 'M. Tullius Cicero'],
+  'Cassiodorus': ['Cassiodorus Vivariensis Abbas'],
+  'Cicero': [
+    'Marcus Tullius Cicero',
+    'Cicero, Marcus Tullius',
+    'M. Tullius Cicero',
+    'Marcus Tulius Cicero',
+  ],
   'Clement of Alexandria': ['Clemens Alexandrinus'],
+  'Clement of Rome': ['Clemens Romanus', 'Clemens Romanus (Clement of Rome)'],
+  'Critias': ['Critias Atheniensis'],
+  'Curtius Rufus': ['Curtius', 'Curtius Rufus, Quintus'],
+  'Cyprian': ['Cyprian Saint, Bishop of Carthage'],
   'Cyril of Alexandria': ['Cyrillus Alexandrinus'],
   'Cyril of Jerusalem': ['Cyrillus Hierosolymitanus'],
+  'Durand of Saint-Pourçain': ['Durandus of St. Pourcain'],
+  'Eucherius of Lyon': ['Eucherius', 'Eucherius Lugdonensis Episcopus'],
+  'Eunapius': ['Eunapius Sardianus'],
+  'Euphorion': ['Euphorion Chalcidensis'],
   'Eusebius of Caesarea': ['Eusebius Caesariensis'],
+  'Fredegarius': ['Fredegarius Scholasticus'],
   'Friedrich Wilhelm Joseph Schelling': ['Schelling'],
+  'Fronto': ['M. Cornelius Fronto', 'Marcus Cornelius Fronto'],
+  // Not `Fulgentius` alone: that may be the author of the Mythologies.
+  'Fulgentius of Ruspe': ['Fulgentius Ruspensis', 'Fulgentius Ruspensis Episcopus'],
   'Galen': ['Galenus'],
+  'Gelasius I': ['SS Gelasius I'],
   'Georg Wilhelm Friedrich Hegel': ['Hegel'],
+  'Gorgias': ['Gorgias of Leontini'],
   'Gregory of Nazianzus': ['Gregorius Nazianzenus'],
   'Gregory of Nyssa': ['Gregorius Nyssenus'],
-  'Gregory the Great': ['Gregorius Magnus', 'Gregorius I Magnus'],
+  'Gregory of Tours': ['Gregorius Turonensis Episcopus'],
+  'Gregory the Great': ['Gregorius Magnus', 'Gregorius I Magnus', 'SS Gregorius I Magnus'],
+  'Hecataeus of Abderita': ['Hecataeus Abderita'],
+  'Hermann Diels': ['Hermannus Diels', 'Hermann Alexander Diels'],
   'Hesiod': ['Hesiodus'],
+  'Hilary of Poitiers': ['Hilarius Pictaviensis', 'Hilary, Saint, Bishop of Poitiers'],
   'Hippocrates': ['Hippocrates et Corpus Hippocraticum'],
+  'Historia Augusta': ['Scriptores Historiae Augustae'],
   'Homer': ['Homerus'],
+  'Hugh of Saint-Victor': ['Hugh of St. Victor'],
+  'Ignatius of Antioch': ['Ignatius Antiochenus'],
   'Immanuel Kant': ['Kant'],
-  'Isidore of Seville': ['Isidorus Hispalensis'],
+  'Isidore of Seville': ['Isidorus Hispalensis', 'Isidorus Hispaliensis'],
   'Jerome': ['Hieronymus', 'Hieronymus Stridonensis', 'Jerome, Saint', 'St. Jerome'],
   'Johann Gottlieb Fichte': ['Fichte'],
   'John Chrysostom': ['Joannes Chrysostomus', 'Johannes Chrysostomus', 'Chrysostom'],
-  'John of Damascus': ['Joannes Damascenus', 'Johannes Damascenus'],
+  'John Malalas': ['Joannes Malalas', 'Joannes Malala'],
+  'John of Bassolis': ['John Bassolis'],
+  'John of Damascus': ['Joannes Damascenus', 'Johannes Damascenus', 'John of Damascus, Saint'],
+  'Joseph Addison': ['Addison', 'Josephus Addison'],
   'Justin Martyr': ['Justinus Martyr'],
+  'Justinian': ['Justinian I', 'Justinianus Imperator'],
   'Leo the Great': ['SS Leo I. Magnus', 'Leo Magnus'],
   'Livy': ['Titus Livius', 'Titus Livius (Livy)'],
   'Lucian of Samosata': ['Lucian', 'Lucianus'],
   'Marcus Aurelius': ['Marcus Aurelius Antoninus Imperator'],
+  'Marius Victorinus': ['Victorinus, Marius', 'Victorinus Afrus'],
+  'Martin Luther': ['Luther'],
+  'Martin of Braga': ['Martinus Dumiensis Episcopus Bracarensis'],
+  'Michael of Ephesus': ['Michael Ephesius'],
+  'Minucius Felix': ['M. Minucius Felix', 'Minucius Felix, Marcus'],
+  'Monumenta Vetera Ad Arianorum Doctrinam Pertinentia': [
+    'Monumenta Vetera Ad Arianorum Doctrinam',
+  ],
+  'Nicetas Stethatos': ['Nicetas Pectoratus', 'Nicetas Pectoratus (Stethatos)'],
+  'Nicholas of Cusa': [
+    'Nicholas of Cusa (Nicolaus Cusanus)',
+    'Nicolaus Cusanus',
+    'Nikolaus von Kues',
+    'Cusanus',
+  ],
   'Origen': ['Origenes'],
+  'Orosius': ['Orosius, Paulus', 'Paulus Orosius'],
+  'Paulinus of Nola': ['Paulinus of Nola, Saint'],
+  'Paulinus of Pella': ['Paulinus Pellaeus'],
+  'Peter Auriol': ['Peter Aureoli'],
+  'Philip Melanchthon': ['Melanchthon'],
   'Philo of Alexandria': ['Philo', 'Philo Alexandrinus', 'Philo Judaeus'],
+  'Philo of Byblos': ['Philo Byblius'],
   'Plato': ['Platon'],
   'Plutarch': ['Plutarchus'],
+  'Polycarp': ['Polycarpus Smyrnaeus'],
+  'Proba': ['Valeria Faltonia Proba'],
+  'Prosper of Aquitaine': ['Prosperus Aquitanus', 'St. Prosperus of Aquitaine'],
+  'Pseudo-Augustine': ['Augustinus (pseudo)', 'Pseudo-Augustinus'],
+  'Pseudo-Dionysius': [
+    'Dionysius Areopagita',
+    'Dionysius the Areopagite',
+    'Pseudo-Dionysius Areopagita',
+    'Pseudo-Dionysius the Areopagite',
+  ],
+  'Prudentius': ['Aurelius Prudentius'],
   'Rabanus Maurus': ['Hrabanus Maurus'],
+  'Remigius of Auxerre': ['Remigius Antissiodorensis'],
+  'Rufinus of Aquileia': ['Rufinus Aquileiensis'],
+  'René Descartes': ['Descartes'],
   'Seneca': ['Lucius Annaeus Seneca', 'Seneca, Lucius Annaeus', 'Seneca Minor'],
+  'Sidonius Apollinaris': ['Sidonius'],
+  'Simplicius': ['Simplicius of Cilicia'],
+  'Statius': ['Statius, P. Papinius (Publius Papinius)'],
+  'Strabo': ['Strabo Amasensis'],
+  'Sulpicius Severus': ['Severus, Sulpicius'],
+  'Theodor Bergk': ['Theodorus Bergk'],
+  'Theodor Kock': ['Theodorus Kock'],
   'Theodoret of Cyrus': ['Theodoretus Cyrrhensis', 'Theodoretus', 'Theodoret'],
   'Thomas Aquinas': ['Aquinas', 'Thomas von Aquin', 'Thomas de Aquino'],
+  'Various authors': ['AA VV', 'AA VV (Auctores Varii)', 'Auctores Varii'],
+  'Varro': ['M. Terentius Varro'],
   'Virgil': ['Vergil', 'Vergilius', 'P. Vergilius Maro (Virgil)', 'Publius Vergilius Maro'],
+  'Vitruvius': ['Vitruvius Pollio'],
 };
 
 final _known = {
@@ -95,6 +172,26 @@ final _known = {
 
 /// The name under which [author] stands in lists, for one that has many.
 String knownAuthor(String author) => _known[plainName(author)] ?? author.trim();
+
+/// Titles under which our sources have the same work of an author.
+const _titles = <String, Map<String, List<String>>>{
+  'Pseudo-Dionysius': {
+    'De mystica theologia': ['The Mystical Theology', 'Mystical Theology'],
+    'De divinis nominibus': ['On the Divine Names', 'The Divine Names'],
+    'De caelesti hierarchia': ['The Celestial Hierarchy', 'De coelesti hierarchia'],
+  },
+};
+
+final _knownTitles = {
+  for (final MapEntry(key: author, value: works) in _titles.entries)
+    author: {
+      for (final MapEntry(key: title, value: others) in works.entries)
+        for (final other in [title, ...others]) plainName(other): title,
+    },
+};
+
+/// The title under which a work of [author] stands in lists, for one that has many.
+String knownTitle(String author, String title) => _knownTitles[author]?[plainName(title)] ?? title;
 
 /// Alternate names for lookup only. Matching a spelling does not establish
 /// that two works have the same author.

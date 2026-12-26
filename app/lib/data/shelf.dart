@@ -371,7 +371,11 @@ class Shelf extends ChangeNotifier
   /// - [hebrewNoDagesh] (`ss01`): vowels & shin/sin dots only
   /// - [hebrewKnownOnly] (`ss03`): known lexicon words only
   /// - [hebrewBareYhwh] (`ss04`): leave the Tetragrammaton bare
-  bool hebrewNoDagesh = false, hebrewKnownOnly = false, hebrewBareYhwh = false;
+  /// - [hebrewMishnah] (`ss06`): the Mishnah as in the Kaufmann manuscript
+  bool hebrewNoDagesh = false,
+      hebrewKnownOnly = false,
+      hebrewBareYhwh = false,
+      hebrewMishnah = false;
 
   /// Chooses the font for Hebrew texts and loads it on demand (cached locally).
   Future<void> showHebrewIn(
@@ -388,6 +392,7 @@ class Shelf extends ChangeNotifier
         tr('Loading font: {0}', [letters.family]),
         DiacriticsFontLoader.ensureLoaded(
           family: letters.family,
+          version: letters.version!,
           fileName: letters.fileName!,
           downloadUrl: letters.downloadUrl!,
           storage: _storage,
@@ -429,6 +434,7 @@ class Shelf extends ChangeNotifier
         tr('Loading font: {0}', [letters.family]),
         DiacriticsFontLoader.ensureLoaded(
           family: letters.family,
+          version: letters.version!,
           fileName: letters.fileName!,
           downloadUrl: letters.downloadUrl!,
           storage: _storage,
@@ -553,6 +559,7 @@ class Shelf extends ChangeNotifier
       hebrewNoDagesh = s['hebrewNoDagesh'] as bool? ?? false;
       hebrewKnownOnly = s['hebrewKnownOnly'] as bool? ?? false;
       hebrewBareYhwh = s['hebrewBareYhwh'] as bool? ?? false;
+      hebrewMishnah = s['hebrewMishnah'] as bool? ?? false;
       greekLetters = GreekLetters.values.asNameMap()[s['greekLetters']] ?? greekLetters;
       greekBreathingsOnly = s['greekBreathingsOnly'] as bool? ?? false;
       greekAcuteOnly = s['greekAcuteOnly'] as bool? ?? false;
@@ -578,6 +585,7 @@ class Shelf extends ChangeNotifier
       unawaited(
         DiacriticsFontLoader.ensureLoaded(
           family: hebrewLetters.family,
+          version: hebrewLetters.version!,
           fileName: hebrewLetters.fileName!,
           downloadUrl: hebrewLetters.downloadUrl!,
           storage: _storage,
@@ -588,6 +596,7 @@ class Shelf extends ChangeNotifier
       unawaited(
         DiacriticsFontLoader.ensureLoaded(
           family: greekLetters.family,
+          version: greekLetters.version!,
           fileName: greekLetters.fileName!,
           downloadUrl: greekLetters.downloadUrl!,
           storage: _storage,
@@ -1000,6 +1009,7 @@ class Shelf extends ChangeNotifier
       'hebrewNoDagesh': hebrewNoDagesh,
       'hebrewKnownOnly': hebrewKnownOnly,
       'hebrewBareYhwh': hebrewBareYhwh,
+      'hebrewMishnah': hebrewMishnah,
       'greekLetters': greekLetters.name,
       'greekBreathingsOnly': greekBreathingsOnly,
       'greekAcuteOnly': greekAcuteOnly,
@@ -1371,7 +1381,8 @@ class Shelf extends ChangeNotifier
       throw StateError('Install marks-older-hebrew-rules for Kaufmann readings.');
     }
     final model = mishnah ? mishnahRules : normal;
-    final helper = helperOf(this, model, info.language);
+    // Who chooses the readings of Kaufmann wants those, not what the model makes of them.
+    final helper = mishnah ? null : helperOf(this, model, info.language);
     await _change(id, cancel, (text) async {
       final read = model == null
           ? null

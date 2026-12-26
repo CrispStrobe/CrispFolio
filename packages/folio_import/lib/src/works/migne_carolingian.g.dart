@@ -143,4 +143,19 @@ migne-carolingian.agobardus-de-iudaicis-superstitionibus	la	52	Agobardus Lugdune
 migne-carolingian.agobardus-de-modo-regiminis-ecclesiastici	la	16	Agobardus Lugdunensis	De modo regiminis ecclesiastici	Migne, Patrologia Latina 104	%;228316
 migne-carolingian.agobardus-de-privilegio-et-jure-sacerdotii	la	37	Agobardus Lugdunensis	De privilegio et jure sacerdotii	Migne, Patrologia Latina 104	%;228255
 migne-carolingian.agobardus-flebilis-epistola-de-divisione-imperii	la	8	Agobardus Lugdunensis	Flebilis epistola de divisione imperii	Migne, Patrologia Latina 104	%;228323
+migne-carolingian.remigius-in-genesim	la	230	Remigius Antissiodorensis	Commentarius in Genesim	Migne, Patrologia Latina 131	CAPUT,^@;263972
+migne-carolingian.remigius-in-psalmos	la	2112	Remigius Antissiodorensis	Enarrationes in Psalmos	Migne, Patrologia Latina 131	P?SALMUS|PSALMUS\.,¶;267600|207587
+migne-carolingian.remigius-homiliae	la	196	Remigius Antissiodorensis	Homiliae	Migne, Patrologia Latina 131	HOMILIA,¶;228625
+migne-carolingian.remigius-de-musica	la	93	Remigius Antissiodorensis	De musica	Migne, Patrologia Latina 131	¶;228626
+migne-carolingian.remigius-de-dedicatione	la	58	Remigius Antissiodorensis	De dedicatione ecclesiae	Migne, Patrologia Latina 131	¶;228636
+migne-carolingian.remigius-epistolae	la	18	Remigius Antissiodorensis	Epistolae (auctor incertus)	Migne, Patrologia Latina 131	EPISTOLA,¶;256320
+migne-carolingian.remigius-lugdunensis-de-tribus-epistolis	la	220	Remigius Lugdunensis	De tribus epistolis	Migne, Patrologia Latina 121	CAPUT,¶;206345
+migne-carolingian.remigius-lugdunensis-de-veritate	la	145	Remigius Lugdunensis	De veritate tenenda Scripturae	Migne, Patrologia Latina 121	CAPUT,¶;207343
+migne-carolingian.remigius-lugdunensis-de-damnatione	la	48	Remigius Lugdunensis	De damnatione generali per Adam	Migne, Patrologia Latina 121	¶;206349
+migne-carolingian.odo-collationes	la	347	Odo Cluniacensis	Collationes	Migne, Patrologia Latina 133	LIBER,%;208141
+migne-carolingian.odo-vita-geraldi	la	182	Odo Cluniacensis	Vita S. Geraldi	Migne, Patrologia Latina 133	LIBER,%,!from VITAE SANCTI GERALDI COMPENDIUM;230868
+migne-carolingian.odo-moralia-in-iob	la	1176	Odo Cluniacensis	Moralia in Job	Migne, Patrologia Latina 133	-LIBER,CAP,^@;267602
+migne-carolingian.odo-sermones	la	110	Odo Cluniacensis	Sermones	Migne, Patrologia Latina 133	SERMO,¶;228701
+migne-carolingian.odo-de-translatione-martini	la	33	Odo Cluniacensis	De translatione B. Martini (auctor incertus)	Migne, Patrologia Latina 133	%;228703
+migne-carolingian.odo-hymni	la	4	Odo Cluniacensis	Hymni	Migne, Patrologia Latina 133	=,/;253111
 ''';

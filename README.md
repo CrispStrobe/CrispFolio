@@ -362,13 +362,13 @@ reading order. A match suggests a passage to check and does not establish borrow
 
 ## Finding editions
 
-In the library, **All authors** searches downloadable texts across collections.
-Choose an initial or type a name, then open a work to compare languages and
-editions. The search recognizes alternate names such as *Nicolaus Cusanus*
-and *Nicholas of Cusa*. A name can start at any word, so *Platon* finds
-Plato and skips *Neoplatonicus*. **Browse by author and work** lets you drill down to a specific
-source and variant. In the reader, **Translations and other editions** lists
-related texts with your preferred languages first.
+In the library, **Browse by author and work** lists all texts and facsimiles across
+collections. Choose an initial or type a name, then open a work to compare its
+languages, sources and editions. The search recognizes alternate names such as
+*Nicolaus Cusanus* and *Nicholas of Cusa*. A name can start at any word, so
+*Platon* finds Plato and skips *Neoplatonicus*. **By source** lists the collections one by one.
+In the reader, **Translations and other editions** in the menu lists related
+texts with your preferred languages first.
 
 ## Checking parallel search
 

@@ -47,7 +47,8 @@ class WorkTexts extends StatelessWidget {
         for (final (:language, :variants) in groups)
           if ([
                 for (final t in variants)
-                  if (!without.contains(t.id)) t,
+                  // A facsimile cannot stand beside a text.
+                  if (!without.contains(t.id) && !(reading != null && t.isScan)) t,
               ]
               case final texts when texts.isNotEmpty) ...[
             SectionTitle(trLanguage(language)),
@@ -57,14 +58,17 @@ class WorkTexts extends StatelessWidget {
                 child: Text(source, style: theme.labelMedium),
               ),
               for (final t in some)
-                OfferTile(
-                  t.entry,
-                  key: ValueKey(t.id),
-                  // Bibles have names, though.
-                  inWork: work.title == work.author ? null : work.shownTitle,
-                  onRead: onRead == null ? null : () => onRead!(t.id),
-                  onGet: onGet == null ? null : () => onGet!(t.id),
-                ),
+                if (t.isScan)
+                  ?t.facsimile?.tile()
+                else
+                  OfferTile(
+                    t.entry,
+                    key: ValueKey(t.id),
+                    // Bibles have names, though.
+                    inWork: work.title == work.author ? null : work.shownTitle,
+                    onRead: onRead == null ? null : () => onRead!(t.id),
+                    onGet: onGet == null ? null : () => onGet!(t.id),
+                  ),
             ],
           ],
       ],

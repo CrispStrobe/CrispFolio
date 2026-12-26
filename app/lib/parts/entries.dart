@@ -178,13 +178,10 @@ class _EntryState extends State<_Entry> {
             style: readingStyle(context, info.language, shelf.textSize * 1.15),
             textDirection: info.rightToLeft ? TextDirection.rtl : null,
           ),
-          Text(
-            e['possibleMatch'] == true
-                ? tr('Possible match · {0}', [info.shownTitle])
-                : info.shownTitle,
-            style: Theme.of(context).textTheme.bodySmall,
+          SourceCredit(
+            info,
+            name: e['possibleMatch'] == true ? tr('Possible match · {0}', [info.shownTitle]) : null,
           ),
-          SourceCredit(info),
           // A long article begins with forms and places. This says first what the word means.
           if (long && e['gloss'] != null)
             Padding(

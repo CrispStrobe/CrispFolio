@@ -1,4 +1,5 @@
 import 'fold.dart';
+import 'misreadings.dart';
 import 'numbering.dart';
 import 'pack.dart';
 import 'refs.dart';
@@ -889,7 +890,8 @@ class CitationMatcher {
   static String _language(PackInfo info) => info.language.split('-').first;
 
   /// [targets] in the order in which to look into them: first Bibles in the
-  /// language of the source, then those that count verses as it does.
+  /// language of the source, then those that count verses as it does. A text that people
+  /// have read comes before the scan of the volume that it stands in.
   List<PackInfo> ranked(Iterable<PackInfo> targets) {
     final all = [
       for (final t in targets)
@@ -902,8 +904,9 @@ class CitationMatcher {
         for (final t in all)
           if (t.references == 'bible') t,
       ]..sort((a, b) => rank(a) != rank(b) ? rank(a) - rank(b) : a.id.compareTo(b.id)),
-      for (final t in all)
-        if (t.references != 'bible') t,
+      for (final scanned in [false, true])
+        for (final t in all)
+          if (t.references != 'bible' && t.notes.contains(misreadNote) == scanned) t,
     ];
   }
 

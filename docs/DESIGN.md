@@ -194,6 +194,26 @@ for passages like one in such a text, no model is needed then; for words of one'
   Of 646,000 words, 93 that had been read rightly were spoilt. The share before is lower the more can be
   compared, since a word that is put right joins two stretches. Stretches that are quite illegible cannot be
   compared, so whole volumes are worse than this.
+- `importColumns` (`scanned_columns.dart`) reads a scan in two columns from the DjVu XML of the Internet
+  Archive, which has the place of each word. The gap between the columns is the emptiest strip in the middle, and
+  may lean. Lines that run across it, headings and notes, divide the page into zones, and each column of a zone is read by
+  itself. Heads of pages, the letters A to D and slivers of the next page are left out. Notes below the text wait
+  for the end of the paragraph. The numbers of the columns, a third of them misread, go up by two from page to
+  page; the way through the book on which the most of them fit gives them all. They become marks like those
+  of the typed editions, so that “PL 122, 441” opens there. Words of the typed edition that are found in the
+  scan in the right order, before (read across the page) and after, both before misread words are corrected
+  (Migne 25 has 73.9 % after that, where it had 58.8 %):
+
+  | scan | compared with | in order before | in order after | anywhere |
+  | --- | --- | --- | --- | --- |
+  | Migne 122 | Eriugena, De divisione naturae | 62.0 % | 75.5 % | 76.8 % |
+  | Migne 25 | Jerome on Ezekiel | 48.5 % | 61.0 % | 62.6 % |
+  | Migne 76 | Gregory on Ezekiel | 45.4 % | 58.6 % | 61.8 % |
+  | Migne 64 | Boethius on Porphyry | 49.9 % | 57.5 % | 60.4 % |
+  | Migne 42 | Augustine, Contra Faustum | 76.9 % | 76.9 % | 78.1 % |
+
+  The shares are low because only runs of three words read without a mistake count. Of 588 columns that
+  the typed Eriugena marks, 576 begin at the same word, 11 within sixty words, and one is a page without columns.
 - `folio_tools/tool/corrected.dart` makes finished packs of scans corrected so, as `tool/corrected_works.json`
   lists them with the texts whose words it goes by; `generate_works.py` then offers them in place of the raw scan.
 - `folio_tools/tool/alignment_benchmark.dart` measures this. Words in the right Stephanus section,
