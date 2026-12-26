@@ -42,7 +42,9 @@ excluded. Each variant carries its source revision, hash, licence, credit,
 passage count, letter/word/mark counts, and split. Final-mark count is a coverage
 metric, not proof of correct grammatical iʿrāb. The source and manifest are
 leased against the HF head, with collision checks and byte-for-byte readback;
-no existing unrelated rows are removed. A corpus with inadequate mark coverage
+no existing unrelated rows are removed. For a full catalog rebuild, stage the
+released AR-VOC CSVs and their matching audit JSON under the output directory;
+the builder verifies each digest and retains the records. A corpus with inadequate mark coverage
 or duplicate references fails closed.
 
 Use one publication runner and no matrix. Publication is explicit on main,

@@ -82,6 +82,26 @@ class ArabicVocalizedTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     list(reviewed_witnesses(manifest))
 
+    def test_catalog_rebuild_retains_and_validates_released_witness(self):
+        from build_hf_catalog import Catalog, add_arabic_vocalized
+        data, record = edition(self.meta, "source", "ar", self.rows, "url",
+                               "credit", "CC-BY-4.0", "note")
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / record["variants"]["path"]
+            path.parent.mkdir(parents=True)
+            path.write_bytes(data)
+            audit = json.dumps({"records": [record]}).encode()
+            (root / "audit").mkdir()
+            (root / "audit" / f"arabic-vocalized-{sha(audit)[:16]}.json").write_bytes(audit)
+            c = Catalog(tmp)
+            self.assertEqual(add_arabic_vocalized(c), 1)
+            c.write()
+            self.assertIn(record["variants"]["id"], load_jsonl((root / "manifest.jsonl").read_bytes()))
+            path.write_bytes(b"changed")
+            with self.assertRaises(ValueError):
+                add_arabic_vocalized(Catalog(tmp))
+
     def test_duplicate_catalog_id_rejected(self):
         with self.assertRaises(ValueError):
             load_jsonl(b'{"id":"a"}\n{"id":"a"}\n')
