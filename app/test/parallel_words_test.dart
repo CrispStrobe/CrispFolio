@@ -115,6 +115,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tapWord(tester, 'δῶρα');
+    expect(find.text('Most frequent after'), findsNothing);
     await tester.tap(find.text('Usage in this edition'));
     await tester.pumpAndSettle();
 
@@ -138,6 +139,13 @@ void main() {
     await tester.tap(find.text('Count in installed texts'));
     await tester.pumpAndSettle();
     expect(find.textContaining('δῶρα × 9 · Texts counted 2/2'), findsOneWidget);
+    await tester.tap(find.text('Usage in this edition'));
+    await tester.pumpAndSettle();
+    expect(find.text('Most distinctive after'), findsNothing);
+    await tester.tap(find.text('Usage in this edition'));
+    await tester.pumpAndSettle();
+    expect(find.text('Most distinctive after'), findsOneWidget);
+    expect(find.textContaining('Texts counted 2/2'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

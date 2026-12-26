@@ -542,3 +542,59 @@ Each five-foot report includes totals by book, correct counts per foot, incorrec
 reference keys and unresolved IDs. To evaluate another collection supply a
 UTF-8 TSV with no header, one unique reference, five-letter key and plain
 verse per row. Keep the keys out of the input text.
+
+## Plato and printed pauses
+
+The unchanged PR #36 Greek scanner was checked on six additional works
+from John H. Boyer's Plato Reader (CC0, Burnet's Greek text). The tool
+verifies each file by SHA-256, splits rows at speaker sigla and builds
+non-overlapping windows separately for each width. It drops incomplete
+tails and eight folded duplicates across the six works. Accents remain
+in the scanner input. The widths reuse text, and dialogue can quote
+verse, so these are acceptance rates on prose controls, not exact
+false-positive rates on individually labelled lines.
+
+| Words | Windows | Ordinary accepted | Mixed accepted |
+| --- | ---: | ---: | ---: |
+| 6 | 23,283 | 3,093 | 264 |
+| 7 | 19,808 | 2,553 | 243 |
+| 8 | 17,148 | 1,292 | 170 |
+| 9 | 15,123 | 460 | 80 |
+| Total | 75,362 | 7,398 (9.82%) | 757 (1.00%) |
+
+Nine-word mixed acceptance was 0.53%. Counts were 4/470 in Euthyphro,
+2/907 in Apology, 4/409 in Crito, 15/2,329 in Phaedo, 6/1,812 in
+Symposium and 49/9,196 in Republic.
+
+The second check uses printed marks from two public-domain grammars.
+[Babbitt, §701.2](https://www.drbreinlinger.de/Public/Greek/Babbitt.htm)
+(1902) supplies four Greek examples.
+[Bennett, §368.3a–c](https://www.gutenberg.org/ebooks/15665) (1918)
+supplies three Latin examples. We score the main fourth-foot cut in
+Bennett b, excluding its companion in the second foot. The check requires
+the word, foot and position within the foot to agree. A diaeresis at a
+foot boundary does not count. The annotations are independent, but
+familiar lines such as the openings of the Iliad and Odyssey recur.
+These examples test interpretation of marks, not generalisation to unseen verse.
+
+| Printed marks | Among candidates | Standard first | Contextual first |
+| --- | ---: | ---: | ---: |
+| Babbitt | 4/4 | 4/4 | 4/4 |
+| Bennett | 3/3 | 2/3 | 1/3 |
+
+Both scanner modes gave these counts. Both rankings missed the pause
+after *graviora* in Bennett c. The contextual ranking also missed
+Bennett a. The reader keeps the standard ranking and shows alternatives.
+
+Run from the repository root. Downloads are for local evaluation only.
+
+```sh
+work=$(mktemp -d)
+rev=f6bef505cf1e977965a31dbbe545a1c726bb13e1
+for title in euthyphro apology crito phaedo symposium republic; do
+  curl -fsSL "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$rev/authors/plato/works/$title/plato-reader/grc.json" -o "$work/$title.json" || exit 1
+done
+cd packages/folio_tools
+dart run tool/evaluate_plato.dart "$work"
+dart run tool/evaluate_pauses.dart
+```

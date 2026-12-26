@@ -124,6 +124,30 @@ Five additional unjudged references appeared in Latin automatic results,
 including three other passages with similar introductory wording for
 Matthew 3.3. Review these separately before interpreting precision.
 
+### Repeated Latin introductions
+
+Compared with PR #36 on the same packs, automatic search discounts a
+later match when every shared source position already occurs in at least
+three stronger results. This applies to single-passage Latin selections
+of 5–64 tokens without a shared lemma layer. No candidate is removed.
+Explicit modes retain their original ordering.
+
+| Automatic queries | Mean recall@10 before → after | MRR@10 before → after | Control hits |
+| --- | --- | --- | --- |
+| Previous 30 Latin cases including Augustine | 88.33% → 91.67% | .5798 → .5892 | 0 → 0 |
+| Twelve Vulgate cases within those 30 | 79.17% → 87.50% | .5188 → .5355 | 0 → 0 |
+| Twelve additional letter cases | 66.67% → 66.67% | .5833 → .5833 | 0 → 0 |
+
+Deuteronomy 25.4 rose from eleventh to fifth for 1 Corinthians 9.9.
+Hosea 11.1 rose from sixth to fourth for Matthew 2.15. The additional
+cases returned identical results, so the gain remains confined to the
+earlier sample. Controls do not measure precision over all unjudged hits.
+
+Matthew 5.4 and Psalm 36.11 share *terram* but differ on *mites / mansueti*
+and *possidebunt / hereditabunt*. John 19.37 and Zechariah 12.10 share
+*quem* but use *transfixerunt / confixerunt*. These common words alone
+are weak evidence. The ranking change leaves both misses visible.
+
 ## Word usage
 
 Linux x64, Intel Xeon Platinum 8573C, Dart 3.14.5 AOT. Three alternating
@@ -146,6 +170,8 @@ Greek and 3,246 and 2,762 in Hebrew.
 
 The Flutter widget suite exercises headword positions at 659 and 660
 logical pixels with normal text, 768 and 1366 at 200%, and 1024 at 150%.
+Hebrew checks include 744 and 1024 at 150% and 1299 and 1300 at 200%.
+Usage tests open, close and reopen the panel. Closed panels skip counting.
 It also covers tapping paired words, filtering installed texts, reader
 navigation, Greek metre suggestions and the priority of stored readings.
 Run from `app/` with dependencies installed.
@@ -183,7 +209,7 @@ grep '^vulgata' tool/parallel_cases.tsv > "$work/latin.tsv"
 for lang in sblgnt vulgata; do
   grep "^$lang" tool/parallel_check.tsv > "$work/$lang.tsv"
 done
-for cases in tool/parallel_{synoptic,augustine,latin}.tsv "$work"/*.tsv; do
+for cases in tool/parallel_{synoptic,augustine,latin,letters}.tsv "$work"/*.tsv; do
   out="$work/$(basename "$cases" .tsv)"
   "$work/bench" "$cases" > "$out.jsonl"
   python3 ../../tool/review_parallels.py < "$out.jsonl" > "$out.json"

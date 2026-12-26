@@ -1,6 +1,7 @@
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/parts/entries.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,7 +9,11 @@ import 'support.dart';
 
 void main() {
   testWidgets('dictionary columns respond to width and enlarged text', (tester) async {
-    final shelf = await shelfWith([greek(), latin()]);
+    final shelf = await shelfWith([
+      greek(),
+      latin(),
+      importPlain('דָּבָר', info('wlc', 'hbo', 'plain')),
+    ]);
     tester.view
       ..physicalSize = const Size(1366, 1024)
       ..devicePixelRatio = 1;
@@ -21,7 +26,9 @@ void main() {
     };
 
     final entries = [entry('gnt', 'λόγος'), entry('vulgate', 'verbum')];
-    Future<void> check(double width, double scale, bool paired) async {
+    Future<void> check(double width, double scale, bool paired, {bool hebrew = false}) async {
+      final word = hebrew ? 'דָּבָר' : 'verbum';
+      entries[1] = entry(hebrew ? 'wlc' : 'vulgate', word);
       final child = ShelfScope(shelf: shelf, child: Entries(entries));
       await tester.pumpWidget(
         MaterialApp(
@@ -35,7 +42,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       final a = tester.getTopLeft(find.text('λόγος'));
-      final b = tester.getTopLeft(find.text('verbum'));
+      final b = tester.getTopLeft(find.text(word));
       expect(b.dx > a.dx, paired);
       expect(b.dy > a.dy, !paired);
       expect(tester.takeException(), isNull);
@@ -46,5 +53,9 @@ void main() {
     await check(768, 2, false);
     await check(1024, 1.5, true);
     await check(1366, 2, true);
+    await check(744, 1.5, false, hebrew: true);
+    await check(1024, 1.5, true, hebrew: true);
+    await check(1299, 2, false, hebrew: true);
+    await check(1300, 2, true, hebrew: true);
   });
 }
