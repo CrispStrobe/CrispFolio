@@ -26,6 +26,16 @@ SAMPLE = {
 
 
 class HistoricalOcrTests(unittest.TestCase):
+    def test_continuous_reading(self):
+        def page(n, lines, kind="paragraph"):
+            return {"page": {"printed_page": str(n), "blocks": [{"type": kind, "lines": lines}]}}
+        a = page(1, ["Vor-", "und Nachteil. -", "Particular=", "Concilien. Ge⸗"])
+        self.assertEqual(ho.continuous_reading([a, page(2, ["ſchichte"])]),
+                         "Vor- und Nachteil. - Particular-Concilien. Geschichte")
+        self.assertTrue(ho.continuous_reading([a, page(3, ["ſchichte"])]).endswith("Ge⸗\n\nschichte"))
+        self.assertTrue(ho.continuous_reading([a, page(2, ["text"], "footnote")]).endswith("Ge⸗\n\ntext"))
+        self.assertTrue(ho.diplomatic_page_text(a).endswith("Concilien. Ge⸗"))
+
     def test_extract_json_object_from_fenced_response(self):
         raw = "Here is the result:\n```json\n{\"page\": {\"blocks\": []}}\n```\nDone."
         self.assertEqual({"page": {"blocks": []}}, ho.extract_json_object(raw))

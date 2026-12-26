@@ -78,4 +78,30 @@ a third repair. Transport and malformed JSON retries count separately. Confidenc
 self-reported. Preserve catchwords and repeated numbers in the diplomatic transcription.
 Inspect suspected section signs, long s, hyphenation and footnote placement against the scan.
 ALTO encodes text without inferred boxes. The pack preserves lines and page-level notes.
-A human reference sample is needed for a character error rate.
+
+## Reading and auditing a run
+
+Python and Dart write `reading/<id>.txt`. The app exports the same reading layer
+via **TXT**. It omits running headers and page numbers, folds long s and joins
+explicitly divided words across consecutive numbered pages when both adjacent
+blocks are paragraphs. Check the German heuristics for suspended compounds and
+capitalised second elements when transcribing another language. The export keeps
+notes and other blocks in scan order. Resolving catchwords, note continuations and
+unmarked paragraph joins requires editorial decisions.
+
+Run the offline audit against a Python or Dart pages directory or a GUI export.
+Supply UTF-8 reference files named by printed page, such as `refs/114.txt`, with
+printed number, running header if present, markers and diplomatic line breaks.
+
+```sh
+python3 tool/historical_audit.py run/pages --refs refs > audit.json
+python3 tool/historical_audit.py book.json > flags.json
+```
+
+Check page order before interpreting flags. Directories sort by natural page ID.
+Freeze independently transcribed references before inspecting the OCR. Identify
+the reviewers and report ambiguous readings. Model-generated references can
+share OCR errors. Report comparisons after corrections as in-sample agreement.
+The audit pools Levenshtein edits over reference lengths, with whitespace tokens
+for WER. It normalizes NFC, whitespace and line-end division glyphs. The separate
+folded CER also treats long s as s. Flags are suggestions for inspection only.

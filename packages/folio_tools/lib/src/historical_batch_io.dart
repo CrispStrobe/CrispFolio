@@ -262,6 +262,7 @@ Future<int> historicalBatchCli(
   cancel.throwIfCancelled();
   await text('alto/$id.alto.xml', book.alto());
   await text('tei/$id.tei.xml', book.tei());
+  await text('reading/$id.txt', book.readingText);
   await save('packs/$id.folio', book.pack());
   await text(
     '$id.manifest.json',
