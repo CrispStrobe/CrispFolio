@@ -26,6 +26,13 @@ class AjurrumiyyaTests(unittest.TestCase):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 extract(raw)
 
+    def test_unproofread_exception_is_revision_specific(self):
+        raw = page("كَلَامٌ", 1)
+        self.assertEqual(extract(raw, witness=(4, 600831))[1], 1)
+        for key in [(4, 1), (5, 600831)]:
+            with self.assertRaises(ValueError):
+                extract(raw, witness=key)
+
     def test_missing_revision_is_rejected(self):
         with self.assertRaises(ValueError):
             acquire({"pages": [{"page": 2, "revid": 42}]}, [])

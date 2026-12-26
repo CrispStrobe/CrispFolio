@@ -36,7 +36,8 @@ jobs:
               print(p['title'], r['revid'], hashlib.sha256(raw.encode()).hexdigest(),
                     re.findall(r'\{\{[^{}|]*', body)[:12], re.findall(r'<[^>]+>',body)[:10])
               try:
-                  extract(raw, last=p['title'].endswith('/21'))
+                  n = int(p['title'].rsplit('/', 1)[-1])
+                  extract(raw, witness=(n, r['revid']), last=n == 21)
               except ValueError as exc:
                   print('review', str(exc), repr(body[:95]), repr(body[-165:]))
           PY

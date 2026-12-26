@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Acquire the proofread 1324 AH Ajurrumiyya witness; no inferred diacritics."""
+"""Acquire the scan-backed 1324 AH Ajurrumiyya witness; no inferred diacritics."""
 import argparse
 import html
 import json
 from pathlib import Path
 import re
+import unicodedata
 from urllib.parse import quote
 
-from mirror_arabic_vocalized import edition, publish, sha, stats
+from mirror_arabic_vocalized import WORD, edition, publish, sha, stats
 from mirror_tashkeela import lines
 from mirror_wikisource_maqamat import api, RIGHTS, TERMS
 
 REGISTRY = Path(__file__).with_name("wikisource_ajurrumiyya.json")
 NOINCLUDE = re.compile(r"<noinclude\b[^>]*>(.*?)</noinclude\s*>", re.I | re.S)
-QUALITY = re.compile(r'<pagequality\b[^>]*\blevel\s*=\s*["\']([34])["\']', re.I)
+QUALITY = re.compile(r'<pagequality\b[^>]*\blevel\s*=\s*["\']([134])["\']', re.I)
 COLOPHON = "تم بحمد الله طبع متن الآجرومية"
 
 
@@ -21,11 +22,11 @@ def dump(obj):
     return json.dumps(obj, ensure_ascii=False, indent=2).encode() + b"\n"
 
 
-def extract(raw, *, last=False):
+def extract(raw, *, last=False, witness=None):
     """Strip only reviewed layout markup; reject anything ambiguous."""
     quality = QUALITY.findall(raw)
-    if len(quality) != 1:
-        raise ValueError("not a uniquely identified proofread or validated page")
+    if len(quality) != 1 or (quality == ["1"] and witness != (4, 600831)):
+        raise ValueError("unexpected page quality")
     text = NOINCLUDE.sub("", raw)
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
     # A piped internal link carries its display text; plain link its title.
@@ -66,10 +67,13 @@ def acquire(registry, pages):
         if title != registry["source_page_prefix"] + str(n):
             raise ValueError(f"source title mismatch at page {n}")
         raw = revision["slots"]["main"]["content"]
-        cleaned, quality = extract(raw, last=n == registry["pages"][-1]["page"])
+        cleaned, quality = extract(raw, witness=(n, rid), last=n == registry["pages"][-1]["page"])
         page_rows = [(f"{n}.{ref}", text) for ref, text in lines(cleaned.encode())]
         if not page_rows:
             raise ValueError(f"empty page {n}")
+        tokens = WORD.findall(unicodedata.normalize("NFC", " ".join(t for _, t in page_rows)))
+        if quality != p["quality"] or sha(" ".join(tokens).encode()) != p["rendered_tokens_sha256"]:
+            raise ValueError(f"page {n}: review markup against pinned rendered transcription")
         rows.extend(page_rows)
         oldid = "https://ar.wikisource.org/w/index.php?oldid=" + str(rid)
         history = "https://ar.wikisource.org/w/index.php?title=" + quote(title) + "&action=history"
@@ -84,7 +88,7 @@ def acquire(registry, pages):
               "Layout and printer's colophon removed; whitespace segmented; "
               "no inferred diacritics. CC BY-SA 4.0 applies to the adaptation.")
     note = (registry["scope"] + " Edition dated " + registry["edition_date"] +
-            "; source transcription proofread or validated, not independently collated. "
+            "; 2 pages validated, 17 proofread, 1 awaiting correction. "
             "Tier B, separately downloadable; unassigned split.")
     data, record = edition(registry["work"], "arabic-wikisource-1324ah", "ar-vocalized", rows,
                            "https://ar.wikisource.org/wiki/" + quote(registry["source_title"]),
