@@ -10,7 +10,8 @@ full=${GIT_HASH_FULL:-$(git rev-parse HEAD)}
 version=$(sed -n 's/^version:[[:space:]]*//p' app/pubspec.yaml | head -1)
 [ -n "$version" ] || { echo 'No version in app/pubspec.yaml' >&2; exit 1; }
 
-set -- --no-web-resources-cdn --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$full"
+# Keep optional screens and tools out of the initial Wasm module.
+set -- --wasm --enable-wasm-deferred-loading --no-web-resources-cdn --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$full"
 store=""
 if [ "${FOLIO_STORE_BUILD:-}" = true ]; then
   set -- "$@" --dart-define=FOLIO_STORE_BUILD=true
@@ -18,7 +19,12 @@ if [ "${FOLIO_STORE_BUILD:-}" = true ]; then
 fi
 (cd app && flutter build web "$@")
 site=app/build/web
-# The worker for long work beside the page.
+python3 tool/web_startup.py
+# The worker starts on the first job. Match the renderer's runtime, retaining
+# the JS worker for older browsers and failed Wasm initialization.
+(cd app && dart compile wasm -O2 --no-source-maps \
+  -DGIT_HASH="$hash" -DGIT_HASH_FULL="$full" $store \
+  lib/worker.dart -o build/web/worker.wasm)
 (cd app && dart compile js -O2 --no-source-maps \
   -DGIT_HASH="$hash" -DGIT_HASH_FULL="$full" $store \
   lib/worker.dart -o build/web/worker.js && rm -f build/web/worker.js.deps)
@@ -26,8 +32,8 @@ site=app/build/web
 sed -i.bak 's|<base href="/">|<base href="./">|' "$site/index.html"
 rm "$site/index.html.bak"
 grep -q '<base href="./">' "$site/index.html"
-# Debug symbols, and engines that only builds with --wasm load.
-find "$site/canvaskit" \( -name '*.symbols' -o -name 'skwasm*' -o -name 'wimp*' \) -delete
+# Debug symbols are not needed by either renderer.
+find "$site/canvaskit" -name '*.symbols' -delete
 # Version and GitHub commit of this build, also available to static checks.
 printf '{\n  "name": "CrispFolio",\n  "version": "%s",\n  "gitHash": "%s",\n  "commit": "%s"\n}\n' \
   "$version" "$hash" "$full" > "$site/version.json"

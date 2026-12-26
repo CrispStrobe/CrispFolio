@@ -4,7 +4,9 @@ import 'package:crispfolio/data/arabic_letters.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/pages/search_page.dart';
+import 'package:crispfolio/parts/details.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
@@ -39,6 +41,74 @@ void main() {
 
   String written(WidgetTester tester) =>
       tester.widget<TextField>(find.byType(TextField)).controller!.text;
+
+  testWidgets('Arabic Word Study shows dictionary relations and parallel concordance', (
+    tester,
+  ) async {
+    final original = ImportResult(
+      PackBuilder(info('prophecy', 'ar', 'plain'))
+        ..passage('1.1')
+        ..token('النبوة', after: ' ', layers: {'lemma': 'النب', 'guess': 'yes'})
+        ..token('حق', after: '.')
+        ..passage('2.1')
+        ..token('النب', after: '.', layers: {'lemma': 'النب'}),
+    );
+    final parallel = ImportResult(
+      PackBuilder(info('prophecy-en', 'en', 'plain'))
+        ..passage('1.1')
+        ..token('Prophethood', after: ' ')
+        ..token('is', after: ' ')
+        ..token('true', after: '.'),
+    );
+    final chainbank = importArabicChainBank(
+      'PAR_LEMMA_AR,PAR_POS,ROOT,LEMMA_Ar,POS,GLOSS\n'
+      'ن.ب.و,root,n.b.w,نُبُوَّة,noun,prophethood\n'
+      'نُبُوَّة,noun,n.b.w,نَبِيّ,noun,prophet\n',
+      info('arabic-chainbank', 'ar', 'lexicon'),
+    );
+    final lisan = importLisanOpenIti([
+      '### \$ نبأ: النبأ: الخبر',
+    ], info('lisan-ar', 'ar', 'lexicon'));
+    final s = await shelf([original, parallel, chainbank, lisan]);
+    final pack = await s.open('prophecy'), other = await s.open('prophecy-en');
+    await show(tester, s, desktop);
+    String? search;
+    tester
+        .state<NavigatorState>(find.byType(Navigator).first)
+        .push(
+          MaterialPageRoute<void>(
+            builder: (_) => Scaffold(
+              body: DetailView(
+                detail: Detail.word(pack, 0),
+                beside: (_) => other,
+                onSearch: (q) => search = q,
+              ),
+            ),
+          ),
+        )
+        .ignore();
+    await tester.pumpAndSettle();
+    final study = find.text('Word study');
+    await tester.ensureVisible(study);
+    await tester.tap(study);
+    await tester.pumpAndSettle();
+    final dialog = find.byType(AlertDialog);
+    Finder inDialog(Finder finder) => find.descendant(of: dialog, matching: finder);
+    expect(inDialog(find.text('1 occurrences in this text')), findsOneWidget);
+    expect(inDialog(find.text('Prophethood is true.')), findsOneWidget);
+    expect(inDialog(find.text('ن ب أ')), findsOneWidget);
+    expect(inDialog(find.text('ن ب و')), findsOneWidget);
+    final entries = inDialog(find.text('Dictionary articles'));
+    await tester.ensureVisible(entries);
+    await tester.tap(entries);
+    await tester.pumpAndSettle();
+    expect(inDialog(find.textContaining('النبأ: الخبر', findRichText: true)), findsOneWidget);
+    final relative = inDialog(find.widgetWithText(ActionChip, 'نَبِيّ'));
+    await tester.ensureVisible(relative);
+    await tester.tap(relative);
+    await tester.pumpAndSettle();
+    expect(search, '"نَبِيّ"');
+  });
 
   testWidgets('Arabic is typed in Latin letters when an Arabic text is searched', (tester) async {
     final s = await shelf([_arabic()]);

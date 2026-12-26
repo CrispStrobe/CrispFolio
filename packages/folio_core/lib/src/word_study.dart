@@ -11,7 +11,7 @@ import 'pack.dart';
 import 'strongs.dart';
 
 /// One sample occurrence of the studied word.
-typedef StudySample = ({String ref, String form, String pos, String morph});
+typedef StudySample = ({String ref, String form, String pos, String morph, int token});
 
 /// Grammatical and distributional profile of one lemma or Strong's number in a
 /// single [Pack].
@@ -55,10 +55,22 @@ class WordStudy {
 /// Computes a Perseus / BibleWorks-style grammatical breakdown for [query] in
 /// [pack]. Automatically switches to the `strong` layer when [byStrong] is true
 /// or [query] looks like a Strong's number (`G3056`, `H7225`).
-WordStudy studyWord(Pack pack, String query, {bool? byStrong, int maxSamples = 10}) {
+/// [distinctPassages] samples one occurrence per passage while counting all.
+WordStudy studyWord(
+  Pack pack,
+  String query, {
+  bool? byStrong,
+  bool byForm = false,
+  int maxSamples = 10,
+  bool distinctPassages = false,
+}) {
   final trimmed = query.trim();
-  final useStrong = byStrong ?? isStrongNumber(trimmed);
-  final layerName = useStrong ? 'strong' : 'lemma';
+  final useStrong = !byForm && (byStrong ?? isStrongNumber(trimmed));
+  final layerName = byForm
+      ? 'text'
+      : useStrong
+      ? 'strong'
+      : 'lemma';
   final keyLayer = pack.layer(layerName);
   if (keyLayer == null || trimmed.isEmpty) {
     return WordStudy(
@@ -119,8 +131,9 @@ WordStudy studyWord(Pack pack, String query, {bool? byStrong, int maxSamples = 1
 
       if (section.isNotEmpty) sections.update(section, (n) => n + 1, ifAbsent: () => 1);
 
-      if (samples.length < maxSamples) {
-        samples.add((ref: ref, form: form, pos: pos, morph: morph));
+      if (samples.length < maxSamples &&
+          (!distinctPassages || samples.isEmpty || samples.last.ref != ref)) {
+        samples.add((ref: ref, form: form, pos: pos, morph: morph, token: t));
       }
     }
   }

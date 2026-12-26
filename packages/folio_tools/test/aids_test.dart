@@ -66,6 +66,13 @@ void main() {
     expect(ids(_info('de'), AidKind.dictionary), containsAll(['wikt-de', 'odenet']));
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
     expect(ids(_info('fa'), AidKind.dictionary), ['wikt-fa']);
+    if (!storeBuild) {
+      expect(ids(_info('ar'), AidKind.dictionary, ['en']).take(3), [
+        'lane-ar',
+        'lisan-ar',
+        'arabic-chainbank',
+      ]);
+    }
     expect(ids(_info('ar'), AidKind.points), ['vandyck', 'marks-arabic']);
     // The model for modern Hebrew makes the Bible worse.
     const older = ['marks-older-hebrew-rules', 'marks-older-hebrew'];

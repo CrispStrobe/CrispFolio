@@ -7,6 +7,7 @@ import 'quran.dart';
 import 'refs.dart';
 import 'unicode.dart';
 
+part 'candidate_table.dart';
 part 'pack_info.dart';
 part 'annotation.dart';
 part 'pack_builder.dart';
@@ -23,6 +24,7 @@ const wordLayers = {'refers', 'subject', 'frame', 'head'};
 
 bool _isIndexed(String layer) =>
     layer != 'after' &&
+    layer != 'camelCandidates' &&
     !_english.contains(layer) &&
     !wordLayers.contains(layer) &&
     !layer.startsWith('link:');
@@ -55,7 +57,11 @@ void _layer(
   for (var i = 0; i < column.length; i++) {
     counts[col[i] = ids[column[i]]!]++;
   }
-  _strings(sections, name, terms);
+  if (name == 'camelCandidates') {
+    _candidateTable(sections, name, terms);
+  } else {
+    _strings(sections, name, terms);
+  }
   sections['$name.c'] = terms.length <= 0x10000
       ? Uint16List.fromList(col).buffer.asUint8List()
       : col.buffer.asUint8List();
@@ -257,6 +263,9 @@ class Pack {
 
   Strings _table(String name) {
     final offsets = _words('$name.o'), data = _require('$name.s');
+    if (name == 'camelCandidates' && _section('$name.fragments.o') != null) {
+      return _CandidateStrings(offsets, data, _table('$name.fragments'));
+    }
     if (offsets.isEmpty || offsets.last > data.length) {
       throw const FormatException('Truncated pack');
     }
@@ -301,7 +310,12 @@ class Pack {
   /// Layers a query can name.
   List<String> get searchLayers => [
     for (final n in layerNames)
-      if (n != 'after' && n != 'word' && n != 'marks' && !n.endsWith('~') && !n.startsWith('link:'))
+      if (n != 'camelCandidates' &&
+          n != 'after' &&
+          n != 'word' &&
+          n != 'marks' &&
+          !n.endsWith('~') &&
+          !n.startsWith('link:'))
         n,
   ];
 
@@ -520,6 +534,8 @@ class Pack {
   Map<String, String> token(int token) => {
     for (final name in searchLayers)
       if (layer(name)!.value(token) case final v when v.isNotEmpty) name: v,
+    if (layer('camelCandidates')?.value(token) case final String raw when raw.isNotEmpty)
+      'camelCandidates': raw,
   };
 
   /// The page [token] is on, if the source marks pages.

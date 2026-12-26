@@ -1,0 +1,81 @@
+group	ref	token	verdict	note
+mawardi	ch_02_arabic_tts_dataset_192	4	agrees	Perfect verb in relative clause
+mawardi	ch_04_arabic_tts_dataset_315	9	agrees	Passive perfect introduces a report
+mawardi	ch_05_arabic_tts_dataset_518	4	agrees	Preposition governs the following noun phrase
+mawardi	ch_06_arabic_tts_dataset_549	5	agrees	Preposition with a relative pronoun
+mawardi	ch_08_arabic_tts_dataset_271	1	agrees	Relative introduces what is administered
+mawardi	ch_08_arabic_tts_dataset_464	3	agrees	Form I doubled verb coordinated with the preceding verb
+mawardi	ch_09_arabic_tts_dataset_298	2	agrees	Subject of the preceding perfect verb
+mawardi	ch_10_arabic_tts_dataset_583	4	agrees	Negative imperative particle
+mawardi	ch_11_arabic_tts_dataset_391	1	agrees	Accusative adverb of direction
+mawardi	ch_11_arabic_tts_dataset_499	10	agrees	Object of the perfect verb
+mawardi	ch_12_arabic_tts_dataset_183	1	agrees	Nominative topic after ammā
+mawardi	ch_12_arabic_tts_dataset_528	5	agrees	Perfect following qad
+mawardi	ch_14_arabic_tts_dataset_272	7	agrees	Interrogative adverb
+mawardi	ch_15_arabic_tts_dataset_109	4	agrees	Perfect in relative clause
+mawardi	ch_16_arabic_tts_dataset_283	6	agrees	Form V perfect following qad
+mawardi	ch_16_arabic_tts_dataset_572	7	agrees	Preposition before khalqihi
+mawardi	ch_17_arabic_tts_dataset_433	9	agrees	Genitive as second term of construct
+mawardi	ch_18_arabic_tts_dataset_311	4	agrees	Subjunctive after an
+mawardi	ch_19_arabic_tts_dataset_24	1	agrees	Relative introduces object of daʿ
+mawardi	ch_19_arabic_tts_dataset_556	7	agrees	Nominative predicate
+bukhari	1.1	7	agrees	Form II perfect opens narration
+bukhari	1.2	88	agrees	Preposition and object pronoun
+bukhari	1.3	297	agrees	Jussive following lam
+bukhari	1.6	27	agrees	Perfect introduces quotation
+bukhari	1.7	150	agrees	Perfect introduces quotation
+bukhari	1.7	255	agrees	Accusative object of prohibition
+bukhari	1.7	471	unresolved	Dihya can be parsed as the subject or the messenger whom he sent
+bukhari	1.7	738	agrees	Form III indicative modifies the indefinite kitāb
+bukhari	27.1807	138	agrees	Accusative temporal adverb
+bukhari	27.1814	21	agrees	Genitive ibn agrees with Kaʿb after ʿan
+bukhari	27.1817	63	agrees	Perfect with attached object suffix
+bukhari	5.249	48	agrees	Accusative object of afāḍa
+bukhari	5.257	22	agrees	Genitive after attached preposition
+bukhari	5.259	49	agrees	Sequential conjunction
+bukhari	5.266	36	agrees	First-person perfect with attached object suffix
+bukhari	5.273	26	agrees	Genitive after min
+bukhari	5.276	11	agrees	Preposition before Kurayb
+bukhari	5.278	90	unresolved	The count follows an unusual construction with ḍarban
+bukhari	5.283	60	agrees	Negative particle with edition placement of fatḥa on alif
+bukhari	5.291	31	agrees	Perfect after idhā
+malik	1.1	32	agrees	Accusative object of akhkhara with edition placement of fatḥa on alif
+malik	1.12	10	agrees	Genitive after ʿani
+malik	1.16	9	agrees	Genitive diptote in the lineage
+malik	1.21	6	agrees	Preposition before ʿAbd Allāh
+malik	1.23	92	agrees	Locative preposition
+malik	1.25	51	agrees	Conjunction with independent third-person pronoun
+malik	1.26	49	agrees	Demonstrative after min
+malik	1.27	20	agrees	Clause-initial emphatic particle
+malik	1.29	7	agrees	Genitive appellation after ʿani
+malik	1.5	12	agrees	Genitive name Busr
+malik	1.8	17	agrees	Genitive adjective of the addressee
+malik	14.457	1	agrees	Proper name with final alif maqṣūra
+malik	14.460	15	agrees	Perfect introduces quotation
+malik	14.464	18	agrees	Genitive as second term of Abū Saʿīd
+malik	14.468	19	agrees	Reported clause with attached pronoun
+malik	58.1842	23	agrees	Partitive preposition
+malik	58.1843	5	agrees	Genitive diptote in the lineage
+malik	58.1848	21	agrees	Circumstantial conjunction with independent pronoun
+malik	58.1851	55	agrees	Genitive as second term of construct
+malik	58.1854	6	agrees	Genitive ibn agrees with ʿAbd Allāh
+qays	1.2	2	agrees	Accusative locative adverb
+qays	11.2	1	agrees	Accusative exclamative
+qays	15.2	1	incomplete	The form IV stem lacks the kasra on ʿayn
+qays	18.1	3	agrees	Genitive as second term of construct
+qays	20.1	1	incomplete	Short jussive taku lacks initial fatḥa
+qays	22.1	2	agrees	Dual nominative subject with second-person feminine suffix
+qays	29.1	2	agrees	Accusative object of ajaznā
+qays	32.2	1	agrees	Nominative predicate
+qays	37.1	2	incomplete	The explicit initial kasra of the preposition is missing
+qays	4.1	2	agrees	Genitive as second term of construct
+qays	42.2	3	agrees	Accusative locative adverb
+qays	48.1	1	agrees	Preposition with second-person suffix
+qays	50.2	2	agrees	Genitive as second term of construct
+qays	52.2	2	agrees	Nominative subject of zallat
+qays	56.2	2	agrees	Genitive after attached preposition
+qays	60.1	1	agrees	Preposition with first-person plural suffix
+qays	64.2	3	agrees	Genitive coordinated with shiwāʾin
+qays	68.1	2	agrees	Accusative object of tarā
+qays	72.2	1	agrees	Accusative objects coordinated across the verse
+qays	78.2	4	agrees	Genitive after min

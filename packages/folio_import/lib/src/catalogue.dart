@@ -5,6 +5,7 @@ import 'package:folio_core/folio_core.dart';
 
 import 'biblical.dart';
 import 'cross_references.dart';
+import 'dictionary.dart';
 import 'forms.dart';
 import 'inscriptions.dart';
 import 'islamicate.dart';
@@ -42,6 +43,9 @@ class CatalogueEntry {
       'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
       'b19dc9ccff504b28c79f89829f382187a2774fc9';
   static const ourPacks = '$ourFiles/packs';
+
+  /// Optional, versioned Arabic data files served separately from the app.
+  static const arabicPacks = 'https://crispstrobe.github.io/CrispFolio/readings/v1';
 
   /// A pack made beforehand, because its sources are too large for phones and
   /// browsers. `folio_tools/tool/dictionaries.dart` makes them.

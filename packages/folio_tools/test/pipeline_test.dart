@@ -50,6 +50,22 @@ void main() {
     return result;
   }
 
+  test('opening a Folio pack preserves its layers and can keep both copies', () {
+    final builder = PackBuilder(info('arabic-test', 'ar'))
+      ..passage('1.1')
+      ..token('النبوة', layers: {'camelCandidates': '[{"lex":"نُبُوَّة"}]'});
+    final bytes = builder.build();
+    final pack = Pack.open(bytes);
+    final imported = (name: 'prepared.folio', bytes: bytes);
+    final library = MemoryLibrary([pack]);
+    final work = CorpusImport(library, replace: false);
+    expect(work.earlier(imported)?.id, 'arabic-test');
+    final copy = Pack.open(work.add(imported).packs.single);
+    expect(copy.info.id, 'arabic-test-2');
+    expect(copy.layer('camelCandidates')?.value(0), '[{"lex":"نُبُوَّة"}]');
+    expect(copy.info.licence.id, pack.info.licence.id);
+  });
+
   group('translating a text', () {
     late HttpServer server;
 

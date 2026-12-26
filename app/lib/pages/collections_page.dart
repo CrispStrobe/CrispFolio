@@ -11,6 +11,7 @@ import '../parts/hits.dart';
 import '../parts/offers.dart';
 import '../parts/status_bar.dart';
 import '../words/words.dart';
+import 'medieval_sources_page.dart';
 
 /// Collections whose files this platform can fetch.
 final List<Collection> collectionsHere = [
@@ -113,6 +114,7 @@ typedef _Offer = (CatalogueEntry, String?, String?, String?);
 typedef _Listed = List<(Collection, List<Work>)>;
 
 class _CollectionsPageState extends State<CollectionsPage> {
+  List<MedievalReading> _scans = const [];
   late final Future<_Listed> _all = _load();
   late final _field = TextEditingController(text: widget.initialQuery ?? '');
   Timer? _pause;
@@ -124,6 +126,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
 
   /// Each index is a file of its own on the web, so they come side by side.
   Future<_Listed> _load() async {
+    if (widget.collection == null) _scans = await medievalReadings();
     final loaded = await Future.wait([
       for (final c in widget.collection == null ? collectionsHere : [widget.collection!])
         worksOf(c).then(
@@ -325,6 +328,12 @@ class _CollectionsPageState extends State<CollectionsPage> {
         langCounts[code] = (langCounts[code] ?? 0) + 1;
       }
     }
+    if (_byAuthor && _collectionId == null) {
+      for (final scan in _scans) {
+        final code = scan.info.language;
+        langCounts[code] = (langCounts[code] ?? 0) + 1;
+      }
+    }
     final languages = langCounts.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
 
     final selectedCol = _collectionId == null || _collectionId == _catalogueFilterId
@@ -436,11 +445,18 @@ class _CollectionsPageState extends State<CollectionsPage> {
 
   // Construct deeper groups only for the selected author. Never turn a
   // selection into a text query: e.g. Albert must not match his commentators.
-  Widget _authors(List<_Offer> found) {
-    final byName = <String, List<_Offer>>{};
+  Widget _authors(List<_Offer> found, List<MedievalReading> scans) {
+    final byName = <String, List<({PackInfo info, _Offer? offer, MedievalReading? scan})>>{};
     for (final item in found) {
-      final name = authorGroupOf(item.$1.info());
-      byName.putIfAbsent(name, () => []).add(item);
+      final info = item.$1.info();
+      byName.putIfAbsent(authorGroupOf(info), () => []).add((info: info, offer: item, scan: null));
+    }
+    for (final scan in scans) {
+      byName.putIfAbsent(authorGroupOf(scan.info), () => []).add((
+        info: scan.info,
+        offer: null,
+        scan: scan,
+      ));
     }
     final names = byName.keys.toList()
       ..sort((a, b) {
@@ -461,32 +477,36 @@ class _CollectionsPageState extends State<CollectionsPage> {
         final items = byName[author]!;
         final label = author.isEmpty ? tr('Other') : author;
         return _branch(label, grouped(items.length), () {
-          final works = groupByAuthorAndWork(items, (item) => item.$1.info()).single.works;
+          final works = groupByAuthorAndWork(items, (item) => item.info).single.works;
           return [
             for (final work in works)
               _branch(
                 work.title,
                 label,
                 () => [
-                  for (final language in work.languages((item) => item.$1.info()))
+                  for (final language in work.languages((item) => item.info))
                     _branch(
                       '${trLanguage(language.language)} (${language.language})',
                       work.title,
                       () => [
                         for (final source in language.sources)
                           _branch(
-                            source.source.startsWith('https://archive.org/details/')
-                                ? source.variants.first.$1.info().edition ?? source.source
-                                : source.variants.first.$2 ?? tr('Source'),
+                            source.variants.first.scan?.witness.shelfmark ??
+                                (source.source.startsWith('https://archive.org/details/')
+                                    ? source.variants.first.info.edition ?? source.source
+                                    : source.variants.first.offer?.$2 ?? tr('Source')),
                             source.source,
                             () => [
-                              for (final (entry, _, note, _) in source.variants)
-                                OfferTile(
-                                  entry,
-                                  key: ValueKey(entry.info().id),
-                                  language: true,
-                                  note: note,
-                                ),
+                              for (final variant in source.variants)
+                                if (variant.scan case final scan?)
+                                  scan.tile()
+                                else if (variant.offer case (final entry, _, final note, _))
+                                  OfferTile(
+                                    entry,
+                                    key: ValueKey(entry.info().id),
+                                    language: true,
+                                    note: note,
+                                  ),
                             ],
                             heading: work.title,
                           ),
@@ -579,8 +599,16 @@ class _CollectionsPageState extends State<CollectionsPage> {
       }
     }
 
-    if (widget.collection == null && _byAuthor && found.isNotEmpty) {
-      return _authors(found);
+    if (widget.collection == null && _byAuthor) {
+      final scans = [
+        if (_collectionId == null)
+          for (final scan in _scans)
+            if ((_language == null || _language == scan.info.language) &&
+                _matchesLicence(scan.info.licence, _licence) &&
+                matches(scan.info))
+              scan,
+      ];
+      if (found.isNotEmpty || scans.isNotEmpty) return _authors(found, scans);
     }
     if (widget.collection != null && !_hasFilters && found.any((item) => item.$4 != null)) {
       final groups = <String, List<(CatalogueEntry, String?)>>{};
