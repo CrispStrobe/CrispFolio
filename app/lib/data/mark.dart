@@ -19,15 +19,12 @@ class Mark {
 
   /// A mark at [passage] of [pack].
   factory Mark.at(Pack pack, int passage, [String note = '']) {
-    final text = pack.passageText(passage).trim();
     return Mark(
       text: pack.info.id,
       title: pack.info.title,
       references: pack.info.references,
       ref: pack.refs[passage],
-      words: text.length <= 80
-          ? text
-          : '${text.substring(0, text.lastIndexOf(' ', 80).clamp(1, 80))} …',
+      words: openingWords(pack, passage),
       note: note,
     );
   }
@@ -49,6 +46,10 @@ class Mark {
 
   String get place => shownRef(ref, references);
 
+  /// This mark at another place of its text.
+  Mark movedTo(String ref) =>
+      Mark(text: text, title: title, references: references, ref: ref, words: words, note: note);
+
   Json toJson() => {
     'text': text,
     'title': title,
@@ -57,6 +58,45 @@ class Mark {
     'words': words,
     if (note.isNotEmpty) 'note': note,
   };
+}
+
+/// The words by which a mark knows [passage] of [pack].
+String openingWords(Pack pack, int passage) {
+  final text = pack.passageText(passage).trim();
+  return text.length <= 80
+      ? text
+      : '${text.substring(0, text.lastIndexOf(' ', 80).clamp(1, 80))} …';
+}
+
+/// The places of [marks] of one text in [pack], a newer edition of that text, where passages may
+/// have other numbers. A passage is known by its opening words. A mark stays where it is if
+/// they still stand there, or stand nowhere else or more than once.
+List<Mark> marksIn(Pack pack, List<Mark> marks) {
+  final at = {for (var i = 0; i < pack.passageCount; i++) pack.refs[i]: i};
+  bool stays(Mark m) => switch (at[m.ref]) {
+    final i? => openingWords(pack, i) == m.words,
+    null => false,
+  };
+  final lost = {
+    for (final m in marks)
+      if (m.words.isNotEmpty && !stays(m)) m.words,
+  };
+  if (lost.isEmpty) return marks;
+  final found = <String, List<int>>{};
+  for (var i = 0; i < pack.passageCount; i++) {
+    final words = openingWords(pack, i);
+    if (lost.contains(words)) (found[words] ??= []).add(i);
+  }
+  final moved = [
+    for (final m in marks)
+      if (!stays(m) && found[m.words]?.length == 1)
+        m.movedTo(pack.refs[found[m.words]!.single])
+      else
+        m,
+  ];
+  // Two marks cannot be at one place, so then all stay as they were.
+  if (moved.map((m) => m.ref).toSet().length < moved.length) return marks;
+  return moved..sort((a, b) => (at[a.ref] ?? at.length).compareTo(at[b.ref] ?? at.length));
 }
 
 /// The readings that the user chose for words that a program marked, by text, as

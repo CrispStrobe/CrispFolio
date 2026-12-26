@@ -884,6 +884,7 @@ const french = {
   'Polytonic accents by the font': 'Accents polytoniques par la police',
   'Breathings and iota only': 'Esprits et iota souscrit seulement',
   'Acute instead of grave': 'Accent aigu à la place du grave',
+  'Leave accented words as they are': 'Laisser tels quels les mots accentués',
   'Reading aids & models…': 'Aides de lecture et modèles…',
   'Check text & expand edition': 'Vérifier le texte et développer l’édition',
   'Word & phrase statistics': 'Statistiques de mots et d’expressions',

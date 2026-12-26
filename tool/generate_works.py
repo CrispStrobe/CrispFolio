@@ -692,7 +692,11 @@ def patrologia_graeca_migne():
             place = f"ia:{w['identifier']}"
             licence = 'LicenseRef-Public-Domain'
             credit = 'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); OCR Internet Archive'
-            language = 'la'
+            # These three were read as Greek throughout, so there the Latin is illegible.
+            language = 'grc' if n in (41, 42, 43) else 'la'
+            # By the edition a citation finds the columns that are marks.
+            if id in CORRECTED:
+                edition = f"Migne, Patrologia Graeca {'–'.join(CORRECTED[id]['columns'])}"
         yield row(id, language, w['bytes'], 'Patres Ecclesiae Graecae', title, edition, place, licence, credit)
 
 

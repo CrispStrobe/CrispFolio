@@ -19,6 +19,18 @@ n:a s:a a:s d:t t:s a:o o:a o:u u:o y:u ſ:i g:a e:s s:e b:d d:b m:w j:z ro:w fd
 ii:u ii:n iii:m u:ll mn:um it:n tt:n ti:n li:u
 í:i ì:i î:i z:æ e:æ s:æ a:æ œ:æ æ:œ e:œ ſ:f ſ:s ſ:fi ſi:ffi ſl:ffi ſſ:ff ſf:ff fſ:ff ſſ:ss''';
 
+/// The same for Greek print, breathings and accents among them. `ῤῥ` for `ρρ` is a spelling
+/// and no mistake, nor is a grave accent for an acute one.
+const _alikeInGreek = '''
+χ:κ κ:χ δ:β β:δ θ:β β:θ θ:δ δ:θ δδ:ββ θδ:β γ:ν ν:γ ν:υ υ:ν π:τ τ:π ξ:ζ ζ:ξ τ:σ σ:τ κ:τ τ:κ ϑ:θ
+γ:τ τ:γ ρ:φ φ:ρ ψ:φ φ:ψ α:σ σ:α σ:ο ο:σ σ:δ δ:σ ς:ε ι:λ ϊ:λ λ:γ γ:κ κ:γ ξ:ε ξ:δ α:ο ο:α μ:ν ὃ:δ ό:β
+6:θ 6:β 8:θ 0:θ 1:ι
+α:ἀ α:ἄ ε:ἐ ε:ἔ ι:ἰ ἀ:ἁ ἁ:ἀ ἄ:ἅ ἅ:ἄ ἂ:ἄ ἃ:ἂ ἃ:ἅ ἅ:ἃ ἃ:ἄ ἆ:ἄ ἐ:ἑ ἑ:ἐ ἔ:ἐ ἐ:ἔ ἔ:ἕ ἕ:ἔ ἕ:ἓ ἕ:ἐ
+ἡ:ἠ ἠ:ἡ ἢ:ἡ ἣ:ἢ ἣ:ἡ ἣ:ἥ ἣ:ἤ ἣ:ἦ ἦ:ἠ ἧ:ἦ ἦ:ἧ ἧ:ἡ ἥ:ἤ ἤ:ἥ
+ἰ:ἱ ἱ:ἰ ἴ:ἵ ἵ:ἴ ἶ:ἰ ἷ:ἶ ἷ:ἱ ἷ:ἰ ἴ:ἶ ἱ:ἶ ὁ:ὀ ὀ:ὁ ὃ:ὅ ὃ:ὁ ὅ:ὄ ὄ:ὅ ὅ:ὃ
+ὑ:ὐ ὐ:ὑ ὗ:ὑ ὗ:ὐ ὗ:ὖ ὖ:ὐ ὖ:ὗ ὖ:ὑ ὔ:ὕ ὕ:ὔ ὓ:ὔ ὦ:ὠ ὧ:ὡ ὧ:ὤ ὧ:ὢ ὧ:ὦ ὦ:ὧ ὥ:ὤ ὤ:ὥ ὡ:ὠ ὠ:ὡ
+ῇ:ῆ ῆ:ῇ ᾷ:ᾶ ᾶ:ᾷ ῷ:ῶ ῶ:ῷ ᾳ:α ῳ:ω ῥ:ρ''';
+
 /// In Latin prints `v` and `u` are one letter, and `svum` is `suum`.
 const _alikeInLatin = 'v:u u:v';
 
@@ -99,7 +111,12 @@ class Misreadings {
       for (var end = word.length; end > 0 && _beginnings.add(word.substring(0, end)); end--) {}
     }
     final latin = language == 'la';
-    for (final pair in '$_alike${latin ? ' $_alikeInLatin' : ''}'.split(RegExp(r'\s+'))) {
+    final alike = switch (language) {
+      'la' => '$_alike $_alikeInLatin',
+      'grc' || 'el' => _alikeInGreek,
+      _ => _alike,
+    };
+    for (final pair in alike.split(RegExp(r'\s+'))) {
       if (latin && _strokes.hasMatch(pair)) continue;
       final [read, printed] = pair.split(':');
       final change = (read: read, printed: printed);
@@ -126,9 +143,18 @@ class Misreadings {
     ].forEach(_expected.remove);
   }
 
+  /// [word] in small letters. A sigma has another form at the end of a word, which its
+  /// capital does not tell.
+  static String _small(String word) {
+    final small = word.toLowerCase();
+    return small.length > 1 && small.endsWith('σ')
+        ? '${small.substring(0, small.length - 1)}ς'
+        : small;
+  }
+
   static Map<String, int> _lower(Map<String, int> counts) {
     final out = <String, int>{};
-    counts.forEach((word, n) => out.update(word.toLowerCase(), (v) => v + n, ifAbsent: () => n));
+    counts.forEach((word, n) => out.update(_small(word), (v) => v + n, ifAbsent: () => n));
     return out;
   }
 
@@ -369,7 +395,7 @@ class Misreadings {
   /// The word that is printed where the text has [word], or null if that is not
   /// misread or it is not clear what else it could be.
   String? printed(String word) {
-    final lower = word.toLowerCase();
+    final lower = _small(word);
     final made = _known.putIfAbsent(lower, () => _accepted(lower, _best(lower)));
     if (made == null) return null;
     if (word.length > 1 && word == word.toUpperCase() && word != lower) {

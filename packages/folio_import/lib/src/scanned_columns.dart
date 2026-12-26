@@ -19,9 +19,27 @@ import 'tokenise.dart';
 /// [volumes] are those that the scan has. Each counts from 1, so where the numbers
 /// begin again, the next one begins. A shorter part that is none of them, as a preface
 /// with numbers of its own, has no marks.
-ImportResult importColumns(String xml, PackInfo info, {required List<String> volumes}) {
+///
+/// With [legible] it is a volume of the Patrologia Graeca, and that is the only one of its
+/// languages, `la` or `grc`, whose letters the program knew. It read the other column with
+/// them, too (`rov Kvplov` for τοῦ Κυρίου, `ἰπ` for in). Nobody can read that, and it stands
+/// between the parts of the text beside it, so it is left out.
+ImportResult importColumns(
+  String xml,
+  PackInfo info, {
+  required List<String> volumes,
+  String? legible,
+}) {
   final result = ImportResult(PackBuilder(info));
   final pages = [for (final (i, p) in _pages(xml).indexed) _Page(i, p.width, p.height, p.lines)];
+  if (legible != null) {
+    for (final page in pages) {
+      page.parts = [
+        for (final p in page.parts)
+          (side: p.side, rows: legibleRows(p.rows, legible), notes: p.notes),
+      ];
+    }
+  }
   final places = _places([for (final p in pages) p.numbers], volumes.length);
   final numbers = [for (final p in places) p?.number];
   final volume = [for (final p in places) p == null ? null : volumes[p.volume]];
@@ -59,7 +77,14 @@ ImportResult importColumns(String xml, PackInfo info, {required List<String> vol
         final (:text, :marks) = paragraphs.last;
         if (text.isNotEmpty) text.write('\n');
         if (isNew && volume[i] != null) {
-          marks.add((at: text.length, n: '${volume[i]}.${numbers[i]! + part.side}'));
+          // Who looks for a column that is left out finds the one beside it.
+          final only =
+              legible != null &&
+              page.isDouble &&
+              page.parts.every((o) => o.side == part.side || o.rows.isEmpty);
+          for (final side in only && marked == null ? [0, 1] : [part.side]) {
+            marks.add((at: text.length, n: '${volume[i]}.${numbers[i]! + side}'));
+          }
           marked = part.side;
         }
         isNew = false;
@@ -90,7 +115,9 @@ ImportResult importColumns(String xml, PackInfo info, {required List<String> vol
     final at = addPassage(pack, '${++n}', '$text', marks: [for (final m in marks) m.at]);
     for (final (i, m) in marks.indexed) {
       final token = max(at[i], first);
-      pack.annotations.add(Annotation('milestone', token, token, {'unit': 'PL', 'n': m.n}));
+      pack.annotations.add(
+        Annotation('milestone', token, token, {'unit': legible == null ? 'PL' : 'PG', 'n': m.n}),
+      );
     }
   }
   final without = [
@@ -102,6 +129,168 @@ ImportResult importColumns(String xml, PackInfo info, {required List<String> vol
   }
   return result;
 }
+
+/// The [rows] of a column that are in [language], `la` or `grc`, and not in the other one of
+/// the two, read with the letters of this one.
+///
+/// A line alone can deceive, so the ones around it count as well.
+List<ScannedRow> legibleRows(List<ScannedRow> rows, String language) {
+  const change = 2.5;
+  final looks = language == 'la' ? _looksLatin : _looksGreek;
+  var good = 0.0, bad = 0.0;
+  final before = <(bool, bool)>[];
+  for (final r in rows) {
+    final here = looks(r.text).clamp(-2.0, 2.0);
+    final toGood = bad - change > good, toBad = good - change > bad;
+    before.add((toGood, toBad));
+    (good, bad) = (max(good, bad - change) + here, max(bad, good - change) - here);
+  }
+  var isBad = bad > good;
+  final out = <ScannedRow>[];
+  for (var i = rows.length - 1; i >= 0; i--) {
+    final was = isBad ? !before[i].$2 : before[i].$1;
+    if (!isBad) out.add(rows[i]);
+    isBad = was;
+  }
+  return out.reversed.toList();
+}
+
+/// How much more words of [line] look Greek than Latin that was read with Greek letters.
+///
+/// A Greek word of some length has one accent, a breathing only where it begins, and few
+/// letters that it can end in.
+double _looksGreek(String line) {
+  var sum = 0.0;
+  final words = line.split(RegExp(r'\s+'));
+  for (final (i, w) in words.indexed) {
+    final word = String.fromCharCodes(decompose(w)).replaceAll(_outside, '');
+    final plain = fold(word, 'grc');
+    if (_digits.hasMatch(word) || plain.isEmpty) continue;
+    final isPart = i == 0 || i == words.length - 1 && w.endsWith('-');
+    if (_smallGreek.contains(plain)) {
+      sum += 1;
+    } else if (!_allGreek.hasMatch(word) ||
+        _breathingWithin.hasMatch(word) ||
+        _neverGreek.hasMatch(plain)) {
+      sum -= 1;
+    } else if (plain.length > 2 && !isPart) {
+      final accents = _accent.allMatches(word).length;
+      // `ἀλλ᾽` has lost its last vowel, and perhaps its accent.
+      final isCut = RegExp("[᾽'’\u0313]\\W*\$").hasMatch(w);
+      sum += isCut ? 0 : (accents == 1 && _greekEnd.hasMatch(plain) ? 1 : -1);
+    }
+  }
+  return sum;
+}
+
+final _outside = RegExp(
+  r"^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$|(?<=^\p{L})[᾽'’](?=\p{L})",
+  unicode: true,
+);
+final _digits = RegExp(r'^\d+$');
+final _allGreek = RegExp(r'^[\u0370-\u03ff\u0300-\u0345]+$');
+final _accent = RegExp('[\u0300\u0301\u0342]');
+final _breathingWithin = RegExp(
+  r'(?:[βγδζθκλμνξπστφχψς]|\p{L}\p{M}*\p{L})\p{M}*\p{L}\p{M}*[\u0313\u0314]',
+  unicode: true,
+);
+
+/// Letters that do not stand side by side in Greek.
+final _neverGreek = RegExp(
+  'ιι|υυ|ηη|ωω|ααα|μ[τκγδθσχ]|ν[βπμκγχλρ]|δ[βγπτκσθ]|π[βδγμκχ]|κ[βγδπ]|β[πκτγμ]|γ[βτπ]|θ[πβδτκ]',
+);
+final _greekEnd = RegExp(r'[αεηιουωνρσςξψ]$');
+const _smallGreek = {
+  'και', 'χαι', 'δε', 'το', 'του', 'τη', 'την', 'τησ', 'τον', 'των', 'τα', 'τουσ', 'τασ', 'τω', //
+  'τοισ',
+  'ταισ',
+  'εν',
+  'εισ',
+  'εκ',
+  'εξ',
+  'ου',
+  'ουκ',
+  'ουχ',
+  'μη',
+  'γαρ',
+  'μεν',
+  'ωσ',
+  'οτι',
+  'προσ',
+  'επι', 'κατα', 'χατα', 'απο', 'υπο', 'δια', 'περι', 'τε', 'αλλα', 'αυτου', 'αυτον', 'ην', 'εστι',
+};
+
+/// How much more words of [line] look Latin than Greek that was read with Latin letters.
+double _looksLatin(String line) {
+  var sum = 0.0;
+  for (final m in _run.allMatches(line)) {
+    final word = m[0]!.replaceAll(RegExp(r'[ſ$]'), 's');
+    final small = word.toLowerCase();
+    if (_smallLatin.contains(small)) {
+      sum += 1;
+    } else if (RegExp(r'^\d+$').hasMatch(word) || _number.hasMatch(word)) {
+      continue;
+    } else if (_notLatin.hasMatch(word) || _greekWords.contains(small)) {
+      sum -= 1;
+    } else if (small.length > 3 && _latinEnd.hasMatch(small)) {
+      sum += 1;
+    }
+  }
+  return sum;
+}
+
+final _run = RegExp(r"[\p{L}\p{N}$&;:']*[\p{L}\p{N}$]", unicode: true);
+final _number = RegExp(r'^[IVXLCDM]+$');
+
+/// Letters that Latin has not, digits or signs amid letters, capitals after small letters,
+/// no vowel at all.
+final _notLatin = RegExp(
+  r"\p{L}[\d&;:']+\p{L}|\d\p{L}|\p{L}\d|\p{Ll}\p{Lu}|[kwKWßöüäðþ£Ͱ-Ͽ]|^[^aeiouyæœAEIOUYÆŒ]{2,}$|"
+  r'[aeiou]v$|x[bcdfgklmnrsvwxz]|v[bcdfgklmnprstvwxz]|y[aeiou]|ov|^[tr][oh]|yy|vv|xx',
+  unicode: true,
+);
+const _greekWords = {
+  'xal',
+  'xat',
+  'xai',
+  'rov',
+  'tov',
+  'rob',
+  'tob',
+  'tod',
+  'rod',
+  'thy',
+  'rhv',
+  'tig',
+  'rig',
+  'tag', //
+  'ele', 'elg', 'dd', 'ydp', 'yap', 'wv', 'ov', 'el', 'dv', 'odv', 'oby', 'obx', 'obv', 'dta', 'rd',
+  'td', 'rv', 'tv', 'tw', 'rw', 'rot', 'roi', 'tol', 'ta', 'ra', 'th', 'rh', 'ty', 'ry', 'os', 'ws',
+};
+const _smallLatin = {
+  'et', 'in', 'ad', 'non', 'est', 'ut', 'cum', 'ex', 'de', 'ab', 'quod', 'qui', 'quae', 'quæ', //
+  'que',
+  'quam',
+  'quem',
+  'quid',
+  'quo',
+  'qua',
+  'per',
+  'sed',
+  'si',
+  'se',
+  'hoc',
+  'hic',
+  'haec',
+  'hæc',
+  'enim', 'autem', 'ac', 'aut', 'nec', 'vel', 'ejus', 'pro', 'esse', 'sunt', 'ipse', 'ita', 'jam',
+  'nam', 'sic', 'sub', 'tum', 'ante', 'post', 'atque', 'dei', 'deo', 'fuit', 'erat', 'ille', 'sine',
+  'nos', 'vos', 'suo', 'sua', 'eo', 'ea', 'id', 'is', 'cui', 'cujus', 'inter', 'nihil', 'ipso',
+};
+final _latinEnd = RegExp(
+  r'(us|um|is|it|at|et|am|em|im|ae|æ|que|tur|nt|os|as|es|re|ter|ne|ens|tio|tia|io|ia|ta|to|ti|do|di|'
+  r'ni|no|na|ri|ro|ra|si|se|te|de|bo|xit|men|or|er|ur|sti|la|lo|li|le|al|ma|mo|mi|bi)$',
+);
 
 final _sign = RegExp('\u0001([^\u0002]*)\u0002|[^\u0001]+');
 
@@ -227,7 +416,9 @@ int? _numeral(String word) {
 final _noLetter = RegExp(r'\P{L}', unicode: true), _noCapital = RegExp(r'\P{Lu}', unicode: true);
 
 typedef _Word = ({String text, int left, int top, int right, int bottom});
-typedef _Row = ({String text, bool starts});
+
+/// A line of a column, and whether it begins a paragraph.
+typedef ScannedRow = ({String text, bool starts});
 
 final _object = RegExp(r'<OBJECT [^>]*?width="(\d+)" height="(\d+)"');
 final _piece = RegExp(
@@ -403,7 +594,7 @@ class _Page {
 
   /// What is read one after another. The [side] is 0 for the left column and what
   /// runs across both, 1 for the right. The [notes] stand below the text.
-  List<({int side, List<_Row> rows, bool notes})> parts = const [];
+  List<({int side, List<ScannedRow> rows, bool notes})> parts = const [];
 
   /// The empty strip between two columns, which may lean. Null if there is none.
   _Gutter? _gutter(List<_Word> words) {
@@ -499,7 +690,7 @@ class _Page {
   }
 
   /// Puts the pieces of lines in a column into rows from top to bottom.
-  List<_Row> _rows(List<List<_Word>> pieces) {
+  List<ScannedRow> _rows(List<List<_Word>> pieces) {
     final rows = <List<_Word>>[];
     final parts = [
       for (final p in pieces)
@@ -529,7 +720,7 @@ class _Page {
     final left = _middle([for (final r in full) r.first.left]);
     final right = _middle([for (final r in full) r.last.right]);
     final slack = letter * 1.2;
-    final out = <_Row>[];
+    final out = <ScannedRow>[];
     var ended = true;
     for (final (i, r) in rows.indexed) {
       r.removeWhere((w) => w.right < left - slack * .3 || w.left > right + slack * .3);

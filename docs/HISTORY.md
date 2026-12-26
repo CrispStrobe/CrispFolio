@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Patrologia Graeca: the legible columns, with their numbers.** Of 62 volumes there is only the text recognition of the
+  Internet Archive. In 59 of them it took Greek letters for Latin ones (`rov Kvplov`), in volumes 41 to 43 (Epiphanius)
+  Latin ones for Greek ones. `importColumns(…, legible: 'la')` tells such lines from the others and leaves them out, so
+  that the text runs on from page to page; the number of a column that is left out leads to the one beside it, and a
+  citation like “PG 160, 346” finds its place. Volumes 41 to 43 have Greek as their language now.
+- **Misread Greek words are corrected.** `correctMisreadings` knows which Greek letters, breathings and accents are taken
+  for one another (`χαὶ`, `ἔλαδεν`). Of the Panarion of Epiphanius as First1KGreek has it, 66 % of the words stand in the
+  right order in the corrected volume 41, 54 % before; the text recognition of the Archive had 53 % with more than twice as
+  many words around them. The packs of the 62 volumes are made, but not yet offered for download.
 - **Words that a line cut in two, abbreviations in the app.** Correcting misread words now joins a word that a line
   cut without a hyphen (`reperíun tur` → `reperiuntur`): 780 places in the Cusanus of 1514, none in 404,000 words of two
   proofread works of Jerome and Eriugena. The library of the app offers “Write out abbreviations” for old Latin prints
@@ -159,6 +168,20 @@ Completed plan items and lanes, newest first.
   arb.* 2.19.50 was only 2.19. It concerns 43 works.
 - Hilary, Fulgentius of Ruspe, Marius Victorinus, Prudentius, Rufinus and Remigius of Auxerre stand once
   in the list of authors, whatever a collection calls them.
+- **Greek editions that have accents in part**: the reader can leave accented words as they are and
+  complete only the bare ones (`ss08` of Polytonic Gentium 6.104).
+- **Notes follow their passage**: where a newer edition of a text numbers its passages in another way,
+  bookmarks, notes and the place read last go to the passage with the same opening words, also from
+  a backup. If these words are there more than once or not at all, a note stays at its number.
+- **The search looked into 129 texts, three of each collection**: references, outline entries and values
+  were taken from each and looked for. Not found, and now fixed:
+  - every place in a text whose parts have names, such as `Part 1.5` in the *Guide for the Perplexed*
+    and `Positive Commandments 3` in Ibn Gabirol, also written `part 1, 5`;
+  - `edition:λόγος` in papyri, inscriptions and Jacobi: the search looked only at the words that the
+    edition changes. `edition:"καὶ ἂν"` finds what stands as κἄν in the papyrus;
+  - words that go on in the next line of an inscription or a papyrus. `Γλυκέρ α` and `συμ πλήρωσιν` were
+    two words, now they are Γλυκέρα and συμπλήρωσιν. Texts that are on a device already have to be
+    downloaded again for that. Over a gap nothing is joined.
 
 ## 2026-12-25
 

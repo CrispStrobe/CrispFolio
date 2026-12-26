@@ -512,4 +512,26 @@ void main() {
     expect(Pack.open(r.pack.build()).token(0)['strong'], 'H0001 H0025a');
     expect(r.warnings, {'article is only an outline': 1});
   });
+
+  test('a word that goes on after a break is one word, however the file is laid out', () {
+    const lines =
+        '<w>Γλυκέρ\n   <lb n="2" break="no"/>α</w> <w><supplied>χρη </supplied>\n'
+        '<pb n="2" break="no"/>\n<lb n="3" break="no"/>στή</w>\n<lb n="4"/><w>χαῖρε</w>';
+    final inscription = importEpidoc([
+      (
+        ref: '1',
+        source: '<TEI><text><body><div type="edition"><ab>$lines</ab></div></body></text></TEI>',
+        heading: '',
+      ),
+    ], info('grc'));
+    expect(texts(inscription).values.single.split(RegExp(r'\s+')), ['Γλυκέρα', 'χρηστή', 'χαῖρε']);
+    ImportResult read(String p) =>
+        importTei('<TEI><text><body><p n="1">$p</p></body></text></TEI>', info('grc'));
+    expect(texts(read(lines)).values.single, 'Γλυκέρα χρηστή χαῖρε');
+    // But not over a gap.
+    const gap = '<gap reason="lost"/>', line = '<lb n="2" break="no"/>';
+    expect(texts(read('χθον $gap $line<w>εθαμβ</w>')).values.single, 'χθον εθαμβ');
+    expect(texts(read('χθον $line$gap εθαμβ')).values.single, 'χθον εθαμβ');
+    expect(texts(read('χθον$gap\n$line<w>εθαμβ</w>')).values.single, 'χθον εθαμβ');
+  });
 }

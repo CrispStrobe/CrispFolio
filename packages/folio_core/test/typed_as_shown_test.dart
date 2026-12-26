@@ -69,4 +69,84 @@ void main() {
     expect(found('"gloss:to_kill gloss:i_killed"'), 1, reason: 'a phrase');
     expect(() => Query.parse('gloss:"to kill'), throwsFormatException);
   });
+
+  Pack made(List<String> refs, {String references = 'plain'}) {
+    final builder = PackBuilder(
+      PackInfo(
+        id: 'named',
+        title: 'Named',
+        language: 'grc',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'test',
+        source: 'test',
+        references: references,
+      ),
+    );
+    for (final ref in refs) {
+      builder
+        ..passage(ref)
+        ..token('λόγος');
+    }
+    return Pack.open(builder.build());
+  }
+
+  test('parts that have names', () {
+    final text = made([
+      'Letter to R Joseph.1',
+      'Part 1.1.1',
+      'Part 1.1.2',
+      'Part 1.2.1',
+      'Part 1.2.2',
+      'Part 2.1.1',
+      'Be-Reshit.1',
+      'VOL._VI._XIII—XXX..1.head1',
+    ]);
+    for (var i = 0; i < text.passageCount; i++) {
+      for (final language in ['en', 'de', 'fr']) {
+        final shown = displayRef(text.refs[i], 'plain', language: language);
+        expect(text.resolve(shown), [i], reason: shown);
+      }
+    }
+    expect(text.resolve('Part 1'), [1, 2, 3, 4]);
+    expect(text.resolve('part 1, 2'), [3, 4]);
+    expect(text.resolve('Part 1.2.1-2'), [3, 4]);
+    expect(text.resolve('Part 1.2–Part 2.1'), [3, 4, 5]);
+    expect(text.resolve('be-reshit 1'), [6]);
+    expect(text.resolve('Part 3'), isEmpty);
+    expect(text.resolve('Part'), isEmpty);
+  });
+
+  test('words of an edition, which are stored only where they differ', () {
+    final builder =
+        PackBuilder(
+            PackInfo(
+              id: 'edited',
+              title: 'Edited',
+              language: 'grc',
+              licence: Licence.parse('CC0-1.0'),
+              attribution: 'test',
+              source: 'test',
+              references: 'plain',
+            ),
+          )
+          ..passage('1')
+          ..token('κἂν', after: ' ', layers: {editionLayer: 'καὶ ἂν'})
+          ..token('λόγος', after: ' ', layers: {editionLayer: 'λόγος'})
+          ..token('λόγος', after: ' ', layers: {editionLayer: 'λόγον'})
+          ..token('περισσός', layers: {editionLayer: ''});
+    final text = Pack.open(builder.build());
+    List<int> found(String query) => [
+      for (final hit in Query.parse(query).run(text))
+        for (final span in hit.spans) span.start,
+    ];
+    expect(found('edition:λογος'), [1]);
+    expect(found('edition:λογ*'), [1, 2]);
+    expect(found('edition:"καὶ ἂν"'), [0]);
+    expect(found('edition:κἂν'), isEmpty);
+    expect(found('edition:περισσός'), isEmpty);
+    expect(found('edition:λόγος edition:λόγον'), [1, 2]);
+    expect(found('"edition:λόγος edition:λόγον"'), [1]);
+    expect(found('λόγος'), [1, 2]);
+    expect(found('λόγον'), [2]);
+  });
 }

@@ -15,7 +15,9 @@ import 'package:http/http.dart' as http;
 ///
 /// A work with `columns` there is read column by column from the DjVu XML of its scan. The
 /// `columns` are the volumes that the scan has, whose column numbers become marks. In one
-/// with `abbreviations` they are written out, too.
+/// with `abbreviations` they are written out, too. One with `legible` is a volume of the
+/// Patrologia Graeca of which only the columns in that language can be read; the others are
+/// left out.
 ///
 /// Run it in `packages/folio_tools`. The texts named under `reference` there have to be in
 /// `$FOLIO_HOME` (`folio get …`), since it takes from them which words there are.
@@ -31,8 +33,9 @@ Future<void> main(List<String> arguments) async {
       if (arguments.length == 1 || arguments.skip(1).any(id.startsWith)) id,
   ];
   final reference = (all['reference'] as Map).cast<String, List<dynamic>>();
+  final languages = {for (final id in chosen) (await findEntry(id))!.info().language};
   final missing = {
-    for (final id in reference.values.expand((ids) => ids))
+    for (final id in languages.expand((l) => reference[l]!))
       if (!_stored('$id').existsSync()) '$id',
   };
   if (missing.isNotEmpty) throw StateError('Not in the library: ${missing.join(' ')}');
@@ -52,7 +55,15 @@ Future<void> main(List<String> arguments) async {
           work['bytes'] = made.existsSync()
               ? made.lengthSync()
               : await Isolate.run(
-                  () => _make(id, from, columns, by, made, writeOut: work['abbreviations'] == true),
+                  () => _make(
+                    id,
+                    from,
+                    columns,
+                    by,
+                    made,
+                    writeOut: work['abbreviations'] == true,
+                    legible: work['legible'] as String?,
+                  ),
                 );
         }
       }(),
@@ -85,11 +96,12 @@ Future<int> _make(
   List<String> by,
   File file, {
   required bool writeOut,
+  required String? legible,
 }) async {
   final source = utf8.decode(await _source(id, from)), info = (await findEntry(id))!.info();
   final scan = columns == null
       ? importOcr(source, info)
-      : importColumns(source, info, volumes: columns);
+      : importColumns(source, info, volumes: columns, legible: legible);
   final others = by.map((id) => Pack.open(_stored(id).readAsBytesSync()));
   var made = correctMisreadings(Pack.open(scan.pack.build()), others);
   if (writeOut) made = writeOutAbbreviations(Pack.open(made), others);
