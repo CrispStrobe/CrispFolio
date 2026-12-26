@@ -516,7 +516,7 @@ With Python 3, curl, the project Dart SDK and resolved packages, run
 
 ```sh
 work=$(mktemp -d)
-for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16 iliad17 iliad21 odyssey13 odyssey20 iliad3 iliad11 iliad19 iliad24 odyssey5 odyssey8 odyssey18 odyssey23 lucan10 lucretius3 lucretius4 aen2 geo1 met8 lucretius5 iliad7 odyssey7 lucretius1 lucretius6; do
+for book in aen3 met2 aen4 geo2 met3 lucan1 lucretius2 aen6 met5 aen7 iliad6 iliad12 aen8 met7 iliad8 aen9 met9 lucan2 aen10 aen11 met10 lucan3 aen12 met11 met12 lucan4 lucan5 geo3 geo4 met13 met14 met15 lucan6 lucan7 aen1 aen5 met4 met6 lucan8 lucan9 iliad10 iliad15 odyssey11 odyssey16 iliad17 iliad21 odyssey13 odyssey20 iliad3 iliad11 iliad19 iliad24 odyssey5 odyssey8 odyssey18 odyssey23 lucan10 lucretius3 lucretius4 aen2 geo1 met8 lucretius5 iliad7 odyssey7 lucretius1 lucretius6 thebaid1 vflaccus1 juvenal1 theogony aratus apollonius1; do
   curl -fsSL "https://hypotactic.com/latin/$book.html" -o "$work/$book.html" || exit 1
 done
 python3 tool/prepare_latin_hexameter.py "$work" dev > "$work/dev.tsv" || exit 1
@@ -527,7 +527,7 @@ for book in iliad4 iliad22 odyssey10 odyssey22; do
   curl -fsSL "$src/$book.txt" -o "$work/$book.txt" || exit 1
 done
 python3 tool/prepare_hexameter.py "$work" > "$work/greek.tsv" || exit 1
-for split in la grc confirm latin_next greek_next greek_recall greek_mixed greek_boundary greek_offset latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary latin_offset latin_hiatus; do
+for split in la grc confirm latin_next greek_next greek_recall greek_mixed greek_boundary greek_offset latin_mixed latin_final latin_check latin_recall latin_marks latin_followup latin_boundary latin_offset latin_hiatus latin_authors greek_authors; do
   python3 tool/prepare_caesura.py "$work" "$split" > "$work/$split.jsonl" || exit 1
 done
 cd packages/folio_tools
@@ -556,6 +556,68 @@ Each five-foot report includes totals by book, correct counts per foot, incorrec
 reference keys and unresolved IDs. To evaluate another collection supply a
 UTF-8 TSV with no header, one unique reference, five-letter key and plain
 verse per row. Keep the keys out of the input text.
+
+## Passage experiment
+
+DID-05A–C uses six works outside the training splits. David Chamberlain’s
+[Hypotactic](https://hypotactic.com/latin/about.html) syllable annotations
+(CC BY 4.0) supply the reference feet. Input excludes markup, punctuation
+and Latin macrons. SHA-256 checks and the earlier overlap filters apply.
+One Valerius Flaccus line failed validation. Theogony 157 contains Latin
+*n* inside a Greek word and is excluded. We removed 25 repeated lines
+from the Theogony and one from Aratus. Gaps interrupt context.
+
+| Exact first five feet ↑ | Lines | Ordinary | Mixed | Ranked | Add only |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Statius, Thebaid 1 | 720 | 677 | 673 | 676 | 677 |
+| Valerius Flaccus, Argonautica 1 | 850 | 810 | 806 | 810 | 810 |
+| Juvenal, Satire 1 | 171 | 166 | 163 | 166 | 166 |
+| Hesiod, Theogony | 1,016 | 982 | 976 | 979 | 981 |
+| Aratus, Phaenomena | 1,154 | 1,152 | 1,146 | 1,152 | 1,152 |
+| Apollonius, Argonautica 1 | 1,362 | 1,351 | 1,349 | 1,351 | 1,351 |
+
+The offline Dart experiment fits separate Latin and Greek tables on the
+`la` and `grc` verse splits and eight-word Genesis windows from the
+[Clementina and Brenton packs](READING_BENCHMARKS.md). Each chapter
+starts fresh. Given an available reading, ten bins distinguish whether
+mixed mode accepted the centre and how many of one or two neighbours it
+accepted. The model compares the two class likelihoods with add-one
+smoothing, equal priors and a 0.5 threshold. Singletons and unseen bins
+keep the mixed decision. The model ranks a reading against abstention.
+It cannot choose between competing foot patterns or give calibrated
+confidence in a particular scansion.
+
+**Ranked** can suppress a mixed scan or recover an ordinary scan.
+**Add only** keeps every mixed decision that produced a scan and uses
+the model only to recover additional suggestions. We tried this second
+policy after seeing the isolated-quotation failure, so it needs a new
+holdout before adoption.
+
+| Control | Lines | Ordinary | Mixed | Ranked | Add only |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Latin Leviticus accepted ↓ | 1,716 | 89 | 23 | 2 | 23 |
+| Greek Leviticus accepted ↓ | 2,380 | 183 | 26 | 2 | 26 |
+| Isolated Latin exact ↑ | 1,741 | 1,653 | 1,642 | 44 | 1,643 |
+| Isolated Greek exact ↑ | 3,532 | 3,485 | 3,471 | 75 | 3,471 |
+
+The isolation test surrounds each verse with two Leviticus windows,
+cycling through them in source order. This synthetic stress test reuses
+the verse and prose samples. Prose acceptance is a proxy for false
+positives. On continuous verse the add-only policy added 11 correct
+and six wrong Latin suggestions, plus 13 correct and one wrong Greek
+suggestion. Neither experiment changes reader defaults.
+
+After preparing the fixtures above, run from `packages/folio_tools`:
+
+```sh
+dart run tool/evaluate_passages.dart la "$work" "$FOLIO_HOME"
+dart run tool/evaluate_passages.dart grc "$work" "$FOLIO_HOME"
+dart test test/evaluate_passages_test.dart
+```
+
+For individual authors, use a temporary fixture folder with the same
+training file and only the rows for one book in the corresponding
+`latin_authors.jsonl` or `greek_authors.jsonl`. Keep source order.
 
 ## Reading the Latin benchmarks
 

@@ -483,6 +483,11 @@ as possible verse ↓** (lower is better). Across 32,827 annotated lines,
 windows from 1 and 2 Kings, mixed mode accepted 384 (2.13%), down from
 406 (2.25%). Prose can include quotations, so these are acceptance rates.
 
+A [six-author passage experiment](docs/HEXAMETER.md#passage-experiment)
+checks continuous verse and isolated quotations separately. The offline
+model recovered 24 correct scans but added seven wrong suggestions when
+allowed only to supplement mixed mode. Reader defaults are unchanged.
+
 See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer),
 the [Dickinson metre handout](https://dcc.dickinson.edu/sites/default/files/The%20Dactylic%20Hexameter-%20Greek_0.pdf)
 and [Homer reading notes](https://jeffapierson.com/journal_tools/languages/78-classical-greek/21-readings.html).

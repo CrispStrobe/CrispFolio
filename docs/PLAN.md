@@ -4,6 +4,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 ### Next verification
 
+- **DID-05A–C**. Test [passage recovery](HEXAMETER.md#passage-experiment)
+  on new authors and real prose quotations. Review the six incorrect
+  Latin and one incorrect Greek additions. Compare competing metrical
+  patterns before exposing confidence or changing reader defaults.
+
 - **Hebrew readings**. Compare Kaufmann and default rules on a separate
   pointed edition, reporting disagreement on quotations and abbreviations
   separately. Keep the profile opt-in for other rabbinic works.

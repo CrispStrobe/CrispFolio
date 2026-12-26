@@ -15,6 +15,16 @@ from pathlib import Path
 from prepare_latin_hexameter import existing, key, plain
 
 BOOKS = {
+    "greek_authors": {
+        "theogony": "03650cbf0895ceae36aa24bf11ab8bfddc454c40e26a5f8482f44eb4249dbfab",
+        "aratus": "5a45890f1f0ad6ec2220b8ecd382734daa3dd8daa41c71ad0dae4544ef858eaf",
+        "apollonius1": "cdb71a393cc12a7d8a1d3ab81bfb0873f507959e61a446adb2745287bba4d44c",
+    },
+    "latin_authors": {
+        "thebaid1": "651411a94b0af7b08678f2ade1218b3840e4b0c46ac138ad74900d7fac7ebb0a",
+        "vflaccus1": "9edb52be9264d08d64331a2ebc4353b800bf8a8d8c12c4332a2be90a72ef9fbd",
+        "juvenal1": "3445bb76cab5c5f88839ba9e79ecb39011cb7541d1d9d97155ebdf39a9ef2f29",
+    },
     "latin_hiatus": {
         "lucretius1": "659f2da9f427ebdc8cf28f8580811efbbb919b3b29c39f2550e39911e0ebc1ed",
         "lucretius6": "6e4b575d78129c4e93f3d7db6fceda9b7aaee6ecdb071db640490bb407b07a74",
@@ -179,10 +189,10 @@ def reference(line, language):
     return result
 
 
-GREEK = ("grc", "greek_next", "greek_recall", "greek_mixed", "greek_boundary", "greek_offset")
+GREEK = ("grc", "greek_next", "greek_recall", "greek_mixed", "greek_boundary", "greek_offset", "greek_authors")
 LATIN = ("la", "confirm", "latin_next", "latin_mixed", "latin_final",
          "latin_check", "latin_recall", "latin_marks", "latin_followup", "latin_boundary",
-         "latin_offset", "latin_hiatus")
+         "latin_offset", "latin_hiatus", "latin_authors")
 
 
 def prepare(folder, split):
@@ -210,7 +220,9 @@ def prepare(folder, split):
                 continue
             total += 1
             row = reference(line, language)
-            if row is None:
+            # Reject mixed-script transcription errors rather than guessing
+            # the intended Greek character (e.g. Latin n in Theogony).
+            if row is None or (language == "grc" and re.search("[A-Za-z]", row["text"])):
                 invalid += 1
                 continue
             normalized = key(row["text"])

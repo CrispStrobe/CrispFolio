@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **DID-05A–C**. Added a [six-author passage benchmark](HEXAMETER.md#passage-experiment)
+  and an offline Dart model comparing scansion against abstention.
+  Isolated quotations exposed a recall loss. Reader defaults stay unchanged.
+
 - **DID-05**. [Latin quantity hints and prose reporting](HEXAMETER.md#reading-the-latin-benchmarks)
   recovered seven verse patterns in each mode. The prose evaluator now
   offers pooled acceptance counts and percentages with `--summary`.
