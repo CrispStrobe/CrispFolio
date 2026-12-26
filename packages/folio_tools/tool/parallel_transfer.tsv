@@ -1,0 +1,17 @@
+# Additional cases fixed before the second search pass.
+sblgnt	MAT.3.3	lxx-brenton	ISA.40.3	ISA.40.6
+sblgnt	MAT.5.5	lxx-brenton	PSA.36.11	PSA.36.8
+sblgnt	MAT.15.8	lxx-brenton	ISA.29.13	ISA.29.10
+sblgnt	MAT.21.13	lxx-brenton	ISA.56.7,JER.7.11	ISA.56.4,JER.7.8
+sblgnt	MAT.22.44	lxx-brenton	PSA.109.1	PSA.109.4
+sblgnt	ROM.1.17	lxx-brenton	HAB.2.4	HAB.2.7
+sblgnt	MAT.3.17	sblgnt	MRK.1.11,LUK.3.22	MRK.1.7,LUK.3.19
+sblgnt	MAT.8.8	sblgnt	LUK.7.6	LUK.7.2
+sblgnt	MAT.13.57	sblgnt	MRK.6.4	MRK.6.1
+sblgnt	MAT.19.24	sblgnt	MRK.10.25,LUK.18.25	MRK.10.21,LUK.18.22
+sblgnt	MAT.26.41	sblgnt	MRK.14.38	MRK.14.34
+vulgata	MAT.3.3	vulgata	ISA.40.3	ISA.40.6
+vulgata	MAT.5.4	vulgata	PSA.36.11	PSA.36.8
+vulgata	MAT.15.8	vulgata	ISA.29.13	ISA.29.10
+vulgata	MAT.21.13	vulgata	ISA.56.7,JER.7.11	ISA.56.4,JER.7.8
+vulgata	ROM.3.4	vulgata	PSA.50.6	PSA.50.9

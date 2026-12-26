@@ -119,6 +119,7 @@ const frenchTitles = {
   'With Apocrypha and Strong’s numbers': 'Avec les apocryphes et les numéros Strong',
   'Challoner revision': 'Révision de Challoner',
   'The Septuagint in English': 'La Septante en anglais',
+  'L. C. L. Brenton, Greek text': 'L. C. L. Brenton, texte grec',
   'Smith and Van Dyck': 'Smith et Van Dyck',
   'Tanzil, simple text with vowel signs': 'Tanzil, texte simple avec voyelles',
 

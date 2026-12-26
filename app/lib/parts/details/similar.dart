@@ -149,6 +149,7 @@ class _ParallelWordsState extends State<ParallelWords> {
     final basis = switch (selected?.basis) {
       'lemma' => tr('Dictionary form'),
       'exact' => tr('Exact tokens'),
+      'ending' => tr('Possible Latin inflection'),
       _ => tr('Normalised spelling'),
     };
 

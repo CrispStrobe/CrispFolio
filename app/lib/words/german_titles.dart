@@ -117,6 +117,7 @@ const germanTitles = {
   'With Apocrypha and Strong’s numbers': 'Mit Apokryphen und den Nummern von Strong',
   'Challoner revision': 'Revision von Challoner',
   'The Septuagint in English': 'Die Septuaginta, englisch',
+  'L. C. L. Brenton, Greek text': 'L. C. L. Brenton, griechischer Text',
   'Smith and Van Dyck': 'Smith und Van Dyck',
   'Tanzil, simple text with vowel signs': 'Tanzil, einfacher Text mit Vokalzeichen',
 

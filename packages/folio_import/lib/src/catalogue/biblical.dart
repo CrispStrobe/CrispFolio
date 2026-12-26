@@ -303,6 +303,7 @@ final List<CatalogueEntry> _bibles = [
   _bible('ylt', 'engylt', 'Young’s Literal Translation', null, 'en', 'eng'),
   _bible('douay', 'engDRA', 'Douay-Rheims Bible', 'Challoner revision', 'en', 'vul'),
   _bible('vulgata', 'latVUC', 'Biblia Sacra Vulgata', 'Clementina', 'la', 'vul'),
+  _bible('lxx-brenton', 'grcbrent', 'Septuaginta', 'L. C. L. Brenton, Greek text', 'grc', _greek),
   _bible('brenton', 'eng-Brenton', 'The Septuagint in English', 'L. C. L. Brenton', 'en', _greek),
   _bible('segond', 'fraLSG', 'La Sainte Bible', 'Louis Segond, 1910', 'fr', _segond),
   _bible(

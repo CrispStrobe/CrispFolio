@@ -14,6 +14,18 @@ void main() {
 
   const opening = 'μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος';
 
+  test('mixed mode abstains without changing accepted readings', () {
+    const prose = 'ἄνθρωπος τῷ ἀνθρώπῳ πρὸς αὐτοὺς εἶπεν';
+    expect(scanGreekHexameter(prose).resolved, isTrue);
+    final rejected = scanGreekHexameter(prose, mixedText: true);
+    expect(rejected.resolved, isFalse);
+    expect(rejected.syllables, isEmpty);
+    expect(rejected.suggestedCaesura, isNull);
+    final accepted = scanGreekHexameter(opening, mixedText: true);
+    expect(accepted.resolved, isTrue);
+    expect(accepted.toJson(), scanGreekHexameter(opening).toJson());
+  });
+
   test('Iliad 1.1 preserves hiatus and reads final epsilon omega together', () {
     for (final line in [opening, String.fromCharCodes(decompose(opening))]) {
       final scan = scanGreekHexameter(line, ref: 'Il.1.1');
