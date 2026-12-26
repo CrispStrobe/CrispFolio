@@ -184,9 +184,9 @@ Uint8List _withArabicReadings(Uint8List original, Uint8List download) {
   if (pack.info.id != analyzed.info.id ||
       pack.tokenCount != analyzed.tokenCount ||
       pack.passageCount != analyzed.passageCount ||
-      Iterable.generate(pack.passageCount)
+      Iterable<int>.generate(pack.passageCount)
           .any((p) => pack.refs[p] != analyzed.refs[p] || pack.start(p) != analyzed.start(p)) ||
-      Iterable.generate(pack.tokenCount)
+      Iterable<int>.generate(pack.tokenCount)
           .any((t) => pack.layer('text')!.value(t) != analyzed.layer('text')!.value(t))) {
     throw UserError('The readings belong to a different edition');
   }
