@@ -59,7 +59,7 @@
       "provider": "mdz",
       "manifest": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00083909/manifest",
       "credit": "Bayerische Staatsbibliothek",
-      "note": "14th century; Quodlibet starts at folio 61. Distinguish redactions.",
+      "note": "14th century. Book II opens on scan 5. The Quodlibet begins on f. 61r (scan 127). Redaction and edition coverage require review.",
       "editorial_status": "unknown",
       "status": "cleared",
       "checked": "2026-12-25",
@@ -69,7 +69,12 @@
       "manifest_sha256": "6f83f08178a6967928c858d08b1d9df472c586a70dcbc38070b8e3825210b4cd",
       "metadata_rights": "https://creativecommons.org/publicdomain/zero/1.0/",
       "metadata_rights_evidence": "https://www.digitale-sammlungen.de/de/details/bsb00083909",
-      "manifest_evidence": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00083909/manifest"
+      "manifest_evidence": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00083909/manifest",
+      "opening_scan": 5,
+      "landmarks": {
+        "5": "In II Sententiarum",
+        "127": "Quodlibet · 61r"
+      }
     },
     {
       "id": "bsb00140532",
@@ -94,7 +99,12 @@
       "metadata_rights_evidence": "https://www.digitale-sammlungen.de/de/details/bsb00140532",
       "manifest_evidence": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00140532/manifest",
       "opening_scan": 28,
-      "last_text_scan": 158
+      "last_text_scan": 158,
+      "landmarks": {
+        "28": "Sententiae · 13r",
+        "158": "Explicit · 77r",
+        "160": "Psalmi · 78r"
+      }
     },
     {
       "id": "bsb00033085",

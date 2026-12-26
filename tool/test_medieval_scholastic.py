@@ -25,6 +25,17 @@ class Scholastic(unittest.TestCase):
         self.assertEqual((munich["opening_scan"], munich["last_text_scan"]), (28, 158))
         self.assertEqual(munich["editorial_status"], "unknown")
         self.assertEqual(witnesses["bsb00106067"]["opening_scan"], 7)
+        scotus = witnesses["bsb00083909"]
+        self.assertEqual(scotus["opening_scan"], 5)
+        self.assertEqual(scotus["canvases"], 217)
+        self.assertEqual(scotus["editorial_status"], "unknown")
+        pins = json.loads(mirror.REGISTRY.with_name("medieval_scan_pins.json").read_bytes())
+        for witness in (munich, scotus):
+            for scan, label in witness["landmarks"].items():
+                self.assertTrue(1 <= int(scan) <= witness["canvases"])
+                self.assertTrue(label.strip())
+        for scan in scotus["landmarks"]:
+            self.assertRegex(pins[scotus["id"]][f"{int(scan):05d}.jpg"], r"^[0-9a-f]{64}$")
         for w in witnesses.values():
             if "opening_scan" in w:
                 self.assertTrue(1 <= w["opening_scan"] <= w.get("last_text_scan", w["canvases"]) <= w["canvases"])

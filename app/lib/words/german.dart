@@ -935,6 +935,7 @@ const german = {
   'Image rights unverified': 'Bildrechte ungeklärt',
   'Open source record': 'Quelleneintrag öffnen',
   'Rights evidence': 'Rechtenachweis',
+  'Darken faint ink': 'Blasse Schrift abdunkeln',
   'Open facsimile': 'Faksimile öffnen',
   'Discovery only. Image download and redistribution are not cleared.':
       'Nur Nachweis. Bilddownload und Weiterverbreitung sind nicht freigegeben.',

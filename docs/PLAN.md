@@ -157,11 +157,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
       timing and layout checks on physical tablets.
     - **DID-05 · Metre**. The [boundary tests](HEXAMETER.md) cover the nine
       previous mixed-mode regressions and three known prose matches.
-      [Greek mixed mode](HEXAMETER.md#greek-mixed-text-screening) reduced
-      acceptances on three new narrative books by 71.6% but lost 63 exact
-      schemes on 2,084 new epic lines. Review those abstentions on a
-      separate development split. Seek explicit pauses from a second
-      annotator before changing the default ranking.
+      [Greek mixed mode](HEXAMETER.md#fresh-evaluation-after-pr-32) now
+      matches 3,886 of 4,020 fresh schemes. Narrative acceptances fell
+      from 3.39% to 1.46%. Review nine-word windows against non-biblical
+      prose and seek explicit pauses from a second annotator before
+      changing the default ranking.
       Flutter tests cover Greek suggestions, stored readings and prose.
 
 
@@ -195,10 +195,10 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
         source-pack release manifest builder (`folio_core/src/source_pack.dart`); pinned `CrispEmbed`
         commit bumped to `c82798a5`.
       - **MED-05/06 acquisition** — [witness and publication log](MEDIEVAL_TEXTS.md).
-        Verified 61 HF paths (34 OCR files, 26 fragment images and Wrocław I F 724).
-        A separate registry covers 25 further historical OCR files. Verify their HF
-        revision independently. The reader opens Clm 13501 at scan 28 and Ansbach
-        Ms. lat. 62 at scan 7. Collate the Munich incipit and explicit, identify the
+        [Munich manuscript audit](MED_MUNICH.md) records the inspected openings, scan
+        landmarks and gaps in identification. Check the post-merge Clm 8717 publication
+        against the 217 expected paths. The reader opens Clm 13501 at scan 28 and Ansbach
+        Ms. lat. 62 at scan 7. Collate the anonymous incipit and explicit, identify the
         questions and check modern edition coverage before claiming an unedited work.
         Compare Cod. Cus. 96 f. 105rb against Albert's Dionysian tradition.
       - **MED-13/14**: Author browsing and library search keep languages above sources.

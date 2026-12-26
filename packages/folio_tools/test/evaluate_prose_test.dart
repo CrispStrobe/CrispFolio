@@ -29,7 +29,13 @@ void main() {
       for (final ref in ['ACT.1.1', 'ACT.1.2', 'ACT.2.1', 'ROM.1.1', 'ROM.1.2']) {
         builder.passage(ref);
         for (var i = 0; i < 4; i++) {
-          builder.token(lang == 'la' ? 'et' : 'καί');
+          builder.token(
+            lang == 'la'
+                ? 'et'
+                : ref.startsWith('ROM')
+                ? 'ΚΑΙ'
+                : 'καί',
+          );
         }
         builder.token('.');
       }
@@ -38,6 +44,11 @@ void main() {
       expect(rows.map((r) => r['windows']), [1, 1, 1, 0]);
       expect(rows.first['chapters'], 2);
       expect(rows.first['mixed'], 0);
+      final seen = <String>{};
+      expect(screen(pack, 'ACT', seen: seen).first['duplicates'], 0);
+      final repeated = screen(pack, 'ROM', seen: seen).first;
+      expect(repeated['windows'], 0);
+      expect(repeated['duplicates'], 1);
       expect(() => screen(pack, 'MAT').toList(), throwsArgumentError);
     }
   });

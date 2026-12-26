@@ -1,4 +1,4 @@
-name: Publish Latin Dionysius to HF
+name: Publish Latin Dionysius and Clm 8717 to HF
 on:
   workflow_dispatch:
   push:
@@ -31,3 +31,9 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_HUB_DOWNLOAD_TIMEOUT: '120'
         run: python tool/mirror_medieval_latin.py --output "$RUNNER_TEMP/medieval" --publish
+
+      - name: Mirror Clm 8717 in verified batches
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+        run: python tool/mirror_medieval_codices.py bsb00083909 --output "$RUNNER_TEMP/medieval" --publish
