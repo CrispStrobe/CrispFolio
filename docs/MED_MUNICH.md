@@ -2,7 +2,10 @@
 
 Search **Medieval manuscripts and early prints** by shelfmark, work or folio.
 The reader checks the institutional manifest before loading images and uses
-the reviewed scan numbers as page shortcuts.
+the reviewed scan numbers as page shortcuts. The slider previews scan numbers
+during a drag and loads the image on release. **Darken faint ink** applies a
+display filter. Check the original image as stronger contrast can emphasize
+bleed-through and clip darker strokes.
 
 ## Commentary attributed to Bernardus Lombardi · BSB Clm 13501
 
