@@ -405,6 +405,9 @@ def main() -> int:
     from mirror_vocalized import add_arabic
     add_arabic(c, json.load(open(os.path.join(ROOT, "tool", "arabic_vocalized_works.json"), encoding="utf-8")))
 
+    from mirror_historical_islamic import add_historical, HISTORICAL
+    add_historical(c, json.loads(HISTORICAL.read_bytes()))
+
     # 8. Open-Hadith-Data: nine canonical hadith collections in unvocalized Arabic.
     had = json.load(open(os.path.join(ROOT, "tool", "hadith_works.json"), encoding="utf-8"))
     for w in had["works"]:
@@ -599,6 +602,7 @@ def main() -> int:
         (os.path.join(ROOT, "tool", "sefaria_hebrew_works.json"), "sefaria_hebrew_works.json"),
         (os.path.join(ROOT, "tool", "sefaria_vocalized_works.json"), "sefaria_vocalized_works.json"),
         (os.path.join(ROOT, "tool", "arabic_vocalized_works.json"), "arabic_vocalized_works.json"),
+        (str(HISTORICAL), "historical_islamic_works.json"),
         (os.path.join(ROOT, "tool", "hadith_works.json"), "hadith_works.json"),
         (os.path.join(ROOT, "tool", "plato_works.json"), "plato_works.json"),
         (os.path.join(ROOT, "tool", "philosophy_works.json"), "philosophy_works.json"),

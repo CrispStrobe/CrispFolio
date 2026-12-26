@@ -129,7 +129,7 @@ def merge(c, tables, manifest):
         manifest[key] = nested
 
 
-def publish(ar,he,out):
+def publish(ar,he,out,historical=None):
     from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
     token = os.environ["HF_TOKEN"]
     api = HfApi(token=token)
@@ -146,17 +146,28 @@ def publish(ar,he,out):
     c = Catalog(str(out))
     add_arabic(c,ar)
     add_sefaria(c,he)
+    if historical is not None:
+        from mirror_historical_islamic import add_historical, rows as historical_rows, HISTORICAL
+        add_historical(c,historical)
+        extra = historical_rows(historical)
+    else:
+        extra = []
     tables = {t:load_jsonl(remote(f"catalog/{t}.jsonl")) for t in TABLES}
     manifest = load_jsonl(remote("manifest.jsonl"))
     merge(c,tables,manifest)
     for row in ar["works"] + he["works"]:
         add(row["file"],(out/row["file"]).read_bytes())
-    for reg in (ARABIC,HEBREW):
+    for row in extra:
+        add(row["path"],(out/row["path"]).read_bytes())
+    registries = (ARABIC,HEBREW) + ((HISTORICAL,) if historical is not None else ())
+    for reg in registries:
         data = reg.read_bytes()
         name = "audit/" + reg.name
         if name in existing and remote(name) != data:
             # Only replace an edition registry if every preceding record is unchanged.
             prior,current = json.loads(remote(name)),json.loads(data)
+            if reg not in (ARABIC,HEBREW):
+                raise ValueError("historical registry changed; use a new version")
             before = {r["file"]:r for r in prior["works"]}
             after = {r["file"]:r for r in current["works"]}
             if any(after.get(k)!=v for k,v in before.items()):
@@ -175,7 +186,11 @@ def publish(ar,he,out):
         verify(row,remote(row["file"],revision))
     for path,rows in catalogs.items():
         if load_jsonl(remote(path,revision)) != rows: raise ValueError("catalog mismatch "+path)
-    for reg in (ARABIC,HEBREW):
+    if historical is not None:
+        from mirror_historical_islamic import verify as verify_historical
+        for row in extra:
+            verify_historical(row,remote(row["path"],revision))
+    for reg in registries:
         if remote("audit/"+reg.name,revision)!=reg.read_bytes():raise ValueError("registry mismatch")
     print("Verified HF revision:",revision,flush=True)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
@@ -188,6 +203,7 @@ def main():
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--local",action="store_true")
     p.add_argument("--publish",action="store_true")
+    p.add_argument("--historical",action="store_true")
     args=p.parse_args()
     ar,he=(json.loads(p.read_bytes()) for p in (ARABIC,HEBREW))
     acquire(ar,he,args.output,args.local)
@@ -195,7 +211,14 @@ def main():
     add_arabic(c,ar)
     add_sefaria(c,he)
     print("Verified",len(c.variants),"editions",flush=True)
-    if args.publish:publish(ar,he,args.output)
+    historical = None
+    if args.historical:
+        from mirror_historical_islamic import HISTORICAL, acquire as acquire_historical, add_historical
+        historical=json.loads(HISTORICAL.read_bytes())
+        acquire_historical(historical,args.output,args.local)
+        add_historical(c,historical)
+        print("Verified",len(c.variants),"total variants",flush=True)
+    if args.publish:publish(ar,he,args.output,historical)
 
 if __name__=="__main__":
     main()
