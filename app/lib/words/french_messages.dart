@@ -315,6 +315,7 @@ const frenchMessages = {
   'From Rashi, Ibn Ezra and Ramban to Malbim, verse by verse; those of Rashi, Ramban, Sforno, Kli Yakar and Or HaChaim with vowel points': 'De Rachi, Ibn Ezra et Ramban à Malbim, verset par verset ; ceux de Rachi, Ramban, Sforno, Kli Yakar et Or HaHaïm avec points-voyelles',
   'More pointed Hebrew from Sefaria': 'Autres textes hébraïques ponctués de Sefaria',
   'Ben Sira, Ein Yaakov, the Kuzari in the translation of Judah ibn Tibbon, Orchot Tzadikim, Kav HaYashar, tales of Nachman of Breslov, prayers and laments, with vowel points': 'Ben Sira, Ein Yaakov, le Kouzari dans la traduction de Juda ibn Tibbon, Orhot Tsadikim, Kav HaYachar, contes de Nahman de Bratslav, prières et élégies, avec points-voyelles',
+  'Unexpected Sefaria edition for {0}': 'Édition Sefaria inattendue pour {0}',
   'Edition differs from the verified copy of {0}':
       'L’édition « {0} » diffère de la version vérifiée.',
   'The points belong to the supplied edition. Their accuracy may vary.':
