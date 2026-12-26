@@ -14,9 +14,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 - **CI**. Compare the times on the shared runners with those before `tool/side_by_side.sh`,
   `tool/browser_tests.py` and `tool/ci_checked.py`. Keep the required checks on one runner.
 - **DID-05**. Check [saved pause positions](HEXAMETER.md#reading-a-saved-pause)
-  and alternate scans on a tablet with enlarged text. Next, evaluate
-  primary pauses on additional independently marked lines, keeping
-  intra-foot offsets separate from simple foot-number agreement.
+  and alternate scans on a tablet with enlarged text. Check the
+  [remaining 17 prose matches with *eum*](HEXAMETER.md#ligatures-and-short-function-words)
+  against independent verse before tightening the filter. Keep both
+  readings of *Troia* available for review at Aeneid 1.249. Seek more
+  independently marked Greek pauses beyond the seven printed examples.
 
 ### Taken on next
 
@@ -37,11 +39,9 @@ Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
-- Item 11: further Latin authors from Wikisource after Migne: Cassiodorus (1.5 MB with the *Variae*) and others, and the
-  homilies of Haymo, whose pages overlap. (Rufinus, Remigius, Haymo and Odo of Cluny are done; of
-  Smaragdus there are only two prefaces.)
-- Item 7: finished directions for the search by meaning in nine more Bibles (Nestle 1904, Elberfelder,
-  Textbibel, Young, Douay, both of Brenton, BSB, Persian); they are being computed.
+- Item 11: further Latin authors from Wikisource after Migne: next Tertullian (from the pages of his chapters), Ambrosiaster,
+  Primasius, Eugippius, Julian of Toledo, Ildefonsus, Walafrid, Sedulius Scotus, Atto and Smaragdus. They are found in the
+  dump of Wikisource (docs/SOURCES.md).
 
 ### Backlog
 
@@ -61,7 +61,7 @@ Branch `claude/inspiring-keller-2jkkp9`:
 6. **Translations**: run `packages/folio_tools/tool/compare_translations.dart` to compare live
    services and models on texts with a printed translation, with the checks for doubts and chrF as
    measure.
-7. **Search by meaning**: finished directions for more Bibles than the nine there are. They have
+7. **Search by meaning**: finished directions for more Bibles than the 18 there are. They have
    room now: `tool/publish_assets.py` puts them into `cstr/crispfolio-sources`.
 8. **Native engines in the app**: build for iOS on a Mac (`native/build.sh ios`) and try it; Windows and
    macOS too. Faster arithmetic on newer ARM processors.
@@ -75,7 +75,7 @@ Branch `claude/inspiring-keller-2jkkp9`:
    Taken next, in this order:
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
-   now (docs/SOURCES.md): Cassiodorus and others. A search for titles with Gregory of Tours or Paul the Deacon found nothing. Each work needs a look at its division and at whether its Latin is sound
+   now (docs/SOURCES.md): some 3,100 pages are not here yet. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (OCR of the
@@ -249,10 +249,13 @@ Branch `claude/inspiring-keller-2jkkp9`:
         commit bumped to `c82798a5`.
       - **MED-05/06 acquisition** — [witness and publication log](MEDIEVAL_TEXTS.md).
         [Munich manuscript audit](MED_MUNICH.md) records the inspected openings, scan
-        landmarks and gaps in identification. All four codices (1,344 scans) and 26 fragment
+        landmarks and gaps in identification. All four codices (1,344 scans) and 34 fragment
         JPEGs have a [pinned inventory](../tool/medieval_hf_inventory.json). Clm 26897
         has verified anchors for the question and Berthold citation on scans 92–93.
-        Next, compare Berthold 8D with the Regensburg discussion and the evidence
+        The Leuven leaf covers Francis of Marchia I, qq. 53–54. Next, collate the
+        transition against the published question list and identify the Ghent leaves
+        against Bonaventure before attaching them to a particular book.
+        Compare Berthold 8D with the Regensburg discussion and the evidence
         for Cusa’s knowledge of the work. Keep the two transmission paths distinct.
         The reader opens Clm 13501 at scan 28 and Ansbach
         Ms. lat. 62 at scan 7. Collate the anonymous incipit and explicit, identify the

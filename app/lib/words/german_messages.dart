@@ -247,7 +247,7 @@ const germanMessages = {
   'Augustine, after Migne': 'Augustinus nach Migne',
   'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more': 'Werke Augustins auf Latein nach Buch, Kapitel und Absatz: Bekenntnisse, Gottesstaat, Über die Dreieinigkeit, Predigten zu den Psalmen und zu Johannes, Briefe und rund neunzig weitere',
   'Latin church fathers, after Migne': 'Lateinische Kirchenväter nach Migne',
-  'Works of eleven writers in Latin: Ambrose, Jerome, Rufinus, Hilary, Marius Victorinus, Fulgentius, Leo, Gregory the Great and Bede on the Bible, on doctrine and in sermons and letters, Boethius on logic, music and arithmetic with his translations of Aristotle, Isidore of Seville with his Etymologies': 'Werke von elf Autoren auf Latein: Ambrosius, Hieronymus, Rufinus, Hilarius, Marius Victorinus, Fulgentius, Leo, Gregor der Große und Beda zur Bibel, zur Glaubenslehre sowie in Predigten und Briefen, Boethius zu Logik, Musik und Arithmetik mit seinen Übersetzungen des Aristoteles, Isidor von Sevilla mit seinen Etymologien',
+  'Works of 32 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on doctrine and in sermons and letters, John Cassian on the monks, Prosper and Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, Cassiodorus with his letters of state, Isidore of Seville with his Etymologies': 'Werke von 32 Autoren auf Latein, von Cyprian, Minucius Felix und Laktanz bis Beda: Ambrosius, Hieronymus, Rufinus, Hilarius, Leo und Gregor der Große zur Bibel, zur Glaubenslehre sowie in Predigten und Briefen, Johannes Cassian über die Mönche, Prosper und Fulgentius über die Gnade, Sulpicius Severus und Gregor von Tours zur Geschichte, Gedichte von Sidonius und Venantius Fortunatus, Boethius zu Logik, Musik und Arithmetik, Cassiodor mit seinen Staatsbriefen, Isidor von Sevilla mit seinen Etymologien',
   'Carolingian writers, after Migne': 'Karolingische Autoren nach Migne',
   'Works of fifteen scholars of the 9th and 10th centuries in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Paschasius Radbertus, Ratramnus, Agobard, Lupus of Ferrières, Remigius of Auxerre and of Lyon, Haymo, Odo of Cluny, Gerbert': 'Werke von fünfzehn Gelehrten des 9. und 10. Jahrhunderts auf Latein: Johannes Scotus Eriugena mit seinem Periphyseon und seiner Übersetzung des Dionysius Areopagita, seine Gegner Prudentius, Florus und Hinkmar, Alkuin, Rabanus Maurus, Paschasius Radbertus, Ratramnus, Agobard, Lupus von Ferrières, Remigius von Auxerre und von Lyon, Haimo, Odo von Cluny, Gerbert',
   'Vetera Novis: scholastic texts': 'Vetera Novis: scholastische Texte',
@@ -274,7 +274,7 @@ const germanMessages = {
   'Sefaria: Halakhah and Jewish Thought': 'Sefaria: Halacha und jüdisches Denken',
   'Ten public-domain unpointed Hebrew classics: Shulchan Arukh, Guide for the Perplexed, Eight Chapters, Akeidat Yitzchak, The Wars of the Lord, HaEmunot veHaDeot and Ohr Hashem': 'Zehn gemeinfreie unpunktierte hebräische Klassiker: Schulchan Aruch, Führer der Unschlüssigen, Acht Kapitel, Akeidat Jitzchak, Die Kriege des Herrn, HaEmunot veHaDeot und Ohr Haschem',
   'Pointed Hebrew from Sefaria': 'Punktierte hebräische Texte aus Sefaria',
-  'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Vokalisierte hebräische Werke, darunter die Pflichten der Herzen in der Übersetzung von Juda ibn Tibbon, zwei Midraschim, liturgische Dichtung und die Weisheit Salomos',
+  'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Vokalisierte hebräische Werke, darunter die Pflichten der Herzen in der Übersetzung von Juda ibn Tibbon, acht Bibelkommentare, zwei Midraschim, liturgische Dichtung und die Weisheit Salomos',
   'Sefaria edition differs from the verified copy of {0}':
       'Die Sefaria-Ausgabe von „{0}“ weicht von der überprüften Fassung ab.',
   'The points belong to the supplied edition. Their accuracy may vary.':
@@ -440,6 +440,8 @@ const germanMessages = {
   'Multiple sequences require review': 'Mehrere Sequenzen müssen zuerst geprüft werden',
   'Manifest canvases or image origins changed':
       'Seiten oder Bildquellen des Manifests haben sich geändert',
+  'Archive canvas identity or order changed':
+      'Die archivierten Seiten oder ihre Reihenfolge haben sich geändert',
   'Unknown registry version': 'Unbekannte Version des Quellenverzeichnisses',
   'HTTP {0}': 'HTTP-Fehler {0}',
   'Manifest too large': 'Das Manifest ist zu groß',

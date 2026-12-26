@@ -168,4 +168,5 @@ migne-carolingian.haymo-in-apocalypsin	la	846	Haymo Halberstatensis	Expositio in
 migne-carolingian.haymo-in-epistulas-pauli	la	1693	Haymo Halberstatensis	Expositio in D. Pauli epistolas	Migne, Patrologia Latina 117	*,CAPUT,¶,+CAPUT V:Justificati igitur ex fide,+CAPUT V:Scimus enim quoniam si terrestris domus nostra,+CAPUT V:Dico autem in Christo Spiritu ambulate,+CAPUT V:Estote imitatores Dei sicut filii,+CAPUT V:De temporibus,+CAPUT V:Seniorem ne increpaveris,+CAPUT V:Omnis namque pontifex ex hominibus assumptus;264014
 migne-carolingian.haymo-historiae-sacrae-epitome	la	141	Haymo Halberstatensis	Historiae sacrae epitome	Migne, Patrologia Latina 118	LIBER,CAPUT,¶;205962
 migne-carolingian.haymo-de-corpore-et-sanguine-domini	la	6	Haymo Halberstatensis	De corpore et sanguine Domini	Migne, Patrologia Latina 118	¶;205961
+migne-carolingian.haymo-homiliae	la	4003	Haymo Halberstatensis	Homiliae	Migne, Patrologia Latina 118	*,HOMILIA,¶,!again Homiliae (Haymo,!again HOMILIA LXIX;205933|205890|205892|205932
 ''';

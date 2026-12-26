@@ -472,6 +472,15 @@ exact Greek recall from 94.23% to 96.67% and reduced suggestions in
 rejects more prose and can also reject unusual verse. The [evaluation guide](docs/HEXAMETER.md) separates
 explicit caesura marks from possible breaks and gives the sample sources,
 limitations and commands to repeat the checks.
+An [earlier audit](docs/HEXAMETER.md#exact-pause-positions) on 3,454 Latin
+and 713 Greek lines matched 3,285 and 699 foot patterns respectively.
+The standard ranking found the full pause on 578 of 593 earlier marked
+Latin lines and on 10 of 11 printed Greek and Latin examples.
+With [ligatures and short function words](docs/HEXAMETER.md#ligatures-and-short-function-words),
+the scanner matches 589 of 602 pooled Latin marks and 2,198 of 2,280
+foot patterns in two more books of Lucretius. Mixed mode matches 2,155
+patterns and accepts 702 of 32,466 additional Latin prose windows,
+down from 787.
 
 See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer),
 the [Dickinson metre handout](https://dcc.dickinson.edu/sites/default/files/The%20Dactylic%20Hexameter-%20Greek_0.pdf)

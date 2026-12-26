@@ -13,6 +13,18 @@ void main() {
     }
   });
 
+  test('Monro and Britannica primary breaks rank first in both modes', () {
+    expect(additionalPauses, hasLength(4));
+    for (final row in additionalPauses) {
+      for (final mixed in [false, true]) {
+        final score = checkPause(row, mixed: mixed);
+        for (final key in ['foot', 'position', 'candidate', 'standard', 'contextual']) {
+          expect(score[key], isTrue, reason: '${row.ref} $key mixed=$mixed');
+        }
+      }
+    }
+  });
+
   test('a displayed alternative preserves the original and punctuation', () {
     const line = 'O passi graviora, dabit deus his quoque finem';
     final scan = scanLatinHexameter(line);
