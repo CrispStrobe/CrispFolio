@@ -280,7 +280,7 @@ before each book are left out.
 
 **Where the pages come from.** Wikisource soon refuses many requests. To look for works and try them, take the whole site as one file:
 `dumps.wikimedia.org/lawikisource/latest/lawikisource-latest-pages-articles.xml.bz2` (207 MB). It has the numbers of the versions
-too. In December 2026 it had 3,890 pages after Corpus Corporum. Of the 2,700 not here yet, 1,100 are of volumes 1 to 80, where Open Greek and Latin has most works, and 1,100 of volumes 81 to 139: the *Glossa ordinaria* (volumes 113 and 114, under the name of Anselm of Laon), works wrongly given to Bede, the Mozarabic books, letters of popes, and charters and other pieces of a page or two. 490 name no volume; most of these are letters of later popes.
+too. In December 2026 it had 3,890 pages after Corpus Corporum. Of the 2,700 not here yet, 1,100 are of volumes 1 to 80, where Open Greek and Latin has most works, and 1,100 of volumes 81 to 139: the *Glossa ordinaria* (volumes 113 and 114, under the name of Anselm of Laon; our Vulgate has it as notes), works wrongly given to Bede, the Mozarabic books, letters of popes, and charters and other pieces of a page or two. 490 name no volume; most of these are letters of later popes. The popes have been here since 26 December 2026.
 
 ### Carolingian writers (Latin Wikisource)
 
@@ -339,6 +339,28 @@ Prudentius' *Annales* 5 and single chapters in letters and sermons of Leo and in
 
 Where a chapter of Augustine begins within a numbered paragraph, both have its number, as he is cited: *trin.* 5.4.6 and
 5.5.6, *lib. arb.* 2.19.50.
+
+### Popes and later writers (Latin Wikisource)
+
+The same source, terms and importer: 79 works in `tool/migne_popes.json` from volumes 87 to 217. 57 popes (one of them, Anacletus II, an antipope) from Martin I (649)
+to Innocent III (1216), most with one work, *Epistolae et privilegia*, whose letters have the numbers of Migne, by which they are cited (`%,¶`: letter and paragraph). 4,200
+letters are found so. Some sixty more have lost their number on the wiki and stand at the end of the letter before. Paul I and Gregory III have no numbers there: their letters
+are counted. Innocent III has nine more works, among them *De contemptu mundi*, the *Mysteria* on the mass and the register on the empire. Two later writers are Eckbert
+of Schönau and Bernard of Cluny; more may follow.
+
+**What is missing there.** Eugene III's letters 50 to 99 and 240 to 299: two pages of the wiki repeat the first one instead, and the page with 240 to 299 does not exist. The *Registrum* of
+Gregory VII: only his councils are there. Of Innocent III's register, books 12 and 13 up to letter 99. Migne's introductions and the notes of Binius and Labbe between the councils are part of
+the text.
+
+**What the letters need.** Roman numbers above 500; numbers that have lost their point (`XVIII Privilegium`), which is put back only where the number before or
+after them fits; a letter that begins in the line of the last, after its source in square brackets; the year before the number (`(Anno 863.) XXXVI.`). The lists of contents that
+the wiki puts first (`- I. Ad Hugonem...`) are left out.
+
+**Left out**: Simon Aurea Capra *De excidio Troiae* and Eberhard's *Graecismus*, which are not Migne's but after modern editions, and pieces of a page or two.
+
+**The *Glossa ordinaria*.** The text of volumes 113 and 114 is the same as the notes of our Vulgate, which contain 95 to 99 of a hundred of its passages in
+each book. The gaps are short (some 900 words in Exodus, 700 in Numbers). So it is not here a second time. Only the commentaries on the first twenty psalms and on the four gospels,
+which Migne prints with it as Walafrid's, are not among those notes; they are with the Carolingian writers.
 
 ### Catalog and unvocalized texts
 

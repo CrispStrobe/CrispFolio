@@ -125,7 +125,7 @@ void main() {
   });
 
   test('web pages offer closed collections that have packs', () {
-    for (final id in ['migne-latin', 'migne-fathers', 'migne-carolingian']) {
+    for (final id in ['migne-latin', 'migne-fathers', 'migne-carolingian', 'migne-popes']) {
       expect(named(id).closedToBrowsers, isTrue);
       expect(named(id).inBrowsers, isTrue);
     }
@@ -563,7 +563,7 @@ void main() {
 
   test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
-    expect(works, hasLength(393));
+    expect(works, hasLength(395));
     expect(
       {for (final w in works) w.author},
       {
@@ -689,6 +689,23 @@ void main() {
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('eriugena-versus')));
     expect('${entry.made}', endsWith('/packs/migne-carolingian.eriugena-versus.folio.gz'));
+  });
+
+  test('the letters of the popes have their packs in our mirror', () async {
+    final collection = named('migne-popes'), works = await worksOf(collection);
+    expect(works, hasLength(79));
+    final authors = {for (final w in works) w.author};
+    expect(authors.where((a) => RegExp(r' (?:anti)?papa$').hasMatch('$a')), hasLength(56));
+    expect(authors.where((a) => !RegExp(r' (?:anti)?papa$').hasMatch('$a')), {
+      'Gerbertus Aureliacensis (Silvester II)',
+      'Eckbertus Schonaugiensis',
+      'Bernardus Cluniacensis',
+    });
+    final letters = works.firstWhere((w) => w.id.endsWith('nicolaus-i-epistolae'));
+    expect(
+      '${collection.entry(letters).made}',
+      endsWith('/packs/migne-popes.nicolaus-i-epistolae.folio.gz'),
+    );
   });
 
   test('sizes are for people', () {

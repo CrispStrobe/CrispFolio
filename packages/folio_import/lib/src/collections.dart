@@ -817,7 +817,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/7413552d3bfec3a2a940a20c8076929b42942eaf/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a6c76d9dbc56c995b509720ee81e93f0ea0850f7/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -846,7 +846,33 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/7413552d3bfec3a2a940a20c8076929b42942eaf/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a6c76d9dbc56c995b509720ee81e93f0ea0850f7/packs',
+    build: _migneLatin,
+  ),
+  Collection(
+    id: 'migne-popes',
+    title: 'Popes and later writers, after Migne',
+    about:
+        'The letters and decrees of 57 popes from the 7th to the early 13th century in Latin, with '
+        'the numbers of the letters: Martin I, Leo III, Nicholas I, John VIII, the councils of '
+        'Gregory VII, Urban II, Paschal II, Calixtus II, Innocent II, Eugenius III, Adrian IV and '
+        'Innocent III with his works on the misery of man and on the mass; and Eckbert of '
+        'Schönau’s sermons against the Cathars',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
+        'Corpus Corporum, University of Zurich',
+    source: 'https://la.wikisource.org',
+    notes: const [
+      'The editions reprinted by J.-P. Migne (Paris 1851–1864): critical editions differ. '
+          'Introductions before the first chapter are by the editors.',
+      'Where Migne has no numbers below the chapter, the paragraphs are counted, and those of more '
+          'than 500 words divided.',
+    ],
+    closedToBrowsers: true,
+    alsoMade: true,
+    madeAt:
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a6c76d9dbc56c995b509720ee81e93f0ea0850f7/packs',
     build: _migneLatin,
   ),
   Collection(

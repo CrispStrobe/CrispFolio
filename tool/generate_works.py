@@ -1172,6 +1172,7 @@ COLLECTIONS = {
     'migne-latin': lambda: migne('migne_works', 'migne-latin.augustinus-'),
     'migne-fathers': lambda: migne('migne_fathers', 'migne-fathers.'),
     'migne-carolingian': lambda: migne('migne_carolingian', 'migne-carolingian.'),
+    'migne-popes': lambda: migne('migne_popes', 'migne-popes.'),
     'patrologia-latina-migne': patrologia_latina_migne,
     'patrologia-graeca-migne': patrologia_graeca_migne,
     'patrologia-graeca-works': patrologia_graeca_works,

@@ -354,6 +354,12 @@ Completed plan items and lanes, newest first.
   Rule, the Mozarabic Chronicle, Gerbert's synod of Reims, and some fifty lives and miracles of saints. The two collections have 764 works now. Bede's homilies, Rabanus'
   letters and Hilduin are left out: the correction that made Latin Italian has spoiled them.
 - Links to other versions (`cf. hanc versionem`) and the last remains of cut-off notes no longer stand in six older works after Migne.
+- **The popes after Migne**, a collection of its own with 79 works, 2.3 million words: letters and decrees of 57 popes from Martin I to Innocent III, 4,200 letters
+  that are found by their usual numbers (*Nicolaus I, Epistolae* 99), the councils of Gregory VII, and Innocent III on the misery of man and on the mass. With
+  them Eckbert of Schönau against the Cathars and Bernard of Cluny on the unjust steward. For the Carolingians, the commentaries on twenty psalms and on the
+  gospels under the name of Walafrid.
+- The importer knows Roman numbers above 500, numbers that have lost their point, letters that begin in the line of the last, and a year before the
+  number. Six older works have chapters that were missing, or no longer have a number in the text.
 
 ## 2026-12-25
 
