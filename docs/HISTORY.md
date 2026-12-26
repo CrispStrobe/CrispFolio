@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **FD-31**. For later Hebrew, the app offers the pointed commentary Or HaChaim as a second text to learn points from. On seven
+  samples, 83.7 instead of 83.2 % of the words come out right with both models, and 79.9 instead of 76.3 % without them.
+  [What each text brings, and why more will hardly help](DESIGN.md).
 - **DID-05A–C**. Checked [competing readings](HEXAMETER.md#competing-readings-and-quotation-checks)
   on 4,361 more verses. Added an opt-in tie-break and stopped passage
   context at poem boundaries within a source file.

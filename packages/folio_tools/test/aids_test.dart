@@ -77,10 +77,16 @@ void main() {
     // The model for modern Hebrew makes the Bible worse.
     const older = ['marks-older-hebrew-rules', 'marks-older-hebrew'];
     expect(ids(_info('hbo'), AidKind.points), ['wlc', ...older]);
-    const prose = 'sefaria-vocalized.sefer-hachinukh';
     // The Bible is not what the model for rabbinic Hebrew is for.
-    final rabbinic = [...older]..insert(1, 'marks-rabbinic-hebrew');
-    expect(ids(_info('he'), AidKind.points), ['mishnah', prose, ...rabbinic, 'marks-hebrew']);
+    expect(ids(_info('he'), AidKind.points), [
+      'mishnah',
+      'sefaria-vocalized.sefer-hachinukh',
+      'marks-older-hebrew-rules',
+      'marks-rabbinic-hebrew',
+      'bible-commentaries.or-hachaim',
+      'marks-older-hebrew',
+      'marks-hebrew',
+    ]);
     // For Aramaic it is better without the rules.
     expect(ids(_info('arc'), AidKind.points), [
       'sefaria.yerushalmi.shabbat',
@@ -92,15 +98,18 @@ void main() {
     expect(servesLanguage('grc', 'la'), isFalse);
   });
 
-  test('a further text for rabbinic Hebrew is that of the collection', () async {
-    final entry = moreMarksFor(_info('he'))!, source = entry.info();
+  test('the further texts for rabbinic Hebrew are those of the collections', () async {
+    final [entry, second] = moreMarksFor(_info('he'));
+    final source = entry.info();
     expect(entry.ticket, (await findEntry('sefaria-vocalized.sefer-hachinukh'))!.ticket);
+    expect(second.ticket, (await findEntry('bible-commentaries.or-hachaim'))!.ticket);
     expect(source.licence.id, 'CC0-1.0');
+    expect(second.info().licence.id, 'CC0-1.0');
     expect(entry.closedToBrowsers, isFalse);
     for (final other in ['hbo', 'arc', 'ar', 'grc', 'la']) {
-      expect(moreMarksFor(_info(other)), isNull);
+      expect(moreMarksFor(_info(other)), isEmpty);
     }
-    expect(moreMarksFor(source), isNull);
+    expect(moreMarksFor(source).single.ticket, second.ticket);
     PackInfo marked(String by) => PackInfo.fromJson({
       ..._info('he').toJson(),
       'notes': ['A program added the vowel points or accents: learnt from $by. Expect errors.'],
@@ -113,17 +122,18 @@ void main() {
 
   test('what a model or text gains is told by what is there already', () {
     const rules = 'marks-older-hebrew-rules', model = 'marks-rabbinic-hebrew';
-    final prose = moreMarksFor(_info('he'))!.info().id;
+    final [prose, commentary] = [for (final e in moreMarksFor(_info('he'))) e.info().id];
     (int, int)? gain(String language, String id, [Set<String> here = const {}]) {
       final g = marksGain(_info(language), id, here.contains);
       return g == null ? null : (g.without, g.withIt);
     }
 
-    expect(gain('he', rules), (77, 82));
-    expect(gain('he', model, {rules}), (82, 84));
-    expect(gain('he', model, {rules, prose}), (85, 86));
-    expect(gain('he', rules, {model}), isNull, reason: 'no difference');
-    expect(gain('he', prose, {rules, model, 'wlc', 'mishnah'}), (84, 86));
+    expect(gain('he', rules), (69, 80));
+    expect(gain('he', model, {rules}), (80, 82));
+    expect(gain('he', model, {rules, prose}), (82, 83));
+    expect(gain('he', rules, {model, commentary}), isNull, reason: 'no difference');
+    expect(gain('he', prose, {rules, model, 'wlc', 'mishnah'}), (82, 83));
+    expect(gain('he', commentary, {rules, model, prose}), (83, 84));
     expect(gain('arc', model, {rules, prose}), (76, 82));
     expect(gain('arc', prose), isNull);
     // What is installed does not count for itself.

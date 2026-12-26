@@ -263,7 +263,7 @@ faster (see [below](#faster-with-native-libraries)):
 If several for Hebrew are installed, the rules come first. In rabbinic Hebrew and Aramaic, the model
 for these reads the words that it is sure of in their place: install both. For a modern text, add
 `--model=marks-hebrew`. Pointed texts to learn from help with all rabbinic Hebrew:
-`./folio get mishnah sefaria-vocalized.sefer-hachinukh`. *Sefer HaAggadah* helps, too: the six parts
+`./folio get mishnah sefaria-vocalized.sefer-hachinukh bible-commentaries.or-hachaim`. *Sefer HaAggadah* helps, too: the six parts
 `ben-yehuda-pointed.pby-19690`, `pby-20104`, `pby-21166`, `pby-20266`, `pby-23825` and `pby-22661`. For commentaries
 on the Bible, those of the same kind help most: `bible-commentaries.rashi`, `.ramban`, `.sforno`, `.kli-yakar`,
 `.or-hachaim` and `.bahya-genesis`.

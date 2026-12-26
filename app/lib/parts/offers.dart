@@ -443,8 +443,10 @@ class _AidTile extends StatelessWidget {
 
   /// Whether a model or a further text came after the points were added.
   bool _couldBeBetter(Shelf shelf) {
-    final more = moreMarksFor(pack.info)?.info();
-    if (more != null && shelf.has(more.id) && isMarkedBefore(pack.info, more)) return true;
+    for (final entry in moreMarksFor(pack.info)) {
+      final more = entry.info();
+      if (shelf.has(more.id) && isMarkedBefore(pack.info, more)) return true;
+    }
     final model = markModelFor(shelf, pack.info.language);
     return model != null &&
         isMarkedWithout(pack.info, model, helper: helperOf(shelf, model, pack.info.language));
