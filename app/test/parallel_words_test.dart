@@ -62,6 +62,31 @@ void main() {
     expect(side(1).selected, isNull);
   });
 
+  testWidgets('Latin ending matches are labelled as suggestions', (tester) async {
+    final a = _pack('a', 'speluncam latronum');
+    final b = _pack('b', 'spelunca latronum');
+    const Parallel hit = (
+      start: 0,
+      end: 2,
+      otherStart: 0,
+      otherEnd: 2,
+      shared: [0, 1],
+      otherShared: [0, 1],
+      score: 20.0,
+    );
+    final words = ParallelWords(
+      source: a,
+      place: (pack: b, parallel: hit),
+      mode: ParallelMode.auto,
+      size: 18,
+    );
+    await tester.pumpWidget(MaterialApp(home: Scaffold(body: words)));
+    tester.widget<PassageText>(find.byType(PassageText).last).onWord!(0);
+    await tester.pump();
+    expect(find.textContaining('Possible Latin inflection'), findsOneWidget);
+    expect(find.textContaining('speluncam ↔ spelunca'), findsOneWidget);
+  });
+
   testWidgets('word usage scores collocations and filters installed counts by collection', (
     tester,
   ) async {

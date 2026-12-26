@@ -72,8 +72,8 @@ installed, since keys for services are kept in the keyring.
 ./folio manuscripts Mk 1,1                       # which manuscript reads what, from Münster
 ./folio woerterbuch Vernunft                     # Grimm and others, through Wörterbuchnetz
 
-./folio get lxx-swete && ./folio parallels sblgnt --with=lxx-swete     # unmarked quotations
-./folio parallels sblgnt --with=lxx-swete --mode=spelling
+./folio get lxx-brenton && ./folio parallels sblgnt --with=lxx-brenton     # unmarked quotations
+./folio parallels sblgnt --with=lxx-brenton --mode=spelling
 ./folio words sblgnt --within=Heb                # what is characteristic of Hebrews
 ./folio get meaning && ./folio prepare sblgnt    # search by meaning, across languages
 ./folio meaning sblgnt 'Vertrauen auf das, was man nicht sieht'
@@ -277,6 +277,15 @@ excerpt to see its partner and the key used to match them. Tap a heading to open
 
 The same choices are available through `folio parallels --mode=…` and the `mode` argument
 of `find_parallel_passages`. The default `auto` uses dictionary forms when available.
+If a single-passage search returns nothing, it also checks for continuous
+phrases of five or more tokens with one uncommon word. Short tagged
+selections also get this check when another passage has already matched.
+If the initial search found nothing, a quotation of 6–16 tagged tokens
+can match in a different order when at least 80% of its tokens and five
+distinct keys agree.
+When Latin editions lack a shared lemma layer, automatic passage search
+can also match one changed ending near an uncommon word. Tap the word
+to see both spellings and the **Possible Latin inflection** label.
 Use `exact` for printed tokens including case and accents, `spelling` for normalised
 forms, or `lemma` to skip untagged texts and words. Repeated matches are paired in
 reading order. A match suggests a passage to check and does not establish borrowing.
@@ -292,14 +301,21 @@ reading order. A match suggests a passage to check and does not establish borrow
 - Open a single verse and choose **Latin hexameter** or **Experimental Greek
   hexameter** (Ancient Greek, `grc`). A stored scan takes
   precedence. Otherwise the reader tries a local suggestion without saving it.
-  The panel shows quantities, any recorded caesura and elisions. A possible pattern
+  For mixed passages, turn on **Stricter prose filter** to suppress weaker
+  suggestions. Leave it off for known verse. The panel shows quantities,
+  any recorded caesura and elisions. A possible pattern
   cannot establish that the text is verse.
 - The [companion service](server/README.md) is optional. Its deployment and real-scan
   OCR evaluation are still open. See [the plan](docs/PLAN.md) for the remaining work.
 
 ## Checking parallel search
 
-With `sblgnt`, `lxx-swete` and `vulgata` installed, run from the repository root:
+The [reading benchmarks](docs/READING_BENCHMARKS.md) include a reproducible
+comparison using permissively licensed Greek and Hebrew annotations,
+the public-domain Greek Brenton Septuagint, Latin texts and a separate Augustine check. They report
+results by search mode and timings for frequent Greek and Hebrew forms.
+
+With `sblgnt`, `lxx-brenton` and `vulgata` installed, run from the repository root:
 
 ```sh
 cd packages/folio_tools
@@ -310,7 +326,10 @@ python3 ../../tool/review_parallels.py < results.jsonl > review.json
 The optional second argument is a pack directory. Each tab-separated row gives a source
 pack, one reference, a target pack, comma-separated known targets and unrelated controls.
 The ten starter cases pair Matthew, Acts and Romans with Deuteronomy and Genesis
-in Greek and Latin. Nearby controls may share vocabulary. The optional
+in Greek and Latin. Greek Brenton has no lemma tags. Automatic search uses
+spelling for this pair. The separate `tool/parallel_transfer.tsv` adds 16
+cases across the Septuagint, Synoptics and Vulgate. Nearby controls may
+share vocabulary. `tool/parallel_latin.tsv` adds twelve Vulgate checks. The optional
 `tool/parallel_augustine.tsv` adds Augustine’s reading of Romans in *Confessions*
 8.12.29–30. Use a copy with the ID and paragraph numbers of your installed Latin edition.
 No edition is downloaded by the benchmark.
@@ -341,7 +360,7 @@ expected from the entire text.
 ## Profiling word usage
 
 From `packages/folio_tools`, run `dart run tool/profile_usage.dart wlc 0` or
-`dart run tool/profile_usage.dart sblgnt 0 lxx-swete`. Replace zero with the selected
+`dart run tool/profile_usage.dart sblgnt 0 lxx-brenton`. Replace zero with the selected
 token's zero-based index. Append installed IDs of the same language to vary the corpus.
 The JSON includes first-call and seven warm timings in microseconds, neighbour counts,
 per-book lookup time, OS, Dart version, available edition metadata and process memory.
@@ -375,11 +394,11 @@ Map reference IDs such as `Il.1.1`, `Od.1.2` and `Hymn.4.1` to five letters each
 incorrect references and accuracy on submitted lines. No submissions means null
 accuracy.
 
-On fresh books the scanners matched 3,316 of 3,495 Latin foot patterns
-and 2,228 of 2,286 Greek patterns. For uncertain genres, Dart callers can
-use `scanLatinHexameter(line, mixedText: true)`. It retained 3,258 exact
-Latin scans and accepted 3 of 171 prose windows, compared with 15 in
-ordinary mode. The [evaluation guide](docs/HEXAMETER.md) separates
+On 2,895 additional Latin verses the scanner matched 2,731 exact foot
+patterns, or 2,669 with `scanLatinHexameter(line, mixedText: true)`.
+On 2,084 new Greek verses it matched 2,036 patterns, or 1,973 with
+`scanGreekHexameter(line, mixedText: true)`. Mixed mode
+rejects more prose and can also reject unusual verse. The [evaluation guide](docs/HEXAMETER.md) separates
 explicit caesura marks from possible breaks and gives the sample sources,
 limitations and commands to repeat the checks.
 
