@@ -59,6 +59,8 @@ Completed plan items and lanes, newest first.
   - Books that are texts of their own stand below their work in order: the 90 homilies of Chrysostom on
     Matthew, Livy's Periochae, the Church History in Syriac. That was some 1,500 works too many.
     Another book is not offered as a translation, and the end of one leads to the next.
+    One button, or `folio get --books <id>`, fetches all books of an edition.
+    The search takes all books that are here; in the command line also `folio search "varro lingua latina"`.
   - `folio corpus` shows the same in the command line, and to assistants as `browse_corpus`.
   - The reader's menu opens the facsimiles of the work.
   - A link to a text that is not installed offers it, opens it at the place, and lists its translations.

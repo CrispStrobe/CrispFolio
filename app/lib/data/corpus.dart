@@ -49,6 +49,24 @@ Future<Corpus<CorpusText>> corpusFor(Shelf shelf) async {
 Future<CorpusWork?> workWith(Shelf shelf, PackInfo info) async =>
     (await corpusFor(shelf)).workOf(factsOf(info));
 
+/// The books on this device of the work that [info] is a book of, in order, if
+/// books are texts of their own: `Lingua Latina V` to `X`.
+({String title, List<String> ids})? booksHere(Shelf shelf, PackInfo info) {
+  // The corpus is made of all texts here, so first a look at the title alone.
+  if (workPartOf(info.title) == null) return null;
+  final work = Corpus.of(
+    shelf.packs.where((p) => const {'bible', 'plain'}.contains(p.references)),
+    factsOf,
+  ).workOf(factsOf(info));
+  if (work == null || work.partOf(info.id) == null) return null;
+  final language = info.language.split('-').first;
+  final ids = [
+    for (final p in work.variants)
+      if (p.language.split('-').first == language && work.partOf(p.id) != null) p.id,
+  ];
+  return ids.length < 2 ? null : (title: trTitle(work.title), ids: ids);
+}
+
 /// What is known of the text with [id], which is not installed: its work and,
 /// if it can be downloaded, the text. An id with the numbers of a work tells
 /// that much even where nobody offers the edition.
@@ -68,14 +86,8 @@ extension ShownWork on CorpusWork {
 
   /// The next book of the edition that [id] is a book of, if books are texts of their own.
   CorpusText? after(String id) {
-    final part = partOf(id), text = variants.where((t) => t.id == id).firstOrNull;
-    if (part == null || text == null) return null;
-    for (final t in variants) {
-      if (t.language != text.language || t.collection?.id != text.collection?.id) continue;
-      // They stand in order.
-      if (partOf(t.id) case final other? when WorkGroup.compareParts(other, part) > 0) return t;
-    }
-    return null;
+    final part = partOf(id);
+    return booksWith(id).where((t) => WorkGroup.compareParts(partOf(t.id)!, part!) > 0).firstOrNull;
   }
 
   /// Its languages in the order of use: those that the reader reads first, and
