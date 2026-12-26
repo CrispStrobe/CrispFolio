@@ -189,3 +189,38 @@ The existing CrispEmbed ordering gives **293/913** exact first readings and
 **790/913** candidate coverage on the four newly reviewed sets. The corresponding
 top-one counts are 103/293 for al-Māwardī, 82/248 for al-Bukhārī, 58/199 for
 Mālik and 50/173 for Imruʾ al-Qays.
+
+## Portable classical reading order
+
+Run this on the full native-order research exports above. It invokes the
+CrispOffice implementation (commit `d145bf7e1`) with the preceding word and
+native rank groups, and uses the same normalization as the encoder experiment.
+The comparison excludes the training split, including the opening example
+صاحب النبوة. No model weights are needed for this comparison.
+
+```sh
+python3 tool/arabic_camelbert/compare_classical.py \
+  ../CrispOffice/packages/quds_office_engine/tool/compare_arabic_readings.dart \
+  --sample munqidh-candidates.json tool/arabic_camelbert/munqidh_readings.tsv \
+  --sample hayy-candidates.json tool/arabic_camelbert/hayy_readings.tsv \
+  --sample reference-mawardi/candidates.json reference-mawardi/reviewed.tsv \
+  --sample reference-bukhari/candidates.json reference-bukhari/reviewed.tsv \
+  --sample reference-malik/candidates.json reference-malik/reviewed.tsv \
+  --sample reference-qays/candidates.json reference-qays/reviewed.tsv
+```
+
+| Held-out sample | Tokens | Native first | Classical first | Gains | Losses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| al-Munqidh | 49 | 14 | 22 | 8 | 0 |
+| Ḥayy | 40 | 9 | 13 | 4 | 0 |
+| al-Māwardī | 293 | 103 | 146 | 45 | 2 |
+| al-Bukhārī | 248 | 82 | 97 | 15 | 0 |
+| Mālik | 199 | 58 | 77 | 20 | 1 |
+| Imruʾ al-Qays | 173 | 50 | 72 | 23 | 1 |
+| Total | 1,002 | 316 | 427 | 115 | 4 |
+
+The first reading agrees with the reference on 42.6% of targets with the
+classical order and 31.5% with native order. A matching reading is available
+for 874 targets. These figures measure the portable ranker on deduplicated
+research exports. The production CLI orders analyses before deduplication.
+The four losses and the 128 missing readings warrant review against editions.

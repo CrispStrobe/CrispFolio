@@ -15,18 +15,12 @@ import torch
 from torch.nn.functional import softplus
 from transformers import AutoConfig, AutoTokenizer, BertModel, __version__ as transformers_version
 
+from reading import reading_key
+
 
 _ARABIC_END = re.compile(r"[.!?؟؛۔]")
 _FIRST_MARKS = re.compile(r"^.[\u064b-\u0652]+")
 _LAST_MARKS = re.compile(r"[\u064b-\u0652]+$")
-
-
-def reading_key(word):
-    # Editors can omit internal sukūn, including on the article. Preserve
-    # final sukūn because it can distinguish a jussive from an unmarked form.
-    # Preserve hamza, shadda and vowel endings, and accept both tanwīn locations.
-    word = unicodedata.normalize("NFC", word.replace("ٱ", "ا").replace("اً", "ًا"))
-    return word[:-1].replace("ْ", "") + "ْ" if word.endswith("ْ") else word.replace("ْ", "")
 
 
 def unpointed(word):
