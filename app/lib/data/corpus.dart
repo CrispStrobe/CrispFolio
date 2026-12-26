@@ -4,7 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 
-import '../pages/medieval_sources_page.dart' show MedievalReading, medievalReadings;
+import '../pages/medieval_sources_page.dart'
+    show MedievalReading, medievalReadings;
 import '../words/words.dart';
 import 'shelf.dart';
 
@@ -32,11 +33,17 @@ Future<Corpus<CorpusText>> corpusFor(Shelf shelf) async {
   if (_made[forStore] case final corpus?) return corpus;
   try {
     return await (_making[forStore] ??= () async {
-      final (texts, readings) = await (corpusTexts(collectionsHere), medievalReadings()).wait;
+      final (texts, readings) = await (
+        corpusTexts(collectionsHere),
+        medievalReadings(),
+      ).wait;
       _scans.addAll({for (final r in readings) r.info.id: r});
       return _made[forStore] = corpusOf([
-        for (final t in [...texts, for (final r in readings) CorpusText.scan(r.info)])
-          if (!forStore || t.licence.storeSafe) t,
+        for (final t in [
+          ...texts,
+          for (final r in readings) CorpusText.scan(r.info),
+        ])
+          if (t.licence.availableInCorpus(forStore: forStore)) t,
       ]);
     }());
   } finally {
@@ -62,7 +69,8 @@ Future<CorpusWork?> workWith(Shelf shelf, PackInfo info) async =>
   final language = info.language.split('-').first;
   final ids = [
     for (final p in work.variants)
-      if (p.language.split('-').first == language && work.partOf(p.id) != null) p.id,
+      if (p.language.split('-').first == language && work.partOf(p.id) != null)
+        p.id,
   ];
   return ids.length < 2 ? null : (title: trTitle(work.title), ids: ids);
 }
@@ -71,8 +79,14 @@ Future<CorpusWork?> workWith(Shelf shelf, PackInfo info) async =>
 /// if it can be downloaded, the text. An id with the numbers of a work tells
 /// that much even where nobody offers the edition.
 Future<(CorpusWork, CorpusText?)?> knownText(Shelf shelf, String id) async {
-  final work = (await corpusFor(shelf))
-      .workOf((id: id, author: null, title: '', language: '', references: 'plain', book: null));
+  final work = (await corpusFor(shelf)).workOf((
+    id: id,
+    author: null,
+    title: '',
+    language: '',
+    references: 'plain',
+    book: null,
+  ));
   return work == null
       ? null
       : (work, work.variants.where((t) => t.id == id && !t.isScan).firstOrNull);
@@ -81,13 +95,18 @@ Future<(CorpusWork, CorpusText?)?> knownText(Shelf shelf, String id) async {
 extension ShownWork on CorpusWork {
   String get shownTitle => switch (book) {
     final book? => bookName(book, language: appLanguage),
-    null => title == bibleAuthor || title == quranAuthor ? shownAuthor(title) : trTitle(title),
+    null =>
+      title == bibleAuthor || title == quranAuthor
+          ? shownAuthor(title)
+          : trTitle(title),
   };
 
   /// The next book of the edition that [id] is a book of, if books are texts of their own.
   CorpusText? after(String id) {
     final part = partOf(id);
-    return booksWith(id).where((t) => WorkGroup.compareParts(partOf(t.id)!, part!) > 0).firstOrNull;
+    return booksWith(id)
+        .where((t) => WorkGroup.compareParts(partOf(t.id)!, part!) > 0)
+        .firstOrNull;
   }
 
   /// Its languages in the order of use: those that the reader reads first, and
@@ -105,8 +124,9 @@ extension ShownWork on CorpusWork {
       return at < 0 ? 50 : at;
     }
 
-    final ranked = [for (final (i, l) in languages.indexed) (rank(l.language), i, l)]
-      ..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
+    final ranked = [
+      for (final (i, l) in languages.indexed) (rank(l.language), i, l),
+    ]..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
     return [for (final r in ranked) r.$3];
   }
 }

@@ -463,8 +463,12 @@ Future<ImportResult> _benYehudaPointed(PackInfo info, Work work, Loader fetch) a
 
 const _hqRevision = 'd6232609a56ded6c0cbaddf73841af6da04ab24b';
 
-Future<ImportResult> _hqEdition(PackInfo info, Work work, Loader fetch) =>
-    importHqEtext(info, work.place, fetch, _hqRevision);
+Future<ImportResult> _hqEdition(PackInfo info, Work work, Loader fetch) {
+  final fields = work.place.split('|');
+  return fields.length == 3
+      ? importHqEtext(info, fields.take(2).join('|'), fetch, fields[2])
+      : importHqEtext(info, work.place, fetch, _hqRevision);
+}
 
 Future<ImportResult> _hadith(PackInfo info, Work work, Loader fetch) async =>
     importHadith(await fetch(_catalog(work.place)), info);
@@ -1448,10 +1452,9 @@ final List<Collection> collections = [
   Collection(
     id: 'arabic-vocalized',
     title: 'Vocalized Arabic texts',
-    about:
-        'Seven hadith collections and two parts of an audiobook transcription with supplied vowel marks',
+    about: 'Classical Arabic prose, hadith, sermons and letters with supplied vowel marks',
     licence: 'CC-BY-4.0',
-    credit: 'Hadith API and ClArTTS contributors',
+    credit: 'Hadith API, ClArTTS, Thaqalayn and individual edition contributors',
     source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
     notes: const [
       'Marks come from the supplied sources. The underlying editions of the hadith vocalizations are undocumented.',

@@ -15,6 +15,22 @@
     "passages": 5272
   },
   {
+    "id": "al-kulayni/al-kafi/thaqalayn/ar-vol-8-vocalized",
+    "author": "Muḥammad ibn Yaʿqūb al-Kulaynī",
+    "title": "al-Kāfī",
+    "source": "thaqalayn",
+    "variant": "ar-vol-8-vocalized",
+    "path": "authors/al-kulayni/works/al-kafi/thaqalayn/ar-vol-8-vocalized.csv",
+    "sha256": "2dc4f5ae2b362af8c93ec03a4302c5b707c20534b5926f84d6c0d2cc82fd4af6",
+    "bytes": 1450539,
+    "credit": "Thaqalayn (Stichting Thaqalayn), source Arabic text, CC BY 4.0, https://thaqalayn.com/terms. Arabic only; embedded line breaks folded, original source reference retained.",
+    "source_url": "https://thaqalayn.com/book/8",
+    "notes": "Complete API volume 8, al-Rawḍa; not the entire eight-volume work. Contains letters, sermons and reports.",
+    "licence": "CC-BY-4.0",
+    "passages": 597,
+    "revision": "76acb123673ed714576ae4ca84b9eb70591af9f9"
+  },
+  {
     "id": "al-mawardi/adab-al-dunya-wa-al-din/clartts/ar-test",
     "author": "Abū al-Ḥasan al-Māwardī",
     "title": "Adab al-dunyā wa-l-dīn",
@@ -43,6 +59,38 @@
     "notes": "Human-transcribed audiobook segments, not a critical edition; original splits preserved. Do not treat pausal final markings as certain grammatical endings.",
     "licence": "CC-BY-4.0",
     "passages": 9500
+  },
+  {
+    "id": "al-saduq/sifat-al-shia/thaqalayn/ar-vocalized",
+    "author": "Ibn Bābawayh al-Ṣadūq",
+    "title": "Ṣifāt al-šīʿa",
+    "source": "thaqalayn",
+    "variant": "ar-vocalized",
+    "path": "authors/al-saduq/works/sifat-al-shia/thaqalayn/ar-vocalized.csv",
+    "sha256": "8b5599e8d226ccb9d528bc318ccd81895c0f5336ad79102422ea1e23154c82bb",
+    "bytes": 113311,
+    "credit": "Thaqalayn (Stichting Thaqalayn), source Arabic text, CC BY 4.0, https://thaqalayn.com/terms. Arabic only; embedded line breaks folded, original source reference retained.",
+    "source_url": "https://thaqalayn.com/book/26",
+    "notes": "Complete API book; high source vocalization.",
+    "licence": "CC-BY-4.0",
+    "passages": 71,
+    "revision": "76acb123673ed714576ae4ca84b9eb70591af9f9"
+  },
+  {
+    "id": "al-sharif-al-radi/nahj-al-balagha/thaqalayn/ar-vocalized",
+    "author": "al-Šarīf al-Raḍī (compiler)",
+    "title": "Nahǧ al-balāġa",
+    "source": "thaqalayn",
+    "variant": "ar-vocalized",
+    "path": "authors/al-sharif-al-radi/works/nahj-al-balagha/thaqalayn/ar-vocalized.csv",
+    "sha256": "5ab6eace4f79fd72a499777b869ccb5273793e0861ceb8e8a1b3d667ccece6b1",
+    "bytes": 1319455,
+    "credit": "Thaqalayn (Stichting Thaqalayn), source Arabic text, CC BY 4.0, https://thaqalayn.com/terms. Arabic only; embedded line breaks folded, original source reference retained.",
+    "source_url": "https://thaqalayn.com/book/32",
+    "notes": "Complete API book: sermons, letters, sayings; source segmentation, not a critical edition; partial marked words.",
+    "licence": "CC-BY-4.0",
+    "passages": 2259,
+    "revision": "76acb123673ed714576ae4ca84b9eb70591af9f9"
   },
   {
     "id": "bukhari/sahih/hadith-api/ar-vocalized",

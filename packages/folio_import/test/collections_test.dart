@@ -35,12 +35,16 @@ List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[
 
 void main() {
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
-    for (final (name, count) in [('hq-arabic', 123), ('hq-hebrew', 14), ('arabic-vocalized', 9)]) {
+    for (final (name, count) in [('hq-arabic', 123), ('hq-hebrew', 14), ('arabic-vocalized', 12)]) {
       final collection = named(name);
       final works = await worksOf(collection);
       expect(works, hasLength(count));
       for (final work in works) {
-        final [path, digest] = work.place.split('|');
+        final fields = work.place.split('|');
+        final path = fields[0], digest = fields[1];
+        final revision = fields.length == 3
+            ? fields[2]
+            : 'd6232609a56ded6c0cbaddf73841af6da04ab24b';
         expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
         final entry = collection.entry(work);
         expect(entry.info().attribution, isNotEmpty);
@@ -52,7 +56,7 @@ void main() {
             expect(
               uri.toString(),
               'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-              'd6232609a56ded6c0cbaddf73841af6da04ab24b/$path',
+              '$revision/$path',
             );
             return utf8.encode('different bytes');
           }),
