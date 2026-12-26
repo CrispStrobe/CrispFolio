@@ -255,6 +255,13 @@ const frenchMessages = {
       '33 traités de la Tosefta en hébreu non ponctué, édition Lieberman, via Sefaria',
   'Sefaria: Halakhah and Jewish Thought': 'Sefaria : Halakha et pensée juive',
   'Ten public-domain unpointed Hebrew classics: Shulchan Arukh, Guide for the Perplexed, Eight Chapters, Akeidat Yitzchak, The Wars of the Lord, HaEmunot veHaDeot and Ohr Hashem': 'Dix classiques hébraïques non ponctués du domaine public : Choulkhan Aroukh, Guide des égarés, Huit chapitres, Akeidat Yitzhak, Les Guerres du Seigneur, HaEmunot veHaDeot et Ohr Hashem',
+  'Pointed Hebrew from Sefaria': 'Textes hébreux vocalisés de Sefaria',
+  'Six works with vowel points, including Duties of the Heart in Judah ibn Tibbon’s translation, Sefer HaChinukh and two midrashim': 'Six œuvres vocalisées, dont Les Devoirs des cœurs dans la traduction de Juda ibn Tibbon, le Sefer HaChinukh et deux midrashim',
+  'Sefaria edition differs from the verified copy of {0}':
+      'L’édition de Sefaria de « {0} » diffère de la version vérifiée.',
+  'The points belong to the supplied edition. Their accuracy may vary.':
+      'La vocalisation provient de l’édition fournie. Elle peut comporter des erreurs.',
+  'Sefaria marks Pirkei DeRabbi Eliezer as public domain and the other five editions as CC0.': 'Sefaria indique que Pirkei DeRabbi Eliezer relève du domaine public et que les cinq autres éditions sont sous CC0.',
   'Midrash (Sefaria)': 'Midrash (Sefaria)',
   'Twenty-one unpointed midrashim, from Bereshit Rabbah and Midrash Tanchuma to Pesikta Rabbati, via Sefaria': 'Vingt et un midrashim non ponctués, de Bereshit Rabba et Midrash Tanhuma à Pesikta Rabbati, via Sefaria',
   'Talmud: Minor Tractates': 'Talmud : petits traités',
