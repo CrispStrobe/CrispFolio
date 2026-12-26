@@ -113,7 +113,7 @@ reviewed document and does not authorize an IIIF endpoint.
 
 ## Work-level facsimiles and incremental publication
 
-The author browser indexes 19 readings from 15 witnesses. The medieval sources
+The author browser indexes 20 readings from 16 witnesses. The medieval sources
 page still counts each physical record once. Search for Wrocław 724, Aldobrandinus,
 or the incipit in the author browser. Clm 13501 Book III remains under disputed
 authorship. The first folio of Scotus’s Quodlibet in Clm 8717 and the
@@ -126,6 +126,23 @@ public-domain copy from the National Central Library of Rome. The public downloa
 returned HTTP 500. A storage host listed by IA served the same 843,697-byte
 DjVuTXT derivative with the advertised SHA-1. The registry also pins SHA-256.
 Storage fallback is limited to the public file after item-level rights checks.
+
+### Munich Clm 26897 — anonymous Sentences questions
+
+The [BSB short record](https://www.digitale-sammlungen.de/de/details/bsb00126898)
+describes a fourteenth-century Latin manuscript. The [IIIF manifest](https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00126898/manifest)
+declares PDM 1.0. All 294 canvas records passed the rights and image URL checks.
+Scans 1, 4–8, 147, 290 and 294 decoded at the declared dimensions. Their hashes
+are in `tool/medieval_scan_pins.json`. [Scan 4](https://www.digitale-sammlungen.de/de/view/bsb00126898?page=4)
+shows the question about seeing the divine essence. The reader opens there.
+Anonymous is a browsing label. Neither authorship nor lack of a printed edition
+has been established. Compare the incipit and question sequence before attribution.
+
+The scholastic job stages this witness alongside the OCR inventory in one runner.
+It skips complete 50-scan groups by path inventory and checks new groups by
+read-back. To audit every byte again, omit `--missing-only` from
+`python tool/mirror_medieval_codices.py bsb00126898 --output /tmp/med --publish --missing-only`.
+The app uses the institutional manifest until the archive revision is verified.
 
 ### Read-back on 26 December
 

@@ -653,15 +653,6 @@ class _UsageState extends State<_Usage> {
     final byLemma = _usage.lemmaCount != null;
     final value = pack.layer(byLemma ? 'lemma' : 'text')!.value(widget.token);
     final texts = _languageTexts(shelf);
-    final map = _collections ?? await collectionsOf(texts);
-    if (!mounted) return;
-    _collections ??= map;
-    final filter = _collectionId;
-    final ids = [
-      for (final p in texts)
-        if (filter == null || map[p.id]?.id == filter) p.id,
-    ];
-    final collection = filter == null ? null : map.values.where((c) => c.id == filter).firstOrNull;
     final run = ++_run;
     setState(() {
       _busy = true;
@@ -669,6 +660,17 @@ class _UsageState extends State<_Usage> {
     });
     var total = 0, covered = 0;
     try {
+      final map = _collections ?? await collectionsOf(texts);
+      if (!mounted || run != _run) return;
+      _collections ??= map;
+      final filter = _collectionId;
+      final ids = [
+        for (final p in texts)
+          if (filter == null || map[p.id]?.id == filter) p.id,
+      ];
+      final collection = filter == null
+          ? null
+          : map.values.where((c) => c.id == filter).firstOrNull;
       for (final id in ids) {
         await Future<void>.delayed(Duration.zero);
         if (!mounted || run != _run) return;
@@ -700,8 +702,9 @@ class _UsageState extends State<_Usage> {
         namedCollections.putIfAbsent(c.id, () => c);
       }
     }
+    // Keep the late usage calculation off the initial word-details frame.
     final hasCollocations =
-        _usage.collocationsBefore.isNotEmpty || _usage.collocationsAfter.isNotEmpty;
+        _open && (_usage.collocationsBefore.isNotEmpty || _usage.collocationsAfter.isNotEmpty);
     final useDistinctive = _distinctive && hasCollocations;
 
     Widget example(String text, int count, int token) {
