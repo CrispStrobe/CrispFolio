@@ -426,8 +426,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
       final sources = <String, PackInfo>{
         _pack.info.id: _pack.info,
         for (final e in [...editions, ...notes]) info(e).id: info(e),
-        for (final link in links)
-          if (link.info case final i?) i.id: i,
+        for (final i in links.map((link) => link.info).nonNulls) i.id: i,
         if (links.isNotEmpty)
           for (final i in _shelf.packs)
             if (i.references == crossReferences) i.id: i,
