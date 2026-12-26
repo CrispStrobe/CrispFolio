@@ -148,6 +148,9 @@ Completed plan items and lanes, newest first.
   arb.* 2.19.50 was only 2.19. It concerns 43 works.
 - Hilary, Fulgentius of Ruspe, Marius Victorinus, Prudentius, Rufinus and Remigius of Auxerre stand once
   in the list of authors, whatever a collection calls them.
+- **Notes follow their passage**: where a newer edition of a text numbers its passages in another way,
+  bookmarks, notes and the place read last go to the passage with the same opening words, also from
+  a backup. If these words are there more than once or not at all, a note stays at its number.
 
 ## 2026-12-25
 
