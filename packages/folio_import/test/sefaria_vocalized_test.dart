@@ -9,7 +9,7 @@ void main() {
   final collection = collections.singleWhere((c) => c.id == 'sefaria-vocalized');
   test('the pointed collection keeps per-edition rights and searchable translator names', () async {
     final works = await worksOf(collection);
-    expect(works, hasLength(13));
+    expect(works, hasLength(21));
     expect(collection.closedToBrowsers, isFalse);
     expect(worksWith(works, 'Solomon ibn Gabirol'), hasLength(2));
     expect(worksWith(works, 'Warsaw 1885').single.title, 'The Wisdom of Solomon');
@@ -40,9 +40,13 @@ void main() {
       // Reject changed bytes before attempting to interpret the contents.
       await expectLater(
         entry.build((uri, {range}) async {
-          expect(uri.host, 'huggingface.co');
-          expect(uri.path, matches(RegExp('/resolve/[0-9a-f]{40}/')));
-          expect(uri.path, endsWith('/$path'));
+          if (source.startsWith('Tanakh/')) {
+            expect(uri.toString(), 'https://storage.googleapis.com/sefaria-export/json/$source');
+          } else {
+            expect(uri.host, 'huggingface.co');
+            expect(uri.path, matches(RegExp('/resolve/[0-9a-f]{40}/')));
+            expect(uri.path, endsWith('/$path'));
+          }
           return utf8.encode('{"text":["אחר"]}');
         }),
         throwsA(isA<FormatException>().having((e) => e.message, 'message', contains(work.title))),
