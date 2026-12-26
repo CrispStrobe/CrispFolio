@@ -133,7 +133,9 @@ final _own = {
   'version': ('Shows the version and the GitHub commit hash', 'folio version'),
   'get': (
     'Downloads texts, dictionaries and models',
-    'folio get [<id>…]\n\nWithout an id, lists what there is. The collections have thousands of texts more:\n'
+    'folio get [--books] [<id>…]\n\n'
+        '  --books  not only this text, but all books of its edition, where they are texts of\n'
+        '           their own\n\nWithout an id, lists what there is. The collections have thousands of texts more:\n'
         'folio works finds their ids.',
   ),
   'import': (
@@ -341,6 +343,10 @@ Future<int> _get(
     return 0;
   }
   cancel.throwIfCancelled();
+  if (ids.contains('--books')) {
+    ids = await _withBooks(library, ids);
+    if (ids.isEmpty) stdout.writeln('All these books are here already');
+  }
   final entries = [
     for (final id in ids)
       if (!allModels.any((m) => m.id == id))
@@ -373,6 +379,26 @@ Future<int> _get(
     if (ownedClient) httpClient.close();
   }
   return 0;
+}
+
+/// For each of [ids] all books of its edition that are not here yet.
+Future<List<String>> _withBooks(Library library, List<String> ids) async {
+  if (ids.length == 1) throw UserError('Of which book? ${_help('get')}');
+  final corpus = corpusOf(await corpusTexts(collections));
+  final here = {for (final p in library.packs) p.id};
+  final all = <String>{};
+  for (final id in ids.where((id) => id != '--books')) {
+    final text = await findEntry(id);
+    final books = text == null
+        ? const <CorpusText>[]
+        : corpus.workOf(factsOf(text.info()))?.booksWith(id) ?? const <CorpusText>[];
+    if (books.isEmpty) throw UserError('"$id" is not one of several books. Try: folio get $id');
+    all.addAll([
+      for (final b in books)
+        if (!here.contains(b.id)) b.id,
+    ]);
+  }
+  return all.toList();
 }
 
 Future<int> _import(

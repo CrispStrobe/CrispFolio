@@ -94,7 +94,12 @@ final List<Command> _textCommands = [
         'iustitia~1 or ~2 also words with that many wrong letters, as in scanned texts. '
         'Long passages are shortened to the words around the first match.',
     const [
-      Param('text', 'Id of the text, several with commas, or "all"', required: true),
+      Param(
+        'text',
+        'Id of the text, several with commas, or "all"; or an author or a work, such as '
+            '"varro lingua latina", for all installed texts of it',
+        required: true,
+      ),
       Param('query', 'What to look for', required: true),
       Param('within', 'Only below this place, such as a book or chapter'),
       Param('limit', 'Most passages to show; 20, or 3 of each text', type: 'integer'),
