@@ -62,11 +62,36 @@ Iterable<Map<String, Object>> screen(Pack pack, String book, {Set<String>? seen}
   }
 }
 
-Future<void> main(List<String> args) async {
+/// Pool counts across widths and books before computing percentages.
+/// A corpus with no complete windows has no measured acceptance rate.
+Map<String, Object?> proseSummary(Iterable<Map<String, Object>> rows) {
+  var total = 0, ordinary = 0, mixed = 0;
+  for (final row in rows) {
+    total += row['windows'] as int;
+    ordinary += row['ordinary'] as int;
+    mixed += row['mixed'] as int;
+  }
+  Map<String, Object?> mode(int accepted) => {
+    'accepted': accepted,
+    'acceptancePercent': total == 0 ? null : 100 * accepted / total,
+  };
+  return {
+    'metric': 'proseAcceptance',
+    'lowerIsBetter': true,
+    'windows': total,
+    'ordinary': mode(ordinary),
+    'mixed': mode(mixed),
+  };
+}
+
+Future<void> main(List<String> arguments) async {
+  final summary = arguments.isNotEmpty && arguments.first == '--summary';
+  final args = summary ? arguments.sublist(1) : arguments;
+  final rows = <Map<String, Object>>[];
   final unique = args.length >= 3 && args[1] == '--unique';
   if (!unique && args.length != 3) {
     stderr.writeln(
-      'Usage: dart run tool/evaluate_prose.dart PACK_FOLDER (PACK_ID BOOK | --unique PACK_ID:BOOK ...)',
+      'Usage: dart run tool/evaluate_prose.dart [--summary] PACK_FOLDER (PACK_ID BOOK | --unique PACK_ID:BOOK ...)',
     );
     exitCode = 2;
     return;
@@ -79,7 +104,12 @@ Future<void> main(List<String> args) async {
     if (split <= 0 || split == spec.length - 1) throw ArgumentError.value(spec, 'PACK_ID:BOOK');
     final pack = await library.open(spec.substring(0, split));
     for (final row in screen(pack, spec.substring(split + 1), seen: seen)) {
-      stdout.writeln(jsonEncode(row));
+      if (summary) {
+        rows.add(row);
+      } else {
+        stdout.writeln(jsonEncode(row));
+      }
     }
   }
+  if (summary) stdout.writeln(jsonEncode(proseSummary(rows)));
 }
