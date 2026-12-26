@@ -94,7 +94,7 @@ All eight additional JPEGs carry the Public Domain Mark in their IIIF manifests.
 [John of Mirecourt](https://fragmentarium.ms/overview/F-fdre) contributes two images,
 [Peter of Tarentaise](https://fragmentarium.ms/overview/F-7odh) four, and
 [Thomas Aquinas](https://fragmentarium.ms/overview/F-r4bb) two.
-The cumulative inventory covers 26 images from nine Fragmentarium records.
+The reader links to 26 archived JPEGs from nine Fragmentarium records (110,439,747 bytes).
 Reconstructions may overlap physical witnesses.
 
 ### Aldobrandinus and Cusa — passage evidence
@@ -142,7 +142,12 @@ The scholastic job stages this witness alongside the OCR inventory in one runner
 It skips complete 50-scan groups by path inventory and checks new groups by
 read-back. To audit every byte again, omit `--missing-only` from
 `python tool/mirror_medieval_codices.py bsb00126898 --output /tmp/med --publish --missing-only`.
-The app uses the institutional manifest until the archive revision is verified.
+The [six published batches](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/30aedc87a1a93151c916f4cce892c5ab1ce2ef5f/digitizations/mdz/bsb00126898) contain
+294 JPEGs (231,782,396 bytes). [Scan landmarks and audit procedure](MED_MUNICH.md)
+include the citation of Berthold of Moosburg at 42va. Independent downloads
+of all 294 HF JPEGs matched the receipt hashes. The 250 downloaded before
+the last batch retained their hashes at the final revision. Nine BSB sample
+pins also matched, as did direct comparisons of scans 92 and 93.
 
 ### Read-back on 26 December
 
@@ -152,9 +157,9 @@ download matches SHA-256 `a79f95bf0159d506d29f60ada3b0086d4007e44d49ba0b136e04d8
 The two additional Albert readings reuse OCR files. All three Latin Dionysian
 TEI files also match their registered hashes.
 
-The reader links to individual archived JPEGs for Clm 13501 (400),
+At that revision the reader linked to archived JPEGs for Clm 13501 (400),
 Ansbach Ms. lat. 62 (433) and Clm 8717 (217, 194,760,306 bytes).
-All 1,050 paths were present. These counts describe scans, not folios or
+All 1,050 paths were present. The later manuscript inventory adds Clm 26897. These counts describe scans, not folios or
 edited texts. Wrocław I F 724 has a separate 294 MB PDF link at page 166.
 Archive links require an explicit tap and do not prefetch the documents.
 

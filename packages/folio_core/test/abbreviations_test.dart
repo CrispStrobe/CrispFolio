@@ -74,6 +74,21 @@ void main() {
     expect(edition('Quoniã omnia sunt in deo, quæ sũt'), 'Quoniam omnia sunt in deo quæ sunt');
   });
 
+  test('which texts have abbreviations', () {
+    final old = text('old', ['vniuersũ est cõtractũ, et nihil aliud est quod reperitur']);
+    expect(hasAbbreviations(old), isTrue);
+    final done = Pack.open(writeOutAbbreviations(old, [known]));
+    expect(hasAbbreviations(done), isFalse);
+    expect(wordsWrittenOut(done), 2);
+    expect(hasAbbreviations(known), isFalse);
+    expect(hasAbbreviations(text('new', ['quàm multa sunt quae hîc desunt'])), isFalse);
+    // Long vowels, as schoolbooks mark them.
+    expect(
+      hasAbbreviations(text('school', ['arma virumque canō, Trōiae quī prīmus ab ōrīs'])),
+      isFalse,
+    );
+  });
+
   test('the print is kept, and a search finds both', () {
     final pack = made('vniuersũ est cõtractũ maximũ');
     expect(pack.passageText(0).trim(), 'vniuersũ est cõtractũ maximũ');

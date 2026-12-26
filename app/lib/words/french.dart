@@ -122,6 +122,10 @@ const french = {
   '{0} words corrected. The corrected text stands beside the old one.':
       '{0} mots corrigés. Le texte corrigé se trouve à côté de l’ancien.',
   'Correct misread words': 'Corriger les mots mal lus',
+  'Writing out the abbreviations in {0}': 'Résolution des abréviations dans {0}',
+  '{0} words written out. “Edition text” in the reader shows them or the print.':
+      '{0} mots écrits en entier. « Texte édité » dans le lecteur les affiche, ou bien l’imprimé.',
+  'Write out abbreviations': 'Résoudre les abréviations',
   'Finding the dictionary forms of {0}': 'Recherche des formes de base de {0}',
   '{0} can now be searched by dictionary form':
       '{0} peut désormais être recherché par forme de base',

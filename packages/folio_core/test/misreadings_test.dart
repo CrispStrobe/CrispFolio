@@ -251,6 +251,21 @@ void main() {
     );
   });
 
+  test('a word that a line cut without a hyphen is joined', () {
+    final by = text('la', [
+      for (var i = 0; i < 9000; i++) 'nam omnia non reperiuntur nisi in deo a quo sunt et fuit',
+    ], 'la');
+    String made(String read) =>
+        Pack.open(correctMisreadings(text('scan', [read], 'la'), [by])).passageText(0).trim();
+    expect(made('omnia non reperiun tur nisi'), 'omnia non reperiuntur nisi');
+    expect(made('omnia non repe riuntur, nisi'), 'omnia non reperiuntur, nisi');
+    // Two words, or with a sign between them.
+    expect(made('omnia non reperiun, tur nisi'), 'omnia non reperiun, tur nisi');
+    expect(made('omnia sunt et nam'), 'omnia sunt et nam');
+    final pack = Pack.open(correctMisreadings(text('scan', ['non reperiun tur nisi'], 'la'), [by]));
+    expect(pack.layer(misreadLayer)!.value(1), 'reperiun tur');
+  });
+
   test('what was read is kept', () {
     final pack = Pack.open(correctMisreadings(scan('Er spracli'), [known], id: 'better'));
     expect(pack.info.id, 'better');
