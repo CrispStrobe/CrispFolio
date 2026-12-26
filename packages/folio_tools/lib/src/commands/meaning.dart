@@ -383,6 +383,9 @@ Future<Json> _aids(Library library, Json a) async {
             'megabytes': aid.megabytes,
             'licence': aid.licence,
             'installed': aid.entry != null ? packs.contains(aid.id) : models.contains(aid.id),
+            if (aid.kind == AidKind.points)
+              if (marksGain(info, aid.id, {...packs, ...models}.contains) case final gain?)
+                'words_right_of_100': {'without': gain.without, 'with': gain.withIt},
           },
     ],
   };
