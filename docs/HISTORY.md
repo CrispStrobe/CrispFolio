@@ -4,6 +4,75 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Word search.** Readers build a query from the selected word’s available
+  layers. Conditions can apply to one token or anywhere in the passage.
+  The book or sura filter applies to the results, counts and statistics.
+- **Reading across verses.** The study pane remembers a task per edition.
+  In a range, Words moves one verse at a time and returns to the inspected
+  verse after a lookup. Notes shows editable personal notes for the range.
+  The chapter browser follows one source across chapters. Its reference
+  filter can use reader or source numbering while preserving source links.
+- **Export from Words.** The Markdown study can include one row per token
+  with lemma, root, parsing, source tags, segment addresses and uncertainty
+  markers where available. Personal annotations stay out of both exports.
+- **Quran morphology.** The [local importer](../README.md#local-quran-morphology)
+  checks both source notices, verse and segment sequences and totals. The
+  separate edition retains raw analysis, silent suffixes and original
+  addresses for 128,219 segments in 77,429 words across 6,236 ayahs. A
+  shortcut opens the same ayah in parallel without assuming word alignment.
+  Native single-file imports of at least 1 MiB and explicit morphology
+  imports run in a worker isolate using only shelf metadata and file inputs.
+- **Root estimates.** The [evaluation](READING_BENCHMARKS.md#quran-root-estimates)
+  counted 28,040 matches and 21,928 misses among 49,968 supplied word–root
+  pairs. It reports conflicting predictions separately from predictions on
+  unannotated words. The reader identifies estimates and warns about weak
+  roots and attached particles.
+
+- **Source selection.** The scripture browser groups editions by language and
+  filters by source, language and download status. Installed commentaries open
+  directly. Starred editions and commentaries come first within their groups,
+  followed by sources in the text and reader languages. Preferences survive a
+  restart. Removing a work clears its preference and recent entry.
+- **Reading workflow.** Compare opens a parallel reader at the current reference.
+  Find editions and Find commentaries open the relevant library group. Adding
+  or removing a source refreshes the study pane. Back to passage restores the
+  previous study task after word analysis. Concordances now show counts by book
+  or sura and let readers switch directly between sections.
+- **Chapter notes.** Reading aids group embedded notes with commentaries.
+  A chapter browser combines installed sources and edition notes, retains
+  source numbering, filters by text or reference and opens the cited text.
+  Bible commentary lookups reuse reference bounds for the lifetime of a pack.
+- **Local tafsir.** The [file importer](../README.md#local-quran-commentary)
+  validates single ayahs and inclusive ranges within a sura. Overlapping
+  entries appear once per passage. Shared links can name a commentary.
+  Markdown study exports cover both scriptures and credit embedded notes
+  such as the Glossa ordinaria. Personal marks stay private.
+
+- **Quran concordance.** Arabic word details link to matching roots and lemmas
+  where the edition supplies them. Lemma matches preserve vowels. Editions
+  without root data offer a separate estimate. Recognized dictionary headwords
+  have their own results. Readers can filter by sura, form and available parsing,
+  open an occurrence and export the match method with its context.
+
+- **Texts and downloads.** Browse opens scriptures by type, then collections and
+  other sources. The library lists up to five recent texts ahead of the remaining
+  downloads and groups dictionaries and notes by language or reference system.
+  Browse folds on screens under 720 logical pixels tall.
+- **Bible and Quran study.** The side pane follows settled scroll positions and
+  navigation. Pinning a passage or choosing a word or range holds the selection.
+  Readers can focus on words, comparisons, notes, readings or related passages.
+  The phone sheet uses the same task choices. Parallel editions support inspection
+  and search. Quran comparison checks each reference and rejects incomplete ranges.
+  Chapter notes expose the Vulgate’s embedded Glossa before verse selection.
+  Study notes identify the edition and keep personal notes separate.
+- **Reader verification.** Controller, reference, localization and widget checks
+  covered pinning, scrolling, phone layouts, Hebrew numbering and commentary links.
+  [Full-text tests](../app/test/study_live.dart) matched all 6,236 references
+  in the Arabic text and Pickthall translation, opened Quran 2:255 and John 3:16,
+  and checked the same Genesis gloss in chapter and verse views. With the local
+  files listed in the test, run from `app/` using
+  `flutter test --no-pub -j 1 --dart-define=STUDY_FIXTURES=/path/to/files test/study_live.dart`.
+
 - **Who speaks in plays and dialogues.** 296 texts from Perseus say it at each turn: Aeschylus, Sophocles, Euripides, Aristophanes,
   Plautus, Terence, Seneca, Cicero, Plato and Lucian, many in English, too. The import now keeps it in the layer `speaker`, at every
   word, and so `speaker:Σωκράτης αρετη` finds only what Socrates says himself, even in a section where Meno answers him.
@@ -745,7 +814,7 @@ Completed plan items and lanes, newest first.
   Arabic morphological segmenter & root extractor (`arabic_morph.dart`), wired into `DetailView`,
   dictionary stem/root fallback, and Arabic statistical word alignment (`wordStem`); fixed
   `_WordDetails` so morphological analysis aids and additional dictionaries are always available
-  even when Wiktionary is installed; added Perseus/BibleWorks-style `WordStudy` (`word_study.dart`,
+  even when Wiktionary is installed; added `WordStudy` (`word_study.dart`,
   `folio study` / MCP `word_study`, and `DetailView` dialog); added selectable word aligners
   (`Choose word aligner…`) and per-language Precision/Recall/F1/AER benchmark harness
   (`align_benchmark.dart`, `tool/benchmark_aligners.dart`); updated `PLAN.md`, `README.md`,
@@ -1446,3 +1515,50 @@ Completed plan items and lanes, newest first.
 - **Translations in Word layout and coarser divisions** (`7f7b779`, `8ea2545`, `2449849`):
   translations divided less finely than their source align sentence-by-sentence in the reader,
   CLI, MCP and Word exports, preserving formatting and layout.
+
+## Earlier work consolidated from the plan
+
+- **Releases and sources.** Tagged builds cover the web app, CLI and platform
+  apps. Apple store builds filter share-alike and noncommercial resources.
+  The catalogue includes 210 SCTA texts, Cusanus’s 1514 *Opera* volumes 1 and 3,
+  221 Latin and 161 Greek Migne volumes, and the two Vetera Novis collections
+  (238 permissive and 80 share-alike works). The mirror tools use the catalogue
+  paths maintained by `tool/build_hf_catalog.py`.
+- **Texts by tradition.** The catalogue added `byzantine-nt` (27),
+  `greek-nt-editions` (135), `ben-yehuda` (715), `tosefta` (33),
+  `sefaria-classics` (10), `midrash` (21), `minor-tractates` (13) and
+  nine unvocalized Arabic hadith books under ODbL 1.0 outside store builds.
+  Aristotle’s 47 Greek works have facing English translations. Three German
+  translations use Bekker columns and line milestones.
+- **Hebrew readings.** On five Bible books held out from training on the rest
+  of `wlc` and `mishnah`, the rabbinic model scored 77.0% and `marks-older-hebrew`
+  scored 76.7%. On seven rabbinic samples the model scored 76% and the rules
+  scored 81%. Choosing among known forms accounted for 55% of errors.
+  [Reweighting the candidates](DESIGN.md) did not improve the result.
+- **Morphology.** The store review covered LatinCy, the small Greek odyCy model,
+  MACULA Hebrew and both DictaBERT joint models. Converted greCy models remain
+  non-store downloads. In the [Arabic pilot](../tool/arabic_camelbert/README.md),
+  retaining candidate lists helped coverage more than the encoder improved
+  first choices. Marked case forms of `النبوة` became unknown tokens. The
+  part-of-speech model suggested a tag for `من` absent from the candidate list.
+- **Scholarly tools.** The shared work hierarchy connects the catalogue, installed
+  texts and facsimiles. The reader gained multi-column links, dictionary citations,
+  independent morphology suggestions, offline Arabic root search, aligner selection,
+  on-device translation, edition expansion and phrase statistics.
+  [Reader benchmarks](READING_BENCHMARKS.md) cover parallel search and word usage.
+  Cited ranges and EpiDoc gained round-trip tests. The
+  [metre checks](HEXAMETER.md#plato-and-printed-pauses) include suggested and
+  alternative pauses.
+- **Medieval witnesses.** The [acquisition inventory](MEDIEVAL_ACQUISITION.md),
+  [publication log](MEDIEVAL_TEXTS.md) and [Munich audit](MED_MUNICH.md) record
+  four codices, 1,344 scans and 34 fragment images. Clm 26897 has anchors at
+  scans 92–93. MED-13/14 added 60 historical OCR files at revision
+  `66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579` and verified three Latin Dionysius
+  variants. [Albert XIII and XIV](MED_ALBERT.md) have 63 outline entries and
+  17 reversible heading corrections. Sentences I has 46 checked openings and
+  two entries after gaps. [MED-17–23](MEDIEVAL_ETEXTS.md) records edition-level
+  evidence and pinned TEI for four additional sources.
+- **OCR and contributions, phases 1 and 2a.** On-device and provider OCR,
+  proofreading with protected bulk changes, contribution archives, the companion
+  service and [OCR model integration](LECTOR_CRISPEMBED.md) are detailed in
+  the dated entries above.

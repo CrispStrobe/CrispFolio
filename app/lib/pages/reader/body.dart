@@ -16,6 +16,16 @@ class _Reader extends StatefulWidget {
 class _ReaderState extends State<_Reader> {
   Pack get _pack => _controller!.pack;
   PackInfo get _info => _pack.info;
+  bool get _scripture => _info.references == 'bible' || isQuran(_pack);
+
+  void _study() {
+    final controller = _controller!;
+    if (_wide) {
+      controller.followStudy();
+    } else {
+      _show(controller.currentStudy);
+    }
+  }
 
   final _scroll = ScrollController();
   final _anchorKey = GlobalKey();
@@ -111,6 +121,9 @@ class _ReaderState extends State<_Reader> {
       endRef: widget.endRef,
       query: widget.query,
     )..addListener(_onControllerChanged);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) shelf.recordReading(controller.info.id);
+    });
     if (controller.isMachine) _warn();
     if (controller.missingRef case final badRef?) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -287,6 +300,19 @@ class _ReaderState extends State<_Reader> {
       endRef = null;
     }
     return readerRouteName(_info.id, compared: _routeComparedIds(), ref: ref, endRef: endRef);
+  }
+
+  Future<void> _copyStudyLink(Detail detail) async {
+    if (detail.pack.info.id == _info.id) {
+      return _copyShareLink(passage: detail.passage, endPassage: detail.endPassage);
+    }
+    final route = readerRouteName(
+      detail.pack.info.id,
+      ref: detail.pack.refs[detail.passage],
+      endRef: detail.isRange ? detail.pack.refs[detail.lastPassage] : null,
+    );
+    await Clipboard.setData(ClipboardData(text: route));
+    _shelf!.notices.say(tr('Link copied'));
   }
 
   Future<void> _copyShareLink({int? passage, int? endPassage}) async {
@@ -672,11 +698,11 @@ class _ReaderState extends State<_Reader> {
         minChildSize: 0.25,
         maxChildSize: 0.92,
         builder: (_, controller) => DetailView(
+          rememberTask: _scripture,
           detail: detail,
           controller: controller,
           onSearch: _search,
-          onCopyLink: () =>
-              unawaited(_copyShareLink(passage: detail.passage, endPassage: detail.endPassage)),
+          onCopyLink: _copyStudyLink,
           onVisit: _reveal,
           beside: _besideOf,
           onLinked: () => unawaited(_controller!.renewBeside()),
@@ -768,6 +794,7 @@ class _ReaderState extends State<_Reader> {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (!mounted) return;
           _track();
+          controller.settleStudy();
           _savePlace();
         });
         return false;
@@ -1010,6 +1037,12 @@ class _ReaderState extends State<_Reader> {
               ),
               titleSpacing: 0,
               actions: [
+                if (_scripture)
+                  IconButton(
+                    tooltip: tr('Study current passage'),
+                    icon: const Icon(Icons.manage_search),
+                    onPressed: _study,
+                  ),
                 if (_folios.isNotEmpty)
                   IconButton(
                     tooltip: tr('Folio scan'),
@@ -1068,16 +1101,20 @@ class _ReaderState extends State<_Reader> {
                         child: detail == null
                             ? _aids()
                             : DetailView(
-                                key: ValueKey((detail.passage, detail.endPassage, detail.token)),
+                                key: ObjectKey(detail.pack),
+                                rememberTask: _scripture,
+                                following: controller.following,
+                                onFollow: _scripture && detail.token == null && !detail.isRange
+                                    ? controller.following
+                                          ? () => controller.selectDetail(detail)
+                                          : controller.followStudy
+                                    : null,
+                                onClose: _scripture ? controller.clearDetail : null,
                                 detail: detail,
                                 onSearch: _search,
-                                onWord: (token) => _show(Detail.word(_pack, token)),
-                                onCopyLink: () => unawaited(
-                                  _copyShareLink(
-                                    passage: detail.passage,
-                                    endPassage: detail.endPassage,
-                                  ),
-                                ),
+                                onWord: (token) => _show(Detail.word(detail.pack, token)),
+                                onPassage: _show,
+                                onCopyLink: _copyStudyLink,
                                 onVisit: _reveal,
                                 beside: _besideOf,
                                 onLinked: () => unawaited(_controller!.renewBeside()),
@@ -1106,6 +1143,18 @@ class _ReaderState extends State<_Reader> {
     controller: controller,
     padding: const EdgeInsets.fromLTRB(20, 0, 16, 40),
     children: [
+      if (_wide && _scripture)
+        ValueListenableBuilder<int>(
+          valueListenable: _controller!.current,
+          builder: (_, at, _) => ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.manage_search),
+            title: Text(tr('Study {0}', [shownRef(_pack.refs[at], _info.references)])),
+            subtitle: Text(tr('Words, parallel editions and notes')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: _study,
+          ),
+        ),
       if (_wide)
         Padding(
           padding: const EdgeInsets.only(top: 12, bottom: 4),
@@ -1147,7 +1196,17 @@ class _ReaderState extends State<_Reader> {
             ],
           ),
         ),
-      ReadingAids(_pack, onBeside: _showBeside, onTranslate: _translate),
+      ReadingAids(
+        _pack,
+        onBeside: _showBeside,
+        onTranslate: _translate,
+        chapterNotes: _scripture && ChapterNotes.available(_shelf!, _pack)
+            ? ValueListenableBuilder<int>(
+                valueListenable: _controller!.current,
+                builder: (_, at, _) => ChapterNotes(_pack, at),
+              )
+            : null,
+      ),
     ],
   );
 

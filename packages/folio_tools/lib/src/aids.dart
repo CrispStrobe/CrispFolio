@@ -159,6 +159,13 @@ List<Aid> aidsFor(
                     i.language == language ||
                     i.id == 'tagnt-notes'))
           Aid._(AidKind.commentary, entry: entry),
+    if (authorGroupOf(text) == quranAuthor)
+      for (final e in catalogue)
+        if (e.info() case final i
+            when authorGroupOf(i) == quranAuthor &&
+                i.id != basePackId(text.id) &&
+                (i.language == 'ar' || readers.contains(_main(i.language))))
+          Aid._(AidKind.translation, entry: e),
     if (text.references == 'bible')
       for (final reader in readers)
         if (reader != language)

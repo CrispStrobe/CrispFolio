@@ -2,6 +2,17 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "Quranic Arabic Corpus (morphology 0.4)": "Quranic Arabic Corpus (morphologie 0.4)",
+  "Invalid Quran morphology row {0}": "Morphologie coranique invalide à la ligne {0}",
+  "Incomplete Quran morphology file": "Fichier de morphologie coranique incomplet",
+  "Expected Quranic Arabic Corpus morphology version 0.4":
+      "Version 0.4 de la morphologie du Quranic Arabic Corpus attendue",
+  "Missing source notices in Quran morphology file":
+      "Mentions de source absentes du fichier de morphologie coranique",
+  'Tafsir (JSON)': 'Commentaire coranique (JSON)',
+  'Expected a JSON list of tafsir entries': 'Liste JSON de commentaires coraniques attendue',
+  'Invalid or duplicate tafsir entry at row {0}':
+      'Commentaire invalide ou en double à la ligne {0}',
   'Commentaries and apparatus': 'Commentaires et apparat critique',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'Mettez à jour marks-older-hebrew-rules pour utiliser les leçons de la Mishna d’après Kaufmann.',
   'Install marks-older-hebrew-rules for Kaufmann readings.':

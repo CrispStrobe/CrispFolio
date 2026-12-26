@@ -41,6 +41,25 @@ class _LibraryPageState extends State<LibraryPage> {
   }
 
   static bool _matches(PackInfo info, String query) {
+    if (query.trim().isEmpty) return true;
+    return _containsWords(
+      [
+        info.author,
+        info.title,
+        info.shownTitle,
+        info.edition,
+        info.shownEdition,
+        info.id,
+        info.language,
+        trLanguage(info.language),
+        _category(info),
+        if (_category(info) case final type?) _groups[type]?.$1,
+      ].nonNulls.join(' '),
+      query,
+    );
+  }
+
+  static bool _containsWords(String text, String query) {
     final q = query.trim();
     if (q.isEmpty) return true;
     final sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
@@ -49,11 +68,7 @@ class _LibraryPageState extends State<LibraryPage> {
       for (final w in plain(q).split(' '))
         if (w.isNotEmpty) ' $w',
     ];
-    final hay = plain(
-      '${info.author ?? ''} ${info.title} ${info.shownTitle} '
-      '${info.edition ?? ''} ${info.shownEdition ?? ''} '
-      '${info.id} ${info.language} ${trLanguage(info.language)}',
-    );
+    final hay = plain(text);
     return words.every(hay.contains);
   }
 
@@ -63,7 +78,7 @@ class _LibraryPageState extends State<LibraryPage> {
     final q = _query.trim();
     final allTexts = [
       for (final i in shelf.items)
-        if (const {'bible', 'plain'}.contains(i.info.references)) i,
+        if (isText(i.info)) i,
     ];
     final texts = [
       for (final i in allTexts)
@@ -71,15 +86,106 @@ class _LibraryPageState extends State<LibraryPage> {
     ];
     final aids = [
       for (final i in shelf.items)
-        if (!allTexts.contains(i) && _matches(i.info, q)) i,
+        if (!isText(i.info) && _matches(i.info, q)) i,
     ];
     final offered = [
       for (final e in catalogue)
         if (!shelf.has(e.info().id) &&
-            (!storeBuild || e.info().licence.storeSafe) &&
-            {shelf.activeLanguage, 'de', 'en', ...shelf.readers}.contains(explainsIn(e.info())) &&
+            (!(storeBuild || shelf.forStore) || e.info().licence.storeSafe) &&
+            (q.isNotEmpty ||
+                {
+                  shelf.activeLanguage,
+                  'de',
+                  'en',
+                  ...shelf.readers,
+                }.contains(explainsIn(e.info()))) &&
             _matches(e.info(), q))
           e,
+    ];
+    final resources = <String, List<Widget>>{};
+    String frame(PackInfo info) => switch (info.references) {
+      'tafsir' => "${tr("Qur'an")} · ${tr('Tafsir')} · ${trLanguage(info.language)}",
+      'commentary' => "${tr('Bible')} · ${tr('Study notes')} · ${trLanguage(info.language)}",
+      crossReferences => "${tr('Bible')} · ${tr('Cross-references')}",
+      _ =>
+        '${trLanguage(info.language)} · ${info.references == 'forms' ? tr('Dictionary forms') : tr('Dictionaries')}',
+    };
+    for (final i in aids..sort((a, b) => a.info.shownTitle.compareTo(b.info.shownTitle))) {
+      (resources[frame(i.info)] ??= []).add(_AidTile(i.info));
+    }
+    final available = offered.where((e) => !isText(e.info())).toList()..sort(_compareEntries);
+    for (final e in available) {
+      (resources[frame(e.info())] ??= []).add(OfferTile(e));
+    }
+    final otherTexts = [
+      for (final e in offered)
+        if (isText(e.info()) && (q.isNotEmpty || _category(e.info()) == null)) e,
+    ]..sort(_compareEntries);
+    final recent = q.isEmpty ? shelf.recentTexts : const <String>[];
+    final browse = LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final columns = width >= MediaQuery.textScalerOf(context).scale(270) ? 2 : 1;
+        return Wrap(
+          children: [
+            for (final (label, icon, page, hint) in [
+              (
+                tr('Religious scriptures and sources'),
+                Icons.menu_book_outlined,
+                const ScriptureSources(),
+                null,
+              ),
+              (
+                tr('Browse by author and work'),
+                Icons.person_search_outlined,
+                const CollectionsPage(byAuthor: true),
+                null,
+              ),
+              (
+                tr('Find a work in the collections'),
+                Icons.search,
+                const CollectionsPage(),
+                tr(
+                  'Perseus, GLAUx, church fathers, papyri, inscriptions and more: '
+                  'thousands of works, each to be downloaded alone',
+                ),
+              ),
+              (
+                tr('Medieval manuscripts and early prints'),
+                Icons.auto_stories_outlined,
+                const MedievalSourcesPage(),
+                tr('Sentences commentaries, Eckhart, Cusanus and mystical theology'),
+              ),
+            ])
+              SizedBox(
+                width: width / columns,
+                child: Tooltip(
+                  message: hint ?? label,
+                  child: TextButton.icon(
+                    style: TextButton.styleFrom(
+                      alignment: AlignmentDirectional.centerStart,
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                    ),
+                    icon: width >= 600 ? Icon(icon, size: 20) : null,
+                    label: Text(label),
+                    onPressed: () =>
+                        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page)),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+    final offers = <Widget>[
+      if (otherTexts.isNotEmpty)
+        ExpansionTile(
+          key: ValueKey(q.isNotEmpty),
+          tilePadding: EdgeInsets.zero,
+          title: Text(tr('Texts to download')),
+          initiallyExpanded: q.isNotEmpty,
+          children: [for (final e in otherTexts) OfferTile(e)],
+        ),
     ];
     void openFiles() =>
         Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ImportPage()));
@@ -120,6 +226,16 @@ class _LibraryPageState extends State<LibraryPage> {
           ),
         ),
         if (q.isNotEmpty) ...[
+          for (final group in _groups.entries)
+            if (_containsWords('${group.key} ${group.value.$1}', q))
+              ListTile(
+                title: Text(group.value.$1),
+                leading: const Icon(Icons.menu_book_outlined),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(
+                  context,
+                ).push(MaterialPageRoute<void>(builder: (_) => ScriptureSources(type: group.key))),
+              ),
           if (allTexts.isNotEmpty)
             ListTile(
               contentPadding: EdgeInsets.zero,
@@ -146,6 +262,21 @@ class _LibraryPageState extends State<LibraryPage> {
             },
           ),
         ],
+        if (q.isEmpty && MediaQuery.sizeOf(context).height < 720)
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            leading: const Icon(Icons.explore_outlined),
+            title: Text(tr('Browse')),
+            subtitle: Text(tr('Religious scriptures and sources')),
+            children: [browse, ...offers],
+          )
+        else ...[
+          if (q.isEmpty) ...[SectionTitle(tr('Browse')), browse],
+          ...offers,
+        ],
+        if (q.isEmpty) SectionTitle(tr('Downloaded and recent')),
+        for (final id in recent)
+          if (texts.where((i) => i.info.id == id).firstOrNull case final item?) _TextTile(item),
         if (allTexts.isEmpty && q.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
@@ -166,7 +297,7 @@ class _LibraryPageState extends State<LibraryPage> {
                       title: Text(tr('Library')),
                       content: Text(
                         tr(
-                          'Download a text below or open a local TEI, TUSTEP or plain-text file. '
+                          'Download a text or open a local TEI, TUSTEP or plain-text file. '
                           'All texts stay on this device for offline reading.',
                         ),
                       ),
@@ -182,43 +313,25 @@ class _LibraryPageState extends State<LibraryPage> {
               ],
             ),
           ),
-        for (final group in Corpus.of(texts, (i) => factsOf(i.info), once: true).authors) ...[
-          if (group.author.isNotEmpty) SectionTitle(shownAuthor(group.author)),
+        for (final group in Corpus.of(
+          texts.where((i) => !recent.contains(i.info.id)),
+          (i) => factsOf(i.info),
+          once: true,
+        ).authors) ...[
+          if (group.author.isNotEmpty && texts.length > 1) SectionTitle(shownAuthor(group.author)),
           for (final work in group.works) _WorkTiles(work),
         ],
         if (q.isEmpty && shelf.marks.isNotEmpty) const MarksTile(),
-        if (aids.isNotEmpty) SectionTitle(tr('Dictionaries and notes')),
-        for (final i in aids) _AidTile(i.info),
-        if (q.isEmpty) ...[
-          SectionTitle(tr('Browse')),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.person_search_outlined),
-            title: Text(tr('Browse by author and work')),
-            subtitle: Text(tr('Editions and translations grouped by author, work, and language')),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () {
-              final route = MaterialPageRoute<void>(
-                builder: (_) => const CollectionsPage(byAuthor: true),
-              );
-              unawaited(Navigator.of(context).push(route));
-            },
+        if (resources.isNotEmpty) SectionTitle(tr('Dictionaries and notes')),
+        for (final group in resources.keys.toList()..sort())
+          ExpansionTile(
+            key: ValueKey((group, q.isNotEmpty)),
+            tilePadding: EdgeInsets.zero,
+            initiallyExpanded: q.isNotEmpty,
+            title: Text(group),
+            leading: Text(grouped(resources[group]!.length)),
+            children: resources[group]!,
           ),
-          const CollectionsTile(),
-          const MedievalSourcesTile(),
-        ],
-        for (final (title, aids) in [
-          (tr('Texts to download'), false),
-          (tr('Dictionaries and notes to download'), true),
-        ])
-          if ([
-                for (final e in offered)
-                  if (isText(e.info()) != aids) e,
-              ]
-              case final some when some.isNotEmpty) ...[
-            SectionTitle(title),
-            for (final e in some) OfferTile(e),
-          ],
       ],
     );
   }
@@ -327,6 +440,9 @@ class _AidTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListTile(
     contentPadding: EdgeInsets.zero,
+    onTap: const {'commentary', 'tafsir'}.contains(info.references)
+        ? () => openReader(context, info.id)
+        : null,
     title: Text(info.shownTitle),
     subtitle: describe(info).isEmpty ? null : Text(describe(info)),
     trailing: Row(
@@ -405,6 +521,15 @@ class _TextMenu extends StatelessWidget {
         value: () => showAbout(context, info, words: item?.words),
         child: Text(tr('Source and licence')),
       ),
+      if (_category(info) case 'bible' || 'quran' || 'commentaries' || 'tafsir')
+        PopupMenuItem(
+          value: () => ShelfScope.read(context).togglePreferred(info.id),
+          child: Text(
+            ShelfScope.read(context).preferredSources.contains(info.id)
+                ? tr('Remove study preference')
+                : tr('Prefer in study pane'),
+          ),
+        ),
       if (item != null)
         PopupMenuItem(
           value: () => unawaited(openWork(context, info)),
@@ -446,5 +571,193 @@ class _TextMenu extends StatelessWidget {
       ),
     );
     if (sure == true) await shelf.remove(info.id);
+  }
+}
+
+int _compareEntries(CatalogueEntry a, CatalogueEntry b) {
+  final x = a.info(), y = b.info();
+  final order = trLanguage(x.language).compareTo(trLanguage(y.language));
+  return order != 0 ? order : x.shownTitle.compareTo(y.shownTitle);
+}
+
+String? _category(PackInfo info) => switch (info.references) {
+  'commentary' => 'commentaries',
+  'tafsir' => 'tafsir',
+  _ => switch (authorGroupOf(info)) {
+    bibleAuthor => 'bible',
+    quranAuthor => 'quran',
+    _ => switch (basePackId(info.id).split('.').first) {
+      'midrash' => 'midrash',
+      'hadith' => 'hadith',
+      'targums' => 'targums',
+      'mishnah' ||
+      'tosefta' ||
+      'minor-tractates' ||
+      'sefaria' ||
+      'sefaria-vocalized' ||
+      'sefaria-classics' ||
+      'sefaria-pointed' => 'mishnah',
+      _ => null,
+    },
+  },
+};
+
+Map<String, (String, List<String>)> get _groups => {
+  'bible': (tr('Bible'), ['greek-nt-editions', 'byzantine-nt']),
+  'quran': (tr("Qur'an"), []),
+  'hadith': (tr('Hadith'), ['hadith']),
+  'midrash': (tr('Midrash'), ['midrash']),
+  'mishnah': (
+    tr('Mishnah and rabbinic literature'),
+    [
+      'tosefta',
+      'minor-tractates',
+      'sefaria',
+      'sefaria-classics',
+      'sefaria-vocalized',
+      'sefaria-pointed',
+    ],
+  ),
+  'targums': (tr('Targums'), ['targums']),
+  'commentaries': (tr('Biblical commentaries'), ['bible-commentaries']),
+  'tafsir': (tr('Tafsir'), []),
+};
+
+/// The reader can open one group directly and return after installing a source.
+class ScriptureSources extends StatefulWidget {
+  const ScriptureSources({super.key, this.type, this.exclude});
+  final String? type, exclude;
+  @override
+  State<ScriptureSources> createState() => _ScriptureSourcesState();
+}
+
+class _ScriptureSourcesState extends State<ScriptureSources> {
+  String _query = '';
+  bool _installed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
+    final q = _query.trim();
+    final entries = {
+      for (final e in catalogue)
+        if (!(storeBuild || shelf.forStore) || e.info().licence.storeSafe) e.info().id: e,
+    };
+    final sources = <String, PackInfo>{
+      if (!_installed)
+        for (final e in entries.entries) e.key: e.value.info(),
+      for (final info in shelf.packs) info.id: info,
+    }..remove(widget.exclude);
+    final grouped = <String, List<PackInfo>>{};
+    for (final info in sources.values) {
+      final type = _category(info);
+      if (type == null || !_LibraryPageState._matches(info, q)) continue;
+      (grouped[type] ??= []).add(info);
+    }
+    final groups = <Widget>[];
+    for (final MapEntry(key: type, value: (title, collections)) in _groups.entries) {
+      if (widget.type != null && widget.type != type) continue;
+      final rows = <Widget>[];
+      final matching = (grouped[type] ?? <PackInfo>[])
+        ..sort((a, b) {
+          final lang = trLanguage(a.language).compareTo(trLanguage(b.language));
+          return lang == 0 ? a.shownTitle.compareTo(b.shownTitle) : lang;
+        });
+      String? last;
+      for (final info in matching) {
+        if (info.language != last) rows.add(SectionTitle(trLanguage(info.language)));
+        last = info.language;
+        final item = shelf.items.where((i) => i.info.id == info.id).firstOrNull;
+        if (item != null) {
+          rows.add(isText(info) ? _TextTile(item) : _AidTile(info));
+        } else {
+          rows.add(OfferTile(entries[info.id]!));
+        }
+      }
+      if (!_installed) {
+        for (final id in collections) {
+          final c = collectionsHere.where((c) => c.id == id).firstOrNull;
+          if (c == null ||
+              !_LibraryPageState._containsWords(
+                '$type $title ${trMessage(c.title)} ${trMessage(c.about)}',
+                q,
+              )) {
+            continue;
+          }
+          rows.add(
+            ListTile(
+              title: Text(trMessage(c.title)),
+              subtitle: Text(trMessage(c.about)),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => CollectionsPage(collection: c))),
+            ),
+          );
+        }
+        if (type == 'quran' &&
+            _LibraryPageState._containsWords(
+              '$type $title ${tr('Import Quran morphology')} ${trLanguage('ar')}',
+              q,
+            )) {
+          rows.add(
+            ListTile(
+              leading: const Icon(Icons.file_open_outlined),
+              title: Text(tr('Import Quran morphology')),
+              subtitle: Text(trMessage(importFormats['qac']!)),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const ImportPage(format: 'qac'))),
+            ),
+          );
+        }
+        if (type == 'tafsir' && _LibraryPageState._containsWords('$type $title', q)) {
+          rows.add(
+            ListTile(
+              leading: const Icon(Icons.file_open_outlined),
+              title: Text(tr('Import tafsir')),
+              subtitle: const Text('*.tafsir.json'),
+              onTap: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => const ImportPage(format: 'tafsir'))),
+            ),
+          );
+        }
+      }
+      if (rows.isEmpty) continue;
+      if (widget.type != null) {
+        groups.addAll(rows);
+      } else {
+        groups.add(
+          ExpansionTile(
+            key: ValueKey((type, q.isNotEmpty, _installed)),
+            initiallyExpanded: q.isNotEmpty || _installed,
+            title: Text(title),
+            tilePadding: EdgeInsets.zero,
+            children: rows,
+          ),
+        );
+      }
+    }
+    return PageFrame(
+      title: _groups[widget.type]?.$1 ?? tr('Religious scriptures and sources'),
+      children: [
+        TextField(
+          onChanged: (v) => setState(() => _query = v),
+          decoration: InputDecoration(
+            labelText: tr('Filter by source or language'),
+            prefixIcon: const Icon(Icons.search),
+          ),
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: FilterChip(
+            label: Text(tr('Downloaded only')),
+            selected: _installed,
+            onSelected: (v) => setState(() => _installed = v),
+          ),
+        ),
+        if (groups.isEmpty) Message(tr('No matching sources.')),
+        ...groups,
+      ],
+    );
   }
 }

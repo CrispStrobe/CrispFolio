@@ -25,6 +25,14 @@ Pack quran({String id = 'quran'}) {
 }
 
 void main() {
+  test('parallel ayahs require a full exact match, including across suras', () {
+    final edition = quran();
+    expect(matchingAyahs(edition, ['1.7', '2.1']), [6, 7]);
+    expect(matchingAyahs(edition, ['1.7', '1.8', '2.1']), isNull);
+    expect(matchingAyahs(edition, ['2']), isNull);
+    expect(matchingAyahs(edition, ['JHN.1.1']), isNull);
+  });
+
   test('the numbers of chapters and verses are whole', () {
     expect([for (final s in suras) s.number], [for (var i = 1; i <= 114; i++) i]);
     expect(suras.fold(0, (n, s) => n + s.verses), 6236);

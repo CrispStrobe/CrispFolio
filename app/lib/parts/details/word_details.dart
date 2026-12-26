@@ -57,7 +57,7 @@ class _WordDetailsState extends State<_WordDetails> {
   late final _lexemes = [for (final part in _parts) _arabic ? arabicLexeme(part['text']!) : null];
   late final _morphs = [
     for (final part in _parts)
-      _arabic && (_guessed(part) || part['lemma'] == null)
+      _arabic && part['segment'] == null && (_guessed(part) || part['lemma'] == null)
           ? analyzeArabicWord(part['text']!)
           : null,
   ];
@@ -67,6 +67,7 @@ class _WordDetailsState extends State<_WordDetails> {
     final found = <Json>[];
     for (final (i, part) in _parts.indexed) {
       final strong = part['strong'], lemma = part['lemma'], surface = part['text']!;
+      if (surface.isEmpty) continue;
       final morph = _morphs[i];
       final language = _pack.info.language;
       final seen = <String>{};
@@ -115,6 +116,7 @@ class _WordDetailsState extends State<_WordDetails> {
                 e['tokenPart'] == i && e['dictionary'] == 'lisan-ar' && e['possibleMatch'] != true,
           )) {
         final roots = {
+          ?part['root'],
           ?_lexemes[i]?.root,
           for (final entry in found)
             if (entry['tokenPart'] == i && entry['possibleMatch'] != true)
@@ -138,15 +140,17 @@ class _WordDetailsState extends State<_WordDetails> {
   }
 
   List<Widget> _arabicDictionaries() {
-    final entry = _lexemes.firstOrNull;
-    final morph = _morphs.firstOrNull;
-    final part = _parts.first;
+    final stem = _parts.indexWhere((p) => p['root'] != null);
+    final index = stem >= 0 ? stem : 0;
+    final entry = _lexemes[index];
+    final morph = _morphs[index];
+    final part = _parts[index];
     final word =
         entry?.laneHeadword ??
         (morph == null ? part['lemma'] : null) ??
         morph?.stem ??
         part['text']!;
-    final root = entry?.root ?? morph?.root;
+    final root = part['root'] ?? entry?.root ?? morph?.root;
     return [
       _dictionaryLink(
         "Lane’s Arabic–English Lexicon",
@@ -215,6 +219,7 @@ class _WordDetailsState extends State<_WordDetails> {
             ),
           ),
         ?_points(context, word.$2),
+        if (isQuran(_pack) && _pack.layer('root') == null) ..._annotatedAyah(),
         if (info.id == 'munqidh' && !_shelf.forStore && _pack.layer('camelCandidates') == null)
           OutlinedButton.icon(
             icon: const Icon(Icons.download),
@@ -232,6 +237,10 @@ class _WordDetailsState extends State<_WordDetails> {
             key: ValueKey((word.$2, other.info.id)),
             onChanged: widget.onLinked,
           ),
+        if (_pack.layerNames.contains('segment')) ...[
+          SourceCredit(info),
+          Text(tr('Segments in reading order'), style: theme.textTheme.titleSmall),
+        ],
         for (final (i, part) in _parts.indexed)
           _part(context, part, i, word.$2 + i, alone: _parts.length == 1),
         _Sentence(_pack, word.$2, onWord: widget.onWord),
@@ -322,6 +331,31 @@ class _WordDetailsState extends State<_WordDetails> {
               ),
       ),
     );
+  }
+
+  // Only the ayah is shared. Scripts, word boundaries and even the
+  // presence of the opening formula may differ between editions.
+  Iterable<Widget> _annotatedAyah() sync* {
+    final ref = _pack.refs[widget.detail.passage];
+    final installed = _shelf.packs.where((p) => p.edition == quranMorphologyEdition);
+    if (installed.isEmpty) {
+      yield TextButton.icon(
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => ImportPage(format: 'qac', ayah: ref, parallel: _pack.info.id),
+          ),
+        ),
+        icon: const Icon(Icons.file_open_outlined),
+        label: Text(tr('Import Quran morphology')),
+      );
+    }
+    for (final other in installed) {
+      yield TextButton.icon(
+        onPressed: () => openReader(context, other.id, ref: ref, compared: [_pack.info.id]),
+        icon: const Icon(Icons.view_column_outlined),
+        label: Text(tr('Study this ayah · {0}', [other.shownTitle])),
+      );
+    }
   }
 
   /// Where the points or accents come from that this text does not have itself.
@@ -580,9 +614,15 @@ class _WordDetailsState extends State<_WordDetails> {
     final entry = _lexemes[index], arabicMorph = _morphs[index];
     final guessed = _guessed(part);
     final byForm = _arabic && (guessed || part['lemma'] == null);
-    final code = byForm ? null : part['morph'];
+    final annotated = part.containsKey('segment');
+    final silent = part['text']!.isEmpty;
+    final code = byForm && !annotated ? null : part['morph'];
     final meaning = code == null ? null : explainMorphology(code, part['lang'] ?? info.language);
-    final query = byForm ? '"${part['text']}"' : _formsQuery(part);
+    final query = silent
+        ? null
+        : byForm
+        ? '"${part['text']}"'
+        : _formsQuery(part);
     final strong = part['strong'];
     final studyTarget = byForm
         ? part['text']
@@ -604,7 +644,7 @@ class _WordDetailsState extends State<_WordDetails> {
               children: [
                 if (!alone)
                   TextSpan(
-                    text: '${part['text']}  ',
+                    text: silent ? tr('Unwritten suffix') : '${part['text']}  ',
                     style: readingStyle(context, info.language, 20),
                   ),
                 if (!_arabic)
@@ -620,6 +660,26 @@ class _WordDetailsState extends State<_WordDetails> {
               ],
             ),
           ),
+          if (annotated) ...[
+            Text(
+              [
+                ?part['location'],
+                switch (part['segment']) {
+                  'PREFIX' => tr('Prefix'),
+                  'SUFFIX' => tr('Suffix'),
+                  _ => tr('Stem'),
+                },
+                ?part['tag'],
+              ].join(' · '),
+              textDirection: TextDirection.ltr,
+            ),
+            if (part['analysis'] case final raw?)
+              SelectableText(
+                raw,
+                textDirection: TextDirection.ltr,
+                style: theme.textTheme.bodySmall,
+              ),
+          ],
           if (_arabic) ...[
             if (entry?.headword ?? (byForm ? null : part['lemma']) case final headword?)
               arabic(headword),
@@ -702,7 +762,7 @@ class _WordDetailsState extends State<_WordDetails> {
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             )
-          else if (!byForm)
+          else if (!byForm || annotated)
             if (part['pos'] case final pos?)
               Text(trGrammar(explainWordClass(pos)), style: theme.textTheme.bodyMedium),
           if (arabicMorph != null) ...[
@@ -723,14 +783,27 @@ class _WordDetailsState extends State<_WordDetails> {
                   ...arabicMorph.enclitics,
                 ].join(' + '),
               ),
-            if (entry == null && arabicMorph.root.length >= 3)
+            if (entry == null && !isQuran(_pack) && arabicMorph.root.length >= 3)
               Wrap(
                 spacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [Text(tr('Possible root')), arabic(arabicMorph.root.split('').join(' '))],
               ),
           ],
-          if (entry?.root ?? arabicMorph?.root case final root?
+          if (_arabic && isQuran(_pack))
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final key in [
+                  if (!silent && !annotated) ArabicKey.spelling,
+                  if (_pack.layer('root') != null) ArabicKey.root else ArabicKey.possibleRoot,
+                  if (part['lemma']?.isNotEmpty ?? false) ArabicKey.lemma else ArabicKey.headword,
+                ])
+                  if (key.at(_pack, token) case final value?)
+                    _arabicLink(token, key, value, guessed),
+              ],
+            ),
+          if (part['root'] ?? entry?.root ?? arabicMorph?.root case final root?
               when root.length >= 3 && _shelf.has('arabic-verb-tables'))
             TextButton.icon(
               icon: const Icon(Icons.menu_book_outlined, size: 20),
@@ -740,7 +813,8 @@ class _WordDetailsState extends State<_WordDetails> {
                       .push(MaterialPageRoute<void>(builder: (_) => LookupPage(word: root))),
             ),
           ?_camelCandidates(context, token, part['camelCandidates']),
-          _Usage(key: ValueKey((_pack, token)), pack: _pack, token: token, byForm: byForm),
+          if (!silent)
+            _Usage(key: ValueKey((_pack, token)), pack: _pack, token: token, byForm: byForm),
           ..._named(context, token),
           if (part[nameLayer] case final kind?) ...[
             Text(
@@ -765,6 +839,16 @@ class _WordDetailsState extends State<_WordDetails> {
             Text(
               tr('Supplied by the editor, in whole or in part'),
               style: theme.textTheme.bodySmall,
+            ),
+          if (!silent && (isQuran(_pack) || info.references == 'bible'))
+            TextButton.icon(
+              icon: const Icon(Icons.tune, size: 18),
+              label: Text(tr('Build word search')),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => WordSearchPage(pack: _pack, token: token),
+                ),
+              ),
             ),
           if (query != null)
             Wrap(
@@ -795,6 +879,60 @@ class _WordDetailsState extends State<_WordDetails> {
             ),
         ],
       ),
+    );
+  }
+
+  Widget _arabicLink(int token, ArabicKey key, String value, bool guessed) {
+    final label = switch (key) {
+      ArabicKey.spelling => tr('Exact spelling · {0}', [value]),
+      ArabicKey.lemma => tr('Lemma concordance · {0}', [value]),
+      ArabicKey.headword => tr('Headword concordance · {0}', [value]),
+      ArabicKey.root => tr('Root concordance · {0}', [value]),
+      ArabicKey.possibleRoot => tr('Possible root matches · {0}', [value]),
+    };
+    return TextButton.icon(
+      style: TextButton.styleFrom(padding: EdgeInsets.zero),
+      icon: const Icon(Icons.manage_search, size: 20),
+      label: Text(label),
+      onPressed: () async {
+        final other = widget.beside?.call(_pack);
+        final matches = key.occurrences(_pack, token);
+        final selected = await Navigator.of(context).push<int>(
+          MaterialPageRoute(
+            builder: (_) => FutureBuilder(
+              future: matches,
+              builder: (context, result) {
+                if (!result.hasData) {
+                  return Scaffold(
+                    appBar: AppBar(title: Text(label)),
+                    body: Center(
+                      child: result.hasError
+                          ? Message(explain(result.error!))
+                          : const CircularProgressIndicator(),
+                    ),
+                  );
+                }
+                return _Concordance(
+                  _pack,
+                  value,
+                  false,
+                  token,
+                  (t) => other == null ? null : _studyParallel(t, other),
+                  arabic: (
+                    key: key,
+                    label: label,
+                    estimated:
+                        key == ArabicKey.possibleRoot ||
+                        (guessed && (key == ArabicKey.lemma || key == ArabicKey.root)),
+                    hits: result.requireData,
+                  ),
+                );
+              },
+            ),
+          ),
+        );
+        if (selected != null && mounted) widget.onVisit(selected);
+      },
     );
   }
 

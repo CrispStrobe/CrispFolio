@@ -52,34 +52,6 @@ Future<void> showCollectionAbout(BuildContext context, Collection c, {int? workC
       },
     );
 
-/// Leads from the library to the collections.
-class CollectionsTile extends StatelessWidget {
-  const CollectionsTile({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    FolioWords.of(context);
-    return ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: const Icon(Icons.search),
-      title: Text(tr('Find a work in the collections')),
-      subtitle: Text(
-        [
-          tr('By source'),
-          tr(
-            'Perseus, GLAUx, church fathers, papyri, inscriptions and more: '
-            'thousands of works, each to be downloaded alone',
-          ),
-        ].join(' · '),
-      ),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: () =>
-          Navigator.of(context)
-              .push(MaterialPageRoute<void>(builder: (_) => const CollectionsPage())),
-    );
-  }
-}
-
 enum _LicenceFilter { all, tierA, tierB, permissive, ccBy, shareAlike, nonCommercial }
 
 const _catalogueFilterId = ':catalogue';

@@ -206,7 +206,9 @@ String formatOf(UserFile f) {
       '${f.name} is a PDF, which has no paragraphs. Convert it to Word or text first',
     );
   }
+  if (f.name.toLowerCase().endsWith('.tafsir.json')) return 'tafsir';
   final guess = guessFormat(readText(f.name, f.bytes));
+  if (guess == 'qac') return guess;
   final ending = f.name.split('.').last.toLowerCase();
   return switch (ending) {
     'md' || 'markdown' when guess == 'text' => 'markdown',
@@ -313,7 +315,9 @@ class CorpusImport {
     if (!RegExp(r'^[a-z0-9][a-z0-9._-]*$').hasMatch(base)) {
       throw UserError('"$base" is not an id: use a-z, 0-9, "-", "_" and "."');
     }
-    final revision = 'sha256:${sha256.convert([...file.bytes, ...utf8.encode(footnotes ?? '')])}';
+    // Avoid expanding a large typed byte buffer into a list of boxed integers.
+    final input = footnotes == null ? file.bytes : [...file.bytes, ...utf8.encode(footnotes!)];
+    final revision = 'sha256:${sha256.convert(input)}';
     if (_ids[base]?.revision == revision && !again) return Imported(file.name, same: base);
     final kind = format != 'auto'
         ? format
@@ -348,6 +352,7 @@ class CorpusImport {
         (make, about) = kind == 'sword' ? readSword(parts) : readStarDict(parts);
       default:
         final source = readText(file.name, file.bytes);
+        if (kind == 'qac') about = const {'language': 'ar'};
         if (kind == 'tei') about = describeTei(source);
         if (kind == 'alto' || kind == 'page') about = describeManuscriptXml(source);
         if (kind == 'tei' && isTeiDictionary(source)) {

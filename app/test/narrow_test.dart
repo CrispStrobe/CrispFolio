@@ -58,6 +58,7 @@ void main() {
       final pack = await shelf.open('gnt'), ocr = await shelf.open('ocr');
       final pages = <String, Widget Function()>{
         'library': () => const LibraryPage(),
+        'scriptures': () => const ScriptureSources(),
         'about': () => const AboutPage(),
         'citations': () => CitationsPage(pack: pack),
         'collation': () => CollationPage(pack: pack),

@@ -25,7 +25,7 @@ and the [verified dataset snapshot](https://huggingface.co/datasets/cstr/crispfo
 |---|---|
 | **Read** | Author → Work → Language/Edition hierarchy; simultaneous multi-column parallel reading (e.g. `Lutherbibel \| Vulgata \| SBLGNT` or Plato Burnet + Loeb + Jowett) with deep links (`/read/a,b,c/REF`), line-by-line or word-by-word interlinear, sentence trees, folio scans, bookmarks and notes, plus `Crisp Diacritics` OpenType shaping fonts (`Tashkeel Kitab`, `Poetry Kitab`, `Niqqud Noto`, `Polytonic Gentium`) with stylistic sets |
 | **Search** | Spellings, dictionary forms, grammar, Strong’s numbers, distances, OCR errors, recurrent phrases (`PhraseStatistics`/`PhraseCorpus`), corpus lexicon, semantic search |
-| **Compare** | Multi-edition comparison, two-witness collation, inline citation resolver, quotations, unmarked parallels, Perseus/BibleWorks-style word-study breakdown (`folio study`) |
+| **Compare** | Multi-edition comparison, two-witness collation, inline citation resolver, quotations, unmarked parallels, word frequencies by form, parsing and book (`folio study`) |
 | **Analyse** | Permissive-licence morphology & syntax: `odyCy` (MIT, Greek), `LatinCy sm/md/lg` (MIT, Latin), `DictaBERT-tiny-joint` & `DictaBERT-joint` (CC BY 4.0, Hebrew), built-in offline Arabic clitic/root analyser (MIT), `spaCy` (MIT, German/English), plus `greCy` (`CC-BY-NC-SA-4.0`) in the full open edition |
 | **Import** | TEI, TUSTEP, OpenITI, Word, EPUB, HTML, Markdown, tables, TMX, ALTO/PAGE XML, plain text, dictionaries (StarDict, TEI Lex-0), SWORD modules; deterministic diplomatic → edition expansion |
 | **Translate** | Selectable backends: on-device `WMT21 dense-24-wide` (MIT), `M2M-100 418M` (MIT), `MADLAD-400-3B-MT` (Apache-2.0), `OPUS-MT`, Ollama, or API services with your own key; selectable word aligners + per-language benchmark (`tool/benchmark_aligners.dart`) |
@@ -68,22 +68,53 @@ Hebrew Old Testament Text Project (`hottp`), parallel passages, study notes in f
 and dictionaries of meanings, people, places, animals, plants and things. `folio aids sblgnt`
 lists what fits a text.
 
-The app speaks English and German, as the device does or as chosen in the settings. It needs
+The app speaks English, French and German, as the device does or as chosen in the settings. It needs
 Flutter 3.50 or later: `cd app && flutter run`. On Linux the package `libsecret-1-dev` must be
 installed, since keys for services are kept in the keyring.
 
 ## From a passage to its evidence
 
-In the details of a Bible verse or range, **Inspect words** opens an installed
-parallel edition at its own verse numbers. Select a word for its lexical entry.
-**Word by word** gives the analysis in the current text. Lemmas, glosses,
-Strong’s numbers and parsing depend on the edition. A passage correspondence
-does not by itself establish a word alignment.
+Open **Texts → Browse → Religious scriptures and sources**. Expand a source
+type or filter by language and title. **Downloaded only** limits the list
+to works on this device. The home shelf keeps the last five texts at hand.
+Dictionaries and notes are grouped by language or reference system.
+
+In a Bible or Quran, select **Study current passage**. On a wide screen the
+pane follows the reading position. **Pin passage** holds it in place.
+On a phone, the sheet stays with the passage where you opened it.
+The reader remembers the last study task for each edition.
+
+- **Words** opens the analysis in the current edition. Select a word for
+  its lexical entry and use **Back to passage** to resume study. Within a
+  range, the arrows move one verse at a time and preserve your place.
+- **Compare** shows matching passages in other editions. **Inspect words**
+  uses the parallel edition’s own verse numbers. **Side by side** opens a
+  parallel reader. **Find editions** lets you add a translation and return.
+- **Notes** separates personal notes, installed commentaries and material
+  included with an edition. The star on a source gives it priority within its
+  group. **Browse chapter notes** also opens from reading aids before you
+  choose a verse. Filter by reference or text. With several sources, select
+  one to follow it across chapters. Bible references use each source’s own
+  numbering by default. When numbering differs, you can switch to the
+  reader’s verse numbers for the filter. Links retain the source numbers.
+- **Readings** appears where the edition has textual evidence. Some Greek
+  manuscript readings require an explicit online request.
+
+Lemmas, glosses, Strong’s numbers and parsing depend on the edition.
+A passage correspondence does not by itself establish a word alignment.
+
+Choose **Build word search** on a word. Select the properties to match,
+such as lemma, Strong’s number, root or parsing. Keep **Match on one token**
+on to require all conditions together. Turn it off to allow different words
+in the same passage. Limit results to the current book or sura if needed.
+Open a result to see it in context.
 
 **Word study → Full concordance** lists every matching token in this edition.
-Select the book, written form or parsing chip to restrict results to that
-attribute of the selected word. Exact morphology ranks first, then exact
-spelling within each group. Turn ranking off for text order. The JSON export
+Choose a book or sura from the occurrence counts, or use the chips to
+restrict results to the selected word’s section, written form or parsing.
+Arabic root and lemma searches use supplied data where available. Possible
+root matches are estimates. Those results remain separate from lexical
+entries. Exact morphology ranks first, then exact spelling within each group. Turn ranking off for text order. The JSON export
 preserves the query, filters, source, zero-based token indices, one-based
 positions in each passage and up to five context tokens on each side.
 
@@ -96,9 +127,49 @@ Use a bracketed token index from the output as `--anchor` for ranking.
 `word_study`. The breakdown covers the whole edition. Filters affect the
 examples and the JSON field `matching`.
 
-**Export passage study (Markdown)** collects the displayed editions,
-commentary and source credits. For a single verse it includes cross-reference
-previews. Private bookmarks and personal notes stay out of this export.
+**Export passage study (Markdown)** collects matching editions, commentary,
+readings and source credits. For a single Bible verse it includes available
+cross-reference previews. Private bookmarks and personal notes stay out of
+this export. Export from **Words** to include a table of the edition’s
+analysis for the selected passage or range. Column names match search layers.
+
+### Local Quran morphology
+
+Choose **Import Quran morphology** from the Quran section of Texts or from
+a word in a translation or plain Arabic edition. Select the original
+[Quranic Arabic Corpus morphology 0.4 file](https://corpus.quran.com/download/)
+with both source notices. The reader indexes the file on this device for
+private study. The file and the index are excluded from the catalogue.
+
+From a word, **Study this ayah** opens the indexed edition alongside the
+one you were reading. Only the ayah reference carries over. Choose a word
+in the annotated text to see its prefixes, stems, suffixes and original
+analysis. An address such as `112:1:1:1` identifies sura, ayah, written word
+and segment, all counted from one. The concordance preserves these addresses.
+Search `root:قول&morph:Mood=Imp` to find imperatives with the supplied root.
+
+Where an edition lacks supplied roots, check suggestions against a lexical
+source. The [root benchmark](docs/READING_BENCHMARKS.md#quran-root-estimates)
+shows how frequently weak letters and attached particles cause errors.
+
+### Local Quran commentary
+
+Choose **Notes → Find commentaries → Import tafsir** or open a UTF-8 file
+named `*.tafsir.json` in Texts. Give the work a title, language and credit.
+A file holds one commentary. Each entry covers one ayah or an inclusive
+range in the same sura. For example, your own notes might look like this.
+
+```json
+[
+  {"ref":"2:1-3","text":"Compare the opening of this sura with 3:1–3."},
+  {"ref":"2:2","text":"Check the translation of the demonstrative."}
+]
+```
+
+Entries can overlap. An identical range twice, a blank entry or an invalid
+ayah number stops the import and identifies the row. The reader shows each
+matching entry once and retains its full reference. This file stays on the
+device. Its excerpts can appear in passage exports.
 
 ### Historical editions and textual criticism
 

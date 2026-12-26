@@ -260,6 +260,38 @@ void main() {
     expect(citCmd.show(back), contains('Cited by (1):'));
   });
 
+  test('commentary lookup retains overlapping notes in print order across blocks', () async {
+    MemoryLibrary volume(List<String> refs) {
+      final builder = PackBuilder(info('same-id', 'en', 'commentary'));
+      for (final ref in refs) {
+        builder
+          ..passage(ref)
+          ..token('text');
+      }
+      return MemoryLibrary([Pack.open(builder.build())]);
+    }
+
+    final lookup = commands.singleWhere((c) => c.name == 'notes');
+    Future<List<String>> query(MemoryLibrary library, String ref) async {
+      final result = await lookup(library, {'ref': ref});
+      return [for (final row in (result['notes'] as List).cast<Json>()) row['ref'] as String];
+    }
+
+    final first = volume([
+      'JHN.1.1-JHN.3.2',
+      for (var i = 1; i <= 130; i++) 'PSA.119.$i',
+      'JHN.2.1~2',
+      'heading',
+      'JHN.2.1',
+      'JHN.3.2-JHN.3.5',
+    ]);
+    expect(await query(first, 'John 2:1'), ['JHN.1.1-JHN.3.2', 'JHN.2.1~2', 'JHN.2.1']);
+    expect(await query(first, 'John 3:2'), ['JHN.1.1-JHN.3.2', 'JHN.3.2-JHN.3.5']);
+    expect(await query(first, 'Psalms 119:63-65'), ['PSA.119.63', 'PSA.119.64', 'PSA.119.65']);
+    expect(await query(first, 'John 3:6'), isEmpty);
+    expect(await query(volume(['JHN.3.6']), 'John 3:6'), ['JHN.3.6']);
+  });
+
   test('compare and notes recount cited ranges across mismatched verse numbering', () async {
     Pack makePack(PackInfo meta, Map<String, String> verses) {
       final b = PackBuilder(meta);

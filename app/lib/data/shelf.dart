@@ -194,6 +194,37 @@ class Shelf extends ChangeNotifier
 
   /// Last place read, by text.
   Map<String, String> places = {};
+  List<String> recentTexts = [];
+
+  Set<String> preferredSources = {};
+  Map<String, String> studyTasks = {};
+
+  Future<void> rememberStudyTask(String id, String task) async {
+    if (!has(id) || studyTasks[id] == task) return;
+    if (task == 'all') {
+      studyTasks.remove(id);
+    } else {
+      studyTasks[id] = task;
+    }
+    await saveSettings(quiet: true);
+  }
+
+  Future<void> togglePreferred(String id) async {
+    if (!has(id)) return;
+    if (!preferredSources.remove(id)) preferredSources.add(id);
+    await saveSettings();
+  }
+
+  void recordReading(String id) {
+    if (recentTexts.firstOrNull == id ||
+        !items.any(
+          (i) => i.info.id == id && const {'plain', 'bible'}.contains(i.info.references),
+        )) {
+      return;
+    }
+    recentTexts = [id, ...recentTexts.where((other) => other != id && has(other)).take(4)];
+    unawaited(saveSettings());
+  }
 
   /// The text shown beside another one.
   Map<String, String> beside = {};
@@ -574,6 +605,18 @@ class Shelf extends ChangeNotifier
     if (s != null) {
       theme = ThemeMode.values.asNameMap()[s['theme']] ?? theme;
       textSize = (s['textSize'] as num?)?.toDouble() ?? textSize;
+      Set<String> installed(String key) =>
+          (s[key] as List?)?.whereType<String>().where(has).toSet() ?? {};
+      final readable = {
+        for (final p in packs)
+          if (const {'plain', 'bible'}.contains(p.references)) p.id,
+      };
+      recentTexts = installed('recentTexts').where(readable.contains).take(5).toList();
+      preferredSources = installed('preferredSources');
+      studyTasks = {
+        for (final e in (s['studyTasks'] as Json? ?? const {}).entries)
+          if (has(e.key) && e.value is String) e.key: e.value as String,
+      };
       places = {...?(s['places'] as Json?)?.cast()};
       beside = {...?(s['beside'] as Json?)?.cast()};
       final byName = ReadingView.values.asNameMap();
@@ -1037,6 +1080,9 @@ class Shelf extends ChangeNotifier
       'theme': theme.name,
       'textSize': textSize,
       'places': places,
+      'recentTexts': recentTexts,
+      'preferredSources': preferredSources.toList(),
+      'studyTasks': studyTasks,
       'beside': beside,
       'views': {for (final MapEntry(:key, :value) in views.entries) key: value.name},
       'bySentence': bySentence,
@@ -1683,9 +1729,13 @@ class Shelf extends ChangeNotifier
         if (i.info.id != id) i,
     ];
     _forget(id);
+    recentTexts.remove(id);
+    preferredSources.remove(id);
+    studyTasks.remove(id);
     views.remove(id);
     beside.removeWhere((a, b) => a == id || b == id);
     await _saveIndex();
+    await saveSettings(quiet: true);
     await _storage.delete('$id.folio');
     await _dropPrepared(id);
     library.notify();

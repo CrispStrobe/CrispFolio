@@ -354,9 +354,13 @@ class ReadingAids extends StatefulWidget {
     this.missing = false,
     this.onBeside,
     this.onTranslate,
+    this.chapterNotes,
   });
 
   final Pack pack;
+
+  /// Installed and embedded notes belong with the commentary sources.
+  final Widget? chapterNotes;
 
   /// Only these. Without them, everything.
   final Set<AidKind>? kinds;
@@ -409,16 +413,37 @@ class _ReadingAidsState extends State<ReadingAids> {
             isOffered(a, widget.pack))
           a,
     ];
+    List<Aid> choices(AidKind kind) {
+      final rows = aids.where((a) => a.kind == kind).toList();
+      if (kind != AidKind.translation && kind != AidKind.commentary) return rows;
+      // Preserve catalogue relevance among sources of equal priority.
+      int priority(Aid a) => shelf.preferredSources.contains(a.id)
+          ? 0
+          : shelf.has(a.id)
+          ? 1
+          : 2;
+      return [for (var i = 0; i < 3; i++) ...rows.where((a) => priority(a) == i)];
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (final kind in AidKind.values)
-          if ([
-                for (final a in aids)
-                  if (a.kind == kind) a,
-              ]
-              case final some when some.isNotEmpty) ...[
+        for (final kind in <AidKind>{
+          if (info.references == 'bible' || isQuran(widget.pack)) ...[
+            AidKind.translation,
+            AidKind.crossReferences,
+            AidKind.commentary,
+            AidKind.dictionary,
+            AidKind.edition,
+            AidKind.analysis,
+          ],
+          ...AidKind.values,
+        })
+          if (choices(kind) case final some
+              when some.isNotEmpty ||
+                  (kind == AidKind.commentary && widget.chapterNotes != null)) ...[
             SectionTitle(trMessage(kind.title)),
+            if (kind == AidKind.commentary) ?widget.chapterNotes,
             if (kind == AidKind.analysis && some.length > 1)
               _analysis(shelf, some)
             else

@@ -330,6 +330,65 @@ void main() {
     });
   }
 
+  testWidgets('library groups scriptures before downloaded texts', (tester) async {
+    await show(
+      tester,
+      await shelfWith([
+        greek(),
+        importPlain('מדרש', info('midrash.bereshit-rabbah', 'he', 'plain')),
+      ]),
+      desktop,
+    );
+    final browse = find.text('Religious scriptures and sources');
+    expect(
+      tester.getTopLeft(browse).dy,
+      lessThan(tester.getTopLeft(find.text('Downloaded and recent')).dy),
+    );
+    await tester.tap(browse);
+    await tester.pumpAndSettle();
+    for (final label in ['Bible', "Qur'an", 'Hadith', 'Midrash']) {
+      expect(find.text(label), findsOneWidget);
+    }
+    await tester.tap(find.text('Bible'));
+    await tester.pumpAndSettle();
+    expect(find.byType(OfferTile), findsWidgets);
+    await tester.tap(find.text('Downloaded only'));
+    await tester.pumpAndSettle();
+    expect(find.byType(OfferTile), findsNothing);
+    expect(find.text('Title of gnt'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).last, 'Bible Greek');
+    await tester.pumpAndSettle();
+    expect(find.text('Title of gnt'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).last, 'Midrash');
+    await tester.pumpAndSettle();
+    expect(find.text('Title of midrash.bereshit-rabbah'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).last, 'No such source');
+    await tester.pumpAndSettle();
+    expect(find.text('No matching sources.'), findsOneWidget);
+  });
+
+  testWidgets('chapter notes are available before selecting a verse', (tester) async {
+    final builder = PackBuilder(info('vulgata', 'la', 'bible'))
+      ..passage('GEN.1.1')
+      ..token('principio')
+      ..passage('GEN.1.2')
+      ..token('terra');
+    builder.annotations.add(Annotation('note', 1, 2, {'text': 'Glossa on the second verse'}));
+    await show(tester, await shelfWith([ImportResult(builder)]), desktop);
+    await tester.tap(find.text('Title of vulgata'));
+    await tester.pumpAndSettle();
+    final chapter = find.textContaining('Chapter notes ·');
+    await tester.ensureVisible(chapter);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(find.text('Commentaries and apparatus')).dy,
+      lessThan(tester.getTopLeft(chapter).dy),
+    );
+    await tester.tap(chapter);
+    await tester.pumpAndSettle();
+    expect(find.text('Glossa on the second verse'), findsOneWidget);
+  });
+
   testWidgets('the notes of the Vulgate say whose they are', (tester) async {
     final text = importPlain(
       'In principio creavit',
@@ -350,6 +409,9 @@ void main() {
     await tester.tap(find.bySemanticsLabel(RegExp('^Details of 1')));
     await tester.pumpAndSettle();
     expect(find.textContaining('Glossa ordinaria, ed. J.-P. Migne (1880)'), findsOneWidget);
+    expect(find.text('Show the whole note'), findsNothing);
+    await tester.tap(find.text('Included with this edition'));
+    await tester.pumpAndSettle();
     expect(find.text('Show the whole note'), findsOneWidget);
     final credit = find.byTooltip('Credit and licence').first;
     await tester.ensureVisible(credit);

@@ -182,6 +182,45 @@ flutter test -j 1 test/dictionary_columns_test.dart test/parallel_words_test.dar
 
 These simulated layouts do not measure physical device performance.
 
+## Quran root estimates
+
+On 26 December 2026 the offline estimator recovered 28,040 of 49,968
+annotated word–root pairs (56.1%). An estimate can help locate candidates.
+It is unreliable as evidence for the derivation of an individual word.
+
+| Subset | Words | Supplied pairs | Matched | Missed | Conflicting guesses | Guesses without a root annotation |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full text | 77,429 | 49,968 | 28,040 | 21,928 | 21,100 | 13,466 |
+| Root with wāw or yāʾ | 18,211 | 18,212 | 7,799 | 10,413 | 10,246 | 0 |
+| Attached prefix other than the article | 19,311 | 10,586 | 3,771 | 6,815 | 6,808 | 7,948 |
+| Opening at 1:1 | 4 | 4 | 4 | 0 | 0 | 0 |
+| Normalized spelling قل | 298 | 298 | 297 | 1 | 1 | 0 |
+
+The [evaluation](../packages/folio_tools/tool/evaluate_quran_roots.dart)
+reassembles each written word from its segments. It passes only that spelling
+to the same estimator used for **Possible root matches**. It compares a
+single normalized prediction with the set of normalized roots supplied for
+that word. A wrong root both misses a supplied pair and contributes a
+conflict. A missing prediction contributes only misses. An unannotated
+word gives no basis to count a guess as right or wrong. Subsets overlap.
+
+A separate check matched the normalized four-word opening of 1:1 at the
+start of 113 suras in the simple Arabic edition. The estimates matched all
+452 repeated pairs. These are repetitions of one formula and are excluded
+from the table totals.
+
+To repeat the check, supply the original [morphology 0.4 file](https://corpus.quran.com/download/)
+by Kais Dukes with the Tanzil text and the
+[simple Arabic edition](https://quran-json.risanb.com/text/simple/quran.json).
+The morphology file used here had SHA-256
+`a1d12923815341face765083805d2148ed2d9f5cc3f7d6665219d887675d8c46`.
+Run from the repository root with resolved packages. The command writes
+aggregate counts to standard output and keeps the inputs local.
+
+```sh
+nice -n 10 dart packages/folio_tools/tool/evaluate_quran_roots.dart /path/to/morph.txt /path/to/simple.json
+```
+
 ## Reproduce
 
 From the repository root with resolved Dart packages, Python 3 and curl,

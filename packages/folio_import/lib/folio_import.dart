@@ -56,6 +56,7 @@ export 'src/sword.dart';
 export 'src/tatoeba.dart';
 export 'src/tei.dart';
 export 'src/tokenise.dart' show addPassage, FixedToken;
+export 'src/quran_morphology.dart';
 export 'src/translations.dart';
 export 'src/treebanks.dart';
 export 'src/tustep.dart';
