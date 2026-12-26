@@ -33,6 +33,11 @@ Map<String, Object?> capture({String number = '100', String line = 'Die ſchöne
 };
 
 void main() {
+  test('a signature captured as both marker and sole line is printed once', () {
+    const block = HistoricalOcrBlock(type: 'other', lines: ['13*'], marker: '13*');
+    expect(block.fullLines, ['13*']);
+  });
+
   test('map images to physical leaves and printed pages independently', () {
     final scan = historicalOcrScans(['drey_p100.jpg'], firstLeaf: 109).single;
     expect(scan.printedPage, '100');

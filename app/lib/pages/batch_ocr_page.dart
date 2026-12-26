@@ -250,9 +250,8 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
             Text(tr('Choose an OpenAI-compatible service in Settings for two-pass OCR.')),
             TextButton(
               onPressed: () async {
-                await Navigator.of(
-                  context,
-                ).push(MaterialPageRoute<void>(builder: (_) => const SettingsPage()));
+                await Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => const SettingsPage()));
                 if (mounted) setState(() {});
               },
               child: Text(tr('Settings')),

@@ -2,6 +2,10 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  'Expected a historical OCR page record, schema version 1':
+      'Une page OCR historique au format de schéma version 1 est attendue.',
+  'Missing OCR record id or image name': 'Identifiant OCR ou nom d’image manquant.',
+  'Expected an object in {0}': 'Un objet est attendu dans {0}.',
   'Commentaries and apparatus': 'Commentaires et apparat critique',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'Mettez à jour marks-older-hebrew-rules pour utiliser les leçons de la Mishna d’après Kaufmann.',
   'Install marks-older-hebrew-rules for Kaufmann readings.':

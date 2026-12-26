@@ -32,7 +32,8 @@ class HistoricalOcrBlock {
   /// Lines including the footnote marker, for display and line-level consumers.
   List<String> get fullLines {
     final mark = marker;
-    if (mark == null || mark.isEmpty || lines.isEmpty || lines.first.startsWith('$mark ')) {
+    if (mark == null || mark.isEmpty || lines.isEmpty) return lines;
+    if (lines.first == mark || lines.first.startsWith('$mark ')) {
       return lines;
     }
     return ['$mark ${lines.first}', ...lines.skip(1)];
@@ -73,10 +74,9 @@ class HistoricalOcrPage {
     if (printedPage != null) parts.add(printedPage!);
     if (runningHeader != null) parts.add(runningHeader!);
     for (final block in blocks) {
-      final text = _readingLines(block.lines);
+      final text = _readingLines(block.fullLines);
       if (text.isEmpty) continue;
-      final mark = block.marker;
-      parts.add(mark == null || mark.isEmpty ? text : '$mark $text');
+      parts.add(text);
     }
     return parts.join('\n\n');
   }

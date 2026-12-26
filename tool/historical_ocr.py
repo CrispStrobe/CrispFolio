@@ -619,10 +619,8 @@ def normalise_reading_lines(lines: list[str]) -> str:
 def reading_blocks(page: dict[str, Any]) -> list[dict[str, Any]]:
     result: list[dict[str, Any]] = []
     for block in page["page"].get("blocks", []):
-        text = normalise_reading_lines(block.get("lines", []))
+        text = normalise_reading_lines(block_full_lines(block))
         marker = block.get("marker")
-        if marker and text:
-            text = f"{marker} {text}"
         item: dict[str, Any] = {"type": block.get("type", "paragraph"), "text": text}
         if marker:
             item["marker"] = str(marker)

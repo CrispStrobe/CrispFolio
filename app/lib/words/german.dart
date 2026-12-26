@@ -4,8 +4,7 @@ const german = {
   'Enter a title, a language code and a positive first page number.':
       'Bitte Titel, Sprachcode und eine positive erste Seitenzahl eingeben.',
   'Send scans for OCR?': 'Scans zur Texterkennung senden?',
-  'Send {0} scans, title, language and page references to {1}? The service will process each image with {2} and review it with {3}. A repair pass may follow. Charges may apply.':
-      '{0} Scans, Titel, Sprache und Seitenangaben an {1} senden? Der Dienst verarbeitet jedes Bild mit {2} und prüft es mit {3}. Ein Korrekturdurchgang kann folgen. Es können Kosten entstehen.',
+  'Send {0} scans, title, language and page references to {1}? The service will process each image with {2} and review it with {3}. A repair pass may follow. Charges may apply.': '{0} Scans, Titel, Sprache und Seitenangaben an {1} senden? Der Dienst verarbeitet jedes Bild mit {2} und prüft es mit {3}. Ein Korrekturdurchgang kann folgen. Es können Kosten entstehen.',
   'Send scans': 'Scans senden',
   'Scan {0} of {1} · pass {2}': 'Scan {0} von {1} · Durchgang {2}',
   'Choose an OpenAI-compatible service in Settings for two-pass OCR.':
@@ -23,8 +22,7 @@ const german = {
   'Stopping…': 'Wird angehalten…',
   'Continue with remaining scans': 'Mit den übrigen Scans fortfahren',
   '{0} of {1} scans transcribed': '{0} von {1} Scans transkribiert',
-  'Stop prevents further passes. A request already sent may finish.':
-      'Anhalten verhindert weitere Durchgänge. Bereits gesendete Anfragen können noch abgeschlossen werden.',
+  'Stop prevents further passes. A request already sent may finish.': 'Anhalten verhindert weitere Durchgänge. Bereits gesendete Anfragen können noch abgeschlossen werden.',
   'Save the completed pages before leaving.': 'Vor dem Verlassen die fertigen Seiten speichern.',
   'Variant reading': 'Lesart',
   'Spelling variant': 'Schreibvariante',
@@ -106,8 +104,7 @@ const german = {
   'No texts installed yet.': 'Noch keine Texte installiert.',
   'Library': 'Bibliothek',
   'Help': 'Hilfe',
-  'Download a text below or open a local TEI, TUSTEP or plain-text file. All texts stay on this device for offline reading.':
-      'Laden Sie unten einen Text herunter oder öffnen Sie eine lokale TEI-, TUSTEP- oder Textdatei. Alle Texte bleiben offline auf diesem Gerät.',
+  'Download a text below or open a local TEI, TUSTEP or plain-text file. All texts stay on this device for offline reading.': 'Laden Sie unten einen Text herunter oder öffnen Sie eine lokale TEI-, TUSTEP- oder Textdatei. Alle Texte bleiben offline auf diesem Gerät.',
   'Technical metadata': 'Technische Metadaten',
   'Identifier': 'Kennung',
   'Reference scheme': 'Referenzsystem',
@@ -181,8 +178,7 @@ const german = {
   'It was made from your own file. To get it back you need that file.':
       'Der Text stammt aus einer eigenen Datei. Um ihn zurückzuholen, brauchen Sie diese Datei.',
   'Find a work in the collections': 'Ein Werk in den Sammlungen finden',
-  'Perseus, GLAUx, church fathers, papyri, inscriptions and more: thousands of works, each to be downloaded alone':
-      'Perseus, GLAUx, Kirchenväter, Papyri, Inschriften und mehr: Tausende Werke, jedes einzeln herunterzuladen',
+  'Perseus, GLAUx, church fathers, papyri, inscriptions and more: thousands of works, each to be downloaded alone': 'Perseus, GLAUx, Kirchenväter, Papyri, Inschriften und mehr: Tausende Werke, jedes einzeln herunterzuladen',
   'Author, title or edition': 'Autor, Titel oder Ausgabe',
   '{0}. {1} works': '{0}. {1} Werke',
   '1 work': '1 Werk',
@@ -294,10 +290,8 @@ const german = {
   'There are no files in it': 'Darin sind keine Dateien',
   '{0} is there already': '{0} ist schon da',
   'Some are there': 'Einige sind schon da',
-  'A file of the same name has been opened before. Replacing also removes what has been added to the text since, such as dictionary forms.':
-      'Eine Datei mit diesem Namen wurde schon geöffnet. Beim Ersetzen geht auch verloren, was seither zum Text dazukam, etwa Grundformen.',
-  '{0} files of the same name have been opened before. Replacing also removes what has been added to the texts since, such as dictionary forms.':
-      '{0} Dateien mit diesen Namen wurden schon geöffnet. Beim Ersetzen geht auch verloren, was seither zu den Texten dazukam, etwa Grundformen.',
+  'A file of the same name has been opened before. Replacing also removes what has been added to the text since, such as dictionary forms.': 'Eine Datei mit diesem Namen wurde schon geöffnet. Beim Ersetzen geht auch verloren, was seither zum Text dazukam, etwa Grundformen.',
+  '{0} files of the same name have been opened before. Replacing also removes what has been added to the texts since, such as dictionary forms.': '{0} Dateien mit diesen Namen wurden schon geöffnet. Beim Ersetzen geht auch verloren, was seither zu den Texten dazukam, etwa Grundformen.',
   'Replace': 'Ersetzen',
   'Keep both': 'Beide behalten',
   '1 text imported': '1 Text übernommen',
@@ -305,8 +299,7 @@ const german = {
   '{0} failed': '{0} gescheitert',
   '{0}, left as it is in the file:': '{0}, so belassen wie in der Datei:',
   '{0} ({1} times)': '{0} ({1}-mal)',
-  'Word, EPUB, web pages, Markdown and plain text; TUSTEP, TEI XML and OpenITI mARkdown; tables (CSV, JSON lines) and translation memories (TMX) with a text and its translations. One file, several, or a ZIP. They stay on this device.':
-      'Word, EPUB, Webseiten, Markdown und einfacher Text; TUSTEP, TEI-XML und OpenITI mARkdown; Tabellen (CSV, JSON Lines) und Übersetzungsspeicher (TMX) mit einem Text und seinen Übersetzungen. Eine Datei, mehrere oder ein ZIP. Sie bleiben auf diesem Gerät.',
+  'Word, EPUB, web pages, Markdown and plain text; TUSTEP, TEI XML and OpenITI mARkdown; tables (CSV, JSON lines) and translation memories (TMX) with a text and its translations. One file, several, or a ZIP. They stay on this device.': 'Word, EPUB, Webseiten, Markdown und einfacher Text; TUSTEP, TEI-XML und OpenITI mARkdown; Tabellen (CSV, JSON Lines) und Übersetzungsspeicher (TMX) mit einem Text und seinen Übersetzungen. Eine Datei, mehrere oder ein ZIP. Sie bleiben auf diesem Gerät.',
   'Choose files': 'Dateien wählen',
   '{0} files': '{0} Dateien',
   'Format': 'Format',
@@ -323,15 +316,13 @@ const german = {
   'Character table': 'Zeichentabelle',
   'More TUSTEP codes': 'Weitere TUSTEP-Codes',
   'Footnotes from TUSTEP': 'Fußnoten aus TUSTEP',
-  'The table with titles has the column "file", and any of title, author, edition, language, licence and attribution.':
-      'Die Tabelle mit Titeln hat die Spalte „file“ und beliebige aus title, author, edition, language, licence und attribution.',
+  'The table with titles has the column "file", and any of title, author, edition, language, licence and attribution.': 'Die Tabelle mit Titeln hat die Spalte „file“ und beliebige aus title, author, edition, language, licence und attribution.',
   '{0} of {1} files': '{0} von {1} Dateien',
   'Add to my texts': 'Zu meinen Texten hinzufügen',
   'Save as a file': 'Als Datei speichern',
   'Beside it': 'Daneben',
   '{0} (machine translation)': '{0} (maschinelle Übersetzung)',
-  'Editions and licences are written at the end. {0}: {1}. Look at what it allows before you pass the file on.':
-      'Ausgaben und Lizenzen stehen am Ende. {0}: {1}. Sehen Sie nach, was die Lizenz erlaubt, bevor Sie die Datei weitergeben.',
+  'Editions and licences are written at the end. {0}: {1}. Look at what it allows before you pass the file on.': 'Ausgaben und Lizenzen stehen am Ende. {0}: {1}. Sehen Sie nach, was die Lizenz erlaubt, bevor Sie die Datei weitergeben.',
 
   // Dictionaries
   'On this device': 'Auf diesem Gerät',
@@ -343,12 +334,10 @@ const german = {
   'Headword or Strong number, with or without accents: λογος, G3056':
       'Stichwort oder Strong-Nummer, mit oder ohne Akzente: λογος, G3056',
   'Look up': 'Nachschlagen',
-  'No dictionary installed yet. You can download Greek, Hebrew and Bible dictionaries under Texts.':
-      'Noch kein Wörterbuch installiert. Griechische und hebräische Wörterbücher und solche zur Bibel lassen sich unter „Texte“ herunterladen.',
+  'No dictionary installed yet. You can download Greek, Hebrew and Bible dictionaries under Texts.': 'Noch kein Wörterbuch installiert. Griechische und hebräische Wörterbücher und solche zur Bibel lassen sich unter „Texte“ herunterladen.',
   'Nothing found. Try the basic form of the word.':
       'Nichts gefunden. Versuchen Sie es mit der Grundform des Wortes.',
-  'Wörterbuchnetz, Trier Center for Digital Humanities. The word you look up is sent there. Articles open in the browser.':
-      'Wörterbuchnetz, Trier Center for Digital Humanities. Das gesuchte Wort wird dorthin gesendet. Die Artikel öffnen sich im Browser.',
+  'Wörterbuchnetz, Trier Center for Digital Humanities. The word you look up is sent there. Articles open in the browser.': 'Wörterbuchnetz, Trier Center for Digital Humanities. Das gesuchte Wort wird dorthin gesendet. Die Artikel öffnen sich im Browser.',
   'Opens in the browser': 'Öffnet sich im Browser',
   'Show less': 'Weniger zeigen',
   'Show the whole article': 'Den ganzen Artikel zeigen',
@@ -358,8 +347,7 @@ const german = {
   '1 place': '1 Stelle',
   '{0} places': '{0} Stellen',
   '{0} with a note': '{0} mit Notiz',
-  'Nothing marked yet. Select the number of a verse or section, then the bookmark.':
-      'Noch nichts gemerkt. Wählen Sie die Nummer eines Verses oder Abschnitts und dann das Lesezeichen.',
+  'Nothing marked yet. Select the number of a verse or section, then the bookmark.': 'Noch nichts gemerkt. Wählen Sie die Nummer eines Verses oder Abschnitts und dann das Lesezeichen.',
   'This text is not on this device any more. The notes stay.':
       'Dieser Text ist nicht mehr auf diesem Gerät. Die Notizen bleiben.',
   'Write a note': 'Notiz schreiben',
@@ -382,8 +370,7 @@ const german = {
   // Search
   'Search by meaning': 'Suche nach dem Sinn',
   'A thought, as a sentence in any language': 'Ein Gedanke, als Satz in beliebiger Sprache',
-  'A model on this device compares what sentences mean, across languages. It finds good hints, but it also misses things and errs. Whole sentences work better than single words.':
-      'Ein Modell auf diesem Gerät vergleicht, was Sätze bedeuten, auch über Sprachen hinweg. Es gibt gute Hinweise, übersieht aber auch manches und irrt sich. Ganze Sätze eignen sich besser als einzelne Wörter.',
+  'A model on this device compares what sentences mean, across languages. It finds good hints, but it also misses things and errs. Whole sentences work better than single words.': 'Ein Modell auf diesem Gerät vergleicht, was Sätze bedeuten, auch über Sprachen hinweg. Es gibt gute Hinweise, übersieht aber auch manches und irrt sich. Ganze Sätze eignen sich besser als einzelne Wörter.',
   'Compare with': 'Vergleichen mit',
   'The model for all languages': 'Das Modell für alle Sprachen',
   'Texts to search': 'Zu durchsuchende Texte',
@@ -407,8 +394,7 @@ const german = {
   'Nothing in {0}': 'Nichts in {0}',
   'Not searched, because the words are not analysed there: {0}':
       'Nicht durchsucht, weil die Wörter dort nicht bestimmt sind: {0}',
-  'Accents, vowel points and capitals do not matter. "Two words" in quotation marks stand together, * stands for any letters, and ~ after a word finds other spellings: iustitia~ also finds iusticia.':
-      'Akzente, Vokalzeichen und Großschreibung spielen keine Rolle. "Zwei Wörter" in Anführungszeichen stehen beisammen, * steht für beliebige Buchstaben, und ~ nach einem Wort findet andere Schreibweisen: iustitia~ findet auch iusticia.',
+  'Accents, vowel points and capitals do not matter. "Two words" in quotation marks stand together, * stands for any letters, and ~ after a word finds other spellings: iustitia~ also finds iusticia.': 'Akzente, Vokalzeichen und Großschreibung spielen keine Rolle. "Zwei Wörter" in Anführungszeichen stehen beisammen, * steht für beliebige Buchstaben, und ~ nach einem Wort findet andere Schreibweisen: iustitia~ findet auch iusticia.',
   'Describe a thought, and find it in texts of any language.':
       'Einen Gedanken beschreiben und ihn in Texten jeder Sprache finden.',
   'All {0} passages': 'Alle {0} Stellen',
@@ -479,12 +465,10 @@ const german = {
   // Quotations
   'Paste a quotation to see where it comes from and whether it is accurate.':
       'Fügen Sie ein Zitat ein, um zu sehen, woher es stammt und ob es stimmt.',
-  'No texts installed yet. Download the text you quote from under Texts.':
-      'Noch keine Texte installiert. Laden Sie unter „Texte“ den Text herunter, aus dem Sie zitieren.',
+  'No texts installed yet. Download the text you quote from under Texts.': 'Noch keine Texte installiert. Laden Sie unter „Texte“ den Text herunter, aus dem Sie zitieren.',
   'Quotation': 'Zitat',
   'Check the quotation': 'Zitat prüfen',
-  'Not found in your texts. Either it is not there, or more than half of its words differ.':
-      'In Ihren Texten nicht gefunden. Entweder steht es dort nicht, oder mehr als die Hälfte der Wörter weicht ab.',
+  'Not found in your texts. Either it is not there, or more than half of its words differ.': 'In Ihren Texten nicht gefunden. Entweder steht es dort nicht, oder mehr als die Hälfte der Wörter weicht ab.',
   'Word for word': 'Wortgetreu',
   'The same words, spelled differently': 'Dieselben Wörter, anders geschrieben',
   'Some words differ': 'Einige Wörter weichen ab',
@@ -501,8 +485,7 @@ const german = {
   // Reading
   '{0} contains none of these passages': '{0} enthält keine dieser Stellen',
   '{0} is divided differently': '{0} ist anders eingeteilt',
-  'Its passages do not correspond to those of {0}. If one is a translation of the other, the app can match the sentences and link the words. This takes some minutes for a long text.':
-      'Die Abschnitte entsprechen nicht denen von {0}. Ist einer der Texte eine Übersetzung des anderen, kann die App die Sätze einander zuordnen und die Wörter verknüpfen. Bei einem langen Text dauert das einige Minuten.',
+  'Its passages do not correspond to those of {0}. If one is a translation of the other, the app can match the sentences and link the words. This takes some minutes for a long text.': 'Die Abschnitte entsprechen nicht denen von {0}. Ist einer der Texte eine Übersetzung des anderen, kann die App die Sätze einander zuordnen und die Wörter verknüpfen. Bei einem langen Text dauert das einige Minuten.',
   'Compare the meaning too': 'Auch die Bedeutung vergleichen',
   'This finds more where one of the texts has gaps, but takes longer.':
       'Das findet mehr, wo einer der Texte Lücken hat, dauert aber länger.',
@@ -542,8 +525,7 @@ const german = {
   'Search in {0}': 'Suchen in {0}',
   'Select a word or reference': 'Wort oder Stelle wählen',
   'Reading pane': 'Leseansicht',
-  'Select a word for morphology, glosses and lexicons. Select a reference for notes, variants, citations and parallel editions.':
-      'Wählen Sie ein Wort für Morphologie, Glossen und Wörterbücher oder eine Stellenangabe für Anmerkungen, Varianten, Zitate und Parallelausgaben.',
+  'Select a word for morphology, glosses and lexicons. Select a reference for notes, variants, citations and parallel editions.': 'Wählen Sie ein Wort für Morphologie, Glossen und Wörterbücher oder eine Stellenangabe für Anmerkungen, Varianten, Zitate und Parallelausgaben.',
   'Transliteration': 'Umschrift',
   'Below each word of the original': 'Unter jedem Wort des Originals',
   'Glosses': 'Glossen',
@@ -684,8 +666,7 @@ const german = {
   'Scholastic': 'Scholastik',
   'All': 'Alle',
   'Show in this text': 'In diesem Text zeigen',
-  'No citations found between this text and the other texts in your library.':
-      'Zwischen diesem Text und den anderen Texten in Ihrer Bibliothek wurden keine Verweise gefunden.',
+  'No citations found between this text and the other texts in your library.': 'Zwischen diesem Text und den anderen Texten in Ihrer Bibliothek wurden keine Verweise gefunden.',
   'Edition text': 'Editionstext',
   'Columns and leaves': 'Spalten und Blätter',
   'Diplomatic text: {0}': 'Diplomatischer Text: {0}',
@@ -746,10 +727,8 @@ const german = {
   'One passage could not be translated: {1}': 'Eine Stelle ließ sich nicht übersetzen: {1}',
   '{0} passages could not be translated: {1}': '{0} Stellen ließen sich nicht übersetzen: {1}',
   'The work ended early.': 'Die Arbeit wurde vorzeitig beendet.',
-  'No model that runs here is good enough for this text. In a browser only Arabic can be translated; the app also knows Latin, and Greek and Hebrew in the Bible. The command line offers a larger model for other texts. You can also set up a service with your own key in the settings.':
-      'Kein Modell, das hier läuft, ist gut genug für diesen Text. Im Browser lässt sich nur Arabisch übersetzen; die App kann auch Latein sowie das Griechische und Hebräische der Bibel. Die Kommandozeile bietet ein größeres Modell für andere Texte. In den Einstellungen können Sie auch einen Dienst mit eigenem Schlüssel einrichten.',
-  'A machine translation can be wrong in any place and still sound right. Use it to find your way in the original, not to quote.':
-      'Eine maschinelle Übersetzung kann an jeder Stelle falsch sein und trotzdem richtig klingen. Sie hilft, sich im Original zurechtzufinden, taugt aber nicht zum Zitieren.',
+  'No model that runs here is good enough for this text. In a browser only Arabic can be translated; the app also knows Latin, and Greek and Hebrew in the Bible. The command line offers a larger model for other texts. You can also set up a service with your own key in the settings.': 'Kein Modell, das hier läuft, ist gut genug für diesen Text. Im Browser lässt sich nur Arabisch übersetzen; die App kann auch Latein sowie das Griechische und Hebräische der Bibel. Die Kommandozeile bietet ein größeres Modell für andere Texte. In den Einstellungen können Sie auch einen Dienst mit eigenem Schlüssel einrichten.',
+  'A machine translation can be wrong in any place and still sound right. Use it to find your way in the original, not to quote.': 'Eine maschinelle Übersetzung kann an jeder Stelle falsch sein und trotzdem richtig klingen. Sie hilft, sich im Original zurechtzufinden, taugt aber nicht zum Zitieren.',
   'Into': 'Zielsprache',
   '{0} of {1} passages are translated.': '{0} von {1} Stellen sind übersetzt.',
   '{0} of {1} passages are translated, {2} of them may be wrong.':
@@ -788,8 +767,7 @@ const german = {
   'Show the translation': 'Übersetzung zeigen',
   'Machine translation, not checked. {0}': 'Maschinelle Übersetzung, nicht geprüft. {0}',
   'Hide the translation': 'Übersetzung ausblenden',
-  'A model works on this device. You can also use a translation service on the internet; it then receives the passages you translate.':
-      'Ein Modell arbeitet auf diesem Gerät. Sie können auch einen Übersetzungsdienst im Internet nutzen; er erhält dann die Stellen, die Sie übersetzen.',
+  'A model works on this device. You can also use a translation service on the internet; it then receives the passages you translate.': 'Ein Modell arbeitet auf diesem Gerät. Sie können auch einen Übersetzungsdienst im Internet nutzen; er erhält dann die Stellen, die Sie übersetzen.',
   'Set up a service': 'Dienst einrichten',
 
   // Settings
@@ -815,8 +793,7 @@ const german = {
   'Another language model': 'Ein anderes Sprachmodell',
   'Any server with an interface like that of OpenAI, also your own':
       'Jeder Server mit einer Schnittstelle wie der von OpenAI, auch ein eigener',
-  'Models on your own computer. Ollama must be told to answer this page: start it with OLLAMA_ORIGINS={0}':
-      'Modelle auf Ihrem eigenen Rechner. Ollama muss dieser Seite antworten dürfen: Starten Sie es mit OLLAMA_ORIGINS={0}',
+  'Models on your own computer. Ollama must be told to answer this page: start it with OLLAMA_ORIGINS={0}': 'Modelle auf Ihrem eigenen Rechner. Ollama muss dieser Seite antworten dürfen: Starten Sie es mit OLLAMA_ORIGINS={0}',
   'Models on your own computer': 'Modelle auf Ihrem eigenen Rechner',
   'With your own key': 'Mit eigenem Schlüssel',
   'Address': 'Adresse',
@@ -832,19 +809,16 @@ const german = {
   'Show the models': 'Modelle zeigen',
   'The passages you translate with it go to {0}.':
       'Die Stellen, die Sie damit übersetzen, gehen an {0}.',
-  'The passages you translate with it are sent to {0}. Everything else stays on this device.':
-      'Die Stellen, die Sie damit übersetzen, werden an {0} gesendet. Alles andere bleibt auf diesem Gerät.',
+  'The passages you translate with it are sent to {0}. Everything else stays on this device.': 'Die Stellen, die Sie damit übersetzen, werden an {0} gesendet. Alles andere bleibt auf diesem Gerät.',
 
   // About
   'About CrispFolio': 'Über CrispFolio',
   'Read, search and compare classical texts': 'Klassische Texte lesen, durchsuchen und vergleichen',
   'Impressum on the web': 'Impressum im Web',
   'Privacy': 'Datenschutz',
-  'CrispFolio has no accounts, no advertising and no tracking. Your texts, settings and searches stay on this device, and so does all work of the models.\n\nThe app uses the internet only for what you ask for. Downloads come from the publishers of the texts and models, such as GitHub, Hugging Face and tanzil.net. A word looked up in Wörterbuchnetz goes to the University of Trier. If you choose a translation service in the settings, the passages you translate with it go to that service. As with every request, these servers see your IP address.':
-      'CrispFolio hat keine Konten, keine Werbung und kein Tracking. Ihre Texte, Einstellungen und Suchen bleiben auf diesem Gerät, ebenso alle Arbeit der Modelle.\n\nDie App nutzt das Internet nur für das, was Sie anfordern. Downloads kommen von denen, die die Texte und Modelle veröffentlichen, etwa GitHub, Hugging Face und tanzil.net. Ein im Wörterbuchnetz nachgeschlagenes Wort geht an die Universität Trier. Wenn Sie in den Einstellungen einen Übersetzungsdienst wählen, gehen die Stellen, die Sie damit übersetzen, an diesen Dienst. Wie bei jeder Anfrage sehen diese Server Ihre IP-Adresse.',
+  'CrispFolio has no accounts, no advertising and no tracking. Your texts, settings and searches stay on this device, and so does all work of the models.\n\nThe app uses the internet only for what you ask for. Downloads come from the publishers of the texts and models, such as GitHub, Hugging Face and tanzil.net. A word looked up in Wörterbuchnetz goes to the University of Trier. If you choose a translation service in the settings, the passages you translate with it go to that service. As with every request, these servers see your IP address.': 'CrispFolio hat keine Konten, keine Werbung und kein Tracking. Ihre Texte, Einstellungen und Suchen bleiben auf diesem Gerät, ebenso alle Arbeit der Modelle.\n\nDie App nutzt das Internet nur für das, was Sie anfordern. Downloads kommen von denen, die die Texte und Modelle veröffentlichen, etwa GitHub, Hugging Face und tanzil.net. Ein im Wörterbuchnetz nachgeschlagenes Wort geht an die Universität Trier. Wenn Sie in den Einstellungen einen Übersetzungsdienst wählen, gehen die Stellen, die Sie damit übersetzen, an diesen Dienst. Wie bei jeder Anfrage sehen diese Server Ihre IP-Adresse.',
   'Privacy policy': 'Datenschutzerklärung',
-  'CrispFolio is free software under the MIT licence. You may use, change and pass it on. It comes "as is", without warranty of any kind.\n\nTexts, dictionaries and models have licences of their own. Each is named under Texts, in the menu beside it.':
-      'CrispFolio ist freie Software unter der MIT-Lizenz. Sie dürfen sie nutzen, verändern und weitergeben. Sie kommt „wie besehen“, ohne jede Gewährleistung.\n\nTexte, Wörterbücher und Modelle haben eigene Lizenzen. Jede ist unter „Texte“ im Menü daneben genannt.',
+  'CrispFolio is free software under the MIT licence. You may use, change and pass it on. It comes "as is", without warranty of any kind.\n\nTexts, dictionaries and models have licences of their own. Each is named under Texts, in the menu beside it.': 'CrispFolio ist freie Software unter der MIT-Lizenz. Sie dürfen sie nutzen, verändern und weitergeben. Sie kommt „wie besehen“, ohne jede Gewährleistung.\n\nTexte, Wörterbücher und Modelle haben eigene Lizenzen. Jede ist unter „Texte“ im Menü daneben genannt.',
   'Source code': 'Quelltext',
   'Software and font licences': 'Lizenzen von Software und Schriften',
   'Nothing on this device opens {0}': 'Nichts auf diesem Gerät öffnet {0}',
@@ -885,8 +859,7 @@ const german = {
   'Backend': 'Übersetzungs-Backend',
   'Expand edition': 'Edition erweitern',
   'Expand': 'Erweitern',
-  'Derives a separate edition layer deterministically while keeping the diplomatic text unchanged.':
-      'Leitet deterministisch eine eigene Editionsschicht ab und lässt den diplomatischen Text unverändert.',
+  'Derives a separate edition layer deterministically while keeping the diplomatic text unchanged.': 'Leitet deterministisch eine eigene Editionsschicht ab und lässt den diplomatischen Text unverändert.',
   'Abbreviations (TSV)': 'Abkürzungen (TSV)',
   'Spelling map (TSV)': 'Schreibweisen-Zuordnung (TSV)',
   '{0} words expanded into edition layer': '{0} Wörter in die Editionsschicht erweitert',
@@ -973,8 +946,7 @@ const german = {
   'Attach page scan': 'Seitenscan anhängen',
   'Canonical catalog path': 'Kanonischer Katalogpfad',
   'Changes against raw OCR': 'Änderungen gegenüber der Roh-OCR',
-  'Configure on-device CrispEmbed OCR, a BYOK Vision API, or an OCR server in Settings first.':
-      'Bitte zuerst On-Device-CrispEmbed-OCR, eine BYOK-Vision-API oder einen OCR-Server in den Einstellungen einrichten.',
+  'Configure on-device CrispEmbed OCR, a BYOK Vision API, or an OCR server in Settings first.': 'Bitte zuerst On-Device-CrispEmbed-OCR, eine BYOK-Vision-API oder einen OCR-Server in den Einstellungen einrichten.',
   'Confirm the licence and rights declaration first.':
       'Bitte zuerst Lizenz- und Rechteerklärung bestätigen.',
   'Contribution & OCR server': 'Beitrags- & OCR-Server',
@@ -984,8 +956,7 @@ const german = {
   'Contributor credit': 'Urheberangabe (Mitwirkende)',
   'Editorial notes': 'Editorische Hinweise',
   'Fix long s & ligatures': 'Langes s & Ligaturen korrigieren',
-  'I confirm this translation or transcription is cleared for the chosen open licence.':
-      'Ich bestätige, dass diese Übersetzung oder Transkription für die gewählte offene Lizenz freigegeben ist.',
+  'I confirm this translation or transcription is cleared for the chosen open licence.': 'Ich bestätige, dass diese Übersetzung oder Transkription für die gewählte offene Lizenz freigegeben ist.',
   'Next doubtful': 'Nächste zweifelhafte',
   'Next passage': 'Nächste Stelle',
   'Next unproofread': 'Nächste ungeprüfte',
@@ -1013,8 +984,7 @@ const german = {
   'Save contribution archive (.zip)': 'Beitragsarchiv speichern (.zip)',
   'Scholarly edition': 'Wissenschaftliche Ausgabe',
   'Server access token (optional)': 'Server-Zugangstoken (optional)',
-  'Set a CrispFolio server URL in Settings first, or save the .zip archive for a GitHub/Hugging Face PR.':
-      'Zuerst eine CrispFolio-Server-URL in den Einstellungen eintragen oder das .zip-Archiv für einen GitHub-/Hugging-Face-PR speichern.',
+  'Set a CrispFolio server URL in Settings first, or save the .zip archive for a GitHub/Hugging Face PR.': 'Zuerst eine CrispFolio-Server-URL in den Einstellungen eintragen oder das .zip-Archiv für einen GitHub-/Hugging-Face-PR speichern.',
   'Source edition or witness': 'Quellenausgabe oder Textzeuge',
   'Transcription ({0})': 'Transkription ({0})',
   'Upload': 'Hochladen',
@@ -1036,8 +1006,7 @@ const german = {
   'Find & replace': 'Suchen & Ersetzen',
   'Include already proofread passages': 'Bereits geprüfte Stellen einbeziehen',
   'OCR: On device only': 'OCR: Nur auf dem Gerät',
-  'Choose an OCR service from the arrow menu to send this scan, or configure on-device OCR.':
-      'Wählen Sie im Pfeilmenü einen OCR-Dienst, um diesen Scan zu senden, oder richten Sie die lokale OCR ein.',
+  'Choose an OCR service from the arrow menu to send this scan, or configure on-device OCR.': 'Wählen Sie im Pfeilmenü einen OCR-Dienst, um diesen Scan zu senden, oder richten Sie die lokale OCR ein.',
   'OCR: BYOK Vision': 'OCR: BYOK Vision',
   'OCR: CrispEmbed': 'OCR: CrispEmbed',
   'OCR: Qwen + DeepSeek': 'OCR: Qwen + DeepSeek',
@@ -1045,10 +1014,8 @@ const german = {
   'OCR model': 'OCR-Modell',
   'Review model': 'Prüfmodell',
   'Two-pass LLM OCR': 'Zweistufige LLM-OCR',
-  'Uses the configured OpenAI-compatible service address and key. Qwen reads each page; DeepSeek reviews it against the page image.':
-      'Verwendet Adresse und Schlüssel des eingerichteten OpenAI-kompatiblen Dienstes. Qwen liest jede Seite, DeepSeek prüft sie am Seitenbild.',
-  'Choose an OpenAI-compatible service such as OpenRouter above to use two-pass LLM OCR.':
-      'Wählen Sie oben einen OpenAI-kompatiblen Dienst wie OpenRouter, um die zweistufige LLM-OCR zu nutzen.',
+  'Uses the configured OpenAI-compatible service address and key. Qwen reads each page; DeepSeek reviews it against the page image.': 'Verwendet Adresse und Schlüssel des eingerichteten OpenAI-kompatiblen Dienstes. Qwen liest jede Seite, DeepSeek prüft sie am Seitenbild.',
+  'Choose an OpenAI-compatible service such as OpenRouter above to use two-pass LLM OCR.': 'Wählen Sie oben einen OpenAI-kompatiblen Dienst wie OpenRouter, um die zweistufige LLM-OCR zu nutzen.',
   'On-device OCR (CrispEmbed GGUF)': 'On-Device-OCR (CrispEmbed GGUF)',
   'Protected terms (comma-separated)': 'Geschützte Begriffe (kommagetrennt)',
   'Recognizer GGUF (ppocrv6, TrOCR, Qwen3.5 / Medusa)':

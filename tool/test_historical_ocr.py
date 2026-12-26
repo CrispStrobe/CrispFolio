@@ -35,6 +35,10 @@ class HistoricalOcrTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             ho.extract_json_object(raw)
 
+    def test_signature_is_not_duplicated(self):
+        block = {"type": "other", "lines": ["13*"], "marker": "13*"}
+        self.assertEqual("13*", ho.reading_blocks({"page": {"blocks": [block]}})[0]["text"])
+
     def test_fraktur_guard_is_explicit(self):
         page = {"schema_version": 1, "page": {"printed_page": "1", "blocks": [
             {"type": "paragraph", "lines": ["dieses Beispiel " * 50]}]}}

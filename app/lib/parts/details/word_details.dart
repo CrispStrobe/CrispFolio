@@ -780,9 +780,9 @@ class _WordDetailsState extends State<_WordDetails> {
             TextButton.icon(
               icon: const Icon(Icons.menu_book_outlined, size: 20),
               label: Text(tr('Look up verb patterns for {0}', [root])),
-              onPressed: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute<void>(builder: (_) => LookupPage(word: root))),
+              onPressed: () =>
+                  Navigator.of(context)
+                      .push(MaterialPageRoute<void>(builder: (_) => LookupPage(word: root))),
             ),
           ?_camelCandidates(context, token, part['camelCandidates']),
           _Usage(key: ValueKey((_pack, token)), pack: _pack, token: token, byForm: byForm),
