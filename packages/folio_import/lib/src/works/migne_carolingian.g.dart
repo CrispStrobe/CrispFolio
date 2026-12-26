@@ -169,4 +169,83 @@ migne-carolingian.haymo-in-epistulas-pauli	la	1693	Haymo Halberstatensis	Exposit
 migne-carolingian.haymo-historiae-sacrae-epitome	la	141	Haymo Halberstatensis	Historiae sacrae epitome	Migne, Patrologia Latina 118	LIBER,CAPUT,¶;205962
 migne-carolingian.haymo-de-corpore-et-sanguine-domini	la	6	Haymo Halberstatensis	De corpore et sanguine Domini	Migne, Patrologia Latina 118	¶;205961
 migne-carolingian.haymo-homiliae	la	4003	Haymo Halberstatensis	Homiliae	Migne, Patrologia Latina 118	*,HOMILIA,¶,!again Homiliae (Haymo,!again HOMILIA LXIX;205933|205890|205892|205932
+migne-carolingian.smaragdus-diadema-monachorum	la	281	Smaragdus	Diadema monachorum	Migne, Patrologia Latina 102	CAPUT,¶;228190
+migne-carolingian.smaragdus-via-regia	la	111	Smaragdus	Via regia	Migne, Patrologia Latina 102	CAPUT,¶;228191
+migne-carolingian.smaragdus-collectiones	la	1535	Smaragdus	Collectiones in epistolas et evangelia	Migne, Patrologia Latina 102	=,¶,!heads EPISTOLA|EPIST|EVANGELIUM|LECTIO|ACTUUM;228186
+migne-carolingian.atto-in-epistolas-pauli	la	1866	Atto Vercellensis	Expositio epistolarum S. Pauli	Migne, Patrologia Latina 134	*,CAPUT|CAP,¶,+CAPUT XV:Sequitur Notum vobis facio fratres,+CAPUT I:ARGUMENTUM 134 0719B;264005
+migne-carolingian.atto-epistolae	la	164	Atto Vercellensis	Epistolae	Migne, Patrologia Latina 134	EPISTOLA,¶,!from Epistolae (Atto;256247
+migne-carolingian.atto-de-pressuris-ecclesiasticis	la	82	Atto Vercellensis	De pressuris ecclesiasticis	Migne, Patrologia Latina 134	¶;228752
+migne-carolingian.atto-sermones	la	67	Atto Vercellensis	Sermones	Migne, Patrologia Latina 134	SERMO,¶,+SERMO XII:Idem sermo abbreviatus;228754
+migne-carolingian.atto-capitulare	la	64	Atto Vercellensis	Capitulare	Migne, Patrologia Latina 134	CAPUT|CAP;228750
+migne-carolingian.atto-polypticum	la	37	Atto Vercellensis	Polypticum	Migne, Patrologia Latina 134	¶;228755
+migne-carolingian.flodoardus-historia-remensis	la	887	Flodoardus Remensis	Historia ecclesiae Remensis	Migne, Patrologia Latina 135	LIBER,CAPUT|CAP,¶;228768
+migne-carolingian.flodoardus-annales	la	159	Flodoardus Remensis	Annales	Migne, Patrologia Latina 135	=,¶,!heads [DCLXVI]+,!skip Flodoardi>ANNALES.;228963
+migne-carolingian.flodoardus-de-triumphis-italia	la	662	Flodoardus Remensis	De triumphis Christi apud Italiam	Migne, Patrologia Latina 135	=,/;257682
+migne-carolingian.flodoardus-de-triumphis-palaestina	la	136	Flodoardus Remensis	De triumphis Christi sanctorumque Palaestinae	Migne, Patrologia Latina 135	=,/;257683
+migne-carolingian.flodoardus-de-triumphis-antiochia	la	111	Flodoardus Remensis	De triumphis Christi Antiochiae gestis	Migne, Patrologia Latina 135	=,/;257680
+migne-carolingian.angelomus-in-genesin	la	397	Angelomus Luxovensis	Commentarius in Genesin	Migne, Patrologia Latina 115	CAPUT,¶,+CAPUT V:VERS 1 4 Hic est liber generationis Adam;263973
+migne-carolingian.angelomus-in-reges	la	897	Angelomus Luxovensis	Enarrationes in libros Regum	Migne, Patrologia Latina 115	*,CAPUT,¶,+CAPUT V:Philisthiim autem tulerunt arcam Dei et asportaverunt,+CAPUT IX:Tulit autem Samuel lenticulam,+CAPUT V:Et venerunt universae tribus Israel ad David in Hebron,+CAPUT V:Naaman princeps militiae regis Syriae erat vir;210326
+migne-carolingian.angelomus-in-cantica	la	230	Angelomus Luxovensis	Enarrationes in Cantica canticorum	Migne, Patrologia Latina 115	CAPUT,¶,+CAPUT V:Veniat dilectus meus in hortum suum et comedat;210325
+migne-carolingian.amalarius-de-ecclesiasticis-officiis	la	743	Amalarius Metensis	De ecclesiasticis officiis	Migne, Patrologia Latina 105	LIBER,CAPUT,¶;196362
+migne-carolingian.amalarius-de-ordine-antiphonarii	la	207	Amalarius Metensis	Liber de ordine antiphonarii	Migne, Patrologia Latina 105	CAPUT,¶;196361
+migne-carolingian.amalarius-eclogae	la	51	Amalarius Metensis	Eclogae de officio missae	Migne, Patrologia Latina 105	%,¶;196360
+migne-carolingian.amalarius-forma-institutionis-canonicorum	la	452	Amalarius Metensis	Forma institutionis canonicorum	Migne, Patrologia Latina 105	LIBER,CAPUT,¶;196370
+migne-carolingian.walafridus-de-rebus-ecclesiasticis	la	133	Walafridus Strabo	De ecclesiasticarum rerum exordiis et incrementis	Migne, Patrologia Latina 114	CAPUT,¶;210248
+migne-carolingian.walafridus-vita-galli	la	146	Walafridus Strabo	Vita S. Galli	Migne, Patrologia Latina 114	LIBER,CAPUT,¶;256438
+migne-carolingian.walafridus-vita-othmari	la	30	Walafridus Strabo	Vita S. Othmari	Migne, Patrologia Latina 114	CAPUT,¶;256429
+migne-carolingian.walafridus-in-leviticum	la	164	Walafridus Strabo	Epitome commentariorum Rabani in Leviticum	Migne, Patrologia Latina 114	CAPUT,¶,+CAPUT V:Si peccaverit anima et audierit vocem jurantis;210255
+migne-carolingian.walafridus-in-evangelia	la	157	Walafridus Strabo	Expositio in quatuor Evangelia	Migne, Patrologia Latina 114	=,¶,!heads IN EVANGELIUM|INCIPIT CAPITULATIO;264026
+migne-carolingian.walafridus-de-visionibus-wettini	la	52	Walafridus Strabo	De visionibus Wettini	Migne, Patrologia Latina 114	=,/;239076
+migne-carolingian.walafridus-hortulus	la	23	Walafridus Strabo	Hortulus	Migne, Patrologia Latina 114	=,/,!without Canisius;239749
+migne-carolingian.walafridus-homilia-in-matthaeum	la	31	Walafridus Strabo	Homilia in initium Evangelii S. Matthaei	Migne, Patrologia Latina 114	¶;210254
+migne-carolingian.sedulius-scotus-in-epistolas-pauli	la	755	Sedulius Scotus	Collectanea in omnes B. Pauli epistolas	Migne, Patrologia Latina 103	*,CAPUT,¶,+CAPUT V:Justificati igitur ex fide pacem habemus,+CAPUT V:Et vos inflati estis,+CAPUT V:Scimus enim quoniam si terrestris domus nostra,+CAPUT V:State Id est in fide Evangelii,+CAPUT V:Estote autem imitatores Dei,+CAPUT V:Seniorem ne increpaveris,+CAPUT V:Omnis namque pontifex ex hominibus,+CAPUT I:CAPUT UNICUM;228247
+migne-carolingian.sedulius-scotus-de-rectoribus	la	107	Sedulius Scotus	De rectoribus Christianis	Migne, Patrologia Latina 103	=,¶;280722
+migne-carolingian.sedulius-scotus-in-praefationes-hieronymi	la	51	Sedulius Scotus	Explanationes in praefationes S. Hieronymi ad evangelia	Migne, Patrologia Latina 103	¶;228206
+migne-carolingian.ratherius-praeloquia	la	493	Ratherius Veronensis	Praeloquia	Migne, Patrologia Latina 136	LIBER,#,¶;228787
+migne-carolingian.ratherius-sermones	la	164	Ratherius Veronensis	Sermones	Migne, Patrologia Latina 136	SERMO,¶;228810
+migne-carolingian.ratherius-epistolae	la	76	Ratherius Veronensis	Epistolae	Migne, Patrologia Latina 136	EPISTOLA|EPISTOLAE,¶;256319
+migne-carolingian.ratherius-dialogus-confessionalis	la	112	Ratherius Veronensis	Dialogus confessionalis	Migne, Patrologia Latina 136	¶;228791
+migne-carolingian.ratherius-de-contemptu-canonum	la	74	Ratherius Veronensis	De contemptu canonum	Migne, Patrologia Latina 136	¶;228796
+migne-carolingian.ratherius-phrenesis	la	48	Ratherius Veronensis	Phrenesis	Migne, Patrologia Latina 136	¶;228790
+migne-carolingian.ratherius-qualitatis-coniectura	la	45	Ratherius Veronensis	Qualitatis coniectura cuiusdam	Migne, Patrologia Latina 136	¶;228797
+migne-carolingian.ratherius-itinerarium	la	37	Ratherius Veronensis	Itinerarium	Migne, Patrologia Latina 136	¶;258396
+migne-carolingian.regino-de-ecclesiasticis-disciplinis	la	556	Regino Prumiensis	De ecclesiasticis disciplinis	Migne, Patrologia Latina 132	LIBER,%,+LIBER III:383 APPENDIX PRIMA,+LIBER IV:APPENDIX SECUNDA;228642
+migne-carolingian.regino-chronicon	la	321	Regino Prumiensis	Chronicon	Migne, Patrologia Latina 132	=,¶,!heads D[CLXVI]+|INCIPIT;228993
+migne-carolingian.regino-de-harmonica	la	51	Regino Prumiensis	De harmonica institutione	Migne, Patrologia Latina 132	#,¶,!skip SYNOPSIS>INCIPIT EPISTOLA;264844
+migne-carolingian.freculphus-chronica	la	980	Freculphus Lexoviensis	Chronica	Migne, Patrologia Latina 106	*,LIBER,CAPUT,¶;229007
+migne-carolingian.christianus-in-matthaeum	la	723	Christianus Stabulensis	Expositio in Matthaeum	Migne, Patrologia Latina 106	CAPUT,¶;264018
+migne-carolingian.christianus-in-lucam	la	32	Christianus Stabulensis	Expositio brevis in Lucam	Migne, Patrologia Latina 106	¶;264001
+migne-carolingian.einhardus-vita-caroli	la	97	Einhardus	Vita Caroli Magni	Migne, Patrologia Latina 97	#,!skip PROLEGOMENA>EINHARDI PRAEFATIO,+1:Gens Merov,+22:22 Corpore fuit;228032
+migne-carolingian.einhardus-translatio-marcellini-et-petri	la	148	Einhardus	Historia translationis BB. Marcellini et Petri	Migne, Patrologia Latina 104	CAPUT,#;257669
+migne-carolingian.einhardus-epistolae	la	69	Einhardus	Epistolae	Migne, Patrologia Latina 104	EPISTOLA;256271
+migne-carolingian.theodulfus-capitula	la	44	Theodulfus Aurelianensis	Capitula ad presbyteros parochiae suae	Migne, Patrologia Latina 105	%;196395
+migne-carolingian.theodulfus-de-ordine-baptismi	la	48	Theodulfus Aurelianensis	De ordine baptismi	Migne, Patrologia Latina 105	%,¶;196396
+migne-carolingian.theodulfus-de-spiritu-sancto	la	102	Theodulfus Aurelianensis	De Spiritu Sancto	Migne, Patrologia Latina 105	¶;196397
+migne-carolingian.benedictus-anianensis-concordia-regularum	la	793	Benedictus Anianensis	De concordia regularum	Migne, Patrologia Latina 103	CAPUT,¶;228225
+migne-carolingian.notkerus-sequentiae	la	39	Notkerus Balbulus	Sequentiae	Migne, Patrologia Latina 131	=,/;240289
+migne-carolingian.notkerus-de-interpretibus	la	26	Notkerus Balbulus	De interpretibus divinarum Scripturarum	Migne, Patrologia Latina 131	CAPUT|CAP,¶;228630
+migne-carolingian.liutprandus-antapodosis	la	269	Liutprandus Cremonensis	Antapodosis	Migne, Patrologia Latina 136	LIBER,#,!skip CAPITULA.>INCIPIT LIBER,!skip INCIPIUNT CAPITULA>INCIPIT LIBER;228813
+migne-carolingian.liutprandus-legatio	la	69	Liutprandus Cremonensis	Relatio de legatione Constantinopolitana	Migne, Patrologia Latina 136	¶;228815
+migne-carolingian.liutprandus-de-ottone	la	30	Liutprandus Cremonensis	De rebus gestis Ottonis Magni imperatoris	Migne, Patrologia Latina 136	¶;228814
+migne-carolingian.thietmarus-chronicon	la	527	Thietmarus Merseburgensis	Chronicon	Migne, Patrologia Latina 139	LIBER,#;239692
+migne-carolingian.widukindus-res-gestae	la	191	Widukindus Corbeiensis	Res gestae Saxonicae	Migne, Patrologia Latina 137	LIBER,=#,!without Lectori,!skip INCIPIUNT CAPITULA>INCIPIT LIBER;257091
+migne-carolingian.nithardus-de-dissensionibus	la	91	Nithardus	De dissensionibus filiorum Ludovici Pii	Migne, Patrologia Latina 116	LIBER,¶;255245
+migne-carolingian.hucbaldus-de-harmonica-institutione	la	120	Hucbaldus S. Amandi	De harmonica institutione	Migne, Patrologia Latina 132	¶;228684
+migne-carolingian.hucbaldus-musica-enchiriadis	la	69	Hucbaldus S. Amandi	Musica enchiriadis	Migne, Patrologia Latina 132	CAPUT,¶,!from Musica enchiriadis (Huc;228680
+migne-carolingian.hucbaldus-vita-rictrudis	la	53	Hucbaldus S. Amandi	Vita S. Rictrudis	Migne, Patrologia Latina 132	CAPUT,¶;230882
+migne-carolingian.amulo-contra-iudaeos	la	128	Amulo Lugdunensis	Liber contra Iudaeos	Migne, Patrologia Latina 116	%,¶;205653
+migne-carolingian.heterius-epistola	la	398	Heterius Uxamensis	Epistola ad Elipandum	Migne, Patrologia Latina 96	LIBER,%,¶;256513
+migne-carolingian.dungalus-responsa	la	178	Dungalus Reclusus	Responsa contra perversas Claudii sententias	Migne, Patrologia Latina 105	¶;196409
+migne-carolingian.hrotsvitha-comoediae	la	146	Hrotsvitha Gandeshemensis	Comoediae	Migne, Patrologia Latina 137	=,¶,!speakers;257666
+migne-carolingian.hrotsvitha-carmen-de-gestis-oddonis	la	44	Hrotsvitha Gandeshemensis	Carmen de gestis Oddonis I	Migne, Patrologia Latina 137	=,/;256923
+migne-carolingian.abbo-sangermanensis-de-bello-parisiaco	la	78	Abbo Sangermanensis	De bello Parisiaco	Migne, Patrologia Latina 132	=,/,!without Monitum;247201
+migne-carolingian.abbo-floriacensis-epistolae	la	118	Abbo Floriacensis	Epistolae	Migne, Patrologia Latina 139	EPISTOLA,¶;256239
+migne-carolingian.abbo-floriacensis-canones	la	87	Abbo Floriacensis	Canones	Migne, Patrologia Latina 139	%;229291
+migne-carolingian.aimoinus-historia-francorum	la	494	Aimoinus Floriacensis	Historia Francorum	Migne, Patrologia Latina 139	LIBER,CAPUT,¶;257686
+migne-carolingian.grimlaicus-regula-solitariorum	la	248	Grimlaicus	Regula solitariorum	Migne, Patrologia Latina 103	CAPUT,¶;264119
+migne-carolingian.rembertus-vita-anscharii	la	140	Rembertus Hamburgensis	Vita S. Anscharii	Migne, Patrologia Latina 118	#;256417
+migne-carolingian.hericus-vita-germani	la	165	Hericus Antissiodorensis	Vita S. Germani	Migne, Patrologia Latina 124	LIBER,CAPUT,/;230869
+migne-carolingian.ruotgerus-vita-brunonis	la	95	Ruotgerus Coloniensis	Vita S. Brunonis	Migne, Patrologia Latina 134	¶;230861
+migne-carolingian.joannes-hymmonides-vita-gregorii	la	512	Johannes Hymmonides	Vita S. Gregorii Magni	Migne, Patrologia Latina 75	LIBER,#,¶,!skip ARGUMENTUM>1.;223985
+migne-carolingian.joannes-italus-vita-odonis	la	139	Joannes Italus	Vita S. Odonis	Migne, Patrologia Latina 133	LIBER,¶;230878
 ''';

@@ -239,4 +239,71 @@ migne-fathers.caesarius-sermones	la	138	Caesarius Arelatensis	Sermones	Migne, Pa
 migne-fathers.orosius-de-arbitrii-libertate	la	102	Paulus Orosius	De arbitrii libertate	Migne, Patrologia Latina 31	#;264991
 migne-fathers.venantius-vita-martini	la	110	Venantius Fortunatus	Vita S. Martini	Migne, Patrologia Latina 88	LIBER,/;227596
 migne-fathers.venantius-miscellanea	la	440	Venantius Fortunatus	Miscellanea	Migne, Patrologia Latina 88	LIBER,%,/;261062
+migne-fathers.adamnanus-vita-columbae	la	138	Adamnanus Hiiensis	Vita S. Columbae	Migne, Patrologia Latina 88	LIBER,%,¶;227623
+migne-fathers.aldhelmus-de-laudibus-virginitatis	la	170	Aldhelmus Schireburnensis	De laudibus virginitatis	Migne, Patrologia Latina 89	%,¶;227719
+migne-fathers.aldhelmus-epistolae	la	44	Aldhelmus Schireburnensis	Epistolae	Migne, Patrologia Latina 89	EPISTOLA,¶;256241
+migne-fathers.ambrosiaster-ad-colossenses	la	58	Ambrosiaster	Commentaria in Epistolam ad Colossenses	Migne, Patrologia Latina 17	CAPUT,@,~Ben.;263923
+migne-fathers.ambrosiaster-ad-corinthios-1	la	244	Ambrosiaster	Commentaria in Epistolam ad Corinthios Primam	Migne, Patrologia Latina 17	CAPUT,@,~Ben.;263924
+migne-fathers.ambrosiaster-ad-corinthios-2	la	163	Ambrosiaster	Commentaria in Epistolam ad Corinthios Secundam	Migne, Patrologia Latina 17	CAPUT,@,~Ben.;263925
+migne-fathers.ambrosiaster-ad-ephesios	la	83	Ambrosiaster	Commentaria in Epistolam ad Ephesios	Migne, Patrologia Latina 17	CAPUT,@,~Ben.;263926
+migne-fathers.ambrosiaster-ad-galatas	la	96	Ambrosiaster	Commentaria in Epistolam ad Galatas	Migne, Patrologia Latina 17	CAPUT,@,~Ben.;263928
+migne-fathers.ambrosiaster-ad-philippenses	la	49	Ambrosiaster	Commentaria in Epistolam ad Philippenses	Migne, Patrologia Latina 17	CAPUT,@,~Ben.;263932
+migne-fathers.ambrosiaster-ad-romanos	la	346	Ambrosiaster	Commentaria in Epistolam ad Romanos	Migne, Patrologia Latina 17	CAPUT,@,~Ben.;263933
+migne-fathers.ambrosiaster-ad-thessalonicenses-1	la	34	Ambrosiaster	Commentaria in Epistolam ad Thessalonicenses Primam	Migne, Patrologia Latina 17	CAPUT,@,~Ben.;263934
+migne-fathers.ambrosiaster-ad-thessalonicenses-2	la	19	Ambrosiaster	Commentaria in Epistolam ad Thessalonicenses Secundam	Migne, Patrologia Latina 17	CAPUT,@,~Ben.;263935
+migne-fathers.ambrosiaster-ad-timotheum-1	la	65	Ambrosiaster	Commentaria in Epistolam ad Timotheum Primam	Migne, Patrologia Latina 17	CAPUT,@,~Ben.;263936
+migne-fathers.ambrosiaster-ad-timotheum-2	la	37	Ambrosiaster	Commentaria in Epistolam ad Timotheum Secundam	Migne, Patrologia Latina 17	CAPUT,@,~Ben.;263937
+migne-fathers.ambrosiaster-ad-titum	la	16	Ambrosiaster	Commentaria in Epistolam ad Titum	Migne, Patrologia Latina 17	CAPUT,@,~Ben.;263938
+migne-fathers.arnobius-iunior-conflictus	la	171	Arnobius Iunior	Conflictus de Deo trino et uno	Migne, Patrologia Latina 53	LIBER,%,¶;274060
+migne-fathers.arnobius-iunior-in-psalmos	la	703	Arnobius Iunior	Commentarii in Psalmos	Migne, Patrologia Latina 53	PSALMUS,¶;267616
+migne-fathers.bonifacius-epistolae	la	246	Bonifacius Moguntinus	Epistolae	Migne, Patrologia Latina 89	EPISTOLA,¶;256253
+migne-fathers.bonifacius-sermones	la	79	Bonifacius Moguntinus	Sermones	Migne, Patrologia Latina 89	SERMO,¶;227749
+migne-fathers.braulio-epistolae	la	137	Braulio Caesaraugustanus	Epistolae	Migne, Patrologia Latina 80	EPISTOLA,¶;256255
+migne-fathers.chromatius-in-matthaeum	la	111	Chromatius Aquileiensis	Tractatus in evangelium S. Matthaei	Migne, Patrologia Latina 20	TRACTATUS,%,~ed. ant.;226496
+migne-fathers.columbanus-epistulae	la	70	Columbanus	Epistulae	Migne, Patrologia Latina 80	EPISTOLA,¶;256378
+migne-fathers.columbanus-instructiones	la	87	Columbanus	Instructiones	Migne, Patrologia Latina 80	INSTRUCTIO,¶;227369
+migne-fathers.columbanus-regula-coenobialis	la	43	Columbanus	Regula coenobialis	Migne, Patrologia Latina 80	CAPUT,¶;264105
+migne-fathers.defensor-scintillae	la	257	Defensor Locociagensis	Scintillarum liber	Migne, Patrologia Latina 88	CAPUT,¶;227621
+migne-fathers.dracontius-carmen-de-deo	la	108	Dracontius	Carmen de Deo	Migne, Patrologia Latina 60	LIBER,/;235171
+migne-fathers.ennodius-epistolae	la	358	Ennodius Ticinensis	Epistolae	Migne, Patrologia Latina 63	LIBER,EPISTOLA,¶;256274
+migne-fathers.eugippius-thesaurus	la	1343	Eugippius	Thesaurus ex S. Augustini operibus	Migne, Patrologia Latina 62	CAPUT,¶,~ed. ant.;267603
+migne-fathers.eugippius-vita-severini	la	79	Eugippius	Vita S. Severini	Migne, Patrologia Latina 62	#;229906
+migne-fathers.facundus-pro-defensione	la	838	Facundus Hermianensis	Pro defensione trium capitulorum	Migne, Patrologia Latina 67	LIBER,CAPUT,¶;227254=1|227255=2|227256=3|227257=4|227258=5|227259=6|227260=7|227261=8|227262=9|227263=10|227264=11|227265=12
+migne-fathers.faustus-de-gratia	la	153	Faustus Rhegiensis	De gratia Dei et libero arbitrio	Migne, Patrologia Latina 58	LIBER,CAPUT,¶;229956
+migne-fathers.faustus-epistolae	la	90	Faustus Rhegiensis	Epistolae	Migne, Patrologia Latina 58	EPISTOLA,¶;256278
+migne-fathers.gaudentius-sermones	la	283	Gaudentius Brixiensis	Sermones	Migne, Patrologia Latina 20	SERMO,¶,~ed. ant.;226477
+migne-fathers.ildefonsus-de-cognitione-baptismi	la	155	Hildefonsus Toletanus	De cognitione baptismi	Migne, Patrologia Latina 96	CAPUT,¶;227848
+migne-fathers.ildefonsus-de-itinere-deserti	la	54	Hildefonsus Toletanus	De itinere deserti	Migne, Patrologia Latina 96	CAPUT,¶;227849
+migne-fathers.ildefonsus-de-virginitate	la	128	Hildefonsus Toletanus	De perpetua virginitate S. Mariae	Migne, Patrologia Latina 96	CAPUT,¶;227847
+migne-fathers.ildefonsus-de-viris-illustribus	la	20	Hildefonsus Toletanus	De viris illustribus	Migne, Patrologia Latina 96	CAPUT,¶,+CAPUT V:Aurasius Toletanae Ecclesiae pontifex;227852
+migne-fathers.jonas-vita-columbani	la	90	Jonas Bobiensis	Vita Columbani	Migne, Patrologia Latina 87	#,¶;227552
+migne-fathers.julianus-toletanus-antikeimenon	la	281	Julianus Toletanus	Antikeimenon	Migne, Patrologia Latina 96	LIBER,INTERROGATIO;218749
+migne-fathers.julianus-toletanus-de-comprobatione	la	134	Julianus Toletanus	De comprobatione sextae aetatis	Migne, Patrologia Latina 96	LIBER,#;196122
+migne-fathers.julianus-toletanus-historia-pauli	la	118	Julianus Toletanus	Historia rebellionis Pauli	Migne, Patrologia Latina 96	#,!from EADEM HISTORIA PROUT;257670
+migne-fathers.julianus-toletanus-prognosticon	la	168	Julianus Toletanus	Prognosticon futuri saeculi	Migne, Patrologia Latina 96	LIBER,CAPUT,¶;196120
+migne-fathers.justus-in-cantica	la	88	Justus Urgellensis	Explicatio in Cantica canticorum	Migne, Patrologia Latina 67	CAPUT|CAP,#;264000
+migne-fathers.juvencus-historia-evangelica	la	157	Vettius Aquilinus Juvencus	Historia evangelica	Migne, Patrologia Latina 19	LIBER,/;264050
+migne-fathers.liberatus-breviarium	la	122	Liberatus Carthaginensis	Breviarium causae Nestorianorum et Eutychianorum	Migne, Patrologia Latina 68	CAPUT,¶;173393
+migne-fathers.mamertus-de-statu-animae	la	229	Mamertus Claudianus	De statu animae	Migne, Patrologia Latina 53	LIBER,CAPUT,¶,+CAPUT XXV:APUT XXV. Exemplum de geometrica;225330
+migne-fathers.optatus-de-schismate	la	245	Optatus Milevitanus	De schismate Donatistarum	Migne, Patrologia Latina 11	=,%,¶,~Du Pin;229523|229524|229525|229526|229527|229528|229529
+migne-fathers.pacianus-epistolae	la	78	Pacianus Barcilonensis	Epistolae	Migne, Patrologia Latina 13	EPISTOLA,%;256309
+migne-fathers.pacianus-paraenesis	la	23	Pacianus Barcilonensis	Paraenesis ad poenitentiam	Migne, Patrologia Latina 13	%;226378
+migne-fathers.paulinus-nolanus-poemata	la	418	Paulinus Nolanus	Poemata	Migne, Patrologia Latina 61	POEMA|POEMATIS,¶;171536
+migne-fathers.paulus-diaconus-de-gestis-langobardorum	la	275	Paulus Vinfridus	De gestis Langobardorum	Migne, Patrologia Latina 95	LIBER,CAPUT,¶;225040
+migne-fathers.philastrius-de-haeresibus	la	201	Philastrius Brixiensis	De haeresibus	Migne, Patrologia Latina 12	%;264849
+migne-fathers.phoebadius-contra-arianos	la	45	Phoebadius Aginnensis	Liber contra Arianos	Migne, Patrologia Latina 20	CAPUT;263530
+migne-fathers.pomerius-de-vita-contemplativa	la	230	Iulianus Pomerius	De vita contemplativa	Migne, Patrologia Latina 59	LIBER,CAPUT,¶;229938
+migne-fathers.possidius-vita-augustini	la	78	Possidius Calamensis	Vita S. Augustini	Migne, Patrologia Latina 32	CAPUT|CAP,¶;230457
+migne-fathers.primasius-in-apocalypsim	la	430	Primasius Adrumetanus	Commentaria in Apocalypsim	Migne, Patrologia Latina 68	LIBER,¶;263919
+migne-fathers.ruricius-epistolae	la	143	Ruricius	Epistolae	Migne, Patrologia Latina 58	LIBER,EPISTOLA|EPIST,¶;256324
+migne-fathers.salonius-in-ecclesiasten	la	49	Salonius Viennensis	Expositio mystica in Ecclesiasten	Migne, Patrologia Latina 53	CAPUT,¶;264028
+migne-fathers.salonius-in-parabolas	la	67	Salonius Viennensis	Expositio mystica in Parabolas Salomonis	Migne, Patrologia Latina 53	CAPUT,¶;264029
+migne-fathers.sedulius-carmen-paschale	la	100	Coelius Sedulius	Carmen paschale	Migne, Patrologia Latina 19	LIBER,/;256968
+migne-fathers.taio-sententiae	la	735	Taio Caesaraugustanus	Sententiae	Migne, Patrologia Latina 80	LIBER,CAPUT,¶;227396
+migne-fathers.tichonius-regulae	la	147	Tichonius	De septem regulis	Migne, Patrologia Latina 18	REGULA,¶;224465
+migne-fathers.valerianus-homiliae	la	188	Valerianus Cemeliensis	Homiliae	Migne, Patrologia Latina 52	HOMILIA,¶,~ed. ant.;225345
+migne-fathers.vigilius-contra-arianos	la	168	Vigilius Tapsensis	Dialogus contra Arianos, Sabellianos et Photinianos	Migne, Patrologia Latina 62	LIBER,%,¶,~Chiffl.;229893
+migne-fathers.vigilius-contra-eutychetem	la	176	Vigilius Tapsensis	Contra Eutychetem	Migne, Patrologia Latina 62	LIBER,%,¶,~Chiffl.,+I:Sciens beatus apostolus Paulus;229890
+migne-fathers.vigilius-contra-marivadum	la	226	Vigilius Tapsensis	Contra Marivadum Arianum	Migne, Patrologia Latina 62	LIBER,CAPUT,~Chiffl.;264791
+migne-fathers.vigilius-de-trinitate	la	285	Vigilius Tapsensis	De Trinitate	Migne, Patrologia Latina 62	LIBER,¶,~Chiffl.;229894
 ''';

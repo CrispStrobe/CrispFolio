@@ -487,11 +487,60 @@ void main() {
     expect(all['2.1'], '[LIBER SECUNDUS] Unum fuit.');
   });
 
+  test('a Roman number is found after a column and the page of an earlier edition', () {
+    const text = '(0101)\n\n(0101A)12 I. Unum.\n\n(0101B)II. Duo.\n\n13 III. Tria.';
+    expect(read([page(text)], '%').keys, ['1', '2', '3']);
+  });
+
+  test('80 may be written XXC', () {
+    final all = read([
+      page('CAPUT LXXIX.\n\nUnum.\n\nCAPUT XXC.\n\nDuo.\n\nCAPUT XXCI.\n\nTria.'),
+    ], 'CAPUT');
+    expect(all.keys, ['79', '80', '81']);
+  });
+
   test('a letter to the author is left out', () {
     const text =
         '==EPISTOLA PRIMA.==\n\nUnum.\n\n==EPISTOLA XXVII (Al. XXXII) AUGUSTINI.==\n\nAliud.\n\n'
         '==EPISTOLA II.==\n\nDuo.';
     expect(read([page(text)], 'EPISTOLA,¶,!without EPISTOLA XXVII (Al').keys, ['1.1', '2.1']);
+  });
+
+  test('a list of chapters between two lines is left out', () {
+    String book(String name) =>
+        'LIBER $name.\n\nINCIPIUNT CAPITULA.\n1. De uno.\n2. De duobus.\n\n'
+        'INCIPIT LIBER $name.\n\n1.\nUnum.\n\n2.\nDuo.\n\n';
+    final all = read([
+      page(book('PRIMUS') + book('SECUNDUS')),
+    ], 'LIBER,#,!skip INCIPIUNT CAPITULA>INCIPIT LIBER');
+    expect(all.keys.where((r) => r.contains('.')), ['1.1', '1.2', '2.1', '2.2']);
+    expect(all.values.join(), isNot(contains('De uno')));
+  });
+
+  test('the years of a chronicle may be headings', () {
+    const text =
+        'Praefatio brevis.\n\nDCCCCXIX\n\nCecidit grando.\n\nDCCCCXX.\n\nVinum fuit.\n\nDum pluit.';
+    final all = read([page(text)], '=,¶,!heads D[CLXVI]+');
+    expect(all.keys, ['0.1', '1.1', '2.1', '2.2']);
+    expect(all['1.1'], contains('DCCCCXIX'));
+    expect(all['2.2'], 'Dum pluit.');
+  });
+
+  test('the name of a speaker stands before the words', () {
+    const text =
+        '====Scena I.====\n\nCONSTANTINUS.\n \nTaedet me morarum.\n\nGALLICANUS.\n\nTua res est.';
+    final all = read([page(text)], '=,¶,!speakers');
+    expect(all.keys, ['1.1', '1.2']);
+    expect(all['1.2'], 'GALLICANUS. Tua res est.');
+  });
+
+  test('a dash may follow a Roman number', () {
+    const text = 'I. De honore.\nII. De rege.\n\n:I.-- De honore. Unum.\n\n:II.-- De rege. Duo.';
+    final all = read([page(text)], '%');
+    // The list that comes first is part of what stands before the chapters.
+    expect(all.keys, ['0.1', '1', '2']);
+    expect(all['0.1'], contains('De rege'));
+    expect(all['2'], contains('Duo.'));
   });
 }
 

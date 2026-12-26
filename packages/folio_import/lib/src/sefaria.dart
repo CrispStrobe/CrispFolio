@@ -22,24 +22,82 @@ ImportResult importMishnah(Map<String, String> tractates, PackInfo info) {
   return result;
 }
 
-/// A commentary on the Bible with one passage for each verse, `GEN.1.1`, from a
-/// JSON file for each [books], whose keys are codes. Each comment begins a line.
+/// A commentary on the Bible, or a translation, with one passage for each verse,
+/// `GEN.1.1`, from JSON files. The keys of [books] are codes, or empty for a file
+/// that has several books. Each comment begins a line. Introductions come where
+/// they stand, as passages of chapter 0, `GEN.0.1`, with their names above.
+/// Footnotes go to the words that they follow.
 ImportResult importVerseCommentary(Map<String, String> books, PackInfo info) {
   final result = ImportResult(PackBuilder(info));
-  books.forEach((code, source) {
-    final json = jsonDecode(source) as Map<String, Object?>;
-    for (final (c, chapter as List) in (json['text']! as List).indexed) {
-      for (final (v, verse as List) in chapter.indexed) {
-        final comments = [
-          for (final comment in verse.cast<String>())
-            if (_plain(comment) case final plain when wordPattern.hasMatch(plain)) plain,
-        ];
-        if (comments.isEmpty) continue;
-        addPassage(result.pack, '$code.${c + 1}.${v + 1}', comments.join('\n'));
+  final introduced = <String, int>{};
+  var book = 'GEN';
+  bool add(String ref, Object? comments) {
+    final notes = <({String n, String text})>[];
+    final plain = [
+      for (final comment in _strings(comments))
+        if (_plain(
+              comment.replaceAllMapped(_footnote, (m) {
+                notes.add((n: _plain(m[1]!), text: _plain(m[2]!)));
+                return noteMark;
+              }),
+            )
+            case final text when wordPattern.hasMatch(text) || text.contains(noteMark))
+          // The space before the number of a note, if there is one after it.
+          text.replaceAll(RegExp(' +(?=$noteMark+(?: |\$))'), ''),
+    ];
+    if (plain.isEmpty) return false;
+    addNoted(result.pack, ref, plain.join('\n'), notes);
+    return true;
+  }
+
+  void part(String name, Object? text) {
+    // An introduction can have parts, too, which are no chapters.
+    if (name.isEmpty && text is List) {
+      for (final (c, chapter) in text.indexed) {
+        for (final (v, verse) in (chapter is List ? chapter : [chapter]).indexed) {
+          add('$book.${c + 1}.${v + 1}', verse);
+        }
       }
+      return;
+    }
+    final at = result.pack.tokenCount;
+    for (final paragraph in _strings(text)) {
+      final n = (introduced[book] ?? 0) + 1;
+      if (add('$book.0.$n', paragraph)) introduced[book] = n;
+    }
+    if (name.isNotEmpty && result.pack.tokenCount > at) {
+      result.pack.annotations.add(Annotation('head', at, at, {'text': name}));
+    }
+  }
+
+  books.forEach((code, source) {
+    if (code.isNotEmpty) book = code;
+    switch ((jsonDecode(source) as Map<String, Object?>)['text']) {
+      case final Map<Object?, Object?> parts:
+        parts.forEach((name, text) {
+          book = _torah['$name'] ?? book;
+          part(_torah.containsKey('$name') ? '' : '$name', text);
+        });
+      case final text:
+        part('', text);
     }
   });
   return result;
+}
+
+const _torah = {
+  'Genesis': 'GEN', 'Exodus': 'EXO', 'Leviticus': 'LEV', 'Numbers': 'NUM', 'Deuteronomy': 'DEU', //
+  'Bereshit': 'GEN', 'Shemot': 'EXO', 'Vayikra': 'LEV', 'Bamidbar': 'NUM', 'Devarim': 'DEU',
+};
+
+Iterable<String> _strings(Object? node) sync* {
+  if (node is String) yield node;
+  if (node is Map) node = node.values.toList();
+  if (node is List) {
+    for (final part in node) {
+      yield* _strings(part);
+    }
+  }
 }
 
 void _import(String source, ImportResult result, List<String> above) {
@@ -76,6 +134,11 @@ void _import(String source, ImportResult result, List<String> above) {
 
   walk(json['text'], const []);
 }
+
+final _footnote = RegExp(
+  r'<sup class="footnote-marker">(.*?)</sup>\s*<i class="footnote">(.*?)</i>',
+  dotAll: true,
+);
 
 /// The text without its marks. Footnotes, the pages of other prints and the
 /// small letters that count the sentences go too.
