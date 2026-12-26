@@ -5,9 +5,31 @@ import 'package:folio_core/folio_core.dart';
 
 import 'benchmark_metre.dart' show scheme;
 
+// A source mark records only cumulative syllables and a word index.
+// Reconstruct the metrical location from the independent reference scheme.
+CaesuraPosition? _location(String mark, String feet, int words) {
+  final match = RegExp(r'^([1-9][0-9]*)\.(0|[1-9][0-9]*)$').firstMatch(mark);
+  if (match == null) throw FormatException('Invalid mark $mark');
+  final after = int.parse(match[1]!);
+  final wordIndex = int.parse(match[2]!);
+  if (wordIndex >= words) throw FormatException('Invalid word in $mark');
+  var offset = after;
+  for (var i = 0; i < 6; i++) {
+    final length = i == 5 || feet[i] == 'S' ? 2 : 3;
+    if (offset == length) return null; // Diaeresis
+    if (offset < length) return (foot: i + 1, offset: offset, after: after, wordIndex: wordIndex);
+    offset -= length;
+  }
+  throw FormatException('Mark outside verse $mark');
+}
+
 /// The scanner receives only punctuation-free text. A hit requires the same
 /// foot, within-foot offset, active syllable count and source word boundary.
-Map<String, int> scoreCuts(Iterable<String> rows, HexameterLineScan Function(String) scan) {
+Map<String, int> scoreCuts(
+  Iterable<String> rows,
+  HexameterLineScan Function(String) scan, {
+  void Function(String)? onBoundaryMiss,
+}) {
   final seen = <String>{};
   final totals = <String, int>{
     'lines': 0,
@@ -20,7 +42,13 @@ Map<String, int> scoreCuts(Iterable<String> rows, HexameterLineScan Function(Str
     'contextualAmbiguousExact': 0,
     'contextualPunctuatedExact': 0,
     'sourceMarked': 0,
-    'sourceMarkedExact': 0,
+    'sourceMarkedExact': 0, // Historical syllable + word metric
+    'sourceMarkedInternal': 0,
+    'sourceMarkedFoot': 0,
+    'sourceMarkedPosition': 0,
+    'sourceMarkedFull': 0,
+    'contextualMarkedFull': 0,
+    'candidateMarkedFull': 0,
     'resolved': 0,
     'schemeExact': 0,
     'withCandidate': 0,
@@ -82,6 +110,30 @@ Map<String, int> scoreCuts(Iterable<String> rows, HexameterLineScan Function(Str
         count('contextualMarkedExact');
       }
       count('sourceMarked');
+      final gold = _location(marked.single, data['scheme'] as String, text.split(' ').length);
+      if (gold != null) {
+        count('sourceMarkedInternal');
+        if (c != null && c.foot == gold.foot) {
+          count('sourceMarkedFoot');
+          if (c.offset == gold.offset) {
+            count('sourceMarkedPosition');
+            if (c != gold && onBoundaryMiss != null) {
+              onBoundaryMiss(
+                jsonEncode({
+                  'ref': ref,
+                  'gold': '${gold.foot}.${gold.offset}.${gold.after}.${gold.wordIndex}',
+                  'predicted': predicted,
+                  'referenceScheme': data['scheme'],
+                  'predictedScheme': scheme(result),
+                }),
+              );
+            }
+          }
+        }
+        if (c == gold) count('sourceMarkedFull');
+        if (alternative == gold) count('contextualMarkedFull');
+        if (result.caesuraCandidates.contains(gold)) count('candidateMarkedFull');
+      }
       if (c != null && marked.single == '${c.after}.${c.wordIndex}') count('sourceMarkedExact');
     }
     if (predicted != null) count('suggested');
@@ -108,19 +160,22 @@ Map<String, int> scoreCuts(Iterable<String> rows, HexameterLineScan Function(Str
 }
 
 void main(List<String> args) {
-  if (args.length != 2 || !const ['la', 'la-mixed', 'grc', 'grc-mixed'].contains(args.first)) {
+  final audit = args.length == 3 && args.last == '--boundary-misses';
+  if ((!audit && args.length != 2) ||
+      !const ['la', 'la-mixed', 'grc', 'grc-mixed'].contains(args.first)) {
     stderr.writeln(
-      'Usage: dart run tool/evaluate_caesura.dart la|la-mixed|grc|grc-mixed FILE.jsonl',
+      'Usage: dart run tool/evaluate_caesura.dart la|la-mixed|grc|grc-mixed FILE.jsonl [--boundary-misses]',
     );
     exitCode = 64;
     return;
   }
-  final rows = File(args.last).readAsLinesSync();
-  final result = switch (args.first) {
-    'la' => scoreCuts(rows, scanLatinHexameter),
-    'la-mixed' => scoreCuts(rows, (line) => scanLatinHexameter(line, mixedText: true)),
-    'grc-mixed' => scoreCuts(rows, (line) => scanGreekHexameter(line, mixedText: true)),
-    _ => scoreCuts(rows, scanGreekHexameter),
-  };
+  final rows = File(args[1]).readAsLinesSync();
+  final mixed = args.first.endsWith('-mixed');
+  final scan = args.first.startsWith('grc') ? scanGreekHexameter : scanLatinHexameter;
+  final result = scoreCuts(
+    rows,
+    (line) => scan(line, mixedText: mixed),
+    onBoundaryMiss: audit ? stderr.writeln : null,
+  );
   stdout.writeln(const JsonEncoder.withIndent('  ').convert(result));
 }
