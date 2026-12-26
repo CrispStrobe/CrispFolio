@@ -31,6 +31,12 @@ Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, 
   the works, their languages and what can be downloaded, as the pages of the app do.
 - **Facsimiles beside the text**: the page of a work names them; the reader's menu does not yet.
 
+Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
+
+- **FD-25**: let the model for rabbinic Hebrew overrule texts that are sure only because they
+  follow the spelling of another tradition, as the Mishnah of Kaufmann does.
+- **FD-23**: offer a pointed text of rabbinic prose to learn from.
+
 Branch `claude/inspiring-keller-2jkkp9`:
 
 - Item 11: further Latin authors from Wikisource after Migne: Haymo and Smaragdus. (Rufinus, Remigius
