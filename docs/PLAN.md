@@ -36,9 +36,8 @@ Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
-- Item 11: further Latin authors from Wikisource after Migne: the authors still missing, and the
-  homilies of Haymo, whose pages overlap. (Rufinus, Remigius, Haymo and Odo of Cluny are done; of
-  Smaragdus there are only two prefaces.)
+- Item 11: further Latin authors from Wikisource after Migne: those still missing. (Rufinus, Cassiodorus, Remigius,
+  Haymo and Odo of Cluny are done; of Smaragdus there are only two prefaces.)
 
 ### Backlog
 

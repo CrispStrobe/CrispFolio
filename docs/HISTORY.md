@@ -183,6 +183,9 @@ Completed plan items and lanes, newest first.
 - **Seven works of Cassiodorus after Migne**: the *Variae*, cited by book and letter, *De anima*, *Chronicon*, *De
   orthographia*, *De institutione divinarum litterarum*, *Complexiones* and the preface to the Psalms, 200,000
   words. An earlier note held their Latin to be damaged; compared with the text in The Latin Library, it is not.
+- **Haymo's homilies**, 316,000 words. Wikisource has them on seven pages, most of them several times; here each is
+  there once. Where a page of another work goes back a little, short passages are not there twice any more either
+  (Paschasius on Matthew, Eriugena on the prologue of John).
 
 ## 2026-12-25
 

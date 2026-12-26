@@ -452,4 +452,19 @@ void main() {
     expect(all.keys, ['1.1', '1.2', '2.1']);
     expect(all['2.1'], contains('Tria.'));
   });
+
+  test('pages that go back to what others have too are read up to there', () {
+    String homily(String n, String w) => 'HOMILIA $n. DOMINICA.\n\n$w ${words * 12}\n\n';
+    final one = homily('PRIMA', 'Unum'), two = homily('II', 'Duo'), three = homily('III', 'Tria');
+    final pages = [page('$one$two'), page('$two$three$two')];
+    expect(read(pages, '*,HOMILIA,¶,!again HOMILIA II.').keys, ['1.1.1', '1.2.1', '1.3.1']);
+  });
+
+  test('a homily that a page has twice is left out with its short last paragraph', () {
+    final homily = 'HOMILIA II. DOMINICA.\n\nDuo ${words * 12}\n\nAmen dico vobis.\n\n';
+    final all = read([
+      page('HOMILIA PRIMA.\n\nUnum.\n\n$homily${homily}HOMILIA III.\n\nTria.'),
+    ], 'HOMILIA,¶');
+    expect(all.keys, ['1.1', '2.1', '2.2', '3.1']);
+  });
 }

@@ -29,7 +29,8 @@ import 'web_texts.dart' show TextPage;
 /// `~Vall.` are the page numbers of an earlier edition of this name within the
 /// text, which become marks. `!grc` leaves out the paragraphs of a translation into
 /// Greek, and `!from WORDS` everything from the last line that begins with these words: what a
-/// later editor has added, or the whole text once more.
+/// later editor has added, or the whole text once more. `!again WORDS` ends each page before the
+/// first such line that is not its beginning, where the pages go back to what others have too.
 ///
 /// The pages have lost most headings with the number `V` and `L`. `+CAPUT V:WORDS` puts one back
 /// before the first place that has these words, and before the number of their paragraph.
@@ -69,8 +70,17 @@ ImportResult importMigne(
             ),
           ),
   ];
+  final again = [
+    for (final l in levels)
+      if (l.startsWith('!again ')) RegExp('^${RegExp.escape(l.substring(7))}', multiLine: true),
+  ];
   for (final page in pages) {
     var text = page.text;
+    for (final words in again) {
+      // The title above the text is not part of it.
+      final at = text.indexOf(words, min(200, text.length));
+      if (at >= 0) text = text.substring(0, at);
+    }
     final from = end == null ? -1 : text.lastIndexOf(end);
     if (from >= 0) text = text.substring(0, from);
     lost.removeWhere((l) {
@@ -656,17 +666,25 @@ class _Migne {
     final pack = result.pack;
     // The pages of a work may follow another order than its numbers.
     // One of them may begin with a part of another, whose passages may then not be divided.
-    final long = <String, String>{};
+    final long = <String, String>{}, short = <(String, String)>{};
+    var again = false, before = '';
     bool isNew(String text) {
-      if (text.length < 300) return true;
+      // A short one may well be there twice, but not after the same long one.
+      if (text.length < 300) {
+        final known = !short.add((before, text));
+        return !(known && again);
+      }
+      before = text;
       for (var rest = text; rest.isNotEmpty;) {
         final known = rest.length < 100 ? null : long[rest.substring(0, 100)];
         if (known == null || !rest.startsWith(known)) {
           long[text.substring(0, 100)] = text;
+          again = false;
           return true;
         }
         rest = rest.substring(known.length).trimLeft();
       }
+      again = true;
       return false;
     }
 

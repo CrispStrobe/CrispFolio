@@ -240,7 +240,7 @@ spelling and readings. An earlier note here said otherwise. Left out: *Instituti
 ### Carolingian writers (Latin Wikisource)
 
 The same source, terms and importer: 35 works of Rabanus Maurus, 23 of Alcuin, 19 of Agobard, 18 of Hincmar of
-Reims, 10 each of Paschasius Radbertus and Haymo, 8 of Florus of Lyon, 7 each of John Scotus Eriugena and Gerbert (Pope Silvester
+Reims, 11 of Haymo, 10 of Paschasius Radbertus, 8 of Florus of Lyon, 7 each of John Scotus Eriugena and Gerbert (Pope Silvester
 II), 6 each of Remigius of Auxerre and Odo of Cluny, 5 each of Ratramnus, Prudentius of Troyes and Lupus of
 Ferrières, 3 of Remigius of Lyon, in `tool/migne_carolingian.json`. Eriugena's
 translation of Dionysius has four parts: 1 *De caelesti hierarchia*, 2 *De ecclesiastica hierarchia*, 3 *De divinis
@@ -253,9 +253,12 @@ Left out, since an automatic correction has turned part of their Latin into Ital
 *tradizionem*, *CAPITOLO*): Eriugena's *Expositiones super Ierarchiam caelestem*; Rabanus' *De ecclesiastica
 disciplina*, *De videndo Deum*, *De vitiis et virtutibus*, *Paenitentium liber* and the *Vita* of Mary Magdalene
 ascribed to him; Agobard's *De correctione antiphonarii*; and others. Such words are
-found by comparison: rare on all the pages after Migne, with a Latin form that is common there. Also left out: Haymo's *Homiliae* (seven pages that overlap, without the homilies 125–134), Odo's *Opuscula de musica* (tables and several treatises mixed)
+found by comparison: rare on all the pages after Migne, with a Latin form that is common there. Also left out: Odo's *Opuscula de musica* (tables and several treatises mixed)
 and the abridged life of Gerald which Mabillon added after Odo's. Smaragdus has only two prefaces there. The commentaries that Migne prints under the name of Haymo of
 Halberstadt are now mostly given to Haimo of Auxerre.
+
+Haymo's *Homiliae* are on seven pages that have most of them several times. Four are enough: `!again WORDS` ends each where it
+goes back to what another has. Part 1 is *De tempore* (`1.20`), 2 *De sanctis*, 3 on letters of Paul. The homilies 125 to 134 are on none of them.
 
 **Lost headings.** The pages of Wikisource after Corpus Corporum have lost most headings with the number `V` alone, and
 some with `L`: *De Trinitate* had no chapter 5 in any of its 15 books. `+CAPUT V:WORDS` in a division puts one back
