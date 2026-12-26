@@ -748,7 +748,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3833b490dc14752fba14dd35b4d6e069780d2eb0/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c131d51e3e5b4a9d2a9a6f0f53e5132ab74a7502/packs',
     build: _migneLatin,
   ),
   Collection(
