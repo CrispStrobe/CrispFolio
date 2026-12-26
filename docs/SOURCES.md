@@ -89,6 +89,8 @@ are listed in `tool/works_without_text.txt` and left out.
 | `targums` | Sefaria-Export | 4 works | Public domain; Onkelos CC BY-SA 4.0 | Pointed Aramaic, 353,000 words. [Files and versions](../tool/sefaria_bible_works.json), see below |
 | `bible-commentaries` | Sefaria-Export | 33 works | 27 public domain, five CC0, Rashi CC BY 4.0 | Hebrew commentaries with a passage for each verse, 11 million words, six of them with vowel points. Same list, see below |
 | `sefaria-pointed` | Sefaria-Export | 10 works | Public domain, CC BY 4.0 and CC BY-SA 4.0 | Further pointed works. Same list, see below |
+| `talmud-commentaries` | Sefaria-Export | 77 works | Public domain; Rashi and Tosafot on Sanhedrin CC BY-SA 4.0 | Rashi, Rashbam, Tosafot, Ran and Mefaresh on the Babylonian Talmud, 4.9 million words, unpointed. [Files and versions](../tool/sefaria_talmud_works.json), see below |
+| `mishneh-torah` | Sefaria-Export | 15 works | CC BY-SA 4.0 | The introduction and the fourteen books of Maimonides' code after Hebrew Wikisource, 770,000 words, unpointed. Same list, see below |
 | `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
 | `sefaria-classics` | Sefaria-Export public-domain editions | 10 works | Public domain | Unpointed Hebrew: Shulchan Arukh (Lemberg 1886–1898), Guide for the Perplexed (tr. Samuel ibn Tibbon), Eight Chapters, Akeidat Yitzchak (1849), The Wars of the Lord (1866), HaEmunot veHaDeot (1864), Ohr Hashem (1859); mirrored under `authors/<author>/works/<work>/<source>/he-json.json` |
@@ -409,6 +411,19 @@ On 26 December 2026, we read the start of all 7,278 Hebrew files of the export, 
 Taken are files that Sefaria gives as public domain, CC0, CC BY or CC BY-SA; a work has the licence of its most bound
 part. Files from Torat Emet are left out: Sefaria gives most of them as CC BY-NC, and some as public domain, without a
 reason for the difference. Nobody says who pointed the files called “Sefaria Vocalized Edition”.
+
+### Commentaries on the Talmud and the Mishneh Torah from Sefaria
+
+`python3 tool/sefaria_talmud_works.py` chooses the files and writes `tool/sefaria_talmud_works.json`; then run
+`python3 tool/generate_works.py . talmud-commentaries mishneh-torah`.
+
+- **`talmud-commentaries`**: a text for each commentator and tractate, such as `talmud-commentaries.rashi.berakhot`. `2a.3` has
+  what is said on line 3 of leaf 2a in `sefaria.bavli.berakhot`, a line for each comment. All 84,858 places exist in the
+  tractates. Taken are only files that number the lines. Those that number the comments on a page (Rashba, Ritva, Ramban,
+  Maharsha, Rosh and others) are left out: their numbers are not lines. Pictures, in 152
+  comments that describe a shape, are left out, too, with a warning.
+- **`mishneh-torah`**: a text for each book, `Repentance.1.1`, with its treatises in the order of Maimonides.
+- **Midrash Rabbah**: only *Bereshit Rabbah* is free, and in `sefaria` already. Sefaria gives the other parts as CC BY-NC.
 
 ### Pointed Hebrew from Project Ben-Yehuda
 

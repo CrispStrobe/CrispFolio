@@ -76,6 +76,43 @@ void main() {
     expect(read.show(found), isNot(contains('[milestone]')));
   });
 
+  test('commentaries on a line of the Talmud', () async {
+    Pack text(String id, Map<String, String> passages) {
+      final b = PackBuilder(info(id, 'he', 'plain'));
+      passages.forEach(
+        (ref, word) => b
+          ..passage(ref)
+          ..token(word),
+      );
+      return Pack.open(b.build());
+    }
+
+    final library = MemoryLibrary([
+      text('sefaria.bavli.berakhot', {'2a.1': 'מאימתי', '2a.2': 'תנא', '2b.1': 'דילמא'}),
+      text('sefaria.bavli.horayot', {'2a.1': 'הורו'}),
+      text('talmud-commentaries.rashi.berakhot', {'2a.1': 'קורין', '2b.1': 'קא'}),
+      text('talmud-commentaries.tosafot.berakhot', {'2a.1': 'פירש'}),
+      text('talmud-commentaries.rashi.horayot', {'2b.1': 'אחר'}),
+    ]);
+    final notes = commands.singleWhere((c) => c.name == 'notes');
+    Future<List<(Object?, Object?, Object?)>> on(String id, String ref) async => [
+      for (final n
+          in ((await notes(library, {'text': id, 'ref': ref}))['notes'] as List).cast<Json>())
+        (n['id'], n['ref'], n['text']),
+    ];
+    expect(await on('sefaria.bavli.berakhot', '2a.1-2b.1'), [
+      ('talmud-commentaries.rashi.berakhot', '2a.1', 'קורין'),
+      ('talmud-commentaries.rashi.berakhot', '2b.1', 'קא'),
+      ('talmud-commentaries.tosafot.berakhot', '2a.1', 'פירש'),
+    ]);
+    expect(await on('sefaria.bavli.berakhot', '2a.2'), isEmpty);
+    expect(await on('sefaria.bavli.horayot', '2a.1'), isEmpty);
+    expect(on('sefaria.bavli.berakhot', '9a'), throwsA(isA<UserError>()));
+    expect(on('talmud-commentaries.rashi.berakhot', '2a.1'), throwsA(isA<UserError>()));
+    final shown = await notes(library, {'text': 'sefaria.bavli.berakhot', 'ref': '2b.1'});
+    expect(notes.show(shown), startsWith('2b.1  '));
+  });
+
   test('CAMeL lists round trip and a saved choice restores on the same word only', () {
     const raw =
         '[{"lex":"نُبُوَّة","diac":"النُّبُوَّةِ","root":"ن.ب.و","pos":"noun","cas":"g"},'

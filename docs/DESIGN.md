@@ -789,6 +789,28 @@ Dictionaries whose sources are too large for phones and browsers (German Wiktion
 `wlc`, `lxx-swete`, `bsb`, `edh`). For them, `download` goes back to the sources if the pack
 is not to be had, or with `fresh`.
 
+### Commentaries on the lines of the Talmud
+
+The files of Sefaria do not say whether the second number of a comment is a line of the tractate or only counts the
+comments on the page. But a comment begins with words of the Talmud. So we looked for the first three words of each comment
+in the line with its number, and, as a check against chance, five lines further on:
+
+| Commentary | In its line | Five lines further on |
+| --- | ---: | ---: |
+| Tosafot | 82.5 % | 3.6 % |
+| Ran on Nedarim | 77.2 % | 1.9 % |
+| Rashbam | 70.2 % | 2.3 % |
+| Rashi | 69.9 % | 3.0 % |
+| Mefaresh on Tamid | 69.5 % | 1.7 % |
+| Ritva, Tosafot Rid, Rashba, Ramban | 10 to 12 % | 10 to 12 % |
+
+The first five have line numbers; the missing words are mostly spelled differently or abbreviated. The last ones count
+comments, and are not offered. Ran on the other
+tractates counts comments, too.
+
+`explains` finds the tractate by the id of the commentary, not by the numbers: many lines have no comment, and
+a comment can be ten times as long as its line, so `dividedAlike` would refuse 34 of the 77 texts.
+
 ### Finished files
 
 Finished packs, our copies of greCy and the directions for the search by meaning are in the

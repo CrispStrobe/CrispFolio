@@ -48,6 +48,18 @@ void main() {
     expect(ids(latin, AidKind.words), isNotEmpty);
     expect(ids(latin, AidKind.meanings), isEmpty);
     expect(ids(latin, AidKind.translation), isEmpty);
+    PackInfo tractate(String name) => PackInfo(
+      id: 'sefaria.bavli.$name',
+      title: name,
+      language: 'arc',
+      licence: Licence.parse('CC-BY-SA-4.0'),
+      attribution: 'A',
+      source: 's',
+    );
+    expect(ids(tractate('berakhot'), AidKind.commentary), [
+      'talmud-commentaries.rashi.berakhot',
+      'talmud-commentaries.tosafot.berakhot',
+    ]);
     final hebrew = _info('hbo', 'bible');
     expect(ids(hebrew, AidKind.dictionary), containsAll(['wikt-he', 'wikt-arc']));
     expect(ids(hebrew, AidKind.dictionary), isNot(contains('ubs-hebrew')));

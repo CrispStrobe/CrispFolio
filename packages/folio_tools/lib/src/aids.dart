@@ -159,6 +159,9 @@ List<Aid> aidsFor(
                     i.language == language ||
                     i.id == 'tagnt-notes'))
           Aid._(AidKind.commentary, entry: entry),
+    for (final entry in commentariesOn(text))
+      if (entry.info().licence.availableInCorpus(forStore: storeBuild))
+        Aid._(AidKind.commentary, entry: entry),
     if (text.references == 'bible')
       for (final reader in readers)
         if (reader != language)

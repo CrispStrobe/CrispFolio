@@ -45,8 +45,9 @@ Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 - **FD-32**: a better model for rabbinic Hebrew. Of the wrong words, 55 % need a better choice between known forms, and to weigh
   what is there already differently [does not help](DESIGN.md). The model reads 76 % of the seven samples right, the
   rules 81 %. Train it on all pointed works of Project Ben-Yehuda (DIA-06 in CrispEmbed), without those samples.
-- **More Hebrew from Sefaria**: unpointed, but free are Rashi and the Tosafists on the Talmud, Mishneh Torah and Midrash Rabbah.
-  Check the licence of each file. `sefaria-vocalized` has eight single books of commentaries that are now in
+- **More Hebrew from Sefaria**: the commentaries on the Talmud that number their comments and not the lines (Rashba, Ritva,
+  Ramban, Rabbeinu Chananel, Maharsha, Tosafot Rid, Rosh), as texts to read by themselves; or find the line by the words that each
+  comment begins with. Check the licence of each file. `sefaria-vocalized` has eight single books of commentaries that are now in
   `bible-commentaries` as a whole; its owner may want to drop them.
 - **Medieval Hebrew poets**: the dump of Project Ben-Yehuda has 10,687 more works by authors who died by 1925, among them
   Shmuel ha-Nagid, Ibn Gabirol, Judah Halevi and the Ibn Ezras. Most are single poems after modern scholarly editions. Join

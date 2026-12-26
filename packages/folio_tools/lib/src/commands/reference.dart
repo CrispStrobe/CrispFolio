@@ -360,7 +360,36 @@ Future<Json> _crossReferences(Library library, Json a) async {
   };
 }
 
+/// What the installed commentaries say on passages of a text that is not a Bible.
+Future<Json> _comments(Library library, Pack text, String ref) async {
+  final passages = text.resolve(ref);
+  if (passages.isEmpty) throw UserError('${text.info.id} has no passage "$ref"');
+  final commentaries = library.packs.where((p) => explains(p, text.info)).toList();
+  if (commentaries.isEmpty) throw UserError('No commentary on ${text.info.id} installed');
+  return {
+    'notes': [
+      for (final info in commentaries)
+        if (await openOnce(library, info.id) case final pack)
+          for (final p in passages)
+            for (final q in pack.find(text.refs[p]))
+              {
+                'id': info.id,
+                'title': info.title,
+                'language': info.language,
+                'ref': pack.refs[q],
+                'text': pack.passageText(q),
+                'licence': info.licence.id,
+                'attribution': info.attribution,
+              },
+    ],
+  };
+}
+
 Future<Json> _notes(Library library, Json a) async {
+  if (a['text'] case final String id) {
+    final text = await openOnce(library, id);
+    if (text.info.references != 'bible') return _comments(library, text, a['ref'] as String);
+  }
   final numbering = _numbering(a);
   final ends = _bibleRangeEnds(a['ref'] as String);
   if (ends == null) throw UserError('"${a['ref']}" is not a verse such as "John 1:1"');
