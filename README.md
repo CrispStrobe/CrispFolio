@@ -72,6 +72,34 @@ The app speaks English and German, as the device does or as chosen in the settin
 Flutter 3.50 or later: `cd app && flutter run`. On Linux the package `libsecret-1-dev` must be
 installed, since keys for services are kept in the keyring.
 
+## From a passage to its evidence
+
+In the details of a Bible verse or range, **Inspect words** opens an installed
+parallel edition at its own verse numbers. Select a word for its lexical entry.
+**Word by word** gives the analysis in the current text. Lemmas, glosses,
+Strong’s numbers and parsing depend on the edition. A passage correspondence
+does not by itself establish a word alignment.
+
+**Word study → Full concordance** lists every matching token in this edition.
+Select the book, written form or parsing chip to restrict results to that
+attribute of the selected word. Exact morphology ranks first, then exact
+spelling within each group. Turn ranking off for text order. The JSON export
+preserves the query, filters, source, zero-based token indices, one-based
+positions in each passage and up to five context tokens on each side.
+
+```sh
+./folio study sblgnt G3056 --section=JHN --samples=25 --offset=0
+```
+
+Use a bracketed token index from the output as `--anchor` for ranking.
+`--form` and `--morph` are exact filters. The same parameters work with MCP
+`word_study`. The breakdown covers the whole edition. Filters affect the
+examples and the JSON field `matching`.
+
+**Export passage study (Markdown)** collects the displayed editions,
+commentary and source credits. For a single verse it includes cross-reference
+previews. Private bookmarks and personal notes stay out of this export.
+
 ## Search and compare
 
 ```sh

@@ -1,0 +1,363 @@
+{
+  "licence": "CC-BY-SA-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "rights_evidence": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use",
+  "source": "Arabic Wikisource",
+  "missing_chapters": [
+    45
+  ],
+  "pages": [
+    {
+      "chapter": 1,
+      "title": "مقامات الحريري/المقامة الصنعانية",
+      "revid": 271752,
+      "timestamp": "2018-10-30T12:51:46Z",
+      "sha256": "7aaa58a93dee58d494805dbba97f43208a11ce3c8690f019cdb4bfc1995dd1ad"
+    },
+    {
+      "chapter": 2,
+      "title": "مقامات الحريري/المقامة الحلوانية",
+      "revid": 290040,
+      "timestamp": "2020-01-09T18:02:17Z",
+      "sha256": "8883556fc3776abcc0205894523ca72ea948c39ce56596b81fe368e3c26df464"
+    },
+    {
+      "chapter": 3,
+      "title": "مقامات الحريري/المقامة الدينارية",
+      "revid": 82619,
+      "timestamp": "2009-05-14T13:45:59Z",
+      "sha256": "473d1a8ca311a2a50f709ed72d8a4200bb4ba08704077f0d374a41c5d2ce4b3a"
+    },
+    {
+      "chapter": 4,
+      "title": "مقامات الحريري/المقامة الدمياطية",
+      "revid": 225152,
+      "timestamp": "2015-08-14T12:43:53Z",
+      "sha256": "6717a8d0720c8c19b89dce46efce3f226832fa774c65a830aec66572bd286b43"
+    },
+    {
+      "chapter": 5,
+      "title": "مقامات الحريري/المقامة الكوفية",
+      "revid": 288146,
+      "timestamp": "2019-10-14T19:34:56Z",
+      "sha256": "039910557d70f0fef20a9b07bd11752e5e5efeccf28d473675f74ae2dbd7a28f"
+    },
+    {
+      "chapter": 6,
+      "title": "مقامات الحريري/المقامة المراغية",
+      "revid": 82696,
+      "timestamp": "2009-05-14T13:48:03Z",
+      "sha256": "1cfd4a1d7945840d14f2846e2d3d195409387e869a9f172db33e86cd84593e14"
+    },
+    {
+      "chapter": 7,
+      "title": "مقامات الحريري/المقامة البرقعيدية",
+      "revid": 404662,
+      "timestamp": "2022-08-10T19:18:46Z",
+      "sha256": "bc21034c5740f88c782d24d35b9a906c71bedd3e26395cfbc6741e531f5d1e07"
+    },
+    {
+      "chapter": 8,
+      "title": "مقامات الحريري/المقامة المعرية",
+      "revid": 82702,
+      "timestamp": "2009-05-14T13:48:13Z",
+      "sha256": "bbdebaf6cfa228c09fe732801711a13be72a156b62edbbb37365a58093510c38"
+    },
+    {
+      "chapter": 9,
+      "title": "مقامات الحريري/المقامة الإسكندرية",
+      "revid": 404661,
+      "timestamp": "2022-08-10T19:16:43Z",
+      "sha256": "f2ea4f81aaae1577aafb03db6bc6734a3360d6ca047a665b54608c577c123eb5"
+    },
+    {
+      "chapter": 10,
+      "title": "مقامات الحريري/المقامة الرحبية",
+      "revid": 82625,
+      "timestamp": "2009-05-14T13:46:08Z",
+      "sha256": "f466317715ccc41a00e97874640e21f55299353af3e02f7d09dc87dc2d68d8ca"
+    },
+    {
+      "chapter": 11,
+      "title": "مقامات الحريري/المقامة الساوية",
+      "revid": 82640,
+      "timestamp": "2009-05-14T13:46:33Z",
+      "sha256": "7f5705d99e2edd7d1f8c78f6ea919cf967f8bc53014aea611f9b44f50ab0e57f"
+    },
+    {
+      "chapter": 12,
+      "title": "مقامات الحريري/المقامة الدمشقية",
+      "revid": 82613,
+      "timestamp": "2009-05-14T13:45:49Z",
+      "sha256": "b4b25281f4feac69b6371b40bc79d2894f7283384083b46be9b6a822b60acc32"
+    },
+    {
+      "chapter": 13,
+      "title": "مقامات الحريري/المقامة البغدادية",
+      "revid": 404670,
+      "timestamp": "2022-08-10T19:30:38Z",
+      "sha256": "12759fc244ca65bf033fb8974e05aa776e2437012dc1cef6ab95abe5da293bc6"
+    },
+    {
+      "chapter": 14,
+      "title": "مقامات الحريري/المقامة المكية",
+      "revid": 82708,
+      "timestamp": "2009-05-14T13:48:23Z",
+      "sha256": "ca06ffa6902e753a66faea616b71bfe0cea9651cdc29cc723d48ad2fe477a773"
+    },
+    {
+      "chapter": 15,
+      "title": "مقامات الحريري/المقامة الفرضية",
+      "revid": 82680,
+      "timestamp": "2009-05-14T13:47:38Z",
+      "sha256": "2e1bd0f3ecb4318de2be4ddaad004f555bc89592d71e071f26d46f104fa60ccb"
+    },
+    {
+      "chapter": 16,
+      "title": "مقامات الحريري/المقامة المغربية",
+      "revid": 82705,
+      "timestamp": "2009-05-14T13:48:18Z",
+      "sha256": "1fc0799776dd8a2d473a859bff65fa6f43651b93201a5c2a823bc1551d5a0ab5"
+    },
+    {
+      "chapter": 17,
+      "title": "مقامات الحريري/المقامة القهقرية",
+      "revid": 82687,
+      "timestamp": "2009-05-14T13:47:49Z",
+      "sha256": "23facba8585a1a6ff281a3b4bb6a6e5d01264c1d524af913bcc6612f0e94c31d"
+    },
+    {
+      "chapter": 18,
+      "title": "مقامات الحريري/المقامة السنجارية",
+      "revid": 82646,
+      "timestamp": "2009-05-14T13:46:41Z",
+      "sha256": "c833bee5afeaae212115fe3f022f1447ddbb507ed46c55307dfe33d491ffcb61"
+    },
+    {
+      "chapter": 19,
+      "title": "مقامات الحريري/المقامة النصيبية",
+      "revid": 82719,
+      "timestamp": "2009-05-14T13:48:38Z",
+      "sha256": "b7402588614d10586faa52ed7c8d629a6b9946347d0dc75dd725680acd0173bf"
+    },
+    {
+      "chapter": 20,
+      "title": "مقامات الحريري/المقامة الفارقية",
+      "revid": 82674,
+      "timestamp": "2009-05-14T13:47:29Z",
+      "sha256": "c63bc9529062f8ae49f60dc549e1c520d7dfd6fa59f7ae3e491be5d0b70e64eb"
+    },
+    {
+      "chapter": 21,
+      "title": "مقامات الحريري/المقامة الرازية",
+      "revid": 301699,
+      "timestamp": "2020-10-17T10:24:24Z",
+      "sha256": "ff52eeff29c55f96fd65fbe49efa67e218a5ce4faa4519b69889bd0c81670955"
+    },
+    {
+      "chapter": 22,
+      "title": "مقامات الحريري/المقامة الفراتية",
+      "revid": 82677,
+      "timestamp": "2009-05-14T13:47:33Z",
+      "sha256": "ecae6901fcd99385d8ad3306cc3a6d8068faf26f2673e4276c3a8133bc8ebbc5"
+    },
+    {
+      "chapter": 23,
+      "title": "مقامات الحريري/المقامة الشعرية",
+      "revid": 82652,
+      "timestamp": "2009-05-14T13:46:52Z",
+      "sha256": "ac4042cf7f4e9120af1db9316c974b34e10ccd11c133aade0f2cdbf8ca4b7e30"
+    },
+    {
+      "chapter": 24,
+      "title": "مقامات الحريري/المقامة القطيعية",
+      "revid": 82684,
+      "timestamp": "2009-05-14T13:47:43Z",
+      "sha256": "63094e658fa4291303e29a307941a99316fb9fcd98d082de6ea71a92f39143c4"
+    },
+    {
+      "chapter": 25,
+      "title": "مقامات الحريري/المقامة الكرجية",
+      "revid": 480807,
+      "timestamp": "2023-08-16T23:12:18Z",
+      "sha256": "f30652c3a371872ae4e2b1d70bdaed11f70fa6e3744d9abe00a58ae9611ebd38"
+    },
+    {
+      "chapter": 26,
+      "title": "مقامات الحريري/المقامة الرقطاء",
+      "revid": 301607,
+      "timestamp": "2020-10-12T12:50:27Z",
+      "sha256": "4dd814851c6d17b25a8e20f9ab41d890529d55554ac69a54318f4ce6a5093e30"
+    },
+    {
+      "chapter": 27,
+      "title": "مقامات الحريري/المقامة الوبرية",
+      "revid": 82725,
+      "timestamp": "2009-05-14T13:48:48Z",
+      "sha256": "9a482f98c4ab75b8f29b33dc1ef4ab740b14723ca018a2f0b404eec8e8b1214f"
+    },
+    {
+      "chapter": 28,
+      "title": "مقامات الحريري/المقامة السمرقندية",
+      "revid": 82643,
+      "timestamp": "2009-05-14T13:46:37Z",
+      "sha256": "c31359636ff80c4de432fe70634bb7c55222014e0f486be95d429e9a91bd721d"
+    },
+    {
+      "chapter": 29,
+      "title": "مقامات الحريري/المقامة الواسطية",
+      "revid": 82722,
+      "timestamp": "2009-05-14T13:48:43Z",
+      "sha256": "c088108ea7c8d56565398f96a59c188ca631225face0a4abbd50a0ba50e1e931"
+    },
+    {
+      "chapter": 30,
+      "title": "مقامات الحريري/المقامة الصورية",
+      "revid": 82665,
+      "timestamp": "2009-05-14T13:47:14Z",
+      "sha256": "172733320a36ee72991453a52505c32f842637fc9c72f5eab955e3ef4afaefc0"
+    },
+    {
+      "chapter": 31,
+      "title": "مقامات الحريري/المقامة الرملية",
+      "revid": 82631,
+      "timestamp": "2009-05-14T13:46:18Z",
+      "sha256": "4f4f51a32a5075b0234bff7f25184944aed252e6538107c55e0ff5c9ce507457"
+    },
+    {
+      "chapter": 32,
+      "title": "مقامات الحريري/المقامة الطيبية",
+      "revid": 82668,
+      "timestamp": "2009-05-14T13:47:19Z",
+      "sha256": "dd751e315f778132ea4263759c3dd3db4ba692a553d70777bae3f79fdead0fab"
+    },
+    {
+      "chapter": 33,
+      "title": "مقامات الحريري/المقامة التفليسية",
+      "revid": 404664,
+      "timestamp": "2022-08-10T19:28:34Z",
+      "sha256": "92bfe8e989e43f26f50e9ce308e75928cfebdc884a6653802493e927fc2f5351"
+    },
+    {
+      "chapter": 34,
+      "title": "مقامات الحريري/المقامة الزبيدية",
+      "revid": 82634,
+      "timestamp": "2009-05-14T13:46:22Z",
+      "sha256": "39ae18f263d784565434dbca69aa2b1d4d97718b8742471a2857238a3f1f40dc"
+    },
+    {
+      "chapter": 35,
+      "title": "مقامات الحريري/المقامة الشيرازية",
+      "revid": 82655,
+      "timestamp": "2009-05-14T13:46:58Z",
+      "sha256": "2cd282b434db2c2ccb22acf92887749d21f193dbe6c821f60a5122d3d25145c7"
+    },
+    {
+      "chapter": 36,
+      "title": "مقامات الحريري/المقامة الملطية",
+      "revid": 283130,
+      "timestamp": "2019-05-21T18:35:42Z",
+      "sha256": "cd083ca91b6845feac10204395623d850539653fcd33a539954516c3a7e2c7a8"
+    },
+    {
+      "chapter": 37,
+      "title": "مقامات الحريري/المقامة الصعدية",
+      "revid": 130701,
+      "timestamp": "2011-10-07T04:15:54Z",
+      "sha256": "014a7f05fb6e380e3e439a0659619291e80b5eacb9cc0b213155ba5d60b20439"
+    },
+    {
+      "chapter": 38,
+      "title": "مقامات الحريري/المقامة المروية",
+      "revid": 410332,
+      "timestamp": "2022-10-20T21:30:29Z",
+      "sha256": "58df1222b6b5ce6197c0f2b3e53589ee515a05ce29f313ab81106b762fa5dccb"
+    },
+    {
+      "chapter": 39,
+      "title": "مقامات الحريري/المقامة العمانية",
+      "revid": 82671,
+      "timestamp": "2009-05-14T13:47:25Z",
+      "sha256": "0b755e999a8e770515840e2fc7cc4c8fe2e768c89d9808b8da7767281600351f"
+    },
+    {
+      "chapter": 40,
+      "title": "مقامات الحريري/المقامة التبريزية",
+      "revid": 404665,
+      "timestamp": "2022-08-10T19:28:39Z",
+      "sha256": "53aeb0e97c57e4b344bd8aa1eb115dcc39b68a9b2f0b5a9a3183db585a0a94b8"
+    },
+    {
+      "chapter": 41,
+      "title": "مقامات الحريري/المقامة التنيسية",
+      "revid": 404663,
+      "timestamp": "2022-08-10T19:28:29Z",
+      "sha256": "bd438e0b58f5a78464c6b12fe97001ebdd0f3fd31f258862e82d3b0c3f1ed707"
+    },
+    {
+      "chapter": 42,
+      "title": "مقامات الحريري/المقامة النجرانية",
+      "revid": 82714,
+      "timestamp": "2009-05-14T13:48:33Z",
+      "sha256": "5408d95c0f805e335923ee318e7da4e79d0ee14e214094ca935a4b4815612b4d"
+    },
+    {
+      "chapter": 43,
+      "title": "مقامات الحريري/المقامة البكرية",
+      "revid": 404666,
+      "timestamp": "2022-08-10T19:29:25Z",
+      "sha256": "0206e9fbf1b566a701d79243f2c11624aee81facd42e5835363aaf5ddf7bfb95"
+    },
+    {
+      "chapter": 44,
+      "title": "مقامات الحريري/المقامة الشتوية",
+      "revid": 82649,
+      "timestamp": "2009-05-14T13:46:47Z",
+      "sha256": "7c12d62840425863e27879d82f27024fe4c8d54a717d6da199ee7b5bd22565a6"
+    },
+    {
+      "chapter": 46,
+      "title": "مقامات الحريري/المقامة الحلبية",
+      "revid": 82607,
+      "timestamp": "2009-05-14T13:45:39Z",
+      "sha256": "d6d260750408446b9d5c3748550cd3a135e4eed8264c6939cbcc2ef30a8bc5e0"
+    },
+    {
+      "chapter": 47,
+      "title": "مقامات الحريري/المقامة الحجرية",
+      "revid": 82601,
+      "timestamp": "2009-05-14T13:45:30Z",
+      "sha256": "f43f66779a4eedc9741278c9575d3fecd8616c2ce03a03c5622bcd10480eecf8"
+    },
+    {
+      "chapter": 48,
+      "title": "مقامات الحريري/المقامة الحرامية",
+      "revid": 82604,
+      "timestamp": "2009-05-14T13:45:34Z",
+      "sha256": "6f0cd7daa37abaf8b7287cfba935cced0daab6d21de8e1167007f475c629cddf"
+    },
+    {
+      "chapter": 49,
+      "title": "مقامات الحريري/المقامة الساسانية",
+      "revid": 82637,
+      "timestamp": "2009-05-14T13:46:28Z",
+      "sha256": "d5f9b668b8e2bfc748ef090e025fb3cc4e903d79721d22abac1120b2125760e8"
+    },
+    {
+      "chapter": 50,
+      "title": "مقامات الحريري/المقامة البصرية",
+      "revid": 404669,
+      "timestamp": "2022-08-10T19:30:20Z",
+      "sha256": "827f96351259fd4f3a0e899a716e958d154e994d86308a6ff04e8bf35746cc59"
+    }
+  ],
+  "work": {
+    "author_id": "al-hariri",
+    "author": "Abū Muḥammad al-Ḥarīrī",
+    "work_id": "maqamat",
+    "title": "Maqāmāt al-Ḥarīrī"
+  },
+  "scope": "49 of 50 maqāmāt (chapter 45 absent; chapter 31 al-Ramliyya present).",
+  "source_title": "مقامات الحريري",
+  "snapshot": "maqamat.json"
+}

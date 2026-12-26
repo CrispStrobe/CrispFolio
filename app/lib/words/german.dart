@@ -1,5 +1,12 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Inspect words in {0}': 'Wörter in {0} untersuchen',
+  'Sources and licences': 'Quellen und Lizenzen',
+  'Export passage study (Markdown)': 'Stellenvergleich exportieren (Markdown)',
+  'Rank by parsing and form': 'Nach Analyse und Wortform ordnen',
+  '{0} of {1} occurrences': '{0} von {1} Belegen',
+  'Export concordance (JSON)': 'Konkordanz exportieren (JSON)',
+  'Full concordance': 'Vollständige Konkordanz',
   'Facsimiles': 'Faksimiles',
   'Anonymous': 'Anonym',
   'Various authors': 'Verschiedene Verfasser',
@@ -110,6 +117,8 @@ const german = {
   'Catalogue': 'Katalog',
   'All sources': 'Alle Quellen',
   'All languages': 'Alle Sprachen',
+  'Tier A · permissive': 'Stufe A · freizügige Lizenzen',
+  'Tier B · extended open': 'Stufe B · weitere offene Lizenzen',
   'All licences': 'Alle Lizenzen',
   'Clear': 'Leeren',
   'Reset': 'Zurücksetzen',

@@ -583,7 +583,12 @@ class _WordDetailsState extends State<_WordDetails> {
     final code = byForm ? null : part['morph'];
     final meaning = code == null ? null : explainMorphology(code, part['lang'] ?? info.language);
     final query = byForm ? '"${part['text']}"' : _formsQuery(part);
-    final studyTarget = byForm ? part['text'] : part['strong'] ?? part['lemma'];
+    final strong = part['strong'];
+    final studyTarget = byForm
+        ? part['text']
+        : strong != null && isStrongNumber(strong)
+        ? strong
+        : part['lemma'];
     Widget arabic(String text) => Text(
       text,
       textDirection: TextDirection.rtl,
@@ -805,7 +810,7 @@ class _WordDetailsState extends State<_WordDetails> {
     final arranged = tables.fold(0, (n, t) => n + t.count) == study.total;
     final language = _pack.info.language;
     final entry = _lexemes[index];
-    final other = _arabic ? widget.beside?.call(_pack) : null;
+    final other = widget.beside?.call(_pack);
 
     final theme = Theme.of(context).textTheme;
     await showDialog<void>(
@@ -872,6 +877,28 @@ class _WordDetailsState extends State<_WordDetails> {
                     ],
                   ),
                 ],
+                if (study.total > 0)
+                  TextButton.icon(
+                    icon: const Icon(Icons.manage_search),
+                    label: Text(tr('Full concordance')),
+                    onPressed: () async {
+                      final token = await Navigator.of(context).push<int>(
+                        MaterialPageRoute(
+                          builder: (_) => _Concordance(
+                            _pack,
+                            target,
+                            byForm,
+                            widget.detail.word!.$2 + index,
+                            (t) => other == null ? null : _studyParallel(t, other),
+                          ),
+                        ),
+                      );
+                      if (token != null && context.mounted && mounted) {
+                        Navigator.pop(context);
+                        widget.onVisit(token);
+                      }
+                    },
+                  ),
                 if (study.samples.isNotEmpty) ...[
                   const SizedBox(height: 12),
                   Text(tr(_arabic ? 'Concordance' : 'Example passages'), style: theme.titleSmall),

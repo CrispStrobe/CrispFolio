@@ -299,7 +299,8 @@ const frenchMessages = {
   'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism':
       'Commentaires sur le Guide des égarés, Sefer Yetsirah, droit juif et mystique',
   'Vocalized Arabic texts': 'Textes arabes vocalisés',
-  'Hadith, sermons, letters, sayings and audiobook transcription with supplied vowel marks': 'Hadiths, sermons, lettres, sentences et transcription de livre audio avec les voyelles des sources',
+  'Classical Arabic prose, law, hadith, sermons and letters with supplied vowel marks':
+      'Prose classique arabe, droit, hadiths, sermons et lettres avec les voyelles des sources',
   'Aramaic Targums': 'Targoums araméens',
   'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings': 'Les traductions araméennes de la Bible hébraïque avec points-voyelles : Onkelos, Jonathan sur les Prophètes, fragments du Yeroushalmi et ceux des Écrits',
   'Hebrew commentaries on the Bible': 'Commentaires hébraïques de la Bible',
