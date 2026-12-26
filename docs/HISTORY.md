@@ -11,8 +11,8 @@ Completed plan items and lanes, newest first.
   `place`. If several manuscripts have a text, each place has its siglum: `S: fol. 7v; P: fol. 12rb`.
 - **Where the places come from.** SCTA texts: the pages and columns of the manuscripts and early prints. Migne from
   Wikisource: the letters, where the pages have them (about half of the texts). Scans of Migne: the letters between the
-  columns, and where one was not recognised, the regular distance of the others. Cusanus 1514: the leaves of its volumes 1
-  and 3 (two of the three have running heads with numbers), 592 sides. Other TEI and First1KGreek texts: every page or
+  columns, and where one was not recognised, the regular distance of the others. Cusanus 1514: the leaves of volumes 1 and 3,
+  592 sides. (The scan lacks volume 2; that it had all three was wrong.) Other TEI and First1KGreek texts: every page or
   milestone with a side (`112r`). The program can do all this; the packs offered for download were made before.
 - **Patrologia Graeca: the legible columns, with their numbers.** Of 62 volumes there is only the text recognition of the
   Internet Archive. In 59 of them it took Greek letters for Latin ones (`rov Kvplov`), in volumes 41 to 43 (Epiphanius)
