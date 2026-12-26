@@ -54,3 +54,21 @@ List<int> addPassage(
   }
   return [for (final mark in marks) first + spans.where((s) => s.end <= mark).length];
 }
+
+/// Stands in a text for the place of a note, see [addNoted].
+const noteMark = '\uE000';
+
+/// Adds [text] to the pack as one passage, with its [notes] at the words that
+/// they follow. A [noteMark] stands for each of them, in their order.
+void addNoted(PackBuilder pack, String ref, String text, List<({String n, String text})> notes) {
+  final parts = text.split(noteMark), marks = <int>[];
+  for (final part in parts.take(parts.length - 1)) {
+    marks.add((marks.lastOrNull ?? 0) + part.length);
+  }
+  final tokens = addPassage(pack, ref, parts.join(), marks: marks);
+  for (final (i, token) in tokens.indexed) {
+    pack.annotations.add(
+      Annotation('note', token, token, {'n': notes[i].n, 'text': notes[i].text}),
+    );
+  }
+}

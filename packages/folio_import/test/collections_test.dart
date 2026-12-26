@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:test/test.dart';
@@ -164,6 +165,27 @@ void main() {
     expect(refsOf(Pack.open(r.pack.build())), ['1.toc.1', '1.toc2.1', '1.1']);
   });
 
+  test('a numbered part that is too long for one passage is divided into its paragraphs', () {
+    Pack read(int words) {
+      final long = List.filled(words, 'λόγος').join(' ');
+      return Pack.open(
+        importTei(
+          '<TEI><text><body><div type="textpart" n="2"><head>ΑΝΤΙΦΑΝΗΣ</head><head>ΑΓΡΟΙΚΟΣ</head>'
+          '<p>1 $long</p><lg><l>καὶ πρῶτα μὲν</l><l>αἴρω</l></lg><p>. . .</p><p>2 λόγος</p></div>'
+          '<div type="textpart" n="3"><head>ΑΛΕΞΙΣ</head><p>α</p><p>β</p></div></body></text></TEI>',
+          named('csel').entry(at('')).info(),
+          cited: true,
+        ).pack.build(),
+      );
+    }
+
+    final long = read(5000);
+    expect(refsOf(long), ['2.head1', '2.head2', '2.p1', '2.l1', '2.l2', '2.p2', '2.p3', '3.head1']);
+    // What has no word is there, too.
+    expect(long.passageText(5), '. . .');
+    expect(refsOf(read(100)), ['2.head1', '2.head2', '3.head1']);
+  });
+
   test('a file that has its end twice is read to the first', () {
     final r = importTei(
       '<TEI><text><body><p n="1">Encolpius</p></body></text></TEI>\n</body></text></TEI>',
@@ -255,6 +277,69 @@ void main() {
     expect(pack.passageText(0), 'ואלה כֵּן (שם):\nשמות. לֹא');
   });
 
+  test('a commentary can have introductions, and several books in one file', () {
+    ImportResult read(Map<String, String> files) => importVerseCommentary(
+      files,
+      named('bible-commentaries').entry(at('', language: 'he')).info(),
+    );
+    final whole = Pack.open(
+      read({
+        '':
+            '{"text":{"Introduction":[["פתיחה"],"",["עוד"]],"Bereshit":[["תרגום"],[["פירוש","אחר"]]],'
+            '"Exodus":[[[["עמוק"]]]],"Leviticus":[]}}',
+      }).pack.build(),
+    );
+    expect(refsOf(whole), ['GEN.0.1', 'GEN.0.2', 'GEN.1.1', 'GEN.2.1', 'EXO.1.1']);
+    expect(whole.passageText(3), 'פירוש\nאחר');
+    expect(whole.annotations.single.data, {'text': 'Introduction'});
+    final noted = Pack.open(
+      read({
+        'GEN':
+            '{"text":[[["<b>ברא</b> אלהים <sup class=\\"footnote-marker\\">א</sup>'
+            '<i class=\\"footnote\\"> הערה <b>אחת</b></i> את","סוף'
+            '<sup class=\\"footnote-marker\\">ב</sup><i class=\\"footnote\\">שתים</i>"]]]}',
+      }).pack.build(),
+    );
+    expect(noted.passageText(0), 'ברא אלהים את\nסוף');
+    expect(
+      [for (final a in noted.annotationsOf(0)) (a.type, a.start, a.data['n'], a.data['text'])],
+      [('note', 2, 'א', 'הערה אחת'), ('note', 4, 'ב', 'שתים')],
+    );
+    final book = Pack.open(
+      read({
+        'ISA': '{"text":{"Prelude":["ראשון"],"Foreword":["שני"],"":[[["פירוש"]]]}}',
+      }).pack.build(),
+    );
+    expect(refsOf(book), ['ISA.0.1', 'ISA.0.2', 'ISA.1.1']);
+  });
+
+  test('Targums and commentaries name a file for each book', () async {
+    for (final (id, count, references) in [
+      ('targums', 4, 'bible'),
+      ('bible-commentaries', 33, 'commentary'),
+      ('sefaria-pointed', 10, 'plain'),
+    ]) {
+      final works = await worksOf(named(id));
+      expect(works, hasLength(count));
+      for (final work in works) {
+        expect(work.references, references, reason: work.id);
+        for (final file in work.place.split('|')) {
+          expect(file, matches(r'^([A-Z1-3]{3})?=\w.*/Hebrew/.*\.json$'), reason: work.id);
+        }
+      }
+    }
+    final onkelos = (await worksOf(named('targums'))).first;
+    final asked = <Uri>[];
+    final result = await named('targums').entry(onkelos).build((uri, {range}) async {
+      asked.add(uri);
+      return utf8.encode('{"text":[["בְּקַדְמִין"]]}');
+    });
+    expect(asked.map((u) => u.toString()).toSet(), hasLength(5));
+    expect(refsOf(Pack.open(result.pack.build())), [
+      for (final book in ['GEN', 'EXO', 'LEV', 'NUM', 'DEU']) '$book.1.1',
+    ]);
+  });
+
   test('sources with the same name have different copies', () async {
     final names = <String>{};
     await expectLater(
@@ -296,7 +381,7 @@ void main() {
 
   test('the Latin fathers have their packs in our mirror', () async {
     final collection = named('migne-fathers'), works = await worksOf(collection);
-    expect(works, hasLength(238));
+    expect(works, hasLength(305));
     expect(
       {for (final w in works) w.author},
       {
@@ -332,6 +417,43 @@ void main() {
         'Caesarius Arelatensis',
         'Paulus Orosius',
         'Venantius Fortunatus',
+        'Adamnanus Hiiensis',
+        'Aldhelmus Schireburnensis',
+        'Ambrosiaster',
+        'Arnobius Iunior',
+        'Bonifacius Moguntinus',
+        'Braulio Caesaraugustanus',
+        'Chromatius Aquileiensis',
+        'Columbanus',
+        'Defensor Locociagensis',
+        'Dracontius',
+        'Ennodius Ticinensis',
+        'Eugippius',
+        'Facundus Hermianensis',
+        'Faustus Rhegiensis',
+        'Gaudentius Brixiensis',
+        'Hildefonsus Toletanus',
+        'Jonas Bobiensis',
+        'Julianus Toletanus',
+        'Justus Urgellensis',
+        'Vettius Aquilinus Juvencus',
+        'Liberatus Carthaginensis',
+        'Mamertus Claudianus',
+        'Optatus Milevitanus',
+        'Pacianus Barcilonensis',
+        'Paulus Vinfridus',
+        'Philastrius Brixiensis',
+        'Phoebadius Aginnensis',
+        'Iulianus Pomerius',
+        'Possidius Calamensis',
+        'Primasius Adrumetanus',
+        'Ruricius',
+        'Salonius Viennensis',
+        'Coelius Sedulius',
+        'Taio Caesaraugustanus',
+        'Tichonius',
+        'Valerianus Cemeliensis',
+        'Vigilius Tapsensis',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('beda-de-templo')));
@@ -346,7 +468,7 @@ void main() {
 
   test('the Carolingian writers have their packs in our mirror', () async {
     final collection = named('migne-carolingian'), works = await worksOf(collection);
-    expect(works, hasLength(168));
+    expect(works, hasLength(247));
     expect(
       {for (final w in works) w.author},
       {
@@ -365,6 +487,39 @@ void main() {
         'Remigius Lugdunensis',
         'Odo Cluniacensis',
         'Haymo Halberstatensis',
+        'Smaragdus',
+        'Atto Vercellensis',
+        'Flodoardus Remensis',
+        'Angelomus Luxovensis',
+        'Amalarius Metensis',
+        'Walafridus Strabo',
+        'Sedulius Scotus',
+        'Ratherius Veronensis',
+        'Regino Prumiensis',
+        'Freculphus Lexoviensis',
+        'Christianus Stabulensis',
+        'Einhardus',
+        'Theodulfus Aurelianensis',
+        'Benedictus Anianensis',
+        'Notkerus Balbulus',
+        'Liutprandus Cremonensis',
+        'Thietmarus Merseburgensis',
+        'Widukindus Corbeiensis',
+        'Nithardus',
+        'Hucbaldus S. Amandi',
+        'Amulo Lugdunensis',
+        'Heterius Uxamensis',
+        'Dungalus Reclusus',
+        'Hrotsvitha Gandeshemensis',
+        'Abbo Sangermanensis',
+        'Abbo Floriacensis',
+        'Aimoinus Floriacensis',
+        'Grimlaicus',
+        'Rembertus Hamburgensis',
+        'Hericus Antissiodorensis',
+        'Ruotgerus Coloniensis',
+        'Johannes Hymmonides',
+        'Joannes Italus',
       },
     );
     final entry = collection.entry(works.firstWhere((w) => w.id.endsWith('eriugena-versus')));
@@ -544,6 +699,63 @@ void main() {
     final pack = Pack.open(plain.pack.build());
     expect(refsOf(pack), ['1', '2']);
     expect(pack.passageText(0), 'שלום עולם');
+  });
+  test('pointed works of Project Ben-Yehuda, checked against their digest', () async {
+    final collection = named('ben-yehuda-pointed');
+    final works = await worksOf(collection);
+    expect(works, hasLength(392));
+    for (final w in works) {
+      expect(w.place, matches(RegExp(r'^txt/p\d+/m\d+\.txt\|[0-9a-f]{64}$')), reason: w.id);
+      expect(w.edition, isNotNull, reason: w.id);
+    }
+    expect(collection.entry(works.first).info().licence.storeSafe, isTrue);
+    expect(works.where((w) => w.author!.contains('Ravnicky')), hasLength(6));
+
+    const text = 'כּוֹתֶרֶת\n\t\nשָׁלוֹם\n\n\n את הטקסט: https://benyehuda.org/read/1';
+    final work = Work(
+      'ben-yehuda-pointed.test\the\t1\tA\tT\tE\t'
+      'txt/p1/m1.txt|${sha256.convert(utf8.encode(text))}',
+    );
+    Future<Pack> open(String body) async => Pack.open(
+      (await collection.entry(work).build((uri, {range}) async {
+        expect(uri.host, 'raw.githubusercontent.com');
+        expect(uri.path, endsWith('/txt/p1/m1.txt'));
+        return Uint8List.fromList(utf8.encode(body));
+      })).pack.build(),
+    );
+    expect((await open(text)).passageText(0), 'שָׁלוֹם');
+    await expectLater(open('$text '), throwsFormatException);
+  });
+  test('notes of Project Ben-Yehuda stand at their words', () {
+    final result = importBenYehuda(
+      'שִׁיר1\n\t\n\n\n\nאָמַר2 לוֹ בִּשְׁנַת 1902.\n\n\nעֲקִיבָא 4\nנִחַמְתָּנוּ\n\n\n* * *\n\n\n'
+      'סוֹף\n\n\n\n\n\n\nשם&nbsp;השיר &nbsp;↩︎\n\n\n\nרבי\nעקיבא &nbsp;↩︎\n\n\n\n'
+      'אבוד &nbsp;↩︎\n\n\n\nשני &nbsp;↩︎\n\n\n\nאת הטקסט https://benyehuda.org/read/1\n',
+      PackInfo(
+        id: 'pby-notes',
+        title: 'Test',
+        language: 'he',
+        licence: Licence.parse('LicenseRef-Public-Domain'),
+        attribution: 'Test',
+        source: 'Test',
+      ),
+    );
+    final pack = Pack.open(result.pack.build());
+    expect(
+      [for (var p = 0; p < pack.passageCount; p++) pack.passageText(p)],
+      ['אָמַר לוֹ בִּשְׁנַת 1902.', 'עֲקִיבָא נִחַמְתָּנוּ', 'סוֹף'],
+    );
+    expect(
+      [
+        for (var p = 0; p < pack.passageCount; p++)
+          for (final a in pack.annotationsOf(p)) (p, a.start, a.data['n'], a.data['text']),
+      ],
+      [(0, 0, '1', 'שם השיר'), (0, 1, '2', 'רבי עקיבא'), (1, 5, '4', 'שני'), (2, 7, '3', 'אבוד')],
+    );
+    expect(result.warnings, {
+      'part without words left out': 1,
+      'note whose place in the text is not found': 1,
+    });
   });
   test('additional Greek NT editions and Sefaria Hebrew collections', () async {
     final greek = await worksOf(named('greek-nt-editions'));

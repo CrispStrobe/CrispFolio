@@ -30,20 +30,30 @@ See [ARABIC_VOCALIZED.md](ARABIC_VOCALIZED.md) for all eight acquisition lanes, 
 
 Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, source and edition:
 
-- **Migne beside the critical editions**: "Homiliae in Exodum" and "Selecta in Exodum" of Origen, the
-  volumes of Augustine and Jerome that the Patrologia names differently in two of our sources. Each
-  title needs a look into both texts, so `work_titles.dart` has only the certain ones.
+- **Who speaks in a catena.** The 30 *catenae* on the New Testament name each Father within the text, before his words
+  (`Ὠριγένους.`), hundreds of times in one. One place for each author, as in the collections of fragments, does not fit:
+  mark the names as speakers, so that the search can be limited to one Father and the reader says whose words these are.
+- **Who else is only in collections**: the lyric and tragic poets whom Bergk and Nauck have in passing, and the
+  authors in the *Anthologia Graeca*.
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
 - **FD-30**: the model for rabbinic Hebrew is now as good as `marks-older-hebrew` for the Bible, too (77.0 against
   76.7 % of five books, after the rest of `wlc` and `mishnah`). Decide whether one of them is enough.
+- **FD-31**: let the app offer the pointed commentaries to learn from (`moreMarksFor`). They help with
+  [other works, too](DESIGN.md): 84.8 instead of 81.9 % of the words. Choose which are worth their size (Rashi and Or HaChaim
+  first), and check whether the model is still needed beside them.
+- **More Hebrew from Sefaria**: unpointed, but free are Rashi and the Tosafists on the Talmud, Mishneh Torah and Midrash Rabbah.
+  Check the licence of each file. `sefaria-vocalized` has eight single books of commentaries that are now in
+  `bible-commentaries` as a whole; its owner may want to drop them.
+- **Medieval Hebrew poets**: the dump of Project Ben-Yehuda has 10,687 more works by authors who died by 1925, among them
+  Shmuel ha-Nagid, Ibn Gabirol, Judah Halevi and the Ibn Ezras. Most are single poems after modern scholarly editions. Join
+  them to one text for each author, after checking the rights of the editions.
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
-- Item 11: further Latin authors from Wikisource after Migne: next Tertullian (from the pages of his chapters), Ambrosiaster,
-  Primasius, Eugippius, Julian of Toledo, Ildefonsus, Walafrid, Sedulius Scotus, Atto and Smaragdus. They are found in the
-  dump of Wikisource (docs/SOURCES.md).
+- Item 11: further Latin authors from Wikisource after Migne: next Tertullian, whose
+  pages on Wikisource only point to the pages of the scan; then writers of the 11th and 12th centuries that no other collection has. They are found in the dump of Wikisource (docs/SOURCES.md).
 
 ### Backlog
 
@@ -72,12 +82,10 @@ Branch `claude/inspiring-keller-2jkkp9`:
    the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same.
    Taken by `claude/sweet-newton-v8q165`: the Greek of 59 volumes of the Patrologia Graeca, which needs a program
    that reads Greek and the pictures of the pages.
-   Open: the finished packs of `migne-fathers` and `migne-carolingian` made again, so that they have the letters A to D
-   that about half of these texts have in Wikisource.
    Taken next, in this order:
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
-   now (docs/SOURCES.md): some 3,100 pages are not here yet. Each work needs a look at its division and at whether its Latin is sound
+   now (docs/SOURCES.md): some 3,000 pages are not here yet. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (OCR of the

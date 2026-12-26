@@ -15,6 +15,7 @@ import html
 import json
 import os
 import re
+import runpy
 import sys
 import zipfile
 from concurrent.futures import ProcessPoolExecutor
@@ -95,6 +96,11 @@ LANGUAGES = {'grc': 'grc', 'gre': 'grc', 'lat': 'la', 'eng': 'en', 'fre': 'fr', 
              'spa': 'es', 'mul': 'la', 'far': 'fa', 'heb': 'he', 'ara': 'ar', 'cop': 'cop', 'por': 'pt'}
 
 
+# Authors with a number of their own and the name of another one: this is the commentator on
+# the Psalms from the fifth century, not Arnobius of Sicca.
+NAMESAKES = {'stoa0034a': 'Arnobius the Younger'}
+
+
 def cts(repo, taken=''):
     base = SRC + repo.split('/')[1]
     for f in sorted(glob.glob(base + '/data/*/*/*.xml')):
@@ -111,6 +117,7 @@ def cts(repo, taken=''):
                       w, re.S)
         entry = m[2] if m else ''
         author = find(r'<ti:groupname[^>]*>(.*?)</ti:groupname>', g) or find(r'<author\b[^>]*>(.*?)</author>', head)
+        author = NAMESAKES.get(name.split('.')[0], author)
         title = find(r'<ti:title[^>]*>(.*?)</ti:title>', w) or find(r'<title\b[^>]*>(.*?)</title>', head)
         about = find(r'<ti:description[^>]*>(.*?)</ti:description>', entry)
         if not about:
@@ -147,6 +154,34 @@ FURTHER = {
 }
 
 
+# The collections of fragments: some have the name of the editor in two forms, no number of the
+# volume, or `GRACORUM`.
+FRAGMENTS = {
+    'comicorumatticorum-1': ('Theodor Kock', 'Comicorum Atticorum Fragmenta, vol. 1', 'Antiquae Comoediae Fragmenta, 1880'),
+    'comicorumatticorum-2': ('Theodor Kock', 'Comicorum Atticorum Fragmenta, vol. 2', 'Novae Comoediae Fragmenta, 1884'),
+    'comicorumatticorum-3': ('Theodor Kock', 'Comicorum Atticorum Fragmenta, vol. 3', '1888'),
+    'fragmentevorsokratiker-1': ('Hermann Diels', 'Die Fragmente der Vorsokratiker, vol. 1', '1912'),
+    'fragmentevorsokratiker-2': ('Hermann Diels', 'Die Fragmente der Vorsokratiker, vol. 2', '1912'),
+    'kinkel-epicorum': ('Gottfried Kinkel', 'Epicorum Graecorum Fragmenta', '1877'),
+    'meineke-fcg1': ('August Meineke', 'Fragmenta Comicorum Graecorum, vol. 1', '1839'),
+    'meineke-fcg2': ('August Meineke', 'Fragmenta Comicorum Graecorum, vol. 2', '1839'),
+    'meineke-fcg3': ('August Meineke', 'Fragmenta Comicorum Graecorum, vol. 3', '1840'),
+    'meineke-fcg4': ('August Meineke', 'Fragmenta Comicorum Graecorum, vol. 4', '1841'),
+    'nauck-tragicorvm-graecorvm-fragmenta': ('August Nauck', 'Tragicorum Graecorum Fragmenta', '1889'),
+    'poetae-lyrici-graeci-1-pindari-carmina': ('Pindar', 'Carmina', 'Poetae Lyrici Graeci 1, ed. Otto Schroeder, 1923'),
+    'poetae-lyrici-graeci-3': ('Theodor Bergk', 'Poetae Lyrici Graeci, vol. 3', '1882'),
+    'poetaelyrici-2': ('Theodor Bergk', 'Poetae Lyrici Graeci, vol. 2', '1882'),
+    'romanorumreliquiae-1': ('Hermann Peter', 'Historicorum Romanorum Reliquiae, vol. 1', '1914'),
+    'romanorumreliquiae-2': ('Hermann Peter', 'Historicorum Romanorum Reliquiae, vol. 2', '1906'),
+    'stoicorumveterum-1': ('Hans von Arnim', 'Stoicorum Veterum Fragmenta, vol. 1', '1964'),
+    'stoicorumveterum-2': ('Hans von Arnim', 'Stoicorum Veterum Fragmenta, vol. 2', '1964'),
+    'stoicorumveterum-3': ('Hans von Arnim', 'Stoicorum Veterum Fragmenta, vol. 3', '1964'),
+    'the-fragments-of-sophocles-1': ('Sophocles', 'Fragments, vol. 1', 'ed. A. C. Pearson, 1917'),
+    'the-fragments-of-sophocles-2': ('Sophocles', 'Fragments, vol. 2', 'ed. A. C. Pearson, 1917'),
+    'the-fragments-of-sophocles-3': ('Sophocles', 'Fragments, vol. 3', 'ed. A. C. Pearson, 1917'),
+}
+
+
 def editions():
     yield from cts('OpenGreekAndLatin/Latin/260baf3e528ad97733f25801a32524d4a47bbc21')
     for repo, (commit, language) in FURTHER.items():
@@ -165,14 +200,15 @@ def editions():
             date = find(r'<sourceDesc\b.*?<date\b[^>]*>(.*?)</date>', head)
             name = os.path.basename(f)[:-4]
             lang = 'la' if 'romanorum' in name else language
-            yield row(f'ogl.{slug(name)}', lang, os.path.getsize(f), author, short('; '.join(own) or series, 150),
-                      ', '.join(p for p in (series if own else '', date) if p),
+            author, title, edition = FRAGMENTS.get(slug(name), (
+                author, short('; '.join(own) or series, 150), ', '.join(p for p in (series if own else '', date) if p)))
+            yield row(f'ogl.{slug(name)}', lang, os.path.getsize(f), author, title, edition,
                       f'OpenGreekAndLatin/{repo}/{commit}/{os.path.relpath(f, SRC + repo)}')
     yield row('marmor-parium', 'grc', os.path.getsize(SRC + 'DigitalMarmorParium/EpiDoc_versions/dmp_ig_12_5_444.xml'),
               '', 'Marmor Parium', 'IG XII 5, 444, after F. Hiller von Gaertringen',
               'OpenGreekAndLatin/DigitalMarmorParium/52a595ec650a86c4b89cdaf2f6ada2e045cb065e/'
               'EpiDoc_versions/dmp_ig_12_5_444.xml', '', 'Digital Marmor Parium, Monica Berti, CC BY-SA 4.0')
-    yield row('ldlt.bellum-alexandrinum', 'la', os.path.getsize(SRC + 'caesar-balex/ldlt-balex.xml'), '',
+    yield row('ldlt.bellum-alexandrinum', 'la', os.path.getsize(SRC + 'caesar-balex/ldlt-balex.xml'), 'Pseudo-Caesar',
               'Bellum Alexandrinum', 'ed. Cynthia Damon and others, Library of Digital Latin Texts, 2022',
               'DigitalLatin/caesar-balex/f4ae56bfb28ff462434cf67ec5f60ceac6c86dd6/ldlt-balex.xml', '',
               'Library of Digital Latin Texts, Cynthia Damon and others, CC BY-SA 4.0')
@@ -295,13 +331,22 @@ LACUS = {
     'Ammian': 'Res gestae', 'Censorinus': 'De die natali', 'Macrobius': 'Saturnalia', 'Columella': 'De re rustica',
     'Frontinus': '', 'Florus': 'Epitome', 'Cato': 'De agri cultura', 'Obsequens': 'De prodigiis',
     'Ampelius': 'Liber memorialis', 'Dicuil': 'De mensura orbis terrae', 'Statius': 'Silvae',
-    'Historia_Augusta': 'Historia Augusta', 'Suetonius/12Caesars': 'De vita Caesarum', 'Varro': 'De lingua Latina',
+    'Historia_Augusta': 'Historia Augusta', 'Suetonius/12Caesars': 'De vita Caesarum', 'Varro': 'Res rusticae, Liber III',
     'Aelian': 'De natura animalium', 'Polemius_Silvius': 'Laterculus', 'Cassius_Dio': 'Historia Romana',
 }
 
 
 def spaced(s):
     return re.sub(r'\s+', ' ', re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', s.replace('_', ' '))).strip()
+
+
+# Folders that have the name of the author alone, or a wrong one.
+LACUS_WORKS = {
+    'Aetna': ('Appendix Vergiliana', 'Aetna'), 'Excerpta_Valesiana': ('Anonymus Valesianus', 'Excerpta Valesiana'),
+    'Rutilius_Namatianus': ('Rutilius Namatianus', 'De reditu suo'),
+    'Aeneas-Tacitus': ('Aeneas Tacticus', 'Poliorcetica'), 'Aeneas-Tacitus/Fragments': ('Aeneas Tacticus', 'Fragments'),
+    'Diodorus-Siculus': ('Diodorus Siculus', 'Historical Library'),
+}
 
 
 def lacus():
@@ -332,8 +377,10 @@ def lacus():
             author, title = spaced(author.replace('-', '_').replace('Maentho', 'Manetho')), title.replace('-', ' ')
             if author == 'Historia_Augusta':
                 author, title = '', 'Historia Augusta' + (f': {title}' if rest else '')
+            author, title = LACUS_WORKS.get(
+                whole, ('' if not rest and whole not in LACUS else spaced(author), title))
             yield row(f'lacus-curtius.{slug(whole)}', language, sum(os.path.getsize(base + p) for p, _ in files),
-                      '' if not rest and whole not in LACUS else spaced(author), title, 'LacusCurtius', place)
+                      author, title, 'LacusCurtius', place)
 
 
 ROMAN = r'(?:M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3}))'
@@ -360,7 +407,18 @@ MODERN = r'^(ency\.|smarius|1644|index|README|readme|classics|neo|christian|medi
          r'readme|cred|licinius|nuntii|harrius|caesar/index|kremer|vaticana|paulvi|johnpaul|ratzinger|creditur|walton|bill\.rights|declaratio|iabervocius|indices)'
 
 
+def library_titles():
+    """Author and title of the texts that do not say them where `latin_library` looks."""
+    titles = {}
+    for line in read(HERE + '/tool/latin_library_titles.txt').splitlines():
+        if line and not line.startswith('#'):
+            id, author, title = (part.strip() for part in line.split('|'))
+            titles['latin-library.' + id] = author, title
+    return titles
+
+
 def latin_library():
+    titles = library_titles()
     base = SRC + 'lat_text_latin_library/'
     works = collections.defaultdict(list)
     for f in sorted(glob.glob(base + '**/*.txt', recursive=True), key=natural):
@@ -403,7 +461,10 @@ def latin_library():
                 name = os.path.basename(stem.rstrip('/'))
                 own = {'justin': 'Epitome of Pompeius Trogus', 'juvenal': 'Satires'}.get(
                     name, spaced(name.split('.')[-1] or name).title())
+            # Its file has the heading of the one before.
+            own = {'livy/liv.per17.txt': 'Periocha XVII'}.get(some[0], own)
             id = 'latin-library.' + slug(re.sub(r'\.txt$', '', some[0]) if len(groups) > 1 or len(some) == 1 else stem)
+            author, own = titles.get(id, (author, own))
             parts = [re.search(r'(\d+(?:[.-]\d+)*)\.txt$', p) for p in some]
             place = '|'.join(p + (f'={m[1].replace(".", "_") if m else 0}' if len(some) > 1 else '')
                              for p, m in zip(some, parts))
@@ -868,6 +929,18 @@ def ben_yehuda():
                   'LicenseRef-Public-Domain', data.get('credit') or 'Project Ben-Yehuda volunteers')
 
 
+def ben_yehuda_pointed():
+    data = json.loads(read(HERE + '/tool/ben_yehuda_pointed_works.json'))
+    for w in data['works']:
+        if not re.fullmatch('[0-9a-f]{64}', w['sha256']) or max(w['deaths']) > 1955:
+            raise ValueError(f"Unexpected work: {w['title']}")
+        edition = w['edition']
+        if w['translators']:
+            edition = f"Hebrew by {', '.join(w['translators'])} · {edition}"
+        yield row(f"ben-yehuda-pointed.pby-{w['pby_id']}", 'he', w['bytes'], ', '.join(w['authors']),
+                  w['title'], edition, f"{w['path']}|{w['sha256']}")
+
+
 def greek_nt_editions():
     data = json.loads(read(HERE + '/tool/greek_editions_works.json'))
     editions = data['editions']
@@ -904,6 +977,22 @@ def sefaria_vocalized():
             edition.append('Hebrew translation by Judah ibn Tibbon')
         yield row('sefaria-vocalized.' + w['work_id'], 'he', w['bytes'], w['author'],
                   w['title'], ' · '.join(edition), place, w['licence'], w['credit'])
+
+
+def sefaria_bible(collection):
+    data = json.loads(read(HERE + '/tool/sefaria_bible_works.json'))
+    for w in data['works']:
+        if w['collection'] != collection:
+            continue
+        files = w['files']
+        versions = list(dict.fromkeys(re.sub(r' (?:on|to) .*? ?-- ?', ', ', f['version']) for f in files.values()))
+        few = versions if len(versions) < 5 else versions[:3] + [f'and {len(versions) - 3} more']
+        yield row(f"{collection}.{w['id']}", 'arc' if collection == 'targums' else 'he',
+                  sum(f['bytes'] for f in files.values()), w['author'], w['title'], 'Sefaria: ' + '; '.join(few),
+                  '|'.join(f"{code}={f['path']}" for code, f in files.items()), w['licence'],
+                  'Sefaria, https://www.sefaria.org' + (', after Metsudah Publications and others'
+                                                        if any('Metsudah' in v for v in versions) else ''),
+                  {'targums': 'bible', 'bible-commentaries': 'commentary'}.get(collection, ''))
 
 
 def hadith():
@@ -997,7 +1086,14 @@ def philosophy_translations():
                   w['title'], edition, w['mirror_path'], w['licence'], w['credit'])
 
 
+def hq_editions(name):
+    # The generator also runs under python -I, without tool/ on sys.path.
+    return runpy.run_path(HERE + '/tool/hq_etext_index.py')['rows'](name)
+
+
 COLLECTIONS = {
+    'hq-arabic': lambda: hq_editions('hq-arabic'),
+    'hq-hebrew': lambda: hq_editions('hq-hebrew'),
     'aristotle': aristotle,
     'plato': plato,
     'philosophy-translations': philosophy_translations,
@@ -1022,12 +1118,16 @@ COLLECTIONS = {
     'idealism-edition': idealism_edition,
     'byzantine-nt': byztxt,
     'ben-yehuda': ben_yehuda,
+    'ben-yehuda-pointed': ben_yehuda_pointed,
     'greek-nt-editions': greek_nt_editions,
     'tosefta': lambda: sefaria_hebrew('tosefta'),
     'sefaria-classics': lambda: sefaria_hebrew('sefaria-classics'),
     'sefaria-vocalized': sefaria_vocalized,
     'midrash': lambda: sefaria_hebrew('midrash'),
     'minor-tractates': lambda: sefaria_hebrew('minor-tractates'),
+    'targums': lambda: sefaria_bible('targums'),
+    'bible-commentaries': lambda: sefaria_bible('bible-commentaries'),
+    'sefaria-pointed': lambda: sefaria_bible('sefaria-pointed'),
     'hadith': hadith,
     'editions': editions,
     'dfhg': dfhg,

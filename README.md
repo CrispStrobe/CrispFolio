@@ -8,6 +8,12 @@ classics, and whatever you import.
 own device, the command line, or an assistant through MCP. All of them do the same work with
 the same code, in pure Dart. Texts stay on your device. Free software (MIT).
 
+The library includes [123 Arabic reading texts](docs/hq-arabic-etexts.md) and
+[14 Hebrew and Aramaic editions](docs/hq-hebrew-etexts.md). Search for إخوان الصفا
+to find all four volumes or Narboni to read his commentary on Maimonides.
+The [source snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d6232609a56ded6c0cbaddf73841af6da04ab24b)
+also preserves Galen’s original scholarly TEI.
+
 | | |
 |---|---|
 | **Read** | Author → Work → Language/Edition hierarchy; simultaneous multi-column parallel reading (e.g. `Lutherbibel \| Vulgata \| SBLGNT` or Plato Burnet + Loeb + Jowett) with deep links (`/read/a,b,c/REF`), line-by-line or word-by-word interlinear, sentence trees, folio scans, bookmarks and notes, plus `Crisp Diacritics` OpenType shaping fonts (`Tashkeel Kitab`, `Poetry Kitab`, `Niqqud Noto`, `Polytonic Gentium`) with stylistic sets |
@@ -263,7 +269,10 @@ faster (see [below](#faster-with-native-libraries)):
 If several for Hebrew are installed, the rules come first. In rabbinic Hebrew and Aramaic, the model
 for these reads the words that it is sure of in their place: install both. For a modern text, add
 `--model=marks-hebrew`. Pointed texts to learn from help with all rabbinic Hebrew:
-`./folio get mishnah sefaria-vocalized.sefer-hachinukh`.
+`./folio get mishnah sefaria-vocalized.sefer-hachinukh`. *Sefer HaAggadah* helps, too: the six parts
+`ben-yehuda-pointed.pby-19690`, `pby-20104`, `pby-21166`, `pby-20266`, `pby-23825` and `pby-22661`. For commentaries
+on the Bible, those of the same kind help most: `bible-commentaries.rashi`, `.ramban`, `.sforno`, `.kli-yakar`,
+`.or-hachaim` and `.bahya-genesis`.
 
 The letters and the marks that are there stay as they are. A known quotation takes the marks of
 the edition, and the answer names the place. Doubtful words are listed with their
