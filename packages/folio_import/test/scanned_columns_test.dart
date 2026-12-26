@@ -64,8 +64,14 @@ void main() {
       for (final a in pack.annotations)
         if (a.type == 'milestone') ('${a.data['unit']} ${a.data['n']}', a.start),
     ];
-    expect([for (final (n, _) in marks) n], [for (var n = 201; n < 209; n++) 'PG 160.$n']);
+    // The number of a column that is left out does not stand for the words beside it.
+    expect(
+      [for (final (n, _) in marks) n],
+      [for (var n = 201; n < 209; n++) n.isOdd ? 'PG beside 160.$n' : 'PG 160.$n'],
+    );
     expect(marks[2].$2, marks[3].$2);
+    expect(pack.resolve('PG 160, 203'), pack.resolve('PG 160, 204'));
+    expect(citedPlace(pack, marks[2].$2, marks[2].$2 + 1), 'PG 160, 204');
     final all = Pack.open(importColumns(xml, info(), volumes: ['160']).pack.build());
     expect(texts(all).join(' '), contains('xal'));
   });
@@ -80,7 +86,8 @@ void main() {
       'Ετ φϑρ}8 ἀρβίαγϑθί! ; οἱ αἰνὶπἰβ ἃ μοι ΐθυ8 ΠΟ586',
     ];
     List<String> kept(List<String> rows) => [
-      for (final r in legibleRows([for (final r in rows) (text: r, starts: false)], 'grc')) r.text,
+      for (final r in legibleRows([for (final r in rows) (text: r, starts: false, y: 0)], 'grc'))
+        r.text,
     ];
     expect(kept([...greek, ...greek]), [...greek, ...greek]);
     expect(kept([...latin, ...latin]), isEmpty);
@@ -90,7 +97,8 @@ void main() {
 
   test('a line alone does not tell whether a column is Greek', () {
     List<String> kept(List<String> rows) => [
-      for (final r in legibleRows([for (final r in rows) (text: r, starts: false)], 'la')) r.text,
+      for (final r in legibleRows([for (final r in rows) (text: r, starts: false, y: 0)], 'la'))
+        r.text,
     ];
     const latin = ['sed et Isaias sic ait ad populum', 'ejus qui est Dominus in terra'];
     const greek = ['xal thy rov Kvplov & tH 795', 'pov tk xat 6 Beo\\; huov td'];
@@ -100,6 +108,47 @@ void main() {
     expect(kept([...greek, ...greek, 'et in', ...greek]), isEmpty);
     expect(kept([...latin, ...greek, ...greek, ...latin]), [...latin, ...latin]);
     expect(kept([]), isEmpty);
+  });
+
+  test('the letters between the columns divide them', () {
+    // Forty lines to a column, a letter every ten. Some letters were misread, others not at all.
+    List<String> lines(int left, String name) => [
+      for (var i = 0; i < 40; i++)
+        line(left, 300 + i * 60, '$name$i verba quae sunt in hoc loco posita'),
+    ];
+    String letter(int at, String text) => line(985, 300 + at * 60, text);
+    final xml = [
+      for (var p = 0; p < 12; p++)
+        page([
+          line(150, 100, '${821 + 2 * p}'),
+          line(1700, 100, '${822 + 2 * p}'),
+          ...lines(150, 'left${'abcdefghijkl'[p]}'),
+          ...lines(1050, 'right${'abcdefghijkl'[p]}'),
+          letter(0, 'A'),
+          ...switch (p) {
+            3 => [letter(10, '8'), letter(20, 'C')],
+            4 => [letter(30, 'D'), letter(24, 'c')],
+            5 => const <String>[],
+            _ => [letter(10, 'B'), letter(20, 'C'), letter(30, 'D')],
+          },
+        ]),
+    ].join();
+    final pack = Pack.open(importColumns(xml, info(), volumes: ['199']).pack.build());
+    String at(String n) {
+      final a = pack.annotations.firstWhere((a) => a.data['n'] == n);
+      return pack.text(a.start, a.start + 3);
+    }
+
+    for (final (page, column) in [('a', 821), ('d', 827), ('e', 829)]) {
+      expect(at('199.$column'), 'left${page}0 verba quae');
+      expect(at('199.${column}B'), 'left${page}10 verba quae');
+      expect(at('199.${column}C'), 'left${page}20 verba quae');
+      expect(at('199.${column}D'), 'left${page}30 verba quae');
+      expect(at('199.${column + 1}C'), 'right${page}20 verba quae');
+    }
+    // Of a page without any other letter, the A tells where they are.
+    expect(at('199.831C'), 'leftf20 verba quae');
+    expect(texts(pack).join(' '), isNot(contains(RegExp(r'\b[A-D8c]\b'))));
   });
 
   test('columns are read one after another, with their numbers as marks', () {

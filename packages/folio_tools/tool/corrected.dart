@@ -17,7 +17,8 @@ import 'package:http/http.dart' as http;
 /// `columns` are the volumes that the scan has, whose column numbers become marks. In one
 /// with `abbreviations` they are written out, too. One with `legible` is a volume of the
 /// Patrologia Graeca of which only the columns in that language can be read; the others are
-/// left out.
+/// left out. One with `leaves` gets marks for the leaves of its print, which are found in the XML of
+/// the scan: of each `run`, the first and the last image, the volume and the first leaf.
 ///
 /// Run it in `packages/folio_tools`. The texts named under `reference` there have to be in
 /// `$FOLIO_HOME` (`folio get …`), since it takes from them which words there are.
@@ -63,6 +64,7 @@ Future<void> main(List<String> arguments) async {
                     made,
                     writeOut: work['abbreviations'] == true,
                     legible: work['legible'] as String?,
+                    leaves: work['leaves'] as Map<String, dynamic>?,
                   ),
                 );
         }
@@ -97,11 +99,25 @@ Future<int> _make(
   File file, {
   required bool writeOut,
   required String? legible,
+  required Map<String, dynamic>? leaves,
 }) async {
   final source = utf8.decode(await _source(id, from)), info = (await findEntry(id))!.info();
   final scan = columns == null
       ? importOcr(source, info)
       : importColumns(source, info, volumes: columns, legible: legible);
+  if (leaves != null) {
+    final missing =
+        markLeaves(scan.pack, utf8.decode(await _source('$id.leaves', '${leaves['from']}')), [
+          for (final run in (leaves['runs'] as List).cast<Map<String, dynamic>>())
+            (
+              first: run['first'] as int,
+              last: run['last'] as int,
+              volume: run['volume'] as String?,
+              leaf: run['leaf'] as int,
+            ),
+        ]);
+    if (missing > 0) stdout.writeln('$id: $missing pages not found');
+  }
   final others = by.map((id) => Pack.open(_stored(id).readAsBytesSync()));
   var made = correctMisreadings(Pack.open(scan.pack.build()), others);
   if (writeOut) made = writeOutAbbreviations(Pack.open(made), others);

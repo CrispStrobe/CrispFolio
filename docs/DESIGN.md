@@ -833,6 +833,27 @@ their own, so `library.cmake` hides all symbols but the few functions we call.
 (entries), `commentary` (verse ranges), `plain` (whatever numbers the edition
 has). Marks inside the text can be cited too: Plato `514a`.
 
+### Places of prints and manuscripts
+
+`places.dart` knows the places that stand beside a text: the columns of Migne with their letters
+(milestones of the unit `PL` or `PG`, `199.823B`) and leaves with sides and columns (`leaf`, `12rb`, with the volume
+before it if there are several, and the siglum of the book as `witness`).
+
+- `Pack.marked` lets a place go on to the next one of the same book that does not lie within it. So
+  `12r` has the text of `12ra` and `12rb`. A has no mark of its own: it begins with the column. A letter that
+  is missing leads to the part before it.
+- `leavesAmong` takes pages and milestones of other sources that name a side for leaves.
+- In scans of Migne (`scanned_columns.dart`) about 45 % of the letters between the columns are read. The others follow
+  from their distance, which is the same all through a volume. Each letter that was surely read was left out in
+  turn and foretold from the others: 83 to 98 % of them are right within one line, 96 to 100 % within
+  six, by volume. Double pages without any letter that was read (3 to 20 %) have the numbers of the
+  columns only.
+- Volume 122 (Eriugena) against the letters that three texts of Wikisource have: 2,720 of 2,752 marks could be compared, and
+  within eight words, about one line, stand 99 % of A, B and 98 % of C, 96 % of D.
+- The Patrologia Graeca has the letters between Greek and Latin. The numbers of a column that is left out are of the
+  unit `PG beside`: they lead to the translation, but nothing is cited by them.
+- `markLeaves` finds the pages of a scan by their first words in a text that was made without pages.
+
 ### Citations
 
 `findCitations` finds references in running text: verses of the Bible, the two Summae, and works

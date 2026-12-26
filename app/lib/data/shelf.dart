@@ -498,6 +498,9 @@ class Shelf extends ChangeNotifier
   /// instead of the strictly diplomatic transcription.
   bool showEdition = true;
 
+  /// Whether the columns and leaves of a print or a manuscript are shown within the text.
+  bool showPlaces = true;
+
   /// Whether the sentence of a word is shown as a tree.
   bool showSentence = false;
 
@@ -596,6 +599,7 @@ class Shelf extends ChangeNotifier
       greekBareOnly = s['greekBareOnly'] as bool? ?? false;
       typesArabic = s['typesArabic'] as bool? ?? false;
       showEdition = s['edition'] as bool? ?? true;
+      showPlaces = s['placeMarks'] as bool? ?? true;
       showSentence = s['sentence'] as bool? ?? false;
       glossary = s['glossary'] as String? ?? '';
       wishes = s['wishes'] as String? ?? '';
@@ -1047,6 +1051,7 @@ class Shelf extends ChangeNotifier
       'greekBareOnly': greekBareOnly,
       'typesArabic': typesArabic,
       'edition': showEdition,
+      'placeMarks': showPlaces,
       'sentence': showSentence,
       'glossary': glossary,
       'wishes': wishes,

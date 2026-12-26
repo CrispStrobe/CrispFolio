@@ -53,6 +53,29 @@ Future<Json> run(String name, Json arguments) =>
     commands.singleWhere((c) => c.name == name)(_library, arguments);
 
 void main() {
+  test('a passage says in which column of Migne it stands', () async {
+    final text = PackBuilder(info('policraticus', 'la', 'plain'));
+    for (final p in ['1', '2']) {
+      text
+        ..passage(p)
+        ..token('verbum')
+        ..token('Domini');
+    }
+    text.annotations.addAll([
+      Annotation('milestone', 0, 0, const {'unit': 'PL', 'n': '199.385'}),
+      Annotation('milestone', 1, 1, const {'unit': 'PL', 'n': '199.385B'}),
+      Annotation('milestone', 3, 3, const {'unit': 'PL', 'n': '199.385C'}),
+    ]);
+    final library = MemoryLibrary([open(ImportResult(text))]);
+    final read = commands.singleWhere((c) => c.name == 'read');
+    final found = await read(library, {'text': 'policraticus', 'ref': 'PL 199, 385 C'});
+    final passage = (found['passages'] as List).single as Json;
+    expect(passage['ref'], '2');
+    expect(passage['place'], 'PL 199, 385 B–C');
+    expect(read.show(found), contains('[place] PL 199, 385 B–C'));
+    expect(read.show(found), isNot(contains('[milestone]')));
+  });
+
   test('CAMeL lists round trip and a saved choice restores on the same word only', () {
     const raw =
         '[{"lex":"نُبُوَّة","diac":"النُّبُوَّةِ","root":"ن.ب.و","pos":"noun","cas":"g"},'

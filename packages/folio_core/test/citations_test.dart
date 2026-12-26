@@ -347,9 +347,9 @@ void main() {
       for (final c in findCitations(text))
         '${c.workHint} ${[c.targetRef, ?c.targetEndRef].join('-')} (${c.display})',
     ].join('; ');
-    expect(found('vgl. PG 3, 585 B.'), 'pg3 585 (PG 3, 585 B)');
-    expect(found('(PG 3, 585A-588C)'), 'pg3 585-588 (PG 3, 585A-588C)');
-    expect(found('PG 3, 585 A–C und'), 'pg3 585 (PG 3, 585 A–C)');
+    expect(found('vgl. PG 3, 585 B.'), 'pg3 585B (PG 3, 585 B)');
+    expect(found('(PG 3, 585A-588C)'), 'pg3 585A-588 (PG 3, 585A-588C)');
+    expect(found('PG 3, 585 A–C und'), 'pg3 585A (PG 3, 585 A–C)');
     expect(found('PG 3, 585 – und'), 'pg3 585 (PG 3, 585)');
     expect(
       found('Migne, P. G., t. LXXXVII, col. 2852'),
