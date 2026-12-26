@@ -12,6 +12,15 @@ Completed plan items and lanes, newest first.
   and an offline Dart model comparing scansion against abstention.
   Isolated quotations exposed a recall loss. Reader defaults stay unchanged.
 
+- **Targums and Hebrew commentaries on the Bible.** The collections `targums` (4 works, pointed), `bible-commentaries` (33,
+  from Rashi to Malbim, 11 million words) and `sefaria-pointed` (10, such as Ein Yaakov and the Kuzari).
+  [Which, and what was left out](SOURCES.md#targums-commentaries-on-the-bible-and-further-pointed-works-from-sefaria).
+  With the six pointed commentaries to learn from, 88.3 instead of 83.5 % of the words of Rashi on Leviticus get the right
+  points, see [DESIGN](DESIGN.md).
+- **Pointed Hebrew works of Project Ben-Yehuda.** The collection `ben-yehuda-pointed` has 392 works with 1.13 million
+  pointed words, among them *Sefer HaAggadah*. [Which, and why they are free](SOURCES.md#pointed-hebrew-from-project-ben-yehuda).
+  The import of both Ben-Yehuda collections now puts the notes at their words (25,429 of 25,429, and 2,398 of 2,403 in the
+  unpointed one), where numbers stood inside the text before, and leaves out the credit line at the end of each file.
 - **DID-05**. [Latin quantity hints and prose reporting](HEXAMETER.md#reading-the-latin-benchmarks)
   recovered seven verse patterns in each mode. The prose evaluator now
   offers pooled acceptance counts and percentages with `--summary`.
@@ -206,7 +215,8 @@ Completed plan items and lanes, newest first.
 - Hilary, Fulgentius of Ruspe, Marius Victorinus, Prudentius, Rufinus and Remigius of Auxerre stand once
   in the list of authors, whatever a collection calls them.
 - **Greek editions that have accents in part**: the reader can leave accented words as they are and
-  complete only the bare ones (`ss08` of Polytonic Gentium 6.104).
+  complete only the bare ones (`ss08` of Polytonic Gentium 6.106, which also leaves labels of diagrams
+  such as `τῷ Ζ Η Θ Ι` alone).
 - **Notes follow their passage**: where a newer edition of a text numbers its passages in another way,
   bookmarks, notes and the place read last go to the passage with the same opening words, also from
   a backup. If these words are there more than once or not at all, a note stays at its number.
@@ -234,6 +244,17 @@ Completed plan items and lanes, newest first.
   nothing of Gregory; the copy of the whole site that Wikimedia offers has him, and many more.
 - **Fixed**: Roman numbers misprinted on Wikisource. Augustine's *De haeresibus* has a chapter 19 now, *Contra Iulianum
   opus imperfectum* a 3.212 and Hincmar's *De una et non trina deitate* a chapter 14.
+- **67 more Latin works after Migne**, 1.8 million words, by 38 writers up to the 8th century: among them Ambrosiaster on Paul, Optatus,
+  Tyconius, the poems of Juvencus, Sedulius, Dracontius and Paulinus of Nola, Vigilius of Thapsus, Facundus, Eugippius, Primasius, Taio, Julian and
+  Ildefonsus of Toledo, Columbanus, Adamnan, Aldhelm, Boniface and Paul the Deacon.
+- **The letters A to D in the finished packs of all 570 works after Migne from Wikisource**: 262 have them, and find `PL 42, 819 B`.
+- Three works of Alcuin have the numbers that stood behind the page of an earlier edition (`772 XLI.`), and Gregory's *Historia Francorum*
+  no longer begins its second book with a line of the list of chapters.
+- **79 more works after Migne, of 33 writers from the time of Charlemagne to that of the Ottonians**, 2.8 million words: Einhard's life of
+  Charlemagne, the histories of Nithard (with the Oaths of Strasbourg), Flodoard, Regino, Liutprand, Widukind and Thietmar, Hrotsvitha's
+  plays, Notker's sequences, Walafrid's *Hortulus*, and Smaragdus, Amalarius, Angelomus, Sedulius Scotus, Atto and Ratherius. The importer
+  can leave out lists of chapters, take the years of a chronicle for headings and put speakers before their words. Jonas of Orléans and
+  Theodulf's poems are left out: an automatic correction has made part of their Latin Italian.
 
 ## 2026-12-25
 
