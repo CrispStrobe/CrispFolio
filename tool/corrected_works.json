@@ -156,6 +156,7 @@
   "public-domain.cusanus-opera-1514": {
    "scan": "McGillLibrary-rbsc_heac_accvrata-recognito_folioBX890N4851514_v1-3-21741",
    "from": "authors/nicholas-of-cusa/works/opera/badius-1514/la-ocr.txt",
+   "abbreviations": true,
    "bytes": 4551497
   },
   "migne-latina.1": {

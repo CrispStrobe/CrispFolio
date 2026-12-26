@@ -532,6 +532,50 @@ void main() {
     expect((await correct({'id': 'again'}))['learnt_from'], ['known', 'few']);
   });
 
+  test('expand writes out abbreviations by other Latin texts', () async {
+    Pack text(String id, String line, int times, [String language = 'la']) {
+      final builder = PackBuilder(
+        PackInfo(
+          id: id,
+          title: id,
+          language: language,
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'test',
+          source: 'none',
+          references: 'plain',
+        ),
+      );
+      for (var i = 0; i < times; i++) {
+        builder.passage('${i + 1}');
+        line.split(' ').forEach(builder.token);
+      }
+      return Pack.open(builder.build());
+    }
+
+    final library = MemoryLibrary([
+      text('known', 'nam universum est contractum maximum et non reperitur alibi', 12000),
+      text('few', 'universum est contractum', 10),
+      text('old', 'vniuersũ est cõtractũ', 2),
+      text('other', 'das ist', 2, 'de'),
+    ]);
+    Future<Json> expand(Json a) => commands.firstWhere((c) => c.name == 'expand').call(library, a);
+    final done = await expand({'text': 'old', 'from': 'all', 'limit': 3});
+    expect([done['changed'], done['more']], [4, 1]);
+    expect(done['learnt_from'], ['known', 'few']);
+    expect((done['changes'] as List).first, containsPair('after', 'vniuersum'));
+    final made = await library.open('old');
+    expect(made.passageText(0).trim(), 'vniuersũ est cõtractũ');
+    expect(made.token(2)[editionLayer], 'contractum');
+    Matcher refuses(String why) =>
+        throwsA(isA<UserError>().having((e) => e.message, 'message', contains(why)));
+    await expectLater(expand({'text': 'old', 'from': 'few'}), refuses('there are 30'));
+    await expectLater(expand({'text': 'other', 'from': 'all'}), refuses('for Latin'));
+    await expectLater(
+      expand({'text': 'old', 'from': 'all', 'spelling': 'form\tedition\n'}),
+      refuses('either'),
+    );
+  });
+
   test('a model reads the doubtful words of a whole text', () async {
     PackInfo info(String id) => PackInfo(
       id: id,

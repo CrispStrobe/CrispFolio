@@ -169,7 +169,7 @@ for passages like one in such a text, no model is needed then; for words of one'
   The reference is respelled as the print is: `æ`, `vnum` and `siue`, `eius`. A letter that the reference never
   has, such as `ı` or a Latin `í`, is misread in any case. So is a word with three letters that never stand
   together there: `flnis` occurs 89 times in one volume of Bonaventure and would else pass for an old spelling. Latin letters with a stroke that were read as `é`, `ü`
-  or `ã` stay, since they are short for `em`, `um`, `an`: that is for `folio expand`.
+  or `ã` stay, since they are short for `em`, `um`, `an`: that is for `writeOutAbbreviations`, below.
   A word that the reference has at most once in 100,000 counts as a misprint there if the scan has it far more
   often (`hoe` for `hoc`). A word that is frequent in the scan would pass for an old spelling, unless as many of
   a look-alike are missing and the same letters are misread in a dozen other words: so `sie`, 762 times in one volume,
@@ -214,6 +214,22 @@ for passages like one in such a text, no model is needed then; for words of one'
 
   The shares are low because only runs of three words read without a mistake count. Of 588 columns that
   the typed Eriugena marks, 576 begin at the same word, 11 within sixty words, and one is a page without columns.
+- `writeOutAbbreviations` (`abbreviations.dart`, `folio expand --from=…`) writes out what old Latin prints
+  abbreviate, in the layer `edition`; `text` keeps the print, and a search looks into both. A sign can stand for
+  many things (`ã` for `am`, `an` or, misread, for `ct` and `cū`), so it takes all the words that it allows and
+  that other Latin texts have, and of these the likeliest way through the text by pairs of words. How often a
+  sign stands for what, it learns from the print in three rounds: `qå` comes out as `quod` 580 times, `ĝ` as `quam`
+  or `quod`. A word stays as printed if another one comes near, as with `formā` and `forma`. With 83 texts
+  of 8.8 million words as the reference, the Cusanus of 1514 takes 11 seconds. Of its 314,656 words 58,638 have a
+  sign, and 39,150 are written out. Compared with the proofread text, at words whose two neighbours are clear:
+
+  | | words with a sign compared | right as printed | written out | right of these |
+  | --- | --- | --- | --- | --- |
+  | De docta ignorantia | 709 | 7 % | 95 % | 96 % |
+  | De visione Dei | 341 | 10 % | 92 % | 95 % |
+
+  Where the scan is worse, fewer can be written out: 67 % of all. Of all words of the two works, 45 and 51 %
+  are found in the right order instead of 34 and 42 %; the others are misread otherwise, or cut apart (`reperíun tur`).
 - `folio_tools/tool/corrected.dart` makes finished packs of scans corrected so, as `tool/corrected_works.json`
   lists them with the texts whose words it goes by; `generate_works.py` then offers them in place of the raw scan.
 - `folio_tools/tool/alignment_benchmark.dart` measures this. Words in the right Stephanus section,

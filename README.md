@@ -245,6 +245,7 @@ the installed texts that have them:
 ./folio marks --case-endings=no 'ذهب الرجل إلى السوق'  # Arabic without the vowels at the ends of words
 ./folio export <text> --marks=yes --out=marked.docx       # into a file, after add-marks
 ./folio correct <scan> --from=<text>,<text>              # words that a program misread, as in a new text
+./folio expand <old Latin print> --from=all               # cōtractū is contractum, by your other Latin texts
 ```
 
 A model marks words that the texts do not know for sure. The native library of CrispEmbed makes it

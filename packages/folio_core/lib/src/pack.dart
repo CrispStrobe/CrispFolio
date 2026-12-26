@@ -14,6 +14,10 @@ part 'pack_builder.dart';
 
 const _magic = 'FOLIO1\n\n';
 
+/// Token layer holding a deterministically expanded/normalised reading while
+/// `text` stays strictly diplomatic.
+const editionLayer = 'edition';
+
 /// Layers in English, whatever the language of the text.
 const _english = {'gloss', 'sense', 'domain'};
 

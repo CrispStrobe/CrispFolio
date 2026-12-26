@@ -14,7 +14,8 @@ import 'package:http/http.dart' as http;
 ///     dart run tool/corrected.dart folder [beginning of the ids …]
 ///
 /// A work with `columns` there is read column by column from the DjVu XML of its scan. The
-/// `columns` are the volumes that the scan has, whose column numbers become marks.
+/// `columns` are the volumes that the scan has, whose column numbers become marks. In one
+/// with `abbreviations` they are written out, too.
 ///
 /// Run it in `packages/folio_tools`. The texts named under `reference` there have to be in
 /// `$FOLIO_HOME` (`folio get …`), since it takes from them which words there are.
@@ -50,7 +51,9 @@ Future<void> main(List<String> arguments) async {
           final made = File('${folder.path}/$id.folio.gz');
           work['bytes'] = made.existsSync()
               ? made.lengthSync()
-              : await Isolate.run(() => _make(id, from, columns, by, made));
+              : await Isolate.run(
+                  () => _make(id, from, columns, by, made, writeOut: work['abbreviations'] == true),
+                );
         }
       }(),
   ]);
@@ -75,15 +78,21 @@ const _copies =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
     'ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/';
 
-Future<int> _make(String id, String from, List<String>? columns, List<String> by, File file) async {
+Future<int> _make(
+  String id,
+  String from,
+  List<String>? columns,
+  List<String> by,
+  File file, {
+  required bool writeOut,
+}) async {
   final source = utf8.decode(await _source(id, from)), info = (await findEntry(id))!.info();
   final scan = columns == null
       ? importOcr(source, info)
       : importColumns(source, info, volumes: columns);
-  final made = correctMisreadings(
-    Pack.open(scan.pack.build()),
-    by.map((id) => Pack.open(_stored(id).readAsBytesSync())),
-  );
+  final others = by.map((id) => Pack.open(_stored(id).readAsBytesSync()));
+  var made = correctMisreadings(Pack.open(scan.pack.build()), others);
+  if (writeOut) made = writeOutAbbreviations(Pack.open(made), others);
   final packed = GZipCodec(level: 9).encode(made);
   final pack = Pack.open(made);
   stdout.writeln(
