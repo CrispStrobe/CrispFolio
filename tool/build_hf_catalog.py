@@ -116,6 +116,14 @@ class Catalog:
         return os.path.getsize(path), sha256_file(path)
 
     def write(self) -> None:
+        # Other publishers append independently. Check before opening any output
+        # for writing so a partial staging directory cannot erase their entries.
+        previous = os.path.join(self.out, "manifest.jsonl")
+        if os.path.isfile(previous):
+            with open(previous, encoding="utf-8") as existing:
+                missing = {json.loads(line)["id"] for line in existing if line.strip()} - self.variants.keys()
+            if missing:
+                raise ValueError(f"Rebuild would drop {len(missing)} published variants including {min(missing)}")
         os.makedirs(os.path.join(self.out, "catalog"), exist_ok=True)
         for name, rows in (
             ("authors", self.authors),
@@ -174,6 +182,34 @@ def add_sefaria(c: Catalog, sef: dict) -> None:
             "notes": w.get("notes", ""),
             "source_url": w["source_url"],
         })
+
+def add_arabic_vocalized(c: Catalog) -> int:
+    """Retain previously staged AR-VOC releases when rebuilding the catalog."""
+    from pathlib import Path
+    from mirror_arabic_vocalized import ID, PERMISSIVE, TABLES, merge
+    from mirror_arabic_vocalized import sha as digest
+    tables = {name: getattr(c, name) for name in TABLES}
+    audit_root = Path(c.out) / "audit"
+    records = {}
+    for audit in sorted(audit_root.glob("arabic-vocalized*.json")):
+        raw = audit.read_bytes()
+        if audit.name != "arabic-vocalized.json" and audit.name != f"arabic-vocalized-{digest(raw)[:16]}.json":
+            raise ValueError(f"AR-VOC audit checksum mismatch: {audit}")
+        for record in json.loads(raw)["records"]:
+            v = record["variants"]
+            if v["licence"] not in PERMISSIVE or v["quality"] != "source-vocalized":
+                raise ValueError(f"AR-VOC uncleared variant: {v['id']}")
+            expected = f"authors/{v['author']}/works/{v['work']}/{v['source']}/{v['variant']}.csv"
+            if v["path"] != expected or not all(ID.fullmatch(v[k]) for k in ("author", "work", "source", "variant")):
+                raise ValueError(f"AR-VOC invalid path: {v['path']}")
+            if c.file_info(v["path"]) != (v["bytes"], v["sha256"]):
+                raise ValueError(f"AR-VOC payload checksum mismatch: {v['path']}")
+            if v["id"] in records and records[v["id"]] != record:
+                raise ValueError(f"AR-VOC audit collision: {v['id']}")
+            records[v["id"]] = record
+    merge(tables, {}, records.values())
+    return len(records)
+
 
 def add_hq_editions(c: Catalog) -> None:
     import mirror_hq_etext as ar
@@ -604,6 +640,7 @@ def main() -> int:
         c.add_source(a, b, d, {k: v for k, v in r["sources"].items() if k not in ("id", "author", "work", "source")})
         c.add_variant(a, b, d, r["variants"]["variant"], {k: v for k, v in r["variants"].items() if k not in ("id", "author", "work", "source", "variant")})
 
+    ar_voc_count = add_arabic_vocalized(c)
     add_hq_editions(c)
     c.write()
 
@@ -764,6 +801,9 @@ tables under `catalog/` are the same data split by level.
 - **Medieval historical witnesses:** {len(med["texts"])} public-domain raw OCR volumes;
   not proofread or critical editions. Corresponding audit records also identify
   nine Fragmentarium records and Wrocław I F 724 under `digitizations/`.
+
+- **Vocalized classical Arabic:** {ar_voc_count} source-vocalized CSV variants
+  from reviewed AR-VOC releases (where staged); see `audit/arabic-vocalized*.json`.
 
 Total: **{len(c.variants)} files**, **{total_bytes / 1e6:.1f} MB**.
 

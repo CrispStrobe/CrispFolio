@@ -49,6 +49,7 @@ class Licence {
   /// Every licence that has been reviewed.
   static const known = [
     Licence('CC0-1.0', Distribution.bundle),
+    Licence('Unlicense', Distribution.download),
     Licence('LicenseRef-Public-Domain', Distribution.bundle),
     Licence('CC-BY-3.0', Distribution.download),
     Licence('CC-BY-4.0', Distribution.download),
