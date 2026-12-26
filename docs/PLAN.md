@@ -36,8 +36,6 @@ Branch `claude/inspiring-keller-2jkkp9`:
   homilies of Haymo, whose pages overlap. (Rufinus, Remigius, Haymo and Odo of Cluny are done; of
   Smaragdus there are only two prefaces.)
 - Item 7: finished directions for the search by meaning in more Bibles.
-- Searches that find nothing without saying why: look up references, headings and values of the
-  analysis in texts of every collection, as was done for 33 texts.
 
 ### Backlog
 

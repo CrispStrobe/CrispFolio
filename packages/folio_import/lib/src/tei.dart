@@ -82,6 +82,7 @@ ImportResult importTei(
   final (:surfaces, :zones) = _parseFacsimile(document);
   for (final text in outer) {
     prepare?.call(text);
+    _closeWords(text);
     _joinWords(text, info.language);
     _TeiWalker(
       result,
@@ -222,6 +223,41 @@ void _joinWords(XmlElement text, String language) {
   }
 }
 
+/// Takes away the blanks before a break within a word. I.Sicily writes `Γλυκέρ`, a new line of the
+/// file, and `<lb break="no"/>α`.
+void _closeWords(XmlElement text) {
+  // The text since the last end of a word, and whether a break within the word has come.
+  final since = <XmlNode>[];
+  var broken = false;
+  for (final node in text.descendants) {
+    if (node is XmlText || node is XmlCDATA) {
+      final blank = node.value!.trim().isEmpty;
+      if (broken && !blank) {
+        // Without letters there was a gap.
+        final begun = since.any((b) => b.value!.trim().isNotEmpty);
+        for (final before in begun ? since.reversed : const <XmlNode>[]) {
+          final value = before.value!.trimRight();
+          if (before is XmlText) before.value = value;
+          if (before is XmlCDATA) before.value = value;
+          if (value.isNotEmpty) break;
+        }
+        since.clear();
+        broken = false;
+      }
+      since.add(node);
+    } else if (node is XmlElement) {
+      if (_breaks.contains(node.localName) && node.getAttribute('break') == 'no') {
+        broken = true;
+      } else if (_breaks.contains(node.localName) ||
+          // Nobody knows how a word goes on in a gap.
+          const {'gap', 'space'}.contains(node.localName)) {
+        since.clear();
+        broken = false;
+      }
+    }
+  }
+}
+
 const _breaks = {'lb', 'pb', 'cb', 'gb', 'milestone'};
 const _inline = {
   'hi', 'foreign', 'q', 'quote', 'emph', 'title', 'name', 'persName', 'placeName', 'rs', 'seg', //
@@ -271,6 +307,7 @@ ImportResult importEpidoc(Iterable<TeiDocument> documents, PackInfo info) {
         .firstOrNull;
     final pack = result.pack, from = pack.tokenCount;
     if (edition != null) {
+      _closeWords(edition);
       _TeiWalker(result, d.ref.isEmpty ? null : d.ref, cited: true, lines: true).whole(edition);
     }
     if (pack.tokenCount == from) {
