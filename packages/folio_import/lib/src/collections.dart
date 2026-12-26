@@ -318,6 +318,10 @@ const _correctedNote =
 const _correctedPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5548ba48f4e478774f2b653d4da217c8554c94e6/packs';
 
+/// The same for later ones: Migne read column by column, and Cusanus with abbreviations written out.
+const _latinPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ba8ef4a4e80b312c6815dcbf43c238b0275213f8/packs';
+
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
   'ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/$place',
@@ -758,12 +762,11 @@ final List<Collection> collections = [
         'OCR from Internet Archive',
     source: 'https://archive.org/details/pub_patrologia-latina',
     packs: (
-      at: _correctedPacks,
+      at: _latinPacks,
       notes: const [
         _correctedNote,
-        'Page headers stand in the text, and the columns of a page may run into each other.',
-        'Volumes 43, 76 and 86 come from other public-domain Internet Archive copies of the same '
-            'Migne volumes.',
+        'A program read the columns of each page one after the other. Their numbers are marks, so that “PL 199, 823” can be found; a few are missing.',
+        'Volumes 43, 76 and 86 come from other public-domain Internet Archive copies of the same Migne volumes. The scans of volumes 42 and 75 also have 43 and 76; that of volume 136 lacks columns 355 to 550.',
       ],
     ),
     build: _migneVolume,
@@ -1038,12 +1041,12 @@ final List<Collection> collections = [
       'OCR transcriptions and older translations: quality varies and the text is not proofread.',
     ],
     packs: (
-      at: _correctedPacks,
+      at: _latinPacks,
       notes: const [
         _correctedNote,
         'The Paris 1514 Opera of Nicholas of Cusa, all three volumes, with De docta ignorantia, De '
-            'coniecturis, De visione Dei and the other works. Abbreviations are left as they are '
-            'printed; many of them are misread.',
+            'coniecturis, De visione Dei and the other works. Abbreviations that are clear are '
+            'written out in the edition text; the others stay as printed, and many of those are misread.',
       ],
     ),
     build: (info, work, fetch) async => (work.id.startsWith('public-domain.bkv-')

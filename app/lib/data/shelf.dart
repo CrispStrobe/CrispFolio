@@ -34,13 +34,20 @@ typedef Downloader = Future<Download> Function(
 
 /// An installed text as the library lists it.
 class ShelfItem {
-  ShelfItem(this.info, this.incipit, this.words, {required this.lemmas});
+  ShelfItem(
+    this.info,
+    this.incipit,
+    this.words, {
+    required this.lemmas,
+    this.abbreviations = false,
+  });
 
   factory ShelfItem.of(Pack pack) => ShelfItem(
     pack.info,
     _incipit(pack),
     pack.tokenCount,
     lemmas: pack.layerNames.contains('lemma'),
+    abbreviations: hasAbbreviations(pack),
   );
 
   factory ShelfItem.fromJson(Json j) => ShelfItem(
@@ -48,6 +55,7 @@ class ShelfItem {
     j['incipit'] as String,
     j['words'] as int,
     lemmas: j['lemmas'] as bool? ?? true,
+    abbreviations: j['abbreviations'] as bool? ?? false,
   );
 
   final PackInfo info;
@@ -59,7 +67,16 @@ class ShelfItem {
   /// Whether its words have dictionary forms.
   final bool lemmas;
 
-  Json toJson() => {'info': info.toJson(), 'incipit': incipit, 'words': words, 'lemmas': lemmas};
+  /// Whether it is an old Latin print whose abbreviations are not written out.
+  final bool abbreviations;
+
+  Json toJson() => {
+    'info': info.toJson(),
+    'incipit': incipit,
+    'words': words,
+    'lemmas': lemmas,
+    if (abbreviations) 'abbreviations': true,
+  };
 
   static String _incipit(Pack pack) {
     if (!const {'bible', 'plain'}.contains(pack.info.references)) return '';
@@ -1342,24 +1359,54 @@ class Shelf extends ChangeNotifier
     ]..sort((a, b) => b.words - a.words);
   }
 
-  /// Whether a program read [item] from pictures, and there are texts to correct it by.
-  bool canCorrect(ShelfItem item) =>
-      isScanned(item.info) &&
-      !isCorrected(item.info) &&
-      _correctors(item).fold(0, (n, i) => n + i.words) >= correctionWords;
-
-  /// Stores a copy of the text [id] with its misread words corrected, and tells how many
-  /// words that are.
-  Future<int> correct(String id) async {
-    final item = items.firstWhere((i) => i.info.id == id);
+  /// The texts to correct the text [id] by, the longest first.
+  Future<List<Uint8List>> _correctorsOf(String id) async {
     final sources = <Uint8List>[];
     // More words than these make it slower, and hardly better.
     var words = 0;
-    for (final i in _correctors(item)) {
+    for (final i in _correctors(items.firstWhere((i) => i.info.id == id))) {
       if (words > 3000000) break;
       words += i.words;
       sources.add(await _bytes(i.info.id));
     }
+    return sources;
+  }
+
+  bool _hasCorrectors(ShelfItem item) =>
+      _correctors(item).fold(0, (n, i) => n + i.words) >= correctionWords;
+
+  /// Whether [item] has abbreviations, and there are texts that tell what they stand for.
+  bool canWriteOut(ShelfItem item) => item.abbreviations && _hasCorrectors(item);
+
+  /// Writes out the abbreviations of the text [id] beside what is printed, and tells how
+  /// many words that are.
+  Future<int> writeOut(String id) async {
+    final cancel = CancellationToken();
+    await _inTurn(id, cancel, () async {
+      if (!has(id)) return;
+      final sources = await _correctorsOf(id);
+      await _change(
+        id,
+        cancel,
+        (text) => _addTo((
+          add: build.Addition.abbreviations,
+          text: text,
+          sources: sources,
+          read: null,
+        ), cancel: cancel),
+      );
+    });
+    return has(id) ? wordsWrittenOut(await open(id)) : 0;
+  }
+
+  /// Whether a program read [item] from pictures, and there are texts to correct it by.
+  bool canCorrect(ShelfItem item) =>
+      isScanned(item.info) && !isCorrected(item.info) && _hasCorrectors(item);
+
+  /// Stores a copy of the text [id] with its misread words corrected, and tells how many
+  /// words that are.
+  Future<int> correct(String id) async {
+    final sources = await _correctorsOf(id);
     final bytes = await _addTo((
       add: build.Addition.corrections,
       text: await _bytes(id),

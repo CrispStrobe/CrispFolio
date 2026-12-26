@@ -66,19 +66,49 @@ The metadata has separate terms. The two works share a single physical witness.
 The 122-scan interval between openings demonstrates why a fixed folio offset is unreliable.
 Do not infer which redaction is represented from the catalogue title alone.
 
+## Anonymous Dominican · BSB Clm 26897
+
+The [BSB record](https://www.digitale-sammlungen.de/de/details/bsb00126898)
+places the Latin manuscript in the fourteenth century. Its short description
+does not identify the author. [Grabmann, p. 100](https://heyjoe.fbk.eu/index.php/afp/article/download/8196/8197/8198#page=4)
+proposed an autograph by a Dominican teaching in Regensburg. This remains
+a scholarly attribution. The title of Grabmann's article refers to a different
+commentary. Leave the CrispFolio author as Anonymous.
+
+| Scan | Finding |
+|---|---|
+| [4](https://www.digitale-sammlungen.de/de/view/bsb00126898?page=4) | Opening question on the beatific vision in the first column. |
+| [88](https://www.digitale-sammlungen.de/de/view/bsb00126898?page=88) | Number 40 in the upper outer margin. A constant offset from scan 4 would miss the citation. |
+| [92](https://www.digitale-sammlungen.de/de/view/bsb00126898?page=92) | Fol. 42rb. Large initial in the right column opens the question on creation from nothing and annihilation. |
+| [93](https://www.digitale-sammlungen.de/de/view/bsb00126898?page=93) | Fol. 42va. Near the foot of the left column the writer names Berthold of Moosburg, with an addition at the left margin, and refers to his exposition of Proclus. |
+| [281](https://www.digitale-sammlungen.de/de/view/bsb00126898?page=281) | A short note and a hand holding the leaf. Do not treat the sparse page as the end of the commentary. |
+| [289](https://www.digitale-sammlungen.de/de/view/bsb00126898?page=289) | Discussion of grace in Christ stops high in column b. The next scan is ruled but blank. Scan 294 has upside-down writing. Do not include it automatically with the questions. |
+
+Compare [Evan King, *Supersapientia*, pp. 324–325, nn. 4–6](https://brill.com/display/book/9789004465480/BP000011.pdf#page=3),
+who identifies the passage as *Expositio* 8D. The question and reference can be
+located on the scans independently of the editorial numbering. The
+[discussion of Nicholas of Cusa, p. 331](https://brill.com/display/book/9789004465480/BP000011.pdf#page=9)
+connects the same commentary on Proclus to the *Apologia doctae ignorantiae*.
+This supports comparison of two readers of the tradition. It does not show
+that Cusa used Clm 26897 or read this particular passage. No full edition
+status is inferred from a published extract.
+
 ## Reproduction and publication
 
-The repository holds metadata and checksums. The [HF dataset](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/main/digitizations/mdz)
-holds image payloads. On 26 December I confirmed all 400 Clm 13501 and 433 Ansbach
-Ms. lat. 62 JPEG paths have nonzero sizes. This was an inventory check.
+The [archived JPEGs](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/30aedc87a1a93151c916f4cce892c5ab1ce2ef5f/digitizations/mdz) are separate from the metadata in this repository.
+The publisher reads back the images after each batch. The independent inventory
+check compares the exact paths, sizes and HF LFS SHA-256 values with the
+content-addressed receipts and checks the local sample pins.
 
-Clm 8717 was absent at that check. I downloaded and verified 12 full JPEGs
-(scans 3–8 and 122–127, 10,384,832 bytes) and pinned their SHA-256 values.
-The post-merge workflow publishes the Latin TEI first, then processes 217 Clm 8717
-images in batches of at most 50, with a separate audit per batch and HF read-back.
-Check for all five batches before counting the witness as fully mirrored.
+| Witness | Scans | Batches | Bytes |
+|---|---:|---:|---:|
+| Clm 13501 | 400 | 8 | 271,481,191 |
+| Ansbach Ms. lat. 62 | 433 | 9 | 1,197,680,580 |
+| Clm 8717 | 217 | 5 | 194,760,306 |
+| Clm 26897 | 294 | 6 | 231,782,396 |
 
-To run the acquisition without uploading, use
-`python tool/mirror_medieval_codices.py bsb00083909 --output /path/outside/git`.
-The importer checks manifest identity, rights, allowed hosts, page count and image
-format. It rejects changes to the pinned scans and records the other hashes on first acquisition.
+Run `python tool/verify_medieval_archive.py` from the repository root.
+It reads public receipts and file metadata for the four codices and the 26
+archived Fragmentarium JPEGs. It needs no credentials and downloads no images.
+For a fresh acquisition from the BSB without uploading, use
+`python tool/mirror_medieval_codices.py bsb00126898 --output /path/outside/git`.

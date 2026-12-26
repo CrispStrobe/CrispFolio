@@ -469,6 +469,19 @@ Uint8List correctMisreadings(Pack pack, Iterable<Pack> reference, {String? id}) 
     return small ? at : null;
   }
 
+  /// The whole of a word that a line cut in two and whose hyphen the program did not see:
+  /// `reperiun tur`. Neither part may be a word that is as frequent, and [made], what else
+  /// the first part can be, only counts if the whole is not a word as it stands.
+  String? cut(String word, String after, String rest, String? made) {
+    if (all < 100000 || after.trim().isNotEmpty || after.isEmpty) return null;
+    if (word.length < 2 || rest != rest.toLowerCase()) return null;
+    if (!_onlyLetters.hasMatch(word) || !_onlyLetters.hasMatch(rest)) return null;
+    final joined = word + rest;
+    final whole = isKnown(joined) || made != null ? joined : found.printed(joined);
+    if (whole == null || whole.length < 5 || !isKnown(whole)) return null;
+    return times(whole) >= 5 * times(rest) ? whole : null;
+  }
+
   final text = pack.layer('text')!, after = pack.layer('after')!;
   final out = PackBuilder(
     PackInfo.fromJson({
@@ -519,6 +532,14 @@ Uint8List correctMisreadings(Pack pack, Iterable<Pack> reference, {String? id}) 
         }
       }
       final made = found.printed(word);
+      if (!isKnown(word) && t + 1 < pack.end(p)) {
+        if (cut(word, next, text.value(t + 1), made) case final whole?) {
+          final was = '$word ${text.value(++t)}';
+          now[t] = read.length + 1;
+          add(whole, _withoutSpecks(after.value(t)), was);
+          continue;
+        }
+      }
       if (made == null && !isKnown(word) && !_broken.hasMatch(next)) {
         if (seam(word) case final at?) {
           final parts = [
