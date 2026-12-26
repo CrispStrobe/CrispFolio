@@ -1,0 +1,33 @@
+name: Publish tier B classical Arabic
+on:
+  workflow_dispatch:
+  push:
+    branches: [corpus/tiered-arabic]
+    paths:
+      - tool/mirror_tashkeela.py
+      - tool/tashkeela_works.json
+      - .github/workflows/tiered-arabic-publish.yml
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-arabic-vocalized-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/corpus/tiered-arabic'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: PYTHONPATH=tool python -m unittest discover -s tool -p test_licence_tiers.py -v
+      - run: python -m pip install 'huggingface_hub==0.36.0'
+      - name: Acquire pinned archive, publish and read back
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+        run: python tool/mirror_tashkeela.py --publish

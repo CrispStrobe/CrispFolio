@@ -1,0 +1,83 @@
+[
+  {
+    "filename": "أحكام القرآن للجصاص.txt",
+    "author_id": "al-jassas",
+    "author": "Abū Bakr al-Ǧaṣṣāṣ",
+    "work_id": "ahkam-al-quran",
+    "title": "Aḥkām al-Qurʾān",
+    "scope": "10th c. Excerpt, not complete.",
+    "sha256": "d6c7f0d63f01b912f0aa02f4386d82856604d0cdb14de083260d8590844b168e"
+  },
+  {
+    "filename": "أخلاق حملة القرأن.txt",
+    "author_id": "al-ajurri",
+    "author": "Abū Bakr al-Āǧurrī",
+    "work_id": "akhlaq-hamalat-al-quran",
+    "title": "Aḫlāq ḥamalat al-Qurʾān",
+    "scope": "10th c. Source file ends with colophon.",
+    "sha256": "23b2dd7929b7b183d10c9484911f7db5c582e8956671b1cdfb1a95c6684ca2d1"
+  },
+  {
+    "filename": "الورقات في أصول الفقه.txt",
+    "author_id": "al-juwayni",
+    "author": "Imām al-Ḥaramayn al-Ǧuwaynī",
+    "work_id": "al-waraqat",
+    "title": "Al-Waraqāt fī uṣūl al-fiqh",
+    "scope": "11th c. Short law manual; source ends with doxology.",
+    "sha256": "600ce9c365ddb659a975c478eef206063f0e5e2de445b993fd5c7bdff2b03981"
+  },
+  {
+    "filename": "الروض الأنف.txt",
+    "author_id": "al-suhayli",
+    "author": "Abū al-Qāsim al-Suhaylī",
+    "work_id": "al-rawd-al-unuf",
+    "title": "Al-Rawḍ al-unuf",
+    "scope": "12th c. Source declares printed pagination, four-volume file.",
+    "sha256": "626ae9779fcb5c0f7b8228eeca081caf85662ac7418efe633270c0b349568338"
+  },
+  {
+    "filename": "السياسة الشرعية.txt",
+    "author_id": "ibn-taymiyya",
+    "author": "Ibn Taymiyya",
+    "work_id": "al-siyasa-al-shariyya",
+    "title": "Al-Siyāsa al-šarʿiyya",
+    "scope": "14th c. Excerpt, not complete.",
+    "sha256": "73b3b35eec8fb27018f68734664dd49475fd076bb1672cc1c7295df15d4b4aa2"
+  },
+  {
+    "filename": "إعلام الموقعين عن رب العالمين.txt",
+    "author_id": "ibn-qayyim",
+    "author": "Ibn Qayyim al-Ǧawziyya",
+    "work_id": "ilam-al-muwaqqiin",
+    "title": "Iʿlām al-muwaqqiʿīn",
+    "scope": "14th c. Excerpt, not complete.",
+    "sha256": "59eb5ef87f3280f10c79b42d9acec980c307cc7388a604c9bae65fa155e41d93"
+  },
+  {
+    "filename": "الطرق الحكمية.txt",
+    "author_id": "ibn-qayyim",
+    "author": "Ibn Qayyim al-Ǧawziyya",
+    "work_id": "al-turuq-al-hukmiyya",
+    "title": "Al-Ṭuruq al-ḥukmiyya",
+    "scope": "14th c. Excerpt, not complete.",
+    "sha256": "e0e2d18b3d511d4939345b884911f685567f26607d85515a897ac74e824cfd8f"
+  },
+  {
+    "filename": "نصب الراية.txt",
+    "author_id": "al-zaylai",
+    "author": "Ǧamāl al-Dīn al-Zaylaʿī",
+    "work_id": "nasb-al-raya",
+    "title": "Naṣb al-rāya",
+    "scope": "14th c. Excerpt, not complete.",
+    "sha256": "1657bfdfc0ba9dd0725d1182546574ab69b4d6039dae726034e2bbca1594420b"
+  },
+  {
+    "filename": "نيل الأوتار.txt",
+    "author_id": "al-shawkani",
+    "author": "Muḥammad al-Šawkānī",
+    "work_id": "nayl-al-awtar",
+    "title": "Nayl al-awṭār",
+    "scope": "19th c. Excerpt, not complete.",
+    "sha256": "b72d3a285dbcef672df6d288ecd3c5be856636e1934fc5f03fd2c3d1c4797a88"
+  }
+]

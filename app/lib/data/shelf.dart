@@ -1135,7 +1135,8 @@ class Shelf extends ChangeNotifier
 
   final _coming = <String, Future<Map<String, int>>>{};
 
-  bool _allowed(CatalogueEntry entry) => !forStore || entry.info().licence.storeSafe;
+  bool _allowed(CatalogueEntry entry) =>
+      entry.info().licence.availableInCorpus(forStore: forStore || storeBuild);
 
   /// Downloads a text of the catalogue or a collection. If that is under way,
   /// waits for it.

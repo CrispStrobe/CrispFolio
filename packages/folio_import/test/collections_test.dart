@@ -35,16 +35,25 @@ List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[
 
 void main() {
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
-    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 12)]) {
+    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 23)]) {
       final collection = named(name);
       final works = await worksOf(collection);
       expect(works, hasLength(count));
       for (final work in works) {
-        final [path, digest] = work.place.split('|');
+        final fields = work.place.split('|');
+        final path = fields[0], digest = fields[1];
+        final revision = fields.length == 3
+            ? fields[2]
+            : '76acb123673ed714576ae4ca84b9eb70591af9f9';
         expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
         final entry = collection.entry(work);
         expect(entry.info().attribution, isNotEmpty);
         expect(entry.info().licence.id, work.licence);
+        if (work.group == 'tashkeela' || work.group == 'arabic-wikisource') {
+          expect(fields, hasLength(3));
+          expect(entry.info().licence.corpusTier, CorpusTier.b);
+          expect(entry.info().licence.storeSafe, isFalse);
+        }
         var requested = false;
         await expectLater(
           entry.build((uri, {range}) async {
@@ -52,7 +61,7 @@ void main() {
             expect(
               uri.toString(),
               'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-              '76acb123673ed714576ae4ca84b9eb70591af9f9/$path',
+              '$revision/$path',
             );
             return utf8.encode('different bytes');
           }),

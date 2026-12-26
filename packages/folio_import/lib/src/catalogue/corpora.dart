@@ -126,7 +126,7 @@ final CatalogueEntry _quranEntry = CatalogueEntry(
     title: 'القرآن الكريم',
     edition: 'Tanzil, simple text with vowel signs',
     language: 'ar',
-    licence: Licence.parse('CC-BY-3.0'),
+    licence: Licence.parse('LicenseRef-Tanzil-Verbatim'),
     attribution: 'Tanzil Quran Text, © 2007-2021 Tanzil Project, CC BY 3.0, https://tanzil.net',
     source: 'https://quran-json.risanb.com/text/simple/',
     references: 'plain',

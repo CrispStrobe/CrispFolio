@@ -128,8 +128,9 @@ def hadith_rows(payload):
     return rows, skipped
 
 
-def edition(row, source, variant, rows, url, credit, licence, note, extra=None):
-    if licence not in PERMISSIVE or not all(ID.fullmatch(x) for x in
+def edition(row, source, variant, rows, url, credit, licence, note, extra=None, *, tier_b=False):
+    from licence_tiers import tier
+    if (licence not in PERMISSIVE and not (tier_b and tier(licence) == "B")) or not all(ID.fullmatch(x) for x in
             (row["author_id"], row["work_id"], source, variant)):
         raise ValueError("uncleared license or unsafe identifier")
     rows, coverage = validated_rows(rows)
@@ -148,6 +149,9 @@ def edition(row, source, variant, rows, url, credit, licence, note, extra=None):
              bytes=len(data), sha256=sha(data), quality="source-vocalized",
              source_url=url, notes=note, passages=len(rows), coverage=coverage,
              **(extra or {}))
+    if tier_b and tier(licence) == "B":
+        s.update(licence_tier="B", store_eligible=False)
+        v.update(licence_tier="B", store_eligible=False, commercial_training_candidate=False)
     return data, dict(authors=a, works=w, sources=s, variants=v)
 
 
@@ -252,7 +256,7 @@ def merge(tables, manifest, records):
         manifest[v["id"]] = nested
 
 
-def publish(payloads, records, audit):
+def publish(payloads, records, audit, *, tier_metadata=False, auxiliary=None):
     from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
     token = os.environ.get("HF_TOKEN")
     if not token:
@@ -267,6 +271,11 @@ def publish(payloads, records, audit):
     manifest = load_jsonl(remote("manifest.jsonl", revision))
     merge(tables, manifest, records)
     changed = dict(payloads)
+    changed.update(auxiliary or {})
+    if tier_metadata:
+        from licence_tiers import tier_index
+        index = tier_index(manifest)
+        changed[f"audit/licence-tiers-{sha(index)[:16]}.jsonl"] = index
     changed.update({f"catalog/{t}.jsonl": jsonl(tables[t]) for t in TABLES})
     changed["manifest.jsonl"] = jsonl(manifest)
     card = remote("README.md", revision)
@@ -282,6 +291,8 @@ The manifest records coverage, source revision, and per-variant attribution.
 ClArTTS is an audiobook transcription, not a fully verified critical edition.
 The Hadith API does not identify every underlying vocalized edition.
 """
+    if tier_metadata and b"<!-- CORPUS-TIERS -->" not in card:
+        card = card.rstrip() + b"\n\n<!-- CORPUS-TIERS -->\n## Corpus licence tiers\n\nTier A: permissive/public-domain variants; Tier B: separately downloadable, including GPL, share-alike and noncommercial variants. Never bundle Tier B in store builds. Each variant keeps its own licence; no blanket relicensing. ND, research-only and unverified rights are excluded from new acquisitions. See audit/licence-tiers-*.jsonl for publication-time classification snapshots. Tier B is not an implicit grant for commercial training.\n"
     changed["README.md"] = card
     changed[f"audit/arabic-vocalized-{sha(audit)[:16]}.json"] = audit
     operations = []

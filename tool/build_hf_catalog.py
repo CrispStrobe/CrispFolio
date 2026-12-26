@@ -212,7 +212,10 @@ def add_arabic_vocalized(c: Catalog) -> int:
             raise ValueError(f"AR-VOC audit checksum mismatch: {audit}")
         for record in json.loads(raw)["records"]:
             v = record["variants"]
-            if v["licence"] not in PERMISSIVE or v["quality"] != "source-vocalized":
+            from licence_tiers import tier
+            permitted = v["licence"] in PERMISSIVE or (tier(v["licence"]) == "B" and
+                v.get("licence_tier") == "B" and v.get("store_eligible") is False)
+            if not permitted or v["quality"] != "source-vocalized":
                 raise ValueError(f"AR-VOC uncleared variant: {v['id']}")
             expected = f"authors/{v['author']}/works/{v['work']}/{v['source']}/{v['variant']}.csv"
             if v["path"] != expected or not all(ID.fullmatch(v[k]) for k in ("author", "work", "source", "variant")):

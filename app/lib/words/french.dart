@@ -1,5 +1,12 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Inspect words in {0}': 'Examiner les mots dans {0}',
+  'Sources and licences': 'Sources et licences',
+  'Export passage study (Markdown)': 'Exporter l’étude du passage (Markdown)',
+  'Rank by parsing and form': 'Classer par analyse et forme',
+  '{0} of {1} occurrences': '{0} occurrences sur {1}',
+  'Export concordance (JSON)': 'Exporter la concordance (JSON)',
+  'Full concordance': 'Concordance complète',
   'Facsimiles': 'Fac-similés',
   'Anonymous': 'Anonyme',
   'Various authors': 'Auteurs divers',
@@ -110,6 +117,8 @@ const french = {
   'Catalogue': 'Catalogue',
   'All sources': 'Toutes les sources',
   'All languages': 'Toutes les langues',
+  'Tier A · permissive': 'Niveau A · licences permissives',
+  'Tier B · extended open': 'Niveau B · autres licences ouvertes',
   'All licences': 'Toutes les licences',
   'Clear': 'Effacer',
   'Reset': 'Réinitialiser',
