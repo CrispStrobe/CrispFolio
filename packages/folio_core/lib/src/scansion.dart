@@ -186,6 +186,7 @@ class HexameterLineScan {
     required this.elisions,
     required this.resolved,
     this._caesuraFoot,
+    this._caesuraOffset,
     this.unresolvedReason = '',
   });
 
@@ -198,6 +199,28 @@ class HexameterLineScan {
   final List<ElisionMark> elisions;
   final bool resolved;
   final int? _caesuraFoot;
+  final int? _caesuraOffset;
+
+  /// Active syllables before the break in its foot. Older annotations with
+  /// only a foot number cannot distinguish the two cuts in a dactyl.
+  int? get caesuraOffset {
+    if (!resolved) return null;
+    final cut = provenance == ScanProvenance.automatic ? suggestedCaesura : null;
+    final foot = _caesuraFoot ?? cut?.foot;
+    if (cut != null && cut.foot != foot) return null;
+    final offset = provenance == ScanProvenance.manual ? _caesuraOffset : cut?.offset;
+    if (foot == null || foot < 1 || foot > feet.length || offset == null) return null;
+    return offset > 0 && offset < feet[foot - 1].pattern.length ? offset : null;
+  }
+
+  /// Display only. The plain pattern stays independent of the reading.
+  String get patternWithCaesura {
+    final foot = caesuraFoot, offset = caesuraOffset;
+    if (foot == null || offset == null) return formattedPattern;
+    final parts = [for (final f in feet) f.pattern];
+    parts[foot - 1] = parts[foot - 1].replaceRange(offset, offset, ' ‖ ');
+    return parts.join(' | ');
+  }
 
   int? get caesuraFoot => _caesuraFoot ?? suggestedCaesura?.foot;
 
@@ -289,6 +312,7 @@ class HexameterLineScan {
     'pattern': formattedPattern,
     if (firstFourScheme.isNotEmpty) 'scheme': firstFourScheme,
     'caesuraFoot': ?caesuraFoot,
+    if (provenance == ScanProvenance.manual) 'caesuraOffset': ?caesuraOffset,
     if (unresolvedReason.isNotEmpty) 'unresolvedReason': unresolvedReason,
     'elisions': [for (final e in elisions) e.toJson()],
     'feet': [for (final f in feet) f.toJson()],
@@ -307,6 +331,7 @@ class HexameterLineScan {
       ),
       resolved: j['resolved'] as bool? ?? false,
       caesuraFoot: j['caesuraFoot'] as int?,
+      caesuraOffset: j['caesuraOffset'] as int?,
       unresolvedReason: j['unresolvedReason'] as String? ?? '',
       elisions: [
         for (final item in j['elisions'] as List<Object?>? ?? const [])
@@ -327,7 +352,7 @@ class HexameterLineScan {
 final _greekScriptRe = RegExp(r'[\u0370-\u03FF\u1F00-\u1FFF]');
 final _wordSplitRe = RegExp(r"[\p{L}\u0300-\u036F]+", unicode: true);
 
-/// Parses a manually annotated Latin hexameter line (`DID-05`).
+/// Parses a manually annotated Latin or Greek hexameter line (`DID-05`).
 ///
 /// Accepts compact quantity notation separated by `|` for feet and optional
 /// `//` or `‖` for the principal caesura:
@@ -345,19 +370,27 @@ HexameterLineScan parseManualHexameter({
   final rawFeet = annotation.split('|').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
   final feet = <MetricalFoot>[];
   final allSyllables = <SyllableScan>[];
-  int? caesuraFoot;
+  int? caesuraFoot, caesuraOffset;
   var valid = rawFeet.length == 6;
   var reason = rawFeet.length == 6 ? '' : 'Expected 6 hexameter feet, found ${rawFeet.length}';
 
   for (var i = 0; i < rawFeet.length; i++) {
     final chunk = rawFeet[i];
-    if (chunk.contains('//') || chunk.contains('‖')) {
-      caesuraFoot ??= i + 1;
-    }
-    final cleaned = chunk.replaceAll('//', '').replaceAll('‖', '').replaceAll(RegExp(r'\s+'), '');
+    final cleaned = chunk.replaceAll('//', '‖').replaceAll(RegExp(r'\s+'), '');
     final footSyllables = <SyllableScan>[];
+    var active = 0;
     for (final rune in cleaned.runes) {
       final ch = String.fromCharCode(rune);
+      if (ch == '‖') {
+        if (caesuraFoot != null) {
+          valid = false;
+          reason = 'Expected only one principal caesura';
+        } else {
+          caesuraFoot = i + 1;
+          caesuraOffset = active;
+        }
+        continue;
+      }
       final q = switch (ch) {
         '-' || '—' || '¯' => SyllableQuantity.long,
         'u' || '◡' || '˘' => SyllableQuantity.short,
@@ -375,8 +408,13 @@ HexameterLineScan parseManualHexameter({
         quantity: q,
         elided: q == SyllableQuantity.elided,
       );
+      if (!s.elided) active++;
       footSyllables.add(s);
       allSyllables.add(s);
+    }
+    if (caesuraFoot == i + 1 && (caesuraOffset == 0 || caesuraOffset == active)) {
+      valid = false;
+      reason = 'A caesura must fall inside foot ${i + 1}';
     }
     final nonElided = [
       for (final s in footSyllables)
@@ -403,6 +441,7 @@ HexameterLineScan parseManualHexameter({
     elisions: List.unmodifiable(elisions),
     resolved: valid,
     caesuraFoot: caesuraFoot,
+    caesuraOffset: caesuraOffset,
     unresolvedReason: valid ? '' : reason,
   );
 }

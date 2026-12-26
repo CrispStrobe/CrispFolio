@@ -4,6 +4,20 @@ The reader suggests a scan on request for a single Ancient Greek (`grc`) or
 Latin line. It preserves any stored reading. Automatic results are never saved
 by opening the panel. A metrical fit alone cannot identify verse.
 
+## Reading a saved pause
+
+Use `//` or `‖` once inside a foot in a manual annotation. Compare
+`-//uu` (— ‖ ◡◡) with `-u//u` (—◡ ‖ ◡). The reader shows the mark in the
+quantity pattern. Only an automatic scan with word alignment also marks
+the source line. A second principal mark or one at a foot boundary makes
+the manual scan unresolved.
+
+The optional JSON field `caesuraOffset` counts active syllables before the
+manual mark inside `caesuraFoot`. Elisions do not advance it. The plain
+`pattern` and `scheme` remain unchanged for comparisons. Older records with
+only a foot number still show that number. The reader leaves the position
+unspecified instead of choosing one.
+
 ## Greek mixed-text screening
 
 The reader offers **Stricter prose filter** for automatic suggestions.

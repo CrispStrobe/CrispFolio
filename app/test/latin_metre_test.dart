@@ -87,9 +87,27 @@ void main() {
     expect(find.text('Stricter prose filter'), findsNothing);
     expect(find.text('Other possible breaks'), findsNothing);
     expect(find.text('Caesura in foot 3'), findsOneWidget);
+    expect(find.text('—◡◡ | —◡◡ | — ‖ — | —— | —◡◡ | —×'), findsOneWidget);
     await tester.tap(find.text('Hide scansion'));
     await tester.pump();
     expect(find.text('Manual scansion'), findsNothing);
+  });
+
+  testWidgets('a saved Greek dactyl keeps the marked second position', (tester) async {
+    final pack = _line('ἄνδρα μοι ἔννεπε Μοῦσα πολύτροπον ὃς μάλα πολλά', language: 'grc');
+    final manual = parseManualHexameter(
+      ref: '1',
+      sourceText: pack.passageText(0),
+      language: 'grc',
+      annotation: '-uu|-uu|-u‖u|-uu|-uu|-x',
+    );
+    final stored = Pack.open(attachScansionLayer(pack, [manual]));
+    await tester.pumpWidget(_reader(stored));
+    await tester.tap(find.text('Experimental Greek hexameter'));
+    await tester.pump();
+    expect(find.text('—◡◡ | —◡◡ | —◡ ‖ ◡ | —◡◡ | —◡◡ | —×'), findsOneWidget);
+    expect(find.text('Other possible breaks'), findsNothing);
+    expect(stored.passageText(0), pack.passageText(0));
   });
 
   testWidgets('the reader exposes alternative pauses without editing the verse', (tester) async {

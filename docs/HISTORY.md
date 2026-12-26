@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **DID-05**. Preserve the exact position of a manual Greek or Latin
+  pause through JSON and pack updates. The reader now distinguishes
+  the two possible breaks within a dactyl in its quantity display.
+
 - **Abbreviations of old Latin prints** (LAT-2, the program): `folio expand <text> --from=all` writes out
   `cōtractū` as `contractum` by what other Latin texts have between the same words, beside what is
   printed. Of the words with a sign in the Cusanus of 1514 that can be compared with the proofread text, 92 to

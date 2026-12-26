@@ -13,10 +13,10 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
   on a physical tablet.
 - **CI**. Compare the times on the shared runners with those before `tool/side_by_side.sh`,
   `tool/browser_tests.py` and `tool/ci_checked.py`. Keep the required checks on one runner.
-- **DID-05**. Reuse readings while the same passage is open. Verify
-  ordinary and stricter readings independently, including unresolved lines.
-  On tablets, check repeated filter changes and switching editions at
-  enlarged text sizes alongside the DID-02 layout checks.
+- **DID-05**. Check [saved pause positions](HEXAMETER.md#reading-a-saved-pause)
+  and alternate scans on a tablet with enlarged text. Next, evaluate
+  primary pauses on additional independently marked lines, keeping
+  intra-foot offsets separate from simple foot-number agreement.
 
 ### Taken on next
 
