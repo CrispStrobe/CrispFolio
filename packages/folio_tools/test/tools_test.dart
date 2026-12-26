@@ -410,6 +410,7 @@ void main() {
     expect(helperOf(library, rules, 'hbo'), isNull);
     expect(helperOf(library, helper, 'he'), isNull);
     expect(helperOf(library, null, 'he'), isNull);
+    expect(helperOf(library, mishnahRules, 'he'), isNull, reason: 'they are asked for as they are');
     expect(helperOf(MemoryLibrary(const []), rules, 'he'), isNull);
     List<List<String>> texts(List<List<Reading>> read) => [
       for (final words in read) [for (final r in words) r.text],

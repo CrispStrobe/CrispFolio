@@ -182,9 +182,10 @@ void takeSure(List<List<Reading>> read, List<List<Reading>> others, double sure)
 }
 
 /// The installed model that knows some words of [language] better than [model],
-/// if that has rules. Both together are right more often than either.
+/// if that has rules. Both together are right more often than either. Kaufmann
+/// readings are asked for as they are.
 MarkModel? helperOf(Library library, MarkModel? model, String language) =>
-    model == null || !model.rules || library is! MarkingLibrary
+    model == null || !model.rules || model.mishnah || library is! MarkingLibrary
     ? null
     : markModelsFor(
         language,
