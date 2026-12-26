@@ -93,6 +93,10 @@ if(ENGINES)
   install(FILES ${ENGINES} DESTINATION "${INSTALL_BUNDLE_LIB_DIR}" COMPONENT Runtime)
 endif()
 
+# Staged by native/build.sh nlp. Locate it beside the desktop executable.
+install(PROGRAMS "${CMAKE_CURRENT_SOURCE_DIR}/engines/crisp-ar.exe"
+  DESTINATION "${CMAKE_INSTALL_PREFIX}" COMPONENT Runtime OPTIONAL)
+
 # Copy the native assets provided by the hook/build.dart from all packages.
 set(NATIVE_ASSETS_DIR "${PROJECT_BUILD_DIR}native_assets/windows/")
 install(DIRECTORY "${NATIVE_ASSETS_DIR}"

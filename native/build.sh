@@ -3,6 +3,7 @@
 #   native/build.sh linux
 #   native/build.sh android [arm64-v8a armeabi-v7a x86_64]    needs $ANDROID_HOME
 #   native/build.sh macos
+#   native/build.sh nlp macos      optional helper only, also linux or windows
 #   native/build.sh ios [iphoneos iphonesimulator]            needs Xcode
 #   native/build.sh windows                                   needs MSVC or MinGW + Ninja
 # The app works without them, with its engines in Dart. The sources are taken from
@@ -63,6 +64,27 @@ both() {
 }
 
 mkdir -p "$work"
+
+# The v3 runtime has a separate source pin. Build it on request, without
+# pulling in ASR or the OCR engines or changing the mobile build.
+if [ "$platform" = nlp ]; then
+  desktop=${1:?expected macos, linux or windows}
+  shift
+  case $desktop in
+    linux|macos) helper=crisp-ar ;;
+    windows) helper=crisp-ar.exe ;;
+    *) echo "Unsupported desktop: $desktop" >&2; exit 1 ;;
+  esac
+  source=$(source_of CrispEmbed e4d4205805302f407fbb9934565a8049c0978a13 "${CRISPNLP_SOURCE:-}")
+  out=${FOLIO_NLP_BUILD:-$work/$desktop-nlp}
+  cmake -G Ninja -S "$source/tools/arabic_nlp" -B "$out" -DCMAKE_BUILD_TYPE=Release \
+    -DGGML_METAL=OFF -DGGML_BLAS=OFF -DGGML_OPENMP=OFF -DBUILD_TESTING=OFF "$@"
+  cmake --build "$out" --parallel "$jobs" --target crisp-ar
+  mkdir -p "$app/$desktop/engines"
+  cp "$out/$helper" "$app/$desktop/engines/$helper"
+  exit 0
+fi
+
 asr=$(source_of CrispASR v0.8.61 "${CRISPASR_SOURCE:-}")
 embed=$(source_of CrispEmbed 3ab2ee0e7564c458fb1b38dcf171792e8b579608 "${CRISPEMBED_SOURCE:-}")
 # The App Store takes libraries only as frameworks, not as single files.
