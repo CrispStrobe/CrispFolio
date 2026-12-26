@@ -133,6 +133,7 @@ TextStyle readingStyle(
       letters: greek,
       breathingsOnly: shelf.greekBreathingsOnly,
       acuteOnly: shelf.greekAcuteOnly,
+      bareOnly: shelf.greekBareOnly,
     ),
     _ => const <FontFeature>[],
   };

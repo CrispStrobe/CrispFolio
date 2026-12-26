@@ -433,7 +433,8 @@ class Shelf extends ChangeNotifier
   /// OpenType stylistic-set options for `Polytonic Gentium`:
   /// - [greekBreathingsOnly] (`ss02`): breathings & iota subscript only
   /// - [greekAcuteOnly] (`ss06`): acute in place of every grave
-  bool greekBreathingsOnly = false, greekAcuteOnly = false;
+  /// - [greekBareOnly] (`ss08`): words with accents stay as they are
+  bool greekBreathingsOnly = false, greekAcuteOnly = false, greekBareOnly = false;
 
   /// Chooses the font for Ancient Greek texts and loads it on demand (cached
   /// locally).
@@ -580,6 +581,7 @@ class Shelf extends ChangeNotifier
       greekLetters = GreekLetters.values.asNameMap()[s['greekLetters']] ?? greekLetters;
       greekBreathingsOnly = s['greekBreathingsOnly'] as bool? ?? false;
       greekAcuteOnly = s['greekAcuteOnly'] as bool? ?? false;
+      greekBareOnly = s['greekBareOnly'] as bool? ?? false;
       typesArabic = s['typesArabic'] as bool? ?? false;
       showEdition = s['edition'] as bool? ?? true;
       showSentence = s['sentence'] as bool? ?? false;
@@ -1030,6 +1032,7 @@ class Shelf extends ChangeNotifier
       'greekLetters': greekLetters.name,
       'greekBreathingsOnly': greekBreathingsOnly,
       'greekAcuteOnly': greekAcuteOnly,
+      'greekBareOnly': greekBareOnly,
       'typesArabic': typesArabic,
       'edition': showEdition,
       'sentence': showSentence,

@@ -163,6 +163,8 @@ Completed plan items and lanes, newest first.
   arb.* 2.19.50 was only 2.19. It concerns 43 works.
 - Hilary, Fulgentius of Ruspe, Marius Victorinus, Prudentius, Rufinus and Remigius of Auxerre stand once
   in the list of authors, whatever a collection calls them.
+- **Greek editions that have accents in part**: the reader can leave accented words as they are and
+  complete only the bare ones (`ss08` of Polytonic Gentium 6.104).
 
 ## 2026-12-25
 
