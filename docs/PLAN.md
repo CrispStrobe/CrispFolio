@@ -118,8 +118,12 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     - **FD-23, medieval prose to learn from** (next, once the six pointed editions of Sefaria are in the
       collections): with them, Rashi on Genesis and Leviticus would gain 85.3 → 86.3 %. Nobody says who
       pointed them, so they are no test.
-    - **FD-22, the model again**: CrispEmbed trains `older-hebrew-points` on Rashi and the Jerusalem
-      Talmud, too (DIA-06). If it beats the rules, it comes first again.
+    - **FD-22, model and rules together** (next). The model is trained on Rashi and the Jerusalem Talmud
+      and measured; it is not published yet. Where its least certain letter has 0.8 or more it reads the
+      word, else the rules do. With `wlc` and `mishnah` that gives 74.8 instead of 68.5 % on the Jerusalem
+      Talmud, 83.7 instead of 82.6 % on Rashi and 87.3 instead of 86.6 % on the Mishnah
+      ([measured](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md#measurements)).
+      To do: publish the model, pin it, and offer both as one choice.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
     - **Done**: canonical `Author → Work → Language → Source → Variant` hierarchy (`work_identity.dart`,
       author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, same-work
