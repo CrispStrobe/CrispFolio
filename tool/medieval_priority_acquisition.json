@@ -1,0 +1,34 @@
+{
+  "checked": "2026-12-26",
+  "blb": {
+    "author_id": "bonaventure",
+    "author": "Bonaventure",
+    "work": "sentences-commentary-book-1",
+    "title": "Commentarius in primum librum Sententiarum Petri Lombardi",
+    "source": "blb-7621173",
+    "edition": "Strasbourg, Georg Reyser, c. 1474–1477, no later than 1479; Karlsruhe BLB D̄ḡ 212",
+    "year": "1474–1479",
+    "credit": "Badische Landesbibliothek Karlsruhe, D̄ḡ 212, URN urn:nbn:de:bsz:31-311669",
+    "source_url": "https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7621173",
+    "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "variants": [
+      {"variant": "la-ocr", "format": "txt", "url": "https://digital.blb-karlsruhe.de/blbtra/download/ftpack/plain/7621173", "bytes": 2067814, "sha256": "f2882bbe14d457e5fa139d867d6ce08c740f3d4f3b3e6bf82446abeaae1171e2"},
+      {"variant": "la-alto", "format": "xml", "url": "https://digital.blb-karlsruhe.de/blbtra/download/ftpack/alto/7621173", "bytes": 38071775, "sha256": "2401574ace6c440cf1b59fcc05cf93b3f1ba287bf6059eeb203df7bc35368d88"}
+    ]
+  },
+  "hus": {
+    "author_id": "jan-hus",
+    "author": "Jan Hus (attributed)",
+    "work": "proice-omnia-ista",
+    "title": "Proice omnia ista",
+    "source": "muni-zenodo-18331542",
+    "edition": "Petra Mutlová and Zuzana Čermáková Lukšová, digital critical edition, v1.0 (2026)",
+    "year": "2026",
+    "credit": "Petra Mutlová; Zuzana Čermáková Lukšová; Masaryk University; DOI 10.5281/zenodo.18331542; CC BY 4.0",
+    "source_url": "https://zenodo.org/records/18331542",
+    "rights_uri": "https://creativecommons.org/licenses/by/4.0/",
+    "rights_evidence": "https://www.muni.cz/en/research/publications/2556159",
+    "xml_md5": "0a1ac56367ec008d435a19975df1fbe4",
+    "licence_md5": "3964ad838c900dcf7eda011457de3a3d"
+  }
+}

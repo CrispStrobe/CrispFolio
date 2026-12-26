@@ -211,3 +211,42 @@ metadata only; it is not an ingestion manifest.
   explicitly PD/CC BY manuscript witnesses and editor-provided TEI for
   genuinely unedited works, recording each shelfmark, folio range, text
   status and who owns the transcription rights.
+
+## Fourth-pass acquisition (2026-12-26)
+
+* [Bonaventure, In I Sententiarum, BLB D̄ḡ 212](https://digital.blb-karlsruhe.de/blbtra/content/titleinfo/7621173):
+  Strasbourg, c.1474–1477 (no later than 1479), digitized in 2023.
+  The item-level Public Domain Mark applies to the supplied plain text and ALTO.
+  Local download and SHA-256 verified: 2,067,814 bytes plain UTF-8 and
+  38,071,775 bytes ALTO XML; 353 physical page records, 330 with recognized
+  strings, 40,898 text lines. This is **provider machine recognition**, not an
+  edited commentary; preserve abbreviation characters, coordinate mappings and
+  empty pages. The [Reichenau project](https://www.blb-karlsruhe.de/blblog/artikel/projekt-reichenauer-inkunabeln)
+  used Transkribus; its separate [ground truth deposit](https://zenodo.org/records/11046062)
+  is CC BY-SA 4.0, not admitted to the permissive corpus.
+* [Hus, Proice omnia ista](https://zenodo.org/records/18331542): the deposit's
+  licence section explicitly lists CC BY 4.0; the university record confirms
+  the grant applies to the TEI. A preview confirms three manuscripts (X C 3,
+  X H 18, VIII E 5), editors and title. Raw file and licence downloads still
+  return 403 here. The incremental publisher admits this exact version only
+  if both advertised MD5s, the explicit licence text and TEI identity match;
+  it leaves Hus out if any check fails. No reconstructed preview.
+* Additional independent leads: [Strauch, Paradisus anime intelligentis
+  (1919), SLUB](https://katalog.slub-dresden.de/en/id/0-1891156055) marks the
+  digital edition PDM; locate the downloadable object and distinguish OCR from
+  corrected transcription. [Wellcome Pierre d'Ailly, Quaestiones (c.1485)](https://wellcomecollection.org/works/c2r5gkkc)
+  is PDM, seven leaves missing; not a complete witness. The ReM
+  [reference corpus](https://zenodo.org/records/13982324) is CC BY-SA;
+  retain as a research lead only. [Pal. lat. 156](https://digi.ub.uni-heidelberg.de/de/bpd/beschreibungen/bav_pal_lat_156.html)
+  contains Scala fidei excerpts (ff. 1r–11av); its [manifest discovery record](https://iiif.biblissima.fr/collections/manifest/b29bc48580bf9682ae1fc164f573f139c7fe61a3)
+  identifies Vatican image copyright, not an unrestricted witness.
+* The [Cusanus Stift](https://cusanus.de/handschriften/) identifies Cod. Cus. 21
+  as Eckhart in Cusa's personal collection; no blanket image or transcription
+  grant established. [Bibliotheca Augustana Cusanus](https://www2.hs-augsburg.de/~harsch/Chronologia/Lspost15/Cusa/cus_intr.html)
+  includes modern critical-text witnesses (e.g. the Autobiographia credits
+  the Heidelberg Academy); verify each underlying edition rather than
+  redistributing the entire compilation.
+
+The separate priority publication job processes only new assets. The
+registry is `tool/medieval_priority_acquisition.json`; reader integration
+is gated on the actual immutable HF revision and catalogue receipt.
