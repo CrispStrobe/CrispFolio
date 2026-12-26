@@ -35,15 +35,18 @@ class RebuildTests(unittest.TestCase):
         from build_hf_catalog import Catalog, add_hq_editions
         ar = json.loads((index.ROOT / 'tool/hq_etext_works.json').read_text())
         he = json.loads((index.ROOT / 'tool/hq_hebrew_works.json').read_text())
-        pins = {r['path']: (r['bytes'], r['sha256']) for r in ar['books'] + ar['tei'] + he['works']}
+        extra = json.loads((index.ROOT / 'tool/hq_arabic_prose_supplement.json').read_text())
+        rows = ar['books'] + ar['tei'] + he['works'] + extra['books']
+        pins = {r['path']: (r['bytes'], r['sha256']) for r in rows}
+        self.assertEqual(len(pins), len(rows))
         with tempfile.TemporaryDirectory() as out:
             c = Catalog(out)
             c.add_author('al-ghazali', 'Abū Ḥāmid al-Ghazālī')
             with patch.object(c, 'file_info', side_effect=pins.__getitem__):
                 add_hq_editions(c)
-                self.assertEqual(len(c.variants), 138)
+                self.assertEqual({v['path'] for v in c.variants.values()}, set(pins))
                 self.assertEqual(c.authors['al-ghazali']['name'], 'Abū Ḥāmid al-Ghazālī')
-                self.assertEqual(len(list(Path(out, 'audit').glob('*.json'))), 2)
-                pins[ar['books'][0]['path']] = (0, 'bad')
+                self.assertEqual(len(list(Path(out, 'audit').glob('*.json'))), 3)
+                pins[extra['books'][0]['path']] = (0, 'bad')
                 with self.assertRaises(ValueError):
                     add_hq_editions(c)

@@ -27,6 +27,18 @@ class HighQualityEtextTests(unittest.TestCase):
                 self.assertEqual(row["metadata"]["translation"], "FALSE")
         self.assertNotIn("53084742", {r["booknr"] for r in self.registry["books"]})
 
+    def test_prose_supplement(self):
+        supplement = json.loads(m.REGISTRY.with_name("hq_arabic_prose_supplement.json").read_text())
+        self.assertEqual(len(supplement["books"]), 4)
+        self.assertFalse(supplement["tei"])
+        self.assertEqual(set(supplement["inputs"]), {"metadata", "html", "txt"})
+        for row in supplement["books"]:
+            self.assertIn(m.PD_PHRASE, row["rights_evidence"])
+            self.assertNotIn(row["path"], {r["path"] for r in self.rows})
+            m.records(row)
+        p = supplement["books"][0]["pointing"]
+        self.assertGreater(p["marked_words"] / p["arabic_words"], .99)
+
     def test_rights_scope(self):
         prefix = "جميع حقوق النشر الخاصة بتصميم هذا الكتاب وتصميم الغلاف محفوظة لمؤسسة هنداوي. "
         good = f'<div class="copyright"><div>{prefix}{m.PD_PHRASE}</div></div>'.encode()

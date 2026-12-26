@@ -174,6 +174,8 @@ def payloads(registry, cache):
             if stats != row["pointing"] or stats["arabic_words"] < 100:
                 raise ValueError("text statistics mismatch")
             yield row, data
+    if not registry["tei"]:
+        return
     data = inputs["galen"].read_bytes()
     plain = tei_plain(data)
     for row in registry["tei"]:
@@ -198,6 +200,8 @@ def records(row):
     notes = ("Publisher EPUB converted by the corpus compiler; may include editorial material. "
              "Marked-word fraction is not full-vocalization accuracy." if hindawi else
              "Scholarly corrected and edited TEI; plain text retains headings, paragraphs and quotations, removes page milestones.")
+    if row.get("historical_scope"):
+        notes += " " + row["historical_scope"]
     src = dict(id=f"{a}/{w}/{s}", author=a, work=w, source=s, title=row["source_title"],
                publisher="Hindawi Foundation" if hindawi else "University of Manchester",
                edition="Arabic E-Book Corpus v1" if hindawi else "Graeco-Arabic Studies (2017)",
@@ -253,7 +257,7 @@ def jsonl(rows):
     return "".join(json.dumps(rows[k], ensure_ascii=False)+"\n" for k in sorted(rows)).encode()
 
 
-def publish(registry, output):
+def publish(registry, output, registry_path=REGISTRY):
     from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
     from huggingface_hub.errors import HfHubHTTPError
     token = os.environ.get("HF_TOKEN")
@@ -261,7 +265,7 @@ def publish(registry, output):
         raise RuntimeError("HF_TOKEN not configured")
     api = HfApi(token=token)
     rows = registry["books"] + registry["tei"]
-    audit = REGISTRY.read_bytes()
+    audit = registry_path.read_bytes()
     audit_path = "audit/hq_arabic_etext_" + sha(audit) + ".json"
 
     def remote(path, rev):
@@ -315,9 +319,10 @@ def main():
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--publish", action="store_true")
+    parser.add_argument("--registry", type=Path, default=REGISTRY)
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
-    registry = json.loads(REGISTRY.read_text())
+    registry = json.loads(args.registry.read_text())
     seen = set()
     for row, data in payloads(registry, args.cache):
         records(row)
@@ -330,7 +335,7 @@ def main():
         dest.write_bytes(data)
         print("Verified", path, len(data), flush=True)
     if args.publish:
-        publish(registry, args.output)
+        publish(registry, args.output, args.registry)
 
 
 if __name__ == "__main__":
