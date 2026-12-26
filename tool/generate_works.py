@@ -793,6 +793,24 @@ def vetera_novis(collection):
                   *(('bible', LATIN_BOOKS[w['slug']], 'vul') if w.get('author') == 'Sacred Scripture' else ()))
 
 
+def medieval_etexts(provider):
+    data = json.loads(read(HERE + '/tool/medieval_etexts.json'))
+    for w in data['editions']:
+        if w['provider'] != provider:
+            continue
+        for v in w['variants']:
+            if not v['readable']:
+                continue
+            volume = v.get('volume')
+            suffix = ('-v' + v['variant'].rsplit('-v', 1)[1]) if volume else ''
+            title = w['title'] + (f' (vol. {volume})' if volume else '')
+            label = w['edition'] + ((' · ' + w['year']) if w['year'] else '')
+            yield row(provider + '.' + w['id'].lower() + suffix, v['language'], v['bytes'],
+                      w['author'], title, label, v['path'], w['licence'], w['credit'],
+                      group=w['title'] if volume else '', description=w['quality'],
+                      source_url=w['source_url'])
+
+
 def vetera_novis_safe():
     yield from vetera_novis('vetera-novis')
     for w in json.loads(read(HERE + '/tool/medieval_latin.json')):
@@ -1017,6 +1035,8 @@ COLLECTIONS = {
     'patrologia-graeca-migne': patrologia_graeca_migne,
     'patrologia-graeca-works': patrologia_graeca_works,
     'medieval-ocr': medieval_ocr,
+    'openmgh': lambda: medieval_etexts('openmgh'),
+    'salamanca': lambda: medieval_etexts('salamanca'),
     'vetera-novis': vetera_novis_safe,
     'vetera-novis-sa': vetera_novis_sa,
     'idealism-edition': idealism_edition,

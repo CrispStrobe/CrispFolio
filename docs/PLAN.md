@@ -228,6 +228,7 @@ Branch `claude/inspiring-keller-2jkkp9`:
     witness counts. No bulk import of restricted or unverified catalogues or scans; preserve
     existing separately controlled optional-collection and store-build policies.
     - **Implemented so far:** [MEDIEVAL_ACQUISITION.md](MEDIEVAL_ACQUISITION.md).
+      - **MED-17–23:** [HQ medieval e-text acquisition](MEDIEVAL_ETEXTS.md): openMGH, Salamanca, SIEPM and AHDLMA; edition-level evidence, pinned TEI and one HF publishing job.
       - **MED-01–04** core data models & adapters are implemented: fail-closed per-layer rights
         registry (`folio_core/src/rights.dart`, hardened `Licence.storeSafe`), BSB/SBB/UB Frankfurt
         IIIF v2/v3 adapters & conditional HTTP retrieval (`iiif.dart`, `medieval_providers.dart`,

@@ -1,0 +1,4181 @@
+{
+  "schema": 1,
+  "checked": "2026-12-26",
+  "editions": [
+    {
+      "provider": "salamanca",
+      "id": "W0001",
+      "title": "Thesaurus Indicus",
+      "author": "Diego de Avendaño",
+      "language": "la",
+      "edition": "Complete digitized edition, 2021 (11.1-11.6).",
+      "year": "1668",
+      "source_url": "https://id.salamanca.school/texts/W0001",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 55964108,
+      "original_sha256": "c23a9205ba01b7f837c37598e3d9b1f1687f113a798a9bf31304cf76bafa22e1",
+      "author_id": "diego-de-avendano",
+      "variants": [
+        {
+          "variant": "source-tei",
+          "path": "authors/diego-de-avendano/works/salamanca-w0001/salamanca/source-tei.xml",
+          "language": "la",
+          "readable": false,
+          "bytes": 55964108,
+          "sha256": "c23a9205ba01b7f837c37598e3d9b1f1687f113a798a9bf31304cf76bafa22e1"
+        },
+        {
+          "variant": "la-tei-v01",
+          "path": "authors/diego-de-avendano/works/salamanca-w0001/salamanca/la-tei-v01.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "1",
+          "bytes": 8772505,
+          "sha256": "c8f6c11052ebd12f60d779edac54a6e571ebda36612d3f4a212c2dd6a9174950"
+        },
+        {
+          "variant": "la-tei-v02",
+          "path": "authors/diego-de-avendano/works/salamanca-w0001/salamanca/la-tei-v02.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "2",
+          "bytes": 9674902,
+          "sha256": "debb128ab5756fcb83a48acb9e11d68c31d987e5ec48d1dd04634ed61f7359b5"
+        },
+        {
+          "variant": "la-tei-v03",
+          "path": "authors/diego-de-avendano/works/salamanca-w0001/salamanca/la-tei-v03.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "3",
+          "bytes": 9452475,
+          "sha256": "b8367c3e2a697a6cd61f4608f90291738c5d4dcd83d62fea506b9e80ee2d0862"
+        },
+        {
+          "variant": "la-tei-v04",
+          "path": "authors/diego-de-avendano/works/salamanca-w0001/salamanca/la-tei-v04.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "4",
+          "bytes": 9100217,
+          "sha256": "282697341bb830a5a592820df0b7ed5980de8d07efc5c964ff8230a265ca2467"
+        },
+        {
+          "variant": "la-tei-v05",
+          "path": "authors/diego-de-avendano/works/salamanca-w0001/salamanca/la-tei-v05.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "5",
+          "bytes": 9235019,
+          "sha256": "7b669978059b3957adc11dc8fcd2fd3960d7e741c05dece082bb841a5d69e637"
+        },
+        {
+          "variant": "la-tei-v06",
+          "path": "authors/diego-de-avendano/works/salamanca-w0001/salamanca/la-tei-v06.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "6",
+          "bytes": 10545295,
+          "sha256": "e44734f3852e31df36e98b82a5b2d4709c4d3261c3e5b925f00bce7e6374afba"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0002",
+      "title": "Manual de Confessores y Penitentes",
+      "author": "Martin de Azpilcueta",
+      "language": "es",
+      "edition": "Complete digitized edition, 2019-02-14.",
+      "year": "1549",
+      "source_url": "https://id.salamanca.school/texts/W0002",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 16909045,
+      "original_sha256": "883594830381fd0103d7cb2f9de7f1817d91c58de1695571433e01e17cee09cd",
+      "author_id": "martin-de-azpilcueta",
+      "variants": [
+        {
+          "variant": "es-tei",
+          "path": "authors/martin-de-azpilcueta/works/salamanca-w0002/salamanca/es-tei.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "",
+          "bytes": 16909045,
+          "sha256": "883594830381fd0103d7cb2f9de7f1817d91c58de1695571433e01e17cee09cd"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0003",
+      "title": "De Iure et Iustitia Decisiones",
+      "author": "Domingo Báñez",
+      "language": "la",
+      "edition": "Complete digitized edition, 2019-07-04.",
+      "year": "1594",
+      "source_url": "https://id.salamanca.school/texts/W0003",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 11460732,
+      "original_sha256": "468f7b90de99f4b05be478c4e221127a2b611e75cd3dbc607e7df96f1478c441",
+      "author_id": "domingo-banez",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/domingo-banez/works/salamanca-w0003/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 11460732,
+          "sha256": "468f7b90de99f4b05be478c4e221127a2b611e75cd3dbc607e7df96f1478c441"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0005",
+      "title": "Política para Corregidores",
+      "author": "Jerónimo Castillo de Bobadilla",
+      "language": "mul",
+      "edition": "Complete digitized edition, 2025-09-10.",
+      "year": "1597",
+      "source_url": "https://id.salamanca.school/texts/W0005",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 38546228,
+      "original_sha256": "556e8b455458f74033b9abff9f47c2226e77c4456e258ab080c16366cf74b70c",
+      "author_id": "jeronimo-castillo-de-bobadilla",
+      "variants": [
+        {
+          "variant": "source-tei",
+          "path": "authors/jeronimo-castillo-de-bobadilla/works/salamanca-w0005/salamanca/source-tei.xml",
+          "language": "mul",
+          "readable": false,
+          "bytes": 38546228,
+          "sha256": "556e8b455458f74033b9abff9f47c2226e77c4456e258ab080c16366cf74b70c"
+        },
+        {
+          "variant": "mul-tei-v01",
+          "path": "authors/jeronimo-castillo-de-bobadilla/works/salamanca-w0005/salamanca/mul-tei-v01.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "1",
+          "bytes": 21422963,
+          "sha256": "ea44ba167a9f7e2815a680f5abc4a97bb1c99108697c0e6a5abbe2a327f1df60"
+        },
+        {
+          "variant": "mul-tei-v02",
+          "path": "authors/jeronimo-castillo-de-bobadilla/works/salamanca-w0005/salamanca/mul-tei-v02.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "2",
+          "bytes": 17592042,
+          "sha256": "cf29f622d71118a4cc6e75dbfb531da8d8b7645193394422bb9d89335ce020cc"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0006",
+      "title": "Opera Omnia",
+      "author": "Diego de Covarrubias y Leyva",
+      "language": "la",
+      "edition": "Complete digitized edition, 2021-09-13.",
+      "year": "1571",
+      "source_url": "https://id.salamanca.school/texts/W0006",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 31277297,
+      "original_sha256": "0edce7989b2bf7324facc8d511288309c61bd2e9e1908d4c4622475f9d16b3d4",
+      "author_id": "diego-de-covarrubias-y-leyva",
+      "variants": [
+        {
+          "variant": "source-tei",
+          "path": "authors/diego-de-covarrubias-y-leyva/works/salamanca-w0006/salamanca/source-tei.xml",
+          "language": "la",
+          "readable": false,
+          "bytes": 31277297,
+          "sha256": "0edce7989b2bf7324facc8d511288309c61bd2e9e1908d4c4622475f9d16b3d4"
+        },
+        {
+          "variant": "la-tei-v01",
+          "path": "authors/diego-de-covarrubias-y-leyva/works/salamanca-w0006/salamanca/la-tei-v01.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "1",
+          "bytes": 15574959,
+          "sha256": "fe5437bd17a7fcc7f7ebbc678415b54c670d64fd283eab15d98d5bf31bff3e34"
+        },
+        {
+          "variant": "la-tei-v02",
+          "path": "authors/diego-de-covarrubias-y-leyva/works/salamanca-w0006/salamanca/la-tei-v02.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "2",
+          "bytes": 10018491,
+          "sha256": "e320d49a6b522d456104ccb197d68013417b3dd0484d40f2f21d5a23032fb747"
+        },
+        {
+          "variant": "la-tei-v03",
+          "path": "authors/diego-de-covarrubias-y-leyva/works/salamanca-w0006/salamanca/la-tei-v03.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "3",
+          "bytes": 6049450,
+          "sha256": "1ddec93821ca2b9be30f02a740fef4d9436d8fc03bdbbb81b310f4b38c131892"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0007",
+      "title": "Tratos y Contratos",
+      "author": "Tomás de Mercado",
+      "language": "es",
+      "edition": "Complete digitized edition, 2019-03-15.",
+      "year": "1569",
+      "source_url": "https://id.salamanca.school/texts/W0007",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 4013754,
+      "original_sha256": "7e5e3abe0ab33cb480c3c7c0008a2686241449e49f96faf7a6d2c57d4ac2a949",
+      "author_id": "tomas-de-mercado",
+      "variants": [
+        {
+          "variant": "es-tei",
+          "path": "authors/tomas-de-mercado/works/salamanca-w0007/salamanca/es-tei.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "",
+          "bytes": 4013754,
+          "sha256": "7e5e3abe0ab33cb480c3c7c0008a2686241449e49f96faf7a6d2c57d4ac2a949"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0008",
+      "title": "De Iustitia et Iure",
+      "author": "Luis de Molina",
+      "language": "la",
+      "edition": "Complete digitized edition, 2025 (41.1, 41.2, 41.4, 41.7).",
+      "year": "1593",
+      "source_url": "https://id.salamanca.school/texts/W0008",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 63906766,
+      "original_sha256": "8853f96e7f9582af224bb82cb9ec8eef72b0cbb4762ac8a1d81a5140586ed850",
+      "author_id": "luis-de-molina",
+      "variants": [
+        {
+          "variant": "source-tei",
+          "path": "authors/luis-de-molina/works/salamanca-w0008/salamanca/source-tei.xml",
+          "language": "la",
+          "readable": false,
+          "bytes": 63906766,
+          "sha256": "8853f96e7f9582af224bb82cb9ec8eef72b0cbb4762ac8a1d81a5140586ed850"
+        },
+        {
+          "variant": "la-tei-v01",
+          "path": "authors/luis-de-molina/works/salamanca-w0008/salamanca/la-tei-v01.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "1",
+          "bytes": 16096920,
+          "sha256": "461975f930aedffa4a9448ac9e63be50c054fa974391ec5062c229854795dca7"
+        },
+        {
+          "variant": "la-tei-v02",
+          "path": "authors/luis-de-molina/works/salamanca-w0008/salamanca/la-tei-v02.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "2",
+          "bytes": 21858781,
+          "sha256": "8382cccbe058e900525a779b0e7acb115085d6ac9685d04a2d6a71c8eddbf27b"
+        },
+        {
+          "variant": "la-tei-v03",
+          "path": "authors/luis-de-molina/works/salamanca-w0008/salamanca/la-tei-v03.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "3",
+          "bytes": 68064,
+          "sha256": "e1c86bb64d671ff8d5aa6b4c9ca67c23cfe339f827e29d4fa0f12fa367d8bf8c"
+        },
+        {
+          "variant": "la-tei-v04",
+          "path": "authors/luis-de-molina/works/salamanca-w0008/salamanca/la-tei-v04.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "4",
+          "bytes": 7770609,
+          "sha256": "2075c935b88a5512a2132bae5d7dc0f82225c40533e9b2344bcaae178854bdf3"
+        },
+        {
+          "variant": "la-tei-v05",
+          "path": "authors/luis-de-molina/works/salamanca-w0008/salamanca/la-tei-v05.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "5",
+          "bytes": 8485254,
+          "sha256": "c76c2b266159f51dc1b73dc46a2bffa8c0c6e2c5fdbe81f6ebbefb2556f655ce"
+        },
+        {
+          "variant": "la-tei-v06",
+          "path": "authors/luis-de-molina/works/salamanca-w0008/salamanca/la-tei-v06.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "6",
+          "bytes": 3224389,
+          "sha256": "b0e9907da826631299f262179dbfabbc76c12f1580100981ff3fdb573f52c7c3"
+        },
+        {
+          "variant": "la-tei-v07",
+          "path": "authors/luis-de-molina/works/salamanca-w0008/salamanca/la-tei-v07.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "7",
+          "bytes": 7235726,
+          "sha256": "a38eb06e5915b763e84d507f38905262c9742685e9ab098b12f567708ab3ae69"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0010",
+      "title": "Politica Indiana",
+      "author": "Juan de Solórzano Pereira",
+      "language": "es",
+      "edition": "Complete digitized edition, 2019-05-15.",
+      "year": "1648",
+      "source_url": "https://id.salamanca.school/texts/W0010",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 27183140,
+      "original_sha256": "01112a6d2103eb7f5ee4bfe6a84f1e45ceebcf4e1db891ed95abded86be25fbc",
+      "author_id": "juan-de-solorzano-pereira",
+      "variants": [
+        {
+          "variant": "es-tei",
+          "path": "authors/juan-de-solorzano-pereira/works/salamanca-w0010/salamanca/es-tei.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "",
+          "bytes": 27183140,
+          "sha256": "01112a6d2103eb7f5ee4bfe6a84f1e45ceebcf4e1db891ed95abded86be25fbc"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0011",
+      "title": "De Iustitia et Iure",
+      "author": "Domingo de Soto",
+      "language": "la",
+      "edition": "Complete digitized edition, 2020-04-27.",
+      "year": "1553",
+      "source_url": "https://id.salamanca.school/texts/W0011",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 22727631,
+      "original_sha256": "33a25d550ea1b79471074239b4b5c7d3145c04063c721bb8ef8d7e1b0f6cdb12",
+      "author_id": "domingo-de-soto",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/domingo-de-soto/works/salamanca-w0011/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 22727631,
+          "sha256": "33a25d550ea1b79471074239b4b5c7d3145c04063c721bb8ef8d7e1b0f6cdb12"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0013",
+      "title": "Relectiones Theologicae XII",
+      "author": "Francisco de Vitoria",
+      "language": "la",
+      "edition": "Complete digitized edition, 2018 (3.1-3.2).",
+      "year": "1557",
+      "source_url": "https://id.salamanca.school/texts/W0013",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 4732481,
+      "original_sha256": "166a82b451028f88a0a7a781da0c81267debdd06573b84a47fc05b663d558bb1",
+      "author_id": "francisco-de-vitoria",
+      "variants": [
+        {
+          "variant": "source-tei",
+          "path": "authors/francisco-de-vitoria/works/salamanca-w0013/salamanca/source-tei.xml",
+          "language": "la",
+          "readable": false,
+          "bytes": 4732481,
+          "sha256": "166a82b451028f88a0a7a781da0c81267debdd06573b84a47fc05b663d558bb1"
+        },
+        {
+          "variant": "la-tei-v01",
+          "path": "authors/francisco-de-vitoria/works/salamanca-w0013/salamanca/la-tei-v01.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "1",
+          "bytes": 2591877,
+          "sha256": "7ef6548c476131cbf18b44c1c3639fc730fa995c50b8e4d42440dfc7fdf87119"
+        },
+        {
+          "variant": "la-tei-v02",
+          "path": "authors/francisco-de-vitoria/works/salamanca-w0013/salamanca/la-tei-v02.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "2",
+          "bytes": 2235657,
+          "sha256": "d8ba359fa08630e3e6037b7189b59b25ce611a385ade504769334659acc84848"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0014",
+      "title": "Summa Sacramentorum",
+      "author": "Francisco de Vitoria",
+      "language": "la",
+      "edition": "Complete digitized edition, 2018-12-19.",
+      "year": "1561",
+      "source_url": "https://id.salamanca.school/texts/W0014",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 4465747,
+      "original_sha256": "2543e7a6da4008ed4ea3343ef6afadd0025db712c832a95286bd888358fbe18b",
+      "author_id": "francisco-de-vitoria",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/francisco-de-vitoria/works/salamanca-w0014/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 4465747,
+          "sha256": "2543e7a6da4008ed4ea3343ef6afadd0025db712c832a95286bd888358fbe18b"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0015",
+      "title": "Confessionario",
+      "author": "Francisco de Vitoria",
+      "language": "es",
+      "edition": "Complete digitized edition, 2018-05-09.",
+      "year": "1562",
+      "source_url": "https://id.salamanca.school/texts/W0015",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 335701,
+      "original_sha256": "b7e12ceb188849149087ee4a871d48becb8f4faf2fb012dbcb5aae95d794c69c",
+      "author_id": "francisco-de-vitoria",
+      "variants": [
+        {
+          "variant": "es-tei",
+          "path": "authors/francisco-de-vitoria/works/salamanca-w0015/salamanca/es-tei.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "",
+          "bytes": 335701,
+          "sha256": "b7e12ceb188849149087ee4a871d48becb8f4faf2fb012dbcb5aae95d794c69c"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0016",
+      "title": "De natura novi orbis libri duo",
+      "author": "José de Acosta",
+      "language": "la",
+      "edition": "Complete digitized edition, 2025 (44.1).",
+      "year": "1589",
+      "source_url": "https://id.salamanca.school/texts/W0016",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 4011513,
+      "original_sha256": "772769b5c392cda6a63197420b1e6d5debab613b939f3e69adcad88c3fb834e9",
+      "author_id": "jose-de-acosta",
+      "variants": [
+        {
+          "variant": "source-tei",
+          "path": "authors/jose-de-acosta/works/salamanca-w0016/salamanca/source-tei.xml",
+          "language": "la",
+          "readable": false,
+          "bytes": 4011513,
+          "sha256": "772769b5c392cda6a63197420b1e6d5debab613b939f3e69adcad88c3fb834e9"
+        },
+        {
+          "variant": "la-tei-v01",
+          "path": "authors/jose-de-acosta/works/salamanca-w0016/salamanca/la-tei-v01.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "1",
+          "bytes": 770161,
+          "sha256": "04a75df42383b88cab2426d9b1a53ba03d6c1c787ceb748a53717e8039ffa94b"
+        },
+        {
+          "variant": "la-tei-v02",
+          "path": "authors/jose-de-acosta/works/salamanca-w0016/salamanca/la-tei-v02.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "2",
+          "bytes": 3326066,
+          "sha256": "88c97fbac5d997380312d1917df33643350cb4bc157750ca6e1db8efed571cc5"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0017",
+      "title": "Arte de los contractos",
+      "author": "Bartolomé de Albornoz",
+      "language": "es",
+      "edition": "Complete digitized edition, 2020-07-22.",
+      "year": "1573",
+      "source_url": "https://id.salamanca.school/texts/W0017",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 9264103,
+      "original_sha256": "68cdadc26ada437da96d9542e60da6a25a92b330b36de0d27263969f4626e522",
+      "author_id": "bartolome-de-albornoz",
+      "variants": [
+        {
+          "variant": "es-tei",
+          "path": "authors/bartolome-de-albornoz/works/salamanca-w0017/salamanca/es-tei.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "",
+          "bytes": 9264103,
+          "sha256": "68cdadc26ada437da96d9542e60da6a25a92b330b36de0d27263969f4626e522"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0018",
+      "title": "Tractado de los préstamos.",
+      "author": "Luis de Alcalá",
+      "language": "es",
+      "edition": "Complete digitized edition, 2022-01-27.",
+      "year": "1543",
+      "source_url": "https://id.salamanca.school/texts/W0018",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 928815,
+      "original_sha256": "4522145d245a9308f821c4166037d2df732b5e8d43ac10d185a40599a8de804e",
+      "author_id": "luis-de-alcala",
+      "variants": [
+        {
+          "variant": "es-tei",
+          "path": "authors/luis-de-alcala/works/salamanca-w0018/salamanca/es-tei.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "",
+          "bytes": 928815,
+          "sha256": "4522145d245a9308f821c4166037d2df732b5e8d43ac10d185a40599a8de804e"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0019",
+      "title": "Tractatvs De Officio Fiscalis",
+      "author": "Francisco de Alfaro",
+      "language": "la",
+      "edition": "Complete digitized edition, 2024-10-29.",
+      "year": "1606",
+      "source_url": "https://id.salamanca.school/texts/W0019",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 5333703,
+      "original_sha256": "91501d8c95a80a7a29b915bfbaa254937549778697b0d3035c68c69d7b75cc55",
+      "author_id": "francisco-de-alfaro",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/francisco-de-alfaro/works/salamanca-w0019/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 5333703,
+          "sha256": "91501d8c95a80a7a29b915bfbaa254937549778697b0d3035c68c69d7b75cc55"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0022",
+      "title": "De iure et officiis bellicis et disciplina militari libri III.",
+      "author": "Balthasar Ayala",
+      "language": "la",
+      "edition": "Complete digitized edition, 2025-05-06.",
+      "year": "1582",
+      "source_url": "https://id.salamanca.school/texts/W0022",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 3485895,
+      "original_sha256": "32a705eb3961add9250ba71a4d08ef3a0b3c12f788fd436b938d3bdfbcef830d",
+      "author_id": "balthasar-ayala",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/balthasar-ayala/works/salamanca-w0022/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 3485895,
+          "sha256": "32a705eb3961add9250ba71a4d08ef3a0b3c12f788fd436b938d3bdfbcef830d"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0025",
+      "title": "De fide, Spe, & Charitate",
+      "author": "Domingo Báñez",
+      "language": "la",
+      "edition": "Complete digitized edition, 2026-05-07.",
+      "year": "1584",
+      "source_url": "https://id.salamanca.school/texts/W0025",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 23356032,
+      "original_sha256": "6d4346e20b5e04e05c07aa83f4e6ed90e8554bb50266c081a5d53cdaf8d7baaf",
+      "author_id": "domingo-banez",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/domingo-banez/works/salamanca-w0025/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 23356032,
+          "sha256": "6d4346e20b5e04e05c07aa83f4e6ed90e8554bb50266c081a5d53cdaf8d7baaf"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0029",
+      "title": "Decisionvm Senatvs Regni Lvsitaniæ",
+      "author": "Jorge de Cabedo",
+      "language": "mul",
+      "edition": "Complete digitized edition, 2024-11-26.",
+      "year": "1602",
+      "source_url": "https://id.salamanca.school/texts/W0029",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 6607132,
+      "original_sha256": "70682d5c0e6efc5bb6650ba2bd0cc25dad1a7f56b3c4c6a67472870aa3be6119",
+      "author_id": "jorge-de-cabedo",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/jorge-de-cabedo/works/salamanca-w0029/salamanca/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 6607132,
+          "sha256": "70682d5c0e6efc5bb6650ba2bd0cc25dad1a7f56b3c4c6a67472870aa3be6119"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0030",
+      "title": "Relectio de Poenitentia",
+      "author": "Melchor Cano",
+      "language": "la",
+      "edition": "Complete digitized edition, 2019-07-31.",
+      "year": "1558",
+      "source_url": "https://id.salamanca.school/texts/W0030",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 2763795,
+      "original_sha256": "a8a7d8aee87ec35a89eeead5e9f714c1969a80a320c174e0d5a519ef529f7e28",
+      "author_id": "melchor-cano",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/melchor-cano/works/salamanca-w0030/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 2763795,
+          "sha256": "a8a7d8aee87ec35a89eeead5e9f714c1969a80a320c174e0d5a519ef529f7e28"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0031",
+      "title": "De locis Theologicis Libri duodecim",
+      "author": "Melchor Cano",
+      "language": "la",
+      "edition": "Complete digitized edition, 2025-04-23.",
+      "year": "1563",
+      "source_url": "https://id.salamanca.school/texts/W0031",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 11804098,
+      "original_sha256": "31cc59c823fd4b26f4c4946c41570220a8ab9f6e15535e577b61c98823ff4a70",
+      "author_id": "melchor-cano",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/melchor-cano/works/salamanca-w0031/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 11804098,
+          "sha256": "31cc59c823fd4b26f4c4946c41570220a8ab9f6e15535e577b61c98823ff4a70"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0032",
+      "title": "Interpretatio Ad Aliquas Leges Recopilationis Regni Castellae.",
+      "author": "Francisco Carrasco del Saz",
+      "language": "la",
+      "edition": "Complete digitized edition, 2025-05-23.",
+      "year": "1620",
+      "source_url": "https://id.salamanca.school/texts/W0032",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 6241148,
+      "original_sha256": "29f639e172ed91cd251bad300e5c4b5effe7587e4ce7a2fd314628980d3266cf",
+      "author_id": "francisco-carrasco-del-saz",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/francisco-carrasco-del-saz/works/salamanca-w0032/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 6241148,
+          "sha256": "29f639e172ed91cd251bad300e5c4b5effe7587e4ce7a2fd314628980d3266cf"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0033",
+      "title": "Tractatus de casibus curiae.",
+      "author": "Francisco Carrasco del Saz",
+      "language": "la",
+      "edition": "Complete digitized edition, 2020-07-27.",
+      "year": "1630",
+      "source_url": "https://id.salamanca.school/texts/W0033",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 1800831,
+      "original_sha256": "5fb6cd5e920979cebef5828b41a37113866af07d46332b07c58bd5b4326c8039",
+      "author_id": "francisco-carrasco-del-saz",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/francisco-carrasco-del-saz/works/salamanca-w0033/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1800831,
+          "sha256": "5fb6cd5e920979cebef5828b41a37113866af07d46332b07c58bd5b4326c8039"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0034",
+      "title": "Treinta Proposiciones",
+      "author": "Bartolomé de Las Casas",
+      "language": "es",
+      "edition": "Complete digitized edition, 2018-11-29.",
+      "year": "1552",
+      "source_url": "https://id.salamanca.school/texts/W0034",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 241542,
+      "original_sha256": "9f76de248623d0fda837e7b12180556def53b146e7f736bcd9ef15de76596066",
+      "author_id": "bartolome-de-las-casas",
+      "variants": [
+        {
+          "variant": "es-tei",
+          "path": "authors/bartolome-de-las-casas/works/salamanca-w0034/salamanca/es-tei.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "",
+          "bytes": 241542,
+          "sha256": "9f76de248623d0fda837e7b12180556def53b146e7f736bcd9ef15de76596066"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0035",
+      "title": "Tratado co[m]probatorio",
+      "author": "Bartolomé de Las Casas",
+      "language": "es",
+      "edition": "Complete digitized edition, 2025-04-01.",
+      "year": "1552",
+      "source_url": "https://id.salamanca.school/texts/W0035",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 1746833,
+      "original_sha256": "ca29671075f37c03ffe39f4284250487eac7ff131d0aee28cd653bbc45bc9c64",
+      "author_id": "bartolome-de-las-casas",
+      "variants": [
+        {
+          "variant": "es-tei",
+          "path": "authors/bartolome-de-las-casas/works/salamanca-w0035/salamanca/es-tei.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "",
+          "bytes": 1746833,
+          "sha256": "ca29671075f37c03ffe39f4284250487eac7ff131d0aee28cd653bbc45bc9c64"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0037",
+      "title": "Opera omnia, sive quotidianarum controversiarum iuris",
+      "author": "Juan de Castillo Sotomayor",
+      "language": "la",
+      "edition": "Complete digitized edition, 2022 (26.1).",
+      "year": "1658",
+      "source_url": "https://id.salamanca.school/texts/W0037",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 72343353,
+      "original_sha256": "75b6d90768e259ee36ddd4a04bacabddab72fdbb96f3a669845bf3b9927b7468",
+      "author_id": "juan-de-castillo-sotomayor",
+      "variants": [
+        {
+          "variant": "source-tei",
+          "path": "authors/juan-de-castillo-sotomayor/works/salamanca-w0037/salamanca/source-tei.xml",
+          "language": "la",
+          "readable": false,
+          "bytes": 72343353,
+          "sha256": "75b6d90768e259ee36ddd4a04bacabddab72fdbb96f3a669845bf3b9927b7468"
+        },
+        {
+          "variant": "la-tei-v01",
+          "path": "authors/juan-de-castillo-sotomayor/works/salamanca-w0037/salamanca/la-tei-v01.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "1",
+          "bytes": 10352660,
+          "sha256": "a17c86fe3eb065fe4160edcc27b32a97537eb93bf1e7e7b4d9a4dc088570c7e8"
+        },
+        {
+          "variant": "la-tei-v02",
+          "path": "authors/juan-de-castillo-sotomayor/works/salamanca-w0037/salamanca/la-tei-v02.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "2",
+          "bytes": 5774812,
+          "sha256": "41898ab80cf2eb1b963086b926efdd1d8b6855be0e4f7ec3851171f38a16b0c0"
+        },
+        {
+          "variant": "la-tei-v03",
+          "path": "authors/juan-de-castillo-sotomayor/works/salamanca-w0037/salamanca/la-tei-v03.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "3",
+          "bytes": 15187505,
+          "sha256": "f6e22ea742fa60805269bcf0846767bb57fcef6eb3be2fd2e36234e9d870c373"
+        },
+        {
+          "variant": "la-tei-v04",
+          "path": "authors/juan-de-castillo-sotomayor/works/salamanca-w0037/salamanca/la-tei-v04.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "4",
+          "bytes": 18882060,
+          "sha256": "09b14fc9d9d007178c5b4307989b310acee929228386611ac6c5ff08ac84baf9"
+        },
+        {
+          "variant": "la-tei-v05",
+          "path": "authors/juan-de-castillo-sotomayor/works/salamanca-w0037/salamanca/la-tei-v05.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "5",
+          "bytes": 22819306,
+          "sha256": "88af34957a4c3833d9bee288f81dd4573ce4bf07229bb7da5c0b7175e7e4fa90"
+        },
+        {
+          "variant": "la-tei-v06",
+          "path": "authors/juan-de-castillo-sotomayor/works/salamanca-w0037/salamanca/la-tei-v06.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "6",
+          "bytes": 65399,
+          "sha256": "44d24267d4dbe1f3e71a540fc1c504cf172c54b1ee7e594b6b55fe207e128fd5"
+        },
+        {
+          "variant": "la-tei-v07",
+          "path": "authors/juan-de-castillo-sotomayor/works/salamanca-w0037/salamanca/la-tei-v07.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "7",
+          "bytes": 65399,
+          "sha256": "a1b4232d7416f29b1264b12aa93f4ce2dfe9547e5faf26364ea489f210fc4bb8"
+        },
+        {
+          "variant": "la-tei-v08",
+          "path": "authors/juan-de-castillo-sotomayor/works/salamanca-w0037/salamanca/la-tei-v08.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "8",
+          "bytes": 65405,
+          "sha256": "38654c9596a9284a77612d4d5660773da0d23166bcb3f374265e9a0d7ff0a5c8"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0038",
+      "title": "De Ivstitia Et Ivre",
+      "author": "Fernando de Castro Palao",
+      "language": "la",
+      "edition": "Complete digitized edition, 2025-08-04.",
+      "year": "1651",
+      "source_url": "https://id.salamanca.school/texts/W0038",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 18527875,
+      "original_sha256": "65e5923b9227860e510d101d728017b7a1e331b92d261e680114c1c0cb93518d",
+      "author_id": "fernando-de-castro-palao",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/fernando-de-castro-palao/works/salamanca-w0038/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 18527875,
+          "sha256": "65e5923b9227860e510d101d728017b7a1e331b92d261e680114c1c0cb93518d"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0039",
+      "title": "Summa Angelica",
+      "author": "Angel de Clavasio",
+      "language": "la",
+      "edition": "Complete digitized edition, 2024-04-09.",
+      "year": "1534",
+      "source_url": "https://id.salamanca.school/texts/W0039",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 18634950,
+      "original_sha256": "ba8dc1b2065c740a6a86d722ffb264a0afe786f5965f6e4e863712299812aca4",
+      "author_id": "angel-de-clavasio",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/angel-de-clavasio/works/salamanca-w0039/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 18634950,
+          "sha256": "ba8dc1b2065c740a6a86d722ffb264a0afe786f5965f6e4e863712299812aca4"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0041",
+      "title": "Practica criminalis canonica",
+      "author": "Juan Bernardo Díaz de Luco",
+      "language": "la",
+      "edition": "Complete digitized edition, 2021-09-29.",
+      "year": "1554",
+      "source_url": "https://id.salamanca.school/texts/W0041",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 2775771,
+      "original_sha256": "86302c3c1b5fb6518335bfe70b647b2af0163c494e321efd6852d18f2d372951",
+      "author_id": "juan-bernardo-diaz-de-luco",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/juan-bernardo-diaz-de-luco/works/salamanca-w0041/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 2775771,
+          "sha256": "86302c3c1b5fb6518335bfe70b647b2af0163c494e321efd6852d18f2d372951"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0043",
+      "title": "Universae Theologiae Moralis receptiores.",
+      "author": "Antonio de Escobar y Mendoza",
+      "language": "la",
+      "edition": "Complete digitized edition, 2024 (33.1-33.10).",
+      "year": "1652",
+      "source_url": "https://id.salamanca.school/texts/W0043",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 87586507,
+      "original_sha256": "8e158044fd11e4f2add93ba017df742601bf5376edb49bdd8bdcccb6895dcad2",
+      "author_id": "antonio-de-escobar-y-mendoza",
+      "variants": [
+        {
+          "variant": "source-tei",
+          "path": "authors/antonio-de-escobar-y-mendoza/works/salamanca-w0043/salamanca/source-tei.xml",
+          "language": "la",
+          "readable": false,
+          "bytes": 87586507,
+          "sha256": "8e158044fd11e4f2add93ba017df742601bf5376edb49bdd8bdcccb6895dcad2"
+        },
+        {
+          "variant": "la-tei-v01",
+          "path": "authors/antonio-de-escobar-y-mendoza/works/salamanca-w0043/salamanca/la-tei-v01.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "1",
+          "bytes": 12216440,
+          "sha256": "cf3dcbb2b0061134c6ab539460d319f1e93032f50d99bea417ded44baf0d0e82"
+        },
+        {
+          "variant": "la-tei-v02",
+          "path": "authors/antonio-de-escobar-y-mendoza/works/salamanca-w0043/salamanca/la-tei-v02.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "2",
+          "bytes": 11583919,
+          "sha256": "01d660663d4ae07efbc6d93b525872fb518bcc418c3ccb5d5d8243fe9aec06bc"
+        },
+        {
+          "variant": "la-tei-v03",
+          "path": "authors/antonio-de-escobar-y-mendoza/works/salamanca-w0043/salamanca/la-tei-v03.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "3",
+          "bytes": 8641193,
+          "sha256": "4c6edf38bc422346290477209b3810bae7dd8ea7e2270350e980301c491a3deb"
+        },
+        {
+          "variant": "la-tei-v04",
+          "path": "authors/antonio-de-escobar-y-mendoza/works/salamanca-w0043/salamanca/la-tei-v04.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "4",
+          "bytes": 9499735,
+          "sha256": "f0ae114bd728a7d8870abd17510fe96a03b72b00050658bc0941dea6690afdb6"
+        },
+        {
+          "variant": "la-tei-v05",
+          "path": "authors/antonio-de-escobar-y-mendoza/works/salamanca-w0043/salamanca/la-tei-v05.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "5",
+          "bytes": 12330418,
+          "sha256": "bea993dacbb891614493eddb81c62b80335aa9ce7ec5eb77e1519b899370f034"
+        },
+        {
+          "variant": "la-tei-v06",
+          "path": "authors/antonio-de-escobar-y-mendoza/works/salamanca-w0043/salamanca/la-tei-v06.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "6",
+          "bytes": 7573140,
+          "sha256": "2fd3bf83e1629b55e67271eea9f34c3c354311c2b63f8fa0da2cfc86f60d2742"
+        },
+        {
+          "variant": "la-tei-v07",
+          "path": "authors/antonio-de-escobar-y-mendoza/works/salamanca-w0043/salamanca/la-tei-v07.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "7",
+          "bytes": 5473953,
+          "sha256": "7a3281e34738f82b890af683eef2df88345b71128082a4892f304b1f481dcdec"
+        },
+        {
+          "variant": "la-tei-v08",
+          "path": "authors/antonio-de-escobar-y-mendoza/works/salamanca-w0043/salamanca/la-tei-v08.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "8",
+          "bytes": 5655967,
+          "sha256": "429a403140b7b0bca5a2102e512655bc4331920aa3600270838dc8941ce23c9d"
+        },
+        {
+          "variant": "la-tei-v09",
+          "path": "authors/antonio-de-escobar-y-mendoza/works/salamanca-w0043/salamanca/la-tei-v09.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "9",
+          "bytes": 5617476,
+          "sha256": "8d5f1a7dc6ee59e2cc505fdcbf30547bdb90129bb203a7566a414e3ac62f9f0a"
+        },
+        {
+          "variant": "la-tei-v10",
+          "path": "authors/antonio-de-escobar-y-mendoza/works/salamanca-w0043/salamanca/la-tei-v10.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "10",
+          "bytes": 10100879,
+          "sha256": "6143065c29ab8b8e2f1b7801b18f8317202da0e3f2c13231ca30010f67f9627a"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0046",
+      "title": "De Iusto Imperio Lusitanorum Asiatico",
+      "author": "Serafim de Freitas",
+      "language": "la",
+      "edition": "Complete digitized edition, 2020-11-13.",
+      "year": "1625",
+      "source_url": "https://id.salamanca.school/texts/W0046",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 3011513,
+      "original_sha256": "4ed7462453855e3c21259166960553a3b32be7db96dd5375e3c452c2a54f323e",
+      "author_id": "serafim-de-freitas",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/serafim-de-freitas/works/salamanca-w0046/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 3011513,
+          "sha256": "4ed7462453855e3c21259166960553a3b32be7db96dd5375e3c452c2a54f323e"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0051",
+      "title": "Commentaria Perpetva In singulos Textus quinque Librorum Decretalivm Gregorii IX",
+      "author": "Manuel González Téllez",
+      "language": "la",
+      "edition": "Complete digitized edition, 2026-03-05.",
+      "year": "1673",
+      "source_url": "https://id.salamanca.school/texts/W0051",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 26851898,
+      "original_sha256": "60a96aba491b9d641fb0ab31bb77b7da26ce71fd56aa0d750872b5e84a162323",
+      "author_id": "manuel-gonzalez-tellez",
+      "variants": [
+        {
+          "variant": "source-tei",
+          "path": "authors/manuel-gonzalez-tellez/works/salamanca-w0051/salamanca/source-tei.xml",
+          "language": "la",
+          "readable": false,
+          "bytes": 26851898,
+          "sha256": "60a96aba491b9d641fb0ab31bb77b7da26ce71fd56aa0d750872b5e84a162323"
+        },
+        {
+          "variant": "la-tei-v01",
+          "path": "authors/manuel-gonzalez-tellez/works/salamanca-w0051/salamanca/la-tei-v01.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "1",
+          "bytes": 26989131,
+          "sha256": "6aaad548d9eb390b03e99e966870204838e484bdad1b39315f111cc2e8212646"
+        },
+        {
+          "variant": "la-tei-v02",
+          "path": "authors/manuel-gonzalez-tellez/works/salamanca-w0051/salamanca/la-tei-v02.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "2",
+          "bytes": 65684,
+          "sha256": "a34418e482f0ab9eeeb84b346001ec40de49128ce488035b9c7c3d16897bc62a"
+        },
+        {
+          "variant": "la-tei-v03",
+          "path": "authors/manuel-gonzalez-tellez/works/salamanca-w0051/salamanca/la-tei-v03.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "3",
+          "bytes": 65684,
+          "sha256": "1ae93c4e7f1cec8ef3855270c0af98b7f025b993bddf0ba124f60a37611ac2bd"
+        },
+        {
+          "variant": "la-tei-v04",
+          "path": "authors/manuel-gonzalez-tellez/works/salamanca-w0051/salamanca/la-tei-v04.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "4",
+          "bytes": 65684,
+          "sha256": "32660e9d5e77cc6dc5b8a5a4405a9f359a4f8d978c4ea55de3a0e0afaff281ed"
+        },
+        {
+          "variant": "la-tei-v05",
+          "path": "authors/manuel-gonzalez-tellez/works/salamanca-w0051/salamanca/la-tei-v05.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "5",
+          "bytes": 65686,
+          "sha256": "4c91ca991ba3fb88ad7427171130b78abd8d6816ee632675db96ad69be1a3fb5"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0053",
+      "title": "Espejo dela concie[n]cia",
+      "author": "[Juan Bautista de Viñones]",
+      "language": "mul",
+      "edition": "Complete digitized edition, 2025-09-02.",
+      "year": "1507",
+      "source_url": "https://id.salamanca.school/texts/W0053",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 15362722,
+      "original_sha256": "a88c6493e1bafe2231732fa9a4b3825916fb03f1b02495eb24fd310a48ee0668",
+      "author_id": "juan-bautista-de-vinones",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/juan-bautista-de-vinones/works/salamanca-w0053/salamanca/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 15362722,
+          "sha256": "a88c6493e1bafe2231732fa9a4b3825916fb03f1b02495eb24fd310a48ee0668"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0056",
+      "title": "Annvae Relectiones",
+      "author": "Miguel de Ibarra",
+      "language": "la",
+      "edition": "Complete digitized edition, 2025-09-11.",
+      "year": "1675",
+      "source_url": "https://id.salamanca.school/texts/W0056",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 4153973,
+      "original_sha256": "6f454cfda18e44445c2bafc4a960b2f25853fd841c8d19c318f52192d8831be5",
+      "author_id": "miguel-de-ibarra",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/miguel-de-ibarra/works/salamanca-w0056/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 4153973,
+          "sha256": "6f454cfda18e44445c2bafc4a960b2f25853fd841c8d19c318f52192d8831be5"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0061",
+      "title": "Confirmaciones Reales de Encomiendas",
+      "author": "Antonio de León Pinelo",
+      "language": "es",
+      "edition": "Complete digitized edition, 2021-03-02.",
+      "year": "1630",
+      "source_url": "https://id.salamanca.school/texts/W0061",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 3601050,
+      "original_sha256": "60c0061249e3b9d971688507297011edd6ba491363854d5b4f37d6726617ab14",
+      "author_id": "antonio-de-leon-pinelo",
+      "variants": [
+        {
+          "variant": "es-tei",
+          "path": "authors/antonio-de-leon-pinelo/works/salamanca-w0061/salamanca/es-tei.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "",
+          "bytes": 3601050,
+          "sha256": "60c0061249e3b9d971688507297011edd6ba491363854d5b4f37d6726617ab14"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0062",
+      "title": "De Ivstitia Et Ivre caeterisque Virtutibus Cardinalibus Libri IV",
+      "author": "Leonardus Lessius",
+      "language": "la",
+      "edition": "Complete digitized edition, 2025-10-28.",
+      "year": "1605",
+      "source_url": "https://id.salamanca.school/texts/W0062",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 22507507,
+      "original_sha256": "417cc57c3a1ff1c629cee0f0d442174232419227117532d9955e74d9c13492cc",
+      "author_id": "leonardus-lessius",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/leonardus-lessius/works/salamanca-w0062/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 22507507,
+          "sha256": "417cc57c3a1ff1c629cee0f0d442174232419227117532d9955e74d9c13492cc"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0063",
+      "title": "Las Siete Partidas.",
+      "author": "Gregorio López",
+      "language": "es",
+      "edition": "Complete digitized edition, 2024 (32.1, 32.2, 32.8, 32.9, 32.10, 32.11).",
+      "year": "1555",
+      "source_url": "https://id.salamanca.school/texts/W0063",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 26092438,
+      "original_sha256": "990febb89a889a3d1c5633345f221d10f1b6ef49ffa61b2b3ea7d208765c8f02",
+      "author_id": "gregorio-lopez",
+      "variants": [
+        {
+          "variant": "source-tei",
+          "path": "authors/gregorio-lopez/works/salamanca-w0063/salamanca/source-tei.xml",
+          "language": "es",
+          "readable": false,
+          "bytes": 26092438,
+          "sha256": "990febb89a889a3d1c5633345f221d10f1b6ef49ffa61b2b3ea7d208765c8f02"
+        },
+        {
+          "variant": "es-tei-v01",
+          "path": "authors/gregorio-lopez/works/salamanca-w0063/salamanca/es-tei-v01.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "1",
+          "bytes": 66186,
+          "sha256": "68364ad9cc05a0b0a6baa50021c1a6d789b7859dca28f6364bf2837203c70efe"
+        },
+        {
+          "variant": "es-tei-v02",
+          "path": "authors/gregorio-lopez/works/salamanca-w0063/salamanca/es-tei-v02.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "2",
+          "bytes": 7418439,
+          "sha256": "673fb7a3058d721ab9af3e8bfcf67c64544ef038b14201825707e4ffb797d04d"
+        },
+        {
+          "variant": "es-tei-v03",
+          "path": "authors/gregorio-lopez/works/salamanca-w0063/salamanca/es-tei-v03.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "3",
+          "bytes": 66373,
+          "sha256": "0f01219f345c70aa02f27ae65e2ea9499b5f8b1e048e89b1a9fbba7a4500ea1c"
+        },
+        {
+          "variant": "es-tei-v04",
+          "path": "authors/gregorio-lopez/works/salamanca-w0063/salamanca/es-tei-v04.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "4",
+          "bytes": 66369,
+          "sha256": "823559aa9f0814d264e3eb01886d2d58eccf7262802296a1ed2a62419764703e"
+        },
+        {
+          "variant": "es-tei-v05",
+          "path": "authors/gregorio-lopez/works/salamanca-w0063/salamanca/es-tei-v05.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "5",
+          "bytes": 66385,
+          "sha256": "75a1de4898dec0784aec7ee220892152c2435c856a1a16832d626cb9bbf391ff"
+        },
+        {
+          "variant": "es-tei-v06",
+          "path": "authors/gregorio-lopez/works/salamanca-w0063/salamanca/es-tei-v06.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "6",
+          "bytes": 66369,
+          "sha256": "473754596faa0f3545d0898d47e19add9e73c185f9e1cc887ef05676aaa28b7e"
+        },
+        {
+          "variant": "es-tei-v07",
+          "path": "authors/gregorio-lopez/works/salamanca-w0063/salamanca/es-tei-v07.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "7",
+          "bytes": 66369,
+          "sha256": "34368be4474d83c031e5450d7611f6affd81afee51fa02723773313110b210fa"
+        },
+        {
+          "variant": "es-tei-v08",
+          "path": "authors/gregorio-lopez/works/salamanca-w0063/salamanca/es-tei-v08.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "8",
+          "bytes": 1730830,
+          "sha256": "4a7b8eb45dc0d6d07c9168f9db067047cd091c5023bdd227960c1e6768e989f1"
+        },
+        {
+          "variant": "es-tei-v09",
+          "path": "authors/gregorio-lopez/works/salamanca-w0063/salamanca/es-tei-v09.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "9",
+          "bytes": 4246300,
+          "sha256": "f0f767321ad9020d47e0af324e1f311dac7336e5f36f58c8731ba0f33eb39601"
+        },
+        {
+          "variant": "es-tei-v10",
+          "path": "authors/gregorio-lopez/works/salamanca-w0063/salamanca/es-tei-v10.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "10",
+          "bytes": 360232,
+          "sha256": "9cef4f3b31df61d367d92415c021ef6d96181b6f1f86b78a2c23a3507115e58a"
+        },
+        {
+          "variant": "es-tei-v11",
+          "path": "authors/gregorio-lopez/works/salamanca-w0063/salamanca/es-tei-v11.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "11",
+          "bytes": 12759117,
+          "sha256": "318a91a0c161864cab633e170b59ad7509b72060f6cebb2db7266d3dea08e3dd"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0065",
+      "title": "Instructorium negotiantium: in duobus contentum libris.",
+      "author": "Luis López",
+      "language": "la",
+      "edition": "Complete digitized edition, 2025-02-05.",
+      "year": "1589",
+      "source_url": "https://id.salamanca.school/texts/W0065",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 13376977,
+      "original_sha256": "22e2325d2ff9eb1d37fe2d0c5eae50d2503ccdc492d13aaeae547010388901b5",
+      "author_id": "luis-lopez",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/luis-lopez/works/salamanca-w0065/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 13376977,
+          "sha256": "22e2325d2ff9eb1d37fe2d0c5eae50d2503ccdc492d13aaeae547010388901b5"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0067",
+      "title": "De rege et regis institutione libri III",
+      "author": "Juan de Mariana",
+      "language": "la",
+      "edition": "Complete digitized edition, 2025-05-15.",
+      "year": "1599",
+      "source_url": "https://id.salamanca.school/texts/W0067",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 2596740,
+      "original_sha256": "12e5081f62fcfbe795c330b97bbec5932935d69c2d736583504040f85bc45707",
+      "author_id": "juan-de-mariana",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/juan-de-mariana/works/salamanca-w0067/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 2596740,
+          "sha256": "12e5081f62fcfbe795c330b97bbec5932935d69c2d736583504040f85bc45707"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0070",
+      "title": "Concordia Et noua reductio antinomiaru[m] iuris comunis",
+      "author": "Juan‏ Martinez de Olano",
+      "language": "la",
+      "edition": "Complete digitized edition, 2024-12-18.",
+      "year": "1575",
+      "source_url": "https://id.salamanca.school/texts/W0070",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 4015515,
+      "original_sha256": "9f7db9b26446edb278f34faa0f829616d9beff017f977716ef80c02edf1f0bb4",
+      "author_id": "juan-martinez-de-olano",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/juan-martinez-de-olano/works/salamanca-w0070/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 4015515,
+          "sha256": "9f7db9b26446edb278f34faa0f829616d9beff017f977716ef80c02edf1f0bb4"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0073",
+      "title": "Restitutione et Contractibus Tractatus",
+      "author": "Juan de Medina",
+      "language": "la",
+      "edition": "Complete digitized edition, 2024-10-08.",
+      "year": "1553",
+      "source_url": "https://id.salamanca.school/texts/W0073",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 10271730,
+      "original_sha256": "95a71d06a3d286ceb8c529f42389dae391e94ce77e1cfe48f20fa8ad57ed9285",
+      "author_id": "juan-de-medina",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/juan-de-medina/works/salamanca-w0073/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 10271730,
+          "sha256": "95a71d06a3d286ceb8c529f42389dae391e94ce77e1cfe48f20fa8ad57ed9285"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0074",
+      "title": "In titulum de poenitentia eiusque partibus commentarii.",
+      "author": "Juan de Medina",
+      "language": "la",
+      "edition": "Complete digitized edition, 2024-09-24.",
+      "year": "1553",
+      "source_url": "https://id.salamanca.school/texts/W0074",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 10242159,
+      "original_sha256": "e048ec21f37f9c52841d47957a8c28f5a9ccbb08bf2e4e0f41650dbeac201a89",
+      "author_id": "juan-de-medina",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/juan-de-medina/works/salamanca-w0074/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 10242159,
+          "sha256": "e048ec21f37f9c52841d47957a8c28f5a9ccbb08bf2e4e0f41650dbeac201a89"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0076",
+      "title": "Reglas Ciertas, Y Precisamente Necessarias Para Ivezes, Y Ministros De Ivsticia de las Indias, y para sus Confessores",
+      "author": "Gerónymo Moreno",
+      "language": "es",
+      "edition": "Complete digitized edition, 2022-11-10.",
+      "year": "1637",
+      "source_url": "https://id.salamanca.school/texts/W0076",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 1354284,
+      "original_sha256": "bf9b738a57af41f9c6cb0dc24443b9103704cbf4d61f27f7e83c21c0dbb7cc2e",
+      "author_id": "geronymo-moreno",
+      "variants": [
+        {
+          "variant": "es-tei",
+          "path": "authors/geronymo-moreno/works/salamanca-w0076/salamanca/es-tei.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "",
+          "bytes": 1354284,
+          "sha256": "bf9b738a57af41f9c6cb0dc24443b9103704cbf4d61f27f7e83c21c0dbb7cc2e"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0078",
+      "title": "Lexicon Iuris Civilis",
+      "author": "Elio Antonio de Nebrija",
+      "language": "la",
+      "edition": "Complete digitized edition, 2020-03-23.",
+      "year": "1537",
+      "source_url": "https://id.salamanca.school/texts/W0078",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 1869063,
+      "original_sha256": "704e3ef1de43cc23d9e5dee5d4f1fbd93be42e491a60fafa2bc6075452234c2d",
+      "author_id": "elio-antonio-de-nebrija",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/elio-antonio-de-nebrija/works/salamanca-w0078/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1869063,
+          "sha256": "704e3ef1de43cc23d9e5dee5d4f1fbd93be42e491a60fafa2bc6075452234c2d"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0079",
+      "title": "Vocabvlarivm Vtrivsqve Ivris",
+      "author": "Elio Antonio de Nebrija",
+      "language": "la",
+      "edition": "Complete digitized edition, 2025-01-22.",
+      "year": "1559",
+      "source_url": "https://id.salamanca.school/texts/W0079",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 6255974,
+      "original_sha256": "636118f431b54fab31d8d45af917e9818fa2e79230421768c8d969f4b9bbb90e",
+      "author_id": "elio-antonio-de-nebrija",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/elio-antonio-de-nebrija/works/salamanca-w0079/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 6255974,
+          "sha256": "636118f431b54fab31d8d45af917e9818fa2e79230421768c8d969f4b9bbb90e"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0083",
+      "title": "Summa de casos de consciencia",
+      "author": "Juan de Pedraza",
+      "language": "es",
+      "edition": "Complete digitized edition, 2021-05-03.",
+      "year": "1568",
+      "source_url": "https://id.salamanca.school/texts/W0083",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 2324731,
+      "original_sha256": "cb83612c75f72b8fa9082237b4ea7a6cee6ddeefe8b8ff2b56d2f11dc53fb216",
+      "author_id": "juan-de-pedraza",
+      "variants": [
+        {
+          "variant": "es-tei",
+          "path": "authors/juan-de-pedraza/works/salamanca-w0083/salamanca/es-tei.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "",
+          "bytes": 2324731,
+          "sha256": "cb83612c75f72b8fa9082237b4ea7a6cee6ddeefe8b8ff2b56d2f11dc53fb216"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0089",
+      "title": "Diversarum quaestionum iuris liber.",
+      "author": "Antonio Quesada",
+      "language": "la",
+      "edition": "Complete digitized edition, 2024-08-28.",
+      "year": "1573",
+      "source_url": "https://id.salamanca.school/texts/W0089",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 4844360,
+      "original_sha256": "d082373b2a8d48ff613f022c9a9b73e26193bf65ec1e40eb4bb455e7648e0076",
+      "author_id": "antonio-quesada",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/antonio-quesada/works/salamanca-w0089/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 4844360,
+          "sha256": "d082373b2a8d48ff613f022c9a9b73e26193bf65ec1e40eb4bb455e7648e0076"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0091",
+      "title": "Dispvtationvm De Sancto Matrimonii Sacramento.",
+      "author": "Tomás Sánchez",
+      "language": "la",
+      "edition": "Complete digitized edition, 2026-03-04.",
+      "year": "1602",
+      "source_url": "https://id.salamanca.school/texts/W0091",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 21691688,
+      "original_sha256": "66f53cd1137af9af99329a3926e788754d9baa379ca2fc86a9f46db9370d27f8",
+      "author_id": "tomas-sanchez",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/tomas-sanchez/works/salamanca-w0091/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 21691688,
+          "sha256": "66f53cd1137af9af99329a3926e788754d9baa379ca2fc86a9f46db9370d27f8"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0092",
+      "title": "Tractatus De Legibus",
+      "author": "Johannes de Salas",
+      "language": "la",
+      "edition": "Complete digitized edition, 2024-09-03.",
+      "year": "1611",
+      "source_url": "https://id.salamanca.school/texts/W0092",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 15990704,
+      "original_sha256": "9d04ca2e3c0f14dc21c95610a1651028e757718b9871f8e3dd94e18e7406cd7c",
+      "author_id": "johannes-de-salas",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/johannes-de-salas/works/salamanca-w0092/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 15990704,
+          "sha256": "9d04ca2e3c0f14dc21c95610a1651028e757718b9871f8e3dd94e18e7406cd7c"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0095",
+      "title": "Apologia pro libro de iustis belli causis",
+      "author": "Juan Ginés de Sepúlveda",
+      "language": "la",
+      "edition": "Complete digitized edition, 2020-01-29.",
+      "year": "1550",
+      "source_url": "https://id.salamanca.school/texts/W0095",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 484837,
+      "original_sha256": "fedd18f1d1f818e3caea825c545946f3fc7c4f9c125dacd0743b857c24c6e053",
+      "author_id": "juan-gines-de-sepulveda",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/juan-gines-de-sepulveda/works/salamanca-w0095/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 484837,
+          "sha256": "fedd18f1d1f818e3caea825c545946f3fc7c4f9c125dacd0743b857c24c6e053"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0096",
+      "title": "De Indiarum Iure",
+      "author": "Juan de Solórzano Pereira",
+      "language": "la",
+      "edition": "Complete digitized edition, 2024 (22.1-22.2).",
+      "year": "1629",
+      "source_url": "https://id.salamanca.school/texts/W0096",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 39100772,
+      "original_sha256": "b9a6469f146a58870389285d3392e24523749eda7353c4ebc80c1ecca127e698",
+      "author_id": "juan-de-solorzano-pereira",
+      "variants": [
+        {
+          "variant": "source-tei",
+          "path": "authors/juan-de-solorzano-pereira/works/salamanca-w0096/salamanca/source-tei.xml",
+          "language": "la",
+          "readable": false,
+          "bytes": 39100772,
+          "sha256": "b9a6469f146a58870389285d3392e24523749eda7353c4ebc80c1ecca127e698"
+        },
+        {
+          "variant": "la-tei-v01",
+          "path": "authors/juan-de-solorzano-pereira/works/salamanca-w0096/salamanca/la-tei-v01.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "1",
+          "bytes": 14654357,
+          "sha256": "021f2f45a5caae10e7390c77ea24657e80732b6c68d7d3ac26842465d8c3efb2"
+        },
+        {
+          "variant": "la-tei-v02",
+          "path": "authors/juan-de-solorzano-pereira/works/salamanca-w0096/salamanca/la-tei-v02.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "2",
+          "bytes": 24758292,
+          "sha256": "3a92fa48d1aa81f94a3b842cab5a918e317d674484d8a0fc7ff81620c5ba05c9"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0098",
+      "title": "Defensio fidei Catholicae et apostolicae adversus Anglicanae sectae errores.",
+      "author": "Francisco Suárez",
+      "language": "la",
+      "edition": "Complete digitized edition, 2025-07-22.",
+      "year": "1613",
+      "source_url": "https://id.salamanca.school/texts/W0098",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 19714995,
+      "original_sha256": "b1c03a0130b93b650102d3eb300a6dee62a675df0f7f9dded3b0e370341eeb3d",
+      "author_id": "francisco-suarez",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/francisco-suarez/works/salamanca-w0098/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 19714995,
+          "sha256": "b1c03a0130b93b650102d3eb300a6dee62a675df0f7f9dded3b0e370341eeb3d"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0100",
+      "title": "Svmmae Ecclesiasticae",
+      "author": "Juan de Torquemada",
+      "language": "la",
+      "edition": "Complete digitized edition, 2026-06-09.",
+      "year": "1560",
+      "source_url": "https://id.salamanca.school/texts/W0100",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 18515071,
+      "original_sha256": "7d059c9996706ad6876780d15e1c52373f75820141d95505fec5fdc600b2b2c8",
+      "author_id": "juan-de-torquemada",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/juan-de-torquemada/works/salamanca-w0100/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 18515071,
+          "sha256": "7d059c9996706ad6876780d15e1c52373f75820141d95505fec5fdc600b2b2c8"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0101",
+      "title": "De Fide, Spe, Charitate Et Prvdentia. Tomus Vnus",
+      "author": "Luis de Torres",
+      "language": "la",
+      "edition": "Complete digitized edition, 2025-11-27.",
+      "year": "1617",
+      "source_url": "https://id.salamanca.school/texts/W0101",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 23243456,
+      "original_sha256": "8042626127b2fabf21756871556b25a2b6dcec305d45c92c8ae949faeff1158c",
+      "author_id": "luis-de-torres",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/luis-de-torres/works/salamanca-w0101/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 23243456,
+          "sha256": "8042626127b2fabf21756871556b25a2b6dcec305d45c92c8ae949faeff1158c"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0102",
+      "title": "Dispvtationvm in secundam secundae D.Thomae. Tomus alter",
+      "author": "Luis de Torres",
+      "language": "la",
+      "edition": "Complete digitized edition, 2025-12-17.",
+      "year": "1621",
+      "source_url": "https://id.salamanca.school/texts/W0102",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 17728328,
+      "original_sha256": "641ae36ae70d70ea475b0aede49dcc919f0c04387fc46db17c83125d38e73d39",
+      "author_id": "luis-de-torres",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/luis-de-torres/works/salamanca-w0102/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 17728328,
+          "sha256": "641ae36ae70d70ea475b0aede49dcc919f0c04387fc46db17c83125d38e73d39"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0103",
+      "title": "Expositiones locorum obscuriorum et Paratitulorum in Pandectas.",
+      "author": "Antonius Vacca",
+      "language": "la",
+      "edition": "Complete digitized edition, 2020-05-06.",
+      "year": "1554",
+      "source_url": "https://id.salamanca.school/texts/W0103",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 2122165,
+      "original_sha256": "ef59b3f0080bdc5fee0b0fa9ed73bc508d09e118c0248cc934dea93868754bd0",
+      "author_id": "antonius-vacca",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/antonius-vacca/works/salamanca-w0103/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 2122165,
+          "sha256": "ef59b3f0080bdc5fee0b0fa9ed73bc508d09e118c0248cc934dea93868754bd0"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0105",
+      "title": "Commentariorum theologicorum ac disputationum in primam secundae sancti Thomae.",
+      "author": "Gabriel Vázquez",
+      "language": "la",
+      "edition": "Complete digitized edition, 2026-02-11.",
+      "year": "1606",
+      "source_url": "https://id.salamanca.school/texts/W0105",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 54867115,
+      "original_sha256": "52276c0dc02c37030e0cbca44642e563e059a3a606228ab2510467f5a99e6b23",
+      "author_id": "gabriel-vazquez",
+      "variants": [
+        {
+          "variant": "source-tei",
+          "path": "authors/gabriel-vazquez/works/salamanca-w0105/salamanca/source-tei.xml",
+          "language": "la",
+          "readable": false,
+          "bytes": 54867115,
+          "sha256": "52276c0dc02c37030e0cbca44642e563e059a3a606228ab2510467f5a99e6b23"
+        },
+        {
+          "variant": "la-tei-v01",
+          "path": "authors/gabriel-vazquez/works/salamanca-w0105/salamanca/la-tei-v01.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "1",
+          "bytes": 23190376,
+          "sha256": "bdc9deda51499b963e040f132bd91dd4f854f906553feef55ac4ec26d2fe07ee"
+        },
+        {
+          "variant": "la-tei-v02",
+          "path": "authors/gabriel-vazquez/works/salamanca-w0105/salamanca/la-tei-v02.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "2",
+          "bytes": 32032410,
+          "sha256": "94930a3f945e723f402489ce7adb58d0bc5975764a8a7bc2d7d8b9cd17bfacc8"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0106",
+      "title": "Controversiarum illustrium aliarumque usu frequentium",
+      "author": "Fernando Vázquez de Menchaca",
+      "language": "la",
+      "edition": "Complete digitized edition, 2022-05-10.",
+      "year": "1572",
+      "source_url": "https://id.salamanca.school/texts/W0106",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 11702151,
+      "original_sha256": "25f13903f1d885794434d55bab88aa83484bd9a8b3293e1c1d9b932bdaf1fb46",
+      "author_id": "fernando-vazquez-de-menchaca",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/fernando-vazquez-de-menchaca/works/salamanca-w0106/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 11702151,
+          "sha256": "25f13903f1d885794434d55bab88aa83484bd9a8b3293e1c1d9b932bdaf1fb46"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0111",
+      "title": "Antinomia Ivris Regni Hispaniarvm, Ac Civilis",
+      "author": "Juan Bautista de Villalobos",
+      "language": "la",
+      "edition": "Complete digitized edition, 2024-04-09.",
+      "year": "1569",
+      "source_url": "https://id.salamanca.school/texts/W0111",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 6423855,
+      "original_sha256": "406614275f642f0e70ef05bd9f2f545c0aa7ed5f13fd5aa109c1b4d59f080b24",
+      "author_id": "juan-bautista-de-villalobos",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/juan-bautista-de-villalobos/works/salamanca-w0111/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 6423855,
+          "sha256": "406614275f642f0e70ef05bd9f2f545c0aa7ed5f13fd5aa109c1b4d59f080b24"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0112",
+      "title": "Govierno Eclesiastico Pacifico",
+      "author": "Gaspar de Villarroel",
+      "language": "mul",
+      "edition": "Complete digitized edition, 2025-06-05.",
+      "year": "1656",
+      "source_url": "https://id.salamanca.school/texts/W0112",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 27716939,
+      "original_sha256": "9ae88109c1dc1425777d2005d97bda8abfdb743b905f744c30599109bed9fa0e",
+      "author_id": "gaspar-de-villarroel",
+      "variants": [
+        {
+          "variant": "source-tei",
+          "path": "authors/gaspar-de-villarroel/works/salamanca-w0112/salamanca/source-tei.xml",
+          "language": "mul",
+          "readable": false,
+          "bytes": 27716939,
+          "sha256": "9ae88109c1dc1425777d2005d97bda8abfdb743b905f744c30599109bed9fa0e"
+        },
+        {
+          "variant": "mul-tei-v01",
+          "path": "authors/gaspar-de-villarroel/works/salamanca-w0112/salamanca/mul-tei-v01.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "1",
+          "bytes": 14984642,
+          "sha256": "62546ceeb914e949dfa9a0967d78acebbf30401fb81294469b0ac5ace5865517"
+        },
+        {
+          "variant": "mul-tei-v02",
+          "path": "authors/gaspar-de-villarroel/works/salamanca-w0112/salamanca/mul-tei-v02.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "2",
+          "bytes": 12990204,
+          "sha256": "50f556675d790daa882137f5080a24d53b96c819c5dfb8204c4b395c33f00c7e"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0113",
+      "title": "Provechoso tratado de cambios y contrataciones de mercaderes y reprovación de usura.",
+      "author": "Cristóbal de Villalón",
+      "language": "es",
+      "edition": "Complete digitized edition, 2020-04-27.",
+      "year": "1541",
+      "source_url": "https://id.salamanca.school/texts/W0113",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 941271,
+      "original_sha256": "a3eaf8ee558bc4560a796a72094c2cec6f60bb857194f1063d1b4dbe702c0fc0",
+      "author_id": "cristobal-de-villalon",
+      "variants": [
+        {
+          "variant": "es-tei",
+          "path": "authors/cristobal-de-villalon/works/salamanca-w0113/salamanca/es-tei.xml",
+          "language": "es",
+          "readable": true,
+          "volume": "",
+          "bytes": 941271,
+          "sha256": "a3eaf8ee558bc4560a796a72094c2cec6f60bb857194f1063d1b4dbe702c0fc0"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0114",
+      "title": "Summula Caietani",
+      "author": "Thomas de Vio Caietanus",
+      "language": "la",
+      "edition": "Complete digitized edition, 2024-04-09.",
+      "year": "1525",
+      "source_url": "https://id.salamanca.school/texts/W0114",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 2669963,
+      "original_sha256": "e0206f95adaabaab2fdc2da51b61919e8cfc17af457efb03b430fd0deef54bb9",
+      "author_id": "thomas-de-vio-caietanus",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/thomas-de-vio-caietanus/works/salamanca-w0114/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 2669963,
+          "sha256": "e0206f95adaabaab2fdc2da51b61919e8cfc17af457efb03b430fd0deef54bb9"
+        }
+      ]
+    },
+    {
+      "provider": "salamanca",
+      "id": "W0116",
+      "title": "De Iustitia distributiva et acceptione personarum ei opposita.",
+      "author": "Juan Zapata y Sandoval",
+      "language": "la",
+      "edition": "Complete digitized edition, 2025-06-30.",
+      "year": "1609",
+      "source_url": "https://id.salamanca.school/texts/W0116",
+      "credit": "The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz; CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "approved-transcription",
+      "original_bytes": 2851101,
+      "original_sha256": "259fd40566e3f4c9fefbb9d50fc4d021b011e3aba2a89237ea88ad773ab490a4",
+      "author_id": "juan-zapata-y-sandoval",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/juan-zapata-y-sandoval/works/salamanca-w0116/salamanca/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 2851101,
+          "sha256": "259fd40566e3f4c9fefbb9d50fc4d021b011e3aba2a89237ea88ad773ab490a4"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000614",
+      "title": "Die Briefe Heinrichs IV.",
+      "author": "Henry IV, Holy Roman Emperor",
+      "language": "la",
+      "edition": "MGH Dt. MA 1",
+      "year": "1937",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000614.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 220523,
+      "original_sha256": "7e47d1880fd7257e5ecfad5ef94481b04754edb2e5a05828f99261c522ce10c3",
+      "author_id": "henry-iv-holy-roman-emperor",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/henry-iv-holy-roman-emperor/works/openmgh-bsb00000614/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 220523,
+          "sha256": "7e47d1880fd7257e5ecfad5ef94481b04754edb2e5a05828f99261c522ce10c3"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000618",
+      "title": "Eupolemius, Das Bibelgedicht",
+      "author": "Eupolemius",
+      "language": "la",
+      "edition": "MGH QQ zur Geistesgesch. 9",
+      "year": "1973",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000618.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 130981,
+      "original_sha256": "9fc47a2d842f8147510d489bd1431e8b67fe5504259462da68ead188a186422a",
+      "author_id": "eupolemius",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/eupolemius/works/openmgh-bsb00000618/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 130981,
+          "sha256": "9fc47a2d842f8147510d489bd1431e8b67fe5504259462da68ead188a186422a"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000619",
+      "title": "Manegold von Lautenbach, Liber contra Wolfelmum",
+      "author": "Manegold of Lautenbach",
+      "language": "la",
+      "edition": "MGH QQ zur Geistesgesch. 8",
+      "year": "1972",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000619.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 182139,
+      "original_sha256": "c82e7e72f8b4ac493a48407a03349dffff6c3b9a9a5933ba9a7c39c040f5e5c7",
+      "author_id": "manegold-of-lautenbach",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/manegold-of-lautenbach/works/openmgh-bsb00000619/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 182139,
+          "sha256": "c82e7e72f8b4ac493a48407a03349dffff6c3b9a9a5933ba9a7c39c040f5e5c7"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000620",
+      "title": "Laurentius monachus Casinensis archiepiscopus Amalfitanus, Opera",
+      "author": "Laurence of Amalfi",
+      "language": "la",
+      "edition": "MGH QQ zur Geistesgesch. 7",
+      "year": "1973",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000620.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 184798,
+      "original_sha256": "b1f378b785c1cc581da824fc2ed7e29a5b0cb1f42fdba3be82d85bdb710d77e8",
+      "author_id": "laurence-of-amalfi",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/laurence-of-amalfi/works/openmgh-bsb00000620/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 184798,
+          "sha256": "b1f378b785c1cc581da824fc2ed7e29a5b0cb1f42fdba3be82d85bdb710d77e8"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000621",
+      "title": "Sextus Amarcius, Sermones",
+      "author": "Sextus Amarcius",
+      "language": "la",
+      "edition": "MGH QQ zur Geistesgesch. 6",
+      "year": "1969",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000621.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 246818,
+      "original_sha256": "ca49dd7dc4ec2a03cc4a1d552f8da0095bf291b4f61058be06c3fe587144da7d",
+      "author_id": "sextus-amarcius",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/sextus-amarcius/works/openmgh-bsb00000621/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 246818,
+          "sha256": "ca49dd7dc4ec2a03cc4a1d552f8da0095bf291b4f61058be06c3fe587144da7d"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000622",
+      "title": "Rupert von Deutz, De victoria verbi Dei",
+      "author": "Rupert of Deutz",
+      "language": "la",
+      "edition": "MGH QQ zur Geistesgesch. 5",
+      "year": "1970",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000622.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1976224,
+      "original_sha256": "94770b7657fb9da5bac46e6254aa9e8fb2c4b5eb136d7828f2e391c5ae76dc7e",
+      "author_id": "rupert-of-deutz",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/rupert-of-deutz/works/openmgh-bsb00000622/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1976224,
+          "sha256": "94770b7657fb9da5bac46e6254aa9e8fb2c4b5eb136d7828f2e391c5ae76dc7e"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000623",
+      "title": "Hermannus quondam Iudaeus, Opusculum de conversione sua",
+      "author": "Hermann of Cologne",
+      "language": "la",
+      "edition": "MGH QQ zur Geistesgesch. 4",
+      "year": "1963",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000623.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 198819,
+      "original_sha256": "58d0cc06b721ca3f9374fdb96ab120eceedf968e442eea341e8c6c24883c7e13",
+      "author_id": "hermann-of-cologne",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/hermann-of-cologne/works/openmgh-bsb00000623/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 198819,
+          "sha256": "58d0cc06b721ca3f9374fdb96ab120eceedf968e442eea341e8c6c24883c7e13"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000624",
+      "title": "Adalbertus Samaritanus, Praecepta Dictaminum",
+      "author": "Adalbertus Samaritanus",
+      "language": "la",
+      "edition": "MGH QQ zur Geistesgesch. 3",
+      "year": "1961",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000624.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 127554,
+      "original_sha256": "55dc3e08136b8045e199dfffb108302850f347c978329508b4cb7310341be013",
+      "author_id": "adalbertus-samaritanus",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/adalbertus-samaritanus/works/openmgh-bsb00000624/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 127554,
+          "sha256": "55dc3e08136b8045e199dfffb108302850f347c978329508b4cb7310341be013"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000625",
+      "title": "Gunzo, Epistola ad Augienses. Anselm von Besate, Rhetorimachia",
+      "author": "Gunzo and Anselm of Besate",
+      "language": "la",
+      "edition": "MGH QQ zur Geistesgesch. 2",
+      "year": "1958",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000625.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 326992,
+      "original_sha256": "162f4b837e3582464493cdafbd611a24c1e88ace6cf6140ac2bb59b23ed9aced",
+      "author_id": "gunzo-and-anselm-of-besate",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/gunzo-and-anselm-of-besate/works/openmgh-bsb00000625/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 326992,
+          "sha256": "162f4b837e3582464493cdafbd611a24c1e88ace6cf6140ac2bb59b23ed9aced"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000626",
+      "title": "Alexander Minorita, Expositio in Apocalypsim",
+      "author": "Alexander Minorita",
+      "language": "la",
+      "edition": "MGH QQ zur Geistesgesch. 1",
+      "year": "1955",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000626.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 2044786,
+      "original_sha256": "f596d9710a838a09005292f2304d7658614a2e9432e8ed15635c8f9c538e0aa4",
+      "author_id": "alexander-minorita",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/alexander-minorita/works/openmgh-bsb00000626/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 2044786,
+          "sha256": "f596d9710a838a09005292f2304d7658614a2e9432e8ed15635c8f9c538e0aa4"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000628",
+      "title": "Der Wolfenbütteler „Rapularius“",
+      "author": "Heinrich Token",
+      "language": "mul",
+      "edition": "MGH QQ zur Geistesgesch. 17",
+      "year": "2002",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000628.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1082463,
+      "original_sha256": "3ff89352aa28c06902f575f35252d54e4869da44af5bfe31990927831a95309b",
+      "author_id": "heinrich-token",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/heinrich-token/works/openmgh-bsb00000628/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 1082463,
+          "sha256": "3ff89352aa28c06902f575f35252d54e4869da44af5bfe31990927831a95309b"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000629",
+      "title": "Hinkmar von Reims, De cavendis vitiis et virtutibus exercendis",
+      "author": "Hincmar of Reims",
+      "language": "la",
+      "edition": "MGH QQ zur Geistesgesch. 16",
+      "year": "1998",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000629.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 536621,
+      "original_sha256": "4de3670271254000261006fbbe475e885bcfc5b876f56dee8708558e7a58e185",
+      "author_id": "hincmar-of-reims",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/hincmar-of-reims/works/openmgh-bsb00000629/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 536621,
+          "sha256": "4de3670271254000261006fbbe475e885bcfc5b876f56dee8708558e7a58e185"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000630",
+      "title": "Die Disputationen zu Ceuta (1179) und Mallorca (1286)",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH QQ zur Geistesgesch. 15",
+      "year": "1994",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000630.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 443806,
+      "original_sha256": "d12d785101624cf11edfeefebe30a160a425cd9d6f8f0119fd22bc2c0e5fc87f",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000630/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 443806,
+          "sha256": "d12d785101624cf11edfeefebe30a160a425cd9d6f8f0119fd22bc2c0e5fc87f"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000631",
+      "title": "Die Kosmographie des Aethicus",
+      "author": "Aethicus Ister",
+      "language": "la",
+      "edition": "MGH QQ zur Geistesgesch. 14",
+      "year": "1993",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000631.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 371011,
+      "original_sha256": "89136fc0b06399f7df62d769a422b13adbdfcf3ad31cd0b63b347366d4631ab9",
+      "author_id": "aethicus-ister",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/aethicus-ister/works/openmgh-bsb00000631/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 371011,
+          "sha256": "89136fc0b06399f7df62d769a422b13adbdfcf3ad31cd0b63b347366d4631ab9"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000632",
+      "title": "Otloh von St. Emmeram, Liber visionum",
+      "author": "Otloh of St. Emmeram",
+      "language": "la",
+      "edition": "MGH QQ zur Geistesgesch. 13",
+      "year": "1989",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000632.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 299392,
+      "original_sha256": "59da184ddce23da900bec12a27ba50763f604529c1f3662a1c9cf29882ba4ae8",
+      "author_id": "otloh-of-st-emmeram",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/otloh-of-st-emmeram/works/openmgh-bsb00000632/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 299392,
+          "sha256": "59da184ddce23da900bec12a27ba50763f604529c1f3662a1c9cf29882ba4ae8"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000633",
+      "title": "Sigebert von Gembloux, Liber decennalis",
+      "author": "Sigebert of Gembloux",
+      "language": "la",
+      "edition": "MGH QQ zur Geistesgesch. 12",
+      "year": "1986",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000633.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 340002,
+      "original_sha256": "31203dd489fa886b753e1f99ef181b43ceb947130ca141c7aa03a021e2124524",
+      "author_id": "sigebert-of-gembloux",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/sigebert-of-gembloux/works/openmgh-bsb00000633/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 340002,
+          "sha256": "31203dd489fa886b753e1f99ef181b43ceb947130ca141c7aa03a021e2124524"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000634",
+      "title": "Quellen zur böhmischen Inquisition im 14. Jahrhundert",
+      "author": "Various authors",
+      "language": "mul",
+      "edition": "MGH QQ zur Geistesgesch. 11",
+      "year": "1979",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000634.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 297528,
+      "original_sha256": "f528a71ce7b7b92b4462a3fcf54b5f1d30f8e2b78b8ed09db5580d1f026b02ad",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000634/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 297528,
+          "sha256": "f528a71ce7b7b92b4462a3fcf54b5f1d30f8e2b78b8ed09db5580d1f026b02ad"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000635",
+      "title": "Lorenzo Valla, De falso credita et ementita Constantini donatione",
+      "author": "Lorenzo Valla",
+      "language": "la",
+      "edition": "MGH QQ zur Geistesgesch. 10",
+      "year": "1976",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000635.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 342089,
+      "original_sha256": "028df08f20f9580c6ff3145c24827d07ab5f0eea40320ce6cccbaed5f7adb7c7",
+      "author_id": "lorenzo-valla",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/lorenzo-valla/works/openmgh-bsb00000635/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 342089,
+          "sha256": "028df08f20f9580c6ff3145c24827d07ab5f0eea40320ce6cccbaed5f7adb7c7"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000646",
+      "title": "Die Schriften des Alexander von Roes und des Engelbert von Admont. Teil 1: Alexander von Roes, Schriften",
+      "author": "Alexander of Roes",
+      "language": "mul",
+      "edition": "MGH Staatsschriften 1,1",
+      "year": "1958",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000646.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 286891,
+      "original_sha256": "894ec7444a924db066974d42d3f231e4c86deaab20a7c0fc22ce83b5253c23ff",
+      "author_id": "alexander-of-roes",
+      "variants": [
+        {
+          "variant": "mul-tei",
+          "path": "authors/alexander-of-roes/works/openmgh-bsb00000646/openmgh/mul-tei.xml",
+          "language": "mul",
+          "readable": true,
+          "volume": "",
+          "bytes": 286891,
+          "sha256": "894ec7444a924db066974d42d3f231e4c86deaab20a7c0fc22ce83b5253c23ff"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000647",
+      "title": "Die Werke des Konrad von Megenberg. Teil 1: Planctus ecclesiae in Germaniam",
+      "author": "Conrad of Megenberg",
+      "language": "la",
+      "edition": "MGH Staatsschriften 2,1",
+      "year": "1941",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000647.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 206847,
+      "original_sha256": "9d49c417c22917b700059cba79d50402fc6c405c066df3c90617d3b134de65b4",
+      "author_id": "conrad-of-megenberg",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/conrad-of-megenberg/works/openmgh-bsb00000647/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 206847,
+          "sha256": "9d49c417c22917b700059cba79d50402fc6c405c066df3c90617d3b134de65b4"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000648",
+      "title": "Die Werke des Konrad von Megenberg. Teil 4: Monastik",
+      "author": "Conrad of Megenberg",
+      "language": "la",
+      "edition": "MGH Staatsschriften 2,4",
+      "year": "1992",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000648.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1007746,
+      "original_sha256": "2026462286d50081fe02208c7362f6eea2876168df6c6d2ca7bbe979ac61f938",
+      "author_id": "conrad-of-megenberg",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/conrad-of-megenberg/works/openmgh-bsb00000648/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1007746,
+          "sha256": "2026462286d50081fe02208c7362f6eea2876168df6c6d2ca7bbe979ac61f938"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000649",
+      "title": "Die Werke des Konrad von Megenberg, Ökonomik. Teil 1",
+      "author": "Conrad of Megenberg",
+      "language": "la",
+      "edition": "MGH Staatsschriften 3,1",
+      "year": "1973",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000649.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1152865,
+      "original_sha256": "75242939369c150993f81c60d8e138ae8fb413d41211eac47182ebfae8fcc337",
+      "author_id": "conrad-of-megenberg",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/conrad-of-megenberg/works/openmgh-bsb00000649/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1152865,
+          "sha256": "75242939369c150993f81c60d8e138ae8fb413d41211eac47182ebfae8fcc337"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000650",
+      "title": "Die Werke des Konrad von Megenberg, Ökonomik. Teil 2",
+      "author": "Conrad of Megenberg",
+      "language": "la",
+      "edition": "MGH Staatsschriften 3,2",
+      "year": "1977",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000650.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 716903,
+      "original_sha256": "19e892758c6867d4a8f74eec5d6eb71c0cd91724b9440a5cc54f827e6e56aefd",
+      "author_id": "conrad-of-megenberg",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/conrad-of-megenberg/works/openmgh-bsb00000650/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 716903,
+          "sha256": "19e892758c6867d4a8f74eec5d6eb71c0cd91724b9440a5cc54f827e6e56aefd"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000651",
+      "title": "Die Werke des Konrad von Megenberg, Ökonomik. Teil 3",
+      "author": "Conrad of Megenberg",
+      "language": "la",
+      "edition": "MGH Staatsschriften 3,3",
+      "year": "1984",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000651.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1295251,
+      "original_sha256": "233b12904a3007712dbb6d4f16d649ef59c5328279030a8a0aad4c584acc44c4",
+      "author_id": "conrad-of-megenberg",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/conrad-of-megenberg/works/openmgh-bsb00000651/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1295251,
+          "sha256": "233b12904a3007712dbb6d4f16d649ef59c5328279030a8a0aad4c584acc44c4"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000652",
+      "title": "Politische Schriften des Lupold von Bebenburg",
+      "author": "Lupold of Bebenburg",
+      "language": "la",
+      "edition": "MGH Staatsschriften 4",
+      "year": "2004",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000652.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 906189,
+      "original_sha256": "e9c825a2176f4c89e7bc76ec467cb982a28f0497de369c3f4dd11bcf8703dbb3",
+      "author_id": "lupold-of-bebenburg",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/lupold-of-bebenburg/works/openmgh-bsb00000652/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 906189,
+          "sha256": "e9c825a2176f4c89e7bc76ec467cb982a28f0497de369c3f4dd11bcf8703dbb3"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000653",
+      "title": "Historisch-politische Schriften des Dietrich von Nieheim. Teil 1: Viridarium imperatorum et regum Romanorum",
+      "author": "Dietrich of Nieheim",
+      "language": "la",
+      "edition": "MGH Staatsschriften 5,1",
+      "year": "1956",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000653.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 485912,
+      "original_sha256": "8d0dd87b8f38a82dd54f7bec46467969de9fd295e537d9845db691b67eb4183f",
+      "author_id": "dietrich-of-nieheim",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/dietrich-of-nieheim/works/openmgh-bsb00000653/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 485912,
+          "sha256": "8d0dd87b8f38a82dd54f7bec46467969de9fd295e537d9845db691b67eb4183f"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000654",
+      "title": "Historisch-politische Schriften des Dietrich von Nieheim. Teil 2: Historie de gestis Romanorum principum. Cronica. Gesta Karoli Magni imperatoris",
+      "author": "Dietrich of Nieheim",
+      "language": "la",
+      "edition": "MGH Staatsschriften 5,2",
+      "year": "1980",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000654.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1063993,
+      "original_sha256": "ca6a0ff6e96933bf9f7568a314b85f5d0a1959cd950db22a5a1c943f47e67540",
+      "author_id": "dietrich-of-nieheim",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/dietrich-of-nieheim/works/openmgh-bsb00000654/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1063993,
+          "sha256": "ca6a0ff6e96933bf9f7568a314b85f5d0a1959cd950db22a5a1c943f47e67540"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000655",
+      "title": "Reformation Kaiser Siegmunds",
+      "author": "Anonymous",
+      "language": "de",
+      "edition": "MGH Staatsschriften 6",
+      "year": "1964",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000655.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1320092,
+      "original_sha256": "2f40de3a34e67dc5caba08f40a56349d21261656cd2e51d4a6caf9d3b89dab34",
+      "author_id": "anonymous",
+      "variants": [
+        {
+          "variant": "de-tei",
+          "path": "authors/anonymous/works/openmgh-bsb00000655/openmgh/de-tei.xml",
+          "language": "de",
+          "readable": true,
+          "volume": "",
+          "bytes": 1320092,
+          "sha256": "2f40de3a34e67dc5caba08f40a56349d21261656cd2e51d4a6caf9d3b89dab34"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000746",
+      "title": "Ottonis episcopi Frisingensis Chronica sive Historia de duabus civitatibus",
+      "author": "Otto of Freising",
+      "language": "la",
+      "edition": "MGH SS rer. Germ. 45",
+      "year": "1912",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000746.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1963989,
+      "original_sha256": "c4ebe9c3917896a27c02c6a2ee46297d22666ddb08ec5d4498ad749ad964a2a7",
+      "author_id": "otto-of-freising",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/otto-of-freising/works/openmgh-bsb00000746/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1963989,
+          "sha256": "c4ebe9c3917896a27c02c6a2ee46297d22666ddb08ec5d4498ad749ad964a2a7"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000785",
+      "title": "Salviani presbyteri Massiliensis Libri qui supersunt",
+      "author": "Salvian of Marseille",
+      "language": "la",
+      "edition": "MGH Auct. ant. 1,1",
+      "year": "1877",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000785.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 970581,
+      "original_sha256": "abe11dadb09bf63fac3b95994aeaaa7e0dd21741c523b6f8f2f84124f8c91f55",
+      "author_id": "salvian-of-marseille",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/salvian-of-marseille/works/openmgh-bsb00000785/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 970581,
+          "sha256": "abe11dadb09bf63fac3b95994aeaaa7e0dd21741c523b6f8f2f84124f8c91f55"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000791",
+      "title": "Venanti Honori Clementiani Fortunati presbyteri Italici Opera pedestria",
+      "author": "Venantius Fortunatus",
+      "language": "la",
+      "edition": "MGH Auct. ant. 4,2",
+      "year": "1885",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000791.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 608147,
+      "original_sha256": "9b41b1d61841496184aa5a9b0e2e8b235ed9a8fe0b37eae8d3afd05565b40139",
+      "author_id": "venantius-fortunatus",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/venantius-fortunatus/works/openmgh-bsb00000791/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 608147,
+          "sha256": "9b41b1d61841496184aa5a9b0e2e8b235ed9a8fe0b37eae8d3afd05565b40139"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000795",
+      "title": "Alcimi Ecdicii Aviti Viennensis episcopi Opera quae supersunt",
+      "author": "Avitus of Vienne",
+      "language": "la",
+      "edition": "MGH Auct. ant. 6,2",
+      "year": "1883",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000795.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1154631,
+      "original_sha256": "89e54e369e2cd81216a23ec4703446fda3e6bc0b7cfe7b1070f91f1907b27664",
+      "author_id": "avitus-of-vienne",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/avitus-of-vienne/works/openmgh-bsb00000795/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1154631,
+          "sha256": "89e54e369e2cd81216a23ec4703446fda3e6bc0b7cfe7b1070f91f1907b27664"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000796",
+      "title": "Magni Felicis Ennodi Opera",
+      "author": "Ennodius",
+      "language": "la",
+      "edition": "MGH Auct. ant. 7",
+      "year": "1885",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000796.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1419116,
+      "original_sha256": "0d965cd7b91e8832e39200c6f6ba8a5c25d3d78781b3dba3c4a541211cc9414e",
+      "author_id": "ennodius",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/ennodius/works/openmgh-bsb00000796/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1419116,
+          "sha256": "0d965cd7b91e8832e39200c6f6ba8a5c25d3d78781b3dba3c4a541211cc9414e"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000824",
+      "title": "Cassiodori Senatoris Variae",
+      "author": "Cassiodorus",
+      "language": "la",
+      "edition": "MGH Auct. ant. 12",
+      "year": "1894",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000824.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1753048,
+      "original_sha256": "302bdfda1dc483cdd40fd9e2b3b6ee55d55c7934deb64e0208a52c230e5612f5",
+      "author_id": "cassiodorus",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/cassiodorus/works/openmgh-bsb00000824/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1753048,
+          "sha256": "302bdfda1dc483cdd40fd9e2b3b6ee55d55c7934deb64e0208a52c230e5612f5"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000827",
+      "title": "Aldhelmi Opera",
+      "author": "Aldhelm",
+      "language": "la",
+      "edition": "MGH Auct. ant. 15",
+      "year": "1919",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000827.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1170992,
+      "original_sha256": "d680dcf802e37289c8468044f4fedf672b9b4cbc505ebda69ea70dc86ba3fce3",
+      "author_id": "aldhelm",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/aldhelm/works/openmgh-bsb00000827/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1170992,
+          "sha256": "d680dcf802e37289c8468044f4fedf672b9b4cbc505ebda69ea70dc86ba3fce3"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000828",
+      "title": "Libelli de lite imperatorum et pontificum",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH Ldl 1",
+      "year": "1891",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000828.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 3989671,
+      "original_sha256": "698ce3c035506c19292c4af5121f133cd5bf033c11eda238d2ed2338f3c872bd",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000828/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 3989671,
+          "sha256": "698ce3c035506c19292c4af5121f133cd5bf033c11eda238d2ed2338f3c872bd"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000829",
+      "title": "Libelli de lite imperatorum et pontificum",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH Ldl 2",
+      "year": "1892",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000829.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 3985065,
+      "original_sha256": "cb35385e4e4ba87f80a002452a527527866322af7ccea7f23f366735e46df989",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000829/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 3985065,
+          "sha256": "cb35385e4e4ba87f80a002452a527527866322af7ccea7f23f366735e46df989"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00000830",
+      "title": "Libelli de lite imperatorum et pontificum",
+      "author": "Various authors",
+      "language": "la",
+      "edition": "MGH Ldl 3",
+      "year": "1897",
+      "source_url": "https://data.mgh.de/openmgh/bsb00000830.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 4131626,
+      "original_sha256": "bb97bf6037a31d6a6c37f0e967aa23e9df1933bdd688fe4aaa84e5e034ff67ac",
+      "author_id": "various-authors",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/various-authors/works/openmgh-bsb00000830/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 4131626,
+          "sha256": "bb97bf6037a31d6a6c37f0e967aa23e9df1933bdd688fe4aaa84e5e034ff67ac"
+        }
+      ]
+    },
+    {
+      "provider": "openmgh",
+      "id": "bsb00050770",
+      "title": "Heimo von Bamberg. De decursu temporum",
+      "author": "Heimo of Bamberg",
+      "language": "la",
+      "edition": "MGH QQ zur Geistesgesch. 19",
+      "year": "2004",
+      "source_url": "https://data.mgh.de/openmgh/bsb00050770.zip",
+      "credit": "Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB); CC BY 4.0",
+      "licence": "CC-BY-4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by/4.0",
+      "quality": "edition-tei",
+      "original_bytes": 1017713,
+      "original_sha256": "1e3263eae10baf9a16b2bb080a30b536c31d8fa348dfc23bf7cdce14efa85dcb",
+      "author_id": "heimo-of-bamberg",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "path": "authors/heimo-of-bamberg/works/openmgh-bsb00050770/openmgh/la-tei.xml",
+          "language": "la",
+          "readable": true,
+          "volume": "",
+          "bytes": 1017713,
+          "sha256": "1e3263eae10baf9a16b2bb080a30b536c31d8fa348dfc23bf7cdce14efa85dcb"
+        }
+      ]
+    }
+  ],
+  "blocked": [
+    {
+      "provider": "salamanca",
+      "id": "W0004",
+      "reason": "missing or non-CC-BY edition licence"
+    }
+  ],
+  "openmgh_inventory": [
+    {
+      "id": "bsb00000785",
+      "url": "https://data.mgh.de/openmgh/bsb00000785.zip",
+      "title": "Salviani presbyteri Massiliensis Libri qui supersunt (MGH Auct. ant. 1,1)"
+    },
+    {
+      "id": "bsb00000786",
+      "url": "https://data.mgh.de/openmgh/bsb00000786.zip",
+      "title": "Eugippii Vita sancti Severini (MGH Auct. ant. 1,2)"
+    },
+    {
+      "id": "bsb00000788",
+      "url": "https://data.mgh.de/openmgh/bsb00000788.zip",
+      "title": "Victoris Vitensis Historia persecutionis Africanae provinciae sub Geiserico et Hunirico regibus Wandalorum (MGH Auct. ant. 3,1)"
+    },
+    {
+      "id": "bsb00000789",
+      "url": "https://data.mgh.de/openmgh/bsb00000789.zip",
+      "title": "Corippi Africani grammatici Libri qui supersunt (MGH Auct. ant. 3,2)"
+    },
+    {
+      "id": "bsb00000790",
+      "url": "https://data.mgh.de/openmgh/bsb00000790.zip",
+      "title": "Venanti Honori Clementiani Fortunati presbyteri Italici Opera poetica (MGH Auct. ant. 4,1)"
+    },
+    {
+      "id": "bsb00000791",
+      "url": "https://data.mgh.de/openmgh/bsb00000791.zip",
+      "title": "Venanti Honori Clementiani Fortunati presbyteri Italici Opera pedestria (MGH Auct. ant. 4,2)"
+    },
+    {
+      "id": "bsb00000792",
+      "url": "https://data.mgh.de/openmgh/bsb00000792.zip",
+      "title": "Iordanis Romana et Getica (MGH Auct. ant. 5,1)"
+    },
+    {
+      "id": "bsb00000793",
+      "url": "https://data.mgh.de/openmgh/bsb00000793.zip",
+      "title": "D. Magni Ausonii Opuscula (MGH Auct. ant. 5,2)"
+    },
+    {
+      "id": "bsb00000794",
+      "url": "https://data.mgh.de/openmgh/bsb00000794.zip",
+      "title": "Q. Aurelii Symmachi quae supersunt (MGH Auct. ant. 6,1)"
+    },
+    {
+      "id": "bsb00000795",
+      "url": "https://data.mgh.de/openmgh/bsb00000795.zip",
+      "title": "Alcimi Ecdicii Aviti Viennensis episcopi Opera quae supersunt (MGH Auct. ant. 6,2)"
+    },
+    {
+      "id": "bsb00000796",
+      "url": "https://data.mgh.de/openmgh/bsb00000796.zip",
+      "title": "Magni Felicis Ennodi Opera (MGH Auct. ant. 7)"
+    },
+    {
+      "id": "bsb00000797",
+      "url": "https://data.mgh.de/openmgh/bsb00000797.zip",
+      "title": "Gai Solii Apollinaris Sidonii Epistulae et carmina [Anhang: Fausti aliorumque epistulae ad Ruricium aliosque Ruricii epistulae] (MGH Auct. ant. 8)"
+    },
+    {
+      "id": "bsb00000799",
+      "url": "https://data.mgh.de/openmgh/bsb00000799.zip",
+      "title": "Claudii Claudiani Carmina (MGH Auct. ant. 10)"
+    },
+    {
+      "id": "bsb00000824",
+      "url": "https://data.mgh.de/openmgh/bsb00000824.zip",
+      "title": "Cassiodori Senatoris Variae (MGH Auct. ant. 12)"
+    },
+    {
+      "id": "bsb00000826",
+      "url": "https://data.mgh.de/openmgh/bsb00000826.zip",
+      "title": "Fl. Merobaudis reliquiae. Blossii Aemilii Dracontii Carmina. Eugenii Toletani episcopi Carmina et epistulae (MGH Auct. ant. 14)"
+    },
+    {
+      "id": "bsb00000827",
+      "url": "https://data.mgh.de/openmgh/bsb00000827.zip",
+      "title": "Aldhelmi Opera (MGH Auct. ant. 15)"
+    },
+    {
+      "id": "bsb00000747",
+      "url": "https://data.mgh.de/openmgh/bsb00000747.zip",
+      "title": "Gregorii Turonensis Opera. Teil 1: Libri historiarum X (MGH SS rer. Merov. 1,1)"
+    },
+    {
+      "id": "bsb00050862",
+      "url": "https://data.mgh.de/openmgh/bsb00050862.zip",
+      "title": "Gregorii Turonensis Opera. Teil 2: Miracula et opera minora (MGH SS rer. Merov. 1,2)"
+    },
+    {
+      "id": "bsb00000749",
+      "url": "https://data.mgh.de/openmgh/bsb00000749.zip",
+      "title": "Fredegarii et aliorum Chronica. Vitae sanctorum (MGH SS rer. Merov. 2)"
+    },
+    {
+      "id": "bsb00000750",
+      "url": "https://data.mgh.de/openmgh/bsb00000750.zip",
+      "title": "Passiones vitaeque sanctorum aevi Merovingici et antiquiorum aliquot (I) (MGH SS rer. Merov. 3)"
+    },
+    {
+      "id": "bsb00000751",
+      "url": "https://data.mgh.de/openmgh/bsb00000751.zip",
+      "title": "Passiones vitaeque sanctorum aevi Merovingici (II) (MGH SS rer. Merov. 4)"
+    },
+    {
+      "id": "bsb00000752",
+      "url": "https://data.mgh.de/openmgh/bsb00000752.zip",
+      "title": "Passiones vitaeque sanctorum aevi Merovingici (III) (MGH SS rer. Merov. 5)"
+    },
+    {
+      "id": "bsb00000753",
+      "url": "https://data.mgh.de/openmgh/bsb00000753.zip",
+      "title": "Passiones vitaeque sanctorum aevi Merovingici (IV) (MGH SS rer. Merov. 6)"
+    },
+    {
+      "id": "bsb00000754",
+      "url": "https://data.mgh.de/openmgh/bsb00000754.zip",
+      "title": "Passiones vitaeque sanctorum aevi Merovingici (V) (MGH SS rer. Merov. 7)"
+    },
+    {
+      "id": "bsb00000858",
+      "url": "https://data.mgh.de/openmgh/bsb00000858.zip",
+      "title": "Scriptores rerum Langobardicarum et Italicarum saec. VI-IX (MGH SS rer. Lang. 1)"
+    },
+    {
+      "id": "bsb00000682",
+      "url": "https://data.mgh.de/openmgh/bsb00000682.zip",
+      "title": "Die Chronik Heinrichs Taube von Selbach (MGH SS rer. Germ. N. S. 1)"
+    },
+    {
+      "id": "bsb00000683",
+      "url": "https://data.mgh.de/openmgh/bsb00000683.zip",
+      "title": "Die Chronik der Böhmen des Cosmas von Prag (MGH SS rer. Germ. N. S. 2)"
+    },
+    {
+      "id": "bsb00000684",
+      "url": "https://data.mgh.de/openmgh/bsb00000684.zip",
+      "title": "Die Chronik Johanns von Winterthur (MGH SS rer. Germ. N. S. 3)"
+    },
+    {
+      "id": "bsb00000944",
+      "url": "https://data.mgh.de/openmgh/bsb00000944.zip",
+      "title": "Die Chronik des Mathias von Neuenburg (MGH SS rer. Germ. N. S. 4)"
+    },
+    {
+      "id": "bsb00000686",
+      "url": "https://data.mgh.de/openmgh/bsb00000686.zip",
+      "title": "Die Chronik der Grafen von der Mark von Levold von Northof (MGH SS rer. Germ. N. S. 6)"
+    },
+    {
+      "id": "bsb00000687",
+      "url": "https://data.mgh.de/openmgh/bsb00000687.zip",
+      "title": "Das Geschichtswerk des Otto Morena und seiner Fortsetzer über die Taten Friedrichs I. in der Lombardei (MGH SS rer. Germ. N. S. 7)"
+    },
+    {
+      "id": "bsb00000689",
+      "url": "https://data.mgh.de/openmgh/bsb00000689.zip",
+      "title": "Die Chronik des Bischofs Thietmar von Merseburg und ihre Korveier Überarbeitung (MGH SS rer. Germ. N. S. 9)"
+    },
+    {
+      "id": "bsb00000690",
+      "url": "https://data.mgh.de/openmgh/bsb00000690.zip",
+      "title": "Ruotgers Lebensbeschreibung des Erzbischofs Bruno von Köln (MGH SS rer. Germ. N. S. 10)"
+    },
+    {
+      "id": "bsb00000691",
+      "url": "https://data.mgh.de/openmgh/bsb00000691.zip",
+      "title": "Jakob Unrest, Österreichische Chronik (MGH SS rer. Germ. N. S. 11)"
+    },
+    {
+      "id": "bsb00000692",
+      "url": "https://data.mgh.de/openmgh/bsb00000692.zip",
+      "title": "Notker der Stammler, Taten Kaiser Karls des Großen (MGH SS rer. Germ. N. S. 12)"
+    },
+    {
+      "id": "bsb00000693",
+      "url": "https://data.mgh.de/openmgh/bsb00000693.zip",
+      "title": "Thomas Ebendorfer, Chronica Austriae (MGH SS rer. Germ. N. S. 13)"
+    },
+    {
+      "id": "bsb00000695",
+      "url": "https://data.mgh.de/openmgh/bsb00000695.zip",
+      "title": "Die Kölner Weltchronik 1273/88-1376 (MGH SS rer. Germ. N. S. 15)"
+    },
+    {
+      "id": "bsb00000696",
+      "url": "https://data.mgh.de/openmgh/bsb00000696.zip",
+      "title": "Thomas Ebendorfer, Chronica pontificum Romanorum (MGH SS rer. Germ. N. S. 16)"
+    },
+    {
+      "id": "bsb00000697",
+      "url": "https://data.mgh.de/openmgh/bsb00000697.zip",
+      "title": "Die Weltchronik des Mönchs Albert 1273/77-1454/56 (MGH SS rer. Germ. N. S. 17)"
+    },
+    {
+      "id": "bsb00000756",
+      "url": "https://data.mgh.de/openmgh/bsb00000756.zip",
+      "title": "Adam von Bremen, Hamburgische Kirchengeschichte (MGH SS rer. Germ. 2)"
+    },
+    {
+      "id": "bsb00000757",
+      "url": "https://data.mgh.de/openmgh/bsb00000757.zip",
+      "title": "Alberti de Bezanis abbatis S. Laurentii Cremonensis Cronica pontificum et imperatorum (MGH SS rer. Germ. 3)"
+    },
+    {
+      "id": "bsb00000880",
+      "url": "https://data.mgh.de/openmgh/bsb00000880.zip",
+      "title": "Annales Altahenses maiores (MGH SS rer. Germ. 4)"
+    },
+    {
+      "id": "bsb00000758",
+      "url": "https://data.mgh.de/openmgh/bsb00000758.zip",
+      "title": "Annales Bertiniani (MGH SS rer. Germ. 5)"
+    },
+    {
+      "id": "bsb00000759",
+      "url": "https://data.mgh.de/openmgh/bsb00000759.zip",
+      "title": "Annales regni Francorum inde a. 741 usque ad 829, qui dicuntur Annales Laurissenses maiores et Einhardi (MGH SS rer. Germ. 6)"
+    },
+    {
+      "id": "bsb00000760",
+      "url": "https://data.mgh.de/openmgh/bsb00000760.zip",
+      "title": "Annales Fuldenses sive Annales regni Francorum orientalis (MGH SS rer. Germ. 7)"
+    },
+    {
+      "id": "bsb00000761",
+      "url": "https://data.mgh.de/openmgh/bsb00000761.zip",
+      "title": "Annales Hildesheimenses (MGH SS rer. Germ. 8)"
+    },
+    {
+      "id": "bsb00000762",
+      "url": "https://data.mgh.de/openmgh/bsb00000762.zip",
+      "title": "Annales Marbacenses qui dicuntur [Anhang: Annales Alsatici breviores] (MGH SS rer. Germ. 9)"
+    },
+    {
+      "id": "bsb00000763",
+      "url": "https://data.mgh.de/openmgh/bsb00000763.zip",
+      "title": "Annales Mettenses priores (MGH SS rer. Germ. 10)"
+    },
+    {
+      "id": "bsb00000764",
+      "url": "https://data.mgh.de/openmgh/bsb00000764.zip",
+      "title": "Annales Xantenses et Annales Vedastini (MGH SS rer. Germ. 12)"
+    },
+    {
+      "id": "bsb00000765",
+      "url": "https://data.mgh.de/openmgh/bsb00000765.zip",
+      "title": "Arbeonis episcopi Frisingensis Vitae sanctorum Haimhrammi et Corbiniani (MGH SS rer. Germ. 13)"
+    },
+    {
+      "id": "bsb00000767",
+      "url": "https://data.mgh.de/openmgh/bsb00000767.zip",
+      "title": "Die Chronik des Propstes Burchard von Ursberg (MGH SS rer. Germ. 16)"
+    },
+    {
+      "id": "bsb00000722",
+      "url": "https://data.mgh.de/openmgh/bsb00000722.zip",
+      "title": "Carmen de bello Saxonico [Anhang: Conquestio Heinrici IV. imperatoris] (MGH SS rer. Germ. 17)"
+    },
+    {
+      "id": "bsb00000768",
+      "url": "https://data.mgh.de/openmgh/bsb00000768.zip",
+      "title": "Chronica regia Coloniensis (MGH SS rer. Germ. 18)"
+    },
+    {
+      "id": "bsb00000723",
+      "url": "https://data.mgh.de/openmgh/bsb00000723.zip",
+      "title": "Bayerische Chroniken des 14. Jahrhunderts (MGH SS rer. Germ. 19)"
+    },
+    {
+      "id": "bsb00000724",
+      "url": "https://data.mgh.de/openmgh/bsb00000724.zip",
+      "title": "Chronicon Moguntinum (MGH SS rer. Germ. 20)"
+    },
+    {
+      "id": "bsb00000726",
+      "url": "https://data.mgh.de/openmgh/bsb00000726.zip",
+      "title": "Iohannis Codagnelli Annales Placentini (MGH SS rer. Germ. 23)"
+    },
+    {
+      "id": "bsb00000727",
+      "url": "https://data.mgh.de/openmgh/bsb00000727.zip",
+      "title": "Ecbasis cuiusdam captivi per tropologiam (MGH SS rer. Germ. 24)"
+    },
+    {
+      "id": "bsb00000728",
+      "url": "https://data.mgh.de/openmgh/bsb00000728.zip",
+      "title": "Einhardi Vita Karoli Magni (MGH SS rer. Germ. 25)"
+    },
+    {
+      "id": "bsb00000729",
+      "url": "https://data.mgh.de/openmgh/bsb00000729.zip",
+      "title": "Eugippii Vita Severini (MGH SS rer. Germ. 26)"
+    },
+    {
+      "id": "bsb00000730",
+      "url": "https://data.mgh.de/openmgh/bsb00000730.zip",
+      "title": "Gesta Federici I. imperatoris in Lombardia auctore cive Mediolanensi [Anhang: Gesta Federici I. in expeditione sacra] (MGH SS rer. Germ. 27)"
+    },
+    {
+      "id": "bsb00000731",
+      "url": "https://data.mgh.de/openmgh/bsb00000731.zip",
+      "title": "Gesta abbatum Fontanellensium (MGH SS rer. Germ. 28)"
+    },
+    {
+      "id": "bsb00000734",
+      "url": "https://data.mgh.de/openmgh/bsb00000734.zip",
+      "title": "Heinrichs Livländische Chronik (MGH SS rer. Germ. 31)"
+    },
+    {
+      "id": "bsb00000735",
+      "url": "https://data.mgh.de/openmgh/bsb00000735.zip",
+      "title": "Helmolds Slavenchronik (MGH SS rer. Germ. 32)"
+    },
+    {
+      "id": "bsb00000736",
+      "url": "https://data.mgh.de/openmgh/bsb00000736.zip",
+      "title": "Hrotsvithae Opera (MGH SS rer. Germ. 34)"
+    },
+    {
+      "id": "bsb00000737",
+      "url": "https://data.mgh.de/openmgh/bsb00000737.zip",
+      "title": "Iohannis Porta de Annoniaco Liber de coronatione Karoli IV. imperatoris (MGH SS rer. Germ. 35)"
+    },
+    {
+      "id": "bsb00000738",
+      "url": "https://data.mgh.de/openmgh/bsb00000738.zip",
+      "title": "Iohannis abbatis Victoriensis Liber certarum historiarum. Teil 1 (MGH SS rer. Germ. 36,1)"
+    },
+    {
+      "id": "bsb00000739",
+      "url": "https://data.mgh.de/openmgh/bsb00000739.zip",
+      "title": "Iohannis abbatis Victoriensis Liber certarum historiarum. Teil 2 (MGH SS rer. Germ. 36,2)"
+    },
+    {
+      "id": "bsb00000740",
+      "url": "https://data.mgh.de/openmgh/bsb00000740.zip",
+      "title": "Ionae Vitae sanctorum Columbani, Vedastis, Iohannis (MGH SS rer. Germ. 37)"
+    },
+    {
+      "id": "bsb00000741",
+      "url": "https://data.mgh.de/openmgh/bsb00000741.zip",
+      "title": "Lamperti monachi Hersfeldensis Opera [Anhang: Annales Weissenburgenses (MGH SS rer. Germ. 38)"
+    },
+    {
+      "id": "bsb00000743",
+      "url": "https://data.mgh.de/openmgh/bsb00000743.zip",
+      "title": "Die Werke Liudprands von Cremona (MGH SS rer. Germ. 41)"
+    },
+    {
+      "id": "bsb00000744",
+      "url": "https://data.mgh.de/openmgh/bsb00000744.zip",
+      "title": "Monumenta Erphesfurtensia saec. XII. XIII. XIV. (MGH SS rer. Germ. 42)"
+    },
+    {
+      "id": "bsb00000945",
+      "url": "https://data.mgh.de/openmgh/bsb00000945.zip",
+      "title": "Nithardi Historiarum libri IIII [Anhang: Angelberti rhythmus de pugna Fontanetica (MGH SS rer. Germ. 44)"
+    },
+    {
+      "id": "bsb00000746",
+      "url": "https://data.mgh.de/openmgh/bsb00000746.zip",
+      "title": "Ottonis episcopi Frisingensis Chronica sive Historia de duabus civitatibus (MGH SS rer. Germ. 45)"
+    },
+    {
+      "id": "bsb00000701",
+      "url": "https://data.mgh.de/openmgh/bsb00000701.zip",
+      "title": "Ottonis et Rahewini Gesta Friderici I. imperatoris (MGH SS rer. Germ. 46)"
+    },
+    {
+      "id": "bsb00000702",
+      "url": "https://data.mgh.de/openmgh/bsb00000702.zip",
+      "title": "Ottonis de Sancto Blasio Chronica (MGH SS rer. Germ. 47)"
+    },
+    {
+      "id": "bsb00000771",
+      "url": "https://data.mgh.de/openmgh/bsb00000771.zip",
+      "title": "Pauli Historia Romana (MGH SS rer. Germ. 49)"
+    },
+    {
+      "id": "bsb00000772",
+      "url": "https://data.mgh.de/openmgh/bsb00000772.zip",
+      "title": "Reginonis abbatis Prumiensis Chronicon cum continuatione Treverensi (MGH SS rer. Germ. 50)"
+    },
+    {
+      "id": "bsb00000703",
+      "url": "https://data.mgh.de/openmgh/bsb00000703.zip",
+      "title": "Vita Anskarii auctore Rimberto [Anhang: Vita Rimberti] (MGH SS rer. Germ. 55)"
+    },
+    {
+      "id": "bsb00000704",
+      "url": "https://data.mgh.de/openmgh/bsb00000704.zip",
+      "title": "Vita Bennonis II. episcopi Osnabrugensis auctore Nortberto abbate Iburgensi (MGH SS rer. Germ. 56)"
+    },
+    {
+      "id": "bsb00000705",
+      "url": "https://data.mgh.de/openmgh/bsb00000705.zip",
+      "title": "Vitae sancti Bonifatii archiepiscopi Moguntini (MGH SS rer. Germ. 57)"
+    },
+    {
+      "id": "bsb00000706",
+      "url": "https://data.mgh.de/openmgh/bsb00000706.zip",
+      "title": "Vita Heinrici IV. imperatoris (MGH SS rer. Germ. 58)"
+    },
+    {
+      "id": "bsb00000707",
+      "url": "https://data.mgh.de/openmgh/bsb00000707.zip",
+      "title": "Das Leben des Bischofs Meinwerk von Paderborn (MGH SS rer. Germ. 59)"
+    },
+    {
+      "id": "bsb00000708",
+      "url": "https://data.mgh.de/openmgh/bsb00000708.zip",
+      "title": "Die Sachsengeschichte des Widukind von Korvei [Anhang: Die Schrift über die Herkunft der Schwaben] (MGH SS rer. Germ. 60)"
+    },
+    {
+      "id": "bsb00000709",
+      "url": "https://data.mgh.de/openmgh/bsb00000709.zip",
+      "title": "Die Werke Wipos (MGH SS rer. Germ. 61)"
+    },
+    {
+      "id": "bsb00000710",
+      "url": "https://data.mgh.de/openmgh/bsb00000710.zip",
+      "title": "Carmen de gestis Frederici I. imperatoris in Lombardia (MGH SS rer. Germ. 62)"
+    },
+    {
+      "id": "bsb00000711",
+      "url": "https://data.mgh.de/openmgh/bsb00000711.zip",
+      "title": "Gunther der Dichter, Ligurinus (MGH SS rer. Germ. 63)"
+    },
+    {
+      "id": "bsb00000712",
+      "url": "https://data.mgh.de/openmgh/bsb00000712.zip",
+      "title": "Thegan, Die Taten Kaiser Ludwigs. Astronomus, Das Leben Kaiser Ludwigs (MGH SS rer. Germ. 64)"
+    },
+    {
+      "id": "bsb00000713",
+      "url": "https://data.mgh.de/openmgh/bsb00000713.zip",
+      "title": "Benzo von Alba, Sieben Bücher an Kaiser Heinrich IV. (MGH SS rer. Germ. 65)"
+    },
+    {
+      "id": "bsb00000714",
+      "url": "https://data.mgh.de/openmgh/bsb00000714.zip",
+      "title": "Die Lebensbeschreibungen der Königin Mathilde (MGH SS rer. Germ. 66)"
+    },
+    {
+      "id": "bsb00000715",
+      "url": "https://data.mgh.de/openmgh/bsb00000715.zip",
+      "title": "Arnulf von Mailand, Liber gestorum recentium (MGH SS rer. Germ. 67)"
+    },
+    {
+      "id": "bsb00000716",
+      "url": "https://data.mgh.de/openmgh/bsb00000716.zip",
+      "title": "Iotsald von Saint-Claude, Vita des Abtes Odilo von Cluny (MGH SS rer. Germ. 68)"
+    },
+    {
+      "id": "bsb00000717",
+      "url": "https://data.mgh.de/openmgh/bsb00000717.zip",
+      "title": "Die Vita sancti Heinrici regis et confessoris und ihre Bearbeitung durch den Bamberger Diakon Adelbert (MGH SS rer. Germ. 69)"
+    },
+    {
+      "id": "bsb00000718",
+      "url": "https://data.mgh.de/openmgh/bsb00000718.zip",
+      "title": "Die Prüfeninger Vita Bischof Ottos I. von Bamberg nach der Fassung des Großen Österreichischen Legendars (MGH SS rer. Germ. 71)"
+    },
+    {
+      "id": "bsb00000719",
+      "url": "https://data.mgh.de/openmgh/bsb00000719.zip",
+      "title": "Die Annales Quedlinburgenses (MGH SS rer. Germ. 72)"
+    },
+    {
+      "id": "bsb00000720",
+      "url": "https://data.mgh.de/openmgh/bsb00000720.zip",
+      "title": "Lantbert von Deutz, Vita Heribert. Miracula Heriberti. Gedichte. Liturgische Texte (MGH SS rer. Germ. 73)"
+    },
+    {
+      "id": "bsb00000721",
+      "url": "https://data.mgh.de/openmgh/bsb00000721.zip",
+      "title": "Ratpert, St. Galler Klostergeschichten (MGH SS rer. Germ. 75)"
+    },
+    {
+      "id": "bsb00000775",
+      "url": "https://data.mgh.de/openmgh/bsb00000775.zip",
+      "title": "Deutsche Kaiserchronik (MGH Dt. Chron. 1,1)"
+    },
+    {
+      "id": "bsb00000776",
+      "url": "https://data.mgh.de/openmgh/bsb00000776.zip",
+      "title": "Der Trierer Silvester (MGH Dt. Chron. 1,2)"
+    },
+    {
+      "id": "bsb00000773",
+      "url": "https://data.mgh.de/openmgh/bsb00000773.zip",
+      "title": "[Sächsische Weltchronik. Eberhards Reimchronik von Gandersheim. Braunschweigische Reimchronik. Chronik des Stiftes S. Simon und Judas zu Goslar. Holsteinische Reimchronik] (MGH Dt. Chron. 2)"
+    },
+    {
+      "id": "bsb00000774",
+      "url": "https://data.mgh.de/openmgh/bsb00000774.zip",
+      "title": "Jansen Enikels Werke. Weltchronik. Fürstenbuch (MGH Dt. Chron. 3)"
+    },
+    {
+      "id": "bsb00000777",
+      "url": "https://data.mgh.de/openmgh/bsb00000777.zip",
+      "title": "Die Limburger Chronik des Tilemann Elhen von Wolfhagen (MGH Dt. Chron. 4,1)"
+    },
+    {
+      "id": "bsb00000778",
+      "url": "https://data.mgh.de/openmgh/bsb00000778.zip",
+      "title": "Die Kreuzfahrt des Landgrafen Ludwigs des Frommen von Thüringen (MGH Dt. Chron. 4,2)"
+    },
+    {
+      "id": "bsb00000779",
+      "url": "https://data.mgh.de/openmgh/bsb00000779.zip",
+      "title": "Ottokars Österreichische Reimchronik. Teil 1 (MGH Dt. Chron. 5,1)"
+    },
+    {
+      "id": "bsb00000780",
+      "url": "https://data.mgh.de/openmgh/bsb00000780.zip",
+      "title": "Ottokars Österreichische Reimchronik. Teil 2 (MGH Dt. Chron. 5,2)"
+    },
+    {
+      "id": "bsb00000781",
+      "url": "https://data.mgh.de/openmgh/bsb00000781.zip",
+      "title": "Österreichische Chronik von den 95 Herrschaften (MGH Dt. Chron. 6)"
+    },
+    {
+      "id": "bsb00000828",
+      "url": "https://data.mgh.de/openmgh/bsb00000828.zip",
+      "title": "Libelli de lite imperatorum et pontificum (MGH Ldl 1)"
+    },
+    {
+      "id": "bsb00000829",
+      "url": "https://data.mgh.de/openmgh/bsb00000829.zip",
+      "title": "Libelli de lite imperatorum et pontificum (MGH Ldl 2)"
+    },
+    {
+      "id": "bsb00000830",
+      "url": "https://data.mgh.de/openmgh/bsb00000830.zip",
+      "title": "Libelli de lite imperatorum et pontificum (MGH Ldl 3)"
+    },
+    {
+      "id": "bsb00000646",
+      "url": "https://data.mgh.de/openmgh/bsb00000646.zip",
+      "title": "Die Schriften des Alexander von Roes und des Engelbert von Admont. Teil 1: Alexander von Roes, Schriften (MGH Staatsschriften 1,1)"
+    },
+    {
+      "id": "bsb00000647",
+      "url": "https://data.mgh.de/openmgh/bsb00000647.zip",
+      "title": "Die Werke des Konrad von Megenberg. Teil 1: Planctus ecclesiae in Germaniam (MGH Staatsschriften 2,1)"
+    },
+    {
+      "id": "bsb00000648",
+      "url": "https://data.mgh.de/openmgh/bsb00000648.zip",
+      "title": "Die Werke des Konrad von Megenberg. Teil 4: Monastik (MGH Staatsschriften 2,4)"
+    },
+    {
+      "id": "bsb00000649",
+      "url": "https://data.mgh.de/openmgh/bsb00000649.zip",
+      "title": "Die Werke des Konrad von Megenberg, Ökonomik. Teil 1 (MGH Staatsschriften 3,1)"
+    },
+    {
+      "id": "bsb00000650",
+      "url": "https://data.mgh.de/openmgh/bsb00000650.zip",
+      "title": "Die Werke des Konrad von Megenberg, Ökonomik. Teil 2 (MGH Staatsschriften 3,2)"
+    },
+    {
+      "id": "bsb00000651",
+      "url": "https://data.mgh.de/openmgh/bsb00000651.zip",
+      "title": "Die Werke des Konrad von Megenberg, Ökonomik. Teil 3 (MGH Staatsschriften 3,3)"
+    },
+    {
+      "id": "bsb00000652",
+      "url": "https://data.mgh.de/openmgh/bsb00000652.zip",
+      "title": "Politische Schriften des Lupold von Bebenburg (MGH Staatsschriften 4)"
+    },
+    {
+      "id": "bsb00000653",
+      "url": "https://data.mgh.de/openmgh/bsb00000653.zip",
+      "title": "Historisch-politische Schriften des Dietrich von Nieheim. Teil 1: Viridarium imperatorum et regum Romanorum (MGH Staatsschriften 5,1)"
+    },
+    {
+      "id": "bsb00000654",
+      "url": "https://data.mgh.de/openmgh/bsb00000654.zip",
+      "title": "Historisch-politische Schriften des Dietrich von Nieheim. Teil 2: Historie de gestis Romanorum principum. Cronica. Gesta Karoli Magni imperatoris (MGH Staatsschriften 5,2)"
+    },
+    {
+      "id": "bsb00000655",
+      "url": "https://data.mgh.de/openmgh/bsb00000655.zip",
+      "title": "Reformation Kaiser Siegmunds (MGH Staatsschriften 6)"
+    },
+    {
+      "id": "bsb00000356",
+      "url": "https://data.mgh.de/openmgh/bsb00000356.zip",
+      "title": "Die Urkunden der Merowinger Teil 1 (MGH DD Merov. 1)"
+    },
+    {
+      "id": "bsb00000359",
+      "url": "https://data.mgh.de/openmgh/bsb00000359.zip",
+      "title": "Die Urkunden Lothars I. und Lothars II. (MGH DD Lo I. / DD Lo II.)"
+    },
+    {
+      "id": "bsb00000361",
+      "url": "https://data.mgh.de/openmgh/bsb00000361.zip",
+      "title": "Die Urkunden der burgundischen Rudolfinger (MGH DD Rudolf.)"
+    },
+    {
+      "id": "bsb00000435",
+      "url": "https://data.mgh.de/openmgh/bsb00000435.zip",
+      "title": "Die Urkunden Arnolfs (MGH DD Arn)"
+    },
+    {
+      "id": "bsb00000457",
+      "url": "https://data.mgh.de/openmgh/bsb00000457.zip",
+      "title": "Die Urkunden Friedrichs I. Teil 2: Die Urkunden Friedrichs I. 1158-1167 (MGH DD F I. 2)"
+    },
+    {
+      "id": "bsb00000458",
+      "url": "https://data.mgh.de/openmgh/bsb00000458.zip",
+      "title": "Die Urkunden Friedrichs I. Teil 3: Die Urkunden Friedrichs I. 1168-1180 (MGH DD F I. 3)"
+    },
+    {
+      "id": "bsb00000459",
+      "url": "https://data.mgh.de/openmgh/bsb00000459.zip",
+      "title": "Die Urkunden Friedrichs I. Teil 4: Die Urkunden Friedrichs I. 1181-1190 (MGH DD F I. 4)"
+    },
+    {
+      "id": "bsb00000461",
+      "url": "https://data.mgh.de/openmgh/bsb00000461.zip",
+      "title": "Die Urkunden der Kaiserin Konstanze (MGH DD H VI.)"
+    },
+    {
+      "id": "bsb00000463",
+      "url": "https://data.mgh.de/openmgh/bsb00000463.zip",
+      "title": "Die Urkunden Friedrichs II. Teil 1: Die Urkunden Friedrichs II. 1198-1212 (MGH DD F II. 1)"
+    },
+    {
+      "id": "bsb00066349",
+      "url": "https://data.mgh.de/openmgh/bsb00066349.zip",
+      "title": "Die Urkunden Friedrichs II. Teil 2: Die Urkunden Friedrichs II. 1212-1217 (MGH DD F II. 2)"
+    },
+    {
+      "id": "bsb00002026",
+      "url": "https://data.mgh.de/openmgh/bsb00002026.zip",
+      "title": "Die Urkunden Friedrichs II. Teil 3: Die Urkunden Friedrichs II. 1218-1220 (MGH DD F II. 3)"
+    },
+    {
+      "id": "bsb00002027",
+      "url": "https://data.mgh.de/openmgh/bsb00002027.zip",
+      "title": "Die Urkunden Friedrichs II. Teil 4: Die Urkunden Friedrichs II. 1220-1222: Texte (MGH DD F II. 4,1)"
+    },
+    {
+      "id": "bsb00000464",
+      "url": "https://data.mgh.de/openmgh/bsb00000464.zip",
+      "title": "Die Urkunden Heinrich Raspes und Wilhelms von Holland 1: 1246–1252 (MGH DD HRas / DD Wilh 1)"
+    },
+    {
+      "id": "bsb00000626",
+      "url": "https://data.mgh.de/openmgh/bsb00000626.zip",
+      "title": "Alexander Minorita, Expositio in Apocalypsim (MGH QQ zur Geistesgesch. 1)"
+    },
+    {
+      "id": "bsb00000625",
+      "url": "https://data.mgh.de/openmgh/bsb00000625.zip",
+      "title": "Gunzo, Epistola ad Augienses. Anselm von Besate, Rhetorimachia (MGH QQ zur Geistesgesch. 2)"
+    },
+    {
+      "id": "bsb00000624",
+      "url": "https://data.mgh.de/openmgh/bsb00000624.zip",
+      "title": "Adalbertus Samaritanus, Praecepta Dictaminum (MGH QQ zur Geistesgesch. 3)"
+    },
+    {
+      "id": "bsb00000623",
+      "url": "https://data.mgh.de/openmgh/bsb00000623.zip",
+      "title": "Hermannus quondam Iudaeus, Opusculum de conversione sua (MGH QQ zur Geistesgesch. 4)"
+    },
+    {
+      "id": "bsb00000622",
+      "url": "https://data.mgh.de/openmgh/bsb00000622.zip",
+      "title": "Rupert von Deutz, De victoria verbi Dei (MGH QQ zur Geistesgesch. 5)"
+    },
+    {
+      "id": "bsb00000621",
+      "url": "https://data.mgh.de/openmgh/bsb00000621.zip",
+      "title": "Sextus Amarcius, Sermones (MGH QQ zur Geistesgesch. 6)"
+    },
+    {
+      "id": "bsb00000620",
+      "url": "https://data.mgh.de/openmgh/bsb00000620.zip",
+      "title": "Laurentius monachus Casinensis archiepiscopus Amalfitanus, Opera (MGH QQ zur Geistesgesch. 7)"
+    },
+    {
+      "id": "bsb00000619",
+      "url": "https://data.mgh.de/openmgh/bsb00000619.zip",
+      "title": "Manegold von Lautenbach, Liber contra Wolfelmum (MGH QQ zur Geistesgesch. 8)"
+    },
+    {
+      "id": "bsb00000618",
+      "url": "https://data.mgh.de/openmgh/bsb00000618.zip",
+      "title": "Eupolemius, Das Bibelgedicht (MGH QQ zur Geistesgesch. 9)"
+    },
+    {
+      "id": "bsb00000635",
+      "url": "https://data.mgh.de/openmgh/bsb00000635.zip",
+      "title": "Lorenzo Valla, De falso credita et ementita Constantini donatione (MGH QQ zur Geistesgesch. 10)"
+    },
+    {
+      "id": "bsb00000634",
+      "url": "https://data.mgh.de/openmgh/bsb00000634.zip",
+      "title": "Quellen zur böhmischen Inquisition im 14. Jahrhundert (MGH QQ zur Geistesgesch. 11)"
+    },
+    {
+      "id": "bsb00000633",
+      "url": "https://data.mgh.de/openmgh/bsb00000633.zip",
+      "title": "Sigebert von Gembloux, Liber decennalis (MGH QQ zur Geistesgesch. 12)"
+    },
+    {
+      "id": "bsb00000632",
+      "url": "https://data.mgh.de/openmgh/bsb00000632.zip",
+      "title": "Otloh von St. Emmeram, Liber visionum (MGH QQ zur Geistesgesch. 13)"
+    },
+    {
+      "id": "bsb00000631",
+      "url": "https://data.mgh.de/openmgh/bsb00000631.zip",
+      "title": "Die Kosmographie des Aethicus (MGH QQ zur Geistesgesch. 14)"
+    },
+    {
+      "id": "bsb00000630",
+      "url": "https://data.mgh.de/openmgh/bsb00000630.zip",
+      "title": "Die Disputationen zu Ceuta (1179) und Mallorca (1286) (MGH QQ zur Geistesgesch. 15)"
+    },
+    {
+      "id": "bsb00000629",
+      "url": "https://data.mgh.de/openmgh/bsb00000629.zip",
+      "title": "Hinkmar von Reims, De cavendis vitiis et virtutibus exercendis (MGH QQ zur Geistesgesch. 16)"
+    },
+    {
+      "id": "bsb00000628",
+      "url": "https://data.mgh.de/openmgh/bsb00000628.zip",
+      "title": "Der Wolfenbütteler „Rapularius“ (MGH QQ zur Geistesgesch. 17)"
+    },
+    {
+      "id": "bsb00050770",
+      "url": "https://data.mgh.de/openmgh/bsb00050770.zip",
+      "title": "Heimo von Bamberg. De decursu temporum (MGH QQ zur Geistesgesch. 19)"
+    },
+    {
+      "id": "bsb00000614",
+      "url": "https://data.mgh.de/openmgh/bsb00000614.zip",
+      "title": "Die Briefe Heinrichs IV. (MGH Dt. MA 1)"
+    },
+    {
+      "id": "bsb00000615",
+      "url": "https://data.mgh.de/openmgh/bsb00000615.zip",
+      "title": "Brunos Buch vom Sachsenkrieg (MGH Dt. MA 2)"
+    },
+    {
+      "id": "bsb00000616",
+      "url": "https://data.mgh.de/openmgh/bsb00000616.zip",
+      "title": "Das Leben der Liutbirg (MGH Dt. MA 3)"
+    },
+    {
+      "id": "bsb00000617",
+      "url": "https://data.mgh.de/openmgh/bsb00000617.zip",
+      "title": "Die Schriften des Alexander von Roes (MGH Dt. MA 4)"
+    }
+  ]
+}
