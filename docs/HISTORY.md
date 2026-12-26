@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Fonts for points and accents are renewed.** They were downloaded once and kept for ever, so
+  corrections never arrived. A font has a version now; the one on the device is shown until the new
+  one is loaded, which the next session uses (`diacritics_fonts.dart`).
+- **Mishnah as in the Kaufmann manuscript**: a new option of Niqqud Noto 2.006 in the reader.
+- **CI** ends at once on `main` if the pull request was tested with the same files
+  (`tool/ci_tested.py`).
+
 - **DID-05**. Revised the Greek mixed-text filter and added duplicate
   detection across books. [Fresh checks](HEXAMETER.md#fresh-evaluation-after-pr-32)
   cover 4,020 Homeric lines and 84,015 narrative windows.
