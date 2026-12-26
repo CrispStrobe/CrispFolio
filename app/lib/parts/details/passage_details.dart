@@ -198,6 +198,8 @@ class _PassageDetailsState extends State<_PassageDetails> {
         if (!_isRange && !_bible && from < to && _supportsMetre(info.language))
           VerseMetre(key: ValueKey((_pack, passage)), pack: _pack, passage: passage),
         if (!_isRange) QuickTranslation(_pack, passage),
+        if (!_isRange && from < to)
+          PassageNlp(_pack, passage, key: ValueKey(('crispnlp', _pack, passage))),
         for (final a in annotations) _annotation(context, a),
         // A note is quoted like anything else: with its source.
         if (annotations.any((a) => a.type == 'note'))

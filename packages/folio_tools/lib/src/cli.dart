@@ -13,6 +13,7 @@ import 'package:folio_translate/native.dart' show NativeHtrEngine;
 import 'package:http/http.dart' as http;
 
 import 'cancel.dart';
+import 'crisp_nlp_io.dart';
 import 'commands.dart';
 import 'corpus.dart';
 import 'download.dart';
@@ -84,6 +85,18 @@ Future<int> runCli(
           return await _serve(shelf);
         case 'get':
           return await _get(shelf, rest, cancel: token, client: client);
+        case 'nlp':
+          final model = rest.length == 1 ? crispNlpFor(rest.single) : null;
+          if (model == null) throw UserError(_help('nlp'));
+          final text = await utf8.decoder.bind(token.bind(stdin)).join();
+          final result = await predictCrispNlp(
+            model,
+            shelf.modelFile(model.id),
+            text,
+            cancel: token,
+          );
+          stdout.writeln(jsonEncode(result));
+          return 0;
         case 'import':
           return await _import(shelf, rest, cancel: token);
         case 'transcribe':
@@ -138,6 +151,11 @@ final _own = {
         '  --books  not only this text, but all books of its edition, where they are texts of\n'
         '           their own\n\nWithout an id, lists what there is. The collections have thousands of texts more:\n'
         'folio works finds their ids.',
+  ),
+  'nlp': (
+    'Reads one UTF-8 passage from stdin and writes local CrispNLP predictions as JSON',
+    'folio nlp <ar|grc|he|fa|la>\nInstall weights with folio get nlp-<language>-v3. '
+        'Set CRISPNLP_EXECUTABLE to the full path of crisp-ar.',
   ),
   'import': (
     'Takes in your own files, one or whole folders',
@@ -345,7 +363,7 @@ Future<int> _get(
     for (final c in collections) {
       stdout.writeln('${c.id.padRight(20)}${c.title}: ${c.about}');
     }
-    stdout.writeln('\nModels for machine translation:');
+    stdout.writeln('\nLocal models:');
     for (final m in allModels) {
       stdout.writeln('${m.id.padRight(20)}${m.title} (${m.megabytes} MB, ${m.licence})');
     }

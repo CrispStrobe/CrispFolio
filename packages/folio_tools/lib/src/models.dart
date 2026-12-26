@@ -314,7 +314,74 @@ const meaningModels = [
   ),
 ];
 
+/// Compact passage taggers. Their token boundaries belong to the result only.
+class CrispNlpModel extends LocalModel {
+  const CrispNlpModel(this.language, String label, int size, String hash)
+    : super(
+        id: 'nlp-$language-v3',
+        title: 'CrispNLP v3 ($label)',
+        licence: 'MIT',
+        credit: 'CrispStrobe, CrispNLP v3 compact Q8_0',
+        address:
+            'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+            '87678f0c067aca28ae0e8730777e9a775290ea35/${language}_v3_md-q8_0.gguf',
+        megabytes: size,
+        sha256: hash,
+      );
+  final String language;
+}
+
+const crispNlpModels = [
+  CrispNlpModel(
+    'ar',
+    'Arabic',
+    10,
+    '6fcaee43103c73cae18729925a4cc54a1da41c30be8da830f411b4226d7fb737',
+  ),
+  CrispNlpModel(
+    'grc',
+    'Ancient Greek',
+    6,
+    'db4ed959f12ca22289a5bfe1a7404a2b47ddb38e39f76b8fbb33df490f07094f',
+  ),
+  CrispNlpModel(
+    'he',
+    'Hebrew',
+    9,
+    '2b4762f494addf495e0811684166f119d2d0f4504a9de3ea3be0af8d7637153d',
+  ),
+  CrispNlpModel(
+    'fa',
+    'Persian',
+    9,
+    'a5c14372cc9359b6b77c2ca6e39d14116e6142ce6084bdf81eccf024728fa16d',
+  ),
+  CrispNlpModel(
+    'la',
+    'Latin',
+    6,
+    '11e420f236ba67bc17ea78ade712dbe297ccd3e616f036293b76cbb592391e85',
+  ),
+];
+
+CrispNlpModel? crispNlpFor(String language) {
+  final base = language.toLowerCase().split('-').first;
+  final code =
+      const {
+        'hbo': 'he',
+        'heb': 'he',
+        'ara': 'ar',
+        'arb': 'ar',
+        'lat': 'la',
+        'fas': 'fa',
+        'pes': 'fa',
+      }[base] ??
+      base;
+  return crispNlpModels.where((m) => m.language == code).firstOrNull;
+}
+
 const List<LocalModel> allModels = [
+  ...crispNlpModels,
   ...models,
   ...meaningModels,
   ...analysisModels,

@@ -1,5 +1,10 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Hide word classes': 'Masquer les classes de mots',
+  'Predict word classes with CrispNLP': 'Prédire les classes de mots avec CrispNLP',
+  'Download {0} ({1} MB) and predict word classes': 'Télécharger {0} ({1} Mo) et prédire les classes de mots',
+  'Remove {0}': 'Supprimer {0}',
+  'Experimental predictions for this passage. The edition stays unchanged.': 'Prédictions expérimentales sur ce passage. L’édition reste inchangée.',
   'Notes and readings ({0})': 'Notes et variantes ({0})',
   'Inspect words in {0}': 'Examiner les mots dans {0}',
   'Sources and licences': 'Sources et licences',

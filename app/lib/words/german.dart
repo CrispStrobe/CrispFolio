@@ -1,5 +1,10 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Hide word classes': 'Wortarten ausblenden',
+  'Predict word classes with CrispNLP': 'Wortarten mit CrispNLP bestimmen',
+  'Download {0} ({1} MB) and predict word classes': '{0} ({1} MB) laden und Wortarten bestimmen',
+  'Remove {0}': '{0} entfernen',
+  'Experimental predictions for this passage. The edition stays unchanged.': 'Experimentelle Einschätzungen zu dieser Stelle. Die Ausgabe bleibt unverändert.',
   'Notes and readings ({0})': 'Anmerkungen und Lesarten ({0})',
   'Inspect words in {0}': 'Wörter in {0} untersuchen',
   'Sources and licences': 'Quellen und Lizenzen',

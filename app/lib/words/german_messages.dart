@@ -2,6 +2,16 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  'CrispNLP v3 (Arabic)': 'CrispNLP v3 (Arabisch)',
+  'CrispNLP v3 (Hebrew)': 'CrispNLP v3 (Hebräisch)',
+  'CrispNLP v3 (Ancient Greek)': 'CrispNLP v3 (Altgriechisch)',
+  'CrispNLP v3 (Persian)': 'CrispNLP v3 (Persisch)',
+  'CrispNLP v3 (Latin)': 'CrispNLP v3 (Latein)',
+  'CrispNLP returned a different passage.': 'CrispNLP hat eine andere Stelle zurückgegeben.',
+  'Invalid token in the CrispNLP analysis.': 'Ungültiges Wort in der CrispNLP-Analyse.',
+  'Choose a non-empty passage of at most 64 KiB.': 'Eine nicht leere Stelle mit höchstens 64 KiB wählen.',
+  'CrispNLP could not analyse this passage.': 'CrispNLP konnte diese Stelle nicht analysieren.',
+  'Checksum mismatch for {0}': 'Prüfsumme für {0} stimmt nicht überein',
   'Commentaries and apparatus': 'Kommentare und kritischer Apparat',
   'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'marks-older-hebrew-rules aktualisieren, um die Lesarten der Mischna nach Kaufmann zu verwenden.',
   'Install marks-older-hebrew-rules for Kaufmann readings.':

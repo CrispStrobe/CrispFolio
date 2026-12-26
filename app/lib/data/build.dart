@@ -25,6 +25,7 @@ abstract interface class ModelStore {
     CancellationToken? cancel,
   });
   Future<void> remove(String id);
+  Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel);
   Future<Translator> open(String id);
   Future<Encoder> openEncoder(String id);
 

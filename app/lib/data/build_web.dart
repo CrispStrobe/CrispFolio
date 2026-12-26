@@ -150,7 +150,10 @@ class _BrowserModels implements ModelStore {
   /// page, and so do large models.
   @override
   bool canHold(LocalModel model) =>
-      (!model.convert || model.convertsInPassing) && model.native == null && model.kept < 200;
+      model is! CrispNlpModel &&
+      (!model.convert || model.convertsInPassing) &&
+      model.native == null &&
+      model.kept < 200;
 
   @override
   Future<Set<String>> installed() async {
@@ -295,6 +298,10 @@ class _BrowserModels implements ModelStore {
     cancel: cancel,
     terminateOnCancel: true,
   );
+
+  @override
+  Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) =>
+      throw UserError('CrispNLP requires the desktop app.');
 
   @override
   bool get linksFast => false;

@@ -159,6 +159,17 @@ class FakeModels implements ModelStore, Translator, Encoder {
   }
 
   @override
+  Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) async {
+    cancel.throwIfCancelled();
+    return {
+      'text': text,
+      'tokens': [
+        {'text': text, 'pos': 'NOUN', 'dep': 'root', 'head': 0, 'segments': <String>[]},
+      ],
+    };
+  }
+
+  @override
   bool get linksFast => false;
 
   Future<HtrPageResult> Function(Uint8List imageBytes, List<HtrLine>? lines)? onLocalOcr;

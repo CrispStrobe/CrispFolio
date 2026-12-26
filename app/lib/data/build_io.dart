@@ -74,6 +74,10 @@ class _FolderModels implements ModelStore {
   }
 
   @override
+  Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) =>
+      predictCrispNlp(model, _library.modelFile(model.id), text, cancel: cancel);
+
+  @override
   bool get linksFast => matchingLibrary != null;
 
   @override
