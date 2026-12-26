@@ -6,6 +6,8 @@ supplied by the witness from machine-inferred marks, and spelling-only text
 from a complete reading (including case endings). Do not train on held-out
 benchmarks.
 
+The [reader index](hq-reader-integration.md) includes all nine published CSV files.
+
 ## Acquisition status (2026-12-26)
 
 | Task | Source, rights and next check |

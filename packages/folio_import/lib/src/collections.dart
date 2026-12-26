@@ -157,7 +157,9 @@ class Collection {
     () => _info(
       work,
       source: work.sourceUrl ?? source,
-      notes: id == 'medieval-ocr' ? [...notes, ?work.description] : notes,
+      notes: (id == 'medieval-ocr' || id == 'arabic-vocalized')
+          ? [...notes, ?work.description]
+          : notes,
     ),
     (info, fetch) async {
       final result = await _build(info, work, fetch);
@@ -1427,6 +1429,19 @@ final List<Collection> collections = [
       'Public domain; includes Avadim, Derekh Eretz, Gerim, Kallah, Kutim, Mezuzah, Sefer Torah, Semachot, Soferim, Tefillin and Tzitzit.',
     ],
     build: _sefariaWork,
+  ),
+  Collection(
+    id: 'arabic-vocalized',
+    title: 'Vocalized Arabic texts',
+    about:
+        'Seven hadith collections and two parts of an audiobook transcription with supplied vowel marks',
+    licence: 'CC-BY-4.0',
+    credit: 'Hadith API and ClArTTS contributors',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+    notes: const [
+      'Marks come from the supplied sources. The underlying editions of the hadith vocalizations are undocumented.',
+    ],
+    build: _hqEdition,
   ),
   Collection(
     id: 'hq-arabic',

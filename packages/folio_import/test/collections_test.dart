@@ -34,6 +34,49 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
+    for (final (name, count) in [('hq-arabic', 123), ('hq-hebrew', 14), ('arabic-vocalized', 9)]) {
+      final collection = named(name);
+      final works = await worksOf(collection);
+      expect(works, hasLength(count));
+      for (final work in works) {
+        final [path, digest] = work.place.split('|');
+        expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+        final entry = collection.entry(work);
+        expect(entry.info().attribution, isNotEmpty);
+        expect(entry.info().licence.id, work.licence);
+        var requested = false;
+        await expectLater(
+          entry.build((uri, {range}) async {
+            requested = true;
+            expect(
+              uri.toString(),
+              'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+              'd6232609a56ded6c0cbaddf73841af6da04ab24b/$path',
+            );
+            return utf8.encode('different bytes');
+          }),
+          throwsFormatException,
+        );
+        expect(requested, isTrue, reason: work.id);
+      }
+    }
+  });
+
+  test('vocalized CSV keeps segment references, marks and quoted commas', () async {
+    final collection = named('arabic-vocalized');
+    final bytes = utf8.encode('"42","قَالَ, نَعَمْ"\n"43","الْعِلْمُ"\n');
+    final work = at(
+      'authors/a/works/w/clartts/ar-test.csv|${sha256.convert(bytes)}',
+      language: 'ar',
+    );
+    final result = await collection.entry(work).build((uri, {range}) async => bytes);
+    final pack = Pack.open(result.pack.build());
+    expect(refsOf(pack), ['42', '43']);
+    expect(pack.passageText(0), 'قَالَ, نَعَمْ');
+    expect(pack.passageText(1), 'الْعِلْمُ');
+  });
+
   test('historical OCR keeps each edition and resolves its own Archive record', () async {
     final collection = named('medieval-ocr');
     final works = await worksOf(collection);

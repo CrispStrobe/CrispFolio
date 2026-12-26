@@ -989,6 +989,15 @@ def sefaria_hebrew(collection):
                   w['title'], edition, w['file'], w['licence'], w['credit'])
 
 
+def arabic_vocalized():
+    for item in json.loads(read(HERE + '/tool/arabic_vocalized_index.json')):
+        source = item['source']
+        edition = 'Hadith API' if source == 'hadith-api' else 'ClArTTS / ' + item['variant']
+        yield row('arabic-vocalized.' + item['id'].replace('/', '.'), 'ar', item['bytes'],
+                  item['author'], item['title'], edition, item['path'] + '|' + item['sha256'],
+                  item['licence'], item['credit'], 'plain', '', '', source, item['notes'], item['source_url'])
+
+
 def sefaria_vocalized():
     data = json.loads(read(HERE + '/tool/sefaria_vocalized_works.json'))
     prefix = 'https://storage.googleapis.com/sefaria-export/json/'
@@ -1120,6 +1129,7 @@ def hq_editions(name):
 
 
 COLLECTIONS = {
+    'arabic-vocalized': arabic_vocalized,
     'hq-arabic': lambda: hq_editions('hq-arabic'),
     'hq-hebrew': lambda: hq_editions('hq-hebrew'),
     'aristotle': aristotle,

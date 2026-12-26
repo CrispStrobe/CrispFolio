@@ -1,5 +1,6 @@
 // Made by tool/generate_works.py. Do not change by hand.
 
+import 'arabic_vocalized.g.dart' deferred as arabic_vocalized;
 import 'aristotle.g.dart' deferred as aristotle;
 import 'ben_yehuda.g.dart' deferred as ben_yehuda;
 import 'ben_yehuda_pointed.g.dart' deferred as ben_yehuda_pointed;
@@ -55,6 +56,9 @@ import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
   switch (collection) {
+    case 'arabic-vocalized':
+      await arabic_vocalized.loadLibrary();
+      return arabic_vocalized.rows;
     case 'hq-arabic':
       await hq_arabic.loadLibrary();
       return hq_arabic.rows;

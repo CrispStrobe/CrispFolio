@@ -282,6 +282,17 @@ const frenchMessages = {
   'Pointed Hebrew from Sefaria': 'Textes hébreux vocalisés de Sefaria',
   'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Œuvres en hébreu vocalisé, dont Les Devoirs des cœurs dans la traduction de Juda ibn Tibbon, huit commentaires bibliques, deux midrashim, des poèmes liturgiques et la Sagesse de Salomon',
   'The text differs from the verified copy of {0}': 'Le texte diffère de la copie vérifiée de {0}',
+  'Missing or invalid edition revision': 'Révision de l’édition absente ou incorrecte',
+  'Invalid edition path or checksum': 'Chemin ou somme de contrôle de l’édition incorrects',
+  'Edition language does not match the file format':
+      'La langue de l’édition ne correspond pas au format du fichier',
+  'Edited Arabic e-texts': 'Textes arabes édités',
+  'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates': 'Philosophie, histoire, poésie et prose de Hindawi, avec le commentaire arabe de Galien sur Hippocrate',
+  'Medieval Hebrew and Aramaic e-texts': 'Textes médiévaux hébreux et araméens',
+  'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism':
+      'Commentaires sur le Guide des égarés, Sefer Yetsirah, droit juif et mystique',
+  'Vocalized Arabic texts': 'Textes arabes vocalisés',
+  'Seven hadith collections and two parts of an audiobook transcription with supplied vowel marks': 'Sept recueils de hadiths et deux parties d’une transcription de livre audio avec les voyelles des sources',
   'Aramaic Targums': 'Targoums araméens',
   'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings': 'Les traductions araméennes de la Bible hébraïque avec points-voyelles : Onkelos, Jonathan sur les Prophètes, fragments du Yeroushalmi et ceux des Écrits',
   'Hebrew commentaries on the Bible': 'Commentaires hébraïques de la Bible',

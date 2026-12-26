@@ -116,6 +116,14 @@ class Catalog:
         return os.path.getsize(path), sha256_file(path)
 
     def write(self) -> None:
+        # Other publishers append independently. Check before opening any output
+        # for writing so a partial staging directory cannot erase their entries.
+        previous = os.path.join(self.out, "manifest.jsonl")
+        if os.path.isfile(previous):
+            with open(previous, encoding="utf-8") as existing:
+                missing = {json.loads(line)["id"] for line in existing if line.strip()} - self.variants.keys()
+            if missing:
+                raise ValueError(f"Rebuild would drop {len(missing)} published variants including {min(missing)}")
         os.makedirs(os.path.join(self.out, "catalog"), exist_ok=True)
         for name, rows in (
             ("authors", self.authors),
@@ -827,4 +835,3 @@ project clearance record, not legal advice.
 
 if __name__ == "__main__":
     sys.exit(main())
-
