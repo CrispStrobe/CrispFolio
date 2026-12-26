@@ -50,7 +50,8 @@ class _Entities extends XmlDefaultEntityMapping {
 ///
 /// With [cited], the smallest numbered parts of the text are the passages, as in
 /// editions with CTS addresses: chapter 1.2 is `1.2`, however many paragraphs
-/// it has.
+/// it has, unless it is a whole book of more than 5,000 words. Then each of its
+/// paragraphs is one: `1.2.p1`.
 ///
 /// With [paragraphs], each paragraph is a passage, counted in its numbered
 /// part: `1.2.3`. Marks of a unit in [starts] that have a number divide the text
@@ -610,7 +611,7 @@ class _TeiWalker {
     if (numbered) {
       _path.add(n?.replaceAll(RegExp(r'\s+'), '_') ?? '${_next('div')}');
     }
-    final part = cited && !paragraphs && named && _part == null && !_hasParts(e);
+    final part = cited && !paragraphs && named && _part == null && !_hasParts(e) && !_isTooLong(e);
     final divided = _divided;
     if (paragraphs) {
       _part = null;
@@ -630,6 +631,25 @@ class _TeiWalker {
         (d.localName.startsWith('div') || _units.contains(d.localName)) &&
         d.getAttribute('n') != null,
   );
+
+  /// Whether [e] is too much for one passage and is divided into paragraphs. Some editions
+  /// number nothing below a book of 200,000 words, such as all fragments of a poet.
+  static bool _isTooLong(XmlElement e) {
+    var words = 0, units = 0;
+    void read(XmlNode node) {
+      if (node is XmlText || node is XmlCDATA) {
+        words += _word.allMatches(node.value!).length;
+      } else if (node is XmlElement && node.localName != 'note') {
+        if (node.localName != 'head' && _units.contains(node.localName)) units++;
+        node.children.forEach(read);
+      }
+    }
+
+    read(e);
+    return units > 1 && words > 5000;
+  }
+
+  static final _word = RegExp(r'\S+');
 
   int _next(String kind) =>
       _counts.update('${_path.join('.')}/$kind', (v) => v + 1, ifAbsent: () => 1);
