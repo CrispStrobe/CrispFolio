@@ -1,5 +1,6 @@
 // Made by tool/generate_works.py. Do not change by hand.
 
+import 'arabic_vocalized.g.dart' deferred as arabic_vocalized;
 import 'aristotle.g.dart' deferred as aristotle;
 import 'ben_yehuda.g.dart' deferred as ben_yehuda;
 import 'ben_yehuda_pointed.g.dart' deferred as ben_yehuda_pointed;
@@ -16,6 +17,8 @@ import 'first1k.g.dart' deferred as first1k;
 import 'glaux.g.dart' deferred as glaux;
 import 'greek_nt_editions.g.dart' deferred as greek_nt_editions;
 import 'hadith.g.dart' deferred as hadith;
+import 'hq_arabic.g.dart' deferred as hq_arabic;
+import 'hq_hebrew.g.dart' deferred as hq_hebrew;
 import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
@@ -132,6 +135,15 @@ Future<String> rowsOf(String collection) async {
     case 'sefaria-classics':
       await sefaria_classics.loadLibrary();
       return sefaria_classics.rows;
+    case 'hq-arabic':
+      await hq_arabic.loadLibrary();
+      return hq_arabic.rows;
+    case 'hq-hebrew':
+      await hq_hebrew.loadLibrary();
+      return hq_hebrew.rows;
+    case 'arabic-vocalized':
+      await arabic_vocalized.loadLibrary();
+      return arabic_vocalized.rows;
     case 'sefaria-vocalized':
       await sefaria_vocalized.loadLibrary();
       return sefaria_vocalized.rows;

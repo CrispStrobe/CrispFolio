@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
+import 'hadith.dart';
 import 'loader.dart';
 import 'report.dart';
 import 'sefaria.dart';
@@ -23,7 +24,7 @@ Future<ImportResult> importHqEtext(
   }
   final [path, digest] = fields;
   if (!RegExp(
-        r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.(txt|json)$',
+        r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.(txt|json|csv)$',
       ).hasMatch(path) ||
       !RegExp(r'^[a-f0-9]{64}$').hasMatch(digest)) {
     throw const FormatException('Invalid HQ edition path or digest');
@@ -42,9 +43,7 @@ Future<ImportResult> importHqEtext(
   );
   final bytes = await fetch.bytes(uri);
   if (sha256.convert(bytes).toString() != digest) {
-    throw FormatException(
-      'HQ edition differs from the verified copy of ${info.title}',
-    );
+    throw FormatException('HQ edition differs from the verified copy of ${info.title}');
   }
   final source = utf8.decode(bytes);
   if (path.endsWith('.json')) {
@@ -56,5 +55,6 @@ Future<ImportResult> importHqEtext(
   if (info.language != 'ar') {
     throw const FormatException('Unexpected plain edition language');
   }
+  if (path.endsWith('.csv')) return importHadith(source, info);
   return importPlain(source, info);
 }

@@ -1,4 +1,4 @@
-// Made by tool/hq_etext_index.py. Do not change by hand.
+// Made by tool/generate_works.py. Do not change by hand.
 
 const rows = r'''
 hq-arabic.13068491	ar	1024	أحمد فارس الشدياق	كشف المُخبَّا عن فنون أوربا	Hindawi / Arabic E-Book Corpus v1	authors/hindawi-author-454239f77eb1/works/hindawi-13068491/hindawi-hallberg-13068491/ar-etext.txt|7e0ce912017f6127be63d8ddd11282c10ce7970f16ff32a0478595dc43c8a1cc	CC-BY-4.0	Hindawi Foundation; Andreas Hallberg, The Arabic E-Book Corpus v1 (2024), https://doi.org/10.5878/7rbh-gy93, CC BY 4.0.	plain			travel.literature	Edited e-text; partial or unverified vowel marks. Original source preserved.	https://www.hindawi.org/books/13068491/

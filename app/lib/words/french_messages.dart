@@ -277,6 +277,14 @@ const frenchMessages = {
   'Pointed Hebrew from Sefaria': 'Textes hébreux vocalisés de Sefaria',
   'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Œuvres en hébreu vocalisé, dont Les Devoirs des cœurs dans la traduction de Juda ibn Tibbon, huit commentaires bibliques, deux midrashim, des poèmes liturgiques et la Sagesse de Salomon',
   'The text differs from the verified copy of {0}': 'Le texte diffère de la copie vérifiée de {0}',
+  'Edited Arabic texts': 'Textes arabes édités',
+  'Arabic books from Hindawi and a scholarly edition of Galen':
+      'Livres arabes de Hindawi et édition scientifique de Galien',
+  'Medieval Hebrew and Aramaic texts': 'Textes médiévaux hébreux et araméens',
+  'Hebrew and Aramaic editions from Sefaria, including the Zohar':
+      'Éditions hébraïques et araméennes de Sefaria, dont le Zohar',
+  'Vocalized Arabic texts': 'Textes arabes vocalisés',
+  'Seven hadith collections and two parts of an audiobook transcription with supplied vowel marks': 'Sept recueils de hadiths et deux parties d’une transcription de livre audio avec les voyelles des sources',
   'Aramaic Targums': 'Targoums araméens',
   'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings': 'Les traductions araméennes de la Bible hébraïque avec points-voyelles : Onkelos, Jonathan sur les Prophètes, fragments du Yeroushalmi et ceux des Écrits',
   'Hebrew commentaries on the Bible': 'Commentaires hébraïques de la Bible',

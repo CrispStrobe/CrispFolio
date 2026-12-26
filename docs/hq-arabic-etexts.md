@@ -45,4 +45,5 @@ The importer verifies archive/file pins, individual colophon notices, TEI-specif
 - HQ-AR-04: acquire permissively licensed, manually checked Judeo-Arabic and medieval Hebrew works (Ibn Tibbon, rabbinic philosophy, correspondence). Separate textual editions from manuscript images and OCR.
 - HQ-AR-05: expand to additional classical Arabic e-book editions beyond this historic subset after verifying author, work, dates and edition rights; use independent publisher/edition splits for CrispDiacritics evaluation.
 - HQ-AR-06: isolate historical main text from modern introductions during downstream modeling; document the resulting reading-text transformation and edition-specific attribution. Preserve original source bytes in the catalog.
-- HQ-AR-07: verify Hugging Face publication and pin the app to a revision containing all approved concurrent corpus additions; use existing lightweight CI.
+
+[Reader integration and verified revision](hq-reader-integration.md)

@@ -13,6 +13,7 @@ import 'fragments.dart';
 import 'greek_edition.dart';
 import 'gutenberg.dart';
 import 'hadith.dart';
+import 'hq_etext.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
 import 'migne.dart';
@@ -154,7 +155,9 @@ class Collection {
     () => _info(
       work,
       source: work.sourceUrl ?? source,
-      notes: id == 'medieval-ocr' ? [...notes, ?work.description] : notes,
+      notes: (id == 'medieval-ocr' || id == 'arabic-vocalized')
+          ? [...notes, ?work.description]
+          : notes,
     ),
     (info, fetch) async {
       final result = await _build(info, work, fetch);
@@ -359,6 +362,12 @@ Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async
 
 Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async =>
     importSefaria(await fetch(_catalog(work.place)), info);
+
+// The December snapshot includes all three independently published collections.
+const _editedCommit = 'e5fb8b807f6e71cbb75c7d49a0fa269c519cb131';
+
+Future<ImportResult> _editedText(PackInfo info, Work work, Loader fetch) =>
+    importHqEtext(info, work.place, fetch, _editedCommit);
 
 // Pin these editions separately from the older catalogue.
 const _sefariaVocalizedCommit = '2e6d641fd030eb4ae9c2b1310571420bce3fb36f';
@@ -1280,6 +1289,39 @@ final List<Collection> collections = [
       'The Guide for the Perplexed is Samuel ibn Tibbon’s Hebrew translation; Eight Chapters is the Wikisource transcription.',
     ],
     build: _sefariaWork,
+  ),
+  Collection(
+    id: 'hq-arabic',
+    title: 'Edited Arabic texts',
+    about: 'Arabic books from Hindawi and a scholarly edition of Galen',
+    licence: 'CC-BY-4.0',
+    credit: 'Hindawi, Arabic E-Book Corpus and Graeco-Arabic Studies contributors',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+    notes: const ['Vowel marks may be partial. See each edition for its source and credits.'],
+    build: _editedText,
+  ),
+  Collection(
+    id: 'hq-hebrew',
+    title: 'Medieval Hebrew and Aramaic texts',
+    about: 'Hebrew and Aramaic editions from Sefaria, including the Zohar',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria and the edition contributors',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+    notes: const ['The Zohar is predominantly Aramaic, with Hebrew sections.'],
+    build: _editedText,
+  ),
+  Collection(
+    id: 'arabic-vocalized',
+    title: 'Vocalized Arabic texts',
+    about:
+        'Seven hadith collections and two parts of an audiobook transcription with supplied vowel marks',
+    licence: 'CC-BY-4.0',
+    credit: 'Hadith API and ClArTTS contributors',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+    notes: const [
+      'Marks come from the supplied sources. The underlying editions of the hadith vocalizations are undocumented.',
+    ],
+    build: _editedText,
   ),
   Collection(
     id: 'sefaria-vocalized',

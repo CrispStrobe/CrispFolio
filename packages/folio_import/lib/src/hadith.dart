@@ -4,7 +4,7 @@ import 'csv_row.dart';
 import 'report.dart';
 import 'tokenise.dart';
 
-/// Imports an Open-Hadith-Data unvocalized CSV: rows of hadith number and text.
+/// Imports two-column Arabic CSV files with a passage reference and text per line.
 ImportResult importHadith(String source, PackInfo info) {
   final result = ImportResult(PackBuilder(info));
   var n = 0;

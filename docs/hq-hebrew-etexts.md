@@ -19,4 +19,4 @@ python tool/mirror_hq_hebrew.py --output /tmp/hq-hebrew
 python tool/mirror_hq_hebrew.py --output /tmp/hq-hebrew --publish
 ```
 
-This lane is deliberately staged without an additional automatic CI run while the HQ-AR and historical corpus jobs are queued/running. Promote only after a successful rights/byte-verified upload, then ensure the app pin and catalogue generator retain both collections. The next targeted search should include additional Ibn Tibbon translations and Steinschneider's nineteenth-century editions, with version-level permissive terms. 
+The [reader integration](hq-reader-integration.md) pins a snapshot containing both the Hebrew and Arabic editions.

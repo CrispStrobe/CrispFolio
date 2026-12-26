@@ -279,6 +279,14 @@ const germanMessages = {
   'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Vokalisierte hebräische Werke, darunter die Pflichten der Herzen in der Übersetzung von Juda ibn Tibbon, acht Bibelkommentare, zwei Midraschim, liturgische Dichtung und die Weisheit Salomos',
   'The text differs from the verified copy of {0}':
       'Der Text weicht von der geprüften Fassung von {0} ab',
+  'Edited Arabic texts': 'Arabische Texteditionen',
+  'Arabic books from Hindawi and a scholarly edition of Galen':
+      'Arabische Bücher von Hindawi und eine wissenschaftliche Galen-Ausgabe',
+  'Medieval Hebrew and Aramaic texts': 'Mittelalterliche hebräische und aramäische Texte',
+  'Hebrew and Aramaic editions from Sefaria, including the Zohar':
+      'Hebräische und aramäische Ausgaben von Sefaria, darunter der Sohar',
+  'Vocalized Arabic texts': 'Vokalisierte arabische Texte',
+  'Seven hadith collections and two parts of an audiobook transcription with supplied vowel marks': 'Sieben Hadith-Sammlungen und zwei Teile einer Hörbuchtranskription mit Vokalzeichen der Quellen',
   'Aramaic Targums': 'Aramäische Targumim',
   'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings': 'Die aramäischen Übersetzungen der hebräischen Bibel mit Vokalzeichen: Onkelos, Jonathan zu den Propheten, Fragmente des Jeruschalmi und die zu den Schriften',
   'Hebrew commentaries on the Bible': 'Hebräische Bibelkommentare',

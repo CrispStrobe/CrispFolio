@@ -1,10 +1,27 @@
-# HQ reader integration
+# Edited and source-vocalized texts in the reader
 
-This branch supplies the reader building blocks, with no change to the shared collection registry or HF pin while the Hebrew publication is pending. Integrate along with the two verified source registries after the Hebrew publish job succeeds.
+The app and CLI read three collections from [the December snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/e5fb8b807f6e71cbb75c7d49a0fa269c519cb131).
+They load each index on demand. The importer checks the SHA-256 of the downloaded bytes before decoding UTF-8. A failed check stops the import.
 
-- `tool/hq_etext_index.py` generates 123 Arabic reading variants and 14 Hebrew/Aramaic editions with exact path and SHA-256, license, attribution, edition, author, group and source location. Galen's original TEI remains in HF; show its reading text only once. The existing `generate_works.py` can call the helper via `runpy.run_path(HERE + '/tool/hq_etext_index.py')['rows']` (works with `python -I`); register keys `hq-arabic` and `hq-hebrew` with that function. Regenerate only these two index files and the shared `works.dart` via the existing selected-collection generator, preserving any current main additions.
-- The generated rows use the normal 15-column tab-separated `Work` index. The app import should register two collections in `collections.dart`, with ID `hq-arabic` (Edited Arabic e-texts; CC-BY-4.0), and `hq-hebrew` (Medieval Hebrew and Aramaic e-texts; LicenseRef-Public-Domain); use the per-row edition/credit. Both are browser-accessible. Include notes that partial vowel marks are not gold labels, and Zohar is primarily Aramaic.
-- Import `hq_etext.dart`; call `importHqEtext(info, work.place, fetch, verifiedRevision)` from each collection builder, with the exact successful combined HF revision (not `main`). This verifies the raw byte digest and uses strict UTF-8, direct paragraph import for Arabic, and the Sefaria structured importer for Hebrew/Aramaic; no OCR reflow. Reject missing or malformed pins.
-- The Arabic job has completed and verified the dataset at `ab2c03216f96615acc16150e593a8d116752d06b`. Wait for the Hebrew job and use a revision containing both as well as previous verified data. Do not register a collection with an unavailable pin.
+| Collection | Entries | Reading text |
+| --- | ---: | --- |
+| hq-arabic | 123 | 122 Hindawi books and one reading edition of Galen, with paragraph breaks preserved |
+| hq-hebrew | 14 | 12 Hebrew and two predominantly Aramaic editions with Sefaria section references |
+| arabic-vocalized | 9 | Seven hadith collections and the separate ClArTTS training and test files with original segment references |
 
-Local tests: both index tests pass; the two Dart loader tests pass for exact pinned URLs, corruption rejection, preserved Arabic vowels and paragraphs, and named Aramaic sections with niqqud. Run the existing collection lookup/rights tests after registration on current main.
+The two ClArTTS files represent one work. Galen’s source TEI remains in the dataset alongside the reading edition.
+A reader should check the attribution for each edition. Marks vary in completeness, and the precise edition behind the hadith vocalizations is undocumented.
+Keep audiobook test segments separate from training and check for overlap across editions.
+
+## Rebuild the three indexes
+
+From the repository root, run the following commands.
+
+```sh
+python3 -I tool/generate_works.py . hq-arabic hq-hebrew arabic-vocalized
+python3 -m unittest discover -s tool -p 'test_hq*.py'
+python3 -m unittest discover -s tool -p 'test_arabic_vocalized.py'
+(cd packages/folio_import && dart test test/hq_etext_test.dart test/collections_test.dart)
+```
+
+Before advancing the revision, compare every path, licence and digest in the three indexes against the candidate manifest. Keep the snapshot pinned in the loader and its regression test. Recheck the real downloads and references for each format.

@@ -36,38 +36,24 @@ void main() {
     expect(pack.passageCount, 2);
     expect(pack.passageText(0), 'قَالَ الْحَكِيمُ');
     await expectLater(
-      importHqEtext(
-        info,
-        place,
-        Loader((_, {range}) async => utf8.encode('نص')),
-        revision,
-      ),
+      importHqEtext(info, place, Loader((_, {range}) async => utf8.encode('نص')), revision),
       throwsA(isA<FormatException>()),
     );
   });
-  test(
-    'Aramaic Sefaria sections preserve niqqud and named references',
-    () async {
-      final bytes = utf8.encode('{"text":{"Preface":["מִלָּה"]}}');
-      final place =
-          'authors/a/works/w/s/arc-json.json|${sha256.convert(bytes)}';
-      final info = PackInfo(
-        id: 'test-hq-arc',
-        title: 'Test',
-        language: 'arc',
-        licence: Licence.parse('LicenseRef-Public-Domain'),
-        attribution: 'Test',
-        source: 'https://example.org',
-      );
-      final result = await importHqEtext(
-        info,
-        place,
-        Loader((_, {range}) async => bytes),
-        revision,
-      );
-      final pack = Pack.open(result.pack.build());
-      expect(pack.refs[0], 'Preface.1');
-      expect(pack.passageText(0), 'מִלָּה');
-    },
-  );
+  test('Aramaic Sefaria sections preserve niqqud and named references', () async {
+    final bytes = utf8.encode('{"text":{"Preface":["מִלָּה"]}}');
+    final place = 'authors/a/works/w/s/arc-json.json|${sha256.convert(bytes)}';
+    final info = PackInfo(
+      id: 'test-hq-arc',
+      title: 'Test',
+      language: 'arc',
+      licence: Licence.parse('LicenseRef-Public-Domain'),
+      attribution: 'Test',
+      source: 'https://example.org',
+    );
+    final result = await importHqEtext(info, place, Loader((_, {range}) async => bytes), revision);
+    final pack = Pack.open(result.pack.build());
+    expect(pack.refs[0], 'Preface.1');
+    expect(pack.passageText(0), 'מִלָּה');
+  });
 }

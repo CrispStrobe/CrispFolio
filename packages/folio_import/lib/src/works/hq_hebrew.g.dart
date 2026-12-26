@@ -1,4 +1,4 @@
-// Made by tool/hq_etext_index.py. Do not change by hand.
+// Made by tool/generate_works.py. Do not change by hand.
 
 const rows = r'''
 hq-hebrew.sefer-hamitzvot	he	652	Moses Maimonides	Sefer HaMitzvot	Sefer HaMitzvot, Warsaw 1883	authors/moses-maimonides/works/sefer-hamitzvot/sefaria-hq-873f90e267/he-json.json|c9526fa082f91b192099afe19f90c1dd43ca9934e6cd854ad57b62fa9f047e6b	LicenseRef-Public-Domain	Moses Maimonides, Sefer HaMitzvot, Sefer HaMitzvot, Warsaw 1883; Sefaria and edition contributors, public domain.	plain			Halakhah	ספר המצוות; version-verified digital edition.	https://storage.googleapis.com/sefaria-export/json/Halakhah/Sifrei%20Mitzvot/Sefer%20HaMitzvot/Sefer%20HaMitzvot/Hebrew/Sefer%20HaMitzvot%2C%20Warsaw%201883.json

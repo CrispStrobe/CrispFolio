@@ -15,6 +15,7 @@ import html
 import json
 import os
 import re
+import runpy
 import sys
 import zipfile
 from concurrent.futures import ProcessPoolExecutor
@@ -900,6 +901,19 @@ def sefaria_hebrew(collection):
                   w['title'], edition, w['file'], w['licence'], w['credit'])
 
 
+def arabic_vocalized():
+    for item in json.loads(read(HERE + '/tool/arabic_vocalized_index.json')):
+        source = item['source']
+        edition = 'Hadith API' if source == 'hadith-api' else 'ClArTTS / ' + item['variant']
+        yield row('arabic-vocalized.' + item['id'].replace('/', '.'), 'ar', item['bytes'],
+                  item['author'], item['title'], edition, item['path'] + '|' + item['sha256'],
+                  item['licence'], item['credit'], 'plain', '', '', source, item['notes'], item['source_url'])
+
+
+def hq_rows(name):
+    return runpy.run_path(HERE + '/tool/hq_etext_index.py')['rows'](name)
+
+
 def sefaria_vocalized():
     data = json.loads(read(HERE + '/tool/sefaria_vocalized_works.json'))
     prefix = 'https://storage.googleapis.com/sefaria-export/json/'
@@ -1054,6 +1068,9 @@ COLLECTIONS = {
     'greek-nt-editions': greek_nt_editions,
     'tosefta': lambda: sefaria_hebrew('tosefta'),
     'sefaria-classics': lambda: sefaria_hebrew('sefaria-classics'),
+    'hq-arabic': lambda: hq_rows('hq-arabic'),
+    'hq-hebrew': lambda: hq_rows('hq-hebrew'),
+    'arabic-vocalized': arabic_vocalized,
     'sefaria-vocalized': sefaria_vocalized,
     'midrash': lambda: sefaria_hebrew('midrash'),
     'minor-tractates': lambda: sefaria_hebrew('minor-tractates'),
