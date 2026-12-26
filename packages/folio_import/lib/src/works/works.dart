@@ -30,6 +30,7 @@ import 'midrash.g.dart' deferred as midrash;
 import 'migne_carolingian.g.dart' deferred as migne_carolingian;
 import 'migne_fathers.g.dart' deferred as migne_fathers;
 import 'migne_latin.g.dart' deferred as migne_latin;
+import 'migne_popes.g.dart' deferred as migne_popes;
 import 'minor_tractates.g.dart' deferred as minor_tractates;
 import 'mishneh_torah.g.dart' deferred as mishneh_torah;
 import 'openmgh.g.dart' deferred as openmgh;
@@ -114,6 +115,9 @@ Future<String> rowsOf(String collection) async {
     case 'migne-carolingian':
       await migne_carolingian.loadLibrary();
       return migne_carolingian.rows;
+    case 'migne-popes':
+      await migne_popes.loadLibrary();
+      return migne_popes.rows;
     case 'patrologia-latina-migne':
       await patrologia_latina_migne.loadLibrary();
       return patrologia_latina_migne.rows;
