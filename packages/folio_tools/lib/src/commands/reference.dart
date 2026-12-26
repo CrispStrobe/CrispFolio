@@ -94,7 +94,8 @@ Future<Json> _define(Library library, Json a) async {
 Iterable<int> _definitionPassages(Pack pack, String word) sync* {
   final strong = RegExp(r'^([GH])0*(\d{1,4})([a-z]?)$', caseSensitive: false).firstMatch(word);
   if (strong != null) {
-    final number = '${strong[1]!.toUpperCase()}${strong[2]!.padLeft(4, '0')}${strong[3]!.toLowerCase()}';
+    final number =
+        '${strong[1]!.toUpperCase()}${strong[2]!.padLeft(4, '0')}${strong[3]!.toLowerCase()}';
     // G2424 also finds its divisions G2424G, G2424H and so on.
     final layer = pack.layer('strong');
     for (var p = 0; p < pack.passageCount; p++) {

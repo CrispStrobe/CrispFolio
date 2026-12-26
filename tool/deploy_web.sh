@@ -28,9 +28,12 @@ if git fetch -q origin gh-pages; then
     git archive FETCH_HEAD readings | tar -x -C "$site"
   fi
 fi
-if [ -d build/arabic/publish ]; then
+if [ -f build/arabic/publish/manifest.json ]; then
   mkdir -p "$site/readings/v1"
-  cp build/arabic/publish/*.folio.gz "$site/readings/v1/"
+  for id in munqidh arabic-chainbank arabic-wordnet arabic-verb-tables lane-ar lisan-ar; do
+    cp "build/arabic/publish/$id.folio.gz" "$site/readings/v1/"
+  done
+  cp build/arabic/publish/manifest.json "$site/readings/v1/"
 fi
 touch "$site/.nojekyll"   # serve the files as they are
 [ "${1:-}" = --build ] && exit

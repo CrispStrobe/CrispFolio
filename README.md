@@ -308,6 +308,13 @@ phrase links for 1.h through 1.3. Readers who already have the Arabic text
 can use **Download CAMeL Morph readings** in the word pane. Their saved
 translations take precedence. To prepare that specific edition, run
 `dart run packages/folio_tools/tool/munqidh_readings.dart munqidh-with-candidates.folio build/arabic/munqidh.folio`.
+
+For the noncommercial Pages deployment, put the five lexicon packs named by
+catalogue ID alongside that file in `build/arabic`. Run `python3 tool/stage_arabic.py`
+before `tool/deploy_web.sh`. The stage step checks the six IDs, credits and
+licenses, then records SHA-256 digests of the compressed files in
+`readings/v1/manifest.json` on the site. Subsequent deployments preserve those
+files. The app downloads each edition separately on request.
 The tool checks the original catalogue revision and alignment coverage.
 
 ## Comparing parallel passages
