@@ -1,4 +1,4 @@
-"""Publish the two reviewed Sentences codices in bounded, independently verified batches."""
+"""Publish the reviewed Sentences codices in bounded, independently verified batches."""
 import argparse
 import hashlib
 import json
@@ -9,7 +9,7 @@ from urllib.error import URLError
 import medieval_acquire as iiif
 import mirror_medieval_texts as mirror
 
-REVIEWED = ("bsb00140532", "bsb00106067")
+REVIEWED = ("bsb00140532", "bsb00106067", "bsb00083909")
 PINS = Path(__file__).with_name("medieval_scan_pins.json")
 
 

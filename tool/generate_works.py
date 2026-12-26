@@ -79,11 +79,11 @@ with open(HERE + '/tool/corrected_works.json', encoding='utf-8') as corrected:
 
 
 def row(id, language, size, author, title, edition='', place='', licence='', credit='', refs='',
-        book='', numbering='', group='', description=''):
+        book='', numbering='', group='', description='', source_url=''):
     if made := CORRECTED.get(id.lower()):
         size, place = made['bytes'], 'pack:' + made['scan']
     cells = [id.lower(), language, max(1, round(size / 1000)), author, title, edition, place,
-             licence, credit, refs, book, numbering, group, description]
+             licence, credit, refs, book, numbering, group, description, source_url]
     while cells[-1] == '' and len(cells) > 10:
         cells.pop()
     return [re.sub(r'[\s\x00-\x1f\x7f-\x9f]+', ' ', str(c)).strip() for c in cells]
@@ -788,6 +788,37 @@ def vetera_novis(collection):
 
 def vetera_novis_safe():
     yield from vetera_novis('vetera-novis')
+    for w in json.loads(read(HERE + '/tool/medieval_latin.json')):
+        yield row('vetera-novis.' + w['slug'] + '.la', 'la', w['bytes'], w['author'],
+                  w['title'], 'PG 3 (1857) · Latin TEI', w['file'], w['licence'], w['credit'])
+
+
+def medieval_ocr():
+    for batch in ('text_sources', 'dionysius', 'scholastic'):
+        for w in json.loads(read(HERE + '/tool/medieval_' + batch + '.json'))['texts']:
+            if w['rights_uri'].replace('http:', 'https:').rstrip('/') != 'https://creativecommons.org/publicdomain/mark/1.0':
+                raise ValueError('Uncleared OCR record ' + w['identifier'])
+            raw = row('medieval-ocr.' + w['source'], w['language'], w['bytes'], w['author_name'],
+                      w['work_title'], str(w['year']) + ' · ' + w['identifier'] + ' · OCR',
+                      w['path'], 'LicenseRef-Public-Domain', w['credit'] + ' · ' + w['source_url'],
+                      description=w['notes'], source_url=w['source_url'])
+
+            yield raw
+            if w['identifier'] == 'bub_gb_r8nJpc49KY8C':
+                reviewed = raw.copy()
+                reviewed[0] += '-headings'
+                reviewed[5] += ' · distinction outline and ten heading corrections'
+                reviewed[13] = ('46 openings checked against the scan. Distinctions XX and XL '
+                                'resume after gaps. Only ten heading blocks corrected. Body remains OCR.')
+                yield reviewed
+            if w['identifier'] == 'bub_gb_Cgsyeo2oVmAC':
+                reviewed = raw.copy()
+                reviewed[0] += '-headings'
+                reviewed[5] += ' · outline and seven heading corrections'
+                reviewed[13] = ('Only seven heading blocks corrected against the scan. Body remains OCR. '
+                                'Repeated leaves retained. '
+                                'Printed collection attribution only. Individual texts may have other authors.')
+                yield reviewed
 
 
 def vetera_novis_sa():
@@ -848,6 +879,24 @@ def sefaria_hebrew(collection):
         edition = ' · '.join(x for x in (w.get('source_title'), w.get('edition_title')) if x)
         yield row(collection + '.' + w['work_id'], w['language'], w['bytes'], w['author'],
                   w['title'], edition, w['file'], w['licence'], w['credit'])
+
+
+def sefaria_vocalized():
+    data = json.loads(read(HERE + '/tool/sefaria_vocalized_works.json'))
+    prefix = 'https://storage.googleapis.com/sefaria-export/json/'
+    for w in data['works']:
+        if (w['collection'] != 'sefaria-vocalized' or w['language'] != 'he'
+                or w['licence'] not in ('LicenseRef-Public-Domain', 'CC0-1.0')
+                or not w['rights']['pass'] or not w['source_url'].startswith(prefix)
+                or not re.fullmatch('[0-9a-f]{64}', w['sha256'])):
+            raise ValueError(f"Unexpected Sefaria edition: {w['title']}")
+        # Carry both paths and their common digest in the ticket, even in an offline build.
+        place = '|'.join((w['file'], w['sha256'], w['source_url'][len(prefix):]))
+        edition = [w['original_title'], w['edition_title']]
+        if w['work_id'] == 'duties-of-the-heart':
+            edition.append('Hebrew translation by Judah ibn Tibbon')
+        yield row('sefaria-vocalized.' + w['work_id'], 'he', w['bytes'], w['author'],
+                  w['title'], ' · '.join(edition), place, w['licence'], w['credit'])
 
 
 def hadith():
@@ -960,6 +1009,7 @@ COLLECTIONS = {
     'patrologia-latina-migne': patrologia_latina_migne,
     'patrologia-graeca-migne': patrologia_graeca_migne,
     'patrologia-graeca-works': patrologia_graeca_works,
+    'medieval-ocr': medieval_ocr,
     'vetera-novis': vetera_novis_safe,
     'vetera-novis-sa': vetera_novis_sa,
     'idealism-edition': idealism_edition,
@@ -968,6 +1018,7 @@ COLLECTIONS = {
     'greek-nt-editions': greek_nt_editions,
     'tosefta': lambda: sefaria_hebrew('tosefta'),
     'sefaria-classics': lambda: sefaria_hebrew('sefaria-classics'),
+    'sefaria-vocalized': sefaria_vocalized,
     'midrash': lambda: sefaria_hebrew('midrash'),
     'minor-tractates': lambda: sefaria_hebrew('minor-tractates'),
     'hadith': hadith,

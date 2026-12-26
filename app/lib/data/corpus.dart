@@ -83,6 +83,8 @@ String shownAuthor(String author) => switch (author) {
   '' => tr('Without an author'),
   bibleAuthor => tr('Bible'),
   quranAuthor => tr("Qur'an"),
+  'Anonymous' => tr('Anonymous'),
+  'Various authors' => tr('Various authors'),
   _ => author,
 };
 

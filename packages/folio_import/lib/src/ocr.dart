@@ -1,5 +1,6 @@
 import 'package:folio_core/folio_core.dart';
 
+import 'albert.dart';
 import 'report.dart';
 import 'tokenise.dart';
 import 'tustep.dart' show importPlain;
@@ -38,7 +39,7 @@ final _stamp = RegExp(
 /// Imports an OCR transcription of an old book. Blank-line paragraphs become
 /// passages, as with [importPlain], after removing the boilerplate that
 /// digitisation projects put before and after the text, and joining the words
-/// that lines break off. The printed OCR text itself is not corrected.
+/// that lines break off. The optional reviewed variant records every change.
 ImportResult importOcr(String source, PackInfo info) {
   final blocks = <String>[];
   final start = RegExp(
@@ -63,6 +64,9 @@ ImportResult importOcr(String source, PackInfo info) {
     final text = block.replaceAll(RegExp(r'\s+'), ' ').trim();
     if (text.isEmpty || _ocrNoise.any((re) => re.hasMatch(text))) continue;
     blocks.add(text);
+  }
+  if (info.id == dionysiusOutlineId || info.id == sentencesOutlineId) {
+    return albertVolume(blocks, info);
   }
   return importPlain(blocks.join('\n\n'), info);
 }

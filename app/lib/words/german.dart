@@ -1,5 +1,7 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Anonymous': 'Anonym',
+  'Various authors': 'Verschiedene Verfasser',
   // Languages
   'German': 'Deutsch',
   'English': 'Englisch',
@@ -954,6 +956,7 @@ const german = {
   'Image rights unverified': 'Bildrechte ungeklärt',
   'Open source record': 'Quelleneintrag öffnen',
   'Rights evidence': 'Rechtenachweis',
+  'Darken faint ink': 'Blasse Schrift abdunkeln',
   'Open facsimile': 'Faksimile öffnen',
   'Discovery only. Image download and redistribution are not cleared.':
       'Nur Nachweis. Bilddownload und Weiterverbreitung sind nicht freigegeben.',

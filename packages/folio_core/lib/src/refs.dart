@@ -102,16 +102,24 @@ final _plainCodes = () {
   return out;
 }();
 
+/// The names that [bookName] gives. Whatever is shown can be typed, too.
+final _shownCodes = {
+  for (final names in [_names, _germanNames, _frenchNames])
+    for (final e in names.entries) _withoutMarks(_nameKey(e.value)): e.key,
+};
+
+String _nameKey(String name) => compose(name.replaceAll(RegExp(r'[\s.]'), '').toLowerCase());
+
 String _withoutMarks(String s) => String.fromCharCodes(decompose(s).where((r) => !isMark(r)));
 
 /// The USFM code of a biblical book under any known name, or null.
 String? bookCode(String name) {
-  final key = compose(name.replaceAll(RegExp(r'[\s.]'), '').toLowerCase());
-  return _codes[key] ?? _plainCodes[_withoutMarks(key)];
+  final key = _nameKey(name), plain = _withoutMarks(key);
+  return _codes[key] ?? _plainCodes[plain] ?? _shownCodes[plain];
 }
 
 final _biblical = RegExp(
-  r'^\s*((?:[1-5]\s*\.?\s*)?\p{L}[\p{L}\p{M}\d]*(?:\s+\p{L}[\p{L}\p{M}]*){0,2}|[1-4][A-Z]{2})\.?\s*(?:(\d+)(?:\s*[,.:]\s*(\d+\p{Ll}?))?)?\s*$',
+  r'^\s*((?:[1-5]\s*\.?\s*)?\p{L}[\p{L}\p{M}\d]*(?:\s+\p{L}[\p{L}\p{M}]*){0,3}(?:\s*\(\p{L}[\p{L}\p{M}]*\))?|[1-4][A-Z]{2})\.?\s*(?:(\d+)(?:\s*[,.:]\s*(\d+\p{Ll}?))?)?\s*$',
   unicode: true,
 );
 
@@ -218,7 +226,7 @@ const _names = {
   '3MA': '3 Maccabees',
   '4MA': '4 Maccabees',
   '1ES': '1 Esdras',
-  'ODA': 'Odes Oden',
+  'ODA': 'Odes',
   'PSS': 'Psalms of Solomon',
   'SusTh': 'Susanna (Theodotion)',
   'DanTh': 'Daniel (Theodotion)',
@@ -443,6 +451,17 @@ String bookName(String code, {String language = 'en'}) =>
       _ => _names[code],
     } ??
     code;
+
+final _shownHeading = RegExp(
+  r'^(.*?)\s*,?\s*(?:heading|überschrift|titre)$',
+  caseSensitive: false,
+  unicode: true,
+);
+
+/// The part of the text whose heading [ref] means, as [displayRef] writes it:
+/// `1.2` for `1.2, heading`, and nothing for `heading` alone. Null if [ref] is
+/// not a heading.
+String? headingOf(String ref) => _shownHeading.firstMatch(ref.trim())?[1];
 
 /// A reference for readers: `John 1:1` for `JHN.1.1`, `John 1:1–18` for a
 /// range, in German `Johannes 1,1–18`, in French `Jean 1,1–18`. Other systems

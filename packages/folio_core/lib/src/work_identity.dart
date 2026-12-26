@@ -105,7 +105,7 @@ class Corpus<T> {
                 final group = WorkGroup<T>(
                   key: key,
                   author: author,
-                  title: _title(key, texts.map((t) => t.facts)),
+                  title: knownTitle(author, _title(key, texts.map((t) => t.facts))),
                   languages: _languages(texts),
                 );
                 for (final t in texts) {
@@ -141,16 +141,16 @@ class Corpus<T> {
     }
     return [
       for (final MapEntry(:key, :value) in byLanguage.entries)
-        (
-          language: key,
-          variants: [
-            for (final t in value..sort((a, b) => a.facts.title.compareTo(b.facts.title))) t.item,
-          ],
-        ),
+        (language: key, variants: [for (final t in value..sort(_byTitleAndId)) t.item]),
     ]..sort((a, b) {
       final rank = variantLanguageRank(a.language) - variantLanguageRank(b.language);
       return rank != 0 ? rank : a.language.compareTo(b.language);
     });
+  }
+
+  static int _byTitleAndId<T>(({T item, WorkFacts facts}) a, ({T item, WorkFacts facts}) b) {
+    final order = a.facts.title.compareTo(b.facts.title);
+    return order != 0 ? order : a.facts.id.compareTo(b.facts.id);
   }
 
   static int _byTitle<T>(WorkGroup<T> a, WorkGroup<T> b) {
@@ -218,7 +218,7 @@ class _Names {
     };
     return _Names._(shown, {
       for (final MapEntry(key: name, value: numbers) in byName.entries)
-        if (!_nobody.contains(name))
+        if (!_nobody.contains(plainName(knownAuthor(name))))
           if ({for (final n in numbers.keys) shown[n]!} case final one when one.length == 1)
             name: one.single,
     });
@@ -235,7 +235,7 @@ class _Names {
     return _byName[plainName(name)] ?? _byName[plainName(raw)] ?? name;
   }
 
-  static const _nobody = {'anonymous', 'anonymus', 'anomynus', 'auctor incertus'};
+  static const _nobody = {'anonymous', 'anomynus', 'uarious authors'};
 
   static String? _shortName(String name) {
     final short =
@@ -325,7 +325,8 @@ String? _bookOf(WorkFacts f) {
 }
 
 String _titled(String author, String title) =>
-    'work:${plainName(author)}::${plainName(title.replaceFirst(_parenthetical, ''))}';
+    'work:${plainName(author)}::'
+    '${plainName(knownTitle(author, title.replaceFirst(_parenthetical, '')))}';
 
 String _keyOf(WorkFacts f, String author, Map<String, String?> numbered) {
   switch (author) {

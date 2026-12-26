@@ -64,10 +64,13 @@ class CollectionsTile extends StatelessWidget {
       leading: const Icon(Icons.search),
       title: Text(tr('Find a work in the collections')),
       subtitle: Text(
-        tr(
-          'Perseus, GLAUx, church fathers, papyri, inscriptions and more: '
-          'thousands of works, each to be downloaded alone',
-        ),
+        [
+          tr('By source'),
+          tr(
+            'Perseus, GLAUx, church fathers, papyri, inscriptions and more: '
+            'thousands of works, each to be downloaded alone',
+          ),
+        ].join(' · '),
       ),
       trailing: const Icon(Icons.chevron_right),
       onTap: () =>

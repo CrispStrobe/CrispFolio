@@ -1,5 +1,7 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Anonymous': 'Anonyme',
+  'Various authors': 'Auteurs divers',
   // Languages
   'German': 'Allemand',
   'English': 'Anglais',
@@ -952,6 +954,7 @@ const french = {
   'Image rights unverified': 'Droits d’image non vérifiés',
   'Open source record': 'Ouvrir la notice source',
   'Rights evidence': 'Preuve de droits',
+  'Darken faint ink': 'Assombrir les écritures pâles',
   'Open facsimile': 'Ouvrir le fac-similé',
   'Discovery only. Image download and redistribution are not cleared.': 'Repérage uniquement. Le téléchargement et la redistribution des images ne sont pas autorisés.',
   'Previous page': 'Page précédente',

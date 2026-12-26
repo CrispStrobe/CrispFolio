@@ -26,6 +26,26 @@ void main() {
     expect(accepted.toJson(), scanGreekHexameter(opening).toJson());
   });
 
+  // Hypotactic, David Chamberlain (CC BY 4.0), Iliad 17, row 17.
+  // https://hypotactic.com/latin/iliad17.html — markup and punctuation removed.
+  test('mixed mode retains a word-final lengthening in a dactylic line', () {
+    const line = 'μή σε βάλω ἀπὸ δὲ μελιηδέα θυμὸν ἕλωμαι';
+    final scan = scanGreekHexameter(line, mixedText: true);
+    expect(scan.firstFourScheme, 'DDDD');
+    expect(scan.feet[4].kind, FootKind.dactyl);
+    expect(scan.suggestedCaesura?.after, 7);
+    expect(scan.toJson(), scanGreekHexameter(line).toJson());
+  });
+
+  test('mixed mode screens all-spondee and weak single-dactyl fits', () {
+    for (final line in ['ω ' * 12, 'ω ε ε ${'ω ' * 10}', '${'ω ' * 9}ε ε ω ω']) {
+      expect(scanGreekHexameter(line).resolved, isTrue);
+      expect(scanGreekHexameter(line, mixedText: true).resolved, isFalse);
+    }
+    const strong = 'ω ω ω ω ω ω ω ω ω ε ε ωω';
+    expect(scanGreekHexameter(strong, mixedText: true).resolved, isTrue);
+  });
+
   test('Iliad 1.1 preserves hiatus and reads final epsilon omega together', () {
     for (final line in [opening, String.fromCharCodes(decompose(opening))]) {
       final scan = scanGreekHexameter(line, ref: 'Il.1.1');

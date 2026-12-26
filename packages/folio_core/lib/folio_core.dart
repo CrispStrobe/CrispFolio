@@ -45,6 +45,7 @@ export 'src/similar.dart' show similar;
 export 'src/source_graph.dart';
 export 'src/source_pack.dart';
 export 'src/statistics.dart';
+export 'src/strongs.dart';
 export 'src/syntax.dart';
 export 'src/transliterate.dart';
 export 'src/unicode.dart';

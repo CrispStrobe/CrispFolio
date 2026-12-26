@@ -19,6 +19,51 @@ PackInfo _info(
 );
 
 void main() {
+  test('language precedes source and variants survive canonical author matching', () {
+    PackInfo entry(String id, String author, String title, String lang, String source) =>
+        PackInfo.fromJson({
+          ..._info(id, title, author: author, language: lang).toJson(),
+          'source': source,
+        });
+    final items = [
+      entry('gr-b', 'Dionysius Areopagita', 'De divinis nominibus', 'grc', 'PG'),
+      entry('latin', 'Dionysius the Areopagite', 'On the Divine Names', 'la', 'VN'),
+      entry('gr-a', 'Dionysius Areopagita', 'De divinis nominibus', 'grc', 'PG'),
+      entry('gr-c', 'Dionysius the Areopagite', 'On the Divine Names', 'grc', 'VN'),
+      entry('other', 'Denis the Carthusian', 'On the Divine Names', 'la', 'VN'),
+    ];
+    final authors = Corpus.of(items, factsOf).authors;
+    expect(authors, hasLength(2));
+    final work = authors.singleWhere((a) => a.author == 'Pseudo-Dionysius').works.single;
+    expect(work.title, 'De divinis nominibus');
+    expect(work.languages.map((l) => l.language), ['grc', 'la']);
+    expect(work.languages.first.variants.map((v) => v.id), ['gr-a', 'gr-b', 'gr-c']);
+    expect(work.languages.last.variants.single.id, 'latin');
+    expect(isParallelCandidate(items[0], items[1]), isTrue);
+    expect(isParallelCandidate(items[1], items.last), isFalse);
+  });
+
+  test('one author under many names, and people who only look alike', () {
+    for (final (names, one) in [
+      (['AA VV', 'AA VV (Auctores Varii)', 'Auctores Varii'], 'Various authors'),
+      (['Severus, Sulpicius', 'Sulpicius Severus'], 'Sulpicius Severus'),
+      (['Fulgentius Ruspensis Episcopus', 'Fulgentius of Ruspe'], 'Fulgentius of Ruspe'),
+      (['Anonymus', 'Auctor Incertus'], 'Anonymous'),
+      (['Theodorus Bergk.'], 'Theodor Bergk'),
+    ]) {
+      expect({for (final n in names) knownAuthor(n)}, {one});
+    }
+    for (final (a, b) in [
+      ('Simplicius', 'SS Simplicius'),
+      ('Eutropius', 'Eutropius Episcopus'),
+      ('Gorgias', 'Gorgias Atheniensis'),
+      ('Pseudo-Dionysius', 'SS Dionysius'),
+      ('Augustine', 'Pseudo-Augustinus'),
+    ]) {
+      expect(knownAuthor(a), isNot(knownAuthor(b)));
+    }
+  });
+
   test('authorGroupOf normalises classical authors, Bible, and Quran', () {
     expect(
       authorGroupOf(_info('luther', 'Lutherbibel', language: 'de', references: 'bible')),

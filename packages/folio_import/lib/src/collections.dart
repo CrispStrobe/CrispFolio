@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'aristotle.dart';
@@ -73,6 +74,7 @@ class Work {
 
   /// A short description of the work, if the collection has one.
   String? get description => _cell(13);
+  String? get sourceUrl => _cell(14);
 }
 
 /// A corpus of many texts, each to be downloaded alone.
@@ -149,7 +151,11 @@ class Collection {
 
   CatalogueEntry _entry(Work work) => CatalogueEntry(
     work.kilobytes / 1000,
-    () => _info(work, source: source, notes: notes),
+    () => _info(
+      work,
+      source: work.sourceUrl ?? source,
+      notes: id == 'medieval-ocr' ? [...notes, ?work.description] : notes,
+    ),
     (info, fetch) async {
       final result = await _build(info, work, fetch);
       if (work.book case final book?) result.pack.rename((ref) => '$book.$ref');
@@ -318,7 +324,17 @@ Uri _mirrored(String place) => Uri.parse(
 );
 
 Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async =>
-    importVeteraNovis(await fetch(_mirrored(work.place)), info);
+    importVeteraNovis(
+      await fetch(
+        work.id.endsWith('.la')
+            ? Uri.https(
+                'huggingface.co',
+                '/datasets/cstr/crispfolio-sources/resolve/main/${work.place}',
+              )
+            : _mirrored(work.place),
+      ),
+      info,
+    );
 
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.
@@ -335,6 +351,22 @@ Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async
 
 Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async =>
     importSefaria(await fetch(_catalog(work.place)), info);
+
+// Pin these editions separately from the older catalogue.
+const _sefariaVocalizedCommit = 'b3ffc6b231f8e45ffa76aad355eb4eca93e728fe';
+
+Future<ImportResult> _sefariaVocalized(PackInfo info, Work work, Loader fetch) async {
+  final [path, digest, _] = work.place.split('|');
+  final uri = Uri.parse(
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+    '$_sefariaVocalizedCommit/$path',
+  );
+  final bytes = await fetch.bytes(uri);
+  if (sha256.convert(bytes).toString() != digest) {
+    throw FormatException('Sefaria edition differs from the verified copy of ${work.title}');
+  }
+  return importSefaria(utf8.decode(bytes), info);
+}
 
 Future<ImportResult> _byztxt(PackInfo info, Work work, Loader fetch) async =>
     importByzantine(await fetch(_catalog(work.place)), info);
@@ -1017,6 +1049,23 @@ final List<Collection> collections = [
         : importOcr)(await fetch(_mirrored(work.place)), info),
   ),
   Collection(
+    id: 'medieval-ocr',
+    title: 'Medieval historical prints',
+    about: 'OCR of early editions, sermons and Sentences commentaries',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Internet Archive and contributing libraries',
+    source: 'https://archive.org',
+    build: (info, work, fetch) async => importOcr(
+      await fetch(
+        Uri.https(
+          'huggingface.co',
+          '/datasets/cstr/crispfolio-sources/resolve/4c501792dc9a6e490cbaadece3b3f7f933774e95/${work.place}',
+        ),
+      ),
+      info,
+    ),
+  ),
+  Collection(
     id: 'vetera-novis',
     title: 'Vetera Novis: scholastic texts',
     about:
@@ -1029,7 +1078,7 @@ final List<Collection> collections = [
         'terms; full source attribution in each work credit and TEI header',
     source: 'https://veteranovis.org',
     notes: const [
-      'Mirrored TEI exports in the original language; translations remain on veteranovis.org.',
+      'Original-language TEI and selected public-domain Latin translations.',
       'Only complete works whose source and transcription components are public domain, CC0 or '
           'CC BY 4.0 are included.',
       'Each work carries its own licence and attribution from its TEI header.',
@@ -1152,6 +1201,21 @@ final List<Collection> collections = [
       'The Guide for the Perplexed is Samuel ibn Tibbon’s Hebrew translation; Eight Chapters is the Wikisource transcription.',
     ],
     build: _sefariaWork,
+  ),
+  Collection(
+    id: 'sefaria-vocalized',
+    title: 'Pointed Hebrew from Sefaria',
+    about:
+        'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, '
+        'two midrashim, liturgical poetry and the Wisdom of Solomon',
+    licence: 'CC0-1.0',
+    credit: 'Sefaria and the individual contributors named in each record.',
+    source: 'https://www.sefaria.org',
+    notes: const [
+      'The points belong to the supplied edition. Their accuracy may vary.',
+      'Sefaria identifies each edition as CC0 or public domain. See the individual credits.',
+    ],
+    build: _sefariaVocalized,
   ),
   Collection(
     id: 'midrash',
