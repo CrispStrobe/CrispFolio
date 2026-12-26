@@ -25,7 +25,7 @@ The number after I identifies the chapter in the first book or tractatus. Each c
 
 Transliterations supply editorial readings of the Arabic headings, generally without case endings and with the article written *al-*. Excerpts retain source spelling. Line breaks and spacing are collapsed and words divided across lines are rejoined. The examples below are short extracts and can begin or end inside a sentence.
 
-Each pair is a candidate for the cited context. All thirteen chapters informed the pilot, so none can serve as an independent test. Ibn Sīnā I.4 has no heading candidate. To measure precision, reserve new chapters before selecting examples and have a second reader assess the proposed senses in context. Record rejected and uncertain matches alongside accepted ones.
+Each pair is a candidate for the cited context. The original thirteen chapters informed the pilot, including Ibn Sīnā I.4, which has no heading candidate. The [screen on books II and III](alcorpus-evaluation.md) tests exact reuse in 14 additional chapters. Independent review of the proposed senses is still pending.
 
 ## Passages
 
