@@ -495,6 +495,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
           };
     final filtered = _collectionId != null || _language != null || _licence != _LicenceFilter.all;
     final authors = <AuthorGroup<CorpusText>>[], works = <CorpusWork>[];
+    // Books and volumes that somebody looks for by their number: `Patrologia Latina, vol. 199`.
+    final parts = <CorpusText>[];
     for (final a in corpus.authors) {
       final name = shownAuthor(a.author);
       if (_letter != null && !plainName(a.author).toUpperCase().startsWith(_letter!)) continue;
@@ -522,6 +524,15 @@ class _CollectionsPageState extends State<CollectionsPage> {
                     (t) => ids.contains(t.id) || t.isScan && _matchesQueryInfo(t.info, _query),
                   )) {
           works.add(w);
+          if (!names('$known ${w.title} ${w.shownTitle}')) {
+            parts.addAll([
+              for (final t in w.variants)
+                if (w.partOf(t.id) != null &&
+                    names('$known ${t.facts.title}') &&
+                    (!filtered || _passes(t)))
+                  t,
+            ]);
+          }
         }
       }
     }
@@ -537,7 +548,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
     final words = FolioWords.of(context);
     return ListView.builder(
       padding: const EdgeInsets.symmetric(horizontal: 20),
-      itemCount: 1 + authors.length + works.length,
+      itemCount: 1 + authors.length + parts.length + works.length,
       itemBuilder: (context, i) {
         if (i == 0) {
           return Padding(
@@ -551,9 +562,14 @@ class _CollectionsPageState extends State<CollectionsPage> {
             ),
           );
         }
-        return i <= authors.length
-            ? AuthorTile(authors[i - 1])
-            : WorkTile(works[i - 1 - authors.length], author: true);
+        var at = i - 1;
+        if (at < authors.length) return AuthorTile(authors[at]);
+        at -= authors.length;
+        if (at < parts.length) {
+          final part = parts[at];
+          return OfferTile(part.entry, language: true, from: part.shownSource);
+        }
+        return WorkTile(works[at - parts.length], author: true);
       },
     );
   }

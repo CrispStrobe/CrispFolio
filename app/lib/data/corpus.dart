@@ -66,6 +66,18 @@ extension ShownWork on CorpusWork {
     null => title == bibleAuthor || title == quranAuthor ? shownAuthor(title) : trTitle(title),
   };
 
+  /// The next book of the edition that [id] is a book of, if books are texts of their own.
+  CorpusText? after(String id) {
+    final part = partOf(id), text = variants.where((t) => t.id == id).firstOrNull;
+    if (part == null || text == null) return null;
+    for (final t in variants) {
+      if (t.language != text.language || t.collection?.id != text.collection?.id) continue;
+      // They stand in order.
+      if (partOf(t.id) case final other? when WorkGroup.compareParts(other, part) > 0) return t;
+    }
+    return null;
+  }
+
   /// Its languages in the order of use: those that the reader reads first, and
   /// [last], which is that of the text on the page, at the end.
   List<LanguageGroup<CorpusText>> languagesFor(Shelf shelf, {String? last}) {

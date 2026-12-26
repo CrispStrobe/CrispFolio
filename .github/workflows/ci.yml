@@ -19,9 +19,11 @@ permissions:
 concurrency:
   # The number, because the ref of a closed pull request can be that of its base.
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  # Only the newest revision of each PR or main needs this verification.
+  # Only the newest revision of each PR or main needs this verification. On main, though, the first
+  # run keeps its place in the queue and goes on to its end, and only the newest waits behind it.
+  # Otherwise, on a day with a merge every few minutes, none would ever be complete.
   # Publication workflows have separate concurrency groups.
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # The app needs Flutter 3.50 or later (Dart 3.14). 3.50.4 is the oldest

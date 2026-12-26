@@ -48,7 +48,9 @@ class WorkTexts extends StatelessWidget {
           if ([
                 for (final t in variants)
                   // A facsimile cannot stand beside a text.
-                  if (!without.contains(t.id) && !(reading != null && t.isScan)) t,
+                  if (!without.contains(t.id) &&
+                      !(reading != null && (t.isScan || work.areApart(t.id, reading!.id))))
+                    t,
               ]
               case final texts when texts.isNotEmpty) ...[
             SectionTitle(trLanguage(language)),
@@ -64,8 +66,10 @@ class WorkTexts extends StatelessWidget {
                   OfferTile(
                     t.entry,
                     key: ValueKey(t.id),
-                    // Bibles have names, though.
-                    inWork: work.title == work.author ? null : work.shownTitle,
+                    // Bibles have names, though, and books of a work have numbers.
+                    inWork: work.title == work.author || work.partOf(t.id) != null
+                        ? null
+                        : work.shownTitle,
                     onRead: onRead == null ? null : () => onRead!(t.id),
                     onGet: onGet == null ? null : () => onGet!(t.id),
                   ),

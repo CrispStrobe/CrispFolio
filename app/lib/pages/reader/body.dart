@@ -787,6 +787,8 @@ class _ReaderState extends State<_Reader> {
               itemCount: _pack.passageCount - anchor,
               itemBuilder: (_, i) => _row(anchor + i, view, counterparts),
             ),
+            // Made only when somebody comes near the end.
+            SliverList.builder(itemCount: 1, itemBuilder: (_, _) => _NextBook(_info)),
             const SliverToBoxAdapter(child: SizedBox(height: 80)),
           ],
         ),

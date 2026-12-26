@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **DID-05**. Preserve the exact position of a manual Greek or Latin
+  pause through JSON and pack updates. The reader now distinguishes
+  the two possible breaks within a dactyl in its quantity display.
+
 - **Abbreviations of old Latin prints** (LAT-2, the program): `folio expand <text> --from=all` writes out
   `cōtractū` as `contractum` by what other Latin texts have between the same words, beside what is
   printed. Of the words with a sign in the Cusanus of 1514 that can be compared with the proofread text, 92 to
@@ -48,6 +52,9 @@ Completed plan items and lanes, newest first.
   - Some 220 titles lead to works that are listed under another one: "Odes" to the Carmina of Horace,
     "On Anger" to De ira, the Latin De anima to the Greek. Two works of one title keep what tells
     them apart: "Benedictio Cerei (II)". The Peshitta's New Testament stands in the Bible.
+  - Books that are texts of their own stand below their work in order: the 90 homilies of Chrysostom on
+    Matthew, Livy's Periochae, the Church History in Syriac. That was some 1,500 works too many.
+    Another book is not offered as a translation, and the end of one leads to the next.
   - `folio corpus` shows the same in the command line, and to assistants as `browse_corpus`.
   - The reader's menu opens the facsimiles of the work.
   - A link to a text that is not installed offers it, opens it at the place, and lists its translations.
