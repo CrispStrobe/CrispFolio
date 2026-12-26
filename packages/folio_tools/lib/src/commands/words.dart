@@ -813,19 +813,39 @@ Future<Json> _study(Library library, Json a) async {
   final pack = await library.open(a['text'] as String);
   final query = a['word'] as String;
   final maxSamples = a['samples'] as int;
-  final study = studyWord(pack, query, maxSamples: maxSamples);
+  final offset = a['offset'] as int;
+  final anchor = a['anchor'] as int?;
+  final filtered =
+      anchor != null || a['section'] != null || a['form'] != null || a['morph'] != null;
+  final study = studyWord(
+    pack,
+    query,
+    maxSamples: filtered ? pack.tokenCount : offset + maxSamples,
+  );
+  final selected = anchor == null
+      ? null
+      : study.samples.where((s) => s.token == anchor).firstOrNull;
+  if (anchor != null && selected == null) throw UserError('Token $anchor does not match "$query"');
+  final hits = filtered
+      ? concordance(
+          study.samples,
+          section: a['section'] as String?,
+          form: a['form'] as String?,
+          morph: a['morph'] as String?,
+          anchor: selected,
+        )
+      : study.samples;
   return {
     'source': _source(pack.info),
     'target': study.target,
     'by_strong': study.byStrong,
+    'matching': filtered ? hits.length : study.total,
     'total': study.total,
     'forms': study.forms,
     'pos': study.pos,
     'features': study.features,
     'sections': study.sections,
-    'samples': [
-      for (final s in study.samples) {'ref': s.ref, 'form': s.form, 'pos': s.pos, 'morph': s.morph},
-    ],
+    'samples': [for (final s in hits.skip(offset).take(maxSamples)) studyContext(pack, s)],
   };
 }
 

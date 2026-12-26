@@ -162,6 +162,15 @@ class _PassageDetailsState extends State<_PassageDetails> {
             ),
           ],
         ),
+        if (_bible)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              icon: const Icon(Icons.save_alt, size: 18),
+              onPressed: _exportStudy,
+              label: Text(tr('Export passage study (Markdown)')),
+            ),
+          ),
         if (page != null && _place == null)
           Text(tr('Page {0}', [page]), style: theme.textTheme.bodySmall),
         if (_place case final place?) SelectableText(place, style: theme.textTheme.bodySmall),
@@ -258,7 +267,8 @@ class _PassageDetailsState extends State<_PassageDetails> {
             ),
           ),
           if (_words)
-            for (var t = from; t < to; t = _pack.writtenWord(t).$2) _word(context, t),
+            for (var t = from; t < to; t = _pack.writtenWord(t).$2)
+              _parsedWord(context, _pack, t, widget.onWord),
         ],
       ],
     );
@@ -313,6 +323,15 @@ class _PassageDetailsState extends State<_PassageDetails> {
           textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
           style: readingStyle(context, info.language, _shelf.textSize * 0.95),
         ),
+        if (refs.isNotEmpty)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              icon: const Icon(Icons.manage_search, size: 18),
+              onPressed: () => _inspect(info, refs),
+              label: Text(tr('Inspect words in {0}', [info.shownTitle])),
+            ),
+          ),
       ],
     );
   }
@@ -395,19 +414,155 @@ class _PassageDetailsState extends State<_PassageDetails> {
     );
   }
 
-  Widget _word(BuildContext context, int token) {
-    final (from, to) = _pack.writtenWord(token);
-    final info = _pack.info;
-    final parts = [for (var t = from; t < to; t++) _pack.token(t)];
-    final glosses = [for (final p in parts) ?p['gloss']?.replaceAll('.', ' ')].join(' + ');
+  Future<void> _exportStudy() async {
+    final box = context.findRenderObject() as RenderBox?;
+    final origin = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
+    try {
+      final editions = await _editions, notes = await _notes;
+      final links = _isRange
+          ? const <CrossReferencePlace>[]
+          : await crossReferencesOf(_shelf, _pack, widget.detail.passage);
+      PackInfo info(Json j) => _shelf.packs.firstWhere((p) => p.id == j['id']);
+      final sources = <String, PackInfo>{
+        _pack.info.id: _pack.info,
+        for (final e in [...editions, ...notes]) info(e).id: info(e),
+        for (final link in links)
+          if (link.info case final i?) i.id: i,
+        if (links.isNotEmpty)
+          for (final i in _shelf.packs)
+            if (i.references == crossReferences) i.id: i,
+      };
+      final words = StringBuffer();
+      void excerpt(PackInfo i, String ref, String text) {
+        words.writeln('## ${i.title} · ${i.id} · $ref\n');
+        for (final line in text.split('\n')) {
+          words.writeln('> $line');
+        }
+        words.writeln();
+      }
+
+      words.writeln('# $_shownRange\n');
+      excerpt(_pack.info, _rangeRef, _quotation);
+      for (final e in editions) {
+        excerpt(info(e), (e['refs'] as List).join(', '), e['text'] as String);
+      }
+      if (notes.isNotEmpty) words.writeln("# ${tr('Study notes')}\n");
+      for (final n in notes) {
+        excerpt(info(n), n['ref'] as String, n['text'] as String);
+      }
+      if (links.isNotEmpty) words.writeln("# ${tr('Cross-references')}\n");
+      for (final link in links) {
+        if (link.info case final i?) {
+          excerpt(i, '${link.name} · ${link.ref}', link.text);
+        } else {
+          words.writeln('- ${link.name}\n');
+        }
+      }
+      words.writeln("# ${tr('Sources and licences')}\n");
+      for (final i in sources.values) {
+        words.writeln(
+          '- ${[i.id, i.title, ?i.edition, ?i.revision, ?i.numbering, i.licence.id, i.attribution, i.source].where((s) => s.isNotEmpty).join(' · ')}',
+        );
+      }
+      await saveFile('crispfolio-study.md', utf8.encode(words.toString()), from: origin);
+    } catch (e) {
+      _shelf.notices.say(explain(e), kind: NoticeKind.error);
+    }
+  }
+
+  /// Keep the reader at the translation. Resolve against the comparison's
+  /// actual references, including split verses and different numbering.
+  Future<void> _inspect(PackInfo info, List<String> refs) async {
+    try {
+      final pack = await _shelf.open(info.id);
+      if (!mounted) return;
+      final places = {for (final ref in refs) ...pack.find(ref)}.toList();
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (context) => Scaffold(
+            appBar: AppBar(title: Text(info.shownTitle)),
+            body: ListView.builder(
+              itemCount: places.length,
+              itemBuilder: (context, index) {
+                final p = places[index];
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      TextButton(
+                        onPressed: () => openReader(context, info.id, ref: pack.refs[p]),
+                        child: Text(shownRef(pack.refs[p], info.references)),
+                      ),
+                      SelectableText(
+                        pack.passageText(p),
+                        textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+                        style: readingStyle(context, info.language, _shelf.textSize),
+                      ),
+                      for (var t = pack.start(p); t < pack.end(p); t = pack.writtenWord(t).$2)
+                        _parsedWord(
+                          context,
+                          pack,
+                          t,
+                          (token) => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (context) => Scaffold(
+                                appBar: AppBar(title: Text(info.shownTitle)),
+                                body: DetailView(
+                                  detail: Detail.word(pack, token),
+                                  onSearch: (query) => Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => SearchPage(pack: pack, query: query),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      SourceCredit(info),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+    } catch (e) {
+      _shelf.notices.say(explain(e), kind: NoticeKind.error);
+    }
+  }
+
+  Widget _parsedWord(BuildContext context, Pack pack, int token, ValueChanged<int> visit) {
+    final (from, to) = pack.writtenWord(token);
+    final info = pack.info;
+    final parts = [for (var t = from; t < to; t++) pack.token(t)];
+    final form = parts.map((p) => p['text']).join();
+    final lines = <String>[
+      if (_shelf.showTransliteration) ?transliterate(form, info.language),
+      for (final part in parts)
+        [
+          ?part['lemma'],
+          ?part['strong'],
+          ?part['gloss']?.replaceAll('.', ' '),
+          if (part['morph'] case final code?)
+            if (explainMorphology(code, part['lang'] ?? info.language) case final meaning?)
+              '${trGrammar(meaning)} ($code)'
+            else
+              code,
+          if (part['guess'] != null || isGuessed(info)) tr('Found by a program, not checked'),
+        ].join(' · '),
+    ]..removeWhere((s) => s.isEmpty);
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      onTap: () => widget.onWord(token),
+      onTap: () => visit(token),
       title: Text(
-        parts.map((p) => p['text']).join(),
+        form,
+        textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
         style: readingStyle(context, info.language, _shelf.textSize),
       ),
-      subtitle: glosses.isEmpty ? null : Text(glosses),
+      subtitle: lines.isEmpty ? null : Text(lines.join('\n')),
     );
   }
 }
