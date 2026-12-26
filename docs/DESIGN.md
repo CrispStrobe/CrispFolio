@@ -195,7 +195,7 @@ for passages like one in such a text, no model is needed then; for words of one'
   compared, since a word that is put right joins two stretches. Stretches that are quite illegible cannot be
   compared, so whole volumes are worse than this.
 - `importColumns` (`scanned_columns.dart`) reads a scan in two columns from the DjVu XML of the Internet
-  Archive, which has the place of each word. The gap between the columns is the emptiest strip in the middle, and
+  Archive, which has the place of each word. The gap between the columns is the emptiest strip in the middle (of a stretch of the page, if wide text hides it on the whole), and
   may lean. Lines that run across it, headings and notes, divide the page into zones, and each column of a zone is read by
   itself. Heads of pages, the letters A to D and slivers of the next page are left out. Notes below the text wait
   for the end of the paragraph. The numbers of the columns, a third of them misread, go up by two from page to
