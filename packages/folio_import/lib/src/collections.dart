@@ -155,7 +155,7 @@ class Collection {
     () => _info(
       work,
       source: work.sourceUrl ?? source,
-      notes: (id == 'medieval-ocr' || id == 'arabic-vocalized')
+      notes: const {'medieval-ocr', 'arabic-vocalized', 'historical-arabic-judaica'}.contains(id)
           ? [...notes, ?work.description]
           : notes,
     ),
@@ -387,21 +387,24 @@ Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async
 Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async =>
     importSefaria(await fetch(_catalog(work.place)), info);
 
-// Pin these editions separately from the older catalogue.
-const _sefariaVocalizedCommit = '2e6d641fd030eb4ae9c2b1310571420bce3fb36f';
+// Pointed Sefaria editions and historical witnesses share a verified snapshot.
+const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
 
-Future<ImportResult> _sefariaVocalized(PackInfo info, Work work, Loader fetch) async {
-  final [path, digest, _] = work.place.split('|');
-  final uri = Uri.parse(
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-    '$_sefariaVocalizedCommit/$path',
+Future<String> _verifiedHistoricalText(Work work, Loader fetch) async {
+  final [path, digest, ...] = work.place.split('|');
+  final uri = Uri.https(
+    'huggingface.co',
+    '/datasets/cstr/crispfolio-sources/resolve/$_historicalCorpusCommit/$path',
   );
   final bytes = await fetch.bytes(uri);
   if (sha256.convert(bytes).toString() != digest) {
-    throw FormatException('Sefaria edition differs from the verified copy of ${work.title}');
+    throw FormatException('Edition differs from the verified copy of ${work.title}');
   }
-  return importSefaria(utf8.decode(bytes), info);
+  return utf8.decode(bytes);
 }
+
+Future<ImportResult> _sefariaVocalized(PackInfo info, Work work, Loader fetch) async =>
+    importSefaria(await _verifiedHistoricalText(work, fetch), info);
 
 /// The place can begin with `=`, as of works in one file among those with several.
 Future<ImportResult> _sefariaFile(PackInfo info, Work work, Loader fetch) async => importSefaria(
@@ -1159,6 +1162,18 @@ final List<Collection> collections = [
     ),
   ),
   Collection(
+    id: 'historical-arabic-judaica',
+    title: 'Historical Arabic and Judaica OCR',
+    about: '35 OCR witnesses of Arabic prints and historical Judaica catalogues',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Internet Archive and contributing libraries',
+    source:
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/tree/'
+        'd11db1a9ffda71abe68f26daa5afb88e03022364',
+    notes: const ['Uncorrected OCR. Text and scripts may be incomplete.'],
+    build: (info, work, fetch) async => importOcr(await _verifiedHistoricalText(work, fetch), info),
+  ),
+  Collection(
     id: 'openmgh',
     title: 'openMGH: medieval edition texts',
     about: 'Medieval theological, political and historical texts in scholarly TEI editions',
@@ -1344,8 +1359,8 @@ final List<Collection> collections = [
     id: 'sefaria-vocalized',
     title: 'Pointed Hebrew from Sefaria',
     about:
-        'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, '
-        'eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon',
+        '37 pointed Hebrew editions including Judah ibn Tibbon’s Duties of the Heart, '
+        'Bible commentaries, midrashim, liturgical poetry and the Wisdom of Solomon',
     licence: 'CC0-1.0',
     credit: 'Sefaria and the individual contributors named in each record.',
     source: 'https://www.sefaria.org',

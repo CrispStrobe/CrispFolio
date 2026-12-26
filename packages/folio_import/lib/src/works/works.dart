@@ -17,6 +17,7 @@ import 'first1k.g.dart' deferred as first1k;
 import 'glaux.g.dart' deferred as glaux;
 import 'greek_nt_editions.g.dart' deferred as greek_nt_editions;
 import 'hadith.g.dart' deferred as hadith;
+import 'historical_arabic_judaica.g.dart' deferred as historical_arabic_judaica;
 import 'hq_arabic.g.dart' deferred as hq_arabic;
 import 'hq_hebrew.g.dart' deferred as hq_hebrew;
 import 'idealism_edition.g.dart' deferred as idealism_edition;
@@ -119,6 +120,9 @@ Future<String> rowsOf(String collection) async {
     case 'medieval-ocr':
       await medieval_ocr.loadLibrary();
       return medieval_ocr.rows;
+    case 'historical-arabic-judaica':
+      await historical_arabic_judaica.loadLibrary();
+      return historical_arabic_judaica.rows;
     case 'openmgh':
       await openmgh.loadLibrary();
       return openmgh.rows;

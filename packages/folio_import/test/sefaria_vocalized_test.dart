@@ -9,7 +9,11 @@ void main() {
   final collection = collections.singleWhere((c) => c.id == 'sefaria-vocalized');
   test('the pointed collection keeps per-edition rights and searchable translator names', () async {
     final works = await worksOf(collection);
-    expect(works, hasLength(21));
+    expect(works, hasLength(37));
+    expect(works.map((work) => work.id).toSet(), hasLength(37));
+    for (final commentary in ['Kli Yakar', 'Or HaChaim', 'Ramban', 'Sforno']) {
+      expect(works.where((work) => work.title.startsWith('$commentary on ')), hasLength(5));
+    }
     expect(collection.closedToBrowsers, isFalse);
     expect(worksWith(works, 'Solomon ibn Gabirol'), hasLength(2));
     expect(worksWith(works, 'Warsaw 1885').single.title, 'The Wisdom of Solomon');
@@ -44,7 +48,7 @@ void main() {
           expect(
             uri.path,
             '/datasets/cstr/crispfolio-sources/resolve/'
-            '2e6d641fd030eb4ae9c2b1310571420bce3fb36f/$path',
+            'd11db1a9ffda71abe68f26daa5afb88e03022364/$path',
           );
           return utf8.encode('{"text":["אחר"]}');
         }),

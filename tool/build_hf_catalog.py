@@ -461,6 +461,12 @@ def main() -> int:
     add_sefaria(c, sef)
     add_sefaria(c, pointed)
 
+    from mirror_historical_islamic import HISTORICAL, add_historical
+    from mirror_vocalized import ARABIC, add_arabic
+
+    add_arabic(c, json.loads(ARABIC.read_bytes()))
+    add_historical(c, json.loads(HISTORICAL.read_bytes()))
+
     # 8. Open-Hadith-Data: nine canonical hadith collections in unvocalized Arabic.
     had = json.load(open(os.path.join(ROOT, "tool", "hadith_works.json"), encoding="utf-8"))
     for w in had["works"]:
@@ -656,6 +662,8 @@ def main() -> int:
         (os.path.join(ROOT, "tool", "greek_editions_works.json"), "greek_editions_works.json"),
         (os.path.join(ROOT, "tool", "sefaria_hebrew_works.json"), "sefaria_hebrew_works.json"),
         (os.path.join(ROOT, "tool", "sefaria_vocalized_works.json"), "sefaria_vocalized_works.json"),
+        (str(ARABIC), ARABIC.name),
+        (str(HISTORICAL), HISTORICAL.name),
         (os.path.join(ROOT, "tool", "hadith_works.json"), "hadith_works.json"),
         (os.path.join(ROOT, "tool", "plato_works.json"), "plato_works.json"),
         (os.path.join(ROOT, "tool", "philosophy_works.json"), "philosophy_works.json"),
@@ -764,7 +772,17 @@ tables under `catalog/` are the same data split by level.
   editions include Pirkei DeRabbi Eliezer, Solomon ibn Gabirol’s Azharot and
   Keter Malkhut, Sefer Hamitzvot of Rasag, the Hebrew Wisdom of Solomon
   (Warsaw, 1885) and the Pesach Haggadah. Pointing varies by edition.
-  See `audit/sefaria_vocalized_works.json` for rights, sources and checksums.
+  The 37 editions also include expanded Bible commentaries by Kli Yakar,
+  Or HaChaim, Ramban and Sforno. See `audit/sefaria_vocalized_works.json` for
+  rights, sources and checksums.
+
+- **Arabic vocalized sources:** 68 variants comprising the public-domain Van Dyck
+  Bible (66 books), the verbatim Tanzil Quran text, and Nahw speech transcriptions
+  (CC BY 4.0). See `audit/arabic_vocalized_works.json` for the edition-specific terms.
+- **Historical Arabic and Judaica:** 35 raw OCR files and seven PDF facsimiles.
+  The scans preserve the original scripts. The OCR is uncorrected and may omit
+  script or text. Publication and source rights are documented for each witness
+  in `audit/historical_islamic_works.json`.
 
 - **Open-Hadith-Data (unvocalized Arabic):** {len(had['works'])} canonical hadith
   collections (Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' at-Tirmidhi,

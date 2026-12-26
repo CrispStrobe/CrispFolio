@@ -14,6 +14,13 @@ to find all four volumes or Narboni to read his commentary on Maimonides.
 The [source snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d6232609a56ded6c0cbaddf73841af6da04ab24b)
 also preserves Galen’s original scholarly TEI.
 
+The collections include 37 pointed Hebrew editions from Sefaria and 35 historical
+Arabic and Judaica OCR witnesses. Seven PDF facsimiles appear under “Medieval
+manuscripts and early prints.” The published snapshot also contains 68 Arabic
+source variants, including scripture and speech transcriptions. Edition rights,
+provenance and formats are recorded in the [historical sources guide](docs/historical-arabic-hebrew-sources.md)
+and the [verified dataset snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d11db1a9ffda71abe68f26daa5afb88e03022364).
+
 | | |
 |---|---|
 | **Read** | Author → Work → Language/Edition hierarchy; simultaneous multi-column parallel reading (e.g. `Lutherbibel \| Vulgata \| SBLGNT` or Plato Burnet + Loeb + Jowett) with deep links (`/read/a,b,c/REF`), line-by-line or word-by-word interlinear, sentence trees, folio scans, bookmarks and notes, plus `Crisp Diacritics` OpenType shaping fonts (`Tashkeel Kitab`, `Poetry Kitab`, `Niqqud Noto`, `Polytonic Gentium`) with stylistic sets |
