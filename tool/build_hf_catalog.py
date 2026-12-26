@@ -840,6 +840,9 @@ tables under `catalog/` are the same data split by level.
   Galen in TEI and reading text (CC BY 4.0), plus 14 public-domain Sefaria
   editions. The two Zohar editions use the Aramaic language code.
 
+- **Medieval and early modern TEI editions:** {tei_count} files from openMGH and
+  the School of Salamanca, including source editions and individual volumes.
+
 - **Medieval historical witnesses:** {len(med["texts"])} public-domain raw OCR volumes;
   not proofread or critical editions. Corresponding audit records also identify
   nine Fragmentarium records and Wrocław I F 724 under `digitizations/`.
