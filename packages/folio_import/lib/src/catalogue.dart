@@ -5,6 +5,7 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'biblical.dart';
+import 'conllu.dart';
 import 'cross_references.dart';
 import 'dictionary.dart';
 import 'forms.dart';
@@ -127,6 +128,7 @@ final List<CatalogueEntry> catalogue = [
   _wlc,
   _mishnah,
   _rashi,
+  _iahltKnesset,
   _tatoebaEnDe,
   _whitakerLa,
   _lxxSwete,

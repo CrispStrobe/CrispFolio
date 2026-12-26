@@ -119,6 +119,9 @@ const germanTitles = {
       'Westminster Leningrad Codex, mit Formen von Open Scriptures aus MACULA Hebrew',
   'H. B. Swete, The Old Testament in Greek, with Morpheus morphology':
       'H. B. Swete, The Old Testament in Greek, mit Formen von Morpheus',
+  'IAHLT Knesset Hebrew treebank': 'IAHLT-Baumbank für Hebräisch aus der Knesset',
+  'Knesset protocols with syntax and named entities':
+      'Knesset-Protokolle mit Syntax und benannten Entitäten',
   'Tatoeba English and German': 'Tatoeba, Englisch und Deutsch',
   'Tatoeba: linked English and German sentences':
       'Tatoeba: verknüpfte englische und deutsche Sätze',

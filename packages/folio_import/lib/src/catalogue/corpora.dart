@@ -1,5 +1,44 @@
 part of '../catalogue.dart';
 
+const _iahltKnessetRepo = 'IAHLT/UD_Hebrew-IAHLTKnesset';
+const _iahltKnessetRevision = '604cb05eacc95e2fc83a5b7b888815f22953b829';
+
+final CatalogueEntry _iahltKnesset = CatalogueEntry(
+  3.3,
+  () => PackInfo(
+    id: 'iahlt-knesset',
+    title: 'IAHLT Knesset Hebrew treebank',
+    edition: 'Knesset protocols with syntax and named entities',
+    language: 'he',
+    licence: Licence.parse('CC-BY-4.0'),
+    attribution:
+        'The Israeli Association of Human Language Technologies (IAHLT), Emmanuelle Ko, '
+        'Israel Landau, Nick Howell, Noam Ordan, Omer Strass, Shira Wigderson and '
+        'Yifat Ben Moshe, CC BY 4.0',
+    source: 'https://github.com/$_iahltKnessetRepo/tree/$_iahltKnessetRevision',
+    notes: const [
+      'Converted from the upstream CoNLL-U and BIOSE files to CrispFolio tokens.',
+      'References start with the upstream train, dev or test split and keep the sentence ID.',
+      'Use the upstream files for training. In the pack, a written word whose parts spell it '
+          'differently is kept whole, and entity labels are left out where a span could change.',
+      'Licence: https://creativecommons.org/licenses/by/4.0/',
+    ],
+  ),
+  (info, fetch) async {
+    const splits = ['train', 'dev', 'test'];
+    final [conllu, biose] = await Future.wait([
+      for (final extension in ['conllu', 'biose'])
+        fetch.all([
+          for (final split in splits)
+            raw(
+              '$_iahltKnessetRepo/$_iahltKnessetRevision/he_iahltknesset-ne-ud-$split.$extension',
+            ),
+        ]),
+    ]);
+    return importConllu(info, conllu, names: splits, preserveSentIds: true, biose: biose);
+  },
+);
+
 final CatalogueEntry _tatoebaEnDe = CatalogueEntry(
   40,
   () => PackInfo(

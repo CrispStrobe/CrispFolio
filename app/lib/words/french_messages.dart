@@ -79,6 +79,8 @@ const frenchMessages = {
   'unjoined line/page-break hyphen': 'trait de coupure de ligne ou de page non résolu',
   'vocalic V in capitals (→ {0})': 'V vocalique en capitales (→ {0})',
   'Failed to download font ({0}): HTTP {1}': 'Impossible de télécharger la police ({0}) : HTTP {1}',
+  'BIOSE has extra sentences in {0}': 'BIOSE contient des phrases supplémentaires dans {0}',
+  'BIOSE words do not match CoNLL-U in {0}': 'Les mots BIOSE ne correspondent pas à CoNLL-U dans {0}',
 
   // Kinds of aids
   'Dictionaries': 'Dictionnaires',
