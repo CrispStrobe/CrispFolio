@@ -659,6 +659,31 @@ void main() {
     expect('$fetched', endsWith('/texts/PG003/works/de_divinis_nominibus.md'));
     expect(Pack.open(made.pack.build()).passageText(0), 'Ἀλλ᾽ ὅπως');
   });
+  test('openMGH and Salamanca licensed TEI volumes are downloadable', () async {
+    for (final id in ['openmgh', 'salamanca']) {
+      final collection = named(id);
+      final works = await worksOf(collection);
+      expect(works, isNotEmpty);
+      expect(works.every((w) => w.licence == 'CC-BY-4.0'), isTrue);
+      final w = works.first;
+      final entry = collection.entry(w);
+      expect(entry.info().licence.storeSafe, isTrue);
+      Uri? fetched;
+      final built = await entry.build((uri, {range}) async {
+        fetched = uri;
+        return utf8.encode(
+          '<TEI><text><body><div n="1">'
+          '<ab><pb n="4"/>De fide et spe.</ab>'
+          '</div></body></text></TEI>',
+        );
+      });
+      expect(fetched?.host, 'huggingface.co');
+      expect(fetched?.pathSegments[4], 'e5fb8b807f6e71cbb75c7d49a0fa269c519cb131');
+      expect(fetched?.path, endsWith(w.place));
+      expect(Pack.open(built.pack.build()).passageText(0), 'De fide et spe.');
+    }
+  });
+
   test('Vetera Novis collections mirror the licensed work sets', () async {
     final safe = await worksOf(named('vetera-novis'));
     expect(safe, hasLength(241));
