@@ -49,6 +49,7 @@ const germanMessages = {
   'Aramaic': 'Aramäisch',
   'Classical Syriac': 'Klassisches Syrisch',
   'Syriac': 'Syrisch',
+  'Several languages': 'Mehrere Sprachen',
   'Coptic': 'Koptisch',
   'Ottoman Turkish': 'Osmanisches Türkisch',
   'Urdu': 'Urdu',

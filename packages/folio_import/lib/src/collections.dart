@@ -4,6 +4,7 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
 import 'anthology.dart';
+import 'athenaeus.dart';
 import 'aristotle.dart';
 import 'ben_yehuda.dart';
 import 'catalogue.dart';
@@ -18,6 +19,7 @@ import 'hadith.dart';
 import 'hq_etext.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
+import 'mgh.dart';
 import 'migne.dart';
 import 'migne_greek.dart';
 import 'ocr.dart';
@@ -379,6 +381,7 @@ Future<ImportResult> Function(PackInfo, Work, Loader) _cts(String repository) =>
       // The Catenae Graecorum Patrum in Novum Testamentum.
       if (work.id.startsWith('tlg4102.')) return importCatena(source, info);
       if (work.id.startsWith('tlg7000.')) return importAnthology(source, info);
+      if (work.id.startsWith('tlg0008.tlg001.')) return importAthenaeus(source, info);
       return importTei(source, info, cited: true);
     };
 
@@ -445,15 +448,17 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 // preserves the original TEI and each readable volume separately.
 const _medievalCommit = 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3';
 
+Future<String> _medievalSource(Work work, Loader fetch) => fetch(
+  Uri.https(
+    'huggingface.co',
+    '/datasets/cstr/crispfolio-sources/resolve/$_medievalCommit/${work.place}',
+  ),
+);
+
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
   var document = 0;
   return importTei(
-    await fetch(
-      Uri.https(
-        'huggingface.co',
-        '/datasets/cstr/crispfolio-sources/resolve/$_medievalCommit/${work.place}',
-      ),
-    ),
+    await _medievalSource(work, fetch),
     info,
     paragraphs: true,
     // Charter corpora may omit numbering on sibling TEI texts. Use unique
@@ -1317,7 +1322,7 @@ final List<Collection> collections = [
       'Publisher-supplied TEI edition texts; not raw OCR. Collections are indexed by printed volume.',
       'The original TEI retains the editorial structure, page markers and annotations.',
     ],
-    build: _medievalEtext,
+    build: (info, work, fetch) async => importMgh(await _medievalSource(work, fetch), info),
   ),
   Collection(
     id: 'salamanca',

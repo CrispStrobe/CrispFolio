@@ -870,6 +870,17 @@ def vetera_novis(collection):
                   *(('bible', LATIN_BOOKS[w['slug']], 'vul') if w.get('author') == 'Sacred Scripture' else ()))
 
 
+# What the text of these editions is in that the mirror has as `mul`, because their editor, some lines or
+# the margin have another language. Counted by common words: of the charters, 14 to 18 of 100 words are such
+# Latin ones and less than 1 German. Of those, only Alexander of Roes (bsb00000646) is in two languages.
+# Without a language there are no dictionaries and no forms of words.
+MAIN_LANGUAGE = {
+    **{f'bsb{n:08d}': 'la' for n in (356, 359, 361, 435, 457, 458, 459, 461, 463, 464, 617, 628, 634,
+                                     695, 723, 2026, 2027, 66349)},
+    'W0005': 'es', 'W0029': 'la', 'W0053': 'es', 'W0112': 'es',
+}
+
+
 def medieval_etexts(provider):
     data = json.loads(read(HERE + '/tool/medieval_etexts.json'))
     for w in data['editions']:
@@ -882,7 +893,10 @@ def medieval_etexts(provider):
             suffix = ('-v' + v['variant'].rsplit('-v', 1)[1]) if volume else ''
             title = w['title'] + (f' (vol. {volume})' if volume else '')
             label = w['edition'] + ((' · ' + w['year']) if w['year'] else '')
-            yield row(provider + '.' + w['id'].lower() + suffix, v['language'], v['bytes'],
+            language = v['language']
+            if language == 'mul':
+                language = MAIN_LANGUAGE.get(w['id'], language)
+            yield row(provider + '.' + w['id'].lower() + suffix, language, v['bytes'],
                       w['author'], title, label, v['path'], w['licence'], w['credit'],
                       group=w['title'] if volume else '', description=w['quality'],
                       source_url=w['source_url'])

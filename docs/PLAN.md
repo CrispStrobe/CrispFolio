@@ -111,9 +111,10 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 
 Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, source and edition:
 
-- Extend the `speaker` layer to quotations in Athenaeus. Check the remaining
-  Plato and GLAUx dialogues for speaker names embedded in the text.
-
+- Identify the remaining anonymous quotations in Athenaeus and extend
+  speaker attribution to Gellius, Macrobius, Plato and GLAUx.
+- Match new Arabic, Hebrew and early modern works to existing editions.
+  Check the four charter volumes for remnants of inline note markers.
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
 - **FD-30**. Decide whether to retain both Hebrew models for the Bible using

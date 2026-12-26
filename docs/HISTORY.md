@@ -84,6 +84,24 @@ Completed plan items and lanes, newest first.
   `flutter test --no-pub -j 1 --dart-define=STUDY_FIXTURES=/path/to/files test/study_live.dart`.
 - **Local language analysis.** The desktop reader and `folio nlp` can analyze Arabic, Ancient Greek, Hebrew, Persian and Latin. Pasted text also works without a book. The reader keeps predictions separate from edited readings. The CLI exposes the reader's word inspection, verse scanning and CAMeL ranking through `inspect`, `metre` and `word --readings`. See [model setup and limitations](crispnlp.md).
 
+- **The MGH beside the other editions.** 33 volumes of openMGH now stand under each of the 155 works that they hold, too, 136 of them with the
+  page where it begins: Paul the Deacon's *Historia Langobardorum* and Erchempert in the *Scriptores rerum Langobardicarum*, the lives by
+  Alcuin and Walahfrid in the *Passiones*, all of Claudian, Ausonius and Ennodius. Found by comparing the words of all volumes with those of 3,700
+  Latin texts, not by their titles. 20 volumes with one main work are editions of it, such as Einhard's *Vita Caroli Magni*, and eleven authors who stood there
+  under two names, `Hincmarus Remensis` and `Hincmar of Reims`, have one.
+- **The volumes of the MGH can be cited.** All 153 of openMGH were divided only by their books, so that Thietmar's chronicle was one
+  passage of 140,000 words. Now each page is one, as everybody cites them: `55`, and `55.2` where a second part begins on it, with
+  the works in a volume as headings. The 13 volumes of charters go by the numbers of these, `5` or `Lo_II.5`, with the date in the
+  heading, which was left out before. Where the edition only records a lost charter, the import says so. Words divided at the end
+  of a line were two in 180,000 places (`quo- modo`), and no search found them. They are one now, but for 59 that the source has wrong.
+  18 volumes, all charters among them, and six of the School of Salamanca counted as texts in several languages, and so had no dictionary
+  and no forms of words. They are Latin or Spanish texts now.
+- **Whom Athenaeus quotes.** In the *Deipnosophistae*, 2,635 of the 3,107 set-off quotations in Kaibel's edition, and 2,507 of 3,053 in
+  Gulick's, now know who wrote them (`athenaeus_quotes.dart`): 195 authors. `speaker:Alexis ιχθυς` finds only verses of Alexis, and
+  about thirty poets who had no text here, such as Archestratus, Hermesianax and Strattis, stand among the authors with the
+  place of their first verses (*Apud Athenaeum*). The names are those that Athenaeus gives before a quotation. Where Kaibel refers to a page of
+  Kock's comic fragments, the name was right in 96 of 100, and there the page decides; the others were read through where no
+  reference confirms them, and wherever a second name stands near. Where he doubts, `Antiphanes or Alexis`, nobody is named, and the words count as those of Athenaeus.
 - **Who speaks in plays and dialogues.** 296 texts from Perseus say it at each turn: Aeschylus, Sophocles, Euripides, Aristophanes,
   Plautus, Terence, Seneca, Cicero, Plato and Lucian, many in English, too. The import now keeps it in the layer `speaker`, at every
   word, and so `speaker:Σωκράτης αρετη` finds only what Socrates says himself, even in a section where Meno answers him.

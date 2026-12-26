@@ -866,7 +866,7 @@ void main() {
         });
         expect(newUrl?.pathSegments[4], 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3');
         expect(newUrl?.path, endsWith(newWork.place));
-        expect(newWork.language, id == 'openmgh' ? 'mul' : 'es');
+        expect(newWork.language, id == 'openmgh' ? 'la' : 'es');
       }
       final w = works.first;
       final entry = collection.entry(w);
