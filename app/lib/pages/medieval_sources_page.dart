@@ -1,6 +1,8 @@
 import 'dart:convert';
+import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' as widgets;
 import 'package:folio_core/folio_core.dart' show EditionGapDashboard;
 import 'package:folio_import/folio_import.dart';
 import 'package:http/http.dart' as http;
@@ -80,6 +82,25 @@ class MedievalWitness {
     return scan is int && scan >= 1 && scan <= count ? scan - 1 : 0;
   }
 
+  /// Labels are reviewed individually. No assumption of continuous foliation.
+  Map<int, String> get landmarks {
+    final raw = data['landmarks'];
+    if (raw is! Map<Object?, Object?>) return const {};
+    final result = <int, String>{};
+    for (final entry in raw.entries) {
+      final scan = int.tryParse('${entry.key}');
+      final label = entry.value;
+      if (scan != null &&
+          scan >= 1 &&
+          scan <= count &&
+          label is String &&
+          label.trim().isNotEmpty) {
+        result[scan - 1] = label.trim();
+      }
+    }
+    return result;
+  }
+
   Set<String> get hosts => _hosts[value('provider')] ?? const {};
   bool get cleared =>
       status == 'cleared' &&
@@ -90,7 +111,7 @@ class MedievalWitness {
   bool matches(String query) {
     final text =
         '$author $title $shelfmark ${value('group')} ${value('note')} '
-        '${value('id')} ${value('kind')}';
+        '${value('id')} ${value('kind')} ${landmarks.values.join(' ')}';
     return query.toLowerCase().split(RegExp(r'\s+')).every(text.toLowerCase().contains);
   }
 }
@@ -320,6 +341,37 @@ class _FacsimilePage extends StatefulWidget {
 class _FacsimilePageState extends State<_FacsimilePage> {
   late final _manifest = _loadManifest(widget.entry);
   late int _index = widget.entry.openingIndex;
+  int? _preview;
+  bool _boost = false;
+
+  // Anchor white at 255 so faint microfilm strokes darken. Display only.
+  static const _contrast = ui.ColorFilter.matrix(<double>[
+    3,
+    0,
+    0,
+    0,
+    -510,
+    0,
+    3,
+    0,
+    0,
+    -510,
+    0,
+    0,
+    3,
+    0,
+    -510,
+    0,
+    0,
+    0,
+    1,
+    0,
+  ]);
+
+  void _go(int index) => setState(() {
+    _preview = null;
+    _index = index;
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -329,14 +381,29 @@ class _FacsimilePageState extends State<_FacsimilePage> {
       children: [
         Later(_manifest, (manifest) {
           final canvas = manifest.canvases[_index];
+          final image = Image.network(
+            _imageAddress(widget.entry, canvas),
+            fit: BoxFit.contain,
+            errorBuilder: (context, error, stackTrace) => Message('$error'),
+          );
           return Column(
             children: [
+              Wrap(
+                alignment: WrapAlignment.center,
+                children: [
+                  for (final mark in widget.entry.landmarks.entries)
+                    TextButton(
+                      onPressed: mark.key == _index ? null : () => _go(mark.key),
+                      child: Text(mark.value),
+                    ),
+                ],
+              ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   IconButton(
                     tooltip: tr('Previous page'),
-                    onPressed: _index == 0 ? null : () => setState(() => _index--),
+                    onPressed: _index == 0 ? null : () => _go(_index - 1),
                     icon: const Icon(Icons.chevron_left),
                   ),
                   Flexible(
@@ -346,17 +413,20 @@ class _FacsimilePageState extends State<_FacsimilePage> {
                     tooltip: tr('Next page'),
                     onPressed: _index + 1 == manifest.canvases.length
                         ? null
-                        : () => setState(() => _index++),
+                        : () => _go(_index + 1),
                     icon: const Icon(Icons.chevron_right),
                   ),
                 ],
               ),
               if (manifest.canvases.length > 1)
                 Slider(
-                  value: _index.toDouble(),
+                  value: (_preview ?? _index).toDouble(),
+                  label: '${(_preview ?? _index) + 1}',
                   max: (manifest.canvases.length - 1).toDouble(),
                   divisions: manifest.canvases.length - 1,
-                  onChanged: (value) => setState(() => _index = value.round()),
+                  // Avoid downloading every intervening canvas during a drag.
+                  onChanged: (value) => setState(() => _preview = value.round()),
+                  onChangeEnd: (value) => _go(value.round()),
                 ),
               SizedBox(
                 height: 520,
@@ -364,12 +434,16 @@ class _FacsimilePageState extends State<_FacsimilePage> {
                   key: ValueKey(canvas.id),
                   minScale: 1,
                   maxScale: 6,
-                  child: Image.network(
-                    _imageAddress(widget.entry, canvas),
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) => Message('$error'),
-                  ),
+                  child: _boost
+                      ? widgets.ColorFiltered(colorFilter: _contrast, child: image)
+                      : image,
                 ),
+              ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(tr('Darken faint ink')),
+                value: _boost,
+                onChanged: (value) => setState(() => _boost = value),
               ),
               SelectableText(canvas.id),
               Credit('${widget.entry.credit}\n${manifest.rights}'),

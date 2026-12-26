@@ -44,6 +44,26 @@ Map<String, Object?> manifest({String? rights = pd, String? pageRights, String? 
 };
 
 void main() {
+  test('landmarks map only valid scan numbers to zero-based indices', () {
+    final witness = MedievalWitness({
+      ...source.data,
+      'canvases': 217,
+      'landmarks': {
+        '0': 'before',
+        '5': 'In II Sententiarum',
+        '127': 'Quodlibet · 61r',
+        '217': 'end',
+        '218': 'after',
+        '12': ' ',
+        '16': 42,
+        'bad': 'invalid',
+      },
+    });
+    expect(witness.landmarks, {4: 'In II Sententiarum', 126: 'Quodlibet · 61r', 216: 'end'});
+    expect(witness.matches('Quodlibet 61r'), isTrue);
+    expect(source.landmarks, isEmpty);
+  });
+
   test('opening scans use one-based canvas numbers within the witness', () {
     expect(source.openingIndex, 0);
     for (final scan in [null, 0, -1, 401, '28', 28.5]) {

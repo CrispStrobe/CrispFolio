@@ -18,6 +18,7 @@ import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
+import 'medieval_ocr.g.dart' deferred as medieval_ocr;
 import 'midrash.g.dart' deferred as midrash;
 import 'migne_carolingian.g.dart' deferred as migne_carolingian;
 import 'migne_fathers.g.dart' deferred as migne_fathers;
@@ -37,6 +38,7 @@ import 'public_domain.g.dart' deferred as public_domain;
 import 'scta.g.dart' deferred as scta;
 import 'sefaria.g.dart' deferred as sefaria;
 import 'sefaria_classics.g.dart' deferred as sefaria_classics;
+import 'sefaria_vocalized.g.dart' deferred as sefaria_vocalized;
 import 'syriac.g.dart' deferred as syriac;
 import 'tosefta.g.dart' deferred as tosefta;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
@@ -96,6 +98,9 @@ Future<String> rowsOf(String collection) async {
     case 'patrologia-graeca-works':
       await patrologia_graeca_works.loadLibrary();
       return patrologia_graeca_works.rows;
+    case 'medieval-ocr':
+      await medieval_ocr.loadLibrary();
+      return medieval_ocr.rows;
     case 'vetera-novis':
       await vetera_novis.loadLibrary();
       return vetera_novis.rows;
@@ -120,6 +125,9 @@ Future<String> rowsOf(String collection) async {
     case 'sefaria-classics':
       await sefaria_classics.loadLibrary();
       return sefaria_classics.rows;
+    case 'sefaria-vocalized':
+      await sefaria_vocalized.loadLibrary();
+      return sefaria_vocalized.rows;
     case 'midrash':
       await midrash.loadLibrary();
       return midrash.rows;
