@@ -65,6 +65,7 @@ void main() {
     expect(pack.layer('camelCandidates')!.value(0), '');
     expect(pack.layer('camelCandidates')!.value(1), raw);
     expect(pack.searchLayers, isNot(contains('camelCandidates')));
+    expect(pack.token(1)['camelCandidates'], raw);
     final corrected = Pack.open(withReading(pack, [1], 'النُّبُوَّةِ'));
     expect(corrected.layer('text')!.value(1), 'النبوة');
     expect(shownWholeWord(corrected, 1), 'النُّبُوَّةِ');

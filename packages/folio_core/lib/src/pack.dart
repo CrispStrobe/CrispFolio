@@ -519,6 +519,8 @@ class Pack {
   Map<String, String> token(int token) => {
     for (final name in searchLayers)
       if (layer(name)!.value(token) case final v when v.isNotEmpty) name: v,
+    if (layer('camelCandidates')?.value(token) case final String raw when raw.isNotEmpty)
+      'camelCandidates': raw,
   };
 
   /// The page [token] is on, if the source marks pages.
