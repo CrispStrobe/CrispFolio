@@ -18,6 +18,21 @@ void main() {
     root = here!.resolve('../../../');
   });
 
+  test('the books of an edition, in order', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    List<String> books(String id) => [
+      for (final a in corpus.authors)
+        for (final w in a.works) ...w.booksWith(id).map((t) => t.id),
+    ];
+    expect(books('latin-library.varro-ll9'), [
+      for (var n = 5; n <= 10; n++) 'latin-library.varro-ll$n',
+    ]);
+    // Neither the fragments nor the edition that is one text.
+    expect(books('latin-library.varro-frag'), isEmpty);
+    expect(books('lacus-curtius.varro'), isEmpty);
+    expect(books('pg57.hom-in-matthaeum-01'), hasLength(90));
+  });
+
   test('every title of the list leads texts to their work', () async {
     final scans = File.fromUri(root.resolve('app/assets/medieval_sources.json'));
     final corpus = Corpus.of([

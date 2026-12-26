@@ -159,6 +159,7 @@ const french = {
   'Preparing for reading and search': 'Préparation pour la lecture et la recherche',
   '{0} of {1}': '{0} sur {1}',
   'Read {0}': 'Lire {0}',
+  'Download all {0} books ({1})': 'Télécharger les {0} livres ({1})',
   'Download {0}': 'Télécharger {0}',
   '{0} more': 'Encore {0}',
   'Analysed by a program: {0}': 'Analysé par un programme : {0}',
@@ -347,6 +348,7 @@ const french = {
   'Prepare {0}': 'Préparer {0}',
   'Next: {0}': 'Suite : {0}',
   'Go on with {0}': 'Poursuivre {0}',
+  'Search in all books of {0}': 'Chercher dans tous les livres de {0}',
   'Search in all your texts': 'Rechercher dans tous vos textes',
   'Nothing in {0}': 'Rien dans {0}',
   'Not searched, because the words are not analysed there: {0}':

@@ -25,6 +25,28 @@ Future<void> getEntry(Shelf shelf, CatalogueEntry entry) async {
   );
 }
 
+/// Downloads the books of an edition one after another. What is here stays if somebody
+/// stops it or one fails, and what is missing can be fetched later.
+Future<void> getBooks(Shelf shelf, String title, List<CatalogueEntry> books) {
+  final cancel = CancellationToken();
+  var done = 0;
+  return _tell(
+    shelf,
+    tr('Downloading {0}', [title]),
+    () async {
+      for (final book in books) {
+        cancel.throwIfCancelled();
+        if (!shelf.has(book.info().id)) await shelf.install(book, cancel: cancel);
+        done++;
+      }
+    }(),
+    done: tr('{0} is ready', [title]),
+    failed: tr('{0} could not be downloaded.', [title]),
+    progress: () => done / books.length,
+    onCancel: cancel.cancel,
+  );
+}
+
 /// The size is approximate, so the end of it is left open.
 double? _share(Shelf shelf, CatalogueEntry entry) {
   final share = (shelf.downloads[entry.info().id] ?? 0) / 1e6 / entry.megabytes;

@@ -93,6 +93,18 @@ void main() {
     );
     await tester.tap(find.text('Lingua Latina VIIII').first);
     await tester.pumpAndSettle();
+    // A search takes both, if somebody wants that.
+    await tester.tap(find.byTooltip('Search in Lingua Latina VIIII'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'verba');
+    await tester.tap(find.text('Search in all books of De lingua Latina'));
+    await tester.pumpAndSettle();
+    expect(find.text('Lingua Latina VIIII'), findsOneWidget);
+    expect(find.text('Lingua Latina X'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Next: Lingua Latina X'));
     await tester.pumpAndSettle();
     // It is the last one.
