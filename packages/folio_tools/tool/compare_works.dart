@@ -11,8 +11,6 @@
 /// Translations of the same work share next to nothing.
 library;
 
-import 'dart:io';
-
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/io.dart';
