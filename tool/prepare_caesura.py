@@ -15,6 +15,16 @@ from pathlib import Path
 from prepare_latin_hexameter import existing, key, plain
 
 BOOKS = {
+    "greek_offset": {
+        "iliad7": "323e92f9830ffcb218e69f1c5982691d0d48f3819f0e2c10e27f45e40c8b5778",
+        "odyssey7": "6699426b809893c3ecd0e363d8ef4cd157093d3d4165baeea59b57b6604f1a8c",
+    },
+    "latin_offset": {
+        "aen2": "f9260ad406b0d65d4464c35cf75ccf3fbdae94997d2ce588cdb43bb2678a5fae",
+        "geo1": "d64e5e247f15182c7fcb56b7829978cb14b0202c256602b37a62b72801bc66a1",
+        "met8": "d727abdd724eab35d74923e3da58d00daf1b247cccebc58236e32d415f57e6df",
+        "lucretius5": "08e646a82ba2daa8fc5d23d40e04760f71e40c5a57870170b89bc1e4e60eb546",
+    },
     "greek_boundary": {
         "iliad3": "8bcc5bb0e8f0a8945f52b4b6642d5dcc057e0f6d35f2b2d55a0c1dab1c4a42b4",
         "iliad11": "bfeb562dd9095f699aa7139770792108b5cc3e73442e5691607162ca5448e395",
@@ -165,9 +175,9 @@ def reference(line, language):
     return result
 
 
-GREEK = ("grc", "greek_next", "greek_recall", "greek_mixed", "greek_boundary")
+GREEK = ("grc", "greek_next", "greek_recall", "greek_mixed", "greek_boundary", "greek_offset")
 LATIN = ("la", "confirm", "latin_next", "latin_mixed", "latin_final",
-         "latin_check", "latin_recall", "latin_marks", "latin_followup", "latin_boundary")
+         "latin_check", "latin_recall", "latin_marks", "latin_followup", "latin_boundary", "latin_offset")
 
 
 def prepare(folder, split):
