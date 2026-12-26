@@ -23,7 +23,14 @@
       "metadata_rights": "https://creativecommons.org/publicdomain/zero/1.0/",
       "metadata_rights_evidence": "https://www.digitale-sammlungen.de/de/details/bsb00106067",
       "manifest_evidence": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00106067/manifest",
-      "opening_scan": 7
+      "opening_scan": 7,
+      "readings": [
+        {
+          "title": "Quaestiones super quattuor libros Sententiarum",
+          "language": "la",
+          "scope": "II–III"
+        }
+      ]
     },
     {
       "id": "bsb00038569",
@@ -46,7 +53,14 @@
       "manifest_sha256": "39c1eba3a2bfcd1443400b398f909c92109ca858c4e83bd2781a7f5a7544abac",
       "metadata_rights": "https://creativecommons.org/publicdomain/zero/1.0/",
       "metadata_rights_evidence": "https://www.digitale-sammlungen.de/de/details/bsb00038569",
-      "manifest_evidence": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00038569/manifest"
+      "manifest_evidence": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00038569/manifest",
+      "readings": [
+        {
+          "title": "Sententiarum libri quattuor",
+          "language": "la",
+          "scope": "I"
+        }
+      ]
     },
     {
       "id": "bsb00083909",
@@ -74,7 +88,19 @@
       "landmarks": {
         "5": "In II Sententiarum",
         "127": "Quodlibet · 61r"
-      }
+      },
+      "readings": [
+        {
+          "title": "In librum II Sententiarum",
+          "language": "la",
+          "scan": 5
+        },
+        {
+          "title": "Quaestiones quodlibetales",
+          "language": "la",
+          "scan": 127
+        }
+      ]
     },
     {
       "id": "bsb00140532",
@@ -107,7 +133,33 @@
         "97": "IV · 46v",
         "158": "Explicit · 77r",
         "160": "Psalmi · 78r"
-      }
+      },
+      "readings": [
+        {
+          "author": "Bernardus Lombardi (attributed)",
+          "title": "In Sententias · I",
+          "language": "la",
+          "scan": 28
+        },
+        {
+          "author": "Bernardus Lombardi (attributed)",
+          "title": "In Sententias · II",
+          "language": "la",
+          "scan": 48
+        },
+        {
+          "author": "Anonymous / disputed",
+          "title": "In Sententias · III — Bernardus Lombardi?",
+          "language": "la",
+          "scan": 78
+        },
+        {
+          "author": "Bernardus Lombardi (attributed)",
+          "title": "In Sententias · IV",
+          "language": "la",
+          "scan": 97
+        }
+      ]
     },
     {
       "id": "bsb00033085",
@@ -203,7 +255,13 @@
         "kind": "intermediary_source_at_author_level",
         "evidence": "https://digi.hadw-bw.de/view/sbhadwphkl_1936_1937_2/0056",
         "note": "Koch documents Cusanus use of Aldobrandinus; this fragment is not demonstrated to be his copy or a cited passage."
-      }
+      },
+      "readings": [
+        {
+          "title": "Scala fidei — sermons on the Creed",
+          "language": "la"
+        }
+      ]
     },
     {
       "id": "f-dzl4",
@@ -245,7 +303,14 @@
       "image_rights": "https://creativecommons.org/publicdomain/mark/1.0/",
       "canvases": 2,
       "manifest_sha256": "cb012f659579d4b0da528a9c45e39c81caa07a15ba2168a31cf500179ab6d14e",
-      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-u0ji/manifest.json"
+      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-u0ji/manifest.json",
+      "readings": [
+        {
+          "title": "Commentarium in quattuor libros Sententiarum",
+          "language": "la",
+          "author": "Francis of Mayronis"
+        }
+      ]
     },
     {
       "id": "f-jdwh",
@@ -266,7 +331,13 @@
       "image_rights": "https://creativecommons.org/publicdomain/mark/1.0/",
       "canvases": 4,
       "manifest_sha256": "43d654faee926ced2f06a43f22bdbf32b73ed2a2ae0b1cca147521cbf409ad0f",
-      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-jdwh/manifest.json"
+      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-jdwh/manifest.json",
+      "readings": [
+        {
+          "title": "In quartum librum Sententiarum Petri Lombardi",
+          "language": "la"
+        }
+      ]
     },
     {
       "id": "f-wpad",
@@ -308,7 +379,13 @@
       "image_rights": "https://creativecommons.org/licenses/by/4.0/",
       "canvases": 5,
       "manifest_sha256": "9595a2cffa0f3787dd1bd1d4941e0d48629752412a48b0b7e0b2ee9f985ab313",
-      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-boxn/manifest.json"
+      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-boxn/manifest.json",
+      "readings": [
+        {
+          "title": "Commentarius in secundum librum Sententiarum",
+          "language": "la"
+        }
+      ]
     },
     {
       "id": "f-ylvg",
@@ -329,7 +406,13 @@
       "image_rights": "https://creativecommons.org/publicdomain/mark/1.0/",
       "canvases": 2,
       "manifest_sha256": "22031802570bd6964b0b0ccb7ce4b3f3fbc634259d56429562b303e92a06885e",
-      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-ylvg/manifest.json"
+      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-ylvg/manifest.json",
+      "readings": [
+        {
+          "title": "Commentarius in secundum librum Sententiarum",
+          "language": "la"
+        }
+      ]
     },
     {
       "id": "f-ukx6",
@@ -350,7 +433,13 @@
       "image_rights": "https://creativecommons.org/publicdomain/mark/1.0/",
       "canvases": 8,
       "manifest_sha256": "91474318f1e451be634b997c6a2915da2e087345994e4f415aef8d675c37ca7c",
-      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-ukx6/manifest.json"
+      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-ukx6/manifest.json",
+      "readings": [
+        {
+          "title": "Von zweierlei Wegen; unidentified text",
+          "language": "gmh"
+        }
+      ]
     },
     {
       "id": "f-e2vn",
@@ -434,7 +523,13 @@
       "image_rights": "https://creativecommons.org/publicdomain/mark/1.0/",
       "canvases": 2,
       "manifest_sha256": "0191684176ed8d6dd82f7c3033e4046299f8fd254aca6fcfd7c74ffdc02b219d",
-      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-4gqc/manifest.json"
+      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-4gqc/manifest.json",
+      "readings": [
+        {
+          "title": "Commentarius in quattuor libros Sententiarum — reconstruction",
+          "language": "la"
+        }
+      ]
     },
     {
       "id": "pal156",
@@ -561,10 +656,10 @@
       "provider": "wroclaw",
       "manifest": "",
       "credit": "Biblioteka Uniwersytecka we Wrocławiu, I F 724",
-      "note": "Public-domain PDF, 203 pages. Folio 163ra begins in the left column of the right-hand leaf on PDF page 166. IIIF support pending.",
+      "note": "Public-domain PDF, 203 pages. Caro enim concupiscit adversus spiritum begins at 163ra, left column of the right-hand leaf on PDF page 166.",
       "editorial_status": "unknown",
-      "status": "pending",
-      "checked": "2026-12-25",
+      "status": "cleared",
+      "checked": "2026-12-26",
       "rights_evidence": "https://bibliotekacyfrowa.pl/dlibra/publication/32901/",
       "image_rights": "https://creativecommons.org/publicdomain/mark/1.0/",
       "pdf_url": "https://bibliotekacyfrowa.pl/Content/41059/PDF/document.pdf#page=166",
@@ -573,7 +668,16 @@
         "kind": "reported_textual_dependence",
         "evidence": "https://doi.org/10.11588/diglit.41989#0059",
         "note": "Koch compares this sermon with Spiritu ambulate (7 September 1455), Vat. lat. 1245, f. 116va. The copy Cusa used remains unidentified."
-      }
+      },
+      "pdf_pages": 203,
+      "pdf_sha256": "d89a662719ec895d5e5f54aae4c3faf079e5eb0c681b2c4f5e2521a4aa2d83e4",
+      "readings": [
+        {
+          "title": "Opus sermonum de tempore",
+          "language": "la",
+          "scope": "163ra · Caro enim concupiscit adversus spiritum"
+        }
+      ]
     },
     {
       "id": "innsbruck-sermons",
@@ -645,7 +749,13 @@
       "image_rights": "https://creativecommons.org/publicdomain/mark/1.0/",
       "canvases": 2,
       "manifest_sha256": "75cd0c2e60d86d7e7459c676bef29fefecc3cf8ed5e4f3f88e7aa85c71ca82b2",
-      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-fdre/manifest.json"
+      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-fdre/manifest.json",
+      "readings": [
+        {
+          "title": "Commentary on the four books of the Sentences",
+          "language": "la"
+        }
+      ]
     },
     {
       "id": "f-7odh",
@@ -666,7 +776,13 @@
       "image_rights": "https://creativecommons.org/publicdomain/mark/1.0/",
       "canvases": 4,
       "manifest_sha256": "7ae57a8cfa4d22e727ef679bbfdf1a3259383b420a26cd3eb3ca79d231c8e9d3",
-      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-7odh/manifest.json"
+      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-7odh/manifest.json",
+      "readings": [
+        {
+          "title": "Commentary on the four books of the Sentences",
+          "language": "la"
+        }
+      ]
     },
     {
       "id": "f-r4bb",
@@ -687,7 +803,13 @@
       "image_rights": "https://creativecommons.org/publicdomain/mark/1.0/",
       "canvases": 2,
       "manifest_sha256": "2783188c86ace7d99d2b750169d59e84a92dbf08f36cc049b9537c82d92325b5",
-      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-r4bb/manifest.json"
+      "manifest_evidence": "https://fragmentarium.ms/metadata/iiif/F-r4bb/manifest.json",
+      "readings": [
+        {
+          "title": "Scriptum super libros Sententiarum",
+          "language": "la"
+        }
+      ]
     },
     {
       "id": "cus-96",
