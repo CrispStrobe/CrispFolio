@@ -8,13 +8,16 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
-from mirror_arabic_vocalized import edition, get, publish, sha
+from mirror_arabic_vocalized import edition, get, publish, sha, stats
 
 URL = ("https://raw.githubusercontent.com/CrispStrobe/CrispFolio/"
        "a193c28a19584b1846be04f6c5f6077b1e7e5d45/ar-voc-thaqalayn.zip")
 DIGEST = "8a05b3b2b538664ea0a18122b215a243ed4d2d9c87ac77120416720454d08ce5"
 AUDIT = "d779affa11c524e6715645ca10e0426ca1b83978c88edaca3b96ee870e3f9fa9"
 TERMS = "https://thaqalayn.com/terms"
+# This immutable release predates counting Persian kaf and yeh in Arabic words.
+# Recompute the published counts using its original tokenization.
+ARCHIVE_WORD = re.compile(r"[\u0621-\u063a\u0641-\u064a\u0671][\u0621-\u063a\u0641-\u0652\u0671]*")
 EXPECTED = {
     "al-sharif-al-radi/nahj-al-balagha/thaqalayn/ar-vocalized": (32, 2259),
     "al-saduq/sifat-al-shia/thaqalayn/ar-vocalized": (26, 71),
@@ -52,6 +55,7 @@ def verify(raw):
             rebuilt, canonical = edition(dict(author_id=a["id"], author=a["name"],
                     work_id=w["work"], title=w["title"]), "thaqalayn", v["variant"],
                     rows, s["url"], v["credit"], v["licence"], v["notes"])
+            canonical["variants"]["coverage"] = stats(rows, word_pattern=ARCHIVE_WORD)
             if rebuilt != data or any(v.get(k) != val for k, val in canonical["variants"].items()):
                 raise ValueError("payload metadata mismatch")
             if any(record[k] != canonical[k] for k in ("authors", "works", "sources")):

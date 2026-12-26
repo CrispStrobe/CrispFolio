@@ -19,7 +19,7 @@ from urllib.request import urlopen
 REGISTRY = Path(__file__).with_name("arabic_vocalized_sources.json")
 TARGET = "cstr/crispfolio-sources"
 TABLES = ("authors", "works", "sources", "variants")
-WORD = re.compile(r"[\u0621-\u063a\u0641-\u064a\u0671][\u0621-\u063a\u0641-\u0652\u0671]*")
+WORD = re.compile(r"[\u0621-\u063a\u0641-\u064a\u0671\u06a9\u06cc][\u0621-\u063a\u0641-\u0652\u0671\u06a9\u06cc]*")
 MARK = re.compile(r"[\u064b-\u0652]")
 VOWEL = re.compile(r"[\u064b-\u0650\u0652]")
 FINAL = re.compile(r"[\u064b-\u0652]+$")
@@ -40,10 +40,10 @@ def get(url):
         return response.read()
 
 
-def stats(rows):
+def stats(rows, *, word_pattern=WORD):
     words = marked = vowelled = endings = letters = marked_letters = 0
     for _, text in rows:
-        for word in WORD.findall(unicodedata.normalize("NFC", text)):
+        for word in word_pattern.findall(unicodedata.normalize("NFC", text)):
             words += 1
             marked += bool(MARK.search(word))
             vowelled += bool(VOWEL.search(word))
