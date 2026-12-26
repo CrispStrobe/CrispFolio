@@ -279,6 +279,17 @@ const germanMessages = {
   'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon': 'Vokalisierte hebräische Werke, darunter die Pflichten der Herzen in der Übersetzung von Juda ibn Tibbon, acht Bibelkommentare, zwei Midraschim, liturgische Dichtung und die Weisheit Salomos',
   'The text differs from the verified copy of {0}':
       'Der Text weicht von der geprüften Fassung von {0} ab',
+  'Missing or invalid edition revision': 'Fehlende oder ungültige Versionsangabe der Ausgabe',
+  'Invalid edition path or checksum': 'Ungültiger Dateipfad oder ungültige Prüfsumme der Ausgabe',
+  'Edition language does not match the file format':
+      'Die Sprache der Ausgabe passt nicht zum Dateiformat',
+  'Edited Arabic e-texts': 'Arabische Texteditionen',
+  'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates': 'Philosophie, Geschichte, Dichtung und Prosa von Hindawi sowie Galens arabischer Kommentar zu Hippokrates',
+  'Medieval Hebrew and Aramaic e-texts': 'Mittelalterliche hebräische und aramäische Texte',
+  'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism':
+      'Kommentare zum Führer der Unschlüssigen, Sefer Jezira, jüdisches Recht und Mystik',
+  'Vocalized Arabic texts': 'Vokalisierte arabische Texte',
+  'Seven hadith collections and two parts of an audiobook transcription with supplied vowel marks': 'Sieben Hadith-Sammlungen und zwei Teile einer Hörbuchtranskription mit Vokalzeichen der Quellen',
   'Aramaic Targums': 'Aramäische Targumim',
   'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings': 'Die aramäischen Übersetzungen der hebräischen Bibel mit Vokalzeichen: Onkelos, Jonathan zu den Propheten, Fragmente des Jeruschalmi und die zu den Schriften',
   'Hebrew commentaries on the Bible': 'Hebräische Bibelkommentare',

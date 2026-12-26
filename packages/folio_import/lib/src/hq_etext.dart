@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
+import 'hadith.dart';
 import 'loader.dart';
 import 'report.dart';
 import 'sefaria.dart';
@@ -19,14 +20,18 @@ Future<ImportResult> importHqEtext(
 ) async {
   final fields = place.split('|');
   if (fields.length != 2 || !RegExp(r'^[a-f0-9]{40}$').hasMatch(revision)) {
-    throw const FormatException('HQ edition lacks an immutable revision/pin');
+    throw const FormatException('Missing or invalid edition revision');
   }
   final [path, digest] = fields;
   if (!RegExp(
-        r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.(txt|json)$',
+        r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.(txt|json|csv)$',
       ).hasMatch(path) ||
       !RegExp(r'^[a-f0-9]{64}$').hasMatch(digest)) {
-    throw const FormatException('Invalid HQ edition path or digest');
+    throw const FormatException('Invalid edition path or checksum');
+  }
+  final json = path.endsWith('.json');
+  if (json ? info.language != 'he' && info.language != 'arc' : info.language != 'ar') {
+    throw const FormatException('Edition language does not match the file format');
   }
   final uri = Uri(
     scheme: 'https',
@@ -42,17 +47,10 @@ Future<ImportResult> importHqEtext(
   );
   final bytes = await fetch.bytes(uri);
   if (sha256.convert(bytes).toString() != digest) {
-    throw FormatException('HQ edition differs from the verified copy of ${info.title}');
+    throw FormatException('The text differs from the verified copy of ${info.title}');
   }
   final source = utf8.decode(bytes);
-  if (path.endsWith('.json')) {
-    if (info.language != 'he' && info.language != 'arc') {
-      throw const FormatException('Unexpected JSON edition language');
-    }
-    return importSefaria(source, info);
-  }
-  if (info.language != 'ar') {
-    throw const FormatException('Unexpected plain edition language');
-  }
+  if (json) return importSefaria(source, info);
+  if (path.endsWith('.csv')) return importHadith(source, info);
   return importPlain(source, info);
 }
