@@ -40,12 +40,7 @@ ImportResult importColumns(
       ];
     }
   }
-  final distances = [for (final p in pages) ...p.distances]..sort();
-  if (distances.length > 20) {
-    for (final p in pages) {
-      p.findLetters(distances[distances.length ~/ 2]);
-    }
-  }
+  _findAllLetters(pages);
   final places = _places([for (final p in pages) p.numbers], volumes.length);
   final numbers = [for (final p in places) p?.number];
   final volume = [for (final p in places) p == null ? null : volumes[p.volume]];
@@ -156,6 +151,14 @@ ImportResult importColumns(
     result.warn('page without column numbers');
   }
   return result;
+}
+
+void _findAllLetters(List<_Page> pages) {
+  final distances = [for (final p in pages) ...p.distances]..sort();
+  if (distances.length <= 20) return;
+  for (final p in pages) {
+    p.findLetters(distances[distances.length ~/ 2]);
+  }
 }
 
 /// The [rows] of a column that are in [language], `la` or `grc`, and not in the other one of
@@ -438,7 +441,10 @@ List<({int number, int volume})?> _places(List<List<int>> read, int volumes) {
 /// The number that a word in the head of a page is. A 5 of old type is often read as `$`.
 int? _numeral(String word) {
   final digits = RegExp(r'^[^\w$£]*([\d$£]{1,4})[^\w$£]*$').firstMatch(word)?[1];
-  return digits == null ? null : int.tryParse(digits.replaceAll(RegExp(r'[$£]'), '5'));
+  if (digits == null) return null;
+  final number = int.tryParse(digits.replaceAll(RegExp(r'[$£]'), '5'));
+  // No volume has nine thousand columns, but some have three thousand, and the 3 is read as a 9.
+  return number != null && number >= 9000 && number < 10000 ? number - 6000 : number;
 }
 
 final _noLetter = RegExp(r'\P{L}', unicode: true), _noCapital = RegExp(r'\P{Lu}', unicode: true);
@@ -446,7 +452,10 @@ final _noLetter = RegExp(r'\P{L}', unicode: true), _noCapital = RegExp(r'\P{Lu}'
 typedef _Word = ({String text, int left, int top, int right, int bottom});
 
 /// A line of a column, and whether it begins a paragraph.
-typedef ScannedRow = ({String text, bool starts, double y});
+typedef ScannedRow = ({String text, bool starts, double y, ScannedBox box});
+
+/// A place on the picture of a page.
+typedef ScannedBox = ({int left, int top, int right, int bottom});
 
 final _object = RegExp(r'<OBJECT [^>]*?width="(\d+)" height="(\d+)"');
 final _piece = RegExp(
@@ -476,6 +485,95 @@ Iterable<({int width, int height, List<List<_Word>> lines})> _pages(String xml) 
     }
     yield (width: int.parse(m[1]!), height: int.parse(m[2]!), lines: lines);
   }
+}
+
+/// The lines in Greek of a volume of the Patrologia Graeca whose scan was read with Latin letters: what stands in
+/// them is illegible, but their places are known, so that a program that knows Greek can read them on the picture.
+Iterable<({int width, int height, List<ScannedBox> lines})> illegibleLines(String xml) sync* {
+  for (final (i, p) in _pages(xml).indexed) {
+    final lines = <ScannedBox>[];
+    for (final part in _Page(i, p.width, p.height, p.lines).parts) {
+      final latin = {for (final r in legibleRows(part.rows, 'la')) r.y};
+      lines.addAll([
+        for (final r in part.rows)
+          if (!latin.contains(r.y)) r.box,
+      ]);
+    }
+    yield (width: p.width, height: p.height, lines: lines);
+  }
+}
+
+/// Where the columns of Migne and their letters begin among the Greek lines of each page of a volume of the Patrologia
+/// Graeca: before the line [at], counted from 0 as they are read, one column after the other. [rows] are
+/// these lines as the scan has them, mostly in Latin letters that say little.
+///
+/// For a text of the same volume that is cited by the page and the line of a scan.
+List<({List<String> rows, List<({int at, String n})> marks})> greekPlaces(
+  String xml,
+  String volume,
+) {
+  final pages = [for (final (i, p) in _pages(xml).indexed) _Page(i, p.width, p.height, p.lines)];
+  _findAllLetters(pages);
+  final places = _places([for (final p in pages) p.numbers], 1);
+  // In a few volumes it was the Greek that was read, and the Latin is illegible.
+  final greek = RegExp('[α-ω]{4}').allMatches(xml).length > 10 * pages.length;
+  return [
+    for (final (i, page) in pages.indexed)
+      if (_greekMarks(page, places[i]?.number, volume, legible: greek) case final here) here,
+  ];
+}
+
+({List<String> rows, List<({int at, String n})> marks}) _greekMarks(
+  _Page page,
+  int? number,
+  String volume, {
+  required bool legible,
+}) {
+  final parts = [
+    for (final part in page.parts)
+      if (!part.notes)
+        if ({for (final r in legibleRows(part.rows, legible ? 'grc' : 'la')) r.y} case final read)
+          (
+            part: part,
+            rows: [
+              for (final r in part.rows)
+                if (read.contains(r.y) == legible) r,
+            ],
+          ),
+  ];
+  final perSide = <int, int>{};
+  for (final (:part, :rows) in parts) {
+    if (!part.across) perSide[part.side] = (perSide[part.side] ?? 0) + rows.length;
+  }
+  final all = perSide.values.fold(0, (a, b) => a + b);
+  // Greek that runs across both columns goes on in the one that has the Greek of the page.
+  final own = perSide.entries.fold((0, 0), (a, b) => b.value > a.$2 ? (b.key, b.value) : a).$1;
+  // A few lines of the Latin column that could not be read are no Greek column.
+  final beside = {
+    for (final MapEntry(key: side, value: n) in perSide.entries)
+      if (n < 8 && n * 4 < all) side,
+  };
+
+  final marks = <({int at, String n})>[], rows = <String>[];
+  var letter = 0;
+  int? side;
+  for (final (:part, rows: here) in parts) {
+    final at = part.across ? (side ?? own) : part.side;
+    if (!part.across && beside.contains(at)) continue;
+    for (final row in here) {
+      if (number != null) {
+        final column = '$volume.${number + at}';
+        if (at != side) {
+          marks.add((at: rows.length, n: column));
+          (side, letter) = (at, 0);
+        }
+        final now = part.across || !page.isDouble ? letter : page.partAt(row.y);
+        if (now > letter) marks.add((at: rows.length, n: '$column${'ABCD'[letter = now]}'));
+      }
+      rows.add(row.text);
+    }
+  }
+  return (rows: rows, marks: marks);
 }
 
 /// The words of each page of a scan, as an import of its text has them.
@@ -900,7 +998,9 @@ class _Page {
       for (final r in rows)
         if (r.length > 3) r,
     ];
-    if (full.isEmpty) return [for (final r in rows) (text: _text(r), starts: true, y: _centre(r))];
+    if (full.isEmpty) {
+      return [for (final r in rows) (text: _text(r), starts: true, y: _centre(r), box: _box(r))];
+    }
     final left = _middle([for (final r in full) r.first.left]);
     final right = _middle([for (final r in full) r.last.right]);
     final slack = letter * 1.2;
@@ -920,6 +1020,7 @@ class _Page {
         text: _text(r),
         starts: ended && i > 0 || indent > letter * .55 && i >= 0,
         y: _centre(r),
+        box: _box(r),
       ));
       ended = r.last.right < right - (right - left) * .12;
     }
@@ -928,6 +1029,13 @@ class _Page {
 
   static double _centre(List<_Word> words) =>
       words.fold(0, (a, w) => a + w.top + w.bottom) / words.length / 2;
+
+  static ScannedBox _box(List<_Word> row) => (
+    left: row.map((w) => w.left).reduce(min),
+    top: row.map((w) => w.top).reduce(min),
+    right: row.map((w) => w.right).reduce(max),
+    bottom: row.map((w) => w.bottom).reduce(max),
+  );
 
   static String _text(List<_Word> row) => row.map((w) => w.text).join(' ');
 }

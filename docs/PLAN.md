@@ -66,10 +66,10 @@ Branch `claude/inspiring-keller-2jkkp9`:
 8. **Native engines in the app**: build for iOS on a Mac (`native/build.sh ios`) and try it; Windows and
    macOS too. Faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
-11. **Collections**: the columns of Migne for `patrologia-graeca`, which is cited by page and line of
-   the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same.
-   Taken by `claude/sweet-newton-v8q165`: the Greek of 59 volumes of the Patrologia Graeca, which needs a program
-   that reads Greek and the pictures of the pages.
+11. **Collections**: taken by `claude/sweet-newton-v8q165`: upload the 30 packs of `patrologia-graeca` with the columns of
+   Migne, which `tool/corrected.dart` makes, and offer them; read the Greek of the 40 volumes of the Patrologia Graeca
+   that nobody offers with `tool/read_greek.py` (1.28 million lines, about 18 hours on four processors), and make
+   packs of it ([how](DESIGN.md#greek-that-the-archive-could-not-read)).
    Open: the finished packs of `migne-fathers` and `migne-carolingian` made again, so that they have the letters A to D
    that about half of these texts have in Wikisource.
    Taken next, in this order:

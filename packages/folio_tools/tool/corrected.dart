@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -19,6 +20,9 @@ import 'package:http/http.dart' as http;
 /// Patrologia Graeca of which only the columns in that language can be read; the others are
 /// left out. One with `leaves` gets marks for the leaves of its print, which are found in the XML of
 /// the scan: of each `run`, the first and the last image, the volume and the first leaf.
+/// One with `analysed` is a volume of the Patrologia Graeca as Calfa and GREgORI read and analysed it: that file of
+/// their archive, `$SOURCES/PG.zip` (https://doi.org/10.5281/zenodo.19915273), gets the `columns` of Migne from
+/// the scan. Its words stay as they are.
 ///
 /// Run it in `packages/folio_tools`. The texts named under `reference` there have to be in
 /// `$FOLIO_HOME` (`folio get …`), since it takes from them which words there are.
@@ -34,7 +38,10 @@ Future<void> main(List<String> arguments) async {
       if (arguments.length == 1 || arguments.skip(1).any(id.startsWith)) id,
   ];
   final reference = (all['reference'] as Map).cast<String, List<dynamic>>();
-  final languages = {for (final id in chosen) (await findEntry(id))!.info().language};
+  final languages = {
+    for (final id in chosen)
+      if (works[id]!['analysed'] == null) (await findEntry(id))!.info().language,
+  };
   final missing = {
     for (final id in languages.expand((l) => reference[l]!))
       if (!_stored('$id').existsSync()) '$id',
@@ -65,6 +72,7 @@ Future<void> main(List<String> arguments) async {
                     writeOut: work['abbreviations'] == true,
                     legible: work['legible'] as String?,
                     leaves: work['leaves'] as Map<String, dynamic>?,
+                    analysed: work['analysed'] as String?,
                   ),
                 );
         }
@@ -100,8 +108,10 @@ Future<int> _make(
   required bool writeOut,
   required String? legible,
   required Map<String, dynamic>? leaves,
+  required String? analysed,
 }) async {
   final source = utf8.decode(await _source(id, from)), info = (await findEntry(id))!.info();
+  if (analysed != null) return _analysed(id, analysed, source, info, columns!.single, file);
   final scan = columns == null
       ? importOcr(source, info)
       : importColumns(source, info, volumes: columns, legible: legible);
@@ -121,12 +131,42 @@ Future<int> _make(
   final others = by.map((id) => Pack.open(_stored(id).readAsBytesSync()));
   var made = correctMisreadings(Pack.open(scan.pack.build()), others);
   if (writeOut) made = writeOutAbbreviations(Pack.open(made), others);
-  final packed = GZipCodec(level: 9).encode(made);
   final pack = Pack.open(made);
-  stdout.writeln(
-    '$id: ${correctedWords(pack)} of ${pack.tokenCount} words corrected, '
-    '${(packed.length / 1e6).toStringAsFixed(1)} MB',
+  return _write('$id: ${correctedWords(pack)} of ${pack.tokenCount} words corrected', made, file);
+}
+
+Future<int> _analysed(
+  String id,
+  String name,
+  String scan,
+  PackInfo info,
+  String volume,
+  File file,
+) async {
+  final text = await Process.run('unzip', [
+    '-p',
+    '${Platform.environment['SOURCES']}/PG.zip',
+    name,
+  ], stdoutEncoding: utf8);
+  if (text.exitCode != 0) throw StateError('${text.stderr}');
+  final lines = const LineSplitter().convert(text.stdout as String);
+  final columns = calfaColumns(lines, scan, volume);
+  final made = importCalfa(lines, info, columns: columns).pack.build();
+  final marks = [
+    for (final a in Pack.open(made).annotations)
+      if (a.type == 'milestone') '${a.data['n']}',
+  ];
+  final letters = marks.where((n) => n.contains(RegExp(r'[A-D]$'))).length;
+  return _write(
+    '$id: ${marks.length - letters} columns and $letters letters on ${columns.length} pages',
+    made,
+    file,
   );
+}
+
+int _write(String about, Uint8List made, File file) {
+  final packed = GZipCodec(level: 9).encode(made);
+  stdout.writeln('$about, ${(packed.length / 1e6).toStringAsFixed(1)} MB');
   // Under its name only when it is whole.
   File('${file.path}.part')
     ..writeAsBytesSync(packed)

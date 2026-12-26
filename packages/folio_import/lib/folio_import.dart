@@ -30,9 +30,18 @@ export 'src/lector.dart';
 export 'src/lexicon.dart';
 export 'src/loader.dart' show Fetch, fromMirror, mirrorName, toMirror, unpacked;
 export 'src/manuscripts.dart';
+export 'src/matched_pages.dart';
 export 'src/medieval_providers.dart';
 export 'src/migne.dart' show importMigne;
-export 'src/scanned_columns.dart' show ScannedRow, columnNumbers, importColumns, legibleRows;
+export 'src/scanned_columns.dart'
+    show
+        ScannedRow,
+        columnNumbers,
+        greekPlaces,
+        importColumns,
+        legibleRows,
+        illegibleLines,
+        ScannedBox;
 export 'src/migne_greek.dart';
 export 'src/ocr.dart' hide brokenWords;
 export 'src/perseus_lexicon.dart' show PerseusLexicon;

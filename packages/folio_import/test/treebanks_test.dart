@@ -74,5 +74,24 @@ void main() {
     expect(p.token(0), containsPair('lemma', 'λόγος'));
     expect(p.token(1), isNot(contains('lemma')));
     expect(r.warnings, {'line without an analysis left out': 1});
+
+    String word(int page, int line, String word) =>
+        '<w id="PDF Page $page, Line $line - word id 1">\n$word\t\t$word\t\tN+Com\n</w>';
+    final placed = importCalfa(
+      [
+        word(49, 1, 'πρῶτον'),
+        word(49, 2, 'δεύτερον'),
+        word(49, 4, 'τέταρτον'),
+        word(50, 1, 'ἄλλο'),
+      ].expand((w) => w.split('\n')),
+      info('grc'),
+      columns: {
+        49: [(at: 1, n: '158.61'), (at: 3, n: '158.61B')],
+        50: [(at: 1, n: '158.63')],
+      },
+    );
+    final text = Pack.open(placed.pack.build());
+    expect(text.resolve('PG 158, 61 B').map(text.passageText), ['τέταρτον']);
+    expect(text.resolve('PG 158, 63').map(text.passageText), ['ἄλλο']);
   });
 }
