@@ -1,0 +1,190 @@
+{
+  "schema": 1,
+  "collection": "high-quality-arabic-etext",
+  "source_doi": "https://doi.org/10.5878/7rbh-gy93",
+  "source_licence": "https://creativecommons.org/licenses/by/4.0/",
+  "inputs": {
+    "metadata": {
+      "name": "metadata.tsv",
+      "url": "https://api.researchdata.se/dataset/2024-145/1/file/documentation/metadata.tsv",
+      "bytes": 313465,
+      "sha256": "078a27624404c9ccb5163ff38d90e3580e6d2a5ce4c23e77c330d28a35d52189"
+    },
+    "html": {
+      "name": "corpus-html.zip",
+      "url": "https://api.researchdata.se/dataset/2024-145/1/file/data/corpus-html.zip",
+      "bytes": 234386121,
+      "sha256": "67d83c865332962c13aa60ee549e560b5adbc3915e6a65edfdc3c3d697ee2b1d"
+    },
+    "txt": {
+      "name": "corpus-txt.zip",
+      "url": "https://api.researchdata.se/dataset/2024-145/1/file/data/corpus-txt.zip",
+      "bytes": 206082183,
+      "sha256": "e4f96ba66c92b3d01a328e2f20129f293f69c09e29d649f8117b685d0b903df3"
+    }
+  },
+  "selection": "Four manually reviewed e-texts; first near-fully marked; later anthologies and 17th-century travelogue are partial/unverified. No raw OCR.",
+  "books": [
+    {
+      "booknr": "82863627",
+      "metadata": {
+        "booknr": "82863627",
+        "category": "literature",
+        "title": "نوادر الخلفاء",
+        "author": "إبراهيم زيدان",
+        "pubdate": "2019-02-05",
+        "origtitle": "",
+        "origauthor": "",
+        "wc": "6696",
+        "origpubdate": "1900",
+        "origlang.ar": "العربية",
+        "transdate": "",
+        "translation": "FALSE",
+        "origlang": "Arabic",
+        "origpubdate.full": "1900",
+        "transdate.full": "",
+        "category.main": "literature"
+      },
+      "author": "hindawi-author-9c69493d978b",
+      "author_name": "إبراهيم زيدان",
+      "work": "hindawi-82863627",
+      "work_title": "نوادر الخلفاء",
+      "source": "hindawi-hallberg-82863627",
+      "source_title": "نوادر الخلفاء",
+      "variant": "ar-etext",
+      "format": "txt",
+      "path": "authors/hindawi-author-9c69493d978b/works/hindawi-82863627/hindawi-hallberg-82863627/ar-etext.txt",
+      "source_url": "https://www.hindawi.org/books/82863627/",
+      "rights_evidence": "جميع حقوق النشر الخاصة بتصميم هذا الكتاب وتصميم الغلاف مرخصة بموجب رخصة المشاع الإبداعي: نسب المصنف، الإصدار ٤٫٠. جميع حقوق النشر الخاصة بنص العمل الأصلي خاضعة للملكية العامة.",
+      "html_sha256": "8394b87134c2b82440d37511f064cad70f61402c17738a505b98097b39ae5899",
+      "pointing": {
+        "arabic_words": 5136,
+        "marked_words": 5127
+      },
+      "bytes": 85099,
+      "sha256": "f889a0916df590fa02d491b106b8a169880f0724e1d77e4c24958f015f7cfa8b",
+      "historical_scope": "1900: original historical anecdotes; near-complete supplied word marking; not a medieval edition."
+    },
+    {
+      "booknr": "90684824",
+      "metadata": {
+        "booknr": "90684824",
+        "category": "travel.literature",
+        "title": "رحلة أول شرقي إلى أمركة",
+        "author": "إلياس حنَّا الموصلي",
+        "pubdate": "2018-09-03",
+        "origtitle": "",
+        "origauthor": "",
+        "wc": "33937",
+        "origpubdate": "1906",
+        "origlang.ar": "العربية",
+        "transdate": "",
+        "translation": "FALSE",
+        "origlang": "Arabic",
+        "origpubdate.full": "1906",
+        "transdate.full": "",
+        "category.main": "travel.literature"
+      },
+      "author": "elias-al-mawsili",
+      "author_name": "Elias al-Mawṣilī",
+      "work": "rihla",
+      "work_title": "رحلة أول شرقي إلى أمركة",
+      "source": "hindawi-hallberg-90684824",
+      "source_title": "رحلة أول شرقي إلى أمركة",
+      "variant": "ar-etext",
+      "format": "txt",
+      "path": "authors/elias-al-mawsili/works/rihla/hindawi-hallberg-90684824/ar-etext.txt",
+      "source_url": "https://www.hindawi.org/books/90684824/",
+      "rights_evidence": "جميع حقوق النشر الخاصة بتصميم هذا الكتاب وتصميم الغلاف مرخصة بموجب رخصة المشاع الإبداعي: نسب المصنف، الإصدار ٤٫٠. جميع حقوق النشر الخاصة بنص العمل الأصلي خاضعة للملكية العامة.",
+      "html_sha256": "e0e05c1eed9828e727641cfe74be1f508f8faace307c4b8a8ece3e62df63f9c9",
+      "pointing": {
+        "arabic_words": 27130,
+        "marked_words": 2003
+      },
+      "bytes": 289179,
+      "sha256": "84b62a482a6a3df17b6548937a9069bf9c305d9851db7035e54eae5219c09852",
+      "historical_scope": "17th-century travelogue, Anton Rabbat 1906 edition; includes editorial material; sparse marking."
+    },
+    {
+      "booknr": "50926304",
+      "metadata": {
+        "booknr": "50926304",
+        "category": "literature",
+        "title": "رسائل البلغاء",
+        "author": "محمد كرد علي",
+        "pubdate": "2022-02-16",
+        "origtitle": "",
+        "origauthor": "",
+        "wc": "95631",
+        "origpubdate": "1908",
+        "origlang.ar": "العربية",
+        "transdate": "",
+        "translation": "FALSE",
+        "origlang": "Arabic",
+        "origpubdate.full": "1908",
+        "transdate.full": "",
+        "category.main": "literature"
+      },
+      "author": "muhammad-kurd-ali",
+      "author_name": "Muḥammad Kurd ʿAlī",
+      "work": "rasail-al-bulagha",
+      "work_title": "رسائل البلغاء",
+      "source": "hindawi-hallberg-50926304",
+      "source_title": "رسائل البلغاء",
+      "variant": "ar-etext",
+      "format": "txt",
+      "path": "authors/muhammad-kurd-ali/works/rasail-al-bulagha/hindawi-hallberg-50926304/ar-etext.txt",
+      "source_url": "https://www.hindawi.org/books/50926304/",
+      "rights_evidence": "جميع حقوق النشر الخاصة بتصميم هذا الكتاب وتصميم الغلاف مرخصة بموجب رخصة المشاع الإبداعي: نسب المصنف، الإصدار ٤٫٠. جميع حقوق النشر الخاصة بنص العمل الأصلي خاضعة للملكية العامة.",
+      "html_sha256": "290056a9e821dfab60d7b95a61e57e26016dfb39c7be43fcd08398e2153caf76",
+      "pointing": {
+        "arabic_words": 76243,
+        "marked_words": 23074
+      },
+      "bytes": 863047,
+      "sha256": "37da1bacd40ab7436cee11271d268acfd91d19c7569670d60f5d8f4e03d87e4c",
+      "historical_scope": "1908 historical prose anthology including classical epistles and later commentary; partial marking."
+    },
+    {
+      "booknr": "79405794",
+      "metadata": {
+        "booknr": "79405794",
+        "category": "literature",
+        "title": "النوادر المُطربة",
+        "author": "إبراهيم زيدان",
+        "pubdate": "2012-10-14",
+        "origtitle": "",
+        "origauthor": "",
+        "wc": "25848",
+        "origpubdate": "1903",
+        "origlang.ar": "العربية",
+        "transdate": "",
+        "translation": "FALSE",
+        "origlang": "Arabic",
+        "origpubdate.full": "1903",
+        "transdate.full": "",
+        "category.main": "literature"
+      },
+      "author": "hindawi-author-9c69493d978b",
+      "author_name": "إبراهيم زيدان",
+      "work": "hindawi-79405794",
+      "work_title": "النوادر المُطربة",
+      "source": "hindawi-hallberg-79405794",
+      "source_title": "النوادر المُطربة",
+      "variant": "ar-etext",
+      "format": "txt",
+      "path": "authors/hindawi-author-9c69493d978b/works/hindawi-79405794/hindawi-hallberg-79405794/ar-etext.txt",
+      "source_url": "https://www.hindawi.org/books/79405794/",
+      "rights_evidence": "جميع حقوق النشر الخاصة بتصميم هذا الكتاب وتصميم الغلاف مرخصة بموجب رخصة المشاع الإبداعي: نسب المصنف، الإصدار ٤٫٠. جميع حقوق النشر الخاصة بنص العمل الأصلي خاضعة للملكية العامة.",
+      "html_sha256": "bdc5690a86f0be0c1ef9e32a8b5ade32b63538ae4ec559557b28670a7b03eef8",
+      "pointing": {
+        "arabic_words": 21216,
+        "marked_words": 10307
+      },
+      "bytes": 262844,
+      "sha256": "2dd9bde37abd58fe5743ed815e2e63d770585471950523704f34411f6b603681",
+      "historical_scope": "1903 historical anecdote anthology; partial marking, later compilation."
+    }
+  ],
+  "tei": []
+}

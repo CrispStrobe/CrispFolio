@@ -53,3 +53,39 @@ Use one publication runner and no matrix. Publication is explicit on main,
 with one initial branch push to test/publish without waiting for shared PR CI.
 Never commit bulk data to GitHub. All later acquisition uses the same path,
 with a separately reviewed rights record and pinned input.
+
+## AR-VOC-09 — Additional publisher prose (2026-12-26)
+
+The first release is now merged (#63) and all nine remote CSVs were downloaded
+at HF revision `e5fb8b807f6e71cbb75c7d49a0fa269c519cb131` and independently
+SHA-256 verified: 45,687 passages, 2,505,061 Arabic word tokens, 2,293,163
+marked words (91.54%).
+
+Screened the complete 1,745-book Hallberg Arabic E-Book Corpus, using the
+existing pinned metadata, TXT and HTML archives; 1,132 unmirrored nontranslation
+books passed the individual original-work public-domain colophon and nonempty
+text checks. The highest-coverage unmirrored prose within the target period is
+Ibrāhīm Zaydān's 1900 *Nawādir al-ḫulafāʾ* (5,127/5,136 marked words,
+99.82%). Supplementary historical prose: *Nawādir al-muṭriba* (1903, 48.58%),
+Kurd ʿAlī's *Rasāʾil al-bulaghaʾ* (1908, 30.26%), and Elias al-Mawṣilī's
+17th-century travelogue in Anton Rabbat's 1906 edition (7.38%). The latter
+three are partial historical reading texts, NOT fully vocalized labels;
+modern editorial sections and embedded verse must be segregated for modeling.
+All payloads are complete publisher e-texts, not OCR; metadata, colophon,
+text hashes, counts and source attribution are pinned in
+`tool/hq_arabic_prose_supplement.json`. Readback is required before app
+registration and the reader's immutable HF URL is advanced.
+
+The most highly marked other unmirrored books were predominantly 20th-century
+children's adaptations or poetry. Do not substitute these for historical prose.
+The following sources remain on hold:
+
+- [Tarsian TEI](https://github.com/msank/tarsian-tei/blob/b1afc29d2eafc42552c1627abcdacd0ea9064bc0/LICENSE.md): actual edition CC BY-ND 3.0, conflicting with a TEI project listing mentioning CC BY 4.0. No mirror until reconciled.
+- [Ahiqar](https://ahiqar.sub.uni-goettingen.de/editionguidelines.html): CC BY-SA.
+- [Fiqh Corpus](https://github.com/arabic-digital-humanities/fiqh): mixed Shamela and Yaʿsūb provenance, conditional distribution/unknown rights; no bulk reuse.
+- [Digital Rāwī](https://digitalrawi.org/): promising fully vocalized Calcutta II and al-Aġānī, but AI-assisted edition and no confirmed permissive data grant. Ask for explicit data licence and human-review scope.
+- [Historical Arabic HTR ground truth](https://doi.org/10.17632/xz6f8bw3w8.1): CC BY 4.0 expert-transcribed 40 pages; only a fragmentary potential benchmark, not full HQ prose. Inspect text and mark coverage before importing.
+- [Arabic Papyrology Database](https://www.apd.gwi.uni-muenchen.de/apd/project.jsp): vocalized search layer, no permissive bulk data grant identified.
+
+No new complete cleared vocalized editions of al-Nābulusī, Ibn al-Nadīm,
+Mullā Ṣadrā, the Risāla or Iḥyāʾ have been identified in this batch.
