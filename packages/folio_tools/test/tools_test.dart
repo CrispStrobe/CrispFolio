@@ -53,6 +53,64 @@ Future<Json> run(String name, Json arguments) =>
     commands.singleWhere((c) => c.name == name)(_library, arguments);
 
 void main() {
+  test('CAMeL lists round trip and a saved choice restores on the same word only', () {
+    const raw =
+        '[{"lex":"نُبُوَّة","diac":"النُّبُوَّةِ","root":"ن.ب.و","pos":"noun","cas":"g"},'
+        '{"lex":"نُبُوَّة","diac":"النُّبُوَّةُ","root":"ن.ب.و","pos":"noun","cas":"n"}]';
+    final source = PackBuilder(info('arabic', 'ar', 'plain'))
+      ..passage('1.1')
+      ..token('صاحب', after: ' ')
+      ..token('النبوة', after: '.', layers: {'camelCandidates': raw});
+    final pack = Pack.open(source.build());
+    expect(pack.layer('camelCandidates')!.value(0), '');
+    expect(pack.layer('camelCandidates')!.value(1), raw);
+    expect(pack.searchLayers, isNot(contains('camelCandidates')));
+    expect(pack.token(1)['camelCandidates'], raw);
+    final corrected = Pack.open(withReading(pack, [1], 'النُّبُوَّةِ'));
+    expect(corrected.layer('text')!.value(1), 'النبوة');
+    expect(shownWholeWord(corrected, 1), 'النُّبُوَّةِ');
+    expect(corrected.layer('camelCandidates')!.value(1), raw);
+    final restored = Pack.open(withChosenReadings(pack, chosenReadings(corrected))!);
+    expect(shownWholeWord(restored, 1), 'النُّبُوَّةِ');
+    expect(() => withReading(pack, [0], 'النُّبُوَّةِ'), throwsArgumentError);
+    final sourceText = [pack.passageText(0)];
+    expect(const Guide().request(pack, 0, sourceText, target: 'en'), contains('prophethood'));
+    expect(
+      const Guide().request(pack, 0, sourceText, target: 'fr'),
+      isNot(contains('prophethood')),
+    );
+    const guide = Guide(glossary: {'نبوة': 'prophetic office'});
+    final prompt = guide.request(pack, 0, sourceText, target: 'en');
+    expect(prompt, contains('prophetic office'));
+    expect(prompt, isNot(contains('prophethood')));
+  });
+
+  test('compact candidate copies survive append, replacement and repeated builds', () {
+    const name = 'camelCandidates';
+    const raw = '[{"lex":"نُبُوَّة"}]';
+    final source = PackBuilder(info('book', 'ar', 'plain'))
+      ..passage('1')
+      ..token('النبوة', layers: {name: raw});
+    final pack = Pack.open(source.build());
+    final copy = PackBuilder.from(pack);
+    List<String> readings() {
+      final result = Pack.open(copy.build());
+      return List.generate(result.tokenCount, result.layer(name)!.value);
+    }
+
+    expect(readings(), [raw]);
+    expect(readings(), [raw]);
+    copy.token('حق');
+    expect(readings(), [raw, '']);
+    copy.layer(name, ['', raw]);
+    expect(readings(), ['', raw]);
+    expect(() => copy.copyArabicReadings(pack), throwsArgumentError);
+    final replacement = PackBuilder.from(pack)..layer(name, ['[]']);
+    expect(Pack.open(replacement.build()).layer(name)!.value(0), '[]');
+    final extension = PackBuilder.from(pack)..token('آخر', layers: {name: '[]'});
+    expect(Pack.open(extension.build()).layer(name)!.value(1), '[]');
+  });
+
   test('a dictionary names the places that it cites', () async {
     final dictionary = PackBuilder(info('lex', 'grc', 'lexicon'))
       ..passage('μῆνις')
@@ -320,6 +378,17 @@ void main() {
     // Only for the language it was made for, and only if it is wanted.
     await expectLater(marks({'words': 'كتب', 'model': 'no'}), throwsA(isA<UserError>()));
     await expectLater(marks({'words': 'λογος'}), throwsA(isA<UserError>()));
+    await expectLater(
+      marks({'words': 'רבי', 'model': 'mishnah'}),
+      throwsA(
+        isA<UserError>().having(
+          (e) => '$e',
+          'text',
+          contains('folio get marks-older-hebrew-rules'),
+        ),
+      ),
+    );
+    await expectLater(marks({'words': 'كتب', 'model': 'mishnah'}), throwsA(isA<UserError>()));
     // Rabbinic texts have the code of modern Hebrew.
     expect(showMarks(await marks({'words': 'ברא'})), contains('By Older Hebrew points'));
     await expectLater(

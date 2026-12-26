@@ -13,22 +13,14 @@ class _ViewBar extends StatelessWidget {
     required this.onView,
     required this.onBeside,
     required this.onToggleBible,
-    required this.onInstallBible,
+    required this.onInstall,
+    required this.onDownload,
     required this.onTranslate,
     required this.onMore,
     required this.onLink,
     required this.onChooseAligner,
     this.onCancelLink,
-    this.onAids,
-    this.onScreen,
-    this.onStatistics,
-    this.onCollate,
-    this.onCitations,
-    this.onToggleScan,
-    this.scanOpen = false,
-    this.onProofread,
-    this.onContribute,
-    this.onExport,
+    this.inTitle = false,
   });
 
   final Pack pack;
@@ -49,23 +41,23 @@ class _ViewBar extends StatelessWidget {
   final ValueChanged<ReadingView> onView;
   final ValueChanged<String?> onBeside;
   final ValueChanged<String> onToggleBible;
-  final ValueChanged<CatalogueEntry> onInstallBible;
+  final ValueChanged<CatalogueEntry> onInstall;
+
+  /// Downloads the text of the same work with this id, and shows it.
+  final ValueChanged<String> onDownload;
   final VoidCallback onTranslate, onMore, onChooseAligner;
   final void Function([WordLinkModel? model]) onLink;
   final VoidCallback? onCancelLink;
-  final VoidCallback? onAids;
-  final VoidCallback? onScreen;
-  final VoidCallback? onStatistics;
-  final VoidCallback? onCollate;
-  final VoidCallback? onCitations;
-  final VoidCallback? onToggleScan;
-  final bool scanOpen;
-  final VoidCallback? onProofread;
-  final VoidCallback? onContribute;
-  final VoidCallback? onExport;
 
-  static String nameOf(PackInfo info) => Shelf.isMachine(info.id)
+  /// Whether it stands in the bar with the title, not in a row of its own.
+  final bool inTitle;
+
+  /// What tells [info] from [beside]: texts of one work often have one title, and
+  /// then language and edition say which it is.
+  static String nameOf(PackInfo info, PackInfo beside) => Shelf.isMachine(info.id)
       ? tr('{0} (machine translation)', [info.shownTitle])
+      : info.shownEdition != null && info.shownTitle == beside.shownTitle
+      ? '${trLanguage(info.language)} · ${info.shownEdition}'
       : info.shownTitle;
 
   static String _viewLabel(ReadingView view) => switch (view) {
@@ -218,7 +210,7 @@ class _ViewBar extends StatelessWidget {
         progress == null &&
         better != null &&
         !isLinkedBy(better, pack.info, primary.info);
-    final hasTopOptions =
+    final hasOptions =
         latin ||
         glosses ||
         points ||
@@ -230,37 +222,26 @@ class _ViewBar extends StatelessWidget {
         primary != null ||
         needsLink ||
         canLinkBetter;
-    final hasTools =
-        onAids != null ||
-        onScreen != null ||
-        onStatistics != null ||
-        !Shelf.isMachine(pack.info.id) ||
-        onCollate != null ||
-        onCitations != null ||
-        onToggleScan != null ||
-        onProofread != null ||
-        onContribute != null ||
-        onExport != null;
-    final hasDisplayOptions = hasTopOptions || hasTools;
-
     final compareLabel = activeCompared.isEmpty
         ? (isBible ? tr('Compare') : tr('Translation'))
         : activeCompared.length == 1
-        ? nameOf(activeCompared.single.info)
-        : '${activeCompared.first.info.shownTitle} +${activeCompared.length - 1}';
+        ? nameOf(activeCompared.single.info, pack.info)
+        : '${nameOf(activeCompared.first.info, pack.info)} +${activeCompared.length - 1}';
 
     return Container(
       width: double.infinity,
       alignment: Alignment.center,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: theme.dividerTheme.color!)),
-      ),
+      padding: inTitle ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: inTitle
+          ? null
+          : BoxDecoration(
+              border: Border(bottom: BorderSide(color: theme.dividerTheme.color!)),
+            ),
       // Everything has to be in sight: who does not see the options cannot know
       // that there are any.
       child: LayoutBuilder(
         builder: (context, room) {
-          final short = room.maxWidth < 560;
+          final short = room.maxWidth < (inTitle ? 420 : 560);
           return Row(
             children: [
               // 1. View mode dropdown
@@ -300,7 +281,9 @@ class _ViewBar extends StatelessWidget {
                       final entry = suggestedBibles
                           .where((e) => e.info().id == targetId)
                           .firstOrNull;
-                      if (entry != null) onInstallBible(entry);
+                      if (entry != null) onInstall(entry);
+                    } else if (id.startsWith(_downloadPrefix)) {
+                      onDownload(id.substring(_downloadPrefix.length));
                     } else if (id.isEmpty) {
                       onBeside(null);
                     } else {
@@ -310,7 +293,12 @@ class _ViewBar extends StatelessWidget {
                   itemBuilder: (_) => [
                     _checkItem('', tr('Only this text'), activeIds.isEmpty),
                     for (final o in others)
-                      _checkItem(o.id, nameOf(o), activeIds.contains(o.id), badge: o.language),
+                      _checkItem(
+                        o.id,
+                        nameOf(o, pack.info),
+                        activeIds.contains(o.id),
+                        badge: o.language,
+                      ),
                     if (isBible && suggestedBibles.isNotEmpty) ...[
                       const PopupMenuDivider(),
                       for (final e in suggestedBibles)
@@ -330,6 +318,7 @@ class _ViewBar extends StatelessWidget {
                           ),
                         ),
                     ],
+                    if (!isBible) _OtherLanguages(pack.info, {for (final o in others) o.id}),
                     const PopupMenuDivider(),
                     PopupMenuItem<String>(
                       value: _machine,
@@ -348,7 +337,7 @@ class _ViewBar extends StatelessWidget {
                             width: 28,
                             child: Icon(Icons.library_add_outlined, size: 18),
                           ),
-                          Expanded(child: Text(tr('More translations…'))),
+                          Expanded(child: Text(tr('All translations and editions…'))),
                         ],
                       ),
                     ),
@@ -364,7 +353,7 @@ class _ViewBar extends StatelessWidget {
               ),
 
               // 3. Display options dropdown (consolidates all former option chips)
-              if (hasDisplayOptions) ...[
+              if (hasOptions) ...[
                 const SizedBox(width: 8),
                 PopupMenuButton<String>(
                   tooltip: tr('Options'),
@@ -435,6 +424,9 @@ class _ViewBar extends StatelessWidget {
                       case 'grcAcuteOnly':
                         shelf.greekAcuteOnly = !shelf.greekAcuteOnly;
                         unawaited(shelf.saveSettings());
+                      case 'grcBareOnly':
+                        shelf.greekBareOnly = !shelf.greekBareOnly;
+                        unawaited(shelf.saveSettings());
                       case 'sentence':
                         shelf.bySentence = !shelf.bySentence;
                         unawaited(shelf.saveSettings());
@@ -447,26 +439,6 @@ class _ViewBar extends StatelessWidget {
                         if (better != null) onLink(better);
                       case 'chooseAligner':
                         onChooseAligner();
-                      case 'aids':
-                        onAids?.call();
-                      case 'screen':
-                        onScreen?.call();
-                      case 'statistics':
-                        onStatistics?.call();
-                      case 'translate':
-                        onTranslate();
-                      case 'collate':
-                        onCollate?.call();
-                      case 'citations':
-                        onCitations?.call();
-                      case 'scan':
-                        onToggleScan?.call();
-                      case 'proofread':
-                        onProofread?.call();
-                      case 'contribute':
-                        onContribute?.call();
-                      case 'export':
-                        onExport?.call();
                     }
                   },
                   itemBuilder: (_) => [
@@ -545,6 +517,12 @@ class _ViewBar extends StatelessWidget {
                           shelf.greekAcuteOnly,
                           badge: 'ss06',
                         ),
+                        _checkItem(
+                          'grcBareOnly',
+                          tr('Leave accented words as they are'),
+                          shelf.greekBareOnly,
+                          badge: 'ss08',
+                        ),
                       ],
                     ],
                     if (primary != null) ...[
@@ -558,46 +536,6 @@ class _ViewBar extends StatelessWidget {
                       _actionItem('linkBetter', Icons.auto_awesome, tr('Link the words better')),
                     if (primary != null && progress == null)
                       _actionItem('chooseAligner', Icons.tune, tr('Choose word aligner…')),
-                    if (hasTopOptions && hasTools) const PopupMenuDivider(),
-                    if (onAids != null)
-                      _actionItem(
-                        'aids',
-                        Icons.auto_fix_high_outlined,
-                        tr('Reading aids & models…'),
-                      ),
-                    if (onScreen != null)
-                      _actionItem(
-                        'screen',
-                        Icons.fact_check_outlined,
-                        tr('Check text & expand edition'),
-                      ),
-                    if (onStatistics != null)
-                      _actionItem(
-                        'statistics',
-                        Icons.bar_chart_outlined,
-                        tr('Word & phrase statistics'),
-                      ),
-                    if (!Shelf.isMachine(pack.info.id))
-                      _actionItem('translate', Icons.translate, tr('Machine translation')),
-                    if (onCollate != null)
-                      _actionItem('collate', Icons.compare_outlined, tr('Collate with witness')),
-                    if (onCitations != null)
-                      _actionItem('citations', Icons.format_quote_outlined, tr('Inline citations')),
-                    if (onToggleScan != null) _checkItem('scan', tr('Folio scan'), scanOpen),
-                    if (onProofread != null)
-                      _actionItem(
-                        'proofread',
-                        Icons.edit_document,
-                        tr('Proofread & OCR correction…'),
-                      ),
-                    if (onContribute != null)
-                      _actionItem(
-                        'contribute',
-                        Icons.cloud_upload_outlined,
-                        tr('Upload translation or OCR…'),
-                      ),
-                    if (onExport != null)
-                      _actionItem('export', Icons.save_alt, tr('Save as a file…')),
                   ],
                   child: _dropdownChip(
                     context,
@@ -632,7 +570,111 @@ class _ViewBar extends StatelessWidget {
   }
 }
 
-const _installPrefix = '\x00install:';
+const _installPrefix = '\x00install:', _downloadPrefix = '\x00download:';
+
+/// Part of the menu of translations: what can be downloaded of the same work, by
+/// language, with those first that the reader reads. The lists of all texts are
+/// read when the menu opens.
+class _OtherLanguages extends PopupMenuEntry<String> {
+  const _OtherLanguages(this.info, this.listed);
+
+  final PackInfo info;
+
+  /// What the menu has above this, which the texts alone tell to be of the work.
+  final Set<String> listed;
+
+  /// More than these are on a page of their own.
+  static const _most = 8;
+
+  @override
+  double get height => 48;
+
+  @override
+  bool represents(String? value) => false;
+
+  @override
+  State<_OtherLanguages> createState() => _OtherLanguagesState();
+}
+
+class _OtherLanguagesState extends State<_OtherLanguages> {
+  Future<CorpusWork?>? _work;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _work ??= workWith(ShelfScope.of(context), widget.info);
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder(
+    future: _work,
+    builder: (context, found) {
+      if (found.connectionState != ConnectionState.done) {
+        return const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: LinearProgressIndicator(),
+        );
+      }
+      final work = found.data;
+      if (work == null) return const SizedBox.shrink();
+      final shelf = ShelfScope.of(context), theme = Theme.of(context);
+      final here = widget.info.language.split('-').first;
+      final source = work.variants.where((t) => t.id == widget.info.id).firstOrNull?.collection?.id;
+      bool wanted(CorpusText t) => t.id != widget.info.id && !widget.listed.contains(t.id);
+      var room = _OtherLanguages._most;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (:language, :variants) in work.languagesFor(shelf, last: here))
+            if ([
+                  // From the same source it is divided in the same way.
+                  for (final t in variants)
+                    if (wanted(t) && t.collection?.id == source) t,
+                  for (final t in variants)
+                    if (wanted(t) && t.collection?.id != source) t,
+                ]
+                case final texts when texts.isNotEmpty && room > 0) ...[
+              const PopupMenuDivider(),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                child: Text(trLanguage(language), style: theme.textTheme.labelMedium),
+              ),
+              for (final t in texts.take(room))
+                () {
+                  room--;
+                  return PopupMenuItem<String>(
+                    value: shelf.has(t.id) ? t.id : '$_downloadPrefix${t.id}',
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    child: Row(
+                      children: [
+                        SizedBox(
+                          width: 28,
+                          child: shelf.has(t.id)
+                              ? null
+                              : Icon(Icons.download, size: 18, semanticLabel: tr('Download')),
+                        ),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(t.shownVariant, maxLines: 3, overflow: TextOverflow.ellipsis),
+                              Text(
+                                [t.shownSource, t.licence.name, decimal(t.entry.size)].join(' · '),
+                                style: theme.textTheme.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }(),
+            ],
+        ],
+      );
+    },
+  );
+}
 
 /// Compact 1-line header above synchronized side-by-side columns (e.g.
 /// `Lutherbibel (de) | Biblia Sacra Vulgata (la) | Novum Testamentum Graece (grc)`).
@@ -669,7 +711,11 @@ class _BibleColumnsHeader extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            '${all[i].shownTitle} (${all[i].language})',
+                            i == 0 ||
+                                    all[i].shownTitle != base.shownTitle ||
+                                    all[i].shownEdition == null
+                                ? '${all[i].shownTitle} (${all[i].language})'
+                                : '${all[i].shownEdition} (${all[i].language})',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.labelMedium?.copyWith(
@@ -701,7 +747,7 @@ class _BibleColumnsHeader extends StatelessWidget {
 
 /// Offers what can stand beside a text: what is there already, what can be
 /// downloaded, and a machine translation. Closes with the id of the choice.
-class _BesideChoice extends StatelessWidget {
+class _BesideChoice extends StatefulWidget {
   const _BesideChoice({required this.pack, required this.others, required this.controller});
 
   final Pack pack;
@@ -711,17 +757,31 @@ class _BesideChoice extends StatelessWidget {
   final ScrollController controller;
 
   @override
+  State<_BesideChoice> createState() => _BesideChoiceState();
+}
+
+class _BesideChoiceState extends State<_BesideChoice> {
+  Future<CorpusWork?>? _work;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _work ??= workWith(ShelfScope.of(context), widget.pack.info);
+  }
+
+  @override
   Widget build(BuildContext context) {
     ShelfScope.of(context);
+    final others = widget.others();
     return ListView(
-      controller: controller,
+      controller: widget.controller,
       padding: const EdgeInsets.fromLTRB(20, 0, 16, 40),
       children: [
         SectionTitle(tr('Which text shall stand beside it?')),
-        for (final o in others())
+        for (final o in others)
           ListTile(
             contentPadding: EdgeInsets.zero,
-            title: Text(_ViewBar.nameOf(o)),
+            title: Text(_ViewBar.nameOf(o, widget.pack.info)),
             subtitle: o.shownEdition == null ? null : Text(o.shownEdition!),
             onTap: () => Navigator.pop(context, o.id),
           ),
@@ -731,11 +791,24 @@ class _BesideChoice extends StatelessWidget {
           title: Text(tr('Translate by machine…')),
           onTap: () => Navigator.pop(context, _machine),
         ),
-        ReadingAids(
-          pack,
-          kinds: const {AidKind.translation},
-          missing: true,
-          onBeside: (id) => Navigator.pop(context, id),
+        FutureBuilder(
+          future: _work,
+          builder: (context, found) => found.connectionState != ConnectionState.done
+              ? const Padding(
+                  padding: EdgeInsets.all(24),
+                  child: Center(child: CircularProgressIndicator()),
+                )
+              : switch (found.data) {
+                  final work? => WorkTexts(
+                    work,
+                    reading: widget.pack.info,
+                    without: {widget.pack.info.id, for (final o in others) o.id},
+                    onRead: (id) => Navigator.pop(context, id),
+                    // Who takes a text from this list wants to see it.
+                    onGet: (id) => Navigator.pop(context, '$_downloadPrefix$id'),
+                  ),
+                  null => Message(tr('No other texts of this work are known.')),
+                },
         ),
       ],
     );

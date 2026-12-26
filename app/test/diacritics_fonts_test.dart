@@ -66,8 +66,15 @@ void main() {
       isEmpty,
     );
     expect(
-      greekFontFeatures(letters: GreekLetters.polytonic, breathingsOnly: true, acuteOnly: true),
-      [FontFeature.stylisticSet(2), FontFeature.stylisticSet(6)],
+      greekFontFeatures(
+        letters: GreekLetters.polytonic,
+        breathingsOnly: true,
+        acuteOnly: true,
+        bareOnly: true,
+      ),
+      [
+        for (final set in [2, 6, 8]) FontFeature.stylisticSet(set),
+      ],
     );
   });
 
@@ -188,7 +195,8 @@ void main() {
         ..hebrewBareYhwh = true
         ..hebrewMishnah = true
         ..greekBreathingsOnly = true
-        ..greekAcuteOnly = true;
+        ..greekAcuteOnly = true
+        ..greekBareOnly = true;
       await shelf.saveSettings();
 
       final reloaded = await shelfWith(const [], storage: storage);
@@ -200,12 +208,11 @@ void main() {
       expect(reloaded.greekLetters, GreekLetters.polytonic);
       expect(reloaded.greekBreathingsOnly, isTrue);
       expect(reloaded.greekAcuteOnly, isTrue);
+      expect(reloaded.greekBareOnly, isTrue);
     },
   );
 
-  testWidgets('Hebrew reader Options exposes Niqqud Noto, stylistic sets, and text tools', (
-    tester,
-  ) async {
+  testWidgets('Hebrew reader Options exposes Niqqud Noto and stylistic sets', (tester) async {
     final storage = MemoryStorage();
     final s = await shelfWith([_hebrew()], storage: storage);
     await show(tester, s, desktop);
@@ -221,22 +228,11 @@ void main() {
 
     expect(styleOf('בראשית')?.fontFamily, 'Noto Serif Hebrew');
 
-    // Open Display / Options menu and verify font option + full text capabilities.
+    // Open Display / Options menu and verify the font option.
     await tester.tap(find.byTooltip('Options'));
     await tester.pumpAndSettle();
     expect(find.text('Niqqud by the font'), findsOneWidget);
     expect(find.text('Niqqud Noto'), findsOneWidget);
-    expect(find.text('Reading aids & models…'), findsOneWidget);
-    expect(find.text('Check text & expand edition'), findsOneWidget);
-    expect(find.text('Word & phrase statistics'), findsOneWidget);
-    expect(
-      find.descendant(
-        of: find.byType(PopupMenuItem<String>),
-        matching: find.text('Machine translation'),
-      ),
-      findsOneWidget,
-    );
-    expect(find.text('Save as a file…'), findsOneWidget);
     // Stylistic sets only appear once Niqqud Noto is active.
     expect(find.text('Vowels only (hide dagesh)'), findsNothing);
 
@@ -271,9 +267,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Greek reader Options exposes Polytonic Gentium, stylistic sets, and text tools', (
-    tester,
-  ) async {
+  testWidgets('Greek reader Options exposes Polytonic Gentium and stylistic sets', (tester) async {
     final storage = MemoryStorage();
     final s = await shelfWith([_greek()], storage: storage);
     await show(tester, s, desktop);
@@ -293,9 +287,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Polytonic accents by the font'), findsOneWidget);
     expect(find.text('Polytonic Gentium'), findsOneWidget);
-    expect(find.text('Check text & expand edition'), findsOneWidget);
-    expect(find.text('Word & phrase statistics'), findsOneWidget);
-    expect(find.text('Save as a file…'), findsOneWidget);
     expect(find.text('Breathings and iota only'), findsNothing);
 
     await tester.tapAt(const Offset(10, 10));
@@ -328,7 +319,6 @@ void main() {
     expect(find.text('Tashkeel Kitab'), findsOneWidget);
     expect(find.text('Metre'), findsOneWidget);
     expect(find.text('Poetry Kitab'), findsOneWidget);
-    expect(find.text('Save as a file…'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

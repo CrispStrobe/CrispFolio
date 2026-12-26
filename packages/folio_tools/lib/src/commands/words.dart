@@ -16,14 +16,16 @@ MarkModel? _markModel(Library library, String language, String id) {
   if (id == 'no') return null;
   if (id == 'yes') return markModelFor(library, language);
   final models = markModelsFor(language);
-  final model = models.where((m) => m.id == id).firstOrNull;
+  final model = id == 'mishnah' && models.any((m) => m.id == mishnahRules.id)
+      ? mishnahRules
+      : models.where((m) => m.id == id).firstOrNull;
   if (model == null) {
     throw UserError(
       'Unknown value "$id" for model: use ${['yes', 'no', for (final m in models) m.id].join(', ')}',
     );
   }
-  if (library is! MarkingLibrary || !library.installedModels.contains(id)) {
-    throw UserError('The model "$id" is not installed. Get it with: folio get $id');
+  if (library is! MarkingLibrary || !library.installedModels.contains(model.id)) {
+    throw UserError('The model "$id" is not installed. Get it with: folio get ${model.id}');
   }
   return model;
 }
@@ -67,6 +69,7 @@ Future<Json> _marks(Library library, Json a) async {
     optional: model != null && a['from'] == null,
   );
   final editions = [for (final s in wanted) await library.open(s)];
+  final sure = model != null && model.rules ? marker.sureAgainstRules(parts) : sureShare;
   return {
     'language': language,
     if (pack != null) 'source': _source(pack.info),
@@ -79,7 +82,7 @@ Future<Json> _marks(Library library, Json a) async {
             quoted: quoted,
             accents: accents == 'yes',
             model: model == null ? const [] : read[i],
-            sure: sureShare,
+            sure: sure,
             surer: model?.surer ?? false,
             rules: model?.rules ?? false,
           );

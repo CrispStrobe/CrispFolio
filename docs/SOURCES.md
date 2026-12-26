@@ -9,6 +9,7 @@ Checked in December 2026 against the publishers' own statements.
 | `sblgnt` | SBLGNT with MACULA Greek | CC BY 4.0 | Its copy of the UBS semantic domains is left out ("used with permission"); `ubs-greek` gives them under an open licence. Roles, subjects and references of pronouns are kept. The apparatus comes from Faithlife/SBLGNT, CC BY 4.0: 6,934 places where Westcott-Hort, Tregelles, Nestle-Aland 28 or Robinson-Pierpont differ |
 | `wlc` | Leningrad Codex with MACULA Hebrew | CC BY 4.0 | Includes Open Scriptures morphology; UBS dictionary columns left out, see `ubs-hebrew` |
 | `mishnah` | Mishnah after the Kaufmann manuscript, ed. Dan Be'eri, from Sefaria-Export | The catalogue lists public domain. The current exports label 61 tractates that way. | The 63-tractate download also requests Ta’anit and Pirkei Avot. Their Sefaria versions report `unknown` as of 26 December 2026. Keep these out of new mirrors pending clarification. |
+| `rashi` | Rashi on the Pentateuch, ed. Rosenbaum and Silbermann, London 1929-1934, from Sefaria-Export | Public domain | A commentary, shown with each verse. Pointed, but for the words of the Bible that it explains. Numbers is the version "corrected vocalization"; nobody is named for the corrections |
 | `lxx-swete` | Swete, text from nathans/lxx-swete, analysis from QuantForgeSoftware/lxx | CC BY-SA 4.0 | The analysed text alone lacks 24,000 of 588,000 words, so only its analysis is used. Automatic (Morpheus), not checked by hand. Ecclesiastes is missing in both |
 | `bdb` | Open Scriptures Hebrew Lexicon | CC BY 4.0 | More than half of the articles are outlines |
 | `tbesg`, `lsj` | STEPBible | CC BY 4.0 | |
@@ -34,6 +35,12 @@ Checked in December 2026 against the publishers' own statements.
 | `latin-forms` | Universal Dependencies: ITTB, PROIEL | CC BY-NC-SA 3.0 | Only word forms with their counts |
 | `inflection-la`, `-grc`, `-ar`, `-fa`, `-de` | Inflection tables of the English Wiktionary, read out by Wiktextract | CC BY-SA 4.0 | Word forms for finding dictionary forms. Made beforehand, in `cstr/crispfolio-sources` |
 | `greek-forms` | Universal Dependencies: PROIEL, Perseus | CC BY-NC-SA 3.0, 2.5 | |
+| `lane-ar` | [Alpheios Lane TEI](https://github.com/alpheios-project/lan/tree/7dd04e1182c13a4b0883978867d2a3b04616542a), originally digitized by Perseus | [CC BY-SA 3.0 US](https://creativecommons.org/licenses/by-sa/3.0/us/) | Indexed by vocalized headword, with the original root heading and sense breaks. |
+| `lisan-ar` | Ibn Manẓūr, Dār Ṣādir edition, [OpenITI Shamela0001687-ara1](https://github.com/OpenITI/0725AH/tree/1c14df8ff4ca37622d678a3a7e76f915848f3f88/data/0711IbnManzurIfriqi/0711IbnManzurIfriqi.LisanCarab) | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | Indexed by explicitly marked root headings in this edition. |
+| `arabic-chainbank` | [CAMeL Lab Arabic ChainBank 1.3](https://github.com/CAMeL-Lab/ArabicChainBank) | CC BY 4.0 | Derivational edges grouped by headword into dictionary articles. |
+| `arabic-wordnet` | [Arabic WordNet v2 in Open Multilingual WordNet](https://omwn.org/omw1.html) | CC BY-SA 3.0 | Vocalized lemmas grouped by source synset into dictionary articles. |
+| `arabic-verb-tables` | [Arabic Verbs Statistics Tables](https://github.com/M-Bakni/arabic-morphology) | CC BY 4.0 | Trilateral and quadriliteral verb patterns and transitivity grouped by root. |
+| CAMeL readings | [CrispOffice's pinned Camel Morph database and context model](https://huggingface.co/cstr/camel-morph-msa-v1.0/tree/d5364e04af7a40b0c9044ed127606e585be15272/proofing-bin) | CC BY 4.0 database, CC BY-SA 4.0 context model | Local preparation with `packages/folio_tools/tool/arabic_camel.dart`. Readings are stored separately from editorial annotations. |
 | `arabic-forms` | Universal Dependencies: PADT | CC BY-NC-SA 3.0 | |
 | `persian-forms`, `german-forms` | Universal Dependencies: Seraji, GSD | CC BY-SA 4.0 | |
 | `tatoeba-en-de` | Tatoeba, per-language sentence and link files | CC BY 2.0 FR | The first 20,000 linked pairs; the translations follow their sentence: `123.en`, `123.de` |

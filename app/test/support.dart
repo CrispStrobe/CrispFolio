@@ -45,12 +45,14 @@ ImportResult lexicon() => importStepLexicon(
 
 Future<Shelf> shelfWith(
   List<ImportResult> texts, {
+  bool forStore = storeBuild,
   Storage? storage,
   SecretStore? secrets,
   Future<LatinToArabic> Function()? arabicReader,
 }) async {
   final shelf = Shelf(
     storage ?? MemoryStorage(),
+    forStore: forStore,
     secrets: secrets ?? MemorySecretStore(),
     arabicReader: arabicReader,
     // The clock of a widget test does not reach into an isolate.
@@ -80,6 +82,14 @@ Future<Shelf> shelfWith(
     await shelf.add(t.pack.build());
   }
   return shelf;
+}
+
+/// Chooses [entry] in the menu of the reader.
+Future<void> chooseInMenu(WidgetTester tester, String entry) async {
+  await tester.tap(find.byTooltip('Menu'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(entry).last);
+  await tester.pumpAndSettle();
 }
 
 /// A model that says "Wort" for every word.
@@ -225,12 +235,12 @@ class FakeModels implements ModelStore, Translator, Encoder {
   }
 }
 
-Future<void> show(WidgetTester tester, Shelf shelf, Size size) async {
+Future<void> show(WidgetTester tester, Shelf shelf, Size size, {String? route}) async {
   tester.view
     ..physicalSize = size
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(FolioApp(shelf: shelf));
+  await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: route));
   await tester.pumpAndSettle();
 }
 

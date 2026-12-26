@@ -232,6 +232,8 @@ the installed texts that have them:
 
 ```sh
 ./folio get wlc && ./folio marks 'בראשית ברא אלהים'       # בְּרֵאשִׁית בָּרָא אֱלֹהִים
+./folio get marks-older-hebrew-rules
+./folio marks --model=mishnah 'רבי אינו הלל'              # optional Kaufmann Mishnah readings
 ./folio get sblgnt && ./folio marks 'εν αρχη ην ο λογος'  # ἐν ἀρχῇ ἦν ὁ λόγος
 ./folio marks --text=<text> --ref=1                       # a passage of a text
 ./folio add-marks <text>                                  # the whole text, stored beside it
@@ -270,6 +272,53 @@ Without any download, the app can show Arabic in two fonts by ieasybooks, chosen
 them. Neither changes the text. To search Arabic texts, type Arabic in Latin letters if you like:
 `mar7aba` or `marhaba` becomes مرحبا, and other spellings are offered.
 
+## Arabic morphology and dictionaries
+
+Arabic readers can install **Lane’s Arabic–English Lexicon**, **Lisān al-ʿArab**,
+**Arabic ChainBank**, **Arabic WordNet**, and **Arabic
+Verb Tables** under **More dictionaries**. ChainBank shows derivational families,
+WordNet groups synonyms by sense, and Verb Tables lists attested patterns and
+transitivity under a root.
+
+To prepare sentence-ranked morphology offline, use the same local Camel Morph
+database and context model as CrispOffice. Build the `crispembed-ar-morph` CLI
+from CrispEmbed's `tools/arabic_morph` CMake target. CrispOffice's
+`packages/quds_arabic_morph/tool/fetch_bundles.dart` downloads and verifies both
+bundles. Pass the CLI and the two verified manifest paths from the CrispFolio
+workspace:
+
+```sh
+dart run packages/folio_tools/tool/arabic_camel.dart \
+  /path/to/crispembed-ar-morph /path/to/database/manifest.json \
+  /path/to/model/manifest.json munqidh.folio munqidh-with-candidates.folio --classical
+```
+
+Use CrispEmbed with classical ranking support (commit `488a42a4` or later).
+Omit `--classical` for standard modern context ranking. With classical ranking
+enabled, the word pane can switch between both orders. Choosing a vocalization
+saves the reading at that occurrence and includes it in the reader’s backup.
+
+Open the output as a library pack. **CAMeL Morph readings** in the word pane
+shows the first six candidates and expands to the full list under **More readings**.
+The tool preserves existing editorial fields. The browser reads the candidates
+from the imported pack without loading a model. The database and ranker were
+built for modern Arabic, so check ranked readings against the edition and a
+lexicon when reading classical prose.
+
+The optional al-Munqidh download includes an English machine translation with
+phrase links for 1.h through 1.3. Readers who already have the Arabic text
+can use **Download CAMeL Morph readings** in the word pane. Their saved
+translations take precedence. To prepare that specific edition, run
+`dart run packages/folio_tools/tool/munqidh_readings.dart munqidh-with-candidates.folio build/arabic/munqidh.folio`.
+
+For the noncommercial Pages deployment, put the five lexicon packs named by
+catalogue ID alongside that file in `build/arabic`. Run `python3 tool/stage_arabic.py`
+before `tool/deploy_web.sh`. The stage step checks the six IDs, credits and
+licenses, then records SHA-256 digests of the compressed files in
+`readings/v1/manifest.json` on the site. Subsequent deployments preserve those
+files. The app downloads each edition separately on request.
+The tool checks the original catalogue revision and alignment coverage.
+
 ## Comparing parallel passages
 
 Select a passage and choose **Find similar passages**. Tap a highlighted word in either
@@ -303,10 +352,22 @@ reading order. A match suggests a passage to check and does not establish borrow
   precedence. Otherwise the reader tries a local suggestion without saving it.
   For mixed passages, turn on **Stricter prose filter** to suppress weaker
   suggestions. Leave it off for known verse. The panel shows quantities,
-  any recorded caesura and elisions. A possible pattern
+  any recorded caesura and elisions. Automatic scans mark a suggested
+  break with ‖. Expand **Other possible breaks** to compare alternatives
+  without changing the saved reading. A possible pattern
   cannot establish that the text is verse.
 - The [companion service](server/README.md) is optional. Its deployment and real-scan
   OCR evaluation are still open. See [the plan](docs/PLAN.md) for the remaining work.
+
+## Finding editions
+
+In the library, **All authors** searches downloadable texts across collections.
+Choose an initial or type a name, then open a work to compare languages and
+editions. The search recognizes alternate names such as *Nicolaus Cusanus*
+and *Nicholas of Cusa*. A name can start at any word, so *Platon* finds
+Plato and skips *Neoplatonicus*. **Browse by author and work** lets you drill down to a specific
+source and variant. In the reader, **Translations and other editions** lists
+related texts with your preferred languages first.
 
 ## Checking parallel search
 
@@ -329,7 +390,10 @@ The ten starter cases pair Matthew, Acts and Romans with Deuteronomy and Genesis
 in Greek and Latin. Greek Brenton has no lemma tags. Automatic search uses
 spelling for this pair. The separate `tool/parallel_transfer.tsv` adds 16
 cases across the Septuagint, Synoptics and Vulgate. Nearby controls may
-share vocabulary. `tool/parallel_latin.tsv` adds twelve Vulgate checks. The optional
+share vocabulary. Short Latin queries in automatic mode give less weight
+to repeated matches on the same words, so an introduction is less likely
+to hide the quotation. `tool/parallel_latin.tsv` and `tool/parallel_letters.tsv`
+each add twelve Vulgate checks. The optional
 `tool/parallel_augustine.tsv` adds Augustine’s reading of Romans in *Confessions*
 8.12.29–30. Use a copy with the ID and paragraph numbers of your installed Latin edition.
 No edition is downloaded by the benchmark.

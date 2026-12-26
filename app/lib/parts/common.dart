@@ -87,6 +87,30 @@ class Credit extends StatelessWidget {
   );
 }
 
+/// Name and licence in one line, and a button for everything else that is to be
+/// said about the source. A licence such as CC BY allows that: the credit may
+/// stand where a link leads, as long as it is plain whose work this is.
+class ShortCredit extends StatelessWidget {
+  const ShortCredit(this.text, {super.key, required this.onMore});
+
+  final String text;
+  final VoidCallback onMore;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Flexible(child: Text(text, style: Theme.of(context).textTheme.bodySmall)),
+      IconButton(
+        tooltip: tr('Credit and licence'),
+        icon: const Icon(Icons.copyright, size: 15),
+        color: Theme.of(context).colorScheme.onSurfaceVariant,
+        visualDensity: VisualDensity.compact,
+        onPressed: onMore,
+      ),
+    ],
+  );
+}
+
 /// Shows [future] with waiting and failure handled.
 class Later<T> extends StatelessWidget {
   const Later(this.future, this.builder, {super.key, required this.explain});

@@ -1,6 +1,19 @@
 /// Titles and editions of the works in the catalogue, in French. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const frenchTitles = {
+  'Lane’s Arabic–English Lexicon': 'Dictionnaire arabe-anglais de Lane',
+  'Alpheios TEI edition, articles by headword': 'Édition TEI d’Alpheios, articles par entrée',
+  'Lisān al-ʿArab': 'Lisān al-ʿArab',
+  'Dār Ṣādir via OpenITI, marked root articles':
+      'Dār Ṣādir via OpenITI, articles de racines balisés',
+  'Arabic ChainBank': 'ChainBank arabe',
+  'Version 1.3, derivational word families': 'Version 1.3, familles dérivationnelles',
+  'Arabic WordNet': 'WordNet arabe',
+  'Arabic synonym groups from Open Multilingual WordNet':
+      'Groupes de synonymes arabes d’Open Multilingual WordNet',
+  'Arabic Verb Tables': 'Tableaux des verbes arabes',
+  'Attested verb patterns and transitivity by root':
+      'Schèmes verbaux attestés et transitivité par racine',
   // Dictionaries
   'Latin dictionary': 'Dictionnaire latin',
   "Whitaker's WORDS, dictionary of Latin": 'Whitaker’s WORDS, dictionnaire latin-anglais',
@@ -124,6 +137,9 @@ const frenchTitles = {
   'Tanzil, simple text with vowel signs': 'Tanzil, texte simple avec voyelles',
 
   'Mishnah': 'Mishna',
+  'Rashi on the Pentateuch': 'Rachi sur le Pentateuque',
+  'with vowel points, M. Rosenbaum and A. M. Silbermann, London 1929-1934':
+      'avec points-voyelles, M. Rosenbaum et A. M. Silbermann, Londres 1929-1934',
   "after the Kaufmann manuscript, with vowel points, edited by Dan Be'eri":
       'd’après le manuscrit Kaufmann, avec points-voyelles, édité par Dan Be’eri',
 

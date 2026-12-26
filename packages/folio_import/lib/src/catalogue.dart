@@ -5,6 +5,7 @@ import 'package:folio_core/folio_core.dart';
 
 import 'biblical.dart';
 import 'cross_references.dart';
+import 'dictionary.dart';
 import 'forms.dart';
 import 'inscriptions.dart';
 import 'islamicate.dart';
@@ -42,6 +43,9 @@ class CatalogueEntry {
       'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
       'b19dc9ccff504b28c79f89829f382187a2774fc9';
   static const ourPacks = '$ourFiles/packs';
+
+  /// Optional, versioned Arabic data files served separately from the app.
+  static const arabicPacks = 'https://crispstrobe.github.io/CrispFolio/readings/v1';
 
   /// A pack made beforehand, because its sources are too large for phones and
   /// browsers. `folio_tools/tool/dictionaries.dart` makes them.
@@ -95,12 +99,23 @@ class CatalogueEntry {
 /// dictionary in English has the plain id, the others end in `-fr` and so on.
 const ubsLanguages = {'en': 'English', 'fr': 'French', 'es': 'Spanish', 'pt': 'Portuguese'};
 
+/// Whose the notes in the text [id] are, where they are not those of the edition
+/// itself. The publisher says it on a page of its own and not in the notes, so a
+/// reader could not know it; it holds for copies made of the text, too.
+String? noteSourceOf(String id) => _noteSources[basePackId(id)];
+
+const _noteSources = {
+  // eBible.org: "with Glossa Ordinaria Migne edition 1880 in Latin".
+  'vulgata': 'Glossa ordinaria, ed. J.-P. Migne (1880)',
+};
+
 /// Texts and dictionaries whose terms have been reviewed for download.
 final List<CatalogueEntry> catalogue = [
   _sblgnt,
   _nestle1904,
   _wlc,
   _mishnah,
+  _rashi,
   _tatoebaEnDe,
   _whitakerLa,
   _lxxSwete,

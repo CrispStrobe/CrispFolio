@@ -65,7 +65,6 @@ Future<void> main(List<String> args) async {
       : NativeMarker(nativeLibrary('crispembed')!, args[2]);
   // Folio keeps a model under its id. Others have the shares that they give.
   final offered = markModels.where((m) => args.length > 2 && args[2].endsWith('${m.id}.gguf'));
-  final trust = args.length < 4 ? 0.9 : double.parse(args[3]);
   for (final id in test.keys) {
     final pack = await library.open(id), language = pack.info.language;
     final texts = [
@@ -80,6 +79,11 @@ Future<void> main(List<String> args) async {
               : bare.map(rules.read))
         [for (final r in words) offered.firstOrNull?.judged(r) ?? r],
     ];
+    final trust = args.length > 3
+        ? double.parse(args[3])
+        : rules == null
+        ? sureShare
+        : marker!.sureAgainstRules(bare);
     for (final (p, truth) in texts.indexed) {
       final bare = withoutMarks(truth, language);
       final done = marker!.restore(

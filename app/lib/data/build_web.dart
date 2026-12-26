@@ -12,15 +12,31 @@ import 'build.dart';
 import 'office_web.dart';
 import 'storage.dart';
 
-/// Does [work] with a worker of its own, which ends with it.
+// Reuse at most one worker between successive reading choices. Check it out
+// exclusively so that cancelling one edit cannot stop a different edit.
+Desk? _idleReader;
+Timer? _idleTimeout;
+
+Desk? _takeReader() {
+  _idleTimeout?.cancel();
+  _idleTimeout = null;
+  final desk = _idleReader;
+  _idleReader = null;
+  return desk;
+}
+
+/// Does [work] with a worker of its own. Only small reading edits keep it warm.
 Future<T> _beside<T>(
   Future<T> Function(Desk desk) work, {
   Storage? storage,
   CancellationToken? cancel,
+  bool reading = false,
   bool terminateOnCancel = false,
 }) async {
   cancel?.throwIfCancelled();
-  final desk = Desk(storage ?? MemoryStorage());
+  final reusable = reading && storage == null;
+  final desk = (reusable ? _takeReader() : null) ?? Desk(storage ?? MemoryStorage());
+  var completed = false;
   Timer? killTimer;
   final detach = cancel?.onCancel(() {
     if (terminateOnCancel) {
@@ -30,14 +46,21 @@ Future<T> _beside<T>(
     }
   });
   try {
-    return await work(desk);
+    final result = await work(desk);
+    completed = true;
+    return result;
   } on Object {
     if (cancel?.isCancelled ?? false) throw const CancelledException();
     rethrow;
   } finally {
     detach?.call();
     killTimer?.cancel();
-    desk.close();
+    if (reusable && completed && !(cancel?.isCancelled ?? false) && _idleReader == null) {
+      _idleReader = desk;
+      _idleTimeout = Timer(const Duration(seconds: 20), () => _takeReader()?.close());
+    } else {
+      desk.close();
+    }
   }
 }
 
@@ -108,6 +131,7 @@ Future<Uint8List> addTo(TextJob job, {CancellationToken? cancel}) => _beside(
     return (pack as JSUint8Array).toDart;
   },
   cancel: cancel,
+  reading: job.add == Addition.reading && job.text.lengthInBytes <= 8 * 1024 * 1024,
   terminateOnCancel: true,
 );
 
@@ -194,7 +218,7 @@ class _BrowserModels implements ModelStore {
     try {
       final answers = await Future.wait([
         for (final (i, desk) in desks.indexed)
-          desk.run('mark', [
+          desk.run(model.mishnah ? 'markMishnah' : 'mark', [
             model.id.toJS,
             for (var t = i; t < texts.length; t += desks.length) texts[t].toJS,
           ]),

@@ -36,8 +36,8 @@ void main() {
   test('historical OCR keeps each edition and resolves its own Archive record', () async {
     final collection = named('medieval-ocr');
     final works = await worksOf(collection);
-    expect(works, hasLength(61));
-    expect(works.map((w) => w.place).toSet(), hasLength(59));
+    expect(works, hasLength(62));
+    expect(works.map((w) => w.place).toSet(), hasLength(60));
     for (final witness in ['cgsyeo2ovmac', 'r8njpc49ky8c']) {
       final albert = works.where((w) => w.id.startsWith('medieval-ocr.ia-bub-gb-$witness'));
       PackInfo infoOf(Work w) => collection.entry(w).info();
@@ -60,7 +60,10 @@ void main() {
     expect(entry.info().licence.id, 'LicenseRef-Public-Domain');
     final built = await entry.build((uri, {range}) async {
       expect(uri.host, 'huggingface.co');
-      expect(uri.path, endsWith(durand.first.place));
+      expect(
+        uri.path,
+        '/datasets/cstr/crispfolio-sources/resolve/66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579/${durand.first.place}',
+      );
       return utf8.encode('Quaestio prima. Utrum sit.\n\nRespondeo dicendum.');
     });
     expect(Pack.open(built.pack.build()).passageCount, greaterThan(0));
@@ -239,6 +242,17 @@ void main() {
     );
     expect(refsOf(whole), ['Berakhot.1.1', 'Moed-Katan.1.1']);
     expect(whole.passageText(0), 'מֵאֵמָּתַי קוֹרִין');
+  });
+
+  test('a commentary has a passage for each verse, and a line for each comment', () {
+    final pack = Pack.open(
+      importVerseCommentary({
+        'EXO': '{"text":[[["<b>ואלה</b> כֵּן (שם):","<b>שמות.</b> לֹא"],[],["אוֹר"]],[]]}',
+        'LEV': '{"text":[[[" "]],[["וְכֵן"]]]}',
+      }, named('sefaria').entry(at('', language: 'he')).info()).pack.build(),
+    );
+    expect(refsOf(pack), ['EXO.1.1', 'EXO.1.3', 'LEV.2.1']);
+    expect(pack.passageText(0), 'ואלה כֵּן (שם):\nשמות. לֹא');
   });
 
   test('sources with the same name have different copies', () async {

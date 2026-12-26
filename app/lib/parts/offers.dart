@@ -52,9 +52,34 @@ Future<void> _tell(
 
 String describe(PackInfo i) => [?i.author, ?i.shownEdition].join(' · ');
 
+/// The credit for something quoted from the text or dictionary [info].
+class SourceCredit extends StatelessWidget {
+  const SourceCredit(this.info, {super.key, this.name});
+
+  final PackInfo info;
+
+  /// What stands in place of its title.
+  final String? name;
+
+  @override
+  Widget build(BuildContext context) => ShortCredit(
+    '${name ?? info.shownTitle} · ${info.licence.name}',
+    onMore: () => showAbout(context, info),
+  );
+}
+
 /// A text to download, with its size and terms.
 class OfferTile extends StatelessWidget {
-  const OfferTile(this.entry, {super.key, this.language = false, this.from, this.note});
+  const OfferTile(
+    this.entry, {
+    super.key,
+    this.language = false,
+    this.from,
+    this.note,
+    this.inWork,
+    this.onRead,
+    this.onGet,
+  });
 
   final CatalogueEntry entry;
 
@@ -67,6 +92,16 @@ class OfferTile extends StatelessWidget {
   /// A short description of the work, for a curated shelf.
   final String? note;
 
+  /// The title of the work if that and the author stand above it already, so
+  /// that the edition tells it from the others.
+  final String? inWork;
+
+  /// Opens the text, if not in a reader of its own.
+  final VoidCallback? onRead;
+
+  /// Downloads it, if more is to be done than that.
+  final VoidCallback? onGet;
+
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
@@ -75,12 +110,17 @@ class OfferTile extends StatelessWidget {
     return ListTile(
       contentPadding: EdgeInsets.zero,
       onTap: () => showAbout(context, info),
-      title: Text(info.shownTitle),
+      title: Text(inWork == null ? info.shownTitle : info.shownEdition ?? info.shownTitle),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (note case final n? when n.isNotEmpty) Text(n),
-          if (describe(info).isNotEmpty) Text(describe(info)),
+          if (inWork == null) ...[
+            if (describe(info).isNotEmpty) Text(describe(info)),
+          ]
+          // An edition may have the title in its own language.
+          else if (info.shownEdition != null && info.shownTitle != inWork)
+            Text(info.shownTitle),
           Text(
             [
               if (language) trLanguage(info.language),
@@ -137,13 +177,13 @@ class OfferTile extends StatelessWidget {
             IconButton(
               tooltip: tr('Read {0}', [info.shownTitle]),
               icon: const Icon(Icons.menu_book_outlined),
-              onPressed: () => openReader(context, info.id),
+              onPressed: onRead ?? () => openReader(context, info.id),
             )
           else
             IconButton.filledTonal(
               tooltip: tr('Download {0}', [info.shownTitle]),
               icon: const Icon(Icons.download),
-              onPressed: () => getEntry(shelf, entry),
+              onPressed: onGet ?? () => getEntry(shelf, entry),
             ),
         ],
       ),
@@ -213,6 +253,7 @@ Future<void> showAbout(
               if (annSummary.isNotEmpty) line(tr('Annotations'), annSummary),
               line(tr('Licence'), '${info.licence.name} (${info.licence.id})'),
               line(tr('Credit'), info.attribution),
+              if (noteSourceOf(info.id) case final notes?) line(tr('Notes in the text'), notes),
               line(tr('Source'), info.source),
               if (info.revision case final rev? when rev.isNotEmpty) line(tr('Revision'), rev),
               for (final n in info.notes) line(tr('Please note'), n),
@@ -557,6 +598,17 @@ class _AidTile extends StatelessWidget {
               children: [
                 Text(title, style: theme.bodyMedium),
                 ?choice,
+                if (aid.kind == AidKind.points && here && model?.id == mishnahRules.id)
+                  TextButton(
+                    onPressed: adding || loading
+                        ? null
+                        : () => add(
+                            shelf.addPoints(id, mishnah: true),
+                            tr('Adding points and accents to {0}', [pack.info.shownTitle]),
+                            tr('Kaufmann Mishnah readings'),
+                          ),
+                    child: Text(tr('Kaufmann Mishnah readings')),
+                  ),
                 if (!done && !marked)
                   Text(
                     [if (!here) '${aid.megabytes} MB', trMessage(aid.licence)].join(' · '),

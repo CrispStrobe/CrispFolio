@@ -164,10 +164,19 @@ class _PassageDetailsState extends State<_PassageDetails> {
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: SelectableText(mark.note, style: theme.textTheme.bodyLarge),
           ),
-        if (!_isRange && from < to && _supportsMetre(info.language))
+        // The Bible has no hexameters, and a chance finding would mislead.
+        if (!_isRange && !_bible && from < to && _supportsMetre(info.language))
           VerseMetre(key: ValueKey((_pack, passage)), pack: _pack, passage: passage),
         if (!_isRange) QuickTranslation(_pack, passage),
         for (final a in annotations) _annotation(context, a),
+        // A note is quoted like anything else: with its source.
+        if (annotations.any((a) => a.type == 'note'))
+          SourceCredit(
+            _pack.info,
+            name: tr('Notes: {0}', [
+              noteSourceOf(_pack.info.id) ?? _pack.info.shownEdition ?? _pack.info.shownTitle,
+            ]),
+          ),
         Later<List<Json>>(
           _editions,
           explain: explain,
@@ -202,12 +211,13 @@ class _PassageDetailsState extends State<_PassageDetails> {
                   ),
                 SelectableText(
                   n['text'] as String,
-                  style: readingStyle(context, 'en', _shelf.textSize * 0.88),
+                  textDirection: directionOf(n['text'] as String),
+                  style: readingStyle(context, n['language'] as String, _shelf.textSize * 0.88),
                 ),
                 const SizedBox(height: 14),
               ],
-              for (final credit in {for (final n in notes) n['attribution'] as String})
-                Credit(credit),
+              for (final id in {for (final n in notes) n['id'] as String})
+                SourceCredit(_shelf.packs.firstWhere((p) => p.id == id)),
             ],
           ),
         ),
@@ -296,6 +306,9 @@ class _PassageDetailsState extends State<_PassageDetails> {
         'expan' => tr('Expansion'),
         _ => tr('Editor'),
       },
+      'note' when noteSourceOf(_pack.info.id) != null => noteSourceOf(
+        _pack.info.id,
+      )!.split(',').first,
       _ => _noteTitles[a.type]!,
     };
     final on = a.end > a.start ? _pack.text(a.start, a.end) : null;
@@ -328,13 +341,15 @@ class _PassageDetailsState extends State<_PassageDetails> {
           Text(
             [
               title,
-              if (on != null) tr('on "{0}"', [on]),
+              // The gloss is on the verse, although it hangs on its last word.
+              if (on != null && (a.type != 'note' || noteSourceOf(_pack.info.id) == null))
+                tr('on "{0}"', [on]),
               if (details.isNotEmpty) details,
             ].join(' · '),
             style: theme.textTheme.bodySmall,
           ),
           if ((a.data['text'] ?? '').isNotEmpty)
-            SelectableText(
+            _LongText(
               a.data['text']!,
               style: readingStyle(context, _pack.info.language, _shelf.textSize * 0.92),
             ),
@@ -589,6 +604,20 @@ class _VerseMetreState extends State<VerseMetre> {
   bool _mixedText = false;
   bool _show = false;
 
+  // A passage can have at most two readings. Cache misses as well, so
+  // rebuilding the panel or toggling back never repeats an unsuccessful scan.
+  final _readings = <bool, HexameterLineScan?>{};
+
+  @override
+  void didUpdateWidget(VerseMetre oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(widget.pack, oldWidget.pack) || widget.passage != oldWidget.passage) {
+      _readings.clear();
+      _mixedText = false;
+      _show = false;
+    }
+  }
+
   HexameterLineScan? _read() {
     final pack = widget.pack, p = widget.passage;
     final line = pack.passageText(p).trim();
@@ -621,7 +650,8 @@ class _VerseMetreState extends State<VerseMetre> {
     final label = _epic(widget.pack.info.language)
         ? tr('Experimental Greek hexameter')
         : tr('Latin hexameter');
-    final scan = _show ? _read() : null;
+    final scan = _show ? _readings.putIfAbsent(_mixedText, _read) : null;
+    final cuts = scan?.caesuraCandidates ?? const <CaesuraPosition>[];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -647,8 +677,54 @@ class _VerseMetreState extends State<VerseMetre> {
             ),
             SelectableText(scan.formattedPattern, textDirection: TextDirection.ltr),
             if (scan.caesuraFoot case final foot?) Text(tr('Caesura in foot {0}', [foot])),
+            if (cuts.isNotEmpty)
+              SelectableText(scan.showCaesura(cuts.first), textDirection: TextDirection.ltr),
+            if (cuts.length > 1)
+              ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                title: Text(tr('Other possible breaks')),
+                children: [
+                  for (final cut in cuts.skip(1))
+                    SelectableText(scan.showCaesura(cut), textDirection: TextDirection.ltr),
+                ],
+              ),
             for (final e in scan.elisions) Text('${e.elidedText} ‿ ${e.followingText}'),
           ],
+      ],
+    );
+  }
+}
+
+/// A text that shows only its beginning if it is long, until somebody wants more.
+class _LongText extends StatefulWidget {
+  const _LongText(this.text, {required this.style});
+
+  final String text;
+  final TextStyle style;
+
+  @override
+  State<_LongText> createState() => _LongTextState();
+}
+
+class _LongTextState extends State<_LongText> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = widget.text, long = text.length > 700;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SelectableText(
+          long && !_open ? '${text.substring(0, cutAt(text, 500))} …' : text,
+          style: widget.style,
+        ),
+        if (long)
+          TextButton(
+            onPressed: () => setState(() => _open = !_open),
+            style: TextButton.styleFrom(padding: EdgeInsets.zero),
+            child: Text(_open ? tr('Show less') : tr('Show the whole note')),
+          ),
       ],
     );
   }

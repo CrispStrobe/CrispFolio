@@ -10,6 +10,40 @@ Finder heading(String title) =>
     find.descendant(of: find.byType(AppBar), matching: find.text(title));
 
 void main() {
+  testWidgets('an author search can reach a facsimile without a downloadable text', (tester) async {
+    await show(tester, await shelfWith([]), desktop);
+    await tester.tap(find.text('Browse by author and work'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Wrocław 724');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    // The only text of its author stands there without the levels between.
+    expect(find.textContaining('Aldobrandinus de Tuscanella'), findsOneWidget);
+    await tester.tap(find.text('Opus sermonum de tempore'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('163ra'), findsWidgets);
+    expect(find.byType(OfferTile), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a search for a single volume offers it at once', (tester) async {
+    await show(tester, await shelfWith([]), desktop);
+    await tester.enterText(find.byType(TextField), 'Patrologia Latina, vol. 199');
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Search collections for'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Download Patrologia Latina, vol. 199'), findsOneWidget);
+    // All volumes stand under one author, each with a single text.
+    await tester.enterText(find.byType(TextField), 'Patrologia Latina, vol. 19');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    expect(find.byType(OfferTile), findsNothing);
+    await tester.tap(find.text('Patres Ecclesiae Latinae'));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Download Patrologia Latina, vol. 19'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('author search drills into a work, language, source and variant', (tester) async {
     await show(tester, await shelfWith([]), desktop);
     await tester.tap(find.text('Browse by author and work'));

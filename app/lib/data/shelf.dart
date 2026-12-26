@@ -416,7 +416,8 @@ class Shelf extends ChangeNotifier
   /// OpenType stylistic-set options for `Polytonic Gentium`:
   /// - [greekBreathingsOnly] (`ss02`): breathings & iota subscript only
   /// - [greekAcuteOnly] (`ss06`): acute in place of every grave
-  bool greekBreathingsOnly = false, greekAcuteOnly = false;
+  /// - [greekBareOnly] (`ss08`): words with accents stay as they are
+  bool greekBreathingsOnly = false, greekAcuteOnly = false, greekBareOnly = false;
 
   /// Chooses the font for Ancient Greek texts and loads it on demand (cached
   /// locally).
@@ -519,16 +520,21 @@ class Shelf extends ChangeNotifier
   bool has(String id) => items.any((i) => i.info.id == id);
 
   Future<void> load() async {
-    final index = await _json('index.json');
+    final (index, meaning, storedService, storedMarks, storedChoices, s) = await (
+      _json('index.json'),
+      _json('meaning.json'),
+      _loadService(),
+      _json('marks.json'),
+      _json('choices.json'),
+      _json('settings.json'),
+    ).wait;
     items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
-    await _loadPrepared();
-    service = await _loadService();
+    _setPrepared(meaning);
+    service = storedService;
     marks = [
-      for (final m in ((await _json('marks.json'))?['marks'] as List? ?? const []))
-        Mark.fromJson(m as Json),
+      for (final m in (storedMarks?['marks'] as List? ?? const [])) Mark.fromJson(m as Json),
     ];
-    choices = {...?(await _json('choices.json'))?.cast()};
-    final s = await _json('settings.json');
+    choices = {...?storedChoices?.cast()};
     if (s != null) {
       theme = ThemeMode.values.asNameMap()[s['theme']] ?? theme;
       textSize = (s['textSize'] as num?)?.toDouble() ?? textSize;
@@ -558,6 +564,7 @@ class Shelf extends ChangeNotifier
       greekLetters = GreekLetters.values.asNameMap()[s['greekLetters']] ?? greekLetters;
       greekBreathingsOnly = s['greekBreathingsOnly'] as bool? ?? false;
       greekAcuteOnly = s['greekAcuteOnly'] as bool? ?? false;
+      greekBareOnly = s['greekBareOnly'] as bool? ?? false;
       typesArabic = s['typesArabic'] as bool? ?? false;
       showEdition = s['edition'] as bool? ?? true;
       showSentence = s['sentence'] as bool? ?? false;
@@ -636,8 +643,9 @@ class Shelf extends ChangeNotifier
     notifyListeners();
   }
 
-  Future<void> _loadPrepared() async {
-    final list = await _json('meaning.json');
+  Future<void> _loadPrepared() async => _setPrepared(await _json('meaning.json'));
+
+  void _setPrepared(Json? list) {
     prepared = {
       for (final MapEntry(:key, :value) in (list ?? const {}).entries)
         if (has(key.split(' ').first)) key: (done: (value as List)[0] as int, of: value[1] as int),
@@ -1007,6 +1015,7 @@ class Shelf extends ChangeNotifier
       'greekLetters': greekLetters.name,
       'greekBreathingsOnly': greekBreathingsOnly,
       'greekAcuteOnly': greekAcuteOnly,
+      'greekBareOnly': greekBareOnly,
       'typesArabic': typesArabic,
       'edition': showEdition,
       'sentence': showSentence,
@@ -1112,7 +1121,23 @@ class Shelf extends ChangeNotifier
         if (bytes ~/ 500000 != before ~/ 500000) progress.setDownload(id, bytes);
       }, cancel: token);
       token.throwIfCancelled();
-      await add(built.bytes);
+      if (id == 'munqidh' && has(id)) {
+        await _inTurn(id, token, () async {
+          if (!has(id)) return;
+          await _change(
+            id,
+            token,
+            (text) => _addTo((
+              add: build.Addition.arabicReadings,
+              text: text,
+              sources: [built.bytes],
+              read: null,
+            ), cancel: token),
+          );
+        });
+      } else {
+        await add(built.bytes);
+      }
       return built.warnings;
     } finally {
       _downloadCancels.remove(id);
@@ -1348,13 +1373,17 @@ class Shelf extends ChangeNotifier
   /// Adds the vowel points or accents that the writing of a text leaves out.
   /// Downloads a text that has them if there is none to learn from. A model that
   /// is installed reads the words that such texts leave in doubt.
-  Future<void> addPoints(String id) =>
-      _adding(id, AidKind.points, (cancel) => _addPoints(id, cancel));
+  Future<void> addPoints(String id, {bool mishnah = false}) =>
+      _adding(id, AidKind.points, (cancel) => _addPoints(id, cancel, mishnah));
 
-  Future<void> _addPoints(String id, CancellationToken cancel) async {
+  Future<void> _addPoints(String id, CancellationToken cancel, bool mishnah) async {
     final info = packs.firstWhere((p) => p.id == id), entry = marksFor(info)!;
     if (markSources(this, info.language, but: id).isEmpty) await install(entry, cancel: cancel);
-    final model = markModelFor(this, info.language);
+    final normal = markModelFor(this, info.language);
+    if (mishnah && normal?.id != mishnahRules.id) {
+      throw StateError('Install marks-older-hebrew-rules for Kaufmann readings.');
+    }
+    final model = mishnah ? mishnahRules : normal;
     await _change(id, cancel, (text) async {
       final read = model == null
           ? null

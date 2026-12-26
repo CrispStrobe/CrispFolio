@@ -46,7 +46,13 @@ Future<Json> _works(Library library, Json a) async {
 }
 
 Future<Json> _define(Library library, Json a) async {
-  final word = (a['word'] as String).trim();
+  final fallbacks = a['fallbacks'] as String?;
+  final words = {
+    (a['word'] as String).trim(),
+    if (fallbacks != null)
+      for (final other in fallbacks.split('\n'))
+        if (other.trim().isNotEmpty) other.trim(),
+  };
   final wanted = a['dictionary'] as String?, language = a['language'] as String?;
   final dictionaries = [
     for (final p in library.packs)
@@ -58,51 +64,108 @@ Future<Json> _define(Library library, Json a) async {
   if (dictionaries.isEmpty) {
     throw UserError('No such dictionary installed. See: folio aids <text>');
   }
-  final strong = RegExp(r'^([GH])0*(\d{1,4})([a-z]?)$', caseSensitive: false).firstMatch(word);
-  final number = strong == null
-      ? null
-      : '${strong[1]!.toUpperCase()}${strong[2]!.padLeft(4, '0')}${strong[3]!.toLowerCase()}';
-  final entries = <Json>[];
+  final entries = {for (final word in words) word: <Json>[]};
   for (final info in dictionaries) {
     final pack = await library.open(info.id);
-    final found = <int>{};
-    if (number != null) {
-      // G2424 also finds its divisions G2424G, G2424H and so on.
-      final layer = pack.layer('strong');
-      for (var i = 0; i < pack.passageCount; i++) {
-        final listed = layer?.value(pack.start(i)) ?? '';
-        for (final n in listed.isEmpty ? [pack.refs[i]] : listed.split(' ')) {
-          if (n.toLowerCase() == number.toLowerCase() ||
-              (n.length == 6 && number.length == 5 && n.startsWith(number))) {
-            found.add(i);
-          }
-        }
+    for (final word in words) {
+      final found = _definitionPassages(pack, word).toList();
+      if (found.isEmpty) continue;
+      for (final p in found) {
+        final start = pack.start(p), text = pack.text(start + 1, pack.end(p));
+        entries[word]!.add({
+          'dictionary': info.id,
+          'ref': pack.refs[p],
+          'headword': pack.layer('lemma')!.value(start),
+          'gloss': ?_firstMeanings(pack, p),
+          'text': text,
+          ..._lexicalEvidence(pack, start, text),
+          if (fallbacks != null) 'matched': word,
+          if (a['places'] == 'yes') 'places': _placesOf(pack, p),
+          'licence': info.licence.id,
+          'attribution': info.attribution,
+        });
       }
-    } else {
-      final lemma = pack.layer('lemma~')!;
-      final folded = fold(word, info.language);
-      final at = lemma.terms.lowerBound(folded);
-      if (folded.isNotEmpty && at < lemma.terms.length && lemma.terms[at] == folded) {
-        found.addAll([
-          for (var i = 0; i < pack.passageCount; i++)
-            if (lemma.id(pack.start(i)) == at) i,
-        ]);
-      }
-    }
-    for (final p in found) {
-      entries.add({
-        'dictionary': info.id,
-        'ref': pack.refs[p],
-        'headword': pack.layer('lemma')!.value(pack.start(p)),
-        'gloss': ?_firstMeanings(pack, p),
-        'text': pack.text(pack.start(p) + 1, pack.end(p)),
-        if (a['places'] == 'yes') 'places': _placesOf(pack, p),
-        'licence': info.licence.id,
-        'attribution': info.attribution,
-      });
+      break;
     }
   }
-  return {'entries': entries};
+  return {'entries': entries.values.expand((e) => e).toList()};
+}
+
+Iterable<int> _definitionPassages(Pack pack, String word) sync* {
+  final strong = RegExp(r'^([GH])0*(\d{1,4})([a-z]?)$', caseSensitive: false).firstMatch(word);
+  if (strong != null) {
+    final number =
+        '${strong[1]!.toUpperCase()}${strong[2]!.padLeft(4, '0')}${strong[3]!.toLowerCase()}';
+    // G2424 also finds its divisions G2424G, G2424H and so on.
+    final layer = pack.layer('strong');
+    for (var p = 0; p < pack.passageCount; p++) {
+      final listed = layer?.value(pack.start(p)) ?? '';
+      for (final n in listed.isEmpty ? [pack.refs[p]] : listed.split(' ')) {
+        if (n.toLowerCase() == number.toLowerCase() ||
+            (n.length == 6 && number.length == 5 && n.startsWith(number))) {
+          yield p;
+          break;
+        }
+      }
+    }
+    return;
+  }
+
+  final lemma = pack.layer('lemma~')!;
+  final folded = fold(word, pack.info.language);
+  final at = lemma.terms.lowerBound(folded);
+  if (folded.isEmpty || at == lemma.terms.length || lemma.terms[at] != folded) return;
+  if (lemma.indexed) {
+    final positions = Uint32List(lemma.count(at));
+    lemma.positions(at, positions, 0);
+    for (final token in positions) {
+      final passage = pack.passageOf(token);
+      if (pack.start(passage) == token) yield passage;
+    }
+  } else {
+    for (var p = 0; p < pack.passageCount; p++) {
+      if (lemma.id(pack.start(p)) == at) yield p;
+    }
+  }
+}
+
+Json _lexicalEvidence(Pack pack, int start, String text) {
+  String? value(String name) {
+    final value = pack.layer(name)?.value(start);
+    return value == null || value.isEmpty ? null : value;
+  }
+
+  var root = value('root');
+  var related = value('related')?.split('|');
+  var synonyms = value('synonyms')?.split('|');
+  // The original downloadable ChainBank and WordNet packs stored these as text.
+  switch (pack.info.id) {
+    case 'arabic-chainbank':
+      final lines = text.split('\n');
+      root ??= lines
+          .where((line) => line.startsWith('Root: '))
+          .firstOrNull
+          ?.substring('Root: '.length)
+          .replaceAll(' ', '');
+      related ??= [
+        for (final line in lines)
+          if (line.startsWith('Derived from: ') || line.startsWith('Derivative: '))
+            line.substring(line.indexOf(': ') + 2),
+      ];
+    case 'arabic-wordnet':
+      synonyms ??= text
+          .split('\n')
+          .where((line) => line.startsWith('Synonyms: '))
+          .firstOrNull
+          ?.substring('Synonyms: '.length)
+          .split('، ');
+  }
+  return {
+    'root': ?root,
+    'pos': ?value('pos'),
+    if (related != null && related.isNotEmpty) 'related': related,
+    if (synonyms != null && synonyms.isNotEmpty) 'synonyms': synonyms,
+  };
 }
 
 Future<Json> _attested(Library library, Json a) async {
@@ -304,6 +367,7 @@ Future<Json> _notes(Library library, Json a) async {
       notes.add({
         'id': info.id,
         'title': info.title,
+        'language': info.language,
         'ref': pack.refs[i],
         'text': pack.passageText(i),
         'licence': info.licence.id,

@@ -167,6 +167,7 @@ class Jobs {
           tell(d.toJS);
         }
         return null;
+      case 'markMishnah':
       case 'mark':
         final engine = _engines[text(0)] ??= await () async {
           final file = await _read(text(0));
@@ -174,7 +175,7 @@ class Jobs {
         }();
         final steps = engine is RuleMarker
             ? [
-                [for (final t in texts(1)) engine.read(t)],
+                [for (final t in texts(1)) engine.read(t, mishnah: kind == 'markMishnah')],
               ]
             : (engine as DartMarker).steps(texts(1));
         for (final step in steps) {

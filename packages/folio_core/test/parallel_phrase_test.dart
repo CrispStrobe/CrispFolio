@@ -114,6 +114,44 @@ void main() {
     expect(_find(text('a', 'terra'), text('b', 'terris')), isEmpty);
   });
 
+  test('repeated introductions leave room for a different source phrase', () {
+    final builder = PackBuilder(
+      PackInfo(
+        id: 'text',
+        title: 'test',
+        language: 'la',
+        source: 'test',
+        attribution: 'test',
+        licence: Licence.parse('CC0-1.0'),
+      ),
+    );
+    void row(String ref, String words) {
+      builder.passage(ref);
+      for (final word in words.split(' ')) {
+        builder.token(word);
+      }
+    }
+
+    const intro = 'scriptum est in lege';
+    row('1', '$intro arma cano');
+    row('2', List.filled(24000, 'et').join(' '));
+    for (var i = 0; i < 10; i++) {
+      row('i$i', intro);
+      row('g$i', List.filled(10, 'et').join(' '));
+    }
+    row('target', 'arma cano');
+    final pack = Pack.open(builder.build());
+    final auto = _find(pack, pack, end: 6);
+    final exact = _find(pack, pack, end: 6, mode: ParallelMode.exact);
+    int target(List<Parallel> hits) => hits.indexWhere((p) => p.start == 4);
+    expect(exact, hasLength(11));
+    expect(target(exact), 10);
+    expect(auto, hasLength(exact.length));
+    expect(target(auto), inInclusiveRange(3, 9));
+    expect(auto.first.score, exact.first.score);
+    expect(auto.map((p) => p.otherStart), unorderedEquals(exact.map((p) => p.otherStart)));
+  });
+
   test('a phrase does not bridge either passage boundary', () {
     expect(_find(_book('a'), _book('b', split: 3)), isEmpty);
     expect(_find(_book('a', split: 2), _book('b')), isEmpty);

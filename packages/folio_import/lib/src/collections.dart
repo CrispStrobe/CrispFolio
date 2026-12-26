@@ -1059,7 +1059,7 @@ final List<Collection> collections = [
       await fetch(
         Uri.https(
           'huggingface.co',
-          '/datasets/cstr/crispfolio-sources/resolve/4c501792dc9a6e490cbaadece3b3f7f933774e95/${work.place}',
+          '/datasets/cstr/crispfolio-sources/resolve/66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579/${work.place}',
         ),
       ),
       info,

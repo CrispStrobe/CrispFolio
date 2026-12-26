@@ -8,6 +8,7 @@ import '../data/arabic_letters.dart';
 import '../data/diacritics_fonts.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/language_menu.dart';
 import '../parts/service_settings.dart';
 import '../theme.dart';
 import '../words/words.dart';
@@ -134,16 +135,8 @@ class SettingsPage extends StatelessWidget {
             label: tr('Language of the app'),
             icon: Icons.language,
             value: shelf.language ?? '',
-            onChanged: (language) {
-              shelf.language = language.isEmpty ? null : language;
-              shelf
-                ..speak()
-                ..saveSettings(quiet: true);
-            },
-            options: [
-              ('', tr('As on this device')),
-              for (final MapEntry(:key, :value) in appLanguages.entries) (key, value),
-            ],
+            onChanged: (language) => speakIn(shelf, language),
+            options: languageChoices(),
           ),
         ),
         SectionTitle(tr('Appearance')),

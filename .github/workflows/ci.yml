@@ -33,14 +33,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Select web builds
+        id: web
+        if: github.event_name == 'pull_request'
+        run: python3 tool/ci_web.py >> "$GITHUB_OUTPUT"
       # A merged pull request usually gives main the files that it was tested with.
       - id: tested
         if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: echo "same=$(python3 tool/ci_tested.py --check Packages)" >> "$GITHUB_OUTPUT"
+      # main builds both variants for the web, also when everything else is tested already.
       - uses: subosito/flutter-action@v2
-        if: steps.tested.outputs.same != 'true'
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
@@ -58,14 +64,6 @@ jobs:
         if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
         # Share the VM test runner and compilation across the workspace.
         run: dart test packages/*/test
-      - name: Browser tests
-        if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
-        run: |
-          for package in packages/folio_core packages/folio_translate; do
-            echo "::group::$package (chrome)"
-            (cd "$package" && dart test -p chrome)
-            echo "::endgroup::"
-          done
       - name: Licences
         if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
         run: dart run tool/licence_check.dart
@@ -76,7 +74,7 @@ jobs:
         if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
         run: PYTHONPATH=server python3 -B -m unittest discover -s server -p 'test_*.py' -v
       - name: App, resolve
-        if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
+        if: ${{ !cancelled() }}
         working-directory: app
         run: flutter pub get
       - name: App, licences
@@ -90,17 +88,27 @@ jobs:
         if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
         working-directory: app
         run: flutter analyze --no-pub
-      - name: App, test
+      # Browsers mostly wait for a compiler, so the app's tests have room beside them. The browser
+      # suites run in groups to reduce repeated dart2js work.
+      - name: Browser tests and app tests
         if: ${{ !cancelled() && steps.tested.outputs.same != 'true' }}
-        working-directory: app
-        run: flutter test --no-pub
-      # Build both variants only after the faster checks have passed.
-      - name: App, web build (as for Apple's App Store)
-        working-directory: app
-        run: FOLIO_STORE_BUILD=true ../tool/build_web.sh
+        run: >-
+          tool/side_by_side.sh
+          'Browser tests' 'python3 tool/browser_tests.py'
+          'App tests' 'cd app && flutter test --no-pub'
+      # Keep both release variants on main and on store-sensitive pull requests.
+      # Each needs a folder of its own to build in.
+      - name: App, web builds (one as for Apple's App Store)
+        if: ${{ success() && (steps.web.outputs.builds == '' || steps.web.outputs.builds == 'both') }}
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/store"
+          (cd "$RUNNER_TEMP/store/app" && flutter pub get)
+          tool/side_by_side.sh \
+            "Web build as for Apple's App Store" 'cd "$RUNNER_TEMP/store" && FOLIO_STORE_BUILD=true tool/build_web.sh' \
+            'Web build' tool/build_web.sh
       - name: App, web build
-        working-directory: app
-        run: ../tool/build_web.sh
+        if: ${{ success() && steps.web.outputs.builds == 'standard' }}
+        run: tool/build_web.sh
 
   # Branch protection requires this name. The job above runs the checks of the app. A skipped job
   # counts as passed and needs no runner.

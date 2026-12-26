@@ -11,9 +11,7 @@ import 'storage_web.dart' show transferables;
 /// Gives work to one worker, which does one thing after the other. If browsers
 /// cannot start it, the page does the work itself.
 class Desk {
-  Desk(this._storage) {
-    _start();
-  }
+  Desk(this._storage);
 
   final Storage _storage;
   Worker? _worker;
@@ -31,7 +29,10 @@ class Desk {
     final ready = _ready = Completer<Worker?>();
     const commit = String.fromEnvironment('GIT_HASH');
     try {
-      final worker = Worker('worker.js?v=$commit'.toJS);
+      const script = bool.fromEnvironment('dart.tool.dart2wasm')
+          ? 'worker_bootstrap.js'
+          : 'worker.js';
+      final worker = Worker('$script?v=$commit'.toJS);
       worker.onmessage = ((MessageEvent e) => _hear(worker, ready, e.data as JSArray<JSAny?>)).toJS;
       worker.onerror = ((Event e) {
         // The file is missing, as with `flutter run`, or the worker broke down.

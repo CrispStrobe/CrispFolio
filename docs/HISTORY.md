@@ -7,13 +7,67 @@ Completed plan items and lanes, newest first.
 - **Fonts for points and accents are renewed.** They were downloaded once and kept for ever, so
   corrections never arrived. A font has a version now; the one on the device is shown until the new
   one is loaded, which the next session uses (`diacritics_fonts.dart`).
-- **Mishnah as in the Kaufmann manuscript**: a new option of Niqqud Noto 2.006 in the reader.
-- **CI** ends at once on `main` if the pull request was tested with the same files
+- **Mishnah as in the Kaufmann manuscript** also for the points that the font shows (`ss06`), a
+  switch in the reader. Nothing is added to the text.
+- **Greek editions that have accents in part**: the reader can leave accented words as they are and
+  complete only the bare ones (`ss08` of Polytonic Gentium 6.104).
+- **Pages of the corpus open at once** after the first time, without a circle for a moment. Eleven
+  tests of the app failed on `main`, unseen because its runs were still waiting for a runner.
+- **CI** only builds for the web on `main` if the pull request was tested with the same files
   (`tool/ci_tested.py`).
+- **Kaufmann Mishnah readings**. The app and `folio marks` / `add-marks`
+  can request the additional `ss06` rules from Niqqud Noto 2.006. Choose
+  Kaufmann Mishnah readings beside the installed Hebrew rules or use
+  `--model=mishnah`. Both readings use the same verified file. Installations
+  predating this update need to replace their old rules once. Ordinary
+  Hebrew stays on the default reading. Source passages and manual choices
+  keep their existing priority. [Evaluation on 18 reserved tractates](https://crispstrobe.github.io/crisp-diacritics/#hebrew?works=kaufmann)
+  measures the font alone, before combining it with a personal library.
+- **Author index and editions**. Search alternate spellings at word
+  boundaries. Keep anonymous works and ambiguous unnumbered titles apart.
+  A shared ID prefix alone no longer links two editions. Retain the
+  catalogue future across rebuilds and isolate store-safe results. Missing
+  editions now offer a retry when catalogue loading fails.
+  A local check resolved all 16,172 catalogue entries and the 7,356
+  store-safe entries back to work groups containing their IDs. This
+  checks lookup consistency, not the attribution of individual works.
+
+- **Searches in the collections reach a text at once**: where an author or a work has only one text, it
+  stands in the list itself, not behind pages for work, language and source. A search for “Patrologia
+  Latina, vol. 199” took five taps to its download and now takes one. The same for facsimiles.
+- **CI without waiting in line**: browser tests and app tests run at the same time, and so do the two web
+  builds, each in a folder of its own (`tool/side_by_side.sh`). On four cores the tests took 159
+  instead of some 260 seconds. No check was left out.
+- **DID-01 and DID-02**. [Rebalanced Latin quotation results](READING_BENCHMARKS.md#repeated-latin-introductions)
+  and deferred word usage computations until the panel opens. Added
+  close and reopen checks and enlarged Hebrew tablet layouts.
+- **DID-05**. Show the suggested pause in the verse and let readers
+  inspect alternatives. Added [printed pauses and Plato controls](HEXAMETER.md#plato-and-printed-pauses).
 
 - **DID-05**. Revised the Greek mixed-text filter and added duplicate
   detection across books. [Fresh checks](HEXAMETER.md#fresh-evaluation-after-pr-32)
   cover 4,020 Homeric lines and 84,015 narrative windows.
+
+- **One corpus: author, work, language, source, edition** (`work_identity.dart`, `authors.dart`,
+  `work_corpus.dart`). All 16,000 texts of the catalogue and the collections stand in one order,
+  whatever collection they come from. The numbers in their ids teach which spellings are one author,
+  and titles join texts without numbers to numbered works, so Plato's Euthyphro has its Greek, German
+  and English texts from five collections together. Books of the Bible are works of their own.
+  - **All authors** searches downloadable texts across collections by name or initial.
+    **Browse by author and work** retains the separate source and variant steps.
+  - The reader's menu of translations offers what can be downloaded of the same work, with the
+    reader's languages first, and shows it at once. "Line by line" takes a translation that is here.
+  - A link to a text that is not installed offers it, opens it at the place, and lists its translations.
+    A link that wants more texts beside it offers to fetch them.
+- **Reader**: one bar with title, (i), view, translation and display where there is room, the language
+  of the app, and one menu for machine translation, tools, files and settings.
+- **Shorter credits**: dictionaries, study notes and cross-references show name and licence; © opens the
+  full credit.
+- **Fixed**: the notes of the Vulgate say that they are the Glossa ordinaria (ed. Migne), also in the
+  command line and for assistants. The Plato Reader's numbers of Symposium, Parmenides and Philebus
+  are exchanged, which put one dialogue beside another; the corpus corrects them. Verses of the Bible
+  no longer offer a Latin hexameter.
+
 
 - **DID-05**. Added an optional prose filter to the reader for both
   languages and measured [Greek screening](HEXAMETER.md#greek-mixed-text-screening)
@@ -251,6 +305,24 @@ Completed plan items and lanes, newest first.
 - **FD-18, rules and model together**: tried and not kept. If the model decides between the texts and
   the rules where they differ, Rashi loses 0.4 % and the Jerusalem Talmud 0.3 %, and only the Mishnah
   gains (84.5 → 86.3 %), which is there with its points anyway. It would need both downloads.
+- **FD-19, rules for Greek**: measured and not kept. Where texts and model are in doubt, the rules of
+  Crisp Diacritics give 92.6 → 92.9 % on Euripides and Xenophon, for a download more.
+- **Partly pointed Hebrew by the rules**: marks that are printed are now sorted as a font sorts them
+  before the rules read them, a shin with a dot gets no second one, and joiners do not part a word.
+  Before, about 5 % of the words in such texts differed from the package crisp_diacritics, now none of
+  12,449. The rules are pinned at `e067acb0` (Jerusalem Talmud 68.2 → 68.5 %, Rashi 82.6 → 82.7 %).
+- **FD-21, Hebrew and the Talmuds learn from each other**: until now nothing that was learnt from Hebrew
+  served texts in Aramaic, and these got no rules. The Babylonian Talmud, which is not pointed, now takes
+  its points from the Jerusalem Talmud, the Mishnah, the Bible and the rules. If nothing is installed, the
+  longest tractate of the Jerusalem Talmud is offered. How sure the texts have to be against the rules
+  now depends on how many words of a text they know. Jerusalem Talmud 68.5 → 81.9 % of the words right,
+  or 76.6 instead of 70.6 % in passages that occur once; Mishnah 84.6 → 86.6 %; Rashi as before.
+- **FD-20, Rashi on the Pentateuch** (`folio get rashi`, 2.8 MB, public domain): a commentary with a
+  passage for each verse, which the app shows beside the Bible. It is pointed, so others learn from it.
+  On its Genesis and Leviticus (57,873 words) the other three books give 82.2 → 84.7 % of the words
+  right, after `wlc`, `mishnah` and Shabbat of the Jerusalem Talmud. Study notes in Hebrew now run from
+  right to left.
+- **Hebrew abbreviations** such as ב"ד and גמ׳ stay without points, as editions leave them.
 - **FD-12, the native library gives other readings**: the pin of CrispEmbed moved to `c82798a5`. For
   Greek (4,279 words of two speeches of Antiphon, after 21 other texts), the right reading is among
   those shown for 99.09 % of the words, before for 98.92 %. The chosen marks are the same.
