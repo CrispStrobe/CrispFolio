@@ -14,6 +14,8 @@ Completed plan items and lanes, newest first.
   the works in a volume as headings. The 13 volumes of charters go by the numbers of these, `5` or `Lo_II.5`, with the date in the
   heading, which was left out before. Where the edition only records a lost charter, the import says so. Words divided at the end
   of a line were two in 180,000 places (`quo- modo`), and no search found them. They are one now, but for 59 that the source has wrong.
+  18 volumes, all charters among them, and six of the School of Salamanca counted as texts in several languages, and so had no dictionary
+  and no forms of words. They are Latin or Spanish texts now.
 - **Whom Athenaeus quotes.** In the *Deipnosophistae*, 2,635 of the 3,107 set-off quotations in Kaibel's edition, and 2,507 of 3,053 in
   Gulick's, now know who wrote them (`athenaeus_quotes.dart`): 195 authors. `speaker:Alexis ιχθυς` finds only verses of Alexis, and
   about thirty poets who had no text here, such as Archestratus, Hermesianax and Strattis, stand among the authors with the

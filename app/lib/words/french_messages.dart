@@ -24,6 +24,7 @@ const frenchMessages = {
   'Aramaic': 'Araméen',
   'Classical Syriac': 'Syriaque classique',
   'Syriac': 'Syriaque',
+  'Several languages': 'Plusieurs langues',
   'Coptic': 'Copte',
   'Ottoman Turkish': 'Turc ottoman',
   'Urdu': 'Ourdou',
