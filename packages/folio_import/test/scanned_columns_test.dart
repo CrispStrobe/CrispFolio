@@ -110,6 +110,48 @@ void main() {
     expect(kept([]), isEmpty);
   });
 
+  test('columns below text that runs across the page are read one by one', () {
+    // More of the page is wide text than columns.
+    final xml = page([
+      line(150, 100, '173 COMMENTARIUS 174'),
+      for (var i = 0; i < 24; i++)
+        line(150, 200 + i * 60, 'wide$i ${List.filled(15, 'quae').join(' ')} finis$i'),
+      for (var i = 0; i < 12; i++) ...[
+        line(150, 1700 + i * 60, 'left$i verba quae sunt in hoc loco posita'),
+        line(1050, 1700 + i * 60, 'right$i verba quae sunt in hoc loco posita'),
+      ],
+    ]);
+    final pack = Pack.open(importColumns(xml, info(), volumes: ['150']).pack.build());
+    expect(RegExp(r'\b(?:wide|left|right)\d+').allMatches(texts(pack).join(' ')).map((m) => m[0]), [
+      for (var i = 0; i < 24; i++) 'wide$i',
+      for (var i = 0; i < 12; i++) 'left$i',
+      for (var i = 0; i < 12; i++) 'right$i',
+    ]);
+  });
+
+  test('what is seen of the page beside it does not belong to a page', () {
+    final xml = page([
+      ...column(200, 'a'),
+      ...column(1050, 'b'),
+      // Ends of its lines, beside each line of ours.
+      for (var i = 0; i < 16; i++) line(10, 300 + i * 60, i.isEven ? 'rum' : 'zz'),
+    ]);
+    final all = texts(
+      Pack.open(importColumns(xml, info(), volumes: ['150']).pack.build()),
+    ).join(' ');
+    expect(all, isNot(contains('rum')));
+    expect(all, isNot(contains('zz')));
+    expect(all, contains('a0 verba quae sunt in hoc loco posita a1 verba'));
+    // Words that begin a line further out belong to the text.
+    final own = page([
+      ...column(200, 'a'),
+      ...column(1050, 'b'),
+      for (var i = 0; i < 3; i++) line(152, 300 + i * 300, '$i.'),
+    ]);
+    final kept = Pack.open(importColumns(own, info(), volumes: ['150']).pack.build());
+    expect(texts(kept).join(' '), contains('2.'));
+  });
+
   test('the letters between the columns divide them', () {
     // Forty lines to a column, a letter every ten. Some letters were misread, others not at all.
     List<String> lines(int left, String name) => [
