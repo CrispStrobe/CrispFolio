@@ -796,7 +796,7 @@ final List<Collection> collections = [
     id: 'migne-fathers',
     title: 'Latin church fathers, after Migne',
     about:
-        'Works of 96 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
+        'Works of 109 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
         'Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on '
         'doctrine and in sermons and letters, John Cassian on the monks, Prosper and '
         'Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of '
@@ -817,20 +817,21 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/eec1375a12be8591c5e87e5792c87ec03137724e/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/7413552d3bfec3a2a940a20c8076929b42942eaf/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-carolingian',
     title: 'Carolingian writers, after Migne',
     about:
-        'Works of 76 writers from the 8th to the early 11th century in Latin: John Scotus '
+        'Works of 116 writers from the 8th to the early 11th century in Latin: John Scotus '
         'Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his '
         'opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, '
         'Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and '
         'Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, '
         'Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, '
-        'the Libri Carolini, Dhuoda, and Eulogius and Alvarus of Córdoba',
+        'the Libri Carolini, Dhuoda, Eulogius and Alvarus of Córdoba, the councils of Nicaea (787) '
+        'and Constantinople (869) in the Latin of Anastasius, and many lives of saints',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -845,7 +846,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/eec1375a12be8591c5e87e5792c87ec03137724e/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/7413552d3bfec3a2a940a20c8076929b42942eaf/packs',
     build: _migneLatin,
   ),
   Collection(

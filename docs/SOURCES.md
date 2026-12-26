@@ -268,14 +268,19 @@ author named is that of the Greek work, or the translator where that is unknown.
 Magistri*, that of Donatus, Audoin's life of Eligius and the homilies under his name, Marculf's formulae, Valerius of Bierzo with his letter on Egeria, the *Gesta regum
 Francorum* and *Gesta Dagoberti*, Willibald on Boniface, Pirmin and Cogitosus. `~Rosw.` are the pages of Rosweyde. The page of the *Philotheus* lacks the
 chapters 3, 4, 10 and 17 and all after 20.
-Left out: Cassiodorus on Psalms 1 to 30, whose pages have remains of the apparatus of a modern edition (*SHOW LINKS TO MANUSCRIPTS*); and works that another collection has complete.
+Also since then 27 smaller works of the 7th and 8th centuries from volumes 87 to 103: Egbert's penitential and *Excerptiones*, both versions of
+Chrodegang's Rule, Cummian, sermons of Ambrose Autpert, Paul the Deacon on the bishops of Metz, the chronicle under the name of Isidore of Beja (the
+Mozarabic Chronicle of 754), letters of Elipandus, Lull and Desiderius, Wigbod on the Octateuch, Cresconius' *Breviarium*, the rules of Fructuosus and
+his life, the *Hisperica famina*, Horsiesius' *Doctrina* in Jerome's translation, and the *Admonitio* under Basil's name.
+Left out: Bede's *Homiliae*, which the correction described below has spoiled on all three pages, and his *Martyrologium* (versions side by side);
+Cassiodorus on Psalms 1 to 30, whose pages have remains of the apparatus of a modern edition (*SHOW LINKS TO MANUSCRIPTS*); and works that another collection has complete.
 
 Roman numbers are corrected if the next goes on as if they were right (`XXI`, `XII`, `XXIII`). Lists of chapters
 before each book are left out.
 
 **Where the pages come from.** Wikisource soon refuses many requests. To look for works and try them, take the whole site as one file:
 `dumps.wikimedia.org/lawikisource/latest/lawikisource-latest-pages-articles.xml.bz2` (207 MB). It has the numbers of the versions
-too. In December 2026 it had 3,890 pages after Corpus Corporum, of which some 3,000 under 760 names are not here yet.
+too. In December 2026 it had 3,890 pages after Corpus Corporum. Of the 2,700 not here yet, 1,100 are of volumes 1 to 80, where Open Greek and Latin has most works, and 1,100 of volumes 81 to 139: the *Glossa ordinaria* (volumes 113 and 114, under the name of Anselm of Laon), works wrongly given to Bede, the Mozarabic books, letters of popes, and charters and other pieces of a page or two. 490 name no volume; most of these are letters of later popes.
 
 ### Carolingian writers (Latin Wikisource)
 
@@ -289,7 +294,13 @@ Hrotsvitha and Abbo of Fleury, and one each of Freculf, Benedict of Aniane, Thie
 Dungal, Abbo of Saint-Germain, Aimoin, Grimlaicus, Rimbert, Heiric, Ruotger, John the Deacon and John of Salerno. Then 55 more, most of writers not here before:
 4 of Paul Alvarus and 3 of Eulogius of Córdoba, the *Libri Carolini* and the letters of Charlemagne, Notker's *De gestis Caroli* (Migne's
 *Monachus Sangallensis*), the Astronomer, the Poeta Saxo and the annals of 741 to 829, Paulinus of Aquileia, Claudius of Turin on Galatians and Kings, Dhuoda, Ado's
-chronicle and Usuard's martyrology, Aeneas of Paris, Auxilius, Alcuin's poems and grammar, the other poems of Hrotsvitha, and lives and miracles of saints. Eriugena's
+chronicle and Usuard's martyrology, Aeneas of Paris, Auxilius, Alcuin's poems and grammar, the other poems of Hrotsvitha, and lives and miracles of saints. And 91 more
+from volumes 96 to 139, of 40 writers not here before: the *Capitularia* of Charlemagne and those of Benedict the Levite, Anastasius the Librarian's Latin
+of the councils of 787 and 869 with his *Collectanea*, the martyrologies of Ado, Wandalbert and Notker, letters of Frothar, Amulo, Charles the Bald, Leidrad and
+Adalbero of Reims, Hincmar of Laon, Isaac of Langres' canons, Adalard's statutes of Corbie, Walafrid's verse, Rabanus' hymns, Gerbert's acts of
+the synod of Reims (991), the *Gesta Aldrici* and those of the bishops of Auxerre (which go on to 1593), the chronicles of Sebastian of Salamanca and Benedict of
+Sant’Andrea, and some fifty lives, miracles and translations of saints (Adso, Aimoin, Hucbald, Letaldus, Osbern, Byrhtferth, Wulfstan). Introductions of Mabillon and Pertz are left out with `!skip` and
+`!from`. The numbers of the *Gesta Aldrici* go on past a list within chapter 43, so its division begins with `^`. Eriugena's
 translation of Dionysius has four parts: 1 *De caelesti hierarchia*, 2 *De ecclesiastica hierarchia*, 3 *De divinis
 nominibus*, 4 *De mystica theologia*, and after its last chapter the letters. *De divisione naturae* is cited by book, number and
 paragraph (`LIBER,#,¶`), Remigius *In Genesim* and Odo's *Moralia in Job* by chapter and verse of the Bible, and like all of them by the columns of Migne (`122.441`). The pages of Froben's Alcuin
@@ -300,7 +311,8 @@ Left out, since an automatic correction has turned part of their Latin into Ital
 *tradizionem*, *CAPITOLO*): Eriugena's *Expositiones super Ierarchiam caelestem*; Rabanus' *De ecclesiastica
 disciplina*, *De videndo Deum*, *De vitiis et virtutibus*, *Paenitentium liber* and the *Vita* of Mary Magdalene
 ascribed to him; Agobard's *De correctione antiphonarii*; and others. Such words are
-found by comparison: rare on all the pages after Migne, with a Latin form that is common there. Also left out: Odo's *Opuscula de musica* (tables and several treatises mixed)
+found by comparison: rare on all the pages after Migne, with a Latin form that is common there. Rabanus' *Epistolae* and Hilduin have the same faults (*Giovanna*). Also left out: Odo's *Opuscula de musica* (tables and several treatises mixed), the *Capitularia* of Lothar and Louis (editions mixed), the
+*Commentarius historicus de S. Jonato*, which is not by Hucbald but by the Bollandists, and what openMGH or The Latin Library has complete (Agnellus, Erchempert, Richer, the *Liber pontificalis*),
 and the abridged life of Gerald which Mabillon added after Odo's. The same correction has spoiled all three treatises of Jonas of Orléans (*resurrezione*,
 *LIBERO TERZIO*) and Theodulf's poems, where a verse ends with *questo riferimento???*. Smaragdus' *Summarium* is the same text as his
 *Collectiones*. The commentaries that Migne prints under the name of Haymo of
