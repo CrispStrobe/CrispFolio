@@ -339,6 +339,7 @@ const german = {
   'Prepare {0}': '{0} vorbereiten',
   'Next: {0}': 'Weiter: {0}',
   'Go on with {0}': '{0} fortsetzen',
+  'Search in all books of {0}': 'In allen Büchern von {0} suchen',
   'Search in all your texts': 'In allen Ihren Texten suchen',
   'Nothing in {0}': 'Nichts in {0}',
   'Not searched, because the words are not analysed there: {0}':

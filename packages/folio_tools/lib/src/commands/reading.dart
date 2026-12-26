@@ -194,11 +194,13 @@ Future<Json> _search(Library library, Json a) async {
   } on FormatException catch (e) {
     throw UserError(e.message);
   }
-  if (wanted.length == 1 && wanted.first != 'all') {
-    return _searchOne(await library.open(wanted.first), query, a, 20);
-  }
+  final all = wanted.contains('all');
+  final ids = all
+      ? _readable(library)
+      : {for (final w in wanted) ...await _installedTexts(library, w)}.toList();
+  if (!all && ids.length == 1) return _searchOne(await library.open(ids.single), query, a, 20);
   final found = <Json>[], nothing = <String>[], skipped = <String, String>{};
-  for (final id in wanted.contains('all') ? _readable(library) : wanted) {
+  for (final id in ids) {
     final pack = await openOnce(library, id);
     try {
       final result = _searchOne(pack, query, a, 3);

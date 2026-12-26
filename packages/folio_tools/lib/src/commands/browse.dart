@@ -54,7 +54,24 @@ Future<Json> _corpus(Library library, Json a) async {
   }
 
   if (words.isEmpty) return authors(corpus.authors);
+  final found = _lookUp(corpus, words);
+  if (found.titled) return _listed(library, found.works, texts, limit, open: true);
+  if (found.authors.length > 1) return authors(found.authors);
+  return {
+    ..._listed(library, found.works, texts, limit),
+    if (found.others.isNotEmpty) 'other_authors': found.others.take(limit).toList(),
+  };
+}
 
+/// Whom and what [words] name: authors, or works if they say more than an author
+/// ([titled]). [others] are authors who are called like that, too.
+({
+  bool titled,
+  List<AuthorGroup<_CorpusItem>> authors,
+  List<_CorpusWork> works,
+  List<String> others,
+})
+_lookUp(Corpus<_CorpusItem> corpus, List<String> words) {
   // As many words as possible are the author: `john of damascus homiliae`.
   for (var n = words.length; n > 0; n--) {
     final name = words.take(n).join(' '), title = words.skip(n).toList();
@@ -70,29 +87,43 @@ Future<Json> _corpus(Library library, Json a) async {
     ];
     if (title.isEmpty) {
       final these = exact.isEmpty ? named : exact;
-      if (these.length > 1) return authors(these);
-      final others = named.length - 1;
-      return {
-        ..._listed(library, these.single.works, texts, limit),
-        if (others > 0)
-          'other_authors': [
-            for (final author in named)
-              if (author != these.single) author.author,
-          ].take(limit).toList(),
-      };
+      return (
+        titled: false,
+        authors: these,
+        works: [for (final author in these) ...author.works],
+        others: [
+          for (final author in named)
+            if (!these.contains(author)) author.author,
+        ],
+      );
     }
     for (final some in [exact, named]) {
       final works = _worksTitled([for (final author in some) ...author.works], title);
-      if (works.isNotEmpty) return _listed(library, works, texts, limit, open: true);
+      if (works.isNotEmpty) {
+        return (titled: true, authors: const [], works: works, others: const []);
+      }
     }
   }
-  return _listed(
-    library,
-    _worksTitled([for (final author in corpus.authors) ...author.works], words),
-    texts,
-    limit,
-    open: true,
+  return (
+    titled: true,
+    authors: const [],
+    works: _worksTitled([for (final author in corpus.authors) ...author.works], words),
+    others: const [],
   );
+}
+
+/// The ids of the installed texts that [wanted] means: one with this id, or those of a work or an
+/// author: `varro de lingua latina`. If there is none, [wanted] itself, which nothing can open.
+Future<List<String>> _installedTexts(Library library, String wanted) async {
+  if (library.packs.any((p) => p.id == wanted)) return [wanted];
+  final words = plainName(wanted).split(' ')..removeWhere((w) => w.isEmpty);
+  if (words.isEmpty) return [wanted];
+  final found = [
+    for (final w in _lookUp(await _corpusWith(library), words).works)
+      for (final t in w.variants)
+        if (t.own case final own?) own.id,
+  ];
+  return found.isEmpty ? [wanted] : found;
 }
 
 /// The works that have [words] in the title of one of their texts. If one is

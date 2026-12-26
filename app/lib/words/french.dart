@@ -341,6 +341,7 @@ const french = {
   'Prepare {0}': 'Préparer {0}',
   'Next: {0}': 'Suite : {0}',
   'Go on with {0}': 'Poursuivre {0}',
+  'Search in all books of {0}': 'Chercher dans tous les livres de {0}',
   'Search in all your texts': 'Rechercher dans tous vos textes',
   'Nothing in {0}': 'Rien dans {0}',
   'Not searched, because the words are not analysed there: {0}':
