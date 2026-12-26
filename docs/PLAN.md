@@ -14,12 +14,11 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 - **CI**. Compare the times on the shared runners with those before `tool/side_by_side.sh`,
   `tool/browser_tests.py` and `tool/ci_checked.py`. Keep the required checks on one runner.
 - **DID-05**. Check [saved pause positions](HEXAMETER.md#reading-a-saved-pause)
-  and alternate scans on a tablet with enlarged text. Review the 22 newly
-  accepted [mixed Latin prose windows](HEXAMETER.md#latin-hiatus-and-initial-i).
-  Keep both readings of *Troia* available for review at Aeneid 1.249.
-  Pin fresh Lucretius 1 and 6 downloads and compare with the provisional
-  sample. Seek more independently
-  marked Greek pauses beyond the seven printed examples.
+  and alternate scans on a tablet with enlarged text. Check the
+  [remaining 17 prose matches with *eum*](HEXAMETER.md#ligatures-and-short-function-words)
+  against independent verse before tightening the filter. Keep both
+  readings of *Troia* available for review at Aeneid 1.249. Seek more
+  independently marked Greek pauses beyond the seven printed examples.
 
 ### Taken on next
 
@@ -252,10 +251,13 @@ Branch `claude/inspiring-keller-2jkkp9`:
         commit bumped to `c82798a5`.
       - **MED-05/06 acquisition** — [witness and publication log](MEDIEVAL_TEXTS.md).
         [Munich manuscript audit](MED_MUNICH.md) records the inspected openings, scan
-        landmarks and gaps in identification. All four codices (1,344 scans) and 26 fragment
+        landmarks and gaps in identification. All four codices (1,344 scans) and 34 fragment
         JPEGs have a [pinned inventory](../tool/medieval_hf_inventory.json). Clm 26897
         has verified anchors for the question and Berthold citation on scans 92–93.
-        Next, compare Berthold 8D with the Regensburg discussion and the evidence
+        The Leuven leaf covers Francis of Marchia I, qq. 53–54. Next, collate the
+        transition against the published question list and identify the Ghent leaves
+        against Bonaventure before attaching them to a particular book.
+        Compare Berthold 8D with the Regensburg discussion and the evidence
         for Cusa’s knowledge of the work. Keep the two transmission paths distinct.
         The reader opens Clm 13501 at scan 28 and Ansbach
         Ms. lat. 62 at scan 7. Collate the anonymous incipit and explicit, identify the
