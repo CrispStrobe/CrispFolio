@@ -59,7 +59,7 @@ const markModels = [
     ],
   ),
   MarkModel(
-    id: 'marks-older-hebrew-rules',
+    id: _rulesId,
     title: 'Crisp Diacritics (rules for older Hebrew)',
     megabytes: 3,
     language: 'hbo',
@@ -74,7 +74,7 @@ const markModels = [
     rules: true,
   ),
   MarkModel(
-    id: 'marks-rabbinic-hebrew',
+    id: _rabbinicId,
     title: 'rabbinic-hebrew-points (Talmudic/rabbinic niqqud, Q8_0)',
     megabytes: 12,
     language: 'he',
@@ -418,6 +418,54 @@ CatalogueEntry? moreMarksFor(PackInfo text) {
   final wanted = text.language.split('-').first == 'he' && hasOptionalMarks(text.language);
   final entry = wanted ? entryOf(_proseTicket) : null;
   return entry?.info().id == text.id ? null : entry;
+}
+
+/// How many of 100 words came out right in a test, by what was there besides the
+/// texts of [marksFor]: nothing, or models and further texts by their ids, in the
+/// order of [marksGain]. See docs/DESIGN.md for the texts.
+const _measured = {
+  'he': {
+    '': 77,
+    _rulesId: 82,
+    _rabbinicId: 82,
+    '$_rulesId $_rabbinicId': 83,
+    _proseId: 83,
+    '$_rulesId $_proseId': 85,
+    '$_rabbinicId $_proseId': 85,
+    '$_rulesId $_rabbinicId $_proseId': 85,
+  },
+  'arc': {'': 75, _rulesId: 76, _rabbinicId: 81, '$_rulesId $_rabbinicId': 81},
+  'hbo': {'': 72, 'marks-older-hebrew': 76},
+  'ar': {'': 84, 'marks-arabic': 91},
+  'grc': {'': 88, 'marks-greek': 98},
+};
+const _rulesId = 'marks-older-hebrew-rules', _rabbinicId = 'marks-rabbinic-hebrew';
+const _proseId = 'sefaria-vocalized.sefer-hachinukh';
+
+/// How many of 100 words came out right in a test without the model or text [id],
+/// and how many with it, beside what else is here by [has]. Null where this was
+/// not measured, or where [id] made no difference.
+({int without, int withIt})? marksGain(PackInfo text, String id, bool Function(String id) has) {
+  final language = switch (text.language.split('-').first) {
+    'heb' => 'he',
+    'ara' => 'ar',
+    final other => other,
+  };
+  final measured = _measured[language];
+  if (measured == null) return null;
+  String key(bool Function(String id) there) => const [
+    _rulesId,
+    _rabbinicId,
+    _proseId,
+    'marks-older-hebrew',
+    'marks-arabic',
+    'marks-greek',
+  ].where((i) => measured.containsKey(i) && there(i)).join(' ');
+  final without = measured[key((i) => i != id && has(i))];
+  final withIt = measured[key((i) => i == id || has(i))];
+  return without == null || withIt == null || withIt <= without
+      ? null
+      : (without: without, withIt: withIt);
 }
 
 /// Whether the marks of [text] were added before [source] was there to learn from.

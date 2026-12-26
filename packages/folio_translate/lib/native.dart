@@ -546,9 +546,18 @@ class NativeMatcher implements Closeable {
 /// Adds marks to [texts] with several isolates that each read the model from
 /// [path]. See [DartMarker].
 Future<List<List<Reading>>> markTexts(String path, List<String> texts, {int workers = 2}) {
+  return _share<String, List<Reading>>(
+    texts,
+    _workersFor(texts, workers),
+    path,
+    _markWords,
+  ).toList();
+}
+
+/// How many of [workers] are worth opening a model for these texts.
+int _workersFor(List<String> texts, int workers) {
   final letters = texts.fold(0, (n, t) => n + t.length);
-  final most = min(workers, min(texts.length, (letters / 1000).ceil()));
-  return _share<String, List<Reading>>(texts, max(most, 1), path, _markWords).toList();
+  return max(1, min(workers, min(texts.length, (letters / 1000).ceil())));
 }
 
 void _markWords((SendPort, String, List<String>) job) {
@@ -1503,10 +1512,19 @@ class NativeMarker {
   final int threads;
 
   /// For each text the reading of each of its words. Its share is that of all
-  /// its letters together, as the model sees it.
-  Future<List<List<Reading>>> mark(List<String> texts) {
+  /// its letters together, as the model sees it. Up to [workers] isolates each
+  /// open the model and take a part of the texts.
+  Future<List<List<Reading>>> mark(List<String> texts, {int workers = 1}) async {
     final (library, model, threads) = (this.library, this.model, this.threads);
-    return Isolate.run(() => _mark(library, model, threads, texts));
+    final count = _workersFor(texts, workers);
+    final parts = await Future.wait([
+      for (var i = 0; i < count; i++)
+        () {
+          final own = [for (var t = i; t < texts.length; t += count) texts[t]];
+          return Isolate.run(() => _mark(library, model, threads, own));
+        }(),
+    ]);
+    return [for (var t = 0; t < texts.length; t++) parts[t % count][t ~/ count]];
   }
 
   static List<List<Reading>> _mark(
