@@ -882,44 +882,46 @@ class _ReaderState extends State<_Reader> {
                 },
               ),
               titleSpacing: 0,
-              actions: MediaQuery.sizeOf(context).width < 560
-                  ? [
-                      PopupMenuButton<VoidCallback>(
-                        itemBuilder: (_) => [
-                          PopupMenuItem(value: _search, child: Text(tr('Search'))),
-                          PopupMenuItem(
-                            value: () => showAbout(context, _info, pack: _pack),
-                            child: Text(tr('Technical metadata')),
-                          ),
-                        ],
-                        onSelected: (action) => action(),
-                      ),
-                    ]
-                  : [
-                      if (_folios.isNotEmpty)
-                        IconButton(
-                          tooltip: tr('Folio scan'),
-                          icon: Icon((_showScan ?? _wide) ? Icons.image : Icons.image_outlined),
-                          onPressed: () => setState(() => _showScan = !(_showScan ?? _wide)),
-                        ),
+              actions: [
+                if (_folios.isNotEmpty)
+                  IconButton(
+                    tooltip: tr('Folio scan'),
+                    icon: Icon((_showScan ?? _wide) ? Icons.image : Icons.image_outlined),
+                    onPressed: () => setState(() => _showScan = !(_showScan ?? _wide)),
+                  ),
+                if (MediaQuery.sizeOf(context).width < 560)
+                  PopupMenuButton<VoidCallback>(
+                    itemBuilder: (_) => [
                       if (!Shelf.isMachine(_info.id))
-                        IconButton(
-                          tooltip: tr('Machine translation'),
-                          icon: const Icon(Icons.translate),
-                          onPressed: _translate,
-                        ),
-                      IconButton(
-                        tooltip: tr('Technical metadata'),
-                        icon: const Icon(Icons.info_outline),
-                        onPressed: () => showAbout(context, _info, pack: _pack),
+                        PopupMenuItem(value: _translate, child: Text(tr('Machine translation'))),
+                      PopupMenuItem(value: _search, child: Text(tr('Search'))),
+                      PopupMenuItem(
+                        value: () => showAbout(context, _info, pack: _pack),
+                        child: Text(tr('Technical metadata')),
                       ),
-                      IconButton(
-                        tooltip: tr('Search in {0}', [_info.shownTitle]),
-                        icon: const Icon(Icons.search),
-                        onPressed: _search,
-                      ),
-                      const SizedBox(width: 8),
                     ],
+                    onSelected: (action) => action(),
+                  )
+                else ...[
+                  if (!Shelf.isMachine(_info.id))
+                    IconButton(
+                      tooltip: tr('Machine translation'),
+                      icon: const Icon(Icons.translate),
+                      onPressed: _translate,
+                    ),
+                  IconButton(
+                    tooltip: tr('Technical metadata'),
+                    icon: const Icon(Icons.info_outline),
+                    onPressed: () => showAbout(context, _info, pack: _pack),
+                  ),
+                  IconButton(
+                    tooltip: tr('Search in {0}', [_info.shownTitle]),
+                    icon: const Icon(Icons.search),
+                    onPressed: _search,
+                  ),
+                  const SizedBox(width: 8),
+                ],
+              ],
             ),
             bottomNavigationBar: ReaderBar(
               pack: _pack,

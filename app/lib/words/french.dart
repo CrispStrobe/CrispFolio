@@ -1,5 +1,26 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Download CAMeL Morph readings': 'Télécharger les lectures de CAMeL Morph',
+  'CAMeL Morph readings': 'Lectures de CAMeL Morph',
+  'Classical spelling and case cues with modern context scores':
+      'Graphie et indices de cas classiques avec scores contextuels de l’arabe moderne',
+  'Ranked in context by a model trained on modern Arabic':
+      'Classement en contexte par un modèle entraîné sur l’arabe moderne',
+  'Classical Arabic': 'Arabe classique',
+  'More readings': 'Autres lectures',
+  'Root in Lane': 'Racine selon Lane',
+  'Root · {0}': 'Racine · {0}',
+  'Possible root': 'Racine possible',
+  'Look up verb patterns for {0}': 'Chercher les schèmes verbaux de {0}',
+  'Find this form in the text': 'Chercher cette forme dans le texte',
+  'Concordance': 'Concordance',
+  'Example passages': 'Passages illustratifs',
+  'Parallel text · {0}': 'Texte parallèle · {0}',
+  'related': 'apparenté',
+  'Derivational relatives · {0}': 'Famille de mots · {0}',
+  'Synonyms · {0}': 'Synonymes · {0}',
+  'Dictionary articles': 'Articles de dictionnaire',
+  'Possible match · {0}': 'Correspondance possible · {0}',
   'Other': 'Sans auteur',
   // Languages
   'German': 'Allemand',
@@ -804,8 +825,6 @@ const french = {
   'By author': 'Par auteur',
   'By source': 'Par source',
   'More dictionaries': 'Autres dictionnaires',
-  'Root': 'Racine',
-  'Search root {0}': 'Rechercher la racine {0}',
   'Word study': 'Étude du mot',
   '{0} occurrences in this text': '{0} occurrences dans ce texte',
   'Forms': 'Formes',
