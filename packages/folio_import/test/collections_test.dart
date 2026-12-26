@@ -35,7 +35,7 @@ List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[
 
 void main() {
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
-    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 23)]) {
+    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 24)]) {
       final collection = named(name);
       final works = await worksOf(collection);
       expect(works, hasLength(count));

@@ -1,0 +1,11 @@
+# Arabic acquisition: al-Āǧurrūmiyya, 1324 AH printed witness
+
+A short fourteenth-century grammar, distinct from the separate unvocalized Wikisource text. Source index [600832](https://ar.wikisource.org/w/index.php?oldid=600832) identifies the 1324 AH print but its summary conflicts with [page 4](https://ar.wikisource.org/w/index.php?oldid=600831). The individual revisions show 2 validated pages, 17 proofread and 1 still awaiting correction. The scan confirms the sequence on page 4 but some vowel marks differ. Preserve the transcription and flag this page. The rendered bodies yield 1,425 marked words out of 1,751 including headings. Each page has an independent SHA-256 over NFC Arabic word tokens joined with single spaces. Verify these against the API extraction before publication. Scan page 21 contains the dated printer's colophon; pages 22–24 are adverts. All 20 text-page revisions (2–21) were identified via the permanent links. The registry deliberately excludes adverts and the title page.
+
+CC BY-SA 4.0 (Wikimedia contributor attribution); Tier B only. Exact raw wikitext, revision URLs, original SHA-256, page quality and per-page counts will be retained. No inferred vocalization, no claim of independent collation. The parser is deliberately strict; unexpected markup stops the import and requires inspection of the saved API snapshot.
+
+The original wikitext SHA-256 values come from the MediaWiki API acquisition in run 52018533829. Only the reviewed heading, layout and basmala templates are handled. The raw page retains all markup.
+
+The combined Wikisource rendering (oldid 490040) matches the first 1,726 NFC word tokens of the page sequence. The last 25 tokens of the 1,751-word transcription are present in [page 21](https://ar.wikisource.org/w/index.php?oldid=600833) and its scan before the colophon. Use the individual page revisions to retain this ending.
+
+Published at HF revision a1c0d1b07a741a954696c12e4e4fea43816fd4d8 in 62 passages. The audit is `audit/arabic-vocalized-6e7a57948608b3c3.json` and the classification snapshot is `audit/licence-tiers-48818d3ac8efe448.jsonl`. Reproduce the reader table with `python3 -I tool/generate_works.py . arabic-vocalized`.
