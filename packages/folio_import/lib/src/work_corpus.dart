@@ -4,17 +4,23 @@ import 'catalogue.dart';
 import 'collections.dart';
 
 /// A text to download: one line of a [collection], or an entry of the catalogue.
+/// Or a facsimile of a work, which is only looked at.
 class CorpusText {
-  CorpusText.of(Collection this.collection, Work this.work) : _single = null;
-  CorpusText.single(CatalogueEntry this._single) : collection = null, work = null;
+  CorpusText.of(Collection this.collection, Work this.work) : _single = null, _scan = null;
+  CorpusText.single(CatalogueEntry this._single) : collection = null, work = null, _scan = null;
+  CorpusText.scan(PackInfo this._scan) : collection = null, work = null, _single = null;
 
   /// Null for the single texts of the catalogue.
   final Collection? collection;
   final Work? work;
   final CatalogueEntry? _single;
+  final PackInfo? _scan;
+
+  /// Whether it is a facsimile. That has no [entry], since there is nothing to download.
+  bool get isScan => _scan != null;
 
   late final CatalogueEntry entry = _single ?? collection!.entry(work!);
-  late final PackInfo info = entry.info();
+  late final PackInfo info = _scan ?? entry.info();
 
   String get id => work?.id ?? info.id;
   String get language => work?.language ?? info.language;

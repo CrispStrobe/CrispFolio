@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/corpus.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/offers.dart';
 import '../parts/status_bar.dart';
 import '../parts/work_texts.dart';
 import '../words/words.dart';
@@ -25,7 +26,7 @@ Future<void> openWork(BuildContext context, PackInfo info) async {
 class AuthorTile extends StatelessWidget {
   const AuthorTile(this.author, {super.key});
 
-  final CorpusAuthorGroup<CorpusText> author;
+  final AuthorGroup<CorpusText> author;
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +63,8 @@ String _named(List<String> languages) => [
   if (languages.length > 4) '+${languages.length - 4}',
 ].join(', ');
 
-/// A work in a list, with the languages it can be read in.
+/// A work in a list, with the languages it can be read in. If it has one text only, that
+/// stands there itself: a page for it would be a step for nothing.
 class WorkTile extends StatelessWidget {
   const WorkTile(this.work, {super.key, this.author = false});
 
@@ -73,6 +75,11 @@ class WorkTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (work.variants case [final only]) {
+      return only.isScan
+          ? only.facsimile?.tile(alone: true) ?? const SizedBox.shrink()
+          : OfferTile(only.entry, language: true, from: only.shownSource);
+    }
     final words = FolioWords.of(context);
     return ListTile(
       contentPadding: EdgeInsets.zero,
@@ -95,7 +102,7 @@ class WorkTile extends StatelessWidget {
 class AuthorPage extends StatefulWidget {
   const AuthorPage(this.author, {super.key});
 
-  final CorpusAuthorGroup<CorpusText> author;
+  final AuthorGroup<CorpusText> author;
 
   @override
   State<AuthorPage> createState() => _AuthorPageState();
@@ -193,76 +200,4 @@ class WorkPage extends StatelessWidget {
       ],
     );
   }
-}
-
-/// Cross-collection index of downloadable texts. The source browser also
-/// lists manuscript witnesses that have no downloadable text.
-class AuthorIndex extends StatefulWidget {
-  const AuthorIndex({super.key});
-  @override
-  State<AuthorIndex> createState() => _AuthorIndexState();
-}
-
-class _AuthorIndexState extends State<AuthorIndex> {
-  String _query = '';
-  String _letter = '';
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(tr('All authors'))),
-    body: KeyedSubtree(
-      key: ValueKey(ShelfScope.of(context).forStore),
-      child: Later<Corpus<CorpusText>>(corpusFor(ShelfScope.of(context)), (corpus) {
-        final names = corpus.authors;
-        String initial(String name) => plainName(name).characters.take(1).toString().toUpperCase();
-        final letters = {
-          for (final a in names)
-            if (a.author.isNotEmpty) initial(a.author),
-        }..remove('');
-        final results = [
-          for (final a in names)
-            if ((_letter.isEmpty || initial(a.author) == _letter) &&
-                a.matchesName(_query, localized: shownAuthor(a.author)))
-              a,
-        ];
-        return Column(
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    decoration: InputDecoration(
-                      labelText: tr('Search'),
-                      prefixIcon: const Icon(Icons.search),
-                    ),
-                    onChanged: (value) => setState(() => _query = plainName(value)),
-                  ),
-                ),
-                PopupMenuButton<String>(
-                  tooltip: tr('First letter'),
-                  onSelected: (letter) => setState(() => _letter = letter),
-                  itemBuilder: (_) => [
-                    PopupMenuItem(value: '', child: Text(tr('All authors'))),
-                    for (final letter in letters.toList()..sort())
-                      PopupMenuItem(value: letter, child: Text(letter)),
-                  ],
-                  icon: _letter.isEmpty ? const Icon(Icons.sort_by_alpha) : Text(_letter),
-                ),
-              ],
-            ),
-            Text(FolioWords.of(context).plural(results.length, '1 author', '{0} authors')),
-            if (results.isEmpty)
-              Message(tr('Nothing found'), icon: Icons.search_off)
-            else
-              Expanded(
-                child: ListView.builder(
-                  itemCount: results.length,
-                  itemBuilder: (_, i) => AuthorTile(results[i]),
-                ),
-              ),
-          ],
-        );
-      }, explain: explain),
-    ),
-  );
 }

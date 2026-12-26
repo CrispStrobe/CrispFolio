@@ -422,7 +422,8 @@ class _AidTile extends StatelessWidget {
   /// Whether a model came after the points were added.
   bool _modelCouldHelp(Shelf shelf) {
     final model = markModelFor(shelf, pack.info.language);
-    return model != null && isMarkedWithout(pack.info, model);
+    return model != null &&
+        isMarkedWithout(pack.info, model, helper: helperOf(shelf, model, pack.info.language));
   }
 
   @override

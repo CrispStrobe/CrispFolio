@@ -127,6 +127,7 @@ TextStyle readingStyle(
       noDagesh: shelf.hebrewNoDagesh,
       knownOnly: shelf.hebrewKnownOnly,
       bareYhwh: shelf.hebrewBareYhwh,
+      mishnah: shelf.hebrewMishnah,
     ),
     'grc' when shelf != null => greekFontFeatures(
       letters: greek,

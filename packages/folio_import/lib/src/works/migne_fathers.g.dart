@@ -172,4 +172,13 @@ migne-fathers.fulgentius-de-trinitate	la	33	Fulgentius Ruspensis	De Trinitate ad
 migne-fathers.fulgentius-de-veritate-praedestinationis	la	196	Fulgentius Ruspensis	De veritate praedestinationis et gratiae Dei	Migne, Patrologia Latina 65	LIBER,#,~Mang.;229821
 migne-fathers.fulgentius-epistulae	la	555	Fulgentius Ruspensis	Epistulae	Migne, Patrologia Latina 65	EPISTOLA,#,~Mang.;256281
 migne-fathers.fulgentius-sermones	la	84	Fulgentius Ruspensis	Sermones	Migne, Patrologia Latina 65	SERMO,#,~Mang.;229824
+migne-fathers.rufinus-historia-ecclesiastica	la	142	Rufinus Aquileiensis	Historia ecclesiastica (X–XI)	Migne, Patrologia Latina 21	LIBER,CAPUT,~Vall.;226521
+migne-fathers.rufinus-historia-monachorum	la	177	Rufinus Aquileiensis	Historia monachorum	Migne, Patrologia Latina 21	CAPUT,¶,~Vall.;226520
+migne-fathers.rufinus-de-benedictionibus	la	81	Rufinus Aquileiensis	De benedictionibus patriarcharum	Migne, Patrologia Latina 21	LIBER,¶,~Vall.;226518
+migne-fathers.rufinus-in-osee	la	241	Rufinus Aquileiensis	Commentarius in Oseam (auctor incertus)	Migne, Patrologia Latina 21	-LIBER,CAPUT,^@,~Vall.;264790
+migne-fathers.rufinus-in-ioel	la	74	Rufinus Aquileiensis	Commentarius in Ioel (auctor incertus)	Migne, Patrologia Latina 21	CAPUT,^@,~Vall.;264788
+migne-fathers.rufinus-in-amos	la	155	Rufinus Aquileiensis	Commentarius in Amos (auctor incertus)	Migne, Patrologia Latina 21	-LIBER,CAPUT,^@,~Vall.;264787
+migne-fathers.rufinus-liber-de-fide	la	89	Rufinus Aquileiensis	Liber de fide (auctor incertus)	Migne, Patrologia Latina 21	%;226532
+migne-fathers.rufinus-libellus-de-fide	la	4	Rufinus Aquileiensis	Libellus de fide	Migne, Patrologia Latina 21	%;226531
+migne-fathers.rufinus-verba-seniorum	la	202	Rufinus Aquileiensis	Verba seniorum (auctor incertus)	Migne, Patrologia Latina 73	#,~Vall.;264146
 ''';

@@ -698,8 +698,8 @@ final List<Collection> collections = [
     id: 'migne-fathers',
     title: 'Latin church fathers, after Migne',
     about:
-        'Works of ten writers in Latin: Ambrose, Jerome, Hilary, Marius Victorinus, Fulgentius, Leo, '
-        'Gregory the Great and Bede on the Bible, on doctrine and in sermons and letters, Boethius on'
+        'Works of eleven writers in Latin: Ambrose, Jerome, Rufinus, Hilary, Marius Victorinus, '
+        'Fulgentius, Leo, Gregory the Great and Bede on the Bible, on doctrine and in sermons and letters, Boethius on'
         ' logic, music and arithmetic with his translations of Aristotle, Isidore of Seville with his'
         ' Etymologies',
     licence: 'CC-BY-SA-4.0',
@@ -716,17 +716,17 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4ac0b376e530b9648a8dfdfb8b3ecf0015ca432c/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-carolingian',
     title: 'Carolingian writers, after Migne',
     about:
-        'Works of eleven scholars of the 9th and 10th centuries in Latin: John Scotus Eriugena with '
+        'Works of fourteen scholars of the 9th and 10th centuries in Latin: John Scotus Eriugena with '
         'his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, '
         'Florus and Hincmar, Alcuin, Rabanus Maurus, Paschasius Radbertus, Ratramnus, Agobard, Lupus '
-        'of Ferrières, Gerbert',
+        'of Ferrières, Remigius of Auxerre and of Lyon, Odo of Cluny, Gerbert',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -741,7 +741,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4ac0b376e530b9648a8dfdfb8b3ecf0015ca432c/packs',
     build: _migneLatin,
   ),
   Collection(

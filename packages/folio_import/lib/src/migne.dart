@@ -20,12 +20,14 @@ import 'web_texts.dart' show TextPage;
 /// with `^` (`^PSALMUS`) are right as they are, though they do not count up.
 ///
 /// Commentaries on the Bible name its verses, `(Cap. II.--Vers. 3, 4.)`: `CAP`
-/// are the chapters of the Bible and `@` the verses. Where Migne has nothing
+/// are the chapters of the Bible and `@` the verses, with `^@` also `Vers. 3.` in small
+/// letters at the beginning of a line. Where Migne has nothing
 /// below the chapter, or numbers with long texts (`#,¶`), `¶` counts paragraphs,
 /// long ones in parts, and `/` the lines of a poem. `=` are parts with only a heading of the wiki, `==…==`.
 /// `~Vall.` are the page numbers of an earlier edition of this name within the
 /// text, which become marks. `!grc` leaves out the paragraphs of a translation into
-/// Greek.
+/// Greek, and `!from WORDS` everything from the line that begins with these words: what a later
+/// editor has added.
 ///
 /// The columns of Migne become marks, by which `42.819` is found. [volume] is
 /// their volume whatever the pages say, one of which is wrong. The part of a page
@@ -37,6 +39,8 @@ ImportResult importMigne(
   String? volume,
 }) {
   final levels = division.split(',');
+  final added = levels.where((l) => l.startsWith('!from ')).firstOrNull?.substring(6);
+  final end = added == null ? null : RegExp('^${RegExp.escape(added)}', multiLine: true);
   final reader = _Migne(
     ImportResult(PackBuilder(info)),
     [
@@ -48,7 +52,13 @@ ImportResult importMigne(
     withoutGreek: levels.contains('!grc'),
   );
   for (final page in pages) {
-    reader.read(page);
+    final from = end == null ? -1 : page.text.indexOf(end);
+    if (from < 0) {
+      reader.read(page);
+      continue;
+    }
+    reader.read((part: page.part, text: page.text.substring(0, from)));
+    break;
   }
   return reader.finish();
 }
@@ -116,12 +126,13 @@ class _Migne {
         else if (w == '@')
           '\\((?:C(?:ap|AP)(?:ut|UT)?\\.? (?<c$i>[IVXLC]+)\\.?\\s*-*\\s*)?V(?:ers|ERS)\\.\\s+(?<n$i>\\d+)[^()]{0,40}\\.\\s?\\)'
               // `CAP. II.--VERS. 1, 2.` as a line, `VERS. 3:--` within one.
-              '|(?:^(?:CAP\\. ?(?<d$i>[IVXLC]+)\\.\\s*--\\s*)?(?=VERS)|(?=VERS\\.\\s*\\d[^()\\n]{0,15}--))'
-              'VERS\\.\\s*(?<h$i>\\d+)\\.?(?:(?:,| et|-)\\s?\\d+)*[.:]?(?:\\s?--|(?=\\s))'
+              '|(?:^(?:CAP\\. ?(?<d$i>[IVXLC]+)\\.\\s*--\\s*)?(?=VERS)'
+              '|(?=VERS\\.\\s*\\d[^()\\n]{0,15}--)${_right[i] ? _verseLine : ''})'
+              'V(?:ERS|ers)\\.\\s*(?<h$i>\\d+)\\.?(?:(?:,| et|-)\\s?\\d+)*[.:]?(?:\\s?--|(?=\\s))'
         else if (w == 'CAP' && !words.contains('@'))
           '\\((?:CAP|Cap)(?:UT|ut)?\\.? (?<n$i>[IVXLC]+|\\p{L}{4,})(?<h$i>)\\.?\\)\\.?'
         else if (w == 'CAP')
-          '\\((?:CAP|Cap)\\. (?<n$i>[IVXLC]+)\\.?\\)(?=\\s*(?:\\(Cap|\$))|^(?:CAP|Cap)(?:UT|ut)?\\.? (?<h$i>[IVXLC]+)\\.?[ \\t]*\$'
+          '\\((?:CAP|Cap)\\. (?<n$i>[IVXLC]+)\\.?\\)(?=\\s*(?:\\(Cap|\$))|^(?:CAP|Cap)(?:UT|ut)?\\.? (?<h$i>[IVXLC]+|PRIMUM)\\.?[ \\t]*\$'
         else if (w == '#')
           '(?<=^|[\\s:—«"()|\\]-])(?<!\\d-)(?<n$i>\\d{1,3})\\.(?=\\s*\$|\\s*(?:\\(\\d{4}[A-D]?\\)|\\d{2,3}\\.\\d{4}[A-D]?\\||\\[|(?:\\d+a )?[«"“(—-]*\\s*(?!$_books)\\p{Lu}))'
         else if (w == '%')
@@ -132,6 +143,9 @@ class _Migne {
     unicode: true,
     multiLine: true,
   );
+
+  /// `Vers. 3.` at the beginning of a line, perhaps after the column of Migne.
+  static const _verseLine = r'|(?<=^(?:\d{2,3}\.\d{4}[A-D]?\|\s*)*)(?=V(?:ERS|ers)\.)';
 
   void read(TextPage page) {
     // A page may begin with the end of the last once more.
@@ -161,9 +175,24 @@ class _Migne {
     ];
     for (final (i, (m, next, number)) in signs.indexed) {
       final n = words[next] == '=' ? numbers[next] + 1 : number;
-      if (!_accepts(next, n, m, text, _isNumber(next) ? _sectionEnd(signs, i, text) : 0)) continue;
+      // Verse 5 after verse 26, and the next heading leaves out a chapter: that one begins here.
+      final unnamed =
+          words[next] == '@' &&
+          _right[next] &&
+          next > 0 &&
+          n! < numbers[next] &&
+          (signs.skip(i + 1).where((s) => s.$2 == next - 1).firstOrNull?.$3 ?? 0) >
+              numbers[next - 1] + 1;
+      if (!unnamed &&
+          !_accepts(next, n, m, text, _isNumber(next) ? _sectionEnd(signs, i, text) : 0)) {
+        continue;
+      }
       _add(text.substring(from, m.start), heading, deeper: next > level);
       from = m.end;
+      if (unnamed) {
+        _enter(next - 1, numbers[next - 1] + 1);
+        result.warn('chapter without a heading');
+      }
       if (words[next] == '@') {
         final chapter = m.namedGroup('c$next') ?? m.namedGroup('d$next');
         if (chapter != null && next > 0) _enter(next - 1, _roman(chapter));
@@ -173,7 +202,7 @@ class _Migne {
       }
       final after = _isNumber(next)
           ? null
-          : signs.skip(i + 1).where((s) => s.$2 == next).firstOrNull;
+          : signs.skip(i + 1).where((s) => s.$2 == next && s.$3 != null).firstOrNull;
       // The first heading has the number of the page, however it is printed.
       _enter(next, next == 0 && given && n != null ? numbers[0] : n, after?.$3);
       // Migne may leave out the first number of a book.
@@ -342,7 +371,12 @@ class _Migne {
       return;
     }
     _fresh = true;
-    // The same again is a second heading, such as `IN PSALMUM ALTERUM IX`.
+    // The same again is a second heading, such as `IN PSALMUM ALTERUM IX`. But `LXV`, `LXV`,
+    // `LXVII` are three psalms.
+    if (last > 0 && n == last && next == last + 2 && n != _misprint && !_right[level]) {
+      n = last + 1;
+      result.warn('heading numbered by its place');
+    }
     if (last > 0 && (n == last || n == _misprint)) return;
     final again = n == 1 && last > 1 && level > 0 && words[level - 1] == '*';
     if (again) numbers[level - 1]++;

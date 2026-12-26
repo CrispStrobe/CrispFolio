@@ -1,33 +1,47 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 
-import '../pages/collections_page.dart' show collectionsHere;
+import '../pages/medieval_sources_page.dart' show MedievalReading, medievalReadings;
 import '../words/words.dart';
 import 'shelf.dart';
 
-typedef CorpusWork = CorpusWorkGroup<CorpusText>;
+/// Collections whose files this platform can fetch.
+final List<Collection> collectionsHere = [
+  for (final c in collections)
+    if (!kIsWeb || c.inBrowsers) c,
+];
 
-// Keep the same future across rebuilds. Only a failed load is evicted.
-// Each edition of the app has its own catalogue, including during tests.
-final _catalogues = <bool, Future<Corpus<CorpusText>>>{};
+typedef CorpusWork = WorkGroup<CorpusText>;
 
-Future<Corpus<CorpusText>> corpusFor(Shelf shelf) {
-  final restricted = storeBuild || shelf.forStore;
-  return _catalogues.putIfAbsent(restricted, () => _loadCorpus(restricted));
-}
+/// By whether only texts for the store are in it. What is loaded is kept, not its future: one from
+/// an earlier widget test never completes in the next.
+final _made = <bool, Corpus<CorpusText>>{};
 
-Future<Corpus<CorpusText>> _loadCorpus(bool restricted) async {
+/// Facsimiles that open at a work, by the id that they have in the corpus.
+final _scans = <String, MedievalReading>{};
+
+final _making = <bool, Future<Corpus<CorpusText>>>{};
+
+/// Every text that can be downloaded here, by author, work and language. It is
+/// made once, when somebody first asks: the lists of the collections are long.
+Future<Corpus<CorpusText>> corpusFor(Shelf shelf) async {
+  final forStore = storeBuild || shelf.forStore;
+  if (_made[forStore] case final corpus?) return corpus;
   try {
-    final texts = await corpusTexts(collectionsHere);
-    return corpusOf([
-      for (final t in texts)
-        if (!restricted || t.licence.storeSafe) t,
-    ]);
-  } catch (_) {
-    unawaited(_catalogues.remove(restricted));
-    rethrow;
+    return await (_making[forStore] ??= () async {
+      final (texts, readings) = await (corpusTexts(collectionsHere), medievalReadings()).wait;
+      _scans.addAll({for (final r in readings) r.info.id: r});
+      return _made[forStore] = corpusOf([
+        for (final t in [...texts, for (final r in readings) CorpusText.scan(r.info)])
+          if (!forStore || t.licence.storeSafe) t,
+      ]);
+    }());
+  } finally {
+    // After a failure, such as a lost connection, the next one tries again.
+    unawaited(_making.remove(forStore));
   }
 }
 
@@ -41,7 +55,9 @@ Future<CorpusWork?> workWith(Shelf shelf, PackInfo info) async =>
 Future<(CorpusWork, CorpusText?)?> knownText(Shelf shelf, String id) async {
   final work = (await corpusFor(shelf))
       .workOf((id: id, author: null, title: '', language: '', references: 'plain', book: null));
-  return work == null ? null : (work, work.variants.where((t) => t.id == id).firstOrNull);
+  return work == null
+      ? null
+      : (work, work.variants.where((t) => t.id == id && !t.isScan).firstOrNull);
 }
 
 extension ShownWork on CorpusWork {
@@ -52,7 +68,7 @@ extension ShownWork on CorpusWork {
 
   /// Its languages in the order of use: those that the reader reads first, and
   /// [last], which is that of the text on the page, at the end.
-  List<CorpusLanguageGroup<CorpusText>> languagesFor(Shelf shelf, {String? last}) {
+  List<LanguageGroup<CorpusText>> languagesFor(Shelf shelf, {String? last}) {
     // Who has chosen a language for the app wants that one before all.
     final reads = [
       if (shelf.language != null) shelf.activeLanguage,
@@ -77,13 +93,19 @@ String shownAuthor(String author) => switch (author) {
   '' => tr('Without an author'),
   bibleAuthor => tr('Bible'),
   quranAuthor => tr("Qur'an"),
+  'Anonymous' => tr('Anonymous'),
+  'Various authors' => tr('Various authors'),
   _ => author,
 };
 
 extension ShownText on CorpusText {
+  /// The facsimile, for a text that [isScan].
+  MedievalReading? get facsimile => _scans[id];
+
   /// Where it comes from.
   String get shownSource => switch (collection) {
     final c? => trMessage(c.title),
+    null when isScan => tr('Facsimiles'),
     null => tr('Catalogue'),
   };
 

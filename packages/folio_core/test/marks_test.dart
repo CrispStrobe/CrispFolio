@@ -101,6 +101,40 @@ void main() {
     expect(hebrew.sureAgainstRules([]), 0.9);
   });
 
+  test('what rules and a model read alike is surer', () {
+    final hebrew = Marker('he')..learn('דָּבָר דָּבָר דָּבָר דֶּבֶר דֶּבֶר בָּרָא');
+    MarkedWord read(String text, double weakest, bool agreed) => hebrew
+        .restore(
+          'דבר',
+          model: [Reading(text, 0.7, weakest: weakest, agreed: agreed)],
+          rules: true,
+          sure: 0.9,
+        )
+        .single;
+    final texts = hebrew.restore('דבר').single;
+    // The word is the same, and only its share is another.
+    for (final (weakest, share) in [(0.8, 0.91), (0.97, 0.95)]) {
+      final word = read('דָּבָר', weakest, true);
+      expect((word.text, word.marking, word.share), (texts.text, Marking.added, share));
+      expect(word.readings, hasLength(texts.readings.length));
+      final all = word.readings.fold(0.0, (n, r) => n + r.share);
+      expect(all, lessThanOrEqualTo(1));
+      expect(word.readings[1].share, lessThan(texts.readings[1].share));
+    }
+    expect(read('דָּבָר', 0.97, false).share, texts.share);
+    final other = read('דֶּבֶר', 0.97, true);
+    expect((other.marking, other.share), (Marking.modelled, Marker.agreedAgainstTexts));
+    expect(read('דֶּבֶר', 0.97, false).share, Marker.listedByRules);
+    // Also where the texts would have decided alone.
+    final sure = hebrew.restore(
+      'דבר',
+      model: [Reading('דָּבָר', 0.7, weakest: 0.97, agreed: true)],
+      rules: true,
+      sure: 0.1,
+    );
+    expect(sure.single.share, 0.95);
+  });
+
   test('what else a model would read comes after the readings of the texts', () {
     const others = ['דָּבָר', 'דֹּבֵר'];
     List<Reading> read(double share) =>

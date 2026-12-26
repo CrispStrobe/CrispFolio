@@ -124,7 +124,7 @@ String withoutMarks(String text, String language) {
 
 /// One way to mark a word.
 class Reading {
-  Reading(this.text, this.share, {this.weakest, this.others = const []});
+  Reading(this.text, this.share, {this.weakest, this.others = const [], this.agreed = false});
 
   final String text;
 
@@ -139,6 +139,10 @@ class Reading {
 
   /// What a model that is not sure would read next, the likeliest first.
   final List<String> others;
+
+  /// Whether rules and a model that is sure of it read the same, see
+  /// [Marker.agreedShare].
+  final bool agreed;
 }
 
 enum Marking {
@@ -384,7 +388,8 @@ class Marker {
   /// With [rules], [model] has what rules say, which do not know how sure they
   /// are. Where they agree with the texts, the word is that of the texts. Else
   /// theirs gets [listedByRules] if the texts know it for this word, too, and
-  /// [newByRules] if not, and the readings of the texts share the rest.
+  /// [newByRules] if not, and the readings of the texts share the rest. If it is
+  /// [Reading.agreed], the word gets at least the share that this has proved to have.
   List<MarkedWord> restore(
     String text, {
     List<Quoted> quoted = const [],
@@ -463,6 +468,19 @@ class Marker {
       }
       // Without the sign for "no vowel", which editions leave out in places.
       String plain(String word) => compose(word).replaceAll('\u0652', '');
+      if (model.isNotEmpty && model[i].agreed && word.marking == Marking.added) {
+        final share = agreedShare(model[i].weakest ?? model[i].share);
+        if (share > word.share && plain(model[i].text) == plain(word.text)) {
+          final rest = (1 - share) / (1 - word.share);
+          out.add(
+            MarkedWord(m[0]!, word.text, Marking.added, [
+              Reading(word.readings.first.text, share),
+              for (final r in word.readings.skip(1)) Reading(r.text, r.share * rest),
+            ]),
+          );
+          continue;
+        }
+      }
       var others = word.readings;
       if (rules && chosen != null) {
         final same = plain(chosen.text);
@@ -470,7 +488,14 @@ class Marker {
           chosen = null;
         } else {
           final listed = others.any((r) => plain(r.text) == same);
-          chosen = Reading(chosen.text, listed ? listedByRules : newByRules);
+          chosen = Reading(
+            chosen.text,
+            chosen.agreed
+                ? agreedAgainstTexts
+                : listed
+                ? listedByRules
+                : newByRules,
+          );
           others = [for (final r in others) Reading(r.text, r.share * (1 - chosen.share))];
         }
       }
@@ -498,6 +523,12 @@ class Marker {
   /// the texts, by whether the texts had theirs for the word. Measured on Rashi
   /// and the Jerusalem Talmud, see docs/DESIGN.md.
   static const listedByRules = 0.55, newByRules = 0.45;
+
+  /// How often a reading was right that the texts, too, found likeliest, if not
+  /// sure, by the share that the model gave its least certain letter; and how often
+  /// one was that they did not. Measured on the same texts.
+  static double agreedShare(double weakest) => weakest >= 0.95 ? 0.95 : 0.91;
+  static const agreedAgainstTexts = 0.86;
 
   /// The share from which on a reading of what was learnt is right more often
   /// than rules that contradict it, for [texts] to be marked. The more of their

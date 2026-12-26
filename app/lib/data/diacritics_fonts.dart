@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:convert';
 import 'dart:ui';
 
 import 'package:flutter/services.dart';
@@ -6,8 +8,13 @@ import 'package:http/http.dart' as http;
 import 'storage.dart';
 
 /// Base raw GitHub URL for compiled OpenType fonts from CrispStrobe/crisp-diacritics.
+///
+/// A fixed commit, so that the options below are those of the font. With a new
+/// one, change the versions of the fonts, too: a font that is on the device
+/// already is only replaced when its version differs.
 const crispDiacriticsBaseUrl =
-    'https://raw.githubusercontent.com/CrispStrobe/crisp-diacritics/main/dist';
+    'https://raw.githubusercontent.com/CrispStrobe/crisp-diacritics/'
+    '89b31db661418afc11e549541a3b04347a45399a/dist';
 
 /// Whether [language] is Hebrew or Aramaic written in the Hebrew script.
 bool isHebrew(String language) => const {'hbo', 'he', 'arc'}.contains(language.split('-').first);
@@ -19,15 +26,16 @@ bool isAncientGreek(String language) => language.split('-').first == 'grc';
 /// (SIL OFL 1.1, 444k compiled OpenType GSUB rules; zero text mutation).
 enum HebrewLetters {
   /// Plain Noto Serif Hebrew — displays the text exactly as stored.
-  plain('Noto Serif Hebrew', null, null),
+  plain('Noto Serif Hebrew', null, null, null),
 
   /// Crisp Diacritics `Niqqud Noto` — adds Biblical, Classical, Rabbinic, and
   /// Modern Hebrew niqqud live in the font shaping layer.
-  niqqud('Niqqud Noto', 'NiqqudNoto.ttf', '$crispDiacriticsBaseUrl/NiqqudNoto.ttf');
+  niqqud('Niqqud Noto', '2.006', 'NiqqudNoto.ttf', '$crispDiacriticsBaseUrl/NiqqudNoto.ttf');
 
-  const HebrewLetters(this.family, this.fileName, this.downloadUrl);
+  const HebrewLetters(this.family, this.version, this.fileName, this.downloadUrl);
 
   final String family;
+  final String? version;
   final String? fileName;
   final String? downloadUrl;
 }
@@ -36,19 +44,21 @@ enum HebrewLetters {
 /// `Polytonic Gentium` (SIL OFL 1.1, 155k compiled OpenType GSUB rules).
 enum GreekLetters {
   /// Plain Gentium Plus — displays the text exactly as stored.
-  plain('Gentium Plus', null, null),
+  plain('Gentium Plus', null, null, null),
 
   /// Crisp Diacritics `Polytonic Gentium` — adds Ancient Greek polytonic
   /// breathings, accents, iota subscript, and enclitic rules live in the font.
   polytonic(
     'Polytonic Gentium',
+    '6.103',
     'PolytonicGentium.ttf',
     '$crispDiacriticsBaseUrl/PolytonicGentium.ttf',
   );
 
-  const GreekLetters(this.family, this.fileName, this.downloadUrl);
+  const GreekLetters(this.family, this.version, this.fileName, this.downloadUrl);
 
   final String family;
+  final String? version;
   final String? fileName;
   final String? downloadUrl;
 }
@@ -58,17 +68,20 @@ enum GreekLetters {
 /// - `ss01`: vowels & shin/sin dots only (hides consonant dagesh/mappiq)
 /// - `ss03`: known lexicon words only
 /// - `ss04`: leave the Tetragrammaton (`יהוה`) bare
+/// - `ss06`: prefer the readings of the Kaufmann manuscript of the Mishnah
 List<FontFeature> hebrewFontFeatures({
   required HebrewLetters letters,
   bool noDagesh = false,
   bool knownOnly = false,
   bool bareYhwh = false,
+  bool mishnah = false,
 }) {
   if (letters != HebrewLetters.niqqud) return const [];
   return [
     if (noDagesh) FontFeature.stylisticSet(1),
     if (knownOnly) FontFeature.stylisticSet(3),
     if (bareYhwh) FontFeature.stylisticSet(4),
+    if (mishnah) FontFeature.stylisticSet(6),
   ];
 }
 
@@ -96,8 +109,12 @@ class DiacriticsFontLoader {
   /// Loads [family] from [storage] cache (`fonts/<fileName>`) or downloads it
   /// from [downloadUrl] and caches it locally so subsequent sessions stay
   /// completely offline.
+  ///
+  /// If the cache has another version than [version], it is shown for now, and
+  /// [version] is downloaded for the next session.
   static Future<void> ensureLoaded({
     required String family,
+    required String version,
     required String fileName,
     required String downloadUrl,
     required Storage storage,
@@ -107,6 +124,7 @@ class DiacriticsFontLoader {
     return _loaded[family] ??=
         _load(
           family: family,
+          version: version,
           fileName: fileName,
           downloadUrl: downloadUrl,
           storage: storage,
@@ -120,6 +138,7 @@ class DiacriticsFontLoader {
 
   static Future<void> _load({
     required String family,
+    required String version,
     required String fileName,
     required String downloadUrl,
     required Storage storage,
@@ -127,10 +146,23 @@ class DiacriticsFontLoader {
     Future<void> Function(String family, Uint8List bytes)? register,
   }) async {
     final key = 'fonts/$fileName';
+    final versionKey = '$key.version';
+    Future<Uint8List> renew() async {
+      final bytes = await (fetch ?? _download)(downloadUrl);
+      await storage.write(key, bytes);
+      await storage.write(versionKey, utf8.encode(version));
+      return bytes;
+    }
+
     var bytes = await storage.read(key);
     if (bytes == null || bytes.isEmpty) {
-      bytes = fetch != null ? await fetch(downloadUrl) : await _download(downloadUrl);
-      await storage.write(key, bytes);
+      bytes = await renew();
+    } else {
+      final stored = await storage.read(versionKey);
+      if (stored == null || utf8.decode(stored, allowMalformed: true) != version) {
+        // Without a connection, the next session tries again.
+        unawaited(renew().then((_) {}, onError: (Object _) {}));
+      }
     }
     if (register != null) {
       await register(family, bytes);

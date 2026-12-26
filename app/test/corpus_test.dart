@@ -33,20 +33,19 @@ Finder _shown(String text) =>
     find.byWidgetPredicate((w) => w is PassageText && w.pack.text(w.from, w.to).startsWith(text));
 
 void main() {
-  test('catalogue futures are shared only within the same distribution', () async {
+  test('the catalogue is loaded once for each distribution', () async {
     final full = await shelfWith([], forStore: false);
     final store = await shelfWith([], forStore: true);
-    final first = corpusFor(full);
-    expect(identical(first, corpusFor(full)), isTrue);
-    final restricted = corpusFor(store);
-    expect(identical(first, restricted), storeBuild);
-    final safe = await restricted;
-    expect(identical(restricted, corpusFor(store)), isTrue);
+    final [first, again] = await Future.wait([corpusFor(full), corpusFor(full)]);
+    expect(identical(first, again), isTrue);
+    final safe = await corpusFor(store);
+    expect(identical(first, safe), storeBuild);
+    expect(identical(safe, await corpusFor(store)), isTrue);
     final variants = safe.authors.expand((a) => a.works).expand((w) => w.variants);
     expect(variants, isNotEmpty);
     expect(variants.every((v) => v.licence.storeSafe), isTrue);
     if (!storeBuild) {
-      final all = (await first).authors.expand((a) => a.works).expand((w) => w.variants);
+      final all = first.authors.expand((a) => a.works).expand((w) => w.variants);
       final blocked = all.firstWhere((v) => !v.licence.storeSafe);
       expect((await knownText(store, blocked.id))?.$2, isNull);
       expect((await knownText(full, blocked.id))?.$2?.id, blocked.id);
@@ -93,11 +92,11 @@ void main() {
       final shelf = await shelfWith([]);
       await show(tester, shelf, size);
       await tester.scrollUntilVisible(
-        find.text('All authors'),
+        find.text('Browse by author and work'),
         200,
         scrollable: find.byType(Scrollable).first,
       );
-      await tester.tap(find.text('All authors'));
+      await tester.tap(find.text('Browse by author and work'));
       await tester.pumpAndSettle();
       expect(find.byType(AuthorTile), findsWidgets);
       expect(find.widgetWithText(AuthorTile, 'Bible'), findsOneWidget);
@@ -108,10 +107,14 @@ void main() {
       await tester.tap(find.widgetWithText(AuthorTile, 'Plato').first);
       await tester.pumpAndSettle();
       expect(find.byType(AuthorPage), findsOneWidget);
-      expect(find.byType(OfferTile), findsNothing, reason: 'an author has works, not files');
-
       await tester.enterText(find.byType(TextField), 'euthyphro');
       await tester.pumpAndSettle();
+      expect(find.widgetWithText(WorkTile, 'Euthyphro'), findsOneWidget);
+      expect(
+        find.widgetWithText(OfferTile, 'Euthyphro'),
+        findsNothing,
+        reason: 'an author has works, not files; only a single text stands there itself',
+      );
       await tester.tap(find.widgetWithText(WorkTile, 'Euthyphro'));
       await tester.pumpAndSettle();
       expect(find.byType(WorkPage), findsOneWidget);

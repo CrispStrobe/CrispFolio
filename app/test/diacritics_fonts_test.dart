@@ -54,8 +54,11 @@ void main() {
         noDagesh: true,
         knownOnly: true,
         bareYhwh: true,
+        mishnah: true,
       ),
-      [FontFeature.stylisticSet(1), FontFeature.stylisticSet(3), FontFeature.stylisticSet(4)],
+      [
+        for (final set in [1, 3, 4, 6]) FontFeature.stylisticSet(set),
+      ],
     );
 
     expect(
@@ -78,6 +81,7 @@ void main() {
     await expectLater(
       DiacriticsFontLoader.ensureLoaded(
         family: HebrewLetters.niqqud.family,
+        version: HebrewLetters.niqqud.version!,
         fileName: HebrewLetters.niqqud.fileName!,
         downloadUrl: HebrewLetters.niqqud.downloadUrl!,
         storage: storage,
@@ -90,6 +94,7 @@ void main() {
 
     await DiacriticsFontLoader.ensureLoaded(
       family: HebrewLetters.niqqud.family,
+      version: HebrewLetters.niqqud.version!,
       fileName: HebrewLetters.niqqud.fileName!,
       downloadUrl: HebrewLetters.niqqud.downloadUrl!,
       storage: storage,
@@ -107,6 +112,7 @@ void main() {
     DiacriticsFontLoader.resetForTest();
     await DiacriticsFontLoader.ensureLoaded(
       family: HebrewLetters.niqqud.family,
+      version: HebrewLetters.niqqud.version!,
       fileName: HebrewLetters.niqqud.fileName!,
       downloadUrl: HebrewLetters.niqqud.downloadUrl!,
       storage: storage,
@@ -118,6 +124,37 @@ void main() {
     );
     expect(fetches, 1);
     expect(registrations, 2);
+  });
+
+  test('a font of another version is shown once more while the new one is loaded', () async {
+    final old = Uint8List.fromList([0, 1, 0, 0, 1]), renewed = Uint8List.fromList([0, 1, 0, 0, 2]);
+    // As apps left it that did not know about versions.
+    final storage = MemoryStorage()..files['fonts/NiqqudNoto.ttf'] = old;
+    final shown = <Uint8List>[];
+    var fetches = 0;
+    Future<void> session({bool online = true}) async {
+      DiacriticsFontLoader.resetForTest();
+      await DiacriticsFontLoader.ensureLoaded(
+        family: HebrewLetters.niqqud.family,
+        version: HebrewLetters.niqqud.version!,
+        fileName: HebrewLetters.niqqud.fileName!,
+        downloadUrl: HebrewLetters.niqqud.downloadUrl!,
+        storage: storage,
+        fetch: (_) async {
+          fetches++;
+          return online ? renewed : throw Exception('offline');
+        },
+        register: (_, bytes) async => shown.add(bytes),
+      );
+      await pumpEventQueue();
+    }
+
+    await session(online: false);
+    await session();
+    await session();
+    await session();
+    expect(shown, [old, old, renewed, renewed]);
+    expect(fetches, 2);
   });
 
   test(
@@ -149,6 +186,7 @@ void main() {
       shelf
         ..hebrewNoDagesh = true
         ..hebrewBareYhwh = true
+        ..hebrewMishnah = true
         ..greekBreathingsOnly = true
         ..greekAcuteOnly = true;
       await shelf.saveSettings();
@@ -158,6 +196,7 @@ void main() {
       expect(reloaded.hebrewNoDagesh, isTrue);
       expect(reloaded.hebrewKnownOnly, isFalse);
       expect(reloaded.hebrewBareYhwh, isTrue);
+      expect(reloaded.hebrewMishnah, isTrue);
       expect(reloaded.greekLetters, GreekLetters.polytonic);
       expect(reloaded.greekBreathingsOnly, isTrue);
       expect(reloaded.greekAcuteOnly, isTrue);
@@ -208,6 +247,14 @@ void main() {
     await tester.tap(find.text('Vowels only (hide dagesh)').last);
     await tester.pumpAndSettle();
     expect(styleOf('בראשית')?.fontFeatures, [FontFeature.stylisticSet(1)]);
+    await tester.tap(find.byTooltip('Options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mishnah as in the Kaufmann manuscript'));
+    await tester.pumpAndSettle();
+    expect(styleOf('בראשית')?.fontFeatures, [
+      FontFeature.stylisticSet(1),
+      FontFeature.stylisticSet(6),
+    ]);
     expect(tester.takeException(), isNull);
   });
 
