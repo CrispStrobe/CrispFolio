@@ -3,11 +3,9 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
-import 'anthology.dart';
 import 'aristotle.dart';
 import 'ben_yehuda.dart';
 import 'catalogue.dart';
-import 'catena.dart';
 import 'conllu.dart';
 import 'diorisis.dart';
 import 'epidoc.dart';
@@ -157,7 +155,7 @@ class Collection {
     () => _info(
       work,
       source: work.sourceUrl ?? source,
-      notes: (id == 'medieval-ocr' || id == 'arabic-vocalized')
+      notes: const {'medieval-ocr', 'arabic-vocalized', 'historical-arabic-judaica'}.contains(id)
           ? [...notes, ?work.description]
           : notes,
     ),
@@ -287,11 +285,7 @@ Future<ImportResult> Function(PackInfo, Work, Loader) _cts(String repository) =>
       final path = work.place.isNotEmpty
           ? work.place
           : '$repository/data/${parts[0]}/${parts[1]}/$file.xml';
-      final source = await fetch(raw(path));
-      // The Catenae Graecorum Patrum in Novum Testamentum.
-      if (work.id.startsWith('tlg4102.')) return importCatena(source, info);
-      if (work.id.startsWith('tlg7000.')) return importAnthology(source, info);
-      return importTei(source, info, cited: true);
+      return importTei(await fetch(raw(path)), info, cited: true);
     };
 
 /// The numbers in `7 20-23`, which may also be `1234a`.
@@ -355,7 +349,7 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 
 // Edition payloads are hash-verified at publication. The source dataset
 // preserves the original TEI and each readable volume separately.
-const _medievalCommit = 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3';
+const _medievalCommit = 'e5fb8b807f6e71cbb75c7d49a0fa269c519cb131';
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
   var document = 0;
@@ -393,21 +387,24 @@ Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async
 Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async =>
     importSefaria(await fetch(_catalog(work.place)), info);
 
-// Pin these editions separately from the older catalogue.
-const _sefariaVocalizedCommit = 'd6232609a56ded6c0cbaddf73841af6da04ab24b';
+// Pointed Sefaria editions and historical witnesses share a verified snapshot.
+const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
 
-Future<ImportResult> _sefariaVocalized(PackInfo info, Work work, Loader fetch) async {
-  final [path, digest, _] = work.place.split('|');
-  final uri = Uri.parse(
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-    '$_sefariaVocalizedCommit/$path',
+Future<String> _verifiedHistoricalText(Work work, Loader fetch) async {
+  final [path, digest, ...] = work.place.split('|');
+  final uri = Uri.https(
+    'huggingface.co',
+    '/datasets/cstr/crispfolio-sources/resolve/$_historicalCorpusCommit/$path',
   );
   final bytes = await fetch.bytes(uri);
   if (sha256.convert(bytes).toString() != digest) {
-    throw FormatException('Sefaria edition differs from the verified copy of ${work.title}');
+    throw FormatException('Edition differs from the verified copy of ${work.title}');
   }
-  return importSefaria(utf8.decode(bytes), info);
+  return utf8.decode(bytes);
 }
+
+Future<ImportResult> _sefariaVocalized(PackInfo info, Work work, Loader fetch) async =>
+    importSefaria(await _verifiedHistoricalText(work, fetch), info);
 
 /// The place can begin with `=`, as of works in one file among those with several.
 Future<ImportResult> _sefariaFile(PackInfo info, Work work, Loader fetch) async => importSefaria(
@@ -789,13 +786,12 @@ final List<Collection> collections = [
     id: 'migne-fathers',
     title: 'Latin church fathers, after Migne',
     about:
-        'Works of 96 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
+        'Works of 69 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
         'Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on '
         'doctrine and in sermons and letters, John Cassian on the monks, Prosper and '
         'Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of '
         'Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, '
-        'Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, and the '
-        'Lives and Sayings of the desert fathers (Vitae patrum)',
+        'Cassiodorus with his letters of state, Isidore of Seville with his Etymologies',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -810,20 +806,19 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/eec1375a12be8591c5e87e5792c87ec03137724e/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/28782981fdaacea1d42ba2afddc70af72d47b53d/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-carolingian',
     title: 'Carolingian writers, after Migne',
     about:
-        'Works of 76 writers from the 8th to the early 11th century in Latin: John Scotus '
+        'Works of 48 writers from the 8th to the early 11th century in Latin: John Scotus '
         'Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his '
         'opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, '
         'Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and '
         'Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, '
-        'Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert, '
-        'the Libri Carolini, Dhuoda, and Eulogius and Alvarus of Córdoba',
+        'Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -838,7 +833,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/eec1375a12be8591c5e87e5792c87ec03137724e/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b900f067eed83a75f88a39de7e8e45bc810b6615/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -1167,6 +1162,18 @@ final List<Collection> collections = [
     ),
   ),
   Collection(
+    id: 'historical-arabic-judaica',
+    title: 'Historical Arabic and Judaica OCR',
+    about: '35 OCR witnesses of Arabic prints and historical Judaica catalogues',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Internet Archive and contributing libraries',
+    source:
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/tree/'
+        'd11db1a9ffda71abe68f26daa5afb88e03022364',
+    notes: const ['Uncorrected OCR. Text and scripts may be incomplete.'],
+    build: (info, work, fetch) async => importOcr(await _verifiedHistoricalText(work, fetch), info),
+  ),
+  Collection(
     id: 'openmgh',
     title: 'openMGH: medieval edition texts',
     about: 'Medieval theological, political and historical texts in scholarly TEI editions',
@@ -1352,8 +1359,8 @@ final List<Collection> collections = [
     id: 'sefaria-vocalized',
     title: 'Pointed Hebrew from Sefaria',
     about:
-        'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, '
-        'eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon',
+        '37 pointed Hebrew editions including Judah ibn Tibbon’s Duties of the Heart, '
+        'Bible commentaries, midrashim, liturgical poetry and the Wisdom of Solomon',
     licence: 'CC0-1.0',
     credit: 'Sefaria and the individual contributors named in each record.',
     source: 'https://www.sefaria.org',

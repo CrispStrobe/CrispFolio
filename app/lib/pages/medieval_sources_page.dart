@@ -14,6 +14,10 @@ import '../parts/common.dart';
 import '../words/words.dart';
 
 const _asset = 'assets/medieval_sources.json';
+const _historicalAsset = 'assets/historical_arabic_judaica_facsimiles.json';
+const _historicalBase =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+    'd11db1a9ffda71abe68f26daa5afb88e03022364';
 const _permissive = {
   'https://creativecommons.org/publicdomain/mark/1.0/',
   'https://creativecommons.org/publicdomain/zero/1.0/',
@@ -120,7 +124,23 @@ class MedievalWitness {
       value('pdf_sha256') == 'd89a662719ec895d5e5f54aae4c3faf079e5eb0c681b2c4f5e2521a4aa2d83e4' &&
       data['pdf_pages'] == 203;
 
-  bool get cleared => clearedPdf || clearedIiif;
+  String? get historicalPdf {
+    final path = value('historical_path');
+    if (status != 'cleared' ||
+        value('provider') != 'historical-arabic-judaica' ||
+        _canonical(rights) != 'https://creativecommons.org/publicdomain/mark/1.0/' ||
+        credit.isEmpty ||
+        !_trusted(source, const {'archive.org'}) ||
+        !_trusted(value('rights_evidence'), const {'archive.org', 'commons.wikimedia.org'}) ||
+        !RegExp(r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9_-]+/[a-z]+-facsimile\.pdf$')
+            .hasMatch(path) ||
+        !RegExp(r'^[0-9a-f]{64}$').hasMatch(value('pdf_sha256'))) {
+      return null;
+    }
+    return '$_historicalBase/$path';
+  }
+
+  bool get cleared => clearedPdf || historicalPdf != null || clearedIiif;
   bool get clearedIiif =>
       status == 'cleared' &&
       _permissive.contains(_canonical(rights)) &&
@@ -322,14 +342,45 @@ Future<List<MedievalReading>> medievalReadings() async => [
 // Reuse the resolved JSON across page openings without retaining an async
 // operation or sharing mutable witness maps between readers.
 String? _registryText;
+String? _historicalRegistryText;
 
 Future<List<MedievalWitness>> _readRegistry() async {
   final raw = _registryText ??= await rootBundle.loadString(_asset, cache: false);
+  final historical = _historicalRegistryText ??= await rootBundle.loadString(
+    _historicalAsset,
+    cache: false,
+  );
   final decoded = jsonDecode(raw) as Map<String, Object?>;
   if (decoded['version'] != 1) throw const FormatException('Unknown registry version');
   return [
     for (final row in decoded['witnesses'] as List<Object?>)
       MedievalWitness(Map<String, Object?>.from(row as Map<String, Object?>)),
+    for (final row in (jsonDecode(historical) as List<Object?>).cast<Map<String, Object?>>())
+      MedievalWitness({
+        'id': row['source'],
+        'author': row['author_name'],
+        'title': row['work_title'],
+        'shelfmark': row['identifier'],
+        'group': 'Historical Arabic and Judaica',
+        'kind': 'PDF facsimile',
+        'source': row['source_url'],
+        'provider': 'historical-arabic-judaica',
+        'credit': row['credit'],
+        'note': row['notes'],
+        'editorial_status': 'PDF facsimile',
+        'status': 'cleared',
+        'rights_evidence': row['rights_evidence'],
+        'image_rights': row['rights_uri'],
+        'historical_path': row['path'],
+        'pdf_sha256': row['sha256'],
+        'readings': [
+          {
+            'title': row['work_title'],
+            'language': row['language'],
+            'scope': '${row['year']} · PDF',
+          },
+        ],
+      }),
   ];
 }
 
@@ -435,7 +486,7 @@ class _MedievalSourcesPageState extends State<MedievalSourcesPage> {
                   contentPadding: EdgeInsets.zero,
                   title: Text('${entry.author}: ${entry.title}'),
                   subtitle: Text(
-                    '${entry.shelfmark}\n${entry.clearedPdf
+                    '${entry.shelfmark}\n${entry.clearedPdf || entry.historicalPdf != null
                         ? 'PDF'
                         : entry.cleared
                         ? '${entry.count} canvases'
@@ -488,9 +539,10 @@ class _WitnessPage extends StatelessWidget {
             onPressed: () => _openLink(context, entry.value('rights_evidence')),
             child: Text(tr('Rights evidence')),
           ),
-        if (entry.clearedPdf)
+        if ((entry.historicalPdf ?? (entry.clearedPdf ? entry.value('pdf_url') : null))
+            case final pdf?)
           FilledButton.icon(
-            onPressed: () => _openLink(context, entry.value('pdf_url')),
+            onPressed: () => _openLink(context, pdf),
             icon: const Icon(Icons.auto_stories_outlined),
             label: Text(tr('Open facsimile')),
           )

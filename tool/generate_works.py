@@ -998,13 +998,27 @@ def arabic_vocalized():
                   item['licence'], item['credit'], 'plain', '', '', source, item['notes'], item['source_url'])
 
 
+def historical_arabic_judaica():
+    data = json.loads(read(HERE + '/tool/historical_islamic_works.json'))
+    for w in data['texts']:
+        if (w['rights_uri'] != 'https://creativecommons.org/publicdomain/mark/1.0'
+                or not w['path'].endswith('-ocr.txt')
+                or not re.fullmatch('[0-9a-f]{64}', w['sha256'])):
+            raise ValueError(f"Uncleared OCR witness: {w['identifier']}")
+        yield row('historical-arabic-judaica.' + w['source'], w['language'], w['bytes'],
+                  w['author_name'], w['work_title'], f"{w['year']} · {w['identifier']} · raw OCR",
+                  w['path'] + '|' + w['sha256'], 'LicenseRef-Public-Domain', w['credit'],
+                  description=w['notes'], source_url=w['source_url'])
+
+
 def sefaria_vocalized():
     data = json.loads(read(HERE + '/tool/sefaria_vocalized_works.json'))
     prefix = 'https://storage.googleapis.com/sefaria-export/json/'
     for w in data['works']:
         if (w['collection'] != 'sefaria-vocalized' or w['language'] != 'he'
                 or w['licence'] not in ('LicenseRef-Public-Domain', 'CC0-1.0')
-                or not w['rights']['pass'] or not w['source_url'].startswith(prefix)
+                or w['rights']['pass'] is not True or not w['source_url'].startswith(prefix)
+                or w['file'] != f"authors/{w['author_id']}/works/{w['work_id']}/sefaria-vocalized/he-json.json"
                 or not re.fullmatch('[0-9a-f]{64}', w['sha256'])):
             raise ValueError(f"Unexpected Sefaria edition: {w['title']}")
         # Carry both paths and their common digest in the ticket, even in an offline build.
@@ -1151,6 +1165,7 @@ COLLECTIONS = {
     'patrologia-graeca-migne': patrologia_graeca_migne,
     'patrologia-graeca-works': patrologia_graeca_works,
     'medieval-ocr': medieval_ocr,
+    'historical-arabic-judaica': historical_arabic_judaica,
     'openmgh': lambda: medieval_etexts('openmgh'),
     'salamanca': lambda: medieval_etexts('salamanca'),
     'vetera-novis': vetera_novis_safe,

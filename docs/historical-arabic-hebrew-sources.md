@@ -4,6 +4,12 @@ The unit of ingest is the exact witness, not a modern reprint of an old author's
 
 ## First acquisition tranche
 
+The [verified Hugging Face snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d11db1a9ffda71abe68f26daa5afb88e03022364)
+includes 68 Arabic variants, 37 pointed Hebrew editions, 35 OCR witnesses, and seven
+PDF facsimiles. In CrispFolio, use “Pointed Hebrew from Sefaria” or “Historical
+Arabic and Judaica OCR” to find reading texts. The PDFs are listed as facsimiles
+under “Medieval manuscripts and early prints” and can also be found by author.
+
 The companion registry `tool/historical_islamic_works.json` pins bytes and rights at item level. The 19th-century catalogue OCR is useful for manuscript discovery but not reliable Hebrew or Arabic vocalization labels. In particular, Steinschneider's German OCR omits Hebrew characters. PDFs preserve the original scripts; any future OCR should retain page anchors and be evaluated against the scans.
 
 The BULAC collection adds 20 nineteenth-century Arabic OCR witnesses directly from publisher-labelled PDM items: three of four Iḥyāʾ volumes (shelfmark Fol.29 has no OCR), all six Mafātīḥ al-ghayb volumes, four Futūḥāt al-Makkiyya volumes, four Sharḥ al-Muwaṭṭaʾ volumes, al-Ṭabaqāt al-kubrā, al-Ibrīz, and a composite Bidāyat al-hidāya volume. They are raw OCR, not gold labels.

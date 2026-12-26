@@ -44,6 +44,31 @@ Map<String, Object?> manifest({String? rights = pd, String? pageRights, String? 
 };
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test(
+    'historical facsimiles appear as seven public-domain readings with pinned PDF links',
+    () async {
+      final readings = (await medievalReadings())
+          .where((reading) => reading.witness.value('provider') == 'historical-arabic-judaica')
+          .toList();
+      expect(readings, hasLength(7));
+      expect(readings.map((reading) => reading.info.id).toSet(), hasLength(7));
+      for (final reading in readings) {
+        expect(reading.witness.clearedIiif, isFalse);
+        expect(reading.info.licence.storeSafe, isTrue);
+        expect(
+          reading.witness.historicalPdf,
+          startsWith(
+            'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+            'd11db1a9ffda71abe68f26daa5afb88e03022364/authors/',
+          ),
+        );
+        expect(reading.witness.historicalPdf, endsWith('-facsimile.pdf'));
+      }
+    },
+  );
+
   test('landmarks map only valid scan numbers to zero-based indices', () {
     final witness = MedievalWitness({
       ...source.data,
