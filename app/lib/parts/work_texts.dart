@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/corpus.dart';
 import '../data/shelf.dart';
+import '../pages/reader_page.dart';
 import '../words/words.dart';
 import 'common.dart';
 import 'offers.dart';
@@ -37,6 +38,12 @@ class WorkTexts extends StatelessWidget {
   /// Downloads one of them, if more is to be done than that.
   final void Function(String id)? onGet;
 
+  /// Whether [text] is offered. Neither a facsimile nor another volume can stand beside the
+  /// text on the page.
+  bool shows(CorpusText text) =>
+      !without.contains(text.id) &&
+      !(reading != null && (text.isScan || work.areApart(text.id, reading!.id)));
+
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
@@ -49,10 +56,7 @@ class WorkTexts extends StatelessWidget {
         for (final (:language, :variants) in groups)
           if ([
                 for (final t in variants)
-                  // A facsimile cannot stand beside a text.
-                  if (!without.contains(t.id) &&
-                      !(reading != null && (t.isScan || work.areApart(t.id, reading!.id))))
-                    t,
+                  if (shows(t)) t,
               ]
               case final texts when texts.isNotEmpty) ...[
             SectionTitle(trLanguage(language)),
@@ -85,17 +89,39 @@ class WorkTexts extends StatelessWidget {
                   OfferTile(
                     t.entry,
                     key: ValueKey(t.id),
-                    // Bibles have names, though, and books of a work have numbers.
-                    inWork: work.title == work.author || work.partOf(t.id) != null
+                    // Bibles have names, though, books of a work have numbers, and a
+                    // volume with several works has another title. Some texts have another
+                    // author in one of the two places where they stand.
+                    inWork:
+                        work.title == work.author ||
+                            work.partOf(t.id) != null ||
+                            work.holdsMore(t.id) ||
+                            alsoWorks.containsKey(t.id)
                         ? null
                         : work.shownTitle,
-                    onRead: onRead == null ? null : () => onRead!(t.id),
+                    note: work.holdsMore(t.id) ? tr('Holds other works, too') : null,
+                    onRead: onRead != null
+                        ? () => onRead!(t.id)
+                        : work.placeIn(t.id) != null
+                        ? () => unawaited(_readVolume(context, shelf, t.id))
+                        : null,
                     onGet: onGet == null ? null : () => onGet!(t.id),
                   ),
             ],
           ],
       ],
     );
+  }
+
+  /// Opens a volume with several works where this one begins, or where the reader left it.
+  Future<void> _readVolume(BuildContext context, Shelf shelf, String id) async {
+    String? ref;
+    try {
+      ref = work.readingPlaceIn(await shelf.open(id), last: shelf.places[id]);
+    } on Object {
+      // The reader says what is wrong with it.
+    }
+    if (context.mounted) await openReader(context, id, ref: ref);
   }
 
   /// The books among [texts], all from one source, that are not here yet. Not the volumes of a

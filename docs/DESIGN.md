@@ -606,10 +606,11 @@ is right if all its marks are:
   50 % if they know all of its words, 90 % if a tenth of them is missing (`Marker.sureAgainstRules`,
   from 5,000 words of the text). Fitted on 40 pairs of what was learnt and what was tested: 0.25
   points below the best limit for each on average, where a fixed one of 90 % is 0.97 below.
-- Where `marks-rabbinic-hebrew` is installed beside the rules, it reads in `he` and `arc` the words whose
+- Where `marks-rabbinic-hebrew` is installed beside the rules, it reads in `he` the words whose
   least certain letter has 0.8 or more (`MarkModel.overRules`, `helperOf`), and the rules the others. It is
   not asked for the Bible, which the rules contain. Naming one in `--model=` uses that alone. The
-  limit was chosen on other texts than these. After `wlc`, `mishnah` and Shabbat of the Jerusalem Talmud:
+  limit was chosen on other texts than these. With the first version of the model, after `wlc`, `mishnah` and
+  Shabbat of the Jerusalem Talmud:
 
 | Tested on | Rules | Model alone | Both |
 |---|---|---|---|
@@ -631,19 +632,63 @@ is right if all its marks are:
 | `wlc`, 57 tractates of `mishnah` | the other six tractates (14,085 words) | 87.3 % | 86.0 % |
 
   The last row hardly happens in practice: a Mishnah is recognized as a quotation of `mishnah`, which has all tractates.
+- Without the rules it does so as well (`MarkModel.overrules`). Words right on samples, after `wlc` and
+  `mishnah` or, for the Mishnah, `wlc` and `rashi`; in brackets with Sefer HaChinukh as well:
+
+| Tested on | Before | With it |
+|---|---|---|
+| Jerusalem Talmud, Berakhot | 76.4 (77.5) % | 82.1 (81.6) % |
+| Rashi on Leviticus | 81.5 (84.8) % | 82.0 (84.6) % |
+| Mishnah | 80.6 (81.7) % | 80.9 (81.9) % |
+
 - For `he`, Sefer HaChinukh (`moreMarksFor`, CC0, 4 MB) is offered to learn from beside the Mishnah. It was
   the best of six pointed editions of Sefaria on every sixth passage of Rashi on Genesis. On half of Leviticus
   (10,787 words) it gains 81.6 → 84.7 % with the rules, and 83.4 → 85.4 % with rules and model. The
   Jerusalem Talmud gains nothing (79.4 and 79.3 %). Nobody says who pointed it, so nothing is measured against it.
 - The app and `folio aids` say what each of these gains beside what is installed (`marksGain`). For
   `he` on half of Rashi on Leviticus (10,785 words), after `wlc` and `mishnah`; for `arc` on parts of
-  Berakhot and Peah of the Jerusalem Talmud (11,897 words), after Shabbat as well. Words right:
+  Berakhot and Peah of the Jerusalem Talmud (16,168 words), after Shabbat as well. Words right:
 
 | | Texts | and rules | and model | and both |
 |---|---|---|---|---|
-| `he` | 76.7 % | 81.7 % | 82.0 % | 83.4 % |
-| `he`, with Sefer HaChinukh | 82.8 % | 84.7 % | 85.2 % | 85.4 % |
-| `arc` | 74.5 % | 75.9 % | 81.1 % | 80.8 % |
+| `he` | 76.7 % | 81.7 % | 83.7 % | 83.8 % |
+| `he`, with Sefer HaChinukh | 82.8 % | 84.7 % | 85.8 % | 85.7 % |
+| `arc` | 74.8 % | 76.3 % | 82.0 % | 81.1 % |
+
+  These are for the second version of the model, which has also learnt from legends of Project Ben-Yehuda.
+  The first had 82.4, 85.0 and 81.8 %, and 83.4, 85.4 and 80.8 % with the rules. The rules gain nothing for Aramaic
+  beside it, so it reads that without them (`markModelsFor`). On a quarter of Rashi on Genesis
+  they still gain 83.5 → 84.6 %, and lose 85.0 → 84.7 % with Sefer HaChinukh, so Hebrew keeps them.
+
+  *Sefer HaAggadah* (`ben-yehuda-pointed`, public domain, its editors are known) is about as good to learn from. On
+  an eighth of Rashi on Leviticus and of Berakhot (6,874 words), words right:
+
+| | Texts | and rules | and model | and both |
+|---|---|---|---|---|
+| `wlc` and `mishnah` | 66.9 % | 73.7 % | 81.1 % | 81.3 % |
+| with Sefer HaChinukh | 71.0 % | 74.9 % | 81.8 % | 82.0 % |
+| with Sefer HaAggadah | 71.5 % | 74.6 % | 82.0 % | 81.5 % |
+| with both | 73.1 % | 75.2 % | 82.4 % | 81.8 % |
+| with Rashi on the Prophets and Writings | 72.0 % | 74.9 % | 81.7 % | 81.7 % |
+| with that, Ramban, Sforno, Kli Yakar, Or HaChaim and Bahya | 75.4 % | 76.6 % | 82.6 % | 82.4 % |
+| with Onkelos and Jonathan | 67.9 % | 73.9 % | 81.1 % | 81.4 % |
+
+  The model has learnt from Sefer HaAggadah itself, so its gain there is small. The six commentaries
+  (`bible-commentaries`) help Rashi most: 76.5 → 87.8 % from the texts, 83.5 → 88.3 % with the model. Some of that is because
+  they quote him on the same verses; for Berakhot, texts alone gain 62.2 → 69.3 %. With so much to learn from, the rules add
+  nothing. The Targums add little for the Talmud, whose Aramaic is another.
+- The Babylonian Talmud has no free pointed edition, but Ein Yaakov (`sefaria-pointed`) has its narrative parts. On an
+  eighth of those from Berakhot and a twelfth of those from Sanhedrin (6,142 words), after `wlc` and `mishnah`, 70.9 % come out
+  right from the texts, 80.5 % with the rules, 79.9 % with the model and 81.6 % with both. Nobody says who pointed it.
+- The six commentaries also help with other works. On samples of the Kuzari, Kav HaYashar and Ein Yaakov on Berakhot (6,288
+  words, `sefaria-pointed`):
+
+  | Learnt from | texts | rules | model | both |
+  | --- | --- | --- | --- | --- |
+  | `wlc`, `mishnah` | 67.0 % | 81.1 % | 77.9 % | 81.9 % |
+  | and the six commentaries | 83.9 % | 84.8 % | 84.3 % | 84.3 % |
+
+  With them, the rules alone are as good as the model here.
 
   The figures for the Bible, Arabic and Greek are those of the table above: five books of `wlc`, four of
   `vandyck`, and the Anabasis.

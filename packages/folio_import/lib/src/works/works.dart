@@ -1,7 +1,10 @@
 // Made by tool/generate_works.py. Do not change by hand.
 
+import 'arabic_vocalized.g.dart' deferred as arabic_vocalized;
 import 'aristotle.g.dart' deferred as aristotle;
 import 'ben_yehuda.g.dart' deferred as ben_yehuda;
+import 'ben_yehuda_pointed.g.dart' deferred as ben_yehuda_pointed;
+import 'bible_commentaries.g.dart' deferred as bible_commentaries;
 import 'bonaventure.g.dart' deferred as bonaventure;
 import 'byzantine_nt.g.dart' deferred as byzantine_nt;
 import 'coptic.g.dart' deferred as coptic;
@@ -14,6 +17,9 @@ import 'first1k.g.dart' deferred as first1k;
 import 'glaux.g.dart' deferred as glaux;
 import 'greek_nt_editions.g.dart' deferred as greek_nt_editions;
 import 'hadith.g.dart' deferred as hadith;
+import 'historical_arabic_judaica.g.dart' deferred as historical_arabic_judaica;
+import 'hq_arabic.g.dart' deferred as hq_arabic;
+import 'hq_hebrew.g.dart' deferred as hq_hebrew;
 import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
@@ -24,6 +30,7 @@ import 'migne_carolingian.g.dart' deferred as migne_carolingian;
 import 'migne_fathers.g.dart' deferred as migne_fathers;
 import 'migne_latin.g.dart' deferred as migne_latin;
 import 'minor_tractates.g.dart' deferred as minor_tractates;
+import 'openmgh.g.dart' deferred as openmgh;
 import 'papyri.g.dart' deferred as papyri;
 import 'patrologia_graeca.g.dart' deferred as patrologia_graeca;
 import 'patrologia_graeca_migne.g.dart' deferred as patrologia_graeca_migne;
@@ -35,11 +42,14 @@ import 'perseus_latin.g.dart' deferred as perseus_latin;
 import 'philosophy_translations.g.dart' deferred as philosophy_translations;
 import 'plato.g.dart' deferred as plato;
 import 'public_domain.g.dart' deferred as public_domain;
+import 'salamanca.g.dart' deferred as salamanca;
 import 'scta.g.dart' deferred as scta;
 import 'sefaria.g.dart' deferred as sefaria;
 import 'sefaria_classics.g.dart' deferred as sefaria_classics;
+import 'sefaria_pointed.g.dart' deferred as sefaria_pointed;
 import 'sefaria_vocalized.g.dart' deferred as sefaria_vocalized;
 import 'syriac.g.dart' deferred as syriac;
+import 'targums.g.dart' deferred as targums;
 import 'tosefta.g.dart' deferred as tosefta;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
@@ -47,6 +57,15 @@ import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
   switch (collection) {
+    case 'arabic-vocalized':
+      await arabic_vocalized.loadLibrary();
+      return arabic_vocalized.rows;
+    case 'hq-arabic':
+      await hq_arabic.loadLibrary();
+      return hq_arabic.rows;
+    case 'hq-hebrew':
+      await hq_hebrew.loadLibrary();
+      return hq_hebrew.rows;
     case 'aristotle':
       await aristotle.loadLibrary();
       return aristotle.rows;
@@ -101,6 +120,15 @@ Future<String> rowsOf(String collection) async {
     case 'medieval-ocr':
       await medieval_ocr.loadLibrary();
       return medieval_ocr.rows;
+    case 'historical-arabic-judaica':
+      await historical_arabic_judaica.loadLibrary();
+      return historical_arabic_judaica.rows;
+    case 'openmgh':
+      await openmgh.loadLibrary();
+      return openmgh.rows;
+    case 'salamanca':
+      await salamanca.loadLibrary();
+      return salamanca.rows;
     case 'vetera-novis':
       await vetera_novis.loadLibrary();
       return vetera_novis.rows;
@@ -116,6 +144,9 @@ Future<String> rowsOf(String collection) async {
     case 'ben-yehuda':
       await ben_yehuda.loadLibrary();
       return ben_yehuda.rows;
+    case 'ben-yehuda-pointed':
+      await ben_yehuda_pointed.loadLibrary();
+      return ben_yehuda_pointed.rows;
     case 'greek-nt-editions':
       await greek_nt_editions.loadLibrary();
       return greek_nt_editions.rows;
@@ -134,6 +165,15 @@ Future<String> rowsOf(String collection) async {
     case 'minor-tractates':
       await minor_tractates.loadLibrary();
       return minor_tractates.rows;
+    case 'targums':
+      await targums.loadLibrary();
+      return targums.rows;
+    case 'bible-commentaries':
+      await bible_commentaries.loadLibrary();
+      return bible_commentaries.rows;
+    case 'sefaria-pointed':
+      await sefaria_pointed.loadLibrary();
+      return sefaria_pointed.rows;
     case 'hadith':
       await hadith.loadLibrary();
       return hadith.rows;

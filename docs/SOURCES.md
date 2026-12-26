@@ -85,6 +85,10 @@ are listed in `tool/works_without_text.txt` and left out.
 | `byzantine-nt` | `byztxt/byzantine-majority-text` at `ec71074459e13b7ef9c3831fcc804d5e364f2dfc`, `editions/rp2018-2023/tei/unaccented/` | 27 books | Public domain / CC0 1.0 | Robinson–Pierpont Byzantine Textform (RP2018 with 2023 adjustments), unaccented, unaspirated Greek TEI; mirrored under `authors/new-testament/works/<book>/byztxt-rp2018-2023/grc-unaccented-tei.xml`; snapshot `tool/byztxt_works.json` |
 | `greek-nt-editions` | `byztxt` repositories `greektext-westcott-hort`, `-elzevir`, `-stephens`, `-scrivener`, `-antoniades` at the pins in `tool/greek_editions_works.json` | 135 books (27 × 5) | Public domain | Five unaccented New Testament editions (Westcott–Hort 1881, Elzevir 1633, Stephanus 1550, Scrivener 1894, Antoniades 1904/1912); textonly Beta Code converted to Unicode yet unaccented; mirrored under `authors/new-testament/works/<book>/byztxt-<edition>/grc-unaccented-text.txt`; snapshot `tool/greek_editions_works.json` |
 | `ben-yehuda` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8`, per-entry rights audited via `HeOCR/htext@dfd22d6` | 715 works | Public domain | Unpointed (`txt_stripped`) Hebrew works public domain in Israel and the US: every author/translator died by 1955 and every source edition is 1856–1930. Mirrored under `authors/<author>/works/<pby-id>/project-ben-yehuda/he-plain.txt`; snapshot `tool/ben_yehuda_works.json`. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
+| `targums` | Sefaria-Export | 4 works | Public domain; Onkelos CC BY-SA 4.0 | Pointed Aramaic, 353,000 words. [Files and versions](../tool/sefaria_bible_works.json), see below |
+| `bible-commentaries` | Sefaria-Export | 33 works | 27 public domain, five CC0, Rashi CC BY 4.0 | Hebrew commentaries with a passage for each verse, 11 million words, six of them with vowel points. Same list, see below |
+| `sefaria-pointed` | Sefaria-Export | 10 works | Public domain, CC BY 4.0 and CC BY-SA 4.0 | Further pointed works. Same list, see below |
+| `ben-yehuda-pointed` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8` | 392 works | Public domain | Hebrew with vowel points, 1.13 million pointed words. [Works, editions, reasons and digests](../tool/ben_yehuda_pointed_works.json), see below. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
 | `sefaria-classics` | Sefaria-Export public-domain editions | 10 works | Public domain | Unpointed Hebrew: Shulchan Arukh (Lemberg 1886–1898), Guide for the Perplexed (tr. Samuel ibn Tibbon), Eight Chapters, Akeidat Yitzchak (1849), The Wars of the Lord (1866), HaEmunot veHaDeot (1864), Ohr Hashem (1859); mirrored under `authors/<author>/works/<work>/<source>/he-json.json` |
 | `sefaria-vocalized` | [Sefaria editions on Hugging Face](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/2e6d641fd030eb4ae9c2b1310571420bce3fb36f) | 21 works | Fifteen CC0 and six public-domain editions | Hebrew with niqqud. [Source files, editions, credits and digests](../tool/sefaria_vocalized_works.json) |
@@ -246,19 +250,33 @@ Augustine among those of Paulinus are left out as well (`!without`), so that Pau
 book of Sidonius had lost its heading. The chapters of Gregory's *Historia Francorum* are Migne's: 1.43 is 1.48 in
 modern editions, and 4.52 is 4.51.
 
+Then 67 works of 38 writers up to the 8th century: 12 commentaries of Ambrosiaster on Paul, 4 works each of Vigilius of Thapsus,
+Julian of Toledo and Ildefonsus, 3 of Columbanus, two each of Pacian, Arnobius the Younger, Salonius, Faustus, Eugippius, Aldhelm and Boniface, and one each of
+Optatus, Philastrius, Gaudentius, Chromatius, Phoebadius, Possidius, Tyconius, Juvencus, Sedulius, Paulinus of Nola (his poems), Dracontius, Claudianus Mamertus,
+Valerian, Ruricius, Pomerius, Ennodius, Facundus, Liberatus, Primasius, Justus of Urgell, Taio, Braulio, Jonas of Bobbio, Defensor,
+Adamnan and Paul the Deacon. `~Chiffl.` are the pages of Chifflet's edition, `~Du Pin` of Du Pin's, `~Ben.` of the Benedictines',
+and `~ed. ant.` of an earlier edition that we have not identified. Left out: Ambrosiaster on Philemon, where Wikisource has the commentary on
+Philippians once more; Gildas and Fredegar, whose chapters have no numbers that count through; Aldhelm's riddles, which are not from Migne; the later
+version of Julian's *Historia rebellionis Pauli* and what follows it. Chapters whose numbers Wikisource
+has lost (Adamnan 1.10, 1.21, 1.22, 3.16, 3.30 and 3.32, Aldhelm *De laudibus virginitatis* 28, 39 and 58) belong to the one before.
+
 Roman numbers are corrected if the next goes on as if they were right (`XXI`, `XII`, `XXIII`). Lists of chapters
 before each book are left out.
 
 **Where the pages come from.** Wikisource soon refuses many requests. To look for works and try them, take the whole site as one file:
 `dumps.wikimedia.org/lawikisource/latest/lawikisource-latest-pages-articles.xml.bz2` (207 MB). It has the numbers of the versions
-too. In December 2026 it had 3,890 pages after Corpus Corporum, of which some 3,100 under 800 names are not here yet.
+too. In December 2026 it had 3,890 pages after Corpus Corporum, of which some 3,000 under 760 names are not here yet.
 
 ### Carolingian writers (Latin Wikisource)
 
 The same source, terms and importer: 35 works of Rabanus Maurus, 23 of Alcuin, 19 of Agobard, 18 of Hincmar of
 Reims, 11 of Haymo, 10 of Paschasius Radbertus, 8 of Florus of Lyon, 7 each of John Scotus Eriugena and Gerbert (Pope Silvester
 II), 6 each of Remigius of Auxerre and Odo of Cluny, 5 each of Ratramnus, Prudentius of Troyes and Lupus of
-Ferrières, 3 of Remigius of Lyon, in `tool/migne_carolingian.json`. Eriugena's
+Ferrières, 3 of Remigius of Lyon, in `tool/migne_carolingian.json`. Since 26 December 2026 also 79 works of 33 other writers up to
+the early 11th century: 8 each of Walafrid Strabo and Ratherius of Verona, 6 of Atto of Vercelli, 5 of Flodoard, 4 of Amalarius, 3 each of
+Smaragdus, Angelomus, Sedulius Scotus, Regino, Einhard, Theodulf, Liutprand and Hucbald, 2 each of Christian of Stavelot (whom Migne calls Druthmar), Notker,
+Hrotsvitha and Abbo of Fleury, and one each of Freculf, Benedict of Aniane, Thietmar, Widukind, Nithard, Amulo, Heterius,
+Dungal, Abbo of Saint-Germain, Aimoin, Grimlaicus, Rimbert, Heiric, Ruotger, John the Deacon and John of Salerno. Eriugena's
 translation of Dionysius has four parts: 1 *De caelesti hierarchia*, 2 *De ecclesiastica hierarchia*, 3 *De divinis
 nominibus*, 4 *De mystica theologia*, and after its last chapter the letters. *De divisione naturae* is cited by book, number and
 paragraph (`LIBER,#,¶`), Remigius *In Genesim* and Odo's *Moralia in Job* by chapter and verse of the Bible, and like all of them by the columns of Migne (`122.441`). The pages of Froben's Alcuin
@@ -270,11 +288,19 @@ Left out, since an automatic correction has turned part of their Latin into Ital
 disciplina*, *De videndo Deum*, *De vitiis et virtutibus*, *Paenitentium liber* and the *Vita* of Mary Magdalene
 ascribed to him; Agobard's *De correctione antiphonarii*; and others. Such words are
 found by comparison: rare on all the pages after Migne, with a Latin form that is common there. Also left out: Odo's *Opuscula de musica* (tables and several treatises mixed)
-and the abridged life of Gerald which Mabillon added after Odo's. Smaragdus has only two prefaces there. The commentaries that Migne prints under the name of Haymo of
+and the abridged life of Gerald which Mabillon added after Odo's. The same correction has spoiled all three treatises of Jonas of Orléans (*resurrezione*,
+*LIBERO TERZIO*) and Theodulf's poems, where a verse ends with *questo riferimento???*. Smaragdus' *Summarium* is the same text as his
+*Collectiones*. The commentaries that Migne prints under the name of Haymo of
 Halberstadt are now mostly given to Haimo of Auxerre.
 
 Haymo's *Homiliae* are on seven pages that have most of them several times. Four are enough: `!again WORDS` ends each where it
 goes back to what another has. Part 1 is *De tempore* (`1.20`), 2 *De sanctis*, 3 on letters of Paul. The homilies 125 to 134 are on none of them.
+
+**What the later writers need.** `!skip WORDS>WORDS` leaves out a list of chapters or the preface of an editor, from a line that
+begins with the first words to the next one with the others (Liutprand, Widukind, John the Deacon; Pertz on Einhard). `!heads A|B` makes headings of
+the lines in capitals that begin like this: the years in the annals of Flodoard and in Regino's chronicle from 818 on, the readings in Smaragdus.
+Regino's chronicle is so cited by its place in this row, not by the year itself. `!speakers`
+joins the name of a speaker to the words, in Hrotsvitha's plays, whose arguments and scenes are counted from 1 to 91 through all six.
 
 **Lost headings.** The pages of Wikisource after Corpus Corporum have lost most headings with the number `V` alone, and
 some with `L`: *De Trinitate* had no chapter 5 in any of its 15 books. `+CAPUT V:WORDS` in a division puts one back
@@ -347,6 +373,48 @@ snapshot without network access, run the command without flags. The files are st
 under `build/hf-crispfolio-sources`. This step does not publish them. Changes to source
 bytes or rights require a new review. Regenerate the app index with
 `python3 -I tool/generate_works.py . sefaria-vocalized` after updating the snapshot.
+
+### Targums, commentaries on the Bible and further pointed works from Sefaria
+
+On 26 December 2026, we read the start of all 7,278 Hebrew files of the export, with their licences and points.
+`python3 tool/sefaria_bible_works.py` chooses from them and writes `tool/sefaria_bible_works.json`; then run
+`python3 tool/generate_works.py . targums bible-commentaries sefaria-pointed`.
+
+- **`targums`**: Onkelos after the Yemenite Taj, Jonathan on the Prophets, the fragments of the Yerushalmi, and the
+  Targums on the Writings. They have the references of the Bible, and stand beside it. The Targum on the Torah that is
+  ascribed to Jonathan is left out, see Torat Emet below.
+- **`bible-commentaries`**: each commentary is one text, `GEN.1.1`, put together from its books; `rashi` has the Torah
+  already. All but 15 of 122,101 places exist in the Hebrew Bible; the others are errors of the files. Introductions are chapter 0.
+  Footnotes stand at their words: *Torah Temimah* consists mostly of them. Malbim lacks Leviticus, where he comments on the
+  Sifra. For Radak, only Genesis (in `sefaria-vocalized`) and Psalms are free.
+- **`sefaria-pointed`**: Ein Yaakov, Ben Sira, the Kuzari, Bechinat Olam, Orchot Tzadikim, Kav HaYashar,
+  Sefer HaHiggayon, tales of Nachman of Breslov, laments and a prayer book.
+
+Taken are files that Sefaria gives as public domain, CC0, CC BY or CC BY-SA; a work has the licence of its most bound
+part. Files from Torat Emet are left out: Sefaria gives most of them as CC BY-NC, and some as public domain, without a
+reason for the difference. Nobody says who pointed the files called “Sefaria Vocalized Edition”.
+
+### Pointed Hebrew from Project Ben-Yehuda
+
+The **ben-yehuda-pointed** collection has 392 works with the points of their printed editions, as the volunteers
+typed them: *Sefer HaAggadah* by Bialik and Ravnitzky in six parts (368,000 pointed words), legends by Levner, the
+fables of Berechiah ha-Nakdan after Mantua 1557, poetry by Wessely and Abraham Dov Ber Lebensohn, and Hebrew
+translations of Byron, Schiller, Heine and the Grimms.
+
+All authors and translators died by 1955, and the project says that the works are in the public domain in Israel.
+For the United States, each work has one of these reasons in its entry:
+
+- All authors and translators died by 1925 (684,000 words). Israel protects works for 70 years after death, so these were
+  free there on 1 January 1996, and the United States restored no copyright in them.
+- The edition is of 1930 or earlier (60,000 words), or of 1557 (19,000 words).
+- *Sefer HaAggadah* first came out in Odessa in 1908–1911.
+
+Left out are works whose edition the dump does not name, and editions by scholars and publishers of our time, such as
+those of the poems of Ibn Gabirol and Judah Halevi: their points can be an editor's own work.
+
+The import takes each file from the pinned commit of the dump and checks its SHA-256 digest. Notes at the end of a
+file go to the word that has their number; all 25,429 have found theirs. To choose the works anew, run
+`python3 tool/pointed_ben_yehuda.py`, then `python3 tool/generate_works.py . ben-yehuda-pointed`.
 
 ### Hadith (unvocalized Arabic)
 
@@ -474,3 +542,7 @@ Names in Latin, German, English and French come from the pipelines that analyse 
   store-safe. Perseids' `lsj-js` code is MIT, but its vendored LSJ JSON comes from an Archive.org
   upload whose own rights statement is not enough to treat the text as cleared; use Perseus's
   `lexica` terms for any full LSJ distribution.
+
+### Scholarly medieval e-texts (MED-17–23)
+
+See [MEDIEVAL_ETEXTS.md](MEDIEVAL_ETEXTS.md) for per-edition admission, high-quality TEI download inventory, publication verification and remaining discovery-only sources. The new catalogues use the reviewed openMGH and School of Salamanca edition headers, not raw OCR.

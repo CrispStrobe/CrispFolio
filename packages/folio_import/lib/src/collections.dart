@@ -13,6 +13,7 @@ import 'fragments.dart';
 import 'greek_edition.dart';
 import 'gutenberg.dart';
 import 'hadith.dart';
+import 'hq_etext.dart';
 import 'inscriptions.dart';
 import 'loader.dart';
 import 'migne.dart';
@@ -154,7 +155,9 @@ class Collection {
     () => _info(
       work,
       source: work.sourceUrl ?? source,
-      notes: id == 'medieval-ocr' ? [...notes, ?work.description] : notes,
+      notes: const {'medieval-ocr', 'arabic-vocalized', 'historical-arabic-judaica'}.contains(id)
+          ? [...notes, ?work.description]
+          : notes,
     ),
     (info, fetch) async {
       final result = await _build(info, work, fetch);
@@ -344,6 +347,30 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
       info,
     );
 
+// Edition payloads are hash-verified at publication. The source dataset
+// preserves the original TEI and each readable volume separately.
+const _medievalCommit = 'e5fb8b807f6e71cbb75c7d49a0fa269c519cb131';
+
+Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
+  var document = 0;
+  return importTei(
+    await fetch(
+      Uri.https(
+        'huggingface.co',
+        '/datasets/cstr/crispfolio-sources/resolve/$_medievalCommit/${work.place}',
+      ),
+    ),
+    info,
+    paragraphs: true,
+    // Charter corpora may omit numbering on sibling TEI texts. Use unique
+    // document-order references without altering the mirrored source.
+    prepare: (text) {
+      document++;
+      if (text.getAttribute('n') == null) text.setAttribute('n', '$document');
+    },
+  );
+}
+
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.
 const _catalogCommit = 'f6bef505cf1e977965a31dbbe545a1c726bb13e1';
@@ -360,20 +387,51 @@ Future<ImportResult> _greekEdition(PackInfo info, Work work, Loader fetch) async
 Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async =>
     importSefaria(await fetch(_catalog(work.place)), info);
 
-// Pin these editions separately from the older catalogue.
-const _sefariaVocalizedCommit = '2e6d641fd030eb4ae9c2b1310571420bce3fb36f';
+// Pointed Sefaria editions and historical witnesses share a verified snapshot.
+const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
 
-Future<ImportResult> _sefariaVocalized(PackInfo info, Work work, Loader fetch) async {
-  final [path, digest, _] = work.place.split('|');
-  final uri = Uri.parse(
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-    '$_sefariaVocalizedCommit/$path',
+Future<String> _verifiedHistoricalText(Work work, Loader fetch) async {
+  final [path, digest, ...] = work.place.split('|');
+  final uri = Uri.https(
+    'huggingface.co',
+    '/datasets/cstr/crispfolio-sources/resolve/$_historicalCorpusCommit/$path',
   );
   final bytes = await fetch.bytes(uri);
   if (sha256.convert(bytes).toString() != digest) {
-    throw FormatException('Sefaria edition differs from the verified copy of ${work.title}');
+    throw FormatException('Edition differs from the verified copy of ${work.title}');
   }
-  return importSefaria(utf8.decode(bytes), info);
+  return utf8.decode(bytes);
+}
+
+Future<ImportResult> _sefariaVocalized(PackInfo info, Work work, Loader fetch) async =>
+    importSefaria(await _verifiedHistoricalText(work, fetch), info);
+
+/// The place can begin with `=`, as of works in one file among those with several.
+Future<ImportResult> _sefariaFile(PackInfo info, Work work, Loader fetch) async => importSefaria(
+  await fetch(
+    Uri.parse(
+      'https://storage.googleapis.com/sefaria-export/json/${work.place.replaceFirst('=', '')}',
+    ),
+  ),
+  info,
+);
+
+/// A file for each book of the Bible, `GEN=path`, or one for several, `=path`.
+Future<ImportResult> _sefariaBible(PackInfo info, Work work, Loader fetch) async {
+  final files = {
+    for (final file in work.place.split('|'))
+      file.substring(0, file.indexOf('=')): file.substring(file.indexOf('=') + 1),
+  };
+  final sources = await fetch.all([
+    for (final MapEntry(key: code, value: path) in files.entries)
+      // Many have the same name.
+      Uri.parse(
+        'https://storage.googleapis.com/sefaria-export/json/$path',
+      ).replace(fragment: '${work.id}-${code.toLowerCase()}.json'),
+  ]);
+  return importVerseCommentary({
+    for (final (i, code) in files.keys.indexed) code: sources[i],
+  }, info);
 }
 
 Future<ImportResult> _byztxt(PackInfo info, Work work, Loader fetch) async =>
@@ -381,6 +439,26 @@ Future<ImportResult> _byztxt(PackInfo info, Work work, Loader fetch) async =>
 
 Future<ImportResult> _benYehuda(PackInfo info, Work work, Loader fetch) async =>
     importBenYehuda(await fetch(_catalog(work.place)), info);
+
+/// Straight from the public-domain dump of the project, checked against its digest.
+Future<ImportResult> _benYehudaPointed(PackInfo info, Work work, Loader fetch) async {
+  final [path, digest] = work.place.split('|');
+  final bytes = await fetch.bytes(
+    Uri.parse(
+      'https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/'
+      '5e4277fead7b565f32cc4b352abd3565023a77d8/$path',
+    ),
+  );
+  if (sha256.convert(bytes).toString() != digest) {
+    throw FormatException('The text differs from the verified copy of ${work.title}');
+  }
+  return importBenYehuda(utf8.decode(bytes), info);
+}
+
+const _hqRevision = 'd6232609a56ded6c0cbaddf73841af6da04ab24b';
+
+Future<ImportResult> _hqEdition(PackInfo info, Work work, Loader fetch) =>
+    importHqEtext(info, work.place, fetch, _hqRevision);
 
 Future<ImportResult> _hadith(PackInfo info, Work work, Loader fetch) async =>
     importHadith(await fetch(_catalog(work.place)), info);
@@ -701,14 +779,14 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/475a29605335031c0e2f3e4efa04a57bd116bceb/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/28782981fdaacea1d42ba2afddc70af72d47b53d/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-fathers',
     title: 'Latin church fathers, after Migne',
     about:
-        'Works of 32 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
+        'Works of 69 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
         'Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on '
         'doctrine and in sermons and letters, John Cassian on the monks, Prosper and '
         'Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of '
@@ -728,17 +806,19 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/475a29605335031c0e2f3e4efa04a57bd116bceb/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/28782981fdaacea1d42ba2afddc70af72d47b53d/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-carolingian',
     title: 'Carolingian writers, after Migne',
     about:
-        'Works of fifteen scholars of the 9th and 10th centuries in Latin: John Scotus Eriugena with '
-        'his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, '
-        'Florus and Hincmar, Alcuin, Rabanus Maurus, Paschasius Radbertus, Ratramnus, Agobard, Lupus '
-        'of Ferrières, Remigius of Auxerre and of Lyon, Haymo, Odo of Cluny, Gerbert',
+        'Works of 48 writers from the 8th to the early 11th century in Latin: John Scotus '
+        'Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his '
+        'opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, '
+        'Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and '
+        'Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, '
+        'Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -753,7 +833,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/475a29605335031c0e2f3e4efa04a57bd116bceb/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b900f067eed83a75f88a39de7e8e45bc810b6615/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -1003,10 +1083,7 @@ final List<Collection> collections = [
     credit: 'Sefaria, https://www.sefaria.org',
     source: 'https://github.com/Sefaria/Sefaria-Export',
     closedToBrowsers: true,
-    build: (info, work, fetch) async => importSefaria(
-      await fetch(Uri.parse('https://storage.googleapis.com/sefaria-export/json/${work.place}')),
-      info,
-    ),
+    build: _sefariaFile,
   ),
   Collection(
     id: 'bonaventure',
@@ -1083,6 +1160,45 @@ final List<Collection> collections = [
       ),
       info,
     ),
+  ),
+  Collection(
+    id: 'historical-arabic-judaica',
+    title: 'Historical Arabic and Judaica OCR',
+    about: '35 OCR witnesses of Arabic prints and historical Judaica catalogues',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Internet Archive and contributing libraries',
+    source:
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/tree/'
+        'd11db1a9ffda71abe68f26daa5afb88e03022364',
+    notes: const ['Uncorrected OCR. Text and scripts may be incomplete.'],
+    build: (info, work, fetch) async => importOcr(await _verifiedHistoricalText(work, fetch), info),
+  ),
+  Collection(
+    id: 'openmgh',
+    title: 'openMGH: medieval edition texts',
+    about: 'Medieval theological, political and historical texts in scholarly TEI editions',
+    licence: 'CC-BY-4.0',
+    credit: 'Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB)',
+    source: 'https://www.mgh.de/en/digital-mgh/openmgh',
+    notes: const [
+      'Publisher-supplied TEI edition texts; not raw OCR. Collections are indexed by printed volume.',
+      'The original TEI retains the editorial structure, page markers and annotations.',
+    ],
+    build: _medievalEtext,
+  ),
+  Collection(
+    id: 'salamanca',
+    title: 'School of Salamanca',
+    about: 'Approved or revised early modern scholastic editions in Latin and other languages',
+    licence: 'CC-BY-4.0',
+    credit: 'The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz',
+    source: 'https://www.salamanca.school/works.html',
+    notes: const [
+      'Only explicitly CC BY 4.0 editions with approved or revised transcription status.',
+      'Multivolume works are divided into individual printed volumes for reading. '
+          'Original TEI remains in the source dataset.',
+    ],
+    build: _medievalEtext,
   ),
   Collection(
     id: 'vetera-novis',
@@ -1172,6 +1288,24 @@ final List<Collection> collections = [
     build: _benYehuda,
   ),
   Collection(
+    id: 'ben-yehuda-pointed',
+    title: 'Project Ben-Yehuda: pointed Hebrew',
+    about:
+        'Hebrew works with vowel points: Sefer HaAggadah by Bialik and Ravnitzky, legends, fables, '
+        'poetry and plays, from Berechiah ha-Nakdan to the Haskalah and after',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Project Ben-Yehuda volunteers, https://benyehuda.org',
+    source: 'https://github.com/projectbenyehuda/public_domain_dump',
+    notes: const [
+      'Points and text are those of the printed edition, as typed by the volunteers.',
+      'All authors and translators died by 1955; public domain in Israel. In the United States: '
+          'authors and translators died by 1925, or the edition is of 1930 or earlier. '
+          'Sefer HaAggadah first came out in Odessa in 1908–1911.',
+      'Notes stand at the word that they belong to. Those of Sefer HaAggadah have no points.',
+    ],
+    build: _benYehudaPointed,
+  ),
+  Collection(
     id: 'greek-nt-editions',
     title: 'Unaccented Greek New Testament editions',
     about:
@@ -1225,8 +1359,8 @@ final List<Collection> collections = [
     id: 'sefaria-vocalized',
     title: 'Pointed Hebrew from Sefaria',
     about:
-        'Pointed Hebrew works including Judah ibn Tibbon’s translation of Duties of the Heart, '
-        'eight Bible commentaries, two midrashim, liturgical poetry and the Wisdom of Solomon',
+        '37 pointed Hebrew editions including Judah ibn Tibbon’s Duties of the Heart, '
+        'Bible commentaries, midrashim, liturgical poetry and the Wisdom of Solomon',
     licence: 'CC0-1.0',
     credit: 'Sefaria and the individual contributors named in each record.',
     source: 'https://www.sefaria.org',
@@ -1235,6 +1369,43 @@ final List<Collection> collections = [
       'Sefaria identifies each edition as CC0 or public domain. See the individual credits.',
     ],
     build: _sefariaVocalized,
+  ),
+  Collection(
+    id: 'targums',
+    title: 'Aramaic Targums',
+    about:
+        'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the '
+        'Prophets, fragments of the Yerushalmi, and those on the Writings',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _sefariaBible,
+  ),
+  Collection(
+    id: 'bible-commentaries',
+    title: 'Hebrew commentaries on the Bible',
+    about:
+        'From Rashi, Ibn Ezra and Ramban to Malbim, verse by verse; those of Rashi, Ramban, Sforno, '
+        'Kli Yakar and Or HaChaim with vowel points',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    notes: const ['Sefaria does not say who added the vowel points.'],
+    closedToBrowsers: true,
+    build: _sefariaBible,
+  ),
+  Collection(
+    id: 'sefaria-pointed',
+    title: 'More pointed Hebrew from Sefaria',
+    about:
+        'Ben Sira, Ein Yaakov, the Kuzari in the translation of Judah ibn Tibbon, Orchot Tzadikim, '
+        'Kav HaYashar, tales of Nachman of Breslov, prayers and laments, with vowel points',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _sefariaFile,
   ),
   Collection(
     id: 'midrash',
@@ -1265,6 +1436,41 @@ final List<Collection> collections = [
       'Public domain; includes Avadim, Derekh Eretz, Gerim, Kallah, Kutim, Mezuzah, Sefer Torah, Semachot, Soferim, Tefillin and Tzitzit.',
     ],
     build: _sefariaWork,
+  ),
+  Collection(
+    id: 'arabic-vocalized',
+    title: 'Vocalized Arabic texts',
+    about:
+        'Seven hadith collections and two parts of an audiobook transcription with supplied vowel marks',
+    licence: 'CC-BY-4.0',
+    credit: 'Hadith API and ClArTTS contributors',
+    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+    notes: const [
+      'Marks come from the supplied sources. The underlying editions of the hadith vocalizations are undocumented.',
+    ],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'hq-arabic',
+    title: 'Edited Arabic e-texts',
+    about:
+        'Philosophy, history, poetry and prose from Hindawi, with Galen’s Arabic commentary on Hippocrates',
+    licence: 'CC-BY-4.0',
+    credit:
+        'Hindawi Foundation, Andreas Hallberg and the University of Manchester. See each edition.',
+    source: 'https://doi.org/10.5878/7rbh-gy93',
+    notes: const ['Vowel marks vary by edition. Some books include modern introductions.'],
+    build: _hqEdition,
+  ),
+  Collection(
+    id: 'hq-hebrew',
+    title: 'Medieval Hebrew and Aramaic e-texts',
+    about: 'Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria and the individual contributors named in each edition.',
+    source: 'https://www.sefaria.org',
+    notes: const ['Zohar Chadash and Tikkunei Zohar are primarily Aramaic, with Hebrew passages.'],
+    build: _hqEdition,
   ),
   Collection(
     id: 'hadith',

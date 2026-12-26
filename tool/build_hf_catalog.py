@@ -116,6 +116,14 @@ class Catalog:
         return os.path.getsize(path), sha256_file(path)
 
     def write(self) -> None:
+        # Other publishers append independently. Check before opening any output
+        # for writing so a partial staging directory cannot erase their entries.
+        previous = os.path.join(self.out, "manifest.jsonl")
+        if os.path.isfile(previous):
+            with open(previous, encoding="utf-8") as existing:
+                missing = {json.loads(line)["id"] for line in existing if line.strip()} - self.variants.keys()
+            if missing:
+                raise ValueError(f"Rebuild would drop {len(missing)} published variants including {min(missing)}")
         os.makedirs(os.path.join(self.out, "catalog"), exist_ok=True)
         for name, rows in (
             ("authors", self.authors),
@@ -174,6 +182,56 @@ def add_sefaria(c: Catalog, sef: dict) -> None:
             "notes": w.get("notes", ""),
             "source_url": w["source_url"],
         })
+
+def add_arabic_vocalized(c: Catalog) -> int:
+    """Retain previously staged AR-VOC releases when rebuilding the catalog."""
+    from pathlib import Path
+    from mirror_arabic_vocalized import ID, PERMISSIVE, TABLES, merge
+    from mirror_arabic_vocalized import sha as digest
+    tables = {name: getattr(c, name) for name in TABLES}
+    audit_root = Path(c.out) / "audit"
+    records = {}
+    for audit in sorted(audit_root.glob("arabic-vocalized*.json")):
+        raw = audit.read_bytes()
+        if audit.name != "arabic-vocalized.json" and audit.name != f"arabic-vocalized-{digest(raw)[:16]}.json":
+            raise ValueError(f"AR-VOC audit checksum mismatch: {audit}")
+        for record in json.loads(raw)["records"]:
+            v = record["variants"]
+            if v["licence"] not in PERMISSIVE or v["quality"] != "source-vocalized":
+                raise ValueError(f"AR-VOC uncleared variant: {v['id']}")
+            expected = f"authors/{v['author']}/works/{v['work']}/{v['source']}/{v['variant']}.csv"
+            if v["path"] != expected or not all(ID.fullmatch(v[k]) for k in ("author", "work", "source", "variant")):
+                raise ValueError(f"AR-VOC invalid path: {v['path']}")
+            if c.file_info(v["path"]) != (v["bytes"], v["sha256"]):
+                raise ValueError(f"AR-VOC payload checksum mismatch: {v['path']}")
+            if v["id"] in records and records[v["id"]] != record:
+                raise ValueError(f"AR-VOC audit collision: {v['id']}")
+            records[v["id"]] = record
+    merge(tables, {}, records.values())
+    return len(records)
+
+
+def add_hq_editions(c: Catalog) -> None:
+    import mirror_hq_etext as ar
+    import mirror_hq_hebrew as he
+
+    arabic = json.loads(ar.REGISTRY.read_bytes())
+    hebrew = json.loads(he.REGISTRY.read_bytes())
+    tables = {name: getattr(c, name) for name in ar.TABLES}
+    manifest = {}
+    for rows, merge in [(arabic['books'] + arabic['tei'], ar.merge_catalog),
+                        (hebrew['works'], he.merge)]:
+        for record in rows:
+            if c.file_info(record['path']) != (record['bytes'], record['sha256']):
+                raise ValueError('HQ edition checksum mismatch: ' + record['path'])
+        merge(tables, manifest, rows)
+    for registry, prefix in [(ar.REGISTRY, 'hq_arabic_etext_'), (he.REGISTRY, 'hq_hebrew_etext_')]:
+        data = registry.read_bytes()
+        dest = os.path.join(c.out, 'audit', prefix + ar.sha(data) + '.json')
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with open(dest, 'wb') as stream:
+            stream.write(data)
+
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -403,6 +461,12 @@ def main() -> int:
     add_sefaria(c, sef)
     add_sefaria(c, pointed)
 
+    from mirror_historical_islamic import HISTORICAL, add_historical
+    from mirror_vocalized import ARABIC, add_arabic
+
+    add_arabic(c, json.loads(ARABIC.read_bytes()))
+    add_historical(c, json.loads(HISTORICAL.read_bytes()))
+
     # 8. Open-Hadith-Data: nine canonical hadith collections in unvocalized Arabic.
     had = json.load(open(os.path.join(ROOT, "tool", "hadith_works.json"), encoding="utf-8"))
     for w in had["works"]:
@@ -582,6 +646,8 @@ def main() -> int:
         c.add_source(a, b, d, {k: v for k, v in r["sources"].items() if k not in ("id", "author", "work", "source")})
         c.add_variant(a, b, d, r["variants"]["variant"], {k: v for k, v in r["variants"].items() if k not in ("id", "author", "work", "source", "variant")})
 
+    ar_voc_count = add_arabic_vocalized(c)
+    add_hq_editions(c)
     c.write()
 
     # Snapshot copies for auditability.
@@ -596,6 +662,8 @@ def main() -> int:
         (os.path.join(ROOT, "tool", "greek_editions_works.json"), "greek_editions_works.json"),
         (os.path.join(ROOT, "tool", "sefaria_hebrew_works.json"), "sefaria_hebrew_works.json"),
         (os.path.join(ROOT, "tool", "sefaria_vocalized_works.json"), "sefaria_vocalized_works.json"),
+        (str(ARABIC), ARABIC.name),
+        (str(HISTORICAL), HISTORICAL.name),
         (os.path.join(ROOT, "tool", "hadith_works.json"), "hadith_works.json"),
         (os.path.join(ROOT, "tool", "plato_works.json"), "plato_works.json"),
         (os.path.join(ROOT, "tool", "philosophy_works.json"), "philosophy_works.json"),
@@ -704,7 +772,17 @@ tables under `catalog/` are the same data split by level.
   editions include Pirkei DeRabbi Eliezer, Solomon ibn Gabirol’s Azharot and
   Keter Malkhut, Sefer Hamitzvot of Rasag, the Hebrew Wisdom of Solomon
   (Warsaw, 1885) and the Pesach Haggadah. Pointing varies by edition.
-  See `audit/sefaria_vocalized_works.json` for rights, sources and checksums.
+  The 37 editions also include expanded Bible commentaries by Kli Yakar,
+  Or HaChaim, Ramban and Sforno. See `audit/sefaria_vocalized_works.json` for
+  rights, sources and checksums.
+
+- **Arabic vocalized sources:** 68 variants comprising the public-domain Van Dyck
+  Bible (66 books), the verbatim Tanzil Quran text, and Nahw speech transcriptions
+  (CC BY 4.0). See `audit/arabic_vocalized_works.json` for the edition-specific terms.
+- **Historical Arabic and Judaica:** 35 raw OCR files and seven PDF facsimiles.
+  The scans preserve the original scripts. The OCR is uncorrected and may omit
+  script or text. Publication and source rights are documented for each witness
+  in `audit/historical_islamic_works.json`.
 
 - **Open-Hadith-Data (unvocalized Arabic):** {len(had['works'])} canonical hadith
   collections (Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' at-Tirmidhi,
@@ -734,9 +812,16 @@ tables under `catalog/` are the same data split by level.
   The Project Gutenberg files retain the PG License verbatim; Schleiermacher's volumes are raw OCR,
   not proofread and without Stephanus alignment. Snapshot: `audit/philosophy_works.json`.
 
+- **Edited Arabic, Hebrew and Aramaic texts** include 122 Hindawi books and
+  Galen in TEI and reading text (CC BY 4.0), plus 14 public-domain Sefaria
+  editions. The two Zohar editions use the Aramaic language code.
+
 - **Medieval historical witnesses:** {len(med["texts"])} public-domain raw OCR volumes;
   not proofread or critical editions. Corresponding audit records also identify
   nine Fragmentarium records and Wrocław I F 724 under `digitizations/`.
+
+- **Vocalized classical Arabic:** {ar_voc_count} source-vocalized CSV variants
+  from reviewed AR-VOC releases (where staged); see `audit/arabic-vocalized*.json`.
 
 Total: **{len(c.variants)} files**, **{total_bytes / 1e6:.1f} MB**.
 

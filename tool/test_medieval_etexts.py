@@ -1,0 +1,76 @@
+import copy
+import unittest
+from mirror_medieval_etexts import edition, variants, verify, append_catalog, TABLES
+
+def sample(license='https://creativecommons.org/licenses/by/4.0', status='h_revised'):
+    return f'''<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="W0001">
+    <teiHeader><fileDesc><titleStmt><title type="short">De iure</title><author>Auctor</author></titleStmt>
+    <editionStmt><edition>Complete digitized edition, 2025.</edition></editionStmt>
+    <publicationStmt><availability><licence target="{license}"/></availability></publicationStmt>
+    <sourceDesc><biblStruct><monogr><imprint><date when="1600"/></imprint></monogr></biblStruct></sourceDesc>
+    </fileDesc><profileDesc><langUsage><language ident="la" n="main"/></langUsage></profileDesc>
+    <revisionDesc status="{status}"/></teiHeader>
+    <text xml:lang="la"><group><text n="1"><body><p>Prima pars.</p></body></text>
+    <text n="2"><body><p>Secunda pars.<note>Nota.</note></p></body></text></group></text>
+    </TEI>'''.encode()
+
+class MirrorTest(unittest.TestCase):
+    def setUp(self):
+        self.raw=sample()
+        self.meta,root,parts=edition('salamanca','W0001',self.raw)
+        self.meta['author_id']='auctor'
+        self.meta['variants']=[v for v,_ in variants(self.meta,root,parts,self.raw)]
+
+    def test_split_and_original(self):
+        files=verify(self.meta,self.raw)
+        self.assertEqual(len(files),3)
+        self.assertEqual(files[0][1],self.raw)
+        self.assertIn(b'Prima pars.',files[1][1])
+        self.assertNotIn(b'Secunda pars.',files[1][1])
+        self.assertIn(b'<note>Nota.</note>',files[2][1])
+        self.assertEqual(files[2][0]['volume'],'2')
+
+    def test_reject_licences_quality_and_identity(self):
+        for raw in (sample('https://creativecommons.org/licenses/by-nc/4.0'),
+                    sample(''), sample(status='draft'), self.raw.replace(b'W0001',b'W0002'),
+                    b'<!DOCTYPE TEI>'+self.raw):
+            with self.assertRaises(ValueError):
+                edition('salamanca','W0001',raw)
+
+    def test_mgh_corpus(self):
+        raw = b'''<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">
+          <teiHeader><fileDesc><publicationStmt><idno type="BSB">bsb00000001</idno>
+          <idno type="MGH">DD test</idno><availability><licence target="http://creativecommons.org/licenses/by/4.0/"/></availability>
+          </publicationStmt><sourceDesc><bibl><titleStmt><title>Charters</title></titleStmt></bibl></sourceDesc></fileDesc></teiHeader>
+          <TEI><text><body><p>Prima.</p></body></text></TEI>
+          <TEI><text><body><p>Secunda.</p></body></text></TEI></teiCorpus>'''
+        meta,root,parts=edition('openmgh','bsb00000001',raw)
+        meta.update(author='Various authors',author_id='various-authors',language='mul')
+        files=variants(meta,root,parts,raw)
+        self.assertEqual(len(files),1)
+        self.assertEqual(files[0][1],raw)
+        with self.assertRaises(ValueError):
+            edition('openmgh','bsb00000001',raw.replace(
+                b'<TEI><text>', b'<TEI><teiHeader><licence target="https://creativecommons.org/licenses/by-nc/4.0"/></teiHeader><text>',1))
+        with self.assertRaises(ValueError):
+            edition('openmgh','bsb00000002',raw)
+
+    def test_pin(self):
+        with self.assertRaises(ValueError):
+            verify(self.meta,self.raw.replace(b'Prima pars.',b'Altera pars.'))
+        altered=copy.deepcopy(self.meta); altered['variants'][0]['path']='other.xml'
+        with self.assertRaises(ValueError):
+            verify(altered,self.raw)
+
+    def test_catalogue_idempotence_and_conflict(self):
+        tables={t:{} for t in TABLES}; manifest={}
+        append_catalog(tables,manifest,self.meta)
+        append_catalog(tables,manifest,self.meta)
+        self.assertEqual(len(manifest),3)
+        self.assertEqual(len(tables['works']),1)
+        altered=copy.deepcopy(self.meta); altered['variants'][0]['sha256']='bad'
+        with self.assertRaises(ValueError):
+            append_catalog(tables,manifest,altered)
+
+if __name__=='__main__':
+    unittest.main()

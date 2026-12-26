@@ -81,12 +81,12 @@ const markModels = [
     licence: 'CC-BY-4.0',
     credit:
         'Rabbinic Hebrew points by CrispStrobe, CC BY 4.0, trained on the Leningrad Codex, the '
-        'Mishnah after the Kaufmann manuscript, Rashi and the Jerusalem Talmud edited by Heinrich W. '
-        'Guggenheimer (CC BY)',
+        'Mishnah after the Kaufmann manuscript, Rashi, the Jerusalem Talmud edited by Heinrich W. '
+        'Guggenheimer (CC BY) and legends from Project Ben-Yehuda',
     address:
         'https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF/resolve/'
-        '90a94c30265d2670880199f05a31ba7ac412e69e/rabbinic-hebrew-points-q8_0.gguf',
-    sha256: 'db43926454551da9a6a372b9d5ce012041816432b484da08c537a2bd92285837',
+        '961937add961b9058ac112dac48b1d6d73b493e6/rabbinic-hebrew-points-q8_0.gguf',
+    sha256: 'f389ed031604ac78a0900f291f56527e40813ebc13d7e7b622992faf65a7ef6f',
     surer: true,
     overRules: 0.8,
   ),
@@ -156,11 +156,18 @@ Future<List<List<Reading>>> readMarks(
   List<String> texts, {
   MarkModel? helper,
 }) async {
+  // Both at once, but in a browser each would take all of its workers.
+  const inBrowser = bool.fromEnvironment('dart.library.js_interop');
+  final first = library.mark(model, texts);
+  if (inBrowser && helper != null) await first;
+  final [own, ...others] = await Future.wait([
+    first,
+    if (helper != null) library.mark(helper, texts),
+  ]);
   final read = [
-    for (final words in await library.mark(model, texts)) [for (final r in words) model.judged(r)],
+    for (final words in own) [for (final r in words) model.judged(r)],
   ];
-  if (helper == null) return read;
-  takeSure(read, await library.mark(helper, texts), helper.overRules!);
+  if (helper != null) takeSure(read, others.single, helper.overRules!);
   return read;
 }
 
@@ -191,27 +198,25 @@ MarkModel? helperOf(Library library, MarkModel? model, String language) =>
         language,
       ).where((m) => m.overRules != null && library.installedModels.contains(m.id)).firstOrNull;
 
-/// The models for [language], the likeliest first. For older Hebrew, rules are
-/// right more often than the model, see docs/DESIGN.md. That for modern Hebrew is not
-/// used for the Bible, where it makes more mistakes than the texts alone. The
-/// texts in `he` that folio offers are rabbinic, so that for older Hebrew comes
-/// first for them, and for the Aramaic of the Talmuds.
+/// The models for [language], the likeliest first, see docs/DESIGN.md. For Hebrew
+/// the rules come first, and the model for rabbinic Hebrew helps them ([helperOf]).
+/// For the Aramaic of the Talmuds it is better without them. That for modern Hebrew
+/// is not used for the Bible, where it makes more mistakes than the texts alone. The
+/// texts in `he` that folio offers are rabbinic, so it comes last for them.
 Iterable<MarkModel> markModelsFor(String language) {
   final wanted = switch (language.split('-').first) {
     'ara' => 'ar',
     'heb' => 'he',
     final other => other,
   };
-  final rabbinic = wanted == 'he' || wanted == 'arc';
+  final rules = markModels.where((m) => m.language == 'hbo' && m.rules);
+  final rabbinic = markModels.where((m) => m.overRules != null);
   return [
-    if (rabbinic) ...[
-      for (final m in markModels)
-        if (m.language == 'hbo' && m.rules) m,
-      for (final m in markModels)
-        if (m.overRules != null) m,
+    if (wanted == 'he') ...[...rules, ...rabbinic],
+    if (wanted == 'arc') ...[...rabbinic, ...rules],
+    if (wanted == 'he' || wanted == 'arc')
       for (final m in markModels)
         if (m.language == 'hbo' && !m.rules) m,
-    ],
     for (final m in markModels)
       if (m.language == wanted && m.overRules == null) m,
   ];
@@ -223,7 +228,13 @@ MarkModel? markModelFor(Library library, String language) => library is! Marking
     : markModelsFor(language).where((m) => library.installedModels.contains(m.id)).firstOrNull;
 
 /// What a model reads in each passage of a text, word by word.
-typedef ModelReadings = ({String readBy, bool surer, bool rules, List<List<Reading>> passages});
+typedef ModelReadings = ({
+  String readBy,
+  bool surer,
+  bool rules,
+  bool overrules,
+  List<List<Reading>> passages,
+});
 
 /// Asks [model] about every passage of [pack], in parts so that [onProgress]
 /// can tell how far it is. Stops between two parts if the work is cancelled.
@@ -236,11 +247,13 @@ Future<ModelReadings> readByModel(
 }) async {
   final passages = <List<Reading>>[];
   final part = <String>[];
+  // Rules take longer to open than to read this much, a model does not.
+  final most = model.rules && helper == null ? 60000 : 10000;
   var letters = 0;
   for (var p = 0; p < pack.passageCount; p++) {
     part.add(pack.text(pack.start(p), pack.end(p)));
     letters += part.last.length;
-    if (letters < 10000 && p + 1 < pack.passageCount) continue;
+    if (letters < most && p + 1 < pack.passageCount) continue;
     passages.addAll(await readMarks(library, model, part, helper: helper));
     currentCancellationToken()?.throwIfCancelled();
     onProgress?.call(passages.length / pack.passageCount);
@@ -251,6 +264,7 @@ Future<ModelReadings> readByModel(
     readBy: _readBy(model, helper),
     surer: model.surer,
     rules: model.rules,
+    overrules: model.overrules,
     passages: passages,
   );
 }
@@ -427,14 +441,14 @@ const _measured = {
   'he': {
     '': 77,
     _rulesId: 82,
-    _rabbinicId: 82,
-    '$_rulesId $_rabbinicId': 83,
+    _rabbinicId: 84,
+    '$_rulesId $_rabbinicId': 84,
     _proseId: 83,
     '$_rulesId $_proseId': 85,
-    '$_rabbinicId $_proseId': 85,
-    '$_rulesId $_rabbinicId $_proseId': 85,
+    '$_rabbinicId $_proseId': 86,
+    '$_rulesId $_rabbinicId $_proseId': 86,
   },
-  'arc': {'': 75, _rulesId: 76, _rabbinicId: 81, '$_rulesId $_rabbinicId': 81},
+  'arc': {'': 75, _rulesId: 76, _rabbinicId: 82, '$_rulesId $_rabbinicId': 82},
   'hbo': {'': 72, 'marks-older-hebrew': 76},
   'ar': {'': 84, 'marks-arabic': 91},
   'grc': {'': 88, 'marks-greek': 98},
@@ -519,6 +533,7 @@ Uint8List addMarks(Pack pack, List<Pack> sources, {ModelReadings? model}) {
     model: model?.passages,
     surer: model?.surer ?? false,
     rules: model?.rules ?? false,
+    overrules: model?.overrules ?? false,
   );
   // What a reader has chosen stays.
   if (pack.layer(marksLayer) case final before?) {

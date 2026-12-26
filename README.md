@@ -8,6 +8,19 @@ classics, and whatever you import.
 own device, the command line, or an assistant through MCP. All of them do the same work with
 the same code, in pure Dart. Texts stay on your device. Free software (MIT).
 
+The library includes [123 Arabic reading texts](docs/hq-arabic-etexts.md) and
+[14 Hebrew and Aramaic editions](docs/hq-hebrew-etexts.md). Search for إخوان الصفا
+to find all four volumes or Narboni to read his commentary on Maimonides.
+The [source snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d6232609a56ded6c0cbaddf73841af6da04ab24b)
+also preserves Galen’s original scholarly TEI.
+
+The collections include 37 pointed Hebrew editions from Sefaria and 35 historical
+Arabic and Judaica OCR witnesses. Seven PDF facsimiles appear under “Medieval
+manuscripts and early prints.” The published snapshot also contains 68 Arabic
+source variants, including scripture and speech transcriptions. Edition rights,
+provenance and formats are recorded in the [historical sources guide](docs/historical-arabic-hebrew-sources.md)
+and the [verified dataset snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d11db1a9ffda71abe68f26daa5afb88e03022364).
+
 | | |
 |---|---|
 | **Read** | Author → Work → Language/Edition hierarchy; simultaneous multi-column parallel reading (e.g. `Lutherbibel \| Vulgata \| SBLGNT` or Plato Burnet + Loeb + Jowett) with deep links (`/read/a,b,c/REF`), line-by-line or word-by-word interlinear, sentence trees, folio scans, bookmarks and notes, plus `Crisp Diacritics` OpenType shaping fonts (`Tashkeel Kitab`, `Poetry Kitab`, `Niqqud Noto`, `Polytonic Gentium`) with stylistic sets |
@@ -263,7 +276,10 @@ faster (see [below](#faster-with-native-libraries)):
 If several for Hebrew are installed, the rules come first. In rabbinic Hebrew and Aramaic, the model
 for these reads the words that it is sure of in their place: install both. For a modern text, add
 `--model=marks-hebrew`. Pointed texts to learn from help with all rabbinic Hebrew:
-`./folio get mishnah sefaria-vocalized.sefer-hachinukh`.
+`./folio get mishnah sefaria-vocalized.sefer-hachinukh`. *Sefer HaAggadah* helps, too: the six parts
+`ben-yehuda-pointed.pby-19690`, `pby-20104`, `pby-21166`, `pby-20266`, `pby-23825` and `pby-22661`. For commentaries
+on the Bible, those of the same kind help most: `bible-commentaries.rashi`, `.ramban`, `.sforno`, `.kli-yakar`,
+`.or-hachaim` and `.bahya-genesis`.
 
 The letters and the marks that are there stay as they are. A known quotation takes the marks of
 the edition, and the answer names the place. Doubtful words are listed with their
@@ -476,11 +492,12 @@ An [earlier audit](docs/HEXAMETER.md#exact-pause-positions) on 3,454 Latin
 and 713 Greek lines matched 3,285 and 699 foot patterns respectively.
 The standard ranking found the full pause on 578 of 593 earlier marked
 Latin lines and on 10 of 11 printed Greek and Latin examples.
-With [ligatures and short function words](docs/HEXAMETER.md#ligatures-and-short-function-words),
-the scanner matches 589 of 602 pooled Latin marks and 2,198 of 2,280
-foot patterns in two more books of Lucretius. Mixed mode matches 2,155
-patterns and accepts 702 of 32,466 additional Latin prose windows,
-down from 787.
+The [Latin benchmark](docs/HEXAMETER.md#reading-the-latin-benchmarks)
+separates **exact verse scans ↑** (higher is better) from **prose accepted
+as possible verse ↓** (lower is better). Across 32,827 annotated lines,
+31,254 scans match exactly, up from 31,247. On 18,037 additional prose
+windows from 1 and 2 Kings, mixed mode accepted 384 (2.13%), down from
+406 (2.25%). Prose can include quotations, so these are acceptance rates.
 
 See the [Michigan exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer),
 the [Dickinson metre handout](https://dcc.dickinson.edu/sites/default/files/The%20Dactylic%20Hexameter-%20Greek_0.pdf)

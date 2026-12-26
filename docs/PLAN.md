@@ -2,6 +2,10 @@
 
 Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
+### AR-VOC — Classical Arabic vocalized sources
+
+See [ARABIC_VOCALIZED.md](ARABIC_VOCALIZED.md) for all eight acquisition lanes, rights gates, and historical prose targets. First: pinned ClArTTS text and the seven Arabic Hadith API witnesses, published in one leased HF commit. Then register the verified immutable HF paths in the app and consumers. Continue with independently cleared historical editions and transcription, not automatically generated vowel labels. Keep publication to one runner.
+
 ### Next verification
 
 - **Hebrew readings**. Compare Kaufmann and default rules on a separate
@@ -14,9 +18,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 - **CI**. Compare the times on the shared runners with those before `tool/side_by_side.sh`,
   `tool/browser_tests.py` and `tool/ci_checked.py`. Keep the required checks on one runner.
 - **DID-05**. Check [saved pause positions](HEXAMETER.md#reading-a-saved-pause)
-  and alternate scans on a tablet with enlarged text. Check the
-  [remaining 17 prose matches with *eum*](HEXAMETER.md#ligatures-and-short-function-words)
-  against independent verse before tightening the filter. Keep both
+  and alternate scans on a tablet with enlarged text. Review the
+  [12 remaining prose matches with *eum*](HEXAMETER.md#reading-the-latin-benchmarks)
+  and compare any changes on a separate Latin verse author. Keep both
   readings of *Troia* available for review at Aeneid 1.249. Seek more
   independently marked Greek pauses beyond the seven printed examples.
 
@@ -26,22 +30,30 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, source and edition:
 
-- **Migne beside the critical editions**: "Homiliae in Exodum" and "Selecta in Exodum" of Origen, the
-  volumes of Augustine and Jerome that the Patrologia names differently in two of our sources. Each
-  title needs a look into both texts, so `work_titles.dart` has only the certain ones.
+- **Who speaks in a catena.** The 30 *catenae* on the New Testament name each Father within the text, before his words
+  (`Ὠριγένους.`), hundreds of times in one. One place for each author, as in the collections of fragments, does not fit:
+  mark the names as speakers, so that the search can be limited to one Father and the reader says whose words these are.
+- **Who else is only in collections**: the lyric and tragic poets whom Bergk and Nauck have in passing, and the
+  authors in the *Anthologia Graeca*.
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
-- **FD-28**: where the model for rabbinic Hebrew is there without the rules, let it decide more. A
-  limit of 95 instead of 90 % gained 0.1 to 1.6 points on six samples of Rashi and the Jerusalem Talmud.
-- **FD-29**: open rules and model once for a whole text, not for each 10,000 letters, and ask both
-  at the same time where that does not need more workers in a browser.
+- **FD-30**: the model for rabbinic Hebrew is now as good as `marks-older-hebrew` for the Bible, too (77.0 against
+  76.7 % of five books, after the rest of `wlc` and `mishnah`). Decide whether one of them is enough.
+- **FD-31**: let the app offer the pointed commentaries to learn from (`moreMarksFor`). They help with
+  [other works, too](DESIGN.md): 84.8 instead of 81.9 % of the words. Choose which are worth their size (Rashi and Or HaChaim
+  first), and check whether the model is still needed beside them.
+- **More Hebrew from Sefaria**: unpointed, but free are Rashi and the Tosafists on the Talmud, Mishneh Torah and Midrash Rabbah.
+  Check the licence of each file. `sefaria-vocalized` has eight single books of commentaries that are now in
+  `bible-commentaries` as a whole; its owner may want to drop them.
+- **Medieval Hebrew poets**: the dump of Project Ben-Yehuda has 10,687 more works by authors who died by 1925, among them
+  Shmuel ha-Nagid, Ibn Gabirol, Judah Halevi and the Ibn Ezras. Most are single poems after modern scholarly editions. Join
+  them to one text for each author, after checking the rights of the editions.
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
-- Item 11: further Latin authors from Wikisource after Migne: next Tertullian (from the pages of his chapters), Ambrosiaster,
-  Primasius, Eugippius, Julian of Toledo, Ildefonsus, Walafrid, Sedulius Scotus, Atto and Smaragdus. They are found in the
-  dump of Wikisource (docs/SOURCES.md).
+- Item 11: further Latin authors from Wikisource after Migne: next Tertullian, whose
+  pages on Wikisource only point to the pages of the scan; then writers of the 11th and 12th centuries that no other collection has. They are found in the dump of Wikisource (docs/SOURCES.md).
 
 ### Backlog
 
@@ -70,12 +82,10 @@ Branch `claude/inspiring-keller-2jkkp9`:
    Migne, which `tool/corrected.dart` makes, and offer them; read the Greek of the 40 volumes of the Patrologia Graeca
    that nobody offers with `tool/read_greek.py` (1.28 million lines, about 18 hours on four processors), and make
    packs of it ([how](DESIGN.md#greek-that-the-archive-could-not-read)).
-   Open: the finished packs of `migne-fathers` and `migne-carolingian` made again, so that they have the letters A to D
-   that about half of these texts have in Wikisource.
    Taken next, in this order:
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
-   now (docs/SOURCES.md): some 3,100 pages are not here yet. Each work needs a look at its division and at whether its Latin is sound
+   now (docs/SOURCES.md): some 3,000 pages are not here yet. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (OCR of the
@@ -230,6 +240,7 @@ Branch `claude/inspiring-keller-2jkkp9`:
     witness counts. No bulk import of restricted or unverified catalogues or scans; preserve
     existing separately controlled optional-collection and store-build policies.
     - **Implemented so far:** [MEDIEVAL_ACQUISITION.md](MEDIEVAL_ACQUISITION.md).
+      - **MED-17–23:** [HQ medieval e-text acquisition](MEDIEVAL_ETEXTS.md): openMGH, Salamanca, SIEPM and AHDLMA; edition-level evidence, pinned TEI and one HF publishing job.
       - **MED-01–04** core data models & adapters are implemented: fail-closed per-layer rights
         registry (`folio_core/src/rights.dart`, hardened `Licence.storeSafe`), BSB/SBB/UB Frankfurt
         IIIF v2/v3 adapters & conditional HTTP retrieval (`iiif.dart`, `medieval_providers.dart`,

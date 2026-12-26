@@ -428,7 +428,9 @@ void main() {
     final library = _RulesAndModel(), rules = markModelsFor('he').first;
     final helper = helperOf(library, rules, 'he')!;
     expect(helper.id, 'marks-rabbinic-hebrew');
-    expect(helperOf(library, rules, 'arc'), helper);
+    // It reads Aramaic without the rules.
+    expect(markModelFor(library, 'arc'), helper);
+    expect(helperOf(library, helper, 'arc'), isNull);
     // The rules contain the Bible.
     expect(helperOf(library, rules, 'hbo'), isNull);
     expect(helperOf(library, helper, 'he'), isNull);
@@ -444,6 +446,12 @@ void main() {
       ['r'],
     ]);
     expect(texts(await readMarks(library, rules, given, helper: helper)), [
+      ['m', 'r'],
+      ['m'],
+    ]);
+    // Neither waits for the other.
+    final together = _Together();
+    expect(texts(await readMarks(together, rules, given, helper: helper)), [
       ['m', 'r'],
       ['m'],
     ]);
@@ -1050,6 +1058,14 @@ void main() {
     final none = await run('corpus', {'query': 'horace odes', 'language': 'cop'});
     expect(none['works'], isEmpty);
     expect(none['only_in'], containsAll(['la', 'en']));
+
+    // A volume with other works says where this one begins in it.
+    final joseph = await run('corpus', {'query': 'philo de josepho'});
+    final volume = [
+      for (final l in joseph['languages'] as List) ...(l as Json)['texts'] as List,
+    ].cast<Json>().singleWhere((t) => t['id'] == 'ogl.philo-4');
+    expect(volume['begins_at'], 'VOL._IV..2.head1');
+    expect(showCorpus(joseph), contains('with other works; from VOL._IV..2.head1'));
 
     // Without an author, and what the user has.
     final mark = await run('corpus', {'query': 'gospel of mark'});
@@ -2572,6 +2588,19 @@ class _RulesAndModel extends MemoryLibrary implements MarkingLibrary {
           model.rules ? Reading('r', 1) : Reading('m', 0.5, weakest: i == 0 ? 0.8 : 0.79),
       ],
   ];
+}
+
+/// Answers only once it has been asked by both.
+class _Together extends _RulesAndModel {
+  var _asked = 0;
+  final _both = Completer<void>();
+
+  @override
+  Future<List<List<Reading>>> mark(MarkModel model, List<String> texts) async {
+    if (++_asked == 2) _both.complete();
+    await _both.future;
+    return super.mark(model, texts);
+  }
 }
 
 class _SlowMarks extends _LibraryWithMarks {
