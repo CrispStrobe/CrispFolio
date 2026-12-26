@@ -106,7 +106,7 @@ def screen(page, chapter):
             if not ref.startswith(prefix):
                 continue
             if not parts:
-                if role == 'hadith':
+                if role == 'hadith' or ref not in page.finished:
                     raise ValueError(f'missing Arabic block at {ref}')
                 missing.append(ref)
                 continue
