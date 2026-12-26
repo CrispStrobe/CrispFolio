@@ -25,6 +25,9 @@ class Scholastic(unittest.TestCase):
         self.assertEqual((munich["opening_scan"], munich["last_text_scan"]), (28, 158))
         self.assertEqual(munich["editorial_status"], "unknown")
         self.assertEqual(witnesses["bsb00106067"]["opening_scan"], 7)
+        self.assertIn("Bernardus Lombardi", munich["author"])
+        self.assertIn("disputed", munich["note"])
+        self.assertEqual([int(n) for n in munich["landmarks"]], [28, 48, 78, 97, 158, 160])
         scotus = witnesses["bsb00083909"]
         self.assertEqual(scotus["opening_scan"], 5)
         self.assertEqual(scotus["canvases"], 217)

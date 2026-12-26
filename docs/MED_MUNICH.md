@@ -7,7 +7,7 @@ and loads the image on release. **Darken faint ink** changes the display only.
 Check readings against the original because increasing contrast can also emphasize
 bleed-through and clip darker strokes.
 
-## Anonymous commentary · BSB Clm 13501
+## Commentary attributed to Bernardus Lombardi · BSB Clm 13501
 
 The [BSB catalogue](https://www.digitale-sammlungen.de/de/details/bsb00140532)
 places a commentary on all four books at f. 13. The facsimile is a composite volume.
@@ -16,12 +16,37 @@ Use these boundaries as working limits for transcription.
 | Scan | Observed boundary |
 |---|---|
 | [28](https://www.digitale-sammlungen.de/en/view/bsb00140532?page=28) | 13r, opening area. Very faint text in two columns. |
+| [44](https://www.digitale-sammlungen.de/en/view/bsb00140532?page=44) | 21r, end of the Book I extract. Scans 45–47 are blank. |
+| [48](https://www.digitale-sammlungen.de/en/view/bsb00140532?page=48) | 23r, Book II. The question concerns the possible eternity of the world and an infinite past. |
+| [78](https://www.digitale-sammlungen.de/en/view/bsb00140532?page=78) | 37r, transition to Book III. The question on human nature and subsistence is visible in the second column. Review the exact column boundary. |
+| [97](https://www.digitale-sammlungen.de/en/view/bsb00140532?page=97) | 46v, Book IV begins partway through column b, with a prominent marginal incipit. |
 | [158](https://www.digitale-sammlungen.de/en/view/bsb00140532?page=158) | 77r, text ends in the second column. A diagram and a separate dated line follow. Keep them separate from the main text. |
 | [159](https://www.digitale-sammlungen.de/en/view/bsb00140532?page=159) | Blank verso. |
 | [160](https://www.digitale-sammlungen.de/en/view/bsb00140532?page=160) | 78r, next item, Psalms. Exclude from the Sentences range. |
 
-The faint opening and abbreviations still require independent collation.
-Neither the identity of the commentator nor the lack of a modern edition is established.
+### Evidence for identification
+
+[Grabmann (1941), p. 180](https://www.e-periodica.ch/cntmng?pid=fzp-002%3A1941%3A19%3A%3A493#page=16)
+identifies the anonymous paper section with Bernardus Lombardi. His discussion
+of a collection of principia concerns the preceding parchment section on ff. 1–12.
+[Käppeli, Scriptores Ordinis Praedicatorum Medii Aevi I (1970), pp. 228–229](https://www.academia.edu/24987282/K%C3%A4ppeli_Scriptores_Ordinis_Praedicatorum_Medii_Aevi_I_A_F_1970_)
+lists the Munich witness and questions Bernard’s authorship of Book III.
+The reported coverage is Book I distinctions 1–3, Book II lectures 1–27,
+Book III lectures 1–17 and Book IV lectures 1–39. The four book labels
+do not establish a complete commentary. Scans 48 and 78 agree in subject
+with the repertory's opening questions. The faint beginning on scan 28
+needs independent collation before a diplomatic transcription is released.
+
+The [New Catholic Encyclopedia entry](https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/bernard-lombardi)
+reports an unpublished commentary. The University of Colorado’s
+[Provisionalia index](https://www.colorado.edu/project/provisionalia/index-scholastic-texts)
+also lists the Paris lectures of 1327–28 as unedited in multiple redactions.
+Treat this as a high-priority candidate. Keep edition status unknown until recent
+editions and separately published questions have been checked. Prioritize
+comparison with Leipzig UB 542 for Books I–III. Do not apply Bernard's name
+to the surrounding miscellany or automatically merge the disputed text.
+The scan numbers are independent anchors. Scan 76 shows 36r rather than 37r.
+HF scans 76, 78 and 95–97 were retrieved and matched against the stored digests.
 Do not infer the date of composition from the separate line on 77r.
 The 131 scan checksums are recorded in [medieval_clm13501.json](../tool/medieval_clm13501.json).
 

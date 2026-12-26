@@ -78,7 +78,7 @@
     },
     {
       "id": "bsb00140532",
-      "author": "Anonymous / various",
+      "author": "Bernardus Lombardi (attributed) / various",
       "title": "Theological miscellany: commentary on the four books of Sentences",
       "shelfmark": "BSB Clm 13501",
       "group": "Sentences commentaries",
@@ -87,7 +87,7 @@
       "provider": "mdz",
       "manifest": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00140532/manifest",
       "credit": "Bayerische Staatsbibliothek",
-      "note": "14th century. Working range ff. 13r–77r (scans 28–158). Fol. 77v is blank. The Psalms commentary begins at f. 78r. Attribution and edition status remain open.",
+      "note": "14th century. Working range ff. 13r–77r (scans 28–158). Fol. 77v is blank. The Psalms commentary begins at f. 78r. Copied anonymously. Grabmann and Käppeli attribute the commentary to Bernardus Lombardi. Book III is disputed. Provisionalia lists several unedited redactions. Current coverage needs review.",
       "editorial_status": "unknown",
       "status": "cleared",
       "checked": "2026-12-25",
@@ -101,7 +101,10 @@
       "opening_scan": 28,
       "last_text_scan": 158,
       "landmarks": {
-        "28": "Sententiae · 13r",
+        "28": "I · 13r",
+        "48": "II · 23r",
+        "78": "III · 37r",
+        "97": "IV · 46v",
         "158": "Explicit · 77r",
         "160": "Psalmi · 78r"
       }
