@@ -395,11 +395,54 @@ Future<ImportResult> _sefariaVocalized(PackInfo info, Work work, Loader fetch) a
   return importSefaria(utf8.decode(bytes), info);
 }
 
+/// The place can begin with `=`, as of works in one file among those with several.
+Future<ImportResult> _sefariaFile(PackInfo info, Work work, Loader fetch) async => importSefaria(
+  await fetch(
+    Uri.parse(
+      'https://storage.googleapis.com/sefaria-export/json/${work.place.replaceFirst('=', '')}',
+    ),
+  ),
+  info,
+);
+
+/// A file for each book of the Bible, `GEN=path`, or one for several, `=path`.
+Future<ImportResult> _sefariaBible(PackInfo info, Work work, Loader fetch) async {
+  final files = {
+    for (final file in work.place.split('|'))
+      file.substring(0, file.indexOf('=')): file.substring(file.indexOf('=') + 1),
+  };
+  final sources = await fetch.all([
+    for (final MapEntry(key: code, value: path) in files.entries)
+      // Many have the same name.
+      Uri.parse(
+        'https://storage.googleapis.com/sefaria-export/json/$path',
+      ).replace(fragment: '${work.id}-${code.toLowerCase()}.json'),
+  ]);
+  return importVerseCommentary({
+    for (final (i, code) in files.keys.indexed) code: sources[i],
+  }, info);
+}
+
 Future<ImportResult> _byztxt(PackInfo info, Work work, Loader fetch) async =>
     importByzantine(await fetch(_catalog(work.place)), info);
 
 Future<ImportResult> _benYehuda(PackInfo info, Work work, Loader fetch) async =>
     importBenYehuda(await fetch(_catalog(work.place)), info);
+
+/// Straight from the public-domain dump of the project, checked against its digest.
+Future<ImportResult> _benYehudaPointed(PackInfo info, Work work, Loader fetch) async {
+  final [path, digest] = work.place.split('|');
+  final bytes = await fetch.bytes(
+    Uri.parse(
+      'https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/'
+      '5e4277fead7b565f32cc4b352abd3565023a77d8/$path',
+    ),
+  );
+  if (sha256.convert(bytes).toString() != digest) {
+    throw FormatException('The text differs from the verified copy of ${work.title}');
+  }
+  return importBenYehuda(utf8.decode(bytes), info);
+}
 
 Future<ImportResult> _hadith(PackInfo info, Work work, Loader fetch) async =>
     importHadith(await fetch(_catalog(work.place)), info);
@@ -720,14 +763,14 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/475a29605335031c0e2f3e4efa04a57bd116bceb/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/28782981fdaacea1d42ba2afddc70af72d47b53d/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-fathers',
     title: 'Latin church fathers, after Migne',
     about:
-        'Works of 32 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
+        'Works of 69 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: '
         'Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on '
         'doctrine and in sermons and letters, John Cassian on the monks, Prosper and '
         'Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of '
@@ -747,17 +790,19 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/475a29605335031c0e2f3e4efa04a57bd116bceb/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/28782981fdaacea1d42ba2afddc70af72d47b53d/packs',
     build: _migneLatin,
   ),
   Collection(
     id: 'migne-carolingian',
     title: 'Carolingian writers, after Migne',
     about:
-        'Works of fifteen scholars of the 9th and 10th centuries in Latin: John Scotus Eriugena with '
-        'his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, '
-        'Florus and Hincmar, Alcuin, Rabanus Maurus, Paschasius Radbertus, Ratramnus, Agobard, Lupus '
-        'of Ferrières, Remigius of Auxerre and of Lyon, Haymo, Odo of Cluny, Gerbert',
+        'Works of 48 writers from the 8th to the early 11th century in Latin: John Scotus '
+        'Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his '
+        'opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, '
+        'Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and '
+        'Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, '
+        'Widukind and Thietmar, Hrotsvitha’s plays, Notker’s sequences, Odo of Cluny, Gerbert',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by '
@@ -772,7 +817,7 @@ final List<Collection> collections = [
     closedToBrowsers: true,
     alsoMade: true,
     madeAt:
-        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/475a29605335031c0e2f3e4efa04a57bd116bceb/packs',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b900f067eed83a75f88a39de7e8e45bc810b6615/packs',
     build: _migneLatin,
   ),
   Collection(
@@ -1022,10 +1067,7 @@ final List<Collection> collections = [
     credit: 'Sefaria, https://www.sefaria.org',
     source: 'https://github.com/Sefaria/Sefaria-Export',
     closedToBrowsers: true,
-    build: (info, work, fetch) async => importSefaria(
-      await fetch(Uri.parse('https://storage.googleapis.com/sefaria-export/json/${work.place}')),
-      info,
-    ),
+    build: _sefariaFile,
   ),
   Collection(
     id: 'bonaventure',
@@ -1218,6 +1260,24 @@ final List<Collection> collections = [
     build: _benYehuda,
   ),
   Collection(
+    id: 'ben-yehuda-pointed',
+    title: 'Project Ben-Yehuda: pointed Hebrew',
+    about:
+        'Hebrew works with vowel points: Sefer HaAggadah by Bialik and Ravnitzky, legends, fables, '
+        'poetry and plays, from Berechiah ha-Nakdan to the Haskalah and after',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Project Ben-Yehuda volunteers, https://benyehuda.org',
+    source: 'https://github.com/projectbenyehuda/public_domain_dump',
+    notes: const [
+      'Points and text are those of the printed edition, as typed by the volunteers.',
+      'All authors and translators died by 1955; public domain in Israel. In the United States: '
+          'authors and translators died by 1925, or the edition is of 1930 or earlier. '
+          'Sefer HaAggadah first came out in Odessa in 1908–1911.',
+      'Notes stand at the word that they belong to. Those of Sefer HaAggadah have no points.',
+    ],
+    build: _benYehudaPointed,
+  ),
+  Collection(
     id: 'greek-nt-editions',
     title: 'Unaccented Greek New Testament editions',
     about:
@@ -1281,6 +1341,43 @@ final List<Collection> collections = [
       'Sefaria identifies each edition as CC0 or public domain. See the individual credits.',
     ],
     build: _sefariaVocalized,
+  ),
+  Collection(
+    id: 'targums',
+    title: 'Aramaic Targums',
+    about:
+        'The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the '
+        'Prophets, fragments of the Yerushalmi, and those on the Writings',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _sefariaBible,
+  ),
+  Collection(
+    id: 'bible-commentaries',
+    title: 'Hebrew commentaries on the Bible',
+    about:
+        'From Rashi, Ibn Ezra and Ramban to Malbim, verse by verse; those of Rashi, Ramban, Sforno, '
+        'Kli Yakar and Or HaChaim with vowel points',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    notes: const ['Sefaria does not say who added the vowel points.'],
+    closedToBrowsers: true,
+    build: _sefariaBible,
+  ),
+  Collection(
+    id: 'sefaria-pointed',
+    title: 'More pointed Hebrew from Sefaria',
+    about:
+        'Ben Sira, Ein Yaakov, the Kuzari in the translation of Judah ibn Tibbon, Orchot Tzadikim, '
+        'Kav HaYashar, tales of Nachman of Breslov, prayers and laments, with vowel points',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Sefaria, https://www.sefaria.org',
+    source: 'https://github.com/Sefaria/Sefaria-Export',
+    closedToBrowsers: true,
+    build: _sefariaFile,
   ),
   Collection(
     id: 'midrash',
