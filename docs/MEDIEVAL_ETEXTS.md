@@ -2,7 +2,7 @@
 
 2026-12-26. Prefer edited electronic texts to raw OCR. The new
 `tool/medieval_etexts.json` is an edition-level, hash-pinned admission
-registry, **not an announcement that uploads have already completed**.
+registry, (first 275 payloads verified at HF revision `e5fb8b807f6e71cbb75c7d49a0fa269c519cb131`).
 Each edition's original TEI has a CC BY 4.0 notice in its header; the
 publisher's export and that exact edition are the evidence. No scans,
 modern restricted apparatus or third-party PDF files are copied.
@@ -11,14 +11,17 @@ modern restricted apparatus or third-party PDF files are copied.
 
 * **openMGH**: [official rights and access](https://www.mgh.de/en/digital-mgh/openmgh),
   [available volumes](https://www.mgh.de/mgh-digital/openmgh/verfuegbare-baende).
-  All 153 advertised edition downloads individually inspected. 150 passed
-  the licence and identity checks, including ten charter corpora. Three
-  corpus headers lack matching bibliographic identifiers and remain blocked.
+  All 153 advertised edition downloads individually inspected. 150 were
+  published in the first batch. Three additional charter corpora are now
+  cleared by their explicit collective CC BY 4.0 grants, official MGH
+  volume-list entries linking the exact ZIP, MGH/BSB publisher names,
+  charter counts and pinned file hashes. Their header title and IDs are
+  blank, so the catalogue is the external identity evidence.
   Each admitted edition explicitly licences its TEI annotations CC BY 4.0.
   They include all three *Libelli de lite*, the available *Quellen zur
   Geistesgeschichte* and *Staatsschriften* volumes, and selected patristic
   and historical editions (Salvian, Avitus, Cassiodorus, Aldhelm, Otto of
-  Freising and others). These are **volumes**, not 150 distinct primary works.
+  Freising and others). These are **volumes**, not 153 distinct primary works.
   Some collections contain other languages; German and known mixed-language
   volumes are labelled accordingly. Charter corpora use document-order
   reader references where source numbering is absent. Refine individual work and language
@@ -64,7 +67,7 @@ historical scans separately where no e-text exists.
 
 [AHDLMA](https://www.ahdlma.vrin.fr/) / [historical table of contents](https://www.logicmuseum.com/wiki/Archives_d%27histoire_doctrinale_et_litteraire_du_moyen_age)
 contains critical editions and previously unedited texts. Initial targets:
-Gabriel Théry's Eckhart trial documents (1926, 129–268), Vital du Four
+Gabriel Théry's Eckhart trial documents (1926, starting p. 269), Vital du Four
 quaestiones (1927), Eckhart's Wisdom commentary and Klapwell Sentences
 notes (1928), Stephen Langton and Unterlinden material (1930), Boethius of
 Dacia (1931). The archive reports holdings at Gallica/JSTOR/Cairn; access
@@ -77,7 +80,7 @@ with sufficient edition-level evidence yet for these SIEPM/AHDLMA targets.
 
 | Task | Next action |
 |---|---|
-| MED-17 | Finish and verify openMGH publication; resolve three incomplete edition identifiers; refine individual work and language metadata. |
+| MED-17 | Finish and verify openMGH publication; verify incremental three-volume publication and pin reader to its revision; refine individual work and language metadata. |
 | MED-18 | Complete Salamanca publication, validate app reading of real large volumes and resolve W0004. |
 | MED-19 | SIEPM edition crosswalk; secure HQ e-texts or rights-cleared witnesses; no raw OCR in HQ collection. |
 | MED-20 | AHDLMA per-article rights ledger, primary-text extraction where authorised, contributor/edition checks. |
@@ -87,3 +90,54 @@ with sufficient edition-level evidence yet for these SIEPM/AHDLMA targets.
 
 Status should be updated from actual HF commit verification and live
 reader tests, not estimated from download counts.
+
+## Second-pass rights audit (2026-12-26)
+
+* **SIEPM**: the [Virtual Library terms](https://siepm-digitalresources.bc.edu/books/)
+  explicitly prohibit commercial use of its contents. Historical print dates
+  are not sufficient for a permissive mirror of those digital objects. Use
+  bibliographic leads and locate independent public-domain/CC BY witnesses.
+  The SIEPM e-editions directory points to SISMEL e-codicibus, whose [own
+  policy](https://sismelfirenze.it/banche-dati/e-codicibus/e-codicibus) is
+  CC BY-NC-ND, so do not import/adapt these unpublished texts.
+* **AHDLMA**: the initial issue's Eckhart trial edition begins on p. 269,
+  not p. 129 (which begins Longpré's contribution). [Early contents](https://thomistica.net/news/2014/8/22/first-14-volumes-of-archives-dhistoire-doctrinale-et-litteraire-du-moyen-age-available-online).
+  Théry died in 1959 ([BnF authority](https://catalogue.bnf.fr/ark:/12148/cb11926363f));
+  do not label his editorial contributions worldwide public domain. The
+  1928 Cusanus source study by Edmond Vansteenberghe (1881–1943;
+  [biographical evidence](https://www.persee.fr/doc/rscir_0035-2217_1969_num_43_3_2568)),
+  and Grabmann's 1931 Boethius of Dacia edition (editor died 1949;
+  [Deutsche Biographie](https://www.deutsche-biographie.de/sfz21881.html))
+  are useful independent witness leads, not yet globally cleared e-texts.
+  Other targets: Delorme's Vital du Four questions (1927), Chenu's Klapwell
+  Sentences notes (1928), Ancelet-Hustache's Unterlinden Vitae (1930),
+  Longpré's Walter of Bruges Sentences questions (1932). Check exact
+  contributors, territorial publication rights and digital witness terms.
+  [Gallica terms](https://gallica.bnf.fr/accueil/fr/html/conditions-dutilisation-de-gallica)
+  impose separate commercial reuse conditions; do not copy Gallica OCR or
+  scans to the permissive dataset merely from publication year.
+* **BBAW Latin Text Archive**: although the [homepage](https://lta.bbaw.de/)
+  states a default CC BY 4.0 subject to exceptions, all 16 actually downloaded
+  priority TEI documents say CC BY-NC 4.0 in their own headers. This includes
+  Cusanus's *De concordantia catholica* (Kallen 1963/64), Albert's *Politica*
+  (Borgnet 1891), Abelard (PL 178), Peter Lombard (PL 191–192) and Bernard
+  (PL 182). [Machine-readable edition audit](../tool/medieval_lta_rights_audit.json)
+  records each source, explicit licence and raw-byte checksum. No LTA text
+  payloads copied to HF. Continue with independently permissive witnesses.
+* **Würzburg Arabic and Latin Corpus** [v0.4.0](https://zenodo.org/records/21065898):
+  high-priority scholarly corpus, usually manually corrected OCR, but the
+  deposit is CC BY-SA 4.0. No store-safe import without a separate grant.
+  The archive endpoint returned 403 during this review.
+* **Wroot Bonaventure** [rights](https://bonaventure.wrootpress.com/rights),
+  [dataset](https://huggingface.co/datasets/wrootpress/bonaventure-sentences):
+  all 2,113 downloaded records label the underlying Quaracchi Latin public
+  domain, but the project's normalization, corrections, segmentation,
+  addressing and English are claimed CC BY-NC. The Latin field itself
+  contains modern editorial markup and English notes. Do not copy the
+  dataset wholesale; request a plain Latin-only permissive export or verify
+  the printed-text layer independently before admission. Do not treat
+  LLM-assisted correction as proof of scholarly accuracy.
+* **Jan Hus, Proice omnia ista**: [MUNI](https://www.muni.cz/en/research/publications/2556159)
+  explicitly identifies the TEI as CC BY 4.0, but the [Zenodo deposit](https://zenodo.org/records/18331542)
+  lists copyright plus a separate licence file; the download endpoint
+  returned 403. Recheck the file and licence before mirroring.

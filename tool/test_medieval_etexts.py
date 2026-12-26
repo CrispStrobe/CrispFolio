@@ -1,5 +1,6 @@
 import copy
 import unittest
+from unittest.mock import patch
 from mirror_medieval_etexts import edition, variants, verify, append_catalog, TABLES
 
 def sample(license='https://creativecommons.org/licenses/by/4.0', status='h_revised'):
@@ -54,6 +55,26 @@ class MirrorTest(unittest.TestCase):
                 b'<TEI><text>', b'<TEI><teiHeader><licence target="https://creativecommons.org/licenses/by-nc/4.0"/></teiHeader><text>',1))
         with self.assertRaises(ValueError):
             edition('openmgh','bsb00000002',raw)
+
+    def test_mgh_catalogue_fallback_is_narrow(self):
+        raw = b'''<teiCorpus xmlns="http://www.tei-c.org/ns/1.0">
+          <teiHeader><fileDesc><publicationStmt>
+          <publisher>Monumenta Germaniae Historica (MGH)</publisher>
+          <publisher>Bavarian State Library (BSB), Muenchen</publisher>
+          <availability><licence>Distributed under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.</licence></availability>
+          </publicationStmt><sourceDesc/></fileDesc></teiHeader>
+          <TEI><text><body><p>Prima.</p></body></text></TEI></teiCorpus>'''.replace(b'Muenchen', 'München'.encode())
+        with patch.dict('mirror_medieval_etexts.MGH_CATALOGUE', {'bsb00000001': ('Charters', 'DD 1', 1)}):
+            meta, _, _ = edition('openmgh','bsb00000001',raw)
+            self.assertEqual(meta['edition'], 'DD 1')
+            for invalid in (raw.replace(b'Distributed under', b'Not distributed under'),
+                            raw.replace(b'Monumenta Germaniae Historica', b'Other'),
+                            raw.replace(b'<TEI>', b'<TEI><teiHeader><licence target="https://creativecommons.org/licenses/by-nc/4.0"/></teiHeader>'),
+                            raw.replace(b'<publicationStmt>', b'<publicationStmt><idno type="BSB">bsb00000002</idno>')):
+                with self.assertRaises(ValueError):
+                    edition('openmgh','bsb00000001',invalid)
+            with self.assertRaises(ValueError):
+                edition('openmgh','bsb00000002',raw)
 
     def test_pin(self):
         with self.assertRaises(ValueError):
