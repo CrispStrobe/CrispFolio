@@ -40,3 +40,15 @@ The first milestone is a reader who can move from Maimonides’ *Guide* to its f
 - Preserve original bytes and record paths, digests and attribution. Publish cleared variants together against the current HF parent, verify every payload and catalog record at the resulting revision, then pin the reader. Test clean imports and preservation of old records.
 - Score internal and final vowels, šadda, hamza and manual-mark preservation separately. Report Hebrew niqqud and cantillation separately. Split by genre, author, publisher and period. Retain the Arabic research branch and current font defaults until the manual-mark regression is resolved.
 - Use free tiers, local tests and consolidated CI. Avoid duplicate publishers and extra Pages runs. Integrate against current main with a non-force update or a single reviewed PR.
+
+## Arabic and Latin Corpus follow-up
+
+[PR #75](https://github.com/CrispStrobe/CrispFolio/pull/75) supplies 53 Arabic and 156 Latin TEI editions at the [verified HF revision](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/367369bf22532f512d5437ff9c759f08babc27b6). Prioritize the following work on those existing downloads. Keep their edition IDs, original wording, translator credits and Tier B restrictions intact.
+
+| Priority | ID | Deliverable and acceptance criteria |
+| --- | --- | --- |
+| P0 | ALC-01 · SCH-04 | Group Arabic and Latin witnesses in the corpus browser and installed library. Check all 44 shared upstream stems, review translator-specific IDs individually and preserve distinct Latin translations. Test Ibn al-Hayṯam, al-Kindī, al-Ḫwārizmī and negative examples. A common work does not establish passage alignment. |
+| P0 | ALC-02 · COR-01 | Make the published audit reproducible offline. Compare every reader field with the pinned audit, validate edition, language, licence, digest and path together, and test tampering and missing witnesses. Use the existing HF snapshot without republishing. |
+| P1 | ALC-03 · DIA-01 | Report supplied Arabic marks by edition and by category, with explicit denominators. Review prose, verse and paratext separately. Preserve all original marks and exclude sparsely marked passages from fully vocalized evaluation. |
+| P1 | ALC-04 · SCH-10 | Pilot chapter correspondence in Ibn Sīnā’s metaphysics and al-Fārābī’s enumeration of sciences. Cite edition IDs, printed pages and passage spans on both sides. Test gaps, reordered sections and one-to-many mappings before offering synchronized navigation. |
+| P2 | ALC-05 · SCH-03 | Build a reviewed bilingual terminology index from those anchors. Include Arabic-script, transliterated and Latin forms, source contexts and attribution. Measure precision on held-out chapters before expanding. |
