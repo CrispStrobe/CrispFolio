@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:crispfolio/pages/export_page.dart';
 import 'package:crispfolio/pages/import_page.dart';
+import 'package:crispfolio/pages/proofread_page.dart';
 import 'package:crispfolio/pages/settings_page.dart';
 import 'package:crispfolio/pages/translate_page.dart';
 import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
@@ -11,6 +13,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart' show greek, info, shelfWith, show;
@@ -58,6 +62,55 @@ void main() {
     await tester.ensureVisible(find.text(text).last);
     await tester.tap(find.text(text).last);
     await tester.pumpAndSettle();
+  }
+
+  for (final change in ['edit', 'next passage', 'none']) {
+    testWidgets('delayed OCR result after $change', (tester) async {
+      final shelf = await shelfWith([
+        importPlain('Prima.\n\nSecunda.', info('draft', 'la', 'plain')),
+      ]);
+      shelf.ocrEndpoint = 'https://example.org/ocr';
+      final pack = await shelf.open('draft');
+      final reply = Completer<http.Response>();
+      var sent = false;
+      final client = MockClient((request) {
+        sent = true;
+        return reply.future;
+      });
+      addTearDown(client.close);
+      await show(tester, shelf, const Size(1400, 1200));
+      await open(tester, ProofreadPage(pack: pack, httpClient: client));
+      files.picked = [
+        XFile.fromData(
+          base64Decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC',
+          ),
+          name: 'scan.png',
+          path: 'scan.png',
+        ),
+      ];
+      await tap(tester, 'Attach page scan');
+      await tester.tap(find.text('Run OCR'));
+      await tester.pump();
+      expect(sent, isTrue);
+      if (change == 'edit') {
+        await tester.enterText(find.widgetWithText(TextField, 'Prima.'), 'My correction');
+      } else if (change == 'next passage') {
+        await tester.tap(find.byTooltip('Next passage'));
+      }
+      await tester.pump();
+      reply.complete(http.Response('{"text":"Recognized"}', 200));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(switch (change) {
+          'edit' => 'My correction',
+          'next passage' => 'Secunda.',
+          _ => 'Recognized',
+        }),
+        findsWidgets,
+      );
+      if (change != 'none') expect(find.text('Recognized'), findsNothing);
+    });
   }
 
   testWidgets('several files become texts, and those that fail are named', (tester) async {
