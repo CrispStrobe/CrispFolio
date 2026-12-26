@@ -55,6 +55,9 @@ class _MissingTextState extends State<_MissingText> {
         final (work, text) = found.data ?? (null, null);
         final entry = text?.entry;
         final loading = shelf.downloads.containsKey(widget.id);
+        final others = work == null
+            ? null
+            : WorkTexts(work, reading: entry?.info(), without: {widget.id});
         return PageFrame(
           title: work?.shownTitle ?? tr('Text'),
           actions: const [LanguageMenu(), SizedBox(width: 8)],
@@ -87,8 +90,8 @@ class _MissingTextState extends State<_MissingText> {
                   ),
                 ),
             ],
-            if (work != null) ...[
-              if (work.variants.any((t) => t.id != widget.id))
+            if (others != null) ...[
+              if (others.work.variants.any(others.shows))
                 Padding(
                   padding: const EdgeInsets.only(top: 28),
                   child: Text(
@@ -96,7 +99,7 @@ class _MissingTextState extends State<_MissingText> {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
-              WorkTexts(work, reading: entry?.info(), without: {widget.id}),
+              others,
             ] else
               Align(
                 alignment: AlignmentDirectional.centerStart,

@@ -165,6 +165,27 @@ void main() {
     expect(refsOf(Pack.open(r.pack.build())), ['1.toc.1', '1.toc2.1', '1.1']);
   });
 
+  test('a numbered part that is too long for one passage is divided into its paragraphs', () {
+    Pack read(int words) {
+      final long = List.filled(words, 'λόγος').join(' ');
+      return Pack.open(
+        importTei(
+          '<TEI><text><body><div type="textpart" n="2"><head>ΑΝΤΙΦΑΝΗΣ</head><head>ΑΓΡΟΙΚΟΣ</head>'
+          '<p>1 $long</p><lg><l>καὶ πρῶτα μὲν</l><l>αἴρω</l></lg><p>. . .</p><p>2 λόγος</p></div>'
+          '<div type="textpart" n="3"><head>ΑΛΕΞΙΣ</head><p>α</p><p>β</p></div></body></text></TEI>',
+          named('csel').entry(at('')).info(),
+          cited: true,
+        ).pack.build(),
+      );
+    }
+
+    final long = read(5000);
+    expect(refsOf(long), ['2.head1', '2.head2', '2.p1', '2.l1', '2.l2', '2.p2', '2.p3', '3.head1']);
+    // What has no word is there, too.
+    expect(long.passageText(5), '. . .');
+    expect(refsOf(read(100)), ['2.head1', '2.head2', '3.head1']);
+  });
+
   test('a file that has its end twice is read to the first', () {
     final r = importTei(
       '<TEI><text><body><p n="1">Encolpius</p></body></text></TEI>\n</body></text></TEI>',

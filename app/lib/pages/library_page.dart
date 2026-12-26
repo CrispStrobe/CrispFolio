@@ -182,7 +182,7 @@ class _LibraryPageState extends State<LibraryPage> {
               ],
             ),
           ),
-        for (final group in Corpus.of(texts, (i) => factsOf(i.info)).authors) ...[
+        for (final group in Corpus.of(texts, (i) => factsOf(i.info), once: true).authors) ...[
           if (group.author.isNotEmpty) SectionTitle(shownAuthor(group.author)),
           for (final work in group.works) _WorkTiles(work),
         ],
