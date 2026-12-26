@@ -96,6 +96,9 @@ starting a second implementation. Baseline on main includes #70, #72 and #77.
 | BIB-02 | Claimed · Review TAGNT support and provide reproducible full-source checks. | Verify the two pinned files, reconcile variant counts and displaced sigla, test John 1.18 and Matthew 13.4, and keep alternative words out of base concordance counts. |
 | BIB-03 | Claimed · Test verified publisher ZIP installation through the web reader. | Exercise picker cancellation, wrong edition, replacement protection and store-tier gating. Reuse the catalogue digest and attribution checks. |
 | BIB-04 | Claimed · Audit missing biblical witnesses and commentary coverage. | Record rights per edition, actual book coverage, numbering and gaps. Revisit Turkish and Burmese only with new rights evidence. |
+| BIB-05 | Claimed · Biblical reference dictionaries and topical lookup, branch `feature/biblical-dictionaries`. | Import Easton, Smith, Hitchcock, Hastings, Schaff and Nave separately. Check definition counts, credit and multiline subjects. Keep unassigned verse lists out of author evidence. |
+
+[Biblical coverage audit](docs/BIBLICAL_COVERAGE.md) records the independent BIB-02 recount, BIB-04 apparatus-only passages and BIB-05 source checks.
 
 This scope is limited to biblical packs and their study tools. SCH-01/02
 and #79 own Guide links and Judaeo-Arabic, ALC and #80 own Arabic–Latin
