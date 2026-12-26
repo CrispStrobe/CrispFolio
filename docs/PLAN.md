@@ -145,22 +145,24 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 25. **Classical reading tools** from the [Didaskalia directory](https://didaskalia.app/tools/).
     Use these as design references. Keep processing local and check code, data and model
     licences independently before importing anything.
-    - **DID-01 · Tesserae / Diogenes**. Run the [parallel benchmark](../README.md#checking-parallel-search)
-      on pinned Greek and Latin editions, including the separate Augustine cases. Review
-      the exported unjudged passages and control hits before changing the ranking.
-      Record edition IDs, annotation coverage and metrics by mode.
-    - **DID-02 · Logeion / Alpheios**. Check the two-column layout on physical tablets
-      with system text enlargement. Run [usage profiles](../README.md#profiling-word-usage)
-      on large Greek and Hebrew collections, recording device, peak memory and latency.
-    - **DID-05 · Metre**. The reader offers local experimental Ancient Greek hexameter
-      alongside Latin. Saved readings take precedence. The [evaluation guide](HEXAMETER.md)
-      compares conventional and contextual breaks and scores Latin elisions.
-      Mixed mode now loses a net 58 exact patterns on 3,495 held-out Latin
-      verses, down from 123. Inspect the nine mixed regressions on the two
-      earlier sets and the three false positives on variable-length prose.
-      Keep the last Greek books for regression checks. Seek more explicit
-      pauses from an independent annotator before changing the ranking.
-      Run the reader widget tests in Flutter.
+    - **DID-01 · Tesserae / Diogenes**. The [pinned comparisons](READING_BENCHMARKS.md)
+      cover the Greek Brenton Septuagint, Synoptics, Clementina and Augustine.
+      Latin ending matches recovered Habakkuk 2.4 and Jeremiah 7.11.
+      Recall on twelve more Vulgate queries stayed at 79.2%. Review
+      paraphrases in Psalm 36.11 and Zechariah 12.10 and the competing
+      formulae in 1 Corinthians 9.9 before changing the ranking.
+    - **DID-02 · Logeion / Alpheios**. Greek and Hebrew [desktop profiles](READING_BENCHMARKS.md)
+      now include first and warm calls and peak memory. Flutter tests cover enlarged
+      text up to 200% and widths through 1366 logical pixels. Repeat the
+      timing and layout checks on physical tablets.
+    - **DID-05 · Metre**. The [boundary tests](HEXAMETER.md) cover the nine
+      previous mixed-mode regressions and three known prose matches.
+      [Greek mixed mode](HEXAMETER.md#greek-mixed-text-screening) reduced
+      acceptances on three new narrative books by 71.6% but lost 63 exact
+      schemes on 2,084 new epic lines. Review those abstentions on a
+      separate development split. Seek explicit pauses from a second
+      annotator before changing the default ranking.
+      Flutter tests cover Greek suggestions, stored readings and prose.
 
 
 26. **Medieval primary-source digitisation, incunabula and unedited theology** — see
