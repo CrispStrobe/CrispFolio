@@ -79,9 +79,8 @@ void main() {
     expect(_shownText(tester), ['ſcientia quæſtio ꝑfectio est.']);
     expect(find.text('Edition text: scientia'), findsOneWidget);
 
-    // Self-collation (Diplomatic → Edition) is available directly from ReaderBar.
-    await tester.tap(find.text('Collate'));
-    await tester.pumpAndSettle();
+    // Self-collation (Diplomatic → Edition) is available in the menu.
+    await chooseInMenu(tester, 'Collate with witness');
     expect(find.byType(CollationPage), findsOneWidget);
     expect(find.text('Diplomatic → Edition'), findsOneWidget);
     expect(find.textContaining('ꝑfectio → perfectio'), findsOneWidget);
@@ -105,8 +104,7 @@ void main() {
     await tester.tap(find.text('Witness A'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Collate'));
-    await tester.pumpAndSettle();
+    await chooseInMenu(tester, 'Collate with witness');
     expect(find.byType(CollationPage), findsOneWidget);
     expect(find.textContaining('erat → fuit'), findsOneWidget);
     expect(find.textContaining('− bonum'), findsOneWidget);

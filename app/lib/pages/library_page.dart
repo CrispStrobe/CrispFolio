@@ -5,13 +5,16 @@ import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/corpus.dart';
 import '../data/notices.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/hits.dart';
+import '../parts/language_menu.dart';
 import '../parts/offers.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'authors_page.dart';
 import 'collections_page.dart';
 import 'export_page.dart';
 import 'import_page.dart';
@@ -83,6 +86,7 @@ class _LibraryPageState extends State<LibraryPage> {
     return PageFrame(
       title: 'CrispFolio',
       actions: [
+        if (MediaQuery.sizeOf(context).width >= 600) const LanguageMenu(),
         // In French the words leave no room for the title on a narrower phone.
         BarAction(
           label: tr('Open files'),
@@ -136,7 +140,7 @@ class _LibraryPageState extends State<LibraryPage> {
             trailing: const Icon(Icons.chevron_right),
             onTap: () {
               final route = MaterialPageRoute<void>(
-                builder: (_) => CollectionsPage(initialQuery: q),
+                builder: (_) => CollectionsPage(initialQuery: q, byAuthor: true),
               );
               unawaited(Navigator.of(context).push(route));
             },
@@ -178,23 +182,9 @@ class _LibraryPageState extends State<LibraryPage> {
               ],
             ),
           ),
-        for (final group in groupByAuthorAndWork(texts, (i) => i.info)) ...[
-          if (group.author.isNotEmpty) SectionTitle(group.author),
-          for (final work in group.works) ...[
-            if (work.variants.length > 1) SectionTitle('${work.title} (${work.variants.length})'),
-            for (final language in work.languages((item) => item.info))
-              for (final source in language.sources) ...[
-                if (work.variants.length > 1)
-                  Text(
-                    [
-                      trLanguage(language.language),
-                      if (source.source.isNotEmpty) source.source,
-                    ].join(' · '),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                for (final item in source.variants) _TextTile(item),
-              ],
-          ],
+        for (final group in Corpus.of(texts, (i) => factsOf(i.info)).authors) ...[
+          if (group.author.isNotEmpty) SectionTitle(shownAuthor(group.author)),
+          for (final work in group.works) _WorkTiles(work),
         ],
         if (q.isEmpty && shelf.marks.isNotEmpty) const MarksTile(),
         if (aids.isNotEmpty) SectionTitle(tr('Dictionaries and notes')),
@@ -214,6 +204,14 @@ class _LibraryPageState extends State<LibraryPage> {
               unawaited(Navigator.of(context).push(route));
             },
           ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.sort_by_alpha),
+            title: Text(tr('All authors')),
+            onTap: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => const AuthorIndex())),
+          ),
           const CollectionsTile(),
           const MedievalSourcesTile(),
         ],
@@ -229,6 +227,44 @@ class _LibraryPageState extends State<LibraryPage> {
             SectionTitle(title),
             for (final e in some) OfferTile(e),
           ],
+      ],
+    );
+  }
+}
+
+/// The installed texts of a work. Where there are several, its title stands once
+/// above them, and leads to all that there are.
+class _WorkTiles extends StatelessWidget {
+  const _WorkTiles(this.work);
+
+  final CorpusWorkGroup<ShelfItem> work;
+
+  @override
+  Widget build(BuildContext context) {
+    final texts = work.variants;
+    final tiles = [for (final item in texts) _TextTile(item)];
+    // Bibles are works of their own to their readers, and what was made of a
+    // text belongs to it.
+    final own = {for (final item in texts) basePackId(item.info.id)};
+    if (own.length < 2 || work.title == work.author) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: tiles);
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(
+            work.book == null ? trTitle(work.title) : bookName(work.book!, language: appLanguage),
+          ),
+          subtitle: Text([for (final l in work.languages) trLanguage(l.language)].join(', ')),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => unawaited(openWork(context, texts.first.info)),
+        ),
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: tiles),
+        ),
       ],
     );
   }
@@ -360,6 +396,11 @@ class _TextMenu extends StatelessWidget {
         value: () => showAbout(context, info, words: item?.words),
         child: Text(tr('Source and licence')),
       ),
+      if (item != null)
+        PopupMenuItem(
+          value: () => unawaited(openWork(context, info)),
+          child: Text(tr('Translations and other editions')),
+        ),
       if (item != null && ShelfScope.of(context).canFindLemmas(item!))
         PopupMenuItem(value: () => _findLemmas(context), child: Text(tr('Find dictionary forms'))),
       if (item != null && ShelfScope.of(context).canCorrect(item!))

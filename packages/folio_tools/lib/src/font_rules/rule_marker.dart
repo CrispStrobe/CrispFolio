@@ -35,6 +35,11 @@ class RuleMarker {
       for (final MapEntry(:key, :value) in (header[key]! as Map<String, Object?>).entries)
         int.parse(key): value as T,
     };
+    final options = header['options'];
+    final additional = options is Map ? options['mishnah'] : null;
+    if (additional != null && (additional is! List || additional.any((x) => x is! int))) {
+      throw _wrong;
+    }
     final glyphs = table<int>('characters');
     return RuleMarker._(
       GsubTable(
@@ -42,6 +47,9 @@ class RuleMarker {
         glyphCount: header['glyphs']! as int,
         marks: (header['marks']! as List).cast(),
         lookups: (header['lookups']! as List).cast(),
+        options: {
+          if (additional is List && additional.isNotEmpty) 'mishnah': additional.cast<int>(),
+        },
       ),
       glyphs,
       {
@@ -69,7 +77,12 @@ class RuleMarker {
 
   /// The reading of each word of [text]. Its share is 0, as rules do not say how
   /// sure they are. Abbreviations and single letters stay bare.
-  List<Reading> read(String text) {
+  List<Reading> read(String text, {bool mishnah = false}) {
+    if (mishnah && !_table.hasOption('mishnah')) {
+      throw const FormatException(
+        'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.',
+      );
+    }
     final letters = _lettersOf(text);
     final run = GlyphRun(
       [
@@ -81,7 +94,7 @@ class RuleMarker {
           for (final _ in l.runes) i,
       ],
     );
-    _table.apply(run);
+    _table.apply(run, options: mishnah ? const ['mishnah'] : const []);
     final added = [for (final _ in letters) <int>{}];
     for (final (i, glyph) in run.glyphs.indexed) {
       added[run.sources[i]].addAll(_marks[glyph] ?? const []);

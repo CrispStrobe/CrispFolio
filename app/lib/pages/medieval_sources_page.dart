@@ -225,10 +225,18 @@ class MedievalReading {
     }
   }
 
-  Widget tile() => Builder(
+  /// A line that opens the pages. If it stands [alone], it also names the work.
+  Widget tile({bool alone = false}) => Builder(
     builder: (context) => ListTile(
-      title: Text(tr('Open facsimile')),
-      subtitle: Text('${info.edition} · ${info.licence.name}'),
+      contentPadding: alone ? EdgeInsets.zero : null,
+      title: Text(alone ? info.title : tr('Open facsimile')),
+      subtitle: Text(
+        [
+          if (alone) ?info.author,
+          '${info.edition} · ${info.licence.name}',
+          if (alone) tr('Open facsimile'),
+        ].join('\n'),
+      ),
       onTap: () =>
           Navigator.of(context)
               .push(MaterialPageRoute<void>(builder: (_) => _WitnessPage(entry: witness))),

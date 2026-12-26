@@ -115,7 +115,19 @@ typedef _Listed = List<(Collection, List<Work>)>;
 
 class _CollectionsPageState extends State<CollectionsPage> {
   List<MedievalReading> _scans = const [];
-  late final Future<_Listed> _all = _load();
+  late Future<_Listed> _all;
+  bool? _restricted;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final restricted = storeBuild || ShelfScope.of(context).forStore;
+    if (_restricted != restricted) {
+      _restricted = restricted;
+      _all = _load(restricted);
+    }
+  }
+
   late final _field = TextEditingController(text: widget.initialQuery ?? '');
   Timer? _pause;
   late String _query = widget.initialQuery ?? '';
@@ -125,14 +137,14 @@ class _CollectionsPageState extends State<CollectionsPage> {
   _LicenceFilter _licence = _LicenceFilter.all;
 
   /// Each index is a file of its own on the web, so they come side by side.
-  Future<_Listed> _load() async {
+  Future<_Listed> _load(bool restricted) async {
     if (widget.collection == null) _scans = await medievalReadings();
     final loaded = await Future.wait([
       for (final c in widget.collection == null ? collectionsHere : [widget.collection!])
         worksOf(c).then(
           (works) => (
             c,
-            storeBuild
+            restricted
                 ? [
                     for (final w in works)
                       if (c.entry(w).info().licence.storeSafe) w,
@@ -289,6 +301,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
               ),
               Expanded(
                 child: FutureBuilder(
+                  key: ValueKey(_restricted),
                   future: _all,
                   builder: (context, s) => switch (s) {
                     AsyncSnapshot(:final error?) => Message(
@@ -313,7 +326,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
         : [
             // The website has copies of those whose servers refuse web pages.
             for (final e in catalogue)
-              if (!storeBuild || e.info().licence.storeSafe) e,
+              if (_restricted == false || e.info().licence.storeSafe) e,
           ];
 
     // Collect language counts across the current scope for the Language dropdown.
@@ -443,6 +456,13 @@ class _CollectionsPageState extends State<CollectionsPage> {
     );
   }
 
+  /// The only text of an author or a work, in place of the levels that would lead to it.
+  static Widget _single(_Offer? offer, MedievalReading? scan) {
+    if (offer == null) return scan!.tile(alone: true);
+    final (entry, from, note, _) = offer;
+    return OfferTile(entry, key: ValueKey(entry.info().id), language: true, note: note, from: from);
+  }
+
   // Construct deeper groups only for the selected author. Never turn a
   // selection into a text query: e.g. Albert must not match his commentators.
   Widget _authors(List<_Offer> found, List<MedievalReading> scans) {
@@ -475,46 +495,50 @@ class _CollectionsPageState extends State<CollectionsPage> {
       itemBuilder: (context, index) {
         final author = names[index];
         final items = byName[author]!;
+        if (items case [final only]) return _single(only.offer, only.scan);
         final label = author.isEmpty ? tr('Other') : author;
         return _branch(label, grouped(items.length), () {
           final works = groupByAuthorAndWork(items, (item) => item.info).single.works;
           return [
             for (final work in works)
-              _branch(
-                work.title,
-                label,
-                () => [
-                  for (final language in work.languages((item) => item.info))
-                    _branch(
-                      '${trLanguage(language.language)} (${language.language})',
-                      work.title,
-                      () => [
-                        for (final source in language.sources)
-                          _branch(
-                            source.variants.first.scan?.witness.shelfmark ??
-                                (source.source.startsWith('https://archive.org/details/')
-                                    ? source.variants.first.info.edition ?? source.source
-                                    : source.variants.first.offer?.$2 ?? tr('Source')),
-                            source.source,
-                            () => [
-                              for (final variant in source.variants)
-                                if (variant.scan case final scan?)
-                                  scan.tile()
-                                else if (variant.offer case (final entry, _, final note, _))
-                                  OfferTile(
-                                    entry,
-                                    key: ValueKey(entry.info().id),
-                                    language: true,
-                                    note: note,
-                                  ),
-                            ],
-                            heading: work.title,
-                          ),
-                      ],
-                      heading: work.title,
-                    ),
-                ],
-              ),
+              if (work.variants case [final only])
+                _single(only.offer, only.scan)
+              else
+                _branch(
+                  work.title,
+                  label,
+                  () => [
+                    for (final language in work.languages((item) => item.info))
+                      _branch(
+                        '${trLanguage(language.language)} (${language.language})',
+                        work.title,
+                        () => [
+                          for (final source in language.sources)
+                            _branch(
+                              source.variants.first.scan?.witness.shelfmark ??
+                                  (source.source.startsWith('https://archive.org/details/')
+                                      ? source.variants.first.info.edition ?? source.source
+                                      : source.variants.first.offer?.$2 ?? tr('Source')),
+                              source.source,
+                              () => [
+                                for (final variant in source.variants)
+                                  if (variant.scan case final scan?)
+                                    scan.tile()
+                                  else if (variant.offer case (final entry, _, final note, _))
+                                    OfferTile(
+                                      entry,
+                                      key: ValueKey(entry.info().id),
+                                      language: true,
+                                      note: note,
+                                    ),
+                              ],
+                              heading: work.title,
+                            ),
+                        ],
+                        heading: work.title,
+                      ),
+                  ],
+                ),
           ];
         });
       },

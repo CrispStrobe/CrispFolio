@@ -232,6 +232,8 @@ the installed texts that have them:
 
 ```sh
 ./folio get wlc && ./folio marks 'בראשית ברא אלהים'       # בְּרֵאשִׁית בָּרָא אֱלֹהִים
+./folio get marks-older-hebrew-rules
+./folio marks --model=mishnah 'רבי אינו הלל'              # optional Kaufmann Mishnah readings
 ./folio get sblgnt && ./folio marks 'εν αρχη ην ο λογος'  # ἐν ἀρχῇ ἦν ὁ λόγος
 ./folio marks --text=<text> --ref=1                       # a passage of a text
 ./folio add-marks <text>                                  # the whole text, stored beside it
@@ -357,6 +359,16 @@ reading order. A match suggests a passage to check and does not establish borrow
   cannot establish that the text is verse.
 - The [companion service](server/README.md) is optional. Its deployment and real-scan
   OCR evaluation are still open. See [the plan](docs/PLAN.md) for the remaining work.
+
+## Finding editions
+
+In the library, **All authors** searches downloadable texts across collections.
+Choose an initial or type a name, then open a work to compare languages and
+editions. The search recognizes alternate names such as *Nicolaus Cusanus*
+and *Nicholas of Cusa*. A name can start at any word, so *Platon* finds
+Plato and skips *Neoplatonicus*. **Browse by author and work** lets you drill down to a specific
+source and variant. In the reader, **Translations and other editions** lists
+related texts with your preferred languages first.
 
 ## Checking parallel search
 

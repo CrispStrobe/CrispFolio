@@ -16,14 +16,16 @@ MarkModel? _markModel(Library library, String language, String id) {
   if (id == 'no') return null;
   if (id == 'yes') return markModelFor(library, language);
   final models = markModelsFor(language);
-  final model = models.where((m) => m.id == id).firstOrNull;
+  final model = id == 'mishnah' && models.any((m) => m.id == mishnahRules.id)
+      ? mishnahRules
+      : models.where((m) => m.id == id).firstOrNull;
   if (model == null) {
     throw UserError(
       'Unknown value "$id" for model: use ${['yes', 'no', for (final m in models) m.id].join(', ')}',
     );
   }
-  if (library is! MarkingLibrary || !library.installedModels.contains(id)) {
-    throw UserError('The model "$id" is not installed. Get it with: folio get $id');
+  if (library is! MarkingLibrary || !library.installedModels.contains(model.id)) {
+    throw UserError('The model "$id" is not installed. Get it with: folio get ${model.id}');
   }
   return model;
 }
