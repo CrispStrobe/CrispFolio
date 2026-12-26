@@ -621,7 +621,11 @@ class _OtherLanguagesState extends State<_OtherLanguages> {
       final here = widget.info.language.split('-').first;
       final source = work.variants.where((t) => t.id == widget.info.id).firstOrNull?.collection?.id;
       bool wanted(CorpusText t) =>
-          !t.isScan && t.id != widget.info.id && !widget.listed.contains(t.id);
+          !t.isScan &&
+          t.id != widget.info.id &&
+          !widget.listed.contains(t.id) &&
+          // Another book of the same work is no translation of this one.
+          !work.areApart(t.id, widget.info.id);
       var room = _OtherLanguages._most;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -658,7 +662,11 @@ class _OtherLanguagesState extends State<_OtherLanguages> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(t.shownVariant, maxLines: 3, overflow: TextOverflow.ellipsis),
+                              Text(
+                                work.partOf(t.id) == null ? t.shownVariant : t.info.shownTitle,
+                                maxLines: 3,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                               Text(
                                 [t.shownSource, t.licence.name, decimal(t.entry.size)].join(' · '),
                                 style: theme.textTheme.bodySmall,

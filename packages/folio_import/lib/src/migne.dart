@@ -26,8 +26,11 @@ import 'web_texts.dart' show TextPage;
 /// long ones in parts, and `/` the lines of a poem. `=` are parts with only a heading of the wiki, `==…==`.
 /// `~Vall.` are the page numbers of an earlier edition of this name within the
 /// text, which become marks. `!grc` leaves out the paragraphs of a translation into
-/// Greek, and `!from WORDS` everything from the line that begins with these words: what a later
-/// editor has added.
+/// Greek, and `!from WORDS` everything from the last line that begins with these words: what a
+/// later editor has added, or the whole text once more.
+///
+/// The pages have lost most headings with the number `V` and `L`. `+CAPUT V:WORDS` puts one back
+/// before the first place that has these words, and before the number of their paragraph.
 ///
 /// The columns of Migne become marks, by which `42.819` is found. [volume] is
 /// their volume whatever the pages say, one of which is wrong. The part of a page
@@ -45,23 +48,49 @@ ImportResult importMigne(
     ImportResult(PackBuilder(info)),
     [
       for (final l in levels)
-        if (!l.startsWith(RegExp('[~!]'))) l,
+        if (!l.startsWith(RegExp('[~!+]'))) l,
     ],
     volume,
     levels.where((l) => l.startsWith('~')).firstOrNull?.substring(1),
     withoutGreek: levels.contains('!grc'),
   );
+  final lost = [
+    for (final l in levels)
+      if (l.startsWith('+'))
+        if (l.substring(1).split(':') case [final heading, final words])
+          (
+            heading: heading,
+            // Whatever signs stand between them: a comma would end the division here.
+            before: RegExp(
+              words.split(' ').map(RegExp.escape).join(r'[^\p{L}\p{N}]+'),
+              unicode: true,
+            ),
+          ),
+  ];
   for (final page in pages) {
-    final from = end == null ? -1 : page.text.indexOf(end);
-    if (from < 0) {
-      reader.read(page);
-      continue;
-    }
-    reader.read((part: page.part, text: page.text.substring(0, from)));
-    break;
+    var text = page.text;
+    final from = end == null ? -1 : text.lastIndexOf(end);
+    if (from >= 0) text = text.substring(0, from);
+    lost.removeWhere((l) {
+      final at = text.indexOf(l.before);
+      if (at < 0) return false;
+      final near = max(0, at - 80);
+      final before = near + text.substring(near, at).indexOf(_beforeWords);
+      text = '${text.substring(0, before)}\n\n${l.heading}.\n\n${text.substring(before)}';
+      return true;
+    });
+    reader.read((part: page.part, text: text));
+    if (from >= 0) break;
   }
+  if (lost.isNotEmpty) reader.result.warn('place of a lost heading not found', lost.length);
   return reader.finish();
 }
+
+/// What belongs to the words that follow: the number of the paragraph and the columns.
+final _beforeWords = RegExp(
+  r'(?:^\W{0,3}\d{1,3}\.\s*)?(?:(?:\d{2,3}\.\d{4}[A-D]?\||\(\d{4}[A-D]?\)|«)\s*)*$(?![^])',
+  multiLine: true,
+);
 
 typedef _Mark = ({int at, String type, Map<String, String> data});
 
@@ -210,6 +239,7 @@ class _Migne {
       if (!_isNumber(next) && below == words.indexOf('#') && words.last == '¶') {
         if (signs.skip(i + 1).firstOrNull case (_, final l, 2) when l == below) _enter(below, 1);
       }
+      if (!_isNumber(next)) _keepNumber(signs, i);
       if (next == 0) given = false;
       level = next;
       heading = _isNumber(next) || _isBible(next)
@@ -239,6 +269,24 @@ class _Migne {
   }
 
   bool _isNumber(int level) => level >= 0 && (words[level] == '#' || words[level] == '%');
+
+  /// A chapter may begin within a paragraph, whose number counts on: *De Trinitate* 5.4.6 and
+  /// 5.5.6. If the next number leaves one out, it is that of the beginning of this chapter.
+  /// Not in Ambrose and Jerome, of whom we have the pages of an earlier edition: before the first
+  /// number of a chapter they have the editor's summary.
+  void _keepNumber(List<(RegExpMatch, int, int?)> signs, int i) {
+    final level = signs[i].$2, count = words.length - 1;
+    if (words[count] != '#' || _edition != null || !cited[level] || numbers[count] == 0) return;
+    final here = signs.skip(i + 1).takeWhile((s) => s.$2 >= level);
+    final next = here.where((s) => s.$2 == count).firstOrNull?.$3 ?? 0;
+    final due = numbers[count] + 1;
+    if (next == due) {
+      _shown = true;
+    } else if (next == due + 1 && !here.takeWhile((s) => s.$2 == count).any((s) => s.$3 == due)) {
+      numbers[count] = due;
+      _shown = true;
+    }
+  }
 
   /// Whether we are in the preface to a book, before its first verse.
   bool _inPreface = false;

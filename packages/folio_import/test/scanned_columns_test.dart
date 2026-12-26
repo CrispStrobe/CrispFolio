@@ -189,6 +189,24 @@ void main() {
       );
     });
 
+    test('do not begin again within a volume', () {
+      // `$01` for 501, or a digit that was not read, looks like a new beginning.
+      final read = [
+        for (var i = 0; i < 20; i++) [2 * i + 461, 2 * i + 462],
+        for (var i = 0; i < 9; i++) [2 * i + 1, 2 * i + 2],
+        for (var i = 29; i < 40; i++) [2 * i + 461, 2 * i + 462],
+      ];
+      expect(columnNumbers(read), [for (var i = 0; i < 40; i++) 2 * i + 461]);
+      expect(columnNumbers(read.sublist(0, 29)), [
+        for (var i = 0; i < 20; i++) 2 * i + 461,
+        for (var i = 0; i < 9; i++) null,
+      ]);
+      expect(columnNumbers(read.sublist(0, 29), volumes: 2), [
+        for (var i = 0; i < 20; i++) 2 * i + 461,
+        for (var i = 0; i < 9; i++) 2 * i + 1,
+      ]);
+    });
+
     test('are none where there are too few', () {
       expect(
         columnNumbers([
@@ -200,6 +218,25 @@ void main() {
       );
       expect(columnNumbers([]), isEmpty);
     });
+  });
+
+  test(r'a 5 of old type is read as $ and £', () {
+    final xml = [
+      for (var n = 501; n < 520; n += 2)
+        page([
+          line(150, 100, '${'$n'.replaceFirst('5', n % 4 == 1 ? r'$' : '£')} OPERA. OMNIA'),
+          ...column(150, 'k$n.a'),
+          ...column(1050, 'k$n.b'),
+        ]),
+    ].join();
+    final pack = Pack.open(importColumns(xml, info(), volumes: ['65']).pack.build());
+    expect(
+      [
+        for (final a in pack.annotations)
+          if (a.type == 'milestone') a.data['n'],
+      ],
+      [for (var n = 501; n <= 520; n++) '65.$n'],
+    );
   });
 
   test('a scan of two volumes counts each from its beginning', () {

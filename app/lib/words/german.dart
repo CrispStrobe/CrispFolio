@@ -337,6 +337,7 @@ const german = {
   'Prepare': 'Vorbereiten',
   'Go on': 'Fortsetzen',
   'Prepare {0}': '{0} vorbereiten',
+  'Next: {0}': 'Weiter: {0}',
   'Go on with {0}': '{0} fortsetzen',
   'Search in all your texts': 'In allen Ihren Texten suchen',
   'Nothing in {0}': 'Nichts in {0}',
