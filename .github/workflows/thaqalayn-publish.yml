@@ -1,0 +1,31 @@
+name: Publish pinned Thaqalayn Arabic prose
+on:
+  workflow_dispatch:
+  push:
+    branches: [corpus/ar-thaqalayn]
+    paths:
+      - tool/mirror_thaqalayn.py
+      - .github/workflows/thaqalayn-publish.yml
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-arabic-vocalized-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/corpus/ar-thaqalayn'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'huggingface_hub==0.36.0'
+      - name: Validate archive, publish and read back
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+        run: python tool/mirror_thaqalayn.py --publish
