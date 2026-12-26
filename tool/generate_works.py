@@ -998,10 +998,14 @@ def arabic_vocalized():
             edition = 'ClArTTS / ' + item['variant']
         elif source == 'thaqalayn':
             edition = 'Thaqalayn / volume 8' if item['variant'] == 'ar-vol-8-vocalized' else 'Thaqalayn'
+        elif source == 'tashkeela':
+            edition = 'Tashkeela 0.3 · Tier B'
+        elif source == 'arabic-wikisource':
+            edition = 'Arabic Wikisource · Tier B'
         else:
             raise ValueError(f'Unknown vocalized Arabic source: {source}')
         yield row('arabic-vocalized.' + item['id'].replace('/', '.'), 'ar', item['bytes'],
-                  item['author'], item['title'], edition, item['path'] + '|' + item['sha256'],
+                  item['author'], item['title'], edition, item['path'] + '|' + item['sha256'] + ('|' + item['revision'] if item.get('revision') else ''),
                   item['licence'], item['credit'], 'plain', '', '', source, item['notes'], item['source_url'])
 
 

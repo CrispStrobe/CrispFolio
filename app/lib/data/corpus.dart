@@ -36,7 +36,7 @@ Future<Corpus<CorpusText>> corpusFor(Shelf shelf) async {
       _scans.addAll({for (final r in readings) r.info.id: r});
       return _made[forStore] = corpusOf([
         for (final t in [...texts, for (final r in readings) CorpusText.scan(r.info)])
-          if (!forStore || t.licence.storeSafe) t,
+          if (t.licence.availableInCorpus(forStore: forStore)) t,
       ]);
     }());
   } finally {

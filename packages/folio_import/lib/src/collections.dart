@@ -463,8 +463,12 @@ Future<ImportResult> _benYehudaPointed(PackInfo info, Work work, Loader fetch) a
 
 const _hqRevision = '76acb123673ed714576ae4ca84b9eb70591af9f9';
 
-Future<ImportResult> _hqEdition(PackInfo info, Work work, Loader fetch) =>
-    importHqEtext(info, work.place, fetch, _hqRevision);
+Future<ImportResult> _hqEdition(PackInfo info, Work work, Loader fetch) {
+  final fields = work.place.split('|');
+  return fields.length == 3
+      ? importHqEtext(info, fields.take(2).join('|'), fetch, fields[2])
+      : importHqEtext(info, work.place, fetch, _hqRevision);
+}
 
 Future<ImportResult> _hadith(PackInfo info, Work work, Loader fetch) async =>
     importHadith(await fetch(_catalog(work.place)), info);
@@ -1448,13 +1452,13 @@ final List<Collection> collections = [
   Collection(
     id: 'arabic-vocalized',
     title: 'Vocalized Arabic texts',
-    about:
-        'Hadith, sermons, letters, sayings and audiobook transcription with supplied vowel marks',
+    about: 'Classical Arabic prose, law, hadith, sermons and letters with supplied vowel marks',
     licence: 'CC-BY-4.0',
-    credit: 'Hadith API, ClArTTS and Stichting Thaqalayn contributors',
+    credit: 'Hadith API, ClArTTS, Stichting Thaqalayn, Tashkeela and individual contributors',
     source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
     notes: const [
       'Marks come from the supplied sources. The Hadith API does not identify its underlying vocalized editions.',
+      'Tier B includes GPL-licensed witnesses, not available in store builds.',
     ],
     build: _hqEdition,
   ),
