@@ -27,6 +27,8 @@ Future<void> main(List<String> names) async {
     for (final work in author.works) {
       for (final text in work.variants) {
         if (text.isScan || !here.contains(text.id)) continue;
+        // It is under its own work, too, and known to hold this one.
+        if (work.holdsMore(text.id)) continue;
         if (!const {'la', 'grc'}.contains(text.language)) continue;
         final some = _sequences(await openOnce(library, text.id));
         if (some.length < 8) continue;
@@ -47,7 +49,7 @@ Future<void> main(List<String> names) async {
     for (var i = 0; i < texts.length; i++) {
       for (var j = i + 1; j < texts.length; j++) {
         final a = texts[i], b = texts[j], n = shared[(i, j)] ?? 0;
-        if (a.text.language != b.text.language) continue;
+        if (a.text.language != b.text.language || a.text.id == b.text.id) continue;
         final ofA = 100 * n ~/ a.size, ofB = 100 * n ~/ b.size;
         final verdict = identical(a.work, b.work)
             ? ofA < 15 && ofB < 15 && !a.work.areApart(a.text.id, b.text.id)

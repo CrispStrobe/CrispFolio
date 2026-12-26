@@ -119,7 +119,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(WorkPage), findsOneWidget);
       expect(find.text(trLanguage('grc')), findsOneWidget);
-      for (final language in ['German', 'English']) {
+      // Schleiermacher's volume with nine other dialogues comes after the German Euthyphro.
+      for (final language in ['German', 'Holds other works, too', 'English']) {
         await tester.scrollUntilVisible(
           find.text(language),
           200,

@@ -9,6 +9,7 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Alcuin': {
     'De rhetorica et virtutibus': ['Disputatio de Rhetorica'],
+    'Propositiones ad acuendos iuvenes': ['Propositiones'],
   },
   'Alexander of Aphrodisias': {
     'In Aristotelis Meteorologicorum Libros Commentaria': [
@@ -68,6 +69,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'De Incarnatione Verbi': ['Oratio de incarnatione Verbi'],
     'Oratio quarta contra Arianos [Sp.]': ['Oratio IV contra Arianos'],
   },
+  'Athenaeus of Naucratis': {
+    'Deipnosophistae': ['Lib. I-VI', 'Lib. VII-XII', 'Lib. XIII-XV. Summaria et Indices'],
+  },
   'Athenagoras': {
     'De Resurrectione': ['De resurrectione mortuorum'],
     'Legatio sive Supplicatio pro Christianis': ['Legatio pro Christianis'],
@@ -117,7 +121,6 @@ const workTitles = <String, Map<String, List<String>>>{
     'De Sermone Domini In Monte Secundum Matthaeum': ['De sermone Domini in monte'],
     'De Spiritu et Littera': ['On the Spirit and the Letter; An Epistle to Marcellinus'],
     'Du Duabus Animabus': ['De duabus animabus'],
-    'Enchiridion': ['De Fide. Spe Et Charitate'],
     'Epistolae Ad Galatas Expositionis Liber Unus': ['Expositio Epistolae ad Galatas'],
     'Epistolae Ad Romanos Inchoata Expositio': ['Expositio inchoata Epistolae ad Romanos'],
     'Epistula ad Catholicos de Secta Donatistarum': [
@@ -137,6 +140,7 @@ const workTitles = <String, Map<String, List<String>>>{
     ],
     'Liber de Unico Baptismo': ['De unico baptismo contra Petilianum'],
     'Principia Dialecticae': ['de Dialectica'],
+    'Quaestiones in Heptateuchum': ['Quaestionum in heptateuchum'],
     'Quaestionum Evangeliorum Libri Duo': ['Quaestiones Evangeliorum'],
     'Regula ad Servos Dei': ['Regula', 'Rule of St. Augustine'],
     'Retractationum': ['Retractationes', 'Retractionum'],
@@ -163,6 +167,9 @@ const workTitles = <String, Map<String, List<String>>>{
   'Benedict of Nursia': {
     'Regula': ['Die Regel des hl. Benedikt'],
   },
+  'Benedictus de Spinoza': {
+    'Ethica': ['Ethics'],
+  },
   'Boethius': {
     'Analytica posteriora Aristotelis Latine versa': [
       'Posteriorum Analyticorum Aristotelis Libri Duo',
@@ -180,6 +187,14 @@ const workTitles = <String, Map<String, List<String>>>{
     'De topicis differentiis': ['De Differentiis Topicis Libri Quatuor'],
     'Elenchi sophistici Aristotelis Latine versi': [
       'Elencorum Sophisticorum Aristotelis Libri Duo Severino Boetio Interprete',
+    ],
+    'In Isagogen Porphyrii, editio prima': [
+      "First Commentary on Porphyry's Isagoge",
+      'In Prophyrium Dialogi A Victorino Translati',
+    ],
+    'In Isagogen Porphyrii, editio secunda': [
+      "Second Commentary on Porphyry's Isagoge",
+      'Commentarii In Porphyrium A Se Translatum',
     ],
     'In Librum Aristotelis De Interpretatione Libri Duo': [
       'In librum De interpretatione, editio prima',
@@ -214,6 +229,7 @@ const workTitles = <String, Map<String, List<String>>>{
       'Commentarius in quattuor libros Sententiarum — reconstruction',
       'Bonaventure Commentary',
     ],
+    'Lignum vitae': ['Der Lebensbaum'],
   },
   'Caesar': {
     'African War': ['Incerti Avctoris De Bello Africo Liber'],
@@ -221,6 +237,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'Civil War': ['C. Ivli Caesaris Commentariorvm De Bello Civili'],
     'Gallic War': ['C. Ivli Caesaris Commentariorvm De Bello Gallico Liber Primus'],
     'Spanish War': ['Incerti Avctoris De Bello Hispaniensi Liber'],
+  },
+  'Calpurnius Siculus': {
+    'Bucolica': ['Eclogues'],
   },
   'Cassiodorus': {
     'Variae': ['Variarum Libri Duodecim'],
@@ -306,6 +325,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'In Aristotelis Categorias Commentarium': [
       'In Aristotelis Categorias dubitationes et solutiones',
     ],
+  },
+  'Dio Chrysostom': {
+    'Orationes': ['Discourses'],
   },
   'Domingo de Soto': {
     'De natura et gratia': ['De natura et gratia libri III, cum Apologia contra Catharinum'],
@@ -517,7 +539,14 @@ const workTitles = <String, Map<String, List<String>>>{
     'Sermones': ['Sermones In Praecupuis Totius Anni Festivitatibus Ad Romanam Plebem Habiti'],
   },
   'Libanius': {
+    'Declamationes': [
+      'Declamatio',
+      'Declamationes I-XII',
+      'Declamationes XIII-XXX',
+      'Declamationes XXXI-LI',
+    ],
     'Epistulae': ['Epistulae 1-839'],
+    'Orationes': ['Oratio', 'Orationes I-V', 'Orationes XXVI-L', 'Orationes LI-LXIV'],
   },
   'Livy': {
     'Ab urbe condita': ['Liv'],
@@ -616,6 +645,11 @@ const workTitles = <String, Map<String, List<String>>>{
   'Petronius': {
     'Satyricon': ['Satiricon'],
   },
+  'Philo of Alexandria': {
+    'De Vita Contemplativa': [
+      'About the Contemplative Life or the Fourth Book of the Treatise Concerning Virtues',
+    ],
+  },
   'Pliny, the Elder': {
     'Naturalis Historia': ['Natural History', 'Natural History, Preface'],
   },
@@ -659,6 +693,9 @@ const workTitles = <String, Map<String, List<String>>>{
     'De divinis nominibus': ['On the Divine Names'],
     'De mystica theologia': ['The Mystical Theology'],
     'Epistolae X': ['Epistolas'],
+  },
+  'René Descartes': {
+    'Principia': ['Selections from the Principles of Philosophy'],
   },
   'Rufinus of Aquileia': {
     'Commentarium In Oseam': ['Commentarius in Oseam'],
@@ -704,6 +741,9 @@ const workTitles = <String, Map<String, List<String>>>{
   },
   'Simplicius': {
     'In Aristotelis Physicorum Libros Commentaria': ['In Physicorum Libros Quattuor Priores'],
+  },
+  'Socrates Scholasticus': {
+    'Ecclesiastical history': ['Historia ecclesiastica'],
   },
   'Statius': {
     'Achilleis': ['Achilleid'],
@@ -756,10 +796,16 @@ const workTitles = <String, Map<String, List<String>>>{
     'De Praescriptionibus Hereticorum': ['De Praescriptione Haereticorum'],
     'De Pudicitia': ['Pudicitia'],
   },
+  'Theophrastus': {
+    'De signis tempestatum': ['De signis'],
+  },
   'Thomas Aquinas': {
     'De ente et essentia': ['St. Thomas Aquinas De Ente et Essentia'],
     'Scriptum': ['Scriptum super libros Sententiarum'],
-    'Summa Theologiae, Prima Pars': ['Summa Theologica, Prima Pars Quaestio'],
+    'Summa Theologiae, Prima Pars': [
+      'Summa Theologica, Prima Pars Quaestio',
+      'Summa Theologica, Prima Pars',
+    ],
   },
   'Thomas à Kempis': {
     'De Imitatione Christi': [
@@ -791,4 +837,340 @@ const textTitles = <String, String>{
   'tmp754.tmp754.opp-lat1': 'Epistola Ad Augustinum', // his letter among those of Augustine
   'stoa0040.stoa015b.opp-lat2': 'Cantici Magnificat Expositio', // not the Commonitorium
   'stoa0040.stoa041.opp-lat2': 'Enchiridion', // not De Fide et Operibus
+  // One number for two commentaries, and one for both Analytics.
+  'stoa0058.stoa007.opp-lat2': 'In Isagogen Porphyrii, editio prima',
+  'stoa0058.stoa007.opp-lat3': 'In Isagogen Porphyrii, editio secunda',
+  'tlg0086.tlg001.apo.reader-eng': 'Analytica posteriora',
+  'tlg0086.tlg001.apo.reader-grc': 'Analytica posteriora',
+  'latin-library.augustine-iulianus': 'Contra Iulianum opus imperfectum',
+  'latin-library.sall-frag': 'Historiae',
+  'ogl.libanius-6': 'Declamationes XIII-XXX', // called Orationes
+  // `Part I` is the first of the three here, but there are two second ones.
+  'public-domain.pg17611': 'Summa Theologiae, Prima Pars',
+  'public-domain.pg17897': 'Summa Theologiae, Prima Secundae',
+  'public-domain.pg18755': 'Summa Theologiae, Secunda Secundae',
+  'public-domain.pg19950': 'Summa Theologiae, Tertia Pars',
+  'tlg0557.tlg003a.perseus-eng3': 'Fragments', // the Greek has another number
+  'tlg0557.tlg003a.perseus-eng4': 'Fragments',
+  'scta.ferv7a': 'Commentaria in Summam contra Gentiles, Liber III',
+};
+
+/// Texts that hold several works, by their ids: the works with numbers or texts of
+/// their own that are in them. Found by looking for the words of these in those.
+const worksWithin = <String, List<String>>{
+  'bonaventure.fr-berthaumier-v1': ['vetera-novis.lignum-vitae'],
+  'bonaventure.fr-berthaumier-v3': ['vetera-novis.itinerarium-mentis-in-deum'],
+  'bonaventure.la-opuscula-duo-1861': [
+    'vetera-novis.bonaventure-breviloquium',
+    'vetera-novis.itinerarium-mentis-in-deum',
+  ],
+  'bonaventure.la-quaracchi-t05': [
+    'vetera-novis.bonaventure-breviloquium',
+    'vetera-novis.itinerarium-mentis-in-deum',
+    'vetera-novis.bonaventure-de-reductione-artium-ad-theologiam',
+  ],
+  'bonaventure.la-quaracchi-t08': ['vetera-novis.lignum-vitae'],
+  'bonaventure.la-tria-opuscula-1911': [
+    'vetera-novis.bonaventure-breviloquium',
+    'vetera-novis.itinerarium-mentis-in-deum',
+    'vetera-novis.bonaventure-de-reductione-artium-ad-theologiam',
+  ],
+  'diorisis.0086-001': ['vetera-novis.aristotelis-analytica-posteriora'],
+  'glaux.0086-001': ['vetera-novis.aristotelis-analytica-posteriora'],
+  'lacus-curtius.suetonius-12caesars': [
+    'phi1348.abo011',
+    'phi1348.abo012',
+    'phi1348.abo013',
+    'phi1348.abo014',
+    'phi1348.abo015',
+    'phi1348.abo016',
+    'phi1348.abo017',
+    'phi1348.abo018',
+    'phi1348.abo019',
+    'phi1348.abo020',
+    'phi1348.abo021',
+    'phi1348.abo022',
+  ],
+  'latin-library.sall-ep': [
+    'lacus-curtius.sallust-pseudo-epistula-ad-caesarem',
+    'lacus-curtius.sallust-pseudo-oratio-ad-caesarem',
+  ],
+  'latin-library.sen-sen-consolatione': [
+    'stoa0255.stoa006',
+    'stoa0255.stoa007',
+    'stoa0255.stoa008',
+  ],
+  'medieval-ocr.ia-bub-gb-35vga2n2lokc': ['stoa0058.stoa001'],
+  'medieval-ocr.ia-deconsolationeph00boet-0': ['stoa0058.stoa001', 'tmp1040.tmp1040.opp-lat1'],
+  'migne-latin.augustinus-de-gratia-christi-et-de-peccato-originali': ['stoa0040.stoa056c'],
+  'ogl.commentaria-04-1': ['tlg2034.tlg006', 'tlg2034.tlg007'],
+  'ogl.commentaria-04-2': [
+    'tlg2036.tlg001',
+    'tlg4016.tlg001',
+    'tlg4016.tlg002',
+    'tlg4016.tlg003',
+    'tlg4016.tlg004',
+    'tlg4016.tlg005',
+  ],
+  'ogl.commentaria-05-1-3': ['tlg2001.tlg038', 'tlg2001.tlg039', 'tlg2001.tlg040'],
+  'ogl.commentaria-05-4-6': ['tlg2001.tlg041', 'tlg2001.tlg043', 'tlg2001.tlg044'],
+  'ogl.commentaria-06-1-2': ['tlg4017.tlg001', 'tlg4018.tlg001'],
+  'ogl.commentaria-12-1-2': ['tlg4019.tlg001', 'tlg4019.tlg002', 'tlg4019.tlg003'],
+  'ogl.commentaria-13-1-2': ['tlg4015.tlg001', 'tlg4015.tlg002'],
+  'ogl.commentaria-13-3': ['tlg4015.tlg004', 'tlg9004.tlg001'],
+  'ogl.commentaria-14-1': ['tlg4015.tlg005', 'tlg4015.tlg006', 'tlg4015.tlg007'],
+  'ogl.commentaria-18-1-2': [
+    'tlg4020.tlg001',
+    'tlg4020.tlg002',
+    'tlg4021.tlg001',
+    'tlg4021.tlg002',
+    'tlg9019.tlg001',
+  ],
+  'ogl.commentaria-19': ['tlg0615.tlg001', 'tlg4033.tlg003'],
+  'ogl.commentaria-22-1': [
+    'tlg4034.tlg002',
+    'tlg4034.tlg003',
+    'tlg4034.tlg004',
+    'tlg4034.tlg005',
+    'tlg4034.tlg006',
+  ],
+  'ogl.commentaria-23': ['tlg4030.tlg001', 'tlg4027.tlg001', 'tlg2001.tlg042'],
+  'ogl.gregorynazianzus-1899': [
+    'tlg2022.tlg007',
+    'tlg2022.tlg008',
+    'tlg2022.tlg009',
+    'tlg2022.tlg010',
+    'tlg2022.tlg011',
+  ],
+  'ogl.libanius-9': ['tlg2200.tlg008'],
+  'ogl.philo-1': [
+    'tlg0018.tlg001',
+    'tlg0018.tlg002',
+    'tlg0018.tlg003',
+    'tlg0018.tlg004',
+    'tlg0018.tlg005',
+  ],
+  'ogl.philo-2': [
+    'tlg0018.tlg006',
+    'tlg0018.tlg007',
+    'tlg0018.tlg008',
+    'tlg0018.tlg009',
+    'tlg0018.tlg010',
+    'tlg0018.tlg011',
+    'tlg0018.tlg012',
+    'tlg0018.tlg013',
+    'tlg0018.tlg014',
+  ],
+  'ogl.philo-3': [
+    'tlg0018.tlg015',
+    'tlg0018.tlg016',
+    'tlg0018.tlg017',
+    'tlg0018.tlg018',
+    'tlg0018.tlg019',
+  ],
+  'ogl.philo-4': ['tlg0018.tlg020', 'tlg0018.tlg021', 'tlg0018.tlg022', 'tlg0018.tlg023'],
+  'ogl.philo-6': [
+    'tlg0018.tlg027',
+    'tlg0018.tlg028',
+    'tlg0018.tlg029',
+    'tlg0018.tlg030',
+    'tlg0018.tlg031',
+  ],
+  'ogl.philoomnia-5-2': [
+    'tlg0018.tlg024',
+    'tlg0018.tlg025',
+    'tlg0018.tlg026',
+    'tlg0018.tlg027',
+    'tlg0018.tlg028',
+  ],
+  'ogl.philoopera1896-4-6': [
+    'tlg0018.tlg020',
+    'tlg0018.tlg021',
+    'tlg0018.tlg022',
+    'tlg0018.tlg023',
+    'tlg0018.tlg024',
+    'tlg0018.tlg025',
+    'tlg0018.tlg026',
+    'tlg0018.tlg027',
+    'tlg0018.tlg028',
+    'tlg0018.tlg029',
+    'tlg0018.tlg030',
+    'tlg0018.tlg031',
+  ],
+  'pg12.selecta-in-regum': ['tlg2042.tlg013'],
+  'pg13.commentaria-in-matthaeum': ['tlg2042.tlg029', 'tlg2042.tlg030'],
+  'pg13.homiliae-in-jeremiam': ['tlg2042.tlg009', 'tlg2042.tlg021'],
+  'pg13.selecta-in-jeremiam': ['tlg2042.tlg010'],
+  'pg14.commentaria-in-joannem': ['tlg2042.tlg079'],
+  'pg17.supplementum-exegetica-vetus-testamentum': [
+    'tlg2042.tlg014',
+    'tlg2042.tlg061',
+    'tlg2042.tlg066',
+    'tlg2042.tlg067',
+    'tlg2042.tlg068',
+    'tlg2042.tlg069',
+    'tlg2042.tlg070',
+    'tlg2042.tlg071',
+    'tlg2042.tlg072',
+    'tlg2042.tlg073',
+    'tlg2042.tlg074',
+    'tlg2042.tlg075',
+    'tlg2042.tlg076',
+  ],
+  'pg8.paedagogus': ['tlg0555.tlg003'],
+  'phi0914.phi001.perseus-lat2': ['latin-library.livy-liv-per2'],
+  'philosophy-translations.pg10661': ['tlg0557.tlg001', 'tlg0557.tlg002'],
+  'philosophy-translations.pg64576': [
+    'stoa0255.stoa012',
+    'stoa0255.stoa009',
+    'stoa0255.stoa010',
+    'stoa0255.stoa007',
+    'stoa0255.stoa014',
+    'stoa0255.stoa011',
+    'stoa0255.stoa013',
+    'stoa0255.stoa004',
+    'stoa0255.stoa006',
+    'stoa0255.stoa008',
+    'latin-library.sen-sen-clem',
+  ],
+  'philosophy-translations.schleiermacher-1-1': [
+    'tlg0059.tlg012',
+    'tlg0059.tlg020',
+    'tlg0059.tlg022',
+    'tlg0059.tlg019',
+  ],
+  'philosophy-translations.schleiermacher-1-2': [
+    'tlg0059.tlg018',
+    'tlg0059.tlg001',
+    'tlg0059.tlg009',
+    'tlg0059.tlg002',
+    'tlg0059.tlg003',
+    'tlg0059.tlg027',
+    'tlg0059.tlg026',
+    'tlg0059.tlg015',
+    'tlg0059.tlg033',
+    'tlg0059.tlg014',
+  ],
+  'philosophy-translations.schleiermacher-2-1': [
+    'tlg0059.tlg023',
+    'tlg0059.tlg006',
+    'tlg0059.tlg024',
+    'tlg0059.tlg021',
+  ],
+  'philosophy-translations.schleiermacher-2-2': [
+    'tlg0059.tlg005',
+    'tlg0059.tlg007',
+    'tlg0059.tlg008',
+    'tlg0059.tlg011',
+  ],
+  'philosophy-translations.schleiermacher-2-3': [
+    'tlg0059.tlg004',
+    'tlg0059.tlg010',
+    'tlg0059.tlg017',
+    'tlg0059.tlg016',
+    'tlg0059.tlg013',
+    'tlg0059.tlg028',
+    'tlg0059.tlg025',
+    'tlg0059.tlg029',
+  ],
+  'public-domain.pg13316': [
+    'stoa0058.stoa025',
+    'stoa0058.stoa028',
+    'stoa0058.stoa003',
+    'stoa0058.stoa006',
+    'stoa0058.stoa023',
+    'stoa0058.stoa001',
+  ],
+  'scta.taca84': [
+    'vetera-novis.summa-theologiae-prima-pars',
+    'vetera-novis.summa-theologiae-prima-secundae',
+    'vetera-novis.summa-theologiae-secunda-secundae',
+    'vetera-novis.summa-theologiae-tertia-pars',
+  ],
+  'stoa0040.stoa046.opp-lat2': ['stoa0040.stoa056c'],
+  'stoa0104p.stoa003.opp-lat2': [
+    'stoa0104p.stoa021',
+    'latin-library.tertullian-tertullian-deiudicio',
+    'latin-library.tertullian-tertullian-genesis',
+    'latin-library.tertullian-tertullian-propheta',
+  ],
+  'stoa0149b.stoa008.opp-lat1': ['stoa0149b.stoa015', 'stoa0149b.stoa016'],
+  'tlg0086.tlg001.1st1k-grc1': ['vetera-novis.aristotelis-analytica-posteriora'],
+  'tlg0086.tlg001.1st1k-grc2': ['vetera-novis.aristotelis-analytica-posteriora'],
+  'tlg0086.tlg918.reader-eng': ['tlg0086.tlg018', 'tlg0086.tlg037'],
+  'tlg0086.tlg918.reader-grc': ['tlg0086.tlg018', 'tlg0086.tlg037'],
+  'tlg0358.tlg001.1st1k-grc1': ['tlg0358.tlg005'],
+  'tlg0555.tlg002.1st1k-grc1': ['tlg0555.tlg003'],
+  'tlg2042.tlg005.1st1k-grc1': ['tlg2042.tlg079'],
+  'tlg2042.tlg019.1st1k-grc1': ['tlg2042.tlg084'],
+  'tlg4090.tlg001.1st1k-grc1': [
+    'pg71.in-oseam',
+    'pg71.in-joelem',
+    'pg71.in-amos',
+    'pg71.in-abdiam',
+    'pg71.in-jonam',
+    'pg71.in-michaeam',
+    'pg71.in-nahum',
+    'pg71.in-habacuc',
+    'pg71.in-sophoniam',
+    'pg71.in-aggaeum',
+    'pg72.in-zachariam',
+    'pg72.in-malachiam',
+  ],
+  'tmp976.tmp976.opp-lat1': [
+    'stoa0238.stoa003',
+    'stoa0238.stoa004',
+    'stoa0238.stoa005',
+    'stoa0238.stoa006',
+  ],
+};
+
+/// Texts that are the same as one under another name: the work that they are, too.
+const alsoWorks = <String, List<String>>{
+  'latin-library.bonaventura-itinerarium': ['vetera-novis.itinerarium-mentis-in-deum'],
+  'latin-library.tertullian-tertullian-adsenatorem': ['stoa0104p.stoa021'],
+  'migne-fathers.fulgentius-de-fide-ad-petrum': ['stoa0040.stoa041b'],
+  'ogl.athenaeuskaibel-1': ['tlg0008.tlg001'],
+  'ogl.athenaeuskaibel-2': ['tlg0008.tlg001'],
+  'ogl.athenaeuskaibel-3': ['tlg0008.tlg001'],
+  'ogl.commentaria-07': ['tlg4013.tlg001'],
+  'ogl.commentaria-08': ['tlg4013.tlg003'],
+  'ogl.commentaria-10': ['tlg4013.tlg004'],
+  'ogl.commentaria-11': ['tlg4013.tlg005'],
+  'ogl.commentaria-15': ['tlg4015.tlg008'],
+  'ogl.commentaria-16-17': ['tlg4015.tlg009'],
+  'ogl.commentaria-20': ['tlg4031.tlg002'],
+  'philosophy-translations.schleiermacher-3-1': ['tlg0059.tlg030'],
+  'scta.augch8': ['stoa0040.stoa041b'],
+  'scta.y7898a': ['stoa0040.stoa065b'],
+  'stoa0040.stoa041b.opp-lat1': ['scta.augch8'],
+  'stoa0040.stoa065b.opp-lat1': ['scta.y7898a'],
+  'stoa0040a.stoa037e.opp-lat1': ['scta.augustine83quest'],
+  'stoa0104p.stoa021.opp-lat1': ['latin-library.tertullian-tertullian-adsenatorem'],
+  'tmp1434.tmp1434.opp-lat1': ['latin-library.martinbraga-exhortatio'],
+};
+
+/// Of both, those that have the name of an editor instead of the author in our sources,
+/// or none, or the title of a series. They stand under the works alone.
+const underWorksAlone = <String>{
+  'latin-library.bonaventura-itinerarium',
+  'ogl.athenaeuskaibel-1',
+  'ogl.athenaeuskaibel-2',
+  'ogl.athenaeuskaibel-3',
+  'ogl.commentaria-04-1',
+  'ogl.commentaria-05-1-3',
+  'ogl.commentaria-05-4-6',
+  'ogl.commentaria-06-1-2',
+  'ogl.commentaria-07',
+  'ogl.commentaria-08',
+  'ogl.commentaria-10',
+  'ogl.commentaria-11',
+  'ogl.commentaria-12-1-2',
+  'ogl.commentaria-13-1-2',
+  'ogl.commentaria-13-3',
+  'ogl.commentaria-15',
+  'ogl.commentaria-16-17',
+  'ogl.commentaria-18-1-2',
+  'ogl.commentaria-20',
+  'philosophy-translations.schleiermacher-3-1',
 };

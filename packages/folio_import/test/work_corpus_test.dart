@@ -58,6 +58,53 @@ void main() {
     expect(work('glaux.0007-052b'), same(work('tlg0007.tlg052.perseus-grc1')));
   });
 
+  test('a text that holds several works stands under each of them', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    final works = [for (final a in corpus.authors) ...a.works];
+    final ids = {
+      for (final w in works)
+        for (final t in w.variants) t.id,
+    };
+    List<WorkGroup<CorpusText>> having(String id) => [
+      for (final w in works)
+        if (w.variants.any((t) => t.id == id)) w,
+    ];
+    for (final MapEntry(key: id, value: held) in {...worksWithin, ...alsoWorks}.entries) {
+      final under = having(id);
+      expect(ids, contains(id));
+      for (final work in held) {
+        expect(
+          under.where((w) => w.key == 'cts:$work' || w.variants.any((t) => t.id == work)),
+          isNotEmpty,
+          reason: '$id under $work',
+        );
+      }
+      // Its own work comes to these, unless it is one of them.
+      final own = under.length - held.length;
+      expect(own, underWorksAlone.contains(id) ? 0 : inInclusiveRange(0, 1), reason: id);
+    }
+    expect({...worksWithin.keys, ...alsoWorks.keys}, containsAll(underWorksAlone));
+    expect(corpus.authors.map((a) => a.author), isNot(contains('Adolfus Busse')));
+
+    // A volume is no edition to set beside another one, page by page.
+    final isagoge = having('ogl.commentaria-04-1').singleWhere((w) => w.title == 'Isagoge');
+    expect(isagoge.holdsMore('ogl.commentaria-04-1'), isTrue);
+    expect(isagoge.areApart('ogl.commentaria-04-1', 'tlg2034.tlg006.opp-grc1'), isTrue);
+    expect(isagoge.areApart('tlg2034.tlg006.reader-grc', 'tlg2034.tlg006.opp-grc1'), isFalse);
+    // One with a single work in it is simply an edition.
+    final categories = having('ogl.commentaria-08').single;
+    expect(categories, same(having('tlg4013.tlg003.1st1k-grc1').single));
+    expect(categories.holdsMore('ogl.commentaria-08'), isFalse);
+    // The dialogues called Alcibiades are no books of one work.
+    expect(having('vetera-novis-sa.plato-alcibiades-2').single.key, 'cts:tlg0059.tlg014');
+    // The speeches on the Son share their title, but not their number.
+    expect(having('pg36.oratio-30').single.key, 'cts:tlg2022.tlg010');
+    expect(
+      having('public-domain.pg18755'),
+      having('vetera-novis.summa-theologiae-secunda-secundae'),
+    );
+  });
+
   test('every title of the list leads texts to their work', () async {
     final scans = File.fromUri(root.resolve('app/assets/medieval_sources.json'));
     final corpus = Corpus.of([
@@ -84,15 +131,15 @@ void main() {
       }
       for (final MapEntry(key: title, value: others) in titles.entries) {
         final work = group.works
-            .where((w) => w.variants.any((t) => plainName(_bare(t.title)) == plainName(title)))
+            .where((w) => w.variants.any((t) => plainName(_bare(_called(t))) == plainName(title)))
             .toList();
         for (final other in others) {
           final found = [
             for (final w in group.works)
               for (final t in w.variants)
-                if (plainName(_bare(t.title)) == plainName(other) ||
+                if (plainName(_bare(_called(t))) == plainName(other) ||
                     w.partOf(t.id) != null &&
-                        plainName(workPartOf(_bare(t.title))!.whole) == plainName(other))
+                        plainName(workPartOf(_bare(_called(t)))!.whole) == plainName(other))
                   (w, t),
           ];
           if (found.isEmpty) problems.add('$author: nobody has "$other"');
@@ -101,7 +148,13 @@ void main() {
           }
         }
         if (work.isEmpty &&
-            !const {'De Imitatione Christi', 'De lingua Latina', 'Periochae'}.contains(title)) {
+            !const {
+              'De Imitatione Christi',
+              'De lingua Latina',
+              'Periochae',
+              'Orationes',
+              'Declamationes',
+            }.contains(title)) {
           problems.add('$author: no work is called "$title"');
         }
       }
@@ -109,5 +162,8 @@ void main() {
     expect(problems, isEmpty, reason: problems.join('\n'));
   });
 }
+
+/// What a text is, if its title in our sources is wrong.
+String _called(WorkFacts t) => textTitles[t.id] ?? t.title;
 
 String _bare(String title) => title.replaceFirst(RegExp(r'\s*\([^)]*\)\s*$'), '');

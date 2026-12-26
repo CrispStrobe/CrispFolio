@@ -388,4 +388,34 @@ void main() {
     expect(works.first.works[2].variants, hasLength(2));
     expect(works.last.works.single.variants, hasLength(2));
   });
+
+  test('a volume stands under the works that it holds, and once in a list of what is here', () {
+    final texts = [
+      _info('tlg0018.tlg020.1st1k-grc1', 'De Abrahamo', author: 'Philo'),
+      _info('tlg0018.tlg021.1st1k-grc1', 'De Josepho', author: 'Philo'),
+      _info('ogl.philo-4', 'De Abrahamo; De Iosepho; De Decalogo', author: 'Philo'),
+      _info('tlg2034.tlg006.opp-grc1', 'Isagoge', author: 'Porphyrius'),
+      _info('ogl.commentaria-04-1', 'Commentaria 04, 1', author: 'Adolfus Busse'),
+    ];
+    final all = corpus(texts);
+    expect(all.authors.map((a) => a.author), hasLength(2));
+    final philo = all.authors.singleWhere((a) => a.author.startsWith('Philo'));
+    expect(philo.works, hasLength(3));
+    expect(philo.variantCount, 3);
+    final abraham = philo.works.first;
+    expect(abraham.variants.map((t) => t.id), ['tlg0018.tlg020.1st1k-grc1', 'ogl.philo-4']);
+    expect(abraham.holdsMore('ogl.philo-4'), isTrue);
+    expect(abraham.areApart('tlg0018.tlg020.1st1k-grc1', 'ogl.philo-4'), isTrue);
+    // Who opens the volume itself is not led to one of its works.
+    expect(all.workOf(factsOf(texts[2]))!.variants, hasLength(1));
+    expect(all.workOf(factsOf(texts[4]))!.title, 'Isagoge');
+
+    final once = Corpus.of(texts, factsOf, once: true);
+    expect(once.authors, hasLength(3));
+    expect(once.authors.expand((a) => a.works), everyElement(hasLengthOne));
+    // Without the works that it holds, a volume stays with its editor.
+    expect(corpus([texts.last]).authors.single.author, 'Adolfus Busse');
+  });
 }
+
+final hasLengthOne = predicate<WorkGroup<PackInfo>>((w) => w.variants.length == 1);

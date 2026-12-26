@@ -63,7 +63,7 @@ Completed plan items and lanes, newest first.
     people who only have similar names stay apart.
   - The reader's menu of translations offers what can be downloaded of the same work, with the
     reader's languages first, and shows it at once. "Line by line" takes a translation that is here.
-  - Some 460 titles lead to works that are listed under another one: "Odes" to the Carmina of Horace,
+  - Some 480 titles lead to works that are listed under another one: "Odes" to the Carmina of Horace,
     "On Anger" to De ira, the Latin De anima to the Greek. Two works of one title keep what tells
     them apart: "Benedictio Cerei (II)". The Peshitta's New Testament stands in the Bible.
   - The Greek and Latin texts of 163 authors were compared by their words (`tool/compare_works.dart` of
@@ -71,6 +71,14 @@ Completed plan items and lanes, newest first.
     Jerome, Ambrose, Fulgentius and Isidore, and the lives of the Historia Augusta; they are one now. Texts that were
     wrong where they stood: Augustine's Enchiridion under De fide et operibus, a book of Varro on
     farming under De lingua Latina, Hercules Oetaeus under Hercules Furens.
+  - A volume with several works stands under each of them: the Berlin edition of the commentaries on Aristotle under Porphyry,
+    Ammonius or Philoponus, not under the editors, Schleiermacher's Plato under the dialogues, Cohn's Philo, the
+    Cyril of Migne, Suetonius. The list (`worksWithin`) comes from the texts: 90 to 100 % of the words of a work were
+    found in its volume. Such a volume says "Holds other works, too" and is not offered to stand beside another
+    edition, since it counts its own pages. Nine texts that two authors claim, such as De fide ad Petrum of
+    Fulgentius among the works of Augustine, stand with both.
+  - Plato's two dialogues called Alcibiades were taken for two books of one work. The English Summa of Thomas
+    stands with the Latin one, and both commentaries of Boethius on Porphyry are works of their own.
   - Books that are texts of their own stand below their work in order: the 90 homilies of Chrysostom on
     Matthew, Livy's Periochae, the Church History in Syriac. That was some 1,500 works too many.
     Another book is not offered as a translation, and the end of one leads to the next.

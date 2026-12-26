@@ -85,10 +85,17 @@ class WorkTexts extends StatelessWidget {
                   OfferTile(
                     t.entry,
                     key: ValueKey(t.id),
-                    // Bibles have names, though, and books of a work have numbers.
-                    inWork: work.title == work.author || work.partOf(t.id) != null
+                    // Bibles have names, though, books of a work have numbers, and a
+                    // volume with several works has another title. Some texts have another
+                    // author in one of the two places where they stand.
+                    inWork:
+                        work.title == work.author ||
+                            work.partOf(t.id) != null ||
+                            work.holdsMore(t.id) ||
+                            alsoWorks.containsKey(t.id)
                         ? null
                         : work.shownTitle,
+                    note: work.holdsMore(t.id) ? tr('Holds other works, too') : null,
                     onRead: onRead == null ? null : () => onRead!(t.id),
                     onGet: onGet == null ? null : () => onGet!(t.id),
                   ),
