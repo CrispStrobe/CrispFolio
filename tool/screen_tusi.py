@@ -112,7 +112,13 @@ def run():
     for n, path in enumerate(paths):
         time.sleep(2)
         page, digest = fetch(path)
-        sample = screen(page, n)
+        try:
+            sample = screen(page, n)
+        except ValueError as error:
+            print(path, str(error), "links", list(page.items)[:3], list(page.items)[-2:],
+                  "pagination", [h for h in page.hrefs if '?' in h and 'page' in h][:4])
+            records.append(dict(path=path, page_sha256=digest, error=str(error)))
+            continue
         print(path, sample, flush=True)
         records.append(dict(path=path, page_sha256=digest, sample=sample))
     # The first text node may be only part of a report. Do not publish it.
@@ -123,6 +129,8 @@ def run():
         credit='Stichting Thaqalayn, CC BY 4.0, https://thaqalayn.com/terms',
         scope='First Arabic text node per reference, for screening only',
         chapters=records), indent=2), encoding='utf-8')
+    if any('error' in row for row in records):
+        raise ValueError('incomplete chapter inventory, see coverage.json')
 
 
 if __name__ == '__main__':
