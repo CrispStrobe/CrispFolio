@@ -15,6 +15,7 @@ import 'persistently.dart';
 import 'link_models.dart';
 import 'machine.dart';
 import 'marks.dart';
+import 'nlp_preference.dart' if (dart.library.io) 'nlp_preference_io.dart';
 import 'opus.dart';
 
 /// A model that can be downloaded and works on this device.
@@ -316,22 +317,24 @@ const meaningModels = [
 
 /// Compact passage taggers. Their token boundaries belong to the result only.
 class CrispNlpModel extends LocalModel {
-  const CrispNlpModel(this.language, String label, int size, String hash)
+  const CrispNlpModel(this.language, String label, int size, String hash, {String? variant})
     : super(
-        id: 'nlp-$language-v3',
+        id: variant == null ? 'nlp-$language-v3' : 'nlp-$language-v3-$variant',
         title: label,
         licence: 'MIT',
         credit: 'CrispStrobe, CrispNLP v3 compact Q8_0',
-        address:
-            'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
-            '87678f0c067aca28ae0e8730777e9a775290ea35/${language}_v3_md-q8_0.gguf',
+        address: variant == null
+            ? 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+                '87678f0c067aca28ae0e8730777e9a775290ea35/${language}_v3_md-q8_0.gguf'
+            : 'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+                'b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement/${language}_v3_$variant-q8_0.gguf',
         megabytes: size,
         sha256: hash,
       );
   final String language;
 }
 
-const crispNlpModels = [
+const _originalNlpModels = [
   CrispNlpModel(
     'ar',
     'CrispNLP v3 (Arabic)',
@@ -364,6 +367,27 @@ const crispNlpModels = [
   ),
 ];
 
+const _alternatives = {
+  'grc': CrispNlpModel(
+    'grc',
+    'CrispNLP v3 (Ancient Greek)',
+    7,
+    'fc904bcb519342154fd0e5465c97566530ede95bf3705ef48f1f42bb16d54cd1',
+    variant: 'expanded',
+  ),
+  'he': CrispNlpModel(
+    'he',
+    'CrispNLP v3 (Hebrew)',
+    9,
+    'cfe18de674282c349ec758fe1318f8507895106c4b077c23e524e19ff7cfc8ac',
+    variant: 'components',
+  ),
+};
+
+final crispNlpModels = List<CrispNlpModel>.unmodifiable([
+  for (final m in _originalNlpModels) useRefinedNlp ? _alternatives[m.language] ?? m : m,
+]);
+
 CrispNlpModel? crispNlpFor(String language) {
   final base = language.toLowerCase().split('-').first;
   final code =
@@ -380,15 +404,16 @@ CrispNlpModel? crispNlpFor(String language) {
   return crispNlpModels.where((m) => m.language == code).firstOrNull;
 }
 
-const List<LocalModel> allModels = [
-  ...crispNlpModels,
+final allModels = List<LocalModel>.unmodifiable([
+  ..._originalNlpModels,
+  ..._alternatives.values,
   ...models,
   ...meaningModels,
   ...analysisModels,
   ...nameModels,
   ...linkModels,
   ...markModels,
-];
+]);
 
 /// Models for translation, the better ones for a pair of languages first.
 const models = [
