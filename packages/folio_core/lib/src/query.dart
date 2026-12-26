@@ -276,6 +276,7 @@ class _Test {
       return _BoundTest(pack, [
         _Matches(pack.layer('form')!, folded, pack.info.language),
         if (pack.layer('word') case final w?) _Matches(w, folded, pack.info.language),
+        if (pack.layer('$editionLayer~') case final e?) _Matches(e, folded, pack.info.language),
       ]);
     }
     // Glosses are only indexed folded, so `gloss=` means the same as `gloss:`.

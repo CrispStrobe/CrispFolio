@@ -439,9 +439,14 @@ final List<Command> _studyCommands = [
         'text, leaving the diplomatic text layer untouched. Applies optional long-s and ligature '
         'normalisation, an abbreviation table (pattern, expansion, kind, note), vocalic V in '
         'all-caps Latin words, and a reviewed house spelling map (form, edition, reason) with '
-        'KEEP rows and a proper-name allowlist.',
+        'KEEP rows and a proper-name allowlist. Or, with `from`, writes out the abbreviations of an '
+        'old Latin print (cōtractū, contractum) by what other Latin texts have between the same words.',
     const [
       _text,
+      Param(
+        'from',
+        'Latin texts that tell what abbreviations stand for, separated by commas, or all',
+      ),
       Param(
         'abbreviations',
         'TSV abbreviation table: pattern, expansion, kind (literal|token|regex), note',
