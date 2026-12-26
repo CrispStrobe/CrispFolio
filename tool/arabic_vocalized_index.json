@@ -384,5 +384,37 @@
     "licence": "CC-BY-SA-4.0",
     "passages": 622,
     "revision": "621cdddc983baab0b75d00c70bf60680f51898ac"
+  },
+  {
+    "id": "ibn-ajurrum/al-ajurrumiyya/arabic-wikisource/ar-vocalized",
+    "author": "Ibn Āǧurrūm",
+    "title": "Al-Āǧurrūmiyya (1324 AH print)",
+    "source": "arabic-wikisource",
+    "variant": "ar-vocalized",
+    "path": "authors/ibn-ajurrum/works/al-ajurrumiyya/arabic-wikisource/ar-vocalized.csv",
+    "sha256": "8abc22ac94d607ed1123038f38aa452ee49585b355dd013f92ab942ba74c5734",
+    "bytes": 26672,
+    "credit": "Ibn Āǧurrūm; Arabic Wikisource contributors, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Attribution per page/revision and contributor history: wiki-source-pages.json. Layout, basmala template and printer's colophon removed; whitespace segmented; no inferred diacritics. CC BY-SA 4.0 applies to the adaptation.",
+    "source_url": "https://ar.wikisource.org/wiki/%D8%A7%D9%84%D8%A2%D8%AC%D8%B1%D9%88%D9%85%D9%8A%D8%A9%20%D9%81%D9%8A%20%D9%82%D9%88%D8%A7%D8%B9%D8%AF%20%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+    "notes": "Printed text, scan pages 2–21 inclusive. Title page 1 and publisher advertisements 22–24 excluded. Colophon preserved in original wikitext but not in reader text. Page 4 awaits correction on Wikisource. Source diacritics sometimes differ from print. No editorial corrections applied. Edition dated 1324 AH (1906 CE); 2 pages validated, 17 proofread, 1 awaiting correction. Tier B, separately downloadable; unassigned split.",
+    "licence": "CC-BY-SA-4.0",
+    "passages": 62,
+    "revision": "a1c0d1b07a741a954696c12e4e4fea43816fd4d8"
+  },
+  {
+    "id": "al-tusi/tahdhib-al-ahkam/thaqalayn/ar-vol-1-vocalized",
+    "author": "Abū Ǧaʿfar al-Ṭūsī",
+    "title": "Tahḏīb al-aḥkām, vol. 1 (reports)",
+    "source": "thaqalayn",
+    "variant": "ar-vol-1-vocalized",
+    "path": "authors/al-tusi/works/tahdhib-al-ahkam/thaqalayn/ar-vol-1-vocalized.csv",
+    "sha256": "65143f76e65918cba15fbc3de4e0016297afa67f778b674b3ff6451a249fe433",
+    "bytes": 1332850,
+    "credit": "Abū Ǧaʿfar al-Ṭūsī, Tahḏīb al-aḥkām, vol. 1. Source: Stichting Thaqalayn, https://thaqalayn.com/book/41, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Arabic reports extracted in reference order, whitespace folded. Commentary, translations and grades excluded. No inferred marks.",
+    "source_url": "https://thaqalayn.com/book/41",
+    "notes": "Reports only. Source vocalization unverified. References give volume identifier, book, chapter and report.",
+    "licence": "CC-BY-4.0",
+    "passages": 1541,
+    "revision": "58f9fcc191153ff586923e3da182b943306f7add"
   }
 ]

@@ -434,6 +434,9 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 const _medievalCommit = 'e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3';
 
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
+  if (work.id.startsWith('medieval-tei.leipzig-')) {
+    return importTei(await _verifiedWitness(work, fetch), info);
+  }
   final revision = work.id.startsWith('medieval-tei')
       ? 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3'
       : _medievalCommit;
@@ -475,11 +478,26 @@ Future<ImportResult> _sefariaWork(PackInfo info, Work work, Loader fetch) async 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
 
-Future<String> _verifiedHistoricalText(Work work, Loader fetch) async {
+Future<String> _verifiedWitness(Work work, Loader fetch) {
+  final [path, revision, digest] = work.place.split('|');
+  return _checkedText(work, fetch, path, revision, digest);
+}
+
+Future<String> _verifiedHistoricalText(Work work, Loader fetch) {
   final [path, digest, ...] = work.place.split('|');
+  return _checkedText(work, fetch, path, _historicalCorpusCommit, digest);
+}
+
+Future<String> _checkedText(
+  Work work,
+  Loader fetch,
+  String path,
+  String revision,
+  String digest,
+) async {
   final uri = Uri.https(
     'huggingface.co',
-    '/datasets/cstr/crispfolio-sources/resolve/$_historicalCorpusCommit/$path',
+    '/datasets/cstr/crispfolio-sources/resolve/$revision/$path',
   );
   final bytes = await fetch.bytes(uri);
   if (sha256.convert(bytes).toString() != digest) {
@@ -1241,17 +1259,18 @@ final List<Collection> collections = [
     title: 'Medieval historical prints',
     about: 'OCR of early editions, sermons and Sentences commentaries',
     licence: 'LicenseRef-Public-Domain',
-    credit: 'Internet Archive and contributing libraries',
+    credit: 'Internet Archive, Badische Landesbibliothek and contributing libraries',
     source: 'https://archive.org',
-    build: (info, work, fetch) async => importOcr(
-      await fetch(
-        Uri.https(
-          'huggingface.co',
-          '/datasets/cstr/crispfolio-sources/resolve/66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579/${work.place}',
-        ),
-      ),
-      info,
-    ),
+    build: (info, work, fetch) async {
+      if (work.id.startsWith('medieval-ocr.blb-')) {
+        return importOcr(await _verifiedWitness(work, fetch), info);
+      }
+      final uri = Uri.https(
+        'huggingface.co',
+        '/datasets/cstr/crispfolio-sources/resolve/66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579/${work.place}',
+      );
+      return importOcr(await fetch(uri), info);
+    },
   ),
   Collection(
     id: 'historical-arabic-judaica',
@@ -1267,8 +1286,8 @@ final List<Collection> collections = [
   ),
   Collection(
     id: 'medieval-tei',
-    title: 'Medieval Latin critical editions',
-    about: 'Jan Hus (attributed), Proice omnia ista, with three manuscript witnesses',
+    title: 'Medieval editions and manuscript excerpts',
+    about: 'Proice omnia ista and partial transcriptions of Leipzig manuscripts',
     licence: 'CC-BY-4.0',
     credit: 'Petra Mutlová and Zuzana Čermáková Lukšová, Masaryk University',
     source: 'https://zenodo.org/records/18331542',
@@ -1280,7 +1299,9 @@ final List<Collection> collections = [
     about: 'Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis',
     licence: 'CC-BY-NC-SA-4.0',
     credit: 'Latin Text Archive and Digital Latin Library',
-    source: 'https://huggingface.co/datasets/cstr/crispfolio-sources/tree/e68d8c753a50a6882c79d26522cb3b8cf94a6ed3',
+    source:
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/tree/'
+        'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3',
     notes: const [
       'Noncommercial use. See each edition for attribution, licence and revision status.',
       'The original XML preserves the apparatus. Draft readings require verification.',

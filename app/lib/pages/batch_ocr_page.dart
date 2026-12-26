@@ -210,6 +210,7 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
       final book = _book;
       final bytes = switch (suffix) {
         'folio' => book.pack(),
+        'txt' => Uint8List.fromList(utf8.encode(book.readingText)),
         'tei.xml' => Uint8List.fromList(utf8.encode(book.tei())),
         'alto.xml' => Uint8List.fromList(utf8.encode(book.alto())),
         _ => Uint8List.fromList(
@@ -360,6 +361,7 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
                 children: [
                   for (final (label, suffix) in [
                     ('CrispFolio', 'folio'),
+                    ('TXT', 'txt'),
                     ('TEI', 'tei.xml'),
                     ('ALTO', 'alto.xml'),
                     ('JSON', 'json'),

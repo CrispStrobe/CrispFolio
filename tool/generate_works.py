@@ -895,6 +895,25 @@ def vetera_novis_safe():
                   w['title'], 'PG 3 (1857) · Latin TEI', w['file'], w['licence'], w['credit'])
 
 
+def medieval_witnesses(collection):
+    batches = json.loads(read(HERE + '/tool/medieval_witness_published.json'))
+    for batch in batches:
+        revision = batch['revision']
+        if not re.fullmatch(r'[0-9a-f]{40}', revision):
+            raise ValueError('Unpinned witness batch')
+        for w in batch['files']:
+            if w['id'].split('.')[0] != collection:
+                continue
+            ocr = collection == 'medieval-ocr'
+            expected = 'LicenseRef-Public-Domain' if ocr else 'CC0-1.0'
+            if (w['licence'] != expected or not w['path'].endswith('-ocr.txt' if ocr else '-tei.xml')
+                    or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']) or w['bytes'] <= 0):
+                raise ValueError('Unverified witness ' + w['id'])
+            place = '|'.join((w['path'], revision, w['sha256']))
+            yield row(w['id'], w['language'], w['bytes'], w['author'], w['title'], w['edition'],
+                      place, expected, w['credit'], description=w['notes'], source_url=w['url'])
+
+
 def medieval_priority(collection):
     receipt = json.loads(read(HERE + '/tool/medieval_priority_published.json'))
     for w in receipt['files']:
@@ -905,6 +924,8 @@ def medieval_priority(collection):
             raise ValueError('Unverified medieval edition ' + w['id'])
         yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
                   w['path'], w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
+    if collection == 'medieval-tei':
+        yield from medieval_witnesses(collection)
 
 
 def medieval_ocr():
@@ -933,6 +954,8 @@ def medieval_ocr():
                                 'Repeated leaves retained. '
                                 'Printed collection attribution only. Individual texts may have other authors.')
                 yield reviewed
+
+    yield from medieval_witnesses('medieval-ocr')
 
 
 def vetera_novis_sa():

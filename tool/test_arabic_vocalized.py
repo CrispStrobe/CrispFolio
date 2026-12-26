@@ -16,6 +16,14 @@ class ArabicVocalizedTests(unittest.TestCase):
         self.rows = [("1", 'قَالَ: "عِلْمٌ"'), ("2", "فِي الْبَيْتِ")]
         self.meta = dict(author_id="author", author="Author", work_id="work", title="Work")
 
+    def test_persian_kaf_and_yeh_stay_inside_arabic_words(self):
+        rows = [("1", "لَیْسَ الْخَبَرُ کَالْمُعَایَنَةِ")]
+        self.assertEqual(lexical(rows[0][1]), "لیس الخبر کالمعاینة")
+        self.assertEqual(stats(rows), dict(
+            words=3, marked_words=3, vowelled_words=3, final_mark_words=3,
+            letters=17, marked_letters=14))
+        self.assertEqual(lexical("کی یَک ک"), "کی یک ک")
+
     def test_roundtrip_keeps_marks_and_quotes(self):
         raw = csv_bytes(self.rows)
         self.assertEqual(list(csv.reader(io.StringIO(raw.decode()))),

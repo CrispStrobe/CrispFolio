@@ -35,7 +35,7 @@ List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[
 
 void main() {
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
-    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 23)]) {
+    for (final (name, count) in [('hq-arabic', 127), ('hq-hebrew', 14), ('arabic-vocalized', 25)]) {
       final collection = named(name);
       final works = await worksOf(collection);
       expect(works, hasLength(count));
@@ -91,8 +91,29 @@ void main() {
   test('historical OCR keeps each edition and resolves its own Archive record', () async {
     final collection = named('medieval-ocr');
     final works = await worksOf(collection);
-    expect(works, hasLength(62));
-    expect(works.map((w) => w.place).toSet(), hasLength(60));
+    expect(works, hasLength(155));
+    expect(works.map((w) => w.place).toSet(), hasLength(153));
+    final prints = works.where((w) => w.id.startsWith('medieval-ocr.blb-'));
+    expect(prints, hasLength(93));
+    for (final work in prints) {
+      final [path, revision, digest] = work.place.split('|');
+      expect(path, endsWith('-ocr.txt'));
+      expect(digest, hasLength(64));
+      if (work.id == 'medieval-ocr.blb-7621173') {
+        expect(revision, '82fa6be7c03ec5cadd94d5034b4cdb7829e852d1');
+        expect(path, endsWith('/sentences-commentary-book-1/blb-7621173/la-ocr.txt'));
+      }
+      final entry = collection.entry(work);
+      expect(entry.info().source, startsWith('https://digital.blb-karlsruhe.de/'));
+      await expectLater(
+        entry.build((uri, {range}) async {
+          expect(uri.host, 'huggingface.co');
+          expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+          return utf8.encode('Different scan');
+        }),
+        throwsFormatException,
+      );
+    }
     for (final witness in ['cgsyeo2ovmac', 'r8njpc49ky8c']) {
       final albert = works.where((w) => w.id.startsWith('medieval-ocr.ia-bub-gb-$witness'));
       final volume = corpusOf([
@@ -786,11 +807,27 @@ void main() {
       final collection = named(id);
       final works = await worksOf(collection);
       final store = id == 'medieval-tei';
-      expect(works, hasLength(store ? 1 : 49));
+      expect(works, hasLength(store ? 5 : 49));
       for (final work in works) {
         final entry = collection.entry(work);
         expect(entry.info().licence.storeSafe, store);
         expect(entry.info().licence.openCorpus, isTrue);
+        if (work.id.startsWith('medieval-tei.leipzig-')) {
+          final [path, revision, digest] = work.place.split('|');
+          expect(revision, '31db3a44cca6cb67ec70dcf44bc4764a37eeac01');
+          expect(digest, hasLength(64));
+          expect(path, endsWith('-tei.xml'));
+          expect(entry.info().licence.id, 'CC0-1.0');
+          await expectLater(
+            entry.build((uri, {range}) async {
+              expect(uri.host, 'huggingface.co');
+              expect(uri.path, '/datasets/cstr/crispfolio-sources/resolve/$revision/$path');
+              return utf8.encode('Different transcription');
+            }),
+            throwsFormatException,
+          );
+          continue;
+        }
         await entry.build((uri, {range}) async {
           expect(uri.host, 'huggingface.co');
           expect(uri.pathSegments[4], 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3');

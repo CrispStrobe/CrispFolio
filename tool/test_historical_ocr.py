@@ -26,6 +26,16 @@ SAMPLE = {
 
 
 class HistoricalOcrTests(unittest.TestCase):
+    def test_continuous_reading(self):
+        def page(n, lines, kind="paragraph"):
+            return {"page": {"printed_page": str(n), "blocks": [{"type": kind, "lines": lines}]}}
+        a = page(1, ["Vor-", "und Nachteil. -", "Particular=", "Concilien. Ge⸗"])
+        self.assertEqual(ho.continuous_reading([a, page(2, ["ſchichte"])]),
+                         "Vor- und Nachteil. - Particular-Concilien. Geschichte")
+        self.assertTrue(ho.continuous_reading([a, page(3, ["ſchichte"])]).endswith("Ge⸗\n\nschichte"))
+        self.assertTrue(ho.continuous_reading([a, page(2, ["text"], "footnote")]).endswith("Ge⸗\n\ntext"))
+        self.assertTrue(ho.diplomatic_page_text(a).endswith("Concilien. Ge⸗"))
+
     def test_extract_json_object_from_fenced_response(self):
         raw = "Here is the result:\n```json\n{\"page\": {\"blocks\": []}}\n```\nDone."
         self.assertEqual({"page": {"blocks": []}}, ho.extract_json_object(raw))
@@ -51,6 +61,12 @@ class HistoricalOcrTests(unittest.TestCase):
             manifest.write_text(json.dumps([{"id": "../escape", "image": "pages.json"}]))
             with self.assertRaisesRegex(SystemExit, "unsafe page id"):
                 ho.collect_sources([], manifest)
+
+    def test_nested_review(self):
+        raw = {"page": {"review": {"confidence": "high", "changes": [], "notes": []}}}
+        self.assertEqual("high", ho.normalise_review(raw)["confidence"])
+        for bad in (None, {}, {"confidence": "maybe"}):
+            self.assertTrue(ho.validate_review(ho.normalise_review({**raw, "review": bad})))
 
     def test_validate_review_requires_known_confidence(self):
         self.assertEqual(["review object missing or confidence invalid"], ho.validate_review({"confidence": "unknown"}))
@@ -213,7 +229,13 @@ class HistoricalOcrTests(unittest.TestCase):
             opts.force = False
             source = ho.PageSource("drey_p121", image, leaf="n130")
             self.assertEqual("n130", ho.process_page(source, opts)["source"]["leaf"])
+            cache = opts.out / "pages/drey_p121.json"
+            saved = json.loads(cache.read_text())
+            saved["reading"] = {"blocks": []}
+            cache.write_text(json.dumps(saved))
             opts.offline = True
+            self.assertEqual(ho.reading_blocks(saved), ho.process_page(source, opts)["reading"]["blocks"])
+            self.assertEqual([], json.loads(cache.read_text())["reading"]["blocks"])
             with self.assertRaisesRegex(ValueError, "no cached page"):
                 ho.process_page(ho.PageSource("missing", image), opts)
             with self.assertRaisesRegex(ValueError, "checksum"):

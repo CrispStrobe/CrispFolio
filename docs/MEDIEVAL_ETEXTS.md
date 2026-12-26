@@ -254,7 +254,7 @@ is gated on the actual immutable HF revision and catalogue receipt.
 ## MED-24–27 publication and reader
 
 The [HF receipt](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/e68d8c753a50a6882c79d26522cb3b8cf94a6ed3/audit/medieval_4f98896c4e67ccdeb86e14f584d77528655e6298146889631517ec2b7ce550da.json)
-supersedes the fourth-pass Hus hold. The publisher verified all 50 files on read-back.
+supersedes the fourth-pass Hus hold. All 50 files passed publisher read-back and an independent HTTP checksum check.
 The pinned reader uses one Tier A Hus edition and 49 opt-in Tier B texts
 (16 LTA files, 20 Gracilis critical texts, 13 London diplomatic texts).
 Preserve per-file revision labels. The seven London files with differing rights
@@ -266,3 +266,24 @@ included 98 item records listing PDM, OCR and ALTO. The other two records
 The registry describes candidates. Only verified HF payloads may enter the reader.
 Leipzig's CC0 transcription uses TEI sourceDoc/surface/zone/line/w.
 The importer checks shelfmark and surface count while keeping the original XML.
+
+### Verified BLB and Leipzig witnesses
+
+Both publications verified 93 BLB plain OCR and ALTO pairs, including
+Bonaventure BLB 7621173. The second publication also independently fetched and
+hashed all 148 files in its batch. Six reviewed downloads failed with connection
+refusals (7475013, 7476362, 7868865, 7589090, 7621165, 7559114).
+Catalogue discovery returned no usable records at offsets 1, 101 or 201, so
+coverage beyond the reviewed records is unverified. Two items in the first
+catalogue page lacked paired downloads. These records are outside the reader.
+
+The four CC0 Leipzig excerpts are UB Ms 687, 688, 758 and 762. The reader parses
+each transcribed line in the original documentary TEI and retains the folio
+and canvas reference. Coverage is 5, 26, 15 and 5 surfaces respectively.
+
+- [HF receipt](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/82fa6be7c03ec5cadd94d5034b4cdb7829e852d1/audit/medieval_fba8432db94749a21a90f8b1e6b5c3b5935c4c6215818f96b272abf284d22754.json) at `82fa6be7c03ec5cadd94d5034b4cdb7829e852d1` for 21 reader entries.
+- [HF receipt](https://huggingface.co/datasets/cstr/crispfolio-sources/blob/31db3a44cca6cb67ec70dcf44bc4764a37eeac01/audit/medieval_171498db3cf76909a69e4f65907808e59d70e762c7a4eafb3a92dd2c16936f2c.json) at `31db3a44cca6cb67ec70dcf44bc4764a37eeac01` for 76 reader entries.
+
+The reader checks SHA-256 for each new plain OCR or TEI file. ALTO remains
+archival, with file sizes and digests recorded in the receipt. Each earlier
+reader entry retains its original revision.

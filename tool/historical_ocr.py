@@ -478,6 +478,10 @@ def normalise_page(raw: Any) -> dict[str, Any]:
 
 def normalise_review(raw: Any) -> dict[str, Any]:
     review = raw.get("review") if isinstance(raw, dict) else None
+    # Some image models put the review beside blocks inside the page.
+    # An explicit top-level review always wins, even when malformed.
+    if isinstance(raw, dict) and "review" not in raw and isinstance(raw.get("page"), dict):
+        review = raw["page"].get("review")
     if not isinstance(review, dict):
         return {"confidence": "unknown", "changes": [], "notes": ["review object missing"]}
     confidence = str(review.get("confidence", "unknown")).strip().lower() or "unknown"
@@ -598,22 +602,50 @@ def diplomatic_page_text(page: dict[str, Any]) -> str:
     return "\n\n".join(parts)
 
 
+_SPLIT = re.compile(r"[^\W\d_][⸗=¬-]$")
+_ELISION = re.compile(r"^(?:und|oder|bzw|bis)\b")
+
+
+def _join_split(left: str, right: str) -> bool:
+    return bool(_SPLIT.search(left) and right and right[0].isalpha()
+                and not _ELISION.match(right))
+
+
 def normalise_reading_lines(lines: list[str]) -> str:
-    """Fold long s, join line-ended compounds, collapse whitespace for reading."""
-    joined = ""
+    """Keep punctuation, suspended compounds and lexical capitalised joins."""
+    parts: list[str] = []
     for raw in lines:
-        line = re.sub(r"\s+", " ", raw).strip()
+        line = " ".join(raw.split())
         if not line:
             continue
-        if not joined:
-            joined = line
-            continue
-        if re.search(r"[⸗=¬-]\s*$", joined):
-            joined = re.sub(r"[⸗=¬-]\s*$", "", joined) + line
-        else:
-            joined += " " + line
-    joined = unicodedata.normalize("NFC", joined.replace("ſ", "s"))
-    return joined.strip()
+        if parts and _join_split(parts[-1], line):
+            parts[-1] = parts[-1][:-1] + ("-" if line[0].isupper() else "")
+        elif parts:
+            parts.append(" ")
+        parts.append(line)
+    return unicodedata.normalize("NFC", "".join(parts).replace("ſ", "s"))
+
+
+def continuous_reading(records: list[dict[str, Any]]) -> str:
+    """Bridge only explicit paragraph splits on consecutive printed pages."""
+    groups: list[list[str]] = []
+    previous = None
+    last_type = None
+    for record in records:
+        page = record["page"]
+        label = str(page.get("printed_page"))
+        number = int(label) if label.isdecimal() else None
+        for i, block in enumerate(page["blocks"]):
+            lines = block_full_lines(block)
+            if (i == 0 and previous is not None and number == previous + 1
+                    and last_type == block["type"] == "paragraph"
+                    and groups[-1] and lines and _join_split(groups[-1][-1], lines[0])):
+                groups[-1].extend(lines)
+            else:
+                groups.append(lines)
+            last_type = block["type"]
+        previous = number if page["blocks"] else None
+    return "\n\n".join(normalise_reading_lines(lines) for lines in groups)
 
 
 def reading_blocks(page: dict[str, Any]) -> list[dict[str, Any]]:
@@ -786,6 +818,7 @@ def process_page(source: PageSource, opts: Options, log: Any = None) -> dict[str
         errors.extend(validate_review(cached["review"]))
         cached["validation"] = {"ok": not errors, "errors": errors, "warnings": warnings}
         cached["metrics"] = page_metrics(cached)
+        cached["reading"] = {"blocks": reading_blocks(cached)}
         if log:
             log(f"CACHED {source.id}")
         return cached
@@ -1224,6 +1257,9 @@ def write_combined_outputs(records: list[dict[str, Any]], opts: Options, log: An
     alto_dir.mkdir(parents=True, exist_ok=True)
     (tei_dir / f"{opts.book_id}.tei.xml").write_text(build_tei(records, opts), encoding="utf-8")
     (alto_dir / f"{opts.book_id}.alto.xml").write_text(build_alto(records, opts), encoding="utf-8")
+    reading_dir = opts.out / "reading"
+    reading_dir.mkdir(parents=True, exist_ok=True)
+    (reading_dir / f"{opts.book_id}.txt").write_text(continuous_reading(records), encoding="utf-8")
     pack_path = build_folio_pack(opts, log=log)
     manifest = build_manifest(records, opts)
     if pack_path is not None:
