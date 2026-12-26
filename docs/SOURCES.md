@@ -542,3 +542,7 @@ Names in Latin, German, English and French come from the pipelines that analyse 
   store-safe. Perseids' `lsj-js` code is MIT, but its vendored LSJ JSON comes from an Archive.org
   upload whose own rights statement is not enough to treat the text as cleared; use Perseus's
   `lexica` terms for any full LSJ distribution.
+
+### Scholarly medieval e-texts (MED-17–23)
+
+See [MEDIEVAL_ETEXTS.md](MEDIEVAL_ETEXTS.md) for per-edition admission, high-quality TEI download inventory, publication verification and remaining discovery-only sources. The new catalogues use the reviewed openMGH and School of Salamanca edition headers, not raw OCR.

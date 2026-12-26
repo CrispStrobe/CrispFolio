@@ -345,6 +345,30 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
       info,
     );
 
+// Edition payloads are hash-verified at publication. The source dataset
+// preserves the original TEI and each readable volume separately.
+const _medievalCommit = 'e5fb8b807f6e71cbb75c7d49a0fa269c519cb131';
+
+Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
+  var document = 0;
+  return importTei(
+    await fetch(
+      Uri.https(
+        'huggingface.co',
+        '/datasets/cstr/crispfolio-sources/resolve/$_medievalCommit/${work.place}',
+      ),
+    ),
+    info,
+    paragraphs: true,
+    // Charter corpora may omit numbering on sibling TEI texts. Use unique
+    // document-order references without altering the mirrored source.
+    prepare: (text) {
+      document++;
+      if (text.getAttribute('n') == null) text.setAttribute('n', '$document');
+    },
+  );
+}
+
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.
 const _catalogCommit = 'f6bef505cf1e977965a31dbbe545a1c726bb13e1';
@@ -1131,6 +1155,33 @@ final List<Collection> collections = [
       ),
       info,
     ),
+  ),
+  Collection(
+    id: 'openmgh',
+    title: 'openMGH: medieval edition texts',
+    about: 'Medieval theological, political and historical texts in scholarly TEI editions',
+    licence: 'CC-BY-4.0',
+    credit: 'Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB)',
+    source: 'https://www.mgh.de/en/digital-mgh/openmgh',
+    notes: const [
+      'Publisher-supplied TEI edition texts; not raw OCR. Collections are indexed by printed volume.',
+      'The original TEI retains the editorial structure, page markers and annotations.',
+    ],
+    build: _medievalEtext,
+  ),
+  Collection(
+    id: 'salamanca',
+    title: 'School of Salamanca',
+    about: 'Approved or revised early modern scholastic editions in Latin and other languages',
+    licence: 'CC-BY-4.0',
+    credit: 'The School of Salamanca, Akademie der Wissenschaften und der Literatur Mainz',
+    source: 'https://www.salamanca.school/works.html',
+    notes: const [
+      'Only explicitly CC BY 4.0 editions with approved or revised transcription status.',
+      'Multivolume works are divided into individual printed volumes for reading. '
+          'Original TEI remains in the source dataset.',
+    ],
+    build: _medievalEtext,
   ),
   Collection(
     id: 'vetera-novis',
