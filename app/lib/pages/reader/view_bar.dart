@@ -193,6 +193,7 @@ class _ViewBar extends StatelessWidget {
     final edition = allOpen.any(
       (p) => p.layerNames.contains(editionLayer) || hasDiplomaticAnnotations(p),
     );
+    final places = allOpen.any((p) => p.places.isNotEmpty);
     final caseEndings = allOpen.any(
       (p) =>
           hasCaseEndings(p.info.language) &&
@@ -215,6 +216,7 @@ class _ViewBar extends StatelessWidget {
         glosses ||
         points ||
         edition ||
+        places ||
         caseEndings ||
         arabic ||
         hebrew ||
@@ -371,6 +373,9 @@ class _ViewBar extends StatelessWidget {
                       case 'edition':
                         shelf.showEdition = !shelf.showEdition;
                         unawaited(shelf.saveSettings());
+                      case 'places':
+                        shelf.showPlaces = !shelf.showPlaces;
+                        unawaited(shelf.saveSettings());
                       case 'case':
                         shelf.showCaseEndings = !shelf.showCaseEndings;
                         unawaited(shelf.saveSettings());
@@ -448,6 +453,7 @@ class _ViewBar extends StatelessWidget {
                     if (points)
                       _checkItem('points', tr('Added points and accents'), shelf.showPoints),
                     if (edition) _checkItem('edition', tr('Edition text'), shelf.showEdition),
+                    if (places) _checkItem('places', tr('Columns and leaves'), shelf.showPlaces),
                     if (caseEndings) _checkItem('case', tr('Case endings'), shelf.showCaseEndings),
                     if (arabic) ...[
                       _checkItem(

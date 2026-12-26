@@ -22,6 +22,7 @@ class PassageText extends StatefulWidget {
     this.caseEndings = true,
     this.edition = false,
     this.diplomatic = false,
+    this.places = false,
     this.citations = const [],
     this.onWord,
     this.onCitation,
@@ -57,6 +58,9 @@ class PassageText extends StatefulWidget {
   /// uncertain underdots, and supplied brackets) from passage annotations.
   final bool diplomatic;
 
+  /// Whether to show where the columns and leaves of the print begin: `823 B`, `12rb`.
+  final bool places;
+
   /// Verified inline citations in this passage that link to installed texts.
   final List<ResolvedCitation> citations;
   final void Function(int token)? onWord;
@@ -64,6 +68,28 @@ class PassageText extends StatefulWidget {
 
   @override
   State<PassageText> createState() => _PassageTextState();
+}
+
+/// What to show before the words of [pack] from [from] up to [to] at which a column or a leaf begins.
+/// Where the text is that of several books, the siglum of each stands before its place.
+Map<int, String> _placesIn(Pack pack, int from, int to) {
+  final out = <int, String>{};
+  for (final MapEntry(key: book, value: marks) in pack.places.entries) {
+    var low = 0, high = marks.length;
+    while (low < high) {
+      final middle = (low + high) >> 1;
+      marks[middle].start < from ? low = middle + 1 : high = middle;
+    }
+    for (var i = low; i < marks.length && marks[i].start < to; i++) {
+      // Of a column and its first part only the last is shown.
+      if (i + 1 < marks.length && marks[i + 1].start == marks[i].start) continue;
+      final place = shownPlace(marks[i]);
+      if (place == null) continue;
+      final shown = pack.places.length > 1 && book.isNotEmpty ? '$book $place' : place;
+      out.update(marks[i].start, (before) => '$before · $shown', ifAbsent: () => shown);
+    }
+  }
+  return out;
 }
 
 class _PassageTextState extends State<PassageText> {
@@ -143,6 +169,9 @@ class _PassageTextState extends State<PassageText> {
     final passageNotes = widget.diplomatic && passage != null
         ? pack.annotationsOf(passage)
         : const <Annotation>[];
+    final places = widget.places && passage != null
+        ? _placesIn(pack, widget.from, widget.to)
+        : null;
     final refPrefix = passage == null ? '' : '${pack.refs[passage]}.';
     _offsets.clear();
     _wordLengths.clear();
@@ -237,6 +266,23 @@ class _PassageTextState extends State<PassageText> {
     writePiece(widget.lead, widget.lead.length, null, false);
 
     for (var t = widget.from; t < widget.to; t++) {
+      if (places?[t] case final place?) {
+        flush(null);
+        // With spaces that do not end a line within it.
+        final shown = '${place.replaceAll(' ', '\u00a0')}\u2002';
+        spans.add(
+          TextSpan(
+            text: shown,
+            style: TextStyle(
+              color: colors.primary,
+              fontSize: (widget.style.fontSize ?? 16) * .7,
+              fontFeatures: const [FontFeature.liningFigures()],
+              fontStyle: FontStyle.normal,
+            ),
+          ),
+        );
+        length += shown.length;
+      }
       if (passageNotes.isNotEmpty) {
         for (final a in passageNotes) {
           if (a.start != t || a.end != t) continue;

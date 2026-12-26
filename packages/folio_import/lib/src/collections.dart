@@ -1054,8 +1054,8 @@ final List<Collection> collections = [
       at: _latinPacks,
       notes: const [
         _correctedNote,
-        'The Paris 1514 Opera of Nicholas of Cusa, all three volumes, with De docta ignorantia, De '
-            'coniecturis, De visione Dei and the other works. Abbreviations that are clear are '
+        'The Paris 1514 Opera of Nicholas of Cusa, volumes 1 and 3, with De docta ignorantia, De '
+            'coniecturis, De visione Dei and De concordantia catholica. The scan lacks volume 2 (sermons, mathematics). Abbreviations that are clear are '
             'written out in the edition text; the others stay as printed, and many of those are misread.',
       ],
     ),

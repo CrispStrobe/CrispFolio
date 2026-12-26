@@ -37,7 +37,7 @@ import 'web_texts.dart' show TextPage;
 /// The pages have lost most headings with the number `V` and `L`. `+CAPUT V:WORDS` puts one back
 /// before the first place that has these words, and before the number of their paragraph.
 ///
-/// The columns of Migne become marks, by which `42.819` is found. [volume] is
+/// The columns of Migne and their parts become marks, by which `42.819` and `42.819B` are found. [volume] is
 /// their volume whatever the pages say, one of which is wrong. The part of a page
 /// is the number of the largest division it holds.
 ImportResult importMigne(
@@ -414,6 +414,9 @@ class _Migne {
   /// The letters within a column (`0307A`, `0307B`) are not marked.
   String? _lastColumn;
 
+  /// The letter of the last part of a column.
+  String _lastPart = 'A';
+
   int _levelOf(RegExpMatch m) => [
     for (var i = 0; i < words.length; i++) i,
   ].firstWhere((i) => m.namedGroup('n$i') != null || _isBible(i) && m.namedGroup('h$i') != null);
@@ -676,9 +679,17 @@ class _Migne {
 
   void _markColumn(RegExpMatch m) {
     final volume = _given ?? m[1] ?? _named, column = int.parse(m[2] ?? m[3] ?? m[4]!);
-    if (volume == null || '$volume.$column' == _lastColumn) return;
-    _lastColumn = '$volume.$column';
-    _marks.add((at: _text.length, type: 'milestone', data: {'unit': 'PL', 'n': '$volume.$column'}));
+    if (volume == null) return;
+    final whole = '$volume.$column', letter = _part.firstMatch(m[0]!)?[1] ?? 'A';
+    for (final n in [
+      if (whole != _lastColumn) whole,
+      // The first letter stands where the column begins.
+      if ((whole, letter) != (_lastColumn, _lastPart) && letter != 'A') '$whole$letter',
+    ]) {
+      _marks.add((at: _text.length, type: 'milestone', data: {'unit': 'PL', 'n': n}));
+    }
+    _lastColumn = whole;
+    _lastPart = letter;
   }
 
   void _begin(String ref) {
@@ -789,6 +800,9 @@ final _dashes = RegExp(r'^[\s—-]+');
 final _column = RegExp(
   r'(\d{2,3})\.(\d{4}|\d{3}(?=[A-D]\|))[A-D]?\|?|p\. (\d{4})[A-D]?\||[(\[](\d{4})[A-D]?[)\]]',
 );
+
+/// The letter of a part of a column: `42.0819B|`.
+final _part = RegExp(r'\d([A-D])');
 
 /// The end of a sentence, not of an abbreviation as in `(Galat. II)`.
 final _sentence = RegExp(

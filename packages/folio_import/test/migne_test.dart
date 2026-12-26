@@ -287,7 +287,11 @@ void main() {
         'p. 0029| Duo.\n\n1 MONITUM PRAEVIUM. Editor';
     final pack = open([page(text)], 'LIBER,¶');
     expect([for (var i = 0; i < 2; i++) pack.passageText(i).trim()], ['Unum idem.', 'Duo.']);
-    expect([for (final a in pack.annotations) a.data['n']].nonNulls, ['111.28', '120.29']);
+    expect([for (final a in pack.annotations) a.data['n']].nonNulls, [
+      '111.28',
+      '111.28B',
+      '120.29',
+    ]);
   });
 
   test('numbers with long texts have paragraphs, and a book may lack its first number', () {

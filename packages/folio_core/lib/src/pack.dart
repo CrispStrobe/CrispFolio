@@ -1,8 +1,10 @@
 import 'dart:convert';
+import 'dart:math' show max;
 import 'dart:typed_data';
 
 import 'fold.dart';
 import 'licence.dart';
+import 'places.dart';
 import 'quran.dart';
 import 'refs.dart';
 import 'unicode.dart';
@@ -378,7 +380,19 @@ class Pack {
           if (heading.hasMatch(refs[i])) i,
       ];
     }
+    // Both ends are there, but the wrong way round.
+    if (ref.split(RegExp('[-–]')) case [
+      final a,
+      final b,
+    ] when _markedAs(a).isNotEmpty && _markedAs(b, after: a).isNotEmpty) {
+      return found;
+    }
     final numbers = ref.replaceAll(_quarter, '');
+    // Where the parts of a page are marked, `514a` and `514b`, there is no `514c`.
+    final (marks, first) = _marks;
+    if (first[numbers.trim()] case final at? when marks[at].data['n'] != numbers.trim()) {
+      return found;
+    }
     final near = numbers == ref ? found : _resolve(numbers);
     return near.isEmpty && isQuran(this) ? resolveQuran(this, ref) : near;
   }
@@ -409,10 +423,8 @@ class Pack {
     if (single.isNotEmpty) return single;
     final parts = ref.split(RegExp('[-–]'));
     if (parts.length != 2) {
-      final found = marked(ref.trim());
-      if (found.isNotEmpty) return found;
-      final again = marked(normaliseRef(ref, info.references));
-      return again.isNotEmpty ? again : _findNamed(ref);
+      final found = _markedAs(ref);
+      return found.isNotEmpty ? found : _findNamed(ref);
     }
     // A name may have a hyphen of its own.
     final whole = _findNamed(ref);
@@ -421,8 +433,7 @@ class Pack {
     final to = normaliseRef(parts[1], info.references).split('.');
     var first = find(from);
     if (first.isEmpty) {
-      first = marked(parts[0].trim());
-      if (first.isEmpty) first = marked(from);
+      first = _markedAs(parts[0]);
       if (first.isEmpty) {
         if (_named(parts[0]) case final name?) first = find(from = name);
       }
@@ -437,11 +448,36 @@ class Pack {
       }
     }
     final endRaw = parts[1].trim();
-    var last = marked(endRaw);
-    if (last.isEmpty) last = marked(normaliseRef(endRaw, info.references));
+    var last = _markedAs(endRaw, after: parts[0]);
     if (last.isEmpty) last = _findNamed(endRaw);
     if (last.isNotEmpty) {
       return [for (var i = first.first; i <= last.last; i++) i];
+    }
+    return const [];
+  }
+
+  /// The passages at a mark as a reader writes it. The end of a range may leave out what it shares
+  /// with its beginning [after]: `823 B-C`, `12rb-va`.
+  List<int> _markedAs(String ref, {String? after}) {
+    if (after != null) {
+      final from = writtenPlace(after);
+      final whole = from == null ? null : RegExp(r'^(.*\.)?(\d+)([rv])?').firstMatch(from);
+      final end = ref.replaceAll(' ', '');
+      if (whole != null) {
+        final volume = whole[1] ?? '', leaf = '$volume${whole[2]}', side = whole[3];
+        for (final n in [
+          if (RegExp(r'^(?:[A-D]|[rv][a-e]?)$').hasMatch(end)) '$leaf$end',
+          if (side != null && RegExp(r'^[a-e]$').hasMatch(end)) '$leaf$side$end',
+          if (volume.isNotEmpty && !end.contains('.')) '$volume${writtenPlace(end) ?? end}',
+        ]) {
+          final found = marked(n);
+          if (found.isNotEmpty) return found;
+        }
+      }
+    }
+    for (final n in [ref.trim(), normaliseRef(ref, info.references), ?writtenPlace(ref)]) {
+      final found = marked(n);
+      if (found.isNotEmpty) return found;
     }
     return const [];
   }
@@ -510,26 +546,114 @@ class Pack {
     final marks = [
       for (final a in annotations)
         if (a.type == 'milestone' || a.type == 'page') a,
+      ..._leaves,
     ];
     final first = <String, int>{};
     for (final (i, a) in marks.indexed) {
       if (a.data['n'] case final n?) first.putIfAbsent(n, () => i);
+    }
+    // `12r` finds the leaf whose columns are marked, `S 12r` that of one of several books, and
+    // `823B` a part of a column without its volume.
+    for (final (i, a) in marks.indexed) {
+      final n = a.data['n'];
+      if (n == null || n.isEmpty) continue;
+      for (final above in placesAbove(n)) {
+        first.putIfAbsent(above, () => i);
+      }
+      if (a.data['witness'] case final book?) {
+        first.putIfAbsent('$book $n', () => i);
+        for (final above in placesAbove(n)) {
+          first.putIfAbsent('$book $above', () => i);
+        }
+      }
+      if (n.contains('.') && (isPlace(a) || isColumn(a))) {
+        final short = n.substring(n.indexOf('.') + 1);
+        if (short.contains(RegExp(r'\D'))) first.putIfAbsent(short, () => i);
+      }
     }
     return (marks, first);
   }();
 
   /// Passages from a milestone up to the next of its kind. Plato and Aristotle
   /// are cited this way: `514a` is a mark inside the numbered text.
+  ///
+  /// A mark may lie in another: `12r` goes on to the end of `12rb`, and `199.823` over the
+  /// letters of the column. Where a letter was not found, the part before it has its text.
   List<int> marked(String n) {
     final (marks, first) = _marks;
-    final at = first[n];
-    if (at == null) return const [];
+    var at = first[n], whole = n;
+    if (at == null) {
+      final m = _lettered.firstMatch(n);
+      if (m == null) return const [];
+      for (var c = m[2]!.codeUnitAt(0) - 1; at == null && c >= 0x41; c--) {
+        whole = '${m[1]}${String.fromCharCode(c)}';
+        at = first[whole];
+      }
+      // The first letter stands where the column begins, and often has no mark of its own.
+      if (at == null) whole = '${m[1]}A';
+      at ??= first[m[1]!];
+      if (at == null || !isColumn(marks[at])) return const [];
+    }
     final unit = marks[at].data['unit'], start = marks[at].start;
-    final next = marks.skip(at + 1).where((a) => a.data['unit'] == unit && a.start > start);
+    final book = marks[at].data['witness'];
+    if (book != null && whole.startsWith('$book ')) whole = whole.substring(book.length + 1);
+    // Without its volume, a part is taken as the mark has it.
+    if (isColumn(marks[at]) && marks[at].data['n']!.endsWith('.$whole')) {
+      whole = marks[at].data['n']!;
+    }
+    final next = marks
+        .skip(at + 1)
+        .where(
+          (a) =>
+              a.data['unit'] == unit &&
+              a.data['witness'] == book &&
+              a.start > start &&
+              !isPlaceWithin(a.data['n'] ?? '', whole),
+        );
     final end = next.isEmpty ? tokenCount : next.first.start;
     if (start >= end) return const [];
-    return [for (var p = passageOf(start); p <= passageOf(end - 1); p++) p];
+    final found = [for (var p = passageOf(start); p <= passageOf(end - 1); p++) p];
+    if (!isColumn(marks[at])) return found;
+    // A column may go on below a heading or notes that run across both.
+    int? from;
+    for (final a in marks.skip(at + 1).takeWhile((a) => a.start < end + _nextColumn)) {
+      if (a.start < end || a.data['unit'] != unit) continue;
+      if (isPlaceWithin(a.data['n'] ?? '', whole)) {
+        from ??= a.start;
+      } else if (from != null && a.start > from) {
+        for (var p = max(found.last + 1, passageOf(from)); p <= passageOf(a.start - 1); p++) {
+          found.add(p);
+        }
+        from = null;
+      }
+    }
+    return found;
   }
+
+  /// Within so many words, a column goes on after the one beside it.
+  static const _nextColumn = 1500;
+
+  static final _lettered = RegExp(r'^(.*\d)([A-D])$');
+
+  late final _leaves = leavesAmong(annotations);
+
+  /// The marks by which a print or a manuscript is cited, in the order of the text, by the siglum
+  /// of the book. Of two at the same place, the last one counts.
+  late final Map<String, List<Annotation>> places = () {
+    final out = <String, List<Annotation>>{};
+    for (final a in annotations.followedBy(_leaves)) {
+      if (isPlace(a)) (out[a.data['witness'] ?? ''] ??= []).add(a);
+    }
+    return {
+      for (final MapEntry(key: book, value: marks) in out.entries)
+        book: [
+          for (final (_, a)
+              in marks.indexed.toList()
+                ..sort((a, b) => a.$2.start != b.$2.start ? a.$2.start - b.$2.start : a.$1 - b.$1))
+            a,
+        ],
+    };
+  }();
 
   /// The source text of tokens [from] up to [to], without trailing space.
   String text(int from, int to) {
