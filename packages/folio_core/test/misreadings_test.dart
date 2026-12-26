@@ -266,6 +266,22 @@ void main() {
     expect(pack.layer(misreadLayer)!.value(1), 'reperiun tur');
   });
 
+  test('Greek letters, breathings and accents are misread, too', () {
+    final by = text('la', [
+      for (var i = 0; i < 4000; i++)
+        'καὶ ἐν τῇ ἁγίᾳ καθολικῇ ἐκκλησίᾳ ἔλαβεν ὁ ἄνθρωπος τοὺς νόμους ΘΕΟΣ χάριν',
+    ], 'grc');
+    final read = [
+      for (var i = 0; i < 30; i++)
+        'χαὶ ἐν τῇ ἁγίᾳ χαθολιχῇ ἐχχλησίᾳ ἔλαδεν ὁ ἄγθρωπος τοὺς νόμους θεὸς χάριν',
+    ];
+    final made = Pack.open(correctMisreadings(text('scan', read, 'grc'), [by]));
+    expect(
+      made.passageText(0).trim(),
+      'καὶ ἐν τῇ ἁγίᾳ καθολικῇ ἐκκλησίᾳ ἔλαβεν ὁ ἄνθρωπος τοὺς νόμους θεὸς χάριν',
+    );
+  });
+
   test('what was read is kept', () {
     final pack = Pack.open(correctMisreadings(scan('Er spracli'), [known], id: 'better'));
     expect(pack.info.id, 'better');

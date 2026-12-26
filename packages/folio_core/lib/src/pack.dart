@@ -370,7 +370,8 @@ class Pack {
     final found = _resolve(ref);
     if (found.isNotEmpty || info.references == 'bible') return found;
     if (headingOf(ref) case final part?) {
-      final above = normaliseRef(part, info.references);
+      final written = normaliseRef(part, info.references);
+      final above = written.isEmpty || find(written).isNotEmpty ? written : _named(part) ?? written;
       final heading = RegExp('^${above.isEmpty ? '' : '${RegExp.escape(above)}\\.'}head\\d*\$');
       return [
         for (var i = 0; i < refs.length; i++)
@@ -382,7 +383,26 @@ class Pack {
     return near.isEmpty && isQuran(this) ? resolveQuran(this, ref) : near;
   }
 
+  /// The part of a reference as this text writes it, `Part 1.5` or `VOL._VI`, for what a reader
+  /// writes: `part 1, 5`. Null if there is none.
+  String? _named(String ref) => info.references == 'bible' ? null : _names[_plain(ref)];
+
+  late final Map<String, String> _names = {
+    for (final ref in _refIndex.keys) _plain(ref): ref,
+    for (final part in _prefixIndex.keys) _plain(part): part,
+  };
+
+  static final _between = RegExp(r'[\s_,:.§]+');
+
+  static String _plain(String ref) =>
+      ref.toLowerCase().split(_between).where((p) => p.isNotEmpty).join('.');
+
   static final _quarter = RegExp(r'(?<=\d)\s?[A-Da-d]\b');
+
+  List<int> _findNamed(String ref) => switch (_named(ref)) {
+    final name? => find(name),
+    null => const [],
+  };
 
   List<int> _resolve(String ref) {
     final single = find(normaliseRef(ref, info.references));
@@ -390,14 +410,22 @@ class Pack {
     final parts = ref.split(RegExp('[-–]'));
     if (parts.length != 2) {
       final found = marked(ref.trim());
-      return found.isNotEmpty ? found : marked(normaliseRef(ref, info.references));
+      if (found.isNotEmpty) return found;
+      final again = marked(normaliseRef(ref, info.references));
+      return again.isNotEmpty ? again : _findNamed(ref);
     }
-    final from = normaliseRef(parts[0], info.references);
+    // A name may have a hyphen of its own.
+    final whole = _findNamed(ref);
+    if (whole.isNotEmpty) return whole;
+    var from = normaliseRef(parts[0], info.references);
     final to = normaliseRef(parts[1], info.references).split('.');
     var first = find(from);
     if (first.isEmpty) {
       first = marked(parts[0].trim());
       if (first.isEmpty) first = marked(from);
+      if (first.isEmpty) {
+        if (_named(parts[0]) case final name?) first = find(from = name);
+      }
     }
     if (first.isEmpty) return const [];
     // `1,1-5` leaves out what both ends share.
@@ -411,6 +439,7 @@ class Pack {
     final endRaw = parts[1].trim();
     var last = marked(endRaw);
     if (last.isEmpty) last = marked(normaliseRef(endRaw, info.references));
+    if (last.isEmpty) last = _findNamed(endRaw);
     if (last.isNotEmpty) {
       return [for (var i = first.first; i <= last.last; i++) i];
     }

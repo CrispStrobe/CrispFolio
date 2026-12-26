@@ -35,6 +35,73 @@ List<String> column(int left, String name, {int from = 0, int to = 16}) => [
 List<String> texts(Pack pack) => [for (var i = 0; i < pack.passageCount; i++) pack.passageText(i)];
 
 void main() {
+  test('Greek that was read with Latin letters is left out', () {
+    // The Greek column is the left one. Its number leads to the translation.
+    String greek(int page) => [
+      for (var i = 0; i < 16; i++)
+        line(150, 300 + i * 60, 'xal thy rov Oeov tH $page$i; Goa aut6v dt'),
+    ].join();
+    List<String> latin(String name) => [
+      for (var i = 0; i < 16; i++)
+        line(1050, 300 + i * 60, 'et $name quae Dominus locutus est nobis'),
+    ];
+    final xml = [
+      for (final (i, name) in ['primo', 'secundo', 'tertio', 'quarto'].indexed)
+        page([
+          line(150, 100, '${201 + 2 * i}'),
+          line(1700, 100, '${202 + 2 * i}'),
+          greek(i),
+          ...latin(name),
+        ]),
+    ].join();
+    final pack = Pack.open(
+      importColumns(xml, info(), volumes: ['160'], legible: 'la').pack.build(),
+    );
+    expect(texts(pack).join(' '), isNot(contains('xal')));
+    // The translation runs on over the pages.
+    expect(texts(pack).join(' '), contains('nobis et secundo quae'));
+    final marks = [
+      for (final a in pack.annotations)
+        if (a.type == 'milestone') ('${a.data['unit']} ${a.data['n']}', a.start),
+    ];
+    expect([for (final (n, _) in marks) n], [for (var n = 201; n < 209; n++) 'PG 160.$n']);
+    expect(marks[2].$2, marks[3].$2);
+    final all = Pack.open(importColumns(xml, info(), volumes: ['160']).pack.build());
+    expect(texts(all).join(' '), contains('xal'));
+  });
+
+  test('Latin that was read with Greek letters is left out', () {
+    const greek = [
+      'καὶ θρασὺς ἄχνυτο Πέτρος ὅτι τρίτον εἶπεν Ἰησοῦς',
+      'λέγειν τὸ εἰωθὸς ἐν τῇ Γραφῇ λέγεσθαι, ἐν τῷ ἀν-',
+    ];
+    const latin = [
+      '1εαἰα ἰοειις, αὐ ηώεπι εουαπηείϊοί τοερεχεγιιπί, 86',
+      'Ετ φϑρ}8 ἀρβίαγϑθί! ; οἱ αἰνὶπἰβ ἃ μοι ΐθυ8 ΠΟ586',
+    ];
+    List<String> kept(List<String> rows) => [
+      for (final r in legibleRows([for (final r in rows) (text: r, starts: false)], 'grc')) r.text,
+    ];
+    expect(kept([...greek, ...greek]), [...greek, ...greek]);
+    expect(kept([...latin, ...latin]), isEmpty);
+    expect(kept([...greek, ...latin, ...latin, ...greek]), [...greek, ...greek]);
+    expect(kept([...greek, '1710.', ...greek]), hasLength(5));
+  });
+
+  test('a line alone does not tell whether a column is Greek', () {
+    List<String> kept(List<String> rows) => [
+      for (final r in legibleRows([for (final r in rows) (text: r, starts: false)], 'la')) r.text,
+    ];
+    const latin = ['sed et Isaias sic ait ad populum', 'ejus qui est Dominus in terra'];
+    const greek = ['xal thy rov Kvplov & tH 795', 'pov tk xat 6 Beo\\; huov td'];
+    // A Greek word that is quoted, a number, a Latin word that chance made.
+    expect(kept([...latin, 'xal rob 1ov', ...latin]), hasLength(5));
+    expect(kept([...latin, '559', ...latin]), hasLength(5));
+    expect(kept([...greek, ...greek, 'et in', ...greek]), isEmpty);
+    expect(kept([...latin, ...greek, ...greek, ...latin]), [...latin, ...latin]);
+    expect(kept([]), isEmpty);
+  });
+
   test('columns are read one after another, with their numbers as marks', () {
     final xml = [
       page([

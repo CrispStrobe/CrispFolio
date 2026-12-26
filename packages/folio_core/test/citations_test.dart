@@ -471,5 +471,38 @@ void main() {
       'migne-latin.conf 1.1.1',
       'migne-latina.32 2',
     ]);
+
+    // The same for the Greek series, whose works count by the column alone.
+    final graeca = PackBuilder(
+      PackInfo(
+        id: 'migne-graeca.160',
+        title: 'Patrologia Graeca, vol. 160',
+        edition: 'Migne, Patrologia Graeca 160',
+        language: 'la',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'test',
+        source: 'test',
+        notes: const [misreadNote],
+      ),
+    );
+    graeca
+      ..passage('346')
+      ..token('scholarius')
+      ..passage('347')
+      ..token('credimus');
+    graeca.annotations.addAll([
+      // The Greek column is left out: its number leads to the translation beside it.
+      Annotation('milestone', 1, 1, {'unit': 'PG', 'n': '160.345'}),
+      Annotation('milestone', 1, 1, {'unit': 'PG', 'n': '160.346'}),
+    ]);
+    final cites = _makePack(
+      id: 'greek-note',
+      title: 'Note',
+      language: 'la',
+      passages: {'1': 'PG 160, 346 B et PG 160, 345 et PG 160, 900'},
+    );
+    final inScan = resolveCitations(cites, [Pack.open(graeca.build())]);
+    expect(inScan.resolved.map((r) => r.targetRef), ['347', '347']);
+    expect(inScan.unresolved.map((u) => u.$2.display), ['PG 160, 900']);
   });
 }

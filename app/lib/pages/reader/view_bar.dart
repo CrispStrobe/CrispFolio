@@ -424,6 +424,9 @@ class _ViewBar extends StatelessWidget {
                       case 'grcAcuteOnly':
                         shelf.greekAcuteOnly = !shelf.greekAcuteOnly;
                         unawaited(shelf.saveSettings());
+                      case 'grcBareOnly':
+                        shelf.greekBareOnly = !shelf.greekBareOnly;
+                        unawaited(shelf.saveSettings());
                       case 'sentence':
                         shelf.bySentence = !shelf.bySentence;
                         unawaited(shelf.saveSettings());
@@ -513,6 +516,12 @@ class _ViewBar extends StatelessWidget {
                           tr('Acute instead of grave'),
                           shelf.greekAcuteOnly,
                           badge: 'ss06',
+                        ),
+                        _checkItem(
+                          'grcBareOnly',
+                          tr('Leave accented words as they are'),
+                          shelf.greekBareOnly,
+                          badge: 'ss08',
                         ),
                       ],
                     ],

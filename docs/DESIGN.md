@@ -834,7 +834,8 @@ rather misses one than invents one.
 - `canBeCited` knows from author and title alone whether citations can lead to a text. For most
   texts they cannot, and nothing is read to find out.
 - What part of Migne a text is, its edition says: `PG 3, 585–998`. Its passages are named by column
-  (`patrologia-graeca-works`), or the columns are marks with the volume (`migne-latin`).
+  (`patrologia-graeca-works`), or the columns are marks with the volume (`migne-latin`, and the
+  scans `Migne, Patrologia Graeca 160`).
 - A commentary names its subject in the title, so if the author of a text is known, only the
   author decides whose work it is.
 - Verses are counted differently: Ps 50 of a Latin author is Ps 51 in an English Bible. A text

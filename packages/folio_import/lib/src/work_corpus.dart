@@ -62,3 +62,20 @@ Future<List<CorpusText>> corpusTexts(Iterable<Collection> from) async {
 
 /// [texts] by author, work and language, see [Corpus].
 Corpus<CorpusText> corpusOf(Iterable<CorpusText> texts) => Corpus.of(texts, (t) => t.facts);
+
+extension Books on WorkGroup<CorpusText> {
+  /// The books of the edition that the text with this [id] is a book of, in order, if
+  /// books are texts of their own. Otherwise there are none.
+  List<CorpusText> booksWith(String id) {
+    final text = variants.where((t) => t.id == id).firstOrNull;
+    if (text == null || partOf(id) == null) return const [];
+    return [
+      for (final t in variants)
+        if (partOf(t.id) != null &&
+            !t.isScan &&
+            t.language == text.language &&
+            t.collection?.id == text.collection?.id)
+          t,
+    ];
+  }
+}

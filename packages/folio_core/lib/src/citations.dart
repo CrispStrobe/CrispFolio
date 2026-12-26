@@ -848,7 +848,7 @@ List<_Holding> _holdingsOf(PackInfo info) => _holdings[info] ??= () {
     // The edition says where in Migne it is: `PG 3, 585–998`, `Migne, Patrologia Latina 36–37`.
     if (_inMigne.firstMatch(info.edition ?? '') case final m?)
       for (var v = int.parse(m[2]!); v <= int.parse(m[3] ?? m[2]!); v++)
-        (author: 'migne', work: '${m[1] == 'PG' ? 'pg' : 'pl'}$v', part: null),
+        (author: 'migne', work: '${m[1]!.endsWith('Latina') ? 'pl' : 'pg'}$v', part: null),
     for (final (author: author, work: work) in _works)
       if (begins(by, _authorAliases[author]!) &&
           (begins(titles, _workAliases[work]!) || id.contains(' ${_workIds[work] ?? '-'} ')))
@@ -861,7 +861,7 @@ List<_Holding> _holdingsOf(PackInfo info) => _holdings[info] ??= () {
 }();
 
 final _inMigne = RegExp(
-  r'^(PG|Migne, Patrologia Latina) (\d+)(?:–(\d+))?(?:\.\d)?(?:, (\d+)–(\d+))?$',
+  r'^(PG|Migne, Patrologia (?:Latina|Graeca)) (\d+)(?:–(\d+))?(?:\.\d)?(?:, (\d+)–(\d+))?$',
 );
 
 /// Whether a citation can lead to a text at all. For most of a library it
@@ -936,6 +936,8 @@ class CitationMatcher {
           final column = int.parse(ref.split('.').last);
           if (column < int.parse(at[4]!) || column > int.parse(at[5]!)) return const [];
         }
+        // In the scan of a volume the columns are marks with the volume before them.
+        if (at[1]!.endsWith('Graeca')) return ['${h.work.substring(2)}.${ref.split('.').last}'];
         return [if (end != null) '$ref-$end', ref];
       }
       final part = h.part;
@@ -960,7 +962,8 @@ class CitationMatcher {
     if (!means(citation, target.info)) return null;
     for (final place in _places(citation, target.info)) {
       // `36.279` is a column, and `36.2` could also be the second sermon on Psalm 36.
-      final found = (citation.workHint ?? '').startsWith('pl') && citation.authorHint == 'migne'
+      final found =
+          citation.authorHint == 'migne' && (target.info.edition ?? '').startsWith('Migne,')
           ? target.marked(place)
           : target.resolve(place);
       if (found.isEmpty) continue;

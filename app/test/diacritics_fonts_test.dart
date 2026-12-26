@@ -66,8 +66,15 @@ void main() {
       isEmpty,
     );
     expect(
-      greekFontFeatures(letters: GreekLetters.polytonic, breathingsOnly: true, acuteOnly: true),
-      [FontFeature.stylisticSet(2), FontFeature.stylisticSet(6)],
+      greekFontFeatures(
+        letters: GreekLetters.polytonic,
+        breathingsOnly: true,
+        acuteOnly: true,
+        bareOnly: true,
+      ),
+      [
+        for (final set in [2, 6, 8]) FontFeature.stylisticSet(set),
+      ],
     );
   });
 
@@ -188,7 +195,8 @@ void main() {
         ..hebrewBareYhwh = true
         ..hebrewMishnah = true
         ..greekBreathingsOnly = true
-        ..greekAcuteOnly = true;
+        ..greekAcuteOnly = true
+        ..greekBareOnly = true;
       await shelf.saveSettings();
 
       final reloaded = await shelfWith(const [], storage: storage);
@@ -200,6 +208,7 @@ void main() {
       expect(reloaded.greekLetters, GreekLetters.polytonic);
       expect(reloaded.greekBreathingsOnly, isTrue);
       expect(reloaded.greekAcuteOnly, isTrue);
+      expect(reloaded.greekBareOnly, isTrue);
     },
   );
 

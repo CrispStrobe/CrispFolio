@@ -787,7 +787,8 @@ final List<Collection> collections = [
           'the rest are public-domain Internet Archive OCR.',
       'The program of the Internet Archive read the Greek letters as Latin ones: of those volumes '
           'only the Latin columns are legible.',
-      'Volumes 41–44 come from other public-domain Internet Archive copies of the same Migne volumes.',
+      'Volumes 41–43 come from other public-domain Internet Archive copies of the same Migne volumes. '
+          'They were read as Greek throughout: only the Greek columns are legible.',
       'OCR is not proofread; Greek OCR errors and page markers remain.',
       'The same Greek texts are in patrologia-graeca-works, one by one and with the columns.',
     ],

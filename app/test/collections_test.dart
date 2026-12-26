@@ -53,6 +53,20 @@ void main() {
     expect(top('Lingua Latina V'), lessThan(top('Lingua Latina VI')));
     expect(top('Lingua Latina VIII'), lessThan(top('Lingua Latina VIIII')));
     expect(top('Lingua Latina VIIII'), lessThan(top('Lingua Latina X')));
+
+    // All at once, without the fragments, which are no book.
+    final all = find.textContaining('Download all 6 books', skipOffstage: false);
+    await tester.ensureVisible(all);
+    await tester.pumpAndSettle();
+    await tester.tap(all);
+    await tester.pumpAndSettle();
+    expect(all, findsNothing);
+    expect(find.byTooltip('Read Lingua Latina V', skipOffstage: false), findsOneWidget);
+    expect(find.byTooltip('Read Lingua Latina X', skipOffstage: false), findsOneWidget);
+    expect(
+      find.byTooltip('Download Lingua Latina, Fragmenta', skipOffstage: false),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 
