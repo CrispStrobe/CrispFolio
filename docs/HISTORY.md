@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **DID-05**. [Latin quantity hints and prose reporting](HEXAMETER.md#reading-the-latin-benchmarks)
+  recovered seven verse patterns in each mode. The prose evaluator now
+  offers pooled acceptance counts and percentages with `--summary`.
+
 - **DID-05**. [Latin ligatures and short function words](HEXAMETER.md#ligatures-and-short-function-words)
   reduced mixed prose acceptances by 194 on earlier windows and 85 on
   five additional books. Recovered and pinned both Lucretius source files.

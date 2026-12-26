@@ -328,6 +328,28 @@ void main() {
       );
     });
 
+    test('quantity hints respect ambiguous endings and improve mixed screening', () {
+      for (final (text, feet) in [
+        ('at dimissa anima corpus caret undique sensu', 'SDSD'),
+        ('aut extrinsecus aut ipsa tellure coorta', 'SDSS'),
+        ('sancta ad vos anima atque istius inscia culpae', 'SDSS'),
+        ('invitique oculi lacrimis maduere coactis', 'SDDD'),
+        ('venturi discrimen habent periere latebrae', 'SSDD'),
+      ]) {
+        for (final mixed in [false, true]) {
+          final scan = scanLatinHexameter(text, mixedText: mixed);
+          expect(scan.firstFourScheme, feet, reason: text);
+        }
+      }
+      for (final text in [
+        'nomen ejus omnes qui credunt in eum Adhuc',
+        'sunt oculi eorum et cognoverunt eum et ipse',
+        'At illi manus injecerunt in eum et tenuerunt',
+      ]) {
+        expect(scanLatinHexameter(text, mixedText: true).resolved, isFalse, reason: text);
+      }
+    });
+
     test('eu distinguishes ordinary hiatus from particles and interjections', () {
       for (final word in ['deum', 'meus', 'deus']) {
         expect(scanLatinHexameter(word).syllables, hasLength(2), reason: word);

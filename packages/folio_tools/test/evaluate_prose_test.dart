@@ -4,6 +4,24 @@ import 'package:test/test.dart';
 import '../tool/evaluate_prose.dart';
 
 void main() {
+  test('summary weights counts by window and distinguishes zero from missing', () {
+    final summary = proseSummary([
+      {'windows': 1, 'ordinary': 1, 'mixed': 1},
+      {'windows': 9, 'ordinary': 2, 'mixed': 0},
+    ]);
+    expect(summary['lowerIsBetter'], isTrue);
+    expect(summary['windows'], 10);
+    expect(summary['ordinary'], {'accepted': 3, 'acceptancePercent': 30.0});
+    expect(summary['mixed'], {'accepted': 1, 'acceptancePercent': 10.0});
+    expect(proseSummary([])['mixed'], {'accepted': 0, 'acceptancePercent': null});
+    expect(
+      proseSummary([
+        {'windows': 2, 'ordinary': 0, 'mixed': 0},
+      ])['mixed'],
+      {'accepted': 0, 'acceptancePercent': 0.0},
+    );
+  });
+
   test('prose windows drop each chapter tail and do not overlap', () {
     final chapters = [
       ['a', 'b', 'c', 'd', 'e'],
