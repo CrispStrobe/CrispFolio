@@ -20,7 +20,7 @@ import '../words/words.dart';
 import 'contribute_page.dart';
 
 /// OCR backend selection inside [ProofreadPage].
-enum OcrBackendChoice { auto, crispEmbed, byokVision, server }
+enum OcrBackendChoice { auto, crispEmbed, llm, byokVision, server }
 
 /// Scholarly side-by-side OCR correction and proofreading workspace
 /// (Wikisource ProofreadPage-inspired, enhanced with line-synced folio scans,
@@ -223,19 +223,26 @@ class _ProofreadPageState extends State<ProofreadPage> {
 
   OcrBackendChoice? _resolveOcrBackend(Shelf shelf) {
     final canLocal = shelf.supportsLocalOcr && shelf.htrRecognizerPath.trim().isNotEmpty;
+    final canLlm = shelf.service?.supportsLlmOcr ?? false;
     final canByok = shelf.service != null && shelf.service!.kind.listens;
     final canServer = shelf.ocrEndpoint.trim().isNotEmpty;
+    final openRouter = shelf.service?.host == 'openrouter.ai';
     return switch (_ocrBackend) {
       OcrBackendChoice.crispEmbed => canLocal ? OcrBackendChoice.crispEmbed : null,
+      OcrBackendChoice.llm => canLlm ? OcrBackendChoice.llm : null,
       OcrBackendChoice.byokVision => canByok ? OcrBackendChoice.byokVision : null,
       OcrBackendChoice.server => canServer ? OcrBackendChoice.server : null,
       OcrBackendChoice.auto =>
         canLocal
             ? OcrBackendChoice.crispEmbed
+            : canLlm && openRouter
+            ? OcrBackendChoice.llm
             : canByok
             ? OcrBackendChoice.byokVision
             : canServer
             ? OcrBackendChoice.server
+            : canLlm
+            ? OcrBackendChoice.llm
             : null,
     };
   }
@@ -276,6 +283,18 @@ class _ProofreadPageState extends State<ProofreadPage> {
                   shelf.htrKind == HtrRecognizerKind.lector2b
               ? unloopLectorOutput(rawText)
               : rawText;
+        case OcrBackendChoice.llm:
+          final result = await ocrWithLlmPipeline(
+            shelf.service!,
+            bytes,
+            language: _pack.info.language,
+            title: _pack.info.shownTitle,
+            ref: _pack.passageCount > 0 ? _pack.refs[_passage] : '',
+            ocrModel: shelf.llmOcrModel,
+            reviewModel: shelf.llmReviewModel,
+            client: client,
+          );
+          extracted = result.page.bodyText;
         case OcrBackendChoice.byokVision:
           extracted = await ocrWithByokService(
             shelf.service!,
@@ -732,6 +751,7 @@ class _ProofreadPageState extends State<ProofreadPage> {
                 for (final (backend, name) in [
                   (OcrBackendChoice.auto, tr('OCR: Auto')),
                   if (shelf.supportsLocalOcr) (OcrBackendChoice.crispEmbed, tr('OCR: CrispEmbed')),
+                  (OcrBackendChoice.llm, tr('OCR: Qwen + DeepSeek')),
                   (OcrBackendChoice.byokVision, tr('OCR: BYOK Vision')),
                   (OcrBackendChoice.server, tr('OCR: Server')),
                 ])

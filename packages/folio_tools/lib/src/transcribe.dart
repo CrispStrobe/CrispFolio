@@ -12,6 +12,7 @@ import 'package:http/http.dart' as http;
 
 import 'cancel.dart';
 import 'folder.dart';
+import 'historical_ocr.dart';
 import 'iiif_fetch.dart';
 import 'library.dart';
 
@@ -408,6 +409,7 @@ Future<TranscriptionSummary> transcribeManuscript(
     final made = [
       source.imageRef,
       source.stamp,
+      if (engine case LlmHtrEngine e) e.cacheTag,
       if (engine case NativeHtrEngine(
         :final segmenterModel,
         :final recognizerModel,
