@@ -2,6 +2,13 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "Medieval Latin critical editions": "Éditions critiques de textes latins médiévaux",
+  "Jan Hus (attributed), Proice omnia ista, with three manuscript witnesses":
+      "Proice omnia ista, attribué à Jan Hus, avec trois témoins manuscrits",
+  "Medieval Latin editions and manuscript transcriptions":
+      "Éditions et transcriptions de manuscrits latins médiévaux",
+  "Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis":
+      "Éditions du Latin Text Archive et textes critiques et diplomatiques de Pierre Gracilis",
   "Quranic Arabic Corpus (morphology 0.4)": "Quranic Arabic Corpus (morphologie 0.4)",
   "Invalid Quran morphology row {0}": "Morphologie coranique invalide à la ligne {0}",
   "Incomplete Quran morphology file": "Fichier de morphologie coranique incomplet",
@@ -24,7 +31,8 @@ const frenchMessages = {
   'CrispNLP v3 (Latin)': 'CrispNLP v3 (latin)',
   'CrispNLP returned a different passage.': 'CrispNLP a renvoyé un autre passage.',
   'Invalid token in the CrispNLP analysis.': 'Mot non valide dans l’analyse de CrispNLP.',
-  'Choose a non-empty passage of at most 64 KiB.': 'Choisissez un passage non vide de 64 Kio au maximum.',
+  'Choose a non-empty passage of at most 64 KiB.':
+      'Choisissez un passage non vide de 64 Kio au maximum.',
   'CrispNLP could not analyse this passage.': 'CrispNLP n’a pas pu analyser ce passage.',
   'Checksum mismatch for {0}': 'Somme de contrôle incorrecte pour {0}',
   'Commentaries and apparatus': 'Commentaires et apparat critique',
@@ -81,7 +89,8 @@ const frenchMessages = {
   'vocalic V in capitals (→ {0})': 'V vocalique en capitales (→ {0})',
   'Failed to download font ({0}): HTTP {1}': 'Impossible de télécharger la police ({0}) : HTTP {1}',
   'BIOSE has extra sentences in {0}': 'BIOSE contient des phrases supplémentaires dans {0}',
-  'BIOSE words do not match CoNLL-U in {0}': 'Les mots BIOSE ne correspondent pas à CoNLL-U dans {0}',
+  'BIOSE words do not match CoNLL-U in {0}':
+      'Les mots BIOSE ne correspondent pas à CoNLL-U dans {0}',
 
   // Kinds of aids
   'Dictionaries': 'Dictionnaires',

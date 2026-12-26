@@ -60,7 +60,7 @@ class _WordDetailsState extends State<_WordDetails> {
       if (part['camelCandidates'] case final String raw when _arabic)
         arabicCandidateEvidence(
           part['text']!,
-          _decoded.putIfAbsent(raw, () => _decodeReadings(raw)),
+          _decoded.putIfAbsent(raw, () => decodeArabicCandidates(raw)),
         )
       else
         null,
@@ -501,8 +501,12 @@ class _WordDetailsState extends State<_WordDetails> {
     final stored = _decoded.putIfAbsent(raw, () => decodeArabicCandidates(raw));
     if (stored.isEmpty) return null;
     final style = readingStyle(context, _pack.info.language, 21);
-    final (:candidates, :canRank, :chosen) =
-        arabicCandidates(_pack, token, stored, modern: !_classical);
+    final (:candidates, :canRank, :chosen) = arabicCandidates(
+      _pack,
+      token,
+      stored,
+      modern: !_classical,
+    );
     final source = _pack.layer('text')!.value(token);
     final contextual = candidates.indexWhere(
       (c) =>
@@ -808,7 +812,10 @@ class _WordDetailsState extends State<_WordDetails> {
                   ...arabicMorph.enclitics,
                 ].join(' + '),
               ),
-            if (entry == null && !isQuran(_pack) && possibleRoot != null && possibleRoot.length >= 3)
+            if (entry == null &&
+                !isQuran(_pack) &&
+                possibleRoot != null &&
+                possibleRoot.length >= 3)
               Wrap(
                 spacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,

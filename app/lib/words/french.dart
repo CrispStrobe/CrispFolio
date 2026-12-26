@@ -1,5 +1,11 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Bible dictionaries": "Dictionnaires bibliques",
+  "All dictionaries": "Tous les dictionnaires",
+  "Talmud commentaries": "Commentaires du Talmud",
+  "Inspect words in another edition": "Étudier les mots dans une autre édition",
+  "X marks a word without a specific predicted class.":
+      "X indique un mot sans prédiction de catégorie précise.",
   "Export study with word analysis (Markdown)":
       "Exporter l’étude avec l’analyse des mots (Markdown)",
   "Use verse numbers from {0}": "Utiliser la numérotation de {0}",
@@ -102,9 +108,11 @@ const french = {
   'Enter one or more words.': 'Saisissez un ou plusieurs mots.',
   'Hide word classes': 'Masquer les classes de mots',
   'Predict word classes with CrispNLP': 'Prédire les classes de mots avec CrispNLP',
-  'Download {0} ({1} MB) and predict word classes': 'Télécharger {0} ({1} Mo) et prédire les classes de mots',
+  'Download {0} ({1} MB) and predict word classes':
+      'Télécharger {0} ({1} Mo) et prédire les classes de mots',
   'Remove {0}': 'Supprimer {0}',
-  'Experimental predictions for this passage. The edition stays unchanged.': 'Prédictions expérimentales sur ce passage. L’édition reste inchangée.',
+  'Experimental predictions for this passage. The edition stays unchanged.':
+      'Prédictions expérimentales sur ce passage. L’édition reste inchangée.',
   'Variant reading': 'Variante textuelle',
   'Spelling variant': 'Variante orthographique',
   'Additional word': 'Mot supplémentaire',

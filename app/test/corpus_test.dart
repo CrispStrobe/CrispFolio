@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:crispfolio/data/corpus.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/pages/authors_page.dart';
+import 'package:crispfolio/pages/lookup_page.dart';
 import 'package:crispfolio/pages/reader_page.dart';
 import 'package:crispfolio/pages/settings_page.dart';
+import 'package:crispfolio/parts/entries.dart';
 import 'package:crispfolio/parts/offers.dart';
 import 'package:crispfolio/parts/passage_text.dart';
 import 'package:crispfolio/words/words.dart';
@@ -329,6 +331,37 @@ void main() {
       }
     });
   }
+
+  testWidgets('library opens a downloaded Bible dictionary with a scoped lookup', (tester) async {
+    ImportResult dictionary(String id, String label) => importBibleDictionary(
+      info(id, 'en', 'lexicon'),
+      ['{"AARON":{"name":"Aaron","definitions":[{"source":"SMI","text":"$label"}]}}'],
+      'SMI',
+      1,
+    );
+    final shelf = await shelfWith([
+      dictionary('bible-smith', 'Selected definition'),
+      dictionary('other', 'Another definition'),
+    ]);
+    await show(tester, shelf, desktop);
+    await tester.enterText(find.byType(TextField).first, 'bible-smith');
+    await tester.pumpAndSettle();
+    expect(find.text('Bible dictionaries · English'), findsOneWidget);
+    await tester.tap(find.text('Title of bible-smith'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<LookupPage>(find.byType(LookupPage)).dictionary, 'bible-smith');
+    await tester.enterText(find.byType(TextField).last, 'Aaron');
+    await tester.tap(find.byTooltip('Look up'));
+    await tester.pumpAndSettle();
+    final entries = tester.widget<Entries>(find.byType(Entries));
+    expect(entries.entries.single['text'], 'Selected definition');
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('All dictionaries').last);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Entries>(find.byType(Entries)).entries, hasLength(2));
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('library groups scriptures before downloaded texts', (tester) async {
     await show(

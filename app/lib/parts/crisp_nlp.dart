@@ -109,15 +109,17 @@ class _PassageNlpState extends State<PassageNlp> {
         ),
         if (_error case final problem?) Message(explain(problem), icon: Icons.error_outline),
         if (tokens != null) ...[
+          SelectableText('${trMessage(model.title)} · ${model.id}'),
+          if (tokens.any((word) => word['pos'] == 'X'))
+            Text(tr('X marks a word without a specific predicted class.')),
           Text(
             tr('Experimental predictions for this passage. The edition stays unchanged.'),
             style: Theme.of(context).textTheme.bodySmall,
           ),
           const SizedBox(height: 6),
           SelectableText(
-            [
-              for (final (index, token) in tokens.indexed) _describe(index, token, tokens),
-            ].join('\n'),
+            [for (final (index, token) in tokens.indexed) _describe(index, token, tokens)]
+                .join('\n'),
           ),
           _AnalysisJson(_document!),
         ],

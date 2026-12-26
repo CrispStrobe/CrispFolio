@@ -1209,6 +1209,8 @@ void main() {
       'lexicon': {'language': 'grc'},
       'study': {'text': 'gnt', 'word': 'λόγος'},
       'paradigm': {'text': 'gnt', 'word': 'λόγος'},
+      'inspect': {'language': 'ar', 'words': 'الكتاب'},
+      'metre': {'text': 'gnt', 'ref': 'JHN.1.1'},
     };
     final library = MemoryLibrary([
       for (final p in _library.packs) await _library.open(p.id),

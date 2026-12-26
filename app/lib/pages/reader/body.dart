@@ -1255,16 +1255,7 @@ class _ReaderState extends State<_Reader> {
     return const [];
   }
 
-  String _formatRange(int start, int end) {
-    final system = _info.references;
-    final from = _pack.refs[start];
-    if (end <= start) return shownRef(from, system);
-    final to = _pack.refs[end];
-    if (const {'bible', 'commentary', 'crossrefs'}.contains(system)) {
-      return shownRef('$from-$to', system);
-    }
-    return '${shownRef(from, system)}–${shownRef(to, system)}';
-  }
+  String _formatRange(int start, int end) => shownRange(_pack, start, end);
 
   Widget _linkNoticesBanner(ReaderController controller) {
     final theme = Theme.of(context);

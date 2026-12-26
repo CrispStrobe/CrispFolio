@@ -28,9 +28,10 @@ const _online = {
 };
 
 class LookupPage extends StatefulWidget {
-  const LookupPage({super.key, this.word, this.online = false, this.place});
+  const LookupPage({super.key, this.word, this.online = false, this.place, this.dictionary});
 
   final String? word;
+  final String? dictionary;
   final bool online;
 
   /// The place in an article to begin at. Another word that is looked up has none.
@@ -44,6 +45,7 @@ class _LookupPageState extends State<LookupPage> {
   late final _field = TextEditingController(text: widget.word);
   late bool _isOnline = widget.online;
   String _dictionary = 'DWB';
+  late String _local = widget.dictionary ?? '';
   Future<List<Json>>? _result;
 
   @override
@@ -65,7 +67,11 @@ class _LookupPageState extends State<LookupPage> {
     final shelf = ShelfScope.of(context);
     final answer = _isOnline
         ? runCommand(shelf, 'woerterbuch', {'word': word, 'dictionary': _dictionary})
-        : runCommand(shelf, 'define', {'word': word, 'places': 'yes'});
+        : runCommand(shelf, 'define', {
+            'word': word,
+            'places': 'yes',
+            if (_local.isNotEmpty) 'dictionary': _local,
+          });
     setState(() {
       _result = answer.then((r) => (r['entries'] as List).cast<Json>());
     });
@@ -75,6 +81,10 @@ class _LookupPageState extends State<LookupPage> {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
     final installed = shelf.packs.where((p) => p.references == 'lexicon').toList();
+    if (_local.isNotEmpty && !installed.any((p) => p.id == _local)) {
+      _local = '';
+      _result = null;
+    }
     final usable = _isOnline || installed.isNotEmpty;
     return PageFrame(
       title: tr('Dictionaries'),
@@ -89,7 +99,32 @@ class _LookupPageState extends State<LookupPage> {
           }),
         ),
         const SizedBox(height: 16),
-        if (!_isOnline) const InspectText(),
+        if (!_isOnline && widget.dictionary == null) const InspectText(),
+        if (!_isOnline && installed.isNotEmpty)
+          DropdownButtonFormField<String>(
+            key: ValueKey(_local),
+            initialValue: _local,
+            isExpanded: true,
+            decoration: InputDecoration(labelText: tr('Dictionary')),
+            items: [
+              DropdownMenuItem(value: '', child: Text(tr('All dictionaries'))),
+              for (final p in installed..sort((a, b) => a.shownTitle.compareTo(b.shownTitle)))
+                DropdownMenuItem(
+                  value: p.id,
+                  child: Text(
+                    '${p.shownTitle} · ${trLanguage(p.language)}',
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+            ],
+            onChanged: (id) {
+              setState(() {
+                _local = id!;
+                _result = null;
+              });
+              _run();
+            },
+          ),
         if (_isOnline) ...[
           DropdownButtonFormField<String>(
             initialValue: _dictionary,

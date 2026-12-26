@@ -2,6 +2,13 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Medieval Latin critical editions": "Kritische Editionen mittellateinischer Texte",
+  "Jan Hus (attributed), Proice omnia ista, with three manuscript witnesses":
+      "Jan Hus (zugeschrieben), Proice omnia ista, mit drei handschriftlichen Zeugen",
+  "Medieval Latin editions and manuscript transcriptions":
+      "Mittellateinische Editionen und Handschriftentranskriptionen",
+  "Latin Text Archive editions and critical and diplomatic texts of Peter Gracilis":
+      "Editionen des Latin Text Archive und kritische und diplomatische Texte von Petrus Gracilis",
   "Quranic Arabic Corpus (morphology 0.4)": "Quranic Arabic Corpus (Morphologie 0.4)",
   "Invalid Quran morphology row {0}": "Ungültige Morphologie in Datenzeile {0}",
   "Incomplete Quran morphology file": "Unvollständige Datei zur Koranmorphologie",
@@ -23,7 +30,8 @@ const germanMessages = {
   'CrispNLP v3 (Latin)': 'CrispNLP v3 (Latein)',
   'CrispNLP returned a different passage.': 'CrispNLP hat eine andere Stelle zurückgegeben.',
   'Invalid token in the CrispNLP analysis.': 'Ungültiges Wort in der CrispNLP-Analyse.',
-  'Choose a non-empty passage of at most 64 KiB.': 'Eine nicht leere Stelle mit höchstens 64 KiB wählen.',
+  'Choose a non-empty passage of at most 64 KiB.':
+      'Eine nicht leere Stelle mit höchstens 64 KiB wählen.',
   'CrispNLP could not analyse this passage.': 'CrispNLP konnte diese Stelle nicht analysieren.',
   'Checksum mismatch for {0}': 'Prüfsumme für {0} stimmt nicht überein',
   'Commentaries and apparatus': 'Kommentare und kritischer Apparat',
@@ -81,7 +89,8 @@ const germanMessages = {
   'vocalic V in capitals (→ {0})': 'vokalisches V in Großbuchstaben (→ {0})',
   'Failed to download font ({0}): HTTP {1}': 'Schrift ({0}) konnte nicht geladen werden: HTTP {1}',
   'BIOSE has extra sentences in {0}': 'BIOSE enthält zusätzliche Sätze in {0}',
-  'BIOSE words do not match CoNLL-U in {0}': 'BIOSE-Wörter stimmen in {0} nicht mit CoNLL-U überein',
+  'BIOSE words do not match CoNLL-U in {0}':
+      'BIOSE-Wörter stimmen in {0} nicht mit CoNLL-U überein',
 
   // Kinds of aids
   'Dictionaries': 'Wörterbücher',

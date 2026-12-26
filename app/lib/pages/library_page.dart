@@ -18,6 +18,7 @@ import 'authors_page.dart';
 import 'collections_page.dart';
 import 'export_page.dart';
 import 'import_page.dart';
+import 'lookup_page.dart';
 import 'marks_page.dart';
 import 'medieval_sources_page.dart';
 import 'reader_page.dart';
@@ -104,6 +105,8 @@ class _LibraryPageState extends State<LibraryPage> {
     ];
     final resources = <String, List<Widget>>{};
     String frame(PackInfo info) => switch (info.references) {
+      'lexicon' when _biblicalDictionary(info) =>
+        "${tr('Bible dictionaries')} · ${trLanguage(info.language)}",
       'tafsir' => "${tr("Qur'an")} · ${tr('Tafsir')} · ${trLanguage(info.language)}",
       'commentary' => "${tr('Bible')} · ${tr('Study notes')} · ${trLanguage(info.language)}",
       crossReferences => "${tr('Bible')} · ${tr('Cross-references')}",
@@ -440,9 +443,13 @@ class _AidTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListTile(
     contentPadding: EdgeInsets.zero,
-    onTap: const {'commentary', 'tafsir'}.contains(info.references)
-        ? () => openReader(context, info.id)
-        : null,
+    onTap: switch (info.references) {
+      'commentary' || 'tafsir' => () => openReader(context, info.id),
+      'lexicon' => () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => LookupPage(dictionary: info.id))),
+      _ => null,
+    },
     title: Text(info.shownTitle),
     subtitle: describe(info).isEmpty ? null : Text(describe(info)),
     trailing: Row(
@@ -580,7 +587,11 @@ int _compareEntries(CatalogueEntry a, CatalogueEntry b) {
   return order != 0 ? order : x.shownTitle.compareTo(y.shownTitle);
 }
 
+bool _biblicalDictionary(PackInfo info) =>
+    info.id.startsWith('bible-') || info.id.startsWith('aquifer-dictionary');
+
 String? _category(PackInfo info) => switch (info.references) {
+  'lexicon' when _biblicalDictionary(info) => 'bible-dictionaries',
   'commentary' => 'commentaries',
   'tafsir' => 'tafsir',
   _ => switch (authorGroupOf(info)) {
@@ -590,6 +601,8 @@ String? _category(PackInfo info) => switch (info.references) {
       'midrash' => 'midrash',
       'hadith' => 'hadith',
       'targums' => 'targums',
+      'talmud-commentaries' => 'talmud-commentaries',
+      'mishneh-torah' ||
       'mishnah' ||
       'tosefta' ||
       'minor-tractates' ||
@@ -610,6 +623,7 @@ Map<String, (String, List<String>)> get _groups => {
   'mishnah': (
     tr('Mishnah and rabbinic literature'),
     [
+      'mishneh-torah',
       'tosefta',
       'minor-tractates',
       'sefaria',
@@ -618,6 +632,8 @@ Map<String, (String, List<String>)> get _groups => {
       'sefaria-pointed',
     ],
   ),
+  'talmud-commentaries': (tr('Talmud commentaries'), ['talmud-commentaries']),
+  'bible-dictionaries': (tr('Bible dictionaries'), []),
   'targums': (tr('Targums'), ['targums']),
   'commentaries': (tr('Biblical commentaries'), ['bible-commentaries']),
   'tafsir': (tr('Tafsir'), []),

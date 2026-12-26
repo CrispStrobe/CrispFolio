@@ -89,14 +89,27 @@ Future<int> runCli(
         case 'nlp':
           final model = rest.length == 1 ? crispNlpFor(rest.single) : null;
           if (model == null) throw UserError(_help('nlp'));
-          final text = await utf8.decoder.bind(token.bind(stdin)).join();
-          final result = await predictCrispNlp(
-            model,
-            shelf.modelFile(model.id),
-            text,
-            cancel: token,
-          );
-          stdout.writeln(jsonEncode(result));
+          final input = BytesBuilder(copy: false);
+          await for (final chunk in token.bind(stdin)) {
+            if (input.length + chunk.length > 65536) {
+              throw UserError('Choose a non-empty passage of at most 64 KiB.');
+            }
+            input.add(chunk);
+          }
+          // Dart can release fd 0 at EOF on macOS. If Process.start then
+          // reuses it for the child's pipe, the child sees a closed stdin.
+          final guardFd = Platform.isMacOS ? await File('/dev/null').open() : null;
+          try {
+            final result = await predictCrispNlp(
+              model,
+              shelf.modelFile(model.id),
+              utf8.decode(input.takeBytes()),
+              cancel: token,
+            );
+            stdout.writeln(jsonEncode(result));
+          } finally {
+            await guardFd?.close();
+          }
           return 0;
         case 'import':
           return await _import(shelf, rest, cancel: token);

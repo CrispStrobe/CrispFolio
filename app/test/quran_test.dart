@@ -1,6 +1,8 @@
 import 'package:crispfolio/data/mark.dart';
 import 'package:crispfolio/pages/import_page.dart';
+import 'package:crispfolio/pages/meaning_page.dart';
 import 'package:crispfolio/pages/search_page.dart';
+import 'package:crispfolio/parts/passage_text.dart';
 import 'package:crispfolio/parts/details.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -30,6 +32,43 @@ ImportResult quran({bool translation = false, bool analyzed = false}) {
 }
 
 void main() {
+  testWidgets('range study searches the full selection by meaning', (tester) async {
+    final shelf = await shelfWith([greek()]);
+    await show(tester, shelf, desktop, route: '/read/gnt/JHN.1.1-JHN.1.3');
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Related passages'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Search by meaning'));
+    await tester.pumpAndSettle();
+    final selected = tester.widget<PassageText>(
+      find.descendant(of: find.byType(MeaningPage), matching: find.byType(PassageText)).first,
+    );
+    expect(selected.from, selected.pack.start(0));
+    expect(selected.to, selected.pack.end(2));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('translation study inspects supplied Arabic and offers predictions separately', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([quran(translation: true), quran(analyzed: true)]);
+    await show(tester, shelf, desktop, route: '/read/quran-en/2.1');
+    await tester.tap(find.byTooltip('Study current passage'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Words'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Inspect words in another edition'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Inspect words in Title of quran'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Root · كلم'), findsOneWidget);
+    expect(shelf.installedModels, isEmpty);
+    await tester.tap(find.textContaining('Download CrispNLP v3'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('nlp-ar-v3'), findsOneWidget);
+    expect(find.textContaining('Root · كلم'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('translation offers local morphology for the current ayah on a phone', (
     tester,
   ) async {

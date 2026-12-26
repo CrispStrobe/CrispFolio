@@ -113,14 +113,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
     return out;
   }();
 
-  String get _shownRange {
-    final system = _pack.info.references;
-    if (!_isRange) return shownRef(_ref, system);
-    if (const {'bible', 'commentary', 'crossrefs'}.contains(system)) {
-      return shownRef(_rangeRef, system);
-    }
-    return '${shownRef(_ref, system)}–${shownRef(_endRef, system)}';
-  }
+  String get _shownRange => shownRange(_pack, widget.detail.passage, widget.detail.lastPassage);
 
   String get _quotation {
     final text = [
@@ -164,7 +157,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
       _StudyTask.notes: tr('Notes'),
       if (_hasManuscripts || annotations.length > bundled.length)
         _StudyTask.readings: tr('Readings'),
-      if (!_isRange) _StudyTask.related: tr('Related passages'),
+      if (!_isRange || from < _pack.end(lastPassage)) _StudyTask.related: tr('Related passages'),
     };
     final task = scripture && tasks.containsKey(widget.task) ? widget.task : _StudyTask.all;
     bool show(_StudyTask kind) => task == _StudyTask.all || task == kind;
@@ -264,6 +257,21 @@ class _PassageDetailsState extends State<_PassageDetails> {
               ),
             ),
         ],
+        if (task == _StudyTask.words && _bible)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              icon: const Icon(Icons.menu_book_outlined, size: 18),
+              label: Text(tr('Bible dictionaries')),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ScriptureSources(type: 'bible-dictionaries'),
+                ),
+              ),
+            ),
+          ),
+        if (task == _StudyTask.words && scripture)
+          Later<List<Json>>(_editions, explain: explain, _wordSources),
         if (task == _StudyTask.words || (!_isRange && task == _StudyTask.all))
           PassageNlp(_pack, _wordPassage, key: ValueKey(('crispnlp', _pack, _wordPassage))),
         if (_isRange && task == _StudyTask.words) ...[
@@ -376,7 +384,8 @@ class _PassageDetailsState extends State<_PassageDetails> {
                       subtitle: Text(
                         [trLanguage(source.language), ?source.shownEdition].join(' · '),
                       ),
-                      initiallyExpanded: !scripture || widget.detail.commentaryIds != null || _isRange,
+                      initiallyExpanded:
+                          !scripture || widget.detail.commentaryIds != null || _isRange,
                       children: [
                         for (final n in notes.where((n) => n['id'] == id)) ...[
                           if (_isRange || notes.length > 1 || n['ref'] != _ref)
@@ -416,8 +425,9 @@ class _PassageDetailsState extends State<_PassageDetails> {
           _CrossReferences(_pack, passage),
           _PassageCitations(_pack, passage),
           _CitingArticles(_pack, passage),
-          if (from < to) _Similar(_pack, passage),
         ],
+        if (show(_StudyTask.related) && from < _pack.end(lastPassage))
+          _Similar(_pack, passage, lastPassage),
         if (scripture)
           Align(
             alignment: AlignmentDirectional.centerStart,
@@ -699,6 +709,35 @@ class _PassageDetailsState extends State<_PassageDetails> {
 
   /// Keep the reader at the translation. Resolve against the comparison's
   /// actual references, including split verses and different numbering.
+  Widget _wordSources(List<Json> editions) {
+    final items = {for (final item in _shelf.items) item.info.id: item};
+    final actions = <Widget>[];
+    for (final row in _ordered(editions)) {
+      final item = items[row['id']];
+      final refs = (row['refs'] as List<Object?>?)?.cast<String>();
+      if (item == null || refs == null || refs.isEmpty) continue;
+      final info = item.info;
+      final model = crispNlpFor(info.language);
+      if (!item.lemmas && (model == null || !_shelf.canHold(model))) continue;
+      actions.add(
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(tr('Inspect words in {0}', [info.shownTitle])),
+          subtitle: Text(
+            [trLanguage(info.language), if (!item.lemmas) trMessage(model!.title)].join(' · '),
+          ),
+          onTap: () => _inspect(info, refs),
+        ),
+      );
+    }
+    if (actions.isEmpty) return const SizedBox.shrink();
+    return ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      title: Text(tr('Inspect words in another edition')),
+      children: actions,
+    );
+  }
+
   Future<void> _inspect(PackInfo info, List<String> refs) async {
     try {
       final pack = await _shelf.open(info.id);
@@ -726,6 +765,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
                         textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
                         style: readingStyle(context, info.language, _shelf.textSize),
                       ),
+                      PassageNlp(pack, p, key: ValueKey((pack, p))),
                       for (var t = pack.start(p); t < pack.end(p); t = pack.writtenWord(t).$2)
                         _parsedWord(
                           context,

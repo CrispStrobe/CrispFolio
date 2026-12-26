@@ -1,5 +1,11 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Bible dictionaries": "Bibellexika",
+  "All dictionaries": "Alle Wörterbücher",
+  "Talmud commentaries": "Talmudkommentare",
+  "Inspect words in another edition": "Wörter in einer anderen Ausgabe untersuchen",
+  "X marks a word without a specific predicted class.":
+      "X kennzeichnet ein Wort ohne eindeutige Wortartvorhersage.",
   "Export study with word analysis (Markdown)": "Studie mit Wortanalyse exportieren (Markdown)",
   "Use verse numbers from {0}": "Verszählung aus {0} verwenden",
   "Each source uses its own numbering.": "Jede Quelle verwendet ihre eigene Verszählung.",
@@ -102,7 +108,8 @@ const german = {
   'Predict word classes with CrispNLP': 'Wortarten mit CrispNLP bestimmen',
   'Download {0} ({1} MB) and predict word classes': '{0} ({1} MB) laden und Wortarten bestimmen',
   'Remove {0}': '{0} entfernen',
-  'Experimental predictions for this passage. The edition stays unchanged.': 'Experimentelle Einschätzungen zu dieser Stelle. Die Ausgabe bleibt unverändert.',
+  'Experimental predictions for this passage. The edition stays unchanged.':
+      'Experimentelle Einschätzungen zu dieser Stelle. Die Ausgabe bleibt unverändert.',
   'Variant reading': 'Lesart',
   'Spelling variant': 'Schreibvariante',
   'Additional word': 'Zusätzliches Wort',
