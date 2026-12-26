@@ -623,6 +623,7 @@ class _VerseMetreState extends State<VerseMetre> {
         ? tr('Experimental Greek hexameter')
         : tr('Latin hexameter');
     final scan = _show ? _read() : null;
+    final cuts = scan?.caesuraCandidates ?? const <CaesuraPosition>[];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -648,6 +649,17 @@ class _VerseMetreState extends State<VerseMetre> {
             ),
             SelectableText(scan.formattedPattern, textDirection: TextDirection.ltr),
             if (scan.caesuraFoot case final foot?) Text(tr('Caesura in foot {0}', [foot])),
+            if (cuts.isNotEmpty)
+              SelectableText(scan.showCaesura(cuts.first), textDirection: TextDirection.ltr),
+            if (cuts.length > 1)
+              ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                title: Text(tr('Other possible breaks')),
+                children: [
+                  for (final cut in cuts.skip(1))
+                    SelectableText(scan.showCaesura(cut), textDirection: TextDirection.ltr),
+                ],
+              ),
             for (final e in scan.elisions) Text('${e.elidedText} ‿ ${e.followingText}'),
           ],
       ],

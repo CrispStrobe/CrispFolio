@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **DID-01 and DID-02**. [Rebalanced Latin quotation results](READING_BENCHMARKS.md#repeated-latin-introductions)
+  and deferred word usage computations until the panel opens. Added
+  close and reopen checks and enlarged Hebrew tablet layouts.
+- **DID-05**. Show the suggested pause in the verse and let readers
+  inspect alternatives. Added [printed pauses and Plato controls](HEXAMETER.md#plato-and-printed-pauses).
+
 - **DID-05**. Revised the Greek mixed-text filter and added duplicate
   detection across books. [Fresh checks](HEXAMETER.md#fresh-evaluation-after-pr-32)
   cover 4,020 Homeric lines and 84,015 narrative windows.
@@ -41,6 +47,18 @@ Completed plan items and lanes, newest first.
   Pinned [CrispEmbed #360](https://github.com/CrispStrobe/CrispEmbed/commit/3ab2ee0e7564c458fb1b38dcf171792e8b579608)
   so Dart collecting a transfer's exit status still permits SHA-256 verification.
   Accuracy on medieval manuscripts remains unmeasured.
+- **What is shown can be typed again.** A check of 33 texts of all kinds took references, outline
+  entries and values from each and looked for them. Not found, and now fixed: `Levitikus 1,2` (the
+  name the German app itself shows), `Letter of Jeremiah`, `Bel and the Dragon`, `Psalms of Solomon`
+  and the Theodotion versions in all three languages; headings such as `1, heading`; and values of
+  several words, which are now written `gloss:"to kill"` or `gloss:to_kill`. The search no longer
+  offers layers that it cannot look into (`subject`, `refers`, `frame`, `head`): it found nothing
+  there and did not say why.
+- **Fixed: the search for Strong's numbers below 1000.** `strong:H559` and `strong:G25` (ἀγαπάω)
+  found nothing, because the texts write `H0559` and `G0025`. Now the number counts, not how it is
+  written: with or without zeros and letter (`strong:3056`), and also as one of several, as in
+  `G1537+G4053`. The word study and `folio paradigm` compare in the same way (`strongs.dart`).
+  `strong=` still means exactly as written.
 
 ## 2026-12-25
 
