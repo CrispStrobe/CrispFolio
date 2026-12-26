@@ -59,6 +59,15 @@ class WorkGroup<T> {
     return false;
   }
 
+  /// How two parts follow each other: `[1]`, `[2]`, `[2, 1]`, `[10]`. A whole text
+  /// comes first.
+  static int compareParts(List<int> a, List<int> b) {
+    for (var i = 0; i < a.length && i < b.length; i++) {
+      if (a[i] != b[i]) return a[i] - b[i];
+    }
+    return a.length - b.length;
+  }
+
   final String key;
   final String author;
   final String title;
@@ -211,11 +220,8 @@ class Corpus<T> {
   ) {
     final parted = [for (final t in texts) (t, part(t.facts))]
       ..sort((a, b) {
-        final (one, other) = (a.$2, b.$2);
-        for (var i = 0; i < one.length && i < other.length; i++) {
-          if (one[i] != other[i]) return one[i] - other[i];
-        }
-        return one.length != other.length ? one.length - other.length : _byTitleAndId(a.$1, b.$1);
+        final order = WorkGroup.compareParts(a.$2, b.$2);
+        return order != 0 ? order : _byTitleAndId(a.$1, b.$1);
       });
     return parted.map((p) => p.$1);
   }

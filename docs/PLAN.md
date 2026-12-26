@@ -27,14 +27,8 @@ Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, 
 - **Migne beside the critical editions**: "Homiliae in Exodum" and "Selecta in Exodum" of Origen, the
   volumes of Augustine and Jerome that the Patrologia names differently in two of our sources. Each
   title needs a look into both texts, so `work_titles.dart` has only the certain ones.
-- **From one book to the next**: the books of a work that are texts of their own now stand below it in
-  order. At the end of one the reader should lead to the next, and get it if it is not here.
-
-Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
-
-- **FD-25**: let the model for rabbinic Hebrew overrule texts that are sure only because they
-  follow the spelling of another tradition, as the Mishnah of Kaufmann does.
-- **FD-23**: offer a pointed text of rabbinic prose to learn from.
+- **Search in a whole work**: where the books are texts of their own, the search takes each by its id.
+  It should take the work.
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
