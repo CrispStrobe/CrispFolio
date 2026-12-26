@@ -538,6 +538,7 @@ const german = {
   'No reliable scansion for this line': 'Keine verlässliche Skansion für diesen Vers',
   'Manual scansion': 'Manuelle Skansion',
   'Suggested scansion': 'Vorgeschlagene Skansion',
+  'Other possible breaks': 'Weitere mögliche Zäsuren',
   'Caesura in foot {0}': 'Zäsur im Versfuß {0}',
   'Dictionary form': 'Grundform',
   'Automatic matching': 'Automatisch',

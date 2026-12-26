@@ -64,10 +64,23 @@ void main() {
     await tester.pump();
     expect(find.text('Manual scansion'), findsOneWidget);
     expect(find.text('Stricter prose filter'), findsNothing);
+    expect(find.text('Other possible breaks'), findsNothing);
     expect(find.text('Caesura in foot 3'), findsOneWidget);
     await tester.tap(find.text('Hide scansion'));
     await tester.pump();
     expect(find.text('Manual scansion'), findsNothing);
+  });
+
+  testWidgets('the reader exposes alternative pauses without editing the verse', (tester) async {
+    const line = 'O passi graviora, dabit deus his quoque finem';
+    final pack = _line(line);
+    await tester.pumpWidget(_reader(pack));
+    await tester.tap(find.text('Latin hexameter'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Other possible breaks'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('graviora, ‖ dabit'), findsOneWidget);
+    expect(scansionOf(pack, 0), isNull);
   });
 
   testWidgets('short prose stays unresolved without altering the pack', (tester) async {

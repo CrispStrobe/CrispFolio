@@ -161,25 +161,17 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 25. **Classical reading tools** from the [Didaskalia directory](https://didaskalia.app/tools/).
     Use these as design references. Keep processing local and check code, data and model
     licences independently before importing anything.
-    - **DID-01 · Tesserae / Diogenes**. The [pinned comparisons](READING_BENCHMARKS.md)
-      cover the Greek Brenton Septuagint, Synoptics, Clementina and Augustine.
-      Latin ending matches recovered Habakkuk 2.4 and Jeremiah 7.11.
-      Recall on twelve more Vulgate queries stayed at 79.2%. Review
-      paraphrases in Psalm 36.11 and Zechariah 12.10 and the competing
-      formulae in 1 Corinthians 9.9 before changing the ranking.
-    - **DID-02 · Logeion / Alpheios**. Greek and Hebrew [desktop profiles](READING_BENCHMARKS.md)
-      now include first and warm calls and peak memory. Flutter tests cover enlarged
-      text up to 200% and widths through 1366 logical pixels. Repeat the
-      timing and layout checks on physical tablets.
-    - **DID-05 · Metre**. The [boundary tests](HEXAMETER.md) cover the nine
-      previous mixed-mode regressions and three known prose matches.
-      [Greek mixed mode](HEXAMETER.md#fresh-evaluation-after-pr-32) now
-      matches 3,886 of 4,020 fresh schemes. Narrative acceptances fell
-      from 3.39% to 1.46%. Review nine-word windows against non-biblical
-      prose and seek explicit pauses from a second annotator before
-      changing the default ranking.
-      Flutter tests cover Greek suggestions, stored readings and prose.
-
+    - **DID-01 · Parallel search**. Implemented and [benchmarked](READING_BENCHMARKS.md).
+      Repeated Latin introductions now leave room for other matches.
+      Synonyms without a lexical anchor remain outside this search.
+    - **DID-02 · Word details**. Usage runs on demand. [Reader checks](READING_BENCHMARKS.md#reader-checks)
+      cover large text and tablet layouts. Physical tablet timing and layout
+      verification remain open.
+    - **DID-03 · Cited passages** and **DID-04 · EpiDoc**. Implemented with
+      reader and round-trip tests. See [history](HISTORY.md).
+    - **DID-05 · Metre**. The reader marks suggested pauses and offers
+      alternatives. [Plato and printed pause checks](HEXAMETER.md#plato-and-printed-pauses)
+      supplement the Homeric and Latin benchmarks. Greek remains experimental.
 
 26. **Medieval primary-source digitisation, incunabula and unedited theology** — see
     [MEDIEVAL_SOURCES.md](MEDIEVAL_SOURCES.md) for the dated licence/data audit,
