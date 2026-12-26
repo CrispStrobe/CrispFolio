@@ -14,9 +14,9 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 - **CI**. Compare the times on the shared runners with those before `tool/side_by_side.sh`,
   `tool/browser_tests.py` and `tool/ci_checked.py`. Keep the required checks on one runner.
 - **DID-05**. Check [saved pause positions](HEXAMETER.md#reading-a-saved-pause)
-  and alternate scans on a tablet with enlarged text. Check the
-  [remaining 17 prose matches with *eum*](HEXAMETER.md#ligatures-and-short-function-words)
-  against independent verse before tightening the filter. Keep both
+  and alternate scans on a tablet with enlarged text. Review the
+  [12 remaining prose matches with *eum*](HEXAMETER.md#reading-the-latin-benchmarks)
+  and compare any changes on a separate Latin verse author. Keep both
   readings of *Troia* available for review at Aeneid 1.249. Seek more
   independently marked Greek pauses beyond the seven printed examples.
 
