@@ -428,7 +428,9 @@ void main() {
     final library = _RulesAndModel(), rules = markModelsFor('he').first;
     final helper = helperOf(library, rules, 'he')!;
     expect(helper.id, 'marks-rabbinic-hebrew');
-    expect(helperOf(library, rules, 'arc'), helper);
+    // It reads Aramaic without the rules.
+    expect(markModelFor(library, 'arc'), helper);
+    expect(helperOf(library, helper, 'arc'), isNull);
     // The rules contain the Bible.
     expect(helperOf(library, rules, 'hbo'), isNull);
     expect(helperOf(library, helper, 'he'), isNull);

@@ -606,10 +606,11 @@ is right if all its marks are:
   50 % if they know all of its words, 90 % if a tenth of them is missing (`Marker.sureAgainstRules`,
   from 5,000 words of the text). Fitted on 40 pairs of what was learnt and what was tested: 0.25
   points below the best limit for each on average, where a fixed one of 90 % is 0.97 below.
-- Where `marks-rabbinic-hebrew` is installed beside the rules, it reads in `he` and `arc` the words whose
+- Where `marks-rabbinic-hebrew` is installed beside the rules, it reads in `he` the words whose
   least certain letter has 0.8 or more (`MarkModel.overRules`, `helperOf`), and the rules the others. It is
   not asked for the Bible, which the rules contain. Naming one in `--model=` uses that alone. The
-  limit was chosen on other texts than these. After `wlc`, `mishnah` and Shabbat of the Jerusalem Talmud:
+  limit was chosen on other texts than these. With the first version of the model, after `wlc`, `mishnah` and
+  Shabbat of the Jerusalem Talmud:
 
 | Tested on | Rules | Model alone | Both |
 |---|---|---|---|
@@ -646,13 +647,18 @@ is right if all its marks are:
   Jerusalem Talmud gains nothing (79.4 and 79.3 %). Nobody says who pointed it, so nothing is measured against it.
 - The app and `folio aids` say what each of these gains beside what is installed (`marksGain`). For
   `he` on half of Rashi on Leviticus (10,785 words), after `wlc` and `mishnah`; for `arc` on parts of
-  Berakhot and Peah of the Jerusalem Talmud (11,897 words), after Shabbat as well. Words right:
+  Berakhot and Peah of the Jerusalem Talmud (16,168 words), after Shabbat as well. Words right:
 
 | | Texts | and rules | and model | and both |
 |---|---|---|---|---|
-| `he` | 76.7 % | 81.7 % | 82.0 % | 83.4 % |
-| `he`, with Sefer HaChinukh | 82.8 % | 84.7 % | 85.2 % | 85.4 % |
-| `arc` | 74.5 % | 75.9 % | 81.1 % | 80.8 % |
+| `he` | 76.7 % | 81.7 % | 83.7 % | 83.8 % |
+| `he`, with Sefer HaChinukh | 82.8 % | 84.7 % | 85.8 % | 85.7 % |
+| `arc` | 74.8 % | 76.3 % | 82.0 % | 81.1 % |
+
+  These are for the second version of the model, which has also learnt from legends of Project Ben-Yehuda.
+  The first had 82.4, 85.0 and 81.8 %, and 83.4, 85.4 and 80.8 % with the rules. The rules gain nothing for Aramaic
+  beside it, so it reads that without them (`markModelsFor`). On a quarter of Rashi on Genesis
+  they still gain 83.5 → 84.6 %, and lose 85.0 → 84.7 % with Sefer HaChinukh, so Hebrew keeps them.
 
   The figures for the Bible, Arabic and Greek are those of the table above: five books of `wlc`, four of
   `vandyck`, and the Anabasis.

@@ -30,8 +30,8 @@ Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, 
 
 Branch `claude/amazing-darwin-j4gmep`, points for Hebrew and Arabic (item 22):
 
-- **FD-30**: the model for rabbinic Hebrew, trained on prose from Project Ben-Yehuda as well (DIA-06 of
-  CrispEmbed), if it is better. Then measure anew what `marksGain` says, and whether the rules still help beside it.
+- **FD-30**: the model for rabbinic Hebrew is now as good as `marks-older-hebrew` for the Bible, too (77.0 against
+  76.7 % of five books, after the rest of `wlc` and `mishnah`). Decide whether one of them is enough.
 
 Branch `claude/inspiring-keller-2jkkp9`:
 
