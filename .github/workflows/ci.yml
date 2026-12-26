@@ -10,8 +10,9 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # On main, a run is finished even if the next push has come: else nothing is checked on busy days.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # Only the newest revision of each PR or main needs this verification.
+  # Publication workflows have separate concurrency groups.
+  cancel-in-progress: true
 
 env:
   # The app needs Flutter 3.50 or later (Dart 3.14). 3.50.4 is the oldest
@@ -47,12 +48,8 @@ jobs:
         run: dart analyze packages tool/licence_check.dart
       - name: Test
         if: ${{ !cancelled() }}
-        run: |
-          for package in packages/*/; do
-            echo "::group::$package"
-            dart test "$package"
-            echo "::endgroup::"
-          done
+        # Share the VM test runner and compilation across the workspace.
+        run: dart test packages/*/test
       - name: Browser tests
         if: ${{ !cancelled() }}
         run: |
@@ -84,17 +81,18 @@ jobs:
       - name: App, analyse
         if: ${{ !cancelled() }}
         working-directory: app
-        run: flutter analyze
+        run: flutter analyze --no-pub
       - name: App, test
         if: ${{ !cancelled() }}
         working-directory: app
-        run: flutter test
+        run: flutter test --no-pub
+      # Keep both release variants on main and on store-sensitive pull requests.
       - name: App, web build (as for Apple's App Store)
-        if: ${{ !cancelled() && (steps.web.outputs.builds == '' || steps.web.outputs.builds == 'both') }}
+        if: ${{ success() && (steps.web.outputs.builds == '' || steps.web.outputs.builds == 'both') }}
         working-directory: app
         run: FOLIO_STORE_BUILD=true ../tool/build_web.sh
       - name: App, web build
-        if: ${{ !cancelled() && steps.web.outputs.builds != 'none' }}
+        if: ${{ success() && steps.web.outputs.builds != 'none' }}
         working-directory: app
         run: ../tool/build_web.sh
 
