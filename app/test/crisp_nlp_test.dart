@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/parts/crisp_nlp.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,7 +22,10 @@ void main() {
     expect(shelf.installedModels, isEmpty);
     await tester.tap(find.textContaining('Download CrispNLP v3'));
     await tester.pumpAndSettle();
-    expect(shelf.installedModels, contains('nlp-la-v3'));
+    final expected = Platform.environment['CRISPNLP_REFINED'] == '2'
+        ? 'nlp-la-v3-distilled'
+        : 'nlp-la-v3';
+    expect(shelf.installedModels, equals({expected}));
     expect(find.textContaining('NOUN'), findsOneWidget);
     expect((await shelf.open('vulgate')).layer('lemma')!.value(0), lemma);
     await tester.tap(find.textContaining('Remove CrispNLP v3'));

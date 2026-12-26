@@ -16,9 +16,11 @@ void main() {
     expect(crispNlpFor('el'), isNull);
     for (final m in crispNlpModels) {
       expect(allModels.singleWhere((other) => m.id == other.id), same(m));
-      final suffix = Platform.environment['CRISPNLP_REFINED'] == '1'
-          ? const {'grc': 'expanded', 'he': 'components'}[m.language]
-          : null;
+      final suffix = switch (Platform.environment['CRISPNLP_REFINED']) {
+        '2' => const {'grc': 'expanded', 'he': 'distilled', 'fa': 'distilled', 'la': 'distilled', 'ar': 'distilled'}[m.language],
+        '1' => const {'grc': 'expanded', 'he': 'components'}[m.language],
+        _ => null,
+      };
       expect(m.address, endsWith('/${m.language}_v3_${suffix ?? "md"}-q8_0.gguf'));
       expect(m.id, 'nlp-${m.language}-v3${suffix == null ? "" : "-$suffix"}');
       expect(m.address, contains(RegExp(r'/resolve/[0-9a-f]{40}/')));
