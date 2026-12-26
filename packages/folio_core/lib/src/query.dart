@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'fold.dart';
 import 'pack.dart';
 import 'similar.dart';
+import 'strongs.dart';
 
 /// Tokens [start] up to [end] that match one part of a query.
 typedef Span = ({int start, int end});
@@ -15,7 +16,8 @@ typedef Hit = ({int passage, List<Span> spans});
 /// * `λογος αρχη`: both words in the same passage, accents optional
 /// * `"εν αρχη"`: a phrase, also across a passage boundary
 /// * `"εν ..2 λογος"`: up to two words in between
-/// * `lemma:λεγω`, `morph:V-A*`, `strong:3056`: other layers; `*` and `?`
+/// * `lemma:λεγω`, `morph:V-A*`: other layers; `*` and `?`
+/// * `strong:G25`, `strong:3056`: Strong’s numbers, however the text writes them
 /// * `lemma:λογος|ρημα`: either value; `lemma:λογος&morph:N-D*`: both on one word
 /// * `domain:trust`, `domain:speak,_talk`: words by what they mean, where a
 ///   dictionary said it
@@ -287,6 +289,7 @@ class _Test {
         companion == null ? values : [for (final v in values) _fold(_spaced(v), language)],
         language,
         exact: companion == null,
+        numbers: layer == 'strong' && !exact,
         parts:
             const {'sense', 'domain'}.contains(layer) ||
             layer == 'morph' && values.any((v) => v.contains('=')),
@@ -358,6 +361,7 @@ class _Matches {
     String language, {
     bool exact = false,
     bool parts = false,
+    bool numbers = false,
   }) {
     final terms = _layer.terms;
     if (parts) {
@@ -365,6 +369,12 @@ class _Matches {
       return;
     }
     for (final pattern in patterns) {
+      if (numbers ? strongMatcher(pattern) : null case final matches?) {
+        for (var i = 0; i < terms.length; i++) {
+          if (matches(terms[i])) _ids.add(i);
+        }
+        continue;
+      }
       if (_tilde.firstMatch(pattern) case final m? when !exact) {
         final wanted = spellingKey(pattern.substring(0, m.start), language);
         final errors = int.parse(m[1] ?? '0');

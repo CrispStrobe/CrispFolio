@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-26
 
+- **Fixed: the search for Strong's numbers below 1000.** `strong:H559` and `strong:G25` (ἀγαπάω)
+  found nothing, because the texts write `H0559` and `G0025`. Now the number counts, not how it is
+  written: with or without zeros and letter (`strong:3056`), and also as one of several, as in
+  `G1537+G4053`. The word study and `folio paradigm` compare in the same way (`strongs.dart`).
+  `strong=` still means exactly as written.
 - Added six [Lector aliases](LECTOR.md) for early modern and modern Latin print.
   The command line now accepts full pages without BLLA, requires explicit permission
   to download and checks the length and SHA-256 of cached GGUFs. Local Dart analysis
