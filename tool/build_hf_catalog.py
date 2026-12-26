@@ -217,15 +217,17 @@ def add_hq_editions(c: Catalog) -> None:
 
     arabic = json.loads(ar.REGISTRY.read_bytes())
     hebrew = json.loads(he.REGISTRY.read_bytes())
+    supplement_path = ar.REGISTRY.with_name('hq_arabic_prose_supplement.json')
+    supplement = json.loads(supplement_path.read_bytes())
     tables = {name: getattr(c, name) for name in ar.TABLES}
     manifest = {}
     for rows, merge in [(arabic['books'] + arabic['tei'], ar.merge_catalog),
-                        (hebrew['works'], he.merge)]:
+                        (supplement['books'], ar.merge_catalog), (hebrew['works'], he.merge)]:
         for record in rows:
             if c.file_info(record['path']) != (record['bytes'], record['sha256']):
                 raise ValueError('HQ edition checksum mismatch: ' + record['path'])
         merge(tables, manifest, rows)
-    for registry, prefix in [(ar.REGISTRY, 'hq_arabic_etext_'), (he.REGISTRY, 'hq_hebrew_etext_')]:
+    for registry, prefix in [(ar.REGISTRY, 'hq_arabic_etext_'), (supplement_path, 'hq_arabic_etext_'), (he.REGISTRY, 'hq_hebrew_etext_')]:
         data = registry.read_bytes()
         dest = os.path.join(c.out, 'audit', prefix + ar.sha(data) + '.json')
         os.makedirs(os.path.dirname(dest), exist_ok=True)
