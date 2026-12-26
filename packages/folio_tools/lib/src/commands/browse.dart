@@ -133,7 +133,7 @@ Json _listed(
   if (some case [final work] when open || some.length == 1) {
     final languages = <String, List<Json>>{};
     for (final t in texts(work)) {
-      (languages[t.facts.language] ??= []).add(_offer(t));
+      (languages[t.facts.language] ??= []).add(_offer(t, part: work.partOf(t.facts.id)));
     }
     return {
       'author': work.author,
@@ -166,11 +166,12 @@ Map<String, int> _countOf(List<String> languages) {
 
 String _countText(Object? n, String what) => '$n $what${n == 1 ? '' : 's'}';
 
-Json _offer(_CorpusItem t) {
+Json _offer(_CorpusItem t, {List<int>? part}) {
   final info = t.own ?? t.offered!.info;
   return {
     'id': info.id,
     'title': info.title,
+    'part': ?part?.join('.'),
     'edition': ?info.edition,
     'licence': info.licence.id,
     'collection': ?t.offered?.collection?.id,
@@ -198,7 +199,7 @@ String showCorpus(Json r) => [
     for (final l in languages.cast<Json>()) ...[
       '\n${l['language']}',
       for (final t in _list(l, 'texts'))
-        '  ${t['id']}  ${t['edition'] ?? t['title']} '
+        '  ${t['id']}  ${t['part'] == null ? t['edition'] ?? t['title'] : t['title']} '
             '(${[t['licence'], if (t['installed'] == true) 'installed'].join('; ')})',
     ],
   ],

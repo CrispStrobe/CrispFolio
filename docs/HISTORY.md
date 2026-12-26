@@ -43,6 +43,9 @@ Completed plan items and lanes, newest first.
   - Some 220 titles lead to works that are listed under another one: "Odes" to the Carmina of Horace,
     "On Anger" to De ira, the Latin De anima to the Greek. Two works of one title keep what tells
     them apart: "Benedictio Cerei (II)". The Peshitta's New Testament stands in the Bible.
+  - Books that are texts of their own stand below their work in order: the 90 homilies of Chrysostom on
+    Matthew, Livy's Periochae, the Church History in Syriac. That was some 1,500 works too many.
+    Another book is not offered as a translation.
   - `folio corpus` shows the same in the command line, and to assistants as `browse_corpus`.
   - The reader's menu opens the facsimiles of the work.
   - A link to a text that is not installed offers it, opens it at the place, and lists its translations.
