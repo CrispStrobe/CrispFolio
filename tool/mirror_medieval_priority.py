@@ -161,7 +161,12 @@ def checked_tei(raw, grant, pin=None):
     if root.tag not in (NS+"TEI", NS+"teiCorpus"):
         raise ValueError("not a TEI edition")
     headers = root.findall(".//"+NS+"teiHeader")
-    if not headers or not any("".join(b.itertext()).strip() for b in root.iter(NS+"body")):
+    if grant == ZERO:
+        surfaces = root.findall(".//"+NS+"sourceDoc/"+NS+"surface")
+        if not surfaces or not all(any("".join(w.itertext()).strip()
+                for line in page.iter(NS+"line") for w in line.iter(NS+"w")) for page in surfaces):
+            raise ValueError("missing sourceDoc page or empty transcription")
+    if not headers or (grant != ZERO and not any("".join(b.itertext()).strip() for b in root.iter(NS+"body"))):
         raise ValueError("missing header or text")
     for h in headers:
         notice = ET.tostring(h, encoding="unicode")
@@ -216,15 +221,26 @@ def editions():
                url, "labcontent.sbb.berlin", ZERO, None, "partial-transcription", language)
 
 
-def collect_editions():
+def check_leipzig(root, ms):
+    expected = {"687":5, "688":26, "758":15, "762":5}
+    ids = [" ".join(n.itertext()).strip() for n in root.findall(".//"+NS+"msIdentifier/"+NS+"idno")]
+    if not any(re.search(r"(?<!\d)"+ms+r"(?!\d)", v) for v in ids):
+        raise ValueError("Leipzig shelfmark mismatch")
+    pages = root.findall(".//"+NS+"sourceDoc/"+NS+"surface")
+    if len(pages) != expected[ms]:
+        raise ValueError(f"Leipzig {ms}: expected {expected[ms]} surfaces, got {len(pages)}")
+
+
+def collect_editions(only_leipzig=False):
     for meta,url,host,grant,pin,quality,language in editions():
+        if only_leipzig and grant != ZERO:
+            continue
         try:
             raw = fetch(url,host)
             root = checked_tei(raw,grant,pin)
             if grant == ZERO:
                 ms = meta["edition"].split()[-1]
-                if not re.search(r"Ms[._\s]*"+ms+r"\b", raw.decode("utf-8"), re.I):
-                    raise ValueError("shelfmark absent")
+                check_leipzig(root, ms)
             revision = root.find(".//"+NS+"revisionDesc")
             status = revision.get("status") if revision is not None else None
             note = "Unmodified source XML. "+("Partial manuscript transcription. " if grant == ZERO else "")
@@ -307,6 +323,7 @@ def publish(rows):
         if sha(remote(path,rev))!=sha(raw):
             raise ValueError("HF read-back mismatch: "+path)
     print("Verified HF revision:",rev,flush=True)
+    return rev
 
 
 def main():

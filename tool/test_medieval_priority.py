@@ -8,6 +8,22 @@ from mirror_medieval_priority import editions, checked_tei, NC, NCSA, ZERO
 
 
 class PriorityTests(unittest.TestCase):
+    def test_source_doc(self):
+        from mirror_medieval_priority import check_leipzig
+        surface = '<surface><zone><line><w>verbum</w></line></zone></surface>'
+        data = (f'<TEI xmlns="http://www.tei-c.org/ns/1.0"><teiHeader><licence>'
+                f'<ref target="{ZERO}/"/></licence><msIdentifier><idno>Ms 687</idno>'
+                '</msIdentifier></teiHeader><sourceDoc>'+surface*5+'</sourceDoc></TEI>').encode()
+        root = checked_tei(data, ZERO)
+        check_leipzig(root, '687')
+        with self.assertRaises(ValueError):
+            check_leipzig(root, '762')
+        with self.assertRaises(ValueError):
+            check_leipzig(checked_tei(data.replace(surface.encode(), b'', 1), ZERO), '687')
+        for bad in (data.replace(b'verbum', b''), data.replace(b'zero', b'by-nc')):
+            with self.assertRaises(ValueError):
+                checked_tei(bad, ZERO)
+
     def test_batch_scope(self):
         items = list(editions())
         self.assertEqual([sum(row[3] == grant for row in items) for grant in (NC,NCSA,ZERO)],
@@ -33,7 +49,7 @@ class PriorityTests(unittest.TestCase):
         import json
         from mirror_reichenau import validate, REGISTRY
         batch = json.loads(REGISTRY.read_text())["reichenau"]
-        self.assertEqual(len({m["source"] for m in batch}), 20)
+        self.assertEqual(len({m["source"] for m in batch}), 98)
         meta = dict(batch[0])
         ident = meta["source"][4:]
         plain = b"principium " * 800
