@@ -831,6 +831,39 @@
         "note": "Manuscript in his library. The 1651 printing is a later comparison text.",
         "evidence": "https://www.cambridge.org/core/books/christian-platonism/northern-renaissance-platonism-from-nicholas-of-cusa-to-jacob-bohme/0FDC185E980B3A762F33447093B6D6E6"
       }
+    },
+    {
+      "id": "bsb00126898",
+      "author": "Anonymous",
+      "title": "Quaestiones in IV libros sententiarum",
+      "shelfmark": "BSB Clm 26897",
+      "group": "Sentences commentaries",
+      "kind": "manuscript",
+      "source": "https://www.digitale-sammlungen.de/de/details/bsb00126898",
+      "provider": "mdz",
+      "manifest": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00126898/manifest",
+      "credit": "Bayerische Staatsbibliothek",
+      "note": "14th century. The BSB short record gives no author. Edition status requires an incipit comparison.",
+      "editorial_status": "unknown",
+      "status": "cleared",
+      "checked": "2026-12-26",
+      "rights_evidence": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00126898/manifest",
+      "image_rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "canvases": 294,
+      "manifest_sha256": "11df8a699492c796626426015e7241d8c5c5c99652cac5d53ef3a650bc6e46de",
+      "readings": [
+        {
+          "title": "Quaestiones in IV libros sententiarum",
+          "language": "la",
+          "scan": 4,
+          "scope": "Clm 26897 · s. XIV"
+        }
+      ],
+      "opening_scan": 4,
+      "landmarks": {
+        "4": "Quaestio · de visione divinae essentiae"
+      },
+      "manifest_evidence": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00126898/manifest"
     }
   ]
 }

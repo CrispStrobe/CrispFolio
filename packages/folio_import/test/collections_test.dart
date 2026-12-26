@@ -60,7 +60,10 @@ void main() {
     expect(entry.info().licence.id, 'LicenseRef-Public-Domain');
     final built = await entry.build((uri, {range}) async {
       expect(uri.host, 'huggingface.co');
-      expect(uri.path, endsWith(durand.first.place));
+      expect(
+        uri.path,
+        '/datasets/cstr/crispfolio-sources/resolve/66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579/${durand.first.place}',
+      );
       return utf8.encode('Quaestio prima. Utrum sit.\n\nRespondeo dicendum.');
     });
     expect(Pack.open(built.pack.build()).passageCount, greaterThan(0));

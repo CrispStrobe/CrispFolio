@@ -113,7 +113,7 @@ reviewed document and does not authorize an IIIF endpoint.
 
 ## Work-level facsimiles and incremental publication
 
-The author browser indexes 19 readings from 15 witnesses. The medieval sources
+The author browser indexes 20 readings from 16 witnesses. The medieval sources
 page still counts each physical record once. Search for Wrocław 724, Aldobrandinus,
 or the incipit in the author browser. Clm 13501 Book III remains under disputed
 authorship. The first folio of Scotus’s Quodlibet in Clm 8717 and the
@@ -126,6 +126,37 @@ public-domain copy from the National Central Library of Rome. The public downloa
 returned HTTP 500. A storage host listed by IA served the same 843,697-byte
 DjVuTXT derivative with the advertised SHA-1. The registry also pins SHA-256.
 Storage fallback is limited to the public file after item-level rights checks.
+
+### Munich Clm 26897 — anonymous Sentences questions
+
+The [BSB short record](https://www.digitale-sammlungen.de/de/details/bsb00126898)
+describes a fourteenth-century Latin manuscript. The [IIIF manifest](https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00126898/manifest)
+declares PDM 1.0. All 294 canvas records passed the rights and image URL checks.
+Scans 1, 4–8, 147, 290 and 294 decoded at the declared dimensions. Their hashes
+are in `tool/medieval_scan_pins.json`. [Scan 4](https://www.digitale-sammlungen.de/de/view/bsb00126898?page=4)
+shows the question about seeing the divine essence. The reader opens there.
+Anonymous is a browsing label. Neither authorship nor lack of a printed edition
+has been established. Compare the incipit and question sequence before attribution.
+
+The scholastic job stages this witness alongside the OCR inventory in one runner.
+It skips complete 50-scan groups by path inventory and checks new groups by
+read-back. To audit every byte again, omit `--missing-only` from
+`python tool/mirror_medieval_codices.py bsb00126898 --output /tmp/med --publish --missing-only`.
+The app uses the institutional manifest until the archive revision is verified.
+
+### Read-back on 26 December
+
+At [the pinned dataset revision](https://huggingface.co/datasets/cstr/crispfolio-sources/commit/66d7ade7dfa9a2a1c9a4dc119eae75a3b9d42579)
+all 60 historical OCR paths resolve in the file inventory. The 1530 Scotus
+download matches SHA-256 `a79f95bf0159d506d29f60ada3b0086d4007e44d49ba0b136e04d8110dd8018a`.
+The two additional Albert readings reuse OCR files. All three Latin Dionysian
+TEI files also match their registered hashes.
+
+The reader links to individual archived JPEGs for Clm 13501 (400),
+Ansbach Ms. lat. 62 (433) and Clm 8717 (217, 194,760,306 bytes).
+All 1,050 paths were present. These counts describe scans, not folios or
+edited texts. Wrocław I F 724 has a separate 294 MB PDF link at page 166.
+Archive links require an explicit tap and do not prefetch the documents.
 
 Use `python tool/mirror_scholastic.py --missing-only --output /tmp/med --publish`
 with the repository token in the publication job. It compares catalogue records
@@ -221,7 +252,7 @@ cover the original samples (Munich scans 23–46 and Ansbach 7–14).
 The [Munich commentary checksums](../tool/medieval_clm13501.json) cover
 all 131 locally decoded originals in the working range. Each scan number is
 one-based and corresponds to its five-digit JPEG filename on HF.
-The main workflow requests all 400 and 433
+The manually dispatched workflow requests all 400 and 433
 canvases in sequence, checks the pinned manifests, verifies existing sample
 hashes and records newly observed SHA-256 values for the rest. Reproduce with
 `python tool/mirror_medieval_codices.py bsb00140532 --output /tmp/med` and

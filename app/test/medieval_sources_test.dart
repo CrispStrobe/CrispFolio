@@ -64,12 +64,39 @@ void main() {
     expect(source.landmarks, isEmpty);
   });
 
+  test('only verified, complete codices expose one-based archived JPEGs', () {
+    final doc =
+        jsonDecode(File('assets/medieval_sources.json').readAsStringSync()) as Map<String, Object?>;
+    final rows = (doc['witnesses']! as List<Object?>).cast<Map<String, Object?>>();
+    final mirrors = rows
+        .map(MedievalWitness.new)
+        .where((w) => w.clearedIiif && w.archivedScan(0) != null);
+    expect(mirrors.map((w) => w.count), unorderedEquals([400, 433, 217]));
+    for (final w in mirrors) {
+      expect(w.archivedScan(-1), isNull);
+      expect(w.archivedScan(w.count), isNull);
+      expect(w.archivedScan(0), endsWith('/mdz/${w.value('id')}/00001.jpg'));
+      expect(w.archivedScan(w.count - 1), endsWith('/00${w.count}.jpg'));
+      for (final change in [
+        {'status': 'pending'},
+        {'image_rights': nc},
+        {'manifest': '$base/other'},
+        {'canvases': 42},
+        {'id': 'other'},
+      ]) {
+        expect(MedievalWitness({...w.data, ...change}).archivedScan(0), isNull);
+      }
+    }
+  });
+
   test('PDF clearance is bound to the exact source and cannot authorise IIIF', () {
     final doc =
         jsonDecode(File('assets/medieval_sources.json').readAsStringSync()) as Map<String, Object?>;
     final rows = (doc['witnesses']! as List<Object?>).cast<Map<String, Object?>>();
     final pdf = MedievalWitness(rows.singleWhere((r) => r['id'] == 'wroclaw-if724'));
     expect(pdf.cleared, isTrue);
+    expect(pdf.archivedScan(0), endsWith('/wroclaw/if724/document.pdf#page=166'));
+    expect(pdf.archivedScan(1), isNull);
     expect(pdf.clearedIiif, isFalse);
     expect(() => checkedMedievalManifest(pdf, '{}'), throwsFormatException);
     for (final key in [
@@ -83,6 +110,7 @@ void main() {
     ]) {
       final modified = MedievalWitness({...pdf.data, key: ''});
       expect(modified.cleared, isFalse);
+      expect(modified.archivedScan(0), isNull);
       expect(MedievalReading.fromWitness(modified), isEmpty);
     }
     final readings = rows.map(MedievalWitness.new).expand(MedievalReading.fromWitness).toList();
