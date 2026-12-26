@@ -6,6 +6,17 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
 
 See [ARABIC_VOCALIZED.md](ARABIC_VOCALIZED.md) for all eight acquisition lanes, rights gates, and historical prose targets. First: pinned ClArTTS text and the seven Arabic Hadith API witnesses, published in one leased HF commit. Then register the verified immutable HF paths in the app and consumers. Continue with independently cleared historical editions and transcription, not automatically generated vowel labels. Keep publication to one runner.
 
+### GRC-OCR — Greek of the Patrologia Graeca from the pictures
+
+See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check. No paid computing.
+
+- **GRC-OCR-1**. Run `--check` on Kaggle, Colab and the Mac (M1, 16 GB) and write down speed and wrong letters. Nobody has run the ways for
+  graphics cards yet.
+- **GRC-OCR-2**. Read the 40 volumes in `tool/greek/volumes.json`: 1.28 million lines, longest first. The cloud session of
+  `claude/sweet-newton-v8q165` reads the shortest ones meanwhile, as long as its machine lives.
+- **GRC-OCR-3**. Make the packs `migne-graeca.<volume>.grc` and check each.
+- **GRC-OCR-4**. After the owner's yes: upload, catalogue, notes and SOURCES.md, deploy.
+
 ### Next verification
 
 - **DID-05A–C**. Review the [nine lost Latin ties](HEXAMETER.md#competing-readings-and-quotation-checks)
@@ -85,10 +96,8 @@ Branch `claude/inspiring-keller-2jkkp9`:
 8. **Native engines in the app**: build for iOS on a Mac (`native/build.sh ios`) and try it; Windows and
    macOS too. Faster arithmetic on newer ARM processors.
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
-11. **Collections**: taken by `claude/sweet-newton-v8q165`: upload the 30 packs of `patrologia-graeca` with the columns of
-   Migne, which `tool/corrected.dart` makes, and offer them; read the Greek of the 40 volumes of the Patrologia Graeca
-   that nobody offers with `tool/read_greek.py` (1.28 million lines, about 18 hours on four processors), and make
-   packs of it ([how](DESIGN.md#greek-that-the-archive-could-not-read)).
+11. **Collections**: upload the 30 packs of `patrologia-graeca` with the columns of Migne, which `tool/corrected.dart` makes, and
+   offer them (`claude/sweet-newton-v8q165`; waits for the owner's yes).
    Taken next, in this order:
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are

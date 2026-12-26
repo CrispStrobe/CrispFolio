@@ -1,0 +1,205 @@
+{
+ "about": "The volumes of the Patrologia Graeca whose Greek nobody offers as text, with their scans in the Internet Archive and how many lines tool/read_greek.py has to read.",
+ "volumes": [
+  {
+   "volume": 66,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1859_66",
+   "lines": 40825
+  },
+  {
+   "volume": 110,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1863_110",
+   "lines": 40104
+  },
+  {
+   "volume": 136,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_136",
+   "lines": 40008
+  },
+  {
+   "volume": 141,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_141",
+   "lines": 39947
+  },
+  {
+   "volume": 23,
+   "scan": "bim_early-english-books-1641-1700_1857_23",
+   "lines": 38857
+  },
+  {
+   "volume": 130,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_130",
+   "lines": 38827
+  },
+  {
+   "volume": 129,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_129",
+   "lines": 38247
+  },
+  {
+   "volume": 160,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_160",
+   "lines": 37237
+  },
+  {
+   "volume": 39,
+   "scan": "bim_early-english-books-1641-1700_1858_39",
+   "lines": 37226
+  },
+  {
+   "volume": 138,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_138",
+   "lines": 36913
+  },
+  {
+   "volume": 137,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_137",
+   "lines": 36622
+  },
+  {
+   "volume": 152,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_152",
+   "lines": 36555
+  },
+  {
+   "volume": 150,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_150",
+   "lines": 36037
+  },
+  {
+   "volume": 140,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_140",
+   "lines": 35922
+  },
+  {
+   "volume": 106,
+   "scan": "bim_early-english-books-1641-1700_1863_106",
+   "lines": 35656
+  },
+  {
+   "volume": 145,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_145",
+   "lines": 34588
+  },
+  {
+   "volume": 154,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_154",
+   "lines": 34321
+  },
+  {
+   "volume": 128,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_128",
+   "lines": 32983
+  },
+  {
+   "volume": 105,
+   "scan": "bim_early-english-books-1641-1700_1862_105",
+   "lines": 32488
+  },
+  {
+   "volume": 147,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_147",
+   "lines": 32384
+  },
+  {
+   "volume": 149,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_149",
+   "lines": 31948
+  },
+  {
+   "volume": 133,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_133",
+   "lines": 31225
+  },
+  {
+   "volume": 156,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_156",
+   "lines": 31072
+  },
+  {
+   "volume": 18,
+   "scan": "bim_early-english-books-1641-1700_1857_18",
+   "lines": 29654
+  },
+  {
+   "volume": 135,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_135",
+   "lines": 29187
+  },
+  {
+   "volume": 144,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_144",
+   "lines": 29084
+  },
+  {
+   "volume": 24,
+   "scan": "bim_early-english-books-1641-1700_1857_24",
+   "lines": 28656
+  },
+  {
+   "volume": 108,
+   "scan": "bim_early-english-books-1641-1700_1863_108",
+   "lines": 27938
+  },
+  {
+   "volume": 65,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1858_65",
+   "lines": 27575
+  },
+  {
+   "volume": 159,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_159",
+   "lines": 26990
+  },
+  {
+   "volume": 34,
+   "scan": "bim_early-english-books-1641-1700_1860_34",
+   "lines": 26933
+  },
+  {
+   "volume": 161,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1866_161",
+   "lines": 26550
+  },
+  {
+   "volume": 127,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_127",
+   "lines": 26198
+  },
+  {
+   "volume": 132,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_132",
+   "lines": 25992
+  },
+  {
+   "volume": 40,
+   "scan": "bim_early-english-books-1641-1700_1858_40",
+   "lines": 25576
+  },
+  {
+   "volume": 131,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1864_131",
+   "lines": 24827
+  },
+  {
+   "volume": 19,
+   "scan": "bim_early-english-books-1641-1700_1857_19",
+   "lines": 23998
+  },
+  {
+   "volume": 143,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1865_143",
+   "lines": 23997
+  },
+  {
+   "volume": 10,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1857_10",
+   "lines": 21900
+  },
+  {
+   "volume": 15,
+   "scan": "bim_early-english-books-1641-1700_patrologiae-cursus-completus-_1857_15",
+   "lines": 21507
+  }
+ ]
+}
