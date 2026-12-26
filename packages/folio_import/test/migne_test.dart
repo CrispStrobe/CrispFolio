@@ -433,4 +433,69 @@ void main() {
       '1.1': '[CAPUT PRIMUM] Unum.',
     });
   });
+
+  test('letters of which some have only a number before their title', () {
+    const text =
+        'LIBER PRIMUS.\n\nEPISTOLA PRIMA. FAUSTO.\n\nUnum. Vide\n\nII. Quod dixi.\n\n'
+        '178 II. EDICTUM ATHALARICI REGIS.\n\nDuo.\n\nIII FORMULA PRAEFECTI.\n\nTria.\n\n'
+        'IV. DE ARMIS.\n\nQuattuor.';
+    expect(read([page(text)], 'LIBER,EPISTOLA|%,¶').keys, [
+      '1.1.1',
+      '1.1.2',
+      '1.2.1',
+      '1.3.1',
+      '1.4.1',
+    ]);
+  });
+
+  test('headings of the wiki with only a number are smaller parts', () {
+    const text =
+        "===EPISTOLA AD ROMANOS.===\n\n====1.====\nUnum.\n\n====<span id='2_Rom'></span>2.====\nDuo.\n\n"
+        '===EPISTOLA AD GALATAS.===\n\n====1.====\nTria.';
+    final all = read([page(text)], '=,=#');
+    expect(all.keys, ['1.1', '1.2', '2.1']);
+    expect(all['2.1'], contains('Tria.'));
+  });
+
+  test('pages that go back to what others have too are read up to there', () {
+    String homily(String n, String w) => 'HOMILIA $n. DOMINICA.\n\n$w ${words * 12}\n\n';
+    final one = homily('PRIMA', 'Unum'), two = homily('II', 'Duo'), three = homily('III', 'Tria');
+    final pages = [page('$one$two'), page('$two$three$two')];
+    expect(read(pages, '*,HOMILIA,¶,!again HOMILIA II.').keys, ['1.1.1', '1.2.1', '1.3.1']);
+  });
+
+  test('a homily that a page has twice is left out with its short last paragraph', () {
+    final homily = 'HOMILIA II. DOMINICA.\n\nDuo ${words * 12}\n\nAmen dico vobis.\n\n';
+    final all = read([
+      page('HOMILIA PRIMA.\n\nUnum.\n\n$homily${homily}HOMILIA III.\n\nTria.'),
+    ], 'HOMILIA,¶');
+    expect(all.keys, ['1.1', '2.1', '2.2', '3.1']);
+  });
+
+  test('a misprinted Roman number is the one that is due, if the next goes on from there', () {
+    const text = 'XXI. Unum.\n\nXII. Duo.\n\nXXIII. Tria.\n\n XXIV [Al. XXIII]. Quattuor.';
+    final before = [for (final n in _roman) '$n. Primum.'].join('\n\n');
+    expect(read([page('$before\n\n$text')], '%').keys.skip(20), ['21', '22', '23', '24']);
+  });
+
+  test('the list of chapters before each book is left out', () {
+    String book(String name, String first) =>
+        'LIBER $name.\n\nI. De uno.\nII. De duobus.\nIII. De tribus.\nIV. De quattuor.\n\n'
+        '${first}Unum fuit.\n\nII.\nDuo.\n\nIII.\nTria.\n\n';
+    final all = read([page(book('PRIMUS', 'I.\n') + book('SECUNDUS', ''))], 'LIBER,%');
+    expect(all.keys, ['1.1', '1.2', '1.3', '2.1', '2.2', '2.3']);
+    expect(all['2.1'], '[LIBER SECUNDUS] Unum fuit.');
+  });
+
+  test('a letter to the author is left out', () {
+    const text =
+        '==EPISTOLA PRIMA.==\n\nUnum.\n\n==EPISTOLA XXVII (Al. XXXII) AUGUSTINI.==\n\nAliud.\n\n'
+        '==EPISTOLA II.==\n\nDuo.';
+    expect(read([page(text)], 'EPISTOLA,¶,!without EPISTOLA XXVII (Al').keys, ['1.1', '2.1']);
+  });
 }
+
+const _roman = [
+  ...['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV'],
+  ...['XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX'],
+];

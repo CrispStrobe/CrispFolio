@@ -188,6 +188,21 @@ Completed plan items and lanes, newest first.
   - words that go on in the next line of an inscription or a papyrus. `Γλυκέρ α` and `συμ πλήρωσιν` were
     two words, now they are Γλυκέρα and συμπλήρωσιν. Texts that are on a device already have to be
     downloaded again for that. Over a gap nothing is joined.
+- **Search by meaning without the wait in nine more Bibles**: Nestle 1904, Elberfelder, the Textbibel of
+  Kautzsch, Young, Douay-Rheims, Brenton's Septuagint in Greek and English, the Berean Standard Bible and the Persian Bible.
+  Their directions can be downloaded, 3 to 14 MB each, instead of being computed on the device for some ten minutes.
+- **Seven works of Cassiodorus after Migne**: the *Variae*, cited by book and letter, *De anima*, *Chronicon*, *De
+  orthographia*, *De institutione divinarum litterarum*, *Complexiones* and the preface to the Psalms, 200,000
+  words. An earlier note held their Latin to be damaged; compared with the text in The Latin Library, it is not.
+- **Haymo's homilies**, 316,000 words. Wikisource has them on seven pages, most of them several times; here each is
+  there once. Where a page of another work goes back a little, short passages are not there twice any more either
+  (Paschasius on Matthew, Eriugena on the prologue of John, Hincmar's *De divortio*).
+- **51 works of 20 more Latin writers after Migne**, 1.6 million words: Cyprian, Pontius, Novatian, Minucius Felix, Arnobius,
+  Lactantius, Sulpicius Severus, Cassian, Prosper, Eucherius, Vincent of Lérins, Peter Chrysologus, Maximus of Turin, Salvian,
+  Paulinus of Nola, Sidonius, Gregory of Tours, Caesarius, Orosius and Venantius Fortunatus. An earlier search on Wikisource had found
+  nothing of Gregory; the copy of the whole site that Wikimedia offers has him, and many more.
+- **Fixed**: Roman numbers misprinted on Wikisource. Augustine's *De haeresibus* has a chapter 19 now, *Contra Iulianum
+  opus imperfectum* a 3.212 and Hincmar's *De una et non trina deitate* a chapter 14.
 
 ## 2026-12-25
 
