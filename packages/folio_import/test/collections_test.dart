@@ -614,6 +614,7 @@ void main() {
         );
       });
       expect(fetched?.host, 'huggingface.co');
+      expect(fetched?.pathSegments[4], 'e5fb8b807f6e71cbb75c7d49a0fa269c519cb131');
       expect(fetched?.path, endsWith(w.place));
       expect(Pack.open(built.pack.build()).passageText(0), 'De fide et spe.');
     }

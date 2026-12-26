@@ -346,11 +346,16 @@ Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async 
 
 // Edition payloads are hash-verified at publication. The source dataset
 // preserves the original TEI and each readable volume separately.
+const _medievalCommit = 'e5fb8b807f6e71cbb75c7d49a0fa269c519cb131';
+
 Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) async {
   var document = 0;
   return importTei(
     await fetch(
-      Uri.https('huggingface.co', '/datasets/cstr/crispfolio-sources/resolve/main/${work.place}'),
+      Uri.https(
+        'huggingface.co',
+        '/datasets/cstr/crispfolio-sources/resolve/$_medievalCommit/${work.place}',
+      ),
     ),
     info,
     paragraphs: true,
