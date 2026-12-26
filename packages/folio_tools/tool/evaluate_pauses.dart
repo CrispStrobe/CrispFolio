@@ -71,6 +71,43 @@ const pauses = <Pause>[
   ),
 ];
 
+// Monro, A Grammar of the Homeric Dialect (1891), §367, and
+// Encyclopaedia Britannica (1911), Caesura. Elision signs retained.
+const additionalPauses = <Pause>[
+  (
+    ref: 'Monro 367.1',
+    language: 'grc',
+    line: 'ὅς κε θεοῖς ἐπιπείθηται μάλα τ’ ἔκλυον αὐτοῦ',
+    word: 3,
+    foot: 4,
+    offset: 1,
+  ),
+  (
+    ref: 'Monro 367.2',
+    language: 'grc',
+    line: 'Ἥρη τ’ ἠδὲ Ποσειδάων καὶ Παλλὰς Ἀθήνη',
+    word: 3,
+    foot: 4,
+    offset: 1,
+  ),
+  (
+    ref: 'Britannica Greek',
+    language: 'grc',
+    line: 'οἰωνοῖσί τε πᾶσι Διὸς δ’ ἐτελείετο βουλή',
+    word: 2,
+    foot: 3,
+    offset: 2,
+  ),
+  (
+    ref: 'Britannica Latin',
+    language: 'la',
+    line: 'Formosam resonare doces Amaryllida silvas',
+    word: 2,
+    foot: 4,
+    offset: 1,
+  ),
+];
+
 Map<String, Object> checkPause(Pause row, {bool mixed = false}) {
   final scan = row.language == 'grc'
       ? scanGreekHexameter(row.line, mixedText: mixed)
@@ -82,13 +119,16 @@ Map<String, Object> checkPause(Pause row, {bool mixed = false}) {
     'mixed': mixed,
     'resolved': scan.resolved,
     'candidate': scan.caesuraCandidates.any(correct),
+    'foot': scan.suggestedCaesura?.foot == row.foot,
+    'position':
+        scan.suggestedCaesura?.foot == row.foot && scan.suggestedCaesura?.offset == row.offset,
     'standard': correct(scan.suggestedCaesura),
     'contextual': correct(scan.contextualCaesura),
   };
 }
 
 void main() {
-  for (final row in pauses) {
+  for (final row in const [...pauses, ...additionalPauses]) {
     for (final mixed in [false, true]) {
       stdout.writeln(jsonEncode(checkPause(row, mixed: mixed)));
     }

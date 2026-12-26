@@ -87,7 +87,7 @@ are listed in `tool/works_without_text.txt` and left out.
 | `ben-yehuda` | Project Ben-Yehuda `public_domain_dump` at `5e4277fead7b565f32cc4b352abd3565023a77d8`, per-entry rights audited via `HeOCR/htext@dfd22d6` | 715 works | Public domain | Unpointed (`txt_stripped`) Hebrew works public domain in Israel and the US: every author/translator died by 1955 and every source edition is 1856–1930. Mirrored under `authors/<author>/works/<pby-id>/project-ben-yehuda/he-plain.txt`; snapshot `tool/ben_yehuda_works.json`. Credit: Project Ben-Yehuda volunteers, https://benyehuda.org |
 | `tosefta` | Sefaria, Tosefta Lieberman Edition (JTS 2001), via `Sefaria-Export` | 33 tractates | CC BY 4.0 | Unpointed Hebrew main text, mirrored under `authors/tosefta/works/<tractate>/sefaria-tosefta-lieberman/he-json.json`; snapshot `tool/sefaria_hebrew_works.json`. Attribution: Saul Lieberman (ed.), *The Tosefta according to Codex Vienna*, 3rd augmented ed., JTS 2001, via Sefaria, CC BY 4.0 |
 | `sefaria-classics` | Sefaria-Export public-domain editions | 10 works | Public domain | Unpointed Hebrew: Shulchan Arukh (Lemberg 1886–1898), Guide for the Perplexed (tr. Samuel ibn Tibbon), Eight Chapters, Akeidat Yitzchak (1849), The Wars of the Lord (1866), HaEmunot veHaDeot (1864), Ohr Hashem (1859); mirrored under `authors/<author>/works/<work>/<source>/he-json.json` |
-| `sefaria-vocalized` | [Sefaria editions on Hugging Face](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/b3ffc6b231f8e45ffa76aad355eb4eca93e728fe) | 21 works | Fifteen CC0 and six public-domain editions | Hebrew with niqqud. [Source files, editions, credits and digests](../tool/sefaria_vocalized_works.json) |
+| `sefaria-vocalized` | [Sefaria editions on Hugging Face](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/2e6d641fd030eb4ae9c2b1310571420bce3fb36f) | 21 works | Fifteen CC0 and six public-domain editions | Hebrew with niqqud. [Source files, editions, credits and digests](../tool/sefaria_vocalized_works.json) |
 | `midrash` | Sefaria-Export per-version registry | 21 works | Public domain, except Pesikta DeRav Kahana CC BY 4.0 | Unpointed midrashim: Aggadat Bereshit, Bereshit Rabbah, Mekhilta DeRabbi Shimon Ben Yochai, Midrash Aggadah, six Midrash Lekach Tov books, Midrash Sekhel Tov, Midrash Shmuel, Midrash Tanchuma Buber, Midrash Tehillim, Pesikta DeRav Kahana (Mandelbaum ed.), Pesikta Rabbati, Seder Olam Zutta, Sefer HaYashar, Sifrei Aggadah on Esther, Tanna DeBei Eliyahu Rabbah/Zuta; mirrored under `authors/midrash/works/<work>/sefaria-midrash/he-json.json` |
 | `minor-tractates` | Sefaria-Export, Talmud Bavli Vilna 1883 edition | 13 works | Public domain | Unpointed Hebrew/Aramaic minor tractates: Avadim, Derekh Eretz Rabbah/Zuta, Gerim, Kallah, Kallah Rabbati, Kutim, Mezuzah, Sefer Torah, Semachot, Soferim, Tefillin, Tzitzit; mirrored under `authors/talmud/works/<tractate>/sefaria-vilna-minor-tractates/he-json.json` |
 | `hadith` | Open-Hadith-Data (`mhashim6/Open-Hadith-Data` at `1515f6cba21efed20d8916bf55acef1dffa0d2d5`) | 9 works | ODbL 1.0 / DbCL 1.0 | Unvocalized Arabic CSVs of Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' at-Tirmidhi, Sunan al-Nasa'i, Sunan Ibn Majah, Muwatta Malik, Musnad Ahmad ibn Hanbal and Sunan al-Darimi (62,169 hadiths); mirrored under `authors/<compiler>/works/<book>/open-hadith-data/ar-plain.csv`; snapshot `tool/hadith_works.json`. Share-alike database licence, download-only, omitted from store builds; Arabic texts public domain; original CSV from IslamWare via `ceefour/hadith-islamware`; vocalized versions with commentary upstream are not mirrored |
@@ -230,10 +230,33 @@ Of Rufinus: the two books that continue Eusebius, the *Historia monachorum*, *De
 and verse), a *Liber de fide* and the *Verba seniorum*. Left out: the *Confessio fidei*, which has the same text as the
 *Libellus*, and two prefaces of a few lines.
 
+Of Cassiodorus: *Variae* (`1.10`: book and letter; the edicts and formulae have only a number, hence `EPISTOLA|%`), *De
+anima*, *Chronicon*, *De orthographia*, *Complexiones* (parts and numbers are headings of the wiki, `=,=#`), *De
+institutione divinarum litterarum* and the preface to his Psalms, whose commentary is not there. Their Latin is
+sound: *Variae* and *De anima* were compared word by word with the critical text in The Latin Library, and differ only in
+spelling and readings. An earlier note here said otherwise. Left out: *Institutiones*, which is the edition of Mynors.
+`~Gar.` are the pages of Garet's edition.
+
+Of the writers before and beside them, 51 works: 13 of Cyprian, his *Life* by Pontius, 2 of Novatian, 3 of Lactantius, 4 each of Sulpicius
+Severus, Prosper and Gregory of Tours, 3 each of Cassian and Eucherius, 2 each of Maximus of Turin, Sidonius and Venantius
+Fortunatus, one each of Minucius Felix, Arnobius, Vincent of Lérins, Peter Chrysologus, Salvian, Paulinus of Nola, Caesarius and Orosius. Some 20
+of Cyprian's letters, to and from Cornelius and on baptism (such as 73), have only the summary, since Migne prints them in another volume; the spurious ones
+after letter 83 are left out. The four letters of
+Augustine among those of Paulinus are left out as well (`!without`), so that Paulinus is cited as usual. The fifth letter of each
+book of Sidonius had lost its heading. The chapters of Gregory's *Historia Francorum* are Migne's: 1.43 is 1.48 in
+modern editions, and 4.52 is 4.51.
+
+Roman numbers are corrected if the next goes on as if they were right (`XXI`, `XII`, `XXIII`). Lists of chapters
+before each book are left out.
+
+**Where the pages come from.** Wikisource soon refuses many requests. To look for works and try them, take the whole site as one file:
+`dumps.wikimedia.org/lawikisource/latest/lawikisource-latest-pages-articles.xml.bz2` (207 MB). It has the numbers of the versions
+too. In December 2026 it had 3,890 pages after Corpus Corporum, of which some 3,100 under 800 names are not here yet.
+
 ### Carolingian writers (Latin Wikisource)
 
 The same source, terms and importer: 35 works of Rabanus Maurus, 23 of Alcuin, 19 of Agobard, 18 of Hincmar of
-Reims, 10 each of Paschasius Radbertus and Haymo, 8 of Florus of Lyon, 7 each of John Scotus Eriugena and Gerbert (Pope Silvester
+Reims, 11 of Haymo, 10 of Paschasius Radbertus, 8 of Florus of Lyon, 7 each of John Scotus Eriugena and Gerbert (Pope Silvester
 II), 6 each of Remigius of Auxerre and Odo of Cluny, 5 each of Ratramnus, Prudentius of Troyes and Lupus of
 Ferrières, 3 of Remigius of Lyon, in `tool/migne_carolingian.json`. Eriugena's
 translation of Dionysius has four parts: 1 *De caelesti hierarchia*, 2 *De ecclesiastica hierarchia*, 3 *De divinis
@@ -245,10 +268,13 @@ again like those of the church fathers after a change of the importer.
 Left out, since an automatic correction has turned part of their Latin into Italian (*intellettualis*,
 *tradizionem*, *CAPITOLO*): Eriugena's *Expositiones super Ierarchiam caelestem*; Rabanus' *De ecclesiastica
 disciplina*, *De videndo Deum*, *De vitiis et virtutibus*, *Paenitentium liber* and the *Vita* of Mary Magdalene
-ascribed to him; Agobard's *De correctione antiphonarii*; and Cassiodorus, whose *Variae*, *De anima* and *Institutiones* have the same. Such words are
-found by comparison: rare on all the pages after Migne, with a Latin form that is common there. Also left out: Haymo's *Homiliae* (seven pages that overlap, without the homilies 125–134), Odo's *Opuscula de musica* (tables and several treatises mixed)
+ascribed to him; Agobard's *De correctione antiphonarii*; and others. Such words are
+found by comparison: rare on all the pages after Migne, with a Latin form that is common there. Also left out: Odo's *Opuscula de musica* (tables and several treatises mixed)
 and the abridged life of Gerald which Mabillon added after Odo's. Smaragdus has only two prefaces there. The commentaries that Migne prints under the name of Haymo of
 Halberstadt are now mostly given to Haimo of Auxerre.
+
+Haymo's *Homiliae* are on seven pages that have most of them several times. Four are enough: `!again WORDS` ends each where it
+goes back to what another has. Part 1 is *De tempore* (`1.20`), 2 *De sanctis*, 3 on letters of Paul. The homilies 125 to 134 are on none of them.
 
 **Lost headings.** The pages of Wikisource after Corpus Corporum have lost most headings with the number `V` alone, and
 some with `L`: *De Trinitate* had no chapter 5 in any of its 15 books. `+CAPUT V:WORDS` in a division puts one back
@@ -299,8 +325,8 @@ Maimonides’ *Guide* in the separate unpointed collection is Samuel ibn Tibbon.
 Eliezer* and *Sifrei Devarim*. Sefaria credits Louis Finkelstein’s edition and Dan Beeri’s 2026
 punctuation for *Sifrei Devarim*. The pointing may contain errors.
 
-The eight CC0 Bible commentaries use Sefaria’s direct export with a pinned digest.
-They include Radak and Ramban on Genesis, Kli Yakar on Exodus, Or HaChaim on Leviticus,
+All 21 downloads are pinned to the same mirror revision and verified against the Sefaria export digests.
+The eight CC0 Bible commentaries include Radak and Ramban on Genesis, Kli Yakar on Exodus, Or HaChaim on Leviticus,
 Sforno on Deuteronomy and Rashi on Amos, Jonah and Job.
 
 Solomon ibn Gabirol’s *Azharot* and *Keter Malkhut*, Saadia Gaon’s *Sefer Hamitzvot*,

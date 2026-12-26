@@ -253,6 +253,81 @@ void main() {
       },
     );
 
+    test('vocalic i and pronoun hiatus preserve the marked third-foot cut', () {
+      // Vergil, Aen. 1.376 and 5.239. Source marks credited in docs/HEXAMETER.md.
+      for (final mixed in [false, true]) {
+        for (final line in [
+          'Troiae nomen iit diversa per aequora vectos',
+          'dixit eumque imis sub fluctibus audiit omnis',
+        ]) {
+          final scan = scanLatinHexameter(line, mixedText: mixed);
+          expect(scan.suggestedCaesura, (foot: 3, offset: 1, after: 6, wordIndex: 2), reason: line);
+        }
+      }
+      expect(scanLatinHexameter('alta iit').elisions, hasLength(1));
+      expect(scanLatinHexameter('alta iitque').elisions, hasLength(1));
+      expect(scanLatinHexameter('alta Iuppiter').elisions, isEmpty);
+      expect(scanLatinHexameter('eumque').syllables, hasLength(3));
+      expect(scanLatinHexameter('eundem').syllables, hasLength(3));
+      expect(scanLatinHexameter('Eumenides').syllables.first.text, 'Eu');
+    });
+
+    test('Troia allows hiatus without forcing it in an ambiguous reading', () {
+      for (final mixed in [false, true]) {
+        final regular = scanLatinHexameter(
+          'praedam adservabant huc undique Troia gaza',
+          mixedText: mixed,
+        );
+        expect(regular.feet[4].kind, FootKind.dactyl);
+        expect(regular.syllables.where((s) => s.wordIndex == 4), hasLength(3));
+        final glide = scanLatinHexameter('Troia Criniso conceptum flumine mater', mixedText: mixed);
+        expect(glide.feet.first.kind, FootKind.spondee);
+        final marked = scanLatinHexameter(
+          'Trōiă nunc placida compostus pace quiescit',
+          mixedText: mixed,
+        );
+        expect(marked.suggestedCaesura, (foot: 3, offset: 1, after: 7, wordIndex: 2));
+      }
+    });
+
+    test('Latin ligatures preserve glyphs, elisions and displayed breaks', () {
+      for (final word in ['cælum', 'Ætas', 'pœna', 'Œta']) {
+        final syllables = scanLatinHexameter(word).syllables;
+        expect(syllables, hasLength(2), reason: word);
+        expect(syllables.first.quantity, SyllableQuantity.long);
+      }
+      final cut = scanLatinHexameter('quæ ætate').elisions.single;
+      expect(cut.elidedText, 'quæ');
+      expect(cut.followingText, 'ætate');
+      const text = 'Arma virumque cano, Troiæ qui primus ab oris';
+      for (final mixed in [false, true]) {
+        final scan = scanLatinHexameter(text, mixedText: mixed);
+        expect(scan.sourceText, text);
+        expect(
+          scan.formattedPattern,
+          scanLatinHexameter(text.replaceAll('æ', 'ae')).formattedPattern,
+        );
+        expect(
+          scan.showCaesura(scan.suggestedCaesura!),
+          'Arma virumque cano, ‖ Troiæ qui primus ab oris',
+        );
+      }
+    });
+
+    test('short particles still lengthen by position in verse', () {
+      final line = scanLatinHexameter('et late diffusus in omnis undique partis', mixedText: true);
+      expect(line.firstFourScheme, 'SSDS');
+      expect(line.syllables.first.byPosition, isTrue);
+      expect(line.syllables.first.quantity, SyllableQuantity.long);
+      expect(
+        scanLatinHexameter(
+          'Tunc accesserunt ad eum ab Jerosolymis scribæ',
+          mixedText: true,
+        ).resolved,
+        isFalse,
+      );
+    });
+
     test('eu distinguishes ordinary hiatus from particles and interjections', () {
       for (final word in ['deum', 'meus', 'deus']) {
         expect(scanLatinHexameter(word).syllables, hasLength(2), reason: word);
