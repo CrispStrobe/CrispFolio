@@ -98,7 +98,7 @@ if(!(r<s))return A.a(a,r)
 q=a.charCodeAt(r)
 if(q!==32&&q!==13&&!J.ML(q))break}return b},
 hj(a){if(typeof a=="number"){if(Math.floor(a)==a)return J.hC.prototype
-return J.jn.prototype}if(typeof a=="string")return J.eT.prototype
+return J.jn.prototype}if(typeof a=="string")return J.eU.prototype
 if(a==null)return J.jm.prototype
 if(typeof a=="boolean")return J.jl.prototype
 if(Array.isArray(a))return J.y.prototype
@@ -107,7 +107,7 @@ if(typeof a=="symbol")return J.fB.prototype
 if(typeof a=="bigint")return J.fA.prototype
 return a}if(a instanceof A.E)return a
 return J.GS(a)},
-a1(a){if(typeof a=="string")return J.eT.prototype
+a1(a){if(typeof a=="string")return J.eU.prototype
 if(a==null)return a
 if(Array.isArray(a))return J.y.prototype
 if(typeof a!="object"){if(typeof a=="function")return J.em.prototype
@@ -124,16 +124,16 @@ return a}if(a instanceof A.E)return a
 return J.GS(a)},
 a_r(a){if(typeof a=="number"){if(Math.floor(a)==a)return J.hC.prototype
 return J.jn.prototype}if(a==null)return a
-if(!(a instanceof A.E))return J.f2.prototype
+if(!(a instanceof A.E))return J.f3.prototype
 return a},
 PW(a){if(typeof a=="number")return J.hD.prototype
-if(typeof a=="string")return J.eT.prototype
+if(typeof a=="string")return J.eU.prototype
 if(a==null)return a
-if(!(a instanceof A.E))return J.f2.prototype
+if(!(a instanceof A.E))return J.f3.prototype
 return a},
-ec(a){if(typeof a=="string")return J.eT.prototype
+ec(a){if(typeof a=="string")return J.eU.prototype
 if(a==null)return a
-if(!(a instanceof A.E))return J.f2.prototype
+if(!(a instanceof A.E))return J.f3.prototype
 return a},
 dL(a){if(a==null)return a
 if(typeof a!="object"){if(typeof a=="function")return J.em.prototype
@@ -175,7 +175,7 @@ T7(a,b){return J.ai(a).L(a,b)},
 T8(a){return J.ai(a).gdG(a)},
 Mi(a){return J.dL(a).gH(a)},
 T9(a){return J.ai(a).gwq(a)},
-eK(a){return J.ai(a).gC(a)},
+eL(a){return J.ai(a).gC(a)},
 cl(a){return J.hj(a).ga5(a)},
 cg(a){return J.a1(a).gS(a)},
 iY(a){return J.a1(a).gaB(a)},
@@ -218,9 +218,9 @@ b1:function b1(){},
 jl:function jl(){},
 jm:function jm(){},
 jo:function jo(){},
-eU:function eU(){},
+eV:function eV(){},
 nf:function nf(){},
-f2:function f2(){},
+f3:function f3(){},
 em:function em(){},
 fA:function fA(){},
 fB:function fB(){},
@@ -236,7 +236,7 @@ _.$ti=c},
 hD:function hD(){},
 hC:function hC(){},
 jn:function jn(){},
-eT:function eT(){}},A={KA:function KA(){},
+eU:function eU(){}},A={KA:function KA(){},
 UR(a){var s,r=a.a
 if(!B.b.v(r,"_"))return r
 s=B.b.al(r,"@")
@@ -269,14 +269,14 @@ if(b>c)A.j(A.bj(b,0,c,"start",null))}return new A.aR(a,b,c,d.h("aR<0>"))},
 bK(a,b,c,d){if(t.he.b(a))return new A.fw(a,b,c.h("@<0>").D(d).h("fw<1,2>"))
 return new A.cq(a,b,c.h("@<0>").D(d).h("cq<1,2>"))},
 hT(a,b,c){var s="takeCount"
-A.eM(b,s,t.S)
+A.eN(b,s,t.S)
 A.bx(b,s)
 if(t.he.b(a))return new A.jc(a,b,c.h("jc<0>"))
 return new A.fQ(a,b,c.h("fQ<0>"))},
 Ni(a,b,c){var s="count"
-if(t.he.b(a)){A.eM(b,s,t.S)
+if(t.he.b(a)){A.eN(b,s,t.S)
 A.bx(b,s)
-return new A.hy(a,b,c.h("hy<0>"))}A.eM(b,s,t.S)
+return new A.hy(a,b,c.h("hy<0>"))}A.eN(b,s,t.S)
 A.bx(b,s)
 return new A.es(a,b,c.h("es<0>"))},
 TK(a,b,c){return new A.fy(a,b,c.h("fy<0>"))},
@@ -395,7 +395,7 @@ kq:function kq(a){this.a=0
 this.b=a},
 dG:function dG(a){this.a=0
 this.b=a},
-f6:function f6(){},
+f7:function f7(){},
 j8:function j8(a,b){this.a=a
 this.$ti=b},
 fo:function fo(a,b){this.a=a
@@ -994,7 +994,7 @@ id:function id(a,b){this.a=a
 this.b=b},
 kM:function kM(a,b){this.a=a
 this.b=b},
-f7:function f7(a,b){this.a=a
+eG:function eG(a,b){this.a=a
 this.b=b},
 kN:function kN(a,b){this.a=a
 this.b=b},
@@ -1133,7 +1133,7 @@ this.c=c},
 ld:function ld(a,b,c){this.a=a
 this.b=b
 this.c=c},
-eG:function eG(a,b,c){this.a=a
+eH:function eH(a,b,c){this.a=a
 this.b=b
 this.c=c},
 le:function le(a,b,c){this.a=a
@@ -1187,7 +1187,7 @@ this.$ti=c},
 bC:function bC(a,b){this.a=a
 this.$ti=b},
 mz:function mz(){},
-eR:function eR(a,b){this.a=a
+eS:function eS(a,b){this.a=a
 this.$ti=b},
 vd:function vd(a){this.a=a},
 jP:function jP(){},
@@ -1340,7 +1340,7 @@ else s=!0
 if(s)throw A.e(A.a_7(a,b,c))
 if(b==null)return c
 return b},
-eX:function eX(){},
+eY:function eY(){},
 hH:function hH(){},
 hJ:function hJ(a){this.a=a},
 oW:function oW(a){this.a=a},
@@ -1348,7 +1348,7 @@ jC:function jC(){},
 oX:function oX(a){this.a=a},
 n5:function n5(){},
 cc:function cc(){},
-eY:function eY(){},
+eZ:function eZ(){},
 cX:function cX(){},
 fL:function fL(){},
 jA:function jA(){},
@@ -1358,7 +1358,7 @@ n7:function n7(){},
 jD:function jD(){},
 jE:function jE(){},
 jF:function jF(){},
-eZ:function eZ(){},
+f_:function f_(){},
 hI:function hI(a,b,c,d){var _=this
 _.a=a
 _.b=b
@@ -1482,9 +1482,9 @@ a_s(a){var s,r=v.types,q=r[a]
 if(typeof q=="string"){s=A.BC(v.typeUniverse,q,!1)
 r[a]=s
 return s}return q},
-fg(a){return A.eJ(A.l(a))},
+fg(a){return A.eK(A.l(a))},
 LF(a){var s=A.FO(a)
-return A.eJ(s==null?A.b6(a):s)},
+return A.eK(s==null?A.b6(a):s)},
 Lt(a){var s
 if(a instanceof A.Y)return A.a_h(a.$r,a.e9())
 s=a instanceof A.cn?A.FO(a):null
@@ -1492,7 +1492,7 @@ if(s!=null)return s
 if(t.sg.b(a))return J.Ta(a).a
 if(Array.isArray(a))return A.J(a)
 return A.b6(a)},
-eJ(a){var s=a.r
+eK(a){var s=a.r
 return s==null?a.r=new A.oT(a):s},
 a_h(a,b){var s,r,q=b,p=q.length
 if(p===0)return t.ep
@@ -1500,7 +1500,7 @@ if(0>=p)return A.a(q,0)
 s=A.lC(v.typeUniverse,A.Lt(q[0]),"@<0>")
 for(r=1;r<p;++r){if(!(r<q.length))return A.a(q,r)
 s=A.O6(v.typeUniverse,s,A.Lt(q[r]))}return A.lC(v.typeUniverse,s,a)},
-dp(a){return A.eJ(A.BC(v.typeUniverse,a,!1))},
+dp(a){return A.eK(A.BC(v.typeUniverse,a,!1))},
 Xj(a){var s=this
 s.b=A.YL(s)
 return s.b(a)},
@@ -2649,7 +2649,7 @@ L_(){var s=Object.create(null)
 A.L0(s,"<non-identifier-key>",s)
 delete s["<non-identifier-key>"]
 return s},
-eV(a,b,c,d){if(b==null){if(a==null)return new A.co(c.h("@<0>").D(d).h("co<1,2>"))
+eW(a,b,c,d){if(b==null){if(a==null)return new A.co(c.h("@<0>").D(d).h("co<1,2>"))
 b=A.ZI()}else{if(A.a_0()===b&&A.a__()===a)return new A.jq(c.h("@<0>").D(d).h("jq<1,2>"))
 if(a==null)a=A.ZH()}return A.Vx(a,b,null,c,d)},
 a5(a,b,c){return b.h("@<0>").D(c).h("mR<1,2>").a(A.PS(a,new A.co(b.h("@<0>").D(c).h("co<1,2>"))))},
@@ -2673,15 +2673,15 @@ if(s.j())return s.gm()
 return null},
 Ky(a,b){if(a.length===0)return null
 return B.a.gG(a)},
-eS(a,b,c){var s
+eT(a,b,c){var s
 A.bx(b,"index")
 s=J.a1(a)
 if(b>=s.gn(a))return null
 return s.ap(a,b)},
-da(a,b,c){var s=A.eV(null,null,b,c)
+da(a,b,c){var s=A.eW(null,null,b,c)
 s.B(0,a)
 return s},
-MQ(a,b,c,d){var s=A.eV(null,null,c,d)
+MQ(a,b,c,d){var s=A.eW(null,null,c,d)
 A.MV(s,a,b)
 return s},
 mT(a,b){var s,r,q=A.jv(b)
@@ -2748,7 +2748,7 @@ _.a=a
 _.b=b
 _.d=_.c=null
 _.$ti=c},
-f3:function f3(a,b){this.a=a
+f4:function f4(a,b){this.a=a
 this.$ti=b},
 G:function G(){},
 am:function am(){},
@@ -3032,9 +3032,9 @@ m3(a){return new A.m2(a)},
 b7(a,b){return new A.d8(!1,null,b,a)},
 dQ(a,b,c){return new A.d8(!0,a,b,c)},
 Mq(a){return new A.d8(!1,null,a,"Must not be null")},
-eM(a,b,c){return a},
-ni(a,b){return new A.f1(null,null,!0,a,b,"Value not in range")},
-bj(a,b,c,d,e){return new A.f1(b,c,!0,a,d,"Invalid value")},
+eN(a,b,c){return a},
+ni(a,b){return new A.f2(null,null,!0,a,b,"Value not in range")},
+bj(a,b,c,d,e){return new A.f2(b,c,!0,a,d,"Invalid value")},
 hN(a,b,c,d){if(a<b||a>c)throw A.e(A.bj(a,b,c,d,null))
 return a},
 Nc(a,b){var s=b.a.length
@@ -3648,7 +3648,7 @@ _.a=a
 _.b=b
 _.c=c
 _.d=d},
-f1:function f1(a,b,c,d,e,f){var _=this
+f2:function f2(a,b,c,d,e,f){var _=this
 _.e=a
 _.f=b
 _.a=c
@@ -3853,7 +3853,7 @@ _.d=d},
 mt:function mt(){},
 MT(){var s,r=new Uint8Array(0),q=t.Bm,p=A.d([],q)
 q=A.d([],q)
-s=A.f0(768)
+s=A.f1(768)
 r=new A.to(new A.vf(r),p,q,s,B.b6,new Uint8Array(0))
 r.o0()
 return r},
@@ -3884,7 +3884,7 @@ ox:function ox(a,b){this.a=a
 this.b=b},
 zh:function zh(a,b){this.a=a
 this.b=b},
-f0(a){var s=new Uint16Array(a)
+f1(a){var s=new Uint16Array(a)
 B.w.Y(s,0,a,1024)
 return new A.hM(s)},
 hM:function hM(a){this.a=a},
@@ -4165,8 +4165,8 @@ NE(){return new A.xA(268435456,268435456)},
 NF(a){},
 V2(a,b){var s=null,r=a==null,q=r?"Invalid XZ archive":"Invalid XZ archive: "+a
 if(!r&&B.b.v(a,"LZMA dictionary size "))return new A.hq(q,s,s)
-r=B.pJ.p(0,a)
-return r?new A.eL(q,s,s):new A.ee(q,s,s)},
+r=B.pL.p(0,a)
+return r?new A.eM(q,s,s):new A.ee(q,s,s)},
 xA:function xA(a,b){this.a=a
 this.b=b},
 xC:function xC(a,b,c,d){var _=this
@@ -4848,13 +4848,13 @@ _.d=d
 _.e=e
 _.f=32},
 bb(a){return new A.ee(a,null,null)},
-Tq(a){return new A.eL(a,null,null)},
+Tq(a){return new A.eM(a,null,null)},
 q6(a){return new A.hq(a,null,null)},
 Tr(a){return new A.hr(a,null,null)},
 ee:function ee(a,b,c){this.a=a
 this.b=b
 this.c=c},
-eL:function eL(a,b,c){this.a=a
+eM:function eM(a,b,c){this.a=a
 this.b=b
 this.c=c},
 j2:function j2(a,b,c){this.a=a
@@ -4887,12 +4887,12 @@ A.Q2(s)
 if(s instanceof A.qq)A.Ku(s.a,s.b)
 if(!A.LK(s))throw q
 if(s instanceof A.hr||s instanceof A.j2||s instanceof A.j3||s instanceof A.hq)throw q
-if(s instanceof A.eL){if(c){r=A.bb(s.a)
+if(s instanceof A.eM){if(c){r=A.bb(s.a)
 throw A.e(r)}return!1}if(s instanceof A.ee){if(p)throw q
 return!1}if(p){r=A.bb("Invalid "+a+" data: "+A.B(s))
 throw A.e(r)}return!1}finally{$.Le=o.a}},
 Q2(a){return!1},
-LK(a){return a instanceof A.ee||a instanceof A.eL||t.Bj.b(a)||t.qq.b(a)||t.bs.b(a)},
+LK(a){return a instanceof A.ee||a instanceof A.eM||t.Bj.b(a)||t.qq.b(a)||t.bs.b(a)},
 zc:function zc(a){this.a=a},
 qq:function qq(){},
 jg:function jg(){},
@@ -4918,7 +4918,7 @@ _.d=$
 _.a=a},
 my:function my(){},
 rI:function rI(a){this.a=a},
-f_(a){var s=a==null?32768:a
+f0(a){var s=a==null?32768:a
 return new A.dY(new Uint8Array(s),B.m)},
 dY:function dY(a,b){this.b=0
 this.c=a
@@ -5355,7 +5355,7 @@ d5(a,b,c,d){var s=b*(d>>>16),r=b*(d&65535)+(s&65535)*65536
 $.c6=B.c.K(r,4294967296)+B.c.K(s,65536)+A.OR(b,c)+A.OR(a,d)>>>0
 return r>>>0},
 OR(a,b){return(a&65535)*b+((a>>>16)*b&65535)*65536>>>0},
-eI(a,b){var s,r,q,p,o=a.length
+eJ(a,b){var s,r,q,p,o=a.length
 if(!(b<o))return A.a(a,b)
 s=a[b]
 r=b+1
@@ -5368,7 +5368,7 @@ p=b+3
 if(!(p<o))return A.a(a,p)
 return s+(r<<8>>>0)+(q<<16>>>0)+a[p]*16777216},
 Je(a,b,c){var s,r,q,p,o,n,m,l,k,j,i,h=3332679571,g=1540483477,f=(c==null?a.length:c)-b,e=A.d5(0,f,h,g)^1,d=$.c6
-for(s=b+((f&4294967288)>>>0),r=b;r<s;r+=8){q=A.d5(A.eI(a,r+4),A.eI(a,r),h,g)
+for(s=b+((f&4294967288)>>>0),r=b;r<s;r+=8){q=A.d5(A.eJ(a,r+4),A.eJ(a,r),h,g)
 p=$.c6
 q=A.d5(p,(q^p>>>15)>>>0,h,g)
 e=A.d5((d^$.c6)>>>0,(e^q)>>>0,h,g)
@@ -5401,8 +5401,8 @@ r=(s&4294967280)>>>0
 b.e=b.f=0
 q=new A.Jc(b)
 p=new A.Jd(b)
-for(o=0;o<r;o+=16){b.e=A.eI(a,o)
-b.f=A.eI(a,o+4)
+for(o=0;o<r;o+=16){b.e=A.eJ(a,o)
+b.f=A.eJ(a,o+4)
 q.$0()
 n=b.a
 m=b.b
@@ -5412,8 +5412,8 @@ j=l>4294967295?1:0
 l=(l>>>0)*5+1390208809
 b.a=(((n<<27|m>>>5)>>>0)+k+j>>>0)*5+B.c.K(l,c)>>>0
 b.b=l>>>0
-b.e=A.eI(a,o+8)
-b.f=A.eI(a,o+12)
+b.e=A.eJ(a,o+8)
+b.f=A.eJ(a,o+12)
 p.$0()
 j=b.c
 k=b.d
@@ -5425,10 +5425,10 @@ b.c=(((j<<31|k>>>1)>>>0)+m+n>>>0)*5+B.c.K(l,c)>>>0
 b.d=l>>>0}i=s-r
 if(i>0){h=new Uint8Array(16)
 B.d.Z(h,0,i,a,r)
-if(i>8){b.e=A.eI(h,8)
-b.f=A.eI(h,12)
-p.$0()}b.e=A.eI(h,0)
-b.f=A.eI(h,4)
+if(i>8){b.e=A.eJ(h,8)
+b.f=A.eJ(h,12)
+p.$0()}b.e=A.eJ(h,0)
+b.f=A.eJ(h,4)
 q.$0()}g=(b.b^s)>>>0
 b.b=g
 f=b.d=(b.d^s)>>>0
@@ -5468,7 +5468,7 @@ for(;;){if(!(b<s))return A.a(a,b)
 r=a[b]
 if(!(r!==34))break
 b+=r===92?2:1}return b+1},
-eH(a,b){var s=a.length
+eI(a,b){var s=a.length
 for(;;){if(!(b<s))return A.a(a,b)
 if(!(a[b]<=32))break;++b}return b},
 Om(a,b){var s,r,q
@@ -5498,16 +5498,16 @@ l=c.length
 if(!(n<l)){A.a(c,n)
 q=1
 break}c[n]=e
-k=A.eH(s,d.b2(e));++n
+k=A.eI(s,d.b2(e));++n
 j=A.Je(d.b,0,d.c)
 c.$flags&2&&A.n(c)
 if(!(n<l)){A.a(c,n)
 q=1
 break}c[n]=j.b
-e=A.eH(s,A.Om(s,A.eH(s,k+1)))
+e=A.eI(s,A.Om(s,A.eI(s,k+1)))
 if(!(e<a0)){A.a(s,e)
 q=1
-break}if(s[e]===44)e=A.eH(s,e+1);++a1
+break}if(s[e]===44)e=A.eI(s,e+1);++a1
 q=a1%5000===0?5:6
 break
 case 5:q=7
@@ -5542,10 +5542,10 @@ break
 case 10:r.$1(new A.jr(s,h,a1))
 case 1:return 0
 case 2:return a2.c=o.at(-1),3}}}},
-Pj(a,b){var s=A.eH(a,0)
+Pj(a,b){var s=A.eI(a,0)
 if(!(s<a.length))return A.a(a,s)
 if(a[s]!==b)throw A.e(B.ej)
-return A.eH(a,s+1)},
+return A.eI(a,s+1)},
 PT(a,b){return new A.W(A.a_p(a,b),t.Y)},
 a_p(a,b){return function(){var s=a,r=b
 var q=0,p=2,o=[],n,m,l,k,j,i,h
@@ -5558,12 +5558,12 @@ h=0
 case 3:if(!(k>=0&&k<j)){A.a(s,k)
 q=1
 break}if(!(s[k]!==93)){q=4
-break}k=A.eH(s,l.b2(k))
+break}k=A.eI(s,l.b2(k))
 n=A.Je(l.b,0,l.c)
 if(r.M(n)){m=i.a(A.an(l.b,0,l.c))
 r.l(0,n,new A.dk(!1).c2(m,0,null,!0))}if(!(k<j)){A.a(s,k)
 q=1
-break}if(s[k]===44)k=A.eH(s,k+1)
+break}if(s[k]===44)k=A.eI(s,k+1)
 q=B.c.J(h,5000)===4999?5:6
 break
 case 5:q=7
@@ -5603,7 +5603,7 @@ n=!n.b.test(o)}else n=!0
 if(n)m.a+=o}}s=m.a
 return s.charCodeAt(0)==0?s:s},
 a_g(a){var s=A.dM(a)
-if(s.length<=3||!B.b.X(s,"que")||B.pp.p(0,s))return-1
+if(s.length<=3||!B.b.X(s,"que")||B.pr.p(0,s))return-1
 return a.length-3},
 mO:function mO(){},
 nq:function nq(){},
@@ -5756,7 +5756,7 @@ var q=0,p=1,o=[],n,m,l,k,j,i,h,g,f,e,d
 return function $async$Nk(c,a0,a1){if(a0===1){o.push(a1)
 q=p}for(;;)switch(q){case 0:f=t.np
 e=f.h("C<G.E>")
-d=A.I(new A.C(new A.f3(new A.o3().da(s).a,f),f.h("q(G.E)").a(new A.vS()),e),e.h("k.E"))
+d=A.I(new A.C(new A.f4(new A.o3().da(s).a,f),f.h("q(G.E)").a(new A.vS()),e),e.h("k.E"))
 f=A.J(d)
 n=new A.C(d,f.h("q(1)").a(new A.vT()),f.h("C<1>")).an(0,null,new A.vU(),t.xS)
 if(n==null)throw A.e(B.e5)
@@ -5925,7 +5925,7 @@ s===$&&A.t()
 return b.iN(s,d)}r=a.c
 if(r==null||r.length!==a.a.length*c)throw A.e(B.dW)
 d.$1(r)
-return B.hX},
+return B.hZ},
 Ot(a,b,c){var s,r,q,p,o,n=a.length
 if(!(b>=0&&b<n))return A.a(a,b)
 s=a[b]
@@ -6295,7 +6295,7 @@ s=$.Rl()
 r=A.v(a0,s,"")
 a0=r.length
 if(a0===0)return e
-if(B.jg.i(0,r)!=null)return new A.fm(r)
+if(B.jh.i(0,r)!=null)return new A.fm(r)
 if(B.aY.i(0,r)!=null){s=t.s
 q=A.d([],s)
 if(r==="\u0628\u0633\u0645"||r==="\u0628\u0627\u0633\u0645"){B.a.k(q,"\u0628")
@@ -6321,7 +6321,7 @@ if(a0){B.a.k(q,m)
 B.a.k(n,"Conj="+m)
 p=l}else p=r}else p=r
 k=b
-if(B.b.v(p,"\u0628\u0627\u0644")&&p.length>=6){B.a.B(q,B.ib)
+if(B.b.v(p,"\u0628\u0627\u0644")&&p.length>=6){B.a.B(q,B.id)
 B.a.B(n,B.f5)
 p=B.b.E(p,3)}else if(B.b.v(p,"\u0643\u0627\u0644")&&p.length>=6){B.a.B(q,B.fo)
 B.a.B(n,B.f6)
@@ -6344,10 +6344,10 @@ p=l}else k=e}else if(B.b.v(p,"\u0633")&&a0>=5&&B.cE.p(0,p[1])){B.a.k(q,"\u0633")
 B.a.k(n,"Tense=Fut")
 p=B.b.E(p,1)
 k="VERB"}else k=e}if(B.aY.i(0,p)!=null)return new A.fm(p)
-if(B.iR.i(0,p)!=null){a0=A.I(n,t.N)
+if(B.iS.i(0,p)!=null){a0=A.I(n,t.N)
 a0.push(p==="\u0646\u0628\u0648\u0629"||p==="\u0646\u0628\u0648\u0621\u0629"?a:"Gender=Masc")
-a0.push(B.pF.p(0,p)?"Number=Plur":"Number=Sing")
-return new A.fm(p)}for(a0=p.length,i=0;i<7;++i){h=B.hv[i]
+a0.push(B.pH.p(0,p)?"Number=Plur":"Number=Sing")
+return new A.fm(p)}for(a0=p.length,i=0;i<7;++i){h=B.hx[i]
 if(B.b.X(p,h)&&a0-h.length>=3){B.a.k(o,h)
 B.a.k(n,"Pron="+h)
 g=B.b.t(p,0,a0-h.length)
@@ -6358,19 +6358,19 @@ f="VERB"
 if(a0){a0=p.length-2
 h=B.b.E(p,a0)
 if(B.a.p(q,d)||!A.OG(p)){B.a.cJ(o,0,h)
-B.a.B(n,B.fT)
+B.a.B(n,B.fV)
 if(k==null)k=b
 p=B.b.t(p,0,a0)}else{B.a.cJ(o,0,h)
-B.a.B(n,B.hA)
+B.a.B(n,B.hC)
 p=B.b.t(p,0,a0)
 k=f}}else if(B.b.X(p,c)&&p.length>=5){B.a.cJ(o,0,c)
-B.a.B(n,B.hj)
+B.a.B(n,B.hl)
 if(k==null)k=b
 p=B.b.t(p,0,p.length-2)}else if(B.b.X(p,"\u0627\u0646")&&p.length>=5&&!B.b.X(p,"\u0645\u0627\u0646")){B.a.cJ(o,0,"\u0627\u0646")
 B.a.k(n,"Number=Dual")
 if(k==null)k=b
 p=B.b.t(p,0,p.length-2)}else if(B.b.X(p,"\u0648\u0627")&&p.length>=5){B.a.cJ(o,0,"\u0648\u0627")
-B.a.B(n,B.hi)
+B.a.B(n,B.hk)
 p=B.b.t(p,0,p.length-2)
 k=f}else if(B.b.X(p,"\u0629")&&p.length>=4){B.a.cJ(o,0,"\u0629")
 B.a.k(n,a)
@@ -6386,10 +6386,10 @@ if(k<=3)return a
 if((B.b.v(a,"\u0627\u0633\u062a")||B.b.v(a,"\u0645\u0633\u062a"))&&k>=6)s=B.b.E(a,3)
 else if((B.b.v(a,"\u064a\u0633\u062a")||B.b.v(a,"\u062a\u0633\u062a")||B.b.v(a,"\u0646\u0633\u062a"))&&k>=6)s=B.b.E(a,3)
 else if((B.b.v(a,"\u0627\u0646")||B.b.v(a,"\u0645\u0646")||B.b.v(a,"\u0645\u062a"))&&k>=5)s=B.b.E(a,2)
-else if(k===5&&B.q1.p(0,a[0])&&a[2]==="\u062a"){r=a[1]
+else if(k===5&&B.q3.p(0,a[0])&&a[2]==="\u062a"){r=a[1]
 q=a[3]
 if(4>=k)return A.a(a,4)
-return r+q+a[4]}else{k=B.pm.p(0,a[0])
+return r+q+a[4]}else{k=B.po.p(0,a[0])
 if(k){p=B.b.E(a,1)
 s=p.length>=3?p:a}else s=a}k=s.length
 if(k===5&&B.b.X(s,"\u0627\u0646"))s=B.b.t(s,0,3)
@@ -6459,10 +6459,10 @@ A:{if(r==null){s=!1
 break A}s=r!=="link:"+a.a.a
 break A}return s},
 a0w(a,b,c){var s,r,q,p,o,n,m,l,k
-if(A.J0(a,c)==null){if(A.J0(c,a)==null)return B.hN
+if(A.J0(a,c)==null){if(A.J0(c,a)==null)return B.hP
 s=A.d([],t.F9)
 for(r=A.Pl(c,a,b),q=r.length,p=0;p<r.length;r.length===q||(0,A.m)(r),++p){o=r[p]
-s.push(new A.eG(o.c,o.b,o.a))}B.a.a0(s,new A.J4())
+s.push(new A.eH(o.c,o.b,o.a))}B.a.a0(s,new A.J4())
 return s}s=a.gae()
 r=s.length
 if(!(b<r))return A.a(s,b)
@@ -6480,10 +6480,10 @@ s=A.d([],t.F9)
 for(r=l.length,q=0;q<l.length;l.length===r||(0,A.m)(l),++q){p=l[q]
 if(!m.M(p.c))s.push(p)}for(r=m.gag(),r=r.gq(r);r.j();){o=r.gm()
 n=o.a
-for(o=J.r(o.b);o.j();)s.push(new A.eG(o.gm(),!0,n))}B.a.a0(s,new A.F1())
+for(o=J.r(o.b);o.j();)s.push(new A.eH(o.gm(),!0,n))}B.a.a0(s,new A.F1())
 return s},
 WK(a1,a2,a3){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0=a2.I("link:="+a1.a.a)
-if(a0==null)return B.jp
+if(a0==null)return B.jq
 s=A.o(t.S,t.L)
 r=a2.gae()
 q=r.length
@@ -6576,7 +6576,7 @@ e=A.az(f?h:B.b.t(h,0,g-1),b0,b0)
 g=m.length
 if(e<=g){d=e-1
 if(!(d>=0))return A.a(m,d)
-B.a.k(l,new A.eG(m[d],f,k))}}}return l}c=A.d([],t.oV)
+B.a.k(l,new A.eH(m[d],f,k))}}}return l}c=A.d([],t.oV)
 b1=b2.I("form")
 b1.toString
 b=b2.I("after")
@@ -6638,7 +6638,7 @@ for(;i<b1.length;b1.length===g||(0,A.m)(b1),++i){h=b1[i]
 a5=B.b.al(h,":")
 a8=a5>0?j.i(0,A.az(B.b.t(h,0,a5),b0,b0)):b0
 if(a8==null)continue
-for(a9=a8.b,d=a8.c;a9<d;++a9)B.a.k(l,new A.eG(a9,!0,k))}}return l},
+for(a9=a8.b,d=a8.c;a9<d;++a9)B.a.k(l,new A.eH(a9,!0,k))}}return l},
 a0B(a,a0){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e={},d=a0.length+1,c=(a.length+1)*d,b=A.ab(c,0,!1,t.S)
 for(s=a.length-1;s>=0;--s)for(r=a0.length-1,q=s*d,p=(s+1)*d;r>=0;--r){o=p+r
 if(!(o>=0&&o<c))return A.a(b,o)
@@ -6707,7 +6707,7 @@ for(l=J.r(m.b),m=s+m.a;l.j();){k=l.gm()
 j=k.a
 i=k.b
 if(!(j>=0&&j<h.length))return A.a(h,j)
-r.push(new A.eG(h[j],i,m))}}return r},
+r.push(new A.eH(h[j],i,m))}}return r},
 pO(a,b,c){var s,r,q,p,o,n=A.d([],t.t)
 for(s=J.r(A.iN(a,b,c));s.j();){r=s.gm()
 q=c.gae()
@@ -6969,8 +6969,8 @@ s=A.aM(A.E7(s),0,null)}return s},
 NW(a,b,a0){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d="\u05b0",c="\u05bc"
 if(0>=b.length)return A.a(b,0)
 s=b[0]
-r=B.pu.p(0,s)
-q=A.aC(B.jJ.gag().cb(0,new A.B9(a0)),t.AT)
+r=B.pw.p(0,s)
+q=A.aC(B.jK.gag().cb(0,new A.B9(a0)),t.AT)
 p=q==null?null:q.b
 o=B.b.p(a0,d)
 n=o&&s==="\u05d9"
@@ -6980,9 +6980,9 @@ l=r?a0:A.L4(a0)
 q=new A.B8(s,a0,n,l)
 if("\u05d5"===a){q=A.d([],t.kD)
 if(n){k=A.v(a0,c,"")
-q.push(new A.K("and","\u05b4",A.v(k,d,"")))}else if(o||B.pU.p(0,s))q.push(new A.K("and",c,m))
+q.push(new A.K("and","\u05b4",A.v(k,d,"")))}else if(o||B.pW.p(0,s))q.push(new A.K("and",c,m))
 else q.push(new A.K("and",p==null?d:p,m))
-if(B.pB.p(0,s)){k=s==="\u05d0"?"\u05b8":"\u05b7"
+if(B.pD.p(0,s)){k=s==="\u05d0"?"\u05b8":"\u05b7"
 q.push(new A.K("then",k,n?a0:l))}return q}if("\u05d1"===a||"\u05db"===a||"\u05dc"===a){k=new A.Ba(a==="\u05dc"?"":c)
 j=q.$2("the","")
 i=j.a
@@ -6999,7 +6999,7 @@ if("\u05de"===a){q=A.d([],t.kD)
 if(n){k=A.v(a0,c,"")
 q.push(new A.K("from","\u05b4",A.v(k,d,"")))}else q.push(new A.K("from",r?"\u05b5":"\u05b4",l))
 return q}if("\u05e9"===a)return A.d([new A.K("that","\u05b6\u05c1",l)],t.kD)
-return B.hJ},
+return B.hL},
 L3(a){var s,r,q,p
 if(a==null)return B.a6
 s=A.l(a)
@@ -7660,7 +7660,7 @@ s=A.h("[wv]",!0,!1,!1,!1)
 q=A.v(p,s,"u")
 return q.length>5?B.b.t(q,0,5):q},
 wA(a,b,c,d,e,f){var s=t.N,r=t.S,q=A.d([],t.o3),p=A.d([],t.zO)
-p=new A.wz(a,b,c,f,d,A.No(a,!0),A.No(b,!1),A.o(s,r),A.o(s,r),q,A.o(r,t.Fj),p,B.hO,B.jq)
+p=new A.wz(a,b,c,f,d,A.No(a,!0),A.No(b,!1),A.o(s,r),A.o(s,r),q,A.o(r,t.Fj),p,B.hQ,B.jr)
 p.of(a,b,c,d,e,f)
 return p},
 Np(a,b){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e=a.I("text")
@@ -7739,7 +7739,7 @@ if(1>=p.length)return A.a(p,1)
 p=p[1]
 p.toString
 a6.l(0,p,n[r])}if(a6.a===0)return B.a5
-m=A.wA(a7,a8,!1,B.a5,B.hP,null)
+m=A.wA(a7,a8,!1,B.a5,B.hR,null)
 s=m.w
 l=A.fU(s)
 p=m.x
@@ -7979,7 +7979,7 @@ if(a3*200>=a9){a3=b0||a9<3
 b1=a3}}else if(b0){if(!p.$1(a5))if(B.b.v(a4,A.h("[-=]",!0,!1,!1,!1))){a3=$.M6()
 a3=a3.b.test(a6)}else a3=b1
 else a3=b1
-b1=a3}if(b1&&a5===a5.toLowerCase()&&!B.pV.p(0,a5)){a0=e.length
+b1=a3}if(b1&&a5===a5.toLowerCase()&&!B.pX.p(0,a5)){a0=e.length
 if(!(a1<s))return A.a(d,a1)
 d[a1]=a0+1
 if(!(a1<g))return A.a(l,a1)
@@ -8116,7 +8116,7 @@ _.d=d},
 Gh:function Gh(a,b){this.a=a
 this.b=b},
 Uj(a){var s=t.N,r=t.a
-r=new A.eq(null,B.jo,A.o(s,r),A.o(s,r))
+r=new A.eq(null,B.jp,A.o(s,r),A.o(s,r))
 r.o9(a)
 return r},
 uX(a){var s
@@ -8735,7 +8735,7 @@ n=m+1
 h=a1.length
 if(n<h){if(!(n>=0))return A.a(a1,n)
 g=a1[n]}else g=null
-f=B.jm.i(0,i)
+f=B.jn.i(0,i)
 if(f==null){a0.a+=k
 continue}h=new A.D1(a1)
 if(i==="\u03b3"&&g!=null&&B.b.p("\u03b3\u03ba\u03be\u03c7",g.a.toLowerCase()))f="n"
@@ -8854,7 +8854,7 @@ h=B.b.t(b1,0,b1.length-1)
 o.a=h+(k==="u"?"\u016b":"\u012b")
 j=b
 k=c
-continue}if(c3){b8=B.jx.i(0,e)
+continue}if(c3){b8=B.jy.i(0,e)
 b6=b8==null?b6:b8}if(e===1577)if(h)b6=p?"h":"a"
 else b6="t"
 h=o.a+=b6
@@ -8918,7 +8918,7 @@ xw:function xw(a){this.a=a},
 IX:function IX(){},
 IY:function IY(){},
 IZ:function IZ(){},
-Zq(a2,a3){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b=a3.a===u.i,a=b?B.iW:B.j9,a0=b?B.je:B.iS,a1=a2.length
+Zq(a2,a3){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b=a3.a===u.i,a=b?B.iX:B.ja,a0=b?B.jf:B.iT,a1=a2.length
 if(a1!==(b?15103:13014)||a.gag().O(0,new A.FJ(a2))||a0.gag().O(0,new A.FK(a2)))throw A.e(B.dO)
 s=A.ay(a3)
 for(a1=t.N,r=A.D(a2,0,a1),q=J.r(r.a),p=r.b,r=new A.p(q,p,A.l(r).h("p<1>")),o=s.f,n=s.w,m=a3.w+"/page/n",l="",k=0;r.j();){j=r.c
@@ -8984,9 +8984,9 @@ s=A.d([],t.s)
 r=new A.FL(k,s,j)
 for(q=a.split(""),p=q.length,o=0;o<p;++o){n=q[o]
 if(n==="*"){r.$0()
-k.a=!0}else{m=B.iZ.i(0,n.toLowerCase())
+k.a=!0}else{m=B.j_.i(0,n.toLowerCase())
 if(m!=null){r.$0()
-k.b=m}else{l=B.jy.i(0,n)
+k.b=m}else{l=B.jz.i(0,n)
 if(l!=null)B.a.k(s,l)
 else{r.$0()
 j.a+=n}}}}r.$0()
@@ -9014,7 +9014,7 @@ l=s>=0
 s=t.N
 k=t.S
 j=A.o(s,k)
-i=(l?B.jn:B.jC).gag()
+i=(l?B.jo:B.jD).gag()
 i=i.gq(i)
 while(i.j()){h=i.gm()
 g=p.$1(h.b)
@@ -9090,7 +9090,7 @@ if(g<9){b2.a4("analysis with "+g+" instead of 9 fields left out")
 continue}f=A.o(b3,b3)
 f.l(0,"lemma",B.a.aX(B.a.a_(h,6,g-2)))
 if(1>=h.length)return A.a(h,1)
-g=B.iX.i(0,h[1])
+g=B.iY.i(0,h[1])
 if(g==null){if(1>=h.length)return A.a(h,1)
 g=h[1]}f.l(0,"pos",g)
 if(2>=h.length)return A.a(h,2)
@@ -9110,7 +9110,7 @@ for(q=new A.a_(b4,b4.$ti.h("a_<1,2>")).gq(0);q.j();){p=q.d
 d=p.a
 p=p.b.gbG()
 p=p.bf(p,new A.HX())
-l=A.eV(b1,b1,b3,b3)
+l=A.eW(b1,b1,b3,b3)
 l.B(0,p.b)
 l.l(0,"guess","yes")
 s.l(0,d,l)}for(b3=b6.length,q=t.F,p=b2.a,l=t.r,c=0,o=0;o<b6.length;b6.length===b3||(0,A.m)(b6),++o,c=a0){b=A.YV(b6[o],b2)
@@ -9238,7 +9238,7 @@ h=o}if(h==null)h=""
 o=B.b.t(m,0,m.length-h.length)
 g=A.o(q,q)
 g.l(0,"lemma",j)
-f=B.j6.i(0,B.a.gC(l.split("-")))
+f=B.j7.i(0,B.a.gC(l.split("-")))
 if(f!=null)g.l(0,"pos",f)
 g.l(0,"morph",l)
 g.l(0,"strong",A.Pn(A.v(k,"&"," "),"G"))
@@ -9288,7 +9288,7 @@ a6=a5.a
 a7=a5.b
 a8=A.o(s,s)
 if(B.b.v(a6,"+ "))a9=a2+B.b.E(a6,2)
-else a9=B.pR.p(0,a6)?a2+a6:a6
+else a9=B.pT.p(0,a6)?a2+a6:a6
 a8.l(0,"text",a9)
 if(a7.length!==0)a8.l(0,"wit",a7)
 B.a.k(r,new A.ag("reading",a0,a1,a8))}}},
@@ -9502,7 +9502,7 @@ _.e=e},
 C1:function C1(a,b,c){this.a=a
 this.b=b
 this.c=c},
-aE(a,b,c,d,e,f,g,h,i,j,k,l){return new A.eN(f,g,e,k,i,d,b,h,j,c)},
+aE(a,b,c,d,e,f,g,h,i,j,k,l){return new A.eO(f,g,e,k,i,d,b,h,j,c)},
 LC(a){var s,r,q=B.b.al(a,"\t")
 if(q<0)return B.a.de($.SM(),new A.GO(a))
 s=B.a.de($.SN(),new A.GP(a,q))
@@ -9723,7 +9723,7 @@ case 3:i=a0
 p=A.d([],t.va)
 for(f=A.D(f,0,t.a),m=J.r(f.a),j=f.b,f=new A.p(m,j,A.l(f).h("p<1>")),h=J.a1(i);f.j();){g=f.c
 g=g>=0?new A.i(j+g,m.gm()):A.j(A.A())
-p.push(new A.h8(A.eS(g.b,1,l),h.i(i,g.a)))}f=A.h(" (\\d+)$",!0,!1,!1,!1)
+p.push(new A.h8(A.eT(g.b,1,l),h.i(i,g.a)))}f=A.h(" (\\d+)$",!0,!1,!1,!1)
 m=b.a3(5)
 m.toString
 m=f.N(m)
@@ -9918,7 +9918,7 @@ s=r}if(!n)throw A.e(A.au("Pattern matching error"))
 return new A.i(A.az(s,q,q),A.az(r,q,q))},
 hV:function hV(a,b){this.a=a
 this.b=b},
-eN:function eN(a,b,c,d,e,f,g,h,i,j){var _=this
+eO:function eO(a,b,c,d,e,f,g,h,i,j){var _=this
 _.a=a
 _.d=b
 _.e=c
@@ -10273,7 +10273,7 @@ for(n=n.gag(),n=n.gq(n);n.j();){l=n.gm()
 k=l.a
 j=l.b
 if(k==="\u0627\u0644\u062c\u0630\u0631"||B.b.v(k,"\u0627\u0644\u062d\u0631\u0641 "))continue
-i=B.jB.i(0,j)
+i=B.jC.i(0,j)
 if(i!=null)g.aE(m,new A.H1()).k(0,k+" \xb7 "+i)}}if(g.a===0)throw A.e(B.dS)
 for(s=new A.a_(g,g.$ti.h("a_<1,2>")).gq(0);s.j();){r=s.d
 h.ei(0,r.a,r.b)}return h.a},
@@ -10309,7 +10309,7 @@ q=A.h("\\s+",!0,!1,!1,!1)
 s=B.b.A(A.v(r,q," "))}return s.length===0?null:s},
 Pq(a){var s,r,q,p=A.d([],t.s)
 for(s=a.length,r=0;r<a.length;a.length===s||(0,A.m)(a),++r){q=a[r]
-if(q!=null&&!B.qa.p(0,q.toLowerCase())&&!B.b.v(q,A.h("ISic\\d",!0,!1,!1,!1)))p.push(q)}return B.a.F(p," \xb7 ")},
+if(q!=null&&!B.qc.p(0,q.toLowerCase())&&!B.b.v(q,A.h("ISic\\d",!0,!1,!1,!1)))p.push(q)}return B.a.F(p," \xb7 ")},
 a0L(a,b){var s,r,q,p,o,n=null,m=A.OD(a,'<idno type="(?:ddb|dclp)-hybrid">(.*?)</idno>'),l=t.s
 m=A.I(A.d((m==null?";;":m).split(";"),l),t.N)
 m.push("")
@@ -10393,7 +10393,7 @@ break
 case 6:if(3>=f){A.a(g,3)
 r=1
 break}f=g[3]
-if(B.q_.p(0,f)){if(j.length===0)j=a0}else if(k.length===0&&!B.cG.p(0,f))k=a0
+if(B.q1.p(0,f)){if(j.length===0)j=a0}else if(k.length===0&&!B.cG.p(0,f))k=a0
 if(b<l){r=4
 break}a1=k.length===0?j:k
 r=a1.length!==0?8:9
@@ -10495,7 +10495,7 @@ a3=t.o6
 s=A.d([],a3)
 q=new A.cO("","","",a,a2,s)
 p=A.d([q],a3)
-for(a2=A.D(a0,0,t.N),a3=J.r(a2.a),o=a2.b,a2=new A.p(a3,o,A.l(a2).h("p<1>")),n=t.D6,m=t.aJ,l=B.hR;a2.j();){k={}
+for(a2=A.D(a0,0,t.N),a3=J.r(a2.a),o=a2.b,a2=new A.p(a3,o,A.l(a2).h("p<1>")),n=t.D6,m=t.aJ,l=B.hT;a2.j();){k={}
 j=a2.c
 j=j>=0?new A.i(o+j,a3.gm()):A.j(A.A())
 i=j.b
@@ -10507,7 +10507,7 @@ if((j?k.a=null:g)!=null){f=B.a.cn(p,new A.HD(k))
 e=B.a.cn(l,new A.HE(k))
 j=k.a
 if(j.b==="around"){d=j.a
-if(!B.pr.p(0,d))j=d==="appendix"&&!B.b.p(j.c," ")
+if(!B.pt.p(0,d))j=d==="appendix"&&!B.b.p(j.c," ")
 else j=!0
 j=!j}else j=!1
 if(j){if(!(h.e.length===0&&h.f.length===0)||h.d==null){if(B.a.O(p,new A.HF())){j=A.I(p,m)
@@ -10824,7 +10824,7 @@ for(h=h.R(0,i),h=new A.as(h.a,h.b,h.c);h.j();){e=h.d
 if(e==null)e=r.a(e)
 if(new A.HR(k,e).$0()){d=e.b
 c=d.index
-g.push(new A.cP(c+d[0].length,B.iP,c))}}A.bo(a,l.b,i,g,B.o)
+g.push(new A.cP(c+d[0].length,B.iQ,c))}}A.bo(a,l.b,i,g,B.o)
 h=l.a
 if(h.length!==0)B.a.k(o,new A.ag("head",f,f,A.a5(["text",h],n,n)))}return b},
 a0V(a0){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b={},a=A.h("\\((?:\\?|!|---?)\\)|[?!]",!0,!1,!1,!1)
@@ -11161,7 +11161,7 @@ case 6:r=8
 return b.b=B.k.eo(A.an(s,m,null),!0),1
 case 8:case 7:return 0
 case 1:return b.c=p.at(-1),3}}}},
-eW:function eW(a){this.a=a},
+eX:function eX(a){this.a=a},
 tm:function tm(a){this.a=a},
 tn:function tn(){},
 tl:function tl(a,b,c,d){var _=this
@@ -11290,7 +11290,7 @@ a0r(a){var s,r,q,p,o,n,m
 for(s=B.b.ao(a.toLowerCase(),$.hn()),r=s.length,q=0,p=0;p<s.length;s.length===r||(0,A.m)(s),++p){o=s[p]
 if(o==="et")continue
 n=A.h("(?:us|um|i|a|ae|o|am|is)$",!0,!1,!1,!1)
-m=B.jA.i(0,A.c8(o,n,"",0))
+m=B.jB.i(0,A.c8(o,n,"",0))
 if(m==null)return q===0?null:q
 q+=m}return q},
 I7:function I7(){},
@@ -11370,7 +11370,7 @@ if(2>=m)return A.a(q,2)
 q=q[2]
 j=q==null?i:B.b.A(q)
 if(j==null)j=""
-if(j.length!==0&&!B.pI.p(0,j)){q=h.b
+if(j.length!==0&&!B.pK.p(0,j)){q=h.b
 h.b=q.length===0?j:q+". "+j}}o.$1(p.length)
 return g},
 Zi(a){var s,r,q,p,o,n=new A.aa(""),m=A.d([],t.t)
@@ -11456,9 +11456,9 @@ p=1
 break}a0=a0[0]
 a0.toString
 if(!B.b.p(a0,"\n")&&!m.p(0,a5+a6)){p=4
-break}if(f&&B.pE.p(0,a6))a7="- "
+break}if(f&&B.pG.p(0,a6))a7="- "
 else{a0=!1
-if(!m.p(0,a5+a6))if(!l.p(0,a5+"-"+a6)){if(e)if(m.p(0,a5))a0=B.pv.p(0,a5)||B.pN.p(0,a6)}else a0=!0
+if(!m.p(0,a5+a6))if(!l.p(0,a5+"-"+a6)){if(e)if(m.p(0,a5))a0=B.px.p(0,a5)||B.pP.p(0,a6)}else a0=!0
 a7=a0?"-":""}p=6
 return b0.b=new A.l7(a7,i,a1),1
 case 6:case 4:a9.length===g||(0,A.m)(a9),++d
@@ -11556,7 +11556,7 @@ if(!m)if(o!=="fw"){o=p.ar("subtype",k)
 o=(o==null?k:o.b)==="toc_headings"}else o=n
 else o=n
 if(o){l=p.gb6()
-if(l==null)A.j(A.f5("Node has no parent",p,k))
+if(l==null)A.j(A.f6("Node has no parent",p,k))
 o=l.gaQ()
 J.fl(o,p)}}A.XC(a)
 A.XD(a,r)
@@ -11603,9 +11603,9 @@ a2=A.d(a1.slice(0),A.J(a1))
 b.ez(0,0,a1.length)
 for(b=l.length,a3=0;a3<l.length;l.length===b||(0,A.m)(l),++a3){a4=l[a3]
 a5=a4.gb6()
-if(a5==null)A.j(A.f5(a7,a4,a6))
+if(a5==null)A.j(A.f6(a7,a4,a6))
 J.fl(a4 instanceof A.cx?a5.gbX():a5.gaQ(),a4)}a5=f.gb6()
-if(a5==null)A.j(A.f5(a7,f,a6))
+if(a5==null)A.j(A.f6(a7,f,a6))
 b=a5.gaQ()
 J.fl(b,f)
 b=i.b$
@@ -11647,7 +11647,7 @@ m=A.d([A.NG("lb",B.aU,j)],s)
 B.a.B(m,l)
 p.B(0,m)
 k=q.gb6()
-if(k==null)A.j(A.f5("Node has no parent",q,j))
+if(k==null)A.j(A.f6("Node has no parent",q,j))
 p=k.gaQ()
 J.fl(p,q)
 if(o!=null)i.l(0,o,n)}},
@@ -11771,7 +11771,7 @@ if(o.length<2)continue
 n=o[0]
 if(j.M(n)&&i.M(o[1]))m=new A.i(n,o[1])
 else{l=o[1]
-m=j.M(l)&&i.M(n)?new A.i(l,n):B.nH}k=m.a
+m=j.M(l)&&i.M(n)?new A.i(l,n):B.nJ}k=m.a
 if(k==null){e.$1("link to a sentence that is not in the files")
 continue}n=d.aE(k,new A.Iw())
 l=i.i(0,m.b)
@@ -11829,7 +11829,7 @@ Oq(a0){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c="text",b=t.N,a=A.o(t.S,b)
 for(s=a0.w,r=s.length,q=t.F,p=t.s,o=0;o<s.length;s.length===r||(0,A.m)(s),++o){n=s[o]
 if(n.a!=="alternative"||n.c<=n.b)continue
 m=n.d
-if(!B.qn.p(0,m.i(0,"kind")))continue
+if(!B.qp.p(0,m.i(0,"kind")))continue
 m=m.i(0,c)
 l=B.b.A(m==null?"":m)
 if(l.length===0)continue
@@ -11956,14 +11956,14 @@ q=o}B.a.k(j,p)}else if(p instanceof A.aD){n=p.b.c
 if(B.au.p(0,n)){p=p.ar("break",null)
 p=(p==null?null:p.b)==="no"}else p=!1
 if(p)q=!0
-else if(B.au.p(0,n)||B.pn.p(0,n)){B.a.aA(j)
+else if(B.au.p(0,n)||B.pp.p(0,n)){B.a.aA(j)
 q=o}}}},
 P_(a,b,c){var s,r,q,p,o=A.h("<!DOCTYPE[^\\[>]*\\[(.*?)\\]\\s*>",!0,!0,!1,!1).N(a),n=t.N,m=A.da(c,n,n)
 if(o!=null){q=o.b
 if(1>=q.length)return A.a(q,1)
 q=q[1]
 q.toString
-m.B(0,A.a0M(q))}n=A.da(B.jK,n,n)
+m.B(0,A.a0M(q))}n=A.da(B.jL,n,n)
 n.B(0,m)
 s=new A.or(new A.Ee(b),n)
 try{n=A.e2(a,s)
@@ -11989,7 +11989,7 @@ f.toString
 e=J.F(f)
 if(i!=null){A.Ow(i)
 f=s.b.length===0?null:s.b
-f=A.O0(c,f,!0,!0,!1,B.a9,B.jt,B.ju)
+f=A.O0(c,f,!0,!0,!1,B.a9,B.ju,B.jv)
 if(!A.L7(i))f.ch=B.a.F(f.z,".")
 d=i.b$
 B.a.L(d.a,d.$ti.h("~(1)").a(f.gbr()))
@@ -12009,7 +12009,7 @@ o=A.o(o,o)
 for(s=a.c$.a,r=A.J(s),s=new J.bq(s,s.length,r.h("bq<1>")),r=r.c;s.j();){q=s.d
 if(q==null)q=r.a(q)
 p=q.a.c
-if(B.px.p(0,p))o.l(0,p,q.b)}return o},
+if(B.pz.p(0,p))o.l(0,p,q.b)}return o},
 oR(a){var s,r=new A.aa(""),q=a.b$
 B.a.L(q.a,q.$ti.h("~(1)").a(new A.By(r)))
 q=r.a
@@ -12175,7 +12175,7 @@ for(a2=$.bB().R(0,a2),a2=new A.as(a2.a,a2.b,a2.c);a2.j();){a5=a2.d
 a3=(a5==null?p.a(a5):a5).b
 a6=a3.index
 a3=a3[0].length
-a7=A.eV(null,null,q,q)
+a7=A.eW(null,null,q,q)
 a7.B(0,l)
 if(e)a7.l(0,"supplied","yes")
 B.a.k(b8,new A.cP(a4+(a6+a3),a7,a4+a6))}}}n=b}m=i.i(m,c6)
@@ -12293,7 +12293,7 @@ h=A.c8(h,g,"",0)
 g=f.length
 if(g===0)g=""
 else{if(0>=g)return A.a(f,0)
-g=f[0]}g=B.jz.i(0,g)
+g=f[0]}g=B.jA.i(0,g)
 if(g==null)g=""
 c=A.a_n(f)
 b=e==="UNLINKED"?"":e.toLowerCase()
@@ -12323,7 +12323,7 @@ return new A.ig(o,s+"."+n)},
 a_n(a){var s,r,q,p,o,n,m,l,k,j=a.length
 if(j<9)return""
 s=A.d([],t.s)
-for(r=A.D(B.i3,0,t.CD),q=J.r(r.a),p=r.b,r=new A.p(q,p,A.l(r).h("p<1>"));r.j();){o=r.c
+for(r=A.D(B.i5,0,t.CD),q=J.r(r.a),p=r.b,r=new A.p(q,p,A.l(r).h("p<1>"));r.j();){o=r.c
 o=o>=0?new A.i(p+o,q.gm()):A.j(A.A())
 n=o.b
 m=n.a
@@ -12331,7 +12331,7 @@ o=o.a+1
 if(!(o>=0&&o<j))return A.a(a,o)
 l=n.b.i(0,a[o])
 if(l==null)continue
-k=B.pL.p(0,l)
+k=B.pN.p(0,l)
 B.a.k(s,(m==="Mood"&&k?"VerbForm":m)+"="+l)}B.a.bx(s)
 return B.a.F(s,"|")},
 a_K(a,b){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e=A.aA(A.ay(b),null),d=new A.jO(e.a),c=A.h("Page (\\d+), Line (\\d+)",!0,!1,!1,!1)
@@ -12509,7 +12509,7 @@ if(b4.length!==0&&!B.b.v(b4,"NEW NOTE"))m.$1("Note: "+b4)}i=c3.i(0,"after")
 i.toString
 g=J.ai(i)
 g.sG(i,J.pZ(g.gG(i),"\n"))}return b8},
-a_W(a9,b0){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3=null,a4=A.aA(A.ay(b0),a3),a5=b0.e==="fr",a6=a5?B.jF:B.jG,a7=A.ka(A.e2(B.b.v(a9,"\ufeff")?B.b.E(a9,1):a9,a3),"HOTTP_Entry"),a8=J.r(a7.a)
+a_W(a9,b0){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3=null,a4=A.aA(A.ay(b0),a3),a5=b0.e==="fr",a6=a5?B.jG:B.jH,a7=A.ka(A.e2(B.b.v(a9,"\ufeff")?B.b.E(a9,1):a9,a3),"HOTTP_Entry"),a8=J.r(a7.a)
 a7=new A.ak(a8,a7.b,a7.$ti.h("ak<1>"))
 s=t.Q
 r=t.E
@@ -12618,7 +12618,7 @@ if(b.length===0)continue
 s=A.d([],p)
 for(r=b.length,a=0;a<b.length;b.length===r||(0,A.m)(b),++a)s.push(A.LA(b[a],"bible"))
 A.OU(a4,d,"Parallel passages",B.a.F(s,"\n"))}return a0},
-a_V(c3,c4){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5=null,b6="Reference",b7="Transliteration",b8=A.aA(A.ay(c4),b5),b9=b8.a,c0=c4.e==="grc"?B.qc:B.pK,c1=new A.HK(),c2=new A.HL(c1)
+a_V(c3,c4){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5=null,b6="Reference",b7="Transliteration",b8=A.aA(A.ay(c4),b5),b9=b8.a,c0=c4.e==="grc"?B.qe:B.pM,c1=new A.HK(),c2=new A.HL(c1)
 for(s=J.r(c3),r=t.X,q=t.s,p=t.ff,o=t.zK,n=o.h("R<X.E>"),m=b9.w,l=b9.f,k=t.N,j=o.h("X.E"),i=t.Q,h=t.E,g=h.h("k.E");s.j();){f=s.gm()
 f=A.e2(B.b.v(f,"\ufeff")?B.b.E(f,1):f,b5)
 e=A.cf("ThemLex_Entry",b5)
@@ -12719,7 +12719,7 @@ if(3>=s.length)return A.a(s,3)
 s=s[3]
 s.toString
 s=A.az(s,n,n)
-if(q>66)p=A.eS(B.fy,q-67,t.N)
+if(q>66)p=A.eT(B.fy,q-67,t.N)
 else{o=A.pU(q*1e6)
 p=o==null?n:B.a.gC(o.split("."))}return p==null?n:A.LA(p+"."+(""+r+"."+s),"bible")},
 OU(a,b,c,d){var s,r,q,p,o,n
@@ -12799,7 +12799,7 @@ this.b=b
 this.c=c},
 BK:function BK(a,b){this.a=a
 this.b=b},
-a0e(a,b){return A.pT(a,b,!0,!0,new A.IK(),B.pq)},
+a0e(a,b){return A.pT(a,b,!0,!0,new A.IK(),B.ps)},
 X0(a0){var s,r,q,p,o,n,m,l=t.C,k=l.h("q(k.E)"),j=l.h("C<k.E>"),i=A.I(new A.C(new A.aY(new A.b3(a0),l),k.a(new A.CN()),j),j.h("k.E")),h=i.length,g=t.u,f=j.h("k<aD>(k.E)"),e=j.h("ds<k.E,aD>"),d=e.h("q(k.E)"),c=e.h("C<k.E>"),b=t.X,a=0
 for(;a<i.length;i.length===h||(0,A.m)(i),++a){s=new A.C(new A.aY(i[a].b$.a,l),k.a(new A.CO()),j)
 r=A.aC(new A.C(new A.ds(s,f.a(new A.CP()),e),d.a(new A.CQ()),c),b)
@@ -12808,7 +12808,7 @@ p=!0
 if(r!=null)if(q!=null){p=q.b$.a
 p=J.S(p.length===0?null:B.a.gC(p),r)}if(p)continue
 o=r.gb6()
-if(o==null)A.j(A.f5("Node has no parent",r,null))
+if(o==null)A.j(A.f6("Node has no parent",r,null))
 p=o.gaQ()
 J.fl(p,r)
 p=q.b$
@@ -12890,7 +12890,7 @@ s=o.b
 if(2>=s.length)return A.a(s,2)
 r=s[2]
 r.toString
-if(s[1]==null&&B.qk.p(0,r))return p
+if(s[1]==null&&B.qm.p(0,r))return p
 q=A.b5(r,p)
 if(q==null)q=A.Yx(r)
 if(q==null)return p
@@ -13157,7 +13157,7 @@ if(i&&o>1&&r>a5.a.length){s=h
 break}else{g=o===1
 if(g&&k>1&&r<a5.a.length){s=a5
 a5=h
-break}else if(g&&i&&r!==a5.a.length)a4=a4==null?h:a4}}}++a6}if(a5==null)return B.hS
+break}else if(g&&i&&r!==a5.a.length)a4=a4==null?h:a4}}}++a6}if(a5==null)return B.hU
 if(s==null&&a4!=null){f=a4.a.length>a5.a.length?new A.i(a5,a4):new A.i(a4,a5)
 a5=f.a
 s=f.b}if(s==null){a0=a5.a
@@ -13279,7 +13279,7 @@ if(!l.b.test(h))if(a4.a!=null){l=A.h("apparatus|critical_note|headerbox|contents
 l=l.b.test(d)}else l=!1
 else l=!0
 if(l){o=g
-p=h}else if(B.qe.p(0,h))a5.a+=" "}}s.$0()},
+p=h}else if(B.qg.p(0,h))a5.a+=" "}}s.$0()},
 Eh(a){var s,r,q=a.b,p=q.length
 if(1>=p)return A.a(q,1)
 if(q[1]!=="/"){if(2>=p)return A.a(q,2)
@@ -13333,10 +13333,10 @@ g=A.a_w(k,h)
 if(g.length===0){a6.a4("entry without a stem")
 continue}f=B.b.A(B.b.E(l,110))
 e=B.a.gC(h)
-d=B.qh.p(0,e)
-if(d){c=A.eS(h,1,q)
+d=B.qj.p(0,e)
+if(d){c=A.eT(h,1,q)
 b=c==null?"":c}else b=""
-a=A.eS(h,d?3:1,q)
+a=A.eT(h,d?3:1,q)
 if(a==null)a=""
 a7.$5(g,e,b,a,f)
 if(e==="ADJ"&&a==="X"&&B.a.gC(k)!=="zzz"){c=k.length
@@ -13359,7 +13359,7 @@ return a6},
 a_w(a,b){var s,r,q,p,o=A.J(a),n=t.N,m=A.aC(new A.C(a,o.h("q(1)").a(new A.GT()),o.h("C<1>")),n)
 if(m==null)m=""
 if(m.length===0)return""
-s=A.eS(b,3,n)
+s=A.eT(b,3,n)
 if(s==null)s=""
 r=A.av(b,0,A.bp(3,"count",t.S),A.J(b).c).F(0," ")
 if(B.a.gC(b)==="ADJ"&&s==="COMP")return m+"or"
@@ -13372,14 +13372,14 @@ if(B.b.v(r,"PRON 1 ")){if(s!=="INTERR")q=s==="INDEF"&&m==="aliqu"
 else q=!0
 return m+(q?"is":"i")}if(r==="PRON 5 4")return m+"ui"
 if(B.a.gC(b)!=="V"){o=B.bV.i(0,r)
-return m+(o==null?"":o)}if(m==="coepi"&&J.S(A.eS(a,2,n),"coep"))return m
+return m+(o==null?"":o)}if(m==="coepi"&&J.S(A.eT(a,2,n),"coep"))return m
 if(s==="PERFDEF"||B.a.gC(a)==="zzz"){o=a.length
 if(o>2){n=a[2]
 n=n.length!==0&&n!=="zzz"}else n=!1
 if(n){if(2>=o)return A.a(a,2)
 o=a[2]+"i"}else o=m
 return o}if(s==="IMPERS"){if(1>=b.length)return A.a(b,1)
-o=B.jH.i(0,b[1])
+o=B.jI.i(0,b[1])
 return m+(o==null?"":o)}if(r==="V 7 2"){if(1>=a.length)return A.a(a,1)
 return a[1]+"am"}p=B.bV.i(0,r)
 if(p==null)p=""
@@ -13565,7 +13565,7 @@ break}f=h.b
 if(f==null)f=g.a(f)
 p=8
 return a7.b=null,1
-case 8:f=A.D(f==null?B.hY:f,0,m)
+case 8:f=A.D(f==null?B.i_:f,0,m)
 e=J.r(f.a)
 d=f.b
 f=new A.p(e,d,A.l(f).h("p<1>"))
@@ -13712,14 +13712,14 @@ case 12:if(a7.a)A.j(B.i)
 if(a2!=null){h=A.Da(B.af.W(i).a)
 if(!J.S(h,B.b.iJ(a2))){e=A.dB("Checksum mismatch for "+A.B(j))
 throw A.e(e)}}e=new A.mt().da(i)
-q=new A.ie(e,B.js)
+q=new A.ie(e,B.jt)
 s=1
 break
 case 8:e=t.bn.a(new A.GI(m,n))
 c=a5.r
 c.toString
 s=18
-return A.z(c.$2(a5.f.$0(),new A.eW(e)),$async$iQ)
+return A.z(c.$2(a5.f.$0(),new A.eX(e)),$async$iQ)
 case 18:l=b3
 p=2
 s=6
@@ -14405,7 +14405,7 @@ s=4
 return A.z(n.uH(t.H),$async$lO)
 case 4:if(d.a)A.j(B.i)
 l=b.b.u(0)+" answered "+o
-if(!B.pT.p(0,o))throw A.e(A.dB(l))
+if(!B.pV.p(0,o))throw A.e(A.dB(l))
 n=p.e.i(0,"retry-after")
 k=A.b5(n==null?"":n,null)
 throw A.e(new A.oj(l,new A.dr(1e6*B.c.d7(k==null?0:k,0,60))))
@@ -14943,7 +14943,7 @@ case 5:c7=B.a.an(b,0,new A.Gd(),n)
 d7=b.length,c8=0,l=0
 case 6:if(!(l<b.length)){s=8
 break}d8=b[l].a
-c9=J.F(d8[2])===1?1:J.eK(d8[2])
+c9=J.F(d8[2])===1?1:J.eL(d8[2])
 d0=J.fk(d8[2])
 d1=B.b.X(d8[1],"pos_emb")
 d2=0
@@ -14991,8 +14991,8 @@ p=q.length
 if(p===2){if(0>=p)return A.a(q,0)
 o=q[0]==="self_attn"?"attn":"cross"
 if(1>=p)return A.a(q,1)
-n=o+"_"+A.B(B.jN.i(0,q[1]))}else{if(0>=p)return A.a(q,0)
-n=B.jh.i(0,q[0])}p=r.length
+n=o+"_"+A.B(B.jO.i(0,q[1]))}else{if(0>=p)return A.a(q,0)
+n=B.ji.i(0,q[0])}p=r.length
 if(1>=p)return A.a(r,1)
 o=r[1]
 o.toString
@@ -15063,7 +15063,7 @@ d5.aj("bert.pooling_type",4)
 d5.aJ(1)
 d5.wl("bert.normalize_embeddings",!0)
 k=d5
-for(f9=B.jr.gag(),f9=f9.gq(f9),d6=t.L;f9.j();){d7=f9.gm()
+for(f9=B.js.gag(),f9=f9.gq(f9),d6=t.L;f9.j();){d7=f9.gm()
 d8=d7.a
 d9=d7.b
 if(A.bt(d9)){d7=k;++d7.b
@@ -15172,7 +15172,7 @@ s=4
 break A}e2=e1>=e2
 e1=e2}else e1=!0
 if(e1)continue
-if(J.F(a.b)!==1){e1=J.eK(a.b)
+if(J.F(a.b)!==1){e1=J.eL(a.b)
 e2=J.fk(a.b)
 if(typeof e1!=="number"){q=e1.aN()
 n=[1]
@@ -15212,7 +15212,7 @@ n=[1]
 s=4
 break A}a4=J.a7(a5,e2-1)}if(!e1){c=A.au("Pattern matching error")
 throw A.e(c)}if(J.cg(a3))e9=1
-else{e1=J.eK(a3)
+else{e1=J.eL(a3)
 e2=a1==="position_embd.weight"?l:0
 if(typeof e1!=="number"){q=e1.aI()
 n=[1]
@@ -15268,7 +15268,7 @@ s=11
 return A.z(g.$1(b5.a[0]),$async$e9)
 case 11:b6=b5.a[1]==="token_embd.weight"?j:null
 if(b6!=null)a8=f6.$1("vocab_size")
-else a8=J.F(b5.a[2])===1?1:J.eK(b5.a[2])
+else a8=J.F(b5.a[2])===1?1:J.eL(b5.a[2])
 b7=a8
 b8=J.fk(b5.a[2])
 b9=0
@@ -15578,7 +15578,7 @@ return A.O($async$iH,r)},
 YE(a,b,c,a0){var s,r,q,p,o,n,m,l,k,j,i,h,g,f={},e=A.Qj(b).a,d=e[1]
 if(c!==d.length+2||A.av(d,0,A.bp(3,"count",t.S),A.J(d).c).aX(0)!=="<unk><s></s>")throw A.e(B.ai)
 d=t.N
-s=A.I(B.hz,d)
+s=A.I(B.hB,d)
 r=e[1]
 B.a.B(s,A.av(r,3,null,A.J(r).c))
 s.push("<mask>")
@@ -15645,7 +15645,7 @@ a.aj("tokenizer.ggml.model",8)
 a.bo("bert")
 a.aj("tokenizer.ggml.type",4)
 a.aJ(0)
-A.Px(a,q,B.j3)
+A.Px(a,q,B.j4)
 p=i.a(b.i(0,"normalizer"))
 o=i.a(b.i(0,"pre_tokenizer"))
 if(J.S(p.i(0,j),"BertNormalizer")&&J.S(o.i(0,j),"BertPreTokenizer")){if(J.S(p.i(0,"lowercase"),!0)&&!J.S(p.i(0,"strip_accents"),!1))return
@@ -15678,7 +15678,7 @@ if(s.b(b.i(0,o)))if(J.S(s.a(b.i(0,o)).i(0,"type"),"ByteLevel"))if(!(c.i(0,n)!=nu
 a.aj("tokenizer.ggml.model",8)
 a.bo("gpt2")
 l=t.N
-A.Px(a,t.G.a(c.i(0,"vocab")).el(0,l,t.S),B.j_)
+A.Px(a,t.G.a(c.i(0,"vocab")).el(0,l,t.S),B.j0)
 s=A.d([],t.s)
 for(r=t.j,q=J.r(r.a(c.i(0,"merges")));q.j();){p=q.gm()
 s.push(r.b(p)?J.lW(p," "):A.w(p))}a.cp("tokenizer.ggml.merges",8,s,a.gdt(),l)},
@@ -15687,12 +15687,12 @@ if(s==null)s=null
 else{s=s.b
 if(1>=s.length)return A.a(s,1)
 s=s[1]}return A.az(s==null?"-1":s,null,null)},
-OS(a){var s,r,q,p,o,n=B.b.be(a,A.h("^(?:ro)?bert(?:a)?\\.",!0,!1,!1,!1),""),m=B.iM.i(0,n)
+OS(a){var s,r,q,p,o,n=B.b.be(a,A.h("^(?:ro)?bert(?:a)?\\.",!0,!1,!1,!1),""),m=B.iN.i(0,n)
 if(m!=null)return m
 s=A.h("^encoder\\.layer\\.(\\d+)\\.(.+)\\.(weight|bias)$",!0,!1,!1,!1).N(n)
 if(s!=null){r=s.b
 if(2>=r.length)return A.a(r,2)
-q=B.iQ.i(0,r[2])
+q=B.iR.i(0,r[2])
 if(q==null)q=A.j(A.a0('Unknown matrix "'+a+'"',null,null))
 p=r.length
 if(1>=p)return A.a(r,1)
@@ -16195,7 +16195,7 @@ B.a.k(l,g[j].c)
 j=h}if(!(k<a.length))return A.a(a,k)
 B.a.k(l,a[k])}for(;s=g.length,j<s;++j){if(!(j>=0))return A.a(g,j)
 B.a.k(l,g[j].c)}return new A.kQ(A.aM(l,0,null),k)},
-TF(a){return B.q0.p(0,A.u(a))},
+TF(a){return B.q2.p(0,A.u(a))},
 Vs(a,b,c){var s,r,q,p=A.ae(t.S)
 for(s=a.length,r=0;q=a.length,r<q;a.length===s||(0,A.m)(a),++r)p.B(0,a[r])
 if(q===0||b.a===0)A.j(B.el)
@@ -16720,7 +16720,7 @@ this.b=b},
 vm(a,b){var s=new Uint8Array(0),r=$.QH()
 if(!r.b.test(a))A.j(A.dQ(a,"method","Not a valid method"))
 r=t.N
-return new A.nl(B.k,s,a,b,A.eV(new A.qc(),new A.qd(),r,r))},
+return new A.nl(B.k,s,a,b,A.eW(new A.qc(),new A.qd(),r,r))},
 nl:function nl(a,b,c,d,e){var _=this
 _.x=a
 _.y=b
@@ -16796,7 +16796,7 @@ _.a=a
 _.b=b
 _.c=c
 _.$ti=d},
-eQ:function eQ(a,b){this.b=a
+eR:function eR(a,b){this.b=a
 this.a=b},
 fG(a,b,c,d,e){return new A.jw(b,!1,a,d.h("@<0>").D(e).h("jw<1,2>"))},
 jw:function jw(a,b,c,d){var _=this
@@ -16986,7 +16986,7 @@ fF:function fF(){},
 dx:function dx(a,b,c){this.b=a
 this.a=b
 this.$ti=c},
-Nj(a,b,c,d){var s=c==null?new A.eO(null,t.cS):c,r=b==null?new A.eO(null,t.cS):b
+Nj(a,b,c,d){var s=c==null?new A.eP(null,t.cS):c,r=b==null?new A.eP(null,t.cS):b
 return new A.jY(s,r,a,d.h("jY<0>"))},
 jY:function jY(a,b,c,d){var _=this
 _.b=a
@@ -16994,7 +16994,7 @@ _.c=b
 _.a=c
 _.$ti=d},
 mn:function mn(a){this.a=a},
-eO:function eO(a,b){this.a=a
+eP:function eP(a,b){this.a=a
 this.$ti=b},
 d9(a,b,c){var s
 switch(c){case!1:s=a instanceof A.ej&&a.a?new A.lY(a,b):new A.hP(a,b)
@@ -17014,7 +17014,7 @@ this.b=b},
 lZ:function lZ(a,b){this.a=a
 this.b=b},
 Ne(a,b,c,d){if(a instanceof A.hP)return new A.nk(a.a,d,b,c)
-else return new A.eQ(d,A.KK(a,b,c,t.N))},
+else return new A.eR(d,A.KK(a,b,c,t.N))},
 nk:function nk(a,b,c,d){var _=this
 _.a=a
 _.b=b
@@ -17084,7 +17084,7 @@ cZ:function cZ(a,b){this.a=a
 this.b=b},
 hY:function hY(){},
 nU:function nU(){},
-f5(a,b,c){return new A.y8(c,a)},
+f6(a,b,c){return new A.y8(c,a)},
 y8:function y8(a,b){this.c=a
 this.a=b},
 i_(a,b,c){return new A.nZ(b,c,$,$,$,a)},
@@ -17126,7 +17126,7 @@ ya:function ya(){},
 xI:function xI(){},
 hZ:function hZ(){},
 xJ:function xJ(){},
-f4:function f4(){},
+f5:function f5(){},
 ez:function ez(){},
 y4:function y4(){},
 y3:function y3(){},
@@ -17608,11 +17608,11 @@ q=c7[(q^c8[o])&255]^q>>>8}return(q^4294967295)>>>0},
 TR(a,b){var s=J.a1(a)
 if(s.gS(a))return null
 return s.gG(a)},
-cG(a,b){var s,r,q,p,o,n,m=B.iY.i(0,A.ea(b))
+cG(a,b){var s,r,q,p,o,n,m=B.iZ.i(0,A.ea(b))
 m.toString
 s=A.d([],t.t)
 for(r=A.cQ(a.toLowerCase()),q=r.length,p=0;p<r.length;r.length===q||(0,A.m)(r),++p){o=r[p]
-if(A.bZ(o)!==0||B.pG.p(0,o))continue
+if(A.bZ(o)!==0||B.pI.p(0,o))continue
 n=m.i(0,o)
 if(n==null)B.a.k(s,o)
 else B.a.B(s,n)}return A.aM(s,0,null)},
@@ -17740,7 +17740,7 @@ m.toString
 m=A.lP(m).i(0,"morph")
 if(m!=null)o.k(0,m)}n=i.i(0,"entry")
 n=A.bM(n==null?"":n)
-m=B.iU.i(0,i.i(0,"POS"))
+m=B.iV.i(0,i.i(0,"POS"))
 if(m==null)m=i.i(0,"POS")
 if(m==null)m=""
 f.iX(k,A.a5(["lemma",n,"pos",m,"morph",o.F(0,"; ")],r,r))}}}return g},
@@ -17769,7 +17769,7 @@ r=A.h("\\s+",!0,!1,!1,!1)
 q=B.b.A(A.v(s,r," "))
 if(q.length!==0){++l
 A.bo(m,""+l,q,B.u,B.o)}}return p},
-LS(){$.ad.i(0,B.qq)
+LS(){$.ad.i(0,B.qs)
 return null},
 a1g(a){return a},
 Qr(a){return new A.hu(a)},
@@ -17816,7 +17816,7 @@ PG(a,b,c,d){var s=new A.bO(a),r=s.gad(s),q=b?A.a0I(a,!0,!1):new A.jW(r),p=A.Qs(a
 c='"'+p+'"'+o+" expected"
 return A.d9(q,c,!1)},
 aF(a){var s
-switch(a.length){case 0:s=new A.eO(a,t.jy)
+switch(a.length){case 0:s=new A.eP(a,t.jy)
 break
 case 1:s=A.PG(a,!1,null,!1)
 break
@@ -17881,12 +17881,12 @@ J.b1.prototype={
 U(a,b){return a===b},
 ga5(a){return A.hL(a)},
 u(a){return"Instance of '"+A.nh(a)+"'"},
-gb8(a){return A.eJ(A.Lh(this))}}
+gb8(a){return A.eK(A.Lh(this))}}
 J.jl.prototype={
 u(a){return String(a)},
 fT(a,b){return b||a},
 ga5(a){return a?519018:218159},
-gb8(a){return A.eJ(t.y)},
+gb8(a){return A.eK(t.y)},
 $iaX:1,
 $iq:1}
 J.jm.prototype={
@@ -17896,11 +17896,11 @@ ga5(a){return 0},
 $iaX:1,
 $iaW:1}
 J.jo.prototype={$ib4:1}
-J.eU.prototype={
+J.eV.prototype={
 ga5(a){return 0},
 u(a){return String(a)}}
 J.nf.prototype={}
-J.f2.prototype={}
+J.f3.prototype={}
 J.em.prototype={
 u(a){var s=a[$.QK()]
 if(s==null)s=a[$.K7()]
@@ -18269,7 +18269,7 @@ eP(a,b){if(b<0)throw A.e(A.fe(b))
 return this.rU(a,b)},
 rU(a,b){if(b>31)return 0
 return a>>>b},
-gb8(a){return A.eJ(t.n)},
+gb8(a){return A.eK(t.n)},
 $icT:1,
 $ix:1,
 $ib9:1}
@@ -18281,13 +18281,13 @@ return s},
 gek(a){var s,r=a<0?-a-1:a,q=r
 for(s=32;q>=4294967296;){q=this.K(q,4294967296)
 s+=32}return s-Math.clz32(q)},
-gb8(a){return A.eJ(t.S)},
+gb8(a){return A.eK(t.S)},
 $iaX:1,
 $ib:1}
 J.jn.prototype={
-gb8(a){return A.eJ(t.i)},
+gb8(a){return A.eK(t.i)},
 $iaX:1}
-J.eT.prototype={
+J.eU.prototype={
 dI(a,b,c){var s=b.length
 if(c>s)throw A.e(A.bj(c,0,s,null,null))
 return new A.oL(b,a,c)},
@@ -18400,7 +18400,7 @@ r=r+((r&524287)<<10)&536870911
 r^=r>>6}r=r+((r&67108863)<<3)&536870911
 r^=r>>11
 return r+((r&16383)<<15)&536870911},
-gb8(a){return A.eJ(t.N)},
+gb8(a){return A.eK(t.N)},
 gn(a){return a.length},
 $ica:1,
 $iaX:1,
@@ -18473,7 +18473,7 @@ return q},
 gn(a){return this.a},
 gaB(a){return this.a!==0},
 $iKr:1}
-A.f6.prototype={
+A.f7.prototype={
 gq(a){return new A.j8(J.r(this.gbz()),A.l(this).h("j8<1,2>"))},
 gn(a){return J.F(this.gbz())},
 gS(a){return J.cg(this.gbz())},
@@ -18483,7 +18483,7 @@ return A.fp(J.dO(this.gbz(),b),s.c,s.y[1])},
 aH(a,b){var s=A.l(this)
 return A.fp(J.iZ(this.gbz(),b),s.c,s.y[1])},
 ap(a,b){return A.l(this).y[1].a(J.iX(this.gbz(),b))},
-gC(a){return A.l(this).y[1].a(J.eK(this.gbz()))},
+gC(a){return A.l(this).y[1].a(J.eL(this.gbz()))},
 gG(a){return A.l(this).y[1].a(J.fk(this.gbz()))},
 gad(a){return A.l(this).y[1].a(J.q0(this.gbz()))},
 p(a,b){return J.iW(this.gbz(),b)},
@@ -18701,7 +18701,7 @@ A.cq.prototype={
 gq(a){return new A.jx(J.r(this.a),this.b,A.l(this).h("jx<1,2>"))},
 gn(a){return J.F(this.a)},
 gS(a){return J.cg(this.a)},
-gC(a){return this.b.$1(J.eK(this.a))},
+gC(a){return this.b.$1(J.eL(this.a))},
 gG(a){return this.b.$1(J.fk(this.a))},
 gad(a){return this.b.$1(J.q0(this.a))},
 ap(a,b){return this.b.$1(J.iX(this.a,b))}}
@@ -18768,7 +18768,7 @@ gm(){if(this.c){this.$ti.c.a(null)
 return null}return this.a.gm()},
 $ial:1}
 A.es.prototype={
-af(a,b){A.eM(b,"count",t.S)
+af(a,b){A.eN(b,"count",t.S)
 A.bx(b,"count")
 return new A.es(this.a,this.b+b,A.l(this).h("es<1>"))},
 gq(a){var s=this.a
@@ -18777,7 +18777,7 @@ A.hy.prototype={
 gn(a){var s=this.a,r=s.gn(s)-this.b
 if(r>=0)return r
 return 0},
-af(a,b){A.eM(b,"count",t.S)
+af(a,b){A.eN(b,"count",t.S)
 A.bx(b,"count")
 return new A.hy(this.a,this.b+b,this.$ti)},
 $ia3:1}
@@ -18870,7 +18870,7 @@ A.du.prototype={
 gn(a){return J.F(this.a)},
 gS(a){return J.cg(this.a)},
 gaB(a){return J.iY(this.a)},
-gC(a){return new A.i(this.b,J.eK(this.a))},
+gC(a){return new A.i(this.b,J.eL(this.a))},
 gad(a){return new A.i(this.b,J.q0(this.a))},
 ap(a,b){return new A.i(b+this.b,J.iX(this.a,b))},
 p(a,b){var s,r,q,p=null,o=null,n=!1
@@ -18883,10 +18883,10 @@ p=s}}if(n){if(typeof p!=="number")return p.aI()
 n=J.dO(this.a,p-this.b)
 q=n.gq(n)
 return q.j()&&J.S(q.gm(),o)}return!1},
-aH(a,b){A.eM(b,"count",t.S)
+aH(a,b){A.eN(b,"count",t.S)
 A.bx(b,"count")
 return new A.du(J.iZ(this.a,b),this.b,A.l(this).h("du<1>"))},
-af(a,b){A.eM(b,"count",t.S)
+af(a,b){A.eN(b,"count",t.S)
 A.bx(b,"count")
 return new A.du(J.dO(this.a,b),b+this.b,A.l(this).h("du<1>"))},
 gq(a){return new A.p(J.r(this.a),this.b,A.l(this).h("p<1>"))}}
@@ -18907,10 +18907,10 @@ q=o-this.b
 m=this.a
 p=J.a1(m)
 return q<p.gn(m)&&J.S(p.ap(m,q),n)}return!1},
-aH(a,b){A.eM(b,"count",t.S)
+aH(a,b){A.eN(b,"count",t.S)
 A.bx(b,"count")
 return new A.fv(J.iZ(this.a,b),this.b,this.$ti)},
-af(a,b){A.eM(b,"count",t.S)
+af(a,b){A.eN(b,"count",t.S)
 A.bx(b,"count")
 return new A.fv(J.dO(this.a,b),this.b+b,this.$ti)},
 $ia3:1}
@@ -18961,7 +18961,7 @@ A.kL.prototype={$r:"+(1)",$s:1}
 A.i.prototype={$r:"+(1,2)",$s:2}
 A.id.prototype={$r:"+after,before(1,2)",$s:3}
 A.kM.prototype={$r:"+at,n(1,2)",$s:4}
-A.f7.prototype={$r:"+at,notes(1,2)",$s:5}
+A.eG.prototype={$r:"+at,notes(1,2)",$s:5}
 A.kN.prototype={$r:"+before,heading(1,2)",$s:6}
 A.kO.prototype={$r:"+bytes,same(1,2)",$s:7}
 A.ie.prototype={$r:"+bytes,warnings(1,2)",$s:8}
@@ -19021,7 +19021,7 @@ A.lb.prototype={$r:"+name,part,shape(1,2,3)",$s:64}
 A.iv.prototype={$r:"+name,shape,type(1,2,3)",$s:65}
 A.lc.prototype={$r:"+part,shape,width(1,2,3)",$s:66}
 A.ld.prototype={$r:"+score,source,target(1,2,3)",$s:67}
-A.eG.prototype={$r:"+source,sure,word(1,2,3)",$s:68}
+A.eH.prototype={$r:"+source,sure,word(1,2,3)",$s:68}
 A.le.prototype={$r:"+source,translation,weight(1,2,3)",$s:69}
 A.lf.prototype={$r:"+source,translation,width(1,2,3)",$s:70}
 A.hd.prototype={$r:"+(1,2,3,4)",$s:71}
@@ -19156,11 +19156,11 @@ n.l(0,p,p)}o.$map=n}return n},
 p(a,b){return this.cz().M(b)}}
 A.mz.prototype={
 U(a,b){if(b==null)return!1
-return b instanceof A.eR&&this.a.U(0,b.a)&&A.LF(this)===A.LF(b)},
+return b instanceof A.eS&&this.a.U(0,b.a)&&A.LF(this)===A.LF(b)},
 ga5(a){return A.c4(this.a,A.LF(this),B.p,B.p)},
-u(a){var s=B.a.F([A.eJ(this.$ti.c)],", ")
+u(a){var s=B.a.F([A.eK(this.$ti.c)],", ")
 return this.a.u(0)+" with "+("<"+s+">")}}
-A.eR.prototype={
+A.eS.prototype={
 $2(a,b){return this.a.$1$2(a,b,this.$ti.y[0])},
 $1(a){return this.a.$1$1(a,this.$ti.y[0])},
 $S(){return A.a0m(A.FO(this.a),this.$ti)}}
@@ -19587,9 +19587,9 @@ return s},
 slS(a){if(this.b!==this)throw A.e(new A.dW("Local '' has already been initialized."))
 this.b=a}}
 A.A2.prototype={}
-A.eX.prototype={
+A.eY.prototype={
 gm9(a){return a.byteLength},
-gb8(a){return B.qO},
+gb8(a){return B.qQ},
 fv(a,b,c){A.dK(a,b,c)
 return c==null?new Uint8Array(a,b):new Uint8Array(a,b,c)},
 lv(a){return this.fv(a,0,null)},
@@ -19610,11 +19610,11 @@ ft(a,b,c){A.dK(a,b,c)
 return c==null?new DataView(a,b):new DataView(a,b,c)},
 lo(a){return this.ft(a,0,null)},
 $iaX:1,
-$ieX:1,
+$ieY:1,
 $ij6:1}
 A.hH.prototype={$ihH:1}
 A.hJ.prototype={
-gb8(a){return B.qR},
+gb8(a){return B.qT},
 gn(a){return this.a.length/4|0},
 i(a,b){var s,r,q,p,o,n=this.a,m=n.length
 A.dJ(b,this,m/4|0)
@@ -19688,7 +19688,7 @@ return s},
 lo(a){return this.ft(0,0,null)},
 $ij6:1}
 A.n5.prototype={
-gb8(a){return B.qP},
+gb8(a){return B.qR},
 $iaX:1,
 $iKq:1}
 A.cc.prototype={
@@ -19705,7 +19705,7 @@ if(e!==0||r!==s)d=d.subarray(e,e+s)
 a.set(d,b)},
 $ica:1,
 $icV:1}
-A.eY.prototype={
+A.eZ.prototype={
 i(a,b){A.dJ(b,a,a.length)
 return a[b]},
 l(a,b,c){A.aU(c)
@@ -19734,20 +19734,20 @@ $ia3:1,
 $ik:1,
 $if:1}
 A.fL.prototype={
-gb8(a){return B.qQ},
+gb8(a){return B.qS},
 a_(a,b,c){return new Float32Array(a.subarray(b,A.d3(b,c,a.length)))},
 aO(a,b){return this.a_(a,b,null)},
 $iaX:1,
 $ifL:1,
 $iar:1}
 A.jA.prototype={
-gb8(a){return B.qS},
+gb8(a){return B.qU},
 a_(a,b,c){return new Float64Array(a.subarray(b,A.d3(b,c,a.length)))},
 aO(a,b){return this.a_(a,b,null)},
 $iaX:1,
 $ihz:1}
 A.n6.prototype={
-gb8(a){return B.qT},
+gb8(a){return B.qV},
 i(a,b){A.dJ(b,a,a.length)
 return a[b]},
 a_(a,b,c){return new Int16Array(a.subarray(b,A.d3(b,c,a.length)))},
@@ -19755,7 +19755,7 @@ aO(a,b){return this.a_(a,b,null)},
 $iaX:1,
 $ijj:1}
 A.jB.prototype={
-gb8(a){return B.qU},
+gb8(a){return B.qW},
 i(a,b){A.dJ(b,a,a.length)
 return a[b]},
 a_(a,b,c){return new Int32Array(a.subarray(b,A.d3(b,c,a.length)))},
@@ -19763,7 +19763,7 @@ aO(a,b){return this.a_(a,b,null)},
 $iaX:1,
 $icU:1}
 A.n7.prototype={
-gb8(a){return B.qV},
+gb8(a){return B.qX},
 i(a,b){A.dJ(b,a,a.length)
 return a[b]},
 a_(a,b,c){return new Int8Array(a.subarray(b,A.d3(b,c,a.length)))},
@@ -19771,7 +19771,7 @@ aO(a,b){return this.a_(a,b,null)},
 $iaX:1,
 $irJ:1}
 A.jD.prototype={
-gb8(a){return B.qX},
+gb8(a){return B.qZ},
 i(a,b){A.dJ(b,a,a.length)
 return a[b]},
 a_(a,b,c){return new Uint16Array(a.subarray(b,A.d3(b,c,a.length)))},
@@ -19779,7 +19779,7 @@ aO(a,b){return this.a_(a,b,null)},
 $iaX:1,
 $ik3:1}
 A.jE.prototype={
-gb8(a){return B.qY},
+gb8(a){return B.r_},
 i(a,b){A.dJ(b,a,a.length)
 return a[b]},
 a_(a,b,c){return new Uint32Array(a.subarray(b,A.d3(b,c,a.length)))},
@@ -19787,7 +19787,7 @@ aO(a,b){return this.a_(a,b,null)},
 $iaX:1,
 $inC:1}
 A.jF.prototype={
-gb8(a){return B.qZ},
+gb8(a){return B.r0},
 gn(a){return a.length},
 i(a,b){A.dJ(b,a,a.length)
 return a[b]},
@@ -19795,15 +19795,15 @@ a_(a,b,c){return new Uint8ClampedArray(a.subarray(b,A.d3(b,c,a.length)))},
 aO(a,b){return this.a_(a,b,null)},
 $iaX:1,
 $ixi:1}
-A.eZ.prototype={
-gb8(a){return B.r_},
+A.f_.prototype={
+gb8(a){return B.r1},
 gn(a){return a.length},
 i(a,b){A.dJ(b,a,a.length)
 return a[b]},
 a_(a,b,c){return new Uint8Array(a.subarray(b,A.d3(b,c,a.length)))},
 aO(a,b){return this.a_(a,b,null)},
 $iaX:1,
-$ieZ:1,
+$if_:1,
 $iaS:1}
 A.hI.prototype={
 u(a){return"V128"},
@@ -20070,7 +20070,7 @@ h6(){if((this.c&4)!==0){var s=this.r
 if((s.a&30)===0)s.bI(null)}A.pN(this.b)},
 sfJ(a){this.a=t.Z.a(a)},
 sfI(a){this.b=t.Z.a(a)},
-$ieP:1,
+$ieQ:1,
 $ifO:1,
 $iiB:1,
 $icM:1,
@@ -20569,7 +20569,7 @@ sfJ(a){this.d=t.Z.a(a)},
 smm(a){this.e=t.Z.a(a)},
 sfK(a){this.f=t.Z.a(a)},
 sfI(a){this.r=t.Z.a(a)},
-$ieP:1,
+$ieQ:1,
 $ifO:1,
 $iiB:1,
 $icM:1,
@@ -21304,8 +21304,8 @@ return!1}else{s.d=s.$ti.h("1?").a(r.a)
 s.c=r.b
 return!0}},
 $ial:1}
-A.f3.prototype={
-d6(a,b){return new A.f3(J.aw(this.a,b),b.h("f3<0>"))},
+A.f4.prototype={
+d6(a,b){return new A.f4(J.aw(this.a,b),b.h("f4<0>"))},
 gn(a){return J.F(this.a)},
 i(a,b){return J.iX(this.a,b)}}
 A.G.prototype={
@@ -21935,7 +21935,7 @@ s=q+1}if(s<n)B.a.k(o,B.b.t(a,s,n))
 return o}}
 A.nG.prototype={
 eo(a,b){t.L.a(a)
-return(b===!0?B.r0:B.cM).W(a)},
+return(b===!0?B.r2:B.cM).W(a)},
 a8(a){return this.eo(a,null)},
 bA(a){return B.q.W(a)}}
 A.nH.prototype={
@@ -22145,7 +22145,7 @@ u(a){var s=this,r=s.c,q=r==null?"":" ("+r+")",p=s.d,o=p==null?"":": "+A.B(p),n=s
 if(!s.a)return n
 return n+s.ghi()+": "+A.mp(s.gir())},
 gir(){return this.b}}
-A.f1.prototype={
+A.f2.prototype={
 gir(){return A.C5(this.b)},
 ghj(){return"RangeError"},
 ghi(){var s,r=this.e,q=this.f
@@ -22161,7 +22161,7 @@ ghi(){if(A.u(this.b)<0)return": index must not be negative"
 var s=this.f
 if(s===0)return": no indices are valid"
 return": index should be less than "+s},
-$if1:1,
+$if2:1,
 gn(a){return this.f}}
 A.k5.prototype={
 u(a){return"Unsupported operation: "+this.a}}
@@ -22762,8 +22762,8 @@ b.cm()
 return!0}}return!1},
 ru(a){var s,r,q,p
 for(s=!0,r=!0,q=0;q<6;++q){p=a.aK(8)
-if(p!==B.iF[q])r=!1
-if(p!==B.ha[q])s=!1
+if(p!==B.iG[q])r=!1
+if(p!==B.hc[q])s=!1
 if(!s&&!r)return-1}return r?0:2},
 rv(d6,d7){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,d0,d1,d2=this,d3=4294967295,d4=d6.aK(1),d5=((d6.aK(8)<<8|d6.aK(8))<<8|d6.aK(8))>>>0
 d2.c=new Uint8Array(16)
@@ -23231,7 +23231,7 @@ $S:16}
 A.mt.prototype={
 da(a){var s,r
 t.L.a(a)
-s=A.f_(A.Q1(a.length))
+s=A.f0(A.Q1(a.length))
 B.dz.ep(A.c2(a,B.m,null,null),s,!1,null,!1)
 r=s.bw()
 return r}}
@@ -23239,28 +23239,28 @@ A.to.prototype={
 o0(){var s,r,q,p=this
 for(s=p.r,r=0;r<12;++r){q=new Uint16Array(16)
 B.w.Y(q,0,16,1024)
-B.a.k(s,new A.hM(q))}s=A.f0(12)
+B.a.k(s,new A.hM(q))}s=A.f1(12)
 p.w!==$&&A.Q()
 p.w=s
-s=A.f0(12)
+s=A.f1(12)
 p.x!==$&&A.Q()
 p.x=s
 for(s=p.y,r=0;r<12;++r){q=new Uint16Array(16)
 B.w.Y(q,0,16,1024)
-B.a.k(s,new A.hM(q))}s=A.f0(12)
+B.a.k(s,new A.hM(q))}s=A.f1(12)
 p.z!==$&&A.Q()
 p.z=s
-s=A.f0(12)
+s=A.f1(12)
 p.Q!==$&&A.Q()
 p.Q=s
 s=p.a
-q=A.f0(514)
+q=A.f1(514)
 p.at!==$&&A.Q()
 p.at=new A.ox(s,q)
-q=A.f0(514)
+q=A.f1(514)
 p.ax!==$&&A.Q()
 p.ax=new A.ox(s,q)
-q=A.f0(396)
+q=A.f1(396)
 p.ay!==$&&A.Q()
 p.ay=new A.zh(s,q)
 p.bD()},
@@ -23284,7 +23284,7 @@ n.f=B.c.aV(1,s)-1
 n.db=B.b6
 n.cy=n.cx=n.CW=n.ch=0
 q=B.c.aV(1,s+r)*768
-if(n.as.a.length!==q)n.as=A.f0(q)
+if(n.as.a.length!==q)n.as=A.f1(q)
 for(s=n.r,r=s.length,p=0;p<s.length;s.length===r||(0,A.m)(s),++p){o=s[p].a
 B.w.Y(o,0,o.length,m)}s=n.w
 s===$&&A.t()
@@ -23676,7 +23676,7 @@ if(i<4){c.a=a0
 c.b=a1
 c.d=a
 return i}h=B.c.a1(i,1)-1
-if(i<14){g=256+B.iC[i-4]
+if(i<14){g=256+B.iD[i-4]
 f=h
 e=0}else{for(o=h-4,e=0;o>0;--o){if(a0<16777216){a0=a0<<8>>>0
 n=a+1
@@ -23821,7 +23821,7 @@ if(b!=null){a=b.b
 a0=b.d
 a.ct(a0,0,a0.length)
 b.d=new Uint8Array(0)}}finally{b=o
-if(b!=null)b.cm()}}else if(r&&a){l=A.f_(e!=null&&e<=a8.w?e:null)
+if(b!=null)b.cm()}}else if(r&&a){l=A.f0(e!=null&&e<=a8.w?e:null)
 k=null
 try{k=a8.hK(b0,l,s)}catch(a3){j=l.bw()
 if(r){b=q
@@ -24091,7 +24091,7 @@ s=this.jE(a,b,!1,!0,null)
 return s},
 pe(a,b,c,d){var s,r=null,q=A.a0N(new A.xE(a),this.a),p=q==null?r:q.b
 if(p!=null&&p>a.length*8192)p=a.length*8192
-s=A.f_(p!=null&&p>0?p:r)
+s=A.f0(p!=null&&p>0?p:r)
 this.jE(A.c2(a,B.m,r,r),s,!1,!1,d)
 return s.bw()},
 jE(a,b,c,d,e){return A.pP(b,e,new A.xC(this,a,!1,d))},
@@ -24446,7 +24446,7 @@ if(q>65536)s=!(j.ax instanceof A.ci)
 else s=!0
 if(s){o=j.ax.ac()
 s=j.w
-p.b=A.o5(new A.ke().lG(o,s,!0,!0))}else{a=A.f_(A.a1u(j.w,q))
+p.b=A.o5(new A.ke().lG(o,s,!0,!0))}else{a=A.f0(A.a1u(j.w,q))
 s=j.ax
 s.toString
 n=j.w
@@ -24470,7 +24470,7 @@ A.pP(m,s,new A.ym(j))
 return A.c2(A.o5(m.bw()),B.m,i,i)}else{s=j.ax
 return s.nA(s.ga9())}},
 hX(){var s=this.w
-return A.f_(s>0&&s<32768?s:null)},
+return A.f0(s>0&&s<32768?s:null)},
 u(a){return this.x},
 kJ(){var s=A.d([null],t.os)
 return s},
@@ -24837,7 +24837,7 @@ r.y=r.x=0
 if(r.gc3()==null)return
 s=r.c
 if(!(s instanceof A.dY)){r.d=s
-r.c=A.f_(32768)
+r.c=A.f0(32768)
 r.w=0}try{while(!r.gc3().gb_()){if(!r.r8())return
 r.jG(32768)}}finally{r.jG(0)
 r.c=s
@@ -24849,7 +24849,7 @@ r=s.b-a
 if(r<(a===0?1:1048576))return
 q=s.bw()
 o.b9(A.an(q,0,r))
-p=A.f_(2097152)
+p=A.f0(2097152)
 p.b9(A.an(q,r,null))
 this.c=p},
 r8(){var s,r,q=this,p=q.gc3()
@@ -24916,7 +24916,7 @@ if(r>19)return-1
 q=new Uint8Array(19)
 for(p=0;p<r;++p){o=g.bJ(3)
 if(o===-1)return-1
-n=B.ie[p]
+n=B.ih[p]
 if(!(n<19))return A.a(q,n)
 q[n]=o}m=g.k0(q,!0)
 if(m==null)return-1
@@ -24952,7 +24952,7 @@ if(o<0||o>29)return-1
 if(!(o>=0&&o<30))return A.a(B.bH,o)
 n=k.bJ(B.bH[o])
 if(n<0)return-1
-m=B.is[o]+n
+m=B.iu[o]+n
 if(m>=1){l=k.c
 l=m>l.gn(l)-k.w}else l=!0
 if(l){if(!k.pb(m,p))return-1
@@ -25001,9 +25001,9 @@ A.ke.prototype={
 lG(a,b,c,d){var s,r,q=null
 t.L.a(a)
 if(b==null){s=A.QC(q)
-r=A.f_(A.Q1(a.length))
+r=A.f0(A.Q1(a.length))
 s.ep(A.c2(a,B.a3,q,q),r,!0,d,!1)
-return r.bw()}r=A.f_(b<32768?b:q)
+return r.bw()}r=A.f0(b<32768?b:q)
 this.lJ(A.c2(a,B.m,q,q),r,b,!0,d,!1)
 return r.bw()},
 u9(a,b){return this.lG(a,null,b,null)},
@@ -25555,7 +25555,7 @@ r.$flags&2&&A.n(r)
 r[d]=2
 return 1
 case 2:r=n.d
-o=A.Qh(a,b,c,r,B.br[d],B.fF[d])
+o=A.Qh(a,b,c,r,B.br[d],B.fH[d])
 q=o.c
 n.i9(s,d,r,o.b,q)
 r=n.a
@@ -25874,7 +25874,7 @@ r=f+3
 if(!(r<32))return A.a(q,r)
 q[r]=s&255}}
 A.ee.prototype={}
-A.eL.prototype={}
+A.eM.prototype={}
 A.j2.prototype={}
 A.hq.prototype={}
 A.j3.prototype={}
@@ -26093,7 +26093,7 @@ b-=a}if(b===a)r.b9(r.cP(s))
 else r.b9(r.bH(s,b-a))},
 bw(){return this.bH(0,this.gn(this))}}
 A.vz.prototype={
-bD(){B.t.ab(this.a,0,B.i9)
+bD(){B.t.ab(this.a,0,B.ib)
 this.e=this.d=0},
 cN(a,b,c){var s,r,q,p,o,n,m=this
 if(c<=0)return
@@ -26539,7 +26539,7 @@ break
 case 11:h=m.c
 h.toString
 m.c=null
-a=B.a.de(B.i7,new A.rU(d))
+a=B.a.de(B.i9,new A.rU(d))
 a0=A.d([],t.qs)
 for(a7=J.dO(d3,1),a9=a7.$ti,a7=new A.R(a7,a7.gn(0),a9.h("R<X.E>")),b3=t.gN,a9=a9.h("X.E");a7.j();){c1=a7.d
 a0.push(b3.a(c1==null?a9.a(c1):c1))}h.cl(a,a0)
@@ -26548,7 +26548,7 @@ h===$&&A.t()
 q=A.lR(h)
 s=1
 break
-case 12:h=B.a.i(B.hp,c.$1(0))
+case 12:h=B.a.i(B.hr,c.$1(0))
 a=b.$1(1)
 a0=J.a1(d3)
 a7=A.bA(a0.i(d3,2))
@@ -27412,7 +27412,7 @@ return r.rY(b)}}
 A.tf.prototype={
 $0(){var s,r,q,p,o,n,m,l,k=this.b,j=A.dM(k),i=this.a.a
 i=A.bA(i==null?null:i.i(0,k))
-s=i==null?B.jf.i(0,k):i
+s=i==null?B.jg.i(0,k):i
 if(s==null)s=j
 i=A.fh(k)
 r=A.fh(j)
@@ -27567,7 +27567,7 @@ if(!(s!==0))break
 A:{r=A.Ol(j,s)
 s=k.a(A.an(j,o[l],r))
 if(!J.S(B.h.ak(new A.dk(!1).c2(s,0,p,!0),p),b))break A
-q=A.eH(j,A.eH(j,r)+1)
+q=A.eI(j,A.eI(j,r)+1)
 o=k.a(A.an(j,q,A.Om(j,q)))
 return B.h.ak(new A.dk(!1).c2(o,0,p,!0),p)}l=(l+1&m)>>>0}return p},
 gn(a){return this.c}}
@@ -27633,17 +27633,17 @@ kG(a,b){var s,r,q
 t.sA.a(a)
 s=!1
 if(b>0){if(!(b<a.length))return A.a(a,b)
-if(B.q5.p(0,a[b].a)){r=a.length
+if(B.q7.p(0,a[b].a)){r=a.length
 if(!(b<r))return A.a(a,b)
 if(!a[b].b){q=b-1
 if(!(q<r))return A.a(a,q)
-if(B.qf.p(0,a[q].a)){if(!(q<a.length))return A.a(a,q)
+if(B.qh.p(0,a[q].a)){if(!(q<a.length))return A.a(a,q)
 s=a[q].b}}}}return s},
 jp(a,b){var s
 t.sA.a(a)
 s=!1
 if(!this.kG(a,b)){if(!(b<a.length))return A.a(a,b)
-if(!B.q8.p(0,a[b].a)){if(b>0){s=b-1
+if(!B.qa.p(0,a[b].a)){if(b>0){s=b-1
 if(!(s<a.length))return A.a(a,s)
 s=B.cL.p(0,a[s].a)}}else s=!0}return s},
 oH(a){var s,r,q,p
@@ -27752,7 +27752,7 @@ i.c="conjunction/coordinating"
 i.f=A.dM(i.a)
 i.r="cc"
 i.x=j-1}if(i.f==="sum"&&i.d!=="AUX")i.c=i.d="AUX"
-if(i.d==="VERB"&&!B.pH.p(0,i.c)&&B.pz.p(0,i.f))i.c="verb/deponent"}return 0
+if(i.d==="VERB"&&!B.pJ.p(0,i.c)&&B.pB.p(0,i.f))i.c="verb/deponent"}return 0
 case 1:return b.c=p.at(-1),3}}}},
 $ibs:1}
 A.ub.prototype={}
@@ -28906,7 +28906,7 @@ d0=c5.a
 d1=c5.b
 d1.toString
 A.w(d1)
-c5=B.jE.i(0,c2.i(0,d0))
+c5=B.jF.i(0,c2.i(0,d0))
 c4.push(new A.i(d1,c5==null?"":c5))}if(J.S(c7.i(0,"extend"),!0))throw A.e(B.ef)
 c9=J.S(c7.i(0,"overwrite"),!0)
 b7=g.$1(c1)
@@ -28954,7 +28954,7 @@ c1=new A.cW(A.d([],b0))
 c1.cS(b7)
 o=27
 return e4.b=null,1
-case 27:d2=A.Qi(j.$1(b8+"/moves"),B.fI,b2)
+case 27:d2=A.Qi(j.$1(b8+"/moves"),B.fK,b2)
 d3=A.N1(b1,c1,d2.length,3)
 b7=g.$1(c1)
 if(b7==null)c2=null
@@ -29452,7 +29452,7 @@ s=J.aw(f,t.f)
 g=t.N
 g=A.da(A.PR(b.e),g,g)
 g.l(0,"upos",b.d)
-for(r=t.bk,q=0;q<16;++q,s=o){p=B.h6[q]
+for(r=t.bk,q=0;q<16;++q,s=o){p=B.h8[q]
 o=A.d([],r)
 for(n=J.r(s);n.j();){m=n.gm()
 l=m.i(0,p)
@@ -30053,7 +30053,7 @@ s=s[r]>=2
 break A}s=!1
 break A}return s},
 oA(a){var s,r,q,p,o,n,m,l,k,j,i={},h=A.OO(a)
-if(h==null||h.a.length>24)return B.hH
+if(h==null||h.a.length>24)return B.hJ
 i.a=i.b=null
 s=h.a
 i.b=s
@@ -30163,7 +30163,7 @@ A:{if(j!=null){n=j.length!==0
 i=j}else{i=null
 n=!1}if(n){n=i
 break A}n=m.i(0,k)
-if(n==null){n=new A.bF(A.Lg(k),B.hG)
+if(n==null){n=new A.bF(A.Lg(k),B.hI)
 m.l(0,k,n)}n=A.d([n],o)
 break A}q.push(n)}h=A.d([],o)
 for(p=t.S,o=t.Fu,g=0;g<3;++g){h=a7.rd(q)
@@ -30330,7 +30330,7 @@ n.$2$usual(p,0.3)
 q=o.length===0
 m=!q
 if(m){if(B.b.p("aeiou",p)){n.$2$usual(p+"m",0.3)
-n.$2$usual(p+"n",0.3)}l=B.jl.i(0,p)
+n.$2$usual(p+"n",0.3)}l=B.jm.i(0,p)
 if(l==null)l=B.f
 k=l.length
 j=0
@@ -30347,7 +30347,7 @@ if(1>=k.length)return A.a(k,1)
 k=(o+k[1]).length!==0}if(k){k=s.b
 if(1>=k.length)return A.a(k,1)
 i=p+k[1]
-k=B.jI.i(0,i)
+k=B.jJ.i(0,i)
 if(k==null)k=B.f
 h=k.length
 g=i+"~"
@@ -30362,7 +30362,7 @@ if(k){b=s.b
 if(!(m<b.length))return A.a(b,m)
 d=b[m]
 if(B.b.p("aeiou",d))for(b=d+" ",j=0;j<11;++j){e=B.bJ[j]
-r.$3$letters$way(e,2,new A.dh(b+e,"q~",0.03))}}else if(a0>0&&m===b)for(j=0;j<2;++j){e=B.iv[j]
+r.$3$letters$way(e,2,new A.dh(b+e,"q~",0.03))}}else if(a0>0&&m===b)for(j=0;j<2;++j){e=B.iw[j]
 r.$2$way(e,new A.dh(e,"q;",0.03))}}if(l&&p==="g"&&q)r.$2$way("q",new A.dh("q","g",0.03))}},
 $S:14}
 A.zx.prototype={
@@ -30515,7 +30515,7 @@ s=f[a]
 r=s.a
 q=s.b
 f=J.a1(r)
-if(f.gS(r)||J.cg(q))return B.hM
+if(f.gS(r)||J.cg(q))return B.hO
 p=this.c
 p===$&&A.t()
 p.fB(a,!0)
@@ -31051,7 +31051,7 @@ c=c[0]
 c.toString
 g.push(p.aE(A.QB(A.cG(c,"en"),"en"),new A.wb(b)))}B.a.k(n,new A.e7(h,g))}},
 gfU(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d=this
-if(d.gkE())return B.hL
+if(d.gkE())return B.hN
 s=new A.wj()
 r=A.d([],t.bD)
 for(q=A.D(d.as,0,t.h6),p=J.r(q.a),o=q.b,q=new A.p(p,o,A.l(q).h("p<1>")),n=d.z,m=d.d,l=d.e,k=t.t;q.j();){j=q.c
@@ -31234,7 +31234,7 @@ a5=b0==null
 if(a5)a6=b9
 else{a6=A.J(b0)
 a6=new A.ds(b0,a6.h("k<b>(1)").a(new A.wh()),a6.h("ds<1,b>"))}if(a6!=null)d.B(0,a6)
-a6=A.D(a5?B.hK:b0,0,m)
+a6=A.D(a5?B.hM:b0,0,m)
 a7=J.r(a6.a)
 b1=a6.b
 a6=new A.p(a7,b1,A.l(a6).h("p<1>"))
@@ -31569,10 +31569,10 @@ $0(){var s,r,q,p,o,n,m=this.a,l=A.aM(m,0,null),k=t.t,j=A.d([],k),i=A.d([],k),h=A
 for(k=A.D(A.cQ(l),0,t.S),s=J.r(k.a),r=k.b,k=new A.p(s,r,A.l(k).h("p<1>")),q=this.b;k.j();){p=k.c
 p=p>=0?new A.i(r+p,s.gm()):A.j(A.A())
 o=p.b
-if(q.p(0,o)){n=B.jD.i(0,o)
+if(q.p(0,o)){n=B.jE.i(0,o)
 if(n==null)n=o
-if(!B.a.p(j,n))B.a.k(j,n)}else if(p.a===0||B.pC.p(0,o))B.a.k(h,o===1649?1575:o)
-else B.a.k(i,o)}m=B.qg.p(0,J.eK(m))?"":A.bM(A.aM(h,0,null)).toLowerCase()
+if(!B.a.p(j,n))B.a.k(j,n)}else if(p.a===0||B.pE.p(0,o))B.a.k(h,o===1649?1575:o)
+else B.a.k(i,o)}m=B.qi.p(0,J.eL(m))?"":A.bM(A.aM(h,0,null)).toLowerCase()
 return new A.bz(l,m,A.E7(j),i)},
 $S:195}
 A.E9.prototype={
@@ -31866,7 +31866,7 @@ for(b3=c7.length,p=0;p<c7.length;c7.length===b3||(0,A.m)(c7),++p){c9=c7[p]
 if(d0.k(0,c2.$1(c9.a)))a6.push(c9)}if(c0.b<d7)for(b3=J.r(c0.d);b3.j();){b4=b3.gm()
 if(d0.k(0,c2.$1(b4)))a6.push(new A.by(b4,0,d2,B.f,!1))}B.a.k(h,new A.cJ(a2,a5,B.aZ,a6,d2))}else B.a.k(h,i)}if(a0<d3.length){s=B.b.E(d3,a0)
 B.a.k(h,new A.cJ(s,s,d2,B.O,d2))}return h},
-vD(a){return this.mx(a,B.O,B.hT,!1,0.9,!1)},
+vD(a){return this.mx(a,B.O,B.hV,!1,0.9,!1)},
 nL(a){var s,r,q,p,o,n,m,l
 t.yT.a(a)
 for(s=a.length,r=50,q=5,p=0;p<a.length;a.length===s||(0,A.m)(a),++p){for(o=this.vD(a[p]),n=o.length,m=0;m<n;++m){l=o[m].c
@@ -31917,7 +31917,7 @@ return new A.cJ(a7,a4,s&&a4===a7?B.a_:B.T,q,a6)},
 pp(a,b,c){var s,r,q,p,o,n,m,l,k,j,i,h,g,f=this,e=null
 t.ou.a(b)
 s=f.b
-r=B.jw.i(0,s)
+r=B.jx.i(0,s)
 if(r==null)return e
 q=f.as
 if(q==null)q=f.as=A.Vw(r,f.c,f.d)
@@ -31988,10 +31988,10 @@ s=a<s.length&&B.b.p(b,s[a])}else s=!1
 return s},
 $S:166}
 A.tW.prototype={
-$1(a){return B.pl.p(0,t.Fp.a(a).b)},
+$1(a){return B.pn.p(0,t.Fp.a(a).b)},
 $S:26}
 A.tX.prototype={
-$1(a){return B.qp.p(0,t.Fp.a(a).b)},
+$1(a){return B.qr.p(0,t.Fp.a(a).b)},
 $S:26}
 A.u9.prototype={
 $1(a){var s=this,r=s.c,q=s.a.a
@@ -32778,7 +32778,7 @@ if(!(n>=0&&n<j))return A.a(p,n)
 i.push(new A.lk([p[n].c,l.a,k.a,m.c]))}}return i},
 gmJ(){var s=this.dy
 if(s<0.65||this.cy.length!==0)s=B.c9
-else s=s<0.75?B.jU:B.c8
+else s=s<0.75?B.jV:B.c8
 return s},
 dl(){return new A.W(this.vV(),t.g)},
 vV(){var s=this
@@ -32809,8 +32809,8 @@ if(d>0)l.l(0,new A.i(A.k2(a0,e.a),A.k2(g,e.b)),d)}s.dx=l
 a.a=s.cx
 a.b=j
 c=new A.x1(a,s)
-a0=A.d([B.mg],t.dl)
-if(o)a0.push(B.nv)
+a0=A.d([B.mi],t.dl)
+if(o)a0.push(B.nx)
 a0=A.D(a0,0,t.rf)
 l=J.r(a0.a)
 i=a0.b
@@ -32880,7 +32880,7 @@ a0=A.o(r,n)
 for(l=a.a,a1=l[0];a1<l[1];++a1){if(!(a1>=0&&a1<q.length))return A.a(q,a1)
 a5.e8(q[a1],a0)}a2=new A.wV(a5,a0)
 a3=a2.$1(a)
-for(p=0;p<6;++p){k=m+B.hd[p]
+for(p=0;p<6;++p){k=m+B.hf[p]
 if(k<0||k>=s.length)continue
 if(!(k>=0&&k<s.length))return A.a(s,k)
 a4=a2.$1(s[k])
@@ -33000,7 +33000,7 @@ for(d=s.b,s=t.i,r=r.c,p=r.length,l=0;l<d;++l){if(!(l<p))return A.a(r,l)
 o=r[l]
 if(!(o<e.length))return A.a(e,o)
 o=e[o]
-if(o==null)o=B.q6
+if(o==null)o=B.q8
 o=o.gq(o)
 while(o.j()){n=o.gm()
 j=f.Q
@@ -33380,7 +33380,7 @@ o=1
 break A}f9=f7[f9]
 if(!(f9>=0&&f9<10)){A.a(B.aP,f9)
 o=1
-break A}f5=B.aP[f9]}else f5=f7?B.o9:B.o5
+break A}f5=B.aP[f9]}else f5=f7?B.ob:B.o7
 c0=a2-Math.min(f5.a,a2)
 f4=a3-Math.min(f5.b,a3)
 B.a.k(f3,new A.he([c0,a2,f4,a3]))
@@ -33620,7 +33620,7 @@ if(a1){if(!(a0<l))return A.a(o,a0)
 a1=r.i(0,o[a0])+" "}else{if(!(a0<l))return A.a(o,a0)
 a1=r.i(0,o[a0])}c.ca(a2,a1)}++a0}}for(b0=a9.c,s=A.l(b0),b0=new A.R(b0,b0.gn(b0),s.h("R<G.E>")),r=t.a,q=t.s,s=s.h("G.E");b0.j();){o=b0.d
 if(o==null)o=s.a(o)
-if(B.pD.p(0,o)||B.b.X(o,"~"))continue
+if(B.pF.p(0,o)||B.b.X(o,"~"))continue
 if(B.b.v(o,"link:"))continue
 l=a9.I(o)
 l.toString
@@ -34046,7 +34046,7 @@ if(!A.uw(a).aW(0,s.gck(s)))s=0.01
 else s=a.length>4?0.1:0.5}return s},
 je(a,b){var s,r,q,p,o,n,m,l,k,j=this,i=null
 t.bu.a(b)
-if(b==null||B.qb.p(0,a))return i
+if(b==null||B.qd.p(0,a))return i
 s=j.e
 r=s.i(0,a)
 if(r!=null){q=s.i(0,b.a[4])
@@ -34268,7 +34268,7 @@ if(q.p(0,s))c.$3(s,a1+1,a2)
 p=c.c
 if(p.length===c.e)return
 for(o=a1+1,n=Math.min(a1+3,a),m=c.f,l=r.as,r=r.z;o<=n;++o){k=r.i(0,B.b.t(b,a1,o))
-if(k==null)k=B.hI
+if(k==null)k=B.hK
 j=k.length
 i=o===a
 h=0
@@ -34304,7 +34304,7 @@ return a.b==="w"&&a.a==="v"},
 $S:75}
 A.uo.prototype={
 $1(a){t.mP.a(a)
-return B.pS.p(0,a.b+":"+a.a)},
+return B.pU.p(0,a.b+":"+a.a)},
 $S:75}
 A.uE.prototype={
 $0(){var s=this.a,r=this.b
@@ -34392,7 +34392,7 @@ if(typeof k!=="number")return k.aN()
 k=k*2e4<s}else k=!0
 if(k)continue
 if(p!=null)return j
-o=B.pt.p(0,m.toLowerCase())||B.po.p(0,l)
+o=B.pv.p(0,m.toLowerCase())||B.pq.p(0,l)
 p=n}return o?p:j},
 $S:159}
 A.Gn.prototype={
@@ -34474,7 +34474,7 @@ $0(){return A.d([],t.s)},
 $S:22}
 A.uY.prototype={
 $0(){var s,r,q,p,o,n,m,l,k=this.a,j=A.d(k.split(";"),t.s)
-if(j.length===1){s=B.jd.i(0,k)
+if(j.length===1){s=B.je.i(0,k)
 return A.Uj(s==null?A.j(A.a0('Unknown verse numbering "'+k+'"',null,null)):s)}k=A.uX(B.a.gC(j))
 s=t.N
 r=A.o(s,t.pW)
@@ -34871,7 +34871,7 @@ a0=a9.r
 if(a0!=null&&k.a==="camelCandidates")for(k=["fragments.o","fragments.s","o","s","c"],j=k.length,h=a0.e,a1=0;a1<j;++a1){a2="camelCandidates."+k[a1]
 g=h.$1(a2)
 r.l(0,a2,g==null?A.j(B.F):g)}else{j=k.a
-h=j!=="after"&&j!=="camelCandidates"&&!B.b1.p(0,j)&&!B.pO.p(0,j)&&!B.b.v(j,"link:")
+h=j!=="after"&&j!=="camelCandidates"&&!B.b1.p(0,j)&&!B.pQ.p(0,j)&&!B.b.v(j,"link:")
 A.XK(r,j,k.b,h)}}r.l(0,"annotations",B.q.W(B.h.cI(a9.w,null)))
 a3=A.o(b2,t.L)
 for(l=r.$ti.h("a_<1,2>"),k=new A.a_(r,l).gq(0),j=t.t,a4=0;k.j();){a5=k.d
@@ -35110,7 +35110,7 @@ s.toString}else s=this.a.a
 return s},
 $S:8}
 A.JW.prototype={
-$0(){var s,r=this.a,q=B.pW.p(0,r)
+$0(){var s,r=this.a,q=B.pY.p(0,r)
 r=!this.b&&B.cF.p(0,r)
 s=this.c
 return A.Wf(r?A.Qx(s):s,q)},
@@ -35321,7 +35321,7 @@ $S:181}
 A.c9.prototype={
 gme(){return this.a?A.aO(this.b+"/"+this.f.$0().a+".folio.gz"):null}}
 A.EP.prototype={
-$0(){return new A.aq("sblgnt","Novum Testamentum Graece",null,"SBL Greek New Testament, with MACULA Greek morphology and glosses","grc",A.aI("CC-BY-4.0"),"SBLGNT \xa9 2010 Society of Biblical Literature and Logos Bible Software, CC BY 4.0. MACULA Greek Linguistic Datasets \xa9 Biblica, Inc., available at https://github.com/Clear-Bible/macula-greek/, CC BY 4.0. Glosses \xa9 Cherith Analytics, by Andi Wu, CC BY 4.0","https://github.com/Clear-Bible/macula-greek",null,"bible",null,B.fZ)},
+$0(){return new A.aq("sblgnt","Novum Testamentum Graece",null,"SBL Greek New Testament, with MACULA Greek morphology and glosses","grc",A.aI("CC-BY-4.0"),"SBLGNT \xa9 2010 Society of Biblical Literature and Logos Bible Software, CC BY 4.0. MACULA Greek Linguistic Datasets \xa9 Biblica, Inc., available at https://github.com/Clear-Bible/macula-greek/, CC BY 4.0. Glosses \xa9 Cherith Analytics, by Andi Wu, CC BY 4.0","https://github.com/Clear-Bible/macula-greek",null,"bible",null,B.h0)},
 $S:4}
 A.EQ.prototype={
 $2(a,b){var s=0,r=A.P(t.U),q,p,o,n,m,l,k,j,i,h
@@ -35378,14 +35378,14 @@ case 1:return A.N(q,r)}})
 return A.O($async$$2,r)},
 $S:7}
 A.DT.prototype={
-$0(){return new A.aq("mishnah","Mishnah",null,"after the Kaufmann manuscript, with vowel points, edited by Dan Be'eri","he",A.aI("LicenseRef-Public-Domain"),"Mishnah after the Kaufmann manuscript, edited by Dan Be'eri, from Sefaria",u.h,null,"plain",null,B.hr)},
+$0(){return new A.aq("mishnah","Mishnah",null,"after the Kaufmann manuscript, with vowel points, edited by Dan Be'eri","he",A.aI("LicenseRef-Public-Domain"),"Mishnah after the Kaufmann manuscript, edited by Dan Be'eri, from Sefaria",u.h,null,"plain",null,B.ht)},
 $S:4}
 A.DU.prototype={
 $2(a,b){var s=0,r=A.P(t.U),q,p,o,n,m,l,k,j,i,h,g,f
 var $async$$2=A.L(function(c,d){if(c===1)return A.M(d,r)
 for(;;)switch(s){case 0:g=t.N
 f=A.o(g,g)
-for(p=B.j5.gag(),p=p.gq(p);p.j();){o=p.gm()
+for(p=B.j6.gag(),p=p.gq(p);p.j();){o=p.gm()
 n=o.a
 for(o=o.b.split(","),m=o.length,l=0;l<m;++l)f.l(0,o[l],n)}p=A.d([],t.B)
 for(o=f.$ti,m=new A.a_(f,o.h("a_<1,2>")).gq(0),k=t.s;m.j();){j=m.d
@@ -35410,7 +35410,7 @@ case 1:return A.N(q,r)}})
 return A.O($async$$2,r)},
 $S:7}
 A.EA.prototype={
-$0(){return new A.aq("rashi","Rashi on the Pentateuch",null,"with vowel points, M. Rosenbaum and A. M. Silbermann, London 1929-1934","he",A.aI("LicenseRef-Public-Domain"),"Pentateuch with Rashi's commentary by M. Rosenbaum and A. M. Silbermann, 1929-1934, digitized by Sefaria",u.h,null,"commentary",null,B.io)},
+$0(){return new A.aq("rashi","Rashi on the Pentateuch",null,"with vowel points, M. Rosenbaum and A. M. Silbermann, London 1929-1934","he",A.aI("LicenseRef-Public-Domain"),"Pentateuch with Rashi's commentary by M. Rosenbaum and A. M. Silbermann, 1929-1934, digitized by Sefaria",u.h,null,"commentary",null,B.iq)},
 $S:4}
 A.EB.prototype={
 $2(a,b){var s=0,r=A.P(t.U),q,p,o,n,m,l,k,j
@@ -35433,7 +35433,7 @@ case 1:return A.N(q,r)}})
 return A.O($async$$2,r)},
 $S:7}
 A.DL.prototype={
-$0(){return new A.aq("lxx-swete","Septuaginta",null,"H. B. Swete, The Old Testament in Greek, with Morpheus morphology","grc",A.aI("CC-BY-SA-4.0"),"Swete, transcribed by the Open Greek and Latin Project (First1KGreek), prepared by nathans/lxx-swete, CC BY-SA 4.0. Morphology: QuantForgeSoftware/lxx with Morpheus, CC BY-SA 4.0","https://github.com/nathans/lxx-swete",null,"bible","lxx;GEN,EXO,LEV,NUM,DEU,2SA,2KI,1CH,2CH,HOS,MIC,JOL,ZEC,MAL,EZK,ISA,DAN=eng;EZR,NEH=original",B.h9)},
+$0(){return new A.aq("lxx-swete","Septuaginta",null,"H. B. Swete, The Old Testament in Greek, with Morpheus morphology","grc",A.aI("CC-BY-SA-4.0"),"Swete, transcribed by the Open Greek and Latin Project (First1KGreek), prepared by nathans/lxx-swete, CC BY-SA 4.0. Morphology: QuantForgeSoftware/lxx with Morpheus, CC BY-SA 4.0","https://github.com/nathans/lxx-swete",null,"bible","lxx;GEN,EXO,LEV,NUM,DEU,2SA,2KI,1CH,2CH,HOS,MIC,JOL,ZEC,MAL,EZK,ISA,DAN=eng;EZR,NEH=original",B.hb)},
 $S:4}
 A.DM.prototype={
 $2(a,b){var s=0,r=A.P(t.U),q,p,o,n,m,l,k,j,i,h,g,f
@@ -35461,7 +35461,7 @@ case 1:return A.N(q,r)}})
 return A.O($async$$2,r)},
 $S:7}
 A.Cn.prototype={
-$0(){return new A.aq("bsb","Berean Standard Bible",null,"With the translation tables, which link every word to the Hebrew and Greek","en",A.aI("LicenseRef-Public-Domain"),"The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, unfoldingWord, Bible Aquifer, OpenBible.com, and the Berean Bible Translation Committee. Dedicated to the public domain","https://bereanbible.com",null,"bible","eng",B.fM)},
+$0(){return new A.aq("bsb","Berean Standard Bible",null,"With the translation tables, which link every word to the Hebrew and Greek","en",A.aI("LicenseRef-Public-Domain"),"The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, unfoldingWord, Bible Aquifer, OpenBible.com, and the Berean Bible Translation Committee. Dedicated to the public domain","https://bereanbible.com",null,"bible","eng",B.fO)},
 $S:4}
 A.Co.prototype={
 $2(a,b){var s=0,r=A.P(t.U),q,p
@@ -35492,7 +35492,7 @@ case 1:return A.N(q,r)}})
 return A.O($async$$2,r)},
 $S:7}
 A.F6.prototype={
-$0(){return new A.aq("tatoeba-en-de","Tatoeba English and German",null,"Tatoeba: linked English and German sentences","en",A.aI("CC-BY-2.0-FR"),"Tatoeba contributors, CC BY 2.0 FR, https://tatoeba.org","https://tatoeba.org",null,"plain",null,B.fP)},
+$0(){return new A.aq("tatoeba-en-de","Tatoeba English and German",null,"Tatoeba: linked English and German sentences","en",A.aI("CC-BY-2.0-FR"),"Tatoeba contributors, CC BY 2.0 FR, https://tatoeba.org","https://tatoeba.org",null,"plain",null,B.fR)},
 $S:4}
 A.F7.prototype={
 $2(a,b){var s=0,r=A.P(t.U),q,p,o,n,m,l,k,j,i,h,g,f
@@ -35530,7 +35530,7 @@ case 1:return A.N(q,r)}})
 return A.O($async$$2,r)},
 $S:7}
 A.DQ.prototype={
-$0(){return new A.aq("masnavi-1","Masnavi-ye Ma\u02bfnavi, book 1","Jal\u0101l al-D\u012bn R\u016bm\u012b","Ganjoor","fa",A.aI("CC-BY-NC-SA-4.0"),"Ganjoor, https://ganjoor.net, CC BY-NC-SA 4.0","https://github.com/ganjoor/ganjoor-data",null,"plain",null,B.hD)},
+$0(){return new A.aq("masnavi-1","Masnavi-ye Ma\u02bfnavi, book 1","Jal\u0101l al-D\u012bn R\u016bm\u012b","Ganjoor","fa",A.aI("CC-BY-NC-SA-4.0"),"Ganjoor, https://ganjoor.net, CC BY-NC-SA 4.0","https://github.com/ganjoor/ganjoor-data",null,"plain",null,B.hF)},
 $S:4}
 A.DR.prototype={
 $2(a,b){var s=0,r=A.P(t.U),q,p,o,n,m,l,k,j,i,h,g,f
@@ -35572,7 +35572,7 @@ case 1:return A.N(q,r)}})
 return A.O($async$$2,r)},
 $S:7}
 A.CH.prototype={
-$0(){return new A.aq("edh","Epigraphic Database Heidelberg",null,"81,883 Latin and Greek inscriptions of the Roman empire, by province","la",A.aI("CC-BY-4.0"),"Epigraphic Database Heidelberg; prepared by the Social Dynamics project, Aarhus University (P. He\u0159m\xe1nkov\xe1), CC BY 4.0","https://doi.org/10.5281/zenodo.7303886",null,"plain",null,B.h2)},
+$0(){return new A.aq("edh","Epigraphic Database Heidelberg",null,"81,883 Latin and Greek inscriptions of the Roman empire, by province","la",A.aI("CC-BY-4.0"),"Epigraphic Database Heidelberg; prepared by the Social Dynamics project, Aarhus University (P. He\u0159m\xe1nkov\xe1), CC BY 4.0","https://doi.org/10.5281/zenodo.7303886",null,"plain",null,B.h4)},
 $S:4}
 A.CI.prototype={
 $2(a,b){return this.n_(a,b)},
@@ -35631,7 +35631,7 @@ case 1:return A.N(q,r)}})
 return A.O($async$$2,r)},
 $S:7}
 A.Ey.prototype={
-$0(){return new A.aq("bubenheim","Der edle Qur\u2019an","Frank Bubenheim, Nadeem Elyas",null,"de",A.aI("LicenseRef-QuranEnc"),"QuranEnc.com, translation of Frank Bubenheim and Dr. Nadeem Elyas","https://quranenc.com/en/browse/german_bubenheim",null,"plain",null,B.fC)},
+$0(){return new A.aq("bubenheim","Der edle Qur\u2019an","Frank Bubenheim, Nadeem Elyas",null,"de",A.aI("LicenseRef-QuranEnc"),"QuranEnc.com, translation of Frank Bubenheim and Dr. Nadeem Elyas","https://quranenc.com/en/browse/german_bubenheim",null,"plain",null,B.fD)},
 $S:4}
 A.Ez.prototype={
 $2(a,b){var s=0,r=A.P(t.U),q,p
@@ -35662,7 +35662,7 @@ case 1:return A.N(q,r)}})
 return A.O($async$$2,r)},
 $S:7}
 A.Fp.prototype={
-$0(){return new A.aq("whitaker-la","Latin dictionary",null,"Whitaker's WORDS, dictionary of Latin","la",A.aI("LicenseRef-WORDS"),"Whitaker's WORDS by William A. Whitaker, under its permissive notice","https://github.com/mk270/whitakers-words",null,"lexicon",null,B.i0)},
+$0(){return new A.aq("whitaker-la","Latin dictionary",null,"Whitaker's WORDS, dictionary of Latin","la",A.aI("LicenseRef-WORDS"),"Whitaker's WORDS by William A. Whitaker, under its permissive notice","https://github.com/mk270/whitakers-words",null,"lexicon",null,B.i2)},
 $S:4}
 A.Fq.prototype={
 $2(a,b){var s=0,r=A.P(t.U),q,p
@@ -35677,7 +35677,7 @@ case 1:return A.N(q,r)}})
 return A.O($async$$2,r)},
 $S:7}
 A.Ds.prototype={
-$0(){return new A.aq("bdb","Hebrew and English Lexicon (Brown, Driver, Briggs)",null,"Open Scriptures Hebrew Lexicon","hbo",A.aI("CC-BY-4.0"),"Open Scriptures Hebrew Bible Project, CC BY 4.0. Text in the public domain","https://github.com/openscriptures/HebrewLexicon",null,"lexicon",null,B.hu)},
+$0(){return new A.aq("bdb","Hebrew and English Lexicon (Brown, Driver, Briggs)",null,"Open Scriptures Hebrew Lexicon","hbo",A.aI("CC-BY-4.0"),"Open Scriptures Hebrew Bible Project, CC BY 4.0. Text in the public domain","https://github.com/openscriptures/HebrewLexicon",null,"lexicon",null,B.hw)},
 $S:4}
 A.Dt.prototype={
 $2(a,b){var s=0,r=A.P(t.U),q,p,o,n,m
@@ -35756,7 +35756,7 @@ A.Dv.prototype={
 $2(a,b){var s=0,r=A.P(t.U),q,p,o,n,m
 var $async$$2=A.L(function(c,d){if(c===1)return A.M(d,r)
 for(;;)switch(s){case 0:n=A.d([],t.B)
-for(p=t.s,o=0;o<4;++o)n.push(A.aT(null,"raw.githubusercontent.com",null,A.d(("M-Bakni/arabic-morphology/1ec1d8e2bb36e7c1c850d733d784587b61859071/data/json/\u062c\u062f\u0648\u0644 \u0627\u0644\u0623\u0641\u0639\u0627\u0644 "+B.hc[o]+".json").split("/"),p),null,null,"https",null))
+for(p=t.s,o=0;o<4;++o)n.push(A.aT(null,"raw.githubusercontent.com",null,A.d(("M-Bakni/arabic-morphology/1ec1d8e2bb36e7c1c850d733d784587b61859071/data/json/\u062c\u062f\u0648\u0644 \u0627\u0644\u0623\u0641\u0639\u0627\u0644 "+B.he[o]+".json").split("/"),p),null,null,"https",null))
 m=A
 s=3
 return A.z(b.bb(n),$async$$2)
@@ -35767,7 +35767,7 @@ case 1:return A.N(q,r)}})
 return A.O($async$$2,r)},
 $S:7}
 A.Dw.prototype={
-$0(){return new A.aq("odenet","OdeNet, Offenes Deutsches Wordnet",null,"Synonyms, wider and narrower terms, and English words with the same meaning","de",A.aI("CC-BY-SA-4.0"),"Melanie Siegel and Francis Bond, OdeNet 1.4, Hochschule Darmstadt, CC BY-SA 4.0. English words from the Open English WordNet 2025, CC BY 4.0","https://github.com/hdaSprachtechnologie/odenet",null,"lexicon",null,B.hh)},
+$0(){return new A.aq("odenet","OdeNet, Offenes Deutsches Wordnet",null,"Synonyms, wider and narrower terms, and English words with the same meaning","de",A.aI("CC-BY-SA-4.0"),"Melanie Siegel and Francis Bond, OdeNet 1.4, Hochschule Darmstadt, CC BY-SA 4.0. English words from the Open English WordNet 2025, CC BY 4.0","https://github.com/hdaSprachtechnologie/odenet",null,"lexicon",null,B.hj)},
 $S:4}
 A.Dx.prototype={
 $0(){return new A.aq("oewn","Open English WordNet",null,"Meanings, synonyms, wider and narrower terms, and German words with the same meaning","en",A.aI("CC-BY-SA-4.0"),"Open English WordNet 2025, English WordNet Community, CC BY 4.0, derived from Princeton WordNet. German words from OdeNet 1.4, CC BY-SA 4.0","https://en-word.net",null,"lexicon",null,B.f)},
@@ -35858,7 +35858,7 @@ return A.O($async$$2,r)},
 $S:7}
 A.Ef.prototype={
 $0(){var s=this
-return new A.aq(s.a,s.b,null,s.c,s.d,A.aI("CC-BY-SA-4.0"),s.e+". Text provided by Perseus Digital Library, http://www.perseus.tufts.edu, with funding from The National Endowment for the Humanities, CC BY-SA 4.0. Converted for CrispFolio: one line for each meaning, other spellings lead to their article","https://github.com/PerseusDL/lexica",null,"lexicon",null,B.h1)},
+return new A.aq(s.a,s.b,null,s.c,s.d,A.aI("CC-BY-SA-4.0"),s.e+". Text provided by Perseus Digital Library, http://www.perseus.tufts.edu, with funding from The National Endowment for the Humanities, CC BY-SA 4.0. Converted for CrispFolio: one line for each meaning, other spellings lead to their article","https://github.com/PerseusDL/lexica",null,"lexicon",null,B.h3)},
 $S:4}
 A.Fs.prototype={
 $0(){var s,r,q=this,p=q.b,o="Wiktionary: "+q.c
@@ -35869,7 +35869,7 @@ p=p?"de":"en"
 return new A.aq(q.a,o,null,"Meanings, etymology and related words, as of December 2026",q.d,s,"Contributors of the "+r+" Wiktionary, CC BY-SA 4.0. Read out by Wiktextract (Tatu Ylonen, LREC 2022), kaikki.org","https://"+p+".wiktionary.org",null,"lexicon",null,B.f)},
 $S:4}
 A.D4.prototype={
-$0(){return new A.aq(this.a,"Animals, plants and things of the Bible, by their "+this.b+" words",null,"UBS handbooks on fauna, flora and realia: 760 articles with advice for translators",this.c,A.aI("CC-BY-SA-4.0"),"Animals in the Bible; Plants and Trees in the Bible; Human-made Things in the Bible \xa9 United Bible Societies, 2025. Adapted from books by Edward R. Hope \xa9 2005, Robert Koops \xa9 2012 and Ray Pritz \xa9 2009 United Bible Societies. CC BY-SA 4.0",u.Z,null,"lexicon",null,B.fQ)},
+$0(){return new A.aq(this.a,"Animals, plants and things of the Bible, by their "+this.b+" words",null,"UBS handbooks on fauna, flora and realia: 760 articles with advice for translators",this.c,A.aI("CC-BY-SA-4.0"),"Animals in the Bible; Plants and Trees in the Bible; Human-made Things in the Bible \xa9 United Bible Societies, 2025. Adapted from books by Edward R. Hope \xa9 2005, Robert Koops \xa9 2012 and Ray Pritz \xa9 2009 United Bible Societies. CC BY-SA 4.0",u.Z,null,"lexicon",null,B.fS)},
 $S:4}
 A.D5.prototype={
 $2(a,b){var s=0,r=A.P(t.U),q,p,o,n,m,l,k
@@ -35888,7 +35888,7 @@ $S:7}
 A.Db.prototype={
 $0(){var s=this.a,r=s==="en",q=r?"hottp":"hottp-"+s
 r=r?"Hebrew Old Testament Text Project":"Hebrew Old Testament Text Project, in French"
-return new A.aq(q,r,null,"Preliminary and Interim Report: 4,515 places where the Hebrew text is in doubt",s,A.aI("CC-BY-SA-4.0"),"Preliminary and Interim Report on the Hebrew Old Testament Text Project \xa9 United Bible Societies 1973-1980, 2003-2023. CC BY-SA 4.0",u.Z,null,"commentary",null,B.hq)},
+return new A.aq(q,r,null,"Preliminary and Interim Report: 4,515 places where the Hebrew text is in doubt",s,A.aI("CC-BY-SA-4.0"),"Preliminary and Interim Report on the Hebrew Old Testament Text Project \xa9 United Bible Societies 1973-1980, 2003-2023. CC BY-SA 4.0",u.Z,null,"commentary",null,B.hs)},
 $S:4}
 A.Dc.prototype={
 $2(a,b){var s=0,r=A.P(t.U),q,p
@@ -35941,7 +35941,7 @@ A.C1.prototype={
 $2(a,b){var s=0,r=A.P(t.U),q,p=this,o,n,m,l,k,j,i,h
 var $async$$2=A.L(function(c,d){if(c===1)return A.M(d,r)
 for(;;)switch(s){case 0:l=A.v(p.a," ","")
-k=B.j2.i(0,p.b)
+k=B.j3.i(0,p.b)
 j=A.aA(A.ay(a),null)
 i=A.d([],t.B)
 for(o=p.c,n=o.length,k="BibleAquifer/"+l+"/main/"+A.B(k)+"/json/",l=t.s,m=0;m<o.length;o.length===n||(0,A.m)(o),++m)i.push(A.aT(null,"raw.githubusercontent.com",null,A.d((k+o[m]+".content.json").split("/"),l),null,null,"https",null))
@@ -35958,14 +35958,14 @@ case 1:return A.N(q,r)}})
 return A.O($async$$2,r)},
 $S:7}
 A.hV.prototype={
-a3(a){var s,r=A.eS(this.b,a,t.N)
+a3(a){var s,r=A.eT(this.b,a,t.N)
 A:{if(r==null||""===r){s=null
 break A}s=r
 break A}return s},
 gw1(){var s=this.b
 if(4>=s.length)return A.a(s,4)
 return s[4]}}
-A.eN.prototype={
+A.eO.prototype={
 uQ(a){var s=this,r=a.a3(6)
 if(B.b.v(r==null?"":r,"pack:")){r=a.b
 if(2>=r.length)return A.a(r,2)
@@ -36320,7 +36320,7 @@ return A.z(c.bb(n),$async$$3)
 case 3:n=e
 g=A.d([],g)
 for(l=h.length,k=t.N,m=0;m<h.length;h.length===l||(0,A.m)(h),++m){j=h[m]
-i=A.eS(j,1,k)
+i=A.eT(j,1,k)
 if(i==null){if(0>=j.length){q=A.a(j,0)
 s=1
 break A}i=j[0]}g.push(i)}q=A.a_L(a,n,g)
@@ -36787,13 +36787,13 @@ l=A.d(o.slice(0),A.J(o))
 p.ez(0,0,o.length)
 J.Te(q.a$.gaQ(),J.Td(q.a$.gaQ(),q),l)
 k=q.gb6()
-if(k==null)A.j(A.f5("Node has no parent",q,null))
+if(k==null)A.j(A.f6("Node has no parent",q,null))
 p=k.gaQ()
 J.fl(p,q)}}},
 $S:35}
 A.HC.prototype={
 $1(a){var s=A.D7(A.w(a),!1)
-return B.q3.p(0,s==null?null:s.a)},
+return B.q5.p(0,s==null?null:s.a)},
 $S:1}
 A.HD.prototype={
 $1(a){return t.aJ.a(a).b===this.a.a.b},
@@ -36970,7 +36970,7 @@ r=a.a
 q=A.h("\\s+",!0,!1,!1,!1)
 r=A.v(r,q," ")
 s.a+=r}else if(a instanceof A.aD){s=a.b.c
-if(B.qj.p(0,s))return
+if(B.ql.p(0,s))return
 if(s==="sense"){s=this.a
 r=a.aq("n")
 r="\n"+(r==null?"":r)+" "
@@ -36984,13 +36984,13 @@ s=A.pU(A.az(a,null,null))
 return s==null?a:s},
 $S:10}
 A.GW.prototype={
-$1(a){var s=B.j4.i(0,a.i(0,1)),r=s==null
+$1(a){var s=B.j5.i(0,a.i(0,1)),r=s==null
 if(r)this.a.a4("unknown entity "+A.B(a.i(0,0)))
 if(r){r=a.i(0,0)
 r.toString}else r=s
 return r},
 $S:8}
-A.eW.prototype={
+A.eX.prototype={
 $1(a){return this.mW(t.eP.a(a))},
 mW(a){var s=0,r=A.P(t.N),q,p=this,o
 var $async$$1=A.L(function(b,c){if(b===1)return A.M(c,r)
@@ -37053,7 +37053,7 @@ e=A
 d=new A.o3()
 s=3
 return A.z(p.a.$1(a),$async$eK)
-case 3:h=g.I(new f.C(new e.f3(d.da(a0).a,j),j.h("q(G.E)").a(new A.tm(b)),i),i.h("k.E"))
+case 3:h=g.I(new f.C(new e.f4(d.da(a0).a,j),j.h("q(G.E)").a(new A.tm(b)),i),i.h("k.E"))
 B.a.a0(h,new A.tn())
 j=A.d([],t.s)
 for(i=h.length,o=t.L,n=0;n<h.length;h.length===i||(0,A.m)(h),++n){m=h[n]
@@ -37785,7 +37785,7 @@ B.a.k(r.w,new A.ag("head",o,o,A.a5(["text",p],m,m)))
 e.b=""}for(e=t.S,p=A.D(n,0,e),m=J.r(p.a),l=p.b,p=new A.p(m,l,A.l(p).h("p<1>")),r=r.w,k=t.N;p.j();){j=p.c
 j=j>=0?new A.i(l+j,m.gm()):A.j(A.A())
 i=j.b
-h=A.eS(n,j.a+1,e)
+h=A.eT(n,j.a+1,e)
 if(h==null){j=q.i(0,"text")
 j.toString
 h=J.F(j)}g=i+7
@@ -37868,7 +37868,7 @@ if(s.d)s.a.ew(s.b,s.c)
 if(s.d)s.c=""
 s.d=!1
 s.a.fP(a,b)},
-eQ(a,b){var s,r,q=this,p=B.qo.p(0,b)
+eQ(a,b){var s,r,q=this,p=B.qq.p(0,b)
 if(q.d)if(!p){s=q.a.f.i(0,"text")
 s.toString
 s=J.F(s)===0}else s=!0
@@ -37923,8 +37923,8 @@ A.Ip.prototype={
 $1(a){var s,r,q,p,o,n,m=this
 if(a instanceof A.cz||a instanceof A.dd){s=a.a
 m.a.a+=s}else if(a instanceof A.aD){r=a.b.c
-if(B.ps.p(0,r))return
-if(B.ql.p(0,r)){if(a.aq("break")==="no")m.a.a+="\x00"
+if(B.pu.p(0,r))return
+if(B.qn.p(0,r)){if(a.aq("break")==="no")m.a.a+="\x00"
 return}if(r==="app"){s=t.C
 q=new A.aY(a.b$.a,s)
 p=s.h("q(k.E)")
@@ -37949,7 +37949,7 @@ A.Ir.prototype={
 $1(a){return t.X.a(a).b.c==="rdg"},
 $S:9}
 A.Is.prototype={
-$1(a){return B.q2.p(0,t.X.a(a).b.c)},
+$1(a){return B.q4.p(0,t.X.a(a).b.c)},
 $S:9}
 A.Iu.prototype={
 $1(a){var s,r,q,p,o,n,m,l=this,k=a.b.c
@@ -38106,7 +38106,7 @@ B.a.k(q.a,new A.iq(a,s.a.length))
 s.a+=a.a}else{s=a instanceof A.aD
 if(s&&B.au.p(0,a.b.c)){s=q.b
 B.a.k(q.a,new A.iq(a,s.a.length))
-s.a+="\n"}else if(s){s=!B.q4.p(0,a.b.c)
+s.a+="\n"}else if(s){s=!B.q6.p(0,a.b.c)
 if(s)q.b.a+="\x00"
 r=a.b$
 r.$ti.h("~(1)").a(q)
@@ -38123,7 +38123,7 @@ $1(a){return this.a.a4("unknown entity &"+a+";")},
 $S:18}
 A.Hv.prototype={
 $1(a){t.X.a(a)
-return a.b.c==="div"&&a.aq("type")==="edition"&&B.pM.p(0,a.aq("subtype"))},
+return a.b.c==="div"&&a.aq("type")==="edition"&&B.pO.p(0,a.aq("subtype"))},
 $S:9}
 A.oQ.prototype={
 f3(a){var s
@@ -38142,10 +38142,10 @@ if(a8!=null)r=B.b.v(a8,"#")
 else r=!1
 if(r)break A
 s=a8
-break A}if(B.qm.p(0,a7))return
+break A}if(B.qo.p(0,a7))return
 r=a2.x
 if(r&&a7==="head")return
-if(B.pw.p(0,a7))return a2.ps(a9,a7,s)
+if(B.py.p(0,a7))return a2.ps(a9,a7,s)
 if(a7!=="speaker")if(a7==="label"){q=A.KT(a9)
 q=(q==null?a3:q.b.c)==="said"
 p=q}else p=!1
@@ -38237,7 +38237,7 @@ a2.bq(a6,r.length,i)}a2.jk(a9)
 break B}if("ex"===a7){s=a2.as.a
 r=a9.b$
 B.a.L(r.a,r.$ti.h("~(1)").a(a2.gbr()))
-a2.bq("supplied",s.length,B.iL)
+a2.bq("supplied",s.length,B.iM)
 break B}if("w"===a7){c={}
 s=a2.as
 r=s.a
@@ -38301,7 +38301,7 @@ q=b==="div"&&a.aq("type")==="edition"
 if(!r)p=B.b.v(b,"div")&&s&&!i.b&&!q
 else p=!0
 o=i.b
-if(o&&s&&B.pA.p(0,a.aq("subtype"))){s=i.z
+if(o&&s&&B.pC.p(0,a.aq("subtype"))){s=i.z
 n=B.a.F(s,".")
 o=i.a
 m=o.i(0,n)
@@ -38449,7 +38449,7 @@ e=i[a].a-a2
 a3=B.c.d7(d-a2,0,e)
 a4=B.c.d7(f[1]-a2,a3,e)
 if(a3>0||a4<e){e=f[0]
-d=A.eV(b0,b0,h,h)
+d=A.eW(b0,b0,h,h)
 d.B(0,e)
 d.l(0,"from",""+a3)
 d.l(0,"to",""+a4)
@@ -38465,12 +38465,12 @@ e=i[a7]
 c=f[3]
 a1=j+a7
 f=f[0]
-a8=A.eV(b0,b0,h,h)
+a8=A.eW(b0,b0,h,h)
 a8.B(0,f)
 a8.l(0,"at",""+(d-e.c))
 B.a.k(q,new A.ag(c,a1,a1,a8))}else{a6=j+new A.C(i,k.a(new A.Bt(g)),o).gn(0)
 if(f[3]==="gap"&&i.length!==0&&a6===j&&f[2]<=B.a.gC(i).c){e=f[0]
-d=A.eV(b0,b0,h,h)
+d=A.eW(b0,b0,h,h)
 d.B(0,e)
 d.l(0,"at","0")
 a5=d}else a5=f[0]
@@ -38507,7 +38507,7 @@ A.Bn.prototype={
 $1(a){return t.X.a(a).b.c==="lem"},
 $S:9}
 A.Bo.prototype={
-$1(a){return B.a.p(B.ir,t.X.a(a).b.c)},
+$1(a){return B.a.p(B.it,t.X.a(a).b.c)},
 $S:9}
 A.By.prototype={
 $1(a){var s,r
@@ -38756,13 +38756,13 @@ a4=B.b.A(A.v(c.charCodeAt(0)==0?c:c,b," "))
 b1.a=""
 if(d!=="x"&&a4.length!==0)B.a.k(h,new A.i(m.a.length,a4))
 if(b0.a==="verse")a7.dE(a3,e)
-d=""}else if(!B.pX.p(0,a0)){c=B.a.gC(a3.split("|"))
+d=""}else if(!B.pZ.p(0,a0)){c=B.a.gC(a3.split("|"))
 b1.a+=c}continue}A:{if(("f"===a0||"fe"===a0||"x"===a0||"ef"===a0)&&!a1){if(b0.a==="heading")s.$0()
 d=a0
 break A}if("id"===a0){a7.eh()
 g=B.a.gC(B.b.ao(B.b.A(a3),A.h("\\s",!0,!1,!1,!1))).toUpperCase()
 b0.a=a8
-break A}c=g.length===0||B.py.p(0,g)
+break A}c=g.length===0||B.pA.p(0,g)
 if(c)break A
 if("c"===a0){s.$0()
 a7.eh()
@@ -39060,7 +39060,7 @@ B.a.k(r,new A.ag(l.c,j,j,l.b))}B.a.aA(o)}e.a=""},
 $S:0}
 A.EE.prototype={
 $1(a){var s,r
-if(B.b.p(a,"&")){s=B.r2.a8(a)
+if(B.b.p(a,"&")){s=B.r4.a8(a)
 s=A.v(s,"\xad","")}else s=a
 r=A.h("\\s+",!0,!1,!1,!1)
 return B.b.dQ(A.v(s,r," "))},
@@ -39076,7 +39076,7 @@ m=m.i(0,"text")
 m.toString
 m=J.F(m)
 r=A.d([b,c],t.s)
-if(!B.qi.p(0,d))r.push(d)
+if(!B.qk.p(0,d))r.push(d)
 q=t.N
 B.a.k(n.w,new A.ag("head",s,m,A.a5(["text",a,"morph",new A.C(r,t.Q.a(new A.IM()),t.E).F(0," "),"gloss",e],q,q)))
 n.fP(a,A.a5(["lemma",a,"pos",b,"gloss",e],q,q))
@@ -39223,7 +39223,7 @@ B.a.k(c1,-1)}++c2
 d0=c2-b7
 if(d0>=200){c3=$.K9()
 c3=c3.b.test(c5)||s.geU().p(0,c2)}else c3=!1
-if(c3||d0>=500)break}c3=J.r(a2.$3(b8,b9,c0)),c6=(b7-q)/e,d1=B.hW
+if(c3||d0>=500)break}c3=J.r(a2.$3(b8,b9,c0)),c6=(b7-q)/e,d1=B.hY
 case 12:if(!c3.j()){n=13
 break}d2=c3.gm()
 if(d2!=null)d1=d2
@@ -39263,7 +39263,7 @@ c9=h.i(0,"pos")
 c9.toString
 d7=d4.c
 if(d7==null)d7=""
-d8=B.ji.i(0,d7)
+d8=B.jj.i(0,d7)
 J.cR(c9,d5,d8==null?d7.toLowerCase():d8)
 c9=h.i(0,"morph")
 c9.toString
@@ -40513,7 +40513,7 @@ l=l>=0?new A.i(n+l,o.gm()):A.j(A.A())
 i=l.a
 for(l=J.r(l.b.b);l.j();){l.gm()
 r.push(i)}}h=new A.rg(q,r)
-r=b?B.ii:B.f
+r=b?B.ik:B.f
 f.a.tx(h,r)
 r=A.d([],t.as)
 for(q=s.length,p=t.S,m=0;m<s.length;s.length===q||(0,A.m)(s),++m)r.push(A.ae(p))
@@ -40623,7 +40623,7 @@ var $async$$0=A.L(function(a,b){if(a===1)return A.M(b,r)
 for(;;)switch(s){case 0:o=p.c
 n=p.d
 s=3
-return A.z(A.lO(p.b,A.vm("GET",A.aO(p.a)),o,n,B.pZ),$async$$0)
+return A.z(A.lO(p.b,A.vm("GET",A.aO(p.a)),o,n,B.q0),$async$$0)
 case 3:m=b.w.eD(o)
 o=n.i8(m,t.L)
 q=o
@@ -41780,7 +41780,7 @@ case 9:p=12
 return c8.b=null,1
 case 12:p=10
 break
-case 11:b7=A.eV(null,null,k,c7)
+case 11:b7=A.eW(null,null,k,c7)
 A.MV(b7,l,b3)
 b6.B(0,b7)
 case 10:p=7
@@ -41947,7 +41947,7 @@ $2(a,b){var s,r,q,p,o,n,m
 t.ji.a(a)
 s=t.N
 s=A.o(s,s)
-for(r=A.D(B.h3,0,t.ke),q=J.r(r.a),p=r.b,r=new A.p(q,p,A.l(r).h("p<1>"));r.j();){o=r.c
+for(r=A.D(B.h5,0,t.ke),q=J.r(r.a),p=r.b,r=new A.p(q,p,A.l(r).h("p<1>"));r.j();){o=r.c
 o=o>=0?new A.i(p+o,q.gm()):A.j(A.A())
 n=o.a
 m=o.b
@@ -41974,7 +41974,7 @@ for(p=a7.length,o=a6.w,n=o.length,m=a6.r,l=t.N,k=a6.f,j=k.length,i=0,h=!1,g=0;g<
 if(!(f<a9.length))return A.a(a9,f)
 e=a9[f].a
 d=A.ae(l)
-for(c=A.D(B.hZ,0,l),b=J.r(c.a),a=c.b,c=new A.p(b,a,A.l(c).h("p<1>")),a0=f*6;c.j();){a1=c.c
+for(c=A.D(B.i0,0,l),b=J.r(c.a),a=c.b,c=new A.p(b,a,A.l(c).h("p<1>")),a0=f*6;c.j();){a1=c.c
 a1=a1>=0?new A.i(a+a1,b.gm()):A.j(A.A())
 a2=a0+a1.a
 if(!(a2>=0&&a2<j))return A.a(k,a2)
@@ -41987,7 +41987,7 @@ b=b.c
 a3=0
 while(c.j()){a0=c.b
 if(a0==null)a0=b.a(a0)
-a1=B.iJ.i(0,a0)
+a1=B.iK.i(0,a0)
 a1.toString
 B.a.k(q,new A.ir(B.a.c5(a1,a,new A.rv(a1)),a0))
 a3+=a0.length}if(f===s){i=q.length
@@ -42025,7 +42025,7 @@ if(p!=null){if(!(s<p.length))return A.a(p,s)
 n=p[s]===26}else n=!0
 if(!n){if(!(s<p.length))return A.a(p,s)
 p=p[s]
-if(!(p>=0&&p<26))return A.a(B.i6,p)}return new A.cw(a7,o,l,a8,a9,b0)},
+if(!(p>=0&&p<26))return A.a(B.i8,p)}return new A.cw(a7,o,l,a8,a9,b0)},
 $S:263}
 A.rs.prototype={
 $1(a){var s,r
@@ -42440,7 +42440,7 @@ e5=e4.length
 o=e5===(p==null?1:2)?3:4
 break
 case 3:o=5
-return e6.b=new A.il(B.hU,""),1
+return e6.b=new A.il(B.hW,""),1
 case 5:o=1
 break
 case 4:l=t.t
@@ -42467,7 +42467,7 @@ break
 case 8:e4=A.d([],t.FE)
 for(k=s.as,a0=k.length,h=0;h<k.length;k.length===a0||(0,A.m)(k),++h){a1=k[h].b
 e4.push(new A.K(a1.b.$2(i,e5),a1.c.$2(i,e5),e5))}a0=A.d([],t.wU)
-for(a1=k.length,h=0;h<k.length;k.length===a1||(0,A.m)(k),++h)a0.push(B.hV)
+for(a1=k.length,h=0;h<k.length;k.length===a1||(0,A.m)(k),++h)a0.push(B.hX)
 a1=t.lc
 e2.a=A.d([new A.e3(B.o,0,a0,B.bN)],a1)
 a3=A.d([],a1)
@@ -43066,7 +43066,7 @@ d=g.gC(a0).a
 c=A.ae(i)
 for(a=A.D(r,0,o),a2=J.r(a.a),a3=a.b,a=new A.p(a2,a3,A.l(a).h("p<1>"));a.j();){a4=a.c
 a4=a4>=0?new A.i(a3+a4,a2.gm()):A.j(A.A())
-c.B(0,s===a4.a?b:J.eK(a4.b).b)}c=c.ul(A.mT(a7,i))
+c.B(0,s===a4.a?b:J.eL(a4.b).b)}c=c.ul(A.mT(a7,i))
 c=A.I(c,A.l(c).c)
 p.push(new A.i(a1-d,c))}}B.a.a0(p,new A.qT())
 return p},
@@ -44526,7 +44526,7 @@ $iV:1}
 A.U.prototype={
 P(a,b){var s=this.V(new A.dS(a,b))
 return s instanceof A.af?-1:s.b},
-gaQ(){return B.hQ},
+gaQ(){return B.hS},
 bO(a,b){},
 u(a){return A.fg(this).u(0)}}
 A.jN.prototype={}
@@ -44552,7 +44552,7 @@ p=A.c4(p,q,B.p,B.p)}return p},
 u(a){var s=A.fg(this).u(0),r=A.B(this.a)
 return s+"("+r+")"},
 $ivp:1}
-A.eQ.prototype={
+A.eR.prototype={
 V(a){var s,r=a.a,q=a.b,p=this.a.P(r,q)
 if(p<0)return new A.af(this.b,r,q)
 s=B.b.t(r,q,p)
@@ -44642,7 +44642,7 @@ default:return!1}}}
 A.JU.prototype={
 $1(a){var s
 A.u(a)
-s=B.j0.i(0,a)
+s=B.j1.i(0,a)
 if(s!=null)return s
 if(a<32)return"\\x"+B.b.c8(B.c.eF(a,16),2,"0")
 return A.aj(a)},
@@ -44894,7 +44894,7 @@ else s=new A.aK(null,r,s,t.kX)
 return s},
 P(a,b){return b<a.length?-1:b},
 u(a){return this.dv(0)+"["+this.a+"]"}}
-A.eO.prototype={
+A.eP.prototype={
 V(a){var s=this.$ti,r=s.c.a(this.a)
 return new A.aK(r,a.a,a.b,s.h("aK<1>"))},
 P(a,b){return b},
@@ -45144,7 +45144,7 @@ dV(a,b){return this.j3(a,b,null)},
 gbX(){return this.c$}}
 A.xJ.prototype={
 gaQ(){return B.aT}}
-A.f4.prototype={
+A.f5.prototype={
 bh(a){var s,r,q,p=A.cf(a,null)
 for(s=this.gaQ().a,r=A.J(s),s=new J.bq(s,s.length,r.h("bq<1>")),r=r.c;s.j();){q=s.d
 if(q==null)q=r.a(q)
@@ -45164,11 +45164,11 @@ gb6(){return this.a$},
 glX(){return this.a$!=null},
 i7(a){var s=this
 A.l(s).h("bm.T").a(a)
-if(s.gb6()!=null)A.j(A.f5("Node already has a parent, copy or remove it first",s,s.gb6()))
+if(s.gb6()!=null)A.j(A.f6("Node already has a parent, copy or remove it first",s,s.gb6()))
 s.a$=a},
 dc(a){var s=this
 A.l(s).h("bm.T").a(a)
-if(s.gb6()!==a)A.j(A.f5("Node already has a non-matching parent",s,a))
+if(s.gb6()!==a)A.j(A.f6("Node already has a non-matching parent",s,a))
 s.a$=null}}
 A.yb.prototype={
 ga2(){return null}}
@@ -45241,7 +45241,7 @@ q=s}r.a=q+">"
 return null}}
 A.p6.prototype={}
 A.nQ.prototype={
-gbN(){return B.r3},
+gbN(){return B.r5},
 aP(a){return a.we(this)}}
 A.p7.prototype={}
 A.aD.prototype={
@@ -45442,7 +45442,7 @@ o=m.d
 o===$&&A.t()
 if(!o.p(0,p.gbN()))A.j(A.V4("Got "+p.gbN().u(0)+", but expected one of "+o.F(0,", "),p,o))
 if(J.cg(p.gaQ())&&p!==l)continue
-for(n=l;n!=null;n=n.gb6())if(n===p)throw A.e(A.f5("Cannot add an ancestor node as a child",p,l))}},
+for(n=l;n!=null;n=n.gb6())if(n===p)throw A.e(A.f6("Cannot add an ancestor node as a child",p,l))}},
 kY(a){var s,r,q,p,o,n,m,l,k,j=this,i=j.b
 if(!B.a.O(i,new A.BS(j)))return 0
 s=A.d([],t.t)
@@ -45845,7 +45845,7 @@ return A.KK(new A.a2(s,B.e,s,t.k_),0,9007199254740991,t.bN)},
 tA(){var s=this,r=s.gdX(),q=t.h,p=s.gc_(),o=s.gtB(),n=t.N,m=t.R
 return A.fM(A.dn(new A.a2(r,B.e,r,q),new A.a2(p,B.e,p,q),new A.a2(o,B.e,o,t.xJ),n,n,m),new A.xP(s),n,n,m,t.bN)},
 tC(){var s=this.gdY(),r=t.h,q=this.gd5(),p=t.N,o=t.R
-return new A.dx(B.nY,A.vi(A.JO(new A.a2(s,B.e,s,r),A.aF("="),new A.a2(s,B.e,s,r),new A.a2(q,B.e,q,t.xJ),p,p,p,o),new A.xL(),p,p,p,o,o),t.cd)},
+return new A.dx(B.o_,A.vi(A.JO(new A.a2(s,B.e,s,r),A.aF("="),new A.a2(s,B.e,s,r),new A.a2(q,B.e,q,t.xJ),p,p,p,o),new A.xL(),p,p,p,o,o),t.cd)},
 tD(){var s=this.gtE(),r=t.xJ,q=this.gtI(),p=this.gtG()
 return A.ef(A.d([new A.a2(s,B.e,s,r),new A.a2(q,B.e,q,r),new A.a2(p,B.e,p,r)],t.zL),null,t.R)},
 tF(){var s=t.N
@@ -45857,13 +45857,13 @@ return A.fG(new A.a2(s,B.e,s,t.h),new A.xN(),!1,t.N,t.R)},
 uO(){var s=this.gc_(),r=t.h,q=this.gdY(),p=t.N
 return A.vi(A.JO(A.aF("</"),new A.a2(s,B.e,s,r),new A.a2(q,B.e,q,r),A.aF(">"),p,p,p,p),new A.xY(),p,p,p,p,t.lX)},
 tW(){var s=A.aF("<!--"),r=A.d9(B.K,"input expected",!1),q=t.N
-return A.fM(A.dn(s,new A.eQ('"-->" expected',new A.cI(A.aF("-->"),0,9007199254740991,r,t.v3)),A.aF("-->"),q,q,q),new A.xS(),q,q,q,t.vq)},
+return A.fM(A.dn(s,new A.eR('"-->" expected',new A.cI(A.aF("-->"),0,9007199254740991,r,t.v3)),A.aF("-->"),q,q,q),new A.xS(),q,q,q,t.vq)},
 tR(){var s=A.aF("<![CDATA["),r=A.d9(B.K,"input expected",!1),q=t.N
-return A.fM(A.dn(s,new A.eQ('"]]>" expected',new A.cI(A.aF("]]>"),0,9007199254740991,r,t.v3)),A.aF("]]>"),q,q,q),new A.xQ(),q,q,q,t.s5)},
+return A.fM(A.dn(s,new A.eR('"]]>" expected',new A.cI(A.aF("]]>"),0,9007199254740991,r,t.v3)),A.aF("]]>"),q,q,q),new A.xQ(),q,q,q,t.s5)},
 u1(){var s=this.gbX(),r=this.gdY(),q=t.N,p=t.o0
 return A.vi(A.JO(A.aF("<?xml"),new A.a2(s,B.e,s,t.g4),new A.a2(r,B.e,r,t.h),A.aF("?>"),q,p,q,q),new A.xT(),q,p,q,q,t.ow)},
 vt(){var s=A.aF("<?"),r=this.gc_(),q=t.h,p=this.gdX(),o=A.d9(B.K,"input expected",!1),n=t.N
-return A.vi(A.JO(s,new A.a2(r,B.e,r,q),new A.dx("",A.UA(new A.jQ(new A.a2(p,B.e,p,q),new A.eQ('"?>" expected',new A.cI(A.aF("?>"),0,9007199254740991,o,t.v3)),t.j5),new A.xZ(),n,n,n),t.kf),A.aF("?>"),n,n,n,n),new A.y_(),n,n,n,n,t.lw)},
+return A.vi(A.JO(s,new A.a2(r,B.e,r,q),new A.dx("",A.UA(new A.jQ(new A.a2(p,B.e,p,q),new A.eR('"?>" expected',new A.cI(A.aF("?>"),0,9007199254740991,o,t.v3)),t.j5),new A.xZ(),n,n,n),t.kf),A.aF("?>"),n,n,n,n),new A.y_(),n,n,n,n,t.lw)},
 un(){var s=this,r=s.gdX(),q=t.h,p=s.gc_(),o=s.guv(),n=s.gdY(),m=s.guB(),l=t.N
 return A.UB(new A.jU(A.aF("<!DOCTYPE"),new A.a2(r,B.e,r,q),new A.a2(p,B.e,p,q),new A.dx(null,A.Nj(new A.a2(o,B.e,o,t.e5),null,new A.a2(r,B.e,r,t.go),t.v6),t.uA),new A.a2(n,B.e,n,q),new A.dx(null,new A.a2(m,B.e,m,q),t.ww),new A.a2(n,B.e,n,q),A.aF(">"),t.sX),new A.xX(),l,l,l,t.ak,l,t.v,l,l,t.i7)},
 uw(){var s=this.guz(),r=t.e5,q=this.gux()
@@ -45875,7 +45875,7 @@ return A.Nd(A.Ql(A.aF("PUBLIC"),new A.a2(s,B.e,s,r),new A.a2(q,B.e,q,p),new A.a2
 uC(){var s=this,r=A.aF("["),q=s.gur(),p=t.iF,o=s.guo(),n=s.gut(),m=s.guD(),l=s.gmq(),k=s.gfz(),j=s.guF()
 p=A.ef(A.d([new A.a2(q,B.e,q,p),new A.a2(o,B.e,o,p),new A.a2(n,B.e,n,p),new A.a2(m,B.e,m,p),new A.a2(l,B.e,l,t.jO),new A.a2(k,B.e,k,t.lf),new A.a2(j,B.e,j,p),A.d9(B.K,"input expected",!1)],t.V),null,t.z)
 j=t.N
-return A.fM(A.dn(r,new A.eQ('"]" expected',new A.cI(A.aF("]"),0,9007199254740991,p,t.mR)),A.aF("]"),j,j,j),new A.xW(),j,j,j,j)},
+return A.fM(A.dn(r,new A.eR('"]" expected',new A.cI(A.aF("]"),0,9007199254740991,p,t.mR)),A.aF("]"),j,j,j),new A.xW(),j,j,j,j)},
 us(){var s=A.aF("<!ELEMENT"),r=this.gc_(),q=this.gd5()
 q=A.ef(A.d([new A.a2(r,B.e,r,t.h),new A.a2(q,B.e,q,t.xJ),A.d9(B.K,"input expected",!1)],t.Di),null,t.K)
 r=t.N
@@ -45934,7 +45934,7 @@ A.xO.prototype={
 $3(a,b,c){A.w(a)
 A.w(b)
 A.w(c)
-return new A.i(A.Qb(A.iT(b)),B.r1)},
+return new A.i(A.Qb(A.iT(b)),B.r3)},
 $S:101}
 A.xN.prototype={
 $1(a){return new A.i(A.w(a),B.ax)},
@@ -46036,7 +46036,7 @@ iR(a){},
 iS(a){},
 iT(a){},
 iU(a){},
-iV(a){}};(function aliases(){var s=J.eU.prototype
+iV(a){}};(function aliases(){var s=J.eV.prototype
 s.nG=s.u
 s=A.co.prototype
 s.nC=s.m2
@@ -46205,15 +46205,15 @@ s(A,"a_k","a11",69)
 s(A,"a_l","a12",69)
 s(A,"a_j","a10",69)})();(function inheritance(){var s=hunkHelpers.mixin,r=hunkHelpers.inherit,q=hunkHelpers.inheritMany
 r(A.E,null)
-q(A.E,[A.KA,J.b1,A.jP,J.bq,A.kq,A.dG,A.k,A.j8,A.cn,A.am,A.bc,A.G,A.vy,A.R,A.jx,A.ak,A.jf,A.fR,A.fT,A.jX,A.jd,A.fz,A.ew,A.jG,A.p,A.b8,A.c5,A.k1,A.Y,A.hw,A.eE,A.e_,A.xg,A.uU,A.je,A.lx,A.tk,A.cp,A.dw,A.cb,A.dV,A.ib,A.as,A.hR,A.oM,A.z2,A.A2,A.oC,A.oX,A.hI,A.dy,A.ot,A.oT,A.BA,A.og,A.oi,A.kA,A.a4,A.br,A.aH,A.bg,A.e4,A.fV,A.kp,A.dH,A.ac,A.oh,A.nu,A.fb,A.oP,A.kj,A.od,A.eD,A.oo,A.d1,A.i6,A.bS,A.yo,A.ky,A.oy,A.d0,A.kD,A.eh,A.c0,A.yS,A.mc,A.A7,A.BO,A.dk,A.fu,A.dr,A.zj,A.nb,A.jZ,A.zk,A.V,A.a9,A.aW,A.oO,A.k_,A.ct,A.aa,A.lD,A.xj,A.di,A.mq,A.uT,A.mo,A.bI,A.qf,A.dZ,A.qp,A.q9,A.mt,A.to,A.ox,A.zh,A.hM,A.vf,A.xz,A.fX,A.xD,A.xF,A.p0,A.xA,A.yj,A.yh,A.jg,A.kg,A.o3,A.yf,A.rE,A.mx,A.ke,A.kh,A.yC,A.yr,A.KW,A.yw,A.yv,A.yy,A.yx,A.yA,A.yz,A.yB,A.yD,A.ys,A.hf,A.yd,A.q2,A.q3,A.zc,A.qq,A.my,A.vz,A.rD,A.mk,A.mU,A.i5,A.hE,A.m9,A.z5,A.kr,A.on,A.dT,A.ml,A.qL,A.mm,A.e1,A.te,A.bV,A.oN,A.jr,A.mO,A.nq,A.mN,A.mM,A.ub,A.fJ,A.cW,A.q4,A.jz,A.oq,A.fW,A.n1,A.uK,A.n3,A.xe,A.vb,A.nA,A.uI,A.cv,A.hQ,A.q5,A.mX,A.oH,A.nn,A.ms,A.m5,A.h5,A.nr,A.hO,A.hS,A.nB,A.oB,A.nc,A.n4,A.nz,A.k8,A.bW,A.r6,A.bF,A.zl,A.xn,A.zd,A.wa,A.fm,A.mP,A.bi,A.bz,A.by,A.cJ,A.tH,A.h0,A.d_,A.A9,A.AV,A.dc,A.Bf,A.j1,A.wz,A.n0,A.eq,A.ag,A.k0,A.fD,A.aJ,A.jV,A.jI,A.aq,A.xt,A.c9,A.hV,A.eN,A.yG,A.cO,A.na,A.eW,A.oz,A.dU,A.jO,A.ey,A.oQ,A.BJ,A.wk,A.fn,A.md,A.rh,A.rg,A.cC,A.i3,A.fa,A.i2,A.oG,A.no,A.k6,A.db,A.op,A.oj,A.x9,A.qg,A.ql,A.qm,A.rd,A.fI,A.jh,A.cw,A.rl,A.hg,A.oE,A.ng,A.hF,A.oZ,A.iA,A.bv,A.cH,A.tr,A.e3,A.i8,A.kk,A.mi,A.cB,A.p_,A.oS,A.eF,A.ou,A.Ax,A.ks,A.uc,A.uN,A.tG,A.uQ,A.vc,A.x6,A.AU,A.ft,A.yT,A.fs,A.xr,A.xx,A.eg,A.j5,A.qe,A.dS,A.nd,A.U,A.dq,A.jK,A.bX,A.hY,A.nU,A.nJ,A.k9,A.xI,A.hZ,A.xJ,A.f4,A.ez,A.y4,A.y3,A.y7,A.bm,A.yb,A.bY,A.nW,A.pn,A.nL,A.pk,A.iG,A.o1,A.px,A.nK,A.y1,A.y2,A.eA,A.nV,A.pz,A.pA,A.ph,A.nT,A.fr,A.pe,A.fZ])
-q(J.b1,[J.jl,J.jm,J.jo,J.fA,J.fB,J.hD,J.eT])
-q(J.jo,[J.eU,J.y,A.eX,A.jC])
-q(J.eU,[J.nf,J.f2,J.em])
+q(A.E,[A.KA,J.b1,A.jP,J.bq,A.kq,A.dG,A.k,A.j8,A.cn,A.am,A.bc,A.G,A.vy,A.R,A.jx,A.ak,A.jf,A.fR,A.fT,A.jX,A.jd,A.fz,A.ew,A.jG,A.p,A.b8,A.c5,A.k1,A.Y,A.hw,A.eE,A.e_,A.xg,A.uU,A.je,A.lx,A.tk,A.cp,A.dw,A.cb,A.dV,A.ib,A.as,A.hR,A.oM,A.z2,A.A2,A.oC,A.oX,A.hI,A.dy,A.ot,A.oT,A.BA,A.og,A.oi,A.kA,A.a4,A.br,A.aH,A.bg,A.e4,A.fV,A.kp,A.dH,A.ac,A.oh,A.nu,A.fb,A.oP,A.kj,A.od,A.eD,A.oo,A.d1,A.i6,A.bS,A.yo,A.ky,A.oy,A.d0,A.kD,A.eh,A.c0,A.yS,A.mc,A.A7,A.BO,A.dk,A.fu,A.dr,A.zj,A.nb,A.jZ,A.zk,A.V,A.a9,A.aW,A.oO,A.k_,A.ct,A.aa,A.lD,A.xj,A.di,A.mq,A.uT,A.mo,A.bI,A.qf,A.dZ,A.qp,A.q9,A.mt,A.to,A.ox,A.zh,A.hM,A.vf,A.xz,A.fX,A.xD,A.xF,A.p0,A.xA,A.yj,A.yh,A.jg,A.kg,A.o3,A.yf,A.rE,A.mx,A.ke,A.kh,A.yC,A.yr,A.KW,A.yw,A.yv,A.yy,A.yx,A.yA,A.yz,A.yB,A.yD,A.ys,A.hf,A.yd,A.q2,A.q3,A.zc,A.qq,A.my,A.vz,A.rD,A.mk,A.mU,A.i5,A.hE,A.m9,A.z5,A.kr,A.on,A.dT,A.ml,A.qL,A.mm,A.e1,A.te,A.bV,A.oN,A.jr,A.mO,A.nq,A.mN,A.mM,A.ub,A.fJ,A.cW,A.q4,A.jz,A.oq,A.fW,A.n1,A.uK,A.n3,A.xe,A.vb,A.nA,A.uI,A.cv,A.hQ,A.q5,A.mX,A.oH,A.nn,A.ms,A.m5,A.h5,A.nr,A.hO,A.hS,A.nB,A.oB,A.nc,A.n4,A.nz,A.k8,A.bW,A.r6,A.bF,A.zl,A.xn,A.zd,A.wa,A.fm,A.mP,A.bi,A.bz,A.by,A.cJ,A.tH,A.h0,A.d_,A.A9,A.AV,A.dc,A.Bf,A.j1,A.wz,A.n0,A.eq,A.ag,A.k0,A.fD,A.aJ,A.jV,A.jI,A.aq,A.xt,A.c9,A.hV,A.eO,A.yG,A.cO,A.na,A.eX,A.oz,A.dU,A.jO,A.ey,A.oQ,A.BJ,A.wk,A.fn,A.md,A.rh,A.rg,A.cC,A.i3,A.fa,A.i2,A.oG,A.no,A.k6,A.db,A.op,A.oj,A.x9,A.qg,A.ql,A.qm,A.rd,A.fI,A.jh,A.cw,A.rl,A.hg,A.oE,A.ng,A.hF,A.oZ,A.iA,A.bv,A.cH,A.tr,A.e3,A.i8,A.kk,A.mi,A.cB,A.p_,A.oS,A.eF,A.ou,A.Ax,A.ks,A.uc,A.uN,A.tG,A.uQ,A.vc,A.x6,A.AU,A.ft,A.yT,A.fs,A.xr,A.xx,A.eg,A.j5,A.qe,A.dS,A.nd,A.U,A.dq,A.jK,A.bX,A.hY,A.nU,A.nJ,A.k9,A.xI,A.hZ,A.xJ,A.f5,A.ez,A.y4,A.y3,A.y7,A.bm,A.yb,A.bY,A.nW,A.pn,A.nL,A.pk,A.iG,A.o1,A.px,A.nK,A.y1,A.y2,A.eA,A.nV,A.pz,A.pA,A.ph,A.nT,A.fr,A.pe,A.fZ])
+q(J.b1,[J.jl,J.jm,J.jo,J.fA,J.fB,J.hD,J.eU])
+q(J.jo,[J.eV,J.y,A.eY,A.jC])
+q(J.eV,[J.nf,J.f3,J.em])
 r(J.mB,A.jP)
 r(J.rM,J.y)
 q(J.hD,[J.hC,J.jn])
-q(A.k,[A.f6,A.a3,A.cq,A.C,A.ds,A.fQ,A.fS,A.es,A.fy,A.aY,A.ep,A.du,A.h3,A.oe,A.oL,A.W,A.aQ,A.m_,A.hW,A.b3,A.nS])
-q(A.f6,[A.fo,A.lH])
+q(A.k,[A.f7,A.a3,A.cq,A.C,A.ds,A.fQ,A.fS,A.es,A.fy,A.aY,A.ep,A.du,A.h3,A.oe,A.oL,A.W,A.aQ,A.m_,A.hW,A.b3,A.nS])
+q(A.f7,[A.fo,A.lH])
 r(A.kt,A.fo)
 r(A.ko,A.lH)
 q(A.cn,[A.mg,A.qG,A.mf,A.qD,A.mz,A.nx,A.IQ,A.IS,A.yJ,A.yI,A.Ca,A.C9,A.Bk,A.Bm,A.Bl,A.rb,A.zV,A.zY,A.vY,A.w_,A.A1,A.Ae,A.tp,A.A5,A.BD,A.IV,A.Jw,A.Jx,A.qb,A.xC,A.yk,A.ym,A.yg,A.yu,A.K6,A.rI,A.Ft,A.Fu,A.Fv,A.Fw,A.t0,A.t_,A.rS,A.t1,A.rT,A.rU,A.rV,A.rN,A.rO,A.rR,A.rP,A.Jk,A.Jl,A.Jm,A.EL,A.EM,A.za,A.z9,A.z8,A.z7,A.z6,A.JV,A.J7,A.J8,A.J6,A.J5,A.uH,A.x5,A.uJ,A.vS,A.vT,A.vV,A.vL,A.vN,A.vK,A.vM,A.vF,A.vG,A.vH,A.vI,A.vJ,A.vW,A.vR,A.vP,A.AH,A.AI,A.AJ,A.AK,A.AL,A.AM,A.AN,A.AO,A.AP,A.AD,A.AC,A.AB,A.AS,A.vA,A.vx,A.w9,A.xf,A.Au,A.Av,A.va,A.uL,A.uM,A.x8,A.xl,A.xm,A.zz,A.zm,A.zD,A.zx,A.zw,A.zu,A.zH,A.zJ,A.zL,A.zq,A.xo,A.xp,A.we,A.wd,A.wc,A.wf,A.wg,A.wh,A.ta,A.t7,A.tb,A.tc,A.th,A.tg,A.E9,A.K3,A.tP,A.tQ,A.tJ,A.tW,A.tX,A.u9,A.u8,A.u7,A.tZ,A.u4,A.u_,A.u0,A.u1,A.tK,A.Ac,A.Ad,A.B4,A.B6,A.B_,A.B1,A.B9,A.Ba,A.AZ,A.Jz,A.Bj,A.Bg,A.Bh,A.Bi,A.Jp,A.Jq,A.K2,A.Fr,A.JZ,A.K_,A.K0,A.K1,A.E3,A.E4,A.Fx,A.Ct,A.JH,A.JI,A.J_,A.wZ,A.wX,A.x2,A.x3,A.x4,A.wU,A.wV,A.wB,A.wC,A.wS,A.wR,A.wN,A.wP,A.wH,A.wO,A.x0,A.um,A.uF,A.ui,A.uk,A.ut,A.up,A.ur,A.uh,A.uf,A.uo,A.EY,A.EX,A.EW,A.Gk,A.Gl,A.Gf,A.Gq,A.Go,A.Gp,A.Gn,A.Gh,A.v5,A.v6,A.v0,A.v2,A.v_,A.uZ,A.FB,A.Gx,A.Gy,A.JJ,A.CR,A.CS,A.JL,A.JR,A.D1,A.C3,A.C2,A.IX,A.FJ,A.FK,A.CM,A.I1,A.HY,A.D9,A.F4,A.HV,A.Eo,A.Ei,A.Ej,A.CV,A.qH,A.GO,A.GP,A.CD,A.FQ,A.FR,A.FS,A.FY,A.FZ,A.G_,A.G0,A.G1,A.G2,A.G3,A.G4,A.FT,A.FU,A.FV,A.FW,A.FX,A.Hl,A.Hm,A.Hk,A.Hj,A.Hi,A.Hf,A.Hg,A.Hp,A.yH,A.GX,A.H_,A.H3,A.Js,A.IP,A.Hw,A.Hu,A.Hq,A.Hs,A.Ht,A.HA,A.He,A.HC,A.HD,A.HE,A.HF,A.HG,A.BY,A.Cf,A.Di,A.D8,A.Fy,A.FA,A.Fz,A.GN,A.GL,A.GM,A.JB,A.JF,A.JE,A.Ic,A.Iv,A.H6,A.GV,A.GW,A.tm,A.I7,A.I8,A.I9,A.As,A.At,A.Ai,A.Aj,A.Ak,A.Al,A.Ao,A.Am,A.An,A.Ag,A.Af,A.Ah,A.Ar,A.Aq,A.Dp,A.Ep,A.Eq,A.Er,A.Es,A.Et,A.I2,A.I3,A.I4,A.I5,A.Ib,A.Hd,A.Hc,A.Cp,A.Cq,A.Dl,A.Dk,A.Fb,A.rF,A.Eu,A.Ii,A.Ij,A.Ih,A.Il,A.Im,A.In,A.Io,A.Ip,A.Iq,A.Ir,A.Is,A.Iu,A.Ik,A.Iy,A.Iz,A.Jt,A.IB,A.IC,A.Ea,A.Eb,A.Ec,A.Ed,A.Dm,A.Cv,A.Ee,A.Hv,A.Bp,A.Bz,A.Bv,A.Bu,A.Bw,A.Bn,A.Bo,A.By,A.Bq,A.Br,A.Bs,A.Bt,A.FI,A.H7,A.H8,A.Ha,A.Hb,A.Hz,A.D_,A.IH,A.II,A.IG,A.ID,A.IE,A.IF,A.HO,A.HP,A.Id,A.Ig,A.HK,A.HL,A.HM,A.HN,A.HH,A.HI,A.HJ,A.DP,A.BK,A.IK,A.CN,A.CO,A.CP,A.CQ,A.E2,A.EV,A.Ci,A.Cj,A.Ck,A.Cl,A.Cm,A.Ch,A.Dj,A.Fj,A.HS,A.EC,A.EE,A.IL,A.IM,A.GT,A.IU,A.FG,A.JS,A.JT,A.wx,A.wm,A.wn,A.wo,A.wr,A.ww,A.ws,A.wt,A.wu,A.wv,A.EH,A.EI,A.EJ,A.IW,A.qz,A.GJ,A.GK,A.GI,A.z4,A.vs,A.vr,A.vv,A.vu,A.Dq,A.FH,A.GG,A.GE,A.GF,A.GA,A.GC,A.GB,A.Fh,A.Ff,A.xd,A.xc,A.xa,A.xb,A.qj,A.qi,A.qh,A.Ge,A.Gb,A.G8,A.G7,A.Cw,A.Cx,A.Cz,A.ET,A.F8,A.F9,A.Fa,A.Fm,A.re,A.rC,A.ry,A.rs,A.rt,A.rA,A.ro,A.rp,A.rr,A.rn,A.t4,A.CZ,A.ty,A.tw,A.tv,A.tx,A.tu,A.tz,A.tF,A.tA,A.tB,A.r4,A.r1,A.r0,A.r_,A.qN,A.qP,A.qZ,A.qX,A.qU,A.qV,A.qQ,A.qS,A.ue,A.ud,A.CK,A.uS,A.uR,A.K4,A.K5,A.xs,A.xy,A.qd,A.qk,A.Cg,A.qo,A.CB,A.CC,A.JU,A.Jo,A.vg,A.vh,A.vj,A.vk,A.vl,A.C6,A.y9,A.ya,A.Gr,A.Gs,A.Gt,A.Gu,A.Gv,A.y6,A.BS,A.BU,A.BQ,A.xK,A.xR,A.y0,A.xP,A.xL,A.xM,A.xO,A.xN,A.xY,A.xS,A.xQ,A.xT,A.y_,A.xX,A.xV,A.xU,A.xW,A.GQ])
@@ -46223,7 +46223,7 @@ q(A.am,[A.fq,A.co,A.kx,A.ov])
 q(A.mf,[A.qF,A.Ji,A.vd,A.yK,A.yL,A.BB,A.C8,A.yQ,A.yR,A.yN,A.yO,A.yP,A.yM,A.ra,A.zM,A.zR,A.zQ,A.zO,A.zN,A.zU,A.zT,A.zS,A.zX,A.vZ,A.w5,A.w6,A.w1,A.w2,A.w3,A.w4,A.Be,A.Bd,A.yE,A.z_,A.yZ,A.yY,A.yX,A.AT,A.zi,A.Aw,A.yq,A.yp,A.EO,A.BN,A.BM,A.r5,A.qa,A.Ju,A.xB,A.yn,A.yl,A.yi,A.A0,A.BX,A.yt,A.rX,A.rY,A.rZ,A.zb,A.r7,A.tf,A.Jc,A.Jd,A.vO,A.vQ,A.AE,A.AF,A.AG,A.zy,A.zA,A.zn,A.zE,A.zp,A.zI,A.zK,A.wb,A.t8,A.t6,A.ti,A.Jb,A.J2,A.J3,A.G6,A.Dr,A.tR,A.tO,A.u6,A.ua,A.tU,A.B5,A.B7,A.B0,A.B2,A.E5,A.wI,A.un,A.uj,A.ul,A.uu,A.uq,A.us,A.uE,A.Gm,A.Gg,A.uV,A.uW,A.uY,A.Cu,A.v9,A.v8,A.v7,A.v1,A.v3,A.v4,A.En,A.El,A.CT,A.JW,A.xv,A.xw,A.IY,A.FL,A.HW,A.EP,A.E0,A.FC,A.DT,A.EA,A.DL,A.Cn,A.Cd,A.F6,A.DQ,A.DZ,A.CH,A.Ew,A.Ey,A.Dn,A.Fp,A.Ds,A.Du,A.DE,A.DG,A.DI,A.DK,A.Dw,A.Dx,A.Dy,A.Dz,A.DB,A.CW,A.Df,A.F_,A.Ef,A.Fs,A.D4,A.Db,A.Fc,A.C0,A.qK,A.qI,A.Hn,A.Hh,A.HU,A.HT,A.GY,A.GZ,A.H0,A.H2,A.H1,A.Hx,A.Hr,A.HB,A.BZ,A.HR,A.JC,A.JD,A.Hy,A.H5,A.tl,A.I6,A.Cr,A.rG,A.IA,A.Iw,A.Bx,A.H9,A.BL,A.Jf,A.Fk,A.ED,A.FF,A.wq,A.wy,A.wl,A.wp,A.qC,A.qB,A.qA,A.qy,A.qv,A.qr,A.qt,A.qw,A.qx,A.qu,A.CJ,A.rj,A.ri,A.z3,A.Bc,A.vw,A.GH,A.Fg,A.qn,A.D3,A.rw,A.ru,A.rv,A.rz,A.rB,A.t3,A.CY,A.tt,A.r2,A.qY,A.uO,A.CL,A.EF,A.EG,A.C7,A.yc,A.xG,A.xH])
 q(A.bc,[A.dW,A.eu,A.mD,A.nE,A.np,A.os,A.js,A.m2,A.d8,A.k5,A.nD,A.cu,A.mh])
 r(A.hU,A.G)
-q(A.hU,[A.bO,A.f3])
+q(A.hU,[A.bO,A.f4])
 q(A.a3,[A.X,A.ek,A.aL,A.aV,A.a_,A.h2,A.kC])
 q(A.X,[A.aR,A.ah,A.bD,A.ow,A.kw])
 r(A.fw,A.cq)
@@ -46232,17 +46232,17 @@ r(A.hy,A.es)
 r(A.fv,A.du)
 q(A.Y,[A.ic,A.at,A.bh,A.bn])
 r(A.kL,A.ic)
-q(A.at,[A.i,A.id,A.kM,A.f7,A.kN,A.kO,A.ie,A.kP,A.ig,A.kQ,A.h6,A.kR,A.kS,A.ih,A.ii,A.ij,A.f8,A.h7,A.ik,A.kT,A.kU,A.il,A.im,A.io,A.kV,A.kW,A.kX,A.kY,A.ip,A.iq,A.kZ,A.e6,A.h8,A.ir,A.l_,A.h9,A.l0,A.ha,A.e7,A.hb,A.l1,A.l2,A.l3,A.l4])
-q(A.bh,[A.K,A.l5,A.e8,A.l6,A.l7,A.is,A.cP,A.hc,A.f9,A.l8,A.l9,A.la,A.it,A.iu,A.dh,A.lb,A.iv,A.lc,A.ld,A.eG,A.le,A.lf])
+q(A.at,[A.i,A.id,A.kM,A.eG,A.kN,A.kO,A.ie,A.kP,A.ig,A.kQ,A.h6,A.kR,A.kS,A.ih,A.ii,A.ij,A.f8,A.h7,A.ik,A.kT,A.kU,A.il,A.im,A.io,A.kV,A.kW,A.kX,A.kY,A.ip,A.iq,A.kZ,A.e6,A.h8,A.ir,A.l_,A.h9,A.l0,A.ha,A.e7,A.hb,A.l1,A.l2,A.l3,A.l4])
+q(A.bh,[A.K,A.l5,A.e8,A.l6,A.l7,A.is,A.cP,A.hc,A.f9,A.l8,A.l9,A.la,A.it,A.iu,A.dh,A.lb,A.iv,A.lc,A.ld,A.eH,A.le,A.lf])
 q(A.bn,[A.hd,A.he,A.lg,A.lh,A.li,A.iw,A.lj,A.lk,A.ll,A.lm,A.ln,A.lo,A.lp,A.lq,A.ix,A.lr,A.ls,A.iy,A.lt,A.lu,A.lv])
 q(A.hw,[A.T,A.bd])
 q(A.e_,[A.hx,A.iz])
 q(A.hx,[A.Z,A.bC])
-r(A.eR,A.mz)
+r(A.eS,A.mz)
 r(A.jH,A.eu)
 q(A.nx,[A.nt,A.hs])
 q(A.co,[A.jq,A.fC,A.i9])
-r(A.hH,A.eX)
+r(A.hH,A.eY)
 r(A.oD,A.oC)
 r(A.hJ,A.oD)
 r(A.py,A.hJ)
@@ -46250,11 +46250,11 @@ r(A.oW,A.py)
 q(A.jC,[A.n5,A.cc])
 q(A.cc,[A.kH,A.kJ])
 r(A.kI,A.kH)
-r(A.eY,A.kI)
+r(A.eZ,A.kI)
 r(A.kK,A.kJ)
 r(A.cX,A.kK)
-q(A.eY,[A.fL,A.jA])
-q(A.cX,[A.n6,A.jB,A.n7,A.jD,A.jE,A.jF,A.eZ])
+q(A.eZ,[A.fL,A.jA])
+q(A.cX,[A.n6,A.jB,A.n7,A.jD,A.jE,A.jF,A.f_])
 r(A.iE,A.os)
 q(A.aH,[A.iC,A.fP,A.ku,A.kF,A.kv])
 r(A.cK,A.iC)
@@ -46280,7 +46280,7 @@ q(A.mc,[A.km,A.mv])
 r(A.mF,A.js)
 r(A.A6,A.A7)
 r(A.tj,A.nu)
-q(A.d8,[A.f1,A.ji])
+q(A.d8,[A.f2,A.ji])
 r(A.om,A.lD)
 q(A.zj,[A.ei,A.cD,A.kf,A.j7,A.cS,A.dt,A.dX,A.eo,A.jb,A.fH,A.jy,A.j0,A.vo,A.bl,A.cZ])
 q(A.dZ,[A.ma,A.ye,A.jt,A.vB,A.dY])
@@ -46289,8 +46289,8 @@ q(A.jg,[A.o4,A.mr])
 q(A.yf,[A.A_,A.BW])
 r(A.ob,A.yC)
 r(A.ee,A.V)
-q(A.ee,[A.o6,A.o7,A.o8,A.o9,A.oa,A.oc,A.eL,A.hq,A.j3,A.hr])
-r(A.j2,A.eL)
+q(A.ee,[A.o6,A.o7,A.o8,A.o9,A.oa,A.oc,A.eM,A.hq,A.j3,A.hr])
+r(A.j2,A.eM)
 q(A.my,[A.rH,A.ci])
 r(A.ja,A.i5)
 q(A.m9,[A.oA,A.ht])
@@ -46309,8 +46309,8 @@ q(A.qe,[A.nm,A.e0])
 r(A.nv,A.e0)
 r(A.jN,A.dS)
 q(A.jN,[A.aK,A.af])
-q(A.U,[A.a2,A.bP,A.fF,A.jQ,A.jR,A.jS,A.jT,A.jU,A.mn,A.eO,A.me,A.nw,A.nk,A.hX,A.nX])
-q(A.bP,[A.eQ,A.jw,A.dx,A.jY,A.fN])
+q(A.U,[A.a2,A.bP,A.fF,A.jQ,A.jR,A.jS,A.jT,A.jU,A.mn,A.eP,A.me,A.nw,A.nk,A.hX,A.nX])
+q(A.bP,[A.eR,A.jw,A.dx,A.jY,A.fN])
 q(A.dq,[A.jW,A.ej,A.mW,A.n9,A.bw,A.nj,A.nI])
 r(A.j9,A.fF)
 q(A.me,[A.hP,A.k4])
@@ -46376,12 +46376,12 @@ s(A.p3,A.bm)
 s(A.p4,A.bm)
 s(A.p5,A.hZ)
 s(A.p6,A.bm)
-s(A.p7,A.f4)
+s(A.p7,A.f5)
 s(A.p8,A.ez)
 s(A.p9,A.bm)
 s(A.pa,A.y3)
 s(A.pb,A.hZ)
-s(A.pc,A.f4)
+s(A.pc,A.f5)
 s(A.pn,A.xI)
 s(A.po,A.xJ)
 s(A.pp,A.bY)
@@ -46413,22 +46413,22 @@ deferredPartHashes:[],
 typeUniverse:{eC:new Map(),tR:{},eT:{},tPV:{},sEA:[]},
 mangledGlobalNames:{b:"int",x:"double",b9:"num",c:"String",q:"bool",aW:"Null",f:"List",E:"Object",H:"Map",b4:"JSObject"},
 mangledNames:{},
-types:["~()","q(c)","b(b)","b()","aq()","q(b)","ap<dU>(aq,hV,eW)","ap<dU>(aq,eW)","c(c3)","q(aD)","c(c)","b(b,b)","b(c)","x(x)","~(c,b)","~(E?)","q()","c(bW)","~(c)","~(b)","q(E?)","aW(E,cj)","f<c>()","q(b,b)","c()","x(x,x)","q(bz)","q(+(cs,b,b?))","c(b)","q(bW)","~(ao)","b(c,c)","aW()","U<+(c,bl)>()","q(cO)","~(aD)","~(b4)","~(E,cj)","U<@>()","q(ez)","q(dZ)","~(c,c)","U<c>()","q(@)","b2<c>()","aW(b4)","~(x)","~(E?,E?)","~(@)","q(+end,layers,start(b,H<c,c>,b))","aW(@)","~(c,f<c>)","q(c,b)","~(~())","q(aJ)","c(c,c)","q(f<c>)","~(bW,b)","q(bI)","q(fJ)","q(by)","b(d_)","~(b,x)","~(b,b)","f<b>()","q(cs)","~(ar)","c(aD)","b(a9<c,x>,a9<c,x>)","af(af,af)","f<+(ar,ar,b)>(b)","f<b>(c)","q(bW)()","ap<~>()","U<bX>()","q(+printed,read(c,c))","q(+a,b,c,d(b,b,b,b))","b2<b>()","q(ao)","~(b,b,ar,b)","q(q)","q(ag)","f<b>(+source,target(f<b>,f<b>))","@(@)","aS(b)","q(+source,translation(aJ,aJ))","f<b>(f<b>)","~(c,H<c,x>)","a9<c,x>(a9<c,x>,a9<c,x>)","q(bi)","b(+source,sure,word(b,q,b),+source,sure,word(b,q,b))","d_()","~(b,b,b,b)","b?(d_)","b(+(b,b),+(b,b))","b(E?)","ap<~>(b)","q(E?,E?)","b(@,@)","bv(c)","cH(c)","+(c,bl)(c,c,c)","ap<~>(aS)","@(c)","by()","hz()","f<cU>()","~(jr)","aW(E)","k<f<cv>?>(f<c>,f<q>,f<q?>)","b?(c3)","f<c?>()","q(H<c,f<c>>)","b(+(x,f<b>),+(x,f<b>))","q(+data,end,start,type(H<c,c>,b,b,c))","0&()","H<c,E?>(c)","b(dc,dc)","c?(c)","~(c,@)","k<aW>()","@()","~(c,E?)","b(e3,e3)","x()","x(b,b)","b(b,+a,b,c,d(b,b,b,b))","dU(c,aq)","c(f<c>)","aS?(c)","b9(b9,b9)","q(a9<c,c>)","+(c,c,c)(c,c)","aW(~())","b(b,+(c,c,c))","ar(b)","q(f<bz>?)","c(bz)","q(db)","c(+(c,x))","q(c,x)","~(@,cj)","q(aJ,aJ)","aW(q)","ap<E>()","k<x>(x,x)","x(+a,b,c,d(b,b,b,b))","b(b,b?)","~(x(x,x))","x(b9,x)","b(ag,ag)","@(@,c)","b(H<c,b>)","b4()","b(k<b?>)","~(c,b,x)","~(c,+chance,changes(x,f<+printed,read(c,c)>))","c?()","H<c,b>(k<aJ>)","b?(c)","c?(c,c,c,c?)","~(c,c,c)","ap<~>(b,c,f<E?>)","eq()","fD()","H<c,f<b>>()","q(b,c)","H<c,c>()","b(E?[b])","H<c,b>(f<c>,b,b)","b(+(b,b,b2<c>,H<c,c>),+(b,b,b2<c>,H<c,c>))","q(+(b,b2<b>))","a9<b,b>(a9<b,b>,a9<b,b>)","q(a9<b,+(c,b,c)>)","q(a9<b,+(c,c)>)","b(+(c,b),+(c,b))","+(b,H<c,c>)(+(b,H<c,c>))","+(b,H<c,c>)()","+(b,H<c,c>)(+(b,H<c,c>),+(b,H<c,c>))","ap<~>(~)","~(bV,c?)","b?(f<c>,b,b)","e1()","ap<ft>()","b(+heading,ref,text(c,c,c),+heading,ref,text(c,c,c))","q(c9)","q(eN)","a9<c,f<c>>(@,@)","~(f<c>{after:c?})","h0()","b(+(b,+(c,b)),+(b,+(c,b)))","bI(bI?,bI)","f<E>(c)","b(f<E>,f<E>)","b(+(f<E>,+heading,ref,source(c,c,c)),+(f<E>,+heading,ref,source(c,c,c)))","bz()","k8?()","cr(c)","aS(c)","b(bI,bI)","ap<aW>()","q(+before,heading(cr,c))","k<c>(c)","x(+(x,H<c,f<c>>?))","fW(cW)","q(cr)","c3?(b,b)","~(aD{within!q})","fW?(cW)","f<+from,to(b,b)>()","q(cx)","c(cx)","~(E?,f<c>)","ap<fs>()","0&(c,b?)","q(ex)","H<c,c>(f<c>)","c(aD,c)","k<aD>(aD)","b(a9<c,f<b>>,a9<c,f<b>>)","c(cs)","k<+ref,text(c,c)>()","b(+end,n,start(b,b,b),+end,n,start(b,b,b))","~(c,c,c,c,c)","f<c>(aJ)","b(bi)","q(b)()","f<c>(c)","c(bi)","c(H<c,x>)","~(E[cj?])","ap<~>?()","H<c,x>?(c)","ap<aS>(dA{range:+(b,b)?})","ap<aS>()","b(+(b,cC),+(b,cC))","cU()","k3()","~(H<c,H<c,x>>,c)","q(cU)","H<b,0^>(c)<E?>","b(+(b,q),+(b,q))","c(aJ)","ap<aH<f<b>>>(c)","ap<aH<f<b>>>()","aH<f<b>>(aH<f<b>>,x)","ap<aS>(c)","f<c>(b)","~(e0)","+gaps,words(f<c>,f<c>)(aJ,k<b>)","~(f<b>,b,b)","b(b,+from,name,shape,to,type(b,c,f<b>,b,b))","q(+at,name,shape,type(b,c,f<b>,b))","f<b>(f<b>,b)","b(+score,source,target(x,b,b),+score,source,target(x,b,b))","b(+from,name,shape(b,c,f<b>),+from,name,shape(b,c,f<b>))","f<0^>(f<0^>)<E?>","E?(H<c,E?>)","0^(0^,0^)<b9>","c(E?)","ar()","bv(c[b?])","H<c,c>(f<cU>,b)","cw()","a9<b,x>(a9<b,x>,a9<b,x>)","b4?()","fI(c)","kk(c)","aW(~)","ar(ar)","b(+(x,b,b),+(x,b,b))","b(+(bF,x),+(bF,x))","+source,weight(b,x)()","b(b,+(ar,ar,b))","E(c)","cv(b,c,b?,c?,cv?)","x(+(bF,x))","b(eF,eF)","b(+(b,b,b),+(b,b,b))","q(cB)","q(+(x,f<b>))","b(+(x,H<cB,f<b>>),+(x,H<cB,f<b>>))","x(bF)","q(f<+(x,f<b>)>)","b(b,bv)","b9(b9,b)","b(+name,part,shape(c,c,f<b>),+name,part,shape(c,c,f<b>))","+count,done,vectors,words(b,b,ar,f<b>)(ar,+done,ids,words(b,f<b>,f<b>),b)","f<b>(c3)","q(c,c)","aW(c,c[E?])","~(n2<f<b>>)","~(f<b>)","bw(c)","bw(c,c,c)","bw(b)","b(bw,bw)","c?(ao)","cv()","aS()","~(aZ{buffer:c?,start:b?,stop:b?})","~({buffer:c?,position:b?})","c(b,b)","cx(bE)","~(af)","U<aZ>()","U<kd>()","U<cy>()","U<f<bE>>()","U<bE>()","~(c{usual:x})","U<cY>()","U<dD>()","U<dC>()","U<de>()","U<dE>()","U<df>()","~(c{letters:b,way:+meaning,sign,usual(c,c,x)?})","~(c,c?)","E?(E?)","h_(c)","cy(c,c,f<bE>,c,c)","bE(c,c,+(c,bl))","+(c,bl)(c,c,c,+(c,bl))","ac<@>?()","+(c,bl)(c)","cY(c,c,c,c)","dD(c,c,c)","dC(c,c,c)","de(c,f<bE>,c,c)","dE(c,c,c,c)","df(c,c,c,bX?,c,c?,c,c)","bX(c,c,+(c,bl))","bX(c,c,+(c,bl),c,+(c,bl))","c(c,c,c)","U<aZ>(ey)","~(aZ)","c(f<b>)","q(q(bW))","~(b,b,jj,b,b)","~(b,@)","b(c{onError:b(c)?,radix:b?})","hE(vX)","aJ(aS)","~(cO)","aW(@,cj)","+(ar,b)(b)","cw(c)","q(H<c,E?>)","ap<aS>(dA[+(b,b)?])"],
+types:["~()","q(c)","b(b)","b()","aq()","q(b)","ap<dU>(aq,hV,eX)","ap<dU>(aq,eX)","c(c3)","q(aD)","c(c)","b(b,b)","b(c)","x(x)","~(c,b)","~(E?)","q()","c(bW)","~(c)","~(b)","q(E?)","aW(E,cj)","f<c>()","q(b,b)","c()","x(x,x)","q(bz)","q(+(cs,b,b?))","c(b)","q(bW)","~(ao)","b(c,c)","aW()","U<+(c,bl)>()","q(cO)","~(aD)","~(b4)","~(E,cj)","U<@>()","q(ez)","q(dZ)","~(c,c)","U<c>()","q(@)","b2<c>()","aW(b4)","~(x)","~(E?,E?)","~(@)","q(+end,layers,start(b,H<c,c>,b))","aW(@)","~(c,f<c>)","q(c,b)","~(~())","q(aJ)","c(c,c)","q(f<c>)","~(bW,b)","q(bI)","q(fJ)","q(by)","b(d_)","~(b,x)","~(b,b)","f<b>()","q(cs)","~(ar)","c(aD)","b(a9<c,x>,a9<c,x>)","af(af,af)","f<+(ar,ar,b)>(b)","f<b>(c)","q(bW)()","ap<~>()","U<bX>()","q(+printed,read(c,c))","q(+a,b,c,d(b,b,b,b))","b2<b>()","q(ao)","~(b,b,ar,b)","q(q)","q(ag)","f<b>(+source,target(f<b>,f<b>))","@(@)","aS(b)","q(+source,translation(aJ,aJ))","f<b>(f<b>)","~(c,H<c,x>)","a9<c,x>(a9<c,x>,a9<c,x>)","q(bi)","b(+source,sure,word(b,q,b),+source,sure,word(b,q,b))","d_()","~(b,b,b,b)","b?(d_)","b(+(b,b),+(b,b))","b(E?)","ap<~>(b)","q(E?,E?)","b(@,@)","bv(c)","cH(c)","+(c,bl)(c,c,c)","ap<~>(aS)","@(c)","by()","hz()","f<cU>()","~(jr)","aW(E)","k<f<cv>?>(f<c>,f<q>,f<q?>)","b?(c3)","f<c?>()","q(H<c,f<c>>)","b(+(x,f<b>),+(x,f<b>))","q(+data,end,start,type(H<c,c>,b,b,c))","0&()","H<c,E?>(c)","b(dc,dc)","c?(c)","~(c,@)","k<aW>()","@()","~(c,E?)","b(e3,e3)","x()","x(b,b)","b(b,+a,b,c,d(b,b,b,b))","dU(c,aq)","c(f<c>)","aS?(c)","b9(b9,b9)","q(a9<c,c>)","+(c,c,c)(c,c)","aW(~())","b(b,+(c,c,c))","ar(b)","q(f<bz>?)","c(bz)","q(db)","c(+(c,x))","q(c,x)","~(@,cj)","q(aJ,aJ)","aW(q)","ap<E>()","k<x>(x,x)","x(+a,b,c,d(b,b,b,b))","b(b,b?)","~(x(x,x))","x(b9,x)","b(ag,ag)","@(@,c)","b(H<c,b>)","b4()","b(k<b?>)","~(c,b,x)","~(c,+chance,changes(x,f<+printed,read(c,c)>))","c?()","H<c,b>(k<aJ>)","b?(c)","c?(c,c,c,c?)","~(c,c,c)","ap<~>(b,c,f<E?>)","eq()","fD()","H<c,f<b>>()","q(b,c)","H<c,c>()","b(E?[b])","H<c,b>(f<c>,b,b)","b(+(b,b,b2<c>,H<c,c>),+(b,b,b2<c>,H<c,c>))","q(+(b,b2<b>))","a9<b,b>(a9<b,b>,a9<b,b>)","q(a9<b,+(c,b,c)>)","q(a9<b,+(c,c)>)","b(+(c,b),+(c,b))","+(b,H<c,c>)(+(b,H<c,c>))","+(b,H<c,c>)()","+(b,H<c,c>)(+(b,H<c,c>),+(b,H<c,c>))","ap<~>(~)","~(bV,c?)","b?(f<c>,b,b)","e1()","ap<ft>()","b(+heading,ref,text(c,c,c),+heading,ref,text(c,c,c))","q(c9)","q(eO)","a9<c,f<c>>(@,@)","~(f<c>{after:c?})","h0()","b(+(b,+(c,b)),+(b,+(c,b)))","bI(bI?,bI)","f<E>(c)","b(f<E>,f<E>)","b(+(f<E>,+heading,ref,source(c,c,c)),+(f<E>,+heading,ref,source(c,c,c)))","bz()","k8?()","cr(c)","aS(c)","b(bI,bI)","ap<aW>()","q(+before,heading(cr,c))","k<c>(c)","x(+(x,H<c,f<c>>?))","fW(cW)","q(cr)","c3?(b,b)","~(aD{within!q})","fW?(cW)","f<+from,to(b,b)>()","q(cx)","c(cx)","~(E?,f<c>)","ap<fs>()","0&(c,b?)","q(ex)","H<c,c>(f<c>)","c(aD,c)","k<aD>(aD)","b(a9<c,f<b>>,a9<c,f<b>>)","c(cs)","k<+ref,text(c,c)>()","b(+end,n,start(b,b,b),+end,n,start(b,b,b))","~(c,c,c,c,c)","f<c>(aJ)","b(bi)","q(b)()","f<c>(c)","c(bi)","c(H<c,x>)","~(E[cj?])","ap<~>?()","H<c,x>?(c)","ap<aS>(dA{range:+(b,b)?})","ap<aS>()","b(+(b,cC),+(b,cC))","cU()","k3()","~(H<c,H<c,x>>,c)","q(cU)","H<b,0^>(c)<E?>","b(+(b,q),+(b,q))","c(aJ)","ap<aH<f<b>>>(c)","ap<aH<f<b>>>()","aH<f<b>>(aH<f<b>>,x)","ap<aS>(c)","f<c>(b)","~(e0)","+gaps,words(f<c>,f<c>)(aJ,k<b>)","~(f<b>,b,b)","b(b,+from,name,shape,to,type(b,c,f<b>,b,b))","q(+at,name,shape,type(b,c,f<b>,b))","f<b>(f<b>,b)","b(+score,source,target(x,b,b),+score,source,target(x,b,b))","b(+from,name,shape(b,c,f<b>),+from,name,shape(b,c,f<b>))","f<0^>(f<0^>)<E?>","E?(H<c,E?>)","0^(0^,0^)<b9>","c(E?)","ar()","bv(c[b?])","H<c,c>(f<cU>,b)","cw()","a9<b,x>(a9<b,x>,a9<b,x>)","b4?()","fI(c)","kk(c)","aW(~)","ar(ar)","b(+(x,b,b),+(x,b,b))","b(+(bF,x),+(bF,x))","+source,weight(b,x)()","b(b,+(ar,ar,b))","E(c)","cv(b,c,b?,c?,cv?)","x(+(bF,x))","b(eF,eF)","b(+(b,b,b),+(b,b,b))","q(cB)","q(+(x,f<b>))","b(+(x,H<cB,f<b>>),+(x,H<cB,f<b>>))","x(bF)","q(f<+(x,f<b>)>)","b(b,bv)","b9(b9,b)","b(+name,part,shape(c,c,f<b>),+name,part,shape(c,c,f<b>))","+count,done,vectors,words(b,b,ar,f<b>)(ar,+done,ids,words(b,f<b>,f<b>),b)","f<b>(c3)","q(c,c)","aW(c,c[E?])","~(n2<f<b>>)","~(f<b>)","bw(c)","bw(c,c,c)","bw(b)","b(bw,bw)","c?(ao)","cv()","aS()","~(aZ{buffer:c?,start:b?,stop:b?})","~({buffer:c?,position:b?})","c(b,b)","cx(bE)","~(af)","U<aZ>()","U<kd>()","U<cy>()","U<f<bE>>()","U<bE>()","~(c{usual:x})","U<cY>()","U<dD>()","U<dC>()","U<de>()","U<dE>()","U<df>()","~(c{letters:b,way:+meaning,sign,usual(c,c,x)?})","~(c,c?)","E?(E?)","h_(c)","cy(c,c,f<bE>,c,c)","bE(c,c,+(c,bl))","+(c,bl)(c,c,c,+(c,bl))","ac<@>?()","+(c,bl)(c)","cY(c,c,c,c)","dD(c,c,c)","dC(c,c,c)","de(c,f<bE>,c,c)","dE(c,c,c,c)","df(c,c,c,bX?,c,c?,c,c)","bX(c,c,+(c,bl))","bX(c,c,+(c,bl),c,+(c,bl))","c(c,c,c)","U<aZ>(ey)","~(aZ)","c(f<b>)","q(q(bW))","~(b,b,jj,b,b)","~(b,@)","b(c{onError:b(c)?,radix:b?})","hE(vX)","aJ(aS)","~(cO)","aW(@,cj)","+(ar,b)(b)","cw(c)","q(H<c,E?>)","ap<aS>(dA[+(b,b)?])"],
 interceptorsByTag:null,
 leafTags:null,
 arrayRti:Symbol("$ti"),
-rttc:{"1;":a=>b=>b instanceof A.kL&&a.b(b.a),"2;":(a,b)=>c=>c instanceof A.i&&a.b(c.a)&&b.b(c.b),"2;after,before":(a,b)=>c=>c instanceof A.id&&a.b(c.a)&&b.b(c.b),"2;at,n":(a,b)=>c=>c instanceof A.kM&&a.b(c.a)&&b.b(c.b),"2;at,notes":(a,b)=>c=>c instanceof A.f7&&a.b(c.a)&&b.b(c.b),"2;before,heading":(a,b)=>c=>c instanceof A.kN&&a.b(c.a)&&b.b(c.b),"2;bytes,same":(a,b)=>c=>c instanceof A.kO&&a.b(c.a)&&b.b(c.b),"2;bytes,warnings":(a,b)=>c=>c instanceof A.ie&&a.b(c.a)&&b.b(c.b),"2;chance,changes":(a,b)=>c=>c instanceof A.kP&&a.b(c.a)&&b.b(c.b),"2;cited,ref":(a,b)=>c=>c instanceof A.ig&&a.b(c.a)&&b.b(c.b),"2;cluster,last":(a,b)=>c=>c instanceof A.kQ&&a.b(c.a)&&b.b(c.b),"2;column,line":(a,b)=>c=>c instanceof A.h6&&a.b(c.a)&&b.b(c.b),"2;described,number":(a,b)=>c=>c instanceof A.kR&&a.b(c.a)&&b.b(c.b),"2;domains,senses":(a,b)=>c=>c instanceof A.kS&&a.b(c.a)&&b.b(c.b),"2;end,runes":(a,b)=>c=>c instanceof A.ih&&a.b(c.a)&&b.b(c.b),"2;findsNames,read":(a,b)=>c=>c instanceof A.ii&&a.b(c.a)&&b.b(c.b),"2;form,lemma":(a,b)=>c=>c instanceof A.ij&&a.b(c.a)&&b.b(c.b),"2;from,to":(a,b)=>c=>c instanceof A.f8&&a.b(c.a)&&b.b(c.b),"2;gaps,words":(a,b)=>c=>c instanceof A.h7&&a.b(c.a)&&b.b(c.b),"2;heading,kind":(a,b)=>c=>c instanceof A.ik&&a.b(c.a)&&b.b(c.b),"2;ids,words":(a,b)=>c=>c instanceof A.kT&&a.b(c.a)&&b.b(c.b),"2;letters,signs":(a,b)=>c=>c instanceof A.kU&&a.b(c.a)&&b.b(c.b),"2;links,text":(a,b)=>c=>c instanceof A.il&&a.b(c.a)&&b.b(c.b),"2;list,open":(a,b)=>c=>c instanceof A.im&&a.b(c.a)&&b.b(c.b),"2;local,prefix":(a,b)=>c=>c instanceof A.io&&a.b(c.a)&&b.b(c.b),"2;marked,marks":(a,b)=>c=>c instanceof A.kV&&a.b(c.a)&&b.b(c.b),"2;marks,runs":(a,b)=>c=>c instanceof A.kW&&a.b(c.a)&&b.b(c.b),"2;marks,text":(a,b)=>c=>c instanceof A.kX&&a.b(c.a)&&b.b(c.b),"2;name,part":(a,b)=>c=>c instanceof A.kY&&a.b(c.a)&&b.b(c.b),"2;name,shape":(a,b)=>c=>c instanceof A.ip&&a.b(c.a)&&b.b(c.b),"2;node,start":(a,b)=>c=>c instanceof A.iq&&a.b(c.a)&&b.b(c.b),"2;number,rest":(a,b)=>c=>c instanceof A.kZ&&a.b(c.a)&&b.b(c.b),"2;number,sign":(a,b)=>c=>c instanceof A.e6&&a.b(c.a)&&b.b(c.b),"2;part,text":(a,b)=>c=>c instanceof A.h8&&a.b(c.a)&&b.b(c.b),"2;pos,text":(a,b)=>c=>c instanceof A.ir&&a.b(c.a)&&b.b(c.b),"2;printed,read":(a,b)=>c=>c instanceof A.l_&&a.b(c.a)&&b.b(c.b),"2;ref,text":(a,b)=>c=>c instanceof A.h9&&a.b(c.a)&&b.b(c.b),"2;restored,text":(a,b)=>c=>c instanceof A.l0&&a.b(c.a)&&b.b(c.b),"2;shift,slope":(a,b)=>c=>c instanceof A.ha&&a.b(c.a)&&b.b(c.b),"2;source,target":(a,b)=>c=>c instanceof A.e7&&a.b(c.a)&&b.b(c.b),"2;source,translation":(a,b)=>c=>c instanceof A.hb&&a.b(c.a)&&b.b(c.b),"2;source,weight":(a,b)=>c=>c instanceof A.l1&&a.b(c.a)&&b.b(c.b),"2;surfaces,zones":(a,b)=>c=>c instanceof A.l2&&a.b(c.a)&&b.b(c.b),"2;text,words":(a,b)=>c=>c instanceof A.l3&&a.b(c.a)&&b.b(c.b),"2;x,y":(a,b)=>c=>c instanceof A.l4&&a.b(c.a)&&b.b(c.b),"3;":(a,b,c)=>d=>d instanceof A.K&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;analysis,name,text":(a,b,c)=>d=>d instanceof A.l5&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;at,data,type":(a,b,c)=>d=>d instanceof A.e8&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;bbox,id,surfaceId":(a,b,c)=>d=>d instanceof A.l6&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;between,end,start":(a,b,c)=>d=>d instanceof A.l7&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;done,ids,words":(a,b,c)=>d=>d instanceof A.is&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;end,layers,start":(a,b,c)=>d=>d instanceof A.cP&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;end,n,start":(a,b,c)=>d=>d instanceof A.hc&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;end,ref,start":(a,b,c)=>d=>d instanceof A.f9&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;form,from,to":(a,b,c)=>d=>d instanceof A.l8&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;from,letters,to":(a,b,c)=>d=>d instanceof A.l9&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;from,name,shape":(a,b,c)=>d=>d instanceof A.la&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;heading,ref,source":(a,b,c)=>d=>d instanceof A.it&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;heading,ref,text":(a,b,c)=>d=>d instanceof A.iu&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;meaning,sign,usual":(a,b,c)=>d=>d instanceof A.dh&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;name,part,shape":(a,b,c)=>d=>d instanceof A.lb&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;name,shape,type":(a,b,c)=>d=>d instanceof A.iv&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;part,shape,width":(a,b,c)=>d=>d instanceof A.lc&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;score,source,target":(a,b,c)=>d=>d instanceof A.ld&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;source,sure,word":(a,b,c)=>d=>d instanceof A.eG&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;source,translation,weight":(a,b,c)=>d=>d instanceof A.le&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;source,translation,width":(a,b,c)=>d=>d instanceof A.lf&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"4;":a=>b=>b instanceof A.hd&&A.bU(a,b.a),"4;a,b,c,d":a=>b=>b instanceof A.he&&A.bU(a,b.a),"4;add,read,sources,text":a=>b=>b instanceof A.lg&&A.bU(a,b.a),"4;at,name,shape,type":a=>b=>b instanceof A.lh&&A.bU(a,b.a),"4;count,done,vectors,words":a=>b=>b instanceof A.li&&A.bU(a,b.a),"4;data,end,start,type":a=>b=>b instanceof A.iw&&A.bU(a,b.a),"4;directions,helpers,source,translation":a=>b=>b instanceof A.lj&&A.bU(a,b.a),"4;end,from,start,to":a=>b=>b instanceof A.lk&&A.bU(a,b.a),"4;from,to,tried,won":a=>b=>b instanceof A.ll&&A.bU(a,b.a),"4;map,pieces,scores,types":a=>b=>b instanceof A.lm&&A.bU(a,b.a),"4;nth,reading,ref,word":a=>b=>b instanceof A.ln&&A.bU(a,b.a),"4;passages,readBy,rules,surer":a=>b=>b instanceof A.lo&&A.bU(a,b.a),"5;":a=>b=>b instanceof A.lp&&A.bU(a,b.a),"5;chance,changes,expected,lead,word":a=>b=>b instanceof A.lq&&A.bU(a,b.a),"5;from,name,shape,to,type":a=>b=>b instanceof A.ix&&A.bU(a,b.a),"5;height,id,image,n,width":a=>b=>b instanceof A.lr&&A.bU(a,b.a),"6;":a=>b=>b instanceof A.ls&&A.bU(a,b.a),"7;gloss,headword,laneHeadword,pos,root,rootGloss,rootWord":a=>b=>b instanceof A.iy&&A.bU(a,b.a),"8;":a=>b=>b instanceof A.lt&&A.bU(a,b.a),"8;attended,down,forwarded,k,o,q,up,v":a=>b=>b instanceof A.lu&&A.bU(a,b.a),"8;down,norm1,norm2,out,qkv,scale1,scale2,up":a=>b=>b instanceof A.lv&&A.bU(a,b.a)}}
-A.VY(v.typeUniverse,JSON.parse('{"em":"eU","nf":"eU","f2":"eU","a1T":"eX","jl":{"b1":[],"q":[],"aX":[]},"jm":{"b1":[],"aW":[],"aX":[]},"jo":{"b1":[],"b4":[]},"eU":{"b1":[],"b4":[]},"fA":{"b1":[]},"fB":{"b1":[]},"y":{"f":["1"],"a3":["1"],"b1":[],"b4":[],"k":["1"],"ca":["1"]},"mB":{"jP":[]},"rM":{"y":["1"],"f":["1"],"a3":["1"],"b1":[],"b4":[],"k":["1"],"ca":["1"]},"bq":{"al":["1"]},"hD":{"x":[],"b9":[],"b1":[],"cT":["b9"]},"hC":{"x":[],"b":[],"b9":[],"b1":[],"cT":["b9"],"aX":[]},"jn":{"x":[],"b9":[],"b1":[],"cT":["b9"],"aX":[]},"eT":{"c":[],"b1":[],"cT":["c"],"ne":[],"ca":["@"],"aX":[]},"kq":{"Kr":[]},"dG":{"Kr":[]},"f6":{"k":["2"]},"j8":{"al":["2"]},"fo":{"f6":["1","2"],"k":["2"],"k.E":"2"},"kt":{"fo":["1","2"],"f6":["1","2"],"a3":["2"],"k":["2"],"k.E":"2"},"ko":{"G":["2"],"f":["2"],"f6":["1","2"],"a3":["2"],"k":["2"]},"cm":{"ko":["1","2"],"G":["2"],"f":["2"],"f6":["1","2"],"a3":["2"],"k":["2"],"G.E":"2","k.E":"2"},"fq":{"am":["3","4"],"H":["3","4"],"am.K":"3","am.V":"4"},"dW":{"bc":[]},"bO":{"G":["b"],"c5":["b"],"f":["b"],"a3":["b"],"k":["b"],"G.E":"b","c5.E":"b"},"a3":{"k":["1"]},"X":{"a3":["1"],"k":["1"]},"aR":{"X":["1"],"a3":["1"],"k":["1"],"X.E":"1","k.E":"1"},"R":{"al":["1"]},"cq":{"k":["2"],"k.E":"2"},"fw":{"cq":["1","2"],"a3":["2"],"k":["2"],"k.E":"2"},"jx":{"al":["2"]},"ah":{"X":["2"],"a3":["2"],"k":["2"],"X.E":"2","k.E":"2"},"C":{"k":["1"],"k.E":"1"},"ak":{"al":["1"]},"ds":{"k":["2"],"k.E":"2"},"jf":{"al":["2"]},"fQ":{"k":["1"],"k.E":"1"},"jc":{"fQ":["1"],"a3":["1"],"k":["1"],"k.E":"1"},"fR":{"al":["1"]},"fS":{"k":["1"],"k.E":"1"},"fT":{"al":["1"]},"es":{"k":["1"],"k.E":"1"},"hy":{"es":["1"],"a3":["1"],"k":["1"],"k.E":"1"},"jX":{"al":["1"]},"ek":{"a3":["1"],"k":["1"],"k.E":"1"},"jd":{"al":["1"]},"fy":{"k":["1"],"k.E":"1"},"fz":{"al":["1"]},"aY":{"k":["1"],"k.E":"1"},"ew":{"al":["1"]},"ep":{"k":["1"],"k.E":"1"},"jG":{"al":["1"]},"du":{"k":["+(b,1)"],"k.E":"+(b,1)"},"fv":{"du":["1"],"a3":["+(b,1)"],"k":["+(b,1)"],"k.E":"+(b,1)"},"p":{"al":["+(b,1)"]},"hU":{"G":["1"],"c5":["1"],"f":["1"],"a3":["1"],"k":["1"]},"bD":{"X":["1"],"a3":["1"],"k":["1"],"X.E":"1","k.E":"1"},"kL":{"ic":[],"Y":[]},"i":{"at":[],"Y":[]},"id":{"at":[],"Y":[]},"kM":{"at":[],"Y":[]},"f7":{"at":[],"Y":[]},"kN":{"at":[],"Y":[]},"kO":{"at":[],"Y":[]},"ie":{"at":[],"Y":[]},"kP":{"at":[],"Y":[]},"ig":{"at":[],"Y":[]},"kQ":{"at":[],"Y":[]},"h6":{"at":[],"Y":[]},"kR":{"at":[],"Y":[]},"kS":{"at":[],"Y":[]},"ih":{"at":[],"Y":[]},"ii":{"at":[],"Y":[]},"ij":{"at":[],"Y":[]},"f8":{"at":[],"Y":[]},"h7":{"at":[],"Y":[]},"ik":{"at":[],"Y":[]},"kT":{"at":[],"Y":[]},"kU":{"at":[],"Y":[]},"il":{"at":[],"Y":[]},"im":{"at":[],"Y":[]},"io":{"at":[],"Y":[]},"kV":{"at":[],"Y":[]},"kW":{"at":[],"Y":[]},"kX":{"at":[],"Y":[]},"kY":{"at":[],"Y":[]},"ip":{"at":[],"Y":[]},"iq":{"at":[],"Y":[]},"kZ":{"at":[],"Y":[]},"e6":{"at":[],"Y":[]},"h8":{"at":[],"Y":[]},"ir":{"at":[],"Y":[]},"l_":{"at":[],"Y":[]},"h9":{"at":[],"Y":[]},"l0":{"at":[],"Y":[]},"ha":{"at":[],"Y":[]},"e7":{"at":[],"Y":[]},"hb":{"at":[],"Y":[]},"l1":{"at":[],"Y":[]},"l2":{"at":[],"Y":[]},"l3":{"at":[],"Y":[]},"l4":{"at":[],"Y":[]},"K":{"bh":[],"Y":[]},"l5":{"bh":[],"Y":[]},"e8":{"bh":[],"Y":[]},"l6":{"bh":[],"Y":[]},"l7":{"bh":[],"Y":[]},"is":{"bh":[],"Y":[]},"cP":{"bh":[],"Y":[]},"hc":{"bh":[],"Y":[]},"f9":{"bh":[],"Y":[]},"l8":{"bh":[],"Y":[]},"l9":{"bh":[],"Y":[]},"la":{"bh":[],"Y":[]},"it":{"bh":[],"Y":[]},"iu":{"bh":[],"Y":[]},"dh":{"bh":[],"Y":[]},"lb":{"bh":[],"Y":[]},"iv":{"bh":[],"Y":[]},"lc":{"bh":[],"Y":[]},"ld":{"bh":[],"Y":[]},"eG":{"bh":[],"Y":[]},"le":{"bh":[],"Y":[]},"lf":{"bh":[],"Y":[]},"hd":{"bn":[],"Y":[]},"he":{"bn":[],"Y":[]},"lg":{"bn":[],"Y":[]},"lh":{"bn":[],"Y":[]},"li":{"bn":[],"Y":[]},"iw":{"bn":[],"Y":[]},"lj":{"bn":[],"Y":[]},"lk":{"bn":[],"Y":[]},"ll":{"bn":[],"Y":[]},"lm":{"bn":[],"Y":[]},"ln":{"bn":[],"Y":[]},"lo":{"bn":[],"Y":[]},"lp":{"bn":[],"Y":[]},"lq":{"bn":[],"Y":[]},"ix":{"bn":[],"Y":[]},"lr":{"bn":[],"Y":[]},"ls":{"bn":[],"Y":[]},"iy":{"bn":[],"Y":[]},"lt":{"bn":[],"Y":[]},"lu":{"bn":[],"Y":[]},"lv":{"bn":[],"Y":[]},"hw":{"H":["1","2"]},"T":{"hw":["1","2"],"H":["1","2"]},"h3":{"k":["1"],"k.E":"1"},"eE":{"al":["1"]},"bd":{"hw":["1","2"],"H":["1","2"]},"hx":{"e_":["1"],"b2":["1"],"a3":["1"],"k":["1"]},"Z":{"hx":["1"],"e_":["1"],"b2":["1"],"a3":["1"],"k":["1"]},"bC":{"hx":["1"],"e_":["1"],"b2":["1"],"a3":["1"],"k":["1"]},"mz":{"cn":[],"el":[]},"eR":{"cn":[],"el":[]},"jH":{"eu":[],"bc":[]},"mD":{"bc":[]},"nE":{"bc":[]},"lx":{"cj":[]},"cn":{"el":[]},"mf":{"cn":[],"el":[]},"mg":{"cn":[],"el":[]},"nx":{"cn":[],"el":[]},"nt":{"cn":[],"el":[]},"hs":{"cn":[],"el":[]},"np":{"bc":[]},"co":{"am":["1","2"],"mR":["1","2"],"H":["1","2"],"am.K":"1","am.V":"2"},"aL":{"a3":["1"],"k":["1"],"k.E":"1"},"cp":{"al":["1"]},"aV":{"a3":["1"],"k":["1"],"k.E":"1"},"dw":{"al":["1"]},"a_":{"a3":["a9<1,2>"],"k":["a9<1,2>"],"k.E":"a9<1,2>"},"cb":{"al":["a9<1,2>"]},"jq":{"co":["1","2"],"am":["1","2"],"mR":["1","2"],"H":["1","2"],"am.K":"1","am.V":"2"},"fC":{"co":["1","2"],"am":["1","2"],"mR":["1","2"],"H":["1","2"],"am.K":"1","am.V":"2"},"at":{"Y":[]},"ic":{"Y":[]},"bh":{"Y":[]},"bn":{"Y":[]},"dV":{"cr":[],"ne":[]},"ib":{"cs":[],"c3":[]},"oe":{"k":["cs"],"k.E":"cs"},"as":{"al":["cs"]},"hR":{"c3":[]},"oL":{"k":["c3"],"k.E":"c3"},"oM":{"al":["c3"]},"hH":{"eX":[],"b1":[],"b4":[],"j6":[],"aX":[]},"eX":{"b1":[],"b4":[],"j6":[],"aX":[]},"hJ":{"G":["bQ"],"f":["bQ"],"a3":["bQ"],"k":["bQ"],"b8":["bQ"],"aX":[],"G.E":"bQ","b8.E":"bQ"},"oW":{"G":["bQ"],"c5":["bQ"],"f":["bQ"],"a3":["bQ"],"k":["bQ"],"b8":["bQ"],"aX":[],"G.E":"bQ","b8.E":"bQ","c5.E":"bQ"},"jC":{"b1":[],"b4":[]},"oX":{"j6":[]},"n5":{"Kq":[],"b1":[],"b4":[],"aX":[]},"cc":{"cV":["1"],"b1":[],"b4":[],"ca":["1"]},"eY":{"G":["x"],"cc":["x"],"f":["x"],"cV":["x"],"a3":["x"],"b1":[],"b4":[],"ca":["x"],"k":["x"],"b8":["x"]},"cX":{"G":["b"],"cc":["b"],"f":["b"],"cV":["b"],"a3":["b"],"b1":[],"b4":[],"ca":["b"],"k":["b"],"b8":["b"]},"fL":{"eY":[],"ar":[],"G":["x"],"cc":["x"],"f":["x"],"cV":["x"],"a3":["x"],"b1":[],"b4":[],"ca":["x"],"k":["x"],"b8":["x"],"aX":[],"G.E":"x","b8.E":"x"},"jA":{"eY":[],"hz":[],"G":["x"],"cc":["x"],"f":["x"],"cV":["x"],"a3":["x"],"b1":[],"b4":[],"ca":["x"],"k":["x"],"b8":["x"],"aX":[],"G.E":"x","b8.E":"x"},"n6":{"cX":[],"jj":[],"G":["b"],"cc":["b"],"f":["b"],"cV":["b"],"a3":["b"],"b1":[],"b4":[],"ca":["b"],"k":["b"],"b8":["b"],"aX":[],"G.E":"b","b8.E":"b"},"jB":{"cX":[],"cU":[],"G":["b"],"cc":["b"],"f":["b"],"cV":["b"],"a3":["b"],"b1":[],"b4":[],"ca":["b"],"k":["b"],"b8":["b"],"aX":[],"G.E":"b","b8.E":"b"},"n7":{"cX":[],"rJ":[],"G":["b"],"cc":["b"],"f":["b"],"cV":["b"],"a3":["b"],"b1":[],"b4":[],"ca":["b"],"k":["b"],"b8":["b"],"aX":[],"G.E":"b","b8.E":"b"},"jD":{"cX":[],"k3":[],"G":["b"],"cc":["b"],"f":["b"],"cV":["b"],"a3":["b"],"b1":[],"b4":[],"ca":["b"],"k":["b"],"b8":["b"],"aX":[],"G.E":"b","b8.E":"b"},"jE":{"cX":[],"nC":[],"G":["b"],"cc":["b"],"f":["b"],"cV":["b"],"a3":["b"],"b1":[],"b4":[],"ca":["b"],"k":["b"],"b8":["b"],"aX":[],"G.E":"b","b8.E":"b"},"jF":{"cX":[],"xi":[],"G":["b"],"cc":["b"],"f":["b"],"cV":["b"],"a3":["b"],"b1":[],"b4":[],"ca":["b"],"k":["b"],"b8":["b"],"aX":[],"G.E":"b","b8.E":"b"},"eZ":{"cX":[],"aS":[],"G":["b"],"cc":["b"],"f":["b"],"cV":["b"],"a3":["b"],"b1":[],"b4":[],"ca":["b"],"k":["b"],"b8":["b"],"aX":[],"G.E":"b","b8.E":"b"},"hI":{"bQ":[]},"os":{"bc":[]},"iE":{"eu":[],"bc":[]},"ac":{"ap":["1"]},"eP":{"bk":["1"]},"n2":{"fO":["1"],"eP":["1"],"bk":["1"]},"bg":{"dz":["1"],"cM":["1"],"cL":["1"],"bg.T":"1"},"a4":{"al":["1"]},"W":{"k":["1"],"k.E":"1"},"br":{"bc":[]},"kl":{"cK":["1"],"iC":["1"],"aH":["1"],"aH.T":"1"},"e5":{"eB":["1"],"bg":["1"],"dz":["1"],"cM":["1"],"cL":["1"],"bg.T":"1"},"e4":{"fO":["1"],"eP":["1"],"bk":["1"],"iB":["1"],"cM":["1"],"cL":["1"]},"ly":{"e4":["1"],"fO":["1"],"eP":["1"],"bk":["1"],"iB":["1"],"cM":["1"],"cL":["1"]},"cA":{"kp":["1"]},"fP":{"aH":["1"]},"fb":{"fO":["1"],"eP":["1"],"bk":["1"],"iB":["1"],"cM":["1"],"cL":["1"]},"dg":{"kj":["1"],"fb":["1"],"fO":["1"],"eP":["1"],"bk":["1"],"iB":["1"],"cM":["1"],"cL":["1"]},"iD":{"oP":["1"],"fb":["1"],"fO":["1"],"eP":["1"],"bk":["1"],"iB":["1"],"cM":["1"],"cL":["1"]},"cK":{"iC":["1"],"aH":["1"],"aH.T":"1"},"eB":{"bg":["1"],"dz":["1"],"cM":["1"],"cL":["1"],"bg.T":"1"},"d2":{"od":["1"]},"iC":{"aH":["1"]},"eC":{"eD":["1"]},"i4":{"eD":["@"]},"oo":{"eD":["@"]},"i6":{"dz":["1"]},"bS":{"UN":["1"]},"ku":{"aH":["1"],"aH.T":"1"},"kF":{"aH":["1"],"aH.T":"1"},"kG":{"dg":["1"],"kj":["1"],"fb":["1"],"n2":["1"],"fO":["1"],"eP":["1"],"bk":["1"],"iB":["1"],"cM":["1"],"cL":["1"]},"kv":{"aH":["2"]},"i7":{"bg":["2"],"dz":["2"],"cM":["2"],"cL":["2"],"bg.T":"2"},"kE":{"kv":["1","2"],"aH":["2"],"aH.T":"2"},"kx":{"am":["1","2"],"H":["1","2"]},"kz":{"kx":["1","2"],"am":["1","2"],"H":["1","2"],"am.K":"1","am.V":"2"},"h2":{"a3":["1"],"k":["1"],"k.E":"1"},"ky":{"al":["1"]},"i9":{"co":["1","2"],"am":["1","2"],"mR":["1","2"],"H":["1","2"],"am.K":"1","am.V":"2"},"cN":{"iz":["1"],"e_":["1"],"KE":["1"],"b2":["1"],"a3":["1"],"k":["1"]},"ia":{"cN":["1"],"iz":["1"],"e_":["1"],"KE":["1"],"b2":["1"],"a3":["1"],"k":["1"]},"d0":{"al":["1"]},"f3":{"G":["1"],"c5":["1"],"f":["1"],"a3":["1"],"k":["1"],"G.E":"1","c5.E":"1"},"G":{"f":["1"],"a3":["1"],"k":["1"]},"am":{"H":["1","2"]},"kC":{"a3":["2"],"k":["2"],"k.E":"2"},"kD":{"al":["2"]},"e_":{"b2":["1"],"a3":["1"],"k":["1"]},"iz":{"e_":["1"],"b2":["1"],"a3":["1"],"k":["1"]},"ov":{"am":["c","@"],"H":["c","@"],"am.K":"c","am.V":"@"},"ow":{"X":["c"],"a3":["c"],"k":["c"],"X.E":"c","k.E":"c"},"m0":{"fx":[],"eh":["c","f<b>"]},"oV":{"c0":["c","f<b>"]},"m1":{"c0":["c","f<b>"]},"oU":{"c0":["f<b>","c"]},"j4":{"c0":["f<b>","c"]},"m6":{"eh":["f<b>","c"]},"m8":{"c0":["f<b>","c"]},"m7":{"c0":["c","f<b>"]},"mc":{"bk":["f<b>"]},"km":{"bk":["f<b>"]},"fx":{"eh":["c","f<b>"]},"js":{"bc":[]},"mF":{"bc":[]},"mE":{"eh":["E?","c"]},"mH":{"c0":["E?","c"]},"mG":{"c0":["c","E?"]},"mJ":{"fx":[],"eh":["c","f<b>"]},"mL":{"c0":["c","f<b>"]},"mK":{"c0":["f<b>","c"]},"nG":{"fx":[],"eh":["c","f<b>"]},"nH":{"c0":["c","f<b>"]},"k7":{"c0":["f<b>","c"]},"fu":{"cT":["fu"]},"x":{"b9":[],"cT":["b9"]},"dr":{"cT":["dr"]},"b":{"b9":[],"cT":["b9"]},"f":{"a3":["1"],"k":["1"]},"b9":{"cT":["b9"]},"cr":{"ne":[]},"cs":{"c3":[]},"b2":{"a3":["1"],"k":["1"]},"c":{"cT":["c"],"ne":[]},"m2":{"bc":[]},"eu":{"bc":[]},"d8":{"bc":[]},"f1":{"bc":[]},"ji":{"f1":[],"bc":[]},"k5":{"bc":[]},"nD":{"bc":[]},"cu":{"bc":[]},"mh":{"bc":[]},"nb":{"bc":[]},"jZ":{"bc":[]},"kw":{"X":["1"],"a3":["1"],"k":["1"],"X.E":"1","k.E":"1"},"oO":{"cj":[]},"aQ":{"k":["b"],"k.E":"b"},"ct":{"al":["b"]},"aa":{"UP":[]},"lD":{"dA":[]},"di":{"dA":[]},"om":{"dA":[]},"rJ":{"f":["b"],"a3":["b"],"k":["b"]},"aS":{"f":["b"],"a3":["b"],"k":["b"]},"xi":{"f":["b"],"a3":["b"],"k":["b"]},"jj":{"f":["b"],"a3":["b"],"k":["b"]},"k3":{"f":["b"],"a3":["b"],"k":["b"]},"cU":{"f":["b"],"a3":["b"],"k":["b"]},"nC":{"f":["b"],"a3":["b"],"k":["b"]},"ar":{"f":["x"],"a3":["x"],"k":["x"]},"hz":{"f":["x"],"a3":["x"],"k":["x"]},"TJ":{"f":["bQ"],"a3":["bQ"],"k":["bQ"]},"m_":{"k":["bI"],"k.E":"bI"},"ma":{"dZ":[]},"ye":{"dZ":[]},"o4":{"jg":[]},"o6":{"V":[]},"o7":{"V":[]},"o8":{"V":[]},"o9":{"V":[]},"oa":{"V":[]},"oc":{"V":[]},"jt":{"dZ":[]},"ee":{"V":[]},"eL":{"V":[]},"j2":{"V":[]},"hq":{"V":[]},"j3":{"V":[]},"hr":{"V":[]},"vB":{"dZ":[]},"mr":{"jg":[]},"ci":{"my":[]},"dY":{"dZ":[]},"i5":{"k":["1"]},"ja":{"f":["1"],"i5":["1"],"a3":["1"],"k":["1"]},"oA":{"Ks":[]},"kr":{"vX":[]},"on":{"My":[]},"ml":{"bk":["dT"]},"mu":{"c0":["f<b>","dT"]},"mv":{"bk":["f<b>"]},"oI":{"c0":["f<b>","dT"]},"oK":{"bk":["f<b>"]},"oJ":{"bk":["f<b>"]},"mO":{"bs":[]},"nq":{"bs":[]},"mN":{"bs":[]},"mM":{"bs":[]},"n3":{"Kp":[]},"nA":{"Kp":[]},"nn":{"bs":[]},"ms":{"bs":[]},"m5":{"bs":[]},"nr":{"bs":[]},"hS":{"bs":[]},"nB":{"bs":[]},"nc":{"bs":[]},"n4":{"bs":[]},"nz":{"bs":[]},"kn":{"k0":[]},"or":{"ey":[]},"lw":{"cC":[]},"i3":{"ol":[]},"i2":{"ol":[]},"ok":{"cC":[]},"oF":{"cC":[]},"ex":{"db":[]},"bf":{"db":[]},"hG":{"db":[]},"ch":{"db":[]},"en":{"db":[]},"op":{"bk":["dT"]},"ng":{"ny":[]},"oZ":{"ny":[]},"iA":{"ny":[]},"ft":{"Nr":[]},"fs":{"MD":[]},"m9":{"Ks":[]},"ht":{"Ks":[]},"hu":{"fP":["f<b>"],"aH":["f<b>"],"aH.T":"f<b>","fP.T":"f<b>"},"nl":{"j5":[]},"nv":{"e0":[]},"nd":{"V":[]},"af":{"dS":[]},"jN":{"dS":[]},"aK":{"dS":[]},"a2":{"vp":["1"],"U":["1"]},"eQ":{"bP":["~","c"],"U":["c"],"bP.T":"~"},"jw":{"bP":["1","2"],"U":["2"],"bP.T":"1"},"jW":{"dq":[]},"ej":{"dq":[]},"mW":{"dq":[]},"n9":{"dq":[]},"bw":{"dq":[]},"nj":{"dq":[]},"nI":{"dq":[]},"j9":{"fF":["1","1"],"U":["1"],"fF.R":"1"},"bP":{"U":["2"]},"jQ":{"U":["+(1,2)"]},"jR":{"U":["+(1,2,3)"]},"jS":{"U":["+(1,2,3,4)"]},"jT":{"U":["+(1,2,3,4,5)"]},"jU":{"U":["+(1,2,3,4,5,6,7,8)"]},"fF":{"U":["2"]},"dx":{"bP":["1","1"],"U":["1"],"bP.T":"1"},"jY":{"bP":["1","1"],"U":["1"],"bP.T":"1"},"mn":{"U":["~"]},"eO":{"U":["1"]},"me":{"U":["c"]},"hP":{"U":["c"]},"lY":{"U":["c"]},"nw":{"U":["c"]},"k4":{"U":["c"]},"lZ":{"U":["c"]},"nk":{"U":["c"]},"cI":{"ju":["1"],"fN":["1","f<1>"],"bP":["1","f<1>"],"U":["f<1>"],"bP.T":"1"},"ju":{"fN":["1","f<1>"],"bP":["1","f<1>"],"U":["f<1>"]},"jL":{"fN":["1","f<1>"],"bP":["1","f<1>"],"U":["f<1>"],"bP.T":"1"},"fN":{"bP":["1","2"],"U":["2"]},"jK":{"al":["1"]},"fY":{"ey":[]},"nZ":{"V":[]},"o0":{"V":[]},"hW":{"k":["ao"],"k.E":"ao"},"nJ":{"al":["ao"]},"b3":{"k":["ao"],"k.E":"ao"},"k9":{"al":["ao"]},"cx":{"bm":["ao"],"ao":[],"bY":[],"ez":[],"bm.T":"ao"},"dd":{"bm":["ao"],"ao":[],"bY":[],"bm.T":"ao"},"nM":{"bm":["ao"],"ao":[],"bY":[],"bm.T":"ao"},"nN":{"bm":["ao"],"ao":[],"bY":[]},"nO":{"bm":["ao"],"hZ":[],"ao":[],"bY":[],"bm.T":"ao"},"nP":{"bm":["ao"],"ao":[],"bY":[],"bm.T":"ao"},"nQ":{"ao":[],"f4":["ao"],"bY":[],"f4.T":"ao"},"aD":{"bm":["ao"],"hZ":[],"ao":[],"f4":["ao"],"bY":[],"ez":[],"bm.T":"ao","f4.T":"ao"},"ao":{"bY":[]},"o_":{"bm":["ao"],"ao":[],"bY":[],"bm.T":"ao"},"cz":{"bm":["ao"],"ao":[],"bY":[],"bm.T":"ao"},"hX":{"U":["c"]},"kb":{"bY":[]},"lG":{"kb":[],"bY":[]},"nX":{"U":["c"]},"kc":{"ja":["1"],"f":["1"],"i5":["1"],"a3":["1"],"k":["1"]},"o2":{"o1":[]},"nR":{"c0":["f<aZ>","c"]},"pg":{"fZ":[],"bk":["f<aZ>"]},"pm":{"fZ":[],"bk":["f<aZ>"]},"dC":{"aZ":[]},"dD":{"aZ":[]},"de":{"aZ":[]},"df":{"aZ":[]},"cY":{"aZ":[],"eA":[]},"dE":{"aZ":[]},"cy":{"aZ":[],"eA":[]},"kd":{"aZ":[]},"h_":{"kd":[],"aZ":[]},"nS":{"k":["aZ"],"k.E":"aZ"},"fr":{"bk":["1"]},"bE":{"eA":[]},"vp":{"U":["1"]}}'))
+rttc:{"1;":a=>b=>b instanceof A.kL&&a.b(b.a),"2;":(a,b)=>c=>c instanceof A.i&&a.b(c.a)&&b.b(c.b),"2;after,before":(a,b)=>c=>c instanceof A.id&&a.b(c.a)&&b.b(c.b),"2;at,n":(a,b)=>c=>c instanceof A.kM&&a.b(c.a)&&b.b(c.b),"2;at,notes":(a,b)=>c=>c instanceof A.eG&&a.b(c.a)&&b.b(c.b),"2;before,heading":(a,b)=>c=>c instanceof A.kN&&a.b(c.a)&&b.b(c.b),"2;bytes,same":(a,b)=>c=>c instanceof A.kO&&a.b(c.a)&&b.b(c.b),"2;bytes,warnings":(a,b)=>c=>c instanceof A.ie&&a.b(c.a)&&b.b(c.b),"2;chance,changes":(a,b)=>c=>c instanceof A.kP&&a.b(c.a)&&b.b(c.b),"2;cited,ref":(a,b)=>c=>c instanceof A.ig&&a.b(c.a)&&b.b(c.b),"2;cluster,last":(a,b)=>c=>c instanceof A.kQ&&a.b(c.a)&&b.b(c.b),"2;column,line":(a,b)=>c=>c instanceof A.h6&&a.b(c.a)&&b.b(c.b),"2;described,number":(a,b)=>c=>c instanceof A.kR&&a.b(c.a)&&b.b(c.b),"2;domains,senses":(a,b)=>c=>c instanceof A.kS&&a.b(c.a)&&b.b(c.b),"2;end,runes":(a,b)=>c=>c instanceof A.ih&&a.b(c.a)&&b.b(c.b),"2;findsNames,read":(a,b)=>c=>c instanceof A.ii&&a.b(c.a)&&b.b(c.b),"2;form,lemma":(a,b)=>c=>c instanceof A.ij&&a.b(c.a)&&b.b(c.b),"2;from,to":(a,b)=>c=>c instanceof A.f8&&a.b(c.a)&&b.b(c.b),"2;gaps,words":(a,b)=>c=>c instanceof A.h7&&a.b(c.a)&&b.b(c.b),"2;heading,kind":(a,b)=>c=>c instanceof A.ik&&a.b(c.a)&&b.b(c.b),"2;ids,words":(a,b)=>c=>c instanceof A.kT&&a.b(c.a)&&b.b(c.b),"2;letters,signs":(a,b)=>c=>c instanceof A.kU&&a.b(c.a)&&b.b(c.b),"2;links,text":(a,b)=>c=>c instanceof A.il&&a.b(c.a)&&b.b(c.b),"2;list,open":(a,b)=>c=>c instanceof A.im&&a.b(c.a)&&b.b(c.b),"2;local,prefix":(a,b)=>c=>c instanceof A.io&&a.b(c.a)&&b.b(c.b),"2;marked,marks":(a,b)=>c=>c instanceof A.kV&&a.b(c.a)&&b.b(c.b),"2;marks,runs":(a,b)=>c=>c instanceof A.kW&&a.b(c.a)&&b.b(c.b),"2;marks,text":(a,b)=>c=>c instanceof A.kX&&a.b(c.a)&&b.b(c.b),"2;name,part":(a,b)=>c=>c instanceof A.kY&&a.b(c.a)&&b.b(c.b),"2;name,shape":(a,b)=>c=>c instanceof A.ip&&a.b(c.a)&&b.b(c.b),"2;node,start":(a,b)=>c=>c instanceof A.iq&&a.b(c.a)&&b.b(c.b),"2;number,rest":(a,b)=>c=>c instanceof A.kZ&&a.b(c.a)&&b.b(c.b),"2;number,sign":(a,b)=>c=>c instanceof A.e6&&a.b(c.a)&&b.b(c.b),"2;part,text":(a,b)=>c=>c instanceof A.h8&&a.b(c.a)&&b.b(c.b),"2;pos,text":(a,b)=>c=>c instanceof A.ir&&a.b(c.a)&&b.b(c.b),"2;printed,read":(a,b)=>c=>c instanceof A.l_&&a.b(c.a)&&b.b(c.b),"2;ref,text":(a,b)=>c=>c instanceof A.h9&&a.b(c.a)&&b.b(c.b),"2;restored,text":(a,b)=>c=>c instanceof A.l0&&a.b(c.a)&&b.b(c.b),"2;shift,slope":(a,b)=>c=>c instanceof A.ha&&a.b(c.a)&&b.b(c.b),"2;source,target":(a,b)=>c=>c instanceof A.e7&&a.b(c.a)&&b.b(c.b),"2;source,translation":(a,b)=>c=>c instanceof A.hb&&a.b(c.a)&&b.b(c.b),"2;source,weight":(a,b)=>c=>c instanceof A.l1&&a.b(c.a)&&b.b(c.b),"2;surfaces,zones":(a,b)=>c=>c instanceof A.l2&&a.b(c.a)&&b.b(c.b),"2;text,words":(a,b)=>c=>c instanceof A.l3&&a.b(c.a)&&b.b(c.b),"2;x,y":(a,b)=>c=>c instanceof A.l4&&a.b(c.a)&&b.b(c.b),"3;":(a,b,c)=>d=>d instanceof A.K&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;analysis,name,text":(a,b,c)=>d=>d instanceof A.l5&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;at,data,type":(a,b,c)=>d=>d instanceof A.e8&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;bbox,id,surfaceId":(a,b,c)=>d=>d instanceof A.l6&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;between,end,start":(a,b,c)=>d=>d instanceof A.l7&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;done,ids,words":(a,b,c)=>d=>d instanceof A.is&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;end,layers,start":(a,b,c)=>d=>d instanceof A.cP&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;end,n,start":(a,b,c)=>d=>d instanceof A.hc&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;end,ref,start":(a,b,c)=>d=>d instanceof A.f9&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;form,from,to":(a,b,c)=>d=>d instanceof A.l8&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;from,letters,to":(a,b,c)=>d=>d instanceof A.l9&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;from,name,shape":(a,b,c)=>d=>d instanceof A.la&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;heading,ref,source":(a,b,c)=>d=>d instanceof A.it&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;heading,ref,text":(a,b,c)=>d=>d instanceof A.iu&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;meaning,sign,usual":(a,b,c)=>d=>d instanceof A.dh&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;name,part,shape":(a,b,c)=>d=>d instanceof A.lb&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;name,shape,type":(a,b,c)=>d=>d instanceof A.iv&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;part,shape,width":(a,b,c)=>d=>d instanceof A.lc&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;score,source,target":(a,b,c)=>d=>d instanceof A.ld&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;source,sure,word":(a,b,c)=>d=>d instanceof A.eH&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;source,translation,weight":(a,b,c)=>d=>d instanceof A.le&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;source,translation,width":(a,b,c)=>d=>d instanceof A.lf&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"4;":a=>b=>b instanceof A.hd&&A.bU(a,b.a),"4;a,b,c,d":a=>b=>b instanceof A.he&&A.bU(a,b.a),"4;add,read,sources,text":a=>b=>b instanceof A.lg&&A.bU(a,b.a),"4;at,name,shape,type":a=>b=>b instanceof A.lh&&A.bU(a,b.a),"4;count,done,vectors,words":a=>b=>b instanceof A.li&&A.bU(a,b.a),"4;data,end,start,type":a=>b=>b instanceof A.iw&&A.bU(a,b.a),"4;directions,helpers,source,translation":a=>b=>b instanceof A.lj&&A.bU(a,b.a),"4;end,from,start,to":a=>b=>b instanceof A.lk&&A.bU(a,b.a),"4;from,to,tried,won":a=>b=>b instanceof A.ll&&A.bU(a,b.a),"4;map,pieces,scores,types":a=>b=>b instanceof A.lm&&A.bU(a,b.a),"4;nth,reading,ref,word":a=>b=>b instanceof A.ln&&A.bU(a,b.a),"4;passages,readBy,rules,surer":a=>b=>b instanceof A.lo&&A.bU(a,b.a),"5;":a=>b=>b instanceof A.lp&&A.bU(a,b.a),"5;chance,changes,expected,lead,word":a=>b=>b instanceof A.lq&&A.bU(a,b.a),"5;from,name,shape,to,type":a=>b=>b instanceof A.ix&&A.bU(a,b.a),"5;height,id,image,n,width":a=>b=>b instanceof A.lr&&A.bU(a,b.a),"6;":a=>b=>b instanceof A.ls&&A.bU(a,b.a),"7;gloss,headword,laneHeadword,pos,root,rootGloss,rootWord":a=>b=>b instanceof A.iy&&A.bU(a,b.a),"8;":a=>b=>b instanceof A.lt&&A.bU(a,b.a),"8;attended,down,forwarded,k,o,q,up,v":a=>b=>b instanceof A.lu&&A.bU(a,b.a),"8;down,norm1,norm2,out,qkv,scale1,scale2,up":a=>b=>b instanceof A.lv&&A.bU(a,b.a)}}
+A.VY(v.typeUniverse,JSON.parse('{"em":"eV","nf":"eV","f3":"eV","a1T":"eY","jl":{"b1":[],"q":[],"aX":[]},"jm":{"b1":[],"aW":[],"aX":[]},"jo":{"b1":[],"b4":[]},"eV":{"b1":[],"b4":[]},"fA":{"b1":[]},"fB":{"b1":[]},"y":{"f":["1"],"a3":["1"],"b1":[],"b4":[],"k":["1"],"ca":["1"]},"mB":{"jP":[]},"rM":{"y":["1"],"f":["1"],"a3":["1"],"b1":[],"b4":[],"k":["1"],"ca":["1"]},"bq":{"al":["1"]},"hD":{"x":[],"b9":[],"b1":[],"cT":["b9"]},"hC":{"x":[],"b":[],"b9":[],"b1":[],"cT":["b9"],"aX":[]},"jn":{"x":[],"b9":[],"b1":[],"cT":["b9"],"aX":[]},"eU":{"c":[],"b1":[],"cT":["c"],"ne":[],"ca":["@"],"aX":[]},"kq":{"Kr":[]},"dG":{"Kr":[]},"f7":{"k":["2"]},"j8":{"al":["2"]},"fo":{"f7":["1","2"],"k":["2"],"k.E":"2"},"kt":{"fo":["1","2"],"f7":["1","2"],"a3":["2"],"k":["2"],"k.E":"2"},"ko":{"G":["2"],"f":["2"],"f7":["1","2"],"a3":["2"],"k":["2"]},"cm":{"ko":["1","2"],"G":["2"],"f":["2"],"f7":["1","2"],"a3":["2"],"k":["2"],"G.E":"2","k.E":"2"},"fq":{"am":["3","4"],"H":["3","4"],"am.K":"3","am.V":"4"},"dW":{"bc":[]},"bO":{"G":["b"],"c5":["b"],"f":["b"],"a3":["b"],"k":["b"],"G.E":"b","c5.E":"b"},"a3":{"k":["1"]},"X":{"a3":["1"],"k":["1"]},"aR":{"X":["1"],"a3":["1"],"k":["1"],"X.E":"1","k.E":"1"},"R":{"al":["1"]},"cq":{"k":["2"],"k.E":"2"},"fw":{"cq":["1","2"],"a3":["2"],"k":["2"],"k.E":"2"},"jx":{"al":["2"]},"ah":{"X":["2"],"a3":["2"],"k":["2"],"X.E":"2","k.E":"2"},"C":{"k":["1"],"k.E":"1"},"ak":{"al":["1"]},"ds":{"k":["2"],"k.E":"2"},"jf":{"al":["2"]},"fQ":{"k":["1"],"k.E":"1"},"jc":{"fQ":["1"],"a3":["1"],"k":["1"],"k.E":"1"},"fR":{"al":["1"]},"fS":{"k":["1"],"k.E":"1"},"fT":{"al":["1"]},"es":{"k":["1"],"k.E":"1"},"hy":{"es":["1"],"a3":["1"],"k":["1"],"k.E":"1"},"jX":{"al":["1"]},"ek":{"a3":["1"],"k":["1"],"k.E":"1"},"jd":{"al":["1"]},"fy":{"k":["1"],"k.E":"1"},"fz":{"al":["1"]},"aY":{"k":["1"],"k.E":"1"},"ew":{"al":["1"]},"ep":{"k":["1"],"k.E":"1"},"jG":{"al":["1"]},"du":{"k":["+(b,1)"],"k.E":"+(b,1)"},"fv":{"du":["1"],"a3":["+(b,1)"],"k":["+(b,1)"],"k.E":"+(b,1)"},"p":{"al":["+(b,1)"]},"hU":{"G":["1"],"c5":["1"],"f":["1"],"a3":["1"],"k":["1"]},"bD":{"X":["1"],"a3":["1"],"k":["1"],"X.E":"1","k.E":"1"},"kL":{"ic":[],"Y":[]},"i":{"at":[],"Y":[]},"id":{"at":[],"Y":[]},"kM":{"at":[],"Y":[]},"eG":{"at":[],"Y":[]},"kN":{"at":[],"Y":[]},"kO":{"at":[],"Y":[]},"ie":{"at":[],"Y":[]},"kP":{"at":[],"Y":[]},"ig":{"at":[],"Y":[]},"kQ":{"at":[],"Y":[]},"h6":{"at":[],"Y":[]},"kR":{"at":[],"Y":[]},"kS":{"at":[],"Y":[]},"ih":{"at":[],"Y":[]},"ii":{"at":[],"Y":[]},"ij":{"at":[],"Y":[]},"f8":{"at":[],"Y":[]},"h7":{"at":[],"Y":[]},"ik":{"at":[],"Y":[]},"kT":{"at":[],"Y":[]},"kU":{"at":[],"Y":[]},"il":{"at":[],"Y":[]},"im":{"at":[],"Y":[]},"io":{"at":[],"Y":[]},"kV":{"at":[],"Y":[]},"kW":{"at":[],"Y":[]},"kX":{"at":[],"Y":[]},"kY":{"at":[],"Y":[]},"ip":{"at":[],"Y":[]},"iq":{"at":[],"Y":[]},"kZ":{"at":[],"Y":[]},"e6":{"at":[],"Y":[]},"h8":{"at":[],"Y":[]},"ir":{"at":[],"Y":[]},"l_":{"at":[],"Y":[]},"h9":{"at":[],"Y":[]},"l0":{"at":[],"Y":[]},"ha":{"at":[],"Y":[]},"e7":{"at":[],"Y":[]},"hb":{"at":[],"Y":[]},"l1":{"at":[],"Y":[]},"l2":{"at":[],"Y":[]},"l3":{"at":[],"Y":[]},"l4":{"at":[],"Y":[]},"K":{"bh":[],"Y":[]},"l5":{"bh":[],"Y":[]},"e8":{"bh":[],"Y":[]},"l6":{"bh":[],"Y":[]},"l7":{"bh":[],"Y":[]},"is":{"bh":[],"Y":[]},"cP":{"bh":[],"Y":[]},"hc":{"bh":[],"Y":[]},"f9":{"bh":[],"Y":[]},"l8":{"bh":[],"Y":[]},"l9":{"bh":[],"Y":[]},"la":{"bh":[],"Y":[]},"it":{"bh":[],"Y":[]},"iu":{"bh":[],"Y":[]},"dh":{"bh":[],"Y":[]},"lb":{"bh":[],"Y":[]},"iv":{"bh":[],"Y":[]},"lc":{"bh":[],"Y":[]},"ld":{"bh":[],"Y":[]},"eH":{"bh":[],"Y":[]},"le":{"bh":[],"Y":[]},"lf":{"bh":[],"Y":[]},"hd":{"bn":[],"Y":[]},"he":{"bn":[],"Y":[]},"lg":{"bn":[],"Y":[]},"lh":{"bn":[],"Y":[]},"li":{"bn":[],"Y":[]},"iw":{"bn":[],"Y":[]},"lj":{"bn":[],"Y":[]},"lk":{"bn":[],"Y":[]},"ll":{"bn":[],"Y":[]},"lm":{"bn":[],"Y":[]},"ln":{"bn":[],"Y":[]},"lo":{"bn":[],"Y":[]},"lp":{"bn":[],"Y":[]},"lq":{"bn":[],"Y":[]},"ix":{"bn":[],"Y":[]},"lr":{"bn":[],"Y":[]},"ls":{"bn":[],"Y":[]},"iy":{"bn":[],"Y":[]},"lt":{"bn":[],"Y":[]},"lu":{"bn":[],"Y":[]},"lv":{"bn":[],"Y":[]},"hw":{"H":["1","2"]},"T":{"hw":["1","2"],"H":["1","2"]},"h3":{"k":["1"],"k.E":"1"},"eE":{"al":["1"]},"bd":{"hw":["1","2"],"H":["1","2"]},"hx":{"e_":["1"],"b2":["1"],"a3":["1"],"k":["1"]},"Z":{"hx":["1"],"e_":["1"],"b2":["1"],"a3":["1"],"k":["1"]},"bC":{"hx":["1"],"e_":["1"],"b2":["1"],"a3":["1"],"k":["1"]},"mz":{"cn":[],"el":[]},"eS":{"cn":[],"el":[]},"jH":{"eu":[],"bc":[]},"mD":{"bc":[]},"nE":{"bc":[]},"lx":{"cj":[]},"cn":{"el":[]},"mf":{"cn":[],"el":[]},"mg":{"cn":[],"el":[]},"nx":{"cn":[],"el":[]},"nt":{"cn":[],"el":[]},"hs":{"cn":[],"el":[]},"np":{"bc":[]},"co":{"am":["1","2"],"mR":["1","2"],"H":["1","2"],"am.K":"1","am.V":"2"},"aL":{"a3":["1"],"k":["1"],"k.E":"1"},"cp":{"al":["1"]},"aV":{"a3":["1"],"k":["1"],"k.E":"1"},"dw":{"al":["1"]},"a_":{"a3":["a9<1,2>"],"k":["a9<1,2>"],"k.E":"a9<1,2>"},"cb":{"al":["a9<1,2>"]},"jq":{"co":["1","2"],"am":["1","2"],"mR":["1","2"],"H":["1","2"],"am.K":"1","am.V":"2"},"fC":{"co":["1","2"],"am":["1","2"],"mR":["1","2"],"H":["1","2"],"am.K":"1","am.V":"2"},"at":{"Y":[]},"ic":{"Y":[]},"bh":{"Y":[]},"bn":{"Y":[]},"dV":{"cr":[],"ne":[]},"ib":{"cs":[],"c3":[]},"oe":{"k":["cs"],"k.E":"cs"},"as":{"al":["cs"]},"hR":{"c3":[]},"oL":{"k":["c3"],"k.E":"c3"},"oM":{"al":["c3"]},"hH":{"eY":[],"b1":[],"b4":[],"j6":[],"aX":[]},"eY":{"b1":[],"b4":[],"j6":[],"aX":[]},"hJ":{"G":["bQ"],"f":["bQ"],"a3":["bQ"],"k":["bQ"],"b8":["bQ"],"aX":[],"G.E":"bQ","b8.E":"bQ"},"oW":{"G":["bQ"],"c5":["bQ"],"f":["bQ"],"a3":["bQ"],"k":["bQ"],"b8":["bQ"],"aX":[],"G.E":"bQ","b8.E":"bQ","c5.E":"bQ"},"jC":{"b1":[],"b4":[]},"oX":{"j6":[]},"n5":{"Kq":[],"b1":[],"b4":[],"aX":[]},"cc":{"cV":["1"],"b1":[],"b4":[],"ca":["1"]},"eZ":{"G":["x"],"cc":["x"],"f":["x"],"cV":["x"],"a3":["x"],"b1":[],"b4":[],"ca":["x"],"k":["x"],"b8":["x"]},"cX":{"G":["b"],"cc":["b"],"f":["b"],"cV":["b"],"a3":["b"],"b1":[],"b4":[],"ca":["b"],"k":["b"],"b8":["b"]},"fL":{"eZ":[],"ar":[],"G":["x"],"cc":["x"],"f":["x"],"cV":["x"],"a3":["x"],"b1":[],"b4":[],"ca":["x"],"k":["x"],"b8":["x"],"aX":[],"G.E":"x","b8.E":"x"},"jA":{"eZ":[],"hz":[],"G":["x"],"cc":["x"],"f":["x"],"cV":["x"],"a3":["x"],"b1":[],"b4":[],"ca":["x"],"k":["x"],"b8":["x"],"aX":[],"G.E":"x","b8.E":"x"},"n6":{"cX":[],"jj":[],"G":["b"],"cc":["b"],"f":["b"],"cV":["b"],"a3":["b"],"b1":[],"b4":[],"ca":["b"],"k":["b"],"b8":["b"],"aX":[],"G.E":"b","b8.E":"b"},"jB":{"cX":[],"cU":[],"G":["b"],"cc":["b"],"f":["b"],"cV":["b"],"a3":["b"],"b1":[],"b4":[],"ca":["b"],"k":["b"],"b8":["b"],"aX":[],"G.E":"b","b8.E":"b"},"n7":{"cX":[],"rJ":[],"G":["b"],"cc":["b"],"f":["b"],"cV":["b"],"a3":["b"],"b1":[],"b4":[],"ca":["b"],"k":["b"],"b8":["b"],"aX":[],"G.E":"b","b8.E":"b"},"jD":{"cX":[],"k3":[],"G":["b"],"cc":["b"],"f":["b"],"cV":["b"],"a3":["b"],"b1":[],"b4":[],"ca":["b"],"k":["b"],"b8":["b"],"aX":[],"G.E":"b","b8.E":"b"},"jE":{"cX":[],"nC":[],"G":["b"],"cc":["b"],"f":["b"],"cV":["b"],"a3":["b"],"b1":[],"b4":[],"ca":["b"],"k":["b"],"b8":["b"],"aX":[],"G.E":"b","b8.E":"b"},"jF":{"cX":[],"xi":[],"G":["b"],"cc":["b"],"f":["b"],"cV":["b"],"a3":["b"],"b1":[],"b4":[],"ca":["b"],"k":["b"],"b8":["b"],"aX":[],"G.E":"b","b8.E":"b"},"f_":{"cX":[],"aS":[],"G":["b"],"cc":["b"],"f":["b"],"cV":["b"],"a3":["b"],"b1":[],"b4":[],"ca":["b"],"k":["b"],"b8":["b"],"aX":[],"G.E":"b","b8.E":"b"},"hI":{"bQ":[]},"os":{"bc":[]},"iE":{"eu":[],"bc":[]},"ac":{"ap":["1"]},"eQ":{"bk":["1"]},"n2":{"fO":["1"],"eQ":["1"],"bk":["1"]},"bg":{"dz":["1"],"cM":["1"],"cL":["1"],"bg.T":"1"},"a4":{"al":["1"]},"W":{"k":["1"],"k.E":"1"},"br":{"bc":[]},"kl":{"cK":["1"],"iC":["1"],"aH":["1"],"aH.T":"1"},"e5":{"eB":["1"],"bg":["1"],"dz":["1"],"cM":["1"],"cL":["1"],"bg.T":"1"},"e4":{"fO":["1"],"eQ":["1"],"bk":["1"],"iB":["1"],"cM":["1"],"cL":["1"]},"ly":{"e4":["1"],"fO":["1"],"eQ":["1"],"bk":["1"],"iB":["1"],"cM":["1"],"cL":["1"]},"cA":{"kp":["1"]},"fP":{"aH":["1"]},"fb":{"fO":["1"],"eQ":["1"],"bk":["1"],"iB":["1"],"cM":["1"],"cL":["1"]},"dg":{"kj":["1"],"fb":["1"],"fO":["1"],"eQ":["1"],"bk":["1"],"iB":["1"],"cM":["1"],"cL":["1"]},"iD":{"oP":["1"],"fb":["1"],"fO":["1"],"eQ":["1"],"bk":["1"],"iB":["1"],"cM":["1"],"cL":["1"]},"cK":{"iC":["1"],"aH":["1"],"aH.T":"1"},"eB":{"bg":["1"],"dz":["1"],"cM":["1"],"cL":["1"],"bg.T":"1"},"d2":{"od":["1"]},"iC":{"aH":["1"]},"eC":{"eD":["1"]},"i4":{"eD":["@"]},"oo":{"eD":["@"]},"i6":{"dz":["1"]},"bS":{"UN":["1"]},"ku":{"aH":["1"],"aH.T":"1"},"kF":{"aH":["1"],"aH.T":"1"},"kG":{"dg":["1"],"kj":["1"],"fb":["1"],"n2":["1"],"fO":["1"],"eQ":["1"],"bk":["1"],"iB":["1"],"cM":["1"],"cL":["1"]},"kv":{"aH":["2"]},"i7":{"bg":["2"],"dz":["2"],"cM":["2"],"cL":["2"],"bg.T":"2"},"kE":{"kv":["1","2"],"aH":["2"],"aH.T":"2"},"kx":{"am":["1","2"],"H":["1","2"]},"kz":{"kx":["1","2"],"am":["1","2"],"H":["1","2"],"am.K":"1","am.V":"2"},"h2":{"a3":["1"],"k":["1"],"k.E":"1"},"ky":{"al":["1"]},"i9":{"co":["1","2"],"am":["1","2"],"mR":["1","2"],"H":["1","2"],"am.K":"1","am.V":"2"},"cN":{"iz":["1"],"e_":["1"],"KE":["1"],"b2":["1"],"a3":["1"],"k":["1"]},"ia":{"cN":["1"],"iz":["1"],"e_":["1"],"KE":["1"],"b2":["1"],"a3":["1"],"k":["1"]},"d0":{"al":["1"]},"f4":{"G":["1"],"c5":["1"],"f":["1"],"a3":["1"],"k":["1"],"G.E":"1","c5.E":"1"},"G":{"f":["1"],"a3":["1"],"k":["1"]},"am":{"H":["1","2"]},"kC":{"a3":["2"],"k":["2"],"k.E":"2"},"kD":{"al":["2"]},"e_":{"b2":["1"],"a3":["1"],"k":["1"]},"iz":{"e_":["1"],"b2":["1"],"a3":["1"],"k":["1"]},"ov":{"am":["c","@"],"H":["c","@"],"am.K":"c","am.V":"@"},"ow":{"X":["c"],"a3":["c"],"k":["c"],"X.E":"c","k.E":"c"},"m0":{"fx":[],"eh":["c","f<b>"]},"oV":{"c0":["c","f<b>"]},"m1":{"c0":["c","f<b>"]},"oU":{"c0":["f<b>","c"]},"j4":{"c0":["f<b>","c"]},"m6":{"eh":["f<b>","c"]},"m8":{"c0":["f<b>","c"]},"m7":{"c0":["c","f<b>"]},"mc":{"bk":["f<b>"]},"km":{"bk":["f<b>"]},"fx":{"eh":["c","f<b>"]},"js":{"bc":[]},"mF":{"bc":[]},"mE":{"eh":["E?","c"]},"mH":{"c0":["E?","c"]},"mG":{"c0":["c","E?"]},"mJ":{"fx":[],"eh":["c","f<b>"]},"mL":{"c0":["c","f<b>"]},"mK":{"c0":["f<b>","c"]},"nG":{"fx":[],"eh":["c","f<b>"]},"nH":{"c0":["c","f<b>"]},"k7":{"c0":["f<b>","c"]},"fu":{"cT":["fu"]},"x":{"b9":[],"cT":["b9"]},"dr":{"cT":["dr"]},"b":{"b9":[],"cT":["b9"]},"f":{"a3":["1"],"k":["1"]},"b9":{"cT":["b9"]},"cr":{"ne":[]},"cs":{"c3":[]},"b2":{"a3":["1"],"k":["1"]},"c":{"cT":["c"],"ne":[]},"m2":{"bc":[]},"eu":{"bc":[]},"d8":{"bc":[]},"f2":{"bc":[]},"ji":{"f2":[],"bc":[]},"k5":{"bc":[]},"nD":{"bc":[]},"cu":{"bc":[]},"mh":{"bc":[]},"nb":{"bc":[]},"jZ":{"bc":[]},"kw":{"X":["1"],"a3":["1"],"k":["1"],"X.E":"1","k.E":"1"},"oO":{"cj":[]},"aQ":{"k":["b"],"k.E":"b"},"ct":{"al":["b"]},"aa":{"UP":[]},"lD":{"dA":[]},"di":{"dA":[]},"om":{"dA":[]},"rJ":{"f":["b"],"a3":["b"],"k":["b"]},"aS":{"f":["b"],"a3":["b"],"k":["b"]},"xi":{"f":["b"],"a3":["b"],"k":["b"]},"jj":{"f":["b"],"a3":["b"],"k":["b"]},"k3":{"f":["b"],"a3":["b"],"k":["b"]},"cU":{"f":["b"],"a3":["b"],"k":["b"]},"nC":{"f":["b"],"a3":["b"],"k":["b"]},"ar":{"f":["x"],"a3":["x"],"k":["x"]},"hz":{"f":["x"],"a3":["x"],"k":["x"]},"TJ":{"f":["bQ"],"a3":["bQ"],"k":["bQ"]},"m_":{"k":["bI"],"k.E":"bI"},"ma":{"dZ":[]},"ye":{"dZ":[]},"o4":{"jg":[]},"o6":{"V":[]},"o7":{"V":[]},"o8":{"V":[]},"o9":{"V":[]},"oa":{"V":[]},"oc":{"V":[]},"jt":{"dZ":[]},"ee":{"V":[]},"eM":{"V":[]},"j2":{"V":[]},"hq":{"V":[]},"j3":{"V":[]},"hr":{"V":[]},"vB":{"dZ":[]},"mr":{"jg":[]},"ci":{"my":[]},"dY":{"dZ":[]},"i5":{"k":["1"]},"ja":{"f":["1"],"i5":["1"],"a3":["1"],"k":["1"]},"oA":{"Ks":[]},"kr":{"vX":[]},"on":{"My":[]},"ml":{"bk":["dT"]},"mu":{"c0":["f<b>","dT"]},"mv":{"bk":["f<b>"]},"oI":{"c0":["f<b>","dT"]},"oK":{"bk":["f<b>"]},"oJ":{"bk":["f<b>"]},"mO":{"bs":[]},"nq":{"bs":[]},"mN":{"bs":[]},"mM":{"bs":[]},"n3":{"Kp":[]},"nA":{"Kp":[]},"nn":{"bs":[]},"ms":{"bs":[]},"m5":{"bs":[]},"nr":{"bs":[]},"hS":{"bs":[]},"nB":{"bs":[]},"nc":{"bs":[]},"n4":{"bs":[]},"nz":{"bs":[]},"kn":{"k0":[]},"or":{"ey":[]},"lw":{"cC":[]},"i3":{"ol":[]},"i2":{"ol":[]},"ok":{"cC":[]},"oF":{"cC":[]},"ex":{"db":[]},"bf":{"db":[]},"hG":{"db":[]},"ch":{"db":[]},"en":{"db":[]},"op":{"bk":["dT"]},"ng":{"ny":[]},"oZ":{"ny":[]},"iA":{"ny":[]},"ft":{"Nr":[]},"fs":{"MD":[]},"m9":{"Ks":[]},"ht":{"Ks":[]},"hu":{"fP":["f<b>"],"aH":["f<b>"],"aH.T":"f<b>","fP.T":"f<b>"},"nl":{"j5":[]},"nv":{"e0":[]},"nd":{"V":[]},"af":{"dS":[]},"jN":{"dS":[]},"aK":{"dS":[]},"a2":{"vp":["1"],"U":["1"]},"eR":{"bP":["~","c"],"U":["c"],"bP.T":"~"},"jw":{"bP":["1","2"],"U":["2"],"bP.T":"1"},"jW":{"dq":[]},"ej":{"dq":[]},"mW":{"dq":[]},"n9":{"dq":[]},"bw":{"dq":[]},"nj":{"dq":[]},"nI":{"dq":[]},"j9":{"fF":["1","1"],"U":["1"],"fF.R":"1"},"bP":{"U":["2"]},"jQ":{"U":["+(1,2)"]},"jR":{"U":["+(1,2,3)"]},"jS":{"U":["+(1,2,3,4)"]},"jT":{"U":["+(1,2,3,4,5)"]},"jU":{"U":["+(1,2,3,4,5,6,7,8)"]},"fF":{"U":["2"]},"dx":{"bP":["1","1"],"U":["1"],"bP.T":"1"},"jY":{"bP":["1","1"],"U":["1"],"bP.T":"1"},"mn":{"U":["~"]},"eP":{"U":["1"]},"me":{"U":["c"]},"hP":{"U":["c"]},"lY":{"U":["c"]},"nw":{"U":["c"]},"k4":{"U":["c"]},"lZ":{"U":["c"]},"nk":{"U":["c"]},"cI":{"ju":["1"],"fN":["1","f<1>"],"bP":["1","f<1>"],"U":["f<1>"],"bP.T":"1"},"ju":{"fN":["1","f<1>"],"bP":["1","f<1>"],"U":["f<1>"]},"jL":{"fN":["1","f<1>"],"bP":["1","f<1>"],"U":["f<1>"],"bP.T":"1"},"fN":{"bP":["1","2"],"U":["2"]},"jK":{"al":["1"]},"fY":{"ey":[]},"nZ":{"V":[]},"o0":{"V":[]},"hW":{"k":["ao"],"k.E":"ao"},"nJ":{"al":["ao"]},"b3":{"k":["ao"],"k.E":"ao"},"k9":{"al":["ao"]},"cx":{"bm":["ao"],"ao":[],"bY":[],"ez":[],"bm.T":"ao"},"dd":{"bm":["ao"],"ao":[],"bY":[],"bm.T":"ao"},"nM":{"bm":["ao"],"ao":[],"bY":[],"bm.T":"ao"},"nN":{"bm":["ao"],"ao":[],"bY":[]},"nO":{"bm":["ao"],"hZ":[],"ao":[],"bY":[],"bm.T":"ao"},"nP":{"bm":["ao"],"ao":[],"bY":[],"bm.T":"ao"},"nQ":{"ao":[],"f5":["ao"],"bY":[],"f5.T":"ao"},"aD":{"bm":["ao"],"hZ":[],"ao":[],"f5":["ao"],"bY":[],"ez":[],"bm.T":"ao","f5.T":"ao"},"ao":{"bY":[]},"o_":{"bm":["ao"],"ao":[],"bY":[],"bm.T":"ao"},"cz":{"bm":["ao"],"ao":[],"bY":[],"bm.T":"ao"},"hX":{"U":["c"]},"kb":{"bY":[]},"lG":{"kb":[],"bY":[]},"nX":{"U":["c"]},"kc":{"ja":["1"],"f":["1"],"i5":["1"],"a3":["1"],"k":["1"]},"o2":{"o1":[]},"nR":{"c0":["f<aZ>","c"]},"pg":{"fZ":[],"bk":["f<aZ>"]},"pm":{"fZ":[],"bk":["f<aZ>"]},"dC":{"aZ":[]},"dD":{"aZ":[]},"de":{"aZ":[]},"df":{"aZ":[]},"cY":{"aZ":[],"eA":[]},"dE":{"aZ":[]},"cy":{"aZ":[],"eA":[]},"kd":{"aZ":[]},"h_":{"kd":[],"aZ":[]},"nS":{"k":["aZ"],"k.E":"aZ"},"fr":{"bk":["1"]},"bE":{"eA":[]},"vp":{"U":["1"]}}'))
 A.VX(v.typeUniverse,JSON.parse('{"hU":1,"lH":2,"cc":1,"nu":2,"eD":1,"jN":1}'))
 var u={S:"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\u03f6\x00\u0404\u03f4 \u03f4\u03f6\u01f6\u01f6\u03f6\u03fc\u01f4\u03ff\u03ff\u0584\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u05d4\u01f4\x00\u01f4\x00\u0504\u05c4\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u0400\x00\u0400\u0200\u03f7\u0200\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u0200\u0200\u0200\u03f7\x00",l:"A program assigned the dictionary forms. Expect one word in ten to be wrong.",t:"Broadcast stream controllers do not support pause callbacks",c:"Cannot fire new event. Controller is already firing an event",w:"Error handler must accept one Object or one Object and a StackTrace as arguments, and return a value of the returned future's type",O:"News or tidings. The derived verbs \u0646\u064e\u0628\u064e\u0651\u0623\u064e and \u0623\u064e\u0646\u0652\u0628\u064e\u0623\u064e mean \u201cto inform\u201d.",F:"Printed text read by a program (OCR). Then a program corrected many of the misread words by other Latin texts; others remain, above all in names, numbers and Greek. No person has proofread it.",s:"The number of bytes to view must be a multiple of 4",d:"Where Migne has no numbers below the chapter, the paragraphs are counted, and those of more than 500 words divided.",p:"`supplied:yes` finds what the editor restored.",D:"https://crispstrobe.github.io/CrispFolio/readings/v1",h:"https://github.com/Sefaria/Sefaria-Export",Z:"https://github.com/ubsicap/ubs-open-license",I:"https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b19dc9ccff504b28c79f89829f382187a2774fc9/packs",v:"https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ba8ef4a4e80b312c6815dcbf43c238b0275213f8/packs",B:"https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/",U:"https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/",i:"medieval-ocr.ia-bub-gb-r8njpc49ky8c-headings",A:"ubsicap/ubs-open-license/cead258c2b143966d9890bbe8e38d375b5fff6a7/dictionaries/"}
 var t=(function rtii(){var s=A.ax
-return{j4:s("@<~>"),eJ:s("ag"),ij:s("bI"),Fq:s("br"),l2:s("j6"),yp:s("Kq"),EY:s("j7"),iC:s("md"),oT:s("c9"),nl:s("My"),sU:s("bO"),D5:s("eN"),hO:s("cT<@>"),w:s("T<c,c>"),hq:s("T<c,b>"),mJ:s("T<c,f<c>>"),xM:s("T<c,+(c,c)>"),c:s("T<c,c?>"),M:s("Z<c>"),vc:s("fr<f<ao>>"),DQ:s("fr<c>"),tu:s("fs"),ok:s("mi"),EH:s("ft"),zG:s("fu"),E2:s("dT"),ya:s("dr"),he:s("a3<@>"),DA:s("MD"),jy:s("eO<c>"),cS:s("eO<~>"),yt:s("bc"),ju:s("af"),D4:s("ar"),zH:s("bQ"),cE:s("hz"),Bj:s("V"),BO:s("el"),bn:s("ap<aS>(dA{range:+(b,b)?})"),sr:s("bd<b,c>"),ae:s("bd<b,f<b>>"),uh:s("bd<b,+(c,c)>"),oY:s("bd<b,+(c,b,c)>"),pa:s("bC<cZ>"),T:s("bC<b>"),pz:s("bV"),U:s("dU"),EE:s("jj"),fO:s("cU"),kT:s("rJ"),wP:s("b1"),xs:s("k<aJ>"),vS:s("k<+(c,b)>"),C3:s("k<+end,from,start,to(b,b,b,b)>"),yT:s("k<c>"),hJ:s("k<dA>"),Ad:s("k<aZ>"),do:s("k<bE>"),qH:s("k<bY>"),oJ:s("k<x>"),tY:s("k<@>"),uI:s("k<b>"),cZ:s("k<b?>"),AK:s("y<ag>"),gE:s("y<bI>"),a4:s("y<c9>"),po:s("y<bs>"),cb:s("y<mm>"),Ch:s("y<dt>"),qs:s("y<ar>"),oI:s("y<hz>"),xa:s("y<ap<aW>>"),ad:s("y<ap<aS>>"),rF:s("y<ap<E?>>"),ue:s("y<bV>"),pJ:s("y<cU>"),sy:s("y<k<cw>>"),sL:s("y<b4>"),bc:s("y<bi>"),tt:s("y<bv>"),eu:s("y<f<f<E>>>"),Eo:s("y<f<f<by>>>"),ri:s("y<f<E>>"),ft:s("y<f<by>>"),iI:s("y<f<+(c,H<c,c>)>>"),gg:s("y<f<+(x,f<b>)>>"),ih:s("y<f<+(b,q)>>"),wU:s("y<f<+(ar,ar,b)>>"),ml:s("y<f<+score,source,target(x,b,b)>>"),_:s("y<f<c>>"),ln:s("y<f<fX>>"),AD:s("y<f<ks>>"),C6:s("y<f<bz>>"),n7:s("y<f<h5>>"),uY:s("y<f<bF>>"),dP:s("y<f<hg>>"),uw:s("y<f<b>>"),hv:s("y<a9<c,f<b>>>"),oS:s("y<a9<c,+marks,text(f<+at,data,type(b,H<c,c>,c)>,c)>>"),Fs:s("y<H<c,f<c>>>"),bk:s("y<H<c,E?>>"),xm:s("y<H<b,+(bF,b)>>"),yD:s("y<cJ>"),aq:s("y<jz>"),s3:s("y<fJ>"),e:s("y<E>"),y2:s("y<aJ>"),m8:s("y<aq>"),Di:s("y<U<E>>"),Du:s("y<U<bw>>"),zL:s("y<U<+(c,bl)>>"),fb:s("y<U<c>>"),BB:s("y<U<bX>>"),i3:s("y<U<aZ>>"),V:s("y<U<@>>"),qE:s("y<dc>"),y1:s("y<bw>"),Bm:s("y<hM>"),uX:s("y<by>"),k8:s("y<+(f<E>,+heading,ref,source(c,c,c))>"),C7:s("y<+(f<b>,b)>"),o3:s("y<+source,target(f<b>,f<b>)>"),lx:s("y<+source,translation(aJ,aJ)>"),bD:s("y<+source,target(+gaps,words(f<c>,f<c>),+gaps,words(f<c>,f<c>))>"),gp:s("y<+(+name,part,shape(c,c,f<b>),b)>"),cI:s("y<+(cr,c)>"),ct:s("y<+before,heading(cr,c)>"),d_:s("y<+(c,f<f<c>>)>"),vQ:s("y<+(c,H<c,c>)>"),ar:s("y<+(c,H<c,d_>)>"),Cp:s("y<+(c,b2<b>)>"),o:s("y<+(c,c)>"),Dc:s("y<+(c,x)>"),cm:s("y<+(c,b)>"),n1:s("y<+heading,kind(c,c)>"),uq:s("y<+name,shape(c,f<b>)>"),CH:s("y<+name,part(c,c?)>"),Bc:s("y<+pos,text(c,c)>"),gh:s("y<+printed,read(c,c)>"),lD:s("y<+(aS,aS)>"),hY:s("y<+node,start(ao,b)>"),FF:s("y<+(bF,x)>"),wY:s("y<+(x,f<b>)>"),ox:s("y<+(x,H<cB,f<b>>)>"),dl:s("y<+(x,x)>"),hm:s("y<+(b,f<b>)>"),bO:s("y<+(b,b2<b>)>"),wt:s("y<+(b,c)>"),yI:s("y<+(b,cC)>"),r_:s("y<+(b,q)>"),zm:s("y<+(b,x)>"),hC:s("y<+(b,b)>"),cr:s("y<+at,n(b,c)>"),sR:s("y<+end,runes(b,f<b>)>"),ne:s("y<+from,to(b,b)>"),t0:s("y<+source,weight(b,x)>"),pv:s("y<+x,y(b,b)>"),BW:s("y<+described,number(c?,c)>"),va:s("y<+part,text(c?,c)>"),FE:s("y<+(ar,ar,b)>"),b9:s("y<+(f<f<h5>>,H<c,c>,b)>"),yL:s("y<+(U<@>,U<@>,U<@>)>"),bG:s("y<+(cs,b,b?)>"),Bn:s("y<+analysis,name,text(c,c,c)>"),s0:s("y<+(c,c,f<c>)>"),kD:s("y<+(c,c,c)>"),oV:s("y<+form,from,to(c,b,b)>"),dH:s("y<+heading,ref,source(c,c,c)>"),bz:s("y<+heading,ref,text(c,c,c)>"),ua:s("y<+meaning,sign,usual(c,c,x)>"),is:s("y<+name,shape,type(c,f<b>,b)>"),qL:s("y<+name,part,shape(c,c,f<b>)>"),gc:s("y<+(cB,x,f<b>)>"),yF:s("y<+(x,b,b)>"),yf:s("y<+score,source,target(x,b,b)>"),l4:s("y<+(b,b,b)>"),Ax:s("y<+at,data,type(b,H<c,c>,c)>"),r:s("y<+end,layers,start(b,H<c,c>,b)>"),kp:s("y<+end,ref,start(b,c,b)>"),n_:s("y<+end,n,start(b,b,b)>"),vD:s("y<+from,name,shape(b,c,f<b>)>"),wF:s("y<+from,letters,to(b,b,b)>"),F9:s("y<+source,sure,word(b,q,b)>"),mw:s("y<+source,translation,weight(b,b,x)>"),f0:s("y<+data,end,start,type(H<c,c>,b,b,c)>"),ie:s("y<+(c,f<b>,b,b)>"),zO:s("y<+a,b,c,d(b,b,b,b)>"),or:s("y<+(b,b,b2<c>,H<c,c>)>"),it:s("y<+at,name,shape,type(b,c,f<b>,b)>"),gl:s("y<+end,from,start,to(b,b,b,b)>"),ku:s("y<+from,to,tried,won(b,b,b,x)>"),mG:s("y<+nth,reading,ref,word(b,c,c,c)>"),b6:s("y<+from,name,shape,to,type(b,c,f<b>,b,b)>"),sb:s("y<+(c,c,c,c,c,c)>"),tZ:s("y<+attended,down,forwarded,k,o,q,up,v(cH,bv,cH,bv,bv,bv,bv,bv)>"),a7:s("y<+down,norm1,norm2,out,qkv,scale1,scale2,up(bv,cH,cH,bv,bv,ar,ar,bv)>"),as:s("y<b2<b>>"),s:s("y<c>"),B0:s("y<cv>"),k:s("y<aS>"),B:s("y<dA>"),iz:s("y<bW>"),uC:s("y<cw>"),cc:s("y<e1>"),wj:s("y<fX>"),bd:s("y<cx>"),A5:s("y<aD>"),wS:s("y<aZ>"),x:s("y<ao>"),am:s("y<cy>"),vE:s("y<kg>"),lc:s("y<e3>"),ek:s("y<ol>"),uM:s("y<ks>"),of:s("y<oq>"),t_:s("y<h0>"),lj:s("y<ou>"),z2:s("y<i8>"),Dd:s("y<bz>"),vy:s("y<cB>"),kH:s("y<eF>"),o6:s("y<cO>"),ye:s("y<h5>"),AL:s("y<bF>"),ez:s("y<oG>"),mK:s("y<oS>"),wv:s("y<hg>"),um:s("y<p_>"),vs:s("y<p0>"),sj:s("y<q>"),zp:s("y<x>"),zz:s("y<@>"),t:s("y<b>"),CP:s("y<f<bz>?>"),ja:s("y<f<b>?>"),xC:s("y<H<c,x>?>"),Cf:s("y<E?>"),kK:s("y<b2<b>?>"),yH:s("y<c?>"),os:s("y<aS?>"),AI:s("y<q?>"),pN:s("y<b?>"),fl:s("y<b9>"),sn:s("y<q(bW)>"),bZ:s("y<~()>"),rv:s("ca<@>"),Be:s("jm"),wZ:s("b4"),ud:s("em"),Eh:s("cV<@>"),z6:s("hE"),vt:s("fD"),ra:s("cH"),lZ:s("cI<E>"),v3:s("cI<c>"),mR:s("cI<@>"),hB:s("bi"),pg:s("bv"),c7:s("f<ar>"),ji:s("f<cU>"),nC:s("f<bv>"),yW:s("f<f<+score,source,target(x,b,b)>>"),qd:s("f<f<bF>>"),j3:s("f<f<b>>"),EC:s("f<H<c,f<c>>>"),Em:s("f<jz>"),lC:s("f<E>"),Bq:s("f<dc>"),nh:s("f<bw>"),E9:s("f<by>"),uG:s("f<+source,target(f<b>,f<b>)>"),vY:s("f<+(c,b)>"),oZ:s("f<+printed,read(c,c)>"),nH:s("f<+(x,f<b>)>"),x_:s("f<+(b,cC)>"),hp:s("f<+(b,q)>"),Ar:s("f<+from,to(b,b)>"),fq:s("f<+part,text(c?,c)>"),BF:s("f<+(ar,ar,b)>"),zD:s("f<+(ar,ar,b)>(b)"),CR:s("f<+(cs,b,b?)>"),nO:s("f<+meaning,sign,usual(c,c,x)>"),AF:s("f<+name,shape,type(c,f<b>,b)>"),DT:s("f<+name,part,shape(c,c,f<b>)>"),kR:s("f<+(b,b,b2<c>,H<c,c>)>"),B7:s("f<+nth,reading,ref,word(b,c,c,c)>"),a:s("f<c>"),d5:s("f<aS>"),sA:s("f<bW>"),lE:s("f<e1>"),sV:s("f<aZ>"),o0:s("f<bE>"),ou:s("f<bz>"),hf:s("f<cB>"),qn:s("f<bF>"),z0:s("f<hg>"),DP:s("f<q>"),dd:s("f<x>"),j:s("f<@>"),L:s("f<b>"),DI:s("f<E?>"),iP:s("f<c?>"),CV:s("f<q?>"),q:s("eW"),hy:s("db"),AT:s("a9<c,c>"),km:s("a9<c,x>"),n0:s("a9<b,x>"),wx:s("a9<b,b>"),yx:s("a9<c,f<c>>"),gS:s("a9<c,f<b>>"),kN:s("a9<b,+(c,c)>"),gH:s("a9<b,+(c,b,c)>"),yz:s("H<c,c>"),uR:s("H<c,d_>"),gG:s("H<c,x>"),Fu:s("H<c,b>"),G:s("H<@,@>"),Fj:s("H<b,x>"),qu:s("H<b,b>"),tv:s("H<bV,c?>"),yO:s("H<+(b,c),b>"),xd:s("H<c,f<+(b,cC)>>"),eW:s("H<c,f<+meaning,sign,usual(c,c,x)>>"),Bx:s("H<c,f<c>>"),yZ:s("H<c,H<c,x>>"),v9:s("H<c,+(b,H<c,c>)>"),f:s("H<c,E?>"),cw:s("H<b,H<b,x>>"),mE:s("H<E?,E?>"),zK:s("ah<c,c>"),c_:s("ah<c,@>"),wL:s("ah<c,b>"),wd:s("ah<f<c>,c>"),lQ:s("c3"),rn:s("fI"),Br:s("fJ"),rg:s("eo"),m5:s("n2<f<b>>"),mr:s("dX"),rV:s("hH"),gN:s("fL"),Eg:s("eY"),Ag:s("cX"),iT:s("eZ"),o_:s("ep<H<c,x>>"),DH:s("ep<+(b,b)>"),kw:s("ep<b>"),b:s("aW"),K:s("E"),cd:s("dx<+(c,bl)>"),kf:s("dx<c>"),ww:s("dx<c?>"),uA:s("dx<bX?>"),so:s("dY"),AW:s("aJ"),d:s("aq"),D_:s("jK<aZ>"),Ah:s("U<@>"),xP:s("dc"),kB:s("bw"),qq:s("f1"),hc:s("by"),op:s("a1V"),ep:s("+()"),tT:s("+(c)"),aF:s("+(ar,b)(b)"),sD:s("+(f<E>,+heading,ref,source(c,c,c))"),ss:s("+list,open(f<+name,shape(c,f<b>)>,ap<~>(b))"),vH:s("+links,text(f<+source,weight(b,x)>,c)"),EA:s("+marks,text(f<+at,data,type(b,H<c,c>,c)>,c)"),vR:s("+gaps,words(f<c>,f<c>)"),f3:s("+letters,signs(f<c>,f<c>)"),h6:s("+(f<b>,b)"),bA:s("+source,target(f<b>,f<b>)"),zb:s("+source,translation(aJ,aJ)"),ph:s("+(dc,f<bz>)"),e3:s("+before,heading(cr,c)"),ke:s("+(c,f<c>)"),CD:s("+(c,H<c,c>)"),es:s("+(c,b2<b>)"),R:s("+(c,bl)"),cB:s("+(c,x)"),rc:s("+(c,b)"),AP:s("+heading,kind(c,c)"),zN:s("+name,shape(c,f<b>)"),kP:s("+name,part(c,c?)"),mP:s("+printed,read(c,c)"),n6:s("+bytes,warnings(aS,H<c,b>)"),tL:s("+(bF,x)"),gI:s("+(bF,b)"),ik:s("+(x,f<b>)"),mx:s("+(x,H<cB,f<b>>)"),rf:s("+(x,x)"),sT:s("+(x,H<c,f<c>>?)"),b2:s("+chance,changes(x,f<+printed,read(c,c)>)"),fD:s("+(b,H<c,c>)"),CJ:s("+(b,+(c,b))"),vX:s("+(b,b2<b>)"),jr:s("+(b,c)"),hd:s("+(b,cC)"),dM:s("+(b,q)"),m:s("+(b,b)"),Ed:s("+end,runes(b,f<b>)"),zS:s("+from,to(b,b)"),AN:s("+x,y(b,b)"),wD:s("+(E?,E?)"),rH:s("+described,number(c?,c)"),mb:s("+(ar,ar,b)"),Cs:s("+(f<f<h5>>,H<c,c>,b)"),oa:s("+(cs,b,b?)"),aA:s("+(c,c,f<c>)"),EQ:s("+(c,c,c)"),Fo:s("+bbox,id,surfaceId(c,c,c)"),bJ:s("+form,from,to(c,b,b)"),hX:s("+heading,ref,text(c,c,c)"),EL:s("+meaning,sign,usual(c,c,x)"),mQ:s("+name,part,shape(c,c,f<b>)"),dT:s("+(x,b,b)"),iq:s("+score,source,target(x,b,b)"),iS:s("+(b,b,b)"),uJ:s("+at,data,type(b,H<c,c>,c)"),cT:s("+done,ids,words(b,f<b>,f<b>)"),r7:s("+end,layers,start(b,H<c,c>,b)"),l0:s("+end,ref,start(b,c,b)"),DV:s("+end,n,start(b,b,b)"),f8:s("+from,name,shape(b,c,f<b>)"),ls:s("+from,letters,to(b,b,b)"),rZ:s("+source,sure,word(b,q,b)"),eL:s("+(E?,c,b)"),sf:s("+(E?,E?,E?)"),tO:s("+part,shape,width(E?,E?,E?)"),uO:s("+data,end,start,type(H<c,c>,b,b,c)"),zZ:s("+a,b,c,d(b,b,b,b)"),dI:s("+(b,b,b2<c>,H<c,c>)"),cQ:s("+at,name,shape,type(b,c,f<b>,b)"),yi:s("+chance,changes,expected,lead,word(x,f<+printed,read(c,c)>,x,x,c)"),r3:s("+from,name,shape,to,type(b,c,f<b>,b,b)"),og:s("+height,id,image,n,width(c?,c,c,c,c?)"),g4:s("a2<f<bE>>"),xJ:s("a2<+(c,bl)>"),h:s("a2<c>"),Bs:s("a2<dC>"),lf:s("a2<dD>"),yn:s("a2<de>"),xy:s("a2<df>"),e5:s("a2<bX>"),BY:s("a2<cY>"),oq:s("a2<aZ>"),k_:s("a2<bE>"),jO:s("a2<dE>"),xg:s("a2<cy>"),dE:s("a2<kd>"),iF:s("a2<@>"),go:s("a2<~>"),E7:s("cr"),F:s("cs"),zk:s("vp<@>"),ey:s("nm"),cn:s("bD<H<b,+(bF,b)>>"),zu:s("bD<+(b,b)>"),D7:s("bD<+source,translation,weight(b,b,x)>"),tk:s("bD<+a,b,c,d(b,b,b,b)>"),q6:s("bD<c>"),bl:s("bD<ao>"),xW:s("bD<bF>"),J:s("aQ"),j5:s("jQ<c,c>"),sX:s("jU<c,c,c,bX?,c,c?,c,c>"),dO:s("b2<c>"),CO:s("b2<cZ>"),oG:s("b2<b>"),qM:s("bk<dT>"),ro:s("bk<c>"),l:s("cj"),gC:s("vX"),xX:s("aH<f<b>>"),c1:s("aH<@>"),Cj:s("e0"),N:s("c"),sW:s("c(f<c>)"),I:s("c(c3)"),ff:s("c(c)"),ui:s("aR<+(cs,b,b?)>"),dm:s("aR<+(x,b,b)>"),sl:s("aR<c>"),Cb:s("aK<c>"),kX:s("aK<~>"),DY:s("cv"),fL:s("Nr"),sg:s("aX"),bs:s("eu"),ys:s("k3"),tw:s("nC"),gJ:s("xi"),D:s("aS"),qF:s("f2"),np:s("f3<bI>"),eP:s("dA"),E:s("C<c>"),x8:s("C<aD>"),uc:s("C<b>"),C:s("aY<aD>"),bi:s("ew<aD>"),W:s("bW"),yb:s("cw"),e0:s("e1"),wV:s("ex"),p:s("hV"),kx:s("cx"),s5:s("dC"),vq:s("dD"),ow:s("de"),E4:s("b3"),i7:s("df"),v6:s("bX"),X:s("aD"),lX:s("cY"),hS:s("ey"),D3:s("aZ"),bN:s("bE"),hF:s("ez"),Dw:s("eA"),c5:s("bY"),u:s("ao"),lw:s("dE"),nI:s("cy"),oO:s("kd"),qc:s("cA<e0>"),sC:s("cA<aS>"),le:s("cA<E?>"),hb:s("cA<~>"),oy:s("e3"),zC:s("i2"),oP:s("i3"),nf:s("d_"),nw:s("h0"),qB:s("ac<e0>"),Dy:s("ac<aS>"),aO:s("ac<q>"),hR:s("ac<@>"),AJ:s("ac<b>"),nR:s("ac<E?>"),rK:s("ac<~>"),BT:s("kz<E?,E?>"),zM:s("i8"),Fp:s("bz"),ay:s("cB"),bY:s("ia<U<@>>"),dh:s("cC"),fV:s("kF<f<b>>"),aJ:s("cO"),aV:s("eF"),rm:s("bF"),yJ:s("fa"),i8:s("oH"),t1:s("d2<E?>"),fW:s("bS<ar>"),yQ:s("bS<f<b>>"),i4:s("bS<+links,text(f<+source,weight(b,x)>,c)>"),D8:s("bS<c>"),p7:s("bS<aS>"),xY:s("W<H<c,E?>>"),g6:s("W<aW>"),xz:s("W<dc>"),dG:s("W<bw>"),r9:s("W<+(c,c)>"),dp:s("W<+form,lemma(c,c)>"),j7:s("W<+ref,text(c,c)>"),qT:s("W<+(x,H<c,f<c>>?)>"),ky:s("W<+between,end,start(c,b,b)>"),Fx:s("W<+(b,c,b)>"),qO:s("W<+(b,b,E)>"),xQ:s("W<+(b,b,q)>"),Ca:s("W<c>"),C4:s("W<kg>"),gq:s("W<oE>"),g:s("W<x>"),CC:s("W<b>"),y7:s("W<ar?>"),u_:s("W<k<cw>?>"),kq:s("W<f<f<by>>?>"),gy:s("W<f<f<c>>?>"),be:s("W<f<c>?>"),A4:s("W<f<cv>?>"),fX:s("W<f<cw>?>"),l5:s("W<+links,text(f<+source,weight(b,x)>,c)?>"),kI:s("W<hQ?>"),Y:s("W<~>"),a8:s("hg"),y:s("q"),gO:s("q(E)"),un:s("q(aJ)"),bj:s("q(+before,heading(cr,c))"),Q:s("q(c)"),EW:s("q(bW)"),yh:s("q(aD)"),D6:s("q(cO)"),CN:s("q(b)"),i:s("x"),ug:s("x(x,x)"),Av:s("x(b,b)"),z:s("@"),pF:s("@()"),h_:s("@(E)"),nW:s("@(E,cj)"),cz:s("@(c)"),S:s("b"),aa:s("b(c)"),c8:s("b(c[b])"),EU:s("b(b)"),xS:s("bI?"),eZ:s("ap<aW>?"),gt:s("b4?"),hE:s("f<ar>?"),ej:s("f<ol>?"),cR:s("f<bz>?"),jS:s("f<@>?"),ks:s("f<b>?"),pC:s("f<E?>?"),iG:s("f<q?>?"),jb:s("H<c,x>?"),ym:s("H<E?,E?>?"),id:s("eZ?"),pW:s("eq?"),O:s("E?"),oR:s("+(b,b)?"),bu:s("+chance,changes,expected,lead,word(x,f<+printed,read(c,c)>,x,x,c)?"),xF:s("hQ?"),hG:s("cj?"),v:s("c?"),A:s("c(c3)?"),F4:s("aS?"),nT:s("aS?(c)"),ak:s("bX?"),yu:s("eD<@>?"),f7:s("dH<@,@>?"),Af:s("oy?"),bp:s("fa?"),k7:s("q?"),u6:s("x?"),a9:s("x(b,b)?"),lo:s("b?"),lF:s("b(c)?"),hZ:s("b(b)?"),s7:s("b9?"),Z:s("~()?"),n:s("b9"),H:s("~"),P:s("~()"),mA:s("~(ar)"),en:s("~(k<ao>)"),iD:s("~(b4)"),eU:s("~(f<b>)"),eC:s("~(E)"),sp:s("~(E,cj)"),ma:s("~(c)"),iJ:s("~(c,@)"),mq:s("~(x)"),mX:s("~(b)"),xZ:s("~(b,@)"),tl:s("~(b,b,ar,b)"),mS:s("~(E?)")}})();(function constants(){var s=hunkHelpers.makeConstList
+return{j4:s("@<~>"),eJ:s("ag"),ij:s("bI"),Fq:s("br"),l2:s("j6"),yp:s("Kq"),EY:s("j7"),iC:s("md"),oT:s("c9"),nl:s("My"),sU:s("bO"),D5:s("eO"),hO:s("cT<@>"),w:s("T<c,c>"),hq:s("T<c,b>"),mJ:s("T<c,f<c>>"),xM:s("T<c,+(c,c)>"),c:s("T<c,c?>"),M:s("Z<c>"),vc:s("fr<f<ao>>"),DQ:s("fr<c>"),tu:s("fs"),ok:s("mi"),EH:s("ft"),zG:s("fu"),E2:s("dT"),ya:s("dr"),he:s("a3<@>"),DA:s("MD"),jy:s("eP<c>"),cS:s("eP<~>"),yt:s("bc"),ju:s("af"),D4:s("ar"),zH:s("bQ"),cE:s("hz"),Bj:s("V"),BO:s("el"),bn:s("ap<aS>(dA{range:+(b,b)?})"),sr:s("bd<b,c>"),ae:s("bd<b,f<b>>"),uh:s("bd<b,+(c,c)>"),oY:s("bd<b,+(c,b,c)>"),pa:s("bC<cZ>"),T:s("bC<b>"),pz:s("bV"),U:s("dU"),EE:s("jj"),fO:s("cU"),kT:s("rJ"),wP:s("b1"),xs:s("k<aJ>"),vS:s("k<+(c,b)>"),C3:s("k<+end,from,start,to(b,b,b,b)>"),yT:s("k<c>"),hJ:s("k<dA>"),Ad:s("k<aZ>"),do:s("k<bE>"),qH:s("k<bY>"),oJ:s("k<x>"),tY:s("k<@>"),uI:s("k<b>"),cZ:s("k<b?>"),AK:s("y<ag>"),gE:s("y<bI>"),a4:s("y<c9>"),po:s("y<bs>"),cb:s("y<mm>"),Ch:s("y<dt>"),qs:s("y<ar>"),oI:s("y<hz>"),xa:s("y<ap<aW>>"),ad:s("y<ap<aS>>"),rF:s("y<ap<E?>>"),ue:s("y<bV>"),pJ:s("y<cU>"),sy:s("y<k<cw>>"),sL:s("y<b4>"),bc:s("y<bi>"),tt:s("y<bv>"),eu:s("y<f<f<E>>>"),Eo:s("y<f<f<by>>>"),ri:s("y<f<E>>"),ft:s("y<f<by>>"),iI:s("y<f<+(c,H<c,c>)>>"),gg:s("y<f<+(x,f<b>)>>"),ih:s("y<f<+(b,q)>>"),wU:s("y<f<+(ar,ar,b)>>"),ml:s("y<f<+score,source,target(x,b,b)>>"),_:s("y<f<c>>"),ln:s("y<f<fX>>"),AD:s("y<f<ks>>"),C6:s("y<f<bz>>"),n7:s("y<f<h5>>"),uY:s("y<f<bF>>"),dP:s("y<f<hg>>"),uw:s("y<f<b>>"),hv:s("y<a9<c,f<b>>>"),oS:s("y<a9<c,+marks,text(f<+at,data,type(b,H<c,c>,c)>,c)>>"),Fs:s("y<H<c,f<c>>>"),bk:s("y<H<c,E?>>"),xm:s("y<H<b,+(bF,b)>>"),yD:s("y<cJ>"),aq:s("y<jz>"),s3:s("y<fJ>"),e:s("y<E>"),y2:s("y<aJ>"),m8:s("y<aq>"),Di:s("y<U<E>>"),Du:s("y<U<bw>>"),zL:s("y<U<+(c,bl)>>"),fb:s("y<U<c>>"),BB:s("y<U<bX>>"),i3:s("y<U<aZ>>"),V:s("y<U<@>>"),qE:s("y<dc>"),y1:s("y<bw>"),Bm:s("y<hM>"),uX:s("y<by>"),k8:s("y<+(f<E>,+heading,ref,source(c,c,c))>"),C7:s("y<+(f<b>,b)>"),o3:s("y<+source,target(f<b>,f<b>)>"),lx:s("y<+source,translation(aJ,aJ)>"),bD:s("y<+source,target(+gaps,words(f<c>,f<c>),+gaps,words(f<c>,f<c>))>"),gp:s("y<+(+name,part,shape(c,c,f<b>),b)>"),cI:s("y<+(cr,c)>"),ct:s("y<+before,heading(cr,c)>"),d_:s("y<+(c,f<f<c>>)>"),vQ:s("y<+(c,H<c,c>)>"),ar:s("y<+(c,H<c,d_>)>"),Cp:s("y<+(c,b2<b>)>"),o:s("y<+(c,c)>"),Dc:s("y<+(c,x)>"),cm:s("y<+(c,b)>"),n1:s("y<+heading,kind(c,c)>"),uq:s("y<+name,shape(c,f<b>)>"),CH:s("y<+name,part(c,c?)>"),Bc:s("y<+pos,text(c,c)>"),gh:s("y<+printed,read(c,c)>"),lD:s("y<+(aS,aS)>"),hY:s("y<+node,start(ao,b)>"),FF:s("y<+(bF,x)>"),wY:s("y<+(x,f<b>)>"),ox:s("y<+(x,H<cB,f<b>>)>"),dl:s("y<+(x,x)>"),hm:s("y<+(b,f<b>)>"),bO:s("y<+(b,b2<b>)>"),wt:s("y<+(b,c)>"),yI:s("y<+(b,cC)>"),r_:s("y<+(b,q)>"),zm:s("y<+(b,x)>"),hC:s("y<+(b,b)>"),cr:s("y<+at,n(b,c)>"),sR:s("y<+end,runes(b,f<b>)>"),ne:s("y<+from,to(b,b)>"),t0:s("y<+source,weight(b,x)>"),pv:s("y<+x,y(b,b)>"),BW:s("y<+described,number(c?,c)>"),va:s("y<+part,text(c?,c)>"),FE:s("y<+(ar,ar,b)>"),b9:s("y<+(f<f<h5>>,H<c,c>,b)>"),yL:s("y<+(U<@>,U<@>,U<@>)>"),bG:s("y<+(cs,b,b?)>"),Bn:s("y<+analysis,name,text(c,c,c)>"),s0:s("y<+(c,c,f<c>)>"),kD:s("y<+(c,c,c)>"),oV:s("y<+form,from,to(c,b,b)>"),dH:s("y<+heading,ref,source(c,c,c)>"),bz:s("y<+heading,ref,text(c,c,c)>"),ua:s("y<+meaning,sign,usual(c,c,x)>"),is:s("y<+name,shape,type(c,f<b>,b)>"),qL:s("y<+name,part,shape(c,c,f<b>)>"),gc:s("y<+(cB,x,f<b>)>"),yF:s("y<+(x,b,b)>"),yf:s("y<+score,source,target(x,b,b)>"),l4:s("y<+(b,b,b)>"),Ax:s("y<+at,data,type(b,H<c,c>,c)>"),r:s("y<+end,layers,start(b,H<c,c>,b)>"),kp:s("y<+end,ref,start(b,c,b)>"),n_:s("y<+end,n,start(b,b,b)>"),vD:s("y<+from,name,shape(b,c,f<b>)>"),wF:s("y<+from,letters,to(b,b,b)>"),F9:s("y<+source,sure,word(b,q,b)>"),mw:s("y<+source,translation,weight(b,b,x)>"),f0:s("y<+data,end,start,type(H<c,c>,b,b,c)>"),ie:s("y<+(c,f<b>,b,b)>"),zO:s("y<+a,b,c,d(b,b,b,b)>"),or:s("y<+(b,b,b2<c>,H<c,c>)>"),it:s("y<+at,name,shape,type(b,c,f<b>,b)>"),gl:s("y<+end,from,start,to(b,b,b,b)>"),ku:s("y<+from,to,tried,won(b,b,b,x)>"),mG:s("y<+nth,reading,ref,word(b,c,c,c)>"),b6:s("y<+from,name,shape,to,type(b,c,f<b>,b,b)>"),sb:s("y<+(c,c,c,c,c,c)>"),tZ:s("y<+attended,down,forwarded,k,o,q,up,v(cH,bv,cH,bv,bv,bv,bv,bv)>"),a7:s("y<+down,norm1,norm2,out,qkv,scale1,scale2,up(bv,cH,cH,bv,bv,ar,ar,bv)>"),as:s("y<b2<b>>"),s:s("y<c>"),B0:s("y<cv>"),k:s("y<aS>"),B:s("y<dA>"),iz:s("y<bW>"),uC:s("y<cw>"),cc:s("y<e1>"),wj:s("y<fX>"),bd:s("y<cx>"),A5:s("y<aD>"),wS:s("y<aZ>"),x:s("y<ao>"),am:s("y<cy>"),vE:s("y<kg>"),lc:s("y<e3>"),ek:s("y<ol>"),uM:s("y<ks>"),of:s("y<oq>"),t_:s("y<h0>"),lj:s("y<ou>"),z2:s("y<i8>"),Dd:s("y<bz>"),vy:s("y<cB>"),kH:s("y<eF>"),o6:s("y<cO>"),ye:s("y<h5>"),AL:s("y<bF>"),ez:s("y<oG>"),mK:s("y<oS>"),wv:s("y<hg>"),um:s("y<p_>"),vs:s("y<p0>"),sj:s("y<q>"),zp:s("y<x>"),zz:s("y<@>"),t:s("y<b>"),CP:s("y<f<bz>?>"),ja:s("y<f<b>?>"),xC:s("y<H<c,x>?>"),Cf:s("y<E?>"),kK:s("y<b2<b>?>"),yH:s("y<c?>"),os:s("y<aS?>"),AI:s("y<q?>"),pN:s("y<b?>"),fl:s("y<b9>"),sn:s("y<q(bW)>"),bZ:s("y<~()>"),rv:s("ca<@>"),Be:s("jm"),wZ:s("b4"),ud:s("em"),Eh:s("cV<@>"),z6:s("hE"),vt:s("fD"),ra:s("cH"),lZ:s("cI<E>"),v3:s("cI<c>"),mR:s("cI<@>"),hB:s("bi"),pg:s("bv"),c7:s("f<ar>"),ji:s("f<cU>"),nC:s("f<bv>"),yW:s("f<f<+score,source,target(x,b,b)>>"),qd:s("f<f<bF>>"),j3:s("f<f<b>>"),EC:s("f<H<c,f<c>>>"),Em:s("f<jz>"),lC:s("f<E>"),Bq:s("f<dc>"),nh:s("f<bw>"),E9:s("f<by>"),uG:s("f<+source,target(f<b>,f<b>)>"),vY:s("f<+(c,b)>"),oZ:s("f<+printed,read(c,c)>"),nH:s("f<+(x,f<b>)>"),x_:s("f<+(b,cC)>"),hp:s("f<+(b,q)>"),Ar:s("f<+from,to(b,b)>"),fq:s("f<+part,text(c?,c)>"),BF:s("f<+(ar,ar,b)>"),zD:s("f<+(ar,ar,b)>(b)"),CR:s("f<+(cs,b,b?)>"),nO:s("f<+meaning,sign,usual(c,c,x)>"),AF:s("f<+name,shape,type(c,f<b>,b)>"),DT:s("f<+name,part,shape(c,c,f<b>)>"),kR:s("f<+(b,b,b2<c>,H<c,c>)>"),B7:s("f<+nth,reading,ref,word(b,c,c,c)>"),a:s("f<c>"),d5:s("f<aS>"),sA:s("f<bW>"),lE:s("f<e1>"),sV:s("f<aZ>"),o0:s("f<bE>"),ou:s("f<bz>"),hf:s("f<cB>"),qn:s("f<bF>"),z0:s("f<hg>"),DP:s("f<q>"),dd:s("f<x>"),j:s("f<@>"),L:s("f<b>"),DI:s("f<E?>"),iP:s("f<c?>"),CV:s("f<q?>"),q:s("eX"),hy:s("db"),AT:s("a9<c,c>"),km:s("a9<c,x>"),n0:s("a9<b,x>"),wx:s("a9<b,b>"),yx:s("a9<c,f<c>>"),gS:s("a9<c,f<b>>"),kN:s("a9<b,+(c,c)>"),gH:s("a9<b,+(c,b,c)>"),yz:s("H<c,c>"),uR:s("H<c,d_>"),gG:s("H<c,x>"),Fu:s("H<c,b>"),G:s("H<@,@>"),Fj:s("H<b,x>"),qu:s("H<b,b>"),tv:s("H<bV,c?>"),yO:s("H<+(b,c),b>"),xd:s("H<c,f<+(b,cC)>>"),eW:s("H<c,f<+meaning,sign,usual(c,c,x)>>"),Bx:s("H<c,f<c>>"),yZ:s("H<c,H<c,x>>"),v9:s("H<c,+(b,H<c,c>)>"),f:s("H<c,E?>"),cw:s("H<b,H<b,x>>"),mE:s("H<E?,E?>"),zK:s("ah<c,c>"),c_:s("ah<c,@>"),wL:s("ah<c,b>"),wd:s("ah<f<c>,c>"),lQ:s("c3"),rn:s("fI"),Br:s("fJ"),rg:s("eo"),m5:s("n2<f<b>>"),mr:s("dX"),rV:s("hH"),gN:s("fL"),Eg:s("eZ"),Ag:s("cX"),iT:s("f_"),o_:s("ep<H<c,x>>"),DH:s("ep<+(b,b)>"),kw:s("ep<b>"),b:s("aW"),K:s("E"),cd:s("dx<+(c,bl)>"),kf:s("dx<c>"),ww:s("dx<c?>"),uA:s("dx<bX?>"),so:s("dY"),AW:s("aJ"),d:s("aq"),D_:s("jK<aZ>"),Ah:s("U<@>"),xP:s("dc"),kB:s("bw"),qq:s("f2"),hc:s("by"),op:s("a1V"),ep:s("+()"),tT:s("+(c)"),aF:s("+(ar,b)(b)"),sD:s("+(f<E>,+heading,ref,source(c,c,c))"),ss:s("+list,open(f<+name,shape(c,f<b>)>,ap<~>(b))"),vH:s("+links,text(f<+source,weight(b,x)>,c)"),EA:s("+marks,text(f<+at,data,type(b,H<c,c>,c)>,c)"),vR:s("+gaps,words(f<c>,f<c>)"),f3:s("+letters,signs(f<c>,f<c>)"),h6:s("+(f<b>,b)"),bA:s("+source,target(f<b>,f<b>)"),zb:s("+source,translation(aJ,aJ)"),ph:s("+(dc,f<bz>)"),e3:s("+before,heading(cr,c)"),ke:s("+(c,f<c>)"),CD:s("+(c,H<c,c>)"),es:s("+(c,b2<b>)"),R:s("+(c,bl)"),cB:s("+(c,x)"),rc:s("+(c,b)"),AP:s("+heading,kind(c,c)"),zN:s("+name,shape(c,f<b>)"),kP:s("+name,part(c,c?)"),mP:s("+printed,read(c,c)"),n6:s("+bytes,warnings(aS,H<c,b>)"),tL:s("+(bF,x)"),gI:s("+(bF,b)"),ik:s("+(x,f<b>)"),mx:s("+(x,H<cB,f<b>>)"),rf:s("+(x,x)"),sT:s("+(x,H<c,f<c>>?)"),b2:s("+chance,changes(x,f<+printed,read(c,c)>)"),fD:s("+(b,H<c,c>)"),CJ:s("+(b,+(c,b))"),vX:s("+(b,b2<b>)"),jr:s("+(b,c)"),hd:s("+(b,cC)"),dM:s("+(b,q)"),m:s("+(b,b)"),Ed:s("+end,runes(b,f<b>)"),zS:s("+from,to(b,b)"),AN:s("+x,y(b,b)"),wD:s("+(E?,E?)"),rH:s("+described,number(c?,c)"),mb:s("+(ar,ar,b)"),Cs:s("+(f<f<h5>>,H<c,c>,b)"),oa:s("+(cs,b,b?)"),aA:s("+(c,c,f<c>)"),EQ:s("+(c,c,c)"),Fo:s("+bbox,id,surfaceId(c,c,c)"),bJ:s("+form,from,to(c,b,b)"),hX:s("+heading,ref,text(c,c,c)"),EL:s("+meaning,sign,usual(c,c,x)"),mQ:s("+name,part,shape(c,c,f<b>)"),dT:s("+(x,b,b)"),iq:s("+score,source,target(x,b,b)"),iS:s("+(b,b,b)"),uJ:s("+at,data,type(b,H<c,c>,c)"),cT:s("+done,ids,words(b,f<b>,f<b>)"),r7:s("+end,layers,start(b,H<c,c>,b)"),l0:s("+end,ref,start(b,c,b)"),DV:s("+end,n,start(b,b,b)"),f8:s("+from,name,shape(b,c,f<b>)"),ls:s("+from,letters,to(b,b,b)"),rZ:s("+source,sure,word(b,q,b)"),eL:s("+(E?,c,b)"),sf:s("+(E?,E?,E?)"),tO:s("+part,shape,width(E?,E?,E?)"),uO:s("+data,end,start,type(H<c,c>,b,b,c)"),zZ:s("+a,b,c,d(b,b,b,b)"),dI:s("+(b,b,b2<c>,H<c,c>)"),cQ:s("+at,name,shape,type(b,c,f<b>,b)"),yi:s("+chance,changes,expected,lead,word(x,f<+printed,read(c,c)>,x,x,c)"),r3:s("+from,name,shape,to,type(b,c,f<b>,b,b)"),og:s("+height,id,image,n,width(c?,c,c,c,c?)"),g4:s("a2<f<bE>>"),xJ:s("a2<+(c,bl)>"),h:s("a2<c>"),Bs:s("a2<dC>"),lf:s("a2<dD>"),yn:s("a2<de>"),xy:s("a2<df>"),e5:s("a2<bX>"),BY:s("a2<cY>"),oq:s("a2<aZ>"),k_:s("a2<bE>"),jO:s("a2<dE>"),xg:s("a2<cy>"),dE:s("a2<kd>"),iF:s("a2<@>"),go:s("a2<~>"),E7:s("cr"),F:s("cs"),zk:s("vp<@>"),ey:s("nm"),cn:s("bD<H<b,+(bF,b)>>"),zu:s("bD<+(b,b)>"),D7:s("bD<+source,translation,weight(b,b,x)>"),tk:s("bD<+a,b,c,d(b,b,b,b)>"),q6:s("bD<c>"),bl:s("bD<ao>"),xW:s("bD<bF>"),J:s("aQ"),j5:s("jQ<c,c>"),sX:s("jU<c,c,c,bX?,c,c?,c,c>"),dO:s("b2<c>"),CO:s("b2<cZ>"),oG:s("b2<b>"),qM:s("bk<dT>"),ro:s("bk<c>"),l:s("cj"),gC:s("vX"),xX:s("aH<f<b>>"),c1:s("aH<@>"),Cj:s("e0"),N:s("c"),sW:s("c(f<c>)"),I:s("c(c3)"),ff:s("c(c)"),ui:s("aR<+(cs,b,b?)>"),dm:s("aR<+(x,b,b)>"),sl:s("aR<c>"),Cb:s("aK<c>"),kX:s("aK<~>"),DY:s("cv"),fL:s("Nr"),sg:s("aX"),bs:s("eu"),ys:s("k3"),tw:s("nC"),gJ:s("xi"),D:s("aS"),qF:s("f3"),np:s("f4<bI>"),eP:s("dA"),E:s("C<c>"),x8:s("C<aD>"),uc:s("C<b>"),C:s("aY<aD>"),bi:s("ew<aD>"),W:s("bW"),yb:s("cw"),e0:s("e1"),wV:s("ex"),p:s("hV"),kx:s("cx"),s5:s("dC"),vq:s("dD"),ow:s("de"),E4:s("b3"),i7:s("df"),v6:s("bX"),X:s("aD"),lX:s("cY"),hS:s("ey"),D3:s("aZ"),bN:s("bE"),hF:s("ez"),Dw:s("eA"),c5:s("bY"),u:s("ao"),lw:s("dE"),nI:s("cy"),oO:s("kd"),qc:s("cA<e0>"),sC:s("cA<aS>"),le:s("cA<E?>"),hb:s("cA<~>"),oy:s("e3"),zC:s("i2"),oP:s("i3"),nf:s("d_"),nw:s("h0"),qB:s("ac<e0>"),Dy:s("ac<aS>"),aO:s("ac<q>"),hR:s("ac<@>"),AJ:s("ac<b>"),nR:s("ac<E?>"),rK:s("ac<~>"),BT:s("kz<E?,E?>"),zM:s("i8"),Fp:s("bz"),ay:s("cB"),bY:s("ia<U<@>>"),dh:s("cC"),fV:s("kF<f<b>>"),aJ:s("cO"),aV:s("eF"),rm:s("bF"),yJ:s("fa"),i8:s("oH"),t1:s("d2<E?>"),fW:s("bS<ar>"),yQ:s("bS<f<b>>"),i4:s("bS<+links,text(f<+source,weight(b,x)>,c)>"),D8:s("bS<c>"),p7:s("bS<aS>"),xY:s("W<H<c,E?>>"),g6:s("W<aW>"),xz:s("W<dc>"),dG:s("W<bw>"),r9:s("W<+(c,c)>"),dp:s("W<+form,lemma(c,c)>"),j7:s("W<+ref,text(c,c)>"),qT:s("W<+(x,H<c,f<c>>?)>"),ky:s("W<+between,end,start(c,b,b)>"),Fx:s("W<+(b,c,b)>"),qO:s("W<+(b,b,E)>"),xQ:s("W<+(b,b,q)>"),Ca:s("W<c>"),C4:s("W<kg>"),gq:s("W<oE>"),g:s("W<x>"),CC:s("W<b>"),y7:s("W<ar?>"),u_:s("W<k<cw>?>"),kq:s("W<f<f<by>>?>"),gy:s("W<f<f<c>>?>"),be:s("W<f<c>?>"),A4:s("W<f<cv>?>"),fX:s("W<f<cw>?>"),l5:s("W<+links,text(f<+source,weight(b,x)>,c)?>"),kI:s("W<hQ?>"),Y:s("W<~>"),a8:s("hg"),y:s("q"),gO:s("q(E)"),un:s("q(aJ)"),bj:s("q(+before,heading(cr,c))"),Q:s("q(c)"),EW:s("q(bW)"),yh:s("q(aD)"),D6:s("q(cO)"),CN:s("q(b)"),i:s("x"),ug:s("x(x,x)"),Av:s("x(b,b)"),z:s("@"),pF:s("@()"),h_:s("@(E)"),nW:s("@(E,cj)"),cz:s("@(c)"),S:s("b"),aa:s("b(c)"),c8:s("b(c[b])"),EU:s("b(b)"),xS:s("bI?"),eZ:s("ap<aW>?"),gt:s("b4?"),hE:s("f<ar>?"),ej:s("f<ol>?"),cR:s("f<bz>?"),jS:s("f<@>?"),ks:s("f<b>?"),pC:s("f<E?>?"),iG:s("f<q?>?"),jb:s("H<c,x>?"),ym:s("H<E?,E?>?"),id:s("f_?"),pW:s("eq?"),O:s("E?"),oR:s("+(b,b)?"),bu:s("+chance,changes,expected,lead,word(x,f<+printed,read(c,c)>,x,x,c)?"),xF:s("hQ?"),hG:s("cj?"),v:s("c?"),A:s("c(c3)?"),F4:s("aS?"),nT:s("aS?(c)"),ak:s("bX?"),yu:s("eD<@>?"),f7:s("dH<@,@>?"),Af:s("oy?"),bp:s("fa?"),k7:s("q?"),u6:s("x?"),a9:s("x(b,b)?"),lo:s("b?"),lF:s("b(c)?"),hZ:s("b(b)?"),s7:s("b9?"),Z:s("~()?"),n:s("b9"),H:s("~"),P:s("~()"),mA:s("~(ar)"),en:s("~(k<ao>)"),iD:s("~(b4)"),eU:s("~(f<b>)"),eC:s("~(E)"),sp:s("~(E,cj)"),ma:s("~(c)"),iJ:s("~(c,@)"),mq:s("~(x)"),mX:s("~(b)"),xZ:s("~(b,@)"),tl:s("~(b,b,ar,b)"),mS:s("~(E?)")}})();(function constants(){var s=hunkHelpers.makeConstList
 B.eF=J.b1.prototype
 B.a=J.y.prototype
 B.aM=J.jl.prototype
 B.c=J.hC.prototype
 B.n=J.hD.prototype
-B.b=J.eT.prototype
+B.b=J.eU.prototype
 B.eG=J.em.prototype
 B.eH=J.jo.prototype
 B.j=A.fL.prototype
@@ -46436,9 +46436,9 @@ B.H=A.jA.prototype
 B.v=A.jB.prototype
 B.w=A.jD.prototype
 B.t=A.jE.prototype
-B.d=A.eZ.prototype
+B.d=A.f_.prototype
 B.cp=J.nf.prototype
-B.b2=J.f2.prototype
+B.b2=J.f3.prototype
 B.cX=new A.j0(0,"relu")
 B.cY=new A.j0(1,"silu")
 B.aC=new A.j0(2,"gelu")
@@ -46451,14 +46451,14 @@ B.m=new A.j7(0,"littleEndian")
 B.a3=new A.j7(1,"bigEndian")
 B.dy=new A.ku(A.ax("ku<f<b>>"))
 B.dn=new A.hu(B.dy)
-B.ac=new A.eR(A.Q8(),A.ax("eR<x>"))
-B.ab=new A.eR(A.Q8(),A.ax("eR<b>"))
+B.ac=new A.eS(A.Q8(),A.ax("eS<x>"))
+B.ab=new A.eS(A.Q8(),A.ax("eS<b>"))
 B.V=new A.m0()
-B.ra=new A.m8()
+B.rc=new A.m8()
 B.dp=new A.m6()
 B.dq=new A.m7()
 B.i=new A.fn()
-B.rb=new A.mk(A.ax("mk<0&>"))
+B.rd=new A.mk(A.ax("mk<0&>"))
 B.ba=new A.jd(A.ax("jd<0&>"))
 B.aE=new A.mo()
 B.ad=new A.mo()
@@ -46602,7 +46602,7 @@ B.dz=new A.A_()
 B.af=new A.oI()
 B.a4=new A.oO()
 B.aV=s([u.p],t.s)
-B.dA=new A.eN("papyri","CC-BY-3.0","Duke Databank of Documentary Papyri, Digital Corpus of Literary Papyri and Heidelberger Gesamtverzeichnis, papyri.info, CC BY 3.0","https://papyri.info",B.aV,!1,!1,u.I,null,A.ZP())
+B.dA=new A.eO("papyri","CC-BY-3.0","Duke Databank of Documentary Papyri, Digital Corpus of Literary Papyri and Heidelberger Gesamtverzeichnis, papyri.info, CC BY 3.0","https://papyri.info",B.aV,!1,!1,u.I,null,A.ZP())
 B.ag=new A.ei(0,"none")
 B.be=new A.ei(1,"deflate")
 B.bf=new A.ei(2,"bzip2")
@@ -46712,12 +46712,12 @@ B.f7=s(["Prep=\u0644","Definite=Def"],t.s)
 B.fd=s([1280,1344,1376],t.t)
 B.fl=s([1,2,3],t.Cf)
 B.fm=s([1,4,8],t.t)
-B.oT=new A.K("en",26,null)
-B.oZ=new A.K("fr",24,null)
-B.qd=new A.bC([1,2,3,4,5,6,7,8,9,10,11,12,13,18,19,20,23,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66],t.T)
-B.oU=new A.K("es",27,B.qd)
-B.pb=new A.K("pt",27,null)
-B.fn=s([B.oT,B.oZ,B.oU,B.pb],A.ax("y<+(c,b,b2<b>?)>"))
+B.oV=new A.K("en",26,null)
+B.p0=new A.K("fr",24,null)
+B.qf=new A.bC([1,2,3,4,5,6,7,8,9,10,11,12,13,18,19,20,23,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66],t.T)
+B.oW=new A.K("es",27,B.qf)
+B.pd=new A.K("pt",27,null)
+B.fn=s([B.oV,B.p0,B.oW,B.pd],A.ax("y<+(c,b,b2<b>?)>"))
 B.fo=s(["\u0643","\u0627\u0644"],t.s)
 B.fp=s(["\u0644","\u0627\u0644"],t.s)
 B.fq=s(["Unpointed Hebrew editions mirrored from Sefaria-Export; source editions are named on each work.","Most works are public domain; Pesikta DeRav Kahana (Mandelbaum edition) is CC BY 4.0."],t.s)
@@ -46725,68 +46725,68 @@ B.br=s([35,31,52],t.t)
 B.bs=s([4294967295,16777215,65535,255],t.t)
 B.fr=s(["The text may be passed on only unchanged and with a link to tanzil.net."],t.s)
 B.b0={en:0}
-B.rx=new A.Z(B.b0,1,t.M)
+B.rz=new A.Z(B.b0,1,t.M)
 B.C={}
 B.a9=new A.Z(B.C,0,t.M)
 B.ck={de:0,cs:1,ha:2,is:3,ja:4,ru:5,zh:6}
-B.rm=new A.T(B.ck,["de","cs","ha","is","ja","ru","zh"],t.c)
-B.qr=new A.bf("wmt21-en-x",2543,"WMT21 dense-24-wide-en-x by Meta AI, MIT, converted by cstr","https://huggingface.co/cstr/wmt21-dense-24-wide-en-x-GGUF/resolve/main/wmt21-dense-24-wide-en-x-q4_k.gguf",!1,"model.safetensors",null,null,1,null)
-B.rB=new A.Z(B.ck,7,t.M)
-B.ro=new A.T(B.b0,["en"],t.c)
-B.qv=new A.bf("wmt21-x-en",2543,"WMT21 dense-24-wide-x-en by Meta AI, MIT, converted by cstr","https://huggingface.co/cstr/wmt21-dense-24-wide-x-en-GGUF/resolve/main/wmt21-dense-24-wide-x-en-q4_k.gguf",!1,"model.safetensors",null,null,1,null)
-B.kM={de:0,en:1,nl:2,fr:3,es:4,it:5,pt:6,pl:7,ru:8,tr:9,ar:10,fa:11,id:12,ur:13}
-B.rh=new A.T(B.kM,["de","en","nl","fr","es","it","pt","pl","ru","tr","ar","fa","id","ur"],t.c)
-B.qJ=new A.bf("madlad",2037,"MADLAD-400-3B-MT by Google, Apache 2.0, converted by cstr","https://huggingface.co/cstr/madlad400-3b-mt-GGUF/resolve/main/madlad400-3b-mt-q4_k.gguf",!1,"model.safetensors",null,null,1,null)
-B.lY={de:0,en:1,nl:2,fr:3,es:4,it:5,pt:6,pl:7,ru:8,tr:9,ar:10,fa:11,he:12,el:13,cs:14,ja:15,zh:16,id:17,ur:18,uk:19,sv:20,da:21,no:22,fi:23,hu:24,ro:25,bg:26,hr:27,sr:28,sk:29,sl:30,ca:31,is:32,ga:33,cy:34,hy:35,ka:36,hi:37,ko:38,vi:39,th:40,yi:41}
-B.rw=new A.Z(B.lY,42,t.M)
-B.qG=new A.bf("m2m100",502,"M2M-100 418M by Meta AI, MIT, converted by cstr","https://huggingface.co/cstr/m2m100-418m-GGUF/resolve/main/m2m100-418m-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.l8={ar:0}
-B.rt=new A.Z(B.l8,1,t.M)
+B.ro=new A.T(B.ck,["de","cs","ha","is","ja","ru","zh"],t.c)
+B.qt=new A.bf("wmt21-en-x",2543,"WMT21 dense-24-wide-en-x by Meta AI, MIT, converted by cstr","https://huggingface.co/cstr/wmt21-dense-24-wide-en-x-GGUF/resolve/main/wmt21-dense-24-wide-en-x-q4_k.gguf",!1,"model.safetensors",null,null,1,null)
+B.rD=new A.Z(B.ck,7,t.M)
+B.rq=new A.T(B.b0,["en"],t.c)
+B.qx=new A.bf("wmt21-x-en",2543,"WMT21 dense-24-wide-x-en by Meta AI, MIT, converted by cstr","https://huggingface.co/cstr/wmt21-dense-24-wide-x-en-GGUF/resolve/main/wmt21-dense-24-wide-x-en-q4_k.gguf",!1,"model.safetensors",null,null,1,null)
+B.kN={de:0,en:1,nl:2,fr:3,es:4,it:5,pt:6,pl:7,ru:8,tr:9,ar:10,fa:11,id:12,ur:13}
+B.rj=new A.T(B.kN,["de","en","nl","fr","es","it","pt","pl","ru","tr","ar","fa","id","ur"],t.c)
+B.qL=new A.bf("madlad",2037,"MADLAD-400-3B-MT by Google, Apache 2.0, converted by cstr","https://huggingface.co/cstr/madlad400-3b-mt-GGUF/resolve/main/madlad400-3b-mt-q4_k.gguf",!1,"model.safetensors",null,null,1,null)
+B.lZ={de:0,en:1,nl:2,fr:3,es:4,it:5,pt:6,pl:7,ru:8,tr:9,ar:10,fa:11,he:12,el:13,cs:14,ja:15,zh:16,id:17,ur:18,uk:19,sv:20,da:21,no:22,fi:23,hu:24,ro:25,bg:26,hr:27,sr:28,sk:29,sl:30,ca:31,is:32,ga:33,cy:34,hy:35,ka:36,hi:37,ko:38,vi:39,th:40,yi:41}
+B.ry=new A.Z(B.lZ,42,t.M)
+B.qI=new A.bf("m2m100",502,"M2M-100 418M by Meta AI, MIT, converted by cstr","https://huggingface.co/cstr/m2m100-418m-GGUF/resolve/main/m2m100-418m-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.l9={ar:0}
+B.rv=new A.Z(B.l9,1,t.M)
 B.cl={de:0}
-B.rk=new A.T(B.cl,[null],t.c)
-B.qI=new A.bf("arabic-german",87,"Opus-MT ar-de by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-ar-de-GGUF/resolve/main/opus-mt-ar-de-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.rp=new A.T(B.b0,[null],t.c)
-B.qN=new A.bf("arabic-english",87,"Opus-MT ar-en by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-ar-en-GGUF/resolve/main/opus-mt-ar-en-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.lq={la:0,grc:1,hbo:2,he:3,arc:4,syr:5,ar:6,fa:7,ota:8,got:9,cu:10,sa:11,ang:12,el:13,es:14,fr:15,frm:16,it:17,ru:18,de:19,en:20}
-B.rC=new A.Z(B.lq,21,t.M)
-B.ly={grc:0,hbo:1,he:2,arc:3,syr:4,got:5,cu:6,fa:7,ota:8}
-B.rF=new A.Z(B.ly,9,t.M)
-B.kR={de:0,en:1,nl:2}
-B.rl=new A.T(B.kR,["deu","eng","nld"],t.c)
-B.qu=new A.bf("many-languages",945,"OPUS-MT tc-bible-big-mul-deu_eng_nld by Helsinki-NLP, Apache 2.0","https://huggingface.co/Helsinki-NLP/opus-mt-tc-bible-big-mul-deu_eng_nld/resolve/main",!0,"model.safetensors",null,null,1,null)
-B.qH=new A.bf("english-german",84,"Opus-MT en-de by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-en-de-GGUF/resolve/main/opus-mt-en-de-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.rz=new A.Z(B.cl,1,t.M)
-B.qz=new A.bf("german-english",84,"Opus-MT de-en by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-de-en-GGUF/resolve/main/opus-mt-de-en-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.rm=new A.T(B.cl,[null],t.c)
+B.qK=new A.bf("arabic-german",87,"Opus-MT ar-de by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-ar-de-GGUF/resolve/main/opus-mt-ar-de-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.rr=new A.T(B.b0,[null],t.c)
+B.qP=new A.bf("arabic-english",87,"Opus-MT ar-en by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-ar-en-GGUF/resolve/main/opus-mt-ar-en-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.lr={la:0,grc:1,hbo:2,he:3,arc:4,syr:5,ar:6,fa:7,ota:8,got:9,cu:10,sa:11,ang:12,el:13,es:14,fr:15,frm:16,it:17,ru:18,de:19,en:20}
+B.rE=new A.Z(B.lr,21,t.M)
+B.lz={grc:0,hbo:1,he:2,arc:3,syr:4,got:5,cu:6,fa:7,ota:8}
+B.rH=new A.Z(B.lz,9,t.M)
+B.kS={de:0,en:1,nl:2}
+B.rn=new A.T(B.kS,["deu","eng","nld"],t.c)
+B.qw=new A.bf("many-languages",945,"OPUS-MT tc-bible-big-mul-deu_eng_nld by Helsinki-NLP, Apache 2.0","https://huggingface.co/Helsinki-NLP/opus-mt-tc-bible-big-mul-deu_eng_nld/resolve/main",!0,"model.safetensors",null,null,1,null)
+B.qJ=new A.bf("english-german",84,"Opus-MT en-de by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-en-de-GGUF/resolve/main/opus-mt-en-de-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.rB=new A.Z(B.cl,1,t.M)
+B.qB=new A.bf("german-english",84,"Opus-MT de-en by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-de-en-GGUF/resolve/main/opus-mt-de-en-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
 B.cn={fr:0}
-B.rD=new A.Z(B.cn,1,t.M)
-B.qx=new A.bf("french-german",86,"Opus-MT fr-de by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-fr-de-GGUF/resolve/main/opus-mt-fr-de-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.qw=new A.bf("french-english",85,"Opus-MT fr-en by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-fr-en-GGUF/resolve/main/opus-mt-fr-en-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.rF=new A.Z(B.cn,1,t.M)
+B.qz=new A.bf("french-german",86,"Opus-MT fr-de by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-fr-de-GGUF/resolve/main/opus-mt-fr-de-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.qy=new A.bf("french-english",85,"Opus-MT fr-en by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-fr-en-GGUF/resolve/main/opus-mt-fr-en-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
 B.co={it:0}
-B.rA=new A.Z(B.co,1,t.M)
-B.qB=new A.bf("italian-german",85,"Opus-MT it-de by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-it-de-GGUF/resolve/main/opus-mt-it-de-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.qt=new A.bf("italian-english",97,"Opus-MT it-en by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-it-en-GGUF/resolve/main/opus-mt-it-en-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.rC=new A.Z(B.co,1,t.M)
+B.qD=new A.bf("italian-german",85,"Opus-MT it-de by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-it-de-GGUF/resolve/main/opus-mt-it-de-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.qv=new A.bf("italian-english",97,"Opus-MT it-en by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-it-en-GGUF/resolve/main/opus-mt-it-en-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
 B.cm={es:0}
-B.rE=new A.Z(B.cm,1,t.M)
-B.qs=new A.bf("spanish-german",86,"Opus-MT es-de by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-es-de-GGUF/resolve/main/opus-mt-es-de-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.qD=new A.bf("spanish-english",88,"Opus-MT es-en by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-es-en-GGUF/resolve/main/opus-mt-es-en-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.lt={he:0}
-B.rv=new A.Z(B.lt,1,t.M)
-B.qE=new A.bf("hebrew-german",87,"Opus-MT he-de by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-he-de-GGUF/resolve/main/opus-mt-he-de-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.qC=new A.bf("hebrew-english",265,"Opus-MT tc big he-en by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-tc-big-he-en-GGUF/resolve/main/opus-mt-tc-big-he-en-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.ri=new A.T(B.cn,[null],t.c)
-B.qF=new A.bf("english-french",86,"Opus-MT en-fr by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-en-fr-GGUF/resolve/main/opus-mt-en-fr-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.rj=new A.T(B.cm,[null],t.c)
-B.qK=new A.bf("english-spanish",88,"Opus-MT en-es by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-en-es-GGUF/resolve/main/opus-mt-en-es-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.rq=new A.T(B.co,[null],t.c)
-B.qA=new A.bf("english-italian",96,"Opus-MT en-it by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-en-it-GGUF/resolve/main/opus-mt-en-it-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.qM=new A.bf("german-french",86,"Opus-MT de-fr by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-de-fr-GGUF/resolve/main/opus-mt-de-fr-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.qL=new A.bf("german-spanish",86,"Opus-MT de-es by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-de-es-GGUF/resolve/main/opus-mt-de-es-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.qy=new A.bf("german-italian",86,"Opus-MT de-it by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-de-it-GGUF/resolve/main/opus-mt-de-it-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.jX=new A.hG("meaning-large",302,"multilingual-e5-base by Microsoft, MIT, converted by cstr","https://huggingface.co/cstr/multilingual-e5-base-GGUF/resolve/da4250447f282af221d862c22984cfdcab15c637/multilingual-e5-base-q8_0.gguf",!1,"model.safetensors",null,null,1,"30d86626b15209ccabd0ff286153b32cfa3e7509e787a8e7d85d031275722abf")
-B.jW=new A.hG("meaning",132,"multilingual-e5-small by Microsoft, MIT, converted by cstr","https://huggingface.co/cstr/multilingual-e5-small-GGUF/resolve/178420da727e544c2689e89b6648b205ad176eda/multilingual-e5-small-q8_0.gguf",!1,"model.safetensors",null,null,1,"0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8")
-B.ka={hbo:0,he:1,arc:2}
-B.ry=new A.Z(B.ka,3,t.M)
-B.jV=new A.hG("meaning-hebrew",504,"MiqraBERT by David M. Smiley, Apache 2.0, based on AlephBERT","https://huggingface.co/davidmsmiley/MiqraBERT/resolve/1ab168a2306a28652bd86afa47f77a04c51781f8",!0,"model.safetensors",null,null,1,null)
+B.rG=new A.Z(B.cm,1,t.M)
+B.qu=new A.bf("spanish-german",86,"Opus-MT es-de by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-es-de-GGUF/resolve/main/opus-mt-es-de-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.qF=new A.bf("spanish-english",88,"Opus-MT es-en by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-es-en-GGUF/resolve/main/opus-mt-es-en-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.lu={he:0}
+B.rx=new A.Z(B.lu,1,t.M)
+B.qG=new A.bf("hebrew-german",87,"Opus-MT he-de by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-he-de-GGUF/resolve/main/opus-mt-he-de-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.qE=new A.bf("hebrew-english",265,"Opus-MT tc big he-en by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-tc-big-he-en-GGUF/resolve/main/opus-mt-tc-big-he-en-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.rk=new A.T(B.cn,[null],t.c)
+B.qH=new A.bf("english-french",86,"Opus-MT en-fr by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-en-fr-GGUF/resolve/main/opus-mt-en-fr-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.rl=new A.T(B.cm,[null],t.c)
+B.qM=new A.bf("english-spanish",88,"Opus-MT en-es by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-en-es-GGUF/resolve/main/opus-mt-en-es-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.rs=new A.T(B.co,[null],t.c)
+B.qC=new A.bf("english-italian",96,"Opus-MT en-it by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-en-it-GGUF/resolve/main/opus-mt-en-it-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.qO=new A.bf("german-french",86,"Opus-MT de-fr by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-de-fr-GGUF/resolve/main/opus-mt-de-fr-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.qN=new A.bf("german-spanish",86,"Opus-MT de-es by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-de-es-GGUF/resolve/main/opus-mt-de-es-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.qA=new A.bf("german-italian",86,"Opus-MT de-it by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-de-it-GGUF/resolve/main/opus-mt-de-it-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
+B.jY=new A.hG("meaning-large",302,"multilingual-e5-base by Microsoft, MIT, converted by cstr","https://huggingface.co/cstr/multilingual-e5-base-GGUF/resolve/da4250447f282af221d862c22984cfdcab15c637/multilingual-e5-base-q8_0.gguf",!1,"model.safetensors",null,null,1,"30d86626b15209ccabd0ff286153b32cfa3e7509e787a8e7d85d031275722abf")
+B.jX=new A.hG("meaning",132,"multilingual-e5-small by Microsoft, MIT, converted by cstr","https://huggingface.co/cstr/multilingual-e5-small-GGUF/resolve/178420da727e544c2689e89b6648b205ad176eda/multilingual-e5-small-q8_0.gguf",!1,"model.safetensors",null,null,1,"0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8")
+B.kb={hbo:0,he:1,arc:2}
+B.rA=new A.Z(B.kb,3,t.M)
+B.jW=new A.hG("meaning-hebrew",504,"MiqraBERT by David M. Smiley, Apache 2.0, based on AlephBERT","https://huggingface.co/davidmsmiley/MiqraBERT/resolve/1ab168a2306a28652bd86afa47f77a04c51781f8",!0,"model.safetensors",null,null,1,null)
 B.df=new A.ch("words-grc",20,"odyCy by the Center for Humanities Computing Aarhus, MIT","https://huggingface.co/chcaa/grc_odycy_joint_sm/resolve/main/grc_odycy_joint_sm-any-py3-none-any.whl",!1,"model.safetensors",null,null,1,null)
 B.dg=new A.ch("words-grc-classical",168,"greCy (grc_perseus_trf) by Jacobo Myerston: code MIT, model CC BY-NC-SA 4.0, trained on the Perseus treebank (CC BY-NC-SA 2.5) and LOGION","https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b19dc9ccff504b28c79f89829f382187a2774fc9/models/grc_perseus_trf-0.0.0.zip",!1,"model.safetensors",null,null,2,null)
 B.db=new A.ch("words-grc-koine",168,"greCy (grc_proiel_trf) by Jacobo Myerston: code MIT, model CC BY-NC-SA 4.0, trained on the PROIEL treebank (CC BY-NC-SA 3.0) and LOGION","https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b19dc9ccff504b28c79f89829f382187a2774fc9/models/grc_proiel_trf-3.7.5.zip",!1,"model.safetensors",null,null,2,null)
@@ -46800,40 +46800,40 @@ B.d9=new A.ch("words-fr",16,"fr_core_news_sm by Explosion, LGPL-LR, from the UD 
 B.dh=new A.ch("words-he",185,"DictaBERT-tiny-joint by Dicta, CC BY 4.0","https://huggingface.co/dicta-il/dictabert-tiny-joint/resolve/main",!0,"model.safetensors",null,null,1,null)
 B.di=new A.ch("words-he-large",710,"DictaBERT-joint by Dicta, CC BY 4.0","https://huggingface.co/dicta-il/dictabert-joint/resolve/main",!0,"model.safetensors",null,null,1,null)
 B.dj=new A.ch("names-grc",1110,"grc-ner-xlmr by Ugarit (Chiara Palladino and Tariq Yousef), MIT","https://huggingface.co/UGARIT/grc-ner-xlmr/resolve/8a538339b620c0f5c10942c7a63d7fbdf32a2cd7",!0,"pytorch_model.bin","sentencepiece.bpe.model","Greek",1,null)
-B.lp={grc:0,la:1}
-B.ru=new A.Z(B.lp,2,t.M)
-B.kD={en:0,la:1,grc:2}
-B.rG=new A.Z(B.kD,3,t.M)
+B.lq={grc:0,la:1}
+B.rw=new A.Z(B.lq,2,t.M)
+B.kE={en:0,la:1,grc:2}
+B.rI=new A.Z(B.kE,3,t.M)
 B.cO=new A.ex("links",116,"PhilBerta-WordAlignment by GLAUx, Apache 2.0, based on PhilBerta by Heidelberg-NLP, converted by cstr","https://huggingface.co/cstr/philberta-word-alignment-GGUF/resolve/main/philberta-word-alignment-q8_0.gguf",!1,"model.safetensors",null,null,1,"504102a8bfc141aea1e94ae36892defa809b2e13a34db38ad368856d98de471c")
-B.ks={de:0,en:1,nl:2,fr:3,es:4,it:5,pt:6,ro:7,ca:8,pl:9,cs:10,ru:11,uk:12,hu:13,sv:14,da:15,no:16,nb:17,fi:18,tr:19,el:20,la:21,grc:22,hr:23,sr:24,bg:25}
-B.rH=new A.Z(B.ks,26,t.M)
+B.kt={de:0,en:1,nl:2,fr:3,es:4,it:5,pt:6,ro:7,ca:8,pl:9,cs:10,ru:11,uk:12,hu:13,sv:14,da:15,no:16,nb:17,fi:18,tr:19,el:20,la:21,grc:22,hr:23,sr:24,bg:25}
+B.rJ=new A.Z(B.kt,26,t.M)
 B.cN=new A.ex("links-ugarit",272,"Ancient Greek alignment model by Ugarit (Tariq Yousef et al.), CC BY 4.0, converted by cstr","https://huggingface.co/cstr/ugarit-grc-alignment-GGUF/resolve/main/ugarit-grc-alignment-q8_0.gguf",!1,"model.safetensors",null,null,1,"021729056d2364a2ec7fd714e4323db8faf8abaf262d82d5d311009eb9019e2d")
-B.nj=new A.i(0.405,0.27)
-B.nJ=new A.i(0.491,0.36)
-B.nl=new A.i(0.586,0.48)
-B.ny=new A.i(0.734,0.67)
-B.mF=new A.i(0.845,0.87)
-B.nq=new A.i(0.885,0.93)
-B.nA=new A.i(0.899,0.95)
-B.nz=new A.i(0.904,0.97)
-B.n4=new A.i(0.906,0.99)
-B.rc=s([B.nj,B.nJ,B.nl,B.ny,B.mF,B.nq,B.nA,B.nz,B.n4],t.dl)
-B.jT=new A.en("marks-arabic",8,"Ichkil 0.3.0 by Maaouia BenHamed, MIT, converted by cstr","https://huggingface.co/cstr/ichkil-GGUF/resolve/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf",!1,"model.safetensors",null,null,1,"58512cdcb82777174786fee001cf03a6c81e527369ae2a4328e32a01070f19fd")
-B.mM=new A.i(0.39,0.25)
-B.nV=new A.i(0.517,0.38)
-B.n2=new A.i(0.615,0.5)
-B.mN=new A.i(0.792,0.75)
-B.nm=new A.i(0.923,0.93)
-B.nF=new A.i(0.975,0.98)
-B.nb=new A.i(0.993,0.99)
-B.rg=s([B.mM,B.nV,B.n2,B.mN,B.nm,B.nF,B.nb],t.dl)
-B.jP=new A.en("marks-hebrew",16,"Nakdimon 2.0.0 by Elazar Gershuni and Yuval Pinter, MIT, converted by cstr","https://huggingface.co/cstr/nakdimon-GGUF/resolve/0d2ec27da3e5bf3d6d089677f47b925c7dcab85e/nakdimon-f16.gguf",!1,"model.safetensors",null,null,1,"1a0e012a1fa14826426d8df488f4b3e418024cbfe5eebc9e7952e3ffbad6f5ef")
-B.re=s([],t.dl)
-B.jS=new A.en("marks-older-hebrew-rules",3,"the rules of Crisp Diacritics by CrispStrobe, SIL Open Font License 1.1, learnt from the Open Scriptures Hebrew Bible (CC BY 4.0), Project Ben-Yehuda and rabbinic texts","https://raw.githubusercontent.com/CrispStrobe/crisp-diacritics/89b31db661418afc11e549541a3b04347a45399a/dart/lib/assets/hebrew.cdr",!1,"model.safetensors",null,null,1,"dd89817280dc924338253136e01f8cc23c9f7177ec3f90a7f710f78e64d645fd")
-B.jR=new A.en("marks-rabbinic-hebrew",12,"Rabbinic Hebrew points by CrispStrobe, CC BY 4.0, trained on the Leningrad Codex, the Mishnah after the Kaufmann manuscript, Rashi and the Jerusalem Talmud edited by Heinrich W. Guggenheimer (CC BY)","https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF/resolve/90a94c30265d2670880199f05a31ba7ac412e69e/rabbinic-hebrew-points-q8_0.gguf",!1,"model.safetensors",null,null,1,"db43926454551da9a6a372b9d5ce012041816432b484da08c537a2bd92285837")
-B.jQ=new A.en("marks-older-hebrew",12,"Older Hebrew points by CrispStrobe, MIT, trained on the Leningrad Codex and the Mishnah after the Kaufmann manuscript","https://huggingface.co/cstr/older-hebrew-points-GGUF/resolve/f44e8a5d7c8bd292678ea368f148bf9b946cb379/older-hebrew-points-q8_0.gguf",!1,"model.safetensors",null,null,1,"d97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b")
-B.jO=new A.en("marks-greek",12,"Ancient Greek accents by CrispStrobe, CC BY-SA 4.0, trained on the Greek works of the Perseus Digital Library","https://huggingface.co/cstr/ancient-greek-accents-GGUF/resolve/9a29d948430c5230a50f5dfeb956c0ff7f11bdea/ancient-greek-accents-q8_0.gguf",!1,"model.safetensors",null,null,1,"35bdd39f328874639b13eab1ed8fab58f7e0f84fa2789946c035f1b7092ee5ad")
-B.ft=s([B.qr,B.qv,B.qJ,B.qG,B.qI,B.qN,B.qu,B.qH,B.qz,B.qx,B.qw,B.qB,B.qt,B.qs,B.qD,B.qE,B.qC,B.qF,B.qK,B.qA,B.qM,B.qL,B.qy,B.jX,B.jW,B.jV,B.df,B.dg,B.db,B.dk,B.dc,B.dd,B.de,B.d8,B.da,B.d9,B.dh,B.di,B.dj,B.cO,B.cN,B.jT,B.jP,B.jS,B.jR,B.jQ,B.jO],A.ax("y<db>"))
+B.nl=new A.i(0.405,0.27)
+B.nL=new A.i(0.491,0.36)
+B.nn=new A.i(0.586,0.48)
+B.nA=new A.i(0.734,0.67)
+B.mH=new A.i(0.845,0.87)
+B.ns=new A.i(0.885,0.93)
+B.nC=new A.i(0.899,0.95)
+B.nB=new A.i(0.904,0.97)
+B.n6=new A.i(0.906,0.99)
+B.re=s([B.nl,B.nL,B.nn,B.nA,B.mH,B.ns,B.nC,B.nB,B.n6],t.dl)
+B.jU=new A.en("marks-arabic",8,"Ichkil 0.3.0 by Maaouia BenHamed, MIT, converted by cstr","https://huggingface.co/cstr/ichkil-GGUF/resolve/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf",!1,"model.safetensors",null,null,1,"58512cdcb82777174786fee001cf03a6c81e527369ae2a4328e32a01070f19fd")
+B.mO=new A.i(0.39,0.25)
+B.nX=new A.i(0.517,0.38)
+B.n4=new A.i(0.615,0.5)
+B.mP=new A.i(0.792,0.75)
+B.no=new A.i(0.923,0.93)
+B.nH=new A.i(0.975,0.98)
+B.nd=new A.i(0.993,0.99)
+B.ri=s([B.mO,B.nX,B.n4,B.mP,B.no,B.nH,B.nd],t.dl)
+B.jQ=new A.en("marks-hebrew",16,"Nakdimon 2.0.0 by Elazar Gershuni and Yuval Pinter, MIT, converted by cstr","https://huggingface.co/cstr/nakdimon-GGUF/resolve/0d2ec27da3e5bf3d6d089677f47b925c7dcab85e/nakdimon-f16.gguf",!1,"model.safetensors",null,null,1,"1a0e012a1fa14826426d8df488f4b3e418024cbfe5eebc9e7952e3ffbad6f5ef")
+B.rg=s([],t.dl)
+B.jT=new A.en("marks-older-hebrew-rules",3,"the rules of Crisp Diacritics by CrispStrobe, SIL Open Font License 1.1, learnt from the Open Scriptures Hebrew Bible (CC BY 4.0), Project Ben-Yehuda and rabbinic texts","https://raw.githubusercontent.com/CrispStrobe/crisp-diacritics/89b31db661418afc11e549541a3b04347a45399a/dart/lib/assets/hebrew.cdr",!1,"model.safetensors",null,null,1,"dd89817280dc924338253136e01f8cc23c9f7177ec3f90a7f710f78e64d645fd")
+B.jS=new A.en("marks-rabbinic-hebrew",12,"Rabbinic Hebrew points by CrispStrobe, CC BY 4.0, trained on the Leningrad Codex, the Mishnah after the Kaufmann manuscript, Rashi and the Jerusalem Talmud edited by Heinrich W. Guggenheimer (CC BY)","https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF/resolve/90a94c30265d2670880199f05a31ba7ac412e69e/rabbinic-hebrew-points-q8_0.gguf",!1,"model.safetensors",null,null,1,"db43926454551da9a6a372b9d5ce012041816432b484da08c537a2bd92285837")
+B.jR=new A.en("marks-older-hebrew",12,"Older Hebrew points by CrispStrobe, MIT, trained on the Leningrad Codex and the Mishnah after the Kaufmann manuscript","https://huggingface.co/cstr/older-hebrew-points-GGUF/resolve/f44e8a5d7c8bd292678ea368f148bf9b946cb379/older-hebrew-points-q8_0.gguf",!1,"model.safetensors",null,null,1,"d97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b")
+B.jP=new A.en("marks-greek",12,"Ancient Greek accents by CrispStrobe, CC BY-SA 4.0, trained on the Greek works of the Perseus Digital Library","https://huggingface.co/cstr/ancient-greek-accents-GGUF/resolve/9a29d948430c5230a50f5dfeb956c0ff7f11bdea/ancient-greek-accents-q8_0.gguf",!1,"model.safetensors",null,null,1,"35bdd39f328874639b13eab1ed8fab58f7e0f84fa2789946c035f1b7092ee5ad")
+B.ft=s([B.qt,B.qx,B.qL,B.qI,B.qK,B.qP,B.qw,B.qJ,B.qB,B.qz,B.qy,B.qD,B.qv,B.qu,B.qF,B.qG,B.qE,B.qH,B.qM,B.qC,B.qO,B.qN,B.qA,B.jY,B.jX,B.jW,B.df,B.dg,B.db,B.dk,B.dc,B.dd,B.de,B.d8,B.da,B.d9,B.dh,B.di,B.dj,B.cO,B.cN,B.jU,B.jQ,B.jT,B.jS,B.jR,B.jP],A.ax("y<db>"))
 B.fu=s([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,2,3,3,4,4,5,7,8,9,10,11,12,13,14,15,16],t.t)
 B.fv=s(["The edition of J.-P. Migne (Paris 1841), a reprint of that of the Maurists: critical editions differ. Introductions before the first chapter are by the editors."],t.s)
 B.bi=new A.jb(0,"bundle")
@@ -46862,113 +46862,114 @@ B.fy=s(["TOB","JDT","ESG","WIS","SIR","BAR","LJE","S3Y","SUS","BEL","1MA","2MA",
 B.fz=s(["The analysis was made by a program. Where the form allows several, all are given."],t.s)
 B.bF=s([80,75,3,4],t.t)
 B.aO=s([80,75,7,8],t.t)
-B.fC=s(["May be passed on only unchanged and with credit to QuranEnc.com."],t.s)
-B.fF=s([9,8,9],t.t)
+B.fD=s(["May be passed on only unchanged and with credit to QuranEnc.com."],t.s)
+B.fE=s(["The Greek text as clement315 offers it under CC BY 4.0, read by a program and not proofread; page markers remain.","The same Greek texts are in patrologia-graeca-works, one by one and with the columns."],t.s)
+B.fH=s([9,8,9],t.t)
 B.Y=s([768,788,230,789,789,232,790,793,220,794,794,232,795,795,216,796,800,220,801,802,202,803,806,220,807,808,202,809,819,220,820,824,1,825,828,220,829,836,230,837,837,240,838,838,230,839,841,220,842,844,230,845,846,220,847,847,255,848,850,230,851,854,220,855,855,230,856,856,232,857,858,220,859,859,230,860,860,233,861,862,234,863,863,233,864,865,234,866,866,233,867,879,230,1155,1159,230,1160,1161,255,1425,1425,220,1426,1429,230,1430,1430,220,1431,1433,230,1434,1434,222,1435,1435,220,1436,1441,230,1442,1447,220,1448,1449,230,1450,1450,220,1451,1452,230,1453,1453,222,1454,1454,228,1455,1455,230,1456,1456,10,1457,1457,11,1458,1458,12,1459,1459,13,1460,1460,14,1461,1461,15,1462,1462,16,1463,1463,17,1464,1464,18,1465,1466,19,1467,1467,20,1468,1468,21,1469,1469,22,1471,1471,23,1473,1473,24,1474,1474,25,1476,1476,230,1477,1477,220,1479,1479,18,1552,1559,230,1560,1560,30,1561,1561,31,1562,1562,32,1611,1611,27,1612,1612,28,1613,1613,29,1614,1614,30,1615,1615,31,1616,1616,32,1617,1617,33,1618,1618,34,1619,1620,230,1621,1622,220,1623,1627,230,1628,1628,220,1629,1630,230,1631,1631,220,1648,1648,35,1750,1756,230,1759,1762,230,1763,1763,220,1764,1764,230,1767,1768,230,1770,1770,220,1771,1772,230,1773,1773,220,1809,1809,36,1840,1840,230,1841,1841,220,1842,1843,230,1844,1844,220,1845,1846,230,1847,1849,220,1850,1850,230,1851,1852,220,1853,1853,230,1854,1854,220,1855,1857,230,1858,1858,220,1859,1859,230,1860,1860,220,1861,1861,230,1862,1862,220,1863,1863,230,1864,1864,220,1865,1866,230,1958,1968,255,2027,2033,230,2034,2034,220,2035,2035,230,2045,2045,220,2070,2073,230,2075,2083,230,2085,2087,230,2089,2093,230,2137,2139,220,2200,2200,230,2201,2203,220,2204,2207,230,2250,2254,230,2255,2259,220,2260,2273,230,2275,2275,220,2276,2277,230,2278,2278,220,2279,2280,230,2281,2281,220,2282,2284,230,2285,2287,220,2288,2288,27,2289,2289,28,2290,2290,29,2291,2293,230,2294,2294,220,2295,2296,230,2297,2298,220,2299,2303,230,2304,2306,255,2362,2362,255,2364,2364,7,2369,2376,255,2381,2381,9,2385,2385,230,2386,2386,220,2387,2388,230,2389,2391,255,2402,2403,255,2433,2433,255,2492,2492,7,2497,2500,255,2509,2509,9,2530,2531,255,2558,2558,230,2561,2562,255,2620,2620,7,2625,2626,255,2631,2632,255,2635,2636,255,2637,2637,9,2641,2641,255,2672,2673,255,2677,2677,255,2689,2690,255,2748,2748,7,2753,2757,255,2759,2760,255,2765,2765,9,2786,2787,255,2810,2815,255,2817,2817,255,2876,2876,7,2879,2879,255,2881,2884,255,2893,2893,9,2901,2902,255,2914,2915,255,2946,2946,255,3008,3008,255,3021,3021,9,3072,3072,255,3076,3076,255,3132,3132,7,3134,3136,255,3142,3144,255,3146,3148,255,3149,3149,9,3157,3157,84,3158,3158,91,3170,3171,255,3201,3201,255,3260,3260,7,3263,3263,255,3270,3270,255,3276,3276,255,3277,3277,9,3298,3299,255,3328,3329,255,3387,3388,9,3393,3396,255,3405,3405,9,3426,3427,255,3457,3457,255,3530,3530,9,3538,3540,255,3542,3542,255,3633,3633,255,3636,3639,255,3640,3641,103,3642,3642,9,3655,3655,255,3656,3659,107,3660,3662,255,3761,3761,255,3764,3767,255,3768,3769,118,3770,3770,9,3771,3772,255,3784,3787,122,3788,3790,255,3864,3865,220,3893,3893,220,3895,3895,220,3897,3897,216,3953,3953,129,3954,3954,130,3955,3955,255,3956,3956,132,3957,3961,255,3962,3965,130,3966,3966,255,3968,3968,130,3969,3969,255,3970,3971,230,3972,3972,9,3974,3975,230,3981,3991,255,3993,4028,255,4038,4038,220,4141,4144,255,4146,4150,255,4151,4151,7,4153,4154,9,4157,4158,255,4184,4185,255,4190,4192,255,4209,4212,255,4226,4226,255,4229,4230,255,4237,4237,220,4253,4253,255,4957,4959,230,5906,5907,255,5908,5909,9,5938,5939,255,5940,5940,9,5970,5971,255,6002,6003,255,6068,6069,255,6071,6077,255,6086,6086,255,6089,6097,255,6098,6098,9,6099,6099,255,6109,6109,230,6155,6157,255,6159,6159,255,6277,6278,255,6313,6313,228,6432,6434,255,6439,6440,255,6450,6450,255,6457,6457,222,6458,6458,230,6459,6459,220,6679,6679,230,6680,6680,220,6683,6683,255,6742,6742,255,6744,6750,255,6752,6752,9,6754,6754,255,6757,6764,255,6771,6772,255,6773,6780,230,6783,6783,220,6832,6836,230,6837,6842,220,6843,6844,230,6845,6845,220,6846,6846,255,6847,6848,220,6849,6850,230,6851,6852,220,6853,6857,230,6858,6858,220,6859,6862,230,6912,6915,255,6964,6964,7,6966,6970,255,6972,6972,255,6978,6978,255,6980,6980,9,7019,7019,230,7020,7020,220,7021,7027,230,7040,7041,255,7074,7077,255,7080,7081,255,7082,7083,9,7084,7085,255,7142,7142,7,7144,7145,255,7149,7149,255,7151,7153,255,7154,7155,9,7212,7219,255,7222,7222,255,7223,7223,7,7376,7378,230,7380,7380,1,7381,7385,220,7386,7387,230,7388,7391,220,7392,7392,230,7394,7400,1,7405,7405,220,7412,7412,230,7416,7417,230,7616,7617,230,7618,7618,220,7619,7625,230,7626,7626,220,7627,7628,230,7629,7629,234,7630,7630,214,7631,7631,220,7632,7632,202,7633,7669,230,7670,7670,232,7671,7672,228,7673,7673,220,7674,7674,218,7675,7675,230,7676,7676,233,7677,7677,220,7678,7678,230,7679,7679,220,8400,8401,230,8402,8403,1,8404,8407,230,8408,8410,1,8411,8412,230,8413,8416,255,8417,8417,230,8418,8420,255,8421,8422,1,8423,8423,230,8424,8424,220,8425,8425,230,8426,8427,1,8428,8431,220,8432,8432,230,11503,11505,230,11647,11647,9,11744,11775,230,12330,12330,218,12331,12331,228,12332,12332,232,12333,12333,222,12334,12335,224,12441,12442,8,42607,42607,230,42608,42610,255,42612,42621,230,42654,42655,230,42736,42737,230,43010,43010,255,43014,43014,9,43019,43019,255,43045,43046,255,43052,43052,9,43204,43204,9,43205,43205,255,43232,43249,230,43263,43263,255,43302,43306,255,43307,43309,220,43335,43345,255,43347,43347,9,43392,43394,255,43443,43443,7,43446,43449,255,43452,43453,255,43456,43456,9,43493,43493,255,43561,43566,255,43569,43570,255,43573,43574,255,43587,43587,255,43596,43596,255,43644,43644,255,43696,43696,230,43698,43699,230,43700,43700,220,43703,43704,230,43710,43711,230,43713,43713,230,43756,43757,255,43766,43766,9,44005,44005,255,44008,44008,255,44013,44013,9,64286,64286,26,65024,65039,255,65056,65062,230,65063,65069,220,65070,65071,230,66045,66045,220,66272,66272,220,66422,66426,230,68097,68099,255,68101,68102,255,68108,68108,255,68109,68109,220,68110,68110,255,68111,68111,230,68152,68152,230,68153,68153,1,68154,68154,220,68159,68159,9,68325,68325,230,68326,68326,220,68900,68903,230,69291,69292,230,69373,69375,220,69446,69447,220,69448,69450,230,69451,69451,220,69452,69452,230,69453,69456,220,69506,69506,230,69507,69507,220,69508,69508,230,69509,69509,220,69633,69633,255,69688,69701,255,69702,69702,9,69744,69744,9,69747,69748,255,69759,69759,9,69760,69761,255,69811,69814,255,69817,69817,9,69818,69818,7,69826,69826,255,69888,69890,230,69927,69931,255,69933,69938,255,69939,69940,9,70003,70003,7,70016,70017,255,70070,70078,255,70080,70080,9,70089,70089,255,70090,70090,7,70091,70092,255,70095,70095,255,70191,70193,255,70196,70196,255,70197,70197,9,70198,70198,7,70199,70199,255,70206,70206,255,70209,70209,255,70367,70367,255,70371,70376,255,70377,70377,7,70378,70378,9,70400,70401,255,70459,70460,7,70464,70464,255,70477,70477,9,70502,70508,230,70512,70516,230,70712,70719,255,70722,70722,9,70723,70724,255,70726,70726,7,70750,70750,230,70835,70840,255,70842,70842,255,70847,70848,255,70850,70850,9,70851,70851,7,71090,71093,255,71100,71101,255,71103,71103,9,71104,71104,7,71132,71133,255,71219,71226,255,71229,71229,255,71231,71231,9,71232,71232,255,71339,71339,255,71341,71341,255,71344,71349,255,71350,71350,9,71351,71351,7,71453,71455,255,71458,71461,255,71463,71466,255,71467,71467,9,71727,71735,255,71737,71737,9,71738,71738,7,71995,71996,255,71997,71998,9,72003,72003,7,72148,72151,255,72154,72155,255,72160,72160,9,72193,72202,255,72243,72243,255,72244,72244,9,72245,72248,255,72251,72254,255,72263,72263,9,72273,72278,255,72281,72283,255,72330,72342,255,72344,72344,255,72345,72345,9,72752,72758,255,72760,72765,255,72767,72767,9,72850,72871,255,72874,72880,255,72882,72883,255,72885,72886,255,73009,73014,255,73018,73018,255,73020,73021,255,73023,73025,255,73026,73026,7,73027,73027,255,73028,73029,9,73031,73031,255,73104,73105,255,73109,73109,255,73111,73111,9,73459,73460,255,73472,73473,255,73526,73530,255,73536,73536,255,73537,73538,9,78912,78912,255,78919,78933,255,92912,92916,1,92976,92982,230,94031,94031,255,94095,94098,255,94180,94180,255,94192,94193,6,113821,113821,255,113822,113822,1,118528,118573,255,118576,118598,255,119141,119142,216,119143,119145,1,119149,119149,226,119150,119154,216,119163,119170,220,119173,119177,230,119178,119179,220,119210,119213,230,119362,119364,230,121344,121398,255,121403,121452,255,121461,121461,255,121476,121476,255,121499,121503,255,121505,121519,255,122880,122886,230,122888,122904,230,122907,122913,230,122915,122916,230,122918,122922,230,123023,123023,230,123184,123190,230,123566,123566,230,123628,123631,230,124140,124141,232,124142,124142,220,124143,124143,230,125136,125142,220,125252,125257,230,125258,125258,7,917760,917999,255],t.t)
-B.jY=new A.dX(0,"unknown")
+B.jZ=new A.dX(0,"unknown")
 B.cf=new A.dX(1,"begin")
-B.jZ=new A.dX(2,"inside")
+B.k_=new A.dX(2,"inside")
 B.cg=new A.dX(3,"last")
-B.k_=new A.dX(4,"alone")
+B.k0=new A.dX(4,"alone")
 B.ch=new A.dX(5,"none")
-B.fI=s([B.jY,B.cf,B.jZ,B.cg,B.k_,B.ch],A.ax("y<dX>"))
-B.fK=s(["Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the underlying translations are public domain. Their paragraph references are editorial, not aligned to the Greek or Latin.","Plato in German is Friedrich Schleiermacher\u2019s translation (1804\u20131828) from Internet Archive OCR: six volume-level works, not proofread, without Stephanus alignment. OCR errors and page headers remain.","All translations here are public domain in the US and EU/UK; see cstr/crispfolio-sources/audit/philosophy_works.json."],t.s)
-B.fL=s(["Unaccented and unaspirated Greek TEI of the Byzantine Textform (RP2018 with 2023 adjustments).","Each book is one unaccented text from the byztxt repository; the font test reads these without accents."],t.s)
-B.fM=s(["Words added for clarity can be found with `supplied:yes`.","The translation follows its own choice of Greek readings, so a few words have no counterpart in other editions."],t.s)
-B.fN=s([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,18,20,22,24,28,32,40,48,64,128,256,512,1024,2048,4096,8192,16384,32768,65536],t.t)
-B.fP=s(["Each English sentence is followed by its German translations: 1276.en, 1276.de.","At most 20,000 linked pairs are taken, in the order of the links file.","The sentences are written by many people and not checked for correctness."],t.s)
-B.fQ=s(["The pictures of the handbooks are left out."],t.s)
-B.fR=s(["Unpointed Hebrew; Lieberman edition main text as exported by Sefaria.","CC BY 4.0: attribution to Saul Lieberman, JTS and Sefaria is required."],t.s)
-B.nn=new A.i("\u03c4\u03c4","\u03c3")
+B.fK=s([B.jZ,B.cf,B.k_,B.cg,B.k0,B.ch],A.ax("y<dX>"))
+B.fM=s(["Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the underlying translations are public domain. Their paragraph references are editorial, not aligned to the Greek or Latin.","Plato in German is Friedrich Schleiermacher\u2019s translation (1804\u20131828) from Internet Archive OCR: six volume-level works, not proofread, without Stephanus alignment. OCR errors and page headers remain.","All translations here are public domain in the US and EU/UK; see cstr/crispfolio-sources/audit/philosophy_works.json."],t.s)
+B.fN=s(["Unaccented and unaspirated Greek TEI of the Byzantine Textform (RP2018 with 2023 adjustments).","Each book is one unaccented text from the byztxt repository; the font test reads these without accents."],t.s)
+B.fO=s(["Words added for clarity can be found with `supplied:yes`.","The translation follows its own choice of Greek readings, so a few words have no counterpart in other editions."],t.s)
+B.fP=s([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,18,20,22,24,28,32,40,48,64,128,256,512,1024,2048,4096,8192,16384,32768,65536],t.t)
+B.fR=s(["Each English sentence is followed by its German translations: 1276.en, 1276.de.","At most 20,000 linked pairs are taken, in the order of the links file.","The sentences are written by many people and not checked for correctness."],t.s)
+B.fS=s(["The pictures of the handbooks are left out."],t.s)
+B.fT=s(["Unpointed Hebrew; Lieberman edition main text as exported by Sefaria.","CC BY 4.0: attribution to Saul Lieberman, JTS and Sefaria is required."],t.s)
+B.np=new A.i("\u03c4\u03c4","\u03c3")
 B.ar=new A.i("(\\p{L})\\1+","")
-B.me=new A.i("\u03b5\u03b9|\u03bf\u03b9|\u03c5\u03b9|\u03b7|\u03c5","\u03b9")
-B.nE=new A.i("\u03b1\u03b9","\u03b5")
-B.mO=new A.i("\u03c9","\u03bf")
-B.mJ=new A.i("\u03b9{2,}","\u03b9")
-B.fS=s([B.nn,B.ar,B.me,B.nE,B.mO,B.mJ],t.o)
-B.fT=s(["Number=Plur","Gender=Masc"],t.s)
+B.mg=new A.i("\u03b5\u03b9|\u03bf\u03b9|\u03c5\u03b9|\u03b7|\u03c5","\u03b9")
+B.nG=new A.i("\u03b1\u03b9","\u03b5")
+B.mQ=new A.i("\u03c9","\u03bf")
+B.mL=new A.i("\u03b9{2,}","\u03b9")
+B.fU=s([B.np,B.ar,B.mg,B.nG,B.mQ,B.mL],t.o)
+B.fV=s(["Number=Plur","Gender=Masc"],t.s)
 B.P=s([2781242211,2230877308,2582542199,2381740923,234877682,3184946027,2984144751,1418839493,1348481072,50462977,2848876391,2102799147,434634494,1656084439,3863849899,2599188086,1167051466,2636087938,1082771913,2281340285,368048890,3954334041,3381544775,201060592,3963727277,1739838676,4250903202,3930435503,3206782108,4149453988,2531553906,1536934080,3262494647,484572669,2923271059,1783375398,1517041206,1098792767,49674231,1334037708,1550332980,4098991525,886171109,150598129,2481090929,1940642008,1398944049,1059722517,201851908,1385547719,1699095331,1587397571,674240536,2704774806,252314885,3039795866,151914247,908333586,2602270848,1038082786,651029483,1766729511,3447698098,2682942837,454166793,2652734339,1951935532,775166490,758520603,3000790638,4004797018,4217086112,4137964114,1299594043,1639438038,3464344499,2068982057,1054729187,1901997871,2534638724,4121318227,1757008337,0,750906861,1614815264,535035132,3363418545,3988151131,3201591914,1183697867,3647454910,1265776953,3734260298,3566750796,3903871064,1250283471,1807470800,717615087,3847203498,384695291,3313910595,3617213773,1432761139,2484176261,3481945413,283769337,100925954,2180939647,4037038160,1148730428,3123027871,3813386408,4087501137,4267549603,3229630528,2315620239,2906624658,3156319645,1215313976,82966005,3747855548,3245848246,1974459098,1665278241,807407632,451280895,251524083,1841287890,1283575245,337120268,891687699,801369324,3787349855,2721421207,3431482436,959321879,1469301956,4065699751,2197585534,1199193405,2898814052,3887750493,724703513,2514908019,2696962144,2551808385,3516813135,2141445340,1715741218,2119445034,2872807568,2198571144,3398190662,700968686,3547052216,1009259540,2041044702,3803995742,487983883,1991105499,1004265696,1449407026,1316239930,504629770,3683797321,168560134,1816667172,3837287516,1570751170,1857934291,4014189740,2797888098,2822345105,2754712981,936633572,2347923833,852879335,1133234376,1500395319,3084545389,2348912013,1689376213,3533459022,3762923945,3034082412,4205598294,133428468,634383082,2949277029,2398386810,3913789102,403703816,3580869306,2297460856,1867130149,1918643758,607656988,4049053350,3346248884,1368901318,600565992,2090982877,2632479860,557719327,3717614411,3697393085,2249034635,2232388234,2430627952,1115438654,3295786421,2865522278,3633334344,84280067,33027830,303828494,2747425121,1600795957,4188952407,3496589753,2434238086,1486471617,658119965,3106381470,953803233,334231800,3005978776,857870609,3151128937,1890179545,2298973838,2805175444,3056442267,574365214,2450884487,550103529,1233637070,4289353045,2018519080,2057691103,2399374476,4166623649,2148108681,387583245,3664101311,836232934,3330556482,3100665960,3280093505,2955516313,2002398509,287182607,3413881008,4238890068,3597515707,975967766],t.t)
 B.z=s([1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298],t.t)
 B.bH=s([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],t.t)
-B.fW=s(["Database licence ODbL 1.0 with DbCL 1.0 contents: download-only and share-alike; omitted from store builds.","Arabic hadith texts are public domain; these are the clean unvocalized CSVs, one passage per hadith.","The same upstream project also has vocalized texts with commentary; those are not mirrored here."],t.s)
-B.fX=s(["OCR transcriptions of old editions: quality varies and the text is not proofread.","Pseudo-Bonaventuran works are marked as such: the Life of Christ, the German Betrachtungen and the Meditations in the first French volume; the Psalter is a traditional attribution.","French volume 4 is not digitised; titles in the mixed French volumes are attributed per treatise.","The Sentences commentary comes from SCTA under CC BY-NC-SA 4.0 and is omitted in store builds."],t.s)
+B.fY=s(["Database licence ODbL 1.0 with DbCL 1.0 contents: download-only and share-alike; omitted from store builds.","Arabic hadith texts are public domain; these are the clean unvocalized CSVs, one passage per hadith.","The same upstream project also has vocalized texts with commentary; those are not mirrored here."],t.s)
+B.fZ=s(["OCR transcriptions of old editions: quality varies and the text is not proofread.","Pseudo-Bonaventuran works are marked as such: the Life of Christ, the German Betrachtungen and the Meditations in the first French volume; the Psalter is a traditional attribution.","French volume 4 is not digitised; titles in the mixed French volumes are attributed per treatise.","The Sentences commentary comes from SCTA under CC BY-NC-SA 4.0 and is omitted in store builds."],t.s)
 B.bI=s([0,0,0,0,1,2,3,4,5,6,4,5],t.t)
-B.fY=s([B.ar],t.o)
-B.fZ=s(["Semantic domains come with the UBS Dictionary of the Greek New Testament.","The apparatus compares other editions: WH Westcott and Hort 1881, Treg Tregelles 1857\u20131879, NA28 Nestle-Aland, RP Robinson and Pierpont 2005, NIV the text behind the New International Version, TR the Textus Receptus."],t.s)
-B.h0=s([1,1,1,1,1,1,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,-1,-1,-1,-1,-1],t.t)
-B.h1=s(["Digitised from the printed book, with some errors in numbers and capitals."],t.s)
-B.h2=s(["Abbreviations are resolved. A slash ends a line, and [\u2026] is a gap.",u.p],t.s)
-B.hw=s(["Masc","Fem","Fem,Masc"],t.s)
-B.nG=new A.i("Gender",B.hw)
+B.h_=s([B.ar],t.o)
+B.h0=s(["Semantic domains come with the UBS Dictionary of the Greek New Testament.","The apparatus compares other editions: WH Westcott and Hort 1881, Treg Tregelles 1857\u20131879, NA28 Nestle-Aland, RP Robinson and Pierpont 2005, NIV the text behind the New International Version, TR the Textus Receptus."],t.s)
+B.h2=s([1,1,1,1,1,1,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,-1,-1,-1,-1,-1],t.t)
+B.h3=s(["Digitised from the printed book, with some errors in numbers and capitals."],t.s)
+B.h4=s(["Abbreviations are resolved. A slash ends a line, and [\u2026] is a gap.",u.p],t.s)
+B.hy=s(["Masc","Fem","Fem,Masc"],t.s)
+B.nI=new A.i("Gender",B.hy)
 B.fA=s(["Sing","Plur","Plur,Sing","Dual","Dual,Plur"],t.s)
-B.mp=new A.i("Number",B.fA)
-B.hk=s(["1","2","3","1,2,3"],t.s)
-B.md=new A.i("Person",B.hk)
-B.hb=s(["Past","Fut","Pres","Imp"],t.s)
-B.mQ=new A.i("Tense",B.hb)
-B.h3=s([B.nG,B.mp,B.md,B.mQ],A.ax("y<+(c,f<c>)>"))
-B.h4=s(["Greek text: Burnet\u2019s Oxford edition, released CC0 1.0 by The Plato Reader; rows follow the Stephanus sections (for example 17a) and carry the printed Greek speaker sigla.","English translations: Fowler, Lamb, Bury and Shorey (Loeb Classical Library, public domain), with Perseus TEI encoding CC BY-SA 4.0. These rows are download-only and omitted from store builds.","Jowett\u2019s public-domain third edition (1892) is offered for twelve works; the aligned rows are CC BY-SA 4.0 and download-only. The reader\u2019s morphology and LSJ data are not included.","For word-by-word analysis, add the GLAUx edition of the same work as an aid to the Greek text."],t.s)
-B.h5=s(["For reading, not for citing: the site does not name its editions."],t.s)
+B.mr=new A.i("Number",B.fA)
+B.hm=s(["1","2","3","1,2,3"],t.s)
+B.mf=new A.i("Person",B.hm)
+B.hd=s(["Past","Fut","Pres","Imp"],t.s)
+B.mS=new A.i("Tense",B.hd)
+B.h5=s([B.nI,B.mr,B.mf,B.mS],A.ax("y<+(c,f<c>)>"))
+B.h6=s(["Greek text: Burnet\u2019s Oxford edition, released CC0 1.0 by The Plato Reader; rows follow the Stephanus sections (for example 17a) and carry the printed Greek speaker sigla.","English translations: Fowler, Lamb, Bury and Shorey (Loeb Classical Library, public domain), with Perseus TEI encoding CC BY-SA 4.0. These rows are download-only and omitted from store builds.","Jowett\u2019s public-domain third edition (1892) is offered for twelve works; the aligned rows are CC BY-SA 4.0 and download-only. The reader\u2019s morphology and LSJ data are not included.","For word-by-word analysis, add the GLAUx edition of the same work as an aid to the Greek text."],t.s)
+B.h7=s(["For reading, not for citing: the site does not name its editions."],t.s)
 B.bJ=s(["quam","que","quod","quae","qui","quia","qua","quo","quem","quan","quid"],t.s)
-B.h6=s(["upos","Tense","VerbForm","Voice","Case","Gender","Number","Degree","Mood","Person","Aspect","Definite","PronType","Polarity","Poss","Reflex"],t.s)
-B.mL=new A.i("(?<=i)ch(?=i)","h")
-B.ni=new A.i("ae|oe","e")
-B.nX=new A.i("w","uu")
+B.h8=s(["upos","Tense","VerbForm","Voice","Case","Gender","Number","Degree","Mood","Person","Aspect","Definite","PronType","Polarity","Poss","Reflex"],t.s)
+B.mN=new A.i("(?<=i)ch(?=i)","h")
+B.nk=new A.i("ae|oe","e")
+B.nZ=new A.i("w","uu")
 B.cy=new A.i("y","i")
-B.nK=new A.i("ph","f")
-B.n7=new A.i("h","")
-B.ns=new A.i("t(?=i[aeou])","c")
-B.nC=new A.i("k","c")
-B.n8=new A.i("mp(?=[nst])","m")
-B.ne=new A.i("n(?=[mpb])","m")
-B.nd=new A.i("^ad(?=[cfglnprst])","a")
-B.nN=new A.i("^in(?=[lr])","i")
-B.n0=new A.i("^con(?=[lr])","co")
-B.o1=new A.i("xs","x")
-B.h7=s([B.ar,B.mL,B.ni,B.nX,B.cy,B.nK,B.n7,B.ns,B.nC,B.n8,B.ne,B.nd,B.nN,B.n0,B.o1],t.o)
+B.nM=new A.i("ph","f")
+B.n9=new A.i("h","")
+B.nu=new A.i("t(?=i[aeou])","c")
+B.nE=new A.i("k","c")
+B.na=new A.i("mp(?=[nst])","m")
+B.ng=new A.i("n(?=[mpb])","m")
+B.nf=new A.i("^ad(?=[cfglnprst])","a")
+B.nP=new A.i("^in(?=[lr])","i")
+B.n2=new A.i("^con(?=[lr])","co")
+B.o3=new A.i("xs","x")
+B.h9=s([B.ar,B.mN,B.nk,B.nZ,B.cy,B.nM,B.n9,B.nu,B.nE,B.na,B.ng,B.nf,B.nP,B.n2,B.o3],t.o)
 B.L=s([0,79764919,159529838,222504665,319059676,398814059,445009330,507990021,638119352,583659535,797628118,726387553,890018660,835552979,1015980042,944750013,1276238704,1221641927,1167319070,1095957929,1595256236,1540665371,1452775106,1381403509,1780037320,1859660671,1671105958,1733955601,2031960084,2111593891,1889500026,1952343757,2552477408,2632100695,2443283854,2506133561,2334638140,2414271883,2191915858,2254759653,3190512472,3135915759,3081330742,3009969537,2905550212,2850959411,2762807018,2691435357,3560074640,3505614887,3719321342,3648080713,3342211916,3287746299,3467911202,3396681109,4063920168,4143685023,4223187782,4286162673,3779000052,3858754371,3904687514,3967668269,881225847,809987520,1023691545,969234094,662832811,591600412,771767749,717299826,311336399,374308984,453813921,533576470,25881363,88864420,134795389,214552010,2023205639,2086057648,1897238633,1976864222,1804852699,1867694188,1645340341,1724971778,1587496639,1516133128,1461550545,1406951526,1302016099,1230646740,1142491917,1087903418,2896545431,2825181984,2770861561,2716262478,3215044683,3143675388,3055782693,3001194130,2326604591,2389456536,2200899649,2280525302,2578013683,2640855108,2418763421,2498394922,3769900519,3832873040,3912640137,3992402750,4088425275,4151408268,4197601365,4277358050,3334271071,3263032808,3476998961,3422541446,3585640067,3514407732,3694837229,3640369242,1762451694,1842216281,1619975040,1682949687,2047383090,2127137669,1938468188,2001449195,1325665622,1271206113,1183200824,1111960463,1543535498,1489069629,1434599652,1363369299,622672798,568075817,748617968,677256519,907627842,853037301,1067152940,995781531,51762726,131386257,177728840,240578815,269590778,349224269,429104020,491947555,4046411278,4126034873,4172115296,4234965207,3794477266,3874110821,3953728444,4016571915,3609705398,3555108353,3735388376,3664026991,3290680682,3236090077,3449943556,3378572211,3174993278,3120533705,3032266256,2961025959,2923101090,2868635157,2813903052,2742672763,2604032198,2683796849,2461293480,2524268063,2284983834,2364738477,2175806836,2238787779,1569362073,1498123566,1409854455,1355396672,1317987909,1246755826,1192025387,1137557660,2072149281,2135122070,1912620623,1992383480,1753615357,1816598090,1627664531,1707420964,295390185,358241886,404320391,483945776,43990325,106832002,186451547,266083308,932423249,861060070,1041341759,986742920,613929101,542559546,756411363,701822548,3316196985,3244833742,3425377559,3370778784,3601682597,3530312978,3744426955,3689838204,3819031489,3881883254,3928223919,4007849240,4037393693,4100235434,4180117107,4259748804,2310601993,2373574846,2151335527,2231098320,2596047829,2659030626,2470359227,2550115596,2947551409,2876312838,2788305887,2733848168,3165939309,3094707162,3040238851,2985771188],t.t)
-B.h8=s(["The text was recognised by a program and has many errors."],t.s)
-B.h9=s(["Morphology is automatic and not checked by hand; `guess:yes` finds words without an analysis of their own.","The text has remaining recognition errors.","Ecclesiastes is missing in the transcription.","Swete prints Ezra and Nehemiah as one book, 2 Esdras 1\u201310 and 11\u201323.","Chapter and verse numbers follow Swete and can differ from the Hebrew, above all in Psalms and Jeremiah. Titles of psalms are verse 0."],t.s)
-B.ha=s([23,114,69,56,80,144],t.t)
-B.hc=s(["\u0627\u0644\u062b\u0644\u0627\u062b\u064a\u0629 \u0627\u0644\u0645\u062c\u0631\u062f\u0629","\u0627\u0644\u062b\u0644\u0627\u062b\u064a\u0629 \u0627\u0644\u0645\u0632\u064a\u062f\u0629","\u0627\u0644\u0631\u0628\u0627\u0639\u064a\u0629 \u0627\u0644\u0645\u062c\u0631\u062f\u0629","\u0627\u0644\u0631\u0628\u0627\u0639\u064a\u0629 \u0627\u0644\u0645\u0632\u064a\u062f\u0629"],t.s)
-B.ob=new A.K(1,1,0)
-B.oc=new A.K(1,2,2)
-B.oh=new A.K(2,1,2)
-B.od=new A.K(1,3,4)
-B.ok=new A.K(3,1,4)
-B.oi=new A.K(2,2,4)
-B.oe=new A.K(1,4,6)
-B.om=new A.K(4,1,6)
-B.oa=new A.K(1,0,5)
-B.o6=new A.K(0,1,5)
-B.aP=s([B.ob,B.oc,B.oh,B.od,B.ok,B.oi,B.oe,B.om,B.oa,B.o6],A.ax("y<+(b,b,x)>"))
+B.ha=s(["The text was recognised by a program and has many errors."],t.s)
+B.hb=s(["Morphology is automatic and not checked by hand; `guess:yes` finds words without an analysis of their own.","The text has remaining recognition errors.","Ecclesiastes is missing in the transcription.","Swete prints Ezra and Nehemiah as one book, 2 Esdras 1\u201310 and 11\u201323.","Chapter and verse numbers follow Swete and can differ from the Hebrew, above all in Psalms and Jeremiah. Titles of psalms are verse 0."],t.s)
+B.hc=s([23,114,69,56,80,144],t.t)
+B.he=s(["\u0627\u0644\u062b\u0644\u0627\u062b\u064a\u0629 \u0627\u0644\u0645\u062c\u0631\u062f\u0629","\u0627\u0644\u062b\u0644\u0627\u062b\u064a\u0629 \u0627\u0644\u0645\u0632\u064a\u062f\u0629","\u0627\u0644\u0631\u0628\u0627\u0639\u064a\u0629 \u0627\u0644\u0645\u062c\u0631\u062f\u0629","\u0627\u0644\u0631\u0628\u0627\u0639\u064a\u0629 \u0627\u0644\u0645\u0632\u064a\u062f\u0629"],t.s)
+B.od=new A.K(1,1,0)
+B.oe=new A.K(1,2,2)
+B.oj=new A.K(2,1,2)
+B.of=new A.K(1,3,4)
+B.om=new A.K(3,1,4)
+B.ok=new A.K(2,2,4)
+B.og=new A.K(1,4,6)
+B.oo=new A.K(4,1,6)
+B.oc=new A.K(1,0,5)
+B.o8=new A.K(0,1,5)
+B.aP=s([B.od,B.oe,B.oj,B.of,B.om,B.ok,B.og,B.oo,B.oc,B.o8],A.ax("y<+(b,b,x)>"))
 B.b6=new A.cD(0,"litLit")
-B.r4=new A.cD(1,"matchLitLit")
-B.r5=new A.cD(2,"repLitLit")
-B.r6=new A.cD(3,"shortRepLitLit")
-B.r7=new A.cD(4,"matchLit")
-B.r8=new A.cD(5,"repLit")
-B.r9=new A.cD(6,"shortRepLit")
+B.r6=new A.cD(1,"matchLitLit")
+B.r7=new A.cD(2,"repLitLit")
+B.r8=new A.cD(3,"shortRepLitLit")
+B.r9=new A.cD(4,"matchLit")
+B.ra=new A.cD(5,"repLit")
+B.rb=new A.cD(6,"shortRepLit")
 B.cT=new A.cD(7,"litMatch")
 B.cU=new A.cD(8,"litLongRep")
 B.cV=new A.cD(9,"litShortRep")
 B.cS=new A.cD(10,"nonLitMatch")
 B.b7=new A.cD(11,"nonLitRep")
-B.bK=s([B.b6,B.r4,B.r5,B.r6,B.r7,B.r8,B.r9,B.cT,B.cU,B.cV,B.cS,B.b7],A.ax("y<cD>"))
+B.bK=s([B.b6,B.r6,B.r7,B.r8,B.r9,B.ra,B.rb,B.cT,B.cU,B.cV,B.cS,B.b7],A.ax("y<cD>"))
 B.Q=s([1671808611,2089089148,2006576759,2072901243,4061003762,1807603307,1873927791,3310653893,810573872,16974337,1739181671,729634347,4263110654,3613570519,2883997099,1989864566,3393556426,2191335298,3376449993,2106063485,4195741690,1508618841,1204391495,4027317232,2917941677,3563566036,2734514082,2951366063,2629772188,2767672228,1922491506,3227229120,3082974647,4246528509,2477669779,644500518,911895606,1061256767,4144166391,3427763148,878471220,2784252325,3845444069,4043897329,1905517169,3631459288,827548209,356461077,67897348,3344078279,593839651,3277757891,405286936,2527147926,84871685,2595565466,118033927,305538066,2157648768,3795705826,3945188843,661212711,2999812018,1973414517,152769033,2208177539,745822252,439235610,455947803,1857215598,1525593178,2700827552,1391895634,994932283,3596728278,3016654259,695947817,3812548067,795958831,2224493444,1408607827,3513301457,0,3979133421,543178784,4229948412,2982705585,1542305371,1790891114,3410398667,3201918910,961245753,1256100938,1289001036,1491644504,3477767631,3496721360,4012557807,2867154858,4212583931,1137018435,1305975373,861234739,2241073541,1171229253,4178635257,33948674,2139225727,1357946960,1011120188,2679776671,2833468328,1374921297,2751356323,1086357568,2408187279,2460827538,2646352285,944271416,4110742005,3168756668,3066132406,3665145818,560153121,271589392,4279952895,4077846003,3530407890,3444343245,202643468,322250259,3962553324,1608629855,2543990167,1154254916,389623319,3294073796,2817676711,2122513534,1028094525,1689045092,1575467613,422261273,1939203699,1621147744,2174228865,1339137615,3699352540,577127458,712922154,2427141008,2290289544,1187679302,3995715566,3100863416,339486740,3732514782,1591917662,186455563,3681988059,3762019296,844522546,978220090,169743370,1239126601,101321734,611076132,1558493276,3260915650,3547250131,2901361580,1655096418,2443721105,2510565781,3828863972,2039214713,3878868455,3359869896,928607799,1840765549,2374762893,3580146133,1322425422,2850048425,1823791212,1459268694,4094161908,3928346602,1706019429,2056189050,2934523822,135794696,3134549946,2022240376,628050469,779246638,472135708,2800834470,3032970164,3327236038,3894660072,3715932637,1956440180,522272287,1272813131,3185336765,2340818315,2323976074,1888542832,1044544574,3049550261,1722469478,1222152264,50660867,4127324150,236067854,1638122081,895445557,1475980887,3117443513,2257655686,3243809217,489110045,2662934430,3778599393,4162055160,2561878936,288563729,1773916777,3648039385,2391345038,2493985684,2612407707,505560094,2274497927,3911240169,3460925390,1442818645,678973480,3749357023,2358182796,2717407649,2306869641,219617805,3218761151,3862026214,1120306242,1756942440,1103331905,2578459033,762796589,252780047,2966125488,1425844308,3151392187,372911126],t.t)
-B.hd=s([-14,-10,-6,6,10,14],t.t)
-B.he=s([3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,37,39,41,43,47,51,59,67,83,99,131,259,515,1027,2051,4099,8195,16387,32771,65539],t.t)
-B.hf=s(["Original-language TEI and selected public-domain Latin translations.","Only complete works whose source and transcription components are public domain, CC0 or CC BY 4.0 are included.","Each work carries its own licence and attribution from its TEI header."],t.s)
-B.hg=s(["The editions reprinted by J.-P. Migne (Paris 1844\u20131865): critical editions differ. Introductions before the first chapter are by the editors.",u.d],t.s)
-B.hh=s(["Many definitions were translated by a machine."],t.s)
-B.hi=s(["Number=Plur","Tense=Past"],t.s)
-B.hj=s(["Number=Plur","Gender=Fem"],t.s)
+B.hf=s([-14,-10,-6,6,10,14],t.t)
+B.hg=s([3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,37,39,41,43,47,51,59,67,83,99,131,259,515,1027,2051,4099,8195,16387,32771,65539],t.t)
+B.hh=s(["Original-language TEI and selected public-domain Latin translations.","Only complete works whose source and transcription components are public domain, CC0 or CC BY 4.0 are included.","Each work carries its own licence and attribution from its TEI header."],t.s)
+B.hi=s(["The editions reprinted by J.-P. Migne (Paris 1844\u20131865): critical editions differ. Introductions before the first chapter are by the editors.",u.d],t.s)
+B.hj=s(["Many definitions were translated by a machine."],t.s)
+B.hk=s(["Number=Plur","Tense=Past"],t.s)
+B.hl=s(["Number=Plur","Gender=Fem"],t.s)
 B.A=s([99,124,119,123,242,107,111,197,48,1,103,43,254,215,171,118,202,130,201,125,250,89,71,240,173,212,162,175,156,164,114,192,183,253,147,38,54,63,247,204,52,165,229,241,113,216,49,21,4,199,35,195,24,150,5,154,7,18,128,226,235,39,178,117,9,131,44,26,27,110,90,160,82,59,214,179,41,227,47,132,83,209,0,237,32,252,177,91,106,203,190,57,74,76,88,207,208,239,170,251,67,77,51,133,69,249,2,127,80,60,159,168,81,163,64,143,146,157,56,245,188,182,218,33,16,255,243,210,205,12,19,236,95,151,68,23,196,167,126,61,100,93,25,115,96,129,79,220,34,42,144,136,70,238,184,20,222,94,11,219,224,50,58,10,73,6,36,92,194,211,172,98,145,149,228,121,231,200,55,109,141,213,78,169,108,86,244,234,101,122,174,8,186,120,37,46,28,166,180,198,232,221,116,31,75,189,139,138,112,62,181,102,72,3,246,14,97,53,87,185,134,193,29,158,225,248,152,17,105,217,142,148,155,30,135,233,206,85,40,223,140,161,137,13,191,230,66,104,65,153,45,15,176,84,187,22],t.t)
-B.hl=s(["Greek: The Aristotle Reader\u2019s line corpus (CC0 1.0), following editions named per work; one passage per Bekker column (for example 1094a), with milestone annotations for the printed Bekker lines (1094a1, 1094a2, \u2026). The synthetic columns of the Athenian Constitution (chapter 1a, 1b, \u2026) and other non-Bekker works follow the Reader\u2019s scheme.","English: all 47 works have an English facing translation: the Reader\u2019s primary translations where worldwide public-domain clearance was verified; Perseus TEI translations under CC BY-SA 4.0 for Metaphysics, Politics and other non-public-domain primaries; and the Reader\u2019s column-aligned public-domain secondary translations (Owen for Categories, De Interpretatione and Posterior Analytics; Wallace for De Anima). English rows are download-only and omitted from store builds.","German: Project Gutenberg public-domain translations by Eugen Rolfes (Topik, Erste Analytik) and Alfred Gudemann (Poetik), split at the printed Bekker marginalia and aligned to the Greek by Bekker column. These are store-safe.","Line milestones are exact for the Greek printed lines and approximate for translations. For morphology or lemmata, add the matching GLAUx or Perseus edition as an aid."],t.s)
-B.nP=new A.i("\u0621","")
-B.mk=new A.i("(?<=.)\u0627","")
-B.hm=s([B.nP,B.mk],t.o)
-B.hn=s(["Converted from the public-domain byztxt textonly Beta Code files to Unicode Greek; no accents were added.","Antoniades retains its printed punctuation and bracketed readings; the other editions are unpunctuated.","These are text-only transcriptions; the Byzantine RP2018-2023 edition is in its own collection."],t.s)
+B.hn=s(["Greek: The Aristotle Reader\u2019s line corpus (CC0 1.0), following editions named per work; one passage per Bekker column (for example 1094a), with milestone annotations for the printed Bekker lines (1094a1, 1094a2, \u2026). The synthetic columns of the Athenian Constitution (chapter 1a, 1b, \u2026) and other non-Bekker works follow the Reader\u2019s scheme.","English: all 47 works have an English facing translation: the Reader\u2019s primary translations where worldwide public-domain clearance was verified; Perseus TEI translations under CC BY-SA 4.0 for Metaphysics, Politics and other non-public-domain primaries; and the Reader\u2019s column-aligned public-domain secondary translations (Owen for Categories, De Interpretatione and Posterior Analytics; Wallace for De Anima). English rows are download-only and omitted from store builds.","German: Project Gutenberg public-domain translations by Eugen Rolfes (Topik, Erste Analytik) and Alfred Gudemann (Poetik), split at the printed Bekker marginalia and aligned to the Greek by Bekker column. These are store-safe.","Line milestones are exact for the Greek printed lines and approximate for translations. For morphology or lemmata, add the matching GLAUx or Perseus edition as an aid."],t.s)
+B.nR=new A.i("\u0621","")
+B.mm=new A.i("(?<=.)\u0627","")
+B.ho=s([B.nR,B.mm],t.o)
+B.hp=s(["Converted from the public-domain byztxt textonly Beta Code files to Unicode Greek; no accents were added.","Antoniades retains its printed punctuation and bracketed readings; the other editions are unpunctuated.","These are text-only transcriptions; the Byzantine RP2018-2023 edition is in its own collection."],t.s)
 B.cZ=new A.cS(0,"arabicReadings")
 B.d_=new A.cS(1,"lemmas")
 B.d0=new A.cS(2,"meanings")
@@ -46979,249 +46980,248 @@ B.d4=new A.cS(6,"choices")
 B.d5=new A.cS(7,"links")
 B.d6=new A.cS(8,"corrections")
 B.d7=new A.cS(9,"abbreviations")
-B.hp=s([B.cZ,B.d_,B.d0,B.d1,B.d2,B.d3,B.d4,B.d5,B.d6,B.d7],A.ax("y<cS>"))
-B.hq=s(["The letters say how likely the committee thought its reading: A very high probability, B some doubt, C considerable doubt, D highly uncertain.","Square brackets: no Hebrew witness has this reading, it was inferred."],t.s)
+B.hr=s([B.cZ,B.d_,B.d0,B.d1,B.d2,B.d3,B.d4,B.d5,B.d6,B.d7],A.ax("y<cS>"))
+B.hs=s(["The letters say how likely the committee thought its reading: A very high probability, B some doubt, C considerable doubt, D highly uncertain.","Square brackets: no Hebrew witness has this reading, it was inferred."],t.s)
 B.y=s([3328402341,4168907908,4000806809,4135287693,4294111757,3597364157,3731845041,2445657428,1613770832,33620227,3462883241,1445669757,3892248089,3050821474,1303096294,3967186586,2412431941,528646813,2311702848,4202528135,4026202645,2992200171,2387036105,4226871307,1101901292,3017069671,1604494077,1169141738,597466303,1403299063,3832705686,2613100635,1974974402,3791519004,1033081774,1277568618,1815492186,2118074177,4126668546,2211236943,1748251740,1369810420,3521504564,4193382664,3799085459,2883115123,1647391059,706024767,134480908,2512897874,1176707941,2646852446,806885416,932615841,168101135,798661301,235341577,605164086,461406363,3756188221,3454790438,1311188841,2142417613,3933566367,302582043,495158174,1479289972,874125870,907746093,3698224818,3025820398,1537253627,2756858614,1983593293,3084310113,2108928974,1378429307,3722699582,1580150641,327451799,2790478837,3117535592,0,3253595436,1075847264,3825007647,2041688520,3059440621,3563743934,2378943302,1740553945,1916352843,2487896798,2555137236,2958579944,2244988746,3151024235,3320835882,1336584933,3992714006,2252555205,2588757463,1714631509,293963156,2319795663,3925473552,67240454,4269768577,2689618160,2017213508,631218106,1269344483,2723238387,1571005438,2151694528,93294474,1066570413,563977660,1882732616,4059428100,1673313503,2008463041,2950355573,1109467491,537923632,3858759450,4260623118,3218264685,2177748300,403442708,638784309,3287084079,3193921505,899127202,2286175436,773265209,2479146071,1437050866,4236148354,2050833735,3362022572,3126681063,840505643,3866325909,3227541664,427917720,2655997905,2749160575,1143087718,1412049534,999329963,193497219,2353415882,3354324521,1807268051,672404540,2816401017,3160301282,369822493,2916866934,3688947771,1681011286,1949973070,336202270,2454276571,201721354,1210328172,3093060836,2680341085,3184776046,1135389935,3294782118,965841320,831886756,3554993207,4068047243,3588745010,2345191491,1849112409,3664604599,26054028,2983581028,2622377682,1235855840,3630984372,2891339514,4092916743,3488279077,3395642799,4101667470,1202630377,268961816,1874508501,4034427016,1243948399,1546530418,941366308,1470539505,1941222599,2546386513,3421038627,2715671932,3899946140,1042226977,2521517021,1639824860,227249030,260737669,3765465232,2084453954,1907733956,3429263018,2420656344,100860677,4160157185,470683154,3261161891,1781871967,2924959737,1773779408,394692241,2579611992,974986535,664706745,3655459128,3958962195,731420851,571543859,3530123707,2849626480,126783113,865375399,765172662,1008606754,361203602,3387549984,2278477385,2857719295,1344809080,2782912378,59542671,1503764984,160008576,437062935,1707065306,3622233649,2218934982,3496503480,2185314755,697932208,1512910199,504303377,2075177163,2824099068,1841019862,739644986],t.t)
-B.hr=s(["Chapters and paragraphs are counted as at Sefaria. The small letters with which the edition counts the sentences are left out."],t.s)
+B.ht=s(["Chapters and paragraphs are counted as at Sefaria. The small letters with which the edition counts the sentences are left out."],t.s)
 B.bL=s(["nsubj","nsubj:cop","punct","mark","mark:q","case","case:gen","case:acc","fixed","obl","det","amod","acl:relcl","nmod","cc","conj","root","compound:smixut","cop","compound:affix","advmod","nummod","appos","nsubj:pass","nmod:poss","xcomp","obj","aux","parataxis","advcl","ccomp","csubj","acl","obl:tmod","csubj:pass","dep","dislocated","nmod:tmod","nmod:npmod","flat","obl:npmod","goeswith","reparandum","orphan","list","discourse","iobj","vocative","expl","flat:name"],t.s)
-B.hs=s(["Most were recognised by a program and corrected in part."],t.s)
+B.hu=s(["Most were recognised by a program and corrected in part."],t.s)
 B.M=s([619,720,127,481,931,816,813,233,566,247,985,724,205,454,863,491,741,242,949,214,733,859,335,708,621,574,73,654,730,472,419,436,278,496,867,210,399,680,480,51,878,465,811,169,869,675,611,697,867,561,862,687,507,283,482,129,807,591,733,623,150,238,59,379,684,877,625,169,643,105,170,607,520,932,727,476,693,425,174,647,73,122,335,530,442,853,695,249,445,515,909,545,703,919,874,474,882,500,594,612,641,801,220,162,819,984,589,513,495,799,161,604,958,533,221,400,386,867,600,782,382,596,414,171,516,375,682,485,911,276,98,553,163,354,666,933,424,341,533,870,227,730,475,186,263,647,537,686,600,224,469,68,770,919,190,373,294,822,808,206,184,943,795,384,383,461,404,758,839,887,715,67,618,276,204,918,873,777,604,560,951,160,578,722,79,804,96,409,713,940,652,934,970,447,318,353,859,672,112,785,645,863,803,350,139,93,354,99,820,908,609,772,154,274,580,184,79,626,630,742,653,282,762,623,680,81,927,626,789,125,411,521,938,300,821,78,343,175,128,250,170,774,972,275,999,639,495,78,352,126,857,956,358,619,580,124,737,594,701,612,669,112,134,694,363,992,809,743,168,974,944,375,748,52,600,747,642,182,862,81,344,805,988,739,511,655,814,334,249,515,897,955,664,981,649,113,974,459,893,228,433,837,553,268,926,240,102,654,459,51,686,754,806,760,493,403,415,394,687,700,946,670,656,610,738,392,760,799,887,653,978,321,576,617,626,502,894,679,243,440,680,879,194,572,640,724,926,56,204,700,707,151,457,449,797,195,791,558,945,679,297,59,87,824,713,663,412,693,342,606,134,108,571,364,631,212,174,643,304,329,343,97,430,751,497,314,983,374,822,928,140,206,73,263,980,736,876,478,430,305,170,514,364,692,829,82,855,953,676,246,369,970,294,750,807,827,150,790,288,923,804,378,215,828,592,281,565,555,710,82,896,831,547,261,524,462,293,465,502,56,661,821,976,991,658,869,905,758,745,193,768,550,608,933,378,286,215,979,792,961,61,688,793,644,986,403,106,366,905,644,372,567,466,434,645,210,389,550,919,135,780,773,635,389,707,100,626,958,165,504,920,176,193,713,857,265,203,50,668,108,645,990,626,197,510,357,358,850,858,364,936,638],t.t)
-B.ht=s(["Annotated by hand for some texts and by a program for others.","English translations are notes on each sentence."],t.s)
-B.hu=s(["Work in progress: some articles are only outlines, and words in Arabic, Syriac and other scripts are often missing."],t.s)
-B.hv=s(["\u0643\u0645\u0627","\u0647\u0645","\u0647\u0646","\u0643\u0645","\u0643\u0646","\u0647\u0627","\u0646\u0627"],t.s)
-B.hx=s(["Unpointed (txt_stripped) texts from the Project Ben-Yehuda public-domain dump.","All authors and translators died by 1955; source editions are dated 1856\u20131930; public domain in Israel and the US.","No niqqud is present: read with the auto-diacritic font or add marks later."],t.s)
+B.hv=s(["Annotated by hand for some texts and by a program for others.","English translations are notes on each sentence."],t.s)
+B.hw=s(["Work in progress: some articles are only outlines, and words in Arabic, Syriac and other scripts are often missing."],t.s)
+B.hx=s(["\u0643\u0645\u0627","\u0647\u0645","\u0647\u0646","\u0643\u0645","\u0643\u0646","\u0647\u0627","\u0646\u0627"],t.s)
+B.hz=s(["Unpointed (txt_stripped) texts from the Project Ben-Yehuda public-domain dump.","All authors and translators died by 1955; source editions are dated 1856\u20131930; public domain in Israel and the US.","No niqqud is present: read with the auto-diacritic font or add marks later."],t.s)
 B.aQ=s(["first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth"],t.s)
-B.hz=s(["<s>","<pad>","</s>","<unk>"],t.s)
-B.hA=s(["Number=Plur","Person=3"],t.s)
+B.hB=s(["<s>","<pad>","</s>","<unk>"],t.s)
+B.hC=s(["Number=Plur","Person=3"],t.s)
 B.G=s([192,65,768,1,193,65,769,1,194,65,770,1,195,65,771,1,196,65,776,1,197,65,778,1,199,67,807,1,200,69,768,1,201,69,769,1,202,69,770,1,203,69,776,1,204,73,768,1,205,73,769,1,206,73,770,1,207,73,776,1,209,78,771,1,210,79,768,1,211,79,769,1,212,79,770,1,213,79,771,1,214,79,776,1,217,85,768,1,218,85,769,1,219,85,770,1,220,85,776,1,221,89,769,1,224,97,768,1,225,97,769,1,226,97,770,1,227,97,771,1,228,97,776,1,229,97,778,1,231,99,807,1,232,101,768,1,233,101,769,1,234,101,770,1,235,101,776,1,236,105,768,1,237,105,769,1,238,105,770,1,239,105,776,1,241,110,771,1,242,111,768,1,243,111,769,1,244,111,770,1,245,111,771,1,246,111,776,1,249,117,768,1,250,117,769,1,251,117,770,1,252,117,776,1,253,121,769,1,255,121,776,1,256,65,772,1,257,97,772,1,258,65,774,1,259,97,774,1,260,65,808,1,261,97,808,1,262,67,769,1,263,99,769,1,264,67,770,1,265,99,770,1,266,67,775,1,267,99,775,1,268,67,780,1,269,99,780,1,270,68,780,1,271,100,780,1,274,69,772,1,275,101,772,1,276,69,774,1,277,101,774,1,278,69,775,1,279,101,775,1,280,69,808,1,281,101,808,1,282,69,780,1,283,101,780,1,284,71,770,1,285,103,770,1,286,71,774,1,287,103,774,1,288,71,775,1,289,103,775,1,290,71,807,1,291,103,807,1,292,72,770,1,293,104,770,1,296,73,771,1,297,105,771,1,298,73,772,1,299,105,772,1,300,73,774,1,301,105,774,1,302,73,808,1,303,105,808,1,304,73,775,1,308,74,770,1,309,106,770,1,310,75,807,1,311,107,807,1,313,76,769,1,314,108,769,1,315,76,807,1,316,108,807,1,317,76,780,1,318,108,780,1,323,78,769,1,324,110,769,1,325,78,807,1,326,110,807,1,327,78,780,1,328,110,780,1,332,79,772,1,333,111,772,1,334,79,774,1,335,111,774,1,336,79,779,1,337,111,779,1,340,82,769,1,341,114,769,1,342,82,807,1,343,114,807,1,344,82,780,1,345,114,780,1,346,83,769,1,347,115,769,1,348,83,770,1,349,115,770,1,350,83,807,1,351,115,807,1,352,83,780,1,353,115,780,1,354,84,807,1,355,116,807,1,356,84,780,1,357,116,780,1,360,85,771,1,361,117,771,1,362,85,772,1,363,117,772,1,364,85,774,1,365,117,774,1,366,85,778,1,367,117,778,1,368,85,779,1,369,117,779,1,370,85,808,1,371,117,808,1,372,87,770,1,373,119,770,1,374,89,770,1,375,121,770,1,376,89,776,1,377,90,769,1,378,122,769,1,379,90,775,1,380,122,775,1,381,90,780,1,382,122,780,1,416,79,795,1,417,111,795,1,431,85,795,1,432,117,795,1,461,65,780,1,462,97,780,1,463,73,780,1,464,105,780,1,465,79,780,1,466,111,780,1,467,85,780,1,468,117,780,1,469,220,772,1,470,252,772,1,471,220,769,1,472,252,769,1,473,220,780,1,474,252,780,1,475,220,768,1,476,252,768,1,478,196,772,1,479,228,772,1,480,550,772,1,481,551,772,1,482,198,772,1,483,230,772,1,486,71,780,1,487,103,780,1,488,75,780,1,489,107,780,1,490,79,808,1,491,111,808,1,492,490,772,1,493,491,772,1,494,439,780,1,495,658,780,1,496,106,780,1,500,71,769,1,501,103,769,1,504,78,768,1,505,110,768,1,506,197,769,1,507,229,769,1,508,198,769,1,509,230,769,1,510,216,769,1,511,248,769,1,512,65,783,1,513,97,783,1,514,65,785,1,515,97,785,1,516,69,783,1,517,101,783,1,518,69,785,1,519,101,785,1,520,73,783,1,521,105,783,1,522,73,785,1,523,105,785,1,524,79,783,1,525,111,783,1,526,79,785,1,527,111,785,1,528,82,783,1,529,114,783,1,530,82,785,1,531,114,785,1,532,85,783,1,533,117,783,1,534,85,785,1,535,117,785,1,536,83,806,1,537,115,806,1,538,84,806,1,539,116,806,1,542,72,780,1,543,104,780,1,550,65,775,1,551,97,775,1,552,69,807,1,553,101,807,1,554,214,772,1,555,246,772,1,556,213,772,1,557,245,772,1,558,79,775,1,559,111,775,1,560,558,772,1,561,559,772,1,562,89,772,1,563,121,772,1,836,776,769,0,901,168,769,1,902,913,769,1,904,917,769,1,905,919,769,1,906,921,769,1,908,927,769,1,910,933,769,1,911,937,769,1,912,970,769,1,938,921,776,1,939,933,776,1,940,945,769,1,941,949,769,1,942,951,769,1,943,953,769,1,944,971,769,1,970,953,776,1,971,965,776,1,972,959,769,1,973,965,769,1,974,969,769,1,979,978,769,1,980,978,776,1,1024,1045,768,1,1025,1045,776,1,1027,1043,769,1,1031,1030,776,1,1036,1050,769,1,1037,1048,768,1,1038,1059,774,1,1049,1048,774,1,1081,1080,774,1,1104,1077,768,1,1105,1077,776,1,1107,1075,769,1,1111,1110,776,1,1116,1082,769,1,1117,1080,768,1,1118,1091,774,1,1142,1140,783,1,1143,1141,783,1,1217,1046,774,1,1218,1078,774,1,1232,1040,774,1,1233,1072,774,1,1234,1040,776,1,1235,1072,776,1,1238,1045,774,1,1239,1077,774,1,1242,1240,776,1,1243,1241,776,1,1244,1046,776,1,1245,1078,776,1,1246,1047,776,1,1247,1079,776,1,1250,1048,772,1,1251,1080,772,1,1252,1048,776,1,1253,1080,776,1,1254,1054,776,1,1255,1086,776,1,1258,1256,776,1,1259,1257,776,1,1260,1069,776,1,1261,1101,776,1,1262,1059,772,1,1263,1091,772,1,1264,1059,776,1,1265,1091,776,1,1266,1059,779,1,1267,1091,779,1,1268,1063,776,1,1269,1095,776,1,1272,1067,776,1,1273,1099,776,1,1570,1575,1619,1,1571,1575,1620,1,1572,1608,1620,1,1573,1575,1621,1,1574,1610,1620,1,1728,1749,1620,1,1730,1729,1620,1,1747,1746,1620,1,2345,2344,2364,1,2353,2352,2364,1,2356,2355,2364,1,2392,2325,2364,0,2393,2326,2364,0,2394,2327,2364,0,2395,2332,2364,0,2396,2337,2364,0,2397,2338,2364,0,2398,2347,2364,0,2399,2351,2364,0,2507,2503,2494,1,2508,2503,2519,1,2524,2465,2492,0,2525,2466,2492,0,2527,2479,2492,0,2611,2610,2620,0,2614,2616,2620,0,2649,2582,2620,0,2650,2583,2620,0,2651,2588,2620,0,2654,2603,2620,0,2888,2887,2902,1,2891,2887,2878,1,2892,2887,2903,1,2908,2849,2876,0,2909,2850,2876,0,2964,2962,3031,1,3018,3014,3006,1,3019,3015,3006,1,3020,3014,3031,1,3144,3142,3158,1,3264,3263,3285,1,3271,3270,3285,1,3272,3270,3286,1,3274,3270,3266,1,3275,3274,3285,1,3402,3398,3390,1,3403,3399,3390,1,3404,3398,3415,1,3546,3545,3530,1,3548,3545,3535,1,3549,3548,3530,1,3550,3545,3551,1,3907,3906,4023,0,3917,3916,4023,0,3922,3921,4023,0,3927,3926,4023,0,3932,3931,4023,0,3945,3904,4021,0,3955,3953,3954,0,3957,3953,3956,0,3958,4018,3968,0,3960,4019,3968,0,3969,3953,3968,0,3987,3986,4023,0,3997,3996,4023,0,4002,4001,4023,0,4007,4006,4023,0,4012,4011,4023,0,4025,3984,4021,0,4134,4133,4142,1,6918,6917,6965,1,6920,6919,6965,1,6922,6921,6965,1,6924,6923,6965,1,6926,6925,6965,1,6930,6929,6965,1,6971,6970,6965,1,6973,6972,6965,1,6976,6974,6965,1,6977,6975,6965,1,6979,6978,6965,1,7680,65,805,1,7681,97,805,1,7682,66,775,1,7683,98,775,1,7684,66,803,1,7685,98,803,1,7686,66,817,1,7687,98,817,1,7688,199,769,1,7689,231,769,1,7690,68,775,1,7691,100,775,1,7692,68,803,1,7693,100,803,1,7694,68,817,1,7695,100,817,1,7696,68,807,1,7697,100,807,1,7698,68,813,1,7699,100,813,1,7700,274,768,1,7701,275,768,1,7702,274,769,1,7703,275,769,1,7704,69,813,1,7705,101,813,1,7706,69,816,1,7707,101,816,1,7708,552,774,1,7709,553,774,1,7710,70,775,1,7711,102,775,1,7712,71,772,1,7713,103,772,1,7714,72,775,1,7715,104,775,1,7716,72,803,1,7717,104,803,1,7718,72,776,1,7719,104,776,1,7720,72,807,1,7721,104,807,1,7722,72,814,1,7723,104,814,1,7724,73,816,1,7725,105,816,1,7726,207,769,1,7727,239,769,1,7728,75,769,1,7729,107,769,1,7730,75,803,1,7731,107,803,1,7732,75,817,1,7733,107,817,1,7734,76,803,1,7735,108,803,1,7736,7734,772,1,7737,7735,772,1,7738,76,817,1,7739,108,817,1,7740,76,813,1,7741,108,813,1,7742,77,769,1,7743,109,769,1,7744,77,775,1,7745,109,775,1,7746,77,803,1,7747,109,803,1,7748,78,775,1,7749,110,775,1,7750,78,803,1,7751,110,803,1,7752,78,817,1,7753,110,817,1,7754,78,813,1,7755,110,813,1,7756,213,769,1,7757,245,769,1,7758,213,776,1,7759,245,776,1,7760,332,768,1,7761,333,768,1,7762,332,769,1,7763,333,769,1,7764,80,769,1,7765,112,769,1,7766,80,775,1,7767,112,775,1,7768,82,775,1,7769,114,775,1,7770,82,803,1,7771,114,803,1,7772,7770,772,1,7773,7771,772,1,7774,82,817,1,7775,114,817,1,7776,83,775,1,7777,115,775,1,7778,83,803,1,7779,115,803,1,7780,346,775,1,7781,347,775,1,7782,352,775,1,7783,353,775,1,7784,7778,775,1,7785,7779,775,1,7786,84,775,1,7787,116,775,1,7788,84,803,1,7789,116,803,1,7790,84,817,1,7791,116,817,1,7792,84,813,1,7793,116,813,1,7794,85,804,1,7795,117,804,1,7796,85,816,1,7797,117,816,1,7798,85,813,1,7799,117,813,1,7800,360,769,1,7801,361,769,1,7802,362,776,1,7803,363,776,1,7804,86,771,1,7805,118,771,1,7806,86,803,1,7807,118,803,1,7808,87,768,1,7809,119,768,1,7810,87,769,1,7811,119,769,1,7812,87,776,1,7813,119,776,1,7814,87,775,1,7815,119,775,1,7816,87,803,1,7817,119,803,1,7818,88,775,1,7819,120,775,1,7820,88,776,1,7821,120,776,1,7822,89,775,1,7823,121,775,1,7824,90,770,1,7825,122,770,1,7826,90,803,1,7827,122,803,1,7828,90,817,1,7829,122,817,1,7830,104,817,1,7831,116,776,1,7832,119,778,1,7833,121,778,1,7835,383,775,1,7840,65,803,1,7841,97,803,1,7842,65,777,1,7843,97,777,1,7844,194,769,1,7845,226,769,1,7846,194,768,1,7847,226,768,1,7848,194,777,1,7849,226,777,1,7850,194,771,1,7851,226,771,1,7852,7840,770,1,7853,7841,770,1,7854,258,769,1,7855,259,769,1,7856,258,768,1,7857,259,768,1,7858,258,777,1,7859,259,777,1,7860,258,771,1,7861,259,771,1,7862,7840,774,1,7863,7841,774,1,7864,69,803,1,7865,101,803,1,7866,69,777,1,7867,101,777,1,7868,69,771,1,7869,101,771,1,7870,202,769,1,7871,234,769,1,7872,202,768,1,7873,234,768,1,7874,202,777,1,7875,234,777,1,7876,202,771,1,7877,234,771,1,7878,7864,770,1,7879,7865,770,1,7880,73,777,1,7881,105,777,1,7882,73,803,1,7883,105,803,1,7884,79,803,1,7885,111,803,1,7886,79,777,1,7887,111,777,1,7888,212,769,1,7889,244,769,1,7890,212,768,1,7891,244,768,1,7892,212,777,1,7893,244,777,1,7894,212,771,1,7895,244,771,1,7896,7884,770,1,7897,7885,770,1,7898,416,769,1,7899,417,769,1,7900,416,768,1,7901,417,768,1,7902,416,777,1,7903,417,777,1,7904,416,771,1,7905,417,771,1,7906,416,803,1,7907,417,803,1,7908,85,803,1,7909,117,803,1,7910,85,777,1,7911,117,777,1,7912,431,769,1,7913,432,769,1,7914,431,768,1,7915,432,768,1,7916,431,777,1,7917,432,777,1,7918,431,771,1,7919,432,771,1,7920,431,803,1,7921,432,803,1,7922,89,768,1,7923,121,768,1,7924,89,803,1,7925,121,803,1,7926,89,777,1,7927,121,777,1,7928,89,771,1,7929,121,771,1,7936,945,787,1,7937,945,788,1,7938,7936,768,1,7939,7937,768,1,7940,7936,769,1,7941,7937,769,1,7942,7936,834,1,7943,7937,834,1,7944,913,787,1,7945,913,788,1,7946,7944,768,1,7947,7945,768,1,7948,7944,769,1,7949,7945,769,1,7950,7944,834,1,7951,7945,834,1,7952,949,787,1,7953,949,788,1,7954,7952,768,1,7955,7953,768,1,7956,7952,769,1,7957,7953,769,1,7960,917,787,1,7961,917,788,1,7962,7960,768,1,7963,7961,768,1,7964,7960,769,1,7965,7961,769,1,7968,951,787,1,7969,951,788,1,7970,7968,768,1,7971,7969,768,1,7972,7968,769,1,7973,7969,769,1,7974,7968,834,1,7975,7969,834,1,7976,919,787,1,7977,919,788,1,7978,7976,768,1,7979,7977,768,1,7980,7976,769,1,7981,7977,769,1,7982,7976,834,1,7983,7977,834,1,7984,953,787,1,7985,953,788,1,7986,7984,768,1,7987,7985,768,1,7988,7984,769,1,7989,7985,769,1,7990,7984,834,1,7991,7985,834,1,7992,921,787,1,7993,921,788,1,7994,7992,768,1,7995,7993,768,1,7996,7992,769,1,7997,7993,769,1,7998,7992,834,1,7999,7993,834,1,8000,959,787,1,8001,959,788,1,8002,8000,768,1,8003,8001,768,1,8004,8000,769,1,8005,8001,769,1,8008,927,787,1,8009,927,788,1,8010,8008,768,1,8011,8009,768,1,8012,8008,769,1,8013,8009,769,1,8016,965,787,1,8017,965,788,1,8018,8016,768,1,8019,8017,768,1,8020,8016,769,1,8021,8017,769,1,8022,8016,834,1,8023,8017,834,1,8025,933,788,1,8027,8025,768,1,8029,8025,769,1,8031,8025,834,1,8032,969,787,1,8033,969,788,1,8034,8032,768,1,8035,8033,768,1,8036,8032,769,1,8037,8033,769,1,8038,8032,834,1,8039,8033,834,1,8040,937,787,1,8041,937,788,1,8042,8040,768,1,8043,8041,768,1,8044,8040,769,1,8045,8041,769,1,8046,8040,834,1,8047,8041,834,1,8048,945,768,1,8050,949,768,1,8052,951,768,1,8054,953,768,1,8056,959,768,1,8058,965,768,1,8060,969,768,1,8064,7936,837,1,8065,7937,837,1,8066,7938,837,1,8067,7939,837,1,8068,7940,837,1,8069,7941,837,1,8070,7942,837,1,8071,7943,837,1,8072,7944,837,1,8073,7945,837,1,8074,7946,837,1,8075,7947,837,1,8076,7948,837,1,8077,7949,837,1,8078,7950,837,1,8079,7951,837,1,8080,7968,837,1,8081,7969,837,1,8082,7970,837,1,8083,7971,837,1,8084,7972,837,1,8085,7973,837,1,8086,7974,837,1,8087,7975,837,1,8088,7976,837,1,8089,7977,837,1,8090,7978,837,1,8091,7979,837,1,8092,7980,837,1,8093,7981,837,1,8094,7982,837,1,8095,7983,837,1,8096,8032,837,1,8097,8033,837,1,8098,8034,837,1,8099,8035,837,1,8100,8036,837,1,8101,8037,837,1,8102,8038,837,1,8103,8039,837,1,8104,8040,837,1,8105,8041,837,1,8106,8042,837,1,8107,8043,837,1,8108,8044,837,1,8109,8045,837,1,8110,8046,837,1,8111,8047,837,1,8112,945,774,1,8113,945,772,1,8114,8048,837,1,8115,945,837,1,8116,940,837,1,8118,945,834,1,8119,8118,837,1,8120,913,774,1,8121,913,772,1,8122,913,768,1,8124,913,837,1,8129,168,834,1,8130,8052,837,1,8131,951,837,1,8132,942,837,1,8134,951,834,1,8135,8134,837,1,8136,917,768,1,8138,919,768,1,8140,919,837,1,8141,8127,768,1,8142,8127,769,1,8143,8127,834,1,8144,953,774,1,8145,953,772,1,8146,970,768,1,8150,953,834,1,8151,970,834,1,8152,921,774,1,8153,921,772,1,8154,921,768,1,8157,8190,768,1,8158,8190,769,1,8159,8190,834,1,8160,965,774,1,8161,965,772,1,8162,971,768,1,8164,961,787,1,8165,961,788,1,8166,965,834,1,8167,971,834,1,8168,933,774,1,8169,933,772,1,8170,933,768,1,8172,929,788,1,8173,168,768,1,8178,8060,837,1,8179,969,837,1,8180,974,837,1,8182,969,834,1,8183,8182,837,1,8184,927,768,1,8186,937,768,1,8188,937,837,1,8602,8592,824,1,8603,8594,824,1,8622,8596,824,1,8653,8656,824,1,8654,8660,824,1,8655,8658,824,1,8708,8707,824,1,8713,8712,824,1,8716,8715,824,1,8740,8739,824,1,8742,8741,824,1,8769,8764,824,1,8772,8771,824,1,8775,8773,824,1,8777,8776,824,1,8800,61,824,1,8802,8801,824,1,8813,8781,824,1,8814,60,824,1,8815,62,824,1,8816,8804,824,1,8817,8805,824,1,8820,8818,824,1,8821,8819,824,1,8824,8822,824,1,8825,8823,824,1,8832,8826,824,1,8833,8827,824,1,8836,8834,824,1,8837,8835,824,1,8840,8838,824,1,8841,8839,824,1,8876,8866,824,1,8877,8872,824,1,8878,8873,824,1,8879,8875,824,1,8928,8828,824,1,8929,8829,824,1,8930,8849,824,1,8931,8850,824,1,8938,8882,824,1,8939,8883,824,1,8940,8884,824,1,8941,8885,824,1,10972,10973,824,0,12364,12363,12441,1,12366,12365,12441,1,12368,12367,12441,1,12370,12369,12441,1,12372,12371,12441,1,12374,12373,12441,1,12376,12375,12441,1,12378,12377,12441,1,12380,12379,12441,1,12382,12381,12441,1,12384,12383,12441,1,12386,12385,12441,1,12389,12388,12441,1,12391,12390,12441,1,12393,12392,12441,1,12400,12399,12441,1,12401,12399,12442,1,12403,12402,12441,1,12404,12402,12442,1,12406,12405,12441,1,12407,12405,12442,1,12409,12408,12441,1,12410,12408,12442,1,12412,12411,12441,1,12413,12411,12442,1,12436,12358,12441,1,12446,12445,12441,1,12460,12459,12441,1,12462,12461,12441,1,12464,12463,12441,1,12466,12465,12441,1,12468,12467,12441,1,12470,12469,12441,1,12472,12471,12441,1,12474,12473,12441,1,12476,12475,12441,1,12478,12477,12441,1,12480,12479,12441,1,12482,12481,12441,1,12485,12484,12441,1,12487,12486,12441,1,12489,12488,12441,1,12496,12495,12441,1,12497,12495,12442,1,12499,12498,12441,1,12500,12498,12442,1,12502,12501,12441,1,12503,12501,12442,1,12505,12504,12441,1,12506,12504,12442,1,12508,12507,12441,1,12509,12507,12442,1,12532,12454,12441,1,12535,12527,12441,1,12536,12528,12441,1,12537,12529,12441,1,12538,12530,12441,1,12542,12541,12441,1,64285,1497,1460,0,64287,1522,1463,0,64298,1513,1473,0,64299,1513,1474,0,64300,64329,1473,0,64301,64329,1474,0,64302,1488,1463,0,64303,1488,1464,0,64304,1488,1468,0,64305,1489,1468,0,64306,1490,1468,0,64307,1491,1468,0,64308,1492,1468,0,64309,1493,1468,0,64310,1494,1468,0,64312,1496,1468,0,64313,1497,1468,0,64314,1498,1468,0,64315,1499,1468,0,64316,1500,1468,0,64318,1502,1468,0,64320,1504,1468,0,64321,1505,1468,0,64323,1507,1468,0,64324,1508,1468,0,64326,1510,1468,0,64327,1511,1468,0,64328,1512,1468,0,64329,1513,1468,0,64330,1514,1468,0,64331,1493,1465,0,64332,1489,1471,0,64333,1499,1471,0,64334,1508,1471,0,69786,69785,69818,1,69788,69787,69818,1,69803,69797,69818,1,69934,69937,69927,1,69935,69938,69927,1,70475,70471,70462,1,70476,70471,70487,1,70843,70841,70842,1,70844,70841,70832,1,70846,70841,70845,1,71098,71096,71087,1,71099,71097,71087,1,71992,71989,71984,1,119134,119127,119141,0,119135,119128,119141,0,119136,119135,119150,0,119137,119135,119151,0,119138,119135,119152,0,119139,119135,119153,0,119140,119135,119154,0,119227,119225,119141,0,119228,119226,119141,0,119229,119227,119150,0,119230,119228,119150,0,119231,119227,119151,0,119232,119228,119151,0],t.t)
-B.rd=s([1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225],t.t)
+B.rf=s([1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225],t.t)
 B.bM=s(["\u0306","\u0304","\u0313","\u0314","\u0308","\u0300","\u0301","\u0342","\u0345"],t.s)
 B.aR=s([832,768,833,769,835,787,884,697,894,59,903,183,8049,940,8051,941,8053,942,8055,943,8057,972,8059,973,8061,974,8123,902,8126,953,8137,904,8139,905,8147,912,8155,906,8163,944,8171,910,8174,901,8175,96,8185,908,8187,911,8189,180,8192,8194,8193,8195,8486,937,8490,75,8491,197,9001,12296,9002,12297],t.t)
-B.hD=s(["Couplets are counted through the book and can differ from Nicholson."],t.s)
-B.hE=s([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,2,3,3,4,6,7,8,9,10,11,12,13,14,15,16],t.t)
+B.hF=s(["Couplets are counted through the book and can differ from Nicholson."],t.s)
+B.hG=s([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,2,3,3,4,6,7,8,9,10,11,12,13,14,15,16],t.t)
 B.bN=s([],t.qs)
-B.hK=s([],t.uw)
-B.hQ=s([],t.V)
-B.hT=s([],t.qE)
+B.hM=s([],t.uw)
+B.hS=s([],t.V)
+B.hV=s([],t.qE)
 B.O=s([],t.uX)
 B.f=s([],t.s)
-B.hW=s([],t.B0)
-B.hY=s([],t.uC)
+B.hY=s([],t.B0)
+B.i_=s([],t.uC)
 B.aU=s([],t.bd)
 B.aT=s([],t.x)
-B.hR=s([],t.o6)
-B.hH=s([],t.AL)
+B.hT=s([],t.o6)
+B.hJ=s([],t.AL)
 B.o=s([],t.t)
 B.B=s([],t.zz)
-B.hX=s([],A.ax("y<~>"))
+B.hZ=s([],A.ax("y<~>"))
 B.e=s([],t.Cf)
-B.rf=s([],t.lD)
-B.hO=s([],t.ne)
-B.hI=s([],t.gh)
-B.hL=s([],t.bD)
-B.hP=s([],t.lx)
-B.hU=s([],t.t0)
-B.hV=s([],t.FE)
-B.hJ=s([],t.kD)
+B.rh=s([],t.lD)
+B.hQ=s([],t.ne)
+B.hK=s([],t.gh)
+B.hN=s([],t.bD)
+B.hR=s([],t.lx)
+B.hW=s([],t.t0)
+B.hX=s([],t.FE)
+B.hL=s([],t.kD)
 B.u=s([],t.r)
-B.hS=s([],t.kp)
-B.hG=s([],t.ua)
-B.hM=s([],t.yf)
-B.hN=s([],t.F9)
+B.hU=s([],t.kp)
+B.hI=s([],t.ua)
+B.hO=s([],t.yf)
+B.hP=s([],t.F9)
 B.a5=s([],t.mw)
-B.hZ=s(["SCONJ","DET","ADV","CCONJ","ADP","NUM"],t.s)
-B.i0=s(["Headwords are made from the stems and inflection numbers of the source."],t.s)
-B.nR=new A.i("th","t")
-B.no=new A.i("dt","t")
-B.mE=new A.i("ck|c(?!h)","k")
-B.nU=new A.i("tz","z")
-B.nD=new A.i("j(?=[^aeiou])","i")
-B.o_=new A.i("^v(?=[^aeiou])","u")
-B.mn=new A.i("(?<=[aeiou])w","u")
-B.nQ=new A.i("(?<=[aeiou])h","")
-B.nw=new A.i("ie","i")
-B.i1=s([B.ar,B.nR,B.no,B.mE,B.nU,B.cy,B.nD,B.o_,B.mn,B.nQ,B.nw],t.o)
-B.i2=s([5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],t.t)
-B.kC={"1":0,"2":1,"3":2}
-B.jj=new A.T(B.kC,["1","2","3"],t.w)
-B.n_=new A.i("Person",B.jj)
-B.kH={s:0,p:1,d:2}
-B.j1=new A.T(B.kH,["Sing","Plur","Dual"],t.w)
-B.mR=new A.i("Number",B.j1)
-B.la={p:0,i:1,r:2,l:3,t:4,f:5,a:6}
-B.iO=new A.T(B.la,["Pres","Imp","Perf","Pqp","FutPerf","Fut","Aor"],t.w)
-B.n5=new A.i("Tense",B.iO)
-B.lx={i:0,s:1,o:2,m:3,n:4,p:5,g:6}
-B.iN=new A.T(B.lx,["Ind","Sub","Opt","Imp","Inf","Part","Ger"],t.w)
-B.mP=new A.i("Mood",B.iN)
-B.kJ={a:0,p:1,m:2,e:3}
-B.j8=new A.T(B.kJ,["Act","Pass","Mid","Mid,Pass"],t.w)
-B.n9=new A.i("Voice",B.j8)
-B.l3={m:0,f:1,n:2,c:3}
-B.iT=new A.T(B.l3,["Masc","Fem","Neut","Com"],t.w)
-B.mG=new A.i("Gender",B.iT)
-B.lX={n:0,g:1,d:2,a:3,v:4,b:5,l:6}
-B.jL=new A.T(B.lX,["Nom","Gen","Dat","Acc","Voc","Abl","Loc"],t.w)
-B.mC=new A.i("Case",B.jL)
-B.lc={c:0,s:1}
-B.iK=new A.T(B.lc,["Cmp","Sup"],t.w)
-B.mD=new A.i("Degree",B.iK)
-B.i3=s([B.n_,B.mR,B.n5,B.mP,B.n9,B.mG,B.mC,B.mD],t.vQ)
+B.i0=s(["SCONJ","DET","ADV","CCONJ","ADP","NUM"],t.s)
+B.i2=s(["Headwords are made from the stems and inflection numbers of the source."],t.s)
+B.nT=new A.i("th","t")
+B.nq=new A.i("dt","t")
+B.mG=new A.i("ck|c(?!h)","k")
+B.nW=new A.i("tz","z")
+B.nF=new A.i("j(?=[^aeiou])","i")
+B.o1=new A.i("^v(?=[^aeiou])","u")
+B.mp=new A.i("(?<=[aeiou])w","u")
+B.nS=new A.i("(?<=[aeiou])h","")
+B.ny=new A.i("ie","i")
+B.i3=s([B.ar,B.nT,B.nq,B.mG,B.nW,B.cy,B.nF,B.o1,B.mp,B.nS,B.ny],t.o)
+B.i4=s([5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],t.t)
+B.kD={"1":0,"2":1,"3":2}
+B.jk=new A.T(B.kD,["1","2","3"],t.w)
+B.n1=new A.i("Person",B.jk)
+B.kI={s:0,p:1,d:2}
+B.j2=new A.T(B.kI,["Sing","Plur","Dual"],t.w)
+B.mT=new A.i("Number",B.j2)
+B.lb={p:0,i:1,r:2,l:3,t:4,f:5,a:6}
+B.iP=new A.T(B.lb,["Pres","Imp","Perf","Pqp","FutPerf","Fut","Aor"],t.w)
+B.n7=new A.i("Tense",B.iP)
+B.ly={i:0,s:1,o:2,m:3,n:4,p:5,g:6}
+B.iO=new A.T(B.ly,["Ind","Sub","Opt","Imp","Inf","Part","Ger"],t.w)
+B.mR=new A.i("Mood",B.iO)
+B.kK={a:0,p:1,m:2,e:3}
+B.j9=new A.T(B.kK,["Act","Pass","Mid","Mid,Pass"],t.w)
+B.nb=new A.i("Voice",B.j9)
+B.l4={m:0,f:1,n:2,c:3}
+B.iU=new A.T(B.l4,["Masc","Fem","Neut","Com"],t.w)
+B.mI=new A.i("Gender",B.iU)
+B.lY={n:0,g:1,d:2,a:3,v:4,b:5,l:6}
+B.jM=new A.T(B.lY,["Nom","Gen","Dat","Acc","Voc","Abl","Loc"],t.w)
+B.mE=new A.i("Case",B.jM)
+B.ld={c:0,s:1}
+B.iL=new A.T(B.ld,["Cmp","Sup"],t.w)
+B.mF=new A.i("Degree",B.iL)
+B.i5=s([B.n1,B.mT,B.n7,B.mR,B.nb,B.mI,B.mE,B.mF],t.vQ)
 B.al=s(["DET","NOUN","VERB","CCONJ","ADP","PRON","PUNCT","ADJ","ADV","SCONJ","NUM","PROPN","AUX","X","INTJ","SYM"],t.s)
-B.i5=s(["The points belong to the supplied edition. Their accuracy may vary.","Sefaria identifies each edition as CC0 or public domain. See the individual credits."],t.s)
-B.i6=s(["B-ANG","B-DUC","B-EVE","B-FAC","B-GPE","B-LOC","B-ORG","B-PER","B-WOA","B-INFORMAL","B-MISC","B-TIMEX","B-TTL","I-DUC","I-EVE","I-FAC","I-GPE","I-LOC","I-ORG","I-PER","I-WOA","I-ANG","I-INFORMAL","I-MISC","I-TIMEX","I-TTL"],t.s)
-B.i7=s([B.cO,B.cN],A.ax("y<ex>"))
-B.i8=s(["These works include CC BY-SA 4.0 source or transcription components and are omitted from store builds.","Mirrored TEI exports in the original language; translations remain on veteranovis.org."],t.s)
+B.i7=s(["The points belong to the supplied edition. Their accuracy may vary.","Sefaria identifies each edition as CC0 or public domain. See the individual credits."],t.s)
+B.i8=s(["B-ANG","B-DUC","B-EVE","B-FAC","B-GPE","B-LOC","B-ORG","B-PER","B-WOA","B-INFORMAL","B-MISC","B-TIMEX","B-TTL","I-DUC","I-EVE","I-FAC","I-GPE","I-LOC","I-ORG","I-PER","I-WOA","I-ANG","I-INFORMAL","I-MISC","I-TIMEX","I-TTL"],t.s)
+B.i9=s([B.cO,B.cN],A.ax("y<ex>"))
+B.ia=s(["These works include CC BY-SA 4.0 source or transcription components and are omitted from store builds.","Mirrored TEI exports in the original language; translations remain on veteranovis.org."],t.s)
 B.J=s([0,1996959894,3993919788,2567524794,124634137,1886057615,3915621685,2657392035,249268274,2044508324,3772115230,2547177864,162941995,2125561021,3887607047,2428444049,498536548,1789927666,4089016648,2227061214,450548861,1843258603,4107580753,2211677639,325883990,1684777152,4251122042,2321926636,335633487,1661365465,4195302755,2366115317,997073096,1281953886,3579855332,2724688242,1006888145,1258607687,3524101629,2768942443,901097722,1119000684,3686517206,2898065728,853044451,1172266101,3705015759,2882616665,651767980,1373503546,3369554304,3218104598,565507253,1454621731,3485111705,3099436303,671266974,1594198024,3322730930,2970347812,795835527,1483230225,3244367275,3060149565,1994146192,31158534,2563907772,4023717930,1907459465,112637215,2680153253,3904427059,2013776290,251722036,2517215374,3775830040,2137656763,141376813,2439277719,3865271297,1802195444,476864866,2238001368,4066508878,1812370925,453092731,2181625025,4111451223,1706088902,314042704,2344532202,4240017532,1658658271,366619977,2362670323,4224994405,1303535960,984961486,2747007092,3569037538,1256170817,1037604311,2765210733,3554079995,1131014506,879679996,2909243462,3663771856,1141124467,855842277,2852801631,3708648649,1342533948,654459306,3188396048,3373015174,1466479909,544179635,3110523913,3462522015,1591671054,702138776,2966460450,3352799412,1504918807,783551873,3082640443,3233442989,3988292384,2596254646,62317068,1957810842,3939845945,2647816111,81470997,1943803523,3814918930,2489596804,225274430,2053790376,3826175755,2466906013,167816743,2097651377,4027552580,2265490386,503444072,1762050814,4150417245,2154129355,426522225,1852507879,4275313526,2312317920,282753626,1742555852,4189708143,2394877945,397917763,1622183637,3604390888,2714866558,953729732,1340076626,3518719985,2797360999,1068828381,1219638859,3624741850,2936675148,906185462,1090812512,3747672003,2825379669,829329135,1181335161,3412177804,3160834842,628085408,1382605366,3423369109,3138078467,570562233,1426400815,3317316542,2998733608,733239954,1555261956,3268935591,3050360625,752459403,1541320221,2607071920,3965973030,1969922972,40735498,2617837225,3943577151,1913087877,83908371,2512341634,3803740692,2075208622,213261112,2463272603,3855990285,2094854071,198958881,2262029012,4057260610,1759359992,534414190,2176718541,4139329115,1873836001,414664567,2282248934,4279200368,1711684554,285281116,2405801727,4167216745,1634467795,376229701,2685067896,3608007406,1308918612,956543938,2808555105,3495958263,1231636301,1047427035,2932959818,3654703836,1088359270,936918e3,2847714899,3736837829,1202900863,817233897,3183342108,3401237130,1404277552,615818150,3134207493,3453421203,1423857449,601450431,3009837614,3294710456,1567103746,711928724,3020668471,3272380065,1510334235,755167117],t.t)
 B.bO=s(["","eol","space"],t.s)
-B.i9=s([1732584193,4023233417,2562383102,271733878,3285377520],t.t)
-B.ma=new A.i("(?<=.)[\u05d5\u05d9]","")
-B.ia=s([B.ma],t.o)
-B.ib=s(["\u0628","\u0627\u0644"],t.s)
-B.ic=s(["Recognised and analysed by a program, without correction.","The numbers are the page of the scan and the line, not the columns of Migne."],t.s)
+B.ib=s([1732584193,4023233417,2562383102,271733878,3285377520],t.t)
+B.mb=new A.i("(?<=.)[\u05d5\u05d9]","")
+B.ic=s([B.mb],t.o)
+B.id=s(["\u0628","\u0627\u0644"],t.s)
+B.ie=s(["Recognised and analysed by a program, without correction.","The numbers are the page of the scan and the line, not the columns of Migne."],t.s)
 B.am=s([0,1,3,7,15,31,63,127,255],t.t)
-B.ie=s([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15],t.t)
-B.ig=s([4,3,2,2,2,2,2,2,2,2,2,2,2,1,1,1,2,2,2,2,2,2,2,2,2,3,2,1,1,1,1,1,-1,-1,-1,-1],t.t)
+B.ih=s([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15],t.t)
+B.ii=s([4,3,2,2,2,2,2,2,2,2,2,2,2,1,1,1,2,2,2,2,2,2,2,2,2,3,2,1,1,1,1,1,-1,-1,-1,-1],t.t)
 B.ca=new A.eo(0,"shift")
 B.cb=new A.eo(1,"reduce")
 B.cc=new A.eo(2,"left")
 B.cd=new A.eo(3,"right")
 B.ce=new A.eo(4,"stop")
 B.bP=s([B.ca,B.cb,B.cc,B.cd,B.ce],A.ax("y<eo>"))
-B.ih=s([1,4,3,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,-1,-1,-1,-1,-1,-1,-1],t.t)
+B.ij=s([1,4,3,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,-1,-1,-1,-1,-1,-1,-1],t.t)
 B.bQ=s(["$0","_0","_A0","_D0","_E0","_H0","_S0","_T0","_Y0","_Y1","_Z0","a0","b0","d0","f0","g0","h0","h1","j0","k0","k1","l0","l1","m0","m1","n0","n1","q0","q1","q2","r0","s0","t0","v0","w0","w1","x0","z0"],t.s)
-B.ii=s(["mishnah"],t.s)
-B.ij=s(["The text was recognised by a program and corrected in part."],t.s)
-B.ik=s(["Public-domain texts; transcription, markup and TEI by Giuliano Infantino under CC BY 4.0.","TEI in the DTA base format (DTABf), mirrored from the ten edition sites.","Cited by the pages of the printed edition: 91.2 is the second paragraph that begins on page 91.","Only the TEI volumes are mirrored; the site\u2019s analysis tools are not included."],t.s)
+B.ik=s(["mishnah"],t.s)
+B.il=s(["The text was recognised by a program and corrected in part."],t.s)
+B.im=s(["Public-domain texts; transcription, markup and TEI by Giuliano Infantino under CC BY 4.0.","TEI in the DTA base format (DTABf), mirrored from the ten edition sites.","Cited by the pages of the printed edition: 91.2 is the second paragraph that begins on page 91.","Only the TEI volumes are mirrored; the site\u2019s analysis tools are not included."],t.s)
 B.R=s([1667474886,2088535288,2004326894,2071694838,4075949567,1802223062,1869591006,3318043793,808472672,16843522,1734846926,724270422,4278065639,3621216949,2880169549,1987484396,3402253711,2189597983,3385409673,2105378810,4210693615,1499065266,1195886990,4042263547,2913856577,3570689971,2728590687,2947541573,2627518243,2762274643,1920112356,3233831835,3082273397,4261223649,2475929149,640051788,909531756,1061110142,4160160501,3435941763,875846760,2779116625,3857003729,4059105529,1903268834,3638064043,825316194,353713962,67374088,3351728789,589522246,3284360861,404236336,2526454071,84217610,2593830191,117901582,303183396,2155911963,3806477791,3958056653,656894286,2998062463,1970642922,151591698,2206440989,741110872,437923380,454765878,1852748508,1515908788,2694904667,1381168804,993742198,3604373943,3014905469,690584402,3823320797,791638366,2223281939,1398011302,3520161977,0,3991743681,538992704,4244381667,2981218425,1532751286,1785380564,3419096717,3200178535,960056178,1246420628,1280103576,1482221744,3486468741,3503319995,4025428677,2863326543,4227536621,1128514950,1296947098,859002214,2240123921,1162203018,4193849577,33687044,2139062782,1347481760,1010582648,2678045221,2829640523,1364325282,2745433693,1077985408,2408548869,2459086143,2644360225,943212656,4126475505,3166494563,3065430391,3671750063,555836226,269496352,4294908645,4092792573,3537006015,3452783745,202118168,320025894,3974901699,1600119230,2543297077,1145359496,387397934,3301201811,2812801621,2122220284,1027426170,1684319432,1566435258,421079858,1936954854,1616945344,2172753945,1330631070,3705438115,572679748,707427924,2425400123,2290647819,1179044492,4008585671,3099120491,336870440,3739122087,1583276732,185277718,3688593069,3772791771,842159716,976899700,168435220,1229577106,101059084,606366792,1549591736,3267517855,3553849021,2897014595,1650632388,2442242105,2509612081,3840161747,2038008818,3890688725,3368567691,926374254,1835907034,2374863873,3587531953,1313788572,2846482505,1819063512,1448540844,4109633523,3941213647,1701162954,2054852340,2930698567,134748176,3132806511,2021165296,623210314,774795868,471606328,2795958615,3031746419,3334885783,3907527627,3722280097,1953799400,522133822,1263263126,3183336545,2341176845,2324333839,1886425312,1044267644,3048588401,1718004428,1212733584,50529542,4143317495,235803164,1633788866,892690282,1465383342,3115962473,2256965911,3250673817,488449850,2661202215,3789633753,4177007595,2560144171,286339874,1768537042,3654906025,2391705863,2492770099,2610673197,505291324,2273808917,3924369609,3469625735,1431699370,673740880,3755965093,2358021891,2711746649,2307489801,218961690,3217021541,3873845719,1111672452,1751693520,1094828930,2576986153,757954394,252645662,2964376443,1414855848,3149649517,370555436],t.t)
-B.il=s(["The analysis was made by a program, unless the edition names a treebank."],t.s)
+B.io=s(["The analysis was made by a program, unless the edition names a treebank."],t.s)
 B.bR=s([3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258],t.t)
-B.io=s(["The words that Rashi explains are printed without points.","Numbers has the points as corrected at Sefaria, which does not say by whom."],t.s)
-B.ir=s(["orig","sic","abbr"],t.s)
-B.is=s([1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],t.t)
-B.it=s(["Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the underlying translations and editions are public domain.","BKV texts are converted from the BKV EPUB; BKV asks users to cite the source.","OCR transcriptions and older translations: quality varies and the text is not proofread."],t.s)
-B.iu=s(["Volumes whose Greek text is available from clement315 use that edition under CC BY 4.0; the rest are public-domain Internet Archive OCR.","The program of the Internet Archive read the Greek letters as Latin ones: of those volumes only the Latin columns are legible.","Volumes 41\u201343 come from other public-domain Internet Archive copies of the same Migne volumes. They were read as Greek throughout: only the Greek columns are legible.","OCR is not proofread; Greek OCR errors and page markers remain.","The same Greek texts are in patrologia-graeca-works, one by one and with the columns."],t.s)
+B.iq=s(["The words that Rashi explains are printed without points.","Numbers has the points as corrected at Sefaria, which does not say by whom."],t.s)
+B.it=s(["orig","sic","abbr"],t.s)
+B.iu=s([1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577],t.t)
+B.iv=s(["Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the underlying translations and editions are public domain.","BKV texts are converted from the BKV EPUB; BKV asks users to cite the source.","OCR transcriptions and older translations: quality varies and the text is not proofread."],t.s)
 B.bS=s(["noun","verb","adj","adp","adv","aux","cconj","det","pron","punct","sconj","propn","num","part","intj","sym","x","conj"],t.s)
-B.iv=s(["que","quam"],t.s)
-B.iw=s(["The text was recognised by a program and corrected, and still has errors."],t.s)
-B.ix=s(["A program read the printed pages, with an error in every 100 to 200 letters, and more on bad pages. Only volume 9 was corrected by hand. Lines that the program was unsure of are marked.","The Latin translation, the prefaces and the notes of Migne are left out."],t.s)
-B.iz=s(["Unpointed Hebrew/Aramaic text of the thirteen minor tractates from the Vilna Talmud, via Sefaria.","Public domain; includes Avadim, Derekh Eretz, Gerim, Kallah, Kutim, Mezuzah, Sefer Torah, Semachot, Soferim, Tefillin and Tzitzit."],t.s)
-B.iA=s(["Only works that SCTA marks for offline reading are offered; works marked download:false are left out.","Summa Halensis is held back until its older CC BY-NC-ND 3.0 file notice is settled against the corpus CC BY-NC-SA 4.0 notice.","The text is the SCTA reading text; earlier transcription and OCR errors may remain."],t.s)
-B.iC=s([0,2,4,8,12,20,28,44,60,92],t.t)
-B.iD=s([8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8],t.t)
+B.iw=s(["que","quam"],t.s)
+B.ix=s(["The text was recognised by a program and corrected, and still has errors."],t.s)
+B.iy=s(["A program read the printed pages, with an error in every 100 to 200 letters, and more on bad pages. Only volume 9 was corrected by hand. Lines that the program was unsure of are marked.","The Latin translation, the prefaces and the notes of Migne are left out."],t.s)
+B.iA=s(["Unpointed Hebrew/Aramaic text of the thirteen minor tractates from the Vilna Talmud, via Sefaria.","Public domain; includes Avadim, Derekh Eretz, Gerim, Kallah, Kutim, Mezuzah, Sefer Torah, Semachot, Soferim, Tefillin and Tzitzit."],t.s)
+B.iB=s(["Only works that SCTA marks for offline reading are offered; works marked download:false are left out.","Summa Halensis is held back until its older CC BY-NC-ND 3.0 file notice is settled against the corpus CC BY-NC-SA 4.0 notice.","The text is the SCTA reading text; earlier transcription and OCR errors may remain."],t.s)
+B.iD=s([0,2,4,8,12,20,28,44,60,92],t.t)
+B.iE=s([8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8],t.t)
 B.bT=s([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0],t.t)
-B.iF=s([49,65,89,38,83,89],t.t)
-B.iG=s(["Unpointed Hebrew editions mirrored from Sefaria-Export; source editions and credits are in each work.","The Guide for the Perplexed is Samuel ibn Tibbon\u2019s Hebrew translation; Eight Chapters is the Wikisource transcription."],t.s)
-B.hy=s(["\u05dc\u05db\u05e9","\u05db\u05e9","\u05de\u05e9","\u05d1\u05e9","\u05dc\u05e9"],t.s)
-B.fV=s(["\u05de"],t.s)
-B.fB=s(["\u05e9"],t.s)
-B.ho=s(["\u05d4"],t.s)
-B.i4=s(["\u05d5"],t.s)
+B.iG=s([49,65,89,38,83,89],t.t)
+B.iH=s(["Unpointed Hebrew editions mirrored from Sefaria-Export; source editions and credits are in each work.","The Guide for the Perplexed is Samuel ibn Tibbon\u2019s Hebrew translation; Eight Chapters is the Wikisource transcription."],t.s)
+B.hA=s(["\u05dc\u05db\u05e9","\u05db\u05e9","\u05de\u05e9","\u05d1\u05e9","\u05dc\u05e9"],t.s)
+B.fX=s(["\u05de"],t.s)
+B.fC=s(["\u05e9"],t.s)
+B.hq=s(["\u05d4"],t.s)
+B.i6=s(["\u05d5"],t.s)
 B.f9=s(["\u05db"],t.s)
-B.iE=s(["\u05dc"],t.s)
-B.fU=s(["\u05d1"],t.s)
-B.iH=s([B.hy,B.fV,B.fB,B.ho,B.i4,B.f9,B.iE,B.fU],t._)
-B.ky={"\u05e9":0,"\u05de\u05e9":1,"\u05db\u05e9":2,"\u05dc\u05db\u05e9":3,"\u05d1\u05e9":4,"\u05dc\u05e9":5,"\u05d5":6,"\u05dc":7,"\u05d4":8,"\u05de":9,"\u05d1":10,"\u05db":11}
+B.iF=s(["\u05dc"],t.s)
+B.fW=s(["\u05d1"],t.s)
+B.iI=s([B.hA,B.fX,B.fC,B.hq,B.i6,B.f9,B.iF,B.fW],t._)
+B.kz={"\u05e9":0,"\u05de\u05e9":1,"\u05db\u05e9":2,"\u05dc\u05db\u05e9":3,"\u05d1\u05e9":4,"\u05dc\u05e9":5,"\u05d5":6,"\u05dc":7,"\u05d4":8,"\u05de":9,"\u05d1":10,"\u05db":11}
 B.Z=s(["SCONJ"],t.s)
-B.fJ=s(["CCONJ"],t.s)
+B.fL=s(["CCONJ"],t.s)
 B.bG=s(["ADP"],t.s)
-B.fO=s(["DET","SCONJ"],t.s)
-B.fH=s(["ADP","SCONJ"],t.s)
-B.fG=s(["ADP","ADV"],t.s)
-B.iJ=new A.T(B.ky,[B.Z,B.Z,B.Z,B.Z,B.Z,B.Z,B.fJ,B.bG,B.fO,B.fH,B.bG,B.fG],t.mJ)
+B.fQ=s(["DET","SCONJ"],t.s)
+B.fJ=s(["ADP","SCONJ"],t.s)
+B.fI=s(["ADP","ADV"],t.s)
+B.iK=new A.T(B.kz,[B.Z,B.Z,B.Z,B.Z,B.Z,B.Z,B.fL,B.bG,B.fQ,B.fJ,B.bG,B.fI],t.mJ)
 B.bU=new A.bd([1569,"\u02be",1571,"\u02be",1572,"\u02be",1573,"\u02be",1574,"\u02be",1576,"b",1662,"p",1578,"t",1579,"\u1e6f",1580,"\u01e7",1670,"\u010d",1581,"\u1e25",1582,"\u1e2b",1583,"d",1584,"\u1e0f",1585,"r",1586,"z",1688,"\u017e",1587,"s",1588,"\u0161",1589,"\u1e63",1590,"\u1e0d",1591,"\u1e6d",1592,"\u1e93",1593,"\u02bf",1594,"\u0121",1601,"f",1602,"q",1603,"k",1705,"k",1711,"g",1604,"l",1605,"m",1606,"n",1607,"h",1608,"w",1610,"y",1740,"y",1577,"h"],t.sr)
-B.lO={reason:0}
-B.iL=new A.T(B.lO,["abbreviation"],t.w)
-B.lb={"embeddings.word_embeddings.weight":0,"embeddings.position_embeddings.weight":1,"embeddings.token_type_embeddings.weight":2,"embeddings.LayerNorm.weight":3,"embeddings.LayerNorm.bias":4}
-B.iM=new A.T(B.lb,["token_embd.weight","position_embd.weight","token_types.weight","token_embd_norm.weight","token_embd_norm.bias"],t.w)
-B.kP={"01.Genesis":0,"02.Exodus":1,"03.Leviticus":2,"04.Numeri":3,"05.Deuteronomium":4,"06.Josue":5,"08.Judices":6,"10.Ruth":7,"11.Regnorum_I":8,"12.Regnorum_II":9,"13.Regnorum_III":10,"14.Regnorum_IV":11,"15.Paralipomenon_I":12,"16.Paralipomenon_II":13,"17.Esdras_A":14,"18.Esdras_B":15,"19.Esther":16,"20.Judith":17,"21.Tobias":18,"23.Machabaeorum_i":19,"24.Machabaeorum_ii":20,"25.Machabaeorum_iii":21,"26.Machabaeorum_iv":22,"27.Psalmi":23,"28.Odae":24,"29.Proverbia":25,"31.Canticum":26,"32.Job":27,"33.Sapientia_Salomonis":28,"34.Ecclesiasticus":29,"35.Psalmi_Salomonis":30,"36.Osee":31,"37.Amos":32,"38.Michaeas":33,"39.Joel":34,"40.Abdias":35,"41.Jonas":36,"42.Nahum":37,"43.Habacuc":38,"44.Sophonias":39,"45.Aggaeus":40,"46.Zacharias":41,"47.Malachias":42,"48.Isaias":43,"49.Jeremias":44,"50.Baruch":45,"51.Threni_seu_Lamentationes":46,"52.Epistula_Jeremiae":47,"53.Ezechiel":48,"54.Susanna_translatio_Graeca":49,"55.Susanna_Theodotionis_versio":50,"56.Daniel_translatio_Graeca":51,"57.Daniel_Theodotionis_versio":52,"58.Bel_et_Draco_translatio_Graeca":53,"59.Bel_et_Draco_Theodotionis_versio":54}
-B.aW=new A.T(B.kP,["Gen","Exod","Lev","Num","Deut","Josh","Judg","Ruth","1Kgdms","2Kgdms","3Kgdms","4Kgdms","1Chr","2Chr","1Esd","2Esd","Esth","Jdt","Tob","1Macc","2Macc","3Macc","4Macc","Ps","Odes","Prov","Song","Job","Wis","Sir","PssSol","Hos","Amos","Mic","Joel","Obad","Jonah","Nah","Hab","Zeph","Hag","Zech","Mal","Isa","Jer","Bar","Lam","EpJer","Ezek","Sus","SusTh","Dan","DanTh","Bel","BelTh"],t.w)
-B.lU={supplied:0}
-B.iP=new A.T(B.lU,["yes"],t.w)
-B.kj={"N 1 1":0,"N 1 6":1,"N 1 7":2,"N 1 8":3,"N 2 1":4,"N 2 2":5,"N 2 4":6,"N 2 5":7,"N 2 6":8,"N 2 7":9,"N 2 8":10,"N 2 9":11,"N 4 1":12,"N 4 2":13,"N 4 3":14,"N 5 1":15,"ADJ 1 1":16,"ADJ 1 3":17,"ADJ 1 5":18,"ADJ 2 6":19,"ADJ 2 7":20,"ADJ 2 8":21,"ADJ 3 2":22,"V 1 1":23,"V 2 1":24,"V 3 1":25,"V 3 2":26,"V 3 3":27,"V 3 4":28,"V 5 1":29,"V 5 2":30,"V 6 1":31,"V 6 2":32,"V 7 1":33,"V 7 3":34,"V 8 1":35,"V 8 2":36,"V 8 3":37,"NUM 1 1":38,"NUM 1 2":39,"NUM 1 3":40,"NUM 1 4":41,"PRON 3 1":42,"PRON 4 1":43,"PRON 4 2":44,"PRON 5 3":45,"PRON 6 1":46,"PRON 6 2":47}
-B.bV=new A.T(B.kj,["a","e","es","as","us","um","us","us","os","os","on","us","us","u","us","es","us","us","us","os","os","os","is","o","eo","o","o","o","o","um","um","o","o","o","o","o","eo","o","us","o","es","i","ic","s","dem","os","e","e"],t.w)
-B.kN={"attention.self.query":0,"attention.self.key":1,"attention.self.value":2,"attention.output.dense":3,"attention.output.LayerNorm":4,"intermediate.dense":5,"output.dense":6,"output.LayerNorm":7}
-B.iQ=new A.T(B.kN,["attn_q","attn_k","attn_v","attn_output","attn_output_norm","ffn_up","ffn_down","layer_output_norm"],t.w)
-B.kB={"\u0646\u0628\u0648\u0629":0,"\u0646\u0628\u0648\u0621\u0629":1,"\u0646\u0628\u064a":2,"\u0646\u0628\u064a\u0621":3,"\u0627\u0646\u0628\u064a\u0627\u0621":4,"\u0646\u0628\u064a\u0648\u0646":5,"\u0646\u0628\u064a\u064a\u0646":6}
+B.lP={reason:0}
+B.iM=new A.T(B.lP,["abbreviation"],t.w)
+B.lc={"embeddings.word_embeddings.weight":0,"embeddings.position_embeddings.weight":1,"embeddings.token_type_embeddings.weight":2,"embeddings.LayerNorm.weight":3,"embeddings.LayerNorm.bias":4}
+B.iN=new A.T(B.lc,["token_embd.weight","position_embd.weight","token_types.weight","token_embd_norm.weight","token_embd_norm.bias"],t.w)
+B.kQ={"01.Genesis":0,"02.Exodus":1,"03.Leviticus":2,"04.Numeri":3,"05.Deuteronomium":4,"06.Josue":5,"08.Judices":6,"10.Ruth":7,"11.Regnorum_I":8,"12.Regnorum_II":9,"13.Regnorum_III":10,"14.Regnorum_IV":11,"15.Paralipomenon_I":12,"16.Paralipomenon_II":13,"17.Esdras_A":14,"18.Esdras_B":15,"19.Esther":16,"20.Judith":17,"21.Tobias":18,"23.Machabaeorum_i":19,"24.Machabaeorum_ii":20,"25.Machabaeorum_iii":21,"26.Machabaeorum_iv":22,"27.Psalmi":23,"28.Odae":24,"29.Proverbia":25,"31.Canticum":26,"32.Job":27,"33.Sapientia_Salomonis":28,"34.Ecclesiasticus":29,"35.Psalmi_Salomonis":30,"36.Osee":31,"37.Amos":32,"38.Michaeas":33,"39.Joel":34,"40.Abdias":35,"41.Jonas":36,"42.Nahum":37,"43.Habacuc":38,"44.Sophonias":39,"45.Aggaeus":40,"46.Zacharias":41,"47.Malachias":42,"48.Isaias":43,"49.Jeremias":44,"50.Baruch":45,"51.Threni_seu_Lamentationes":46,"52.Epistula_Jeremiae":47,"53.Ezechiel":48,"54.Susanna_translatio_Graeca":49,"55.Susanna_Theodotionis_versio":50,"56.Daniel_translatio_Graeca":51,"57.Daniel_Theodotionis_versio":52,"58.Bel_et_Draco_translatio_Graeca":53,"59.Bel_et_Draco_Theodotionis_versio":54}
+B.aW=new A.T(B.kQ,["Gen","Exod","Lev","Num","Deut","Josh","Judg","Ruth","1Kgdms","2Kgdms","3Kgdms","4Kgdms","1Chr","2Chr","1Esd","2Esd","Esth","Jdt","Tob","1Macc","2Macc","3Macc","4Macc","Ps","Odes","Prov","Song","Job","Wis","Sir","PssSol","Hos","Amos","Mic","Joel","Obad","Jonah","Nah","Hab","Zeph","Hag","Zech","Mal","Isa","Jer","Bar","Lam","EpJer","Ezek","Sus","SusTh","Dan","DanTh","Bel","BelTh"],t.w)
+B.lV={supplied:0}
+B.iQ=new A.T(B.lV,["yes"],t.w)
+B.kk={"N 1 1":0,"N 1 6":1,"N 1 7":2,"N 1 8":3,"N 2 1":4,"N 2 2":5,"N 2 4":6,"N 2 5":7,"N 2 6":8,"N 2 7":9,"N 2 8":10,"N 2 9":11,"N 4 1":12,"N 4 2":13,"N 4 3":14,"N 5 1":15,"ADJ 1 1":16,"ADJ 1 3":17,"ADJ 1 5":18,"ADJ 2 6":19,"ADJ 2 7":20,"ADJ 2 8":21,"ADJ 3 2":22,"V 1 1":23,"V 2 1":24,"V 3 1":25,"V 3 2":26,"V 3 3":27,"V 3 4":28,"V 5 1":29,"V 5 2":30,"V 6 1":31,"V 6 2":32,"V 7 1":33,"V 7 3":34,"V 8 1":35,"V 8 2":36,"V 8 3":37,"NUM 1 1":38,"NUM 1 2":39,"NUM 1 3":40,"NUM 1 4":41,"PRON 3 1":42,"PRON 4 1":43,"PRON 4 2":44,"PRON 5 3":45,"PRON 6 1":46,"PRON 6 2":47}
+B.bV=new A.T(B.kk,["a","e","es","as","us","um","us","us","os","os","on","us","us","u","us","es","us","us","us","os","os","os","is","o","eo","o","o","o","o","um","um","o","o","o","o","o","eo","o","us","o","es","i","ic","s","dem","os","e","e"],t.w)
+B.kO={"attention.self.query":0,"attention.self.key":1,"attention.self.value":2,"attention.output.dense":3,"attention.output.LayerNorm":4,"intermediate.dense":5,"output.dense":6,"output.LayerNorm":7}
+B.iR=new A.T(B.kO,["attn_q","attn_k","attn_v","attn_output","attn_output_norm","ffn_up","ffn_down","layer_output_norm"],t.w)
+B.kC={"\u0646\u0628\u0648\u0629":0,"\u0646\u0628\u0648\u0621\u0629":1,"\u0646\u0628\u064a":2,"\u0646\u0628\u064a\u0621":3,"\u0627\u0646\u0628\u064a\u0627\u0621":4,"\u0646\u0628\u064a\u0648\u0646":5,"\u0646\u0628\u064a\u064a\u0646":6}
 B.cz=new A.iy(["Prophecy or prophethood, the office or gift of a prophet.","\u0646\u064f\u0628\u064f\u0648\u064e\u0651\u0629","\u0646\u0628\u0648\u0621\u0629","NOUN","\u0646\u0628\u0623",u.O,"\u0646\u064e\u0628\u064e\u0623"])
 B.a8=new A.iy(["A prophet.","\u0646\u064e\u0628\u0650\u064a\u0651","\u0646\u0628\u064a","NOUN","\u0646\u0628\u0623",u.O,"\u0646\u064e\u0628\u064e\u0623"])
-B.iR=new A.T(B.kB,[B.cz,B.cz,B.a8,B.a8,B.a8,B.a8,B.a8],A.ax("T<c,+gloss,headword,laneHeadword,pos,root,rootGloss,rootWord(c,c,c,c,c,c,c)>"))
-B.nW=new A.i("VE CAELESTI HIERARCHIA.","DE C\xc6LESTI HIERARCHIA.")
-B.n6=new A.i("FRQLOGVS.","PROLOGVS.")
-B.mh=new A.i("COMME N T A R I I","COMMENTARII")
-B.ng=new A.i("DE MTSTl C A THEOLOGIA.","DE MYSTICA THEOLOGIA.")
-B.nB=new A.i("C A 1 0 JH 0 N A C H 0.","CAIO MONACHO.")
-B.o3=new A.i(". D.ALBERTI MAGNE","D. ALBERTI MAGNI,")
-B.np=new A.i("prologfs.","PROLOGVS.")
-B.iS=new A.bd([14,B.nW,15,B.n6,3789,B.mh,5729,B.ng,6096,B.nB,8278,B.o3,8284,B.np],t.uh)
-B.kA={adjective:0,adverb:1,article:2,conjunction:3,interjection:4,numeral:5,particle:6,preposition:7,pronoun:8,proper:9,irregular:10,exclam:11}
-B.iU=new A.T(B.kA,["adj","adv","det","conj","intj","num","ptcl","prep","pron","name","","intj"],t.w)
-B.oG=new A.K("Titulus",4,"BEATI")
-B.oY=new A.K("Index distinctionum",6,"INDE")
-B.ov=new A.K("Prologus",20,"D. ALBERTI MAGNI,")
-B.ow=new A.K("Prologus Magistri",22,"PROLOGVS MAGISTRI.")
-B.os=new A.K("Distinctio I",26,"DISTINCTIO PRIMJ.")
-B.p9=new A.K("Distinctio II",50,"Distinctio secvnd")
-B.oP=new A.K("Distinctio III",73,"DISTINCTIO III.")
-B.ph=new A.K("Distinctio IV",112,"DISTINCTIO IV.")
-B.p4=new A.K("Distinctio V",124,"DISTINCTIO V.")
-B.oC=new A.K("Distinctio VI",138,"DISTINCTIO VI.")
-B.oj=new A.K("Distinctio VII",143,"DISTINCTIO VII.")
-B.pf=new A.K("Distinctio VIII",154,"DISTINCTIO VIII.")
-B.p5=new A.K("Distinctio IX",185,"DISTINCTIO IX.")
-B.oI=new A.K("Distinctio X",207,"DISTINCTIO X.")
-B.oo=new A.K("Distinctio XI",223,"DISTINCTIO XI.")
-B.p_=new A.K("Distinctio XII",234,"DISTINCTIO XII.")
-B.pa=new A.K("Distinctio XIII",240,"DISTINCTIO XIIL")
-B.oV=new A.K("Distinctio XIV",257,"DISTINCTIO XIV.")
-B.pg=new A.K("Distinctio XV",269,"DISTINCTIO XV.")
-B.or=new A.K("Distinctio XVI",288,"distinctio XVI.")
-B.oQ=new A.K("Distinctio XVII",300,"DISTINCTIO XVII.")
-B.p2=new A.K("Distinctio XVIII",317,"DISTINCTIO XVIII")
-B.pc=new A.K("Distinctio XIX",329,"DISTINCTIO XIX")
-B.of=new A.K("Distinctio XX (fragmentum)",351,"In Lib.I Sent. Diftin6t.X IX. 536")
-B.pd=new A.K("Distinctio XXI",356,"DISTINCTIO XXL")
-B.o8=new A.K("Distinctio XXII",361,"DISTINCTIO XXII")
-B.oM=new A.K("Distinctio XXIII",369,"DISTINCTIO XXIIL")
-B.oS=new A.K("Distinctio XXIV",385,"distinctio XXIV-")
-B.oy=new A.K("Distinctio XXV",396,"DISTINCTIO XXV")
-B.oR=new A.K("Distinctio XXVI",407,"DISTINCTIO XXVI-")
-B.oq=new A.K("Distinctio XXVII",426,"DISTINCTIO XXVII")
-B.og=new A.K("Distinctio XXVIII",437,"DISTINCTIO XXVIII")
-B.oH=new A.K("Distinctio XXIX",451,"DISTINCTIO XXIX")
-B.oL=new A.K("Distinctio XXX",460,"DISTINCTIO XXX-")
-B.oJ=new A.K("Distinctio XXXI",468,"DISTINCTIO XXXI")
-B.ot=new A.K("Distinctio XXXII",482,"DISTINCTIO XXXII")
-B.p1=new A.K("Distinctio XXXIII",494,"DISTINCTIO XXXIIL")
-B.pe=new A.K("Distinctio XXXIV",507,"DISTINCTIO XXXIV-")
-B.oK=new A.K("Distinctio XXXV",516,"DISTINCTIO XXXV.")
-B.oA=new A.K("Distinctio XXXVI",535,"DISTINCTIO XXXVL")
-B.p3=new A.K("Distinctio XXXVII",548,"DISTINCTIO XXXVIL")
-B.pi=new A.K("Distinctio XXXVIII",579,"DISTINCTIO XXXVIIL")
-B.p7=new A.K("Distinctio XXXIX",588,"DISTINCTIO XXXIX-")
-B.oX=new A.K("Distinctio XL (fragmentum)",595,"In Libil. Sene. Diftind; X L. ' ' 5 8 1")
-B.p0=new A.K("Distinctio XLI",615,"DISTINCTIO XLI")
-B.o7=new A.K("Distinctio XLII",625,"DISTINCTIO XLII")
-B.oW=new A.K("Distinctio XLIII",638,"DISTINCTIO XLIII")
-B.oB=new A.K("Distinctio XLIV",645,"DISTINCTIO XLIV-")
-B.ox=new A.K("Distinctio XLV",653,"DISTINCTIO XLV-")
-B.ol=new A.K("Distinctio XLVI",665,"DISTINCTIO XLVI'")
-B.oN=new A.K("Distinctio XLVII",691,"DISTIMCTIO XLVII")
-B.oO=new A.K("Distinctio XLVIII",695,"DISTINCTIO XLVIII")
-B.p6=new A.K("Index rerum",703,"I N D E X")
-B.pj=new A.K("Index locorum Scripturae",730,"INDEX")
-B.iW=new A.bd([0,B.oG,17,B.oY,966,B.ov,994,B.ow,1070,B.os,1602,B.p9,2077,B.oP,2820,B.ph,3034,B.p4,3282,B.oC,3374,B.oj,3582,B.pf,4187,B.p5,4604,B.oI,4884,B.oo,5080,B.p_,5203,B.pa,5454,B.oV,5683,B.pg,6096,B.or,6349,B.oQ,6651,B.p2,6856,B.pc,7284,B.of,7405,B.pd,7492,B.o8,7652,B.oM,7904,B.oS,8122,B.oy,8302,B.oR,8666,B.oq,8850,B.og,9068,B.oH,9235,B.oL,9377,B.oJ,9632,B.ot,9813,B.p1,10022,B.pe,10169,B.oK,10483,B.oA,10717,B.p3,11290,B.pi,11420,B.p7,11558,B.oX,11943,B.p0,12122,B.o7,12369,B.oW,12485,B.oB,12638,B.ox,12899,B.ol,13370,B.oN,13429,B.oO,13585,B.p6,14986,B.pj],t.oY)
-B.kl={"N-":0,NP:1,"V-":2,RA:3,"C-":4,"P-":5,"A-":6,"D-":7,"X-":8,"I-":9,RP:10,RR:11,RD:12,RI:13}
-B.iX=new A.T(B.kl,["noun","noun","verb","det","conj","prep","adj","adv","ptcl","intj","pron","pron","pron","pron"],t.w)
-B.lR={greek:0,hebrew:1,arabic:2,latin:3,german:4,other:5}
-B.fD=s([963],t.t)
-B.jM=new A.bd([962,B.fD],t.ae)
+B.iS=new A.T(B.kC,[B.cz,B.cz,B.a8,B.a8,B.a8,B.a8,B.a8],A.ax("T<c,+gloss,headword,laneHeadword,pos,root,rootGloss,rootWord(c,c,c,c,c,c,c)>"))
+B.nY=new A.i("VE CAELESTI HIERARCHIA.","DE C\xc6LESTI HIERARCHIA.")
+B.n8=new A.i("FRQLOGVS.","PROLOGVS.")
+B.mj=new A.i("COMME N T A R I I","COMMENTARII")
+B.ni=new A.i("DE MTSTl C A THEOLOGIA.","DE MYSTICA THEOLOGIA.")
+B.nD=new A.i("C A 1 0 JH 0 N A C H 0.","CAIO MONACHO.")
+B.o5=new A.i(". D.ALBERTI MAGNE","D. ALBERTI MAGNI,")
+B.nr=new A.i("prologfs.","PROLOGVS.")
+B.iT=new A.bd([14,B.nY,15,B.n8,3789,B.mj,5729,B.ni,6096,B.nD,8278,B.o5,8284,B.nr],t.uh)
+B.kB={adjective:0,adverb:1,article:2,conjunction:3,interjection:4,numeral:5,particle:6,preposition:7,pronoun:8,proper:9,irregular:10,exclam:11}
+B.iV=new A.T(B.kB,["adj","adv","det","conj","intj","num","ptcl","prep","pron","name","","intj"],t.w)
+B.oI=new A.K("Titulus",4,"BEATI")
+B.p_=new A.K("Index distinctionum",6,"INDE")
+B.ox=new A.K("Prologus",20,"D. ALBERTI MAGNI,")
+B.oy=new A.K("Prologus Magistri",22,"PROLOGVS MAGISTRI.")
+B.ou=new A.K("Distinctio I",26,"DISTINCTIO PRIMJ.")
+B.pb=new A.K("Distinctio II",50,"Distinctio secvnd")
+B.oR=new A.K("Distinctio III",73,"DISTINCTIO III.")
+B.pj=new A.K("Distinctio IV",112,"DISTINCTIO IV.")
+B.p6=new A.K("Distinctio V",124,"DISTINCTIO V.")
+B.oE=new A.K("Distinctio VI",138,"DISTINCTIO VI.")
+B.ol=new A.K("Distinctio VII",143,"DISTINCTIO VII.")
+B.ph=new A.K("Distinctio VIII",154,"DISTINCTIO VIII.")
+B.p7=new A.K("Distinctio IX",185,"DISTINCTIO IX.")
+B.oK=new A.K("Distinctio X",207,"DISTINCTIO X.")
+B.oq=new A.K("Distinctio XI",223,"DISTINCTIO XI.")
+B.p1=new A.K("Distinctio XII",234,"DISTINCTIO XII.")
+B.pc=new A.K("Distinctio XIII",240,"DISTINCTIO XIIL")
+B.oX=new A.K("Distinctio XIV",257,"DISTINCTIO XIV.")
+B.pi=new A.K("Distinctio XV",269,"DISTINCTIO XV.")
+B.ot=new A.K("Distinctio XVI",288,"distinctio XVI.")
+B.oS=new A.K("Distinctio XVII",300,"DISTINCTIO XVII.")
+B.p4=new A.K("Distinctio XVIII",317,"DISTINCTIO XVIII")
+B.pe=new A.K("Distinctio XIX",329,"DISTINCTIO XIX")
+B.oh=new A.K("Distinctio XX (fragmentum)",351,"In Lib.I Sent. Diftin6t.X IX. 536")
+B.pf=new A.K("Distinctio XXI",356,"DISTINCTIO XXL")
+B.oa=new A.K("Distinctio XXII",361,"DISTINCTIO XXII")
+B.oO=new A.K("Distinctio XXIII",369,"DISTINCTIO XXIIL")
+B.oU=new A.K("Distinctio XXIV",385,"distinctio XXIV-")
+B.oA=new A.K("Distinctio XXV",396,"DISTINCTIO XXV")
+B.oT=new A.K("Distinctio XXVI",407,"DISTINCTIO XXVI-")
+B.os=new A.K("Distinctio XXVII",426,"DISTINCTIO XXVII")
+B.oi=new A.K("Distinctio XXVIII",437,"DISTINCTIO XXVIII")
+B.oJ=new A.K("Distinctio XXIX",451,"DISTINCTIO XXIX")
+B.oN=new A.K("Distinctio XXX",460,"DISTINCTIO XXX-")
+B.oL=new A.K("Distinctio XXXI",468,"DISTINCTIO XXXI")
+B.ov=new A.K("Distinctio XXXII",482,"DISTINCTIO XXXII")
+B.p3=new A.K("Distinctio XXXIII",494,"DISTINCTIO XXXIIL")
+B.pg=new A.K("Distinctio XXXIV",507,"DISTINCTIO XXXIV-")
+B.oM=new A.K("Distinctio XXXV",516,"DISTINCTIO XXXV.")
+B.oC=new A.K("Distinctio XXXVI",535,"DISTINCTIO XXXVL")
+B.p5=new A.K("Distinctio XXXVII",548,"DISTINCTIO XXXVIL")
+B.pk=new A.K("Distinctio XXXVIII",579,"DISTINCTIO XXXVIIL")
+B.p9=new A.K("Distinctio XXXIX",588,"DISTINCTIO XXXIX-")
+B.oZ=new A.K("Distinctio XL (fragmentum)",595,"In Libil. Sene. Diftind; X L. ' ' 5 8 1")
+B.p2=new A.K("Distinctio XLI",615,"DISTINCTIO XLI")
+B.o9=new A.K("Distinctio XLII",625,"DISTINCTIO XLII")
+B.oY=new A.K("Distinctio XLIII",638,"DISTINCTIO XLIII")
+B.oD=new A.K("Distinctio XLIV",645,"DISTINCTIO XLIV-")
+B.oz=new A.K("Distinctio XLV",653,"DISTINCTIO XLV-")
+B.on=new A.K("Distinctio XLVI",665,"DISTINCTIO XLVI'")
+B.oP=new A.K("Distinctio XLVII",691,"DISTIMCTIO XLVII")
+B.oQ=new A.K("Distinctio XLVIII",695,"DISTINCTIO XLVIII")
+B.p8=new A.K("Index rerum",703,"I N D E X")
+B.pl=new A.K("Index locorum Scripturae",730,"INDEX")
+B.iX=new A.bd([0,B.oI,17,B.p_,966,B.ox,994,B.oy,1070,B.ou,1602,B.pb,2077,B.oR,2820,B.pj,3034,B.p6,3282,B.oE,3374,B.ol,3582,B.ph,4187,B.p7,4604,B.oK,4884,B.oq,5080,B.p1,5203,B.pc,5454,B.oX,5683,B.pi,6096,B.ot,6349,B.oS,6651,B.p4,6856,B.pe,7284,B.oh,7405,B.pf,7492,B.oa,7652,B.oO,7904,B.oU,8122,B.oA,8302,B.oT,8666,B.os,8850,B.oi,9068,B.oJ,9235,B.oN,9377,B.oL,9632,B.ov,9813,B.p3,10022,B.pg,10169,B.oM,10483,B.oC,10717,B.p5,11290,B.pk,11420,B.p9,11558,B.oZ,11943,B.p2,12122,B.o9,12369,B.oY,12485,B.oD,12638,B.oz,12899,B.on,13370,B.oP,13429,B.oQ,13585,B.p8,14986,B.pl],t.oY)
+B.km={"N-":0,NP:1,"V-":2,RA:3,"C-":4,"P-":5,"A-":6,"D-":7,"X-":8,"I-":9,RP:10,RR:11,RD:12,RI:13}
+B.iY=new A.T(B.km,["noun","noun","verb","det","conj","prep","adj","adv","ptcl","intj","pron","pron","pron","pron"],t.w)
+B.lS={greek:0,hebrew:1,arabic:2,latin:3,german:4,other:5}
+B.fF=s([963],t.t)
+B.jN=new A.bd([962,B.fF],t.ae)
 B.fe=s([1499],t.t)
 B.ff=s([1502],t.t)
 B.fg=s([1504],t.t)
 B.fh=s([1508],t.t)
 B.fi=s([1510],t.t)
-B.ja=new A.bd([1498,B.fe,1501,B.ff,1503,B.fg,1507,B.fh,1509,B.fi],t.ae)
+B.jb=new A.bd([1498,B.fe,1501,B.ff,1503,B.fg,1507,B.fh,1509,B.fi],t.ae)
 B.fj=s([1575],t.t)
 B.bq=s([1610],t.t)
 B.fk=s([1603],t.t)
@@ -47236,168 +47236,168 @@ B.bz=s([54],t.t)
 B.bA=s([55],t.t)
 B.bB=s([56],t.t)
 B.bC=s([57],t.t)
-B.jv=new A.bd([1649,B.fj,1609,B.bq,1740,B.bq,1705,B.fk,1577,B.ak,1749,B.ak,1729,B.ak,1726,B.ak,1776,B.bt,1777,B.bu,1778,B.bv,1779,B.bw,1780,B.bx,1781,B.by,1782,B.bz,1783,B.bA,1784,B.bB,1785,B.bC,1632,B.bt,1633,B.bu,1634,B.bv,1635,B.bw,1636,B.bx,1637,B.by,1638,B.bz,1639,B.bA,1640,B.bB,1641,B.bC],t.ae)
+B.jw=new A.bd([1649,B.fj,1609,B.bq,1740,B.bq,1705,B.fk,1577,B.ak,1749,B.ak,1729,B.ak,1726,B.ak,1776,B.bt,1777,B.bu,1778,B.bv,1779,B.bw,1780,B.bx,1781,B.by,1782,B.bz,1783,B.bA,1784,B.bB,1785,B.bC,1632,B.bt,1633,B.bu,1634,B.bv,1635,B.bw,1636,B.bx,1637,B.by,1638,B.bz,1639,B.bA,1640,B.bB,1641,B.bC],t.ae)
 B.f8=s([105],t.t)
 B.fc=s([117],t.t)
-B.fE=s([97,101],t.t)
+B.fG=s([97,101],t.t)
 B.fa=s([111,101],t.t)
 B.aN=s([115],t.t)
-B.jb=new A.bd([106,B.f8,118,B.fc,230,B.fE,339,B.fa,383,B.aN],t.ae)
+B.jc=new A.bd([106,B.f8,118,B.fc,230,B.fG,339,B.fa,383,B.aN],t.ae)
 B.fb=s([115,115],t.t)
-B.jc=new A.bd([383,B.aN,223,B.fb],t.ae)
-B.j7=new A.bd([383,B.aN],t.ae)
-B.iY=new A.T(B.lR,[B.jM,B.ja,B.jv,B.jb,B.jc,B.j7],A.ax("T<c,H<b,f<b>>>"))
-B.lC={I:0,V:1,X:2,L:3,C:4}
-B.bW=new A.T(B.lC,[1,5,10,50,100],t.hq)
-B.lZ={a:0,b:1,g:2,d:3,e:4,z:5,h:6,q:7,i:8,k:9,l:10,m:11,n:12,c:13,o:14,p:15,r:16,s:17,j:18,t:19,u:20,f:21,x:22,y:23,w:24,v:25}
-B.iZ=new A.T(B.lZ,["\u03b1","\u03b2","\u03b3","\u03b4","\u03b5","\u03b6","\u03b7","\u03b8","\u03b9","\u03ba","\u03bb","\u03bc","\u03bd","\u03be","\u03bf","\u03c0","\u03c1","\u03c3","\u03c2","\u03c4","\u03c5","\u03c6","\u03c7","\u03c8","\u03c9","\u03dd"],t.w)
-B.kb={bos:0,eos:1,unknown:2,padding:3}
-B.j_=new A.T(B.kb,["<s>","</s>","<unk>","<pad>"],t.w)
-B.j0=new A.bd([8,"\\b",9,"\\t",10,"\\n",11,"\\v",12,"\\f",13,"\\r",34,'\\"',39,"\\'",92,"\\\\"],t.sr)
+B.jd=new A.bd([383,B.aN,223,B.fb],t.ae)
+B.j8=new A.bd([383,B.aN],t.ae)
+B.iZ=new A.T(B.lS,[B.jN,B.jb,B.jw,B.jc,B.jd,B.j8],A.ax("T<c,H<b,f<b>>>"))
+B.lD={I:0,V:1,X:2,L:3,C:4}
+B.bW=new A.T(B.lD,[1,5,10,50,100],t.hq)
+B.m_={a:0,b:1,g:2,d:3,e:4,z:5,h:6,q:7,i:8,k:9,l:10,m:11,n:12,c:13,o:14,p:15,r:16,s:17,j:18,t:19,u:20,f:21,x:22,y:23,w:24,v:25}
+B.j_=new A.T(B.m_,["\u03b1","\u03b2","\u03b3","\u03b4","\u03b5","\u03b6","\u03b7","\u03b8","\u03b9","\u03ba","\u03bb","\u03bc","\u03bd","\u03be","\u03bf","\u03c0","\u03c1","\u03c3","\u03c2","\u03c4","\u03c5","\u03c6","\u03c7","\u03c8","\u03c9","\u03dd"],t.w)
+B.kc={bos:0,eos:1,unknown:2,padding:3}
+B.j0=new A.T(B.kc,["<s>","</s>","<unk>","<pad>"],t.w)
+B.j1=new A.bd([8,"\\b",9,"\\t",10,"\\n",11,"\\v",12,"\\f",13,"\\r",34,'\\"',39,"\\'",92,"\\\\"],t.sr)
 B.cj={en:0,fr:1,es:2,pt:3}
 B.an=new A.T(B.cj,["English","French","Spanish","Portuguese"],t.w)
-B.j2=new A.T(B.cj,["eng","fra","spa","por"],t.w)
-B.kc={cls:0,separator:1,sep:2,unknown:3,padding:4}
-B.j3=new A.T(B.kc,["[CLS]","[SEP]","[SEP]","[UNK]","[PAD]"],t.w)
-B.kL={amp:0,lt:1,gt:2,quot:3,apos:4,"#39":5,nbsp:6,shy:7}
-B.j4=new A.T(B.kL,["&","<",">",'"',"'","'","\xa0",""],t.w)
-B.lz={Zeraim:0,Moed:1,Nashim:2,Nezikin:3,Kodashim:4,Tahorot:5}
-B.j5=new A.T(B.lz,["Berakhot,Peah,Demai,Kilayim,Sheviit,Terumot,Maasrot,Maaser Sheni,Challah,Orlah,Bikkurim","Shabbat,Eruvin,Pesachim,Shekalim,Yoma,Sukkah,Beitzah,Rosh Hashanah,Taanit,Megillah,Moed Katan,Chagigah","Yevamot,Ketubot,Nedarim,Nazir,Sotah,Gittin,Kiddushin","Bava Kamma,Bava Metzia,Bava Batra,Sanhedrin,Makkot,Shevuot,Eduyot,Avodah Zarah,Avot,Horayot","Zevachim,Menachot,Chullin,Bekhorot,Arakhin,Temurah,Keritot,Meilah,Tamid,Middot,Kinnim","Kelim,Oholot,Negaim,Parah,Tahorot,Mikvaot,Niddah,Makhshirin,Zavim,Tevul Yom,Yadayim,Oktzin"],t.w)
-B.kG={N:0,A:1,T:2,V:3,ADV:4,PREP:5,CONJ:6,COND:7,PRT:8,INJ:9,P:10,R:11,C:12,D:13,K:14,I:15,X:16,Q:17,F:18,S:19}
-B.j6=new A.T(B.kG,["noun","adj","det","verb","adv","prep","conj","conj","ptcl","intj","pron","pron","pron","pron","pron","pron","pron","pron","pron","pron"],t.w)
-B.p8=new A.K("Praelimina",0,"1")
-B.oz=new A.K("De caelesti hierarchia",6,"D ALBERTI MAGNI")
-B.pk=new A.K("De ecclesiastica hierarchia",206,"D.ALBERTI MAGNI;")
-B.on=new A.K("De mystica theologia (117)",322,"HBRVM 'B. D10NTSU")
-B.ou=new A.K("De ecclesiastica hierarchia (108\u2013116 bis)",323,"io8 D.Alb.Mag.OrdPrjed.")
-B.op=new A.K("De mystica theologia (117 bis)",332,"D. ALBERTI MAGNI")
-B.oF=new A.K("In epistolas",352,"D. ALBERTI MAGNI,")
-B.oE=new A.K("Indices",412,"INDEX CAPITVM")
-B.oD=new A.K("Compendium theologiae veritatis",436,". D.ALBERTI MAGNE")
-B.j9=new A.bd([0,B.p8,11,B.oz,3785,B.pk,5593,B.on,5604,B.ou,5725,B.op,6088,B.oF,7033,B.oE,8278,B.oD],t.oY)
-B.lI={eng:0,lxx:1,vul:2}
-B.jd=new A.T(B.lI,["GEN 31 55 1 GEN 32 1;GEN 32 1 32 GEN 32 2;EXO 8 1 4 EXO 7 26;EXO 8 5 28 EXO 8 1;EXO 22 1 1 EXO 21 37;EXO 22 2 30 EXO 22 1;LEV 6 1 7 LEV 5 20;LEV 6 8 23 LEV 6 1;NUM 16 36 15 NUM 17 1;NUM 17 1 13 NUM 17 16;NUM 29 40 1 NUM 30 1;NUM 30 1 16 NUM 30 2;DEU 12 32 1 DEU 13 1;DEU 13 1 18 DEU 13 2;DEU 22 30 1 DEU 23 1;DEU 23 1 25 DEU 23 2;DEU 29 1 1 DEU 28 69;DEU 29 2 28 DEU 29 1;1SA 20 42 1 1SA 21 1;1SA 21 1 15 1SA 21 2;1SA 23 29 1 1SA 24 1;1SA 24 1 22 1SA 24 2;2SA 18 33 1 2SA 19 1;2SA 19 1 43 2SA 19 2;1KI 4 21 14 1KI 5 1;1KI 5 1 18 1KI 5 15;1KI 22 43 11 1KI 22 44;2KI 11 21 1 2KI 12 1;2KI 12 1 21 2KI 12 2;1CH 6 1 15 1CH 5 27;1CH 6 16 66 1CH 6 1;1CH 12 4 37 1CH 12 5;2CH 2 1 1 2CH 1 18;2CH 2 2 17 2CH 2 1;2CH 14 1 1 2CH 13 23;2CH 14 2 14 2CH 14 1;NEH 4 1 6 NEH 3 33;NEH 4 7 17 NEH 4 1;NEH 7 69 5 NEH 7 68;NEH 9 38 1 NEH 10 1;NEH 10 1 39 NEH 10 2;JOB 41 1 8 JOB 40 25;JOB 41 9 26 JOB 41 1;PSA 3 0 9 PSA 3 1;PSA 4 0 9 PSA 4 1;PSA 5 0 13 PSA 5 1;PSA 6 0 11 PSA 6 1;PSA 7 0 18 PSA 7 1;PSA 8 0 10 PSA 8 1;PSA 9 0 21 PSA 9 1;PSA 12 0 9 PSA 12 1;PSA 13 0 6 PSA 13 1;PSA 18 0 51 PSA 18 1;PSA 19 0 15 PSA 19 1;PSA 20 0 10 PSA 20 1;PSA 21 0 14 PSA 21 1;PSA 22 0 32 PSA 22 1;PSA 30 0 13 PSA 30 1;PSA 31 0 25 PSA 31 1;PSA 34 0 23 PSA 34 1;PSA 36 0 13 PSA 36 1;PSA 38 0 23 PSA 38 1;PSA 39 0 14 PSA 39 1;PSA 40 0 18 PSA 40 1;PSA 41 0 14 PSA 41 1;PSA 42 0 12 PSA 42 1;PSA 44 0 27 PSA 44 1;PSA 45 0 18 PSA 45 1;PSA 46 0 12 PSA 46 1;PSA 47 0 10 PSA 47 1;PSA 48 0 15 PSA 48 1;PSA 49 0 21 PSA 49 1;PSA 51 0 1 PSA 51 1;PSA 51 0 1 PSA 51 2;PSA 51 1 19 PSA 51 3;PSA 52 0 1 PSA 52 1;PSA 52 0 1 PSA 52 2;PSA 52 1 9 PSA 52 3;PSA 53 0 7 PSA 53 1;PSA 54 0 1 PSA 54 1;PSA 54 0 1 PSA 54 2;PSA 54 1 7 PSA 54 3;PSA 55 0 24 PSA 55 1;PSA 56 0 14 PSA 56 1;PSA 57 0 12 PSA 57 1;PSA 58 0 12 PSA 58 1;PSA 59 0 18 PSA 59 1;PSA 60 0 1 PSA 60 1;PSA 60 0 1 PSA 60 2;PSA 60 1 12 PSA 60 3;PSA 61 0 9 PSA 61 1;PSA 62 0 13 PSA 62 1;PSA 63 0 12 PSA 63 1;PSA 64 0 11 PSA 64 1;PSA 65 0 14 PSA 65 1;PSA 67 0 8 PSA 67 1;PSA 68 0 36 PSA 68 1;PSA 69 0 37 PSA 69 1;PSA 70 0 6 PSA 70 1;PSA 75 0 11 PSA 75 1;PSA 76 0 13 PSA 76 1;PSA 77 0 21 PSA 77 1;PSA 80 0 20 PSA 80 1;PSA 81 0 17 PSA 81 1;PSA 83 0 19 PSA 83 1;PSA 84 0 13 PSA 84 1;PSA 85 0 14 PSA 85 1;PSA 88 0 19 PSA 88 1;PSA 89 0 53 PSA 89 1;PSA 92 0 16 PSA 92 1;PSA 102 0 29 PSA 102 1;PSA 108 0 14 PSA 108 1;PSA 140 0 14 PSA 140 1;PSA 142 0 8 PSA 142 1;ECC 5 1 1 ECC 4 17;ECC 5 2 19 ECC 5 1;SNG 6 13 1 SNG 7 1;SNG 7 1 13 SNG 7 2;ISA 9 1 1 ISA 8 23;ISA 9 2 20 ISA 9 1;ISA 64 2 11 ISA 64 1;JER 9 1 1 JER 8 23;JER 9 2 25 JER 9 1;EZK 20 45 2 EZK 21 1;EZK 20 47 1 EZK 21 3;EZK 20 48 2 EZK 21 4;EZK 21 1 32 EZK 21 6;DAN 4 1 3 DAN 3 31;DAN 4 4 34 DAN 4 1;DAN 5 31 1 DAN 6 1;DAN 6 1 28 DAN 6 2;HOS 1 10 2 HOS 2 1;HOS 2 1 23 HOS 2 3;HOS 11 12 1 HOS 12 1;HOS 12 1 14 HOS 12 2;HOS 13 16 1 HOS 14 1;HOS 14 1 9 HOS 14 2;JOL 2 28 5 JOL 3 1;JOL 3 1 21 JOL 4 1;JON 1 17 1 JON 2 1;JON 2 1 10 JON 2 2;MIC 5 1 1 MIC 4 14;MIC 5 2 14 MIC 5 1;NAM 1 15 1 NAM 2 1;NAM 2 1 13 NAM 2 2;ZEC 1 18 4 ZEC 2 1;ZEC 2 1 13 ZEC 2 5;MAL 4 1 6 MAL 3 19;BAR 6 1 73 LJE 1 1;DAG 13 1 63 SUS 1 1;DAG 14 1 42 BEL 1 1;ESG 1 19 21 ESG 1 2;ESG 3 21 1 ESG 3 14;ESG 3 22 1 ESG 3 15;ESG 5 11 1 ESG 5 2;ESG 5 12 1 ESG 5 2;ESG 5 17 12 ESG 5 3;ESG 8 37 5 ESG 8 13;S3Y 1 1 29 DAG 3 24;S3Y 1 30 2 DAG 3 52;S3Y 1 33 1 DAG 3 54;S3Y 1 32 1 DAG 3 55;S3Y 1 34 2 DAG 3 56;S3Y 1 37 1 DAG 3 58;S3Y 1 36 1 DAG 3 59;S3Y 1 38 31 DAG 3 60","DAG 1 1 21 DAN 1 1;DAG 2 1 49 DAN 2 1;DAG 3 1 23 DAN 3 1;DAG 3 91 7 DAN 3 24;DAG 4 1 3 DAN 3 31;DAG 4 4 34 DAN 4 1;DAG 4 1 2 DAN 4 4;DAG 5 1 30 DAN 5 1;DAG 6 1 29 DAN 6 1;DAG 7 1 28 DAN 7 1;DAG 8 1 27 DAN 8 1;DAG 9 1 27 DAN 9 1;DAG 10 1 21 DAN 10 1;DAG 11 1 45 DAN 11 1;DAG 12 1 13 DAN 12 1;EXO 20 13 1 EXO 20 14;EXO 20 14 1 EXO 20 15;EXO 20 15 1 EXO 20 13;EXO 21 16 1 EXO 21 17;EXO 21 17 1 EXO 21 16;EXO 36 9 1 EXO 39 2;EXO 36 10 1 EXO 39 3;EXO 36 11 1 EXO 39 4;EXO 36 12 1 EXO 39 5;EXO 36 13 1 EXO 39 6;EXO 36 14 1 EXO 39 7;EXO 36 15 1 EXO 39 8;EXO 36 16 1 EXO 39 9;EXO 36 17 1 EXO 39 10;EXO 36 20 1 EXO 39 13;EXO 36 21 1 EXO 39 14;EXO 36 22 1 EXO 39 15;EXO 36 23 1 EXO 39 16;EXO 36 25 1 EXO 39 17;EXO 36 26 1 EXO 39 18;EXO 36 27 1 EXO 39 19;EXO 36 28 1 EXO 39 20;EXO 36 29 1 EXO 39 21;EXO 36 30 1 EXO 39 22;EXO 36 31 1 EXO 39 23;EXO 36 32 1 EXO 39 24;EXO 36 33 1 EXO 39 25;EXO 36 34 1 EXO 39 26;EXO 36 35 1 EXO 39 27;EXO 36 36 1 EXO 39 28;EXO 36 37 1 EXO 39 29;EXO 36 38 1 EXO 39 30;DEU 5 17 1 DEU 5 18;DEU 5 18 1 DEU 5 17;ESG 1 1 22 EST 1 1;ESG 2 1 23 EST 2 1;ESG 3 1 15 EST 3 1;ESG 4 1 17 EST 4 1;ESG 5 1 14 EST 5 1;ESG 6 1 14 EST 6 1;ESG 7 1 10 EST 7 1;ESG 8 1 17 EST 8 1;ESG 9 1 32 EST 9 1;ESG 10 1 3 EST 10 1;PSA 9 22 1 PSA 10 0;PSA 9 22 18 PSA 10 1;PSA 10 0 8 PSA 11 0;PSA 11 0 10 PSA 12 0;PSA 12 0 7 PSA 13 0;PSA 13 0 8 PSA 14 0;PSA 14 0 6 PSA 15 0;PSA 15 0 12 PSA 16 0;PSA 16 0 16 PSA 17 0;PSA 17 0 52 PSA 18 0;PSA 18 0 16 PSA 19 0;PSA 19 0 11 PSA 20 0;PSA 20 0 15 PSA 21 0;PSA 21 0 33 PSA 22 0;PSA 22 0 7 PSA 23 0;PSA 23 0 11 PSA 24 0;PSA 24 0 23 PSA 25 0;PSA 25 0 13 PSA 26 0;PSA 26 0 15 PSA 27 0;PSA 27 0 10 PSA 28 0;PSA 28 0 12 PSA 29 0;PSA 29 0 14 PSA 30 0;PSA 30 0 26 PSA 31 0;PSA 31 0 12 PSA 32 0;PSA 32 0 23 PSA 33 0;PSA 33 0 24 PSA 34 0;PSA 34 0 29 PSA 35 0;PSA 35 0 14 PSA 36 0;PSA 36 0 41 PSA 37 0;PSA 37 0 24 PSA 38 0;PSA 38 0 15 PSA 39 0;PSA 39 0 19 PSA 40 0;PSA 40 0 15 PSA 41 0;PSA 41 0 13 PSA 42 0;PSA 42 0 6 PSA 43 0;PSA 43 0 28 PSA 44 0;PSA 44 0 19 PSA 45 0;PSA 45 0 13 PSA 46 0;PSA 46 0 11 PSA 47 0;PSA 47 0 16 PSA 48 0;PSA 48 0 22 PSA 49 0;PSA 49 0 24 PSA 50 0;PSA 50 0 22 PSA 51 0;PSA 51 0 12 PSA 52 0;PSA 52 0 8 PSA 53 0;PSA 53 0 10 PSA 54 0;PSA 54 0 25 PSA 55 0;PSA 55 0 15 PSA 56 0;PSA 56 0 13 PSA 57 0;PSA 57 0 13 PSA 58 0;PSA 58 0 19 PSA 59 0;PSA 59 0 15 PSA 60 0;PSA 60 0 10 PSA 61 0;PSA 61 0 14 PSA 62 0;PSA 62 0 13 PSA 63 0;PSA 63 0 12 PSA 64 0;PSA 64 0 15 PSA 65 0;PSA 65 0 21 PSA 66 0;PSA 66 0 9 PSA 67 0;PSA 67 0 37 PSA 68 0;PSA 68 0 38 PSA 69 0;PSA 69 0 7 PSA 70 0;PSA 70 0 25 PSA 71 0;PSA 71 0 21 PSA 72 0;PSA 72 0 29 PSA 73 0;PSA 73 0 24 PSA 74 0;PSA 74 0 12 PSA 75 0;PSA 75 0 14 PSA 76 0;PSA 76 0 22 PSA 77 0;PSA 77 0 73 PSA 78 0;PSA 78 0 14 PSA 79 0;PSA 79 0 21 PSA 80 0;PSA 80 0 18 PSA 81 0;PSA 81 0 9 PSA 82 0;PSA 82 0 20 PSA 83 0;PSA 83 0 14 PSA 84 0;PSA 84 0 15 PSA 85 0;PSA 85 0 18 PSA 86 0;PSA 86 0 8 PSA 87 0;PSA 87 0 20 PSA 88 0;PSA 88 0 54 PSA 89 0;PSA 89 0 18 PSA 90 0;PSA 90 0 17 PSA 91 0;PSA 91 0 17 PSA 92 0;PSA 92 0 6 PSA 93 0;PSA 93 0 24 PSA 94 0;PSA 94 0 12 PSA 95 0;PSA 95 0 14 PSA 96 0;PSA 96 0 13 PSA 97 0;PSA 97 0 10 PSA 98 0;PSA 98 0 10 PSA 99 0;PSA 99 0 6 PSA 100 0;PSA 100 0 9 PSA 101 0;PSA 101 0 30 PSA 102 0;PSA 102 0 23 PSA 103 0;PSA 103 0 36 PSA 104 0;PSA 104 0 46 PSA 105 0;PSA 105 0 49 PSA 106 0;PSA 106 0 44 PSA 107 0;PSA 107 0 15 PSA 108 0;PSA 108 0 32 PSA 109 0;PSA 109 0 8 PSA 110 0;PSA 110 0 11 PSA 111 0;PSA 111 0 11 PSA 112 0;PSA 112 0 10 PSA 113 0;PSA 113 0 9 PSA 114 0;PSA 113 9 1 PSA 115 0;PSA 113 9 18 PSA 115 1;PSA 114 0 10 PSA 116 0;PSA 115 0 1 PSA 116 10;PSA 115 1 10 PSA 116 10;PSA 116 0 3 PSA 117 0;PSA 117 0 30 PSA 118 0;PSA 118 0 177 PSA 119 0;PSA 119 0 8 PSA 120 0;PSA 120 0 9 PSA 121 0;PSA 121 0 10 PSA 122 0;PSA 122 0 5 PSA 123 0;PSA 123 0 9 PSA 124 0;PSA 124 0 6 PSA 125 0;PSA 125 0 7 PSA 126 0;PSA 126 0 6 PSA 127 0;PSA 127 0 7 PSA 128 0;PSA 128 0 9 PSA 129 0;PSA 129 0 9 PSA 130 0;PSA 130 0 4 PSA 131 0;PSA 131 0 19 PSA 132 0;PSA 132 0 4 PSA 133 0;PSA 133 0 4 PSA 134 0;PSA 134 0 22 PSA 135 0;PSA 135 0 27 PSA 136 0;PSA 136 0 10 PSA 137 0;PSA 137 0 9 PSA 138 0;PSA 138 0 25 PSA 139 0;PSA 139 0 15 PSA 140 0;PSA 140 0 11 PSA 141 0;PSA 141 0 9 PSA 142 0;PSA 142 0 13 PSA 143 0;PSA 143 0 16 PSA 144 0;PSA 144 0 22 PSA 145 0;PSA 145 0 11 PSA 146 0;PSA 146 0 12 PSA 147 0;PSA 147 0 1 PSA 147 12;PSA 147 1 9 PSA 147 12;PSA 151 0 8 PS2 1 0;JER 25 14 6 JER 49 34;JER 25 20 1 JER 49 34;JER 26 1 28 JER 46 1;JER 27 1 46 JER 50 1;JER 28 1 64 JER 51 1;JER 29 1 7 JER 47 1;JER 30 1 16 JER 49 7;JER 30 17 6 JER 49 1;JER 30 23 6 JER 49 28;JER 30 29 5 JER 49 23;JER 31 1 44 JER 48 1;JER 32 13 1 JER 25 13;JER 32 15 24 JER 25 15;JER 33 1 24 JER 26 1;JER 34 1 22 JER 27 1;JER 35 1 17 JER 28 1;JER 36 1 32 JER 29 1;JER 37 1 24 JER 30 1;JER 38 1 40 JER 31 1;JER 39 1 44 JER 32 1;JER 40 1 13 JER 33 1;JER 41 1 22 JER 34 1;JER 42 1 19 JER 35 1;JER 43 1 32 JER 36 1;JER 44 1 21 JER 37 1;JER 45 1 28 JER 38 1;JER 46 1 3 JER 39 1;JER 46 14 5 JER 39 14;JER 47 1 16 JER 40 1;JER 48 1 18 JER 41 1;JER 49 1 22 JER 42 1;JER 50 1 13 JER 43 1;JER 51 1 30 JER 44 1;JER 51 31 5 JER 45 1;DAG 1 1 21 DAN 1 1;DAG 2 1 49 DAN 2 1;DAG 3 1 23 DAN 3 1;DAG 3 91 7 DAN 3 24;DAG 4 1 3 DAN 3 31;DAG 4 4 34 DAN 4 1;DAG 5 1 31 DAN 5 1;DAG 6 1 28 DAN 6 1;DAG 7 1 28 DAN 7 1;DAG 8 1 27 DAN 8 1;DAG 9 1 27 DAN 9 1;DAG 10 1 21 DAN 10 1;DAG 11 1 45 DAN 11 1;DAG 12 1 13 DAN 12 1;EZR 11 1 11 NEH 1 1;EZR 12 1 20 NEH 2 1;EZR 13 1 38 NEH 3 1;EZR 14 1 17 NEH 4 1;EZR 15 1 19 NEH 5 1;EZR 16 1 19 NEH 6 1;EZR 17 1 72 NEH 7 1;EZR 18 1 18 NEH 8 1;EZR 19 1 37 NEH 9 1;EZR 20 1 40 NEH 10 1;EZR 21 1 36 NEH 11 1;EZR 22 1 47 NEH 12 1;EZR 23 1 31 NEH 13 1;2ES 3 1 36 EZA 1 1;2ES 4 1 52 EZA 2 1;2ES 5 1 56 EZA 3 1;2ES 6 1 59 EZA 4 1;2ES 7 1 35 EZA 5 1;2ES 7 106 35 EZA 5 36;2ES 8 1 63 EZA 6 1;2ES 9 1 47 EZA 7 1;2ES 10 1 60 EZA 8 1;2ES 11 1 46 EZA 9 1;2ES 12 1 51 EZA 10 1;2ES 13 1 58 EZA 11 1;2ES 14 1 48 EZA 12 1","GEN 31 55 1 GEN 32 1;GEN 32 1 32 GEN 32 2;GEN 49 31 1 GEN 49 31;GEN 49 31 1 GEN 49 32;GEN 49 32 1 GEN 49 33;GEN 50 22 1 GEN 50 22;GEN 50 22 1 GEN 50 23;GEN 50 23 3 GEN 50 24;EXO 8 1 4 EXO 7 26;EXO 8 5 28 EXO 8 1;EXO 22 1 1 EXO 21 37;EXO 22 2 30 EXO 22 1;EXO 40 13 1 EXO 40 13;EXO 40 13 1 EXO 40 14;EXO 40 13 1 EXO 40 15;EXO 40 14 23 EXO 40 16;LEV 6 1 7 LEV 5 20;LEV 6 8 23 LEV 6 1;LEV 26 45 1 LEV 26 45;LEV 26 45 1 LEV 26 46;NUM 11 34 1 NUM 11 34;NUM 11 34 1 NUM 11 35;NUM 13 1 1 NUM 12 16;NUM 13 2 33 NUM 13 1;NUM 16 36 15 NUM 17 1;NUM 17 1 13 NUM 17 16;NUM 20 28 1 NUM 20 28;NUM 20 29 1 NUM 20 28;NUM 20 30 1 NUM 20 29;NUM 26 1 1 NUM 25 19;NUM 26 1 1 NUM 26 1;DEU 12 32 1 DEU 13 1;DEU 13 1 18 DEU 13 2;DEU 22 30 1 DEU 23 1;DEU 23 1 25 DEU 23 2;DEU 29 1 1 DEU 28 69;DEU 29 2 28 DEU 29 1;JOS 4 23 1 JOS 4 23;JOS 4 24 1 JOS 4 23;JOS 4 25 1 JOS 4 24;JOS 5 14 1 JOS 5 14;JOS 5 15 1 JOS 5 14;JOS 5 16 1 JOS 5 15;JOS 21 36 1 JOS 21 36;JOS 21 36 1 JOS 21 37;JOS 21 37 1 JOS 21 38;JOS 21 37 1 JOS 21 39;JOS 21 38 6 JOS 21 40;JDG 5 31 1 JDG 5 31;JDG 5 32 1 JDG 5 31;JDG 21 24 1 JDG 21 24;JDG 21 24 1 JDG 21 25;1SA 20 43 1 1SA 21 1;1SA 21 1 15 1SA 21 2;2SA 18 33 1 2SA 19 1;2SA 19 1 43 2SA 19 2;1KI 4 21 14 1KI 5 1;1KI 5 1 18 1KI 5 15;2KI 11 21 1 2KI 12 1;2KI 12 1 21 2KI 12 2;1CH 6 1 15 1CH 5 27;1CH 6 16 66 1CH 6 1;1CH 11 46 1 1CH 11 46;1CH 11 46 1 1CH 11 47;1CH 12 4 1 1CH 12 4;1CH 12 4 1 1CH 12 5;1CH 12 5 36 1CH 12 6;1CH 20 7 1 1CH 20 7;1CH 20 7 1 1CH 20 8;2CH 2 1 1 2CH 1 18;2CH 2 2 17 2CH 2 1;2CH 14 1 1 2CH 13 23;2CH 14 2 14 2CH 14 1;NEH 3 30 1 NEH 3 30;NEH 3 30 1 NEH 3 31;NEH 3 31 1 NEH 3 32;NEH 4 1 6 NEH 3 33;NEH 4 7 17 NEH 4 1;NEH 7 67 1 NEH 7 67;NEH 7 68 1 NEH 7 67;NEH 7 69 5 NEH 7 68;NEH 9 38 1 NEH 10 1;NEH 10 1 39 NEH 10 2;NEH 12 33 1 NEH 12 33;NEH 12 33 1 NEH 12 34;NEH 12 34 13 NEH 12 35;JOB 16 4 1 JOB 16 4;JOB 16 5 1 JOB 16 4;JOB 16 6 18 JOB 16 5;JOB 39 31 5 JOB 40 1;JOB 40 1 27 JOB 40 6;JOB 40 28 1 JOB 41 1;JOB 41 1 25 JOB 41 2;JOB 42 16 1 JOB 42 16;JOB 42 16 1 JOB 42 17;PSA 1 0 7 PSA 1 0;PSA 2 0 12 PSA 2 0;PSA 2 12 1 PSA 2 12;PSA 2 13 1 PSA 2 12;PSA 3 0 10 PSA 3 0;PSA 4 0 9 PSA 4 0;PSA 4 9 1 PSA 4 9;PSA 4 10 1 PSA 4 9;PSA 5 0 14 PSA 5 0;PSA 6 0 12 PSA 6 0;PSA 7 0 19 PSA 7 0;PSA 8 0 11 PSA 8 0;PSA 9 0 22 PSA 9 0;PSA 9 22 1 PSA 10 0;PSA 9 22 18 PSA 10 1;PSA 10 0 2 PSA 11 0;PSA 10 2 1 PSA 11 1;PSA 10 3 6 PSA 11 2;PSA 11 0 10 PSA 12 0;PSA 12 0 2 PSA 13 0;PSA 12 1 1 PSA 13 2;PSA 12 2 1 PSA 13 3;PSA 12 3 1 PSA 13 3;PSA 12 4 3 PSA 13 4;PSA 13 0 8 PSA 14 0;PSA 14 0 2 PSA 15 0;PSA 14 2 1 PSA 15 2;PSA 14 3 1 PSA 15 2;PSA 14 3 1 PSA 15 3;PSA 14 4 2 PSA 15 4;PSA 15 0 10 PSA 16 0;PSA 15 10 1 PSA 16 10;PSA 15 10 1 PSA 16 11;PSA 16 0 16 PSA 17 0;PSA 17 0 52 PSA 18 0;PSA 18 0 16 PSA 19 0;PSA 19 0 11 PSA 20 0;PSA 20 0 15 PSA 21 0;PSA 21 0 33 PSA 22 0;PSA 22 0 7 PSA 23 0;PSA 23 0 11 PSA 24 0;PSA 24 0 23 PSA 25 0;PSA 25 0 13 PSA 26 0;PSA 26 0 15 PSA 27 0;PSA 27 0 10 PSA 28 0;PSA 28 0 12 PSA 29 0;PSA 29 0 14 PSA 30 0;PSA 30 0 26 PSA 31 0;PSA 31 0 12 PSA 32 0;PSA 32 0 23 PSA 33 0;PSA 33 0 24 PSA 34 0;PSA 34 0 29 PSA 35 0;PSA 35 0 14 PSA 36 0;PSA 36 0 41 PSA 37 0;PSA 37 0 24 PSA 38 0;PSA 38 0 15 PSA 39 0;PSA 39 0 19 PSA 40 0;PSA 40 0 15 PSA 41 0;PSA 41 0 13 PSA 42 0;PSA 42 0 6 PSA 43 0;PSA 43 0 22 PSA 44 0;PSA 43 22 1 PSA 44 22;PSA 43 22 1 PSA 44 23;PSA 43 23 4 PSA 44 24;PSA 44 0 19 PSA 45 0;PSA 45 0 13 PSA 46 0;PSA 46 0 11 PSA 47 0;PSA 47 0 16 PSA 48 0;PSA 48 0 22 PSA 49 0;PSA 49 0 24 PSA 50 0;PSA 50 0 22 PSA 51 0;PSA 51 0 12 PSA 52 0;PSA 52 0 8 PSA 53 0;PSA 53 0 10 PSA 54 0;PSA 54 0 25 PSA 55 0;PSA 55 0 11 PSA 56 0;PSA 55 11 1 PSA 56 11;PSA 55 11 1 PSA 56 12;PSA 55 12 2 PSA 56 13;PSA 56 0 13 PSA 57 0;PSA 57 0 13 PSA 58 0;PSA 58 0 19 PSA 59 0;PSA 59 0 15 PSA 60 0;PSA 60 0 10 PSA 61 0;PSA 61 0 14 PSA 62 0;PSA 62 0 13 PSA 63 0;PSA 63 0 12 PSA 64 0;PSA 64 0 15 PSA 65 0;PSA 65 0 21 PSA 66 0;PSA 66 0 9 PSA 67 0;PSA 67 0 37 PSA 68 0;PSA 68 0 38 PSA 69 0;PSA 69 0 7 PSA 70 0;PSA 70 0 25 PSA 71 0;PSA 71 0 21 PSA 72 0;PSA 72 0 29 PSA 73 0;PSA 73 0 24 PSA 74 0;PSA 74 0 12 PSA 75 0;PSA 75 0 14 PSA 76 0;PSA 76 0 22 PSA 77 0;PSA 77 0 73 PSA 78 0;PSA 78 0 14 PSA 79 0;PSA 79 0 21 PSA 80 0;PSA 80 0 18 PSA 81 0;PSA 81 0 9 PSA 82 0;PSA 82 0 20 PSA 83 0;PSA 83 0 14 PSA 84 0;PSA 84 0 15 PSA 85 0;PSA 85 0 18 PSA 86 0;PSA 86 0 8 PSA 87 0;PSA 87 0 20 PSA 88 0;PSA 88 0 54 PSA 89 0;PSA 89 0 18 PSA 90 0;PSA 90 0 17 PSA 91 0;PSA 91 0 17 PSA 92 0;PSA 92 0 6 PSA 93 0;PSA 93 0 24 PSA 94 0;PSA 94 0 12 PSA 95 0;PSA 95 0 14 PSA 96 0;PSA 96 0 13 PSA 97 0;PSA 97 0 10 PSA 98 0;PSA 98 0 10 PSA 99 0;PSA 99 0 6 PSA 100 0;PSA 100 0 9 PSA 101 0;PSA 101 0 30 PSA 102 0;PSA 102 0 23 PSA 103 0;PSA 103 0 36 PSA 104 0;PSA 104 0 46 PSA 105 0;PSA 105 0 49 PSA 106 0;PSA 106 0 44 PSA 107 0;PSA 107 0 15 PSA 108 0;PSA 108 0 32 PSA 109 0;PSA 109 0 8 PSA 110 0;PSA 110 0 11 PSA 111 0;PSA 111 0 11 PSA 112 0;PSA 112 0 10 PSA 113 0;PSA 113 0 9 PSA 114 0;PSA 113 9 1 PSA 115 0;PSA 113 9 18 PSA 115 1;PSA 114 1 9 PSA 116 1;PSA 115 10 10 PSA 116 10;PSA 116 0 3 PSA 117 0;PSA 117 0 30 PSA 118 0;PSA 118 0 177 PSA 119 0;PSA 119 0 8 PSA 120 0;PSA 120 0 9 PSA 121 0;PSA 121 0 10 PSA 122 0;PSA 122 0 5 PSA 123 0;PSA 123 0 9 PSA 124 0;PSA 124 0 6 PSA 125 0;PSA 125 0 7 PSA 126 0;PSA 126 0 6 PSA 127 0;PSA 127 0 7 PSA 128 0;PSA 128 0 9 PSA 129 0;PSA 129 0 9 PSA 130 0;PSA 130 0 4 PSA 131 0;PSA 131 0 19 PSA 132 0;PSA 132 0 4 PSA 133 0;PSA 133 0 4 PSA 134 0;PSA 134 0 22 PSA 135 0;PSA 135 0 27 PSA 136 0;PSA 136 0 10 PSA 137 0;PSA 137 0 9 PSA 138 0;PSA 138 0 25 PSA 139 0;PSA 139 0 15 PSA 140 0;PSA 140 0 11 PSA 141 0;PSA 141 0 9 PSA 142 0;PSA 142 0 13 PSA 143 0;PSA 143 0 16 PSA 144 0;PSA 144 0 22 PSA 145 0;PSA 145 0 2 PSA 146 0;PSA 145 2 1 PSA 146 1;PSA 145 2 1 PSA 146 2;PSA 145 3 8 PSA 146 3;PSA 146 0 12 PSA 147 0;PSA 147 12 9 PSA 147 12;PSA 148 0 15 PSA 148 0;PSA 149 0 10 PSA 149 0;PSA 150 0 7 PSA 150 0;ECC 7 1 1 ECC 6 12;ECC 7 2 29 ECC 7 1;SNG 1 1 1 SNG 1 1;SNG 1 1 16 SNG 1 2;SNG 5 17 1 SNG 6 1;SNG 6 1 11 SNG 6 2;SNG 6 12 1 SNG 7 1;SNG 7 1 1 SNG 7 1;SNG 7 1 1 SNG 7 2;SNG 7 2 12 SNG 7 3;ISA 8 22 1 ISA 8 22;ISA 8 22 1 ISA 8 23;ISA 9 1 1 ISA 8 23;ISA 9 2 20 ISA 9 1;ISA 9 20 1 ISA 9 19;ISA 9 20 1 ISA 9 20;ISA 9 21 1 ISA 9 20;ISA 63 19 1 ISA 63 19;ISA 64 1 1 ISA 63 19;ISA 64 2 11 ISA 64 1;JER 9 1 1 JER 8 23;JER 9 2 25 JER 9 1;JER 37 4 1 JER 37 4;JER 37 4 1 JER 37 5;JER 37 5 16 JER 37 6;EZK 2 9 1 EZK 2 9;EZK 2 9 1 EZK 2 10;EZK 20 45 5 EZK 21 1;EZK 21 1 32 EZK 21 6;DAN 3 24 67 S3Y 1 1;DAN 3 91 10 DAN 3 24;DAN 5 31 1 DAN 6 1;DAN 6 1 28 DAN 6 2;DAN 13 1 64 SUS 1 1;DAN 13 65 1 BEL 1 1;DAN 14 1 1 BEL 1 1;DAN 14 2 40 BEL 1 2;HOS 1 10 2 HOS 2 1;HOS 2 1 22 HOS 2 3;HOS 2 23 1 HOS 2 25;HOS 2 24 1 HOS 2 25;HOS 11 12 1 HOS 12 1;HOS 12 1 14 HOS 12 2;JOL 2 28 5 JOL 3 1;JOL 3 1 21 JOL 4 1;AMO 6 10 1 AMO 6 10;AMO 6 11 1 AMO 6 10;AMO 6 12 4 AMO 6 11;MIC 5 1 1 MIC 4 14;MIC 5 2 9 MIC 5 1;MIC 5 11 1 MIC 5 10;MIC 5 11 1 MIC 5 11;JON 1 17 1 JON 2 1;JON 2 1 10 JON 2 2;NAM 1 15 1 NAM 2 1;NAM 2 1 13 NAM 2 2;HAG 2 1 1 HAG 1 15;HAG 2 2 23 HAG 2 1;ZEC 1 18 4 ZEC 2 1;ZEC 2 1 13 ZEC 2 5;MAL 4 1 6 MAL 3 19;MAT 17 15 12 MAT 17 16;MRK 4 40 1 MRK 4 40;MRK 4 40 1 MRK 4 41;MRK 8 39 1 MRK 9 1;MRK 9 1 49 MRK 9 2;JHN 6 51 1 JHN 6 51;JHN 6 52 1 JHN 6 51;JHN 6 53 20 JHN 6 52;ACT 7 55 1 ACT 7 55;ACT 7 55 1 ACT 7 56;ACT 7 56 4 ACT 7 57;ACT 14 6 1 ACT 14 6;ACT 14 6 1 ACT 14 7;ACT 14 7 21 ACT 14 8;WIS 2 24 1 WIS 2 24;WIS 2 25 1 WIS 2 24;WIS 5 13 1 WIS 5 13;WIS 5 14 1 WIS 5 13;WIS 5 15 10 WIS 5 14;WIS 6 2 20 WIS 6 1;WIS 6 22 1 WIS 6 21;WIS 6 23 1 WIS 6 21;WIS 6 24 4 WIS 6 22;WIS 9 18 1 WIS 9 18;WIS 9 19 1 WIS 9 18;WIS 11 5 1 WIS 11 5;WIS 11 6 1 WIS 11 5;WIS 11 7 21 WIS 11 6;WIS 19 12 1 WIS 19 12;WIS 19 12 1 WIS 19 13;WIS 19 13 7 WIS 19 14;WIS 19 20 1 WIS 19 21;WIS 19 20 1 WIS 19 22;BAR 6 1 72 LJE 1 1;1MA 1 4 1 1MA 1 4;1MA 1 5 1 1MA 1 4;1MA 1 6 26 1MA 1 5;1MA 1 31 1 1MA 1 30;1MA 1 32 1 1MA 1 30;1MA 1 33 3 1MA 1 31;1MA 1 36 1 1MA 1 34;1MA 1 36 1 1MA 1 35;1MA 1 37 1 1MA 1 35;1MA 1 38 9 1MA 1 36;1MA 1 47 1 1MA 1 45;1MA 1 48 1 1MA 1 45;1MA 1 49 19 1MA 1 46;1MA 12 53 1 1MA 12 53;1MA 12 54 1 1MA 12 53;1MA 13 52 1 1MA 13 52;1MA 13 53 1 1MA 13 52;1MA 13 54 1 1MA 13 53;2MA 2 18 1 2MA 2 18;2MA 2 19 1 2MA 2 18;2MA 2 20 14 2MA 2 19;2MA 12 45 1 2MA 12 45;2MA 12 46 1 2MA 12 45;2MA 15 36 1 2MA 15 36;2MA 15 37 1 2MA 15 36;2MA 15 38 3 2MA 15 37;1ES 1 4 1 1ES 1 3;1ES 1 4 1 1ES 1 4;1ES 1 5 1 1ES 1 4;1ES 1 5 1 1ES 1 5;1ES 1 10 1 1ES 1 10;1ES 1 10 1 1ES 1 11;1ES 1 11 1 1ES 1 12;1ES 1 12 1 1ES 1 13;1ES 1 13 1 1ES 1 13;1ES 1 13 1 1ES 1 14;1ES 1 14 1 1ES 1 14;1ES 1 15 1 1ES 1 15;1ES 1 16 1 1ES 1 15;1ES 1 17 1 1ES 1 16;1ES 1 18 1 1ES 1 16;1ES 1 19 32 1ES 1 17;1ES 1 51 1 1ES 1 49;1ES 1 52 1 1ES 1 49;1ES 1 53 6 1ES 1 50;1ES 2 1 1 1ES 2 1;1ES 2 2 1 1ES 2 1;1ES 2 3 1 1ES 2 2;1ES 2 4 1 1ES 2 2;1ES 2 5 1 1ES 2 3;1ES 2 6 1 1ES 2 4;1ES 2 7 1 1ES 2 4;1ES 2 8 1 1ES 2 5;1ES 2 9 1 1ES 2 6;1ES 2 10 1 1ES 2 7;1ES 2 11 1 1ES 2 8;1ES 2 12 1 1ES 2 8;1ES 2 13 1 1ES 2 9;1ES 2 13 1 1ES 2 10;1ES 2 14 1 1ES 2 11;1ES 2 15 1 1ES 2 11;1ES 2 16 4 1ES 2 12;1ES 2 20 1 1ES 2 16;1ES 2 21 1 1ES 2 16;1ES 2 22 1 1ES 2 17;1ES 2 23 1 1ES 2 17;1ES 2 24 1 1ES 2 18;1ES 2 25 1 1ES 2 19;1ES 2 26 1 1ES 2 20;1ES 2 26 1 1ES 2 21;1ES 2 27 1 1ES 2 21;1ES 2 27 1 1ES 2 22;1ES 2 28 1 1ES 2 23;1ES 2 29 1 1ES 2 24;1ES 2 30 1 1ES 2 25;1ES 2 30 1 1ES 2 26;1ES 3 14 1 1ES 3 14;1ES 3 15 1 1ES 3 14;1ES 3 16 1 1ES 3 15;1ES 3 17 1 1ES 3 16;1ES 3 17 1 1ES 3 17;1ES 4 10 1 1ES 4 10;1ES 4 10 1 1ES 4 11;1ES 4 11 1 1ES 4 11;1ES 4 33 1 1ES 4 33;1ES 4 33 1 1ES 4 34;1ES 4 39 1 1ES 4 39;1ES 4 40 1 1ES 4 39;1ES 4 40 1 1ES 4 40;1ES 5 41 1 1ES 5 41;1ES 5 42 1 1ES 5 41;1ES 5 43 11 1ES 5 42;1ES 5 54 1 1ES 5 53;1ES 5 55 1 1ES 5 53;1ES 5 56 1 1ES 5 54;1ES 5 57 1 1ES 5 55;1ES 5 58 1 1ES 5 56;1ES 5 58 1 1ES 5 57;1ES 5 59 1 1ES 5 57;1ES 5 60 1 1ES 5 57;1ES 5 61 12 1ES 5 58;1ES 5 73 1 1ES 5 70;1ES 5 73 1 1ES 5 71;1ES 6 8 1 1ES 6 8;1ES 6 9 1 1ES 6 8;1ES 6 10 25 1ES 6 9;1ES 8 5 1 1ES 8 5;1ES 8 6 1 1ES 8 5;1ES 8 6 1 1ES 8 6;1ES 8 13 1 1ES 8 13;1ES 8 14 1 1ES 8 13;1ES 8 14 1 1ES 8 14;1ES 8 19 1 1ES 8 19;1ES 8 20 1 1ES 8 19;1ES 8 20 1 1ES 8 20;1ES 8 43 1 1ES 8 43;1ES 8 44 1 1ES 8 43;1ES 8 45 5 1ES 8 44;1ES 8 50 1 1ES 8 49;1ES 8 50 1 1ES 8 50;1ES 8 56 1 1ES 8 56;1ES 8 57 1 1ES 8 56;1ES 8 58 5 1ES 8 57;1ES 8 63 1 1ES 8 62;1ES 8 64 1 1ES 8 62;1ES 8 65 1 1ES 8 63;1ES 8 66 1 1ES 8 63;1ES 8 67 19 1ES 8 64;1ES 8 86 1 1ES 8 83;1ES 8 86 1 1ES 8 84;1ES 8 87 1 1ES 8 84;1ES 8 88 5 1ES 8 85;1ES 8 93 1 1ES 8 90;1ES 8 94 1 1ES 8 90;1ES 8 95 1 1ES 8 91;1ES 8 96 1 1ES 8 92;2ES 3 1 36 EZA 1 1;2ES 4 1 52 EZA 2 1;2ES 5 1 56 EZA 3 1;2ES 6 1 59 EZA 4 1;2ES 7 1 35 EZA 5 1;2ES 7 106 35 EZA 5 36;2ES 8 1 63 EZA 6 1;2ES 9 1 47 EZA 7 1;2ES 10 1 60 EZA 8 1;2ES 11 1 46 EZA 9 1;2ES 12 1 51 EZA 10 1;2ES 13 1 58 EZA 11 1;2ES 14 1 48 EZA 12 1;DAG 1 1 21 DAN 1 1;DAG 2 1 49 DAN 2 1;DAG 3 24 29 S3Y 1 1;DAG 3 54 1 S3Y 1 33;DAG 3 55 1 S3Y 1 32;DAG 3 56 2 S3Y 1 34;DAG 3 58 1 S3Y 1 37;DAG 3 59 1 S3Y 1 36;DAG 3 60 31 S3Y 1 38;DAG 3 91 7 DAN 3 24;DAG 4 1 3 DAN 3 31;DAG 4 4 34 DAN 4 1;DAG 5 1 31 DAN 5 1;DAG 6 1 28 DAN 6 1;DAG 7 1 28 DAN 7 1;DAG 8 1 27 DAN 8 1;DAG 9 1 27 DAN 9 1;DAG 10 1 21 DAN 10 1;DAG 11 1 45 DAN 11 1;DAG 12 1 13 DAN 12 1"],t.w)
-B.nt=new A.i("DISTINCTIO PRIMJ.","DISTINCTIO PRIMA.")
-B.mI=new A.i("Distinctio secvnd","DISTINCTIO SECVNDA.")
-B.mm=new A.i("DISTINCTIO XIIL","DISTINCTIO XIII.")
-B.na=new A.i("DISTINCTIO XXL","DISTINCTIO XXI.")
-B.mi=new A.i("DISTINCTIO XXIIL","DISTINCTIO XXIII.")
-B.nS=new A.i("DISTINCTIO XXXIIL","DISTINCTIO XXXIII.")
-B.n3=new A.i("DISTINCTIO XXXVL","DISTINCTIO XXXVI.")
-B.nr=new A.i("DISTINCTIO XXXVIL","DISTINCTIO XXXVII.")
-B.nO=new A.i("DISTINCTIO XXXVIIL","DISTINCTIO XXXVIII.")
-B.mj=new A.i("DISTIMCTIO XLVII","DISTINCTIO XLVII.")
-B.je=new A.bd([1070,B.nt,1602,B.mI,5203,B.mm,7405,B.na,7652,B.mi,9813,B.nS,10483,B.n3,10717,B.nr,11290,B.nO,13370,B.mj],t.uh)
-B.ko={"'s":0,"'S":1,"\u2019s":2,"\u2019S":3,"\u2019":4,"\u2018":5,"\xb4":6,"`":7,"\u201d":8,"\u201c":9,"''":10,"``":11,"\xb4\xb4":12,"\u201e":13,"\xbb":14,"\xab":15,"\u2018\u2018":16,"\u2019\u2019":17,"\uff1f":18,"\uff01":19,"\uff0c":20,"\uff1b":21,"\uff1a":22,"\u3002":23,"\u0964":24,"\u2026":25,"\u2014":26,"\u2013":27,"--":28,"---":29,"\u2014\u2014":30,"\u20ac":31,"\xa3":32,"\xa5":33,"\u0e3f":34,US$:35,C$:36,A$:37,"\u20ba":38,"\u20b9":39,"\u09f3":40,"\u20a9":41,Mex$:42,"\u20a3":43,"E\xa3":44}
-B.jf=new A.T(B.ko,["'s","'s","'s","'s","'","'","'","'",'"','"','"','"','"','"','"','"','"','"',"?","!",",",";",":",".",".","...","-","-","-","-","-","$","$","$","$","$","$","$","$","$","$","$","$","$","$"],t.w)
-B.kv={"\u0641\u064a":0,"\u0645\u0646":1,"\u0627\u0644\u064a":2,"\u0639\u0644\u064a":3,"\u0639\u0646":4,"\u0645\u0639":5,"\u062d\u062a\u064a":6,"\u0628\u064a\u0646":7,"\u0639\u0646\u062f":8,"\u0627\u0646":9,"\u0644\u0627":10,"\u0645\u0627":11,"\u0644\u0645":12,"\u0644\u0646":13,"\u0642\u062f":14,"\u0628\u0644":15,"\u0627\u0648":16,"\u062b\u0645":17,"\u0627\u0645":18,"\u0647\u0648":19,"\u0647\u064a":20,"\u0647\u0645":21,"\u0647\u0646":22,"\u0627\u0646\u062a":23,"\u0627\u0646\u062a\u0645":24,"\u0627\u0646\u0627":25,"\u0646\u062d\u0646":26,"\u0647\u0630\u0627":27,"\u0647\u0630\u0647":28,"\u0630\u0644\u0643":29,"\u062a\u0644\u0643":30,"\u0627\u0644\u0630\u064a":31,"\u0627\u0644\u062a\u064a":32,"\u0627\u0644\u0630\u064a\u0646":33,"\u0643\u0644":34,"\u064a\u0627":35}
-B.mu=new A.i("ADP","in")
-B.mt=new A.i("ADP","from")
-B.mv=new A.i("ADP","to")
-B.mx=new A.i("ADP","upon")
-B.mq=new A.i("ADP","about")
-B.my=new A.i("ADP","with")
-B.mw=new A.i("ADP","until")
-B.ms=new A.i("ADP","between")
-B.mr=new A.i("ADP","at")
-B.nZ=new A.i("SCONJ","that/indeed")
-B.mU=new A.i("PART","not")
-B.nL=new A.i("PART","what/not")
-B.mz=new A.i("PART","did not")
-B.nx=new A.i("PART","will not")
-B.mT=new A.i("PART","indeed")
-B.mA=new A.i("CCONJ","rather")
+B.j3=new A.T(B.cj,["eng","fra","spa","por"],t.w)
+B.kd={cls:0,separator:1,sep:2,unknown:3,padding:4}
+B.j4=new A.T(B.kd,["[CLS]","[SEP]","[SEP]","[UNK]","[PAD]"],t.w)
+B.kM={amp:0,lt:1,gt:2,quot:3,apos:4,"#39":5,nbsp:6,shy:7}
+B.j5=new A.T(B.kM,["&","<",">",'"',"'","'","\xa0",""],t.w)
+B.lA={Zeraim:0,Moed:1,Nashim:2,Nezikin:3,Kodashim:4,Tahorot:5}
+B.j6=new A.T(B.lA,["Berakhot,Peah,Demai,Kilayim,Sheviit,Terumot,Maasrot,Maaser Sheni,Challah,Orlah,Bikkurim","Shabbat,Eruvin,Pesachim,Shekalim,Yoma,Sukkah,Beitzah,Rosh Hashanah,Taanit,Megillah,Moed Katan,Chagigah","Yevamot,Ketubot,Nedarim,Nazir,Sotah,Gittin,Kiddushin","Bava Kamma,Bava Metzia,Bava Batra,Sanhedrin,Makkot,Shevuot,Eduyot,Avodah Zarah,Avot,Horayot","Zevachim,Menachot,Chullin,Bekhorot,Arakhin,Temurah,Keritot,Meilah,Tamid,Middot,Kinnim","Kelim,Oholot,Negaim,Parah,Tahorot,Mikvaot,Niddah,Makhshirin,Zavim,Tevul Yom,Yadayim,Oktzin"],t.w)
+B.kH={N:0,A:1,T:2,V:3,ADV:4,PREP:5,CONJ:6,COND:7,PRT:8,INJ:9,P:10,R:11,C:12,D:13,K:14,I:15,X:16,Q:17,F:18,S:19}
+B.j7=new A.T(B.kH,["noun","adj","det","verb","adv","prep","conj","conj","ptcl","intj","pron","pron","pron","pron","pron","pron","pron","pron","pron","pron"],t.w)
+B.pa=new A.K("Praelimina",0,"1")
+B.oB=new A.K("De caelesti hierarchia",6,"D ALBERTI MAGNI")
+B.pm=new A.K("De ecclesiastica hierarchia",206,"D.ALBERTI MAGNI;")
+B.op=new A.K("De mystica theologia (117)",322,"HBRVM 'B. D10NTSU")
+B.ow=new A.K("De ecclesiastica hierarchia (108\u2013116 bis)",323,"io8 D.Alb.Mag.OrdPrjed.")
+B.or=new A.K("De mystica theologia (117 bis)",332,"D. ALBERTI MAGNI")
+B.oH=new A.K("In epistolas",352,"D. ALBERTI MAGNI,")
+B.oG=new A.K("Indices",412,"INDEX CAPITVM")
+B.oF=new A.K("Compendium theologiae veritatis",436,". D.ALBERTI MAGNE")
+B.ja=new A.bd([0,B.pa,11,B.oB,3785,B.pm,5593,B.op,5604,B.ow,5725,B.or,6088,B.oH,7033,B.oG,8278,B.oF],t.oY)
+B.lJ={eng:0,lxx:1,vul:2}
+B.je=new A.T(B.lJ,["GEN 31 55 1 GEN 32 1;GEN 32 1 32 GEN 32 2;EXO 8 1 4 EXO 7 26;EXO 8 5 28 EXO 8 1;EXO 22 1 1 EXO 21 37;EXO 22 2 30 EXO 22 1;LEV 6 1 7 LEV 5 20;LEV 6 8 23 LEV 6 1;NUM 16 36 15 NUM 17 1;NUM 17 1 13 NUM 17 16;NUM 29 40 1 NUM 30 1;NUM 30 1 16 NUM 30 2;DEU 12 32 1 DEU 13 1;DEU 13 1 18 DEU 13 2;DEU 22 30 1 DEU 23 1;DEU 23 1 25 DEU 23 2;DEU 29 1 1 DEU 28 69;DEU 29 2 28 DEU 29 1;1SA 20 42 1 1SA 21 1;1SA 21 1 15 1SA 21 2;1SA 23 29 1 1SA 24 1;1SA 24 1 22 1SA 24 2;2SA 18 33 1 2SA 19 1;2SA 19 1 43 2SA 19 2;1KI 4 21 14 1KI 5 1;1KI 5 1 18 1KI 5 15;1KI 22 43 11 1KI 22 44;2KI 11 21 1 2KI 12 1;2KI 12 1 21 2KI 12 2;1CH 6 1 15 1CH 5 27;1CH 6 16 66 1CH 6 1;1CH 12 4 37 1CH 12 5;2CH 2 1 1 2CH 1 18;2CH 2 2 17 2CH 2 1;2CH 14 1 1 2CH 13 23;2CH 14 2 14 2CH 14 1;NEH 4 1 6 NEH 3 33;NEH 4 7 17 NEH 4 1;NEH 7 69 5 NEH 7 68;NEH 9 38 1 NEH 10 1;NEH 10 1 39 NEH 10 2;JOB 41 1 8 JOB 40 25;JOB 41 9 26 JOB 41 1;PSA 3 0 9 PSA 3 1;PSA 4 0 9 PSA 4 1;PSA 5 0 13 PSA 5 1;PSA 6 0 11 PSA 6 1;PSA 7 0 18 PSA 7 1;PSA 8 0 10 PSA 8 1;PSA 9 0 21 PSA 9 1;PSA 12 0 9 PSA 12 1;PSA 13 0 6 PSA 13 1;PSA 18 0 51 PSA 18 1;PSA 19 0 15 PSA 19 1;PSA 20 0 10 PSA 20 1;PSA 21 0 14 PSA 21 1;PSA 22 0 32 PSA 22 1;PSA 30 0 13 PSA 30 1;PSA 31 0 25 PSA 31 1;PSA 34 0 23 PSA 34 1;PSA 36 0 13 PSA 36 1;PSA 38 0 23 PSA 38 1;PSA 39 0 14 PSA 39 1;PSA 40 0 18 PSA 40 1;PSA 41 0 14 PSA 41 1;PSA 42 0 12 PSA 42 1;PSA 44 0 27 PSA 44 1;PSA 45 0 18 PSA 45 1;PSA 46 0 12 PSA 46 1;PSA 47 0 10 PSA 47 1;PSA 48 0 15 PSA 48 1;PSA 49 0 21 PSA 49 1;PSA 51 0 1 PSA 51 1;PSA 51 0 1 PSA 51 2;PSA 51 1 19 PSA 51 3;PSA 52 0 1 PSA 52 1;PSA 52 0 1 PSA 52 2;PSA 52 1 9 PSA 52 3;PSA 53 0 7 PSA 53 1;PSA 54 0 1 PSA 54 1;PSA 54 0 1 PSA 54 2;PSA 54 1 7 PSA 54 3;PSA 55 0 24 PSA 55 1;PSA 56 0 14 PSA 56 1;PSA 57 0 12 PSA 57 1;PSA 58 0 12 PSA 58 1;PSA 59 0 18 PSA 59 1;PSA 60 0 1 PSA 60 1;PSA 60 0 1 PSA 60 2;PSA 60 1 12 PSA 60 3;PSA 61 0 9 PSA 61 1;PSA 62 0 13 PSA 62 1;PSA 63 0 12 PSA 63 1;PSA 64 0 11 PSA 64 1;PSA 65 0 14 PSA 65 1;PSA 67 0 8 PSA 67 1;PSA 68 0 36 PSA 68 1;PSA 69 0 37 PSA 69 1;PSA 70 0 6 PSA 70 1;PSA 75 0 11 PSA 75 1;PSA 76 0 13 PSA 76 1;PSA 77 0 21 PSA 77 1;PSA 80 0 20 PSA 80 1;PSA 81 0 17 PSA 81 1;PSA 83 0 19 PSA 83 1;PSA 84 0 13 PSA 84 1;PSA 85 0 14 PSA 85 1;PSA 88 0 19 PSA 88 1;PSA 89 0 53 PSA 89 1;PSA 92 0 16 PSA 92 1;PSA 102 0 29 PSA 102 1;PSA 108 0 14 PSA 108 1;PSA 140 0 14 PSA 140 1;PSA 142 0 8 PSA 142 1;ECC 5 1 1 ECC 4 17;ECC 5 2 19 ECC 5 1;SNG 6 13 1 SNG 7 1;SNG 7 1 13 SNG 7 2;ISA 9 1 1 ISA 8 23;ISA 9 2 20 ISA 9 1;ISA 64 2 11 ISA 64 1;JER 9 1 1 JER 8 23;JER 9 2 25 JER 9 1;EZK 20 45 2 EZK 21 1;EZK 20 47 1 EZK 21 3;EZK 20 48 2 EZK 21 4;EZK 21 1 32 EZK 21 6;DAN 4 1 3 DAN 3 31;DAN 4 4 34 DAN 4 1;DAN 5 31 1 DAN 6 1;DAN 6 1 28 DAN 6 2;HOS 1 10 2 HOS 2 1;HOS 2 1 23 HOS 2 3;HOS 11 12 1 HOS 12 1;HOS 12 1 14 HOS 12 2;HOS 13 16 1 HOS 14 1;HOS 14 1 9 HOS 14 2;JOL 2 28 5 JOL 3 1;JOL 3 1 21 JOL 4 1;JON 1 17 1 JON 2 1;JON 2 1 10 JON 2 2;MIC 5 1 1 MIC 4 14;MIC 5 2 14 MIC 5 1;NAM 1 15 1 NAM 2 1;NAM 2 1 13 NAM 2 2;ZEC 1 18 4 ZEC 2 1;ZEC 2 1 13 ZEC 2 5;MAL 4 1 6 MAL 3 19;BAR 6 1 73 LJE 1 1;DAG 13 1 63 SUS 1 1;DAG 14 1 42 BEL 1 1;ESG 1 19 21 ESG 1 2;ESG 3 21 1 ESG 3 14;ESG 3 22 1 ESG 3 15;ESG 5 11 1 ESG 5 2;ESG 5 12 1 ESG 5 2;ESG 5 17 12 ESG 5 3;ESG 8 37 5 ESG 8 13;S3Y 1 1 29 DAG 3 24;S3Y 1 30 2 DAG 3 52;S3Y 1 33 1 DAG 3 54;S3Y 1 32 1 DAG 3 55;S3Y 1 34 2 DAG 3 56;S3Y 1 37 1 DAG 3 58;S3Y 1 36 1 DAG 3 59;S3Y 1 38 31 DAG 3 60","DAG 1 1 21 DAN 1 1;DAG 2 1 49 DAN 2 1;DAG 3 1 23 DAN 3 1;DAG 3 91 7 DAN 3 24;DAG 4 1 3 DAN 3 31;DAG 4 4 34 DAN 4 1;DAG 4 1 2 DAN 4 4;DAG 5 1 30 DAN 5 1;DAG 6 1 29 DAN 6 1;DAG 7 1 28 DAN 7 1;DAG 8 1 27 DAN 8 1;DAG 9 1 27 DAN 9 1;DAG 10 1 21 DAN 10 1;DAG 11 1 45 DAN 11 1;DAG 12 1 13 DAN 12 1;EXO 20 13 1 EXO 20 14;EXO 20 14 1 EXO 20 15;EXO 20 15 1 EXO 20 13;EXO 21 16 1 EXO 21 17;EXO 21 17 1 EXO 21 16;EXO 36 9 1 EXO 39 2;EXO 36 10 1 EXO 39 3;EXO 36 11 1 EXO 39 4;EXO 36 12 1 EXO 39 5;EXO 36 13 1 EXO 39 6;EXO 36 14 1 EXO 39 7;EXO 36 15 1 EXO 39 8;EXO 36 16 1 EXO 39 9;EXO 36 17 1 EXO 39 10;EXO 36 20 1 EXO 39 13;EXO 36 21 1 EXO 39 14;EXO 36 22 1 EXO 39 15;EXO 36 23 1 EXO 39 16;EXO 36 25 1 EXO 39 17;EXO 36 26 1 EXO 39 18;EXO 36 27 1 EXO 39 19;EXO 36 28 1 EXO 39 20;EXO 36 29 1 EXO 39 21;EXO 36 30 1 EXO 39 22;EXO 36 31 1 EXO 39 23;EXO 36 32 1 EXO 39 24;EXO 36 33 1 EXO 39 25;EXO 36 34 1 EXO 39 26;EXO 36 35 1 EXO 39 27;EXO 36 36 1 EXO 39 28;EXO 36 37 1 EXO 39 29;EXO 36 38 1 EXO 39 30;DEU 5 17 1 DEU 5 18;DEU 5 18 1 DEU 5 17;ESG 1 1 22 EST 1 1;ESG 2 1 23 EST 2 1;ESG 3 1 15 EST 3 1;ESG 4 1 17 EST 4 1;ESG 5 1 14 EST 5 1;ESG 6 1 14 EST 6 1;ESG 7 1 10 EST 7 1;ESG 8 1 17 EST 8 1;ESG 9 1 32 EST 9 1;ESG 10 1 3 EST 10 1;PSA 9 22 1 PSA 10 0;PSA 9 22 18 PSA 10 1;PSA 10 0 8 PSA 11 0;PSA 11 0 10 PSA 12 0;PSA 12 0 7 PSA 13 0;PSA 13 0 8 PSA 14 0;PSA 14 0 6 PSA 15 0;PSA 15 0 12 PSA 16 0;PSA 16 0 16 PSA 17 0;PSA 17 0 52 PSA 18 0;PSA 18 0 16 PSA 19 0;PSA 19 0 11 PSA 20 0;PSA 20 0 15 PSA 21 0;PSA 21 0 33 PSA 22 0;PSA 22 0 7 PSA 23 0;PSA 23 0 11 PSA 24 0;PSA 24 0 23 PSA 25 0;PSA 25 0 13 PSA 26 0;PSA 26 0 15 PSA 27 0;PSA 27 0 10 PSA 28 0;PSA 28 0 12 PSA 29 0;PSA 29 0 14 PSA 30 0;PSA 30 0 26 PSA 31 0;PSA 31 0 12 PSA 32 0;PSA 32 0 23 PSA 33 0;PSA 33 0 24 PSA 34 0;PSA 34 0 29 PSA 35 0;PSA 35 0 14 PSA 36 0;PSA 36 0 41 PSA 37 0;PSA 37 0 24 PSA 38 0;PSA 38 0 15 PSA 39 0;PSA 39 0 19 PSA 40 0;PSA 40 0 15 PSA 41 0;PSA 41 0 13 PSA 42 0;PSA 42 0 6 PSA 43 0;PSA 43 0 28 PSA 44 0;PSA 44 0 19 PSA 45 0;PSA 45 0 13 PSA 46 0;PSA 46 0 11 PSA 47 0;PSA 47 0 16 PSA 48 0;PSA 48 0 22 PSA 49 0;PSA 49 0 24 PSA 50 0;PSA 50 0 22 PSA 51 0;PSA 51 0 12 PSA 52 0;PSA 52 0 8 PSA 53 0;PSA 53 0 10 PSA 54 0;PSA 54 0 25 PSA 55 0;PSA 55 0 15 PSA 56 0;PSA 56 0 13 PSA 57 0;PSA 57 0 13 PSA 58 0;PSA 58 0 19 PSA 59 0;PSA 59 0 15 PSA 60 0;PSA 60 0 10 PSA 61 0;PSA 61 0 14 PSA 62 0;PSA 62 0 13 PSA 63 0;PSA 63 0 12 PSA 64 0;PSA 64 0 15 PSA 65 0;PSA 65 0 21 PSA 66 0;PSA 66 0 9 PSA 67 0;PSA 67 0 37 PSA 68 0;PSA 68 0 38 PSA 69 0;PSA 69 0 7 PSA 70 0;PSA 70 0 25 PSA 71 0;PSA 71 0 21 PSA 72 0;PSA 72 0 29 PSA 73 0;PSA 73 0 24 PSA 74 0;PSA 74 0 12 PSA 75 0;PSA 75 0 14 PSA 76 0;PSA 76 0 22 PSA 77 0;PSA 77 0 73 PSA 78 0;PSA 78 0 14 PSA 79 0;PSA 79 0 21 PSA 80 0;PSA 80 0 18 PSA 81 0;PSA 81 0 9 PSA 82 0;PSA 82 0 20 PSA 83 0;PSA 83 0 14 PSA 84 0;PSA 84 0 15 PSA 85 0;PSA 85 0 18 PSA 86 0;PSA 86 0 8 PSA 87 0;PSA 87 0 20 PSA 88 0;PSA 88 0 54 PSA 89 0;PSA 89 0 18 PSA 90 0;PSA 90 0 17 PSA 91 0;PSA 91 0 17 PSA 92 0;PSA 92 0 6 PSA 93 0;PSA 93 0 24 PSA 94 0;PSA 94 0 12 PSA 95 0;PSA 95 0 14 PSA 96 0;PSA 96 0 13 PSA 97 0;PSA 97 0 10 PSA 98 0;PSA 98 0 10 PSA 99 0;PSA 99 0 6 PSA 100 0;PSA 100 0 9 PSA 101 0;PSA 101 0 30 PSA 102 0;PSA 102 0 23 PSA 103 0;PSA 103 0 36 PSA 104 0;PSA 104 0 46 PSA 105 0;PSA 105 0 49 PSA 106 0;PSA 106 0 44 PSA 107 0;PSA 107 0 15 PSA 108 0;PSA 108 0 32 PSA 109 0;PSA 109 0 8 PSA 110 0;PSA 110 0 11 PSA 111 0;PSA 111 0 11 PSA 112 0;PSA 112 0 10 PSA 113 0;PSA 113 0 9 PSA 114 0;PSA 113 9 1 PSA 115 0;PSA 113 9 18 PSA 115 1;PSA 114 0 10 PSA 116 0;PSA 115 0 1 PSA 116 10;PSA 115 1 10 PSA 116 10;PSA 116 0 3 PSA 117 0;PSA 117 0 30 PSA 118 0;PSA 118 0 177 PSA 119 0;PSA 119 0 8 PSA 120 0;PSA 120 0 9 PSA 121 0;PSA 121 0 10 PSA 122 0;PSA 122 0 5 PSA 123 0;PSA 123 0 9 PSA 124 0;PSA 124 0 6 PSA 125 0;PSA 125 0 7 PSA 126 0;PSA 126 0 6 PSA 127 0;PSA 127 0 7 PSA 128 0;PSA 128 0 9 PSA 129 0;PSA 129 0 9 PSA 130 0;PSA 130 0 4 PSA 131 0;PSA 131 0 19 PSA 132 0;PSA 132 0 4 PSA 133 0;PSA 133 0 4 PSA 134 0;PSA 134 0 22 PSA 135 0;PSA 135 0 27 PSA 136 0;PSA 136 0 10 PSA 137 0;PSA 137 0 9 PSA 138 0;PSA 138 0 25 PSA 139 0;PSA 139 0 15 PSA 140 0;PSA 140 0 11 PSA 141 0;PSA 141 0 9 PSA 142 0;PSA 142 0 13 PSA 143 0;PSA 143 0 16 PSA 144 0;PSA 144 0 22 PSA 145 0;PSA 145 0 11 PSA 146 0;PSA 146 0 12 PSA 147 0;PSA 147 0 1 PSA 147 12;PSA 147 1 9 PSA 147 12;PSA 151 0 8 PS2 1 0;JER 25 14 6 JER 49 34;JER 25 20 1 JER 49 34;JER 26 1 28 JER 46 1;JER 27 1 46 JER 50 1;JER 28 1 64 JER 51 1;JER 29 1 7 JER 47 1;JER 30 1 16 JER 49 7;JER 30 17 6 JER 49 1;JER 30 23 6 JER 49 28;JER 30 29 5 JER 49 23;JER 31 1 44 JER 48 1;JER 32 13 1 JER 25 13;JER 32 15 24 JER 25 15;JER 33 1 24 JER 26 1;JER 34 1 22 JER 27 1;JER 35 1 17 JER 28 1;JER 36 1 32 JER 29 1;JER 37 1 24 JER 30 1;JER 38 1 40 JER 31 1;JER 39 1 44 JER 32 1;JER 40 1 13 JER 33 1;JER 41 1 22 JER 34 1;JER 42 1 19 JER 35 1;JER 43 1 32 JER 36 1;JER 44 1 21 JER 37 1;JER 45 1 28 JER 38 1;JER 46 1 3 JER 39 1;JER 46 14 5 JER 39 14;JER 47 1 16 JER 40 1;JER 48 1 18 JER 41 1;JER 49 1 22 JER 42 1;JER 50 1 13 JER 43 1;JER 51 1 30 JER 44 1;JER 51 31 5 JER 45 1;DAG 1 1 21 DAN 1 1;DAG 2 1 49 DAN 2 1;DAG 3 1 23 DAN 3 1;DAG 3 91 7 DAN 3 24;DAG 4 1 3 DAN 3 31;DAG 4 4 34 DAN 4 1;DAG 5 1 31 DAN 5 1;DAG 6 1 28 DAN 6 1;DAG 7 1 28 DAN 7 1;DAG 8 1 27 DAN 8 1;DAG 9 1 27 DAN 9 1;DAG 10 1 21 DAN 10 1;DAG 11 1 45 DAN 11 1;DAG 12 1 13 DAN 12 1;EZR 11 1 11 NEH 1 1;EZR 12 1 20 NEH 2 1;EZR 13 1 38 NEH 3 1;EZR 14 1 17 NEH 4 1;EZR 15 1 19 NEH 5 1;EZR 16 1 19 NEH 6 1;EZR 17 1 72 NEH 7 1;EZR 18 1 18 NEH 8 1;EZR 19 1 37 NEH 9 1;EZR 20 1 40 NEH 10 1;EZR 21 1 36 NEH 11 1;EZR 22 1 47 NEH 12 1;EZR 23 1 31 NEH 13 1;2ES 3 1 36 EZA 1 1;2ES 4 1 52 EZA 2 1;2ES 5 1 56 EZA 3 1;2ES 6 1 59 EZA 4 1;2ES 7 1 35 EZA 5 1;2ES 7 106 35 EZA 5 36;2ES 8 1 63 EZA 6 1;2ES 9 1 47 EZA 7 1;2ES 10 1 60 EZA 8 1;2ES 11 1 46 EZA 9 1;2ES 12 1 51 EZA 10 1;2ES 13 1 58 EZA 11 1;2ES 14 1 48 EZA 12 1","GEN 31 55 1 GEN 32 1;GEN 32 1 32 GEN 32 2;GEN 49 31 1 GEN 49 31;GEN 49 31 1 GEN 49 32;GEN 49 32 1 GEN 49 33;GEN 50 22 1 GEN 50 22;GEN 50 22 1 GEN 50 23;GEN 50 23 3 GEN 50 24;EXO 8 1 4 EXO 7 26;EXO 8 5 28 EXO 8 1;EXO 22 1 1 EXO 21 37;EXO 22 2 30 EXO 22 1;EXO 40 13 1 EXO 40 13;EXO 40 13 1 EXO 40 14;EXO 40 13 1 EXO 40 15;EXO 40 14 23 EXO 40 16;LEV 6 1 7 LEV 5 20;LEV 6 8 23 LEV 6 1;LEV 26 45 1 LEV 26 45;LEV 26 45 1 LEV 26 46;NUM 11 34 1 NUM 11 34;NUM 11 34 1 NUM 11 35;NUM 13 1 1 NUM 12 16;NUM 13 2 33 NUM 13 1;NUM 16 36 15 NUM 17 1;NUM 17 1 13 NUM 17 16;NUM 20 28 1 NUM 20 28;NUM 20 29 1 NUM 20 28;NUM 20 30 1 NUM 20 29;NUM 26 1 1 NUM 25 19;NUM 26 1 1 NUM 26 1;DEU 12 32 1 DEU 13 1;DEU 13 1 18 DEU 13 2;DEU 22 30 1 DEU 23 1;DEU 23 1 25 DEU 23 2;DEU 29 1 1 DEU 28 69;DEU 29 2 28 DEU 29 1;JOS 4 23 1 JOS 4 23;JOS 4 24 1 JOS 4 23;JOS 4 25 1 JOS 4 24;JOS 5 14 1 JOS 5 14;JOS 5 15 1 JOS 5 14;JOS 5 16 1 JOS 5 15;JOS 21 36 1 JOS 21 36;JOS 21 36 1 JOS 21 37;JOS 21 37 1 JOS 21 38;JOS 21 37 1 JOS 21 39;JOS 21 38 6 JOS 21 40;JDG 5 31 1 JDG 5 31;JDG 5 32 1 JDG 5 31;JDG 21 24 1 JDG 21 24;JDG 21 24 1 JDG 21 25;1SA 20 43 1 1SA 21 1;1SA 21 1 15 1SA 21 2;2SA 18 33 1 2SA 19 1;2SA 19 1 43 2SA 19 2;1KI 4 21 14 1KI 5 1;1KI 5 1 18 1KI 5 15;2KI 11 21 1 2KI 12 1;2KI 12 1 21 2KI 12 2;1CH 6 1 15 1CH 5 27;1CH 6 16 66 1CH 6 1;1CH 11 46 1 1CH 11 46;1CH 11 46 1 1CH 11 47;1CH 12 4 1 1CH 12 4;1CH 12 4 1 1CH 12 5;1CH 12 5 36 1CH 12 6;1CH 20 7 1 1CH 20 7;1CH 20 7 1 1CH 20 8;2CH 2 1 1 2CH 1 18;2CH 2 2 17 2CH 2 1;2CH 14 1 1 2CH 13 23;2CH 14 2 14 2CH 14 1;NEH 3 30 1 NEH 3 30;NEH 3 30 1 NEH 3 31;NEH 3 31 1 NEH 3 32;NEH 4 1 6 NEH 3 33;NEH 4 7 17 NEH 4 1;NEH 7 67 1 NEH 7 67;NEH 7 68 1 NEH 7 67;NEH 7 69 5 NEH 7 68;NEH 9 38 1 NEH 10 1;NEH 10 1 39 NEH 10 2;NEH 12 33 1 NEH 12 33;NEH 12 33 1 NEH 12 34;NEH 12 34 13 NEH 12 35;JOB 16 4 1 JOB 16 4;JOB 16 5 1 JOB 16 4;JOB 16 6 18 JOB 16 5;JOB 39 31 5 JOB 40 1;JOB 40 1 27 JOB 40 6;JOB 40 28 1 JOB 41 1;JOB 41 1 25 JOB 41 2;JOB 42 16 1 JOB 42 16;JOB 42 16 1 JOB 42 17;PSA 1 0 7 PSA 1 0;PSA 2 0 12 PSA 2 0;PSA 2 12 1 PSA 2 12;PSA 2 13 1 PSA 2 12;PSA 3 0 10 PSA 3 0;PSA 4 0 9 PSA 4 0;PSA 4 9 1 PSA 4 9;PSA 4 10 1 PSA 4 9;PSA 5 0 14 PSA 5 0;PSA 6 0 12 PSA 6 0;PSA 7 0 19 PSA 7 0;PSA 8 0 11 PSA 8 0;PSA 9 0 22 PSA 9 0;PSA 9 22 1 PSA 10 0;PSA 9 22 18 PSA 10 1;PSA 10 0 2 PSA 11 0;PSA 10 2 1 PSA 11 1;PSA 10 3 6 PSA 11 2;PSA 11 0 10 PSA 12 0;PSA 12 0 2 PSA 13 0;PSA 12 1 1 PSA 13 2;PSA 12 2 1 PSA 13 3;PSA 12 3 1 PSA 13 3;PSA 12 4 3 PSA 13 4;PSA 13 0 8 PSA 14 0;PSA 14 0 2 PSA 15 0;PSA 14 2 1 PSA 15 2;PSA 14 3 1 PSA 15 2;PSA 14 3 1 PSA 15 3;PSA 14 4 2 PSA 15 4;PSA 15 0 10 PSA 16 0;PSA 15 10 1 PSA 16 10;PSA 15 10 1 PSA 16 11;PSA 16 0 16 PSA 17 0;PSA 17 0 52 PSA 18 0;PSA 18 0 16 PSA 19 0;PSA 19 0 11 PSA 20 0;PSA 20 0 15 PSA 21 0;PSA 21 0 33 PSA 22 0;PSA 22 0 7 PSA 23 0;PSA 23 0 11 PSA 24 0;PSA 24 0 23 PSA 25 0;PSA 25 0 13 PSA 26 0;PSA 26 0 15 PSA 27 0;PSA 27 0 10 PSA 28 0;PSA 28 0 12 PSA 29 0;PSA 29 0 14 PSA 30 0;PSA 30 0 26 PSA 31 0;PSA 31 0 12 PSA 32 0;PSA 32 0 23 PSA 33 0;PSA 33 0 24 PSA 34 0;PSA 34 0 29 PSA 35 0;PSA 35 0 14 PSA 36 0;PSA 36 0 41 PSA 37 0;PSA 37 0 24 PSA 38 0;PSA 38 0 15 PSA 39 0;PSA 39 0 19 PSA 40 0;PSA 40 0 15 PSA 41 0;PSA 41 0 13 PSA 42 0;PSA 42 0 6 PSA 43 0;PSA 43 0 22 PSA 44 0;PSA 43 22 1 PSA 44 22;PSA 43 22 1 PSA 44 23;PSA 43 23 4 PSA 44 24;PSA 44 0 19 PSA 45 0;PSA 45 0 13 PSA 46 0;PSA 46 0 11 PSA 47 0;PSA 47 0 16 PSA 48 0;PSA 48 0 22 PSA 49 0;PSA 49 0 24 PSA 50 0;PSA 50 0 22 PSA 51 0;PSA 51 0 12 PSA 52 0;PSA 52 0 8 PSA 53 0;PSA 53 0 10 PSA 54 0;PSA 54 0 25 PSA 55 0;PSA 55 0 11 PSA 56 0;PSA 55 11 1 PSA 56 11;PSA 55 11 1 PSA 56 12;PSA 55 12 2 PSA 56 13;PSA 56 0 13 PSA 57 0;PSA 57 0 13 PSA 58 0;PSA 58 0 19 PSA 59 0;PSA 59 0 15 PSA 60 0;PSA 60 0 10 PSA 61 0;PSA 61 0 14 PSA 62 0;PSA 62 0 13 PSA 63 0;PSA 63 0 12 PSA 64 0;PSA 64 0 15 PSA 65 0;PSA 65 0 21 PSA 66 0;PSA 66 0 9 PSA 67 0;PSA 67 0 37 PSA 68 0;PSA 68 0 38 PSA 69 0;PSA 69 0 7 PSA 70 0;PSA 70 0 25 PSA 71 0;PSA 71 0 21 PSA 72 0;PSA 72 0 29 PSA 73 0;PSA 73 0 24 PSA 74 0;PSA 74 0 12 PSA 75 0;PSA 75 0 14 PSA 76 0;PSA 76 0 22 PSA 77 0;PSA 77 0 73 PSA 78 0;PSA 78 0 14 PSA 79 0;PSA 79 0 21 PSA 80 0;PSA 80 0 18 PSA 81 0;PSA 81 0 9 PSA 82 0;PSA 82 0 20 PSA 83 0;PSA 83 0 14 PSA 84 0;PSA 84 0 15 PSA 85 0;PSA 85 0 18 PSA 86 0;PSA 86 0 8 PSA 87 0;PSA 87 0 20 PSA 88 0;PSA 88 0 54 PSA 89 0;PSA 89 0 18 PSA 90 0;PSA 90 0 17 PSA 91 0;PSA 91 0 17 PSA 92 0;PSA 92 0 6 PSA 93 0;PSA 93 0 24 PSA 94 0;PSA 94 0 12 PSA 95 0;PSA 95 0 14 PSA 96 0;PSA 96 0 13 PSA 97 0;PSA 97 0 10 PSA 98 0;PSA 98 0 10 PSA 99 0;PSA 99 0 6 PSA 100 0;PSA 100 0 9 PSA 101 0;PSA 101 0 30 PSA 102 0;PSA 102 0 23 PSA 103 0;PSA 103 0 36 PSA 104 0;PSA 104 0 46 PSA 105 0;PSA 105 0 49 PSA 106 0;PSA 106 0 44 PSA 107 0;PSA 107 0 15 PSA 108 0;PSA 108 0 32 PSA 109 0;PSA 109 0 8 PSA 110 0;PSA 110 0 11 PSA 111 0;PSA 111 0 11 PSA 112 0;PSA 112 0 10 PSA 113 0;PSA 113 0 9 PSA 114 0;PSA 113 9 1 PSA 115 0;PSA 113 9 18 PSA 115 1;PSA 114 1 9 PSA 116 1;PSA 115 10 10 PSA 116 10;PSA 116 0 3 PSA 117 0;PSA 117 0 30 PSA 118 0;PSA 118 0 177 PSA 119 0;PSA 119 0 8 PSA 120 0;PSA 120 0 9 PSA 121 0;PSA 121 0 10 PSA 122 0;PSA 122 0 5 PSA 123 0;PSA 123 0 9 PSA 124 0;PSA 124 0 6 PSA 125 0;PSA 125 0 7 PSA 126 0;PSA 126 0 6 PSA 127 0;PSA 127 0 7 PSA 128 0;PSA 128 0 9 PSA 129 0;PSA 129 0 9 PSA 130 0;PSA 130 0 4 PSA 131 0;PSA 131 0 19 PSA 132 0;PSA 132 0 4 PSA 133 0;PSA 133 0 4 PSA 134 0;PSA 134 0 22 PSA 135 0;PSA 135 0 27 PSA 136 0;PSA 136 0 10 PSA 137 0;PSA 137 0 9 PSA 138 0;PSA 138 0 25 PSA 139 0;PSA 139 0 15 PSA 140 0;PSA 140 0 11 PSA 141 0;PSA 141 0 9 PSA 142 0;PSA 142 0 13 PSA 143 0;PSA 143 0 16 PSA 144 0;PSA 144 0 22 PSA 145 0;PSA 145 0 2 PSA 146 0;PSA 145 2 1 PSA 146 1;PSA 145 2 1 PSA 146 2;PSA 145 3 8 PSA 146 3;PSA 146 0 12 PSA 147 0;PSA 147 12 9 PSA 147 12;PSA 148 0 15 PSA 148 0;PSA 149 0 10 PSA 149 0;PSA 150 0 7 PSA 150 0;ECC 7 1 1 ECC 6 12;ECC 7 2 29 ECC 7 1;SNG 1 1 1 SNG 1 1;SNG 1 1 16 SNG 1 2;SNG 5 17 1 SNG 6 1;SNG 6 1 11 SNG 6 2;SNG 6 12 1 SNG 7 1;SNG 7 1 1 SNG 7 1;SNG 7 1 1 SNG 7 2;SNG 7 2 12 SNG 7 3;ISA 8 22 1 ISA 8 22;ISA 8 22 1 ISA 8 23;ISA 9 1 1 ISA 8 23;ISA 9 2 20 ISA 9 1;ISA 9 20 1 ISA 9 19;ISA 9 20 1 ISA 9 20;ISA 9 21 1 ISA 9 20;ISA 63 19 1 ISA 63 19;ISA 64 1 1 ISA 63 19;ISA 64 2 11 ISA 64 1;JER 9 1 1 JER 8 23;JER 9 2 25 JER 9 1;JER 37 4 1 JER 37 4;JER 37 4 1 JER 37 5;JER 37 5 16 JER 37 6;EZK 2 9 1 EZK 2 9;EZK 2 9 1 EZK 2 10;EZK 20 45 5 EZK 21 1;EZK 21 1 32 EZK 21 6;DAN 3 24 67 S3Y 1 1;DAN 3 91 10 DAN 3 24;DAN 5 31 1 DAN 6 1;DAN 6 1 28 DAN 6 2;DAN 13 1 64 SUS 1 1;DAN 13 65 1 BEL 1 1;DAN 14 1 1 BEL 1 1;DAN 14 2 40 BEL 1 2;HOS 1 10 2 HOS 2 1;HOS 2 1 22 HOS 2 3;HOS 2 23 1 HOS 2 25;HOS 2 24 1 HOS 2 25;HOS 11 12 1 HOS 12 1;HOS 12 1 14 HOS 12 2;JOL 2 28 5 JOL 3 1;JOL 3 1 21 JOL 4 1;AMO 6 10 1 AMO 6 10;AMO 6 11 1 AMO 6 10;AMO 6 12 4 AMO 6 11;MIC 5 1 1 MIC 4 14;MIC 5 2 9 MIC 5 1;MIC 5 11 1 MIC 5 10;MIC 5 11 1 MIC 5 11;JON 1 17 1 JON 2 1;JON 2 1 10 JON 2 2;NAM 1 15 1 NAM 2 1;NAM 2 1 13 NAM 2 2;HAG 2 1 1 HAG 1 15;HAG 2 2 23 HAG 2 1;ZEC 1 18 4 ZEC 2 1;ZEC 2 1 13 ZEC 2 5;MAL 4 1 6 MAL 3 19;MAT 17 15 12 MAT 17 16;MRK 4 40 1 MRK 4 40;MRK 4 40 1 MRK 4 41;MRK 8 39 1 MRK 9 1;MRK 9 1 49 MRK 9 2;JHN 6 51 1 JHN 6 51;JHN 6 52 1 JHN 6 51;JHN 6 53 20 JHN 6 52;ACT 7 55 1 ACT 7 55;ACT 7 55 1 ACT 7 56;ACT 7 56 4 ACT 7 57;ACT 14 6 1 ACT 14 6;ACT 14 6 1 ACT 14 7;ACT 14 7 21 ACT 14 8;WIS 2 24 1 WIS 2 24;WIS 2 25 1 WIS 2 24;WIS 5 13 1 WIS 5 13;WIS 5 14 1 WIS 5 13;WIS 5 15 10 WIS 5 14;WIS 6 2 20 WIS 6 1;WIS 6 22 1 WIS 6 21;WIS 6 23 1 WIS 6 21;WIS 6 24 4 WIS 6 22;WIS 9 18 1 WIS 9 18;WIS 9 19 1 WIS 9 18;WIS 11 5 1 WIS 11 5;WIS 11 6 1 WIS 11 5;WIS 11 7 21 WIS 11 6;WIS 19 12 1 WIS 19 12;WIS 19 12 1 WIS 19 13;WIS 19 13 7 WIS 19 14;WIS 19 20 1 WIS 19 21;WIS 19 20 1 WIS 19 22;BAR 6 1 72 LJE 1 1;1MA 1 4 1 1MA 1 4;1MA 1 5 1 1MA 1 4;1MA 1 6 26 1MA 1 5;1MA 1 31 1 1MA 1 30;1MA 1 32 1 1MA 1 30;1MA 1 33 3 1MA 1 31;1MA 1 36 1 1MA 1 34;1MA 1 36 1 1MA 1 35;1MA 1 37 1 1MA 1 35;1MA 1 38 9 1MA 1 36;1MA 1 47 1 1MA 1 45;1MA 1 48 1 1MA 1 45;1MA 1 49 19 1MA 1 46;1MA 12 53 1 1MA 12 53;1MA 12 54 1 1MA 12 53;1MA 13 52 1 1MA 13 52;1MA 13 53 1 1MA 13 52;1MA 13 54 1 1MA 13 53;2MA 2 18 1 2MA 2 18;2MA 2 19 1 2MA 2 18;2MA 2 20 14 2MA 2 19;2MA 12 45 1 2MA 12 45;2MA 12 46 1 2MA 12 45;2MA 15 36 1 2MA 15 36;2MA 15 37 1 2MA 15 36;2MA 15 38 3 2MA 15 37;1ES 1 4 1 1ES 1 3;1ES 1 4 1 1ES 1 4;1ES 1 5 1 1ES 1 4;1ES 1 5 1 1ES 1 5;1ES 1 10 1 1ES 1 10;1ES 1 10 1 1ES 1 11;1ES 1 11 1 1ES 1 12;1ES 1 12 1 1ES 1 13;1ES 1 13 1 1ES 1 13;1ES 1 13 1 1ES 1 14;1ES 1 14 1 1ES 1 14;1ES 1 15 1 1ES 1 15;1ES 1 16 1 1ES 1 15;1ES 1 17 1 1ES 1 16;1ES 1 18 1 1ES 1 16;1ES 1 19 32 1ES 1 17;1ES 1 51 1 1ES 1 49;1ES 1 52 1 1ES 1 49;1ES 1 53 6 1ES 1 50;1ES 2 1 1 1ES 2 1;1ES 2 2 1 1ES 2 1;1ES 2 3 1 1ES 2 2;1ES 2 4 1 1ES 2 2;1ES 2 5 1 1ES 2 3;1ES 2 6 1 1ES 2 4;1ES 2 7 1 1ES 2 4;1ES 2 8 1 1ES 2 5;1ES 2 9 1 1ES 2 6;1ES 2 10 1 1ES 2 7;1ES 2 11 1 1ES 2 8;1ES 2 12 1 1ES 2 8;1ES 2 13 1 1ES 2 9;1ES 2 13 1 1ES 2 10;1ES 2 14 1 1ES 2 11;1ES 2 15 1 1ES 2 11;1ES 2 16 4 1ES 2 12;1ES 2 20 1 1ES 2 16;1ES 2 21 1 1ES 2 16;1ES 2 22 1 1ES 2 17;1ES 2 23 1 1ES 2 17;1ES 2 24 1 1ES 2 18;1ES 2 25 1 1ES 2 19;1ES 2 26 1 1ES 2 20;1ES 2 26 1 1ES 2 21;1ES 2 27 1 1ES 2 21;1ES 2 27 1 1ES 2 22;1ES 2 28 1 1ES 2 23;1ES 2 29 1 1ES 2 24;1ES 2 30 1 1ES 2 25;1ES 2 30 1 1ES 2 26;1ES 3 14 1 1ES 3 14;1ES 3 15 1 1ES 3 14;1ES 3 16 1 1ES 3 15;1ES 3 17 1 1ES 3 16;1ES 3 17 1 1ES 3 17;1ES 4 10 1 1ES 4 10;1ES 4 10 1 1ES 4 11;1ES 4 11 1 1ES 4 11;1ES 4 33 1 1ES 4 33;1ES 4 33 1 1ES 4 34;1ES 4 39 1 1ES 4 39;1ES 4 40 1 1ES 4 39;1ES 4 40 1 1ES 4 40;1ES 5 41 1 1ES 5 41;1ES 5 42 1 1ES 5 41;1ES 5 43 11 1ES 5 42;1ES 5 54 1 1ES 5 53;1ES 5 55 1 1ES 5 53;1ES 5 56 1 1ES 5 54;1ES 5 57 1 1ES 5 55;1ES 5 58 1 1ES 5 56;1ES 5 58 1 1ES 5 57;1ES 5 59 1 1ES 5 57;1ES 5 60 1 1ES 5 57;1ES 5 61 12 1ES 5 58;1ES 5 73 1 1ES 5 70;1ES 5 73 1 1ES 5 71;1ES 6 8 1 1ES 6 8;1ES 6 9 1 1ES 6 8;1ES 6 10 25 1ES 6 9;1ES 8 5 1 1ES 8 5;1ES 8 6 1 1ES 8 5;1ES 8 6 1 1ES 8 6;1ES 8 13 1 1ES 8 13;1ES 8 14 1 1ES 8 13;1ES 8 14 1 1ES 8 14;1ES 8 19 1 1ES 8 19;1ES 8 20 1 1ES 8 19;1ES 8 20 1 1ES 8 20;1ES 8 43 1 1ES 8 43;1ES 8 44 1 1ES 8 43;1ES 8 45 5 1ES 8 44;1ES 8 50 1 1ES 8 49;1ES 8 50 1 1ES 8 50;1ES 8 56 1 1ES 8 56;1ES 8 57 1 1ES 8 56;1ES 8 58 5 1ES 8 57;1ES 8 63 1 1ES 8 62;1ES 8 64 1 1ES 8 62;1ES 8 65 1 1ES 8 63;1ES 8 66 1 1ES 8 63;1ES 8 67 19 1ES 8 64;1ES 8 86 1 1ES 8 83;1ES 8 86 1 1ES 8 84;1ES 8 87 1 1ES 8 84;1ES 8 88 5 1ES 8 85;1ES 8 93 1 1ES 8 90;1ES 8 94 1 1ES 8 90;1ES 8 95 1 1ES 8 91;1ES 8 96 1 1ES 8 92;2ES 3 1 36 EZA 1 1;2ES 4 1 52 EZA 2 1;2ES 5 1 56 EZA 3 1;2ES 6 1 59 EZA 4 1;2ES 7 1 35 EZA 5 1;2ES 7 106 35 EZA 5 36;2ES 8 1 63 EZA 6 1;2ES 9 1 47 EZA 7 1;2ES 10 1 60 EZA 8 1;2ES 11 1 46 EZA 9 1;2ES 12 1 51 EZA 10 1;2ES 13 1 58 EZA 11 1;2ES 14 1 48 EZA 12 1;DAG 1 1 21 DAN 1 1;DAG 2 1 49 DAN 2 1;DAG 3 24 29 S3Y 1 1;DAG 3 54 1 S3Y 1 33;DAG 3 55 1 S3Y 1 32;DAG 3 56 2 S3Y 1 34;DAG 3 58 1 S3Y 1 37;DAG 3 59 1 S3Y 1 36;DAG 3 60 31 S3Y 1 38;DAG 3 91 7 DAN 3 24;DAG 4 1 3 DAN 3 31;DAG 4 4 34 DAN 4 1;DAG 5 1 31 DAN 5 1;DAG 6 1 28 DAN 6 1;DAG 7 1 28 DAN 7 1;DAG 8 1 27 DAN 8 1;DAG 9 1 27 DAN 9 1;DAG 10 1 21 DAN 10 1;DAG 11 1 45 DAN 11 1;DAG 12 1 13 DAN 12 1"],t.w)
+B.nv=new A.i("DISTINCTIO PRIMJ.","DISTINCTIO PRIMA.")
+B.mK=new A.i("Distinctio secvnd","DISTINCTIO SECVNDA.")
+B.mo=new A.i("DISTINCTIO XIIL","DISTINCTIO XIII.")
+B.nc=new A.i("DISTINCTIO XXL","DISTINCTIO XXI.")
+B.mk=new A.i("DISTINCTIO XXIIL","DISTINCTIO XXIII.")
+B.nU=new A.i("DISTINCTIO XXXIIL","DISTINCTIO XXXIII.")
+B.n5=new A.i("DISTINCTIO XXXVL","DISTINCTIO XXXVI.")
+B.nt=new A.i("DISTINCTIO XXXVIL","DISTINCTIO XXXVII.")
+B.nQ=new A.i("DISTINCTIO XXXVIIL","DISTINCTIO XXXVIII.")
+B.ml=new A.i("DISTIMCTIO XLVII","DISTINCTIO XLVII.")
+B.jf=new A.bd([1070,B.nv,1602,B.mK,5203,B.mo,7405,B.nc,7652,B.mk,9813,B.nU,10483,B.n5,10717,B.nt,11290,B.nQ,13370,B.ml],t.uh)
+B.kp={"'s":0,"'S":1,"\u2019s":2,"\u2019S":3,"\u2019":4,"\u2018":5,"\xb4":6,"`":7,"\u201d":8,"\u201c":9,"''":10,"``":11,"\xb4\xb4":12,"\u201e":13,"\xbb":14,"\xab":15,"\u2018\u2018":16,"\u2019\u2019":17,"\uff1f":18,"\uff01":19,"\uff0c":20,"\uff1b":21,"\uff1a":22,"\u3002":23,"\u0964":24,"\u2026":25,"\u2014":26,"\u2013":27,"--":28,"---":29,"\u2014\u2014":30,"\u20ac":31,"\xa3":32,"\xa5":33,"\u0e3f":34,US$:35,C$:36,A$:37,"\u20ba":38,"\u20b9":39,"\u09f3":40,"\u20a9":41,Mex$:42,"\u20a3":43,"E\xa3":44}
+B.jg=new A.T(B.kp,["'s","'s","'s","'s","'","'","'","'",'"','"','"','"','"','"','"','"','"','"',"?","!",",",";",":",".",".","...","-","-","-","-","-","$","$","$","$","$","$","$","$","$","$","$","$","$","$"],t.w)
+B.kw={"\u0641\u064a":0,"\u0645\u0646":1,"\u0627\u0644\u064a":2,"\u0639\u0644\u064a":3,"\u0639\u0646":4,"\u0645\u0639":5,"\u062d\u062a\u064a":6,"\u0628\u064a\u0646":7,"\u0639\u0646\u062f":8,"\u0627\u0646":9,"\u0644\u0627":10,"\u0645\u0627":11,"\u0644\u0645":12,"\u0644\u0646":13,"\u0642\u062f":14,"\u0628\u0644":15,"\u0627\u0648":16,"\u062b\u0645":17,"\u0627\u0645":18,"\u0647\u0648":19,"\u0647\u064a":20,"\u0647\u0645":21,"\u0647\u0646":22,"\u0627\u0646\u062a":23,"\u0627\u0646\u062a\u0645":24,"\u0627\u0646\u0627":25,"\u0646\u062d\u0646":26,"\u0647\u0630\u0627":27,"\u0647\u0630\u0647":28,"\u0630\u0644\u0643":29,"\u062a\u0644\u0643":30,"\u0627\u0644\u0630\u064a":31,"\u0627\u0644\u062a\u064a":32,"\u0627\u0644\u0630\u064a\u0646":33,"\u0643\u0644":34,"\u064a\u0627":35}
+B.mw=new A.i("ADP","in")
+B.mv=new A.i("ADP","from")
+B.mx=new A.i("ADP","to")
+B.mz=new A.i("ADP","upon")
+B.ms=new A.i("ADP","about")
+B.mA=new A.i("ADP","with")
+B.my=new A.i("ADP","until")
+B.mu=new A.i("ADP","between")
+B.mt=new A.i("ADP","at")
+B.o0=new A.i("SCONJ","that/indeed")
+B.mW=new A.i("PART","not")
+B.nN=new A.i("PART","what/not")
+B.mB=new A.i("PART","did not")
+B.nz=new A.i("PART","will not")
+B.mV=new A.i("PART","indeed")
+B.mC=new A.i("CCONJ","rather")
 B.cu=new A.i("CCONJ","or")
-B.mB=new A.i("CCONJ","then")
-B.mW=new A.i("PRON","he")
-B.mX=new A.i("PRON","she")
-B.mH=new A.i("PRON","they (m.)")
-B.nc=new A.i("PRON","they (f.)")
-B.mZ=new A.i("PRON","you")
-B.mK=new A.i("PRON","you (pl.)")
-B.mV=new A.i("PRON","I")
-B.mY=new A.i("PRON","we")
-B.o4=new A.i("PRON","this (m.)")
-B.nu=new A.i("PRON","this (f.)")
-B.mc=new A.i("PRON","that (m.)")
-B.mb=new A.i("PRON","that (f.)")
-B.nk=new A.i("PRON","who/which (m.)")
-B.nh=new A.i("PRON","who/which (f.)")
-B.m9=new A.i("PRON","who/which (pl.)")
-B.o2=new A.i("DET","every/all")
-B.mS=new A.i("PART","O")
-B.jg=new A.T(B.kv,[B.mu,B.mt,B.mv,B.mx,B.mq,B.my,B.mw,B.ms,B.mr,B.nZ,B.mU,B.nL,B.mz,B.nx,B.mT,B.mA,B.cu,B.mB,B.cu,B.mW,B.mX,B.mH,B.nc,B.mZ,B.mK,B.mV,B.mY,B.o4,B.nu,B.mc,B.mb,B.nk,B.nh,B.m9,B.o2,B.mS],t.xM)
+B.mD=new A.i("CCONJ","then")
+B.mY=new A.i("PRON","he")
+B.mZ=new A.i("PRON","she")
+B.mJ=new A.i("PRON","they (m.)")
+B.ne=new A.i("PRON","they (f.)")
+B.n0=new A.i("PRON","you")
+B.mM=new A.i("PRON","you (pl.)")
+B.mX=new A.i("PRON","I")
+B.n_=new A.i("PRON","we")
+B.o6=new A.i("PRON","this (m.)")
+B.nw=new A.i("PRON","this (f.)")
+B.md=new A.i("PRON","that (m.)")
+B.mc=new A.i("PRON","that (f.)")
+B.nm=new A.i("PRON","who/which (m.)")
+B.nj=new A.i("PRON","who/which (f.)")
+B.ma=new A.i("PRON","who/which (pl.)")
+B.o4=new A.i("DET","every/all")
+B.mU=new A.i("PART","O")
+B.jh=new A.T(B.kw,[B.mw,B.mv,B.mx,B.mz,B.ms,B.mA,B.my,B.mu,B.mt,B.o0,B.mW,B.nN,B.mB,B.nz,B.mV,B.mC,B.cu,B.mD,B.cu,B.mY,B.mZ,B.mJ,B.ne,B.n0,B.mM,B.mX,B.n_,B.o6,B.nw,B.md,B.mc,B.nm,B.nj,B.ma,B.o4,B.mU],t.xM)
 B.aX=new A.bd([0,B.ag,8,B.be,12,B.bf,14,B.bg,93,B.aH,95,B.bh],A.ax("bd<b,ei>"))
-B.k9={self_attn_layer_norm:0,encoder_attn_layer_norm:1,final_layer_norm:2,fc1:3,fc2:4}
-B.jh=new A.T(B.k9,["attn_ln","cross_ln","ffn_ln","ffn_up","ffn_down"],t.w)
-B.k0={ADP:0,CCONJ:1,SCONJ:2,PROPN:3,PART:4,PUNCT:5,SPACE:6,SYM:7,X:8}
-B.ji=new A.T(B.k0,["prep","conj","conj","name","ptcl","","","",""],t.w)
+B.ka={self_attn_layer_norm:0,encoder_attn_layer_norm:1,final_layer_norm:2,fc1:3,fc2:4}
+B.ji=new A.T(B.ka,["attn_ln","cross_ln","ffn_ln","ffn_up","ffn_down"],t.w)
+B.k1={ADP:0,CCONJ:1,SCONJ:2,PROPN:3,PART:4,PUNCT:5,SPACE:6,SYM:7,X:8}
+B.jj=new A.T(B.k1,["prep","conj","conj","name","ptcl","","","",""],t.w)
 B.b_={GEN:0,EXO:1,LEV:2,NUM:3,DEU:4,JOS:5,JDG:6,RUT:7,"1SA":8,"2SA":9,"1KI":10,"2KI":11,"1CH":12,"2CH":13,EZR:14,NEH:15,EST:16,JOB:17,PSA:18,PRO:19,ECC:20,SNG:21,ISA:22,JER:23,LAM:24,EZK:25,DAN:26,HOS:27,JOL:28,AMO:29,OBA:30,JON:31,MIC:32,NAM:33,HAB:34,ZEP:35,HAG:36,ZEC:37,MAL:38,TOB:39,JDT:40,WIS:41,SIR:42,BAR:43,LJE:44,SUS:45,BEL:46,"1MA":47,"2MA":48,"3MA":49,"4MA":50,"1ES":51,ODA:52,PSS:53,SusTh:54,DanTh:55,BelTh:56,MAT:57,MRK:58,LUK:59,JHN:60,ACT:61,ROM:62,"1CO":63,"2CO":64,GAL:65,EPH:66,PHP:67,COL:68,"1TH":69,"2TH":70,"1TI":71,"2TI":72,TIT:73,PHM:74,HEB:75,JAS:76,"1PE":77,"2PE":78,"1JN":79,"2JN":80,"3JN":81,JUD:82,REV:83}
 B.bX=new A.T(B.b_,["Gen\xe8se","Exode","L\xe9vitique","Nombres","Deut\xe9ronome","Josu\xe9","Juges","Ruth","1 Samuel","2 Samuel","1 Rois","2 Rois","1 Chroniques","2 Chroniques","Esdras","N\xe9h\xe9mie","Esther","Job","Psaumes","Proverbes","Eccl\xe9siaste","Cantique des cantiques","\xc9sa\xefe","J\xe9r\xe9mie","Lamentations","\xc9z\xe9chiel","Daniel","Os\xe9e","Jo\xebl","Amos","Abdias","Jonas","Mich\xe9e","Nahum","Habacuc","Sophonie","Agg\xe9e","Zacharie","Malachie","Tobie","Judith","Sagesse","Siracide","Baruch","Lettre de J\xe9r\xe9mie","Suzanne","Bel et le Dragon","1 Maccab\xe9es","2 Maccab\xe9es","3 Maccab\xe9es","4 Maccab\xe9es","1 Esdras","Odes","Psaumes de Salomon","Suzanne (Th\xe9odotion)","Daniel (Th\xe9odotion)","Bel (Th\xe9odotion)","Matthieu","Marc","Luc","Jean","Actes","Romains","1 Corinthiens","2 Corinthiens","Galates","\xc9ph\xe9siens","Philippiens","Colossiens","1 Thessaloniciens","2 Thessaloniciens","1 Timoth\xe9e","2 Timoth\xe9e","Tite","Phil\xe9mon","H\xe9breux","Jacques","1 Pierre","2 Pierre","1 Jean","2 Jean","3 Jean","Jude","Apocalypse"],t.w)
 B.bY=new A.T(B.b_,["Genesis","Exodus","Levitikus","Numeri","Deuteronomium","Josua","Richter","Rut","1 Samuel","2 Samuel","1 K\xf6nige","2 K\xf6nige","1 Chronik","2 Chronik","Esra","Nehemia","Ester","Ijob","Psalmen","Spr\xfcche","Kohelet","Hoheslied","Jesaja","Jeremia","Klagelieder","Ezechiel","Daniel","Hosea","Joel","Amos","Obadja","Jona","Micha","Nahum","Habakuk","Zefanja","Haggai","Sacharja","Maleachi","Tobit","Judit","Weisheit","Jesus Sirach","Baruch","Brief des Jeremia","Susanna","Bel und der Drache","1 Makkab\xe4er","2 Makkab\xe4er","3 Makkab\xe4er","4 Makkab\xe4er","1 Esdras","Oden","Psalmen Salomos","Susanna (Theodotion)","Daniel (Theodotion)","Bel (Theodotion)","Matth\xe4us","Markus","Lukas","Johannes","Apostelgeschichte","R\xf6mer","1 Korinther","2 Korinther","Galater","Epheser","Philipper","Kolosser","1 Thessalonicher","2 Thessalonicher","1 Timotheus","2 Timotheus","Titus","Philemon","Hebr\xe4er","Jakobus","1 Petrus","2 Petrus","1 Johannes","2 Johannes","3 Johannes","Judas","Offenbarung"],t.w)
 B.bZ=new A.T(B.b_,["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms","Proverbs","Ecclesiastes","Song of Songs","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi","Tobit","Judith","Wisdom","Sirach","Baruch","Letter of Jeremiah","Susanna","Bel and the Dragon","1 Maccabees","2 Maccabees","3 Maccabees","4 Maccabees","1 Esdras","Odes","Psalms of Solomon","Susanna (Theodotion)","Daniel (Theodotion)","Bel (Theodotion)","Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"],t.w)
-B.m7={a:0,c:1,d:2,o:3,t:4,u:5}
-B.hC=s(["ct","cta","um","un"],t.s)
-B.hF=s(["e","em","en","t"],t.s)
-B.hB=s(["ct","c"],t.s)
-B.iB=s(["u","un"],t.s)
-B.iy=s(["tur","ter","ti"],t.s)
-B.im=s(["o","on"],t.s)
-B.jl=new A.T(B.m7,[B.hC,B.hF,B.hB,B.iB,B.iy,B.im],t.mJ)
-B.kY={"\u03b1":0,"\u03b2":1,"\u03b3":2,"\u03b4":3,"\u03b5":4,"\u03b6":5,"\u03b7":6,"\u03b8":7,"\u03b9":8,"\u03ba":9,"\u03bb":10,"\u03bc":11,"\u03bd":12,"\u03be":13,"\u03bf":14,"\u03c0":15,"\u03c1":16,"\u03c3":17,"\u03c2":18,"\u03c4":19,"\u03c5":20,"\u03c6":21,"\u03c7":22,"\u03c8":23,"\u03c9":24}
-B.jm=new A.T(B.kY,["a","b","g","d","e","z","\u0113","th","i","k","l","m","n","x","o","p","r","s","s","t","y","ph","ch","ps","\u014d"],t.w)
-B.kg={lemma:0,pos:1,morph:2,strong:3,gloss:4,greek:5,translit:6}
-B.jn=new A.T(B.kg,["lemma","pos","morph","strongnumberx","gloss","greek","transliteration"],t.w)
+B.m8={a:0,c:1,d:2,o:3,t:4,u:5}
+B.hE=s(["ct","cta","um","un"],t.s)
+B.hH=s(["e","em","en","t"],t.s)
+B.hD=s(["ct","c"],t.s)
+B.iC=s(["u","un"],t.s)
+B.iz=s(["tur","ter","ti"],t.s)
+B.ip=s(["o","on"],t.s)
+B.jm=new A.T(B.m8,[B.hE,B.hH,B.hD,B.iC,B.iz,B.ip],t.mJ)
+B.kZ={"\u03b1":0,"\u03b2":1,"\u03b3":2,"\u03b4":3,"\u03b5":4,"\u03b6":5,"\u03b7":6,"\u03b8":7,"\u03b9":8,"\u03ba":9,"\u03bb":10,"\u03bc":11,"\u03bd":12,"\u03be":13,"\u03bf":14,"\u03c0":15,"\u03c1":16,"\u03c3":17,"\u03c2":18,"\u03c4":19,"\u03c5":20,"\u03c6":21,"\u03c7":22,"\u03c8":23,"\u03c9":24}
+B.jn=new A.T(B.kZ,["a","b","g","d","e","z","\u0113","th","i","k","l","m","n","x","o","p","r","s","s","t","y","ph","ch","ps","\u014d"],t.w)
+B.kh={lemma:0,pos:1,morph:2,strong:3,gloss:4,greek:5,translit:6}
+B.jo=new A.T(B.kh,["lemma","pos","morph","strongnumberx","gloss","greek","transliteration"],t.w)
 B.c_=new A.bd([1614,"a",1615,"u",1616,"i",1611,"an",1612,"un",1613,"in"],t.sr)
-B.rn=new A.T(B.C,[],A.ax("T<c,f<b>>"))
-B.jr=new A.T(B.C,[],A.ax("T<c,E>"))
+B.rp=new A.T(B.C,[],A.ax("T<c,f<b>>"))
+B.js=new A.T(B.C,[],A.ax("T<c,E>"))
 B.x=new A.T(B.C,[],t.w)
 B.a6=new A.T(B.C,[],A.ax("T<c,x>"))
-B.js=new A.T(B.C,[],t.hq)
-B.jo=new A.T(B.C,[],A.ax("T<c,eq?>"))
-B.ju=new A.T(B.C,[],A.ax("T<c,+bbox,id,surfaceId(c,c,c)>"))
-B.jt=new A.T(B.C,[],A.ax("T<c,+height,id,image,n,width(c?,c,c,c,c?)>"))
+B.jt=new A.T(B.C,[],t.hq)
+B.jp=new A.T(B.C,[],A.ax("T<c,eq?>"))
+B.jv=new A.T(B.C,[],A.ax("T<c,+bbox,id,surfaceId(c,c,c)>"))
+B.ju=new A.T(B.C,[],A.ax("T<c,+height,id,image,n,width(c?,c,c,c,c?)>"))
 B.c1=new A.T(B.C,[],A.ax("T<b,f<f<b>>>"))
-B.jp=new A.T(B.C,[],A.ax("T<b,f<b>>"))
+B.jq=new A.T(B.C,[],A.ax("T<b,f<b>>"))
 B.c0=new A.T(B.C,[],A.ax("T<E?,E?>"))
-B.jq=new A.T(B.C,[],A.ax("T<+(b,b),x>"))
-B.k8={hbo:0,he:1,arc:2,ar:3,grc:4}
-B.c2=new A.T(B.k8,["wlc","mishnah","sefaria.yerushalmi.shabbat","vandyck","sblgnt"],t.w)
-B.lw={I:0,V:1,X:2,L:3,C:4,D:5,M:6}
-B.ao=new A.T(B.lw,[1,5,10,50,100,500,1000],t.hq)
-B.lu={hebrew:0,arabic:1}
-B.k7={"\u05d5":0,"\u05d4":1,"\u05d1":2,"\u05db":3,"\u05dc":4,"\u05de":5,"\u05e9":6}
-B.a1=new A.Z(B.k7,7,t.M)
-B.lG={"\u0648":0,"\u0641":1,"\u0628":2,"\u0644":3,"\u0643":4,"\u0633":5,"\u0627":6}
-B.q9=new A.Z(B.lG,7,t.M)
-B.jw=new A.T(B.lu,[B.a1,B.q9],A.ax("T<c,b2<c>>"))
-B.jx=new A.bd([1608,"v",1579,"s\u0331",1584,"\u1e95",1590,"\u017c"],t.sr)
-B.m3={")":0,"(":1,"/":2,"\\":3,"=":4,"|":5,"+":6}
-B.jy=new A.T(B.m3,["\u0313","\u0314","\u0301","\u0300","\u0342","\u0345","\u0308"],t.w)
-B.kt={n:0,v:1,a:2,d:3,l:4,g:5,c:6,b:7,r:8,p:9,m:10,i:11}
-B.jz=new A.T(B.kt,["noun","verb","adj","adv","det","ptcl","conj","conj","prep","pron","num","intj"],t.w)
-B.kp={un:0,prim:1,secund:2,alter:3,terti:4,quart:5,quint:6,sext:7,septim:8,octav:9,non:10,decim:11,undecim:12,duodecim:13,duodevigesim:14,duodevicesim:15,undevigesim:16,undevicesim:17,vigesim:18,vicesim:19,trigesim:20,tricesim:21,quadragesim:22}
-B.jA=new A.T(B.kp,[1,1,2,2,3,4,5,6,7,8,9,10,11,12,18,18,19,19,20,20,30,30,40],t.hq)
-B.kn={GEN:0,EXO:1,LEV:2,NUM:3,DEU:4,JOS:5,JDG:6,RUT:7,"1SA":8,"2SA":9,"1KI":10,"2KI":11,"1CH":12,"2CH":13,EZR:14,NEH:15,EST:16,JOB:17,PSA:18,PRO:19,ECC:20,SNG:21,ISA:22,JER:23,LAM:24,EZK:25,DAN:26,HOS:27,JOL:28,AMO:29,OBA:30,JON:31,MIC:32,NAM:33,HAB:34,ZEP:35,HAG:36,ZEC:37,MAL:38,TOB:39,JDT:40,WIS:41,SIR:42,BAR:43,LJE:44,SUS:45,BEL:46,"1MA":47,"2MA":48,"3MA":49,"4MA":50,"1ES":51,ODA:52,PSS:53,MAT:54,MRK:55,LUK:56,JHN:57,ACT:58,ROM:59,"1CO":60,"2CO":61,GAL:62,EPH:63,PHP:64,COL:65,"1TH":66,"2TH":67,"1TI":68,"2TI":69,TIT:70,PHM:71,HEB:72,JAS:73,"1PE":74,"2PE":75,"1JN":76,"2JN":77,"3JN":78,JUD:79,REV:80}
-B.c3=new A.T(B.kn,["Gen Gn Genesis Gen\xe8se 1Mose","Ex Exod Exodus Exode 2Mose","Lev Lv Leviticus L\xe9vitique 3Mose","Num Nm Nb Numbers Numeri Nombres 4Mose","Deut Dtn Dt Deuteronomy Deuteronomium Deut\xe9ronome 5Mose","Josh Jos Joshua Josua Josu\xe9","Judg Ri Judges Richter Juges Jdc Idc","Ruth Rut Ru Rt","1Sam 1Samuel 1Kgdms 1Sm 1Rg","2Sam 2Samuel 2Kgdms 2Sm 2Rg","1Kgs 1K\xf6n 1Kings 1K\xf6nige 1Rois 1R 3Kgdms 3Rg","2Kgs 2K\xf6n 2Kings 2K\xf6nige 2Rois 2R 4Kgdms 4Rg","1Chr 1Chronicles 1Chronik 1Chroniques 1Par","2Chr 2Chronicles 2Chronik 2Chroniques 2Par","Ezra Esr Esra Esdras","Neh Nehemiah Nehemia N\xe9h\xe9mie","Esth Est Esther Ester","Job Ijob Hiob Hi Jb Iob","Ps Pss Psalm Psalms Psalmen Psaumes","Prov Spr Proverbs Spr\xfcche Proverbes Prv","Eccl Koh Qoh Ecclesiastes Kohelet Eccl\xe9siaste Prediger Ecl","Song Hld Cant Cantique Hoheslied Ct SongofSongs SongofSolomon Cantiquedescantiques Canticumcanticorum","Isa Jes Isaiah Jesaja \xc9sa\xefe Isa\xefe Is Es","Jer Jeremiah Jeremia J\xe9r\xe9mie Jr Ier","Lam Klgl Lamentations Klagelieder","Ezek Ez Ezekiel Ezechiel \xc9z\xe9chiel Hesekiel","Dan Dn Daniel","Hos Hosea Os\xe9e Os","Joel Jo\xebl Jl Ioel","Amos Am","Obad Obd Obadiah Obadja Abdias Abd","Jonah Jona Jonas Ion","Mic Mi Micah Micha Mich\xe9e","Nah Nahum Na","Hab Habakkuk Habakuk Habacuc","Zeph Zef Zephaniah Zefanja Sophonie So Soph","Hag Haggai Agg\xe9e Agg","Zech Sach Zechariah Sacharja Zacharie Za","Mal Malachi Maleachi Malachie","Tob Tobit Tobie Tb","Jdt Judith Judit","Wis Weish Wisdom Weisheit Sagesse Sg Sap","Sir Sirach Siracide Si JesusSirach Ecclesiasticus","Bar Baruch","EpJer","Sus Susanna Suzanne","Bel","1Macc 1Makk 1Makkab\xe4er 1Maccabees 1Maccab\xe9es 1Mcc","2Macc 2Makk 2Makkab\xe4er 2Maccabees 2Maccab\xe9es 2Mcc","3Macc 3Makk 3Makkab\xe4er 3Maccabees 3Maccab\xe9es","4Macc 4Makk 4Makkab\xe4er 4Maccabees 4Maccab\xe9es","1Esd 1Esdras","Odes Oden","PssSol","Matt Mt Matthew Matth\xe4us Matthieu","Mark Mk Mr Markus Marc Mc","Luke Lk Lukas Luc Lc","John Joh Jn Johannes Jean Jo Io","Acts Actes Ac Apg Apostelgeschichte","Rom R\xf6m Romans R\xf6mer Romains Rm","1Cor 1Kor 1Corinthians 1Korinther 1Corinthiens","2Cor 2Kor 2Corinthians 2Korinther 2Corinthiens","Gal Ga Galatians Galater Galates","Eph Ep Ephesians Epheser \xc9ph\xe9siens","Phil Ph Philippians Philipper Philippiens","Col Kol Colossians Kolosser Colossiens","1Thess 1Thessalonians 1Thessalonicher 1Thessaloniciens","2Thess 2Thessalonians 2Thessalonicher 2Thessaloniciens","1Tim 1Timothy 1Timotheus 1Timoth\xe9e 1Tm","2Tim 2Timothy 2Timotheus 2Timoth\xe9e 2Tm","Titus Tite Tit Tt","Phlm Philemon Phil\xe9mon","Heb Hebr Hebrews Hebr\xe4er H\xe9breux Hbr","Jas Jak James Jakobus Jacques Jac Iac","1Pet 1Petr 1Peter 1Petrus 1Pierre 1Pt","2Pet 2Petr 2Peter 2Petrus 2Pierre 2Pt","1John 1Joh 1Johannes 1Jean 1Jn 1Jo 1Io","2John 2Joh 2Johannes 2Jean 2Jn 2Jo 2Io","3John 3Joh 3Johannes 3Jean 3Jn 3Jo 3Io","Jude Jud Judas Iud","Rev Offb Apk Ap Revelation Offenbarung Apocalypse Apc Apoc"],t.w)
-B.m_={PER:0,PERSON:1,LOC:2,GPE:3,FAC:4,NORP:5,ORG:6,MISC:7,WORK_OF_ART:8,EVENT:9,LAW:10,PRODUCT:11}
-B.c4=new A.T(B.m_,["person","person","place","place","place","people","other","other","other","other","other","other"],t.w)
-B.ki={GEN:0,EXO:1,LEV:2,NUM:3,DEU:4}
-B.c5=new A.T(B.ki,["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"],t.w)
-B.kz={IS_ALPHA:0,IS_ASCII:1,IS_DIGIT:2,IS_LOWER:3,IS_PUNCT:4,IS_SPACE:5,IS_TITLE:6,IS_UPPER:7,LIKE_URL:8,LIKE_NUM:9,LIKE_EMAIL:10,IS_STOP:11,IS_OOV_DEPRECATED:12,IS_BRACKET:13,IS_QUOTE:14,IS_LEFT_PUNCT:15,IS_RIGHT_PUNCT:16,IS_CURRENCY:17,FLAG19:18,FLAG20:19,FLAG21:20,FLAG22:21,FLAG23:22,FLAG24:23,FLAG25:24,FLAG26:25,FLAG27:26,FLAG28:27,FLAG29:28,FLAG30:29,FLAG31:30,FLAG32:31,FLAG33:32,FLAG34:33,FLAG35:34,FLAG36:35,FLAG37:36,FLAG38:37,FLAG39:38,FLAG40:39,FLAG41:40,FLAG42:41,FLAG43:42,FLAG44:43,FLAG45:44,FLAG46:45,FLAG47:46,FLAG48:47,FLAG49:48,FLAG50:49,FLAG51:50,FLAG52:51,FLAG53:52,FLAG54:53,FLAG55:54,FLAG56:55,FLAG57:56,FLAG58:57,FLAG59:58,FLAG60:59,FLAG61:60,FLAG62:61,FLAG63:62,ID:63,ORTH:64,LOWER:65,NORM:66,SHAPE:67,PREFIX:68,SUFFIX:69,LENGTH:70,CLUSTER:71,LEMMA:72,POS:73,TAG:74,DEP:75,ENT_IOB:76,ENT_TYPE:77,HEAD:78,SENT_START:79,SPACY:80,PROB:81,LANG:82,ADJ:83,ADP:84,ADV:85,AUX:86,CONJ:87,CCONJ:88,DET:89,INTJ:90,NOUN:91,NUM:92,PART:93,PRON:94,PROPN:95,PUNCT:96,SCONJ:97,SYM:98,VERB:99,X:100,EOL:101,SPACE:102,PERSON:103,NORP:104,FACILITY:105,ORG:106,GPE:107,LOC:108,PRODUCT:109,EVENT:110,WORK_OF_ART:111,LANGUAGE:112,LAW:113,DATE:114,TIME:115,PERCENT:116,MONEY:117,QUANTITY:118,ORDINAL:119,CARDINAL:120,acomp:121,advcl:122,advmod:123,agent:124,amod:125,appos:126,attr:127,aux:128,auxpass:129,cc:130,ccomp:131,complm:132,conj:133,cop:134,csubj:135,csubjpass:136,dep:137,det:138,dobj:139,expl:140,hmod:141,hyph:142,infmod:143,intj:144,iobj:145,mark:146,meta:147,neg:148,nmod:149,nn:150,npadvmod:151,nsubj:152,nsubjpass:153,num:154,number:155,oprd:156,obj:157,obl:158,parataxis:159,partmod:160,pcomp:161,pobj:162,poss:163,possessive:164,preconj:165,prep:166,prt:167,punct:168,quantmod:169,relcl:170,rcmod:171,root:172,xcomp:173,acl:174,ENT_KB_ID:175,MORPH:176,ENT_ID:177,IDX:178,_:179}
-B.c6=new A.T(B.kz,[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426,427,428,429,430,431,432,433,434,435,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450,451,452,453,454,455,456],t.hq)
-B.ke={"\u0644":0,"\u0645":1,"\u0643":2}
-B.jB=new A.T(B.ke,["intransitive","transitive","transitive or intransitive"],t.w)
-B.lV={lemma:0,pos:1,morph:2,strong:3,gloss:4,role:5}
-B.jC=new A.T(B.lV,["lemma","class","morph","strong","gloss","role"],t.w)
-B.jD=new A.bd([1466,1465,1479,1464],A.ax("bd<b,b>"))
-B.jE=new A.bd([84,"ADJ",85,"ADP",86,"ADV",87,"AUX",88,"CONJ",89,"CCONJ",90,"DET",91,"INTJ",92,"NOUN",93,"NUM",94,"PART",95,"PRON",96,"PROPN",97,"PUNCT",98,"SCONJ",99,"SYM",100,"VERB",101,"X",102,"EOL",103,"SPACE"],t.sr)
+B.jr=new A.T(B.C,[],A.ax("T<+(b,b),x>"))
+B.k9={hbo:0,he:1,arc:2,ar:3,grc:4}
+B.c2=new A.T(B.k9,["wlc","mishnah","sefaria.yerushalmi.shabbat","vandyck","sblgnt"],t.w)
+B.lx={I:0,V:1,X:2,L:3,C:4,D:5,M:6}
+B.ao=new A.T(B.lx,[1,5,10,50,100,500,1000],t.hq)
+B.lv={hebrew:0,arabic:1}
+B.k8={"\u05d5":0,"\u05d4":1,"\u05d1":2,"\u05db":3,"\u05dc":4,"\u05de":5,"\u05e9":6}
+B.a1=new A.Z(B.k8,7,t.M)
+B.lH={"\u0648":0,"\u0641":1,"\u0628":2,"\u0644":3,"\u0643":4,"\u0633":5,"\u0627":6}
+B.qb=new A.Z(B.lH,7,t.M)
+B.jx=new A.T(B.lv,[B.a1,B.qb],A.ax("T<c,b2<c>>"))
+B.jy=new A.bd([1608,"v",1579,"s\u0331",1584,"\u1e95",1590,"\u017c"],t.sr)
+B.m4={")":0,"(":1,"/":2,"\\":3,"=":4,"|":5,"+":6}
+B.jz=new A.T(B.m4,["\u0313","\u0314","\u0301","\u0300","\u0342","\u0345","\u0308"],t.w)
+B.ku={n:0,v:1,a:2,d:3,l:4,g:5,c:6,b:7,r:8,p:9,m:10,i:11}
+B.jA=new A.T(B.ku,["noun","verb","adj","adv","det","ptcl","conj","conj","prep","pron","num","intj"],t.w)
+B.kq={un:0,prim:1,secund:2,alter:3,terti:4,quart:5,quint:6,sext:7,septim:8,octav:9,non:10,decim:11,undecim:12,duodecim:13,duodevigesim:14,duodevicesim:15,undevigesim:16,undevicesim:17,vigesim:18,vicesim:19,trigesim:20,tricesim:21,quadragesim:22}
+B.jB=new A.T(B.kq,[1,1,2,2,3,4,5,6,7,8,9,10,11,12,18,18,19,19,20,20,30,30,40],t.hq)
+B.ko={GEN:0,EXO:1,LEV:2,NUM:3,DEU:4,JOS:5,JDG:6,RUT:7,"1SA":8,"2SA":9,"1KI":10,"2KI":11,"1CH":12,"2CH":13,EZR:14,NEH:15,EST:16,JOB:17,PSA:18,PRO:19,ECC:20,SNG:21,ISA:22,JER:23,LAM:24,EZK:25,DAN:26,HOS:27,JOL:28,AMO:29,OBA:30,JON:31,MIC:32,NAM:33,HAB:34,ZEP:35,HAG:36,ZEC:37,MAL:38,TOB:39,JDT:40,WIS:41,SIR:42,BAR:43,LJE:44,SUS:45,BEL:46,"1MA":47,"2MA":48,"3MA":49,"4MA":50,"1ES":51,ODA:52,PSS:53,MAT:54,MRK:55,LUK:56,JHN:57,ACT:58,ROM:59,"1CO":60,"2CO":61,GAL:62,EPH:63,PHP:64,COL:65,"1TH":66,"2TH":67,"1TI":68,"2TI":69,TIT:70,PHM:71,HEB:72,JAS:73,"1PE":74,"2PE":75,"1JN":76,"2JN":77,"3JN":78,JUD:79,REV:80}
+B.c3=new A.T(B.ko,["Gen Gn Genesis Gen\xe8se 1Mose","Ex Exod Exodus Exode 2Mose","Lev Lv Leviticus L\xe9vitique 3Mose","Num Nm Nb Numbers Numeri Nombres 4Mose","Deut Dtn Dt Deuteronomy Deuteronomium Deut\xe9ronome 5Mose","Josh Jos Joshua Josua Josu\xe9","Judg Ri Judges Richter Juges Jdc Idc","Ruth Rut Ru Rt","1Sam 1Samuel 1Kgdms 1Sm 1Rg","2Sam 2Samuel 2Kgdms 2Sm 2Rg","1Kgs 1K\xf6n 1Kings 1K\xf6nige 1Rois 1R 3Kgdms 3Rg","2Kgs 2K\xf6n 2Kings 2K\xf6nige 2Rois 2R 4Kgdms 4Rg","1Chr 1Chronicles 1Chronik 1Chroniques 1Par","2Chr 2Chronicles 2Chronik 2Chroniques 2Par","Ezra Esr Esra Esdras","Neh Nehemiah Nehemia N\xe9h\xe9mie","Esth Est Esther Ester","Job Ijob Hiob Hi Jb Iob","Ps Pss Psalm Psalms Psalmen Psaumes","Prov Spr Proverbs Spr\xfcche Proverbes Prv","Eccl Koh Qoh Ecclesiastes Kohelet Eccl\xe9siaste Prediger Ecl","Song Hld Cant Cantique Hoheslied Ct SongofSongs SongofSolomon Cantiquedescantiques Canticumcanticorum","Isa Jes Isaiah Jesaja \xc9sa\xefe Isa\xefe Is Es","Jer Jeremiah Jeremia J\xe9r\xe9mie Jr Ier","Lam Klgl Lamentations Klagelieder","Ezek Ez Ezekiel Ezechiel \xc9z\xe9chiel Hesekiel","Dan Dn Daniel","Hos Hosea Os\xe9e Os","Joel Jo\xebl Jl Ioel","Amos Am","Obad Obd Obadiah Obadja Abdias Abd","Jonah Jona Jonas Ion","Mic Mi Micah Micha Mich\xe9e","Nah Nahum Na","Hab Habakkuk Habakuk Habacuc","Zeph Zef Zephaniah Zefanja Sophonie So Soph","Hag Haggai Agg\xe9e Agg","Zech Sach Zechariah Sacharja Zacharie Za","Mal Malachi Maleachi Malachie","Tob Tobit Tobie Tb","Jdt Judith Judit","Wis Weish Wisdom Weisheit Sagesse Sg Sap","Sir Sirach Siracide Si JesusSirach Ecclesiasticus","Bar Baruch","EpJer","Sus Susanna Suzanne","Bel","1Macc 1Makk 1Makkab\xe4er 1Maccabees 1Maccab\xe9es 1Mcc","2Macc 2Makk 2Makkab\xe4er 2Maccabees 2Maccab\xe9es 2Mcc","3Macc 3Makk 3Makkab\xe4er 3Maccabees 3Maccab\xe9es","4Macc 4Makk 4Makkab\xe4er 4Maccabees 4Maccab\xe9es","1Esd 1Esdras","Odes Oden","PssSol","Matt Mt Matthew Matth\xe4us Matthieu","Mark Mk Mr Markus Marc Mc","Luke Lk Lukas Luc Lc","John Joh Jn Johannes Jean Jo Io","Acts Actes Ac Apg Apostelgeschichte","Rom R\xf6m Romans R\xf6mer Romains Rm","1Cor 1Kor 1Corinthians 1Korinther 1Corinthiens","2Cor 2Kor 2Corinthians 2Korinther 2Corinthiens","Gal Ga Galatians Galater Galates","Eph Ep Ephesians Epheser \xc9ph\xe9siens","Phil Ph Philippians Philipper Philippiens","Col Kol Colossians Kolosser Colossiens","1Thess 1Thessalonians 1Thessalonicher 1Thessaloniciens","2Thess 2Thessalonians 2Thessalonicher 2Thessaloniciens","1Tim 1Timothy 1Timotheus 1Timoth\xe9e 1Tm","2Tim 2Timothy 2Timotheus 2Timoth\xe9e 2Tm","Titus Tite Tit Tt","Phlm Philemon Phil\xe9mon","Heb Hebr Hebrews Hebr\xe4er H\xe9breux Hbr","Jas Jak James Jakobus Jacques Jac Iac","1Pet 1Petr 1Peter 1Petrus 1Pierre 1Pt","2Pet 2Petr 2Peter 2Petrus 2Pierre 2Pt","1John 1Joh 1Johannes 1Jean 1Jn 1Jo 1Io","2John 2Joh 2Johannes 2Jean 2Jn 2Jo 2Io","3John 3Joh 3Johannes 3Jean 3Jn 3Jo 3Io","Jude Jud Judas Iud","Rev Offb Apk Ap Revelation Offenbarung Apocalypse Apc Apoc"],t.w)
+B.m0={PER:0,PERSON:1,LOC:2,GPE:3,FAC:4,NORP:5,ORG:6,MISC:7,WORK_OF_ART:8,EVENT:9,LAW:10,PRODUCT:11}
+B.c4=new A.T(B.m0,["person","person","place","place","place","people","other","other","other","other","other","other"],t.w)
+B.kj={GEN:0,EXO:1,LEV:2,NUM:3,DEU:4}
+B.c5=new A.T(B.kj,["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"],t.w)
+B.kA={IS_ALPHA:0,IS_ASCII:1,IS_DIGIT:2,IS_LOWER:3,IS_PUNCT:4,IS_SPACE:5,IS_TITLE:6,IS_UPPER:7,LIKE_URL:8,LIKE_NUM:9,LIKE_EMAIL:10,IS_STOP:11,IS_OOV_DEPRECATED:12,IS_BRACKET:13,IS_QUOTE:14,IS_LEFT_PUNCT:15,IS_RIGHT_PUNCT:16,IS_CURRENCY:17,FLAG19:18,FLAG20:19,FLAG21:20,FLAG22:21,FLAG23:22,FLAG24:23,FLAG25:24,FLAG26:25,FLAG27:26,FLAG28:27,FLAG29:28,FLAG30:29,FLAG31:30,FLAG32:31,FLAG33:32,FLAG34:33,FLAG35:34,FLAG36:35,FLAG37:36,FLAG38:37,FLAG39:38,FLAG40:39,FLAG41:40,FLAG42:41,FLAG43:42,FLAG44:43,FLAG45:44,FLAG46:45,FLAG47:46,FLAG48:47,FLAG49:48,FLAG50:49,FLAG51:50,FLAG52:51,FLAG53:52,FLAG54:53,FLAG55:54,FLAG56:55,FLAG57:56,FLAG58:57,FLAG59:58,FLAG60:59,FLAG61:60,FLAG62:61,FLAG63:62,ID:63,ORTH:64,LOWER:65,NORM:66,SHAPE:67,PREFIX:68,SUFFIX:69,LENGTH:70,CLUSTER:71,LEMMA:72,POS:73,TAG:74,DEP:75,ENT_IOB:76,ENT_TYPE:77,HEAD:78,SENT_START:79,SPACY:80,PROB:81,LANG:82,ADJ:83,ADP:84,ADV:85,AUX:86,CONJ:87,CCONJ:88,DET:89,INTJ:90,NOUN:91,NUM:92,PART:93,PRON:94,PROPN:95,PUNCT:96,SCONJ:97,SYM:98,VERB:99,X:100,EOL:101,SPACE:102,PERSON:103,NORP:104,FACILITY:105,ORG:106,GPE:107,LOC:108,PRODUCT:109,EVENT:110,WORK_OF_ART:111,LANGUAGE:112,LAW:113,DATE:114,TIME:115,PERCENT:116,MONEY:117,QUANTITY:118,ORDINAL:119,CARDINAL:120,acomp:121,advcl:122,advmod:123,agent:124,amod:125,appos:126,attr:127,aux:128,auxpass:129,cc:130,ccomp:131,complm:132,conj:133,cop:134,csubj:135,csubjpass:136,dep:137,det:138,dobj:139,expl:140,hmod:141,hyph:142,infmod:143,intj:144,iobj:145,mark:146,meta:147,neg:148,nmod:149,nn:150,npadvmod:151,nsubj:152,nsubjpass:153,num:154,number:155,oprd:156,obj:157,obl:158,parataxis:159,partmod:160,pcomp:161,pobj:162,poss:163,possessive:164,preconj:165,prep:166,prt:167,punct:168,quantmod:169,relcl:170,rcmod:171,root:172,xcomp:173,acl:174,ENT_KB_ID:175,MORPH:176,ENT_ID:177,IDX:178,_:179}
+B.c6=new A.T(B.kA,[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426,427,428,429,430,431,432,433,434,435,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450,451,452,453,454,455,456],t.hq)
+B.kf={"\u0644":0,"\u0645":1,"\u0643":2}
+B.jC=new A.T(B.kf,["intransitive","transitive","transitive or intransitive"],t.w)
+B.lW={lemma:0,pos:1,morph:2,strong:3,gloss:4,role:5}
+B.jD=new A.T(B.lW,["lemma","class","morph","strong","gloss","role"],t.w)
+B.jE=new A.bd([1466,1465,1479,1464],A.ax("bd<b,b>"))
+B.jF=new A.bd([84,"ADJ",85,"ADP",86,"ADV",87,"AUX",88,"CONJ",89,"CCONJ",90,"DET",91,"INTJ",92,"NOUN",93,"NUM",94,"PART",95,"PRON",96,"PROPN",97,"PUNCT",98,"SCONJ",99,"SYM",100,"VERB",101,"X",102,"EOL",103,"SPACE"],t.sr)
 B.ci={"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13,"15":14}
-B.jF=new A.T(B.ci,["dans une seule tradition","dans plusieurs traditions qui suivent une m\xeame interpr\xe9tation","plusieurs formes issues d\u2019une forme plus ancienne","texte simplifi\xe9","assimil\xe9 \xe0 un passage parall\xe8le","adapt\xe9 en traduisant","modifi\xe9 pour interpr\xe9ter","langue mal comprise","histoire mal comprise","omission accidentelle","r\xe9p\xe9tition accidentelle","autre erreur de scribe","deux le\xe7ons r\xe9unies","conjecture","texte inexplicable"],t.w)
-B.jG=new A.T(B.ci,["in one tradition only","in several traditions that follow one interpretation","several forms that go back to one earlier form","made easier","made like a parallel passage","adjusted in translating","changed to interpret","grammar or word no longer understood","history no longer understood","something left out by mistake","something written twice by mistake","other error of a scribe","two readings joined","conjecture","text that cannot be explained"],t.w)
-B.lh={"1":0,"2":1,"3":2,"6":3,"7":4}
-B.jH=new A.T(B.lh,["at","et","it","it","t"],t.w)
-B.lf={"\u0627\u0644\u0644\u0647":0,"\u0644\u0644\u0647":1,"\u0628\u0627\u0644\u0644\u0647":2,"\u0648\u0627\u0644\u0644\u0647":3,"\u062a\u0627\u0644\u0644\u0647":4,"\u0627\u0633\u0645":5,"\u0628\u0627\u0633\u0645":6,"\u0628\u0633\u0645":7,"\u0627\u0628\u0646":8,"\u0628\u0646\u064a":9,"\u0642\u0627\u0644":10,"\u0642\u0627\u0644\u0648\u0627":11,"\u064a\u0642\u0648\u0644":12,"\u0642\u0644":13,"\u0643\u0627\u0646":14,"\u0643\u0627\u0646\u0648\u0627":15,"\u064a\u0643\u0648\u0646":16,"\u0643\u0646":17,"\u0646\u0627\u0633":18,"\u0627\u0646\u0633\u0627\u0646":19,"\u064a\u0648\u0645":20,"\u0627\u064a\u0627\u0645":21,"\u0633\u0645\u0627\u0621":22,"\u0633\u0645\u0648\u0627\u062a":23,"\u0633\u0645\u0627\u0648\u0627\u062a":24,"\u0635\u0644\u0627\u0629":25,"\u0632\u0643\u0627\u0629":26,"\u062d\u064a\u0627\u0629":27,"\u062f\u0646\u064a\u0627":28,"\u0627\u064a\u0647":29,"\u0627\u064a\u0627\u062a":30,"\u0634\u064a\u0621":31}
+B.jG=new A.T(B.ci,["dans une seule tradition","dans plusieurs traditions qui suivent une m\xeame interpr\xe9tation","plusieurs formes issues d\u2019une forme plus ancienne","texte simplifi\xe9","assimil\xe9 \xe0 un passage parall\xe8le","adapt\xe9 en traduisant","modifi\xe9 pour interpr\xe9ter","langue mal comprise","histoire mal comprise","omission accidentelle","r\xe9p\xe9tition accidentelle","autre erreur de scribe","deux le\xe7ons r\xe9unies","conjecture","texte inexplicable"],t.w)
+B.jH=new A.T(B.ci,["in one tradition only","in several traditions that follow one interpretation","several forms that go back to one earlier form","made easier","made like a parallel passage","adjusted in translating","changed to interpret","grammar or word no longer understood","history no longer understood","something left out by mistake","something written twice by mistake","other error of a scribe","two readings joined","conjecture","text that cannot be explained"],t.w)
+B.li={"1":0,"2":1,"3":2,"6":3,"7":4}
+B.jI=new A.T(B.li,["at","et","it","it","t"],t.w)
+B.lg={"\u0627\u0644\u0644\u0647":0,"\u0644\u0644\u0647":1,"\u0628\u0627\u0644\u0644\u0647":2,"\u0648\u0627\u0644\u0644\u0647":3,"\u062a\u0627\u0644\u0644\u0647":4,"\u0627\u0633\u0645":5,"\u0628\u0627\u0633\u0645":6,"\u0628\u0633\u0645":7,"\u0627\u0628\u0646":8,"\u0628\u0646\u064a":9,"\u0642\u0627\u0644":10,"\u0642\u0627\u0644\u0648\u0627":11,"\u064a\u0642\u0648\u0644":12,"\u0642\u0644":13,"\u0643\u0627\u0646":14,"\u0643\u0627\u0646\u0648\u0627":15,"\u064a\u0643\u0648\u0646":16,"\u0643\u0646":17,"\u0646\u0627\u0633":18,"\u0627\u0646\u0633\u0627\u0646":19,"\u064a\u0648\u0645":20,"\u0627\u064a\u0627\u0645":21,"\u0633\u0645\u0627\u0621":22,"\u0633\u0645\u0648\u0627\u062a":23,"\u0633\u0645\u0627\u0648\u0627\u062a":24,"\u0635\u0644\u0627\u0629":25,"\u0632\u0643\u0627\u0629":26,"\u062d\u064a\u0627\u0629":27,"\u062f\u0646\u064a\u0627":28,"\u0627\u064a\u0647":29,"\u0627\u064a\u0627\u062a":30,"\u0634\u064a\u0621":31}
 B.a7=new A.i("\u0627\u0644\u0647","PROPN")
 B.a0=new A.i("\u0633\u0645\u0648","NOUN")
 B.cw=new A.i("\u0628\u0646\u0648","NOUN")
@@ -47405,236 +47405,238 @@ B.at=new A.i("\u0642\u0648\u0644","VERB")
 B.as=new A.i("\u0643\u0648\u0646","VERB")
 B.cx=new A.i("\u0627\u0646\u0633","NOUN")
 B.ct=new A.i("\u064a\u0648\u0645","NOUN")
-B.nT=new A.i("\u0635\u0644\u0648","NOUN")
-B.nI=new A.i("\u0632\u0643\u0648","NOUN")
-B.ml=new A.i("\u062d\u064a\u064a","NOUN")
-B.mf=new A.i("\u062f\u0646\u0648","NOUN")
+B.nV=new A.i("\u0635\u0644\u0648","NOUN")
+B.nK=new A.i("\u0632\u0643\u0648","NOUN")
+B.mn=new A.i("\u062d\u064a\u064a","NOUN")
+B.mh=new A.i("\u062f\u0646\u0648","NOUN")
 B.cv=new A.i("\u0627\u064a\u064a","NOUN")
-B.n1=new A.i("\u0634\u064a\u0621","NOUN")
-B.aY=new A.T(B.lf,[B.a7,B.a7,B.a7,B.a7,B.a7,B.a0,B.a0,B.a0,B.cw,B.cw,B.at,B.at,B.at,B.at,B.as,B.as,B.as,B.as,B.cx,B.cx,B.ct,B.ct,B.a0,B.a0,B.a0,B.nT,B.nI,B.ml,B.mf,B.cv,B.cv,B.n1],t.xM)
-B.k6={oe:0,oc:1,ee:2}
-B.iq=s(["omne","omnem"],t.s)
-B.ip=s(["omne"],t.s)
-B.i_=s(["esse"],t.s)
-B.jI=new A.T(B.k6,[B.iq,B.ip,B.i_],t.mJ)
-B.ls={"\u05b1":0,"\u05b2":1,"\u05b3":2}
-B.jJ=new A.T(B.ls,["\u05b6","\u05b7","\u05b8"],t.w)
-B.ll={Aacute:0,aacute:1,Abreve:2,abreve:3,ac:4,acd:5,acE:6,Acirc:7,acirc:8,acute:9,Acy:10,acy:11,AElig:12,aelig:13,af:14,Afr:15,afr:16,Agrave:17,agrave:18,alefsym:19,aleph:20,Alpha:21,alpha:22,Amacr:23,amacr:24,amalg:25,AMP:26,amp:27,and:28,And:29,andand:30,andd:31,andslope:32,andv:33,ang:34,ange:35,angle:36,angmsd:37,angmsdaa:38,angmsdab:39,angmsdac:40,angmsdad:41,angmsdae:42,angmsdaf:43,angmsdag:44,angmsdah:45,angrt:46,angrtvb:47,angrtvbd:48,angsph:49,angst:50,angzarr:51,Aogon:52,aogon:53,Aopf:54,aopf:55,ap:56,apacir:57,ape:58,apE:59,apid:60,apos:61,ApplyFunction:62,approx:63,approxeq:64,Aring:65,aring:66,Ascr:67,ascr:68,Assign:69,ast:70,asymp:71,asympeq:72,Atilde:73,atilde:74,Auml:75,auml:76,awconint:77,awint:78,backcong:79,backepsilon:80,backprime:81,backsim:82,backsimeq:83,Backslash:84,Barv:85,barvee:86,barwed:87,Barwed:88,barwedge:89,bbrk:90,bbrktbrk:91,bcong:92,Bcy:93,bcy:94,bdquo:95,becaus:96,Because:97,because:98,bemptyv:99,bepsi:100,bernou:101,Bernoullis:102,Beta:103,beta:104,beth:105,between:106,Bfr:107,bfr:108,bigcap:109,bigcirc:110,bigcup:111,bigodot:112,bigoplus:113,bigotimes:114,bigsqcup:115,bigstar:116,bigtriangledown:117,bigtriangleup:118,biguplus:119,bigvee:120,bigwedge:121,bkarow:122,blacklozenge:123,blacksquare:124,blacktriangle:125,blacktriangledown:126,blacktriangleleft:127,blacktriangleright:128,blank:129,blk12:130,blk14:131,blk34:132,block:133,bne:134,bnequiv:135,bnot:136,bNot:137,Bopf:138,bopf:139,bot:140,bottom:141,bowtie:142,boxbox:143,boxdl:144,boxdL:145,boxDl:146,boxDL:147,boxdr:148,boxdR:149,boxDr:150,boxDR:151,boxh:152,boxH:153,boxhd:154,boxHd:155,boxhD:156,boxHD:157,boxhu:158,boxHu:159,boxhU:160,boxHU:161,boxminus:162,boxplus:163,boxtimes:164,boxul:165,boxuL:166,boxUl:167,boxUL:168,boxur:169,boxuR:170,boxUr:171,boxUR:172,boxv:173,boxV:174,boxvh:175,boxvH:176,boxVh:177,boxVH:178,boxvl:179,boxvL:180,boxVl:181,boxVL:182,boxvr:183,boxvR:184,boxVr:185,boxVR:186,bprime:187,Breve:188,breve:189,brvbar:190,Bscr:191,bscr:192,bsemi:193,bsim:194,bsime:195,bsol:196,bsolb:197,bsolhsub:198,bull:199,bullet:200,bump:201,bumpe:202,bumpE:203,Bumpeq:204,bumpeq:205,Cacute:206,cacute:207,cap:208,Cap:209,capand:210,capbrcup:211,capcap:212,capcup:213,capdot:214,CapitalDifferentialD:215,caps:216,caret:217,caron:218,Cayleys:219,ccaps:220,Ccaron:221,ccaron:222,Ccedil:223,ccedil:224,Ccirc:225,ccirc:226,Cconint:227,ccups:228,ccupssm:229,Cdot:230,cdot:231,cedil:232,Cedilla:233,cemptyv:234,cent:235,CenterDot:236,centerdot:237,Cfr:238,cfr:239,CHcy:240,chcy:241,check:242,checkmark:243,Chi:244,chi:245,cir:246,circ:247,circeq:248,circlearrowleft:249,circlearrowright:250,circledast:251,circledcirc:252,circleddash:253,CircleDot:254,circledR:255,circledS:256,CircleMinus:257,CirclePlus:258,CircleTimes:259,cire:260,cirE:261,cirfnint:262,cirmid:263,cirscir:264,ClockwiseContourIntegral:265,CloseCurlyDoubleQuote:266,CloseCurlyQuote:267,clubs:268,clubsuit:269,colon:270,Colon:271,colone:272,Colone:273,coloneq:274,comma:275,commat:276,comp:277,compfn:278,complement:279,complexes:280,cong:281,congdot:282,Congruent:283,conint:284,Conint:285,ContourIntegral:286,Copf:287,copf:288,coprod:289,Coproduct:290,COPY:291,copy:292,copysr:293,CounterClockwiseContourIntegral:294,crarr:295,cross:296,Cross:297,Cscr:298,cscr:299,csub:300,csube:301,csup:302,csupe:303,ctdot:304,cudarrl:305,cudarrr:306,cuepr:307,cuesc:308,cularr:309,cularrp:310,cup:311,Cup:312,cupbrcap:313,CupCap:314,cupcap:315,cupcup:316,cupdot:317,cupor:318,cups:319,curarr:320,curarrm:321,curlyeqprec:322,curlyeqsucc:323,curlyvee:324,curlywedge:325,curren:326,curvearrowleft:327,curvearrowright:328,cuvee:329,cuwed:330,cwconint:331,cwint:332,cylcty:333,dagger:334,Dagger:335,daleth:336,darr:337,Darr:338,dArr:339,dash:340,dashv:341,Dashv:342,dbkarow:343,dblac:344,Dcaron:345,dcaron:346,Dcy:347,dcy:348,DD:349,dd:350,ddagger:351,ddarr:352,DDotrahd:353,ddotseq:354,deg:355,Del:356,Delta:357,delta:358,demptyv:359,dfisht:360,Dfr:361,dfr:362,dHar:363,dharl:364,dharr:365,DiacriticalAcute:366,DiacriticalDot:367,DiacriticalDoubleAcute:368,DiacriticalGrave:369,DiacriticalTilde:370,diam:371,Diamond:372,diamond:373,diamondsuit:374,diams:375,die:376,DifferentialD:377,digamma:378,disin:379,div:380,divide:381,divideontimes:382,divonx:383,DJcy:384,djcy:385,dlcorn:386,dlcrop:387,dollar:388,Dopf:389,dopf:390,Dot:391,dot:392,DotDot:393,doteq:394,doteqdot:395,DotEqual:396,dotminus:397,dotplus:398,dotsquare:399,doublebarwedge:400,DoubleContourIntegral:401,DoubleDot:402,DoubleDownArrow:403,DoubleLeftArrow:404,DoubleLeftRightArrow:405,DoubleLeftTee:406,DoubleLongLeftArrow:407,DoubleLongLeftRightArrow:408,DoubleLongRightArrow:409,DoubleRightArrow:410,DoubleRightTee:411,DoubleUpArrow:412,DoubleUpDownArrow:413,DoubleVerticalBar:414,DownArrow:415,downarrow:416,Downarrow:417,DownArrowBar:418,DownArrowUpArrow:419,DownBreve:420,downdownarrows:421,downharpoonleft:422,downharpoonright:423,DownLeftRightVector:424,DownLeftTeeVector:425,DownLeftVector:426,DownLeftVectorBar:427,DownRightTeeVector:428,DownRightVector:429,DownRightVectorBar:430,DownTee:431,DownTeeArrow:432,drbkarow:433,drcorn:434,drcrop:435,Dscr:436,dscr:437,DScy:438,dscy:439,dsol:440,Dstrok:441,dstrok:442,dtdot:443,dtri:444,dtrif:445,duarr:446,duhar:447,dwangle:448,DZcy:449,dzcy:450,dzigrarr:451,Eacute:452,eacute:453,easter:454,Ecaron:455,ecaron:456,ecir:457,Ecirc:458,ecirc:459,ecolon:460,Ecy:461,ecy:462,eDDot:463,Edot:464,edot:465,eDot:466,ee:467,efDot:468,Efr:469,efr:470,eg:471,Egrave:472,egrave:473,egs:474,egsdot:475,el:476,Element:477,elinters:478,ell:479,els:480,elsdot:481,Emacr:482,emacr:483,empty:484,emptyset:485,EmptySmallSquare:486,emptyv:487,EmptyVerySmallSquare:488,emsp:489,emsp13:490,emsp14:491,ENG:492,eng:493,ensp:494,Eogon:495,eogon:496,Eopf:497,eopf:498,epar:499,eparsl:500,eplus:501,epsi:502,Epsilon:503,epsilon:504,epsiv:505,eqcirc:506,eqcolon:507,eqsim:508,eqslantgtr:509,eqslantless:510,Equal:511,equals:512,EqualTilde:513,equest:514,Equilibrium:515,equiv:516,equivDD:517,eqvparsl:518,erarr:519,erDot:520,escr:521,Escr:522,esdot:523,esim:524,Esim:525,Eta:526,eta:527,ETH:528,eth:529,Euml:530,euml:531,euro:532,excl:533,exist:534,Exists:535,expectation:536,ExponentialE:537,exponentiale:538,fallingdotseq:539,Fcy:540,fcy:541,female:542,ffilig:543,fflig:544,ffllig:545,Ffr:546,ffr:547,filig:548,FilledSmallSquare:549,FilledVerySmallSquare:550,fjlig:551,flat:552,fllig:553,fltns:554,fnof:555,Fopf:556,fopf:557,ForAll:558,forall:559,fork:560,forkv:561,Fouriertrf:562,fpartint:563,frac12:564,frac13:565,frac14:566,frac15:567,frac16:568,frac18:569,frac23:570,frac25:571,frac34:572,frac35:573,frac38:574,frac45:575,frac56:576,frac58:577,frac78:578,frasl:579,frown:580,Fscr:581,fscr:582,gacute:583,Gamma:584,gamma:585,Gammad:586,gammad:587,gap:588,Gbreve:589,gbreve:590,Gcedil:591,Gcirc:592,gcirc:593,Gcy:594,gcy:595,Gdot:596,gdot:597,ge:598,gE:599,gel:600,gEl:601,geq:602,geqq:603,geqslant:604,ges:605,gescc:606,gesdot:607,gesdoto:608,gesdotol:609,gesl:610,gesles:611,Gfr:612,gfr:613,gg:614,Gg:615,ggg:616,gimel:617,GJcy:618,gjcy:619,gl:620,gla:621,glE:622,glj:623,gnap:624,gnapprox:625,gnE:626,gne:627,gneq:628,gneqq:629,gnsim:630,Gopf:631,gopf:632,grave:633,GreaterEqual:634,GreaterEqualLess:635,GreaterFullEqual:636,GreaterGreater:637,GreaterLess:638,GreaterSlantEqual:639,GreaterTilde:640,gscr:641,Gscr:642,gsim:643,gsime:644,gsiml:645,GT:646,gt:647,Gt:648,gtcc:649,gtcir:650,gtdot:651,gtlPar:652,gtquest:653,gtrapprox:654,gtrarr:655,gtrdot:656,gtreqless:657,gtreqqless:658,gtrless:659,gtrsim:660,gvertneqq:661,gvnE:662,Hacek:663,hairsp:664,half:665,hamilt:666,HARDcy:667,hardcy:668,harr:669,hArr:670,harrcir:671,harrw:672,Hat:673,hbar:674,Hcirc:675,hcirc:676,hearts:677,heartsuit:678,hellip:679,hercon:680,Hfr:681,hfr:682,HilbertSpace:683,hksearow:684,hkswarow:685,hoarr:686,homtht:687,hookleftarrow:688,hookrightarrow:689,Hopf:690,hopf:691,horbar:692,HorizontalLine:693,Hscr:694,hscr:695,hslash:696,Hstrok:697,hstrok:698,HumpDownHump:699,HumpEqual:700,hybull:701,hyphen:702,Iacute:703,iacute:704,ic:705,Icirc:706,icirc:707,Icy:708,icy:709,Idot:710,IEcy:711,iecy:712,iexcl:713,iff:714,Ifr:715,ifr:716,Igrave:717,igrave:718,ii:719,iiiint:720,iiint:721,iinfin:722,iiota:723,IJlig:724,ijlig:725,Im:726,Imacr:727,imacr:728,image:729,ImaginaryI:730,imagline:731,imagpart:732,imath:733,imof:734,imped:735,Implies:736,in:737,incare:738,infin:739,infintie:740,inodot:741,int:742,Int:743,intcal:744,integers:745,Integral:746,intercal:747,Intersection:748,intlarhk:749,intprod:750,InvisibleComma:751,InvisibleTimes:752,IOcy:753,iocy:754,Iogon:755,iogon:756,Iopf:757,iopf:758,Iota:759,iota:760,iprod:761,iquest:762,Iscr:763,iscr:764,isin:765,isindot:766,isinE:767,isins:768,isinsv:769,isinv:770,it:771,Itilde:772,itilde:773,Iukcy:774,iukcy:775,Iuml:776,iuml:777,Jcirc:778,jcirc:779,Jcy:780,jcy:781,Jfr:782,jfr:783,jmath:784,Jopf:785,jopf:786,Jscr:787,jscr:788,Jsercy:789,jsercy:790,Jukcy:791,jukcy:792,Kappa:793,kappa:794,kappav:795,Kcedil:796,kcedil:797,Kcy:798,kcy:799,Kfr:800,kfr:801,kgreen:802,KHcy:803,khcy:804,KJcy:805,kjcy:806,Kopf:807,kopf:808,Kscr:809,kscr:810,lAarr:811,Lacute:812,lacute:813,laemptyv:814,lagran:815,Lambda:816,lambda:817,lang:818,Lang:819,langd:820,langle:821,lap:822,Laplacetrf:823,laquo:824,larr:825,Larr:826,lArr:827,larrb:828,larrbfs:829,larrfs:830,larrhk:831,larrlp:832,larrpl:833,larrsim:834,larrtl:835,lat:836,latail:837,lAtail:838,late:839,lates:840,lbarr:841,lBarr:842,lbbrk:843,lbrace:844,lbrack:845,lbrke:846,lbrksld:847,lbrkslu:848,Lcaron:849,lcaron:850,Lcedil:851,lcedil:852,lceil:853,lcub:854,Lcy:855,lcy:856,ldca:857,ldquo:858,ldquor:859,ldrdhar:860,ldrushar:861,ldsh:862,le:863,lE:864,LeftAngleBracket:865,LeftArrow:866,leftarrow:867,Leftarrow:868,LeftArrowBar:869,LeftArrowRightArrow:870,leftarrowtail:871,LeftCeiling:872,LeftDoubleBracket:873,LeftDownTeeVector:874,LeftDownVector:875,LeftDownVectorBar:876,LeftFloor:877,leftharpoondown:878,leftharpoonup:879,leftleftarrows:880,LeftRightArrow:881,leftrightarrow:882,Leftrightarrow:883,leftrightarrows:884,leftrightharpoons:885,leftrightsquigarrow:886,LeftRightVector:887,LeftTee:888,LeftTeeArrow:889,LeftTeeVector:890,leftthreetimes:891,LeftTriangle:892,LeftTriangleBar:893,LeftTriangleEqual:894,LeftUpDownVector:895,LeftUpTeeVector:896,LeftUpVector:897,LeftUpVectorBar:898,LeftVector:899,LeftVectorBar:900,leg:901,lEg:902,leq:903,leqq:904,leqslant:905,les:906,lescc:907,lesdot:908,lesdoto:909,lesdotor:910,lesg:911,lesges:912,lessapprox:913,lessdot:914,lesseqgtr:915,lesseqqgtr:916,LessEqualGreater:917,LessFullEqual:918,LessGreater:919,lessgtr:920,LessLess:921,lesssim:922,LessSlantEqual:923,LessTilde:924,lfisht:925,lfloor:926,Lfr:927,lfr:928,lg:929,lgE:930,lHar:931,lhard:932,lharu:933,lharul:934,lhblk:935,LJcy:936,ljcy:937,ll:938,Ll:939,llarr:940,llcorner:941,Lleftarrow:942,llhard:943,lltri:944,Lmidot:945,lmidot:946,lmoust:947,lmoustache:948,lnap:949,lnapprox:950,lnE:951,lne:952,lneq:953,lneqq:954,lnsim:955,loang:956,loarr:957,lobrk:958,LongLeftArrow:959,longleftarrow:960,Longleftarrow:961,LongLeftRightArrow:962,longleftrightarrow:963,Longleftrightarrow:964,longmapsto:965,LongRightArrow:966,longrightarrow:967,Longrightarrow:968,looparrowleft:969,looparrowright:970,lopar:971,Lopf:972,lopf:973,loplus:974,lotimes:975,lowast:976,lowbar:977,LowerLeftArrow:978,LowerRightArrow:979,loz:980,lozenge:981,lozf:982,lpar:983,lparlt:984,lrarr:985,lrcorner:986,lrhar:987,lrhard:988,lrm:989,lrtri:990,lsaquo:991,Lscr:992,lscr:993,Lsh:994,lsh:995,lsim:996,lsime:997,lsimg:998,lsqb:999,lsquo:1000,lsquor:1001,Lstrok:1002,lstrok:1003,LT:1004,lt:1005,Lt:1006,ltcc:1007,ltcir:1008,ltdot:1009,lthree:1010,ltimes:1011,ltlarr:1012,ltquest:1013,ltri:1014,ltrie:1015,ltrif:1016,ltrPar:1017,lurdshar:1018,luruhar:1019,lvertneqq:1020,lvnE:1021,macr:1022,male:1023,malt:1024,maltese:1025,map:1026,Map:1027,mapsto:1028,mapstodown:1029,mapstoleft:1030,mapstoup:1031,marker:1032,mcomma:1033,Mcy:1034,mcy:1035,mdash:1036,mDDot:1037,measuredangle:1038,MediumSpace:1039,Mellintrf:1040,Mfr:1041,mfr:1042,mho:1043,micro:1044,mid:1045,midast:1046,midcir:1047,middot:1048,minus:1049,minusb:1050,minusd:1051,minusdu:1052,MinusPlus:1053,mlcp:1054,mldr:1055,mnplus:1056,models:1057,Mopf:1058,mopf:1059,mp:1060,Mscr:1061,mscr:1062,mstpos:1063,Mu:1064,mu:1065,multimap:1066,mumap:1067,nabla:1068,Nacute:1069,nacute:1070,nang:1071,nap:1072,napE:1073,napid:1074,napos:1075,napprox:1076,natur:1077,natural:1078,naturals:1079,nbsp:1080,nbump:1081,nbumpe:1082,ncap:1083,Ncaron:1084,ncaron:1085,Ncedil:1086,ncedil:1087,ncong:1088,ncongdot:1089,ncup:1090,Ncy:1091,ncy:1092,ndash:1093,ne:1094,nearhk:1095,nearr:1096,neArr:1097,nearrow:1098,nedot:1099,NegativeMediumSpace:1100,NegativeThickSpace:1101,NegativeThinSpace:1102,NegativeVeryThinSpace:1103,nequiv:1104,nesear:1105,nesim:1106,NestedGreaterGreater:1107,NestedLessLess:1108,NewLine:1109,nexist:1110,nexists:1111,Nfr:1112,nfr:1113,ngE:1114,nge:1115,ngeq:1116,ngeqq:1117,ngeqslant:1118,nges:1119,nGg:1120,ngsim:1121,nGt:1122,ngt:1123,ngtr:1124,nGtv:1125,nharr:1126,nhArr:1127,nhpar:1128,ni:1129,nis:1130,nisd:1131,niv:1132,NJcy:1133,njcy:1134,nlarr:1135,nlArr:1136,nldr:1137,nlE:1138,nle:1139,nleftarrow:1140,nLeftarrow:1141,nleftrightarrow:1142,nLeftrightarrow:1143,nleq:1144,nleqq:1145,nleqslant:1146,nles:1147,nless:1148,nLl:1149,nlsim:1150,nLt:1151,nlt:1152,nltri:1153,nltrie:1154,nLtv:1155,nmid:1156,NoBreak:1157,NonBreakingSpace:1158,Nopf:1159,nopf:1160,not:1161,Not:1162,NotCongruent:1163,NotCupCap:1164,NotDoubleVerticalBar:1165,NotElement:1166,NotEqual:1167,NotEqualTilde:1168,NotExists:1169,NotGreater:1170,NotGreaterEqual:1171,NotGreaterFullEqual:1172,NotGreaterGreater:1173,NotGreaterLess:1174,NotGreaterSlantEqual:1175,NotGreaterTilde:1176,NotHumpDownHump:1177,NotHumpEqual:1178,notin:1179,notindot:1180,notinE:1181,notinva:1182,notinvb:1183,notinvc:1184,NotLeftTriangle:1185,NotLeftTriangleBar:1186,NotLeftTriangleEqual:1187,NotLess:1188,NotLessEqual:1189,NotLessGreater:1190,NotLessLess:1191,NotLessSlantEqual:1192,NotLessTilde:1193,NotNestedGreaterGreater:1194,NotNestedLessLess:1195,notni:1196,notniva:1197,notnivb:1198,notnivc:1199,NotPrecedes:1200,NotPrecedesEqual:1201,NotPrecedesSlantEqual:1202,NotReverseElement:1203,NotRightTriangle:1204,NotRightTriangleBar:1205,NotRightTriangleEqual:1206,NotSquareSubset:1207,NotSquareSubsetEqual:1208,NotSquareSuperset:1209,NotSquareSupersetEqual:1210,NotSubset:1211,NotSubsetEqual:1212,NotSucceeds:1213,NotSucceedsEqual:1214,NotSucceedsSlantEqual:1215,NotSucceedsTilde:1216,NotSuperset:1217,NotSupersetEqual:1218,NotTilde:1219,NotTildeEqual:1220,NotTildeFullEqual:1221,NotTildeTilde:1222,NotVerticalBar:1223,npar:1224,nparallel:1225,nparsl:1226,npart:1227,npolint:1228,npr:1229,nprcue:1230,npre:1231,nprec:1232,npreceq:1233,nrarr:1234,nrArr:1235,nrarrc:1236,nrarrw:1237,nrightarrow:1238,nRightarrow:1239,nrtri:1240,nrtrie:1241,nsc:1242,nsccue:1243,nsce:1244,Nscr:1245,nscr:1246,nshortmid:1247,nshortparallel:1248,nsim:1249,nsime:1250,nsimeq:1251,nsmid:1252,nspar:1253,nsqsube:1254,nsqsupe:1255,nsub:1256,nsube:1257,nsubE:1258,nsubset:1259,nsubseteq:1260,nsubseteqq:1261,nsucc:1262,nsucceq:1263,nsup:1264,nsupe:1265,nsupE:1266,nsupset:1267,nsupseteq:1268,nsupseteqq:1269,ntgl:1270,Ntilde:1271,ntilde:1272,ntlg:1273,ntriangleleft:1274,ntrianglelefteq:1275,ntriangleright:1276,ntrianglerighteq:1277,Nu:1278,nu:1279,num:1280,numero:1281,numsp:1282,nvap:1283,nvdash:1284,nvDash:1285,nVdash:1286,nVDash:1287,nvge:1288,nvgt:1289,nvHarr:1290,nvinfin:1291,nvlArr:1292,nvle:1293,nvlt:1294,nvltrie:1295,nvrArr:1296,nvrtrie:1297,nvsim:1298,nwarhk:1299,nwarr:1300,nwArr:1301,nwarrow:1302,nwnear:1303,Oacute:1304,oacute:1305,oast:1306,ocir:1307,Ocirc:1308,ocirc:1309,Ocy:1310,ocy:1311,odash:1312,Odblac:1313,odblac:1314,odiv:1315,odot:1316,odsold:1317,OElig:1318,oelig:1319,ofcir:1320,Ofr:1321,ofr:1322,ogon:1323,Ograve:1324,ograve:1325,ogt:1326,ohbar:1327,ohm:1328,oint:1329,olarr:1330,olcir:1331,olcross:1332,oline:1333,olt:1334,Omacr:1335,omacr:1336,Omega:1337,omega:1338,Omicron:1339,omicron:1340,omid:1341,ominus:1342,Oopf:1343,oopf:1344,opar:1345,OpenCurlyDoubleQuote:1346,OpenCurlyQuote:1347,operp:1348,oplus:1349,or:1350,Or:1351,orarr:1352,ord:1353,order:1354,orderof:1355,ordf:1356,ordm:1357,origof:1358,oror:1359,orslope:1360,orv:1361,oS:1362,oscr:1363,Oscr:1364,Oslash:1365,oslash:1366,osol:1367,Otilde:1368,otilde:1369,otimes:1370,Otimes:1371,otimesas:1372,Ouml:1373,ouml:1374,ovbar:1375,OverBar:1376,OverBrace:1377,OverBracket:1378,OverParenthesis:1379,par:1380,para:1381,parallel:1382,parsim:1383,parsl:1384,part:1385,PartialD:1386,Pcy:1387,pcy:1388,percnt:1389,period:1390,permil:1391,perp:1392,pertenk:1393,Pfr:1394,pfr:1395,Phi:1396,phi:1397,phiv:1398,phmmat:1399,phone:1400,Pi:1401,pi:1402,pitchfork:1403,piv:1404,planck:1405,planckh:1406,plankv:1407,plus:1408,plusacir:1409,plusb:1410,pluscir:1411,plusdo:1412,plusdu:1413,pluse:1414,PlusMinus:1415,plusmn:1416,plussim:1417,plustwo:1418,pm:1419,Poincareplane:1420,pointint:1421,Popf:1422,popf:1423,pound:1424,pr:1425,Pr:1426,prap:1427,prcue:1428,pre:1429,prE:1430,prec:1431,precapprox:1432,preccurlyeq:1433,Precedes:1434,PrecedesEqual:1435,PrecedesSlantEqual:1436,PrecedesTilde:1437,preceq:1438,precnapprox:1439,precneqq:1440,precnsim:1441,precsim:1442,prime:1443,Prime:1444,primes:1445,prnap:1446,prnE:1447,prnsim:1448,prod:1449,Product:1450,profalar:1451,profline:1452,profsurf:1453,prop:1454,Proportion:1455,Proportional:1456,propto:1457,prsim:1458,prurel:1459,Pscr:1460,pscr:1461,Psi:1462,psi:1463,puncsp:1464,Qfr:1465,qfr:1466,qint:1467,Qopf:1468,qopf:1469,qprime:1470,Qscr:1471,qscr:1472,quaternions:1473,quatint:1474,quest:1475,questeq:1476,QUOT:1477,quot:1478,rAarr:1479,race:1480,Racute:1481,racute:1482,radic:1483,raemptyv:1484,rang:1485,Rang:1486,rangd:1487,range:1488,rangle:1489,raquo:1490,rarr:1491,Rarr:1492,rArr:1493,rarrap:1494,rarrb:1495,rarrbfs:1496,rarrc:1497,rarrfs:1498,rarrhk:1499,rarrlp:1500,rarrpl:1501,rarrsim:1502,rarrtl:1503,Rarrtl:1504,rarrw:1505,ratail:1506,rAtail:1507,ratio:1508,rationals:1509,rbarr:1510,rBarr:1511,RBarr:1512,rbbrk:1513,rbrace:1514,rbrack:1515,rbrke:1516,rbrksld:1517,rbrkslu:1518,Rcaron:1519,rcaron:1520,Rcedil:1521,rcedil:1522,rceil:1523,rcub:1524,Rcy:1525,rcy:1526,rdca:1527,rdldhar:1528,rdquo:1529,rdquor:1530,rdsh:1531,Re:1532,real:1533,realine:1534,realpart:1535,reals:1536,rect:1537,REG:1538,reg:1539,ReverseElement:1540,ReverseEquilibrium:1541,ReverseUpEquilibrium:1542,rfisht:1543,rfloor:1544,Rfr:1545,rfr:1546,rHar:1547,rhard:1548,rharu:1549,rharul:1550,Rho:1551,rho:1552,rhov:1553,RightAngleBracket:1554,RightArrow:1555,rightarrow:1556,Rightarrow:1557,RightArrowBar:1558,RightArrowLeftArrow:1559,rightarrowtail:1560,RightCeiling:1561,RightDoubleBracket:1562,RightDownTeeVector:1563,RightDownVector:1564,RightDownVectorBar:1565,RightFloor:1566,rightharpoondown:1567,rightharpoonup:1568,rightleftarrows:1569,rightleftharpoons:1570,rightrightarrows:1571,rightsquigarrow:1572,RightTee:1573,RightTeeArrow:1574,RightTeeVector:1575,rightthreetimes:1576,RightTriangle:1577,RightTriangleBar:1578,RightTriangleEqual:1579,RightUpDownVector:1580,RightUpTeeVector:1581,RightUpVector:1582,RightUpVectorBar:1583,RightVector:1584,RightVectorBar:1585,ring:1586,risingdotseq:1587,rlarr:1588,rlhar:1589,rlm:1590,rmoust:1591,rmoustache:1592,rnmid:1593,roang:1594,roarr:1595,robrk:1596,ropar:1597,Ropf:1598,ropf:1599,roplus:1600,rotimes:1601,RoundImplies:1602,rpar:1603,rpargt:1604,rppolint:1605,rrarr:1606,Rrightarrow:1607,rsaquo:1608,Rscr:1609,rscr:1610,Rsh:1611,rsh:1612,rsqb:1613,rsquo:1614,rsquor:1615,rthree:1616,rtimes:1617,rtri:1618,rtrie:1619,rtrif:1620,rtriltri:1621,RuleDelayed:1622,ruluhar:1623,rx:1624,Sacute:1625,sacute:1626,sbquo:1627,sc:1628,Sc:1629,scap:1630,Scaron:1631,scaron:1632,sccue:1633,sce:1634,scE:1635,Scedil:1636,scedil:1637,Scirc:1638,scirc:1639,scnap:1640,scnE:1641,scnsim:1642,scpolint:1643,scsim:1644,Scy:1645,scy:1646,sdot:1647,sdotb:1648,sdote:1649,searhk:1650,searr:1651,seArr:1652,searrow:1653,sect:1654,semi:1655,seswar:1656,setminus:1657,setmn:1658,sext:1659,Sfr:1660,sfr:1661,sfrown:1662,sharp:1663,SHCHcy:1664,shchcy:1665,SHcy:1666,shcy:1667,ShortDownArrow:1668,ShortLeftArrow:1669,shortmid:1670,shortparallel:1671,ShortRightArrow:1672,ShortUpArrow:1673,shy:1674,Sigma:1675,sigma:1676,sigmaf:1677,sigmav:1678,sim:1679,simdot:1680,sime:1681,simeq:1682,simg:1683,simgE:1684,siml:1685,simlE:1686,simne:1687,simplus:1688,simrarr:1689,slarr:1690,SmallCircle:1691,smallsetminus:1692,smashp:1693,smeparsl:1694,smid:1695,smile:1696,smt:1697,smte:1698,smtes:1699,SOFTcy:1700,softcy:1701,sol:1702,solb:1703,solbar:1704,Sopf:1705,sopf:1706,spades:1707,spadesuit:1708,spar:1709,sqcap:1710,sqcaps:1711,sqcup:1712,sqcups:1713,Sqrt:1714,sqsub:1715,sqsube:1716,sqsubset:1717,sqsubseteq:1718,sqsup:1719,sqsupe:1720,sqsupset:1721,sqsupseteq:1722,squ:1723,Square:1724,square:1725,SquareIntersection:1726,SquareSubset:1727,SquareSubsetEqual:1728,SquareSuperset:1729,SquareSupersetEqual:1730,SquareUnion:1731,squarf:1732,squf:1733,srarr:1734,Sscr:1735,sscr:1736,ssetmn:1737,ssmile:1738,sstarf:1739,Star:1740,star:1741,starf:1742,straightepsilon:1743,straightphi:1744,strns:1745,sub:1746,Sub:1747,subdot:1748,sube:1749,subE:1750,subedot:1751,submult:1752,subne:1753,subnE:1754,subplus:1755,subrarr:1756,subset:1757,Subset:1758,subseteq:1759,subseteqq:1760,SubsetEqual:1761,subsetneq:1762,subsetneqq:1763,subsim:1764,subsub:1765,subsup:1766,succ:1767,succapprox:1768,succcurlyeq:1769,Succeeds:1770,SucceedsEqual:1771,SucceedsSlantEqual:1772,SucceedsTilde:1773,succeq:1774,succnapprox:1775,succneqq:1776,succnsim:1777,succsim:1778,SuchThat:1779,Sum:1780,sum:1781,sung:1782,sup:1783,Sup:1784,sup1:1785,sup2:1786,sup3:1787,supdot:1788,supdsub:1789,supe:1790,supE:1791,supedot:1792,Superset:1793,SupersetEqual:1794,suphsol:1795,suphsub:1796,suplarr:1797,supmult:1798,supne:1799,supnE:1800,supplus:1801,supset:1802,Supset:1803,supseteq:1804,supseteqq:1805,supsetneq:1806,supsetneqq:1807,supsim:1808,supsub:1809,supsup:1810,swarhk:1811,swarr:1812,swArr:1813,swarrow:1814,swnwar:1815,szlig:1816,Tab:1817,target:1818,Tau:1819,tau:1820,tbrk:1821,Tcaron:1822,tcaron:1823,Tcedil:1824,tcedil:1825,Tcy:1826,tcy:1827,tdot:1828,telrec:1829,Tfr:1830,tfr:1831,there4:1832,Therefore:1833,therefore:1834,Theta:1835,theta:1836,thetasym:1837,thetav:1838,thickapprox:1839,thicksim:1840,ThickSpace:1841,thinsp:1842,ThinSpace:1843,thkap:1844,thksim:1845,THORN:1846,thorn:1847,tilde:1848,Tilde:1849,TildeEqual:1850,TildeFullEqual:1851,TildeTilde:1852,times:1853,timesb:1854,timesbar:1855,timesd:1856,tint:1857,toea:1858,top:1859,topbot:1860,topcir:1861,Topf:1862,topf:1863,topfork:1864,tosa:1865,tprime:1866,TRADE:1867,trade:1868,triangle:1869,triangledown:1870,triangleleft:1871,trianglelefteq:1872,triangleq:1873,triangleright:1874,trianglerighteq:1875,tridot:1876,trie:1877,triminus:1878,TripleDot:1879,triplus:1880,trisb:1881,tritime:1882,trpezium:1883,Tscr:1884,tscr:1885,TScy:1886,tscy:1887,TSHcy:1888,tshcy:1889,Tstrok:1890,tstrok:1891,twixt:1892,twoheadleftarrow:1893,twoheadrightarrow:1894,Uacute:1895,uacute:1896,uarr:1897,Uarr:1898,uArr:1899,Uarrocir:1900,Ubrcy:1901,ubrcy:1902,Ubreve:1903,ubreve:1904,Ucirc:1905,ucirc:1906,Ucy:1907,ucy:1908,udarr:1909,Udblac:1910,udblac:1911,udhar:1912,ufisht:1913,Ufr:1914,ufr:1915,Ugrave:1916,ugrave:1917,uHar:1918,uharl:1919,uharr:1920,uhblk:1921,ulcorn:1922,ulcorner:1923,ulcrop:1924,ultri:1925,Umacr:1926,umacr:1927,uml:1928,UnderBar:1929,UnderBrace:1930,UnderBracket:1931,UnderParenthesis:1932,Union:1933,UnionPlus:1934,Uogon:1935,uogon:1936,Uopf:1937,uopf:1938,UpArrow:1939,uparrow:1940,Uparrow:1941,UpArrowBar:1942,UpArrowDownArrow:1943,UpDownArrow:1944,updownarrow:1945,Updownarrow:1946,UpEquilibrium:1947,upharpoonleft:1948,upharpoonright:1949,uplus:1950,UpperLeftArrow:1951,UpperRightArrow:1952,upsi:1953,Upsi:1954,upsih:1955,Upsilon:1956,upsilon:1957,UpTee:1958,UpTeeArrow:1959,upuparrows:1960,urcorn:1961,urcorner:1962,urcrop:1963,Uring:1964,uring:1965,urtri:1966,Uscr:1967,uscr:1968,utdot:1969,Utilde:1970,utilde:1971,utri:1972,utrif:1973,uuarr:1974,Uuml:1975,uuml:1976,uwangle:1977,vangrt:1978,varepsilon:1979,varkappa:1980,varnothing:1981,varphi:1982,varpi:1983,varpropto:1984,varr:1985,vArr:1986,varrho:1987,varsigma:1988,varsubsetneq:1989,varsubsetneqq:1990,varsupsetneq:1991,varsupsetneqq:1992,vartheta:1993,vartriangleleft:1994,vartriangleright:1995,vBar:1996,Vbar:1997,vBarv:1998,Vcy:1999,vcy:2000,vdash:2001,vDash:2002,Vdash:2003,VDash:2004,Vdashl:2005,vee:2006,Vee:2007,veebar:2008,veeeq:2009,vellip:2010,verbar:2011,Verbar:2012,vert:2013,Vert:2014,VerticalBar:2015,VerticalLine:2016,VerticalSeparator:2017,VerticalTilde:2018,VeryThinSpace:2019,Vfr:2020,vfr:2021,vltri:2022,vnsub:2023,vnsup:2024,Vopf:2025,vopf:2026,vprop:2027,vrtri:2028,Vscr:2029,vscr:2030,vsubne:2031,vsubnE:2032,vsupne:2033,vsupnE:2034,Vvdash:2035,vzigzag:2036,Wcirc:2037,wcirc:2038,wedbar:2039,wedge:2040,Wedge:2041,wedgeq:2042,weierp:2043,Wfr:2044,wfr:2045,Wopf:2046,wopf:2047,wp:2048,wr:2049,wreath:2050,Wscr:2051,wscr:2052,xcap:2053,xcirc:2054,xcup:2055,xdtri:2056,Xfr:2057,xfr:2058,xharr:2059,xhArr:2060,Xi:2061,xi:2062,xlarr:2063,xlArr:2064,xmap:2065,xnis:2066,xodot:2067,Xopf:2068,xopf:2069,xoplus:2070,xotime:2071,xrarr:2072,xrArr:2073,Xscr:2074,xscr:2075,xsqcup:2076,xuplus:2077,xutri:2078,xvee:2079,xwedge:2080,Yacute:2081,yacute:2082,YAcy:2083,yacy:2084,Ycirc:2085,ycirc:2086,Ycy:2087,ycy:2088,yen:2089,Yfr:2090,yfr:2091,YIcy:2092,yicy:2093,Yopf:2094,yopf:2095,Yscr:2096,yscr:2097,YUcy:2098,yucy:2099,yuml:2100,Yuml:2101,Zacute:2102,zacute:2103,Zcaron:2104,zcaron:2105,Zcy:2106,zcy:2107,Zdot:2108,zdot:2109,zeetrf:2110,ZeroWidthSpace:2111,Zeta:2112,zeta:2113,Zfr:2114,zfr:2115,ZHcy:2116,zhcy:2117,zigrarr:2118,Zopf:2119,zopf:2120,Zscr:2121,zscr:2122,zwj:2123,zwnj:2124}
-B.jK=new A.T(B.ll,["\xc1","\xe1","\u0102","\u0103","\u223e","\u223f","\u223e\u0333","\xc2","\xe2","\xb4","\u0410","\u0430","\xc6","\xe6","\u2061","\ud835\udd04","\ud835\udd1e","\xc0","\xe0","\u2135","\u2135","\u0391","\u03b1","\u0100","\u0101","\u2a3f","&","&","\u2227","\u2a53","\u2a55","\u2a5c","\u2a58","\u2a5a","\u2220","\u29a4","\u2220","\u2221","\u29a8","\u29a9","\u29aa","\u29ab","\u29ac","\u29ad","\u29ae","\u29af","\u221f","\u22be","\u299d","\u2222","\xc5","\u237c","\u0104","\u0105","\ud835\udd38","\ud835\udd52","\u2248","\u2a6f","\u224a","\u2a70","\u224b","'","\u2061","\u2248","\u224a","\xc5","\xe5","\ud835\udc9c","\ud835\udcb6","\u2254","*","\u2248","\u224d","\xc3","\xe3","\xc4","\xe4","\u2233","\u2a11","\u224c","\u03f6","\u2035","\u223d","\u22cd","\u2216","\u2ae7","\u22bd","\u2305","\u2306","\u2305","\u23b5","\u23b6","\u224c","\u0411","\u0431","\u201e","\u2235","\u2235","\u2235","\u29b0","\u03f6","\u212c","\u212c","\u0392","\u03b2","\u2136","\u226c","\ud835\udd05","\ud835\udd1f","\u22c2","\u25ef","\u22c3","\u2a00","\u2a01","\u2a02","\u2a06","\u2605","\u25bd","\u25b3","\u2a04","\u22c1","\u22c0","\u290d","\u29eb","\u25aa","\u25b4","\u25be","\u25c2","\u25b8","\u2423","\u2592","\u2591","\u2593","\u2588","=\u20e5","\u2261\u20e5","\u2310","\u2aed","\ud835\udd39","\ud835\udd53","\u22a5","\u22a5","\u22c8","\u29c9","\u2510","\u2555","\u2556","\u2557","\u250c","\u2552","\u2553","\u2554","\u2500","\u2550","\u252c","\u2564","\u2565","\u2566","\u2534","\u2567","\u2568","\u2569","\u229f","\u229e","\u22a0","\u2518","\u255b","\u255c","\u255d","\u2514","\u2558","\u2559","\u255a","\u2502","\u2551","\u253c","\u256a","\u256b","\u256c","\u2524","\u2561","\u2562","\u2563","\u251c","\u255e","\u255f","\u2560","\u2035","\u02d8","\u02d8","\xa6","\u212c","\ud835\udcb7","\u204f","\u223d","\u22cd","\\","\u29c5","\u27c8","\u2022","\u2022","\u224e","\u224f","\u2aae","\u224e","\u224f","\u0106","\u0107","\u2229","\u22d2","\u2a44","\u2a49","\u2a4b","\u2a47","\u2a40","\u2145","\u2229\ufe00","\u2041","\u02c7","\u212d","\u2a4d","\u010c","\u010d","\xc7","\xe7","\u0108","\u0109","\u2230","\u2a4c","\u2a50","\u010a","\u010b","\xb8","\xb8","\u29b2","\xa2","\xb7","\xb7","\u212d","\ud835\udd20","\u0427","\u0447","\u2713","\u2713","\u03a7","\u03c7","\u25cb","\u02c6","\u2257","\u21ba","\u21bb","\u229b","\u229a","\u229d","\u2299","\xae","\u24c8","\u2296","\u2295","\u2297","\u2257","\u29c3","\u2a10","\u2aef","\u29c2","\u2232","\u201d","\u2019","\u2663","\u2663",":","\u2237","\u2254","\u2a74","\u2254",",","@","\u2201","\u2218","\u2201","\u2102","\u2245","\u2a6d","\u2261","\u222e","\u222f","\u222e","\u2102","\ud835\udd54","\u2210","\u2210","\xa9","\xa9","\u2117","\u2233","\u21b5","\u2717","\u2a2f","\ud835\udc9e","\ud835\udcb8","\u2acf","\u2ad1","\u2ad0","\u2ad2","\u22ef","\u2938","\u2935","\u22de","\u22df","\u21b6","\u293d","\u222a","\u22d3","\u2a48","\u224d","\u2a46","\u2a4a","\u228d","\u2a45","\u222a\ufe00","\u21b7","\u293c","\u22de","\u22df","\u22ce","\u22cf","\xa4","\u21b6","\u21b7","\u22ce","\u22cf","\u2232","\u2231","\u232d","\u2020","\u2021","\u2138","\u2193","\u21a1","\u21d3","\u2010","\u22a3","\u2ae4","\u290f","\u02dd","\u010e","\u010f","\u0414","\u0434","\u2145","\u2146","\u2021","\u21ca","\u2911","\u2a77","\xb0","\u2207","\u0394","\u03b4","\u29b1","\u297f","\ud835\udd07","\ud835\udd21","\u2965","\u21c3","\u21c2","\xb4","\u02d9","\u02dd","`","\u02dc","\u22c4","\u22c4","\u22c4","\u2666","\u2666","\xa8","\u2146","\u03dd","\u22f2","\xf7","\xf7","\u22c7","\u22c7","\u0402","\u0452","\u231e","\u230d","$","\ud835\udd3b","\ud835\udd55","\xa8","\u02d9","\u20dc","\u2250","\u2251","\u2250","\u2238","\u2214","\u22a1","\u2306","\u222f","\xa8","\u21d3","\u21d0","\u21d4","\u2ae4","\u27f8","\u27fa","\u27f9","\u21d2","\u22a8","\u21d1","\u21d5","\u2225","\u2193","\u2193","\u21d3","\u2913","\u21f5","\u0311","\u21ca","\u21c3","\u21c2","\u2950","\u295e","\u21bd","\u2956","\u295f","\u21c1","\u2957","\u22a4","\u21a7","\u2910","\u231f","\u230c","\ud835\udc9f","\ud835\udcb9","\u0405","\u0455","\u29f6","\u0110","\u0111","\u22f1","\u25bf","\u25be","\u21f5","\u296f","\u29a6","\u040f","\u045f","\u27ff","\xc9","\xe9","\u2a6e","\u011a","\u011b","\u2256","\xca","\xea","\u2255","\u042d","\u044d","\u2a77","\u0116","\u0117","\u2251","\u2147","\u2252","\ud835\udd08","\ud835\udd22","\u2a9a","\xc8","\xe8","\u2a96","\u2a98","\u2a99","\u2208","\u23e7","\u2113","\u2a95","\u2a97","\u0112","\u0113","\u2205","\u2205","\u25fb","\u2205","\u25ab","\u2003","\u2004","\u2005","\u014a","\u014b","\u2002","\u0118","\u0119","\ud835\udd3c","\ud835\udd56","\u22d5","\u29e3","\u2a71","\u03b5","\u0395","\u03b5","\u03f5","\u2256","\u2255","\u2242","\u2a96","\u2a95","\u2a75","=","\u2242","\u225f","\u21cc","\u2261","\u2a78","\u29e5","\u2971","\u2253","\u212f","\u2130","\u2250","\u2242","\u2a73","\u0397","\u03b7","\xd0","\xf0","\xcb","\xeb","\u20ac","!","\u2203","\u2203","\u2130","\u2147","\u2147","\u2252","\u0424","\u0444","\u2640","\ufb03","\ufb00","\ufb04","\ud835\udd09","\ud835\udd23","\ufb01","\u25fc","\u25aa","fj","\u266d","\ufb02","\u25b1","\u0192","\ud835\udd3d","\ud835\udd57","\u2200","\u2200","\u22d4","\u2ad9","\u2131","\u2a0d","\xbd","\u2153","\xbc","\u2155","\u2159","\u215b","\u2154","\u2156","\xbe","\u2157","\u215c","\u2158","\u215a","\u215d","\u215e","\u2044","\u2322","\u2131","\ud835\udcbb","\u01f5","\u0393","\u03b3","\u03dc","\u03dd","\u2a86","\u011e","\u011f","\u0122","\u011c","\u011d","\u0413","\u0433","\u0120","\u0121","\u2265","\u2267","\u22db","\u2a8c","\u2265","\u2267","\u2a7e","\u2a7e","\u2aa9","\u2a80","\u2a82","\u2a84","\u22db\ufe00","\u2a94","\ud835\udd0a","\ud835\udd24","\u226b","\u22d9","\u22d9","\u2137","\u0403","\u0453","\u2277","\u2aa5","\u2a92","\u2aa4","\u2a8a","\u2a8a","\u2269","\u2a88","\u2a88","\u2269","\u22e7","\ud835\udd3e","\ud835\udd58","`","\u2265","\u22db","\u2267","\u2aa2","\u2277","\u2a7e","\u2273","\u210a","\ud835\udca2","\u2273","\u2a8e","\u2a90",">",">","\u226b","\u2aa7","\u2a7a","\u22d7","\u2995","\u2a7c","\u2a86","\u2978","\u22d7","\u22db","\u2a8c","\u2277","\u2273","\u2269\ufe00","\u2269\ufe00","\u02c7","\u200a","\xbd","\u210b","\u042a","\u044a","\u2194","\u21d4","\u2948","\u21ad","^","\u210f","\u0124","\u0125","\u2665","\u2665","\u2026","\u22b9","\u210c","\ud835\udd25","\u210b","\u2925","\u2926","\u21ff","\u223b","\u21a9","\u21aa","\u210d","\ud835\udd59","\u2015","\u2500","\u210b","\ud835\udcbd","\u210f","\u0126","\u0127","\u224e","\u224f","\u2043","\u2010","\xcd","\xed","\u2063","\xce","\xee","\u0418","\u0438","\u0130","\u0415","\u0435","\xa1","\u21d4","\u2111","\ud835\udd26","\xcc","\xec","\u2148","\u2a0c","\u222d","\u29dc","\u2129","\u0132","\u0133","\u2111","\u012a","\u012b","\u2111","\u2148","\u2110","\u2111","\u0131","\u22b7","\u01b5","\u21d2","\u2208","\u2105","\u221e","\u29dd","\u0131","\u222b","\u222c","\u22ba","\u2124","\u222b","\u22ba","\u22c2","\u2a17","\u2a3c","\u2063","\u2062","\u0401","\u0451","\u012e","\u012f","\ud835\udd40","\ud835\udd5a","\u0399","\u03b9","\u2a3c","\xbf","\u2110","\ud835\udcbe","\u2208","\u22f5","\u22f9","\u22f4","\u22f3","\u2208","\u2062","\u0128","\u0129","\u0406","\u0456","\xcf","\xef","\u0134","\u0135","\u0419","\u0439","\ud835\udd0d","\ud835\udd27","\u0237","\ud835\udd41","\ud835\udd5b","\ud835\udca5","\ud835\udcbf","\u0408","\u0458","\u0404","\u0454","\u039a","\u03ba","\u03f0","\u0136","\u0137","\u041a","\u043a","\ud835\udd0e","\ud835\udd28","\u0138","\u0425","\u0445","\u040c","\u045c","\ud835\udd42","\ud835\udd5c","\ud835\udca6","\ud835\udcc0","\u21da","\u0139","\u013a","\u29b4","\u2112","\u039b","\u03bb","\u27e8","\u27ea","\u2991","\u27e8","\u2a85","\u2112","\xab","\u2190","\u219e","\u21d0","\u21e4","\u291f","\u291d","\u21a9","\u21ab","\u2939","\u2973","\u21a2","\u2aab","\u2919","\u291b","\u2aad","\u2aad\ufe00","\u290c","\u290e","\u2772","{","[","\u298b","\u298f","\u298d","\u013d","\u013e","\u013b","\u013c","\u2308","{","\u041b","\u043b","\u2936","\u201c","\u201e","\u2967","\u294b","\u21b2","\u2264","\u2266","\u27e8","\u2190","\u2190","\u21d0","\u21e4","\u21c6","\u21a2","\u2308","\u27e6","\u2961","\u21c3","\u2959","\u230a","\u21bd","\u21bc","\u21c7","\u2194","\u2194","\u21d4","\u21c6","\u21cb","\u21ad","\u294e","\u22a3","\u21a4","\u295a","\u22cb","\u22b2","\u29cf","\u22b4","\u2951","\u2960","\u21bf","\u2958","\u21bc","\u2952","\u22da","\u2a8b","\u2264","\u2266","\u2a7d","\u2a7d","\u2aa8","\u2a7f","\u2a81","\u2a83","\u22da\ufe00","\u2a93","\u2a85","\u22d6","\u22da","\u2a8b","\u22da","\u2266","\u2276","\u2276","\u2aa1","\u2272","\u2a7d","\u2272","\u297c","\u230a","\ud835\udd0f","\ud835\udd29","\u2276","\u2a91","\u2962","\u21bd","\u21bc","\u296a","\u2584","\u0409","\u0459","\u226a","\u22d8","\u21c7","\u231e","\u21da","\u296b","\u25fa","\u013f","\u0140","\u23b0","\u23b0","\u2a89","\u2a89","\u2268","\u2a87","\u2a87","\u2268","\u22e6","\u27ec","\u21fd","\u27e6","\u27f5","\u27f5","\u27f8","\u27f7","\u27f7","\u27fa","\u27fc","\u27f6","\u27f6","\u27f9","\u21ab","\u21ac","\u2985","\ud835\udd43","\ud835\udd5d","\u2a2d","\u2a34","\u2217","_","\u2199","\u2198","\u25ca","\u25ca","\u29eb","(","\u2993","\u21c6","\u231f","\u21cb","\u296d","\u200e","\u22bf","\u2039","\u2112","\ud835\udcc1","\u21b0","\u21b0","\u2272","\u2a8d","\u2a8f","[","\u2018","\u201a","\u0141","\u0142","<","<","\u226a","\u2aa6","\u2a79","\u22d6","\u22cb","\u22c9","\u2976","\u2a7b","\u25c3","\u22b4","\u25c2","\u2996","\u294a","\u2966","\u2268\ufe00","\u2268\ufe00","\xaf","\u2642","\u2720","\u2720","\u21a6","\u2905","\u21a6","\u21a7","\u21a4","\u21a5","\u25ae","\u2a29","\u041c","\u043c","\u2014","\u223a","\u2221","\u205f","\u2133","\ud835\udd10","\ud835\udd2a","\u2127","\xb5","\u2223","*","\u2af0","\xb7","\u2212","\u229f","\u2238","\u2a2a","\u2213","\u2adb","\u2026","\u2213","\u22a7","\ud835\udd44","\ud835\udd5e","\u2213","\u2133","\ud835\udcc2","\u223e","\u039c","\u03bc","\u22b8","\u22b8","\u2207","\u0143","\u0144","\u2220\u20d2","\u2249","\u2a70\u0338","\u224b\u0338","\u0149","\u2249","\u266e","\u266e","\u2115","\xa0","\u224e\u0338","\u224f\u0338","\u2a43","\u0147","\u0148","\u0145","\u0146","\u2247","\u2a6d\u0338","\u2a42","\u041d","\u043d","\u2013","\u2260","\u2924","\u2197","\u21d7","\u2197","\u2250\u0338","\u200b","\u200b","\u200b","\u200b","\u2262","\u2928","\u2242\u0338","\u226b","\u226a","\n","\u2204","\u2204","\ud835\udd11","\ud835\udd2b","\u2267\u0338","\u2271","\u2271","\u2267\u0338","\u2a7e\u0338","\u2a7e\u0338","\u22d9\u0338","\u2275","\u226b\u20d2","\u226f","\u226f","\u226b\u0338","\u21ae","\u21ce","\u2af2","\u220b","\u22fc","\u22fa","\u220b","\u040a","\u045a","\u219a","\u21cd","\u2025","\u2266\u0338","\u2270","\u219a","\u21cd","\u21ae","\u21ce","\u2270","\u2266\u0338","\u2a7d\u0338","\u2a7d\u0338","\u226e","\u22d8\u0338","\u2274","\u226a\u20d2","\u226e","\u22ea","\u22ec","\u226a\u0338","\u2224","\u2060","\xa0","\u2115","\ud835\udd5f","\xac","\u2aec","\u2262","\u226d","\u2226","\u2209","\u2260","\u2242\u0338","\u2204","\u226f","\u2271","\u2267\u0338","\u226b\u0338","\u2279","\u2a7e\u0338","\u2275","\u224e\u0338","\u224f\u0338","\u2209","\u22f5\u0338","\u22f9\u0338","\u2209","\u22f7","\u22f6","\u22ea","\u29cf\u0338","\u22ec","\u226e","\u2270","\u2278","\u226a\u0338","\u2a7d\u0338","\u2274","\u2aa2\u0338","\u2aa1\u0338","\u220c","\u220c","\u22fe","\u22fd","\u2280","\u2aaf\u0338","\u22e0","\u220c","\u22eb","\u29d0\u0338","\u22ed","\u228f\u0338","\u22e2","\u2290\u0338","\u22e3","\u2282\u20d2","\u2288","\u2281","\u2ab0\u0338","\u22e1","\u227f\u0338","\u2283\u20d2","\u2289","\u2241","\u2244","\u2247","\u2249","\u2224","\u2226","\u2226","\u2afd\u20e5","\u2202\u0338","\u2a14","\u2280","\u22e0","\u2aaf\u0338","\u2280","\u2aaf\u0338","\u219b","\u21cf","\u2933\u0338","\u219d\u0338","\u219b","\u21cf","\u22eb","\u22ed","\u2281","\u22e1","\u2ab0\u0338","\ud835\udca9","\ud835\udcc3","\u2224","\u2226","\u2241","\u2244","\u2244","\u2224","\u2226","\u22e2","\u22e3","\u2284","\u2288","\u2ac5\u0338","\u2282\u20d2","\u2288","\u2ac5\u0338","\u2281","\u2ab0\u0338","\u2285","\u2289","\u2ac6\u0338","\u2283\u20d2","\u2289","\u2ac6\u0338","\u2279","\xd1","\xf1","\u2278","\u22ea","\u22ec","\u22eb","\u22ed","\u039d","\u03bd","#","\u2116","\u2007","\u224d\u20d2","\u22ac","\u22ad","\u22ae","\u22af","\u2265\u20d2",">\u20d2","\u2904","\u29de","\u2902","\u2264\u20d2","<\u20d2","\u22b4\u20d2","\u2903","\u22b5\u20d2","\u223c\u20d2","\u2923","\u2196","\u21d6","\u2196","\u2927","\xd3","\xf3","\u229b","\u229a","\xd4","\xf4","\u041e","\u043e","\u229d","\u0150","\u0151","\u2a38","\u2299","\u29bc","\u0152","\u0153","\u29bf","\ud835\udd12","\ud835\udd2c","\u02db","\xd2","\xf2","\u29c1","\u29b5","\u03a9","\u222e","\u21ba","\u29be","\u29bb","\u203e","\u29c0","\u014c","\u014d","\u03a9","\u03c9","\u039f","\u03bf","\u29b6","\u2296","\ud835\udd46","\ud835\udd60","\u29b7","\u201c","\u2018","\u29b9","\u2295","\u2228","\u2a54","\u21bb","\u2a5d","\u2134","\u2134","\xaa","\xba","\u22b6","\u2a56","\u2a57","\u2a5b","\u24c8","\u2134","\ud835\udcaa","\xd8","\xf8","\u2298","\xd5","\xf5","\u2297","\u2a37","\u2a36","\xd6","\xf6","\u233d","\u203e","\u23de","\u23b4","\u23dc","\u2225","\xb6","\u2225","\u2af3","\u2afd","\u2202","\u2202","\u041f","\u043f","%",".","\u2030","\u22a5","\u2031","\ud835\udd13","\ud835\udd2d","\u03a6","\u03c6","\u03d5","\u2133","\u260e","\u03a0","\u03c0","\u22d4","\u03d6","\u210f","\u210e","\u210f","+","\u2a23","\u229e","\u2a22","\u2214","\u2a25","\u2a72","\xb1","\xb1","\u2a26","\u2a27","\xb1","\u210c","\u2a15","\u2119","\ud835\udd61","\xa3","\u227a","\u2abb","\u2ab7","\u227c","\u2aaf","\u2ab3","\u227a","\u2ab7","\u227c","\u227a","\u2aaf","\u227c","\u227e","\u2aaf","\u2ab9","\u2ab5","\u22e8","\u227e","\u2032","\u2033","\u2119","\u2ab9","\u2ab5","\u22e8","\u220f","\u220f","\u232e","\u2312","\u2313","\u221d","\u2237","\u221d","\u221d","\u227e","\u22b0","\ud835\udcab","\ud835\udcc5","\u03a8","\u03c8","\u2008","\ud835\udd14","\ud835\udd2e","\u2a0c","\u211a","\ud835\udd62","\u2057","\ud835\udcac","\ud835\udcc6","\u210d","\u2a16","?","\u225f",'"','"',"\u21db","\u223d\u0331","\u0154","\u0155","\u221a","\u29b3","\u27e9","\u27eb","\u2992","\u29a5","\u27e9","\xbb","\u2192","\u21a0","\u21d2","\u2975","\u21e5","\u2920","\u2933","\u291e","\u21aa","\u21ac","\u2945","\u2974","\u21a3","\u2916","\u219d","\u291a","\u291c","\u2236","\u211a","\u290d","\u290f","\u2910","\u2773","}","]","\u298c","\u298e","\u2990","\u0158","\u0159","\u0156","\u0157","\u2309","}","\u0420","\u0440","\u2937","\u2969","\u201d","\u201d","\u21b3","\u211c","\u211c","\u211b","\u211c","\u211d","\u25ad","\xae","\xae","\u220b","\u21cb","\u296f","\u297d","\u230b","\u211c","\ud835\udd2f","\u2964","\u21c1","\u21c0","\u296c","\u03a1","\u03c1","\u03f1","\u27e9","\u2192","\u2192","\u21d2","\u21e5","\u21c4","\u21a3","\u2309","\u27e7","\u295d","\u21c2","\u2955","\u230b","\u21c1","\u21c0","\u21c4","\u21cc","\u21c9","\u219d","\u22a2","\u21a6","\u295b","\u22cc","\u22b3","\u29d0","\u22b5","\u294f","\u295c","\u21be","\u2954","\u21c0","\u2953","\u02da","\u2253","\u21c4","\u21cc","\u200f","\u23b1","\u23b1","\u2aee","\u27ed","\u21fe","\u27e7","\u2986","\u211d","\ud835\udd63","\u2a2e","\u2a35","\u2970",")","\u2994","\u2a12","\u21c9","\u21db","\u203a","\u211b","\ud835\udcc7","\u21b1","\u21b1","]","\u2019","\u2019","\u22cc","\u22ca","\u25b9","\u22b5","\u25b8","\u29ce","\u29f4","\u2968","\u211e","\u015a","\u015b","\u201a","\u227b","\u2abc","\u2ab8","\u0160","\u0161","\u227d","\u2ab0","\u2ab4","\u015e","\u015f","\u015c","\u015d","\u2aba","\u2ab6","\u22e9","\u2a13","\u227f","\u0421","\u0441","\u22c5","\u22a1","\u2a66","\u2925","\u2198","\u21d8","\u2198","\xa7",";","\u2929","\u2216","\u2216","\u2736","\ud835\udd16","\ud835\udd30","\u2322","\u266f","\u0429","\u0449","\u0428","\u0448","\u2193","\u2190","\u2223","\u2225","\u2192","\u2191","\xad","\u03a3","\u03c3","\u03c2","\u03c2","\u223c","\u2a6a","\u2243","\u2243","\u2a9e","\u2aa0","\u2a9d","\u2a9f","\u2246","\u2a24","\u2972","\u2190","\u2218","\u2216","\u2a33","\u29e4","\u2223","\u2323","\u2aaa","\u2aac","\u2aac\ufe00","\u042c","\u044c","/","\u29c4","\u233f","\ud835\udd4a","\ud835\udd64","\u2660","\u2660","\u2225","\u2293","\u2293\ufe00","\u2294","\u2294\ufe00","\u221a","\u228f","\u2291","\u228f","\u2291","\u2290","\u2292","\u2290","\u2292","\u25a1","\u25a1","\u25a1","\u2293","\u228f","\u2291","\u2290","\u2292","\u2294","\u25aa","\u25aa","\u2192","\ud835\udcae","\ud835\udcc8","\u2216","\u2323","\u22c6","\u22c6","\u2606","\u2605","\u03f5","\u03d5","\xaf","\u2282","\u22d0","\u2abd","\u2286","\u2ac5","\u2ac3","\u2ac1","\u228a","\u2acb","\u2abf","\u2979","\u2282","\u22d0","\u2286","\u2ac5","\u2286","\u228a","\u2acb","\u2ac7","\u2ad5","\u2ad3","\u227b","\u2ab8","\u227d","\u227b","\u2ab0","\u227d","\u227f","\u2ab0","\u2aba","\u2ab6","\u22e9","\u227f","\u220b","\u2211","\u2211","\u266a","\u2283","\u22d1","\xb9","\xb2","\xb3","\u2abe","\u2ad8","\u2287","\u2ac6","\u2ac4","\u2283","\u2287","\u27c9","\u2ad7","\u297b","\u2ac2","\u228b","\u2acc","\u2ac0","\u2283","\u22d1","\u2287","\u2ac6","\u228b","\u2acc","\u2ac8","\u2ad4","\u2ad6","\u2926","\u2199","\u21d9","\u2199","\u292a","\xdf","\t","\u2316","\u03a4","\u03c4","\u23b4","\u0164","\u0165","\u0162","\u0163","\u0422","\u0442","\u20db","\u2315","\ud835\udd17","\ud835\udd31","\u2234","\u2234","\u2234","\u0398","\u03b8","\u03d1","\u03d1","\u2248","\u223c","\u205f\u200a","\u2009","\u2009","\u2248","\u223c","\xde","\xfe","\u02dc","\u223c","\u2243","\u2245","\u2248","\xd7","\u22a0","\u2a31","\u2a30","\u222d","\u2928","\u22a4","\u2336","\u2af1","\ud835\udd4b","\ud835\udd65","\u2ada","\u2929","\u2034","\u2122","\u2122","\u25b5","\u25bf","\u25c3","\u22b4","\u225c","\u25b9","\u22b5","\u25ec","\u225c","\u2a3a","\u20db","\u2a39","\u29cd","\u2a3b","\u23e2","\ud835\udcaf","\ud835\udcc9","\u0426","\u0446","\u040b","\u045b","\u0166","\u0167","\u226c","\u219e","\u21a0","\xda","\xfa","\u2191","\u219f","\u21d1","\u2949","\u040e","\u045e","\u016c","\u016d","\xdb","\xfb","\u0423","\u0443","\u21c5","\u0170","\u0171","\u296e","\u297e","\ud835\udd18","\ud835\udd32","\xd9","\xf9","\u2963","\u21bf","\u21be","\u2580","\u231c","\u231c","\u230f","\u25f8","\u016a","\u016b","\xa8","_","\u23df","\u23b5","\u23dd","\u22c3","\u228e","\u0172","\u0173","\ud835\udd4c","\ud835\udd66","\u2191","\u2191","\u21d1","\u2912","\u21c5","\u2195","\u2195","\u21d5","\u296e","\u21bf","\u21be","\u228e","\u2196","\u2197","\u03c5","\u03d2","\u03d2","\u03a5","\u03c5","\u22a5","\u21a5","\u21c8","\u231d","\u231d","\u230e","\u016e","\u016f","\u25f9","\ud835\udcb0","\ud835\udcca","\u22f0","\u0168","\u0169","\u25b5","\u25b4","\u21c8","\xdc","\xfc","\u29a7","\u299c","\u03f5","\u03f0","\u2205","\u03d5","\u03d6","\u221d","\u2195","\u21d5","\u03f1","\u03c2","\u228a\ufe00","\u2acb\ufe00","\u228b\ufe00","\u2acc\ufe00","\u03d1","\u22b2","\u22b3","\u2ae8","\u2aeb","\u2ae9","\u0412","\u0432","\u22a2","\u22a8","\u22a9","\u22ab","\u2ae6","\u2228","\u22c1","\u22bb","\u225a","\u22ee","|","\u2016","|","\u2016","\u2223","|","\u2758","\u2240","\u200a","\ud835\udd19","\ud835\udd33","\u22b2","\u2282\u20d2","\u2283\u20d2","\ud835\udd4d","\ud835\udd67","\u221d","\u22b3","\ud835\udcb1","\ud835\udccb","\u228a\ufe00","\u2acb\ufe00","\u228b\ufe00","\u2acc\ufe00","\u22aa","\u299a","\u0174","\u0175","\u2a5f","\u2227","\u22c0","\u2259","\u2118","\ud835\udd1a","\ud835\udd34","\ud835\udd4e","\ud835\udd68","\u2118","\u2240","\u2240","\ud835\udcb2","\ud835\udccc","\u22c2","\u25ef","\u22c3","\u25bd","\ud835\udd1b","\ud835\udd35","\u27f7","\u27fa","\u039e","\u03be","\u27f5","\u27f8","\u27fc","\u22fb","\u2a00","\ud835\udd4f","\ud835\udd69","\u2a01","\u2a02","\u27f6","\u27f9","\ud835\udcb3","\ud835\udccd","\u2a06","\u2a04","\u25b3","\u22c1","\u22c0","\xdd","\xfd","\u042f","\u044f","\u0176","\u0177","\u042b","\u044b","\xa5","\ud835\udd1c","\ud835\udd36","\u0407","\u0457","\ud835\udd50","\ud835\udd6a","\ud835\udcb4","\ud835\udcce","\u042e","\u044e","\xff","\u0178","\u0179","\u017a","\u017d","\u017e","\u0417","\u0437","\u017b","\u017c","\u2128","\u200b","\u0396","\u03b6","\u2128","\ud835\udd37","\u0416","\u0436","\u21dd","\u2124","\ud835\udd6b","\ud835\udcb5","\ud835\udccf","\u200d","\u200c"],t.w)
-B.kS={q_proj:0,k_proj:1,v_proj:2,out_proj:3}
-B.jN=new A.T(B.kS,["q","k","v","o"],t.w)
-B.lM={hebrew:0,arabic:1,greek:2}
-B.pP=new A.bC([1456,1457,1458,1459,1460,1461,1462,1463,1464,1465,1466,1467,1468,1473,1474,1479],t.T)
-B.pQ=new A.bC([1611,1612,1613,1614,1615,1616,1617,1618,1648],t.T)
-B.pY=new A.bC([768,769,776,787,788,834,837],t.T)
-B.ap=new A.T(B.lM,[B.pP,B.pQ,B.pY],A.ax("T<c,b2<b>>"))
+B.n3=new A.i("\u0634\u064a\u0621","NOUN")
+B.aY=new A.T(B.lg,[B.a7,B.a7,B.a7,B.a7,B.a7,B.a0,B.a0,B.a0,B.cw,B.cw,B.at,B.at,B.at,B.at,B.as,B.as,B.as,B.as,B.cx,B.cx,B.ct,B.ct,B.a0,B.a0,B.a0,B.nV,B.nK,B.mn,B.mh,B.cv,B.cv,B.n3],t.xM)
+B.k7={oe:0,oc:1,ee:2}
+B.is=s(["omne","omnem"],t.s)
+B.ir=s(["omne"],t.s)
+B.i1=s(["esse"],t.s)
+B.jJ=new A.T(B.k7,[B.is,B.ir,B.i1],t.mJ)
+B.lt={"\u05b1":0,"\u05b2":1,"\u05b3":2}
+B.jK=new A.T(B.lt,["\u05b6","\u05b7","\u05b8"],t.w)
+B.lm={Aacute:0,aacute:1,Abreve:2,abreve:3,ac:4,acd:5,acE:6,Acirc:7,acirc:8,acute:9,Acy:10,acy:11,AElig:12,aelig:13,af:14,Afr:15,afr:16,Agrave:17,agrave:18,alefsym:19,aleph:20,Alpha:21,alpha:22,Amacr:23,amacr:24,amalg:25,AMP:26,amp:27,and:28,And:29,andand:30,andd:31,andslope:32,andv:33,ang:34,ange:35,angle:36,angmsd:37,angmsdaa:38,angmsdab:39,angmsdac:40,angmsdad:41,angmsdae:42,angmsdaf:43,angmsdag:44,angmsdah:45,angrt:46,angrtvb:47,angrtvbd:48,angsph:49,angst:50,angzarr:51,Aogon:52,aogon:53,Aopf:54,aopf:55,ap:56,apacir:57,ape:58,apE:59,apid:60,apos:61,ApplyFunction:62,approx:63,approxeq:64,Aring:65,aring:66,Ascr:67,ascr:68,Assign:69,ast:70,asymp:71,asympeq:72,Atilde:73,atilde:74,Auml:75,auml:76,awconint:77,awint:78,backcong:79,backepsilon:80,backprime:81,backsim:82,backsimeq:83,Backslash:84,Barv:85,barvee:86,barwed:87,Barwed:88,barwedge:89,bbrk:90,bbrktbrk:91,bcong:92,Bcy:93,bcy:94,bdquo:95,becaus:96,Because:97,because:98,bemptyv:99,bepsi:100,bernou:101,Bernoullis:102,Beta:103,beta:104,beth:105,between:106,Bfr:107,bfr:108,bigcap:109,bigcirc:110,bigcup:111,bigodot:112,bigoplus:113,bigotimes:114,bigsqcup:115,bigstar:116,bigtriangledown:117,bigtriangleup:118,biguplus:119,bigvee:120,bigwedge:121,bkarow:122,blacklozenge:123,blacksquare:124,blacktriangle:125,blacktriangledown:126,blacktriangleleft:127,blacktriangleright:128,blank:129,blk12:130,blk14:131,blk34:132,block:133,bne:134,bnequiv:135,bnot:136,bNot:137,Bopf:138,bopf:139,bot:140,bottom:141,bowtie:142,boxbox:143,boxdl:144,boxdL:145,boxDl:146,boxDL:147,boxdr:148,boxdR:149,boxDr:150,boxDR:151,boxh:152,boxH:153,boxhd:154,boxHd:155,boxhD:156,boxHD:157,boxhu:158,boxHu:159,boxhU:160,boxHU:161,boxminus:162,boxplus:163,boxtimes:164,boxul:165,boxuL:166,boxUl:167,boxUL:168,boxur:169,boxuR:170,boxUr:171,boxUR:172,boxv:173,boxV:174,boxvh:175,boxvH:176,boxVh:177,boxVH:178,boxvl:179,boxvL:180,boxVl:181,boxVL:182,boxvr:183,boxvR:184,boxVr:185,boxVR:186,bprime:187,Breve:188,breve:189,brvbar:190,Bscr:191,bscr:192,bsemi:193,bsim:194,bsime:195,bsol:196,bsolb:197,bsolhsub:198,bull:199,bullet:200,bump:201,bumpe:202,bumpE:203,Bumpeq:204,bumpeq:205,Cacute:206,cacute:207,cap:208,Cap:209,capand:210,capbrcup:211,capcap:212,capcup:213,capdot:214,CapitalDifferentialD:215,caps:216,caret:217,caron:218,Cayleys:219,ccaps:220,Ccaron:221,ccaron:222,Ccedil:223,ccedil:224,Ccirc:225,ccirc:226,Cconint:227,ccups:228,ccupssm:229,Cdot:230,cdot:231,cedil:232,Cedilla:233,cemptyv:234,cent:235,CenterDot:236,centerdot:237,Cfr:238,cfr:239,CHcy:240,chcy:241,check:242,checkmark:243,Chi:244,chi:245,cir:246,circ:247,circeq:248,circlearrowleft:249,circlearrowright:250,circledast:251,circledcirc:252,circleddash:253,CircleDot:254,circledR:255,circledS:256,CircleMinus:257,CirclePlus:258,CircleTimes:259,cire:260,cirE:261,cirfnint:262,cirmid:263,cirscir:264,ClockwiseContourIntegral:265,CloseCurlyDoubleQuote:266,CloseCurlyQuote:267,clubs:268,clubsuit:269,colon:270,Colon:271,colone:272,Colone:273,coloneq:274,comma:275,commat:276,comp:277,compfn:278,complement:279,complexes:280,cong:281,congdot:282,Congruent:283,conint:284,Conint:285,ContourIntegral:286,Copf:287,copf:288,coprod:289,Coproduct:290,COPY:291,copy:292,copysr:293,CounterClockwiseContourIntegral:294,crarr:295,cross:296,Cross:297,Cscr:298,cscr:299,csub:300,csube:301,csup:302,csupe:303,ctdot:304,cudarrl:305,cudarrr:306,cuepr:307,cuesc:308,cularr:309,cularrp:310,cup:311,Cup:312,cupbrcap:313,CupCap:314,cupcap:315,cupcup:316,cupdot:317,cupor:318,cups:319,curarr:320,curarrm:321,curlyeqprec:322,curlyeqsucc:323,curlyvee:324,curlywedge:325,curren:326,curvearrowleft:327,curvearrowright:328,cuvee:329,cuwed:330,cwconint:331,cwint:332,cylcty:333,dagger:334,Dagger:335,daleth:336,darr:337,Darr:338,dArr:339,dash:340,dashv:341,Dashv:342,dbkarow:343,dblac:344,Dcaron:345,dcaron:346,Dcy:347,dcy:348,DD:349,dd:350,ddagger:351,ddarr:352,DDotrahd:353,ddotseq:354,deg:355,Del:356,Delta:357,delta:358,demptyv:359,dfisht:360,Dfr:361,dfr:362,dHar:363,dharl:364,dharr:365,DiacriticalAcute:366,DiacriticalDot:367,DiacriticalDoubleAcute:368,DiacriticalGrave:369,DiacriticalTilde:370,diam:371,Diamond:372,diamond:373,diamondsuit:374,diams:375,die:376,DifferentialD:377,digamma:378,disin:379,div:380,divide:381,divideontimes:382,divonx:383,DJcy:384,djcy:385,dlcorn:386,dlcrop:387,dollar:388,Dopf:389,dopf:390,Dot:391,dot:392,DotDot:393,doteq:394,doteqdot:395,DotEqual:396,dotminus:397,dotplus:398,dotsquare:399,doublebarwedge:400,DoubleContourIntegral:401,DoubleDot:402,DoubleDownArrow:403,DoubleLeftArrow:404,DoubleLeftRightArrow:405,DoubleLeftTee:406,DoubleLongLeftArrow:407,DoubleLongLeftRightArrow:408,DoubleLongRightArrow:409,DoubleRightArrow:410,DoubleRightTee:411,DoubleUpArrow:412,DoubleUpDownArrow:413,DoubleVerticalBar:414,DownArrow:415,downarrow:416,Downarrow:417,DownArrowBar:418,DownArrowUpArrow:419,DownBreve:420,downdownarrows:421,downharpoonleft:422,downharpoonright:423,DownLeftRightVector:424,DownLeftTeeVector:425,DownLeftVector:426,DownLeftVectorBar:427,DownRightTeeVector:428,DownRightVector:429,DownRightVectorBar:430,DownTee:431,DownTeeArrow:432,drbkarow:433,drcorn:434,drcrop:435,Dscr:436,dscr:437,DScy:438,dscy:439,dsol:440,Dstrok:441,dstrok:442,dtdot:443,dtri:444,dtrif:445,duarr:446,duhar:447,dwangle:448,DZcy:449,dzcy:450,dzigrarr:451,Eacute:452,eacute:453,easter:454,Ecaron:455,ecaron:456,ecir:457,Ecirc:458,ecirc:459,ecolon:460,Ecy:461,ecy:462,eDDot:463,Edot:464,edot:465,eDot:466,ee:467,efDot:468,Efr:469,efr:470,eg:471,Egrave:472,egrave:473,egs:474,egsdot:475,el:476,Element:477,elinters:478,ell:479,els:480,elsdot:481,Emacr:482,emacr:483,empty:484,emptyset:485,EmptySmallSquare:486,emptyv:487,EmptyVerySmallSquare:488,emsp:489,emsp13:490,emsp14:491,ENG:492,eng:493,ensp:494,Eogon:495,eogon:496,Eopf:497,eopf:498,epar:499,eparsl:500,eplus:501,epsi:502,Epsilon:503,epsilon:504,epsiv:505,eqcirc:506,eqcolon:507,eqsim:508,eqslantgtr:509,eqslantless:510,Equal:511,equals:512,EqualTilde:513,equest:514,Equilibrium:515,equiv:516,equivDD:517,eqvparsl:518,erarr:519,erDot:520,escr:521,Escr:522,esdot:523,esim:524,Esim:525,Eta:526,eta:527,ETH:528,eth:529,Euml:530,euml:531,euro:532,excl:533,exist:534,Exists:535,expectation:536,ExponentialE:537,exponentiale:538,fallingdotseq:539,Fcy:540,fcy:541,female:542,ffilig:543,fflig:544,ffllig:545,Ffr:546,ffr:547,filig:548,FilledSmallSquare:549,FilledVerySmallSquare:550,fjlig:551,flat:552,fllig:553,fltns:554,fnof:555,Fopf:556,fopf:557,ForAll:558,forall:559,fork:560,forkv:561,Fouriertrf:562,fpartint:563,frac12:564,frac13:565,frac14:566,frac15:567,frac16:568,frac18:569,frac23:570,frac25:571,frac34:572,frac35:573,frac38:574,frac45:575,frac56:576,frac58:577,frac78:578,frasl:579,frown:580,Fscr:581,fscr:582,gacute:583,Gamma:584,gamma:585,Gammad:586,gammad:587,gap:588,Gbreve:589,gbreve:590,Gcedil:591,Gcirc:592,gcirc:593,Gcy:594,gcy:595,Gdot:596,gdot:597,ge:598,gE:599,gel:600,gEl:601,geq:602,geqq:603,geqslant:604,ges:605,gescc:606,gesdot:607,gesdoto:608,gesdotol:609,gesl:610,gesles:611,Gfr:612,gfr:613,gg:614,Gg:615,ggg:616,gimel:617,GJcy:618,gjcy:619,gl:620,gla:621,glE:622,glj:623,gnap:624,gnapprox:625,gnE:626,gne:627,gneq:628,gneqq:629,gnsim:630,Gopf:631,gopf:632,grave:633,GreaterEqual:634,GreaterEqualLess:635,GreaterFullEqual:636,GreaterGreater:637,GreaterLess:638,GreaterSlantEqual:639,GreaterTilde:640,gscr:641,Gscr:642,gsim:643,gsime:644,gsiml:645,GT:646,gt:647,Gt:648,gtcc:649,gtcir:650,gtdot:651,gtlPar:652,gtquest:653,gtrapprox:654,gtrarr:655,gtrdot:656,gtreqless:657,gtreqqless:658,gtrless:659,gtrsim:660,gvertneqq:661,gvnE:662,Hacek:663,hairsp:664,half:665,hamilt:666,HARDcy:667,hardcy:668,harr:669,hArr:670,harrcir:671,harrw:672,Hat:673,hbar:674,Hcirc:675,hcirc:676,hearts:677,heartsuit:678,hellip:679,hercon:680,Hfr:681,hfr:682,HilbertSpace:683,hksearow:684,hkswarow:685,hoarr:686,homtht:687,hookleftarrow:688,hookrightarrow:689,Hopf:690,hopf:691,horbar:692,HorizontalLine:693,Hscr:694,hscr:695,hslash:696,Hstrok:697,hstrok:698,HumpDownHump:699,HumpEqual:700,hybull:701,hyphen:702,Iacute:703,iacute:704,ic:705,Icirc:706,icirc:707,Icy:708,icy:709,Idot:710,IEcy:711,iecy:712,iexcl:713,iff:714,Ifr:715,ifr:716,Igrave:717,igrave:718,ii:719,iiiint:720,iiint:721,iinfin:722,iiota:723,IJlig:724,ijlig:725,Im:726,Imacr:727,imacr:728,image:729,ImaginaryI:730,imagline:731,imagpart:732,imath:733,imof:734,imped:735,Implies:736,in:737,incare:738,infin:739,infintie:740,inodot:741,int:742,Int:743,intcal:744,integers:745,Integral:746,intercal:747,Intersection:748,intlarhk:749,intprod:750,InvisibleComma:751,InvisibleTimes:752,IOcy:753,iocy:754,Iogon:755,iogon:756,Iopf:757,iopf:758,Iota:759,iota:760,iprod:761,iquest:762,Iscr:763,iscr:764,isin:765,isindot:766,isinE:767,isins:768,isinsv:769,isinv:770,it:771,Itilde:772,itilde:773,Iukcy:774,iukcy:775,Iuml:776,iuml:777,Jcirc:778,jcirc:779,Jcy:780,jcy:781,Jfr:782,jfr:783,jmath:784,Jopf:785,jopf:786,Jscr:787,jscr:788,Jsercy:789,jsercy:790,Jukcy:791,jukcy:792,Kappa:793,kappa:794,kappav:795,Kcedil:796,kcedil:797,Kcy:798,kcy:799,Kfr:800,kfr:801,kgreen:802,KHcy:803,khcy:804,KJcy:805,kjcy:806,Kopf:807,kopf:808,Kscr:809,kscr:810,lAarr:811,Lacute:812,lacute:813,laemptyv:814,lagran:815,Lambda:816,lambda:817,lang:818,Lang:819,langd:820,langle:821,lap:822,Laplacetrf:823,laquo:824,larr:825,Larr:826,lArr:827,larrb:828,larrbfs:829,larrfs:830,larrhk:831,larrlp:832,larrpl:833,larrsim:834,larrtl:835,lat:836,latail:837,lAtail:838,late:839,lates:840,lbarr:841,lBarr:842,lbbrk:843,lbrace:844,lbrack:845,lbrke:846,lbrksld:847,lbrkslu:848,Lcaron:849,lcaron:850,Lcedil:851,lcedil:852,lceil:853,lcub:854,Lcy:855,lcy:856,ldca:857,ldquo:858,ldquor:859,ldrdhar:860,ldrushar:861,ldsh:862,le:863,lE:864,LeftAngleBracket:865,LeftArrow:866,leftarrow:867,Leftarrow:868,LeftArrowBar:869,LeftArrowRightArrow:870,leftarrowtail:871,LeftCeiling:872,LeftDoubleBracket:873,LeftDownTeeVector:874,LeftDownVector:875,LeftDownVectorBar:876,LeftFloor:877,leftharpoondown:878,leftharpoonup:879,leftleftarrows:880,LeftRightArrow:881,leftrightarrow:882,Leftrightarrow:883,leftrightarrows:884,leftrightharpoons:885,leftrightsquigarrow:886,LeftRightVector:887,LeftTee:888,LeftTeeArrow:889,LeftTeeVector:890,leftthreetimes:891,LeftTriangle:892,LeftTriangleBar:893,LeftTriangleEqual:894,LeftUpDownVector:895,LeftUpTeeVector:896,LeftUpVector:897,LeftUpVectorBar:898,LeftVector:899,LeftVectorBar:900,leg:901,lEg:902,leq:903,leqq:904,leqslant:905,les:906,lescc:907,lesdot:908,lesdoto:909,lesdotor:910,lesg:911,lesges:912,lessapprox:913,lessdot:914,lesseqgtr:915,lesseqqgtr:916,LessEqualGreater:917,LessFullEqual:918,LessGreater:919,lessgtr:920,LessLess:921,lesssim:922,LessSlantEqual:923,LessTilde:924,lfisht:925,lfloor:926,Lfr:927,lfr:928,lg:929,lgE:930,lHar:931,lhard:932,lharu:933,lharul:934,lhblk:935,LJcy:936,ljcy:937,ll:938,Ll:939,llarr:940,llcorner:941,Lleftarrow:942,llhard:943,lltri:944,Lmidot:945,lmidot:946,lmoust:947,lmoustache:948,lnap:949,lnapprox:950,lnE:951,lne:952,lneq:953,lneqq:954,lnsim:955,loang:956,loarr:957,lobrk:958,LongLeftArrow:959,longleftarrow:960,Longleftarrow:961,LongLeftRightArrow:962,longleftrightarrow:963,Longleftrightarrow:964,longmapsto:965,LongRightArrow:966,longrightarrow:967,Longrightarrow:968,looparrowleft:969,looparrowright:970,lopar:971,Lopf:972,lopf:973,loplus:974,lotimes:975,lowast:976,lowbar:977,LowerLeftArrow:978,LowerRightArrow:979,loz:980,lozenge:981,lozf:982,lpar:983,lparlt:984,lrarr:985,lrcorner:986,lrhar:987,lrhard:988,lrm:989,lrtri:990,lsaquo:991,Lscr:992,lscr:993,Lsh:994,lsh:995,lsim:996,lsime:997,lsimg:998,lsqb:999,lsquo:1000,lsquor:1001,Lstrok:1002,lstrok:1003,LT:1004,lt:1005,Lt:1006,ltcc:1007,ltcir:1008,ltdot:1009,lthree:1010,ltimes:1011,ltlarr:1012,ltquest:1013,ltri:1014,ltrie:1015,ltrif:1016,ltrPar:1017,lurdshar:1018,luruhar:1019,lvertneqq:1020,lvnE:1021,macr:1022,male:1023,malt:1024,maltese:1025,map:1026,Map:1027,mapsto:1028,mapstodown:1029,mapstoleft:1030,mapstoup:1031,marker:1032,mcomma:1033,Mcy:1034,mcy:1035,mdash:1036,mDDot:1037,measuredangle:1038,MediumSpace:1039,Mellintrf:1040,Mfr:1041,mfr:1042,mho:1043,micro:1044,mid:1045,midast:1046,midcir:1047,middot:1048,minus:1049,minusb:1050,minusd:1051,minusdu:1052,MinusPlus:1053,mlcp:1054,mldr:1055,mnplus:1056,models:1057,Mopf:1058,mopf:1059,mp:1060,Mscr:1061,mscr:1062,mstpos:1063,Mu:1064,mu:1065,multimap:1066,mumap:1067,nabla:1068,Nacute:1069,nacute:1070,nang:1071,nap:1072,napE:1073,napid:1074,napos:1075,napprox:1076,natur:1077,natural:1078,naturals:1079,nbsp:1080,nbump:1081,nbumpe:1082,ncap:1083,Ncaron:1084,ncaron:1085,Ncedil:1086,ncedil:1087,ncong:1088,ncongdot:1089,ncup:1090,Ncy:1091,ncy:1092,ndash:1093,ne:1094,nearhk:1095,nearr:1096,neArr:1097,nearrow:1098,nedot:1099,NegativeMediumSpace:1100,NegativeThickSpace:1101,NegativeThinSpace:1102,NegativeVeryThinSpace:1103,nequiv:1104,nesear:1105,nesim:1106,NestedGreaterGreater:1107,NestedLessLess:1108,NewLine:1109,nexist:1110,nexists:1111,Nfr:1112,nfr:1113,ngE:1114,nge:1115,ngeq:1116,ngeqq:1117,ngeqslant:1118,nges:1119,nGg:1120,ngsim:1121,nGt:1122,ngt:1123,ngtr:1124,nGtv:1125,nharr:1126,nhArr:1127,nhpar:1128,ni:1129,nis:1130,nisd:1131,niv:1132,NJcy:1133,njcy:1134,nlarr:1135,nlArr:1136,nldr:1137,nlE:1138,nle:1139,nleftarrow:1140,nLeftarrow:1141,nleftrightarrow:1142,nLeftrightarrow:1143,nleq:1144,nleqq:1145,nleqslant:1146,nles:1147,nless:1148,nLl:1149,nlsim:1150,nLt:1151,nlt:1152,nltri:1153,nltrie:1154,nLtv:1155,nmid:1156,NoBreak:1157,NonBreakingSpace:1158,Nopf:1159,nopf:1160,not:1161,Not:1162,NotCongruent:1163,NotCupCap:1164,NotDoubleVerticalBar:1165,NotElement:1166,NotEqual:1167,NotEqualTilde:1168,NotExists:1169,NotGreater:1170,NotGreaterEqual:1171,NotGreaterFullEqual:1172,NotGreaterGreater:1173,NotGreaterLess:1174,NotGreaterSlantEqual:1175,NotGreaterTilde:1176,NotHumpDownHump:1177,NotHumpEqual:1178,notin:1179,notindot:1180,notinE:1181,notinva:1182,notinvb:1183,notinvc:1184,NotLeftTriangle:1185,NotLeftTriangleBar:1186,NotLeftTriangleEqual:1187,NotLess:1188,NotLessEqual:1189,NotLessGreater:1190,NotLessLess:1191,NotLessSlantEqual:1192,NotLessTilde:1193,NotNestedGreaterGreater:1194,NotNestedLessLess:1195,notni:1196,notniva:1197,notnivb:1198,notnivc:1199,NotPrecedes:1200,NotPrecedesEqual:1201,NotPrecedesSlantEqual:1202,NotReverseElement:1203,NotRightTriangle:1204,NotRightTriangleBar:1205,NotRightTriangleEqual:1206,NotSquareSubset:1207,NotSquareSubsetEqual:1208,NotSquareSuperset:1209,NotSquareSupersetEqual:1210,NotSubset:1211,NotSubsetEqual:1212,NotSucceeds:1213,NotSucceedsEqual:1214,NotSucceedsSlantEqual:1215,NotSucceedsTilde:1216,NotSuperset:1217,NotSupersetEqual:1218,NotTilde:1219,NotTildeEqual:1220,NotTildeFullEqual:1221,NotTildeTilde:1222,NotVerticalBar:1223,npar:1224,nparallel:1225,nparsl:1226,npart:1227,npolint:1228,npr:1229,nprcue:1230,npre:1231,nprec:1232,npreceq:1233,nrarr:1234,nrArr:1235,nrarrc:1236,nrarrw:1237,nrightarrow:1238,nRightarrow:1239,nrtri:1240,nrtrie:1241,nsc:1242,nsccue:1243,nsce:1244,Nscr:1245,nscr:1246,nshortmid:1247,nshortparallel:1248,nsim:1249,nsime:1250,nsimeq:1251,nsmid:1252,nspar:1253,nsqsube:1254,nsqsupe:1255,nsub:1256,nsube:1257,nsubE:1258,nsubset:1259,nsubseteq:1260,nsubseteqq:1261,nsucc:1262,nsucceq:1263,nsup:1264,nsupe:1265,nsupE:1266,nsupset:1267,nsupseteq:1268,nsupseteqq:1269,ntgl:1270,Ntilde:1271,ntilde:1272,ntlg:1273,ntriangleleft:1274,ntrianglelefteq:1275,ntriangleright:1276,ntrianglerighteq:1277,Nu:1278,nu:1279,num:1280,numero:1281,numsp:1282,nvap:1283,nvdash:1284,nvDash:1285,nVdash:1286,nVDash:1287,nvge:1288,nvgt:1289,nvHarr:1290,nvinfin:1291,nvlArr:1292,nvle:1293,nvlt:1294,nvltrie:1295,nvrArr:1296,nvrtrie:1297,nvsim:1298,nwarhk:1299,nwarr:1300,nwArr:1301,nwarrow:1302,nwnear:1303,Oacute:1304,oacute:1305,oast:1306,ocir:1307,Ocirc:1308,ocirc:1309,Ocy:1310,ocy:1311,odash:1312,Odblac:1313,odblac:1314,odiv:1315,odot:1316,odsold:1317,OElig:1318,oelig:1319,ofcir:1320,Ofr:1321,ofr:1322,ogon:1323,Ograve:1324,ograve:1325,ogt:1326,ohbar:1327,ohm:1328,oint:1329,olarr:1330,olcir:1331,olcross:1332,oline:1333,olt:1334,Omacr:1335,omacr:1336,Omega:1337,omega:1338,Omicron:1339,omicron:1340,omid:1341,ominus:1342,Oopf:1343,oopf:1344,opar:1345,OpenCurlyDoubleQuote:1346,OpenCurlyQuote:1347,operp:1348,oplus:1349,or:1350,Or:1351,orarr:1352,ord:1353,order:1354,orderof:1355,ordf:1356,ordm:1357,origof:1358,oror:1359,orslope:1360,orv:1361,oS:1362,oscr:1363,Oscr:1364,Oslash:1365,oslash:1366,osol:1367,Otilde:1368,otilde:1369,otimes:1370,Otimes:1371,otimesas:1372,Ouml:1373,ouml:1374,ovbar:1375,OverBar:1376,OverBrace:1377,OverBracket:1378,OverParenthesis:1379,par:1380,para:1381,parallel:1382,parsim:1383,parsl:1384,part:1385,PartialD:1386,Pcy:1387,pcy:1388,percnt:1389,period:1390,permil:1391,perp:1392,pertenk:1393,Pfr:1394,pfr:1395,Phi:1396,phi:1397,phiv:1398,phmmat:1399,phone:1400,Pi:1401,pi:1402,pitchfork:1403,piv:1404,planck:1405,planckh:1406,plankv:1407,plus:1408,plusacir:1409,plusb:1410,pluscir:1411,plusdo:1412,plusdu:1413,pluse:1414,PlusMinus:1415,plusmn:1416,plussim:1417,plustwo:1418,pm:1419,Poincareplane:1420,pointint:1421,Popf:1422,popf:1423,pound:1424,pr:1425,Pr:1426,prap:1427,prcue:1428,pre:1429,prE:1430,prec:1431,precapprox:1432,preccurlyeq:1433,Precedes:1434,PrecedesEqual:1435,PrecedesSlantEqual:1436,PrecedesTilde:1437,preceq:1438,precnapprox:1439,precneqq:1440,precnsim:1441,precsim:1442,prime:1443,Prime:1444,primes:1445,prnap:1446,prnE:1447,prnsim:1448,prod:1449,Product:1450,profalar:1451,profline:1452,profsurf:1453,prop:1454,Proportion:1455,Proportional:1456,propto:1457,prsim:1458,prurel:1459,Pscr:1460,pscr:1461,Psi:1462,psi:1463,puncsp:1464,Qfr:1465,qfr:1466,qint:1467,Qopf:1468,qopf:1469,qprime:1470,Qscr:1471,qscr:1472,quaternions:1473,quatint:1474,quest:1475,questeq:1476,QUOT:1477,quot:1478,rAarr:1479,race:1480,Racute:1481,racute:1482,radic:1483,raemptyv:1484,rang:1485,Rang:1486,rangd:1487,range:1488,rangle:1489,raquo:1490,rarr:1491,Rarr:1492,rArr:1493,rarrap:1494,rarrb:1495,rarrbfs:1496,rarrc:1497,rarrfs:1498,rarrhk:1499,rarrlp:1500,rarrpl:1501,rarrsim:1502,rarrtl:1503,Rarrtl:1504,rarrw:1505,ratail:1506,rAtail:1507,ratio:1508,rationals:1509,rbarr:1510,rBarr:1511,RBarr:1512,rbbrk:1513,rbrace:1514,rbrack:1515,rbrke:1516,rbrksld:1517,rbrkslu:1518,Rcaron:1519,rcaron:1520,Rcedil:1521,rcedil:1522,rceil:1523,rcub:1524,Rcy:1525,rcy:1526,rdca:1527,rdldhar:1528,rdquo:1529,rdquor:1530,rdsh:1531,Re:1532,real:1533,realine:1534,realpart:1535,reals:1536,rect:1537,REG:1538,reg:1539,ReverseElement:1540,ReverseEquilibrium:1541,ReverseUpEquilibrium:1542,rfisht:1543,rfloor:1544,Rfr:1545,rfr:1546,rHar:1547,rhard:1548,rharu:1549,rharul:1550,Rho:1551,rho:1552,rhov:1553,RightAngleBracket:1554,RightArrow:1555,rightarrow:1556,Rightarrow:1557,RightArrowBar:1558,RightArrowLeftArrow:1559,rightarrowtail:1560,RightCeiling:1561,RightDoubleBracket:1562,RightDownTeeVector:1563,RightDownVector:1564,RightDownVectorBar:1565,RightFloor:1566,rightharpoondown:1567,rightharpoonup:1568,rightleftarrows:1569,rightleftharpoons:1570,rightrightarrows:1571,rightsquigarrow:1572,RightTee:1573,RightTeeArrow:1574,RightTeeVector:1575,rightthreetimes:1576,RightTriangle:1577,RightTriangleBar:1578,RightTriangleEqual:1579,RightUpDownVector:1580,RightUpTeeVector:1581,RightUpVector:1582,RightUpVectorBar:1583,RightVector:1584,RightVectorBar:1585,ring:1586,risingdotseq:1587,rlarr:1588,rlhar:1589,rlm:1590,rmoust:1591,rmoustache:1592,rnmid:1593,roang:1594,roarr:1595,robrk:1596,ropar:1597,Ropf:1598,ropf:1599,roplus:1600,rotimes:1601,RoundImplies:1602,rpar:1603,rpargt:1604,rppolint:1605,rrarr:1606,Rrightarrow:1607,rsaquo:1608,Rscr:1609,rscr:1610,Rsh:1611,rsh:1612,rsqb:1613,rsquo:1614,rsquor:1615,rthree:1616,rtimes:1617,rtri:1618,rtrie:1619,rtrif:1620,rtriltri:1621,RuleDelayed:1622,ruluhar:1623,rx:1624,Sacute:1625,sacute:1626,sbquo:1627,sc:1628,Sc:1629,scap:1630,Scaron:1631,scaron:1632,sccue:1633,sce:1634,scE:1635,Scedil:1636,scedil:1637,Scirc:1638,scirc:1639,scnap:1640,scnE:1641,scnsim:1642,scpolint:1643,scsim:1644,Scy:1645,scy:1646,sdot:1647,sdotb:1648,sdote:1649,searhk:1650,searr:1651,seArr:1652,searrow:1653,sect:1654,semi:1655,seswar:1656,setminus:1657,setmn:1658,sext:1659,Sfr:1660,sfr:1661,sfrown:1662,sharp:1663,SHCHcy:1664,shchcy:1665,SHcy:1666,shcy:1667,ShortDownArrow:1668,ShortLeftArrow:1669,shortmid:1670,shortparallel:1671,ShortRightArrow:1672,ShortUpArrow:1673,shy:1674,Sigma:1675,sigma:1676,sigmaf:1677,sigmav:1678,sim:1679,simdot:1680,sime:1681,simeq:1682,simg:1683,simgE:1684,siml:1685,simlE:1686,simne:1687,simplus:1688,simrarr:1689,slarr:1690,SmallCircle:1691,smallsetminus:1692,smashp:1693,smeparsl:1694,smid:1695,smile:1696,smt:1697,smte:1698,smtes:1699,SOFTcy:1700,softcy:1701,sol:1702,solb:1703,solbar:1704,Sopf:1705,sopf:1706,spades:1707,spadesuit:1708,spar:1709,sqcap:1710,sqcaps:1711,sqcup:1712,sqcups:1713,Sqrt:1714,sqsub:1715,sqsube:1716,sqsubset:1717,sqsubseteq:1718,sqsup:1719,sqsupe:1720,sqsupset:1721,sqsupseteq:1722,squ:1723,Square:1724,square:1725,SquareIntersection:1726,SquareSubset:1727,SquareSubsetEqual:1728,SquareSuperset:1729,SquareSupersetEqual:1730,SquareUnion:1731,squarf:1732,squf:1733,srarr:1734,Sscr:1735,sscr:1736,ssetmn:1737,ssmile:1738,sstarf:1739,Star:1740,star:1741,starf:1742,straightepsilon:1743,straightphi:1744,strns:1745,sub:1746,Sub:1747,subdot:1748,sube:1749,subE:1750,subedot:1751,submult:1752,subne:1753,subnE:1754,subplus:1755,subrarr:1756,subset:1757,Subset:1758,subseteq:1759,subseteqq:1760,SubsetEqual:1761,subsetneq:1762,subsetneqq:1763,subsim:1764,subsub:1765,subsup:1766,succ:1767,succapprox:1768,succcurlyeq:1769,Succeeds:1770,SucceedsEqual:1771,SucceedsSlantEqual:1772,SucceedsTilde:1773,succeq:1774,succnapprox:1775,succneqq:1776,succnsim:1777,succsim:1778,SuchThat:1779,Sum:1780,sum:1781,sung:1782,sup:1783,Sup:1784,sup1:1785,sup2:1786,sup3:1787,supdot:1788,supdsub:1789,supe:1790,supE:1791,supedot:1792,Superset:1793,SupersetEqual:1794,suphsol:1795,suphsub:1796,suplarr:1797,supmult:1798,supne:1799,supnE:1800,supplus:1801,supset:1802,Supset:1803,supseteq:1804,supseteqq:1805,supsetneq:1806,supsetneqq:1807,supsim:1808,supsub:1809,supsup:1810,swarhk:1811,swarr:1812,swArr:1813,swarrow:1814,swnwar:1815,szlig:1816,Tab:1817,target:1818,Tau:1819,tau:1820,tbrk:1821,Tcaron:1822,tcaron:1823,Tcedil:1824,tcedil:1825,Tcy:1826,tcy:1827,tdot:1828,telrec:1829,Tfr:1830,tfr:1831,there4:1832,Therefore:1833,therefore:1834,Theta:1835,theta:1836,thetasym:1837,thetav:1838,thickapprox:1839,thicksim:1840,ThickSpace:1841,thinsp:1842,ThinSpace:1843,thkap:1844,thksim:1845,THORN:1846,thorn:1847,tilde:1848,Tilde:1849,TildeEqual:1850,TildeFullEqual:1851,TildeTilde:1852,times:1853,timesb:1854,timesbar:1855,timesd:1856,tint:1857,toea:1858,top:1859,topbot:1860,topcir:1861,Topf:1862,topf:1863,topfork:1864,tosa:1865,tprime:1866,TRADE:1867,trade:1868,triangle:1869,triangledown:1870,triangleleft:1871,trianglelefteq:1872,triangleq:1873,triangleright:1874,trianglerighteq:1875,tridot:1876,trie:1877,triminus:1878,TripleDot:1879,triplus:1880,trisb:1881,tritime:1882,trpezium:1883,Tscr:1884,tscr:1885,TScy:1886,tscy:1887,TSHcy:1888,tshcy:1889,Tstrok:1890,tstrok:1891,twixt:1892,twoheadleftarrow:1893,twoheadrightarrow:1894,Uacute:1895,uacute:1896,uarr:1897,Uarr:1898,uArr:1899,Uarrocir:1900,Ubrcy:1901,ubrcy:1902,Ubreve:1903,ubreve:1904,Ucirc:1905,ucirc:1906,Ucy:1907,ucy:1908,udarr:1909,Udblac:1910,udblac:1911,udhar:1912,ufisht:1913,Ufr:1914,ufr:1915,Ugrave:1916,ugrave:1917,uHar:1918,uharl:1919,uharr:1920,uhblk:1921,ulcorn:1922,ulcorner:1923,ulcrop:1924,ultri:1925,Umacr:1926,umacr:1927,uml:1928,UnderBar:1929,UnderBrace:1930,UnderBracket:1931,UnderParenthesis:1932,Union:1933,UnionPlus:1934,Uogon:1935,uogon:1936,Uopf:1937,uopf:1938,UpArrow:1939,uparrow:1940,Uparrow:1941,UpArrowBar:1942,UpArrowDownArrow:1943,UpDownArrow:1944,updownarrow:1945,Updownarrow:1946,UpEquilibrium:1947,upharpoonleft:1948,upharpoonright:1949,uplus:1950,UpperLeftArrow:1951,UpperRightArrow:1952,upsi:1953,Upsi:1954,upsih:1955,Upsilon:1956,upsilon:1957,UpTee:1958,UpTeeArrow:1959,upuparrows:1960,urcorn:1961,urcorner:1962,urcrop:1963,Uring:1964,uring:1965,urtri:1966,Uscr:1967,uscr:1968,utdot:1969,Utilde:1970,utilde:1971,utri:1972,utrif:1973,uuarr:1974,Uuml:1975,uuml:1976,uwangle:1977,vangrt:1978,varepsilon:1979,varkappa:1980,varnothing:1981,varphi:1982,varpi:1983,varpropto:1984,varr:1985,vArr:1986,varrho:1987,varsigma:1988,varsubsetneq:1989,varsubsetneqq:1990,varsupsetneq:1991,varsupsetneqq:1992,vartheta:1993,vartriangleleft:1994,vartriangleright:1995,vBar:1996,Vbar:1997,vBarv:1998,Vcy:1999,vcy:2000,vdash:2001,vDash:2002,Vdash:2003,VDash:2004,Vdashl:2005,vee:2006,Vee:2007,veebar:2008,veeeq:2009,vellip:2010,verbar:2011,Verbar:2012,vert:2013,Vert:2014,VerticalBar:2015,VerticalLine:2016,VerticalSeparator:2017,VerticalTilde:2018,VeryThinSpace:2019,Vfr:2020,vfr:2021,vltri:2022,vnsub:2023,vnsup:2024,Vopf:2025,vopf:2026,vprop:2027,vrtri:2028,Vscr:2029,vscr:2030,vsubne:2031,vsubnE:2032,vsupne:2033,vsupnE:2034,Vvdash:2035,vzigzag:2036,Wcirc:2037,wcirc:2038,wedbar:2039,wedge:2040,Wedge:2041,wedgeq:2042,weierp:2043,Wfr:2044,wfr:2045,Wopf:2046,wopf:2047,wp:2048,wr:2049,wreath:2050,Wscr:2051,wscr:2052,xcap:2053,xcirc:2054,xcup:2055,xdtri:2056,Xfr:2057,xfr:2058,xharr:2059,xhArr:2060,Xi:2061,xi:2062,xlarr:2063,xlArr:2064,xmap:2065,xnis:2066,xodot:2067,Xopf:2068,xopf:2069,xoplus:2070,xotime:2071,xrarr:2072,xrArr:2073,Xscr:2074,xscr:2075,xsqcup:2076,xuplus:2077,xutri:2078,xvee:2079,xwedge:2080,Yacute:2081,yacute:2082,YAcy:2083,yacy:2084,Ycirc:2085,ycirc:2086,Ycy:2087,ycy:2088,yen:2089,Yfr:2090,yfr:2091,YIcy:2092,yicy:2093,Yopf:2094,yopf:2095,Yscr:2096,yscr:2097,YUcy:2098,yucy:2099,yuml:2100,Yuml:2101,Zacute:2102,zacute:2103,Zcaron:2104,zcaron:2105,Zcy:2106,zcy:2107,Zdot:2108,zdot:2109,zeetrf:2110,ZeroWidthSpace:2111,Zeta:2112,zeta:2113,Zfr:2114,zfr:2115,ZHcy:2116,zhcy:2117,zigrarr:2118,Zopf:2119,zopf:2120,Zscr:2121,zscr:2122,zwj:2123,zwnj:2124}
+B.jL=new A.T(B.lm,["\xc1","\xe1","\u0102","\u0103","\u223e","\u223f","\u223e\u0333","\xc2","\xe2","\xb4","\u0410","\u0430","\xc6","\xe6","\u2061","\ud835\udd04","\ud835\udd1e","\xc0","\xe0","\u2135","\u2135","\u0391","\u03b1","\u0100","\u0101","\u2a3f","&","&","\u2227","\u2a53","\u2a55","\u2a5c","\u2a58","\u2a5a","\u2220","\u29a4","\u2220","\u2221","\u29a8","\u29a9","\u29aa","\u29ab","\u29ac","\u29ad","\u29ae","\u29af","\u221f","\u22be","\u299d","\u2222","\xc5","\u237c","\u0104","\u0105","\ud835\udd38","\ud835\udd52","\u2248","\u2a6f","\u224a","\u2a70","\u224b","'","\u2061","\u2248","\u224a","\xc5","\xe5","\ud835\udc9c","\ud835\udcb6","\u2254","*","\u2248","\u224d","\xc3","\xe3","\xc4","\xe4","\u2233","\u2a11","\u224c","\u03f6","\u2035","\u223d","\u22cd","\u2216","\u2ae7","\u22bd","\u2305","\u2306","\u2305","\u23b5","\u23b6","\u224c","\u0411","\u0431","\u201e","\u2235","\u2235","\u2235","\u29b0","\u03f6","\u212c","\u212c","\u0392","\u03b2","\u2136","\u226c","\ud835\udd05","\ud835\udd1f","\u22c2","\u25ef","\u22c3","\u2a00","\u2a01","\u2a02","\u2a06","\u2605","\u25bd","\u25b3","\u2a04","\u22c1","\u22c0","\u290d","\u29eb","\u25aa","\u25b4","\u25be","\u25c2","\u25b8","\u2423","\u2592","\u2591","\u2593","\u2588","=\u20e5","\u2261\u20e5","\u2310","\u2aed","\ud835\udd39","\ud835\udd53","\u22a5","\u22a5","\u22c8","\u29c9","\u2510","\u2555","\u2556","\u2557","\u250c","\u2552","\u2553","\u2554","\u2500","\u2550","\u252c","\u2564","\u2565","\u2566","\u2534","\u2567","\u2568","\u2569","\u229f","\u229e","\u22a0","\u2518","\u255b","\u255c","\u255d","\u2514","\u2558","\u2559","\u255a","\u2502","\u2551","\u253c","\u256a","\u256b","\u256c","\u2524","\u2561","\u2562","\u2563","\u251c","\u255e","\u255f","\u2560","\u2035","\u02d8","\u02d8","\xa6","\u212c","\ud835\udcb7","\u204f","\u223d","\u22cd","\\","\u29c5","\u27c8","\u2022","\u2022","\u224e","\u224f","\u2aae","\u224e","\u224f","\u0106","\u0107","\u2229","\u22d2","\u2a44","\u2a49","\u2a4b","\u2a47","\u2a40","\u2145","\u2229\ufe00","\u2041","\u02c7","\u212d","\u2a4d","\u010c","\u010d","\xc7","\xe7","\u0108","\u0109","\u2230","\u2a4c","\u2a50","\u010a","\u010b","\xb8","\xb8","\u29b2","\xa2","\xb7","\xb7","\u212d","\ud835\udd20","\u0427","\u0447","\u2713","\u2713","\u03a7","\u03c7","\u25cb","\u02c6","\u2257","\u21ba","\u21bb","\u229b","\u229a","\u229d","\u2299","\xae","\u24c8","\u2296","\u2295","\u2297","\u2257","\u29c3","\u2a10","\u2aef","\u29c2","\u2232","\u201d","\u2019","\u2663","\u2663",":","\u2237","\u2254","\u2a74","\u2254",",","@","\u2201","\u2218","\u2201","\u2102","\u2245","\u2a6d","\u2261","\u222e","\u222f","\u222e","\u2102","\ud835\udd54","\u2210","\u2210","\xa9","\xa9","\u2117","\u2233","\u21b5","\u2717","\u2a2f","\ud835\udc9e","\ud835\udcb8","\u2acf","\u2ad1","\u2ad0","\u2ad2","\u22ef","\u2938","\u2935","\u22de","\u22df","\u21b6","\u293d","\u222a","\u22d3","\u2a48","\u224d","\u2a46","\u2a4a","\u228d","\u2a45","\u222a\ufe00","\u21b7","\u293c","\u22de","\u22df","\u22ce","\u22cf","\xa4","\u21b6","\u21b7","\u22ce","\u22cf","\u2232","\u2231","\u232d","\u2020","\u2021","\u2138","\u2193","\u21a1","\u21d3","\u2010","\u22a3","\u2ae4","\u290f","\u02dd","\u010e","\u010f","\u0414","\u0434","\u2145","\u2146","\u2021","\u21ca","\u2911","\u2a77","\xb0","\u2207","\u0394","\u03b4","\u29b1","\u297f","\ud835\udd07","\ud835\udd21","\u2965","\u21c3","\u21c2","\xb4","\u02d9","\u02dd","`","\u02dc","\u22c4","\u22c4","\u22c4","\u2666","\u2666","\xa8","\u2146","\u03dd","\u22f2","\xf7","\xf7","\u22c7","\u22c7","\u0402","\u0452","\u231e","\u230d","$","\ud835\udd3b","\ud835\udd55","\xa8","\u02d9","\u20dc","\u2250","\u2251","\u2250","\u2238","\u2214","\u22a1","\u2306","\u222f","\xa8","\u21d3","\u21d0","\u21d4","\u2ae4","\u27f8","\u27fa","\u27f9","\u21d2","\u22a8","\u21d1","\u21d5","\u2225","\u2193","\u2193","\u21d3","\u2913","\u21f5","\u0311","\u21ca","\u21c3","\u21c2","\u2950","\u295e","\u21bd","\u2956","\u295f","\u21c1","\u2957","\u22a4","\u21a7","\u2910","\u231f","\u230c","\ud835\udc9f","\ud835\udcb9","\u0405","\u0455","\u29f6","\u0110","\u0111","\u22f1","\u25bf","\u25be","\u21f5","\u296f","\u29a6","\u040f","\u045f","\u27ff","\xc9","\xe9","\u2a6e","\u011a","\u011b","\u2256","\xca","\xea","\u2255","\u042d","\u044d","\u2a77","\u0116","\u0117","\u2251","\u2147","\u2252","\ud835\udd08","\ud835\udd22","\u2a9a","\xc8","\xe8","\u2a96","\u2a98","\u2a99","\u2208","\u23e7","\u2113","\u2a95","\u2a97","\u0112","\u0113","\u2205","\u2205","\u25fb","\u2205","\u25ab","\u2003","\u2004","\u2005","\u014a","\u014b","\u2002","\u0118","\u0119","\ud835\udd3c","\ud835\udd56","\u22d5","\u29e3","\u2a71","\u03b5","\u0395","\u03b5","\u03f5","\u2256","\u2255","\u2242","\u2a96","\u2a95","\u2a75","=","\u2242","\u225f","\u21cc","\u2261","\u2a78","\u29e5","\u2971","\u2253","\u212f","\u2130","\u2250","\u2242","\u2a73","\u0397","\u03b7","\xd0","\xf0","\xcb","\xeb","\u20ac","!","\u2203","\u2203","\u2130","\u2147","\u2147","\u2252","\u0424","\u0444","\u2640","\ufb03","\ufb00","\ufb04","\ud835\udd09","\ud835\udd23","\ufb01","\u25fc","\u25aa","fj","\u266d","\ufb02","\u25b1","\u0192","\ud835\udd3d","\ud835\udd57","\u2200","\u2200","\u22d4","\u2ad9","\u2131","\u2a0d","\xbd","\u2153","\xbc","\u2155","\u2159","\u215b","\u2154","\u2156","\xbe","\u2157","\u215c","\u2158","\u215a","\u215d","\u215e","\u2044","\u2322","\u2131","\ud835\udcbb","\u01f5","\u0393","\u03b3","\u03dc","\u03dd","\u2a86","\u011e","\u011f","\u0122","\u011c","\u011d","\u0413","\u0433","\u0120","\u0121","\u2265","\u2267","\u22db","\u2a8c","\u2265","\u2267","\u2a7e","\u2a7e","\u2aa9","\u2a80","\u2a82","\u2a84","\u22db\ufe00","\u2a94","\ud835\udd0a","\ud835\udd24","\u226b","\u22d9","\u22d9","\u2137","\u0403","\u0453","\u2277","\u2aa5","\u2a92","\u2aa4","\u2a8a","\u2a8a","\u2269","\u2a88","\u2a88","\u2269","\u22e7","\ud835\udd3e","\ud835\udd58","`","\u2265","\u22db","\u2267","\u2aa2","\u2277","\u2a7e","\u2273","\u210a","\ud835\udca2","\u2273","\u2a8e","\u2a90",">",">","\u226b","\u2aa7","\u2a7a","\u22d7","\u2995","\u2a7c","\u2a86","\u2978","\u22d7","\u22db","\u2a8c","\u2277","\u2273","\u2269\ufe00","\u2269\ufe00","\u02c7","\u200a","\xbd","\u210b","\u042a","\u044a","\u2194","\u21d4","\u2948","\u21ad","^","\u210f","\u0124","\u0125","\u2665","\u2665","\u2026","\u22b9","\u210c","\ud835\udd25","\u210b","\u2925","\u2926","\u21ff","\u223b","\u21a9","\u21aa","\u210d","\ud835\udd59","\u2015","\u2500","\u210b","\ud835\udcbd","\u210f","\u0126","\u0127","\u224e","\u224f","\u2043","\u2010","\xcd","\xed","\u2063","\xce","\xee","\u0418","\u0438","\u0130","\u0415","\u0435","\xa1","\u21d4","\u2111","\ud835\udd26","\xcc","\xec","\u2148","\u2a0c","\u222d","\u29dc","\u2129","\u0132","\u0133","\u2111","\u012a","\u012b","\u2111","\u2148","\u2110","\u2111","\u0131","\u22b7","\u01b5","\u21d2","\u2208","\u2105","\u221e","\u29dd","\u0131","\u222b","\u222c","\u22ba","\u2124","\u222b","\u22ba","\u22c2","\u2a17","\u2a3c","\u2063","\u2062","\u0401","\u0451","\u012e","\u012f","\ud835\udd40","\ud835\udd5a","\u0399","\u03b9","\u2a3c","\xbf","\u2110","\ud835\udcbe","\u2208","\u22f5","\u22f9","\u22f4","\u22f3","\u2208","\u2062","\u0128","\u0129","\u0406","\u0456","\xcf","\xef","\u0134","\u0135","\u0419","\u0439","\ud835\udd0d","\ud835\udd27","\u0237","\ud835\udd41","\ud835\udd5b","\ud835\udca5","\ud835\udcbf","\u0408","\u0458","\u0404","\u0454","\u039a","\u03ba","\u03f0","\u0136","\u0137","\u041a","\u043a","\ud835\udd0e","\ud835\udd28","\u0138","\u0425","\u0445","\u040c","\u045c","\ud835\udd42","\ud835\udd5c","\ud835\udca6","\ud835\udcc0","\u21da","\u0139","\u013a","\u29b4","\u2112","\u039b","\u03bb","\u27e8","\u27ea","\u2991","\u27e8","\u2a85","\u2112","\xab","\u2190","\u219e","\u21d0","\u21e4","\u291f","\u291d","\u21a9","\u21ab","\u2939","\u2973","\u21a2","\u2aab","\u2919","\u291b","\u2aad","\u2aad\ufe00","\u290c","\u290e","\u2772","{","[","\u298b","\u298f","\u298d","\u013d","\u013e","\u013b","\u013c","\u2308","{","\u041b","\u043b","\u2936","\u201c","\u201e","\u2967","\u294b","\u21b2","\u2264","\u2266","\u27e8","\u2190","\u2190","\u21d0","\u21e4","\u21c6","\u21a2","\u2308","\u27e6","\u2961","\u21c3","\u2959","\u230a","\u21bd","\u21bc","\u21c7","\u2194","\u2194","\u21d4","\u21c6","\u21cb","\u21ad","\u294e","\u22a3","\u21a4","\u295a","\u22cb","\u22b2","\u29cf","\u22b4","\u2951","\u2960","\u21bf","\u2958","\u21bc","\u2952","\u22da","\u2a8b","\u2264","\u2266","\u2a7d","\u2a7d","\u2aa8","\u2a7f","\u2a81","\u2a83","\u22da\ufe00","\u2a93","\u2a85","\u22d6","\u22da","\u2a8b","\u22da","\u2266","\u2276","\u2276","\u2aa1","\u2272","\u2a7d","\u2272","\u297c","\u230a","\ud835\udd0f","\ud835\udd29","\u2276","\u2a91","\u2962","\u21bd","\u21bc","\u296a","\u2584","\u0409","\u0459","\u226a","\u22d8","\u21c7","\u231e","\u21da","\u296b","\u25fa","\u013f","\u0140","\u23b0","\u23b0","\u2a89","\u2a89","\u2268","\u2a87","\u2a87","\u2268","\u22e6","\u27ec","\u21fd","\u27e6","\u27f5","\u27f5","\u27f8","\u27f7","\u27f7","\u27fa","\u27fc","\u27f6","\u27f6","\u27f9","\u21ab","\u21ac","\u2985","\ud835\udd43","\ud835\udd5d","\u2a2d","\u2a34","\u2217","_","\u2199","\u2198","\u25ca","\u25ca","\u29eb","(","\u2993","\u21c6","\u231f","\u21cb","\u296d","\u200e","\u22bf","\u2039","\u2112","\ud835\udcc1","\u21b0","\u21b0","\u2272","\u2a8d","\u2a8f","[","\u2018","\u201a","\u0141","\u0142","<","<","\u226a","\u2aa6","\u2a79","\u22d6","\u22cb","\u22c9","\u2976","\u2a7b","\u25c3","\u22b4","\u25c2","\u2996","\u294a","\u2966","\u2268\ufe00","\u2268\ufe00","\xaf","\u2642","\u2720","\u2720","\u21a6","\u2905","\u21a6","\u21a7","\u21a4","\u21a5","\u25ae","\u2a29","\u041c","\u043c","\u2014","\u223a","\u2221","\u205f","\u2133","\ud835\udd10","\ud835\udd2a","\u2127","\xb5","\u2223","*","\u2af0","\xb7","\u2212","\u229f","\u2238","\u2a2a","\u2213","\u2adb","\u2026","\u2213","\u22a7","\ud835\udd44","\ud835\udd5e","\u2213","\u2133","\ud835\udcc2","\u223e","\u039c","\u03bc","\u22b8","\u22b8","\u2207","\u0143","\u0144","\u2220\u20d2","\u2249","\u2a70\u0338","\u224b\u0338","\u0149","\u2249","\u266e","\u266e","\u2115","\xa0","\u224e\u0338","\u224f\u0338","\u2a43","\u0147","\u0148","\u0145","\u0146","\u2247","\u2a6d\u0338","\u2a42","\u041d","\u043d","\u2013","\u2260","\u2924","\u2197","\u21d7","\u2197","\u2250\u0338","\u200b","\u200b","\u200b","\u200b","\u2262","\u2928","\u2242\u0338","\u226b","\u226a","\n","\u2204","\u2204","\ud835\udd11","\ud835\udd2b","\u2267\u0338","\u2271","\u2271","\u2267\u0338","\u2a7e\u0338","\u2a7e\u0338","\u22d9\u0338","\u2275","\u226b\u20d2","\u226f","\u226f","\u226b\u0338","\u21ae","\u21ce","\u2af2","\u220b","\u22fc","\u22fa","\u220b","\u040a","\u045a","\u219a","\u21cd","\u2025","\u2266\u0338","\u2270","\u219a","\u21cd","\u21ae","\u21ce","\u2270","\u2266\u0338","\u2a7d\u0338","\u2a7d\u0338","\u226e","\u22d8\u0338","\u2274","\u226a\u20d2","\u226e","\u22ea","\u22ec","\u226a\u0338","\u2224","\u2060","\xa0","\u2115","\ud835\udd5f","\xac","\u2aec","\u2262","\u226d","\u2226","\u2209","\u2260","\u2242\u0338","\u2204","\u226f","\u2271","\u2267\u0338","\u226b\u0338","\u2279","\u2a7e\u0338","\u2275","\u224e\u0338","\u224f\u0338","\u2209","\u22f5\u0338","\u22f9\u0338","\u2209","\u22f7","\u22f6","\u22ea","\u29cf\u0338","\u22ec","\u226e","\u2270","\u2278","\u226a\u0338","\u2a7d\u0338","\u2274","\u2aa2\u0338","\u2aa1\u0338","\u220c","\u220c","\u22fe","\u22fd","\u2280","\u2aaf\u0338","\u22e0","\u220c","\u22eb","\u29d0\u0338","\u22ed","\u228f\u0338","\u22e2","\u2290\u0338","\u22e3","\u2282\u20d2","\u2288","\u2281","\u2ab0\u0338","\u22e1","\u227f\u0338","\u2283\u20d2","\u2289","\u2241","\u2244","\u2247","\u2249","\u2224","\u2226","\u2226","\u2afd\u20e5","\u2202\u0338","\u2a14","\u2280","\u22e0","\u2aaf\u0338","\u2280","\u2aaf\u0338","\u219b","\u21cf","\u2933\u0338","\u219d\u0338","\u219b","\u21cf","\u22eb","\u22ed","\u2281","\u22e1","\u2ab0\u0338","\ud835\udca9","\ud835\udcc3","\u2224","\u2226","\u2241","\u2244","\u2244","\u2224","\u2226","\u22e2","\u22e3","\u2284","\u2288","\u2ac5\u0338","\u2282\u20d2","\u2288","\u2ac5\u0338","\u2281","\u2ab0\u0338","\u2285","\u2289","\u2ac6\u0338","\u2283\u20d2","\u2289","\u2ac6\u0338","\u2279","\xd1","\xf1","\u2278","\u22ea","\u22ec","\u22eb","\u22ed","\u039d","\u03bd","#","\u2116","\u2007","\u224d\u20d2","\u22ac","\u22ad","\u22ae","\u22af","\u2265\u20d2",">\u20d2","\u2904","\u29de","\u2902","\u2264\u20d2","<\u20d2","\u22b4\u20d2","\u2903","\u22b5\u20d2","\u223c\u20d2","\u2923","\u2196","\u21d6","\u2196","\u2927","\xd3","\xf3","\u229b","\u229a","\xd4","\xf4","\u041e","\u043e","\u229d","\u0150","\u0151","\u2a38","\u2299","\u29bc","\u0152","\u0153","\u29bf","\ud835\udd12","\ud835\udd2c","\u02db","\xd2","\xf2","\u29c1","\u29b5","\u03a9","\u222e","\u21ba","\u29be","\u29bb","\u203e","\u29c0","\u014c","\u014d","\u03a9","\u03c9","\u039f","\u03bf","\u29b6","\u2296","\ud835\udd46","\ud835\udd60","\u29b7","\u201c","\u2018","\u29b9","\u2295","\u2228","\u2a54","\u21bb","\u2a5d","\u2134","\u2134","\xaa","\xba","\u22b6","\u2a56","\u2a57","\u2a5b","\u24c8","\u2134","\ud835\udcaa","\xd8","\xf8","\u2298","\xd5","\xf5","\u2297","\u2a37","\u2a36","\xd6","\xf6","\u233d","\u203e","\u23de","\u23b4","\u23dc","\u2225","\xb6","\u2225","\u2af3","\u2afd","\u2202","\u2202","\u041f","\u043f","%",".","\u2030","\u22a5","\u2031","\ud835\udd13","\ud835\udd2d","\u03a6","\u03c6","\u03d5","\u2133","\u260e","\u03a0","\u03c0","\u22d4","\u03d6","\u210f","\u210e","\u210f","+","\u2a23","\u229e","\u2a22","\u2214","\u2a25","\u2a72","\xb1","\xb1","\u2a26","\u2a27","\xb1","\u210c","\u2a15","\u2119","\ud835\udd61","\xa3","\u227a","\u2abb","\u2ab7","\u227c","\u2aaf","\u2ab3","\u227a","\u2ab7","\u227c","\u227a","\u2aaf","\u227c","\u227e","\u2aaf","\u2ab9","\u2ab5","\u22e8","\u227e","\u2032","\u2033","\u2119","\u2ab9","\u2ab5","\u22e8","\u220f","\u220f","\u232e","\u2312","\u2313","\u221d","\u2237","\u221d","\u221d","\u227e","\u22b0","\ud835\udcab","\ud835\udcc5","\u03a8","\u03c8","\u2008","\ud835\udd14","\ud835\udd2e","\u2a0c","\u211a","\ud835\udd62","\u2057","\ud835\udcac","\ud835\udcc6","\u210d","\u2a16","?","\u225f",'"','"',"\u21db","\u223d\u0331","\u0154","\u0155","\u221a","\u29b3","\u27e9","\u27eb","\u2992","\u29a5","\u27e9","\xbb","\u2192","\u21a0","\u21d2","\u2975","\u21e5","\u2920","\u2933","\u291e","\u21aa","\u21ac","\u2945","\u2974","\u21a3","\u2916","\u219d","\u291a","\u291c","\u2236","\u211a","\u290d","\u290f","\u2910","\u2773","}","]","\u298c","\u298e","\u2990","\u0158","\u0159","\u0156","\u0157","\u2309","}","\u0420","\u0440","\u2937","\u2969","\u201d","\u201d","\u21b3","\u211c","\u211c","\u211b","\u211c","\u211d","\u25ad","\xae","\xae","\u220b","\u21cb","\u296f","\u297d","\u230b","\u211c","\ud835\udd2f","\u2964","\u21c1","\u21c0","\u296c","\u03a1","\u03c1","\u03f1","\u27e9","\u2192","\u2192","\u21d2","\u21e5","\u21c4","\u21a3","\u2309","\u27e7","\u295d","\u21c2","\u2955","\u230b","\u21c1","\u21c0","\u21c4","\u21cc","\u21c9","\u219d","\u22a2","\u21a6","\u295b","\u22cc","\u22b3","\u29d0","\u22b5","\u294f","\u295c","\u21be","\u2954","\u21c0","\u2953","\u02da","\u2253","\u21c4","\u21cc","\u200f","\u23b1","\u23b1","\u2aee","\u27ed","\u21fe","\u27e7","\u2986","\u211d","\ud835\udd63","\u2a2e","\u2a35","\u2970",")","\u2994","\u2a12","\u21c9","\u21db","\u203a","\u211b","\ud835\udcc7","\u21b1","\u21b1","]","\u2019","\u2019","\u22cc","\u22ca","\u25b9","\u22b5","\u25b8","\u29ce","\u29f4","\u2968","\u211e","\u015a","\u015b","\u201a","\u227b","\u2abc","\u2ab8","\u0160","\u0161","\u227d","\u2ab0","\u2ab4","\u015e","\u015f","\u015c","\u015d","\u2aba","\u2ab6","\u22e9","\u2a13","\u227f","\u0421","\u0441","\u22c5","\u22a1","\u2a66","\u2925","\u2198","\u21d8","\u2198","\xa7",";","\u2929","\u2216","\u2216","\u2736","\ud835\udd16","\ud835\udd30","\u2322","\u266f","\u0429","\u0449","\u0428","\u0448","\u2193","\u2190","\u2223","\u2225","\u2192","\u2191","\xad","\u03a3","\u03c3","\u03c2","\u03c2","\u223c","\u2a6a","\u2243","\u2243","\u2a9e","\u2aa0","\u2a9d","\u2a9f","\u2246","\u2a24","\u2972","\u2190","\u2218","\u2216","\u2a33","\u29e4","\u2223","\u2323","\u2aaa","\u2aac","\u2aac\ufe00","\u042c","\u044c","/","\u29c4","\u233f","\ud835\udd4a","\ud835\udd64","\u2660","\u2660","\u2225","\u2293","\u2293\ufe00","\u2294","\u2294\ufe00","\u221a","\u228f","\u2291","\u228f","\u2291","\u2290","\u2292","\u2290","\u2292","\u25a1","\u25a1","\u25a1","\u2293","\u228f","\u2291","\u2290","\u2292","\u2294","\u25aa","\u25aa","\u2192","\ud835\udcae","\ud835\udcc8","\u2216","\u2323","\u22c6","\u22c6","\u2606","\u2605","\u03f5","\u03d5","\xaf","\u2282","\u22d0","\u2abd","\u2286","\u2ac5","\u2ac3","\u2ac1","\u228a","\u2acb","\u2abf","\u2979","\u2282","\u22d0","\u2286","\u2ac5","\u2286","\u228a","\u2acb","\u2ac7","\u2ad5","\u2ad3","\u227b","\u2ab8","\u227d","\u227b","\u2ab0","\u227d","\u227f","\u2ab0","\u2aba","\u2ab6","\u22e9","\u227f","\u220b","\u2211","\u2211","\u266a","\u2283","\u22d1","\xb9","\xb2","\xb3","\u2abe","\u2ad8","\u2287","\u2ac6","\u2ac4","\u2283","\u2287","\u27c9","\u2ad7","\u297b","\u2ac2","\u228b","\u2acc","\u2ac0","\u2283","\u22d1","\u2287","\u2ac6","\u228b","\u2acc","\u2ac8","\u2ad4","\u2ad6","\u2926","\u2199","\u21d9","\u2199","\u292a","\xdf","\t","\u2316","\u03a4","\u03c4","\u23b4","\u0164","\u0165","\u0162","\u0163","\u0422","\u0442","\u20db","\u2315","\ud835\udd17","\ud835\udd31","\u2234","\u2234","\u2234","\u0398","\u03b8","\u03d1","\u03d1","\u2248","\u223c","\u205f\u200a","\u2009","\u2009","\u2248","\u223c","\xde","\xfe","\u02dc","\u223c","\u2243","\u2245","\u2248","\xd7","\u22a0","\u2a31","\u2a30","\u222d","\u2928","\u22a4","\u2336","\u2af1","\ud835\udd4b","\ud835\udd65","\u2ada","\u2929","\u2034","\u2122","\u2122","\u25b5","\u25bf","\u25c3","\u22b4","\u225c","\u25b9","\u22b5","\u25ec","\u225c","\u2a3a","\u20db","\u2a39","\u29cd","\u2a3b","\u23e2","\ud835\udcaf","\ud835\udcc9","\u0426","\u0446","\u040b","\u045b","\u0166","\u0167","\u226c","\u219e","\u21a0","\xda","\xfa","\u2191","\u219f","\u21d1","\u2949","\u040e","\u045e","\u016c","\u016d","\xdb","\xfb","\u0423","\u0443","\u21c5","\u0170","\u0171","\u296e","\u297e","\ud835\udd18","\ud835\udd32","\xd9","\xf9","\u2963","\u21bf","\u21be","\u2580","\u231c","\u231c","\u230f","\u25f8","\u016a","\u016b","\xa8","_","\u23df","\u23b5","\u23dd","\u22c3","\u228e","\u0172","\u0173","\ud835\udd4c","\ud835\udd66","\u2191","\u2191","\u21d1","\u2912","\u21c5","\u2195","\u2195","\u21d5","\u296e","\u21bf","\u21be","\u228e","\u2196","\u2197","\u03c5","\u03d2","\u03d2","\u03a5","\u03c5","\u22a5","\u21a5","\u21c8","\u231d","\u231d","\u230e","\u016e","\u016f","\u25f9","\ud835\udcb0","\ud835\udcca","\u22f0","\u0168","\u0169","\u25b5","\u25b4","\u21c8","\xdc","\xfc","\u29a7","\u299c","\u03f5","\u03f0","\u2205","\u03d5","\u03d6","\u221d","\u2195","\u21d5","\u03f1","\u03c2","\u228a\ufe00","\u2acb\ufe00","\u228b\ufe00","\u2acc\ufe00","\u03d1","\u22b2","\u22b3","\u2ae8","\u2aeb","\u2ae9","\u0412","\u0432","\u22a2","\u22a8","\u22a9","\u22ab","\u2ae6","\u2228","\u22c1","\u22bb","\u225a","\u22ee","|","\u2016","|","\u2016","\u2223","|","\u2758","\u2240","\u200a","\ud835\udd19","\ud835\udd33","\u22b2","\u2282\u20d2","\u2283\u20d2","\ud835\udd4d","\ud835\udd67","\u221d","\u22b3","\ud835\udcb1","\ud835\udccb","\u228a\ufe00","\u2acb\ufe00","\u228b\ufe00","\u2acc\ufe00","\u22aa","\u299a","\u0174","\u0175","\u2a5f","\u2227","\u22c0","\u2259","\u2118","\ud835\udd1a","\ud835\udd34","\ud835\udd4e","\ud835\udd68","\u2118","\u2240","\u2240","\ud835\udcb2","\ud835\udccc","\u22c2","\u25ef","\u22c3","\u25bd","\ud835\udd1b","\ud835\udd35","\u27f7","\u27fa","\u039e","\u03be","\u27f5","\u27f8","\u27fc","\u22fb","\u2a00","\ud835\udd4f","\ud835\udd69","\u2a01","\u2a02","\u27f6","\u27f9","\ud835\udcb3","\ud835\udccd","\u2a06","\u2a04","\u25b3","\u22c1","\u22c0","\xdd","\xfd","\u042f","\u044f","\u0176","\u0177","\u042b","\u044b","\xa5","\ud835\udd1c","\ud835\udd36","\u0407","\u0457","\ud835\udd50","\ud835\udd6a","\ud835\udcb4","\ud835\udcce","\u042e","\u044e","\xff","\u0178","\u0179","\u017a","\u017d","\u017e","\u0417","\u0437","\u017b","\u017c","\u2128","\u200b","\u0396","\u03b6","\u2128","\ud835\udd37","\u0416","\u0436","\u21dd","\u2124","\ud835\udd6b","\ud835\udcb5","\ud835\udccf","\u200d","\u200c"],t.w)
+B.kT={q_proj:0,k_proj:1,v_proj:2,out_proj:3}
+B.jO=new A.T(B.kT,["q","k","v","o"],t.w)
+B.lN={hebrew:0,arabic:1,greek:2}
+B.pR=new A.bC([1456,1457,1458,1459,1460,1461,1462,1463,1464,1465,1466,1467,1468,1473,1474,1479],t.T)
+B.pS=new A.bC([1611,1612,1613,1614,1615,1616,1617,1618,1648],t.T)
+B.q_=new A.bC([768,769,776,787,788,834,837],t.T)
+B.ap=new A.T(B.lN,[B.pR,B.pS,B.q_],A.ax("T<c,b2<b>>"))
 B.c7=new A.fH(0,"quoted")
 B.T=new A.fH(1,"added")
 B.aZ=new A.fH(2,"modelled")
 B.a_=new A.fH(3,"kept")
 B.aq=new A.fH(4,"unknown")
 B.c8=new A.jy(0,"reliable")
-B.jU=new A.jy(1,"approximate")
+B.jV=new A.jy(1,"approximate")
 B.c9=new A.jy(2,"doubtful")
 B.cq=new A.i(0,0)
 B.cr=new A.i(0,-1)
 B.cs=new A.i(0,null)
-B.mg=new A.i(5,0)
+B.fB=s(["Printed text read by a program (OCR). Then a program corrected many of the misread words by other texts in the same language; others remain, above all in names and numbers. No person has proofread it.","The program that read the scan knew the letters of only one language: the Latin ones, or in volumes 41 to 43 the Greek ones. The columns in the other language were illegible and are left out; its words within the legible columns are wrong.","A program read the columns of each page one after the other. Their numbers are marks, so that \u201cPG 160, 346\u201d can be found; the number of a column that is left out leads to the one beside it."],t.s)
+B.me=new A.eG("https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/43678d3e2b16089668aef92bcb26f4020948960c/packs",B.fB)
+B.mi=new A.i(5,0)
 B.fs=s([u.F,"A program read the columns of each page one after the other. Their numbers are marks, so that \u201cPL 199, 823\u201d can be found; a few are missing.","Volumes 43, 76 and 86 come from other public-domain Internet Archive copies of the same Migne volumes. The scans of volumes 42 and 75 also have 43 and 76; that of volume 136 lacks columns 355 to 550."],t.s)
-B.mo=new A.f7(u.v,B.fs)
-B.h_=s([u.F],t.s)
-B.nf=new A.f7("https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5548ba48f4e478774f2b653d4da217c8554c94e6/packs",B.h_)
-B.rr=new A.h6(1,1)
-B.nv=new A.i(0.2,0.08)
-B.nH=new A.i(null,null)
-B.id=s(["Friedrich Schleiermacher\u2019s translation as a computer read it from the printed volumes. A program corrected many misread words, and each keeps what had been read. No person has proofread it: some words are still wrong, and some headings stand in the text."],t.s)
-B.nM=new A.f7("https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/066d5d9515562025b5a72de3976db9941b8fbd29/packs",B.id)
+B.mq=new A.eG(u.v,B.fs)
+B.h1=s([u.F],t.s)
+B.nh=new A.eG("https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5548ba48f4e478774f2b653d4da217c8554c94e6/packs",B.h1)
+B.rt=new A.h6(1,1)
+B.nx=new A.i(0.2,0.08)
+B.nJ=new A.i(null,null)
+B.ig=s(["Friedrich Schleiermacher\u2019s translation as a computer read it from the printed volumes. A program corrected many misread words, and each keeps what had been read. No person has proofread it: some words are still wrong, and some headings stand in the text."],t.s)
+B.nO=new A.eG("https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/066d5d9515562025b5a72de3976db9941b8fbd29/packs",B.ig)
 B.ax=new A.bl('"',1,"DOUBLE_QUOTE")
-B.nY=new A.i("",B.ax)
-B.iI=s([u.F,"The Paris 1514 Opera of Nicholas of Cusa, all three volumes, with De docta ignorantia, De coniecturis, De visione Dei and the other works. Abbreviations that are clear are written out in the edition text; the others stay as printed, and many of those are misread."],t.s)
-B.o0=new A.f7(u.v,B.iI)
-B.o5=new A.K(0,1,0)
-B.o9=new A.K(1,0,0)
-B.rs=new A.vo(1,"sameOrigin")
-B.l7={"\u1fbd":0,"\u2019":1,"\u02bc":2,"'":3}
-B.pl=new A.Z(B.l7,4,t.M)
-B.kE={lb:0,pb:1,cb:2,gb:3,milestone:4}
-B.au=new A.Z(B.kE,5,t.M)
-B.lE={"\u0645":0,"\u064a":1,"\u062a":2,"\u0646":3,"\u0627":4}
-B.pm=new A.Z(B.lE,5,t.M)
-B.ln={gap:0,space:1}
-B.pn=new A.Z(B.ln,2,t.M)
-B.m2={ich:0,du:1,wir:2,ihr:3,sie:4,die:5,das:6,"da\xdf":7,und:8,oder:9,aber:10,wenn:11,ist:12,sind:13,nicht:14,was:15,auch:16}
-B.po=new A.Z(B.m2,17,t.M)
-B.kr={absque:0,abusque:1,adaeque:2,adusque:3,aeque:4,antique:5,atque:6,circumundique:7,conseque:8,cuicumque:9,cuique:10,cuiuscumque:11,cuiusque:12,cumque:13,cunque:14,denique:15,deque:16,donique:17,hucusque:18,inique:19,inseque:20,itaque:21,longinque:22,namque:23,neque:24,oblique:25,peraeque:26,pleraeque:27,pleramque:28,pleraque:29,plerarumque:30,plerasque:31,plerique:32,plerisque:33,pleroque:34,plerorumque:35,plerosque:36,plerumque:37,plerusque:38,praecoque:39,propinque:40,quacumque:41,quaecumque:42,quaeque:43,qualiscumque:44,quamcumque:45,quamque:46,quandocumque:47,quandoque:48,quantuluscumque:49,quantumcumque:50,quantuscumque:51,quaque:52,quarumcumque:53,quarumque:54,quascumque:55,quasque:56,quemcumque:57,quemque:58,quibuscumque:59,quibusque:60,quicque:61,quicumque:62,quidcumque:63,quidque:64,quinque:65,quique:66,quisque:67,quocumque:68,quodcumque:69,quodque:70,quomodocumque:71,quomque:72,quoque:73,quorumcumque:74,quorumque:75,quoscumque:76,quosque:77,quotacumque:78,quotcumque:79,quotienscumque:80,quotiensque:81,quotusquisque:82,quousque:83,relinque:84,simulatque:85,torque:86,ubicumque:87,ubique:88,unamquamque:89,unaquaeque:90,unaquaque:91,undecumque:92,undique:93,unicuique:94,uniuscuiusque:95,unoquoque:96,unumquemque:97,unumquidque:98,unumquodque:99,unusquisque:100,usque:101,usquequaque:102,utcumque:103,utercumque:104,uterque:105,utique:106,utraeque:107,utramque:108,utraque:109,utrarumque:110,utrasque:111,utrimque:112,utrique:113,utrisque:114,utriusque:115,utrobique:116,utroque:117,utrorumque:118,utrosque:119,utrubique:120,utrumque:121}
-B.pp=new A.Z(B.kr,122,t.M)
-B.m0={verse:0,section:1}
-B.pq=new A.Z(B.m0,2,t.M)
-B.lJ={definitions:0,axioms:1,postulates:2,propositions:3,introduction:4}
-B.pr=new A.Z(B.lJ,5,t.M)
-B.l2={note:0,figure:1,table:2,teiHeader:3,del:4,surplus:5}
-B.ps=new A.Z(B.l2,6,t.M)
-B.kT={ich:0,du:1,wir:2,die:3,das:4,dem:5,den:6,der:7,"da\xdf":8,und:9,oder:10,aber:11,wenn:12,ist:13,sind:14,was:15,wie:16,also:17,auch:18}
-B.pt=new A.Z(B.kT,19,t.M)
-B.lv={"\u05d0":0,"\u05d4":1,"\u05d7":2,"\u05e2":3,"\u05e8":4}
-B.pu=new A.Z(B.lv,5,t.M)
-B.le={"tr\xe8s":0,non:1}
-B.pv=new A.Z(B.le,2,t.M)
-B.lQ={div:0,div1:1,div2:2,div3:3,div4:4,div5:5,div6:6,div7:7,text:8,body:9,front:10,back:11,group:12}
-B.pw=new A.Z(B.lQ,13,t.M)
-B.kh={reason:0,hand:1,resp:2,cert:3,extent:4,quantity:5,unit:6,place:7}
-B.px=new A.Z(B.kh,8,t.M)
-B.lS={FRT:0,BAK:1,OTH:2,INT:3,CNC:4,GLO:5,TDX:6,NDX:7,XXA:8,XXB:9,XXC:10,XXD:11,XXE:12,XXF:13,XXG:14}
-B.py=new A.Z(B.lS,15,t.M)
-B.kI={admiror:0,adulor:1,aerumnor:2,aemulor:3,altercor:4,amplector:5,ancillor:6,arbitror:7,architector:8,assentor:9,auspicor:10,auxilior:11,auocor:12,bacchor:13,calumnior:14,causor:15,celor:16,cogitor:17,comitor:18,commentor:19,comminiscor:20,comprecor:21,conor:22,contemplor:23,conuiuor:24,criminor:25,cunctor:26,demiror:27,depopulor:28,deprecor:29,detestor:30,dignor:31,dominor:32,eluctor:33,emulor:34,epulor:35,exhereditor:36,exsecror:37,fabricor:38,fabulor:39,faneror:40,for:41,frustror:42,furor:43,glorior:44,gratulor:45,hortor:46,hospitior:47,imitor:48,immoror:49,imprecor:50,indignor:51,insidior:52,interpretor:53,iocor:54,irascor:55,laetor:56,lamentor:57,latrocinor:58,luctor:59,machinor:60,meditor:61,mercor:62,metor:63,minitor:64,minor:65,miror:66,misereor:67,moderor:68,modulor:69,moror:70,mutuor:71,negotior:72,nidulor:73,nugor:74,obstetricor:75,obtrector:76,ominor:77,opinor:78,oscitor:79,osculor:80,pabulor:81,palor:82,parasitor:83,peregrinor:84,periclitor:85,philosophor:86,pigneror:87,populor:88,praedor:89,precor:90,prosternor:91,ratiocinor:92,rimor:93,rusticor:94,sciscitor:95,scrutor:96,sector:97,sermocinor:98,solor:99,spatior:100,speculor:101,stipulor:102,stomachor:103,suffragor:104,suspicor:105,testificor:106,testor:107,tumultuor:108,tutor:109,uador:110,uagor:111,ueneror:112,uersor:113,uociferor:114,confiteor:115,fateor:116,liceor:117,mereor:118,polliceor:119,profiteor:120,reor:121,tueor:122,uereor:123,adipiscor:124,complector:125,consequor:126,defungor:127,egredior:128,eloquor:129,experior:130,fruor:131,fungor:132,gradior:133,labor:134,loquor:135,morior:136,nanciscor:137,nascor:138,nitor:139,obliuiscor:140,obsequor:141,paciscor:142,pascor:143,patior:144,perfruor:145,perfungor:146,persequor:147,plector:148,proficiscor:149,queror:150,reminiscor:151,reuertor:152,ringor:153,sequor:154,ulciscor:155,utor:156,uescor:157,assentior:158,blandior:159,largior:160,metior:161,molior:162,opperior:163,ordior:164,orior:165,partior:166,potior:167,sortior:168}
-B.pz=new A.Z(B.kI,169,t.M)
-B.l6={'"':0,"\u201d":1,"'":2,"\u2019":3,"\xbb":4,"\u203a":5}
-B.cA=new A.Z(B.l6,6,t.M)
+B.o_=new A.i("",B.ax)
+B.iJ=s([u.F,"The Paris 1514 Opera of Nicholas of Cusa, all three volumes, with De docta ignorantia, De coniecturis, De visione Dei and the other works. Abbreviations that are clear are written out in the edition text; the others stay as printed, and many of those are misread."],t.s)
+B.o2=new A.eG(u.v,B.iJ)
+B.o7=new A.K(0,1,0)
+B.ob=new A.K(1,0,0)
+B.ru=new A.vo(1,"sameOrigin")
+B.l8={"\u1fbd":0,"\u2019":1,"\u02bc":2,"'":3}
+B.pn=new A.Z(B.l8,4,t.M)
+B.kF={lb:0,pb:1,cb:2,gb:3,milestone:4}
+B.au=new A.Z(B.kF,5,t.M)
+B.lF={"\u0645":0,"\u064a":1,"\u062a":2,"\u0646":3,"\u0627":4}
+B.po=new A.Z(B.lF,5,t.M)
+B.lo={gap:0,space:1}
+B.pp=new A.Z(B.lo,2,t.M)
+B.m3={ich:0,du:1,wir:2,ihr:3,sie:4,die:5,das:6,"da\xdf":7,und:8,oder:9,aber:10,wenn:11,ist:12,sind:13,nicht:14,was:15,auch:16}
+B.pq=new A.Z(B.m3,17,t.M)
+B.ks={absque:0,abusque:1,adaeque:2,adusque:3,aeque:4,antique:5,atque:6,circumundique:7,conseque:8,cuicumque:9,cuique:10,cuiuscumque:11,cuiusque:12,cumque:13,cunque:14,denique:15,deque:16,donique:17,hucusque:18,inique:19,inseque:20,itaque:21,longinque:22,namque:23,neque:24,oblique:25,peraeque:26,pleraeque:27,pleramque:28,pleraque:29,plerarumque:30,plerasque:31,plerique:32,plerisque:33,pleroque:34,plerorumque:35,plerosque:36,plerumque:37,plerusque:38,praecoque:39,propinque:40,quacumque:41,quaecumque:42,quaeque:43,qualiscumque:44,quamcumque:45,quamque:46,quandocumque:47,quandoque:48,quantuluscumque:49,quantumcumque:50,quantuscumque:51,quaque:52,quarumcumque:53,quarumque:54,quascumque:55,quasque:56,quemcumque:57,quemque:58,quibuscumque:59,quibusque:60,quicque:61,quicumque:62,quidcumque:63,quidque:64,quinque:65,quique:66,quisque:67,quocumque:68,quodcumque:69,quodque:70,quomodocumque:71,quomque:72,quoque:73,quorumcumque:74,quorumque:75,quoscumque:76,quosque:77,quotacumque:78,quotcumque:79,quotienscumque:80,quotiensque:81,quotusquisque:82,quousque:83,relinque:84,simulatque:85,torque:86,ubicumque:87,ubique:88,unamquamque:89,unaquaeque:90,unaquaque:91,undecumque:92,undique:93,unicuique:94,uniuscuiusque:95,unoquoque:96,unumquemque:97,unumquidque:98,unumquodque:99,unusquisque:100,usque:101,usquequaque:102,utcumque:103,utercumque:104,uterque:105,utique:106,utraeque:107,utramque:108,utraque:109,utrarumque:110,utrasque:111,utrimque:112,utrique:113,utrisque:114,utriusque:115,utrobique:116,utroque:117,utrorumque:118,utrosque:119,utrubique:120,utrumque:121}
+B.pr=new A.Z(B.ks,122,t.M)
+B.m1={verse:0,section:1}
+B.ps=new A.Z(B.m1,2,t.M)
+B.lK={definitions:0,axioms:1,postulates:2,propositions:3,introduction:4}
+B.pt=new A.Z(B.lK,5,t.M)
+B.l3={note:0,figure:1,table:2,teiHeader:3,del:4,surplus:5}
+B.pu=new A.Z(B.l3,6,t.M)
+B.kU={ich:0,du:1,wir:2,die:3,das:4,dem:5,den:6,der:7,"da\xdf":8,und:9,oder:10,aber:11,wenn:12,ist:13,sind:14,was:15,wie:16,also:17,auch:18}
+B.pv=new A.Z(B.kU,19,t.M)
+B.lw={"\u05d0":0,"\u05d4":1,"\u05d7":2,"\u05e2":3,"\u05e8":4}
+B.pw=new A.Z(B.lw,5,t.M)
+B.lf={"tr\xe8s":0,non:1}
+B.px=new A.Z(B.lf,2,t.M)
+B.lR={div:0,div1:1,div2:2,div3:3,div4:4,div5:5,div6:6,div7:7,text:8,body:9,front:10,back:11,group:12}
+B.py=new A.Z(B.lR,13,t.M)
+B.ki={reason:0,hand:1,resp:2,cert:3,extent:4,quantity:5,unit:6,place:7}
+B.pz=new A.Z(B.ki,8,t.M)
+B.lT={FRT:0,BAK:1,OTH:2,INT:3,CNC:4,GLO:5,TDX:6,NDX:7,XXA:8,XXB:9,XXC:10,XXD:11,XXE:12,XXF:13,XXG:14}
+B.pA=new A.Z(B.lT,15,t.M)
+B.kJ={admiror:0,adulor:1,aerumnor:2,aemulor:3,altercor:4,amplector:5,ancillor:6,arbitror:7,architector:8,assentor:9,auspicor:10,auxilior:11,auocor:12,bacchor:13,calumnior:14,causor:15,celor:16,cogitor:17,comitor:18,commentor:19,comminiscor:20,comprecor:21,conor:22,contemplor:23,conuiuor:24,criminor:25,cunctor:26,demiror:27,depopulor:28,deprecor:29,detestor:30,dignor:31,dominor:32,eluctor:33,emulor:34,epulor:35,exhereditor:36,exsecror:37,fabricor:38,fabulor:39,faneror:40,for:41,frustror:42,furor:43,glorior:44,gratulor:45,hortor:46,hospitior:47,imitor:48,immoror:49,imprecor:50,indignor:51,insidior:52,interpretor:53,iocor:54,irascor:55,laetor:56,lamentor:57,latrocinor:58,luctor:59,machinor:60,meditor:61,mercor:62,metor:63,minitor:64,minor:65,miror:66,misereor:67,moderor:68,modulor:69,moror:70,mutuor:71,negotior:72,nidulor:73,nugor:74,obstetricor:75,obtrector:76,ominor:77,opinor:78,oscitor:79,osculor:80,pabulor:81,palor:82,parasitor:83,peregrinor:84,periclitor:85,philosophor:86,pigneror:87,populor:88,praedor:89,precor:90,prosternor:91,ratiocinor:92,rimor:93,rusticor:94,sciscitor:95,scrutor:96,sector:97,sermocinor:98,solor:99,spatior:100,speculor:101,stipulor:102,stomachor:103,suffragor:104,suspicor:105,testificor:106,testor:107,tumultuor:108,tutor:109,uador:110,uagor:111,ueneror:112,uersor:113,uociferor:114,confiteor:115,fateor:116,liceor:117,mereor:118,polliceor:119,profiteor:120,reor:121,tueor:122,uereor:123,adipiscor:124,complector:125,consequor:126,defungor:127,egredior:128,eloquor:129,experior:130,fruor:131,fungor:132,gradior:133,labor:134,loquor:135,morior:136,nanciscor:137,nascor:138,nitor:139,obliuiscor:140,obsequor:141,paciscor:142,pascor:143,patior:144,perfruor:145,perfungor:146,persequor:147,plector:148,proficiscor:149,queror:150,reminiscor:151,reuertor:152,ringor:153,sequor:154,ulciscor:155,utor:156,uescor:157,assentior:158,blandior:159,largior:160,metior:161,molior:162,opperior:163,ordior:164,orior:165,partior:166,potior:167,sortior:168}
+B.pB=new A.Z(B.kJ,169,t.M)
+B.l7={'"':0,"\u201d":1,"'":2,"\u2019":3,"\xbb":4,"\u203a":5}
+B.cA=new A.Z(B.l7,6,t.M)
 B.cB=new A.bC([46,33,63,10,1567,1563,1748],t.T)
-B.lW={toc:0,MSS:1}
-B.pA=new A.Z(B.lW,2,t.M)
-B.lH={"\u05d9":0,"\u05ea":1,"\u05e0":2,"\u05d0":3}
-B.pB=new A.Z(B.lH,4,t.M)
-B.lg={bible:0,commentary:1,crossrefs:2}
-B.cC=new A.Z(B.lg,3,t.M)
-B.lA={prologus:0,praefatio:1,prooemium:2,proemium:3,introductio:4,preface:5,introduction:6,front:7,back:8,index:9,appendix:10,conclusio:11,epilogus:12}
-B.cD=new A.Z(B.lA,13,t.M)
-B.pC=new A.bC([1619,1620,1621],t.T)
-B.k5={text:0,after:1,form:2,word:3}
-B.pD=new A.Z(B.k5,4,t.M)
-B.lN={und:0,oder:1,bis:2}
-B.pE=new A.Z(B.lN,3,t.M)
-B.kq={"\u0627\u0646\u0628\u064a\u0627\u0621":0,"\u0646\u0628\u064a\u0648\u0646":1,"\u0646\u0628\u064a\u064a\u0646":2}
-B.pF=new A.Z(B.kq,3,t.M)
-B.pG=new A.bC([39,700,702,703,8217,8216,8125,8127,173,8203,8204,8205,8206,8207,8288,65279,1600,1470,1472,1475,1478,1523,1524],t.T)
-B.kd={"verb/deponent":0,"verb/semideponent":1,"verb/impersonal":2}
-B.pH=new A.Z(B.kd,3,t.M)
-B.lL={"[beginning]":0,"[continued]":1}
-B.pI=new A.Z(B.lL,2,t.M)
-B.li={"CRC32 check failed":0,"CRC64 check failed":1,"SHA-256 check failed":2,"Block check failed":3}
-B.pJ=new A.Z(B.li,4,t.M)
+B.lX={toc:0,MSS:1}
+B.pC=new A.Z(B.lX,2,t.M)
+B.lI={"\u05d9":0,"\u05ea":1,"\u05e0":2,"\u05d0":3}
+B.pD=new A.Z(B.lI,4,t.M)
+B.lh={bible:0,commentary:1,crossrefs:2}
+B.cC=new A.Z(B.lh,3,t.M)
+B.lB={prologus:0,praefatio:1,prooemium:2,proemium:3,introductio:4,preface:5,introduction:6,front:7,back:8,index:9,appendix:10,conclusio:11,epilogus:12}
+B.cD=new A.Z(B.lB,13,t.M)
+B.pE=new A.bC([1619,1620,1621],t.T)
+B.k6={text:0,after:1,form:2,word:3}
+B.pF=new A.Z(B.k6,4,t.M)
+B.lO={und:0,oder:1,bis:2}
+B.pG=new A.Z(B.lO,3,t.M)
+B.kr={"\u0627\u0646\u0628\u064a\u0627\u0621":0,"\u0646\u0628\u064a\u0648\u0646":1,"\u0646\u0628\u064a\u064a\u0646":2}
+B.pH=new A.Z(B.kr,3,t.M)
+B.pI=new A.bC([39,700,702,703,8217,8216,8125,8127,173,8203,8204,8205,8206,8207,8288,65279,1600,1470,1472,1475,1478,1523,1524],t.T)
+B.ke={"verb/deponent":0,"verb/semideponent":1,"verb/impersonal":2}
+B.pJ=new A.Z(B.ke,3,t.M)
+B.lM={"[beginning]":0,"[continued]":1}
+B.pK=new A.Z(B.lM,2,t.M)
+B.lj={"CRC32 check failed":0,"CRC64 check failed":1,"SHA-256 check failed":2,"Block check failed":3}
+B.pL=new A.Z(B.lj,4,t.M)
 B.av=new A.bC([1611,1612,1613,1614,1615,1616],t.T)
-B.kx={Hebrew:0,Aramaic:1}
-B.pK=new A.Z(B.kx,2,t.M)
+B.ky={Hebrew:0,Aramaic:1}
+B.pM=new A.Z(B.ky,2,t.M)
 B.cP=new A.cZ(0,"ATTRIBUTE")
 B.aw=new A.bC([B.cP],t.pa)
-B.l_={Inf:0,Part:1,Ger:2}
-B.pL=new A.Z(B.l_,3,t.M)
-B.pM=new A.bC([null,"","primary"],A.ax("bC<c?>"))
-B.kW={"m\xeame":0,"m\xeames":1,je:2,tu:3,il:4,elle:5,nous:6,vous:7,ils:8,elles:9,moi:10,toi:11,lui:12,leur:13,"l\xe0":14,ci:15}
-B.pN=new A.Z(B.kW,16,t.M)
-B.m1={refers:0,subject:1,frame:2,head:3}
-B.pO=new A.Z(B.m1,4,t.M)
-B.lj={"\u064a":0,"\u062a":1,"\u0646":2,"\u0627":3}
-B.cE=new A.Z(B.lj,4,t.M)
-B.m8={"\u03c5\u1f31\u03bf\u1fe6 \u03c4\u03bf\u1fe6 \u03b8\u03b5\u03bf\u1fe6":0,"\u03b1\u1f50\u03c4\u1f78\u03bd \u03ba\u03b1\u1f76":1,"\u03ba\u03b1\u1f76 \u03c4\u03c1\u03ac\u03b3\u03c9\u03bd":2}
-B.pR=new A.Z(B.m8,3,t.M)
-B.m5={"a:\xe4":0,"o:\xf6":1,"u:\xfc":2,"r:n":3,"n:r":4,"e:o":5,"z:g":6,"g:z":7,"m:n":8,"e:\xe6":9,"a:o":10,"o:a":11,"o:u":12,"u:o":13,"s:e":14,"e:s":15,"d:t":16,"t:s":17,"a:s":18,"s:a":19,"n:a":20,"a:n":21}
-B.pS=new A.Z(B.m5,22,t.M)
-B.l9={ar:0,ara:1}
-B.cF=new A.Z(B.l9,2,t.M)
-B.pT=new A.bC([429,500,502,503,504],t.T)
-B.k2={"\u05d1":0,"\u05de":1,"\u05e4":2,"\u05d5":3}
-B.pU=new A.Z(B.k2,4,t.M)
-B.l1={und:0,oder:1,noch:2,bis:3,als:4}
-B.pV=new A.Z(B.l1,5,t.M)
-B.m6={fa:0,fas:1,per:2}
-B.pW=new A.Z(B.m6,3,t.M)
-B.lP={f:0,fr:1,fe:2,xo:3}
-B.pX=new A.Z(B.lP,4,t.M)
-B.pZ=new A.bC([200],t.T)
-B.l5={ADP:0,CCONJ:1,SCONJ:2,PART:3,PRON:4,DET:5,AUX:6}
-B.q_=new A.Z(B.l5,7,t.M)
-B.q0=new A.bC([768,769,834],t.T)
-B.k3={"\u0627":0,"\u0645":1,"\u064a":2,"\u062a":3,"\u0646":4}
-B.q1=new A.Z(B.k3,5,t.M)
-B.kQ={orig:0,sic:1,abbr:2}
-B.q2=new A.Z(B.kQ,3,t.M)
-B.ld={chapter:0,section:1}
-B.q3=new A.Z(B.ld,2,t.M)
-B.km={hi:0,foreign:1,q:2,quote:3,emph:4,title:5,name:6,persName:7,placeName:8,rs:9,seg:10,s:11,said:12}
-B.q4=new A.Z(B.km,13,t.M)
-B.lr={'"':0,"'":1,"\u201c":2,"\u2018":3,"\xab":4,"\u2039":5}
-B.q5=new A.Z(B.lr,6,t.M)
-B.q6=new A.Z(B.C,0,A.ax("Z<b>"))
-B.kO={PUNCT:0,NUM:1,SYM:2,X:3}
-B.cG=new A.Z(B.kO,4,t.M)
-B.k1={p:0,l:1,ab:2,head:3,trailer:4,salute:5,signed:6,speaker:7,stage:8,item:9,cell:10}
-B.a2=new A.Z(B.k1,11,t.M)
-B.lk={TOB:0,JDT:1,WIS:2,SIR:3,BAR:4,LJE:5,SUS:6,BEL:7,"1MA":8,"2MA":9,"3MA":10,"4MA":11,"1ES":12,ODA:13,PSS:14}
-B.q7=new A.Z(B.lk,15,t.M)
+B.l0={Inf:0,Part:1,Ger:2}
+B.pN=new A.Z(B.l0,3,t.M)
+B.pO=new A.bC([null,"","primary"],A.ax("bC<c?>"))
+B.kX={"m\xeame":0,"m\xeames":1,je:2,tu:3,il:4,elle:5,nous:6,vous:7,ils:8,elles:9,moi:10,toi:11,lui:12,leur:13,"l\xe0":14,ci:15}
+B.pP=new A.Z(B.kX,16,t.M)
+B.m2={refers:0,subject:1,frame:2,head:3}
+B.pQ=new A.Z(B.m2,4,t.M)
+B.lk={"\u064a":0,"\u062a":1,"\u0646":2,"\u0627":3}
+B.cE=new A.Z(B.lk,4,t.M)
+B.m9={"\u03c5\u1f31\u03bf\u1fe6 \u03c4\u03bf\u1fe6 \u03b8\u03b5\u03bf\u1fe6":0,"\u03b1\u1f50\u03c4\u1f78\u03bd \u03ba\u03b1\u1f76":1,"\u03ba\u03b1\u1f76 \u03c4\u03c1\u03ac\u03b3\u03c9\u03bd":2}
+B.pT=new A.Z(B.m9,3,t.M)
+B.m6={"a:\xe4":0,"o:\xf6":1,"u:\xfc":2,"r:n":3,"n:r":4,"e:o":5,"z:g":6,"g:z":7,"m:n":8,"e:\xe6":9,"a:o":10,"o:a":11,"o:u":12,"u:o":13,"s:e":14,"e:s":15,"d:t":16,"t:s":17,"a:s":18,"s:a":19,"n:a":20,"a:n":21}
+B.pU=new A.Z(B.m6,22,t.M)
+B.la={ar:0,ara:1}
+B.cF=new A.Z(B.la,2,t.M)
+B.pV=new A.bC([429,500,502,503,504],t.T)
+B.k3={"\u05d1":0,"\u05de":1,"\u05e4":2,"\u05d5":3}
+B.pW=new A.Z(B.k3,4,t.M)
+B.l2={und:0,oder:1,noch:2,bis:3,als:4}
+B.pX=new A.Z(B.l2,5,t.M)
+B.m7={fa:0,fas:1,per:2}
+B.pY=new A.Z(B.m7,3,t.M)
+B.lQ={f:0,fr:1,fe:2,xo:3}
+B.pZ=new A.Z(B.lQ,4,t.M)
+B.q0=new A.bC([200],t.T)
+B.l6={ADP:0,CCONJ:1,SCONJ:2,PART:3,PRON:4,DET:5,AUX:6}
+B.q1=new A.Z(B.l6,7,t.M)
+B.q2=new A.bC([768,769,834],t.T)
+B.k4={"\u0627":0,"\u0645":1,"\u064a":2,"\u062a":3,"\u0646":4}
+B.q3=new A.Z(B.k4,5,t.M)
+B.kR={orig:0,sic:1,abbr:2}
+B.q4=new A.Z(B.kR,3,t.M)
+B.le={chapter:0,section:1}
+B.q5=new A.Z(B.le,2,t.M)
+B.kn={hi:0,foreign:1,q:2,quote:3,emph:4,title:5,name:6,persName:7,placeName:8,rs:9,seg:10,s:11,said:12}
+B.q6=new A.Z(B.kn,13,t.M)
+B.ls={'"':0,"'":1,"\u201c":2,"\u2018":3,"\xab":4,"\u2039":5}
+B.q7=new A.Z(B.ls,6,t.M)
+B.q8=new A.Z(B.C,0,A.ax("Z<b>"))
+B.kP={PUNCT:0,NUM:1,SYM:2,X:3}
+B.cG=new A.Z(B.kP,4,t.M)
+B.k2={p:0,l:1,ab:2,head:3,trailer:4,salute:5,signed:6,speaker:7,stage:8,item:9,cell:10}
+B.a2=new A.Z(B.k2,11,t.M)
+B.ll={TOB:0,JDT:1,WIS:2,SIR:3,BAR:4,LJE:5,SUS:6,BEL:7,"1MA":8,"2MA":9,"3MA":10,"4MA":11,"1ES":12,ODA:13,PSS:14}
+B.q9=new A.Z(B.ll,15,t.M)
 B.ay=new A.cZ(1,"CDATA")
 B.aB=new A.cZ(2,"COMMENT")
 B.aa=new A.cZ(7,"ELEMENT")
 B.az=new A.cZ(11,"PROCESSING")
 B.aA=new A.cZ(12,"TEXT")
 B.cH=new A.bC([B.ay,B.aB,B.aa,B.az,B.aA],t.pa)
-B.lF={"\u201d":0,"\u2019":1,"\xbb":2,"\u203a":3}
-B.q8=new A.Z(B.lF,4,t.M)
-B.kZ={unbekannt:0,unknown:1,keiner:2,none:3}
-B.qa=new A.Z(B.kZ,4,t.M)
-B.lK={quum:0,ib:1}
-B.qb=new A.Z(B.lK,2,t.M)
-B.kw={Greek:0}
-B.qc=new A.Z(B.kw,1,t.M)
-B.m4={P:0,BR:1,DIV:2,BLOCKQUOTE:3,LI:4}
-B.qe=new A.Z(B.m4,5,t.M)
-B.k4={".":0,"!":1,"?":2,":":3,";":4}
-B.qf=new A.Z(B.k4,5,t.M)
+B.lG={"\u201d":0,"\u2019":1,"\xbb":2,"\u203a":3}
+B.qa=new A.Z(B.lG,4,t.M)
+B.l_={unbekannt:0,unknown:1,keiner:2,none:3}
+B.qc=new A.Z(B.l_,4,t.M)
+B.lL={quum:0,ib:1}
+B.qd=new A.Z(B.lL,2,t.M)
+B.kx={Greek:0}
+B.qe=new A.Z(B.kx,1,t.M)
+B.m5={P:0,BR:1,DIV:2,BLOCKQUOTE:3,LI:4}
+B.qg=new A.Z(B.m5,5,t.M)
+B.k5={".":0,"!":1,"?":2,":":3,";":4}
+B.qh=new A.Z(B.k5,5,t.M)
 B.b4=new A.cZ(3,"DECLARATION")
 B.b5=new A.cZ(4,"DOCUMENT_TYPE")
 B.cI=new A.bC([B.ay,B.aB,B.b4,B.b5,B.aa,B.az,B.aA],t.pa)
-B.qg=new A.bC([1600,8204,8205],t.T)
-B.kF={N:0,ADJ:1,V:2,PRON:3,NUM:4}
-B.qh=new A.Z(B.kF,5,t.M)
-B.l0={X:0,POS:1}
-B.qi=new A.Z(B.l0,2,t.M)
-B.lm={"\u05d1":0,"\u05d2":1,"\u05d3":2,"\u05db":3,"\u05e4":4,"\u05ea":5}
-B.cJ=new A.Z(B.lm,6,t.M)
-B.lT={status:0,page:1}
-B.qj=new A.Z(B.lT,2,t.M)
-B.l4={L:0,C:1,D:2,M:3}
-B.qk=new A.Z(B.l4,4,t.M)
-B.kV={lb:0,pb:1,cb:2,milestone:3}
-B.ql=new A.Z(B.kV,4,t.M)
-B.lD={teiHeader:0,fw:1,figure:2,facsimile:3,standOff:4,index:5}
-B.qm=new A.Z(B.lD,6,t.M)
-B.kf={"-":0,"\u2014":1,"\u2013":2,"\u2010":3,"\u2011":4}
-B.cK=new A.Z(B.kf,5,t.M)
-B.kk={reg:0,corr:1,expan:2}
-B.qn=new A.Z(B.kk,3,t.M)
-B.lB={"(":0,"[":1,"<":2,"\u27e8":3,"\xab":4,"\u201c":5,"\u2018":6,"{":7}
-B.qo=new A.Z(B.lB,8,t.M)
-B.kK={gloss:0,sense:1,domain:2}
-B.b1=new A.Z(B.kK,3,t.M)
-B.lo={".":0,"!":1,"?":2,";":3}
-B.cL=new A.Z(B.lo,4,t.M)
-B.kU={"\u03b1":0,"\u03b5":1,"\u03b7":2,"\u03b9":3,"\u03bf":4,"\u03c5":5,"\u03c9":6}
-B.qp=new A.Z(B.kU,7,t.M)
-B.qq=new A.k1("_clientToken@package:http/src/client.dart")
-B.qO=A.dp("j6")
-B.qP=A.dp("Kq")
-B.qQ=A.dp("ar")
-B.qR=A.dp("TJ")
-B.qS=A.dp("hz")
-B.qT=A.dp("jj")
-B.qU=A.dp("cU")
-B.qV=A.dp("rJ")
-B.qW=A.dp("E")
-B.qX=A.dp("k3")
-B.qY=A.dp("nC")
-B.qZ=A.dp("xi")
-B.r_=A.dp("aS")
+B.qi=new A.bC([1600,8204,8205],t.T)
+B.kG={N:0,ADJ:1,V:2,PRON:3,NUM:4}
+B.qj=new A.Z(B.kG,5,t.M)
+B.l1={X:0,POS:1}
+B.qk=new A.Z(B.l1,2,t.M)
+B.ln={"\u05d1":0,"\u05d2":1,"\u05d3":2,"\u05db":3,"\u05e4":4,"\u05ea":5}
+B.cJ=new A.Z(B.ln,6,t.M)
+B.lU={status:0,page:1}
+B.ql=new A.Z(B.lU,2,t.M)
+B.l5={L:0,C:1,D:2,M:3}
+B.qm=new A.Z(B.l5,4,t.M)
+B.kW={lb:0,pb:1,cb:2,milestone:3}
+B.qn=new A.Z(B.kW,4,t.M)
+B.lE={teiHeader:0,fw:1,figure:2,facsimile:3,standOff:4,index:5}
+B.qo=new A.Z(B.lE,6,t.M)
+B.kg={"-":0,"\u2014":1,"\u2013":2,"\u2010":3,"\u2011":4}
+B.cK=new A.Z(B.kg,5,t.M)
+B.kl={reg:0,corr:1,expan:2}
+B.qp=new A.Z(B.kl,3,t.M)
+B.lC={"(":0,"[":1,"<":2,"\u27e8":3,"\xab":4,"\u201c":5,"\u2018":6,"{":7}
+B.qq=new A.Z(B.lC,8,t.M)
+B.kL={gloss:0,sense:1,domain:2}
+B.b1=new A.Z(B.kL,3,t.M)
+B.lp={".":0,"!":1,"?":2,";":3}
+B.cL=new A.Z(B.lp,4,t.M)
+B.kV={"\u03b1":0,"\u03b5":1,"\u03b7":2,"\u03b9":3,"\u03bf":4,"\u03c5":5,"\u03c9":6}
+B.qr=new A.Z(B.kV,7,t.M)
+B.qs=new A.k1("_clientToken@package:http/src/client.dart")
+B.qQ=A.dp("j6")
+B.qR=A.dp("Kq")
+B.qS=A.dp("ar")
+B.qT=A.dp("TJ")
+B.qU=A.dp("hz")
+B.qV=A.dp("jj")
+B.qW=A.dp("cU")
+B.qX=A.dp("rJ")
+B.qY=A.dp("E")
+B.qZ=A.dp("k3")
+B.r_=A.dp("nC")
+B.r0=A.dp("xi")
+B.r1=A.dp("aS")
 B.cM=new A.k7(!1)
-B.r0=new A.k7(!0)
-B.r1=new A.bl("'",0,"SINGLE_QUOTE")
-B.kX={amp:0,apos:1,gt:2,lt:3,quot:4}
-B.iV=new A.T(B.kX,["&","'",">","<",'"'],t.w)
-B.b3=new A.fY(B.iV)
-B.ku={Aacute:0,aacute:1,Acirc:2,acirc:3,acute:4,AElig:5,aelig:6,Agrave:7,agrave:8,alefsym:9,Alpha:10,alpha:11,amp:12,and:13,ang:14,apos:15,Aring:16,aring:17,asymp:18,Atilde:19,atilde:20,Auml:21,auml:22,bdquo:23,Beta:24,beta:25,brvbar:26,bull:27,cap:28,Ccedil:29,ccedil:30,cedil:31,cent:32,Chi:33,chi:34,circ:35,clubs:36,cong:37,copy:38,crarr:39,cup:40,curren:41,dagger:42,Dagger:43,darr:44,dArr:45,deg:46,Delta:47,delta:48,diams:49,divide:50,Eacute:51,eacute:52,Ecirc:53,ecirc:54,Egrave:55,egrave:56,empty:57,emsp:58,ensp:59,Epsilon:60,epsilon:61,equiv:62,Eta:63,eta:64,ETH:65,eth:66,Euml:67,euml:68,euro:69,exist:70,fnof:71,forall:72,frac12:73,frac14:74,frac34:75,frasl:76,Gamma:77,gamma:78,ge:79,gt:80,harr:81,hArr:82,hearts:83,hellip:84,Iacute:85,iacute:86,Icirc:87,icirc:88,iexcl:89,Igrave:90,igrave:91,image:92,infin:93,int:94,Iota:95,iota:96,iquest:97,isin:98,Iuml:99,iuml:100,Kappa:101,kappa:102,Lambda:103,lambda:104,lang:105,laquo:106,larr:107,lArr:108,lceil:109,ldquo:110,le:111,lfloor:112,lowast:113,loz:114,lrm:115,lsaquo:116,lsquo:117,lt:118,macr:119,mdash:120,micro:121,middot:122,minus:123,Mu:124,mu:125,nabla:126,nbsp:127,ndash:128,ne:129,ni:130,not:131,notin:132,nsub:133,Ntilde:134,ntilde:135,Nu:136,nu:137,Oacute:138,oacute:139,Ocirc:140,ocirc:141,OElig:142,oelig:143,Ograve:144,ograve:145,oline:146,Omega:147,omega:148,Omicron:149,omicron:150,oplus:151,or:152,ordf:153,ordm:154,Oslash:155,oslash:156,Otilde:157,otilde:158,otimes:159,Ouml:160,ouml:161,para:162,part:163,permil:164,perp:165,Phi:166,phi:167,Pi:168,pi:169,piv:170,plusmn:171,pound:172,prime:173,Prime:174,prod:175,prop:176,Psi:177,psi:178,quot:179,radic:180,rang:181,raquo:182,rarr:183,rArr:184,rceil:185,rdquo:186,real:187,reg:188,rfloor:189,Rho:190,rho:191,rlm:192,rsaquo:193,rsquo:194,sbquo:195,Scaron:196,scaron:197,sdot:198,sect:199,shy:200,Sigma:201,sigma:202,sigmaf:203,sim:204,spades:205,sub:206,sube:207,sum:208,sup:209,sup1:210,sup2:211,sup3:212,supe:213,szlig:214,Tau:215,tau:216,there4:217,Theta:218,theta:219,thetasym:220,thinsp:221,THORN:222,thorn:223,tilde:224,times:225,trade:226,Uacute:227,uacute:228,uarr:229,uArr:230,Ucirc:231,ucirc:232,Ugrave:233,ugrave:234,uml:235,upsih:236,Upsilon:237,upsilon:238,Uuml:239,uuml:240,weierp:241,Xi:242,xi:243,Yacute:244,yacute:245,yen:246,yuml:247,Yuml:248,Zeta:249,zeta:250,zwj:251,zwnj:252}
-B.jk=new A.T(B.ku,["\xc1","\xe1","\xc2","\xe2","\xb4","\xc6","\xe6","\xc0","\xe0","\u2135","\u0391","\u03b1","&","\u2227","\u2220","'","\xc5","\xe5","\u2248","\xc3","\xe3","\xc4","\xe4","\u201e","\u0392","\u03b2","\xa6","\u2022","\u2229","\xc7","\xe7","\xb8","\xa2","\u03a7","\u03c7","\u02c6","\u2663","\u2245","\xa9","\u21b5","\u222a","\xa4","\u2020","\u2021","\u2193","\u21d3","\xb0","\u0394","\u03b4","\u2666","\xf7","\xc9","\xe9","\xca","\xea","\xc8","\xe8","\u2205","\u2003","\u2002","\u0395","\u03b5","\u2261","\u0397","\u03b7","\xd0","\xf0","\xcb","\xeb","\u20ac","\u2203","\u0192","\u2200","\xbd","\xbc","\xbe","\u2044","\u0393","\u03b3","\u2265",">","\u2194","\u21d4","\u2665","\u2026","\xcd","\xed","\xce","\xee","\xa1","\xcc","\xec","\u2111","\u221e","\u222b","\u0399","\u03b9","\xbf","\u2208","\xcf","\xef","\u039a","\u03ba","\u039b","\u03bb","\u2329","\xab","\u2190","\u21d0","\u2308","\u201c","\u2264","\u230a","\u2217","\u25ca","\u200e","\u2039","\u2018","<","\xaf","\u2014","\xb5","\xb7","\u2212","\u039c","\u03bc","\u2207","\xa0","\u2013","\u2260","\u220b","\xac","\u2209","\u2284","\xd1","\xf1","\u039d","\u03bd","\xd3","\xf3","\xd4","\xf4","\u0152","\u0153","\xd2","\xf2","\u203e","\u03a9","\u03c9","\u039f","\u03bf","\u2295","\u2228","\xaa","\xba","\xd8","\xf8","\xd5","\xf5","\u2297","\xd6","\xf6","\xb6","\u2202","\u2030","\u22a5","\u03a6","\u03c6","\u03a0","\u03c0","\u03d6","\xb1","\xa3","\u2032","\u2033","\u220f","\u221d","\u03a8","\u03c8",'"',"\u221a","\u232a","\xbb","\u2192","\u21d2","\u2309","\u201d","\u211c","\xae","\u230b","\u03a1","\u03c1","\u200f","\u203a","\u2019","\u201a","\u0160","\u0161","\u22c5","\xa7","\xad","\u03a3","\u03c3","\u03c2","\u223c","\u2660","\u2282","\u2286","\u2211","\u2283","\xb9","\xb2","\xb3","\u2287","\xdf","\u03a4","\u03c4","\u2234","\u0398","\u03b8","\u03d1","\u2009","\xde","\xfe","\u02dc","\xd7","\u2122","\xda","\xfa","\u2191","\u21d1","\xdb","\xfb","\xd9","\xf9","\xa8","\u03d2","\u03a5","\u03c5","\xdc","\xfc","\u2118","\u039e","\u03be","\xdd","\xfd","\xa5","\xff","\u0178","\u0396","\u03b6","\u200d","\u200c"],t.w)
-B.r2=new A.fY(B.jk)
-B.r3=new A.cZ(5,"DOCUMENT")
+B.r2=new A.k7(!0)
+B.r3=new A.bl("'",0,"SINGLE_QUOTE")
+B.kY={amp:0,apos:1,gt:2,lt:3,quot:4}
+B.iW=new A.T(B.kY,["&","'",">","<",'"'],t.w)
+B.b3=new A.fY(B.iW)
+B.kv={Aacute:0,aacute:1,Acirc:2,acirc:3,acute:4,AElig:5,aelig:6,Agrave:7,agrave:8,alefsym:9,Alpha:10,alpha:11,amp:12,and:13,ang:14,apos:15,Aring:16,aring:17,asymp:18,Atilde:19,atilde:20,Auml:21,auml:22,bdquo:23,Beta:24,beta:25,brvbar:26,bull:27,cap:28,Ccedil:29,ccedil:30,cedil:31,cent:32,Chi:33,chi:34,circ:35,clubs:36,cong:37,copy:38,crarr:39,cup:40,curren:41,dagger:42,Dagger:43,darr:44,dArr:45,deg:46,Delta:47,delta:48,diams:49,divide:50,Eacute:51,eacute:52,Ecirc:53,ecirc:54,Egrave:55,egrave:56,empty:57,emsp:58,ensp:59,Epsilon:60,epsilon:61,equiv:62,Eta:63,eta:64,ETH:65,eth:66,Euml:67,euml:68,euro:69,exist:70,fnof:71,forall:72,frac12:73,frac14:74,frac34:75,frasl:76,Gamma:77,gamma:78,ge:79,gt:80,harr:81,hArr:82,hearts:83,hellip:84,Iacute:85,iacute:86,Icirc:87,icirc:88,iexcl:89,Igrave:90,igrave:91,image:92,infin:93,int:94,Iota:95,iota:96,iquest:97,isin:98,Iuml:99,iuml:100,Kappa:101,kappa:102,Lambda:103,lambda:104,lang:105,laquo:106,larr:107,lArr:108,lceil:109,ldquo:110,le:111,lfloor:112,lowast:113,loz:114,lrm:115,lsaquo:116,lsquo:117,lt:118,macr:119,mdash:120,micro:121,middot:122,minus:123,Mu:124,mu:125,nabla:126,nbsp:127,ndash:128,ne:129,ni:130,not:131,notin:132,nsub:133,Ntilde:134,ntilde:135,Nu:136,nu:137,Oacute:138,oacute:139,Ocirc:140,ocirc:141,OElig:142,oelig:143,Ograve:144,ograve:145,oline:146,Omega:147,omega:148,Omicron:149,omicron:150,oplus:151,or:152,ordf:153,ordm:154,Oslash:155,oslash:156,Otilde:157,otilde:158,otimes:159,Ouml:160,ouml:161,para:162,part:163,permil:164,perp:165,Phi:166,phi:167,Pi:168,pi:169,piv:170,plusmn:171,pound:172,prime:173,Prime:174,prod:175,prop:176,Psi:177,psi:178,quot:179,radic:180,rang:181,raquo:182,rarr:183,rArr:184,rceil:185,rdquo:186,real:187,reg:188,rfloor:189,Rho:190,rho:191,rlm:192,rsaquo:193,rsquo:194,sbquo:195,Scaron:196,scaron:197,sdot:198,sect:199,shy:200,Sigma:201,sigma:202,sigmaf:203,sim:204,spades:205,sub:206,sube:207,sum:208,sup:209,sup1:210,sup2:211,sup3:212,supe:213,szlig:214,Tau:215,tau:216,there4:217,Theta:218,theta:219,thetasym:220,thinsp:221,THORN:222,thorn:223,tilde:224,times:225,trade:226,Uacute:227,uacute:228,uarr:229,uArr:230,Ucirc:231,ucirc:232,Ugrave:233,ugrave:234,uml:235,upsih:236,Upsilon:237,upsilon:238,Uuml:239,uuml:240,weierp:241,Xi:242,xi:243,Yacute:244,yacute:245,yen:246,yuml:247,Yuml:248,Zeta:249,zeta:250,zwj:251,zwnj:252}
+B.jl=new A.T(B.kv,["\xc1","\xe1","\xc2","\xe2","\xb4","\xc6","\xe6","\xc0","\xe0","\u2135","\u0391","\u03b1","&","\u2227","\u2220","'","\xc5","\xe5","\u2248","\xc3","\xe3","\xc4","\xe4","\u201e","\u0392","\u03b2","\xa6","\u2022","\u2229","\xc7","\xe7","\xb8","\xa2","\u03a7","\u03c7","\u02c6","\u2663","\u2245","\xa9","\u21b5","\u222a","\xa4","\u2020","\u2021","\u2193","\u21d3","\xb0","\u0394","\u03b4","\u2666","\xf7","\xc9","\xe9","\xca","\xea","\xc8","\xe8","\u2205","\u2003","\u2002","\u0395","\u03b5","\u2261","\u0397","\u03b7","\xd0","\xf0","\xcb","\xeb","\u20ac","\u2203","\u0192","\u2200","\xbd","\xbc","\xbe","\u2044","\u0393","\u03b3","\u2265",">","\u2194","\u21d4","\u2665","\u2026","\xcd","\xed","\xce","\xee","\xa1","\xcc","\xec","\u2111","\u221e","\u222b","\u0399","\u03b9","\xbf","\u2208","\xcf","\xef","\u039a","\u03ba","\u039b","\u03bb","\u2329","\xab","\u2190","\u21d0","\u2308","\u201c","\u2264","\u230a","\u2217","\u25ca","\u200e","\u2039","\u2018","<","\xaf","\u2014","\xb5","\xb7","\u2212","\u039c","\u03bc","\u2207","\xa0","\u2013","\u2260","\u220b","\xac","\u2209","\u2284","\xd1","\xf1","\u039d","\u03bd","\xd3","\xf3","\xd4","\xf4","\u0152","\u0153","\xd2","\xf2","\u203e","\u03a9","\u03c9","\u039f","\u03bf","\u2295","\u2228","\xaa","\xba","\xd8","\xf8","\xd5","\xf5","\u2297","\xd6","\xf6","\xb6","\u2202","\u2030","\u22a5","\u03a6","\u03c6","\u03a0","\u03c0","\u03d6","\xb1","\xa3","\u2032","\u2033","\u220f","\u221d","\u03a8","\u03c8",'"',"\u221a","\u232a","\xbb","\u2192","\u21d2","\u2309","\u201d","\u211c","\xae","\u230b","\u03a1","\u03c1","\u200f","\u203a","\u2019","\u201a","\u0160","\u0161","\u22c5","\xa7","\xad","\u03a3","\u03c3","\u03c2","\u223c","\u2660","\u2282","\u2286","\u2211","\u2283","\xb9","\xb2","\xb3","\u2287","\xdf","\u03a4","\u03c4","\u2234","\u0398","\u03b8","\u03d1","\u2009","\xde","\xfe","\u02dc","\xd7","\u2122","\xda","\xfa","\u2191","\u21d1","\xdb","\xfb","\xd9","\xf9","\xa8","\u03d2","\u03a5","\u03c5","\xdc","\xfc","\u2118","\u039e","\u03be","\xdd","\xfd","\xa5","\xff","\u0178","\u0396","\u03b6","\u200d","\u200c"],t.w)
+B.r4=new A.fY(B.jl)
+B.r5=new A.cZ(5,"DOCUMENT")
 B.U=new A.kf(0,"none")
 B.cQ=new A.kf(1,"zipCrypto")
 B.cR=new A.kf(2,"aes")
@@ -47694,19 +47696,19 @@ s($,"a2j","LW",()=>A.Ud(A.aB(A.d([-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-
 s($,"a2i","Rb",()=>A.n8(0))
 s($,"a2m","Rc",()=>A.h("^[\\-\\.0-9A-Z_a-z~]*$",!0,!1,!1,!1))
 s($,"a2n","Rd",()=>typeof URLSearchParams=="function")
-s($,"a3d","pX",()=>A.fi(B.qW))
+s($,"a3d","pX",()=>A.fi(B.qY))
 s($,"a1X","pV",()=>{A.Uw()
 return $.ve})
 s($,"a1H","LT",()=>A.Tw(B.w.gH(A.Ue(A.d([1],t.t))),0,null).getInt8(0)===1?B.ad:B.aE)
 s($,"a1z","QE",()=>A.n8(0))
 s($,"a1B","QG",()=>A.n8(0))
 s($,"a1A","QF",()=>A.Ub(0))
-s($,"a1P","QP",()=>A.Kx(B.iD,!1))
-s($,"a1O","QO",()=>A.Kx(B.i2,!1))
+s($,"a1P","QP",()=>A.Kx(B.iE,!1))
+s($,"a1O","QO",()=>A.Kx(B.i4,!1))
 s($,"a4v","SQ",()=>A.uP(B.fm))
-s($,"a4w","SR",()=>A.uP(B.fN))
-s($,"a4x","SS",()=>A.KI(B.hE))
-s($,"a4y","ST",()=>A.uP(B.he))
+s($,"a4w","SR",()=>A.uP(B.fP))
+s($,"a4x","SS",()=>A.KI(B.hG))
+s($,"a4y","ST",()=>A.uP(B.hg))
 s($,"a4z","SU",()=>A.KI(B.fu))
 s($,"a4A","SV",()=>{var r,q=A.d([],t.t)
 for(r=0;r<=31;++r)q.push(B.c.aT(1,r))
@@ -47717,9 +47719,9 @@ return A.KI(q)})
 s($,"a4F","Me",()=>A.d([$.SR(),$.SV(),$.ST()],A.ax("y<nC>")))
 s($,"a4G","Mf",()=>A.d([$.SS(),$.SW(),$.SU()],t.k))
 s($,"a4u","Md",()=>A.Wt())
-s($,"a4C","SX",()=>A.KH(B.ig))
-s($,"a4D","SY",()=>A.KH(B.ih))
-s($,"a4E","SZ",()=>A.KH(B.h0))
+s($,"a4C","SX",()=>A.KH(B.ii))
+s($,"a4D","SY",()=>A.KH(B.ij))
+s($,"a4E","SZ",()=>A.KH(B.h2))
 s($,"a4c","M9",()=>A.Ov(!0))
 s($,"a4d","Ma",()=>A.Ov(!1))
 s($,"a45","a1x",()=>A.Ou(!0))
@@ -47770,9 +47772,9 @@ s($,"a2I","Rv",()=>A.h("^\\s*((?:[1-5]\\s*\\.?\\s*)?\\p{L}[\\p{L}\\p{M}\\d]*(?:\
 s($,"a3Z","Sv",()=>A.h("^2\\s*\\.?\\s*Esd(ras|r)?$",!1,!1,!1,!1))
 s($,"a3z","Ke",()=>{var r,q,p=A.d([],t.s)
 for(r=B.c3.gaD(),r=r.gq(r);r.j();){q=r.gm()
-if(!B.q7.p(0,q))p.push(q)}return p})
-s($,"a3E","Sc",()=>A.lI(B.fY))
-s($,"a3V","Sr",()=>A.a5(["latin",A.lI(B.h7),"german",A.lI(B.i1),"greek",A.lI(B.fS),"hebrew",A.lI(B.ia),"arabic",A.lI(B.hm)],t.N,A.ax("f<+(cr,c)>")))
+if(!B.q9.p(0,q))p.push(q)}return p})
+s($,"a3E","Sc",()=>A.lI(B.h_))
+s($,"a3V","Sr",()=>A.a5(["latin",A.lI(B.h9),"german",A.lI(B.i3),"greek",A.lI(B.fU),"hebrew",A.lI(B.ic),"arabic",A.lI(B.ho)],t.N,A.ax("f<+(cr,c)>")))
 s($,"a3H","Se",()=>{var r,q,p,o,n=A.o(t.S,t.m)
 for(r=0;r<4104;r+=4){q=B.G[r]
 p=r+1
@@ -47873,7 +47875,7 @@ return a1})
 s($,"a38","RP",()=>{var r="CC-BY-NC-SA-3.0",q="CC-BY-SA-4.0",p=t.N
 return A.d([A.pD("latin-forms","Latin word forms","la",58,r,A.a5(["Latin-ITTB","la_ittb","Latin-PROIEL","la_proiel"],p,p)),A.pD("greek-forms","Greek word forms","grc",36,r,A.a5(["Ancient_Greek-PROIEL","grc_proiel","Ancient_Greek-Perseus","grc_perseus"],p,p)),A.pD("arabic-forms","Arabic word forms","ar",41,r,A.a5(["Arabic-PADT","ar_padt"],p,p)),A.pD("persian-forms","Persian word forms","fa",13,q,A.a5(["Persian-Seraji","fa_seraji"],p,p)),A.pD("german-forms","German word forms","de",20,q,A.a5(["German-GSD","de_gsd"],p,p)),A.pE(24,"grc","Ancient Greek"),A.pE(21,"la","Latin"),A.pE(21,"ar","Arabic"),A.pE(0.8,"fa","Persian"),A.pE(12,"de","German")],t.a4)})
 s($,"a4p","SN",()=>{var r="CC-BY-SA-4.0",q=u.I,p="LicenseRef-Public-Domain",o=null,n="Perseus Digital Library, Tufts University, with funding from the National Endowment for the Humanities and others, CC BY-SA 4.0",m="CC-BY-4.0",l="Open Greek and Latin Project, University of Leipzig, CC BY-SA 4.0",k="Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by Corpus Corporum, University of Zurich",j="https://la.wikisource.org",i="https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b401e430246d635546600743ba38416ae36602df/packs",h="https://huggingface.co/datasets/cstr/crispfolio-sources",g="https://veteranovis.org",f="https://www.sefaria.org"
-return A.d([A.aE("The 36 works of the Thrasyllan Plato in Burnet\u2019s Greek, with English Loeb translations and Jowett\u2019s alternate version for twelve works, and in German by Schleiermacher for 31, cited by Stephanus section",!1,A.ZR(),!1,"The Plato Reader, John H. Boyer (code MIT), https://github.com/johnhboyer-sys/plato-reader; Greek: John Burnet, Opera (OCT 1900\u201307), released CC0 1.0; English: public-domain Loeb translations via Perseus TEI (CC BY-SA 4.0); Jowett (3rd ed. 1892, public domain); Schleiermacher (1804\u20131809, the Republic from an edition of 1870; public domain)","plato",r,q,B.h4,B.nM,"https://plato.johnhboyer.com","Plato: complete works"),A.aE("Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche",!1,A.ZQ(),!1,"Public-domain translations from Project Gutenberg (PG License retained verbatim) and Internet Archive OCR of Schleiermacher\u2019s Platons Werke; provenance and clearance per work","philosophy-translations",p,q,B.fK,o,"https://www.gutenberg.org","Philosophy in translation"),A.aE("The Aristotelian corpus in Greek from The Aristotle Reader, with English translations facing it by Bekker column and German Project Gutenberg translations aligned to the same Bekker columns and lines, plus Porphyry\u2019s Isagoge",!1,A.ZJ(),!1,"The Aristotle Reader, John H. Boyer (code MIT), https://github.com/johnhboyer-sys/aristotle-reader; Greek text released CC0 1.0; English translations public domain or Perseus TEI CC BY-SA 4.0; German translations from Project Gutenberg, public domain","aristotle",r,q,B.hl,o,"https://aristotle.johnhboyer.com","Aristotle: complete works"),A.aE("Greek authors from Homer to late antiquity, many with an English translation",!1,A.lJ("PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9"),!1,n,"perseus-greek",r,q,B.f,o,"https://github.com/PerseusDL/canonical-greekLit","Perseus: Greek"),A.aE("Latin authors of the republic and the empire, many with an English translation",!1,A.lJ("PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9"),!1,n,"perseus-latin",r,q,B.f,o,"https://github.com/PerseusDL/canonical-latinLit","Perseus: Latin"),A.aE("Greek works to AD 1000 that Perseus does not have: medicine, philosophy, church fathers",!1,A.lJ("OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173"),!1,"First Thousand Years of Greek, Open Greek and Latin Project, University of Leipzig, CC BY-SA 4.0","first1k",r,q,B.iw,o,"https://github.com/OpenGreekAndLatin/First1KGreek","First Thousand Years of Greek"),A.aE("Greek texts from Homer to late antiquity with lemma, form and syntax of every word",!1,new A.FQ(),!1,"GLAUx, Alek Keersmaekers, KU Leuven, CC BY-SA 4.0","glaux",r,q,B.il,o,"https://github.com/alekkeersmaekers/glaux","GLAUx"),A.aE("Greek texts from Homer to the fifth century with lemmas and morphology",!1,new A.FR(),!0,"The Diorisis Ancient Greek Corpus, A. Vatri and B. McGillivray, CC BY-SA 3.0","diorisis","CC-BY-SA-3.0",q,B.fz,o,"https://doi.org/10.6084/m9.figshare.6187256","Diorisis"),A.aE("Volumes of Migne that no other corpus has, with lemma and class of every word",!1,new A.FS(),!1,"Calfa GREgORI Patrologia Graeca, J.-M. Auwers (UCLouvain) and Calfa, CC BY 4.0","patrologia-graeca",m,q,B.ic,o,"https://doi.org/10.5281/zenodo.19915273","Patrologia Graeca, analysed"),A.aE("Latin church fathers in the Vienna editions",!1,A.lJ("OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4"),!1,l,"csel",r,q,B.ij,o,"https://github.com/OpenGreekAndLatin/csel-dev","Corpus scriptorum ecclesiasticorum Latinorum"),A.aE("Machine-corrected selections from Migne\u2019s Patrologia Latina",!1,A.lJ("OpenGreekAndLatin/patrologia_latina-dev/8c651f859f821f0868755596f1a513946ca25350"),!1,l,"patrologia-latina",r,q,B.h8,o,"https://github.com/OpenGreekAndLatin/patrologia_latina-dev","Patrologia Latina, corrected selections"),A.aE("Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more",!0,A.Ly(),!0,k,"migne-latin",r,i,B.fv,o,j,"Augustine, after Migne"),A.aE("Works of eleven writers in Latin: Ambrose, Jerome, Rufinus, Hilary, Marius Victorinus, Fulgentius, Leo, Gregory the Great and Bede on the Bible, on doctrine and in sermons and letters, Boethius on logic, music and arithmetic with his translations of Aristotle, Isidore of Seville with his Etymologies",!0,A.Ly(),!0,k,"migne-fathers",r,i,B.hg,o,j,"Latin church fathers, after Migne"),A.aE("Works of fifteen scholars of the 9th and 10th centuries in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Paschasius Radbertus, Ratramnus, Agobard, Lupus of Ferri\xe8res, Remigius of Auxerre and of Lyon, Haymo, Odo of Cluny, Gerbert",!0,A.Ly(),!0,k,"migne-carolingian",r,i,B.f2,o,j,"Carolingian writers, after Migne"),A.aE("All 221 volumes of J.-P. Migne\u2019s Patrologia Latina (1844\u20131864), from public-domain scans, one volume at a time",!1,A.PI(),!1,"J.-P. Migne, Patrologiae cursus completus, Series Latina (public domain); OCR from Internet Archive","patrologia-latina-migne",p,q,B.f,B.mo,"https://archive.org/details/pub_patrologia-latina","Patrologia Latina (Migne), all volumes"),A.aE("All 161 volumes of J.-P. Migne\u2019s Patrologia Graeca (1857\u20131866), from public-domain OCR and clement315\u2019s CC BY 4.0 Greek text",!1,A.PI(),!1,"J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); OCR from Internet Archive","patrologia-graeca-migne",p,q,B.iu,o,"https://archive.org/details/pub_patrologia-graeca","Patrologia Graeca (Migne), all volumes"),A.aE("Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, cited by the columns of Migne",!1,new A.FY(),!1,"clement315, Patrologiae Graecae Patris Migne, CC BY 4.0","patrologia-graeca-works",m,q,B.ix,o,"https://github.com/clement315/Patrologiae-Graecae-Patris-Migne","Patrologia Graeca (Migne), single works"),A.aE("Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae",!1,A.lJ("OpenGreekAndLatin/Latin/260baf3e528ad97733f25801a32524d4a47bbc21"),!1,l,"editions",r,q,B.hs,o,"https://github.com/OpenGreekAndLatin","Further editions"),A.aE("Karl M\xfcller\u2019s collection of lost historians, with his Latin translation",!1,new A.FZ(),!1,"Digital Fragmenta Historicorum Graecorum, Monica Berti, CC BY-SA 4.0","dfhg",r,q,B.f,o,"https://www.dfhg-project.org","Fragments of the Greek historians"),A.aE("Greek and Latin texts from Bill Thayer\u2019s site, corrected with care",!1,new A.G_(),!1,"LacusCurtius, Bill Thayer, by way of the Classical Language Toolkit","lacus-curtius",p,q,B.f,o,"https://penelope.uchicago.edu/Thayer/E/Roman/home.html","LacusCurtius"),A.aE("Latin from the Twelve Tables to the humanists, with much that others do not have",!1,new A.G0(),!1,"The Latin Library, by way of the Classical Language Toolkit","latin-library",p,q,B.h5,o,"https://www.thelatinlibrary.com","The Latin Library"),B.dA,A.aE("The inscriptions of ancient Sicily in all languages, by place",!1,new A.G1(),!1,"I.Sicily, Jonathan Prag and others, University of Oxford, CC BY 4.0","isicily",m,q,B.aV,o,"https://isicily.org","I.Sicily"),A.aE("Half a million inscriptions of the Clauss/Slaby database, by province",!1,new A.G2(),!1,"Epigraphik-Datenbank Clauss/Slaby, M. Clauss, A. Kolb, W. A. Slaby and B. Woitas; prepared by the Social Dynamics project, Aarhus University (P. He\u0159m\xe1nkov\xe1), CC BY 4.0","edcs",m,q,B.aV,o,"https://doi.org/10.5281/zenodo.7072337","Latin inscriptions"),A.aE("Syriac works from the Odes of Solomon to the Middle Ages, and the Peshitta gospels",!1,new A.G3(),!1,"Digital Syriac Corpus, ed. Kristian S. Heal and David G. K. Taylor, CC BY 4.0","syriac",m,q,B.f,o,"https://syriaccorpus.org","Digital Syriac Corpus"),A.aE("Sahidic and Bohairic texts with lemma, class and syntax of every word",!1,new A.G4(),!1,"Coptic Scriptorium, Caroline T. Schroeder and Amir Zeldes, CC BY 4.0","coptic",m,q,B.ht,o,"https://copticscriptorium.org","Coptic Scriptorium"),A.aE("The Mishnah and both Talmuds, from Sefaria",!1,new A.FT(),!0,"Sefaria, https://www.sefaria.org","sefaria",p,q,B.f,o,u.h,"Mishnah and Talmud"),A.aE("Bonaventure in Latin, French, German and English, from audited public-domain editions",!1,new A.FU(),!1,"Audited public-domain editions: Archive.org scans and the Bibliothek der Kirchenv\xe4ter; provenance and rights in cstr/crispfolio-sources","bonaventure",p,q,B.fX,B.nf,h,"Bonaventure in four languages"),A.aE("Aquinas, Boethius, Bernard of Clairvaux, Thomas \xe0 Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions",!1,new A.FV(),!1,"Audited public-domain editions: Archive.org scans, Bibliothek der Kirchenv\xe4ter and Project Gutenberg; provenance and rights in cstr/crispfolio-sources","public-domain",p,q,B.it,B.o0,h,"Public-domain theology and classics"),A.aE("OCR of early editions, sermons and Sentences commentaries",!1,new A.FW(),!1,"Internet Archive and contributing libraries","medieval-ocr",p,q,B.f,o,"https://archive.org","Medieval historical prints"),A.aE("Complete works from Vetera Novis (veteranovis.org) with public-domain, CC0 or CC BY 4.0 sources: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and more",!1,A.PJ(),!1,"Vetera Novis (veteranovis.org); transcriptions under CC BY 4.0, CC0 or public-domain terms; full source attribution in each work credit and TEI header","vetera-novis",p,q,B.hf,o,g,"Vetera Novis: scholastic texts"),A.aE("CC BY-SA 4.0 works from Vetera Novis, mostly Greek philosophical texts; downloadable only and omitted from store builds",!1,A.PJ(),!1,"Vetera Novis (veteranovis.org), CC BY-SA 4.0; full source attribution in each work credit and TEI header","vetera-novis-sa",r,q,B.i8,o,g,"Vetera Novis: share-alike works"),A.aE("Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller in the Edition Deutscher Idealismus: 305 German TEI volumes",!1,A.ZO(),!1,"Edition Deutscher Idealismus, Giuliano Infantino, https://www.idealismedition.com, CC BY 4.0; each work names its edition and version","idealism-edition",m,q,B.ik,o,"https://www.idealismedition.com","Edition Deutscher Idealismus"),A.aE("The Robinson\u2013Pierpont Byzantine Textform in unaccented, unaspirated Greek: all 27 books",!1,A.ZL(),!1,"Maurice A. Robinson and William G. Pierpont, The New Testament in the Original Greek: Byzantine Textform (RP2018 with 2023 adjustments), public domain / CC0 1.0","byzantine-nt","CC0-1.0",q,B.fL,o,"https://github.com/byztxt/byzantine-majority-text","Byzantine Greek New Testament (unaccented)"),A.aE("Public-domain Hebrew works from Project Ben-Yehuda, unpointed and without niqqud",!1,A.ZK(),!1,"Project Ben-Yehuda volunteers, https://benyehuda.org","ben-yehuda",p,q,B.hx,o,"https://github.com/projectbenyehuda/public_domain_dump","Project Ben-Yehuda: unpointed Hebrew"),A.aE("Five public-domain Greek New Testament editions, unaccented: Westcott\u2013Hort, Elzevir, Stephanus, Scrivener and Antoniades (27 books each)",!1,A.ZM(),!1,"Maurice A. Robinson transcriptions of Westcott\u2013Hort, Elzevir, Stephanus, Scrivener and Antoniades New Testament editions; public domain; https://github.com/byztxt","greek-nt-editions",p,q,B.hn,o,"https://github.com/byztxt","Unaccented Greek New Testament editions"),A.aE("33 tractates of the Tosefta in unpointed Hebrew, Lieberman edition, via Sefaria",!1,A.FP(),!1,"Saul Lieberman (ed.), The Tosefta according to Codex Vienna, Third Augmented Edition, JTS 2001; via Sefaria, CC BY 4.0, https://www.sefaria.org","tosefta",m,q,B.fR,o,f,"Tosefta (Lieberman Edition)"),A.aE("Ten public-domain unpointed Hebrew classics: Shulchan Arukh, Guide for the Perplexed, Eight Chapters, Akeidat Yitzchak, The Wars of the Lord, HaEmunot veHaDeot and Ohr Hashem",!1,A.FP(),!1,"Joseph Karo, Moses Maimonides (tr. Samuel ibn Tibbon), Isaac Arama, Levi ben Gerson, Saadia Gaon and Hasdai Crescas; via Sefaria, public domain, https://www.sefaria.org","sefaria-classics",p,q,B.iG,o,f,"Sefaria: Halakhah and Jewish Thought"),A.aE("Pointed Hebrew works including Judah ibn Tibbon\u2019s translation of Duties of the Heart, two midrashim, liturgical poetry and the Wisdom of Solomon",!1,A.ZS(),!1,"Sefaria and the individual contributors named in each record.","sefaria-vocalized","CC0-1.0",q,B.i5,o,f,"Pointed Hebrew from Sefaria"),A.aE("Twenty-one unpointed midrashim, from Bereshit Rabbah and Midrash Tanchuma to Pesikta Rabbati, via Sefaria",!1,A.FP(),!1,"Midrashim and editions via Sefaria, https://www.sefaria.org; individual editions and credits are listed per work. Pesikta DeRav Kahana (Dov Mandelbaum ed.) is CC BY 4.0; the rest are public domain.","midrash",p,q,B.fq,o,f,"Midrash (Sefaria)"),A.aE("Thirteen minor tractates of the Babylonian Talmud in unpointed Hebrew and Aramaic, Vilna 1883 edition, via Sefaria",!1,A.FP(),!1,"Talmud Bavli, Vilna 1883 ed.; via Sefaria, public domain, https://www.sefaria.org","minor-tractates",p,q,B.iz,o,f,"Talmud: Minor Tractates"),A.aE("The Six Books plus Muwatta Malik, Musnad Ahmad ibn Hanbal and Sunan al-Darimi in unvocalized Arabic, from Open-Hadith-Data",!1,A.ZN(),!1,"Open-Hadith-Data Project (mhashim6), https://github.com/mhashim6/Open-Hadith-Data, ODbL 1.0 / DbCL 1.0; original CSV from IslamWare via ceefour/hadith-islamware; Arabic hadith texts are public domain","hadith","LicenseRef-ODbL-1.0",q,B.fW,o,"https://github.com/mhashim6/Open-Hadith-Data","Hadith: the nine books (unvocalized Arabic)"),A.aE("Latin scholastic commentaries, questions and treatises from the Scholastic Commentaries and Texts Archive (SCTA)",!1,new A.FX(),!1,"Scholastic Commentaries and Texts Archive (SCTA), https://scta.info, CC BY-NC-SA 4.0","scta","CC-BY-NC-SA-4.0",q,B.iA,o,"https://scta.info","SCTA: scholastic commentaries")],A.ax("y<eN>"))})
+return A.d([A.aE("The 36 works of the Thrasyllan Plato in Burnet\u2019s Greek, with English Loeb translations and Jowett\u2019s alternate version for twelve works, and in German by Schleiermacher for 31, cited by Stephanus section",!1,A.ZR(),!1,"The Plato Reader, John H. Boyer (code MIT), https://github.com/johnhboyer-sys/plato-reader; Greek: John Burnet, Opera (OCT 1900\u201307), released CC0 1.0; English: public-domain Loeb translations via Perseus TEI (CC BY-SA 4.0); Jowett (3rd ed. 1892, public domain); Schleiermacher (1804\u20131809, the Republic from an edition of 1870; public domain)","plato",r,q,B.h6,B.nO,"https://plato.johnhboyer.com","Plato: complete works"),A.aE("Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche",!1,A.ZQ(),!1,"Public-domain translations from Project Gutenberg (PG License retained verbatim) and Internet Archive OCR of Schleiermacher\u2019s Platons Werke; provenance and clearance per work","philosophy-translations",p,q,B.fM,o,"https://www.gutenberg.org","Philosophy in translation"),A.aE("The Aristotelian corpus in Greek from The Aristotle Reader, with English translations facing it by Bekker column and German Project Gutenberg translations aligned to the same Bekker columns and lines, plus Porphyry\u2019s Isagoge",!1,A.ZJ(),!1,"The Aristotle Reader, John H. Boyer (code MIT), https://github.com/johnhboyer-sys/aristotle-reader; Greek text released CC0 1.0; English translations public domain or Perseus TEI CC BY-SA 4.0; German translations from Project Gutenberg, public domain","aristotle",r,q,B.hn,o,"https://aristotle.johnhboyer.com","Aristotle: complete works"),A.aE("Greek authors from Homer to late antiquity, many with an English translation",!1,A.lJ("PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9"),!1,n,"perseus-greek",r,q,B.f,o,"https://github.com/PerseusDL/canonical-greekLit","Perseus: Greek"),A.aE("Latin authors of the republic and the empire, many with an English translation",!1,A.lJ("PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9"),!1,n,"perseus-latin",r,q,B.f,o,"https://github.com/PerseusDL/canonical-latinLit","Perseus: Latin"),A.aE("Greek works to AD 1000 that Perseus does not have: medicine, philosophy, church fathers",!1,A.lJ("OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173"),!1,"First Thousand Years of Greek, Open Greek and Latin Project, University of Leipzig, CC BY-SA 4.0","first1k",r,q,B.ix,o,"https://github.com/OpenGreekAndLatin/First1KGreek","First Thousand Years of Greek"),A.aE("Greek texts from Homer to late antiquity with lemma, form and syntax of every word",!1,new A.FQ(),!1,"GLAUx, Alek Keersmaekers, KU Leuven, CC BY-SA 4.0","glaux",r,q,B.io,o,"https://github.com/alekkeersmaekers/glaux","GLAUx"),A.aE("Greek texts from Homer to the fifth century with lemmas and morphology",!1,new A.FR(),!0,"The Diorisis Ancient Greek Corpus, A. Vatri and B. McGillivray, CC BY-SA 3.0","diorisis","CC-BY-SA-3.0",q,B.fz,o,"https://doi.org/10.6084/m9.figshare.6187256","Diorisis"),A.aE("Volumes of Migne that no other corpus has, with lemma and class of every word",!1,new A.FS(),!1,"Calfa GREgORI Patrologia Graeca, J.-M. Auwers (UCLouvain) and Calfa, CC BY 4.0","patrologia-graeca",m,q,B.ie,o,"https://doi.org/10.5281/zenodo.19915273","Patrologia Graeca, analysed"),A.aE("Latin church fathers in the Vienna editions",!1,A.lJ("OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4"),!1,l,"csel",r,q,B.il,o,"https://github.com/OpenGreekAndLatin/csel-dev","Corpus scriptorum ecclesiasticorum Latinorum"),A.aE("Machine-corrected selections from Migne\u2019s Patrologia Latina",!1,A.lJ("OpenGreekAndLatin/patrologia_latina-dev/8c651f859f821f0868755596f1a513946ca25350"),!1,l,"patrologia-latina",r,q,B.ha,o,"https://github.com/OpenGreekAndLatin/patrologia_latina-dev","Patrologia Latina, corrected selections"),A.aE("Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more",!0,A.Ly(),!0,k,"migne-latin",r,i,B.fv,o,j,"Augustine, after Migne"),A.aE("Works of eleven writers in Latin: Ambrose, Jerome, Rufinus, Hilary, Marius Victorinus, Fulgentius, Leo, Gregory the Great and Bede on the Bible, on doctrine and in sermons and letters, Boethius on logic, music and arithmetic with his translations of Aristotle, Isidore of Seville with his Etymologies",!0,A.Ly(),!0,k,"migne-fathers",r,i,B.hi,o,j,"Latin church fathers, after Migne"),A.aE("Works of fifteen scholars of the 9th and 10th centuries in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Paschasius Radbertus, Ratramnus, Agobard, Lupus of Ferri\xe8res, Remigius of Auxerre and of Lyon, Haymo, Odo of Cluny, Gerbert",!0,A.Ly(),!0,k,"migne-carolingian",r,i,B.f2,o,j,"Carolingian writers, after Migne"),A.aE("All 221 volumes of J.-P. Migne\u2019s Patrologia Latina (1844\u20131864), from public-domain scans, one volume at a time",!1,A.PI(),!1,"J.-P. Migne, Patrologiae cursus completus, Series Latina (public domain); OCR from Internet Archive","patrologia-latina-migne",p,q,B.f,B.mq,"https://archive.org/details/pub_patrologia-latina","Patrologia Latina (Migne), all volumes"),A.aE("All 161 volumes of J.-P. Migne\u2019s Patrologia Graeca (1857\u20131866), from public-domain OCR and clement315\u2019s CC BY 4.0 Greek text",!1,A.PI(),!1,"J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); OCR from Internet Archive","patrologia-graeca-migne",p,q,B.fE,B.me,"https://archive.org/details/pub_patrologia-graeca","Patrologia Graeca (Migne), all volumes"),A.aE("Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, cited by the columns of Migne",!1,new A.FY(),!1,"clement315, Patrologiae Graecae Patris Migne, CC BY 4.0","patrologia-graeca-works",m,q,B.iy,o,"https://github.com/clement315/Patrologiae-Graecae-Patris-Migne","Patrologia Graeca (Migne), single works"),A.aE("Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae",!1,A.lJ("OpenGreekAndLatin/Latin/260baf3e528ad97733f25801a32524d4a47bbc21"),!1,l,"editions",r,q,B.hu,o,"https://github.com/OpenGreekAndLatin","Further editions"),A.aE("Karl M\xfcller\u2019s collection of lost historians, with his Latin translation",!1,new A.FZ(),!1,"Digital Fragmenta Historicorum Graecorum, Monica Berti, CC BY-SA 4.0","dfhg",r,q,B.f,o,"https://www.dfhg-project.org","Fragments of the Greek historians"),A.aE("Greek and Latin texts from Bill Thayer\u2019s site, corrected with care",!1,new A.G_(),!1,"LacusCurtius, Bill Thayer, by way of the Classical Language Toolkit","lacus-curtius",p,q,B.f,o,"https://penelope.uchicago.edu/Thayer/E/Roman/home.html","LacusCurtius"),A.aE("Latin from the Twelve Tables to the humanists, with much that others do not have",!1,new A.G0(),!1,"The Latin Library, by way of the Classical Language Toolkit","latin-library",p,q,B.h7,o,"https://www.thelatinlibrary.com","The Latin Library"),B.dA,A.aE("The inscriptions of ancient Sicily in all languages, by place",!1,new A.G1(),!1,"I.Sicily, Jonathan Prag and others, University of Oxford, CC BY 4.0","isicily",m,q,B.aV,o,"https://isicily.org","I.Sicily"),A.aE("Half a million inscriptions of the Clauss/Slaby database, by province",!1,new A.G2(),!1,"Epigraphik-Datenbank Clauss/Slaby, M. Clauss, A. Kolb, W. A. Slaby and B. Woitas; prepared by the Social Dynamics project, Aarhus University (P. He\u0159m\xe1nkov\xe1), CC BY 4.0","edcs",m,q,B.aV,o,"https://doi.org/10.5281/zenodo.7072337","Latin inscriptions"),A.aE("Syriac works from the Odes of Solomon to the Middle Ages, and the Peshitta gospels",!1,new A.G3(),!1,"Digital Syriac Corpus, ed. Kristian S. Heal and David G. K. Taylor, CC BY 4.0","syriac",m,q,B.f,o,"https://syriaccorpus.org","Digital Syriac Corpus"),A.aE("Sahidic and Bohairic texts with lemma, class and syntax of every word",!1,new A.G4(),!1,"Coptic Scriptorium, Caroline T. Schroeder and Amir Zeldes, CC BY 4.0","coptic",m,q,B.hv,o,"https://copticscriptorium.org","Coptic Scriptorium"),A.aE("The Mishnah and both Talmuds, from Sefaria",!1,new A.FT(),!0,"Sefaria, https://www.sefaria.org","sefaria",p,q,B.f,o,u.h,"Mishnah and Talmud"),A.aE("Bonaventure in Latin, French, German and English, from audited public-domain editions",!1,new A.FU(),!1,"Audited public-domain editions: Archive.org scans and the Bibliothek der Kirchenv\xe4ter; provenance and rights in cstr/crispfolio-sources","bonaventure",p,q,B.fZ,B.nh,h,"Bonaventure in four languages"),A.aE("Aquinas, Boethius, Bernard of Clairvaux, Thomas \xe0 Kempis, Julian of Norwich, Benedict, Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions",!1,new A.FV(),!1,"Audited public-domain editions: Archive.org scans, Bibliothek der Kirchenv\xe4ter and Project Gutenberg; provenance and rights in cstr/crispfolio-sources","public-domain",p,q,B.iv,B.o2,h,"Public-domain theology and classics"),A.aE("OCR of early editions, sermons and Sentences commentaries",!1,new A.FW(),!1,"Internet Archive and contributing libraries","medieval-ocr",p,q,B.f,o,"https://archive.org","Medieval historical prints"),A.aE("Complete works from Vetera Novis (veteranovis.org) with public-domain, CC0 or CC BY 4.0 sources: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and more",!1,A.PJ(),!1,"Vetera Novis (veteranovis.org); transcriptions under CC BY 4.0, CC0 or public-domain terms; full source attribution in each work credit and TEI header","vetera-novis",p,q,B.hh,o,g,"Vetera Novis: scholastic texts"),A.aE("CC BY-SA 4.0 works from Vetera Novis, mostly Greek philosophical texts; downloadable only and omitted from store builds",!1,A.PJ(),!1,"Vetera Novis (veteranovis.org), CC BY-SA 4.0; full source attribution in each work credit and TEI header","vetera-novis-sa",r,q,B.ia,o,g,"Vetera Novis: share-alike works"),A.aE("Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller in the Edition Deutscher Idealismus: 305 German TEI volumes",!1,A.ZO(),!1,"Edition Deutscher Idealismus, Giuliano Infantino, https://www.idealismedition.com, CC BY 4.0; each work names its edition and version","idealism-edition",m,q,B.im,o,"https://www.idealismedition.com","Edition Deutscher Idealismus"),A.aE("The Robinson\u2013Pierpont Byzantine Textform in unaccented, unaspirated Greek: all 27 books",!1,A.ZL(),!1,"Maurice A. Robinson and William G. Pierpont, The New Testament in the Original Greek: Byzantine Textform (RP2018 with 2023 adjustments), public domain / CC0 1.0","byzantine-nt","CC0-1.0",q,B.fN,o,"https://github.com/byztxt/byzantine-majority-text","Byzantine Greek New Testament (unaccented)"),A.aE("Public-domain Hebrew works from Project Ben-Yehuda, unpointed and without niqqud",!1,A.ZK(),!1,"Project Ben-Yehuda volunteers, https://benyehuda.org","ben-yehuda",p,q,B.hz,o,"https://github.com/projectbenyehuda/public_domain_dump","Project Ben-Yehuda: unpointed Hebrew"),A.aE("Five public-domain Greek New Testament editions, unaccented: Westcott\u2013Hort, Elzevir, Stephanus, Scrivener and Antoniades (27 books each)",!1,A.ZM(),!1,"Maurice A. Robinson transcriptions of Westcott\u2013Hort, Elzevir, Stephanus, Scrivener and Antoniades New Testament editions; public domain; https://github.com/byztxt","greek-nt-editions",p,q,B.hp,o,"https://github.com/byztxt","Unaccented Greek New Testament editions"),A.aE("33 tractates of the Tosefta in unpointed Hebrew, Lieberman edition, via Sefaria",!1,A.FP(),!1,"Saul Lieberman (ed.), The Tosefta according to Codex Vienna, Third Augmented Edition, JTS 2001; via Sefaria, CC BY 4.0, https://www.sefaria.org","tosefta",m,q,B.fT,o,f,"Tosefta (Lieberman Edition)"),A.aE("Ten public-domain unpointed Hebrew classics: Shulchan Arukh, Guide for the Perplexed, Eight Chapters, Akeidat Yitzchak, The Wars of the Lord, HaEmunot veHaDeot and Ohr Hashem",!1,A.FP(),!1,"Joseph Karo, Moses Maimonides (tr. Samuel ibn Tibbon), Isaac Arama, Levi ben Gerson, Saadia Gaon and Hasdai Crescas; via Sefaria, public domain, https://www.sefaria.org","sefaria-classics",p,q,B.iH,o,f,"Sefaria: Halakhah and Jewish Thought"),A.aE("Pointed Hebrew works including Judah ibn Tibbon\u2019s translation of Duties of the Heart, two midrashim, liturgical poetry and the Wisdom of Solomon",!1,A.ZS(),!1,"Sefaria and the individual contributors named in each record.","sefaria-vocalized","CC0-1.0",q,B.i7,o,f,"Pointed Hebrew from Sefaria"),A.aE("Twenty-one unpointed midrashim, from Bereshit Rabbah and Midrash Tanchuma to Pesikta Rabbati, via Sefaria",!1,A.FP(),!1,"Midrashim and editions via Sefaria, https://www.sefaria.org; individual editions and credits are listed per work. Pesikta DeRav Kahana (Dov Mandelbaum ed.) is CC BY 4.0; the rest are public domain.","midrash",p,q,B.fq,o,f,"Midrash (Sefaria)"),A.aE("Thirteen minor tractates of the Babylonian Talmud in unpointed Hebrew and Aramaic, Vilna 1883 edition, via Sefaria",!1,A.FP(),!1,"Talmud Bavli, Vilna 1883 ed.; via Sefaria, public domain, https://www.sefaria.org","minor-tractates",p,q,B.iA,o,f,"Talmud: Minor Tractates"),A.aE("The Six Books plus Muwatta Malik, Musnad Ahmad ibn Hanbal and Sunan al-Darimi in unvocalized Arabic, from Open-Hadith-Data",!1,A.ZN(),!1,"Open-Hadith-Data Project (mhashim6), https://github.com/mhashim6/Open-Hadith-Data, ODbL 1.0 / DbCL 1.0; original CSV from IslamWare via ceefour/hadith-islamware; Arabic hadith texts are public domain","hadith","LicenseRef-ODbL-1.0",q,B.fY,o,"https://github.com/mhashim6/Open-Hadith-Data","Hadith: the nine books (unvocalized Arabic)"),A.aE("Latin scholastic commentaries, questions and treatises from the Scholastic Commentaries and Texts Archive (SCTA)",!1,new A.FX(),!1,"Scholastic Commentaries and Texts Archive (SCTA), https://scta.info, CC BY-NC-SA 4.0","scta","CC-BY-NC-SA-4.0",q,B.iB,o,"https://scta.info","SCTA: scholastic commentaries")],A.ax("y<eO>"))})
 s($,"a3L","Si",()=>A.h("^B\\d+(?:K(\\d+)(?:V(\\d+))?)?$",!0,!1,!1,!1))
 s($,"a2S","M_",()=>A.h('[.,;:!?]["\u201d\u2019)*\\]]*$',!0,!1,!1,!1))
 s($,"a2C","Rp",()=>A.h("^(?:THE )?\\p{L}+\\.? ?(?:[IVXLC]+|\\d+|\\p{L}+)?[.:]?$",!1,!1,!1,!0))
@@ -47936,7 +47938,7 @@ s($,"a3b","M2",()=>new A.D3().$0())
 s($,"a1N","QN",()=>A.h("^[.:;!?\u05c3]+$",!0,!1,!1,!1))
 s($,"a1L","LU",()=>A.h("\\p{L}",!0,!1,!1,!0))
 s($,"a1K","K8",()=>{var r,q,p,o=A.o(t.N,t.S)
-for(r=A.TS(B.iH,t.a).gq(0);r.j();){q=r.gm()
+for(r=A.TS(B.iI,t.a).gq(0);r.j();){q=r.gm()
 p=q.a
 for(q=J.r(q.b);q.j();)o.l(0,q.gm(),p)}return o})
 s($,"a1M","QM",()=>{var r=$.K8().gaD().aC(0)
@@ -47968,12 +47970,12 @@ for(var o=0;;o++){var n=s(p+"_"+o+"_")
 if(!(n in q)){q[n]=1
 v.isolateTag=n
 break}}v.dispatchPropertyName=v.getIsolateTag("dispatch_record")}()
-hunkHelpers.setOrUpdateInterceptorsByTag({SharedArrayBuffer:A.eX,ArrayBuffer:A.hH,ArrayBufferView:A.jC,DataView:A.n5,Float32Array:A.fL,Float64Array:A.jA,Int16Array:A.n6,Int32Array:A.jB,Int8Array:A.n7,Uint16Array:A.jD,Uint32Array:A.jE,Uint8ClampedArray:A.jF,CanvasPixelArray:A.jF,Uint8Array:A.eZ})
+hunkHelpers.setOrUpdateInterceptorsByTag({SharedArrayBuffer:A.eY,ArrayBuffer:A.hH,ArrayBufferView:A.jC,DataView:A.n5,Float32Array:A.fL,Float64Array:A.jA,Int16Array:A.n6,Int32Array:A.jB,Int8Array:A.n7,Uint16Array:A.jD,Uint32Array:A.jE,Uint8ClampedArray:A.jF,CanvasPixelArray:A.jF,Uint8Array:A.f_})
 hunkHelpers.setOrUpdateLeafTags({SharedArrayBuffer:true,ArrayBuffer:true,ArrayBufferView:false,DataView:true,Float32Array:true,Float64Array:true,Int16Array:true,Int32Array:true,Int8Array:true,Uint16Array:true,Uint32Array:true,Uint8ClampedArray:true,CanvasPixelArray:true,Uint8Array:false})
 A.cc.$nativeSuperclassTag="ArrayBufferView"
 A.kH.$nativeSuperclassTag="ArrayBufferView"
 A.kI.$nativeSuperclassTag="ArrayBufferView"
-A.eY.$nativeSuperclassTag="ArrayBufferView"
+A.eZ.$nativeSuperclassTag="ArrayBufferView"
 A.kJ.$nativeSuperclassTag="ArrayBufferView"
 A.kK.$nativeSuperclassTag="ArrayBufferView"
 A.cX.$nativeSuperclassTag="ArrayBufferView"})()
