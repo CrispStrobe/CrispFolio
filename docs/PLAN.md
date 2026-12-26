@@ -115,9 +115,15 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-    - **FD-19, rules for Greek** (next): measure whether the rules of Crisp Diacritics help where the
-      texts are in doubt. Alone they are as good as the model (92.4 and 92.2 % on Euripides and
-      Xenophon, CrispEmbed), but the model says how sure it is.
+    - **FD-23, medieval prose to learn from** (next, once the six pointed editions of Sefaria are in the
+      collections): with them, Rashi on Genesis and Leviticus would gain 85.3 → 86.3 %. Nobody says who
+      pointed them, so they are no test.
+    - **FD-22, model and rules together** (next). The model is trained on Rashi and the Jerusalem Talmud
+      and measured; it is not published yet. Where its least certain letter has 0.8 or more it reads the
+      word, else the rules do. With `wlc` and `mishnah` that gives 74.8 instead of 68.5 % on the Jerusalem
+      Talmud, 83.7 instead of 82.6 % on Rashi and 87.3 instead of 86.6 % on the Mishnah
+      ([measured](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md#measurements)).
+      To do: publish the model, pin it, and offer both as one choice.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
     - **Done**: canonical `Author → Work → Language → Source → Variant` hierarchy (`work_identity.dart`,
       author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, same-work

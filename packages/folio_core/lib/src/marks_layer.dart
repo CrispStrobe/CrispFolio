@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'marks.dart';
@@ -287,6 +288,13 @@ bool _lacksMarks(Pack pack) {
 }) {
   final marked = List.filled(pack.tokenCount, ''), marks = List.filled(pack.tokenCount, '');
   final words = pack.layer('text')!, after = pack.layer('after')!;
+  // Passages from all parts of the text.
+  final step = max(1, pack.tokenCount ~/ 5000);
+  final sure = rules
+      ? marker.sureAgainstRules([
+          for (var p = 0; p < pack.passageCount; p += step) pack.text(pack.start(p), pack.end(p)),
+        ])
+      : sureShare;
   for (var p = 0; p < pack.passageCount; p++) {
     final text = StringBuffer(), starts = <int>[];
     for (var t = pack.start(p); t < pack.end(p); t++) {
@@ -307,7 +315,7 @@ bool _lacksMarks(Pack pack) {
       '$text',
       quoted: quoted,
       model: model?[p] ?? const [],
-      sure: sureShare,
+      sure: sure,
       surer: surer,
       rules: rules,
     );

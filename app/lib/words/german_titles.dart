@@ -122,6 +122,9 @@ const germanTitles = {
   'Tanzil, simple text with vowel signs': 'Tanzil, einfacher Text mit Vokalzeichen',
 
   'Mishnah': 'Mischna',
+  'Rashi on the Pentateuch': 'Raschi zum Pentateuch',
+  'with vowel points, M. Rosenbaum and A. M. Silbermann, London 1929-1934':
+      'mit Vokalpunkten, M. Rosenbaum und A. M. Silbermann, London 1929-1934',
   "after the Kaufmann manuscript, with vowel points, edited by Dan Be'eri":
       'nach der Handschrift Kaufmann, mit Vokalpunkten, herausgegeben von Dan Be’eri',
   // Lists of word forms

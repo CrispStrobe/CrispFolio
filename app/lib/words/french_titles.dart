@@ -124,6 +124,9 @@ const frenchTitles = {
   'Tanzil, simple text with vowel signs': 'Tanzil, texte simple avec voyelles',
 
   'Mishnah': 'Mishna',
+  'Rashi on the Pentateuch': 'Rachi sur le Pentateuque',
+  'with vowel points, M. Rosenbaum and A. M. Silbermann, London 1929-1934':
+      'avec points-voyelles, M. Rosenbaum et A. M. Silbermann, Londres 1929-1934',
   "after the Kaufmann manuscript, with vowel points, edited by Dan Be'eri":
       'd’après le manuscrit Kaufmann, avec points-voyelles, édité par Dan Be’eri',
 
