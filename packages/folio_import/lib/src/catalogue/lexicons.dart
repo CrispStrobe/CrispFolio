@@ -75,7 +75,64 @@ final CatalogueEntry _whitakerLa = CatalogueEntry(
       importWordsLexicon(await fetch(raw('mk270/whitakers-words/master/DICTLINE.GEN')), info),
 );
 
+const _neuu = 'neuu-org/bible-dictionary-dataset';
+const _neuuRevision = 'b8e82aa7ca847f4d97fb432cd965e398a111333c';
+const _nave = 'bradystephenson/bible-data';
+const _naveRevision = '720a8da6d220ff676e424c468069c7d67be2ca49';
+
+CatalogueEntry _bibleDictionary(String work, String title, String source, int count, num size) {
+  final letters = work == 'hitchcock' ? 'abcdefghijklmnopqrstuvz' : 'abcdefghijklmnopqrstuvwyz';
+  final folder = 'data/02_sources/$work';
+  return CatalogueEntry(
+    size,
+    () => PackInfo(
+      id: 'bible-$work',
+      title: title,
+      language: 'en',
+      licence: Licence.parse('CC-BY-4.0'),
+      references: 'lexicon',
+      source: 'https://github.com/$_neuu/tree/$_neuuRevision/$folder',
+      revision: _neuuRevision,
+      attribution:
+          '$title · NEUU, Bible Dictionary Dataset (2026), CC BY 4.0. '
+          'Converted to CrispFolio from source-specific definitions.',
+    ),
+    (info, fetch) async {
+      final files = await fetch.all([
+        for (final letter in letters.split('')) raw('$_neuu/$_neuuRevision/$folder/$letter.json'),
+      ]);
+      return importBibleDictionary(info, files, source, count, empty: work == 'smith' ? 73 : 0);
+    },
+  );
+}
+
+final _naveTopics = CatalogueEntry(
+  1.5,
+  () => PackInfo(
+    id: 'bible-nave',
+    title: 'Nave’s Topical Bible',
+    language: 'en',
+    licence: Licence.parse('CC-BY-4.0'),
+    references: 'lexicon',
+    source: 'https://github.com/$_nave/blob/$_naveRevision/NavesTopicalDictionary.csv',
+    revision: _naveRevision,
+    attribution:
+        'Nave’s Topical Bible · Brady Stephenson, BibleData, CC BY 4.0. '
+        'Converted to CrispFolio from NavesTopicalDictionary.csv.',
+  ),
+  (info, fetch) async {
+    final url = raw('$_nave/$_naveRevision/NavesTopicalDictionary.csv');
+    return importNave(info, await fetch.lines(url));
+  },
+);
+
 final List<CatalogueEntry> _lexiconsAndCommentaries = [
+  _bibleDictionary('easton', 'Easton’s Bible Dictionary', 'EAS', 3962, 5.8),
+  _bibleDictionary('smith', 'Smith’s Bible Dictionary', 'SMI', 4561, 5),
+  _bibleDictionary('hitchcock', 'Hitchcock’s Bible Names Dictionary', 'HIT', 2619, 0.7),
+  _bibleDictionary('hastings', 'Hastings’ Dictionary of the Bible', 'HAS', 5033, 6.3),
+  _bibleDictionary('schaff', 'Schaff’s Dictionary of the Bible', 'SCH', 4725, 5.9),
+  _naveTopics,
   _stepLexicon(
     5,
     'tbesg',
