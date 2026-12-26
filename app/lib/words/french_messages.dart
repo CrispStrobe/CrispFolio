@@ -2,9 +2,9 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
-  'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'Mettez à jour marks-older-hebrew-rules pour utiliser les lectures de la Michna selon Kaufmann.',
+  'Update marks-older-hebrew-rules to use Kaufmann Mishnah readings.': 'Mettez à jour marks-older-hebrew-rules pour utiliser les leçons de la Mishna d’après Kaufmann.',
   'Install marks-older-hebrew-rules for Kaufmann readings.':
-      'Installez marks-older-hebrew-rules pour les lectures selon Kaufmann.',
+      'Installez marks-older-hebrew-rules pour utiliser les leçons d’après Kaufmann.',
   'No Lane headwords': 'Aucune entrée trouvée dans Lane',
   'No OpenITI root articles': 'Aucun article de racine trouvé dans OpenITI',
   'Empty Arabic ChainBank': 'La base Arabic ChainBank est vide',
@@ -65,6 +65,8 @@ const frenchMessages = {
   'Ichkil 0.3.0 (Arabic diacritization, Q8_0)': 'Ichkil 0.3.0 (voyelles arabes, Q8_0)',
   'Nakdimon 2.0.0 (Modern Hebrew niqqud, F16)': 'Nakdimon 2.0.0 (niqqud hébreu moderne, F16)',
   'Crisp Diacritics (rules for older Hebrew)': 'Crisp Diacritics (règles pour l’hébreu ancien)',
+  'rabbinic-hebrew-points (Talmudic/rabbinic niqqud, Q8_0)':
+      'rabbinic-hebrew-points (niqqud talmudique/rabbinique, Q8_0)',
   'older-hebrew-points (Biblical/Mishnaic niqqud, Q8_0)':
       'older-hebrew-points (niqqud biblique/mishnaïque, Q8_0)',
   'ancient-greek-accents (polytonic diacritics, Q8_0)':
@@ -244,9 +246,9 @@ const frenchMessages = {
   'Augustine, after Migne': 'Augustin, d’après Migne',
   'Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more': 'Œuvres d’Augustin en latin par livre, chapitre et paragraphe : Confessions, La Cité de Dieu, La Trinité, sermons sur les Psaumes et sur Jean, lettres et environ quatre-vingt-dix autres',
   'Latin church fathers, after Migne': 'Pères de l’Église latins, d’après Migne',
-  'Works of ten writers in Latin: Ambrose, Jerome, Hilary, Marius Victorinus, Fulgentius, Leo, Gregory the Great and Bede on the Bible, on doctrine and in sermons and letters, Boethius on logic, music and arithmetic with his translations of Aristotle, Isidore of Seville with his Etymologies': 'Œuvres de dix auteurs en latin : Ambroise, Jérôme, Hilaire, Marius Victorinus, Fulgence, Léon, Grégoire le Grand et Bède sur la Bible, sur la doctrine et dans leurs sermons et lettres, Boèce sur la logique, la musique et l’arithmétique avec ses traductions d’Aristote, Isidore de Séville avec ses Étymologies',
+  'Works of eleven writers in Latin: Ambrose, Jerome, Rufinus, Hilary, Marius Victorinus, Fulgentius, Leo, Gregory the Great and Bede on the Bible, on doctrine and in sermons and letters, Boethius on logic, music and arithmetic with his translations of Aristotle, Isidore of Seville with his Etymologies': 'Œuvres de onze auteurs en latin : Ambroise, Jérôme, Rufin, Hilaire, Marius Victorinus, Fulgence, Léon, Grégoire le Grand et Bède sur la Bible, sur la doctrine et dans leurs sermons et lettres, Boèce sur la logique, la musique et l’arithmétique avec ses traductions d’Aristote, Isidore de Séville avec ses Étymologies',
   'Carolingian writers, after Migne': 'Auteurs carolingiens, d’après Migne',
-  'Works of eleven scholars of the 9th and 10th centuries in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Paschasius Radbertus, Ratramnus, Agobard, Lupus of Ferrières, Gerbert': 'Œuvres de onze savants des IXe et Xe siècles en latin : Jean Scot Érigène avec son Periphyseon et sa traduction de Denys l’Aréopagite, ses adversaires Prudence, Florus et Hincmar, Alcuin, Raban Maur, Paschase Radbert, Ratramne, Agobard, Loup de Ferrières, Gerbert',
+  'Works of fourteen scholars of the 9th and 10th centuries in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Paschasius Radbertus, Ratramnus, Agobard, Lupus of Ferrières, Remigius of Auxerre and of Lyon, Odo of Cluny, Gerbert': 'Œuvres de quatorze savants des IXe et Xe siècles en latin : Jean Scot Érigène avec son Periphyseon et sa traduction de Denys l’Aréopagite, ses adversaires Prudence, Florus et Hincmar, Alcuin, Raban Maur, Paschase Radbert, Ratramne, Agobard, Loup de Ferrières, Remi d’Auxerre et Remi de Lyon, Odon de Cluny, Gerbert',
   'Vetera Novis: scholastic texts': 'Vetera Novis : textes scolastiques',
   'Complete works from Vetera Novis (veteranovis.org) with public-domain, CC0 or CC BY 4.0 sources: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and more': 'Œuvres complètes de Vetera Novis (veteranovis.org) issues de sources du domaine public, CC0 ou CC BY 4.0 : Cajétan, Salmanticenses, Jean de Saint-Thomas, Billuart, Alain de Lille, Thomas d’Aquin, Bonaventure et autres',
   'Vetera Novis: share-alike works': 'Vetera Novis : œuvres sous partage à l’identique',

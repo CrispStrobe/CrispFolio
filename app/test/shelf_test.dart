@@ -558,7 +558,7 @@ void main() {
       passages: [
         [
           Reading('كَتَبَ', 0.6, others: const ['كُتِبَ', 'كُتُبٌ']),
-          Reading('وَلَدٌ', 1),
+          Reading('وَلَدٌ', 1, weakest: 0.9, agreed: true),
         ],
         <Reading>[],
       ],
@@ -567,10 +567,11 @@ void main() {
     expect((got.readBy, got.surer, got.rules), (read.readBy, read.surer, read.rules));
     expect(
       [
-        for (final p in got.passages) [for (final r in p) (r.text, r.share, r.others.join(' '))],
+        for (final p in got.passages)
+          [for (final r in p) (r.text, r.share, r.others.join(' '), r.weakest, r.agreed)],
       ],
       [
-        [('كَتَبَ', 0.6, 'كُتِبَ كُتُبٌ'), ('وَلَدٌ', 1.0, '')],
+        [('كَتَبَ', 0.6, 'كُتِبَ كُتُبٌ', null, false), ('وَلَدٌ', 1.0, '', 0.9, true)],
         isEmpty,
       ],
     );

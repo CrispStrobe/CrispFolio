@@ -21,13 +21,16 @@ fi
 site=app/build/web
 python3 tool/web_startup.py
 # The worker starts on the first job. Match the renderer's runtime, retaining
-# the JS worker for older browsers and failed Wasm initialization.
+# the JS worker for older browsers and failed Wasm initialization. Both compile
+# side by side.
 (cd app && dart compile wasm -O2 --no-source-maps \
   -DGIT_HASH="$hash" -DGIT_HASH_FULL="$full" $store \
-  lib/worker.dart -o build/web/worker.wasm)
+  lib/worker.dart -o build/web/worker.wasm) &
+wasm=$!
 (cd app && dart compile js -O2 --no-source-maps \
   -DGIT_HASH="$hash" -DGIT_HASH_FULL="$full" $store \
   lib/worker.dart -o build/web/worker.js && rm -f build/web/worker.js.deps)
+wait "$wasm"
 # Addresses relative to the page, so that the site works in any folder.
 sed -i.bak 's|<base href="/">|<base href="./">|' "$site/index.html"
 rm "$site/index.html.bak"

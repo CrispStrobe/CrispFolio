@@ -1,0 +1,560 @@
+import 'dart:math';
+
+import 'package:folio_core/folio_core.dart';
+
+import 'ocr.dart' show joinLines;
+import 'report.dart';
+import 'tokenise.dart';
+
+/// Imports a printed book in two numbered columns from the DjVu XML of the
+/// Internet Archive, which has the place of every word on its page.
+///
+/// The plain text that the Archive makes of such a scan runs across the columns
+/// where they stand close, and has the heads of the pages, the letters A to D
+/// between the columns and slivers of the next page among the words. Here each
+/// column is read by itself. The numbers of the columns become marks as in
+/// [importMigne], with the volume before them: `199.823`. Many are misread, but
+/// they count up by two from page to page, which tells what was printed.
+///
+/// [volumes] are those that the scan has. Each counts from 1, so where the numbers
+/// begin again, the next one begins. A part that is none, as a preface with numbers
+/// of its own, is much shorter and has no marks.
+ImportResult importColumns(String xml, PackInfo info, {required List<String> volumes}) {
+  final result = ImportResult(PackBuilder(info));
+  final pages = [for (final (i, p) in _pages(xml).indexed) _Page(i, p.width, p.height, p.lines)];
+  final numbers = columnNumbers([for (final p in pages) p.numbers]);
+  final volume = _volumes(numbers, volumes);
+
+  // Paragraphs run on over columns and pages.
+  final paragraphs = <({StringBuffer text, List<({int at, String n})> marks})>[];
+  // Notes wait for the end of the paragraph that they stand below.
+  final waiting = <String>[];
+  void add() {
+    for (final n in waiting) {
+      paragraphs.add((text: StringBuffer(n), marks: []));
+    }
+    waiting.clear();
+    paragraphs.add((text: StringBuffer(), marks: []));
+  }
+
+  for (final (i, page) in pages.indexed) {
+    int? marked;
+    for (final (p, part) in page.parts.indexed) {
+      if (part.notes) {
+        final notes = <StringBuffer>[];
+        for (final row in part.rows) {
+          if (row.starts || notes.isEmpty) notes.add(StringBuffer());
+          if (notes.last.isNotEmpty) notes.last.write('\n');
+          notes.last.write(row.text);
+        }
+        waiting.addAll([for (final n in notes) '$n']);
+        continue;
+      }
+      var isNew = part.side != marked;
+      for (final (r, row) in part.rows.indexed) {
+        if (row.starts || paragraphs.isEmpty || r == 0 && p > 0 && part.side == 0) {
+          add();
+        }
+        final (:text, :marks) = paragraphs.last;
+        if (text.isNotEmpty) text.write('\n');
+        if (isNew && volume[i] != null) {
+          marks.add((at: text.length, n: '${volume[i]}.${numbers[i]! + part.side}'));
+          marked = part.side;
+        }
+        isNew = false;
+        text.write(row.text);
+      }
+    }
+  }
+  if (waiting.isNotEmpty) add();
+
+  // Words are joined over the whole book, since the rest of it tells which are words. A mark must
+  // not stand between their parts, so it takes the place of nothing that the joining looks at.
+  final whole = joinLines(
+    [for (final p in paragraphs) _marked(p.text.toString(), p.marks)].join('\n\n'),
+    language: info.language,
+  );
+  var n = 0;
+  for (final block in whole.split('\n\n')) {
+    final text = StringBuffer(), marks = <({int at, String n})>[];
+    for (final part in _sign.allMatches(block)) {
+      if (part[1] case final number?) {
+        marks.add((at: text.length, n: number));
+      } else {
+        text.write(part[0]!.replaceAll('\n', ' '));
+      }
+    }
+    if (text.toString().trim().isEmpty) continue;
+    final pack = result.pack, first = pack.tokenCount;
+    final at = addPassage(pack, '${++n}', '$text', marks: [for (final m in marks) m.at]);
+    for (final (i, m) in marks.indexed) {
+      final token = max(at[i], first);
+      pack.annotations.add(Annotation('milestone', token, token, {'unit': 'PL', 'n': m.n}));
+    }
+  }
+  final without = [
+    for (final (i, p) in pages.indexed)
+      if (p.isDouble && numbers[i] == null) i,
+  ];
+  for (var i = 0; i < without.length; i++) {
+    result.warn('page without column numbers');
+  }
+  return result;
+}
+
+/// Which of [volumes] each page belongs to, by its [numbers].
+List<String?> _volumes(List<int?> numbers, List<String> volumes) {
+  final parts = <({int from, int to, int count})>[];
+  int? last;
+  for (final (i, n) in numbers.indexed) {
+    if (n == null) continue;
+    // A page may be scanned twice, which is no beginning.
+    final begins = last == null || n < last - 100;
+    if (begins) {
+      parts.add((from: i, to: i + 1, count: 1));
+    } else {
+      final part = parts.removeLast();
+      parts.add((from: part.from, to: i + 1, count: part.count + 1));
+    }
+    last = n;
+  }
+  final longest = ([...parts]..sort((a, b) => b.count - a.count)).take(volumes.length).toList()
+    ..sort((a, b) => a.from - b.from);
+  final out = List<String?>.filled(numbers.length, null);
+  for (final (v, p) in longest.indexed) {
+    for (var i = p.from; i < p.to; i++) {
+      if (numbers[i] != null) out[i] = volumes[v];
+    }
+  }
+  return out;
+}
+
+final _sign = RegExp('\u0001([^\u0002]*)\u0002|[^\u0001]+');
+
+/// A mark goes before the first whole word of its column: after a broken one's second part.
+String _marked(String text, List<({int at, String n})> marks) {
+  final out = StringBuffer();
+  var from = 0;
+  for (final m in marks) {
+    var at = m.at;
+    final broken =
+        at > 1 && text.startsWith(RegExp(r'\p{L}[-¬]\n', unicode: true), at - 3 < 0 ? 0 : at - 3);
+    if (broken) {
+      final space = text.indexOf(RegExp(r'\s'), at);
+      at = space < 0 ? text.length : space + 1;
+    }
+    out
+      ..write(text.substring(from, at))
+      ..write('\u0001${m.n}\u0002');
+    from = at;
+  }
+  out.write(text.substring(from));
+  return '$out';
+}
+
+/// The number of the left column of each page, from what was [read] in the
+/// heads of the pages: any numbers, misread ones among them.
+///
+/// Two columns to a page, the numbers go up by two. Where a book leaves out
+/// numbers or has a page without them, they go on from another one.
+List<int?> columnNumbers(List<List<int>> read) {
+  // What the number of a page is ahead of twice its place in the book.
+  Iterable<int> ahead(int page) => {for (final n in read[page]) (n.isOdd ? n : n - 1) - 2 * page};
+  final votes = <int, int>{};
+  for (var i = 0; i < read.length; i++) {
+    for (final a in ahead(i)) {
+      votes[a] = (votes[a] ?? 0) + 1;
+    }
+  }
+  final states = [
+    for (final MapEntry(:key, :value) in votes.entries)
+      if (value >= 3) key,
+  ];
+  if (states.isEmpty) return List.filled(read.length, null);
+
+  // The way through the book with the most numbers that fit and the fewest changes.
+  const change = 4.0;
+  var score = List.filled(states.length, 0.0);
+  final before = <List<int>>[];
+  for (var i = 0; i < read.length; i++) {
+    final here = ahead(i).toSet();
+    var best = 0;
+    for (var s = 1; s < states.length; s++) {
+      if (score[s] > score[best]) best = s;
+    }
+    final next = List.filled(states.length, 0.0), from = List.filled(states.length, 0);
+    for (var s = 0; s < states.length; s++) {
+      final stay = score[s] >= score[best] - change;
+      from[s] = stay ? s : best;
+      next[s] = (stay ? score[s] : score[best] - change) + (here.contains(states[s]) ? 1 : 0);
+    }
+    score = next;
+    before.add(from);
+  }
+  var state = 0;
+  for (var s = 1; s < states.length; s++) {
+    if (score[s] > score[state]) state = s;
+  }
+  final out = List<int?>.filled(read.length, null);
+  for (var i = read.length - 1; i >= 0; i--) {
+    final first = states[state] + 2 * i;
+    out[i] = first > 0 ? first : null;
+    state = before[i][state];
+  }
+  // Title pages and plates before the first and after the last number that fits have none.
+  bool fits(int i) => out[i] != null && ahead(i).contains(out[i]! - 2 * i);
+  for (var i = 0; i < out.length && !fits(i); i++) {
+    out[i] = null;
+  }
+  for (var i = out.length - 1; i >= 0 && !fits(i); i--) {
+    out[i] = null;
+  }
+  return out;
+}
+
+final _noLetter = RegExp(r'\P{L}', unicode: true), _noCapital = RegExp(r'\P{Lu}', unicode: true);
+
+typedef _Word = ({String text, int left, int top, int right, int bottom});
+typedef _Row = ({String text, bool starts});
+
+final _object = RegExp(r'<OBJECT [^>]*?width="(\d+)" height="(\d+)"');
+final _piece = RegExp(
+  r'<LINE[^>]*>|<WORD coords="(-?\d+),(-?\d+),(-?\d+),(-?\d+)[^>]*>([^<]*)</WORD>',
+);
+
+Iterable<({int width, int height, List<List<_Word>> lines})> _pages(String xml) sync* {
+  final starts = _object.allMatches(xml).toList();
+  for (final (i, m) in starts.indexed) {
+    final end = i + 1 < starts.length ? starts[i + 1].start : xml.length;
+    final lines = <List<_Word>>[];
+    for (final p in _piece.allMatches(xml.substring(m.end, end))) {
+      if (p[1] == null) {
+        lines.add([]);
+        continue;
+      }
+      final text = _plain(p[5]!).trim();
+      if (text.isEmpty) continue;
+      if (lines.isEmpty) lines.add([]);
+      lines.last.add((
+        text: text,
+        left: int.parse(p[1]!),
+        bottom: int.parse(p[2]!),
+        right: int.parse(p[3]!),
+        top: int.parse(p[4]!),
+      ));
+    }
+    yield (width: int.parse(m[1]!), height: int.parse(m[2]!), lines: lines);
+  }
+}
+
+String _plain(String text) => !text.contains('&')
+    ? text
+    : text
+          .replaceAll('&lt;', '<')
+          .replaceAll('&gt;', '>')
+          .replaceAll('&quot;', '"')
+          .replaceAll('&apos;', "'")
+          .replaceAllMapped(RegExp(r'&#(\d+);'), (m) => String.fromCharCode(int.parse(m[1]!)))
+          .replaceAll('&amp;', '&');
+
+int _middle(List<int> values) => (values..sort())[values.length ~/ 2];
+
+/// The rows of a page, column by column.
+class _Page {
+  _Page(this.index, this.width, this.height, List<List<_Word>> lines) {
+    final words = [
+      for (final l in lines)
+        for (final w in l)
+          if (w.right > w.left && w.bottom > w.top) w,
+    ];
+    final long = [
+      for (final w in words)
+        if (w.text.length > 2) w,
+    ];
+    if (long.isEmpty) return;
+    letter = _middle([for (final w in long) w.bottom - w.top]);
+    final gutter = _gutter(long);
+    final cut = _head(words, gutter);
+    final body = <List<_Word>>[];
+    for (final l in lines) {
+      final below = [
+        for (final w in l)
+          if ((w.top + w.bottom) / 2 > cut) w,
+      ];
+      if (below.isNotEmpty) body.add(below);
+    }
+    if (gutter == null) {
+      parts = [(side: 0, rows: _rows(body), notes: false)];
+      return;
+    }
+    isDouble = true;
+    bool isLeft(_Word w) => (w.left + w.right) / 2 < gutter.at(w.top);
+    final zones = _zones(body, gutter);
+    parts = [
+      for (final (i, z) in zones.indexed)
+        if (z.across)
+          (side: 0, rows: _rows(z.lines), notes: i > 0 && i == zones.length - 1)
+        else
+          for (final side in [0, 1])
+            (
+              side: side,
+              rows: _rows([
+                for (final l in z.lines)
+                  [
+                    for (final w in l)
+                      if (isLeft(w) == (side == 0) && !gutter.between(w)) w,
+                  ],
+              ]),
+              notes: false,
+            ),
+    ];
+  }
+
+  /// Divides [lines] from top to bottom where a heading or notes run across both
+  /// columns: what stands above in either column comes before what stands below.
+  List<({bool across, List<List<_Word>> lines})> _zones(List<List<_Word>> lines, _Gutter gutter) {
+    final sorted = [...lines]..sort((a, b) => _centre(a).compareTo(_centre(b)));
+    final lefts = [
+      for (final l in sorted)
+        if (l.map((w) => w.left).reduce(min) case final left
+            when left < gutter.at(l.first.top) - letter)
+          left,
+    ];
+    if (lefts.isEmpty) return [(across: false, lines: sorted)];
+    final edge = _middle(lefts);
+    // How much each line speaks for running across, or against it.
+    double across(List<_Word> line) {
+      final left = line.map((w) => w.left).reduce(min),
+          right = line.map((w) => w.right).reduce(max);
+      final middle = gutter.at(line.first.top);
+      if (left > middle - letter || right < middle + letter) return -.3;
+      final row = [...line]..sort((a, b) => a.left - b.left);
+      final isOver = row.any(
+        (w) => w.left < middle - letter * .6 && w.right > middle + letter * .6,
+      );
+      var gap = 0;
+      for (var i = 1; i < row.length; i++) {
+        if (row[i].left > middle - letter && row[i - 1].right < middle + letter) {
+          gap = max(gap, row[i].left - row[i - 1].right);
+        }
+      }
+      final letters = row.map((w) => w.text).join().replaceAll(_noLetter, '');
+      final isHeading =
+          letters.length > 4 &&
+          letters.replaceAll(_noCapital, '').length > letters.length * .6 &&
+          ((left + right) / 2 - middle).abs() < (middle - edge) * .3 &&
+          left > edge + (middle - edge) * .15 &&
+          gap < letter * 2.2;
+      if (isHeading) return 3;
+      if (isOver) return 1;
+      // Between columns the gap is wide, or has a letter in it. A narrow one is between two words.
+      return gap < letter * .7 && !row.any(gutter.between) ? .5 : -1;
+    }
+
+    // The best way from top to bottom, on which each change costs as much as a line and a quarter.
+    const change = 1.25;
+    var columns = 0.0, whole = -change;
+    final before = <(bool, bool)>[];
+    for (final l in sorted) {
+      final a = across(l);
+      final toColumns = whole - change > columns, toWhole = columns - change > whole;
+      before.add((toColumns, toWhole));
+      (columns, whole) = (
+        max(columns, whole - change) - min(a, 1),
+        max(whole, columns - change) + a,
+      );
+    }
+    var isWhole = whole > columns;
+    final kinds = List.filled(sorted.length, false);
+    for (var i = sorted.length - 1; i >= 0; i--) {
+      kinds[i] = isWhole;
+      isWhole = isWhole ? !before[i].$2 : before[i].$1;
+    }
+    final out = <({bool across, List<List<_Word>> lines})>[];
+    for (final (i, l) in sorted.indexed) {
+      if (out.isEmpty || out.last.across != kinds[i]) out.add((across: kinds[i], lines: []));
+      out.last.lines.add(l);
+    }
+    return out;
+  }
+
+  final int index, width, height;
+
+  /// The usual height of a word.
+  int letter = 0;
+
+  /// The numbers in the head.
+  final numbers = <int>[];
+
+  /// Whether the page has two columns.
+  bool isDouble = false;
+
+  /// What is read one after another. The [side] is 0 for the left column and what
+  /// runs across both, 1 for the right. The [notes] stand below the text.
+  List<({int side, List<_Row> rows, bool notes})> parts = const [];
+
+  /// The empty strip between two columns, which may lean. Null if there is none.
+  _Gutter? _gutter(List<_Word> words) {
+    if (words.length < 40) return null;
+    const step = 200;
+    // For each height, how many words lie over each place across the page.
+    List<int> cover(Iterable<_Word> some) {
+      final over = List.filled(step, 0);
+      for (final w in some) {
+        final a = (w.left * step ~/ width).clamp(0, step - 1);
+        final b = (w.right * step ~/ width).clamp(0, step - 1);
+        for (var x = a; x <= b; x++) {
+          over[x]++;
+        }
+      }
+      return over;
+    }
+
+    // The widest strip that is nearly as empty as the emptiest place between two others.
+    ({int from, int to, int least}) strip(List<int> over, double near, double far) {
+      final first = (near * step).round(), last = min(step - 1, (far * step).round());
+      final least = over.sublist(first, last + 1).reduce(min);
+      var best = (from: first, to: first - 1, least: least);
+      for (var x = first; x <= last; x++) {
+        if (over[x] > least + words.length ~/ 400) continue;
+        var end = x;
+        while (end < last && over[end + 1] <= least + words.length ~/ 400) {
+          end++;
+        }
+        if (end - x > best.to - best.from) best = (from: x, to: end, least: least);
+        x = end;
+      }
+      return best;
+    }
+
+    final covered = cover(words), all = strip(covered, .35, .65);
+    // Where the page leans, some words lie over the strip, but far fewer than elsewhere.
+    final usual = _middle([
+      for (final (x, n) in covered.indexed)
+        if (n > 0 && (x < all.from || x > all.to)) n,
+    ]);
+    if (all.least > usual * .4) return null;
+    final centre = (all.from + all.to + 1) / 2 / step;
+    final sorted = [...words]..sort((a, b) => a.top - b.top);
+    // Words on both sides, or it is a margin.
+    final left = words.where((w) => w.right < centre * width).length;
+    if (left < words.length * .15 || left > words.length * .85) return null;
+    final places = <({double y, double x})>[];
+    for (var part = 0; part < 4; part++) {
+      final some = sorted.sublist(sorted.length * part ~/ 4, sorted.length * (part + 1) ~/ 4);
+      final s = strip(cover(some), centre - .05, centre + .05);
+      if (s.least > 2) continue;
+      places.add((
+        y: (some.first.top + some.last.top) / 2,
+        x: (s.from + s.to + 1) / 2 / step * width,
+      ));
+    }
+    if (places.length < 2) return _Gutter(centre * width, 0, letter);
+    final y = places.fold(0.0, (a, p) => a + p.y) / places.length;
+    final x = places.fold(0.0, (a, p) => a + p.x) / places.length;
+    var over = 0.0, under = 0.0;
+    for (final p in places) {
+      over += (p.y - y) * (p.x - x);
+      under += (p.y - y) * (p.y - y);
+    }
+    final lean = under == 0 ? 0.0 : (over / under).clamp(-.03, .03);
+    return _Gutter(x - lean * y, lean, letter);
+  }
+
+  /// Takes the [numbers] from the head of the page and gives where it ends.
+  double _head(List<_Word> words, _Gutter? gutter) {
+    // The first row with words that are not from the edge of another page.
+    final inside = [
+      for (final w in words)
+        if (w.left > width * .06 && w.right < width * .96 && w.bottom - w.top > letter * .5) w,
+    ]..sort((a, b) => (a.top + a.bottom) - (b.top + b.bottom));
+    for (var i = 0; i < inside.length && i < 12; i++) {
+      final y = (inside[i].top + inside[i].bottom) / 2;
+      final row = [
+        for (final w in inside)
+          if (((w.top + w.bottom) / 2 - y).abs() < letter * .8) w,
+      ];
+      final letters = row.map((w) => w.text).join().replaceAll(_noLetter, '');
+      if (row.length < 2 && letters.length < 4) continue;
+      final capitals = letters.replaceAll(_noCapital, '').length;
+      final digits = [
+        for (final w in row)
+          if (RegExp(r'^\W*(\d{1,4})\W*$').firstMatch(w.text) case final m?) int.parse(m[1]!),
+      ];
+      final isHead = letters.isEmpty ? digits.isNotEmpty : capitals > letters.length * .6;
+      if (!isHead) return 0;
+      numbers.addAll(digits);
+      return row.map((w) => w.bottom).reduce(max) - letter * .4;
+    }
+    return 0;
+  }
+
+  /// Puts the pieces of lines in a column into rows from top to bottom.
+  List<_Row> _rows(List<List<_Word>> pieces) {
+    final rows = <List<_Word>>[];
+    final parts = [
+      for (final p in pieces)
+        if (p.isNotEmpty) p,
+    ]..sort((a, b) => _centre(a).compareTo(_centre(b)));
+    for (final p in parts) {
+      final y = _centre(p);
+      final same = rows.reversed.take(3).where((r) {
+        if ((_centre(r) - y).abs() > letter * .55) return false;
+        // Two rows that lean may be as near, but they stand one above the other.
+        final left = p.map((w) => w.left).reduce(min), right = p.map((w) => w.right).reduce(max);
+        return r.every((w) => w.right <= left + letter * .5 || w.left >= right - letter * .5);
+      }).firstOrNull;
+      same == null ? rows.add([...p]) : same.addAll(p);
+    }
+    for (final r in rows) {
+      r.sort((a, b) => a.left - b.left);
+    }
+    if (rows.isEmpty) return const [];
+
+    // Where the rows of the column usually begin and end; slivers of another page lie outside.
+    final full = [
+      for (final r in rows)
+        if (r.length > 3) r,
+    ];
+    if (full.isEmpty) return [for (final r in rows) (text: _text(r), starts: true)];
+    final left = _middle([for (final r in full) r.first.left]);
+    final right = _middle([for (final r in full) r.last.right]);
+    final slack = letter * 1.2;
+    final out = <_Row>[];
+    var ended = true;
+    for (final (i, r) in rows.indexed) {
+      r.removeWhere((w) => w.right < left - slack * .3 || w.left > right + slack * .3);
+      if (r.isEmpty) continue;
+      // A leaning column: compare with the rows around.
+      final near = _middle([
+        for (final o in rows.sublist(max(0, i - 6), min(rows.length, i + 7)))
+          if (o.length > 3) o.first.left,
+        left,
+      ]);
+      final indent = r.first.left - near;
+      out.add((text: _text(r), starts: ended && i > 0 || indent > letter * .55 && i >= 0));
+      ended = r.last.right < right - (right - left) * .12;
+    }
+    return out;
+  }
+
+  static double _centre(List<_Word> words) =>
+      words.fold(0, (a, w) => a + w.top + w.bottom) / words.length / 2;
+
+  static String _text(List<_Word> row) => row.map((w) => w.text).join(' ');
+}
+
+class _Gutter {
+  _Gutter(this._x, this._lean, this._letter);
+
+  final double _x, _lean;
+  final int _letter;
+
+  double at(num y) => _x + _lean * y;
+
+  /// Whether [w] is a letter or a stain between the columns.
+  bool between(_Word w) =>
+      w.text.length < 3 &&
+      w.right - w.left < _letter * 1.8 &&
+      ((w.left + w.right) / 2 - at(w.top)).abs() < _letter * 1.1;
+}

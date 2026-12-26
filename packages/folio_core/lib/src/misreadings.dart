@@ -422,7 +422,8 @@ const misreadLayer = 'misread';
 /// [pack] with the words that are printed in place of misread ones, by what the texts
 /// [reference] in the same language have. Words that a line broke and that ran into
 /// each other are made whole, too. What was read stays in the layer [misreadLayer].
-/// Other layers and notes on the text are not taken over, as its words are counted anew.
+/// Notes and marks move with the words they belong to. Other layers are not taken over, as
+/// the words are counted anew.
 Uint8List correctMisreadings(Pack pack, Iterable<Pack> reference, {String? id}) {
   Map<String, int> count(Iterable<Pack> packs) {
     final counts = <String, int>{};
@@ -480,6 +481,8 @@ Uint8List correctMisreadings(Pack pack, Iterable<Pack> reference, {String? id}) 
     }),
   );
   final read = <String>[];
+  // Where the words of [pack] are now. The second part of a broken one has gone into the first.
+  final now = Uint32List(pack.tokenCount + 1);
   void add(String word, String after, String was) {
     out.token(word, after: after);
     read.add(was == word ? '' : was);
@@ -490,6 +493,7 @@ Uint8List correctMisreadings(Pack pack, Iterable<Pack> reference, {String? id}) 
   for (var p = 0; p < pack.passageCount; p++) {
     out.passage(pack.refs[p], lead: pack.lead(p));
     for (; t < pack.end(p); t++) {
+      now[t] = read.length;
       final word = text.value(t);
       final next = _withoutSpecks(after.value(t));
       if (t + 1 < pack.tokenCount && _broken.hasMatch(next)) {
@@ -509,6 +513,7 @@ Uint8List correctMisreadings(Pack pack, Iterable<Pack> reference, {String? id}) 
             rest == rest.toLowerCase() &&
             !const {'und', 'oder', 'noch', 'bis', 'als'}.contains(rest)) {
           t++;
+          now[t] = read.length + 1;
           add(made, _withoutSpecks(after.value(t)), '$word- $rest');
           continue;
         }
@@ -530,7 +535,11 @@ Uint8List correctMisreadings(Pack pack, Iterable<Pack> reference, {String? id}) 
       add(made ?? word.replaceAll('ı', 'i'), next, word);
     }
   }
+  now[pack.tokenCount] = read.length;
   out.layer(misreadLayer, read);
+  for (final a in pack.annotations) {
+    out.annotations.add(Annotation(a.type, now[a.start], now[a.end], a.data));
+  }
   return out.build();
 }
 

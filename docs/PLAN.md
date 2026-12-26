@@ -8,18 +8,36 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
   pointed edition, reporting disagreement on quotations and abbreviations
   separately. Keep the profile opt-in for other rabbinic works.
 
-- **Corpus browser**. Compare the downloadable index with manuscript-only
-  witnesses in source browsing. Review authors with shared short names
-  against their catalogue identifiers before adding further aliases.
-  Verify offline retry and switching editions on a physical tablet.
-
-- **CI**. Keep the required checks on one runner. Measure the effect of
-  sharing browser compilation across the two packages. Preserve full
-  release checks on main and for unknown inputs.
+- **Corpus browser**. Review authors with shared short names against their catalogue
+  identifiers before adding further aliases. Verify offline retry and switching editions
+  on a physical tablet.
+- **CI**. Compare the times on the shared runners with those before `tool/side_by_side.sh`,
+  `tool/browser_tests.py` and `tool/ci_checked.py`. Keep the required checks on one runner.
 - **DID-05**. Reuse readings while the same passage is open. Verify
   ordinary and stricter readings independently, including unresolved lines.
   On tablets, check repeated filter changes and switching editions at
   enlarged text sizes alongside the DID-02 layout checks.
+
+### Taken on next
+
+26 December 2026. Others please choose something else.
+
+Branch `claude/youthful-cerf-0louc6`, the one corpus of author, work, language, source and edition:
+
+- **Works under several titles.** Texts without a number join a work by its title only, so a
+  translation called "Republic" stays apart from "De re publica" of the same author. Find the works
+  of one author that have just one language each, and join those that are the same after a look.
+- **The corpus in the command line and for assistants**: `folio works`, which leads from an author to
+  the works, their languages and what can be downloaded, as the pages of the app do.
+- **Facsimiles beside the text**: the page of a work names them; the reader's menu does not yet.
+
+Branch `claude/inspiring-keller-2jkkp9`:
+
+- Item 11: further Latin authors from Wikisource after Migne: Haymo and Smaragdus. (Rufinus, Remigius
+  of Auxerre and of Lyon and Odo of Cluny are done.)
+- Item 7: finished directions for the search by meaning in more Bibles.
+- Searches that find nothing without saying why: look up references, headings and values of the
+  analysis in texts of every collection, as was done for 33 texts.
 
 ### Backlog
 
@@ -46,19 +64,18 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
    In browsers: try relaxed SIMD on ARM, WebGPU, and larger models than 200 MB.
 11. **Collections**: the columns of Migne for `patrologia-graeca`, which is cited by page and line of
    the scans. `patrologia-graeca-works` has them, for other volumes and for some of the same. The
-   volumes of the Internet Archive (`patrologia-latina-migne` and the rest of
-   `patrologia-graeca-migne`) have them only in the heads of their pages, where many are misread.
+   volumes of the Internet Archive in the rest of `patrologia-graeca-migne` have them only in the heads
+   of their pages, where many are misread; `importColumns` reads them for the Patrologia Latina.
    Taken next, in this order:
-   - **LAT-1 · Columns of the Patrologia Latina**: read the column numbers in the heads of the 221
-     volumes, correct misread ones by their sequence, take the heads out of the text, and open
-     “PL 199, 823” at its column. To be measured on volumes whose columns are known from
-     Wikisource. New packs for the readers need the owner's consent first.
+   - **LAT-1 · New packs of the Patrologia Latina**: `importColumns` reads the scans column by column and
+     finds “PL 199, 823” (docs/DESIGN.md, Latin scans). The packs that readers download are still those
+     read across the columns. Upload the new ones once the owner agrees, then point `_correctedPacks` for this
+     collection to them, drop the note on page headers and columns, and write the sizes into the catalogue.
    - **LAT-2 · Abbreviations of Cusanus 1514**: write out strokes and signs (`cōsequēs`) as a layer beside
      what is printed, and measure it against the proofread Latin that we have.
    - **LAT-3 · Further Latin authors**, as below.
    Further authors from Latin Wikisource by `importMigne`, as the fathers and the Carolingian writers are
-   now (docs/SOURCES.md): by size Haymo, Smaragdus, Remigius, Rufinus, Odo of Cluny, Gregory of Tours
-   and others. Each work needs a look at its division and at whether its Latin is sound
+   now (docs/SOURCES.md): by size Haymo, Smaragdus, Gregory of Tours and others. Each work needs a look at its division and at whether its Latin is sound
    (`tool/migne_carolingian.json`). Its pack goes to `cstr/crispfolio-sources`.
 15. **More authors**: Cusanus, Baumgarten and Drey. Cusanus’s Paris 1514 *Opera* is now
    in `public-domain` and `cstr/crispfolio-sources` (OCR of the complete
@@ -160,18 +177,17 @@ Open tasks only. Completed items live in [HISTORY.md](HISTORY.md).
     [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md) (lanes
     `DIA-01` to `DIA-10` there). One lane at a time, each a branch of its own:
     - **FD-3 and FD-6, with models**: done, but not tried on a real phone yet.
-    - **FD-23, medieval prose to learn from** (next, once the six pointed editions of Sefaria are in the
-      collections): with them, Rashi on Genesis and Leviticus would gain 85.3 → 86.3 %. Nobody says who
-      pointed them, so they are no test.
-    - **FD-22, model and rules together** (next). The model is trained on Rashi and the Jerusalem Talmud
-      and measured; it is not published yet. Where its least certain letter has 0.8 or more it reads the
-      word, else the rules do. With `wlc` and `mishnah` that gives 74.8 instead of 68.5 % on the Jerusalem
-      Talmud, 83.7 instead of 82.6 % on Rashi and 87.3 instead of 86.6 % on the Mishnah
-      ([measured](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/diacritics.md#measurements)).
-      To do: publish the model, pin it, and offer both as one choice.
+    - **FD-23, medieval prose to learn from** (next): the pointed editions of Sefaria are in the
+      collections now. With six of them, Rashi on Genesis and Leviticus would gain 85.3 → 86.3 %. Offer
+      one of them for rabbinic prose, as Shabbat is offered for the Talmud. Nobody says who pointed
+      them, so they are no test.
+    - **FD-25, sure texts against rules and model**: before Shabbat is installed, 4 % of the words of the
+      Jerusalem Talmud are called sure by the texts where the model is sure of another reading, and nearly
+      all of those are wrong. In the Mishnah the texts are right there. Find a sign that tells
+      which of the two a text is, such as the share of such words.
 23. **Scholarly parity (Tufts Perseus, The Plato Reader, SWORD, Quran & Bible Workshops)**:
     - **Done**: canonical `Author → Work → Language → Source → Variant` hierarchy (`work_identity.dart`,
-      author-grouped `LibraryPage`, `By author` / `By source` toggle in `CollectionsPage`, same-work
+      one model for library, catalogue, collections and facsimiles, `Corpus.of`), same-work
       parallel candidate filtering in `ReaderController`), multi-column comparison & `/read/a,b,c/REF`
       deep links for all parallel works (Bibles, Plato Burnet + Loeb + Jowett + 31 Schleiermacher
       works, Aristotle, Quran, etc.), complete Perseus LSJ (`lsj-full`) and Lewis & Short

@@ -50,7 +50,7 @@ class _LibraryPageState extends State<LibraryPage> {
         if (w.isNotEmpty) ' $w',
     ];
     final hay = plain(
-      '${info.author ?? ''} ${info.title} ${info.shownTitle} ${authorGroupOf(info)} ${workTitleOf(info)} '
+      '${info.author ?? ''} ${info.title} ${info.shownTitle} '
       '${info.edition ?? ''} ${info.shownEdition ?? ''} '
       '${info.id} ${info.language} ${trLanguage(info.language)}',
     );
@@ -204,14 +204,6 @@ class _LibraryPageState extends State<LibraryPage> {
               unawaited(Navigator.of(context).push(route));
             },
           ),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.sort_by_alpha),
-            title: Text(tr('All authors')),
-            onTap: () =>
-                Navigator.of(context)
-                    .push(MaterialPageRoute<void>(builder: (_) => const AuthorIndex())),
-          ),
           const CollectionsTile(),
           const MedievalSourcesTile(),
         ],
@@ -237,7 +229,7 @@ class _LibraryPageState extends State<LibraryPage> {
 class _WorkTiles extends StatelessWidget {
   const _WorkTiles(this.work);
 
-  final CorpusWorkGroup<ShelfItem> work;
+  final WorkGroup<ShelfItem> work;
 
   @override
   Widget build(BuildContext context) {

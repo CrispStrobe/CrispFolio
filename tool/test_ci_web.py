@@ -1,6 +1,6 @@
 import unittest
 
-from ci_web import web_builds
+from ci_web import docs_only, web_builds
 
 
 class WebBuildSelection(unittest.TestCase):
@@ -15,3 +15,9 @@ class WebBuildSelection(unittest.TestCase):
             self.assertEqual(web_builds([name], b""), "both")
         for flag in [b"storeBuild", b"forStore", b"FOLIO_STORE_BUILD"]:
             self.assertEqual(web_builds(["app/lib/new.dart"], b"- " + flag), "both")
+
+    def test_only_documentation(self):
+        self.assertTrue(docs_only(["README.md", "docs/PLAN.md"]))
+        for name in ["docs/tool.py", "app/assets/x.md", "tool/README.md", "app/lib/a.dart"]:
+            self.assertFalse(docs_only(["docs/PLAN.md", name]))
+        self.assertFalse(docs_only([]))

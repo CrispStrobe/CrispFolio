@@ -1,6 +1,7 @@
 // Measures how well folio adds accents and vowel points to words:
 //
 //   dart run packages/folio_tools/tool/marks.dart <learn from> <test on> [model.gguf [sure [surer]]]
+//   dart run packages/folio_tools/tool/marks.dart <learn from> <test on> rules.cdr+model.gguf
 //
 // Both are ids of installed texts, with commas. A part of a text is written
 // `wlc:RUT+JON`. What is tested on is never learnt from. The other texts also
@@ -8,7 +9,8 @@
 // reading that has at least the share `sure`, with `surer` only where it is surer
 // than the texts; it needs $CRISPEMBED_LIBRARY, which a file with rules does not. If the file is one that folio
 // offers, its shares are those that a reader sees. With $BINS, it also shows how
-// many words were right by the share that they had.
+// many words were right by the share that they had. With rules and a model, the
+// model reads the words that it is sure of, as in [readMarks].
 import 'dart:io';
 
 import 'package:folio_core/folio_core.dart';
@@ -58,13 +60,15 @@ Future<void> main(List<String> args) async {
       modelled = 0,
       modelledRight = 0;
   final bins = <int, List<int>>{};
-  final file = args.length < 3 ? null : File(args[2]).readAsBytesSync();
+  final files = args.length < 3 ? const <String>[] : args[2].split('+');
+  final file = files.isEmpty ? null : File(files.first).readAsBytesSync();
   final rules = file != null && RuleMarker.isRules(file) ? RuleMarker.ofFile(file) : null;
   final model = file == null || rules != null
       ? null
-      : NativeMarker(nativeLibrary('crispembed')!, args[2]);
+      : NativeMarker(nativeLibrary('crispembed')!, files.first);
+  final helper = files.length < 2 ? null : NativeMarker(nativeLibrary('crispembed')!, files[1]);
   // Folio keeps a model under its id. Others have the shares that they give.
-  final offered = markModels.where((m) => args.length > 2 && args[2].endsWith('${m.id}.gguf'));
+  final offered = markModels.where((m) => files.isNotEmpty && files.first.endsWith('${m.id}.gguf'));
   for (final id in test.keys) {
     final pack = await library.open(id), language = pack.info.language;
     final texts = [
@@ -79,7 +83,9 @@ Future<void> main(List<String> args) async {
               : bare.map(rules.read))
         [for (final r in words) offered.firstOrNull?.judged(r) ?? r],
     ];
-    final trust = args.length > 3
+    final second = await helper?.mark(bare) ?? const <List<Reading>>[];
+    if (second.isNotEmpty) takeSure(read, second, args.length > 3 ? double.parse(args[3]) : 0.8);
+    final trust = helper == null && args.length > 3
         ? double.parse(args[3])
         : rules == null
         ? sureShare

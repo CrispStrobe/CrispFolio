@@ -1,5 +1,8 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Facsimiles': 'Fac-similés',
+  'Anonymous': 'Anonyme',
+  'Various authors': 'Auteurs divers',
   'Download CAMeL Morph readings': 'Télécharger les lectures de CAMeL Morph',
   'CAMeL Morph readings': 'Lectures de CAMeL Morph',
   'Classical spelling and case cues with modern context scores':
@@ -21,7 +24,6 @@ const french = {
   'Synonyms · {0}': 'Synonymes · {0}',
   'Dictionary articles': 'Articles de dictionnaire',
   'Possible match · {0}': 'Correspondance possible · {0}',
-  'Other': 'Sans auteur',
   // Languages
   'German': 'Allemand',
   'English': 'Anglais',

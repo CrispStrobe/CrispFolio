@@ -1,5 +1,8 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Facsimiles': 'Faksimiles',
+  'Anonymous': 'Anonym',
+  'Various authors': 'Verschiedene Verfasser',
   'Download CAMeL Morph readings': 'Lesarten von CAMeL Morph herunterladen',
   'CAMeL Morph readings': 'Lesarten von CAMeL Morph',
   'Classical spelling and case cues with modern context scores':
@@ -21,7 +24,6 @@ const german = {
   'Synonyms · {0}': 'Synonyme · {0}',
   'Dictionary articles': 'Wörterbuchartikel',
   'Possible match · {0}': 'Möglicher Treffer · {0}',
-  'Other': 'Ohne Verfasser',
   // Languages
   'German': 'Deutsch',
   'English': 'Englisch',
